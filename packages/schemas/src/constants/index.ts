@@ -87,10 +87,14 @@ export const CARDDAV_LIMITS = {
   maxOpaqueCards: 200,
   /** Hrefs one `addressbook-multiget` may name. */
   multigetMaxHrefs: 1000,
+  /** Response bytes after which a multistatus answers 507 instead of a giant body. */
+  multistatusMaxBytes: 16_777_216,
   /** Largest vCard the server stores for a card it does not map (group cards). */
   opaqueCardMaxBytes: 262_144,
   /** Persons the reconciler folds into the address book per transaction. */
   reconcileChunkSize: 500,
+  /** Largest vCard body a device may send, and the `max-resource-size` the address book reports. */
+  vcardBodyMaxBytes: 3_145_728,
 } as const;
 
 /** Secret chars shown in list UI after the prefix (`bondery_key_abc…`). */

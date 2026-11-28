@@ -103,7 +103,7 @@ describe("the CardDAV shell with the switch on", () => {
     expectChallenge(response);
   });
 
-  it("answers 501 for a valid key with the matching user UUID", async () => {
+  it("answers 207 for a valid key with the matching user UUID", async () => {
     const { key, user } = await newDevice();
     const response = await app.inject({
       headers: {
@@ -114,15 +114,14 @@ describe("the CardDAV shell with the switch on", () => {
       payload: '<?xml version="1.0"?><propfind xmlns="DAV:"><allprop/></propfind>',
       url: "/dav/",
     });
-    assert.equal(response.statusCode, 501);
-    assert.equal(response.body, "");
+    assert.equal(response.statusCode, 207);
 
     const nested = await app.inject({
       headers: { authorization: helpers.basicAuth(user.id, key) },
       method: "REPORT",
       url: `/dav/addressbooks/${user.id}/bondery/`,
     });
-    assert.equal(nested.statusCode, 501);
+    assert.equal(nested.statusCode, 400);
   });
 
   it("rejects a deleted key", async () => {
@@ -230,7 +229,7 @@ describe("the CardDAV shell with the switch on", () => {
         method: "PROPFIND",
         url: "/dav/",
       });
-      assert.equal(response.statusCode, 501);
+      assert.equal(response.statusCode, 207);
     } finally {
       await useRedis(fakeRedis);
     }

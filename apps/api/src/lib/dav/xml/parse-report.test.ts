@@ -1,53 +1,31 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DavXmlError } from "./errors.js";
+import {
+  addressbookQuery,
+  davx5Multiget,
+  iosMultiget,
+  SYNC_INITIAL,
+  SYNC_WITH_TOKEN,
+  thunderbirdMultiget,
+} from "./fixtures.js";
 import { CARDDAV_NS, DAV_NS } from "./names.js";
 import { parseReport } from "./parse-report.js";
 
 const dav = (name: string) => ({ name, ns: DAV_NS });
 const card = (name: string) => ({ name, ns: CARDDAV_NS });
 
-/** iOS and macOS: multiget with three hrefs and a versioned address-data. */
-const IOS_MULTIGET = `<?xml version="1.0" encoding="UTF-8"?>
-<B:addressbook-multiget xmlns:A="DAV:" xmlns:B="urn:ietf:params:xml:ns:carddav">
-  <A:prop>
-    <A:getetag/>
-    <B:address-data content-type="text/vcard" version="3.0"/>
-  </A:prop>
-  <A:href>/dav/addressbooks/u1/bondery/019a.vcf</A:href>
-  <A:href>/dav/addressbooks/u1/bondery/019b.vcf</A:href>
-  <A:href>/dav/addressbooks/u1/bondery/019c%20x.vcf</A:href>
-</B:addressbook-multiget>`;
-
-/** DAVx5: multiget with `card:` and `d:` prefixes and a bare address-data. */
-const DAVX5_MULTIGET = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<card:addressbook-multiget xmlns:card="urn:ietf:params:xml:ns:carddav" xmlns:d="DAV:">
-  <d:prop><d:getcontenttype/><d:getetag/><card:address-data/></d:prop>
-  <d:href>/dav/addressbooks/u1/bondery/a.vcf</d:href>
-  <d:href>/dav/addressbooks/u1/bondery/b.vcf</d:href>
-  <d:href>/dav/addressbooks/u1/bondery/c.vcf</d:href>
-</card:addressbook-multiget>`;
-
-/** Thunderbird: default namespace is CardDAV, `DAV:` has a prefix. */
-const THUNDERBIRD_MULTIGET = `<addressbook-multiget xmlns="urn:ietf:params:xml:ns:carddav" xmlns:D="DAV:">
-  <D:prop><D:getetag/><address-data/></D:prop>
-  <D:href>/dav/addressbooks/u1/bondery/x.vcf</D:href>
-</addressbook-multiget>`;
-
-const SYNC_INITIAL = `<?xml version="1.0" encoding="UTF-8"?>
-<d:sync-collection xmlns:d="DAV:">
-  <d:sync-token/>
-  <d:sync-level>1</d:sync-level>
-  <d:prop><d:getetag/></d:prop>
-</d:sync-collection>`;
-
-const SYNC_WITH_TOKEN = `<?xml version="1.0" encoding="UTF-8"?>
-<D:sync-collection xmlns:D="DAV:">
-  <D:sync-token>https://usebondery.com/ns/sync/g1-42</D:sync-token>
-  <D:sync-level>1</D:sync-level>
-  <D:limit><D:nresults>100</D:nresults></D:limit>
-  <D:prop><D:getetag/><D:getcontenttype/></D:prop>
-</D:sync-collection>`;
+const IOS_MULTIGET = iosMultiget([
+  "/dav/addressbooks/u1/bondery/019a.vcf",
+  "/dav/addressbooks/u1/bondery/019b.vcf",
+  "/dav/addressbooks/u1/bondery/019c%20x.vcf",
+]);
+const DAVX5_MULTIGET = davx5Multiget([
+  "/dav/addressbooks/u1/bondery/a.vcf",
+  "/dav/addressbooks/u1/bondery/b.vcf",
+  "/dav/addressbooks/u1/bondery/c.vcf",
+]);
+const THUNDERBIRD_MULTIGET = thunderbirdMultiget(["/dav/addressbooks/u1/bondery/x.vcf"]);
 
 describe("parseReport: addressbook-multiget", () => {
   it("reads hrefs in document order, props and address-data attributes", () => {
@@ -164,16 +142,7 @@ describe("parseReport: sync-collection", () => {
 });
 
 describe("parseReport: addressbook-query", () => {
-  const QUERY = `<?xml version="1.0" encoding="UTF-8"?>
-<C:addressbook-query xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:carddav">
-  <D:prop><D:getetag/><C:address-data><C:prop name="FN"/></C:address-data></D:prop>
-  <C:filter test="anyof">
-    <C:prop-filter name="FN">
-      <C:text-match collation="i;unicode-casemap" match-type="contains">anna</C:text-match>
-    </C:prop-filter>
-  </C:filter>
-  <C:limit><C:nresults>50</C:nresults></C:limit>
-</C:addressbook-query>`;
+  const QUERY = addressbookQuery(50);
 
   it("keeps the filter as a tree and reads the limit", () => {
     const report = parseReport(QUERY);

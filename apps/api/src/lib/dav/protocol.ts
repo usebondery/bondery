@@ -5,7 +5,7 @@ import type { AppFastifyInstance } from "../platform/fastify-types.js";
 /**
  * Methods Fastify does not know. Fastify 5 requires `addHttpMethod` before a route uses one.
  * The first three carry the protocol. The rest are registered so that the authenticated shell
- * answers them (a later milestone returns 405), instead of the router answering 404 to a
+ * answers them (405 for the ones the address book does not serve), instead of the router answering 404 to a
  * request that never authenticated.
  */
 const DAV_EXTENSION_METHODS = [
@@ -17,6 +17,8 @@ const DAV_EXTENSION_METHODS = [
   "MOVE",
   "LOCK",
   "UNLOCK",
+  "MKCALENDAR",
+  "ACL",
 ] as const;
 
 /**

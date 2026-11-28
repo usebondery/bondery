@@ -1,59 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DavXmlError } from "./errors.js";
+import {
+  DAVX5_ADDRESS_BOOK,
+  davx5AddressBook,
+  IOS_HOME_SET,
+  MACOS_PRINCIPAL,
+  THUNDERBIRD_HOME_SET,
+} from "./fixtures.js";
 import { CALENDARSERVER_NS, CARDDAV_NS, DAV_NS } from "./names.js";
 import { parsePropfind } from "./parse-propfind.js";
 
 const dav = (name: string) => ({ name, ns: DAV_NS });
 const card = (name: string) => ({ name, ns: CARDDAV_NS });
 const cs = (name: string) => ({ name, ns: CALENDARSERVER_NS });
-
-/** macOS Contacts: discovery on the root with prefix `A:`. */
-const MACOS_PRINCIPAL = `<?xml version="1.0" encoding="UTF-8"?>
-<A:propfind xmlns:A="DAV:">
-  <A:prop>
-    <A:current-user-principal/>
-    <A:principal-URL/>
-    <A:resourcetype/>
-  </A:prop>
-</A:propfind>`;
-
-/** iOS: home set lookup, CardDAV prefix `B:`. */
-const IOS_HOME_SET = `<?xml version="1.0" encoding="UTF-8"?>
-<A:propfind xmlns:A="DAV:" xmlns:B="urn:ietf:params:xml:ns:carddav">
-  <A:prop>
-    <B:addressbook-home-set/>
-    <A:displayname/>
-  </A:prop>
-</A:propfind>`;
-
-/** DAVx5: address-book properties. The prefixes are parameters so a test can swap them. */
-function davx5AddressBook(d: string, c: string, srv: string): string {
-  return `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<${d}:propfind xmlns:${d}="DAV:" xmlns:${c}="urn:ietf:params:xml:ns:carddav" xmlns:${srv}="http://calendarserver.org/ns/">
-  <${d}:prop>
-    <${d}:resourcetype/>
-    <${d}:displayname/>
-    <${c}:addressbook-description/>
-    <${d}:current-user-privilege-set/>
-    <${srv}:getctag/>
-    <${d}:sync-token/>
-    <${d}:supported-report-set/>
-    <${c}:supported-address-data/>
-  </${d}:prop>
-</${d}:propfind>`;
-}
-
-const DAVX5_ADDRESS_BOOK = davx5AddressBook("d", "card", "cs");
-
-/** Thunderbird: `DAV:` as the default namespace, other namespaces on short prefixes. */
-const THUNDERBIRD_HOME_SET = `<?xml version="1.0"?>
-<propfind xmlns="DAV:" xmlns:c="urn:ietf:params:xml:ns:carddav">
-  <prop>
-    <c:addressbook-home-set/>
-    <current-user-principal/>
-  </prop>
-</propfind>`;
 
 describe("parsePropfind", () => {
   it("treats an empty body as allprop", () => {
