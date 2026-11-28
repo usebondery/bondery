@@ -68,10 +68,11 @@ const API_FIRST_SEGMENTS = new Set([
 
 /**
  * Non-API paths that a method may legitimately precede: app routes, static
- * files, and third-party probes. Anything else is an unknown first segment,
+ * files, the CardDAV tree (`/dav`, which is not in the OpenAPI spec), and third-party
+ * probes. Anything else is an unknown first segment,
  * which is a typo in the resource name and is reported.
  */
-const NON_API_PATHS = new Set(["files", "runtime-config.json", "status"]);
+const NON_API_PATHS = new Set(["dav", "files", "runtime-config.json", "status"]);
 
 /**
  * Routes that exist in code but are hidden from the published spec, so the spec
