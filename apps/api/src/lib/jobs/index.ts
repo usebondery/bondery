@@ -3,9 +3,18 @@ import type { FastifyBaseLogger } from "fastify";
 import { getDatabaseUrl, requireDatabaseUrl } from "../data/database-url.js";
 import { shouldSkipLiveRuntimeVerify } from "../platform/runtime-env.js";
 import { startBoss, stopBoss } from "./boss.js";
-import { ensureJobQueues, registerJobSchedules, registerJobWorkers } from "./schedules.js";
+import {
+  ensureJobQueues,
+  type JobOptions,
+  registerJobSchedules,
+  registerJobWorkers,
+} from "./schedules.js";
 
-export async function startJobs(log: FastifyBaseLogger, databaseUrl?: string): Promise<void> {
+export async function startJobs(
+  log: FastifyBaseLogger,
+  options: JobOptions,
+  databaseUrl?: string,
+): Promise<void> {
   const url = (databaseUrl ?? getDatabaseUrl())?.trim();
   if (!url) {
     if (shouldSkipLiveRuntimeVerify()) {
@@ -21,9 +30,9 @@ export async function startJobs(log: FastifyBaseLogger, databaseUrl?: string): P
     log.error({ err: error }, "pg-boss error");
   });
 
-  await ensureJobQueues();
-  await registerJobSchedules(log);
-  await registerJobWorkers(log);
+  await ensureJobQueues(options);
+  await registerJobSchedules(log, options);
+  await registerJobWorkers(log, options);
   log.info("pg-boss jobs started");
 }
 

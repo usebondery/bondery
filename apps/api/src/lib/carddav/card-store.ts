@@ -40,6 +40,25 @@ function formatSyncToken(generation: string, revision: bigint): string {
   return `${SYNC_TOKEN_PREFIX}${generation}-${revision}`;
 }
 
+const SYNC_TOKEN_PATTERN = new RegExp(
+  `^${SYNC_TOKEN_PREFIX.replaceAll(".", "\\.")}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-(\\d{1,18})$`,
+);
+
+/**
+ * Reads a sync token a device sent back. The prefix must match exactly, the generation must be a
+ * UUID and the revision a non-negative integer.
+ *
+ * @returns Null for any other string. Whether the generation and revision still exist is the
+ *   caller's check.
+ */
+function parseSyncToken(token: string): { generation: string; revision: bigint } | null {
+  const match = SYNC_TOKEN_PATTERN.exec(token);
+  if (!(match?.[1] && match[2])) {
+    return null;
+  }
+  return { generation: match[1], revision: BigInt(match[2]) };
+}
+
 /**
  * Reads the committed sync-token state of the user's address book. A plain read never waits for
  * a reconcile that holds the row lock: it sees the last committed revision.
@@ -148,4 +167,4 @@ async function loadExtrasByPerson(
 }
 
 export type { AddressBookState, CardRecord };
-export { formatSyncToken, getAddressBookState, getCardsByHrefs, listLiveCards };
+export { formatSyncToken, getAddressBookState, getCardsByHrefs, listLiveCards, parseSyncToken };

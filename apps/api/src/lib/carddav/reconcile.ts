@@ -274,4 +274,10 @@ async function reconcileAddressBook(
 }
 
 export type { ReconcileOptions, ReconcileResult };
-export { CARDDAV_PROJECTION_VERSION, reconcileAddressBook };
+export {
+  CARDDAV_PROJECTION_VERSION,
+  findOrphanCardPersonIds,
+  nextPersonIds,
+  readHeadSequence,
+  reconcileAddressBook,
+};

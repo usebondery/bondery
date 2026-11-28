@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import type { Prisma, PrismaClient } from "@bondery/db";
 import { generateId } from "@bondery/helpers/ids";
 import { type CardProjection, projectCard, projectionEtag } from "@bondery/vcard";
@@ -73,6 +74,7 @@ async function planCardWrites(
   userId: string,
   book: FoldBook,
   sortedIds: string[],
+  verifyStored: boolean,
 ): Promise<CardWrites> {
   const people = await tx.people.findMany({
     select: PERSON_SELECT,
@@ -80,7 +82,14 @@ async function planCardWrites(
   });
   const peopleById = new Map(people.map((person) => [person.id, person]));
   const existing = await tx.carddavCard.findMany({
-    select: { deletedAt: true, etag: true, id: true, personId: true },
+    select: {
+      deletedAt: true,
+      etag: true,
+      id: true,
+      personId: true,
+      photoVersion: true,
+      projection: true,
+    },
     where: { addressBookId: book.id, personId: { in: sortedIds } },
   });
   const cardByPerson = new Map(existing.map((card) => [card.personId, card]));
@@ -122,7 +131,11 @@ async function planCardWrites(
         userId,
       });
       writes.versions.push({ cardId: id, etag, projection });
-    } else if (card.etag !== etag || card.deletedAt !== null) {
+    } else if (
+      card.etag !== etag ||
+      card.deletedAt !== null ||
+      (verifyStored && isStale(card, projection, photoVersion))
+    ) {
       writes.revision += 1n;
       writes.updates.push({
         data: {
@@ -138,6 +151,23 @@ async function planCardWrites(
     }
   }
   return writes;
+}
+
+/**
+ * True when the stored projection or photo version differs from the fresh one although the
+ * ETag matches. A write that bypassed the ETag leaves such a card behind.
+ */
+function isStale(
+  card: { photoVersion: Date | null; projection: Prisma.JsonValue },
+  projection: CardProjection,
+  photoVersion: Date | null,
+): boolean {
+  // The JSON round trip drops `undefined` fields the way Postgres jsonb does.
+  const fresh: unknown = JSON.parse(JSON.stringify(projection));
+  return (
+    !isDeepStrictEqual(card.projection, fresh) ||
+    card.photoVersion?.getTime() !== photoVersion?.getTime()
+  );
 }
 
 async function applyCardWrites(tx: PrismaClient, writes: CardWrites): Promise<void> {
@@ -165,6 +195,9 @@ async function applyCardWrites(tx: PrismaClient, writes: CardWrites): Promise<vo
  * Renders the cards of `personIds` and writes what changed. A person that is gone or is
  * `myself` gets a tombstone when a live card exists. Every query filters on `userId`.
  *
+ * With `verifyStored` a card is also rewritten when its stored projection or photo version
+ * differs from the fresh one under an unchanged ETag. The nightly drift repair sets it.
+ *
  * @returns The address-book revision after the writes.
  */
 async function foldPersons(
@@ -172,9 +205,10 @@ async function foldPersons(
   userId: string,
   book: FoldBook,
   personIds: string[],
+  options: { verifyStored?: boolean } = {},
 ): Promise<bigint> {
   const sortedIds = [...personIds].sort((a, b) => (a < b ? -1 : 1));
-  const writes = await planCardWrites(tx, userId, book, sortedIds);
+  const writes = await planCardWrites(tx, userId, book, sortedIds, options.verifyStored === true);
   await applyCardWrites(tx, writes);
   return writes.revision;
 }

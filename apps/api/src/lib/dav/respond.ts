@@ -36,9 +36,13 @@ function sendResponseTooLarge(reply: FastifyReply) {
   return reply.code(507).send();
 }
 
-/** Builds the 207 body. Null when the body is over `CARDDAV_LIMITS.multistatusMaxBytes`. */
-function renderMultistatus(responses: DavResponse[]): string | null {
-  const body = buildMultistatus(responses);
+/**
+ * Builds the 207 body. `syncToken` adds the top-level token of a `sync-collection` answer.
+ *
+ * @returns Null when the body is over `CARDDAV_LIMITS.multistatusMaxBytes`.
+ */
+function renderMultistatus(responses: DavResponse[], syncToken?: string): string | null {
+  const body = buildMultistatus(responses, syncToken === undefined ? undefined : { syncToken });
   return Buffer.byteLength(body, "utf8") > CARDDAV_LIMITS.multistatusMaxBytes ? null : body;
 }
 

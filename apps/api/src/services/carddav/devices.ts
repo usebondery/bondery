@@ -12,6 +12,7 @@ import type { CarddavCredentials, CarddavDevice, CarddavSettings } from "@bonder
 import { CARDDAV_LIMITS } from "@bondery/schemas";
 import { type DomainContext, DomainError } from "../../domains/_shared/context.js";
 import { ensureAddressBook } from "../../lib/carddav/address-book.js";
+import { enqueueCarddavFirstBuild } from "../../lib/jobs/carddav-jobs.js";
 import { captureProductEvent } from "../analytics/posthog-capture.js";
 import { assertCardDavAllowed } from "./assert-card-dav-allowed.js";
 import {
@@ -104,6 +105,7 @@ export async function createCarddavDevice(
       { timeout: DEVICE_TRANSACTION_TIMEOUT_MS },
     );
 
+    await enqueueCarddavFirstBuild(user.id, ctx.log);
     await captureProductEvent(ctx, "carddav:device_create");
     return {
       credentials: { password: result.password, serverUrl, username: user.id },

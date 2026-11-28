@@ -3,8 +3,14 @@ import type { FastifyReply, FastifyRequest } from "fastify";
 import { getCardsByHrefs } from "../../lib/carddav/card-store.js";
 import { renderCards } from "../../lib/carddav/render-card.js";
 import { readAddressBookSnapshot } from "../../lib/carddav/snapshot.js";
+import { readSyncChanges } from "../../lib/carddav/sync-changes.js";
 import { recordDeviceSynced } from "../../lib/dav/device-activity.js";
-import { cardHref, pathnameOfHref, resolveDavResource } from "../../lib/dav/paths.js";
+import {
+  addressBookHref,
+  cardHref,
+  pathnameOfHref,
+  resolveDavResource,
+} from "../../lib/dav/paths.js";
 import { cardProperties, selectProperties } from "../../lib/dav/properties.js";
 import {
   renderMultistatus,
@@ -29,6 +35,7 @@ const RENDER_SLICE_SIZE = 100;
 
 type MultigetReport = Extract<ReportRequest, { kind: "addressbook-multiget" }>;
 type QueryReport = Extract<ReportRequest, { kind: "addressbook-query" }>;
+type SyncReport = Extract<ReportRequest, { kind: "sync-collection" }>;
 
 interface CardAnswers {
   /** Names the address book holds as live cards, in the order they were answered. */
@@ -171,6 +178,75 @@ async function answerQuery(
   return finishCardAnswer(reply, responses, { device, done, log });
 }
 
+/**
+ * `sync-collection` (RFC 6578). A tokenless request lists every live card. A valid token lists
+ * each card changed since, in revision order: a live card with its properties, a deleted card
+ * with a bare 404. A token the server cannot use answers 403 `valid-sync-token`, and the device
+ * then syncs from scratch. When more changes remain than the limit allows, a 507 entry for the
+ * address book ends the list and the token names the last change sent (section 3.6).
+ */
+async function answerSyncCollection(
+  report: SyncReport,
+  context: { device: DavDevice; done: boolean },
+  reply: FastifyReply,
+  log: FastifyRequest["log"],
+) {
+  const { device, done } = context;
+  const maxChanges = CARDDAV_LIMITS.syncCollectionMaxChanges;
+  const result = await readSyncChanges(device.userId, {
+    limit: Math.min(report.limit ?? maxChanges, maxChanges),
+    syncToken: report.syncToken,
+  });
+  if (!result) {
+    throw new Error("Address book missing after reconcile");
+  }
+  if (result.kind === "invalid-token") {
+    return sendDavPrecondition(reply, 403, "valid-sync-token");
+  }
+
+  const liveNames = result.changes.flatMap((change) => (change.deleted ? [] : [change.href]));
+  const rendered = asksForAddressData(report.props)
+    ? await answerCards(device, result.addressBookId, liveNames, report.props)
+    : null;
+  if (asksForAddressData(report.props) && !rendered) {
+    return sendResponseTooLarge(reply);
+  }
+  const renderedByHref = new Map(
+    rendered?.responses.map((response) => [response.href, response]) ?? [],
+  );
+
+  const responses: DavResponse[] = result.changes.map((change) => {
+    const href = cardHref(device.userId, change.href);
+    if (change.deleted) {
+      return { href, status: 404 };
+    }
+    if (!rendered) {
+      return {
+        href,
+        propstats: selectProperties(
+          { kind: "prop", props: report.props },
+          cardProperties(change.etag),
+        ),
+      };
+    }
+    // A card that vanished between the snapshot and the render is a deletion the next sync reports.
+    return renderedByHref.get(href) ?? { href, status: 404 };
+  });
+  if (!result.complete) {
+    responses.push({ href: addressBookHref(device.userId), status: 507 });
+  }
+
+  const body = renderMultistatus(responses, result.syncToken);
+  if (body === null) {
+    return sendResponseTooLarge(reply);
+  }
+  // The device has the current revision only when the answer was not cut and the reconcile finished.
+  if (done && result.complete) {
+    await recordDeviceSynced(device, log);
+  }
+  return sendMultistatusBody(reply, body);
+}
+
 async function finishCardAnswer(
   reply: FastifyReply,
   responses: DavResponse[],
@@ -187,10 +263,16 @@ async function finishCardAnswer(
   return sendMultistatusBody(reply, body);
 }
 
+/** RFC 6578 section 3.3: a `sync-collection` request carries `Depth: 0` or no `Depth` header. */
+function isDepthZero(header: string | string[] | undefined): boolean {
+  const value = (Array.isArray(header) ? header[0] : header)?.trim();
+  return value === undefined || value === "0";
+}
+
 /**
- * `REPORT` on the address book: `addressbook-multiget` and `addressbook-query`. Any other report,
- * `sync-collection` included, and any `REPORT` on another resource answers 403 with the
- * `supported-report` precondition. More than `multigetMaxHrefs` hrefs answers 403 with
+ * `REPORT` on the address book: `addressbook-multiget`, `addressbook-query` and
+ * `sync-collection`. Any other report and any `REPORT` on another resource answers 403 with the
+ * `supported-report` precondition. A `sync-collection` with a `Depth` other than 0 answers 400. More than `multigetMaxHrefs` hrefs answers 403 with
  * `number-of-matches-within-limits`.
  */
 async function handleReport(request: FastifyRequest, reply: FastifyReply) {
@@ -205,9 +287,6 @@ async function handleReport(request: FastifyRequest, reply: FastifyReply) {
   return withDavXmlErrors(reply, async () => {
     const body = typeof request.body === "string" ? request.body : "";
     const report = parseReport(body);
-    if (report.kind === "sync-collection") {
-      return sendDavPrecondition(reply, 403, "supported-report");
-    }
     if (
       report.kind === "addressbook-multiget" &&
       report.hrefs.length > CARDDAV_LIMITS.multigetMaxHrefs
@@ -215,8 +294,15 @@ async function handleReport(request: FastifyRequest, reply: FastifyReply) {
       return sendDavPrecondition(reply, 403, "number-of-matches-within-limits");
     }
 
+    if (report.kind === "sync-collection" && !isDepthZero(request.headers["depth"])) {
+      return reply.code(400).send();
+    }
+
     const { done } = await reconcileForRequest(device.userId);
     const context = { device, done };
+    if (report.kind === "sync-collection") {
+      return answerSyncCollection(report, context, reply, request.log);
+    }
     return report.kind === "addressbook-multiget"
       ? answerMultiget(report, context, reply, request.log)
       : answerQuery(report, context, reply, request.log);

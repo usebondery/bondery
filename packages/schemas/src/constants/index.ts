@@ -93,8 +93,16 @@ export const CARDDAV_LIMITS = {
   opaqueCardMaxBytes: 262_144,
   /** Persons the reconciler folds into the address book per transaction. */
   reconcileChunkSize: 500,
+  /** Changes one `sync-collection` answer holds. More answer 507 with a continuation token. */
+  syncCollectionMaxChanges: 1000,
+  /** Days a tombstone stays. A token older than the last pruned one then gets a full resync. */
+  tombstoneRetentionDays: 180,
   /** Largest vCard body a device may send, and the `max-resource-size` the address book reports. */
   vcardBodyMaxBytes: 3_145_728,
+  /** Days an older card version stays as a merge base. The current version always stays. */
+  versionRetentionDays: 90,
+  /** Older versions kept per card, besides the current one. */
+  versionsPerCard: 20,
 } as const;
 
 /** Secret chars shown in list UI after the prefix (`bondery_key_abc…`). */

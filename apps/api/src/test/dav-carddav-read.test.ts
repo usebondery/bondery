@@ -91,11 +91,11 @@ describe("the CardDAV read routes", () => {
         bookProps["getctag"].text,
         `https://usebondery.com/ns/sync/${state.generation}-${state.revision}`,
       );
-      assert.deepEqual(xml.propsWithStatus(bookEntry, 404)["sync-token"].name, "sync-token");
+      assert.equal(bookProps["sync-token"].text, bookProps["getctag"].text);
       const reports = bookProps["supported-report-set"].children.map(
         (report) => report.children[0]?.children[0]?.name,
       );
-      assert.deepEqual(reports, ["addressbook-multiget", "addressbook-query"]);
+      assert.deepEqual(reports, ["addressbook-multiget", "addressbook-query", "sync-collection"]);
       assert.deepEqual(
         bookProps["supported-address-data"].children.map((type) => [
           type.attributes["content-type"],

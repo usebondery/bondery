@@ -41,12 +41,12 @@ function privilege(name: string): XmlElement {
   return { name: davName("privilege"), value: xmlElements(xmlEmptyElement(davName(name))) };
 }
 
-function supportedReport(name: string): XmlElement {
+function supportedReport(name: QName): XmlElement {
   return {
     name: davName("supported-report"),
     value: xmlElements({
       name: davName("report"),
-      value: xmlElements(xmlEmptyElement(cardName(name))),
+      value: xmlElements(xmlEmptyElement(name)),
     }),
   };
 }
@@ -90,8 +90,7 @@ function homeProperties(userId: string): PropertyEntry[] {
 }
 
 /**
- * The address book. `sync-token` is left out on purpose: the `sync-collection` REPORT ships
- * after this, and a client must never see a token it cannot use. `getetag` is absent for
+ * The address book. `sync-token` and the CTag are the same string. `getetag` is absent for
  * collections.
  */
 function addressBookProperties(userId: string, ctag: string): PropertyEntry[] {
@@ -103,11 +102,13 @@ function addressBookProperties(userId: string, ctag: string): PropertyEntry[] {
     { name: davName("displayname"), value: xmlText(ADDRESS_BOOK_NAME) },
     { name: cardName("addressbook-description"), value: xmlText(ADDRESS_BOOK_DESCRIPTION) },
     { name: csName("getctag"), value: xmlText(ctag) },
+    { name: davName("sync-token"), value: xmlText(ctag) },
     {
       name: davName("supported-report-set"),
       value: xmlElements(
-        supportedReport("addressbook-multiget"),
-        supportedReport("addressbook-query"),
+        supportedReport(cardName("addressbook-multiget")),
+        supportedReport(cardName("addressbook-query")),
+        supportedReport(davName("sync-collection")),
       ),
     },
     {

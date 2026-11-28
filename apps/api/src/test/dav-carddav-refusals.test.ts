@@ -133,20 +133,15 @@ describe("the CardDAV read routes: refusals and limits", () => {
       ]);
     });
 
-    it("answers 403 with supported-report for sync-collection and other reports", async () => {
+    it("answers 403 with supported-report for other reports", async () => {
       const { device } = await dav.setup(["Ada"]);
-      for (const payload of [
-        SYNC_INITIAL,
-        '<D:version-tree xmlns:D="DAV:"><D:prop/></D:version-tree>',
-      ]) {
-        const response = await dav.send(device, "REPORT", {
-          headers: XML,
-          payload,
-          url: dav.bookUrl(device),
-        });
-        assert.equal(response.statusCode, 403);
-        assert.match(response.body, SUPPORTED_REPORT_PATTERN);
-      }
+      const response = await dav.send(device, "REPORT", {
+        headers: XML,
+        payload: '<D:version-tree xmlns:D="DAV:"><D:prop/></D:version-tree>',
+        url: dav.bookUrl(device),
+      });
+      assert.equal(response.statusCode, 403);
+      assert.match(response.body, SUPPORTED_REPORT_PATTERN);
       const onRoot = await dav.send(device, "REPORT", {
         headers: XML,
         payload: SYNC_INITIAL,

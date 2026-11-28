@@ -56,7 +56,7 @@ export async function initializeRuntime(fastify: AppFastifyInstance): Promise<Ru
   }
 
   await initSyncWakeRuntime(log, redis.clients);
-  await startJobs(log, databaseUrl);
+  await startJobs(log, { isCarddavEnabled: config.BONDERY_INFRA_CARDDAV_ENABLED }, databaseUrl);
 
   registerPoolShutdown(fastify, pool);
 
