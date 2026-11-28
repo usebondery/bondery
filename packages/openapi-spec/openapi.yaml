@@ -24951,6 +24951,21 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                carddav:
+                  devices:
+                    - clientFamily: AddressBookCore
+                      createdAt: 2026-01-15T12:00:00.000Z
+                      id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                      keyStart: bondery_dav_k9x2
+                      lastSeenAt: 2026-01-15T12:00:00.000Z
+                      lastSyncedAt: 2026-01-15T12:00:00.000Z
+                      name: Ada's iPhone
+                      pausedAt: null
+                  enabled: true
+                  maxDevices: 5
+                  serverUrl: https://api.usebondery.com/dav/
+                  username: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
               schema:
                 type: object
                 properties:
@@ -25324,6 +25339,8 @@ paths:
                   description: Display name for the device, for example the phone model
               required:
                 - name
+            example: &a4
+              name: Ada's iPhone
       security: *a2
       responses:
         "201":
@@ -25335,6 +25352,20 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                credentials:
+                  password: bondery_dav_EXAMPLEONLYnotarealpassword
+                  serverUrl: https://api.usebondery.com/dav/
+                  username: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
               schema:
                 type: object
                 properties:
@@ -25572,6 +25603,7 @@ paths:
                   description: Display name for the device, for example the phone model
               required:
                 - name
+            example: *a4
       parameters:
         - schema:
             pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
@@ -25593,6 +25625,16 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
               schema:
                 type: object
                 properties:
@@ -25957,6 +25999,16 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
               schema:
                 type: object
                 properties:
@@ -26168,6 +26220,20 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                credentials:
+                  password: bondery_dav_EXAMPLEONLYnotarealpassword
+                  serverUrl: https://api.usebondery.com/dav/
+                  username: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
               schema:
                 type: object
                 properties:

@@ -25,6 +25,13 @@ import {
   updateApiKeyLabelInputSchema,
 } from "#entities/api-keys/index.js";
 import {
+  carddavDeviceCredentialsResponseSchema,
+  carddavDeviceResponseSchema,
+  carddavSettingsResponseSchema,
+  createCarddavDeviceInputSchema,
+  updateCarddavDeviceInputSchema,
+} from "#entities/carddav/index.js";
+import {
   chatMessagesListResponseSchema,
   chatRequestSchema,
   chatSessionCreatedResponseSchema,
@@ -171,6 +178,12 @@ const RESPONSE_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "deleteContactsResponseSchema", schema: deleteContactsResponseSchema },
   { name: "deleteContactResponseSchema", schema: deleteContactResponseSchema },
   { name: "bySocialLookupResponseSchema", schema: bySocialLookupResponseSchema },
+  {
+    name: "carddavDeviceCredentialsResponseSchema",
+    schema: carddavDeviceCredentialsResponseSchema,
+  },
+  { name: "carddavDeviceResponseSchema", schema: carddavDeviceResponseSchema },
+  { name: "carddavSettingsResponseSchema", schema: carddavSettingsResponseSchema },
   { name: "linkedInDataResponseSchema", schema: linkedInDataResponseSchema },
   { name: "enrichEligibleCountResponseSchema", schema: enrichEligibleCountResponseSchema },
   { name: "enrichQueueCountResponseSchema", schema: enrichQueueCountResponseSchema },
@@ -276,11 +289,13 @@ const REQUEST_SCHEMA_EXAMPLES: OpenApiSchemaExampleEntry[] = [
   { name: "shareContactRequestSchema", schema: shareContactRequestSchema },
   { name: "feedbackFormSchema", schema: feedbackFormSchema },
   { name: "createApiKeyInputSchema", schema: createApiKeyInputSchema },
+  { name: "createCarddavDeviceInputSchema", schema: createCarddavDeviceInputSchema },
   { name: "updateApiKeyLabelInputSchema", schema: updateApiKeyLabelInputSchema },
   { name: "updateAccountInputSchema", schema: updateAccountInputSchema },
   { name: "updateImportFollowupBodySchema", schema: updateImportFollowupBodySchema },
   { name: "updateSettingsBodySchema", schema: updateSettingsBodySchema },
   { name: "updateChatSessionBodySchema", schema: updateChatSessionBodySchema },
+  { name: "updateCarddavDeviceInputSchema", schema: updateCarddavDeviceInputSchema },
   { name: "chatRequestSchema", schema: chatRequestSchema },
   { name: "syncPushRequestSchema", schema: syncPushRequestSchema },
   { name: "reminderDigestRequestSchema", schema: reminderDigestRequestSchema },

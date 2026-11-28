@@ -250,6 +250,11 @@ export const EXAMPLE_CONTACT_TAG_REQUEST = {
   tagId: EXAMPLE_TAG.id,
 };
 
+/** POST /api/me/carddav/devices and PATCH /api/me/carddav/devices/:id body. */
+export const EXAMPLE_CARDDAV_DEVICE_REQUEST = {
+  name: "Ada's iPhone",
+};
+
 /** POST /api/internal/reminder-digest body. */
 export const EXAMPLE_REMINDER_DIGEST_REQUEST = {
   targetDate: EXAMPLE_DATE,
