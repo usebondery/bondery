@@ -95,6 +95,7 @@ export function AppsCard({ apiBaseUrl, suppressMcpHashOpen }: AppsCardProps) {
           description={t("Description")}
           hideTitle
           providers={providers}
+          showCardDavProvider
           showMcpProvider
           showOAuthProviders={false}
           userIdentities={userIdentities}

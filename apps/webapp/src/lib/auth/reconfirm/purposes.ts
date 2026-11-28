@@ -9,6 +9,10 @@ const RECONFIRM_PURPOSES = [
   "create_api_key",
   "revoke_api_key",
   "revoke_mcp_consent",
+  "create_carddav_device",
+  "rotate_carddav_device",
+  "revoke_carddav_device",
+  "disconnect_carddav",
   "delete_account",
 ] as const;
 

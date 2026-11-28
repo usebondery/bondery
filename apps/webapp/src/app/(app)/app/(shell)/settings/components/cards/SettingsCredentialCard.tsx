@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIconButton } from "@bondery/mantine-next";
-import { Box, Card, Flex, Group, Text, ThemeIcon, Tooltip } from "@mantine/core";
+import { Box, Card, Flex, Group, Text, type TextProps, ThemeIcon, Tooltip } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
@@ -15,6 +15,10 @@ type SettingsCredentialCardProps = {
   iconTooltip?: string;
   label: ReactNode;
   lastUsedLabel: string;
+  /** Shown on hover over the last-used text, for example the exact date and time. */
+  lastUsedTooltip?: string;
+  /** Mantine color for the last-used text. Use `orange` to flag a stale credential. */
+  lastUsedColor?: string;
   onDelete: () => void;
   /** Phone: name and revoke, then the control, then the date. From `sm`, one row. */
   stackBelowSm?: boolean;
@@ -28,6 +32,8 @@ export function SettingsCredentialCard({
   iconTooltip,
   label,
   lastUsedLabel,
+  lastUsedTooltip,
+  lastUsedColor = "dimmed",
   onDelete,
   stackBelowSm = false,
 }: SettingsCredentialCardProps) {
@@ -53,6 +59,16 @@ export function SettingsCredentialCard({
     return deleteTooltip ? <Tooltip label={deleteTooltip}>{deleteButton}</Tooltip> : deleteButton;
   };
 
+  const renderLastUsed = ({ w }: { w: TextProps["w"] }) => {
+    const text = (
+      <Text c={lastUsedColor} size="xs" style={{ flexShrink: 0 }} truncate w={w}>
+        {lastUsedLabel}
+      </Text>
+    );
+
+    return lastUsedTooltip ? <Tooltip label={lastUsedTooltip}>{text}</Tooltip> : text;
+  };
+
   const labeledIcon = iconTooltip ? <Tooltip label={iconTooltip}>{iconNode}</Tooltip> : iconNode;
 
   if (!stackBelowSm) {
@@ -65,9 +81,7 @@ export function SettingsCredentialCard({
 
           {children}
 
-          <Text c="dimmed" size="xs" style={{ flexShrink: 0 }} truncate w={LAST_USED_COLUMN_WIDTH}>
-            {lastUsedLabel}
-          </Text>
+          {renderLastUsed({ w: LAST_USED_COLUMN_WIDTH })}
 
           {renderDeleteButton()}
         </Group>
@@ -95,15 +109,7 @@ export function SettingsCredentialCard({
           </Box>
         ) : null}
 
-        <Text
-          c="dimmed"
-          size="xs"
-          style={{ flexShrink: 0 }}
-          truncate
-          w={{ base: "auto", sm: LAST_USED_COLUMN_WIDTH }}
-        >
-          {lastUsedLabel}
-        </Text>
+        {renderLastUsed({ w: { base: "auto", sm: LAST_USED_COLUMN_WIDTH } })}
 
         <Box visibleFrom="sm">{renderDeleteButton()}</Box>
       </Flex>

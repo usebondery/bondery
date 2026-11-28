@@ -5,7 +5,7 @@ import type { OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
 import { Stack, Text } from "@mantine/core";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
-import { BrowserExtensionTile, DesktopAppTile, McpTile } from "./AppTiles";
+import { BrowserExtensionTile, CardDavTile, DesktopAppTile, McpTile } from "./AppTiles";
 import { ConnectedAccountTiles } from "./ConnectedAccountTiles";
 import type { UserIdentity } from "./socialSignInActions";
 
@@ -15,6 +15,7 @@ interface ProviderIntegrationsProps {
   hideTitle?: boolean;
   oauthProviders?: OAuthProvidersBitmap | null;
   providers: string[];
+  showCardDavProvider?: boolean;
   showExtensionProvider?: boolean;
   showMcpProvider?: boolean;
   showOAuthProviders?: boolean;
@@ -33,6 +34,7 @@ export function ProviderIntegrations({
   providers,
   userIdentities,
   oauthProviders = null,
+  showCardDavProvider = false,
   showOAuthProviders = true,
   showExtensionProvider = true,
   showMcpProvider = false,
@@ -63,11 +65,12 @@ export function ProviderIntegrations({
           userIdentities={userIdentities}
         />
       ) : null}
-      {showExtensionProvider || showPWAProvider || showMcpProvider ? (
+      {showExtensionProvider || showPWAProvider || showMcpProvider || showCardDavProvider ? (
         <TileCardGrid minCardWidth="17rem">
           {showExtensionProvider ? <BrowserExtensionTile /> : null}
           {showPWAProvider ? <DesktopAppTile /> : null}
           {showMcpProvider ? <McpTile apiBaseUrl={apiBaseUrl} /> : null}
+          {showCardDavProvider ? <CardDavTile /> : null}
         </TileCardGrid>
       ) : null}
     </Stack>

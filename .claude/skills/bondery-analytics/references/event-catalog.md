@@ -50,6 +50,7 @@ Living list of product analytics events. **Canonical names** use PostHog `catego
 | `carddav:device_rotate`            | —                                                                                     | **server** | Device password replaced                                                                                                    |
 | `carddav:device_revoke`            | —                                                                                     | **server** | Device removed                                                                                                              |
 | `carddav:disconnect_all`           | `device_count`                                                                        | **server** | Every device disconnected                                                                                                   |
+| `carddav:profile_download`         | `client_platform`: `iphone_ipad` \| `mac`                                             | client     | Apple setup profile saved in the browser (no password, no host)                                                             |
 
 ### `activation_type` values
 
