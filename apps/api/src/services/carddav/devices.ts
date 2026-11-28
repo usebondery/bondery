@@ -232,18 +232,28 @@ export async function deleteCarddavDevice(ctx: DomainContext, deviceId: string):
   await captureProductEvent(ctx, "carddav:device_revoke");
 }
 
-/** Clears the mass-change guard pause so the device can write again. */
+/**
+ * Clears the mass-change guard pause so the device can write again. It also clears the device's
+ * guard rows. The counts that caused the pause are still inside the window, so without this the
+ * next write would pause the device again at once.
+ */
 export async function resumeCarddavDevice(
   ctx: DomainContext,
   deviceId: string,
 ): Promise<CarddavDevice> {
   const { user } = ctx;
 
-  const updated = await prisma.carddavDevice.updateMany({
-    data: { pausedAt: null },
-    where: { id: deviceId, userId: user.id },
+  const resumed = await prisma.$transaction(async (tx) => {
+    const updated = await tx.carddavDevice.updateMany({
+      data: { pausedAt: null },
+      where: { id: deviceId, userId: user.id },
+    });
+    if (updated.count > 0) {
+      await tx.carddavDeviceWrite.deleteMany({ where: { deviceId } });
+    }
+    return updated.count > 0;
   });
-  if (updated.count === 0) {
+  if (!resumed) {
     throw deviceNotFound();
   }
 

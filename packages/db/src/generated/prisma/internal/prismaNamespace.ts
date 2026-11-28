@@ -407,6 +407,7 @@ export const ModelName = {
   CarddavCard: 'CarddavCard',
   CarddavCardVersion: 'CarddavCardVersion',
   CarddavDevice: 'CarddavDevice',
+  CarddavDeviceWrite: 'CarddavDeviceWrite',
   PeopleVcardExtras: 'PeopleVcardExtras',
   Group: 'Group',
   PeopleGroup: 'PeopleGroup',
@@ -462,7 +463,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "carddavAddressBook" | "carddavCard" | "carddavCardVersion" | "carddavDevice" | "peopleVcardExtras" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
+    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "carddavAddressBook" | "carddavCard" | "carddavCardVersion" | "carddavDevice" | "carddavDeviceWrite" | "peopleVcardExtras" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1203,6 +1204,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CarddavDeviceCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CarddavDeviceCountAggregateOutputType> | number
+        }
+      }
+    }
+    CarddavDeviceWrite: {
+      payload: Prisma.$CarddavDeviceWritePayload<ExtArgs>
+      fields: Prisma.CarddavDeviceWriteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CarddavDeviceWriteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CarddavDeviceWriteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>
+        }
+        findFirst: {
+          args: Prisma.CarddavDeviceWriteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CarddavDeviceWriteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>
+        }
+        findMany: {
+          args: Prisma.CarddavDeviceWriteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>[]
+        }
+        create: {
+          args: Prisma.CarddavDeviceWriteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>
+        }
+        createMany: {
+          args: Prisma.CarddavDeviceWriteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CarddavDeviceWriteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>[]
+        }
+        delete: {
+          args: Prisma.CarddavDeviceWriteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>
+        }
+        update: {
+          args: Prisma.CarddavDeviceWriteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>
+        }
+        deleteMany: {
+          args: Prisma.CarddavDeviceWriteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CarddavDeviceWriteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CarddavDeviceWriteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>[]
+        }
+        upsert: {
+          args: Prisma.CarddavDeviceWriteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CarddavDeviceWritePayload>
+        }
+        aggregate: {
+          args: Prisma.CarddavDeviceWriteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCarddavDeviceWrite>
+        }
+        groupBy: {
+          args: Prisma.CarddavDeviceWriteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CarddavDeviceWriteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CarddavDeviceWriteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CarddavDeviceWriteCountAggregateOutputType> | number
         }
       }
     }
@@ -4365,6 +4440,16 @@ export const CarddavDeviceScalarFieldEnum = {
 export type CarddavDeviceScalarFieldEnum = (typeof CarddavDeviceScalarFieldEnum)[keyof typeof CarddavDeviceScalarFieldEnum]
 
 
+export const CarddavDeviceWriteScalarFieldEnum = {
+  id: 'id',
+  deviceId: 'deviceId',
+  kind: 'kind',
+  createdAt: 'createdAt'
+} as const
+
+export type CarddavDeviceWriteScalarFieldEnum = (typeof CarddavDeviceWriteScalarFieldEnum)[keyof typeof CarddavDeviceWriteScalarFieldEnum]
+
+
 export const PeopleVcardExtrasScalarFieldEnum = {
   personId: 'personId',
   userId: 'userId',
@@ -5376,6 +5461,7 @@ export type GlobalOmitConfig = {
   carddavCard?: Prisma.CarddavCardOmit
   carddavCardVersion?: Prisma.CarddavCardVersionOmit
   carddavDevice?: Prisma.CarddavDeviceOmit
+  carddavDeviceWrite?: Prisma.CarddavDeviceWriteOmit
   peopleVcardExtras?: Prisma.PeopleVcardExtrasOmit
   group?: Prisma.GroupOmit
   peopleGroup?: Prisma.PeopleGroupOmit

@@ -61,6 +61,7 @@ export const ModelName = {
   CarddavCard: 'CarddavCard',
   CarddavCardVersion: 'CarddavCardVersion',
   CarddavDevice: 'CarddavDevice',
+  CarddavDeviceWrite: 'CarddavDeviceWrite',
   PeopleVcardExtras: 'PeopleVcardExtras',
   Group: 'Group',
   PeopleGroup: 'PeopleGroup',
@@ -277,6 +278,16 @@ export const CarddavDeviceScalarFieldEnum = {
 } as const
 
 export type CarddavDeviceScalarFieldEnum = (typeof CarddavDeviceScalarFieldEnum)[keyof typeof CarddavDeviceScalarFieldEnum]
+
+
+export const CarddavDeviceWriteScalarFieldEnum = {
+  id: 'id',
+  deviceId: 'deviceId',
+  kind: 'kind',
+  createdAt: 'createdAt'
+} as const
+
+export type CarddavDeviceWriteScalarFieldEnum = (typeof CarddavDeviceWriteScalarFieldEnum)[keyof typeof CarddavDeviceWriteScalarFieldEnum]
 
 
 export const PeopleVcardExtrasScalarFieldEnum = {

@@ -81,6 +81,14 @@ export const CARDDAV_KEY_PREFIX = "bondery_dav_" as const;
 export const CARDDAV_LIMITS = {
   /** Longest device name, also the Better Auth key name limit. */
   deviceNameMaxLength: 100,
+  /** Mass-change guard: deletes from one device in the window that pause it. */
+  guardMaxDeletes: 20,
+  /** Mass-change guard: creates plus edits from one device in the window that pause it. */
+  guardMaxWrites: 200,
+  /** `Retry-After` a paused device gets. The user resumes it sooner in Settings. */
+  guardRetryAfterSeconds: 3600,
+  /** Mass-change guard: minutes the counts look back. */
+  guardWindowMinutes: 10,
   /** Connected devices per user. Each device owns one key. */
   maxDevicesPerUser: 5,
   /** Opaque (group) cards per address book. */

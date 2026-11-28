@@ -241,6 +241,7 @@ export type CarddavDeviceWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"CarddavDevice"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   apiKey?: Prisma.XOR<Prisma.ApikeyScalarRelationFilter, Prisma.ApikeyWhereInput>
+  writes?: Prisma.CarddavDeviceWriteListRelationFilter
 }
 
 export type CarddavDeviceOrderByWithRelationInput = {
@@ -258,6 +259,7 @@ export type CarddavDeviceOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   apiKey?: Prisma.ApikeyOrderByWithRelationInput
+  writes?: Prisma.CarddavDeviceWriteOrderByRelationAggregateInput
 }
 
 export type CarddavDeviceWhereUniqueInput = Prisma.AtLeast<{
@@ -278,6 +280,7 @@ export type CarddavDeviceWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"CarddavDevice"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   apiKey?: Prisma.XOR<Prisma.ApikeyScalarRelationFilter, Prisma.ApikeyWhereInput>
+  writes?: Prisma.CarddavDeviceWriteListRelationFilter
 }, "id" | "apiKeyId">
 
 export type CarddavDeviceOrderByWithAggregationInput = {
@@ -329,6 +332,7 @@ export type CarddavDeviceCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCarddavDevicesInput
   apiKey: Prisma.ApikeyCreateNestedOneWithoutCarddavDeviceInput
+  writes?: Prisma.CarddavDeviceWriteCreateNestedManyWithoutDeviceInput
 }
 
 export type CarddavDeviceUncheckedCreateInput = {
@@ -344,6 +348,7 @@ export type CarddavDeviceUncheckedCreateInput = {
   pausedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  writes?: Prisma.CarddavDeviceWriteUncheckedCreateNestedManyWithoutDeviceInput
 }
 
 export type CarddavDeviceUpdateInput = {
@@ -359,6 +364,7 @@ export type CarddavDeviceUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCarddavDevicesNestedInput
   apiKey?: Prisma.ApikeyUpdateOneRequiredWithoutCarddavDeviceNestedInput
+  writes?: Prisma.CarddavDeviceWriteUpdateManyWithoutDeviceNestedInput
 }
 
 export type CarddavDeviceUncheckedUpdateInput = {
@@ -374,6 +380,7 @@ export type CarddavDeviceUncheckedUpdateInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  writes?: Prisma.CarddavDeviceWriteUncheckedUpdateManyWithoutDeviceNestedInput
 }
 
 export type CarddavDeviceCreateManyInput = {
@@ -474,6 +481,11 @@ export type CarddavDeviceMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type CarddavDeviceScalarRelationFilter = {
+  is?: Prisma.CarddavDeviceWhereInput
+  isNot?: Prisma.CarddavDeviceWhereInput
+}
+
 export type CarddavDeviceNullableScalarRelationFilter = {
   is?: Prisma.CarddavDeviceWhereInput | null
   isNot?: Prisma.CarddavDeviceWhereInput | null
@@ -521,6 +533,20 @@ export type CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.CarddavDeviceScalarWhereInput | Prisma.CarddavDeviceScalarWhereInput[]
 }
 
+export type CarddavDeviceCreateNestedOneWithoutWritesInput = {
+  create?: Prisma.XOR<Prisma.CarddavDeviceCreateWithoutWritesInput, Prisma.CarddavDeviceUncheckedCreateWithoutWritesInput>
+  connectOrCreate?: Prisma.CarddavDeviceCreateOrConnectWithoutWritesInput
+  connect?: Prisma.CarddavDeviceWhereUniqueInput
+}
+
+export type CarddavDeviceUpdateOneRequiredWithoutWritesNestedInput = {
+  create?: Prisma.XOR<Prisma.CarddavDeviceCreateWithoutWritesInput, Prisma.CarddavDeviceUncheckedCreateWithoutWritesInput>
+  connectOrCreate?: Prisma.CarddavDeviceCreateOrConnectWithoutWritesInput
+  upsert?: Prisma.CarddavDeviceUpsertWithoutWritesInput
+  connect?: Prisma.CarddavDeviceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CarddavDeviceUpdateToOneWithWhereWithoutWritesInput, Prisma.CarddavDeviceUpdateWithoutWritesInput>, Prisma.CarddavDeviceUncheckedUpdateWithoutWritesInput>
+}
+
 export type CarddavDeviceCreateNestedOneWithoutApiKeyInput = {
   create?: Prisma.XOR<Prisma.CarddavDeviceCreateWithoutApiKeyInput, Prisma.CarddavDeviceUncheckedCreateWithoutApiKeyInput>
   connectOrCreate?: Prisma.CarddavDeviceCreateOrConnectWithoutApiKeyInput
@@ -565,6 +591,7 @@ export type CarddavDeviceCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKey: Prisma.ApikeyCreateNestedOneWithoutCarddavDeviceInput
+  writes?: Prisma.CarddavDeviceWriteCreateNestedManyWithoutDeviceInput
 }
 
 export type CarddavDeviceUncheckedCreateWithoutUserInput = {
@@ -579,6 +606,7 @@ export type CarddavDeviceUncheckedCreateWithoutUserInput = {
   pausedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  writes?: Prisma.CarddavDeviceWriteUncheckedCreateNestedManyWithoutDeviceInput
 }
 
 export type CarddavDeviceCreateOrConnectWithoutUserInput = {
@@ -625,6 +653,82 @@ export type CarddavDeviceScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"CarddavDevice"> | Date | string
 }
 
+export type CarddavDeviceCreateWithoutWritesInput = {
+  id?: string
+  name: string
+  clientFamily?: string | null
+  vcardVersion?: string
+  userAgent?: string | null
+  lastSeenAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
+  pausedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCarddavDevicesInput
+  apiKey: Prisma.ApikeyCreateNestedOneWithoutCarddavDeviceInput
+}
+
+export type CarddavDeviceUncheckedCreateWithoutWritesInput = {
+  id?: string
+  userId: string
+  apiKeyId: string
+  name: string
+  clientFamily?: string | null
+  vcardVersion?: string
+  userAgent?: string | null
+  lastSeenAt?: Date | string | null
+  lastSyncedAt?: Date | string | null
+  pausedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CarddavDeviceCreateOrConnectWithoutWritesInput = {
+  where: Prisma.CarddavDeviceWhereUniqueInput
+  create: Prisma.XOR<Prisma.CarddavDeviceCreateWithoutWritesInput, Prisma.CarddavDeviceUncheckedCreateWithoutWritesInput>
+}
+
+export type CarddavDeviceUpsertWithoutWritesInput = {
+  update: Prisma.XOR<Prisma.CarddavDeviceUpdateWithoutWritesInput, Prisma.CarddavDeviceUncheckedUpdateWithoutWritesInput>
+  create: Prisma.XOR<Prisma.CarddavDeviceCreateWithoutWritesInput, Prisma.CarddavDeviceUncheckedCreateWithoutWritesInput>
+  where?: Prisma.CarddavDeviceWhereInput
+}
+
+export type CarddavDeviceUpdateToOneWithWhereWithoutWritesInput = {
+  where?: Prisma.CarddavDeviceWhereInput
+  data: Prisma.XOR<Prisma.CarddavDeviceUpdateWithoutWritesInput, Prisma.CarddavDeviceUncheckedUpdateWithoutWritesInput>
+}
+
+export type CarddavDeviceUpdateWithoutWritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  clientFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vcardVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCarddavDevicesNestedInput
+  apiKey?: Prisma.ApikeyUpdateOneRequiredWithoutCarddavDeviceNestedInput
+}
+
+export type CarddavDeviceUncheckedUpdateWithoutWritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  apiKeyId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  clientFamily?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vcardVersion?: Prisma.StringFieldUpdateOperationsInput | string
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type CarddavDeviceCreateWithoutApiKeyInput = {
   id?: string
   name: string
@@ -637,6 +741,7 @@ export type CarddavDeviceCreateWithoutApiKeyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCarddavDevicesInput
+  writes?: Prisma.CarddavDeviceWriteCreateNestedManyWithoutDeviceInput
 }
 
 export type CarddavDeviceUncheckedCreateWithoutApiKeyInput = {
@@ -651,6 +756,7 @@ export type CarddavDeviceUncheckedCreateWithoutApiKeyInput = {
   pausedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  writes?: Prisma.CarddavDeviceWriteUncheckedCreateNestedManyWithoutDeviceInput
 }
 
 export type CarddavDeviceCreateOrConnectWithoutApiKeyInput = {
@@ -681,6 +787,7 @@ export type CarddavDeviceUpdateWithoutApiKeyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCarddavDevicesNestedInput
+  writes?: Prisma.CarddavDeviceWriteUpdateManyWithoutDeviceNestedInput
 }
 
 export type CarddavDeviceUncheckedUpdateWithoutApiKeyInput = {
@@ -695,6 +802,7 @@ export type CarddavDeviceUncheckedUpdateWithoutApiKeyInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  writes?: Prisma.CarddavDeviceWriteUncheckedUpdateManyWithoutDeviceNestedInput
 }
 
 export type CarddavDeviceCreateManyUserInput = {
@@ -723,6 +831,7 @@ export type CarddavDeviceUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKey?: Prisma.ApikeyUpdateOneRequiredWithoutCarddavDeviceNestedInput
+  writes?: Prisma.CarddavDeviceWriteUpdateManyWithoutDeviceNestedInput
 }
 
 export type CarddavDeviceUncheckedUpdateWithoutUserInput = {
@@ -737,6 +846,7 @@ export type CarddavDeviceUncheckedUpdateWithoutUserInput = {
   pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  writes?: Prisma.CarddavDeviceWriteUncheckedUpdateManyWithoutDeviceNestedInput
 }
 
 export type CarddavDeviceUncheckedUpdateManyWithoutUserInput = {
@@ -754,6 +864,35 @@ export type CarddavDeviceUncheckedUpdateManyWithoutUserInput = {
 }
 
 
+/**
+ * Count Type CarddavDeviceCountOutputType
+ */
+
+export type CarddavDeviceCountOutputType = {
+  writes: number
+}
+
+export type CarddavDeviceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  writes?: boolean | CarddavDeviceCountOutputTypeCountWritesArgs
+}
+
+/**
+ * CarddavDeviceCountOutputType without action
+ */
+export type CarddavDeviceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CarddavDeviceCountOutputType
+   */
+  select?: Prisma.CarddavDeviceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CarddavDeviceCountOutputType without action
+ */
+export type CarddavDeviceCountOutputTypeCountWritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CarddavDeviceWriteWhereInput
+}
+
 
 export type CarddavDeviceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -770,6 +909,8 @@ export type CarddavDeviceSelect<ExtArgs extends runtime.Types.Extensions.Interna
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   apiKey?: boolean | Prisma.ApikeyDefaultArgs<ExtArgs>
+  writes?: boolean | Prisma.CarddavDevice$writesArgs<ExtArgs>
+  _count?: boolean | Prisma.CarddavDeviceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carddavDevice"]>
 
 export type CarddavDeviceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -825,6 +966,8 @@ export type CarddavDeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type CarddavDeviceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   apiKey?: boolean | Prisma.ApikeyDefaultArgs<ExtArgs>
+  writes?: boolean | Prisma.CarddavDevice$writesArgs<ExtArgs>
+  _count?: boolean | Prisma.CarddavDeviceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CarddavDeviceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -840,6 +983,7 @@ export type $CarddavDevicePayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     apiKey: Prisma.$ApikeyPayload<ExtArgs>
+    writes: Prisma.$CarddavDeviceWritePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1256,6 +1400,7 @@ export interface Prisma__CarddavDeviceClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   apiKey<T extends Prisma.ApikeyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApikeyDefaultArgs<ExtArgs>>): Prisma.Prisma__ApikeyClient<runtime.Types.Result.GetResult<Prisma.$ApikeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  writes<T extends Prisma.CarddavDevice$writesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CarddavDevice$writesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarddavDeviceWritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1695,6 +1840,30 @@ export type CarddavDeviceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many CarddavDevices to delete.
    */
   limit?: number
+}
+
+/**
+ * CarddavDevice.writes
+ */
+export type CarddavDevice$writesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CarddavDeviceWrite
+   */
+  select?: Prisma.CarddavDeviceWriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CarddavDeviceWrite
+   */
+  omit?: Prisma.CarddavDeviceWriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CarddavDeviceWriteInclude<ExtArgs> | null
+  where?: Prisma.CarddavDeviceWriteWhereInput
+  orderBy?: Prisma.CarddavDeviceWriteOrderByWithRelationInput | Prisma.CarddavDeviceWriteOrderByWithRelationInput[]
+  cursor?: Prisma.CarddavDeviceWriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CarddavDeviceWriteScalarFieldEnum | Prisma.CarddavDeviceWriteScalarFieldEnum[]
 }
 
 /**

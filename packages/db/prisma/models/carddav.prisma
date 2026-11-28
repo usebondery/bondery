@@ -109,8 +109,25 @@ model CarddavDevice {
   createdAt     DateTime  @default(now()) @map("created_at")
   updatedAt     DateTime  @updatedAt @map("updated_at")
 
+  writes CarddavDeviceWrite[]
+
   @@index([userId])
   @@map("carddav_devices")
+}
+
+/// One row per device create, edit or delete. The mass-change guard counts the rows of the last
+/// window. The table lives in Postgres, not Redis, so the guard cannot fail open. The nightly job
+/// deletes rows older than a day.
+model CarddavDeviceWrite {
+  id        String        @id @default(uuid()) @db.Uuid
+  deviceId  String        @map("device_id") @db.Uuid
+  device    CarddavDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  /// create, edit or delete. A CHECK constraint in the migration enforces the set.
+  kind      String
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([deviceId, createdAt])
+  @@map("carddav_device_writes")
 }
 
 /// vCard properties that Bondery does not map, kept so a device round trip loses nothing. A

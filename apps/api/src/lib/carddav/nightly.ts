@@ -4,9 +4,12 @@ import { AddressBookLockTimeoutError } from "./address-book-lock.js";
 import { repairCardDrift } from "./drift-repair.js";
 import { pruneCardVersions, pruneTombstones } from "./prune.js";
 import { reconcileUntilDone } from "./reconcile-until-done.js";
+import { pruneDeviceWrites } from "./write-guard.js";
 
 /** What one nightly run did, summed over all users. Holds counts only, no personal data. */
 interface NightlySummary {
+  /** Mass-change guard rows deleted. */
+  deviceWritesPruned: number;
   /** Cards the drift repair wrote. A healthy system reports 0. */
   drift: number;
   /** Users whose work threw. The run went on with the next user. */
@@ -62,6 +65,7 @@ async function runCarddavNightly(log: FastifyBaseLogger): Promise<NightlySummary
   const startedAt = Date.now();
   const userIds = await listUsersWithDevices();
   const summary: NightlySummary = {
+    deviceWritesPruned: await pruneDeviceWrites(prisma),
     drift: 0,
     failed: 0,
     skipped: 0,

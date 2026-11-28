@@ -79,6 +79,13 @@ export type CarddavCardVersion = Prisma.CarddavCardVersionModel
  */
 export type CarddavDevice = Prisma.CarddavDeviceModel
 /**
+ * Model CarddavDeviceWrite
+ * One row per device create, edit or delete. The mass-change guard counts the rows of the last
+ * window. The table lives in Postgres, not Redis, so the guard cannot fail open. The nightly job
+ * deletes rows older than a day.
+ */
+export type CarddavDeviceWrite = Prisma.CarddavDeviceWriteModel
+/**
  * Model PeopleVcardExtras
  * vCard properties that Bondery does not map, kept so a device round trip loses nothing. A
  * separate table keeps this blob out of the mobile `row_data` payload. The extras belong to the

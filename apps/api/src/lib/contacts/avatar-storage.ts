@@ -70,12 +70,24 @@ export async function uploadContactAvatarFile(
   buffer: Buffer,
   _contentType: string,
 ): Promise<void> {
+  const normalized = await normalizeImageToJpeg(buffer, { maxEdge: AVATAR_IMAGE_MAX_EDGE });
+  await storeNormalizedAvatarFile(userId, contactId, normalized);
+}
+
+/**
+ * Write an avatar JPEG that `normalizeImageToJpeg` already produced to the standard avatar path.
+ * Callers that must tell a bad image from a storage failure normalize first, then call this.
+ */
+export async function storeNormalizedAvatarFile(
+  userId: string,
+  contactId: string,
+  normalizedJpeg: Buffer,
+): Promise<void> {
   const fileName = getContactAvatarStoragePath(userId, contactId);
   const storage = getStorage();
-  const normalized = await normalizeImageToJpeg(buffer, { maxEdge: AVATAR_IMAGE_MAX_EDGE });
 
   await storage.delete(AVATARS_BUCKET, fileName);
-  await storage.put(AVATARS_BUCKET, fileName, normalized, { contentType: "image/jpeg" });
+  await storage.put(AVATARS_BUCKET, fileName, normalizedJpeg, { contentType: "image/jpeg" });
 }
 
 export async function areContactAvatarFilesIdentical(
