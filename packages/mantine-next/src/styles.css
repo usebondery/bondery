@@ -25,6 +25,39 @@
   block-size: 100%;
 }
 
+/* Numbered steps: a plain ordered list with its own markers. */
+.numberedSteps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.numberedStep {
+  min-inline-size: 0;
+}
+
+.numberedStepBody {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* Store badge: the store's artwork as a button. Keyboard focus gets a ring, and the press
+   feel comes from `button-scale-effect`. */
+.storeBadgeButton {
+  display: inline-block;
+  line-height: 0;
+  border-radius: var(--mantine-radius-md);
+}
+
+.storeBadgeButton img {
+  display: block;
+}
+
+.storeBadgeButton:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
 .pressableCard:hover .pressableCardSurface {
   background: var(--mantine-primary-color-light);
   border-color: var(--mantine-primary-color-filled);

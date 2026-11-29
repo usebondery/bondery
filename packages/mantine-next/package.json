@@ -169,6 +169,12 @@
       "node": "./dist/Notifications/index.js",
       "types": "./src/Notifications/index.ts"
     },
+    "./NumberedSteps": {
+      "default": "./dist/NumberedSteps/index.js",
+      "import": "./dist/NumberedSteps/index.js",
+      "node": "./dist/NumberedSteps/index.js",
+      "types": "./src/NumberedSteps/index.ts"
+    },
     "./PeopleMultiPickerInput": {
       "default": "./dist/PeopleMultiPickerInput/index.js",
       "import": "./dist/PeopleMultiPickerInput/index.js",
@@ -204,6 +210,12 @@
       "import": "./dist/SearchTrigger/index.js",
       "node": "./dist/SearchTrigger/index.js",
       "types": "./src/SearchTrigger/index.ts"
+    },
+    "./StoreBadgeButton": {
+      "default": "./dist/StoreBadgeButton/index.js",
+      "import": "./dist/StoreBadgeButton/index.js",
+      "node": "./dist/StoreBadgeButton/index.js",
+      "types": "./src/StoreBadgeButton/index.ts"
     },
     "./ThemePicker": {
       "default": "./dist/ThemePicker/index.js",
@@ -601,6 +613,24 @@
       "node": "./dist/Notifications/warningNotificationTemplate.js",
       "types": "./src/Notifications/warningNotificationTemplate.ts"
     },
+    "./NumberedSteps/NumberedSteps": {
+      "default": "./dist/NumberedSteps/NumberedSteps.js",
+      "import": "./dist/NumberedSteps/NumberedSteps.js",
+      "node": "./dist/NumberedSteps/NumberedSteps.js",
+      "types": "./src/NumberedSteps/NumberedSteps.tsx"
+    },
+    "./NumberedSteps/markerFontSize": {
+      "default": "./dist/NumberedSteps/markerFontSize.js",
+      "import": "./dist/NumberedSteps/markerFontSize.js",
+      "node": "./dist/NumberedSteps/markerFontSize.js",
+      "types": "./src/NumberedSteps/markerFontSize.ts"
+    },
+    "./NumberedSteps/numberedSteps.test": {
+      "default": "./dist/NumberedSteps/numberedSteps.test.js",
+      "import": "./dist/NumberedSteps/numberedSteps.test.js",
+      "node": "./dist/NumberedSteps/numberedSteps.test.js",
+      "types": "./src/NumberedSteps/numberedSteps.test.ts"
+    },
     "./PeopleMultiPickerInput/PeopleMultiPickerInput": {
       "default": "./dist/PeopleMultiPickerInput/PeopleMultiPickerInput.js",
       "import": "./dist/PeopleMultiPickerInput/PeopleMultiPickerInput.js",
@@ -654,6 +684,36 @@
       "import": "./dist/SearchTrigger/SearchTrigger.js",
       "node": "./dist/SearchTrigger/SearchTrigger.js",
       "types": "./src/SearchTrigger/SearchTrigger.tsx"
+    },
+    "./StoreBadgeButton/FDroidButton": {
+      "default": "./dist/StoreBadgeButton/FDroidButton.js",
+      "import": "./dist/StoreBadgeButton/FDroidButton.js",
+      "node": "./dist/StoreBadgeButton/FDroidButton.js",
+      "types": "./src/StoreBadgeButton/FDroidButton.tsx"
+    },
+    "./StoreBadgeButton/GooglePlayButton": {
+      "default": "./dist/StoreBadgeButton/GooglePlayButton.js",
+      "import": "./dist/StoreBadgeButton/GooglePlayButton.js",
+      "node": "./dist/StoreBadgeButton/GooglePlayButton.js",
+      "types": "./src/StoreBadgeButton/GooglePlayButton.tsx"
+    },
+    "./StoreBadgeButton/StoreBadgeLink": {
+      "default": "./dist/StoreBadgeButton/StoreBadgeLink.js",
+      "import": "./dist/StoreBadgeButton/StoreBadgeLink.js",
+      "node": "./dist/StoreBadgeButton/StoreBadgeLink.js",
+      "types": "./src/StoreBadgeButton/StoreBadgeLink.tsx"
+    },
+    "./StoreBadgeButton/badgeWidth": {
+      "default": "./dist/StoreBadgeButton/badgeWidth.js",
+      "import": "./dist/StoreBadgeButton/badgeWidth.js",
+      "node": "./dist/StoreBadgeButton/badgeWidth.js",
+      "types": "./src/StoreBadgeButton/badgeWidth.ts"
+    },
+    "./StoreBadgeButton/storeBadgeButtons.test": {
+      "default": "./dist/StoreBadgeButton/storeBadgeButtons.test.js",
+      "import": "./dist/StoreBadgeButton/storeBadgeButtons.test.js",
+      "node": "./dist/StoreBadgeButton/storeBadgeButtons.test.js",
+      "types": "./src/StoreBadgeButton/storeBadgeButtons.test.ts"
     },
     "./ThemePicker/ThemePicker": {
       "default": "./dist/ThemePicker/ThemePicker.js",

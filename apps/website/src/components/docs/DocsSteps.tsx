@@ -1,5 +1,9 @@
-import { Group, ThemeIcon } from "@mantine/core";
+import { NumberedStepMarker } from "@bondery/mantine-next";
+import { Group } from "@mantine/core";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+
+/** Mantine `xl` ThemeIcon size. `--docs-step-marker` in `docs.css` must match it. */
+const DOCS_MARKER_SIZE_PX = 44;
 
 type DocsStepProps = {
   children: ReactNode;
@@ -28,9 +32,8 @@ export function DocsStep({ children, index }: DocsStepProps) {
     <li className="docsStep">
       <Group align="flex-start" gap="sm" wrap="nowrap">
         {typeof index === "number" ? (
-          <ThemeIcon radius="xl" size="xl" variant="light">
-            {index}
-          </ThemeIcon>
+          // The docs keep their large light marker. `docs.css` sizes the connector to it.
+          <NumberedStepMarker number={index} size={DOCS_MARKER_SIZE_PX} variant="light" />
         ) : null}
         <div className="docsStepBody docsRhythm">{children}</div>
       </Group>

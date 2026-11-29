@@ -37,3 +37,12 @@ Third-party marks show a platform or app next to a setup step. Each source SVG i
 - `thunderbird.svg`: Thunderbird logo, from dashboardicons.com (homarr-labs/dashboard-icons). Thunderbird is a trademark of the Mozilla Foundation. Bondery is not affiliated with or endorsed by Mozilla. The blue artwork reads on both themes.
 
 Use a mark only to name the app or platform it stands for.
+
+## Store badges (`src/assets/store-badges`)
+
+The "Get it on" badges link to an app's page in a store. `pnpm run generate:store-badges` embeds each source SVG, unchanged, in `storeBadges.generated.ts`. The script refuses a file with a script, an event handler, an embedded raster image or an external reference. English badges only.
+
+- `google-play.svg`: "Get it on Google Play" badge, from Wikimedia Commons (`Google_Play_Store_badge_EN.svg`, public domain as a text logo). Google Play and the Google Play logo are trademarks of Google LLC. Bondery is not affiliated with or endorsed by Google. Follow the Google Play badge guidelines: do not change the artwork, leave clear space around it, and link it to the app's Play Store page.
+- `f-droid.svg`: "Get it on F-Droid" badge, from Wikimedia Commons (`Get it on F-Droid (material design).svg`) by relan, licensed CC BY-SA 3.0. The file is unchanged. F-Droid is a trademark of F-Droid Limited. Bondery is not affiliated with or endorsed by F-Droid.
+
+Use a badge only to link to the app it names, in the app's own store.

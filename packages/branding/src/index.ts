@@ -39,12 +39,16 @@ export {
   BrandIcon,
   type BrandIconProps,
 } from "#react/index.js";
-
 export {
   BRAND_SPACING_PX,
   BRAND_SPACING_REM,
   type BrandSpacingSize,
 } from "#spacing.js";
+export {
+  STORE_BADGES,
+  type StoreBadge,
+  type StoreBadgeName,
+} from "#storeBadges.generated.js";
 export {
   BRAND_FONT_FAMILY,
   BRAND_LOGOTYPE_FONT_WEIGHT,

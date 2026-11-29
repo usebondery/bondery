@@ -166,6 +166,12 @@
       "node": "./dist/spacing.test.js",
       "types": "./src/spacing.test.ts"
     },
+    "./storeBadges.generated": {
+      "default": "./dist/storeBadges.generated.js",
+      "import": "./dist/storeBadges.generated.js",
+      "node": "./dist/storeBadges.generated.js",
+      "types": "./src/storeBadges.generated.ts"
+    },
     "./typography": {
       "default": "./dist/typography.js",
       "import": "./dist/typography.js",
@@ -207,6 +213,7 @@
     "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs branding",
     "generate:brand-marks": "tsx scripts/generate-brand-marks.ts",
     "generate:brand-icons": "tsx scripts/generate-brand-icons.ts",
+    "generate:store-badges": "tsx scripts/generate-store-badges.ts",
     "test": "tsx --test src/**/*.test.ts"
   },
   "type": "module",

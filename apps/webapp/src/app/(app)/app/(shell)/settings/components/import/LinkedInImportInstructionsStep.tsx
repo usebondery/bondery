@@ -1,7 +1,7 @@
 "use client";
 
-import { ModalFooter } from "@bondery/mantine-next";
-import { Alert, Anchor, Divider, Group, Paper, Stack, Text, ThemeIcon } from "@mantine/core";
+import { ModalFooter, NumberedSteps } from "@bondery/mantine-next";
+import { Alert, Anchor, Divider, Paper, Stack, Text } from "@mantine/core";
 import { IconArrowLeft, IconFileZip } from "@tabler/icons-react";
 
 interface LinkedInImportInstructionsStepProps {
@@ -49,41 +49,31 @@ export function LinkedInImportInstructionsStep({
             {instructionsTitle}
           </Text>
           <Divider />
-          <Group align="center" gap="sm" wrap="nowrap">
-            <ThemeIcon
-              color="blue"
-              radius="xl"
-              size={22}
-              style={{ flexShrink: 0 }}
-              variant="filled"
-            >
-              <Text component="span" fw={700} lh={1} size="xs">
-                {1}
-              </Text>
-            </ThemeIcon>
-            <Text size="sm">
-              {instructionStep1Prefix}{" "}
-              <Anchor href={instructionStep1LinkHref} rel="noopener noreferrer" target="_blank">
-                {instructionStep1LinkLabel}
-              </Anchor>
-            </Text>
-          </Group>
-          {numberedSteps.map(({ number, text }) => (
-            <Group align="center" gap="sm" key={text} wrap="nowrap">
-              <ThemeIcon
-                color="blue"
-                radius="xl"
-                size={22}
-                style={{ flexShrink: 0 }}
-                variant="filled"
-              >
-                <Text component="span" fw={700} lh={1} size="xs">
-                  {number}
-                </Text>
-              </ThemeIcon>
-              <Text size="sm">{text}</Text>
-            </Group>
-          ))}
+          <NumberedSteps
+            color="blue"
+            steps={[
+              {
+                content: (
+                  <Text size="sm">
+                    {instructionStep1Prefix}{" "}
+                    <Anchor
+                      href={instructionStep1LinkHref}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {instructionStep1LinkLabel}
+                    </Anchor>
+                  </Text>
+                ),
+                id: "open-export-page",
+              },
+              ...numberedSteps.map(({ number, text: stepText }) => ({
+                content: stepText,
+                id: stepText,
+                number,
+              })),
+            ]}
+          />
         </Stack>
       </Paper>
 

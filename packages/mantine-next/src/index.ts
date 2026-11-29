@@ -123,6 +123,13 @@ export {
   type WarningNotificationTemplateProps,
   warningNotificationTemplate,
 } from "#Notifications/index.js";
+export {
+  type NumberedStep,
+  NumberedStepMarker,
+  type NumberedStepMarkerProps,
+  NumberedSteps,
+  type NumberedStepsProps,
+} from "#NumberedSteps/index.js";
 export { ActionIconLink, type ActionIconLinkProps } from "#nextjs/ActionIconLink/index.js";
 export { AnchorLink, type AnchorLinkProps } from "#nextjs/AnchorLink/index.js";
 export {
@@ -181,6 +188,11 @@ export {
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
 export { QrCode, type QrCodeProps } from "#QrCode/index.js";
 export { SearchTrigger, type SearchTriggerProps } from "#SearchTrigger/index.js";
+export {
+  FDroidButton,
+  GooglePlayButton,
+  type StoreBadgeButtonProps,
+} from "#StoreBadgeButton/index.js";
 export { ThemePicker, type ThemePickerProps, type ThemePreference } from "#ThemePicker/index.js";
 export {
   SUCCESS_TONE_STYLE,
