@@ -2,6 +2,7 @@
  * Pull dev-only secrets from Infisical into local tool config files.
  *
  *   pnpm run env:pull:dev
+ *   pnpm run env:pull:dev -- --list    (print the key NAMES in each folder, never the values)
  *
  * These keys are not `syncable` manifest entries — they are not app runtime
  * env vars, so `env:pull` does not touch them. Each target below names the
@@ -43,6 +44,12 @@ const DEV_SECRET_TARGETS: DevSecretTarget[] = [
     keys: ["PLANE_API_KEY", "PLANE_WORKSPACE_SLUG"],
     secretsPath: "/sveetya-developer-tools",
   },
+  {
+    example: ".agents/tools/deepl.env.local.example",
+    file: ".agents/tools/deepl.env.local",
+    keys: ["DEEPL_API_KEY"],
+    secretsPath: "/sveetya-developer-tools",
+  },
 ];
 
 function ensureTargetFile(target: DevSecretTarget) {
@@ -78,6 +85,20 @@ function main() {
 
   const remoteByPath = new Map<string, Record<string, string>>();
   let wroteAny = false;
+
+  if (process.argv.includes("--list")) {
+    for (const secretsPath of new Set(DEV_SECRET_TARGETS.map((target) => target.secretsPath))) {
+      const remote = exportInfisicalSecrets({ ...infisical, secretsPath }, log);
+      if (process.exitCode) {
+        return;
+      }
+      log.info(`Keys in ${infisical.environment}${secretsPath}:`);
+      for (const key of Object.keys(remote).sort((left, right) => left.localeCompare(right))) {
+        log.info(`  ${key}`);
+      }
+    }
+    return;
+  }
 
   for (const target of DEV_SECRET_TARGETS) {
     if (!remoteByPath.has(target.secretsPath)) {

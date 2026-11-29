@@ -63,7 +63,12 @@ const CHECKS = [
     command: "pnpm",
     name: "check-script-tests",
     when: (files) =>
-      files.some((file) => file.startsWith("scripts/check/") || file.startsWith("biome/plugins/")),
+      files.some(
+        (file) =>
+          file.startsWith("scripts/check/") ||
+          file.startsWith("biome/plugins/") ||
+          file.startsWith(".agents/skills/bondery-i18n/scripts/"),
+      ),
   },
   {
     args: () => ["run", "test:sample-data"],

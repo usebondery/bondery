@@ -29,6 +29,24 @@ import { fileURLToPath } from "node:url";
 
 import { seedPlaneMcpEnv } from "./plane-mcp-env.mjs";
 
+const DEEPL_KEY_REL = ".agents/tools/deepl.env.local";
+
+/**
+ * Copies the gitignored DeepL key file from the primary checkout when this worktree has none.
+ * `env:pull:dev` fills it from Infisical afterwards when the CLI is logged in, so this only
+ * matters without it.
+ */
+function seedDeeplKey(repoRoot, primaryRoot) {
+  const target = join(repoRoot, DEEPL_KEY_REL);
+  const source = primaryRoot ? join(primaryRoot, DEEPL_KEY_REL) : null;
+  if (existsSync(target) || !source || source === target || !existsSync(source)) {
+    return;
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(source, target);
+  console.log(`Copied ${DEEPL_KEY_REL} from ${primaryRoot}`);
+}
+
 async function main() {
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
   const shell = process.platform === "win32";
@@ -175,6 +193,9 @@ async function main() {
 
   step("Seed Plane MCP env");
   seedPlaneMcpEnv(repoRoot, primaryRoot);
+
+  step("Seed DeepL key");
+  seedDeeplKey(repoRoot, primaryRoot);
 
   /**
    * Keys the developer sets for local dev that Infisical holds production values for. env:pull would

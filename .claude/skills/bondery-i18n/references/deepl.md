@@ -1,0 +1,62 @@
+# Translate with DeepL
+
+Use the DeepL API to translate catalog strings. Do not write translations from memory. A model that translates 26 locales by hand drifts: it mixes formal and informal "you", and it paraphrases.
+
+## Setup
+
+1. Run `pnpm run env:pull:dev`. It pulls `DEEPL_API_KEY` from the Infisical folder `/sveetya-developer-tools` (the folder that holds the Plane key) into `.agents/tools/deepl.env.local`. That file is gitignored.
+2. Without Infisical, put your own key in `.agents/tools/deepl.env.local`, or set `DEEPL_API_KEY` in the shell. A key that ends in `:fx` is a DeepL API Free key.
+3. `pnpm run env:pull:dev -- --list` prints the key names in that folder, never the values.
+4. `pnpm run setup:worktree` runs the pull for a new worktree.
+
+Never print, log, or commit the key.
+
+## Translate
+
+```bash
+pnpm run i18n:translate -- \
+  --file features/pages/SettingsPage.json \
+  --keys Integration.BrowserExtensionTileTooltip,Integration.DesktopAppTileTooltip
+```
+
+- `--file` is the catalog file under `packages/translations/src/locales/<locale>/`.
+- `--keys` are dotted paths in the English file. A path to an object takes every string below it.
+- `--locales cs,de` limits the locales. The default is all 26 non-English locales.
+- `--dry-run` prints the translations and writes nothing. Run it first.
+- `--overwrite` replaces keys that a locale already has. Without it only missing keys are translated.
+- `pnpm run i18n:translate -- --list-languages` shows the DeepL target languages.
+
+Add the English strings to `en` first. The tool reads English and never edits it.
+
+## What the tool does
+
+- Sends only English catalog strings. Never send user data, names, emails, notes, or messages.
+- Keeps `{name}` and `{{support}}` placeholders and HTML tags, and refuses to write a translation that loses one. It also refuses one that loses `Bondery`, `GitHub`, `LinkedIn`, or another name from the do-not-translate list.
+- Sets the form of address that the locale profile requires (`prefer_less` for `tu`/`du`/`ty`, `prefer_more` for `vous`/`vy`/`вы`).
+- Writes keys in alphabetical order, as every catalog file keeps them.
+
+## What the tool cannot do
+
+DeepL can set formal or informal "you" only for DE, ES, FR, IT, NL, PL, PT, and RU. For the other 18 locales it picks a form itself, and it can mix both in one string.
+
+The tool does not write those locales. It prints `NOT written` and the reason. Then do one of these:
+
+- Translate those strings by hand, following [locale-profiles.md](./locale-profiles.md) and [translation-quality.md](./translation-quality.md).
+- Run again with `--allow-unenforced-form`. Then read every string. Fix the form of address by hand. A locale uses one form.
+
+Also check these by hand, because DeepL cannot:
+
+- Glossary nouns in [locale-profiles.md](./locale-profiles.md). One noun per entity.
+- Plural keys beyond `_one` and `_other` (`_few`, `_many`, `_two`). See [grammar.md](./grammar.md). The tool copies only the keys that English has.
+- Length. Strings in French, Spanish, Portuguese, Polish, and Slovak run long.
+- Brand names. DeepL can add a case ending to `Bondery` in languages with cases. The tool refuses a string that changes the name, but read the sentence.
+
+## After the run
+
+1. `git diff packages/translations` and read each line.
+2. `pnpm run build -w @bondery/translations`.
+3. `pnpm run check:changed`.
+
+## Privacy
+
+DeepL receives English UI strings only. They are product copy, not personal data. If a task needs DeepL to read user content, stop and ask. `bondery-legal` owns the subprocessor list.

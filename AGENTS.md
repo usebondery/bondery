@@ -33,6 +33,10 @@ Never answer a browser-support question from memory. Run `pnpm exec caniuse <fea
 
 When the user asks you to commit, commit and push the branch in the same step. Never push `main` or `master` without asking first. Report a failed push; do not retry it silently.
 
+## Translations: use DeepL
+
+Translate UI strings with the DeepL API, never from memory: `pnpm run i18n:translate -- --file <catalog file> --keys <a.b,c.d>`. Pull the key once with `pnpm run env:pull:dev` (it lands in the gitignored `.agents/tools/deepl.env.local`). Send English catalog strings only, never user data. Read `.agents/skills/bondery-i18n/references/deepl.md` first: DeepL cannot set the form of address for 18 locales, and the tool leaves those for you to translate by hand.
+
 ## Agent files: one source
 
 Edit agent definitions in `.agents/agents/`, skills in `.agents/skills/`, and team MCP servers in `.agents/mcp/mcp.json`. Never edit `.claude/agents/`, `.claude/skills/`, `.cursor/agents/`, `.mcp.json`, or `.cursor/mcp.json`: they are generated mirrors so Claude Code (including inside Orca) and Cursor see the same files. Pre-commit runs `pnpm run agents:sync` and stages the mirrors; `check:agent-files` fails on drift in `check:changed` and CI. Plane MCP is stdio via `scripts/dev/plane-mcp-stdio.mjs` and reads `.agents/mcp/plane.env.local` (gitignored; seed from `plane.env.local.example`, `pnpm run env:pull:dev`, or `pnpm run setup:worktree`). Claude Code hooks are not mirrored: they live in `.claude/settings.json`, and the scripts they call live in `scripts/` (see `scripts/dev/claude-prompt-hook.mjs`).
