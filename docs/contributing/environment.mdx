@@ -69,6 +69,7 @@ pnpm run dev
 | `pnpm run env:development` | Sync only `*.development.local` (+ mobile/db `.env.local`) |
 | `pnpm run env:production` | Sync only `*.env.production.local` (for local `pnpm run build`) |
 | `pnpm run env:pull` | Pull `syncable` manifest secrets from Infisical → `.env.local` → `env:development` |
+| `pnpm run env:pull:dev` | Pull dev-only secrets from Infisical → tool config files (e.g. `PLANE_API_KEY` → `.agents/mcp/plane.env.local`) |
 | `pnpm run env:sync` | Build helpers, regenerate examples + `turbo.json`, run `check:versions` |
 | `pnpm run env:examples` | Regenerate only (no helpers build / version check) |
 
@@ -95,6 +96,8 @@ infisical login
 
 pnpm run env:pull
 ```
+
+Dev-only secrets that are not app env vars live outside the manifest. `pnpm run env:pull:dev` pulls them from the same Infisical `development` environment into their local config files — today that is `PLANE_API_KEY` / `PLANE_WORKSPACE_SLUG` → `.agents/mcp/plane.env.local` for the Plane MCP server. `setup:worktree` runs it automatically.
 
 [`.infisical.json`](../../.infisical.json) is committed. It contains **no secrets** — only the Infisical project id, EU domain, and environment slug. Use `development` for local `env:pull`, `staging` for release smoke, and `production` for Dokploy ops sync. Forks can copy [`.infisical.json.example`](../../.infisical.json.example) and set a different `projectId`.
 

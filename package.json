@@ -123,6 +123,7 @@
     "env:examples": "node scripts/env/generate-env-examples.mjs",
     "env:production": "node --import tsx scripts/env/env.ts --production",
     "env:pull": "node --import tsx scripts/env/env-pull.ts",
+    "env:pull:dev": "node --import tsx scripts/env/env-pull-dev.ts",
     "env:sync": "node scripts/env/env-sync.mjs",
     "generate:doc-links": "node scripts/pkg/generate-doc-links.mjs",
     "generate:openapi": "turbo generate:openapi --filter=api",

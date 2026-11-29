@@ -10,7 +10,7 @@
  * Env files are gitignored, so a fresh worktree starts without any. This script:
  *   1. installs dependencies
  *   2. seeds root `.env.local` from the primary checkout (keeps locally invented secrets)
- *   3. pulls the shared secrets from Infisical over it (`pnpm run env:pull`)
+ *   3. pulls the shared secrets from Infisical over it (`pnpm run env:pull` and `pnpm run env:pull:dev`)
  *   4. generates the per-app env files (`pnpm run env`)
  *   5. ensures a CodeGraph index — copies from the primary checkout when one exists, otherwise
  *      runs `codegraph init --yes` on the primary (or this checkout when it is the primary)
@@ -217,6 +217,9 @@ async function main() {
   }
 
   restoreLocalOnlyValues(localOnlyValues);
+
+  step("Pull dev secrets from Infisical");
+  run("pnpm", ["run", "env:pull:dev"], { optional: true });
 
   step("Generate per-app env files");
   run("pnpm", ["run", "env"], { optional: true });
