@@ -12,7 +12,7 @@ const MAX_UTF8_BYTES_PER_UNIT = 3;
 
 const BYTE_ORDER_MARK = 0xfe_ff;
 
-const FORBIDDEN_DECLARATION = /<!(?:DOCTYPE|ENTITY)/i;
+const FORBIDDEN_DECLARATION = /<!(?:DOCTYPE|ENTITY)/iu;
 
 /** Throws `body_too_large` when the UTF-8 size of the body is over the cap. */
 export function assertBodySize(body: string): void {

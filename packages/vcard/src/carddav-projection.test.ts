@@ -10,8 +10,8 @@ import {
   splitHeadline,
 } from "#carddav-projection.js";
 
-const ETAG_V3_RE = /^"[A-Za-z0-9_-]{27}-3"$/;
-const ETAG_V4_RE = /^"[A-Za-z0-9_-]{27}-4"$/;
+const ETAG_V3_RE = /^"[A-Za-z0-9_-]{27}-3"$/u;
+const ETAG_V4_RE = /^"[A-Za-z0-9_-]{27}-4"$/u;
 
 describe("headline", () => {
   it("splits both forms into title and organization", () => {

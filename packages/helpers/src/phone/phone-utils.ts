@@ -10,7 +10,7 @@ import {
  *
  * @deprecated Prefer `normalizePhoneInput` or `normalizePhoneParts`.
  */
-const PATTERN_285C647B337D_RE = /(\d{3})(\d{3})(\d{4})/;
+const PATTERN_285C647B337D_RE = /(?<group1>\d{3})(?<group2>\d{3})(?<group3>\d{4})/u;
 
 export function parsePhoneNumber(
   phoneNumber: string | null | undefined,
@@ -27,11 +27,16 @@ export function parsePhoneNumber(
   const hasInternationalMarker =
     trimmed.startsWith("+") || trimmed.startsWith("00") || trimmed.includes("+");
 
-  const normalized: NormalizePhoneResult = hasInternationalMarker
-    ? normalizePhoneInput(trimmed, { defaultCountry })
-    : defaultCountry
-      ? normalizePhoneInput(trimmed, { defaultCountry })
-      : { error: "missing_default_country" };
+  const resolveNormalized = (): NormalizePhoneResult => {
+    if (hasInternationalMarker) {
+      return normalizePhoneInput(trimmed, { defaultCountry });
+    }
+    if (defaultCountry) {
+      return normalizePhoneInput(trimmed, { defaultCountry });
+    }
+    return { error: "missing_default_country" };
+  };
+  const normalized = resolveNormalized();
 
   if ("error" in normalized) {
     return null;
@@ -69,7 +74,7 @@ export function formatPhoneNumber(phoneNumber: string, defaultCountry?: string |
  * @returns Full phone number
  */
 export function combinePhoneNumber(dialCode: string, number: string): string {
-  const cleanNumber = number.replace(/\D/g, "");
+  const cleanNumber = number.replace(/\D/gu, "");
   return dialCode + cleanNumber;
 }
 

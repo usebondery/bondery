@@ -23,12 +23,15 @@ import { recordDeviceWrite } from "./write-guard.js";
 
 async function writeNewCard(
   tx: PrismaClient,
-  book: LockedBook,
-  device: DeviceWriteActor,
-  card: { existing: StoredCard | null; name: string; uid: string },
-  personId: string,
-  state: PersonCardState,
+  input: {
+    book: LockedBook;
+    card: { existing: StoredCard | null; name: string; uid: string };
+    device: DeviceWriteActor;
+    personId: string;
+    state: PersonCardState;
+  },
 ): Promise<void> {
+  const { book, card, device, personId, state } = input;
   const revision = await takeNextRevision(tx, book.id);
   const data = {
     deletedAt: null,
@@ -116,7 +119,7 @@ async function createPersonCard(
   if (!state) {
     throw new Error(`Person ${personId} vanished inside its own create transaction`);
   }
-  await writeNewCard(tx, book, device, card, personId, state);
+  await writeNewCard(tx, { book, card, device, personId, state });
   await recordDeviceWrite(tx, device.id, "create");
 
   return {

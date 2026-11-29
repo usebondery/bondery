@@ -17,11 +17,11 @@ import {
 import { useDavHarness, XML } from "./dav-route-harness.js";
 import * as xml from "./dav-xml-assertions.js";
 
-const TRAILING_SLASHES_PATTERN = /\/+$/;
-const VCARD_START_PATTERN = /BEGIN:VCARD/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
+const VCARD_START_PATTERN = /BEGIN:VCARD/u;
 const IOS_AGENT = "iOS/17.4 (21E219) dataaccessd/1.0";
 
-const XML_CONTENT_TYPE_PATTERN = /^application\/xml/;
+const XML_CONTENT_TYPE_PATTERN = /^application\/xml/u;
 
 describe("the CardDAV read routes", () => {
   const dav = useDavHarness();

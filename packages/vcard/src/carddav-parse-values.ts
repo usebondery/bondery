@@ -11,12 +11,13 @@ import type { VCardProperty } from "#model.js";
 import { getParameter } from "#parse/property-parsing.js";
 import { APPLE_STANDARD_LABEL_RE, DATE_TYPE_LABELS } from "#serialize-v3.js";
 
-const TEL_SCHEME_RE = /^tel:/i;
-const DATE_RE = /^(\d{4})-?(\d{2})-?(\d{2})(?:[T ].*)?$/;
-const YEARLESS_DATE_RE = /^--(\d{2})-?(\d{2})$/;
-const DATA_URI_RE = /^data:([^;,]+)?(;base64)?,(.*)$/s;
-const WHITESPACE_RE = /\s+/g;
-const PLAIN_DATE_LABEL_RE = /^(Birthday|Anniversary|Name day|Graduation|Other)(?:: ([\s\S]*))?$/;
+const TEL_SCHEME_RE = /^tel:/iu;
+const DATE_RE = /^(?<group1>\d{4})-?(?<group2>\d{2})-?(?<group3>\d{2})(?:[T ].*)?$/u;
+const YEARLESS_DATE_RE = /^--(?<group1>\d{2})-?(?<group2>\d{2})$/u;
+const DATA_URI_RE = /^data:(?<group1>[^;,]+)?(?<group2>;base64)?,(?<group3>.*)$/su;
+const WHITESPACE_RE = /\s+/gu;
+const PLAIN_DATE_LABEL_RE =
+  /^(?<group1>Birthday|Anniversary|Name day|Graduation|Other)(?:: (?<group2>[\s\S]*))?$/u;
 const MAX_DAY = 31;
 const MAX_MONTH = 12;
 

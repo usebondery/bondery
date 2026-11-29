@@ -30,8 +30,8 @@ import {
 } from "./reconcile-test-helpers.js";
 import { renderCard, renderCards } from "./render-card.js";
 
-const PHOTO_PARAMS = /PHOTO;ENCODING=b/;
-const ANY_PHOTO = /PHOTO/;
+const PHOTO_PARAMS = /PHOTO;ENCODING=b/u;
+const ANY_PHOTO = /PHOTO/u;
 registerReconcileTestHooks();
 
 describe("first build", () => {

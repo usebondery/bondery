@@ -35,7 +35,7 @@ import {
 } from "../../../services/carddav/devices.js";
 import { disconnectAllCarddavDevices } from "../../../services/carddav/disconnect-all.js";
 
-const TRAILING_SLASHES_PATTERN = /\/+$/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
 const STEP_UP_NOTE = "Requires a one-shot `X-Bondery-Step-Up` token from `POST /me/step-up`.";
 

@@ -55,9 +55,9 @@ const DROPPED_NAMES = new Set([
 const PROFILE_PLATFORMS: readonly CardProfilePlatform[] = ["linkedin", "instagram", "facebook"];
 const MESSENGER_SCHEMES = ["whatsapp", "signal"] as const;
 
-const NAME_SPLIT_RE = /\s+/;
+const NAME_SPLIT_RE = /\s+/u;
 const LABEL_NAME = "X-ABLABEL";
-const LINE_BREAK_RE = /\n/g;
+const LINE_BREAK_RE = /\n/gu;
 const DEVICE_LINE_TERMINATOR_OCTETS = 2;
 
 type DeviceCardErrorCode = "extras_too_large" | "invalid_vcard" | "missing_uid";
@@ -442,6 +442,7 @@ function parseDeviceCard(
   return { extras, kind: "person", photo, projection, uid };
 }
 
-export type { DeviceCardErrorCode, DeviceCardParseResult, DeviceCardPhoto, ParseDeviceCardOptions };
+export type { DeviceCardPhoto } from "#carddav-parse-values.js";
+export type { DeviceCardErrorCode, DeviceCardParseResult, ParseDeviceCardOptions };
 
 export { MAX_CARD_EXTRAS_BYTES, parseDeviceCard };

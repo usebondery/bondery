@@ -3,7 +3,7 @@ import { DAV_NS } from "../lib/dav/xml/index.js";
 import { parseXmlTree } from "../lib/dav/xml/tree.js";
 import type { XmlNode } from "../lib/dav/xml/types.js";
 
-const STATUS_CODE_PATTERN = /\s(\d{3})\s/;
+const STATUS_CODE_PATTERN = /\s(?<group1>\d{3})\s/u;
 
 interface ReadPropstat {
   /** Property elements by local name. */

@@ -3,7 +3,7 @@ import { registerDiscardBodyParser } from "../../lib/dav/discard-body-parser.js"
 import { DAV_ROUTE_CONFIG } from "../../lib/dav/protocol.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 
-const TRAILING_SLASHES_PATTERN = /\/+$/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
 /**
  * RFC 6764 discovery: `/.well-known/carddav` redirects to the DAV root on the host that serves

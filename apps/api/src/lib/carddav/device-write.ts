@@ -58,7 +58,7 @@ const WRITE_TRANSACTION = { maxWaitMs: 5000, timeoutMs: 45_000 } as const;
 const LOCK_RETRY_AFTER_SECONDS = 5;
 
 const CARD_SUFFIX = ".vcf";
-const VCARD_BEGIN_RE = /^BEGIN:VCARD\r?\n/i;
+const VCARD_BEGIN_RE = /^BEGIN:VCARD\r?\n/iu;
 
 /** The UID a card gets when the device sent none: the href without its suffix. */
 function uidOfName(name: string): string {
@@ -95,12 +95,15 @@ function opaqueOutcome(result: OpaqueWriteResult): PutOutcome {
 
 async function putOpaque(
   tx: PrismaClient,
-  book: LockedBook,
-  device: DeviceWriteActor,
-  input: PutCardInput,
-  uid: string,
-  priorCard: StoredCard | null,
+  target: {
+    book: LockedBook;
+    device: DeviceWriteActor;
+    input: PutCardInput;
+    priorCard: StoredCard | null;
+    uid: string;
+  },
 ): Promise<PutTransactionResult> {
+  const { book, device, input, priorCard, uid } = target;
   const result = await putOpaqueCard(tx, book, {
     body: input.text,
     href: input.name,
@@ -183,7 +186,7 @@ async function putInTransaction(
       const live = existing && existing.deletedAt === null ? existing : null;
 
       if (parsed.kind === "opaque") {
-        return putOpaque(tx, book, device, input, parsed.uid, existing);
+        return putOpaque(tx, { book, device, input, priorCard: existing, uid: parsed.uid });
       }
       if (live?.kind === "opaque") {
         return { outcome: { reason: "kind-mismatch", status: 409 } };
@@ -208,7 +211,7 @@ async function putInTransaction(
         throw new Error(`Person card ${live.id} has no person`);
       }
       const card = { ...live, personId: live.personId };
-      return editPersonCard(tx, book, device, card, input, parsedCard);
+      return editPersonCard(tx, { book, card, device, input, parsedCard });
     },
     WRITE_TRANSACTION,
   );
@@ -329,5 +332,11 @@ async function deleteCard(
   }
 }
 
-export type { DeleteCardInput, DeleteOutcome, DeviceWriteActor, PutCardInput, PutOutcome };
+export type {
+  DeleteCardInput,
+  DeleteOutcome,
+  DeviceWriteActor,
+  PutCardInput,
+  PutOutcome,
+} from "./device-write-types.js";
 export { deleteCard, putCard };

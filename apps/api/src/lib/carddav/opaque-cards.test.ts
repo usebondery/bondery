@@ -14,7 +14,7 @@ import { renderCard } from "./render-card.js";
 
 registerReconcileTestHooks();
 
-const OPAQUE_ETAG_PATTERN = /^"[0-9a-f]{32}-o"$/;
+const OPAQUE_ETAG_PATTERN = /^"[0-9a-f]{32}-o"$/u;
 
 const GROUP_BODY = [
   "BEGIN:VCARD",

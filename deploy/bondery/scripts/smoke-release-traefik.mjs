@@ -28,9 +28,9 @@ const TRAEFIK_API_PORT = 18_080;
 /** Busybox image that reads and removes files the root-run job created. */
 const ROOT_HELPER_IMAGE = "busybox:1.37";
 
-const INLINE_CLIENT_CERT_RE = /^\s+(?:- )?cert: \||^\s+key: \|/m;
-const NEWLINE_RE = /\r?\n/;
-const API_TRANSPORT_FILE_RE = /-api-transport\.yml$/;
+const INLINE_CLIENT_CERT_RE = /^\s+(?:- )?cert: \||^\s+key: \|/mu;
+const NEWLINE_RE = /\r?\n/u;
+const API_TRANSPORT_FILE_RE = /-api-transport\.yml$/u;
 const SERVERS_TRANSPORTS_PATH = "/api/http/serverstransports";
 
 /**
@@ -89,10 +89,10 @@ function traefikRunArgs({ dynamicDir, network = "dokploy-network" }) {
 function traefikTransportFailures(yaml, check) {
   const { name, prefix, service, clientCertificate, viewDir = TRAEFIK_VIEW_DIR } = check;
   const failures = [];
-  if (!new RegExp(`^ {4}${name}:$`, "m").test(yaml)) {
+  if (!new RegExp(`^ {4}${name}:$`, "mu").test(yaml)) {
     failures.push(`no serversTransport named ${name}`);
   }
-  if (!new RegExp(`^ {6}serverName: ${name}$`, "m").test(yaml)) {
+  if (!new RegExp(`^ {6}serverName: ${name}$`, "mu").test(yaml)) {
     failures.push(`serverName is not ${name}`);
   }
   if (INLINE_CLIENT_CERT_RE.test(yaml)) {
@@ -260,7 +260,7 @@ function assertTransportFiles({ docker, fail, dynamicDir }) {
 function assertRouteAnswers({ docker, fail, host, service }) {
   const route = TRAEFIK_ROUTES[service];
   let answer = { body: "", error: "no attempt", status: 0 };
-  for (let attempt = 0; attempt < 30 && !route.accepts(answer); attempt++) {
+  for (let attempt = 0; attempt < 30 && !route.accepts(answer); attempt += 1) {
     if (attempt > 0) {
       pause(2000);
     }

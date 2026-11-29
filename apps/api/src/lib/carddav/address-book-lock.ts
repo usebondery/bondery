@@ -19,8 +19,8 @@ interface LockedAddressBookRow {
 
 /** Thrown when the address-book row stays locked for longer than the lock timeout. */
 class AddressBookLockTimeoutError extends Error {
-  constructor(userId: string, cause?: unknown) {
-    super(`Address book of user ${userId} stayed locked`, { cause });
+  constructor(userId: string, options?: ErrorOptions) {
+    super(`Address book of user ${userId} stayed locked`, options);
     this.name = "AddressBookLockTimeoutError";
   }
 }
@@ -73,7 +73,7 @@ async function withAddressBookLock<T>(
     );
   } catch (error) {
     if (isLockTimeout(error)) {
-      throw new AddressBookLockTimeoutError(userId, error);
+      throw new AddressBookLockTimeoutError(userId, { cause: error });
     }
     throw error;
   }

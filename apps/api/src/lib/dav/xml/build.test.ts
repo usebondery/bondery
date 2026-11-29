@@ -7,8 +7,8 @@ import { cardName, csName, davName } from "./names.js";
 import { parseXmlTree } from "./tree.js";
 import { type DavResponse, xmlElements, xmlEmpty, xmlEmptyElement, xmlText } from "./types.js";
 
-const LINE_BREAKS = /\r\n/g;
-const TRAILING_NEWLINE = /\n$/;
+const LINE_BREAKS = /\r\n/gu;
+const TRAILING_NEWLINE = /\n$/u;
 
 /** Reads a golden file. Git may check it out with CRLF, so line endings are normalized. */
 function golden(name: string): string {
@@ -117,8 +117,8 @@ describe("buildMultistatus", () => {
         ],
       },
     ]);
-    assert.equal(xml.match(/<d:propstat>/g)?.length, 1);
-    assert.equal(xml.match(/HTTP\/1\.1 200 OK/g)?.length, 1);
+    assert.equal(xml.match(/<d:propstat>/gu)?.length, 1);
+    assert.equal(xml.match(/HTTP\/1\.1 200 OK/gu)?.length, 1);
     assert.equal(xml.includes("404"), false);
   });
 

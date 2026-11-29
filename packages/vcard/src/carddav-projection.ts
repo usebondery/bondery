@@ -12,14 +12,14 @@ const YEARLESS_SENTINEL_YEAR: number = 1904;
 const SORT_BEFORE = -1;
 const SORT_AFTER = 1;
 
-const HEADLINE_ORG_RE = /^(?:(.*?)\s+)?@\s*(\S.*)$/s;
-const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const NON_PHONE_CHARACTER_RE = /[^\d+]/g;
-const LEADING_PLUS_RE = /^\+/;
-const LINE_BREAK_RE = /[\r\n]+/g;
-const HTTP_SCHEME_RE = /^https?:\/\//i;
-const WWW_PREFIX_RE = /^www\./i;
-const TRAILING_SLASH_RE = /\/+$/;
+const HEADLINE_ORG_RE = /^(?:(?<group1>.*?)\s+)?@\s*(?<group2>\S.*)$/su;
+const ISO_DATE_RE = /^(?<group1>\d{4})-(?<group2>\d{2})-(?<group3>\d{2})$/u;
+const NON_PHONE_CHARACTER_RE = /[^\d+]/gu;
+const LEADING_PLUS_RE = /^\+/u;
+const LINE_BREAK_RE = /[\r\n]+/gu;
+const HTTP_SCHEME_RE = /^https?:\/\//iu;
+const WWW_PREFIX_RE = /^www\./iu;
+const TRAILING_SLASH_RE = /\/+$/u;
 
 /** Phone type values of `people_phones.type`. The column defaults to "mobile". */
 type CardPhoneInputType = "mobile" | "home" | "work";
@@ -206,7 +206,7 @@ function projectPhoneValue(prefix: string, value: string): string {
   const calling =
     trimmedPrefix && !trimmedPrefix.startsWith("+") ? `+${trimmedPrefix}` : trimmedPrefix;
   const combined = `${calling}${value.trim()}`.replace(NON_PHONE_CHARACTER_RE, "");
-  const digits = combined.replace(LEADING_PLUS_RE, "").replace(/\+/g, "");
+  const digits = combined.replace(LEADING_PLUS_RE, "").replace(/\+/gu, "");
   if (!digits) {
     return "";
   }

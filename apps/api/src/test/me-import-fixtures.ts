@@ -168,7 +168,7 @@ export function createImportDb(seed: { people?: Record<string, unknown>[] } = {}
         .map((row) =>
           Object.fromEntries(
             Object.entries(row).map(([key, value]) => [
-              key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`),
+              key.replace(/[A-Z]/gu, (letter) => `_${letter.toLowerCase()}`),
               value instanceof Date ? value.toISOString() : value,
             ]),
           ),

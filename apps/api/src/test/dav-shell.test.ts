@@ -14,11 +14,11 @@ import { loadTestEnv } from "./load-test-env.js";
 loadTestEnv();
 
 const SWITCH_ENV = "BONDERY_INFRA_CARDDAV_ENABLED";
-const ABSOLUTE_URL_PATTERN = /^https?:\/\//;
-const PROPFIND_PATTERN = /PROPFIND/;
-const REPORT_PATTERN = /REPORT/;
+const ABSOLUTE_URL_PATTERN = /^https?:\/\//u;
+const PROPFIND_PATTERN = /PROPFIND/u;
+const REPORT_PATTERN = /REPORT/u;
 const CHALLENGE = 'Basic realm="Bondery", charset="UTF-8"';
-const TRAILING_SLASHES_PATTERN = /\/+$/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
 type Helpers = typeof import("./dav-test-helpers.js");
 

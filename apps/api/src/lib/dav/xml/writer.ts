@@ -19,22 +19,25 @@ const UNSAFE_NAME = /[\s<>&"'/=:!?]/u;
 const chr = String.fromCharCode;
 const INVALID_XML_CHARS = new RegExp(
   `[${chr(0x0)}-${chr(0x8)}${chr(0xb)}${chr(0xc)}${chr(0xe)}-${chr(0x1f)}${chr(0xff_fe)}${chr(0xff_ff)}]`,
-  "g",
+  "gu",
 );
 
 /** Escapes text content. `\r` becomes `&#13;` because parsers fold a literal CRLF into LF. */
 function escapeText(value: string): string {
   return value
     .replace(INVALID_XML_CHARS, "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\r/g, "&#13;");
+    .replace(/&/gu, "&amp;")
+    .replace(/</gu, "&lt;")
+    .replace(/>/gu, "&gt;")
+    .replace(/\r/gu, "&#13;");
 }
 
 /** Escapes an attribute value. */
 function escapeAttribute(value: string): string {
-  return escapeText(value).replace(/"/g, "&quot;").replace(/\t/g, "&#9;").replace(/\n/g, "&#10;");
+  return escapeText(value)
+    .replace(/"/gu, "&quot;")
+    .replace(/\t/gu, "&#9;")
+    .replace(/\n/gu, "&#10;");
 }
 
 function assertSafeName(name: string): void {

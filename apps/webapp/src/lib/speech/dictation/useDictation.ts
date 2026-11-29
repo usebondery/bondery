@@ -39,7 +39,7 @@ import type {
   DictationStatus,
   UseDictationOptions,
   UseDictationResult,
-} from "@/lib/speech/dictation/useDictation-types";
+} from "@/lib/speech/dictation/useDictationTypes";
 
 /** A `stop()` that never reports `onend` must not keep the control spinning. */
 const FINALIZE_GUARD_MS = 1500;
@@ -56,7 +56,7 @@ export type {
   DictationStatus,
   UseDictationOptions,
   UseDictationResult,
-} from "@/lib/speech/dictation/useDictation-types";
+} from "@/lib/speech/dictation/useDictationTypes";
 
 /**
  * Dictation session for the chat composer.
@@ -469,6 +469,7 @@ export function useDictation({
   //
   // A terminal status (denied, unavailable) describes the browser, not the
   // session, so it survives a reset and the user keeps its explanation.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: lang and resetKey are triggers: a locale change or reset ends the session.
   useEffect(() => {
     if (isLiveStatus(statusRef.current)) {
       endSession();

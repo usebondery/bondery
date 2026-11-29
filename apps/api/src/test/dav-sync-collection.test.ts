@@ -10,8 +10,8 @@ import { parseXmlTree } from "../lib/dav/xml/tree.js";
 import { type Device, useDavHarness, XML } from "./dav-route-harness.js";
 import * as xml from "./dav-xml-assertions.js";
 
-const VCARD_START_PATTERN = /BEGIN:VCARD/;
-const VALID_SYNC_TOKEN_ERROR = /<(\w+:)?valid-sync-token\s*\/>/;
+const VCARD_START_PATTERN = /BEGIN:VCARD/u;
+const VALID_SYNC_TOKEN_ERROR = /<(?<group1>\w+:)?valid-sync-token\s*\/>/u;
 const ETAG_AND_CONTENT_TYPE = "<D:getetag/><D:getcontenttype/>";
 
 /** The body DAVx5 and Thunderbird send: prefixed `DAV:`, optional limit. */

@@ -11,6 +11,25 @@ import {
 import type { DeviceWriteActor, PhotoPlan } from "./device-write-types.js";
 import { decidePhoto } from "./merge.js";
 
+/** Chooses what the device photo does to the avatar. */
+async function decidePhotoAction(
+  userId: string,
+  plan: PhotoPlan,
+  photo: DeviceCardPhoto | undefined,
+) {
+  if (plan.isNewPerson) {
+    return photo ? "store" : "keep";
+  }
+  return decidePhoto({
+    baseVersion: plan.baseVersion,
+    currentVersion: plan.currentVersion,
+    deviceHasPhoto: photo !== undefined,
+    deviceMatchesStored: photo
+      ? await devicePhotoMatchesStored(userId, plan.personId, photo)
+      : false,
+  });
+}
+
 /**
  * The work after the commit. A photo is storage I/O, so it cannot sit in the card transaction.
  * The decision reads the version the transaction saw: when Bondery changed the avatar in the
@@ -24,18 +43,7 @@ async function applyPhotoAfterCommit(
   photo: DeviceCardPhoto | undefined,
 ): Promise<boolean> {
   const { userId } = device;
-  const action = plan.isNewPerson
-    ? photo
-      ? "store"
-      : "keep"
-    : decidePhoto({
-        baseVersion: plan.baseVersion,
-        currentVersion: plan.currentVersion,
-        deviceHasPhoto: photo !== undefined,
-        deviceMatchesStored: photo
-          ? await devicePhotoMatchesStored(userId, plan.personId, photo)
-          : false,
-      });
+  const action = await decidePhotoAction(userId, plan, photo);
   if (action === "keep") {
     return false;
   }

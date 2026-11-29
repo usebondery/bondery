@@ -105,7 +105,7 @@ async function lockAddressBookForWrite(
     return row ? toLockedBook(row) : null;
   } catch (error) {
     if (isLockTimeout(error)) {
-      throw new AddressBookLockTimeoutError(userId, error);
+      throw new AddressBookLockTimeoutError(userId, { cause: error });
     }
     throw error;
   } finally {

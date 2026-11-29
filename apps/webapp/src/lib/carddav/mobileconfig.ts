@@ -23,6 +23,7 @@ const ORGANIZATION = "Bondery";
 const chr = String.fromCharCode;
 const XML_INVALID_CHARS = new RegExp(
   `[${chr(0x0)}-${chr(0x8)}${chr(0xb)}${chr(0xc)}${chr(0xe)}-${chr(0x1f)}${chr(0xff_fe)}${chr(0xff_ff)}]`,
+  "u",
 );
 
 const XML_ESCAPES: Record<string, string> = {
@@ -33,7 +34,7 @@ const XML_ESCAPES: Record<string, string> = {
   ">": "&gt;",
 };
 
-const XML_SPECIAL_CHARS = /["&'<>]/g;
+const XML_SPECIAL_CHARS = /["&'<>]/gu;
 
 interface MobileconfigInput {
   password: string;

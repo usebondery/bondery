@@ -30,7 +30,7 @@ const SMOKE_REMOTE_EMAIL_KEYS = [
   "BONDERY_PRIVATE_EMAIL_USER",
 ];
 
-const ENV_QUOTE_NEEDED_RE = /[\s#="'\\]/;
+const ENV_QUOTE_NEEDED_RE = /[\s#="'\\]/u;
 
 /**
  * A failed assertion or command. It carries the message and the output to print, and whether a
@@ -62,7 +62,7 @@ function parseEnvValue(raw) {
 
 function formatEnvLine(key, value) {
   if (ENV_QUOTE_NEEDED_RE.test(value)) {
-    return `${key}="${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+    return `${key}="${value.replace(/\\/gu, "\\\\").replace(/"/gu, '\\"')}"`;
   }
   return `${key}=${value}`;
 }

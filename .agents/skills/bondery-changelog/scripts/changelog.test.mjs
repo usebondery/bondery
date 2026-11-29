@@ -6,17 +6,17 @@ import { describe, it } from "node:test";
 
 import { main, nextVersion, summarize } from "./changelog.mjs";
 
-const RE_1 = /not a real date/;
-const RE_2 = /^---\ntitle: "1\.11\.5"\ndescription: Bondery 1\.11\.5 /;
-const RE_3 = /last_updated: 2026-11-26\n---\n\n## \[1\.11\.5\] - 26\.11\.2026\n\n### 🔄 Changed/;
-const RE_4 = /- Webapp: a fix\.\n$/;
-const RE_5 = /already exists/;
-const RE_6 = /empty/;
-const RE_7 = /clean calendar version/;
-const RE_8 = /140 to 160/;
-const RE_9 = /must start with "Bondery 1\.11\.5"/;
-const RE_10 = /^description: "Bondery 1\.11\.5 .*and: removes/m;
-const RE_11 = /2\t🔄 Changed\n1\t🐛 Fixed\nNext version for 2026-11-26: 1\.11\.5/;
+const RE_1 = /not a real date/u;
+const RE_2 = /^---\ntitle: "1\.11\.5"\ndescription: Bondery 1\.11\.5 /u;
+const RE_3 = /last_updated: 2026-11-26\n---\n\n## \[1\.11\.5\] - 26\.11\.2026\n\n### 🔄 Changed/u;
+const RE_4 = /- Webapp: a fix\.\n$/u;
+const RE_5 = /already exists/u;
+const RE_6 = /empty/u;
+const RE_7 = /clean calendar version/u;
+const RE_8 = /140 to 160/u;
+const RE_9 = /must start with "Bondery 1\.11\.5"/u;
+const RE_10 = /^description: "Bondery 1\.11\.5 .*and: removes/mu;
+const RE_11 = /2\t🔄 Changed\n1\t🐛 Fixed\nNext version for 2026-11-26: 1\.11\.5/u;
 
 const DESCRIPTION =
   "Bondery 1.11.5 moves the Traefik storage client certificate into its own folder, and removes the old flat files on the next deploy of a stack.";

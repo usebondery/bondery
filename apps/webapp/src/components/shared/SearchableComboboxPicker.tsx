@@ -1,6 +1,5 @@
 "use client";
 
-import { filterBySearchQuery, matchesSearchQuery } from "@bondery/helpers";
 import { Combobox, Input, ScrollArea, Stack, Text, useCombobox } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import type { ReactNode } from "react";
@@ -8,7 +7,7 @@ import { useState } from "react";
 import {
   SearchableComboboxTargetItem,
   type SearchableComboboxTargetItemProps,
-} from "@/components/shared/SearchableComboboxItem";
+} from "@/components/shared/searchableComboboxItem";
 import classes from "./SearchableComboboxPicker.module.css";
 
 const styles = {
@@ -18,8 +17,7 @@ const styles = {
 
 const OPTIONS_MAX_HEIGHT = 240;
 
-export { selectedComboboxOptionStyle } from "@/components/shared/SearchableComboboxItem";
-export { filterBySearchQuery, matchesSearchQuery };
+export { selectedComboboxOptionStyle } from "@/components/shared/searchableComboboxItem";
 
 export type SearchableComboboxPickerRenderOptionsContext = {
   query: string;
@@ -96,26 +94,36 @@ export function SearchableComboboxPicker({
     (targetFallback ?? value)
   );
 
-  return (
-    <Stack gap={4}>
-      {label ? (
-        typeof label === "string" ? (
-          <Text fw={500} size="sm">
-            {label}
-          </Text>
-        ) : (
-          label
-        )
-      ) : null}
-      {description ? (
-        typeof description === "string" ? (
+  const resolveValue2 = () => {
+    if (description) {
+      if (typeof description === "string") {
+        return (
           <Text c="dimmed" size="xs">
             {description}
           </Text>
-        ) : (
-          description
-        )
-      ) : null}
+        );
+      }
+      return description;
+    }
+    return null;
+  };
+  const resolveValue = () => {
+    if (label) {
+      if (typeof label === "string") {
+        return (
+          <Text fw={500} size="sm">
+            {label}
+          </Text>
+        );
+      }
+      return label;
+    }
+    return null;
+  };
+  return (
+    <Stack gap={4}>
+      {resolveValue()}
+      {resolveValue2()}
       <Combobox onOptionSubmit={handleOptionSubmit} store={combobox}>
         <Combobox.Target>
           <Input
@@ -182,3 +190,5 @@ export function SearchableComboboxPicker({
     </Stack>
   );
 }
+
+export { filterBySearchQuery, matchesSearchQuery } from "@bondery/helpers";

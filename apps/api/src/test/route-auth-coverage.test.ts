@@ -8,8 +8,8 @@ import { loadTestEnv } from "./load-test-env.js";
  * on its own, before the body is parsed.
  */
 const PLACEHOLDER_ID = "00000000-0000-4000-8000-000000000000";
-const PATH_PARAM_PATTERN = /:[A-Za-z0-9_]+/g;
-const WILDCARD_PATTERN = /\*/g;
+const PATH_PARAM_PATTERN = /:[A-Za-z0-9_]+/gu;
+const WILDCARD_PATTERN = /\*/gu;
 const DAV_CHALLENGE = 'Basic realm="Bondery", charset="UTF-8"';
 
 describe("route auth coverage", () => {

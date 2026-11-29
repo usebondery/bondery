@@ -7,7 +7,7 @@ import { useDavHarness } from "./dav-route-harness.js";
 import { cardByHref, fetchCard, personRow, put, richPerson } from "./dav-write-fixtures.js";
 
 const GUARD_DELETES = 21;
-const TEL_LINE_PATTERN = /^TEL[^\r\n]*/m;
+const TEL_LINE_PATTERN = /^TEL[^\r\n]*/mu;
 
 describe("deleting a person card and the write guard", () => {
   const dav = useDavHarness();

@@ -7,7 +7,7 @@
  */
 import { readFileSync } from "node:fs";
 
-const CHANGELOG_PATTERN = /\bchangelog\b/i;
+const CHANGELOG_PATTERN = /\bchangelog\b/iu;
 
 function main() {
   let input;

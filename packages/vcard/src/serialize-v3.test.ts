@@ -5,7 +5,7 @@ import { emptyCardExtras, projectCard } from "#carddav-projection.js";
 import { serializeCardV3 } from "#serialize-v3.js";
 
 const UID = "urn:uuid:0192f0aa-0000-7000-8000-000000000001";
-const FOLDED_BREAK_RE = /\r\n /g;
+const FOLDED_BREAK_RE = /\r\n /gu;
 const JPEG_BYTES = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
 const JPEG_BASE64 = "/9j/2Q==";
 const MAX_LINE_OCTETS = 75;
