@@ -1,2 +1,2 @@
-export { channelTypeSchema } from "./schema.js";
-export type { ChannelType } from "./types.js";
+export { channelTypeSchema, phoneTypeSchema } from "./schema.js";
+export type { ChannelType, PhoneType } from "./types.js";

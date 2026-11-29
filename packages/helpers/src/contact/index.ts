@@ -1,10 +1,12 @@
 export type {
   ContactAddressTypeOption,
   ContactChannelTypeOption,
+  ContactPhoneTypeOption,
 } from "#contact/channel-type-options.js";
 export {
   CONTACT_ADDRESS_TYPE_OPTIONS,
   CONTACT_CHANNEL_TYPE_OPTIONS,
+  CONTACT_PHONE_TYPE_OPTIONS,
   getContactAddressTypeEmoji,
   getContactChannelTypeEmoji,
 } from "#contact/channel-type-options.js";

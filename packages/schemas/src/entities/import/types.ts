@@ -1,4 +1,4 @@
-import type { ChannelType } from "#primitives/channel/types.js";
+import type { ChannelType, PhoneType } from "#primitives/channel/types.js";
 import type { Contact } from "../contact/types.js";
 import type { ImportantDateType } from "../important-date/types.js";
 
@@ -161,7 +161,7 @@ export interface VCardPreparedContact {
 export interface VCardPreparedPhone {
   preferred: boolean;
   prefix: string;
-  type: ChannelType;
+  type: PhoneType;
   value: string;
 }
 

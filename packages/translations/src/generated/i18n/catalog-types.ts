@@ -539,6 +539,7 @@ export type ContactInfoCatalog = {
   Title: string;
   TypeHome: string;
   TypeLabel: string;
+  TypeMobile: string;
   TypeWork: string;
 };
 

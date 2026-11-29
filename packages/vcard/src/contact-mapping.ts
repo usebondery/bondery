@@ -1,6 +1,12 @@
 import { cleanPersonName, extractNameParts, SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
 import { normalizePhoneParts } from "@bondery/helpers/phone";
-import type { Contact, ContactAddressEntry, EmailEntry, PhoneEntry } from "@bondery/schemas";
+import type {
+  Contact,
+  ContactAddressEntry,
+  EmailEntry,
+  PhoneEntry,
+  PhoneType,
+} from "@bondery/schemas";
 import type {
   VCard,
   VCardContactDraft,
@@ -20,6 +26,16 @@ function normalizePreferred(pref?: number): boolean {
 
 function mapTextTypeToContactType(types: string[]): "home" | "work" {
   return types.includes("work") ? "work" : "home";
+}
+
+/** vCard `TYPE=cell` is Bondery "mobile"; other phones fall back like emails (work, else home). */
+function mapPhoneTypeToContactType(types: string[]): PhoneType {
+  return types.includes("cell") ? "mobile" : mapTextTypeToContactType(types);
+}
+
+/** Bondery "mobile" is vCard `TYPE=cell`; home and work keep their names. */
+function mapContactPhoneTypeToVCardType(type: PhoneType): "cell" | "home" | "work" {
+  return type === "mobile" ? "cell" : type;
 }
 
 function splitPhoneUri(
@@ -57,7 +73,7 @@ function mapPhones(phones: PhoneEntry[] | null): VCardPhone[] {
     .filter((phone) => phone.value.trim())
     .map((phone) => ({
       pref: phone.preferred ? 1 : undefined,
-      types: [phone.type, "voice"],
+      types: [mapContactPhoneTypeToVCardType(phone.type), "voice"],
       uri: `tel:${phone.prefix}${phone.value.trim()}`,
       value: `${phone.prefix}${phone.value.trim()}`,
     }));
@@ -473,7 +489,7 @@ export function vCardToContactDraft(
       return {
         preferred: normalizePreferred(phone.pref),
         prefix: split.prefix,
-        type: mapTextTypeToContactType(phone.types),
+        type: mapPhoneTypeToContactType(phone.types),
         value: split.value || phone.value,
       };
     }),

@@ -1,7 +1,12 @@
 import { z } from "zod";
-import type { ChannelType } from "./types.js";
+import type { ChannelType, PhoneType } from "./types.js";
 
-/** Shared channel enum used by phone/email entries. */
+/** Email category enum. */
 export const channelTypeSchema = z
   .enum(["home", "work"])
-  .describe("Channel category, such as home or work") satisfies z.ZodType<ChannelType>;
+  .describe("Email category, such as home or work") satisfies z.ZodType<ChannelType>;
+
+/** Phone category enum. Phones add "mobile" next to the email categories. */
+export const phoneTypeSchema = z
+  .enum(["mobile", "home", "work"])
+  .describe("Phone category: mobile, home, or work") satisfies z.ZodType<PhoneType>;

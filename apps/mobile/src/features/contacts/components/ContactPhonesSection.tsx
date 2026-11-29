@@ -157,8 +157,11 @@ export function ContactPhonesSection({ phones, onSavePhones }: ContactPhonesSect
         </View>
       ) : (
         phones.map((phone, index) => {
-          const typeLabel =
-            phone.type === "work" ? tContactInfo("TypeWork") : tContactInfo("TypeHome");
+          const typeLabel = {
+            home: tContactInfo("TypeHome"),
+            mobile: tContactInfo("TypeMobile"),
+            work: tContactInfo("TypeWork"),
+          }[phone.type];
           const displayPhone = formatDisplayPhone(phone);
           const preferredSuffix = phone.preferred ? `, ${tContactInfo("Preferred")}` : "";
           const accessibilityLabel = `${typeLabel} phone, ${displayPhone}${preferredSuffix}`;
