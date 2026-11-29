@@ -1,0 +1,39 @@
+name: Trivy
+
+# Weekly filesystem scan — SARIF uploads to Security → Code scanning alerts
+# alongside CodeQL and Semgrep. Covers lockfile dependencies, Dockerfile
+# misconfigurations, and secrets in the tree. Scanning the *built* images
+# (base-image OS package CVEs) is not covered here — that needs the images
+# from stage-images.yml and is a follow-up.
+
+on:
+  schedule:
+    - cron: "47 4 * * 2" # Tuesdays 04:47 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          format: sarif
+          output: trivy-results.sarif
+
+      - name: Upload SARIF to code scanning
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy

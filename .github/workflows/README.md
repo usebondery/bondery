@@ -45,16 +45,18 @@ shared/
 
 ## Naming rules
 
-| Prefix             | Meaning                                     | Trigger                                                                                                       |
-| ------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `verify`           | Quality gates                               | **PR only** (`website-build` path-filtered; `contract` always runs). Uses `concurrency` to cancel stale runs. |
-| `stage-images`     | Integration images on main                  | Push to `main` (path-filtered matrix: api, webapp, website)                                                   |
-| `deploy-*`         | Production CD (floating channel)            | Push to `release` (path-filtered); website promotes `:sha` when staged on main                                |
-| `release-*`        | Versioned production releases               | Git tag `vX.Y.Z` (skips `-rc.`)                                                                               |
-| `rc-release`       | Named RC / beta                             | Git tag `vX.Y.Z-rc.N`                                                                                         |
-| `shared-*`         | Reusable workflows (not triggered directly) | `workflow_call` only                                                                                          |
-| `sync-dokploy-env` | Infisical → Dokploy ops env sync            | `workflow_dispatch` (OIDC only; no GitHub secrets)                                                            |
-| `codeql`           | Weekly CodeQL scan → code scanning alerts   | `schedule` (Mon 04:41 UTC) + `workflow_dispatch`; no PR gate (Semgrep owns that)                              |
+| Prefix             | Meaning                                                           | Trigger                                                                                                       |
+| ------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `verify`           | Quality gates                                                     | **PR only** (`website-build` path-filtered; `contract` always runs). Uses `concurrency` to cancel stale runs. |
+| `stage-images`     | Integration images on main                                        | Push to `main` (path-filtered matrix: api, webapp, website)                                                   |
+| `deploy-*`         | Production CD (floating channel)                                  | Push to `release` (path-filtered); website promotes `:sha` when staged on main                                |
+| `release-*`        | Versioned production releases                                     | Git tag `vX.Y.Z` (skips `-rc.`)                                                                               |
+| `rc-release`       | Named RC / beta                                                   | Git tag `vX.Y.Z-rc.N`                                                                                         |
+| `shared-*`         | Reusable workflows (not triggered directly)                       | `workflow_call` only                                                                                          |
+| `sync-dokploy-env` | Infisical → Dokploy ops env sync                                  | `workflow_dispatch` (OIDC only; no GitHub secrets)                                                            |
+| `codeql`           | Weekly CodeQL scan → code scanning alerts                         | `schedule` (Mon 04:41 UTC) + `workflow_dispatch`; no PR gate (Semgrep owns that)                              |
+| `semgrep`          | PR gate (new findings fail) + weekly SARIF scan                   | `pull_request` (parallel with `verify`) + `schedule` (Wed 04:53 UTC) + `workflow_dispatch`                    |
+| `trivy`            | Weekly fs scan (deps, Dockerfile, secrets) → code scanning alerts | `schedule` (Tue 04:47 UTC) + `workflow_dispatch`; built-image scan is a follow-up                             |
 
 Display names use ASCII hyphens (for example `Stage - Webapp`) because GitHub rejects some workflow expressions when combined with certain name encodings, and because reusable-workflow `with:` blocks cannot use the `env` context.
 

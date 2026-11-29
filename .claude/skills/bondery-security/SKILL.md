@@ -6,7 +6,7 @@ description: >
   Use when adding authentication, authorization, API routes, secrets, uploads, webhooks,
   payments, sensitive data, extension bridges, or reviewing security-sensitive changes.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   namespace: bondery
 ---
 
@@ -67,6 +67,8 @@ Do **not** activate for routine UI refactors, copy changes, or non-security API 
 | Security review process, severity, false positives    | [references/review-playbook.md](references/review-playbook.md)                                         |
 
 Full index: [references/README.md](references/README.md).
+
+External vulnerability reports and the disclosure channel are documented in [`SECURITY.md`](../../../SECURITY.md) (points to usebondery.com/security). Route reporter-facing instructions there; never invent a contact address.
 
 Cross-skill owners: API contracts → `bondery-api`; UI error display → `bondery-ux`; Prisma schema/migrations (classic) → `bondery-database` (Prisma Next → `prisma-next-*` via `bondery-database/references/prisma-skills.md`); generic Postgres indexes/RLS (legacy stack) → `supabase-postgres-best-practices`; E2E auth flows → `bondery-e2e-tests`; policy/subprocessor disclosure accuracy → `bondery-legal`.
 
