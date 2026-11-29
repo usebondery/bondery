@@ -1,3 +1,4 @@
+import { createSocialUrl } from "@bondery/helpers";
 import type { DeviceCardPhoto } from "#carddav-parse-values.js";
 import {
   addressType,
@@ -8,6 +9,7 @@ import {
   deviceNumber,
   emailType,
   isPreferred,
+  isReadablePhone,
   phoneType,
   plainText,
 } from "#carddav-parse-values.js";
@@ -17,7 +19,7 @@ import type {
   CardProfilePlatform,
   CardProjection,
 } from "#carddav-projection.js";
-import { joinHeadline, projectCard } from "#carddav-projection.js";
+import { joinHeadline, profilePlatformOfUrl, projectCard } from "#carddav-projection.js";
 import {
   buildContentLine,
   normalizeNewlines,
@@ -46,10 +48,8 @@ const DROPPED_NAMES = new Set([
   "TITLE",
   "ORG",
   "PHOTO",
-  "TEL",
   "EMAIL",
   "ADR",
-  "URL",
 ]);
 
 const PROFILE_PLATFORMS: readonly CardProfilePlatform[] = ["linkedin", "instagram", "facebook"];
@@ -164,9 +164,14 @@ function readChannels(
     if (entry.name !== "TEL") {
       continue;
     }
-    const label = claim(claims, entry);
     const value = plainText(entry.value);
-    if (value) {
+    if (!value) {
+      claim(claims, entry);
+      continue;
+    }
+    // An unreadable number stays unclaimed, with its label, and lands in the extras.
+    if (isReadablePhone(value, defaultCountry)) {
+      const label = claim(claims, entry);
       const types = getParameterValues(entry, "TYPE").map((type) => type.toLowerCase());
       phones.push({
         preferred: isPreferred(entry, types),
@@ -226,13 +231,25 @@ function readAddresses(claims: Claims): CardDavPersonInput["addresses"] {
 
 function readSocials(claims: Claims): CardDavPersonInput["socials"] {
   const socials: CardDavPersonInput["socials"] = [];
+  const profilesTaken = new Set<CardProfilePlatform>();
+  let hasWebsite = false;
 
   for (const entry of claims.properties) {
     const value = plainText(entry.value);
     if (entry.name === "URL") {
-      claim(claims, entry);
-      if (value) {
+      // Bondery keeps one website and one handle per profile platform. Any other URL stays
+      // unclaimed, so it lands in the extras and the device gets it back.
+      const url = value ? createSocialUrl("website", value) : "";
+      const profile = url ? profilePlatformOfUrl(url) : null;
+      const isTaken = profile ? profilesTaken.has(profile) : hasWebsite;
+      if (url && !isTaken) {
+        claim(claims, entry);
         socials.push({ handle: value, platform: "website" });
+        if (profile) {
+          profilesTaken.add(profile);
+        } else {
+          hasWebsite = true;
+        }
       }
     } else if (entry.name === "X-SOCIALPROFILE") {
       const platform = getParameterValues(entry, "TYPE")

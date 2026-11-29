@@ -69,6 +69,16 @@ function deviceNumber(value: string, defaultCountry: string | null): string {
   return "error" in normalized ? raw : `${normalized.prefix}${normalized.value}`;
 }
 
+/**
+ * True when Bondery can store the number. A number it cannot read stays on the card as an extra,
+ * so the device keeps it and no write is refused because of it.
+ */
+function isReadablePhone(value: string, defaultCountry: string | null): boolean {
+  return !(
+    "error" in normalizePhoneParts("", value.replace(TEL_SCHEME_RE, ""), { defaultCountry })
+  );
+}
+
 /** Date of a device as `YYYY-MM-DD`, with year 1904 when the year is unknown. */
 function deviceDate(entry: VCardProperty): string | null {
   const value = plainText(entry.value);
@@ -159,6 +169,7 @@ export {
   deviceNumber,
   emailType,
   isPreferred,
+  isReadablePhone,
   phoneType,
   plainText,
 };

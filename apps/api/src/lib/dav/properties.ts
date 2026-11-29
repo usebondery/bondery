@@ -41,6 +41,17 @@ function privilege(name: string): XmlElement {
   return { name: davName("privilege"), value: xmlElements(xmlEmptyElement(davName(name))) };
 }
 
+/** What a device may do. `PROPPATCH` still answers 403 for each property. */
+const PRIVILEGE_NAMES = [
+  "read",
+  "write",
+  "write-content",
+  "write-properties",
+  "bind",
+  "unbind",
+  "read-current-user-privilege-set",
+] as const;
+
 function supportedReport(name: QName): XmlElement {
   return {
     name: davName("supported-report"),
@@ -121,7 +132,7 @@ function addressBookProperties(userId: string, ctag: string): PropertyEntry[] {
     },
     {
       name: davName("current-user-privilege-set"),
-      value: xmlElements(privilege("read"), privilege("read-current-user-privilege-set")),
+      value: xmlElements(...PRIVILEGE_NAMES.map(privilege)),
     },
     {
       name: cardName("max-resource-size"),
@@ -138,6 +149,10 @@ function cardProperties(etag: string, addressData?: string): PropertyEntry[] {
     { name: davName("getetag"), value: xmlText(etag) },
     { name: davName("getcontenttype"), value: xmlText(CARD_CONTENT_TYPE) },
     { name: davName("resourcetype"), value: xmlEmpty },
+    {
+      name: davName("current-user-privilege-set"),
+      value: xmlElements(...PRIVILEGE_NAMES.map(privilege)),
+    },
     ...(addressData === undefined
       ? []
       : [{ name: cardName("address-data"), value: xmlText(addressData) }]),

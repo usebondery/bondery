@@ -107,9 +107,10 @@ function generatePerson(seed: number): CardDavPersonInput {
       prefix: "+420",
       sortOrder: index,
       type: pick(random, PHONE_TYPES),
-      value: digits(random, 9),
+      value: `7${digits(random, 8)}`,
     })),
     photoVersion: random() < 0.5 ? "2026-03-01T10:00:00.000Z" : null,
+    // A card holds one website: a device card never carries more than the first URL as a website.
     socials: many(random, 5, () => {
       const platform = pick(random, [
         "linkedin",
@@ -126,7 +127,11 @@ function generatePerson(seed: number): CardDavPersonInput {
             ? `+420${digits(random, 9)}`
             : `jane.doe${digits(random, 3)}`;
       return { handle, platform };
-    }),
+    }).filter(
+      (social, index, all) =>
+        social.platform !== "website" ||
+        all.findIndex((other) => other.platform === "website") === index,
+    ),
   };
 }
 

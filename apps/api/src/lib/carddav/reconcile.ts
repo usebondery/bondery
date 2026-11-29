@@ -9,6 +9,7 @@
 import { type PrismaClient, prisma } from "@bondery/db";
 import { CARDDAV_LIMITS } from "@bondery/schemas";
 import { ensureAddressBook } from "./address-book.js";
+import { AddressBookLockTimeoutError, isLockTimeout } from "./address-book-lock.js";
 import { getAddressBookState } from "./card-store.js";
 import { readLogChunk } from "./change-log.js";
 import { foldPersons, NOT_MYSELF } from "./fold-persons.js";
@@ -74,9 +75,60 @@ async function lockAddressBook(tx: PrismaClient, userId: string): Promise<Locked
     FOR UPDATE SKIP LOCKED
   `;
   const [row] = rows;
-  if (!row) {
-    return null;
+  return row ? toLockedBook(row) : null;
+}
+
+/**
+ * Locks the user's address-book row for a device write and waits for it. A device write runs in
+ * the transaction of `withSyncedWrite`, so the lock lasts until the person and its card commit
+ * together. Two writes of one user then run one after the other.
+ *
+ * @returns Null when the user has no address book.
+ * @throws AddressBookLockTimeoutError when the row stays locked for `lockTimeoutMs`.
+ */
+async function lockAddressBookForWrite(
+  tx: PrismaClient,
+  userId: string,
+  lockTimeoutMs: number,
+): Promise<LockedBook | null> {
+  const lockTimeout = `${lockTimeoutMs}ms`;
+  await tx.$executeRaw`SELECT set_config('lock_timeout', ${lockTimeout}, true)`;
+  try {
+    const rows = await tx.$queryRaw<LockedBookRow[]>`
+      SELECT id, revision, reconciled_through, projection_version, rebuild_head,
+             rebuild_after_person_id::text AS rebuild_after_person_id
+      FROM carddav_address_books
+      WHERE user_id = ${userId}::uuid
+      FOR UPDATE
+    `;
+    const [row] = rows;
+    return row ? toLockedBook(row) : null;
+  } catch (error) {
+    if (isLockTimeout(error)) {
+      throw new AddressBookLockTimeoutError(userId, error);
+    }
+    throw error;
+  } finally {
+    // The timeout covers only the wait for this lock.
+    await tx.$executeRaw`SELECT set_config('lock_timeout', '0', true)`;
   }
+}
+
+/** Reads the book row the caller already holds. */
+async function readHeldBook(tx: PrismaClient, userId: string): Promise<LockedBook> {
+  const [row] = await tx.$queryRaw<LockedBookRow[]>`
+    SELECT id, revision, reconciled_through, projection_version, rebuild_head,
+           rebuild_after_person_id::text AS rebuild_after_person_id
+    FROM carddav_address_books
+    WHERE user_id = ${userId}::uuid
+  `;
+  if (!row) {
+    throw new Error(`Address book of user ${userId} vanished while locked`);
+  }
+  return toLockedBook(row);
+}
+
+function toLockedBook(row: LockedBookRow): LockedBook {
   return {
     id: row.id,
     projectionVersion: row.projection_version,
@@ -231,6 +283,32 @@ async function runChunk(userId: string, chunkLimit: number): Promise<ChunkOutcom
 }
 
 /**
+ * Folds every pending change into the cards, inside the caller's transaction. The caller holds
+ * the address-book lock (`lockAddressBookForWrite`), so the card ETags are current when it
+ * checks a precondition. Run `reconcileUntilDone` before the transaction opens, so this call
+ * finds little to do.
+ *
+ * @returns The book row after the fold. Its revision is the base for the next card write.
+ */
+async function reconcileLocked(
+  tx: PrismaClient,
+  userId: string,
+  book: LockedBook,
+): Promise<LockedBook> {
+  let current = book;
+  for (;;) {
+    const outcome =
+      current.projectionVersion < CARDDAV_PROJECTION_VERSION
+        ? await rebuildChunk(tx, userId, current, CARDDAV_LIMITS.reconcileChunkSize)
+        : await incrementalChunk(tx, userId, current, CARDDAV_LIMITS.reconcileChunkSize);
+    if (outcome.kind === "done") {
+      return current;
+    }
+    current = await readHeldBook(tx, userId);
+  }
+}
+
+/**
  * Folds the change log into the user's cards. Safe to call on every DAV request.
  *
  * - Returns `done: false` at once when another reconcile holds the address-book lock. The
@@ -273,11 +351,13 @@ async function reconcileAddressBook(
   }
 }
 
-export type { ReconcileOptions, ReconcileResult };
+export type { LockedBook, ReconcileOptions, ReconcileResult };
 export {
   CARDDAV_PROJECTION_VERSION,
   findOrphanCardPersonIds,
+  lockAddressBookForWrite,
   nextPersonIds,
   readHeadSequence,
   reconcileAddressBook,
+  reconcileLocked,
 };

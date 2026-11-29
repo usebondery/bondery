@@ -41,6 +41,7 @@ export type CarddavCardVersionCountAggregateOutputType = {
   cardId: number
   etag: number
   projection: number
+  extras: number
   createdAt: number
   _all: number
 }
@@ -62,6 +63,7 @@ export type CarddavCardVersionCountAggregateInputType = {
   cardId?: true
   etag?: true
   projection?: true
+  extras?: true
   createdAt?: true
   _all?: true
 }
@@ -142,6 +144,7 @@ export type CarddavCardVersionGroupByOutputType = {
   cardId: string
   etag: string
   projection: runtime.JsonValue
+  extras: runtime.JsonValue | null
   createdAt: Date
   _count: CarddavCardVersionCountAggregateOutputType | null
   _min: CarddavCardVersionMinAggregateOutputType | null
@@ -170,6 +173,7 @@ export type CarddavCardVersionWhereInput = {
   cardId?: Prisma.UuidFilter<"CarddavCardVersion"> | string
   etag?: Prisma.StringFilter<"CarddavCardVersion"> | string
   projection?: Prisma.JsonFilter<"CarddavCardVersion">
+  extras?: Prisma.JsonNullableFilter<"CarddavCardVersion">
   createdAt?: Prisma.DateTimeFilter<"CarddavCardVersion"> | Date | string
   card?: Prisma.XOR<Prisma.CarddavCardScalarRelationFilter, Prisma.CarddavCardWhereInput>
 }
@@ -178,6 +182,7 @@ export type CarddavCardVersionOrderByWithRelationInput = {
   cardId?: Prisma.SortOrder
   etag?: Prisma.SortOrder
   projection?: Prisma.SortOrder
+  extras?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   card?: Prisma.CarddavCardOrderByWithRelationInput
 }
@@ -190,6 +195,7 @@ export type CarddavCardVersionWhereUniqueInput = Prisma.AtLeast<{
   cardId?: Prisma.UuidFilter<"CarddavCardVersion"> | string
   etag?: Prisma.StringFilter<"CarddavCardVersion"> | string
   projection?: Prisma.JsonFilter<"CarddavCardVersion">
+  extras?: Prisma.JsonNullableFilter<"CarddavCardVersion">
   createdAt?: Prisma.DateTimeFilter<"CarddavCardVersion"> | Date | string
   card?: Prisma.XOR<Prisma.CarddavCardScalarRelationFilter, Prisma.CarddavCardWhereInput>
 }, "cardId_etag">
@@ -198,6 +204,7 @@ export type CarddavCardVersionOrderByWithAggregationInput = {
   cardId?: Prisma.SortOrder
   etag?: Prisma.SortOrder
   projection?: Prisma.SortOrder
+  extras?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.CarddavCardVersionCountOrderByAggregateInput
   _max?: Prisma.CarddavCardVersionMaxOrderByAggregateInput
@@ -211,12 +218,14 @@ export type CarddavCardVersionScalarWhereWithAggregatesInput = {
   cardId?: Prisma.UuidWithAggregatesFilter<"CarddavCardVersion"> | string
   etag?: Prisma.StringWithAggregatesFilter<"CarddavCardVersion"> | string
   projection?: Prisma.JsonWithAggregatesFilter<"CarddavCardVersion">
+  extras?: Prisma.JsonNullableWithAggregatesFilter<"CarddavCardVersion">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CarddavCardVersion"> | Date | string
 }
 
 export type CarddavCardVersionCreateInput = {
   etag: string
   projection: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   card: Prisma.CarddavCardCreateNestedOneWithoutVersionsInput
 }
@@ -225,12 +234,14 @@ export type CarddavCardVersionUncheckedCreateInput = {
   cardId: string
   etag: string
   projection: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type CarddavCardVersionUpdateInput = {
   etag?: Prisma.StringFieldUpdateOperationsInput | string
   projection?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   card?: Prisma.CarddavCardUpdateOneRequiredWithoutVersionsNestedInput
 }
@@ -239,6 +250,7 @@ export type CarddavCardVersionUncheckedUpdateInput = {
   cardId?: Prisma.StringFieldUpdateOperationsInput | string
   etag?: Prisma.StringFieldUpdateOperationsInput | string
   projection?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -246,12 +258,14 @@ export type CarddavCardVersionCreateManyInput = {
   cardId: string
   etag: string
   projection: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type CarddavCardVersionUpdateManyMutationInput = {
   etag?: Prisma.StringFieldUpdateOperationsInput | string
   projection?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -259,6 +273,7 @@ export type CarddavCardVersionUncheckedUpdateManyInput = {
   cardId?: Prisma.StringFieldUpdateOperationsInput | string
   etag?: Prisma.StringFieldUpdateOperationsInput | string
   projection?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -281,6 +296,7 @@ export type CarddavCardVersionCountOrderByAggregateInput = {
   cardId?: Prisma.SortOrder
   etag?: Prisma.SortOrder
   projection?: Prisma.SortOrder
+  extras?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -341,12 +357,14 @@ export type CarddavCardVersionUncheckedUpdateManyWithoutCardNestedInput = {
 export type CarddavCardVersionCreateWithoutCardInput = {
   etag: string
   projection: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type CarddavCardVersionUncheckedCreateWithoutCardInput = {
   etag: string
   projection: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -383,30 +401,35 @@ export type CarddavCardVersionScalarWhereInput = {
   cardId?: Prisma.UuidFilter<"CarddavCardVersion"> | string
   etag?: Prisma.StringFilter<"CarddavCardVersion"> | string
   projection?: Prisma.JsonFilter<"CarddavCardVersion">
+  extras?: Prisma.JsonNullableFilter<"CarddavCardVersion">
   createdAt?: Prisma.DateTimeFilter<"CarddavCardVersion"> | Date | string
 }
 
 export type CarddavCardVersionCreateManyCardInput = {
   etag: string
   projection: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type CarddavCardVersionUpdateWithoutCardInput = {
   etag?: Prisma.StringFieldUpdateOperationsInput | string
   projection?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CarddavCardVersionUncheckedUpdateWithoutCardInput = {
   etag?: Prisma.StringFieldUpdateOperationsInput | string
   projection?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CarddavCardVersionUncheckedUpdateManyWithoutCardInput = {
   etag?: Prisma.StringFieldUpdateOperationsInput | string
   projection?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  extras?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -416,6 +439,7 @@ export type CarddavCardVersionSelect<ExtArgs extends runtime.Types.Extensions.In
   cardId?: boolean
   etag?: boolean
   projection?: boolean
+  extras?: boolean
   createdAt?: boolean
   card?: boolean | Prisma.CarddavCardDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carddavCardVersion"]>
@@ -424,6 +448,7 @@ export type CarddavCardVersionSelectCreateManyAndReturn<ExtArgs extends runtime.
   cardId?: boolean
   etag?: boolean
   projection?: boolean
+  extras?: boolean
   createdAt?: boolean
   card?: boolean | Prisma.CarddavCardDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carddavCardVersion"]>
@@ -432,6 +457,7 @@ export type CarddavCardVersionSelectUpdateManyAndReturn<ExtArgs extends runtime.
   cardId?: boolean
   etag?: boolean
   projection?: boolean
+  extras?: boolean
   createdAt?: boolean
   card?: boolean | Prisma.CarddavCardDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carddavCardVersion"]>
@@ -440,10 +466,11 @@ export type CarddavCardVersionSelectScalar = {
   cardId?: boolean
   etag?: boolean
   projection?: boolean
+  extras?: boolean
   createdAt?: boolean
 }
 
-export type CarddavCardVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"cardId" | "etag" | "projection" | "createdAt", ExtArgs["result"]["carddavCardVersion"]>
+export type CarddavCardVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"cardId" | "etag" | "projection" | "extras" | "createdAt", ExtArgs["result"]["carddavCardVersion"]>
 export type CarddavCardVersionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   card?: boolean | Prisma.CarddavCardDefaultArgs<ExtArgs>
 }
@@ -463,6 +490,10 @@ export type $CarddavCardVersionPayload<ExtArgs extends runtime.Types.Extensions.
     cardId: string
     etag: string
     projection: runtime.JsonValue
+    /**
+     * Extras of this version. Null on rows written before the column existed: unknown, not empty.
+     */
+    extras: runtime.JsonValue | null
     createdAt: Date
   }, ExtArgs["result"]["carddavCardVersion"]>
   composites: {}
@@ -891,6 +922,7 @@ export interface CarddavCardVersionFieldRefs {
   readonly cardId: Prisma.FieldRef<"CarddavCardVersion", 'String'>
   readonly etag: Prisma.FieldRef<"CarddavCardVersion", 'String'>
   readonly projection: Prisma.FieldRef<"CarddavCardVersion", 'Json'>
+  readonly extras: Prisma.FieldRef<"CarddavCardVersion", 'Json'>
   readonly createdAt: Prisma.FieldRef<"CarddavCardVersion", 'DateTime'>
 }
     

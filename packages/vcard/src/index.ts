@@ -29,6 +29,7 @@ export {
   changedFieldGroups,
   emptyCardExtras,
   joinHeadline,
+  profilePlatformOfUrl,
   projectCard,
   readFieldGroup,
   splitHeadline,

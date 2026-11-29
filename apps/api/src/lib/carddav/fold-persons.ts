@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import type { Prisma, PrismaClient } from "@bondery/db";
 import { generateId } from "@bondery/helpers/ids";
-import { type CardProjection, projectCard, projectionEtag } from "@bondery/vcard";
+import { type CardExtras, type CardProjection, projectCard, projectionEtag } from "@bondery/vcard";
 import { parseStoredExtras, photoVersionOf, toCardInput } from "./person-input.js";
 
 /** `myself` is nullable, and `NOT (myself = true)` would drop the NULL rows. */
@@ -36,6 +36,46 @@ const PERSON_SELECT = {
   vcardExtras: { select: { properties: true } },
 } as const;
 
+/** What a card holds for one person: the projection, the extras and the ETag of both. */
+interface PersonCardState {
+  etag: string;
+  extras: CardExtras;
+  photoVersion: Date | null;
+  projection: CardProjection;
+}
+
+type PersonCardSource = Prisma.PeopleGetPayload<{ select: typeof PERSON_SELECT }>;
+
+/** The card state of a person row loaded with `PERSON_SELECT`. */
+function cardStateOf(person: PersonCardSource): PersonCardState {
+  const projection = projectCard(toCardInput(person));
+  const extras = parseStoredExtras(person.vcardExtras?.properties ?? null);
+  return {
+    etag: projectionEtag(projection, extras, "3.0"),
+    extras,
+    photoVersion: photoVersionOf(person),
+    projection,
+  };
+}
+
+/**
+ * Reads the person and computes its card state. A device write calls it after the domain write,
+ * inside the same transaction, so the card it stores matches the person row.
+ *
+ * @returns Null when the person is gone or is the `myself` person.
+ */
+async function readPersonCardState(
+  tx: PrismaClient,
+  userId: string,
+  personId: string,
+): Promise<PersonCardState | null> {
+  const person = await tx.people.findFirst({
+    select: PERSON_SELECT,
+    where: { id: personId, OR: NOT_MYSELF, userId },
+  });
+  return person ? cardStateOf(person) : null;
+}
+
 /** The address-book row a fold writes under. The caller holds its lock. */
 interface FoldBook {
   id: string;
@@ -50,6 +90,7 @@ interface CardUpdate {
 interface VersionRow {
   cardId: string;
   etag: string;
+  extras: CardExtras;
   projection: CardProjection;
 }
 
@@ -109,10 +150,7 @@ async function planCardWrites(
       continue;
     }
 
-    const projection = projectCard(toCardInput(person));
-    const extras = parseStoredExtras(person.vcardExtras?.properties ?? null);
-    const etag = projectionEtag(projection, extras, "3.0");
-    const photoVersion = photoVersionOf(person);
+    const { etag, extras, photoVersion, projection } = cardStateOf(person);
 
     if (!card) {
       writes.revision += 1n;
@@ -130,7 +168,7 @@ async function planCardWrites(
         uid: `urn:uuid:${personId}`,
         userId,
       });
-      writes.versions.push({ cardId: id, etag, projection });
+      writes.versions.push({ cardId: id, etag, extras, projection });
     } else if (
       card.etag !== etag ||
       card.deletedAt !== null ||
@@ -147,7 +185,7 @@ async function planCardWrites(
         },
         id: card.id,
       });
-      writes.versions.push({ cardId: card.id, etag, projection });
+      writes.versions.push({ cardId: card.id, etag, extras, projection });
     }
   }
   return writes;
@@ -184,6 +222,7 @@ async function applyCardWrites(tx: PrismaClient, writes: CardWrites): Promise<vo
       data: writes.versions.slice(index, index + WRITE_BATCH_SIZE).map((version) => ({
         cardId: version.cardId,
         etag: version.etag,
+        extras: version.extras as unknown as Prisma.InputJsonValue,
         projection: toJson(version.projection),
       })),
       skipDuplicates: true,
@@ -213,5 +252,5 @@ async function foldPersons(
   return writes.revision;
 }
 
-export type { FoldBook };
-export { foldPersons, NOT_MYSELF };
+export type { FoldBook, PersonCardState };
+export { foldPersons, NOT_MYSELF, readPersonCardState, toJson };

@@ -7,6 +7,7 @@ import {
 } from "../../lib/sync/build-changes.js";
 import { checkContactUpdateConflict } from "../../lib/sync/conflict.js";
 import { emitSyncBatch } from "../../lib/sync/emit-change.js";
+import { runAfterCommit } from "../_shared/after-commit.js";
 import { type DomainContext, DomainError, syncEmitMetaFromContext } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
 import { toSyncRow } from "../_shared/prisma-helpers.js";
@@ -102,10 +103,12 @@ export async function updateContact(
     }
   }
 
-  const serverSequence = await emitSyncBatch(user.id, changes, syncEmitMetaFromContext(ctx));
+  // `db` is the client of an outer `withSyncedWrite` when a caller joins its transaction. The
+  // batch then commits with it, and the refresh waits for that commit.
+  const serverSequence = await emitSyncBatch(user.id, changes, syncEmitMetaFromContext(ctx), db);
 
   if (patchAffectsMergeRecommendations(body)) {
-    scheduleMergeRecommendationsRefresh(ctx);
+    runAfterCommit(ctx, scheduleMergeRecommendationsRefresh);
   }
 
   return {

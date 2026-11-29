@@ -9,20 +9,22 @@ import {
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { DAV_TIER } from "../../lib/platform/rate-limit.js";
 import { handleGet } from "./card.js";
+import { handleDelete } from "./delete.js";
 import { handlePropfind } from "./propfind.js";
-import { handleMethodNotAllowed, handleProppatch, handleReadOnlyWrite } from "./refusals.js";
+import { handlePut } from "./put.js";
+import { handleMethodNotAllowed, handleProppatch } from "./refusals.js";
 import { handleReport } from "./report.js";
 
 type DavHandler = (request: FastifyRequest, reply: FastifyReply) => Promise<FastifyReply>;
 
 /** One handler per method. Every method the shell registers and is not listed answers 405. */
 const HANDLERS: Readonly<Record<string, DavHandler>> = {
-  DELETE: handleReadOnlyWrite,
+  DELETE: handleDelete,
   GET: handleGet,
   HEAD: handleGet,
   PROPFIND: handlePropfind,
   PROPPATCH: handleProppatch,
-  PUT: handleReadOnlyWrite,
+  PUT: handlePut,
   REPORT: handleReport,
 };
 
@@ -32,10 +34,9 @@ function dispatch(request: FastifyRequest, reply: FastifyReply): Promise<Fastify
 }
 
 /**
- * Every CardDAV method behind the `davRoutes` shell, which has already verified the device key.
- * This milestone reads: discovery, `PROPFIND`, `addressbook-multiget` and `addressbook-query`
- * `REPORT`s, and `GET` of a card. Writes (`PUT`, `DELETE`) answer 403, and `sync-collection`
- * ships next.
+ * Every CardDAV method behind the `davRoutes` shell, which has already verified the device key:
+ * discovery, `PROPFIND`, the `REPORT`s, `GET` of a card, and the writes `PUT` and `DELETE`.
+ * `PROPPATCH` answers 403 for each property.
  */
 export const davCollectionRoutes: AppRoutePlugin = async (fastify) => {
   registerDavBodyParsers(fastify);

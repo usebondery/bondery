@@ -83,6 +83,8 @@ model CarddavCardVersion {
   card       CarddavCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
   etag       String
   projection Json
+  /// Extras of this version. Null on rows written before the column existed: unknown, not empty.
+  extras     Json?
   createdAt  DateTime    @default(now()) @map("created_at")
 
   @@id([cardId, etag])

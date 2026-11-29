@@ -14,7 +14,6 @@ import * as xml from "./dav-xml-assertions.js";
 const VCARD_START_PATTERN = /BEGIN:VCARD/;
 
 const FINITE_DEPTH_PATTERN = /propfind-finite-depth/;
-const NEED_PRIVILEGES_PATTERN = /need-privileges/;
 const SUPPORTED_REPORT_PATTERN = /supported-report/;
 const PROPFIND_PATTERN = /PROPFIND/;
 const REPORT_PATTERN = /REPORT/;
@@ -96,19 +95,6 @@ describe("the CardDAV read routes: refusals and limits", () => {
         url: dav.bookUrl(device),
       });
       assert.equal(invalid.statusCode, 400);
-    });
-
-    it("answers 403 with need-privileges for PUT and DELETE", async () => {
-      const { device, personIds } = await dav.setup(["Ada"]);
-      for (const method of ["PUT", "DELETE"]) {
-        const response = await dav.send(device, method, {
-          headers: { "content-type": "text/vcard" },
-          payload: "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:X\r\nEND:VCARD\r\n",
-          url: dav.cardUrl(device, personIds[0] as string),
-        });
-        assert.equal(response.statusCode, 403, method);
-        assert.match(response.body, NEED_PRIVILEGES_PATTERN);
-      }
     });
 
     it("answers PROPPATCH with a 207 that holds a 403 for each property", async () => {

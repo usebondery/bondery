@@ -7,8 +7,8 @@ import { MAX_DAV_XML_BYTES } from "./xml/index.js";
  * Body parsers of the DAV plugin. They apply to this plugin only: the REST routes keep their own.
  *
  * - XML (`text/xml`, `application/xml`) reads as a string up to the XML layer's cap, 1 MiB.
- * - A vCard (`text/vcard`) reads as a string up to `CARDDAV_LIMITS.vcardBodyMaxBytes`. No route
- *   reads it yet. It parses so that an oversize body answers 413 and not 415.
+ * - A vCard (`text/vcard`, and `text/x-vcard` from older clients) reads as a string up to
+ *   `CARDDAV_LIMITS.vcardBodyMaxBytes`. `PUT` of a card reads it. An oversize body answers 413.
  * - Any other type is discarded, so a client with an odd `Content-Type` still gets the real
  *   answer for the route.
  *
@@ -23,7 +23,7 @@ export function registerDavBodyParsers(fastify: AppFastifyInstance): void {
     },
   );
   fastify.addContentTypeParser(
-    "text/vcard",
+    ["text/vcard", "text/x-vcard"],
     { bodyLimit: CARDDAV_LIMITS.vcardBodyMaxBytes, parseAs: "string" },
     (_request, body, done) => {
       done(null, body);

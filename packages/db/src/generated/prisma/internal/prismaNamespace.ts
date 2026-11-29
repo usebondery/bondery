@@ -4416,6 +4416,7 @@ export const CarddavCardVersionScalarFieldEnum = {
   cardId: 'cardId',
   etag: 'etag',
   projection: 'projection',
+  extras: 'extras',
   createdAt: 'createdAt'
 } as const
 

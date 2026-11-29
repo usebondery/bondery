@@ -197,7 +197,6 @@ describe("parseDeviceCard", () => {
         "TITLE:a",
         "TITLE:b",
         "ORG:c",
-        "TEL:+1",
         "EMAIL:a@b.c",
         "ADR:;;;;;;",
         "URL:https://x.example",
@@ -205,6 +204,55 @@ describe("parseDeviceCard", () => {
       ),
     );
     assert.deepEqual(parsed.extras.properties, []);
+  });
+
+  it("maps the first website and keeps every other URL as an extra", () => {
+    const parsed = person(
+      card(
+        "VERSION:3.0",
+        "UID:x",
+        "N:Doe;Jane;;;",
+        "URL:https://one.example",
+        "item1.URL:https://two.example",
+        "item1.X-ABLabel:blog",
+        "URL:https://www.linkedin.com/in/jane",
+        "URL:https://www.linkedin.com/in/other",
+      ),
+    );
+    assert.deepEqual(parsed.projection.websites, ["https://one.example"]);
+    assert.deepEqual(parsed.projection.socialProfiles, [{ handle: "jane", platform: "linkedin" }]);
+    assert.deepEqual(
+      parsed.extras.properties.map((entry) => [entry.group ?? null, entry.name, entry.value]),
+      [
+        ["item1", "URL", "https://two.example"],
+        ["item1", "X-ABLABEL", "blog"],
+        [null, "URL", "https://www.linkedin.com/in/other"],
+      ],
+    );
+  });
+
+  it("keeps a phone number Bondery cannot read, with its label, as an extra", () => {
+    const parsed = person(
+      card(
+        "VERSION:3.0",
+        "UID:x",
+        "N:Doe;Jane;;;",
+        "TEL;type=CELL:+420 777 123 456",
+        "item1.TEL:12",
+        "item1.X-ABLabel:short code",
+      ),
+      "CZ",
+    );
+    assert.deepEqual(parsed.projection.phones, [
+      { preferred: false, type: "mobile", value: "+420777123456" },
+    ]);
+    assert.deepEqual(
+      parsed.extras.properties.map((entry) => [entry.group ?? null, entry.name, entry.value]),
+      [
+        ["item1", "TEL", "12"],
+        ["item1", "X-ABLABEL", "short code"],
+      ],
+    );
   });
 
   it("keeps unmapped IMPP and social profiles as extras", () => {

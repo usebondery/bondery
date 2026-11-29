@@ -465,6 +465,7 @@ export {
   emptyCardExtras,
   extractProfileHandle,
   joinHeadline,
+  profilePlatformOfUrl,
   projectCard,
   readFieldGroup,
   splitHeadline,
