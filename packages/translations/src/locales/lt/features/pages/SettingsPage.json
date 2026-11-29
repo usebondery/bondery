@@ -452,7 +452,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browser Extension",
-    "BrowserExtensionTileTooltip": "Išsaugokite žmones iš „LinkedIn“ ir „Instagram“ profilių „Bondery“ vienu paspaudimu.",
+    "BrowserExtensionTileTooltip": "Išsaugok žmones iš „LinkedIn“ ir „Instagram“ profilių „Bondery“ vienu paspaudimu.",
     "Cancel": "Cancel",
     "CannotUnlink": "Cannot unlink",
     "ChromeExtensionModal": {
@@ -474,7 +474,7 @@
     "Connecting": "Connecting to {provider}",
     "DesktopApp": "Desktop App (PWA)",
     "DesktopAppInstalledTooltip": "Programėlė įdiegta šiame įrenginyje.",
-    "DesktopAppTileTooltip": "Įdiekite „Bondery“ kaip programėlę savo kompiuteryje. Ji atsidaro atskirame lange.",
+    "DesktopAppTileTooltip": "Įdiek „Bondery“ kaip programėlę savo kompiuteryje. Ji atsidaro atskirame lange.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",

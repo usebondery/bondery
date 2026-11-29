@@ -482,7 +482,7 @@
     "Connecting": "Connecting to {provider}",
     "DesktopApp": "Desktop App (PWA)",
     "DesktopAppInstalledTooltip": "Aplikacja jest zainstalowana na tym urządzeniu.",
-    "DesktopAppTileTooltip": "Zainstaluj Bondery jako aplikację na komputerze. Otwiera się we własnym oknie.",
+    "DesktopAppTileTooltip": "Zainstaluj Bondery jako aplikację na swoim komputerze. Otworzy się w osobnym oknie.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",

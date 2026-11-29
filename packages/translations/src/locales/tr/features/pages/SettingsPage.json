@@ -444,7 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browser Extension",
-    "BrowserExtensionTileTooltip": "LinkedIn ve Instagram profillerindeki kişileri tek tıkla Bondery’ye kaydedin.",
+    "BrowserExtensionTileTooltip": "LinkedIn ve Instagram profillerindeki kişileri tek tıkla Bondery’ye kaydet.",
     "Cancel": "Cancel",
     "CannotUnlink": "Cannot unlink",
     "ChromeExtensionModal": {
@@ -466,7 +466,7 @@
     "Connecting": "Connecting to {provider}",
     "DesktopApp": "Desktop App (PWA)",
     "DesktopAppInstalledTooltip": "Uygulama bu cihazda yüklü.",
-    "DesktopAppTileTooltip": "Bondery’yi bilgisayarınıza uygulama olarak yükleyin. Kendi penceresinde açılır.",
+    "DesktopAppTileTooltip": "Bondery’yi bilgisayarına uygulama olarak yükle. Kendi penceresinde açılır.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",
