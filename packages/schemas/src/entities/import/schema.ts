@@ -4,7 +4,7 @@ import {
   VCARD_IMPORT_COMMIT_BATCH_SIZE,
 } from "#constants/import.js";
 import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
-import { channelTypeSchema } from "#primitives/channel/schema.js";
+import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
 import { nullableDateTimeSchema } from "../_shared/schema.js";
 import { contactAddressTypeSchema } from "../address/schema.js";
 import { contactSchema } from "../contact/schema.js";
@@ -35,7 +35,7 @@ import type {
 const vcardPreparedPhoneSchema = z.object({
   preferred: z.boolean().describe("True when this is the contact's primary phone number"),
   prefix: z.string().describe("Country calling code, digits only"),
-  type: channelTypeSchema.describe("Phone category, such as home or work"),
+  type: phoneTypeSchema.describe("Phone category: mobile, home, or work"),
   value: z.string().describe("Phone number in local or international form"),
 });
 

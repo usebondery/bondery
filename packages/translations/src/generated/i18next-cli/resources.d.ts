@@ -1981,6 +1981,7 @@ export default interface Resources {
     "Title": "Contact Information",
     "TypeHome": "Home",
     "TypeLabel": "Type",
+    "TypeMobile": "Mobile",
     "TypeWork": "Work"
   },
   "features/sections/ContactPhotoUpload": {

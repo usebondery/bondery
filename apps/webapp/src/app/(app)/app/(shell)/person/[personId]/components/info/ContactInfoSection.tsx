@@ -42,8 +42,14 @@ export function ContactInfoSection({
     ...labels,
   };
 
+  const phoneTypeLabels = {
+    home: text.typeHome,
+    mobile: text.typeMobile,
+    work: text.typeWork,
+  } as const;
+
   const phoneTypeOptions = PHONE_TYPE_OPTIONS.map((option) => ({
-    label: option.value === "home" ? text.typeHome : text.typeWork,
+    label: phoneTypeLabels[option.value],
     leftSection: <span>{option.emoji}</span>,
     value: option.value,
   }));

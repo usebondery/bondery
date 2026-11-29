@@ -8,6 +8,7 @@ export type {
   ContactAddressTypeOption,
   ContactChannelTypeOption,
   ContactNameFields,
+  ContactPhoneTypeOption,
   ShareableFieldPreview,
   ShareableFieldPreviewSource,
 } from "#contact/index.js";
@@ -15,6 +16,7 @@ export {
   buildShareableFieldPreviews,
   CONTACT_ADDRESS_TYPE_OPTIONS,
   CONTACT_CHANNEL_TYPE_OPTIONS,
+  CONTACT_PHONE_TYPE_OPTIONS,
   formatContactName,
   getContactAddressTypeEmoji,
   getContactChannelTypeEmoji,

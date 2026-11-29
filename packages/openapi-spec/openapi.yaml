@@ -470,9 +470,10 @@ components:
               type:
                 type: string
                 enum:
+                  - mobile
                   - home
                   - work
-                description: Phone category, such as home or work
+                description: "Phone category: mobile, home, or work"
               value:
                 type: string
                 minLength: 1
@@ -2347,9 +2348,10 @@ paths:
                               type:
                                 type: string
                                 enum:
+                                  - mobile
                                   - home
                                   - work
-                                description: Phone category, such as home or work
+                                description: "Phone category: mobile, home, or work"
                               value:
                                 type: string
                                 minLength: 1
@@ -2902,9 +2904,10 @@ paths:
                       type:
                         type: string
                         enum:
+                          - mobile
                           - home
                           - work
-                        description: Phone category, such as home or work
+                        description: "Phone category: mobile, home, or work"
                       value:
                         type: string
                         minLength: 1
@@ -5593,9 +5596,10 @@ paths:
                       type:
                         type: string
                         enum:
+                          - mobile
                           - home
                           - work
-                        description: Phone category, such as home or work
+                        description: "Phone category: mobile, home, or work"
                       value:
                         type: string
                         minLength: 1
@@ -13963,9 +13967,10 @@ paths:
                               type:
                                 type: string
                                 enum:
+                                  - mobile
                                   - home
                                   - work
-                                description: Phone category, such as home or work
+                                description: "Phone category: mobile, home, or work"
                               value:
                                 type: string
                                 description: Phone number in local or international form
@@ -14374,9 +14379,10 @@ paths:
                             type:
                               type: string
                               enum:
+                                - mobile
                                 - home
                                 - work
-                              description: Phone category, such as home or work
+                              description: "Phone category: mobile, home, or work"
                             value:
                               type: string
                               description: Phone number in local or international form
@@ -16049,9 +16055,10 @@ paths:
                               type:
                                 type: string
                                 enum:
+                                  - mobile
                                   - home
                                   - work
-                                description: Phone category, such as home or work
+                                description: "Phone category: mobile, home, or work"
                               value:
                                 type: string
                                 minLength: 1
@@ -26055,9 +26062,10 @@ paths:
                                     type:
                                       type: string
                                       enum:
+                                        - mobile
                                         - home
                                         - work
-                                      description: Phone category, such as home or work
+                                      description: "Phone category: mobile, home, or work"
                                     value:
                                       type: string
                                       minLength: 1
@@ -26334,9 +26342,10 @@ paths:
                                     type:
                                       type: string
                                       enum:
+                                        - mobile
                                         - home
                                         - work
-                                      description: Phone category, such as home or work
+                                      description: "Phone category: mobile, home, or work"
                                     value:
                                       type: string
                                       minLength: 1

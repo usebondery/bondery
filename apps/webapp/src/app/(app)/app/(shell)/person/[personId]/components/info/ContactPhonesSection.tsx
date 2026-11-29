@@ -11,9 +11,9 @@ import {
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import {
-  type ContactType,
   firstZodErrorMessage,
   type PhoneEntry,
+  type PhoneType,
   replacePhonesSchema,
 } from "@bondery/schemas";
 import { Card, Group, Input, Loader, Menu, Stack, Tooltip } from "@mantine/core";
@@ -143,7 +143,7 @@ export function ContactPhonesSection({
     persistPhones(localPhones.map((phone, i) => (i === index ? { ...phone, prefix } : phone)));
   };
 
-  const handlePhoneTypeChange = (index: number, type: ContactType) => {
+  const handlePhoneTypeChange = (index: number, type: PhoneType) => {
     persistPhones(localPhones.map((phone, i) => (i === index ? { ...phone, type } : phone)));
   };
 
@@ -215,7 +215,7 @@ export function ContactPhonesSection({
                 if (!value) {
                   return;
                 }
-                handlePhoneTypeChange(index, value as ContactType);
+                handlePhoneTypeChange(index, value as PhoneType);
               }}
               size="sm"
               style={{ flex: "0 0 110px" }}
@@ -344,7 +344,7 @@ export function ContactPhonesSection({
                 }
                 setDraftPhone((previous) => ({
                   ...previous,
-                  type: value as ContactType,
+                  type: value as PhoneType,
                 }));
               }}
               size="sm"

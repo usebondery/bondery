@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CONTACT_LIMITS } from "#constants/index.js";
-import { channelTypeSchema } from "#primitives/channel/schema.js";
+import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
 import { emailAddressSchema } from "#primitives/email/schema.js";
 import type {
   EmailEntry,
@@ -33,7 +33,7 @@ const phoneEntryEntitySchema = z.object({
     .trim()
     .min(1, { error: "Country code is required" })
     .describe("Country calling code, digits only"),
-  type: channelTypeSchema.describe("Phone category, such as home or work"),
+  type: phoneTypeSchema.describe("Phone category: mobile, home, or work"),
   value: z
     .string()
     .trim()

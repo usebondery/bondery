@@ -1,5 +1,5 @@
 import { getContactAddressTypeEmoji, getContactChannelTypeEmoji } from "@bondery/helpers";
-import type { ContactAddressType, ContactType } from "@bondery/schemas";
+import type { ContactAddressType, ContactType, PhoneType } from "@bondery/schemas";
 import { IconStarFilled } from "@tabler/icons-react-native";
 import { View } from "react-native";
 import {
@@ -12,7 +12,7 @@ import { contactDetailStyles } from "./contactDetailStyles";
 
 interface ContactChannelBadgesProps {
   isPreferred?: boolean;
-  type: ContactType | ContactAddressType;
+  type: ContactType | PhoneType | ContactAddressType;
   typeNamespace?: "ContactInfo" | "ContactAddress";
 }
 
@@ -26,20 +26,22 @@ export function ContactChannelBadges({
   const colors = useMobileThemeColors();
 
   const typeLabel =
-    type === "work"
-      ? typeNamespace === "ContactAddress"
-        ? tContactAddress("TypeWork")
-        : tContactInfo("TypeWork")
-      : type === "other"
-        ? tContactAddress("TypeOther")
-        : typeNamespace === "ContactAddress"
-          ? tContactAddress("TypeHome")
-          : tContactInfo("TypeHome");
+    type === "mobile"
+      ? tContactInfo("TypeMobile")
+      : type === "work"
+        ? typeNamespace === "ContactAddress"
+          ? tContactAddress("TypeWork")
+          : tContactInfo("TypeWork")
+        : type === "other"
+          ? tContactAddress("TypeOther")
+          : typeNamespace === "ContactAddress"
+            ? tContactAddress("TypeHome")
+            : tContactInfo("TypeHome");
 
   const typeEmoji =
     typeNamespace === "ContactAddress"
       ? getContactAddressTypeEmoji(type as ContactAddressType)
-      : getContactChannelTypeEmoji(type as ContactType);
+      : getContactChannelTypeEmoji(type as ContactType | PhoneType);
 
   return (
     <View style={contactDetailStyles.badgeRow}>
