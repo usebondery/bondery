@@ -4,7 +4,6 @@
  */
 export const SETTINGS_API_KEYS_SECTION_ID = "api-keys";
 export const SETTINGS_APPS_SECTION_ID = "apps";
-export const SETTINGS_CARDDAV_SECTION_ID = "carddav-devices";
 export const SETTINGS_DATA_MANAGEMENT_SECTION_ID = "data-management";
 export const SETTINGS_DELETE_ACCOUNT_SECTION_ID = "delete-account";
 export const SETTINGS_EXPORT_SECTION_ID = "export";

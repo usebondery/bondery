@@ -2383,10 +2383,8 @@ export type SettingsPageCatalog = {
     RotateConfirm: string;
     RotateDescription: string;
     RotateErrorTitle: string;
-    RotateModalTitle: string;
     RotateTooltip: string;
     SectionDescription: string;
-    SectionTitle: string;
     ServerField: string;
     SetUpAction: string;
     ShowLabel: string;

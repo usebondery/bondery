@@ -1,20 +1,20 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
+import { docHref } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { ActionIconButton, BrandMark, errorNotificationTemplate } from "@bondery/mantine-next";
 import { CARDDAV_LIMITS, type CarddavDevice } from "@bondery/schemas";
-import { Anchor, Button, CardSection, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Anchor, Button, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAddressBook, IconKey, IconPlugConnectedX, IconRefresh } from "@tabler/icons-react";
+import { IconAddressBook, IconPlugConnectedX, IconRefresh } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { InlineEditableInput } from "@/app/(app)/app/(shell)/person/[personId]/components/info/InlineEditableInput";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { type ClientFamilyKind, getClientFamilyKind } from "@/lib/carddav/deviceStatus";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import {
-  useCarddavQuery,
   useDeleteCarddavDeviceMutation,
   useDisconnectAllCarddavMutation,
   useRenameCarddavDeviceMutation,
@@ -22,10 +22,7 @@ import {
 } from "@/lib/query/hooks/useCarddav";
 import { openDisconnectCardDavConfirm, openRemoveCardDavDeviceConfirm } from "../../cardDavActions";
 import { useCardDavSyncLabels } from "../../hooks/useCardDavSyncLabels";
-import { SETTINGS_CARDDAV_SECTION_ID } from "../../settingsSectionIds";
-import { openCardDavModal } from "../modals/openCardDavModal";
-import { SettingsCredentialCard } from "./SettingsCredentialCard";
-import { SettingsSection } from "./SettingsSection";
+import { SettingsCredentialCard } from "../cards/SettingsCredentialCard";
 
 const KEY_START_COLUMN_WIDTH = 96;
 
@@ -175,19 +172,25 @@ function CardDavDeviceRow({ device, onRemove, onResume, onRotate }: CardDavDevic
   );
 }
 
+interface CardDavDevicesListProps {
+  devices: CarddavDevice[];
+  /** Called after the identity check. The modal then shows its rotate step for the device. */
+  onRotate: (device: CarddavDevice) => void;
+}
+
 /**
- * The connected CardDAV devices. Hidden when the deployment has CardDAV off and when the
- * account has no device, because the Apps tile is then the only entry point.
+ * The connected devices inside the CardDAV modal: rename, rotate the password, remove, resume a
+ * paused device, and disconnect all. Remove and disconnect confirm in a modal on top of this one.
+ * Renders nothing for an account without devices.
  */
-export function CardDavDevicesSection() {
+export function CardDavDevicesList({ devices, onRotate }: CardDavDevicesListProps) {
   const t = useSettingsPageTranslations("CardDav");
   const tCommon = useCommonTranslations();
-  const { data: carddav } = useCarddavQuery();
   const deleteMutation = useDeleteCarddavDeviceMutation();
   const disconnectMutation = useDisconnectAllCarddavMutation();
   const resumeMutation = useResumeCarddavDeviceMutation();
 
-  if (!carddav?.enabled || carddav.devices.length === 0) {
+  if (devices.length === 0) {
     return null;
   }
 
@@ -197,7 +200,7 @@ export function CardDavDevicesSection() {
       targetId: device.id,
     });
     if (stepped === "fresh") {
-      openCardDavModal({ rotateDevice: { id: device.id, name: device.name } });
+      onRotate(device);
     }
   };
 
@@ -244,42 +247,45 @@ export function CardDavDevicesSection() {
   };
 
   return (
-    <SettingsSection
-      helpDoc="bondery.carddav.manage-devices"
-      helpLabel={t("DocsHelpLabel")}
-      icon={<IconKey size={20} stroke={1.5} />}
-      id={SETTINGS_CARDDAV_SECTION_ID}
-      title={t("SectionTitle")}
-    >
-      <CardSection inheritPadding py="md">
-        <Stack gap="md">
-          <Text c="dimmed" size="sm">
-            {t("SectionDescription")}
-          </Text>
-          <Stack gap="sm">
-            {carddav.devices.map((device) => (
-              <CardDavDeviceRow
-                device={device}
-                key={device.id}
-                onRemove={() => detachPromise(handleRemove(device))}
-                onResume={() => detachPromise(handleResume(device))}
-                onRotate={() => detachPromise(handleRotate(device))}
-              />
-            ))}
-          </Stack>
-          <Group justify="flex-end">
-            <Button
-              color="red"
-              leftSection={<IconPlugConnectedX size={16} />}
-              onClick={() => detachPromise(handleDisconnectAll())}
-              size="sm"
-              variant="subtle"
-            >
-              {t("DisconnectAllButton")}
-            </Button>
-          </Group>
-        </Stack>
-      </CardSection>
-    </SettingsSection>
+    <Stack gap="sm">
+      <Stack gap={2}>
+        <Text fw={600} size="sm">
+          {t("DevicesLabel")}
+        </Text>
+        <Text c="dimmed" size="sm">
+          {t("SectionDescription")}{" "}
+          <Anchor
+            href={docHref("bondery.carddav.manage-devices")}
+            rel="noopener noreferrer"
+            size="sm"
+            target="_blank"
+          >
+            {t("DocsHelpLabel")}
+          </Anchor>
+        </Text>
+      </Stack>
+      <Stack gap="sm">
+        {devices.map((device) => (
+          <CardDavDeviceRow
+            device={device}
+            key={device.id}
+            onRemove={() => detachPromise(handleRemove(device))}
+            onResume={() => detachPromise(handleResume(device))}
+            onRotate={() => detachPromise(handleRotate(device))}
+          />
+        ))}
+      </Stack>
+      <Group justify="flex-end">
+        <Button
+          color="red"
+          leftSection={<IconPlugConnectedX size={16} />}
+          onClick={() => detachPromise(handleDisconnectAll())}
+          size="sm"
+          variant="subtle"
+        >
+          {t("DisconnectAllButton")}
+        </Button>
+      </Group>
+    </Stack>
   );
 }

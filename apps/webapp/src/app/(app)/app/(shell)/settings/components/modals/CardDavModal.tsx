@@ -53,6 +53,9 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
   const tCommon = useCommonTranslations();
   const [step, setStep] = useState<CardDavStep>(rotateDevice ? "rotate" : initialStep);
+  const [rotateTarget, setRotateTarget] = useState<CardDavRotateTarget | null>(
+    rotateDevice ?? null,
+  );
   const [name, setName] = useState("");
   const [credentials, setCredentials] = useState<CarddavCredentials | null>(null);
   const [target, setTarget] = useState<CardDavTarget | null>(null);
@@ -101,13 +104,13 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
   };
 
   const handleRotate = async () => {
-    if (!rotateDevice || isBlocking) {
+    if (!rotateTarget || isBlocking) {
       return;
     }
     try {
       setIsMinting(true);
       const stepUpToken = await mintStepUpNonce();
-      const rotated = await rotateMutation.mutateAsync({ id: rotateDevice.id, stepUpToken });
+      const rotated = await rotateMutation.mutateAsync({ id: rotateTarget.id, stepUpToken });
       setCredentials(rotated.credentials);
       setTarget({
         baseline: rotated.device.lastSyncedAt,
@@ -140,6 +143,10 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
         carddav={query.data}
         onAddDevice={() => detachPromise(handleAddDevice())}
         onClose={closeModal}
+        onRotate={(device) => {
+          setRotateTarget({ id: device.id, name: device.name });
+          setStep("rotate");
+        }}
       />
     );
   }
@@ -176,17 +183,17 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
     );
   }
 
-  if (step === "rotate" && rotateDevice) {
+  if (step === "rotate" && rotateTarget) {
     return (
       <Stack gap="md">
-        <Text fw={600}>{rotateDevice.name}</Text>
+        <Text fw={600}>{rotateTarget.name}</Text>
         <Text size="sm">{t("RotateDescription")}</Text>
         <ModalFooter
           actionLabel={t("RotateConfirm")}
           actionLoading={isBlocking}
           cancelLabel={tApiKeys("Cancel")}
           onAction={() => detachPromise(handleRotate())}
-          onCancel={closeModal}
+          onCancel={() => setStep("about")}
         />
       </Stack>
     );

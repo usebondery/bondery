@@ -2,16 +2,17 @@
 
 import { docHref } from "@bondery/helpers";
 import { ModalFooter } from "@bondery/mantine-next";
-import type { CarddavSettings } from "@bondery/schemas";
+import type { CarddavDevice, CarddavSettings } from "@bondery/schemas";
 import { Anchor, Button, Group, List, ListItem, Stack, Text, Tooltip } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
-import { useCardDavSyncLabels } from "../../hooks/useCardDavSyncLabels";
+import { CardDavDevicesList } from "./CardDavDevicesList";
 
 interface CardDavAboutStepProps {
   carddav: CarddavSettings;
   onAddDevice: () => void;
   onClose: () => void;
+  onRotate: (device: CarddavDevice) => void;
 }
 
 function ItemList({ items, title }: { items: string[]; title: string }) {
@@ -29,11 +30,19 @@ function ItemList({ items, title }: { items: string[]; title: string }) {
   );
 }
 
-/** What CardDAV sync does, what it covers, the connected devices and the Add device button. */
-export function CardDavAboutStep({ carddav, onAddDevice, onClose }: CardDavAboutStepProps) {
+/**
+ * The home of the CardDAV modal: what CardDAV sync does and covers, every connected device with its
+ * actions, and the Add device button. Everything about CardDAV devices lives here, as everything
+ * about MCP lives in its modal.
+ */
+export function CardDavAboutStep({
+  carddav,
+  onAddDevice,
+  onClose,
+  onRotate,
+}: CardDavAboutStepProps) {
   const t = useSettingsPageTranslations("CardDav");
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
-  const syncLabel = useCardDavSyncLabels();
   const atLimit = carddav.devices.length >= carddav.maxDevices;
 
   return (
@@ -55,23 +64,7 @@ export function CardDavAboutStep({ carddav, onAddDevice, onClose }: CardDavAbout
         {t("LearnMoreDocs")}
       </Anchor>
 
-      {carddav.devices.length > 0 ? (
-        <Stack gap={4}>
-          <Text fw={600} size="sm">
-            {t("DevicesLabel")}
-          </Text>
-          {carddav.devices.map((device) => (
-            <Group gap="xs" justify="space-between" key={device.id} wrap="nowrap">
-              <Text size="sm" truncate>
-                {device.name}
-              </Text>
-              <Text c="dimmed" size="xs" style={{ flexShrink: 0 }}>
-                {syncLabel(device).label}
-              </Text>
-            </Group>
-          ))}
-        </Stack>
-      ) : null}
+      <CardDavDevicesList devices={carddav.devices} onRotate={onRotate} />
 
       <Tooltip
         disabled={!atLimit}

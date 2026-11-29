@@ -25,6 +25,6 @@ export function openCardDavModal({
     ),
     modalId,
     size: "lg",
-    title: <CardDavModalTitle isRotate={Boolean(rotateDevice)} />,
+    title: <CardDavModalTitle />,
   });
 }

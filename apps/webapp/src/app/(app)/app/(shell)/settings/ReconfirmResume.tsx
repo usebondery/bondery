@@ -208,6 +208,7 @@ async function runResumedAction(options: {
         openCardDavModal({ rotateDevice: { id: device.id, name: device.name } });
         return;
       }
+      openCardDavModal();
       openRemoveCardDavDeviceConfirm({
         id: device.id,
         name: device.name,
@@ -218,6 +219,7 @@ async function runResumedAction(options: {
       return;
     }
     case "disconnect_carddav": {
+      openCardDavModal();
       openDisconnectCardDavConfirm({
         disconnectAll: options.disconnectCarddav,
         t: options.tCardDav,

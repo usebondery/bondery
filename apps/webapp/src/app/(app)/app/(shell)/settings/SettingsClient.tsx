@@ -15,7 +15,6 @@ import { invalidateSubscription } from "@/lib/query/invalidation";
 import { isPageLoadFailure } from "@/lib/query/pageLoadFailure";
 import { ApiKeysSection } from "./components/cards/ApiKeysSection";
 import { AppsCard } from "./components/cards/AppsCard";
-import { CardDavDevicesSection } from "./components/cards/CardDavDevicesSection";
 import { DataManagementCard } from "./components/cards/DataManagementCard";
 import { PreferencesCard } from "./components/cards/PreferencesCard";
 import { ProfileCard } from "./components/cards/ProfileCard";
@@ -103,7 +102,6 @@ export function SettingsClient() {
         <Stack gap="xl">
           <SupportCard />
           <AppsCard apiBaseUrl={apiBaseUrl} suppressMcpHashOpen={suppressMcpHashOpen} />
-          <CardDavDevicesSection />
           <ProfileCard />
           <ApiKeysSection apiBaseUrl={apiBaseUrl} />
           <SubscriptionCard />
