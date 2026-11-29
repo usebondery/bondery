@@ -55,6 +55,11 @@ describe("putting a person card", () => {
         person?.phones.map((phone) => `${phone.prefix}${phone.value}`),
         ["+420777123456"],
       );
+      // An iPhone "mobile" number (TEL;type=CELL) keeps its label in Bondery.
+      assert.deepEqual(
+        person?.phones.map((phone) => phone.type),
+        ["mobile"],
+      );
       assert.deepEqual(
         person?.emails.map((email) => email.value),
         ["jana@example.com"],

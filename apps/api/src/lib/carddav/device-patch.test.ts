@@ -69,6 +69,19 @@ describe("buildDevicePatch", () => {
     ]);
   });
 
+  it("keeps the phone type, including mobile", () => {
+    const { patch } = patchFor(["phones"], {
+      phones: [
+        { preferred: true, prefix: "", sortOrder: 0, type: "mobile", value: "+420601234567" },
+        { preferred: false, prefix: "", sortOrder: 1, type: "home", value: "+420222123456" },
+      ],
+    });
+    assert.deepEqual(
+      patch.phones?.map((phone) => phone.type),
+      ["mobile", "home"],
+    );
+  });
+
   it("throws for a phone number it cannot read", () => {
     assert.throws(
       () =>

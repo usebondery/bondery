@@ -95,7 +95,7 @@ function phoneEntries(projection: CardProjection, defaultCountry: string | null)
     return {
       preferred: phone.preferred,
       prefix: parts.dialCode,
-      type: phone.type === "work" ? "work" : "home",
+      type: phone.type,
       value: parts.number,
     };
   });
