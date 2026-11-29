@@ -54,6 +54,7 @@ shared/
 | `rc-release`       | Named RC / beta                             | Git tag `vX.Y.Z-rc.N`                                                                                         |
 | `shared-*`         | Reusable workflows (not triggered directly) | `workflow_call` only                                                                                          |
 | `sync-dokploy-env` | Infisical → Dokploy ops env sync            | `workflow_dispatch` (OIDC only; no GitHub secrets)                                                            |
+| `codeql`           | Weekly CodeQL scan → code scanning alerts   | `schedule` (Mon 04:41 UTC) + `workflow_dispatch`; no PR gate (Semgrep owns that)                              |
 
 Display names use ASCII hyphens (for example `Stage - Webapp`) because GitHub rejects some workflow expressions when combined with certain name encodings, and because reusable-workflow `with:` blocks cannot use the `env` context.
 
