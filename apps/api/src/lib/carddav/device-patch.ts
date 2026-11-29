@@ -27,7 +27,7 @@ import type { MergedFieldGroup } from "./merge.js";
 /** First name of a card that has no name, no email, no organization and no phone number. */
 const UNNAMED_CONTACT = "Unnamed";
 
-const YEARLESS_DATE_RE = /^--(\d{2})-(\d{2})$/;
+const YEARLESS_DATE_RE = /^--(?<group1>\d{2})-(?<group2>\d{2})$/u;
 
 /** Raised when the card holds a value Bondery cannot store. The route answers 400. */
 class DeviceCardValueError extends Error {
@@ -120,7 +120,7 @@ function addressKey(
     address.postalCode,
     address.country,
   ]
-    .map((part) => part.replace(/[\r\n]+/g, " ").trim())
+    .map((part) => part.replace(/[\r\n]+/gu, " ").trim())
     .join("\u0000");
 }
 

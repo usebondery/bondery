@@ -22,7 +22,7 @@ const CARDDAV_PRODID = "-//Bondery//CardDAV//EN";
 const APPLE_OMIT_YEAR = "1604";
 
 /** Standard Apple labels are written as `_$!<Name>!$_`. */
-const APPLE_STANDARD_LABEL_RE: RegExp = /^_\$!<(.*)>!\$_$/s;
+const APPLE_STANDARD_LABEL_RE: RegExp = /^_\$!<(?<group1>.*)>!\$_$/su;
 
 /** Labels the writer gives to important dates, and the reader maps back. */
 const DATE_TYPE_LABELS: Record<CardDate["type"], string> = {
@@ -59,8 +59,8 @@ const OWNED_PROPERTY_NAMES = new Set([
   "PHOTO",
 ]);
 
-const GROUP_RE = /^item(\d+)$/;
-const LINE_BREAK_RE = /\n/g;
+const GROUP_RE = /^item(?<group1>\d+)$/u;
+const LINE_BREAK_RE = /\n/gu;
 
 interface SerializeCardV3Options {
   extras: CardExtras;

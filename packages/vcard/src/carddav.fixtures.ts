@@ -64,6 +64,17 @@ function digits(random: () => number, length: number): string {
   return Array.from({ length }, () => Math.floor(random() * 10)).join("");
 }
 
+/** A handle shaped like the platform's: a site, a phone number, or a profile slug. */
+function socialHandle(random: () => number, platform: string): string {
+  if (platform === "website") {
+    return `site${digits(random, 3)}.example.com`;
+  }
+  if (platform === "whatsapp" || platform === "signal") {
+    return `+420${digits(random, 9)}`;
+  }
+  return `jane.doe${digits(random, 3)}`;
+}
+
 function isoDate(random: () => number): string {
   const year = random() < 0.3 ? 1904 : 1940 + Math.floor(random() * 80);
   const month = String(1 + Math.floor(random() * 12)).padStart(2, "0");
@@ -120,13 +131,7 @@ function generatePerson(seed: number): CardDavPersonInput {
         "whatsapp",
         "signal",
       ] as const);
-      const handle =
-        platform === "website"
-          ? `site${digits(random, 3)}.example.com`
-          : platform === "whatsapp" || platform === "signal"
-            ? `+420${digits(random, 9)}`
-            : `jane.doe${digits(random, 3)}`;
-      return { handle, platform };
+      return { handle: socialHandle(random, platform), platform };
     }).filter(
       (social, index, all) =>
         social.platform !== "website" ||

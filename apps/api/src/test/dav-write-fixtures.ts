@@ -44,7 +44,7 @@ function thunderbirdCreateCard(uid: string): string {
     "BEGIN:VCARD",
     "VERSION:3.0",
     "PRODID:-//Mozilla.org/NONSGML Mozilla Calendar V1.1//EN",
-    "UID:" + uid,
+    `UID:${uid}`,
     "N:Dvorak;Petr;;;",
     "FN:Petr Dvorak",
     "EMAIL;PREF=1:petr@example.com",
@@ -71,14 +71,14 @@ function groupCard(uid: string, members: string[] = []): string {
 
 /** Replaces the first line that starts with `name` (or `name;`), or adds it before `END`. */
 function setLine(card: string, name: string, line: string): string {
-  const pattern = new RegExp(`^${name}[;:][^\\r\\n]*`, "m");
+  const pattern = new RegExp(`^${name}[;:][^\\r\\n]*`, "mu");
   return pattern.test(card)
     ? card.replace(pattern, line)
     : card.replace("END:VCARD", `${line}\r\nEND:VCARD`);
 }
 
 function dropLine(card: string, name: string): string {
-  return card.replace(new RegExp(`^${name}[;:][^\\r\\n]*\\r?\\n`, "m"), "");
+  return card.replace(new RegExp(`^${name}[;:][^\\r\\n]*\\r?\\n`, "mu"), "");
 }
 
 /** Creates the first contact with the fields a device edits, and folds it into the card. */
@@ -112,14 +112,12 @@ function put(
   href: string,
   payload: string,
   headers: Record<string, string> = {},
-  userAgent?: string,
 ) {
-  return dav.send(
-    device,
-    "PUT",
-    { headers: { ...VCARD_HEADERS, ...headers }, payload, url: `${dav.bookUrl(device)}${href}` },
-    userAgent,
-  );
+  return dav.send(device, "PUT", {
+    headers: { ...VCARD_HEADERS, ...headers },
+    payload,
+    url: `${dav.bookUrl(device)}${href}`,
+  });
 }
 
 async function personRow(personId: string) {

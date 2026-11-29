@@ -449,6 +449,12 @@
       "node": "./dist/entities/carddav/types.js",
       "types": "./src/entities/carddav/types.ts"
     },
+    "./entities/channel-types.test": {
+      "default": "./dist/entities/channel-types.test.js",
+      "import": "./dist/entities/channel-types.test.js",
+      "node": "./dist/entities/channel-types.test.js",
+      "types": "./src/entities/channel-types.test.ts"
+    },
     "./entities/channels/contract": {
       "default": "./dist/entities/channels/contract.js",
       "import": "./dist/entities/channels/contract.js",

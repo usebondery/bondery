@@ -54,7 +54,7 @@ describe("xml layer security", () => {
         '<D:propfind xmlns:D="DAV:"><D:prop>',
         "not xml at all",
         `<D:propfind xmlns:D="DAV:"></D:other>`,
-        `<x:propfind/>`,
+        "<x:propfind/>",
         `<D:propfind xmlns:D="DAV:"><D:propname/></D:propfind><second/>`,
       ]) {
         assert.throws(() => parse(body), expectCode("malformed_xml"), body);
@@ -77,7 +77,7 @@ describe("xml layer security", () => {
 
   it("accepts a body of exactly 1 MiB", () => {
     const head = `<D:propfind xmlns:D="DAV:"><D:propname/><!--`;
-    const tail = `--></D:propfind>`;
+    const tail = "--></D:propfind>";
     const fill = "a".repeat(MAX_DAV_XML_BYTES - head.length - tail.length);
     assert.deepEqual(parsePropfind(`${head}${fill}${tail}`), { kind: "propname" });
   });

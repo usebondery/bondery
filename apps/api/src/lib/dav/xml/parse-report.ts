@@ -4,7 +4,7 @@ import { parseXmlTree } from "./tree.js";
 import { childNamed, childrenNamed, invalidRequest, namesOfChildren } from "./tree-helpers.js";
 import type { AddressDataRequest, ReportRequest, XmlNode } from "./types.js";
 
-const POSITIVE_INTEGER = /^\d+$/;
+const POSITIVE_INTEGER = /^\d+$/u;
 
 /** Reads `limit/nresults`. Both elements live in `DAV:` for sync and in the CardDAV namespace for queries. */
 function readLimit(root: XmlNode, ns: string): number | null {

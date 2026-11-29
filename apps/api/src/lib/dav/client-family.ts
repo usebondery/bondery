@@ -2,10 +2,10 @@
 type ClientFamily = "AddressBookCore" | "DAVx5" | "dataaccessd" | "Thunderbird" | "other";
 
 const FAMILY_PATTERNS: readonly (readonly [RegExp, ClientFamily])[] = [
-  [/dataaccessd/i, "dataaccessd"],
-  [/AddressBookCore/i, "AddressBookCore"],
-  [/DAVx5|DAVdroid/i, "DAVx5"],
-  [/Thunderbird/i, "Thunderbird"],
+  [/dataaccessd/iu, "dataaccessd"],
+  [/AddressBookCore/iu, "AddressBookCore"],
+  [/DAVx5|DAVdroid/iu, "DAVx5"],
+  [/Thunderbird/iu, "Thunderbird"],
 ];
 
 /**

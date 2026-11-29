@@ -26,7 +26,7 @@ import {
 } from "./dav-verify-cache.js";
 
 const DAV_AUTH_CHALLENGE = 'Basic realm="Bondery", charset="UTF-8"';
-const BASIC_SCHEME_PATTERN = /^basic\s+(\S+)\s*$/i;
+const BASIC_SCHEME_PATTERN = /^basic\s+(?<group1>\S+)\s*$/iu;
 
 /** Better Auth error codes that mean the key will never verify. */
 const PERMANENT_REJECTION_CODES = new Set(["KEY_DISABLED", "KEY_NOT_FOUND"]);

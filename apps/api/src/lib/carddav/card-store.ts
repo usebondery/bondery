@@ -42,6 +42,7 @@ function formatSyncToken(generation: string, revision: bigint): string {
 
 const SYNC_TOKEN_PATTERN = new RegExp(
   `^${SYNC_TOKEN_PREFIX.replaceAll(".", "\\.")}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-(\\d{1,18})$`,
+  "u",
 );
 
 /**

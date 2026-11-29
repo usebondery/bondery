@@ -55,12 +55,15 @@ async function findBase(
 
 async function editPersonCard(
   tx: PrismaClient,
-  book: LockedBook,
-  device: DeviceWriteActor,
-  card: StoredCard & { personId: string },
-  input: PutCardInput,
-  parsedCard: ParsedPersonCard,
+  target: {
+    book: LockedBook;
+    card: StoredCard & { personId: string };
+    device: DeviceWriteActor;
+    input: PutCardInput;
+    parsedCard: ParsedPersonCard;
+  },
 ): Promise<PutTransactionResult> {
+  const { book, card, device, input, parsedCard } = target;
   if (input.ifNoneMatch?.trim() === "*") {
     return { outcome: { status: 412 } };
   }

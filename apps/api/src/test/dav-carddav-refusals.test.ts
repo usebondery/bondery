@@ -11,13 +11,13 @@ import {
 import { useDavHarness, XML } from "./dav-route-harness.js";
 import * as xml from "./dav-xml-assertions.js";
 
-const VCARD_START_PATTERN = /BEGIN:VCARD/;
+const VCARD_START_PATTERN = /BEGIN:VCARD/u;
 
-const FINITE_DEPTH_PATTERN = /propfind-finite-depth/;
-const SUPPORTED_REPORT_PATTERN = /supported-report/;
-const PROPFIND_PATTERN = /PROPFIND/;
-const REPORT_PATTERN = /REPORT/;
-const WITHIN_LIMITS_PATTERN = /number-of-matches-within-limits/;
+const FINITE_DEPTH_PATTERN = /propfind-finite-depth/u;
+const SUPPORTED_REPORT_PATTERN = /supported-report/u;
+const PROPFIND_PATTERN = /PROPFIND/u;
+const REPORT_PATTERN = /REPORT/u;
+const WITHIN_LIMITS_PATTERN = /number-of-matches-within-limits/u;
 
 const byText = (left: string, right: string) => left.localeCompare(right);
 

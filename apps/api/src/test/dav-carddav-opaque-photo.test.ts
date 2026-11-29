@@ -16,7 +16,7 @@ import {
 } from "./dav-write-fixtures.js";
 
 const GROUP_UID = "A1B2C3D4-0000-4000-8000-000000000001";
-const PHOTO_LINE_PATTERN = /^PHOTO[^\r\n]*(\r?\n[ \t][^\r\n]*)*\r?\n/m;
+const PHOTO_LINE_PATTERN = /^PHOTO[^\r\n]*(?<group1>\r?\n[ \t][^\r\n]*)*\r?\n/mu;
 
 /** A small decodable JPEG, as a device would embed it. */
 function jpegBytes(color: string): Promise<Buffer> {

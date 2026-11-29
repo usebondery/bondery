@@ -29,7 +29,7 @@ import {
 const PIN_KEY = "BONDERY_INFRA_VERSION";
 const PRODUCTION_TARGET = "services";
 /** A production CalVer. A release candidate is never a production pin. */
-const PRODUCTION_VERSION_RE = /^\d+\.\d+\.\d+$/;
+const PRODUCTION_VERSION_RE = /^\d+\.\d+\.\d+$/u;
 
 /**
  * The compose env with the version pinned. Other keys stay as they are.
@@ -60,9 +60,10 @@ function envPinsVersion(env, version) {
 function parseArgs(argv) {
   let version = "";
   let dryRun = false;
-  for (let i = 0; i < argv.length; i++) {
+  for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--version") {
-      version = argv[++i] ?? "";
+      i += 1;
+      version = argv[i] ?? "";
     } else if (argv[i] === "--dry-run") {
       dryRun = true;
     }

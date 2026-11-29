@@ -14,10 +14,10 @@ import {
   setLine,
 } from "./dav-write-fixtures.js";
 
-const UNREADABLE_PHONE_PATTERN = /^item\d+\.TEL:12\r?$/m;
-const SHORT_CODE_LABEL_PATTERN = /X-ABLABEL:short code/i;
-const NICKNAME_PATTERN = /^NICKNAME:Janka/m;
-const BLOG_URL_PATTERN = /https:\/\/blog\.example\.com/;
+const UNREADABLE_PHONE_PATTERN = /^item\d+\.TEL:12\r?$/mu;
+const SHORT_CODE_LABEL_PATTERN = /X-ABLABEL:short code/iu;
+const NICKNAME_PATTERN = /^NICKNAME:Janka/mu;
+const BLOG_URL_PATTERN = /https:\/\/blog\.example\.com/u;
 
 function withNickname(card: string, nickname: string): string {
   return setLine(card, "NICKNAME", `NICKNAME:${nickname}`);

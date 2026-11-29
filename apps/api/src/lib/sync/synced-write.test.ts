@@ -15,7 +15,7 @@ import { withSyncedWrite, withSyncedWriteResult } from "./synced-write.js";
 
 loadTestEnv();
 
-const ABORT_PATTERN = /abort/;
+const ABORT_PATTERN = /abort/u;
 
 describe("pending wakes", () => {
   it("queues a wake only for a transaction that registered", () => {

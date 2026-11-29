@@ -16,8 +16,8 @@ import {
 
 registerReconcileTestHooks();
 
-const ROLLBACK_PATTERN = /rollback/;
-const CHECK_VIOLATION_PATTERN = /check|constraint/i;
+const ROLLBACK_PATTERN = /rollback/u;
+const CHECK_VIOLATION_PATTERN = /check|constraint/iu;
 
 async function newDevice() {
   const user = await newUser();

@@ -19,8 +19,8 @@ import { fileURLToPath } from "node:url";
 import { infraPinCalver, parseCalver, readGitTags, toCoreCalver } from "./calver.mjs";
 import { formatWrittenFiles, writeFormattedJson } from "./write-formatted-json.mjs";
 
-const VERSION_RE = /version:\s*"[^"]*"/;
-const VERSIONNAME_RE = /versionName\s+"[^"]*"/;
+const VERSION_RE = /version:\s*"[^"]*"/u;
+const VERSIONNAME_RE = /versionName\s+"[^"]*"/u;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const checkOnly = process.argv.includes("--check");
@@ -53,8 +53,8 @@ const COMPOSE_FILES = [
 ];
 /** `image: ghcr.io/usebondery/(api|webapp):${BONDERY_INFRA_VERSION:-<default>}` */
 const COMPOSE_IMAGE_DEFAULT_RE =
-  /(ghcr\.io\/usebondery\/(?:api|webapp):\$\{BONDERY_INFRA_VERSION:-)[^}]*(\})/g;
-const MIN_EXTENSION_VERSION_RE = /export const MIN_EXTENSION_VERSION: string = "[^"]*";/;
+  /(?<group1>ghcr\.io\/usebondery\/(?:api|webapp):\$\{BONDERY_INFRA_VERSION:-)[^}]*(?<group2>\})/gu;
+const MIN_EXTENSION_VERSION_RE = /export const MIN_EXTENSION_VERSION: string = "[^"]*";/u;
 
 function readRootVersion() {
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));

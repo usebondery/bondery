@@ -31,7 +31,7 @@ const EXTENSION_VERSION_HEADER = "x-bondery-extension-version";
 /** A minimum of `0.0.0` (or empty) turns enforcement off. */
 const UNENFORCED_MINIMUM = "0.0.0";
 
-const TRAILING_SLASH_PATTERN = /\/$/;
+const TRAILING_SLASH_PATTERN = /\/$/u;
 
 function websiteBaseUrl(): string {
   return (URLS.website ?? "https://usebondery.com").replace(TRAILING_SLASH_PATTERN, "");

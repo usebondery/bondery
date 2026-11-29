@@ -26,10 +26,10 @@ function importedPhoneType(types: string) {
   return draft.phones[0]?.type;
 }
 
-const CELL_TEL = /TEL;[^\r\n]*TYPE=cell[^\r\n]*:[^\r\n]*420123456789/;
-const HOME_TEL = /TEL;[^\r\n]*TYPE=home[^\r\n]*:[^\r\n]*420223456789/;
-const WORK_TEL = /TEL;[^\r\n]*TYPE=work[^\r\n]*:[^\r\n]*420323456789/;
-const MOBILE_TYPE = /TYPE=mobile/;
+const CELL_TEL = /TEL;[^\r\n]*TYPE=cell[^\r\n]*:[^\r\n]*420123456789/u;
+const HOME_TEL = /TEL;[^\r\n]*TYPE=home[^\r\n]*:[^\r\n]*420223456789/u;
+const WORK_TEL = /TEL;[^\r\n]*TYPE=work[^\r\n]*:[^\r\n]*420323456789/u;
+const MOBILE_TYPE = /TYPE=mobile/u;
 
 describe("vCard phone type: import", () => {
   it("maps CELL to mobile", () => {

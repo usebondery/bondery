@@ -12,7 +12,7 @@ import {
   withSyncedWrite,
 } from "../sync/synced-write.js";
 
-const LEADING_SLASHES_PATTERN = /^\/+/;
+const LEADING_SLASHES_PATTERN = /^\/+/u;
 
 export function getContactAvatarStoragePath(userId: string, contactId: string): string {
   return `${userId}/${contactId}.jpg`;

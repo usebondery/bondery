@@ -17,7 +17,7 @@ import { loadTestEnv } from "./load-test-env.js";
 loadTestEnv();
 
 const SWITCH_ENV = "BONDERY_INFRA_CARDDAV_ENABLED";
-const TRAILING_SLASHES_PATTERN = /\/+$/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
 const FAILING_CREATE_NAME = "fail-on-insert";
 const FAILING_ROTATE_NAME = "fail-on-update";
 

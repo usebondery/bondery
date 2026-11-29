@@ -22,12 +22,12 @@ class DevicePhotoError extends Error {
   readonly reason: DevicePhotoErrorReason;
   readonly status: 413 | 415;
 
-  constructor(reason: DevicePhotoErrorReason, cause?: unknown) {
+  constructor(reason: DevicePhotoErrorReason, options?: ErrorOptions) {
     super(
       reason === "too_large"
         ? `Photo is larger than ${AVATAR_UPLOAD.maxFileSizeMB} MB`
         : "Photo is not a supported image",
-      cause === undefined ? undefined : { cause },
+      options,
     );
     this.name = "DevicePhotoError";
     this.reason = reason;
@@ -106,7 +106,7 @@ async function storeDevicePhoto(
   try {
     normalized = await normalizeImageToJpeg(bytes, { maxEdge: AVATAR_IMAGE_MAX_EDGE });
   } catch (error) {
-    throw new DevicePhotoError("unsupported_type", error);
+    throw new DevicePhotoError("unsupported_type", { cause: error });
   }
   await storeNormalizedAvatarFile(userId, personId, normalized);
 

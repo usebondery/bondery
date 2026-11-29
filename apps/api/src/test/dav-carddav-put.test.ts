@@ -19,11 +19,11 @@ import {
   thunderbirdCreateCard,
 } from "./dav-write-fixtures.js";
 
-const NO_UID_CONFLICT_PATTERN = /no-uid-conflict/;
-const MISSING_UID_LINE_PATTERN = /^UID:x\r\n/m;
-const END_VCARD_PATTERN = /\r?\nEND:VCARD/;
-const NICKNAME_PATTERN = /^NICKNAME:Janka/m;
-const CUSTOM_PATTERN = /^X-CUSTOM-FIELD:keep me/m;
+const NO_UID_CONFLICT_PATTERN = /no-uid-conflict/u;
+const MISSING_UID_LINE_PATTERN = /^UID:x\r\n/mu;
+const END_VCARD_PATTERN = /\r?\nEND:VCARD/u;
+const NICKNAME_PATTERN = /^NICKNAME:Janka/mu;
+const CUSTOM_PATTERN = /^X-CUSTOM-FIELD:keep me/mu;
 
 describe("putting a person card", () => {
   const dav = useDavHarness();
@@ -31,14 +31,10 @@ describe("putting a person card", () => {
   describe("create", () => {
     it("creates the person and its card at the href and UID of the device", async () => {
       const { device } = await dav.setup(["Ada"]);
-      const response = await put(
-        dav,
-        device,
-        `${IOS_CREATE_UID}.vcf`,
-        iosCreateCard(),
-        { "if-none-match": "*" },
-        "iOS/17.4 (21E219) dataaccessd/1.0",
-      );
+      const response = await put(dav, device, `${IOS_CREATE_UID}.vcf`, iosCreateCard(), {
+        "if-none-match": "*",
+        "user-agent": "iOS/17.4 (21E219) dataaccessd/1.0",
+      });
       assert.equal(response.statusCode, 201);
       assert.equal(response.headers["etag"], undefined);
 
@@ -89,14 +85,10 @@ describe("putting a person card", () => {
 
     it("creates a person from a Thunderbird card and uses the href name when the UID is missing", async () => {
       const { device } = await dav.setup(["Ada"]);
-      const created = await put(
-        dav,
-        device,
-        "tb-1.vcf",
-        thunderbirdCreateCard("tb-1"),
-        { "if-none-match": "*" },
-        THUNDERBIRD_AGENT,
-      );
+      const created = await put(dav, device, "tb-1.vcf", thunderbirdCreateCard("tb-1"), {
+        "if-none-match": "*",
+        "user-agent": THUNDERBIRD_AGENT,
+      });
       assert.equal(created.statusCode, 201);
 
       const withoutUid = thunderbirdCreateCard("x").replace(MISSING_UID_LINE_PATTERN, "");
@@ -195,8 +187,7 @@ describe("putting a person card", () => {
         device,
         `${personId}.vcf`,
         `${edited.replace(END_VCARD_PATTERN, "\r\nREV:20261128T101500Z\r\nEND:VCARD")}`,
-        { "if-match": etag },
-        DAVX5_AGENT,
+        { "if-match": etag, "user-agent": DAVX5_AGENT },
       );
       assert.equal(response.statusCode, 204);
       const person = await personRow(personId);

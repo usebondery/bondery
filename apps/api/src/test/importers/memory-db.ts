@@ -21,7 +21,7 @@ interface SqlFragment {
 }
 
 function toSnakeCase(key: string): string {
-  return key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+  return key.replace(/[A-Z]/gu, (letter) => `_${letter.toLowerCase()}`);
 }
 
 /** A stored row as the bootstrap query returns it: snake_case keys and ISO dates. */
@@ -178,7 +178,11 @@ function createImportDb(seed: { people?: Row[] } = {}): ImportDb & Record<string
 
   let lastSequence = 0;
 
-  const mintId = () => `${DEFAULT_ID_PREFIX}${String(nextId++).padStart(2, "0")}`;
+  const mintId = () => {
+    const id = nextId;
+    nextId += 1;
+    return `${DEFAULT_ID_PREFIX}${String(id).padStart(2, "0")}`;
+  };
   const onWrite = () => {
     writes += 1;
   };

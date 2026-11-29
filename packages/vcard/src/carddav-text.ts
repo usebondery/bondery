@@ -7,11 +7,11 @@ const UTF8_ONE_BYTE_MAX = 0x7f;
 const UTF8_TWO_BYTE_MAX = 0x7_ff;
 const UTF8_THREE_BYTE_MAX = 0xff_ff;
 
-const NEWLINE_RE = /\r\n|\r|\n/g;
-const BACKSLASH_RE = /\\/g;
-const COMMA_RE = /,/g;
-const SEMICOLON_RE = /;/g;
-const PARAMETER_QUOTE_RE = /[:,;]|^\s|\s$/;
+const NEWLINE_RE = /\r\n|\r|\n/gu;
+const BACKSLASH_RE = /\\/gu;
+const COMMA_RE = /,/gu;
+const SEMICOLON_RE = /;/gu;
+const PARAMETER_QUOTE_RE = /[:,;]|^\s|\s$/u;
 
 function utf8Length(character: string) {
   const codePoint = character.codePointAt(0) ?? 0;
