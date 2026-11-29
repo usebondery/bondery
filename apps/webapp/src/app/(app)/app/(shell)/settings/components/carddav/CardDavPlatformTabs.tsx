@@ -4,6 +4,9 @@ import { docHref } from "@bondery/helpers";
 import {
   CopyableInput,
   errorNotificationTemplate,
+  FDroidButton,
+  GooglePlayButton,
+  NumberedSteps,
   PlatformTabs,
   QrCode,
 } from "@bondery/mantine-next";
@@ -20,9 +23,6 @@ import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=at.bitfire.davdroid";
 const F_DROID_URL = "https://f-droid.org/packages/at.bitfire.davdroid/";
 const QR_SIZE_PX = 176;
-const GOOGLE_PLAY_LABEL = "Google Play";
-const F_DROID_LABEL = "F-Droid";
-const STORE_SEPARATOR = " · ";
 
 type AppleVariant = "iphone_ipad" | "mac";
 
@@ -98,24 +98,53 @@ function AppleTab({
     }
   };
 
+  const profileSteps = [
+    {
+      content: (
+        <Stack gap="xs">
+          <Box>
+            <Button leftSection={<IconDownload size={16} />} onClick={handleDownload}>
+              {t("ProfileDownloadButton")}
+            </Button>
+          </Box>
+          <Text c="dimmed" size="xs">
+            {t("ProfileUnverifiedHint")}
+          </Text>
+        </Stack>
+      ),
+      id: "download-profile",
+    },
+    {
+      content: isIphone ? t("ProfileStepIphoneInstall") : t("ProfileStepMacInstall"),
+      id: "install-profile",
+    },
+  ];
+
+  const manualSteps = [
+    {
+      content: isIphone ? t("ManualStepIphoneOpen") : t("ManualStepMacOpen"),
+      id: "open-settings",
+    },
+    {
+      content: (
+        <Stack gap="sm">
+          <Text size="sm">{isIphone ? t("StepEnterValues") : t("ManualStepMacEnter")}</Text>
+          <CredentialField label={t("ServerField")} value={host} />
+          <CredentialField label={t("UserNameField")} value={credentials.username} />
+          <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+        </Stack>
+      ),
+      id: "enter-values",
+    },
+  ];
+
   return (
     <Stack gap="md">
-      <Text size="sm">{isIphone ? t("ProfileHintIphone") : t("ProfileHintMac")}</Text>
-      <Box>
-        <Button leftSection={<IconDownload size={16} />} onClick={handleDownload}>
-          {t("ProfileDownloadButton")}
-        </Button>
-      </Box>
-      <Text c="dimmed" size="xs">
-        {t("ProfileUnverifiedHint")}
-      </Text>
+      <NumberedSteps steps={profileSteps} />
       <Text fw={500} size="sm">
         {t("ManualTitle")}
       </Text>
-      <Text size="sm">{isIphone ? t("ManualStepsIphone") : t("ManualStepsMac")}</Text>
-      <CredentialField label={t("ServerField")} value={host} />
-      <CredentialField label={t("UserNameField")} value={credentials.username} />
-      <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+      <NumberedSteps steps={manualSteps} />
       <TabDocsLink docId={isIphone ? "bondery.carddav.iphone-ipad" : "bondery.carddav.mac"} />
     </Stack>
   );
@@ -153,20 +182,34 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
 
   const [firstBlock, secondBlock] = isAndroidPhone ? [openButton, qrCode] : [qrCode, openButton];
 
+  const steps = [
+    {
+      content: (
+        <Stack gap="xs">
+          <Text size="sm">{t("AndroidInstallHint")}</Text>
+          <Group gap="sm">
+            <GooglePlayButton href={GOOGLE_PLAY_URL} />
+            <FDroidButton href={F_DROID_URL} />
+          </Group>
+        </Stack>
+      ),
+      id: "install-davx5",
+    },
+    {
+      content: (
+        <Stack gap="md">
+          <Text size="sm">{t("AndroidStepOpen")}</Text>
+          {firstBlock}
+          {secondBlock}
+        </Stack>
+      ),
+      id: "add-account",
+    },
+  ];
+
   return (
     <Stack gap="md">
-      <Text size="sm">
-        {t("AndroidInstallHint")}{" "}
-        <Anchor href={GOOGLE_PLAY_URL} rel="noopener noreferrer" size="sm" target="_blank">
-          {GOOGLE_PLAY_LABEL}
-        </Anchor>
-        {STORE_SEPARATOR}
-        <Anchor href={F_DROID_URL} rel="noopener noreferrer" size="sm" target="_blank">
-          {F_DROID_LABEL}
-        </Anchor>
-      </Text>
-      {firstBlock}
-      {secondBlock}
+      <NumberedSteps steps={steps} />
       <Text fw={500} size="sm">
         {t("AndroidManualTitle")}
       </Text>
@@ -181,12 +224,24 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
 function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
   const t = useSettingsPageTranslations("CardDav");
 
+  const steps = [
+    { content: t("ThunderbirdStepAdd"), id: "add-address-book" },
+    {
+      content: (
+        <Stack gap="sm">
+          <Text size="sm">{t("StepEnterValues")}</Text>
+          <CredentialField label={t("UsernameField")} value={credentials.username} />
+          <CredentialField label={t("LocationField")} value={credentials.serverUrl} />
+          <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+        </Stack>
+      ),
+      id: "enter-values",
+    },
+  ];
+
   return (
     <Stack gap="md">
-      <Text size="sm">{t("ThunderbirdSteps")}</Text>
-      <CredentialField label={t("UsernameField")} value={credentials.username} />
-      <CredentialField label={t("LocationField")} value={credentials.serverUrl} />
-      <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+      <NumberedSteps steps={steps} />
       <TabDocsLink docId="bondery.carddav.thunderbird" />
     </Stack>
   );

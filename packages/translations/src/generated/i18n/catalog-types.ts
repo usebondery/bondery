@@ -2331,6 +2331,7 @@ export type SettingsPageCatalog = {
     AndroidManualTitle: string;
     AndroidQrHint: string;
     AndroidQrTitle: string;
+    AndroidStepOpen: string;
     BaseUrlField: string;
     ClientIos: string;
     ClientOther: string;
@@ -2357,8 +2358,9 @@ export type SettingsPageCatalog = {
     LearnMoreTab: string;
     LimitReached: string;
     LocationField: string;
-    ManualStepsIphone: string;
-    ManualStepsMac: string;
+    ManualStepIphoneOpen: string;
+    ManualStepMacEnter: string;
+    ManualStepMacOpen: string;
     ManualTitle: string;
     NameField: string;
     NamePlaceholder: string;
@@ -2371,8 +2373,8 @@ export type SettingsPageCatalog = {
     ProfileDownloadButton: string;
     ProfileErrorDescription: string;
     ProfileErrorTitle: string;
-    ProfileHintIphone: string;
-    ProfileHintMac: string;
+    ProfileStepIphoneInstall: string;
+    ProfileStepMacInstall: string;
     ProfileUnverifiedHint: string;
     ResumeButton: string;
     RevealAlertDescription: string;
@@ -2393,13 +2395,14 @@ export type SettingsPageCatalog = {
     StaysItem2: string;
     StaysItem3: string;
     StaysTitle: string;
+    StepEnterValues: string;
     SyncsItem1: string;
     SyncsItem2: string;
     SyncsItem3: string;
     SyncsTitle: string;
     TabIphone: string;
     TabOther: string;
-    ThunderbirdSteps: string;
+    ThunderbirdStepAdd: string;
     TileTooltip: string;
     UserNameField: string;
     UsernameField: string;
