@@ -1645,6 +1645,7 @@ export default interface Resources {
     },
     "Integration": {
       "BrowserExtension": "Browser Extension",
+      "BrowserExtensionTileTooltip": "Save people from LinkedIn and Instagram profiles into Bondery with one click.",
       "Cancel": "Cancel",
       "CannotUnlink": "Cannot unlink",
       "ChromeExtensionModal": {
@@ -1666,6 +1667,7 @@ export default interface Resources {
       "Connecting": "Connecting to {provider}",
       "DesktopApp": "Desktop App (PWA)",
       "DesktopAppInstalledTooltip": "The app is installed on this device.",
+      "DesktopAppTileTooltip": "Install Bondery as an app on your computer. It opens in its own window.",
       "ExtensionModalTitle": "Browser Extension",
       "GitHub": "GitHub",
       "InstallAction": "Install",

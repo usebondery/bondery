@@ -452,6 +452,7 @@
   },
   "Integration": {
     "BrowserExtension": "Pārlūka paplašinājums",
+    "BrowserExtensionTileTooltip": "Saglabā cilvēkus no LinkedIn un Instagram profiliem Bondery ar vienu klikšķi.",
     "Cancel": "Atcelt",
     "CannotUnlink": "Nevar atsaistīt",
     "ChromeExtensionModal": {
@@ -473,6 +474,7 @@
     "Connecting": "Savienojuma izveide ar {provider}",
     "DesktopApp": "Darbvirsmas lietotne (PWA)",
     "DesktopAppInstalledTooltip": "Lietotne ir instalēta šajā ierīcē.",
+    "DesktopAppTileTooltip": "Instalē Bondery kā lietotni savā datorā. Tā atveras savā logā.",
     "ExtensionModalTitle": "Pārlūka paplašinājums",
     "GitHub": "GitHub",
     "InstallAction": "Instalēt",

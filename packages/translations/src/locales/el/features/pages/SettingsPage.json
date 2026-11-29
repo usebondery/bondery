@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Επέκταση προγράμματος περιήγησης",
+    "BrowserExtensionTileTooltip": "Αποθηκεύστε άτομα από προφίλ LinkedIn και Instagram στο Bondery με ένα κλικ.",
     "Cancel": "Ακύρωση",
     "CannotUnlink": "Δεν γίνεται αποσύνδεση",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Σύνδεση με {provider}",
     "DesktopApp": "Εφαρμογή υπολογιστή (PWA)",
     "DesktopAppInstalledTooltip": "Η εφαρμογή είναι εγκατεστημένη σε αυτή τη συσκευή.",
+    "DesktopAppTileTooltip": "Εγκαταστήστε το Bondery ως εφαρμογή στον υπολογιστή σας. Ανοίγει στο δικό της παράθυρο.",
     "ExtensionModalTitle": "Επέκταση προγράμματος περιήγησης",
     "GitHub": "GitHub",
     "InstallAction": "Εγκατάσταση",

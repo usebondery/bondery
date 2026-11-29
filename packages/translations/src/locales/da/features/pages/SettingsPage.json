@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browserudvidelse",
+    "BrowserExtensionTileTooltip": "Gem personer fra LinkedIn- og Instagram-profiler i Bondery med ét klik.",
     "Cancel": "Annuller",
     "CannotUnlink": "Kan ikke fjerne tilknytning",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Forbinder til {provider}",
     "DesktopApp": "Desktop-App (PWA)",
     "DesktopAppInstalledTooltip": "Appen er installeret på denne enhed.",
+    "DesktopAppTileTooltip": "Installer Bondery som en app på din computer. Den åbner i sit eget vindue.",
     "ExtensionModalTitle": "Browserudvidelse",
     "GitHub": "GitHub",
     "InstallAction": "Installer",

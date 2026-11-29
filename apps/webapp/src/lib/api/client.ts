@@ -16,14 +16,28 @@ import {
 } from "./idempotencyAttempt";
 import { parseApiJsonResponse, parseApiJsonResponseOrNull } from "./parseResponse";
 
+interface ClientApiOptions {
+  /** Default true. False sends no `Idempotency-Key` and disables automatic retries. */
+  idempotency?: boolean;
+}
+
 /**
  * One `clientApiJson` or `clientApiFetch` call is one attempt.
  * Retries inside that call reuse the same `Idempotency-Key` and the same body.
  * A later call mints a new key.
+ *
+ * With `idempotency: false` the call sends no key and never retries. Use it only for a route
+ * that refuses a key because its response holds a secret, such as a new device password: the
+ * API would keep that response for replay, and a blind retry could mint a second secret.
  */
-async function attemptClientApi(path: string, init?: RequestInit): Promise<Response> {
-  const requestInit = requestInitForAttempt(init);
-  const replayable = canReplayRequestBody(requestInit.body);
+async function attemptClientApi(
+  path: string,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<Response> {
+  const sendsKey = options?.idempotency !== false;
+  const requestInit = requestInitForAttempt(init, sendsKey);
+  const replayable = sendsKey && canReplayRequestBody(requestInit.body);
   const url = toBffApiPath(path);
 
   for (let attempt = 0; attempt < IDEMPOTENCY_ATTEMPT_LIMIT; attempt += 1) {
@@ -50,9 +64,9 @@ async function attemptClientApi(path: string, init?: RequestInit): Promise<Respo
   throw new Error("Idempotency attempt ended without a response.");
 }
 
-function requestInitForAttempt(init?: RequestInit): RequestInit {
+function requestInitForAttempt(init: RequestInit | undefined, sendsKey: boolean): RequestInit {
   const headers = new Headers(init?.headers);
-  if (methodSendsIdempotencyKey(init?.method) && !headers.has(IDEMPOTENCY_KEY_HEADER)) {
+  if (sendsKey && methodSendsIdempotencyKey(init?.method) && !headers.has(IDEMPOTENCY_KEY_HEADER)) {
     headers.set(IDEMPOTENCY_KEY_HEADER, generateId());
   }
   return {
@@ -155,9 +169,13 @@ export async function clientApiFetch(path: string, init?: RequestInit): Promise<
   return attemptClientApi(path, init);
 }
 
-export async function clientApiJson<T>(path: string, init?: RequestInit): Promise<T> {
+export async function clientApiJson<T>(
+  path: string,
+  init?: RequestInit,
+  options?: ClientApiOptions,
+): Promise<T> {
   try {
-    const response = await attemptClientApi(path, init);
+    const response = await attemptClientApi(path, init, options);
     return await parseApiJsonResponse<T>(response);
   } catch (error) {
     if (!isAbortError(error)) {

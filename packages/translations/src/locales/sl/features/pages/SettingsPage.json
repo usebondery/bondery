@@ -460,6 +460,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browser Extension",
+    "BrowserExtensionTileTooltip": "Shranite osebe iz profilov LinkedIn in Instagram v Bondery z enim klikom.",
     "Cancel": "Prekliči",
     "CannotUnlink": "Cannot unlink",
     "ChromeExtensionModal": {
@@ -481,6 +482,7 @@
     "Connecting": "Connecting to {provider}",
     "DesktopApp": "Desktop App (PWA)",
     "DesktopAppInstalledTooltip": "Aplikacija je nameščena v tej napravi.",
+    "DesktopAppTileTooltip": "Namestite Bondery kot aplikacijo na računalnik. Odpre se v svojem oknu.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Namesti",

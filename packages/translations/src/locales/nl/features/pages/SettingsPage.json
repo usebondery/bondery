@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browserextensie",
+    "BrowserExtensionTileTooltip": "Sla personen van LinkedIn- en Instagram-profielen met één klik op in Bondery.",
     "Cancel": "Annuleren",
     "CannotUnlink": "Kan niet ontkoppelen",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Koppelen met {provider}",
     "DesktopApp": "Desktop-app (PWA)",
     "DesktopAppInstalledTooltip": "De app is op dit apparaat geïnstalleerd.",
+    "DesktopAppTileTooltip": "Installeer Bondery als app op je computer. Hij opent in een eigen venster.",
     "ExtensionModalTitle": "Browserextensie",
     "GitHub": "GitHub",
     "InstallAction": "Installeren",

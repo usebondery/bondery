@@ -26,11 +26,16 @@ export async function createCarddavDevice(
   body: CreateCarddavDeviceInput,
   stepUpToken: string,
 ): Promise<CarddavDeviceCredentialsResponse> {
-  return clientApiJson<CarddavDeviceCredentialsResponse>(`${CARDDAV_API_PATH}/devices`, {
-    body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json", ...stepUpHeaders(stepUpToken) },
-    method: "POST",
-  });
+  return clientApiJson<CarddavDeviceCredentialsResponse>(
+    `${CARDDAV_API_PATH}/devices`,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json", ...stepUpHeaders(stepUpToken) },
+      method: "POST",
+    },
+    // The API refuses an Idempotency-Key here: the response holds the device password.
+    { idempotency: false },
+  );
 }
 
 export async function renameCarddavDevice(
@@ -53,6 +58,8 @@ export async function rotateCarddavDevice(
   return clientApiJson<CarddavDeviceCredentialsResponse>(
     `${CARDDAV_API_PATH}/devices/${id}/rotate`,
     { headers: stepUpHeaders(stepUpToken), method: "POST" },
+    // The API refuses an Idempotency-Key here: the response holds the device password.
+    { idempotency: false },
   );
 }
 

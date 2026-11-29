@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browserudvidelse",
+    "BrowserExtensionTileTooltip": "Spara personer från LinkedIn- och Instagram-profiler i Bondery med ett klick.",
     "Cancel": "Avbryt",
     "CannotUnlink": "Kan inte fjerne tilknytning",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Kopplaer till {provider}",
     "DesktopApp": "Desktop-App (PWA)",
     "DesktopAppInstalledTooltip": "Appen är installerad på den här enheten.",
+    "DesktopAppTileTooltip": "Installera Bondery som en app på din dator. Den öppnas i ett eget fönster.",
     "ExtensionModalTitle": "Browserudvidelse",
     "GitHub": "GitHub",
     "InstallAction": "Installer",

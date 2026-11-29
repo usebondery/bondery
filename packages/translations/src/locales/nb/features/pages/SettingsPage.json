@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Nettleserutvidelse",
+    "BrowserExtensionTileTooltip": "Lagre personer fra LinkedIn- og Instagram-profiler i Bondery med ett klikk.",
     "Cancel": "Avbryt",
     "CannotUnlink": "Kan ikke koble fra",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Kobler til {provider}",
     "DesktopApp": "Skrivebordsapp (PWA)",
     "DesktopAppInstalledTooltip": "Appen er installert på denne enheten.",
+    "DesktopAppTileTooltip": "Installer Bondery som en app på datamaskinen din. Den åpnes i et eget vindu.",
     "ExtensionModalTitle": "Nettleserutvidelse",
     "GitHub": "GitHub",
     "InstallAction": "Installer",

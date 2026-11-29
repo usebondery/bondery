@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Brauseri laiendus",
+    "BrowserExtensionTileTooltip": "Salvesta inimesed LinkedIni ja Instagrami profiilidelt Bonderysse ühe klõpsuga.",
     "Cancel": "Tühista",
     "CannotUnlink": "Ei saa lahutada",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Ühendan teenusega {provider}",
     "DesktopApp": "Töölauarakendus (PWA)",
     "DesktopAppInstalledTooltip": "Rakendus on sellesse seadmesse installitud.",
+    "DesktopAppTileTooltip": "Installi Bondery oma arvutisse rakendusena. See avaneb eraldi aknas.",
     "ExtensionModalTitle": "Brauseri laiendus",
     "GitHub": "GitHub",
     "InstallAction": "Installi",

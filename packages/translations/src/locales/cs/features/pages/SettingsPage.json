@@ -452,6 +452,7 @@
   },
   "Integration": {
     "BrowserExtension": "Rozšíření prohlížeče",
+    "BrowserExtensionTileTooltip": "Ukládejte lidi z profilů na LinkedInu a Instagramu do Bondery jedním kliknutím.",
     "Cancel": "Zrušit",
     "CannotUnlink": "Nelze odpojit",
     "ChromeExtensionModal": {
@@ -473,6 +474,7 @@
     "Connecting": "Připojování k {provider}",
     "DesktopApp": "Desktopová aplikace (PWA)",
     "DesktopAppInstalledTooltip": "Aplikace je nainstalovaná v tomto zařízení.",
+    "DesktopAppTileTooltip": "Nainstalujte Bondery jako aplikaci do počítače. Otevře se ve vlastním okně.",
     "ExtensionModalTitle": "Rozšíření prohlížeče",
     "GitHub": "GitHub",
     "InstallAction": "Nainstalovat",

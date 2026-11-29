@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Böngészőbővítmény",
+    "BrowserExtensionTileTooltip": "Mentsd el az embereket a LinkedIn- és Instagram-profilokról a Bonderybe egy kattintással.",
     "Cancel": "Mégse",
     "CannotUnlink": "Nem lehet leválasztani",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Kapcsolódás: {provider}",
     "DesktopApp": "Asztali alkalmazás (PWA)",
     "DesktopAppInstalledTooltip": "Az alkalmazás telepítve van ezen az eszközön.",
+    "DesktopAppTileTooltip": "Telepítsd a Bonderyt alkalmazásként a számítógépedre. Saját ablakban nyílik meg.",
     "ExtensionModalTitle": "Böngészőbővítmény",
     "GitHub": "GitHub",
     "InstallAction": "Telepítés",

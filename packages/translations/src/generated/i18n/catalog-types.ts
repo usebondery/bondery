@@ -2701,6 +2701,7 @@ export type SettingsPageCatalog = {
   };
   Integration: {
     BrowserExtension: string;
+    BrowserExtensionTileTooltip: string;
     Cancel: string;
     CannotUnlink: string;
     ChromeExtensionModal: {
@@ -2722,6 +2723,7 @@ export type SettingsPageCatalog = {
     Connecting: string;
     DesktopApp: string;
     DesktopAppInstalledTooltip: string;
+    DesktopAppTileTooltip: string;
     ExtensionModalTitle: string;
     GitHub: string;
     InstallAction: string;

@@ -28,6 +28,7 @@ let openedCardDavHashKey: string | undefined;
 export function BrowserExtensionTile() {
   const t = useSettingsPageTranslations("Integration");
   const [isInstalled, setIsInstalled] = useState(false);
+  const [suppressTooltip, setSuppressTooltip] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -48,25 +49,39 @@ export function BrowserExtensionTile() {
   }, []);
 
   return (
-    <TileCard
-      action={
-        isInstalled
-          ? {
-              isDisabled: true,
-              label: t("Installed"),
-              tooltip: t("InstalledTooltip"),
-              variant: "default",
-            }
-          : { label: t("InstallAction"), onClick: () => openChromeExtensionModal() }
-      }
-      icon={
-        <ThemeIcon radius="md" size={32} variant="filled">
-          <IconBrowser size={19} stroke={1.7} />
-        </ThemeIcon>
-      }
-      title={t("BrowserExtension")}
-      tone={isInstalled ? "success" : "default"}
-    />
+    <Box
+      onMouseLeave={() => {
+        setSuppressTooltip(false);
+      }}
+    >
+      <TileCard
+        action={
+          isInstalled
+            ? {
+                isDisabled: true,
+                label: t("Installed"),
+                tooltip: t("InstalledTooltip"),
+                variant: "default",
+              }
+            : {
+                label: t("InstallAction"),
+                onClick: () => {
+                  setSuppressTooltip(true);
+                  openChromeExtensionModal();
+                },
+              }
+        }
+        icon={
+          <ThemeIcon radius="md" size={32} variant="filled">
+            <IconBrowser size={19} stroke={1.7} />
+          </ThemeIcon>
+        }
+        title={t("BrowserExtension")}
+        tone={isInstalled ? "success" : "default"}
+        // An installed tile already explains itself through its button tooltip.
+        tooltip={isInstalled || suppressTooltip ? undefined : t("BrowserExtensionTileTooltip")}
+      />
+    </Box>
   );
 }
 
@@ -75,30 +90,42 @@ export function DesktopAppTile() {
   const t = useSettingsPageTranslations("Integration");
   const { isChromiumDesktop, isPWAInstalled, isInstalledFromBrowser, install } = usePWAInstall();
   const isInstalled = isPWAInstalled || isInstalledFromBrowser;
+  const [suppressTooltip, setSuppressTooltip] = useState(false);
 
   return (
-    <TileCard
-      action={
-        isInstalled
-          ? {
-              isDisabled: true,
-              label: t("Installed"),
-              tooltip: t("DesktopAppInstalledTooltip"),
-              variant: "default",
-            }
-          : {
-              label: t("InstallAction"),
-              onClick: () => openPwaInstallModal({ install, isChromiumDesktop }),
-            }
-      }
-      icon={
-        <ThemeIcon radius="md" size={32} variant="filled">
-          <IconDeviceDesktop size={19} stroke={1.7} />
-        </ThemeIcon>
-      }
-      title={t("DesktopApp")}
-      tone={isInstalled ? "success" : "default"}
-    />
+    <Box
+      onMouseLeave={() => {
+        setSuppressTooltip(false);
+      }}
+    >
+      <TileCard
+        action={
+          isInstalled
+            ? {
+                isDisabled: true,
+                label: t("Installed"),
+                tooltip: t("DesktopAppInstalledTooltip"),
+                variant: "default",
+              }
+            : {
+                label: t("InstallAction"),
+                onClick: () => {
+                  setSuppressTooltip(true);
+                  openPwaInstallModal({ install, isChromiumDesktop });
+                },
+              }
+        }
+        icon={
+          <ThemeIcon radius="md" size={32} variant="filled">
+            <IconDeviceDesktop size={19} stroke={1.7} />
+          </ThemeIcon>
+        }
+        title={t("DesktopApp")}
+        tone={isInstalled ? "success" : "default"}
+        // An installed tile already explains itself through its button tooltip.
+        tooltip={isInstalled || suppressTooltip ? undefined : t("DesktopAppTileTooltip")}
+      />
+    </Box>
   );
 }
 

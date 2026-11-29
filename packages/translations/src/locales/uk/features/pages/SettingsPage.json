@@ -460,6 +460,7 @@
   },
   "Integration": {
     "BrowserExtension": "Розширення браузера",
+    "BrowserExtensionTileTooltip": "Зберігайте людей із профілів LinkedIn та Instagram у Bondery одним клацанням.",
     "Cancel": "Скасувати",
     "CannotUnlink": "Не можна від’єднати",
     "ChromeExtensionModal": {
@@ -481,6 +482,7 @@
     "Connecting": "Подключение к {provider}",
     "DesktopApp": "Десктопное застосунок (PWA)",
     "DesktopAppInstalledTooltip": "Застосунок встановлено на цьому пристрої.",
+    "DesktopAppTileTooltip": "Установіть Bondery як застосунок на комп’ютер. Він відкривається в окремому вікні.",
     "ExtensionModalTitle": "Розширення браузера",
     "GitHub": "GitHub",
     "InstallAction": "Установити",

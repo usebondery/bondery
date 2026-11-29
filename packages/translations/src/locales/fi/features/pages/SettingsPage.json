@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browser Extension",
+    "BrowserExtensionTileTooltip": "Tallenna ihmisiä LinkedIn- ja Instagram-profiileista Bonderyyn yhdellä napsautuksella.",
     "Cancel": "Cancel",
     "CannotUnlink": "Cannot unlink",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Connecting to {provider}",
     "DesktopApp": "Desktop App (PWA)",
     "DesktopAppInstalledTooltip": "Sovellus on asennettu tähän laitteeseen.",
+    "DesktopAppTileTooltip": "Asenna Bondery sovelluksena tietokoneellesi. Se avautuu omaan ikkunaansa.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",

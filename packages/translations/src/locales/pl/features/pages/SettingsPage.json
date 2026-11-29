@@ -460,6 +460,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browser Extension",
+    "BrowserExtensionTileTooltip": "Zapisuj osoby z profili LinkedIn i Instagram w Bondery jednym kliknięciem.",
     "Cancel": "Anulować",
     "CannotUnlink": "Cannot unlink",
     "ChromeExtensionModal": {
@@ -481,6 +482,7 @@
     "Connecting": "Connecting to {provider}",
     "DesktopApp": "Desktop App (PWA)",
     "DesktopAppInstalledTooltip": "Aplikacja jest zainstalowana na tym urządzeniu.",
+    "DesktopAppTileTooltip": "Zainstaluj Bondery jako aplikację na komputerze. Otwiera się we własnym oknie.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",

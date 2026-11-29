@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browser-Erweiterung",
+    "BrowserExtensionTileTooltip": "Speichere Personen aus LinkedIn- und Instagram-Profilen mit einem Klick in Bondery.",
     "Cancel": "Abbrechen",
     "CannotUnlink": "Trennen nicht möglich",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "Verbindung mit {provider} wird hergestellt",
     "DesktopApp": "Desktop-App (PWA)",
     "DesktopAppInstalledTooltip": "Die App ist auf diesem Gerät installiert.",
+    "DesktopAppTileTooltip": "Installiere Bondery als App auf deinem Computer. Sie öffnet sich in einem eigenen Fenster.",
     "ExtensionModalTitle": "Browser-Erweiterung",
     "GitHub": "GitHub",
     "InstallAction": "Installieren",

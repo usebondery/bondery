@@ -444,6 +444,7 @@
   },
   "Integration": {
     "BrowserExtension": "Extensão do browser",
+    "BrowserExtensionTileTooltip": "Guarde pessoas de perfis do LinkedIn e do Instagram no Bondery com um clique.",
     "Cancel": "Cancelar",
     "CannotUnlink": "Não é possível desassociar",
     "ChromeExtensionModal": {
@@ -465,6 +466,7 @@
     "Connecting": "A ligar a {provider}",
     "DesktopApp": "App de ambiente de trabalho (PWA)",
     "DesktopAppInstalledTooltip": "A aplicação está instalada neste dispositivo.",
+    "DesktopAppTileTooltip": "Instale o Bondery como aplicação no seu computador. Abre numa janela própria.",
     "ExtensionModalTitle": "Extensão do browser",
     "GitHub": "GitHub",
     "InstallAction": "Instalar",

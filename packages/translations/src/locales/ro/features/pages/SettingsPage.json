@@ -452,6 +452,7 @@
   },
   "Integration": {
     "BrowserExtension": "Browser Extension",
+    "BrowserExtensionTileTooltip": "Salvează persoane din profilurile LinkedIn și Instagram în Bondery cu un singur clic.",
     "Cancel": "Anula",
     "CannotUnlink": "Nu se poate deconecta",
     "ChromeExtensionModal": {
@@ -473,6 +474,7 @@
     "Connecting": "Se conectează la {provider}",
     "DesktopApp": "Desktop App (PWA)",
     "DesktopAppInstalledTooltip": "Aplicația este instalată pe acest dispozitiv.",
+    "DesktopAppTileTooltip": "Instalează Bondery ca aplicație pe computerul tău. Se deschide în propria fereastră.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Instalează",
