@@ -1,0 +1,15 @@
+/* Numbered steps: a plain ordered list with its own markers. */
+.numberedSteps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.numberedStep {
+  min-inline-size: 0;
+}
+
+.numberedStepBody {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}

@@ -1,10 +1,10 @@
 "use client";
 
-import { detachPromise } from "@bondery/helpers/async";
 import { type ActionIconProps, Tooltip } from "@mantine/core";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
-import { type ReactElement, useState } from "react";
+import type { ReactElement } from "react";
 import { ActionIconButton } from "#ActionIconButton/ActionIconButton.js";
+import { useClipboardCopy } from "#CopyButton/useClipboardCopy.js";
 
 export interface CopyButtonProps extends Omit<ActionIconProps, "onClick" | "children"> {
   /** Duration in ms to show the copied state. Defaults to 2000. */
@@ -27,31 +27,21 @@ export function CopyButton({
   value,
   copyLabel = "Copy",
   copiedLabel = "Copied!",
-  copiedDuration = 2000,
+  copiedDuration,
   onCopied,
   variant = "subtle",
   size = "xs",
   ...props
 }: CopyButtonProps): ReactElement {
-  const [copied, setCopied] = useState(false);
-
-  function handleCopy() {
-    detachPromise(
-      navigator.clipboard.writeText(value).then(() => {
-        setCopied(true);
-        onCopied?.();
-        setTimeout(() => setCopied(false), copiedDuration);
-      }),
-    );
-  }
+  const { copy, isCopied } = useClipboardCopy({ duration: copiedDuration, onCopied, value });
 
   return (
-    <Tooltip label={copied ? copiedLabel : copyLabel}>
+    <Tooltip label={isCopied ? copiedLabel : copyLabel}>
       <ActionIconButton
-        aria-label={copied ? copiedLabel : copyLabel}
-        color={copied ? "green" : "gray"}
-        icon={copied ? <IconCheck /> : <IconCopy />}
-        onClick={handleCopy}
+        aria-label={isCopied ? copiedLabel : copyLabel}
+        color={isCopied ? "green" : "gray"}
+        icon={isCopied ? <IconCheck /> : <IconCopy />}
+        onClick={copy}
         size={size}
         variant={variant}
         {...props}

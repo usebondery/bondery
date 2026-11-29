@@ -93,6 +93,12 @@ export {
 } from "#ExternalLink/index.js";
 export { HelpButton, type HelpButtonProps } from "#HelpButton/index.js";
 export {
+  type InputButton,
+  InputWithButtons,
+  type InputWithButtonsProps,
+  inputButtonSize,
+} from "#InputWithButtons/index.js";
+export {
   Kbd,
   type KbdProps,
   parseShortcutKeys,

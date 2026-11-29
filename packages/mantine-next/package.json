@@ -139,6 +139,12 @@
       "node": "./dist/HelpButton/index.js",
       "types": "./src/HelpButton/index.ts"
     },
+    "./InputWithButtons": {
+      "default": "./dist/InputWithButtons/index.js",
+      "import": "./dist/InputWithButtons/index.js",
+      "node": "./dist/InputWithButtons/index.js",
+      "types": "./src/InputWithButtons/index.ts"
+    },
     "./Kbd": {
       "default": "./dist/Kbd/index.js",
       "import": "./dist/Kbd/index.js",
@@ -373,6 +379,12 @@
       "node": "./dist/CopyButton/CopyButton.js",
       "types": "./src/CopyButton/CopyButton.tsx"
     },
+    "./CopyButton/useClipboardCopy": {
+      "default": "./dist/CopyButton/useClipboardCopy.js",
+      "import": "./dist/CopyButton/useClipboardCopy.js",
+      "node": "./dist/CopyButton/useClipboardCopy.js",
+      "types": "./src/CopyButton/useClipboardCopy.ts"
+    },
     "./CopyableInput/CopyableInput": {
       "default": "./dist/CopyableInput/CopyableInput.js",
       "import": "./dist/CopyableInput/CopyableInput.js",
@@ -522,6 +534,24 @@
       "import": "./dist/HelpButton/HelpButton.js",
       "node": "./dist/HelpButton/HelpButton.js",
       "types": "./src/HelpButton/HelpButton.tsx"
+    },
+    "./InputWithButtons/InputWithButtons": {
+      "default": "./dist/InputWithButtons/InputWithButtons.js",
+      "import": "./dist/InputWithButtons/InputWithButtons.js",
+      "node": "./dist/InputWithButtons/InputWithButtons.js",
+      "types": "./src/InputWithButtons/InputWithButtons.tsx"
+    },
+    "./InputWithButtons/buttonSizing": {
+      "default": "./dist/InputWithButtons/buttonSizing.js",
+      "import": "./dist/InputWithButtons/buttonSizing.js",
+      "node": "./dist/InputWithButtons/buttonSizing.js",
+      "types": "./src/InputWithButtons/buttonSizing.ts"
+    },
+    "./InputWithButtons/inputWithButtons.test": {
+      "default": "./dist/InputWithButtons/inputWithButtons.test.js",
+      "import": "./dist/InputWithButtons/inputWithButtons.test.js",
+      "node": "./dist/InputWithButtons/inputWithButtons.test.js",
+      "types": "./src/InputWithButtons/inputWithButtons.test.ts"
     },
     "./Kbd/Kbd": {
       "default": "./dist/Kbd/Kbd.js",
