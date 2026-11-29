@@ -2405,6 +2405,7 @@ export type SettingsPageCatalog = {
     ThunderbirdStepAdd: string;
     TileTooltip: string;
     UserNameField: string;
+    UsernameDescription: string;
     UsernameField: string;
     UsernameLowerField: string;
     WaitingDescription: string;

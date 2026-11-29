@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Atver adrešu grāmatu. Izvēlies „Jauna adrešu grāmata”, pēc tam „Pievienot CardDAV adrešu grāmatu”.",
     "TileTooltip": "Sinhronizē Bondery kontaktus ar sava tālruņa vai datora adrešu grāmatu.",
     "UserNameField": "Lietotājvārds",
+    "UsernameDescription": "Šis ir tavs Bondery lietotāja ID.",
     "UsernameField": "Lietotājvārds",
     "UsernameLowerField": "Lietotājvārds",
     "WaitingDescription": "Pievieno kontu savā ierīcē. Bondery to parādīs šeit, kad ierīce sinhronizēsies pirmoreiz. Tas var aizņemt dažas minūtes.",

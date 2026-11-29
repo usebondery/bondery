@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Abre la Agenda. Elige «Nueva agenda» y, a continuación, «Añadir agenda CardDAV».",
     "TileTooltip": "Sincroniza los contactos de Bondery con la agenda de tu móvil o tu ordenador.",
     "UserNameField": "Nombre de usuario",
+    "UsernameDescription": "Este es tu ID de usuario de Bondery.",
     "UsernameField": "Nombre de usuario",
     "UsernameLowerField": "Nombre de usuario",
     "WaitingDescription": "Añade la cuenta en tu dispositivo. Bondery lo mostrará aquí cuando el dispositivo se sincronice por primera vez. Puede tardar unos minutos.",

@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Ava aadressiraamat. Vali „Uus aadressiraamat” ja seejärel „Lisa CardDAV-aadressiraamat”.",
     "TileTooltip": "Sünkrooni Bonderi kontaktid oma telefoni või arvuti aadressiraamatuga.",
     "UserNameField": "Kasutajanimi",
+    "UsernameDescription": "See on sinu Bondery kasutaja ID.",
     "UsernameField": "Kasutajanimi",
     "UsernameLowerField": "Kasutajanimi",
     "WaitingDescription": "Lisa konto oma seadmesse. Bonderi näitab seda siin, kui seade esimest korda sünkroonib. See võib võtta mõne minuti.",

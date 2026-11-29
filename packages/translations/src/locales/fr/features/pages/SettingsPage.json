@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Ouvrez le carnet d'adresses. Sélectionnez « Nouveau carnet d'adresses », puis « Ajouter un carnet d'adresses CardDAV ».",
     "TileTooltip": "Synchronisez les contacts Bondery avec le carnet d’adresses de votre téléphone ou de votre ordinateur.",
     "UserNameField": "Nom d’utilisateur",
+    "UsernameDescription": "Il s'agit de votre identifiant utilisateur Bondery.",
     "UsernameField": "Nom d’utilisateur",
     "UsernameLowerField": "Nom d’utilisateur",
     "WaitingDescription": "Ajoutez le compte sur votre appareil. Bondery l’affiche ici dès la première synchronisation. Cela peut prendre quelques minutes.",

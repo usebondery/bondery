@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Odpri imenik. Izberi »Nov imenik«, nato pa »Dodaj imenik CardDAV«.",
     "TileTooltip": "Sinhroniziraj stike iz Bonderyja z imenikom v telefonu ali računalniku.",
     "UserNameField": "Uporabniško ime",
+    "UsernameDescription": "To je tvoj uporabniški ID za Bondery.",
     "UsernameField": "Uporabniško ime",
     "UsernameLowerField": "Uporabniško ime",
     "WaitingDescription": "Dodaj račun v napravi. Bondery ga pokaže tukaj, ko se naprava prvič sinhronizira. To lahko traja nekaj minut.",

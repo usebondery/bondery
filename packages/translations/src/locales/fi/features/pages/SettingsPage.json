@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Avaa osoitekirja. Valitse Uusi osoitekirja ja sitten Lisää CardDAV-osoitekirja.",
     "TileTooltip": "Synkronoi Bondery-yhteystiedot puhelimesi tai tietokoneesi osoitekirjaan.",
     "UserNameField": "Käyttäjänimi",
+    "UsernameDescription": "Tämä on Bondery-käyttäjätunnuksesi.",
     "UsernameField": "Käyttäjänimi",
     "UsernameLowerField": "Käyttäjänimi",
     "WaitingDescription": "Lisää tili laitteelle. Bondery näyttää sen tässä, kun laite synkronoi ensimmäisen kerran. Siihen voi mennä muutama minuutti.",

@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Adres Defteri’ni aç. Yeni Adres Defteri’ni seç, ardından CardDAV Adres Defteri Ekle’yi seç.",
     "TileTooltip": "Bondery kişilerini telefonunun veya bilgisayarının adres defteriyle eşitle.",
     "UserNameField": "Kullanıcı adı",
+    "UsernameDescription": "Bu, Bondery kullanıcı kimliğin.",
     "UsernameField": "Kullanıcı adı",
     "UsernameLowerField": "Kullanıcı adı",
     "WaitingDescription": "Hesabı cihazına ekle. Cihaz ilk kez eşitlendiğinde Bondery bunu burada gösterir. Birkaç dakika sürebilir.",

@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Apri la Rubrica. Seleziona \"Nuova rubrica\", poi \"Aggiungi rubrica CardDAV\".",
     "TileTooltip": "Sincronizza i contatti Bondery con la rubrica del tuo telefono o computer.",
     "UserNameField": "Nome utente",
+    "UsernameDescription": "Questo è il tuo ID utente Bondery.",
     "UsernameField": "Nome utente",
     "UsernameLowerField": "Nome utente",
     "WaitingDescription": "Aggiungi l’account sul dispositivo. Bondery lo mostra qui quando il dispositivo si sincronizza per la prima volta. Può volerci qualche minuto.",

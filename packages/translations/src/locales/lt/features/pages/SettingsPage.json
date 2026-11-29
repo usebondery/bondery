@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Atidaryk adresų knygą. Pasirink „Nauja adresų knyga“, tada „Pridėti CardDAV adresų knygą“.",
     "TileTooltip": "Sinchronizuok Bondery kontaktus su telefono ar kompiuterio adresų knyga.",
     "UserNameField": "Naudotojo vardas",
+    "UsernameDescription": "Tai tavo „Bondery“ naudotojo ID.",
     "UsernameField": "Naudotojo vardas",
     "UsernameLowerField": "Naudotojo vardas",
     "WaitingDescription": "Pridėk paskyrą savo įrenginyje. Bondery parodys ją čia, kai įrenginys pirmą kartą susinchronizuos. Tai gali užtrukti kelias minutes.",

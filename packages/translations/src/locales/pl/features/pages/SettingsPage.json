@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Otwórz książkę adresową. Wybierz „Nowa książka adresowa”, a następnie „Dodaj książkę adresową CardDAV”.",
     "TileTooltip": "Synchronizuj kontakty z Bondery z książką adresową w telefonie lub na komputerze.",
     "UserNameField": "Nazwa użytkownika",
+    "UsernameDescription": "To jest twój identyfikator użytkownika w serwisie Bondery.",
     "UsernameField": "Nazwa użytkownika",
     "UsernameLowerField": "Nazwa użytkownika",
     "WaitingDescription": "Dodaj konto na urządzeniu. Bondery pokaże je tutaj, gdy urządzenie zsynchronizuje się po raz pierwszy. To może potrwać kilka minut.",

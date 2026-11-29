@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Åbn adressebogen. Vælg Ny adressebog, og vælg derefter Tilføj CardDAV-adressebog.",
     "TileTooltip": "Synkroniser Bondery-kontakter med adressebogen på din telefon eller computer.",
     "UserNameField": "Brugernavn",
+    "UsernameDescription": "Dette er dit bruger-id i Bondery.",
     "UsernameField": "Brugernavn",
     "UsernameLowerField": "Brugernavn",
     "WaitingDescription": "Tilføj kontoen på din enhed. Bondery viser det her, når enheden synkroniserer for første gang. Det kan tage et par minutter.",

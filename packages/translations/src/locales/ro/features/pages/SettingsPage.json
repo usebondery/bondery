@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Deschide Agenda de adrese. Alege „Agendă de adrese nouă”, apoi „Adăugați agenda de adrese CardDAV”.",
     "TileTooltip": "Sincronizează contactele Bondery cu agenda telefonului sau a computerului tău.",
     "UserNameField": "Nume de utilizator",
+    "UsernameDescription": "Acesta este ID-ul tău de utilizator Bondery.",
     "UsernameField": "Nume de utilizator",
     "UsernameLowerField": "Nume de utilizator",
     "WaitingDescription": "Adaugă contul pe dispozitiv. Bondery îl arată aici când dispozitivul se sincronizează prima dată. Poate dura câteva minute.",

@@ -1349,6 +1349,7 @@ export default interface Resources {
       "ThunderbirdStepAdd": "Open the Address Book. Choose New Address Book, then Add CardDAV Address Book.",
       "TileTooltip": "Sync Bondery contacts with your phone or computer address book.",
       "UserNameField": "User Name",
+      "UsernameDescription": "This is your Bondery user ID.",
       "UsernameField": "Username",
       "UsernameLowerField": "User name",
       "WaitingDescription": "Add the account on your device. Bondery shows it here when the device first syncs. This can take a few minutes.",

@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Otvorte Adresár. Zvoľte Nový adresár a potom Pridať adresár CardDAV.",
     "TileTooltip": "Synchronizujte kontakty z Bondery s adresárom v telefóne alebo v počítači.",
     "UserNameField": "Používateľské meno",
+    "UsernameDescription": "Toto je vaše ID používateľa v Bondery.",
     "UsernameField": "Používateľské meno",
     "UsernameLowerField": "Používateľské meno",
     "WaitingDescription": "Pridajte účet v zariadení. Keď sa zariadenie prvýkrát synchronizuje, Bondery to tu ukáže. Môže to trvať niekoľko minút.",

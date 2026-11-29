@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Nyisd meg a Címjegyzéket. Válaszd az Új címjegyzék lehetőséget, majd a CardDAV-címjegyzék hozzáadása lehetőséget.",
     "TileTooltip": "Szinkronizáld a Bondery-névjegyeket a telefonod vagy a számítógéped címjegyzékével.",
     "UserNameField": "Felhasználónév",
+    "UsernameDescription": "Ez a te Bondery felhasználói azonosítód.",
     "UsernameField": "Felhasználónév",
     "UsernameLowerField": "Felhasználónév",
     "WaitingDescription": "Add hozzá a fiókot az eszközödön. A Bondery itt mutatja meg, amint az eszköz először szinkronizál. Ez eltarthat pár percig.",

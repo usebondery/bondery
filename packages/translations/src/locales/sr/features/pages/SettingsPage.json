@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Otvori Knjigu adresa. Izaberi „Nova knjiga adresa“, pa „Dodaj CardDAV knjigu adresa“.",
     "TileTooltip": "Sinhronizuj Bondery kontakte sa adresarom na telefonu ili računaru.",
     "UserNameField": "Korisničko ime",
+    "UsernameDescription": "Ovo je tvoj Bondery korisnički ID.",
     "UsernameField": "Korisničko ime",
     "UsernameLowerField": "Korisničko ime",
     "WaitingDescription": "Dodaj nalog na uređaju. Bondery će ga prikazati ovde čim se uređaj prvi put sinhronizuje. To može potrajati nekoliko minuta.",

@@ -14,7 +14,15 @@ import type { CarddavCredentials } from "@bondery/schemas";
 import { Anchor, Box, Button, Group, Stack, Text } from "@mantine/core";
 import { useOs } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import { IconAddressBook, IconDownload, IconExternalLink } from "@tabler/icons-react";
+import {
+  IconAddressBook,
+  IconDownload,
+  IconExternalLink,
+  IconLink,
+  IconLock,
+  IconUser,
+} from "@tabler/icons-react";
+import type { ReactElement } from "react";
 import { captureEvent } from "@/lib/analytics/client";
 import { buildDavx5Link } from "@/lib/carddav/davx5Link";
 import { buildMobileconfig, downloadMobileconfig } from "@/lib/carddav/mobileconfig";
@@ -30,13 +38,25 @@ interface CardDavPlatformTabsProps {
   credentials: CarddavCredentials;
 }
 
-/** A copyable value. The label is the field name the client shows. */
+type CredentialKind = "password" | "url" | "username";
+
+const CREDENTIAL_ICONS: Record<CredentialKind, ReactElement> = {
+  password: <IconLock size={16} />,
+  url: <IconLink size={16} />,
+  username: <IconUser size={16} />,
+};
+
+/**
+ * A copyable value. The label is the field name the client shows, and `kind` picks the icon at
+ * the left end. The username says that it is the Bondery user ID, because a reader does not
+ * expect an ID where a name belongs.
+ */
 function CredentialField({
-  isSecret = false,
+  kind,
   label,
   value,
 }: {
-  isSecret?: boolean;
+  kind: CredentialKind;
   label: string;
   value: string;
 }) {
@@ -47,10 +67,12 @@ function CredentialField({
     <CopyableInput
       copiedLabel={tApiKeys("CopiedButton")}
       copyLabel={tApiKeys("CopyButton")}
+      description={kind === "username" ? t("UsernameDescription") : undefined}
       hideLabel={t("HideLabel")}
       isMonospace
-      isSecret={isSecret}
+      isSecret={kind === "password"}
       label={label}
+      leftSection={CREDENTIAL_ICONS[kind]}
       showLabel={t("ShowLabel")}
       value={value}
     />
@@ -129,9 +151,17 @@ function AppleTab({
       content: (
         <Stack gap="sm">
           <Text size="sm">{isIphone ? t("StepEnterValues") : t("ManualStepMacEnter")}</Text>
-          <CredentialField label={t("ServerField")} value={host} />
-          <CredentialField label={t("UserNameField")} value={credentials.username} />
-          <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+          <CredentialField kind="url" label={t("ServerField")} value={host} />
+          <CredentialField
+            kind="username"
+            label={t("UserNameField")}
+            value={credentials.username}
+          />
+          <CredentialField
+            kind="password"
+            label={t("PasswordField")}
+            value={credentials.password}
+          />
         </Stack>
       ),
       id: "enter-values",
@@ -213,9 +243,13 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
       <Text fw={500} size="sm">
         {t("AndroidManualTitle")}
       </Text>
-      <CredentialField label={t("BaseUrlField")} value={credentials.serverUrl} />
-      <CredentialField label={t("UsernameLowerField")} value={credentials.username} />
-      <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+      <CredentialField kind="url" label={t("BaseUrlField")} value={credentials.serverUrl} />
+      <CredentialField
+        kind="username"
+        label={t("UsernameLowerField")}
+        value={credentials.username}
+      />
+      <CredentialField kind="password" label={t("PasswordField")} value={credentials.password} />
       <TabDocsLink docId="bondery.carddav.android" />
     </Stack>
   );
@@ -230,9 +264,17 @@ function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
       content: (
         <Stack gap="sm">
           <Text size="sm">{t("StepEnterValues")}</Text>
-          <CredentialField label={t("UsernameField")} value={credentials.username} />
-          <CredentialField label={t("LocationField")} value={credentials.serverUrl} />
-          <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+          <CredentialField
+            kind="username"
+            label={t("UsernameField")}
+            value={credentials.username}
+          />
+          <CredentialField kind="url" label={t("LocationField")} value={credentials.serverUrl} />
+          <CredentialField
+            kind="password"
+            label={t("PasswordField")}
+            value={credentials.password}
+          />
         </Stack>
       ),
       id: "enter-values",
@@ -253,9 +295,9 @@ function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
   return (
     <Stack gap="md">
       <Text size="sm">{t("OtherIntro")}</Text>
-      <CredentialField label={t("FullUrlField")} value={credentials.serverUrl} />
-      <CredentialField label={t("UsernameField")} value={credentials.username} />
-      <CredentialField isSecret label={t("PasswordField")} value={credentials.password} />
+      <CredentialField kind="url" label={t("FullUrlField")} value={credentials.serverUrl} />
+      <CredentialField kind="username" label={t("UsernameField")} value={credentials.username} />
+      <CredentialField kind="password" label={t("PasswordField")} value={credentials.password} />
       <TabDocsLink docId="bondery.carddav.other-apps" />
     </Stack>
   );

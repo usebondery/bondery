@@ -148,6 +148,7 @@
     "ThunderbirdStepAdd": "Öffne das Adressbuch. Wähle „Neues Adressbuch“ und dann „CardDAV-Adressbuch hinzufügen“.",
     "TileTooltip": "Synchronisiere Bondery-Kontakte mit dem Adressbuch deines Handys oder Computers.",
     "UserNameField": "Benutzername",
+    "UsernameDescription": "Das ist deine Bondery-Benutzer-ID.",
     "UsernameField": "Benutzername",
     "UsernameLowerField": "Benutzername",
     "WaitingDescription": "Füge das Konto auf deinem Gerät hinzu. Bondery zeigt es hier, sobald das Gerät zum ersten Mal synchronisiert. Das kann ein paar Minuten dauern.",
