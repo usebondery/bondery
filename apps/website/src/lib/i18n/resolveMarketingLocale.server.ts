@@ -19,7 +19,12 @@ export async function resolveMarketingLocale(): Promise<SupportedLocale> {
   } catch {
     // Fall through to the proxy header.
   }
-  const headerList = await headers();
-  const headerLocale = headerList.get("x-i18next-current-language");
-  return coerceSupportedLocale(headerLocale ?? DEFAULT_LOCALE) ?? DEFAULT_LOCALE;
+  try {
+    const headerList = await headers();
+    const headerLocale = headerList.get("x-i18next-current-language");
+    return coerceSupportedLocale(headerLocale ?? DEFAULT_LOCALE) ?? DEFAULT_LOCALE;
+  } catch {
+    // Open Graph image collection and other build-time loads have no request.
+    return DEFAULT_LOCALE;
+  }
 }
