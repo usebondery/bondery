@@ -48,7 +48,7 @@ const CREDENTIAL_ICONS: Record<CredentialKind, ReactElement> = {
 /**
  * A copyable value. The label is the field name the client shows, and `kind` picks the icon at
  * the left end. The username says that it is the Bondery user ID, because a reader does not
- * expect an ID where a name belongs.
+ * expect an ID where a name belongs. The password says that it is shown only once.
  */
 function CredentialField({
   kind,
@@ -61,12 +61,16 @@ function CredentialField({
 }) {
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
   const t = useSettingsPageTranslations("CardDav");
+  const descriptions: Partial<Record<CredentialKind, string>> = {
+    password: t("PasswordDescription"),
+    username: t("UsernameDescription"),
+  };
 
   return (
     <CopyableInput
       copiedLabel={tApiKeys("CopiedButton")}
       copyLabel={tApiKeys("CopyButton")}
-      description={kind === "username" ? t("UsernameDescription") : undefined}
+      description={descriptions[kind]}
       hideLabel={t("HideLabel")}
       isMonospace
       isSecret={kind === "password"}

@@ -2365,6 +2365,7 @@ export type SettingsPageCatalog = {
     NameStepDescription: string;
     OpenInDavx5Button: string;
     OtherIntro: string;
+    PasswordDescription: string;
     PasswordField: string;
     PausedLabel: string;
     PausedTooltip: string;
@@ -2375,8 +2376,6 @@ export type SettingsPageCatalog = {
     ProfileStepMacInstall: string;
     ProfileUnverifiedHint: string;
     ResumeButton: string;
-    RevealAlertDescription: string;
-    RevealAlertTitle: string;
     RotateConfirm: string;
     RotateDescription: string;
     RotateErrorTitle: string;

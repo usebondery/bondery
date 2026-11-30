@@ -2,8 +2,7 @@
 
 import { ModalFooter } from "@bondery/mantine-next";
 import type { CarddavCredentials } from "@bondery/schemas";
-import { Alert, Stack } from "@mantine/core";
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { Stack } from "@mantine/core";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { CardDavPlatformTabs } from "./CardDavPlatformTabs";
 
@@ -21,9 +20,6 @@ export function CardDavRevealStep({ credentials, onContinue }: CardDavRevealStep
 
   return (
     <Stack gap="md">
-      <Alert color="yellow" icon={<IconAlertTriangle size={16} />} title={t("RevealAlertTitle")}>
-        {t("RevealAlertDescription")}
-      </Alert>
       <CardDavPlatformTabs credentials={credentials} />
       <ModalFooter actionLabel={t("ContinueButton")} onAction={onContinue} />
     </Stack>
