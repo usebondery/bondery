@@ -3,6 +3,7 @@ import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
   type SupportedLocale,
+  supportedLocaleSchema,
 } from "@bondery/schemas/locale/supported-locale";
 
 /**
@@ -34,14 +35,34 @@ export function resolveLocaleFromAcceptLanguage(headers: Headers): SupportedLoca
 }
 
 /**
- * Prefer an authenticated user's saved language; otherwise parse Accept-Language.
+ * Parse the `i18next` cookie value when it is a supported locale code.
+ */
+export function resolveI18nextCookieLanguage(
+  raw: string | undefined | null,
+): SupportedLocale | null {
+  if (!raw?.trim()) {
+    return null;
+  }
+
+  const [normalized] = raw.trim().toLowerCase().split("-");
+  const parsed = supportedLocaleSchema.safeParse(normalized);
+  return parsed.success ? parsed.data : null;
+}
+
+/**
+ * Prefer session language, then `i18next` cookie, then Accept-Language.
  */
 export function resolveRequestLocale(
   headers: Headers,
   sessionLanguage?: SupportedLocale | null,
+  cookieLanguage?: SupportedLocale | null,
 ): SupportedLocale {
   if (sessionLanguage) {
     return sessionLanguage;
+  }
+
+  if (cookieLanguage) {
+    return cookieLanguage;
   }
 
   return resolveLocaleFromAcceptLanguage(headers);

@@ -94,6 +94,15 @@ import { useExtensionPopupTranslations } from "../lib/i18n/generated/hooks";
 const t = useExtensionPopupTranslations("LoggedOut");
 ```
 
+**Website**
+
+```typescript
+import { useWebsiteHomeTranslations } from "@/lib/i18n/generated/hooks";
+import { getWebsiteSeoTranslations } from "@/lib/i18n/generated/hooks.server";
+
+const t = useWebsiteHomeTranslations("Hero");
+```
+
 Legacy generic hooks (`useWebTranslations`, `useMobileTranslations`, `getWebTranslations`) and per-call `{ ns: }` overrides are removed — use generated namespace hooks instead. See [`docs/contributing/i18n.mdx`](../../docs/contributing/i18n.mdx).
 
 ## Supported locales

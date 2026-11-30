@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Ingelogd",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Hij houdt van hardlopen. Probeer eens een paar trailschoenen.",
+        "Question": "Wanneer is Alan jarig? Heb je nog cadeau-ideeën?"
+      },
+      "Grace": {
+        "Answer": "12 oktober, onder het genot van een kopje koffie in Boston. Ze raadde me een boek over leiderschap aan.",
+        "Question": "Waar had ik het laatst met Grace over?"
+      },
+      "Investors": {
+        "Answer": "Twee investeerders.",
+        "Question": "Welke VC-investeerders ken ik?"
+      },
+      "Katherine": {
+        "Answer": "Jullie hebben elkaar ontmoet tijdens een wetenschappelijke lezing in Houston.",
+        "Question": "Wie is Katherine Johnson en waar ken ik haar van?"
+      },
+      "LogCoffee": {
+        "Answer": "Aangemeld op Ada's tijdlijn.",
+        "LoggedNote": "Haar aanstaande lancering",
+        "LoggedTitle": "Koffie met Ada",
+        "Question": "Ik heb met Ada afgesproken voor een kopje koffie en we hebben het gehad over haar aanstaande lancering."
+      },
+      "Thailand": {
+        "Answer": "Twee personen.",
+        "Bangkok": "Bangkok",
+        "ChiangMai": "Chiang Mai",
+        "Question": "Ik ben op bezoek in Thailand. Wie ken ik daar?"
+      },
+      "UxDesign": {
+        "Answer": "Twee mensen in je netwerk.",
+        "Question": "Wie kan mij helpen met UX-ontwerp?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Je hebt zes weken geleden voor het laatst gesproken.",
+      "Saved": "Opgeslagen in Anna's geschiedenis."
+    },
+    "DemoNote": "Berlijn · ontmoet op Web Summit",
+    "DueCatchUp": "Ik moet nog wat bijpraten",
+    "InTouchToday": "Vandaag contact opgenomen",
+    "LastTalked": "Laatst gesproken",
+    "Questions": {
+      "Catchup": "Met wie zou ik eens bijpraten?",
+      "SaveCoffee": "We hebben vandaag koffie gedronken. Bewaar het."
+    }
+  },
+  "Encryption": {
+    "Birthday": "3 maart",
+    "Note": "Houdt van wandelen en sciencefictionboeken"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "10 december",
+      "Headline": "Wiskundige"
+    },
+    "Alan": {
+      "Birthday": "23 juni",
+      "Headline": "Informaticus"
+    },
+    "Grace": {
+      "Headline": "Schout-bij-nacht, Amerikaanse marine"
+    },
+    "Hedy": {
+      "Headline": "Uitvinder en acteur"
+    },
+    "John": {
+      "Headline": "Wiskundige"
+    },
+    "Katherine": {
+      "Headline": "Wiskundige, NASA"
+    },
+    "Limor": {
+      "Headline": "Oprichter, Adafruit"
+    },
+    "Margaret": {
+      "Headline": "Software-engineer, Apollo"
+    },
+    "Marissa": {
+      "Headline": "Voormalig CEO van Yahoo"
+    },
+    "Sheryl": {
+      "Headline": "Operator en auteur"
+    },
+    "Whitney": {
+      "Headline": "Oprichter van Bumble"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Over 7 dagen is het mijn jubileum",
+    "Birthday": "Over 3 dagen jarig",
+    "ComingUp": "Aantal {count}-herinneringen volgt nog"
+  },
+  "Sources": {
+    "FromSource": "Uit de {source}",
+    "Merged": "Samengevoegd",
+    "Soon": "Binnenkort"
+  },
+  "Spreadsheet": {
+    "Company": "Bedrijf",
+    "MetOn": "",
+    "Name": "Naam",
+    "When": "Met"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "28 september 2026",
+      "Note": "Een introductie aangeboden aan een medeoprichter",
+      "Title": "Gesprek met Alan Turing"
+    },
+    "Coffee": {
+      "Date": "12 oktober 2026",
+      "Note": "Ze sprak over haar aanstaande lancering",
+      "Title": "Koffie met Ada Lovelace"
+    },
+    "Party": {
+      "Date": "30 augustus 2026",
+      "Note": "Met Grace en Margaret",
+      "Title": "Lanceringsfeest"
+    }
+  }
+}

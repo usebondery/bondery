@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  resolveI18nextCookieLanguage,
   resolveLocaleFromAcceptLanguage,
   resolveLocaleFromAcceptLanguageHeader,
   resolveRequestLocale,
@@ -38,12 +39,30 @@ describe("resolveLocaleFromAcceptLanguage", () => {
   });
 });
 
+describe("resolveI18nextCookieLanguage", () => {
+  it("returns null for missing or invalid values", () => {
+    assert.equal(resolveI18nextCookieLanguage(undefined), null);
+    assert.equal(resolveI18nextCookieLanguage("ja"), null);
+  });
+
+  it("accepts region suffixes", () => {
+    assert.equal(resolveI18nextCookieLanguage("cs-CZ"), "cs");
+  });
+});
+
 describe("resolveRequestLocale", () => {
   it("prefers session language over header", () => {
     assert.equal(resolveRequestLocale(new Headers({ "accept-language": "de-DE" }), "cs"), "cs");
   });
 
-  it("falls back to header when session language is missing", () => {
+  it("prefers cookie language over Accept-Language when session is missing", () => {
+    assert.equal(
+      resolveRequestLocale(new Headers({ "accept-language": "de-DE" }), null, "cs"),
+      "cs",
+    );
+  });
+
+  it("falls back to header when session and cookie are missing", () => {
     assert.equal(resolveRequestLocale(new Headers({ "accept-language": "cs-CZ" }), null), "cs");
   });
 });

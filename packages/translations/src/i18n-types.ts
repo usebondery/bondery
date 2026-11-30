@@ -48,6 +48,7 @@ export type NamespaceKey = keyof Catalog;
 export type WebNamespace = import("./generated/i18n/namespaces.js").WebNamespace;
 export type MobileNamespace = import("./generated/i18n/namespaces.js").MobileNamespace;
 export type ExtensionNamespace = import("./generated/i18n/namespaces.js").ExtensionNamespace;
+export type WebsiteNamespace = import("./generated/i18n/namespaces.js").WebsiteNamespace;
 
 /** Translation keys available under an optional keyPrefix within a namespace. */
 export type PrefixedKeys<

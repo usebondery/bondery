@@ -2,7 +2,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { APP_LANGUAGES_DATA } from "@bondery/helpers/locale";
+import { APP_LANGUAGES_DATA, getAppLanguageExonymKey } from "@bondery/helpers/locale";
 import {
   countryToCallingCode,
   findTelephonePrefixOption,
@@ -11,6 +11,7 @@ import {
 import {
   errorNotificationTemplate,
   HelpButton,
+  LanguagePicker,
   loadingNotificationTemplate,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
@@ -34,9 +35,8 @@ import {
   PreferencesThemeField,
 } from "@/app/(app)/app/(shell)/settings/components/PreferencesFormLayout";
 import { DefaultPhoneCountryPicker } from "@/components/shared/DefaultPhoneCountryPicker";
-import { LanguagePicker } from "@/components/shared/LanguagePicker";
 import { TimezonePicker } from "@/components/shared/TimezonePicker";
-import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useLanguagesTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useApplyUserLanguage } from "@/lib/i18n/useApplyUserLanguage";
 import { useSettingsQuery, useUpdateSettingsMutation } from "@/lib/query/hooks/useSettings";
 import { SETTINGS_PREFERENCES_SECTION_ID } from "../../settingsSectionIds";
@@ -110,6 +110,7 @@ function parseSettingsPreferences(settings: UserSettings): {
 
 export function PreferencesCard() {
   const t = useSettingsPageTranslations("Preferences");
+  const tLanguages = useLanguagesTranslations();
   const { data: settingsResult } = useSettingsQuery();
   const settingsData = settingsResult?.data;
   const preferences = settingsData ? parseSettingsPreferences(settingsData) : undefined;
@@ -445,6 +446,9 @@ export function PreferencesCard() {
           <PreferencesFieldRow>
             <PreferencesField>
               <LanguagePicker
+                getLocalizedLabel={(lang) =>
+                  tLanguages(getAppLanguageExonymKey(lang.value) as never)
+                }
                 initialValue={preferences.language}
                 label={renderFieldLabel(t("Language"), t("LanguageTooltip"))}
                 languages={APP_LANGUAGES_DATA}

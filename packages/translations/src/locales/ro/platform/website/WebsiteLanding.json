@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Cum a început Bondery"
+  },
+  "AiClients": {
+    "WorksWith": "Lucrează cu"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Oferă-i lui Claude sau oricărui client MCP agenda ta de contacte.",
+      "Title": "Rețeaua ta, în IA ta"
+    },
+    "KeepInTouch": {
+      "Description": "Zilele de naștere și aniversările ajung în căsuța ta de e-mail cu o zi înainte.",
+      "Title": "Mementouri prin e-mail pentru datele importante"
+    },
+    "Network": {
+      "Description": "Caută în rețeaua ta. Vezi cine se află într-un oraș înainte de a pleca.",
+      "Title": "Găsește pe oricine"
+    },
+    "Sources": {
+      "Description": "Toate sursele sunt reunite într-o singură listă, inclusiv duplicatele.",
+      "Title": "Toți oamenii pe care i-ai cunoscut, într-un singur loc"
+    },
+    "Spreadsheet": {
+      "Description": "Contactele tale merită mai mult decât o foaie de calcul sau niște note în telefon.",
+      "Title": "Mai bun decât o foaie de calcul"
+    },
+    "Timeline": {
+      "Description": "Note și istoricul fiecărei persoane.",
+      "Title": "Ține minte fiecare conversație"
+    }
+  },
+  "Contact": {
+    "Discord": "Discută cu noi pe Discord",
+    "Reddit": "Postează pe Reddit-ul nostru",
+    "Subtitle": "Ai întrebări sau sugestii? Suntem aici să te ajutăm sau pur și simplu să stăm la vorbă!",
+    "Title": "Contactează-ne"
+  },
+  "Cta": {
+    "Button": "Începe să-ți construiești rețeaua",
+    "Title": "Ești gata să-ți organizezi rețeaua?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Da. Bondery este gratuit și include toate funcționalitățile de bază. Există o versiune premium cu funcționalități suplimentare, dar funcționalitatea de bază a PRM-ului personal va rămâne gratuită pentru totdeauna.",
+        "Question": "Bondery este gratuit?"
+      },
+      "Private": {
+        "Answer": "Bondery pune pe primul plan confidențialitatea și este open source. Datele tale referitoare la relații sunt gestionate punând accentul pe controlul utilizatorului și transparență. Nu vom vinde niciodată datele tale și nu le vom folosi în scopuri publicitare.",
+        "Question": "Datele mele sunt confidențiale pe Bondery?"
+      },
+      "SelfHost": {
+        "Answer": "Da. Bondery este open source și include un stack Docker Compose pentru auto-găzduire. Consultați ghidul de auto-găzduire din documentație.",
+        "DocsLinkLabel": "Ghid de auto-găzduire în documentație",
+        "Question": "Pot să găzduiesc singur Bondery?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery este un CRM (=PRM) personal open-source care te ajută să ții evidența relațiilor, să reții detaliile importante și să rămâi în legătură cu rețeaua ta.",
+        "Question": "Ce este Bondery?"
+      }
+    },
+    "Title": "Întrebări frecvente"
+  },
+  "Features": {
+    "Title": "Tot ce ai nevoie pentru a construi legături mai puternice"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Companie",
+      "Connect": "Conectează-te cu noi",
+      "Legal": "Aspecte juridice",
+      "Product": "Produs"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Contactează-ne",
+      "Docs": "Documentație",
+      "Features": "Caracteristici",
+      "Pricing": "Prețuri",
+      "Privacy": "Politica de confidențialitate",
+      "Roadmap": "Plan de acțiune",
+      "Security": "Securitate",
+      "Status": "Stare",
+      "Terms": "Termeni și condiții"
+    },
+    "Theme": {
+      "Aria": "Temă",
+      "Dark": "Întunecat",
+      "Light": "Deschis",
+      "System": "Sistem"
+    }
+  },
+  "GetStarted": "Începeți",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Închide meniul",
+      "CloseNavigationMenu": "Închide meniul de navigare",
+      "MobileNavigation": "Navigare pe mobil",
+      "OpenNavigationMenu": "Deschide meniul de navigare",
+      "PrimaryNavigation": "Navigare principală"
+    },
+    "LoginOrSignUp": "Autentifică-te sau înregistrează-te",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Documentație",
+      "Features": "Caracteristici",
+      "Pricing": "Prețuri"
+    },
+    "NavigationTitle": "Navigare"
+  },
+  "Hero": {
+    "ImageAlt": "Tabloul de bord al Bondery, cu cronologia interacțiunilor, statistici de contact și mementouri",
+    "LearnMore": "Află mai multe",
+    "Subtitle": "Bondery este un CRM personal care reunește într-un singur loc toate persoanele pe care le-ai cunoscut vreodată, le menține sincronizate și îți reamintește să păstrezi legătura cu ele.",
+    "Title": "Construiește legături mai puternice"
+  },
+  "LanguageSearch": "Limba de căutare...",
+  "Logo": {
+    "HomepageAriaLabel": "Pagina principală Bondery"
+  },
+  "Meta": {
+    "ContactDescription": "Contactează echipa Bondery pentru asistență, feedback și întrebări legate de parteneriate.",
+    "ContactTitle": "Contact",
+    "HomeImageAlt": "Bondery: Gestionează-ți relațiile personale și profesionale",
+    "SiteDescription": "Bondery este un PRM (Personal Relationship Manager) open-source care te ajută să ții evidența relațiilor, să-ți amintești detalii și să rămâi în legătură cu rețeaua ta.",
+    "SiteTitle": "Bondery: CRM-ul personal open-source pentru construirea unor relații mai bune"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Contacte nelimitate",
+        "History": "Istoric interacțiuni",
+        "Reminders": "Mementouri pentru zile de naștere și date importante"
+      },
+      "Name": "Gratuit",
+      "Price": "0 $",
+      "Tagline": "Toate funcționalitățile esențiale."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "Asistent AI",
+        "PrioritySupport": "Asistență prioritară",
+        "SmartSearch": "Căutare inteligentă",
+        "WritingCopilot": "Scrierea copilotului"
+      },
+      "Name": "Premium",
+      "Period": "/lună",
+      "Price": "10 dolari",
+      "Tagline": "Pentru utilizatori avansați."
+    },
+    "Title": "Tarife simple"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Găzduit în UE",
+      "OpenSource": "Open source (licență AGPL-3.0)",
+      "SelfHostOrExport": "Găzduiește-l singur sau exportă-l oricând"
+    },
+    "SelfHostingGuide": "Ghid de auto-găzduire",
+    "Title": "Confidențialitate garantată. Rămâne al tău.",
+    "ViewOnGitHub": "Vizualizează pe GitHub"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Am pus bazele.",
+        "Role": "Fondator"
+      }
+    },
+    "Title": "Cine îți va răspunde la întrebări?"
+  }
+}

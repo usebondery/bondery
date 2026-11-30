@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Bejelentkezve",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Imád futni. Próbálj ki egy pár terepfutó cipőt.",
+        "Question": "Mikor van Alan születésnapja? Van valakinek ajándékötlete?"
+      },
+      "Grace": {
+        "Answer": "Október 12., egy bostoni kávézás közben. Ajánlott egy könyvet a vezetésről.",
+        "Question": "Miről beszéltem utoljára Grace-szel?"
+      },
+      "Investors": {
+        "Answer": "Két befektető.",
+        "Question": "Melyik kockázati tőke befektetőket ismerem?"
+      },
+      "Katherine": {
+        "Answer": "Egy houstoni tudományos előadáson találkoztatok.",
+        "Question": "Ki az a Katherine Johnson, és honnan ismerem őt?"
+      },
+      "LogCoffee": {
+        "Answer": "Bejelentkeztem Ada idővonalára.",
+        "LoggedNote": "Közelgő megjelenése",
+        "LoggedTitle": "Kávé Adával",
+        "Question": "Találkoztam Adával egy kávéra, és beszélgettünk a közelgő termékbemutatójáról."
+      },
+      "Thailand": {
+        "Answer": "Két ember.",
+        "Bangkok": "Bangkok",
+        "ChiangMai": "Chiang Mai",
+        "Question": "Thaiföldre utazom. Kit ismerek ott?"
+      },
+      "UxDesign": {
+        "Answer": "Két ember a hálózatodban.",
+        "Question": "Ki tudna segíteni nekem az UX-tervezésben?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Utoljára hat hete beszéltetek.",
+      "Saved": "Elmentve Anna előzményei közé."
+    },
+    "DemoNote": "Berlin · a Web Summiton találkoztunk",
+    "DueCatchUp": "Felzárkózás miatt",
+    "InTouchToday": "Ma kapcsolatba lépünk",
+    "LastTalked": "Utolsó beszélgetés",
+    "Questions": {
+      "Catchup": "Kivel érdemes kapcsolatba lépnem?",
+      "SaveCoffee": "Ma kávéztunk. Tartsd meg!"
+    }
+  },
+  "Encryption": {
+    "Birthday": "Március 3.",
+    "Note": "Szereti a túrázást és a sci-fi könyveket"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "December 10.",
+      "Headline": "Matematikus"
+    },
+    "Alan": {
+      "Birthday": "Június 23.",
+      "Headline": "Számítógép-tudós"
+    },
+    "Grace": {
+      "Headline": "Ellentengernagy, Amerikai Haditengerészet"
+    },
+    "Hedy": {
+      "Headline": "Feltaláló és színész"
+    },
+    "John": {
+      "Headline": "Matematikus"
+    },
+    "Katherine": {
+      "Headline": "Matematikus, NASA"
+    },
+    "Limor": {
+      "Headline": "Az Adafruit alapítója"
+    },
+    "Margaret": {
+      "Headline": "Szoftverfejlesztő, Apollo"
+    },
+    "Marissa": {
+      "Headline": "A Yahoo korábbi vezérigazgatója"
+    },
+    "Sheryl": {
+      "Headline": "Operátor és szerző"
+    },
+    "Whitney": {
+      "Headline": "A Bumble alapítója"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "7 nap múlva lesz a munkaviszonyom évfordulója",
+    "Birthday": "3 nap múlva lesz a születésnapom",
+    "ComingUp": "{count} emlékeztetők hamarosan"
+  },
+  "Sources": {
+    "FromSource": "{source}-ból",
+    "Merged": "Összevonva",
+    "Soon": "Hamarosan"
+  },
+  "Spreadsheet": {
+    "Company": "Vállalat",
+    "MetOn": "",
+    "Name": "Név",
+    "When": "Találkoztunk"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "2026. szeptember 28.",
+      "Note": "Bevezetést kaptam egy társalapítóhoz",
+      "Title": "Telefonbeszélgetés Alan Turinggal"
+    },
+    "Coffee": {
+      "Date": "2026. október 12.",
+      "Note": "Beszélt a közelgő bemutatójáról",
+      "Title": "Kávé Ada Lovelace-szel"
+    },
+    "Party": {
+      "Date": "2026. augusztus 30.",
+      "Note": "Találkoztam Grace-szel és Margaret-tel",
+      "Title": "Bemutató buli"
+    }
+  }
+}

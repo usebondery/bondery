@@ -1,12 +1,37 @@
 import { WEBSITE_ROUTES } from "@bondery/helpers";
+import { SUPPORTED_LOCALES } from "@bondery/schemas/locale";
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
+import { getLocalizedPath } from "next-i18next";
 import { getAllPosts } from "@/app/blog/_lib";
+import { routing } from "@/i18n.routing";
 import { BLOG_CATEGORIES } from "@/lib/blog/categories";
 import { listFolderSlugs } from "@/lib/docs-folders";
 import { isPublishedDocsPage } from "@/lib/docs-visibility";
 import { getWebsiteUrl, requireEnv } from "@/lib/env";
+import { buildLanguageAlternates } from "@/lib/seo/locale-metadata";
 import { getFilteredPageTree, source } from "@/lib/source";
+
+function localizedMarketingEntries(
+  origin: string,
+  internalPath: "/" | "/contact",
+  priority: number,
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+  now: Date,
+): MetadataRoute.Sitemap {
+  const languages: Record<string, string> = {};
+  for (const [locale, relative] of Object.entries(buildLanguageAlternates(internalPath))) {
+    languages[locale] = `${origin}${relative}`;
+  }
+
+  return SUPPORTED_LOCALES.map((locale) => ({
+    alternates: { languages },
+    changeFrequency,
+    lastModified: now,
+    priority,
+    url: `${origin}${getLocalizedPath(internalPath, locale, routing)}`,
+  }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
@@ -53,18 +78,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   return [
-    {
-      changeFrequency: "monthly",
-      lastModified: now,
-      priority: 1,
-      url: `${origin}${WEBSITE_ROUTES.HOME}`,
-    },
-    {
-      changeFrequency: "monthly",
-      lastModified: now,
-      priority: 0.8,
-      url: `${origin}${WEBSITE_ROUTES.CONTACT}`,
-    },
+    ...localizedMarketingEntries(origin, "/", 1, "monthly", now),
+    ...localizedMarketingEntries(origin, "/contact", 0.8, "monthly", now),
     {
       changeFrequency: "yearly",
       lastModified: now,

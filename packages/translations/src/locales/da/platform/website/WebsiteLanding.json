@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Sådan startede Bondery"
+  },
+  "AiClients": {
+    "WorksWith": "Arbejder med"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Giv Claude eller en hvilken som helst MCP-klient din kontaktliste.",
+      "Title": "Dit netværk, i din AI"
+    },
+    "KeepInTouch": {
+      "Description": "Fødselsdage og jubilæer lander i din indbakke i god tid.",
+      "Title": "E-mail-påmindelser om vigtige datoer"
+    },
+    "Network": {
+      "Description": "Søg i dit netværk. Se, hvem der er i en by, inden du tager af sted.",
+      "Title": "Find hvem som helst"
+    },
+    "Sources": {
+      "Description": "Alle kilder samles i én liste, inklusive dubletter.",
+      "Title": "Alle de mennesker, du har mødt, samlet ét sted"
+    },
+    "Spreadsheet": {
+      "Description": "Dine kontakter fortjener mere end et regneark eller notater på telefonen.",
+      "Title": "Bedre end et regneark"
+    },
+    "Timeline": {
+      "Description": "Noter og historik om hver enkelt person.",
+      "Title": "Husk hver eneste samtale"
+    }
+  },
+  "Contact": {
+    "Discord": "Chat med os på Discord",
+    "Reddit": "Skriv et indlæg på vores Reddit",
+    "Subtitle": "Har du spørgsmål eller feedback? Vi er her for at hjælpe eller bare for at sludre!",
+    "Title": "Kontakt os"
+  },
+  "Cta": {
+    "Button": "Begynd at opbygge dit netværk",
+    "Title": "Er du klar til at organisere dit netværk?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Ja. Bondery er gratis med alle de vigtigste funktioner. Der findes en premium-version med yderligere funktioner, men den centrale personlige PRM-funktionalitet vil altid være gratis.",
+        "Question": "Er Bondery gratis at bruge?"
+      },
+      "Private": {
+        "Answer": "Bondery er et privatlivsorienteret open source-projekt. Dine relationsdata håndteres med fokus på brugerkontrol og gennemsigtighed. Vi vil aldrig sælge dine data eller bruge dem til reklameformål.",
+        "Question": "Er mine data beskyttet i Bondery?"
+      },
+      "SelfHost": {
+        "Answer": "Ja. Bondery er open source og leveres med en Docker Compose-stack til selvhosting. Se vejledningen til selvhosting i dokumentationen.",
+        "DocsLinkLabel": "Vejledning i selvhosting i dokumentationen",
+        "Question": "Kan jeg selv hoste Bondery?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery er et open source-CRM-system (= PRM) til privat brug, der hjælper dig med at holde styr på relationer, huske vigtige detaljer og holde kontakten med dit netværk.",
+        "Question": "Hvad er Bondery?"
+      }
+    },
+    "Title": "Ofte stillede spørgsmål"
+  },
+  "Features": {
+    "Title": "Alt, hvad du har brug for til at skabe stærkere bånd"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Virksomhed",
+      "Connect": "Følg os",
+      "Legal": "Juridisk",
+      "Product": "Produkt"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Kontakt os",
+      "Docs": "Dokumenter",
+      "Features": "Funktioner",
+      "Pricing": "Priser",
+      "Privacy": "Privatlivspolitik",
+      "Roadmap": "Køreplan",
+      "Security": "Sikkerhed",
+      "Status": "Status",
+      "Terms": "Brugsbetingelser"
+    },
+    "Theme": {
+      "Aria": "Tema",
+      "Dark": "Mørk",
+      "Light": "Lys",
+      "System": "System"
+    }
+  },
+  "GetStarted": "Kom i gang",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Luk menu",
+      "CloseNavigationMenu": "Luk navigationsmenuen",
+      "MobileNavigation": "Mobilnavigation",
+      "OpenNavigationMenu": "Åbn navigationsmenuen",
+      "PrimaryNavigation": "Primær navigation"
+    },
+    "LoginOrSignUp": "Log ind eller opret en konto",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Dokumenter",
+      "Features": "Funktioner",
+      "Pricing": "Priser"
+    },
+    "NavigationTitle": "Navigation"
+  },
+  "Hero": {
+    "ImageAlt": "Bondery-startskærm med tidslinje over interaktioner, kontaktstatistikker og påmindelser",
+    "LearnMore": "Læs mere",
+    "Subtitle": "Bondery er et personligt CRM-system, der samler alle, du nogensinde har mødt, på ét sted, holder dem synkroniseret og minder dig om at holde kontakten.",
+    "Title": "Skab stærkere bånd"
+  },
+  "LanguageSearch": "Søgesprog...",
+  "Logo": {
+    "HomepageAriaLabel": "Bonderys hjemmeside"
+  },
+  "Meta": {
+    "ContactDescription": "Kontakt Bondery-teamet for support, feedback og forespørgsler om partnerskab.",
+    "ContactTitle": "Kontakt",
+    "HomeImageAlt": "Bondery: Administrer dine personlige og professionelle relationer",
+    "SiteDescription": "Bondery er et open source-PRM-værktøj (Personal Relationship Manager), der hjælper dig med at holde styr på dine relationer, huske detaljer og holde kontakten med dit netværk.",
+    "SiteTitle": "Bondery: Det open source-baserede personlige CRM-system til at opbygge bedre relationer"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Ubegrænset antal kontakter",
+        "History": "Interaktionshistorik",
+        "Reminders": "Påmindelser om fødselsdage og datoer"
+      },
+      "Name": "Gratis",
+      "Price": "0 $",
+      "Tagline": "Alle de vigtigste funktioner."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI-assistent",
+        "PrioritySupport": "Prioriteret support",
+        "SmartSearch": "Smart søgning",
+        "WritingCopilot": "Skriver copilot"
+      },
+      "Name": "Premium",
+      "Period": "/måned",
+      "Price": "10 $",
+      "Tagline": "Til avancerede brugere."
+    },
+    "Title": "Enkel prisstruktur"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Hostet i EU",
+      "OpenSource": "Open source (AGPL-3.0)",
+      "SelfHostOrExport": "Selvhost eller eksporter når som helst"
+    },
+    "SelfHostingGuide": "Vejledning til selvhosting",
+    "Title": "Privat fra starten. Det er dit at beholde.",
+    "ViewOnGitHub": "Se på GitHub"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Lagde grundstenen.",
+        "Role": "Grundlægger"
+      }
+    },
+    "Title": "Hvem vil besvare dine spørgsmål?"
+  }
+}

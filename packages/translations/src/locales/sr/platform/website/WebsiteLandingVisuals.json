@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Prijavljeno",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Voli trčanje. Probaj par patika za trejl.",
+        "Question": "Kada je Alanu rođendan? Imate li neke ideje za poklon?"
+      },
+      "Grace": {
+        "Answer": "12. oktobra, uz kafu u Bostonu. Ona je preporučila knjigu o liderstvu.",
+        "Question": "O čemu sam poslednji put razgovarao sa Grejs?"
+      },
+      "Investors": {
+        "Answer": "Dva investitora.",
+        "Question": "Koje VC investitore poznajem?"
+      },
+      "Katherine": {
+        "Answer": "Upoznali ste se na naučnom predavanju u Hjustonu.",
+        "Question": "Ko je Ketrin Džonson i odakle je poznajem?"
+      },
+      "LogCoffee": {
+        "Answer": "Prijavljeno na Adin vremenski tok.",
+        "LoggedNote": "Njeno predstojeće lansiranje",
+        "LoggedTitle": "Kafa sa Adom",
+        "Question": "Sreo sam Adu na kafi i razgovarao o njenom predstojećem lansiranju."
+      },
+      "Thailand": {
+        "Answer": "Dve osobe.",
+        "Bangkok": "Bangkok",
+        "ChiangMai": "Čijang Maj",
+        "Question": "Posećujem Tajland. Koga tamo poznajem?"
+      },
+      "UxDesign": {
+        "Answer": "Dve osobe u vašoj mreži.",
+        "Question": "Ko bi mi mogao pomoći sa UX dizajnom?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Poslednji put ste razgovarali pre šest nedelja.",
+      "Saved": "Sačuvano u istoriji Ane."
+    },
+    "DemoNote": "Berlin · sastanak na Web Summitu",
+    "DueCatchUp": "Zbog nadoknade",
+    "InTouchToday": "U kontaktu danas",
+    "LastTalked": "Poslednji razgovor",
+    "Questions": {
+      "Catchup": "Sa kim da se vidim?",
+      "SaveCoffee": "Danas smo pili kafu. Sačuvaj to."
+    }
+  },
+  "Encryption": {
+    "Birthday": "3. mart",
+    "Note": "Voli planinarenje i naučnofantastičke knjige"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "10. decembar",
+      "Headline": "Matematičar"
+    },
+    "Alan": {
+      "Birthday": "23. jun",
+      "Headline": "Računarski naučnik"
+    },
+    "Grace": {
+      "Headline": "Kontraadmiral, Mornarica SAD"
+    },
+    "Hedy": {
+      "Headline": "Izumitelj i glumac"
+    },
+    "John": {
+      "Headline": "Matematičar"
+    },
+    "Katherine": {
+      "Headline": "Matematičar, NASA"
+    },
+    "Limor": {
+      "Headline": "Osnivač, Adafruit"
+    },
+    "Margaret": {
+      "Headline": "Softverski inženjer, Apolo"
+    },
+    "Marissa": {
+      "Headline": "Bivši izvršni direktor Yahoo-a"
+    },
+    "Sheryl": {
+      "Headline": "Operator i autor"
+    },
+    "Whitney": {
+      "Headline": "osnivač, Bumble"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Godišnjica rada za 7 dana",
+    "Birthday": "Rođendan za 3 dana",
+    "ComingUp": "{count} podsetnika uskoro"
+  },
+  "Sources": {
+    "FromSource": "Iz {source}a",
+    "Merged": "Spojeno",
+    "Soon": "Uskoro"
+  },
+  "Spreadsheet": {
+    "Company": "Kompanija",
+    "MetOn": "",
+    "Name": "Ime",
+    "When": "Meta"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "28. septembra 2026.",
+      "Note": "Ponuđen uvod kod koosnivača",
+      "Title": "Poziv sa Alanom Tjuringom"
+    },
+    "Coffee": {
+      "Date": "12. oktobar 2026.",
+      "Note": "Razgovarali smo o njenom predstojećem lansiranju",
+      "Title": "Kafa sa Adom Lavlejs"
+    },
+    "Party": {
+      "Date": "30. avgust 2026.",
+      "Note": "Upoznao sam Grejs i Margaret",
+      "Title": "Zabava povodom lansiranja"
+    }
+  }
+}

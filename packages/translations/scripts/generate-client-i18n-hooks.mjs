@@ -1,5 +1,5 @@
 /**
- * Generates per-platform namespace hook modules for webapp, mobile, and chrome-extension.
+ * Generates per-platform namespace hook modules for webapp, mobile, chrome-extension, and website.
  * Run after i18next-cli types: node scripts/generate-client-i18n-hooks.mjs
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ const manifest = JSON.parse(readFileSync(join(packageRoot, "../manifest.json"), 
 
 generateI18nCatalog();
 
-const PLATFORMS = ["web", "mobile", "extension"];
+const PLATFORMS = ["web", "mobile", "extension", "website"];
 
 function namespacesForPlatform(platform) {
   return Object.entries(manifest.namespaces)
@@ -172,6 +172,7 @@ function generateNamespacesUnion() {
     "export type WebNamespace = (typeof namespacesByPlatform.web)[number];",
     "export type MobileNamespace = (typeof namespacesByPlatform.mobile)[number];",
     "export type ExtensionNamespace = (typeof namespacesByPlatform.extension)[number];",
+    "export type WebsiteNamespace = (typeof namespacesByPlatform.website)[number];",
     "export type Platform = keyof typeof namespacesByPlatform;",
     "",
   ];
@@ -220,5 +221,18 @@ writeFileSync(
     "Extension",
   ),
 );
+
+// Website
+const websiteGenDir = join(repoRoot, "apps/website/src/lib/i18n/generated");
+mkdirSync(websiteGenDir, { recursive: true });
+writeFileSync(
+  join(websiteGenDir, "hooks.ts"),
+  generateClientHooks(
+    "website",
+    'import { createNamespaceHook } from "../createNamespaceHook";',
+    "Website",
+  ),
+);
+writeFileSync(join(websiteGenDir, "hooks.server.ts"), generateServerHooks("website"));
 
 console.log("generate-client-i18n-hooks: ok");

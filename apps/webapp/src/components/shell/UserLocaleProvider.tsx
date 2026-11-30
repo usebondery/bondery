@@ -7,6 +7,8 @@ import type { Resource } from "i18next";
 import { I18nProvider } from "next-i18next/client";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import "@/lib/i18n/loadDayjsLocales";
+import { getI18nCookieOptions } from "@/lib/i18n/getI18nCookieOptions";
+import { persistI18nCookie } from "@/lib/i18n/persistI18nCookie";
 
 const UserLocaleContext = createContext<UserLocaleSettings | null>(null);
 
@@ -127,6 +129,10 @@ export function LocaleProvider({
       applyUserLocaleRef = null;
     };
   }, [applyUserLocale]);
+
+  useEffect(() => {
+    persistI18nCookie(locale, getI18nCookieOptions());
+  }, [locale]);
 
   return (
     <UserLocaleContext.Provider

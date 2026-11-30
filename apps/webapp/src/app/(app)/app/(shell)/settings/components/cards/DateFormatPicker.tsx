@@ -1,5 +1,6 @@
 "use client";
 
+import { SearchableComboboxPicker, SearchableComboboxPickerOption } from "@bondery/mantine-next";
 import type { DateFormatPreference } from "@bondery/schemas";
 import {
   buildIntlLocaleTag,
@@ -8,8 +9,6 @@ import {
 } from "@bondery/schemas/locale";
 import { IconCalendar } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { SearchableComboboxPickerOption } from "@/components/shared/SearchableComboboxItem";
-import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
 import { useUserLocale } from "@/components/shell/UserLocaleProvider";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
