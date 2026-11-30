@@ -3,6 +3,7 @@
 import { docHref } from "@bondery/helpers";
 import {
   CodeBlock,
+  CopyableInput,
   DescribedSelect,
   errorNotificationTemplate,
   ModalFooter,
@@ -13,7 +14,7 @@ import { API_KEY_LIMITS } from "@bondery/schemas";
 import { Alert, Anchor, Stack, Text, TextInput } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
-import { IconAlertTriangle, IconFileText, IconKey } from "@tabler/icons-react";
+import { IconAlertTriangle, IconKey } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
@@ -33,6 +34,7 @@ interface ApiKeyModalBodyProps extends OpenApiKeyModalOptions {
 
 function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProps) {
   const t = useSettingsPageTranslations("ApiKeys");
+  const tCardDav = useSettingsPageTranslations("CardDav");
   const [step, setStep] = useState<"create" | "reveal">("create");
   const [label, setLabel] = useState("");
   const [permission, setPermission] = useState<ApiKeyPermission>("read");
@@ -54,7 +56,7 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
     modals.updateModal({
       modalId,
       // One width for both steps, so the dialog does not jump when the key is revealed.
-      size: "md",
+      size: "lg",
     });
   }, [modalId]);
 
@@ -130,18 +132,17 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
         {t("RevealAlertDescription")}
       </Alert>
 
-      <Stack gap={4}>
-        <Text fw={500} size="sm">
-          {t("SecretCodeLabel")}
-        </Text>
-        <CodeBlock
-          code={fullKey}
-          copiedLabel={t("CopiedButton")}
-          copyLabel={t("CopyButton")}
-          icon={<IconFileText size={14} />}
-          language="plaintext"
-        />
-      </Stack>
+      <CopyableInput
+        copiedLabel={t("CopiedButton")}
+        copyLabel={t("CopyButton")}
+        hideLabel={tCardDav("HideLabel")}
+        isMonospace
+        isSecret
+        label={t("SecretCodeLabel")}
+        leftSection={<IconKey size={16} />}
+        showLabel={tCardDav("ShowLabel")}
+        value={fullKey}
+      />
 
       <Stack gap={4}>
         <Text fw={500} size="sm">
@@ -174,7 +175,7 @@ export function openApiKeyModal(options: OpenApiKeyModalOptions) {
     centered: true,
     children: <ApiKeyModalBody modalId={modalId} {...options} />,
     modalId,
-    size: "md",
+    size: "lg",
     title: <ApiKeyModalTitle />,
   });
 }

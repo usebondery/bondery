@@ -5,7 +5,7 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import {
   CodeBlock,
-  type CodeBlockSnippet,
+  CopyableInput,
   DescribedSelect,
   faviconUrlForHost,
   linkHostname,
@@ -138,22 +138,6 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
   const consentsQuery = useMcpConsentsQuery();
   const revokeMutation = useRevokeMcpConsentMutation();
   const url = mcpServerUrl(apiBaseUrl);
-  const connectSnippets: CodeBlockSnippet[] = [
-    {
-      code: url,
-      icon: <IconLink size={14} />,
-      id: "url",
-      label: t("McpUrlLabel"),
-      language: "plaintext",
-    },
-    {
-      code: mcpJsonConfig(url),
-      icon: <IconBraces size={14} />,
-      id: "mcp-json",
-      label: t("McpJsonLabel"),
-      language: "json",
-    },
-  ];
   const permissionOptions = mcpAccessOptions({
     fullDescription: t("PermissionFullDescription"),
     fullLabel: t("PermissionFullLabel"),
@@ -189,12 +173,22 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
           {t("Description")}
         </Text>
 
-        <Stack gap={4}>
-          <CodeBlock
+        <Stack gap="sm">
+          <CopyableInput
             copiedLabel={t("CopiedButton")}
             copyLabel={t("CopyButton")}
-            defaultSnippetId="url"
-            snippets={connectSnippets}
+            isMonospace
+            label={t("McpUrlLabel")}
+            leftSection={<IconLink size={16} />}
+            value={url}
+          />
+          <CodeBlock
+            code={mcpJsonConfig(url)}
+            copiedLabel={t("CopiedButton")}
+            copyLabel={t("CopyButton")}
+            icon={<IconBraces size={14} />}
+            label={t("McpJsonLabel")}
+            language="json"
           />
           <Anchor href={docsUrl} rel="noopener noreferrer" size="sm" target="_blank">
             {t("LearnMoreMcpDocs")}
