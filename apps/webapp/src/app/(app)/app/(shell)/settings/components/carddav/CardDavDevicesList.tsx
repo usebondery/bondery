@@ -4,9 +4,9 @@
 import { docHref } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { ActionIconButton, BrandMark, errorNotificationTemplate } from "@bondery/mantine-next";
+import { BrandMark, errorNotificationTemplate } from "@bondery/mantine-next";
 import { CARDDAV_LIMITS, type CarddavDevice } from "@bondery/schemas";
-import { Anchor, Button, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Anchor, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAddressBook, IconPlugConnectedX, IconRefresh } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -16,15 +16,15 @@ import { type ClientFamilyKind, getClientFamilyKind } from "@/lib/carddav/device
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import {
   useDeleteCarddavDeviceMutation,
-  useDisconnectAllCarddavMutation,
   useRenameCarddavDeviceMutation,
   useResumeCarddavDeviceMutation,
 } from "@/lib/query/hooks/useCarddav";
-import { openDisconnectCardDavConfirm, openRemoveCardDavDeviceConfirm } from "../../cardDavActions";
+import { openDisconnectCardDavDeviceConfirm } from "../../cardDavActions";
 import { useCardDavSyncLabels } from "../../hooks/useCardDavSyncLabels";
 import { SettingsCredentialCard } from "../cards/SettingsCredentialCard";
 
 const KEY_START_COLUMN_WIDTH = 96;
+const MENU_ICON_SIZE = 16;
 
 function ClientMark({ kind }: { kind: ClientFamilyKind }) {
   switch (kind) {
@@ -60,12 +60,12 @@ function useClientLabel(): (kind: ClientFamilyKind) => string {
 
 interface CardDavDeviceRowProps {
   device: CarddavDevice;
-  onRemove: () => void;
+  onDisconnect: () => void;
   onResume: () => void;
   onRotate: () => void;
 }
 
-function CardDavDeviceRow({ device, onRemove, onResume, onRotate }: CardDavDeviceRowProps) {
+function CardDavDeviceRow({ device, onDisconnect, onResume, onRotate }: CardDavDeviceRowProps) {
   const t = useSettingsPageTranslations("CardDav");
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
   const syncLabel = useCardDavSyncLabels();
@@ -113,8 +113,22 @@ function CardDavDeviceRow({ device, onRemove, onResume, onRotate }: CardDavDevic
 
   return (
     <SettingsCredentialCard
-      deleteAriaLabel={t("RevokeTooltip")}
-      deleteTooltip={t("RevokeTooltip")}
+      actions={[
+        {
+          icon: <IconRefresh size={MENU_ICON_SIZE} />,
+          id: "rotate",
+          label: t("RotateTooltip"),
+          onClick: onRotate,
+        },
+        {
+          color: "red",
+          icon: <IconPlugConnectedX size={MENU_ICON_SIZE} />,
+          id: "disconnect",
+          label: t("DisconnectDeviceAction"),
+          onClick: onDisconnect,
+        },
+      ]}
+      actionsAriaLabel={t("DeviceActionsLabel")}
       icon={<ClientMark kind={kind} />}
       iconTooltip={clientLabel(kind)}
       label={
@@ -146,7 +160,6 @@ function CardDavDeviceRow({ device, onRemove, onResume, onRotate }: CardDavDevic
       lastUsedColor={sync.state === "stale" ? "orange" : "dimmed"}
       lastUsedLabel={sync.label}
       lastUsedTooltip={sync.tooltip}
-      onDelete={onRemove}
     >
       <Text
         c="dimmed"
@@ -158,16 +171,6 @@ function CardDavDeviceRow({ device, onRemove, onResume, onRotate }: CardDavDevic
       >
         {device.keyStart}
       </Text>
-      <Tooltip label={t("RotateTooltip")}>
-        <ActionIconButton
-          aria-label={t("RotateTooltip")}
-          icon={<IconRefresh />}
-          onClick={onRotate}
-          size="sm"
-          style={{ flexShrink: 0 }}
-          variant="subtle"
-        />
-      </Tooltip>
     </SettingsCredentialCard>
   );
 }
@@ -187,7 +190,6 @@ export function CardDavDevicesList({ devices, onRotate }: CardDavDevicesListProp
   const t = useSettingsPageTranslations("CardDav");
   const tCommon = useCommonTranslations();
   const deleteMutation = useDeleteCarddavDeviceMutation();
-  const disconnectMutation = useDisconnectAllCarddavMutation();
   const resumeMutation = useResumeCarddavDeviceMutation();
 
   if (devices.length === 0) {
@@ -204,7 +206,7 @@ export function CardDavDevicesList({ devices, onRotate }: CardDavDevicesListProp
     }
   };
 
-  const handleRemove = async (device: CarddavDevice) => {
+  const handleDisconnect = async (device: CarddavDevice) => {
     const stepped = await ensureFreshIdentity({
       purpose: "revoke_carddav_device",
       targetId: device.id,
@@ -212,22 +214,10 @@ export function CardDavDevicesList({ devices, onRotate }: CardDavDevicesListProp
     if (stepped !== "fresh") {
       return;
     }
-    openRemoveCardDavDeviceConfirm({
+    openDisconnectCardDavDeviceConfirm({
       id: device.id,
       name: device.name,
       removeDevice: (id, stepUpToken) => deleteMutation.mutateAsync({ id, stepUpToken }),
-      t,
-      tCommon,
-    });
-  };
-
-  const handleDisconnectAll = async () => {
-    const stepped = await ensureFreshIdentity({ purpose: "disconnect_carddav" });
-    if (stepped !== "fresh") {
-      return;
-    }
-    openDisconnectCardDavConfirm({
-      disconnectAll: (stepUpToken) => disconnectMutation.mutateAsync(stepUpToken),
       t,
       tCommon,
     });
@@ -269,23 +259,12 @@ export function CardDavDevicesList({ devices, onRotate }: CardDavDevicesListProp
           <CardDavDeviceRow
             device={device}
             key={device.id}
-            onRemove={() => detachPromise(handleRemove(device))}
+            onDisconnect={() => detachPromise(handleDisconnect(device))}
             onResume={() => detachPromise(handleResume(device))}
             onRotate={() => detachPromise(handleRotate(device))}
           />
         ))}
       </Stack>
-      <Group justify="flex-end">
-        <Button
-          color="red"
-          leftSection={<IconPlugConnectedX size={16} />}
-          onClick={() => detachPromise(handleDisconnectAll())}
-          size="sm"
-          variant="subtle"
-        >
-          {t("DisconnectAllButton")}
-        </Button>
-      </Group>
     </Stack>
   );
 }

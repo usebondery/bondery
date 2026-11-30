@@ -5,7 +5,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createCarddavDevice,
   deleteCarddavDevice,
-  disconnectAllCarddavDevices,
   getCarddavSettings,
   renameCarddavDevice,
   resumeCarddavDevice,
@@ -93,17 +92,6 @@ export function useResumeCarddavDeviceMutation() {
 
   return useMutation({
     mutationFn: (id: string) => resumeCarddavDevice(id),
-    onSuccess: async () => {
-      await invalidateCarddav(queryClient);
-    },
-  });
-}
-
-export function useDisconnectAllCarddavMutation() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (stepUpToken: string) => disconnectAllCarddavDevices(stepUpToken),
     onSuccess: async () => {
       await invalidateCarddav(queryClient);
     },

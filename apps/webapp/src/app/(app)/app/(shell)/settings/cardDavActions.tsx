@@ -5,7 +5,7 @@ import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
 import { Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAlertCircle, IconPlugConnectedX, IconTrash } from "@tabler/icons-react";
+import { IconAlertCircle, IconPlugConnectedX } from "@tabler/icons-react";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
 
@@ -21,8 +21,8 @@ function showStepUpError(error: unknown, tCommon: CommonTranslate): void {
   );
 }
 
-/** Confirm, then mint a step-up token and remove the device. */
-export function openRemoveCardDavDeviceConfirm(options: {
+/** Confirm, then mint a step-up token and disconnect the device. */
+export function openDisconnectCardDavDeviceConfirm(options: {
   id: string;
   name: string;
   removeDevice: (id: string, stepUpToken: string) => Promise<void>;
@@ -34,8 +34,8 @@ export function openRemoveCardDavDeviceConfirm(options: {
   openStandardConfirmModal({
     cancelLabel: tCommon("confirm.noCancel"),
     confirmColor: "red",
-    confirmLabel: tCommon("confirm.yesDelete"),
-    confirmLeftSection: <IconTrash size={16} />,
+    confirmLabel: t("DisconnectDeviceConfirm"),
+    confirmLeftSection: <IconPlugConnectedX size={16} />,
     message: <Text size="sm">{t("DeleteMessage")}</Text>,
     onConfirm: async () => {
       try {
@@ -49,36 +49,8 @@ export function openRemoveCardDavDeviceConfirm(options: {
       <ModalTitle
         icon={<IconAlertCircle size={24} />}
         isDangerous
-        text={t("DeleteTitle", { name: options.name })}
+        text={t("DisconnectDeviceTitle", { name: options.name })}
       />
-    ),
-  });
-}
-
-/** Confirm, then mint a step-up token and disconnect every device. */
-export function openDisconnectCardDavConfirm(options: {
-  disconnectAll: (stepUpToken: string) => Promise<void>;
-  t: CardDavTranslate;
-  tCommon: CommonTranslate;
-}): void {
-  const { t, tCommon } = options;
-
-  openStandardConfirmModal({
-    cancelLabel: tCommon("confirm.noCancel"),
-    confirmColor: "red",
-    confirmLabel: t("DisconnectConfirm"),
-    confirmLeftSection: <IconPlugConnectedX size={16} />,
-    message: <Text size="sm">{t("DisconnectMessage")}</Text>,
-    onConfirm: async () => {
-      try {
-        const token = await mintStepUpNonce();
-        await options.disconnectAll(token);
-      } catch (error) {
-        showStepUpError(error, tCommon);
-      }
-    },
-    title: (
-      <ModalTitle icon={<IconAlertCircle size={24} />} isDangerous text={t("DisconnectTitle")} />
     ),
   });
 }

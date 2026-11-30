@@ -2343,12 +2343,11 @@ export type SettingsPageCatalog = {
     CreateErrorTitle: string;
     CreateModalTitle: string;
     DeleteMessage: string;
-    DeleteTitle: string;
+    DeviceActionsLabel: string;
     DevicesLabel: string;
-    DisconnectAllButton: string;
-    DisconnectConfirm: string;
-    DisconnectMessage: string;
-    DisconnectTitle: string;
+    DisconnectDeviceAction: string;
+    DisconnectDeviceConfirm: string;
+    DisconnectDeviceTitle: string;
     DocsHelpLabel: string;
     EditErrorTitle: string;
     FullUrlField: string;
@@ -2379,7 +2378,6 @@ export type SettingsPageCatalog = {
     ResumeButton: string;
     RevealAlertDescription: string;
     RevealAlertTitle: string;
-    RevokeTooltip: string;
     RotateConfirm: string;
     RotateDescription: string;
     RotateErrorTitle: string;

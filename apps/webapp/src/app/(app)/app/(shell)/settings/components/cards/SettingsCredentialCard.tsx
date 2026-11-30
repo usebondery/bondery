@@ -1,16 +1,59 @@
 "use client";
 
-import { ActionIconButton } from "@bondery/mantine-next";
-import { Box, Card, Flex, Group, Text, type TextProps, ThemeIcon, Tooltip } from "@mantine/core";
+import { ActionIconButton, DotsMenuButton } from "@bondery/mantine-next";
+import {
+  Box,
+  Card,
+  Flex,
+  Group,
+  type MantineColor,
+  Menu,
+  MenuDropdown,
+  MenuItem,
+  MenuTarget,
+  Text,
+  type TextProps,
+  ThemeIcon,
+  Tooltip,
+} from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 
 const LAST_USED_COLUMN_WIDTH = 180;
 
-type SettingsCredentialCardProps = {
-  children?: ReactNode;
+/** One entry of the card's three-dot menu. */
+type SettingsCredentialAction = {
+  /** Mantine color of the entry. Use `red` for a destructive one. */
+  color?: MantineColor;
+  /** Tabler icon element at the left of the label. Pass it without a size. */
+  icon: ReactNode;
+  /** Stable React key. */
+  id: string;
+  label: string;
+  onClick: () => void;
+};
+
+/** The card's one action: a delete button. */
+type SingleActionProps = {
+  actions?: never;
+  actionsAriaLabel?: never;
   deleteAriaLabel: string;
   deleteTooltip?: string;
+  onDelete: () => void;
+};
+
+/** Several actions, in a three-dot menu that replaces the delete button. */
+type MenuActionProps = {
+  actions: SettingsCredentialAction[];
+  /** Accessible name of the three-dot button. */
+  actionsAriaLabel: string;
+  deleteAriaLabel?: never;
+  deleteTooltip?: never;
+  onDelete?: never;
+};
+
+type SettingsCredentialCardProps = {
+  children?: ReactNode;
   icon: ReactNode;
   iconTooltip?: string;
   label: ReactNode;
@@ -19,12 +62,49 @@ type SettingsCredentialCardProps = {
   lastUsedTooltip?: string;
   /** Mantine color for the last-used text. Use `orange` to flag a stale credential. */
   lastUsedColor?: string;
-  onDelete: () => void;
-  /** Phone: name and revoke, then the control, then the date. From `sm`, one row. */
+  /** Phone: name and actions, then the control, then the date. From `sm`, one row. */
   stackBelowSm?: boolean;
-};
+} & (SingleActionProps | MenuActionProps);
+
+function ActionsMenu({
+  actions,
+  ariaLabel,
+}: {
+  actions: SettingsCredentialAction[];
+  ariaLabel: string;
+}) {
+  const [isOpened, setIsOpened] = useState(false);
+
+  return (
+    <Menu onChange={setIsOpened} opened={isOpened} position="bottom-end" shadow="md">
+      <MenuTarget>
+        <DotsMenuButton
+          aria-label={ariaLabel}
+          opened={isOpened}
+          size="sm"
+          style={{ flexShrink: 0 }}
+          variant="subtle"
+        />
+      </MenuTarget>
+      <MenuDropdown>
+        {actions.map((action) => (
+          <MenuItem
+            color={action.color}
+            key={action.id}
+            leftSection={action.icon}
+            onClick={action.onClick}
+          >
+            {action.label}
+          </MenuItem>
+        ))}
+      </MenuDropdown>
+    </Menu>
+  );
+}
 
 export function SettingsCredentialCard({
+  actions,
+  actionsAriaLabel,
   children,
   deleteAriaLabel,
   deleteTooltip,
@@ -43,7 +123,11 @@ export function SettingsCredentialCard({
     </ThemeIcon>
   );
 
-  const renderDeleteButton = () => {
+  const renderActions = () => {
+    if (actions) {
+      return <ActionsMenu actions={actions} ariaLabel={actionsAriaLabel} />;
+    }
+
     const deleteButton = (
       <ActionIconButton
         aria-label={deleteAriaLabel}
@@ -83,7 +167,7 @@ export function SettingsCredentialCard({
 
           {renderLastUsed({ w: LAST_USED_COLUMN_WIDTH })}
 
-          {renderDeleteButton()}
+          {renderActions()}
         </Group>
       </Card>
     );
@@ -100,7 +184,7 @@ export function SettingsCredentialCard({
         <Group align="center" gap="sm" style={{ flex: "1 1 auto", minWidth: 0 }} wrap="nowrap">
           {labeledIcon}
           <Box style={{ flex: 1, minWidth: 0 }}>{label}</Box>
-          <Box hiddenFrom="sm">{renderDeleteButton()}</Box>
+          <Box hiddenFrom="sm">{renderActions()}</Box>
         </Group>
 
         {children ? (
@@ -111,8 +195,10 @@ export function SettingsCredentialCard({
 
         {renderLastUsed({ w: { base: "auto", sm: LAST_USED_COLUMN_WIDTH } })}
 
-        <Box visibleFrom="sm">{renderDeleteButton()}</Box>
+        <Box visibleFrom="sm">{renderActions()}</Box>
       </Flex>
     </Card>
   );
 }
+
+export type { SettingsCredentialAction };

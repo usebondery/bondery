@@ -12,7 +12,6 @@ const RECONFIRM_PURPOSES = [
   "create_carddav_device",
   "rotate_carddav_device",
   "revoke_carddav_device",
-  "disconnect_carddav",
   "delete_account",
 ] as const;
 

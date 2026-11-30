@@ -77,10 +77,3 @@ export async function resumeCarddavDevice(id: string): Promise<CarddavDevice> {
   );
   return raw.device;
 }
-
-export async function disconnectAllCarddavDevices(stepUpToken: string): Promise<void> {
-  await clientApiJson(CARDDAV_API_PATH, {
-    headers: stepUpHeaders(stepUpToken),
-    method: "DELETE",
-  });
-}

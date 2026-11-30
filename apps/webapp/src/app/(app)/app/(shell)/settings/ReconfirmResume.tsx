@@ -8,10 +8,7 @@ import type { TranslateFn } from "@bondery/translations";
 import { notifications } from "@mantine/notifications";
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
-import {
-  openDisconnectCardDavConfirm,
-  openRemoveCardDavDeviceConfirm,
-} from "@/app/(app)/app/(shell)/settings/cardDavActions";
+import { openDisconnectCardDavDeviceConfirm } from "@/app/(app)/app/(shell)/settings/cardDavActions";
 import { openApiKeyModal } from "@/app/(app)/app/(shell)/settings/components/modals/openApiKeyModal";
 import { openCardDavModal } from "@/app/(app)/app/(shell)/settings/components/modals/openCardDavModal";
 import {
@@ -40,10 +37,7 @@ import { runAddPasskeyCeremony } from "@/lib/auth/runAddPasskeyCeremony";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { getWebappRuntimeConfigSync } from "@/lib/platform/runtimeConfig.client";
 import { useDeleteApiKeyMutation } from "@/lib/query/hooks/useApiKeys";
-import {
-  useDeleteCarddavDeviceMutation,
-  useDisconnectAllCarddavMutation,
-} from "@/lib/query/hooks/useCarddav";
+import { useDeleteCarddavDeviceMutation } from "@/lib/query/hooks/useCarddav";
 import { useRevokeMcpConsentMutation } from "@/lib/query/hooks/useMcpConsents";
 import { useDeleteAccountMutation, useSettingsQuery } from "@/lib/query/hooks/useSettings";
 import { invalidateSettings } from "@/lib/query/invalidation";
@@ -60,7 +54,6 @@ function stripReconfirmFromLocation(): void {
 
 async function runResumedAction(options: {
   deleteAccount: (token: string) => Promise<void>;
-  disconnectCarddav: (token: string) => Promise<void>;
   identities: UserIdentity[];
   providers: string[];
   purpose: ReconfirmPurpose;
@@ -209,19 +202,10 @@ async function runResumedAction(options: {
         return;
       }
       openCardDavModal();
-      openRemoveCardDavDeviceConfirm({
+      openDisconnectCardDavDeviceConfirm({
         id: device.id,
         name: device.name,
         removeDevice: options.removeCarddavDevice,
-        t: options.tCardDav,
-        tCommon: options.tCommon,
-      });
-      return;
-    }
-    case "disconnect_carddav": {
-      openCardDavModal();
-      openDisconnectCardDavConfirm({
-        disconnectAll: options.disconnectCarddav,
         t: options.tCardDav,
         tCommon: options.tCommon,
       });
@@ -258,7 +242,6 @@ export function ReconfirmResume() {
   const deleteAccountMutation = useDeleteAccountMutation();
   const deleteApiKeyMutation = useDeleteApiKeyMutation();
   const deleteCarddavDeviceMutation = useDeleteCarddavDeviceMutation();
-  const disconnectCarddavMutation = useDisconnectAllCarddavMutation();
   const revokeMcpConsentMutation = useRevokeMcpConsentMutation();
 
   useEffect(() => {
@@ -307,7 +290,6 @@ export function ReconfirmResume() {
         try {
           await runResumedAction({
             deleteAccount: (token) => deleteAccountMutation.mutateAsync(token),
-            disconnectCarddav: (token) => disconnectCarddavMutation.mutateAsync(token),
             identities,
             providers,
             purpose,
@@ -338,7 +320,6 @@ export function ReconfirmResume() {
     deleteAccountMutation,
     deleteApiKeyMutation,
     deleteCarddavDeviceMutation,
-    disconnectCarddavMutation,
     queryClient,
     revokeMcpConsentMutation,
     settingsResult,
