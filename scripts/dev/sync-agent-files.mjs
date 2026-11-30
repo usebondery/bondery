@@ -1,13 +1,17 @@
 /**
- * Mirror agent definitions, skills, and MCP config from `.agents/` into each coding tool's paths.
+ * Mirror agent definitions, skills, MCP config, and Cursor CLI project config from `.agents/`.
  *
  * `.agents/` is the one place to edit. Each tool only reads its own folder or file:
  *
- *   .agents/agents/*.md   -> .claude/agents/  (Claude Code, also inside Orca)
- *                         -> .cursor/agents/  (Cursor)
- *   .agents/skills/<name> -> .claude/skills/  (Claude Code; Codex and Cursor read .agents/skills)
- *   .agents/mcp/mcp.json  -> .mcp.json        (Claude Code project MCP)
- *                         -> .cursor/mcp.json (Cursor project MCP)
+ *   .agents/agents/*.md     -> .claude/agents/  (Claude Code, also inside Orca)
+ *                           -> .cursor/agents/  (Cursor)
+ *   .agents/skills/<name>   -> .claude/skills/  (Claude Code; Codex and Cursor read .agents/skills)
+ *   .agents/mcp/mcp.json    -> .mcp.json        (Claude Code project MCP)
+ *                           -> .cursor/mcp.json (Cursor project MCP)
+ *   .agents/cursor/cli.json -> .cursor/cli.json (Cursor CLI project overlay)
+ *
+ * Write also sets `attributeCommitsToAgent` and `attributePRsToAgent` to false in
+ * `~/.cursor/cli-config.json` when that file exists, so git commits and PRs stay on the user.
  *
  * Mirrors are committed so a fresh clone works in every tool without a setup step. Git stores
  * identical files once, so the copies cost almost nothing.
@@ -28,6 +32,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parse as parseYaml } from "yaml";
@@ -39,6 +44,9 @@ const MCP_TARGETS = [
   { format: "claude", path: ".mcp.json" },
   { format: "cursor", path: ".cursor/mcp.json" },
 ];
+
+/** Each source file and the file that must match it exactly. */
+const FILE_MIRRORS = [{ source: ".agents/cursor/cli.json", target: ".cursor/cli.json" }];
 
 function listFiles(dir) {
   if (!existsSync(dir)) {
@@ -96,6 +104,80 @@ function writeMirror(sourceDir, targetDir) {
   rmSync(targetDir, { force: true, recursive: true });
   mkdirSync(targetDir, { recursive: true });
   cpSync(sourceDir, targetDir, { recursive: true });
+}
+
+/** Paths that differ between one source file and its mirror, relative to the repo root. */
+function findFileDrift(sourceFile, targetFile) {
+  const drift = [];
+  if (!existsSync(sourceFile)) {
+    drift.push(`missing ${relative(ROOT, sourceFile)}`);
+  }
+  if (!existsSync(targetFile)) {
+    drift.push(`missing ${relative(ROOT, targetFile)}`);
+    return drift.map((line) => line.split(sep).join("/"));
+  }
+  if (existsSync(sourceFile) && !readFileSync(sourceFile).equals(readFileSync(targetFile))) {
+    drift.push(`changed ${relative(ROOT, targetFile)}`);
+  }
+  return drift.map((line) => line.split(sep).join("/"));
+}
+
+function writeFileMirrors() {
+  for (const { source, target } of FILE_MIRRORS) {
+    const sourcePath = join(ROOT, source);
+    if (!existsSync(sourcePath)) {
+      throw new Error(`missing ${source}`);
+    }
+    const targetPath = join(ROOT, target);
+    mkdirSync(dirname(targetPath), { recursive: true });
+    writeFileSync(targetPath, readFileSync(sourcePath));
+  }
+}
+
+/** @param {unknown} config */
+function applyCursorCliAttribution(config) {
+  if (typeof config !== "object" || config === null || Array.isArray(config)) {
+    throw new TypeError("cli-config must be an object");
+  }
+  const next = /** @type {Record<string, unknown>} */ (structuredClone(config));
+  const current = next.attribution;
+  next.attribution = {
+    ...(typeof current === "object" && current !== null && !Array.isArray(current) ? current : {}),
+    attributeCommitsToAgent: false,
+    attributePRsToAgent: false,
+  };
+  return next;
+}
+
+/** @param {unknown} config */
+function cursorCliAttributionNeedsUpdate(config) {
+  if (typeof config !== "object" || config === null || Array.isArray(config)) {
+    return true;
+  }
+  const attr = "attribution" in config ? config.attribution : undefined;
+  if (typeof attr !== "object" || attr === null || Array.isArray(attr)) {
+    return true;
+  }
+  return attr.attributeCommitsToAgent !== false || attr.attributePRsToAgent !== false;
+}
+
+function ensureHomeCursorCliAttribution() {
+  const home = join(homedir(), ".cursor", "cli-config.json");
+  if (!existsSync(home)) {
+    return;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(home, "utf8"));
+  } catch {
+    console.error("agents:sync: skipped ~/.cursor/cli-config.json (invalid JSON)");
+    return;
+  }
+  if (!cursorCliAttributionNeedsUpdate(parsed)) {
+    return;
+  }
+  writeFileSync(home, `${JSON.stringify(applyCursorCliAttribution(parsed), null, 2)}\n`);
+  console.log("agents:sync: set ~/.cursor/cli-config.json attribution to false");
 }
 
 function readMcpSource() {
@@ -197,7 +279,13 @@ function main() {
   if (check) {
     const drift = MIRRORS.flatMap(({ source, targets }) =>
       targets.flatMap((target) => findDrift(join(ROOT, source), join(ROOT, target))),
-    ).concat(findMcpDrift());
+    )
+      .concat(
+        FILE_MIRRORS.flatMap(({ source, target }) =>
+          findFileDrift(join(ROOT, source), join(ROOT, target)),
+        ),
+      )
+      .concat(findMcpDrift());
     if (drift.length > 0) {
       console.error("check-agent-files: failed\n");
       for (const line of drift) {
@@ -217,10 +305,13 @@ function main() {
     }
   }
   writeMcpMirrors();
+  writeFileMirrors();
+  ensureHomeCursorCliAttribution();
   if (stage) {
     const paths = [
       ...MIRRORS.flatMap(({ targets }) => targets),
       ...MCP_TARGETS.map(({ path }) => path),
+      ...FILE_MIRRORS.map(({ target }) => target),
     ];
     execFileSync("git", ["add", "--all", "--", ...paths], { cwd: ROOT, stdio: "inherit" });
   }
@@ -231,4 +322,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   main();
 }
 
-export { findDrift, findMcpDrift, MCP_TARGETS, MIRRORS, prepareClaudeMcp, prepareCursorMcp };
+export {
+  applyCursorCliAttribution,
+  cursorCliAttributionNeedsUpdate,
+  FILE_MIRRORS,
+  findDrift,
+  findFileDrift,
+  findMcpDrift,
+  MCP_TARGETS,
+  MIRRORS,
+  prepareClaudeMcp,
+  prepareCursorMcp,
+};
