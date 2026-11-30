@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { markerFontSize } from "#NumberedSteps/markerFontSize.js";
 import { NumberedSteps } from "#NumberedSteps/NumberedSteps.js";
+import { bonderyTheme } from "../theme.js";
 
 function render(element: ReturnType<typeof createElement>): string {
   return renderToStaticMarkup(createElement(MantineProvider, null, element));
@@ -64,6 +65,22 @@ describe("numbered steps", () => {
     );
 
     assert.equal(html.includes("numberedStepBody docsRhythm"), true);
+  });
+
+  it("colors the markers with the primary color unless a caller picks one", () => {
+    const steps = [{ content: "Only", id: "a" }];
+    const renderThemed = (color?: "blue"): string =>
+      renderToStaticMarkup(
+        createElement(
+          MantineProvider,
+          { theme: bonderyTheme },
+          createElement(NumberedSteps, { color, steps }),
+        ),
+      );
+
+    assert.equal(renderThemed().includes("--mantine-color-branding-primary-light"), true);
+    assert.equal(renderThemed().includes("--mantine-color-blue-light"), false);
+    assert.equal(renderThemed("blue").includes("--mantine-color-blue-light"), true);
   });
 
   it("renders a last step that holds a link", () => {

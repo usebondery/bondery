@@ -50,6 +50,14 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         variant: "filled",
       },
     },
+    InputWrapper: {
+      // The description sits below the field. `inputWrapper.css` hides it while the field shows
+      // an error or a success message, so one line of helper text shows at a time.
+      classNames: { description: "inputDescription" },
+      defaultProps: {
+        inputWrapperOrder: ["label", "input", "description", "error"],
+      },
+    },
     List: {
       defaultProps: {
         mt: "0",

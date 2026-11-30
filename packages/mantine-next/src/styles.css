@@ -1,5 +1,6 @@
 @import "./brand-tokens.css";
 @import "./code-highlight.css";
+@import "./inputWrapper.css";
 @import "./InputWithButtons/inputWithButtons.css";
 @import "./NumberedSteps/numberedSteps.css";
 @import "./StoreBadgeButton/storeBadgeButton.css";

@@ -176,11 +176,11 @@ function AppleTab({
 
   return (
     <Stack gap="md">
-      <NumberedSteps steps={profileSteps} />
+      <NumberedSteps color="blue" steps={profileSteps} />
       <Text fw={500} size="sm">
         {t("ManualTitle")}
       </Text>
-      <NumberedSteps steps={manualSteps} />
+      <NumberedSteps color="blue" steps={manualSteps} />
     </Stack>
   );
 }
@@ -257,7 +257,7 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
     { content: <TabDocsLink docId="bondery.carddav.android" />, id: "docs" },
   ];
 
-  return <NumberedSteps steps={steps} />;
+  return <NumberedSteps color="blue" steps={steps} />;
 }
 
 function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
@@ -287,7 +287,7 @@ function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
     { content: <TabDocsLink docId="bondery.carddav.thunderbird" />, id: "docs" },
   ];
 
-  return <NumberedSteps steps={steps} />;
+  return <NumberedSteps color="blue" steps={steps} />;
 }
 
 function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
@@ -316,7 +316,7 @@ function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
     { content: <TabDocsLink docId="bondery.carddav.other-apps" />, id: "docs" },
   ];
 
-  return <NumberedSteps steps={steps} />;
+  return <NumberedSteps color="blue" steps={steps} />;
 }
 
 /**

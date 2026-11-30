@@ -12,7 +12,7 @@ type NumberedStepsSize = "lg" | "sm";
 const MARKER_SIZE_PX: Record<NumberedStepsSize, number> = { lg: 44, sm: 28 };
 
 interface NumberedStepMarkerProps {
-  /** Mantine color of the marker. Default `blue`. */
+  /** Mantine color of the marker. Default: the theme's primary color. */
   color?: MantineColor;
   /** The number to show. */
   number: number;
@@ -21,11 +21,7 @@ interface NumberedStepMarkerProps {
 }
 
 /** The round, light number beside a step. */
-function NumberedStepMarker({
-  color = "blue",
-  number,
-  size,
-}: NumberedStepMarkerProps): ReactElement {
+function NumberedStepMarker({ color, number, size }: NumberedStepMarkerProps): ReactElement {
   return (
     <ThemeIcon color={color} radius="xl" size={size} style={{ flexShrink: 0 }} variant="light">
       <Text component="span" fw={700} lh={1} size={markerFontSize(size)}>
@@ -47,7 +43,7 @@ interface NumberedStep {
 interface NumberedStepsProps {
   /** Class for each step body. The docs pass their prose rhythm class. */
   bodyClassName?: string;
-  /** Mantine color of the markers. Default `blue`. */
+  /** Mantine color of the markers. Default: the theme's primary color. */
   color?: MantineColor;
   /** `sm` for modals and cards. `lg` for the docs. Default `sm`. */
   size?: NumberedStepsSize;
@@ -64,7 +60,7 @@ interface NumberedStepsProps {
  */
 function NumberedSteps({
   bodyClassName,
-  color = "blue",
+  color,
   size = "sm",
   steps,
 }: NumberedStepsProps): ReactElement {
