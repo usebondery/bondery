@@ -216,6 +216,12 @@
       "node": "./dist/StoreBadgeButton/index.js",
       "types": "./src/StoreBadgeButton/index.ts"
     },
+    "./Tabs": {
+      "default": "./dist/Tabs/index.js",
+      "import": "./dist/Tabs/index.js",
+      "node": "./dist/Tabs/index.js",
+      "types": "./src/Tabs/index.ts"
+    },
     "./ThemePicker": {
       "default": "./dist/ThemePicker/index.js",
       "import": "./dist/ThemePicker/index.js",
@@ -737,6 +743,18 @@
       "import": "./dist/StoreBadgeButton/storeBadgeButtons.test.js",
       "node": "./dist/StoreBadgeButton/storeBadgeButtons.test.js",
       "types": "./src/StoreBadgeButton/storeBadgeButtons.test.ts"
+    },
+    "./Tabs/Tabs": {
+      "default": "./dist/Tabs/Tabs.js",
+      "import": "./dist/Tabs/Tabs.js",
+      "node": "./dist/Tabs/Tabs.js",
+      "types": "./src/Tabs/Tabs.tsx"
+    },
+    "./Tabs/tabs.test": {
+      "default": "./dist/Tabs/tabs.test.js",
+      "import": "./dist/Tabs/tabs.test.js",
+      "node": "./dist/Tabs/tabs.test.js",
+      "types": "./src/Tabs/tabs.test.ts"
     },
     "./ThemePicker/ThemePicker": {
       "default": "./dist/ThemePicker/ThemePicker.js",

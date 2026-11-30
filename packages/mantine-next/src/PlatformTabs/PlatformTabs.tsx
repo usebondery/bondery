@@ -1,7 +1,6 @@
 "use client";
 
 import type { BrandMarkName } from "@bondery/branding";
-import { Scroller, Tabs } from "@mantine/core";
 import { useOs } from "@mantine/hooks";
 import { type ReactElement, type ReactNode, useState } from "react";
 import { BrandMark } from "#BrandMark/index.js";
@@ -9,6 +8,7 @@ import {
   type PlatformTabOsDefaults,
   resolvePlatformTab,
 } from "#PlatformTabs/resolvePlatformTab.js";
+import { type TabItem, Tabs } from "#Tabs/index.js";
 
 interface PlatformTabItem {
   /** Panel content. Only the open panel is in the DOM. */
@@ -32,18 +32,18 @@ interface PlatformTabsProps {
   value?: string;
 }
 
-function TabMark({ item }: { item: PlatformTabItem }): ReactNode {
-  if (item.mark) {
-    return <BrandMark name={item.mark} />;
-  }
-
-  return item.icon ?? null;
+function tabItem(item: PlatformTabItem): TabItem {
+  return {
+    content: item.content,
+    icon: item.mark ? <BrandMark name={item.mark} /> : item.icon,
+    label: item.label,
+    value: item.value,
+  };
 }
 
 /**
- * Tabs for per-platform instructions. Each tab shows a brand mark left of its label.
- * The tab list sits in Mantine's `Scroller`: when the tabs do not fit, it scrolls sideways, shows
- * edge fades with arrow buttons, and labels stay on one line.
+ * Tabs for per-platform instructions. Each tab shows a brand mark left of its label, on the
+ * shared scrollable `Tabs` list.
  *
  * With no `value` and no `defaultValue`, the first open tab follows `osDefault`. The
  * OS is known only after mount, so the first paint shows the first tab and the tab
@@ -67,37 +67,12 @@ function PlatformTabs({
     pickedValue: value ?? pickedValue,
   });
 
-  function handleChange(next: string | null) {
-    if (next === null) {
-      return;
-    }
+  function handleChange(next: string) {
     setPickedValue(next);
     onChange?.(next);
   }
 
-  return (
-    <Tabs
-      classNames={{ list: "platformTabsList", tab: "platformTabsTab" }}
-      keepMounted={false}
-      onChange={handleChange}
-      value={activeValue}
-    >
-      <Scroller>
-        <Tabs.List>
-          {items.map((item) => (
-            <Tabs.Tab key={item.value} leftSection={<TabMark item={item} />} value={item.value}>
-              {item.label}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-      </Scroller>
-      {items.map((item) => (
-        <Tabs.Panel key={item.value} pt="md" value={item.value}>
-          {item.content}
-        </Tabs.Panel>
-      ))}
-    </Tabs>
-  );
+  return <Tabs items={items.map(tabItem)} onChange={handleChange} value={activeValue} />;
 }
 
 export { type PlatformTabItem, PlatformTabs, type PlatformTabsProps };

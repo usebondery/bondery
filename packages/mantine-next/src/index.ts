@@ -197,6 +197,7 @@ export {
   GooglePlayButton,
   type StoreBadgeButtonProps,
 } from "#StoreBadgeButton/index.js";
+export { type TabItem, Tabs, type TabsProps } from "#Tabs/index.js";
 export { ThemePicker, type ThemePickerProps, type ThemePreference } from "#ThemePicker/index.js";
 export {
   SUCCESS_TONE_STYLE,

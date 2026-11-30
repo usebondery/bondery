@@ -3,6 +3,7 @@
 @import "./inputWrapper.css";
 @import "./InputWithButtons/inputWithButtons.css";
 @import "./NumberedSteps/numberedSteps.css";
+@import "./rails.css";
 @import "./StoreBadgeButton/storeBadgeButton.css";
 
 :root {
@@ -10,10 +11,14 @@
   --transition-ease: ease-in-out;
   --transition-ease-out: ease-out;
   --transition-time-quick: 100ms;
-  --scale-grow: 1.02;
+  --scale-grow: 1.01;
   --scale-shrink: 0.98;
   --active-filter: brightness(0.9);
   --mantine-spacing-xxs: 0.375rem;
+  /* Rail metrics shared by the docs TOC, the app tabs underline and Divider:
+     a thin track line and its active segment, drawn as rounded bars. */
+  --rail-size: 2px;
+  --rail-radius: 999px;
 }
 
 .pressableCard {
@@ -449,16 +454,6 @@ button:active .card-press-effect {
 .presetsButton:active {
   filter: var(--active-filter);
   transform: scale(var(--scale-shrink));
-}
-
-/* PlatformTabs: the tab list never wraps, so the Scroller around it scrolls instead. */
-.platformTabsList {
-  flex-wrap: nowrap;
-}
-
-.platformTabsTab {
-  flex-shrink: 0;
-  white-space: nowrap;
 }
 
 /* CopyableInput: monospace for URLs, hosts and codes. */

@@ -1,6 +1,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
+import { type TabItem, Tabs } from "@bondery/mantine-next";
 import type {
   Contact,
   ContactPreview,
@@ -12,7 +13,7 @@ import type {
   RelationshipType,
 } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
-import { Button, Group, Stack, Tabs, Text } from "@mantine/core";
+import { Button, Group, Stack, Text } from "@mantine/core";
 import {
   IconBrandLinkedin,
   IconCalendarEvent,
@@ -117,24 +118,9 @@ export function PersonDetailTabs({
   tTabs,
   onUpdateRelationship,
 }: PersonDetailTabsProps) {
-  return (
-    <Tabs keepMounted={false} onChange={onTabChange} value={activeTab}>
-      <Tabs.List>
-        <Tabs.Tab leftSection={<IconCalendarEvent size={16} />} value="interactions">
-          {tTabs("Interactions")}
-        </Tabs.Tab>
-        <Tabs.Tab leftSection={<IconUserCircle size={16} />} value="about">
-          {tTabs("About")}
-        </Tabs.Tab>
-        <Tabs.Tab leftSection={<IconTags size={16} />} value="organize">
-          {tTabs("Organize")}
-        </Tabs.Tab>
-        <Tabs.Tab leftSection={<IconBrandLinkedin size={16} />} value="linkedin">
-          {tTabs("LinkedIn")}
-        </Tabs.Tab>
-      </Tabs.List>
-
-      <Tabs.Panel pt="md" value="interactions">
+  const items: TabItem[] = [
+    {
+      content: (
         <Stack gap="lg">
           <Group align="flex-start" gap="md" grow>
             <Stack gap={4}>
@@ -191,9 +177,13 @@ export function PersonDetailTabs({
             <PersonInteractionsSection contact={contact} personId={personId} />
           </Stack>
         </Stack>
-      </Tabs.Panel>
-
-      <Tabs.Panel pt="md" value="about">
+      ),
+      icon: <IconCalendarEvent size={16} />,
+      label: tTabs("Interactions"),
+      value: "interactions",
+    },
+    {
+      content: (
         <Stack gap="lg">
           <ContactImportantDatesSection
             dates={importantDates}
@@ -226,9 +216,13 @@ export function PersonDetailTabs({
             onSave={handleSaveAddress}
           />
         </Stack>
-      </Tabs.Panel>
-
-      <Tabs.Panel pt="md" value="organize">
+      ),
+      icon: <IconUserCircle size={16} />,
+      label: tTabs("About"),
+      value: "about",
+    },
+    {
+      content: (
         <Stack gap="lg">
           <PersonTagsInput personId={personId} />
 
@@ -267,9 +261,13 @@ export function PersonDetailTabs({
             </Group>
           </Stack>
         </Stack>
-      </Tabs.Panel>
-
-      <Tabs.Panel pt="md" value="linkedin">
+      ),
+      icon: <IconTags size={16} />,
+      label: tTabs("Organize"),
+      value: "organize",
+    },
+    {
+      content: (
         <LinkedInTab
           education={linkedInData.education}
           enrichLabel={enrichLabel}
@@ -278,7 +276,12 @@ export function PersonDetailTabs({
           syncedAt={linkedInData.syncedAt}
           workHistory={linkedInData.workHistory}
         />
-      </Tabs.Panel>
-    </Tabs>
-  );
+      ),
+      icon: <IconBrandLinkedin size={16} />,
+      label: tTabs("LinkedIn"),
+      value: "linkedin",
+    },
+  ];
+
+  return <Tabs items={items} onChange={onTabChange} value={activeTab} />;
 }
