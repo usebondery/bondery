@@ -84,7 +84,7 @@ export function InstagramImportInstructionsStep({
             {instructionsTitle}
           </Text>
           <Divider />
-          <NumberedSteps color="pink" steps={steps} />
+          <NumberedSteps steps={steps} />
         </Stack>
       </Paper>
 

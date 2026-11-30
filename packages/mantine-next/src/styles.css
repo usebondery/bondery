@@ -451,11 +451,9 @@ button:active .card-press-effect {
   transform: scale(var(--scale-shrink));
 }
 
-/* PlatformTabs: the tab list scrolls sideways on a phone and labels never wrap. */
+/* PlatformTabs: the tab list never wraps, so the Scroller around it scrolls instead. */
 .platformTabsList {
   flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: thin;
 }
 
 .platformTabsTab {

@@ -50,7 +50,6 @@ export function LinkedInImportInstructionsStep({
           </Text>
           <Divider />
           <NumberedSteps
-            color="blue"
             steps={[
               {
                 content: (

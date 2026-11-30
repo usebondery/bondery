@@ -1,7 +1,7 @@
 "use client";
 
 import type { BrandMarkName } from "@bondery/branding";
-import { Tabs } from "@mantine/core";
+import { Scroller, Tabs } from "@mantine/core";
 import { useOs } from "@mantine/hooks";
 import { type ReactElement, type ReactNode, useState } from "react";
 import { BrandMark } from "#BrandMark/index.js";
@@ -42,7 +42,8 @@ function TabMark({ item }: { item: PlatformTabItem }): ReactNode {
 
 /**
  * Tabs for per-platform instructions. Each tab shows a brand mark left of its label.
- * On a narrow screen the tab list scrolls sideways and labels stay on one line.
+ * The tab list sits in Mantine's `Scroller`: when the tabs do not fit, it scrolls sideways, shows
+ * edge fades with arrow buttons, and labels stay on one line.
  *
  * With no `value` and no `defaultValue`, the first open tab follows `osDefault`. The
  * OS is known only after mount, so the first paint shows the first tab and the tab
@@ -81,13 +82,15 @@ function PlatformTabs({
       onChange={handleChange}
       value={activeValue}
     >
-      <Tabs.List>
-        {items.map((item) => (
-          <Tabs.Tab key={item.value} leftSection={<TabMark item={item} />} value={item.value}>
-            {item.label}
-          </Tabs.Tab>
-        ))}
-      </Tabs.List>
+      <Scroller>
+        <Tabs.List>
+          {items.map((item) => (
+            <Tabs.Tab key={item.value} leftSection={<TabMark item={item} />} value={item.value}>
+              {item.label}
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
+      </Scroller>
       {items.map((item) => (
         <Tabs.Panel key={item.value} pt="md" value={item.value}>
           {item.content}

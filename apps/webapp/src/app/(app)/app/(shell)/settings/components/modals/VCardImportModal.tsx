@@ -289,7 +289,6 @@ export function VCardImportModal({
             </Text>
             <Divider />
             <NumberedSteps
-              color="green"
               steps={vcardSourceSteps(t, activeSource).map((instruction) => ({
                 content: instruction,
                 id: instruction,
