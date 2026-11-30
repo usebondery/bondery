@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Conectado",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Le encanta correr. Prueba unas zapatillas de trail.",
+        "Question": "¿Cuándo es el cumpleaños de Alan? ¿Alguna idea para un regalo?"
+      },
+      "Grace": {
+        "Answer": "12 de octubre, tomando un café en Boston. Me recomendó un libro sobre liderazgo.",
+        "Question": "¿De qué hablé la última vez con Grace?"
+      },
+      "Investors": {
+        "Answer": "Dos inversores.",
+        "Question": "¿A qué inversores de capital riesgo conozco?"
+      },
+      "Katherine": {
+        "Answer": "Os conocisteis en una charla científica en Houston.",
+        "Question": "¿Quién es Katherine Johnson y de dónde la conozco?"
+      },
+      "LogCoffee": {
+        "Answer": "Conectado a la cronología de Ada.",
+        "LoggedNote": "Su próximo lanzamiento",
+        "LoggedTitle": "Un café con Ada",
+        "Question": "Quedé con Ada para tomar un café y hablamos sobre su próximo lanzamiento."
+      },
+      "Thailand": {
+        "Answer": "Dos personas.",
+        "Bangkok": "Bangkok",
+        "ChiangMai": "Chiang Mai",
+        "Question": "Estoy de visita en Tailandia. ¿A quién conozco allí?"
+      },
+      "UxDesign": {
+        "Answer": "Dos personas de tu red.",
+        "Question": "¿Quién podría ayudarme con el diseño de UX?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. La última vez que hablasteis fue hace seis semanas.",
+      "Saved": "Guardado en el historial de Anna."
+    },
+    "DemoNote": "Berlín · conocimos en la Web Summit",
+    "DueCatchUp": "A causa de un retraso",
+    "InTouchToday": "Nos vemos hoy mismo",
+    "LastTalked": "Última conversación",
+    "Questions": {
+      "Catchup": "¿Con quién debería ponerme al día?",
+      "SaveCoffee": "Hoy hemos tomado un café. Guárdalo."
+    }
+  },
+  "Encryption": {
+    "Birthday": "3 de marzo",
+    "Note": "Le encanta el senderismo y los libros de ciencia ficción"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "10 de diciembre",
+      "Headline": "Matemático"
+    },
+    "Alan": {
+      "Birthday": "23 de junio",
+      "Headline": "Informático"
+    },
+    "Grace": {
+      "Headline": "Contralmirante, Armada de los Estados Unidos"
+    },
+    "Hedy": {
+      "Headline": "Inventor y actor"
+    },
+    "John": {
+      "Headline": "Matemático"
+    },
+    "Katherine": {
+      "Headline": "Matemático, NASA"
+    },
+    "Limor": {
+      "Headline": "Fundador de Adafruit"
+    },
+    "Margaret": {
+      "Headline": "Ingeniero de software, Apollo"
+    },
+    "Marissa": {
+      "Headline": "Exdirector general de Yahoo"
+    },
+    "Sheryl": {
+      "Headline": "Operador y autor"
+    },
+    "Whitney": {
+      "Headline": "Fundadora de Bumble"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Aniversario laboral dentro de 7 días",
+    "Birthday": "Mi cumpleaños es dentro de 3 días",
+    "ComingUp": "Próximos recordatorios de {count}"
+  },
+  "Sources": {
+    "FromSource": "De la e{source}",
+    "Merged": "Fusionado",
+    "Soon": "Próximamente"
+  },
+  "Spreadsheet": {
+    "Company": "Empresa",
+    "MetOn": "{date} de la reunión",
+    "Name": "Nombre",
+    "When": "Met"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "28 de septiembre de 2026",
+      "Note": "Me ofrecieron una presentación a uno de los cofundadores",
+      "Title": "Llamada con Alan Turing"
+    },
+    "Coffee": {
+      "Date": "12 de octubre de 2026",
+      "Note": "Habló sobre su próximo lanzamiento",
+      "Title": "Un café con Ada Lovelace"
+    },
+    "Party": {
+      "Date": "30 de agosto de 2026",
+      "Note": "Conocí a Grace y a Margaret",
+      "Title": "Fiesta de lanzamiento"
+    }
+  }
+}

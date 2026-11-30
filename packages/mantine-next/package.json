@@ -7,6 +7,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "cn": "^0.5.2",
+    "flag-icons": "^7.6.0",
     "highlight.js": "^11.12.0"
   },
   "devDependencies": {
@@ -132,6 +133,12 @@
       "node": "./dist/Kbd/index.js",
       "types": "./src/Kbd/index.ts"
     },
+    "./LanguagePicker": {
+      "default": "./dist/LanguagePicker/index.js",
+      "import": "./dist/LanguagePicker/index.js",
+      "node": "./dist/LanguagePicker/index.js",
+      "types": "./src/LanguagePicker/index.ts"
+    },
     "./LinkCard": {
       "default": "./dist/LinkCard/index.js",
       "import": "./dist/LinkCard/index.js",
@@ -180,6 +187,12 @@
       "node": "./dist/SearchTrigger/index.js",
       "types": "./src/SearchTrigger/index.ts"
     },
+    "./SearchableComboboxPicker": {
+      "default": "./dist/SearchableComboboxPicker/index.js",
+      "import": "./dist/SearchableComboboxPicker/index.js",
+      "node": "./dist/SearchableComboboxPicker/index.js",
+      "types": "./src/SearchableComboboxPicker/index.ts"
+    },
     "./ThemePicker": {
       "default": "./dist/ThemePicker/index.js",
       "import": "./dist/ThemePicker/index.js",
@@ -215,6 +228,12 @@
       "import": "./dist/nextjs/AnchorLink/index.js",
       "node": "./dist/nextjs/AnchorLink/index.js",
       "types": "./src/nextjs/AnchorLink/index.ts"
+    },
+    "./nextjs/BrandTileLink": {
+      "default": "./dist/nextjs/BrandTileLink/index.js",
+      "import": "./dist/nextjs/BrandTileLink/index.js",
+      "node": "./dist/nextjs/BrandTileLink/index.js",
+      "types": "./src/nextjs/BrandTileLink/index.ts"
     },
     "./nextjs/ButtonLink": {
       "default": "./dist/nextjs/ButtonLink/index.js",
@@ -468,6 +487,12 @@
       "node": "./dist/Kbd/resolveShortcutKeyLabel.js",
       "types": "./src/Kbd/resolveShortcutKeyLabel.ts"
     },
+    "./LanguagePicker/LanguagePicker": {
+      "default": "./dist/LanguagePicker/LanguagePicker.js",
+      "import": "./dist/LanguagePicker/LanguagePicker.js",
+      "node": "./dist/LanguagePicker/LanguagePicker.js",
+      "types": "./src/LanguagePicker/LanguagePicker.tsx"
+    },
     "./LinkCard/LinkCard": {
       "default": "./dist/LinkCard/LinkCard.js",
       "import": "./dist/LinkCard/LinkCard.js",
@@ -516,6 +541,12 @@
       "node": "./dist/Notifications/LoadingNotificationTemplate.js",
       "types": "./src/Notifications/LoadingNotificationTemplate.ts"
     },
+    "./Notifications/NotificationMessage": {
+      "default": "./dist/Notifications/NotificationMessage.js",
+      "import": "./dist/Notifications/NotificationMessage.js",
+      "node": "./dist/Notifications/NotificationMessage.js",
+      "types": "./src/Notifications/NotificationMessage.tsx"
+    },
     "./Notifications/StatusNotificationTemplate": {
       "default": "./dist/Notifications/StatusNotificationTemplate.js",
       "import": "./dist/Notifications/StatusNotificationTemplate.js",
@@ -534,17 +565,11 @@
       "node": "./dist/Notifications/WarningNotificationTemplate.js",
       "types": "./src/Notifications/WarningNotificationTemplate.ts"
     },
-    "./nextjs/BrandTileLink": {
-      "default": "./dist/nextjs/BrandTileLink/index.js",
-      "import": "./dist/nextjs/BrandTileLink/index.js",
-      "node": "./dist/nextjs/BrandTileLink/index.js",
-      "types": "./src/nextjs/BrandTileLink/index.ts"
-    },
-    "./nextjs/BrandTileLink/BrandTileLink": {
-      "default": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
-      "import": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
-      "node": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
-      "types": "./src/nextjs/BrandTileLink/BrandTileLink.tsx"
+    "./Notifications/buildNotificationPayload": {
+      "default": "./dist/Notifications/buildNotificationPayload.js",
+      "import": "./dist/Notifications/buildNotificationPayload.js",
+      "node": "./dist/Notifications/buildNotificationPayload.js",
+      "types": "./src/Notifications/buildNotificationPayload.tsx"
     },
     "./PeopleMultiPickerInput/PeopleMultiPickerInput": {
       "default": "./dist/PeopleMultiPickerInput/PeopleMultiPickerInput.js",
@@ -575,6 +600,18 @@
       "import": "./dist/SearchTrigger/SearchTrigger.js",
       "node": "./dist/SearchTrigger/SearchTrigger.js",
       "types": "./src/SearchTrigger/SearchTrigger.tsx"
+    },
+    "./SearchableComboboxPicker/SearchableComboboxItem": {
+      "default": "./dist/SearchableComboboxPicker/SearchableComboboxItem.js",
+      "import": "./dist/SearchableComboboxPicker/SearchableComboboxItem.js",
+      "node": "./dist/SearchableComboboxPicker/SearchableComboboxItem.js",
+      "types": "./src/SearchableComboboxPicker/SearchableComboboxItem.tsx"
+    },
+    "./SearchableComboboxPicker/SearchableComboboxPicker": {
+      "default": "./dist/SearchableComboboxPicker/SearchableComboboxPicker.js",
+      "import": "./dist/SearchableComboboxPicker/SearchableComboboxPicker.js",
+      "node": "./dist/SearchableComboboxPicker/SearchableComboboxPicker.js",
+      "types": "./src/SearchableComboboxPicker/SearchableComboboxPicker.tsx"
     },
     "./ThemePicker/ThemePicker": {
       "default": "./dist/ThemePicker/ThemePicker.js",
@@ -617,6 +654,12 @@
       "import": "./dist/nextjs/AnchorLink/AnchorLink.js",
       "node": "./dist/nextjs/AnchorLink/AnchorLink.js",
       "types": "./src/nextjs/AnchorLink/AnchorLink.tsx"
+    },
+    "./nextjs/BrandTileLink/BrandTileLink": {
+      "default": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
+      "import": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
+      "node": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
+      "types": "./src/nextjs/BrandTileLink/BrandTileLink.tsx"
     },
     "./nextjs/ButtonLink/ButtonLink": {
       "default": "./dist/nextjs/ButtonLink/ButtonLink.js",

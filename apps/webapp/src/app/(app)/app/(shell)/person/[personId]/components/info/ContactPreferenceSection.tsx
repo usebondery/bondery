@@ -2,11 +2,11 @@
 "use client";
 
 import { WORLD_LANGUAGES_DATA } from "@bondery/helpers/locale";
+import { LanguagePicker } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import { DEFAULT_LOCALE } from "@bondery/translations";
 import { Group } from "@mantine/core";
 import { useEffect, useState } from "react";
-import { LanguagePicker } from "@/components/shared/LanguagePicker";
 import { TimezonePicker } from "@/components/shared/TimezonePicker";
 import { useContactPreferenceSectionTranslations } from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";

@@ -700,6 +700,18 @@
       "node": "./dist/locale/resolve-request-locale.test.js",
       "types": "./src/locale/resolve-request-locale.test.ts"
     },
+    "./locale/serialize-i18n-language-cookie": {
+      "default": "./dist/locale/serialize-i18n-language-cookie.js",
+      "import": "./dist/locale/serialize-i18n-language-cookie.js",
+      "node": "./dist/locale/serialize-i18n-language-cookie.js",
+      "types": "./src/locale/serialize-i18n-language-cookie.ts"
+    },
+    "./locale/serialize-i18n-language-cookie.test": {
+      "default": "./dist/locale/serialize-i18n-language-cookie.test.js",
+      "import": "./dist/locale/serialize-i18n-language-cookie.test.js",
+      "node": "./dist/locale/serialize-i18n-language-cookie.test.js",
+      "types": "./src/locale/serialize-i18n-language-cookie.test.ts"
+    },
     "./locale/timezones": {
       "default": "./dist/locale/timezones.js",
       "import": "./dist/locale/timezones.js",

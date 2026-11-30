@@ -1,13 +1,12 @@
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { ImageResponse } from "next/og";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 
 // NOTE: BonderyLogotypeBlack uses React.useId() which is not supported in the
 // next/og ImageResponse renderer (satori). The SVG is inlined here with a static gradient
 // ID as a workaround. Keep this in sync with packages/branding/src/react/BonderyLogotypeBlack.tsx.
 
-export const alt = landing.Meta.HomeImageAlt;
+const tMeta = await getWebsiteLandingTranslations("Meta");
+export const alt = tMeta("HomeImageAlt");
 export const size = {
   height: 630,
   width: 1200,

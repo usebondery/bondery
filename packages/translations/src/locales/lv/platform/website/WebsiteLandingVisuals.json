@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Pieslēdzies",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Viņš mīl skriet. Izmēģini kādu pāri taku skriešanas apavu.",
+        "Question": "Kad ir Alana dzimšanas diena? Kādas dāvanu idejas?"
+      },
+      "Grace": {
+        "Answer": "12. oktobrī, pie kafijas Bostonā. Viņa ieteica grāmatu par līderību.",
+        "Question": "Par ko es pēdējo reizi runāju ar Greisu?"
+      },
+      "Investors": {
+        "Answer": "Divi investori.",
+        "Question": "Kādus riska kapitāla investorus es pazīstu?"
+      },
+      "Katherine": {
+        "Answer": "Jūs iepazināties zinātniskā konferencē Hjūstonā.",
+        "Question": "Kas ir Ketrīna Džonsone un no kurienes es viņu pazīstu?"
+      },
+      "LogCoffee": {
+        "Answer": "Pieslēdzies pie Adas laika līnijas.",
+        "LoggedNote": "Viņas gaidāmais izlaišanas datums",
+        "LoggedTitle": "Kafija ar Adu",
+        "Question": "Es satiku Adu uz kafiju un parunājām par viņas gaidāmo produktu izlaišanu."
+      },
+      "Thailand": {
+        "Answer": "Divi cilvēki.",
+        "Bangkok": "Bangkoka",
+        "ChiangMai": "Čiangmaja",
+        "Question": "Es apmeklēju Taizemi. Ko es tur pazīstu?"
+      },
+      "UxDesign": {
+        "Answer": "Divi cilvēki tavā tīklā.",
+        "Question": "Kas varētu man palīdzēt ar UX dizainu?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Pēdējo reizi tu runāji pirms sešām nedēļām.",
+      "Saved": "Saglabāts Annas vēsturē."
+    },
+    "DemoNote": "Berlīne · iepazināmies Web Summit konferencē",
+    "DueCatchUp": "Jāatgūst nokavētais",
+    "InTouchToday": "Sazināsimies šodien",
+    "LastTalked": "Pēdējā saruna",
+    "Questions": {
+      "Catchup": "Ar ko man vajadzētu satikties?",
+      "SaveCoffee": "Šodien mēs dzērām kafiju. Saglabā to."
+    }
+  },
+  "Encryption": {
+    "Birthday": "3. marts",
+    "Note": "Mīl pārgājienus un zinātniskās fantastikas grāmatas"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "10. decembris",
+      "Headline": "Matemātiķis"
+    },
+    "Alan": {
+      "Birthday": "23. jūnijs",
+      "Headline": "Datorzinātnieks"
+    },
+    "Grace": {
+      "Headline": "Kontradmirālis, ASV Jūras spēki"
+    },
+    "Hedy": {
+      "Headline": "Izgudrotājs un aktieris"
+    },
+    "John": {
+      "Headline": "Matemātiķis"
+    },
+    "Katherine": {
+      "Headline": "Matemātiķis, NASA"
+    },
+    "Limor": {
+      "Headline": "Dibinātājs, Adafruit"
+    },
+    "Margaret": {
+      "Headline": "Programmatūras inženieris, Apollo"
+    },
+    "Marissa": {
+      "Headline": "Bijušais Yahoo izpilddirektors"
+    },
+    "Sheryl": {
+      "Headline": "Operators un autors"
+    },
+    "Whitney": {
+      "Headline": "„Bumble“ dibinātāja"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Darba gadadiena pēc 7 dienām",
+    "Birthday": "Dzimšanas diena pēc 3 dienām",
+    "ComingUp": "drīz parādīsies atgādinājumi par {count}"
+  },
+  "Sources": {
+    "FromSource": "No av{source}",
+    "Merged": "Apvienots",
+    "Soon": "Drīz"
+  },
+  "Spreadsheet": {
+    "Company": "Uzņēmums",
+    "MetOn": "",
+    "Name": "Vārds",
+    "When": "Met"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "28. septembris, 2026",
+      "Note": "Piedāvāja iepazīstināšanu ar līdzīpašnieku",
+      "Title": "Zvans ar Alanu Turingu"
+    },
+    "Coffee": {
+      "Date": "2026. gada 12. oktobris",
+      "Note": "Runāja par savu gaidāmo izlaišanu",
+      "Title": "Kafija ar Adu Lovelace"
+    },
+    "Party": {
+      "Date": "2026. gada 30. augusts",
+      "Note": "Tikušos ar Greisu un Margaretu",
+      "Title": "Atklāšanas ballīte"
+    }
+  }
+}

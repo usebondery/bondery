@@ -300,6 +300,57 @@ button:active .card-press-effect {
   padding-inline-end: 0;
 }
 
+.searchableComboboxOptionsScroll {
+  --combobox-padding: calc(0.25rem * var(--mantine-scale));
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.searchableComboboxOptionsScroll .mantine-ScrollArea-viewport,
+.searchableComboboxOptionsScroll .mantine-ScrollArea-content {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.searchableComboboxOptionsScroll .mantine-ScrollArea-content {
+  display: block;
+}
+
+.searchableComboboxOptionsScroll .mantine-Combobox-option {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.searchableComboboxOptionsScroll
+  .mantine-Combobox-option:is(
+    :hover,
+    :focus-visible,
+    [data-combobox-selected],
+    [data-combobox-active]
+  )
+  :is(.mantine-Text-root, span) {
+  color: var(--mantine-color-white);
+}
+
+.searchableComboboxOptionsScroll
+  .mantine-Combobox-option:is(
+    :hover,
+    :focus-visible,
+    [data-combobox-selected],
+    [data-combobox-active]
+  )
+  [data-muted="true"] {
+  color: var(--mantine-color-white);
+  opacity: 0.85;
+}
+
 /* PersonSearchOptionRow highlight — Combobox, Spotlight, and custom hit targets */
 :is(
   .personSearchOptionHit,
@@ -361,6 +412,20 @@ button:active .card-press-effect {
 
 .mantine-Combobox-search:not(:focus-within) {
   transition: border-color var(--transition-time) var(--transition-ease);
+}
+
+.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) {
+  padding-inline-end: 0;
+}
+
+.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) .mantine-Combobox-search {
+  padding-inline-end: 0;
+  margin-inline-end: 0;
+}
+
+.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) .mantine-Combobox-options {
+  width: 100%;
+  padding-inline-end: 0;
 }
 
 /* ── DatePickerWithPresets: active preset highlight ─────────────────────── */

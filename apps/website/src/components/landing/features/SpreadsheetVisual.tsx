@@ -1,14 +1,17 @@
 "use client";
 
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
 import { Group, Text } from "@mantine/core";
 import { IconBrandLinkedin, IconMail } from "@tabler/icons-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 import { formatMessage } from "@/lib/i18n/message";
-import { PersonAvatar, personHeadline, SAMPLE_PEOPLE, type SamplePersonId } from "./sample-people";
+import {
+  PersonAvatar,
+  SAMPLE_PEOPLE,
+  type SamplePersonId,
+  useSamplePeopleCopy,
+} from "./sample-people";
 import { Surface } from "./visuals";
 
 /*
@@ -59,12 +62,18 @@ const SHEET_ROWS = [
 /** The sheet's people, in order, become the records in order. */
 const RECORD_ORDER: readonly SamplePersonId[] = SHEET_ROWS.map((row) => row.person);
 
-function metOn(when: string): ReactNode {
-  return formatMessage(visuals.Spreadsheet.MetOn, { date: when });
-}
-
 /** The gray sheet: three plain columns, no history, one row per person. */
-function SheetLayer({ reduced }: { reduced: boolean }) {
+function SheetLayer({
+  reduced,
+  sheetName,
+  sheetWhen,
+  sheetCompany,
+}: {
+  reduced: boolean;
+  sheetName: string;
+  sheetWhen: string;
+  sheetCompany: string;
+}) {
   return (
     <motion.div
       animate={{ opacity: 1, y: 0 }}
@@ -85,13 +94,13 @@ function SheetLayer({ reduced }: { reduced: boolean }) {
         }}
       >
         <Text c="dimmed" fw={600} size="xs" tt="uppercase">
-          {visuals.Spreadsheet.Name}
+          {sheetName}
         </Text>
         <Text c="dimmed" fw={600} size="xs" tt="uppercase">
-          {visuals.Spreadsheet.When}
+          {sheetWhen}
         </Text>
         <Text c="dimmed" fw={600} size="xs" tt="uppercase">
-          {visuals.Spreadsheet.Company}
+          {sheetCompany}
         </Text>
       </div>
 
@@ -117,12 +126,16 @@ function SheetLayer({ reduced }: { reduced: boolean }) {
 }
 
 function RecordRow({
+  headline,
   index,
+  metOnLabel,
   person,
   reduced,
   when,
 }: {
+  headline: string;
   index: number;
+  metOnLabel: (when: string) => ReactNode;
   person: SamplePersonId;
   reduced: boolean;
   when: string;
@@ -165,7 +178,7 @@ function RecordRow({
           }}
         >
           <Text c="dimmed" size="xs" truncate>
-            {personHeadline(person)}
+            {headline}
           </Text>
         </motion.div>
 
@@ -180,7 +193,7 @@ function RecordRow({
         >
           <Group gap="sm" wrap="nowrap">
             <Text c="dimmed" size="xs" truncate>
-              {metOn(when)}
+              {metOnLabel(when)}
             </Text>
             {/* Channels the sheet has no column for. Hidden on phones so the name never truncates. */}
             <Group className="hidden sm:flex" gap={8} wrap="nowrap">
@@ -195,7 +208,15 @@ function RecordRow({
 }
 
 /** The same two people as contact records: face, role, and when you met. */
-function RecordsLayer({ reduced }: { reduced: boolean }) {
+function RecordsLayer({
+  getHeadline,
+  metOnLabel,
+  reduced,
+}: {
+  getHeadline: (person: SamplePersonId) => string;
+  metOnLabel: (when: string) => ReactNode;
+  reduced: boolean;
+}) {
   return (
     <motion.div
       animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -210,8 +231,10 @@ function RecordsLayer({ reduced }: { reduced: boolean }) {
     >
       {RECORD_ORDER.map((person, index) => (
         <RecordRow
+          headline={getHeadline(person)}
           index={index}
           key={person}
+          metOnLabel={metOnLabel}
           person={person}
           reduced={reduced}
           when={SHEET_ROWS[index]?.when ?? ""}
@@ -226,6 +249,9 @@ function RecordsLayer({ reduced }: { reduced: boolean }) {
  * holds still on the records when the visitor prefers reduced motion.
  */
 export function SpreadsheetVisual() {
+  const t = useWebsiteLandingVisualsTranslations("Spreadsheet");
+  const { personHeadline } = useSamplePeopleCopy();
+  const metOnLabel = (when: string) => formatMessage(t("MetOn"), { date: when });
   const reduceMotion = useReducedMotion();
   const frameRef = useRef<HTMLDivElement | null>(null);
   const inView = useInView(frameRef, { amount: 0.4 });
@@ -295,9 +321,20 @@ export function SpreadsheetVisual() {
       >
         <AnimatePresence initial={false} mode="wait">
           {shownPhase === "sheet" ? (
-            <SheetLayer key="sheet" reduced={reduced} />
+            <SheetLayer
+              key="sheet"
+              reduced={reduced}
+              sheetCompany={t("Company")}
+              sheetName={t("Name")}
+              sheetWhen={t("When")}
+            />
           ) : (
-            <RecordsLayer key="records" reduced={reduced} />
+            <RecordsLayer
+              getHeadline={personHeadline}
+              key="records"
+              metOnLabel={metOnLabel}
+              reduced={reduced}
+            />
           )}
         </AnimatePresence>
       </Surface>

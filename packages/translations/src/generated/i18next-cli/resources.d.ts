@@ -3240,6 +3240,12 @@ export default interface Resources {
         "Security": "Security",
         "Status": "Status",
         "Terms": "Terms of Service"
+      },
+      "Theme": {
+        "Aria": "Color scheme",
+        "Dark": "Dark",
+        "Light": "Light",
+        "System": "System"
       }
     },
     "GetStarted": "Get started",
@@ -3266,13 +3272,16 @@ export default interface Resources {
       "Subtitle": "Bondery is a personal CRM that puts everyone you've ever met in one place, keeps them in sync, and reminds you to stay in touch.",
       "Title": "Build stronger bonds"
     },
+    "LanguageSearch": "Search language...",
     "Logo": {
       "HomepageAriaLabel": "Bondery homepage"
     },
     "Meta": {
       "ContactDescription": "Contact the Bondery team for support, feedback, and partnership inquiries.",
       "ContactTitle": "Contact",
-      "HomeImageAlt": "Bondery: Manage your personal and professional relationships"
+      "HomeImageAlt": "Bondery: Manage your personal and professional relationships",
+      "SiteDescription": "Bondery is an open-source PRM (Personal Relationship Manager) to help you track relationships, remember details, and stay connected with your network.",
+      "SiteTitle": "Bondery: The open-source personal CRM for building better bonds"
     },
     "Pricing": {
       "Free": {

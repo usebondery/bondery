@@ -94,6 +94,10 @@ export {
   resolveShortcutKeyLabel,
   type ShortcutKeyToken,
 } from "#Kbd/index.js";
+export {
+  LanguagePicker,
+  type LanguagePickerProps,
+} from "#LanguagePicker/index.js";
 export { LinkCard, type LinkCardProps } from "#LinkCard/index.js";
 export { LogoIcon, type LogoIconProps } from "#LogoIcon/index.js";
 export {
@@ -167,6 +171,22 @@ export {
   shouldLoadMoreOnArrowDown,
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
+export {
+  filterBySearchQuery,
+  matchesSearchQuery,
+  SEARCHABLE_COMBOBOX_OPTIONS_SCROLL_CLASS,
+  SearchableComboboxItemText,
+  type SearchableComboboxItemTextProps,
+  SearchableComboboxPicker,
+  type SearchableComboboxPickerItemProps,
+  SearchableComboboxPickerOption,
+  type SearchableComboboxPickerProps,
+  type SearchableComboboxPickerRenderOptionsContext,
+  SearchableComboboxTargetItem,
+  type SearchableComboboxTargetItemProps,
+  type SearchableComboboxTextVariant,
+  selectedComboboxOptionStyle,
+} from "#SearchableComboboxPicker/index.js";
 export { SearchTrigger, type SearchTriggerProps } from "#SearchTrigger/index.js";
 export { ThemePicker, type ThemePickerProps, type ThemePreference } from "#ThemePicker/index.js";
 export {

@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Kirjautunut sisään",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Hän rakastaa juoksemista. Kokeile paria maastojuoksukenkiä.",
+        "Question": "Milloin on Alanin syntymäpäivä? Onko lahjaideoita?"
+      },
+      "Grace": {
+        "Answer": "12. lokakuuta, kahvikupin äärellä Bostonissa. Hän suositteli minulle kirjaa johtajuudesta.",
+        "Question": "Mistä puhuin viimeksi Gracen kanssa?"
+      },
+      "Investors": {
+        "Answer": "Kaksi sijoittajaa.",
+        "Question": "Mitä VC-sijoittajia tunnen?"
+      },
+      "Katherine": {
+        "Answer": "Tapasitte tieteellisessä luennossa Houstonissa.",
+        "Question": "Kuka on Katherine Johnson ja mistä tunnen hänet?"
+      },
+      "LogCoffee": {
+        "Answer": "Kirjautunut Adan aikajanalle.",
+        "LoggedNote": "Hänen tuleva lanseerauksensa",
+        "LoggedTitle": "Kahvi Adan kanssa",
+        "Question": "Tapasin Adan kahvilla ja keskustelimme hänen tulevasta lanseerauksestaan."
+      },
+      "Thailand": {
+        "Answer": "Kaksi henkilöä.",
+        "Bangkok": "Bangkok",
+        "ChiangMai": "Chiang Mai",
+        "Question": "Olen matkalla Thaimaassa. Ketä tunnen siellä?"
+      },
+      "UxDesign": {
+        "Answer": "Kaksi henkilöä verkostossasi.",
+        "Question": "Kuka voisi auttaa minua UX-suunnittelussa?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Puhuit viimeksi kuusi viikkoa sitten.",
+      "Saved": "Tallennettu Annan historiaan."
+    },
+    "DemoNote": "Berliini · tavattiin Web Summitissa",
+    "DueCatchUp": "Pitää ottaa kiinni",
+    "InTouchToday": "Pidetään yhteyttä tänään",
+    "LastTalked": "Viimeisin keskustelu",
+    "Questions": {
+      "Catchup": "Kenen kanssa minun pitäisi vaihtaa kuulumisia?",
+      "SaveCoffee": "Juoimme tänään kahvia. Tallenna se."
+    }
+  },
+  "Encryption": {
+    "Birthday": "3. maaliskuuta",
+    "Note": "Rakastaa vaellusta ja scifi-kirjoja"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "10. joulukuuta",
+      "Headline": "Matemaatikko"
+    },
+    "Alan": {
+      "Birthday": "23. kesäkuuta",
+      "Headline": "Tietojenkäsittelytieteilijä"
+    },
+    "Grace": {
+      "Headline": "Kontra-amiraali, Yhdysvaltain laivasto"
+    },
+    "Hedy": {
+      "Headline": "Keksijä ja näyttelijä"
+    },
+    "John": {
+      "Headline": "Matemaatikko"
+    },
+    "Katherine": {
+      "Headline": "Matemaatikko, NASA"
+    },
+    "Limor": {
+      "Headline": "Perustaja, Adafruit"
+    },
+    "Margaret": {
+      "Headline": "Ohjelmistosuunnittelija, Apollo"
+    },
+    "Marissa": {
+      "Headline": "Entinen toimitusjohtaja, Yahoo"
+    },
+    "Sheryl": {
+      "Headline": "Operaattori ja kirjoittaja"
+    },
+    "Whitney": {
+      "Headline": "Perustaja, Bumble"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Työvuosipäivä 7 päivän kuluttua",
+    "Birthday": "Syntymäpäivä 3 päivän päästä",
+    "ComingUp": "{count}-muistutukset tulossa"
+  },
+  "Sources": {
+    "FromSource": "{source}-lähteestä",
+    "Merged": "Yhdistetty",
+    "Soon": "Pian"
+  },
+  "Spreadsheet": {
+    "Company": "Yritys",
+    "MetOn": "Tapaamis{date}",
+    "Name": "Nimi",
+    "When": "Met"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "28. syyskuuta 2026",
+      "Note": "Tarjottiin esittely yhteisperustajalle",
+      "Title": "Puhelu Alan Turingin kanssa"
+    },
+    "Coffee": {
+      "Date": "12. lokakuuta 2026",
+      "Note": "Keskusteltiin hänen tulevasta lanseerauksestaan",
+      "Title": "Kahvilla Ada Lovelacen kanssa"
+    },
+    "Party": {
+      "Date": "30. elokuuta 2026",
+      "Note": "Tapasin Gracen ja Margaretin",
+      "Title": "Julkaisujuhlat"
+    }
+  }
+}

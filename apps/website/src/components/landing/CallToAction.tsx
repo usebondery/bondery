@@ -1,12 +1,12 @@
 import { ButtonLink } from "@bondery/mantine-next";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Card, Container, Stack, Title } from "@mantine/core";
 import { IconArrowUpRight } from "@tabler/icons-react";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { hrefWebappLogin } from "@/lib/navigation/href/webapp";
 
-export function CallToAction() {
+export async function CallToAction() {
+  const t = await getWebsiteLandingTranslations("Cta");
+
   return (
     <Container
       bg="var(--mantine-color-body)"
@@ -28,7 +28,7 @@ export function CallToAction() {
       >
         <Stack align="center" flex={1} gap="3rem" h="100%" justify="center" maw="80%" p="xl">
           <Title c="white" display="inline" fw="bold" fz="1.875rem" order={2} ta="center">
-            {landing.Cta.Title}
+            {t("Title")}
           </Title>
           <ButtonLink
             href={hrefWebappLogin()}
@@ -37,7 +37,7 @@ export function CallToAction() {
             size="lg"
             variant="white"
           >
-            {landing.Cta.Button}
+            {t("Button")}
           </ButtonLink>
         </Stack>
       </Card>

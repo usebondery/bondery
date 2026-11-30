@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Kā sākās Bondery"
+  },
+  "AiClients": {
+    "WorksWith": "Strādā ar"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Nodod savu kontaktu sarakstu Claude vai jebkuram MCP klientam.",
+      "Title": "Tavs tīkls, tavā AI"
+    },
+    "KeepInTouch": {
+      "Description": "Dzimšanas dienas un gadadienas nonāk tavā pastkastē jau laicīgi.",
+      "Title": "E-pasta atgādinājumi par svarīgākajām datumiem"
+    },
+    "Network": {
+      "Description": "Pārskati savu kontaktu tīklu. Pirms došanās ceļā noskaidro, kas atrodas konkrētajā pilsētā.",
+      "Title": "Atrodiet jebkuru personu"
+    },
+    "Sources": {
+      "Description": "Visi avoti tiek apvienoti vienā sarakstā, ieskaitot dublikātus.",
+      "Title": "Visi cilvēki, ar kuriem esi iepazinisies, vienā vietā"
+    },
+    "Spreadsheet": {
+      "Description": "Tavi kontakti ir pelnījuši ko vairāk nekā vienkārši izklājlapu vai piezīmes telefonā.",
+      "Title": "Labāk nekā izklājlapa"
+    },
+    "Timeline": {
+      "Description": "Piezīmes un vēsture par katru personu.",
+      "Title": "Atceries katru sarunu"
+    }
+  },
+  "Contact": {
+    "Discord": "Sazinies ar mums Discord",
+    "Reddit": "Publicējiet mūsu Reddit lapā",
+    "Subtitle": "Ir jautājumi vai atsauksmes? Mēs esam šeit, lai palīdzētu vai vienkārši parunātos!",
+    "Title": "Sazinieties ar mums"
+  },
+  "Cta": {
+    "Button": "Sāc veidot savu kontaktu tīklu",
+    "Title": "Vai esi gatavs organizēt savu tīklu?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Jā. Bondery ir bezmaksas, un tajā ir pieejamas visas galvenās funkcijas. Ir pieejama arī premium versija ar papildu funkcijām, taču galvenās personīgās PRM funkcijas vienmēr paliks bezmaksas.",
+        "Question": "Vai Bondery ir bezmaksas?"
+      },
+      "Private": {
+        "Answer": "Bondery ir privātumu prioritizējoša un atvērtā koda platforma. Jūsu attiecību dati tiek apstrādāti, galveno uzmanību pievēršot lietotāja kontrolei un pārredzamībai. Mēs nekad nepārdosim jūsu datus vai neizmantosim tos reklāmas nolūkos.",
+        "Question": "Vai mani dati Bondery ir konfidenciāli?"
+      },
+      "SelfHost": {
+        "Answer": "Jā. Bondery ir atvērtā koda projekts, un tajā ir iekļauts Docker Compose skripts pašhostēšanai. Skatiet pašhostēšanas rokasgrāmatu dokumentācijā.",
+        "DocsLinkLabel": "pašhostēšanas rokasgrāmata dokumentācijā",
+        "Question": "Vai es varu pats hostēt Bondery?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery ir atvērtā koda personīgā CRM sistēma (= PRM), kas palīdz sekot līdzi attiecībām, atcerēties svarīgākās detaļas un uzturēt saikni ar savu kontaktu tīklu.",
+        "Question": "Kas ir Bondery?"
+      }
+    },
+    "Title": "Bieži uzdotie jautājumi"
+  },
+  "Features": {
+    "Title": "Viss, kas nepieciešams, lai veidotu ciešākas saites"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Uzņēmums",
+      "Connect": "Sazinies ar mums",
+      "Legal": "Juridiskā informācija",
+      "Product": "Produkts"
+    },
+    "Links": {
+      "Blog": "Blogs",
+      "Contact": "Sazinieties ar mums",
+      "Docs": "Dokumenti",
+      "Features": "Funkcijas",
+      "Pricing": "Cenas",
+      "Privacy": "Privātuma politika",
+      "Roadmap": "Ceļvedis",
+      "Security": "Drošība",
+      "Status": "Statuss",
+      "Terms": "Lietošanas noteikumi"
+    },
+    "Theme": {
+      "Aria": "Tēma",
+      "Dark": "Tumšs",
+      "Light": "Gaisma",
+      "System": "Sistēma"
+    }
+  },
+  "GetStarted": "Sāciet",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Aizvērt izvēlni",
+      "CloseNavigationMenu": "Aizvērt navigācijas izvēlni",
+      "MobileNavigation": "Mobilā navigācija",
+      "OpenNavigationMenu": "Atvērt navigācijas izvēlni",
+      "PrimaryNavigation": "Galvenā navigācija"
+    },
+    "LoginOrSignUp": "Piesakies vai reģistrējies",
+    "Nav": {
+      "Blog": "Blogs",
+      "Docs": "Dokumenti",
+      "Features": "Funkcijas",
+      "Pricing": "Cenas"
+    },
+    "NavigationTitle": "Navigācija"
+  },
+  "Hero": {
+    "ImageAlt": "Bonderys sākumlapas paneļis ar mijiedarbību hronoloģiju, kontaktu statistiku un atgādinājumiem",
+    "LearnMore": "Uzzināt vairāk",
+    "Subtitle": "Bondery ir personīgā CRM, kas vienuviet apvieno visus cilvēkus, ar kuriem jebkad esi saticies, nodrošina to datu sinhronizāciju un atgādina tev, ka ir jāuztur saziņa.",
+    "Title": "Veido stiprākas saites"
+  },
+  "LanguageSearch": "Meklēt valodu...",
+  "Logo": {
+    "HomepageAriaLabel": "Bondery mājaslapa"
+  },
+  "Meta": {
+    "ContactDescription": "Sazinieties ar Bondery komandu, lai saņemtu atbalstu, sniegtu atsauksmes vai noskaidrotu informāciju par sadarbības iespējām.",
+    "ContactTitle": "Kontakti",
+    "HomeImageAlt": "Bondery — pārvaldi savas personīgās un profesionālās attiecības",
+    "SiteDescription": "Bondery ir atvērtā koda PRM (personīgo attiecību pārvaldnieks), kas palīdz sekot līdzi attiecībām, atcerēties detaļas un uzturēt saikni ar savu tīklu.",
+    "SiteTitle": "Bondery — atvērtā koda personīgais CRM, kas palīdz veidot labākas attiecības"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Neierobežots kontaktu skaits",
+        "History": "Saziņas vēsture",
+        "Reminders": "Dzimšanas dienas un datumu atgādinājumi"
+      },
+      "Name": "Bez maksas",
+      "Price": "0 $",
+      "Tagline": "Visas galvenās funkcijas."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI palīgs",
+        "PrioritySupport": "Prioritārais atbalsts",
+        "SmartSearch": "Viedā meklēšana",
+        "WritingCopilot": "Rakstīšanas palīgs"
+      },
+      "Name": "Premium",
+      "Period": "/mēnesī",
+      "Price": "10 dolāri",
+      "Tagline": "Paredzēts pieredzējušiem lietotājiem."
+    },
+    "Title": "Vienkārša cenu politika"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Hostēts ES",
+      "OpenSource": "Atvērtā koda (AGPL-3.0)",
+      "SelfHostOrExport": "Jebkurā brīdī vari izmantot pašhostingu vai eksportēt"
+    },
+    "SelfHostingGuide": "Pašhostēšanas rokasgrāmata",
+    "Title": "Pēc būtības privāts. Tas pieder tev.",
+    "ViewOnGitHub": "Skatīt GitHub"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Izveidoju pamatu.",
+        "Role": "Dibinātājs"
+      }
+    },
+    "Title": "Kas atbildēs uz jūsu jautājumiem?"
+  }
+}
