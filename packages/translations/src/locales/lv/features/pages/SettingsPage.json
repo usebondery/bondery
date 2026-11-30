@@ -95,7 +95,6 @@
     "LastSynced": "Pēdējā sinhronizācija {time}",
     "LearnMoreTab": "Sīkāku informāciju skaties mūsu dokumentācijā",
     "LimitReached": "Vari pievienot līdz {count} ierīcēm. Noņem vienu, lai pievienotu citu.",
-    "LocationField": "Atrašanās vieta",
     "ManualStepIphoneOpen": "Atver Iestatījumi > Kontakti > Konti > Pievienot kontu > Cits > Pievienot CardDAV kontu.",
     "ManualStepMacEnter": "Izvēlies „Manuāli” un ievadi šīs vērtības.",
     "ManualStepMacOpen": "Atver „Sistēmas iestatījumi“ > „Interneta konti“ > „Pievienot kontu“ > „Pievienot citu kontu“ > „CardDAV konts“.",
@@ -138,6 +137,7 @@
     "TabOther": "Citi",
     "ThunderbirdStepAdd": "Atver adrešu grāmatu. Izvēlies „Jauna adrešu grāmata”, pēc tam „Pievienot CardDAV adrešu grāmatu”.",
     "TileTooltip": "Sinhronizē Bondery kontaktus ar sava tālruņa vai datora adrešu grāmatu.",
+    "UrlHostnameField": "URL/hostvārds",
     "UserNameField": "Lietotājvārds",
     "UsernameDescription": "Šis ir tavs Bondery lietotāja ID.",
     "UsernameField": "Lietotājvārds",
@@ -245,7 +245,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importēt kontaktus no citām lietotnēm uz Bondery",
-    "ImportSectionTitle": "Importēt",
+    "ImportSectionTitle": "Vienreizēja importēšana",
     "InstagramImport": {
       "AlreadyExists": "Jau pastāv: {count}",
       "AndMore": "un vēl {count}",

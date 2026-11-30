@@ -108,6 +108,7 @@ export {
 export { LinkCard, type LinkCardProps } from "#LinkCard/index.js";
 export { LogoIcon, type LogoIconProps } from "#LogoIcon/index.js";
 export {
+  MODAL_SCROLL_MAX_HEIGHT,
   ModalFooter,
   type ModalFooterProps,
   ModalScrollLayout,

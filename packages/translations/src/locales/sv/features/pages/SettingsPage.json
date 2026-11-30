@@ -95,7 +95,6 @@
     "LastSynced": "Senast synkroniserad {time}",
     "LearnMoreTab": "Se ytterligare information i vår dokumentation",
     "LimitReached": "Du kan ansluta upp till {count} enheter. Ta bort en för att lägga till en ny.",
-    "LocationField": "Plats",
     "ManualStepIphoneOpen": "Öppna Inställningar > Kontakter > Konton > Lägg till konto > Övrigt > Lägg till CardDAV-konto.",
     "ManualStepMacEnter": "Välj Manuell och ange dessa värden.",
     "ManualStepMacOpen": "Öppna Systeminställningar > Internetkonton > Lägg till konto > Lägg till annat konto > CardDAV-konto.",
@@ -138,6 +137,7 @@
     "TabOther": "Annat",
     "ThunderbirdStepAdd": "Öppna adressboken. Välj Ny adressbok och sedan Lägg till CardDAV-adressbok.",
     "TileTooltip": "Synkronisera Bondery-kontakter med adressboken på din telefon eller dator.",
+    "UrlHostnameField": "URL/värdnamn",
     "UserNameField": "Användarnamn",
     "UsernameDescription": "Det här är ditt Bondery-användar-ID.",
     "UsernameField": "Användarnamn",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importera kontakter fra andra apps till Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Engångsimport",
     "InstagramImport": {
       "AlreadyExists": "Findes allerede: {count}",
       "AndMore": "och {count} till",

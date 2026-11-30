@@ -95,7 +95,6 @@
     "LastSynced": "Paskutinį kartą sinchronizuota {time}",
     "LearnMoreTab": "Daugiau informacijos rasi mūsų dokumentuose",
     "LimitReached": "Gali prijungti iki {count} įrenginių. Pašalink vieną, kad pridėtum kitą.",
-    "LocationField": "Vieta",
     "ManualStepIphoneOpen": "Atidaryk „Nustatymai“ > „Kontaktai“ > „Paskyros“ > „Pridėti paskyrą“ > „Kita“ > „Pridėti CardDAV paskyrą“.",
     "ManualStepMacEnter": "Pasirink „Rankinis“ ir įvesk šias reikšmes.",
     "ManualStepMacOpen": "Atidaryk „Sistemos nustatymai“ > „Interneto paskyros“ > „Pridėti paskyrą“ > „Pridėti kitą paskyrą“ > „CardDAV paskyra“.",
@@ -138,6 +137,7 @@
     "TabOther": "Kita",
     "ThunderbirdStepAdd": "Atidaryk adresų knygą. Pasirink „Nauja adresų knyga“, tada „Pridėti CardDAV adresų knygą“.",
     "TileTooltip": "Sinchronizuok Bondery kontaktus su telefono ar kompiuterio adresų knyga.",
+    "UrlHostnameField": "URL/Hosto vardas",
     "UserNameField": "Naudotojo vardas",
     "UsernameDescription": "Tai tavo „Bondery“ naudotojo ID.",
     "UsernameField": "Naudotojo vardas",
@@ -245,7 +245,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Import contacts from other apps into Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Vienkartinis importavimas",
     "InstagramImport": {
       "AlreadyExists": "Already exist: {count}",
       "AndMore": "ir dar {count}",

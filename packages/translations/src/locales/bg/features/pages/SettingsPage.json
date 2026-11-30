@@ -95,7 +95,6 @@
     "LastSynced": "Последно синхронизиране: {time}",
     "LearnMoreTab": "Виж допълнителни подробности в нашата документация",
     "LimitReached": "Можеш да свържеш до {count} устройства. Премахни едно, за да добавиш друго.",
-    "LocationField": "Местоположение",
     "ManualStepIphoneOpen": "Отвори „Настройки“ > „Контакти“ > „Акаунти“ > „Добави акаунт“ > „Други“ > „Добави CardDAV акаунт“.",
     "ManualStepMacEnter": "Избери „Ръчно“ и въведи тези стойности.",
     "ManualStepMacOpen": "Отвори „Системни настройки“ > „Интернет акаунти“ > „Добави акаунт“ > „Добави друг акаунт“ > „CardDAV акаунт“.",
@@ -138,6 +137,7 @@
     "TabOther": "Други",
     "ThunderbirdStepAdd": "Отвори Адресната книга. Избери „Нова адресна книга“, след което „Добави адресна книга CardDAV“.",
     "TileTooltip": "Синхронизирай контактите от Bondery с адресната книга на телефона или компютъра си.",
+    "UrlHostnameField": "URL/Име на хост",
     "UserNameField": "Потребителско име",
     "UsernameDescription": "Това е твоят потребителски идентификатор в Bondery.",
     "UsernameField": "Потребителско име",
@@ -253,7 +253,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Импорт контактов из других приложений в Bondery",
-    "ImportSectionTitle": "Импорт",
+    "ImportSectionTitle": "Еднократен импорт",
     "InstagramImport": {
       "AlreadyExists": "Уже существуют: {count}",
       "AndMore": "и още {count}",

@@ -95,7 +95,6 @@
     "LastSynced": "Laatst gesynchroniseerd {time}",
     "LearnMoreTab": "Bekijk meer details in onze documentatie",
     "LimitReached": "Je kunt maximaal {count} apparaten verbinden. Verwijder er een om een ander toe te voegen.",
-    "LocationField": "Locatie",
     "ManualStepIphoneOpen": "Ga naar Instellingen > Contacten > Accounts > Account toevoegen > Overig > CardDAV-account toevoegen.",
     "ManualStepMacEnter": "Kies ‘Handmatig’ en voer deze waarden in.",
     "ManualStepMacOpen": "Ga naar Systeeminstellingen > Internetaccounts > Account toevoegen > Ander account toevoegen > CardDAV-account.",
@@ -138,6 +137,7 @@
     "TabOther": "Overig",
     "ThunderbirdStepAdd": "Open het adresboek. Kies 'Nieuw adresboek' en vervolgens 'CardDAV-adresboek toevoegen'.",
     "TileTooltip": "Synchroniseer Bondery-contacten met het adresboek van je telefoon of computer.",
+    "UrlHostnameField": "URL/hostnaam",
     "UserNameField": "Gebruikersnaam",
     "UsernameDescription": "Dit is je Bondery-gebruikers-ID.",
     "UsernameField": "Gebruikersnaam",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importeer contacten uit andere apps in Bondery",
-    "ImportSectionTitle": "Importeren",
+    "ImportSectionTitle": "Eenmalige import",
     "InstagramImport": {
       "AlreadyExists": "Bestaan al: {count}",
       "AndMore": "en nog {count}",

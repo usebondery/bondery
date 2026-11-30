@@ -95,7 +95,6 @@
     "LastSynced": "Son eşitleme {time}",
     "LearnMoreTab": "Daha fazla ayrıntı için belgelerimize bak",
     "LimitReached": "En fazla {count} cihaz bağlayabilirsin. Yenisini eklemek için birini kaldır.",
-    "LocationField": "Konum",
     "ManualStepIphoneOpen": "Ayarlar > Kişiler > Hesaplar > Hesap Ekle > Diğer > CardDAV Hesabı Ekle seçeneğini aç.",
     "ManualStepMacEnter": "“Manuel” seçeneğini seç ve bu değerleri gir.",
     "ManualStepMacOpen": "Sistem Ayarları > İnternet Hesapları > Hesap Ekle > Diğer Hesap Ekle > CardDAV hesabı seçeneğini aç.",
@@ -138,6 +137,7 @@
     "TabOther": "Diğer",
     "ThunderbirdStepAdd": "Adres Defteri’ni aç. Yeni Adres Defteri’ni seç, ardından CardDAV Adres Defteri Ekle’yi seç.",
     "TileTooltip": "Bondery kişilerini telefonunun veya bilgisayarının adres defteriyle eşitle.",
+    "UrlHostnameField": "URL/Ana Bilgisayar Adı",
     "UserNameField": "Kullanıcı adı",
     "UsernameDescription": "Bu, Bondery kullanıcı kimliğin.",
     "UsernameField": "Kullanıcı adı",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Import contacts from other apps into Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Tek seferlik içe aktarma",
     "InstagramImport": {
       "AlreadyExists": "Already exist: {count}",
       "AndMore": "ve {count} tane daha",

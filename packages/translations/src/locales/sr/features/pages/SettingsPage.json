@@ -95,7 +95,6 @@
     "LastSynced": "Poslednja sinhronizacija {time}",
     "LearnMoreTab": "Pogledaj dodatne detalje u našoj dokumentaciji",
     "LimitReached": "Možeš da povežeš do {count} uređaja. Ukloni jedan da bi dodao drugi.",
-    "LocationField": "Lokacija",
     "ManualStepIphoneOpen": "Otvori Podešavanja > Kontakti > Nalozi > Dodaj nalog > Ostalo > Dodaj CardDAV nalog.",
     "ManualStepMacEnter": "Izaberi „Ručno“ i unesi ove vrednosti.",
     "ManualStepMacOpen": "Otvori Podešavanja sistema > Internet nalozi > Dodaj nalog > Dodaj drugi nalog > CardDAV nalog.",
@@ -138,6 +137,7 @@
     "TabOther": "Drugo",
     "ThunderbirdStepAdd": "Otvori Knjigu adresa. Izaberi „Nova knjiga adresa“, pa „Dodaj CardDAV knjigu adresa“.",
     "TileTooltip": "Sinhronizuj Bondery kontakte sa adresarom na telefonu ili računaru.",
+    "UrlHostnameField": "URL/име домаћина",
     "UserNameField": "Korisničko ime",
     "UsernameDescription": "Ovo je tvoj Bondery korisnički ID.",
     "UsernameField": "Korisničko ime",
@@ -253,7 +253,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Import contacts from other apps into Bondery",
-    "ImportSectionTitle": "Importować",
+    "ImportSectionTitle": "Једнократни увоз",
     "InstagramImport": {
       "AlreadyExists": "Already exist: {count}",
       "AndMore": "i još {count}",

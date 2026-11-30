@@ -95,7 +95,6 @@
     "LastSynced": "Viimeksi synkronoitu {time}",
     "LearnMoreTab": "Katso lisätietoja dokumentaatiostamme",
     "LimitReached": "Voit yhdistää enintään {count} laitetta. Poista yksi, jotta voit lisätä uuden.",
-    "LocationField": "Sijainti",
     "ManualStepIphoneOpen": "Avaa Asetukset > Yhteystiedot > Tilit > Lisää tili > Muu > Lisää CardDAV-tili.",
     "ManualStepMacEnter": "Valitse Manuaalinen ja syötä nämä arvot.",
     "ManualStepMacOpen": "Avaa Järjestelmäasetukset > Internet-tilit > Lisää tili > Lisää muu tili > CardDAV-tili.",
@@ -138,6 +137,7 @@
     "TabOther": "Muu",
     "ThunderbirdStepAdd": "Avaa osoitekirja. Valitse Uusi osoitekirja ja sitten Lisää CardDAV-osoitekirja.",
     "TileTooltip": "Synkronoi Bondery-yhteystiedot puhelimesi tai tietokoneesi osoitekirjaan.",
+    "UrlHostnameField": "URL/isäntänimi",
     "UserNameField": "Käyttäjänimi",
     "UsernameDescription": "Tämä on Bondery-käyttäjätunnuksesi.",
     "UsernameField": "Käyttäjänimi",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Import contacts from other apps into Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Kertaluonteinen tuonti",
     "InstagramImport": {
       "AlreadyExists": "Already exist: {count}",
       "AndMore": "ja {count} muuta",

@@ -95,7 +95,6 @@
     "LastSynced": "Utoljára szinkronizálva: {time}",
     "LearnMoreTab": "További részleteket a dokumentációnkban találsz.",
     "LimitReached": "Legfeljebb {count} eszközt csatlakoztathatsz. Távolíts el egyet egy újabb hozzáadásához.",
-    "LocationField": "Hely",
     "ManualStepIphoneOpen": "Nyisd meg a Beállítások > Névjegyek > Fiókok > Fiók hozzáadása > Egyéb > CardDAV-fiók hozzáadása menüpontot.",
     "ManualStepMacEnter": "Válaszd a „Kézi” lehetőséget, és add meg ezeket az értékeket.",
     "ManualStepMacOpen": "Nyisd meg a Rendszerbeállítások > Internetfiókok > Fiók hozzáadása > Egyéb fiók hozzáadása > CardDAV-fiók menüpontot.",
@@ -138,6 +137,7 @@
     "TabOther": "Egyéb",
     "ThunderbirdStepAdd": "Nyisd meg a Címjegyzéket. Válaszd az Új címjegyzék lehetőséget, majd a CardDAV-címjegyzék hozzáadása lehetőséget.",
     "TileTooltip": "Szinkronizáld a Bondery-névjegyeket a telefonod vagy a számítógéped címjegyzékével.",
+    "UrlHostnameField": "URL/gazdagépnév",
     "UserNameField": "Felhasználónév",
     "UsernameDescription": "Ez a te Bondery felhasználói azonosítód.",
     "UsernameField": "Felhasználónév",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Kapcsolatok importálása más alkalmazásokból a Bonderybe",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Egyszeri import",
     "InstagramImport": {
       "AlreadyExists": "Már létezik: {count}",
       "AndMore": "és további {count}",

@@ -95,7 +95,6 @@
     "LastSynced": "Ultima sincronizare {time}",
     "LearnMoreTab": "Consultă detalii suplimentare în documentația noastră",
     "LimitReached": "Poți conecta cel mult {count} dispozitive. Elimină unul ca să adaugi altul.",
-    "LocationField": "Locație",
     "ManualStepIphoneOpen": "Deschide Setări > Contacte > Conturi > Adăugați un cont > Altele > Adăugați un cont CardDAV.",
     "ManualStepMacEnter": "Alege opțiunea „Manual” și introdu aceste valori.",
     "ManualStepMacOpen": "Deschide Setări sistem > Conturi de internet > Adăugați un cont > Adăugați un alt cont > Cont CardDAV.",
@@ -138,6 +137,7 @@
     "TabOther": "Altele",
     "ThunderbirdStepAdd": "Deschide Agenda de adrese. Alege „Agendă de adrese nouă”, apoi „Adăugați agenda de adrese CardDAV”.",
     "TileTooltip": "Sincronizează contactele Bondery cu agenda telefonului sau a computerului tău.",
+    "UrlHostnameField": "URL/Numele serverului",
     "UserNameField": "Nume de utilizator",
     "UsernameDescription": "Acesta este ID-ul tău de utilizator Bondery.",
     "UsernameField": "Nume de utilizator",
@@ -245,7 +245,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importă contacte din alte aplicații în Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Import unic",
     "InstagramImport": {
       "AlreadyExists": "Există deja: {count}",
       "AndMore": "și încă {count}",

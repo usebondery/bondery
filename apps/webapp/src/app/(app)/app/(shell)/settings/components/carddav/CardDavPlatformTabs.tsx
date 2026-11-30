@@ -35,6 +35,8 @@ type AppleVariant = "iphone_ipad" | "mac";
 
 interface CardDavPlatformTabsProps {
   credentials: CarddavCredentials;
+  /** Cap the tabs block and scroll only the panel area, leaving the tab list fixed. */
+  maxHeight?: string | number;
 }
 
 type CredentialKind = "password" | "url" | "username";
@@ -186,11 +188,11 @@ function AppleTab({
 
   return (
     <Stack gap="md">
-      <NumberedSteps color="blue" steps={profileSteps} />
+      <NumberedSteps steps={profileSteps} />
       <Text fw={500} size="sm">
         {t("ManualTitle")}
       </Text>
-      <NumberedSteps color="blue" steps={manualSteps} />
+      <NumberedSteps steps={manualSteps} />
     </Stack>
   );
 }
@@ -250,7 +252,7 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
     docsStep("bondery.carddav.android"),
   ];
 
-  return <NumberedSteps color="blue" steps={steps} />;
+  return <NumberedSteps steps={steps} />;
 }
 
 function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
@@ -267,7 +269,7 @@ function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
             label={t("UsernameField")}
             value={credentials.username}
           />
-          <CredentialField kind="url" label={t("LocationField")} value={credentials.serverUrl} />
+          <CredentialField kind="url" label={t("UrlHostnameField")} value={credentials.serverUrl} />
           <CredentialField
             kind="password"
             label={t("PasswordField")}
@@ -280,7 +282,7 @@ function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
     docsStep("bondery.carddav.thunderbird"),
   ];
 
-  return <NumberedSteps color="blue" steps={steps} />;
+  return <NumberedSteps steps={steps} />;
 }
 
 function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
@@ -309,14 +311,14 @@ function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
     docsStep("bondery.carddav.other-apps"),
   ];
 
-  return <NumberedSteps color="blue" steps={steps} />;
+  return <NumberedSteps steps={steps} />;
 }
 
 /**
  * One tab per client, each with its own steps and the field names that client shows.
  * Only the open tab is mounted, so the DAVx⁵ link is in the page only while the Android tab is open.
  */
-export function CardDavPlatformTabs({ credentials }: CardDavPlatformTabsProps) {
+export function CardDavPlatformTabs({ credentials, maxHeight }: CardDavPlatformTabsProps) {
   const t = useSettingsPageTranslations("CardDav");
 
   return (
@@ -353,6 +355,7 @@ export function CardDavPlatformTabs({ credentials }: CardDavPlatformTabsProps) {
           value: "other",
         },
       ]}
+      maxHeight={maxHeight}
       osDefault={{
         android: "android",
         ios: "iphone",

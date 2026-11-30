@@ -36,4 +36,24 @@ describe("tabs", () => {
     assert.equal(html.includes("First panel"), true);
     assert.equal(html.includes("Second panel"), false);
   });
+
+  it("scrolls only the panels when maxHeight is set", () => {
+    const html = renderToStaticMarkup(
+      createElement(
+        MantineProvider,
+        null,
+        createElement(Tabs, {
+          items: [{ content: "Panel", label: "One", value: "one" }],
+          maxHeight: "20rem",
+          value: "one",
+        }),
+      ),
+    );
+
+    assert.equal(html.includes("mantine-ScrollArea-root"), true);
+    assert.equal(
+      html.indexOf("mantine-Scroller-root") < html.indexOf("mantine-ScrollArea-root"),
+      true,
+    );
+  });
 });

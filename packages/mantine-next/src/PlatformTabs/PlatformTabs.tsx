@@ -25,6 +25,8 @@ interface PlatformTabsProps {
   /** Tab value to open first. Outranks `osDefault`. */
   defaultValue?: string;
   items: PlatformTabItem[];
+  /** Cap the tabs block and scroll only the panel area. See `Tabs`. */
+  maxHeight?: string | number;
   onChange?: (value: string) => void;
   /** Maps a detected OS to the tab it should open. Applied after mount. */
   osDefault?: PlatformTabOsDefaults;
@@ -54,6 +56,7 @@ function PlatformTabs({
   items,
   onChange,
   osDefault,
+  maxHeight,
   value,
 }: PlatformTabsProps): ReactElement {
   const os = useOs();
@@ -72,7 +75,14 @@ function PlatformTabs({
     onChange?.(next);
   }
 
-  return <Tabs items={items.map(tabItem)} onChange={handleChange} value={activeValue} />;
+  return (
+    <Tabs
+      items={items.map(tabItem)}
+      maxHeight={maxHeight}
+      onChange={handleChange}
+      value={activeValue}
+    />
+  );
 }
 
 export { type PlatformTabItem, PlatformTabs, type PlatformTabsProps };

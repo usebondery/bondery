@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs as MantineTabs, Scroller } from "@mantine/core";
+import { Box, Tabs as MantineTabs, ScrollArea, Scroller } from "@mantine/core";
 import type { ReactElement, ReactNode } from "react";
 
 interface TabItem {
@@ -18,6 +18,12 @@ interface TabsProps {
   items: TabItem[];
   /** Keep inactive panels mounted. Defaults to false, so only the open panel is in the DOM. */
   keepMounted?: boolean;
+  /**
+   * Cap the tabs block at this height. The tab list stays fixed and only the panel area
+   * scrolls inside the remaining height. Short content keeps its natural height. Use it in a
+   * modal body that must not grow a second scrollbar of its own.
+   */
+  maxHeight?: string | number;
   onChange?: (value: string) => void;
   /** Controlled tab value. */
   value?: string | null;
@@ -33,9 +39,16 @@ function Tabs({
   defaultValue,
   items,
   keepMounted = false,
+  maxHeight,
   onChange,
   value,
 }: TabsProps): ReactElement {
+  const panels = items.map((item) => (
+    <MantineTabs.Panel key={item.value} pt="md" value={item.value}>
+      {item.content}
+    </MantineTabs.Panel>
+  ));
+  const isHeightCapped = maxHeight !== undefined;
   return (
     <MantineTabs
       classNames={{ list: "appTabsList", tab: "appTabsTab" }}
@@ -46,9 +59,17 @@ function Tabs({
           onChange?.(next);
         }
       }}
+      style={
+        isHeightCapped
+          ? { display: "flex", flexDirection: "column", maxHeight, minHeight: 0 }
+          : undefined
+      }
       value={value}
     >
-      <Scroller classNames={{ content: "appTabsScrollerContent" }}>
+      <Scroller
+        classNames={{ content: "appTabsScrollerContent" }}
+        style={isHeightCapped ? { flexShrink: 0 } : undefined}
+      >
         <MantineTabs.List>
           {items.map((item) => (
             <MantineTabs.Tab key={item.value} leftSection={item.icon} value={item.value}>
@@ -57,11 +78,15 @@ function Tabs({
           ))}
         </MantineTabs.List>
       </Scroller>
-      {items.map((item) => (
-        <MantineTabs.Panel key={item.value} pt="md" value={item.value}>
-          {item.content}
-        </MantineTabs.Panel>
-      ))}
+      {isHeightCapped ? (
+        <Box style={{ display: "flex", flex: "1 1 auto", flexDirection: "column", minHeight: 0 }}>
+          <ScrollArea.Autosize mah="100%" style={{ flex: "1 1 auto", minHeight: 0 }} type="auto">
+            {panels}
+          </ScrollArea.Autosize>
+        </Box>
+      ) : (
+        panels
+      )}
     </MantineTabs>
   );
 }

@@ -2352,7 +2352,6 @@ export type SettingsPageCatalog = {
     LastSynced: string;
     LearnMoreTab: string;
     LimitReached: string;
-    LocationField: string;
     ManualStepIphoneOpen: string;
     ManualStepMacEnter: string;
     ManualStepMacOpen: string;
@@ -2395,6 +2394,7 @@ export type SettingsPageCatalog = {
     TabOther: string;
     ThunderbirdStepAdd: string;
     TileTooltip: string;
+    UrlHostnameField: string;
     UserNameField: string;
     UsernameDescription: string;
     UsernameField: string;

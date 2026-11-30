@@ -95,7 +95,6 @@
     "LastSynced": "Última sincronización {time}",
     "LearnMoreTab": "Echa un vistazo a los detalles adicionales en nuestra documentación",
     "LimitReached": "Puedes conectar hasta {count} dispositivos. Quita uno para añadir otro.",
-    "LocationField": "Ubicación",
     "ManualStepIphoneOpen": "Ve a Ajustes > Contactos > Cuentas > Añadir cuenta > Otros > Añadir cuenta CardDAV.",
     "ManualStepMacEnter": "Elige «Manual» e introduce estos valores.",
     "ManualStepMacOpen": "Ve a Ajustes del sistema > Cuentas de Internet > Añadir cuenta > Añadir otra cuenta > Cuenta CardDAV.",
@@ -138,6 +137,7 @@
     "TabOther": "Otros",
     "ThunderbirdStepAdd": "Abre la Agenda. Elige «Nueva agenda» y, a continuación, «Añadir agenda CardDAV».",
     "TileTooltip": "Sincroniza los contactos de Bondery con la agenda de tu móvil o tu ordenador.",
+    "UrlHostnameField": "URL/Nombre de host",
     "UserNameField": "Nombre de usuario",
     "UsernameDescription": "Este es tu ID de usuario de Bondery.",
     "UsernameField": "Nombre de usuario",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Import contacts from other apps into Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Importación única",
     "InstagramImport": {
       "AlreadyExists": "Already exist: {count}",
       "AndMore": "y {count} más",

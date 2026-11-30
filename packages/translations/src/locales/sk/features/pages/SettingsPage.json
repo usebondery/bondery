@@ -95,7 +95,6 @@
     "LastSynced": "Naposledy synchronizované {time}",
     "LearnMoreTab": "Ďalšie podrobnosti nájdete v našej dokumentácii",
     "LimitReached": "Môžete pripojiť najviac {count} zariadení. Jedno odstráňte a pridajte iné.",
-    "LocationField": "Umiestnenie",
     "ManualStepIphoneOpen": "Otvorte Nastavenia > Kontakty > Účty > Pridať účet > Iné > Pridať účet CardDAV.",
     "ManualStepMacEnter": "Zvoľte možnosť Ručne a zadajte tieto hodnoty.",
     "ManualStepMacOpen": "Otvorte Nastavenia systému > Internetové účty > Pridať účet > Pridať iný účet > Účet CardDAV.",
@@ -138,6 +137,7 @@
     "TabOther": "Iné",
     "ThunderbirdStepAdd": "Otvorte Adresár. Zvoľte Nový adresár a potom Pridať adresár CardDAV.",
     "TileTooltip": "Synchronizujte kontakty z Bondery s adresárom v telefóne alebo v počítači.",
+    "UrlHostnameField": "URL/Názov hostiteľa",
     "UserNameField": "Používateľské meno",
     "UsernameDescription": "Toto je vaše ID používateľa v Bondery.",
     "UsernameField": "Používateľské meno",
@@ -245,7 +245,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importujte kontakty z iných aplikací do Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Jednorazový import",
     "InstagramImport": {
       "AlreadyExists": "Už existuje: {count}",
       "AndMore": "a ďalších {count}",

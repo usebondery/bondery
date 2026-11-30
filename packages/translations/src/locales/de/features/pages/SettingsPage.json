@@ -95,7 +95,6 @@
     "LastSynced": "Zuletzt synchronisiert {time}",
     "LearnMoreTab": "Weitere Details findest du in unserer Dokumentation",
     "LimitReached": "Du kannst bis zu {count} Geräte verbinden. Entferne eines, um ein weiteres hinzuzufügen.",
-    "LocationField": "Adresse",
     "ManualStepIphoneOpen": "Öffne „Einstellungen“ > „Kontakte“ > „Konten“ > „Konto hinzufügen“ > „Sonstiges“ > „CardDAV-Konto hinzufügen“.",
     "ManualStepMacEnter": "Wähle „Manuell“ und gib diese Werte ein.",
     "ManualStepMacOpen": "Öffne „Systemeinstellungen“ > „Internetkonten“ > „Konto hinzufügen“ > „Anderes Konto hinzufügen“ > „CardDAV-Konto“.",
@@ -138,6 +137,7 @@
     "TabOther": "Andere",
     "ThunderbirdStepAdd": "Öffne das Adressbuch. Wähle „Neues Adressbuch“ und dann „CardDAV-Adressbuch hinzufügen“.",
     "TileTooltip": "Synchronisiere Bondery-Kontakte mit dem Adressbuch deines Handys oder Computers.",
+    "UrlHostnameField": "URL/Hostname",
     "UserNameField": "Benutzername",
     "UsernameDescription": "Das ist deine Bondery-Benutzer-ID.",
     "UsernameField": "Benutzername",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importiere Kontakte aus anderen Apps in Bondery",
-    "ImportSectionTitle": "Import",
+    "ImportSectionTitle": "Einmaliger Import",
     "InstagramImport": {
       "AlreadyExists": "Bereits vorhanden: {count}",
       "AndMore": "und {count} weitere",

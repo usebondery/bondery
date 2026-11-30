@@ -17,9 +17,11 @@ last_updated: 2026-11-29
 ### 🔄 Changed
 
 - Webapp, Website: the underline rails now share one rounded style across the app tabs, the docs table of contents and dividers, and hovering a tab matches the table-of-contents hover.
+- Webapp: the Settings → Data management import section is now titled "One-time import", which sets it apart from ongoing CardDAV sync. The Thunderbird CardDAV setup field is also labeled "URL/Hostname", the name Thunderbird gives it.
 
 ### 🐛 Fixed
 
+- Webapp: in the CardDAV device setup, the app tabs (iPhone, Mac, Android, Thunderbird, other apps) now stay in place while only the selected app's instructions scroll. Before, the whole modal scrolled sideways on narrow windows.
 - Webapp: import tiles no longer clip logo artwork at the corners (the ProtonMail icon was cut off), and the LinkedIn and Instagram import tiles now use the real app icons instead of generic glyphs.
 - Webapp: the API key and MCP server dialogs show secrets and URLs in a masked copyable field with a show/hide toggle instead of a plaintext code block, and the API key dialog is wider.
 - Mobile app: it could miss a change when two edits to the same account were saved at the same moment. It now receives every change.

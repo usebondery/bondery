@@ -95,7 +95,6 @@
     "LastSynced": "Viimati sünkroonitud {time}",
     "LearnMoreTab": "Lisateavet leiad meie dokumentatsioonist",
     "LimitReached": "Saad ühendada kuni {count} seadet. Eemalda üks, et lisada uus.",
-    "LocationField": "Asukoht",
     "ManualStepIphoneOpen": "Ava Seaded > Kontaktid > Kontod > Lisa konto > Muu > Lisa CardDAV-konto.",
     "ManualStepMacEnter": "Vali „Käsitsi” ja sisesta need väärtused.",
     "ManualStepMacOpen": "Ava Süsteemi seaded > Internetikontod > Lisa konto > Lisa muu konto > CardDAV-konto.",
@@ -138,6 +137,7 @@
     "TabOther": "Muu",
     "ThunderbirdStepAdd": "Ava aadressiraamat. Vali „Uus aadressiraamat” ja seejärel „Lisa CardDAV-aadressiraamat”.",
     "TileTooltip": "Sünkrooni Bonderi kontaktid oma telefoni või arvuti aadressiraamatuga.",
+    "UrlHostnameField": "URL/hostinimi",
     "UserNameField": "Kasutajanimi",
     "UsernameDescription": "See on sinu Bondery kasutaja ID.",
     "UsernameField": "Kasutajanimi",
@@ -237,7 +237,7 @@
       "Title": "JSON"
     },
     "ImportContactsDescription": "Impordi kontaktid teistest rakendustest Bondery-sse",
-    "ImportSectionTitle": "Impordi",
+    "ImportSectionTitle": "Ühekordne import",
     "InstagramImport": {
       "AlreadyExists": "Juba olemas: {count}",
       "AndMore": "ja veel {count}",
