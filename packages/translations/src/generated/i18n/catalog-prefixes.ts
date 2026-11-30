@@ -128,7 +128,7 @@ export type PersonTabsPrefix = never;
 
 export type ReminderDigestEmailPrefix = "dateTypes";
 
-export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.VCardImport" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
+export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
 
 export type ShareContactEmailBodyPrefix = "labels";
 

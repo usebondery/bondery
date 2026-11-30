@@ -326,6 +326,7 @@
       "Cancel": "Atcelt",
       "ChooseContactsHint": "Atlasīt, kuras kontaktus vēlies importēt",
       "Continue": "Turpināt",
+      "DetectedNote": "Mēs noteicām {app} eksportu, tāpēc pārslēdzāmies uz {app} importētāju.",
       "DropzoneDescription": "Mēs analizēsim visus kontaktus un sagatavosim importēšanai.",
       "DropzoneTitle": "Nomest .vcf failu šeit",
       "ErrorTitle": "Importēšana neizdevās",
@@ -336,19 +337,13 @@
       "ImportingTitle": "Notiek kontaktu importēšana...",
       "ImportSelected": "Importēt atlasīto ({count})",
       "ImportSuccess": "Importēts: {imported}, izlaists: {skipped}",
-      "InstructionStep1": "iPhone tālrunī: atver lietotni Kontakti, atlasi kontaktus, pieskaries Kopīgot un izvēlies \"Eksportēt vCard\".",
-      "InstructionStep2": "Operētājsistēmā Android: atver lietotni Kontakti, dodies uz Iestatījumi/Eksportēt un saglabā kā .vcf failu",
-      "InstructionStep3": "Pārsūti .vcf failu uz datoru (piem., ar e-pastu, mākoņkrātuvi vai tālruņa koplietošanu).",
-      "InstructionStep4": "Augšupielādēt .vcf failu nākamajā darbībā",
       "InstructionsTitle": "Kā eksportēt kontaktus",
-      "IntroDescription1": "Vari augšupielādēt no tālruņa eksportētās kontaktus kā .vcf (vCard) failu.",
       "IntroDescription2": "Pēc augšupielādes mēs parsējam visas kontaktus un ļaujam tev izvēlēties, kuras no tām importēt.",
       "IntroDescription3": "Augšupielādētie faili tiek izmantoti tikai parsēšanai un netiek glabāti mūsu serverī.",
-      "IntroTitle": "Kā darbojas vCard importēšana",
+      "IntroTitle": "Kā darbojas {app} imports",
       "Invalid": "Nederīgs: {count}",
       "InvalidFile": "Nederīgs fails. Augšupielādēt .vcf (vCard) failu.",
-      "MobileContacts": "Mobilie kontaktus (vcards)",
-      "ModalTitle": "Mobilo kontaktu importēšana",
+      "ModalTitle": "{app} imports",
       "NoContactsFound": "Nav kontaktu, ko priekšskatīt.",
       "NoContactsMatchSearch": "Tāds kontakts nav atrasts.",
       "NoContactsSelected": "Atlasīt vismaz vienu kontaktu, ko importēt.",
@@ -358,9 +353,56 @@
       "ProcessingContacts": "Kontaktu apstrāde",
       "SelectVcfFile": "Atlasīt .vcf failu",
       "SkipLabel": "Jau Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Augšupielādē kontaktus, ko eksportēji no iCloud.",
+          "Step1": "iPhone ieslēdz Kontaktus sadaļā Iestatījumi → tavs vārds → iCloud.",
+          "Step2": "Datorā atver icloud.com/contacts un piesakies.",
+          "Step3": "Atlasī visus kontaktus (Ctrl+A vai Cmd+A).",
+          "Step4": "Noklikšķini uz zobrata ikonas un tad Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Augšupielādē kontaktus, ko no Google Contacts eksportēji kā vCard.",
+          "Step1": "Atver contacts.google.com.",
+          "Step2": "Kreisajā izvēlnē noklikšķini uz Export.",
+          "Step3": "Izvēlies „vCard (for iOS Contacts)“ un noklikšķini Export. Neizvēlies CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Augšupielādē kontaktus, ko lejupielādēji no Nextcloud adrešu grāmatas.",
+          "Step1": "Nextcloud atver Contacts lietotni.",
+          "Step2": "Noklikšķini uz izvēlnes „⋯“ blakus adrešu grāmatai.",
+          "Step3": "Noklikšķini uz Download. Nextcloud saglabā .vcf failu.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Augšupielādē .vcf failu no jebkuras kontaktu lietotnes.",
+          "Step1": "iPhone tālrunī: atver lietotni Kontakti, atlasi kontaktus, pieskaries Kopīgot un izvēlies \"Eksportēt vCard\".",
+          "Step2": "Operētājsistēmā Android: atver lietotni Kontakti, dodies uz Iestatījumi/Eksportēt un saglabā kā .vcf failu",
+          "Step3": "Pārsūti .vcf failu uz datoru (piem., ar e-pastu, mākoņkrātuvi vai tālruņa koplietošanu).",
+          "Title": "Importēt no citas lietotnes"
+        },
+        "proton": {
+          "Description": "Augšupielādē kontaktus, ko eksportēji no Proton Mail.",
+          "Step1": "Atver Proton Mail un dodies uz Contacts.",
+          "Step2": "Atver Settings un tad Import/Export.",
+          "Step3": "Izvēlies Export contacts. Proton saglabā .vcf failu.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Augšupielādē kontaktus, ko eksportēji no Samsung Contacts.",
+          "Step1": "Samsung tālrunī atver Contacts lietotni.",
+          "Step2": "Atver izvēlni un tad Manage contacts.",
+          "Step3": "Pieskaries Import or export contacts un tad Export.",
+          "Step4": "Saglabā failu un pārvieto .vcf uz datoru.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Importēšana pabeigta",
       "Total": "Kopā: {count}",
       "TotalLabel": "Kopā",
+      "UploadStep": "Augšupielādēt .vcf failu nākamajā darbībā",
       "Valid": "Derīgs: {count}",
       "WillAddLabel": "Pievienosim"
     }

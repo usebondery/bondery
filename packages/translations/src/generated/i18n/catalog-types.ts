@@ -2571,6 +2571,7 @@ export type SettingsPageCatalog = {
       Cancel: string;
       ChooseContactsHint: string;
       Continue: string;
+      DetectedNote: string;
       DropzoneDescription: string;
       DropzoneTitle: string;
       ErrorTitle: string;
@@ -2581,18 +2582,12 @@ export type SettingsPageCatalog = {
       ImportingTitle: string;
       ImportSelected: string;
       ImportSuccess: string;
-      InstructionStep1: string;
-      InstructionStep2: string;
-      InstructionStep3: string;
-      InstructionStep4: string;
       InstructionsTitle: string;
-      IntroDescription1: string;
       IntroDescription2: string;
       IntroDescription3: string;
       IntroTitle: string;
       Invalid: string;
       InvalidFile: string;
-      MobileContacts: string;
       ModalTitle: string;
       NoContactsFound: string;
       NoContactsMatchSearch: string;
@@ -2603,9 +2598,56 @@ export type SettingsPageCatalog = {
       ProcessingContacts: string;
       SelectVcfFile: string;
       SkipLabel: string;
+      Sources: {
+        apple: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Step4: string;
+          Title: string;
+        };
+        google: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+        nextcloud: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+        other: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+        proton: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+        samsung: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Step4: string;
+          Title: string;
+        };
+      };
       SuccessTitle: string;
       Total: string;
       TotalLabel: string;
+      UploadStep: string;
       Valid: string;
       WillAddLabel: string;
     };

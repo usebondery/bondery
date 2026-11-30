@@ -318,6 +318,7 @@
       "Cancel": "Annuleren",
       "ChooseContactsHint": "Kies welke contacten je wilt importeren",
       "Continue": "Doorgaan",
+      "DetectedNote": "We hebben een {app}-export herkend, dus schakelden we over naar de {app}-importeur.",
       "DropzoneDescription": "We parse all contacts and prepare them for import.",
       "DropzoneTitle": "Sleep het .vcf-bestand hierheen",
       "ErrorTitle": "Import mislukt",
@@ -328,19 +329,13 @@
       "ImportingTitle": "Contacten importeren...",
       "ImportSelected": "Geselecteerde importeren ({count})",
       "ImportSuccess": "Geïmporteerd: {imported}, overgeslagen: {skipped}",
-      "InstructionStep1": "Op iPhone: open Contacten, selecteer contacten, tik op Delen en kies \"vCard exporteren\"",
-      "InstructionStep2": "Op Android: open Contacten, ga naar Instellingen/Exporteren en sla op als .vcf-bestand",
-      "InstructionStep3": "Zet het .vcf-bestand op je computer (bijv. via e-mail, cloudopslag, telefoon delen...)",
-      "InstructionStep4": "Upload het .vcf-bestand in de volgende stap",
       "InstructionsTitle": "Contacten exporteren",
-      "IntroDescription1": "Je kunt contacten die vanaf je telefoon zijn geëxporteerd uploaden als .vcf-bestand (vCard).",
       "IntroDescription2": "Na upload parsen we alle contacten en laat je kiezen welke je importeert.",
       "IntroDescription3": "Geüploade bestanden worden alleen gebruikt om te parsen en worden niet op onze server opgeslagen.",
-      "IntroTitle": "Zo werkt vCard-import",
+      "IntroTitle": "Hoe import uit {app} werkt",
       "Invalid": "Ongeldig: {count}",
       "InvalidFile": "Ongeldig bestand. Upload een .vcf-bestand (vCard).",
-      "MobileContacts": "Mobiele contacten (vCards)",
-      "ModalTitle": "Import mobiele contacten",
+      "ModalTitle": "{app}-import",
       "NoContactsFound": "Geen contacten om te bekijken.",
       "NoContactsMatchSearch": "Geen zo'n contact gevonden.",
       "NoContactsSelected": "Selecteer minstens één contact om te importeren.",
@@ -350,9 +345,56 @@
       "ProcessingContacts": "Contacten verwerken",
       "SelectVcfFile": ".vcf-bestand kiezen",
       "SkipLabel": "Al in Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Upload contacten die je uit iCloud hebt geëxporteerd.",
+          "Step1": "Zet op je iPhone Contacten aan in Instellingen → jouw naam → iCloud.",
+          "Step2": "Open op de computer icloud.com/contacts en log in.",
+          "Step3": "Selecteer alle contacten (Ctrl+A of Cmd+A).",
+          "Step4": "Klik op het tandwiel en daarna op Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Upload contacten die je uit Google Contacts als vCard hebt geëxporteerd.",
+          "Step1": "Open contacts.google.com.",
+          "Step2": "Klik op Export in het linkermenu.",
+          "Step3": "Kies „vCard (for iOS Contacts)“ en klik op Export. Kies geen CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Upload contacten die je uit een Nextcloud-adresboek hebt gedownload.",
+          "Step1": "Open de Contacts-app in Nextcloud.",
+          "Step2": "Klik op het menu „⋯“ naast het adresboek.",
+          "Step3": "Klik op Download. Nextcloud slaat een .vcf-bestand op.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Upload een .vcf-bestand uit een willekeurige contacten-app.",
+          "Step1": "Op iPhone: open Contacten, selecteer contacten, tik op Delen en kies \"vCard exporteren\"",
+          "Step2": "Op Android: open Contacten, ga naar Instellingen/Exporteren en sla op als .vcf-bestand",
+          "Step3": "Zet het .vcf-bestand op je computer (bijv. via e-mail, cloudopslag, telefoon delen...)",
+          "Title": "Importeren uit een andere app"
+        },
+        "proton": {
+          "Description": "Upload contacten die je uit Proton Mail hebt geëxporteerd.",
+          "Step1": "Open Proton Mail en ga naar Contacts.",
+          "Step2": "Open Settings en daarna Import/Export.",
+          "Step3": "Kies Export contacts. Proton slaat een .vcf-bestand op.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Upload contacten die je uit de Samsung Contacts-app hebt geëxporteerd.",
+          "Step1": "Open de Contacts-app op je Samsung-telefoon.",
+          "Step2": "Open het menu en daarna Manage contacts.",
+          "Step3": "Tik op Import or export contacts en daarna Export.",
+          "Step4": "Bewaar het bestand en zet het .vcf-bestand op de computer.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import voltooid",
       "Total": "Totaal: {count}",
       "TotalLabel": "Totaal",
+      "UploadStep": "Upload het .vcf-bestand in de volgende stap",
       "Valid": "Geldig: {count}",
       "WillAddLabel": "Wordt toegevoegd"
     }

@@ -326,6 +326,7 @@
       "Cancel": "Cancel",
       "ChooseContactsHint": "Choose which contacts you want to import",
       "Continue": "Continue",
+      "DetectedNote": "Aptikome {app} eksportą, todėl perjungėme į {app} importuotoją.",
       "DropzoneDescription": "We will parse all contacts and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
       "ErrorTitle": "Import failed",
@@ -336,19 +337,13 @@
       "ImportingTitle": "Importing contacts...",
       "ImportSelected": "Import selected ({count})",
       "ImportSuccess": "Imported: {imported}, skipped: {skipped}",
-      "InstructionStep1": "On iPhone: Open Contacts app, select contacts, tap Share and choose \"Export vCard\"",
-      "InstructionStep2": "On Android: Open Contacts app, go to Nustatymai/Export and save as .vcf file",
-      "InstructionStep3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
-      "InstructionStep4": "Upload the .vcf file in the next step",
       "InstructionsTitle": "How to export contacts",
-      "IntroDescription1": "You can upload contacts exported from your phone as a .vcf (vCard) file.",
       "IntroDescription2": "After upload, we parse all contacts and let you choose which ones to import.",
       "IntroDescription3": "Uploaded files are only used for parsing and are not stored on our server.",
-      "IntroTitle": "How vCard import works",
+      "IntroTitle": "Kaip veikia {app} importas",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
-      "MobileContacts": "Mobile contacts (vcards)",
-      "ModalTitle": "Mobile contacts import",
+      "ModalTitle": "{app} importas",
       "NoContactsFound": "No contacts to preview.",
       "NoContactsMatchSearch": "No such contact found.",
       "NoContactsSelected": "Select at least one contact to import.",
@@ -358,9 +353,56 @@
       "ProcessingContacts": "Processing contacts",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Įkelkite kontaktus, kuriuos eksportavote iš iCloud.",
+          "Step1": "iPhone įjunkite Kontaktus: Nustatymai → jūsų vardas → iCloud.",
+          "Step2": "Kompiuteryje atidarykite icloud.com/contacts ir prisijunkite.",
+          "Step3": "Pažymėkite visus kontaktus (Ctrl+A arba Cmd+A).",
+          "Step4": "Spustelėkite krumpliaračio piktogramą, tada Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Įkelkite kontaktus, kuriuos iš Google Contacts eksportavote kaip vCard.",
+          "Step1": "Atidarykite contacts.google.com.",
+          "Step2": "Kairiajame meniu spustelėkite Export.",
+          "Step3": "Pasirinkite „vCard (for iOS Contacts)“ ir spustelėkite Export. Nerenkite CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Įkelkite kontaktus, kuriuos atsisiuntėte iš Nextcloud adresų knygos.",
+          "Step1": "Nextcloud atidarykite Contacts programą.",
+          "Step2": "Spustelėkite meniu „⋯“ šalia adresų knygos.",
+          "Step3": "Spustelėkite Download. Nextcloud įrašo .vcf failą.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Įkelkite .vcf failą iš bet kurios kontaktų programos.",
+          "Step1": "On iPhone: Open Contacts app, select contacts, tap Share and choose \"Export vCard\"",
+          "Step2": "On Android: Open Contacts app, go to Nustatymai/Export and save as .vcf file",
+          "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
+          "Title": "Importuoti iš kitos programos"
+        },
+        "proton": {
+          "Description": "Įkelkite kontaktus, kuriuos eksportavote iš Proton Mail.",
+          "Step1": "Atidarykite Proton Mail ir eikite į Contacts.",
+          "Step2": "Atidarykite Settings, tada Import/Export.",
+          "Step3": "Pasirinkite Export contacts. Proton įrašo .vcf failą.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Įkelkite kontaktus, kuriuos eksportavote iš Samsung Contacts.",
+          "Step1": "Samsung telefone atidarykite Contacts programą.",
+          "Step2": "Atidarykite meniu, tada Manage contacts.",
+          "Step3": "Bakstelėkite Import or export contacts, tada Export.",
+          "Step4": "Įrašykite failą ir perkelkite .vcf į kompiuterį.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
+      "UploadStep": "Upload the .vcf file in the next step",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

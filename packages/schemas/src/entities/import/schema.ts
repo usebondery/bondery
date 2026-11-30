@@ -26,11 +26,14 @@ import type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  VCardDialect,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
+  VCardSourceId,
 } from "./types.js";
+import { VCARD_SOURCE_IDS } from "./vcard-source.js";
 
 const vcardPreparedPhoneSchema = z.object({
   preferred: z.boolean().describe("True when this is the contact's primary phone number"),
@@ -268,8 +271,29 @@ export const vcardPreparedContactSchema = z.object({
   whatsapp: z.string().nullable().describe("WhatsApp number"),
 }) satisfies z.ZodType<VCardPreparedContact>;
 
+export const vcardSourceIdSchema = z
+  .enum(VCARD_SOURCE_IDS)
+  .describe(
+    "Contact app the vCard was exported from, or `other` for a generic import",
+  ) satisfies z.ZodType<VCardSourceId>;
+
+export const vcardDialectSchema = z.object({
+  encoding: z
+    .string()
+    .nullable()
+    .describe("Declared ENCODING parameter from the file, or null when none is set"),
+  version: z
+    .string()
+    .nullable()
+    .describe("vCard VERSION of the upload, or null when cards disagree"),
+}) satisfies z.ZodType<VCardDialect>;
+
 export const vcardParseResponseSchema = z.object({
   contacts: z.array(vcardPreparedContactSchema).describe("Prepared contacts from the vCard file"),
+  detectedSource: vcardSourceIdSchema
+    .nullable()
+    .describe("Detected contact app, or null when the file is mixed or unknown"),
+  dialect: vcardDialectSchema.describe("vCard version and encoding observed in the file"),
   invalidCount: z.number().describe("Number of rows that cannot be imported"),
   totalCount: z.number().describe("Total rows in the file"),
   validCount: z.number().describe("Number of rows that can be imported"),

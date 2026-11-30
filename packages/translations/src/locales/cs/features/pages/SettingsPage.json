@@ -326,6 +326,7 @@
       "Cancel": "Zrušit",
       "ChooseContactsHint": "Vyberte, které kontakty chcete importovat",
       "Continue": "Pokračovat",
+      "DetectedNote": "Rozpoznali jsme export z {app}, proto jsme přepnuli na importér {app}.",
       "DropzoneDescription": "Zpracujeme všechny kontakty a připravíme je k importu.",
       "DropzoneTitle": "Přetáhněte .vcf soubor sem",
       "ErrorTitle": "Import selhal",
@@ -336,19 +337,13 @@
       "ImportingTitle": "Importuji kontakty...",
       "ImportSelected": "Importovat vybrané ({count})",
       "ImportSuccess": "Importováno: {imported}, přeskočeno: {skipped}",
-      "InstructionStep1": "Na iPhone: Otevřete Kontakty, vyberte kontakty, klepněte na Sdílet a zvolte \"Exportovat vCard\"",
-      "InstructionStep2": "Na Androidu: Otevřete Kontakty, přejděte do Nastavení/Export a uložte jako .vcf soubor",
-      "InstructionStep3": "Přeneste .vcf soubor do počítače (např. e-mailem, přes cloud nebo kabelem)",
-      "InstructionStep4": "V dalším kroku soubor .vcf nahrajte",
       "InstructionsTitle": "Jak exportovat kontakty",
-      "IntroDescription1": "Můžete nahrát kontakty exportované z telefonu jako .vcf (vCard) soubor.",
       "IntroDescription2": "Po nahrání zpracujeme všechny kontakty a necháme vás vybrat, které chcete importovat.",
       "IntroDescription3": "Nahrávané soubory slouží pouze ke zpracování a na serveru je neukládáme.",
-      "IntroTitle": "Jak funguje import vCard",
+      "IntroTitle": "Jak funguje import z {app}",
       "Invalid": "Neplatné: {count}",
       "InvalidFile": "Neplatný soubor. Nahrajte .vcf (vCard) soubor.",
-      "MobileContacts": "Mobilní kontakty (vCard)",
-      "ModalTitle": "Import mobilních kontaktů",
+      "ModalTitle": "Import z {app}",
       "NoContactsFound": "Žádné kontakty k náhledu.",
       "NoContactsMatchSearch": "Žádný takový kontakt nenalezen.",
       "NoContactsSelected": "Vyberte alespoň jeden kontakt k importu.",
@@ -358,9 +353,56 @@
       "ProcessingContacts": "Zpracovávám kontakty",
       "SelectVcfFile": "Vybrat .vcf soubor",
       "SkipLabel": "Už v Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Nahrajte kontakty, které jste exportovali z iCloudu.",
+          "Step1": "Na iPhonu zapněte Kontakty v Nastavení → vaše jméno → iCloud.",
+          "Step2": "Na počítači otevřete icloud.com/contacts a přihlaste se.",
+          "Step3": "Vyberte všechny kontakty (Ctrl+A nebo Cmd+A).",
+          "Step4": "Klikněte na ikonu ozubeného kola a pak Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Nahrajte kontakty, které jste z Google Contacts exportovali jako vCard.",
+          "Step1": "Otevřete contacts.google.com.",
+          "Step2": "Klikněte na Export v levém menu.",
+          "Step3": "Zvolte „vCard (for iOS Contacts)“ a klikněte na Export. Nevolte CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Nahrajte kontakty stažené z adresáře Nextcloud.",
+          "Step1": "Otevřete aplikaci Contacts v Nextcloudu.",
+          "Step2": "Klikněte na menu „⋯“ vedle adresáře.",
+          "Step3": "Klikněte na Download. Nextcloud uloží soubor .vcf.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Nahrajte soubor .vcf z libovolné aplikace kontaktů.",
+          "Step1": "Na iPhone: Otevřete Kontakty, vyberte kontakty, klepněte na Sdílet a zvolte \"Exportovat vCard\"",
+          "Step2": "Na Androidu: Otevřete Kontakty, přejděte do Nastavení/Export a uložte jako .vcf soubor",
+          "Step3": "Přeneste .vcf soubor do počítače (např. e-mailem, přes cloud nebo kabelem)",
+          "Title": "Import z jiné aplikace"
+        },
+        "proton": {
+          "Description": "Nahrajte kontakty, které jste exportovali z Proton Mailu.",
+          "Step1": "Otevřete Proton Mail a přejděte na Contacts.",
+          "Step2": "Otevřete Settings a pak Import/Export.",
+          "Step3": "Zvolte Export contacts. Proton uloží soubor .vcf.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Nahrajte kontakty, které jste exportovali z aplikace Samsung Contacts.",
+          "Step1": "Otevřete aplikaci Contacts na telefonu Samsung.",
+          "Step2": "Otevřete menu a pak Manage contacts.",
+          "Step3": "Klepněte na Import or export contacts a pak Export.",
+          "Step4": "Soubor uložte a přesuňte ho do počítače.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import dokončen",
       "Total": "Celkem: {count}",
       "TotalLabel": "Celkem",
+      "UploadStep": "V dalším kroku soubor .vcf nahrajte",
       "Valid": "Platné: {count}",
       "WillAddLabel": "Přidáme"
     }

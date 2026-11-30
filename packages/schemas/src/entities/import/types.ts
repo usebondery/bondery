@@ -1,6 +1,9 @@
 import type { ChannelType } from "#primitives/channel/types.js";
 import type { Contact } from "../contact/types.js";
 import type { ImportantDateType } from "../important-date/types.js";
+import type { VCardSourceId } from "./vcard-source.js";
+
+export type { VCardSourceId };
 
 export interface ScrapedWorkHistoryEntry {
   companyLinkedinId?: string;
@@ -197,8 +200,15 @@ export interface VCardPreparedImportantDate {
   type: ImportantDateType;
 }
 
+export interface VCardDialect {
+  encoding: string | null;
+  version: string | null;
+}
+
 export interface VCardParseResponse {
   contacts: VCardPreparedContact[];
+  detectedSource: VCardSourceId | null;
+  dialect: VCardDialect;
   invalidCount: number;
   totalCount: number;
   validCount: number;

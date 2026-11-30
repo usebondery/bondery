@@ -15,10 +15,12 @@ export {
   redirectResponseSchema,
   scrapedEducationEntrySchema,
   scrapedWorkHistoryEntrySchema,
+  vcardDialectSchema,
   vcardImportCommitRequestSchema,
   vcardImportCommitResponseSchema,
   vcardParseResponseSchema,
   vcardPreparedContactSchema,
+  vcardSourceIdSchema,
 } from "./schema.js";
 export type {
   EnrichContactRequest,
@@ -37,8 +39,11 @@ export type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  VCardDialect,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
 } from "./types.js";
+export type { VCardSourceId } from "./vcard-source.js";
+export { VCARD_SOURCE_IDS } from "./vcard-source.js";

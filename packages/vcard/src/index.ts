@@ -22,3 +22,11 @@ export type {
 } from "#model.js";
 export { parseVCard, parseVCards } from "#parse.js";
 export { serializeVCard } from "#serialize.js";
+export type {
+  DetectableVCardSourceId,
+  DetectVCardSourceResult,
+  VCardQuirk,
+  VCardSourceProfile,
+  VCardVersion,
+} from "#sources/index.js";
+export { detectVCardSource, VCARD_SOURCE_PROFILES } from "#sources/index.js";

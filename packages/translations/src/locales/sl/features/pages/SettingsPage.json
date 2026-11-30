@@ -334,6 +334,7 @@
       "Cancel": "Prekliči",
       "ChooseContactsHint": "Choose which stiki you want to import",
       "Continue": "Nadaljuj",
+      "DetectedNote": "Zaznali smo izvoz {app}, zato smo preklopili na uvoznik {app}.",
       "DropzoneDescription": "We will parse all stiki and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
       "ErrorTitle": "Import failed",
@@ -344,19 +345,13 @@
       "ImportingTitle": "Importing stiki...",
       "ImportSelected": "Import selected ({count})",
       "ImportSuccess": "Imported: {imported}, skipped: {skipped}",
-      "InstructionStep1": "On iPhone: Open stiki app, select stiki, tap Share and choose \"Export vCard\"",
-      "InstructionStep2": "On Android: Open stiki app, go to nastavitve/Export and save as .vcf file",
-      "InstructionStep3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
-      "InstructionStep4": "Upload the .vcf file in the next sip",
       "InstructionsTitle": "How to export stiki",
-      "IntroDescription1": "You can upload stiki exported from your phone as a .vcf (vCard) file.",
       "IntroDescription2": "After upload, we parse all stiki and let you choose which ones to import.",
       "IntroDescription3": "Uploaded files are only used for parsing and are not stored on our server.",
-      "IntroTitle": "How vCard import works",
+      "IntroTitle": "Kako deluje uvoz iz {app}",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
-      "MobileContacts": "Mobile stiki (vcards)",
-      "ModalTitle": "Mobile stiki import",
+      "ModalTitle": "Uvoz iz {app}",
       "NoContactsFound": "No stiki to preview.",
       "NoContactsMatchSearch": "No such stik found.",
       "NoContactsSelected": "Select at least one stik to import.",
@@ -366,9 +361,56 @@
       "ProcessingContacts": "Processing stiki",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Naloži stike, ki si jih izvozil iz iClouda.",
+          "Step1": "Na iPhonu vklopi Stike v Nastavitve → tvoje ime → iCloud.",
+          "Step2": "Na računalniku odpri icloud.com/contacts in se prijavi.",
+          "Step3": "Izberi vse stike (Ctrl+A ali Cmd+A).",
+          "Step4": "Klikni ikono zobnika in nato Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Naloži stike, ki si jih iz Google Contactsa izvozil kot vCard.",
+          "Step1": "Odpri contacts.google.com.",
+          "Step2": "Klikni Export v levem meniju.",
+          "Step3": "Izberi „vCard (for iOS Contacts)“ in klikni Export. Ne izberi CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Naloži stike, ki si jih prenesel iz Nextcloudovega imenika.",
+          "Step1": "Odpri aplikacijo Contacts v Nextcloudu.",
+          "Step2": "Klikni meni „⋯“ poleg imenika.",
+          "Step3": "Klikni Download. Nextcloud shrani datoteko .vcf.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Naloži datoteko .vcf iz katere koli aplikacije za stike.",
+          "Step1": "On iPhone: Open stiki app, select stiki, tap Share and choose \"Export vCard\"",
+          "Step2": "On Android: Open stiki app, go to nastavitve/Export and save as .vcf file",
+          "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
+          "Title": "Uvoz iz druge aplikacije"
+        },
+        "proton": {
+          "Description": "Naloži stike, ki si jih izvozil iz Proton Maila.",
+          "Step1": "Odpri Proton Mail in pojdi na Contacts.",
+          "Step2": "Odpri Settings, nato Import/Export.",
+          "Step3": "Izberi Export contacts. Proton shrani datoteko .vcf.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Naloži stike, ki si jih izvozil iz aplikacije Samsung Contacts.",
+          "Step1": "Odpri aplikacijo Contacts na telefonu Samsung.",
+          "Step2": "Odpri meni, nato Manage contacts.",
+          "Step3": "Tapni Import or export contacts, nato Export.",
+          "Step4": "Shrani datoteko in jo prestavi na računalnik.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
+      "UploadStep": "Upload the .vcf file in the next sip",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

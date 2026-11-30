@@ -379,6 +379,8 @@ export const EXAMPLE_INSTAGRAM_IMPORT_COMMIT_RESPONSE = {
 
 export const EXAMPLE_VCARD_PARSE_RESPONSE = {
   contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
+  detectedSource: "google" as const,
+  dialect: { encoding: null, version: "2.1" },
   invalidCount: 0,
   totalCount: 1,
   validCount: 1,
