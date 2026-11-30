@@ -1,5 +1,7 @@
 import { createTheme, type MantineThemeOverride } from "@mantine/core";
 
+const defaultTimingFunction = "ease-out";
+
 export const bonderyTheme: MantineThemeOverride = createTheme({
   colors: {
     "branding-primary": [
@@ -16,12 +18,31 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
     ],
   },
   components: {
+    ActionBar: {
+      defaultProps: {
+        transitionProps: {
+          duration: 200,
+          timingFunction: defaultTimingFunction,
+          transition: "pop",
+        },
+      },
+    },
     ActionIcon: {
       classNames: { root: "button-scale-effect" },
+    },
+    AppShell: {
+      defaultProps: {
+        transitionTimingFunction: defaultTimingFunction,
+      },
     },
     Avatar: {
       defaultProps: {
         radius: "md",
+      },
+    },
+    Burger: {
+      defaultProps: {
+        transitionTimingFunction: defaultTimingFunction,
       },
     },
     Button: {
@@ -44,6 +65,25 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
     },
     CloseButton: {
       classNames: { root: "button-scale-effect" },
+    },
+    Collapse: {
+      defaultProps: {
+        transitionTimingFunction: defaultTimingFunction,
+      },
+    },
+    Dialog: {
+      defaultProps: {
+        transitionProps: {
+          duration: 200,
+          timingFunction: defaultTimingFunction,
+          transition: "pop-top-right",
+        },
+      },
+    },
+    DrawerRoot: {
+      defaultProps: {
+        transitionProps: { timingFunction: defaultTimingFunction },
+      },
     },
     Input: {
       defaultProps: {
@@ -71,6 +111,15 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         shadow: "md",
       },
     },
+    Modal: {
+      defaultProps: {
+        transitionProps: {
+          duration: 200,
+          timingFunction: defaultTimingFunction,
+          transition: "fade-down",
+        },
+      },
+    },
     NavLink: {
       classNames: { root: "button-scale-effect" },
       styles: {
@@ -92,10 +141,24 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         variant: "filled",
       },
     },
+    Popover: {
+      defaultProps: {
+        transitionProps: {
+          duration: 150,
+          timingFunction: defaultTimingFunction,
+          transition: "fade",
+        },
+      },
+    },
     Progress: {
       defaultProps: {
         radius: "xl",
         transitionDuration: 500,
+      },
+    },
+    RollingNumber: {
+      defaultProps: {
+        timingFunction: defaultTimingFunction,
       },
     },
     ScrollArea: {
@@ -108,6 +171,11 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
       defaultProps: {
         offsetScrollbars: true,
         scrollbarSize: 12,
+      },
+    },
+    SegmentedControl: {
+      defaultProps: {
+        transitionTimingFunction: defaultTimingFunction,
       },
     },
     Select: {
@@ -139,6 +207,11 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
       defaultProps: {
         maw: 300,
         multiline: true,
+        transitionProps: {
+          duration: 100,
+          timingFunction: defaultTimingFunction,
+          transition: "fade",
+        },
         w: "auto",
         withArrow: true,
       },

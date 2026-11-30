@@ -284,7 +284,6 @@ export function AppShellWrapper({
             padding={0}
             style={{ overflow: "hidden" }}
             transitionDuration={isResizing ? 0 : 250}
-            transitionTimingFunction="ease"
           >
             <AppShellMobileHeader
               menuOpened={mobileNavOpened}
