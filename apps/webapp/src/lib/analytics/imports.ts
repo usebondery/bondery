@@ -1,7 +1,7 @@
 import type { VCardSourceId } from "@bondery/schemas";
 import { captureEvent } from "./client";
 
-export type ImportSource = "bondery_export" | "instagram" | "linkedin" | "vcard";
+export type ImportSource = "bondery_export" | "instagram" | "linkedin" | "thunderbird" | "vcard";
 
 export function captureImportComplete(
   importSource: ImportSource,

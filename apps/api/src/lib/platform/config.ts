@@ -64,6 +64,7 @@ export const UPLOAD_LIMITS = {
   image: AVATAR_UPLOAD.maxFileSize,
   instagramExport: LARGE_IMPORT_MIB * BYTES_PER_MIB,
   linkedinCsv: LARGE_IMPORT_MIB * BYTES_PER_MIB,
+  thunderbirdCsv: LARGE_IMPORT_MIB * BYTES_PER_MIB,
   vcard: LARGE_IMPORT_MIB * BYTES_PER_MIB,
 } as const;
 

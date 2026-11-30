@@ -21,6 +21,7 @@ import { LinkedInImportSection } from "./LinkedInImportSection";
 import { LogoutSection } from "./LogoutSection";
 import { ProductAnalyticsSection } from "./ProductAnalyticsSection";
 import { SettingsSection } from "./SettingsSection";
+import { ThunderbirdImportSection } from "./ThunderbirdImportSection";
 
 const SECTION_SCROLL_MARGIN = { scrollMarginTop: "var(--mantine-spacing-md)" };
 
@@ -79,6 +80,7 @@ export function DataManagementCard() {
             <ImportSourceTile sourceId="samsung" />
             <ImportSourceTile sourceId="nextcloud" />
             <ImportSourceTile sourceId="apple" />
+            <ThunderbirdImportSection />
             <ImportSourceTile sourceId="other" />
             <BonderyImportSection />
           </TileCardGrid>

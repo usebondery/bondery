@@ -1,13 +1,13 @@
 ---
 title: "Import from data exports"
-description: Bulk import contacts from a Bondery export ZIP, LinkedIn, Instagram, or a vCard dump. Each source adds rows and never deletes existing people.
+description: Bulk import contacts from a Bondery export ZIP, LinkedIn, Instagram, Thunderbird CSV, or a vCard dump. Each source adds rows and never deletes existing people.
 icon: FileImport
-last_updated: 2026-11-28
+last_updated: 2026-11-30
 ---
 
 ## Bondery JSON
 
-Bondery reads three kinds of file on the import cards: a Bondery export ZIP, a LinkedIn or Instagram dump, or a vCard. They are different products. A Bondery ZIP restores your CRM graph. A platform dump creates contacts from another service's file.
+Bondery reads four kinds of file on the import cards: a Bondery export ZIP, a LinkedIn or Instagram dump, a Thunderbird address book CSV, or a vCard. They are different products. A Bondery ZIP restores your CRM graph. A platform dump creates contacts from another service's file.
 
 If you downloaded `bondery-export-YYYY-MM-DD.zip` from Bondery, import it from **Settings → Import → Bondery JSON** (or the command palette **Import data**). The modal first explains how import works; then you drop the ZIP (up to 100 MB). Upload the whole archive. Bondery adds what's new and never deletes existing rows. Your current profile is kept; contact photos in the ZIP are attached only to newly added people, and your profile photo is not replaced.
 
@@ -15,7 +15,7 @@ Servers that still cap ZIP archives at 32 entries reject avatar-rich ZIPs. Upgra
 
 This is not a complete account dump (no chat, billing, or API keys).
 
-This is not LinkedIn, Instagram, or vCard. Use those cards in **Settings → Import** for platform dumps.
+This is not LinkedIn, Instagram, Thunderbird, or vCard. Use those cards in **Settings → Import** for platform dumps.
 
 LinkedIn and Instagram are also available during onboarding.
 
@@ -96,6 +96,14 @@ You can review the classification in the preview step and change individual entr
 4. Click **Import**
 
 The same **Imported / Updated / Skipped** counts are shown after the import. All imported contacts are added to a dedicated **Instagram import** group.
+
+---
+
+## Thunderbird
+
+Settings → Import has a Thunderbird card. Upload the CSV Address Book writes when you export. Bondery adds new people and never deletes contacts you already have.
+
+See [Import from Thunderbird](./import-thunderbird.mdx).
 
 ---
 

@@ -32,6 +32,7 @@ import { geocodeRoutes } from "./geocode/index.js";
 import { groupRoutes } from "./groups/index.js";
 import { instagramImportRoutes } from "./import/instagram/index.js";
 import { linkedInImportRoutes } from "./import/linkedin/index.js";
+import { thunderbirdImportRoutes } from "./import/thunderbird/index.js";
 import { vcardImportRoutes } from "./import/vcard/index.js";
 import { interactionRoutes } from "./interactions/index.js";
 import { mcpRoutes } from "./mcp/index.js";
@@ -110,6 +111,11 @@ const ROUTE_MOUNTS: RouteMount[] = [
     prefix: API_ROUTES.CONTACTS_IMPORT_INSTAGRAM,
   },
   { area: "integration", plugin: vcardImportRoutes, prefix: API_ROUTES.CONTACTS_IMPORT_VCARD },
+  {
+    area: "integration",
+    plugin: thunderbirdImportRoutes,
+    prefix: API_ROUTES.CONTACTS_IMPORT_THUNDERBIRD,
+  },
   { area: "integration", plugin: groupRoutes, prefix: API_ROUTES.GROUPS },
   { area: "integration", plugin: tagRoutes, prefix: API_ROUTES.TAGS },
   { area: "integration", plugin: interactionRoutes, prefix: API_ROUTES.INTERACTIONS },

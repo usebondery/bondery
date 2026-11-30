@@ -6,7 +6,10 @@ import {
   uploadContactAvatarFile,
 } from "../../lib/contacts/avatar-storage.js";
 import { decodeDataUri } from "../../lib/import/decode-data-uri.js";
-import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
+import {
+  assignContactsToDefaultImportGroup,
+  type DefaultImportGroupKey,
+} from "../../lib/import/default-groups.js";
 import { validateImageMagicBytes, validateImageUpload } from "../../lib/platform/config.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { type SyncedWrite, withSyncedWrite } from "../../lib/sync/synced-write.js";
@@ -139,6 +142,7 @@ async function applyPreferredAddresses(
 async function writeContacts(
   sw: SyncedWrite,
   contacts: VCardPreparedContact[],
+  groupKey: DefaultImportGroupKey,
 ): Promise<ContactPersonPair[]> {
   const { db, userId } = sw;
   const now = new Date();
@@ -244,7 +248,7 @@ async function writeContacts(
 
   await assignContactsToDefaultImportGroup(
     sw,
-    "vcard_import",
+    groupKey,
     pairs.map((pair) => pair.personId),
   );
 
@@ -258,9 +262,10 @@ async function writeContacts(
 async function insertContacts(
   ctx: DomainContext,
   contacts: VCardPreparedContact[],
+  groupKey: DefaultImportGroupKey,
 ): Promise<ContactPersonPair[]> {
   try {
-    return await withSyncedWrite(ctx, (sw) => writeContacts(sw, contacts), {
+    return await withSyncedWrite(ctx, (sw) => writeContacts(sw, contacts, groupKey), {
       timeoutMs: VCARD_IMPORT_TRANSACTION_TIMEOUT_MS,
     });
   } catch (error) {
@@ -342,9 +347,11 @@ async function attachAvatars(ctx: DomainContext, pairs: ContactPersonPair[]): Pr
 export async function commitVCardImport(
   ctx: DomainContext,
   rawImportContacts: VCardPreparedContact[],
+  options: { groupKey?: DefaultImportGroupKey } = {},
 ): Promise<VCardImportCommitResponse> {
   const contacts = rawImportContacts.filter((contact) => contact.isValid);
   const skippedCount = rawImportContacts.length - contacts.length;
+  const groupKey = options.groupKey ?? "vcard_import";
 
   if (contacts.length === 0) {
     return {
@@ -353,7 +360,7 @@ export async function commitVCardImport(
     };
   }
 
-  const pairs = await insertContacts(ctx, contacts);
+  const pairs = await insertContacts(ctx, contacts, groupKey);
   await attachAvatars(ctx, pairs);
 
   if (pairs.length > 0) {

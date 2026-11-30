@@ -20,6 +20,7 @@ import { loadTestEnv } from "./load-test-env.js";
 loadTestEnv();
 
 const IMPORT_DIR = new URL("../../../../packages/tests/sample-data/", import.meta.url);
+const THUNDERBIRD_PARSE = "/contacts/import/thunderbird/parse";
 const VCARD_PARSE = "/contacts/import/vcard/parse";
 
 let app: FastifyInstance;
@@ -83,5 +84,20 @@ describe("vCard parse route", () => {
       response.status === 400 || response.status === 401,
       `expected 400 or 401, got ${response.status}`,
     );
+  });
+});
+
+describe("thunderbird parse route", () => {
+  it("rejects an unauthenticated upload with 401 and a catalog error code", async () => {
+    const { body, status } = await upload(
+      THUNDERBIRD_PARSE,
+      await fixture("thunderbird/contacts.csv"),
+      "contacts.csv",
+    );
+
+    assert.equal(status, 401);
+    const payload = body as { error?: { code?: string; request_id?: string } };
+    assert.equal(payload.error?.code, "auth_required");
+    assert.ok(payload.error?.request_id, "an error response must carry a request id");
   });
 });

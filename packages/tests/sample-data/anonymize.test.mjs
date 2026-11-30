@@ -195,6 +195,74 @@ describe("anonymize vcf", () => {
   });
 });
 
+describe("anonymize thunderbird", () => {
+  const HEADER =
+    "First Name,Last Name,Display Name,Nickname,Primary Email,Secondary Email,Screen Name,Work Phone,Home Phone,Fax Number,Pager Number,Mobile Number,Home Address,Home Address 2,Home City,Home State,Home ZipCode,Home Country,Work Address,Work Address 2,Work City,Work State,Work ZipCode,Work Country,Job Title,Department,Organization,Web Page 1,Web Page 2,Birth Year,Birth Month,Birth Day,Custom 1,Custom 2,Custom 3,Custom 4,Notes";
+  const FILLED =
+    'Person,Real,"Person Real",Nick,real@real.corp,second@real.corp,realscreen,+15551234567,,fax,pager,+15557654321,1 Real Street,Unit 2,RealCity,RealState,12345,RealLand,,,,,,,,,Boss,Ops,RealCorp,https://real.corp,https://other.real,1990,1,1,custom1,,,private note';
+  const EMPTY_ROW = ",".repeat(36);
+
+  it("removes the source identity from every filled cell", async () => {
+    await withTempDir(async (dir) => {
+      const input = path.join(dir, "in.csv");
+      const output = path.join(dir, "out.csv");
+      await writeFile(input, `${HEADER}\n${FILLED}\n${EMPTY_ROW}\n`, "utf8");
+      await anonymize("thunderbird", input, output);
+
+      const text = await readFile(output, "utf8");
+      for (const leaked of [
+        "Person",
+        "RealCorp",
+        "Boss",
+        "15551234567",
+        "real@real.corp",
+        "second@real.corp",
+        "RealCity",
+        "RealState",
+        "12345",
+        "RealLand",
+        "private note",
+        "realscreen",
+      ]) {
+        assert.equal(text.includes(leaked), false, `${leaked} survived anonymization`);
+      }
+      assert.equal(text.includes("undefined"), false);
+      assert.equal(text.includes("null"), false);
+    });
+  });
+
+  it("keeps empty cells empty and filled cells filled", async () => {
+    await withTempDir(async (dir) => {
+      const input = path.join(dir, "in.csv");
+      const output = path.join(dir, "out.csv");
+      await writeFile(input, `${HEADER}\n${FILLED}\n${EMPTY_ROW}\n`, "utf8");
+      await anonymize("thunderbird", input, output);
+
+      const { occupancyMask, parseCsv } = await import("./csv.mjs");
+      const source = parseCsv(await readFile(input, "utf8"));
+      const fixture = parseCsv(await readFile(output, "utf8"));
+      assert.deepEqual(source.headers, fixture.headers);
+      assert.equal(fixture.records.length, 2);
+      assert.deepEqual(
+        occupancyMask(source.records, source.headers.length),
+        occupancyMask(fixture.records, fixture.headers.length),
+      );
+    });
+  });
+
+  it("is deterministic across runs", async () => {
+    await withTempDir(async (dir) => {
+      const input = path.join(dir, "in.csv");
+      const first = path.join(dir, "first.csv");
+      const second = path.join(dir, "second.csv");
+      await writeFile(input, `${HEADER}\n${FILLED}\n`, "utf8");
+      await anonymize("thunderbird", input, first);
+      await anonymize("thunderbird", input, second);
+      assert.equal(await readFile(first, "utf8"), await readFile(second, "utf8"));
+    });
+  });
+});
+
 describe("anonymize vcf line endings", () => {
   const INPUT = ["BEGIN:VCARD", "VERSION:3.0", "FN:Person Real", "END:VCARD"].join("\n");
 

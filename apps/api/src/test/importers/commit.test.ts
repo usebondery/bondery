@@ -11,11 +11,13 @@ import assert from "node:assert/strict";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { commitInstagramImport } from "../../domains/import/instagram.js";
 import { commitLinkedInImport } from "../../domains/import/linkedin.js";
+import { commitThunderbirdImport } from "../../domains/import/thunderbird.js";
 import { commitVCardImport } from "../../domains/import/vcard.js";
 import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
 import { resetStorageForTests, setStorageForTests } from "../../lib/storage/get-storage.js";
 import { parseInstagramExportUpload } from "../../routes/import/instagram/parser.js";
 import { parseLinkedInCsvUpload } from "../../routes/import/linkedin/parser.js";
+import { parseThunderbirdCsvUpload } from "../../routes/import/thunderbird/parser.js";
 import { parseVCardUpload } from "../../routes/import/vcard/parser.js";
 import { loadUpload } from "./fixtures.js";
 import { createMemoryGeocoder, knownPlaces } from "./geocoder.js";
@@ -268,5 +270,23 @@ describe("instagram commit", () => {
       "the seeded person is updated, not duplicated",
     );
     assert.equal(importedPeople(db)[0]?.firstName, existing.firstName);
+  });
+});
+
+describe("thunderbird commit", () => {
+  it("writes valid contacts into the Thunderbird import group", async () => {
+    const contacts = await parseThunderbirdCsvUpload([
+      await loadUpload("thunderbird/contacts.csv"),
+    ]);
+    const db = createImportDb();
+    const result = await commitThunderbirdImport(createImportCtx(USER_ID, db), contacts);
+    const validCount = contacts.filter((contact) => contact.isValid).length;
+
+    assert.equal(result.importedCount, validCount);
+    assert.equal(result.skippedCount, contacts.length - validCount);
+    assert.equal(importedPeople(db).length, validCount);
+    assert.equal(db.groups.length, 1, "one default group is created");
+    assert.equal(db.groups[0]?.label, "Thunderbird");
+    assert.equal(db.groupMemberships.length, validCount, "every imported person joins the group");
   });
 });

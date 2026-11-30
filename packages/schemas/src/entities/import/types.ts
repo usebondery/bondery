@@ -212,6 +212,13 @@ export interface VCardParseResponse {
   validCount: number;
 }
 
+export interface ThunderbirdParseResponse {
+  contacts: VCardPreparedContact[];
+  invalidCount: number;
+  totalCount: number;
+  validCount: number;
+}
+
 export interface VCardImportCommitRequest {
   contacts: VCardPreparedContact[];
 }

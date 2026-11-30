@@ -26,6 +26,7 @@ import type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  ThunderbirdParseResponse,
   VCardDialect,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
@@ -298,6 +299,15 @@ export const vcardParseResponseSchema = z.object({
   totalCount: z.number().describe("Total rows in the file"),
   validCount: z.number().describe("Number of rows that can be imported"),
 }) satisfies z.ZodType<VCardParseResponse>;
+
+export const thunderbirdParseResponseSchema = z.object({
+  contacts: z
+    .array(vcardPreparedContactSchema)
+    .describe("Prepared contacts from the Thunderbird CSV"),
+  invalidCount: z.number().describe("Number of rows that cannot be imported"),
+  totalCount: z.number().describe("Total rows in the export"),
+  validCount: z.number().describe("Number of rows that can be imported"),
+}) satisfies z.ZodType<ThunderbirdParseResponse>;
 
 export const vcardImportCommitRequestSchema = z.object({
   contacts: z

@@ -106,6 +106,7 @@ export const API_ROUTES = {
   CONTACTS_ENRICH_QUEUE_COUNT: "/contacts/enrich-queue/count",
   CONTACTS_IMPORT_INSTAGRAM: "/contacts/import/instagram",
   CONTACTS_IMPORT_LINKEDIN: "/contacts/import/linkedin",
+  CONTACTS_IMPORT_THUNDERBIRD: "/contacts/import/thunderbird",
   CONTACTS_IMPORT_VCARD: "/contacts/import/vcard",
   CONTACTS_KEEP_IN_TOUCH_COUNT: "/contacts/keep-in-touch/count",
   CONTACTS_MAP_ADDRESS_PINS: "/contacts/map-address-pins",

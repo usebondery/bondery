@@ -8,6 +8,7 @@ type DefaultImportGroupKey =
   | "instagram_close_friends"
   | "extension_linkedin"
   | "extension_instagram"
+  | "thunderbird_import"
   | "vcard_import";
 
 const DEFAULT_IMPORT_GROUPS: Record<
@@ -47,6 +48,11 @@ const DEFAULT_IMPORT_GROUPS: Record<
     color: "#0A66C2",
     emoji: "💼",
     label: "LinkedIn: Connections",
+  },
+  thunderbird_import: {
+    color: "#1C71D8",
+    emoji: "📧",
+    label: "Thunderbird",
   },
   vcard_import: {
     color: "#4CAF50",

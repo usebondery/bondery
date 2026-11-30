@@ -6,6 +6,7 @@
  * Usage:
  *   node packages/tests/sample-data/anonymize.mjs vcf --input <source.vcf> --output <fixture.vcf>
  *   node packages/tests/sample-data/anonymize.mjs instagram --input <source.zip> --output <fixture.zip>
+ *   node packages/tests/sample-data/anonymize.mjs thunderbird --input <source.csv> --output <fixture.csv>
  *
  * The structure of the export is preserved line for line: the line count, the folded continuation
  * lines, the line ending, the parameter lists, the property order, and the field count of
@@ -20,6 +21,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { parseCsv, stringifyCsv } from "./csv.mjs";
 
 const _execFileAsync = promisify(execFile);
 
@@ -65,6 +67,7 @@ function sourceLineEnding(text) {
   return "\n";
 }
 const BYTE_ORDER_MARK = /^\uFEFF/u;
+const LEADING_ZERO = /^0/u;
 
 /** The Android exporter folds at 74 octets plus the leading space, so a folded line is 75. */
 const FOLD_WIDTH = 74;
@@ -80,9 +83,12 @@ function usage() {
   console.log(`Usage:
   node packages/tests/sample-data/anonymize.mjs vcf --input <source.vcf> --output <fixture.vcf>
   node packages/tests/sample-data/anonymize.mjs instagram --input <source.zip> --output <fixture.zip>
+  node packages/tests/sample-data/anonymize.mjs thunderbird --input <source.csv> --output <fixture.csv>
 
 VCF export structure is preserved. PHONE, EMAIL, address, name, organization,
-title, birthday, URL, custom values, and PHOTO values are replaced with synthetic values.`);
+title, birthday, URL, custom values, and PHOTO values are replaced with synthetic values.
+
+Thunderbird CSV structure is preserved: headers, row count, empty-vs-filled cells, and line ending.`);
 }
 
 function parseArgs(argv) {
@@ -652,6 +658,126 @@ async function anonymizeInstagram(inputPath, outputPath, baseData) {
   }
 }
 
+/** Splits a `YYYY-MM-DD` birthday into the three Thunderbird columns. */
+function birthdayParts(birthday) {
+  if (typeof birthday !== "string") {
+    return { day: "1", month: "1", year: "1990" };
+  }
+  const [year, month, day] = birthday.split("-");
+  return {
+    day: day?.replace(LEADING_ZERO, "") || "1",
+    month: month?.replace(LEADING_ZERO, "") || "1",
+    year: year || "1990",
+  };
+}
+
+/**
+ * Replacement for one filled Thunderbird cell. An empty source cell stays empty, so occupancy is
+ * the structure the fixture must keep.
+ *
+ * @param {string} header
+ * @param {{ address?: string, birthday?: string, city?: string, country?: string, email?: string, firstName?: string, instagram?: string, lastName?: string, linkedin?: string | null, middleName?: string | null, notes?: string | null, organization?: string | null, phone?: string, postalCode?: string, region?: string | null, title?: string | null, website?: string | null }} contact
+ * @param {number} index
+ * @returns {string}
+ */
+function substituteThunderbirdCell(header, contact, index) {
+  const fallback = `sample-value-${index + 1}`;
+  const birthday = birthdayParts(contact.birthday);
+  switch (header) {
+    case "First Name":
+      return contact.firstName ?? "";
+    case "Last Name":
+      return contact.lastName ?? "";
+    case "Display Name":
+      return fullName(contact);
+    case "Nickname":
+      return contact.firstName ?? fallback;
+    case "Primary Email":
+      return contact.email ?? "";
+    case "Secondary Email":
+      return `${contact.instagram}@example.test`;
+    case "Screen Name":
+      return contact.instagram ?? fallback;
+    case "Work Phone":
+    case "Home Phone":
+    case "Fax Number":
+    case "Pager Number":
+    case "Mobile Number":
+      return contact.phone ?? "";
+    case "Home Address":
+    case "Work Address":
+      return contact.address ?? "";
+    case "Home Address 2":
+    case "Work Address 2":
+      return `Unit ${index + 1}`;
+    case "Home City":
+    case "Work City":
+      return contact.city ?? "";
+    case "Home State":
+    case "Work State":
+      return contact.region ?? fallback;
+    case "Home ZipCode":
+    case "Work ZipCode":
+      return contact.postalCode ?? "";
+    case "Home Country":
+    case "Work Country":
+      return contact.country ?? "";
+    case "Job Title":
+      return contact.title ?? "Role";
+    case "Department":
+      return contact.organization ?? fallback;
+    case "Organization":
+      return contact.organization ?? fallback;
+    case "Web Page 1":
+      return contact.website ?? `https://www.example.test/${contact.instagram}`;
+    case "Web Page 2":
+      return contact.linkedin ?? `https://www.instagram.com/${contact.instagram}`;
+    case "Birth Year":
+      return birthday.year;
+    case "Birth Month":
+      return birthday.month;
+    case "Birth Day":
+      return birthday.day;
+    case "Custom 1":
+    case "Custom 2":
+    case "Custom 3":
+    case "Custom 4":
+      return fallback;
+    case "Notes":
+      return contact.notes ?? `Synthetic contact note ${index + 1}`;
+    default:
+      return fallback;
+  }
+}
+
+async function anonymizeThunderbird(inputPath, outputPath, baseData) {
+  const text = await readFile(inputPath, "utf8");
+  const parsed = parseCsv(text);
+  const records = parsed.records.map((row, index) => {
+    const contact = contactFor(index + 1, baseData.contacts);
+    return parsed.headers.map((header, column) => {
+      const source = row[column] ?? "";
+      if (source.trim() === "") {
+        return "";
+      }
+      return substituteThunderbirdCell(header, contact, index);
+    });
+  });
+
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(
+    outputPath,
+    stringifyCsv({
+      headers: parsed.headers,
+      lineEnding: parsed.lineEnding,
+      records,
+      trailingNewline: parsed.trailingNewline,
+    }),
+    "utf8",
+  );
+  console.log(`Anonymized ${records.length} Thunderbird contacts to ${outputPath}`);
+}
+
 async function main() {
   const { mode, options } = parseArgs(process.argv.slice(2));
   if (!mode || mode === "help" || mode === "--help" || !options.input || !options.output) {
@@ -667,6 +793,8 @@ async function main() {
     await anonymizeVcf(options.input, options.output, baseData);
   } else if (mode === "instagram") {
     await anonymizeInstagram(options.input, options.output, baseData);
+  } else if (mode === "thunderbird") {
+    await anonymizeThunderbird(options.input, options.output, baseData);
   } else {
     throw new Error(`Unknown mode: ${mode}`);
   }

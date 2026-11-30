@@ -386,6 +386,13 @@ export const EXAMPLE_VCARD_PARSE_RESPONSE = {
   validCount: 1,
 };
 
+export const EXAMPLE_THUNDERBIRD_PARSE_RESPONSE = {
+  contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
+  invalidCount: 0,
+  totalCount: 1,
+  validCount: 1,
+};
+
 export const EXAMPLE_VCARD_IMPORT_COMMIT_RESPONSE = {
   importedCount: 12,
   skippedCount: 0,

@@ -6,6 +6,7 @@
  * Usage:
  *   node packages/tests/sample-data/verify-structure.mjs vcf <source.vcf> <fixture.vcf>
  *   node packages/tests/sample-data/verify-structure.mjs instagram <source.zip> <fixture.zip>
+ *   node packages/tests/sample-data/verify-structure.mjs thunderbird <source.csv> <fixture.csv>
  *
  * Structure means the skeleton a parser sees: line count, line endings, property names and order,
  * parameter lists, the field count of structured values, the fold count, and a photo's payload
@@ -22,6 +23,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { occupancyMask, parseCsv } from "./csv.mjs";
 
 /** Properties that identify the exporting application, not the person. */
 const UNCHANGED_PROPERTIES = new Set(["BEGIN", "END", "PRODID", "VERSION"]);
@@ -256,6 +258,46 @@ function checkInstagramShapes(source, fixture) {
   }
 }
 
+function checkThunderbird(sourceText, fixtureText, { structureOnly = false } = {}) {
+  const source = parseCsv(sourceText);
+  const fixture = parseCsv(fixtureText);
+
+  const sourceCrlf = sourceText.includes(CRLF);
+  if (sourceCrlf !== fixtureText.includes(CRLF)) {
+    fail(`line ending: source CRLF=${sourceCrlf}, fixture CRLF=${!sourceCrlf}`);
+  }
+
+  compareList("csv headers", source.headers, fixture.headers);
+
+  if (source.records.length !== fixture.records.length) {
+    fail(`row count: source ${source.records.length}, fixture ${fixture.records.length}`);
+  }
+
+  const width = source.headers.length;
+  compareList(
+    "csv occupancy",
+    occupancyMask(source.records, width),
+    occupancyMask(fixture.records, width),
+  );
+
+  if (structureOnly) {
+    return;
+  }
+
+  source.records.forEach((row, rowIndex) => {
+    const counterpart = fixture.records[rowIndex] ?? [];
+    row.forEach((cell, column) => {
+      const fixtureCell = counterpart[column] ?? "";
+      if (fixtureCell.includes("undefined") || fixtureCell.includes("null")) {
+        fail(`${source.headers[column] ?? column}: substitute printed a nullish value`);
+      }
+      if (cell.trim().length > 24 && fixtureCell === cell) {
+        fail(`${source.headers[column] ?? column}: source value survived unchanged`);
+      }
+    });
+  });
+}
+
 async function checkInstagram(sourceZip, fixtureZip) {
   const workDir = await mkdtemp(path.join(tmpdir(), "bondery-structure-"));
   try {
@@ -273,7 +315,7 @@ async function main() {
   const [kind, sourcePath, fixturePath, ...flags] = process.argv.slice(2);
   if (!kind || !sourcePath || !fixturePath) {
     console.error(
-      "Usage: verify-structure.mjs <vcf|instagram> <source> <fixture> [--structure-only]",
+      "Usage: verify-structure.mjs <vcf|instagram|thunderbird> <source> <fixture> [--structure-only]",
     );
     process.exitCode = 2;
     return;
@@ -286,6 +328,10 @@ async function main() {
     });
   } else if (kind === "instagram") {
     await checkInstagram(sourcePath, fixturePath);
+  } else if (kind === "thunderbird") {
+    checkThunderbird(await readFile(sourcePath, "utf8"), await readFile(fixturePath, "utf8"), {
+      structureOnly,
+    });
   } else {
     throw new Error(`Unknown kind: ${kind}`);
   }

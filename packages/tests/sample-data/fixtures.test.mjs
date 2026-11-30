@@ -6,6 +6,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { occupancyMask, parseCsv } from "./csv.mjs";
 import { logicalProperties, QUOTED_PRINTABLE, quotedPrintableDecode } from "./verify-structure.mjs";
 
 const execFileAsync = promisify(execFile);
@@ -74,6 +75,11 @@ const FIXTURES = [
     kind: "instagram",
     name: "instagram",
     path: path.join(HERE, "instagram", "instagram-export.zip"),
+  },
+  {
+    kind: "thunderbird",
+    name: "thunderbird",
+    path: path.join(HERE, "thunderbird", "contacts.csv"),
   },
 ];
 
@@ -147,4 +153,42 @@ describe("committed fixtures carry no source personal data", () => {
       assert.deepEqual(violations, [], `${fixture.name} keeps a source identifier`);
     });
   }
+
+  it("thunderbird uses only base-contact-values identities", async () => {
+    const text = await readFile(path.join(HERE, "thunderbird", "contacts.csv"), "utf8");
+    const base = await basePromise;
+    const knownEmails = new Set(base.contacts.map((contact) => contact.email));
+    const knownFirstNames = new Set(base.contacts.map((contact) => contact.firstName));
+    const knownLastNames = new Set(base.contacts.map((contact) => contact.lastName));
+    const parsed = parseCsv(text);
+    const firstNameIndex = parsed.headers.indexOf("First Name");
+    const lastNameIndex = parsed.headers.indexOf("Last Name");
+    const emailIndex = parsed.headers.indexOf("Primary Email");
+    const violations = [];
+
+    for (const row of parsed.records) {
+      const firstName = (row[firstNameIndex] ?? "").trim();
+      const lastName = (row[lastNameIndex] ?? "").trim();
+      const email = (row[emailIndex] ?? "").trim();
+      if (firstName !== "" && !knownFirstNames.has(firstName)) {
+        violations.push(`unknown first name ${firstName}`);
+      }
+      if (lastName !== "" && !knownLastNames.has(lastName)) {
+        violations.push(`unknown last name ${lastName}`);
+      }
+      if (email !== "" && !knownEmails.has(email)) {
+        violations.push(`unknown email ${email}`);
+      }
+      if (row.some((cell) => cell.includes("null") || cell.includes("undefined"))) {
+        violations.push("nullish substitute");
+      }
+    }
+
+    assert.deepEqual(violations, [], "thunderbird carries source data");
+    assert.ok(parsed.records.length > 0, "the Thunderbird fixture must have rows");
+    assert.ok(
+      occupancyMask(parsed.records, parsed.headers.length).some((mask) => mask.includes("1")),
+      "the Thunderbird fixture must keep filled cells",
+    );
+  });
 });

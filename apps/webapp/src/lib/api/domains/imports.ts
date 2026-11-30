@@ -6,6 +6,7 @@ import type {
   LinkedInImportCommitRequest,
   LinkedInImportCommitResponse,
   LinkedInParseResponse,
+  ThunderbirdParseResponse,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
   VCardParseResponse,
@@ -27,6 +28,31 @@ export async function commitVCardImport(
     headers: { "Content-Type": "application/json" },
     method: "POST",
   });
+}
+
+export async function parseThunderbirdImport(
+  formData: FormData,
+): Promise<ThunderbirdParseResponse> {
+  return clientApiJson<ThunderbirdParseResponse>(
+    `${API_ROUTES.CONTACTS_IMPORT_THUNDERBIRD}/parse`,
+    {
+      body: formData,
+      method: "POST",
+    },
+  );
+}
+
+export async function commitThunderbirdImport(
+  body: VCardImportCommitRequest,
+): Promise<VCardImportCommitResponse> {
+  return clientApiJson<VCardImportCommitResponse>(
+    `${API_ROUTES.CONTACTS_IMPORT_THUNDERBIRD}/commit`,
+    {
+      body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    },
+  );
 }
 
 export async function parseLinkedInImport(formData: FormData): Promise<LinkedInParseResponse> {
