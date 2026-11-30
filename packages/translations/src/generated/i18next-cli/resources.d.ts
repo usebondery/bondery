@@ -1438,7 +1438,7 @@ export default interface Resources {
         "Title": "JSON"
       },
       "ImportContactsDescription": "Import contacts from other apps into Bondery",
-      "ImportSectionTitle": "Import",
+      "ImportSectionTitle": "One-time import",
       "InstagramImport": {
         "AlreadyExists": "Already exist: {count}",
         "AndMore": "and {count} more",
