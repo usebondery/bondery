@@ -4,7 +4,7 @@ import { MantineProvider } from "@mantine/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { markerFontSize } from "#NumberedSteps/markerFontSize.js";
-import { NumberedStepMarker, NumberedSteps } from "#NumberedSteps/NumberedSteps.js";
+import { NumberedSteps } from "#NumberedSteps/NumberedSteps.js";
 
 function render(element: ReturnType<typeof createElement>): string {
   return renderToStaticMarkup(createElement(MantineProvider, null, element));
@@ -13,7 +13,7 @@ function render(element: ReturnType<typeof createElement>): string {
 describe("markerFontSize", () => {
   it("grows the number with the marker", () => {
     assert.equal(markerFontSize(22), "xs");
-    assert.equal(markerFontSize(32), "sm");
+    assert.equal(markerFontSize(28), "sm");
     assert.equal(markerFontSize(44), "md");
   });
 });
@@ -36,6 +36,16 @@ describe("numbered steps", () => {
     assert.equal(html.includes("First"), true);
   });
 
+  it("uses the compact size by default and the docs size on request", () => {
+    const steps = [{ content: "Only", id: "a" }];
+
+    assert.equal(render(createElement(NumberedSteps, { steps })).includes('data-size="sm"'), true);
+    assert.equal(
+      render(createElement(NumberedSteps, { size: "lg", steps })).includes('data-size="lg"'),
+      true,
+    );
+  });
+
   it("shows an explicit number instead of the position", () => {
     const html = render(
       createElement(NumberedSteps, { steps: [{ content: "Skipped", id: "a", number: 4 }] }),
@@ -45,11 +55,31 @@ describe("numbered steps", () => {
     assert.equal(html.includes(">1<"), false);
   });
 
-  it("renders a marker alone", () => {
+  it("gives each step body the extra class", () => {
     const html = render(
-      createElement(NumberedStepMarker, { number: 7, size: 44, variant: "light" }),
+      createElement(NumberedSteps, {
+        bodyClassName: "docsRhythm",
+        steps: [{ content: "Body", id: "a" }],
+      }),
     );
 
-    assert.equal(html.includes(">7<"), true);
+    assert.equal(html.includes("numberedStepBody docsRhythm"), true);
+  });
+
+  it("renders a last step that holds a link", () => {
+    const html = render(
+      createElement(NumberedSteps, {
+        steps: [
+          { content: "Do it", id: "a" },
+          {
+            content: createElement("a", { href: "https://example.test/docs" }, "Docs"),
+            id: "docs",
+          },
+        ],
+      }),
+    );
+
+    assert.equal(html.includes('href="https://example.test/docs"'), true);
+    assert.equal(html.includes(">2<"), true);
   });
 });

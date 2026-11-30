@@ -166,6 +166,12 @@ function AppleTab({
       ),
       id: "enter-values",
     },
+    {
+      content: (
+        <TabDocsLink docId={isIphone ? "bondery.carddav.iphone-ipad" : "bondery.carddav.mac"} />
+      ),
+      id: "docs",
+    },
   ];
 
   return (
@@ -175,7 +181,6 @@ function AppleTab({
         {t("ManualTitle")}
       </Text>
       <NumberedSteps steps={manualSteps} />
-      <TabDocsLink docId={isIphone ? "bondery.carddav.iphone-ipad" : "bondery.carddav.mac"} />
     </Stack>
   );
 }
@@ -231,28 +236,28 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
           <Text size="sm">{t("AndroidStepOpen")}</Text>
           {firstBlock}
           {secondBlock}
+          <Text fw={500} size="sm">
+            {t("AndroidManualTitle")}
+          </Text>
+          <CredentialField kind="url" label={t("BaseUrlField")} value={credentials.serverUrl} />
+          <CredentialField
+            kind="username"
+            label={t("UsernameLowerField")}
+            value={credentials.username}
+          />
+          <CredentialField
+            kind="password"
+            label={t("PasswordField")}
+            value={credentials.password}
+          />
         </Stack>
       ),
       id: "add-account",
     },
+    { content: <TabDocsLink docId="bondery.carddav.android" />, id: "docs" },
   ];
 
-  return (
-    <Stack gap="md">
-      <NumberedSteps steps={steps} />
-      <Text fw={500} size="sm">
-        {t("AndroidManualTitle")}
-      </Text>
-      <CredentialField kind="url" label={t("BaseUrlField")} value={credentials.serverUrl} />
-      <CredentialField
-        kind="username"
-        label={t("UsernameLowerField")}
-        value={credentials.username}
-      />
-      <CredentialField kind="password" label={t("PasswordField")} value={credentials.password} />
-      <TabDocsLink docId="bondery.carddav.android" />
-    </Stack>
-  );
+  return <NumberedSteps steps={steps} />;
 }
 
 function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
@@ -279,28 +284,39 @@ function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
       ),
       id: "enter-values",
     },
+    { content: <TabDocsLink docId="bondery.carddav.thunderbird" />, id: "docs" },
   ];
 
-  return (
-    <Stack gap="md">
-      <NumberedSteps steps={steps} />
-      <TabDocsLink docId="bondery.carddav.thunderbird" />
-    </Stack>
-  );
+  return <NumberedSteps steps={steps} />;
 }
 
 function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
   const t = useSettingsPageTranslations("CardDav");
 
-  return (
-    <Stack gap="md">
-      <Text size="sm">{t("OtherIntro")}</Text>
-      <CredentialField kind="url" label={t("FullUrlField")} value={credentials.serverUrl} />
-      <CredentialField kind="username" label={t("UsernameField")} value={credentials.username} />
-      <CredentialField kind="password" label={t("PasswordField")} value={credentials.password} />
-      <TabDocsLink docId="bondery.carddav.other-apps" />
-    </Stack>
-  );
+  const steps = [
+    {
+      content: (
+        <Stack gap="sm">
+          <Text size="sm">{t("OtherIntro")}</Text>
+          <CredentialField kind="url" label={t("FullUrlField")} value={credentials.serverUrl} />
+          <CredentialField
+            kind="username"
+            label={t("UsernameField")}
+            value={credentials.username}
+          />
+          <CredentialField
+            kind="password"
+            label={t("PasswordField")}
+            value={credentials.password}
+          />
+        </Stack>
+      ),
+      id: "enter-values",
+    },
+    { content: <TabDocsLink docId="bondery.carddav.other-apps" />, id: "docs" },
+  ];
+
+  return <NumberedSteps steps={steps} />;
 }
 
 /**

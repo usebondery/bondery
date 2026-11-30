@@ -7,22 +7,12 @@ import {
   DropzoneContent,
   errorNotificationTemplate,
   ModalFooter,
+  NumberedSteps,
   warningNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { VCardPreparedContact, VCardSourceId } from "@bondery/schemas";
 import { VCARD_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
-import {
-  Alert,
-  Center,
-  Divider,
-  Group,
-  Loader,
-  Paper,
-  Progress,
-  Stack,
-  Text,
-  ThemeIcon,
-} from "@mantine/core";
+import { Alert, Center, Divider, Loader, Paper, Progress, Stack, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -298,22 +288,13 @@ export function VCardImportModal({
               {t("InstructionsTitle")}
             </Text>
             <Divider />
-            {vcardSourceSteps(t, activeSource).map((instruction, index) => (
-              <Group align="center" gap="sm" key={instruction} wrap="nowrap">
-                <ThemeIcon
-                  color="green"
-                  radius="xl"
-                  size={22}
-                  style={{ flexShrink: 0 }}
-                  variant="filled"
-                >
-                  <Text component="span" fw={700} lh={1} size="xs">
-                    {index + 1}
-                  </Text>
-                </ThemeIcon>
-                <Text size="sm">{instruction}</Text>
-              </Group>
-            ))}
+            <NumberedSteps
+              color="green"
+              steps={vcardSourceSteps(t, activeSource).map((instruction) => ({
+                content: instruction,
+                id: instruction,
+              }))}
+            />
           </Stack>
         </Paper>
 

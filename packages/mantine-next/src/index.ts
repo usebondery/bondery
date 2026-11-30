@@ -131,10 +131,9 @@ export {
 } from "#Notifications/index.js";
 export {
   type NumberedStep,
-  NumberedStepMarker,
-  type NumberedStepMarkerProps,
   NumberedSteps,
   type NumberedStepsProps,
+  type NumberedStepsSize,
 } from "#NumberedSteps/index.js";
 export { ActionIconLink, type ActionIconLinkProps } from "#nextjs/ActionIconLink/index.js";
 export { AnchorLink, type AnchorLinkProps } from "#nextjs/AnchorLink/index.js";

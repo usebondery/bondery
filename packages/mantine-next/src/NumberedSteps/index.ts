@@ -1,7 +1,6 @@
 export {
   type NumberedStep,
-  NumberedStepMarker,
-  type NumberedStepMarkerProps,
   NumberedSteps,
   type NumberedStepsProps,
+  type NumberedStepsSize,
 } from "#NumberedSteps/NumberedSteps.js";
