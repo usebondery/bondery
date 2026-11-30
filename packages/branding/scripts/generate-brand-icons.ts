@@ -55,8 +55,8 @@ const MARKS: ReadonlyArray<{
     name: "nextcloudcontacts",
     svg: "nextcloud-contacts.svg",
   },
-  { background: "#1428A0", kind: "mask", name: "samsung", svg: "samsung.svg" },
-  { background: "#000000", kind: "mask", name: "apple", svg: "apple.svg" },
+  { background: "transparent", kind: "color", name: "samsung", svg: "samsung.svg" },
+  { background: "transparent", kind: "color", name: "ioscontacts", svg: "ios-contacts.svg" },
 ];
 
 /**

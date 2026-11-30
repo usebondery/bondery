@@ -38,6 +38,15 @@ Third-party marks show a platform or app next to a setup step. Each source SVG i
 
 Use a mark only to name the app or platform it stands for.
 
+## Import source icons (`src/assets/brands`)
+
+The import tiles in Settings → Data management show the contacts app each file comes from. `pnpm run generate:brand-icons` renders each source SVG to `brandIcons.generated.ts`.
+
+- `samsung.svg`: the Samsung Contacts app icon (One UI 7), from Logopedia. Samsung is a trademark of Samsung Electronics. Bondery is not affiliated with or endorsed by Samsung. The artwork is unchanged. A browser extension had added Dark Reader attributes to the downloaded copy, and the `<symbol>` wrapper is a plain group now.
+- `ios-contacts.svg`: the iOS Contacts app icon, from Wikimedia Commons (`Contacts iOS.svg`) by Chabe01, licensed CC BY-SA 4.0. The file is unchanged. iOS and iPhone are trademarks of Apple Inc. Bondery is not affiliated with or endorsed by Apple.
+
+Use an icon only to name the contacts app it stands for.
+
 ## Store badges (`src/assets/store-badges`)
 
 The "Get it on" badges link to an app's page in a store. `pnpm run generate:store-badges` embeds each source SVG, unchanged, in `storeBadges.generated.ts`. The script refuses a file with a script, an event handler, an embedded raster image or an external reference. English badges only.

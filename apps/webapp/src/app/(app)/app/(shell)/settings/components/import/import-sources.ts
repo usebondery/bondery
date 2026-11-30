@@ -44,7 +44,7 @@ const IMPORT_SOURCES: readonly ImportSourceUi[] = [
   {
     brandName: "iPhone",
     id: "apple",
-    logo: "apple",
+    logo: "ioscontacts",
     steps: [
       "Sources.apple.Step1",
       "Sources.apple.Step2",
