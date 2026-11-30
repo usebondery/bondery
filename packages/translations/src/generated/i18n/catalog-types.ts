@@ -2329,8 +2329,6 @@ export type SettingsPageCatalog = {
     AddDeviceButton: string;
     AndroidInstallHint: string;
     AndroidManualTitle: string;
-    AndroidQrHint: string;
-    AndroidQrTitle: string;
     AndroidStepOpen: string;
     BaseUrlField: string;
     ClientIos: string;
@@ -2361,6 +2359,7 @@ export type SettingsPageCatalog = {
     ManualStepMacEnter: string;
     ManualStepMacOpen: string;
     ManualTitle: string;
+    MoreQuestions: string;
     NameField: string;
     NamePlaceholder: string;
     NameStepDescription: string;

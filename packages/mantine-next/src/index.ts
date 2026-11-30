@@ -191,7 +191,6 @@ export {
   shouldLoadMoreOnArrowDown,
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
-export { QrCode, type QrCodeProps } from "#QrCode/index.js";
 export { SearchTrigger, type SearchTriggerProps } from "#SearchTrigger/index.js";
 export {
   FDroidButton,

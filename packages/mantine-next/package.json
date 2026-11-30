@@ -7,8 +7,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "cn": "^0.5.2",
-    "highlight.js": "^11.12.0",
-    "qrcode.react": "4.2.0"
+    "highlight.js": "^11.12.0"
   },
   "devDependencies": {
     "@bondery/typescript-config": "workspace:*",
@@ -204,12 +203,6 @@
       "import": "./dist/PressableCard/index.js",
       "node": "./dist/PressableCard/index.js",
       "types": "./src/PressableCard/index.ts"
-    },
-    "./QrCode": {
-      "default": "./dist/QrCode/index.js",
-      "import": "./dist/QrCode/index.js",
-      "node": "./dist/QrCode/index.js",
-      "types": "./src/QrCode/index.ts"
     },
     "./SearchTrigger": {
       "default": "./dist/SearchTrigger/index.js",
@@ -685,6 +678,12 @@
       "node": "./dist/PlatformTabs/PlatformTabs.js",
       "types": "./src/PlatformTabs/PlatformTabs.tsx"
     },
+    "./PlatformTabs/platformTabs.test": {
+      "default": "./dist/PlatformTabs/platformTabs.test.js",
+      "import": "./dist/PlatformTabs/platformTabs.test.js",
+      "node": "./dist/PlatformTabs/platformTabs.test.js",
+      "types": "./src/PlatformTabs/platformTabs.test.ts"
+    },
     "./PlatformTabs/resolvePlatformTab": {
       "default": "./dist/PlatformTabs/resolvePlatformTab.js",
       "import": "./dist/PlatformTabs/resolvePlatformTab.js",
@@ -702,12 +701,6 @@
       "import": "./dist/PressableCard/PressableCard.js",
       "node": "./dist/PressableCard/PressableCard.js",
       "types": "./src/PressableCard/PressableCard.tsx"
-    },
-    "./QrCode/QrCode": {
-      "default": "./dist/QrCode/QrCode.js",
-      "import": "./dist/QrCode/QrCode.js",
-      "node": "./dist/QrCode/QrCode.js",
-      "types": "./src/QrCode/QrCode.tsx"
     },
     "./SearchTrigger/SearchTrigger": {
       "default": "./dist/SearchTrigger/SearchTrigger.js",
@@ -774,6 +767,12 @@
       "import": "./dist/UserCard/UserCard.js",
       "node": "./dist/UserCard/UserCard.js",
       "types": "./src/UserCard/UserCard.tsx"
+    },
+    "./inputWrapper.test": {
+      "default": "./dist/inputWrapper.test.js",
+      "import": "./dist/inputWrapper.test.js",
+      "node": "./dist/inputWrapper.test.js",
+      "types": "./src/inputWrapper.test.ts"
     },
     "./nextjs/ActionIconLink/ActionIconLink": {
       "default": "./dist/nextjs/ActionIconLink/ActionIconLink.js",

@@ -587,6 +587,12 @@
       "node": "./dist/entities/import/types.js",
       "types": "./src/entities/import/types.ts"
     },
+    "./entities/import/vcard-source": {
+      "default": "./dist/entities/import/vcard-source.js",
+      "import": "./dist/entities/import/vcard-source.js",
+      "node": "./dist/entities/import/vcard-source.js",
+      "types": "./src/entities/import/vcard-source.ts"
+    },
     "./entities/important-date/contract": {
       "default": "./dist/entities/important-date/contract.js",
       "import": "./dist/entities/important-date/contract.js",

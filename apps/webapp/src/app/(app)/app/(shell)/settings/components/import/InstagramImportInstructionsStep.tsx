@@ -1,6 +1,6 @@
 "use client";
 
-import { ModalFooter, type NumberedStep, NumberedSteps } from "@bondery/mantine-next";
+import { ModalFooter, NumberedSteps } from "@bondery/mantine-next";
 import { Alert, Anchor, Divider, Paper, Stack, Text } from "@mantine/core";
 import { IconArrowLeft, IconFileZip } from "@tabler/icons-react";
 
@@ -29,7 +29,7 @@ interface InstagramImportInstructionsStepProps {
   specialStep?: InstructionStep;
 }
 
-function byStepNumber(left: Required<NumberedStep>, right: Required<NumberedStep>): number {
+function byStepNumber(left: { number: number }, right: { number: number }): number {
   return left.number - right.number;
 }
 

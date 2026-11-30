@@ -23,6 +23,12 @@
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
+    "./sources": {
+      "default": "./dist/sources/index.js",
+      "import": "./dist/sources/index.js",
+      "node": "./dist/sources/index.js",
+      "types": "./src/sources/index.ts"
+    },
     "./attachments": {
       "default": "./dist/attachments.js",
       "import": "./dist/attachments.js",
@@ -130,6 +136,48 @@
       "import": "./dist/serialize-v3.test.js",
       "node": "./dist/serialize-v3.test.js",
       "types": "./src/serialize-v3.test.ts"
+    },
+    "./sources/apple": {
+      "default": "./dist/sources/apple.js",
+      "import": "./dist/sources/apple.js",
+      "node": "./dist/sources/apple.js",
+      "types": "./src/sources/apple.ts"
+    },
+    "./sources/detect": {
+      "default": "./dist/sources/detect.js",
+      "import": "./dist/sources/detect.js",
+      "node": "./dist/sources/detect.js",
+      "types": "./src/sources/detect.ts"
+    },
+    "./sources/google": {
+      "default": "./dist/sources/google.js",
+      "import": "./dist/sources/google.js",
+      "node": "./dist/sources/google.js",
+      "types": "./src/sources/google.ts"
+    },
+    "./sources/profiles": {
+      "default": "./dist/sources/profiles.js",
+      "import": "./dist/sources/profiles.js",
+      "node": "./dist/sources/profiles.js",
+      "types": "./src/sources/profiles.ts"
+    },
+    "./sources/proton": {
+      "default": "./dist/sources/proton.js",
+      "import": "./dist/sources/proton.js",
+      "node": "./dist/sources/proton.js",
+      "types": "./src/sources/proton.ts"
+    },
+    "./sources/samsung": {
+      "default": "./dist/sources/samsung.js",
+      "import": "./dist/sources/samsung.js",
+      "node": "./dist/sources/samsung.js",
+      "types": "./src/sources/samsung.ts"
+    },
+    "./sources/types": {
+      "default": "./dist/sources/types.js",
+      "import": "./dist/sources/types.js",
+      "node": "./dist/sources/types.js",
+      "types": "./src/sources/types.ts"
     },
     "./uri-schemes": {
       "default": "./dist/uri-schemes.js",

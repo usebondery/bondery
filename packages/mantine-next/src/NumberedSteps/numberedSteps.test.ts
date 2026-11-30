@@ -83,6 +83,25 @@ describe("numbered steps", () => {
     assert.equal(renderThemed("blue").includes("--mantine-color-blue-light"), true);
   });
 
+  it("shows a custom indicator instead of a number", () => {
+    const html = render(
+      createElement(NumberedSteps, {
+        steps: [
+          { content: "Do it", id: "a" },
+          {
+            content: "More questions?",
+            id: "help",
+            indicator: createElement("svg", { "data-testid": "question-mark" }),
+          },
+        ],
+      }),
+    );
+
+    assert.equal(html.includes('data-testid="question-mark"'), true);
+    assert.equal(html.includes(">1<"), true);
+    assert.equal(html.includes(">2<"), false);
+  });
+
   it("renders a last step that holds a link", () => {
     const html = render(
       createElement(NumberedSteps, {

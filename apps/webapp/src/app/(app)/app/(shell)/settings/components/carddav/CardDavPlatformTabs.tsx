@@ -8,7 +8,6 @@ import {
   GooglePlayButton,
   NumberedSteps,
   PlatformTabs,
-  QrCode,
 } from "@bondery/mantine-next";
 import type { CarddavCredentials } from "@bondery/schemas";
 import { Anchor, Box, Button, Group, Stack, Text } from "@mantine/core";
@@ -20,6 +19,7 @@ import {
   IconExternalLink,
   IconLink,
   IconLock,
+  IconQuestionMark,
   IconUser,
 } from "@tabler/icons-react";
 import type { ReactElement } from "react";
@@ -30,7 +30,6 @@ import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=at.bitfire.davdroid";
 const F_DROID_URL = "https://f-droid.org/packages/at.bitfire.davdroid/";
-const QR_SIZE_PX = 176;
 
 type AppleVariant = "iphone_ipad" | "mac";
 
@@ -83,10 +82,22 @@ function TabDocsLink({ docId }: { docId: Parameters<typeof docHref>[0] }) {
   const t = useSettingsPageTranslations("CardDav");
 
   return (
-    <Anchor href={docHref(docId)} rel="noopener noreferrer" size="sm" target="_blank">
-      {t("LearnMoreTab")}
-    </Anchor>
+    <Text size="sm">
+      {t("MoreQuestions")}{" "}
+      <Anchor href={docHref(docId)} inherit rel="noopener noreferrer" target="_blank">
+        {t("LearnMoreTab")}
+      </Anchor>
+    </Text>
   );
+}
+
+/** The closing step of every tab: "More questions?", with a question mark instead of a number. */
+function docsStep(docId: Parameters<typeof docHref>[0]) {
+  return {
+    content: <TabDocsLink docId={docId} />,
+    id: "docs",
+    indicator: <IconQuestionMark size={16} />,
+  };
 }
 
 function AppleTab({
@@ -166,12 +177,7 @@ function AppleTab({
       ),
       id: "enter-values",
     },
-    {
-      content: (
-        <TabDocsLink docId={isIphone ? "bondery.carddav.iphone-ipad" : "bondery.carddav.mac"} />
-      ),
-      id: "docs",
-    },
+    docsStep(isIphone ? "bondery.carddav.iphone-ipad" : "bondery.carddav.mac"),
   ];
 
   return (
@@ -191,31 +197,6 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
   // The link holds the password. It exists only while this tab is open: PlatformTabs
   // renders one panel at a time, and the whole step is gone once the reveal ends.
   const link = buildDavx5Link(credentials);
-  const isAndroidPhone = os === "android";
-
-  const openButton = (
-    <Box>
-      <Button
-        component="a"
-        href={link}
-        leftSection={<IconExternalLink size={16} />}
-        variant={isAndroidPhone ? "filled" : "default"}
-      >
-        {t("OpenInDavx5Button")}
-      </Button>
-    </Box>
-  );
-
-  const qrCode = (
-    <Group align="flex-start" gap="md" wrap="wrap">
-      <QrCode size={QR_SIZE_PX} title={t("AndroidQrTitle")} value={link} />
-      <Text c="dimmed" size="xs" style={{ flex: "1 1 12rem" }}>
-        {t("AndroidQrHint")}
-      </Text>
-    </Group>
-  );
-
-  const [firstBlock, secondBlock] = isAndroidPhone ? [openButton, qrCode] : [qrCode, openButton];
 
   const steps = [
     {
@@ -232,10 +213,18 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
     },
     {
       content: (
-        <Stack gap="md">
+        <Stack gap="sm">
           <Text size="sm">{t("AndroidStepOpen")}</Text>
-          {firstBlock}
-          {secondBlock}
+          <Box>
+            <Button
+              component="a"
+              href={link}
+              leftSection={<IconExternalLink size={16} />}
+              variant={os === "android" ? "filled" : "default"}
+            >
+              {t("OpenInDavx5Button")}
+            </Button>
+          </Box>
           <Text fw={500} size="sm">
             {t("AndroidManualTitle")}
           </Text>
@@ -254,7 +243,7 @@ function AndroidTab({ credentials }: { credentials: CarddavCredentials }) {
       ),
       id: "add-account",
     },
-    { content: <TabDocsLink docId="bondery.carddav.android" />, id: "docs" },
+    docsStep("bondery.carddav.android"),
   ];
 
   return <NumberedSteps color="blue" steps={steps} />;
@@ -284,7 +273,7 @@ function ThunderbirdTab({ credentials }: { credentials: CarddavCredentials }) {
       ),
       id: "enter-values",
     },
-    { content: <TabDocsLink docId="bondery.carddav.thunderbird" />, id: "docs" },
+    docsStep("bondery.carddav.thunderbird"),
   ];
 
   return <NumberedSteps color="blue" steps={steps} />;
@@ -313,7 +302,7 @@ function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
       ),
       id: "enter-values",
     },
-    { content: <TabDocsLink docId="bondery.carddav.other-apps" />, id: "docs" },
+    docsStep("bondery.carddav.other-apps"),
   ];
 
   return <NumberedSteps color="blue" steps={steps} />;
@@ -321,8 +310,7 @@ function OtherTab({ credentials }: { credentials: CarddavCredentials }) {
 
 /**
  * One tab per client, each with its own steps and the field names that client shows.
- * Only the open tab is mounted, so the DAVx⁵ link and QR code are in the page only while
- * the Android tab is open.
+ * Only the open tab is mounted, so the DAVx⁵ link is in the page only while the Android tab is open.
  */
 export function CardDavPlatformTabs({ credentials }: CardDavPlatformTabsProps) {
   const t = useSettingsPageTranslations("CardDav");

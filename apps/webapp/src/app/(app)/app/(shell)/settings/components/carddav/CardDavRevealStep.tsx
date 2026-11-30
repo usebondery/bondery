@@ -13,7 +13,7 @@ interface CardDavRevealStepProps {
 }
 
 /**
- * The one place the device password, the setup profile, the DAVx⁵ link and the QR code exist.
+ * The one place the device password, the setup profile and the DAVx⁵ link exist.
  * The parent drops the credentials when the reader continues, so none of them can come back.
  */
 export function CardDavRevealStep({ credentials, onContinue }: CardDavRevealStepProps) {

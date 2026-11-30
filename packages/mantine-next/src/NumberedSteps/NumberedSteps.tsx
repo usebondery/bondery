@@ -14,19 +14,28 @@ const MARKER_SIZE_PX: Record<NumberedStepsSize, number> = { lg: 44, sm: 28 };
 interface NumberedStepMarkerProps {
   /** Mantine color of the marker. Default: the theme's primary color. */
   color?: MantineColor;
-  /** The number to show. */
+  /** Shown in the marker instead of the number. */
+  indicator?: ReactNode;
+  /** The number to show when there is no `indicator`. */
   number: number;
   /** Diameter in px. */
   size: number;
 }
 
-/** The round, light number beside a step. */
-function NumberedStepMarker({ color, number, size }: NumberedStepMarkerProps): ReactElement {
+/** The round, light marker beside a step. It holds the number, or a custom indicator. */
+function NumberedStepMarker({
+  color,
+  indicator,
+  number,
+  size,
+}: NumberedStepMarkerProps): ReactElement {
   return (
     <ThemeIcon color={color} radius="xl" size={size} style={{ flexShrink: 0 }} variant="light">
-      <Text component="span" fw={700} lh={1} size={markerFontSize(size)}>
-        {number}
-      </Text>
+      {indicator ?? (
+        <Text component="span" fw={700} lh={1} size={markerFontSize(size)}>
+          {number}
+        </Text>
+      )}
     </ThemeIcon>
   );
 }
@@ -36,6 +45,12 @@ interface NumberedStep {
   content: ReactNode;
   /** Stable React key. */
   id: string;
+  /**
+   * Shown in the marker instead of a number, for a step that is not part of the sequence, such
+   * as a question mark on a closing "More questions?" step. Pass an icon sized for the marker:
+   * 16px for `sm`, 24px for `lg`.
+   */
+  indicator?: ReactNode;
   /** Shown instead of the position, for a list that skips or restarts a number. */
   number?: number;
 }
@@ -56,7 +71,8 @@ interface NumberedStepsProps {
  * setup all use it, so every instruction list looks the same. `lg` is the docs size and `sm` is
  * the compact size for modals.
  *
- * For an optional last step such as "See the steps in our docs", add it to `steps` like any other.
+ * For an optional last step such as "More questions? See our docs", add it to `steps` like any
+ * other and give it an `indicator`, so it does not take a number.
  */
 function NumberedSteps({
   bodyClassName,
@@ -71,6 +87,7 @@ function NumberedSteps({
           <Group align="flex-start" gap="sm" wrap="nowrap">
             <NumberedStepMarker
               color={color}
+              indicator={step.indicator}
               number={step.number ?? index + 1}
               size={MARKER_SIZE_PX[size]}
             />
