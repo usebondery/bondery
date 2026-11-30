@@ -1,11 +1,20 @@
 /**
- * Pure helpers for `deepl-translate.mjs`. No network, no file writes: the tests call these
- * directly.
+ * Helpers for `deepl-translate.mjs`. No network. The tests call these directly.
+ * Catalog JSON writes live in the translate script. This module formats those files with Biome.
  */
+
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 
 const FREE_KEY_SUFFIX = ":fx";
 const FREE_ENDPOINT = "https://api-free.deepl.com";
 const PRO_ENDPOINT = "https://api.deepl.com";
+const BIOME_WRITE_ARGS = [
+  "check",
+  "--write",
+  "--no-errors-on-unmatched",
+  "--files-ignore-unknown=true",
+];
 
 /**
  * DeepL target code and the form of address of each shipped locale.
@@ -299,11 +308,41 @@ function formalityFor(locale, supportsFormality) {
   return LOCALE_TARGETS[locale].address === "formal" ? "prefer_more" : "prefer_less";
 }
 
+/**
+ * Runs Biome `--write` on catalogs the translator just wrote. Key order then matches the
+ * repo formatter. No-op when `paths` is empty.
+ *
+ * @param {string[]} paths Absolute catalog paths.
+ * @param {{ biomeBin?: string, cwd: string, spawn?: typeof spawnSync }} options
+ */
+function formatWrittenCatalogs(paths, options) {
+  if (paths.length === 0) {
+    return;
+  }
+
+  const spawn = options.spawn ?? spawnSync;
+  const biomeBin =
+    options.biomeBin ?? createRequire(import.meta.url).resolve("@biomejs/biome/bin/biome");
+  const result = spawn(process.execPath, [biomeBin, ...BIOME_WRITE_ARGS, ...paths], {
+    cwd: options.cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  if (result.error || result.status !== 0) {
+    const detail = `${result.stderr ?? ""}${result.stdout ?? ""}`.trim();
+    throw new Error(
+      `Biome could not format the catalogs it wrote. Run: pnpm exec biome check --write --no-errors-on-unmatched ${paths.join(" ")}. ${detail}`,
+    );
+  }
+}
+
 export {
+  BIOME_WRITE_ARGS,
   collectSourceStrings,
   DEEPL_CONTEXT,
   deeplEndpoint,
   formalityFor,
+  formatWrittenCatalogs,
   getByPath,
   LOCALE_TARGETS,
   parseArgs,

@@ -12,9 +12,16 @@ last_updated: 2026-11-29
 - Agents: a Claude Code prompt hook now points the agent at the `bondery-changelog` skill whenever a prompt mentions the changelog, so the skill loads instead of the agent working from memory. The hook lives in `.claude/settings.json`; its script is `scripts/dev/claude-prompt-hook.mjs`.
 - Webapp, Mobile, API: Phone numbers can now be marked Mobile, next to Home and Work. New phone numbers start as Mobile. The vCard export writes Mobile as `TYPE=cell`, and vCard import reads `TYPE=cell` as Mobile. Emails keep Home and Work.
 - Webapp: Settings → Data management has one import card per contacts app (Proton, Google Contacts, Samsung, Nextcloud, iPhone). If you upload a file from a different app, the importer switches to that app's steps and keeps your parsed contacts.
+- Webapp, API: you can now import contacts from Thunderbird. Export an address book as CSV in Thunderbird, upload it under Settings → Import, preview the parsed contacts, and import the ones you pick. Uploaded files are used only for parsing and are not stored on our server.
+
+### 🔄 Changed
+
+- Webapp, Website: the underline rails now share one rounded style across the app tabs, the docs table of contents and dividers, and hovering a tab matches the table-of-contents hover.
 
 ### 🐛 Fixed
 
+- Webapp: import tiles no longer clip logo artwork at the corners (the ProtonMail icon was cut off), and the LinkedIn and Instagram import tiles now use the real app icons instead of generic glyphs.
+- Webapp: the API key and MCP server dialogs show secrets and URLs in a masked copyable field with a show/hide toggle instead of a plaintext code block, and the API key dialog is wider.
 - Mobile app: it could miss a change when two edits to the same account were saved at the same moment. It now receives every change.
 - Chrome extension: the API now blocks an outdated extension even when it is signed in. Before, the version check gave up as soon as a request carried a sign-in token, so an old extension kept working against a newer API. An extension below the minimum version now gets "update required", and it can still read `/extension/manifest` to show the update prompt.
 - Chrome extension: `/extension/manifest` answers again without a sign-in. It sat behind the session check, so the extension's update nudge never received an answer.

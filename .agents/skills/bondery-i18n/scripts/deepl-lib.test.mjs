@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  BIOME_WRITE_ARGS,
   collectSourceStrings,
   deeplEndpoint,
   formalityFor,
+  formatWrittenCatalogs,
   getByPath,
   LOCALE_TARGETS,
   parseArgs,
@@ -19,9 +23,11 @@ import {
 } from "./deepl-lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../../..");
+const BIOME_BIN = createRequire(join(ROOT, "package.json")).resolve("@biomejs/biome/bin/biome");
 const FORMAL_SENTENCES_PATTERN = /Sentences use `(?:vous|vy|вы|ви)`/u;
 const UNKNOWN_LOCALE_PATTERN = /Unknown locale/u;
 const MISSING_KEY_PATTERN = /does not exist/u;
+const BIOME_FORMAT_REMEDY = /Run: pnpm exec biome check --write --no-errors-on-unmatched/u;
 
 function byText(left, right) {
   return Number(left > right) - Number(left < right);
@@ -162,5 +168,81 @@ describe("argument parsing", () => {
     assert.equal(args.values.file, "a.json");
     assert.equal(args.values.keys, "A.b");
     assert.equal(args.flags.has("dry-run"), true);
+  });
+});
+
+describe("formatWrittenCatalogs", () => {
+  it("does not spawn Biome when no catalogs were written", () => {
+    let spawned = false;
+    formatWrittenCatalogs([], {
+      cwd: ROOT,
+      spawn: () => {
+        spawned = true;
+        return { status: 0 };
+      },
+    });
+    assert.equal(spawned, false);
+  });
+
+  it("runs biome check --write on the catalogs", () => {
+    const catalog = join(
+      ROOT,
+      "packages/translations/src/locales/de/features/pages/SettingsPage.json",
+    );
+    let received = null;
+    formatWrittenCatalogs([catalog], {
+      biomeBin: BIOME_BIN,
+      cwd: ROOT,
+      spawn: (_command, args, options) => {
+        received = { args, cwd: options.cwd };
+        return { status: 0 };
+      },
+    });
+    assert.equal(received.cwd, ROOT);
+    assert.deepEqual(received.args.slice(1, 1 + BIOME_WRITE_ARGS.length), BIOME_WRITE_ARGS);
+    assert.equal(received.args.at(-1), catalog);
+  });
+
+  it("tells the caller to run Biome when formatting fails", () => {
+    assert.throws(
+      () =>
+        formatWrittenCatalogs(["catalog.json"], {
+          biomeBin: BIOME_BIN,
+          cwd: ROOT,
+          spawn: () => ({ status: 1, stderr: "useSortedKeys", stdout: "" }),
+        }),
+      BIOME_FORMAT_REMEDY,
+    );
+  });
+
+  it("sorts catalog keys the way Biome does", () => {
+    const projectDir = mkdtempSync(join(tmpdir(), "deepl-biome-format-"));
+    try {
+      writeFileSync(
+        join(projectDir, "biome.json"),
+        JSON.stringify({
+          assist: { actions: { source: { useSortedKeys: "on" } }, enabled: true },
+          linter: { enabled: false },
+        }),
+      );
+      mkdirSync(join(projectDir, "locales"), { recursive: true });
+      const catalogPath = join(projectDir, "locales", "catalog.json");
+      writeFileSync(
+        catalogPath,
+        `${JSON.stringify({
+          DataManagement: {
+            ThunderbirdImport: { ImportingProgress: "p", ImportSuccess: "s" },
+            VCardImport: { TotalLabel: "t" },
+          },
+        })}\n`,
+      );
+
+      formatWrittenCatalogs([catalogPath], { biomeBin: BIOME_BIN, cwd: projectDir });
+
+      const formatted = JSON.parse(readFileSync(catalogPath, "utf8"));
+      assert.deepEqual(Object.keys(formatted.DataManagement), ["ThunderbirdImport", "VCardImport"]);
+    } finally {
+      rmSync(projectDir, { force: true, recursive: true });
+    }
   });
 });

@@ -22,6 +22,7 @@
  *
  * The key comes from .agents/tools/deepl.env.local (pnpm run env:pull:dev fills it).
  * Only English UI strings from the catalog are sent. Never send user data.
+ * After a write, Biome `--write` formats those catalogs so key order matches the repo formatter.
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -32,6 +33,7 @@ import {
   DEEPL_CONTEXT,
   deeplEndpoint,
   formalityFor,
+  formatWrittenCatalogs,
   getByPath,
   LOCALE_TARGETS,
   parseArgs,
@@ -176,8 +178,10 @@ async function translateAll(apiKey, wanted, deepl, formality) {
 }
 
 /**
- * Translates one locale. Returns true when the locale needs the user's attention (a refusal or
- * a rejected string).
+ * Translates one locale.
+ *
+ * @returns {{ needsAttention: boolean, path: string | null }} `path` is the catalog that was
+ *   written, or null when this locale wrote nothing.
  */
 async function runLocale({ apiKey, language, locale, options, source }) {
   const { address, deepl } = LOCALE_TARGETS[locale];
@@ -187,7 +191,7 @@ async function runLocale({ apiKey, language, locale, options, source }) {
   );
   if (wanted.length === 0) {
     console.log(`${locale}: nothing to translate`);
-    return false;
+    return { needsAttention: false, path: null };
   }
 
   const formality = formalityFor(locale, language.supports_formality);
@@ -196,7 +200,7 @@ async function runLocale({ apiKey, language, locale, options, source }) {
     console.log(
       `${locale}: NOT written. DeepL cannot set the ${address} form for ${deepl}, so the form could be mixed. Translate by hand, or re-run with --allow-unenforced-form and review.`,
     );
-    return true;
+    return { needsAttention: true, path: null };
   }
 
   const translated = await translateAll(apiKey, wanted, deepl, formality);
@@ -229,7 +233,7 @@ async function runLocale({ apiKey, language, locale, options, source }) {
     ? `${address} (${formality})`
     : `${address} form NOT enforced: DeepL cannot set it for ${deepl}. Check the locale profile`;
   console.log(`${locale}: ${outcome} of ${wanted.length}, ${form}`);
-  return needsAttention;
+  return { needsAttention, path: mayWrite && written > 0 ? target.path : null };
 }
 
 async function main() {
@@ -265,6 +269,7 @@ async function main() {
   const languages = await fetchTargetLanguages(apiKey);
 
   let needsAttention = false;
+  const writtenPaths = [];
   for (const locale of resolveLocales(args.values.locales)) {
     const language = languages.get(LOCALE_TARGETS[locale].deepl);
     if (!language) {
@@ -274,8 +279,16 @@ async function main() {
       needsAttention = true;
       continue;
     }
-    const flagged = await runLocale({ apiKey, language, locale, options, source });
-    needsAttention = needsAttention || flagged;
+    const result = await runLocale({ apiKey, language, locale, options, source });
+    needsAttention = needsAttention || result.needsAttention;
+    if (result.path) {
+      writtenPaths.push(result.path);
+    }
+  }
+
+  formatWrittenCatalogs(writtenPaths, { cwd: ROOT });
+  if (writtenPaths.length > 0) {
+    console.log(`Biome formatted ${writtenPaths.length} catalog file(s).`);
   }
 
   console.log(REVIEW_REMINDER);
