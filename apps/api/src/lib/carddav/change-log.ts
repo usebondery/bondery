@@ -12,7 +12,11 @@ const PEOPLE_LOG_TABLES = [
   "people_addresses",
   "people_socials",
   "people_important_dates",
+  "people_tags",
 ] as const;
+
+/** Child tables plus `tags`, whose rows carry no person id and must expand to memberships. */
+const CARDDAV_LOG_TABLES = [...PEOPLE_LOG_TABLES, "tags"] as const;
 
 interface LogRow {
   change_index: number;
@@ -96,6 +100,31 @@ async function resolveChildDeletes(
 }
 
 /**
+ * For each tag id in the chunk, lists person ids that hold the tag now. Tag label edits log only
+ * the `tags` row, so reconcile must fan out to every member.
+ */
+async function personIdsByTag(
+  tx: PrismaClient,
+  userId: string,
+  tagIds: string[],
+): Promise<Map<string, string[]>> {
+  if (tagIds.length === 0) {
+    return new Map();
+  }
+  const memberships = await tx.peopleTag.findMany({
+    select: { personId: true, tagId: true },
+    where: { tagId: { in: tagIds }, userId },
+  });
+  const byTag = new Map<string, string[]>();
+  for (const row of memberships) {
+    const list = byTag.get(row.tagId) ?? [];
+    list.push(row.personId);
+    byTag.set(row.tagId, list);
+  }
+  return byTag;
+}
+
+/**
  * Groups log rows by sequence and resolves the person of each row. A page that ended on a
  * full read may cut its last sequence short, so that group is dropped and the next chunk
  * reads it whole.
@@ -106,12 +135,22 @@ async function groupBySequence(
   rows: LogRow[],
 ): Promise<LogGroup[]> {
   const resolved = await resolveChildDeletes(tx, userId, rows);
+  const tagIds = [
+    ...new Set(rows.filter((row) => row.table_name === "tags").map((row) => row.entity_id)),
+  ];
+  const tagMembers = await personIdsByTag(tx, userId, tagIds);
   const groups: LogGroup[] = [];
   for (const row of rows) {
     let group = groups.at(-1);
     if (!group || group.sequence !== row.server_sequence) {
       group = { personIds: new Set(), sequence: row.server_sequence };
       groups.push(group);
+    }
+    if (row.table_name === "tags") {
+      for (const personId of tagMembers.get(row.entity_id) ?? []) {
+        group.personIds.add(personId);
+      }
+      continue;
     }
     const personId = personIdOfRow(row, resolved);
     if (personId) {
@@ -167,7 +206,7 @@ async function readLogChunk(
     WHERE user_id = ${userId}::uuid
       AND server_sequence > ${range.after}::bigint
       AND server_sequence <= ${range.head}::bigint
-      AND table_name = ANY(${[...PEOPLE_LOG_TABLES]}::text[])
+      AND table_name = ANY(${[...CARDDAV_LOG_TABLES]}::text[])
     ORDER BY server_sequence, change_index
     LIMIT ${LOG_PAGE_SIZE}
   `;

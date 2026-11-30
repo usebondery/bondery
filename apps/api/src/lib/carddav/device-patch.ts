@@ -284,6 +284,12 @@ function buildDevicePatch(input: DevicePatchInput): DevicePatch {
   if (groups.has("websitesAndSocials")) {
     Object.assign(patch, socialFields(projection));
   }
+  if (groups.has("timezone")) {
+    patch.timezone = projection.timezone;
+  }
+  if (groups.has("language")) {
+    patch.language = projection.language;
+  }
 
   return groups.has("dates")
     ? { dates: dateEntries(projection, existing.dates), patch }

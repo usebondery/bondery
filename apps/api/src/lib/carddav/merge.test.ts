@@ -11,11 +11,14 @@ function projection(overrides: Partial<Parameters<typeof projectCard>[0]> = {}):
     headline: "Engineer @ Analytical",
     id: "person",
     importantDates: [],
+    language: null,
     lastName: "Lovelace",
     middleName: null,
     phones: [{ preferred: false, prefix: "+420", sortOrder: 0, type: "home", value: "777123456" }],
     photoVersion: null,
     socials: [],
+    tags: [],
+    timezone: "Europe/Prague",
     ...overrides,
   });
 }
@@ -57,6 +60,21 @@ describe("mergeFieldGroups", () => {
       conflicts: [],
       take: [],
     });
+  });
+
+  it("takes a device timezone change", () => {
+    const base = projection();
+    const result = mergeFieldGroups(base, base, projection({ timezone: "America/New_York" }));
+    assert.deepEqual(result, { conflicts: [], take: ["timezone"] });
+  });
+
+  it("does not take categories after they are pinned to the current projection", () => {
+    const base = projection({ tags: [{ label: "VIP" }] });
+    const current = projection({ tags: [{ label: "VIP" }] });
+    const device = projection({ tags: [{ label: "Tampered" }] });
+    device.categories = current.categories;
+    const result = mergeFieldGroups(base, current, device);
+    assert.equal(result.take.includes("categories"), false);
   });
 });
 

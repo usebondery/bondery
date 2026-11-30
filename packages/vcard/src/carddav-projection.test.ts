@@ -7,6 +7,7 @@ import {
   emptyCardExtras,
   joinHeadline,
   projectCard,
+  readFieldGroup,
   splitHeadline,
 } from "#carddav-projection.js";
 
@@ -79,21 +80,52 @@ describe("projectCard", () => {
     assert.deepEqual(projection.websites, ["https://example.com/"]);
   });
 
-  it("leaves notes, tags and other card-less fields out", () => {
+  it("keeps projection keys to card fields only", () => {
     const keys = Object.keys(projectCard(makePerson())).sort((a, b) => a.localeCompare(b));
     assert.deepEqual(keys, [
       "addresses",
       "birthday",
+      "categories",
       "emails",
       "headline",
+      "language",
       "messengers",
       "name",
       "otherDates",
       "phones",
       "photoVersion",
       "socialProfiles",
+      "timezone",
       "websites",
     ]);
+  });
+
+  it("sorts and de-duplicates tag labels case-insensitively", () => {
+    const projection = projectCard(
+      makePerson({
+        tags: [
+          { label: " Work " },
+          { label: "friends" },
+          { label: "FRIENDS" },
+          { label: "" },
+          { label: "  family  " },
+        ],
+      }),
+    );
+    assert.deepEqual(projection.categories, ["family", "friends", "Work"]);
+  });
+
+  it("passes timezone and language through empty as null", () => {
+    const empty = projectCard(makePerson({ language: "  ", timezone: "" }));
+    assert.equal(empty.timezone, null);
+    assert.equal(empty.language, null);
+    assert.deepEqual(empty.categories, []);
+    const set = projectCard(
+      makePerson({ language: "cs-CZ", tags: [{ label: "VIP" }], timezone: "Europe/Prague" }),
+    );
+    assert.equal(set.timezone, "Europe/Prague");
+    assert.equal(set.language, "cs-CZ");
+    assert.deepEqual(set.categories, ["VIP"]);
   });
 
   it("reports the field groups that changed", () => {
@@ -102,6 +134,20 @@ describe("projectCard", () => {
       makePerson({ firstName: "Janet", headline: "CEO", photoVersion: "2026-01-01T00:00:00.000Z" }),
     );
     assert.deepEqual(changedFieldGroups(base, changed), ["name", "headline", "photo"]);
+  });
+});
+
+describe("readFieldGroup", () => {
+  it("fills missing locale fields for legacy projection JSON", () => {
+    const projection = {
+      ...projectCard(makePerson()),
+      categories: undefined,
+      language: undefined,
+      timezone: undefined,
+    } as unknown as ReturnType<typeof projectCard>;
+    assert.equal(readFieldGroup(projection, "timezone"), null);
+    assert.equal(readFieldGroup(projection, "language"), null);
+    assert.deepEqual(readFieldGroup(projection, "categories"), []);
   });
 });
 

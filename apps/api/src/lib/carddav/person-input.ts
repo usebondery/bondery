@@ -48,10 +48,13 @@ interface PersonCardRow {
   headline: string | null;
   id: string;
   importantDates: { date: Date; note: string | null; type: string }[];
+  language: string | null;
   lastName: string | null;
   middleName: string | null;
   phones: { preferred: boolean; prefix: string; sortOrder: number; type: string; value: string }[];
   socials: { handle: string; platform: string }[];
+  tags: { tag: { label: string } }[];
+  timezone: string | null;
 }
 
 function pick<T extends string>(allowed: Set<string>, value: string, fallback: T): T {
@@ -93,6 +96,7 @@ function toCardInput(person: PersonCardRow): CardDavPersonInput {
       note: entry.note,
       type: pick(DATE_TYPES, entry.type, "other"),
     })),
+    language: person.language,
     lastName: person.lastName,
     middleName: person.middleName,
     phones: person.phones.map((phone) => ({
@@ -108,6 +112,8 @@ function toCardInput(person: PersonCardRow): CardDavPersonInput {
         ? [{ handle: social.handle, platform: social.platform as SocialPlatform }]
         : [],
     ),
+    tags: person.tags.map((membership) => ({ label: membership.tag.label })),
+    timezone: person.timezone,
   };
 }
 

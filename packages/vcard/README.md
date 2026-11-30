@@ -26,7 +26,7 @@ Internal vCard parsing and serialization utilities for Bondery.
 The CardDAV server keeps one projection per person. A projection holds the fields a device card shows. A device owns everything else, called the extras. The server stores both and renders vCard text from them.
 
 - `projectCard(input)` maps a `CardDavPersonInput` to a `CardProjection`. The projection is canonical and version-neutral. Every list has one stable order.
-- `CARD_FIELD_GROUPS`, `readFieldGroup(projection, group)` and `changedFieldGroups(a, b)` address the groups a three-way merge compares: `name`, `headline`, `phones`, `emails`, `addresses`, `websitesAndSocials`, `dates`, `photo`.
+- `CARD_FIELD_GROUPS`, `readFieldGroup(projection, group)` and `changedFieldGroups(a, b)` address the groups a three-way merge compares: `name`, `headline`, `phones`, `emails`, `addresses`, `websitesAndSocials`, `dates`, `photo`, `timezone`, `language`, and `categories`.
 - `splitHeadline(headline)` and `joinHeadline(title, org)` map between a headline and title plus organization. "Title @ Org" and "Title @Org" both split into title and org. The join gives "Title @Org".
 - `canonicalJson(projection, extras)` gives deterministic JSON with sorted keys.
 - `projectionEtag(projection, extras, version)` gives a strong, quoted ETag: 27 characters of base64url SHA-256, then `-3` or `-4`.
@@ -38,12 +38,12 @@ The CardDAV server keeps one projection per person. A projection holds the field
 
 ### Card rules
 
-- The projection leaves out notes, tags, groups, location, timezone, language, keep-in-touch and LinkedIn history.
+- The projection leaves out notes, groups, location, keep-in-touch and LinkedIn history. `timezone` and `language` are projection fields. `categories` holds tag labels the server fills from tags. The reader does not take `CATEGORIES` from a device card.
 - A date with year 1904 has no year. The writer gives it as `BDAY;X-APPLE-OMIT-YEAR=1604:1604-MM-DD`. Other dates are `itemN.X-ABDATE` with an `itemN.X-ABLabel`.
 - A profile URL of LinkedIn, Instagram or Facebook becomes a social profile. Any other URL stays a website.
 - WhatsApp and Signal are `IMPP` with `X-SERVICE-TYPE`. Other `IMPP` and `X-SOCIALPROFILE` values stay in the extras.
 - The writer never emits `REV`. A revision would change the text of an unchanged card, and the card would not reach a fixed point.
-- Same input gives the same bytes. `serializeCardV3(parse(serializeCardV3(p)).projection)` equals `serializeCardV3(p)`.
+- Same input gives the same bytes. `serializeCardV3(parse(serializeCardV3(p)).projection)` equals `serializeCardV3(p)`, after the caller puts `categories` back. The reader always clears them.
 - Device cards carry data Bondery does not store. The extras keep it: every unmapped property with its group and parameters, and the `N` prefix and suffix. Extras never hold `VERSION`, `PRODID`, `REV`, `UID`, a mapped property or the label of a mapped property. Extras never override a mapped field. Serialized extras are at most 64 KB.
 - The reader keeps the first `TITLE`, the first component of `ORG` and the first `N`. It drops the other values of these. It reads `FN` only when `N` has no name. Photos by URL are dropped. Only inline photos reach `photo`.
 - The reader does not set `photoVersion`. The caller sets it after it stores the photo.

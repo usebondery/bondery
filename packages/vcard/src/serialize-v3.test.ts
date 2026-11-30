@@ -172,6 +172,38 @@ describe("serializeCardV3", () => {
     assert.ok(text.includes("\r\nitem2.X-ABDATE;"));
   });
 
+  it("writes timezone, language and categories", () => {
+    const text = write(
+      makePerson({
+        language: "cs-CZ",
+        tags: [{ label: "Friends" }, { label: "Work" }],
+        timezone: "Europe/Prague",
+      }),
+    );
+    assert.ok(hasLine(text, "TZ:Europe/Prague"));
+    assert.ok(hasLine(text, "LANG:cs-CZ"));
+    assert.ok(hasLine(text, "CATEGORIES:Friends,Work"));
+  });
+
+  it("drops duplicate TZ, LANG and CATEGORIES extras when the writer owns them", () => {
+    const extras = {
+      namePrefix: "",
+      nameSuffix: "",
+      properties: [
+        { name: "TZ", parameters: [], value: "+0100" },
+        { name: "LANG", parameters: [], value: "cs-CZ" },
+        { name: "CATEGORIES", parameters: [], value: "Spoofed" },
+        { name: "NOTE", parameters: [], value: "kept" },
+      ],
+    };
+    const text = write(makePerson({ language: "cs-CZ", timezone: "Europe/Prague" }), extras);
+    assert.ok(hasLine(text, "TZ:Europe/Prague"));
+    assert.ok(!text.includes("TZ:+0100"));
+    assert.ok(hasLine(text, "LANG:cs-CZ"));
+    assert.ok(!text.includes("CATEGORIES:Spoofed"));
+    assert.ok(hasLine(text, "NOTE:kept"));
+  });
+
   it("is deterministic", () => {
     assert.equal(write(), write());
   });

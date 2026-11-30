@@ -15,11 +15,14 @@ function deviceCard(overrides: Partial<CardDavPersonInput> = {}) {
     headline: null,
     id: "device",
     importantDates: [],
+    language: null,
     lastName: null,
     middleName: null,
     phones: [],
     photoVersion: null,
     socials: [],
+    tags: [],
+    timezone: null,
     ...overrides,
   });
 }
@@ -161,5 +164,28 @@ describe("buildDevicePatch", () => {
       importantDates: [{ date: "1904-04-02", note: null, type: "birthday" }],
     });
     assert.equal(dates?.[0]?.date, "1904-04-02");
+  });
+
+  it("maps timezone and language groups onto the contact patch", () => {
+    const { patch } = patchFor(["timezone", "language"], {
+      language: "cs",
+      timezone: "Europe/Prague",
+    });
+    assert.equal(patch.timezone, "Europe/Prague");
+    assert.equal(patch.language, "cs");
+  });
+
+  it("clears timezone and language when the projection carries null", () => {
+    const { patch } = patchFor(["timezone", "language"]);
+    assert.equal(patch.timezone, null);
+    assert.equal(patch.language, null);
+  });
+
+  it("does not write categories onto the contact patch", () => {
+    const { patch, dates } = patchFor(["categories"], {
+      tags: [{ label: "VIP" }, { label: "Client" }],
+    });
+    assert.deepEqual(patch, {});
+    assert.equal(dates, undefined);
   });
 });

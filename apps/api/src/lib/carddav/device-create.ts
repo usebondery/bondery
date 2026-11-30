@@ -90,6 +90,8 @@ async function createPersonCard(
     "addresses",
     "websitesAndSocials",
     "dates",
+    "timezone",
+    "language",
   ]);
   const change = buildDevicePatch({
     defaultCountry: parsedCard.defaultCountry,

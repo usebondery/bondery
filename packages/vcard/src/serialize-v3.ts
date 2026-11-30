@@ -12,6 +12,7 @@ import {
   escapeVCardText,
   foldContentLine,
   normalizeNewlines,
+  unescapeVCardText,
 } from "#carddav-text.js";
 import type { VCardParameter, VCardProperty } from "#model.js";
 
@@ -240,6 +241,16 @@ function dateProperties(projection: CardProjection, nextGroup: () => string): VC
   return result;
 }
 
+function localeProperties(projection: CardProjection): VCardProperty[] {
+  return [
+    ...(projection.timezone ? [property("TZ", text(projection.timezone))] : []),
+    ...(projection.language ? [property("LANG", text(projection.language))] : []),
+    ...(projection.categories.length > 0
+      ? [property("CATEGORIES", projection.categories.map((label) => text(label)).join(","))]
+      : []),
+  ];
+}
+
 function photoProperty(photo: SerializeCardV3Options["photo"]): VCardProperty[] {
   if (!photo || photo.jpegBytes.length === 0) {
     return [];
@@ -253,10 +264,28 @@ function photoProperty(photo: SerializeCardV3Options["photo"]): VCardProperty[] 
 }
 
 function extraProperties(extras: CardExtras, projection: CardProjection): VCardProperty[] {
-  return extras.properties.filter(
-    (extra) =>
-      !OWNED_PROPERTY_NAMES.has(extra.name) && !(extra.name === "BDAY" && projection.birthday),
-  );
+  return extras.properties.filter((extra) => {
+    if (OWNED_PROPERTY_NAMES.has(extra.name)) {
+      return false;
+    }
+    if (extra.name === "BDAY" && projection.birthday) {
+      return false;
+    }
+    if (extra.name === "TZ" && projection.timezone) {
+      return false;
+    }
+    if (
+      extra.name === "LANG" &&
+      projection.language &&
+      unescapeVCardText(extra.value).trim() === projection.language
+    ) {
+      return false;
+    }
+    if (extra.name === "CATEGORIES") {
+      return false;
+    }
+    return true;
+  });
 }
 
 /**
@@ -285,6 +314,7 @@ function serializeCardV3(projection: CardProjection, options: SerializeCardV3Opt
     ...linkProperties(projection),
     ...dateProperties(projection, nextGroup),
     ...photoProperty(options.photo),
+    ...localeProperties(projection),
     ...extraProperties(extras, projection),
     property("END", "VCARD"),
   ];

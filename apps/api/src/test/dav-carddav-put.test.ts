@@ -291,7 +291,7 @@ describe("putting a person card", () => {
       assert.equal(await personRow(personId), null, "the person stays deleted");
     });
 
-    it("leaves notes and tags alone", async () => {
+    it("leaves notes and tag memberships alone", async () => {
       const { device, personId } = await richPerson(dav);
       await prisma.people.update({
         data: { notes: "<p>Private note</p>" },
@@ -313,6 +313,20 @@ describe("putting a person card", () => {
       });
       assert.equal(person.notes, "<p>Private note</p>");
       assert.equal(person.tags.length, 1);
+    });
+
+    it("writes timezone and language from the device card", async () => {
+      const { device, personId } = await richPerson(dav);
+      const { body, etag } = await fetchCard(dav, device, `${personId}.vcf`);
+      let edited = setLine(body, "TZ", "TZ;VALUE=TEXT:Europe/Berlin");
+      edited = setLine(edited, "LANG", "LANG:de");
+
+      const response = await put(dav, device, `${personId}.vcf`, edited, { "if-match": etag });
+      assert.equal(response.statusCode, 204);
+
+      const person = await personRow(personId);
+      assert.equal(person?.timezone, "Europe/Berlin");
+      assert.equal(person?.language, "de");
     });
 
     it("keeps properties without a mapping and serves them back", async () => {

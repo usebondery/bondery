@@ -1,7 +1,7 @@
 ---
 title: "ADR 0036: CardDAV contact sync"
 hidden: true
-last_updated: 2026-11-27
+last_updated: 2026-11-30
 description: The API serves CardDAV in-process, behind a deployment switch. Device keys live in the apikey table under their own Better Auth configuration, and sync tokens come from a reconciled projection that sync_change_log feeds.
 ---
 
@@ -28,7 +28,8 @@ The API already writes `sync_change_log`, an ordered change feed per user, for m
 8. **The conflict rule is simple.** The server compares a write with the version the device last saw (its ETag). If both sides changed one field group, the device wins and the server logs it. With no base version, the answer is 412. A delete needs `If-Match`.
 9. **Group cards are stored opaque.** The server keeps a device's group vCard as sent and never maps it to a Bondery group.
 10. **Notes do not sync.** Bondery notes are stored HTML. A device note stays in `people_vcard_extras` as plain text.
-11. **vCard 3.0 comes first.** Apple Contacts reads only 3.0. vCard 4.0 stays in scope and ships after 3.0 works with every client in the test matrix.
+11. **Timezone and language are card fields.** They map to `people.timezone` and `people.language`, and they merge like the other field groups. **Tags are written on the card as `CATEGORIES` and are not accepted from a device.** Membership changes and tag renames refold the card from the change log.
+12. **vCard 3.0 comes first.** Apple Contacts reads only 3.0. vCard 4.0 stays in scope and ships after 3.0 works with every client in the test matrix.
 
 ## Consequences
 

@@ -29,10 +29,13 @@ const PERSON_SELECT = {
   headline: true,
   id: true,
   importantDates: { select: { date: true, note: true, type: true } },
+  language: true,
   lastName: true,
   middleName: true,
   phones: { select: { preferred: true, prefix: true, sortOrder: true, type: true, value: true } },
   socials: { select: { handle: true, platform: true } },
+  tags: { select: { tag: { select: { label: true } } } },
+  timezone: true,
   vcardExtras: { select: { properties: true } },
 } as const;
 

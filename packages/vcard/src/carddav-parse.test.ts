@@ -181,8 +181,60 @@ describe("parseDeviceCard", () => {
         parameters: [{ name: "X-FLAG", values: ["a"] }],
         value: "b",
       },
-      { group: undefined, name: "CATEGORIES", parameters: [], value: "friends,work" },
     ]);
+    assert.deepEqual(parsed.projection.categories, []);
+  });
+
+  it("reads timezone, language and read-only categories", () => {
+    const parsed = person(
+      card(
+        "VERSION:3.0",
+        "UID:x",
+        "N:Doe;Jane;;;",
+        "TZ:Europe/Prague",
+        "TZ;VALUE=utc-offset:+0100",
+        "TZ:+0100",
+        "LANG;PREF=2:en",
+        "LANG;PREF=1:cs",
+        "CATEGORIES:Friends,Work",
+      ),
+    );
+    assert.equal(parsed.projection.timezone, "Europe/Prague");
+    assert.equal(parsed.projection.language, "cs");
+    assert.deepEqual(parsed.projection.categories, []);
+    assert.deepEqual(
+      parsed.extras.properties.map((entry) => [entry.name, entry.value]),
+      [
+        ["TZ", "+0100"],
+        ["TZ", "+0100"],
+        ["LANG", "en"],
+      ],
+    );
+  });
+
+  it("canonicalizes a known IANA timezone alias", () => {
+    const parsed = person(card("VERSION:3.0", "UID:x", "N:Doe;Jane;;;", "TZ:US/Samoa"));
+    assert.equal(parsed.projection.timezone, "Pacific/Pago_Pago");
+    assert.deepEqual(parsed.extras.properties, []);
+  });
+
+  it("round-trips timezone and language through serialize", () => {
+    const input = makePerson({
+      language: "cs-CZ",
+      tags: [{ label: "Friends" }, { label: "Work" }],
+      timezone: "Europe/Prague",
+    });
+    const projection = projectCard(input);
+    const first = serializeCardV3(projection, { extras: emptyCardExtras(), uid: UID });
+    const parsed = person(first);
+    assert.equal(parsed.projection.timezone, "Europe/Prague");
+    assert.equal(parsed.projection.language, "cs-CZ");
+    assert.deepEqual(parsed.projection.categories, []);
+    const second = serializeCardV3(
+      { ...parsed.projection, categories: projection.categories },
+      { extras: parsed.extras, uid: parsed.uid },
+    );
+    assert.equal(second, first);
   });
 
   it("never keeps VERSION, PRODID, REV, UID or mapped names in extras", () => {

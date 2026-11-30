@@ -76,6 +76,10 @@ async function editPersonCard(
     return { outcome: { status: 412 } };
   }
 
+  // Tag labels are outbound-only on the card. Force the device projection to Bondery's list so
+  // `mergeFieldGroups` never takes the categories group from a device edit.
+  parsedCard.projection.categories = current.projection.categories;
+
   const merge = mergeFieldGroups(base.projection, current.projection, parsedCard.projection);
   const extrasMerge = mergeExtras(base.extras, current.extras, parsedCard.extras);
   const conflicts = extrasMerge.conflict ? [...merge.conflicts, "extras"] : merge.conflicts;

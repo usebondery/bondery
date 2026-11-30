@@ -18,7 +18,7 @@ import { foldPersons, NOT_MYSELF } from "./fold-persons.js";
  * Version of the projection mapping. Raise it when `projectCard`, the extras handling or the
  * field mapping changes. The next reconcile of every address book then rebuilds its cards.
  */
-const CARDDAV_PROJECTION_VERSION = 1;
+const CARDDAV_PROJECTION_VERSION = 2;
 
 /** Transaction limits sized for one chunk of 500 persons with their child rows. */
 const CHUNK_TRANSACTION = { maxWait: 5000, timeout: 60_000 } as const;

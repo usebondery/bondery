@@ -1,4 +1,6 @@
 import { createSocialUrl } from "@bondery/helpers";
+import { type Claims, claim } from "#carddav-parse-claims.js";
+import { readCategories, readLanguage, readTimezone } from "#carddav-parse-locale.js";
 import type { DeviceCardPhoto } from "#carddav-parse-values.js";
 import {
   addressType,
@@ -20,12 +22,7 @@ import type {
   CardProjection,
 } from "#carddav-projection.js";
 import { joinHeadline, profilePlatformOfUrl, projectCard } from "#carddav-projection.js";
-import {
-  buildContentLine,
-  normalizeNewlines,
-  splitUnescaped,
-  unescapeVCardText,
-} from "#carddav-text.js";
+import { buildContentLine, normalizeNewlines, splitUnescaped } from "#carddav-text.js";
 import type { VCardProperty } from "#model.js";
 import { getParameter, getParameterValues } from "#parse/property-parsing.js";
 import { parseVCard } from "#parse.js";
@@ -56,7 +53,6 @@ const PROFILE_PLATFORMS: readonly CardProfilePlatform[] = ["linkedin", "instagra
 const MESSENGER_SCHEMES = ["whatsapp", "signal"] as const;
 
 const NAME_SPLIT_RE = /\s+/u;
-const LABEL_NAME = "X-ABLABEL";
 const LINE_BREAK_RE = /\n/gu;
 const DEVICE_LINE_TERMINATOR_OCTETS = 2;
 
@@ -83,27 +79,6 @@ type DeviceCardParseResult =
 interface ParseDeviceCardOptions {
   /** ISO country of the user. Reads national phone numbers as numbers of that country. */
   defaultCountry?: string | null;
-}
-
-interface Claims {
-  claimed: Set<VCardProperty>;
-  properties: VCardProperty[];
-}
-
-/** Marks a property as read. Returns the text of its `itemN.X-ABLabel`, which is read with it. */
-function claim(claims: Claims, entry: VCardProperty): string | null {
-  claims.claimed.add(entry);
-  if (!entry.group) {
-    return null;
-  }
-  const label = claims.properties.find(
-    (candidate) => candidate.group === entry.group && candidate.name === LABEL_NAME,
-  );
-  if (!label) {
-    return null;
-  }
-  claims.claimed.add(label);
-  return unescapeVCardText(label.value).trim();
 }
 
 function readName(
@@ -408,6 +383,9 @@ function parseDeviceCard(
   const socials = readSocials(claims);
   const importantDates = readDates(claims);
   const photo = readPhoto(claims);
+  const timezone = readTimezone(claims);
+  const language = readLanguage(claims);
+  readCategories(claims);
 
   const input: CardDavPersonInput = {
     addresses,
@@ -416,8 +394,10 @@ function parseDeviceCard(
     headline,
     id: uid,
     importantDates,
+    language,
     photoVersion: null,
     socials,
+    timezone,
   };
 
   let projection = projectCard(input);

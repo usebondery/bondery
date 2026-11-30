@@ -58,6 +58,8 @@ interface CardDavPersonInput {
   id: string;
   /** Dates as `YYYY-MM-DD`. Year 1904 means the year is unknown. */
   importantDates: Array<{ date: string; note: string | null; type: ImportantDateType }>;
+  /** BCP 47 language tag for the card. */
+  language?: string | null;
   lastName: string | null;
   middleName: string | null;
   phones: Array<{
@@ -71,6 +73,10 @@ interface CardDavPersonInput {
   /** `people.avatar_updated_at` as an ISO string. */
   photoVersion: string | null;
   socials: Array<{ handle: string; platform: SocialPlatform }>;
+  /** Bondery tag labels. The device reader does not fill this from `CATEGORIES`. */
+  tags?: Array<{ label: string }>;
+  /** IANA timezone name. */
+  timezone?: string | null;
 }
 
 interface CardPhone {
@@ -119,14 +125,20 @@ interface CardProjection {
   addresses: CardAddress[];
   /** `YYYY-MM-DD`, or `--MM-DD` when the year is unknown. */
   birthday: string | null;
+  /** Bondery tag labels. The device reader always gives an empty list. */
+  categories: string[];
   emails: CardEmail[];
   headline: { org: string | null; title: string | null };
+  /** BCP 47 language tag. */
+  language: string | null;
   messengers: CardMessenger[];
   name: { first: string; last: string; middle: string };
   otherDates: CardDate[];
   phones: CardPhone[];
   photoVersion: string | null;
   socialProfiles: CardSocialProfile[];
+  /** IANA timezone name. */
+  timezone: string | null;
   websites: string[];
 }
 
@@ -153,6 +165,9 @@ const CARD_FIELD_GROUPS = [
   "websitesAndSocials",
   "dates",
   "photo",
+  "timezone",
+  "language",
+  "categories",
 ] as const;
 
 type CardFieldGroup = (typeof CARD_FIELD_GROUPS)[number];
@@ -380,9 +395,27 @@ function projectDates(input: CardDavPersonInput): {
   return { birthday, otherDates };
 }
 
+function projectCategories(input: CardDavPersonInput): string[] {
+  const seen = new Set<string>();
+  const categories: string[] = [];
+  for (const tag of input.tags ?? []) {
+    const label = clean(tag.label);
+    if (!label) {
+      continue;
+    }
+    const key = label.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    categories.push(label);
+  }
+  return categories.sort((left, right) => compareText(left.toLowerCase(), right.toLowerCase()));
+}
+
 /**
- * Maps a person to the canonical fields of a card. Notes, tags, groups, location, timezone,
- * language, keep-in-touch and LinkedIn history are not part of a card.
+ * Maps a person to the canonical fields of a card. Notes, groups, location, keep-in-touch and
+ * LinkedIn history are not part of a card.
  *
  * Every list has one stable order, so equal people give equal projections.
  *
@@ -390,11 +423,15 @@ function projectDates(input: CardDavPersonInput): {
  * @returns Canonical projection.
  */
 function projectCard(input: CardDavPersonInput): CardProjection {
+  const language = clean(input.language);
+  const timezone = clean(input.timezone);
   return {
     addresses: projectAddresses(input),
     ...projectDates(input),
+    categories: projectCategories(input),
     emails: projectEmails(input),
     headline: splitHeadline(input.headline),
+    language: language || null,
     name: {
       first: clean(input.firstName),
       last: clean(input.lastName),
@@ -403,11 +440,15 @@ function projectCard(input: CardDavPersonInput): CardProjection {
     phones: projectPhones(input),
     photoVersion: input.photoVersion,
     ...projectSocials(input),
+    timezone: timezone || null,
   };
 }
 
-/** Value of one field group, for comparison in a three-way merge. */
-function readFieldGroup(projection: CardProjection, group: CardFieldGroup): unknown {
+/**
+ * Value of one field group, for comparison in a three-way merge. The projection may come back
+ * from stored JSON written before newer fields existed, so every field reads as optional.
+ */
+function readFieldGroup(projection: Partial<CardProjection>, group: CardFieldGroup): unknown {
   switch (group) {
     case "name":
       return projection.name;
@@ -429,6 +470,12 @@ function readFieldGroup(projection: CardProjection, group: CardFieldGroup): unkn
       return { birthday: projection.birthday, otherDates: projection.otherDates };
     case "photo":
       return projection.photoVersion;
+    case "timezone":
+      return projection.timezone ?? null;
+    case "language":
+      return projection.language ?? null;
+    case "categories":
+      return projection.categories ?? [];
   }
 }
 
