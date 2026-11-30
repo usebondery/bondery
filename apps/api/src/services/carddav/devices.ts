@@ -25,6 +25,7 @@ import {
   lockUserDevices,
   mapDevice,
 } from "./device-keys.js";
+import { resetAddressBook } from "./reset-address-book.js";
 
 type DeviceWithCredentials = { credentials: CarddavCredentials; device: CarddavDevice };
 
@@ -207,26 +208,37 @@ export async function rotateCarddavDevice(
   }
 }
 
-/** Revokes a device by deleting its key. The device row cascades. */
+/**
+ * Revokes a device by deleting its key. The device row cascades. When it was the user's last
+ * device, the same transaction clears the synced cards and resets the address book, so nothing
+ * of the connection stays behind. The device count is exact because the per-user lock is held.
+ */
 export async function deleteCarddavDevice(ctx: DomainContext, deviceId: string): Promise<void> {
   const { user } = ctx;
 
-  const apiKeyId = await prisma.$transaction(async (tx) => {
-    await lockUserDevices(tx, user.id);
+  const apiKeyId = await prisma.$transaction(
+    async (tx) => {
+      await lockUserDevices(tx, user.id);
 
-    const existing = await tx.carddavDevice.findFirst({
-      select: { apiKeyId: true },
-      where: { id: deviceId, userId: user.id },
-    });
-    if (!existing) {
-      throw deviceNotFound();
-    }
+      const existing = await tx.carddavDevice.findFirst({
+        select: { apiKeyId: true },
+        where: { id: deviceId, userId: user.id },
+      });
+      if (!existing) {
+        throw deviceNotFound();
+      }
 
-    await tx.apikey.deleteMany({
-      where: { configId: CARDDAV_KEY_CONFIG_ID, id: existing.apiKeyId, referenceId: user.id },
-    });
-    return existing.apiKeyId;
-  });
+      const deviceCount = await tx.carddavDevice.count({ where: { userId: user.id } });
+      await tx.apikey.deleteMany({
+        where: { configId: CARDDAV_KEY_CONFIG_ID, id: existing.apiKeyId, referenceId: user.id },
+      });
+      if (deviceCount === 1) {
+        await resetAddressBook(tx, user.id);
+      }
+      return existing.apiKeyId;
+    },
+    { timeout: DEVICE_TRANSACTION_TIMEOUT_MS },
+  );
 
   await forgetKeys([apiKeyId], ctx.log);
   await captureProductEvent(ctx, "carddav:device_revoke");

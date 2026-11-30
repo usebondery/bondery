@@ -66,6 +66,7 @@ const DAY_MS = 86_400_000;
 describe("carddav-first-build", () => {
   it("builds every card of a new user across several chunks", async () => {
     const { id } = await newUser();
+    await connectDevice(id);
     const total = CARDDAV_LIMITS.reconcileChunkSize * 2 + 100;
     await prisma.people.createMany({
       data: Array.from({ length: total }, (_unused, index) => ({
@@ -91,6 +92,7 @@ describe("carddav-first-build", () => {
 
   it("ends without work while another caller holds the address-book lock", async () => {
     const { ctx, id } = await newUser();
+    await connectDevice(id);
     await addPeople(ctx, 2);
     await reconcileToEnd(id);
     await addPeople(ctx, 1);

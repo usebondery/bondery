@@ -84,7 +84,6 @@ describe("/me/carddav with the switch off", () => {
       await app.inject({ headers, method: "POST", url: `/me/carddav/devices/${id}/rotate` }),
       await app.inject({ headers, method: "POST", url: `/me/carddav/devices/${id}/resume` }),
       await app.inject({ headers, method: "DELETE", url: `/me/carddav/devices/${id}` }),
-      await app.inject({ headers, method: "DELETE", url: "/me/carddav" }),
     ];
     for (const response of attempts) {
       assert.equal(response.statusCode, 404, response.body);

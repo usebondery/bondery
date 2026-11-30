@@ -23,7 +23,6 @@ describe("the DAV verify cache", () => {
   let helpers: Helpers;
   let fakeRedis: ReturnType<Helpers["createFakeRedis"]>;
   let services: typeof import("../services/carddav/devices.js");
-  let disconnectAll: typeof import("../services/carddav/disconnect-all.js");
   let setRedis: typeof import("../lib/platform/auth/dav-auth.js").setDavAuthRedisForTests;
   const userIds: string[] = [];
 
@@ -31,7 +30,6 @@ describe("the DAV verify cache", () => {
     process.env["BONDERY_INFRA_CARDDAV_ENABLED"] = "true";
     helpers = await import("./dav-test-helpers.js");
     services = await import("../services/carddav/devices.js");
-    disconnectAll = await import("../services/carddav/disconnect-all.js");
     ({ setDavAuthRedisForTests: setRedis } = await import("../lib/platform/auth/dav-auth.js"));
     fakeRedis = helpers.createFakeRedis();
     setRedis(() => fakeRedis);
@@ -152,13 +150,14 @@ describe("the DAV verify cache", () => {
     );
   });
 
-  it("answers 401 for every cached key after disconnect all", async () => {
+  it("answers 401 for every cached key after the last device is removed", async () => {
     const first = await newDevice();
     const second = await helpers.createDavDevice(first.user.id, "Second phone");
     assert.notEqual((await probe(first.user.id, first.key)).statusCode, 401);
     assert.notEqual((await probe(first.user.id, second.key)).statusCode, 401);
 
-    await disconnectAll.disconnectAllCarddavDevices(context(first.user));
+    await services.deleteCarddavDevice(context(first.user), first.deviceId);
+    await services.deleteCarddavDevice(context(first.user), second.deviceId);
 
     assert.equal((await probe(first.user.id, first.key)).statusCode, 401);
     assert.equal((await probe(first.user.id, second.key)).statusCode, 401);

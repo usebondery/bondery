@@ -243,7 +243,7 @@ describe("sync-collection on the address book", () => {
   });
 
   describe("tokens the server cannot use", () => {
-    it("refuses a token from before disconnect-all (new generation)", async () => {
+    it("refuses a token from before the last device was removed (new generation)", async () => {
       const { device } = await dav.setup(["Ada"]);
       const { token } = await initialSync(device);
       await prisma.$executeRaw`

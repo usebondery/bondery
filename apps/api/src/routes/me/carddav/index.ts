@@ -33,7 +33,6 @@ import {
   resumeCarddavDevice,
   rotateCarddavDevice,
 } from "../../../services/carddav/devices.js";
-import { disconnectAllCarddavDevices } from "../../../services/carddav/disconnect-all.js";
 
 const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
@@ -74,26 +73,6 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
     withDomainRoute(async (ctx) => ({
       carddav: await getCarddavSettings(ctx, { isEnabled: isEnabled(), serverUrl }),
     })),
-  );
-
-  fastify.delete(
-    "/",
-    {
-      schema: {
-        description: `Disconnect every device. Deletes all device passwords, the device list and the synced cards. Contacts stay. ${STEP_UP_NOTE}`,
-        response: {
-          ...noContentResponse,
-          ...standardErrorResponses,
-        },
-        summary: "Disconnect all CardDAV devices",
-      } satisfies FastifyZodOpenApiSchema,
-    },
-    withDomainRoute(async (ctx, { request }, reply) => {
-      assertEnabled();
-      await consumeStepUpHeader(ctx.user.id, request.headers);
-      await disconnectAllCarddavDevices(ctx);
-      return reply.status(204).send(null);
-    }),
   );
 
   fastify.post(
@@ -146,7 +125,7 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
     "/devices/:id",
     {
       schema: {
-        description: `Remove a device. Its password stops working at once. Cards already on the device stay there. ${STEP_UP_NOTE}`,
+        description: `Remove a device. Its password stops working at once. Cards already on the device stay there. Removing the last device also deletes the synced address book copy. Contacts stay. ${STEP_UP_NOTE}`,
         params: uuidParamSchema,
         response: {
           ...noContentResponse,

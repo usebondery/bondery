@@ -204,15 +204,14 @@ describe("/me/carddav with the switch on", () => {
     assert.notEqual(probe.statusCode, 401);
   });
 
-  it("requires step-up to create, rotate, remove and disconnect, and changes nothing without it", async () => {
+  it("requires step-up to create, rotate and remove, and changes nothing without it", async () => {
     const user = await newUser();
     const created = await connect(user);
 
     const noCreate = await call(user, "POST", "/me/carddav/devices", { payload: { name: "x" } });
     const noRotate = await call(user, "POST", `/me/carddav/devices/${created.device.id}/rotate`);
     const noRemove = await call(user, "DELETE", `/me/carddav/devices/${created.device.id}`);
-    const noDisconnect = await call(user, "DELETE", "/me/carddav");
-    for (const response of [noCreate, noRotate, noRemove, noDisconnect]) {
+    for (const response of [noCreate, noRotate, noRemove]) {
       assert.equal(response.statusCode, 403, response.body);
       assert.equal(errorCode(response.body), "session_not_fresh");
     }
@@ -339,71 +338,6 @@ describe("/me/carddav with the switch on", () => {
     const row = await prisma.carddavDevice.findUniqueOrThrow({ where: { id } });
     assert.equal(row.name, "Phone");
     assert.notEqual((await davProbe(owner.id, created.credentials.password)).statusCode, 401);
-  });
-
-  it("disconnects all: deletes keys, devices, cards and versions, and keeps persons and extras", async () => {
-    const user = await newUser();
-    await connect(user, "One");
-    await connect(user, "Two");
-    const restKey = await helpers.createRestKey(user.id);
-
-    const book = await prisma.carddavAddressBook.findUniqueOrThrow({ where: { userId: user.id } });
-    const person = await prisma.people.create({ data: { firstName: "Ada", userId: user.id } });
-    await prisma.peopleVcardExtras.create({
-      data: { personId: person.id, properties: { "X-TEST": "1" }, userId: user.id },
-    });
-    const card = await prisma.carddavCard.create({
-      data: {
-        addressBookId: book.id,
-        etag: "etag-1",
-        href: `${person.id}.vcf`,
-        kind: "person",
-        personId: person.id,
-        projection: {},
-        revision: 7n,
-        uid: person.id,
-        userId: user.id,
-      },
-    });
-    await prisma.carddavCardVersion.create({
-      data: { cardId: card.id, etag: "etag-0", projection: {} },
-    });
-    await prisma.carddavAddressBook.update({
-      data: {
-        projectionVersion: 4,
-        rebuildAfterPersonId: person.id,
-        rebuildHead: 90n,
-        reconciledThrough: 40n,
-        revision: 7n,
-        tombstoneFloor: 3n,
-      },
-      where: { id: book.id },
-    });
-
-    const response = await call(user, "DELETE", "/me/carddav", { stepUp: true });
-    assert.equal(response.statusCode, 204, response.body);
-
-    assert.equal(await prisma.carddavDevice.count({ where: { userId: user.id } }), 0);
-    assert.equal(
-      await prisma.apikey.count({ where: { configId: "carddav", referenceId: user.id } }),
-      0,
-    );
-    assert.equal(await prisma.carddavCard.count({ where: { userId: user.id } }), 0);
-    assert.equal(await prisma.carddavCardVersion.count({ where: { cardId: card.id } }), 0);
-
-    const reset = await prisma.carddavAddressBook.findUniqueOrThrow({ where: { userId: user.id } });
-    assert.equal(reset.id, book.id);
-    assert.notEqual(reset.generation, book.generation);
-    assert.equal(reset.revision, 0n);
-    assert.equal(reset.reconciledThrough, 0n);
-    assert.equal(reset.tombstoneFloor, 0n);
-    assert.equal(reset.projectionVersion, 0);
-    assert.equal(reset.rebuildHead, null);
-    assert.equal(reset.rebuildAfterPersonId, null);
-
-    assert.equal(await prisma.people.count({ where: { id: person.id } }), 1);
-    assert.equal(await prisma.peopleVcardExtras.count({ where: { personId: person.id } }), 1);
-    assert.equal(await prisma.apikey.count({ where: { id: restKey.keyId } }), 1);
   });
 
   it("never lists device keys on /me/api-keys", async () => {
