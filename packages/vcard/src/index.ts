@@ -60,3 +60,11 @@ export { parseVCard, parseVCards } from "#parse.js";
 export { serializeVCard } from "#serialize.js";
 export type { SerializeCardV3Options } from "#serialize-v3.js";
 export { CARDDAV_PRODID, serializeCardV3 } from "#serialize-v3.js";
+export type {
+  DetectableVCardSourceId,
+  DetectVCardSourceResult,
+  VCardQuirk,
+  VCardSourceProfile,
+  VCardVersion,
+} from "#sources/index.js";
+export { detectVCardSource, VCARD_SOURCE_PROFILES } from "#sources/index.js";

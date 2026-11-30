@@ -405,6 +405,7 @@
       "Cancel": "Cancel",
       "ChooseContactsHint": "Choose which contacts you want to import",
       "Continue": "Continue",
+      "DetectedNote": "Havaitsimme {app}-viennin, joten vaihdoimme {app}-tuontiin.",
       "DropzoneDescription": "We will parse all contacts and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
       "ErrorTitle": "Import failed",
@@ -415,19 +416,13 @@
       "ImportingTitle": "Importing contacts...",
       "ImportSelected": "Import selected ({count})",
       "ImportSuccess": "Imported: {imported}, skipped: {skipped}",
-      "InstructionStep1": "On iPhone: Open Contacts app, select contacts, tap Share and choose \"Export vCard\"",
-      "InstructionStep2": "On Android: Open Contacts app, go to Settings/Export and save as .vcf file",
-      "InstructionStep3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
-      "InstructionStep4": "Upload the .vcf file in the next step",
       "InstructionsTitle": "How to export contacts",
-      "IntroDescription1": "You can upload contacts exported from your phone as a .vcf (vCard) file.",
       "IntroDescription2": "After upload, we parse all contacts and let you choose which ones to import.",
       "IntroDescription3": "Uploaded files are only used for parsing and are not stored on our server.",
-      "IntroTitle": "How vCard import works",
+      "IntroTitle": "Miten {app}-tuonti toimii",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
-      "MobileContacts": "Mobile contacts (vcards)",
-      "ModalTitle": "Mobile contacts import",
+      "ModalTitle": "{app}-tuonti",
       "NoContactsFound": "No contacts to preview.",
       "NoContactsMatchSearch": "No such contact found.",
       "NoContactsSelected": "Select at least one contact to import.",
@@ -437,9 +432,56 @@
       "ProcessingContacts": "Processing contacts",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Lataa yhteystiedot, jotka veit iCloudista.",
+          "Step1": "Varmista iPhonessa, että Yhteystiedot on päällä kohdassa Asetukset → nimesi → iCloud.",
+          "Step2": "Avaa tietokoneella icloud.com/contacts ja kirjaudu sisään.",
+          "Step3": "Valitse kaikki yhteystiedot (Ctrl+A tai Cmd+A).",
+          "Step4": "Napsauta hammasratasta ja sitten Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Lataa yhteystiedot, jotka veit Google Contactsista vCardina.",
+          "Step1": "Avaa contacts.google.com.",
+          "Step2": "Napsauta Export vasemmassa valikossa.",
+          "Step3": "Valitse „vCard (for iOS Contacts)“ ja napsauta Export. Älä valitse CSV:tä.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Lataa yhteystiedot, jotka latasit Nextcloud-osoitekirjasta.",
+          "Step1": "Avaa Contacts-sovellus Nextcloudissa.",
+          "Step2": "Napsauta „⋯“-valikkoa osoitekirjan vieressä.",
+          "Step3": "Napsauta Download. Nextcloud tallentaa .vcf-tiedoston.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Lataa .vcf-tiedosto mistä tahansa yhteystietosovelluksesta.",
+          "Step1": "On iPhone: Open Contacts app, select contacts, tap Share and choose \"Export vCard\"",
+          "Step2": "On Android: Open Contacts app, go to Settings/Export and save as .vcf file",
+          "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
+          "Title": "Tuo toisesta sovelluksesta"
+        },
+        "proton": {
+          "Description": "Lataa yhteystiedot, jotka veit Proton Mailista.",
+          "Step1": "Avaa Proton Mail ja siirry Contacts-osioon.",
+          "Step2": "Avaa Settings ja sitten Import/Export.",
+          "Step3": "Valitse Export contacts. Proton tallentaa .vcf-tiedoston.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Lataa yhteystiedot, jotka veit Samsung Contacts -sovelluksesta.",
+          "Step1": "Avaa Contacts-sovellus Samsung-puhelimessa.",
+          "Step2": "Avaa valikko ja sitten Manage contacts.",
+          "Step3": "Napauta Import or export contacts ja sitten Export.",
+          "Step4": "Tallenna tiedosto ja siirrä .vcf tietokoneelle.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
+      "UploadStep": "Upload the .vcf file in the next step",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

@@ -6,7 +6,9 @@
 
 export {
   BRAND_ICON_BACKGROUND,
+  BRAND_ICON_KIND,
   BRAND_ICON_SRC,
+  type BrandIconKind,
   type BrandIconName,
 } from "#brandIcons.generated.js";
 export {

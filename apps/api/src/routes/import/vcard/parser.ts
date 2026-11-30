@@ -1,6 +1,11 @@
 import { formatAddressLabel } from "@bondery/helpers";
-import type { VCardPreparedContact } from "@bondery/schemas";
-import { parseVCards, vCardToContactDraft } from "@bondery/vcard";
+import type { VCardDialect, VCardPreparedContact, VCardSourceId } from "@bondery/schemas";
+import {
+  detectVCardSource,
+  type ParsedVCard,
+  parseVCards,
+  vCardToContactDraft,
+} from "@bondery/vcard";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
 import { getGeocoder } from "../../../lib/integrations/mapy.js";
 
@@ -124,6 +129,35 @@ function normalizeString(value: string | null | undefined): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+function dialectOf(parsed: ParsedVCard[]): VCardDialect {
+  const versions = new Set<string>();
+  const encodings = new Set<string>();
+
+  for (const entry of parsed) {
+    if (entry.raw.version !== null) {
+      versions.add(entry.raw.version);
+    }
+    for (const property of entry.raw.properties) {
+      const encoding = property.parameters.find((parameter) => parameter.name === "ENCODING")
+        ?.values[0];
+      if (encoding !== undefined && encoding.length > 0) {
+        encodings.add(encoding.toLowerCase());
+      }
+    }
+  }
+
+  return {
+    encoding: encodings.size === 1 ? (Array.from(encodings)[0] ?? null) : null,
+    version: versions.size === 1 ? (Array.from(versions)[0] ?? null) : null,
+  };
+}
+
+interface ParsedVCardUpload {
+  contacts: VCardPreparedContact[];
+  detectedSource: VCardSourceId | null;
+  dialect: VCardDialect;
+}
+
 /**
  * Parses uploaded .vcf files, validates addresses via geocoding, and returns
  * normalized contacts ready for preview and import.
@@ -139,17 +173,18 @@ function normalizeString(value: string | null | undefined): string | null {
  *  - No addresses are silently dropped — geocoder coverage gaps should not prevent import.
  *
  * @param files Uploaded .vcf file buffers.
- * @returns Array of prepared contacts for the import preview.
+ * @returns Prepared contacts plus the detected source and dialect.
  */
-export async function parseVCardUpload(
+export async function parseVCardUploadResult(
   files: UploadFile[],
   defaultCountry: string | null = null,
-): Promise<VCardPreparedContact[]> {
+): Promise<ParsedVCardUpload> {
   if (files.length === 0) {
     throw new Error("No files uploaded");
   }
 
   const contacts: VCardPreparedContact[] = [];
+  const allParsed: ParsedVCard[] = [];
 
   for (const file of files) {
     const content = file.content.toString("utf8");
@@ -160,6 +195,8 @@ export async function parseVCardUpload(
     } catch (error) {
       throw new Error(`Failed to parse ${file.fileName}: invalid vCard format`, { cause: error });
     }
+
+    allParsed.push(...parsed);
 
     for (const entry of parsed) {
       const draft = vCardToContactDraft(entry.card, { defaultCountry });
@@ -225,5 +262,20 @@ export async function parseVCardUpload(
     );
   }
 
+  const detection = detectVCardSource(allParsed);
+
+  return {
+    contacts,
+    detectedSource: detection.source,
+    dialect: dialectOf(allParsed),
+  };
+}
+
+/** Parses uploaded .vcf files and returns prepared contacts for the import preview. */
+export async function parseVCardUpload(
+  files: UploadFile[],
+  defaultCountry: string | null = null,
+): Promise<VCardPreparedContact[]> {
+  const { contacts } = await parseVCardUploadResult(files, defaultCountry);
   return contacts;
 }

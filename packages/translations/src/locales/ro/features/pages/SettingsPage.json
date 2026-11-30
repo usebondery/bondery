@@ -413,6 +413,7 @@
       "Cancel": "Anula",
       "ChooseContactsHint": "Alege ce contacte vrei să imporți",
       "Continue": "Continua",
+      "DetectedNote": "Am detectat un export {app}, așa că am trecut la importatorul {app}.",
       "DropzoneDescription": "Vom analiza toate contactele și le vom pregăti pentru import.",
       "DropzoneTitle": "Plasează fișierul .vcf aici",
       "ErrorTitle": "Import eșuat",
@@ -423,19 +424,13 @@
       "ImportingTitle": "Se importă contacte…",
       "ImportSelected": "Importă selecția ({count})",
       "ImportSuccess": "Importate: {imported}, omise: {skipped}",
-      "InstructionStep1": "Pe iPhone: deschide Contacts, selectează contactele, apasă Share și alege „Export vCard”",
-      "InstructionStep2": "Pe Android: deschide Contacts, mergi la Settings/Export și salvează ca fișier .vcf",
-      "InstructionStep3": "Transferă fișierul .vcf pe computer (de ex. prin e-mail, stocare în cloud, partajare de pe telefon…)",
-      "InstructionStep4": "Încarcă fișierul .vcf la pasul următor",
       "InstructionsTitle": "Cum exporți contacte",
-      "IntroDescription1": "Poți încărca contacte exportate de pe telefon ca fișier .vcf (vCard).",
       "IntroDescription2": "După încărcare, analizăm toate contactele și îți lăsăm să alegi pe care să le imporți.",
       "IntroDescription3": "Fișierele încărcate sunt folosite doar pentru analiză și nu sunt stocate pe serverul nostru.",
-      "IntroTitle": "Cum funcționează importul vCard",
+      "IntroTitle": "Cum funcționează importul din {app}",
       "Invalid": "Nevalide: {count}",
       "InvalidFile": "Fișier invalid. Încarcă un fișier .vcf (vCard).",
-      "MobileContacts": "Contacte mobile (vCards)",
-      "ModalTitle": "Import contacte mobile",
+      "ModalTitle": "Import {app}",
       "NoContactsFound": "Niciun contact de previzualizat.",
       "NoContactsMatchSearch": "Niciun contact potrivit.",
       "NoContactsSelected": "Selectează cel puțin un contact de importat.",
@@ -445,9 +440,56 @@
       "ProcessingContacts": "Se procesează contactele",
       "SelectVcfFile": "Selectează fișier .vcf",
       "SkipLabel": "Deja în Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Încarcă contactele pe care le-ai exportat din iCloud.",
+          "Step1": "Pe iPhone, activează Contacte în Setări → numele tău → iCloud.",
+          "Step2": "Pe computer, deschide icloud.com/contacts și autentifică-te.",
+          "Step3": "Selectează toate contactele (Ctrl+A sau Cmd+A).",
+          "Step4": "Apasă pe pictograma rotiță, apoi Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Încarcă contactele pe care le-ai exportat din Google Contacts ca vCard.",
+          "Step1": "Deschide contacts.google.com.",
+          "Step2": "Apasă Export în meniul din stânga.",
+          "Step3": "Alege „vCard (for iOS Contacts)” și apasă Export. Nu alege CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Încarcă contactele descărcate dintr-o agendă Nextcloud.",
+          "Step1": "Deschide aplicația Contacts în Nextcloud.",
+          "Step2": "Apasă meniul „⋯” de lângă agendă.",
+          "Step3": "Apasă Download. Nextcloud salvează un fișier .vcf.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Încarcă un fișier .vcf din orice aplicație de contacte.",
+          "Step1": "Pe iPhone: deschide Contacts, selectează contactele, apasă Share și alege „Export vCard”",
+          "Step2": "Pe Android: deschide Contacts, mergi la Settings/Export și salvează ca fișier .vcf",
+          "Step3": "Transferă fișierul .vcf pe computer (de ex. prin e-mail, stocare în cloud, partajare de pe telefon…)",
+          "Title": "Importă din altă aplicație"
+        },
+        "proton": {
+          "Description": "Încarcă contactele pe care le-ai exportat din Proton Mail.",
+          "Step1": "Deschide Proton Mail și mergi la Contacts.",
+          "Step2": "Deschide Settings, apoi Import/Export.",
+          "Step3": "Alege Export contacts. Proton salvează un fișier .vcf.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Încarcă contactele pe care le-ai exportat din Samsung Contacts.",
+          "Step1": "Deschide aplicația Contacts pe telefonul Samsung.",
+          "Step2": "Deschide meniul, apoi Manage contacts.",
+          "Step3": "Atinge Import or export contacts, apoi Export.",
+          "Step4": "Salvează fișierul și mută .vcf-ul pe computer.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import finalizat",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
+      "UploadStep": "Încarcă fișierul .vcf la pasul următor",
       "Valid": "Valide: {count}",
       "WillAddLabel": "Adăugăm"
     }

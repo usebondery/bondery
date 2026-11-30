@@ -421,6 +421,7 @@
       "Cancel": "Скасувати",
       "ChooseContactsHint": "Виберіть контакти для імпорту",
       "Continue": "Продовжити",
+      "DetectedNote": "Ми розпізнали експорт {app}, тому перемкнулися на імпортер {app}.",
       "DropzoneDescription": "Розберемо усі контакти і підготуємо к імпорту.",
       "DropzoneTitle": "Перетягніть .vcf сюди",
       "ErrorTitle": "Імпорт не вдався",
@@ -431,19 +432,13 @@
       "ImportingTitle": "Імпорт контактів…",
       "ImportSelected": "Імпортувати вибрані ({count})",
       "ImportSuccess": "Імпортировано: {imported}, пропущено: {skipped}",
-      "InstructionStep1": "На iPhone: відкрийте «Контакти», виберіть контакти, «Поділитися» → «Експорт vCard»",
-      "InstructionStep2": "На Android: відкрийте «Контакти», Налаштування/Експорти збережіть .vcf",
-      "InstructionStep3": "Перенесите .vcf на компьютер (ел. пошта, облако, кабель…)",
-      "InstructionStep4": "На наступнем шаге завантажите .vcf",
       "InstructionsTitle": "Як експортувати контакти",
-      "IntroDescription1": "Можна завантажити контакти з телефону в формате .vcf (vCard).",
       "IntroDescription2": "Після завантажки ми розберемо усі контакти і запропонуємо вибрати, яких імпортувати.",
       "IntroDescription3": "Завантажені файли використовуються лише для розбіра і не зберігаються на сервері.",
-      "IntroTitle": "Як працює імпорт vCard",
+      "IntroTitle": "Як працює імпорт з {app}",
       "Invalid": "Некоректно: {count}",
       "InvalidFile": "Некоректний файл. Завантажте файл .vcf (vCard).",
-      "MobileContacts": "Мобильние контакти (vCard)",
-      "ModalTitle": "Імпорт мобильних контактів",
+      "ModalTitle": "Імпорт {app}",
       "NoContactsFound": "Ні контактів для попереднього перегляду.",
       "NoContactsMatchSearch": "Такого контакту не знайдено.",
       "NoContactsSelected": "Виберіть хоча б один контакт.",
@@ -453,9 +448,56 @@
       "ProcessingContacts": "Обробка контактів",
       "SelectVcfFile": "Вибрати .vcf",
       "SkipLabel": "Уже в Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Завантажте контакти, які ви експортували з iCloud.",
+          "Step1": "На iPhone увімкніть Контакти в Параметри → ваше ім’я → iCloud.",
+          "Step2": "На комп’ютері відкрийте icloud.com/contacts і увійдіть.",
+          "Step3": "Виберіть усі контакти (Ctrl+A або Cmd+A).",
+          "Step4": "Натисніть значок шестерні, потім Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Завантажте контакти, які ви експортували з Google Contacts як vCard.",
+          "Step1": "Відкрийте contacts.google.com.",
+          "Step2": "Натисніть Export у лівому меню.",
+          "Step3": "Оберіть «vCard (for iOS Contacts)» і натисніть Export. Не обирайте CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Завантажте контакти, які ви завантажили з адресної книги Nextcloud.",
+          "Step1": "Відкрийте застосунок Contacts у Nextcloud.",
+          "Step2": "Натисніть меню «⋯» біля адресної книги.",
+          "Step3": "Натисніть Download. Nextcloud зберігає файл .vcf.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Завантажте файл .vcf з будь-якого застосунку контактів.",
+          "Step1": "На iPhone: відкрийте «Контакти», виберіть контакти, «Поділитися» → «Експорт vCard»",
+          "Step2": "На Android: відкрийте «Контакти», Налаштування/Експорти збережіть .vcf",
+          "Step3": "Перенесите .vcf на компьютер (ел. пошта, облако, кабель…)",
+          "Title": "Імпорт з іншого застосунку"
+        },
+        "proton": {
+          "Description": "Завантажте контакти, які ви експортували з Proton Mail.",
+          "Step1": "Відкрийте Proton Mail і перейдіть у Contacts.",
+          "Step2": "Відкрийте Settings, потім Import/Export.",
+          "Step3": "Оберіть Export contacts. Proton зберігає файл .vcf.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Завантажте контакти, які ви експортували з Samsung Contacts.",
+          "Step1": "Відкрийте застосунок Contacts на телефоні Samsung.",
+          "Step2": "Відкрийте меню, потім Manage contacts.",
+          "Step3": "Натисніть Import or export contacts, потім Export.",
+          "Step4": "Збережіть файл і перенесіть .vcf на комп’ютер.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Імпорт завершєн",
       "Total": "Всего: {count}",
       "TotalLabel": "Усього",
+      "UploadStep": "На наступнем шаге завантажите .vcf",
       "Valid": "Верно: {count}",
       "WillAddLabel": "Додамо"
     }

@@ -13754,6 +13754,10 @@ paths:
                     tempId: tmp-vcard-1
                     website: null
                     whatsapp: null
+                detectedSource: google
+                dialect:
+                  encoding: null
+                  version: "2.1"
                 invalidCount: 0
                 totalCount: 1
                 validCount: 1
@@ -14017,6 +14021,33 @@ paths:
                         - whatsapp
                       additionalProperties: false
                     description: Prepared contacts from the vCard file
+                  detectedSource:
+                    nullable: true
+                    description: Detected contact app, or null when the file is mixed or unknown
+                    type: string
+                    enum:
+                      - proton
+                      - google
+                      - samsung
+                      - nextcloud
+                      - apple
+                      - other
+                  dialect:
+                    type: object
+                    properties:
+                      encoding:
+                        nullable: true
+                        description: Declared ENCODING parameter from the file, or null when none is set
+                        type: string
+                      version:
+                        nullable: true
+                        description: vCard VERSION of the upload, or null when cards disagree
+                        type: string
+                    required:
+                      - encoding
+                      - version
+                    additionalProperties: false
+                    description: vCard version and encoding observed in the file
                   invalidCount:
                     type: number
                     description: Number of rows that cannot be imported
@@ -14028,6 +14059,8 @@ paths:
                     description: Number of rows that can be imported
                 required:
                   - contacts
+                  - detectedSource
+                  - dialect
                   - invalidCount
                   - totalCount
                   - validCount

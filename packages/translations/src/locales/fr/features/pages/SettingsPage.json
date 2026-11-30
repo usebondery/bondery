@@ -405,6 +405,7 @@
       "Cancel": "Annuler",
       "ChooseContactsHint": "Choose which contacts you want to import",
       "Continue": "Continuer",
+      "DetectedNote": "Nous avons détecté un export {app}, donc nous sommes passés à l’importateur {app}.",
       "DropzoneDescription": "We will parse all contacts and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
       "ErrorTitle": "Import failed",
@@ -415,19 +416,13 @@
       "ImportingTitle": "Importing contacts...",
       "ImportSelected": "Import selected ({count})",
       "ImportSuccess": "Imported: {imported}, skipped: {skipped}",
-      "InstructionStep1": "On iPhone: Open Contacts app, select contacts, tap Share and choose \"Export vCard\"",
-      "InstructionStep2": "On Android: Open Contacts app, go to Settings/Export and save as .vcf file",
-      "InstructionStep3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
-      "InstructionStep4": "Upload the .vcf file in the next step",
       "InstructionsTitle": "How to export contacts",
-      "IntroDescription1": "You can upload contacts exported from your phone as a .vcf (vCard) file.",
       "IntroDescription2": "After upload, we parse all contacts and let you choose which ones to import.",
       "IntroDescription3": "Uploaded files are only used for parsing and are not stored on our server.",
-      "IntroTitle": "How vCard import works",
+      "IntroTitle": "Comment fonctionne l’import {app}",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
-      "MobileContacts": "Mobile contacts (vcards)",
-      "ModalTitle": "Mobile contacts import",
+      "ModalTitle": "Import {app}",
       "NoContactsFound": "No contacts to preview.",
       "NoContactsMatchSearch": "Aucun contact correspondant.",
       "NoContactsSelected": "Select at least one contact to import.",
@@ -437,9 +432,56 @@
       "ProcessingContacts": "Processing contacts",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Importez les contacts que vous avez exportés depuis iCloud.",
+          "Step1": "Sur l’iPhone, activez Contacts dans Réglages → votre nom → iCloud.",
+          "Step2": "Sur l’ordinateur, ouvrez icloud.com/contacts et connectez-vous.",
+          "Step3": "Sélectionnez tous les contacts (Ctrl+A ou Cmd+A).",
+          "Step4": "Cliquez sur l’icône d’engrenage, puis Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Importez les contacts que vous avez exportés de Google Contacts en vCard.",
+          "Step1": "Ouvrez contacts.google.com.",
+          "Step2": "Cliquez sur Export dans le menu de gauche.",
+          "Step3": "Choisissez « vCard (for iOS Contacts) » et cliquez sur Export. Ne choisissez pas CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Importez les contacts téléchargés depuis un carnet Nextcloud.",
+          "Step1": "Ouvrez l’app Contacts dans Nextcloud.",
+          "Step2": "Cliquez sur le menu « ⋯ » à côté du carnet d’adresses.",
+          "Step3": "Cliquez sur Download. Nextcloud enregistre un fichier .vcf.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Importez un fichier .vcf depuis n’importe quelle app de contacts.",
+          "Step1": "On iPhone: Open Contacts app, select contacts, tap Share and choose \"Export vCard\"",
+          "Step2": "On Android: Open Contacts app, go to Settings/Export and save as .vcf file",
+          "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
+          "Title": "Importer depuis une autre app"
+        },
+        "proton": {
+          "Description": "Importez les contacts que vous avez exportés de Proton Mail.",
+          "Step1": "Ouvrez Proton Mail et allez dans Contacts.",
+          "Step2": "Ouvrez Settings, puis Import/Export.",
+          "Step3": "Choisissez Export contacts. Proton enregistre un fichier .vcf.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Importez les contacts que vous avez exportés de l’app Samsung Contacts.",
+          "Step1": "Ouvrez l’app Contacts sur votre téléphone Samsung.",
+          "Step2": "Ouvrez le menu, puis Manage contacts.",
+          "Step3": "Appuyez sur Import or export contacts, puis Export.",
+          "Step4": "Enregistrez le fichier, puis copiez le .vcf sur l’ordinateur.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
+      "UploadStep": "Upload the .vcf file in the next step",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

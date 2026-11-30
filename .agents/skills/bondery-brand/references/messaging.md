@@ -116,9 +116,10 @@ Update these tables **and** the visuals together. Drop the "Soon" flag only when
 
 - **Source:** [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) (`homarr-labs/dashboard-icons`). No CLI or MCP was installed when this was built, so files were fetched from the public CDN (`cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/<name>.svg`; MCP is `png/mcp.png`). The index is `metadata.json` in that repo.
 - **Vet before adding:** download into an empty folder, grep for `<script`, `on*=`, `foreignObject`, and external `href`, and check the bytes really are an SVG (two "svg" files turned out to be PNG data).
-- **Store:** `apps/website/public/images/brands/`, listed in `features/brand-icons.ts` (`BRAND_ICONS`).
-- **Render on a neutral rounded tile.** Some marks are dark on transparent and vanish on a dark surface.
-- **Only contact sources use logos** (LinkedIn, Instagram, WhatsApp, in `public/images/brands/`). The AI clients use Tabler icon buttons instead. Delete a logo file when nothing renders it.
+- **Store (website):** `apps/website/public/images/brands/`, listed in `features/brand-icons.ts` (`BRAND_ICONS`).
+- **Store (product import tiles):** `packages/branding/src/assets/brands/`. Proton Mail, Google Contacts, and Nextcloud Contacts SVGs come from Dashboard Icons. The catalog lists no licence for those native entries. Samsung is Simple Icons, CC0 (`#1428A0`). Apple was already in the folder. Nominative use of Apple and Google marks needs a human legal check before merge.
+- **Render on a neutral rounded tile.** Some marks are dark on transparent and vanish on a dark surface. Colour marks (`kind: "color"`) skip the tile and paint the SVG as a background image.
+- **Only contact sources use logos** (LinkedIn, Instagram, WhatsApp, in `public/images/brands/`; Proton, Google Contacts, Samsung, Nextcloud, Apple in `packages/branding`). The AI clients use Tabler icon buttons instead. Delete a logo file when nothing renders it.
 - A mark only names a real integration. It is not an endorsement claim.
 
 ---

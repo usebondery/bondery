@@ -405,6 +405,7 @@
       "Cancel": "Mégse",
       "ChooseContactsHint": "Válaszd ki a importálandó kapcsolatokat",
       "Continue": "Tovább",
+      "DetectedNote": "Felismertünk egy {app}-exportot, ezért átváltottunk a {app} importálóra.",
       "DropzoneDescription": "Feldolgozzuk az összes kapcsolatot, és importra készítjük őket.",
       "DropzoneTitle": "Ide húzd a .vcf fájlt",
       "ErrorTitle": "Az import nem sikerült",
@@ -415,19 +416,13 @@
       "ImportingTitle": "Kapcsolatok importálása…",
       "ImportSelected": "Kijelöltek importálása ({count})",
       "ImportSuccess": "Importálva: {imported}, kihagyva: {skipped}",
-      "InstructionStep1": "iPhone-on: nyisd meg a Névjegyek appot, válaszd ki a kapcsolatokat, koppints a Megosztásra, majd az „Export vCard” lehetőségre",
-      "InstructionStep2": "Androidon: nyisd meg a Névjegyek appot, menj a Beállítások/Export menübe, és mentsd .vcf fájlba",
-      "InstructionStep3": "Vidd át a .vcf fájlt a számítógépre (pl. e-mailben, felhőben, telefonos megosztással…)",
-      "InstructionStep4": "A következő lépésben töltsd fel a .vcf fájlt",
       "InstructionsTitle": "Kapcsolatok exportálása",
-      "IntroDescription1": "Feltöltheted a telefonról exportált kapcsolatokat .vcf (vCard) fájlban.",
       "IntroDescription2": "Feltöltés után feldolgozzuk az összes kapcsolatot, és kiválaszthatod, melyeket importálod.",
       "IntroDescription3": "A feltöltött fájlokat csak feldolgozásra használjuk, a szerveren nem tároljuk.",
-      "IntroTitle": "Így működik a vCard-import",
+      "IntroTitle": "Így működik a {app} import",
       "Invalid": "Érvénytelen: {count}",
       "InvalidFile": "Érvénytelen fájl. Tölts fel .vcf (vCard) fájlt.",
-      "MobileContacts": "Mobil névjegyek (vCard)",
-      "ModalTitle": "Mobil névjegyek importja",
+      "ModalTitle": "{app} import",
       "NoContactsFound": "Nincs előnézetre kapcsolat.",
       "NoContactsMatchSearch": "Nincs ilyen kapcsolat.",
       "NoContactsSelected": "Válassz ki legalább egy importálandó kapcsolatot.",
@@ -437,9 +432,56 @@
       "ProcessingContacts": "Kapcsolatok feldolgozása",
       "SelectVcfFile": ".vcf fájl kiválasztása",
       "SkipLabel": "Már a Bonderyben",
+      "Sources": {
+        "apple": {
+          "Description": "Töltsd fel az iCloudból exportált névjegyeket.",
+          "Step1": "iPhone-on kapcsold be a Kontaktokat a Beállítások → a neved → iCloud menüben.",
+          "Step2": "A számítógépen nyisd meg az icloud.com/contacts oldalt, és jelentkezz be.",
+          "Step3": "Jelöld ki az összes névjegyet (Ctrl+A vagy Cmd+A).",
+          "Step4": "Kattints a fogaskerék ikonra, majd az Export vCard gombra.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Töltsd fel a Google Contactsból vCardként exportált névjegyeket.",
+          "Step1": "Nyisd meg a contacts.google.com oldalt.",
+          "Step2": "Kattints az Export gombra a bal menüben.",
+          "Step3": "Válaszd a „vCard (for iOS Contacts)” lehetőséget, majd Export. Ne válassz CSV-t.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Töltsd fel a Nextcloud-címjegyzékből letöltött névjegyeket.",
+          "Step1": "Nyisd meg a Contacts alkalmazást a Nextcloudban.",
+          "Step2": "Kattints a „⋯” menüre a címjegyzék mellett.",
+          "Step3": "Kattints a Download gombra. A Nextcloud .vcf fájlt ment.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Töltsd fel egy .vcf fájlt bármely névjegyalkalmazásból.",
+          "Step1": "iPhone-on: nyisd meg a Névjegyek appot, válaszd ki a kapcsolatokat, koppints a Megosztásra, majd az „Export vCard” lehetőségre",
+          "Step2": "Androidon: nyisd meg a Névjegyek appot, menj a Beállítások/Export menübe, és mentsd .vcf fájlba",
+          "Step3": "Vidd át a .vcf fájlt a számítógépre (pl. e-mailben, felhőben, telefonos megosztással…)",
+          "Title": "Importálás másik alkalmazásból"
+        },
+        "proton": {
+          "Description": "Töltsd fel a Proton Mailből exportált névjegyeket.",
+          "Step1": "Nyisd meg a Proton Mailt, és lépj a Contacts részre.",
+          "Step2": "Nyisd meg a Settings, majd az Import/Export menüt.",
+          "Step3": "Válaszd az Export contacts lehetőséget. A Proton .vcf fájlt ment.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Töltsd fel a Samsung Contacts alkalmazásból exportált névjegyeket.",
+          "Step1": "Nyisd meg a Contacts alkalmazást a Samsung telefonon.",
+          "Step2": "Nyisd meg a menüt, majd a Manage contacts pontot.",
+          "Step3": "Koppints az Import or export contacts, majd az Export gombra.",
+          "Step4": "Mentsd a fájlt, majd másold a .vcf fájlt a számítógépre.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Az import kész",
       "Total": "Összesen: {count}",
       "TotalLabel": "Összesen",
+      "UploadStep": "A következő lépésben töltsd fel a .vcf fájlt",
       "Valid": "Érvényes: {count}",
       "WillAddLabel": "Hozzáadjuk"
     }

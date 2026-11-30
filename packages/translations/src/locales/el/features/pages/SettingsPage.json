@@ -405,6 +405,7 @@
       "Cancel": "Ακύρωση",
       "ChooseContactsHint": "Διάλεξε ποιες επαφές θέλεις να εισαγάγεις",
       "Continue": "Συνέχεια",
+      "DetectedNote": "Εντοπίσαμε εξαγωγή από {app}, γι’ αυτό αλλάξαμε στον εισαγωγέα {app}.",
       "DropzoneDescription": "Θα αναλύσουμε όλες τις επαφές και θα τις ετοιμάσουμε για εισαγωγή.",
       "DropzoneTitle": "Άφησε το αρχείο .vcf εδώ",
       "ErrorTitle": "Η εισαγωγή απέτυχε",
@@ -415,19 +416,13 @@
       "ImportingTitle": "Εισαγωγή επαφών...",
       "ImportSelected": "Εισαγωγή επιλεγμένων ({count})",
       "ImportSuccess": "Εισήχθησαν: {imported}, παραλείφθηκαν: {skipped}",
-      "InstructionStep1": "Σε iPhone: Άνοιξε την εφαρμογή Επαφές, επίλεξε επαφές, πάτησε Κοινοποίηση και διάλεξε «Εξαγωγή vCard»",
-      "InstructionStep2": "Σε Android: Άνοιξε την εφαρμογή Επαφές, πήγαινε στις Ρυθμίσεις/Εξαγωγή και αποθήκευσε ως αρχείο .vcf",
-      "InstructionStep3": "Μετάφερε το αρχείο .vcf στον υπολογιστή σου (π.χ. με email, αποθήκευση στο cloud, κοινοποίηση από το τηλέφωνο...)",
-      "InstructionStep4": "Ανέβασε το αρχείο .vcf στο επόμενο βήμα",
       "InstructionsTitle": "Πώς να εξαγάγεις επαφές",
-      "IntroDescription1": "Μπορείς να ανεβάσεις επαφές από το τηλέφωνό σου σε αρχείο .vcf (vCard).",
       "IntroDescription2": "Μετά το ανέβασμα, αναλύουμε όλες τις επαφές και διαλέγεις ποιες θα εισαγάγεις.",
       "IntroDescription3": "Τα αρχεία που ανεβάζεις χρησιμοποιούνται μόνο για ανάλυση και δεν αποθηκεύονται στον διακομιστή μας.",
-      "IntroTitle": "Πώς λειτουργεί η εισαγωγή vCard",
+      "IntroTitle": "Πώς λειτουργεί η εισαγωγή από {app}",
       "Invalid": "Μη έγκυρες: {count}",
       "InvalidFile": "Μη έγκυρο αρχείο. Ανέβασε ένα αρχείο .vcf (vCard).",
-      "MobileContacts": "Επαφές κινητού (vCard)",
-      "ModalTitle": "Εισαγωγή επαφών κινητού",
+      "ModalTitle": "Εισαγωγή από {app}",
       "NoContactsFound": "Δεν υπάρχουν επαφές για προεπισκόπηση.",
       "NoContactsMatchSearch": "Δεν βρέθηκε τέτοια επαφή.",
       "NoContactsSelected": "Επίλεξε τουλάχιστον μία επαφή για εισαγωγή.",
@@ -437,9 +432,56 @@
       "ProcessingContacts": "Επεξεργασία επαφών",
       "SelectVcfFile": "Επιλογή αρχείου .vcf",
       "SkipLabel": "Ήδη στο Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Ανέβασε επαφές που εξήγαγες από το iCloud.",
+          "Step1": "Στο iPhone, βεβαιώσου ότι οι Επαφές είναι ενεργές στα Ρυθμίσεις → το όνομά σου → iCloud.",
+          "Step2": "Στον υπολογιστή άνοιξε το icloud.com/contacts και συνδέσου.",
+          "Step3": "Επίλεξε όλες τις επαφές (Ctrl+A ή Cmd+A).",
+          "Step4": "Κάνε κλικ στο εικονίδιο γραναζιού και μετά Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Ανέβασε επαφές που εξήγαγες από το Google Contacts ως vCard.",
+          "Step1": "Άνοιξε το contacts.google.com.",
+          "Step2": "Κάνε κλικ στο Export στο αριστερό μενού.",
+          "Step3": "Διάλεξε «vCard (for iOS Contacts)» και κάνε κλικ στο Export. Μην διαλέξεις CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Ανέβασε επαφές που κατέβασες από ένα βιβλίο διευθύνσεων του Nextcloud.",
+          "Step1": "Άνοιξε την εφαρμογή Contacts στο Nextcloud.",
+          "Step2": "Κάνε κλικ στο μενού «⋯» δίπλα στο βιβλίο διευθύνσεων.",
+          "Step3": "Κάνε κλικ στο Download. Το Nextcloud αποθηκεύει ένα αρχείο .vcf.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Ανέβασε ένα αρχείο .vcf από οποιαδήποτε εφαρμογή επαφών.",
+          "Step1": "Σε iPhone: Άνοιξε την εφαρμογή Επαφές, επίλεξε επαφές, πάτησε Κοινοποίηση και διάλεξε «Εξαγωγή vCard»",
+          "Step2": "Σε Android: Άνοιξε την εφαρμογή Επαφές, πήγαινε στις Ρυθμίσεις/Εξαγωγή και αποθήκευσε ως αρχείο .vcf",
+          "Step3": "Μετάφερε το αρχείο .vcf στον υπολογιστή σου (π.χ. με email, αποθήκευση στο cloud, κοινοποίηση από το τηλέφωνο...)",
+          "Title": "Εισαγωγή από άλλη εφαρμογή"
+        },
+        "proton": {
+          "Description": "Ανέβασε επαφές που εξήγαγες από το Proton Mail.",
+          "Step1": "Άνοιξε το Proton Mail και πήγαινε στις Contacts.",
+          "Step2": "Άνοιξε Settings και μετά Import/Export.",
+          "Step3": "Διάλεξε Export contacts. Το Proton αποθηκεύει ένα αρχείο .vcf.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Ανέβασε επαφές που εξήγαγες από την εφαρμογή Samsung Contacts.",
+          "Step1": "Άνοιξε την εφαρμογή Contacts στο τηλέφωνο Samsung.",
+          "Step2": "Άνοιξε το μενού και μετά Manage contacts.",
+          "Step3": "Πάτησε Import or export contacts και μετά Export.",
+          "Step4": "Αποθήκευσε το αρχείο και μετακίνησέ το στον υπολογιστή.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Η εισαγωγή ολοκληρώθηκε",
       "Total": "Σύνολο: {count}",
       "TotalLabel": "Σύνολο",
+      "UploadStep": "Ανέβασε το αρχείο .vcf στο επόμενο βήμα",
       "Valid": "Έγκυρες: {count}",
       "WillAddLabel": "Θα προστεθούν"
     }

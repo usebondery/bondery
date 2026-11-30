@@ -17,10 +17,12 @@ import type {
   redirectResponseSchema,
   scrapedEducationEntrySchema,
   scrapedWorkHistoryEntrySchema,
+  vcardDialectSchema,
   vcardImportCommitRequestSchema,
   vcardImportCommitResponseSchema,
   vcardParseResponseSchema,
   vcardPreparedContactSchema,
+  vcardSourceIdSchema,
 } from "./schema.js";
 import type {
   EnrichContactRequest,
@@ -39,11 +41,13 @@ import type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  VCardDialect,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
 } from "./types.js";
+import type { VCardSourceId } from "./vcard-source.js";
 
 export type _ScrapedWorkHistoryEntry = Assert<
   IsEqual<ScrapedWorkHistoryEntry, z.infer<typeof scrapedWorkHistoryEntrySchema>>
@@ -96,6 +100,8 @@ export type _InstagramImportCommitResponse = Assert<
 export type _VCardPreparedContact = Assert<
   IsEqual<VCardPreparedContact, z.infer<typeof vcardPreparedContactSchema>>
 >;
+export type _VCardSourceId = Assert<IsEqual<VCardSourceId, z.infer<typeof vcardSourceIdSchema>>>;
+export type _VCardDialect = Assert<IsEqual<VCardDialect, z.infer<typeof vcardDialectSchema>>>;
 export type _VCardParseResponse = Assert<
   IsEqual<VCardParseResponse, z.infer<typeof vcardParseResponseSchema>>
 >;

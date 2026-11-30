@@ -11,6 +11,7 @@ last_updated: 2026-11-29
 - Website: the Claude tile on the landing page now links to Bondery's listing in the Claude connector directory, so visitors can reach the plugin page directly.
 - Agents: a Claude Code prompt hook now points the agent at the `bondery-changelog` skill whenever a prompt mentions the changelog, so the skill loads instead of the agent working from memory. The hook lives in `.claude/settings.json`; its script is `scripts/dev/claude-prompt-hook.mjs`.
 - Webapp, Mobile, API: Phone numbers can now be marked Mobile, next to Home and Work. New phone numbers start as Mobile. The vCard export writes Mobile as `TYPE=cell`, and vCard import reads `TYPE=cell` as Mobile. Emails keep Home and Work.
+- Webapp: Settings → Data management has one import card per contacts app (Proton, Google Contacts, Samsung, Nextcloud, iPhone). If you upload a file from a different app, the importer switches to that app's steps and keeps your parsed contacts.
 
 ### 🐛 Fixed
 

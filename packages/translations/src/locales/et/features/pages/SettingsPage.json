@@ -405,6 +405,7 @@
       "Cancel": "Tühista",
       "ChooseContactsHint": "Vali, millised kontaktid tahad importida",
       "Continue": "Jätka",
+      "DetectedNote": "Tuvastasime {app} ekspordi, seega lülitusime {app} importijale.",
       "DropzoneDescription": "Parsime kõik kontaktid ja valmistame need impordiks ette.",
       "DropzoneTitle": "Lohista .vcf-fail siia",
       "ErrorTitle": "Import ebaõnnestus",
@@ -415,19 +416,13 @@
       "ImportingTitle": "Importin kontakte…",
       "ImportSelected": "Impordi valitud ({count})",
       "ImportSuccess": "Imporditud: {imported}, vahele jäetud: {skipped}",
-      "InstructionStep1": "iPhone'il: Ava Kontaktid rakendus, vali kontaktid, puuduta Jaga ja vali „Export vCard“",
-      "InstructionStep2": "Androidil: Ava Kontaktid rakendus, mine Seaded/Ekspordi ja salvesta .vcf failina",
-      "InstructionStep3": "Kanna .vcf-fail arvutisse (nt e-kirjaga, pilvetalletusse või telefoni jagamisega…)",
-      "InstructionStep4": "Laadi .vcf-fail üles järgmises sammus",
       "InstructionsTitle": "Kuidas kontakte eksportida",
-      "IntroDescription1": "Saad üles laadida telefonist eksporditud kontaktid .vcf (vCard) failina.",
       "IntroDescription2": "Pärast üleslaadimist parsime kõik kontaktid ja sa validad, millised importida.",
       "IntroDescription3": "Üles laaditud faile kasutatakse ainult parsimiseks ja ne ei salvestu meie serverisse.",
-      "IntroTitle": "Kuidas vCard import töötab",
+      "IntroTitle": "Kuidas {app} import töötab",
       "Invalid": "Vigane: {count}",
       "InvalidFile": "Vigane fail. Laadi üles .vcf (vCard) fail.",
-      "MobileContacts": "Mobiilikontaktid (vCard)",
-      "ModalTitle": "Mobiilikontaktide import",
+      "ModalTitle": "{app} import",
       "NoContactsFound": "Pole kontakte eelvaates.",
       "NoContactsMatchSearch": "Sellist kontakti ei leitud.",
       "NoContactsSelected": "Vali vähemalt üks importitav kontakt.",
@@ -437,9 +432,56 @@
       "ProcessingContacts": "Töötlen kontakte",
       "SelectVcfFile": "Vali .vcf-fail",
       "SkipLabel": "Juba Bonderys",
+      "Sources": {
+        "apple": {
+          "Description": "Laadi üles kontaktid, mille eksportisid iCloudist.",
+          "Step1": "iPhone’is lülita Kontaktid sisse menüüs Seaded → sinu nimi → iCloud.",
+          "Step2": "Arvutis ava icloud.com/contacts ja logi sisse.",
+          "Step3": "Vali kõik kontaktid (Ctrl+A või Cmd+A).",
+          "Step4": "Klõpsa hammasratta ikooni ja seejärel Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Laadi üles kontaktid, mille eksportisid Google Contactsist vCardina.",
+          "Step1": "Ava contacts.google.com.",
+          "Step2": "Klõpsa vasakus menüüs Export.",
+          "Step3": "Vali „vCard (for iOS Contacts)“ ja klõpsa Export. Ära vali CSV-d.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Laadi üles kontaktid, mille laadisid alla Nextcloudi aadressiraamatust.",
+          "Step1": "Ava Nextcloudis Contactsi rakendus.",
+          "Step2": "Klõpsa aadressiraamatu kõrval menüüd „⋯“.",
+          "Step3": "Klõpsa Download. Nextcloud salvestab .vcf-faili.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Laadi üles .vcf-fail mis tahes kontaktirakendusest.",
+          "Step1": "iPhone'il: Ava Kontaktid rakendus, vali kontaktid, puuduta Jaga ja vali „Export vCard“",
+          "Step2": "Androidil: Ava Kontaktid rakendus, mine Seaded/Ekspordi ja salvesta .vcf failina",
+          "Step3": "Kanna .vcf-fail arvutisse (nt e-kirjaga, pilvetalletusse või telefoni jagamisega…)",
+          "Title": "Impordi teisest rakendusest"
+        },
+        "proton": {
+          "Description": "Laadi üles kontaktid, mille eksportisid Proton Mailist.",
+          "Step1": "Ava Proton Mail ja mine Contactsi.",
+          "Step2": "Ava Settings ja seejärel Import/Export.",
+          "Step3": "Vali Export contacts. Proton salvestab .vcf-faili.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Laadi üles kontaktid, mille eksportisid Samsung Contactsi rakendusest.",
+          "Step1": "Ava Contactsi rakendus Samsungi telefonis.",
+          "Step2": "Ava menüü ja seejärel Manage contacts.",
+          "Step3": "Puuduta Import or export contacts ja seejärel Export.",
+          "Step4": "Salvesta fail ja tõsta .vcf-fail arvutisse.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import lõpetatud",
       "Total": "Kokku: {count}",
       "TotalLabel": "Kokku",
+      "UploadStep": "Laadi .vcf-fail üles järgmises sammus",
       "Valid": "Sobiv: {count}",
       "WillAddLabel": "Lisame"
     }

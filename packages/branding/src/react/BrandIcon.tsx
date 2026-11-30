@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
 import {
   BRAND_ICON_BACKGROUND,
+  BRAND_ICON_KIND,
   BRAND_ICON_SRC,
   type BrandIconName,
 } from "../brandIcons.generated.js";
@@ -14,17 +15,17 @@ export interface BrandIconProps {
   name: BrandIconName;
   /** Corner radius of the tile. Defaults to 28% of `size`, which reads as a squircle. */
   radius?: number;
-  /** Tile edge length in CSS px. The glyph is inset to 60% of this. */
+  /** Tile edge length in CSS px. Mask glyphs are inset to 60% of this. */
   size?: number;
   style?: CSSProperties;
 }
 
 /**
- * A brand logo on its own brand-coloured tile.
+ * A brand logo on its own brand-coloured tile, or a full-colour mark with no tile.
  *
- * The glyph is painted as a CSS mask, so it takes `glyphColor` and stays a vector at any size.
- * Use it anywhere a real product needs to be recognisable: integration tiles, import sources,
- * connected accounts.
+ * Mask marks are painted as a CSS mask, so they take `glyphColor` and stay a vector at any size.
+ * Colour marks are drawn as a background image at `size`. Use it anywhere a real product needs to
+ * be recognisable: integration tiles, import sources, connected accounts.
  */
 export function BrandIcon({
   name,
@@ -33,6 +34,28 @@ export function BrandIcon({
   glyphColor = "#fff",
   style,
 }: BrandIconProps): ReactElement {
+  const cornerRadius = radius ?? Math.round(size * 0.28);
+
+  if (BRAND_ICON_KIND[name] === "color") {
+    return (
+      <span
+        aria-hidden="true"
+        style={{
+          backgroundImage: `url("${BRAND_ICON_SRC[name]}")`,
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "contain",
+          borderRadius: cornerRadius,
+          display: "inline-block",
+          flexShrink: 0,
+          height: size,
+          width: size,
+          ...style,
+        }}
+      />
+    );
+  }
+
   const glyphSize = Math.round(size * 0.6);
 
   return (
@@ -41,7 +64,7 @@ export function BrandIcon({
       style={{
         alignItems: "center",
         background: BRAND_ICON_BACKGROUND[name],
-        borderRadius: radius ?? Math.round(size * 0.28),
+        borderRadius: cornerRadius,
         display: "inline-flex",
         flexShrink: 0,
         height: size,

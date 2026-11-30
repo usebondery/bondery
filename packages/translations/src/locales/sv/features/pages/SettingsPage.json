@@ -405,6 +405,7 @@
       "Cancel": "Avbryt",
       "ChooseContactsHint": "Välj, hvilke kontakter du vil importerae",
       "Continue": "Fortsät",
+      "DetectedNote": "Vi upptäckte en {app}-export, så vi bytte till {app}-importören.",
       "DropzoneDescription": "Vi parser alle kontakter och forbereder dem till import.",
       "DropzoneTitle": "Slip .vcf-filen her",
       "ErrorTitle": "Import mislykkedes",
@@ -415,19 +416,13 @@
       "ImportingTitle": "Importeraer kontakter…",
       "ImportSelected": "Importera valgte ({count})",
       "ImportSuccess": "Importeraet: {imported}, sprunget over: {skipped}",
-      "InstructionStep1": "På iPhone: Åbn kontakter, välj kontakter, tryk Del och välj Exporter vCard",
-      "InstructionStep2": "På Android: Åbn kontakter, gå till Inställningar/Exportér, och spara som .vcf-fil",
-      "InstructionStep3": "Overföre .vcf-filen till computeren (t.ex. via e-post, cloud eller deling fra telefonen…)",
-      "InstructionStep4": "Upload .vcf-filen i näste trin",
       "InstructionsTitle": "Så här exporterer du kontakter",
-      "IntroDescription1": "Du kan uploade kontakter exporteret fra telefonen som .vcf (vCard).",
       "IntroDescription2": "Efter upload parser vi alle kontakter, och du väljer, hvilke der importeraes.",
       "IntroDescription3": "Uploadede filer bruges kun till parsing och sparames ikke på serveren.",
-      "IntroTitle": "Så här fungerer vCard-import",
+      "IntroTitle": "Så fungerar import från {app}",
       "Invalid": "Ugyldig: {count}",
       "InvalidFile": "Ugyldig fil. Upload en .vcf (vCard)-fil.",
-      "MobileContacts": "Mobilkontakter (vCards)",
-      "ModalTitle": "Importera mobilkontakter",
+      "ModalTitle": "{app}-import",
       "NoContactsFound": "Inga kontakter at forhåndsvise.",
       "NoContactsMatchSearch": "Inga kontakt med det navn.",
       "NoContactsSelected": "Välj mindst én kontakt at importerae.",
@@ -437,9 +432,56 @@
       "ProcessingContacts": "Behandler kontakter",
       "SelectVcfFile": "Välj .vcf-fil",
       "SkipLabel": "Redan i Bondery",
+      "Sources": {
+        "apple": {
+          "Description": "Ladda upp kontakter som du exporterade från iCloud.",
+          "Step1": "På iPhone, se till att Kontakter är på under Inställningar → ditt namn → iCloud.",
+          "Step2": "Öppna icloud.com/contacts på datorn och logga in.",
+          "Step3": "Markera alla kontakter (Ctrl+A eller Cmd+A).",
+          "Step4": "Klicka på kugghjulsikonen och sedan Export vCard.",
+          "Title": "{app}"
+        },
+        "google": {
+          "Description": "Ladda upp kontakter som du exporterade från Google Contacts som vCard.",
+          "Step1": "Öppna contacts.google.com.",
+          "Step2": "Klicka på Export i vänstermenyn.",
+          "Step3": "Välj „vCard (for iOS Contacts)“ och klicka på Export. Välj inte CSV.",
+          "Title": "{app}"
+        },
+        "nextcloud": {
+          "Description": "Ladda upp kontakter som du laddade ner från en Nextcloud-adressbok.",
+          "Step1": "Öppna Contacts-appen i Nextcloud.",
+          "Step2": "Klicka på menyn „⋯“ bredvid adressboken.",
+          "Step3": "Klicka på Download. Nextcloud sparar en .vcf-fil.",
+          "Title": "{app}"
+        },
+        "other": {
+          "Description": "Ladda upp en .vcf-fil från valfri kontaktapp.",
+          "Step1": "På iPhone: Åbn kontakter, välj kontakter, tryk Del och välj Exporter vCard",
+          "Step2": "På Android: Åbn kontakter, gå till Inställningar/Exportér, och spara som .vcf-fil",
+          "Step3": "Overföre .vcf-filen till computeren (t.ex. via e-post, cloud eller deling fra telefonen…)",
+          "Title": "Importera från en annan app"
+        },
+        "proton": {
+          "Description": "Ladda upp kontakter som du exporterade från Proton Mail.",
+          "Step1": "Öppna Proton Mail och gå till Contacts.",
+          "Step2": "Öppna Settings och sedan Import/Export.",
+          "Step3": "Välj Export contacts. Proton sparar en .vcf-fil.",
+          "Title": "{app}"
+        },
+        "samsung": {
+          "Description": "Ladda upp kontakter som du exporterade från Samsung Contacts.",
+          "Step1": "Öppna Contacts-appen på din Samsung-telefon.",
+          "Step2": "Öppna menyn och sedan Manage contacts.",
+          "Step3": "Tryck på Import or export contacts och sedan Export.",
+          "Step4": "Spara filen och flytta .vcf-filen till datorn.",
+          "Title": "{app}"
+        }
+      },
       "SuccessTitle": "Import fuldfört",
       "Total": "I alt: {count}",
       "TotalLabel": "Totalt",
+      "UploadStep": "Upload .vcf-filen i näste trin",
       "Valid": "Gyldig: {count}",
       "WillAddLabel": "Lägger till"
     }

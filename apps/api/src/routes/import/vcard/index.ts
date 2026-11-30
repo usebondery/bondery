@@ -15,7 +15,7 @@ import type { AppRoutePlugin } from "../../../lib/platform/fastify-types.js";
 import { withOkResponse } from "../../../lib/platform/openapi/responses.js";
 import { IMPORT_TIER } from "../../../lib/platform/rate-limit.js";
 import { withDomainRoute } from "../../../lib/platform/with-domain-route.js";
-import { parseVCardUpload } from "./parser.js";
+import { parseVCardUploadResult } from "./parser.js";
 
 export const vcardImportRoutes: AppRoutePlugin = async (fastify) => {
   fastify.addHook("onRoute", (routeOptions) => {
@@ -55,13 +55,15 @@ export const vcardImportRoutes: AppRoutePlugin = async (fastify) => {
 
         const ctx = domainContextFromRequest(request);
         const defaultCountry = await loadDefaultPhoneCountryForUser(domainDb(ctx), ctx.user.id);
-        const contacts = await parseVCardUpload(files, defaultCountry);
+        const parsed = await parseVCardUploadResult(files, defaultCountry);
 
         const response: VCardParseResponse = {
-          contacts,
-          invalidCount: contacts.filter((item) => !item.isValid).length,
-          totalCount: contacts.length,
-          validCount: contacts.filter((item) => item.isValid).length,
+          contacts: parsed.contacts,
+          detectedSource: parsed.detectedSource,
+          dialect: parsed.dialect,
+          invalidCount: parsed.contacts.filter((item) => !item.isValid).length,
+          totalCount: parsed.contacts.length,
+          validCount: parsed.contacts.filter((item) => item.isValid).length,
         };
 
         return response;
