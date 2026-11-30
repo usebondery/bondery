@@ -13,7 +13,10 @@ export interface BrandIconProps {
   glyphColor?: string;
   /** Product whose mark to draw. */
   name: BrandIconName;
-  /** Corner radius of the tile. Defaults to 28% of `size`, which reads as a squircle. */
+  /**
+   * Corner radius of the mask tile. Defaults to 28% of `size`, which reads as a squircle.
+   * Colour marks keep their own silhouette, so the radius never clips them.
+   */
   radius?: number;
   /** Tile edge length in CSS px. Mask glyphs are inset to 60% of this. */
   size?: number;
@@ -24,8 +27,10 @@ export interface BrandIconProps {
  * A brand logo on its own brand-coloured tile, or a full-colour mark with no tile.
  *
  * Mask marks are painted as a CSS mask, so they take `glyphColor` and stay a vector at any size.
- * Colour marks are drawn as a background image at `size`. Use it anywhere a real product needs to
- * be recognisable: integration tiles, import sources, connected accounts.
+ * Colour marks are drawn as a background image at `size`, unclipped: the artwork carries its own
+ * silhouette, and a tile radius would cut off marks that fill the frame, such as the ProtonMail
+ * envelope. Use it anywhere a real product needs to be recognisable: integration tiles, import
+ * sources, connected accounts.
  */
 export function BrandIcon({
   name,
@@ -45,7 +50,6 @@ export function BrandIcon({
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           backgroundSize: "contain",
-          borderRadius: cornerRadius,
           display: "inline-block",
           flexShrink: 0,
           height: size,

@@ -23,7 +23,10 @@ type MarkKind = "mask" | "color";
  * Product marks shown on import tiles and connected-account rows.
  *
  * `background` is the official brand colour, or `"transparent"` for colour marks.
- * `Simple Icons` dropped LinkedIn for trademark reasons, so that file is authored here.
+ * LinkedIn ships two marks: `linkedin` is the glyph on a brand tile for connected-account rows,
+ * `linkedinapp` is the full-colour app icon for import tiles. Simple Icons dropped the LinkedIn
+ * glyph for trademark reasons, so that file is authored here; the app icon comes from
+ * selfh.st/icons (CC BY 4.0).
  */
 const MARKS: ReadonlyArray<{
   background: string;
@@ -32,13 +35,8 @@ const MARKS: ReadonlyArray<{
   svg: string;
 }> = [
   { background: "#0A66C2", kind: "mask", name: "linkedin", svg: "linkedin.svg" },
-  {
-    background:
-      "linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)",
-    kind: "mask",
-    name: "instagram",
-    svg: "instagram.svg",
-  },
+  { background: "transparent", kind: "color", name: "linkedinapp", svg: "linkedin-app.svg" },
+  { background: "transparent", kind: "color", name: "instagram", svg: "instagram.svg" },
   { background: "#181717", kind: "mask", name: "github", svg: "github.svg" },
   {
     background: "#2F2F2F",

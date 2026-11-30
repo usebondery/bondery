@@ -44,6 +44,8 @@ The import tiles in Settings → Data management show the contacts app each file
 
 - `samsung.svg`: the Samsung Contacts app icon (One UI 7), from Logopedia. Samsung is a trademark of Samsung Electronics. Bondery is not affiliated with or endorsed by Samsung. The artwork is unchanged. A browser extension had added Dark Reader attributes to the downloaded copy, and the `<symbol>` wrapper is a plain group now.
 - `ios-contacts.svg`: the iOS Contacts app icon, from Wikimedia Commons (`Contacts iOS.svg`) by Chabe01, licensed CC BY-SA 4.0. The file is unchanged. iOS and iPhone are trademarks of Apple Inc. Bondery is not affiliated with or endorsed by Apple.
+- `instagram.svg`: the Instagram app icon, from dashboardicons.com (homarr-labs/dashboard-icons). Instagram is a trademark of Meta Platforms, Inc. Bondery is not affiliated with or endorsed by Meta.
+- `linkedin-app.svg`: the LinkedIn app icon, from selfh.st/icons, licensed CC BY 4.0 (Icons by selfh.st/icons). `linkedin.svg` is the glyph tile used for connected accounts; `linkedinapp` is this app icon, used by the LinkedIn import tile. LinkedIn is a trademark of LinkedIn Corporation. Bondery is not affiliated with or endorsed by LinkedIn.
 
 Use an icon only to name the contacts app it stands for.
 
