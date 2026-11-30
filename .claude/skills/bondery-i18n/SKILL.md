@@ -23,7 +23,7 @@ metadata:
 
 ## Translate with DeepL
 
-Translate strings with the DeepL API through `pnpm run i18n:translate`. Do not translate from memory. Run `pnpm run env:pull:dev` once to get the key. Add the English strings first, run with `--dry-run`, then without it. The tool refuses locales where DeepL cannot set the form of address, and you translate those by hand. Read [references/deepl.md](references/deepl.md) before the first run.
+Translate strings with the DeepL API through `pnpm run i18n:translate`. Do not translate from memory. Run `pnpm run env:pull:dev` once to get the key. Add the English strings first, run with `--dry-run`, then without it. The tool refuses locales where DeepL cannot set the form of address, and you translate those by hand. After a write it runs Biome `--write` on those catalogs so key order matches the repo formatter. Read [references/deepl.md](references/deepl.md) before the first run.
 
 ## Non-negotiables
 

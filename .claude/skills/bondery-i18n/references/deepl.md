@@ -33,7 +33,7 @@ Add the English strings to `en` first. The tool reads English and never edits it
 - Sends only English catalog strings. Never send user data, names, emails, notes, or messages.
 - Keeps `{name}` and `{{support}}` placeholders and HTML tags, and refuses to write a translation that loses one. It also refuses one that loses `Bondery`, `GitHub`, `LinkedIn`, or another name from the do-not-translate list.
 - Sets the form of address that the locale profile requires (`prefer_less` for `tu`/`du`/`ty`, `prefer_more` for `vous`/`vy`/`вы`).
-- Writes keys in alphabetical order, as every catalog file keeps them.
+- After a write, runs Biome `--write` on those catalogs so key order matches the repo formatter.
 
 ## What the tool cannot do
 

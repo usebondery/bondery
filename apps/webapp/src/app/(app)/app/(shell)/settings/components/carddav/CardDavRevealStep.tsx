@@ -1,6 +1,6 @@
 "use client";
 
-import { ModalFooter } from "@bondery/mantine-next";
+import { ModalFooter, ModalScrollLayout } from "@bondery/mantine-next";
 import type { CarddavCredentials } from "@bondery/schemas";
 import { Stack } from "@mantine/core";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
@@ -19,9 +19,13 @@ export function CardDavRevealStep({ credentials, onContinue }: CardDavRevealStep
   const t = useSettingsPageTranslations("CardDav");
 
   return (
-    <Stack gap="md">
-      <CardDavPlatformTabs credentials={credentials} />
-      <ModalFooter actionLabel={t("ContinueButton")} onAction={onContinue} />
-    </Stack>
+    <ModalScrollLayout
+      fitContent
+      footer={<ModalFooter actionLabel={t("ContinueButton")} mt={0} onAction={onContinue} />}
+    >
+      <Stack gap="md">
+        <CardDavPlatformTabs credentials={credentials} />
+      </Stack>
+    </ModalScrollLayout>
   );
 }

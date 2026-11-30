@@ -1,10 +1,8 @@
 "use client";
 
-import { docHref } from "@bondery/helpers";
-import { ModalFooter } from "@bondery/mantine-next";
+import { ModalFooter, ModalScrollLayout } from "@bondery/mantine-next";
 import type { CarddavDevice, CarddavSettings } from "@bondery/schemas";
-import { Anchor, Button, Group, List, ListItem, Stack, Text, Tooltip } from "@mantine/core";
-import { IconPlus } from "@tabler/icons-react";
+import { Group, List, ListItem, Stack, Text } from "@mantine/core";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { CardDavDevicesList } from "./CardDavDevicesList";
 
@@ -43,46 +41,32 @@ export function CardDavAboutStep({
 }: CardDavAboutStepProps) {
   const t = useSettingsPageTranslations("CardDav");
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
-  const atLimit = carddav.devices.length >= carddav.maxDevices;
 
   return (
-    <Stack gap="md">
-      <Text size="sm">{t("AboutDescription")}</Text>
+    <ModalScrollLayout
+      footer={<ModalFooter actionLabel={tApiKeys("DoneButton")} mt={0} onAction={onClose} />}
+    >
+      <Stack gap="md">
+        <Text size="sm">{t("AboutDescription")}</Text>
 
-      <Group align="flex-start" gap="lg">
-        <ItemList
-          items={[t("SyncsItem1"), t("SyncsItem2"), t("SyncsItem3")]}
-          title={t("SyncsTitle")}
+        <Group align="flex-start" gap="lg">
+          <ItemList
+            items={[t("SyncsItem1"), t("SyncsItem2"), t("SyncsItem3")]}
+            title={t("SyncsTitle")}
+          />
+          <ItemList
+            items={[t("StaysItem1"), t("StaysItem2"), t("StaysItem3")]}
+            title={t("StaysTitle")}
+          />
+        </Group>
+
+        <CardDavDevicesList
+          devices={carddav.devices}
+          maxDevices={carddav.maxDevices}
+          onAddDevice={onAddDevice}
+          onRotate={onRotate}
         />
-        <ItemList
-          items={[t("StaysItem1"), t("StaysItem2"), t("StaysItem3")]}
-          title={t("StaysTitle")}
-        />
-      </Group>
-
-      <Anchor href={docHref("bondery.carddav")} rel="noopener noreferrer" size="sm" target="_blank">
-        {t("LearnMoreDocs")}
-      </Anchor>
-
-      <CardDavDevicesList devices={carddav.devices} onRotate={onRotate} />
-
-      <Tooltip
-        disabled={!atLimit}
-        label={atLimit ? t("LimitReached", { count: carddav.maxDevices }) : undefined}
-      >
-        <span>
-          <Button
-            disabled={atLimit}
-            leftSection={<IconPlus size={16} />}
-            onClick={onAddDevice}
-            variant="outline"
-          >
-            {t("AddDeviceButton")}
-          </Button>
-        </span>
-      </Tooltip>
-
-      <ModalFooter actionLabel={tApiKeys("DoneButton")} onAction={onClose} />
-    </Stack>
+      </Stack>
+    </ModalScrollLayout>
   );
 }

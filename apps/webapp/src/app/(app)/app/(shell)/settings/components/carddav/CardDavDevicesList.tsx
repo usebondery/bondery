@@ -1,14 +1,13 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
-import { docHref } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { BrandMark, errorNotificationTemplate } from "@bondery/mantine-next";
 import { CARDDAV_LIMITS, type CarddavDevice } from "@bondery/schemas";
-import { Anchor, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Anchor, Button, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAddressBook, IconPlugConnectedX, IconRefresh } from "@tabler/icons-react";
+import { IconAddressBook, IconPlugConnectedX, IconPlus, IconRefresh } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { InlineEditableInput } from "@/app/(app)/app/(shell)/person/[personId]/components/info/InlineEditableInput";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
@@ -177,6 +176,10 @@ function CardDavDeviceRow({ device, onDisconnect, onResume, onRotate }: CardDavD
 
 interface CardDavDevicesListProps {
   devices: CarddavDevice[];
+  /** Highest number of devices this account may connect. */
+  maxDevices: number;
+  /** Opens the add-device step. The button sits on the section title, right-aligned. */
+  onAddDevice: () => void;
   /** Called after the identity check. The modal then shows its rotate step for the device. */
   onRotate: (device: CarddavDevice) => void;
 }
@@ -184,17 +187,20 @@ interface CardDavDevicesListProps {
 /**
  * The connected devices inside the CardDAV modal: rename, rotate the password, remove, resume a
  * paused device, and disconnect all. Remove and disconnect confirm in a modal on top of this one.
- * Renders nothing for an account without devices.
+ * The section and its Add device button render even with zero devices, so a new account can
+ * start here.
  */
-export function CardDavDevicesList({ devices, onRotate }: CardDavDevicesListProps) {
+export function CardDavDevicesList({
+  devices,
+  maxDevices,
+  onAddDevice,
+  onRotate,
+}: CardDavDevicesListProps) {
   const t = useSettingsPageTranslations("CardDav");
   const tCommon = useCommonTranslations();
   const deleteMutation = useDeleteCarddavDeviceMutation();
   const resumeMutation = useResumeCarddavDeviceMutation();
-
-  if (devices.length === 0) {
-    return null;
-  }
+  const atLimit = devices.length >= maxDevices;
 
   const handleRotate = async (device: CarddavDevice) => {
     const stepped = await ensureFreshIdentity({
@@ -238,33 +244,40 @@ export function CardDavDevicesList({ devices, onRotate }: CardDavDevicesListProp
 
   return (
     <Stack gap="sm">
-      <Stack gap={2}>
+      <Group align="center" justify="space-between" wrap="nowrap">
         <Text fw={600} size="sm">
           {t("DevicesLabel")}
         </Text>
-        <Text c="dimmed" size="sm">
-          {t("SectionDescription")}{" "}
-          <Anchor
-            href={docHref("bondery.carddav.manage-devices")}
-            rel="noopener noreferrer"
-            size="sm"
-            target="_blank"
-          >
-            {t("DocsHelpLabel")}
-          </Anchor>
-        </Text>
-      </Stack>
-      <Stack gap="sm">
-        {devices.map((device) => (
-          <CardDavDeviceRow
-            device={device}
-            key={device.id}
-            onDisconnect={() => detachPromise(handleDisconnect(device))}
-            onResume={() => detachPromise(handleResume(device))}
-            onRotate={() => detachPromise(handleRotate(device))}
-          />
-        ))}
-      </Stack>
+        <Tooltip
+          disabled={!atLimit}
+          label={atLimit ? t("LimitReached", { count: maxDevices }) : undefined}
+        >
+          <span>
+            <Button
+              disabled={atLimit}
+              leftSection={<IconPlus size={16} />}
+              onClick={onAddDevice}
+              size="sm"
+              variant="outline"
+            >
+              {t("AddDeviceButton")}
+            </Button>
+          </span>
+        </Tooltip>
+      </Group>
+      {devices.length > 0 ? (
+        <Stack gap="sm">
+          {devices.map((device) => (
+            <CardDavDeviceRow
+              device={device}
+              key={device.id}
+              onDisconnect={() => detachPromise(handleDisconnect(device))}
+              onResume={() => detachPromise(handleResume(device))}
+              onRotate={() => detachPromise(handleRotate(device))}
+            />
+          ))}
+        </Stack>
+      ) : null}
     </Stack>
   );
 }
