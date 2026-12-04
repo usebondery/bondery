@@ -267,6 +267,15 @@ jobs:
       - name: vCard package tests
         run: pnpm run test:vcard
 
+      # Charset decoding and name repair for contact files. A wrong decode turns names into
+      # replacement characters, and no type check sees it.
+      - name: Helpers package tests
+        run: pnpm run test:helpers
+
+      # Which file types each import source accepts, and the dropzone map built from them.
+      - name: Webapp import source tests
+        run: pnpm run test:webapp:imports
+
       # Pure logic behind PlatformTabs and CopyableInput. The tab guess must not change the server render.
       - name: Mantine package tests
         run: pnpm run test:mantine-next

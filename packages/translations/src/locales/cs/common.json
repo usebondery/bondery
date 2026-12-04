@@ -34,6 +34,10 @@
     "noCancel": "Ne, zrušit",
     "yesDelete": "Ano, smazat"
   },
+  "dates": {
+    "withoutYear": "Bez uvedení roku",
+    "withoutYearHint": "U opakujících se událostí, jako jsou narozeniny, se rok nezobrazuje"
+  },
   "errors": {
     "api": {
       "account": "Account photo invalid format.",
@@ -125,10 +129,14 @@
       "import": "Import vcard failed.",
       "import_bondery_failed": "Váš import se nepodařilo dokončit. Zkuste to znovu.",
       "import_bondery_invalid": "Toto není platný export z Bondery. Stáhněte ho v Nastavení a zkuste to znovu.",
+      "import_csv_unrecognized": "Tento soubor CSV není exportem kontaktů z aplikace Outlook, který Bondery dokáže přečíst. V Outlooku na webu otevřete část Lidé, klikněte na Exportovat kontakty a nahrajte tento soubor.",
       "import_failed": "Import failed.",
+      "import_file_invalid": "Tento soubor se nepodařilo přečíst. Exportujte své kontakty znovu a poté nahrajte nový soubor.",
+      "import_file_kinds_mixed": "Nahrávejte vždy jen jeden typ souboru. Soubory vCard a soubory CSV importujte odděleně.",
       "import_instagram_failed": "Import instagram failed.",
       "import_linkedin_failed": "Import linkedin failed.",
-      "import_vcard_failed": "Import vcard failed.",
+      "import_row_limit_exceeded": "Tento soubor CSV obsahuje více než 20 000 řádků. Rozdělte jej na menší soubory a poté je importujte jeden po druhém.",
+      "import_vcard_failed": "Váš import se nepodařilo dokončit. Zkuste to znovu.",
       "important": "Important date duplicate.",
       "important_date_duplicate": "Important date duplicate.",
       "interaction": "Interaction update failed.",

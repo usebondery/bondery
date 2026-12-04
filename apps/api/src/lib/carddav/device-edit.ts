@@ -20,6 +20,7 @@ import type {
 import { type PersonCardState, readPersonCardState, toJson } from "./fold-persons.js";
 import { mergeExtras, mergeFieldGroups } from "./merge.js";
 import { parseStoredExtras } from "./person-input.js";
+import { ifMatchAccepts, ifNoneMatchMatches } from "./preconditions.js";
 import type { LockedBook } from "./reconcile.js";
 import { recordDeviceWrite } from "./write-guard.js";
 
@@ -30,10 +31,10 @@ async function findBase(
   current: PersonCardState,
   ifMatch: string | null,
 ): Promise<{ extras: CardExtras | null; projection: CardProjection } | null> {
-  const tags = etagsOf(ifMatch);
-  if (tags.includes(card.etag)) {
+  if (ifMatchAccepts(ifMatch, card.etag)) {
     return { extras: current.extras, projection: current.projection };
   }
+  const tags = etagsOf(ifMatch).filter((tag) => tag !== "*");
   if (tags.length === 0) {
     return null;
   }
@@ -64,7 +65,7 @@ async function editPersonCard(
   },
 ): Promise<PutTransactionResult> {
   const { book, card, device, input, parsedCard } = target;
-  if (input.ifNoneMatch?.trim() === "*") {
+  if (ifNoneMatchMatches(input.ifNoneMatch, card.etag)) {
     return { outcome: { status: 412 } };
   }
   const current = await readPersonCardState(tx, device.userId, card.personId);

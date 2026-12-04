@@ -154,6 +154,10 @@ export type CommonCatalog = {
     noCancel: string;
     yesDelete: string;
   };
+  dates: {
+    withoutYear: string;
+    withoutYearHint: string;
+  };
   errors: {
     api: {
       account: string;
@@ -245,9 +249,13 @@ export type CommonCatalog = {
       import: string;
       import_bondery_failed: string;
       import_bondery_invalid: string;
+      import_csv_unrecognized: string;
       import_failed: string;
+      import_file_invalid: string;
+      import_file_kinds_mixed: string;
       import_instagram_failed: string;
       import_linkedin_failed: string;
+      import_row_limit_exceeded: string;
       import_vcard_failed: string;
       important: string;
       important_date_duplicate: string;
@@ -2693,7 +2701,10 @@ export type SettingsPageCatalog = {
       DetectedNote: string;
       DropzoneDescription: string;
       DropzoneTitle: string;
+      DropzoneTitleCsvOrVcf: string;
       ErrorTitle: string;
+      FileTooLarge: string;
+      HaveCsvOrVcfFile: string;
       HaveVcfFile: string;
       ImportAction: string;
       ImportError: string;
@@ -2707,14 +2718,17 @@ export type SettingsPageCatalog = {
       IntroTitle: string;
       Invalid: string;
       InvalidFile: string;
+      InvalidFileCsvOrVcf: string;
       ModalTitle: string;
       NoContactsFound: string;
       NoContactsMatchSearch: string;
       NoContactsSelected: string;
+      OneFileOnly: string;
       ParseError: string;
       PeopleToAdd: string;
       PreviewDescription: string;
       ProcessingContacts: string;
+      SelectCsvOrVcfFile: string;
       SelectVcfFile: string;
       SkipLabel: string;
       Sources: {
@@ -2747,11 +2761,21 @@ export type SettingsPageCatalog = {
           Step3: string;
           Title: string;
         };
+        outlook: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Step4: string;
+          Title: string;
+        };
         proton: {
           Description: string;
           Step1: string;
           Step2: string;
           Step3: string;
+          Step4: string;
+          Step5: string;
           Title: string;
         };
         samsung: {
@@ -2762,11 +2786,19 @@ export type SettingsPageCatalog = {
           Step4: string;
           Title: string;
         };
+        seznam: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
       };
       SuccessTitle: string;
       Total: string;
       TotalLabel: string;
       UploadStep: string;
+      UploadStepCsvOrVcf: string;
       Valid: string;
       WillAddLabel: string;
     };

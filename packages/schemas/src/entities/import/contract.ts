@@ -17,6 +17,7 @@ import type {
   redirectResponseSchema,
   scrapedEducationEntrySchema,
   scrapedWorkHistoryEntrySchema,
+  thunderbirdImportCommitRequestSchema,
   thunderbirdParseResponseSchema,
   vcardDialectSchema,
   vcardImportCommitRequestSchema,
@@ -42,6 +43,7 @@ import type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  ThunderbirdImportCommitRequest,
   ThunderbirdParseResponse,
   VCardDialect,
   VCardImportCommitRequest,
@@ -112,6 +114,9 @@ export type _ThunderbirdParseResponse = Assert<
 >;
 export type _VCardImportCommitRequest = Assert<
   IsEqual<VCardImportCommitRequest, z.infer<typeof vcardImportCommitRequestSchema>>
+>;
+export type _ThunderbirdImportCommitRequest = Assert<
+  IsEqual<ThunderbirdImportCommitRequest, z.infer<typeof thunderbirdImportCommitRequestSchema>>
 >;
 export type _VCardImportCommitResponse = Assert<
   IsEqual<VCardImportCommitResponse, z.infer<typeof vcardImportCommitResponseSchema>>

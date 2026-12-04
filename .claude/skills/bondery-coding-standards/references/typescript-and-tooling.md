@@ -59,6 +59,7 @@ Root [`biome.json`](../../../../biome.json) enforces:
   - `useStrictBooleanExpressions` is the Biome counterpart of typescript-eslint's `strict-boolean-expressions`. It outlaws truthiness checks on strings, numbers, and nullable values, which produces a flood of churn. `noUncheckedIndexedAccess`, `noLeakedRender`, and the floating-promise rules already cover its main bug classes.
   - `useRegexpExec` is a stylistic preference for `exec` over `match`, with negligible bug-catching value.
   - `useDisposables` flags disposable objects assigned to variables without `using` or `await using`. That only helps once the code actually uses explicit resource management, and the mobile and extension runtimes would need to support it. Leave it off until `using` is adopted deliberately.
+  - `useLiteralKeys` wants `obj.key` for a string literal key. TypeScript `noPropertyAccessFromIndexSignature` (TS4111) requires `obj["key"]` when the name comes from an index signature, such as `RegExpExecArray.groups`. Keep the TypeScript rule. Leave this Biome rule off.
 - `noUnknownAttribute` is off under `apps/website/src/components/landing/features/lock3d/**`. Those files use React Three Fiber host elements (`mesh`, `group`, `directionalLight`), whose props are Three.js fields, not DOM attributes.
 - `noBitwiseOperators` is off in the files that encode bits on purpose: Unix modes, x509 key usage, Chrome Web Store key id, djb2/RGB hashes, and vCard base64. `noAccidentalBitwiseOperators` still runs on those files.
 - Next.js apps load images with `next/image` and scripts with `next/script`
@@ -75,6 +76,10 @@ Root [`biome.json`](../../../../biome.json) enforces:
   template literal, a `+`, a `.join()`, `clsx`, `cx`, `classnames`, and `joinClassNames` in
   `className`. `cn()` also resolves Tailwind conflicts, so a caller's class overrides the
   component's default instead of depending on CSS order.
+- A webapp or mantine-next calendar day uses `formatLocalCalendarDate()` from
+  `@bondery/helpers/date`. Biome plugin
+  [`use-local-calendar-date.grit`](../../../../biome/plugins/use-local-calendar-date.grit)
+  rejects `toISOString().slice(0, 10)` and `valueFormat={dateInputValueFormat()}`.
 
 Do not restate formatter choices in reviews or hand-format around them. Change `biome.json` only when the repository-wide policy itself is intentionally changing.
 
@@ -108,11 +113,8 @@ Apps that do not emit declarations (`noEmit`, or `declaration: false`) keep the 
 
 ## Verification
 
-Use a non-mutating changed-file check first:
-
-```bash
-pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true <changed-files>
-```
+Use `pnpm run check:changed` first. It runs `biome check --write` on the changed files only
+(errors fail; warnings do not). Do not run `biome check --write .`.
 
 For full CI parity:
 
@@ -120,9 +122,9 @@ For full CI parity:
 pnpm exec biome ci .
 ```
 
-`pnpm run check:changed` runs `biome check` (errors fail; warnings do not). CI `pnpm exec biome ci .` fails on warnings too. `noExcessiveLinesPerFunction` is warn. Do not split large functions unless a task asks for it.
+CI `pnpm exec biome ci .` fails on warnings too. `noExcessiveLinesPerFunction` is warn. Do not split large functions unless a task asks for it.
 
-Do not use root `pnpm run lint` for verification; it runs `biome check --write .` and mutates files. Route type checks, package consumers, tests, and boundary checks through [`bondery-verification-loop`](../../bondery-verification-loop/SKILL.md).
+Do not use root `pnpm run lint` for verification; it runs `biome check --write .` and mutates files the diff did not touch. Route type checks, package consumers, tests, and boundary checks through [`bondery-verification-loop`](../../bondery-verification-loop/SKILL.md).
 
 ## Tooling checklist
 
@@ -131,5 +133,5 @@ Do not use root `pnpm run lint` for verification; it runs `biome check --write .
 - [ ] Assertions and `any` are absent or justified at the boundary
 - [ ] Imports respect package exports and compiled-package rules
 - [ ] Environment variables use canonical helpers/manifests and do not expose secrets
-- [ ] Non-mutating Biome checks pass for changed files
+- [ ] `pnpm run check:changed` passed (Biome `--write` on changed files)
 - [ ] Workspace type checks and consumer checks follow `bondery-verification-loop`

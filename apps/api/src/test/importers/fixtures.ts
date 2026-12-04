@@ -91,6 +91,33 @@ async function contactNamed(firstName: string, lastName: string): Promise<BaseCo
   return match;
 }
 
+const ASCII_MAX = 0x7f;
+
+/** The windows-1250 bytes of the non-ASCII letters the charset tests use. */
+const WINDOWS_1250_BYTES: ReadonlyMap<string, number> = new Map([
+  ["Ř", 0xd8],
+  ["ř", 0xf8],
+]);
+
+/**
+ * Encodes made-up test text as windows-1250 bytes. Node has no encoder for it, so only ASCII and
+ * the letters in `WINDOWS_1250_BYTES` are known. A test that needs another letter adds it there.
+ */
+function encodeWindows1250(text: string): Buffer {
+  const bytes = Array.from(text, (character) => {
+    const known = WINDOWS_1250_BYTES.get(character);
+    if (known !== undefined) {
+      return known;
+    }
+    const codePoint = character.codePointAt(0) ?? 0;
+    if (codePoint > ASCII_MAX) {
+      throw new Error(`No windows-1250 byte for ${character}`);
+    }
+    return codePoint;
+  });
+  return Buffer.from(bytes);
+}
+
 /** The distinct phone numbers a parsed contact carries, in `${prefix}${value}` form. */
 function phoneNumbersOf(contact: {
   phones: ReadonlyArray<{ prefix: string | null; value: string }>;
@@ -103,14 +130,19 @@ function emailValuesOf(contact: { emails: ReadonlyArray<{ value: string }> }): s
   return contact.emails.map((email) => email.value);
 }
 
+/** The upload context of a request that names no source and no default country. */
+const NO_UPLOAD_CONTEXT = { defaultCountry: null, source: null } as const;
+
 export type { BaseContact, BaseValues, UploadFile };
 
 export {
   contactNamed,
   emailValuesOf,
+  encodeWindows1250,
   loadBaseValues,
   loadFixtureText,
   loadUpload,
+  NO_UPLOAD_CONTEXT,
   phoneNumbersOf,
   SAMPLE_DATA_DIR,
 };

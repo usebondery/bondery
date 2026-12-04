@@ -35,6 +35,8 @@ export {
   splitHeadline,
   YEARLESS_SENTINEL_YEAR,
 } from "#carddav-projection.js";
+export { stripInvalidVCardChars } from "#carddav-text.js";
+export type { VCardToContactDraftOptions } from "#contact-mapping.js";
 export { contactToVCard, vCardToContactDraft } from "#contact-mapping.js";
 export type {
   ParsedVCard,
@@ -63,8 +65,15 @@ export { CARDDAV_PRODID, serializeCardV3 } from "#serialize-v3.js";
 export type {
   DetectableVCardSourceId,
   DetectVCardSourceResult,
+  ProfiledVCardSourceId,
+  UndetectableVCardSourceId,
   VCardQuirk,
   VCardSourceProfile,
   VCardVersion,
 } from "#sources/index.js";
-export { detectVCardSource, VCARD_SOURCE_PROFILES } from "#sources/index.js";
+export {
+  detectVCardSource,
+  UNDETECTABLE_VCARD_SOURCE_IDS,
+  UNDETECTED_VCARD_SOURCE_PROFILES,
+  VCARD_SOURCE_PROFILES,
+} from "#sources/index.js";

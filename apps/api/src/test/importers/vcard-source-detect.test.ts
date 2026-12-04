@@ -7,7 +7,13 @@ import { access } from "node:fs/promises";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { VCARD_SOURCE_IDS } from "@bondery/schemas";
-import { detectVCardSource, parseVCards, VCARD_SOURCE_PROFILES } from "@bondery/vcard";
+import {
+  detectVCardSource,
+  parseVCards,
+  UNDETECTABLE_VCARD_SOURCE_IDS,
+  UNDETECTED_VCARD_SOURCE_PROFILES,
+  VCARD_SOURCE_PROFILES,
+} from "@bondery/vcard";
 import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
 import { parseVCardUploadResult } from "../../routes/import/vcard/parser.js";
 import { loadFixtureText, loadUpload, SAMPLE_DATA_DIR } from "./fixtures.js";
@@ -43,17 +49,30 @@ describe("detectVCardSource", () => {
     assert.equal(result.source, null);
   });
 
+  it("detects the Seznam fixture as null, never as another app", async () => {
+    const text = await loadFixtureText("seznam/contacts.vcf");
+    assert.equal(detectVCardSource(parseVCards(text)).source, null);
+  });
+
   it("has a fixture file for every profile", async () => {
-    const profiles = Object.values(VCARD_SOURCE_PROFILES);
+    const profiles = [
+      ...Object.values(VCARD_SOURCE_PROFILES),
+      ...Object.values(UNDETECTED_VCARD_SOURCE_PROFILES),
+    ];
     await Promise.all(
       profiles.map((profile) => access(path.join(SAMPLE_DATA_DIR, profile.fixture))),
     );
-    assert.equal(profiles.length, Object.keys(VCARD_SOURCE_PROFILES).length);
+    assert.equal(
+      profiles.length,
+      Object.keys(VCARD_SOURCE_PROFILES).length +
+        Object.keys(UNDETECTED_VCARD_SOURCE_PROFILES).length,
+    );
   });
 
-  it("covers every source id except other and nextcloud", () => {
+  it("covers every detectable source id with a profile", () => {
     const profileIds = new Set(Object.keys(VCARD_SOURCE_PROFILES));
-    const expected = new Set(VCARD_SOURCE_IDS.filter((id) => id !== "other" && id !== "nextcloud"));
+    const undetectable = new Set<string>(UNDETECTABLE_VCARD_SOURCE_IDS);
+    const expected = new Set(VCARD_SOURCE_IDS.filter((id) => !undetectable.has(id)));
     assert.deepEqual(profileIds, expected);
   });
 });
@@ -63,6 +82,27 @@ describe("parseVCardUploadResult detection", () => {
     setGeocoderForTests(createOfflineGeocoder());
     const result = await parseVCardUploadResult([await loadUpload("google/contacts.vcf")]);
     assert.equal(result.detectedSource, "google");
+    setGeocoderForTests(null);
+  });
+
+  it("detects a classic Outlook vCard as outlook", async () => {
+    setGeocoderForTests(createOfflineGeocoder());
+    const result = await parseVCardUploadResult([await loadUpload("outlook/contacts.vcf")]);
+    assert.equal(result.detectedSource, "outlook");
+    setGeocoderForTests(null);
+  });
+
+  it("detects an Outlook CSV as outlook", async () => {
+    setGeocoderForTests(createOfflineGeocoder());
+    const result = await parseVCardUploadResult([await loadUpload("outlook/contacts.csv")]);
+    assert.equal(result.detectedSource, "outlook");
+    setGeocoderForTests(null);
+  });
+
+  it("returns null for a Seznam vCard", async () => {
+    setGeocoderForTests(createOfflineGeocoder());
+    const result = await parseVCardUploadResult([await loadUpload("seznam/contacts.vcf")]);
+    assert.equal(result.detectedSource, null);
     setGeocoderForTests(null);
   });
 

@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
 import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
 import { parseThunderbirdCsvUpload } from "../../routes/import/thunderbird/parser.js";
-import { emailValuesOf, loadUpload, phoneNumbersOf } from "./fixtures.js";
+import { emailValuesOf, encodeWindows1250, loadUpload, phoneNumbersOf } from "./fixtures.js";
 import { createMemoryGeocoder, knownPlaces } from "./geocoder.js";
 
 const CSV_NEEDS_QUOTING = /[",\n]/u;
@@ -173,5 +173,37 @@ describe("thunderbird import: mapped fields", () => {
         ]),
       HEADER_ERROR,
     );
+  });
+});
+
+describe("thunderbird import: file encoding", () => {
+  const text = [HEADER, thunderbirdRow({ "First Name": "Řehoř", "Last Name": "Novak" })].join("\n");
+  const windows1250Upload = { content: encodeWindows1250(text), fileName: "contacts.csv" };
+
+  it("reads a windows-1250 file with the code page of the user's country", async () => {
+    const [contact] = await parseThunderbirdCsvUpload([windows1250Upload], "CZ");
+
+    assert.ok(contact !== undefined);
+    assert.equal(contact.firstName, "Řehoř");
+    assert.equal(contact.lastName, "Novak");
+  });
+
+  it("reads the same bytes as windows-1252 when the country is unknown", async () => {
+    const [contact] = await parseThunderbirdCsvUpload([windows1250Upload], null);
+
+    assert.ok(contact !== undefined);
+    assert.equal(contact.firstName, "Øehoø");
+  });
+
+  it("reads a UTF-8 file with a BOM the same as one without", async () => {
+    const plain = Buffer.from(text, "utf8");
+    const withBom = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), plain]);
+    const read = async (content: Buffer) =>
+      (await parseThunderbirdCsvUpload([{ content, fileName: "contacts.csv" }], "CZ")).map(
+        ({ firstName, lastName }) => ({ firstName, lastName }),
+      );
+
+    assert.deepEqual(await read(withBom), await read(plain));
+    assert.deepEqual(await read(withBom), [{ firstName: "Řehoř", lastName: "Novak" }]);
   });
 });

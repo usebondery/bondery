@@ -47,6 +47,16 @@ describe("group cards", () => {
     assert.equal(await prisma.people.count({ where: { myself: false, userId: device.userId } }), 1);
   });
 
+  it("drops a control character from a group PUT and GET", async () => {
+    const { device } = await dav.setup(["Ada"]);
+    const dirty = groupCard(GROUP_UID).replace("FN:Family", `FN:Family${String.fromCharCode(1)}`);
+    const created = await put(dav, device, `${GROUP_UID}.vcf`, dirty, { "if-none-match": "*" });
+    assert.equal(created.statusCode, 201);
+    const { body } = await fetchCard(dav, device, `${GROUP_UID}.vcf`);
+    assert.equal(body.includes(String.fromCharCode(1)), false);
+    assert.equal(body, groupCard(GROUP_UID));
+  });
+
   it("edits with the current ETag, refuses a stale one, and deletes with If-Match", async () => {
     const { device } = await dav.setup(["Ada"]);
     const created = await put(dav, device, `${GROUP_UID}.vcf`, groupCard(GROUP_UID), {

@@ -1,26 +1,46 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-11-29
+last_updated: 2026-12-04
 ---
 
 ## [Unreleased]
 
 ### ✨ Added
 
+- Webapp: you can hide the year on an important date. Open the calendar and check Without year. Birthdays and namedays start without a year, like on the phone.
 - Website: the Claude tile on the landing page now links to Bondery's listing in the Claude connector directory, so visitors can reach the plugin page directly.
 - Agents: a Claude Code prompt hook now points the agent at the `bondery-changelog` skill whenever a prompt mentions the changelog, so the skill loads instead of the agent working from memory. The hook lives in `.claude/settings.json`; its script is `scripts/dev/claude-prompt-hook.mjs`.
 - Webapp, Mobile, API: Phone numbers can now be marked Mobile, next to Home and Work. New phone numbers start as Mobile. The vCard export writes Mobile as `TYPE=cell`, and vCard import reads `TYPE=cell` as Mobile. Emails keep Home and Work.
 - Webapp: Settings → Data management has one import card per contacts app (Proton, Google Contacts, Samsung, Nextcloud, iPhone). If you upload a file from a different app, the importer switches to that app's steps and keeps your parsed contacts.
+- Webapp, API: Settings → Import has cards for Outlook and Seznam. The Outlook card reads the `contacts.csv` that Outlook on the web exports, and a `.vcf` file from classic Outlook. The Seznam card reads the `.vcf` file from Seznam Email → "Všechny kontakty" → "Export kontaktů". Imported people join an Outlook or a Seznam group. An Outlook CSV needs English column headings, which Outlook on the web writes in every display language.
 - Webapp, API: you can now import contacts from Thunderbird. Export an address book as CSV in Thunderbird, upload it under Settings → Import, preview the parsed contacts, and import the ones you pick. Uploaded files are used only for parsing and are not stored on our server.
 
 ### 🔄 Changed
 
 - Webapp, Website: the underline rails now share one rounded style across the app tabs, the docs table of contents and dividers, and hovering a tab matches the table-of-contents hover.
 - Webapp: the Settings → Data management import section is now titled "One-time import", which sets it apart from ongoing CardDAV sync. The Thunderbird CardDAV setup field is also labeled "URL/Hostname", the name Thunderbird gives it.
+- Webapp: the contacts import accepts a `.csv` or a `.vcf` file on every card. If you drop an Outlook CSV on another app's card, the importer switches to Outlook and keeps your contacts. Before, the upload box rejected the file.
+- Webapp, API: when an import file cannot be read, the message now says why, in your language: not a readable contacts file, not an Outlook contacts export that Bondery can read, vCard and CSV files sent together, or more than 20,000 rows. Before, every cause showed "Bad request." An upload above 30 MB or more than one file also gets its own message.
+- API: reading a contacts file is rate limited like the import itself. A CSV is read up to 20,000 rows.
+- Webapp: the export steps of Proton, Google Contacts, Outlook, Seznam and iPhone now link straight to the page where you start the export. The Outlook steps open outlook.cloud.microsoft/people and go to Export contacts. The Seznam steps open the "Všechny kontakty" page and then "Export kontaktů". The Proton steps no longer send you to Settings → Import/Export.
+- Webapp, API: an import file with a phone number, email or website that is not valid now keeps the person and skips the bad value. Before, junk such as a phone number `22` was stored.
+- Webapp, API: a Seznam name is read as one field and split into a first and last name. A name of one word becomes the first name.
+- Webapp, API: when an Outlook CSV cannot be read, the message now tells you to open People in Outlook on the web and click Export contacts. Before, it told you to switch the Outlook display language to English, which an Outlook on the web CSV never needs.
+- Webapp: the import success screen now uses green, like other success states in the app.
+- API: a contacts file that lists the same phone number or email twice on one person now creates it once. A website address such as `10.0.0.1` is accepted again.
+- Webapp, Website: links to other sites, such as the LinkedIn and Instagram export pages and the GitHub releases, now show an external-link marker and tell a screen reader, in your language, that they open in a new tab.
+- Contributors: a Biome rule, `use-external-link`, fails a hand-written `target="_blank"` and names the right component. `ExternalLink` now requires `newTabLabel`, so its screen-reader text can no longer fall back to English. See the `bondery-ux` skill, `references/common/links.md`.
 
 ### 🐛 Fixed
 
+- API: CardDAV first sync of a large address book now pages. Before, a book that did not fit in one answer could return an empty 507, and the device would start over.
+- API: a CardDAV device can now update or delete with If-Match *. Control characters in a card are dropped so sync XML stays valid. A PUT that names a charset other than UTF-8 is refused.
+- Webapp: Keep in touch now counts the next 7, 30, or 90 days on your calendar. Before, the window used UTC, so late in the evening it could skip a day.
+- Webapp: a date badge in a note now keeps the day you picked. Before, it stored midnight UTC, so west of UTC the badge could show the previous day.
+- Webapp: the date field now shows the date in your language. Before, some locales showed the letters "LL" instead of the date.
+- API: contacts files in a Windows code page, such as a vCard from classic Outlook or a CSV saved by Excel in Czech, no longer turn letters like `ě`, `ř` and `č` into broken characters. For a CSV that names no charset, the importer picks the code page from your default phone country. Thunderbird and LinkedIn CSV imports read files the same way.
+- API: a contact from a staff directory, where Outlook puts titles like `MSc` in the first-name field and the whole name in the last-name field, now imports with the right first and last name. Titles are dropped. Dates written as `19900423` in a vCard are no longer lost.
 - Webapp: in the CardDAV device setup, the app tabs (iPhone, Mac, Android, Thunderbird, other apps) now stay in place while only the selected app's instructions scroll. Before, the whole modal scrolled sideways on narrow windows.
 - Webapp: import tiles no longer clip logo artwork at the corners (the ProtonMail icon was cut off), and the LinkedIn and Instagram import tiles now use the real app icons instead of generic glyphs.
 - Webapp: the API key and MCP server dialogs show secrets and URLs in a masked copyable field with a show/hide toggle instead of a plaintext code block, and the API key dialog is wider.

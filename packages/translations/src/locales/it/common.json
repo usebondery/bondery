@@ -34,6 +34,10 @@
     "noCancel": "No, annullare",
     "yesDelete": "Sì, eliminare"
   },
+  "dates": {
+    "withoutYear": "Senza l'anno",
+    "withoutYearHint": "Nasconde l'anno per le date ricorrenti come i compleanni"
+  },
   "errors": {
     "api": {
       "account": "Formato foto account non valido.",
@@ -125,10 +129,14 @@
       "import": "Importazione vCard non riuscita.",
       "import_bondery_failed": "L'importazione non è terminata. Riprova.",
       "import_bondery_invalid": "Questo non è un'esportazione Bondery valida. Scaricane una da Impostazioni e riprova.",
+      "import_csv_unrecognized": "Questo file CSV non è un'esportazione dei contatti di Outlook che Bondery può leggere. In Outlook sul web, apri \"Persone\", clicca su \"Esporta contatti\" e carica quel file.",
       "import_failed": "Importazione non riuscita.",
+      "import_file_invalid": "Non siamo riusciti a leggere questo file. Esporta di nuovo i tuoi contatti, poi carica il nuovo file.",
+      "import_file_kinds_mixed": "Carica un solo tipo di file alla volta. Importa i tuoi file vCard e i tuoi file CSV separatamente.",
       "import_instagram_failed": "Importazione da Instagram non riuscita.",
       "import_linkedin_failed": "Importazione da LinkedIn non riuscita.",
-      "import_vcard_failed": "Importazione vCard non riuscita.",
+      "import_row_limit_exceeded": "Questo file CSV ha più di 20.000 righe. Dividilo in file più piccoli, poi importali uno alla volta.",
+      "import_vcard_failed": "L'importazione non è terminata. Riprova.",
       "important": "Data importante duplicata.",
       "important_date_duplicate": "Data importante duplicata.",
       "interaction": "Impossibile aggiornare l'interazione.",

@@ -3,6 +3,7 @@
 import type {
   InstagramImportCommitRequest,
   LinkedInImportCommitRequest,
+  ThunderbirdImportCommitRequest,
   VCardImportCommitRequest,
 } from "@bondery/schemas";
 import { type QueryClient, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -52,7 +53,8 @@ export function useParseThunderbirdImportMutation() {
 export function useCommitThunderbirdImportMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ body }: CommitInput<VCardImportCommitRequest>) => commitThunderbirdImport(body),
+    mutationFn: ({ body }: CommitInput<ThunderbirdImportCommitRequest>) =>
+      commitThunderbirdImport(body),
     onSuccess: async (_data, { finalize = true }) => {
       if (finalize) {
         await afterImportCommit(queryClient);

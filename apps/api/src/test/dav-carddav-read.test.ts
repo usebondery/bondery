@@ -19,6 +19,7 @@ import * as xml from "./dav-xml-assertions.js";
 
 const TRAILING_SLASHES_PATTERN = /\/+$/u;
 const VCARD_START_PATTERN = /BEGIN:VCARD/u;
+const FN_ADA_PATTERN = /FN:Ada /u;
 const IOS_AGENT = "iOS/17.4 (21E219) dataaccessd/1.0";
 
 const XML_CONTENT_TYPE_PATTERN = /^application\/xml/u;
@@ -244,6 +245,16 @@ describe("the CardDAV read routes", () => {
         url,
       });
       assert.equal(stale.statusCode, 200);
+    });
+
+    it("drops a control character from a GET of a person card", async () => {
+      const { ctx, device, personIds } = await dav.setup(["Ada"]);
+      const [personId] = personIds as [string];
+      await updateContact(ctx, { patch: { firstName: `Ada${String.fromCharCode(1)}` }, personId });
+      const download = await dav.send(device, "GET", { url: dav.cardUrl(device, personId) });
+      assert.equal(download.statusCode, 200);
+      assert.equal(download.body.includes(String.fromCharCode(1)), false);
+      assert.match(download.body, FN_ADA_PATTERN);
     });
 
     it("answers HEAD with the headers of the card", async () => {

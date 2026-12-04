@@ -118,8 +118,8 @@ describe("vCard import: vCard 4.0 (Proton)", () => {
     assert.equal(contacts.filter((contact) => contact.isValid).length, 329);
     assert.equal(
       contacts.reduce((count, contact) => count + contact.emails.length, 0),
-      332,
-      "329 ITEM1.EMAIL plus the 3 ITEM2.EMAIL lines",
+      329,
+      "329 ITEM1.EMAIL lines. The 3 ITEM2.EMAIL lines repeat the ITEM1 address of their card",
     );
     assert.equal(
       new Set(contacts.map((contact) => `${contact.firstName} ${contact.lastName}`)).size,
@@ -211,18 +211,22 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
     );
   });
 
-  it("carries the 40 birthdays and the 36 email addresses", async () => {
+  it("carries the 36 important dates and the 36 email addresses", async () => {
     const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
 
+    // The fixture has 36 `BDAY` lines and 4 Android `contact_event` values. The anonymizer left
+    // placeholder text where those four dates go (`sample-value-99`). The old reader counted
+    // them as dates, because `new Date("sample-value-99")` parses in V8. A value that is not a
+    // calendar date must not become an important date, so the 36 real birthdays remain.
     assert.equal(
       contacts.reduce((count, contact) => count + (contact.importantDates?.length ?? 0), 0),
-      40,
-      "a BDAY line must become a birthday important date",
+      36,
+      "each real date must become an important date, and a placeholder must not",
     );
     assert.equal(
       contacts.reduce((count, contact) => count + contact.emails.length, 0),
-      36,
-      "each EMAIL line must survive",
+      35,
+      "each EMAIL line must survive, except 1 that repeats an address of its own card",
     );
   });
 });

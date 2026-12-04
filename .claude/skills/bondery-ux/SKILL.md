@@ -40,6 +40,9 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - All user-visible strings go through `packages/translations` — no hardcoded literals
 - API error notifications use `getUserFacingError` — never server `message`
 - Paginated lists use server `pagination.hasMore`. A shell table loads the next page with the shell sentinel — see [lists-and-selection.md](references/common/lists-and-selection.md)
+- A link that opens in a new tab uses `ExternalLink` (another site) or `AnchorLink`, `ButtonLink`, `ActionIconLink` (a Bondery page). `ExternalLink` takes `newTabLabel` from `common` `a11y.opensInNewTab`. Biome rule `use-external-link` rejects a hand-written `target="_blank"` — see [links.md](references/common/links.md)
+- A webapp calendar day is local `YYYY-MM-DD` from `@bondery/helpers/date`. Biome plugin `use-local-calendar-date` rejects `toISOString().slice(0, 10)` and `valueFormat={dateInputValueFormat()}` — see [date-inputs.md](references/desktop/date-inputs.md)
+- A toggle, count, or loading label must not move siblings. Disable unused items. Do not remove them if removal shifts the layout — see [layout-stability.md](references/common/layout-stability.md)
 - Keyboard shortcut display uses `Kbd` from `@bondery/mantine-next` — not `@mantine/core`
 - `avatar: null` means show initials — no phantom image requests
 - Repetitive web create modals include Create more (or pass `repeatable: false` for nested pickers) — see [create-more.md](references/desktop/create-more.md)
@@ -53,11 +56,13 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Translations / i18n                             | [references/common/i18n.md](references/common/i18n.md)                                                                           |
 | Empty / loading states                          | [references/common/empty-states.md](references/common/empty-states.md), [loading-states.md](references/common/loading-states.md) |
+| Layout must not jump on toggle / count / load   | [references/common/layout-stability.md](references/common/layout-stability.md)                                                   |
 | Lists and selection                             | [references/common/lists-and-selection.md](references/common/lists-and-selection.md)                                             |
 | UX writing voice                                | [references/common/ux-writing.md](references/common/ux-writing.md)                                                               |
 | API error display                               | [references/common/api-errors-display.md](references/common/api-errors-display.md)                                               |
 | Agent / MCP tool errors, docs link, bug reports | [references/common/agent-interfaces.md](references/common/agent-interfaces.md)                                                   |
 | Avatars                                         | [references/common/avatars.md](references/common/avatars.md)                                                                     |
+| Links that open in a new tab                    | [references/common/links.md](references/common/links.md)                                                                         |
 | Web modals / command palette                    | [references/desktop/modals.md](references/desktop/modals.md), [global-find.md](references/desktop/global-find.md)                |
 | Webapp phone / PWA shell nav                    | [references/desktop/mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)                                                 |
 | Create more / stay-open after create            | [references/desktop/create-more.md](references/desktop/create-more.md)                                                           |
@@ -92,4 +97,5 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] Mobile hub/list navigation uses shared in-flight guard — no raw `router.push` on settings rows; see [navigation.md](references/mobile/navigation.md)
 - [ ] Web modal inputs are full width on `base`. Side-by-side fields start at `sm` only — see [modals.md](references/desktop/modals.md)
 - [ ] Start and end date fields cannot cross. The other field disables days outside the bound, and the input shows the selected day. See [date-inputs.md](references/desktop/date-inputs.md)
+- [ ] A control that updates a number, label, or sibling content does not move other controls. Disable unused items instead of removing them. See [layout-stability.md](references/common/layout-stability.md)
 - [ ] A filter menu has Reset at the top. Reset clears every filter in that menu. See [filter-menus.md](references/desktop/filter-menus.md)

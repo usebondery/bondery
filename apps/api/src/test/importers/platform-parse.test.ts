@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { parseInstagramExportUpload } from "../../routes/import/instagram/parser.js";
 import { parseLinkedInCsvUpload } from "../../routes/import/linkedin/parser.js";
-import { loadBaseValues, loadUpload } from "./fixtures.js";
+import { encodeWindows1250, loadBaseValues, loadUpload } from "./fixtures.js";
 
 const CSV_NEEDS_QUOTING = /[",\n]/u;
 const INSTAGRAM_URL_PREFIX = /^https:\/\/www\.instagram\.com\//u;
@@ -100,6 +100,70 @@ describe("linkedIn import: Connections.csv", () => {
     assert.throws(
       () => parseLinkedInCsvUpload([{ content: wrong, fileName: "Connections.csv" }]),
       LINKEDIN_HEADER_ERROR,
+    );
+  });
+});
+
+describe("linkedIn import: file encoding", () => {
+  const text = [
+    LINKEDIN_HEADER,
+    "Řehoř,Novak,https://www.linkedin.com/in/rehor-novak,rehor@example.com,Acme,Engineer,01/15/2024",
+  ].join("\n");
+  const windows1250 = encodeWindows1250(text);
+
+  async function zipOf(content: Buffer): Promise<Buffer> {
+    const { default: AdmZip } = await import("adm-zip");
+    const zip = new AdmZip();
+    zip.addFile("Connections.csv", content);
+    return zip.toBuffer();
+  }
+
+  it("reads a windows-1250 Connections.csv with the code page of the user's country", () => {
+    const [contact] = parseLinkedInCsvUpload(
+      [{ content: windows1250, fileName: "Connections.csv" }],
+      "CZ",
+    );
+
+    assert.equal(contact?.firstName, "Řehoř");
+    assert.equal(contact?.lastName, "Novak");
+  });
+
+  it("reads the same bytes as windows-1252 when the country is unknown", () => {
+    const [contact] = parseLinkedInCsvUpload([
+      { content: windows1250, fileName: "Connections.csv" },
+    ]);
+
+    assert.equal(contact?.firstName, "Øehoø");
+  });
+
+  it("reads a windows-1250 Connections.csv inside the ZIP with the user's country", async () => {
+    const [contact] = parseLinkedInCsvUpload(
+      [{ content: await zipOf(windows1250), fileName: "linkedin-export.zip" }],
+      "CZ",
+    );
+
+    assert.equal(contact?.firstName, "Řehoř");
+  });
+
+  it("reads a UTF-8 file with a BOM the same as one without, bare and in a ZIP", async () => {
+    const plain = Buffer.from(text, "utf8");
+    const withBom = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), plain]);
+    const names = (contacts: ReturnType<typeof parseLinkedInCsvUpload>) =>
+      contacts.map(({ firstName, lastName }) => ({ firstName, lastName }));
+
+    const expected = [{ firstName: "Řehoř", lastName: "Novak" }];
+    assert.deepEqual(
+      names(parseLinkedInCsvUpload([{ content: withBom, fileName: "Connections.csv" }], "CZ")),
+      expected,
+    );
+    assert.deepEqual(
+      names(
+        parseLinkedInCsvUpload(
+          [{ content: await zipOf(withBom), fileName: "linkedin-export.zip" }],
+          "CZ",
+        ),
+      ),
+      expected,
     );
   });
 });

@@ -2,15 +2,17 @@
 
 import { docHref } from "@bondery/helpers";
 import {
+  AnchorLink,
   CopyableInput,
   errorNotificationTemplate,
   FDroidButton,
   GooglePlayButton,
+  hrefAssert,
   NumberedSteps,
   PlatformTabs,
 } from "@bondery/mantine-next";
 import type { CarddavCredentials } from "@bondery/schemas";
-import { Anchor, Box, Button, Group, Stack, Text } from "@mantine/core";
+import { Box, Button, Group, Stack, Text } from "@mantine/core";
 import { useOs } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
@@ -90,9 +92,9 @@ function TabDocsLink({ docId }: { docId: Parameters<typeof docHref>[0] }) {
   return (
     <Text size="sm">
       {t("MoreQuestions")}{" "}
-      <Anchor href={docHref(docId)} inherit rel="noopener noreferrer" target="_blank">
+      <AnchorLink href={hrefAssert(docHref(docId))} inherit target="_blank">
         {t("LearnMoreTab")}
-      </Anchor>
+      </AnchorLink>
     </Text>
   );
 }

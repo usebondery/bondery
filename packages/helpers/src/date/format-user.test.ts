@@ -218,7 +218,11 @@ describe("dateInputValueFormat", () => {
     assert.equal(dateInputValueFormat(ctx("en", "dmy", "24h"), { withYear: false }), "DD/MM");
     assert.equal(dateInputValueFormat(ctx("en", "ymd", "24h"), { withYear: true }), "YYYY-MM-DD");
     assert.equal(dateInputValueFormat(ctx("en", "ymd", "24h"), { withYear: false }), "MM-DD");
-    assert.equal(dateInputValueFormat(ctx("en", "locale", "24h"), { withYear: true }), "LL");
+    assert.equal(
+      dateInputValueFormat(ctx("en", "locale", "24h"), { withYear: true }),
+      "MMMM D, YYYY",
+    );
+    assert.notEqual(dateInputValueFormat(ctx("en", "locale", "24h"), { withYear: true }), "LL");
   });
 
   it("picks month-first or day-first yearless locale tokens", () => {
@@ -226,5 +230,12 @@ describe("dateInputValueFormat", () => {
     const cs = dateInputValueFormat(ctx("cs", "locale", "24h"), { withYear: false });
     assert.equal(en, "MMMM D");
     assert.equal(cs, "D MMMM");
+  });
+
+  it("picks day-first locale tokens with a year", () => {
+    assert.equal(
+      dateInputValueFormat(ctx("cs", "locale", "24h"), { withYear: true }),
+      "D MMMM YYYY",
+    );
   });
 });

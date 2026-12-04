@@ -34,6 +34,10 @@
     "noCancel": "Ne, prekliči",
     "yesDelete": "Da, izbriši"
   },
+  "dates": {
+    "withoutYear": "Brez navedbe leta",
+    "withoutYearHint": "Pri ponavljajočih se datumih, kot so rojstni dnevi, se letnica skrije"
+  },
   "errors": {
     "api": {
       "account": "Fotografija računa je v neveljavni obliki.",
@@ -125,10 +129,14 @@
       "import": "Uvoz vCard ni uspel.",
       "import_bondery_failed": "Tvojega uvoza ni bilo mogoče dokončati. Poskusi znova.",
       "import_bondery_invalid": "To ni veljaven izvoz iz Bondery. Prenesi ga v Nastavitvah in poskusi znova.",
+      "import_csv_unrecognized": "Ta datoteka CSV ni izvoz stikov iz Outlooka, ki ga Bondery lahko prebere. V Outlooku v spletu odpri »Osebe«, klikni »Izvozi stike« in naloži to datoteko.",
       "import_failed": "Uvoz ni uspel.",
+      "import_file_invalid": "Te datoteke nismo mogli prebrati. Znova izvozi svoje stike in nato naloži novo datoteko.",
+      "import_file_kinds_mixed": "Naloži samo eno vrsto datotek naenkrat. Datoteke vCard in datoteke CSV uvozi ločeno.",
       "import_instagram_failed": "Uvoz iz Instagrama ni uspel.",
       "import_linkedin_failed": "Uvoz iz LinkedIna ni uspel.",
-      "import_vcard_failed": "Uvoz vCard ni uspel.",
+      "import_row_limit_exceeded": "Ta datoteka CSV vsebuje več kot 20.000 vrstic. Razdeli jo na manjše datoteke in jih nato uvozi eno za drugo.",
+      "import_vcard_failed": "Tvojega uvoza ni bilo mogoče dokončati. Poskusi znova.",
       "important": "Pomemben datum je podvojen.",
       "important_date_duplicate": "Pomemben datum je podvojen.",
       "interaction": "Interakcije ni bilo mogoče posodobiti.",

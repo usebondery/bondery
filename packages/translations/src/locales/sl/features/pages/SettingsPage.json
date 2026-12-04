@@ -179,7 +179,7 @@
       "DropzoneTitle": "Drop the ZIP file here",
       "ErrorBody": "Your import didn't finish. Try again.",
       "ErrorTitle": "Could not import data",
-      "FileTooLarge": "This file is larger than 100 MB. Try a smaller export.",
+      "FileTooLarge": "This file is larger than {maxMb} MB. Try a smaller export.",
       "FinishedBody": "Here's what we added.",
       "FinishedTitle": "Import finished",
       "FinishedUpToDate": "You're already up to date.",
@@ -335,7 +335,7 @@
       "ZipInvalidMime": "Invalid ZIP mime type reported by browser. Please re-download and try again.",
       "ZipInvalidType": "Invalid file type. Please select a .zip export file.",
       "ZipNoFile": "No file selected. Please choose one Instagram ZIP file.",
-      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under 100 MB.",
+      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under {maxMb} MB.",
       "ZipTooManyFiles": "Please upload exactly one Instagram ZIP file."
     },
     "LinkedInImport": {
@@ -452,7 +452,10 @@
       "DetectedNote": "Zaznali smo izvoz {app}, zato smo preklopili na uvoznik {app}.",
       "DropzoneDescription": "We will parse all stiki and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
+      "DropzoneTitleCsvOrVcf": "Spusti datoteko .csv ali .vcf sem",
       "ErrorTitle": "Import failed",
+      "FileTooLarge": "Ta datoteka je prevelika. Omejitev je {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Imam datoteko v formatu .csv ali .vcf",
       "HaveVcfFile": "I have the .vcf file",
       "ImportAction": "Import",
       "ImportError": "Failed to import selected stiki.",
@@ -466,28 +469,31 @@
       "IntroTitle": "Kako deluje uvoz iz {app}",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
+      "InvalidFileCsvOrVcf": "Neveljavna datoteka. Naloži datoteko .csv ali .vcf.",
       "ModalTitle": "Uvoz iz {app}",
       "NoContactsFound": "No stiki to preview.",
       "NoContactsMatchSearch": "No such stik found.",
       "NoContactsSelected": "Select at least one stik to import.",
+      "OneFileOnly": "Naloži eno datoteko naenkrat.",
       "ParseError": "Failed to parse vCard file.",
       "PeopleToAdd": "Contacts to add",
       "PreviewDescription": "We'll add every contact you don't have yet.",
       "ProcessingContacts": "Processing stiki",
+      "SelectCsvOrVcfFile": "Izberi datoteko .csv ali .vcf",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
       "Sources": {
         "apple": {
           "Description": "Naloži stike, ki si jih izvozil iz iClouda.",
           "Step1": "Na iPhonu vklopi Stike v Nastavitve → tvoje ime → iCloud.",
-          "Step2": "Na računalniku odpri icloud.com/contacts in se prijavi.",
+          "Step2": "Na računalniku odpri <exportLink>icloud.com/contacts</exportLink> in se prijavi.",
           "Step3": "Izberi vse stike (Ctrl+A ali Cmd+A).",
           "Step4": "Klikni ikono zobnika in nato Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Naloži stike, ki si jih iz Google Contactsa izvozil kot vCard.",
-          "Step1": "Odpri contacts.google.com.",
+          "Step1": "Odpri <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Klikni Export v levem meniju.",
           "Step3": "Izberi „vCard (for iOS Contacts)“ in klikni Export. Ne izberi CSV.",
           "Title": "{app}"
@@ -506,11 +512,21 @@
           "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
           "Title": "Uvoz iz druge aplikacije"
         },
+        "outlook": {
+          "Description": "Naloži stike, izvožene iz Outlooka kot datoteko .csv. Deluje tudi datoteka .vcf iz klasičnega Outlooka.",
+          "Step1": "Odpri <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Klikni »Izvozi stike«.",
+          "Step3": "Izberi »Vsi stiki« in klikni »Izvozi«.",
+          "Step4": "Outlook shrani datoteko contacts.csv v tvoj računalnik.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Naloži stike, ki si jih izvozil iz Proton Maila.",
-          "Step1": "Odpri Proton Mail in pojdi na Contacts.",
-          "Step2": "Odpri Settings, nato Import/Export.",
-          "Step3": "Izberi Export contacts. Proton shrani datoteko .vcf.",
+          "Step1": "Odpri <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "V desni plošči klikni »Stiki«.",
+          "Step3": "Izberi vse stike.",
+          "Step4": "Klikni tri pike in nato izberi »Izvozi izbor kot .VCF«.",
+          "Step5": "Proton shrani datoteko .vcf v tvoj računalnik.",
           "Title": "{app}"
         },
         "samsung": {
@@ -520,12 +536,20 @@
           "Step3": "Tapni Import or export contacts, nato Export.",
           "Step4": "Shrani datoteko in jo prestavi na računalnik.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Naloži stike, izvožene iz Seznam Email.",
+          "Step1": "Odpri <exportLink>email.seznam.cz/?&c=abook</exportLink>. Odpre se stran »{label}«.",
+          "Step2": "Klikni »{label}«.",
+          "Step3": "Seznam shrani datoteko .vcf v tvoj računalnik.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Upload the .vcf file in the next sip",
+      "UploadStepCsvOrVcf": "V naslednjem koraku naloži datoteko .csv ali .vcf.",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

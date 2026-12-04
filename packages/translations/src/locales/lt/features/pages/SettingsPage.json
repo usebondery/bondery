@@ -175,7 +175,7 @@
       "DropzoneTitle": "Drop the ZIP file here",
       "ErrorBody": "Your import didn't finish. Try again.",
       "ErrorTitle": "Could not import data",
-      "FileTooLarge": "This file is larger than 100 MB. Try a smaller export.",
+      "FileTooLarge": "This file is larger than {maxMb} MB. Try a smaller export.",
       "FinishedBody": "Here's what we added.",
       "FinishedTitle": "Import finished",
       "FinishedUpToDate": "You're already up to date.",
@@ -327,7 +327,7 @@
       "ZipInvalidMime": "Invalid ZIP mime type reported by browser. Please re-download and try again.",
       "ZipInvalidType": "Invalid file type. Please select a .zip export file.",
       "ZipNoFile": "No file selected. Please choose one Instagram ZIP file.",
-      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under 100 MB.",
+      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under {maxMb} MB.",
       "ZipTooManyFiles": "Please upload exactly one Instagram ZIP file."
     },
     "LinkedInImport": {
@@ -444,7 +444,10 @@
       "DetectedNote": "Aptikome {app} eksportą, todėl perjungėme į {app} importuotoją.",
       "DropzoneDescription": "We will parse all contacts and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
+      "DropzoneTitleCsvOrVcf": "Įmesk .csv arba .vcf failą čia",
       "ErrorTitle": "Import failed",
+      "FileTooLarge": "Šis failas per didelis. Riba yra {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Turiu .csv arba .vcf failą",
       "HaveVcfFile": "I have the .vcf file",
       "ImportAction": "Import",
       "ImportError": "Failed to import selected contacts.",
@@ -458,28 +461,31 @@
       "IntroTitle": "Kaip veikia {app} importas",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
+      "InvalidFileCsvOrVcf": "Neteisingas failas. Įkelk .csv arba .vcf failą.",
       "ModalTitle": "{app} importas",
       "NoContactsFound": "No contacts to preview.",
       "NoContactsMatchSearch": "No such contact found.",
       "NoContactsSelected": "Select at least one contact to import.",
+      "OneFileOnly": "Įkelk po vieną failą.",
       "ParseError": "Failed to parse vCard file.",
       "PeopleToAdd": "Contacts to add",
       "PreviewDescription": "We'll add every contact you don't have yet.",
       "ProcessingContacts": "Processing contacts",
+      "SelectCsvOrVcfFile": "Pasirinkti .csv arba .vcf failą",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
       "Sources": {
         "apple": {
           "Description": "Įkelkite kontaktus, kuriuos eksportavote iš iCloud.",
           "Step1": "iPhone įjunkite Kontaktus: Nustatymai → jūsų vardas → iCloud.",
-          "Step2": "Kompiuteryje atidarykite icloud.com/contacts ir prisijunkite.",
+          "Step2": "Kompiuteryje atidarykite <exportLink>icloud.com/contacts</exportLink> ir prisijunkite.",
           "Step3": "Pažymėkite visus kontaktus (Ctrl+A arba Cmd+A).",
           "Step4": "Spustelėkite krumpliaračio piktogramą, tada Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Įkelkite kontaktus, kuriuos iš Google Contacts eksportavote kaip vCard.",
-          "Step1": "Atidarykite contacts.google.com.",
+          "Step1": "Atidarykite <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Kairiajame meniu spustelėkite Export.",
           "Step3": "Pasirinkite „vCard (for iOS Contacts)“ ir spustelėkite Export. Nerenkite CSV.",
           "Title": "{app}"
@@ -498,11 +504,21 @@
           "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
           "Title": "Importuoti iš kitos programos"
         },
+        "outlook": {
+          "Description": "Įkelk kontaktus, kuriuos eksportavai iš „Outlook“ kaip .csv failą. Tinka ir .vcf failas iš klasikinio „Outlook“.",
+          "Step1": "Atidarykite <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Spustelėk „Eksportuoti kontaktus“.",
+          "Step3": "Pasirink „Visi kontaktai“, tada spustelėk „Eksportuoti“.",
+          "Step4": "„Outlook“ išsaugo failą „contacts.csv“ tavo kompiuteryje.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Įkelkite kontaktus, kuriuos eksportavote iš Proton Mail.",
-          "Step1": "Atidarykite Proton Mail ir eikite į Contacts.",
-          "Step2": "Atidarykite Settings, tada Import/Export.",
-          "Step3": "Pasirinkite Export contacts. Proton įrašo .vcf failą.",
+          "Step1": "Atidarykite <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Dešiniajame skydelyje spustelėk „Kontaktai“.",
+          "Step3": "Pažymėk visus kontaktus.",
+          "Step4": "Spustelėk tris taškelius, tada pasirink „Eksportuoti pasirinkimą kaip .VCF“.",
+          "Step5": "„Proton“ išsaugo .vcf failą tavo kompiuteryje.",
           "Title": "{app}"
         },
         "samsung": {
@@ -512,12 +528,20 @@
           "Step3": "Bakstelėkite Import or export contacts, tada Export.",
           "Step4": "Įrašykite failą ir perkelkite .vcf į kompiuterį.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Įkelk kontaktus, kuriuos eksportavai iš „Seznam Email“.",
+          "Step1": "Atidaryk <exportLink>email.seznam.cz/?&c=abook</exportLink>. Atsidarys puslapis „{label}“.",
+          "Step2": "Spustelėk „{label}“.",
+          "Step3": "„Seznam“ išsaugo .vcf failą tavo kompiuteryje.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Upload the .vcf file in the next step",
+      "UploadStepCsvOrVcf": "Kitame žingsnyje įkelk .csv arba .vcf failą.",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

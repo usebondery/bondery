@@ -34,6 +34,10 @@
     "noCancel": "Ei, peruuta",
     "yesDelete": "Kyllä, poista"
   },
+  "dates": {
+    "withoutYear": "Ilman vuosilukua",
+    "withoutYearHint": "Piilottaa vuoden toistuvissa päivämäärissä, kuten syntymäpäivissä"
+  },
   "errors": {
     "api": {
       "account": "Tilin kuvan muoto on virheellinen.",
@@ -125,10 +129,14 @@
       "import": "vCard-tuonti epäonnistui.",
       "import_bondery_failed": "Tuonti ei valmistunut. Yritä uudelleen.",
       "import_bondery_invalid": "Tämä ei ole kelvollinen Bondery-vienti. Lataa sellainen Asetuksista ja yritä uudelleen.",
+      "import_csv_unrecognized": "Tämä CSV-tiedosto ei ole Outlookin yhteystietojen vienti, jonka Bondery pystyy lukemaan. Avaa Outlook verkossa, siirry kohtaan Ihmiset, napsauta Vie yhteystiedot ja lataa tämä tiedosto.",
       "import_failed": "Tuonti epäonnistui.",
+      "import_file_invalid": "Emme voineet lukea tätä tiedostoa. Vie yhteystietosi uudelleen ja lataa sitten uusi tiedosto.",
+      "import_file_kinds_mixed": "Lataa vain yhdenlaisia tiedostoja kerrallaan. Tuo vCard-tiedostot ja CSV-tiedostot erikseen.",
       "import_instagram_failed": "Instagram-tuonti epäonnistui.",
       "import_linkedin_failed": "LinkedIn-tuonti epäonnistui.",
-      "import_vcard_failed": "vCard-tuonti epäonnistui.",
+      "import_row_limit_exceeded": "Tässä CSV-tiedostossa on yli 20 000 riviä. Jaa se pienempiin tiedostoihin ja tuo ne sitten yksi kerrallaan.",
+      "import_vcard_failed": "Tuonti ei valmistunut. Yritä uudelleen.",
       "important": "Tärkeä päivämäärä on jo olemassa.",
       "important_date_duplicate": "Tärkeä päivämäärä on jo olemassa.",
       "interaction": "Vuorovaikutuksen päivitys epäonnistui.",

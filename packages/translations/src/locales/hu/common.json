@@ -34,6 +34,10 @@
     "noCancel": "Nem, mégse",
     "yesDelete": "Igen, törlöm"
   },
+  "dates": {
+    "withoutYear": "Évszám nélkül",
+    "withoutYearHint": "Elrejti az évet az ismétlődő dátumoknál, például a születésnapoknál"
+  },
   "errors": {
     "api": {
       "account": "A profilkép formátuma érvénytelen.",
@@ -125,10 +129,14 @@
       "import": "A vCard importálása nem sikerült.",
       "import_bondery_failed": "Az import nem fejeződött be. Próbáld újra.",
       "import_bondery_invalid": "Ez nem érvényes Bondery-export. Tölts le egyet a Beállításokban, majd próbáld újra.",
+      "import_csv_unrecognized": "Ez a CSV-fájl nem olyan Outlook-névjegyek exportja, amelyet a Bondery el tud olvasni. Az Outlook webes verziójában nyisd meg a „Személyek” menüpontot, kattints a „Névjegyek exportálása” gombra, majd töltsd fel azt a fájlt.",
       "import_failed": "Az import nem sikerült.",
+      "import_file_invalid": "Nem tudtuk beolvasni ezt a fájlt. Exportáld újra a névjegyeidet, majd töltsd fel az új fájlt.",
+      "import_file_kinds_mixed": "Egyszerre csak egyféle fájlt tölts fel. A vCard-fájlokat és a CSV-fájlokat külön importáld.",
       "import_instagram_failed": "Az Instagram-import nem sikerült.",
       "import_linkedin_failed": "A LinkedIn-import nem sikerült.",
-      "import_vcard_failed": "A vCard importálása nem sikerült.",
+      "import_row_limit_exceeded": "Ez a CSV-fájl több mint 20 000 sort tartalmaz. Oszd fel kisebb fájlokra, majd importáld őket egyenként.",
+      "import_vcard_failed": "Az import nem fejeződött be. Próbáld újra.",
       "important": "Ilyen fontos dátum már van.",
       "important_date_duplicate": "Ilyen fontos dátum már van.",
       "interaction": "Az interakció frissítése nem sikerült.",

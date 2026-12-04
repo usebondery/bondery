@@ -171,7 +171,7 @@
       "DropzoneTitle": "Drop the ZIP file here",
       "ErrorBody": "Your import didn't finish. Try again.",
       "ErrorTitle": "Could not import data",
-      "FileTooLarge": "This file is larger than 100 MB. Try a smaller export.",
+      "FileTooLarge": "This file is larger than {maxMb} MB. Try a smaller export.",
       "FinishedBody": "Here's what we added.",
       "FinishedTitle": "Import finished",
       "FinishedUpToDate": "You're already up to date.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Invalid ZIP mime type reported by browser. Please re-download and try again.",
       "ZipInvalidType": "Invalid file type. Please select a .zip export file.",
       "ZipNoFile": "No file selected. Please choose one Instagram ZIP file.",
-      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under 100 MB.",
+      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under {maxMb} MB.",
       "ZipTooManyFiles": "Please upload exactly one Instagram ZIP file."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Havaitsimme {app}-viennin, joten vaihdoimme {app}-tuontiin.",
       "DropzoneDescription": "We will parse all contacts and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
+      "DropzoneTitleCsvOrVcf": "Vedä .csv- tai .vcf-tiedosto tähän",
       "ErrorTitle": "Import failed",
+      "FileTooLarge": "Tämä tiedosto on liian suuri. Raja on {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Minulla on .csv- tai .vcf-tiedosto",
       "HaveVcfFile": "I have the .vcf file",
       "ImportAction": "Import",
       "ImportError": "Failed to import selected contacts.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Miten {app}-tuonti toimii",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
+      "InvalidFileCsvOrVcf": "Virheellinen tiedosto. Lataa .csv- tai .vcf-tiedosto.",
       "ModalTitle": "{app}-tuonti",
       "NoContactsFound": "No contacts to preview.",
       "NoContactsMatchSearch": "No such contact found.",
       "NoContactsSelected": "Select at least one contact to import.",
+      "OneFileOnly": "Lataa yksi tiedosto kerrallaan.",
       "ParseError": "Failed to parse vCard file.",
       "PeopleToAdd": "Contacts to add",
       "PreviewDescription": "We'll add every contact you don't have yet.",
       "ProcessingContacts": "Processing contacts",
+      "SelectCsvOrVcfFile": "Valitse .csv- tai .vcf-tiedosto",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
       "Sources": {
         "apple": {
           "Description": "Lataa yhteystiedot, jotka veit iCloudista.",
           "Step1": "Varmista iPhonessa, että Yhteystiedot on päällä kohdassa Asetukset → nimesi → iCloud.",
-          "Step2": "Avaa tietokoneella icloud.com/contacts ja kirjaudu sisään.",
+          "Step2": "Avaa tietokoneella <exportLink>icloud.com/contacts</exportLink> ja kirjaudu sisään.",
           "Step3": "Valitse kaikki yhteystiedot (Ctrl+A tai Cmd+A).",
           "Step4": "Napsauta hammasratasta ja sitten Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Lataa yhteystiedot, jotka veit Google Contactsista vCardina.",
-          "Step1": "Avaa contacts.google.com.",
+          "Step1": "Avaa <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Napsauta Export vasemmassa valikossa.",
           "Step3": "Valitse „vCard (for iOS Contacts)“ ja napsauta Export. Älä valitse CSV:tä.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
           "Title": "Tuo toisesta sovelluksesta"
         },
+        "outlook": {
+          "Description": "Lataa Outlookista .csv-tiedostona viedyt yhteystiedot. Myös klassisen Outlookin .vcf-tiedosto toimii.",
+          "Step1": "Avaa <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Napsauta Vie yhteystiedot.",
+          "Step3": "Valitse Kaikki yhteystiedot ja napsauta sitten Vie.",
+          "Step4": "Outlook tallentaa contacts.csv-tiedoston tietokoneellesi.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Lataa yhteystiedot, jotka veit Proton Mailista.",
-          "Step1": "Avaa Proton Mail ja siirry Contacts-osioon.",
-          "Step2": "Avaa Settings ja sitten Import/Export.",
-          "Step3": "Valitse Export contacts. Proton tallentaa .vcf-tiedoston.",
+          "Step1": "Avaa <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Napsauta oikeanpuoleisessa paneelissa Yhteystiedot.",
+          "Step3": "Valitse kaikki yhteystiedot.",
+          "Step4": "Napsauta kolmea pistettä ja valitse sitten Vie valinta .VCF-tiedostona.",
+          "Step5": "Proton tallentaa .vcf-tiedoston tietokoneellesi.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Napauta Import or export contacts ja sitten Export.",
           "Step4": "Tallenna tiedosto ja siirrä .vcf tietokoneelle.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Lataa Seznam Emailista viedyt yhteystiedot.",
+          "Step1": "Avaa <exportLink>email.seznam.cz/?&c=abook</exportLink>. Sivu ”{label}” aukeaa.",
+          "Step2": "Napsauta ”{label}”.",
+          "Step3": "Seznam tallentaa .vcf-tiedoston tietokoneellesi.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Upload the .vcf file in the next step",
+      "UploadStepCsvOrVcf": "Lataa .csv- tai .vcf-tiedosto seuraavassa vaiheessa.",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

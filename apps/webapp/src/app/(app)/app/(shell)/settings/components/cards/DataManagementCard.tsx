@@ -77,6 +77,8 @@ export function DataManagementCard() {
             <InstagramImportSection />
             <ImportSourceTile sourceId="proton" />
             <ImportSourceTile sourceId="google" />
+            <ImportSourceTile sourceId="outlook" />
+            <ImportSourceTile sourceId="seznam" />
             <ImportSourceTile sourceId="samsung" />
             <ImportSourceTile sourceId="nextcloud" />
             <ImportSourceTile sourceId="apple" />

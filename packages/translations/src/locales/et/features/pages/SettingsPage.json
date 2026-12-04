@@ -171,7 +171,7 @@
       "DropzoneTitle": "Lohista ZIP-fail siia",
       "ErrorBody": "Import ei lõppenud. Proovi uuesti.",
       "ErrorTitle": "Andmeid ei õnnestunud importida",
-      "FileTooLarge": "See fail on suurem kui 100 MB. Proovi väiksemat eksporti.",
+      "FileTooLarge": "See fail on suurem kui {maxMb} MB. Proovi väiksemat eksporti.",
       "FinishedBody": "Lisasime järgmise.",
       "FinishedTitle": "Import lõpetatud",
       "FinishedUpToDate": "Sa oled juba ajakohane.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Brauser teatas vigase ZIP MIME-tüübi. Laadi fail uuesti alla ja proovi uuesti.",
       "ZipInvalidType": "Vigane failitüüp. Vali .zip-ekspordi fail.",
       "ZipNoFile": "Faili pole valitud. Vali üks Instagrami ZIP-fail.",
-      "ZipTooLarge": "Valitud fail on liiga suuri. Hoia Instagrami ZIP alla 100 MB.",
+      "ZipTooLarge": "Valitud fail on liiga suuri. Hoia Instagrami ZIP alla {maxMb} MB.",
       "ZipTooManyFiles": "Laadi üles täpselt üks Instagrami ZIP-fail."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Tuvastasime {app} ekspordi, seega lülitusime {app} importijale.",
       "DropzoneDescription": "Parsime kõik kontaktid ja valmistame need impordiks ette.",
       "DropzoneTitle": "Lohista .vcf-fail siia",
+      "DropzoneTitleCsvOrVcf": "Lohista .csv- või .vcf-fail siia",
       "ErrorTitle": "Import ebaõnnestus",
+      "FileTooLarge": "See fail on liiga suur. Piirang on {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Mul on .csv- või .vcf-fail",
       "HaveVcfFile": "Mul on .vcf-fail",
       "ImportAction": "Impordi",
       "ImportError": "Valitud kontaktide importimine ebaõnnestus.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Kuidas {app} import töötab",
       "Invalid": "Vigane: {count}",
       "InvalidFile": "Vigane fail. Laadi üles .vcf (vCard) fail.",
+      "InvalidFileCsvOrVcf": "Vigane fail. Laadi üles .csv- või .vcf-fail.",
       "ModalTitle": "{app} import",
       "NoContactsFound": "Pole kontakte eelvaates.",
       "NoContactsMatchSearch": "Sellist kontakti ei leitud.",
       "NoContactsSelected": "Vali vähemalt üks importitav kontakt.",
+      "OneFileOnly": "Laadi üles üks fail korraga.",
       "ParseError": "vCard faili parsimine ebaõnnestus.",
       "PeopleToAdd": "Lisatavad kontaktid",
       "PreviewDescription": "Lisame kõik kontaktid, mida sul veel pole.",
       "ProcessingContacts": "Töötlen kontakte",
+      "SelectCsvOrVcfFile": "Vali .csv- või .vcf-fail",
       "SelectVcfFile": "Vali .vcf-fail",
       "SkipLabel": "Juba Bonderys",
       "Sources": {
         "apple": {
           "Description": "Laadi üles kontaktid, mille eksportisid iCloudist.",
           "Step1": "iPhone’is lülita Kontaktid sisse menüüs Seaded → sinu nimi → iCloud.",
-          "Step2": "Arvutis ava icloud.com/contacts ja logi sisse.",
+          "Step2": "Arvutis ava <exportLink>icloud.com/contacts</exportLink> ja logi sisse.",
           "Step3": "Vali kõik kontaktid (Ctrl+A või Cmd+A).",
           "Step4": "Klõpsa hammasratta ikooni ja seejärel Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Laadi üles kontaktid, mille eksportisid Google Contactsist vCardina.",
-          "Step1": "Ava contacts.google.com.",
+          "Step1": "Ava <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Klõpsa vasakus menüüs Export.",
           "Step3": "Vali „vCard (for iOS Contacts)“ ja klõpsa Export. Ära vali CSV-d.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Kanna .vcf-fail arvutisse (nt e-kirjaga, pilvetalletusse või telefoni jagamisega…)",
           "Title": "Impordi teisest rakendusest"
         },
+        "outlook": {
+          "Description": "Laadi üles kontaktid, mille eksportisid Outlookist .csv-failina. Sobib ka klassikalise Outlooki .vcf-fail.",
+          "Step1": "Ava <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Klõpsa nuppu „Ekspordi kontaktid”.",
+          "Step3": "Vali „Kõik kontaktid” ja klõpsa seejärel nuppu „Ekspordi”.",
+          "Step4": "Outlook salvestab faili contacts.csv sinu arvutisse.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Laadi üles kontaktid, mille eksportisid Proton Mailist.",
-          "Step1": "Ava Proton Mail ja mine Contactsi.",
-          "Step2": "Ava Settings ja seejärel Import/Export.",
-          "Step3": "Vali Export contacts. Proton salvestab .vcf-faili.",
+          "Step1": "Ava <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Klõpsa parempoolsel paneelil nuppu „Kontaktid”.",
+          "Step3": "Vali kõik kontaktid.",
+          "Step4": "Klõpsa kolmele punktile ja seejärel vali „Ekspordi valik .VCF-failina”.",
+          "Step5": "Proton salvestab .vcf-faili sinu arvutisse.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Puuduta Import or export contacts ja seejärel Export.",
           "Step4": "Salvesta fail ja tõsta .vcf-fail arvutisse.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Laadi üles kontaktid, mille eksportisid Seznam Emailist.",
+          "Step1": "Ava <exportLink>email.seznam.cz/?&c=abook</exportLink>. Avaneb leht „{label}”.",
+          "Step2": "Klõpsa „{label}”.",
+          "Step3": "Seznam salvestab .vcf-faili sinu arvutisse.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import lõpetatud",
       "Total": "Kokku: {count}",
       "TotalLabel": "Kokku",
       "UploadStep": "Laadi .vcf-fail üles järgmises sammus",
+      "UploadStepCsvOrVcf": "Laadi järgmises sammus üles .csv- või .vcf-fail.",
       "Valid": "Sobiv: {count}",
       "WillAddLabel": "Lisame"
     }

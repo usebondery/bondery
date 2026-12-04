@@ -26,6 +26,7 @@ import type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  ThunderbirdImportCommitRequest,
   ThunderbirdParseResponse,
   VCardDialect,
   VCardImportCommitRequest,
@@ -275,7 +276,7 @@ export const vcardPreparedContactSchema = z.object({
 export const vcardSourceIdSchema = z
   .enum(VCARD_SOURCE_IDS)
   .describe(
-    "Contact app the vCard was exported from, or `other` for a generic import",
+    "Contact app the file was exported from, or `other` for a generic import",
   ) satisfies z.ZodType<VCardSourceId>;
 
 export const vcardDialectSchema = z.object({
@@ -286,15 +287,19 @@ export const vcardDialectSchema = z.object({
   version: z
     .string()
     .nullable()
-    .describe("vCard VERSION of the upload, or null when cards disagree"),
+    .describe("vCard VERSION of the upload, or null when cards disagree or the file is a CSV"),
 }) satisfies z.ZodType<VCardDialect>;
 
 export const vcardParseResponseSchema = z.object({
-  contacts: z.array(vcardPreparedContactSchema).describe("Prepared contacts from the vCard file"),
+  contacts: z
+    .array(vcardPreparedContactSchema)
+    .describe("Prepared contacts from the uploaded vCard file or Outlook CSV"),
   detectedSource: vcardSourceIdSchema
     .nullable()
     .describe("Detected contact app, or null when the file is mixed or unknown"),
-  dialect: vcardDialectSchema.describe("vCard version and encoding observed in the file"),
+  dialect: vcardDialectSchema.describe(
+    "vCard version and encoding observed in the file. Both are null for a CSV",
+  ),
   invalidCount: z.number().describe("Number of rows that cannot be imported"),
   totalCount: z.number().describe("Total rows in the file"),
   validCount: z.number().describe("Number of rows that can be imported"),
@@ -314,7 +319,14 @@ export const vcardImportCommitRequestSchema = z.object({
     .array(vcardPreparedContactSchema)
     .max(VCARD_IMPORT_COMMIT_BATCH_SIZE)
     .describe("Prepared contacts to import"),
+  source: vcardSourceIdSchema
+    .optional()
+    .describe("Contact app of the file. It picks the default import group"),
 }) satisfies z.ZodType<VCardImportCommitRequest>;
+
+export const thunderbirdImportCommitRequestSchema = vcardImportCommitRequestSchema.omit({
+  source: true,
+}) satisfies z.ZodType<ThunderbirdImportCommitRequest>;
 
 export const vcardImportCommitResponseSchema = z.object({
   importedCount: z.number().describe("Number of contacts created"),

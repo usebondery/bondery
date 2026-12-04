@@ -30,7 +30,7 @@ export const OPENAPI_OPERATION_REQUEST_EXAMPLES: Record<string, unknown> = {
   "POST /contacts/import/linkedin/commit":
     OPENAPI_SCHEMA_EXAMPLES.linkedInImportCommitRequestSchema,
   "POST /contacts/import/thunderbird/commit":
-    OPENAPI_SCHEMA_EXAMPLES.vcardImportCommitRequestSchema,
+    OPENAPI_SCHEMA_EXAMPLES.thunderbirdImportCommitRequestSchema,
   "POST /contacts/import/vcard/commit": OPENAPI_SCHEMA_EXAMPLES.vcardImportCommitRequestSchema,
   "POST /contacts/merge": OPENAPI_SCHEMA_EXAMPLES.mergeContactsRequestSchema,
   "POST /contacts/share": OPENAPI_SCHEMA_EXAMPLES.shareContactRequestSchema,

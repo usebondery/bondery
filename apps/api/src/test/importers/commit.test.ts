@@ -59,9 +59,13 @@ describe("vCard commit: Samsung export", () => {
     assert.equal(result.importedCount, 477);
     assert.equal(result.skippedCount, 0);
     assert.equal(importedPeople(db).length, 477);
-    assert.equal(db.phones.length, 478, "478 TEL lines become 478 phone rows");
-    assert.equal(db.emails.length, 36, "36 EMAIL lines become 36 email rows");
-    assert.equal(db.importantDates.length, 40, "40 BDAY lines become 40 birthday rows");
+    // The fixture has 478 TEL and 36 EMAIL lines. 11 numbers and 1 address repeat inside one card
+    // (the anonymizer gave a repeated line the same value), and a repeat is stored once.
+    assert.equal(db.phones.length, 467, "478 TEL lines, less 11 repeats in a card");
+    assert.equal(db.emails.length, 35, "36 EMAIL lines, less 1 repeat in a card");
+    // The fixture holds 36 real dates. Four more date values are anonymizer placeholders, which
+    // are not calendar dates and must not be stored (see `vcard-parse.test.ts`).
+    assert.equal(db.importantDates.length, 36, "36 real dates become 36 important date rows");
     assert.ok(db.socials.length > 0, "a non-empty social column must write socials");
   });
 
@@ -270,6 +274,54 @@ describe("instagram commit", () => {
       "the seeded person is updated, not duplicated",
     );
     assert.equal(importedPeople(db)[0]?.firstName, existing.firstName);
+  });
+});
+
+describe("vCard commit: default group by source", () => {
+  it("files an Outlook CSV import in the Outlook group", async () => {
+    const contacts = await parseVCardUpload([await loadUpload("outlook/contacts.csv")]);
+    const db = createImportDb();
+    const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
+      source: "outlook",
+    });
+
+    assert.equal(result.importedCount, 2);
+    assert.equal(db.groups.length, 1, "one default group is created");
+    assert.equal(db.groups[0]?.label, "Outlook");
+    assert.equal(db.groupMemberships.length, 2, "every imported person joins the group");
+  });
+
+  it("files a Seznam vCard import in the Seznam group", async () => {
+    const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+    const db = createImportDb();
+    const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
+      source: "seznam",
+    });
+
+    assert.equal(result.importedCount, 2, "the Seznam fixture holds two cards");
+    assert.equal(db.groups[0]?.label, "Seznam");
+    assert.equal(db.groupMemberships.length, 2);
+  });
+
+  for (const source of ["google", "apple", "nextcloud", "other", undefined] as const) {
+    it(`keeps the vCard group for the source ${String(source)}`, async () => {
+      const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+      const db = createImportDb();
+      await commitVCardImport(createImportCtx(USER_ID, db), contacts, { source });
+
+      assert.equal(db.groups[0]?.label, "Mobile Contacts");
+    });
+  }
+
+  it("lets an explicit group key win over the source", async () => {
+    const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+    const db = createImportDb();
+    await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
+      groupKey: "thunderbird_import",
+      source: "outlook",
+    });
+
+    assert.equal(db.groups[0]?.label, "Thunderbird");
   });
 });
 

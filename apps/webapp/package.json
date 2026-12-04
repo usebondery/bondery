@@ -119,6 +119,7 @@
     "test:e2e:github": "node scripts/run-playwright.mjs --project=github-login",
     "test:e2e:install": "node scripts/install-playwright-browser.mjs",
     "test:e2e:install-deps": "node scripts/install-playwright-deps.mjs",
+    "test:imports": "tsx --test \"src/app/(app)/app/(shell)/settings/components/import/*.test.ts\"",
     "test:merge": "tsx --test src/lib/merge/*.test.ts",
     "test:proxy": "node --conditions=react-server --import tsx --test src/lib/security/proxy.test.ts",
     "test:runtime-config": "tsx --test src/lib/platform/runtimeConfig.server.test.ts src/lib/platform/internalApiTls.server.test.ts",

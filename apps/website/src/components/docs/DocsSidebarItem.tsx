@@ -1,6 +1,6 @@
 "use client";
 
-import { hrefAssert } from "@bondery/mantine-next";
+import { AnchorLink, hrefAssert } from "@bondery/mantine-next";
 import type * as PageTree from "fumadocs-core/page-tree";
 import Link from "next/link";
 import type { ReactNode, RefObject } from "react";
@@ -96,16 +96,9 @@ export function SidebarLink({
 
   if (external) {
     return (
-      <a
-        className={className}
-        href={href}
-        ref={ref}
-        rel="noreferrer"
-        target="_blank"
-        {...activeProps}
-      >
+      <AnchorLink className={className} href={hrefAssert(href)} target="_blank">
         {content}
-      </a>
+      </AnchorLink>
     );
   }
 

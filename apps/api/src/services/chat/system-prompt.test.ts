@@ -11,6 +11,8 @@ const BP_ACTION_SHARE_CONTACT_UUID_PATTERN = /\[\[bp:action:share-contact\|UUID\
 const ERROR_CODE_MESSAGE_DOC_URL_PATTERN = /error: \{ code, message, doc_url \}/u;
 const LOG_INTERACTION_PATTERN = /log_interaction/u;
 const GET_MYSELF_DETAILS_PATTERN = /get_myself_details/u;
+const TODAYS_DATE_PATTERN = /Today's date: 2026-09-29/u;
+const USER_LOCAL_CALENDAR_DAY_PATTERN = /user's local calendar day in their timezone/u;
 
 describe("buildChatSystemPrompt", () => {
   it("injects the myself contact id and canonical tool names", () => {
@@ -26,5 +28,7 @@ describe("buildChatSystemPrompt", () => {
     assert.match(prompt, ERROR_CODE_MESSAGE_DOC_URL_PATTERN);
     assert.doesNotMatch(prompt, LOG_INTERACTION_PATTERN);
     assert.doesNotMatch(prompt, GET_MYSELF_DETAILS_PATTERN);
+    assert.match(prompt, TODAYS_DATE_PATTERN);
+    assert.match(prompt, USER_LOCAL_CALENDAR_DAY_PATTERN);
   });
 });

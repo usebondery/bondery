@@ -171,7 +171,7 @@
       "DropzoneTitle": "Drop the ZIP file here",
       "ErrorBody": "Your import didn't finish. Try again.",
       "ErrorTitle": "Could not import data",
-      "FileTooLarge": "This file is larger than 100 MB. Try a smaller export.",
+      "FileTooLarge": "This file is larger than {maxMb} MB. Try a smaller export.",
       "FinishedBody": "Here's what we added.",
       "FinishedTitle": "Import finished",
       "FinishedUpToDate": "You're already up to date.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Invalid ZIP mime type reported by browser. Please re-download and try again.",
       "ZipInvalidType": "Invalid file type. Please select a .zip export file.",
       "ZipNoFile": "No file selected. Please choose one Instagram ZIP file.",
-      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under 100 MB.",
+      "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under {maxMb} MB.",
       "ZipTooManyFiles": "Please upload exactly one Instagram ZIP file."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Bir {app} dışa aktarımı algıladık, bu yüzden {app} içe aktarıcısına geçtik.",
       "DropzoneDescription": "We will parse all contacts and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
+      "DropzoneTitleCsvOrVcf": ".csv veya .vcf dosyasını buraya bırak",
       "ErrorTitle": "Import failed",
+      "FileTooLarge": "Bu dosya çok büyük. Sınır {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Elimde .csv veya .vcf dosyası var",
       "HaveVcfFile": "I have the .vcf file",
       "ImportAction": "Import",
       "ImportError": "Failed to import selected contacts.",
@@ -450,28 +453,31 @@
       "IntroTitle": "{app} içe aktarma nasıl çalışır",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
+      "InvalidFileCsvOrVcf": "Geçersiz dosya. Bir .csv veya .vcf dosyası yükle.",
       "ModalTitle": "{app} içe aktarma",
       "NoContactsFound": "No contacts to preview.",
       "NoContactsMatchSearch": "No such contact found.",
       "NoContactsSelected": "Select at least one contact to import.",
+      "OneFileOnly": "Aynı anda yalnızca bir dosya yükle.",
       "ParseError": "Failed to parse vCard file.",
       "PeopleToAdd": "Contacts to add",
       "PreviewDescription": "We'll add every contact you don't have yet.",
       "ProcessingContacts": "Processing contacts",
+      "SelectCsvOrVcfFile": ".csv veya .vcf dosyası seç",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
       "Sources": {
         "apple": {
           "Description": "iCloud’dan dışa aktardığın kişileri yükle.",
           "Step1": "iPhone’da Ayarlar → adın → iCloud içinde Kişiler’in açık olduğundan emin ol.",
-          "Step2": "Bilgisayarda icloud.com/contacts adresini aç ve oturum aç.",
+          "Step2": "Bilgisayarda <exportLink>icloud.com/contacts</exportLink> adresini aç ve oturum aç.",
           "Step3": "Tüm kişileri seç (Ctrl+A veya Cmd+A).",
           "Step4": "Dişli simgesine, sonra Export vCard’a tıkla.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Google Contacts’tan vCard olarak dışa aktardığın kişileri yükle.",
-          "Step1": "contacts.google.com adresini aç.",
+          "Step1": "<exportLink>contacts.google.com</exportLink> adresini aç.",
           "Step2": "Sol menüde Export’a tıkla.",
           "Step3": "„vCard (for iOS Contacts)” seçeneğini seç ve Export’a tıkla. CSV seçme.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
           "Title": "Başka bir uygulamadan içe aktar"
         },
+        "outlook": {
+          "Description": "Outlook'tan .csv dosyası olarak dışa aktardığın kişileri yükle. Klasik Outlook'tan alınan bir .vcf dosyası da olur.",
+          "Step1": "<exportLink>outlook.cloud.microsoft/people</exportLink> adresini aç.",
+          "Step2": "\"Kişileri dışa aktar\" seçeneğine tıkla.",
+          "Step3": "\"Tüm kişiler\" seçeneğini seç, ardından \"Dışa aktar\" seçeneğine tıkla.",
+          "Step4": "Outlook, bilgisayarına bir contacts.csv dosyası kaydeder.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Proton Mail’den dışa aktardığın kişileri yükle.",
-          "Step1": "Proton Mail’i aç ve Contacts’a git.",
-          "Step2": "Settings’i, sonra Import/Export’u aç.",
-          "Step3": "Export contacts’ı seç. Proton bir .vcf dosyası kaydeder.",
+          "Step1": "<exportLink>mail.proton.me</exportLink> adresini aç.",
+          "Step2": "Sağ paneldeki \"Kişiler\" seçeneğine tıkla.",
+          "Step3": "Tüm kişileri seç.",
+          "Step4": "Üç noktaya tıkla, ardından \"Seçimi .VCF olarak dışa aktar\" seçeneğini seç.",
+          "Step5": "Proton, bilgisayarına bir .vcf dosyası kaydeder.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Import or export contacts’a, sonra Export’a dokun.",
           "Step4": "Dosyayı kaydet ve .vcf dosyasını bilgisayara taşı.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Seznam Email'den dışa aktardığın kişileri yükle.",
+          "Step1": "<exportLink>email.seznam.cz/?&c=abook</exportLink> adresini aç. \"{label}\" sayfası açılır.",
+          "Step2": "\"{label}\" seçeneğine tıkla.",
+          "Step3": "Seznam, bilgisayarına bir .vcf dosyası kaydeder.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Upload the .vcf file in the next step",
+      "UploadStepCsvOrVcf": "Bir sonraki adımda .csv veya .vcf dosyasını yükle.",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

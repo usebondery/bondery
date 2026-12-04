@@ -1,4 +1,5 @@
 import type { InstagramPreparedContact } from "@bondery/schemas";
+import { IMPORT_UPLOAD_MAX_BYTES } from "@bondery/schemas/constants";
 
 type ZipValidationError = "no-file" | "file-too-large" | "invalid-extension" | "invalid-mime";
 
@@ -10,8 +11,6 @@ const ACCEPTED_ZIP_MIME_TYPES = new Set([
   "application/octet-stream",
   "",
 ]);
-
-export const INSTAGRAM_MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024;
 
 export type InstagramImportStep =
   | "intro"
@@ -51,7 +50,7 @@ export function validateInstagramZipFile(
     return { code: "invalid-extension", valid: false };
   }
 
-  if (file.size > INSTAGRAM_MAX_FILE_SIZE_BYTES) {
+  if (file.size > IMPORT_UPLOAD_MAX_BYTES) {
     return { code: "file-too-large", valid: false };
   }
 

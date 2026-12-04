@@ -36,6 +36,10 @@ export default interface Resources {
       "noCancel": "No, cancel",
       "yesDelete": "Yes, delete"
     },
+    "dates": {
+      "withoutYear": "Without year",
+      "withoutYearHint": "Hides year for recurring dates like birthdays"
+    },
     "errors": {
       "api": {
         "account": "Account photo invalid format.",
@@ -127,10 +131,14 @@ export default interface Resources {
         "import": "Import vcard failed.",
         "import_bondery_failed": "Your import didn't finish. Try again.",
         "import_bondery_invalid": "This isn't a valid Bondery export. Download one from Settings, then try again.",
+        "import_csv_unrecognized": "This CSV is not an Outlook contacts export that Bondery can read. In Outlook on the web, open People, click Export contacts, and upload that file.",
         "import_failed": "Import failed.",
+        "import_file_invalid": "We couldn't read this file. Export your contacts again, then upload the new file.",
+        "import_file_kinds_mixed": "Upload one kind of file at a time. Import your vCard files and your CSV files separately.",
         "import_instagram_failed": "Import instagram failed.",
         "import_linkedin_failed": "Import linkedin failed.",
-        "import_vcard_failed": "Import vcard failed.",
+        "import_row_limit_exceeded": "This CSV has more than 20,000 rows. Split it into smaller files, then import them one by one.",
+        "import_vcard_failed": "Your import didn't finish. Try again.",
         "important": "Important date duplicate.",
         "important_date_duplicate": "Important date duplicate.",
         "interaction": "Interaction update failed.",
@@ -1372,7 +1380,7 @@ export default interface Resources {
         "DropzoneTitle": "Drop the ZIP file here",
         "ErrorBody": "Your import didn't finish. Try again.",
         "ErrorTitle": "Could not import data",
-        "FileTooLarge": "This file is larger than 100 MB. Try a smaller export.",
+        "FileTooLarge": "This file is larger than {maxMb} MB. Try a smaller export.",
         "FinishedBody": "Here's what we added.",
         "FinishedTitle": "Import finished",
         "FinishedUpToDate": "You're already up to date.",
@@ -1520,7 +1528,7 @@ export default interface Resources {
         "ZipInvalidMime": "Invalid ZIP mime type reported by browser. Please re-download and try again.",
         "ZipInvalidType": "Invalid file type. Please select a .zip export file.",
         "ZipNoFile": "No file selected. Please choose one Instagram ZIP file.",
-        "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under 100 MB.",
+        "ZipTooLarge": "Selected file is too large. Keep Instagram ZIP under {maxMb} MB.",
         "ZipTooManyFiles": "Please upload exactly one Instagram ZIP file."
       },
       "LinkedInImport": {
@@ -1637,7 +1645,10 @@ export default interface Resources {
         "DetectedNote": "We detected a {app} export, so we switched to the {app} importer.",
         "DropzoneDescription": "We will parse all contacts and prepare them for import.",
         "DropzoneTitle": "Drop the .vcf file here",
+        "DropzoneTitleCsvOrVcf": "Drop the .csv or .vcf file here",
         "ErrorTitle": "Import failed",
+        "FileTooLarge": "This file is too large. The limit is {maxMb} MB.",
+        "HaveCsvOrVcfFile": "I have the .csv or .vcf file",
         "HaveVcfFile": "I have the .vcf file",
         "ImportAction": "Import",
         "ImportError": "Failed to import selected contacts.",
@@ -1651,28 +1662,31 @@ export default interface Resources {
         "IntroTitle": "How {app} import works",
         "Invalid": "Invalid: {count}",
         "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
+        "InvalidFileCsvOrVcf": "Invalid file. Upload a .csv or .vcf file.",
         "ModalTitle": "{app} import",
         "NoContactsFound": "No contacts to preview.",
         "NoContactsMatchSearch": "No such contact found.",
         "NoContactsSelected": "Select at least one contact to import.",
+        "OneFileOnly": "Upload one file at a time.",
         "ParseError": "Failed to parse vCard file.",
         "PeopleToAdd": "Contacts to add",
         "PreviewDescription": "We'll add every contact you don't have yet.",
         "ProcessingContacts": "Processing contacts",
+        "SelectCsvOrVcfFile": "Select .csv or .vcf file",
         "SelectVcfFile": "Select .vcf file",
         "SkipLabel": "Already in Bondery",
         "Sources": {
           "apple": {
             "Description": "Upload contacts you exported from iCloud.",
             "Step1": "On your iPhone, make sure Contacts is on in Settings → your name → iCloud.",
-            "Step2": "On your computer, open icloud.com/contacts and sign in.",
+            "Step2": "On your computer, open <exportLink>icloud.com/contacts</exportLink> and sign in.",
             "Step3": "Select all contacts (Ctrl+A or Cmd+A).",
             "Step4": "Click the gear icon, then Export vCard.",
             "Title": "{app}"
           },
           "google": {
             "Description": "Upload contacts you exported from Google Contacts as a vCard.",
-            "Step1": "Open contacts.google.com.",
+            "Step1": "Open <exportLink>contacts.google.com</exportLink>.",
             "Step2": "Click Export in the left menu.",
             "Step3": "Choose \"vCard (for iOS Contacts)\" and click Export. Do not choose a CSV format.",
             "Title": "{app}"
@@ -1691,11 +1705,21 @@ export default interface Resources {
             "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
             "Title": "Import from another app"
           },
+          "outlook": {
+            "Description": "Upload contacts you exported from Outlook as a .csv file. A .vcf file from classic Outlook works too.",
+            "Step1": "Open <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+            "Step2": "Click Export contacts.",
+            "Step3": "Choose All contacts, then click Export.",
+            "Step4": "Outlook saves a contacts.csv file to your computer.",
+            "Title": "{app}"
+          },
           "proton": {
             "Description": "Upload contacts you exported from Proton Mail.",
-            "Step1": "Open Proton Mail and go to Contacts.",
-            "Step2": "Open Settings, then Import/Export.",
-            "Step3": "Choose Export contacts. Proton saves a .vcf file.",
+            "Step1": "Open <exportLink>mail.proton.me</exportLink>.",
+            "Step2": "In the right panel, click Contacts.",
+            "Step3": "Select all contacts.",
+            "Step4": "Click the three dots, then Export selection as .VCF.",
+            "Step5": "Proton saves a .vcf file to your computer.",
             "Title": "{app}"
           },
           "samsung": {
@@ -1705,12 +1729,20 @@ export default interface Resources {
             "Step3": "Tap Import or export contacts, then Export.",
             "Step4": "Save the file, then move the .vcf file to your computer.",
             "Title": "{app}"
+          },
+          "seznam": {
+            "Description": "Upload contacts you exported from Seznam Email.",
+            "Step1": "Open <exportLink>email.seznam.cz/?&c=abook</exportLink>. The \"{label}\" page opens.",
+            "Step2": "Click \"{label}\".",
+            "Step3": "Seznam saves a .vcf file to your computer.",
+            "Title": "{app}"
           }
         },
         "SuccessTitle": "Import completed",
         "Total": "Total: {count}",
         "TotalLabel": "Total",
         "UploadStep": "Upload the .vcf file in the next step.",
+        "UploadStepCsvOrVcf": "Upload the .csv or .vcf file in the next step.",
         "Valid": "Valid: {count}",
         "WillAddLabel": "Will add"
       }

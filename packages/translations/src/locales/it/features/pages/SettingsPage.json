@@ -171,7 +171,7 @@
       "DropzoneTitle": "Largue o file ZIP aqui",
       "ErrorBody": "A importação non terminou. Tente novamente.",
       "ErrorTitle": "Impossibile importare dados",
-      "FileTooLarge": "Este file tem più di 100 MB. Tente uma exportação più pequena.",
+      "FileTooLarge": "Este file tem più di {maxMb} MB. Tente uma exportação più pequena.",
       "FinishedBody": "Isto è stato adicionado.",
       "FinishedTitle": "Importação concluída",
       "FinishedUpToDate": "Já è atualizado.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Tipo MIME ZIP inválido reportado pelo browser. Volte a scaricare e tente novamente.",
       "ZipInvalidType": "Tipo di file inválido. Selecione um file .zip.",
       "ZipNoFile": "Nessun file selezionato. Escolha um ZIP Instagram.",
-      "ZipTooLarge": "File demasiado grande. Mantenha o ZIP Instagram abaixo di 100 MB.",
+      "ZipTooLarge": "File demasiado grande. Mantenha o ZIP Instagram abaixo di {maxMb} MB.",
       "ZipTooManyFiles": "Carregue exatamente um file ZIP Instagram."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Abbiamo rilevato un export {app}, quindi siamo passati all’importatore {app}.",
       "DropzoneDescription": "Vamos analisar tutti i contatti e prepará-los per importação.",
       "DropzoneTitle": "Largue o file .vcf aqui",
+      "DropzoneTitleCsvOrVcf": "Trascina qui il file .csv o .vcf",
       "ErrorTitle": "Falha na importação",
+      "FileTooLarge": "Questo file è troppo grande. Il limite è di {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Ho il file .csv o .vcf",
       "HaveVcfFile": "Tenho o file .vcf",
       "ImportAction": "Import",
       "ImportError": "Impossibile importare i contatti selezionatos.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Come funziona l’importazione da {app}",
       "Invalid": "Inválidos: {count}",
       "InvalidFile": "File inválido. Carregue um file .vcf (vCard).",
+      "InvalidFileCsvOrVcf": "File non valido. Carica un file .csv o .vcf.",
       "ModalTitle": "Importazione {app}",
       "NoContactsFound": "Nenhum accounttto para pré-visualizar.",
       "NoContactsMatchSearch": "Nenhum accounttto encontrado.",
       "NoContactsSelected": "Selecione pelo menos um accounttto para importar.",
+      "OneFileOnly": "Carica un file alla volta.",
       "ParseError": "Impossibile analisar o file vCard.",
       "PeopleToAdd": "Contacts to add",
       "PreviewDescription": "We'll add every contact you don't have yet.",
       "ProcessingContacts": "A processar accounttti",
+      "SelectCsvOrVcfFile": "Seleziona un file .csv o .vcf",
       "SelectVcfFile": "Selezionare file .vcf",
       "SkipLabel": "Already in Bondery",
       "Sources": {
         "apple": {
           "Description": "Carica i contatti esportati da iCloud.",
           "Step1": "Su iPhone, attiva Contatti in Impostazioni → il tuo nome → iCloud.",
-          "Step2": "Sul computer apri icloud.com/contacts e accedi.",
+          "Step2": "Sul computer apri <exportLink>icloud.com/contacts</exportLink> e accedi.",
           "Step3": "Seleziona tutti i contatti (Ctrl+A o Cmd+A).",
           "Step4": "Fai clic sull’icona a ingranaggio, poi Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Carica i contatti esportati da Google Contacts come vCard.",
-          "Step1": "Apri contacts.google.com.",
+          "Step1": "Apri <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Fai clic su Export nel menu a sinistra.",
           "Step3": "Scegli «vCard (for iOS Contacts)» e fai clic su Export. Non scegliere CSV.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Transfira o file .vcf per o computador (p.ex. por email, nuvem, partilha del telemóvel...)",
           "Title": "Importa da un’altra app"
         },
+        "outlook": {
+          "Description": "Carica i contatti che hai esportato da Outlook come file .csv. Va bene anche un file .vcf da Outlook classico.",
+          "Step1": "Apri <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Clicca su \"Esporta contatti\".",
+          "Step3": "Seleziona \"Tutti i contatti\", poi clicca su \"Esporta\".",
+          "Step4": "Outlook salva un file contacts.csv sul tuo computer.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Carica i contatti esportati da Proton Mail.",
-          "Step1": "Apri Proton Mail e vai su Contacts.",
-          "Step2": "Apri Settings, poi Import/Export.",
-          "Step3": "Scegli Export contacts. Proton salva un file .vcf.",
+          "Step1": "Apri <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Nel pannello a destra, clicca su Contatti.",
+          "Step3": "Seleziona tutti i contatti.",
+          "Step4": "Clicca sui tre puntini, poi scegli \"Esporta selezione come .VCF\".",
+          "Step5": "Proton salva un file .vcf sul tuo computer.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Tocca Import or export contacts, poi Export.",
           "Step4": "Salva il file e spostalo sul computer.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Carica i contatti che hai esportato da Seznam Email.",
+          "Step1": "Apri <exportLink>email.seznam.cz/?&c=abook</exportLink>. Si aprirà la pagina \"{label}\".",
+          "Step2": "Clicca su \"{label}\".",
+          "Step3": "Seznam salva un file .vcf sul tuo computer.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Importação concluída",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Carregue o file .vcf no passo seguinte",
+      "UploadStepCsvOrVcf": "Carica il file .csv o .vcf nel passaggio successivo.",
       "Valid": "Válidos: {count}",
       "WillAddLabel": "Will add"
     }

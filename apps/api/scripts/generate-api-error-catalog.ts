@@ -21,6 +21,15 @@ const codeMeta = new Map<string, CodeMeta>();
 /** Snake_case API error codes used across the API after the catalog migration. */
 const CODE = "[a-z][a-z0-9_]*";
 
+/**
+ * `new ContactFileError(message, { code: "..." })`. The match stops at the end of the statement,
+ * so a throw that passes a variable code (`code: error.code`) adds nothing.
+ */
+const CONTACT_FILE_ERROR_PATTERN = new RegExp(
+  `new ContactFileError\\([^;]*?\\bcode:\\s*"(${CODE})"`,
+  "gu",
+);
+
 function addCode(code: string, httpStatus: number, usage: string) {
   const existing = codeMeta.get(code) ?? { httpStatus, usages: new Set<string>() };
   existing.usages.add(usage);
@@ -61,6 +70,10 @@ function walk(dir: string) {
       new RegExp(`new DomainError\\([\\s\\S]*?,\\s*(\\d+),\\s*"(${CODE})"`, "gu"),
     )) {
       addCode(m[2], Number(m[1]), "DomainError");
+    }
+    // A ContactFileError is a user-fixable file problem. The parse route answers it with 400.
+    for (const m of content.matchAll(CONTACT_FILE_ERROR_PATTERN)) {
+      addCode(m[1], 400, "ContactFileError");
     }
     for (const m of content.matchAll(new RegExp(`internal\\(\\s*"(${CODE})"`, "gu"))) {
       addCode(m[1], 500, "internal");
@@ -117,6 +130,7 @@ function extractAllCodes(dir: string): Set<string> {
           "gu",
         ),
         new RegExp(`new DomainError\\([\\s\\S]*?,\\s*"(${CODE})"`, "gu"),
+        CONTACT_FILE_ERROR_PATTERN,
         new RegExp(`code:\\s*"(${CODE})"`, "gu"),
       ];
       for (const pattern of patterns) {

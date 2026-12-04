@@ -1,6 +1,7 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
+import { formatLocalCalendarDate, parseLocalCalendarDate } from "@bondery/helpers/date";
 import { generateId } from "@bondery/helpers/ids";
 import { ActionIconButton, errorNotificationTemplate } from "@bondery/mantine-next";
 import {
@@ -20,9 +21,7 @@ import { IMPORTANT_DATE_NOTIFY_OPTIONS, IMPORTANT_DATE_TYPE_OPTIONS } from "@/li
 import {
   areDatesEqual,
   createDraftDate,
-  formatDateString,
   type ImportantDateDraft,
-  parseDateString,
   parseNotifyValue,
 } from "../../utils/importantDateUtils";
 import { ImportantDateRowCard } from "./ImportantDateRowCard";
@@ -126,7 +125,7 @@ export function ContactImportantDatesSection({
       return;
     }
 
-    const formattedDate = formatDateString(nextDraft.date);
+    const formattedDate = nextDraft.date ? formatLocalCalendarDate(nextDraft.date) : null;
     if (!formattedDate) {
       return;
     }
@@ -181,7 +180,7 @@ export function ContactImportantDatesSection({
   };
 
   const handleDateChange = (index: number, value: Date | null) => {
-    const formattedDate = formatDateString(value);
+    const formattedDate = value ? formatLocalCalendarDate(value) : null;
     if (!formattedDate) {
       return;
     }
@@ -302,7 +301,7 @@ export function ContactImportantDatesSection({
           : localDates.map((dateItem, index) => (
               <ImportantDateRowCard
                 {...rowCardSharedProps}
-                date={parseDateString(dateItem.date)}
+                date={parseLocalCalendarDate(dateItem.date)}
                 disabled={savingField === "importantDates"}
                 key={dateItem.id || index}
                 loading={savingField === "importantDates"}

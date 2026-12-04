@@ -1,8 +1,9 @@
 "use client";
 
-import { ModalFooter, NumberedSteps } from "@bondery/mantine-next";
-import { Alert, Anchor, Divider, Paper, Stack, Text } from "@mantine/core";
+import { ExternalLink, ModalFooter, NumberedSteps } from "@bondery/mantine-next";
+import { Alert, Divider, Paper, Stack, Text } from "@mantine/core";
 import { IconArrowLeft, IconFileZip } from "@tabler/icons-react";
+import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 
 interface LinkedInImportInstructionsStepProps {
   actionLabel: string;
@@ -41,6 +42,7 @@ export function LinkedInImportInstructionsStep({
   onAction,
   onCancel,
 }: LinkedInImportInstructionsStepProps) {
+  const tCommon = useCommonTranslations("a11y");
   return (
     <Stack gap="md">
       <Paper p="md" radius="md" withBorder>
@@ -55,13 +57,13 @@ export function LinkedInImportInstructionsStep({
                 content: (
                   <Text size="sm">
                     {instructionStep1Prefix}{" "}
-                    <Anchor
+                    <ExternalLink
                       href={instructionStep1LinkHref}
-                      rel="noopener noreferrer"
-                      target="_blank"
+                      newTabLabel={tCommon("opensInNewTab")}
+                      showFavicon={false}
                     >
                       {instructionStep1LinkLabel}
-                    </Anchor>
+                    </ExternalLink>
                   </Text>
                 ),
                 id: "open-export-page",

@@ -64,11 +64,12 @@ export function sourceLineEnding(text) {
  * Parses RFC 4180 CSV text into header names and data rows.
  *
  * @param {string} text Raw CSV, optionally with a BOM.
- * @returns {{ headers: string[], lineEnding: string, records: string[][], trailingNewline: string }}
+ * @returns {{ byteOrderMark: boolean, headers: string[], lineEnding: string, records: string[][], trailingNewline: string }}
  */
 export function parseCsv(text) {
   const lineEnding = sourceLineEnding(text);
   const trailingNewline = text.endsWith(lineEnding) ? lineEnding : "";
+  const byteOrderMark = BYTE_ORDER_MARK.test(text);
   const body = text.replace(BYTE_ORDER_MARK, "");
   const records = [];
   let row = [];
@@ -122,7 +123,7 @@ export function parseCsv(text) {
   }
 
   const [headerRow, ...dataRows] = records;
-  return { headers: headerRow, lineEnding, records: dataRows, trailingNewline };
+  return { byteOrderMark, headers: headerRow, lineEnding, records: dataRows, trailingNewline };
 }
 
 /** Quotes a CSV field when it holds a comma, a quote, or a newline. */
@@ -136,9 +137,10 @@ export function csvField(value) {
 /**
  * Writes headers and records as RFC 4180 CSV, using the source line ending.
  *
- * Short rows are padded so every record has one cell per header. Extra cells are kept.
+ * Short rows are padded so every record has one cell per header. Extra cells are kept. A source
+ * BOM stays: Outlook writes one, and a reader that needs it would fail on a fixture without it.
  *
- * @param {{ headers: string[], lineEnding: string, records: string[][], trailingNewline: string }} parsed
+ * @param {{ byteOrderMark?: boolean, headers: string[], lineEnding: string, records: string[][], trailingNewline: string }} parsed
  * @returns {string}
  */
 export function stringifyCsv(parsed) {
@@ -153,7 +155,8 @@ export function stringifyCsv(parsed) {
       return cells.map((cell) => csvField(cell ?? "")).join(",");
     }),
   ];
-  return `${lines.join(parsed.lineEnding)}${parsed.trailingNewline}`;
+  const mark = parsed.byteOrderMark === true ? "﻿" : "";
+  return `${mark}${lines.join(parsed.lineEnding)}${parsed.trailingNewline}`;
 }
 
 /**

@@ -55,6 +55,8 @@ const MARKS: ReadonlyArray<{
   },
   { background: "transparent", kind: "color", name: "samsung", svg: "samsung.svg" },
   { background: "transparent", kind: "color", name: "ioscontacts", svg: "ios-contacts.svg" },
+  { background: "transparent", kind: "color", name: "outlook", svg: "microsoft-outlook.svg" },
+  { background: "transparent", kind: "color", name: "seznam", svg: "seznam.svg" },
 ];
 
 /**

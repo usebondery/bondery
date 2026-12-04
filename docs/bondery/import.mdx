@@ -1,13 +1,13 @@
 ---
 title: "Import from data exports"
-description: Bulk import contacts from a Bondery export ZIP, LinkedIn, Instagram, Thunderbird CSV, or a vCard dump. Each source adds rows and never deletes existing people.
+description: Bulk import contacts from a Bondery export ZIP, LinkedIn, Instagram, a Thunderbird or Outlook CSV, or a vCard. Each source adds people and never deletes any.
 icon: FileImport
-last_updated: 2026-11-30
+last_updated: 2026-12-04
 ---
 
 ## Bondery JSON
 
-Bondery reads four kinds of file on the import cards: a Bondery export ZIP, a LinkedIn or Instagram dump, a Thunderbird address book CSV, or a vCard. They are different products. A Bondery ZIP restores your CRM graph. A platform dump creates contacts from another service's file.
+Bondery reads four kinds of file on the import cards: a Bondery export ZIP, a LinkedIn or Instagram dump, a CSV from Thunderbird or Outlook, or a vCard. They are different products. A Bondery ZIP restores your CRM graph. A platform dump creates contacts from another service's file.
 
 If you downloaded `bondery-export-YYYY-MM-DD.zip` from Bondery, import it from **Settings → Import → Bondery JSON** (or the command palette **Import data**). The modal first explains how import works; then you drop the ZIP (up to 100 MB). Upload the whole archive. Bondery adds what's new and never deletes existing rows. Your current profile is kept; contact photos in the ZIP are attached only to newly added people, and your profile photo is not replaced.
 
@@ -109,14 +109,22 @@ See [Import from Thunderbird](./import-thunderbird.mdx).
 
 ## Contacts apps (vCard)
 
-Settings → Import has one card per contacts app: Proton, Google Contacts, Samsung, Nextcloud, iPhone, and Import from another app. Each card opens the same importer with that app's export steps.
+Settings → Import has one card per contacts app: Proton, Google Contacts, Outlook, Seznam, Samsung, Nextcloud, iPhone, and Import from another app. Each card opens the same importer with that app's export steps.
 
-If you upload a file from a different app, the importer switches to that app's steps and keeps the parsed contacts.
+Most cards take a `.vcf` file. The Outlook card takes a `.csv` file or a `.vcf` file.
+
+If you upload a file from a different app, the importer switches to that app's steps and keeps the parsed contacts. Bondery cannot tell a Seznam or Nextcloud file from other vCard files, so use those cards on purpose.
+
+The export steps of Proton, Google Contacts, Outlook, Seznam and iPhone link to the page where you start the export.
+
+Bondery skips a phone number, email or website that is not valid, and imports the rest of the person.
 
 | App | Guide |
 |---|---|
 | Proton Mail | [Import from Proton Mail](./import-proton.mdx) |
 | Google Contacts | [Import from Google Contacts](./import-google-contacts.mdx) |
+| Outlook | [Import from Outlook](./import-outlook.mdx) |
+| Seznam | [Import from Seznam](./import-seznam.mdx) |
 | Samsung Contacts | [Import from Samsung Contacts](./import-samsung.mdx) |
 | Nextcloud | [Import from Nextcloud](./import-nextcloud.mdx) |
 | iPhone (iCloud) | [Import from iPhone](./import-icloud.mdx) |

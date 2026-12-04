@@ -3,6 +3,7 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
+import { IMPORT_UPLOAD_MAX_BYTES, IMPORT_UPLOAD_MAX_MIB } from "@bondery/schemas/constants";
 import { List, ListItem, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -14,10 +15,7 @@ import { useEffect } from "react";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { useInstagramImportModal } from "../../hooks/useInstagramImportModal";
-import {
-  INSTAGRAM_MAX_FILE_SIZE_BYTES,
-  type InstagramImportStep,
-} from "../../utils/instagram-import-helpers";
+import type { InstagramImportStep } from "../../utils/instagram-import-helpers";
 import { ImportFinishedStep } from "../import/ImportFinishedStep";
 import { ImportIntroStep } from "../import/ImportIntroStep";
 import { IMPORT_ZIP_ACCEPT, ImportZipUploadStep } from "../import/ImportZipUploadStep";
@@ -158,7 +156,7 @@ export function InstagramImportModal({
         dropzoneDescription={t("DropzoneDescription")}
         dropzoneTitle={t("DropzoneTitle")}
         loading={isParsing}
-        maxSize={INSTAGRAM_MAX_FILE_SIZE_BYTES}
+        maxSize={IMPORT_UPLOAD_MAX_BYTES}
         onBack={() => setStep("instructions")}
         onCancel={closeModal}
         onDrop={handleZipDrop}
@@ -166,7 +164,7 @@ export function InstagramImportModal({
           const firstError = rejections[0]?.errors?.[0];
           const resolveRejectionMessage = () => {
             if (firstError?.code === "file-too-large") {
-              return t("ZipTooLarge");
+              return t("ZipTooLarge", { maxMb: IMPORT_UPLOAD_MAX_MIB });
             }
             if (firstError?.code === "too-many-files") {
               return t("ZipTooManyFiles");

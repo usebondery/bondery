@@ -1243,6 +1243,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@bondery/test-fixtures':
+        specifier: workspace:*
+        version: link:../tests
       '@bondery/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
@@ -1428,6 +1431,9 @@ importers:
         specifier: workspace:*
         version: link:../schemas
     devDependencies:
+      '@bondery/test-fixtures':
+        specifier: workspace:*
+        version: link:../tests
       '@bondery/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config

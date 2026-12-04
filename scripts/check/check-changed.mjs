@@ -6,7 +6,8 @@
  *
  * It compares the working tree (committed, staged, unstaged and new files) with the merge base
  * of `origin/main`, maps changed paths to the checks that can break, and runs them in parallel.
- * CI still runs the full `pnpm run check`.
+ * Biome runs `check --write` on the changed files only (never `biome check --write .`). CI still
+ * runs the full `pnpm run check`.
  *
  * Usage:
  *   pnpm run check:changed                 # run
@@ -30,6 +31,23 @@ const IS_WINDOWS = process.platform === "win32";
 const BIOME_FILES = /\.(?:ts|tsx|js|jsx|mjs|cjs|mts|cts|json|jsonc|css|html)$/u;
 const CODE_AREAS = /^(?:apps|packages)\//u;
 
+/** Apply safe fixes on the files this diff touched. Never pass `.` with `--write`. */
+const BIOME_WRITE_ARGS = [
+  "check",
+  "--write",
+  "--no-errors-on-unmatched",
+  "--files-ignore-unknown=true",
+];
+
+function biomeBatchArgs(batch) {
+  return [...BIOME_WRITE_ARGS, ...batch];
+}
+
+/** After a Biome rule change, lint the rest of the tree. Do not write it. */
+function biomeWholeProjectCheckArgs() {
+  return ["check", "--colors=off", "."];
+}
+
 /**
  * Check table. `when` decides from the changed paths whether the check applies. Order is the
  * display order, not the run order: everything runs in parallel.
@@ -41,7 +59,7 @@ const CODE_AREAS = /^(?:apps|packages)\//u;
  */
 const CHECKS = [
   {
-    args: (files) => ["check", "--no-errors-on-unmatched", ...files.filter(isBiomeFile)],
+    args: (files) => [...BIOME_WRITE_ARGS, ...files.filter(isBiomeFile)],
     command: "biome",
     name: "biome",
     when: (files) => files.some((file) => isBiomeFile(file) || isBiomeRuleFile(file)),
@@ -66,6 +84,7 @@ const CHECKS = [
       files.some(
         (file) =>
           file.startsWith("scripts/check/") ||
+          file.startsWith("scripts/dev/") ||
           file.startsWith("biome/plugins/") ||
           file.startsWith(".agents/skills/bondery-i18n/scripts/"),
       ),
@@ -212,7 +231,6 @@ function changedFiles(base) {
 
 /** Windows limits a command line to about 32k characters, so file lists run in batches. */
 const BATCH_SIZE = 60;
-const WHOLE_PROJECT_THRESHOLD = 150;
 
 function capture(command, args, { shell = false } = {}) {
   return new Promise((resolve) => {
@@ -249,20 +267,14 @@ async function runCheck(check, files, base) {
   if (check.command === "biome") {
     const biome = require.resolve("@biomejs/biome/bin/biome");
     const targets = files.filter(isBiomeFile);
-    // One whole-project run is far faster than many batches once most of the repo changed.
-    // A changed rule must also re-lint the files the diff did not touch.
-    if (targets.length > WHOLE_PROJECT_THRESHOLD || files.some(isBiomeRuleFile)) {
-      ({ code, output } = await capture(process.execPath, [biome, "check", "--colors=off", "."]));
-      return { check, code, output, seconds: (Date.now() - started) / 1000 };
-    }
     for (let index = 0; index < targets.length; index += BATCH_SIZE) {
       const batch = targets.slice(index, index + BATCH_SIZE);
-      const result = await capture(process.execPath, [
-        biome,
-        "check",
-        "--no-errors-on-unmatched",
-        ...batch,
-      ]);
+      const result = await capture(process.execPath, [biome, ...biomeBatchArgs(batch)]);
+      output += result.output;
+      code ||= result.code;
+    }
+    if (files.some(isBiomeRuleFile)) {
+      const result = await capture(process.execPath, [biome, ...biomeWholeProjectCheckArgs()]);
       output += result.output;
       code ||= result.code;
     }
@@ -430,4 +442,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   await main();
 }
 
-export { CHECKS, isBiomeRuleFile, planChecks };
+export {
+  BIOME_WRITE_ARGS,
+  biomeBatchArgs,
+  biomeWholeProjectCheckArgs,
+  CHECKS,
+  isBiomeRuleFile,
+  planChecks,
+};

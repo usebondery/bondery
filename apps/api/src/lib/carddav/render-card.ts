@@ -1,4 +1,4 @@
-import { serializeCardV3 } from "@bondery/vcard";
+import { serializeCardV3, stripInvalidVCardChars } from "@bondery/vcard";
 import { getContactAvatarStoragePath } from "../contacts/avatar-storage.js";
 import { AVATARS_BUCKET, getStorage } from "../storage/get-storage.js";
 import type { CardRecord } from "./card-store.js";
@@ -25,7 +25,7 @@ async function renderCard(card: CardRecord, _vcardVersion: "3.0"): Promise<Rende
     if (card.rawVcard === null) {
       throw new Error(`Opaque card ${card.id} has no stored vCard`);
     }
-    return { body: card.rawVcard, etag: card.etag };
+    return { body: stripInvalidVCardChars(card.rawVcard), etag: card.etag };
   }
   if (!card.projection) {
     throw new Error(`Person card ${card.id} has no stored projection`);

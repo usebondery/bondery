@@ -35,29 +35,64 @@ interface CardRecord {
   userId: string;
 }
 
+const GENERATION_PATTERN = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+const PREFIX_PATTERN = SYNC_TOKEN_PREFIX.replaceAll(".", "\\.");
+const WATERMARK_TOKEN_PATTERN = new RegExp(
+  `^${PREFIX_PATTERN}(${GENERATION_PATTERN})-(\\d{1,18})$`,
+  "u",
+);
+const FIRST_SYNC_TOKEN_PATTERN = new RegExp(
+  `^${PREFIX_PATTERN}(${GENERATION_PATTERN})-f-(\\d{1,18})-(.+)$`,
+  "u",
+);
+
+/** A watermark (`generation-revision`) or a first-sync page (`generation-f-snapshot-href`). */
+type ParsedSyncToken =
+  | { generation: string; href: string; kind: "first"; snapshotRevision: bigint }
+  | { generation: string; kind: "watermark"; revision: bigint };
+
 /** The address-book token for one generation and revision. */
 function formatSyncToken(generation: string, revision: bigint): string {
   return `${SYNC_TOKEN_PREFIX}${generation}-${revision}`;
 }
 
-const SYNC_TOKEN_PATTERN = new RegExp(
-  `^${SYNC_TOKEN_PREFIX.replaceAll(".", "\\.")}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-(\\d{1,18})$`,
-  "u",
-);
+/**
+ * First-sync continuation. `href` is the last card file name sent. The next page lists live
+ * cards with a greater `href` at `snapshotRevision`.
+ */
+function formatFirstSyncToken(generation: string, snapshotRevision: bigint, href: string): string {
+  return `${SYNC_TOKEN_PREFIX}${generation}-f-${snapshotRevision}-${encodeURIComponent(href)}`;
+}
 
 /**
- * Reads a sync token a device sent back. The prefix must match exactly, the generation must be a
- * UUID and the revision a non-negative integer.
+ * Reads a sync token a device sent back. The prefix must match exactly. A watermark has a UUID
+ * generation and a revision. A first-sync page has `-f-`, a snapshot revision, and a card name.
  *
  * @returns Null for any other string. Whether the generation and revision still exist is the
  *   caller's check.
  */
-function parseSyncToken(token: string): { generation: string; revision: bigint } | null {
-  const match = SYNC_TOKEN_PATTERN.exec(token);
-  if (!(match?.[1] && match[2])) {
+function parseSyncToken(token: string): ParsedSyncToken | null {
+  const first = FIRST_SYNC_TOKEN_PATTERN.exec(token);
+  if (first?.[1] && first[2] && first[3]) {
+    try {
+      const href = decodeURIComponent(first[3]);
+      return href === ""
+        ? null
+        : {
+            generation: first[1],
+            href,
+            kind: "first",
+            snapshotRevision: BigInt(first[2]),
+          };
+    } catch {
+      return null;
+    }
+  }
+  const watermark = WATERMARK_TOKEN_PATTERN.exec(token);
+  if (!(watermark?.[1] && watermark[2])) {
     return null;
   }
-  return { generation: match[1], revision: BigInt(match[2]) };
+  return { generation: watermark[1], kind: "watermark", revision: BigInt(watermark[2]) };
 }
 
 /**
@@ -167,5 +202,12 @@ async function loadExtrasByPerson(
   return new Map(rows.map((row) => [row.personId, parseStoredExtras(row.properties)]));
 }
 
-export type { AddressBookState, CardRecord };
-export { formatSyncToken, getAddressBookState, getCardsByHrefs, listLiveCards, parseSyncToken };
+export type { AddressBookState, CardRecord, ParsedSyncToken };
+export {
+  formatFirstSyncToken,
+  formatSyncToken,
+  getAddressBookState,
+  getCardsByHrefs,
+  listLiveCards,
+  parseSyncToken,
+};

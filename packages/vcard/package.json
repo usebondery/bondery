@@ -4,6 +4,7 @@
     "@bondery/schemas": "workspace:*"
   },
   "devDependencies": {
+    "@bondery/test-fixtures": "workspace:*",
     "@bondery/typescript-config": "workspace:*",
     "@types/node": "^26.1.2",
     "rimraf": "^6.1.4",
@@ -47,6 +48,18 @@
       "node": "./dist/carddav-parse.js",
       "types": "./src/carddav-parse.ts"
     },
+    "./carddav-parse-claims": {
+      "default": "./dist/carddav-parse-claims.js",
+      "import": "./dist/carddav-parse-claims.js",
+      "node": "./dist/carddav-parse-claims.js",
+      "types": "./src/carddav-parse-claims.ts"
+    },
+    "./carddav-parse-locale": {
+      "default": "./dist/carddav-parse-locale.js",
+      "import": "./dist/carddav-parse-locale.js",
+      "node": "./dist/carddav-parse-locale.js",
+      "types": "./src/carddav-parse-locale.ts"
+    },
     "./carddav-parse-values": {
       "default": "./dist/carddav-parse-values.js",
       "import": "./dist/carddav-parse-values.js",
@@ -83,11 +96,29 @@
       "node": "./dist/carddav.fixtures.js",
       "types": "./src/carddav.fixtures.ts"
     },
+    "./contact-dates": {
+      "default": "./dist/contact-dates.js",
+      "import": "./dist/contact-dates.js",
+      "node": "./dist/contact-dates.js",
+      "types": "./src/contact-dates.ts"
+    },
+    "./contact-dates.test": {
+      "default": "./dist/contact-dates.test.js",
+      "import": "./dist/contact-dates.test.js",
+      "node": "./dist/contact-dates.test.js",
+      "types": "./src/contact-dates.test.ts"
+    },
     "./contact-mapping": {
       "default": "./dist/contact-mapping.js",
       "import": "./dist/contact-mapping.js",
       "node": "./dist/contact-mapping.js",
       "types": "./src/contact-mapping.ts"
+    },
+    "./contact-mapping.test": {
+      "default": "./dist/contact-mapping.test.js",
+      "import": "./dist/contact-mapping.test.js",
+      "node": "./dist/contact-mapping.test.js",
+      "types": "./src/contact-mapping.test.ts"
     },
     "./model": {
       "default": "./dist/model.js",
@@ -107,6 +138,12 @@
       "node": "./dist/parse/line-parsing.js",
       "types": "./src/parse/line-parsing.ts"
     },
+    "./parse/line-parsing.test": {
+      "default": "./dist/parse/line-parsing.test.js",
+      "import": "./dist/parse/line-parsing.test.js",
+      "node": "./dist/parse/line-parsing.test.js",
+      "types": "./src/parse/line-parsing.test.ts"
+    },
     "./parse/normalize": {
       "default": "./dist/parse/normalize.js",
       "import": "./dist/parse/normalize.js",
@@ -118,6 +155,12 @@
       "import": "./dist/parse/property-parsing.js",
       "node": "./dist/parse/property-parsing.js",
       "types": "./src/parse/property-parsing.ts"
+    },
+    "./sample-files.fixtures": {
+      "default": "./dist/sample-files.fixtures.js",
+      "import": "./dist/sample-files.fixtures.js",
+      "node": "./dist/sample-files.fixtures.js",
+      "types": "./src/sample-files.fixtures.ts"
     },
     "./serialize": {
       "default": "./dist/serialize.js",
@@ -149,11 +192,23 @@
       "node": "./dist/sources/detect.js",
       "types": "./src/sources/detect.ts"
     },
+    "./sources/detect.test": {
+      "default": "./dist/sources/detect.test.js",
+      "import": "./dist/sources/detect.test.js",
+      "node": "./dist/sources/detect.test.js",
+      "types": "./src/sources/detect.test.ts"
+    },
     "./sources/google": {
       "default": "./dist/sources/google.js",
       "import": "./dist/sources/google.js",
       "node": "./dist/sources/google.js",
       "types": "./src/sources/google.ts"
+    },
+    "./sources/outlook": {
+      "default": "./dist/sources/outlook.js",
+      "import": "./dist/sources/outlook.js",
+      "node": "./dist/sources/outlook.js",
+      "types": "./src/sources/outlook.ts"
     },
     "./sources/profiles": {
       "default": "./dist/sources/profiles.js",
@@ -172,6 +227,12 @@
       "import": "./dist/sources/samsung.js",
       "node": "./dist/sources/samsung.js",
       "types": "./src/sources/samsung.ts"
+    },
+    "./sources/seznam": {
+      "default": "./dist/sources/seznam.js",
+      "import": "./dist/sources/seznam.js",
+      "node": "./dist/sources/seznam.js",
+      "types": "./src/sources/seznam.ts"
     },
     "./sources/types": {
       "default": "./dist/sources/types.js",

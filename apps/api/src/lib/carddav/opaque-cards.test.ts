@@ -120,6 +120,49 @@ describe("opaque cards", () => {
     assert.equal(card.rawVcard, GROUP_BODY, "nothing was written");
   });
 
+  it("accepts If-Match * on an existing card", async () => {
+    const userId = await newBook();
+    await put(userId, { ifNoneMatch: "*" });
+    const edited = GROUP_BODY.replace("FN:Family", "FN:Kin");
+    const result = await put(userId, { body: edited, ifMatch: "*" });
+    assert.equal(result.status, "updated");
+    const card = await prisma.carddavCard.findFirstOrThrow({ where: { userId } });
+    assert.equal(card.rawVcard, edited);
+  });
+
+  it("answers 412 for If-None-Match that names the current ETag", async () => {
+    const userId = await newBook();
+    const created = await put(userId, { ifNoneMatch: "*" });
+    const { etag } = created as { etag: string };
+    assert.deepEqual(await put(userId, { ifMatch: etag, ifNoneMatch: etag }), {
+      precondition: "if-none-match",
+      status: 412,
+    });
+  });
+
+  it("strips a control character before it stores the body", async () => {
+    const userId = await newBook();
+    const dirty = GROUP_BODY.replace("FN:Family", `FN:Family${String.fromCharCode(1)}`);
+    const result = await put(userId, { body: dirty, ifNoneMatch: "*" });
+    assert.equal(result.status, "created");
+    const card = await prisma.carddavCard.findFirstOrThrow({ where: { userId } });
+    assert.equal(card.rawVcard, GROUP_BODY);
+    assert.equal(card.etag, opaqueEtag(GROUP_BODY));
+  });
+
+  it("strips a control character from a stored opaque body on render", async () => {
+    const userId = await newBook();
+    await put(userId, { ifNoneMatch: "*" });
+    const dirty = GROUP_BODY.replace("FN:Family", `FN:Family${String.fromCharCode(1)}`);
+    const stored = await prisma.carddavCard.findFirstOrThrow({ where: { userId } });
+    await prisma.carddavCard.update({ data: { rawVcard: dirty }, where: { id: stored.id } });
+    const state = await getAddressBookState(userId);
+    const [card] = await getCardsByHrefs(state?.addressBookId as string, ["group-family.vcf"]);
+    const rendered = await renderCard(card as NonNullable<typeof card>, "3.0");
+    assert.equal(rendered.body.includes(String.fromCharCode(1)), false);
+    assert.equal(rendered.body, GROUP_BODY);
+  });
+
   it("answers 412 for If-Match on a card that does not exist", async () => {
     const userId = await newBook();
     assert.deepEqual(await put(userId, { ifMatch: '"x-o"' }), {

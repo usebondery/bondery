@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { planChecks } from "./check-changed.mjs";
+import { biomeBatchArgs, biomeWholeProjectCheckArgs, planChecks } from "./check-changed.mjs";
 
 const names = (files, only) => planChecks(files, only).map((check) => check.name);
 
@@ -27,6 +27,7 @@ describe("planChecks", () => {
 
   it("tests the check scripts when they change", () => {
     assert.ok(names(["scripts/check/check-changed.mjs"]).includes("check-script-tests"));
+    assert.ok(names(["scripts/dev/sync-agent-files.mjs"]).includes("check-script-tests"));
   });
 
   it("tests the sample-data tooling when the fixture corpus changes", () => {
@@ -58,6 +59,15 @@ describe("planChecks", () => {
   it("checks diagnostic wording when a check script changes", () => {
     assert.ok(names(["scripts/check/check-docs-links.mjs"]).includes("diagnostic-messages"));
     assert.ok(!names(["docs/api/index.mdx"]).includes("diagnostic-messages"));
+  });
+
+  it("writes Biome fixes on the changed files and never on the whole tree", () => {
+    const args = biomeBatchArgs(["apps/api/src/a.ts", "packages/schemas/src/b.ts"]);
+    assert.ok(args.includes("--write"));
+    assert.ok(args.includes("apps/api/src/a.ts"));
+    assert.ok(!args.includes("."));
+    assert.ok(!biomeWholeProjectCheckArgs().includes("--write"));
+    assert.equal(biomeWholeProjectCheckArgs().at(-1), ".");
   });
 
   it("honours --only", () => {

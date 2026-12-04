@@ -12,7 +12,10 @@ import {
   warningNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { VCardPreparedContact } from "@bondery/schemas";
-import { VCARD_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
+import {
+  IMPORT_UPLOAD_MAX_BYTES,
+  VCARD_IMPORT_COMMIT_BATCH_SIZE,
+} from "@bondery/schemas/constants";
 import { Center, Divider, Loader, Paper, Progress, Stack, Text } from "@mantine/core";
 import { Dropzone, MIME_TYPES } from "@mantine/dropzone";
 import { modals } from "@mantine/modals";
@@ -42,7 +45,6 @@ import { ImportIntroStep } from "../import/ImportIntroStep";
 import { VCardImportPreviewStep } from "../import/VCardImportPreviewStep";
 import { ThunderbirdImportModalTitle } from "./ThunderbirdImportModalTitle";
 
-const THUNDERBIRD_MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
 const THUNDERBIRD_UPLOAD_ACCEPT = {
   [MIME_TYPES.csv]: [".csv"],
   "application/csv": [".csv"],
@@ -264,7 +266,7 @@ export function ThunderbirdImportModal({
           accept={THUNDERBIRD_UPLOAD_ACCEPT}
           loading={isParsing}
           maxFiles={1}
-          maxSize={THUNDERBIRD_MAX_UPLOAD_BYTES}
+          maxSize={IMPORT_UPLOAD_MAX_BYTES}
           onDrop={(files) => {
             detachPromise(parseUpload(files));
           }}

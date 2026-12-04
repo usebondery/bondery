@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  formatLocalCalendarDate,
+  isLocalCalendarDate,
+  localCalendarDayEnd,
+} from "@bondery/helpers/date";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   ActionIconButton,
@@ -70,12 +75,15 @@ const WINDOW_OPTIONS = [
 function computeEndDate(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  return formatLocalCalendarDate(d);
 }
 
 function endDateToWindowValue(endDate: string): "7" | "30" | "90" {
+  if (!isLocalCalendarDate(endDate)) {
+    return "30";
+  }
   const now = new Date();
-  const end = new Date(`${endDate}T23:59:59`);
+  const end = localCalendarDayEnd(endDate);
   const diffDays = Math.round((end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
   if (diffDays <= 7) {
     return "7";
@@ -113,7 +121,12 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
     const dueContacts: Array<Contact & { daysUntilDue: number }> = [];
     for (const c of all) {
       const nextDue = computeNextDueDate(c.lastInteraction, c.keepFrequencyDays);
-      if (nextDue && nextDue > new Date() && nextDue > new Date(`${endDate}T23:59:59`)) {
+      if (
+        nextDue &&
+        nextDue > new Date() &&
+        isLocalCalendarDate(endDate) &&
+        nextDue > localCalendarDayEnd(endDate)
+      ) {
         continue;
       }
       dueContacts.push({ ...c, daysUntilDue: computeDaysUntilDue(c) });

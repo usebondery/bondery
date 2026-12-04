@@ -41,16 +41,16 @@ function LinkFavicon({ host, src }: { host: string; src: string }) {
   );
 }
 
-/** Default screen-reader hint for a link that opens in a new tab. */
-export const DEFAULT_NEW_TAB_LABEL = "opens in new tab";
-
 export type ExternalLinkProps = Omit<AnchorProps, "children" | "href" | "rel" | "target"> & {
   children: ReactNode;
   /** Override the DuckDuckGo favicon for the host. */
   faviconSrc?: string;
   href: string;
-  /** Screen-reader hint after the label. Defaults to {@link DEFAULT_NEW_TAB_LABEL}. */
-  newTabLabel?: string;
+  /**
+   * Screen-reader hint after the label. Required so a caller cannot ship an untranslated
+   * string. Pass the `common` catalog key `a11y.opensInNewTab` from the app's own translator.
+   */
+  newTabLabel: string;
   /** @default true */
   showExternalIcon?: boolean;
   /** @default true */
@@ -69,7 +69,7 @@ export function ExternalLink({
   children,
   faviconSrc,
   href,
-  newTabLabel = DEFAULT_NEW_TAB_LABEL,
+  newTabLabel,
   showExternalIcon = true,
   showFavicon = true,
   underline = "hover",

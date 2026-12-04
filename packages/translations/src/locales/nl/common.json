@@ -34,6 +34,10 @@
     "noCancel": "Nee, annuleren",
     "yesDelete": "Ja, verwijderen"
   },
+  "dates": {
+    "withoutYear": "Zonder jaartal",
+    "withoutYearHint": "Verbergt het jaar bij terugkerende data zoals verjaardagen"
+  },
   "errors": {
     "api": {
       "account": "Ongeldig formaat voor accountfoto.",
@@ -125,10 +129,14 @@
       "import": "vCard-import mislukt.",
       "import_bondery_failed": "Je import is niet voltooid. Probeer het opnieuw.",
       "import_bondery_invalid": "Dit is geen geldige Bondery-export. Download er een via Instellingen en probeer het opnieuw.",
+      "import_csv_unrecognized": "Dit CSV-bestand is geen export van Outlook-contacten die Bondery kan lezen. Open in Outlook op het web 'Personen', klik op 'Contacten exporteren' en upload dat bestand.",
       "import_failed": "Importeren mislukt.",
+      "import_file_invalid": "We konden dit bestand niet lezen. Exporteer je contacten nog een keer en upload het nieuwe bestand.",
+      "import_file_kinds_mixed": "Upload één type bestand per keer. Importeer je vCard-bestanden en je CSV-bestanden apart.",
       "import_instagram_failed": "Instagram-import mislukt.",
       "import_linkedin_failed": "LinkedIn-import mislukt.",
-      "import_vcard_failed": "vCard-import mislukt.",
+      "import_row_limit_exceeded": "Dit CSV-bestand bevat meer dan 20.000 rijen. Splits het op in kleinere bestanden en importeer ze vervolgens één voor één.",
+      "import_vcard_failed": "Je import is niet voltooid. Probeer het opnieuw.",
       "important": "Dubbele belangrijke datum.",
       "important_date_duplicate": "Dubbele belangrijke datum.",
       "interaction": "Kan interactie niet bijwerken.",

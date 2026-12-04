@@ -4,52 +4,94 @@
 
 const PATTERN_2C24_RE = /,$/u;
 const PATTERN_5C732B_RE = /\s+/u;
+const TRAILING_TITLE_PUNCTUATION_RE = /[.,]+$/u;
 
+/**
+ * `Ph. D.`, `Ph.D`, `Ph D` and `PhD` in any spacing and case. The lookarounds keep `PhDr`, `Phil Dunn`
+ * and a bare `Ph` or `D` out of the match.
+ */
+const SPLIT_PHD_RE = /(?<![\p{L}\p{N}])ph\.?\s*d(?![\p{L}\p{N}])\.?/giu;
+const NORMAL_PHD = "Ph.D.";
+
+/**
+ * Academic and professional titles, lowercase, with no trailing dot. `normalizeNameToken` removes
+ * the dot and the comma from a token before the lookup, so `MSc`, `MSc.` and `MSc,` all match.
+ * This is the one list for `stripNameTitles` and `repairDirectoryName`.
+ */
 const NAME_TITLE_TOKENS = new Set([
-  "doc",
-  "doc.",
-  "ing",
-  "ing.",
+  "arch",
+  "bca",
   "bc",
-  "bc.",
-  "mgr",
-  "mgr.",
-  "judr",
-  "judr.",
-  "mudr",
-  "mudr.",
-  "rndr",
-  "rndr.",
-  "phdr",
-  "phdr.",
-  "phd",
-  "phd.",
-  "ph.d",
-  "ph.d.",
+  "bsc",
+  "cpa",
+  "csc",
+  "dds",
+  "dis",
+  "doc",
   "dphil",
   "dr",
-  "dr.",
-  "prof",
-  "prof.",
-  "mba",
-  "mba.",
-  "ma",
-  "ma.",
-  "msc",
-  "msc.",
-  "bsc",
-  "bsc.",
-  "cpa",
-  "cpa.",
+  "drsc",
   "esq",
-  "esq.",
+  "ing",
   "jd",
-  "jd.",
+  "judr",
+  "ma",
+  "mba",
   "md",
-  "md.",
-  "dds",
-  "dds.",
+  "mga",
+  "mgr",
+  "msc",
+  "mudr",
+  "mvdr",
+  "paeddr",
+  "ph.d",
+  "phd",
+  "phdr",
+  "pharmdr",
+  "prof",
+  "rndr",
+  "thdr",
 ]);
+
+/** Lowercases a token and removes its trailing dots and commas, for the title lookup. */
+function normalizeNameToken(token: string): string {
+  return token.trim().replace(TRAILING_TITLE_PUNCTUATION_RE, "").toLowerCase();
+}
+
+/** Writes every spelling of Ph.D. the same way, so the token check sees one token. */
+function normalizePhd(value: string): string {
+  return value.replace(SPLIT_PHD_RE, NORMAL_PHD);
+}
+
+/** Name slots of one contact as a directory export writes them. */
+interface DirectoryNameInput {
+  /** The vCard `FN`, when there is one. */
+  displayName?: string | null;
+  firstName: string;
+  /**
+   * True when the card has a name prefix or suffix (vCard `N`), or a Title or Suffix column (CSV).
+   * It says that the given slot is probably a title. A lone title-like given name such as `Ma` in
+   * `N:Li;Ma;;;` is a real name without it.
+   */
+  hasTitleAffixes?: boolean;
+  lastName: string;
+  middleName?: string | null;
+}
+
+interface RepairedDirectoryName {
+  firstName: string;
+  lastName: string;
+  middleName: string | null;
+}
+
+function isNameTitleToken(token: string): boolean {
+  return NAME_TITLE_TOKENS.has(normalizeNameToken(token));
+}
+
+/** Joins the middle names that a repair found, skipping empty parts. */
+function joinMiddleNames(...parts: Array<string | null | undefined>): string | null {
+  return parts.filter(Boolean).join(" ") || null;
+}
 
 /**
  * Unwraps parenthetical segments from a name string by removing the brackets
@@ -60,10 +102,6 @@ const NAME_TITLE_TOKENS = new Set([
  * @param value Name string potentially containing parenthetical parts.
  * @returns Name string with parentheses removed but their content preserved.
  */
-function normalizeNameToken(token: string): string {
-  return token.trim().replace(PATTERN_2C24_RE, "").toLowerCase();
-}
-
 export function stripNameParentheticals(value: string): string {
   return value
     .replace(/\((?<group1>[^)]*)\)/gu, "$1")
@@ -92,7 +130,7 @@ export function stripEmojis(value: string): string {
  * @returns Name string with leading/trailing title tokens removed.
  */
 export function stripNameTitles(rawName: string): string {
-  const words = rawName.split(PATTERN_5C732B_RE).filter(Boolean);
+  const words = normalizePhd(rawName).split(PATTERN_5C732B_RE).filter(Boolean);
   if (words.length === 0) {
     return "";
   }
@@ -100,11 +138,11 @@ export function stripNameTitles(rawName: string): string {
   let start = 0;
   let end = words.length - 1;
 
-  while (start <= end && NAME_TITLE_TOKENS.has(normalizeNameToken(words[start] ?? ""))) {
+  while (start <= end && isNameTitleToken(words[start] ?? "")) {
     start += 1;
   }
 
-  while (end >= start && NAME_TITLE_TOKENS.has(normalizeNameToken(words[end] ?? ""))) {
+  while (end >= start && isNameTitleToken(words[end] ?? "")) {
     end -= 1;
   }
 
@@ -210,3 +248,75 @@ export function parseFullName(fullName: string): {
 
   return { firstName, lastName, middleName: tokens.slice(1, -1).join(" ") };
 }
+
+/**
+ * Fixes the name slots of a staff-directory contact.
+ *
+ * A directory export (Outlook with an Exchange or Microsoft 365 address book) puts the academic
+ * titles in the given-name slot and the whole name in the family-name slot:
+ * `N:Jan Novak;MSc;;Bc.;Ph.D.`. When the given name is only title tokens and the family name is
+ * not empty, the real name sits in the family name. When that holds one token, the display name
+ * (`FN`) can still give the full name, if it ends with that same token. When it cannot, the given
+ * name is erased only if `hasTitleAffixes` is true. Without a title prefix or suffix, a given name
+ * such as `Ma` in `N:Li;Ma;;;` is a real name, so the input comes back unchanged. Titles are
+ * dropped.
+ *
+ * Every other input comes back unchanged, so a normal name is safe to pass through. Do not run
+ * this on a two-way sync path: a rewritten name would never reach a fixed point.
+ *
+ * @param input Name slots, the vCard display name when there is one, and whether the card has
+ *   title affixes.
+ * @returns The repaired name slots.
+ */
+export function repairDirectoryName(input: DirectoryNameInput): RepairedDirectoryName {
+  const unchanged = {
+    firstName: input.firstName,
+    lastName: input.lastName,
+    middleName: input.middleName ?? null,
+  };
+  const givenTokens = normalizePhd(input.firstName).split(PATTERN_5C732B_RE).filter(Boolean);
+  const family = input.lastName.trim();
+  if (givenTokens.length === 0 || family === "" || !givenTokens.every(isNameTitleToken)) {
+    return unchanged;
+  }
+
+  const fromFamily = parseFullName(family);
+  if (fromFamily.firstName === "") {
+    return unchanged;
+  }
+  const extraMiddle = stripNameTitles(input.middleName ?? "");
+
+  if (fromFamily.lastName !== null) {
+    return {
+      firstName: fromFamily.firstName,
+      lastName: fromFamily.lastName,
+      middleName: joinMiddleNames(fromFamily.middleName, extraMiddle),
+    };
+  }
+
+  const fromDisplay = parseFullName(input.displayName ?? "");
+  if (
+    fromDisplay.lastName !== null &&
+    fromDisplay.lastName.toLowerCase() === fromFamily.firstName.toLowerCase()
+  ) {
+    return {
+      firstName: fromDisplay.firstName,
+      lastName: fromDisplay.lastName,
+      middleName: joinMiddleNames(fromDisplay.middleName, extraMiddle),
+    };
+  }
+
+  // A lone title-like given name (`Ma` in `N:Li;Ma;;;`) is a real name. Erase it only when the
+  // card has a title prefix or suffix that says the given slot is a title.
+  if (!input.hasTitleAffixes) {
+    return unchanged;
+  }
+
+  return {
+    firstName: "",
+    lastName: fromFamily.firstName,
+    middleName: joinMiddleNames(extraMiddle),
+  };
+}
+
+export type { DirectoryNameInput, RepairedDirectoryName };

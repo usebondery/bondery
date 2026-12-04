@@ -171,7 +171,7 @@
       "DropzoneTitle": "Drop the ZIP file here",
       "ErrorBody": "Votre import ne s’est pas terminé. Réessayez.",
       "ErrorTitle": "Could not import data",
-      "FileTooLarge": "This file is larger than 100 MB. Try a smaller export.",
+      "FileTooLarge": "This file is larger than {maxMb} MB. Try a smaller export.",
       "FinishedBody": "Here's what we added.",
       "FinishedTitle": "Import finished",
       "FinishedUpToDate": "You're already up to date.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Invalid ZIP mime type reported by browser. Please re-download and try again.",
       "ZipInvalidType": "Invalid file type. Please select a .zip export file.",
       "ZipNoFile": "No file selected. Please choose one Insétiquetteram ZIP file.",
-      "ZipTooLarge": "Selected file is too large. Keep Insétiquetteram ZIP under 100 MB.",
+      "ZipTooLarge": "Selected file is too large. Keep Insétiquetteram ZIP under {maxMb} MB.",
       "ZipTooManyFiles": "Please upload exactly one Insétiquetteram ZIP file."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Nous avons détecté un export {app}, donc nous sommes passés à l’importateur {app}.",
       "DropzoneDescription": "We will parse all contacts and prepare them for import.",
       "DropzoneTitle": "Drop the .vcf file here",
+      "DropzoneTitleCsvOrVcf": "Déposez ici votre fichier .csv ou .vcf",
       "ErrorTitle": "Import failed",
+      "FileTooLarge": "Ce fichier est trop volumineux. La limite est de {maxMb} Mo.",
+      "HaveCsvOrVcfFile": "Je dispose du fichier .csv ou .vcf",
       "HaveVcfFile": "I have the .vcf file",
       "ImportAction": "Import",
       "ImportError": "Failed to import selected contacts.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Comment fonctionne l’import {app}",
       "Invalid": "Invalid: {count}",
       "InvalidFile": "Invalid file. Upload a .vcf (vCard) file.",
+      "InvalidFileCsvOrVcf": "Fichier non valide. Veuillez télécharger un fichier .csv ou .vcf.",
       "ModalTitle": "Import {app}",
       "NoContactsFound": "No contacts to preview.",
       "NoContactsMatchSearch": "Aucun contact correspondant.",
       "NoContactsSelected": "Select at least one contact to import.",
+      "OneFileOnly": "Téléchargez un fichier à la fois.",
       "ParseError": "Failed to parse vCard file.",
       "PeopleToAdd": "Contacts to add",
       "PreviewDescription": "We'll add every contact you don't have yet.",
       "ProcessingContacts": "Processing contacts",
+      "SelectCsvOrVcfFile": "Sélectionnez un fichier .csv ou .vcf",
       "SelectVcfFile": "Select .vcf file",
       "SkipLabel": "Already in Bondery",
       "Sources": {
         "apple": {
           "Description": "Importez les contacts que vous avez exportés depuis iCloud.",
           "Step1": "Sur l’iPhone, activez Contacts dans Réglages → votre nom → iCloud.",
-          "Step2": "Sur l’ordinateur, ouvrez icloud.com/contacts et connectez-vous.",
+          "Step2": "Sur l’ordinateur, ouvrez <exportLink>icloud.com/contacts</exportLink> et connectez-vous.",
           "Step3": "Sélectionnez tous les contacts (Ctrl+A ou Cmd+A).",
           "Step4": "Cliquez sur l’icône d’engrenage, puis Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Importez les contacts que vous avez exportés de Google Contacts en vCard.",
-          "Step1": "Ouvrez contacts.google.com.",
+          "Step1": "Ouvrez <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Cliquez sur Export dans le menu de gauche.",
           "Step3": "Choisissez « vCard (for iOS Contacts) » et cliquez sur Export. Ne choisissez pas CSV.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Transfer the .vcf file to your computer (e.g. via email, cloud storage, phone sharing...)",
           "Title": "Importer depuis une autre app"
         },
+        "outlook": {
+          "Description": "Importez les contacts que vous avez exportés depuis Outlook sous forme de fichier .csv. Un fichier .vcf provenant de la version classique d'Outlook fonctionne également.",
+          "Step1": "Ouvrez <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Cliquez sur « Exporter les contacts ».",
+          "Step3": "Sélectionnez « Tous les contacts », puis cliquez sur « Exporter ».",
+          "Step4": "Outlook enregistre un fichier contacts.csv sur votre ordinateur.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Importez les contacts que vous avez exportés de Proton Mail.",
-          "Step1": "Ouvrez Proton Mail et allez dans Contacts.",
-          "Step2": "Ouvrez Settings, puis Import/Export.",
-          "Step3": "Choisissez Export contacts. Proton enregistre un fichier .vcf.",
+          "Step1": "Ouvrez <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Dans le volet de droite, cliquez sur « Contacts ».",
+          "Step3": "Sélectionnez tous les contacts.",
+          "Step4": "Cliquez sur les trois points, puis sélectionnez « Exporter la sélection au format .VCF ».",
+          "Step5": "Proton enregistre un fichier .vcf sur votre ordinateur.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Appuyez sur Import or export contacts, puis Export.",
           "Step4": "Enregistrez le fichier, puis copiez le .vcf sur l’ordinateur.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Importez les contacts que vous avez exportés depuis Seznam Email.",
+          "Step1": "Ouvrez <exportLink>email.seznam.cz/?&c=abook</exportLink>. La page « {label} » s'ouvre.",
+          "Step2": "Cliquez sur « {label} ».",
+          "Step3": "Seznam enregistre un fichier .vcf sur votre ordinateur.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import completed",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Upload the .vcf file in the next step",
+      "UploadStepCsvOrVcf": "Importez le fichier .csv ou .vcf à l'étape suivante.",
       "Valid": "Valid: {count}",
       "WillAddLabel": "Will add"
     }

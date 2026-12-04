@@ -1,7 +1,7 @@
 ---
 title: "ADR 0036: CardDAV contact sync"
 hidden: true
-last_updated: 2026-11-30
+last_updated: 2026-12-04
 description: The API serves CardDAV in-process, behind a deployment switch. Device keys live in the apikey table under their own Better Auth configuration, and sync tokens come from a reconciled projection that sync_change_log feeds.
 ---
 
@@ -23,13 +23,15 @@ The API already writes `sync_change_log`, an ordered change feed per user, for m
 3. **A deployment switch guards the feature.** `BONDERY_INFRA_CARDDAV_ENABLED` defaults to `false`. The API reads it once at boot. When it is off, the API registers no DAV route and no discovery route, so both answer 404. It is also the incident kill switch. It is not a per-user flag.
 4. **Device keys use the `apikey` table.** Better Auth cannot store keys in another table, so a second configuration (`configId: carddav`, prefix `bondery_dav_`) shares it. Every verify call names its `configId`, because the plugin falls back to the default one. REST code reads only `configId: default`. Device state lives in `carddav_devices`, which cascades from the key.
 5. **The DAV shell accepts one credential.** HTTP Basic, with the user UUID as username and a DAV key as password. It rejects sessions, cookies, OAuth tokens, and REST keys. Failed logins are limited to 20 per minute per address and per username. Each device gets a request budget of its own (`DAV_TIER`).
-6. **Sync tokens come from a reconciled projection.** A per-user address book holds one card row per person, with a revision. A reconciler folds `sync_change_log` into those rows in chunks of at most 500 persons. The token is the address-book revision. A random `generation` changes when the user disconnects every device, so an old token never matches.
+6. **Sync tokens come from a reconciled projection.** A per-user address book holds one card row per person, with a revision. A reconciler folds `sync_change_log` into those rows in chunks of at most 500 persons. The incremental token is the address-book revision. A random `generation` changes when the user disconnects every device, so an old token never matches. First-sync continuation is a page token, not a revision: `generation-f-{snapshotRevision}-{href}`. Tokenless and first-sync pages list live cards with `href` greater than the cursor, at `revision <= snapshotRevision`. A complete first-sync emits the watermark at that snapshot. Writes that landed during paging then arrive on the next incremental REPORT. Do not page first-sync with a revision watermark. A live card can sit below `tombstoneFloor` after prune. Honor `DAV:nresults` and the server cap on tokenless the same as incremental. When the 207 body would exceed 16 MiB, drop cards from the end and put a 507 entry on the address book. Never send empty HTTP 507 when at least one card fits.
 7. **A delete on a device is a hard delete.** It deletes the person, as the web app does. The card row stays as a tombstone, and `person_id` has no foreign key so the tombstone survives the delete.
-8. **The conflict rule is simple.** The server compares a write with the version the device last saw (its ETag). If both sides changed one field group, the device wins and the server logs it. With no base version, the answer is 412. A delete needs `If-Match`.
-9. **Group cards are stored opaque.** The server keeps a device's group vCard as sent and never maps it to a Bondery group.
+8. **The conflict rule is simple.** The server compares a write with the version the device last saw (its ETag). If both sides changed one field group, the device wins and the server logs it. With no base version, the answer is 412. A delete needs `If-Match`. `If-Match: *` means the card exists. A person edit then uses the current projection as the merge base.
+9. **Group cards are stored opaque.** The server keeps a device's group vCard after it drops control characters that XML and vCard refuse. It never maps the card to a Bondery group.
 10. **Notes do not sync.** Bondery notes are stored HTML. A device note stays in `people_vcard_extras` as plain text.
 11. **Timezone and language are card fields.** They map to `people.timezone` and `people.language`, and they merge like the other field groups. **Tags are written on the card as `CATEGORIES` and are not accepted from a device.** Membership changes and tag renames refold the card from the change log.
 12. **vCard 3.0 comes first.** Apple Contacts reads only 3.0. vCard 4.0 stays in scope and ships after 3.0 works with every client in the test matrix.
+13. **A device write folds the target person, not the book.** One reconcile chunk runs before the write transaction. Inside the lock, fold the person the href names. First-build and nightly still run until done. If `If-Match` is set, no card exists, and a rebuild is still running, the answer is 503 `Retry-After`, not 404.
+14. **HTTP PUT bodies are UTF-8.** RFC 6352. A `Content-Type` charset other than UTF-8 answers 415. A missing charset is UTF-8. Quoted-printable `CHARSET` inside the vCard still decodes. Control characters that XML 1.0 and vCard 3.0 TEXT refuse are stripped on PUT and on every vCard the server writes.
 
 ## Consequences
 
@@ -38,6 +40,7 @@ The API already writes `sync_change_log`, an ordered change feed per user, for m
 - A REST key can never open the address book, and a DAV key can never call REST. Tests cover both directions.
 - Redis outages fail open for the failed-login counters. Keys carry 64 random characters, so a missing counter does not make guessing feasible.
 - Mobile sync gains no new table. The CardDAV tables are not in `SYNC_TABLE_KEYS`.
+- First-sync of a large book returns 207 with a 507 entry and a page token. It never returns empty HTTP 507 when a card fits.
 
 ## Alternatives
 

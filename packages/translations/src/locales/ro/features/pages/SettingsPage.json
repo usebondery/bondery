@@ -175,7 +175,7 @@
       "DropzoneTitle": "Plasează fișierul ZIP aici",
       "ErrorBody": "Importul tău nu s-a terminat. Încearcă din nou.",
       "ErrorTitle": "Nu s-au putut importa datele",
-      "FileTooLarge": "Fișierul depășește 100 MB. Încearcă un export mai mic.",
+      "FileTooLarge": "Fișierul depășește {maxMb} MB. Încearcă un export mai mic.",
       "FinishedBody": "Iată ce am adăugat.",
       "FinishedTitle": "Import finalizat",
       "FinishedUpToDate": "Ești deja la zi.",
@@ -327,7 +327,7 @@
       "ZipInvalidMime": "Browserul a raportat un tip MIME ZIP nevalid. Descarcă din nou și încearcă din nou.",
       "ZipInvalidType": "Tip de fișier nevalid. Selectează un fișier de export .zip.",
       "ZipNoFile": "Niciun fișier selectat. Alege un fișier ZIP Instagram.",
-      "ZipTooLarge": "Fișierul selectat este prea mare. Păstrează ZIP-ul Instagram sub 100 MB.",
+      "ZipTooLarge": "Fișierul selectat este prea mare. Păstrează ZIP-ul Instagram sub {maxMb} MB.",
       "ZipTooManyFiles": "Încarcă exact un fișier ZIP Instagram."
     },
     "LinkedInImport": {
@@ -444,7 +444,10 @@
       "DetectedNote": "Am detectat un export {app}, așa că am trecut la importatorul {app}.",
       "DropzoneDescription": "Vom analiza toate contactele și le vom pregăti pentru import.",
       "DropzoneTitle": "Plasează fișierul .vcf aici",
+      "DropzoneTitleCsvOrVcf": "Plasează aici fișierul .csv sau .vcf",
       "ErrorTitle": "Import eșuat",
+      "FileTooLarge": "Acest fișier este prea mare. Limita este de {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Am fișierul .csv sau .vcf",
       "HaveVcfFile": "Am fișierul .vcf",
       "ImportAction": "Importă",
       "ImportError": "Nu s-au putut importa contactele selectate.",
@@ -458,28 +461,31 @@
       "IntroTitle": "Cum funcționează importul din {app}",
       "Invalid": "Nevalide: {count}",
       "InvalidFile": "Fișier invalid. Încarcă un fișier .vcf (vCard).",
+      "InvalidFileCsvOrVcf": "Fișier invalid. Încarcă un fișier .csv sau .vcf.",
       "ModalTitle": "Import {app}",
       "NoContactsFound": "Niciun contact de previzualizat.",
       "NoContactsMatchSearch": "Niciun contact potrivit.",
       "NoContactsSelected": "Selectează cel puțin un contact de importat.",
+      "OneFileOnly": "Încarcă un singur fișier odată.",
       "ParseError": "Nu s-a putut analiza fișierul vCard.",
       "PeopleToAdd": "Contacte de adăugat",
       "PreviewDescription": "Adăugăm toate contactele care lipsesc.",
       "ProcessingContacts": "Se procesează contactele",
+      "SelectCsvOrVcfFile": "Selectează fișier .csv sau .vcf",
       "SelectVcfFile": "Selectează fișier .vcf",
       "SkipLabel": "Deja în Bondery",
       "Sources": {
         "apple": {
           "Description": "Încarcă contactele pe care le-ai exportat din iCloud.",
           "Step1": "Pe iPhone, activează Contacte în Setări → numele tău → iCloud.",
-          "Step2": "Pe computer, deschide icloud.com/contacts și autentifică-te.",
+          "Step2": "Pe computer, deschide <exportLink>icloud.com/contacts</exportLink> și autentifică-te.",
           "Step3": "Selectează toate contactele (Ctrl+A sau Cmd+A).",
           "Step4": "Apasă pe pictograma rotiță, apoi Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Încarcă contactele pe care le-ai exportat din Google Contacts ca vCard.",
-          "Step1": "Deschide contacts.google.com.",
+          "Step1": "Deschide <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Apasă Export în meniul din stânga.",
           "Step3": "Alege „vCard (for iOS Contacts)” și apasă Export. Nu alege CSV.",
           "Title": "{app}"
@@ -498,11 +504,21 @@
           "Step3": "Transferă fișierul .vcf pe computer (de ex. prin e-mail, stocare în cloud, partajare de pe telefon…)",
           "Title": "Importă din altă aplicație"
         },
+        "outlook": {
+          "Description": "Încarcă contactele pe care le-ai exportat din Outlook ca fișier .csv. Funcționează și un fișier .vcf din Outlook clasic.",
+          "Step1": "Deschide <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Fă clic pe „Exportă contactele”.",
+          "Step3": "Selectează „Toate contactele”, apoi fă clic pe „Exportă”.",
+          "Step4": "Outlook salvează un fișier contacts.csv pe computerul tău.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Încarcă contactele pe care le-ai exportat din Proton Mail.",
-          "Step1": "Deschide Proton Mail și mergi la Contacts.",
-          "Step2": "Deschide Settings, apoi Import/Export.",
-          "Step3": "Alege Export contacts. Proton salvează un fișier .vcf.",
+          "Step1": "Deschide <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "În panoul din dreapta, fă clic pe „Contacte”.",
+          "Step3": "Selectează toate contactele.",
+          "Step4": "Fă clic pe cele trei puncte, apoi alege „Exportă selecția ca .VCF”.",
+          "Step5": "Proton salvează un fișier .vcf pe computerul tău.",
           "Title": "{app}"
         },
         "samsung": {
@@ -512,12 +528,20 @@
           "Step3": "Atinge Import or export contacts, apoi Export.",
           "Step4": "Salvează fișierul și mută .vcf-ul pe computer.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Încarcă contactele pe care le-ai exportat din Seznam Email.",
+          "Step1": "Deschide <exportLink>email.seznam.cz/?&c=abook</exportLink>. Se deschide pagina „{label}”.",
+          "Step2": "Fă clic pe „{label}”.",
+          "Step3": "Seznam salvează un fișier .vcf pe computerul tău.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import finalizat",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Încarcă fișierul .vcf la pasul următor",
+      "UploadStepCsvOrVcf": "Încarcă fișierul .csv sau .vcf la pasul următor.",
       "Valid": "Valide: {count}",
       "WillAddLabel": "Adăugăm"
     }

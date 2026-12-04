@@ -4,9 +4,21 @@ import { type DeviceWriteActor, type PutOutcome, putCard } from "../../lib/cardd
 import { sendDavPrecondition, sendMethodNotAllowed, sendNotFound } from "../../lib/dav/respond.js";
 import { readRequestContext } from "./request-context.js";
 
+const UTF8_CHARSET = /^(?:utf-8|utf8)$/iu;
+const CHARSET_PARAMETER = /;\s*charset\s*=\s*"?(?<charset>[^";]+)"?/iu;
+
 /** A header as one string. Null when the client sent none or sent it twice. */
 function headerValue(value: string | string[] | undefined): string | null {
   return typeof value === "string" ? value : null;
+}
+
+/** Charset named on `Content-Type`, or null when the header omits one. */
+function namedCharset(contentType: string | undefined): string | null {
+  if (contentType === undefined) {
+    return null;
+  }
+  const value = CHARSET_PARAMETER.exec(contentType)?.groups?.["charset"]?.trim();
+  return value === undefined || value === "" ? null : value;
 }
 
 /** Maps the outcome of a write to the answer of the route. Shared with `DELETE`. */
@@ -48,6 +60,10 @@ async function handlePut(request: FastifyRequest, reply: FastifyReply) {
     return sendMethodNotAllowed(reply);
   }
   if (typeof request.body !== "string") {
+    return reply.code(415).send();
+  }
+  const charset = namedCharset(headerValue(request.headers["content-type"]) ?? undefined);
+  if (charset !== null && !UTF8_CHARSET.test(charset)) {
     return reply.code(415).send();
   }
 

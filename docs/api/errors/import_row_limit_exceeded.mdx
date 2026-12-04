@@ -1,0 +1,33 @@
+---
+title: import_row_limit_exceeded
+description: "The CSV has more than 20,000 rows, the limit for one import. Split the contacts into smaller CSV files, then import each file in its own import."
+last_updated: 2026-12-04
+---
+
+## When this happens
+
+The Outlook CSV in the parse request has more than 20,000 data rows. The limit is 20,000 rows per import. When one request holds several CSV files, their rows count together. The API refuses the file before it reads or geocodes any contact. Nothing is written when this error is returned.
+
+## What your integration should do
+
+Do not retry the same bytes. Split the contacts into CSV files of 20,000 rows or fewer, and send each file in its own parse request.
+
+## What end users should see
+
+Show `common.errors.api.import_row_limit_exceeded`. Never show the API `message` field.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `invalid_request_error` |
+| **HTTP status** | 400 |
+| **code** | `import_row_limit_exceeded` |
+| **doc_url** | `/docs/api/errors/import_row_limit_exceeded` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/import/outlook-csv/index.ts`
+- `apps/api/src/routes/import/vcard/outlook-csv-reader.ts`

@@ -4,17 +4,19 @@ import { docHref } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import {
+  AnchorLink,
   CodeBlock,
   CopyableInput,
   DescribedSelect,
   faviconUrlForHost,
+  hrefAssert,
   linkHostname,
   ModalFooter,
   ModalScrollLayout,
 } from "@bondery/mantine-next";
 import type { McpConsentListItem } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
-import { Anchor, Button, Center, Loader, Stack, Text } from "@mantine/core";
+import { Button, Center, Loader, Stack, Text } from "@mantine/core";
 import { IconBraces, IconLink, IconSparkles } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { mcpAccessFromScopes } from "@/lib/auth/mcp-access";
@@ -190,9 +192,9 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
             label={t("McpJsonLabel")}
             language="json"
           />
-          <Anchor href={docsUrl} rel="noopener noreferrer" size="sm" target="_blank">
+          <AnchorLink href={hrefAssert(docsUrl)} size="sm" target="_blank">
             {t("LearnMoreMcpDocs")}
-          </Anchor>
+          </AnchorLink>
         </Stack>
 
         <Stack gap="sm">

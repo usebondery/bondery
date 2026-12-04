@@ -9,8 +9,10 @@ Map changed paths to workspaces, then run the **minimum** command set for that c
 ```bash
 git diff --check
 git status --short
-pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true <changed-files>
+pnpm run check:changed
 ```
+
+`check:changed` runs `biome check --write` on the changed files only. Do not run `biome check --write .`.
 
 For PR parity on format/lint across the repo:
 

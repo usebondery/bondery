@@ -1,7 +1,7 @@
 import type { ThunderbirdParseResponse } from "@bondery/schemas";
 import {
+  thunderbirdImportCommitRequestSchema,
   thunderbirdParseResponseSchema,
-  vcardImportCommitRequestSchema,
   vcardImportCommitResponseSchema,
 } from "@bondery/schemas";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
@@ -79,13 +79,13 @@ export const thunderbirdImportRoutes: AppRoutePlugin = async (fastify) => {
     {
       config: { rateLimit: IMPORT_TIER },
       schema: {
-        body: vcardImportCommitRequestSchema,
+        body: thunderbirdImportCommitRequestSchema,
         description: "Commit a Thunderbird import from previously parsed contacts.",
         response: withOkResponse(vcardImportCommitResponseSchema, "Thunderbird import result"),
         summary: "Commit a Thunderbird import",
       } satisfies FastifyZodOpenApiSchema,
     },
-    withDomainRoute({ body: vcardImportCommitRequestSchema }, async (ctx, { body }) =>
+    withDomainRoute({ body: thunderbirdImportCommitRequestSchema }, async (ctx, { body }) =>
       commitThunderbirdImport(ctx, body.contacts),
     ),
   );

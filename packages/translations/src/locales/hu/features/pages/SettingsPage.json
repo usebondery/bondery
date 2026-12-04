@@ -171,7 +171,7 @@
       "DropzoneTitle": "Ide húzd a ZIP-fájlt",
       "ErrorBody": "Az import nem fejeződött be. Próbáld újra.",
       "ErrorTitle": "Az adatok importálása nem sikerült",
-      "FileTooLarge": "A fájl nagyobb 100 MB-nál. Próbálj kisebb exportot.",
+      "FileTooLarge": "A fájl nagyobb {maxMb} MB-nál. Próbálj kisebb exportot.",
       "FinishedBody": "Ezt adtuk hozzá.",
       "FinishedTitle": "Az import kész",
       "FinishedUpToDate": "Már naprakész vagy.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "A böngésző érvénytelen ZIP MIME-típust jelzett. Töltsd le újra a fájlt.",
       "ZipInvalidType": "Érvénytelen fájltípus. Válassz .zip exportfájlt.",
       "ZipNoFile": "Nincs kiválasztott fájl. Válassz egy Instagram ZIP-fájlt.",
-      "ZipTooLarge": "A fájl túl nagy. Az Instagram ZIP legyen 100 MB alatt.",
+      "ZipTooLarge": "A fájl túl nagy. Az Instagram ZIP legyen {maxMb} MB alatt.",
       "ZipTooManyFiles": "Pontosan egy Instagram ZIP-fájlt tölts fel."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Felismertünk egy {app}-exportot, ezért átváltottunk a {app} importálóra.",
       "DropzoneDescription": "Feldolgozzuk az összes kapcsolatot, és importra készítjük őket.",
       "DropzoneTitle": "Ide húzd a .vcf fájlt",
+      "DropzoneTitleCsvOrVcf": "Húzd ide a .csv vagy .vcf fájlt",
       "ErrorTitle": "Az import nem sikerült",
+      "FileTooLarge": "Ez a fájl túl nagy. A korlát {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Megvan a .csv vagy .vcf fájl",
       "HaveVcfFile": "Megvan a .vcf fájl",
       "ImportAction": "Importálás",
       "ImportError": "A kijelölt kapcsolatok importálása nem sikerült.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Így működik a {app} import",
       "Invalid": "Érvénytelen: {count}",
       "InvalidFile": "Érvénytelen fájl. Tölts fel .vcf (vCard) fájlt.",
+      "InvalidFileCsvOrVcf": "Érvénytelen fájl. Tölts fel .csv vagy .vcf fájlt.",
       "ModalTitle": "{app} import",
       "NoContactsFound": "Nincs előnézetre kapcsolat.",
       "NoContactsMatchSearch": "Nincs ilyen kapcsolat.",
       "NoContactsSelected": "Válassz ki legalább egy importálandó kapcsolatot.",
+      "OneFileOnly": "Egyszerre csak egy fájlt tölts fel.",
       "ParseError": "A vCard-fájl feldolgozása nem sikerült.",
       "PeopleToAdd": "Hozzáadandó névjegyek",
       "PreviewDescription": "Minden olyan névjegyet hozzáadunk, amely még nincs meg.",
       "ProcessingContacts": "Kapcsolatok feldolgozása",
+      "SelectCsvOrVcfFile": ".csv vagy .vcf fájl kiválasztása",
       "SelectVcfFile": ".vcf fájl kiválasztása",
       "SkipLabel": "Már a Bonderyben",
       "Sources": {
         "apple": {
           "Description": "Töltsd fel az iCloudból exportált névjegyeket.",
           "Step1": "iPhone-on kapcsold be a Kontaktokat a Beállítások → a neved → iCloud menüben.",
-          "Step2": "A számítógépen nyisd meg az icloud.com/contacts oldalt, és jelentkezz be.",
+          "Step2": "A számítógépen nyisd meg az <exportLink>icloud.com/contacts</exportLink> oldalt, és jelentkezz be.",
           "Step3": "Jelöld ki az összes névjegyet (Ctrl+A vagy Cmd+A).",
           "Step4": "Kattints a fogaskerék ikonra, majd az Export vCard gombra.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Töltsd fel a Google Contactsból vCardként exportált névjegyeket.",
-          "Step1": "Nyisd meg a contacts.google.com oldalt.",
+          "Step1": "Nyisd meg a <exportLink>contacts.google.com</exportLink> oldalt.",
           "Step2": "Kattints az Export gombra a bal menüben.",
           "Step3": "Válaszd a „vCard (for iOS Contacts)” lehetőséget, majd Export. Ne válassz CSV-t.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Vidd át a .vcf fájlt a számítógépre (pl. e-mailben, felhőben, telefonos megosztással…)",
           "Title": "Importálás másik alkalmazásból"
         },
+        "outlook": {
+          "Description": "Töltsd fel az Outlookból .csv fájlként exportált névjegyeket. A klasszikus Outlookból származó .vcf fájl is jó.",
+          "Step1": "Nyisd meg a <exportLink>outlook.cloud.microsoft/people</exportLink> oldalt.",
+          "Step2": "Kattints a „Névjegyek exportálása” gombra.",
+          "Step3": "Válaszd az „Összes névjegy” lehetőséget, majd kattints az „Exportálás” gombra.",
+          "Step4": "Az Outlook egy contacts.csv fájlt ment a számítógépedre.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Töltsd fel a Proton Mailből exportált névjegyeket.",
-          "Step1": "Nyisd meg a Proton Mailt, és lépj a Contacts részre.",
-          "Step2": "Nyisd meg a Settings, majd az Import/Export menüt.",
-          "Step3": "Válaszd az Export contacts lehetőséget. A Proton .vcf fájlt ment.",
+          "Step1": "Nyisd meg a <exportLink>mail.proton.me</exportLink> oldalt.",
+          "Step2": "A jobb oldali panelen kattints a Névjegyek elemre.",
+          "Step3": "Válaszd ki az összes névjegyet.",
+          "Step4": "Kattints a három pontra, majd válaszd a „Kiválasztott elemek exportálása .VCF formátumban” lehetőséget.",
+          "Step5": "A Proton egy .vcf fájlt ment a számítógépedre.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Koppints az Import or export contacts, majd az Export gombra.",
           "Step4": "Mentsd a fájlt, majd másold a .vcf fájlt a számítógépre.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Töltsd fel a Seznam Emailből exportált névjegyeket.",
+          "Step1": "Nyisd meg az <exportLink>email.seznam.cz/?&c=abook</exportLink> oldalt. Megnyílik a „{label}” oldal.",
+          "Step2": "Kattints a „{label}” gombra.",
+          "Step3": "A Seznam egy .vcf fájlt ment a számítógépedre.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Az import kész",
       "Total": "Összesen: {count}",
       "TotalLabel": "Összesen",
       "UploadStep": "A következő lépésben töltsd fel a .vcf fájlt",
+      "UploadStepCsvOrVcf": "A következő lépésben töltsd fel a .csv vagy .vcf fájlt.",
       "Valid": "Érvényes: {count}",
       "WillAddLabel": "Hozzáadjuk"
     }

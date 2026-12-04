@@ -73,6 +73,18 @@ function normalizeNewlines(value: string): string {
   return value.replace(NEWLINE_RE, "\n");
 }
 
+// Characters XML 1.0 and vCard 3.0 TEXT must not carry. HT, LF and CR stay.
+const chr = String.fromCharCode;
+const INVALID_VCARD_CHARS = new RegExp(
+  `[${chr(0x0)}-${chr(0x8)}${chr(0xb)}${chr(0xc)}${chr(0xe)}-${chr(0x1f)}${chr(0x7f)}${chr(0xff_fe)}${chr(0xff_ff)}]`,
+  "gu",
+);
+
+/** Drops C0 controls (except HT, LF, CR), DEL, and non-characters. */
+function stripInvalidVCardChars(value: string): string {
+  return value.replace(INVALID_VCARD_CHARS, "");
+}
+
 /** Escapes a text value per RFC 2426: backslash, line break, comma and semicolon. */
 function escapeVCardText(value: string): string {
   return normalizeNewlines(value)
@@ -151,5 +163,6 @@ export {
   foldContentLine,
   normalizeNewlines,
   splitUnescaped,
+  stripInvalidVCardChars,
   unescapeVCardText,
 };

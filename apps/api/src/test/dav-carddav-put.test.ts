@@ -268,16 +268,53 @@ describe("putting a person card", () => {
       assert.equal((await personRow(personId))?.headline, "DeviceTitle @DeviceOrg");
     });
 
-    it("answers 412 for a missing, unknown or wildcard If-Match", async () => {
+    it("answers 412 for a missing or unknown If-Match and accepts a wildcard", async () => {
       const { device, personId } = await richPerson(dav);
       const { body } = await fetchCard(dav, device, `${personId}.vcf`);
       const edited = setLine(body, "TEL", "TEL:+420 700 000 333");
-      for (const headers of [{}, { "if-match": '"unknown"' }, { "if-match": "*" }]) {
+      for (const headers of [{}, { "if-match": '"unknown"' }]) {
         const response = await put(dav, device, `${personId}.vcf`, edited, headers);
         assert.equal(response.statusCode, 412, JSON.stringify(headers));
       }
-      const person = await personRow(personId);
-      assert.equal(person?.phones[0]?.value, "777123456", "nothing was written");
+      assert.equal((await personRow(personId))?.phones[0]?.value, "777123456");
+
+      const wildcard = await put(dav, device, `${personId}.vcf`, edited, { "if-match": "*" });
+      assert.equal(wildcard.statusCode, 204);
+      assert.equal((await personRow(personId))?.phones[0]?.value, "700000333");
+    });
+
+    it("answers 412 for If-None-Match that names the current ETag", async () => {
+      const { device, personId } = await richPerson(dav);
+      const { body, etag } = await fetchCard(dav, device, `${personId}.vcf`);
+      const edited = setLine(body, "TEL", "TEL:+420 700 000 333");
+      const current = await put(dav, device, `${personId}.vcf`, edited, {
+        "if-match": etag,
+        "if-none-match": etag,
+      });
+      assert.equal(current.statusCode, 412);
+      const stale = await put(dav, device, `${personId}.vcf`, edited, {
+        "if-match": etag,
+        "if-none-match": '"stale-3"',
+      });
+      assert.equal(stale.statusCode, 204);
+    });
+
+    it("answers 415 when Content-Type names a charset other than UTF-8", async () => {
+      const { device } = await dav.setup(["Ada"]);
+      const response = await put(dav, device, `${IOS_CREATE_UID}.vcf`, iosCreateCard(), {
+        "content-type": "text/vcard; charset=ISO-8859-1",
+        "if-none-match": "*",
+      });
+      assert.equal(response.statusCode, 415);
+    });
+
+    it("accepts a PUT with no charset as UTF-8", async () => {
+      const { device } = await dav.setup(["Ada"]);
+      const response = await put(dav, device, `${IOS_CREATE_UID}.vcf`, iosCreateCard(), {
+        "content-type": "text/vcard",
+        "if-none-match": "*",
+      });
+      assert.equal(response.statusCode, 201);
     });
 
     it("answers 412 for a card that Bondery deleted", async () => {

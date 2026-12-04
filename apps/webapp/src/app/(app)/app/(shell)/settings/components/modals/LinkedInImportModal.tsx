@@ -5,7 +5,10 @@ import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import type { LinkedInPreparedContact } from "@bondery/schemas";
-import { SOCIAL_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
+import {
+  IMPORT_UPLOAD_MAX_BYTES,
+  SOCIAL_IMPORT_COMMIT_BATCH_SIZE,
+} from "@bondery/schemas/constants";
 import { MIME_TYPES } from "@mantine/dropzone";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -37,7 +40,6 @@ import { ImportProcessingStep, ImportProgressStep } from "../import/importModalP
 import { LinkedInImportInstructionsStep } from "../import/LinkedInImportInstructionsStep";
 import { LinkedInImportPreviewStep } from "../import/LinkedInImportPreviewStep";
 
-const LINKEDIN_MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
 const LINKEDIN_UPLOAD_ACCEPT = {
   [MIME_TYPES.csv]: [".csv"],
   [MIME_TYPES.zip]: [".zip"],
@@ -313,7 +315,7 @@ export function LinkedInImportModal({
         dropzoneDescription={t("DropzoneDescription")}
         dropzoneTitle={t("DropzoneTitle")}
         loading={isParsing}
-        maxSize={LINKEDIN_MAX_UPLOAD_BYTES}
+        maxSize={IMPORT_UPLOAD_MAX_BYTES}
         onBack={() => setStep("instructions")}
         onCancel={closeModal}
         onDrop={(files) => {

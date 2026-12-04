@@ -12,6 +12,7 @@ import {
   escapeVCardText,
   foldContentLine,
   normalizeNewlines,
+  stripInvalidVCardChars,
   unescapeVCardText,
 } from "#carddav-text.js";
 import type { VCardParameter, VCardProperty } from "#model.js";
@@ -320,7 +321,7 @@ function serializeCardV3(projection: CardProjection, options: SerializeCardV3Opt
   ];
 
   const lines = properties.flatMap((entry) => foldContentLine(buildContentLine(entry)));
-  return `${lines.join("\r\n")}\r\n`;
+  return stripInvalidVCardChars(`${lines.join("\r\n")}\r\n`);
 }
 
 export type { SerializeCardV3Options };

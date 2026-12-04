@@ -175,7 +175,7 @@
       "DropzoneTitle": "Pretiahnite ZIP súbor sem",
       "ErrorBody": "Váš import sa nepodarilo dokončiť. Skúste to znova.",
       "ErrorTitle": "Údaje sa nepodarilo importovať",
-      "FileTooLarge": "Tento súbor je väčší ako 100 MB. Skúste menší export.",
+      "FileTooLarge": "Tento súbor je väčší ako {maxMb} MB. Skúste menší export.",
       "FinishedBody": "Toto sme pridali.",
       "FinishedTitle": "Import dokončen",
       "FinishedUpToDate": "Už ste aktuálny.",
@@ -327,7 +327,7 @@
       "ZipInvalidMime": "Prohlížeč nahlásil neplatný MIME typ ZIP súboru. Stiahnite export znova a skúste to znova.",
       "ZipInvalidType": "Neplatný typ súboru. Vyberte exportní súbor .zip.",
       "ZipNoFile": "Nebol vybrán žiadny súbor. Vyberte jeden Instagram ZIP súbor.",
-      "ZipTooLarge": "Vybraný súbor je príliš veľký. Instagram ZIP musí byť menší ako 100 MB.",
+      "ZipTooLarge": "Vybraný súbor je príliš veľký. Instagram ZIP musí byť menší ako {maxMb} MB.",
       "ZipTooManyFiles": "Nahrajte prosím práve jeden Instagram ZIP súbor."
     },
     "LinkedInImport": {
@@ -444,7 +444,10 @@
       "DetectedNote": "Rozpoznali sme export z {app}, preto sme prepli na importér {app}.",
       "DropzoneDescription": "Zpracujeme všetky kontakty a pripravíme je na import.",
       "DropzoneTitle": "Pretiahnite .vcf súbor sem",
+      "DropzoneTitleCsvOrVcf": "Pretiahnite súbor .csv alebo .vcf sem",
       "ErrorTitle": "Import zlyhal",
+      "FileTooLarge": "Tento súbor je príliš veľký. Limit je {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Mám súbor vo formáte .csv alebo .vcf",
       "HaveVcfFile": "Mám .vcf súbor",
       "ImportAction": "Import",
       "ImportError": "Nepodarilo sa importovat vybrané kontakty.",
@@ -458,28 +461,31 @@
       "IntroTitle": "Ako funguje import z {app}",
       "Invalid": "Neplatné: {count}",
       "InvalidFile": "Neplatný súbor. Nahrajte .vcf (vCard) súbor.",
+      "InvalidFileCsvOrVcf": "Neplatný súbor. Nahrajte súbor vo formáte .csv alebo .vcf.",
       "ModalTitle": "Import z {app}",
       "NoContactsFound": "Žiadne kontakty k náhledu.",
       "NoContactsMatchSearch": "Žiadny takový kontakt nenájdený.",
       "NoContactsSelected": "Vyberte alespoň jeden kontakt na import.",
+      "OneFileOnly": "Nahrávajte vždy len jeden súbor.",
       "ParseError": "Nepodarilo sa spracovať vCard súbor.",
       "PeopleToAdd": "Kontakty na pridanie",
       "PreviewDescription": "Pridáme všetky kontakty, ktoré ešte nemáte.",
       "ProcessingContacts": "Spracúvam kontakty",
+      "SelectCsvOrVcfFile": "Vyberte súbor vo formáte .csv alebo .vcf",
       "SelectVcfFile": "Vybrať .vcf súbor",
       "SkipLabel": "Už v Bondery",
       "Sources": {
         "apple": {
           "Description": "Nahrajte kontakty, ktoré ste exportovali z iCloudu.",
           "Step1": "Na iPhone zapnite Kontakty v Nastavenia → vaše meno → iCloud.",
-          "Step2": "Na počítači otvorte icloud.com/contacts a prihláste sa.",
+          "Step2": "Na počítači otvorte <exportLink>icloud.com/contacts</exportLink> a prihláste sa.",
           "Step3": "Vyberte všetky kontakty (Ctrl+A alebo Cmd+A).",
           "Step4": "Kliknite na ikonu ozubeného kolesa a potom Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Nahrajte kontakty, ktoré ste z Google Contacts exportovali ako vCard.",
-          "Step1": "Otvorte contacts.google.com.",
+          "Step1": "Otvorte <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Kliknite na Export v ľavom menu.",
           "Step3": "Zvoľte „vCard (for iOS Contacts)“ a kliknite na Export. Nevoľte CSV.",
           "Title": "{app}"
@@ -498,11 +504,21 @@
           "Step3": "Preneste .vcf súbor do počítače (napr. e-mailom, cez cloud alebo kabelem)",
           "Title": "Import z inej aplikácie"
         },
+        "outlook": {
+          "Description": "Nahrajte kontakty, ktoré ste exportovali z Outlooku ako súbor .csv. Funguje aj súbor .vcf z klasického Outlooku.",
+          "Step1": "Otvorte <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Kliknite na Exportovať kontakty.",
+          "Step3": "Vyberte možnosť Všetky kontakty a potom kliknite na Exportovať.",
+          "Step4": "Outlook ukladá súbor contacts.csv do vášho počítača.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Nahrajte kontakty, ktoré ste exportovali z Proton Mailu.",
-          "Step1": "Otvorte Proton Mail a prejdite na Contacts.",
-          "Step2": "Otvorte Settings a potom Import/Export.",
-          "Step3": "Zvoľte Export contacts. Proton uloží súbor .vcf.",
+          "Step1": "Otvorte <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "V pravom paneli kliknite na Kontakty.",
+          "Step3": "Vyberte všetky kontakty.",
+          "Step4": "Kliknite na tri bodky a potom vyberte „Exportovať výber ako .VCF“.",
+          "Step5": "Proton uloží súbor .vcf do vášho počítača.",
           "Title": "{app}"
         },
         "samsung": {
@@ -512,12 +528,20 @@
           "Step3": "Klepnite na Import or export contacts a potom Export.",
           "Step4": "Súbor uložte a presuňte ho do počítača.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Nahrajte kontakty, ktoré ste exportovali zo služby Seznam Email.",
+          "Step1": "Otvorte <exportLink>email.seznam.cz/?&c=abook</exportLink>. Otvorí sa stránka „{label}“.",
+          "Step2": "Kliknite na „{label}“.",
+          "Step3": "Seznam uloží súbor .vcf do vášho počítača.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import dokončen",
       "Total": "Celkom: {count}",
       "TotalLabel": "Celkom",
       "UploadStep": "V ďalším kroku súbor .vcf nahrajte",
+      "UploadStepCsvOrVcf": "V ďalšom kroku nahrajte súbor vo formáte .csv alebo .vcf.",
       "Valid": "Platné: {count}",
       "WillAddLabel": "Pridáme"
     }

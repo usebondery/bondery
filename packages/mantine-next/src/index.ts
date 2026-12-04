@@ -61,6 +61,7 @@ export {
   type SortOption,
 } from "#DataTable/index.js";
 export {
+  type DatePickerOmitYear,
   type DatePickerPresetLabels,
   DatePickerWithPresets,
   type DatePickerWithPresetsProps,
@@ -85,7 +86,6 @@ export {
   getRandomEmoji,
 } from "#EmojiPicker/index.js";
 export {
-  DEFAULT_NEW_TAB_LABEL,
   ExternalLink,
   type ExternalLinkProps,
   faviconUrlForHost,

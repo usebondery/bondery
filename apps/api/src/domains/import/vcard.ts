@@ -1,6 +1,10 @@
 import type { PrismaClient } from "@bondery/db";
 import { formatPlaceLabel } from "@bondery/helpers";
-import type { VCardImportCommitResponse, VCardPreparedContact } from "@bondery/schemas";
+import type {
+  VCardImportCommitResponse,
+  VCardPreparedContact,
+  VCardSourceId,
+} from "@bondery/schemas";
 import {
   setContactHasAvatarSynced,
   uploadContactAvatarFile,
@@ -9,7 +13,9 @@ import { decodeDataUri } from "../../lib/import/decode-data-uri.js";
 import {
   assignContactsToDefaultImportGroup,
   type DefaultImportGroupKey,
+  toVCardImportGroupKey,
 } from "../../lib/import/default-groups.js";
+import { clampPreparedIdentity } from "../../lib/import/prepared-contact.js";
 import { validateImageMagicBytes, validateImageUpload } from "../../lib/platform/config.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { type SyncedWrite, withSyncedWrite } from "../../lib/sync/synced-write.js";
@@ -344,14 +350,28 @@ async function attachAvatars(ctx: DomainContext, pairs: ContactPersonPair[]): Pr
   );
 }
 
+/** How a contacts-file commit picks the default group the new contacts join. */
+interface CommitVCardImportOptions {
+  /**
+   * A fixed group, for a caller that owns its own group (the Thunderbird import). It wins over
+   * `source`.
+   */
+  groupKey?: DefaultImportGroupKey;
+  /** Contact app of the file. Outlook and Seznam have their own groups, the rest share one. */
+  source?: VCardSourceId;
+}
+
 export async function commitVCardImport(
   ctx: DomainContext,
   rawImportContacts: VCardPreparedContact[],
-  options: { groupKey?: DefaultImportGroupKey } = {},
+  options: CommitVCardImportOptions = {},
 ): Promise<VCardImportCommitResponse> {
-  const contacts = rawImportContacts.filter((contact) => contact.isValid);
+  // The request is client data: cut names and headline to the length the app allows, as a parse does.
+  const contacts = rawImportContacts
+    .filter((contact) => contact.isValid)
+    .map(clampPreparedIdentity);
   const skippedCount = rawImportContacts.length - contacts.length;
-  const groupKey = options.groupKey ?? "vcard_import";
+  const groupKey = options.groupKey ?? toVCardImportGroupKey(options.source);
 
   if (contacts.length === 0) {
     return {

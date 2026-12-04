@@ -34,6 +34,10 @@
     "noCancel": "Ne, otkaži",
     "yesDelete": "Da, obriši"
   },
+  "dates": {
+    "withoutYear": "Bez godine",
+    "withoutYearHint": "Sakriva godinu za ponavljajuće datume poput rođendana"
+  },
   "errors": {
     "api": {
       "account": "Neispravan format slike naloga.",
@@ -125,10 +129,14 @@
       "import": "vCard nije uvezen.",
       "import_bondery_failed": "Uvoz nije završen. Pokušaj ponovo.",
       "import_bondery_invalid": "Ovo nije ispravan Bondery izvoz. Preuzmi ga iz Podešavanja i pokušaj ponovo.",
+      "import_csv_unrecognized": "Ovaj CSV nije izvoz kontakata iz Outlooka koji Bondery može da pročita. U Outlooku na vebu otvori „Osobe“, klikni na „Izvezi kontakte“ i otpremi tu datoteku.",
       "import_failed": "Uvoz nije uspeo.",
+      "import_file_invalid": "Nismo mogli da pročitamo ovu datoteku. Ponovo izvezi svoje kontakte, pa otpremi novu datoteku.",
+      "import_file_kinds_mixed": "Otpremi samo jednu vrstu datoteke odjednom. Datoteke vCard i datoteke CSV uvezi odvojeno.",
       "import_instagram_failed": "Uvoz sa Instagrama nije uspeo.",
       "import_linkedin_failed": "Uvoz sa LinkedIn-a nije uspeo.",
-      "import_vcard_failed": "vCard nije uvezen.",
+      "import_row_limit_exceeded": "Ova CSV datoteka ima više od 20.000 redova. Podeli je na manje datoteke, pa ih uvezi jednu po jednu.",
+      "import_vcard_failed": "Uvoz nije završen. Pokušaj ponovo.",
       "important": "Taj važan datum već postoji.",
       "important_date_duplicate": "Taj važan datum već postoji.",
       "interaction": "Interakcija nije ažurirana.",

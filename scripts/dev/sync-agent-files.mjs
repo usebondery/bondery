@@ -8,6 +8,9 @@
  *   .agents/skills/<name> -> .claude/skills/  (Claude Code; Codex and Cursor read .agents/skills)
  *   .agents/mcp/mcp.json  -> .mcp.json        (Claude Code project MCP)
  *                         -> .cursor/mcp.json (Cursor project MCP)
+ *   .agents/hooks/hooks.json
+ *                         -> .claude/settings.json  (Claude Code hooks, including Stop)
+ *                         -> .cursor/hooks.json     (Cursor Stop hook)
  *
  * Mirrors are committed so a fresh clone works in every tool without a setup step. Git stores
  * identical files once, so the copies cost almost nothing.
@@ -38,6 +41,12 @@ const MCP_SOURCE = ".agents/mcp/mcp.json";
 const MCP_TARGETS = [
   { format: "claude", path: ".mcp.json" },
   { format: "cursor", path: ".cursor/mcp.json" },
+];
+
+const HOOKS_SOURCE = ".agents/hooks/hooks.json";
+const HOOK_TARGETS = [
+  { format: "claude", path: ".claude/settings.json" },
+  { format: "cursor", path: ".cursor/hooks.json" },
 ];
 
 function listFiles(dir) {
@@ -159,6 +168,123 @@ function formatMcpJson(config) {
   return `${JSON.stringify(config, null, 2)}\n`;
 }
 
+/** @param {unknown} value */
+function asUnknown(value) {
+  return value;
+}
+
+function readHooksSource() {
+  const sourcePath = join(ROOT, HOOKS_SOURCE);
+  if (!existsSync(sourcePath)) {
+    throw new Error(`missing ${HOOKS_SOURCE}`);
+  }
+  const parsed = asUnknown(JSON.parse(readFileSync(sourcePath, "utf8")));
+  assertHooksSource(parsed);
+  return parsed;
+}
+
+/** @param {unknown} config */
+function assertHooksSource(config) {
+  if (typeof config !== "object" || config === null) {
+    throw new Error(`${HOOKS_SOURCE} must be an object`);
+  }
+  const stop = "stop" in config ? config.stop : null;
+  const claude = "claude" in config ? config.claude : null;
+  if (
+    typeof stop !== "object" ||
+    stop === null ||
+    typeof stop.script !== "string" ||
+    typeof stop.timeout !== "number" ||
+    typeof stop.cursorLoopLimit !== "number"
+  ) {
+    throw new Error(
+      `${HOOKS_SOURCE} must contain stop.script, stop.timeout and stop.cursorLoopLimit`,
+    );
+  }
+  if (
+    typeof claude !== "object" ||
+    claude === null ||
+    !("SessionStart" in claude) ||
+    !("UserPromptSubmit" in claude)
+  ) {
+    throw new Error(`${HOOKS_SOURCE} must contain claude.SessionStart and claude.UserPromptSubmit`);
+  }
+}
+
+/** @param {Record<string, unknown>} config */
+function prepareClaudeHooks(config) {
+  const stop = /** @type {{ script: string, timeout: number }} */ (config.stop);
+  const claude = /** @type {{ SessionStart: unknown, UserPromptSubmit: unknown }} */ (
+    config.claude
+  );
+  return {
+    hooks: {
+      SessionStart: claude.SessionStart,
+      Stop: [
+        {
+          hooks: [
+            {
+              command: `node "$CLAUDE_PROJECT_DIR/${stop.script}" --product claude`,
+              timeout: stop.timeout,
+              type: "command",
+            },
+          ],
+        },
+      ],
+      UserPromptSubmit: claude.UserPromptSubmit,
+    },
+  };
+}
+
+/** @param {Record<string, unknown>} config */
+function prepareCursorHooks(config) {
+  const stop = /** @type {{ cursorLoopLimit: number, script: string, timeout: number }} */ (
+    config.stop
+  );
+  return {
+    hooks: {
+      stop: [
+        {
+          command: `node ${stop.script} --product cursor`,
+          loop_limit: stop.cursorLoopLimit,
+          timeout: stop.timeout,
+        },
+      ],
+    },
+    version: 1,
+  };
+}
+
+function renderHookTarget(format) {
+  const source = /** @type {Record<string, unknown>} */ (readHooksSource());
+  const prepared = format === "claude" ? prepareClaudeHooks(source) : prepareCursorHooks(source);
+  return formatMcpJson(prepared);
+}
+
+function findHookDrift() {
+  const drift = [];
+  for (const { path: targetPath, format } of HOOK_TARGETS) {
+    const full = join(ROOT, targetPath);
+    const expected = renderHookTarget(format);
+    if (!existsSync(full)) {
+      drift.push(`missing ${targetPath}`);
+      continue;
+    }
+    if (readFileSync(full, "utf8") !== expected) {
+      drift.push(`changed ${targetPath}`);
+    }
+  }
+  return drift;
+}
+
+function writeHookMirrors() {
+  for (const { path: targetPath, format } of HOOK_TARGETS) {
+    const full = join(ROOT, targetPath);
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, renderHookTarget(format));
+  }
+}
+
 function renderMcpTarget(format) {
   const source = /** @type {Record<string, unknown>} */ (readMcpSource());
   const prepared = format === "claude" ? prepareClaudeMcp(source) : prepareCursorMcp(source);
@@ -197,7 +323,9 @@ function main() {
   if (check) {
     const drift = MIRRORS.flatMap(({ source, targets }) =>
       targets.flatMap((target) => findDrift(join(ROOT, source), join(ROOT, target))),
-    ).concat(findMcpDrift());
+    )
+      .concat(findMcpDrift())
+      .concat(findHookDrift());
     if (drift.length > 0) {
       console.error("check-agent-files: failed\n");
       for (const line of drift) {
@@ -217,10 +345,12 @@ function main() {
     }
   }
   writeMcpMirrors();
+  writeHookMirrors();
   if (stage) {
     const paths = [
       ...MIRRORS.flatMap(({ targets }) => targets),
       ...MCP_TARGETS.map(({ path }) => path),
+      ...HOOK_TARGETS.map(({ path }) => path),
     ];
     execFileSync("git", ["add", "--all", "--", ...paths], { cwd: ROOT, stdio: "inherit" });
   }
@@ -231,4 +361,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   main();
 }
 
-export { findDrift, findMcpDrift, MCP_TARGETS, MIRRORS, prepareClaudeMcp, prepareCursorMcp };
+export {
+  findDrift,
+  findHookDrift,
+  findMcpDrift,
+  HOOK_TARGETS,
+  MCP_TARGETS,
+  MIRRORS,
+  prepareClaudeHooks,
+  prepareClaudeMcp,
+  prepareCursorHooks,
+  prepareCursorMcp,
+};

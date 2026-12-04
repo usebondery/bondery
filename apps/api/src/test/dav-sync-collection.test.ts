@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 import { prisma } from "@bondery/db";
+import { CARDDAV_LIMITS } from "@bondery/schemas";
 import { deleteContact } from "../domains/contacts/delete-contact.js";
 import { updateContact } from "../domains/contacts/update-contact.js";
 import { formatSyncToken, parseSyncToken } from "../lib/carddav/card-store.js";
@@ -264,6 +265,7 @@ describe("sync-collection on the address book", () => {
       const state = await readBook(device);
       const parsed = parseSyncToken(current.token);
       assert.ok(parsed);
+      assert.equal(parsed.kind, "watermark");
       await prisma.carddavAddressBook.update({
         data: { tombstoneFloor: parsed.revision },
         where: { userId: device.userId },
@@ -314,6 +316,83 @@ describe("sync-collection on the address book", () => {
   });
 
   describe("truncation", () => {
+    it("pages a tokenless first sync at the client limit with a first-sync token", async () => {
+      const { device, personIds } = await dav.setup(["A", "B", "C", "D", "E"]);
+      const hrefs = personIds
+        .map((id) => dav.cardUrl(device, id))
+        .sort((left, right) => left.localeCompare(right));
+      const page = await report(device, syncBody("", { limit: 2 }));
+      assert.equal(page.statusCode, 207);
+      const entries = xml.readMultistatus(page.body);
+      assert.equal(entries.length, 3);
+      assert.deepEqual(
+        entries.slice(0, 2).map((entry) => entry.href),
+        hrefs.slice(0, 2),
+      );
+      assert.equal(entries[2]?.status, 507);
+      const middle = topLevelToken(page.body);
+      const parsed = parseSyncToken(middle);
+      assert.equal(parsed?.kind, "first");
+      const state = await readBook(device);
+      assert.notEqual(middle, formatSyncToken(state.generation, state.revision));
+
+      const seen = entries.slice(0, 2).map((entry) => entry.href);
+      let token = middle;
+      for (let pages = 0; pages < 5; pages += 1) {
+        const next = await report(device, syncBody(token, { limit: 2 }));
+        assert.equal(next.statusCode, 207, token);
+        const nextEntries = xml.readMultistatus(next.body);
+        seen.push(
+          ...nextEntries.filter((entry) => entry.status !== 507).map((entry) => entry.href),
+        );
+        token = topLevelToken(next.body);
+        if (nextEntries.every((entry) => entry.status !== 507)) {
+          break;
+        }
+      }
+      assert.deepEqual(
+        seen.sort((left, right) => left.localeCompare(right)),
+        hrefs,
+      );
+      assert.equal(token, formatSyncToken(state.generation, state.revision));
+    });
+
+    it("continues a first-sync page when live cards sit below the tombstone floor", async () => {
+      const { device, personIds } = await dav.setup(["A", "B", "C", "D"]);
+      await prisma.carddavAddressBook.update({
+        data: { tombstoneFloor: 1n },
+        where: { userId: device.userId },
+      });
+      const first = await report(device, syncBody("", { limit: 2 }));
+      assert.equal(first.statusCode, 207);
+      const token = topLevelToken(first.body);
+      assert.equal(parseSyncToken(token)?.kind, "first");
+      const next = await report(device, syncBody(token, { limit: 2 }));
+      assert.equal(next.statusCode, 207);
+      const hrefs = new Set(xml.readMultistatus(next.body).map((entry) => entry.href));
+      assert.ok(personIds.some((id) => hrefs.has(dav.cardUrl(device, id))));
+    });
+
+    it("cuts a first-sync address-data page at the byte cap with a 507 entry, not an empty 507", async () => {
+      const { device } = await dav.setup(["Ada", "Grace"]);
+      const limits = CARDDAV_LIMITS as { multistatusMaxBytes: number };
+      const original = limits.multistatusMaxBytes;
+      limits.multistatusMaxBytes = 400;
+      try {
+        const response = await report(
+          device,
+          syncBody("", { props: "<D:getetag/><C:address-data/>" }),
+        );
+        assert.equal(response.statusCode, 207);
+        const entries = xml.readMultistatus(response.body);
+        assert.ok(entries.some((entry) => entry.status === 507));
+        assert.ok(entries.some((entry) => entry.status !== 507));
+        assert.equal(parseSyncToken(topLevelToken(response.body))?.kind, "first");
+      } finally {
+        limits.multistatusMaxBytes = original;
+      }
+    });
+
     it("cuts at the limit with a 507 entry and a continuation token, then returns the rest", async () => {
       const { ctx, device, personIds } = await dav.setup(["A", "B", "C", "D", "E"]);
       const first = await initialSync(device);

@@ -171,7 +171,7 @@
       "DropzoneTitle": "Slip ZIP-filen her",
       "ErrorBody": "Din import blev ikke fuldført. Prøv igen.",
       "ErrorTitle": "Kunne ikke importere data",
-      "FileTooLarge": "Denne fil er større end 100 MB. Prøv en mindre eksport.",
+      "FileTooLarge": "Denne fil er større end {maxMb} MB. Prøv en mindre eksport.",
       "FinishedBody": "Det her tilføjede vi.",
       "FinishedTitle": "Import fuldført",
       "FinishedUpToDate": "Du er allerede opdateret.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Browseren rapporterede ugyldig ZIP MIME-type. Download filen igen, og prøv igen.",
       "ZipInvalidType": "Ugyldig filtype. Vælg en .zip-eksportfil.",
       "ZipNoFile": "Ingen fil valgt. Vælg én Instagram-ZIP-fil.",
-      "ZipTooLarge": "Den valgte fil er for stor. Hold Instagram-ZIP under 100 MB.",
+      "ZipTooLarge": "Den valgte fil er for stor. Hold Instagram-ZIP under {maxMb} MB.",
       "ZipTooManyFiles": "Upload præcis én Instagram-ZIP-fil."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Vi har registreret en {app}-eksport, så vi skiftede til {app}-importen.",
       "DropzoneDescription": "Vi parser alle kontakter og forbereder dem til import.",
       "DropzoneTitle": "Slip .vcf-filen her",
+      "DropzoneTitleCsvOrVcf": "Slip .csv- eller .vcf-filen her",
       "ErrorTitle": "Import mislykkedes",
+      "FileTooLarge": "Denne fil er for stor. Grænsen er {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Jeg har .csv- eller .vcf-filen",
       "HaveVcfFile": "Jeg har .vcf-filen",
       "ImportAction": "Importer",
       "ImportError": "Kunne ikke importere valgte kontakter.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Sådan virker import fra {app}",
       "Invalid": "Ugyldig: {count}",
       "InvalidFile": "Ugyldig fil. Upload en .vcf (vCard)-fil.",
+      "InvalidFileCsvOrVcf": "Ugyldig fil. Upload en .csv- eller .vcf-fil.",
       "ModalTitle": "{app}-import",
       "NoContactsFound": "Ingen kontakter at forhåndsvise.",
       "NoContactsMatchSearch": "Ingen kontakt med det navn.",
       "NoContactsSelected": "Vælg mindst én kontakt at importere.",
+      "OneFileOnly": "Upload én fil ad gangen.",
       "ParseError": "Kunne ikke parse vCard-fil.",
       "PeopleToAdd": "Kontakter at tilføje",
       "PreviewDescription": "Vi tilføjer alle kontakter, du ikke har endnu.",
       "ProcessingContacts": "Behandler kontakter",
+      "SelectCsvOrVcfFile": "Vælg en .csv- eller .vcf-fil",
       "SelectVcfFile": "Vælg .vcf-fil",
       "SkipLabel": "Allerede i Bondery",
       "Sources": {
         "apple": {
           "Description": "Upload kontakter, du har eksporteret fra iCloud.",
           "Step1": "På din iPhone skal Kontakter være slået til under Indstillinger → dit navn → iCloud.",
-          "Step2": "Åbn icloud.com/contacts på computeren, og log ind.",
+          "Step2": "Åbn <exportLink>icloud.com/contacts</exportLink> på computeren, og log ind.",
           "Step3": "Vælg alle kontakter (Ctrl+A eller Cmd+A).",
           "Step4": "Klik på tandhjulsikonet, og vælg Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Upload kontakter, du har eksporteret fra Google Contacts som vCard.",
-          "Step1": "Åbn contacts.google.com.",
+          "Step1": "Åbn <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Klik på Export i menuen til venstre.",
           "Step3": "Vælg „vCard (for iOS Contacts)“, og klik på Export. Vælg ikke CSV.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Overfør .vcf-filen til computeren (f.eks. via e-mail, cloud eller deling fra telefonen…)",
           "Title": "Importér fra en anden app"
         },
+        "outlook": {
+          "Description": "Upload kontakter, du har eksporteret fra Outlook som en .csv-fil. En .vcf-fil fra den klassiske version af Outlook fungerer også.",
+          "Step1": "Åbn <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Klik på Eksporter kontakter.",
+          "Step3": "Vælg Alle kontakter, og klik derefter på Eksporter.",
+          "Step4": "Outlook gemmer en contacts.csv-fil på din computer.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Upload kontakter, du har eksporteret fra Proton Mail.",
-          "Step1": "Åbn Proton Mail, og gå til Contacts.",
-          "Step2": "Åbn Settings og derefter Import/Export.",
-          "Step3": "Vælg Export contacts. Proton gemmer en .vcf-fil.",
+          "Step1": "Åbn <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Klik på Kontakter i panelet til højre.",
+          "Step3": "Vælg alle kontakter.",
+          "Step4": "Klik på de tre prikker, og vælg derefter \"Eksporter markering som .VCF\".",
+          "Step5": "Proton gemmer en .vcf-fil på din computer.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Tryk på Import or export contacts, og derefter Export.",
           "Step4": "Gem filen, og flyt .vcf-filen til computeren.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Upload kontakter, du har eksporteret fra Seznam Email.",
+          "Step1": "Åbn <exportLink>email.seznam.cz/?&c=abook</exportLink>. Siden \"{label}\" åbnes.",
+          "Step2": "Klik på \"{label}\".",
+          "Step3": "Seznam gemmer en .vcf-fil på din computer.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import fuldført",
       "Total": "I alt: {count}",
       "TotalLabel": "I alt",
       "UploadStep": "Upload .vcf-filen i næste trin",
+      "UploadStepCsvOrVcf": "Upload .csv- eller .vcf-filen i næste trin.",
       "Valid": "Gyldig: {count}",
       "WillAddLabel": "Tilføjer"
     }

@@ -55,16 +55,20 @@ describe("deleting a person card and the write guard", () => {
     assert.equal((await cardByHref(device.userId, `${personId}.vcf`))?.deletedAt, null);
   });
 
-  it("answers 412 when If-Match is missing or a wildcard", async () => {
+  it("answers 412 when If-Match is missing and deletes when it is a wildcard", async () => {
     const { device, personId } = await richPerson(dav);
-    for (const headers of [{}, { "if-match": "*" }]) {
-      const response = await dav.send(device, "DELETE", {
-        headers,
-        url: dav.cardUrl(device, personId),
-      });
-      assert.equal(response.statusCode, 412, JSON.stringify(headers));
-    }
+    const missing = await dav.send(device, "DELETE", {
+      url: dav.cardUrl(device, personId),
+    });
+    assert.equal(missing.statusCode, 412);
     assert.ok(await personRow(personId));
+
+    const wildcard = await dav.send(device, "DELETE", {
+      headers: { "if-match": "*" },
+      url: dav.cardUrl(device, personId),
+    });
+    assert.equal(wildcard.statusCode, 204);
+    assert.equal(await personRow(personId), null);
   });
 
   it("answers 404 for a card that does not exist and 405 for a collection", async () => {

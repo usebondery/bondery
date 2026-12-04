@@ -34,6 +34,10 @@
     "noCancel": "No, cancel",
     "yesDelete": "Yes, delete"
   },
+  "dates": {
+    "withoutYear": "Without year",
+    "withoutYearHint": "Hides year for recurring dates like birthdays"
+  },
   "errors": {
     "api": {
       "account": "Account photo invalid format.",
@@ -125,10 +129,14 @@
       "import": "Import vcard failed.",
       "import_bondery_failed": "Your import didn't finish. Try again.",
       "import_bondery_invalid": "This isn't a valid Bondery export. Download one from Settings, then try again.",
+      "import_csv_unrecognized": "This CSV is not an Outlook contacts export that Bondery can read. In Outlook on the web, open People, click Export contacts, and upload that file.",
       "import_failed": "Import failed.",
+      "import_file_invalid": "We couldn't read this file. Export your contacts again, then upload the new file.",
+      "import_file_kinds_mixed": "Upload one kind of file at a time. Import your vCard files and your CSV files separately.",
       "import_instagram_failed": "Import instagram failed.",
       "import_linkedin_failed": "Import linkedin failed.",
-      "import_vcard_failed": "Import vcard failed.",
+      "import_row_limit_exceeded": "This CSV has more than 20,000 rows. Split it into smaller files, then import them one by one.",
+      "import_vcard_failed": "Your import didn't finish. Try again.",
       "important": "Important date duplicate.",
       "important_date_duplicate": "Important date duplicate.",
       "interaction": "Interaction update failed.",

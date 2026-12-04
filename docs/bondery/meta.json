@@ -5,6 +5,8 @@
     "import",
     "import-proton",
     "import-google-contacts",
+    "import-outlook",
+    "import-seznam",
     "import-samsung",
     "import-nextcloud",
     "import-icloud",

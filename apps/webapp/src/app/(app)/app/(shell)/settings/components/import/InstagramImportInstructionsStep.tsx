@@ -1,8 +1,9 @@
 "use client";
 
-import { ModalFooter, NumberedSteps } from "@bondery/mantine-next";
-import { Alert, Anchor, Divider, Paper, Stack, Text } from "@mantine/core";
+import { ExternalLink, ModalFooter, NumberedSteps } from "@bondery/mantine-next";
+import { Alert, Divider, Paper, Stack, Text } from "@mantine/core";
 import { IconArrowLeft, IconFileZip } from "@tabler/icons-react";
+import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 
 interface InstructionStep {
   content: React.ReactNode;
@@ -52,15 +53,20 @@ export function InstagramImportInstructionsStep({
   onAction,
   onCancel,
 }: InstagramImportInstructionsStepProps) {
+  const tCommon = useCommonTranslations("a11y");
   // Step 4 is the special step. It sits between 3 and 5, so the steps go in number order.
   const steps = [
     {
       content: (
         <Text size="sm">
           {instructionStep1Prefix}{" "}
-          <Anchor href={instructionStep1LinkHref} rel="noopener noreferrer" target="_blank">
+          <ExternalLink
+            href={instructionStep1LinkHref}
+            newTabLabel={tCommon("opensInNewTab")}
+            showFavicon={false}
+          >
             {instructionStep1LinkLabel}
-          </Anchor>
+          </ExternalLink>
         </Text>
       ),
       id: "open-export-page",

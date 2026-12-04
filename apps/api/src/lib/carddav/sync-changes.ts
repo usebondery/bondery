@@ -1,5 +1,5 @@
 import { prisma } from "@bondery/db";
-import { formatSyncToken, parseSyncToken } from "./card-store.js";
+import { formatFirstSyncToken, formatSyncToken, parseSyncToken } from "./card-store.js";
 
 /** A read-only snapshot is small and fast. These limits only guard a stuck connection. */
 const SYNC_TRANSACTION = { maxWait: 5000, timeout: 30_000 } as const;
@@ -14,6 +14,8 @@ interface SyncChange {
   revision: bigint;
 }
 
+type SyncPageKind = "first" | "incremental";
+
 type SyncChangesResult =
   /** The token is malformed, from another generation, below the tombstone floor or in the future. */
   | { kind: "invalid-token" }
@@ -22,16 +24,63 @@ type SyncChangesResult =
       changes: SyncChange[];
       /** True when the answer reached the revision of its snapshot. False when it was cut short. */
       complete: boolean;
+      generation: string;
       kind: "changes";
+      /** First-sync pages by href. Incremental pages by revision. */
+      page: SyncPageKind;
+      /** Book revision of the first page of a first-sync. Unused for incremental. */
+      snapshotRevision: bigint;
       /** The token the device sends next. */
       syncToken: string;
     };
 
 interface ReadSyncChangesOptions {
-  /** Most changes to return. A tokenless sync ignores it, see below. */
+  /** Most changes to return. Tokenless first-sync honors it, with a first-sync page token. */
   limit: number;
   /** The token the device sent, or null for an initial sync. */
   syncToken: string | null;
+}
+
+interface BookRow {
+  generation: string;
+  id: string;
+  revision: bigint;
+  tombstoneFloor: bigint;
+}
+
+function nextSyncToken({
+  book,
+  cut,
+  isFirst,
+  last,
+  snapshotRevision,
+}: {
+  book: Pick<BookRow, "generation" | "revision">;
+  cut: boolean;
+  isFirst: boolean;
+  last: { href: string; revision: bigint } | undefined;
+  snapshotRevision: bigint;
+}): string {
+  const { generation, revision } = book;
+  if (cut && last) {
+    if (isFirst) {
+      return formatFirstSyncToken(generation, snapshotRevision, last.href);
+    }
+    return formatSyncToken(generation, last.revision);
+  }
+  return formatSyncToken(generation, isFirst ? snapshotRevision : revision);
+}
+
+function isTokenValid(book: BookRow, parsed: NonNullable<ReturnType<typeof parseSyncToken>>) {
+  if (parsed.generation !== book.generation) {
+    return false;
+  }
+  if (parsed.kind === "first") {
+    return (
+      parsed.snapshotRevision >= book.tombstoneFloor && parsed.snapshotRevision <= book.revision
+    );
+  }
+  return parsed.revision >= book.tombstoneFloor && parsed.revision <= book.revision;
 }
 
 /**
@@ -39,11 +88,10 @@ interface ReadSyncChangesOptions {
  * `REPEATABLE READ` read-only transaction. The token never claims a change the list lacks, and the
  * list never holds a change newer than the token.
  *
- * - No token: every live card, no tombstones, and the current token. The `limit` does not apply.
- *   A token cut from the middle of a first sync could fall below the tombstone floor, and the
- *   device would then loop on 403. The response byte cap guards the size instead.
- * - A token: cards with a higher revision, in revision order, tombstones included. Every change
- *   holds its own revision, so a cut after the Nth change loses nothing.
+ * - No token, or a first-sync page token: live cards with `href` greater than the cursor, at the
+ *   snapshot revision, no tombstones. A cut continues with a first-sync token. A complete page
+ *   returns the watermark at the snapshot, so later writes arrive on incremental sync.
+ * - A watermark: cards with a higher revision, in revision order, tombstones included.
  *
  * @param userId Authenticated user.
  * @returns Null when the user has no address book row.
@@ -67,27 +115,40 @@ async function readSyncChanges(
       if (!book) {
         return null;
       }
-      if (
-        parsed &&
-        (parsed.generation !== book.generation ||
-          parsed.revision < book.tombstoneFloor ||
-          parsed.revision > book.revision)
-      ) {
+      if (parsed && !isTokenValid(book, parsed)) {
         return { kind: "invalid-token" } as const;
       }
 
+      const isFirst = parsed === null || parsed.kind === "first";
+      const snapshotRevision = parsed?.kind === "first" ? parsed.snapshotRevision : book.revision;
+      const cursor = parsed?.kind === "first" ? parsed.href : "";
+      const watermarkRevision = parsed?.kind === "watermark" ? parsed.revision : null;
+
       const rows = await tx.carddavCard.findMany({
-        orderBy: { revision: "asc" },
+        orderBy: isFirst ? { href: "asc" } : { revision: "asc" },
         select: { deletedAt: true, etag: true, href: true, revision: true },
-        where: parsed
-          ? { addressBookId: book.id, revision: { gt: parsed.revision } }
-          : { addressBookId: book.id, deletedAt: null },
-        ...(parsed ? { take: limit + 1 } : {}),
+        take: limit + 1,
+        where: isFirst
+          ? {
+              addressBookId: book.id,
+              deletedAt: null,
+              revision: { lte: snapshotRevision },
+              ...(cursor === "" ? {} : { href: { gt: cursor } }),
+            }
+          : { addressBookId: book.id, revision: { gt: watermarkRevision ?? 0n } },
       });
 
-      const cut = parsed !== null && rows.length > limit;
+      const cut = rows.length > limit;
       const sent = cut ? rows.slice(0, limit) : rows;
       const last = sent.at(-1);
+      const syncTokenOut = nextSyncToken({
+        book,
+        cut,
+        isFirst,
+        last,
+        snapshotRevision,
+      });
+
       return {
         addressBookId: book.id,
         changes: sent.map((row) => ({
@@ -97,8 +158,11 @@ async function readSyncChanges(
           revision: row.revision,
         })),
         complete: !cut,
+        generation: book.generation,
         kind: "changes",
-        syncToken: formatSyncToken(book.generation, cut && last ? last.revision : book.revision),
+        page: isFirst ? "first" : "incremental",
+        snapshotRevision,
+        syncToken: syncTokenOut,
       } as const;
     },
     { ...SYNC_TRANSACTION, isolationLevel: "RepeatableRead" },

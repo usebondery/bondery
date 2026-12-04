@@ -34,6 +34,10 @@
     "noCancel": "Ne, atšaukti",
     "yesDelete": "Taip, ištrinti"
   },
+  "dates": {
+    "withoutYear": "Be metų",
+    "withoutYearHint": "Pasikartojančiose datose, pvz., gimtadieniais, metai nerodomi"
+  },
   "errors": {
     "api": {
       "account": "Paskyros nuotraukos formatas netinkamas.",
@@ -125,10 +129,14 @@
       "import": "Nepavyko importuoti vCard.",
       "import_bondery_failed": "Importas nebaigtas. Bandyk dar kartą.",
       "import_bondery_invalid": "Tai nėra tinkamas Bondery eksportas. Atsisiųsk jį Nustatymuose ir bandyk dar kartą.",
+      "import_csv_unrecognized": "Šis CSV failas nėra „Outlook“ kontaktų eksportas, kurį Bondery gali nuskaityti. „Outlook“ internete atidaryk skyrių „Žmonės“, spustelėk „Eksportuoti kontaktus“ ir įkelk tą failą.",
       "import_failed": "Importas nepavyko.",
+      "import_file_invalid": "Nepavyko perskaityti šio failo. Dar kartą eksportuok savo kontaktus, tada įkelk naują failą.",
+      "import_file_kinds_mixed": "Vienu metu įkelk tik vieno tipo failus. vCard failus ir CSV failus importuok atskirai.",
       "import_instagram_failed": "Nepavyko importuoti iš Instagram.",
       "import_linkedin_failed": "Nepavyko importuoti iš LinkedIn.",
-      "import_vcard_failed": "Nepavyko importuoti vCard.",
+      "import_row_limit_exceeded": "Šiame CSV faile yra daugiau nei 20 000 eilučių. Padalyk jį į mažesnius failus ir importuok juos po vieną.",
+      "import_vcard_failed": "Importas nebaigtas. Bandyk dar kartą.",
       "important": "Tokia svarbi data jau yra.",
       "important_date_duplicate": "Tokia svarbi data jau yra.",
       "interaction": "Nepavyko atnaujinti sąveikos.",

@@ -11,7 +11,10 @@ import {
   warningNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { VCardPreparedContact, VCardSourceId } from "@bondery/schemas";
-import { VCARD_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
+import {
+  IMPORT_UPLOAD_MAX_BYTES,
+  VCARD_IMPORT_COMMIT_BATCH_SIZE,
+} from "@bondery/schemas/constants";
 import { Alert, Center, Divider, Loader, Paper, Progress, Stack, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { modals } from "@mantine/modals";
@@ -38,12 +41,20 @@ import {
 import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
 import { useImporterNavigationProgress } from "../../hooks/useImporterNavigationProgress";
 import { applyDetection } from "../import/applyDetection";
+import { dropzoneRejectionReason } from "../import/dropzone-rejection";
 import { ImportFinishedStep } from "../import/ImportFinishedStep";
 import { ImportIntroStep } from "../import/ImportIntroStep";
 import { ImportSourceLogo } from "../import/ImportSourceLogo";
+import { ALL_IMPORT_ACCEPT } from "../import/import-file-kinds";
 import { importSourceUi } from "../import/import-sources";
+import { renderImportInstruction } from "../import/renderImportInstruction";
 import { VCardImportPreviewStep } from "../import/VCardImportPreviewStep";
-import { vcardSourceDescription, vcardSourceSteps } from "../import/vcard-import-copy";
+import {
+  vcardRejectionMessage,
+  vcardSourceDescription,
+  vcardSourceSteps,
+  vcardUploadCopy,
+} from "../import/vcard-import-copy";
 import { VCardImportModalTitle } from "./VCardImportModalTitle";
 
 type Step = "intro" | "instructions" | "upload" | "processing" | "preview" | "finished";
@@ -113,7 +124,8 @@ export function VCardImportModal({
     skipped: number;
   } | null>(null);
   const openRef = useRef<(() => void) | null>(null);
-  const { brandName } = importSourceUi(activeSource);
+  const { brandName, fileKinds } = importSourceUi(activeSource);
+  const uploadCopy = vcardUploadCopy(t, fileKinds);
 
   /**
    * Every valid contact. Nothing is selectable in the preview, so this is also what the import
@@ -164,6 +176,7 @@ export function VCardImportModal({
     setStep("processing");
 
     const formData = new FormData();
+    formData.append("source", activeSource);
     for (const file of files) {
       formData.append("files", file, file.name);
     }
@@ -221,7 +234,7 @@ export function VCardImportModal({
         const isLastBatch = i + batchSize >= importableContacts.length;
 
         const result = await commitImport.mutateAsync({
-          body: { contacts: batch },
+          body: { contacts: batch, source: activeSource },
           finalize: isLastBatch,
         });
 
@@ -290,15 +303,15 @@ export function VCardImportModal({
             <Divider />
             <NumberedSteps
               steps={vcardSourceSteps(t, activeSource).map((instruction) => ({
-                content: instruction,
-                id: instruction,
+                content: renderImportInstruction(t, instruction, tCommon("a11y.opensInNewTab")),
+                id: instruction.text,
               }))}
             />
           </Stack>
         </Paper>
 
         <ModalFooter
-          actionLabel={t("HaveVcfFile")}
+          actionLabel={uploadCopy.haveFile}
           actionRightSection={<IconArrowRight size={16} />}
           backLabel={t("Back")}
           backLeftSection={<IconArrowLeft size={16} />}
@@ -316,33 +329,35 @@ export function VCardImportModal({
       <Stack gap="md">
         <DetectionNote text={detectionNote} />
         <Dropzone
-          accept={{
-            "application/octet-stream": [".vcf"],
-            "text/directory": [".vcf"],
-            "text/vcard": [".vcf"],
-            "text/x-vcard": [".vcf"],
-          }}
+          accept={ALL_IMPORT_ACCEPT}
           loading={isParsing}
           maxFiles={1}
-          maxSize={30 * 1024 * 1024}
+          maxSize={IMPORT_UPLOAD_MAX_BYTES}
           onDrop={(files) => {
             detachPromise(parseUpload(files));
           }}
-          onReject={() => {
+          onReject={(fileRejections) => {
             notifications.show(
               errorNotificationTemplate({
-                description: t("InvalidFile"),
+                description: vcardRejectionMessage(
+                  t,
+                  dropzoneRejectionReason(fileRejections),
+                  uploadCopy,
+                ),
                 title: t("ErrorTitle"),
               }),
             );
           }}
           openRef={openRef}
         >
-          <DropzoneContent description={t("DropzoneDescription")} title={t("DropzoneTitle")} />
+          <DropzoneContent
+            description={t("DropzoneDescription")}
+            title={uploadCopy.dropzoneTitle}
+          />
         </Dropzone>
 
         <ModalFooter
-          actionLabel={t("SelectVcfFile")}
+          actionLabel={uploadCopy.selectFile}
           actionLeftSection={<IconAddressBook size={16} />}
           backLabel={t("Back")}
           backLeftSection={<IconArrowLeft size={16} />}

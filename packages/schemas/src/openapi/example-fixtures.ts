@@ -111,6 +111,7 @@ export const OPENAPI_SCHEMA_EXAMPLES: Record<string, unknown> = {
   tagResponseSchema: responses.EXAMPLE_TAG_RESPONSE,
   tagsListResponseSchema: responses.EXAMPLE_TAGS_LIST_RESPONSE,
   tagUpdateResponseSchema: responses.EXAMPLE_TAG_UPDATE_RESPONSE,
+  thunderbirdImportCommitRequestSchema: requests.EXAMPLE_THUNDERBIRD_IMPORT_COMMIT_REQUEST,
   thunderbirdParseResponseSchema: responses.EXAMPLE_THUNDERBIRD_PARSE_RESPONSE,
   upcomingRemindersResponseSchema: responses.EXAMPLE_UPCOMING_REMINDERS_RESPONSE,
   updateAccountInputSchema: requests.EXAMPLE_UPDATE_ACCOUNT_REQUEST,

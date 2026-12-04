@@ -34,6 +34,10 @@
     "noCancel": "Nej, annuller",
     "yesDelete": "Ja, slet"
   },
+  "dates": {
+    "withoutYear": "Uden årstal",
+    "withoutYearHint": "Skjuler året for tilbagevendende datoer som f.eks. fødselsdage"
+  },
   "errors": {
     "api": {
       "account": "Ugyldigt fotoformat for kontoet.",
@@ -125,10 +129,14 @@
       "import": "Import av vCard mislykkedes.",
       "import_bondery_failed": "Importen blev ikke fuldført. Prøv igen.",
       "import_bondery_invalid": "Dette er ingen gyldig Bondery-export. Download en fra Indstillinger og prøv igen.",
+      "import_csv_unrecognized": "Denne CSV-fil er ikke en eksport af Outlook-kontakter, som Bondery kan læse. Åbn Personer i Outlook på nettet, klik på Eksporter kontakter, og upload filen.",
       "import_failed": "Importen mislykkedes.",
+      "import_file_invalid": "Vi kunne ikke læse denne fil. Eksporter dine kontakter igen, og upload derefter den nye fil.",
+      "import_file_kinds_mixed": "Upload én filtype ad gangen. Importer dine vCard-filer og dine CSV-filer hver for sig.",
       "import_instagram_failed": "Import från Instagram mislykkedes.",
       "import_linkedin_failed": "Import från LinkedIn mislykkedes.",
-      "import_vcard_failed": "Import av vCard mislykkedes.",
+      "import_row_limit_exceeded": "Denne CSV-fil har mere end 20.000 rækker. Opdel den i mindre filer, og importer dem derefter én ad gangen.",
+      "import_vcard_failed": "Importen blev ikke fuldført. Prøv igen.",
       "important": "Dublet af vigtig dato.",
       "important_date_duplicate": "Dublet af vigtig dato.",
       "interaction": "Kunne ikke opdatere interaktionen.",

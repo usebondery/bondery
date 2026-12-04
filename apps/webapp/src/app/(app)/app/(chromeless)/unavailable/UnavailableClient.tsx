@@ -3,6 +3,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
+import { ButtonLink } from "@bondery/mantine-next";
 import { Box, Button, Group, Loader, Stack, Text, Title } from "@mantine/core";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -137,22 +138,9 @@ export function UnavailableClient() {
           >
             {t("Retry")}
           </Button>
-          <Button
-            component="a"
-            data-disabled={isNavigating || undefined}
-            disabled={isNavigating}
-            href={STATUS_URL}
-            onClick={(event) => {
-              if (isNavigating) {
-                event.preventDefault();
-              }
-            }}
-            rel="noopener noreferrer"
-            target="_blank"
-            variant="default"
-          >
+          <ButtonLink href={STATUS_URL} target="_blank" variant="default">
             {t("StatusPageLink")}
-          </Button>
+          </ButtonLink>
         </Group>
       )}
       {showPollCountdown ? (

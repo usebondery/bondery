@@ -236,6 +236,11 @@ export const EXAMPLE_INSTAGRAM_IMPORT_COMMIT_REQUEST = {
 
 export const EXAMPLE_VCARD_IMPORT_COMMIT_REQUEST = {
   contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
+  source: "google" as const,
+};
+
+export const EXAMPLE_THUNDERBIRD_IMPORT_COMMIT_REQUEST = {
+  contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
 };
 
 /** POST /api/extension/redirect body. */

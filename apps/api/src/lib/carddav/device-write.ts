@@ -3,7 +3,7 @@
  *
  * Every write runs in one `withSyncedWrite` transaction under the address-book lock:
  *
- *   lock the book row -> fold pending changes -> refuse a paused device -> check the
+ *   lock the book row -> fold the person the href names -> refuse a paused device -> check the
  *   preconditions against the fresh ETag -> change the person through the domain functions ->
  *   write the card with the next revision and a version row -> count the write -> commit.
  *
@@ -14,7 +14,8 @@
  * Functions return typed outcomes and never touch HTTP objects. The route maps them to codes.
  */
 import { type PrismaClient, prisma } from "@bondery/db";
-import { parseDeviceCard } from "@bondery/vcard";
+import { CARDDAV_LIMITS } from "@bondery/schemas";
+import { parseDeviceCard, stripInvalidVCardChars } from "@bondery/vcard";
 import { deleteContacts } from "../../domains/contacts/delete-contacts.js";
 import { loadDefaultPhoneCountryForUser } from "../me/default-phone-country.js";
 import { withSyncedWrite } from "../sync/synced-write.js";
@@ -26,7 +27,6 @@ import { DevicePhotoError, validateDevicePhoto } from "./device-photo.js";
 import { applyPhotoAfterCommit } from "./device-photo-apply.js";
 import {
   domainContext,
-  etagsOf,
   findCardByHref,
   takeNextRevision,
   wakeMetaOf,
@@ -40,14 +40,15 @@ import type {
   PutTransactionResult,
   StoredCard,
 } from "./device-write-types.js";
+import { foldPersons } from "./fold-persons.js";
 import { deleteOpaqueCard, type OpaqueWriteResult, putOpaqueCard } from "./opaque-cards.js";
+import { ifMatchAccepts } from "./preconditions.js";
 import {
+  CARDDAV_PROJECTION_VERSION,
   type LockedBook,
   lockAddressBookForWrite,
   reconcileAddressBook,
-  reconcileLocked,
 } from "./reconcile.js";
-import { reconcileUntilDone } from "./reconcile-until-done.js";
 import { assertDeviceMayWrite, DevicePausedError, recordDeviceWrite } from "./write-guard.js";
 
 /** How long a write waits for the address-book lock held by another write. */
@@ -59,10 +60,19 @@ const LOCK_RETRY_AFTER_SECONDS = 5;
 
 const CARD_SUFFIX = ".vcf";
 const VCARD_BEGIN_RE = /^BEGIN:VCARD\r?\n/iu;
+const PERSON_HREF_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.vcf$/iu;
 
 /** The UID a card gets when the device sent none: the href without its suffix. */
 function uidOfName(name: string): string {
   return name.endsWith(CARD_SUFFIX) ? name.slice(0, -CARD_SUFFIX.length) : name;
+}
+
+function personIdFromHref(name: string): string | null {
+  return PERSON_HREF_PATTERN.test(name) ? name.slice(0, -CARD_SUFFIX.length) : null;
+}
+
+function isRebuildPending(book: LockedBook): boolean {
+  return book.projectionVersion < CARDDAV_PROJECTION_VERSION || book.rebuildAfterPersonId !== null;
 }
 
 /** Parses a device card. A card with no UID takes the UID of its href (RFC 6352 requires one). */
@@ -120,15 +130,33 @@ async function putOpaque(
   return { outcome: opaqueOutcome(result) };
 }
 
-/** Runs the lock, fold and guard steps shared by every write. */
+/** Runs the lock and guard steps shared by every write. */
 async function openWrite(tx: PrismaClient, userId: string, deviceId: string): Promise<LockedBook> {
   const locked = await lockAddressBookForWrite(tx, userId, ADDRESS_BOOK_LOCK_WAIT_MS);
   if (!locked) {
     throw new Error(`User ${userId} has no address book`);
   }
-  const book = await reconcileLocked(tx, userId, locked);
   await assertDeviceMayWrite(tx, deviceId);
-  return book;
+  return locked;
+}
+
+/** Folds the person this href names, if the user owns it. Leaves group cards alone. */
+async function foldTargetPerson(
+  tx: PrismaClient,
+  userId: string,
+  book: LockedBook,
+  href: string,
+): Promise<LockedBook> {
+  const personId = personIdFromHref(href);
+  if (!personId) {
+    return book;
+  }
+  const revision = await foldPersons(tx, userId, book, [personId]);
+  if (revision === book.revision) {
+    return book;
+  }
+  await tx.carddavAddressBook.update({ data: { revision }, where: { id: book.id } });
+  return { ...book, revision };
 }
 
 function refusalOf(error: unknown): { retryAfterSeconds: number; status: 503 } | null {
@@ -181,7 +209,12 @@ async function putInTransaction(
     { user: { id: device.userId }, wakeMeta: wakeMetaOf(device) },
     async (sw): Promise<PutTransactionResult> => {
       const tx = sw.db;
-      const book = await openWrite(tx, device.userId, device.id);
+      const book = await foldTargetPerson(
+        tx,
+        device.userId,
+        await openWrite(tx, device.userId, device.id),
+        input.name,
+      );
       const existing = await findCardByHref(tx, book.id, input.name);
       const live = existing && existing.deletedAt === null ? existing : null;
 
@@ -199,6 +232,9 @@ async function putInTransaction(
         projection: parsed.projection,
       };
       if (!live) {
+        if (input.ifMatch !== null && isRebuildPending(book)) {
+          return { outcome: { retryAfterSeconds: LOCK_RETRY_AFTER_SECONDS, status: 503 } };
+        }
         // A missing card and a card that Bondery deleted both refuse `If-Match`: the device
         // fetches again and drops its copy.
         if (input.ifMatch !== null) {
@@ -224,19 +260,19 @@ async function putInTransaction(
  */
 async function putCard(device: DeviceWriteActor, input: PutCardInput): Promise<PutOutcome> {
   const { userId } = device;
+  const sanitized = { ...input, text: stripInvalidVCardChars(input.text) };
   const defaultCountry = await loadDefaultPhoneCountryForUser(prisma, userId);
-  const body = readPutBody(input, defaultCountry);
+  const body = readPutBody(sanitized, defaultCountry);
   if ("outcome" in body) {
     return body.outcome;
   }
   const parsed = body.card;
 
-  // Fold the backlog before the transaction opens, so the fold inside it finds little to do.
-  await reconcileUntilDone(userId);
+  await reconcileAddressBook(userId, { maxPersons: CARDDAV_LIMITS.reconcileChunkSize });
 
   let result: PutTransactionResult;
   try {
-    result = await putInTransaction(device, input, parsed, defaultCountry);
+    result = await putInTransaction(device, sanitized, parsed, defaultCountry);
   } catch (error) {
     const refusal = refusalOf(error);
     if (refusal) {
@@ -256,7 +292,7 @@ async function putCard(device: DeviceWriteActor, input: PutCardInput): Promise<P
         await recordDeviceWrite(prisma, device.id, "edit");
       }
       // Fold the new avatar version into the card, so the device's next fetch is current.
-      await reconcileAddressBook(userId);
+      await reconcileAddressBook(userId, { maxPersons: CARDDAV_LIMITS.reconcileChunkSize });
     }
   }
   return result.outcome;
@@ -292,22 +328,30 @@ async function deleteCard(
   input: DeleteCardInput,
 ): Promise<DeleteOutcome> {
   const { userId } = device;
-  await reconcileUntilDone(userId);
+  await reconcileAddressBook(userId, { maxPersons: CARDDAV_LIMITS.reconcileChunkSize });
 
   try {
     return await withSyncedWrite(
       { user: { id: userId }, wakeMeta: wakeMetaOf(device) },
       async (sw): Promise<DeleteOutcome> => {
         const tx = sw.db;
-        const book = await openWrite(tx, userId, device.id);
+        const book = await foldTargetPerson(
+          tx,
+          userId,
+          await openWrite(tx, userId, device.id),
+          input.name,
+        );
         const card = await findCardByHref(tx, book.id, input.name);
         if (!card || card.deletedAt !== null) {
+          if (input.ifMatch !== null && isRebuildPending(book)) {
+            return { retryAfterSeconds: LOCK_RETRY_AFTER_SECONDS, status: 503 };
+          }
           return { status: 404 };
         }
         if (card.kind === "opaque") {
           return deleteOpaque(tx, book, device, input);
         }
-        if (!(card.personId && etagsOf(input.ifMatch).includes(card.etag))) {
+        if (!(card.personId && ifMatchAccepts(input.ifMatch, card.etag))) {
           return { status: 412 };
         }
 

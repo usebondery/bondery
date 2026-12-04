@@ -175,7 +175,7 @@
       "DropzoneTitle": "Nomest ZIP failu šeit",
       "ErrorBody": "Importēšana netika pabeigta. Mēģināt vēlreiz.",
       "ErrorTitle": "Nevarēja importēt datus",
-      "FileTooLarge": "Šis fails ir lielāks par 100 MB. Mēģini mazāku eksporta veidu.",
+      "FileTooLarge": "Šis fails ir lielāks par {maxMb} MB. Mēģini mazāku eksporta veidu.",
       "FinishedBody": "Lūk, ko mēs pievienojām.",
       "FinishedTitle": "Importēšana ir pabeigta",
       "FinishedUpToDate": "Tu jau esi lietas kursā.",
@@ -327,7 +327,7 @@
       "ZipInvalidMime": "Pārlūkprogramma ziņoja par nederīgu ZIP MIME tipu. Lejupielādē failu atkārtoti un mēģini vēlreiz.",
       "ZipInvalidType": "Nederīgs faila tips. Atlasīt .zip eksporta failu.",
       "ZipNoFile": "Nav atlasīts neviens fails. Izvēlies vienu Instagram ZIP failu.",
-      "ZipTooLarge": "Atlasītais fails ir pārāk liels. Saglabāt Instagram ZIP failu mazāku par 100 MB.",
+      "ZipTooLarge": "Atlasītais fails ir pārāk liels. Saglabāt Instagram ZIP failu mazāku par {maxMb} MB.",
       "ZipTooManyFiles": "augšupielādē tieši vienu Instagram ZIP failu."
     },
     "LinkedInImport": {
@@ -444,7 +444,10 @@
       "DetectedNote": "Mēs noteicām {app} eksportu, tāpēc pārslēdzāmies uz {app} importētāju.",
       "DropzoneDescription": "Mēs analizēsim visus kontaktus un sagatavosim importēšanai.",
       "DropzoneTitle": "Nomest .vcf failu šeit",
+      "DropzoneTitleCsvOrVcf": "Nomest .csv vai .vcf failu šeit",
       "ErrorTitle": "Importēšana neizdevās",
+      "FileTooLarge": "Šis fails ir pārāk liels. Ierobežojums ir {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Man ir .csv vai .vcf fails",
       "HaveVcfFile": "Man ir .vcf fails",
       "ImportAction": "Importēt",
       "ImportError": "Neizdevās importēt atlasītās kontaktus.",
@@ -458,28 +461,31 @@
       "IntroTitle": "Kā darbojas {app} imports",
       "Invalid": "Nederīgs: {count}",
       "InvalidFile": "Nederīgs fails. Augšupielādēt .vcf (vCard) failu.",
+      "InvalidFileCsvOrVcf": "Nederīgs fails. Augšupielādē .csv vai .vcf failu.",
       "ModalTitle": "{app} imports",
       "NoContactsFound": "Nav kontaktu, ko priekšskatīt.",
       "NoContactsMatchSearch": "Tāds kontakts nav atrasts.",
       "NoContactsSelected": "Atlasīt vismaz vienu kontaktu, ko importēt.",
+      "OneFileOnly": "Augšupielādē vienu failu vienā reizē.",
       "ParseError": "Neizdevās parsēt vCard failu.",
       "PeopleToAdd": "Pievienojamie kontakti",
       "PreviewDescription": "Pievienosim visus kontaktus, kuru tev vēl nav.",
       "ProcessingContacts": "Kontaktu apstrāde",
+      "SelectCsvOrVcfFile": "Atlasīt .csv vai .vcf failu",
       "SelectVcfFile": "Atlasīt .vcf failu",
       "SkipLabel": "Jau Bondery",
       "Sources": {
         "apple": {
           "Description": "Augšupielādē kontaktus, ko eksportēji no iCloud.",
           "Step1": "iPhone ieslēdz Kontaktus sadaļā Iestatījumi → tavs vārds → iCloud.",
-          "Step2": "Datorā atver icloud.com/contacts un piesakies.",
+          "Step2": "Datorā atver <exportLink>icloud.com/contacts</exportLink> un piesakies.",
           "Step3": "Atlasī visus kontaktus (Ctrl+A vai Cmd+A).",
           "Step4": "Noklikšķini uz zobrata ikonas un tad Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Augšupielādē kontaktus, ko no Google Contacts eksportēji kā vCard.",
-          "Step1": "Atver contacts.google.com.",
+          "Step1": "Atver <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Kreisajā izvēlnē noklikšķini uz Export.",
           "Step3": "Izvēlies „vCard (for iOS Contacts)“ un noklikšķini Export. Neizvēlies CSV.",
           "Title": "{app}"
@@ -498,11 +504,21 @@
           "Step3": "Pārsūti .vcf failu uz datoru (piem., ar e-pastu, mākoņkrātuvi vai tālruņa koplietošanu).",
           "Title": "Importēt no citas lietotnes"
         },
+        "outlook": {
+          "Description": "Augšupielādē kontaktus, ko eksportēji no Outlook kā .csv failu. Der arī .vcf fails no klasiskā Outlook.",
+          "Step1": "Atver <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Noklikšķini uz „Eksportēt kontaktus”.",
+          "Step3": "Izvēlies „Visi kontakti” un noklikšķini uz „Eksportēt”.",
+          "Step4": "Outlook saglabā failu contacts.csv tavā datorā.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Augšupielādē kontaktus, ko eksportēji no Proton Mail.",
-          "Step1": "Atver Proton Mail un dodies uz Contacts.",
-          "Step2": "Atver Settings un tad Import/Export.",
-          "Step3": "Izvēlies Export contacts. Proton saglabā .vcf failu.",
+          "Step1": "Atver <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Labajā panelī noklikšķini uz „Kontakti”.",
+          "Step3": "Atlasi visus kontaktus.",
+          "Step4": "Noklikšķini uz trim punktiem un pēc tam izvēlies „Eksportēt atlasi kā .VCF”.",
+          "Step5": "Proton saglabā .vcf failu tavā datorā.",
           "Title": "{app}"
         },
         "samsung": {
@@ -512,12 +528,20 @@
           "Step3": "Pieskaries Import or export contacts un tad Export.",
           "Step4": "Saglabā failu un pārvieto .vcf uz datoru.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Augšupielādē kontaktus, ko eksportēji no Seznam Email.",
+          "Step1": "Atver <exportLink>email.seznam.cz/?&c=abook</exportLink>. Tiks atvērta lapa „{label}”.",
+          "Step2": "Noklikšķini uz „{label}”.",
+          "Step3": "Seznam saglabā .vcf failu tavā datorā.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Importēšana pabeigta",
       "Total": "Kopā: {count}",
       "TotalLabel": "Kopā",
       "UploadStep": "Augšupielādēt .vcf failu nākamajā darbībā",
+      "UploadStepCsvOrVcf": "Nākamajā solī augšupielādē .csv vai .vcf failu.",
       "Valid": "Derīgs: {count}",
       "WillAddLabel": "Pievienosim"
     }

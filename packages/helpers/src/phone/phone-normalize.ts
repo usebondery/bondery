@@ -138,6 +138,24 @@ function matchInternationalDigits(allDigits: string): NormalizedPhone | null {
 }
 
 /**
+ * Reads bare digits that start with the calling code the number is meant for (`420777777777` with
+ * `+420`). The rest must be a valid national number. Nothing else is guessed.
+ */
+function matchOwnDialCode(
+  prefix: string,
+  allDigits: string,
+  countryCode: string | null,
+): NormalizedPhone | null {
+  const dialDigits = digitsOnly(prefix);
+  if (!allDigits.startsWith(dialDigits)) {
+    return null;
+  }
+
+  const national = stripNationalTrunkZero(allDigits.slice(dialDigits.length), countryCode);
+  return validateNationalLength(dialDigits, national) ? buildNormalized(prefix, national) : null;
+}
+
+/**
  * Digits-only identity for merge/dedup (no `+`, no formatting).
  */
 function phoneIdentityKey(prefix: string, value: string): string {
@@ -152,6 +170,19 @@ export type NormalizePhoneError = {
 };
 
 export type NormalizePhoneResult = NormalizedPhone | NormalizePhoneError;
+
+/** Options of `normalizePhoneParts`. */
+export type NormalizePhonePartsOptions = {
+  /**
+   * When true (the default), digits that fit no national format are read as an international number
+   * with the `+` left out (`7777777` becomes `+7 777777`). That helps a person who types a number by
+   * hand. A file import passes false, because a calling code guessed from junk digits is worse than
+   * no phone. Then a bare number is accepted only as a national number of the default country, or
+   * when its digits start with that country's calling code. An explicit `+` or `00` always works.
+   */
+  allowBareInternational?: boolean;
+  defaultCountry?: string | null;
+};
 
 export type DefaultPhoneCountrySettings = {
   defaultPhoneCountry?: string | null;
@@ -271,7 +302,7 @@ export function normalizePhoneInput(
 export function normalizePhoneParts(
   prefix: string,
   value: string,
-  options?: { defaultCountry?: string | null },
+  options?: NormalizePhonePartsOptions,
 ): NormalizePhoneResult {
   const trimmedValue = value.trim();
   if (!trimmedValue) {
@@ -302,6 +333,14 @@ export function normalizePhoneParts(
   national = stripNationalTrunkZero(national, countryForTrunk);
 
   if (!validateNationalLength(dialDigits, national)) {
+    if (options?.allowBareInternational === false) {
+      return (
+        matchOwnDialCode(effectivePrefix, digitsOnly(trimmedValue), countryForTrunk) ?? {
+          error: "invalid",
+        }
+      );
+    }
+
     const international = normalizePhoneInput(`+${national}`, options);
     if (!("error" in international)) {
       return international;

@@ -1,18 +1,21 @@
-import {
-  extractUsername,
-  normalizeWebsiteUrl,
-  parseFullName,
-  socialPlatforms,
-} from "@bondery/helpers";
+import { applyWebPage, looksLikeEmail, parseFullName } from "@bondery/helpers";
+import { decodeContactFileBytes, legacyCharsetForCountry } from "@bondery/helpers/contact-file";
 import { cleanPersonName, normalizeNameCase, stripNameParentheticals } from "@bondery/helpers/name";
-import { normalizePhoneParts } from "@bondery/helpers/phone";
-import type { PhoneType, VCardPreparedContact } from "@bondery/schemas";
+import type { VCardPreparedContact } from "@bondery/schemas";
 import { parse as parseCsv } from "csv-parse/sync";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
 import { enrichPreparedAddresses } from "../../../lib/import/enrich-addresses.js";
+import {
+  addPreparedEmail,
+  clampPreparedIdentity,
+  type PreparedAddress,
+  type PreparedEmail,
+  type PreparedPhone,
+  toIsoDate,
+  toPreparedAddress,
+  toPreparedPhone,
+} from "../../../lib/import/prepared-contact.js";
 
-const UFEFF_PATTERN = /^\uFEFF/u;
-const EMAIL_LIKE_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 const HTML_ENTITY_PATTERN = /&(?<entity>#x[0-9a-f]+|#\d+|[a-z]+);/giu;
 const NAMED_HTML_ENTITIES: Record<string, string> = {
   amp: "&",
@@ -22,11 +25,6 @@ const NAMED_HTML_ENTITIES: Record<string, string> = {
   nbsp: " ",
   quot: '"',
 };
-const MAX_BIRTH_YEAR = 9999;
-const MIN_BIRTH_YEAR = 1000;
-const MAX_MONTH = 12;
-const MAX_DAY = 31;
-const SOCIAL_WEB_PLATFORMS = ["linkedin", "instagram", "facebook"] as const;
 
 const THUNDERBIRD_REQUIRED_HEADERS = [
   "First Name",
@@ -72,12 +70,8 @@ type ThunderbirdHeader = (typeof THUNDERBIRD_REQUIRED_HEADERS)[number];
 
 type RawThunderbirdCsvRow = Record<ThunderbirdHeader, string>;
 
-type PreparedAddress = VCardPreparedContact["addresses"][0];
-type PreparedEmail = VCardPreparedContact["emails"][0];
-type PreparedPhone = VCardPreparedContact["phones"][0];
-
 function normalizeHeader(value: string): string {
-  return value.replace(UFEFF_PATTERN, "").trim();
+  return value.trim();
 }
 
 function decodeHtmlEntities(value: string): string {
@@ -105,20 +99,23 @@ function cell(row: RawThunderbirdCsvRow, header: ThunderbirdHeader): string {
   return decodeHtmlEntities(raw).trim();
 }
 
-function looksLikeEmail(value: string): boolean {
-  return EMAIL_LIKE_PATTERN.test(value);
-}
-
 function cleanedPersonName(raw: string): string {
   return normalizeNameCase(stripNameParentheticals(cleanPersonName(raw)));
 }
 
-function getCsvContent(files: UploadFile[]): string {
+/**
+ * Decodes the CSV with the shared contact-file decoder, so a file that is not UTF-8 keeps its
+ * letters. The decoder also removes a BOM. A CSV has no `CHARSET=`, so the user's country picks
+ * the code page when the bytes are not valid UTF-8.
+ */
+function getCsvContent(files: UploadFile[], defaultCountry: string | null): string {
   const csvFile = files.find((file) => file.fileName.toLowerCase().endsWith(".csv"));
   if (!csvFile) {
     throw new Error("A Thunderbird address book CSV was not found in uploaded files");
   }
-  return csvFile.content.toString("utf8");
+  return decodeContactFileBytes(csvFile.content, {
+    fallbackCharset: legacyCharsetForCountry(defaultCountry),
+  }).text;
 }
 
 function validateThunderbirdHeaders(headers: string[]): void {
@@ -136,149 +133,24 @@ function validateThunderbirdHeaders(headers: string[]): void {
   }
 }
 
-function blankAddress(): Omit<
-  PreparedAddress,
-  | "addressCity"
-  | "addressCountry"
-  | "addressLine1"
-  | "addressLine2"
-  | "addressPostalCode"
-  | "addressState"
-  | "preferred"
-  | "type"
-  | "value"
-> {
-  return {
-    addressCountryCode: null,
-    addressFormatted: null,
-    addressStateCode: null,
-    geocodeSource: null,
-    latitude: null,
-    longitude: null,
-    timezone: null,
-    validity: "unverifiable",
-  };
-}
-
 function toAddress(
   row: RawThunderbirdCsvRow,
   prefix: "Home" | "Work",
   type: "home" | "work",
   preferred: boolean,
 ): PreparedAddress | null {
-  const addressLine1 = cell(row, `${prefix} Address`) || null;
-  const addressLine2 = cell(row, `${prefix} Address 2`) || null;
-  const addressCity = cell(row, `${prefix} City`) || null;
-  const addressState = cell(row, `${prefix} State`) || null;
-  const addressPostalCode = cell(row, `${prefix} ZipCode`) || null;
-  const addressCountry = cell(row, `${prefix} Country`) || null;
-  if (
-    !addressLine1 &&
-    !addressLine2 &&
-    !addressCity &&
-    !addressState &&
-    !addressPostalCode &&
-    !addressCountry
-  ) {
-    return null;
-  }
-
-  return {
-    ...blankAddress(),
-    addressCity,
-    addressCountry,
-    addressLine1,
-    addressLine2,
-    addressPostalCode,
-    addressState,
-    preferred,
+  return toPreparedAddress(
+    {
+      city: cell(row, `${prefix} City`) || null,
+      country: cell(row, `${prefix} Country`) || null,
+      line1: cell(row, `${prefix} Address`) || null,
+      line2: cell(row, `${prefix} Address 2`) || null,
+      postalCode: cell(row, `${prefix} ZipCode`) || null,
+      state: cell(row, `${prefix} State`) || null,
+    },
     type,
-    value: [addressLine1, addressCity, addressState, addressCountry].filter(Boolean).join(", "),
-  };
-}
-
-function toPhone(
-  raw: string,
-  type: PhoneType,
-  preferred: boolean,
-  defaultCountry: string | null,
-): PreparedPhone | null {
-  if (!raw) {
-    return null;
-  }
-
-  const parsed = normalizePhoneParts("", raw, { defaultCountry });
-  if ("error" in parsed) {
-    const digits = raw.replace(/\D/gu, "");
-    if (!digits) {
-      return null;
-    }
-    return { preferred, prefix: "", type, value: digits };
-  }
-
-  return { preferred, prefix: parsed.prefix, type, value: parsed.value };
-}
-
-function toBirthday(year: string, month: string, day: string): string | null {
-  const parsedYear = Number(year);
-  const parsedMonth = Number(month);
-  const parsedDay = Number(day);
-  if (
-    !Number.isInteger(parsedYear) ||
-    !Number.isInteger(parsedMonth) ||
-    !Number.isInteger(parsedDay) ||
-    parsedYear < MIN_BIRTH_YEAR ||
-    parsedYear > MAX_BIRTH_YEAR ||
-    parsedMonth < 1 ||
-    parsedMonth > MAX_MONTH ||
-    parsedDay < 1 ||
-    parsedDay > MAX_DAY
-  ) {
-    return null;
-  }
-
-  return `${String(parsedYear).padStart(4, "0")}-${String(parsedMonth).padStart(2, "0")}-${String(parsedDay).padStart(2, "0")}`;
-}
-
-function addEmail(emails: PreparedEmail[], value: string, preferred: boolean): void {
-  if (!value || !looksLikeEmail(value)) {
-    return;
-  }
-  const key = value.toLowerCase();
-  if (emails.some((email) => email.value.toLowerCase() === key)) {
-    return;
-  }
-  emails.push({ preferred: preferred && emails.length === 0, type: "home", value });
-}
-
-function applyWebPage(
-  fields: {
-    facebook: string | null;
-    instagram: string | null;
-    linkedin: string | null;
-    website: string | null;
-  },
-  url: string,
-): void {
-  if (!url) {
-    return;
-  }
-
-  for (const platform of SOCIAL_WEB_PLATFORMS) {
-    const platformConfig = socialPlatforms[platform];
-    if (!platformConfig?.urlPattern.test(url)) {
-      continue;
-    }
-    if (fields[platform] === null) {
-      fields[platform] = extractUsername(platform, url) || url;
-    }
-    return;
-  }
-
-  if (fields.website !== null) {
-    return;
-  }
-  fields.website = normalizeWebsiteUrl(url) ?? url;
+    preferred,
+  );
 }
 
 function resolveNames(
@@ -290,11 +162,11 @@ function resolveNames(
   let middleName: string | null = null;
 
   if (firstName && looksLikeEmail(firstName)) {
-    addEmail(emails, firstName, emails.length === 0);
+    addPreparedEmail(emails, firstName, emails.length === 0);
     firstName = "";
   }
   if (lastName && looksLikeEmail(lastName)) {
-    addEmail(emails, lastName, emails.length === 0);
+    addPreparedEmail(emails, lastName, emails.length === 0);
     lastName = "";
   }
 
@@ -304,7 +176,7 @@ function resolveNames(
     ({ firstName, middleName } = parsedName);
     lastName = parsedName.lastName ?? "";
   } else if (looksLikeEmail(displayName)) {
-    addEmail(emails, displayName, emails.length === 0);
+    addPreparedEmail(emails, displayName, emails.length === 0);
   }
 
   return { firstName, lastName, middleName };
@@ -312,14 +184,14 @@ function resolveNames(
 
 function mapRow(row: RawThunderbirdCsvRow, defaultCountry: string | null): VCardPreparedContact {
   const emails: PreparedEmail[] = [];
-  addEmail(emails, cell(row, "Primary Email"), true);
-  addEmail(emails, cell(row, "Secondary Email"), false);
+  addPreparedEmail(emails, cell(row, "Primary Email"), true);
+  addPreparedEmail(emails, cell(row, "Secondary Email"), false);
   const { firstName, lastName, middleName } = resolveNames(row, emails);
 
   const phones: PreparedPhone[] = [];
-  const mobile = toPhone(cell(row, "Mobile Number"), "mobile", true, defaultCountry);
-  const work = toPhone(cell(row, "Work Phone"), "work", false, defaultCountry);
-  const home = toPhone(cell(row, "Home Phone"), "home", false, defaultCountry);
+  const mobile = toPreparedPhone(cell(row, "Mobile Number"), "mobile", true, defaultCountry);
+  const work = toPreparedPhone(cell(row, "Work Phone"), "work", false, defaultCountry);
+  const home = toPreparedPhone(cell(row, "Home Phone"), "home", false, defaultCountry);
   if (mobile) {
     phones.push(mobile);
   }
@@ -348,14 +220,14 @@ function mapRow(row: RawThunderbirdCsvRow, defaultCountry: string | null): VCard
   const headline =
     [title, organization ? `@${organization}` : null].filter(Boolean).join(" ") || null;
 
-  const birthday = toBirthday(
+  const birthday = toIsoDate(
     cell(row, "Birth Year"),
     cell(row, "Birth Month"),
     cell(row, "Birth Day"),
   );
   const hasName = firstName.length > 0 || lastName.length > 0;
 
-  return {
+  return clampPreparedIdentity({
     addresses,
     avatarUri: null,
     emails,
@@ -374,7 +246,7 @@ function mapRow(row: RawThunderbirdCsvRow, defaultCountry: string | null): VCard
     tempId: crypto.randomUUID(),
     website: socials.website,
     whatsapp: null,
-  };
+  });
 }
 
 /**
@@ -394,8 +266,7 @@ export async function parseThunderbirdCsvUpload(
     throw new Error("No files uploaded");
   }
 
-  const parsedRows = parseCsv(getCsvContent(files), {
-    bom: true,
+  const parsedRows = parseCsv(getCsvContent(files, defaultCountry), {
     columns: true,
     relax_column_count: true,
     skip_empty_lines: true,

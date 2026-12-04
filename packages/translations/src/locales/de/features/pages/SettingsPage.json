@@ -171,7 +171,7 @@
       "DropzoneTitle": "ZIP-Datei hier ablegen",
       "ErrorBody": "Dein Import wurde nicht abgeschlossen. Versuche es erneut.",
       "ErrorTitle": "Daten konnten nicht importiert werden",
-      "FileTooLarge": "Diese Datei ist größer als 100 MB. Versuche einen kleineren Export.",
+      "FileTooLarge": "Diese Datei ist größer als {maxMb} MB. Versuche einen kleineren Export.",
       "FinishedBody": "Das haben wir hinzugefügt.",
       "FinishedTitle": "Import abgeschlossen",
       "FinishedUpToDate": "Du bist schon auf dem neuesten Stand.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Ungültiger ZIP-MIME-Typ vom Browser gemeldet. Bitte lade die Datei erneut herunter und versuche es noch einmal.",
       "ZipInvalidType": "Ungültiger Dateityp. Bitte wähle eine .zip-Exportdatei.",
       "ZipNoFile": "Keine Datei ausgewählt. Bitte wähle eine Instagram-ZIP-Datei.",
-      "ZipTooLarge": "Die ausgewählte Datei ist zu groß. Halte die Instagram-ZIP unter 100 MB.",
+      "ZipTooLarge": "Die ausgewählte Datei ist zu groß. Halte die Instagram-ZIP unter {maxMb} MB.",
       "ZipTooManyFiles": "Bitte lade genau eine Instagram-ZIP-Datei hoch."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Wir haben einen {app}-Export erkannt und deshalb zum {app}-Importer gewechselt.",
       "DropzoneDescription": "Wir verarbeiten alle Kontakte und bereiten sie für den Import vor.",
       "DropzoneTitle": ".vcf-Datei hier ablegen",
+      "DropzoneTitleCsvOrVcf": "Lade die .csv- oder .vcf-Datei hier hoch",
       "ErrorTitle": "Import fehlgeschlagen",
+      "FileTooLarge": "Diese Datei ist zu groß. Das Limit liegt bei {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Ich habe die .csv- oder .vcf-Datei",
       "HaveVcfFile": "Ich habe die .vcf-Datei",
       "ImportAction": "Importieren",
       "ImportError": "Ausgewählte Kontakte konnten nicht importiert werden.",
@@ -450,28 +453,31 @@
       "IntroTitle": "So funktioniert der {app}-Import",
       "Invalid": "Ungültig: {count}",
       "InvalidFile": "Ungültige Datei. Lade eine .vcf (vCard)-Datei hoch.",
+      "InvalidFileCsvOrVcf": "Ungültige Datei. Lade eine .csv- oder .vcf-Datei hoch.",
       "ModalTitle": "{app}-Import",
       "NoContactsFound": "Keine Kontakte zur Vorschau.",
       "NoContactsMatchSearch": "Kein solcher Kontakt gefunden.",
       "NoContactsSelected": "Wähle mindestens einen Kontakt zum Importieren aus.",
+      "OneFileOnly": "Lade jeweils nur eine Datei hoch.",
       "ParseError": "vCard-Datei konnte nicht verarbeitet werden.",
       "PeopleToAdd": "Kontakte zum Hinzufügen",
       "PreviewDescription": "Wir fügen alle Kontakte hinzu, die noch fehlen.",
       "ProcessingContacts": "Kontakte werden verarbeitet",
+      "SelectCsvOrVcfFile": "Wähle eine .csv- oder .vcf-Datei aus",
       "SelectVcfFile": ".vcf-Datei auswählen",
       "SkipLabel": "Schon in Bondery",
       "Sources": {
         "apple": {
           "Description": "Lade Kontakte hoch, die du aus iCloud exportiert hast.",
           "Step1": "Stelle auf dem iPhone sicher, dass Kontakte unter Einstellungen → dein Name → iCloud aktiviert ist.",
-          "Step2": "Öffne auf dem Computer icloud.com/contacts und melde dich an.",
+          "Step2": "Öffne auf dem Computer <exportLink>icloud.com/contacts</exportLink> und melde dich an.",
           "Step3": "Wähle alle Kontakte aus (Ctrl+A oder Cmd+A).",
           "Step4": "Klicke auf das Zahnrad und dann auf Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Lade Kontakte hoch, die du aus Google Contacts als vCard exportiert hast.",
-          "Step1": "Öffne contacts.google.com.",
+          "Step1": "Öffne <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Klicke links auf Export.",
           "Step3": "Wähle „vCard (for iOS Contacts)“ und klicke auf Export. Wähle kein CSV.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Übertrage die .vcf-Datei auf deinen Computer (z. B. per E-Mail, Cloud-Speicher, Handy-Freigabe...)",
           "Title": "Aus einer anderen App importieren"
         },
+        "outlook": {
+          "Description": "Lade Kontakte hoch, die du aus Outlook als .csv-Datei exportiert hast. Eine .vcf-Datei aus dem klassischen Outlook funktioniert ebenfalls.",
+          "Step1": "Öffne <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Klicke auf „Kontakte exportieren“.",
+          "Step3": "Wähle „Alle Kontakte“ aus und klicke dann auf „Exportieren“.",
+          "Step4": "Outlook speichert eine „contacts.csv“-Datei auf deinem Computer.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Lade Kontakte hoch, die du aus Proton Mail exportiert hast.",
-          "Step1": "Öffne Proton Mail und gehe zu Contacts.",
-          "Step2": "Öffne Settings und dann Import/Export.",
-          "Step3": "Wähle Export contacts. Proton speichert eine .vcf-Datei.",
+          "Step1": "Öffne <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Klicke im rechten Bereich auf „Kontakte“.",
+          "Step3": "Wähle alle Kontakte aus.",
+          "Step4": "Klick auf die drei Punkte und wähle dann „Auswahl als .VCF exportieren“.",
+          "Step5": "Proton speichert eine .vcf-Datei auf deinem Computer.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Tippe auf Import or export contacts und dann auf Export.",
           "Step4": "Speichere die Datei und lege die .vcf-Datei auf den Computer.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Lade Kontakte hoch, die du aus Seznam Email exportiert hast.",
+          "Step1": "Öffne <exportLink>email.seznam.cz/?&c=abook</exportLink>. Die Seite „{label}“ wird geöffnet.",
+          "Step2": "Klicke auf „{label}“.",
+          "Step3": "Seznam speichert eine .vcf-Datei auf deinem Computer.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import abgeschlossen",
       "Total": "Gesamt: {count}",
       "TotalLabel": "Gesamt",
       "UploadStep": "Lade die .vcf-Datei im nächsten Schritt hoch",
+      "UploadStepCsvOrVcf": "Lade im nächsten Schritt die .csv- oder .vcf-Datei hoch.",
       "Valid": "Gültig: {count}",
       "WillAddLabel": "Wird hinzugefügt"
     }

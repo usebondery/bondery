@@ -1,6 +1,6 @@
 /**
  * Tool-neutral setup for a fresh git worktree or clone. Orca (`orca.yaml`), Cursor
- * (`.cursor/worktrees.json`), Claude Code (SessionStart hook in `.claude/settings.json`), VS Code
+ * (`.cursor/worktrees.json`), Claude Code (SessionStart in `.agents/hooks/hooks.json`), VS Code
  * (folder-open task) and a plain terminal (`pnpm run setup:worktree`) all call this one script.
  *
  * Flags:

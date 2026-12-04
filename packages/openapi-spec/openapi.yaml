@@ -13712,14 +13712,26 @@ paths:
                 $ref: "#/components/schemas/ApiError"
   /contacts/import/vcard/parse:
     post:
-      summary: Parse a vCard file
+      summary: Parse a vCard or Outlook CSV file
       tags:
         - Import
-      description: Parse a vCard file and preview contacts for import.
+      description: "Parse vCard files or an Outlook contacts CSV and preview contacts for import. The request is multipart
+        form data: one or more `files` parts, and an optional text field `source` with the contact app the user picked
+        (one of the `VCardSourceId` values). The hint changes how a format with no marker in its content is read: for
+        `seznam` the name comes from the display name, because Seznam has one name field. An unknown or missing `source`
+        is ignored, and the hint never changes the detected source. A phone, website or email that fails the check the
+        app applies to a value typed by hand is dropped, and names and headline are cut to the length the app allows.
+        One request holds one kind of file. The response names the detected source: `outlook` for an Outlook CSV, and
+        for a vCard the app the card came from, or null when it cannot tell. Classic Outlook vCard files in windows-1250
+        are read with their own charset. A file the user can fix is rejected with HTTP 400 and one of these codes:
+        `import_file_invalid` (a file that cannot be read as a vCard or CSV, or no file), `import_csv_unrecognized` (a
+        CSV that is not an Outlook contacts export that Bondery can read: in Outlook on the web, open People, click
+        Export contacts, and upload that file), `import_file_kinds_mixed` (a vCard and a CSV in one request), or
+        `import_row_limit_exceeded` (a CSV with more than 20,000 rows)."
       security: *a1
       responses:
         "200":
-          description: Parsed vCard contacts
+          description: Parsed contacts
           headers:
             RateLimit:
               $ref: "#/components/headers/RateLimit"
@@ -14020,7 +14032,7 @@ paths:
                         - website
                         - whatsapp
                       additionalProperties: false
-                    description: Prepared contacts from the vCard file
+                    description: Prepared contacts from the uploaded vCard file or Outlook CSV
                   detectedSource:
                     nullable: true
                     description: Detected contact app, or null when the file is mixed or unknown
@@ -14031,6 +14043,8 @@ paths:
                       - samsung
                       - nextcloud
                       - apple
+                      - outlook
+                      - seznam
                       - other
                   dialect:
                     type: object
@@ -14041,13 +14055,13 @@ paths:
                         type: string
                       version:
                         nullable: true
-                        description: vCard VERSION of the upload, or null when cards disagree
+                        description: vCard VERSION of the upload, or null when cards disagree or the file is a CSV
                         type: string
                     required:
                       - encoding
                       - version
                     additionalProperties: false
-                    description: vCard version and encoding observed in the file
+                    description: vCard version and encoding observed in the file. Both are null for a CSV
                   invalidCount:
                     type: number
                     description: Number of rows that cannot be imported
@@ -14196,10 +14210,11 @@ paths:
                 $ref: "#/components/schemas/ApiError"
   /contacts/import/vcard/commit:
     post:
-      summary: Commit a vCard import
+      summary: Commit a contacts-file import
       tags:
         - Import
-      description: Commit a vCard import from previously parsed contacts.
+      description: "Commit a contacts-file import from previously parsed contacts. The optional `source` picks the default
+        group: Outlook and Seznam have their own groups, and any other source uses the vCard group."
       requestBody:
         required: true
         content:
@@ -14460,11 +14475,24 @@ paths:
                       - website
                       - whatsapp
                   description: Prepared contacts to import
+                source:
+                  description: Contact app of the file. It picks the default import group
+                  type: string
+                  enum:
+                    - proton
+                    - google
+                    - samsung
+                    - nextcloud
+                    - apple
+                    - outlook
+                    - seznam
+                    - other
               required:
                 - contacts
-            example: &a3
+            example:
               contacts:
-                - addresses: []
+                - &a3
+                  addresses: []
                   avatarUri: null
                   emails:
                     - preferred: true
@@ -14489,10 +14517,11 @@ paths:
                   tempId: tmp-vcard-1
                   website: null
                   whatsapp: null
+              source: google
       security: *a1
       responses:
         "200":
-          description: vCard import result
+          description: Contacts-file import result
           headers:
             RateLimit:
               $ref: "#/components/headers/RateLimit"
@@ -15364,7 +15393,9 @@ paths:
                   description: Prepared contacts to import
               required:
                 - contacts
-            example: *a3
+            example:
+              contacts:
+                - *a3
       security: *a1
       responses:
         "200":

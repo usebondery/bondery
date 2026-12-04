@@ -171,7 +171,7 @@
       "DropzoneTitle": "Sleep het ZIP-bestand hierheen",
       "ErrorBody": "Je import is niet voltooid. Probeer het opnieuw.",
       "ErrorTitle": "Kan gegevens niet importeren",
-      "FileTooLarge": "Dit bestand is groter dan 100 MB. Probeer een kleinere export.",
+      "FileTooLarge": "Dit bestand is groter dan {maxMb} MB. Probeer een kleinere export.",
       "FinishedBody": "Dit hebben we toegevoegd.",
       "FinishedTitle": "Import voltooid",
       "FinishedUpToDate": "Je bent al up-to-date.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Ongeldig ZIP-MIME-type volgens de browser. Download opnieuw en probeer het nog eens.",
       "ZipInvalidType": "Ongeldig bestandstype. Kies een .zip-exportbestand.",
       "ZipNoFile": "Geen bestand gekozen. Kies één Instagram-ZIP-bestand.",
-      "ZipTooLarge": "Geselecteerd bestand is te groot. Houd Instagram-ZIP onder 100 MB.",
+      "ZipTooLarge": "Geselecteerd bestand is te groot. Houd Instagram-ZIP onder {maxMb} MB.",
       "ZipTooManyFiles": "Upload precies één Instagram-ZIP-bestand."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "We hebben een {app}-export herkend, dus schakelden we over naar de {app}-importeur.",
       "DropzoneDescription": "We parse all contacts and prepare them for import.",
       "DropzoneTitle": "Sleep het .vcf-bestand hierheen",
+      "DropzoneTitleCsvOrVcf": "Zet het .csv- of .vcf-bestand hier neer",
       "ErrorTitle": "Import mislukt",
+      "FileTooLarge": "Dit bestand is te groot. De limiet is {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Ik heb het .csv- of .vcf-bestand",
       "HaveVcfFile": "Ik heb het .vcf-bestand",
       "ImportAction": "Importeren",
       "ImportError": "Kan geselecteerde contacten niet importeren.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Hoe import uit {app} werkt",
       "Invalid": "Ongeldig: {count}",
       "InvalidFile": "Ongeldig bestand. Upload een .vcf-bestand (vCard).",
+      "InvalidFileCsvOrVcf": "Ongeldig bestand. Upload een .csv- of .vcf-bestand.",
       "ModalTitle": "{app}-import",
       "NoContactsFound": "Geen contacten om te bekijken.",
       "NoContactsMatchSearch": "Geen zo'n contact gevonden.",
       "NoContactsSelected": "Selecteer minstens één contact om te importeren.",
+      "OneFileOnly": "Upload één bestand per keer.",
       "ParseError": "Kan vCard-bestand niet parsen.",
       "PeopleToAdd": "Contacten om toe te voegen",
       "PreviewDescription": "We voegen alle contacten toe die je nog niet hebt.",
       "ProcessingContacts": "Contacten verwerken",
+      "SelectCsvOrVcfFile": "Kies een .csv- of .vcf-bestand",
       "SelectVcfFile": ".vcf-bestand kiezen",
       "SkipLabel": "Al in Bondery",
       "Sources": {
         "apple": {
           "Description": "Upload contacten die je uit iCloud hebt geëxporteerd.",
           "Step1": "Zet op je iPhone Contacten aan in Instellingen → jouw naam → iCloud.",
-          "Step2": "Open op de computer icloud.com/contacts en log in.",
+          "Step2": "Open op de computer <exportLink>icloud.com/contacts</exportLink> en log in.",
           "Step3": "Selecteer alle contacten (Ctrl+A of Cmd+A).",
           "Step4": "Klik op het tandwiel en daarna op Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Upload contacten die je uit Google Contacts als vCard hebt geëxporteerd.",
-          "Step1": "Open contacts.google.com.",
+          "Step1": "Open <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Klik op Export in het linkermenu.",
           "Step3": "Kies „vCard (for iOS Contacts)“ en klik op Export. Kies geen CSV.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Zet het .vcf-bestand op je computer (bijv. via e-mail, cloudopslag, telefoon delen...)",
           "Title": "Importeren uit een andere app"
         },
+        "outlook": {
+          "Description": "Upload contacten die je vanuit Outlook hebt geëxporteerd als een .csv-bestand. Een .vcf-bestand uit de klassieke Outlook-versie werkt ook.",
+          "Step1": "Open <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Klik op 'Contacten exporteren'.",
+          "Step3": "Kies 'Alle contacten' en klik vervolgens op 'Exporteren'.",
+          "Step4": "Outlook slaat een contacts.csv-bestand op je computer op.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Upload contacten die je uit Proton Mail hebt geëxporteerd.",
-          "Step1": "Open Proton Mail en ga naar Contacts.",
-          "Step2": "Open Settings en daarna Import/Export.",
-          "Step3": "Kies Export contacts. Proton slaat een .vcf-bestand op.",
+          "Step1": "Open <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "Klik in het rechterpaneel op Contacten.",
+          "Step3": "Selecteer alle contacten.",
+          "Step4": "Klik op de drie puntjes en kies vervolgens 'Selectie exporteren als .VCF'.",
+          "Step5": "Proton slaat een .vcf-bestand op je computer op.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Tik op Import or export contacts en daarna Export.",
           "Step4": "Bewaar het bestand en zet het .vcf-bestand op de computer.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Upload contacten die je uit Seznam Email hebt geëxporteerd.",
+          "Step1": "Open <exportLink>email.seznam.cz/?&c=abook</exportLink>. De pagina \"{label}\" wordt geopend.",
+          "Step2": "Klik op \"{label}\".",
+          "Step3": "Seznam slaat een .vcf-bestand op je computer op.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Import voltooid",
       "Total": "Totaal: {count}",
       "TotalLabel": "Totaal",
       "UploadStep": "Upload het .vcf-bestand in de volgende stap",
+      "UploadStepCsvOrVcf": "Upload het .csv- of .vcf-bestand in de volgende stap.",
       "Valid": "Geldig: {count}",
       "WillAddLabel": "Wordt toegevoegd"
     }

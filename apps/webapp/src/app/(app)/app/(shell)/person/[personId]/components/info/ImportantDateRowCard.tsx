@@ -1,20 +1,49 @@
 "use client";
 
+import {
+  applyYearless,
+  defaultOmitYearForDateType,
+  isYearlessDate,
+  toLocalCalendarDate,
+} from "@bondery/helpers/date";
 import { ActionIconButton, DescribedSelect } from "@bondery/mantine-next";
 import type { ImportantDateType } from "@bondery/schemas";
 import { Card, Group, Loader, TextInput } from "@mantine/core";
 import { IconBell, IconCalendarEvent, IconTrash } from "@tabler/icons-react";
+import { useState } from "react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
-import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
-import { normalizePickerDate } from "../../utils/importantDateUtils";
 
-export type DateTypeOption = {
-  value: string;
-  label: string;
+type DateTypeOption = {
   disabled?: boolean;
+  disabledTooltip?: string;
+  label: string;
+  value: string;
 };
 
-export interface ImportantDateRowCardProps {
+function withDisabledTypeTooltips(
+  typeOptions: DateTypeOption[],
+  hints: { birthdate: string; namedate: string; type: string },
+): DateTypeOption[] {
+  const mapped: DateTypeOption[] = [];
+  for (const option of typeOptions) {
+    if (!option.disabled) {
+      mapped.push(option);
+      continue;
+    }
+    if (option.value === "birthday") {
+      mapped.push({ ...option, disabledTooltip: hints.birthdate });
+      continue;
+    }
+    if (option.value === "nameday") {
+      mapped.push({ ...option, disabledTooltip: hints.namedate });
+      continue;
+    }
+    mapped.push({ ...option, disabledTooltip: hints.type });
+  }
+  return mapped;
+}
+
+interface ImportantDateRowCardProps {
   date: Date | null;
   datePlaceholder: string;
   deleteLabel: string;
@@ -40,6 +69,28 @@ export interface ImportantDateRowCardProps {
   type: ImportantDateType | null;
   typeOptions: DateTypeOption[];
   typePlaceholder: string;
+}
+
+function commitOmitYear(
+  date: Date | null,
+  checked: boolean,
+  onDateChange: (value: Date) => void,
+  setOmitYearDraft: (checked: boolean) => void,
+) {
+  if (date) {
+    onDateChange(applyYearless(date, checked));
+    return;
+  }
+  setOmitYearDraft(checked);
+}
+
+function commitPickerDate(
+  value: Date | string | null,
+  omitYearChecked: boolean,
+  onDateChange: (next: Date | null) => void,
+) {
+  const parsed = toLocalCalendarDate(value);
+  onDateChange(parsed ? applyYearless(parsed, omitYearChecked) : null);
 }
 
 export function ImportantDateRowCard({
@@ -69,26 +120,14 @@ export function ImportantDateRowCard({
   hideNotifySelect = false,
   leftAction,
 }: ImportantDateRowCardProps) {
-  const formatter = useDateFormatter();
-  const isRecurringDate = date?.getFullYear() === 1904;
-  const dateFormat = formatter.dateInputValueFormat({ withYear: !isRecurringDate });
-  const dateTypeOptions = typeOptions.map((option) => {
-    if (!option.disabled) {
-      return option;
-    }
-
-    const resolveDisabledTooltip = () => {
-      if (option.value === "birthday") {
-        return disabledBirthdateTypeHint;
-      }
-      if (option.value === "nameday") {
-        return disabledNamedateTypeHint;
-      }
-      return disabledTypeHint;
-    };
-    const disabledTooltip = resolveDisabledTooltip();
-
-    return { ...option, disabledTooltip };
+  const [omitYearDraft, setOmitYearDraft] = useState<boolean | null>(null);
+  const omitYearChecked = date
+    ? isYearlessDate(date)
+    : (omitYearDraft ?? defaultOmitYearForDateType(type));
+  const dateTypeOptions = withDisabledTypeTooltips(typeOptions, {
+    birthdate: disabledBirthdateTypeHint,
+    namedate: disabledNamedateTypeHint,
+    type: disabledTypeHint,
   });
 
   return (
@@ -100,11 +139,16 @@ export function ImportantDateRowCard({
           className="min-w-44"
           disabled={disabled}
           leftSection={<IconCalendarEvent size={16} />}
-          onChange={(value) => onDateChange(normalizePickerDate(value as Date | string | null))}
+          omitYear={{
+            checked: omitYearChecked,
+            onChange: (checked) => commitOmitYear(date, checked, onDateChange, setOmitYearDraft),
+          }}
+          onChange={(value) =>
+            commitPickerDate(value as Date | string | null, omitYearChecked, onDateChange)
+          }
           placeholder={datePlaceholder}
           size="sm"
           value={date}
-          valueFormat={dateFormat}
         />
 
         <DescribedSelect
@@ -162,3 +206,5 @@ export function ImportantDateRowCard({
     </Card>
   );
 }
+
+export type { DateTypeOption, ImportantDateRowCardProps };

@@ -171,7 +171,7 @@
       "DropzoneTitle": "Largue o ficheiro ZIP aqui",
       "ErrorBody": "A importação não terminou. Tente novamente.",
       "ErrorTitle": "Não foi possível importar dados",
-      "FileTooLarge": "Este ficheiro tem mais de 100 MB. Tente uma exportação mais pequena.",
+      "FileTooLarge": "Este ficheiro tem mais de {maxMb} MB. Tente uma exportação mais pequena.",
       "FinishedBody": "Isto foi adicionado.",
       "FinishedTitle": "Importação concluída",
       "FinishedUpToDate": "Já está atualizado.",
@@ -319,7 +319,7 @@
       "ZipInvalidMime": "Tipo MIME ZIP inválido reportado pelo browser. Volte a descarregar e tente novamente.",
       "ZipInvalidType": "Tipo de ficheiro inválido. Selecione um ficheiro .zip.",
       "ZipNoFile": "Nenhum ficheiro selecionado. Escolha um ZIP Instagram.",
-      "ZipTooLarge": "Ficheiro demasiado grande. Mantenha o ZIP Instagram abaixo de 100 MB.",
+      "ZipTooLarge": "Ficheiro demasiado grande. Mantenha o ZIP Instagram abaixo de {maxMb} MB.",
       "ZipTooManyFiles": "Carregue exatamente um ficheiro ZIP Instagram."
     },
     "LinkedInImport": {
@@ -436,7 +436,10 @@
       "DetectedNote": "Detectámos uma exportação {app}, por isso mudámos para o importador {app}.",
       "DropzoneDescription": "Vamos analisar todos os contactos e prepará-los para importação.",
       "DropzoneTitle": "Largue o ficheiro .vcf aqui",
+      "DropzoneTitleCsvOrVcf": "Coloque aqui o ficheiro .csv ou .vcf",
       "ErrorTitle": "Falha na importação",
+      "FileTooLarge": "Este ficheiro é demasiado grande. O limite é de {maxMb} MB.",
+      "HaveCsvOrVcfFile": "Tenho o ficheiro .csv ou .vcf",
       "HaveVcfFile": "Tenho o ficheiro .vcf",
       "ImportAction": "Importar",
       "ImportError": "Não foi possível importar os contactos selecionados.",
@@ -450,28 +453,31 @@
       "IntroTitle": "Como funciona a importação de {app}",
       "Invalid": "Inválidos: {count}",
       "InvalidFile": "Ficheiro inválido. Carregue um ficheiro .vcf (vCard).",
+      "InvalidFileCsvOrVcf": "Ficheiro inválido. Carregue um ficheiro .csv ou .vcf.",
       "ModalTitle": "Importação {app}",
       "NoContactsFound": "Nenhum contacto para pré-visualizar.",
       "NoContactsMatchSearch": "Nenhum contacto encontrado.",
       "NoContactsSelected": "Selecione pelo menos um contacto para importar.",
+      "OneFileOnly": "Carregue um ficheiro de cada vez.",
       "ParseError": "Não foi possível analisar o ficheiro vCard.",
       "PeopleToAdd": "Contactos a adicionar",
       "PreviewDescription": "Vamos adicionar todos os contactos que ainda não tem.",
       "ProcessingContacts": "A processar contactos",
+      "SelectCsvOrVcfFile": "Selecione um ficheiro .csv ou .vcf",
       "SelectVcfFile": "Selecionar ficheiro .vcf",
       "SkipLabel": "Já no Bondery",
       "Sources": {
         "apple": {
           "Description": "Carrega contactos que exportaste do iCloud.",
           "Step1": "No iPhone, activa Contactos em Definições → o teu nome → iCloud.",
-          "Step2": "No computador, abre icloud.com/contacts e inicia sessão.",
+          "Step2": "No computador, abre <exportLink>icloud.com/contacts</exportLink> e inicia sessão.",
           "Step3": "Selecciona todos os contactos (Ctrl+A ou Cmd+A).",
           "Step4": "Clica no ícone da engrenagem e depois em Export vCard.",
           "Title": "{app}"
         },
         "google": {
           "Description": "Carrega contactos que exportaste do Google Contacts como vCard.",
-          "Step1": "Abre contacts.google.com.",
+          "Step1": "Abre <exportLink>contacts.google.com</exportLink>.",
           "Step2": "Clica em Export no menu esquerdo.",
           "Step3": "Escolhe «vCard (for iOS Contacts)» e clica em Export. Não escolhas CSV.",
           "Title": "{app}"
@@ -490,11 +496,21 @@
           "Step3": "Transfira o ficheiro .vcf para o computador (p.ex. por email, nuvem, partilha do telemóvel...)",
           "Title": "Importar de outra app"
         },
+        "outlook": {
+          "Description": "Carregue os contactos que exportou do Outlook como um ficheiro .csv. Um ficheiro .vcf do Outlook clássico também funciona.",
+          "Step1": "Abre <exportLink>outlook.cloud.microsoft/people</exportLink>.",
+          "Step2": "Clique em «Exportar contactos».",
+          "Step3": "Selecione «Todos os contactos» e, em seguida, clique em «Exportar».",
+          "Step4": "O Outlook guarda um ficheiro «contacts.csv» no seu computador.",
+          "Title": "{app}"
+        },
         "proton": {
           "Description": "Carrega contactos que exportaste do Proton Mail.",
-          "Step1": "Abre o Proton Mail e vai a Contacts.",
-          "Step2": "Abre Settings e depois Import/Export.",
-          "Step3": "Escolhe Export contacts. O Proton guarda um ficheiro .vcf.",
+          "Step1": "Abre <exportLink>mail.proton.me</exportLink>.",
+          "Step2": "No painel da direita, clique em «Contactos».",
+          "Step3": "Selecione todos os contactos.",
+          "Step4": "Clique nos três pontos e, em seguida, selecione «Exportar seleção como .VCF».",
+          "Step5": "O Proton guarda um ficheiro .vcf no seu computador.",
           "Title": "{app}"
         },
         "samsung": {
@@ -504,12 +520,20 @@
           "Step3": "Toca em Import or export contacts e depois Export.",
           "Step4": "Guarda o ficheiro e passa o .vcf para o computador.",
           "Title": "{app}"
+        },
+        "seznam": {
+          "Description": "Carregue os contactos que exportou do Seznam Email.",
+          "Step1": "Aceda a <exportLink>email.seznam.cz/?&c=abook</exportLink>. A página «{label}» é aberta.",
+          "Step2": "Clique em «{label}».",
+          "Step3": "O Seznam guarda um ficheiro .vcf no seu computador.",
+          "Title": "{app}"
         }
       },
       "SuccessTitle": "Importação concluída",
       "Total": "Total: {count}",
       "TotalLabel": "Total",
       "UploadStep": "Carregue o ficheiro .vcf no passo seguinte",
+      "UploadStepCsvOrVcf": "Carregue o ficheiro .csv ou .vcf no passo seguinte.",
       "Valid": "Válidos: {count}",
       "WillAddLabel": "Vamos adicionar"
     }

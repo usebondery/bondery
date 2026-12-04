@@ -1,11 +1,14 @@
 import { createHash } from "node:crypto";
 import { Prisma, type PrismaClient } from "@bondery/db";
 import { CARDDAV_LIMITS } from "@bondery/schemas";
+import { stripInvalidVCardChars } from "@bondery/vcard";
+import { ifMatchAccepts, ifNoneMatchMatches } from "./preconditions.js";
 
 /**
  * Opaque cards are group vCards from a device (`X-ADDRESSBOOKSERVER-KIND:group`). The server
- * stores the text a device sent and serves it back byte for byte. It never parses the members,
- * creates no person and never touches Bondery groups.
+ * stores the text a device sent, after it drops control characters that XML and vCard refuse,
+ * and serves that text back. It never parses the members, creates no person and never touches
+ * Bondery groups.
  *
  * Every function here expects the caller to hold the address-book row lock (`FOR UPDATE`) in
  * the transaction `tx`. That lock serializes revision writes, so no function here locks again.
@@ -17,13 +20,13 @@ interface OpaqueBook {
 }
 
 interface PutOpaqueCardInput {
-  /** Raw vCard text, stored as received. */
+  /** vCard text. Control characters XML and vCard refuse are dropped before store. */
   body: string;
   /** Card file name inside the address book, for example `group-1.vcf`. */
   href: string;
   /** Raw `If-Match` header value, or null when absent. */
   ifMatch: string | null;
-  /** Raw `If-None-Match` header value, or null when absent. Only `*` has a meaning here. */
+  /** Raw `If-None-Match` header value, or null when absent. */
   ifNoneMatch: string | null;
   /** UID of the card, read from the body by the caller. */
   uid: string;
@@ -50,20 +53,6 @@ type OpaqueWriteResult =
 /** Strong ETag of a stored body. The `-o` suffix keeps it apart from person-card ETags. */
 function opaqueEtag(body: string): string {
   return `"${createHash("sha256").update(body, "utf8").digest("hex").slice(0, 32)}-o"`;
-}
-
-/**
- * True when the `If-Match` header value names `etag`. It accepts `*` and a comma-separated list.
- * The comparison is strong, so a weak validator (`W/"..."`) never matches.
- */
-function ifMatchAccepts(header: string | null, etag: string): boolean {
-  if (header === null) {
-    return false;
-  }
-  return header
-    .split(",")
-    .map((candidate) => candidate.trim())
-    .some((candidate) => candidate === "*" || candidate === etag);
 }
 
 const EXISTING_SELECT = {
@@ -96,8 +85,8 @@ async function takeNextRevision(
  *
  * - Create: no live card at the href. `If-Match` on a missing card answers 412. A tombstone at
  *   the href is revived in place.
- * - Edit: a live card at the href. It needs `If-Match` equal to the current ETag, and
- *   `If-None-Match: *` answers 412.
+ * - Edit: a live card at the href. It needs `If-Match` equal to the current ETag or `*`, and
+ *   `If-None-Match` that names the current ETag answers 412.
  * - Caps: a body above `opaqueCardMaxBytes` or a card past `maxOpaqueCards` answers 507.
  * - A UID that another live card uses answers 409.
  *
@@ -108,7 +97,8 @@ async function putOpaqueCard(
   book: OpaqueBook,
   input: PutOpaqueCardInput,
 ): Promise<OpaqueWriteResult> {
-  if (Buffer.byteLength(input.body, "utf8") > CARDDAV_LIMITS.opaqueCardMaxBytes) {
+  const body = stripInvalidVCardChars(input.body);
+  if (Buffer.byteLength(body, "utf8") > CARDDAV_LIMITS.opaqueCardMaxBytes) {
     return { reason: "max-resource-size", status: 507 };
   }
 
@@ -122,7 +112,7 @@ async function putOpaqueCard(
     if (live.kind !== "opaque") {
       return { reason: "kind-mismatch", status: 409 };
     }
-    if (input.ifNoneMatch?.trim() === "*") {
+    if (ifNoneMatchMatches(input.ifNoneMatch, live.etag)) {
       return { precondition: "if-none-match", status: 412 };
     }
     if (!ifMatchAccepts(input.ifMatch, live.etag)) {
@@ -146,7 +136,7 @@ async function putOpaqueCard(
     }
   }
 
-  const etag = opaqueEtag(input.body);
+  const etag = opaqueEtag(body);
   if (live && live.etag === etag && live.uid === input.uid) {
     // Same bytes: the device re-sent the card it holds. No new revision, so nothing re-syncs.
     return { etag, revision: live.revision, status: "updated" };
@@ -163,7 +153,7 @@ async function putOpaqueCard(
     personId: null,
     photoVersion: null,
     projection: Prisma.DbNull,
-    rawVcard: input.body,
+    rawVcard: body,
     revision,
     uid: input.uid,
   };

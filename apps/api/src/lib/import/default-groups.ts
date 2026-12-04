@@ -1,4 +1,4 @@
-import type { InstagramImportSource } from "@bondery/schemas";
+import type { InstagramImportSource, VCardSourceId } from "@bondery/schemas";
 import type { SyncedWrite } from "../sync/synced-write.js";
 
 type DefaultImportGroupKey =
@@ -9,6 +9,8 @@ type DefaultImportGroupKey =
   | "extension_linkedin"
   | "extension_instagram"
   | "thunderbird_import"
+  | "outlook_import"
+  | "seznam_import"
   | "vcard_import";
 
 const DEFAULT_IMPORT_GROUPS: Record<
@@ -49,6 +51,16 @@ const DEFAULT_IMPORT_GROUPS: Record<
     emoji: "💼",
     label: "LinkedIn: Connections",
   },
+  outlook_import: {
+    color: "#0F6CBD",
+    emoji: "📨",
+    label: "Outlook",
+  },
+  seznam_import: {
+    color: "#CC0000",
+    emoji: "📮",
+    label: "Seznam",
+  },
   thunderbird_import: {
     color: "#1C71D8",
     emoji: "📧",
@@ -59,6 +71,12 @@ const DEFAULT_IMPORT_GROUPS: Record<
     emoji: "📱",
     label: "Mobile Contacts",
   },
+};
+
+/** Sources that have their own group. A source that is not listed uses `vcard_import`. */
+const VCARD_SOURCE_GROUP_KEYS: Partial<Record<VCardSourceId, DefaultImportGroupKey>> = {
+  outlook: "outlook_import",
+  seznam: "seznam_import",
 };
 
 export type { DefaultImportGroupKey };
@@ -162,4 +180,16 @@ export function toInstagramImportGroupKeys(
   }
 
   return Array.from(keys);
+}
+
+/**
+ * Maps the source of a contacts-file import to its default group key.
+ *
+ * Outlook and Seznam have their own groups. Every other source, and a missing one, keeps the
+ * shared `vcard_import` group.
+ *
+ * @param source Contact app the user chose or the detector found, when the client sent one.
+ */
+export function toVCardImportGroupKey(source: VCardSourceId | undefined): DefaultImportGroupKey {
+  return (source && VCARD_SOURCE_GROUP_KEYS[source]) ?? "vcard_import";
 }

@@ -34,6 +34,10 @@
     "noCancel": "Nie, anuluj",
     "yesDelete": "Tak, usuń"
   },
+  "dates": {
+    "withoutYear": "Bez roku",
+    "withoutYearHint": "Ukrywa rok w przypadku powtarzających się dat, takich jak urodziny"
+  },
   "errors": {
     "api": {
       "account": "Nieprawidłowy format zdjęcia konta.",
@@ -125,10 +129,14 @@
       "import": "Nie udało się zaimportować vCard.",
       "import_bondery_failed": "Import się nie zakończył. Spróbuj ponownie.",
       "import_bondery_invalid": "To nie jest prawidłowy eksport Bondery. Pobierz go w Ustawieniach i spróbuj ponownie.",
+      "import_csv_unrecognized": "Ten plik CSV nie jest eksportem kontaktów z Outlooka, który Bondery potrafi odczytać. W Outlooku w przeglądarce otwórz sekcję „Osoby”, kliknij „Eksportuj kontakty” i prześlij ten plik.",
       "import_failed": "Import nie powiódł się.",
+      "import_file_invalid": "Nie udało nam się odczytać tego pliku. Wyeksportuj ponownie swoje kontakty, a potem prześlij nowy plik.",
+      "import_file_kinds_mixed": "Przesyłaj po jednym typie pliku na raz. Pliki vCard i CSV importuj osobno.",
       "import_instagram_failed": "Nie udało się zaimportować z Instagram.",
       "import_linkedin_failed": "Nie udało się zaimportować z LinkedIn.",
-      "import_vcard_failed": "Nie udało się zaimportować vCard.",
+      "import_row_limit_exceeded": "Ten plik CSV ma ponad 20 000 wierszy. Podziel go na mniejsze pliki, a potem importuj je pojedynczo.",
+      "import_vcard_failed": "Import się nie zakończył. Spróbuj ponownie.",
       "important": "Taka ważna data już istnieje.",
       "important_date_duplicate": "Taka ważna data już istnieje.",
       "interaction": "Nie udało się zaktualizować interakcji.",

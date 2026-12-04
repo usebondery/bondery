@@ -2,6 +2,7 @@
 "use client";
 
 import { getUserFacingError } from "@bondery/helpers/api";
+import { formatLocalCalendarDate, parseLocalCalendarDate } from "@bondery/helpers/date";
 import {
   DescribedSelect,
   errorNotificationTemplate,
@@ -70,18 +71,6 @@ interface NewActivityFormProps {
   initialParticipantIds?: string[];
   modalId: string;
   onCreated?: (activityId: string) => void;
-}
-
-function toLocalDateInputValue(value: Date): string {
-  const year = value.getFullYear();
-  const month = `${value.getMonth() + 1}`.padStart(2, "0");
-  const day = `${value.getDate()}`.padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function parseLocalDateInputValue(value: string): Date {
-  const [year = Number.NaN, month = Number.NaN, day = Number.NaN] = value.split("-").map(Number);
-  return new Date(year, month - 1, day);
 }
 
 /**
@@ -204,7 +193,8 @@ function NewActivityForm({
     initialValues: (() => {
       const draft = getActivityFormDraft(modalId);
       return {
-        date: draft?.date ?? toLocalDateInputValue(activity ? new Date(activity.date) : new Date()),
+        date:
+          draft?.date ?? formatLocalCalendarDate(activity ? new Date(activity.date) : new Date()),
         description: draft?.description ?? activity?.description ?? "",
         participantIds: Array.from(
           new Set([
@@ -268,7 +258,7 @@ function NewActivityForm({
     setIsSubmitting(true);
 
     try {
-      const dateValue = parseLocalDateInputValue(values.date);
+      const dateValue = parseLocalCalendarDate(values.date) ?? new Date();
       const fallbackTime = activity ? new Date(activity.date) : new Date();
       const normalizedDate = withFallbackTime(dateValue, fallbackTime);
 

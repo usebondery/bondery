@@ -1,5 +1,5 @@
-import type { VCardSourceId } from "@bondery/schemas";
 import type { ParsedVCard } from "#model.js";
+import type { DetectableVCardSourceId } from "#sources/profiles.js";
 import { VCARD_SOURCE_PROFILES } from "#sources/profiles.js";
 import type { VCardQuirk, VCardSourceProfile, VCardVersion } from "#sources/types.js";
 
@@ -9,8 +9,16 @@ const SOURCE_PROFILES = Object.values(VCARD_SOURCE_PROFILES);
  * Minimum winning-entry score that counts as a detection.
  *
  * 2 is a Google Contacts 2.1 export: VERSION match only, no PRODID, no quirks.
- * A card below that matches no profile. Apple, Proton, and Samsung score higher
- * because they carry a PRODID or listed quirks.
+ * A card below that matches no profile. Proton and Apple score higher because they carry a PRODID.
+ * Samsung and Outlook have no PRODID: they score from their listed quirks (quoted-printable and
+ * `X-SAMSUNGADR`, or `X-MS-*` properties and a charset parameter). A bare 4.0 card (Seznam,
+ * Nextcloud) has neither, so no profile claims it.
+ *
+ * Known edge: a Google 2.1 card that carries only `CHARSET=UTF-8` is not detected. The Google
+ * profile lists no quirks, so the extra `charset-parameter` quirk costs it 2 points and it scores
+ * 0. Samsung and Outlook then tie at 2, and a tie gives `null`. Counting `charset-parameter` only
+ * for a charset other than UTF-8 would fix it, but then any 2.1 card with a windows-125x charset
+ * and no `X-MS-*` property would score as Outlook alone. A test pins the current result.
  */
 const DETECTION_THRESHOLD = 2;
 
@@ -22,6 +30,9 @@ const QUIRK_MATCH = 1;
 const QUIRK_MISS = 1;
 /** Extra quirks (in the card, not in the profile) so Google 2.1 loses to a QP Samsung card. */
 const EXTRA_QUIRK_MISS = 2;
+
+/** Microsoft-only property names, such as `X-MS-OL-DESIGN` and `X-MS-CARDPICTURE`. */
+const MS_PROPERTY_PREFIX = "X-MS-";
 
 const VCARD_VERSIONS = new Set<VCardVersion>(["2.1", "3.0", "4.0"]);
 
@@ -50,6 +61,12 @@ function quirksOf(entry: ParsedVCard): Set<VCardQuirk> {
     }
     if (property.name === "X-SAMSUNGADR") {
       found.add("samsung-adr");
+    }
+    if (property.parameters.some((parameter) => parameter.name === "CHARSET")) {
+      found.add("charset-parameter");
+    }
+    if (property.name.startsWith(MS_PROPERTY_PREFIX)) {
+      found.add("ms-outlook-properties");
     }
   }
 
@@ -100,8 +117,8 @@ function scoreEntry(entry: ParsedVCard, profile: VCardSourceProfile) {
   return score;
 }
 
-function winnerOf(entry: ParsedVCard): Exclude<VCardSourceId, "other"> | null {
-  let bestId: Exclude<VCardSourceId, "other"> | null = null;
+function winnerOf(entry: ParsedVCard): DetectableVCardSourceId | null {
+  let bestId: DetectableVCardSourceId | null = null;
   let bestScore = Number.NEGATIVE_INFINITY;
   let tied = false;
 
@@ -127,7 +144,7 @@ function winnerOf(entry: ParsedVCard): Exclude<VCardSourceId, "other"> | null {
 
 interface DetectVCardSourceResult {
   confidence: number;
-  source: VCardSourceId | null;
+  source: DetectableVCardSourceId | null;
 }
 
 /**
@@ -142,7 +159,7 @@ function detectVCardSource(parsed: ParsedVCard[]): DetectVCardSourceResult {
     return { confidence: 0, source: null };
   }
 
-  const wins = new Map<Exclude<VCardSourceId, "other">, number>();
+  const wins = new Map<DetectableVCardSourceId, number>();
   for (const entry of parsed) {
     const winner = winnerOf(entry);
     if (winner === null) {

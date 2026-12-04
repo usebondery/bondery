@@ -34,6 +34,10 @@
     "noCancel": "Nu, anula",
     "yesDelete": "Da, șterge"
   },
+  "dates": {
+    "withoutYear": "Fără an",
+    "withoutYearHint": "Ascunde anul pentru datele recurente, cum ar fi zilele de naștere"
+  },
   "errors": {
     "api": {
       "account": "Format foto cont nevalid.",
@@ -125,10 +129,14 @@
       "import": "Eșec la importul vCard.",
       "import_bondery_failed": "Importul tău nu s-a terminat. Încearcă din nou.",
       "import_bondery_invalid": "Fișierul nu este un export Bondery valid. Descarcă unul din Setări, apoi încearcă din nou.",
+      "import_csv_unrecognized": "Acest fișier CSV nu este un export de contacte din Outlook pe care Bondery îl poate citi. În Outlook pe web, deschide „Persoane”, fă clic pe „Exportă contactele” și încarcă fișierul respectiv.",
       "import_failed": "Eșec la import.",
+      "import_file_invalid": "Nu am putut citi acest fișier. Exportă din nou contactele, apoi încarcă fișierul nou.",
+      "import_file_kinds_mixed": "Încarcă un singur tip de fișier odată. Importă separat fișierele vCard și fișierele CSV.",
       "import_instagram_failed": "Eșec la importul Instagram.",
       "import_linkedin_failed": "Eșec la importul LinkedIn.",
-      "import_vcard_failed": "Eșec la importul vCard.",
+      "import_row_limit_exceeded": "Acest fișier CSV are peste 20.000 de rânduri. Împarte-l în fișiere mai mici, apoi importă-le unul câte unul.",
+      "import_vcard_failed": "Importul tău nu s-a terminat. Încearcă din nou.",
       "important": "Dată importantă duplicată.",
       "important_date_duplicate": "Dată importantă duplicată.",
       "interaction": "Nu s-a putut actualiza interacțiunea.",

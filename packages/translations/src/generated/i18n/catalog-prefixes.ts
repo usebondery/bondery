@@ -10,7 +10,7 @@ export type AppNavigationPrefix = never;
 
 export type CommandPalettePrefix = never;
 
-export type CommonPrefix = "a11y" | "actions" | "app" | "confirm" | "errors" | "errors.api" | "errors.auth" | "feedback";
+export type CommonPrefix = "a11y" | "actions" | "app" | "confirm" | "dates" | "errors" | "errors.api" | "errors.auth" | "feedback";
 
 export type ContactActionMenuPrefix = never;
 
@@ -128,7 +128,7 @@ export type PersonTabsPrefix = never;
 
 export type ReminderDigestEmailPrefix = "dateTypes";
 
-export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "CardDav" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.ThunderbirdImport" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
+export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "CardDav" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.ThunderbirdImport" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.outlook" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "DataManagement.VCardImport.Sources.seznam" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
 
 export type ShareContactEmailBodyPrefix = "labels";
 

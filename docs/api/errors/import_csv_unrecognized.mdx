@@ -1,0 +1,33 @@
+---
+title: import_csv_unrecognized
+description: "The CSV is not an Outlook contacts export that Bondery can read. Export the contacts from Outlook on the web (People, Export contacts) and upload that file."
+last_updated: 2026-12-04
+---
+
+## When this happens
+
+The uploaded CSV does not have the column headings of an Outlook contacts export. Typical causes: the file came from another app; classic Outlook wrote the headings in its display language; or someone edited or removed the header row. Only the Outlook contacts CSV is read, and only with English headings. Outlook on the web writes English headings in every display language. Nothing is written when this error is returned.
+
+## What your integration should do
+
+Do not retry the same bytes. Ask the user to open People in Outlook on the web, click Export contacts, and upload the new file. A CSV from another app is not read: use the `.vcf` export of that app instead.
+
+## What end users should see
+
+Show `common.errors.api.import_csv_unrecognized`. Never show the API `message` field.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `invalid_request_error` |
+| **HTTP status** | 400 |
+| **code** | `import_csv_unrecognized` |
+| **doc_url** | `/docs/api/errors/import_csv_unrecognized` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/import/outlook-csv/index.ts`
+- `apps/api/src/lib/import/outlook-csv/columns.ts`

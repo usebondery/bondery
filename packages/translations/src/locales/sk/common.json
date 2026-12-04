@@ -34,6 +34,10 @@
     "noCancel": "Nie, zrušiť",
     "yesDelete": "Áno, zmazať"
   },
+  "dates": {
+    "withoutYear": "Bez uvedenia roka",
+    "withoutYearHint": "Skryje rok pri opakujúcich sa dátumoch, ako sú narodeniny"
+  },
   "errors": {
     "api": {
       "account": "Fotografia účtu má neplatný formát.",
@@ -125,10 +129,14 @@
       "import": "Import vCard zlyhal.",
       "import_bondery_failed": "Váš import sa nepodarilo dokončiť. Skúste to znova.",
       "import_bondery_invalid": "Toto nie je platný export z Bondery. Stiahnite ho v Nastaveniach a skúste to znova.",
+      "import_csv_unrecognized": "Tento súbor CSV nie je exportom kontaktov z Outlooku, ktorý Bondery dokáže prečítať. V Outlooku na webe otvorte časť Ľudia, kliknite na Exportovať kontakty a nahrajte tento súbor.",
       "import_failed": "Import zlyhal.",
+      "import_file_invalid": "Tento súbor sa nepodarilo prečítať. Exportujte svoje kontakty znova a potom nahrajte nový súbor.",
+      "import_file_kinds_mixed": "Nahrávajte vždy len jeden typ súboru. Súbory vCard a súbory CSV importujte samostatne.",
       "import_instagram_failed": "Import z Instagramu zlyhal.",
       "import_linkedin_failed": "Import z LinkedInu zlyhal.",
-      "import_vcard_failed": "Import vCard zlyhal.",
+      "import_row_limit_exceeded": "Tento súbor CSV obsahuje viac ako 20 000 riadkov. Rozdeľte ho na menšie súbory a potom ich importujte jeden po druhom.",
+      "import_vcard_failed": "Váš import sa nepodarilo dokončiť. Skúste to znova.",
       "important": "Dôležitý dátum je duplicitný.",
       "important_date_duplicate": "Dôležitý dátum je duplicitný.",
       "interaction": "Interakciu sa nepodarilo aktualizovať.",

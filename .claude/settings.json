@@ -15,7 +15,7 @@
       {
         "hooks": [
           {
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/check/claude-stop-hook.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/check/agent-stop-hook.mjs\" --product claude",
             "timeout": 600,
             "type": "command"
           }

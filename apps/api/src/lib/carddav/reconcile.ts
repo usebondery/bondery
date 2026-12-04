@@ -27,7 +27,7 @@ interface ReconcileOptions {
   /**
    * Persons one call may fold in, for a rebuild and for incremental work alike. It also caps
    * the persons per transaction. A rebuild keeps its cursor on the address-book row, so the next
-   * call continues it. Default: no limit.
+   * call continues it. Default: one chunk (`reconcileChunkSize`).
    */
   maxPersons?: number;
 }
@@ -112,20 +112,6 @@ async function lockAddressBookForWrite(
     // The timeout covers only the wait for this lock.
     await tx.$executeRaw`SELECT set_config('lock_timeout', '0', true)`;
   }
-}
-
-/** Reads the book row the caller already holds. */
-async function readHeldBook(tx: PrismaClient, userId: string): Promise<LockedBook> {
-  const [row] = await tx.$queryRaw<LockedBookRow[]>`
-    SELECT id, revision, reconciled_through, projection_version, rebuild_head,
-           rebuild_after_person_id::text AS rebuild_after_person_id
-    FROM carddav_address_books
-    WHERE user_id = ${userId}::uuid
-  `;
-  if (!row) {
-    throw new Error(`Address book of user ${userId} vanished while locked`);
-  }
-  return toLockedBook(row);
 }
 
 function toLockedBook(row: LockedBookRow): LockedBook {
@@ -283,32 +269,6 @@ async function runChunk(userId: string, chunkLimit: number): Promise<ChunkOutcom
 }
 
 /**
- * Folds every pending change into the cards, inside the caller's transaction. The caller holds
- * the address-book lock (`lockAddressBookForWrite`), so the card ETags are current when it
- * checks a precondition. Run `reconcileUntilDone` before the transaction opens, so this call
- * finds little to do.
- *
- * @returns The book row after the fold. Its revision is the base for the next card write.
- */
-async function reconcileLocked(
-  tx: PrismaClient,
-  userId: string,
-  book: LockedBook,
-): Promise<LockedBook> {
-  let current = book;
-  for (;;) {
-    const outcome =
-      current.projectionVersion < CARDDAV_PROJECTION_VERSION
-        ? await rebuildChunk(tx, userId, current, CARDDAV_LIMITS.reconcileChunkSize)
-        : await incrementalChunk(tx, userId, current, CARDDAV_LIMITS.reconcileChunkSize);
-    if (outcome.kind === "done") {
-      return current;
-    }
-    current = await readHeldBook(tx, userId);
-  }
-}
-
-/**
  * Folds the change log into the user's cards. Safe to call on every DAV request.
  *
  * - Returns `done: false` at once when another reconcile holds the address-book lock. The
@@ -329,7 +289,7 @@ async function reconcileAddressBook(
     1,
     Math.min(maxPersons ?? CARDDAV_LIMITS.reconcileChunkSize, CARDDAV_LIMITS.reconcileChunkSize),
   );
-  let budget = maxPersons ?? Number.POSITIVE_INFINITY;
+  let budget = maxPersons ?? chunkLimit;
 
   // A plain read first, so the common case is one cheap select.
   if (!(await getAddressBookState(userId))) {
@@ -359,5 +319,4 @@ export {
   nextPersonIds,
   readHeadSequence,
   reconcileAddressBook,
-  reconcileLocked,
 };

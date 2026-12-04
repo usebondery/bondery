@@ -21,8 +21,10 @@ Also see [mobile/forms.md](./mobile/forms.md) (technical RHF patterns for mobile
 | [api-errors-display.md](./common/api-errors-display.md)                 | Client error notifications                                       |
 | [agent-interfaces.md](./common/agent-interfaces.md)                     | Agent tool errors: WHAT/WHY/HOW, doc link, bug-report channel    |
 | [avatars.md](./common/avatars.md)                                       | Contact photos, initials fallback                                |
+| [links.md](./common/links.md)                                           | New-tab links: `ExternalLink`, `AnchorLink`, `newTabLabel`       |
 | [empty-states.md](./common/empty-states.md)                             | Zero data, no results — what happened + what to do               |
 | [loading-states.md](./common/loading-states.md)                         | Skeletons vs inline loaders                                      |
+| [layout-stability.md](./common/layout-stability.md)                     | Toggles, counts, and loading labels must not move siblings       |
 | [lists-and-selection.md](./common/lists-and-selection.md)               | Searchable lists, selection, bulk actions, pagination, load more |
 | [search-and-discovery.md](./common/search-and-discovery.md)             | Find principles (in-page vs global)                              |
 | [ux-writing.md](./common/ux-writing.md)                                 | Voice, errors, empty copy, destructive confirms                  |

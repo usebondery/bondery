@@ -46,6 +46,8 @@ The import tiles in Settings → Data management show the contacts app each file
 - `ios-contacts.svg`: the iOS Contacts app icon, from Wikimedia Commons (`Contacts iOS.svg`) by Chabe01, licensed CC BY-SA 4.0. The file is unchanged. iOS and iPhone are trademarks of Apple Inc. Bondery is not affiliated with or endorsed by Apple.
 - `instagram.svg`: the Instagram app icon, from dashboardicons.com (homarr-labs/dashboard-icons). Instagram is a trademark of Meta Platforms, Inc. Bondery is not affiliated with or endorsed by Meta.
 - `linkedin-app.svg`: the LinkedIn app icon, from selfh.st/icons, licensed CC BY 4.0 (Icons by selfh.st/icons). `linkedin.svg` is the glyph tile used for connected accounts; `linkedinapp` is this app icon, used by the LinkedIn import tile. LinkedIn is a trademark of LinkedIn Corporation. Bondery is not affiliated with or endorsed by LinkedIn.
+- `microsoft-outlook.svg`: the Microsoft Outlook app icon, from dashboardicons.com (homarr-labs/dashboard-icons). Microsoft and Outlook are trademarks of the Microsoft group of companies. Bondery is not affiliated with or endorsed by Microsoft. The artwork is unchanged.
+- `seznam.svg`: the Seznam.cz mark, from dashboardicons.com (homarr-labs/dashboard-icons). Seznam is a trademark of Seznam.cz, a.s. Bondery is not affiliated with or endorsed by Seznam.cz. The artwork is unchanged.
 
 Use an icon only to name the contacts app it stands for.
 

@@ -34,6 +34,10 @@
     "noCancel": "Ei, tühista",
     "yesDelete": "Jah, kustuta"
   },
+  "dates": {
+    "withoutYear": "Ilma aastanumbrita",
+    "withoutYearHint": "Peidab aasta korduvate kuupäevade puhul, nagu sünnipäevad"
+  },
   "errors": {
     "api": {
       "account": "Profiilipildi vorming on vigane.",
@@ -125,10 +129,14 @@
       "import": "vCardi importimine ei õnnestunud.",
       "import_bondery_failed": "Import ei lõppenud. Proovi uuesti.",
       "import_bondery_invalid": "See pole kehtiv Bondery eksport. Laadi üks alla Seadetest ja proovi uuesti.",
+      "import_csv_unrecognized": "See CSV-fail ei ole Outlooki kontaktide eksport, mida Bondery suudab lugeda. Ava Outlookis veebis jaotis „Inimesed”, klõpsa nuppu „Ekspordi kontaktid” ja laadi see fail üles.",
       "import_failed": "Importimine ei õnnestunud.",
+      "import_file_invalid": "Me ei suutnud seda faili lugeda. Ekspordi oma kontaktid uuesti ja laadi seejärel uus fail üles.",
+      "import_file_kinds_mixed": "Laadi üles korraga ainult üht liiki faile. Impordi vCard-failid ja CSV-failid eraldi.",
       "import_instagram_failed": "Instagrami import ei õnnestunud.",
       "import_linkedin_failed": "LinkedIni import ei õnnestunud.",
-      "import_vcard_failed": "vCardi importimine ei õnnestunud.",
+      "import_row_limit_exceeded": "Selles CSV-failis on üle 20 000 rea. Jaga see väiksemateks failideks ja impordi need seejärel ükshaaval.",
+      "import_vcard_failed": "Import ei lõppenud. Proovi uuesti.",
       "important": "Selline oluline kuupäev on juba olemas.",
       "important_date_duplicate": "Selline oluline kuupäev on juba olemas.",
       "interaction": "Suhtluse uuendamine ei õnnestunud.",

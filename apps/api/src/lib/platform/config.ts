@@ -2,12 +2,10 @@
  * Shared configuration for the API server
  */
 
-import { AVATAR_UPLOAD as SCHEMA_AVATAR_UPLOAD } from "@bondery/schemas";
+import { IMPORT_UPLOAD_MAX_BYTES, AVATAR_UPLOAD as SCHEMA_AVATAR_UPLOAD } from "@bondery/schemas";
 
 /** Global multipart ceiling. `scripts/check/check-input-safety.mjs` keeps it small. */
 const DEFAULT_UPLOAD_MIB = 5;
-/** Cap for the import routes that accept an export file or an archive. */
-const LARGE_IMPORT_MIB = 100;
 
 /**
  * Magic-byte signatures for allowed image formats.
@@ -59,13 +57,13 @@ export const BYTES_PER_MIB = BYTES_PER_KIB * BYTES_PER_KIB;
  * `scripts/check/check-input-safety.mjs` fails CI on a multipart call without a cap.
  */
 export const UPLOAD_LIMITS = {
-  bonderyExport: LARGE_IMPORT_MIB * BYTES_PER_MIB,
+  bonderyExport: IMPORT_UPLOAD_MAX_BYTES,
   default: DEFAULT_UPLOAD_MIB * BYTES_PER_MIB,
   image: AVATAR_UPLOAD.maxFileSize,
-  instagramExport: LARGE_IMPORT_MIB * BYTES_PER_MIB,
-  linkedinCsv: LARGE_IMPORT_MIB * BYTES_PER_MIB,
-  thunderbirdCsv: LARGE_IMPORT_MIB * BYTES_PER_MIB,
-  vcard: LARGE_IMPORT_MIB * BYTES_PER_MIB,
+  instagramExport: IMPORT_UPLOAD_MAX_BYTES,
+  linkedinCsv: IMPORT_UPLOAD_MAX_BYTES,
+  thunderbirdCsv: IMPORT_UPLOAD_MAX_BYTES,
+  vcard: IMPORT_UPLOAD_MAX_BYTES,
 } as const;
 
 /**

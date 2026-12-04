@@ -8,6 +8,7 @@
   },
   "description": "Shared runtime utilities and form normalization pipelines for Bondery. Depends on @bondery/schemas.",
   "devDependencies": {
+    "@bondery/test-fixtures": "workspace:*",
     "@bondery/typescript-config": "workspace:*",
     "@types/node": "^26.1.2",
     "dotenv": "^18.0.5",
@@ -51,6 +52,12 @@
       "import": "./dist/contact/index.js",
       "node": "./dist/contact/index.js",
       "types": "./src/contact/index.ts"
+    },
+    "./contact-file": {
+      "default": "./dist/contact-file/index.js",
+      "import": "./dist/contact-file/index.js",
+      "node": "./dist/contact-file/index.js",
+      "types": "./src/contact-file/index.ts"
     },
     "./date": {
       "default": "./dist/date/index.js",
@@ -346,6 +353,18 @@
       "node": "./dist/cli/logger.js",
       "types": "./src/cli/logger.ts"
     },
+    "./contact-file/decode-contact-file-bytes": {
+      "default": "./dist/contact-file/decode-contact-file-bytes.js",
+      "import": "./dist/contact-file/decode-contact-file-bytes.js",
+      "node": "./dist/contact-file/decode-contact-file-bytes.js",
+      "types": "./src/contact-file/decode-contact-file-bytes.ts"
+    },
+    "./contact-file/decode-contact-file-bytes.test": {
+      "default": "./dist/contact-file/decode-contact-file-bytes.test.js",
+      "import": "./dist/contact-file/decode-contact-file-bytes.test.js",
+      "node": "./dist/contact-file/decode-contact-file-bytes.test.js",
+      "types": "./src/contact-file/decode-contact-file-bytes.test.ts"
+    },
     "./contact/channel-type-options": {
       "default": "./dist/contact/channel-type-options.js",
       "import": "./dist/contact/channel-type-options.js",
@@ -363,6 +382,18 @@
       "import": "./dist/contact/format-contact-name.test.js",
       "node": "./dist/contact/format-contact-name.test.js",
       "types": "./src/contact/format-contact-name.test.ts"
+    },
+    "./contact/looks-like-email": {
+      "default": "./dist/contact/looks-like-email.js",
+      "import": "./dist/contact/looks-like-email.js",
+      "node": "./dist/contact/looks-like-email.js",
+      "types": "./src/contact/looks-like-email.ts"
+    },
+    "./contact/looks-like-email.test": {
+      "default": "./dist/contact/looks-like-email.test.js",
+      "import": "./dist/contact/looks-like-email.test.js",
+      "node": "./dist/contact/looks-like-email.test.js",
+      "types": "./src/contact/looks-like-email.test.ts"
     },
     "./contact/merge-recommendations": {
       "default": "./dist/contact/merge-recommendations.js",
@@ -405,6 +436,30 @@
       "import": "./dist/date/format-user.test.js",
       "node": "./dist/date/format-user.test.js",
       "types": "./src/date/format-user.test.ts"
+    },
+    "./date/local-calendar-date": {
+      "default": "./dist/date/local-calendar-date.js",
+      "import": "./dist/date/local-calendar-date.js",
+      "node": "./dist/date/local-calendar-date.js",
+      "types": "./src/date/local-calendar-date.ts"
+    },
+    "./date/local-calendar-date.test": {
+      "default": "./dist/date/local-calendar-date.test.js",
+      "import": "./dist/date/local-calendar-date.test.js",
+      "node": "./dist/date/local-calendar-date.test.js",
+      "types": "./src/date/local-calendar-date.test.ts"
+    },
+    "./date/yearless": {
+      "default": "./dist/date/yearless.js",
+      "import": "./dist/date/yearless.js",
+      "node": "./dist/date/yearless.js",
+      "types": "./src/date/yearless.ts"
+    },
+    "./date/yearless.test": {
+      "default": "./dist/date/yearless.test.js",
+      "import": "./dist/date/yearless.test.js",
+      "node": "./dist/date/yearless.test.js",
+      "types": "./src/date/yearless.test.ts"
     },
     "./dev/mcp-inspector-cimd": {
       "default": "./dist/dev/mcp-inspector-cimd.js",
@@ -742,6 +797,12 @@
       "node": "./dist/name/name-utils.js",
       "types": "./src/name/name-utils.ts"
     },
+    "./name/name-utils.test": {
+      "default": "./dist/name/name-utils.test.js",
+      "import": "./dist/name/name-utils.test.js",
+      "node": "./dist/name/name-utils.test.js",
+      "types": "./src/name/name-utils.test.ts"
+    },
     "./notes/htmlToMarkdown": {
       "default": "./dist/notes/htmlToMarkdown.js",
       "import": "./dist/notes/htmlToMarkdown.js",
@@ -934,11 +995,29 @@
       "node": "./dist/socials/analyze-social-input.test.js",
       "types": "./src/socials/analyze-social-input.test.ts"
     },
+    "./socials/apply-web-page": {
+      "default": "./dist/socials/apply-web-page.js",
+      "import": "./dist/socials/apply-web-page.js",
+      "node": "./dist/socials/apply-web-page.js",
+      "types": "./src/socials/apply-web-page.ts"
+    },
+    "./socials/apply-web-page.test": {
+      "default": "./dist/socials/apply-web-page.test.js",
+      "import": "./dist/socials/apply-web-page.test.js",
+      "node": "./dist/socials/apply-web-page.test.js",
+      "types": "./src/socials/apply-web-page.test.ts"
+    },
     "./socials/normalize-website-url": {
       "default": "./dist/socials/normalize-website-url.js",
       "import": "./dist/socials/normalize-website-url.js",
       "node": "./dist/socials/normalize-website-url.js",
       "types": "./src/socials/normalize-website-url.ts"
+    },
+    "./socials/normalize-website-url.test": {
+      "default": "./dist/socials/normalize-website-url.test.js",
+      "import": "./dist/socials/normalize-website-url.test.js",
+      "node": "./dist/socials/normalize-website-url.test.js",
+      "types": "./src/socials/normalize-website-url.test.ts"
     },
     "./socials/social-brand-colors": {
       "default": "./dist/socials/social-brand-colors.js",

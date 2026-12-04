@@ -152,7 +152,7 @@ export const chatRoutes: AppRoutePlugin = async (fastify) => {
       });
 
       const tracker = createChatActivityTracker();
-      const result = runChatAgent(modelMessages, ctx, {
+      const result = await runChatAgent(modelMessages, ctx, {
         abortSignal: abortController.signal,
         apiKey,
         modelId: model,

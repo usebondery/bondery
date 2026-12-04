@@ -1,4 +1,5 @@
 import { SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
+import { decodeContactFileBytes, legacyCharsetForCountry } from "@bondery/helpers/contact-file";
 import {
   extractNameParts,
   normalizeNameCase,
@@ -11,7 +12,6 @@ import AdmZip from "adm-zip";
 import { parse as parseCsv } from "csv-parse/sync";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
 
-const UFEFF_PATTERN = /^\uFEFF/u;
 const HTTP_PROTOCOL_PATTERN = /^https?:\/\//iu;
 const QUERY_SUFFIX_PATTERN = /\?.*$/u;
 const HASH_SUFFIX_PATTERN = /#.*$/u;
@@ -40,7 +40,7 @@ type RawLinkedInCsvRow = {
 };
 
 function normalizeHeader(value: string): string {
-  return value.replace(UFEFF_PATTERN, "").trim();
+  return value.trim();
 }
 
 function normalizeNullableString(value: string | null | undefined): string | null {
@@ -133,7 +133,16 @@ function parseConnectedOn(value: string): string | null {
   return null;
 }
 
-function getConnectionsCsvContent(files: UploadFile[]): string {
+/**
+ * Finds `Connections.csv` in the upload, bare or inside the export ZIP, and decodes it with the
+ * shared contact-file decoder, so a file that is not UTF-8 keeps its letters. The decoder also
+ * removes a BOM. A CSV has no `CHARSET=`, so the user's country picks the code page when the
+ * bytes are not valid UTF-8.
+ */
+function getConnectionsCsvContent(files: UploadFile[], defaultCountry: string | null): string {
+  const decode = (bytes: Buffer): string =>
+    decodeContactFileBytes(bytes, { fallbackCharset: legacyCharsetForCountry(defaultCountry) })
+      .text;
   const zipFile = files.find((file) => file.fileName.toLowerCase().endsWith(".zip"));
 
   if (zipFile) {
@@ -149,7 +158,7 @@ function getConnectionsCsvContent(files: UploadFile[]): string {
       throw new Error("Connections.csv was not found in the ZIP file");
     }
 
-    return entry.getData().toString("utf8");
+    return decode(entry.getData());
   }
 
   const csvFile = files.find((file) => file.fileName.toLowerCase().endsWith("connections.csv"));
@@ -157,7 +166,7 @@ function getConnectionsCsvContent(files: UploadFile[]): string {
     throw new Error("Connections.csv was not found in uploaded files");
   }
 
-  return csvFile.content.toString("utf8");
+  return decode(csvFile.content);
 }
 
 function validateLinkedInHeaders(headers: string[]): void {
@@ -176,13 +185,11 @@ function validateLinkedInHeaders(headers: string[]): void {
 }
 
 function extractLinkedInCsvDataSection(csvContent: string): string {
-  const normalizedContent = csvContent.replace(UFEFF_PATTERN, "");
-  const lines = normalizedContent.split(R_N_PATTERN);
+  const lines = csvContent.split(R_N_PATTERN);
 
-  const headerIndex = lines.findIndex((line) => {
-    const normalizedLine = line.replace(UFEFF_PATTERN, "").trim().toLowerCase();
-    return normalizedLine === LINKEDIN_HEADER_SIGNATURE;
-  });
+  const headerIndex = lines.findIndex(
+    (line) => line.trim().toLowerCase() === LINKEDIN_HEADER_SIGNATURE,
+  );
 
   if (headerIndex < 0) {
     throw new Error(
@@ -193,17 +200,25 @@ function extractLinkedInCsvDataSection(csvContent: string): string {
   return lines.slice(headerIndex).join("\n");
 }
 
-export function parseLinkedInCsvUpload(files: UploadFile[]): LinkedInPreparedContact[] {
+/**
+ * Parses an uploaded LinkedIn `Connections.csv`, bare or inside the export ZIP.
+ *
+ * @param files Uploaded file buffers.
+ * @param defaultCountry ISO country that picks the code page for a CSV that is not UTF-8.
+ */
+export function parseLinkedInCsvUpload(
+  files: UploadFile[],
+  defaultCountry: string | null = null,
+): LinkedInPreparedContact[] {
   if (files.length === 0) {
     throw new Error("No files uploaded");
   }
 
-  const csvContent = getConnectionsCsvContent(files);
+  const csvContent = getConnectionsCsvContent(files, defaultCountry);
 
   const csvDataSection = extractLinkedInCsvDataSection(csvContent);
 
   const parsedRows = parseCsv(csvDataSection, {
-    bom: true,
     columns: true,
     skip_empty_lines: true,
     trim: true,

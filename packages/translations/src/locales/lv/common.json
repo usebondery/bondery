@@ -34,6 +34,10 @@
     "noCancel": "Nē, atcelt",
     "yesDelete": "Jā, dzēst"
   },
+  "dates": {
+    "withoutYear": "Bez gada norādes",
+    "withoutYearHint": "Paslēpj gadu atkārtojošos datumos, piemēram, dzimšanas dienās"
+  },
   "errors": {
     "api": {
       "account": "Konta fotoattēla formāts nav derīgs.",
@@ -125,10 +129,14 @@
       "import": "Importēt vcard neizdevās.",
       "import_bondery_failed": "Importēšana netika pabeigta. Mēģināt vēlreiz.",
       "import_bondery_invalid": "Šis nav derīgs Bondery eksports. Lejupielādē to no iestatījumiem un pēc tam mēģini vēlreiz.",
+      "import_csv_unrecognized": "Šis CSV fails nav Outlook kontaktu eksports, ko Bondery var nolasīt. Outlook tīmeklī atver sadaļu „Cilvēki”, noklikšķini uz „Eksportēt kontaktus” un augšupielādē šo failu.",
       "import_failed": "Importēšana neizdevās.",
+      "import_file_invalid": "Mēs nevarējām nolasīt šo failu. Vēlreiz eksportē savus kontaktus un pēc tam augšupielādē jauno failu.",
+      "import_file_kinds_mixed": "Vienlaikus augšupielādē tikai viena veida failus. vCard failus un CSV failus importē atsevišķi.",
       "import_instagram_failed": "Neizdevās importēt Instagram.",
       "import_linkedin_failed": "Importēt Linkedin neizdevās.",
-      "import_vcard_failed": "Importēt vcard neizdevās.",
+      "import_row_limit_exceeded": "Šajā CSV failā ir vairāk nekā 20 000 rindu. Sadali to mazākos failos un pēc tam importē tos pa vienam.",
+      "import_vcard_failed": "Importēšana netika pabeigta. Mēģināt vēlreiz.",
       "important": "Svarīga datuma dublikāts.",
       "important_date_duplicate": "Svarīga datuma dublikāts.",
       "interaction": "Mijiedarbības atjaunināšana neizdevās.",

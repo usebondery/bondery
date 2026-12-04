@@ -1,10 +1,10 @@
 "use client";
 
+import { toLocalCalendarDate } from "@bondery/helpers/date";
 import { Checkbox, Group, Loader, Text, TextInput } from "@mantine/core";
 import { IconGift } from "@tabler/icons-react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { useContactImportantDatesTranslations } from "@/lib/i18n/generated/hooks";
-import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { INPUT_MAX_LENGTHS } from "@/lib/platform/config";
 
 interface DateWithNotificationProps {
@@ -26,28 +26,6 @@ interface DateWithNotificationProps {
   title: string;
 }
 
-function normalizePickerDate(value: Date | string | null): Date | null {
-  if (!value) {
-    return null;
-  }
-
-  if (value instanceof Date) {
-    return new Date(value.getFullYear(), value.getMonth(), value.getDate());
-  }
-
-  const [year, month, day] = value.split("-").map(Number);
-  if (year && month && day) {
-    return new Date(year, month - 1, day);
-  }
-
-  const parsedDate = new Date(value);
-  if (Number.isNaN(parsedDate.getTime())) {
-    return null;
-  }
-
-  return new Date(parsedDate.getFullYear(), parsedDate.getMonth(), parsedDate.getDate());
-}
-
 export default function DateWithNotification({
   title,
   dateLabel = "Date",
@@ -67,7 +45,6 @@ export default function DateWithNotification({
   notifyLabel,
 }: DateWithNotificationProps) {
   const t = useContactImportantDatesTranslations();
-  const formatter = useDateFormatter();
   const dateFieldName = fieldPrefix ? `${fieldPrefix}-date` : "date";
   const nameFieldName = fieldPrefix ? `${fieldPrefix}-name` : "name";
 
@@ -94,13 +71,12 @@ export default function DateWithNotification({
           leftSection={<IconGift size={18} />}
           maxDate={new Date()}
           onBlur={() => onBlur?.(dateFieldName)}
-          onChange={(value) => onDateChange(normalizePickerDate(value as Date | string | null))}
+          onChange={(value) => onDateChange(toLocalCalendarDate(value as Date | string | null))}
           onFocus={() => onFocus?.(dateFieldName)}
           placeholder={dateLabel}
           rightSection={saving && focusedField === dateFieldName ? <Loader size="xs" /> : null}
           style={{ flex: showNameInput ? 1 : 2 }}
           value={dateValue}
-          valueFormat={formatter.dateInputValueFormat({ withYear: true })}
         />
         {showNameInput ? (
           <TextInput

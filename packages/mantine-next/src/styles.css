@@ -407,6 +407,24 @@ button:active .card-press-effect {
   flex-shrink: 0;
 }
 
+.presetsButton:has([data-preset-disabled]) {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.presetsButton:has([data-preset-disabled]):hover,
+.presetsButton:has([data-preset-disabled]):active {
+  background-color: transparent;
+  filter: none;
+  transform: none;
+}
+
+.omitYearCheckbox {
+  padding-inline: var(--mantine-spacing-sm);
+  padding-bottom: var(--mantine-spacing-sm);
+}
+
 .presetsButton {
   display: flex;
   align-self: stretch;

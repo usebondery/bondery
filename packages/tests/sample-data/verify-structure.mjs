@@ -7,6 +7,7 @@
  *   node packages/tests/sample-data/verify-structure.mjs vcf <source.vcf> <fixture.vcf>
  *   node packages/tests/sample-data/verify-structure.mjs instagram <source.zip> <fixture.zip>
  *   node packages/tests/sample-data/verify-structure.mjs thunderbird <source.csv> <fixture.csv>
+ *   node packages/tests/sample-data/verify-structure.mjs outlook-csv <source.csv> <fixture.csv>
  *
  * Structure means the skeleton a parser sees: line count, line endings, property names and order,
  * parameter lists, the field count of structured values, the fold count, and a photo's payload
@@ -24,9 +25,14 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { occupancyMask, parseCsv } from "./csv.mjs";
+import { readTextFile } from "./encoding.mjs";
 
 /** Properties that identify the exporting application, not the person. */
-const UNCHANGED_PROPERTIES = new Set(["BEGIN", "END", "PRODID", "VERSION"]);
+const UNCHANGED_PROPERTIES = new Set(["BEGIN", "END", "PRODID", "REV", "VERSION"]);
+/** Outlook's layout and flag properties. The anonymizer keeps them whole. */
+const UNCHANGED_PROPERTY_PREFIX = "X-MS-OL-";
+/** Properties that hold a base64 image. */
+const PHOTO_PROPERTIES = new Set(["PHOTO", "X-MS-CARDPICTURE"]);
 
 const LINE_BREAK = /\r?\n/u;
 const CRLF = "\r\n";
@@ -168,7 +174,10 @@ function checkValuesNotCarriedOver(sourceText, fixtureText) {
   const fixtureProperties = logicalProperties(fixtureText).filter((item) => item.name !== "");
 
   sourceProperties.forEach((property, index) => {
-    if (UNCHANGED_PROPERTIES.has(property.name)) {
+    if (
+      UNCHANGED_PROPERTIES.has(property.name) ||
+      property.name.startsWith(UNCHANGED_PROPERTY_PREFIX)
+    ) {
       return;
     }
     const counterpart = fixtureProperties[index];
@@ -180,8 +189,8 @@ function checkValuesNotCarriedOver(sourceText, fixtureText) {
       fail(`${property.name}: source value survived unchanged`);
     }
     // A photo is a base64 payload, so its byte size is part of the structure.
-    if (property.name === "PHOTO" && fixtureValue.length !== property.value.length) {
-      fail(`PHOTO: payload length ${property.value.length} -> ${fixtureValue.length}`);
+    if (PHOTO_PROPERTIES.has(property.name) && fixtureValue.length !== property.value.length) {
+      fail(`${property.name}: payload length ${property.value.length} -> ${fixtureValue.length}`);
     }
   });
 }
@@ -258,9 +267,13 @@ function checkInstagramShapes(source, fixture) {
   }
 }
 
-function checkThunderbird(sourceText, fixtureText, { structureOnly = false } = {}) {
+function checkCsv(sourceText, fixtureText, { structureOnly = false } = {}) {
   const source = parseCsv(sourceText);
   const fixture = parseCsv(fixtureText);
+
+  if (source.byteOrderMark !== fixture.byteOrderMark) {
+    fail(`byte-order mark: source ${source.byteOrderMark}, fixture ${fixture.byteOrderMark}`);
+  }
 
   const sourceCrlf = sourceText.includes(CRLF);
   if (sourceCrlf !== fixtureText.includes(CRLF)) {
@@ -315,7 +328,7 @@ async function main() {
   const [kind, sourcePath, fixturePath, ...flags] = process.argv.slice(2);
   if (!kind || !sourcePath || !fixturePath) {
     console.error(
-      "Usage: verify-structure.mjs <vcf|instagram|thunderbird> <source> <fixture> [--structure-only]",
+      "Usage: verify-structure.mjs <vcf|instagram|thunderbird|outlook-csv> <source> <fixture> [--structure-only]",
     );
     process.exitCode = 2;
     return;
@@ -323,15 +336,21 @@ async function main() {
 
   const structureOnly = flags.includes("--structure-only");
   if (kind === "vcf") {
-    checkVcf(await readFile(sourcePath, "utf8"), await readFile(fixturePath, "utf8"), {
-      structureOnly,
-    });
+    const source = await readTextFile(sourcePath);
+    const fixture = await readTextFile(fixturePath);
+    if (source.charset !== fixture.charset) {
+      fail(`charset: source ${source.charset}, fixture ${fixture.charset}`);
+    }
+    checkVcf(source.text, fixture.text, { structureOnly });
   } else if (kind === "instagram") {
     await checkInstagram(sourcePath, fixturePath);
-  } else if (kind === "thunderbird") {
-    checkThunderbird(await readFile(sourcePath, "utf8"), await readFile(fixturePath, "utf8"), {
-      structureOnly,
-    });
+  } else if (kind === "thunderbird" || kind === "outlook-csv") {
+    const source = await readTextFile(sourcePath);
+    const fixture = await readTextFile(fixturePath);
+    if (source.charset !== fixture.charset) {
+      fail(`charset: source ${source.charset}, fixture ${fixture.charset}`);
+    }
+    checkCsv(source.text, fixture.text, { structureOnly });
   } else {
     throw new Error(`Unknown kind: ${kind}`);
   }

@@ -221,6 +221,13 @@ export interface ThunderbirdParseResponse {
 
 export interface VCardImportCommitRequest {
   contacts: VCardPreparedContact[];
+  /** Contact app of the file. It picks the default import group. Omitted means the generic group. */
+  source?: VCardSourceId;
+}
+
+/** The Thunderbird commit has one group, so unlike the vCard commit it takes no `source`. */
+export interface ThunderbirdImportCommitRequest {
+  contacts: VCardPreparedContact[];
 }
 
 export interface VCardImportCommitResponse {

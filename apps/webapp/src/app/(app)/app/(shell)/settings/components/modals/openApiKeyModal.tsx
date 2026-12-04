@@ -2,16 +2,18 @@
 
 import { docHref } from "@bondery/helpers";
 import {
+  AnchorLink,
   CodeBlock,
   CopyableInput,
   DescribedSelect,
   errorNotificationTemplate,
+  hrefAssert,
   ModalFooter,
   ModalTitle,
 } from "@bondery/mantine-next";
 import type { ApiKeyCreated, ApiKeyPermission } from "@bondery/schemas";
 import { API_KEY_LIMITS } from "@bondery/schemas";
-import { Alert, Anchor, Stack, Text, TextInput } from "@mantine/core";
+import { Alert, Stack, Text, TextInput } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { IconAlertTriangle, IconKey } from "@tabler/icons-react";
@@ -153,9 +155,9 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
           copyLabel={t("CopyButton")}
           platforms={testCommands}
         />
-        <Anchor href={docsUrl} rel="noopener noreferrer" size="sm" target="_blank">
+        <AnchorLink href={hrefAssert(docsUrl)} size="sm" target="_blank">
           {t("LearnMoreApiDocs")}
-        </Anchor>
+        </AnchorLink>
       </Stack>
 
       <ModalFooter actionLabel={t("DoneButton")} onAction={handleDone} />

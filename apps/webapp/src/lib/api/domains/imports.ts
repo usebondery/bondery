@@ -6,6 +6,7 @@ import type {
   LinkedInImportCommitRequest,
   LinkedInImportCommitResponse,
   LinkedInParseResponse,
+  ThunderbirdImportCommitRequest,
   ThunderbirdParseResponse,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
@@ -43,7 +44,7 @@ export async function parseThunderbirdImport(
 }
 
 export async function commitThunderbirdImport(
-  body: VCardImportCommitRequest,
+  body: ThunderbirdImportCommitRequest,
 ): Promise<VCardImportCommitResponse> {
   return clientApiJson<VCardImportCommitResponse>(
     `${API_ROUTES.CONTACTS_IMPORT_THUNDERBIRD}/commit`,

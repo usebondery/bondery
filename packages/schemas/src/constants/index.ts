@@ -62,6 +62,15 @@ export const AVATAR_UPLOAD = {
   maxFileSizeMB: AVATAR_MAX_MIB,
 } as const;
 
+/**
+ * Largest file an import accepts, in MiB: an export file, an archive, a CSV or a vCard.
+ * The API caps every import upload with it and every webapp import dropzone and message reads the
+ * same number, so the two cannot disagree.
+ */
+export const IMPORT_UPLOAD_MAX_MIB = 100;
+
+export const IMPORT_UPLOAD_MAX_BYTES = IMPORT_UPLOAD_MAX_MIB * BYTES_PER_MIB;
+
 export const API_KEY_LIMITS = {
   labelMaxLength: 100,
   maxPerUser: 5,
