@@ -9,7 +9,7 @@ import {
   UnstyledButton,
   useCombobox,
 } from "@mantine/core";
-import { IconChevronDown, IconX } from "@tabler/icons-react";
+import { IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
 import { type ReactElement, type ReactNode, useEffect, useRef } from "react";
 import Link, { hrefAssert } from "#nextjs/nextLink.js";
 import { PersonAvatarTooltip } from "#nextjs/PersonAvatar/PersonAvatarTooltip.js";
@@ -304,6 +304,7 @@ function PersonChip({
       <Combobox.Dropdown data-composed>
         <Combobox.Search
           autoFocus
+          leftSection={<IconSearch size={16} />}
           loading={isFirstPageSearching}
           onChange={(event) => {
             setQuery(event.currentTarget.value);

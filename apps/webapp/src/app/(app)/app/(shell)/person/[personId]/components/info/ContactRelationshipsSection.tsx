@@ -1,6 +1,7 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
+import { filterBySearchQuery } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
 import { ActionIconButton, type PeoplePickerOnSearch, PersonChip } from "@bondery/mantine-next";
 import type {
@@ -8,11 +9,16 @@ import type {
   ContactRelationshipWithPeople,
   RelationshipType,
 } from "@bondery/schemas";
-import { Card, Group, Select, Stack, Text, Tooltip } from "@mantine/core";
+import { Card, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
+import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
+import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
-import { usePersonRelationshipsTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useCommonTranslations,
+  usePersonRelationshipsTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { DEBOUNCE_MS, RELATIONSHIP_TYPE_OPTIONS } from "@/lib/platform/config";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 
@@ -124,6 +130,7 @@ function RelationshipCardRow({
   onSearch,
   searchDebounceMs,
 }: RelationshipCardRowProps) {
+  const tCommon = useCommonTranslations();
   const [relationshipType, setRelationshipType] = useState<RelationshipType | null>(
     nonEmpty(initialRelationshipType) ?? null,
   );
@@ -269,23 +276,49 @@ function RelationshipCardRow({
           {isLabel}
         </Text>
 
-        <Select
-          clearable={mode === "create"}
-          data={relationshipTypeOptions}
+        <SearchableComboboxPicker
+          ariaLabel={relationshipTypePlaceholder}
           disabled={isSubmitting || isAutoCreating}
-          onChange={(value) => {
-            const nextType = value as RelationshipType | null;
+          dropdownWidth={220}
+          onChange={(next) => {
+            const nextType = next as RelationshipType;
             setRelationshipType(nextType);
 
-            if (mode === "edit" && onUpdate && nextType && relatedPersonId) {
+            if (mode === "edit" && onUpdate && relatedPersonId) {
               detachPromise(onUpdate(nextType, relatedPersonId));
             }
 
             detachPromise(maybeCreate(nextType, relatedPersonId));
           }}
-          placeholder={relationshipTypePlaceholder}
-          searchable
-          value={relationshipType}
+          renderOptions={({ query, selectedValue }) =>
+            filterBySearchQuery(relationshipTypeOptions, query, (option) => [option.label]).map(
+              (option) => (
+                <SearchableComboboxPickerOption
+                  isSelected={option.value === selectedValue}
+                  key={option.value}
+                  main={option.label}
+                  value={option.value}
+                />
+              ),
+            )
+          }
+          searchPlaceholder={tCommon("actions.search")}
+          size="sm"
+          targetFallback={
+            <Text c="dimmed" size="sm">
+              {relationshipTypePlaceholder}
+            </Text>
+          }
+          targetItem={
+            relationshipType
+              ? {
+                  main:
+                    relationshipTypeOptions.find((option) => option.value === relationshipType)
+                      ?.label ?? relationshipType,
+                }
+              : undefined
+          }
+          value={relationshipType ?? ""}
         />
 
         <Text c="dimmed" size="sm">

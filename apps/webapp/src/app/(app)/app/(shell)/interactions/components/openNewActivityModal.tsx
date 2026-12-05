@@ -4,7 +4,6 @@
 import { getUserFacingError } from "@bondery/helpers/api";
 import { formatLocalCalendarDate, parseLocalCalendarDate } from "@bondery/helpers/date";
 import {
-  DescribedSelect,
   errorNotificationTemplate,
   ModalFooter,
   ModalTitle,
@@ -25,6 +24,7 @@ import { notifications } from "@mantine/notifications";
 import { IconCalendarPlus, IconCheck } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
+import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { captureEvent } from "@/lib/analytics/client";
 import { ACTIVITY_TYPE_OPTIONS, getActivityTypeConfig } from "@/lib/contacts/activityTypes";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
@@ -244,12 +244,12 @@ function NewActivityForm({
   const activityTypeSelectOptions = ACTIVITY_TYPE_OPTIONS.map((type) => {
     const typeConfig = getActivityTypeConfig(type);
     return {
-      label: getInteractionTypeLabel(type),
-      leftSection: (
+      icon: (
         <Avatar color={typeConfig.color} radius="xl" size={20}>
           {typeConfig.emoji}
         </Avatar>
       ),
+      label: getInteractionTypeLabel(type),
       value: type,
     };
   });
@@ -403,14 +403,14 @@ function NewActivityForm({
               {...form.getInputProps("date")}
               w="100%"
             />
-            <DescribedSelect
-              allowDeselect={false}
-              data={activityTypeSelectOptions}
+            <SearchableOptionSelect
+              ariaLabel={t("Type")}
               disabled={isBlocking}
+              onChange={(value) => form.setFieldValue("type", value)}
+              options={activityTypeSelectOptions}
               placeholder={t("Type")}
-              {...form.getInputProps("type")}
+              style={{ width: "100%" }}
               value={form.values.type}
-              w="100%"
             />
           </SimpleGrid>
         </Flex>

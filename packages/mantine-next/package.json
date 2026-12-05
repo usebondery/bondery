@@ -48,6 +48,12 @@
       "node": "./dist/BrandMark/index.js",
       "types": "./src/BrandMark/index.ts"
     },
+    "./Checkbox": {
+      "default": "./dist/Checkbox/index.js",
+      "import": "./dist/Checkbox/index.js",
+      "node": "./dist/Checkbox/index.js",
+      "types": "./src/Checkbox/index.ts"
+    },
     "./ClockTime": {
       "default": "./dist/ClockTime/index.js",
       "import": "./dist/ClockTime/index.js",
@@ -318,6 +324,18 @@
       "node": "./dist/BrandMark/BrandMark.js",
       "types": "./src/BrandMark/BrandMark.tsx"
     },
+    "./Checkbox/Checkbox": {
+      "default": "./dist/Checkbox/Checkbox.js",
+      "import": "./dist/Checkbox/Checkbox.js",
+      "node": "./dist/Checkbox/Checkbox.js",
+      "types": "./src/Checkbox/Checkbox.tsx"
+    },
+    "./Checkbox/checkbox.test": {
+      "default": "./dist/Checkbox/checkbox.test.js",
+      "import": "./dist/Checkbox/checkbox.test.js",
+      "node": "./dist/Checkbox/checkbox.test.js",
+      "types": "./src/Checkbox/checkbox.test.ts"
+    },
     "./ClockTime/ClockTime": {
       "default": "./dist/ClockTime/ClockTime.js",
       "import": "./dist/ClockTime/ClockTime.js",
@@ -456,11 +474,47 @@
       "node": "./dist/DataTable/types.js",
       "types": "./src/DataTable/types.ts"
     },
+    "./DatePickerWithPresets/DatePickerInputWithLeadingColumn": {
+      "default": "./dist/DatePickerWithPresets/DatePickerInputWithLeadingColumn.js",
+      "import": "./dist/DatePickerWithPresets/DatePickerInputWithLeadingColumn.js",
+      "node": "./dist/DatePickerWithPresets/DatePickerInputWithLeadingColumn.js",
+      "types": "./src/DatePickerWithPresets/DatePickerInputWithLeadingColumn.tsx"
+    },
     "./DatePickerWithPresets/DatePickerWithPresets": {
       "default": "./dist/DatePickerWithPresets/DatePickerWithPresets.js",
       "import": "./dist/DatePickerWithPresets/DatePickerWithPresets.js",
       "node": "./dist/DatePickerWithPresets/DatePickerWithPresets.js",
       "types": "./src/DatePickerWithPresets/DatePickerWithPresets.tsx"
+    },
+    "./DatePickerWithPresets/date-picker-presets": {
+      "default": "./dist/DatePickerWithPresets/date-picker-presets.js",
+      "import": "./dist/DatePickerWithPresets/date-picker-presets.js",
+      "node": "./dist/DatePickerWithPresets/date-picker-presets.js",
+      "types": "./src/DatePickerWithPresets/date-picker-presets.ts"
+    },
+    "./DatePickerWithPresets/date-picker-presets.test": {
+      "default": "./dist/DatePickerWithPresets/date-picker-presets.test.js",
+      "import": "./dist/DatePickerWithPresets/date-picker-presets.test.js",
+      "node": "./dist/DatePickerWithPresets/date-picker-presets.test.js",
+      "types": "./src/DatePickerWithPresets/date-picker-presets.test.ts"
+    },
+    "./DatePickerWithPresets/date-picker-value": {
+      "default": "./dist/DatePickerWithPresets/date-picker-value.js",
+      "import": "./dist/DatePickerWithPresets/date-picker-value.js",
+      "node": "./dist/DatePickerWithPresets/date-picker-value.js",
+      "types": "./src/DatePickerWithPresets/date-picker-value.ts"
+    },
+    "./DatePickerWithPresets/date-picker-value.test": {
+      "default": "./dist/DatePickerWithPresets/date-picker-value.test.js",
+      "import": "./dist/DatePickerWithPresets/date-picker-value.test.js",
+      "node": "./dist/DatePickerWithPresets/date-picker-value.test.js",
+      "types": "./src/DatePickerWithPresets/date-picker-value.test.ts"
+    },
+    "./DatePickerWithPresets/date-picker-with-presets.test": {
+      "default": "./dist/DatePickerWithPresets/date-picker-with-presets.test.js",
+      "import": "./dist/DatePickerWithPresets/date-picker-with-presets.test.js",
+      "node": "./dist/DatePickerWithPresets/date-picker-with-presets.test.js",
+      "types": "./src/DatePickerWithPresets/date-picker-with-presets.test.ts"
     },
     "./DescribedSelect/DescribedSelect": {
       "default": "./dist/DescribedSelect/DescribedSelect.js",

@@ -90,6 +90,12 @@
       "node": "./dist/carddav-text.js",
       "types": "./src/carddav-text.ts"
     },
+    "./carddav-text.test": {
+      "default": "./dist/carddav-text.test.js",
+      "import": "./dist/carddav-text.test.js",
+      "node": "./dist/carddav-text.test.js",
+      "types": "./src/carddav-text.test.ts"
+    },
     "./carddav.fixtures": {
       "default": "./dist/carddav.fixtures.js",
       "import": "./dist/carddav.fixtures.js",

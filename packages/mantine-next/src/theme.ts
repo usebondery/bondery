@@ -55,10 +55,10 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
       },
     },
     Checkbox: {
+      // The scale effect must sit on the input: that is the element our hover and press rules
+      // transform, so the transition belongs there too.
+      classNames: { input: "checkbox-scale-effect" },
       defaultProps: {
-        className: {
-          card: "checkbox-scale-effect",
-        },
         radius: "xl",
         size: "md",
       },

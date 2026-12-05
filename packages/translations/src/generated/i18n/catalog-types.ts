@@ -143,6 +143,7 @@ export type CommonCatalog = {
     retry: string;
     save: string;
     saveChanges: string;
+    search: string;
     select: string;
     viewContacts: string;
     viewMergedContact: string;

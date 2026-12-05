@@ -5,7 +5,6 @@ import {
   AnchorLink,
   CodeBlock,
   CopyableInput,
-  DescribedSelect,
   errorNotificationTemplate,
   hrefAssert,
   ModalFooter,
@@ -18,6 +17,7 @@ import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { IconAlertTriangle, IconKey } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
+import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
@@ -108,12 +108,11 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
           placeholder={t("LabelPlaceholder")}
           value={label}
         />
-        <DescribedSelect
-          allowDeselect={false}
-          data={permissionOptions}
+        <SearchableOptionSelect
           disabled={isBlocking}
           label={t("PermissionField")}
           onChange={(value) => setPermission(value as ApiKeyPermission)}
+          options={permissionOptions}
           value={permission}
         />
         <ModalFooter

@@ -2,7 +2,7 @@
 
 import { Combobox, Input, ScrollArea, Stack, Text, useCombobox } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 import {
   SearchableComboboxTargetItem,
@@ -26,8 +26,11 @@ export type SearchableComboboxPickerRenderOptionsContext = {
 
 export interface SearchableComboboxPickerProps {
   ariaLabel?: string;
+  className?: string;
   description?: ReactNode;
   disabled?: boolean;
+  /** Dropdown width. Defaults to the target width. */
+  dropdownWidth?: number | string;
   label?: ReactNode;
   loading?: boolean;
   onBlur?: (value: string) => void;
@@ -35,16 +38,20 @@ export interface SearchableComboboxPickerProps {
   onOptionSubmit?: (value: string) => void;
   renderOptions: (context: SearchableComboboxPickerRenderOptionsContext) => ReactNode;
   searchPlaceholder?: string;
+  size?: "xs" | "sm" | "md" | "lg";
+  style?: CSSProperties;
   targetFallback?: ReactNode;
   targetItem?: SearchableComboboxTargetItemProps;
-  targetLeftSection: ReactNode;
+  targetLeftSection?: ReactNode;
   value: string;
 }
 
 export function SearchableComboboxPicker({
   ariaLabel,
+  className,
   description,
   disabled = false,
+  dropdownWidth,
   label,
   loading = false,
   onBlur,
@@ -52,6 +59,8 @@ export function SearchableComboboxPicker({
   onOptionSubmit,
   renderOptions,
   searchPlaceholder,
+  size,
+  style,
   targetFallback,
   targetItem,
   targetLeftSection,
@@ -121,10 +130,14 @@ export function SearchableComboboxPicker({
     return null;
   };
   return (
-    <Stack gap={4}>
+    <Stack className={className} gap={4} style={style}>
       {resolveValue()}
       {resolveValue2()}
-      <Combobox onOptionSubmit={handleOptionSubmit} store={combobox}>
+      <Combobox
+        onOptionSubmit={handleOptionSubmit}
+        store={combobox}
+        {...(dropdownWidth !== undefined ? { width: dropdownWidth } : {})}
+      >
         <Combobox.Target>
           <Input
             aria-label={ariaLabel}
@@ -141,6 +154,7 @@ export function SearchableComboboxPicker({
             pointer
             rightSection={<Combobox.Chevron />}
             rightSectionPointerEvents="none"
+            size={size}
             styles={{
               input: {
                 borderColor: combobox.dropdownOpened

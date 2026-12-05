@@ -14,13 +14,17 @@ Store a calendar day as `YYYY-MM-DD` from the local year, month, and day. Use `f
 
 ## Optional year (important dates)
 
-Only important dates may omit the year. Pass `omitYear` on `DatePickerWithPresets`. The dropdown shows a Without year checkbox under the calendar.
+Only important dates may omit the year. Pass `omitYear` on `DatePickerWithPresets`. The dropdown shows a Without year checkbox in a leading column, before the presets. A vertical line separates it from the presets, the same way the presets are separated from the calendar.
 
 When Without year is on, keep every preset visible. Disable Last year only. Today, tomorrow, yesterday, last week, and last month stay usable (a birthday tomorrow with no year). Do not hide presets. A shorter list moves the remaining buttons. See [layout-stability.md](../common/layout-stability.md).
 
 Storage uses year `1904` (`YEARLESS_DATE_SENTINEL`). Devices already emit `--MM-DD` for that sentinel. The picker does not write `1904`. The caller uses `applyYearless` from `@bondery/helpers/date`.
 
 Birthday and nameday start with the year omitted when the date is empty. Activity dates, last interaction, and list filters keep the year.
+
+The picker passes the checkbox hint through `Checkbox` `hint`, not `description`. The label keeps a trailing help icon, and the hint shows in a tooltip on the label or the icon. A second line under the checkbox would make the dropdown taller. See [motion.md](../common/motion.md) for the disabled preset fade.
+
+The active preset compares the shown day. A year-less day carries the sentinel year, so the picker moves it to this year before the comparison. Yesterday stays highlighted on a year-less birthday.
 
 ---
 

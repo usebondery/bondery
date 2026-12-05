@@ -3,5 +3,5 @@
   color: var(--mantine-color-white);
   background: var(--login-brand-button-bg);
   border-color: transparent;
-  opacity: 0.55;
+  opacity: var(--disabled-opacity);
 }

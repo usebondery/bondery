@@ -1,17 +1,21 @@
 "use client";
 
+import { filterBySearchQuery } from "@bondery/helpers";
 import {
   applyYearless,
   defaultOmitYearForDateType,
   isYearlessDate,
   toLocalCalendarDate,
 } from "@bondery/helpers/date";
-import { ActionIconButton, DescribedSelect } from "@bondery/mantine-next";
+import { ActionIconButton } from "@bondery/mantine-next";
 import type { ImportantDateType } from "@bondery/schemas";
-import { Card, Group, Loader, TextInput } from "@mantine/core";
+import { Card, Group, Loader, Text, TextInput } from "@mantine/core";
 import { IconBell, IconCalendarEvent, IconTrash } from "@tabler/icons-react";
 import { useState } from "react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
+import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
+import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
+import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 
 type DateTypeOption = {
   disabled?: boolean;
@@ -120,6 +124,8 @@ export function ImportantDateRowCard({
   hideNotifySelect = false,
   leftAction,
 }: ImportantDateRowCardProps) {
+  const tCommon = useCommonTranslations();
+  const searchPlaceholder = tCommon("actions.search");
   const [omitYearDraft, setOmitYearDraft] = useState<boolean | null>(null);
   const omitYearChecked = date
     ? isYearlessDate(date)
@@ -129,6 +135,8 @@ export function ImportantDateRowCard({
     namedate: disabledNamedateTypeHint,
     type: disabledTypeHint,
   });
+  const notifyValue = notifyDaysBefore ? String(notifyDaysBefore) : "none";
+  const notifyLabel = notifyOptions.find((option) => option.value === notifyValue)?.label ?? "";
 
   return (
     <Card p="sm" radius="md" shadow="none" withBorder>
@@ -151,14 +159,41 @@ export function ImportantDateRowCard({
           value={date}
         />
 
-        <DescribedSelect
-          className="max-w-40"
-          data={dateTypeOptions}
+        <SearchableComboboxPicker
+          ariaLabel={typePlaceholder}
           disabled={disabled}
-          onChange={onTypeChange}
-          placeholder={typePlaceholder}
+          dropdownWidth={200}
+          onChange={(next) => onTypeChange(next)}
+          renderOptions={({ query, selectedValue }) =>
+            filterBySearchQuery(dateTypeOptions, query, (option) => [option.label]).map(
+              (option) => (
+                <SearchableComboboxPickerOption
+                  disabled={option.disabled}
+                  disabledTooltip={option.disabledTooltip}
+                  isSelected={option.value === selectedValue}
+                  key={option.value}
+                  main={option.label}
+                  value={option.value}
+                />
+              ),
+            )
+          }
+          searchPlaceholder={searchPlaceholder}
           size="sm"
-          value={type}
+          style={{ maxWidth: "10rem", minWidth: 0 }}
+          targetFallback={
+            <Text c="dimmed" size="sm">
+              {typePlaceholder}
+            </Text>
+          }
+          targetItem={
+            type
+              ? {
+                  main: dateTypeOptions.find((option) => option.value === type)?.label ?? type,
+                }
+              : undefined
+          }
+          value={type ?? ""}
         />
 
         <TextInput
@@ -180,14 +215,29 @@ export function ImportantDateRowCard({
         />
 
         {!hideNotifySelect ? (
-          <DescribedSelect
-            className="max-w-52"
-            data={notifyOptions}
+          <SearchableComboboxPicker
+            ariaLabel={notifyLabel}
             disabled={disabled}
-            leftSection={<IconBell size={16} />}
+            dropdownWidth={200}
             onChange={onNotifyChange}
+            renderOptions={({ query, selectedValue }) =>
+              filterBySearchQuery(notifyOptions, query, (option) => [option.label]).map(
+                (option) => (
+                  <SearchableComboboxPickerOption
+                    isSelected={option.value === selectedValue}
+                    key={option.value}
+                    main={option.label}
+                    value={option.value}
+                  />
+                ),
+              )
+            }
+            searchPlaceholder={searchPlaceholder}
             size="sm"
-            value={notifyDaysBefore ? String(notifyDaysBefore) : "none"}
+            style={{ maxWidth: "13rem", minWidth: 0 }}
+            targetItem={{ main: notifyLabel }}
+            targetLeftSection={<IconBell size={16} />}
+            value={notifyValue}
           />
         ) : null}
 

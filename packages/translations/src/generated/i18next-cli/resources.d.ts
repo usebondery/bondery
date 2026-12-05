@@ -25,6 +25,7 @@ export default interface Resources {
       "retry": "Retry",
       "save": "Save",
       "saveChanges": "Save changes",
+      "search": "Search…",
       "select": "Select",
       "viewContacts": "View contacts",
       "viewMergedContact": "View merged contact"

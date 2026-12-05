@@ -2,17 +2,17 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
-import {
-  DescribedSelect,
-  type DescribedSelectOption,
-  errorNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { Alert, Button, Group, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAlertTriangle, IconCheck, IconX } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LoginBrandShell } from "@/components/auth/LoginBrandShell";
+import {
+  SearchableOptionSelect,
+  type SearchableOptionSelectOption,
+} from "@/components/shared/SearchableOptionSelect";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { buildOAuthLoginHref } from "@/lib/auth/magic-link-urls";
 import type { McpAccessLevel } from "@/lib/auth/mcp-access";
@@ -142,7 +142,7 @@ export function OAuthConsentClient({
   const oauthQuery = buildSignedOAuthQuery(searchParams.toString()) ?? "";
   const requestedScopes = authDetails ? splitScopes(authDetails.scope) : [];
   const canOfferWrite = requestedScopes.includes("mcp:write");
-  const permissionOptions: DescribedSelectOption[] = [];
+  const permissionOptions: SearchableOptionSelectOption[] = [];
   for (const option of mcpAccessOptions({
     fullDescription: t("PermissionFullDescription"),
     fullLabel: t("PermissionFullLabel"),
@@ -316,12 +316,11 @@ export function OAuthConsentClient({
   const resolveValue = () => {
     if (authDetails.isMcp) {
       return (
-        <DescribedSelect
-          allowDeselect={false}
-          data={permissionOptions}
+        <SearchableOptionSelect
           disabled={submitting}
           label={t("PermissionLabel")}
           onChange={(value) => setPermission(value === "full" ? "full" : "read")}
+          options={permissionOptions}
           value={permission}
         />
       );

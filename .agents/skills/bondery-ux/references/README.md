@@ -32,6 +32,7 @@ Also see [mobile/forms.md](./mobile/forms.md) (technical RHF patterns for mobile
 | [destructive-actions.md](./common/destructive-actions.md)               | Friction calibrated to reversibility                             |
 | [progressive-disclosure.md](./common/progressive-disclosure.md)         | Start minimal, reveal on demand                                  |
 | [forms-validation.md](./common/forms-validation.md)                     | Disable submit until valid (shared rules)                        |
+| [motion.md](./common/motion.md)                                         | One transition, disabled controls fade instead of snap           |
 
 ## Mobile (Expo native)
 

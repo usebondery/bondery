@@ -6,8 +6,6 @@ import { resolveToCanonicalTimezone } from "@bondery/helpers/locale";
 import {
   ActionIconButton,
   ActionIconLink,
-  DescribedSelect,
-  type DescribedSelectOption,
   errorNotificationTemplate,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
@@ -43,12 +41,12 @@ import {
   hasValidCoordinates,
   toSuggestionKey,
 } from "../../utils/contactAddressUtils";
+import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactAddressEntryCardProps {
   addresses: EditableAddress[];
   detectingTimezoneId: string | null;
   entry: EditableAddress;
-  getTypeData: (currentType?: ContactAddressType) => DescribedSelectOption[];
   isPreferred: boolean;
   isSaving?: boolean;
   onSave: (payload: ContactAddressSavePayload) => void;
@@ -64,6 +62,7 @@ interface ContactAddressEntryCardProps {
     React.SetStateAction<Record<string, ContactAddressEntry>>
   >;
   t: TranslateFn<"ContactAddress">;
+  typeOptions: ContactTypePickerOption[];
 }
 
 export function ContactAddressEntryCard({
@@ -71,7 +70,7 @@ export function ContactAddressEntryCard({
   isPreferred,
   isSaving,
   addresses,
-  getTypeData,
+  typeOptions,
   detectingTimezoneId,
   onSetAddresses,
   onSetSuggestionsByValue,
@@ -151,22 +150,19 @@ export function ContactAddressEntryCard({
             value={entry.value}
           />
 
-          <DescribedSelect
-            aria-label={t("TypeLabel")}
-            data={getTypeData(entry.type)}
+          <ContactTypePicker
+            ariaLabel={t("TypeLabel")}
             disabled={isSaving}
-            onChange={(value) => {
-              if (!value) {
-                return;
-              }
+            onChange={(value) =>
               onSetAddresses(
                 addresses.map((address) =>
                   address.id === entry.id
                     ? { ...address, type: value as ContactAddressType }
                     : address,
                 ),
-              );
-            }}
+              )
+            }
+            options={typeOptions}
             style={{ flex: "0 0 130px" }}
             value={entry.type}
           />

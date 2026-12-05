@@ -7,7 +7,6 @@ import {
   AnchorLink,
   CodeBlock,
   CopyableInput,
-  DescribedSelect,
   faviconUrlForHost,
   hrefAssert,
   linkHostname,
@@ -16,9 +15,10 @@ import {
 } from "@bondery/mantine-next";
 import type { McpConsentListItem } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
-import { Button, Center, Loader, Stack, Text } from "@mantine/core";
+import { Box, Button, Center, Loader, Stack, Text } from "@mantine/core";
 import { IconBraces, IconLink, IconSparkles } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
+import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { mcpAccessFromScopes } from "@/lib/auth/mcp-access";
 import { mcpAccessOptions } from "@/lib/auth/mcp-access-options";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
@@ -226,18 +226,14 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
                 }}
                 stackBelowSm
               >
-                <DescribedSelect
-                  aria-label={t("PermissionField")}
-                  data={permissionOptions}
-                  disabled
-                  miw={{ base: 0, sm: PERMISSION_SELECT_WIDTH }}
-                  onChange={() => {
-                    // no-op: granted permission is read-only on this card
-                  }}
-                  style={{ flexShrink: 0 }}
-                  value={mcpAccessFromScopes(consent.scopes)}
-                  w={{ base: "100%", sm: PERMISSION_SELECT_WIDTH }}
-                />
+                <Box style={{ flexShrink: 0 }} w={{ base: "100%", sm: PERMISSION_SELECT_WIDTH }}>
+                  <SearchableOptionSelect
+                    ariaLabel={t("PermissionField")}
+                    disabled
+                    options={permissionOptions}
+                    value={mcpAccessFromScopes(consent.scopes)}
+                  />
+                </Box>
               </SettingsCredentialCard>
             ))}
           </McpClientRegion>

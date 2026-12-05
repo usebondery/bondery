@@ -1,7 +1,7 @@
 "use client";
 
 import { toLocalCalendarDateString } from "@bondery/helpers/date";
-import { Stack } from "@mantine/core";
+import { Box } from "@mantine/core";
 import {
   DatePicker,
   type DatePickerInputProps,
@@ -14,8 +14,14 @@ import {
 import { useDisclosure, useUncontrolled } from "@mantine/hooks";
 import type { ReactElement, ReactNode } from "react";
 
-type DatePickerInputWithFooterProps = DatePickerInputProps<"default"> & {
-  dropdownFooter?: ReactNode;
+type DatePickerInputWithLeadingColumnProps = DatePickerInputProps<"default"> & {
+  /**
+   * A column to the inline-start of the calendar, before the presets.
+   *
+   * A vertical line separates it from the presets, the same way the presets column is separated
+   * from the calendar. Use it for a control that changes the calendar such as Without year.
+   */
+  leadingColumn?: ReactNode;
   isPresetDisabled?: (value: string) => boolean;
 };
 
@@ -32,7 +38,7 @@ function useDatePickerInputState({
   valueFormat,
   valueFormatter,
 }: Pick<
-  DatePickerInputWithFooterProps,
+  DatePickerInputWithLeadingColumnProps,
   | "closeOnChange"
   | "defaultValue"
   | "locale"
@@ -69,19 +75,45 @@ function useDatePickerInputState({
 }
 
 /**
- * Mantine `DatePickerInput` plus an optional node under the calendar.
- * `DatePickerInput` has no footer slot. This wrapper uses the same `PickerInputBase`
- * path so the checkbox can sit in the dropdown.
+ * The dropdown body: the optional leading column, then the picker.
+ *
+ * The leading column takes the inline-start edge, so the line between it and the presets matches
+ * the line Mantine draws between the presets and the calendar.
  */
-export function DatePickerInputWithFooter({
+function DropdownContent({
+  leadingColumn,
+  picker,
+}: {
+  leadingColumn: ReactNode;
+  picker: ReactNode;
+}): ReactElement {
+  if (!leadingColumn) {
+    return <>{picker}</>;
+  }
+
+  return (
+    <Box className="datePickerRow">
+      <Box className="datePickerLeadingColumn">{leadingColumn}</Box>
+      {picker}
+    </Box>
+  );
+}
+
+/**
+ * Mantine `DatePickerInput` plus optional columns beside the calendar.
+ *
+ * `DatePickerInput` has no slot for a control next to the calendar. This wrapper uses the same
+ * `PickerInputBase` path, so `leadingColumn` can sit before the presets in the same row.
+ */
+export function DatePickerInputWithLeadingColumn({
   attributes,
   classNames,
   closeOnChange = true,
   defaultDate,
   defaultValue,
-  dropdownFooter,
   dropdownType = "popover",
   isPresetDisabled,
+  leadingColumn,
   locale,
   maxDate,
   minDate,
@@ -95,7 +127,7 @@ export function DatePickerInputWithFooter({
   valueFormatter,
   variant,
   ...rest
-}: DatePickerInputWithFooterProps): ReactElement {
+}: DatePickerInputWithLeadingColumnProps): ReactElement {
   const { calendarProps, others } = pickCalendarProps(rest);
   const { vars: _vars, ...inputOthers } = others;
   const input = useDatePickerInputState({
@@ -144,6 +176,10 @@ export function DatePickerInputWithFooter({
     />
   );
 
+  // The line between the leading column and the presets mirrors the one Mantine draws between
+  // the presets and the calendar.
+  const dropdownContent = <DropdownContent leadingColumn={leadingColumn} picker={picker} />;
+
   return (
     <PickerInputBase
       {...inputOthers}
@@ -164,16 +200,9 @@ export function DatePickerInputWithFooter({
       variant={variant}
       withPresets={Boolean(presets)}
     >
-      {dropdownFooter ? (
-        <Stack gap="xs">
-          {picker}
-          {dropdownFooter}
-        </Stack>
-      ) : (
-        picker
-      )}
+      {dropdownContent}
     </PickerInputBase>
   );
 }
 
-export type { DatePickerInputWithFooterProps };
+export type { DatePickerInputWithLeadingColumnProps };

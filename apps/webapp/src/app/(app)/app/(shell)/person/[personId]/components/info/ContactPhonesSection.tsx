@@ -6,8 +6,6 @@ import { getTelephoneReactMaskExpression, parsePhoneNumber } from "@bondery/help
 import {
   ActionIconButton,
   ActionIconLink,
-  DescribedSelect,
-  type DescribedSelectOption,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import {
@@ -33,13 +31,14 @@ import { IMaskInput } from "react-imask";
 import type { ContactInfoLabels } from "@/lib/contacts/contact-info-labels";
 import { createDraftPhone, MAX_PHONE_ENTRIES } from "../../utils/contactInfoUtils";
 import { ContactInfoPrefixSelect } from "./ContactInfoPrefixSelect";
+import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactPhonesSectionProps {
   labels: ContactInfoLabels;
   onPhonesChange: (phones: PhoneEntry[]) => void;
   onSave: (payload?: { phones?: PhoneEntry[] }) => void;
   phones: PhoneEntry[];
-  phoneTypeOptions: DescribedSelectOption[];
+  phoneTypeOptions: ContactTypePickerOption[];
   savingField: string | null;
   showSchemaNotification: (message?: string) => void;
 }
@@ -208,16 +207,10 @@ export function ContactPhonesSection({
               value={phone.value}
             />
 
-            <DescribedSelect
-              aria-label={text.typeLabel}
-              data={phoneTypeOptions}
-              onChange={(value) => {
-                if (!value) {
-                  return;
-                }
-                handlePhoneTypeChange(index, value as PhoneType);
-              }}
-              size="sm"
+            <ContactTypePicker
+              ariaLabel={text.typeLabel}
+              onChange={(value) => handlePhoneTypeChange(index, value as PhoneType)}
+              options={phoneTypeOptions}
               style={{ flex: "0 0 110px" }}
               value={phone.type}
             />
@@ -334,20 +327,16 @@ export function ContactPhonesSection({
               value={draftPhone.value}
             />
 
-            <DescribedSelect
-              aria-label={text.typeLabel}
-              data={phoneTypeOptions}
+            <ContactTypePicker
+              ariaLabel={text.typeLabel}
               disabled={savingField === "phones"}
-              onChange={(value) => {
-                if (!value) {
-                  return;
-                }
+              onChange={(value) =>
                 setDraftPhone((previous) => ({
                   ...previous,
                   type: value as PhoneType,
-                }));
-              }}
-              size="sm"
+                }))
+              }
+              options={phoneTypeOptions}
               style={{ flex: "0 0 110px" }}
               value={draftPhone.type}
             />

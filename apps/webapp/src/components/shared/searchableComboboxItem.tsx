@@ -1,6 +1,6 @@
 "use client";
 
-import { Combobox, Group, Text } from "@mantine/core";
+import { Combobox, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { cn } from "cn";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -73,7 +73,11 @@ export function SearchableComboboxItemText({
 }
 
 export type SearchableComboboxPickerItemProps = {
+  description?: ReactNode;
+  disabled?: boolean;
+  disabledTooltip?: string;
   flag?: string;
+  icon?: ReactNode;
   isSelected?: boolean;
   main: ReactNode;
   supporting?: ReactNode;
@@ -82,51 +86,83 @@ export type SearchableComboboxPickerItemProps = {
 };
 
 export function SearchableComboboxPickerOption({
+  description,
+  disabled = false,
+  disabledTooltip,
   flag,
+  icon,
   isSelected = false,
   main,
   supporting,
   trailing,
   value,
 }: SearchableComboboxPickerItemProps) {
-  return (
-    <Combobox.Option style={selectedComboboxOptionStyle(isSelected)} value={value}>
-      <Group gap="xs" justify="space-between" w="100%" wrap="nowrap">
-        <Group gap="xs" style={{ flex: 1, minWidth: 0 }} wrap="nowrap">
-          {flag ? (
-            <span className={cn("fi", flagIconClass(flag))} style={{ flexShrink: 0, width: 20 }} />
-          ) : null}
+  const row = (
+    <Group gap="xs" justify="space-between" w="100%" wrap="nowrap">
+      <Group gap="xs" style={{ flex: 1, minWidth: 0 }} wrap="nowrap">
+        {icon ? <span style={{ display: "flex", flexShrink: 0 }}>{icon}</span> : null}
+        {flag ? (
+          <span className={cn("fi", flagIconClass(flag))} style={{ flexShrink: 0, width: 20 }} />
+        ) : null}
+        <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
           <SearchableComboboxItemText
             main={main}
             supporting={supporting}
             truncate
             variant={isSelected ? "selected" : "default"}
           />
-        </Group>
-        {trailing ? (
-          <Text
-            c={isSelected ? undefined : "dimmed"}
-            component="span"
-            data-muted={isSelected ? undefined : "true"}
-            fw={400}
-            opacity={isSelected ? 0.85 : undefined}
-            size="xs"
-            style={
-              isSelected
-                ? ({ color: "inherit", flexShrink: 0 } as CSSProperties)
-                : { flexShrink: 0 }
-            }
-          >
-            {trailing}
-          </Text>
-        ) : null}
+          {description ? (
+            <Text
+              c="dimmed"
+              component="span"
+              data-muted="true"
+              lineClamp={2}
+              size="xs"
+              style={{ display: "block" }}
+            >
+              {description}
+            </Text>
+          ) : null}
+        </Stack>
       </Group>
-    </Combobox.Option>
+      {trailing ? (
+        <Text
+          c={isSelected ? undefined : "dimmed"}
+          component="span"
+          data-muted={isSelected ? undefined : "true"}
+          fw={400}
+          opacity={isSelected ? 0.85 : undefined}
+          size="xs"
+          style={
+            isSelected ? ({ color: "inherit", flexShrink: 0 } as CSSProperties) : { flexShrink: 0 }
+          }
+        >
+          {trailing}
+        </Text>
+      ) : null}
+    </Group>
   );
+
+  const optionProps = {
+    disabled,
+    style: selectedComboboxOptionStyle(isSelected),
+    value,
+  };
+
+  if (disabledTooltip) {
+    return (
+      <Combobox.Option {...optionProps}>
+        <Tooltip label={disabledTooltip}>{row}</Tooltip>
+      </Combobox.Option>
+    );
+  }
+
+  return <Combobox.Option {...optionProps}>{row}</Combobox.Option>;
 }
 
 export type SearchableComboboxTargetItemProps = {
   flag?: string;
+  icon?: ReactNode;
   main: ReactNode;
   supporting?: ReactNode;
   trailing?: ReactNode;
@@ -134,6 +170,7 @@ export type SearchableComboboxTargetItemProps = {
 
 export function SearchableComboboxTargetItem({
   flag,
+  icon,
   main,
   supporting,
   trailing,
@@ -146,6 +183,7 @@ export function SearchableComboboxTargetItem({
       wrap="nowrap"
     >
       <Group gap="xs" style={{ flex: 1, minWidth: 0 }} wrap="nowrap">
+        {icon ? <span style={{ display: "flex", flexShrink: 0 }}>{icon}</span> : null}
         {flag ? <span className={cn("fi", flagIconClass(flag))} style={{ flexShrink: 0 }} /> : null}
         <SearchableComboboxItemText
           main={main}

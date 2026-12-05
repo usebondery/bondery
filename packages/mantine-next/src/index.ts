@@ -7,6 +7,7 @@ export {
   renderActionIconGraphic,
 } from "#ActionIconButton/index.js";
 export { BrandMark, type BrandMarkProps } from "#BrandMark/index.js";
+export { Checkbox, type CheckboxProps } from "#Checkbox/index.js";
 export { ClockTime, type ClockTimeProps } from "#ClockTime/index.js";
 export {
   CODE_BLOCK_PLATFORM_COOKIE,

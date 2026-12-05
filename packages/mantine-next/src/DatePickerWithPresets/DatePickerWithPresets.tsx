@@ -1,18 +1,22 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
-import { toLocalCalendarDate, toLocalCalendarDateString } from "@bondery/helpers/date";
-import { Checkbox, Group, Text } from "@mantine/core";
+import { toLocalCalendarDate } from "@bondery/helpers/date";
+import { Group, Text } from "@mantine/core";
 import type { DatePickerInputProps } from "@mantine/dates";
 import { IconCalendar } from "@tabler/icons-react";
 import { type ReactElement, useEffect, useRef } from "react";
-import { DatePickerInputWithFooter } from "#DatePickerWithPresets/DatePickerInputWithFooter.js";
+import { Checkbox } from "#Checkbox/Checkbox.js";
+import { DatePickerInputWithLeadingColumn } from "#DatePickerWithPresets/DatePickerInputWithLeadingColumn.js";
 import {
   collectPresetItems,
   type DatePickerPresetLabels,
   type PresetItem,
 } from "#DatePickerWithPresets/date-picker-presets.js";
-import { toPickerDisplayValue } from "#DatePickerWithPresets/date-picker-value.js";
+import {
+  toPickerDisplayValue,
+  toPresetMatchDay,
+} from "#DatePickerWithPresets/date-picker-value.js";
 
 function startOfLocalDay(value: Date) {
   return (
@@ -48,7 +52,7 @@ function OmitYearCheckbox({ omitYear }: { omitYear: DatePickerOmitYear }) {
     <Checkbox
       checked={omitYear.checked}
       className="omitYearCheckbox"
-      description={omitYear.hint}
+      hint={omitYear.hint}
       label={omitYear.label}
       onChange={(event) => omitYear.onChange(event.currentTarget.checked)}
       size="sm"
@@ -56,21 +60,29 @@ function OmitYearCheckbox({ omitYear }: { omitYear: DatePickerOmitYear }) {
   );
 }
 
-function usePresetValueRef(
+function usePresetMatchDayRef(
   value: DatePickerInputProps<"default">["value"],
   defaultValue: DatePickerInputProps<"default">["defaultValue"],
+  omitYearChecked: boolean,
+  today: Date,
 ) {
   const valueRef = useRef<string | null>(
-    toLocalCalendarDateString(
+    toPresetMatchDay(
       (value as Date | string | null) ?? (defaultValue as Date | string | null) ?? null,
+      omitYearChecked,
+      today,
     ),
   );
 
   useEffect(() => {
     if (value !== undefined) {
-      valueRef.current = toLocalCalendarDateString(value as Date | string | null);
+      valueRef.current = toPresetMatchDay(
+        value as Date | string | null,
+        omitYearChecked,
+        startOfLocalDay(new Date()),
+      );
     }
-  }, [value]);
+  }, [value, omitYearChecked]);
 
   return valueRef;
 }
@@ -157,7 +169,8 @@ export function DatePickerWithPresets({
   // instead of by DOM index when more than one picker is open.
   const presetsRef = useRef(presetItems);
   presetsRef.current = presetItems;
-  const valueRef = usePresetValueRef(props.value, props.defaultValue);
+  // Presets carry this year. A year-less value carries the sentinel year, so match it as shown.
+  const valueRef = usePresetMatchDayRef(props.value, props.defaultValue, omitYearChecked, today);
 
   const displayValue = toPickerDisplayValue(
     (props.value as Date | string | null | undefined) ?? undefined,
@@ -166,23 +179,22 @@ export function DatePickerWithPresets({
   );
 
   return (
-    <DatePickerInputWithFooter
+    <DatePickerInputWithLeadingColumn
       classNames={{
         presetButton: "presetsButton",
         presetsList: "presetsList",
         ...(classNames as Record<string, string> | undefined),
       }}
+      leadingColumn={omitYear ? <OmitYearCheckbox omitYear={omitYear} /> : undefined}
       leftSection={<IconCalendar size={16} />}
       valueFormat="YYYY-MM-DD"
       {...props}
-      dropdownFooter={omitYear ? <OmitYearCheckbox omitYear={omitYear} /> : undefined}
       isPresetDisabled={(value) => disabledPresetValues.has(value)}
       maxLevel={omitYearChecked ? "month" : props.maxLevel}
       monthLabelFormat={omitYearChecked ? "MMMM" : props.monthLabelFormat}
       onChange={(val) => {
-        const next = toLocalCalendarDateString(val as Date | string | null);
-        valueRef.current = next;
-        markActivePresetButtons(presetsRef.current, next);
+        valueRef.current = toPresetMatchDay(val as Date | string | null, omitYearChecked, today);
+        markActivePresetButtons(presetsRef.current, valueRef.current);
         onChange?.(val);
       }}
       popoverProps={{
