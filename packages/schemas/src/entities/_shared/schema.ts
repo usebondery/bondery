@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { contactIdSchema } from "#contact-id/index.js";
-import type { PaginationMeta } from "./types.js";
+import type { PaginationMeta } from "#entities/_shared/types.js";
 
 /** RFC 3339 datetime with timezone offset — avoids Zod `iso.datetime` (Turbopack SSR TDZ). */
 const ISO_DATETIME_OFFSET_PATTERN =

@@ -205,6 +205,12 @@ export default defineConfig({
         ...reactAlias,
         "@bondery/translations": path.join(repoRoot, "packages/translations/src"),
       },
+      // Dev reads workspace packages from `src`: no package build or watch
+      // (docs/adr/0039-workspace-packages-source-in-dev.mdx). Vite's default
+      // conditions stay; a production build resolves `default`, which is `dist`.
+      ...(mode === "development"
+        ? { conditions: ["@bondery/source", "module", "browser", "development|production"] }
+        : {}),
     },
     // Enable polling-based file watching on Windows where native FS events are unreliable
     server:

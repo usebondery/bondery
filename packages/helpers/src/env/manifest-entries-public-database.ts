@@ -1,5 +1,9 @@
-import { buildLocalPostgresDatabaseUrl, EXAMPLE_POSTGRES_PASSWORD, t } from "./manifest-targets.js";
-import type { EnvVarDef } from "./manifest-types.js";
+import {
+  buildLocalPostgresDatabaseUrl,
+  EXAMPLE_POSTGRES_PASSWORD,
+  t,
+} from "#env/manifest-targets.js";
+import type { EnvVarDef } from "#env/manifest-types.js";
 
 export const PUBLIC_DATABASE_ENTRIES: EnvVarDef[] = [
   // --- Public URLs ---
@@ -111,11 +115,12 @@ export const PUBLIC_DATABASE_ENTRIES: EnvVarDef[] = [
       // biome-ignore lint/suspicious/noTemplateCurlyInString: the description quotes a literal ${VAR} placeholder.
       "Send CSP violation reports to `${BONDERY_PUBLIC_API_URL}/security/csp-report` (true | false). Default on. A self-host install set `false` to send no reports. The endpoint is derived from the API URL, so it cannot disagree with the API it posts to.",
     exampleValue: "true",
+    feature: "csp-reports",
     group: "Public URLs",
     requiredIn: [],
     secret: false,
     syncable: true,
-    targets: [t("webapp"), t("website")],
+    targets: [t("api"), t("webapp"), t("website")],
   },
   {
     canonical: "BONDERY_PUBLIC_CSP_TRUSTED_TYPES",

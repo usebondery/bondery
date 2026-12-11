@@ -12,7 +12,7 @@ import {
   type ApiErrorCode,
   getErrorDefinition,
   isApiErrorCode,
-} from "./api-error-codes.generated.js";
+} from "#errors/api-error-codes.generated.js";
 
 /**
  * HOW sentence per code. Prefer a named tool and a named argument, because

@@ -1,8 +1,8 @@
 /**
  * CardDAV device management (session-only). API keys and DAV keys cannot call these routes.
  *
- * With `BONDERY_INFRA_CARDDAV_ENABLED` off, `GET /me/carddav` reports `enabled: false` with no
- * devices, and every other route answers 404 `carddav_not_enabled`.
+ * While the `carddav` feature is not available, `GET /me/carddav` reports `enabled: false` with no
+ * devices, and every other route answers 404 `feature_unavailable`.
  */
 
 import { API_ROUTES } from "@bondery/helpers";
@@ -21,9 +21,9 @@ import {
 } from "@bondery/schemas/http/responses";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { consumeStepUpHeader } from "../../../lib/auth/step-up-redis.js";
-import { notFound } from "../../../lib/platform/errors/http-errors.js";
 import type { AppRoutePlugin } from "../../../lib/platform/fastify-types.js";
 import { withCreatedResponse, withOkResponse } from "../../../lib/platform/openapi/responses.js";
+import { gatedRouteOptions } from "../../../lib/platform/require-feature.js";
 import { withDomainRoute } from "../../../lib/platform/with-domain-route.js";
 import {
   createCarddavDevice,
@@ -51,14 +51,8 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
     }
   });
 
-  const isEnabled = () => fastify.config.BONDERY_INFRA_CARDDAV_ENABLED;
+  const isEnabled = fastify.features.carddav.state === "available";
   const serverUrl = `${fastify.config.BONDERY_PUBLIC_API_URL.replace(TRAILING_SLASHES_PATTERN, "")}${API_ROUTES.DAV}/`;
-
-  function assertEnabled(): void {
-    if (!isEnabled()) {
-      throw notFound("CardDAV sync is not enabled on this server", "carddav_not_enabled");
-    }
-  }
 
   fastify.get(
     "/",
@@ -71,14 +65,14 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
       } satisfies FastifyZodOpenApiSchema,
     },
     withDomainRoute(async (ctx) => ({
-      carddav: await getCarddavSettings(ctx, { isEnabled: isEnabled(), serverUrl }),
+      carddav: await getCarddavSettings(ctx, { isEnabled, serverUrl }),
     })),
   );
 
   fastify.post(
     "/devices",
     {
-      config: SECRET_RESPONSE_ROUTE_CONFIG,
+      ...gatedRouteOptions("carddav", SECRET_RESPONSE_ROUTE_CONFIG),
       schema: {
         body: createCarddavDeviceInputSchema,
         description: `Connect a device. The response holds the device password. It is shown once and cannot be read again. ${STEP_UP_NOTE}`,
@@ -92,7 +86,6 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
     withDomainRoute(
       { body: createCarddavDeviceInputSchema },
       async (ctx, { body, request }, reply) => {
-        assertEnabled();
         await consumeStepUpHeader(ctx.user.id, request.headers);
         const result = await createCarddavDevice(ctx, body, serverUrl);
         reply.status(201);
@@ -104,6 +97,7 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
   fastify.patch(
     "/devices/:id",
     {
+      ...gatedRouteOptions("carddav"),
       schema: {
         body: updateCarddavDeviceInputSchema,
         description: "Rename a device.",
@@ -114,16 +108,16 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
     },
     withDomainRoute(
       { body: updateCarddavDeviceInputSchema, params: uuidParamSchema },
-      async (ctx, { body, params }) => {
-        assertEnabled();
-        return { device: await renameCarddavDevice(ctx, params.id, body.name) };
-      },
+      async (ctx, { body, params }) => ({
+        device: await renameCarddavDevice(ctx, params.id, body.name),
+      }),
     ),
   );
 
   fastify.delete(
     "/devices/:id",
     {
+      ...gatedRouteOptions("carddav"),
       schema: {
         description: `Remove a device. Its password stops working at once. Cards already on the device stay there. Removing the last device also deletes the synced address book copy. Contacts stay. ${STEP_UP_NOTE}`,
         params: uuidParamSchema,
@@ -135,7 +129,6 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
       } satisfies FastifyZodOpenApiSchema,
     },
     withDomainRoute({ params: uuidParamSchema }, async (ctx, { params, request }, reply) => {
-      assertEnabled();
       await consumeStepUpHeader(ctx.user.id, request.headers);
       await deleteCarddavDevice(ctx, params.id);
       return reply.status(204).send(null);
@@ -145,6 +138,7 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
   fastify.post(
     "/devices/:id/resume",
     {
+      ...gatedRouteOptions("carddav"),
       schema: {
         description:
           "Let a paused device write again. The mass-change guard pauses a device that sends too many changes at once.",
@@ -153,16 +147,15 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
         summary: "Resume a CardDAV device",
       } satisfies FastifyZodOpenApiSchema,
     },
-    withDomainRoute({ params: uuidParamSchema }, async (ctx, { params }) => {
-      assertEnabled();
-      return { device: await resumeCarddavDevice(ctx, params.id) };
-    }),
+    withDomainRoute({ params: uuidParamSchema }, async (ctx, { params }) => ({
+      device: await resumeCarddavDevice(ctx, params.id),
+    })),
   );
 
   fastify.post(
     "/devices/:id/rotate",
     {
-      config: SECRET_RESPONSE_ROUTE_CONFIG,
+      ...gatedRouteOptions("carddav", SECRET_RESPONSE_ROUTE_CONFIG),
       schema: {
         description: `Replace the device password. The old password stops working at once. The response holds the new password. It is shown once. ${STEP_UP_NOTE}`,
         params: uuidParamSchema,
@@ -171,7 +164,6 @@ export const meCarddavRoutes: AppRoutePlugin = async (fastify) => {
       } satisfies FastifyZodOpenApiSchema,
     },
     withDomainRoute({ params: uuidParamSchema }, async (ctx, { params, request }) => {
-      assertEnabled();
       await consumeStepUpHeader(ctx.user.id, request.headers);
       return rotateCarddavDevice(ctx, params.id, serverUrl);
     }),

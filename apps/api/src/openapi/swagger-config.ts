@@ -61,6 +61,11 @@ export const swaggerOpenApiConfig = {
     },
     {
       description:
+        "Which optional features this deployment can offer. `GET /features` returns one entry per feature (billing, maps, AI chat, analytics) with its state and a stable reason code — no env key names, no values, no operator detail. Resolved at API boot and unauthenticated, so a sign-in page can hide what does not work here. A route that belongs to an unavailable feature answers 404 `feature_unavailable`.",
+      name: "Features",
+    },
+    {
+      description:
         "Public authentication metadata. `GET /oauth-providers` reports which sign-in providers are configured on this API process (GitHub, LinkedIn, email/magic-link — booleans only). Social sign-in and account linking still go through Better Auth at `/auth/*`.",
       name: "Auth",
     },

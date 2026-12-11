@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { repairDirectoryName, stripNameTitles } from "./name-utils.js";
+import { repairDirectoryName, stripNameTitles } from "#name/name-utils.js";
 
 describe("repairDirectoryName", () => {
   it("moves the real name out of the family slot when the given slot holds only titles", () => {

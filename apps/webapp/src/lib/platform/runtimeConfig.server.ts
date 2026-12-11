@@ -1,4 +1,5 @@
 import { type WebappRuntimeConfig, webappRuntimeConfigSchema } from "@bondery/schemas";
+import type { FeatureAvailability } from "@bondery/schemas/features";
 import { normalizeApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
 import {
   WEBAPP_RUNTIME_BUILD_PLACEHOLDERS,
@@ -22,7 +23,7 @@ function requireValue(name: string, value: string | undefined): string {
   return value;
 }
 
-function assertProductionRuntimeConfig(config: WebappRuntimeConfig): void {
+function assertProductionRuntimeConfig(config: WebappPublicUrls): void {
   const errors: string[] = [];
 
   if (config.apiBaseUrl === WEBAPP_RUNTIME_BUILD_PLACEHOLDERS.apiUrl) {
@@ -47,24 +48,54 @@ function assertProductionRuntimeConfig(config: WebappRuntimeConfig): void {
   }
 }
 
-export function buildWebappRuntimeConfigFromEnv(): WebappRuntimeConfig {
-  const apiBaseUrl = normalizeApiBaseUrl(
-    requireValue(WEBAPP_RUNTIME_ENV.apiUrl, runtimeEnv(WEBAPP_RUNTIME_ENV.apiUrl)),
-  );
+/**
+ * Startup validation runs before the server takes requests and before internal API TLS trust is
+ * installed, so it cannot ask the API which features this deployment offers. It validates the
+ * env half of the config, which is all it is for. Every rendered config carries the real list.
+ */
+const NO_FEATURES_AT_STARTUP: readonly FeatureAvailability[] = [];
 
+/**
+ * The public URLs this deployment serves, read from env alone.
+ *
+ * A redirect, a robots file or an error body needs these and nothing else. They are a separate
+ * read so such a caller does not have to assemble the whole public config, which now also
+ * carries the feature snapshot and so needs the API.
+ */
+export type WebappPublicUrls = Pick<WebappRuntimeConfig, "apiBaseUrl" | "webappUrl" | "websiteUrl">;
+
+export function readWebappPublicUrls(): WebappPublicUrls {
+  return {
+    apiBaseUrl: normalizeApiBaseUrl(
+      requireValue(WEBAPP_RUNTIME_ENV.apiUrl, runtimeEnv(WEBAPP_RUNTIME_ENV.apiUrl)),
+    ),
+    webappUrl: requireValue(WEBAPP_RUNTIME_ENV.webappUrl, runtimeEnv(WEBAPP_RUNTIME_ENV.webappUrl)),
+    websiteUrl: requireValue(
+      WEBAPP_RUNTIME_ENV.websiteUrl,
+      runtimeEnv(WEBAPP_RUNTIME_ENV.websiteUrl),
+    ),
+  };
+}
+
+/**
+ * The public runtime config.
+ *
+ * `features` is the API's boot snapshot, which the caller fetches with
+ * `getDeploymentFeaturesServer`. It is a parameter rather than another env read because the
+ * webapp container holds none of the keys the feature registry reads.
+ */
+export function buildWebappRuntimeConfigFromEnv(
+  features: readonly FeatureAvailability[],
+): WebappRuntimeConfig {
   const config = {
-    apiBaseUrl,
+    ...readWebappPublicUrls(),
+    features: [...features],
     gitSha: runtimeEnv("BONDERY_INFRA_GIT_SHA"),
     posthogHost: runtimeEnv(WEBAPP_RUNTIME_ENV.posthogHost),
     posthogKey: runtimeEnv(WEBAPP_RUNTIME_ENV.posthogKey),
     runtimeConfigVersion: 1,
     stripePublishableKey: runtimeEnv(WEBAPP_RUNTIME_ENV.stripePublishableKey),
     version: runtimeEnv("BONDERY_INFRA_VERSION") ?? runtimeEnv("npm_package_version"),
-    webappUrl: requireValue(WEBAPP_RUNTIME_ENV.webappUrl, runtimeEnv(WEBAPP_RUNTIME_ENV.webappUrl)),
-    websiteUrl: requireValue(
-      WEBAPP_RUNTIME_ENV.websiteUrl,
-      runtimeEnv(WEBAPP_RUNTIME_ENV.websiteUrl),
-    ),
   };
 
   return webappRuntimeConfigSchema.parse(config);
@@ -72,7 +103,7 @@ export function buildWebappRuntimeConfigFromEnv(): WebappRuntimeConfig {
 
 /** Fail fast on boot when production container env is missing or still uses build placeholders. */
 export function validateWebappRuntimeConfigAtStartup(): WebappRuntimeConfig {
-  const config = buildWebappRuntimeConfigFromEnv();
+  const config = buildWebappRuntimeConfigFromEnv(NO_FEATURES_AT_STARTUP);
 
   if (process.env["NODE_ENV"] === "production") {
     assertProductionRuntimeConfig(config);
@@ -82,6 +113,6 @@ export function validateWebappRuntimeConfigAtStartup(): WebappRuntimeConfig {
 }
 
 /** Canonical public origin for redirects (uses BONDERY_PUBLIC_WEBAPP_URL, not request host). */
-export function getWebappPublicOrigin(config: WebappRuntimeConfig): string {
-  return new URL(config.webappUrl).origin;
+export function getWebappPublicOrigin(urls: Pick<WebappPublicUrls, "webappUrl">): string {
+  return new URL(urls.webappUrl).origin;
 }

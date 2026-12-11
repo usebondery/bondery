@@ -10,6 +10,7 @@
  *
  * It is off without `BONDERY_PUBLIC_POSTHOG_KEY` (local dev, self-hosted) and in tests.
  */
+import { type PosthogConnection, resolvePosthogConnection } from "@bondery/helpers/features";
 import { readBuildMetadata } from "@bondery/helpers/infra/build-metadata";
 import { logs } from "@opentelemetry/api";
 import { OTLPLogExporter } from "@opentelemetry/exporter-logs-otlp-http";
@@ -26,20 +27,14 @@ import { FilteringLogRecordProcessor } from "./filter-log-processor.js";
 
 const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
-const DEFAULT_POSTHOG_HOST = "https://eu.i.posthog.com";
 const SERVICE_NAME = "bondery-api";
 
 let loggerProvider: LoggerProvider | null = null;
 
-function createPosthogExporter(projectToken: string): LogRecordExporter {
-  const host = (process.env["BONDERY_PUBLIC_POSTHOG_HOST"] || DEFAULT_POSTHOG_HOST).replace(
-    TRAILING_SLASHES_PATTERN,
-    "",
-  );
-
+function createPosthogExporter({ host, projectKey }: PosthogConnection): LogRecordExporter {
   return new OTLPLogExporter({
-    headers: { Authorization: `Bearer ${projectToken}` },
-    url: `${host}/i/v1/logs`,
+    headers: { Authorization: `Bearer ${projectKey}` },
+    url: `${host.replace(TRAILING_SLASHES_PATTERN, "")}/i/v1/logs`,
   });
 }
 
@@ -54,8 +49,12 @@ export function startPosthogLogs(exporter?: LogRecordExporter): boolean {
     return true;
   }
 
-  const projectToken = process.env["BONDERY_PUBLIC_POSTHOG_KEY"] ?? "";
-  if (!exporter && (!projectToken || isTestEnvironment())) {
+  // Only the process environment exists this early, so the connection is read from it. The
+  // registry decides what counts as configured, and this module names no env key.
+  const connection = resolvePosthogConnection(process.env);
+  const logExporter =
+    exporter ?? (connection && !isTestEnvironment() ? createPosthogExporter(connection) : null);
+  if (!logExporter) {
     return false;
   }
 
@@ -63,9 +62,7 @@ export function startPosthogLogs(exporter?: LogRecordExporter): boolean {
 
   loggerProvider = new LoggerProvider({
     processors: [
-      new FilteringLogRecordProcessor(
-        new BatchLogRecordProcessor({ exporter: exporter ?? createPosthogExporter(projectToken) }),
-      ),
+      new FilteringLogRecordProcessor(new BatchLogRecordProcessor({ exporter: logExporter })),
     ],
     resource: resourceFromAttributes({
       "deployment.environment.name": process.env["NODE_ENV"] || "development",

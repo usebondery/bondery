@@ -41,12 +41,15 @@ function privilege(name: string): XmlElement {
   return { name: davName("privilege"), value: xmlElements(xmlEmptyElement(davName(name))) };
 }
 
-/** What a device may do. `PROPPATCH` still answers 403 for each property. */
+/**
+ * What a device may do: read, and write cards with PUT (`bind` creates one, `write-content`
+ * edits one) and DELETE (`unbind`). `write-properties` is absent because `PROPPATCH` answers 403
+ * for every property.
+ */
 const PRIVILEGE_NAMES = [
   "read",
   "write",
   "write-content",
-  "write-properties",
   "bind",
   "unbind",
   "read-current-user-privilege-set",

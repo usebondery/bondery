@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
-import { toPickerDisplayValue, toPresetMatchDay } from "./date-picker-value.js";
+import {
+  toPickerDisplayValue,
+  toPresetMatchDay,
+} from "#DatePickerWithPresets/date-picker-value.js";
 
 const TODAY = new Date(2026, 5, 4);
 

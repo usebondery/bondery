@@ -4,11 +4,8 @@ import {
   BETTER_AUTH_LINK_SOCIAL_PATH,
   BETTER_AUTH_SIGN_IN_SOCIAL_PATH,
   isSocialOAuthMutationPath,
-  resolveUnconfiguredSocialOAuthProvider,
+  resolveSocialOAuthFeature,
 } from "./oauth-social-request.js";
-
-const allOff = { email: true, github: false, linkedin: false };
-const allOn = { email: true, github: true, linkedin: true };
 
 describe("isSocialOAuthMutationPath", () => {
   it("matches Better Auth sign-in and link POSTs", () => {
@@ -20,55 +17,32 @@ describe("isSocialOAuthMutationPath", () => {
   });
 });
 
-describe("resolveUnconfiguredSocialOAuthProvider", () => {
-  it("rejects sign-in and link when the snapshot is false", () => {
+describe("resolveSocialOAuthFeature", () => {
+  it("names the feature a sign-in or link request needs", () => {
     assert.equal(
-      resolveUnconfiguredSocialOAuthProvider(
-        "POST",
-        BETTER_AUTH_SIGN_IN_SOCIAL_PATH,
-        { provider: "github" },
-        allOff,
-      ),
-      "github",
+      resolveSocialOAuthFeature("POST", BETTER_AUTH_SIGN_IN_SOCIAL_PATH, { provider: "github" }),
+      "auth-github",
     );
     assert.equal(
-      resolveUnconfiguredSocialOAuthProvider(
-        "POST",
-        BETTER_AUTH_LINK_SOCIAL_PATH,
-        { provider: "linkedin" },
-        allOff,
-      ),
-      "linkedin",
+      resolveSocialOAuthFeature("POST", BETTER_AUTH_LINK_SOCIAL_PATH, { provider: "linkedin" }),
+      "auth-linkedin",
     );
   });
 
-  it("does not reject configured providers, GET, or other auth paths", () => {
+  it("names nothing for GET, other auth paths, other providers or a bad body", () => {
     assert.equal(
-      resolveUnconfiguredSocialOAuthProvider(
-        "POST",
-        BETTER_AUTH_SIGN_IN_SOCIAL_PATH,
-        { provider: "github" },
-        allOn,
-      ),
+      resolveSocialOAuthFeature("GET", BETTER_AUTH_SIGN_IN_SOCIAL_PATH, { provider: "github" }),
       null,
     );
     assert.equal(
-      resolveUnconfiguredSocialOAuthProvider(
-        "GET",
-        BETTER_AUTH_SIGN_IN_SOCIAL_PATH,
-        { provider: "github" },
-        allOff,
-      ),
+      resolveSocialOAuthFeature("POST", "/auth/callback/github", { provider: "github" }),
       null,
     );
     assert.equal(
-      resolveUnconfiguredSocialOAuthProvider(
-        "POST",
-        "/auth/callback/github",
-        { provider: "github" },
-        allOff,
-      ),
+      resolveSocialOAuthFeature("POST", BETTER_AUTH_SIGN_IN_SOCIAL_PATH, { provider: "google" }),
       null,
     );
+    assert.equal(resolveSocialOAuthFeature("POST", BETTER_AUTH_SIGN_IN_SOCIAL_PATH, null), null);
+    assert.equal(resolveSocialOAuthFeature("POST", BETTER_AUTH_SIGN_IN_SOCIAL_PATH, []), null);
   });
 });

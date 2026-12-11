@@ -4,12 +4,7 @@ import { generateId } from "@bondery/helpers/ids";
 import { createContact } from "../../domains/contacts/create-contact.js";
 import { replaceImportantDates } from "../../domains/contacts/important-dates.js";
 import { buildDevicePatch } from "./device-patch.js";
-import {
-  domainContext,
-  findUidHolder,
-  storeExtras,
-  takeNextRevision,
-} from "./device-write-shared.js";
+import { domainContext, findUidHolder, storeExtras } from "./device-write-shared.js";
 import type {
   DeviceWriteActor,
   ParsedPersonCard,
@@ -19,6 +14,7 @@ import type {
 import { type PersonCardState, readPersonCardState, toJson } from "./fold-persons.js";
 import type { MergedFieldGroup } from "./merge.js";
 import type { LockedBook } from "./reconcile.js";
+import { takeNextRevision } from "./take-next-revision.js";
 import { recordDeviceWrite } from "./write-guard.js";
 
 async function writeNewCard(
@@ -32,7 +28,7 @@ async function writeNewCard(
   },
 ): Promise<void> {
   const { book, card, device, personId, state } = input;
-  const revision = await takeNextRevision(tx, book.id);
+  const { revision } = await takeNextRevision(tx, book.id);
   const data = {
     deletedAt: null,
     etag: state.etag,

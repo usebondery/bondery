@@ -1,5 +1,5 @@
 import type { DateFormatPreference, TimeFormatPreference } from "#entities/settings/types.js";
-import { intlTagForLocale } from "./supported-locale/schema.js";
+import { intlTagForLocale } from "#locale/supported-locale/schema.js";
 
 const DATE_FORMAT_VALUES = ["locale", "mdy", "dmy", "ymd"] as const;
 const TIME_FORMAT_VALUES = ["24h", "12h"] as const;

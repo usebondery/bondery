@@ -6,7 +6,7 @@ import {
   BRAND_PRIMARY_PRESS,
   BRAND_PRIMARY_SHADES,
   BRAND_SURFACES,
-} from "./colors.js";
+} from "#colors.js";
 
 const SURFACE_KEYS = [
   "body",

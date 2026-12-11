@@ -7,7 +7,7 @@ export {
   carddavSettingsSchema,
   createCarddavDeviceInputSchema,
   updateCarddavDeviceInputSchema,
-} from "./schema.js";
+} from "#entities/carddav/schema.js";
 export type {
   CarddavCredentials,
   CarddavDevice,
@@ -17,4 +17,4 @@ export type {
   CarddavSettingsResponse,
   CreateCarddavDeviceInput,
   UpdateCarddavDeviceInput,
-} from "./types.js";
+} from "#entities/carddav/types.js";

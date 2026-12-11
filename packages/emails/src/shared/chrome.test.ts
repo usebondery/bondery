@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { clipEmailPreview, EMAIL_PREVIEW_MAX_CHARS } from "./chrome.js";
+import { clipEmailPreview, EMAIL_PREVIEW_MAX_CHARS } from "#shared/chrome.js";
 
 const PATTERN_5E6120622B_RE = /^a b+/u;
 

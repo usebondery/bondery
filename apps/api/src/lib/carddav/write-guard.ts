@@ -64,8 +64,44 @@ async function countWindow(tx: PrismaClient, deviceId: string): Promise<WindowCo
 }
 
 /**
+ * True while the device is inside its setup window, by the database clock. A first sync uploads
+ * the phone's local-only contacts, which is a burst of creates the steady limit would pause.
+ */
+async function isInSetupWindow(tx: PrismaClient, deviceId: string): Promise<boolean> {
+  const [row] = await tx.$queryRaw<{ is_new: boolean }[]>`
+    SELECT created_at > now() - make_interval(hours => ${CARDDAV_LIMITS.guardSetupWindowHours})
+      AS is_new
+    FROM carddav_devices
+    WHERE id = ${deviceId}::uuid
+  `;
+  return row?.is_new === true;
+}
+
+/** True when the counts pass a limit. Reads the device age only when the steady write limit is passed. */
+async function isOverLimit(
+  tx: PrismaClient,
+  deviceId: string,
+  counts: WindowCounts,
+): Promise<boolean> {
+  if (counts.deletes > CARDDAV_LIMITS.guardMaxDeletes) {
+    return true;
+  }
+  if (counts.writes <= CARDDAV_LIMITS.guardMaxWrites) {
+    return false;
+  }
+  if (await isInSetupWindow(tx, deviceId)) {
+    return counts.writes > CARDDAV_LIMITS.guardSetupMaxWrites;
+  }
+  return true;
+}
+
+/**
  * Records one create, edit or delete from a device, then pauses the device when the window
  * holds more than `guardMaxDeletes` deletes or more than `guardMaxWrites` creates and edits.
+ * During the device's first `guardSetupWindowHours`, the write limit is `guardSetupMaxWrites`,
+ * so a first sync of a large address book finishes without a pause. The delete limit never
+ * changes, because a mass delete is the damage the guard exists to stop.
+ *
  * The write that crosses the line still commits. The next one is refused by
  * `assertDeviceMayWrite`. The pause and the row share the caller's transaction, so a rolled-back
  * write leaves neither.
@@ -78,10 +114,7 @@ async function recordDeviceWrite(
   await tx.carddavDeviceWrite.create({ data: { deviceId, kind } });
 
   const counts = await countWindow(tx, deviceId);
-  const overLimit =
-    counts.deletes > CARDDAV_LIMITS.guardMaxDeletes ||
-    counts.writes > CARDDAV_LIMITS.guardMaxWrites;
-  if (!overLimit) {
+  if (!(await isOverLimit(tx, deviceId, counts))) {
     return;
   }
 

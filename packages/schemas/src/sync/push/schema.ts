@@ -13,7 +13,7 @@ import type {
   SyncPushResult,
   SyncTagWriteData,
   WriteResult,
-} from "./types.js";
+} from "#sync/push/types.js";
 
 export const syncPushRequestSchema: z.ZodType<SyncPushRequest> = z.object({
   deviceId: z.string().uuid().describe("Device that sent these mutations"),

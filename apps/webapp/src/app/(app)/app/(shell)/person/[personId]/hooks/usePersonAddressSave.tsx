@@ -15,6 +15,7 @@ import { notifications } from "@mantine/notifications";
 import { IconClock, IconMapPin } from "@tabler/icons-react";
 import type { Dispatch, SetStateAction } from "react";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
+import { useFeature } from "@/hooks/useFeature";
 import { fetchTimezoneForCoordinates } from "@/lib/api/geocode";
 import type { useUpdateContactMutation } from "@/lib/query/hooks/useContactMutations";
 import type { ContactAddressSavePayload } from "../utils/contactAddressUtils";
@@ -42,6 +43,10 @@ export function usePersonAddressSave({
   updateContactMutation,
   handleContactFieldSave,
 }: UsePersonAddressSaveOptions) {
+  // Resolving a timezone from coordinates calls Mapy.com. Without it the prompt below would
+  // only lead to an error toast, so it is not offered.
+  const { isAvailable: canResolveTimezone } = useFeature("address-lookup");
+
   const handleSaveAddress = async (payload: ContactAddressSavePayload) => {
     if (!contact || !personId) {
       return;
@@ -81,7 +86,13 @@ export function usePersonAddressSave({
 
         const lat = payload.suggestedLocation?.latitude;
         const lon = payload.suggestedLocation?.longitude;
-        if (lat !== null && lat !== undefined && lon !== null && lon !== undefined) {
+        if (
+          canResolveTimezone &&
+          lat !== null &&
+          lat !== undefined &&
+          lon !== null &&
+          lon !== undefined
+        ) {
           openStandardConfirmModal({
             cancelLabel: tAddress("LocationUpdateCancel"),
             confirmLabel: tAddress("LocationUpdateConfirm"),

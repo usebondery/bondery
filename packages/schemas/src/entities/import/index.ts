@@ -23,7 +23,7 @@ export {
   vcardParseResponseSchema,
   vcardPreparedContactSchema,
   vcardSourceIdSchema,
-} from "./schema.js";
+} from "#entities/import/schema.js";
 export type {
   EnrichContactRequest,
   InstagramImportCommitRequest,
@@ -48,6 +48,6 @@ export type {
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
-} from "./types.js";
-export type { VCardSourceId } from "./vcard-source.js";
-export { VCARD_SOURCE_IDS } from "./vcard-source.js";
+} from "#entities/import/types.js";
+export type { VCardSourceId } from "#entities/import/vcard-source.js";
+export { VCARD_SOURCE_IDS } from "#entities/import/vcard-source.js";

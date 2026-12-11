@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Sources de la carte",
   "AttributionTooltip": "Contributeurs OpenStreetMap. Tuiles par OpenFreeMap.",
+  "ClusterCountAria": "{count} de persoane în acest loc",
+  "ClusterCountAria_one": "{count} persoană în acest loc",
+  "ClusterCountAria_other": "{count} de persoane în acest loc",
   "Location": "Lieu",
   "ZoomControls": "Zoom de la carte",
   "ZoomIn": "Zoom avant",

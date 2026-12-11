@@ -11,7 +11,7 @@ import {
   entityAuditSchema,
   entityIdentitySchema,
   makeCollectionResponseSchema,
-} from "../_shared/schema.js";
+} from "#entities/_shared/schema.js";
 import type {
   ImportantDate,
   ImportantDateInputValidated,
@@ -20,7 +20,7 @@ import type {
   ImportantDatesListResponse,
   ImportantDateType,
   ReplaceImportantDatesInput,
-} from "./types.js";
+} from "#entities/important-date/types.js";
 
 const isoDateSchema = z
   .string()

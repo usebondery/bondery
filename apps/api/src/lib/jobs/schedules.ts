@@ -31,7 +31,7 @@ const JOB_QUEUES = [
 
 /** Deployment switches that decide which optional job groups run. */
 export interface JobOptions {
-  /** `BONDERY_INFRA_CARDDAV_ENABLED`. Off registers no CardDAV queue, worker or schedule. */
+  /** The `carddav` feature switch. Off registers no CardDAV queue, worker or schedule. */
   isCarddavEnabled: boolean;
 }
 

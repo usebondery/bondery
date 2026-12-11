@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { isUuidV7 } from "@bondery/helpers/ids";
 
-import { injectCreateIds } from "./inject-create-ids.js";
+import { injectCreateIds } from "#inject-create-ids.js";
 
 describe("injectCreateIds", () => {
   it("injects UUIDv7 when id is missing", () => {

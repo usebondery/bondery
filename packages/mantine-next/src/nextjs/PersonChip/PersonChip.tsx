@@ -13,6 +13,8 @@ import { IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
 import { type ReactElement, type ReactNode, useEffect, useRef } from "react";
 import Link, { hrefAssert } from "#nextjs/nextLink.js";
 import { PersonAvatarTooltip } from "#nextjs/PersonAvatar/PersonAvatarTooltip.js";
+import { PersonChip as PersonChipView } from "#PersonChip/PersonChip.js";
+import { personChipSizes } from "#PersonChip/personChipLayout.js";
 import { PEOPLE_PICKER_DROPDOWN_WIDTH } from "#peoplePicker/constants.js";
 import { PeoplePickerDropdownBody } from "#peoplePicker/PeoplePickerDropdownBody.js";
 import {
@@ -21,8 +23,6 @@ import {
 } from "#peoplePicker/peoplePickerPagedList.js";
 import { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
 import { nonEmpty } from "#utils/nonEmpty.js";
-import { PersonChip as PersonChipView } from "../../PersonChip/PersonChip.js";
-import { personChipSizes } from "../../PersonChip/personChipLayout.js";
 
 type PersonChipIdentity = ContactPreview & {
   headline?: string | null;

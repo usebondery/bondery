@@ -237,4 +237,46 @@ export async function getSubscriptionByStripeId(stripeSubscriptionId: string): P
   }
 }
 
+/**
+ * Read a user's subscription row for display in routes.
+ * Returns null when no subscription exists. Uses findFirst (not findUnique)
+ * because subscriptions.userId has no unique constraint.
+ */
+export async function getUserSubscription(userId: string): Promise<{
+  billingInterval: string | null;
+  cancelAtPeriodEnd: boolean;
+  currency: string | null;
+  currentPeriodEnd: Date | null;
+  paymentFailureCount: number | null;
+  productName: string | null;
+  status: string;
+  stripeCustomerId: string;
+  stripeStatus: string | null;
+  trialEndsAt: Date | null;
+  unitAmount: number | null;
+} | null> {
+  const row = await prisma.subscription.findFirst({
+    select: {
+      billingInterval: true,
+      cancelAtPeriodEnd: true,
+      currency: true,
+      currentPeriodEnd: true,
+      paymentFailureCount: true,
+      productName: true,
+      status: true,
+      stripeCustomerId: true,
+      stripeStatus: true,
+      trialEndsAt: true,
+      unitAmount: true,
+    },
+    where: { userId },
+  });
+
+  if (!row) {
+    return null;
+  }
+
+  return row;
+}
+
 export { mapStripeStatus } from "./map-status.js";

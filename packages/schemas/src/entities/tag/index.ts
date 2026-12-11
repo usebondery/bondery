@@ -17,7 +17,7 @@ export {
   tagUpdateResponseSchema,
   tagWithCountSchema,
   updateTagSchema,
-} from "./schema.js";
+} from "#entities/tag/schema.js";
 export type {
   AddContactsToTagResponse,
   ContactTagBody,
@@ -36,4 +36,4 @@ export type {
   TagUpdateResponse,
   TagWithCount,
   UpdateTagInput,
-} from "./types.js";
+} from "#entities/tag/types.js";

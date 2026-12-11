@@ -7,6 +7,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import { isIP } from "node:net";
 import { connect } from "node:tls";
 
 import type { FastifyBaseLogger } from "fastify";
@@ -53,7 +54,7 @@ export async function inspectRedisTls(
   }
 
   const connectionOptions = resolveRedisConnectionOptions(redisUrl, env);
-  const host = url.hostname;
+  const host = url.hostname.replace(/^\[|\]$/gu, "");
   const port = Number(url.port || REDIS_TLS_PORT);
 
   return new Promise((resolve, reject) => {
@@ -63,8 +64,9 @@ export async function inspectRedisTls(
         minVersion: "TLSv1.2",
         port,
         rejectUnauthorized: true,
-        servername: host,
         ...connectionOptions.tls,
+        // SNI takes host names only; Node still checks an IP against the certificate.
+        ...(isIP(host) ? {} : { servername: host }),
       },
       () => {
         const expiresAt = Date.parse(socket.getPeerCertificate().valid_to);

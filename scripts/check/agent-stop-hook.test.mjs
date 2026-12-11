@@ -5,7 +5,6 @@ import { parseProduct, stopHookResult } from "./agent-stop-hook.mjs";
 
 const FAIL = { status: 1, stderr: "types boom", stdout: "FAIL types (1.0s)" };
 const PASS = { status: 0, stdout: "check:changed: all checks passed" };
-const SKIPPED = { status: 3, stdout: "skipped env" };
 const PRODUCT_FLAG_RE = /--product claude or --product cursor/u;
 
 describe("parseProduct", () => {
@@ -33,9 +32,8 @@ describe("stopHookResult", () => {
     assert.equal(second.stderr, "");
   });
 
-  it("allows Claude when check:changed passes or skips for a live dev session", () => {
+  it("allows Claude when check:changed passes", () => {
     assert.equal(stopHookResult("claude", {}, PASS).exitCode, 0);
-    assert.equal(stopHookResult("claude", {}, SKIPPED).exitCode, 0);
   });
 
   it("asks Cursor to continue with a follow-up when the check fails", () => {
@@ -50,7 +48,6 @@ describe("stopHookResult", () => {
   it("does not follow up when Cursor already aborted, or when the check passed", () => {
     assert.equal(stopHookResult("cursor", { status: "aborted" }, FAIL).stdout, "{}\n");
     assert.equal(stopHookResult("cursor", { status: "completed" }, PASS).stdout, "{}\n");
-    assert.equal(stopHookResult("cursor", { status: "completed" }, SKIPPED).stdout, "{}\n");
   });
 });
 

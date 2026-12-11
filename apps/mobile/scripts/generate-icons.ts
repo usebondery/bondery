@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateIcons } from "@bondery/branding/icon-generator";
 import { detachPromise } from "@bondery/helpers/async";
+import { runTask } from "@bondery/helpers/boot";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -46,15 +47,16 @@ function writeIconSvgModule(svgContents: string): void {
 }
 
 async function main(): Promise<void> {
-  await generateIcons({
-    baseDir: __dirname,
-    icons,
-    svgPath,
-  });
-  writeIconSvgModule(readFileSync(svgPath, "utf8"));
+  await runTask(
+    { active: "Generating icons from SVG", done: "Generated icons from SVG" },
+    async () => {
+      await generateIcons({ baseDir: __dirname, icons, svgPath });
+      writeIconSvgModule(readFileSync(svgPath, "utf8"));
+    },
+  );
 }
 
-detachPromise(main(), (error: unknown) => {
-  console.error("❌ Error writing login SVG module:", error);
+// `runTask` has already printed the failure, so only the exit code is left to set.
+detachPromise(main(), () => {
   process.exitCode = 1;
 });

@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateIcons } from "@bondery/branding/icon-generator";
 import { detachPromise } from "@bondery/helpers/async";
+import { runTask } from "@bondery/helpers/boot";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -31,33 +32,33 @@ const icons = [
 
 const svgPath = join(__dirname, "../../../packages/branding/src/assets/icon.svg");
 
-async function main(): Promise<void> {
-  await generateIcons({
-    baseDir: __dirname,
-    icons,
-    svgPath,
+/** Copy the source icon into llm-plugins/claude and llm-plugins/openai. */
+function buildLlmPlugins(): void {
+  const build = spawnSync(process.execPath, [join(repoRoot, "scripts/pkg/build-llm-plugins.mjs")], {
+    cwd: repoRoot,
+    encoding: "utf8",
   });
+  if (build.error) {
+    throw build.error;
+  }
+  if (build.status !== 0) {
+    throw new Error(`${build.stderr}${build.stdout}`.trim() || `exit code ${build.status}`);
+  }
+}
+
+async function main(): Promise<void> {
+  await runTask({ active: "Generating icons from SVG", done: "Generated icons from SVG" }, () =>
+    generateIcons({ baseDir: __dirname, icons, svgPath }),
+  );
 
   if (!includePluginIcon) {
     return;
   }
 
-  // Copy the source icon into llm-plugins/claude and llm-plugins/openai.
-  const build = spawnSync(process.execPath, [join(repoRoot, "scripts/pkg/build-llm-plugins.mjs")], {
-    cwd: repoRoot,
-    stdio: "inherit",
-  });
-  if (build.error) {
-    console.error(build.error.message);
-    process.exitCode = 1;
-    return;
-  }
-  if (build.status !== 0) {
-    process.exitCode = build.status ?? 1;
-  }
+  await runTask({ active: "Building LLM plugins", done: "Built LLM plugins" }, buildLlmPlugins);
 }
 
-detachPromise(main(), (error: unknown) => {
-  console.error(error);
+// `runTask` has already printed the failure, so only the exit code is left to set.
+detachPromise(main(), () => {
   process.exitCode = 1;
 });

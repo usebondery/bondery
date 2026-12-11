@@ -1,7 +1,7 @@
+import type { Contact } from "#entities/contact/types.js";
+import type { VCardSourceId } from "#entities/import/vcard-source.js";
+import type { ImportantDateType } from "#entities/important-date/types.js";
 import type { ChannelType, PhoneType } from "#primitives/channel/types.js";
-import type { Contact } from "../contact/types.js";
-import type { ImportantDateType } from "../important-date/types.js";
-import type { VCardSourceId } from "./vcard-source.js";
 
 export interface ScrapedWorkHistoryEntry {
   companyLinkedinId?: string;

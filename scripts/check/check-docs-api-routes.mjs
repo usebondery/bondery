@@ -51,6 +51,7 @@ const API_FIRST_SEGMENTS = new Set([
   "chat",
   "contacts",
   "extension",
+  "features",
   "geocode",
   "groups",
   "health",

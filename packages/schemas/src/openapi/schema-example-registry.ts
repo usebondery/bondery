@@ -150,11 +150,11 @@ import {
   importantDatesReplaceBodySchema,
   mergeAvatarIdentityQuerySchema,
 } from "#http/index.js";
+import { OPENAPI_SCHEMA_EXAMPLES } from "#openapi/example-fixtures.js";
 import { syncConflictErrorResponseSchema } from "#sync/conflict/index.js";
 import { syncBootstrapResponseSchema, syncPullResponseSchema } from "#sync/pull/index.js";
 import { syncPushRequestSchema, syncPushResponseSchema } from "#sync/push/index.js";
 import { syncWsTicketResponseSchema } from "#sync/ws/schema.js";
-import { OPENAPI_SCHEMA_EXAMPLES } from "./example-fixtures.js";
 
 type OpenApiSchemaExampleEntry = {
   name: string;

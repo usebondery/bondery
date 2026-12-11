@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { compareVersions, isVersionBelow } from "./version-utils.js";
+import { compareVersions, isVersionBelow } from "#version/version-utils.js";
 
 describe("isVersionBelow", () => {
   it("treats equal and newer 3-part versions as not below", () => {

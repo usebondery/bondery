@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 import { fixturePath } from "@bondery/test-fixtures/fixtures";
-import { decodeContactFileBytes, legacyCharsetForCountry } from "./decode-contact-file-bytes.js";
+import {
+  decodeContactFileBytes,
+  legacyCharsetForCountry,
+} from "#contact-file/decode-contact-file-bytes.js";
 
 const NON_ASCII_RE = /\P{ASCII}/u;
 const REPLACEMENT_CHARACTER = "�";

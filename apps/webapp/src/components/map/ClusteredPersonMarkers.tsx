@@ -3,41 +3,153 @@
 import { PersonAvatarTooltip } from "@bondery/mantine-next";
 import { Marker, type MarkerEvent, useMap } from "@vis.gl/react-maplibre";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import Supercluster, { type ClusterFeature, type PointFeature } from "supercluster";
+import { useMapCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { firstNonEmpty } from "@/lib/shared/nonEmpty";
+import {
+  type ClusterPointProperties,
+  collectAutoSpiderfySessions,
+  isFiniteCoordinate,
+  isSpiderfiedCluster,
+  type MapClusterItem,
+  mergeSpiderfySessions,
+  readPointCoordinates,
+  type SpiderfySession,
+  spiderfySessionKey,
+  useClusterItems,
+  useSpiderfySession,
+} from "./mapClusterSession";
 import { ClusterMapBubble, PersonMapAvatarMarker } from "./mapMarkerIcons";
 import type { PeopleMapMarker } from "./PeopleMap";
+import { SpiderfiedPlaceMarkers } from "./SpiderfiedPlaceMarkers";
 
 const PATTERN = /\s+/u;
-
 const CLUSTER_RADIUS_PX = 50;
 
-type ClusterPointProperties = {
-  markerId: string;
-};
+function PersonPointMarker({
+  disableChipNavigation,
+  marker,
+}: {
+  disableChipNavigation: boolean;
+  marker: PeopleMapMarker;
+}) {
+  const router = useRouter();
+  const nameParts = marker.name.trim().split(PATTERN).filter(Boolean);
+  const firstName = firstNonEmpty(marker.firstName, nameParts[0]) ?? marker.name;
+  const lastName = marker.lastName ?? (nameParts.length > 1 ? nameParts.slice(1).join(" ") : null);
+  const canNavigate = Boolean(marker.href) && !disableChipNavigation;
 
-type MapClusterItem = ClusterFeature<ClusterPointProperties> | PointFeature<ClusterPointProperties>;
-
-function isFiniteCoordinate(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
+  return (
+    <Marker
+      anchor="center"
+      latitude={marker.latitude}
+      longitude={marker.longitude}
+      onClick={
+        canNavigate
+          ? (event: MarkerEvent<MouseEvent>) => {
+              event.originalEvent.stopPropagation();
+              router.push(routeAssert(marker.href as string));
+            }
+          : undefined
+      }
+      style={{ cursor: canNavigate ? "pointer" : "default" }}
+    >
+      <PersonAvatarTooltip
+        person={{
+          avatar: marker.avatarUrl ?? null,
+          firstName,
+          headline: marker.headline ?? null,
+          id: marker.personId ?? marker.id,
+          lastName,
+          location: marker.location ?? null,
+        }}
+      >
+        <PersonMapAvatarMarker
+          avatarUrl={marker.avatarUrl}
+          firstName={firstName}
+          lastName={lastName}
+          name={marker.name}
+        />
+      </PersonAvatarTooltip>
+    </Marker>
+  );
 }
 
-function readPointCoordinates(
-  coordinates: unknown,
-): { latitude: number; longitude: number } | null {
-  if (!Array.isArray(coordinates) || coordinates.length < 2) {
+function ClusterCountMarker({
+  ariaLabel,
+  clusterFeature,
+  coords,
+  count,
+  onClusterClick,
+}: {
+  ariaLabel: string;
+  clusterFeature: ClusterFeature<ClusterPointProperties>;
+  coords: { latitude: number; longitude: number };
+  count: number;
+  onClusterClick: (feature: ClusterFeature<ClusterPointProperties>) => void;
+}) {
+  return (
+    <Marker
+      anchor="center"
+      latitude={coords.latitude}
+      longitude={coords.longitude}
+      onClick={(event: MarkerEvent<MouseEvent>) => {
+        event.originalEvent.stopPropagation();
+        onClusterClick(clusterFeature);
+      }}
+      style={{ cursor: "pointer" }}
+    >
+      <ClusterMapBubble ariaLabel={ariaLabel} count={count} />
+    </Marker>
+  );
+}
+
+function ClusterOrPersonMarker({
+  clusterAriaLabel,
+  disableChipNavigation,
+  feature,
+  markersById,
+  onClusterClick,
+  sessions,
+}: {
+  clusterAriaLabel: (count: number) => string;
+  disableChipNavigation: boolean;
+  feature: MapClusterItem;
+  markersById: Map<string, PeopleMapMarker>;
+  onClusterClick: (feature: ClusterFeature<ClusterPointProperties>) => void;
+  sessions: readonly SpiderfySession[];
+}) {
+  const coords = readPointCoordinates(feature.geometry?.coordinates);
+  if (!coords) {
     return null;
   }
-  const [longitude, latitude] = coordinates;
-  if (!isFiniteCoordinate(longitude) || !isFiniteCoordinate(latitude)) {
+
+  if ("cluster" in feature.properties && feature.properties.cluster) {
+    const clusterFeature = feature as ClusterFeature<ClusterPointProperties>;
+    const count = clusterFeature.properties.point_count;
+    if (isSpiderfiedCluster(clusterFeature.properties.cluster_id, coords, sessions)) {
+      return null;
+    }
+    return (
+      <ClusterCountMarker
+        ariaLabel={clusterAriaLabel(count)}
+        clusterFeature={clusterFeature}
+        coords={coords}
+        count={count}
+        onClusterClick={onClusterClick}
+      />
+    );
+  }
+
+  const pointFeature = feature as PointFeature<ClusterPointProperties>;
+  const marker = markersById.get(pointFeature.properties.markerId);
+  if (!marker) {
     return null;
   }
-  if (Math.abs(latitude) > 90) {
-    return null;
-  }
-  return { latitude, longitude };
+
+  return <PersonPointMarker disableChipNavigation={disableChipNavigation} marker={marker} />;
 }
 
 export function ClusteredPersonMarkers({
@@ -48,8 +160,7 @@ export function ClusteredPersonMarkers({
   markers: PeopleMapMarker[];
 }) {
   const { current: map } = useMap();
-  const router = useRouter();
-  const [items, setItems] = useState<MapClusterItem[]>([]);
+  const t = useMapCommonTranslations();
 
   const validMarkers = useMemo(
     () =>
@@ -87,150 +198,40 @@ export function ClusteredPersonMarkers({
     return index;
   }, [validMarkers]);
 
-  useEffect(() => {
-    if (!map) {
-      return;
-    }
-
-    const refresh = () => {
-      try {
-        const bounds = map.getBounds();
-        if (!bounds || bounds.isEmpty()) {
-          setItems([]);
-          return;
-        }
-
-        const zoom = Math.max(0, Math.floor(map.getZoom()));
-        const next = clusterIndex.getClusters(
-          [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()],
-          zoom,
-        );
-        setItems(next as MapClusterItem[]);
-      } catch {
-        setItems([]);
-      }
-    };
-
-    const onLoad = () => {
-      refresh();
-    };
-
-    if (map.isStyleLoaded()) {
-      refresh();
-    } else {
-      map.once("load", onLoad);
-    }
-
-    map.on("moveend", refresh);
-    map.on("zoomend", refresh);
-
-    return () => {
-      map.off("load", onLoad);
-      map.off("moveend", refresh);
-      map.off("zoomend", refresh);
-    };
-  }, [map, clusterIndex]);
-
-  const handleClusterClick = (feature: ClusterFeature<ClusterPointProperties>) => {
-    if (!map) {
-      return;
-    }
-
-    const coords = readPointCoordinates(feature.geometry?.coordinates);
-    if (!coords) {
-      return;
-    }
-
-    const clusterId = feature.properties.cluster_id;
-    const expansionZoom = Math.min(
-      clusterIndex.getClusterExpansionZoom(clusterId),
-      map.getMaxZoom(),
-    );
-
-    map.easeTo({
-      center: [coords.longitude, coords.latitude],
-      zoom: expansionZoom,
-    });
-  };
+  const { items, zoom } = useClusterItems(map, clusterIndex);
+  const { handleClusterClick, spiderfy } = useSpiderfySession(map, clusterIndex, markersById);
+  const autoSessions = useMemo(
+    () => collectAutoSpiderfySessions({ clusterIndex, items, markersById, zoom }),
+    [clusterIndex, items, markersById, zoom],
+  );
+  const sessions = mergeSpiderfySessions(spiderfy, autoSessions);
 
   return (
     <>
-      {items.map((feature) => {
-        const coords = readPointCoordinates(feature.geometry?.coordinates);
-        if (!coords) {
-          return null;
-        }
-
-        if ("cluster" in feature.properties && feature.properties.cluster) {
-          const clusterFeature = feature as ClusterFeature<ClusterPointProperties>;
-          const count = clusterFeature.properties.point_count;
-
-          return (
-            <Marker
-              anchor="center"
-              key={`cluster-${clusterFeature.properties.cluster_id}`}
-              latitude={coords.latitude}
-              longitude={coords.longitude}
-              onClick={(event: MarkerEvent<MouseEvent>) => {
-                event.originalEvent.stopPropagation();
-                handleClusterClick(clusterFeature);
-              }}
-              style={{ cursor: "pointer" }}
-            >
-              <ClusterMapBubble count={count} />
-            </Marker>
-          );
-        }
-
-        const pointFeature = feature as PointFeature<ClusterPointProperties>;
-        const marker = markersById.get(pointFeature.properties.markerId);
-        if (!marker) {
-          return null;
-        }
-
-        const nameParts = marker.name.trim().split(PATTERN).filter(Boolean);
-        const firstName = firstNonEmpty(marker.firstName, nameParts[0]) ?? marker.name;
-        const lastName =
-          marker.lastName ?? (nameParts.length > 1 ? nameParts.slice(1).join(" ") : null);
-
-        const canNavigate = Boolean(marker.href) && !disableChipNavigation;
-
-        return (
-          <Marker
-            anchor="center"
-            key={`${marker.id}-${marker.latitude}-${marker.longitude}`}
-            latitude={marker.latitude}
-            longitude={marker.longitude}
-            onClick={
-              canNavigate
-                ? (event: MarkerEvent<MouseEvent>) => {
-                    event.originalEvent.stopPropagation();
-                    router.push(routeAssert(marker.href as string));
-                  }
-                : undefined
-            }
-            style={{ cursor: canNavigate ? "pointer" : "default" }}
-          >
-            <PersonAvatarTooltip
-              person={{
-                avatar: marker.avatarUrl ?? null,
-                firstName,
-                headline: marker.headline ?? null,
-                id: marker.personId ?? marker.id,
-                lastName,
-                location: marker.location ?? null,
-              }}
-            >
-              <PersonMapAvatarMarker
-                avatarUrl={marker.avatarUrl}
-                firstName={firstName}
-                lastName={lastName}
-                name={marker.name}
-              />
-            </PersonAvatarTooltip>
-          </Marker>
-        );
-      })}
+      {sessions.map((session) => (
+        <SpiderfiedPlaceMarkers
+          disableChipNavigation={disableChipNavigation}
+          key={spiderfySessionKey(session)}
+          latitude={session.latitude}
+          longitude={session.longitude}
+          markers={session.markers}
+        />
+      ))}
+      {items.map((feature) => (
+        <ClusterOrPersonMarker
+          clusterAriaLabel={(count) => t("ClusterCountAria", { count })}
+          disableChipNavigation={disableChipNavigation}
+          feature={feature}
+          key={
+            "cluster" in feature.properties && feature.properties.cluster
+              ? `cluster-${feature.properties.cluster_id}`
+              : `point-${feature.properties.markerId}`
+          }
+          markersById={markersById}
+          onClusterClick={handleClusterClick}
+          sessions={sessions}
+        />
+      ))}
     </>
   );
 }

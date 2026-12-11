@@ -14,7 +14,7 @@ export {
   linkedInDataResponseSchema,
   linkedInDataUpsertResponseSchema,
   workHistoryEntrySchema,
-} from "./enrich-schema.js";
+} from "#entities/contact/enrich-schema.js";
 export {
   contactSortOrderSchema,
   contactsFilterSchema,
@@ -27,7 +27,7 @@ export {
   mapAddressPinsResponseSchema,
   mapPinSchema,
   mapPinsResponseSchema,
-} from "./list-schema.js";
+} from "#entities/contact/list-schema.js";
 export {
   relationshipGraphEdgeSchema,
   relationshipGraphGroupSchema,
@@ -35,7 +35,7 @@ export {
   relationshipGraphNodeSchema,
   relationshipGraphResponseSchema,
   relationshipGraphUnlinkedPersonSchema,
-} from "./relationship-graph-schema.js";
+} from "#entities/contact/relationship-graph-schema.js";
 export {
   bySocialLookupResponseSchema,
   contactListItemSchema,
@@ -59,12 +59,12 @@ export {
   updateContactIdentitySchema,
   updateContactInputSchema,
   updateContactRelationshipInputSchema,
-} from "./schema.js";
+} from "#entities/contact/schema.js";
 export {
   contactShareFieldPreviewSchema,
   contactSharePreviewResponseSchema,
   shareableFieldSchema,
-} from "./share-schema.js";
+} from "#entities/contact/share-schema.js";
 export type {
   AddressPin,
   BySocialLookupResponse,
@@ -123,4 +123,4 @@ export type {
   UpdateContactInput,
   UpdateContactRelationshipInput,
   WorkHistoryEntry,
-} from "./types.js";
+} from "#entities/contact/types.js";

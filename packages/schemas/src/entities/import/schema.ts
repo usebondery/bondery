@@ -4,11 +4,9 @@ import {
   VCARD_IMPORT_COMMIT_BATCH_SIZE,
 } from "#constants/import.js";
 import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
-import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
-import { nullableDateTimeSchema } from "../_shared/schema.js";
-import { contactAddressTypeSchema } from "../address/schema.js";
-import { contactSchema } from "../contact/schema.js";
-import { importantDateTypeSchema } from "../important-date/schema.js";
+import { nullableDateTimeSchema } from "#entities/_shared/schema.js";
+import { contactAddressTypeSchema } from "#entities/address/schema.js";
+import { contactSchema } from "#entities/contact/schema.js";
 import type {
   EnrichContactRequest,
   InstagramImportCommitRequest,
@@ -33,9 +31,11 @@ import type {
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
-} from "./types.js";
-import type { VCardSourceId } from "./vcard-source.js";
-import { VCARD_SOURCE_IDS } from "./vcard-source.js";
+} from "#entities/import/types.js";
+import type { VCardSourceId } from "#entities/import/vcard-source.js";
+import { VCARD_SOURCE_IDS } from "#entities/import/vcard-source.js";
+import { importantDateTypeSchema } from "#entities/important-date/schema.js";
+import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
 
 const vcardPreparedPhoneSchema = z.object({
   preferred: z.boolean().describe("True when this is the contact's primary phone number"),

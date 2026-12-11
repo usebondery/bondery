@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   enrichContactRequestSchema,
   instagramImportCommitRequestSchema,
@@ -25,7 +24,7 @@ import type {
   vcardParseResponseSchema,
   vcardPreparedContactSchema,
   vcardSourceIdSchema,
-} from "./schema.js";
+} from "#entities/import/schema.js";
 import type {
   EnrichContactRequest,
   InstagramImportCommitRequest,
@@ -50,8 +49,9 @@ import type {
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
-} from "./types.js";
-import type { VCardSourceId } from "./vcard-source.js";
+} from "#entities/import/types.js";
+import type { VCardSourceId } from "#entities/import/vcard-source.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ScrapedWorkHistoryEntry = Assert<
   IsEqual<ScrapedWorkHistoryEntry, z.infer<typeof scrapedWorkHistoryEntrySchema>>

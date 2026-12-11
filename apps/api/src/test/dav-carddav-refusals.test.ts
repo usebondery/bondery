@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { prisma } from "@bondery/db";
 import { CARDDAV_LIMITS } from "@bondery/schemas";
 import {
   addressbookQuery,

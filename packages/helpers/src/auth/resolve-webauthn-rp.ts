@@ -1,4 +1,4 @@
-import { resolveCookieDomain } from "./resolve-cookie-domain.js";
+import { resolveCookieDomain } from "#auth/resolve-cookie-domain.js";
 
 const PATTERN_5C2F2B24_RE = /\/+$/u;
 const Z0_Z0_Z0_Z0_Z0_Z0_RE =

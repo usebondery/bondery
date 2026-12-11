@@ -9,7 +9,7 @@ import {
   parseLocalCalendarDate,
   toLocalCalendarDate,
   toLocalCalendarDateString,
-} from "./local-calendar-date.js";
+} from "#date/local-calendar-date.js";
 
 describe("formatLocalCalendarDate", () => {
   it("writes YYYY-MM-DD from local fields", () => {

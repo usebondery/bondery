@@ -2,7 +2,7 @@ import { z } from "zod";
 import { updatedAtSchema } from "#entities/_shared/index.js";
 import { createContactApiInputSchema, updateContactInputSchema } from "#entities/contact/index.js";
 import { replaceImportantDatesSchema } from "#entities/important-date/index.js";
-import type { SyncMutation, SyncMutationType } from "./types.js";
+import type { SyncMutation, SyncMutationType } from "#sync/mutations/types.js";
 
 const syncMutationBaseSchema = z.object({
   baseUpdatedAt: updatedAtSchema

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { firstSearchParam, parseAuthCallbackSearch } from "./parse-auth-callback-search.js";
+import { firstSearchParam, parseAuthCallbackSearch } from "#auth/parse-auth-callback-search.js";
 
 describe("firstSearchParam", () => {
   it("returns a trimmed string", () => {

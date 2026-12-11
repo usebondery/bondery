@@ -12,6 +12,11 @@ import { useChatPageTranslations } from "@/lib/i18n/generated/hooks";
 export function ChatQuotaBadge({ subscriptionStatus }: { subscriptionStatus: SubscriptionStatus }) {
   const t = useChatPageTranslations();
 
+  // A deployment that caps nothing has no allowance to count down. See ADR 0038 question 1.
+  if (!subscriptionStatus.aiQuotaEnforced) {
+    return null;
+  }
+
   if (subscriptionStatus.plan === "premium") {
     const { aiMessagesUsed, aiMessageLimit } = subscriptionStatus;
     if (aiMessageLimit <= 0 || aiMessagesUsed / aiMessageLimit < 0.8) {

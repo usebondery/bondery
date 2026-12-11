@@ -1,5 +1,5 @@
-import type { PaginationMeta } from "../_shared/types.js";
-import type { Contact } from "../contact/types.js";
+import type { PaginationMeta } from "#entities/_shared/types.js";
+import type { Contact } from "#entities/contact/types.js";
 
 export type MergeConflictChoice = "left" | "right";
 

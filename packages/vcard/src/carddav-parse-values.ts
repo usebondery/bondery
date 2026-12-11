@@ -7,6 +7,7 @@ import type {
 } from "#carddav-projection.js";
 import { YEARLESS_SENTINEL_YEAR } from "#carddav-projection.js";
 import { splitUnescaped, unescapeVCardText } from "#carddav-text.js";
+import { isRealCalendarDate } from "#contact-dates.js";
 import type { VCardProperty } from "#model.js";
 import { getParameter } from "#parse/property-parsing.js";
 import { APPLE_STANDARD_LABEL_RE, DATE_TYPE_LABELS } from "#serialize-v3.js";
@@ -18,8 +19,6 @@ const DATA_URI_RE = /^data:(?<group1>[^;,]+)?(?<group2>;base64)?,(?<group3>.*)$/
 const WHITESPACE_RE = /\s+/gu;
 const PLAIN_DATE_LABEL_RE =
   /^(?<group1>Birthday|Anniversary|Name day|Graduation|Other)(?:: (?<group2>[\s\S]*))?$/u;
-const MAX_DAY = 31;
-const MAX_MONTH = 12;
 
 interface DeviceCardPhoto {
   bytes: Uint8Array;
@@ -92,8 +91,10 @@ function deviceDate(entry: VCardProperty): string | null {
   if (!(year && month && day)) {
     return null;
   }
-  const inRange = (part: string, max: number): boolean => Number(part) >= 1 && Number(part) <= max;
-  if (!(inRange(month, MAX_MONTH) && inRange(day, MAX_DAY))) {
+  const storedYear = omitYear ? YEARLESS_SENTINEL_YEAR : Number(year);
+  // A date that does not exist (31 February) is dropped. The database would roll it over to
+  // the next month and store a different day.
+  if (!isRealCalendarDate(storedYear, Number(month), Number(day))) {
     return null;
   }
   return `${omitYear ? YEARLESS_SENTINEL_YEAR : year}-${month}-${day}`;

@@ -10,6 +10,7 @@ import {
   ModalTitle,
   PeopleMultiPickerInput,
   successNotificationTemplate,
+  warningNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import { Center, Loader, Stack, Text } from "@mantine/core";
@@ -98,11 +99,12 @@ function AddPeopleToGroupForm({ groupId, groupLabel, modalId }: AddPeopleToGroup
 
   const handleSubmit = async () => {
     if (selectedIds.length === 0) {
-      notifications.show({
-        color: "yellow",
-        message: t("AddPeopleModal.NoSelectionDescription"),
-        title: t("AddPeopleModal.NoSelectionTitle"),
-      });
+      notifications.show(
+        warningNotificationTemplate({
+          description: t("AddPeopleModal.NoSelectionDescription"),
+          title: t("AddPeopleModal.NoSelectionTitle"),
+        }),
+      );
       return;
     }
 

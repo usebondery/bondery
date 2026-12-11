@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { resolveCookieDomain } from "./resolve-cookie-domain.js";
+import { resolveCookieDomain } from "#auth/resolve-cookie-domain.js";
 
 describe("resolveCookieDomain", () => {
   it("returns parent domain for app subdomain", () => {

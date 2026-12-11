@@ -74,15 +74,7 @@ export function TelephonePrefixPicker({
       size={size}
       style={style}
       targetFallback={nonEmpty(value) ?? resolvedSearchPlaceholder}
-      targetItem={
-        selected
-          ? {
-              flag: selected.flag,
-              main: selected.displayPrefix,
-              supporting: localizeTelephonePrefixLabel(selected, intlTag),
-            }
-          : undefined
-      }
+      targetItem={selected ? { flag: selected.flag, main: selected.displayPrefix } : undefined}
       value={value}
     />
   );

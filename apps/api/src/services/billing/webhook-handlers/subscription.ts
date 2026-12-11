@@ -161,6 +161,13 @@ export async function handleCheckoutSessionCompleted(
 
   const { getStripeClient } = await import("../stripe.js");
   const stripe = getStripeClient();
+
+  // The webhook route is gated on `billing`, so this is the boot wiring disagreeing with the
+  // snapshot. Throwing keeps the event retryable: a restart with the keys in place processes it.
+  if (!stripe) {
+    throw new Error("Stripe is not configured on this deployment");
+  }
+
   const subscription = await stripe.subscriptions.retrieve(subscriptionId);
   await upsertSubscriptionFromStripe(subscription, log);
 }

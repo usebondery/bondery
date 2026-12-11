@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { formatTimezoneLabel, getGroupedTimezones, TIMEZONES_DATA } from "./timezones.js";
+import { formatTimezoneLabel, getGroupedTimezones, TIMEZONES_DATA } from "#locale/timezones.js";
 
 const PRAG_RE = /Prag/u;
 const TSCHECHIEN_RE = /Tschechien/u;

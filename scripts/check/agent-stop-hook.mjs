@@ -8,9 +8,6 @@
  *                     `stop_hook_active` skips a second run so a stuck failure cannot loop.
  *   --product cursor  Print `{ followup_message }` on stdout (exit 0). Cursor submits that as the
  *                     next user message. Cursor caps follow-ups with `loop_limit`.
- *
- * Exit 3 from `check:changed` (skipped because a dev session holds `dist`) is allowed. The hook
- * must not force an agent to kill a developer's running servers.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -18,7 +15,6 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
-const ALLOWED_CHECK_STATUSES = new Set([0, 3]);
 const FIX_LINE = "Fix these before finishing. Re-run `pnpm run check:changed` to confirm.\n";
 
 function parseProduct(argv) {
@@ -77,7 +73,7 @@ function stopHookResult(product, input, check) {
   if (product === "cursor" && input.status && input.status !== "completed") {
     return { exitCode: 0, stderr: "", stdout: "{}\n" };
   }
-  if (ALLOWED_CHECK_STATUSES.has(check.status ?? 1)) {
+  if (check.status === 0) {
     return { exitCode: 0, stderr: "", stdout: product === "cursor" ? "{}\n" : "" };
   }
   const message = failureMessage(check);

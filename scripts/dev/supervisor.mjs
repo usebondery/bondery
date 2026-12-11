@@ -303,9 +303,17 @@ function start() {
   console.log(`[dev] target: ${label}`);
   console.log(`[dev] run: ${commandLine}`);
 
+  // Turbo pipes the output of its tasks, so a task no longer sees a terminal. FORCE_COLOR tells
+  // each task, such as the boot report, that the terminal behind the pipe shows color.
+  const env = { ...process.env };
+  if (process.stdout.isTTY && env.NO_COLOR === undefined && env.FORCE_COLOR === undefined) {
+    env.FORCE_COLOR = "1";
+  }
+
   child = spawn(commandLine, {
     cwd: repoRoot,
     detached: !IS_WINDOWS,
+    env,
     shell: true,
     stdio: "inherit",
   });

@@ -1,5 +1,5 @@
-import { t } from "./manifest-targets.js";
-import type { EnvVarDef } from "./manifest-types.js";
+import { t } from "#env/manifest-targets.js";
+import type { EnvVarDef } from "#env/manifest-types.js";
 
 export const STORAGE_ENTRIES: EnvVarDef[] = [
   // --- Storage ---

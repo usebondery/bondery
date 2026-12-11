@@ -106,15 +106,7 @@ describe("the CardDAV read routes", () => {
       );
       assert.deepEqual(
         bookProps["current-user-privilege-set"].children.map((p) => p.children[0].name),
-        [
-          "read",
-          "write",
-          "write-content",
-          "write-properties",
-          "bind",
-          "unbind",
-          "read-current-user-privilege-set",
-        ],
+        ["read", "write", "write-content", "bind", "unbind", "read-current-user-privilege-set"],
       );
 
       const listing = await dav.send(device, "PROPFIND", {

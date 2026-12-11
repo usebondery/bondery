@@ -54,7 +54,7 @@ export function markWriteInterrupted(tracker: ChatActivityTracker): void {
 
 export interface RunChatAgentOptions {
   abortSignal?: AbortSignal;
-  apiKey?: string;
+  apiKey: string;
   modelId?: ChatModelId;
   tracker?: ChatActivityTracker;
 }
@@ -74,7 +74,7 @@ export interface ChatAgentResult {
 export async function runChatAgent(
   messages: ModelMessage[],
   ctx: DomainContext,
-  options: RunChatAgentOptions = {},
+  options: RunChatAgentOptions,
 ): Promise<ChatAgentResult> {
   const settings = await domainDb(ctx).userSettings.findUnique({
     select: { timezone: true },

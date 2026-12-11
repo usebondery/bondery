@@ -182,7 +182,6 @@ export type CommonCatalog = {
       billing_user_lookup_failed: string;
       carddav_device_limit_exceeded: string;
       carddav_device_not_found: string;
-      carddav_not_enabled: string;
       chat: string;
       chat_quota_exceeded: string;
       chat_session_failed_to_create_session: string;
@@ -233,6 +232,7 @@ export type CommonCatalog = {
       failed_to_load_profile_contact: string;
       failed_to_process_webhook: string;
       failed_to_render_or_send_feedback_email_: string;
+      feature_unavailable: string;
       group: string;
       group_add_contacts_invalid_body: string;
       group_failed: string;
@@ -274,11 +274,11 @@ export type CommonCatalog = {
       invalid: string;
       invalid_api_key: string;
       jwt: string;
+      license_required: string;
       merge: string;
       merge_recommendation_id_required: string;
       merge_recommendation_not_found: string;
       not_found: string;
-      oauth_provider_not_configured: string;
       onboarding: string;
       onboarding_failed_to_complete_onboarding: string;
       onboarding_failed_to_dismiss_getting_started: string;
@@ -314,6 +314,7 @@ export type CommonCatalog = {
       tag_failed: string;
       tag_label_exists: string;
       tag_not_found: string;
+      upstream_provider_error: string;
       user: string;
       user_lookup_failed: string;
       validation_error: string;
@@ -1488,6 +1489,9 @@ export type MagicLinkEmailCatalog = {
 export type MapCommonCatalog = {
   AttributionLabel: string;
   AttributionTooltip: string;
+  ClusterCountAria: string;
+  ClusterCountAria_one: string;
+  ClusterCountAria_other: string;
   Location: string;
   ZoomControls: string;
   ZoomIn: string;

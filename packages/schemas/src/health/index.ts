@@ -3,4 +3,4 @@ export {
   readinessStatusOkSchema,
   readinessStatusSchema,
   readinessStatusUnhealthySchema,
-} from "./schema.js";
+} from "#health/schema.js";

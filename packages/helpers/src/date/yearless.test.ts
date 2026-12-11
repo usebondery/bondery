@@ -6,7 +6,7 @@ import {
   defaultOmitYearForDateType,
   isYearlessDate,
   shiftDateToYear,
-} from "./yearless.js";
+} from "#date/yearless.js";
 
 describe("shiftDateToYear", () => {
   it("keeps 29 February in a leap year", () => {

@@ -8,23 +8,13 @@ import {
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   ActionIconButton,
-  AnchorLink,
+  ButtonLink,
   errorNotificationTemplate,
   PersonChip,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
-import {
-  Button,
-  Group,
-  Menu,
-  Paper,
-  SegmentedControl,
-  Stack,
-  Text,
-  Title,
-  Tooltip,
-} from "@mantine/core";
+import { Group, Menu, Paper, SegmentedControl, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconCalendarPlus, IconCheck, IconClock, IconHeartHandshake } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -237,9 +227,9 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
           <Text c="dimmed" maw={400} ta="center">
             {t("EmptyDescription")}
           </Text>
-          <Button component={AnchorLink} href={routeAssert(WEBAPP_ROUTES.PEOPLE)} variant="light">
+          <ButtonLink href={routeAssert(WEBAPP_ROUTES.PEOPLE)} variant="light">
             {t("GoToPeople")}
-          </Button>
+          </ButtonLink>
         </Stack>
       </Stack>
     );

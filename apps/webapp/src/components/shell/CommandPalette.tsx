@@ -40,9 +40,11 @@ export function CommandPalette() {
   const { chatLink, primaryLinks, secondaryLinks } = useAppNavigationLinks();
   const { websiteUrl } = useWebappRuntimeConfig();
 
+  // `useAppNavigationLinks` has already dropped the destinations this deployment cannot offer,
+  // so a hidden feature has no palette entry either. See ADR 0038 section 7.
   const navActions = [
     ...primaryLinks,
-    chatLink,
+    ...(chatLink ? [chatLink] : []),
     ...secondaryLinks,
     {
       href: routeAssert(WEBAPP_ROUTES.MYSELF),

@@ -3,7 +3,7 @@
 import { Anchor, type AnchorProps, VisuallyHidden } from "@mantine/core";
 import { IconExternalLink, IconWorld } from "@tabler/icons-react";
 import { type ReactElement, type ReactNode, useState } from "react";
-import { faviconUrlForHost, linkHostname } from "./faviconUrl.js";
+import { faviconUrlForHost, linkHostname } from "#ExternalLink/faviconUrl.js";
 
 const FAVICON_SIZE = 16;
 

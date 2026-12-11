@@ -22,102 +22,136 @@
   },
   "exports": {
     ".": {
+      "@bondery/source": "./src/index.ts",
+      "development": "./src/index.ts",
       "default": "./dist/index.js",
       "import": "./dist/index.js",
       "node": "./dist/index.js",
       "types": "./src/index.ts"
     },
     "./*": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
       "default": "./dist/*.js",
       "import": "./dist/*.js",
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
     "./config": {
+      "@bondery/source": "./src/config.ts",
+      "development": "./src/config.ts",
       "default": "./dist/config.js",
       "import": "./dist/config.js",
       "node": "./dist/config.js",
       "types": "./src/config.ts"
     },
     "./generated/i18n/catalog-prefixes": {
+      "@bondery/source": "./src/generated/i18n/catalog-prefixes.ts",
+      "development": "./src/generated/i18n/catalog-prefixes.ts",
       "default": "./dist/generated/i18n/catalog-prefixes.js",
       "import": "./dist/generated/i18n/catalog-prefixes.js",
       "node": "./dist/generated/i18n/catalog-prefixes.js",
       "types": "./src/generated/i18n/catalog-prefixes.ts"
     },
     "./generated/i18n/catalog-types": {
+      "@bondery/source": "./src/generated/i18n/catalog-types.ts",
+      "development": "./src/generated/i18n/catalog-types.ts",
       "default": "./dist/generated/i18n/catalog-types.js",
       "import": "./dist/generated/i18n/catalog-types.js",
       "node": "./dist/generated/i18n/catalog-types.js",
       "types": "./src/generated/i18n/catalog-types.ts"
     },
     "./generated/i18n/namespaces": {
+      "@bondery/source": "./src/generated/i18n/namespaces.ts",
+      "development": "./src/generated/i18n/namespaces.ts",
       "default": "./dist/generated/i18n/namespaces.js",
       "import": "./dist/generated/i18n/namespaces.js",
       "node": "./dist/generated/i18n/namespaces.js",
       "types": "./src/generated/i18n/namespaces.ts"
     },
     "./generated/i18next-cli/i18next.d": {
+      "@bondery/source": "./src/generated/i18next-cli/i18next.d.ts",
+      "development": "./src/generated/i18next-cli/i18next.d.ts",
       "default": "./dist/generated/i18next-cli/i18next.d.js",
       "import": "./dist/generated/i18next-cli/i18next.d.js",
       "node": "./dist/generated/i18next-cli/i18next.d.js",
       "types": "./src/generated/i18next-cli/i18next.d.ts"
     },
     "./generated/i18next-cli/resources.d": {
+      "@bondery/source": "./src/generated/i18next-cli/resources.d.ts",
+      "development": "./src/generated/i18next-cli/resources.d.ts",
       "default": "./dist/generated/i18next-cli/resources.d.js",
       "import": "./dist/generated/i18next-cli/resources.d.js",
       "node": "./dist/generated/i18next-cli/resources.d.js",
       "types": "./src/generated/i18next-cli/resources.d.ts"
     },
     "./generated/locale-watch-stamp": {
+      "@bondery/source": "./src/generated/locale-watch-stamp.ts",
+      "development": "./src/generated/locale-watch-stamp.ts",
       "default": "./dist/generated/locale-watch-stamp.js",
       "import": "./dist/generated/locale-watch-stamp.js",
       "node": "./dist/generated/locale-watch-stamp.js",
       "types": "./src/generated/locale-watch-stamp.ts"
     },
     "./generated/resources": {
+      "@bondery/source": "./src/generated/resources.ts",
+      "development": "./src/generated/resources.ts",
       "default": "./dist/generated/resources.js",
       "import": "./dist/generated/resources.js",
       "node": "./dist/generated/resources.js",
       "types": "./src/generated/resources.ts"
     },
     "./i18n": {
+      "@bondery/source": "./src/i18n.ts",
+      "development": "./src/i18n.ts",
       "default": "./dist/i18n.js",
       "import": "./dist/i18n.js",
       "node": "./dist/i18n.js",
       "types": "./src/i18n.ts"
     },
     "./i18n-types": {
+      "@bondery/source": "./src/i18n-types.ts",
+      "development": "./src/i18n-types.ts",
       "default": "./dist/i18n-types.js",
       "import": "./dist/i18n-types.js",
       "node": "./dist/i18n-types.js",
       "types": "./src/i18n-types.ts"
     },
     "./i18next-catalog-augment": {
+      "@bondery/source": "./src/i18next-catalog-augment.ts",
+      "development": "./src/i18next-catalog-augment.ts",
       "default": "./dist/i18next-catalog-augment.js",
       "import": "./dist/i18next-catalog-augment.js",
       "node": "./dist/i18next-catalog-augment.js",
       "types": "./src/i18next-catalog-augment.ts"
     },
     "./json-modules.d": {
+      "@bondery/source": "./src/json-modules.d.ts",
+      "development": "./src/json-modules.d.ts",
       "default": "./dist/json-modules.d.js",
       "import": "./dist/json-modules.d.js",
       "node": "./dist/json-modules.d.js",
       "types": "./src/json-modules.d.ts"
     },
     "./loader": {
+      "@bondery/source": "./src/loader.ts",
+      "development": "./src/loader.ts",
       "default": "./dist/loader.js",
       "import": "./dist/loader.js",
       "node": "./dist/loader.js",
       "types": "./src/loader.ts"
     },
     "./manifest": {
+      "@bondery/source": "./src/manifest.ts",
+      "development": "./src/manifest.ts",
       "default": "./dist/manifest.js",
       "import": "./dist/manifest.js",
       "node": "./dist/manifest.js",
       "types": "./src/manifest.ts"
     },
     "./*.json": {
+      "@bondery/source": "./src/*.json",
+      "development": "./src/*.json",
       "default": "./dist/*.json"
     }
   },
@@ -126,27 +160,25 @@
     "manifest.json"
   ],
   "imports": {
-    "#*": [
-      "./dist/*",
-      "./dist/*.js",
-      "./dist/*/index.js",
-      "./src/*",
-      "./src/*.ts",
-      "./src/*.tsx",
-      "./src/*/index.ts",
-      "./src/*/index.tsx"
-    ]
+    "#*.js": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": [
+        "./dist/*.js",
+        "./src/*.ts"
+      ]
+    }
   },
   "main": "./dist/index.js",
   "name": "@bondery/translations",
   "private": true,
   "scripts": {
-    "build": "node scripts/sync-locale-mirror.mjs && node scripts/run-i18next-cli.mjs types && node scripts/generate-resource-map.mjs && node scripts/generate-i18n-catalog.mjs && node scripts/generate-client-i18n-hooks.mjs && node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs translations && node scripts/copy-json.mjs && node scripts/validate-manifest.mjs",
+    "build": "node ../../scripts/pkg/build-package.mjs @bondery/translations -- scripts/sync-locale-mirror.mjs -- scripts/run-i18next-cli.mjs types -- scripts/generate-resource-map.mjs -- scripts/generate-i18n-catalog.mjs -- scripts/generate-client-i18n-hooks.mjs -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc -- scripts/copy-json.mjs -- scripts/validate-manifest.mjs",
     "check:i18n:lint": "node scripts/run-i18next-cli.mjs lint --quiet",
     "check:i18n:types": "node scripts/run-i18next-cli.mjs types --ci",
     "check:i18n:usage": "node scripts/check-i18n-usage.mjs",
     "check:types": "tsc --noEmit",
-    "compile": "node scripts/sync-locale-mirror.mjs && node scripts/generate-resource-map.mjs && tsc && node scripts/copy-json.mjs",
+    "compile": "node ../../scripts/pkg/build-package.mjs @bondery/translations -- scripts/sync-locale-mirror.mjs -- scripts/generate-resource-map.mjs -- tsc -- scripts/copy-json.mjs",
     "dev": "node scripts/dev.mjs",
     "i18n:inlang": "node scripts/generate-inlang-settings.mjs",
     "i18n:status": "node scripts/sync-locale-mirror.mjs && node scripts/run-i18next-cli.mjs status",

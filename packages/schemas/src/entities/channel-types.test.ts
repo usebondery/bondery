@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { emailEntrySchema, phoneEntrySchema } from "#entities/channels/schema.js";
 import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
-import { emailEntrySchema, phoneEntrySchema } from "./channels/schema.js";
 
 describe("phone and email types", () => {
   it("accepts mobile, home, and work for phones", () => {

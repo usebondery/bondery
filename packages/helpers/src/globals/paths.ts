@@ -123,6 +123,7 @@ export const API_ROUTES = {
   DAV: "/dav",
   DOCS_API: "/docs/api",
   EXTENSION: "/extension",
+  FEATURES: "/features",
   GEOCODE: "/geocode",
   GEOCODE_SUGGEST: "/geocode/suggest",
   GEOCODE_TIMEZONE: "/geocode/timezone",

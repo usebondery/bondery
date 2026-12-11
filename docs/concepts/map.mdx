@@ -3,7 +3,7 @@ title: "Map view"
 description: Plot every contact whose location was geocoded, see where your network clusters, and find people in a city before you travel there in person.
 icon: MapPin
 docId: concepts.map
-last_updated: 2026-11-04
+last_updated: 2026-12-05
 ---
 
 ## Prerequisites
@@ -35,7 +35,11 @@ Below the map there is a contact table that lists only the contacts currently vi
 
 ## Markers
 
-Each contact with valid coordinates is shown as a marker on the map. Clicking a marker opens a small popover with the contact's name and a link to their full profile page.
+Each contact with valid coordinates is shown as a marker on the map. Click a marker to open a small popover with the contact's name and a link to their profile.
+
+Nearby people share a count bubble. Click the bubble to zoom until they split.
+
+People at the same pin (the same city or the same address) do not split on zoom. At city zoom, groups of eight or fewer fan their avatars in a circle around the pin, with lines to the center. Larger groups stay a count bubble until you click. Click a person to open their profile.
 
 ## Related concepts
 

@@ -1,20 +1,10 @@
 import { prisma } from "@bondery/db";
 import { formatPlaceLabel } from "@bondery/helpers/address";
 import logger from "../platform/logger.js";
-
-const MAPS_BASE_URL = "https://api.mapy.com";
+import { getMapsClient, isMapsConfigured } from "./mapy-client.js";
 
 /** Cache entries older than this are refreshed from the upstream API. */
 const GEOCODE_CACHE_TTL_DAYS = 180;
-
-/** Read at call time — env is populated by @fastify/env after module load. */
-function getMapsKey(): string {
-  return process.env["BONDERY_PRIVATE_MAPS_KEY"] || "";
-}
-
-function getMapsUrl(): string {
-  return process.env["BONDERY_PUBLIC_MAPS_URL"] || MAPS_BASE_URL;
-}
 
 /**
  * The geocoding calls an address-enriching import needs.
@@ -96,20 +86,21 @@ export type { GeocodeResult };
  */
 export async function geocodeLinkedInLocation(location: string): Promise<GeocodeResult | null> {
   const trimmed = location.trim();
-  const mapsKey = getMapsKey();
-  const mapsUrl = getMapsUrl();
+  const client = getMapsClient();
 
-  if (!trimmed || !mapsKey) {
-    if (!mapsKey) {
-      logger.warn("[mapy] BONDERY_PRIVATE_MAPS_KEY is not configured, skipping geocode");
+  if (!trimmed || !client) {
+    if (!client) {
+      // Debug, not warn: an import geocodes once per contact, and the boot log already says
+      // once that maps is not configured. The contact is saved without coordinates.
+      logger.debug("[mapy] Maps is not available on this deployment, skipping geocode");
     }
     return null;
   }
 
   const { query, locality } = parseLinkedInLocation(trimmed);
 
-  const upstream = new URL(`${mapsUrl}/v1/geocode`);
-  upstream.searchParams.set("apikey", mapsKey);
+  const upstream = new URL(`${client.baseUrl}/v1/geocode`);
+  upstream.searchParams.set("apikey", client.apiKey);
   upstream.searchParams.set("query", query);
   upstream.searchParams.set("lang", "en");
   upstream.searchParams.set("limit", "1");
@@ -189,15 +180,14 @@ export async function geocodeLinkedInLocation(location: string): Promise<Geocode
 }
 
 export async function getTimezoneForCoordinates(lat: number, lon: number): Promise<string | null> {
-  const mapsKey = getMapsKey();
-  const mapsUrl = getMapsUrl();
+  const client = getMapsClient();
 
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || !mapsKey) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || !client) {
     return null;
   }
 
-  const upstream = new URL(`${mapsUrl}/v1/timezone/coordinate`);
-  upstream.searchParams.set("apikey", mapsKey);
+  const upstream = new URL(`${client.baseUrl}/v1/timezone/coordinate`);
+  upstream.searchParams.set("apikey", client.apiKey);
   upstream.searchParams.set("lat", String(lat));
   upstream.searchParams.set("lon", String(lon));
   upstream.searchParams.set("lang", "en");
@@ -228,15 +218,14 @@ export async function validateStreetAddress(
   expectedCity: string,
 ): Promise<GeocodeResult | null> {
   const trimmed = query.trim();
-  const mapsKey = getMapsKey();
-  const mapsUrl = getMapsUrl();
+  const client = getMapsClient();
 
-  if (!trimmed || !mapsKey) {
+  if (!trimmed || !client) {
     return null;
   }
 
-  const upstream = new URL(`${mapsUrl}/v1/geocode`);
-  upstream.searchParams.set("apikey", mapsKey);
+  const upstream = new URL(`${client.baseUrl}/v1/geocode`);
+  upstream.searchParams.set("apikey", client.apiKey);
   upstream.searchParams.set("query", trimmed);
   upstream.searchParams.set("lang", "en");
   upstream.searchParams.set("limit", "1");
@@ -396,7 +385,10 @@ export async function cachedGeocodeLinkedInLocation(
     logger.error({ err: error }, "[mapy] Cache read failed, falling through to live geocode");
   }
 
-  const mapsKeyConfigured = Boolean(getMapsKey());
+  // A deployment without maps writes no row at all. A `geocodeFound: false` row would be a
+  // lie about the place, and it would keep every later import from resolving the place once an
+  // operator adds a key (ADR 0038 section 9).
+  const canRememberAMiss = isMapsConfigured();
   const geo = await geocodeLinkedInLocation(location);
   let timezone: string | null = null;
 
@@ -440,7 +432,7 @@ export async function cachedGeocodeLinkedInLocation(
         },
         where: { placeKey },
       });
-    } else if (mapsKeyConfigured) {
+    } else if (canRememberAMiss) {
       await prisma.geocodeCache.upsert({
         create: {
           geocodeFound: false,

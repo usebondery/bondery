@@ -7,6 +7,7 @@ import {
   upsertLinkedInHistory,
 } from "../../../lib/import/linkedin-helpers.js";
 import { getGeocoder } from "../../../lib/integrations/mapy.js";
+import { isMapsConfigured } from "../../../lib/integrations/mapy-client.js";
 import { withSyncedWrite } from "../../../lib/sync/synced-write.js";
 import { type DomainContext, DomainError } from "../../_shared/context.js";
 import { domainDb } from "../../_shared/domain-db.js";
@@ -100,6 +101,18 @@ export async function enrichContact(
 
   if (location) {
     fieldUpdates.location = location;
+  }
+
+  // Maps is a degraded feature, not a hidden one: the contact keeps its location text and is
+  // saved without coordinates and without a timezone (ADR 0038 section 9).
+  if (location && !isMapsConfigured()) {
+    log?.info(
+      { personId },
+      "[enrich] Maps is not available on this deployment, saving the contact without coordinates",
+    );
+  }
+
+  if (location && isMapsConfigured()) {
     try {
       const result = await getGeocoder().cachedGeocodeLocation(location);
       if (result) {

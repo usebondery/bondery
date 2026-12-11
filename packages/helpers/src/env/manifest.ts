@@ -21,7 +21,7 @@
  * - `manifest-queries.ts`: lookups over `ENV_MANIFEST`
  */
 
-export type { DokploySyncRow, DokploySyncTargetConfig } from "./manifest-dokploy.js";
+export type { DokploySyncRow, DokploySyncTargetConfig } from "#env/manifest-dokploy.js";
 export {
   collectDokploySyncRows,
   collectOpsSyncRows,
@@ -30,8 +30,8 @@ export {
   getDokploySyncWebhookBranch,
   resolveDokploySyncPayloadTarget,
   SERVICES_DOKPLOY_SYNC_EXCLUDE,
-} from "./manifest-dokploy.js";
-export { ENV_MANIFEST } from "./manifest-entries.js";
+} from "#env/manifest-dokploy.js";
+export { ENV_MANIFEST } from "#env/manifest-entries.js";
 export {
   DEPLOY_GROUP_ORDER,
   OPS_GROUP_ORDER,
@@ -40,31 +40,32 @@ export {
   sortDeployExampleRows,
   sortOpsExampleRows,
   sortPlausibleExampleRows,
-} from "./manifest-example-values.js";
+} from "#env/manifest-example-values.js";
 export {
   DEPLOY_GROUP_GUIDES,
   ENV_GROUP_GUIDES,
   OPS_GROUP_GUIDES,
   PLAUSIBLE_GROUP_GUIDES,
-} from "./manifest-group-guides.js";
+} from "#env/manifest-group-guides.js";
 export {
   OPS_DOKPLOY_SYNC_CONFIG_KEYS,
   OPS_ENV_VARS,
   TURBO_SYSTEM_PASSTHROUGH,
-} from "./manifest-ops-keys.js";
+} from "#env/manifest-ops-keys.js";
 export {
   getAllRuntimeNames,
+  getFeatureEnvVars,
   getRequiredVarsForTarget,
   getRuntimeNamesForTarget,
   getSyncableEnvVars,
   resolveCanonicalValue,
-} from "./manifest-queries.js";
+} from "#env/manifest-queries.js";
 export {
   applyTransform,
   buildLocalPostgresDatabaseUrl,
   EXAMPLE_POSTGRES_PASSWORD,
   SYNC_TARGETS,
-} from "./manifest-targets.js";
+} from "#env/manifest-targets.js";
 export type {
   BootExample,
   DeployExample,
@@ -78,4 +79,4 @@ export type {
   PlausibleExample,
   SyncTargetConfig,
   TargetId,
-} from "./manifest-types.js";
+} from "#env/manifest-types.js";

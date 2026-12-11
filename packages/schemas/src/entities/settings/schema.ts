@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { supportedLocaleSchema } from "#locale/supported-locale/schema.js";
-import { nullableDateTimeSchema } from "../_shared/schema.js";
+import { nullableDateTimeSchema } from "#entities/_shared/schema.js";
 import type {
   AuthUser,
   ColorSchemePreference,
@@ -19,7 +18,8 @@ import type {
   UserIdentity,
   UserSettings,
   UserSettingsResponse,
-} from "./types.js";
+} from "#entities/settings/types.js";
+import { supportedLocaleSchema } from "#locale/supported-locale/schema.js";
 
 const colorSchemePreferenceSchema: z.ZodType<ColorSchemePreference> = z
   .enum(["light", "dark", "auto"])

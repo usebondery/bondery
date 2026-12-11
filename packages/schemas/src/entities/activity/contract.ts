@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   createInteractionInputSchema,
   interactionFormSchema,
@@ -8,7 +7,7 @@ import type {
   interactionsListResponseSchema,
   interactionTypeSchema,
   updateInteractionInputSchema,
-} from "./schema.js";
+} from "#entities/activity/schema.js";
 import type {
   CreateInteractionInput,
   Interaction,
@@ -17,7 +16,8 @@ import type {
   InteractionsListResponse,
   InteractionType,
   UpdateInteractionInput,
-} from "./types.js";
+} from "#entities/activity/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _InteractionType = Assert<
   IsEqual<InteractionType, z.infer<typeof interactionTypeSchema>>

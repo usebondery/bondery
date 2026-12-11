@@ -51,7 +51,8 @@ export function ContactImportantDatesSection({
   }, [dates]);
 
   const typeOptions = IMPORTANT_DATE_TYPE_OPTIONS.map((option) => ({
-    label: [option.emoji, t(`Types.${option.value}`)].join(" "),
+    icon: option.emoji,
+    label: t(`Types.${option.value}`),
     value: option.value,
   }));
 

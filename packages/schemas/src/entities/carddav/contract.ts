@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   carddavCredentialsSchema,
   carddavDeviceCredentialsResponseSchema,
@@ -9,7 +8,7 @@ import type {
   carddavSettingsSchema,
   createCarddavDeviceInputSchema,
   updateCarddavDeviceInputSchema,
-} from "./schema.js";
+} from "#entities/carddav/schema.js";
 import type {
   CarddavCredentials,
   CarddavDevice,
@@ -19,7 +18,8 @@ import type {
   CarddavSettingsResponse,
   CreateCarddavDeviceInput,
   UpdateCarddavDeviceInput,
-} from "./types.js";
+} from "#entities/carddav/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _CreateCarddavDeviceInput = Assert<
   IsEqual<CreateCarddavDeviceInput, z.infer<typeof createCarddavDeviceInputSchema>>

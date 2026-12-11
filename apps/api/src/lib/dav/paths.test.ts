@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { CARDDAV_LIMITS } from "@bondery/schemas";
 import { deriveClientFamily } from "./client-family.js";
 import {
   addressBookHref,
@@ -15,6 +16,16 @@ const USER = "019a0000-0000-7000-8000-000000000001";
 const OTHER = "019a0000-0000-7000-8000-000000000002";
 
 describe("resolveDavResource", () => {
+  it("refuses a card name longer than the cap and keeps one at the cap", () => {
+    const atCap = `${"a".repeat(CARDDAV_LIMITS.cardNameMaxLength - ".vcf".length)}.vcf`;
+    const overCap = `a${atCap}`;
+    assert.deepEqual(resolveDavResource(cardHref(USER, atCap), USER), {
+      kind: "card",
+      name: atCap,
+    });
+    assert.equal(resolveDavResource(cardHref(USER, overCap), USER), null);
+  });
+
   it("maps each resource of the tree", () => {
     assert.deepEqual(resolveDavResource("/dav/", USER), { kind: "root" });
     assert.deepEqual(resolveDavResource("/dav", USER), { kind: "root" });

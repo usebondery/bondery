@@ -1,6 +1,6 @@
 const PATTERN_5C2F24_RE = /\/$/u;
 
-export { agentRecoveryHint, buildAgentMessage } from "./agent-messages.js";
+export { agentRecoveryHint, buildAgentMessage } from "#errors/agent-messages.js";
 export {
   API_ERROR_CODE_ENTRIES,
   API_ERROR_CODES,
@@ -9,14 +9,14 @@ export {
   getErrorDefinition,
   getErrorDocPath,
   isApiErrorCode,
-} from "./api-error-codes.generated.js";
+} from "#errors/api-error-codes.generated.js";
 export {
   type ApiErrorBody,
   type ApiErrorResponse,
   apiErrorBodySchema,
   apiErrorResponseSchema,
-} from "./api-error-response/index.js";
-export { API_ERROR_TYPES, type ApiErrorType } from "./api-error-types.js";
+} from "#errors/api-error-response/index.js";
+export { API_ERROR_TYPES, type ApiErrorType } from "#errors/api-error-types.js";
 
 export function getErrorDocUrl(code: string, websiteBaseUrl: string): string {
   const base = websiteBaseUrl.replace(PATTERN_5C2F24_RE, "");

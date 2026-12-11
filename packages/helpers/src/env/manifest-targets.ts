@@ -1,5 +1,5 @@
 import { DEV_PORTS } from "@bondery/schemas/constants/dev-ports";
-import type { EnvTargetWrite, SyncTargetConfig, TargetId } from "./manifest-types.js";
+import type { EnvTargetWrite, SyncTargetConfig, TargetId } from "#env/manifest-types.js";
 
 const TRAILING_SLASH_RE = /\/$/u;
 const LOCAL_POSTGRES_DB = "bondery";

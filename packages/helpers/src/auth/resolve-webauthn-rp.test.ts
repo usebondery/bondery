@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { resolveWebAuthnRp } from "./resolve-webauthn-rp.js";
+import { resolveWebAuthnRp } from "#auth/resolve-webauthn-rp.js";
 
 describe("resolveWebAuthnRp", () => {
   it("uses parent domain as rpID for the hosted webapp", () => {

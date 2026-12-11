@@ -167,3 +167,5 @@ export function extractImportantDates(card: VCard): Array<{
 
   return dates.length > 0 ? dates : null;
 }
+
+export { isRealCalendarDate };

@@ -25,12 +25,7 @@ import { editPersonCard } from "./device-edit.js";
 import { DeviceCardValueError } from "./device-patch.js";
 import { DevicePhotoError, validateDevicePhoto } from "./device-photo.js";
 import { applyPhotoAfterCommit } from "./device-photo-apply.js";
-import {
-  domainContext,
-  findCardByHref,
-  takeNextRevision,
-  wakeMetaOf,
-} from "./device-write-shared.js";
+import { domainContext, findCardByHref, wakeMetaOf } from "./device-write-shared.js";
 import type {
   DeleteCardInput,
   DeleteOutcome,
@@ -49,6 +44,7 @@ import {
   lockAddressBookForWrite,
   reconcileAddressBook,
 } from "./reconcile.js";
+import { takeNextRevision } from "./take-next-revision.js";
 import { assertDeviceMayWrite, DevicePausedError, recordDeviceWrite } from "./write-guard.js";
 
 /** How long a write waits for the address-book lock held by another write. */
@@ -355,7 +351,7 @@ async function deleteCard(
           return { status: 412 };
         }
 
-        const revision = await takeNextRevision(tx, book.id);
+        const { revision } = await takeNextRevision(tx, book.id);
         await tx.carddavCard.update({
           data: { deletedAt: new Date(), revision },
           where: { id: card.id },

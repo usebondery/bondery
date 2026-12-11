@@ -6,6 +6,7 @@ import { nonEmpty } from "@/lib/shared/nonEmpty";
 
 const PERSON_MARKER_SIZE = 34;
 const SELF_MARKER_SIZE = 34;
+const PLACE_ANCHOR_SIZE = 12;
 
 type ClusterTier = {
   diameter: number;
@@ -96,13 +97,32 @@ export function SelfMapAvatarMarker(input: {
   );
 }
 
-export function ClusterMapBubble({ count }: { count: number }) {
+export function PlaceAnchorMarker() {
+  return (
+    <div
+      aria-hidden
+      data-person-map-place-anchor=""
+      style={{
+        ...avatarRingStyle,
+        backgroundColor: BRAND_PRIMARY_COLOR,
+        borderRadius: "50%",
+        height: PLACE_ANCHOR_SIZE,
+        pointerEvents: "none",
+        width: PLACE_ANCHOR_SIZE,
+      }}
+    />
+  );
+}
+
+export function ClusterMapBubble({ ariaLabel, count }: { ariaLabel: string; count: number }) {
   const { diameter, shade } = getClusterTier(count);
   const fontSize = Math.max(11, Math.round(diameter * 0.34));
 
   return (
     <div
+      aria-label={ariaLabel}
       data-person-map-cluster=""
+      role="img"
       style={{
         alignItems: "center",
         background: shade,

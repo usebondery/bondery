@@ -11,7 +11,7 @@ import type {
 } from "@bondery/schemas";
 import { Card, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
 import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
@@ -61,7 +61,7 @@ function getPerspectiveType(
   return relationshipType;
 }
 
-type RelationshipOption = { value: string; label: string };
+type RelationshipOption = { icon?: ReactNode; label: string; value: string };
 
 type RelationshipCardRowBaseProps = {
   addActionLabel?: string;
@@ -215,6 +215,10 @@ function RelationshipCardRow({
     detachPromise(maybeCreate(relationshipType, nextPersonId));
   };
 
+  const selectedTypeOption = relationshipTypeOptions.find(
+    (option) => option.value === relationshipType,
+  );
+
   const relatedPersonChip =
     onSearch !== null &&
     onSearch !== undefined &&
@@ -294,6 +298,7 @@ function RelationshipCardRow({
             filterBySearchQuery(relationshipTypeOptions, query, (option) => [option.label]).map(
               (option) => (
                 <SearchableComboboxPickerOption
+                  icon={option.icon}
                   isSelected={option.value === selectedValue}
                   key={option.value}
                   main={option.label}
@@ -312,9 +317,8 @@ function RelationshipCardRow({
           targetItem={
             relationshipType
               ? {
-                  main:
-                    relationshipTypeOptions.find((option) => option.value === relationshipType)
-                      ?.label ?? relationshipType,
+                  icon: selectedTypeOption?.icon,
+                  main: selectedTypeOption?.label ?? relationshipType,
                 }
               : undefined
           }
@@ -356,7 +360,8 @@ export function ContactRelationshipsSection({
   const t = usePersonRelationshipsTranslations();
 
   const relationshipTypeOptions = RELATIONSHIP_TYPE_OPTIONS.map((typeOption) => ({
-    label: [typeOption.emoji, t(`Types.${typeOption.value}`)].join(" "),
+    icon: typeOption.emoji,
+    label: t(`Types.${typeOption.value}`),
     value: typeOption.value,
   }));
 

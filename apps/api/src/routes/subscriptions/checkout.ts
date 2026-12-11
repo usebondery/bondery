@@ -7,7 +7,6 @@
  * Returns the client secret for initEmbeddedCheckout on the web client.
  */
 
-import { prisma } from "@bondery/db";
 import { WEBAPP_ROUTES } from "@bondery/helpers";
 import { IDEMPOTENCY_KEY_HEADER } from "@bondery/helpers/globals/paths";
 import { conflictResponse } from "@bondery/schemas/http/responses";
@@ -16,13 +15,15 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { z } from "zod";
 import { getAuth } from "../../lib/platform/auth/strategies.js";
-import { conflict, forbidden, internal } from "../../lib/platform/errors/http-errors.js";
+import { conflict, internal } from "../../lib/platform/errors/http-errors.js";
 import {
   readValidIdempotencyKey,
   stripeIdempotencyKey,
 } from "../../lib/platform/idempotency-policy.js";
 import { withOkResponse } from "../../lib/platform/openapi/responses.js";
-import { getStripeClient } from "../../services/billing/stripe.js";
+import { registerFeatureGate } from "../../lib/platform/require-feature.js";
+import { getBilling } from "../../services/billing/stripe.js";
+import { getUserSubscription } from "../../services/billing/subscription.js";
 
 const checkoutResponseSchema = z
   .object({
@@ -30,16 +31,14 @@ const checkoutResponseSchema = z
   })
   .meta({ example: EXAMPLE_CHECKOUT_RESPONSE });
 
-function isBillingUpgradesEnabled(value: string | undefined): boolean {
-  return value === "true";
-}
-
 export async function subscriptionCheckoutRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.addHook("onRoute", (routeOptions) => {
     if (routeOptions.schema) {
       routeOptions.schema.tags = ["Subscriptions"];
     }
   });
+
+  registerFeatureGate(fastify, "billing");
 
   fastify.post(
     "/",
@@ -55,22 +54,17 @@ export async function subscriptionCheckoutRoutes(fastify: FastifyInstance): Prom
       } satisfies FastifyZodOpenApiSchema,
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
-      if (!isBillingUpgradesEnabled(fastify.config.BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED)) {
-        throw forbidden("Billing upgrades are not enabled", "checkout_not_configured");
-      }
-
       const { user } = getAuth(request);
-      const priceId = fastify.config.BONDERY_PUBLIC_STRIPE_PRICE_ID_MONTHLY;
 
-      if (!priceId) {
-        request.log.error("Stripe monthly price ID is not configured");
+      // The route is gated on `billing`, so an absent handle here means the boot wiring and the
+      // snapshot disagree. It is a server fault, not a request the caller can fix.
+      const billing = getBilling();
+      if (!billing) {
+        request.log.error("Checkout reached Stripe with no billing credentials on this deployment");
         throw internal("checkout_not_configured");
       }
 
-      const existing = await prisma.subscription.findFirst({
-        select: { status: true },
-        where: { userId: user.id },
-      });
+      const existing = await getUserSubscription(user.id);
 
       if (existing?.status === "active" || existing?.status === "canceling") {
         throw conflict("AlreadySubscribed", "conflict");
@@ -83,12 +77,11 @@ export async function subscriptionCheckoutRoutes(fastify: FastifyInstance): Prom
       );
 
       try {
-        const stripe = getStripeClient();
-        const session = await stripe.checkout.sessions.create(
+        const session = await billing.stripe.checkout.sessions.create(
           {
             allow_promotion_codes: true,
             customer_email: user.email,
-            line_items: [{ price: priceId, quantity: 1 }],
+            line_items: [{ price: billing.monthlyPriceId, quantity: 1 }],
             metadata: {
               bondery_user_id: user.id,
             },

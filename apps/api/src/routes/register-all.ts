@@ -11,6 +11,7 @@ import { registerDocsRedirectRoutes } from "../lib/docs/redirect-routes.js";
 import { registerHealthRoutes } from "../lib/health/routes.js";
 import { registerMobileManifestRoute } from "../lib/mobile/manifest-route.js";
 import type { AppFastifyInstance, AppRoutePlugin } from "../lib/platform/fastify-types.js";
+import { registerFeaturesRoutes } from "../lib/platform/features-routes.js";
 import {
   davRoutes,
   integrationRoutes,
@@ -156,8 +157,10 @@ const ROUTE_MOUNTS: RouteMount[] = [
 ];
 
 /**
- * CardDAV routes. Registered only when `BONDERY_INFRA_CARDDAV_ENABLED` is true, so a
- * deployment with the switch off answers 404 for `/dav/*` and `/.well-known/carddav`.
+ * CardDAV routes. Mounted only when the `carddav` feature is available, so a deployment that
+ * does not offer it answers 404 for `/dav/*` and `/.well-known/carddav`. The mount cannot be a
+ * per-request gate like the other features: the `dav` shell authenticates in `onRequest`, so a
+ * registered route would answer 401 and a Basic challenge before any gate could say 404.
  */
 const CARDDAV_ROUTE_MOUNTS: RouteMount[] = [
   { area: "publicInternal", plugin: davWellKnownRoutes, prefix: API_ROUTES.WELL_KNOWN_CARDDAV },
@@ -167,6 +170,7 @@ const CARDDAV_ROUTE_MOUNTS: RouteMount[] = [
 
 export async function registerAllRoutes(fastify: AppFastifyInstance): Promise<void> {
   registerHealthRoutes(fastify);
+  registerFeaturesRoutes(fastify);
   registerMobileManifestRoute(fastify);
   registerDocsRedirectRoutes(fastify);
   registerOAuthProvidersRoutes(fastify);
@@ -175,7 +179,7 @@ export async function registerAllRoutes(fastify: AppFastifyInstance): Promise<vo
     await fastify.register(SHELLS[area](plugin), { prefix });
   }
 
-  if (fastify.config.BONDERY_INFRA_CARDDAV_ENABLED) {
+  if (fastify.features.carddav.state === "available") {
     registerDavHttpMethods(fastify);
     for (const { area, plugin, prefix } of CARDDAV_ROUTE_MOUNTS) {
       await fastify.register(SHELLS[area](plugin), { prefix });

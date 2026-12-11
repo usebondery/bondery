@@ -11,7 +11,7 @@ import {
   prismaCliUrl,
   resolveDatabaseTls,
   stripTlsParams,
-} from "./database-tls.js";
+} from "#connection/database-tls.js";
 
 const DATABASE_SSL_MODE_IS_VERIFY_FULL_RE =
   /DATABASE_SSL_MODE is verify-full but the database URL has sslmode=disable/u;

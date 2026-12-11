@@ -1731,6 +1731,229 @@ paths:
                       ok: true
                   status: ok
                   timestamp: 2026-01-15T12:00:00.000Z
+  /features:
+    get:
+      summary: List feature availability
+      tags:
+        - Features
+      description: "Which optional features this deployment can offer: billing, address lookup, AI chat and analytics. Each
+        entry is an id, a state (available, disabled, unconfigured or unlicensed) and a stable reason code. No env key
+        names, no values, and no operator detail. Resolved at API boot, so restart the API after changing the keys or
+        the switch of a feature. Unauthenticated, because a sign-in page needs the answer before a session exists.
+        Cached by clients for up to 60 seconds."
+      responses:
+        "200":
+          description: Feature availability on this deployment
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                features:
+                  - id: address-lookup
+                    reason: available
+                    state: available
+                  - id: ai-chat
+                    reason: available
+                    state: available
+                  - id: analytics
+                    reason: configuration_missing
+                    state: unconfigured
+                  - id: billing
+                    reason: operator_disabled
+                    state: disabled
+              schema:
+                type: object
+                properties:
+                  features:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          enum:
+                            - address-lookup
+                            - ai-chat
+                            - analytics
+                            - auth-github
+                            - auth-linkedin
+                            - billing
+                            - carddav
+                            - csp-reports
+                          description: The optional feature this entry describes
+                        reason:
+                          type: string
+                          enum:
+                            - available
+                            - configuration_invalid
+                            - configuration_missing
+                            - license_required
+                            - operator_disabled
+                          description: Stable code for why the feature is in this state
+                        state:
+                          type: string
+                          enum:
+                            - available
+                            - disabled
+                            - unconfigured
+                            - unlicensed
+                          description: available when the feature works on this deployment; disabled, unconfigured or unlicensed when it does not
+                      required:
+                        - id
+                        - reason
+                        - state
+                      additionalProperties: false
+                    description: Every optional feature, resolved for this deployment
+                required:
+                  - features
+                additionalProperties: false
+                example:
+                  features:
+                    - id: address-lookup
+                      reason: available
+                      state: available
+                    - id: ai-chat
+                      reason: available
+                      state: available
+                    - id: analytics
+                      reason: configuration_missing
+                      state: unconfigured
+                    - id: billing
+                      reason: operator_disabled
+                      state: disabled
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /mobile/manifest:
     get:
       summary: Fetch mobile manifest
@@ -1893,9 +2116,10 @@ paths:
       summary: List sign-in providers
       tags:
         - Auth
-      description: Public snapshot of which sign-in providers are configured on this API process. Booleans only — no client
-        ids, secrets, SMTP credentials, or reasons. The bitmap is computed at API boot from OAuth credentials and SMTP
-        env vars; restart the API after changing them. Unauthenticated. Cached by clients for up to 60 seconds.
+      description: Public snapshot of which sign-in providers this API offers. Booleans only. No client ids, secrets, SMTP
+        credentials, or reasons. GitHub and LinkedIn read the `auth-github` and `auth-linkedin` entries of `GET
+        /features`, so the two cannot disagree. Email reads the SMTP configuration. The snapshot is computed at API
+        boot; restart the API after changing the credentials. Unauthenticated. Cached by clients for up to 60 seconds.
       responses:
         "200":
           description: Configured social OAuth providers
@@ -31397,6 +31621,7 @@ paths:
                 data:
                   aiMessageLimit: 500
                   aiMessagesUsed: 12
+                  aiQuotaEnforced: true
                   aiMonthlyResetAt: 2026-01-15T12:00:00.000Z
                   amount: 900
                   billingStatus: active
@@ -31428,6 +31653,10 @@ paths:
                         description: When the chat quota resets, or null before the first message of the period
                         type: string
                         pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      aiQuotaEnforced:
+                        type: boolean
+                        description: True when a monthly chat message cap applies. False on a deployment that caps nothing, where aiMessageLimit
+                          is 0
                       amount:
                         nullable: true
                         description: Plan price in the smallest currency unit
@@ -31491,6 +31720,7 @@ paths:
                       - aiMessageLimit
                       - aiMessagesUsed
                       - aiMonthlyResetAt
+                      - aiQuotaEnforced
                       - amount
                       - billingStatus
                       - cancelAtPeriodEnd
@@ -31516,6 +31746,7 @@ paths:
                   data:
                     aiMessageLimit: 500
                     aiMessagesUsed: 12
+                    aiQuotaEnforced: true
                     aiMonthlyResetAt: 2026-01-15T12:00:00.000Z
                     amount: 900
                     billingStatus: active
@@ -32319,6 +32550,11 @@ tags:
       minute, rate limited to five requests per minute per client; returns 503 when critical dependencies are
       unavailable.
     name: Health
+  - description: Which optional features this deployment can offer. `GET /features` returns one entry per feature (billing,
+      maps, AI chat, analytics) with its state and a stable reason code — no env key names, no values, no operator
+      detail. Resolved at API boot and unauthenticated, so a sign-in page can hide what does not work here. A route that
+      belongs to an unavailable feature answers 404 `feature_unavailable`.
+    name: Features
   - description: Public authentication metadata. `GET /oauth-providers` reports which sign-in providers are configured on
       this API process (GitHub, LinkedIn, email/magic-link — booleans only). Social sign-in and account linking still go
       through Better Auth at `/auth/*`.

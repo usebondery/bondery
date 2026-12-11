@@ -11,7 +11,7 @@ import { ActionIconButton } from "@bondery/mantine-next";
 import type { ImportantDateType } from "@bondery/schemas";
 import { Card, Group, Loader, Text, TextInput } from "@mantine/core";
 import { IconBell, IconCalendarEvent, IconTrash } from "@tabler/icons-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
 import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
@@ -20,6 +20,7 @@ import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 type DateTypeOption = {
   disabled?: boolean;
   disabledTooltip?: string;
+  icon?: ReactNode;
   label: string;
   value: string;
 };
@@ -137,6 +138,7 @@ export function ImportantDateRowCard({
   });
   const notifyValue = notifyDaysBefore ? String(notifyDaysBefore) : "none";
   const notifyLabel = notifyOptions.find((option) => option.value === notifyValue)?.label ?? "";
+  const selectedTypeOption = dateTypeOptions.find((option) => option.value === type);
 
   return (
     <Card p="sm" radius="md" shadow="none" withBorder>
@@ -170,6 +172,7 @@ export function ImportantDateRowCard({
                 <SearchableComboboxPickerOption
                   disabled={option.disabled}
                   disabledTooltip={option.disabledTooltip}
+                  icon={option.icon}
                   isSelected={option.value === selectedValue}
                   key={option.value}
                   main={option.label}
@@ -189,7 +192,8 @@ export function ImportantDateRowCard({
           targetItem={
             type
               ? {
-                  main: dateTypeOptions.find((option) => option.value === type)?.label ?? type,
+                  icon: selectedTypeOption?.icon,
+                  main: selectedTypeOption?.label ?? type,
                 }
               : undefined
           }

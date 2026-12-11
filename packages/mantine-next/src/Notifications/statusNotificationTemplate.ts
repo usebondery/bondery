@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type StatusNotificationPayload = {
   autoClose: false;
-  color: "blue";
+  color: "blue" | "red";
   id: string;
   loading: false;
   message: ReactNode;
@@ -12,6 +12,7 @@ type StatusNotificationPayload = {
 };
 
 export interface StatusNotificationTemplateProps {
+  color?: "blue" | "red";
   id: string;
   message: ReactNode;
   title: string;
@@ -29,15 +30,17 @@ export interface StatusNotificationTemplateProps {
  * @param id - Stable identifier used to show/update/hide the same notification
  * @param title - Short heading shown above the message content
  * @param message - ReactNode rendered as the notification body
+ * @param color - Accent color, `"blue"` (default) for neutral status or `"red"` for errors
  */
 export function statusNotificationTemplate({
+  color = "blue",
   id,
   title,
   message,
 }: StatusNotificationTemplateProps): StatusNotificationPayload {
   return {
     autoClose: false as const,
-    color: "blue",
+    color,
     id,
     loading: false,
     message,

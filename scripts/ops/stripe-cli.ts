@@ -5,6 +5,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isPlaceholderEnvValue } from "../../packages/helpers/src/env/configured-keys.ts";
 import { API_ROUTES } from "../../packages/helpers/src/globals/paths.ts";
 import { DEV_URLS } from "../../packages/schemas/src/constants/dev-ports.ts";
 
@@ -150,20 +151,6 @@ export function printStripeListenSecret():
   return { ok: true, secret };
 }
 
-export function isStripeWebhookSecretPlaceholder(
-  value: string | undefined,
-  exampleValue: string,
-): boolean {
-  if (!value) {
-    return true;
-  }
-  const trimmed = value.trim();
-  if (!trimmed || trimmed === exampleValue) {
-    return true;
-  }
-  return trimmed.includes("<") && trimmed.includes(">");
-}
-
 export type WebhookSecretUpsertDecision = "match" | "skip" | "upsert";
 
 export function decideWebhookSecretUpsert(input: {
@@ -172,7 +159,7 @@ export function decideWebhookSecretUpsert(input: {
   force: boolean;
   next: string;
 }): WebhookSecretUpsertDecision {
-  if (input.force || isStripeWebhookSecretPlaceholder(input.current, input.exampleValue)) {
+  if (input.force || isPlaceholderEnvValue(input.current, input.exampleValue)) {
     return "upsert";
   }
   if (input.current === input.next) {

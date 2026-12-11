@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { MantineProvider, TextInput } from "@mantine/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { bonderyTheme } from "./theme.js";
+import { bonderyTheme } from "#theme.js";
 
 function render(props: Record<string, unknown>): string {
   return renderToStaticMarkup(

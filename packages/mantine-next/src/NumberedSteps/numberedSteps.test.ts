@@ -5,7 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { markerFontSize } from "#NumberedSteps/markerFontSize.js";
 import { NumberedSteps } from "#NumberedSteps/NumberedSteps.js";
-import { bonderyTheme } from "../theme.js";
+import { bonderyTheme } from "#theme.js";
 
 function render(element: ReturnType<typeof createElement>): string {
   return renderToStaticMarkup(createElement(MantineProvider, null, element));

@@ -1,7 +1,8 @@
 "use client";
 
 import { toLocalCalendarDate } from "@bondery/helpers/date";
-import { Checkbox, Group, Loader, Text, TextInput } from "@mantine/core";
+import { Checkbox } from "@bondery/mantine-next";
+import { Group, Loader, Text, TextInput } from "@mantine/core";
 import { IconGift } from "@tabler/icons-react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { useContactImportantDatesTranslations } from "@/lib/i18n/generated/hooks";

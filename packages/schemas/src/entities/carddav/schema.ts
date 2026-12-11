@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { CARDDAV_LIMITS } from "#constants/index.js";
-import { createdAtSchema, labelFieldSchema, nullableDateTimeSchema } from "../_shared/schema.js";
+import {
+  createdAtSchema,
+  labelFieldSchema,
+  nullableDateTimeSchema,
+} from "#entities/_shared/schema.js";
 import type {
   CarddavCredentials,
   CarddavDevice,
@@ -10,7 +14,7 @@ import type {
   CarddavSettingsResponse,
   CreateCarddavDeviceInput,
   UpdateCarddavDeviceInput,
-} from "./types.js";
+} from "#entities/carddav/types.js";
 
 const deviceNameSchema = labelFieldSchema(CARDDAV_LIMITS.deviceNameMaxLength, "Name").describe(
   "Display name for the device, for example the phone model",

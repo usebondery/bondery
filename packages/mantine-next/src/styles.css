@@ -405,34 +405,39 @@ button:active .card-press-effect {
   opacity: var(--disabled-opacity);
 }
 
-/* Without year sits before the presets, in its own column. The divider mirrors the one Mantine
-   draws between the presets and the calendar, so the dropdown reads as three columns. */
+/* Without year sits above the presets in the same column. One vertical line splits the presets
+   from the calendar. One horizontal line of the same weight and colour splits Without year from
+   the presets. */
 .datePickerRow {
   display: flex;
   align-items: stretch;
 }
 
-.datePickerLeadingColumn {
+.datePickerPresetColumn {
   display: flex;
   flex-shrink: 0;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
   padding-inline-end: 0.5em;
   margin-inline-end: 0.5em;
   border-inline-end: calc(0.0625rem * var(--mantine-scale)) solid;
 }
 
-[data-mantine-color-scheme="light"] .datePickerLeadingColumn {
+[data-mantine-color-scheme="light"] .datePickerPresetColumn {
   border-color: var(--mantine-color-gray-2);
 }
 
-[data-mantine-color-scheme="dark"] .datePickerLeadingColumn {
+[data-mantine-color-scheme="dark"] .datePickerPresetColumn {
   border-color: var(--mantine-color-dark-5);
 }
 
-.omitYearCheckbox {
-  max-inline-size: 11rem;
+.omitYearHeader {
+  padding: 0.25em 0.8em 0.5em;
+  padding-inline-end: calc(0.8em + 0.5em);
+  margin-block-end: 0.5em;
+  margin-inline-end: -0.5em;
+  border-block-end-color: inherit;
+  border-block-end-style: solid;
+  border-block-end-width: calc(0.0625rem * var(--mantine-scale));
 }
 
 .presetsButton {
@@ -440,6 +445,13 @@ button:active .card-press-effect {
   align-self: stretch;
   justify-content: flex-start;
   text-align: start;
+}
+
+.datePickerPresetColumn .presetsButton {
+  padding: 0.52em 0.8em;
+  font-size: var(--mantine-font-size-sm);
+  white-space: nowrap;
+  border-radius: var(--mantine-radius-default);
 }
 
 .mantine-DatePickerInput-day:hover:not([data-disabled]),

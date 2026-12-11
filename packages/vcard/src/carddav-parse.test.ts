@@ -393,3 +393,31 @@ describe("parseDeviceCard", () => {
     ]);
   });
 });
+
+describe("dates a device sends", () => {
+  function datesOf(...dateLines: string[]) {
+    const parsed = person(
+      card("VERSION:3.0", `UID:${UID}`, "FN:Jane Doe", "N:Doe;Jane;;;", ...dateLines),
+    );
+    return { birthday: parsed.projection.birthday, other: parsed.projection.otherDates };
+  }
+
+  it("drops a date that does not exist instead of letting it roll over", () => {
+    assert.equal(datesOf("BDAY:2023-02-31").birthday, null);
+    assert.equal(datesOf("BDAY:2023-02-29").birthday, null);
+    assert.equal(datesOf("BDAY:2023-04-31").birthday, null);
+    assert.equal(datesOf("BDAY:--02-30").birthday, null);
+    assert.deepEqual(datesOf("ANNIVERSARY:2023-06-31").other, []);
+  });
+
+  it("keeps a real date, including 29 February of a leap year and of the yearless year", () => {
+    assert.equal(datesOf("BDAY:2024-02-29").birthday, "2024-02-29");
+    assert.equal(datesOf("BDAY:--02-29").birthday, "--02-29");
+    assert.equal(datesOf("BDAY:1990-04-30").birthday, "1990-04-30");
+  });
+
+  it("checks a date with a hidden year against the yearless year", () => {
+    assert.equal(datesOf("BDAY;X-APPLE-OMIT-YEAR=1604:1604-02-29").birthday, "--02-29");
+    assert.equal(datesOf("BDAY;X-APPLE-OMIT-YEAR=1605:1605-02-30").birthday, null);
+  });
+});

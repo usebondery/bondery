@@ -41,16 +41,6 @@ async function storeExtras(
   });
 }
 
-/** Takes the next address-book revision. The increment runs in the database. */
-async function takeNextRevision(tx: PrismaClient, bookId: string): Promise<bigint> {
-  const book = await tx.carddavAddressBook.update({
-    data: { revision: { increment: 1 } },
-    select: { revision: true },
-    where: { id: bookId },
-  });
-  return book.revision;
-}
-
 async function findCardByHref(
   tx: PrismaClient,
   bookId: string,
@@ -146,6 +136,5 @@ export {
   isEmptyExtras,
   loadExistingRows,
   storeExtras,
-  takeNextRevision,
   wakeMetaOf,
 };

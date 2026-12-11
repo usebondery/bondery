@@ -16,7 +16,7 @@ import formbody from "@fastify/formbody";
 import helmet from "@fastify/helmet";
 import multipart from "@fastify/multipart";
 import fastifySwagger from "@fastify/swagger";
-import Fastify from "fastify";
+import Fastify, { type RouteOptions } from "fastify";
 import {
   type FastifyZodOpenApiTypeProvider,
   fastifyZodOpenApiPlugin,
@@ -33,12 +33,14 @@ import { registerAuthStrategies } from "./lib/platform/auth/strategies.js";
 import { UPLOAD_LIMITS } from "./lib/platform/config.js";
 import { mapErrorToResponse } from "./lib/platform/errors/map-to-response.js";
 import type { AppFastifyInstance } from "./lib/platform/fastify-types.js";
+import { registerFeatures } from "./lib/platform/features.js";
 import { registerIdempotency } from "./lib/platform/idempotency.js";
 import { IDEMPOTENCY_REPLAYED_HEADER } from "./lib/platform/idempotency-policy.js";
 import logger from "./lib/platform/logger.js";
 import { swaggerOpenApiConfig } from "./openapi/swagger-config.js";
 import { registerAllRoutes } from "./routes/register-all.js";
 import { captureServerException } from "./services/analytics/capture-server-exception.js";
+import { configureProviderClients } from "./services/integrations/provider-clients.js";
 
 const LEADING_SLASH_PATTERN = /^\//u;
 
@@ -91,6 +93,12 @@ export type BuildAppOptions = {
    * and tools that only call `inject()` or read routes leave it out.
    */
   https?: ApiTlsOptions;
+  /**
+   * Called with the options of every route as it registers, before any plugin runs its own
+   * `onRoute` hook. Keep the object and read it after `ready()`: a later hook may still change
+   * its `config`. Route tests use it to walk the route table. The running server passes nothing.
+   */
+  onRoute?: (routeOptions: RouteOptions) => void;
 };
 
 export async function buildApp(options: BuildAppOptions = {}): Promise<AppFastifyInstance> {
@@ -104,6 +112,12 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<AppFastif
     },
     trustProxy: true,
   }).withTypeProvider<FastifyZodOpenApiTypeProvider>();
+
+  // Before every plugin, so the hook is inherited by each route context.
+  const { onRoute } = options;
+  if (onRoute) {
+    fastify.addHook("onRoute", onRoute);
+  }
 
   await fastify.register(fastifyZodOpenApiPlugin, {
     documentOpts: openApiDocumentOpts,
@@ -149,6 +163,11 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<AppFastif
         }),
     schema: envSchema,
   });
+
+  // Right after the env plugin: every route, service and the health report read one snapshot,
+  // and nothing below may read a feature env key for itself.
+  registerFeatures(fastify);
+  configureProviderClients(fastify);
 
   await fastify.register(helmet, {
     contentSecurityPolicy: false,

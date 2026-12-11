@@ -2,7 +2,6 @@
   "$schema": "https://v2-10-1.turborepo.dev/schema.json",
   "concurrency": "20",
   "globalPassThroughEnv": [
-    "BONDERY_AUTH_REVIEWER_EMAIL",
     "BONDERY_DEV_MOBILE_API_URL",
     "BONDERY_DEV_SKIP_RELEASE_MIGRATE",
     "BONDERY_DEV_SKIP_STORAGE_BUCKETS",
@@ -129,7 +128,6 @@
     "PORT",
     "PRIVATE_CHROME_PRIVATE_SIGNING_KEY",
     "PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON",
-    "SYNC_WAKE_ENABLED",
     "TEMP",
     "TMP",
     "TMPDIR",
@@ -149,7 +147,6 @@
     "api#build": {
       "dependsOn": ["^build"],
       "env": [
-        "BONDERY_AUTH_REVIEWER_EMAIL",
         "BONDERY_INFRA_CARDDAV_ENABLED",
         "BONDERY_INFRA_CHROME_EXTENSION_ID",
         "BONDERY_INFRA_GIT_SHA",
@@ -190,6 +187,7 @@
         "BONDERY_PUBLIC_ANDROID_SHA256_CERT_FINGERPRINTS",
         "BONDERY_PUBLIC_API_URL",
         "BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED",
+        "BONDERY_PUBLIC_CSP_REPORT_ENABLED",
         "BONDERY_PUBLIC_EXTRA_ALLOWED_ORIGINS",
         "BONDERY_PUBLIC_MAPS_URL",
         "BONDERY_PUBLIC_OAUTH_CLIENT_ID",
@@ -235,7 +233,6 @@
     "api#dev": {
       "cache": false,
       "env": [
-        "BONDERY_AUTH_REVIEWER_EMAIL",
         "BONDERY_INFRA_CARDDAV_ENABLED",
         "BONDERY_INFRA_CHROME_EXTENSION_ID",
         "BONDERY_INFRA_GIT_SHA",
@@ -276,6 +273,7 @@
         "BONDERY_PUBLIC_ANDROID_SHA256_CERT_FINGERPRINTS",
         "BONDERY_PUBLIC_API_URL",
         "BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED",
+        "BONDERY_PUBLIC_CSP_REPORT_ENABLED",
         "BONDERY_PUBLIC_EXTRA_ALLOWED_ORIGINS",
         "BONDERY_PUBLIC_MAPS_URL",
         "BONDERY_PUBLIC_OAUTH_CLIENT_ID",
@@ -600,7 +598,6 @@
     },
     "website#dev": {
       "cache": false,
-      "dependsOn": ["website#generate:api-docs"],
       "env": [
         "BONDERY_INFRA_GIT_SHA",
         "BONDERY_PUBLIC_ANDROID_SHA256_CERT_FINGERPRINTS",

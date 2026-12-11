@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ChannelType, PhoneType } from "./types.js";
+import type { ChannelType, PhoneType } from "#primitives/channel/types.js";
 
 /** Email category enum. */
 export const channelTypeSchema = z

@@ -34,6 +34,79 @@ function extractMirrorFromStripeSubscription(subscription: Stripe.Subscription) 
   };
 }
 
+type StripeSubscriptionLookup =
+  | { status: "found"; subscription: Stripe.Subscription }
+  | { status: "skipped"; reason: string };
+
+/**
+ * Read the user's current subscription from Stripe.
+ *
+ * Every call to Stripe sits inside this function, so a provider outage or a rejected key
+ * degrades to a skipped sync. An unguarded Stripe failure used to leave the API as Stripe's
+ * own status, and the webapp read Stripe's 401 as an expired Bondery session (issue #182).
+ */
+async function findStripeSubscription(
+  ctx: DomainContext,
+  stripe: Stripe,
+): Promise<StripeSubscriptionLookup> {
+  const { user, log } = ctx;
+
+  try {
+    let stripeCustomer: Stripe.Customer | null = null;
+
+    try {
+      const search = await stripe.customers.search({
+        limit: 1,
+        query: `metadata['bondery_user_id']:'${user.id}'`,
+      });
+      stripeCustomer = search.data[0] ?? null;
+    } catch (error) {
+      // The search index lags a fresh customer. The email lookup below still finds it.
+      log?.warn(
+        { err: error, userId: user.id },
+        "subscription-sync: Stripe customer search failed",
+      );
+    }
+
+    if (!stripeCustomer && user.email) {
+      const listed = await stripe.customers.list({ email: user.email, limit: 1 });
+      stripeCustomer = listed.data[0] ?? null;
+    }
+
+    if (!stripeCustomer) {
+      log?.info({ userId: user.id }, "subscription-sync: no Stripe customer found");
+      return { reason: "no_stripe_customer", status: "skipped" };
+    }
+
+    const subscriptions = await stripe.subscriptions.list({
+      customer: stripeCustomer.id,
+      limit: 10,
+      status: "all",
+    });
+
+    const activeSub =
+      subscriptions.data.find(
+        (s) =>
+          s.status === "active" ||
+          s.status === "trialing" ||
+          (s.status === "canceled" && isScheduledToCancel(s)),
+      ) ?? subscriptions.data[0];
+
+    if (!activeSub) {
+      log?.info(
+        { stripeCustomerId: stripeCustomer.id, userId: user.id },
+        "subscription-sync: no active Stripe subscription found",
+      );
+      return { reason: "no_active_subscription", status: "skipped" };
+    }
+
+    return { status: "found", subscription: activeSub };
+  } catch (error) {
+    log?.warn({ err: error, userId: user.id }, "subscription-sync: Stripe lookup failed");
+    return { reason: "stripe_unavailable", status: "skipped" };
+  }
+}
+
 export type { SubscriptionSyncResult };
 
 export async function syncSubscriptionFromStripe(
@@ -41,6 +114,15 @@ export async function syncSubscriptionFromStripe(
 ): Promise<SubscriptionSyncResult> {
   const { user, log } = ctx;
   const { email } = user;
+
+  // A deployment without Stripe keys holds no Stripe data to claim: the webhook that writes
+  // pending_subscriptions needs the same keys. Answer before any database or network work, so
+  // a sync on a self-host without billing costs nothing and reaches no provider.
+  const stripe = getStripeClient();
+  if (!stripe) {
+    log?.warn({ userId: user.id }, "subscription-sync: Stripe not configured");
+    return { reason: "stripe_not_configured", synced: false };
+  }
 
   if (email) {
     const pending = await prisma.pendingSubscription.findUnique({
@@ -72,58 +154,13 @@ export async function syncSubscriptionFromStripe(
     }
   }
 
-  let stripe: Stripe;
-  try {
-    stripe = getStripeClient();
-  } catch {
-    log?.warn({ userId: user.id }, "subscription-sync: Stripe not configured");
-    return { reason: "stripe_not_configured", synced: false };
+  const lookup = await findStripeSubscription(ctx, stripe);
+
+  if (lookup.status === "skipped") {
+    return { reason: lookup.reason, synced: false };
   }
 
-  let stripeCustomer: Stripe.Customer | null = null;
-
-  try {
-    const search = await stripe.customers.search({
-      limit: 1,
-      query: `metadata['bondery_user_id']:'${user.id}'`,
-    });
-    stripeCustomer = search.data[0] ?? null;
-  } catch (error) {
-    log?.warn({ err: error, userId: user.id }, "subscription-sync: Stripe customer search failed");
-  }
-
-  if (!stripeCustomer && email) {
-    const listed = await stripe.customers.list({ email, limit: 1 });
-    stripeCustomer = listed.data[0] ?? null;
-  }
-
-  if (!stripeCustomer) {
-    log?.info({ userId: user.id }, "subscription-sync: no Stripe customer found");
-    return { reason: "no_stripe_customer", synced: false };
-  }
-
-  const subscriptions = await stripe.subscriptions.list({
-    customer: stripeCustomer.id,
-    limit: 10,
-    status: "all",
-  });
-
-  const activeSub =
-    subscriptions.data.find(
-      (s) =>
-        s.status === "active" ||
-        s.status === "trialing" ||
-        (s.status === "canceled" && isScheduledToCancel(s)),
-    ) ?? subscriptions.data[0];
-
-  if (!activeSub) {
-    log?.info(
-      { stripeCustomerId: stripeCustomer.id, userId: user.id },
-      "subscription-sync: no active Stripe subscription found",
-    );
-    return { reason: "no_active_subscription", synced: false };
-  }
-
+  const activeSub = lookup.subscription;
   const cancelAtPeriodEnd = isScheduledToCancel(activeSub);
   const status = mapStripeStatus(activeSub.status, cancelAtPeriodEnd);
   const { currentPeriodEnd, currentPeriodStart } = getSubscriptionPeriod(activeSub);

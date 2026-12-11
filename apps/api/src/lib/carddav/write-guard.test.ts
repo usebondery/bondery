@@ -19,13 +19,23 @@ registerReconcileTestHooks();
 const ROLLBACK_PATTERN = /rollback/u;
 const CHECK_VIOLATION_PATTERN = /check|constraint/iu;
 
-async function newDevice() {
+const HOUR_MS = 3_600_000;
+/** Age of a device past its setup window, so the steady limits apply. */
+const ESTABLISHED_AGE_HOURS = CARDDAV_LIMITS.guardSetupWindowHours * 2;
+
+/** Creates a device connected `ageHours` ago. The default is past the setup window. */
+async function newDevice(ageHours: number = ESTABLISHED_AGE_HOURS) {
   const user = await newUser();
   const key = await prisma.apikey.create({
     data: { configId: "carddav", key: randomUUID(), name: "Guard", referenceId: user.id },
   });
   const device = await prisma.carddavDevice.create({
-    data: { apiKeyId: key.id, name: "Guard", userId: user.id },
+    data: {
+      apiKeyId: key.id,
+      createdAt: new Date(Date.now() - ageHours * HOUR_MS),
+      name: "Guard",
+      userId: user.id,
+    },
   });
   return { ctx: user.ctx, deviceId: device.id };
 }
@@ -73,6 +83,33 @@ describe("mass-change guard", () => {
 
     await recordDeviceWrite(prisma, deviceId, "create");
     assert.equal(await isPaused(deviceId), true, "the 201st write pauses");
+  });
+
+  it("lets a device in its setup window write up to the setup limit", async () => {
+    const { deviceId } = await newDevice(0);
+    await seedWrites(deviceId, "create", CARDDAV_LIMITS.guardSetupMaxWrites - 1);
+
+    await recordDeviceWrite(prisma, deviceId, "create");
+    assert.equal(await isPaused(deviceId), false, "the first-sync upload is allowed");
+
+    await recordDeviceWrite(prisma, deviceId, "create");
+    assert.equal(await isPaused(deviceId), true, "one past the setup limit pauses");
+  });
+
+  it("keeps the delete limit for a device in its setup window", async () => {
+    const { deviceId } = await newDevice(0);
+    await seedWrites(deviceId, "delete", CARDDAV_LIMITS.guardMaxDeletes);
+
+    await recordDeviceWrite(prisma, deviceId, "delete");
+    assert.equal(await isPaused(deviceId), true);
+  });
+
+  it("applies the steady write limit once the setup window ends", async () => {
+    const { deviceId } = await newDevice(CARDDAV_LIMITS.guardSetupWindowHours + 1);
+    await seedWrites(deviceId, "create", CARDDAV_LIMITS.guardMaxWrites);
+
+    await recordDeviceWrite(prisma, deviceId, "create");
+    assert.equal(await isPaused(deviceId), true);
   });
 
   it("does not count rows outside the window", async () => {

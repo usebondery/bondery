@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { CONTACT_LIMITS } from "#constants/index.js";
-import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
-import { emailAddressSchema } from "#primitives/email/schema.js";
 import type {
   EmailEntry,
   EmailEntryInput,
   PhoneEntry,
   PhoneEntryInput,
   ShareContactEmailInput,
-} from "./types.js";
+} from "#entities/channels/types.js";
+import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
+import { emailAddressSchema } from "#primitives/email/schema.js";
 
 const SHARE_CONTACT_EMAIL_MAX_RECIPIENTS = 10;
 const SHARE_CONTACT_EMAIL_MAX_MESSAGE_LENGTH = 2000;

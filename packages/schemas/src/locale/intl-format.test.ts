@@ -6,8 +6,8 @@ import {
   fontStackForLocale,
   formatOrderedDate,
   parseAmbiguousNumericDate,
-} from "./intl-format.js";
-import { APP_LOCALE_METADATA, dirForLocale } from "./supported-locale/schema.js";
+} from "#locale/intl-format.js";
+import { APP_LOCALE_METADATA, dirForLocale } from "#locale/supported-locale/schema.js";
 
 const PATTERN_2D752D2E2A2D_RE = /-u-.*-u-/u;
 const YU_GOTHIC_RE = /Yu Gothic/u;

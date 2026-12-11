@@ -4,9 +4,9 @@ import {
   BRAND_ICON_KIND,
   BRAND_ICON_SRC,
   type BrandIconName,
-} from "../brandIcons.generated.js";
+} from "#brandIcons.generated.js";
 
-export type { BrandIconName } from "../brandIcons.generated.js";
+export type { BrandIconName } from "#brandIcons.generated.js";
 
 export interface BrandIconProps {
   /** Paint the glyph this colour. Defaults to white, which reads on every brand colour. */

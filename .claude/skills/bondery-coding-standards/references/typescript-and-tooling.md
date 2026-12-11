@@ -47,6 +47,7 @@ Root [`biome.json`](../../../../biome.json) enforces:
 - One class per file; split implementations when a file grows a second class
 - Prefer ESM; Expo `metro.config.js` and `babel.config.js` stay CommonJS because Metro loads them that way
 - Biome domains `next`, `react`, `tailwind`, `test`, `tanstackQuery`, `project`, and `types` are `"all"` (nursery included). `noPrivateImports`, `noUntrustedLicenses`, `useArraySortCompare`, and `useConsistentEnumValueType` are on. Also on: `noUndeclaredVariables`, `noUselessCall`, `noUselessSplice`, `noVar`, `useVarsOnTop`, `noForIn`, `useGuardForIn`, `noEqualsToNull`, `noAlert`, `noBitwiseOperators`, `useNamedFunction`, `useConsistentArrayType`, `useConsistentArrowReturn`, `useConsistentMemberAccessibility`, `useConsistentMethodSignatures`. Drizzle stays off (Prisma is the data layer). The `types` domain turns on Biome’s type inference. `useDisposables`, `useRegexpExec`, and `useStrictBooleanExpressions` stay off.
+- These are `error`, above the recommended `warn` or `info` default: `noExplicitAny`, `noNonNullAssertion`, `noTsIgnore`, `noBannedTypes`, `useParseIntRadix`, `noJsonUnsafeValues`, `noExtraNonNullAssertion`, `noConfusingVoidType`, `noSubtractionComparison`, `noArraySortForMinMax`, `noConfusingArraySplice`, `noDocumentCookie`, `noUnusedImports`, `noInvalidFileInputAccept`, `noExtendNative`, `noDuplicateDependencies`, `noDuplicateSelectors`. `check:changed` fails on errors, so these stop an agent before CI.
   - `javascript.globals` lists `__DEV__` for Expo. Do not add `chrome` there; the extension uses `browser` from `wxt/browser`.
   - `noUnsafeTypeAssertion` stays **off**. It bans every `as T` except `as const`. This tree has over a thousand of those at JSON.parse, Prisma rows, OpenAPI YAML, DOM scrape, and `as unknown as` bridges. Replacing them needs a guard or a schema at each boundary, not a bulk rewrite. `noUselessTypeAssertion` already rejects assertions that do no work.
 - React domain rules that stay **on**: `noDuplicatedSpreadProps`, `noJsxLeakedDollar`, `noLeakedRender`, `noUnknownAttribute`, `useReactCompiler`, `useUniqueElementIds`.
@@ -60,6 +61,9 @@ Root [`biome.json`](../../../../biome.json) enforces:
   - `useRegexpExec` is a stylistic preference for `exec` over `match`, with negligible bug-catching value.
   - `useDisposables` flags disposable objects assigned to variables without `using` or `await using`. That only helps once the code actually uses explicit resource management, and the mobile and extension runtimes would need to support it. Leave it off until `using` is adopted deliberately.
   - `useLiteralKeys` wants `obj.key` for a string literal key. TypeScript `noPropertyAccessFromIndexSignature` (TS4111) requires `obj["key"]` when the name comes from an index signature, such as `RegExpExecArray.groups`. Keep the TypeScript rule. Leave this Biome rule off.
+  - `noSecrets` flags high-entropy strings. It matches identifiers, phone numbers, and prose. Leave it off.
+  - `noMisplacedAssertion` requires `assert` and `expect` to be written directly inside `it()`. Test helpers that an `it()` calls are flagged. Leave it off.
+  - `noSyncMethods` flags `readFileSync` and the other blocking calls. Scripts, tests, and the mobile sync code use them. Leave it off.
 - `noUnknownAttribute` is off under `apps/website/src/components/landing/features/lock3d/**`. Those files use React Three Fiber host elements (`mesh`, `group`, `directionalLight`), whose props are Three.js fields, not DOM attributes.
 - `noBitwiseOperators` is off in the files that encode bits on purpose: Unix modes, x509 key usage, Chrome Web Store key id, djb2/RGB hashes, and vCard base64. `noAccidentalBitwiseOperators` still runs on those files.
 - Next.js apps load images with `next/image` and scripts with `next/script`
@@ -89,9 +93,11 @@ Every app and package `tsconfig.json` extends a preset from `@bondery/typescript
 
 Mobile and the Chrome extension use an `extends` array. The vendor config is first (`expo/tsconfig.base` or `./.wxt/tsconfig.json`). `@bondery/typescript-config/base.json` is last so overlapping keys use our flags.
 
-`tsBuildInfoFile` lives only in `base.json` as `${configDir}/tsconfig.tsbuildinfo`. App and package tsconfigs do not set that path. A `packages/*/.cache` directory breaks pnpm's injected package links, so the incremental file stays next to `tsconfig.json`, where `*.tsbuildinfo` is already ignored.
+`tsBuildInfoFile` lives only in `base.json` as `${configDir}/tsconfig.tsbuildinfo`. App and package tsconfigs do not set that path. The incremental file stays next to `tsconfig.json`, where `*.tsbuildinfo` is already ignored.
 
 `base.json` targets `ES2022` and sets `allowJs` to false. App tsconfigs and `nextjs.json` do not turn `allowJs` on. Expo's preset sets `allowJs` true; mobile lists our base last so the flag stays false. TypeScript programs include `.ts` and `.tsx` only. Node scripts stay `.mjs` and are not part of `tsc`. `check:tsconfig-extends` fails a tsconfig that sets `allowJs` to true.
+
+`base.json` sets `moduleDetection` to `force`. Every non-declaration file is a module. A `.ts` file with no import or export is still a module. A `.d.ts` file with no import or export stays a script, so a global augmentation keeps working.
 
 `base.json` enables `noUnusedLocals` and `noUnusedParameters`. App tsconfigs do not set a lower `target`. Unused locals are removed. Unused parameters may use a `_` prefix.
 

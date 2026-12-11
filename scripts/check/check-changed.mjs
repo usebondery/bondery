@@ -9,17 +9,31 @@
  * Biome runs `check --write` on the changed files only (never `biome check --write .`). CI still
  * runs the full `pnpm run check`.
  *
+ * A later run in the same checkout skips a check whose inputs have not changed since that check
+ * last passed (`.temp/check-changed-cache.json`). Biome still `--write`s files whose contents
+ * changed. Pass `--no-cache` to run every planned check.
+ *
  * Usage:
  *   pnpm run check:changed                 # run
  *   pnpm run check:changed -- --list       # show what would run, run nothing
  *   pnpm run check:changed -- --base main  # compare against another ref
  *   pnpm run check:changed -- --only biome,types
+ *   pnpm run check:changed -- --no-cache   # ignore the last-success cache
  */
 import { execFileSync, spawn } from "node:child_process";
-import { closeSync, mkdirSync, openSync, readFileSync, unlinkSync, writeSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+import {
+  acquireRunLock,
+  emptyCache,
+  hashFiles,
+  loadCache,
+  planRunnableChecks,
+  recordPassingChecks,
+  saveCache,
+} from "./check-changed-cache.mjs";
 
 const AGENTS_CLAUDE_CURSOR_RE = /^\.(?:agents|claude|cursor)\//u;
 const TSCONFIG_JSON_RE = /(?:^|\/)tsconfig[^/]*\.json$/u;
@@ -27,6 +41,20 @@ const TSCONFIG_JSON_RE = /(?:^|\/)tsconfig[^/]*\.json$/u;
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
 const require = createRequire(import.meta.url);
 const IS_WINDOWS = process.platform === "win32";
+
+/**
+ * Inputs of the package exports check: any package's source or manifest, and the generator.
+ * Source counts because a new module needs a new subpath entry.
+ */
+const PACKAGE_EXPORTS_INPUT_RE =
+  /^(?:packages\/[^/]+\/(?:src\/|package\.json$)|scripts\/pkg\/sync-package-exports\.mjs$)/u;
+
+/**
+ * Inputs of the feature registry check: the registry, the env manifest it reads, the wire
+ * vocabulary, the two generated files and their generator.
+ */
+const FEATURE_REGISTRY_INPUT_RE =
+  /^(?:packages\/helpers\/src\/(?:features|env)\/|packages\/schemas\/src\/features\/|docs\/deploy\/features\.mdx$|biome\/plugins\/no-feature-env-read\.grit$|scripts\/pkg\/(?:generate-feature-registry|feature-docs-copy)\.mjs$)/u;
 
 const BIOME_FILES = /\.(?:ts|tsx|js|jsx|mjs|cjs|mts|cts|json|jsonc|css|html)$/u;
 const CODE_AREAS = /^(?:apps|packages)\//u;
@@ -85,6 +113,7 @@ const CHECKS = [
         (file) =>
           file.startsWith("scripts/check/") ||
           file.startsWith("scripts/dev/") ||
+          file.startsWith("scripts/pkg/") ||
           file.startsWith("biome/plugins/") ||
           file.startsWith(".agents/skills/bondery-i18n/scripts/"),
       ),
@@ -122,6 +151,33 @@ const CHECKS = [
     command: "pnpm",
     name: "package-imports",
     when: (files) => files.some((file) => file.endsWith("package.json") || CODE_AREAS.test(file)),
+  },
+  {
+    // Read-only and fast. tsc cannot catch a missing subpath export, so this is the only guard.
+    args: () => ["run", "check:package-exports"],
+    command: "pnpm",
+    name: "package-exports",
+    when: (files) => files.some((file) => PACKAGE_EXPORTS_INPUT_RE.test(file)),
+  },
+  {
+    // Compiles `@bondery/helpers` first so it reads the registry as it stands, then compares the
+    // generated docs page and Grit rule with the files on disk.
+    args: () => ["run", "check:feature-registry"],
+    command: "pnpm",
+    mutatesDist: true,
+    name: "feature-registry",
+    when: (files) => files.some((file) => FEATURE_REGISTRY_INPUT_RE.test(file)),
+  },
+  {
+    // Read-only and fast: workflows, actions, and Dockerfiles keep turbo builds on the remote cache.
+    args: () => ["run", "check:ci-turbo"],
+    command: "pnpm",
+    name: "ci-turbo",
+    when: (files) =>
+      files.some(
+        (file) =>
+          file.startsWith(".github/") || file.endsWith("/Dockerfile") || file === "package.json",
+      ),
   },
   {
     args: () => ["run", "check:tsconfig-extends"],
@@ -289,123 +345,78 @@ async function runCheck(check, files, base) {
   return { check, code, output, seconds: (Date.now() - started) / 1000 };
 }
 
-/** True while `pnpm run dev` owns this checkout: its watchers hold the package `dist` folders. */
-function devSessionRunning() {
-  try {
-    const lock = JSON.parse(readFileSync(join(ROOT, ".temp/dev.lock"), "utf8"));
-    process.kill(lock.pid, 0);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * One `check:changed` run per checkout at a time.
- *
- * Several checks clean and rebuild package `dist` folders. Two runs in the same checkout (two
- * agent sessions, each with a Stop hook, or a person and an agent) rebuilt the same `dist` at
- * once and failed with ENOTEMPTY or "Cannot find module". A second run waits for the first. A
- * lock whose process is gone is replaced.
- */
-const LOCK_PATH = join(ROOT, ".temp", "check-changed.lock");
-const LOCK_WAIT_MS = 10 * 60_000;
-
-function lockHolderAlive() {
-  try {
-    const { pid } = JSON.parse(readFileSync(LOCK_PATH, "utf8"));
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    return error.code === "EPERM";
-  }
-}
-
-async function acquireRunLock() {
-  mkdirSync(join(ROOT, ".temp"), { recursive: true });
-  const started = Date.now();
-  let announced = false;
-  for (;;) {
-    try {
-      const fd = openSync(LOCK_PATH, "wx");
-      writeSync(fd, JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }));
-      closeSync(fd);
-      process.on("exit", releaseRunLock);
-      return;
-    } catch (error) {
-      if (error.code !== "EEXIST") {
-        throw error;
-      }
-    }
-    if (!lockHolderAlive()) {
-      releaseRunLock(true);
-      continue;
-    }
-    if (Date.now() - started > LOCK_WAIT_MS) {
-      throw new Error(`check:changed: another run still holds ${LOCK_PATH} after 10 minutes`);
-    }
-    if (!announced) {
-      console.log("check:changed: another run is in progress in this checkout, waiting for it");
-      announced = true;
-    }
-    await new Promise((resolve) => {
-      setTimeout(resolve, 2000);
-    });
-  }
-}
-
-function releaseRunLock(force = false) {
-  try {
-    if (!force) {
-      const { pid } = JSON.parse(readFileSync(LOCK_PATH, "utf8"));
-      if (pid !== process.pid) {
-        return;
-      }
-    }
-    unlinkSync(LOCK_PATH);
-  } catch {
-    // Already gone.
-  }
-}
-
 function argValue(flag) {
   const index = process.argv.indexOf(flag);
   return index === -1 ? null : (process.argv[index + 1] ?? null);
 }
 
-async function main() {
-  const base = argValue("--base") ?? "origin/main";
-  const only = argValue("--only")?.split(",") ?? null;
-  const files = changedFiles(base);
+function resolveRun(files, plan, mergeBase, useCache) {
+  const hashes = hashFiles(ROOT, files);
+  const cache = useCache ? loadCache(mergeBase) : emptyCache(mergeBase);
+  return {
+    cache,
+    hashes,
+    ...planRunnableChecks({
+      cache,
+      files,
+      hashes,
+      isBiomeFile,
+      isBiomeRuleFile,
+      plan,
+    }),
+  };
+}
 
-  if (files.length === 0) {
-    console.log(`check:changed: no changes against ${base}`);
-    return;
+function logPlan(files, runnable, skipped) {
+  const cached = skipped.length > 0 ? `, ${skipped.length} cached` : "";
+  console.log(
+    `check:changed: ${files.length} changed file(s), ${runnable.length} check(s)${cached}`,
+  );
+}
+
+function printList(runnable, skipped, biomeTargets) {
+  for (const check of runnable) {
+    const extra = check.name === "biome" ? ` (${biomeTargets.length} files)` : "";
+    console.log(`  - ${check.name}${extra}`);
   }
+  for (const check of skipped) {
+    console.log(`  - ${check.name} (cached)`);
+  }
+}
 
-  const plan = planChecks(files, only);
-  console.log(`check:changed: ${files.length} changed file(s), ${plan.length} check(s)`);
-  if (process.argv.includes("--list")) {
-    for (const check of plan) {
-      console.log(`  - ${check.name}`);
+/**
+ * Packages resolve to their compiled `dist` for types and for Node scripts, so a check that runs
+ * against an old `dist` reports errors that do not exist (or hides ones that do). Compile every
+ * package first. Turbo restores unchanged packages from its cache, so this costs seconds when
+ * nothing moved.
+ */
+const PACKAGE_DIST_CHECK = {
+  args: () => ["run", "build:packages"],
+  command: "pnpm",
+  name: "package-dist",
+  when: () => true,
+};
+
+async function runRunnableChecks(runnable, files, biomeTargets, base) {
+  if (runnable.length > 0) {
+    const dist = await runCheck(PACKAGE_DIST_CHECK, files, base);
+    if (dist.code !== 0) {
+      return [dist];
     }
-    return;
   }
-
-  await acquireRunLock();
-  const readOnly = plan.filter((check) => !check.mutatesDist);
-  const mutating = plan.filter((check) => check.mutatesDist);
-  const results = await Promise.all(readOnly.map((check) => runCheck(check, files, base)));
-  const skipped = [];
+  const readOnly = runnable.filter((check) => !check.mutatesDist);
+  const mutating = runnable.filter((check) => check.mutatesDist);
+  const results = await Promise.all(
+    readOnly.map((check) => runCheck(check, check.name === "biome" ? biomeTargets : files, base)),
+  );
   for (const check of mutating) {
-    if (devSessionRunning()) {
-      skipped.push(check.name);
-      continue;
-    }
     results.push(await runCheck(check, files, base));
   }
-  const failed = results.filter((result) => result.code !== 0);
+  return results;
+}
 
+function printResults(results) {
+  const failed = results.filter((result) => result.code !== 0);
   for (const result of results) {
     console.log(
       `  ${result.code === 0 ? "ok  " : "FAIL"} ${result.check.name} (${result.seconds.toFixed(1)}s)`,
@@ -415,24 +426,51 @@ async function main() {
     const tail = result.output.trim().split("\n").slice(-40).join("\n");
     console.log(`\n--- ${result.check.name} ---\n${tail}`);
   }
+  return failed;
+}
 
-  if (skipped.length > 0) {
-    console.log(
-      `\nSKIPPED (a dev session holds the package dist folders): ${skipped.join(", ")}. Run \`pnpm run kill:dev\`, then \`pnpm run check:changed\` again before you report. CI runs them.`,
-    );
+async function main() {
+  const base = argValue("--base") ?? "origin/main";
+  const only = argValue("--only")?.split(",") ?? null;
+  const useCache = !process.argv.includes("--no-cache");
+  const files = changedFiles(base);
+
+  if (files.length === 0) {
+    console.log(`check:changed: no changes against ${base}`);
+    return;
   }
+
+  const plan = planChecks(files, only);
+  const mergeBase = git(["merge-base", "HEAD", base]).trim();
+
+  if (process.argv.includes("--list")) {
+    const { biomeTargets, runnable, skipped } = resolveRun(files, plan, mergeBase, useCache);
+    logPlan(files, runnable, skipped);
+    printList(runnable, skipped, biomeTargets);
+    return;
+  }
+
+  await acquireRunLock();
+  const { biomeFiles, biomeTargets, cache, runnable, skipped } = resolveRun(
+    files,
+    plan,
+    mergeBase,
+    useCache,
+  );
+  logPlan(files, runnable, skipped);
+  for (const check of skipped) {
+    console.log(`  skip ${check.name} (cached)`);
+  }
+
+  const results = await runRunnableChecks(runnable, files, biomeTargets, base);
+  const failed = printResults(results);
+  saveCache(recordPassingChecks(cache, results, files, hashFiles(ROOT, files), biomeFiles));
+
   if (failed.length > 0) {
     console.log(
       `\ncheck:changed: ${failed.length} failed. Fix the cause (not the symptom) and re-run \`pnpm run check:changed\`.`,
     );
     process.exitCode = 1;
-    return;
-  }
-  if (skipped.length > 0) {
-    console.log(
-      `\ncheck:changed: every check that ran passed, ${skipped.length} skipped. Not done until those run.`,
-    );
-    process.exitCode = 3;
     return;
   }
   console.log("\ncheck:changed: all checks passed");
@@ -447,6 +485,7 @@ export {
   biomeBatchArgs,
   biomeWholeProjectCheckArgs,
   CHECKS,
+  isBiomeFile,
   isBiomeRuleFile,
   planChecks,
 };

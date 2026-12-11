@@ -14,7 +14,7 @@ import {
   toDockerTag,
   toGitTag,
   toNpm,
-} from "./calver.js";
+} from "#version/calver.js";
 
 const INVALID_CALVER_RE = /Invalid CalVer/u;
 const NO_PREVIOUS_RE = /No previous/u;

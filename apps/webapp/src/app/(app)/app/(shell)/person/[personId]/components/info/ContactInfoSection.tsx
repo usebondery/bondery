@@ -49,12 +49,14 @@ export function ContactInfoSection({
   } as const;
 
   const phoneTypeOptions = PHONE_TYPE_OPTIONS.map((option) => ({
-    label: [option.emoji, phoneTypeLabels[option.value]].join(" "),
+    icon: option.emoji,
+    label: phoneTypeLabels[option.value],
     value: option.value,
   }));
 
   const emailTypeOptions = EMAIL_TYPE_OPTIONS.map((option) => ({
-    label: [option.emoji, option.value === "home" ? text.typeHome : text.typeWork].join(" "),
+    icon: option.emoji,
+    label: option.value === "home" ? text.typeHome : text.typeWork,
     value: option.value,
   }));
 

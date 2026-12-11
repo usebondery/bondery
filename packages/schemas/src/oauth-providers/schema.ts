@@ -1,5 +1,9 @@
 import { z } from "zod";
-import type { OAuthProviderId, OAuthProvidersBitmap, OAuthProvidersResponse } from "./types.js";
+import type {
+  OAuthProviderId,
+  OAuthProvidersBitmap,
+  OAuthProvidersResponse,
+} from "#oauth-providers/types.js";
 
 export const oauthProviderIdSchema = z.enum([
   "github",

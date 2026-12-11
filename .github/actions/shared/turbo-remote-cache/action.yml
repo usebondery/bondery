@@ -1,27 +1,43 @@
 name: Turborepo remote cache
 description: >-
-  Exports TURBO_TOKEN, TURBO_TEAM, and TURBO_TELEMETRY_DISABLED into GITHUB_ENV
-  for steps that run turbo (check:types, build, etc.). No-op when token is unset.
-
-inputs:
-  turbo_token:
-    description: Vercel Remote Cache token (BONDERY_OPS_TURBO_TOKEN)
-    required: false
-    default: ""
-  turbo_team:
-    description: Vercel team slug (BONDERY_OPS_TURBO_TEAM)
-    required: false
-    default: ""
+  Fetches the Vercel Remote Cache credentials from Infisical production (folder
+  /turbo-remote-cache: BONDERY_OPS_TURBO_TOKEN, BONDERY_OPS_TURBO_TEAM) via OIDC and exports
+  TURBO_TOKEN, TURBO_TEAM, and TURBO_TELEMETRY_DISABLED into GITHUB_ENV for later steps that run
+  turbo, or pass them to a Docker build. The job needs `id-token: write`. Without an OIDC token
+  (a pull request from a fork) or without the keys, turbo runs without the remote cache and the
+  job shows a warning.
 
 runs:
   using: composite
   steps:
-    - shell: bash
+    - name: Check for a GitHub OIDC token
+      id: oidc
+      shell: bash
       run: |
         echo "TURBO_TELEMETRY_DISABLED=1" >> "$GITHUB_ENV"
-        if [ -n "${{ inputs.turbo_token }}" ]; then
-          echo "TURBO_TOKEN=${{ inputs.turbo_token }}" >> "$GITHUB_ENV"
+        if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+          echo "available=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::warning title=Turbo remote cache off::This job has no GitHub OIDC token (no id-token: write permission, or a pull request from a fork), so turbo runs without the remote cache."
         fi
-        if [ -n "${{ inputs.turbo_team }}" ]; then
-          echo "TURBO_TEAM=${{ inputs.turbo_team }}" >> "$GITHUB_ENV"
+
+    # The remote cache only makes builds faster. An Infisical outage must not fail the build, so
+    # this step may fail and the next step reports the missing credentials.
+    - name: Fetch Turbo remote cache credentials from Infisical
+      if: steps.oidc.outputs.available == 'true'
+      continue-on-error: true
+      uses: ./.github/actions/shared/infisical-fetch-secrets
+      with:
+        env-slug: production
+        secret-path: /turbo-remote-cache
+
+    - name: Export Turbo remote cache credentials
+      if: steps.oidc.outputs.available == 'true'
+      shell: bash
+      run: |
+        if [ -n "${BONDERY_OPS_TURBO_TOKEN:-}" ] && [ -n "${BONDERY_OPS_TURBO_TEAM:-}" ]; then
+          echo "TURBO_TOKEN=${BONDERY_OPS_TURBO_TOKEN}" >> "$GITHUB_ENV"
+          echo "TURBO_TEAM=${BONDERY_OPS_TURBO_TEAM}" >> "$GITHUB_ENV"
+        else
+          echo "::warning title=Turbo remote cache off::BONDERY_OPS_TURBO_TOKEN or BONDERY_OPS_TURBO_TEAM is missing from Infisical production /turbo-remote-cache, so turbo runs without the remote cache."
         fi

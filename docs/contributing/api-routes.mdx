@@ -281,11 +281,11 @@ The API runs as a long-lived Node process in Docker, not serverless. The image i
 
 Build pipeline:
 
-1. **Image build** — `apps/api/Dockerfile` uses `turbo prune api --docker`, `pnpm install --frozen-lockfile --ignore-scripts`, and `turbo build --filter=api`.
-2. **CI** — GitHub Actions pushes to `ghcr.io/usebondery/api` (`:beta` on `main`, semver tags on `release`).
-3. **Runtime** — `node apps/api/dist/index.js` serves HTTPS only on `API_PORT` (default `26631`), with the certificate in `BONDERY_PRIVATE_API_TLS_CERT_FILE` and `_KEY_FILE`.
+1. **Image build:** `apps/api/Dockerfile` uses `turbo prune api --docker`, `pnpm install --frozen-lockfile --ignore-scripts`, and builds the API and its workspace packages. A second stage installs production dependencies only (`pnpm install --prod`), stages each runtime package's `package.json` and `files` (`scripts/pkg/stage-package-files.mjs`), and the runner copies that workspace. The image does not use `pnpm deploy`.
+2. **CI:** GitHub Actions pushes to `ghcr.io/usebondery/api` (`:beta` on `main`, semver tags on `release`).
+3. **Runtime:** `node apps/api/dist/index.js` serves HTTPS only on `API_PORT` (default `26631`), with the certificate in `BONDERY_PRIVATE_API_TLS_CERT_FILE` and `_KEY_FILE`.
 
-Workspace packages follow the [Turborepo compiled-package model](https://turborepo.dev/docs/guides/tools/typescript#compiled-packages): `types` → `./src/*.ts` (editor IntelliSense), `import` / `node` / `default` → `./dist/*.js` (runtime). Production `build` depends on `^build`; local dev cold-starts via `compile` (`tsc` to `dist/`) with package `tsc --watch` companions. When adding package subpaths (especially directory barrels like `src/foo/index.ts`), run `pnpm run sync-exports` from the repo root.
+Workspace packages follow the [Turborepo compiled-package model](https://turborepo.dev/docs/guides/tools/typescript#compiled-packages): `types` → `./src/*.ts` (editor IntelliSense), `import` / `node` / `default` → `./dist/*.js` (runtime). Production `build` depends on `^build`. Local dev reads package `src` through the `@bondery/source` condition: the API `dev` script runs Node with `--conditions=@bondery/source` and restarts when a package `src` folder changes, with no package build. When adding package subpaths (especially directory barrels like `src/foo/index.ts`), run `pnpm run sync-exports` from the repo root.
 
 `packages/openapi-spec/openapi.yaml` is committed; generation is not part of the deploy build. Website builds run `generate:api-docs` to emit MDX under `docs/api/api-reference/_generated/` from that spec.
 

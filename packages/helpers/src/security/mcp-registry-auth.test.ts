@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { BONDERY_MCP_REGISTRY_AUTH_PROOF } from "./mcp-registry-auth.js";
+import { BONDERY_MCP_REGISTRY_AUTH_PROOF } from "#security/mcp-registry-auth.js";
 
 const MCPV1_ED25519_ZA_Z0_RE = /^v=MCPv1; k=ed25519; p=[A-Za-z0-9+/=]+$/u;
 

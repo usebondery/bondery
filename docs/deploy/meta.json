@@ -4,6 +4,7 @@
     "requirements",
     "installation",
     "configuration",
+    "features",
     "reverse-proxy",
     "secrets",
     "update",

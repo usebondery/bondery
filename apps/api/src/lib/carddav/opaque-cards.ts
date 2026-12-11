@@ -3,6 +3,7 @@ import { Prisma, type PrismaClient } from "@bondery/db";
 import { CARDDAV_LIMITS } from "@bondery/schemas";
 import { stripInvalidVCardChars } from "@bondery/vcard";
 import { ifMatchAccepts, ifNoneMatchMatches } from "./preconditions.js";
+import { takeNextRevision } from "./take-next-revision.js";
 
 /**
  * Opaque cards are group vCards from a device (`X-ADDRESSBOOKSERVER-KIND:group`). The server
@@ -64,21 +65,6 @@ const EXISTING_SELECT = {
   revision: true,
   uid: true,
 } as const;
-
-/**
- * Takes the next address-book revision. The increment runs in the database, so the value never
- * depends on a revision the caller read earlier in the transaction.
- */
-async function takeNextRevision(
-  tx: PrismaClient,
-  bookId: string,
-): Promise<{ revision: bigint; userId: string }> {
-  return tx.carddavAddressBook.update({
-    data: { revision: { increment: 1 } },
-    select: { revision: true, userId: true },
-    where: { id: bookId },
-  });
-}
 
 /**
  * Creates or replaces an opaque card.

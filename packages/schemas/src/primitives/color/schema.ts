@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { HexColor } from "./types.js";
+import type { HexColor } from "#primitives/color/types.js";
 
 const HEX_COLOR_PATTERN = /^#?[0-9a-fA-F]{6}$/u;
 

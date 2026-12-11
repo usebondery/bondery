@@ -26,7 +26,7 @@ export async function downloadBonderyExport(
 ): Promise<{ blob: Blob; filename: string }> {
   const response = await clientApiFetch(API_ROUTES.ME_EXPORT, init);
   if (!response.ok) {
-    applyTransportResponsePolicy(response);
+    await applyTransportResponsePolicy(response);
     const bodyText = await response.text();
     throw buildApiErrorFromResponse({
       bodyText,

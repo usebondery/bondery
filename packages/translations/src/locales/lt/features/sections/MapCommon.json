@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Žemėlapio atributai",
   "AttributionTooltip": "OpenStreetMap bendradarbiai. Plytelės – OpenFreeMap.",
+  "ClusterCountAria": "{count} asmenų šioje vietoje",
+  "ClusterCountAria_one": "{count} asmuo šioje vietoje",
+  "ClusterCountAria_other": "{count} asmenų šioje vietoje",
   "Location": "Vieta",
   "ZoomControls": "Žemėlapio mastelis",
   "ZoomIn": "Priartinti",

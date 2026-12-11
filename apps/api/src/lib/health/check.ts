@@ -1,3 +1,4 @@
+import type { FeatureSnapshot } from "@bondery/helpers/features";
 import {
   probeConfigured,
   probeObjectStorage,
@@ -11,15 +12,6 @@ const CACHE_TTL_MS = 60_000;
 
 let cachedReport: HealthReport | null = null;
 let cacheExpiresAt = 0;
-
-function isStripeConfigured(config: HealthCheckConfig): boolean {
-  return Boolean(
-    config.stripeSecretKey.trim() &&
-      config.stripePriceIdMonthly.trim() &&
-      config.stripePriceIdAnnual.trim() &&
-      config.stripeWebhookSecret.trim(),
-  );
-}
 
 function deriveOverallStatus(services: HealthServices): HealthStatus {
   const critical = [services.postgres, services.storage, services.smtp, services.redis];
@@ -37,7 +29,10 @@ function deriveOverallStatus(services: HealthServices): HealthStatus {
   return "ok";
 }
 
-async function runProbes(config: HealthCheckConfig): Promise<HealthServices> {
+async function runProbes(
+  config: HealthCheckConfig,
+  features: FeatureSnapshot,
+): Promise<HealthServices> {
   const storageConfig = {
     accessKeyId: config.storageS3AccessKeyId,
     endpoint: config.storageS3Endpoint,
@@ -52,22 +47,25 @@ async function runProbes(config: HealthCheckConfig): Promise<HealthServices> {
     probeSmtp(),
   ]);
 
+  // The snapshot the API runs on, not a second reading of the same env. `/health` cannot call
+  // an integration configured while a route refuses to use it, or the other way round.
   return {
-    anthropic: probeConfigured(Boolean(config.anthropicApiKey.trim())),
-    mapy: probeConfigured(Boolean(config.mapsApiKey.trim())),
+    anthropic: probeConfigured(features["ai-chat"].isConfigured),
+    mapy: probeConfigured(features["address-lookup"].isConfigured),
     postgres,
     redis,
     smtp,
     storage,
-    stripe: probeConfigured(isStripeConfigured(config)),
+    stripe: probeConfigured(features.billing.isConfigured),
   };
 }
 
 async function loadAndStoreHealthReport(
   config: HealthCheckConfig,
+  features: FeatureSnapshot,
   now: number,
 ): Promise<HealthReport> {
-  const services = await runProbes(config);
+  const services = await runProbes(config, features);
   const nextExpiresAt = now + CACHE_TTL_MS;
   const report: HealthReport = {
     cached: false,
@@ -81,7 +79,10 @@ async function loadAndStoreHealthReport(
   return report;
 }
 
-export async function getHealthReport(config: HealthCheckConfig): Promise<HealthReport> {
+export async function getHealthReport(
+  config: HealthCheckConfig,
+  features: FeatureSnapshot,
+): Promise<HealthReport> {
   const now = Date.now();
 
   if (cachedReport && now < cacheExpiresAt) {
@@ -91,7 +92,7 @@ export async function getHealthReport(config: HealthCheckConfig): Promise<Health
     };
   }
 
-  return loadAndStoreHealthReport(config, now);
+  return loadAndStoreHealthReport(config, features, now);
 }
 
 /** Clears the in-memory cache — exposed for tests. */

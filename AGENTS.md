@@ -23,6 +23,8 @@ Fix the root cause. Do not ship a stopgap and mention it in the report. Reproduc
 
 After every change, run `pnpm run check:changed` before you report. It runs only the checks your diff can break (Biome, stopgap wording, types for affected packages, docs, i18n, OpenAPI, API errors, env) in parallel, in well under a minute when cached. Biome applies safe fixes on the changed files (`--write`); it does not run `biome check --write .`. Fix failures at the cause, re-run, and report only when it passes. Claude Code and Cursor Stop hooks enforce this. CI runs the full `pnpm run check`.
 
+Package `dist` must be fresh. Types and Node generator scripts read compiled `dist`, so after you change `packages/*` (or switch branch) run `pnpm run build:packages` before any manual generator or type check. `check:changed` does this itself, first.
+
 Prefer a Biome rule for any code-structure rule (native rules first, GritQL plugins for custom patterns). Use a script only for what Biome cannot do: comment wording, rules scoped to the diff, commit messages and cross-file consistency.
 
 ## Browser support: check, do not guess

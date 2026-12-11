@@ -12,18 +12,9 @@ type SyncWakeRuntime = {
   bus: SyncWakeBus;
   tickets: SyncWsTicketStore;
   redisWakeBus: RedisSyncWakeBus | null;
-  enabled: boolean;
 };
 
 let runtime: SyncWakeRuntime | null = null;
-
-function isWakeEnabled(): boolean {
-  const flag = process.env["SYNC_WAKE_ENABLED"];
-  if (flag === undefined) {
-    return true;
-  }
-  return flag !== "0" && flag.toLowerCase() !== "false";
-}
 
 export type { SyncWakeRuntime };
 
@@ -37,7 +28,6 @@ export function createSyncWakeRuntime(
 
   return {
     bus: redisWakeBus,
-    enabled: isWakeEnabled(),
     hub,
     redisWakeBus,
     tickets,
@@ -63,7 +53,6 @@ export async function initSyncWakeRuntime(
 
   log?.info(
     {
-      enabled: runtime.enabled,
       event: "sync.wake.init",
       redis: Boolean(runtime.redisWakeBus),
     },
@@ -102,10 +91,6 @@ export async function notifySyncWake(
   if (!rt) {
     throw new Error("Sync wake runtime is not initialized");
   }
-  if (!rt.enabled) {
-    return;
-  }
-
   try {
     await rt.bus.publish(userId, event);
     log?.info(

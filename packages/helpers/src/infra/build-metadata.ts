@@ -1,4 +1,4 @@
-import { overlayProductionCalver } from "../version/calver.js";
+import { overlayProductionCalver } from "#version/calver.js";
 
 type BuildMetadata = {
   gitSha?: string;

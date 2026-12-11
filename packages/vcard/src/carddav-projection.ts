@@ -1,6 +1,7 @@
 import { createSocialUrl, extractUsername, SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
 import type { ImportantDateType, SocialPlatform } from "@bondery/schemas";
 import { stableStringify } from "#carddav-etag.js";
+import { isRealCalendarDate } from "#contact-dates.js";
 import type { VCardProperty } from "#model.js";
 
 /**
@@ -267,16 +268,16 @@ function profilePlatformOfUrl(url: string): CardProfilePlatform | null {
   );
 }
 
+/**
+ * A date the card can carry, or null for one that does not exist, such as 2023-02-31.
+ */
 function projectDate(value: string): string | null {
   const match = ISO_DATE_RE.exec(value.trim());
   if (!match) {
     return null;
   }
   const [, year, month, day] = match;
-  const monthNumber = Number(month);
-  const dayNumber = Number(day);
-  const maxDay = 31;
-  if (monthNumber < 1 || monthNumber > 12 || dayNumber < 1 || dayNumber > maxDay) {
+  if (!isRealCalendarDate(Number(year), Number(month), Number(day))) {
     return null;
   }
   return Number(year) === YEARLESS_SENTINEL_YEAR ? `--${month}-${day}` : `${year}-${month}-${day}`;

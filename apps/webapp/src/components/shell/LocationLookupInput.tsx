@@ -7,10 +7,11 @@ import {
   geocodeSuggestionDisplayLabel,
 } from "@bondery/helpers/geocode";
 import type { ContactAddressEntry } from "@bondery/schemas";
-import { Autocomplete, Group } from "@mantine/core";
+import { Autocomplete, Group, TextInput } from "@mantine/core";
 import { IconCompass } from "@tabler/icons-react";
 import { cn } from "cn";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useFeature } from "@/hooks/useFeature";
 import { fetchGeocodeSuggestions } from "@/lib/api/geocode";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 
@@ -52,7 +53,51 @@ function extractCountryCodeFromLabel(label: string): string | null {
   return lastSegment && A_Z_2.test(lastSegment) ? lastSegment : null;
 }
 
-export function LocationLookupInput({
+/**
+ * An address field with no suggestions, for a deployment with no Mapy key.
+ *
+ * `maps` is the ADR's model `degraded` feature: the base control stays and the enhanced part
+ * goes. A user types an address by hand and it saves with no coordinates, which is why the
+ * suggestion dropdown can be dropped without taking the field with it.
+ *
+ * The flag still shows, because it is read from the value already stored rather than from a
+ * suggestion. Existing coordinates and addresses stay readable. See ADR 0038 section 9.
+ */
+function PlainLocationInput({
+  label,
+  placeholder,
+  value,
+  disabled,
+  ariaLabel,
+  leftSection,
+  style,
+  onChange,
+  onBlur,
+}: LocationLookupInputProps) {
+  const countryCode = extractCountryCodeFromLabel(value);
+
+  return (
+    <TextInput
+      aria-label={ariaLabel}
+      disabled={disabled}
+      label={label}
+      leftSection={leftSection ?? <IconCompass size={16} />}
+      onBlur={onBlur}
+      onChange={(event) => onChange(event.currentTarget.value)}
+      placeholder={placeholder}
+      rightSection={
+        countryCode ? (
+          <span className={cn("fi", flagIconClass(countryCode))} style={{ width: 18 }} />
+        ) : undefined
+      }
+      rightSectionPointerEvents="none"
+      style={style}
+      value={value}
+    />
+  );
+}
+
+function AddressSuggestionInput({
   label,
   placeholder,
   value,
@@ -219,6 +264,19 @@ export function LocationLookupInput({
       value={value}
     />
   );
+}
+
+/**
+ * The one address and place field in the webapp.
+ *
+ * It asks `useFeature("address-lookup")` once, here, so no call site has to know whether this deployment
+ * can geocode. The two variants are separate components rather than one with a guarded effect,
+ * so the suggestion machinery does not run at all when there is nothing to ask.
+ */
+export function LocationLookupInput(props: LocationLookupInputProps) {
+  const { isAvailable } = useFeature("address-lookup");
+
+  return isAvailable ? <AddressSuggestionInput {...props} /> : <PlainLocationInput {...props} />;
 }
 
 // Re-export for consumers that need stable suggestion keys

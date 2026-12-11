@@ -1,6 +1,4 @@
 import { z } from "zod";
-import { SYNC_TABLE_KEYS, type SyncTableKey } from "#sync/tables.js";
-import { syncTableKeySchema } from "#sync/ws/schema.js";
 import type {
   SyncBatch,
   SyncBootstrapResponse,
@@ -8,7 +6,9 @@ import type {
   SyncChange,
   SyncChangeOperation,
   SyncPullResponse,
-} from "./types.js";
+} from "#sync/pull/types.js";
+import { SYNC_TABLE_KEYS, type SyncTableKey } from "#sync/tables.js";
+import { syncTableKeySchema } from "#sync/ws/schema.js";
 
 const syncTableRowsSchema = z
   .array(z.record(z.string(), z.unknown()))

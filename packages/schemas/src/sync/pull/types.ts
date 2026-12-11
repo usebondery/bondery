@@ -1,4 +1,4 @@
-import type { SyncTableKey } from "../tables.js";
+import type { SyncTableKey } from "#sync/tables.js";
 
 export type SyncChangeOperation = "insert" | "update" | "delete";
 

@@ -75,19 +75,22 @@ Display names use ASCII hyphens (for example `Stage - Webapp`) because GitHub re
 
 Workflows fetch production secrets with `infisical-production-secrets`. Empty webhook skips redeploy (manual Dokploy).
 
-**Extension release** (`shared-release-extension.yml`): `flavor: production` (CWS; omit `manifest.key`) or `flavor: staging` (GitHub RC zip; include key). Production Infisical vs staging Infisical accordingly. **Still on GitHub secrets:** `PRIVATE_CHROME_*` signing keys (CWS CRX only), `BONDERY_OPS_TURBO_*`. **GHCR:** `BONDERY_OPS_GHCR_WRITE_TOKEN` from Infisical production (`ghcr-login-infisical`).
+**Extension release** (`shared-release-extension.yml`): `flavor: production` (CWS; omit `manifest.key`) or `flavor: staging` (GitHub RC zip; include key). Production Infisical vs staging Infisical accordingly. **Still on GitHub secrets:** `PRIVATE_CHROME_*` signing keys (CWS CRX only). **GHCR:** `BONDERY_OPS_GHCR_WRITE_TOKEN` from Infisical production (`ghcr-login-infisical`).
 
-**Turbo remote cache** (`BONDERY_OPS_TURBO_TOKEN` secret + `BONDERY_OPS_TURBO_TEAM` variable):
+**Turbo remote cache** (Vercel Remote Cache): `BONDERY_OPS_TURBO_TOKEN` and `BONDERY_OPS_TURBO_TEAM` live in Infisical **production**, folder `/turbo-remote-cache`. The `turbo-remote-cache` action fetches only that folder via OIDC and exports `TURBO_TOKEN` and `TURBO_TEAM`, so every job that uses it needs `id-token: write`. A job without an OIDC token (a pull request from a fork) or without the keys runs turbo without the remote cache and shows a warning; it does not fail.
 
-| Where                                | Mechanism                                                                                                                  |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `verify` `contract`, `website-build` | `turbo-remote-cache` action                                                                                                |
-| `shared-release-extension`           | job `env` `TURBO_TOKEN` / `TURBO_TEAM`                                                                                     |
-| Docker builds (api, webapp, website) | `shared-docker-build-push` passes `TURBO_TEAM` build-arg + `turbo_token` secret; Dockerfiles mount secret on `turbo build` |
+| Where                                                                                   | Mechanism                                                                                                                                           |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify` `openapi`, `schema-contracts`, `types`, `api-tests`                            | `turbo-remote-cache` action, then `turbo run build --filter=api^...`                                                                                |
+| `release` (Dokploy pin), `sync-dokploy-env`                                             | `turbo-remote-cache` action, then `turbo run build --filter=@bondery/helpers`                                                                       |
+| `shared-release-extension`                                                              | `turbo-remote-cache` action, then `turbo build --filter=chrome-extension...`                                                                        |
+| Docker builds (api, webapp, website): `shared-docker-build-push`, `docker-verify-build` | `turbo-remote-cache` action, then `TURBO_TEAM` build-arg and `turbo_token` BuildKit secret; each Dockerfile mounts the secret only on `turbo build` |
+
+Build workspace packages with `turbo run build`, not `pnpm -r run build` or `pnpm --filter … run build`: only turbo reads the remote cache, and only turbo builds a package's dependencies first. Every `turbo prune` reads the turbo version from the root `package.json` (exact pin), so prune and build use the same turbo.
 
 **Verify path filters:** `website-build` runs when marketing-site paths change. `contract` always runs. API HTTP integration (`test:api`) is not in CI; run manually when changing routes if needed. Auth integration (`pnpm --filter api run test:auth`) is local-only until the suite is repaired.
 
-Docker builds also use GHA layer cache (`cache-from: type=gha`). Builder stages copy pruned manifests and sources, then run a single `pnpm install --no-runtime` with a BuildKit cache mount for the pnpm store (`id=bondery-pnpm-store-v4`). The lockfile does not record `devEngines.runtime` (`runtime: false`); a second frozen install against a turbo-prune lockfile otherwise fails with `missing snapshot for node@runtime`. **Next.js images (webapp, website)** use `output: 'standalone'` and copy only `.next/standalone` into the runner (plus `public` / `.next/static` into that tree). Production builds use Turbopack (Next 16.4+) with `turbopack.root` at the monorepo root and `experimental.turbopackAdditionalRoots` for the pnpm global virtual store (`PNPM_STORE_DIR` in Docker). **API** uses `pnpm deploy --filter=api --prod` for a portable production tree. `--no-runtime` skips downloading Node (already in the image); `pnpm fetch` is not used because it cannot skip runtime packages. Requires BuildKit (enabled by default in Docker 23+ and GitHub Actions `docker/build-push-action`).
+Docker builds also use GHA layer cache (`cache-from: type=gha`). Builder stages copy pruned manifests and sources, then run a single `pnpm install --no-runtime` with a BuildKit cache mount for the pnpm store (`id=bondery-pnpm-store-v4`). The lockfile does not record `devEngines.runtime` (`runtime: false`); a second frozen install against a turbo-prune lockfile otherwise fails with `missing snapshot for node@runtime`. **Next.js images (webapp, website)** use `output: 'standalone'` and copy only `.next/standalone` into the runner (plus `public` / `.next/static` into that tree). Production builds use Turbopack (Next 16.4+) with `turbopack.root` at the monorepo root and `experimental.turbopackAdditionalRoots` for the pnpm global virtual store (`PNPM_STORE_DIR` in Docker). **API** copies the `turbo prune` tree: a `prod-deps` stage installs production dependencies only, `scripts/pkg/stage-package-files.mjs` stages each runtime workspace package's `package.json` and `files`, and the runner copies that workspace with its relative symlinks (no `pnpm deploy`, so pnpm does not need injected workspace packages). `--no-runtime` skips downloading Node (already in the image); `pnpm fetch` is not used because it cannot skip runtime packages. Requires BuildKit (enabled by default in Docker 23+ and GitHub Actions `docker/build-push-action`).
 
 ## Docker channels
 
@@ -161,7 +164,8 @@ The Claude manifest sets `icon`, `documentationUrl`, `supportUrl`, `privacyPolic
 2. Machine identity `f8b9e69d-bc32-4066-ad99-8ad6ecff2d21` — **read** on **production** and **staging**.
 3. OIDC subjects cover: `release.yml`, `rc-release.yml`, `shared-release-extension.yml`, `deploy-website.yml`, `publish-mcp-registry.yml`, smoke workflows, `sync-dokploy-env.yml`.
 4. Audience: `https://github.com/usebondery`.
-5. GitHub retains only Turbo (`BONDERY_OPS_TURBO_*`) and Chrome signing (`PRIVATE_CHROME_*`) secrets.
+5. Production folder `/turbo-remote-cache` holds `BONDERY_OPS_TURBO_TOKEN` and `BONDERY_OPS_TURBO_TEAM`.
+6. GitHub retains only Chrome signing (`PRIVATE_CHROME_*`) secrets.
 
 Release smoke (`shared-smoke-bondery.yml`, `smoke-bondery-stack.yml`) boots the API with `NODE_ENV=production`, which **live-verifies SMTP** at startup. Fake `smtp.example.com` placeholders from `deploy/bondery/.env.example` fail that check.
 

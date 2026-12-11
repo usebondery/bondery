@@ -8,7 +8,7 @@ export {
   contactAddressTypeSchema,
   geocodeSuggestAddressSchema,
   replaceAddressesSchema,
-} from "./schema.js";
+} from "#entities/address/schema.js";
 export type {
   ContactAddressConfidence,
   ContactAddressEntry,
@@ -23,4 +23,4 @@ export type {
   GeocodeSuggestAddressInput,
   GeocodeSuggestAddressOutput,
   ReplaceAddressesInput,
-} from "./types.js";
+} from "#entities/address/types.js";

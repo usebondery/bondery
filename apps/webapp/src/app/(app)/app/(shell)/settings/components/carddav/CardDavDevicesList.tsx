@@ -5,7 +5,7 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { BrandMark, errorNotificationTemplate } from "@bondery/mantine-next";
 import { CARDDAV_LIMITS, type CarddavDevice } from "@bondery/schemas";
-import { Anchor, Button, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Button, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAddressBook, IconPlugConnectedX, IconPlus, IconRefresh } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -149,9 +149,9 @@ function CardDavDeviceRow({ device, onDisconnect, onResume, onRotate }: CardDavD
                   {t("PausedLabel")}
                 </Text>
               </Tooltip>
-              <Anchor component="button" onClick={onResume} size="xs" type="button">
+              <Button onClick={onResume} size="xs" type="button" variant="subtle">
                 {t("ResumeButton")}
-              </Anchor>
+              </Button>
             </Group>
           ) : null}
         </Stack>

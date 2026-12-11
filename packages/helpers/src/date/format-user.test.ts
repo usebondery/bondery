@@ -10,7 +10,7 @@ import {
   formatUserDateField,
   formatUserDateTime,
   formatUserTime,
-} from "./format-user.js";
+} from "#date/format-user.js";
 
 const PATTERN_31317C3133_RE = /11|13/u;
 const PATTERN_5E5C647B347D_RE = /^\d{4}-\d{2}-\d{2}$/u;

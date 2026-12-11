@@ -2,11 +2,10 @@
 /**
  * Stop every local dev process for this repo.
  *
- * Freeing the three listening ports is not enough. Several dev processes hold no
- * port but keep working: the tsc watch compilers behind the compiled packages,
- * and the translations locale watcher. They lock each package dist folder, so a
- * later build fails in the clean-dist helper with ENOTEMPTY on Windows, and a
- * retry then succeeds only because the stale watcher happened to exit.
+ * Freeing the three listening ports is not enough. Some dev processes hold no
+ * port but keep working: the translations locale watcher and the API's
+ * `node --watch` parent. A stale one keeps regenerating files or restarts a
+ * server the developer thought was gone.
  *
  * Kill by command line as well as by port, so this command means what it says.
  */
@@ -25,7 +24,6 @@ const ports = [26_630, 26_632, 26_631];
  * Each must be specific enough not to match a one-shot build, test, or editor.
  */
 const WATCHER_PATTERNS = [
-  "tsc-watch-and-rewrite",
   "packages/translations/scripts/dev.mjs",
   "--env-file=.env.development.local --watch",
 ];

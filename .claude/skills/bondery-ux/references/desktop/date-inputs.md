@@ -14,7 +14,7 @@ Store a calendar day as `YYYY-MM-DD` from the local year, month, and day. Use `f
 
 ## Optional year (important dates)
 
-Only important dates may omit the year. Pass `omitYear` on `DatePickerWithPresets`. The dropdown shows a Without year checkbox in a leading column, before the presets. A vertical line separates it from the presets, the same way the presets are separated from the calendar.
+Only important dates may omit the year. Pass `omitYear` on `DatePickerWithPresets`. The dropdown stays two columns: Without year above the presets on the left, the calendar on the right. A vertical line splits those columns the same way it does without the checkbox. A horizontal line of the same weight and colour splits Without year from the presets.
 
 When Without year is on, keep every preset visible. Disable Last year only. Today, tomorrow, yesterday, last week, and last month stay usable (a birthday tomorrow with no year). Do not hide presets. A shorter list moves the remaining buttons. See [layout-stability.md](../common/layout-stability.md).
 

@@ -1,5 +1,5 @@
-import { t } from "./manifest-targets.js";
-import type { EnvVarDef } from "./manifest-types.js";
+import { t } from "#env/manifest-targets.js";
+import type { EnvVarDef } from "#env/manifest-types.js";
 
 export const RUNTIME_ENTRIES: EnvVarDef[] = [
   // --- Analytics ---
@@ -8,6 +8,7 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
     deployExample: { group: "Optional webapp analytics", include: true, value: "" },
     description: "PostHog project API key (browser and server capture)",
     exampleValue: "",
+    feature: "analytics",
     group: "Analytics",
     requiredIn: [],
     secret: false,
@@ -19,6 +20,7 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
     deployExample: { group: "Optional webapp analytics", include: true, value: "" },
     description: "PostHog host URL (browser and server capture)",
     exampleValue: "",
+    feature: "analytics",
     group: "Analytics",
     requiredIn: [],
     secret: false,
@@ -178,6 +180,7 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
     description:
       "Deployment switch for CardDAV contact sync (true | false). Off by default. When off, the API registers no /dav/* and no /.well-known/carddav route, so both answer 404. Read once at boot: restart the API after a change. Also the incident kill switch.",
     exampleValue: "false",
+    feature: "carddav",
     group: "Infra",
     requiredIn: [],
     secret: false,

@@ -375,7 +375,10 @@ export function ChatClient() {
     return {
       ...subscriptionStatus,
       aiMessagesUsed: updatedUsed,
-      canUseChat: updatedUsed < subscriptionStatus.aiMessageLimit,
+      // A deployment that caps nothing reports a limit of 0, so the optimistic counter would
+      // pass it on the first message. No cap means the counter can never block the input.
+      canUseChat:
+        !subscriptionStatus.aiQuotaEnforced || updatedUsed < subscriptionStatus.aiMessageLimit,
     };
   })();
 

@@ -5,6 +5,7 @@ import type { SubscriptionStatus } from "@bondery/schemas";
 import { Badge, Button, CardSection, Group, Progress, Stack, Text } from "@mantine/core";
 import { IconCreditCard, IconExternalLink } from "@tabler/icons-react";
 import { UpgradeButton } from "@/components/shared/UpgradeButton";
+import { useFeature } from "@/hooks/useFeature";
 import { canShowUsageReset } from "@/lib/api/resources/subscription";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
@@ -12,9 +13,62 @@ import { useSubscriptionQuery } from "@/lib/query/hooks/useSubscription";
 import { SETTINGS_SUBSCRIPTION_SECTION_ID } from "../../settingsSectionIds";
 import { SettingsSection } from "./SettingsSection";
 
+/**
+ * The monthly AI allowance.
+ *
+ * It has its own condition rather than riding on whether the billing half of the card renders.
+ * A deployment that caps nothing has nothing to meter, and a deployment that caps something must
+ * show the meter whatever else is hidden.
+ */
+function AiAllowanceMeter({ subscriptionStatus }: { subscriptionStatus: SubscriptionStatus }) {
+  const t = useSettingsPageTranslations("Subscription");
+  const format = useFormatter();
+  const monthlyResetAt = subscriptionStatus.aiMonthlyResetAt
+    ? format.formatDate(new Date(subscriptionStatus.aiMonthlyResetAt), "medium")
+    : null;
+
+  const resolveBarColor = () => {
+    if (subscriptionStatus.aiMessagesUsed >= subscriptionStatus.aiMessageLimit) {
+      return "red";
+    }
+    if (subscriptionStatus.aiMessagesUsed / subscriptionStatus.aiMessageLimit >= 0.8) {
+      return "orange";
+    }
+    return "violet";
+  };
+
+  return (
+    <div>
+      <Group justify="space-between" mb={6}>
+        <Text c="dimmed" size="xs">
+          {t("MonthlyUsageLabel", {
+            limit: subscriptionStatus.aiMessageLimit,
+            used: subscriptionStatus.aiMessagesUsed,
+          })}
+        </Text>
+        {canShowUsageReset(subscriptionStatus) && monthlyResetAt ? (
+          <Text c="dimmed" size="xs">
+            {t("MonthlyUsageReset", { date: monthlyResetAt })}
+          </Text>
+        ) : null}
+      </Group>
+      <Progress
+        color={resolveBarColor()}
+        radius="xl"
+        size="sm"
+        value={(subscriptionStatus.aiMessagesUsed / subscriptionStatus.aiMessageLimit) * 100}
+      />
+    </div>
+  );
+}
+
 function SubscriptionCardContent({
+  showAllowance,
+  showBilling,
   subscriptionStatus,
 }: {
+  showAllowance: boolean;
+  showBilling: boolean;
   subscriptionStatus: SubscriptionStatus;
 }) {
   const t = useSettingsPageTranslations("Subscription");
@@ -61,8 +115,6 @@ function SubscriptionCardContent({
   const trialEndsAt = formatDate(subscriptionStatus.trialEndsAt);
   const periodEndsAt = formatDate(subscriptionStatus.currentPeriodEnd);
   const renewalAmount = formatAmount(subscriptionStatus.amount, subscriptionStatus.currency);
-  const monthlyResetAt = formatDate(subscriptionStatus.aiMonthlyResetAt);
-  const showUsageReset = canShowUsageReset(subscriptionStatus);
 
   const getSubscriptionDescription = (): { text: string; color: string } => {
     const { billingStatus } = subscriptionStatus;
@@ -181,15 +233,6 @@ function SubscriptionCardContent({
     ? (subscriptionStatus.productName ?? t("PremiumPlan"))
     : t("FreePlan");
 
-  const resolveValue = () => {
-    if (subscriptionStatus.aiMessagesUsed >= subscriptionStatus.aiMessageLimit) {
-      return "red";
-    }
-    if (subscriptionStatus.aiMessagesUsed / subscriptionStatus.aiMessageLimit >= 0.8) {
-      return "orange";
-    }
-    return "violet";
-  };
   return (
     <SettingsSection
       icon={<IconCreditCard size={20} />}
@@ -198,56 +241,34 @@ function SubscriptionCardContent({
     >
       <CardSection inheritPadding py="md">
         <Stack gap="md">
-          <Group align="flex-start" justify="space-between">
-            <div>
-              <Group gap="xs">
-                <Text fw={500}>{t("CurrentPlan")}</Text>
-                <Badge color={isPremium ? "violet" : "gray"} variant="light">
-                  {planLabel}
-                </Badge>
-              </Group>
-              <Text c="dimmed" mt={4} size="sm">
-                {description.text}
-              </Text>
-            </div>
-            {isPremium ? (
-              <Button
-                component="a"
-                href={portalUrl}
-                leftSection={<IconExternalLink size={16} />}
-                variant="light"
-              >
-                {t("ManageSubscription")}
-              </Button>
-            ) : (
-              <UpgradeButton />
-            )}
-          </Group>
-          {subscriptionStatus.aiMessageLimit > 0 && (
-            <div>
-              <Group justify="space-between" mb={6}>
-                <Text c="dimmed" size="xs">
-                  {t("MonthlyUsageLabel", {
-                    limit: subscriptionStatus.aiMessageLimit,
-                    used: subscriptionStatus.aiMessagesUsed,
-                  })}
+          {showBilling ? (
+            <Group align="flex-start" justify="space-between">
+              <div>
+                <Group gap="xs">
+                  <Text fw={500}>{t("CurrentPlan")}</Text>
+                  <Badge color={isPremium ? "violet" : "gray"} variant="light">
+                    {planLabel}
+                  </Badge>
+                </Group>
+                <Text c="dimmed" mt={4} size="sm">
+                  {description.text}
                 </Text>
-                {showUsageReset && monthlyResetAt ? (
-                  <Text c="dimmed" size="xs">
-                    {t("MonthlyUsageReset", { date: monthlyResetAt })}
-                  </Text>
-                ) : null}
-              </Group>
-              <Progress
-                color={resolveValue()}
-                radius="xl"
-                size="sm"
-                value={
-                  (subscriptionStatus.aiMessagesUsed / subscriptionStatus.aiMessageLimit) * 100
-                }
-              />
-            </div>
-          )}
+              </div>
+              {isPremium ? (
+                <Button
+                  component="a"
+                  href={portalUrl}
+                  leftSection={<IconExternalLink size={16} />}
+                  variant="light"
+                >
+                  {t("ManageSubscription")}
+                </Button>
+              ) : (
+                <UpgradeButton />
+              )}
+            </Group>
+          ) : null}
+          {showAllowance ? <AiAllowanceMeter subscriptionStatus={subscriptionStatus} /> : null}
         </Stack>
       </CardSection>
     </SettingsSection>
@@ -255,11 +276,34 @@ function SubscriptionCardContent({
 }
 
 export function SubscriptionCard() {
+  const billing = useFeature("billing");
   const { data: subscriptionStatus } = useSubscriptionQuery();
 
   if (!subscriptionStatus) {
     return null;
   }
 
-  return <SubscriptionCardContent subscriptionStatus={subscriptionStatus} />;
+  /**
+   * Two independent reasons to show something, so neither hides the other by accident.
+   *
+   * A deployment that sells nothing has no plan to show, no plan to change and no portal to
+   * open, so the billing half goes: a card offering none of that is the empty state naming a
+   * missing feature that ADR 0038 section 7 forbids. The allowance meter is a separate question,
+   * answered by the deployment's own cap (ADR 0038 open question 1): billing off means no cap,
+   * so there is nothing to meter, and `GET /subscriptions` reports `aiQuotaEnforced: false`.
+   */
+  const showBilling = billing.isAvailable;
+  const showAllowance = subscriptionStatus.aiQuotaEnforced && subscriptionStatus.aiMessageLimit > 0;
+
+  if (!showBilling && !showAllowance) {
+    return null;
+  }
+
+  return (
+    <SubscriptionCardContent
+      showAllowance={showAllowance}
+      showBilling={showBilling}
+      subscriptionStatus={subscriptionStatus}
+    />
+  );
 }

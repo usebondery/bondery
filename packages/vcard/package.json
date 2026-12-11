@@ -13,240 +13,320 @@
   },
   "exports": {
     ".": {
+      "@bondery/source": "./src/index.ts",
+      "development": "./src/index.ts",
       "default": "./dist/index.js",
       "import": "./dist/index.js",
       "node": "./dist/index.js",
       "types": "./src/index.ts"
     },
     "./*": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
       "default": "./dist/*.js",
       "import": "./dist/*.js",
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
     "./sources": {
+      "@bondery/source": "./src/sources/index.ts",
+      "development": "./src/sources/index.ts",
       "default": "./dist/sources/index.js",
       "import": "./dist/sources/index.js",
       "node": "./dist/sources/index.js",
       "types": "./src/sources/index.ts"
     },
     "./attachments": {
+      "@bondery/source": "./src/attachments.ts",
+      "development": "./src/attachments.ts",
       "default": "./dist/attachments.js",
       "import": "./dist/attachments.js",
       "node": "./dist/attachments.js",
       "types": "./src/attachments.ts"
     },
     "./carddav-etag": {
+      "@bondery/source": "./src/carddav-etag.ts",
+      "development": "./src/carddav-etag.ts",
       "default": "./dist/carddav-etag.js",
       "import": "./dist/carddav-etag.js",
       "node": "./dist/carddav-etag.js",
       "types": "./src/carddav-etag.ts"
     },
     "./carddav-parse": {
+      "@bondery/source": "./src/carddav-parse.ts",
+      "development": "./src/carddav-parse.ts",
       "default": "./dist/carddav-parse.js",
       "import": "./dist/carddav-parse.js",
       "node": "./dist/carddav-parse.js",
       "types": "./src/carddav-parse.ts"
     },
     "./carddav-parse-claims": {
+      "@bondery/source": "./src/carddav-parse-claims.ts",
+      "development": "./src/carddav-parse-claims.ts",
       "default": "./dist/carddav-parse-claims.js",
       "import": "./dist/carddav-parse-claims.js",
       "node": "./dist/carddav-parse-claims.js",
       "types": "./src/carddav-parse-claims.ts"
     },
     "./carddav-parse-locale": {
+      "@bondery/source": "./src/carddav-parse-locale.ts",
+      "development": "./src/carddav-parse-locale.ts",
       "default": "./dist/carddav-parse-locale.js",
       "import": "./dist/carddav-parse-locale.js",
       "node": "./dist/carddav-parse-locale.js",
       "types": "./src/carddav-parse-locale.ts"
     },
     "./carddav-parse-values": {
+      "@bondery/source": "./src/carddav-parse-values.ts",
+      "development": "./src/carddav-parse-values.ts",
       "default": "./dist/carddav-parse-values.js",
       "import": "./dist/carddav-parse-values.js",
       "node": "./dist/carddav-parse-values.js",
       "types": "./src/carddav-parse-values.ts"
     },
     "./carddav-parse.test": {
+      "@bondery/source": "./src/carddav-parse.test.ts",
+      "development": "./src/carddav-parse.test.ts",
       "default": "./dist/carddav-parse.test.js",
       "import": "./dist/carddav-parse.test.js",
       "node": "./dist/carddav-parse.test.js",
       "types": "./src/carddav-parse.test.ts"
     },
     "./carddav-projection": {
+      "@bondery/source": "./src/carddav-projection.ts",
+      "development": "./src/carddav-projection.ts",
       "default": "./dist/carddav-projection.js",
       "import": "./dist/carddav-projection.js",
       "node": "./dist/carddav-projection.js",
       "types": "./src/carddav-projection.ts"
     },
     "./carddav-projection.test": {
+      "@bondery/source": "./src/carddav-projection.test.ts",
+      "development": "./src/carddav-projection.test.ts",
       "default": "./dist/carddav-projection.test.js",
       "import": "./dist/carddav-projection.test.js",
       "node": "./dist/carddav-projection.test.js",
       "types": "./src/carddav-projection.test.ts"
     },
     "./carddav-text": {
+      "@bondery/source": "./src/carddav-text.ts",
+      "development": "./src/carddav-text.ts",
       "default": "./dist/carddav-text.js",
       "import": "./dist/carddav-text.js",
       "node": "./dist/carddav-text.js",
       "types": "./src/carddav-text.ts"
     },
     "./carddav-text.test": {
+      "@bondery/source": "./src/carddav-text.test.ts",
+      "development": "./src/carddav-text.test.ts",
       "default": "./dist/carddav-text.test.js",
       "import": "./dist/carddav-text.test.js",
       "node": "./dist/carddav-text.test.js",
       "types": "./src/carddav-text.test.ts"
     },
     "./carddav.fixtures": {
+      "@bondery/source": "./src/carddav.fixtures.ts",
+      "development": "./src/carddav.fixtures.ts",
       "default": "./dist/carddav.fixtures.js",
       "import": "./dist/carddav.fixtures.js",
       "node": "./dist/carddav.fixtures.js",
       "types": "./src/carddav.fixtures.ts"
     },
     "./contact-dates": {
+      "@bondery/source": "./src/contact-dates.ts",
+      "development": "./src/contact-dates.ts",
       "default": "./dist/contact-dates.js",
       "import": "./dist/contact-dates.js",
       "node": "./dist/contact-dates.js",
       "types": "./src/contact-dates.ts"
     },
     "./contact-dates.test": {
+      "@bondery/source": "./src/contact-dates.test.ts",
+      "development": "./src/contact-dates.test.ts",
       "default": "./dist/contact-dates.test.js",
       "import": "./dist/contact-dates.test.js",
       "node": "./dist/contact-dates.test.js",
       "types": "./src/contact-dates.test.ts"
     },
     "./contact-mapping": {
+      "@bondery/source": "./src/contact-mapping.ts",
+      "development": "./src/contact-mapping.ts",
       "default": "./dist/contact-mapping.js",
       "import": "./dist/contact-mapping.js",
       "node": "./dist/contact-mapping.js",
       "types": "./src/contact-mapping.ts"
     },
     "./contact-mapping.test": {
+      "@bondery/source": "./src/contact-mapping.test.ts",
+      "development": "./src/contact-mapping.test.ts",
       "default": "./dist/contact-mapping.test.js",
       "import": "./dist/contact-mapping.test.js",
       "node": "./dist/contact-mapping.test.js",
       "types": "./src/contact-mapping.test.ts"
     },
     "./model": {
+      "@bondery/source": "./src/model.ts",
+      "development": "./src/model.ts",
       "default": "./dist/model.js",
       "import": "./dist/model.js",
       "node": "./dist/model.js",
       "types": "./src/model.ts"
     },
     "./parse": {
+      "@bondery/source": "./src/parse.ts",
+      "development": "./src/parse.ts",
       "default": "./dist/parse.js",
       "import": "./dist/parse.js",
       "node": "./dist/parse.js",
       "types": "./src/parse.ts"
     },
     "./parse/line-parsing": {
+      "@bondery/source": "./src/parse/line-parsing.ts",
+      "development": "./src/parse/line-parsing.ts",
       "default": "./dist/parse/line-parsing.js",
       "import": "./dist/parse/line-parsing.js",
       "node": "./dist/parse/line-parsing.js",
       "types": "./src/parse/line-parsing.ts"
     },
     "./parse/line-parsing.test": {
+      "@bondery/source": "./src/parse/line-parsing.test.ts",
+      "development": "./src/parse/line-parsing.test.ts",
       "default": "./dist/parse/line-parsing.test.js",
       "import": "./dist/parse/line-parsing.test.js",
       "node": "./dist/parse/line-parsing.test.js",
       "types": "./src/parse/line-parsing.test.ts"
     },
     "./parse/normalize": {
+      "@bondery/source": "./src/parse/normalize.ts",
+      "development": "./src/parse/normalize.ts",
       "default": "./dist/parse/normalize.js",
       "import": "./dist/parse/normalize.js",
       "node": "./dist/parse/normalize.js",
       "types": "./src/parse/normalize.ts"
     },
     "./parse/property-parsing": {
+      "@bondery/source": "./src/parse/property-parsing.ts",
+      "development": "./src/parse/property-parsing.ts",
       "default": "./dist/parse/property-parsing.js",
       "import": "./dist/parse/property-parsing.js",
       "node": "./dist/parse/property-parsing.js",
       "types": "./src/parse/property-parsing.ts"
     },
     "./sample-files.fixtures": {
+      "@bondery/source": "./src/sample-files.fixtures.ts",
+      "development": "./src/sample-files.fixtures.ts",
       "default": "./dist/sample-files.fixtures.js",
       "import": "./dist/sample-files.fixtures.js",
       "node": "./dist/sample-files.fixtures.js",
       "types": "./src/sample-files.fixtures.ts"
     },
     "./serialize": {
+      "@bondery/source": "./src/serialize.ts",
+      "development": "./src/serialize.ts",
       "default": "./dist/serialize.js",
       "import": "./dist/serialize.js",
       "node": "./dist/serialize.js",
       "types": "./src/serialize.ts"
     },
     "./serialize-v3": {
+      "@bondery/source": "./src/serialize-v3.ts",
+      "development": "./src/serialize-v3.ts",
       "default": "./dist/serialize-v3.js",
       "import": "./dist/serialize-v3.js",
       "node": "./dist/serialize-v3.js",
       "types": "./src/serialize-v3.ts"
     },
     "./serialize-v3.test": {
+      "@bondery/source": "./src/serialize-v3.test.ts",
+      "development": "./src/serialize-v3.test.ts",
       "default": "./dist/serialize-v3.test.js",
       "import": "./dist/serialize-v3.test.js",
       "node": "./dist/serialize-v3.test.js",
       "types": "./src/serialize-v3.test.ts"
     },
     "./sources/apple": {
+      "@bondery/source": "./src/sources/apple.ts",
+      "development": "./src/sources/apple.ts",
       "default": "./dist/sources/apple.js",
       "import": "./dist/sources/apple.js",
       "node": "./dist/sources/apple.js",
       "types": "./src/sources/apple.ts"
     },
     "./sources/detect": {
+      "@bondery/source": "./src/sources/detect.ts",
+      "development": "./src/sources/detect.ts",
       "default": "./dist/sources/detect.js",
       "import": "./dist/sources/detect.js",
       "node": "./dist/sources/detect.js",
       "types": "./src/sources/detect.ts"
     },
     "./sources/detect.test": {
+      "@bondery/source": "./src/sources/detect.test.ts",
+      "development": "./src/sources/detect.test.ts",
       "default": "./dist/sources/detect.test.js",
       "import": "./dist/sources/detect.test.js",
       "node": "./dist/sources/detect.test.js",
       "types": "./src/sources/detect.test.ts"
     },
     "./sources/google": {
+      "@bondery/source": "./src/sources/google.ts",
+      "development": "./src/sources/google.ts",
       "default": "./dist/sources/google.js",
       "import": "./dist/sources/google.js",
       "node": "./dist/sources/google.js",
       "types": "./src/sources/google.ts"
     },
     "./sources/outlook": {
+      "@bondery/source": "./src/sources/outlook.ts",
+      "development": "./src/sources/outlook.ts",
       "default": "./dist/sources/outlook.js",
       "import": "./dist/sources/outlook.js",
       "node": "./dist/sources/outlook.js",
       "types": "./src/sources/outlook.ts"
     },
     "./sources/profiles": {
+      "@bondery/source": "./src/sources/profiles.ts",
+      "development": "./src/sources/profiles.ts",
       "default": "./dist/sources/profiles.js",
       "import": "./dist/sources/profiles.js",
       "node": "./dist/sources/profiles.js",
       "types": "./src/sources/profiles.ts"
     },
     "./sources/proton": {
+      "@bondery/source": "./src/sources/proton.ts",
+      "development": "./src/sources/proton.ts",
       "default": "./dist/sources/proton.js",
       "import": "./dist/sources/proton.js",
       "node": "./dist/sources/proton.js",
       "types": "./src/sources/proton.ts"
     },
     "./sources/samsung": {
+      "@bondery/source": "./src/sources/samsung.ts",
+      "development": "./src/sources/samsung.ts",
       "default": "./dist/sources/samsung.js",
       "import": "./dist/sources/samsung.js",
       "node": "./dist/sources/samsung.js",
       "types": "./src/sources/samsung.ts"
     },
     "./sources/seznam": {
+      "@bondery/source": "./src/sources/seznam.ts",
+      "development": "./src/sources/seznam.ts",
       "default": "./dist/sources/seznam.js",
       "import": "./dist/sources/seznam.js",
       "node": "./dist/sources/seznam.js",
       "types": "./src/sources/seznam.ts"
     },
     "./sources/types": {
+      "@bondery/source": "./src/sources/types.ts",
+      "development": "./src/sources/types.ts",
       "default": "./dist/sources/types.js",
       "import": "./dist/sources/types.js",
       "node": "./dist/sources/types.js",
       "types": "./src/sources/types.ts"
     },
     "./uri-schemes": {
+      "@bondery/source": "./src/uri-schemes.ts",
+      "development": "./src/uri-schemes.ts",
       "default": "./dist/uri-schemes.js",
       "import": "./dist/uri-schemes.js",
       "node": "./dist/uri-schemes.js",
@@ -257,26 +337,23 @@
     "dist"
   ],
   "imports": {
-    "#*": [
-      "./dist/*",
-      "./dist/*.js",
-      "./dist/*/index.js",
-      "./src/*",
-      "./src/*.ts",
-      "./src/*.tsx",
-      "./src/*/index.ts",
-      "./src/*/index.tsx"
-    ]
+    "#*.js": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": [
+        "./dist/*.js",
+        "./src/*.ts"
+      ]
+    }
   },
   "main": "./dist/index.js",
   "name": "@bondery/vcard",
   "private": true,
   "scripts": {
-    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs vcard",
+    "build": "node ../../scripts/pkg/build-package.mjs @bondery/vcard -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc",
     "check:types": "tsc --noEmit",
-    "compile": "tsc",
-    "dev": "tsc --watch --preserveWatchOutput",
-    "test": "tsx --test src/**/*.test.ts"
+    "compile": "node ../../scripts/pkg/build-package.mjs @bondery/vcard -- tsc",
+    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
   },
   "type": "module",
   "types": "./src/index.ts",

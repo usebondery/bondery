@@ -11,10 +11,13 @@ const MOBILE_EQUAL_BUTTON_FLEX = { base: 1, sm: "none" } as const;
 export interface ModalFooterProps {
   actionColor?: string;
   actionDisabled?: boolean;
+  actionHref?: string;
   actionLabel?: string;
   actionLeftSection?: ReactNode;
   actionLoading?: boolean;
+  actionRel?: string;
   actionRightSection?: ReactNode;
+  actionTarget?: string;
   actionType?: "button" | "submit";
   actionVariant?: "filled" | "light" | "outline" | "subtle" | "default";
   backDisabled?: boolean;
@@ -57,6 +60,9 @@ export function ModalFooter({
   onCreateMoreChange,
   actionLabel,
   onAction,
+  actionHref,
+  actionRel,
+  actionTarget,
   actionType = "button",
   actionColor,
   actionVariant = "filled",
@@ -79,24 +85,34 @@ export function ModalFooter({
       (!actionRightSection && showAction ? <IconCheck size={16} /> : undefined);
   const resolvedDangerLeftSection = dangerLeftSection ?? <IconTrash size={16} />;
 
-  if (singleAction) {
-    return (
-      <Stack mt={mt}>
-        <Button
-          color={actionColor}
-          disabled={actionDisabled}
-          fullWidth
-          leftSection={resolvedActionLeftSection}
-          loading={actionLoading}
-          onClick={onAction}
-          rightSection={actionRightSection}
-          type={actionType}
-          variant={actionVariant}
-        >
-          {actionLabel}
-        </Button>
-      </Stack>
+  const actionSharedProps = {
+    children: actionLabel,
+    color: actionColor,
+    disabled: actionDisabled,
+    leftSection: resolvedActionLeftSection,
+    loading: actionLoading,
+    rightSection: actionRightSection,
+    variant: actionVariant,
+  };
+  const renderActionButton = (layoutProps: {
+    flex?: typeof MOBILE_EQUAL_BUTTON_FLEX;
+    fullWidth?: boolean;
+  }) =>
+    actionHref ? (
+      <Button
+        component="a"
+        href={actionHref}
+        rel={actionRel}
+        target={actionTarget}
+        {...layoutProps}
+        {...actionSharedProps}
+      />
+    ) : (
+      <Button onClick={onAction} type={actionType} {...layoutProps} {...actionSharedProps} />
     );
+
+  if (singleAction) {
+    return <Stack mt={mt}>{renderActionButton({ fullWidth: true })}</Stack>;
   }
 
   const resolveLeftSlot = () => {
@@ -182,21 +198,7 @@ export function ModalFooter({
             </Button>
           ) : null}
 
-          {showAction ? (
-            <Button
-              color={actionColor}
-              disabled={actionDisabled}
-              flex={MOBILE_EQUAL_BUTTON_FLEX}
-              leftSection={resolvedActionLeftSection}
-              loading={actionLoading}
-              onClick={onAction}
-              rightSection={actionRightSection}
-              type={actionType}
-              variant={actionVariant}
-            >
-              {actionLabel}
-            </Button>
-          ) : null}
+          {showAction ? renderActionButton({ flex: MOBILE_EQUAL_BUTTON_FLEX }) : null}
         </Group>
       ) : null}
     </Flex>

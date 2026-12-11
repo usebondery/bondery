@@ -5,7 +5,7 @@ export {
   reminderDigestUserSchema,
   upcomingReminderSchema,
   upcomingRemindersResponseSchema,
-} from "./schema.js";
+} from "#entities/reminder/schema.js";
 export type {
   ReminderDigestItem,
   ReminderDigestRequest,
@@ -13,4 +13,4 @@ export type {
   ReminderDigestUser,
   UpcomingReminder,
   UpcomingRemindersResponse,
-} from "./types.js";
+} from "#entities/reminder/types.js";

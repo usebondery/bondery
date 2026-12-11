@@ -31,14 +31,19 @@ jobs:
           node scripts/check/biome-step-summary.mjs "${RUNNER_TEMP}/biome-report.json"
           exit "$status"
 
+      # tsc cannot see a missing subpath export: every `types` condition points at src/, so the
+      # package type-checks and Node fails to resolve dist/ when the API boots.
+      - name: Check package exports match the source tree
+        run: pnpm run check:package-exports
+
       - name: Check package imports
         run: pnpm run check:package-imports
 
       - name: Check every tsconfig extends a TypeScript preset
         run: pnpm run check:tsconfig-extends
 
-      - name: Check injected packages stay free of generated files
-        run: pnpm run check:injected-packages
+      - name: Check CI and Docker builds use the Turbo remote cache
+        run: pnpm run check:ci-turbo
 
       - name: Check security headers come from the shared CSP builder
         run: pnpm run check:security-headers
@@ -96,12 +101,14 @@ jobs:
           pnpm run env:check || status=1
           pnpm run check:versions || status=1
           pnpm run check:llm-plugins || status=1
+          pnpm run check:feature-registry || status=1
           exit "$status"
 
   openapi:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -110,14 +117,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
       - name: Build API workspace deps for OpenAPI checks
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: OpenAPI and docs checks
         run: |
@@ -130,6 +134,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -138,14 +143,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
       - name: Build API workspace deps for schema contracts
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Schema contracts and API error checks
         run: |
@@ -190,6 +192,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -198,17 +201,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
-      - name: Build API workspace deps for typecheck
+      - name: Build API workspace deps for typecheck (includes helpers for root scripts)
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
-
-      - name: Build helpers for root scripts
-        run: pnpm --filter @bondery/helpers run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Typecheck
         run: pnpm run check:types
@@ -217,6 +214,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -225,17 +223,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
-      - name: Build API workspace deps for tests
+      - name: Build API workspace deps for tests (includes helpers for root scripts)
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
-
-      - name: Build helpers for root scripts
-        run: pnpm --filter @bondery/helpers run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Set up Docker Compose
         uses: docker/setup-compose-action@v2
@@ -262,6 +254,12 @@ jobs:
 
       - name: API sync unit tests
         run: pnpm run test:api:sync
+
+      # Every feature route sits behind a gate, and a bare self-host deployment boots and refuses
+      # feature routes cleanly. Neither needs Postgres: the app builds with no database. The wider
+      # `test:api` suite is not run in CI, so these four files get their own step.
+      - name: API feature availability tests
+        run: pnpm run test:api:features
 
       # The CardDAV vCard writer and parser. A round-trip regression loses device data silently.
       - name: vCard package tests
@@ -304,6 +302,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -345,8 +344,6 @@ jobs:
           build_args: |
             BONDERY_INFRA_GIT_SHA=${{ github.sha }}
             BONDERY_INFRA_VERSION=verify
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
           cache_scope: website
 
   api-docker-build:
@@ -355,6 +352,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -394,8 +392,6 @@ jobs:
           build_args: |
             BONDERY_INFRA_GIT_SHA=${{ github.sha }}
             BONDERY_INFRA_VERSION=verify
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
           cache_scope: api
 
   webapp-docker-build:
@@ -404,6 +400,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -443,6 +440,4 @@ jobs:
           build_args: |
             BONDERY_INFRA_GIT_SHA=${{ github.sha }}
             BONDERY_INFRA_VERSION=verify
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
           cache_scope: webapp

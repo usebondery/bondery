@@ -244,7 +244,7 @@ export async function shareContact(body: Record<string, unknown>): Promise<void>
 export async function downloadContactVcard(id: string): Promise<Response> {
   const response = await clientApiFetch(`${API_ROUTES.CONTACTS}/${id}/vcard`);
   if (!response.ok) {
-    applyTransportResponsePolicy(response);
+    await applyTransportResponsePolicy(response);
     throw buildApiErrorFromResponse({
       bodyText: await response.text(),
       status: response.status,

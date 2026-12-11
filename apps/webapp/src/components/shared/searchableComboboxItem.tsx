@@ -3,6 +3,7 @@
 import { Combobox, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { cn } from "cn";
 import type { CSSProperties, ReactNode } from "react";
+import classes from "./SearchableComboboxPicker.module.css";
 
 function flagIconClass(code: string): string {
   return `fi-${code}`;
@@ -26,20 +27,16 @@ export function selectedComboboxOptionStyle(isSelected: boolean): CSSProperties 
  * combobox store and surfaces only as `data-combobox-active`.
  */
 
-export type SearchableComboboxTextVariant = "default" | "selected";
-
 export type SearchableComboboxItemTextProps = {
   main: ReactNode;
   supporting?: ReactNode;
   truncate?: boolean;
-  variant?: SearchableComboboxTextVariant;
 };
 
 export function SearchableComboboxItemText({
   main,
   supporting,
   truncate = false,
-  variant = "default",
 }: SearchableComboboxItemTextProps) {
   const hasSupporting = supporting !== undefined && supporting !== null && supporting !== "";
 
@@ -55,15 +52,7 @@ export function SearchableComboboxItemText({
       {hasSupporting ? (
         <>
           {" "}
-          <Text
-            c={variant === "selected" ? undefined : "dimmed"}
-            component="span"
-            data-muted="true"
-            fw={400}
-            opacity={variant === "selected" ? 0.85 : undefined}
-            size="xs"
-            style={variant === "selected" ? { color: "inherit" } : undefined}
-          >
+          <Text className={classes["muted"]} component="span" data-muted="true" fw={400} size="xs">
             ({supporting})
           </Text>
         </>
@@ -105,15 +94,10 @@ export function SearchableComboboxPickerOption({
           <span className={cn("fi", flagIconClass(flag))} style={{ flexShrink: 0, width: 20 }} />
         ) : null}
         <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
-          <SearchableComboboxItemText
-            main={main}
-            supporting={supporting}
-            truncate
-            variant={isSelected ? "selected" : "default"}
-          />
+          <SearchableComboboxItemText main={main} supporting={supporting} truncate />
           {description ? (
             <Text
-              c="dimmed"
+              className={classes["muted"]}
               component="span"
               data-muted="true"
               lineClamp={2}
@@ -127,15 +111,12 @@ export function SearchableComboboxPickerOption({
       </Group>
       {trailing ? (
         <Text
-          c={isSelected ? undefined : "dimmed"}
+          className={classes["muted"]}
           component="span"
           data-muted={isSelected ? undefined : "true"}
           fw={400}
-          opacity={isSelected ? 0.85 : undefined}
           size="xs"
-          style={
-            isSelected ? ({ color: "inherit", flexShrink: 0 } as CSSProperties) : { flexShrink: 0 }
-          }
+          style={{ flexShrink: 0 }}
         >
           {trailing}
         </Text>
@@ -144,7 +125,9 @@ export function SearchableComboboxPickerOption({
   );
 
   const optionProps = {
+    active: isSelected,
     disabled,
+    selected: isSelected,
     style: selectedComboboxOptionStyle(isSelected),
     value,
   };
@@ -185,15 +168,16 @@ export function SearchableComboboxTargetItem({
       <Group gap="xs" style={{ flex: 1, minWidth: 0 }} wrap="nowrap">
         {icon ? <span style={{ display: "flex", flexShrink: 0 }}>{icon}</span> : null}
         {flag ? <span className={cn("fi", flagIconClass(flag))} style={{ flexShrink: 0 }} /> : null}
-        <SearchableComboboxItemText
-          main={main}
-          supporting={supporting}
-          truncate
-          variant="default"
-        />
+        <SearchableComboboxItemText main={main} supporting={supporting} truncate />
       </Group>
       {trailing ? (
-        <Text c="dimmed" component="span" fw={400} size="xs" style={{ flexShrink: 0 }}>
+        <Text
+          className={classes["muted"]}
+          component="span"
+          fw={400}
+          size="xs"
+          style={{ flexShrink: 0 }}
+        >
           {trailing}
         </Text>
       ) : null}

@@ -88,6 +88,8 @@ export const CARDDAV_KEY_PREFIX = "bondery_dav_" as const;
 
 /** CardDAV sync limits. Each one bounds memory, request size, or per-user fan-out. */
 export const CARDDAV_LIMITS = {
+  /** Longest card file name, `.vcf` included. A longer name is echoed in every multistatus. */
+  cardNameMaxLength: 255,
   /** Longest device name, also the Better Auth key name limit. */
   deviceNameMaxLength: 100,
   /** Mass-change guard: deletes from one device in the window that pause it. */
@@ -96,6 +98,14 @@ export const CARDDAV_LIMITS = {
   guardMaxWrites: 200,
   /** `Retry-After` a paused device gets. The user resumes it sooner in Settings. */
   guardRetryAfterSeconds: 3600,
+  /**
+   * Mass-change guard: creates plus edits in the window that pause a device during its setup
+   * window. A phone uploads its local-only contacts on first connect, so the steady limit would
+   * pause a normal first sync. Deletes keep `guardMaxDeletes`.
+   */
+  guardSetupMaxWrites: 2000,
+  /** Mass-change guard: hours after a device connects in which `guardSetupMaxWrites` applies. */
+  guardSetupWindowHours: 24,
   /** Mass-change guard: minutes the counts look back. */
   guardWindowMinutes: 10,
   /** Connected devices per user. Each device owns one key. */

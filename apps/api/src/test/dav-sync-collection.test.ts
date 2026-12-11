@@ -374,10 +374,17 @@ describe("sync-collection on the address book", () => {
     });
 
     it("cuts a first-sync address-data page at the byte cap with a 507 entry, not an empty 507", async () => {
-      const { device } = await dav.setup(["Ada", "Grace"]);
+      const { device } = await dav.setup(["Ada", "Grace", "Linus", "Barbara"]);
+      // The cap is the size of a one-card page: one card, its 507 entry and the envelope. A
+      // fixed number would be smaller than any real page and force an empty 507.
+      const onePage = await report(
+        device,
+        syncBody("", { limit: 1, props: "<D:getetag/><C:address-data/>" }),
+      );
+      assert.equal(onePage.statusCode, 207);
       const limits = CARDDAV_LIMITS as { multistatusMaxBytes: number };
       const original = limits.multistatusMaxBytes;
-      limits.multistatusMaxBytes = 400;
+      limits.multistatusMaxBytes = Buffer.byteLength(onePage.body, "utf8");
       try {
         const response = await report(
           device,

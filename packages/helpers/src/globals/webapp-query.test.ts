@@ -6,7 +6,7 @@ import {
   parseTagIdsQueryParam,
   routePersonWithNextAction,
   serializeTagIdsQueryParam,
-} from "./webapp-query.js";
+} from "#globals/webapp-query.js";
 
 describe("webapp next_action query", () => {
   it("uses snake_case next_action=intended_action, not one-off flags", () => {

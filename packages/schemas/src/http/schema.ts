@@ -24,7 +24,7 @@ import type {
   SearchQuery,
   SyncPullQuery,
   UuidParam,
-} from "./types.js";
+} from "#http/types.js";
 
 /** Inline request examples — do not import the OpenAPI requests fixture module (SSR init cycle risk). */
 const EXAMPLE_IDS_REQUEST = { ids: [EXAMPLE_CONTACT_ID] } as const;

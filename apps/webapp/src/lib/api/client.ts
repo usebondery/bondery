@@ -2,10 +2,8 @@ import { detachPromise } from "@bondery/helpers/async";
 import { IDEMPOTENCY_KEY_HEADER, toBffApiPath } from "@bondery/helpers/globals/paths";
 import { generateId } from "@bondery/helpers/ids/generate-id";
 import { applyTransportErrorPolicy } from "@/lib/api/applyTransportErrorPolicy";
-import {
-  handleUnauthorizedSession,
-  isUnauthorizedResponseStatus,
-} from "@/lib/auth/handleUnauthorizedSession";
+import { handleUnauthorizedSession } from "@/lib/auth/handleUnauthorizedSession";
+import { isSessionExpiredResponse } from "@/lib/auth/unauthorized";
 import {
   canReplayRequestBody,
   IDEMPOTENCY_ATTEMPT_LIMIT,
@@ -189,7 +187,7 @@ export async function clientApiJson<T>(
 export async function clientApiJsonOrNull<T>(path: string, init?: RequestInit): Promise<T | null> {
   try {
     const response = await attemptClientApi(path, init);
-    if (isUnauthorizedResponseStatus(response.status)) {
+    if (await isSessionExpiredResponse(response)) {
       detachPromise(handleUnauthorizedSession());
       return null;
     }

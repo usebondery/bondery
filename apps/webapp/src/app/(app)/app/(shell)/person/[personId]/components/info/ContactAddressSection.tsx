@@ -52,7 +52,8 @@ export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddr
       return t("TypeOther");
     };
     return {
-      label: [option.emoji, resolveLabel()].join(" "),
+      icon: option.emoji,
+      label: resolveLabel(),
       value: option.value,
     };
   });
@@ -319,6 +320,8 @@ export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddr
           )}
         </Stack>
 
+        {/* The map is not gated: its tiles come from OpenFreeMap, so drawing needs no credential
+            of ours. Only address lookup is key-bound, and `LocationLookupInput` handles that. */}
         <Stack gap="xs" style={{ flex: "1 1 0", minWidth: 0 }}>
           {markers.length > 0 ? (
             <PeopleMap

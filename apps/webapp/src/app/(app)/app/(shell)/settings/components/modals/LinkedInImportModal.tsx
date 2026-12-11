@@ -3,7 +3,11 @@
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
+import {
+  errorNotificationTemplate,
+  ModalTitle,
+  warningNotificationTemplate,
+} from "@bondery/mantine-next";
 import type { LinkedInPreparedContact } from "@bondery/schemas";
 import {
   IMPORT_UPLOAD_MAX_BYTES,
@@ -184,11 +188,12 @@ export function LinkedInImportModal({
 
   const handleImport = async () => {
     if (importableContacts.length === 0) {
-      notifications.show({
-        color: "yellow",
-        message: t("NoContactsSelected"),
-        title: t("ErrorTitle"),
-      });
+      notifications.show(
+        warningNotificationTemplate({
+          description: t("NoContactsSelected"),
+          title: t("ErrorTitle"),
+        }),
+      );
       return;
     }
 

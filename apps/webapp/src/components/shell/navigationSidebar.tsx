@@ -1,6 +1,7 @@
 "use client";
 
 import { BonderyDynamicLogotype } from "@bondery/branding/react";
+import { isFeatureAvailable } from "@bondery/helpers/features/client";
 import { WEBAPP_NAME, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { AnchorLink, Kbd, parseShortcutKeys } from "@bondery/mantine-next";
 import { Avatar, Box, Group, SegmentedControl, Stack, Text, Tooltip } from "@mantine/core";
@@ -35,6 +36,7 @@ import {
 } from "@/lib/navigation/appNavLinks";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { HOTKEYS } from "@/lib/platform/config";
+import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 import {
   NAV_LINK_ITEM_BORDER_RADIUS,
   NavLinkItem,
@@ -74,6 +76,58 @@ interface NavigationSidebarContentProps {
   userName: string;
 }
 
+type ChatNavLinkItemProps = {
+  active: boolean;
+  chatLink: ResolvedNavigationLink | null;
+  collapsed: boolean;
+};
+
+/**
+ * The chat entry point as a link, absent on a deployment that offers no AI chat.
+ *
+ * The absence is a component rather than an inline conditional so the sidebar body reads the
+ * same whether or not the deployment has chat.
+ */
+function ChatNavLink({ active, chatLink, collapsed }: ChatNavLinkItemProps) {
+  if (!chatLink) {
+    return null;
+  }
+
+  return (
+    <NavLinkItem
+      active={active}
+      collapsed={collapsed}
+      href={chatLink.href}
+      icon={chatLink.icon}
+      label={chatLink.label}
+    />
+  );
+}
+
+/** The collapsed sidebar's chat entry point, which expands the sidebar instead of navigating. */
+function CollapsedChatNavLink({
+  active,
+  chatLink,
+  collapsed,
+  onClick,
+}: ChatNavLinkItemProps & { onClick: (chatHref: ResolvedNavigationLink["href"]) => void }) {
+  if (!chatLink) {
+    return null;
+  }
+
+  const { href } = chatLink;
+
+  return (
+    <NavLinkItem
+      active={active}
+      collapsed={collapsed}
+      icon={chatLink.icon}
+      label={chatLink.label}
+      onClick={() => onClick(href)}
+    />
+  );
+}
+
 export const primaryLinkDefs = withIcons(primaryAppNavLinks);
 export const secondaryLinkDefs = withIcons(secondaryAppNavLinks);
 export const chatLinkDef: NavigationLinkDef = {
@@ -83,21 +137,33 @@ export const chatLinkDef: NavigationLinkDef = {
 
 export type ResolvedNavigationLink = NavigationLinkDef & { label: string };
 
+/**
+ * The navigation this deployment can offer.
+ *
+ * A link whose feature is not available is dropped rather than disabled, and `chatLink` is null
+ * for the same reason. Availability is fixed for the life of the API process, so nothing moves
+ * under the pointer: the list is the same on every render.
+ */
 export function useAppNavigationLinks(): {
-  chatLink: ResolvedNavigationLink;
+  chatLink: ResolvedNavigationLink | null;
   primaryLinks: ResolvedNavigationLink[];
   secondaryLinks: ResolvedNavigationLink[];
 } {
   const t = useAppNavigationTranslations();
+  const { features } = useWebappRuntimeConfig();
 
   const resolve = (defs: NavigationLinkDef[]): ResolvedNavigationLink[] =>
-    defs.map((link) => ({
-      ...link,
-      label: t(link.labelKey),
-    }));
+    defs
+      .map((link) => ({
+        ...link,
+        label: t(link.labelKey),
+      }))
+      .filter((link) => !link.feature || isFeatureAvailable(features, link.feature));
+
+  const [chatLink] = resolve([chatLinkDef]);
 
   return {
-    chatLink: { ...chatLinkDef, label: t(chatLinkDef.labelKey) },
+    chatLink: chatLink ?? null,
     primaryLinks: resolve(primaryLinkDefs),
     secondaryLinks: resolve(secondaryLinkDefs),
   };
@@ -119,7 +185,8 @@ export function NavigationSidebarContent({
   const { chatLink, primaryLinks, secondaryLinks } = useAppNavigationLinks();
   const isMyselfActive = pathname === WEBAPP_ROUTES.MYSELF;
   const [chatModePending, setChatModePending] = useState(false);
-  const isChat = isChatRoute(pathname) || chatModePending;
+  // No chat link means this deployment has no AI chat, so there is no chat mode to be in.
+  const isChat = chatLink !== null && (isChatRoute(pathname) || chatModePending);
   const sidebarScrollsWithChatList = !isMobileOverlay && !collapsed && isChat;
   const { hovered: userCardHovered, ref: userCardRef } = useHover<HTMLDivElement>();
 
@@ -134,6 +201,14 @@ export function NavigationSidebarContent({
     setPreviousPathname(pathname);
     if (isChatRoute(pathname)) {
       setChatModePending(false);
+    }
+  }
+
+  function handleCollapsedChatClick(chatHref: ResolvedNavigationLink["href"]) {
+    onExpandSidebar();
+    if (!isChatRoute(pathname)) {
+      setChatModePending(true);
+      router.push(chatHref);
     }
   }
 
@@ -165,13 +240,7 @@ export function NavigationSidebarContent({
     if (isMobileOverlay) {
       return (
         <Stack className={SIDEBAR_NAV_STACK_CLASSNAME}>
-          <NavLinkItem
-            active={isChatRoute(pathname)}
-            collapsed={collapsed}
-            href={chatLink.href}
-            icon={chatLink.icon}
-            label={chatLink.label}
-          />
+          <ChatNavLink active={isChatRoute(pathname)} chatLink={chatLink} collapsed={collapsed} />
           {primaryLinks.map((link) => (
             <NavLinkItem
               active={pathname === link.href}
@@ -189,18 +258,11 @@ export function NavigationSidebarContent({
     if (collapsed) {
       return (
         <Stack className={SIDEBAR_NAV_STACK_CLASSNAME}>
-          <NavLinkItem
+          <CollapsedChatNavLink
             active={isChat}
+            chatLink={chatLink}
             collapsed={collapsed}
-            icon={chatLink.icon}
-            label={chatLink.label}
-            onClick={() => {
-              onExpandSidebar();
-              if (!isChatRoute(pathname)) {
-                setChatModePending(true);
-                router.push(chatLink.href);
-              }
-            }}
+            onClick={handleCollapsedChatClick}
           />
           {primaryLinks.map((link) => (
             <NavLinkItem
@@ -292,7 +354,7 @@ export function NavigationSidebarContent({
         />
       </Box>
 
-      {!isMobileOverlay && !collapsed && (
+      {!isMobileOverlay && !collapsed && chatLink && (
         <Box mb="xs">
           <SegmentedControl
             data={[

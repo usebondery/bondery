@@ -6,8 +6,11 @@ declare module "fastify" {
   interface FastifyInstance {
     config: {
       LOG_LEVEL: string;
-      /** Deployment switch: when false, no CardDAV routes are registered. */
-      BONDERY_INFRA_CARDDAV_ENABLED: boolean;
+      /**
+       * The `carddav` feature switch, read through the registry. A string, because the registry
+       * reads only strings and an operator switch is on for the value `"true"` and nothing else.
+       */
+      BONDERY_INFRA_CARDDAV_ENABLED: string;
       BONDERY_PUBLIC_ANDROID_SHA256_CERT_FINGERPRINTS: string;
       BONDERY_PUBLIC_WEBAPP_URL: string;
       BONDERY_PUBLIC_WEBAUTHN_RP_ID: string;
@@ -34,6 +37,15 @@ declare module "fastify" {
       BONDERY_PUBLIC_STRIPE_PUBLISHABLE_KEY: string;
       BONDERY_PUBLIC_STORAGE_URL: string;
       BONDERY_PUBLIC_MAPS_URL: string;
+      BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_ID: string;
+      BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_SECRET: string;
+      BONDERY_PRIVATE_AUTH_LINKEDIN_CLIENT_ID: string;
+      BONDERY_PRIVATE_AUTH_LINKEDIN_CLIENT_SECRET: string;
+      /**
+       * The `csp-reports` feature switch, read through the registry. On until the value is
+       * `false`. A string, because the registry reads only strings.
+       */
+      BONDERY_PUBLIC_CSP_REPORT_ENABLED: string;
       BONDERY_PRIVATE_MAPS_KEY: string;
       BONDERY_PRIVATE_REDIS_URL: string;
       BONDERY_PRIVATE_S3_ACCESS_KEY_ID: string;
@@ -41,7 +53,6 @@ declare module "fastify" {
       BONDERY_PRIVATE_S3_REGION: string;
       BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY: string;
       BONDERY_PRIVATE_SERVICE_SECRET: string;
-      SYNC_WAKE_ENABLED: string;
     };
   }
 }
@@ -59,10 +70,26 @@ export const envSchema = {
       type: "number",
     },
     BONDERY_INFRA_CARDDAV_ENABLED: {
-      default: false,
-      type: "boolean",
+      default: "false",
+      type: "string",
     },
     BONDERY_PRIVATE_ANTHROPIC_API_KEY: {
+      default: "",
+      type: "string",
+    },
+    BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_ID: {
+      default: "",
+      type: "string",
+    },
+    BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_SECRET: {
+      default: "",
+      type: "string",
+    },
+    BONDERY_PRIVATE_AUTH_LINKEDIN_CLIENT_ID: {
+      default: "",
+      type: "string",
+    },
+    BONDERY_PRIVATE_AUTH_LINKEDIN_CLIENT_SECRET: {
       default: "",
       type: "string",
     },
@@ -128,6 +155,10 @@ export const envSchema = {
       default: "false",
       type: "string",
     },
+    BONDERY_PUBLIC_CSP_REPORT_ENABLED: {
+      default: "true",
+      type: "string",
+    },
     BONDERY_PUBLIC_EXTRA_ALLOWED_ORIGINS: {
       default: "",
       type: "string",
@@ -174,10 +205,6 @@ export const envSchema = {
     },
     LOG_LEVEL: {
       default: "info",
-      type: "string",
-    },
-    SYNC_WAKE_ENABLED: {
-      default: "true",
       type: "string",
     },
   },

@@ -1,0 +1,355 @@
+---
+title: "ADR 0038: Feature availability"
+hidden: true
+last_updated: 2026-12-10
+description: One registry resolves each optional feature to available, disabled, unconfigured or unlicensed, so the API, apps and docs agree on what a deployment can do.
+---
+
+# ADR 0038: Feature availability
+
+**Status:** Proposed
+**Date:** 2026-12-05
+**Closes:** GitHub issue #182 (phase 0)
+
+## Context
+
+Bondery runs as Bondery Cloud and as self-hosted Docker Compose. Some features need an outside service or a paid plan. Today each feature decides alone whether it can run. The result is inconsistent.
+
+| Feature | How the code decides "configured" today | What happens when it is missing |
+| --- | --- | --- |
+| Billing (Stripe) | Three checks. `isStripeConfigured` (4 variables, health only), `getStripeClient` (secret key non-empty), `isBillingUpgradesEnabled` (string equals `"true"`) | The shipped `.env.example` holds `sk_live_<...>`. That is non-empty, so the client calls Stripe, gets 401, and the webapp sends the user to `/login` (#182) |
+| Address lookup (Mapy.com) | `getMapsKey()` is non-empty, in `lib/integrations/mapy.ts`. The geocode route repeats the check | `GET /geocode/suggest` returns `{ addresses: [] }`. The user sees an address field that never suggests anything |
+| AI chat (Anthropic) | `resolveAnthropicApiKey` requires 40 or more characters | A different rule from the two above |
+| SSO | Does not exist as a gated feature | Planned as a paid feature for self-hosters |
+
+Three things are missing:
+
+1. One definition of "this feature works in this deployment".
+2. One way to tell the clients (webapp, mobile, extension) the answer, so they hide what does not work.
+3. A place to add a license check later, without a rewrite.
+
+The env manifest in `packages/helpers/src/env` already lists every variable with `requiredIn`, `secret` and `deployExample`. It does not know which feature a variable belongs to.
+
+## Goals
+
+- A self-hoster can run Bondery with no Stripe, Mapy or Anthropic key and never see an error or a dead control.
+- A feature that is not available is hidden in the UI and refused in the API with a clear, stable error. It is never half-working.
+- A paid feature can check a license with one added input and no change to call sites.
+- A new feature adds one registry entry. It does not add new env checks in routes.
+
+## Non-goals
+
+- Per-user plans. `hasPremiumAccess` and the Stripe subscription mirror stay as they are. This ADR covers what a deployment can do. Plans cover what a user may do.
+- Building the license check now. This ADR reserves the seam and sets the design.
+- Separate builds or images per edition. One image serves every deployment.
+
+## Decision
+
+### 1. Three separate axes
+
+| Axis | Question | Source |
+| --- | --- | --- |
+| Configuration | Are the keys for this feature set and valid? | env, through the manifest |
+| Enablement | Did the operator turn this feature on? | an explicit flag, only where a feature needs one |
+| Paid license | Does the deployment's paid license include this feature? | `FeatureEntitlementSource`, stubbed to allow all until phase 5 |
+
+A feature is `available` only when all three pass.
+
+### 2. Feature states
+
+```ts
+type FeatureState = "available" | "disabled" | "unconfigured" | "unlicensed";
+```
+
+- `disabled`: the operator turned the feature off (for example `BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED=false`).
+- `unconfigured`: the operator enabled it, or it has no flag, but a required key is missing or is a placeholder.
+- `unlicensed`: configuration passes, but the license does not include the feature.
+- `available`: the feature works.
+
+The resolver also returns a stable `reason` code for each state. The code never contains a key name or a value.
+
+### 3. The registry lives in `packages/helpers/src/features/`
+
+The registry is pure TypeScript with no I/O. The API, the webapp server, scripts and the docs generator import it.
+
+```ts
+type FeatureDef = {
+  id: FeatureId;
+  /** Env keys that must hold real values. Names come from the env manifest. */
+  requires: readonly string[];
+  /** Optional operator switch. A feature with a flag is `disabled` until it is "true". */
+  enabledBy?: string;
+  /** Entitlement key checked by the license source. Absent means no license needed. */
+  entitlement?: string;
+  /** What the product does when the feature is off. Drives the docs matrix. */
+  whenOff: "hidden" | "degraded";
+  /** Per-feature validity beyond "the key holds a real value". Implemented as `isValid`. */
+  isValid?: (env: FeatureEnvSource) => boolean;
+};
+```
+
+Rules:
+
+- The env manifest gains an optional `feature?: FeatureId` field. A variable with `feature` set is `requiredIn: []` for startup, because the registry decides when it is required instead. `getFeatureEnvVars(feature)` queries it.
+- **The tag is wider than `requires`.** A variable can belong to a feature without being required by it: `BONDERY_PUBLIC_MAPS_URL` and `BONDERY_PUBLIC_POSTHOG_HOST` both have defaults, so the feature works without them. Every key in `requires` is tagged, but not every tagged key is in `requires`.
+- **The generators do not read the tag yet.** Making `check-env`, `.env.example` generation and the Dokploy sync consume `feature` would change generated output, so phase 1 left them alone. What prevents drift today is a unit test asserting that every key in every `requires` is tagged with its feature and is `requiredIn: []`. That test is one-directional by the point above. Phase 4 may wire the generators if the test proves too weak.
+- A **placeholder** is an empty string, a value that contains `<` and `>`, or a value equal to the manifest `exampleValue`. A placeholder counts as unset. Phase 0 made this rule shared and it lives in `packages/helpers/src/env/configured-keys.ts`, exported from `@bondery/helpers/env`, as `isPlaceholderEnvValue` and `hasRealEnvValue`. It belongs there and not in the registry package, because "equals the shipped `exampleValue`" needs `ENV_MANIFEST`. The registry imports it.
+- The per-feature validity rules that exist today (the Anthropic length check, the Stripe four-variable check) become one `validate` hook on the entry. They stop living in routes.
+
+### 4. Resolution happens once, at API boot
+
+`resolveFeatures({ env, entitlements })` returns a frozen `FeatureSnapshot`. The API stores it on the Fastify instance as `fastify.features`.
+
+- The snapshot does not change while the process runs. A change in env needs a restart, as it does today.
+- Entitlements are the one exception. When a paid license source exists, it may refresh the snapshot on a timer (see "Paid license").
+- The health report reuses the snapshot. `/health` and runtime behavior cannot disagree.
+- The startup validator reads the registry. A feature that is `disabled`, and a feature with no flag at all, contribute none of their keys. A feature whose flag is on contributes its `requires` keys to the generic required-env validator.
+- **Two different failures, and this ADR previously conflated them.** A *missing required variable* stops the boot, through the same validator and the same message as any other required variable: an operator who switched billing on and left a Stripe key blank gets a hard failure, which is the fail-fast behavior Bondery Cloud needs. *Feature resolution itself never throws and never stops the boot.* A placeholder value passes the validator, because the validator only asks whether a value is present, and is then caught by one `warn` line naming the feature, its missing keys and the switch that turns it off. A flagless, unconfigured feature logs one `info` line. Only the critical services (Postgres, storage, SMTP, Redis) stop the boot for any other reason.
+
+### 5. API enforcement
+
+- Every route that belongs to a feature declares it in its schema, for example `feature: "billing"`.
+- A shared `requireFeature(id)` pre-handler reads `fastify.features` and refuses the request when the state is not `available`.
+- Routes stay registered in every deployment. The OpenAPI spec is generated from one full boot profile and must not change by deployment.
+- Services never read feature env keys. One boot module, `apps/api/src/services/integrations/provider-clients.ts`, hands each client its credentials or `null`, and every other service takes the handle. `getStripeClient()` is an accessor returning `null` when billing is unavailable, not a throw: "billing is off" is a documented deployment state, so `Stripe | null` makes TypeScript force each call site to say what it does.
+- **Credentials do not come from the snapshot.** An earlier draft said `features.maps.client`, which cannot work: a `FeatureStatus` deliberately carries no key names and no values, because phase 3 serializes it to unauthenticated callers. `provider-clients.ts` reads `fastify.config` beside the snapshot instead, and it is the one module allowed to.
+- **A user-driven route gates on `state`. A provider callback gates on `isConfigured`.** Two named gates, `requireFeature` and `requireConfiguredFeature`, over one shared refusal. An operator switch governs whether somebody may buy; it must never govern whether we record what a provider tells us about a purchase that already exists. `requireConfiguredFeature` ignores `unlicensed` for the same reason, since recording a cancellation is not a purchase.
+- Background work (the Stripe webhook, `syncSubscriptionFromStripe`, enrichment queues) checks the same snapshot and exits early with a log line.
+
+Two new API error codes, each with a page in `docs/api/errors/` (checked by `check:api-errors:catalog`):
+
+| Code | HTTP | When |
+| --- | --- | --- |
+| `feature_unavailable` | 404 | state is `disabled` or `unconfigured`. The feature does not exist on this deployment |
+| `license_required` | 403 | state is `unlicensed` |
+
+Upstream provider errors never use 401 or 403. A failed call to Stripe, Anthropic or Mapy maps to 502 with a stable code. Status 401 stays reserved for Bondery sessions. The webapp redirects to `/login` only on the session error code, not on any 401. This is the second root cause of #182.
+
+### 6. Client exposure
+
+- A public, unauthenticated features endpoint (a new route, added in phase 3) returns `{ id, state, reason }` for each feature. It returns no keys, no key names, and no operator detail. The login page needs it before a session exists (for example, to show or hide an SSO button).
+- The webapp runtime config (`webappRuntimeConfigSchema`) carries the same snapshot, so server components can read it without a round trip. The schema is strict, so this adds one versioned field.
+- Mobile and the extension call the features endpoint at start and cache it for the session.
+- The wire type lives in `@bondery/schemas`. The existing `SubscriptionStatus.upgradesEnabled` field becomes a derived value and is removed in a later release.
+- **A client ends a session on our own error code, never on a bare 401.** Phase 0 added `SESSION_EXPIRED_CODES`, `isSessionExpiredErrorCode` and `isSessionExpiredApiError` to `@bondery/helpers/api`, and the webapp now reads the code rather than the status. Mobile and the extension must do the same when they adopt the snapshot. A client that signs a user out on any 401 will keep reproducing this bug for every future upstream provider.
+
+### 7. UI rules
+
+| State | UI |
+| --- | --- |
+| `available` | Normal |
+| `disabled`, `unconfigured` | Hidden. No menu item, no tab, no button, no empty state that mentions the feature |
+| `unlicensed` | Shown as locked with one short explanation, for an owner only. Hidden for other members |
+| `degraded` features (see address lookup below) | The base control stays and the enhanced part is removed |
+
+One webapp hook, `useFeature(id)`, reads the snapshot. A feature-specific env read in a component is a defect.
+
+**`whenOff` is one value per feature, and a control may differ from it.** The registry says `degraded` for `address-lookup`, and that is the default a control follows. A control that cannot degrade chooses `hidden` in its own component and says why beside the `useFeature` call. The registry does not hold a value per control, for three reasons. The API never reads `whenOff`, so a per-control table would serve the UI alone. A table keyed by control turns the registry into an inventory of webapp components. And the exception is a fact about one control, so it belongs in that control's file where a reader of the code will see it.
+
+Map place search is the one such control that exists today. It sits on a map with no geocoder behind it, so a text field there has nothing to search and it is hidden (`MapControlsPanel.tsx`). The other `address-lookup` controls were checked, and each degrades or hides without a second exception:
+
+| Control | Off behaviour | Why it needs no exception |
+| --- | --- | --- |
+| Address and "lives in" fields (`LocationLookupInput`) | Plain text input | Typing by hand is still useful |
+| Timezone-from-address menu item (`ContactAddressEntryCard`) | Hidden | A menu row, not a base control |
+| Timezone prompt after "Set as location" (`usePersonAddressSave`) | Not offered | It opens for any address that has coordinates, including ones saved earlier, so it is gated on `address-lookup` directly |
+| Import geocoding | Skipped, no cache row | Server side, no control |
+| Map page and widgets | Stay | They need no key of ours, see section 9 |
+
+**One gap found in phase 4 and fixed afterwards.** "Set as location" on an address that already has coordinates (from an earlier key or an import) saves the location and then opened a prompt that offers to update the timezone. With no key, confirming it called `/geocode/timezone`, got 404 `feature_unavailable`, and showed the "could not set timezone" error for something the user could not fix. `usePersonAddressSave.tsx` now reads `useFeature("address-lookup")` and does not open the prompt while it is off. The lesson for the next control: a control that looks unreachable without a key is still reachable through data saved while a key existed, so check each one against stored coordinates and not only against fresh suggestions.
+
+### 8. Feature inventory at adoption
+
+| Feature id | Requires | Flag | Paid license | When off |
+| --- | --- | --- | --- | --- |
+| `billing` | Stripe secret key, webhook secret, two price ids, publishable key | `BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED` | none | Hidden. No plan page, no checkout, no portal. **Webhooks keep recording whenever the keys are real**, see below. Quota rules follow the open question below |
+| `address-lookup` | Mapy key | none | none | Degraded. Address field is a plain text input. No suggestions, no timezone resolution. Import skips geocoding and writes no negative cache row. **The map itself stays**, see section 9 |
+| `ai-chat` | Anthropic key | none | none | Hidden. No chat page, no chat entry point, MCP unaffected |
+| `analytics` | PostHog key | none | none | Silent. No client events |
+| `auth-github` | GitHub OAuth client id and secret | none | none | Hidden. No GitHub button on sign-in or in Settings. The social sign-in and link routes answer 404 for GitHub |
+| `auth-linkedin` | LinkedIn OAuth client id and secret | none | none | Hidden. The same, for LinkedIn |
+| `carddav` | none | `BONDERY_INFRA_CARDDAV_ENABLED` | none (free for every user) | Hidden. No device tile. `/me/carddav` device routes answer 404. The `/dav/*` and `/.well-known/carddav` routes are not mounted. No sync job runs |
+| `csp-reports` | none | `BONDERY_PUBLIC_CSP_REPORT_ENABLED`, on until `false` | none | Hidden. The webapp and the website send no `Reporting-Endpoints` header. `POST /security/csp-report` answers 404 |
+| `sso` (future) | Provider config | none | `sso` | Hidden or locked per state |
+
+Items that stay out of the registry because they are mandatory: Postgres, object storage, SMTP, Redis, email sign-in, MCP. GitHub and LinkedIn sign-in are registered, see the corrections at the end of this page. CardDAV was on this list until 2026-12-10. It has an operator switch and a kill-switch role, so it is a feature: see the corrections at the end of this page.
+
+### 9. Address lookup as the model for `degraded`
+
+This is the case the registry must handle well, because a user can still type an address by hand.
+
+**Drawing a map needs no credential of ours.** `apps/webapp/src/components/map/openFreeMapStyle.ts` points at `https://tiles.openfreemap.org/styles/liberty`, which `PeopleMapClient.tsx` passes as its `mapStyle`. Only geocoding, address suggestions and timezone resolution call Mapy.com. An earlier draft of this ADR hid the map page and the map widgets, which contradicted its own last bullet: hiding the map removes the one surface that would show the coordinates it promises stay readable. The feature is therefore named `address-lookup`, not `maps`.
+
+When it is unconfigured:
+
+- Address suggestions: the client keeps a free-text field and no dropdown, and does not call the endpoint. `GET /geocode/suggest` answers 404 `feature_unavailable` rather than `{ addresses: [] }`, because an empty list pretends the feature works.
+- Timezone resolution from an address: unavailable, and the UI shows no timezone row it cannot fill.
+- Imports (vCard, LinkedIn, Instagram): the contact saves without coordinates, and no negative geocode cache row is written, so a key added later fixes old rows on the next import.
+- **The map page and the map widgets stay.** They render every contact that already has coordinates. They gain no new pins while there is no key, since nothing new gets geocoded.
+- External map links (Google Maps, Mapy.com, Waze) stay. They are someone else's map and need no key of ours.
+
+### 10. Paid license (deferred, seam only)
+
+A paid license is how a self-hoster buys a feature such as SSO. It is **not built**. Phases 0 to 4 deliver everything around it, so phase 5 adds a source and a registry entry rather than a subsystem.
+
+What ships now: the `entitlement` field on a registry entry, the `unlicensed` state, the `license_required` error, and a `FeatureEntitlementSource` with one method, `has(key): boolean`, whose only implementation returns `true`. No feature declares an `entitlement` yet, so `unlicensed` is unreachable until one does.
+
+What phase 5 adds:
+
+- One Ed25519 key pair, generated once. The private key stays in Infisical and never ships. The public key becomes a constant in the image, beside `PROJECT_LICENSE_SPDX`.
+- A compact JWS carrying `sub`, `features[]`, `exp`, and optionally `seats`. `jose` is already a direct dependency of `apps/api`, and `lib/auth/verify-access-jwt.ts` shows the house pattern, so verification needs no new package.
+- The operator supplies the token in `BONDERY_PRIVATE_LICENSE_KEY` or a mounted file. Verification is offline, at boot and once a day. There is no phone-home. An outbound call from a self-host install would need a privacy disclosure (`bondery-legal`) and an opt-out, so the default is none.
+- Expiry has a grace period. After it, only the gated features turn `unlicensed`. Contacts stay readable and exportable. A license problem must never lock a user out of their own data.
+- **A seat limit is not a feature gate.** It blocks the invite that would exceed it. Gating features on a live user count would unfreeze the snapshot and would remove a feature the moment a team grows.
+- Issuance is manual at first. Signing by hand suits the first handful of customers, and Stripe-driven issuance can follow.
+
+**Constraint on enforcement.** The repository is AGPL-3.0 (`packages/schemas/src/constants/license.ts`). A fork may legally remove a license check and redistribute the result, so a gate inside the AGPL tree is a commercial boundary and not a technical one. A feature sold to self-hosters therefore needs its paid code outside the AGPL grant, in the pattern GitLab and Sentry use. Whether a separately licensed directory counts as a derivative work of an AGPL core is contested, so this needs a lawyer before phase 5 starts, not an engineering decision.
+
+### 11. Guardrails
+
+Built in phase 4. The text below says what exists, and "Corrections from phase 4" says where it differs from the first proposal.
+
+- **Biome Grit rule.** `biome/plugins/no-feature-env-read.grit` fails the lint when code reads an env key that belongs to a feature. It is generated, because Grit cannot import the manifest: `scripts/pkg/generate-feature-registry.mjs` writes the key list from the manifest `feature` tags, each registry `requires` and each `enabledBy`. `check:feature-registry` compares the regenerated rule with the file on disk. A test also lints one read of every key and fails for a key the rule misses.
+- **Route test.** `apps/api/src/test/feature-routes.test.ts` builds the app and walks the route table. It fails for a route under a feature's prefix that declares no feature, the wrong feature or the wrong kind of gate, and for a route that declares a feature outside that feature's prefixes. `GET /subscriptions` and the `/mcp` tree are listed as ungated, each with its reason.
+- **Bare self-host test.** `apps/api/src/test/bare-self-host.test.ts` builds the API three times (blank env, the shipped placeholders with billing off, the shipped placeholders with billing on). For each it calls every feature route with a session and without one. It asserts no 401 for the signed-in call, no 5xx, no stack trace, and no provider client. It runs in `api-tests` as `test:api:features`. It needs no database and no new CI job.
+- **Docs matrix.** `docs/deploy/features.mdx` is generated by the same script from the registry and the manifest, plus prose in `scripts/pkg/feature-docs-copy.mjs`. The script throws when a registry id has no prose, so a feature cannot ship undocumented.
+- **Exports check.** `pnpm run check:package-exports` fails when a compiled package's `exports` map no longer matches its source tree. Phase 1 added `./features` by hand and `tsc` passed while Node could not resolve it, because each export's `types` condition points at `src/`.
+
+## Phases
+
+| Phase | Work | Done when |
+| --- | --- | --- |
+| 0. Fix #182 | Move the Stripe "configured" rule and the placeholder rule into one helper. Use it in `getStripeClient`, `syncSubscriptionFromStripe` and health. Map upstream errors to 502. Make the webapp redirect to `/login` on the session code only. Blank the placeholder values in `deploy/bondery/.env.example` for optional integrations | The issue repro (placeholder key, billing off) opens Settings with no redirect, and a test covers it |
+| 1. Registry and resolver | `packages/helpers/src/features/`, the manifest `feature` field, `resolveFeatures`, boot wiring, health reuse | Unit tests cover every state for every feature, including placeholders |
+| 2. API enforcement | `requireFeature`, `feature_unavailable`, `license_required`, error pages, billing, address-lookup and ai-chat routes and background work moved onto it | No route or service reads a feature env key except `provider-clients.ts`, and `analytics` as noted below |
+| 3. Clients | Features endpoint, runtime config field, `useFeature`, hide rules for billing, address lookup and chat in webapp, mobile and extension | Bare self-host shows no Stripe, upgrade or chat control, and the map still draws |
+| 4. Guardrails | Grit rule, route test, bare self-host test, generated docs matrix, exports check | CI fails if a new feature skips the registry |
+| 5. Paid license (deferred) | Entitlement source, token verification, `sso` gate, operator docs | Not scheduled. Needs the licensing-model decision in section 10 first |
+
+Phase 0 ships alone and first. Phases 1 to 4 follow in order, each as its own pull request.
+
+**Agreed scope, 2026-12-05.** Phases 0 to 4 are in build, on the `feat/carddav` branch. Phase 3 covers the webapp only, and mobile and the extension follow as separate work. Phase 5 is deferred: only its seam ships, as section 10 describes.
+
+## Corrections from phase 4
+
+Phase 4 shipped the five guardrails of section 11. Sections 7 and 11 are corrected in place. These things are settled.
+
+1. **`analytics` has no exception. Its server reads moved into the registry package.** Both server readers (`posthog-client.ts` and `posthog-logs.ts`) now call `resolvePosthogConnection(env)` from `@bondery/helpers/features`. It returns `null` unless the feature is configured, and otherwise the host and key. The alternative was to move them onto `provider-clients.ts`. That module builds one client per provider and holds it for the process, and the PostHog code needs a host and a key and builds its own client in two places, so a function over the env fits better than a client. The Grit rule allows reads inside `packages/helpers/src/features/` already, so `analytics` needed no special case in the rule.
+2. **The route test walks the route table, not the OpenAPI document.** Phase 2 put the feature in route `config` so the committed spec would not change, which means the spec cannot say what is gated. `buildApp` gained an optional `onRoute` hook so a test can collect every route. `config.featureGate` (`state` or `configured`) was added beside `config.feature`, so the test tells the webhook's gate from the others.
+3. **The Grit rule exempts test files.** A test sets and clears feature keys to build a deployment, and it cannot do that without naming them. The exemption is by path: `test` and `tests` directories, and `*.test.*` files. A key read in production code is still flagged in every workspace.
+4. **`test:api` does not run in CI.** This ADR assumed it did. `.github/workflows/verify.yml` runs `test:api:sync` and a list of other suites, and no job runs `test:api` or `test:auth`. The new guardrail tests therefore live in `test:features`, with a step in the `api-tests` job and a place in the root `check`. The older `feature-gate` and `features-endpoint` tests were added to the same script so they run in CI too. Every other file in `test:api` is still unrun there, which this phase did not change.
+5. **The bare self-host test stubs the session.** It does not sign in through Better Auth, because that needs Postgres. It replaces `auth.api.getSession`, so the gate order is real (auth in `onRequest`, the gate in `preHandler`) and the database is not. A route with an empty body can answer 400 before the gate runs, so the test accepts any status except 401, 5xx and a stack trace, and a 404 must carry `feature_unavailable`.
+6. **The docs matrix has a prose file.** The registry holds ids, keys and a `whenOff` value, and a reader needs a sentence for each. `scripts/pkg/feature-docs-copy.mjs` holds it. The generator keeps the `last_updated` already on disk and bumps it only when the page text changes, and the drift check ignores the date.
+7. **A drift check compares with the file on disk, never with `git diff`.** A `git diff --exit-code` check fails until the generated file is committed, and goes green when someone only runs `git add`. `check:feature-registry` and `check:package-exports` read the file and compare text.
+
+**Unverified.** The sandbox had no Postgres or Docker. The bare self-host test and the route test need none, and both ran. No test signs in through the real auth stack and walks the routes against a database. That walk would add little over the stubbed session and was not written.
+
+**Found and fixed.** The "Set as location" timezone prompt, described at the end of section 7.
+
+## Corrections from phase 3
+
+Phase 3 shipped the public endpoint, the runtime config field, `useFeature`, `requireDeploymentFeature` and the hide rules for `billing` and `ai-chat` in the webapp. A later pass finished the three corrections below: map display is no longer gated, the feature is `address-lookup`, and billing off means no AI message cap.
+
+**Verified.** `isConfigured` appears nowhere in the 32580-line OpenAPI document, and the endpoint's response schema is `.strict()` with `required: [id, reason, state]`, so a fourth field could not serialize even if one appeared. A test asserts on the raw response body rather than the parsed object, and loops over every env key and value in the registry to prove none leaks.
+
+**Settled here.**
+
+1. **The shared id, state and reason vocabulary lives in `@bondery/schemas`, not in helpers.** `@bondery/helpers` already depends on schemas, so the lists had to move for schemas to describe the wire type. The registry re-exports them and still uses `satisfies Record<FeatureId, FeatureDef>` to catch drift.
+2. **The webapp cannot resolve features itself**, because its container holds none of the registry's private keys. The server layout fetches the public endpoint and injects the result into the strict runtime config.
+3. **Both gates fail open.** Only an explicit non-`available` state hides anything, mirroring `isOAuthProviderEnabled`. A transient API outage shows the product rather than blanking it, and the API still refuses the call, so the gate is defence in depth and not the security boundary.
+4. **`runtimeConfigVersion` stayed at `1`.** The field is additive and the schema is strict only inbound. If the version must move on any shape change, say so, because mobile will then need the bump.
+
+**Settled by the finishing pass.**
+
+5. **Place search on the map page is hidden, not degraded.** It is the one control that cannot fall back: a text field with no geocoder behind it has nothing to search. The view switcher and the map stay, so section 7's `degraded` rule still holds for the address fields, where typing by hand is useful.
+6. **No cap means `aiMessageLimit: 0` plus an additive `aiQuotaEnforced: false`.** `aiMessageLimit` stays a number, so no client breaks, and 0 is the value both allowance meters already read as "nothing to show". A client that ignores the new field therefore hides the meter rather than blocking chat at a limit the deployment does not apply.
+7. **The allowance meter has its own condition.** It no longer rides on whether the billing half of `SubscriptionCard` renders. `ChatClient`'s optimistic counter needed the same fix: it compared a local count against the limit, so a limit of 0 would have blocked the input after the first message on every deployment with no cap.
+
+**Outstanding, and the reason phase 4 must not start yet.**
+- `check-openapi-spec-drift.ts` is a `git diff --exit-code` on `openapi.yaml`, so **any phase that changes the document fails `check:changed` until the spec is committed.** Together with the `env` check, that is now two commit-gated failures. If phase 4 adds a CI job it must account for this, or the drift check needs a committed-baseline comparison.
+- `upgradesDisabledTooltip` is now unused in every locale catalog. It was left in place rather than deleting translated strings while `upgradesEnabled` still exists.
+- `apps/webapp/src/app/(app)/app/(shell)/person/[personId]/components/chrome/PersonMap.tsx` has no importer and looks like dead code. Out of scope, unexamined.
+
+## Corrections from phase 2
+
+Phase 2 shipped the gates, the two error codes (`feature_unavailable` 404, `license_required` 403, catalog now at 118 codes) and the move of every provider client onto one boot module. The committed OpenAPI document is byte-for-byte unchanged, which the gate achieves by declaring the feature in route `config` rather than in the route schema: a schema field would have altered the spec. Sections 5 and 8 above are corrected in place. Three things remain settled here.
+
+1. **"No webhook work when billing is off" was a defect in this ADR, not in the implementation.** An operator holding real Stripe keys who sets `BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED=false` only to hide the upgrade button still has live subscribers. Gating the webhook route on `state` answered 404 to every event, so a cancellation or a payment failure never reached the mirror, those users kept premium access indefinitely, and the subscription table rotted silently. That is worse than the bug phase 0 fixed. The webhook now gates on `isConfigured`. The placeholder rule still applies, so issue #182's repro (a shipped `sk_live_<...>` with billing off) still answers 404 and still never reaches Stripe.
+2. **`analytics` reads its env key server-side, and this ADR assumed it did not.** `apps/api/src/services/analytics/posthog-client.ts` and `apps/api/src/lib/platform/telemetry/posthog-logs.ts` both read `BONDERY_PUBLIC_POSTHOG_KEY` for server-side capture, so section 8's "silent, no client events" understates what the feature covers. Phase 2 left them alone deliberately. **Phase 4 owns deciding** whether they move onto `provider-clients.ts` or whether `analytics` keeps a documented exception.
+3. **Phase 4's Grit rule needs one allowance.** `provider-clients.ts` is the single module permitted to read a feature's env key. Any rule banning those reads outside the registry must exempt it, and must account for item 2.
+
+**Routes deliberately left ungated**, each for a reason worth keeping: `GET /subscriptions` carries the chat quota and the plan that every deployment has, so a 404 would take the quota with it, and `upgradesEnabled` is how a client learns this deployment sells nothing. `routes/mcp` runs tools on the caller's own agent rather than our Anthropic key, so gating it on `ai-chat` would break MCP on every self-host install.
+
+**Unverified.** `apps/api/src/test/stripe-webhook-integration.test.ts` could not run, because Docker was not available in the worktree. It was corrected statically to set the upgrades flag, and it needs one run against real Postgres before release.
+
+## Corrections from phase 1
+
+Phase 1 shipped the registry in `packages/helpers/src/features/`, exported as `@bondery/helpers/features`. Four entries: `billing`, `address-lookup`, `ai-chat`, `analytics`. Reason codes are `available`, `operator_disabled`, `configuration_missing`, `configuration_invalid` and `license_required`. Sections 3 and 4 above are already corrected in place. Three further things are settled.
+
+1. **There is one list of a feature's keys, not two.** Phase 1 deleted `isStripeConfigured` outright rather than widening it to five keys. Which keys billing needs is now only the `billing` entry's `requires`, and `apps/api/src/services/billing/availability.ts` is a thin adapter over `isFeatureConfigured` and `isFeatureSwitchedOn`. `MIN_ANTHROPIC_API_KEY_LENGTH` likewise moved out of `services/chat/provider.ts` and onto the `ai-chat` entry. A second list of keys anywhere is the drift this ADR exists to prevent.
+2. **No env key name appears in a `FeatureStatus`.** A status is `{ id, state, reason, isConfigured, whenOff }`, every field a fixed vocabulary, so phase 3 can serialize it with nothing to redact. Key names reach the boot log through a separate `listMissingFeatureEnvKeys(id, env)` that reads the live env and never travels over the wire.
+3. **`isConfigured` is separate from `state`, and it is not public.** The configuration axis is needed on its own: Stripe holding real keys with the switch off must still count as configured for `/health`, or a failing Stripe probe would stop marking the deployment degraded. It differs from `state` only in the `disabled` case. **Phase 3 must map the public endpoint field by field and leave `isConfigured` out of it**, because it tells an unauthenticated caller whether an operator holds credentials.
+
+**A response change this ADR did not call out.** `/health/ready` now applies the placeholder rule and the Anthropic length rule to `anthropic` and `mapy`, which previously only had to be non-empty. A deployment holding `<your-maps-api-key>` flips from `configured: true` to `configured: false`. That is correct and is the point of the exercise, but it changes a monitored endpoint and needs a changelog entry, which phase 2 owns.
+
+## Corrections from phase 0
+
+Phase 0 shipped and changed four things this ADR had stated differently. They are settled, not open.
+
+1. **The placeholder rule lives in `@bondery/helpers/env`, not the registry package.** Section 3 records the reason. Phase 1 imports it rather than restating it.
+2. **`billing` requires all five Stripe keys, including the publishable key.** Phase 0 implemented the four server keys, matching the old health check. That is too narrow for the registry: `apps/webapp/src/hooks/useEmbeddedCheckout.ts` returns early without the publishable key and `loadStripe` needs it, so a deployment holding only the four server keys has an upgrade button that cannot work. Reporting `unconfigured` there is the correct answer, because the UI then hides the control instead of offering a dead one. **Phase 1 widens the check from four keys to five** and keeps health reading the same rule.
+3. **The Stripe keys are now `requiredIn: []` and a boot warning replaces the startup guard.** Phase 0 could not avoid this. `checkEnvVariables` fails on an empty required variable, so blanking the deploy examples while the keys stayed required in production would have stopped self-host boot altogether, which is worse than the bug being fixed. `apps/api/src/build-server.ts` logs one line at boot when upgrades are on but Stripe is unconfigured, and the API keeps running. This matches section 4, and phase 1 inherits it rather than introducing it.
+4. **Upstream provider failures map centrally, not per call site.** `apps/api/src/lib/platform/errors/upstream-provider.ts` detects `Stripe.errors.StripeError` and `APICallError` from `ai`, and `map-to-response.ts` turns both into 502 `upstream_provider_error` with a fixed message that never repeats the provider's text. The branch sits after the `DomainError` branch on purpose, so the Stripe webhook route keeps its intentional 500 and Stripe keeps retrying. No future provider call can leak a provider status.
+
+## Alternatives rejected
+
+- **Per-feature env flags only.** This is the current state. It produces one rule per feature and the drift in the table above.
+- **A `cloud` or `selfhost` deployment mode.** It looks simple, but it hides the real question. A self-hoster may run Stripe. Cloud may run without Mapy in a test stack. Availability depends on configuration and license, not on where the host runs.
+- **Separate builds or images per edition.** This doubles release work and breaks the one-image deploy path. A runtime registry gives the same result.
+- **Gate in the client only.** A hidden button does not stop a direct API call. The API is the source of truth, and the client follows it.
+
+## Consequences
+
+- A self-hoster supplies only what they use. The shipped example file stops promising keys they do not need.
+- Adding a feature is one registry entry, one manifest tag, one `requireFeature` and one UI hook.
+- A license later is a new entitlement source and one claim. Call sites do not change.
+- The API gets two new error codes and one public endpoint. Both need OpenAPI entries and docs.
+- Unavailable features return 404 in the API, so a scanner cannot tell "off" from "never existed".
+- Clients must handle a feature that changes state after a restart. They refetch the feature snapshot on app start.
+
+## Correction: CardDAV is a registered feature
+
+Decided 2026-12-10. CardDAV read its own env flag in four places (route mount, `/me/carddav`, job start, the settings read) and sat outside the registry. That is the second definition of "available" this ADR exists to remove. These things are settled.
+
+1. **`carddav` is the fifth registry entry.** It needs no key, and `BONDERY_INFRA_CARDDAV_ENABLED` is its switch. It has no `entitlement`: every deployment offers it to every user, with no license.
+2. **The switch is a string in the API env schema.** The registry reads only strings, and `fastify.config` used to coerce this key to a boolean, which would have read as unset. The value `"true"` turns it on. Any other value, including `1`, leaves it off.
+3. **The `/dav/*` tree is mounted from the snapshot, not gated per request.** The `dav` shell authenticates in `onRequest`. A registered route would answer 401 with a Basic challenge before a gate could answer 404. Not mounting it keeps "feature off" indistinguishable from "route never existed".
+4. **The device routes under `/me/carddav` use `gatedRouteOptions`.** `GET /me/carddav` stays open and reports `enabled: false`, so a client can hide the tile. The other five answer 404 `feature_unavailable`. The error code `carddav_not_enabled` is removed, because no route throws it.
+5. **Jobs read the switch through `isFeatureSwitchedOn`.** The job queue starts before Fastify exists, so it cannot read the snapshot. The helper applies the same rule as the snapshot.
+
+## Correction: GitHub and LinkedIn sign-in are registered features
+
+Decided 2026-12-10. `oauth-provider-config.ts` held its own rule for "this provider has both a client id and a secret", beside the registry. These things are settled.
+
+1. **`auth-github` and `auth-linkedin` are registry entries.** Each requires its client id and its secret, and neither has an operator switch: blank keys are how a deployment turns a provider off. A half-set pair resolves to `unconfigured`, and the boot log names it as partly configured, because one half of a pair is a mistake and not a choice.
+2. **The keys are in the API env schema.** `fastify.config` did not carry them, so the snapshot read from it would have shown both providers as unconfigured.
+3. **Better Auth reads its credentials through the registry package.** It is built before Fastify exists. `resolveSocialProviderCredentials` in `packages/helpers/src/features` applies the registry rule to the process environment, the same way `resolvePosthogConnection` does for PostHog.
+4. **`GET /oauth-providers` stays, as a view of the catalog.** GitHub and LinkedIn read `fastify.features`, so the two endpoints cannot disagree. Email has no registry entry, because SMTP is mandatory, and released mobile and extension builds read this shape. The webapp and mobile clients still read the bitmap.
+5. **The social routes refuse through the registry.** One wildcard Better Auth route serves every provider, so `assertFeatureAvailable` runs once the body names the provider. An off provider answers 404 `feature_unavailable`. The error code `oauth_provider_not_configured` is removed, because nothing throws it.
+
+## Correction: CSP reports are a registered feature
+
+Decided 2026-12-10. The CSP report switch had its own reader in the helpers security module, a second in the website env module and a third path through the webapp proxy, and the API route ignored it. These things are settled.
+
+1. **`csp-reports` is a registry entry with a switch that is on by default.** The existing rule was "a switch is off until `true`". Reporting must stay on when the variable is lost, so the entry sets `isOnByDefault`: the switch is on until the value is `false`, compared after trim and lowercase. Every other value keeps it on.
+2. **`isCspReportEnabled` asks the registry.** The webapp proxy and the website both reach the registry through it. The website env module passes the whole environment instead of reading the key by name, which the Grit rule forbids.
+3. **The API route is gated.** `POST /security/csp-report` answers 404 `feature_unavailable` while the switch is off. The API now receives the variable, so its snapshot and the two sites read the same value.
+4. **A bare deployment offers it.** With every key blank this is the one feature that reads `available`, which the bare self-host test now expects.
+5. **It does not require `analytics`.** Reports go to PostHog, and without PostHog the route accepts and drops them. Modelling that as a dependency between features is not done.
+
+## Open questions
+
+1. **Quota when billing is off: decided 2026-12-06. No limit applies.** When `billing` is not `available` there is no AI message cap at all, and the allowance meter does not render because there is nothing to meter. The reason is that a self-hoster supplies their own Anthropic key and pays Anthropic directly for every message, so metering them serves no purpose of ours. A paid license may introduce limits later; billing never does. Implemented: `isAiQuotaEnforced` in `apps/api/src/services/chat/quota.ts` is the one place that decides, and `SubscriptionStatus.aiQuotaEnforced` carries the answer to clients.
+2. **Repository license: resolved.** AGPL-3.0, per `packages/schemas/src/constants/license.ts`. Section 10 records what that means for enforcement. Which commercial model to adopt is still open, and it is a legal question before it is an engineering one.
+3. **Who can see a locked feature.** The proposal shows it to an owner only. Confirm with `bondery-ux` that a single owner role exists on self-host.
+4. **Granularity of `maps`: decided 2026-12-06. Renamed to `address-lookup`, and map display is never gated.** The split was settled by evidence rather than preference: the map draws from OpenFreeMap tiles and needs no credential, so only lookup is key-bound. Section 9 holds the detail. The rename is free because nothing has shipped and no client reads the id yet. Implemented.

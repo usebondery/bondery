@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { htmlToMarkdown } from "./htmlToMarkdown.js";
-import { markdownToHtml } from "./markdownToHtml.js";
+import { htmlToMarkdown } from "#notes/htmlToMarkdown.js";
+import { markdownToHtml } from "#notes/markdownToHtml.js";
 
 /**
  * Names of event-handler attributes on live tags. It parses attributes the way a browser does, so

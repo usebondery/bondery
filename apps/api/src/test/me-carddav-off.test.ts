@@ -1,6 +1,6 @@
 /**
- * `/me/carddav` with the deployment switch off: `GET` reports `enabled: false` and every other
- * route answers 404 `carddav_not_enabled`.
+ * `/me/carddav` with the carddav feature off: `GET` reports `enabled: false` and every other
+ * route answers 404 `feature_unavailable`.
  *
  * Needs a migrated Postgres.
  */
@@ -44,7 +44,7 @@ describe("/me/carddav with the switch off", () => {
     await prisma.user.deleteMany({ where: { id: { in: userIds } } });
   });
 
-  it("reports enabled: false with no devices and answers 404 carddav_not_enabled elsewhere", async () => {
+  it("reports enabled: false with no devices and answers 404 feature_unavailable elsewhere", async () => {
     const user = await helpers.createTestUser("carddav-off");
     userIds.push(user.id);
     const { provisionNewUser } = await import("../lib/auth/provision-new-user.js");
@@ -87,7 +87,7 @@ describe("/me/carddav with the switch off", () => {
     ];
     for (const response of attempts) {
       assert.equal(response.statusCode, 404, response.body);
-      assert.equal(errorCode(response.body), "carddav_not_enabled");
+      assert.equal(errorCode(response.body), "feature_unavailable");
     }
     assert.equal(await prisma.carddavDevice.count({ where: { userId: user.id } }), 1);
   });

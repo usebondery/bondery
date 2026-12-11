@@ -6,7 +6,7 @@ import {
   buildReadinessStatus,
   readBuildMetadata,
   readRuntimeProductVersion,
-} from "./build-metadata.js";
+} from "#infra/build-metadata.js";
 
 const PATTERN_5E5C647B347D_RE = /^\d{4}-\d{2}-\d{2}T/u;
 

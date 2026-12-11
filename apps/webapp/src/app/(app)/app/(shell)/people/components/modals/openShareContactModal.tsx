@@ -2,6 +2,7 @@
 
 import { buildShareableFieldPreviews } from "@bondery/helpers/contact";
 import {
+  Checkbox,
   errorNotificationTemplate,
   ModalFooter,
   ModalScrollLayout,
@@ -14,7 +15,7 @@ import {
   type ShareableField,
   shareContactEmailSchema,
 } from "@bondery/schemas";
-import { Checkbox, SimpleGrid, Stack, TagsInput, Text, Textarea, Tooltip } from "@mantine/core";
+import { SimpleGrid, Stack, TagsInput, Text, Textarea, Tooltip } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";

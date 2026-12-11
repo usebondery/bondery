@@ -106,6 +106,8 @@ walk(apiSrc);
 
 addCode("sync_protocol_mismatch", 426, "syncProtocol");
 addCode("sqlite_schema_mismatch", 426, "syncSchema");
+// Produced by the global error mapper, not by a throw site, so no source pattern finds it.
+addCode("upstream_provider_error", 502, "upstreamProvider");
 
 function extractAllCodes(dir: string): Set<string> {
   const codes = new Set<string>();

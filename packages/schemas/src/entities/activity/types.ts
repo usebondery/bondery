@@ -1,4 +1,4 @@
-import type { PaginationMeta } from "../_shared/types.js";
+import type { PaginationMeta } from "#entities/_shared/types.js";
 
 export type InteractionType =
   | "Call"

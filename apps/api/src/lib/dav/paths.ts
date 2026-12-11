@@ -12,6 +12,7 @@
  */
 
 import { API_ROUTES } from "@bondery/helpers";
+import { CARDDAV_LIMITS } from "@bondery/schemas";
 
 const ADDRESS_BOOK_SLUG = "bondery";
 const CARD_SUFFIX = ".vcf";
@@ -53,7 +54,12 @@ function readSegments(rest: string): { isCollectionPath: boolean; segments: stri
 }
 
 function isCardName(name: string): boolean {
-  return name.length > CARD_SUFFIX.length && name.endsWith(CARD_SUFFIX) && !name.includes("/");
+  return (
+    name.length > CARD_SUFFIX.length &&
+    name.length <= CARDDAV_LIMITS.cardNameMaxLength &&
+    name.endsWith(CARD_SUFFIX) &&
+    !name.includes("/")
+  );
 }
 
 /**

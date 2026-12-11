@@ -22,7 +22,7 @@ import {
   EXAMPLE_USER_SESSION,
   EXAMPLE_USER_SETTINGS,
   EXAMPLE_VCARD_PREPARED_CONTACT,
-} from "./entities.js";
+} from "#openapi/fixtures/entities.js";
 import {
   EXAMPLE_CONTACT_ID,
   EXAMPLE_CONTACT_ID_2,
@@ -30,7 +30,7 @@ import {
   EXAMPLE_ISO_TIMESTAMP,
   EXAMPLE_PAGINATION,
   EXAMPLE_USER_ID,
-} from "./primitives.js";
+} from "#openapi/fixtures/primitives.js";
 
 /** Small example objects for Zod `.meta({ example })` on entity/http/sync schemas. */
 export const EXAMPLE_MESSAGE_RESPONSE = { message: "OK" };

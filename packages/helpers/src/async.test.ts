@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { detachPromise } from "./async.js";
+import { detachPromise } from "#async.js";
 
 describe("detachPromise", () => {
   it("does not reject when the promise rejects and no handler is passed", async () => {

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { EXAMPLE_CONTACT } from "@bondery/schemas/openapi/fixtures/entities";
 import type { FastifyRequest } from "fastify";
+import Stripe from "stripe";
 import { DomainError } from "../domains/_shared/context.js";
 import { unauthorized } from "../lib/platform/errors/http-errors.js";
 import { mapErrorToResponse } from "../lib/platform/errors/map-to-response.js";
@@ -88,6 +89,21 @@ describe("mapErrorToResponse", () => {
     assert.equal(statusCode, 429);
     assert.equal(body.error.code, "rate_limit_exceeded");
     assert.equal(body.error.retry_after, 42);
+  });
+
+  it("maps a provider 401 to 502 upstream_provider_error, never 401 (issue #182)", () => {
+    const error = new Stripe.errors.StripeAuthenticationError({
+      message: "Invalid API Key provided",
+      type: "invalid_request_error",
+    });
+    const { statusCode, body } = mapErrorToResponse(error, mockRequest("req-stripe-401"));
+
+    assert.equal(statusCode, 502);
+    assert.equal(body.error.code, "upstream_provider_error");
+    assert.equal(body.error.type, "service_unavailable_error");
+    assert.equal(body.error.message, "Upstream provider request failed");
+    assert.equal(body.error.message.includes("API Key"), false);
+    assert.equal(body.error.request_id, "req-stripe-401");
   });
 
   it("maps unknown errors with internal_server_error and request_id", () => {

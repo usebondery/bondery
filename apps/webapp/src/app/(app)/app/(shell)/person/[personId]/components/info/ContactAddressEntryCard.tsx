@@ -33,6 +33,7 @@ import {
 import Image from "next/image";
 import type { PeopleMapFocus } from "@/components/map/PeopleMap";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
+import { useFeature } from "@/hooks/useFeature";
 import { fetchTimezoneForCoordinates } from "@/lib/api/geocode";
 import {
   applyGeocodedSuggestion,
@@ -80,6 +81,8 @@ export function ContactAddressEntryCard({
   onSaveNow,
   t,
 }: ContactAddressEntryCardProps) {
+  const addressLookup = useFeature("address-lookup");
+
   return (
     <Card
       key={entry.id}
@@ -285,69 +288,75 @@ export function ContactAddressEntryCard({
                     {t("SetAsPreferred")}
                   </Menu.Item>
 
-                  <Tooltip
-                    disabled={hasValidCoordinates(entry.latitude, entry.longitude)}
-                    label={t("DisabledReasonNoCoordinates")}
-                    withinPortal
-                  >
-                    <span>
-                      <Menu.Item
-                        leftSection={
-                          detectingTimezoneId === entry.id ? (
-                            <span className="animate-spin">
-                              <IconLoader2 size={14} />
-                            </span>
-                          ) : (
-                            <IconClock size={14} />
-                          )
-                        }
-                        onClick={async () => {
-                          if (
-                            !hasValidCoordinates(entry.latitude, entry.longitude) ||
-                            detectingTimezoneId !== null
-                          ) {
-                            return;
+                  {/* Deriving a timezone from an address needs the geocode proxy, which has
+                      no key here, so the row the app cannot fill is not offered. The timezone
+                      picker on the person's preferences stays: a user sets that one by hand.
+                      See ADR 0038 section 9. */}
+                  {addressLookup.isAvailable ? (
+                    <Tooltip
+                      disabled={hasValidCoordinates(entry.latitude, entry.longitude)}
+                      label={t("DisabledReasonNoCoordinates")}
+                      withinPortal
+                    >
+                      <span>
+                        <Menu.Item
+                          leftSection={
+                            detectingTimezoneId === entry.id ? (
+                              <span className="animate-spin">
+                                <IconLoader2 size={14} />
+                              </span>
+                            ) : (
+                              <IconClock size={14} />
+                            )
                           }
-                          onSetDetectingTimezoneId(entry.id);
-                          try {
-                            const tz = await fetchTimezoneForCoordinates(
-                              entry.latitude as number,
-                              entry.longitude as number,
-                            );
-                            if (!tz) {
+                          onClick={async () => {
+                            if (
+                              !hasValidCoordinates(entry.latitude, entry.longitude) ||
+                              detectingTimezoneId !== null
+                            ) {
+                              return;
+                            }
+                            onSetDetectingTimezoneId(entry.id);
+                            try {
+                              const tz = await fetchTimezoneForCoordinates(
+                                entry.latitude as number,
+                                entry.longitude as number,
+                              );
+                              if (!tz) {
+                                notifications.show(
+                                  errorNotificationTemplate({
+                                    description: "",
+                                    title: t("SetAsTimezoneError"),
+                                  }),
+                                );
+                                return;
+                              }
+                              const canonical = resolveToCanonicalTimezone(tz);
+                              onSave({
+                                addresses: [],
+                                suggestedLocation: null,
+                                timezone: canonical,
+                                timezoneOnly: true,
+                              });
+                            } catch {
                               notifications.show(
                                 errorNotificationTemplate({
                                   description: "",
                                   title: t("SetAsTimezoneError"),
                                 }),
                               );
-                              return;
+                            } finally {
+                              onSetDetectingTimezoneId(null);
                             }
-                            const canonical = resolveToCanonicalTimezone(tz);
-                            onSave({
-                              addresses: [],
-                              suggestedLocation: null,
-                              timezone: canonical,
-                              timezoneOnly: true,
-                            });
-                          } catch {
-                            notifications.show(
-                              errorNotificationTemplate({
-                                description: "",
-                                title: t("SetAsTimezoneError"),
-                              }),
-                            );
-                          } finally {
-                            onSetDetectingTimezoneId(null);
-                          }
-                        }}
-                      >
-                        {detectingTimezoneId === entry.id
-                          ? t("DetectingTimezone")
-                          : t("SetAsTimezone")}
-                      </Menu.Item>
-                    </span>
-                  </Tooltip>
+                          }}
+                        >
+                          {detectingTimezoneId === entry.id
+                            ? t("DetectingTimezone")
+                            : t("SetAsTimezone")}
+                        </Menu.Item>
+                      </span>
+                    </Tooltip>
+                  ) : null}
                 </Menu.Sub.Dropdown>
               </Menu.Sub>
               <Menu.Sub>

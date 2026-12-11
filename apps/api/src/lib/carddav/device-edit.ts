@@ -3,13 +3,7 @@ import type { Prisma, PrismaClient } from "@bondery/db";
 import type { CardExtras, CardProjection } from "@bondery/vcard";
 import logger from "../platform/logger.js";
 import { buildDevicePatch } from "./device-patch.js";
-import {
-  applyDevicePatch,
-  etagsOf,
-  loadExistingRows,
-  storeExtras,
-  takeNextRevision,
-} from "./device-write-shared.js";
+import { applyDevicePatch, etagsOf, loadExistingRows, storeExtras } from "./device-write-shared.js";
 import type {
   DeviceWriteActor,
   ParsedPersonCard,
@@ -22,6 +16,7 @@ import { mergeExtras, mergeFieldGroups } from "./merge.js";
 import { parseStoredExtras } from "./person-input.js";
 import { ifMatchAccepts, ifNoneMatchMatches } from "./preconditions.js";
 import type { LockedBook } from "./reconcile.js";
+import { takeNextRevision } from "./take-next-revision.js";
 import { recordDeviceWrite } from "./write-guard.js";
 
 /** The card version the device last saw, from its `If-Match`. Null when no version matches. */
@@ -113,7 +108,7 @@ async function editPersonCard(
   }
   const changed = next.etag !== card.etag;
   if (changed) {
-    const revision = await takeNextRevision(tx, book.id);
+    const { revision } = await takeNextRevision(tx, book.id);
     await tx.carddavCard.update({
       data: {
         etag: next.etag,

@@ -5,7 +5,7 @@ import {
   getErrorDocUrl,
   isApiErrorCode,
 } from "@bondery/schemas/errors";
-import { buildWebappRuntimeConfigFromEnv } from "@/lib/platform/runtimeConfig.server";
+import { readWebappPublicUrls } from "@/lib/platform/runtimeConfig.server";
 
 const PATTERN = /\/$/u;
 
@@ -18,7 +18,7 @@ type BuildNestedErrorResponseParams = {
 };
 
 function websiteBaseUrl(): string {
-  return buildWebappRuntimeConfigFromEnv().websiteUrl.replace(PATTERN, "");
+  return readWebappPublicUrls().websiteUrl.replace(PATTERN, "");
 }
 
 export function buildNestedErrorResponse(params: BuildNestedErrorResponseParams): Response {
