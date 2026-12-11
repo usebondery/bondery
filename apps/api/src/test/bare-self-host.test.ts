@@ -242,7 +242,11 @@ for (const profile of profiles) {
     });
 
     it("answers a signed-in call to every feature route without 401, 5xx or a stack trace", async () => {
-      const routes = featureRoutes(deployment.routes).filter((route) => route.gate === "state");
+      // A feature that is on by default is served, not gated, on a bare deployment. Its handler
+      // reads the database, which this test does not have, so only gated features belong here.
+      const routes = featureRoutes(deployment.routes).filter(
+        (route) => route.gate === "state" && !FEATURE_REGISTRY[route.feature].isOnByDefault,
+      );
       // A walk over no routes would pass. Every feature that owns user-driven routes must show up.
       for (const id of ["address-lookup", "ai-chat", "billing"] satisfies FeatureId[]) {
         assert.ok(
@@ -264,13 +268,7 @@ for (const profile of profiles) {
           failures.push(`${label}: server error (${code})`);
         } else if (STACK_FRAME_PATTERN.test(response.body)) {
           failures.push(`${label}: the body carries a stack trace`);
-        } else if (
-          response.statusCode === 404 &&
-          code !== "feature_unavailable" &&
-          // A feature that is on by default is served on a bare deployment, so its own
-          // handler may answer a domain 404 such as an unknown device.
-          !FEATURE_REGISTRY[route.feature].isOnByDefault
-        ) {
+        } else if (response.statusCode === 404 && code !== "feature_unavailable") {
           failures.push(`${label}: 404 must be feature_unavailable, got ${code}`);
         }
         if (code === "feature_unavailable") {
