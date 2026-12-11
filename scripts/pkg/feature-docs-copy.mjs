@@ -58,7 +58,8 @@ export const FEATURE_DOCS_COPY = {
   carddav: {
     label: "CardDAV sync",
     service: "None",
-    summary: "Sync contacts with the address book app on a phone or a computer.",
+    summary:
+      "Sync contacts with the address book app on a phone or a computer. This feature is on by default.",
     whenOff:
       "The webapp hides the device sync tile. The device routes under /me/carddav answer 404. The /dav/* routes and /.well-known/carddav are not mounted, so they answer 404. No sync job runs.",
   },

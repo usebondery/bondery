@@ -70,7 +70,7 @@ export const envSchema = {
       type: "number",
     },
     BONDERY_INFRA_CARDDAV_ENABLED: {
-      default: "false",
+      default: "true",
       type: "string",
     },
     BONDERY_PRIVATE_ANTHROPIC_API_KEY: {

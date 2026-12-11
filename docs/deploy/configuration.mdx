@@ -220,7 +220,7 @@ All listeners use TLS 1.3.
 
 ## CardDAV contact sync
 
-`BONDERY_INFRA_CARDDAV_ENABLED` turns CardDAV on for the whole deployment. The default is `false`. Only the value `true` turns it on. CardDAV is one of the [optional features](./features.mdx), and it needs no other variable.
+`BONDERY_INFRA_CARDDAV_ENABLED` switches CardDAV for the whole deployment. CardDAV is on by default, and only the value `false` turns it off. CardDAV is one of the [optional features](./features.mdx), and it needs no other variable.
 
 | Value | Effect |
 |-------|--------|
@@ -229,7 +229,7 @@ All listeners use TLS 1.3.
 
 The API reads the switch once at boot. Restart the API after you change it. Set it to `false` and restart to stop all CardDAV traffic during an incident. Data stays in the database.
 
-Each stack decides for itself. A staging stack and a production stack keep separate data, so enabling one does not enable the other. Devices sign in over HTTPS with a device key and never reach any other API route.
+Each stack decides for itself. A staging stack and a production stack keep separate data, so switching one does not switch the other. Devices sign in over HTTPS with a device key and never reach any other API route.
 
 ## Optional features
 

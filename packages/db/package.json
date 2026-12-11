@@ -75,7 +75,7 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.0-rc.1",
+  "version": "1.12.0-rc.2",
   "imports": {
     "#*.js": {
       "@bondery/source": "./src/*.ts",

@@ -242,7 +242,11 @@ for (const profile of profiles) {
     });
 
     it("answers a signed-in call to every feature route without 401, 5xx or a stack trace", async () => {
-      const routes = featureRoutes(deployment.routes).filter((route) => route.gate === "state");
+      // A feature that is on by default is served, not gated, on a bare deployment. Its handler
+      // reads the database, which this test does not have, so only gated features belong here.
+      const routes = featureRoutes(deployment.routes).filter(
+        (route) => route.gate === "state" && !FEATURE_REGISTRY[route.feature].isOnByDefault,
+      );
       // A walk over no routes would pass. Every feature that owns user-driven routes must show up.
       for (const id of ["address-lookup", "ai-chat", "billing"] satisfies FeatureId[]) {
         assert.ok(

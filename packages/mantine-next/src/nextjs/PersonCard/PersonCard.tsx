@@ -31,6 +31,7 @@ export function PersonCard({ person, size = "md" }: PersonCardProps): ReactEleme
   return (
     <Paper
       bg="white"
+      c="gray.7"
       maw={PERSON_CARD_WIDTH_PX}
       miw={PERSON_CARD_WIDTH_PX}
       p="sm"
