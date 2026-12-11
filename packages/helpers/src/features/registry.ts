@@ -108,10 +108,14 @@ export const FEATURE_REGISTRY: Readonly<Record<FeatureId, FeatureDef>> = Object.
    * CardDAV contact sync. It needs no outside credential, so the operator switch is its whole
    * configuration. No `entitlement`: every deployment offers it to every user, with no license. The
    * `/dav/*` routes mount only when this reads `available`.
+   *
+   * The switch is on by default: CardDAV is free for everyone, so a deployment that never set the
+   * variable still offers it. It is the incident kill switch, and `false` turns it off.
    */
   carddav: {
     enabledBy: "BONDERY_INFRA_CARDDAV_ENABLED",
     id: "carddav",
+    isOnByDefault: true,
     requires: [],
     whenOff: "hidden",
   },

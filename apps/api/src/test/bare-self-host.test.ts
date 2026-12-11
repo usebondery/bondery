@@ -264,7 +264,13 @@ for (const profile of profiles) {
           failures.push(`${label}: server error (${code})`);
         } else if (STACK_FRAME_PATTERN.test(response.body)) {
           failures.push(`${label}: the body carries a stack trace`);
-        } else if (response.statusCode === 404 && code !== "feature_unavailable") {
+        } else if (
+          response.statusCode === 404 &&
+          code !== "feature_unavailable" &&
+          // A feature that is on by default is served on a bare deployment, so its own
+          // handler may answer a domain 404 such as an unknown device.
+          !FEATURE_REGISTRY[route.feature].isOnByDefault
+        ) {
           failures.push(`${label}: 404 must be feature_unavailable, got ${code}`);
         }
         if (code === "feature_unavailable") {

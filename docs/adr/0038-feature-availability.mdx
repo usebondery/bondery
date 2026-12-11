@@ -1,7 +1,7 @@
 ---
 title: "ADR 0038: Feature availability"
 hidden: true
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 description: One registry resolves each optional feature to available, disabled, unconfigured or unlicensed, so the API, apps and docs agree on what a deployment can do.
 ---
 
@@ -168,7 +168,7 @@ Map place search is the one such control that exists today. It sits on a map wit
 | `analytics` | PostHog key | none | none | Silent. No client events |
 | `auth-github` | GitHub OAuth client id and secret | none | none | Hidden. No GitHub button on sign-in or in Settings. The social sign-in and link routes answer 404 for GitHub |
 | `auth-linkedin` | LinkedIn OAuth client id and secret | none | none | Hidden. The same, for LinkedIn |
-| `carddav` | none | `BONDERY_INFRA_CARDDAV_ENABLED` | none (free for every user) | Hidden. No device tile. `/me/carddav` device routes answer 404. The `/dav/*` and `/.well-known/carddav` routes are not mounted. No sync job runs |
+| `carddav` | none | `BONDERY_INFRA_CARDDAV_ENABLED`, on by default | none (free for every user) | Hidden. No device tile. `/me/carddav` device routes answer 404. The `/dav/*` and `/.well-known/carddav` routes are not mounted. No sync job runs |
 | `csp-reports` | none | `BONDERY_PUBLIC_CSP_REPORT_ENABLED`, on until `false` | none | Hidden. The webapp and the website send no `Reporting-Endpoints` header. `POST /security/csp-report` answers 404 |
 | `sso` (future) | Provider config | none | `sso` | Hidden or locked per state |
 
@@ -346,6 +346,15 @@ Decided 2026-12-10. The CSP report switch had its own reader in the helpers secu
 3. **The API route is gated.** `POST /security/csp-report` answers 404 `feature_unavailable` while the switch is off. The API now receives the variable, so its snapshot and the two sites read the same value.
 4. **A bare deployment offers it.** With every key blank this is the one feature that reads `available`, which the bare self-host test now expects.
 5. **It does not require `analytics`.** Reports go to PostHog, and without PostHog the route accepts and drops them. Modelling that as a dependency between features is not done.
+
+## Correction: CardDAV is on by default
+
+Decided 2026-12-11. The first correction left the switch off by default, so every deployment had to set `BONDERY_INFRA_CARDDAV_ENABLED=true` before a free feature worked. A beta stack that never set it reported `carddav` as `disabled`. These things are settled.
+
+1. **The `carddav` entry sets `isOnByDefault`.** The switch is on until the value is `false`, compared after trim and lowercase, the rule `csp-reports` already uses. A deployment that never set the variable offers CardDAV.
+2. **The switch stays as the incident kill switch.** `false` turns it off and the `/dav/*` routes are not mounted. This reverses point 2 of the first correction, where only `"true"` turned it on.
+3. **The env schema default is `"true"`.** The snapshot and the job queue read the same value, so they cannot disagree.
+4. **A bare deployment offers two features.** With every key blank, `csp-reports` and `carddav` read `available`. The bare self-host test derives the list from `isOnByDefault`, so it did not need an edit.
 
 ## Open questions
 

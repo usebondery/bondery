@@ -132,6 +132,23 @@ describe("resolveFeatures", () => {
     }
   });
 
+  it("offers CardDAV on a deployment that never set its switch", () => {
+    const snapshot = resolveFeatures({ entitlements: ALLOW_ALL_ENTITLEMENTS, env: {} });
+    assert.equal(snapshot.carddav.state, "available");
+    for (const value of ["true", "1", "", "  "]) {
+      const on = resolveFeatures({
+        entitlements: ALLOW_ALL_ENTITLEMENTS,
+        env: { BONDERY_INFRA_CARDDAV_ENABLED: value },
+      });
+      assert.equal(on.carddav.state, "available", JSON.stringify(value));
+    }
+    const off = resolveFeatures({
+      entitlements: ALLOW_ALL_ENTITLEMENTS,
+      env: { BONDERY_INFRA_CARDDAV_ENABLED: " False " },
+    });
+    assert.equal(off.carddav.state, "disabled");
+  });
+
   it("keeps a switch that is on by default on until the value is false", () => {
     const key = FEATURE_REGISTRY["csp-reports"].enabledBy as string;
     for (const value of [undefined, "true", "TRUE", "1", "", "  ", "yes"]) {

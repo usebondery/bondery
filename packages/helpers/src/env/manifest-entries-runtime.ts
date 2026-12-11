@@ -176,10 +176,10 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
   },
   {
     canonical: "BONDERY_INFRA_CARDDAV_ENABLED",
-    deployExample: { group: "Optional integrations (API)", include: true, value: "false" },
+    deployExample: { group: "Optional integrations (API)", include: true, value: "true" },
     description:
-      "Deployment switch for CardDAV contact sync (true | false). Off by default. When off, the API registers no /dav/* and no /.well-known/carddav route, so both answer 404. Read once at boot: restart the API after a change. Also the incident kill switch.",
-    exampleValue: "false",
+      "Deployment switch for CardDAV contact sync (true | false). On by default, and only the value false turns it off. When off, the API registers no /dav/* and no /.well-known/carddav route, so both answer 404. Read once at boot: restart the API after a change. Also the incident kill switch.",
+    exampleValue: "true",
     feature: "carddav",
     group: "Infra",
     requiredIn: [],

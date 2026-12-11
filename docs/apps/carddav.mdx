@@ -315,7 +315,7 @@ Some apps ask only for the host. Use `api.usebondery.com` there. Apps that look 
 
 On a self-hosted instance, replace `api.usebondery.com` with the host of your API URL. Bondery fills this in for you on the setup screen.
 
-CardDAV is off until the operator turns it on. Set `BONDERY_INFRA_CARDDAV_ENABLED=true` and restart the API. See [CardDAV contact sync](../deploy/configuration.mdx#carddav-contact-sync). While it is off, the CardDAV tile does not appear in Settings. A proxy or firewall in front of the API must pass the `PROPFIND` and `REPORT` methods.
+CardDAV is on by default. The operator can turn it off with `BONDERY_INFRA_CARDDAV_ENABLED=false` and a restart of the API. See [CardDAV contact sync](../deploy/configuration.mdx#carddav-contact-sync). While it is off, the CardDAV tile does not appear in Settings. A proxy or firewall in front of the API must pass the `PROPFIND` and `REPORT` methods.
 
 ## What happens when you change something
 
