@@ -83,6 +83,8 @@ if (metroMaxWorkers) {
 function toBlockPattern(dir) {
   // blockList entries must be RegExps. Escape path separators and regex
   // metacharacters (critical on Windows) and match everything under `dir`.
+  // `dir` is a path inside this checkout, and every regular expression character in it is escaped.
+  // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
   return new RegExp(`${dir.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}.*`, "u");
 }
 

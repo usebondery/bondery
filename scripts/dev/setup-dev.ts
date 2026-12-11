@@ -44,6 +44,8 @@ function run(cmd: string) {
 }
 
 function readEnvAssignment(content: string, key: string): string | undefined {
+  // `key` comes from this script's own lists of env variable names.
+  // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
   const match = content.match(new RegExp(`^${key}=(.*)$`, "mu"));
   if (!match) {
     return undefined;

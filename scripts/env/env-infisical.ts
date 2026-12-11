@@ -66,6 +66,9 @@ export function run(cmd: string) {
 
 export function commandExists(name: string): boolean {
   const check = process.platform === "win32" ? "where" : "which";
+  // `where` and the Infisical .cmd shim need a shell on Windows. `name` is a fixed command name
+  // from the script's own callers.
+  // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
   const result = spawnSync(check, [name], {
     encoding: "utf-8",
     shell: process.platform === "win32",
@@ -138,6 +141,9 @@ export function exportInfisicalSecrets(
     args.push(`--domain=${config.domain}`);
   }
 
+  // The Infisical CLI is a .cmd shim on Windows, which needs a shell, and `shell` is true only there.
+  // The arguments are fixed flags plus values from the committed .infisical.json.
+  // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
   const result = spawnSync(command, args, {
     cwd: repoRoot,
     encoding: "utf-8",

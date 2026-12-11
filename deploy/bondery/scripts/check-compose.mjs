@@ -156,6 +156,8 @@ function main() {
 
   /** Slice a top-level service block by name (YAML indentation-aware). */
   function serviceBlock(name, source = text) {
+    // `name` is one of the fixed service names this script passes in.
+    // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
     const start = source.search(new RegExp(`^  ${name}:\\s*$`, "mu"));
     if (start === -1) {
       errors.push(`Missing service "${name}"`);
@@ -168,15 +170,15 @@ function main() {
 
   /** Assert a public service redirects plain HTTP to HTTPS via a web-entrypoint router. */
   function checkHttpRedirect(block, name) {
-    if (!new RegExp(`-${name}-http\\.entrypoints=web`, "u").test(block)) {
+    if (!block.includes(`-${name}-http.entrypoints=web`)) {
       errors.push(
         `${name} must route HTTP to HTTPS (traefik -${name}-http router on entrypoints=web)`,
       );
     }
-    if (!new RegExp(`-${name}-https\\.redirectscheme\\.scheme=https`, "u").test(block)) {
+    if (!block.includes(`-${name}-https.redirectscheme.scheme=https`)) {
       errors.push(`${name} must define a redirectScheme middleware to https`);
     }
-    if (!new RegExp(`-${name}-https\\.redirectscheme\\.permanent=true`, "u").test(block)) {
+    if (!block.includes(`-${name}-https.redirectscheme.permanent=true`)) {
       errors.push(`${name} redirectScheme middleware must be permanent`);
     }
   }

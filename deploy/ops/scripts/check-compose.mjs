@@ -42,6 +42,8 @@ function main() {
 
   /** Slice a top-level service block by name (YAML indentation-aware). */
   function serviceBlock(name) {
+    // `name` is the fixed service name this script passes in.
+    // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
     const start = text.search(new RegExp(`^  ${name}:\\s*$`, "mu"));
     if (start === -1) {
       errors.push(`Missing service "${name}"`);

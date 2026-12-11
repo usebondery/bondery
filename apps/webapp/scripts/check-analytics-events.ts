@@ -34,6 +34,8 @@ function walk(dir: string, acc: string[] = []): string[] {
 }
 
 function extractEventNames(content: string, callee: string): string[] {
+  // `callee` is one of the two function names fixed in the loop that calls this.
+  // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
   const pattern = new RegExp(`${callee}\\(\\s*["'\`]([^"'\`]+)["'\`]`, "gu");
   const names: string[] = [];
   let match = pattern.exec(content);

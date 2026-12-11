@@ -7,6 +7,9 @@
 # .github/scripts/apply-repo-settings.sh).
 #
 # Routine dependency upgrades stay with the package-updater agent, not here.
+#
+# `cooldown` waits 7 days before proposing a newly published version. It does not delay
+# security updates, which Dependabot raises as soon as an advisory exists.
 
 version: 2
 updates:
@@ -14,6 +17,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     groups:
       security:
@@ -25,6 +30,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     groups:
       security:
@@ -36,6 +43,8 @@ updates:
     directory: "/apps/api"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     groups:
       security:
@@ -47,6 +56,8 @@ updates:
     directory: "/apps/webapp"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     groups:
       security:
@@ -58,6 +69,8 @@ updates:
     directory: "/apps/website"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 0
     groups:
       security:

@@ -2,13 +2,36 @@ const TRAILING_SLASHES_PATTERN = /\/+$/u;
 const LOCAL_DEV_ORIGIN = /^https?:\/\/(?<group1>localhost|127\.0\.0\.1)(?<group2>:\d+)?$/u;
 const CHROME_EXTENSION_ID = /^[a-p]{32}$/u;
 
+/**
+ * Matches an `Origin` header against a pattern where `*` stands for any run of characters.
+ * The header comes from the client, so the match uses string search and no regular expression:
+ * a pattern with several `*` could otherwise take polynomial time on a long origin.
+ */
 function originMatchesWildcard(origin: string, pattern: string): boolean {
   if (!pattern.includes("*")) {
     return origin === pattern;
   }
 
-  const escaped = pattern.replace(/[.+?^${}()|[\]\\]/gu, "\\$&").replace(/\*/gu, ".*");
-  return new RegExp(`^${escaped}$`, "u").test(origin);
+  const [head = "", ...rest] = pattern.split("*");
+  const tail = rest.pop() ?? "";
+  const middle = rest;
+  if (!origin.startsWith(head) || origin.length < head.length + tail.length) {
+    return false;
+  }
+  if (!origin.endsWith(tail)) {
+    return false;
+  }
+
+  const end = origin.length - tail.length;
+  let position = head.length;
+  for (const part of middle) {
+    const found = origin.indexOf(part, position);
+    if (found === -1 || found + part.length > end) {
+      return false;
+    }
+    position = found + part.length;
+  }
+  return true;
 }
 
 export function chromeExtensionOrigin(extensionId: string | undefined): string | undefined {

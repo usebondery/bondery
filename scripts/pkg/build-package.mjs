@@ -14,6 +14,8 @@
  * check mark, a red cross, the elapsed time, and color only where a terminal shows it.
  */
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
 
 const SEPARATOR = "--";
 const MS_PER_SECOND = 1000;
@@ -54,14 +56,25 @@ function splitSteps(args) {
 }
 
 /**
- * Run one step. `tsc` goes through the shell so the package's own `node_modules/.bin/tsc`
- * resolves the way it does in a plain package script, and takes no arguments, so no argument is
- * ever joined into a shell string.
+ * Path of the TypeScript compiler entry the package resolves, the same copy its own
+ * `node_modules/.bin/tsc` points to. The package's `exports` map hides `bin/tsc`, so the path
+ * comes from `package.json` and its `bin` field.
+ */
+function resolveTscEntry() {
+  const require = createRequire(resolve(process.cwd(), "package.json"));
+  const manifestPath = require.resolve("typescript/package.json");
+  const { bin } = require(manifestPath);
+  return resolve(dirname(manifestPath), typeof bin === "string" ? bin : bin.tsc);
+}
+
+/**
+ * Run one step with Node, never through a shell. `tsc` runs TypeScript's own entry script and
+ * takes no arguments.
  */
 function runStep(step) {
   const options = { encoding: "utf8", maxBuffer: MAX_BUFFER_BYTES, stdio: "pipe" };
   if (step[0] === "tsc" && step.length === 1) {
-    return spawnSync("tsc", [], { ...options, shell: true });
+    return spawnSync(process.execPath, [resolveTscEntry()], options);
   }
   return spawnSync(process.execPath, step, options);
 }

@@ -310,6 +310,9 @@ function start() {
     env.FORCE_COLOR = "1";
   }
 
+  // Windows runs `pnpm` as a .cmd shim, and a .cmd shim needs a shell. The command line is built
+  // from fixed task names and each part goes through shellQuote.
+  // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
   child = spawn(commandLine, {
     cwd: repoRoot,
     detached: !IS_WINDOWS,

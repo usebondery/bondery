@@ -328,8 +328,7 @@ for (const [relPath, config] of Object.entries(PACKAGE_CONFIGS)) {
     continue;
   }
 
-  Object.assign(pkg, generated);
-  writeFormattedJson(pkgPath, pkg, { cwd: root });
+  writeFormattedJson(pkgPath, { ...pkg, ...generated }, { cwd: root });
   console.log(`Updated ${relPath}`);
 }
 

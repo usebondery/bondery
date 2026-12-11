@@ -337,6 +337,7 @@
     "build": "node ../../scripts/pkg/build-package.mjs @bondery/branding -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc -- scripts/copy-brand-assets.mjs",
     "check:types": "tsc --noEmit",
     "compile": "node ../../scripts/pkg/build-package.mjs @bondery/branding -- tsc -- scripts/copy-brand-assets.mjs",
+    "prepare": "pnpm run build",
     "generate:brand-marks": "tsx scripts/generate-brand-marks.ts",
     "generate:brand-icons": "tsx scripts/generate-brand-icons.ts",
     "generate:store-badges": "tsx scripts/generate-store-badges.ts",

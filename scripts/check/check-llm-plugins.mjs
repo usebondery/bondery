@@ -343,6 +343,8 @@ function readFrontmatterField(source, field) {
     return null;
   }
   for (const line of lines.slice(1, end)) {
+    // `field` is a front-matter field name fixed by the two callers.
+    // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
     const match = new RegExp(`^${field}\\s*:\\s*(.*)$`, "u").exec(line);
     if (match) {
       return match[1].trim().replace(/^["']|["']$/gu, "");

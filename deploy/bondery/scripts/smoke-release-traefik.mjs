@@ -89,9 +89,13 @@ function traefikRunArgs({ dynamicDir, network = "dokploy-network" }) {
 function traefikTransportFailures(yaml, check) {
   const { name, prefix, service, clientCertificate, viewDir = TRAEFIK_VIEW_DIR } = check;
   const failures = [];
+  // `name` is a transport name fixed in this script's table of checks.
+  // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
   if (!new RegExp(`^ {4}${name}:$`, "mu").test(yaml)) {
     failures.push(`no serversTransport named ${name}`);
   }
+  // `name` is a transport name fixed in this script's table of checks.
+  // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
   if (!new RegExp(`^ {6}serverName: ${name}$`, "mu").test(yaml)) {
     failures.push(`serverName is not ${name}`);
   }
