@@ -51,6 +51,7 @@ last_updated: 2026-12-10
 
 ### 🐛 Fixed
 
+- Webapp, API: signing in on a test deployment such as beta no longer fails when you are also signed in to the main app. Both set a session cookie that the browser sends to both, with the same name, and the API read the wrong one. Sign-in sent you back to the login page, and the confirmation page for CardDAV and API keys kept saying it still needed a recent confirmation. A deployment on a subdomain now names its cookie after its own domain, and so does the cookie that remembers your last sign-in method, so the login page highlights the method you used on that deployment. The main app keeps the old name, so nobody is signed out there.
 - Webapp: the preview card on the people map shows its job and place icons in the light theme. Before, they were white on white and could not be seen.
 - Self-hosted, Webapp: the payment-problem dialog no longer opens on a deployment where billing is off. It cannot be dismissed and its only button goes to the Stripe billing portal, which such a deployment does not serve, so a past-due subscriber left over from an earlier Stripe setup was shut out of their own contacts.
 - Self-hosted: opening Settings no longer throws you back to the login screen. With billing turned off and the placeholder Stripe key from the shipped example file, Bondery called Stripe, Stripe refused the key, and the webapp read that refusal as your session ending. A placeholder key now counts as no key at all, so nothing is called. (#182)

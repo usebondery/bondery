@@ -92,6 +92,15 @@ API keys shown once at creation in UI — never stored in client localStorage.
 
 **CSRF:** No explicit CSRF tokens. Mitigations: `sameSite: lax`, OAuth `state` validation, server-side Bearer injection. Document reliance — do not add cookie-authenticated API endpoints without CSRF analysis.
 
+### Cookie names per deployment
+
+Better Auth sets cookies on the **parent** of the webapp host (`resolveCookieDomain`): `usebondery.com` for production, `beta.usebondery.com` for beta. A browser sends production's cookie to the beta API too. With one name, the API reads the wrong session and a valid login looks missing (login loops back to `/oauth/login`, `/confirm` never sees a fresh session).
+
+- **Rule:** two deployments that share a registrable domain must not share a cookie name. A deployment on a subdomain prefixes its cookies; the apex deployment keeps `better-auth` so no one is signed out.
+- **One helper:** `resolveCookiePrefix(webappUrl)` in `@bondery/helpers/auth/resolve-cookie-domain` (`app.beta.usebondery.com` → `better-auth-beta-usebondery-com`). The API sets it as `advanced.cookiePrefix`. `resolveLastLoginMethodCookieName` applies it to the last-used login method cookie.
+- **Never hard-code a cookie name.** Read it from Better Auth (`(await auth.$context).authCookies.sessionToken.name`) or the helper. A literal `better-auth.session_token` only matches production.
+- **Test:** `apps/api/src/test/auth-cookie-isolation.test.ts` sends a production-named cookie before and after the real one.
+
 ## Mobile
 
 `apps/mobile/src/lib/auth/client.ts`:
@@ -138,4 +147,5 @@ No live route uses the `internalRoutes` shell today. Reminder digests run in-pro
 - [ ] Webapp secrets stay server-only; mobile/extension use PKCE
 - [ ] API key verified via Better Auth; route allowlist respected
 - [ ] Session cookies: `httpOnly`, appropriate `sameSite`, `secure` in prod
+- [ ] A new cookie name comes from the cookie-prefix helper, so beta and production do not collide
 - [ ] OAuth `state` validated on callback flows
