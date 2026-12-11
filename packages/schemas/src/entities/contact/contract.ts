@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   educationEntrySchema,
   enrichEligibleCountResponseSchema,
@@ -16,7 +15,7 @@ import type {
   linkedInDataResponseSchema,
   linkedInDataUpsertResponseSchema,
   workHistoryEntrySchema,
-} from "./enrich-schema.js";
+} from "#entities/contact/enrich-schema.js";
 import type {
   contactSortOrderSchema,
   contactsFilterSchema,
@@ -29,7 +28,7 @@ import type {
   mapAddressPinsResponseSchema,
   mapPinSchema,
   mapPinsResponseSchema,
-} from "./list-schema.js";
+} from "#entities/contact/list-schema.js";
 import type {
   relationshipGraphEdgeSchema,
   relationshipGraphGroupSchema,
@@ -37,7 +36,7 @@ import type {
   relationshipGraphNodeSchema,
   relationshipGraphResponseSchema,
   relationshipGraphUnlinkedPersonSchema,
-} from "./relationship-graph-schema.js";
+} from "#entities/contact/relationship-graph-schema.js";
 import type {
   bySocialLookupResponseSchema,
   contactListItemSchema,
@@ -60,12 +59,12 @@ import type {
   updateContactIdentitySchema,
   updateContactInputSchema,
   updateContactRelationshipInputSchema,
-} from "./schema.js";
+} from "#entities/contact/schema.js";
 import type {
   contactShareFieldPreviewSchema,
   contactSharePreviewResponseSchema,
   shareableFieldSchema,
-} from "./share-schema.js";
+} from "#entities/contact/share-schema.js";
 import type {
   AddressPin,
   BySocialLookupResponse,
@@ -124,7 +123,8 @@ import type {
   UpdateContactInput,
   UpdateContactRelationshipInput,
   WorkHistoryEntry,
-} from "./types.js";
+} from "#entities/contact/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _RelationshipType = Assert<
   IsEqual<RelationshipType, z.infer<typeof relationshipTypeSchema>>

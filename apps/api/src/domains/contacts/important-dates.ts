@@ -1,6 +1,6 @@
 import type { ImportantDateType } from "@bondery/schemas";
 import { toImportantDate } from "../../lib/contacts/important-dates.js";
-import { internal } from "../../lib/platform/errors/http-errors.js";
+import { conflict, internal } from "../../lib/platform/errors/http-errors.js";
 import {
   buildChildTableReplaceChanges,
   listContactChildIds,
@@ -82,9 +82,10 @@ export async function replaceImportantDates(
       table: "people_important_dates" as const,
       value: null,
     }));
-    const txid = await captureCurrentSyncTxid();
+    const txid = await captureCurrentSyncTxid(domainDb(ctx));
     const serverSequence =
-      (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx))) ?? 0;
+      (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ??
+      0;
     return { data: { dates: [] }, serverSequence, txid };
   }
 
@@ -119,7 +120,7 @@ export async function replaceImportantDates(
     );
   } catch (error) {
     if (isUniqueViolation(error)) {
-      throw new DomainError("Duplicate important date", 409, "important_date_duplicate");
+      throw conflict("Duplicate important date", "important_date_duplicate", error);
     }
     throw internal("contact_failed", error instanceof Error ? error.message : "contact_failed");
   }
@@ -133,9 +134,9 @@ export async function replaceImportantDates(
     priorIds,
     db,
   );
-  const txid = await captureCurrentSyncTxid();
+  const txid = await captureCurrentSyncTxid(domainDb(ctx));
   const serverSequence =
-    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx))) ?? 0;
+    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ?? 0;
 
   return {
     data: { dates: insertedRows.map(toImportantDateFromRow) },

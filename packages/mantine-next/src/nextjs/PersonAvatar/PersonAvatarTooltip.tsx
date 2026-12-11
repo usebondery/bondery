@@ -38,7 +38,6 @@ export function PersonAvatarTooltip({
     <Tooltip
       closeDelay={50}
       label={<PersonCard person={person} size="md" />}
-      maw="none"
       {...(clipped
         ? { floatingStrategy: "absolute" as const, middlewares: { flip: false, shift: false } }
         : {})}
@@ -55,7 +54,6 @@ export function PersonAvatarTooltip({
           padding: 0,
         },
       }}
-      w="auto"
       withinPortal
     >
       {children}

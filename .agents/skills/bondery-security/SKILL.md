@@ -6,7 +6,7 @@ description: >
   Use when adding authentication, authorization, API routes, secrets, uploads, webhooks,
   payments, sensitive data, extension bridges, or reviewing security-sensitive changes.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   namespace: bondery
 ---
 
@@ -36,7 +36,7 @@ Do **not** activate for routine UI refactors, copy changes, or non-security API 
 ## Non-negotiables (ranked)
 
 1. **Tenant isolation** — `getAuth(request).client` is unscoped Prisma. Every tenant-owned query must filter by `where: { userId: user.id }` (or equivalent join). There is **no RLS** on the current API path. Foreign and nonexistent resources should normally be indistinguishable (404, not 403).
-2. **Route shell auth** — Auth hooks live only in `apps/api/src/lib/platform/route-areas.ts`, mounted via `routes/register-all.ts`. Custom-auth routes (webhooks, WS tickets) must implement their own verification.
+2. **Route shell auth** — Auth hooks live only in `apps/api/src/lib/platform/route-areas.ts`, mounted via `routes/register-all.ts`. Custom-auth routes (webhooks, WS tickets) must implement their own verification. No global hook pre-checks credential headers or keeps a public-URL list: it saves no I/O, because shells reject a credential-less request before any database read (ADR 0034).
 3. **JWT vs opaque bearer** — JWT-shaped bearer tokens route exclusively to OAuth JWT verification. On failure, return `null` — **never** fall back to `auth.api.getSession`.
 4. **Secrets in env only** — Use `packages/helpers/src/env/manifest.ts` (`BONDERY_PRIVATE_*`, `secret: true`). No hardcoded keys, tokens, or passwords.
 5. **Public clients never get secrets** — Webapp OAuth client secrets stay server-only. Mobile and extension use PKCE + state validation.
@@ -67,6 +67,8 @@ Do **not** activate for routine UI refactors, copy changes, or non-security API 
 | Security review process, severity, false positives    | [references/review-playbook.md](references/review-playbook.md)                                         |
 
 Full index: [references/README.md](references/README.md).
+
+External vulnerability reports and the disclosure channel are documented in [`SECURITY.md`](../../../SECURITY.md) (points to usebondery.com/security). Route reporter-facing instructions there; never invent a contact address.
 
 Cross-skill owners: API contracts → `bondery-api`; UI error display → `bondery-ux`; Prisma schema/migrations (classic) → `bondery-database` (Prisma Next → `prisma-next-*` via `bondery-database/references/prisma-skills.md`); generic Postgres indexes/RLS (legacy stack) → `supabase-postgres-best-practices`; E2E auth flows → `bondery-e2e-tests`; policy/subprocessor disclosure accuracy → `bondery-legal`.
 

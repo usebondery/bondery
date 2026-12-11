@@ -20,6 +20,7 @@ import {
 } from "../../lib/platform/errors/http-errors.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { AI_TIER } from "../../lib/platform/rate-limit.js";
+import { registerFeatureGate } from "../../lib/platform/require-feature.js";
 import {
   createChatActivityTracker,
   markWriteInterrupted,
@@ -29,7 +30,7 @@ import {
   hasToolApprovalDecision,
   stripToolPartsForModel,
 } from "../../services/chat/message-parts.js";
-import { resolveAnthropicApiKey } from "../../services/chat/provider.js";
+import { getChatApiKey } from "../../services/chat/provider.js";
 import { checkAndIncrementQuota } from "../../services/chat/quota.js";
 import {
   persistAssistantChatMessage,
@@ -45,6 +46,8 @@ export const chatRoutes: AppRoutePlugin = async (fastify) => {
       routeOptions.schema.tags = ["Chat"];
     }
   });
+
+  registerFeatureGate(fastify, "ai-chat");
 
   /**
    * POST /api/chat - Stream an AI chat response
@@ -87,12 +90,16 @@ export const chatRoutes: AppRoutePlugin = async (fastify) => {
       // A tool decision is read from the payload, not from a client flag: the
       // SDK resumes the turn as soon as the decision is recorded, so a flag can
       // be one render behind. An explicit intent still wins for a retry.
-      const intent: ChatTurnIntent =
-        request.body.intent === "retry"
-          ? "retry"
-          : hasToolApprovalDecision(messages)
-            ? "approval"
-            : (request.body.intent ?? "message");
+      const resolveIntent = (): ChatTurnIntent => {
+        if (request.body.intent === "retry") {
+          return "retry";
+        }
+        if (hasToolApprovalDecision(messages)) {
+          return "approval";
+        }
+        return request.body.intent ?? "message";
+      };
+      const intent = resolveIntent();
 
       if (!sessionId) {
         throw badRequest("sessionId is required", "bad_request");
@@ -105,9 +112,11 @@ export const chatRoutes: AppRoutePlugin = async (fastify) => {
 
       const turn = await resolveChatTurn(ctx, sessionId, messages, intent);
 
-      const apiKey = resolveAnthropicApiKey(fastify.config.BONDERY_PRIVATE_ANTHROPIC_API_KEY);
+      // The route is gated on `ai-chat`, so a missing key here means the boot wiring and the
+      // snapshot disagree. Answer 503 rather than calling Anthropic with nothing.
+      const apiKey = getChatApiKey();
       if (!apiKey) {
-        request.log.error("Chat Anthropic API key is missing or still the env example placeholder");
+        request.log.error("Chat reached the agent with no Anthropic key on this deployment");
         if (turn.insertUserMessage) {
           await persistUserChatMessage(ctx, sessionId, lastUserMessage);
         }
@@ -115,7 +124,7 @@ export const chatRoutes: AppRoutePlugin = async (fastify) => {
       }
 
       if (turn.chargeQuota) {
-        const quota = await checkAndIncrementQuota(ctx);
+        const quota = await checkAndIncrementQuota(ctx, fastify.features);
         if (!quota.allowed) {
           throw forbidden("Chat quota exceeded", "chat_quota_exceeded", {
             limit: quota.limit,
@@ -148,7 +157,7 @@ export const chatRoutes: AppRoutePlugin = async (fastify) => {
       });
 
       const tracker = createChatActivityTracker();
-      const result = runChatAgent(modelMessages, ctx, {
+      const result = await runChatAgent(modelMessages, ctx, {
         abortSignal: abortController.signal,
         apiKey,
         modelId: model,

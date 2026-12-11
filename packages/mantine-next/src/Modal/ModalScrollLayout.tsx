@@ -2,7 +2,7 @@ import type { MantineSpacing } from "@mantine/core";
 import { Box, ScrollArea, Stack } from "@mantine/core";
 import type { ReactElement, ReactNode } from "react";
 
-const DEFAULT_SCROLL_MAX_HEIGHT = "min(70dvh, calc(100dvh - 14rem))";
+export const MODAL_SCROLL_MAX_HEIGHT = "min(70dvh, calc(100dvh - 14rem))";
 
 export interface ModalScrollLayoutProps {
   children: ReactNode;
@@ -24,7 +24,7 @@ export function ModalScrollLayout({
   children,
   footer,
   header,
-  maxHeight = DEFAULT_SCROLL_MAX_HEIGHT,
+  maxHeight = MODAL_SCROLL_MAX_HEIGHT,
   gap = "md",
   fitContent = false,
 }: ModalScrollLayoutProps): ReactElement {

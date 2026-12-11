@@ -1,2 +1,2 @@
-export { emailAddressSchema, loginEmailFormSchema } from "./schema.js";
-export type { EmailAddress, LoginEmailFormValues } from "./types.js";
+export { emailAddressSchema, loginEmailFormSchema } from "#primitives/email/schema.js";
+export type { EmailAddress, LoginEmailFormValues } from "#primitives/email/types.js";

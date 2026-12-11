@@ -8,17 +8,16 @@ import {
   applyCursorCliAttribution,
   cursorCliAttributionNeedsUpdate,
   findDrift,
-  findFileDrift,
+  prepareClaudeHooks,
   prepareClaudeMcp,
+  prepareCursorHooks,
   prepareCursorMcp,
 } from "../dev/sync-agent-files.mjs";
 
 const PLANE_WRAPPER = "scripts/dev/plane-mcp-stdio.mjs";
-const MISSING_MISSING_MD_RE = /missing .*missing\.md/;
-const CHANGED_KEEP_MD_RE = /changed .*keep\.md/;
-const EXTRA_EXTRA_MD_RE = /extra .*extra\.md/;
-const MISSING_DST_JSON_RE = /missing .*dst\.json/;
-const CHANGED_DST_JSON_RE = /changed .*dst\.json/;
+const MISSING_MISSING_MD_RE = /missing .*missing\.md/u;
+const CHANGED_KEEP_MD_RE = /changed .*keep\.md/u;
+const EXTRA_EXTRA_MD_RE = /extra .*extra\.md/u;
 
 const root = mkdtempSync(join(tmpdir(), "agent-files-"));
 after(() => rmSync(root, { force: true, recursive: true }));
@@ -77,6 +76,28 @@ describe("findDrift", () => {
     assert.equal(out.mcpServers.local.type, "stdio");
   });
 
+  it("points Claude and Cursor Stop hooks at the same script", () => {
+    const config = {
+      claude: { SessionStart: [], UserPromptSubmit: [] },
+      stop: {
+        cursorLoopLimit: 5,
+        script: "scripts/check/agent-stop-hook.mjs",
+        timeout: 600,
+      },
+    };
+    const claude = prepareClaudeHooks(config);
+    const cursor = prepareCursorHooks(config);
+    const claudeCommand = claude.hooks.Stop[0].hooks[0].command;
+    const cursorCommand = cursor.hooks.stop[0].command;
+    assert.ok(claudeCommand.includes("agent-stop-hook.mjs"));
+    assert.ok(claudeCommand.includes("--product claude"));
+    assert.equal(claude.hooks.Stop[0].hooks[0].timeout, 600);
+    assert.ok(cursorCommand.includes("agent-stop-hook.mjs"));
+    assert.ok(cursorCommand.includes("--product cursor"));
+    assert.equal(cursor.hooks.stop[0].loop_limit, 5);
+    assert.equal(cursor.hooks.stop[0].timeout, 600);
+  });
+
   it("reports missing, changed and extra files", () => {
     const source = tree("b-src", { "keep.md": "new", "missing.md": "m" });
     const target = tree("b-dst", { "extra.md": "e", "keep.md": "old" });
@@ -84,25 +105,6 @@ describe("findDrift", () => {
     assert.match(drift, MISSING_MISSING_MD_RE);
     assert.match(drift, CHANGED_KEEP_MD_RE);
     assert.match(drift, EXTRA_EXTRA_MD_RE);
-  });
-});
-
-describe("findFileDrift", () => {
-  it("passes when the files match", () => {
-    const dir = tree("file-ok", { "dst.json": "{}\n", "src.json": "{}\n" });
-    assert.deepEqual(findFileDrift(join(dir, "src.json"), join(dir, "dst.json")), []);
-  });
-
-  it("reports a missing target", () => {
-    const dir = tree("file-missing", { "src.json": "{}\n" });
-    const drift = findFileDrift(join(dir, "src.json"), join(dir, "dst.json")).join("\n");
-    assert.match(drift, MISSING_DST_JSON_RE);
-  });
-
-  it("reports a changed target", () => {
-    const dir = tree("file-changed", { "dst.json": "old\n", "src.json": "new\n" });
-    const drift = findFileDrift(join(dir, "src.json"), join(dir, "dst.json")).join("\n");
-    assert.match(drift, CHANGED_DST_JSON_RE);
   });
 });
 

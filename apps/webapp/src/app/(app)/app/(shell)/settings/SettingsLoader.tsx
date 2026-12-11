@@ -3,6 +3,7 @@ import { getQueryClient } from "@/lib/query/client";
 import {
   fetchSettings,
   prefetchApiKeys,
+  prefetchCarddav,
   prefetchMcpConsents,
   prefetchMePerson,
   prefetchOAuthProviders,
@@ -20,6 +21,7 @@ export async function SettingsLoader() {
     prefetchTagsList(queryClient, SETTINGS_TAGS_PREVIEW),
     prefetchMePerson(queryClient, "small"),
     prefetchApiKeys(queryClient),
+    prefetchCarddav(queryClient),
     prefetchMcpConsents(queryClient),
     prefetchSubscription(queryClient),
     prefetchOAuthProviders(queryClient),

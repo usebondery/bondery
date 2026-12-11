@@ -2,17 +2,17 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
-import {
-  DescribedSelect,
-  type DescribedSelectOption,
-  errorNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { Alert, Button, Group, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAlertTriangle, IconCheck, IconX } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LoginBrandShell } from "@/components/auth/LoginBrandShell";
+import {
+  SearchableOptionSelect,
+  type SearchableOptionSelectOption,
+} from "@/components/shared/SearchableOptionSelect";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { buildOAuthLoginHref } from "@/lib/auth/magic-link-urls";
 import type { McpAccessLevel } from "@/lib/auth/mcp-access";
@@ -29,7 +29,7 @@ import { buildSignedOAuthQuery } from "@/lib/auth/signedOAuthQuery";
 import { useOAuthConsentTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 
-const TRAILING_SLASHES = /\/+$/;
+const TRAILING_SLASHES = /\/+$/u;
 
 type OAuthConsentRedirectPayload = {
   redirect_to?: string;
@@ -142,7 +142,7 @@ export function OAuthConsentClient({
   const oauthQuery = buildSignedOAuthQuery(searchParams.toString()) ?? "";
   const requestedScopes = authDetails ? splitScopes(authDetails.scope) : [];
   const canOfferWrite = requestedScopes.includes("mcp:write");
-  const permissionOptions: DescribedSelectOption[] = [];
+  const permissionOptions: SearchableOptionSelectOption[] = [];
   for (const option of mcpAccessOptions({
     fullDescription: t("PermissionFullDescription"),
     fullLabel: t("PermissionFullLabel"),
@@ -313,6 +313,37 @@ export function OAuthConsentClient({
   const scopes = requestedScopes;
   const { hostname, name: displayName } = authDetails.client;
 
+  const resolveValue = () => {
+    if (authDetails.isMcp) {
+      return (
+        <SearchableOptionSelect
+          disabled={submitting}
+          label={t("PermissionLabel")}
+          onChange={(value) => setPermission(value === "full" ? "full" : "read")}
+          options={permissionOptions}
+          value={permission}
+        />
+      );
+    }
+    if (scopes.length > 0) {
+      return (
+        <Stack gap="xs">
+          <Text fw={500} size="sm">
+            {t("RequestedPermissions")}
+          </Text>
+          {scopes.map((scope) => (
+            <Group gap="sm" key={scope} wrap="nowrap">
+              <ThemeIcon color="branding-primary" radius="xl" size={20} variant="light">
+                <IconCheck size={12} />
+              </ThemeIcon>
+              <Text size="sm">{t(`Scopes.${scope}`, { defaultValue: scope })}</Text>
+            </Group>
+          ))}
+        </Stack>
+      );
+    }
+    return null;
+  };
   return (
     <LoginBrandShell leftContent="userKey" websiteUrl={websiteUrl}>
       <Stack gap="lg">
@@ -336,30 +367,7 @@ export function OAuthConsentClient({
           </Alert>
         ) : null}
 
-        {authDetails.isMcp ? (
-          <DescribedSelect
-            allowDeselect={false}
-            data={permissionOptions}
-            disabled={submitting}
-            label={t("PermissionLabel")}
-            onChange={(value) => setPermission(value === "full" ? "full" : "read")}
-            value={permission}
-          />
-        ) : scopes.length > 0 ? (
-          <Stack gap="xs">
-            <Text fw={500} size="sm">
-              {t("RequestedPermissions")}
-            </Text>
-            {scopes.map((scope) => (
-              <Group gap="sm" key={scope} wrap="nowrap">
-                <ThemeIcon color="branding-primary" radius="xl" size={20} variant="light">
-                  <IconCheck size={12} />
-                </ThemeIcon>
-                <Text size="sm">{t(`Scopes.${scope}`, { defaultValue: scope })}</Text>
-              </Group>
-            ))}
-          </Stack>
-        ) : null}
+        {resolveValue()}
 
         <Group grow>
           <Button

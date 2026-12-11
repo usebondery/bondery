@@ -14,6 +14,7 @@ import {
   IDEMPOTENCY_EXEMPT_ROUTES,
   IDEMPOTENCY_REPLAYED_HEADER,
 } from "../lib/platform/idempotency-policy.js";
+import { availableFeatureSnapshot } from "./feature-snapshot.js";
 import {
   createApp,
   installMemoryStore,
@@ -25,7 +26,7 @@ import {
   waitFor,
 } from "./idempotency-test-helpers.js";
 
-const TRAILING_SLASH_PATTERN = /\/$/;
+const TRAILING_SLASH_PATTERN = /\/$/u;
 
 describe("idempotency hook", { concurrency: false }, () => {
   before(() => {
@@ -206,6 +207,9 @@ describe("idempotency route allowlist", { concurrency: false }, () => {
     await app.register(fastifyZodOpenApiPlugin, { documentOpts: { openapi: "3.0.3" } });
     app.setValidatorCompiler(validatorCompiler);
     app.setSerializerCompiler(serializerCompiler);
+    // Chat belongs to the `ai-chat` feature, so its routes sit behind the shared gate and the
+    // gate reads this snapshot on every request.
+    app.decorate("features", availableFeatureSnapshot());
     app.addHook("onRoute", (routeOptions) => {
       const methods = Array.isArray(routeOptions.method)
         ? routeOptions.method
@@ -242,6 +246,7 @@ describe("idempotency route allowlist", { concurrency: false }, () => {
     await app.register(fastifyZodOpenApiPlugin, { documentOpts: { openapi: "3.0.3" } });
     app.setValidatorCompiler(validatorCompiler);
     app.setSerializerCompiler(serializerCompiler);
+    app.decorate("features", availableFeatureSnapshot());
     app.decorateRequest("authUser", null);
     app.addHook("onRequest", async (request) => {
       request.authUser = { email: "ada@example.com", id: USER_ID };

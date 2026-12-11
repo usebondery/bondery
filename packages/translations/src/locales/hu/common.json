@@ -23,6 +23,7 @@
     "retry": "Újra",
     "save": "Mentés",
     "saveChanges": "Változtatások mentése",
+    "search": "Keresés…",
     "select": "Kijelölés",
     "viewContacts": "Kapcsolatok megtekintése",
     "viewMergedContact": "Összevont kapcsolat megtekintése"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Nem, mégse",
     "yesDelete": "Igen, törlöm"
+  },
+  "dates": {
+    "withoutYear": "Évszám nélkül",
+    "withoutYearHint": "Elrejti az évet az ismétlődő dátumoknál, például a születésnapoknál"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "A függő előfizetés mentése nem sikerült.",
       "billing_subscription_upsert_failed": "Az előfizetés frissítése nem sikerült.",
       "billing_user_lookup_failed": "A számlázási felhasználó lekérdezése nem sikerült.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "A csevegési munkamenet frissítése nem sikerült.",
       "chat_quota_exceeded": "Elérted a csevegési kvótát.",
       "chat_session_failed_to_create_session": "A csevegési munkamenet létrehozása nem sikerült.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "A profilkapcsolat betöltése nem sikerült.",
       "failed_to_process_webhook": "A webhook feldolgozása nem sikerült.",
       "failed_to_render_or_send_feedback_email_": "A visszajelzési e-mail előállítása vagy küldése nem sikerült.",
+      "feature_unavailable": "Ez a funkció ezen a szerveren nem érhető el.",
       "group": "Érvénytelen kérés a csoporttagok eltávolításához.",
       "group_add_contacts_invalid_body": "Érvénytelen kérés kapcsolatok csoporthoz adásához.",
       "group_failed": "A csoport művelet nem sikerült.",
@@ -122,10 +130,14 @@
       "import": "A vCard importálása nem sikerült.",
       "import_bondery_failed": "Az import nem fejeződött be. Próbáld újra.",
       "import_bondery_invalid": "Ez nem érvényes Bondery-export. Tölts le egyet a Beállításokban, majd próbáld újra.",
+      "import_csv_unrecognized": "Ez a CSV-fájl nem olyan Outlook-névjegyek exportja, amelyet a Bondery el tud olvasni. Az Outlook webes verziójában nyisd meg a „Személyek” menüpontot, kattints a „Névjegyek exportálása” gombra, majd töltsd fel azt a fájlt.",
       "import_failed": "Az import nem sikerült.",
+      "import_file_invalid": "Nem tudtuk beolvasni ezt a fájlt. Exportáld újra a névjegyeidet, majd töltsd fel az új fájlt.",
+      "import_file_kinds_mixed": "Egyszerre csak egyféle fájlt tölts fel. A vCard-fájlokat és a CSV-fájlokat külön importáld.",
       "import_instagram_failed": "Az Instagram-import nem sikerült.",
       "import_linkedin_failed": "A LinkedIn-import nem sikerült.",
-      "import_vcard_failed": "A vCard importálása nem sikerült.",
+      "import_row_limit_exceeded": "Ez a CSV-fájl több mint 20 000 sort tartalmaz. Oszd fel kisebb fájlokra, majd importáld őket egyenként.",
+      "import_vcard_failed": "Az import nem fejeződött be. Próbáld újra.",
       "important": "Ilyen fontos dátum már van.",
       "important_date_duplicate": "Ilyen fontos dátum már van.",
       "interaction": "Az interakció frissítése nem sikerült.",
@@ -142,11 +154,11 @@
       "invalid": "Érvénytelen API-kulcs.",
       "invalid_api_key": "Érvénytelen API-kulcs.",
       "jwt": "A JWT-aláírás nincs megfelelően beállítva.",
+      "license_required": "Ehhez a funkcióhoz licenc szükséges ezen a szerveren.",
       "merge": "Az egyesítési javaslat nem található.",
       "merge_recommendation_id_required": "Az egyesítési javaslat azonosítója kötelező.",
       "merge_recommendation_not_found": "Az egyesítési javaslat nem található.",
       "not_found": "A keresett elem nem található.",
-      "oauth_provider_not_configured": "Ez a bejelentkezési mód nem érhető el ezen a példányon.",
       "onboarding": "A bevezetés import-követésének frissítése nem sikerült.",
       "onboarding_failed_to_complete_onboarding": "A bevezetés befejezése nem sikerült.",
       "onboarding_failed_to_dismiss_getting_started": "Az első lépések elrejtése nem sikerült.",
@@ -182,6 +194,7 @@
       "tag_failed": "A címke művelet nem sikerült.",
       "tag_label_exists": "Ilyen nevű címke már van.",
       "tag_not_found": "A címke nem található.",
+      "upstream_provider_error": "Egy kapcsolódó szolgáltatás nem válaszolt. Próbáld újra hamarosan.",
       "user": "A felhasználó keresése nem sikerült.",
       "user_lookup_failed": "A felhasználó keresése nem sikerült.",
       "validation_error": "Néhány megadott adat érvénytelen.",

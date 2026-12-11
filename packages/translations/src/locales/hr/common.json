@@ -23,6 +23,7 @@
     "retry": "Pokušati ponovno",
     "save": "Spremiti",
     "saveChanges": "Spremiti promjene",
+    "search": "Pretraži…",
     "select": "Odabrati",
     "viewContacts": "Prikaži kontakte",
     "viewMergedContact": "Prikaži spojeni kontakt"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Ne, odustati",
     "yesDelete": "Da, izbrisati"
+  },
+  "dates": {
+    "withoutYear": "Bez godine",
+    "withoutYearHint": "Prikriva godinu za ponavljajuće datume poput rođendana"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Spremanje pretplate na čekanju nije uspjelo.",
       "billing_subscription_upsert_failed": "Ažuriranje pretplate nije uspjelo.",
       "billing_user_lookup_failed": "Pretraga korisnika za naplatu nije uspjelo.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Ažuriranje sesije chata nije uspjelo.",
       "chat_quota_exceeded": "Prekoračena je kvota chata.",
       "chat_session_failed_to_create_session": "Stvaranje sesije chata nije uspjelo.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Učitavanje kontakta profila nije uspjelo.",
       "failed_to_process_webhook": "Obrada webhooka nije uspjela.",
       "failed_to_render_or_send_feedback_email_": "Priprema ili slanje e-pošte s povratnom informacijom nije uspjelo.",
+      "feature_unavailable": "Ova značajka nije dostupna na ovom poslužitelju.",
       "group": "Nevaljano tijelo za uklanjanje članova grupe.",
       "group_add_contacts_invalid_body": "Nevaljano tijelo za dodavanje kontakata u grupu.",
       "group_failed": "Radnja s grupom nije uspjela.",
@@ -122,10 +130,14 @@
       "import": "Uvoz vCard-a nije uspio.",
       "import_bondery_failed": "Uvoz nije dovršen. Pokušaj ponovno.",
       "import_bondery_invalid": "Ovo nije valjan Bondery izvoz. Preuzmi ga u postavkama i pokušaj ponovno.",
+      "import_csv_unrecognized": "Ova CSV datoteka nije izvoz kontakata iz Outlooka koji Bondery može pročitati. U Outlooku na webu otvori Osobe, klikni Izvezi kontakte i učitaj tu datoteku.",
       "import_failed": "Uvoz nije uspio.",
+      "import_file_invalid": "Nismo mogli pročitati ovu datoteku. Ponovno izvezi svoje kontakte pa učitaj novu datoteku.",
+      "import_file_kinds_mixed": "Učitavaj samo jednu vrstu datoteke odjednom. Datoteke vCard i datoteke CSV uvezi zasebno.",
       "import_instagram_failed": "Uvoz s Instagrama nije uspio.",
       "import_linkedin_failed": "Uvoz s LinkedIna nije uspio.",
-      "import_vcard_failed": "Uvoz vCard-a nije uspio.",
+      "import_row_limit_exceeded": "Ova CSV datoteka ima više od 20.000 redaka. Podijeli je na manje datoteke pa ih uvezi jednu po jednu.",
+      "import_vcard_failed": "Uvoz nije dovršen. Pokušaj ponovno.",
       "important": "Taj važan datum već postoji.",
       "important_date_duplicate": "Taj važan datum već postoji.",
       "interaction": "Ažuriranje interakcije nije uspjelo.",
@@ -142,11 +154,11 @@
       "invalid": "API ključ nije valjan.",
       "invalid_api_key": "API ključ nije valjan.",
       "jwt": "Konfiguracija potpisa JWT-a nije ispravna.",
+      "license_required": "Ova značajka zahtijeva licencu na ovom poslužitelju.",
       "merge": "Preporuka za spajanje nije pronađena.",
       "merge_recommendation_id_required": "Potreban je ID preporuke za spajanje.",
       "merge_recommendation_not_found": "Preporuka za spajanje nije pronađena.",
       "not_found": "Nismo pronašli ono što tražiš.",
-      "oauth_provider_not_configured": "Ovaj način prijave nije dostupan na ovoj instanci.",
       "onboarding": "Ažuriranje koraka nakon uvoza nije uspjelo.",
       "onboarding_failed_to_complete_onboarding": "Dovršetak uvoda nije uspio.",
       "onboarding_failed_to_dismiss_getting_started": "Skrivanje uputa za početak nije uspjelo.",
@@ -182,6 +194,7 @@
       "tag_failed": "Radnja s oznakom nije uspjela.",
       "tag_label_exists": "Oznaka s tim imenom već postoji.",
       "tag_not_found": "Oznaka nije pronađena.",
+      "upstream_provider_error": "Povezana usluga nije odgovorila. Pokušaj uskoro ponovno.",
       "user": "Pretraga korisnika nije uspjela.",
       "user_lookup_failed": "Pretraga korisnika nije uspjela.",
       "validation_error": "Neki uneseni podaci nisu valjani.",

@@ -23,6 +23,7 @@
     "retry": "Skúsiť znova",
     "save": "Uložiť",
     "saveChanges": "Uložiť zmeny",
+    "search": "Vyhľadávanie…",
     "select": "Vybrať",
     "viewContacts": "Zobraziť kontakty",
     "viewMergedContact": "Zobraziť zlúčený kontakt"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Nie, zrušiť",
     "yesDelete": "Áno, zmazať"
+  },
+  "dates": {
+    "withoutYear": "Bez uvedenia roka",
+    "withoutYearHint": "Skryje rok pri opakujúcich sa dátumoch, ako sú narodeniny"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Nepodarilo sa uložiť čakajúce predplatné.",
       "billing_subscription_upsert_failed": "Predplatné sa nepodarilo uložiť.",
       "billing_user_lookup_failed": "Používateľa fakturácie sa nepodarilo nájsť.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Konverzačnú reláciu sa nepodarilo aktualizovať.",
       "chat_quota_exceeded": "Bol prekročený limit konverzácií.",
       "chat_session_failed_to_create_session": "Konverzačnú reláciu sa nepodarilo vytvoriť.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Profilový kontakt sa nepodarilo načítať.",
       "failed_to_process_webhook": "Webhook sa nepodarilo spracovať.",
       "failed_to_render_or_send_feedback_email_": "E-mail s odozvou sa nepodarilo pripraviť ani odoslať.",
+      "feature_unavailable": "Táto funkcia nie je na tomto serveri k dispozícii.",
       "group": "Neplatné dáta na odstránenie členov skupiny.",
       "group_add_contacts_invalid_body": "Neplatné dáta na pridanie kontaktov do skupiny.",
       "group_failed": "Operácia so skupinou zlyhala.",
@@ -122,10 +130,14 @@
       "import": "Import vCard zlyhal.",
       "import_bondery_failed": "Váš import sa nepodarilo dokončiť. Skúste to znova.",
       "import_bondery_invalid": "Toto nie je platný export z Bondery. Stiahnite ho v Nastaveniach a skúste to znova.",
+      "import_csv_unrecognized": "Tento súbor CSV nie je exportom kontaktov z Outlooku, ktorý Bondery dokáže prečítať. V Outlooku na webe otvorte časť Ľudia, kliknite na Exportovať kontakty a nahrajte tento súbor.",
       "import_failed": "Import zlyhal.",
+      "import_file_invalid": "Tento súbor sa nepodarilo prečítať. Exportujte svoje kontakty znova a potom nahrajte nový súbor.",
+      "import_file_kinds_mixed": "Nahrávajte vždy len jeden typ súboru. Súbory vCard a súbory CSV importujte samostatne.",
       "import_instagram_failed": "Import z Instagramu zlyhal.",
       "import_linkedin_failed": "Import z LinkedInu zlyhal.",
-      "import_vcard_failed": "Import vCard zlyhal.",
+      "import_row_limit_exceeded": "Tento súbor CSV obsahuje viac ako 20 000 riadkov. Rozdeľte ho na menšie súbory a potom ich importujte jeden po druhom.",
+      "import_vcard_failed": "Váš import sa nepodarilo dokončiť. Skúste to znova.",
       "important": "Dôležitý dátum je duplicitný.",
       "important_date_duplicate": "Dôležitý dátum je duplicitný.",
       "interaction": "Interakciu sa nepodarilo aktualizovať.",
@@ -142,11 +154,11 @@
       "invalid": "Neplatný API kľúč.",
       "invalid_api_key": "Neplatný API kľúč.",
       "jwt": "Podpis JWT nie je správne nakonfigurovaný.",
+      "license_required": "Táto funkcia vyžaduje licenciu na tomto serveri.",
       "merge": "Odporúčanie na zlúčenie sa nenašlo.",
       "merge_recommendation_id_required": "Vyžaduje sa ID odporúčania na zlúčenie.",
       "merge_recommendation_not_found": "Odporúčanie na zlúčenie sa nenašlo.",
       "not_found": "Požadovanú položku sa nepodarilo nájsť.",
-      "oauth_provider_not_configured": "Tento spôsob prihlásenia na tejto inštancii nie je k dispozícii.",
       "onboarding": "Nepodarilo sa aktualizovať stav importu.",
       "onboarding_failed_to_complete_onboarding": "Úvodný sprievodca sa nepodarilo dokončiť.",
       "onboarding_failed_to_dismiss_getting_started": "Nepodarilo sa skryť sekciu Začíname.",
@@ -182,6 +194,7 @@
       "tag_failed": "Operácia so štítkom zlyhala.",
       "tag_label_exists": "Štítok s týmto názvom už existuje.",
       "tag_not_found": "Štítok sa nenašiel.",
+      "upstream_provider_error": "Pripojená služba neodpovedala. Skúste to prosím o chvíľu znova.",
       "user": "Používateľa sa nepodarilo nájsť.",
       "user_lookup_failed": "Používateľa sa nepodarilo nájsť.",
       "validation_error": "Niektoré zadané údaje nie sú platné.",

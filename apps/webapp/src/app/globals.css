@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: var(--mantine-primary-color-filled);
+}
+
 /* ── Sidebar layout tokens ──────────────────────────────────────────────────
    Single source of truth for sidebar dimensions.
    The AppShell `navbar.width` prop still receives the raw numbers from

@@ -1,2 +1,2 @@
-export { socialHandleInputSchema, socialPlatformSchema } from "./schema.js";
-export type { SocialHandleInput, SocialPlatform } from "./types.js";
+export { socialHandleInputSchema, socialPlatformSchema } from "#entities/social/schema.js";
+export type { SocialHandleInput, SocialPlatform } from "#entities/social/types.js";

@@ -2,7 +2,7 @@
  * Bondery translations package — namespace-based i18n resources.
  */
 
-import "./i18next-catalog-augment.js";
+import "#i18next-catalog-augment.js";
 
 export {
   ALL_NAMESPACE_NAMES,

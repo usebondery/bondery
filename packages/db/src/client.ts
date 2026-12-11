@@ -1,9 +1,9 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
-import { pgConnectionConfig } from "./connection/database-tls.js";
-import { PrismaClient as BasePrismaClient } from "./generated/prisma/client.js";
-import { injectCreateIds } from "./inject-create-ids.js";
+import { pgConnectionConfig } from "#connection/database-tls.js";
+import { PrismaClient as BasePrismaClient } from "#generated/prisma/client.js";
+import { injectCreateIds } from "#inject-create-ids.js";
 
 const globalForPrisma = globalThis as unknown as {
   pool?: Pool;
@@ -104,4 +104,4 @@ export function resetPrismaForTests(): void {
   globalForPrisma.pool = undefined;
 }
 
-export type { PrismaClient as BasePrismaClient } from "./generated/prisma/client.js";
+export type { PrismaClient as BasePrismaClient } from "#generated/prisma/client.js";

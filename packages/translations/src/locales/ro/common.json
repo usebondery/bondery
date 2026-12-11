@@ -23,6 +23,7 @@
     "retry": "Reîncerca",
     "save": "Salva",
     "saveChanges": "Salva modificările",
+    "search": "Căutare…",
     "select": "Selecta",
     "viewContacts": "Vezi contactele",
     "viewMergedContact": "Vezi contactul unificat"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Nu, anula",
     "yesDelete": "Da, șterge"
+  },
+  "dates": {
+    "withoutYear": "Fără an",
+    "withoutYearHint": "Ascunde anul pentru datele recurente, cum ar fi zilele de naștere"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Nu s-a putut salva abonamentul în așteptare.",
       "billing_subscription_upsert_failed": "Nu s-a putut salva abonamentul.",
       "billing_user_lookup_failed": "Nu s-a putut găsi utilizatorul pentru facturare.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Nu s-a putut actualiza sesiunea de chat.",
       "chat_quota_exceeded": "Cota de chat a fost depășită.",
       "chat_session_failed_to_create_session": "Nu s-a putut crea sesiunea de chat.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Nu s-a putut încărca contactul de profil.",
       "failed_to_process_webhook": "Nu s-a putut procesa webhook-ul.",
       "failed_to_render_or_send_feedback_email_": "Nu s-a putut trimite e-mailul de feedback.",
+      "feature_unavailable": "Această funcție nu este disponibilă pe acest server.",
       "group": "Corpul cererii de eliminare membri grup este nevalid.",
       "group_add_contacts_invalid_body": "Corpul cererii de adăugare contacte în grup este nevalid.",
       "group_failed": "Eșec la grup.",
@@ -122,10 +130,14 @@
       "import": "Eșec la importul vCard.",
       "import_bondery_failed": "Importul tău nu s-a terminat. Încearcă din nou.",
       "import_bondery_invalid": "Fișierul nu este un export Bondery valid. Descarcă unul din Setări, apoi încearcă din nou.",
+      "import_csv_unrecognized": "Acest fișier CSV nu este un export de contacte din Outlook pe care Bondery îl poate citi. În Outlook pe web, deschide „Persoane”, fă clic pe „Exportă contactele” și încarcă fișierul respectiv.",
       "import_failed": "Eșec la import.",
+      "import_file_invalid": "Nu am putut citi acest fișier. Exportă din nou contactele, apoi încarcă fișierul nou.",
+      "import_file_kinds_mixed": "Încarcă un singur tip de fișier odată. Importă separat fișierele vCard și fișierele CSV.",
       "import_instagram_failed": "Eșec la importul Instagram.",
       "import_linkedin_failed": "Eșec la importul LinkedIn.",
-      "import_vcard_failed": "Eșec la importul vCard.",
+      "import_row_limit_exceeded": "Acest fișier CSV are peste 20.000 de rânduri. Împarte-l în fișiere mai mici, apoi importă-le unul câte unul.",
+      "import_vcard_failed": "Importul tău nu s-a terminat. Încearcă din nou.",
       "important": "Dată importantă duplicată.",
       "important_date_duplicate": "Dată importantă duplicată.",
       "interaction": "Nu s-a putut actualiza interacțiunea.",
@@ -142,11 +154,11 @@
       "invalid": "Cheie API nevalidă.",
       "invalid_api_key": "Cheie API nevalidă.",
       "jwt": "Configurare semnătură JWT incorectă.",
+      "license_required": "Această funcție necesită o licență pe acest server.",
       "merge": "Recomandare de unire negăsită.",
       "merge_recommendation_id_required": "ID recomandare unire obligatoriu.",
       "merge_recommendation_not_found": "Recomandare de unire negăsită.",
       "not_found": "Nu am găsit ce cauți.",
-      "oauth_provider_not_configured": "Această metodă de conectare nu este disponibilă pe această instanță.",
       "onboarding": "Nu s-a putut actualiza urmărirea importului.",
       "onboarding_failed_to_complete_onboarding": "Nu s-a putut finaliza integrarea.",
       "onboarding_failed_to_dismiss_getting_started": "Nu s-a putut ascunde ghidul de început.",
@@ -182,6 +194,7 @@
       "tag_failed": "Eșec la etichetă.",
       "tag_label_exists": "Există deja o etichetă cu acest nume.",
       "tag_not_found": "Etichetă negăsită.",
+      "upstream_provider_error": "Un serviciu conectat nu a răspuns. Încearcă din nou curând.",
       "user": "Nu s-a putut găsi utilizatorul.",
       "user_lookup_failed": "Nu s-a putut găsi utilizatorul.",
       "validation_error": "Unele informații introduse nu sunt valide.",

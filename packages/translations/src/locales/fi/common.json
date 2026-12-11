@@ -23,6 +23,7 @@
     "retry": "Yritä uudelleen",
     "save": "Tallenna",
     "saveChanges": "Tallenna muutokset",
+    "search": "Haku…",
     "select": "Valitse",
     "viewContacts": "Näytä yhteystiedot",
     "viewMergedContact": "Näytä yhdistetty yhteystieto"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Ei, peruuta",
     "yesDelete": "Kyllä, poista"
+  },
+  "dates": {
+    "withoutYear": "Ilman vuosilukua",
+    "withoutYearHint": "Piilottaa vuoden toistuvissa päivämäärissä, kuten syntymäpäivissä"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Odotettavan tilauksen tallennus epäonnistui.",
       "billing_subscription_upsert_failed": "Tilauksen tallennus epäonnistui.",
       "billing_user_lookup_failed": "Laskutuksen käyttäjän haku epäonnistui.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Chattikeskuksen päivitys epäonnistui.",
       "chat_quota_exceeded": "Chat-kiintiö ylittyi.",
       "chat_session_failed_to_create_session": "Chattikeskuksen luonti epäonnistui.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Profiiliyhteystiedon lataus epäonnistui.",
       "failed_to_process_webhook": "Webhookin käsittely epäonnistui.",
       "failed_to_render_or_send_feedback_email_": "Palautesähköpostin muodostus tai lähetys epäonnistui.",
+      "feature_unavailable": "Tämä ominaisuus ei ole käytettävissä tällä palvelimella.",
       "group": "Ryhmän jäsenten poistopyyntö on virheellinen.",
       "group_add_contacts_invalid_body": "Yhteystietojen lisäys ryhmään epäonnistui pyynnön vuoksi.",
       "group_failed": "Ryhmä epäonnistui.",
@@ -122,10 +130,14 @@
       "import": "vCard-tuonti epäonnistui.",
       "import_bondery_failed": "Tuonti ei valmistunut. Yritä uudelleen.",
       "import_bondery_invalid": "Tämä ei ole kelvollinen Bondery-vienti. Lataa sellainen Asetuksista ja yritä uudelleen.",
+      "import_csv_unrecognized": "Tämä CSV-tiedosto ei ole Outlookin yhteystietojen vienti, jonka Bondery pystyy lukemaan. Avaa Outlook verkossa, siirry kohtaan Ihmiset, napsauta Vie yhteystiedot ja lataa tämä tiedosto.",
       "import_failed": "Tuonti epäonnistui.",
+      "import_file_invalid": "Emme voineet lukea tätä tiedostoa. Vie yhteystietosi uudelleen ja lataa sitten uusi tiedosto.",
+      "import_file_kinds_mixed": "Lataa vain yhdenlaisia tiedostoja kerrallaan. Tuo vCard-tiedostot ja CSV-tiedostot erikseen.",
       "import_instagram_failed": "Instagram-tuonti epäonnistui.",
       "import_linkedin_failed": "LinkedIn-tuonti epäonnistui.",
-      "import_vcard_failed": "vCard-tuonti epäonnistui.",
+      "import_row_limit_exceeded": "Tässä CSV-tiedostossa on yli 20 000 riviä. Jaa se pienempiin tiedostoihin ja tuo ne sitten yksi kerrallaan.",
+      "import_vcard_failed": "Tuonti ei valmistunut. Yritä uudelleen.",
       "important": "Tärkeä päivämäärä on jo olemassa.",
       "important_date_duplicate": "Tärkeä päivämäärä on jo olemassa.",
       "interaction": "Vuorovaikutuksen päivitys epäonnistui.",
@@ -142,11 +154,11 @@
       "invalid": "API-avain on virheellinen.",
       "invalid_api_key": "API-avain on virheellinen.",
       "jwt": "JWT-allekirjoitus on määritetty väärin.",
+      "license_required": "Tämä ominaisuus vaatii lisenssin tällä palvelimella.",
       "merge": "Yhdistämisehdotusta ei löydy.",
       "merge_recommendation_id_required": "Yhdistämisehdotuksen tunniste vaaditaan.",
       "merge_recommendation_not_found": "Yhdistämisehdotusta ei löydy.",
       "not_found": "Hakemaasi ei löydy.",
-      "oauth_provider_not_configured": "Tämä kirjautumistapa ei ole käytössä tällä instanssilla.",
       "onboarding": "Tuonnin seurannan päivitys epäonnistui.",
       "onboarding_failed_to_complete_onboarding": "Perehdytyksen viimeistely epäonnistui.",
       "onboarding_failed_to_dismiss_getting_started": "Aloitusohjeen piilotus epäonnistui.",
@@ -182,6 +194,7 @@
       "tag_failed": "Tunniste epäonnistui.",
       "tag_label_exists": "Tämän niminen tunniste on jo olemassa.",
       "tag_not_found": "Tunnistetta ei löydy.",
+      "upstream_provider_error": "Yhdistetty palvelu ei vastannut. Yritä uudelleen hetken kuluttua.",
       "user": "Käyttäjän haku epäonnistui.",
       "user_lookup_failed": "Käyttäjän haku epäonnistui.",
       "validation_error": "Jotkin antamasi tiedot ovat virheellisiä.",

@@ -1,6 +1,6 @@
 /**
  * Tool-neutral setup for a fresh git worktree or clone. Orca (`orca.yaml`), Cursor
- * (`.cursor/worktrees.json`), Claude Code (SessionStart hook in `.claude/settings.json`), VS Code
+ * (`.cursor/worktrees.json`), Claude Code (SessionStart in `.agents/hooks/hooks.json`), VS Code
  * (folder-open task) and a plain terminal (`pnpm run setup:worktree`) all call this one script.
  *
  * Flags:
@@ -10,7 +10,7 @@
  * Env files are gitignored, so a fresh worktree starts without any. This script:
  *   1. installs dependencies
  *   2. seeds root `.env.local` from the primary checkout (keeps locally invented secrets)
- *   3. pulls the shared secrets from Infisical over it (`pnpm run env:pull`)
+ *   3. pulls the shared secrets from Infisical over it (`pnpm run env:pull` and `pnpm run env:pull:dev`)
  *   4. generates the per-app env files (`pnpm run env`)
  *   5. ensures a CodeGraph index — copies from the primary checkout when one exists, otherwise
  *      runs `codegraph init --yes` on the primary (or this checkout when it is the primary)
@@ -28,6 +28,24 @@ import { backup, DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 
 import { seedPlaneMcpEnv } from "./plane-mcp-env.mjs";
+
+const DEEPL_KEY_REL = ".agents/tools/deepl.env.local";
+
+/**
+ * Copies the gitignored DeepL key file from the primary checkout when this worktree has none.
+ * `env:pull:dev` fills it from Infisical afterwards when the CLI is logged in, so this only
+ * matters without it.
+ */
+function seedDeeplKey(repoRoot, primaryRoot) {
+  const target = join(repoRoot, DEEPL_KEY_REL);
+  const source = primaryRoot ? join(primaryRoot, DEEPL_KEY_REL) : null;
+  if (existsSync(target) || !source || source === target || !existsSync(source)) {
+    return;
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(source, target);
+  console.log(`Copied ${DEEPL_KEY_REL} from ${primaryRoot}`);
+}
 
 async function main() {
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -176,6 +194,9 @@ async function main() {
   step("Seed Plane MCP env");
   seedPlaneMcpEnv(repoRoot, primaryRoot);
 
+  step("Seed DeepL key");
+  seedDeeplKey(repoRoot, primaryRoot);
+
   /**
    * Keys the developer sets for local dev that Infisical holds production values for. env:pull would
    * overwrite them (the real SMTP host breaks the API's Mailpit-only dev check and could send real
@@ -190,7 +211,7 @@ async function main() {
     const text = readFileSync(targetEnv, "utf-8");
     const values = {};
     for (const key of LOCAL_ONLY_KEYS) {
-      const match = text.match(new RegExp(`^${key}=(.*)$`, "m"));
+      const match = text.match(new RegExp(`^${key}=(.*)$`, "mu"));
       if (match) {
         values[key] = match[1];
       }
@@ -204,7 +225,7 @@ async function main() {
     }
     let text = readFileSync(targetEnv, "utf-8");
     for (const [key, value] of Object.entries(values)) {
-      text = text.replace(new RegExp(`^${key}=.*$`, "m"), () => `${key}=${value}`);
+      text = text.replace(new RegExp(`^${key}=.*$`, "mu"), () => `${key}=${value}`);
     }
     writeFileSync(targetEnv, text);
     console.log(`Kept local values for ${Object.keys(values).join(", ")}`);
@@ -217,6 +238,9 @@ async function main() {
   }
 
   restoreLocalOnlyValues(localOnlyValues);
+
+  step("Pull dev secrets from Infisical");
+  run("pnpm", ["run", "env:pull:dev"], { optional: true });
 
   step("Generate per-app env files");
   run("pnpm", ["run", "env"], { optional: true });

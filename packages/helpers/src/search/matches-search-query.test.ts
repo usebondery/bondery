@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { matchesSearchQuery } from "./matches-search-query.js";
+import { matchesSearchQuery } from "#search/matches-search-query.js";
 
 describe("matchesSearchQuery", () => {
   it("matches substring and country names", () => {

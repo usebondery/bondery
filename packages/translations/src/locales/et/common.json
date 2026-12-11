@@ -23,6 +23,7 @@
     "retry": "Proovi uuesti",
     "save": "Salvesta",
     "saveChanges": "Salvesta muudatused",
+    "search": "Otsi…",
     "select": "Vali",
     "viewContacts": "Vaata kontakte",
     "viewMergedContact": "Vaata ühendatud kontakti"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Ei, tühista",
     "yesDelete": "Jah, kustuta"
+  },
+  "dates": {
+    "withoutYear": "Ilma aastanumbrita",
+    "withoutYearHint": "Peidab aasta korduvate kuupäevade puhul, nagu sünnipäevad"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Ootel tellimuse salvestamine ei õnnestunud.",
       "billing_subscription_upsert_failed": "Tellimuse uuendamine ei õnnestunud.",
       "billing_user_lookup_failed": "Arvelduskasutaja otsimine ei õnnestunud.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Vestluse sessiooni uuendamine ei õnnestunud.",
       "chat_quota_exceeded": "Oled jõudnud vestluslimiidini.",
       "chat_session_failed_to_create_session": "Vestluse sessiooni loomine ei õnnestunud.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Profiilikontakti laadimine ei õnnestunud.",
       "failed_to_process_webhook": "Webhooki töötlemine ei õnnestunud.",
       "failed_to_render_or_send_feedback_email_": "Tagasisideme e-kirja koostamine või saatmine ei õnnestunud.",
+      "feature_unavailable": "See funktsioon ei ole sellel serveril saadaval.",
       "group": "Vigane päring grupiliikmete eemaldamiseks.",
       "group_add_contacts_invalid_body": "Vigane päring kontaktide gruppi lisamiseks.",
       "group_failed": "Grupi toiming ei õnnestunud.",
@@ -122,10 +130,14 @@
       "import": "vCardi importimine ei õnnestunud.",
       "import_bondery_failed": "Import ei lõppenud. Proovi uuesti.",
       "import_bondery_invalid": "See pole kehtiv Bondery eksport. Laadi üks alla Seadetest ja proovi uuesti.",
+      "import_csv_unrecognized": "See CSV-fail ei ole Outlooki kontaktide eksport, mida Bondery suudab lugeda. Ava Outlookis veebis jaotis „Inimesed”, klõpsa nuppu „Ekspordi kontaktid” ja laadi see fail üles.",
       "import_failed": "Importimine ei õnnestunud.",
+      "import_file_invalid": "Me ei suutnud seda faili lugeda. Ekspordi oma kontaktid uuesti ja laadi seejärel uus fail üles.",
+      "import_file_kinds_mixed": "Laadi üles korraga ainult üht liiki faile. Impordi vCard-failid ja CSV-failid eraldi.",
       "import_instagram_failed": "Instagrami import ei õnnestunud.",
       "import_linkedin_failed": "LinkedIni import ei õnnestunud.",
-      "import_vcard_failed": "vCardi importimine ei õnnestunud.",
+      "import_row_limit_exceeded": "Selles CSV-failis on üle 20 000 rea. Jaga see väiksemateks failideks ja impordi need seejärel ükshaaval.",
+      "import_vcard_failed": "Import ei lõppenud. Proovi uuesti.",
       "important": "Selline oluline kuupäev on juba olemas.",
       "important_date_duplicate": "Selline oluline kuupäev on juba olemas.",
       "interaction": "Suhtluse uuendamine ei õnnestunud.",
@@ -142,11 +154,11 @@
       "invalid": "Vigane API-võti.",
       "invalid_api_key": "Vigane API-võti.",
       "jwt": "JWT allkirjastamine pole õigesti seadistatud.",
+      "license_required": "Selle funktsiooni kasutamiseks on vaja litsentsi sellel serveril.",
       "merge": "Ühendamise soovitust ei leitud.",
       "merge_recommendation_id_required": "Ühendamise soovituse ID on kohustuslik.",
       "merge_recommendation_not_found": "Ühendamise soovitust ei leitud.",
       "not_found": "Otsitavat ei leitud.",
-      "oauth_provider_not_configured": "See sisselogimisviis pole selles keskkonnas saadaval.",
       "onboarding": "Sissejuhatuse impordi järeltegevuse uuendamine ei õnnestunud.",
       "onboarding_failed_to_complete_onboarding": "Sissejuhatuse lõpetamine ei õnnestunud.",
       "onboarding_failed_to_dismiss_getting_started": "Alustamise juhendi peitmine ei õnnestunud.",
@@ -182,6 +194,7 @@
       "tag_failed": "Sildi toiming ei õnnestunud.",
       "tag_label_exists": "Sellise nimega silt on juba olemas.",
       "tag_not_found": "Silti ei leitud.",
+      "upstream_provider_error": "Ühendatud teenus ei vastanud. Proovi peagi uuesti.",
       "user": "Kasutaja otsimine ei õnnestunud.",
       "user_lookup_failed": "Kasutaja otsimine ei õnnestunud.",
       "validation_error": "Mõni sisestatud andme on vigane.",

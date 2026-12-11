@@ -1,5 +1,5 @@
-import type { ContactPreview } from "../contact/types.js";
-import type { ImportantDate, ImportantDateType } from "../important-date/types.js";
+import type { ContactPreview } from "#entities/contact/types.js";
+import type { ImportantDate, ImportantDateType } from "#entities/important-date/types.js";
 
 export interface UpcomingReminder {
   importantDate: ImportantDate;

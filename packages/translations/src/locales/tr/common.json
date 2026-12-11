@@ -23,6 +23,7 @@
     "retry": "Yeniden dene",
     "save": "Kaydet",
     "saveChanges": "Değişiklikleri kaydet",
+    "search": "Ara…",
     "select": "Seç",
     "viewContacts": "Kişileri görüntüle",
     "viewMergedContact": "Birleştirilen kişiyi görüntüle"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Hayır, iptal",
     "yesDelete": "Evet, sil"
+  },
+  "dates": {
+    "withoutYear": "Yıl belirtmeyin",
+    "withoutYearHint": "Doğum günleri gibi tekrarlanan tarihlerde yılı gizler"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Bekleyen abonelik kaydedilemedi.",
       "billing_subscription_upsert_failed": "Abonelik güncellenemedi.",
       "billing_user_lookup_failed": "Faturalama kullanıcısı aranamadı.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Sohbet oturumu güncellenemedi.",
       "chat_quota_exceeded": "Sohbet kotasına ulaştın.",
       "chat_session_failed_to_create_session": "Sohbet oturumu oluşturulamadı.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Profil kişisi yüklenemedi.",
       "failed_to_process_webhook": "Webhook işlenemedi.",
       "failed_to_render_or_send_feedback_email_": "Geri bildirim e-postası oluşturulamadı veya gönderilemedi.",
+      "feature_unavailable": "Bu özellik bu sunucuda mevcut değildir.",
       "group": "Grup üyelerini kaldırma isteği geçersiz.",
       "group_add_contacts_invalid_body": "Gruba kişi ekleme isteği geçersiz.",
       "group_failed": "Grup işlemi başarısız.",
@@ -122,10 +130,14 @@
       "import": "vCard içe aktarılamadı.",
       "import_bondery_failed": "İçe aktarma tamamlanamadı. Yeniden dene.",
       "import_bondery_invalid": "Bu geçerli bir Bondery dışa aktarması değil. Ayarlar’dan bir tane indir, sonra yeniden dene.",
+      "import_csv_unrecognized": "Bu CSV dosyası, Bondery'nin okuyabileceği bir Outlook kişi dışa aktarma dosyası değil. Web üzerinde Outlook'ta Kişiler bölümünü aç, \"Kişileri dışa aktar\" seçeneğine tıkla ve bu dosyayı yükle.",
       "import_failed": "İçe aktarma başarısız.",
+      "import_file_invalid": "Bu dosyayı okuyamadık. Kişilerini yeniden dışa aktar, sonra yeni dosyayı yükle.",
+      "import_file_kinds_mixed": "Aynı anda yalnızca tek tür dosya yükle. vCard dosyalarını ve CSV dosyalarını ayrı ayrı içe aktar.",
       "import_instagram_failed": "Instagram içe aktarılamadı.",
       "import_linkedin_failed": "LinkedIn içe aktarılamadı.",
-      "import_vcard_failed": "vCard içe aktarılamadı.",
+      "import_row_limit_exceeded": "Bu CSV dosyasında 20.000'den fazla satır var. Dosyayı daha küçük dosyalara böl, sonra tek tek içe aktar.",
+      "import_vcard_failed": "İçe aktarma tamamlanamadı. Yeniden dene.",
       "important": "Bu önemli tarih zaten var.",
       "important_date_duplicate": "Bu önemli tarih zaten var.",
       "interaction": "Etkileşim güncellenemedi.",
@@ -142,11 +154,11 @@
       "invalid": "Geçersiz API anahtarı.",
       "invalid_api_key": "Geçersiz API anahtarı.",
       "jwt": "JWT imzalama yanlış yapılandırılmış.",
+      "license_required": "Bu özelliğin bu sunucuda bir lisansa ihtiyacı vardır.",
       "merge": "Birleştirme önerisi bulunamadı.",
       "merge_recommendation_id_required": "Birleştirme önerisi kimliği gerekli.",
       "merge_recommendation_not_found": "Birleştirme önerisi bulunamadı.",
       "not_found": "Aradığın şeyi bulamadık.",
-      "oauth_provider_not_configured": "Bu oturum açma yöntemi bu örnekte kullanılamıyor.",
       "onboarding": "Başlangıç içe aktarma takibi güncellenemedi.",
       "onboarding_failed_to_complete_onboarding": "Başlangıç tamamlanamadı.",
       "onboarding_failed_to_dismiss_getting_started": "Başlarken bölümü gizlenemedi.",
@@ -182,6 +194,7 @@
       "tag_failed": "Etiket işlemi başarısız.",
       "tag_label_exists": "Bu adla bir etiket zaten var.",
       "tag_not_found": "Etiket bulunamadı.",
+      "upstream_provider_error": "Bağlı bir hizmet yanıt vermedi. Biraz sonra tekrar dene.",
       "user": "Kullanıcı aranamadı.",
       "user_lookup_failed": "Kullanıcı aranamadı.",
       "validation_error": "Girdiğin bilgilerin bir kısmı geçersiz.",

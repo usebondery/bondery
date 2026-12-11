@@ -1,10 +1,14 @@
-import { API_ROUTES } from "../globals/paths.js";
+import { isFeatureSwitchedOn } from "#features/resolve.js";
+import { API_ROUTES } from "#globals/paths.js";
 
-/** Env keys that control the CSP report URL. */
-export interface CspReportEnv {
+/**
+ * Env keys that control the CSP report URL. A type and not an interface, so any env-shaped
+ * object reaches the registry, which reads an index-signature source.
+ */
+export type CspReportEnv = {
   BONDERY_PUBLIC_API_URL?: string;
   BONDERY_PUBLIC_CSP_REPORT_ENABLED?: string;
-}
+};
 
 /**
  * Resolves the CSP violation report endpoint from the public API URL.
@@ -45,10 +49,10 @@ export function resolveCspReportEndpoint(env: CspReportEnv = {}): string | undef
 }
 
 /**
- * `false` only when the flag is explicitly `"false"`. Every other value,
- * including unset, keeps reporting on, so a missing variable cannot silently
- * disable collection.
+ * Whether the `csp-reports` feature is on. The registry decides: the switch is on until the
+ * operator sets it to `"false"`, and every other value, including unset, keeps reporting on, so
+ * a missing variable cannot silently disable collection.
  */
 export function isCspReportEnabled(env: CspReportEnv = {}): boolean {
-  return env.BONDERY_PUBLIC_CSP_REPORT_ENABLED?.trim().toLowerCase() !== "false";
+  return isFeatureSwitchedOn("csp-reports", env);
 }

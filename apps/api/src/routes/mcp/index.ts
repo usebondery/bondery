@@ -5,7 +5,6 @@
  * Tool failures inside the JSON-RPC result use the REST error envelope (`isError: true`).
  */
 import { randomUUID } from "node:crypto";
-import { prisma } from "@bondery/db";
 import { readBuildMetadata } from "@bondery/helpers/infra/build-metadata";
 import { type AuthInfo, createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { createInsufficientScopeError } from "better-auth/oauth2";
@@ -14,6 +13,7 @@ import { BEARER_PREFIX } from "../../lib/auth/bearer-token-format.js";
 import { sendFetchResponse, toFetchRequest } from "../../lib/auth/fetch-bridge.js";
 import { MCP_WRITE_SCOPE } from "../../lib/auth/index.js";
 import { createBonderyMcpAuthHandler } from "../../lib/auth/mcp-protected-handler.js";
+import { findUserEmailById } from "../../lib/auth/user-lookup.js";
 import { domainContextFromUser } from "../../lib/platform/domain-context.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { MCP_TIER } from "../../lib/platform/rate-limit.js";
@@ -148,11 +148,8 @@ const mcpAuthHandler = createBonderyMcpAuthHandler(async (request, claims) => {
     );
   }
 
-  const user = await prisma.user.findUnique({
-    select: { email: true, id: true },
-    where: { id: userId },
-  });
-  if (!user?.email) {
+  const email = await findUserEmailById(userId);
+  if (!email) {
     return new Response(
       JSON.stringify({
         error: { code: -32_000, message: "invalid_token" },
@@ -164,7 +161,7 @@ const mcpAuthHandler = createBonderyMcpAuthHandler(async (request, claims) => {
   }
 
   return mcpHttpHandler.fetch(request, {
-    authInfo: authInfoFromClaims(request, claims, user.email),
+    authInfo: authInfoFromClaims(request, claims, email),
   });
 });
 

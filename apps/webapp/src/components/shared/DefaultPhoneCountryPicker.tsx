@@ -11,7 +11,7 @@ import { SearchableComboboxPicker, SearchableComboboxPickerOption } from "@bonde
 import { intlTagForLocale } from "@bondery/schemas/locale";
 import { IconPhone } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { useCurrentLocale } from "@/components/shell/UserLocaleProvider";
+import { useCurrentLocale } from "@/components/shell/localeProvider";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 
 interface DefaultPhoneCountryPickerProps {

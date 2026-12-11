@@ -44,12 +44,15 @@ See `packages/schemas/README.md` and `packages/helpers/README.md`.
 Shared packages follow the [Turborepo compiled-package model](https://turborepo.dev/docs/guides/tools/typescript#compiled-packages):
 
 - **TypeScript:** extend `@bondery/typescript-config` (`base.json` or `react-library.json`); `module` / `moduleResolution` = NodeNext. Compiled packages enable `isolatedDeclarations` except `@bondery/schemas` (Zod composition).
-- **Exports:** `types` → `src/`, `default` → `dist/`; run `pnpm run sync-exports` after adding public subpaths.
-- **Internal imports:** `#*` hash paths with `.js` suffix (not `tsconfig` paths).
-- **Build:** `rimraf dist && tsc` (+ rewrite hash imports); **compile:** incremental `tsc` then rewrite `#` imports in `dist`; **dev:** `tsc --watch` plus rewrite after each emit (`scripts/pkg/tsc-watch-and-rewrite.mjs`). Next.js cannot resolve `#` specifiers in compiled files. pnpm `injectWorkspacePackages` copies packages into app `node_modules`; rewrite also copies `dist` into those copies. `syncInjectedDepsAfterScripts` covers `build` and `compile` only.
-- **Generated files:** Write them outside `packages/*`. `injectWorkspacePackages` hardlinks each package into the pnpm store so `pnpm deploy` can copy it into the API image. pnpm re-syncs only `dist/` after `build` and `compile`. Another generated path inside a package breaks that hardlink (`ERR_PNPM_INJECTED_DEPS_SYNC_LINK`). `pnpm run check:injected-packages` fails when a package ignores or contains another generated path.
-- **Persistent app `#dev`:** orchestrate with `turbo run`, not `turbo watch`. Watch re-executes the task and kills `next dev` / the API's `node --watch` on any tracked write. Package incremental rebuilds come from `with` `tsc --watch` plus rewrite.
-- **Apps:** consume `dist/` via exports — no `transpilePackages`, no `packages/*/src` aliases (mobile Metro resolves workspace packages from `src/` separately).
+- **Exports and imports:** `pnpm run sync-exports` writes both maps for every compiled package (`@bondery/db` lists its public modules explicitly). Each entry has `@bondery/source` and `development` → `src`, then `default` / `import` / `node` → `dist`, and `types` → `src`. Run it after adding a module or a public subpath; `check:package-exports` fails on drift.
+- **Internal imports:** only `#` paths from the package `src` folder with a `.js` suffix (`#boot/report.js`), never `./` or `../`. Turbopack does not map `./x.js` to `./x.ts`, so a relative import breaks `next dev`. The `imports` map has `#*.js` for `.ts` and one exact key per `.tsx` module. Biome plugin `biome/plugins/use-package-hash-imports.grit` enforces it outside `generated` folders; JSON files outside `src` (`../manifest.json`) stay relative. Generators that write into `src` emit `#` paths too.
+- **Dev runs from `src`:** no package build or watcher in dev. `next dev` (Turbopack applies `development` in dev only), Vite in `wxt` dev (`resolve.conditions` in `wxt.config.ts`), and Node or tsx with `--conditions=@bondery/source` (API `dev`, `check:env`, `api:secrets`, the dev supervisor, `portless-alias`, icon and API-docs generators, the website through `NODE_OPTIONS` for fumadocs, the extension through `NODE_OPTIONS` for `wxt.config.ts`). A new Node-run dev tool that imports `@bondery/*` needs the condition too. Package `test` scripts run tsx with the condition. The API `dev` watches the `src` of every package it loads. `@bondery/translations#dev` only regenerates `src/generated/resources.ts` when the locale file set changes.
+- **Production uses `dist`:** `next build`, `wxt build` and `node dist/...` set no source condition. **Build:** `scripts/pkg/build-package.mjs` runs clean and `tsc` (plus package steps) and prints one result line; **compile:** the same without clean. `dist` keeps `#` imports as `tsc` writes them; Node, Next and Vite resolve them through the `imports` map, and Metro reads `src`.
+- **Workspace links:** packages are plain pnpm symlinks (no `injectWorkspacePackages`). The API image installs production dependencies from the `turbo prune` output, stages each runtime package's `package.json` and `files` with `scripts/pkg/stage-package-files.mjs`, and copies the workspace; there is no `pnpm deploy`.
+- **Runtime dependencies:** every runtime import in package `src` (including the `react/jsx-runtime` tsc emits for `.tsx`) is in `dependencies`. A package the API loads cannot rely on `devDependencies` or `peerDependencies`, because the image installs production dependencies only. `pnpm run check:package-imports` enforces it.
+- **Persistent app `#dev`:** orchestrate with `turbo run`, not `turbo watch`. Watch re-executes the task and kills `next dev` / the API's `node --watch` on any tracked write.
+- **Apps:** no `transpilePackages` and no Next config for packages. Mobile Metro resolves workspace packages from `src/` with its own resolver.
+- **Decision record:** `docs/adr/0039-workspace-packages-source-in-dev.mdx`.
 
 ## Mobile local-first data
 
@@ -114,7 +117,8 @@ Boolean props prefixed with `is` or `has` (e.g., `isActive`, `hasPermission`).
 
 - [ ] Package boundary respected — schemas does not import helpers; helpers may import schemas
 - [ ] New public package subpath has `sync-exports` run and `dist/` build verified
-- [ ] Generated files stay outside `packages/*` (`pnpm run check:injected-packages`)- [ ] Postgres extensions created with `WITH SCHEMA extensions`
+- [ ] Package `src` imports its own modules through `#` paths, and every runtime import is in `dependencies` (`pnpm run check:package-imports`)
+- [ ] Postgres extensions created with `WITH SCHEMA extensions`
 - [ ] Extension function references schema-qualified as `extensions.*`
 - [ ] No new dependencies without justification in plan or PR
 - [ ] Mobile tier-1 changes respect sync patterns (`check-sync-patterns` locally)

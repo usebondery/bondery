@@ -143,7 +143,7 @@ Defined in [`packages/schemas/locale/supported-locales.json`](https://github.com
 
 Nested locale files stay canonical; [`i18next.config.ts`](./i18next.config.ts) points `extract.output` at a gitignored flat mirror (`.temp/i18next-cli-mirror/`, at the repo root) built by `scripts/sync-locale-mirror.mjs` so `i18next-cli status` can resolve namespaces.
 
-The mirror must stay **outside** this package. It is build-time input only and never reaches `dist`, but this package is a workspace dependency injected into the pnpm store (`injectWorkspacePackages: true`). pnpm hardlinks the package files, so writing generated files inside the package directory breaks those hardlinks and aborts install with `ERR_PNPM_INJECTED_DEPS_SYNC_LINK`.
+The mirror stays **outside** this package. It is build-time input only and never reaches `dist`, so it belongs in the repository's gitignored scratch folder, not next to the source that dev reads.
 
 From the repo root:
 

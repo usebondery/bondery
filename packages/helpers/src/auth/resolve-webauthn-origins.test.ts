@@ -4,7 +4,7 @@ import {
   parseAndroidSha256CertFingerprints,
   resolveWebAuthnAllowedOrigins,
   toAndroidApkKeyHashOrigin,
-} from "./resolve-webauthn-origins.js";
+} from "#auth/resolve-webauthn-origins.js";
 
 const HOSTED_WEBAPP = "https://app.usebondery.com";
 const HOSTED_WEBSITE = "https://usebondery.com";

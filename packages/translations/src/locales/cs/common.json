@@ -23,6 +23,7 @@
     "retry": "Zkusit znovu",
     "save": "Save",
     "saveChanges": "Save changes",
+    "search": "Hledat…",
     "select": "Vybrat",
     "viewContacts": "Zobrazit kontakty",
     "viewMergedContact": "Zobrazit sloučený kontakt"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Ne, zrušit",
     "yesDelete": "Ano, smazat"
+  },
+  "dates": {
+    "withoutYear": "Bez uvedení roku",
+    "withoutYearHint": "U opakujících se událostí, jako jsou narozeniny, se rok nezobrazuje"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Billing pending subscription store failed.",
       "billing_subscription_upsert_failed": "Billing subscription upsert failed.",
       "billing_user_lookup_failed": "Billing user lookup failed.",
+      "carddav_device_limit_exceeded": "Dosáhli jste limitu zařízení. Jedno zařízení odeberte a zkuste to znovu.",
+      "carddav_device_not_found": "Toto zařízení se nepodařilo najít.",
       "chat": "Chat session failed to update session.",
       "chat_quota_exceeded": "Chat quota exceeded.",
       "chat_session_failed_to_create_session": "Chat session failed to create session.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Failed to load profile contact.",
       "failed_to_process_webhook": "Failed to process webhook.",
       "failed_to_render_or_send_feedback_email_": "Failed to render or send feedback email .",
+      "feature_unavailable": "Tato funkce není na tomto serveru k dispozici.",
       "group": "Group remove members invalid body.",
       "group_add_contacts_invalid_body": "Group add contacts invalid body.",
       "group_failed": "Group failed.",
@@ -122,10 +130,14 @@
       "import": "Import vcard failed.",
       "import_bondery_failed": "Váš import se nepodařilo dokončit. Zkuste to znovu.",
       "import_bondery_invalid": "Toto není platný export z Bondery. Stáhněte ho v Nastavení a zkuste to znovu.",
+      "import_csv_unrecognized": "Tento soubor CSV není exportem kontaktů z aplikace Outlook, který Bondery dokáže přečíst. V Outlooku na webu otevřete část Lidé, klikněte na Exportovat kontakty a nahrajte tento soubor.",
       "import_failed": "Import failed.",
+      "import_file_invalid": "Tento soubor se nepodařilo přečíst. Exportujte své kontakty znovu a poté nahrajte nový soubor.",
+      "import_file_kinds_mixed": "Nahrávejte vždy jen jeden typ souboru. Soubory vCard a soubory CSV importujte odděleně.",
       "import_instagram_failed": "Import instagram failed.",
       "import_linkedin_failed": "Import linkedin failed.",
-      "import_vcard_failed": "Import vcard failed.",
+      "import_row_limit_exceeded": "Tento soubor CSV obsahuje více než 20 000 řádků. Rozdělte jej na menší soubory a poté je importujte jeden po druhém.",
+      "import_vcard_failed": "Váš import se nepodařilo dokončit. Zkuste to znovu.",
       "important": "Important date duplicate.",
       "important_date_duplicate": "Important date duplicate.",
       "interaction": "Interaction update failed.",
@@ -142,11 +154,11 @@
       "invalid": "Invalid api key.",
       "invalid_api_key": "Invalid api key.",
       "jwt": "Jwt signing misconfigured.",
+      "license_required": "Tato funkce vyžaduje licenci na tomto serveru.",
       "merge": "Merge recommendation not found.",
       "merge_recommendation_id_required": "Merge recommendation id required.",
       "merge_recommendation_not_found": "Merge recommendation not found.",
       "not_found": "Požadovanou položku se nepodařilo najít.",
-      "oauth_provider_not_configured": "Tento způsob přihlášení na této instanci není k dispozici.",
       "onboarding": "Onboarding failed to update import follow up.",
       "onboarding_failed_to_complete_onboarding": "Onboarding failed to complete onboarding.",
       "onboarding_failed_to_dismiss_getting_started": "Onboarding failed to dismiss getting started.",
@@ -182,6 +194,7 @@
       "tag_failed": "Tag failed.",
       "tag_label_exists": "A tag with this name already exists.",
       "tag_not_found": "Tag not found.",
+      "upstream_provider_error": "Připojená služba neodpověděla. Zkuste to prosím za chvíli znovu.",
       "user": "User lookup failed.",
       "user_lookup_failed": "User lookup failed.",
       "validation_error": "Některé zadané údaje nejsou platné.",

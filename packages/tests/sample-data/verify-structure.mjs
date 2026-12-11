@@ -6,6 +6,8 @@
  * Usage:
  *   node packages/tests/sample-data/verify-structure.mjs vcf <source.vcf> <fixture.vcf>
  *   node packages/tests/sample-data/verify-structure.mjs instagram <source.zip> <fixture.zip>
+ *   node packages/tests/sample-data/verify-structure.mjs thunderbird <source.csv> <fixture.csv>
+ *   node packages/tests/sample-data/verify-structure.mjs outlook-csv <source.csv> <fixture.csv>
  *
  * Structure means the skeleton a parser sees: line count, line endings, property names and order,
  * parameter lists, the field count of structured values, the fold count, and a photo's payload
@@ -22,14 +24,20 @@ import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { occupancyMask, parseCsv } from "./csv.mjs";
+import { readTextFile } from "./encoding.mjs";
 
 /** Properties that identify the exporting application, not the person. */
-const UNCHANGED_PROPERTIES = new Set(["BEGIN", "END", "PRODID", "VERSION"]);
+const UNCHANGED_PROPERTIES = new Set(["BEGIN", "END", "PRODID", "REV", "VERSION"]);
+/** Outlook's layout and flag properties. The anonymizer keeps them whole. */
+const UNCHANGED_PROPERTY_PREFIX = "X-MS-OL-";
+/** Properties that hold a base64 image. */
+const PHOTO_PROPERTIES = new Set(["PHOTO", "X-MS-CARDPICTURE"]);
 
-const LINE_BREAK = /\r?\n/;
+const LINE_BREAK = /\r?\n/u;
 const CRLF = "\r\n";
-const QUOTED_PRINTABLE = /ENCODING=QUOTED-PRINTABLE/i;
-const QUOTED_PRINTABLE_ESCAPE = /[=]([0-9A-Fa-f]{2})/g;
+const QUOTED_PRINTABLE = /ENCODING=QUOTED-PRINTABLE/iu;
+const QUOTED_PRINTABLE_ESCAPE = /[=](?<group1>[0-9A-Fa-f]{2})/gu;
 const SORT_SEPARATOR = ",";
 const PARAM_SEPARATOR = ";";
 
@@ -166,7 +174,10 @@ function checkValuesNotCarriedOver(sourceText, fixtureText) {
   const fixtureProperties = logicalProperties(fixtureText).filter((item) => item.name !== "");
 
   sourceProperties.forEach((property, index) => {
-    if (UNCHANGED_PROPERTIES.has(property.name)) {
+    if (
+      UNCHANGED_PROPERTIES.has(property.name) ||
+      property.name.startsWith(UNCHANGED_PROPERTY_PREFIX)
+    ) {
       return;
     }
     const counterpart = fixtureProperties[index];
@@ -178,8 +189,8 @@ function checkValuesNotCarriedOver(sourceText, fixtureText) {
       fail(`${property.name}: source value survived unchanged`);
     }
     // A photo is a base64 payload, so its byte size is part of the structure.
-    if (property.name === "PHOTO" && fixtureValue.length !== property.value.length) {
-      fail(`PHOTO: payload length ${property.value.length} -> ${fixtureValue.length}`);
+    if (PHOTO_PROPERTIES.has(property.name) && fixtureValue.length !== property.value.length) {
+      fail(`${property.name}: payload length ${property.value.length} -> ${fixtureValue.length}`);
     }
   });
 }
@@ -256,6 +267,50 @@ function checkInstagramShapes(source, fixture) {
   }
 }
 
+function checkCsv(sourceText, fixtureText, { structureOnly = false } = {}) {
+  const source = parseCsv(sourceText);
+  const fixture = parseCsv(fixtureText);
+
+  if (source.byteOrderMark !== fixture.byteOrderMark) {
+    fail(`byte-order mark: source ${source.byteOrderMark}, fixture ${fixture.byteOrderMark}`);
+  }
+
+  const sourceCrlf = sourceText.includes(CRLF);
+  if (sourceCrlf !== fixtureText.includes(CRLF)) {
+    fail(`line ending: source CRLF=${sourceCrlf}, fixture CRLF=${!sourceCrlf}`);
+  }
+
+  compareList("csv headers", source.headers, fixture.headers);
+
+  if (source.records.length !== fixture.records.length) {
+    fail(`row count: source ${source.records.length}, fixture ${fixture.records.length}`);
+  }
+
+  const width = source.headers.length;
+  compareList(
+    "csv occupancy",
+    occupancyMask(source.records, width),
+    occupancyMask(fixture.records, width),
+  );
+
+  if (structureOnly) {
+    return;
+  }
+
+  source.records.forEach((row, rowIndex) => {
+    const counterpart = fixture.records[rowIndex] ?? [];
+    row.forEach((cell, column) => {
+      const fixtureCell = counterpart[column] ?? "";
+      if (fixtureCell.includes("undefined") || fixtureCell.includes("null")) {
+        fail(`${source.headers[column] ?? column}: substitute printed a nullish value`);
+      }
+      if (cell.trim().length > 24 && fixtureCell === cell) {
+        fail(`${source.headers[column] ?? column}: source value survived unchanged`);
+      }
+    });
+  });
+}
+
 async function checkInstagram(sourceZip, fixtureZip) {
   const workDir = await mkdtemp(path.join(tmpdir(), "bondery-structure-"));
   try {
@@ -273,7 +328,7 @@ async function main() {
   const [kind, sourcePath, fixturePath, ...flags] = process.argv.slice(2);
   if (!kind || !sourcePath || !fixturePath) {
     console.error(
-      "Usage: verify-structure.mjs <vcf|instagram> <source> <fixture> [--structure-only]",
+      "Usage: verify-structure.mjs <vcf|instagram|thunderbird|outlook-csv> <source> <fixture> [--structure-only]",
     );
     process.exitCode = 2;
     return;
@@ -281,11 +336,21 @@ async function main() {
 
   const structureOnly = flags.includes("--structure-only");
   if (kind === "vcf") {
-    checkVcf(await readFile(sourcePath, "utf8"), await readFile(fixturePath, "utf8"), {
-      structureOnly,
-    });
+    const source = await readTextFile(sourcePath);
+    const fixture = await readTextFile(fixturePath);
+    if (source.charset !== fixture.charset) {
+      fail(`charset: source ${source.charset}, fixture ${fixture.charset}`);
+    }
+    checkVcf(source.text, fixture.text, { structureOnly });
   } else if (kind === "instagram") {
     await checkInstagram(sourcePath, fixturePath);
+  } else if (kind === "thunderbird" || kind === "outlook-csv") {
+    const source = await readTextFile(sourcePath);
+    const fixture = await readTextFile(fixturePath);
+    if (source.charset !== fixture.charset) {
+      fail(`charset: source ${source.charset}, fixture ${fixture.charset}`);
+    }
+    checkCsv(source.text, fixture.text, { structureOnly });
   } else {
     throw new Error(`Unknown kind: ${kind}`);
   }

@@ -12,7 +12,7 @@ LinkedIn, Instagram, vCard, and Bondery JSON imports — shared between **onboar
 | Settings             | Data management cards                                                 | Same modals; default navigation progress in modal                                             |
 | Getting Started rail | Import task → Settings `#data-management`                             | User finishes import outside onboarding                                                       |
 
-vCard: `openVCardImportModal` — Settings **Import** only (not onboarding cards).
+vCard: `openVCardImportModal` — Settings **Import** only (not onboarding cards). One tile per contacts app. See [Contacts file import](#contacts-file-import-vcard-and-csv).
 
 Bondery JSON: `openBonderyImportModal` — Settings **Import → Bondery JSON** and command palette only (not onboarding). Archive-level restore (no row picker).
 
@@ -35,7 +35,27 @@ Imperative openers in `settings/components/modals/open*ImportModal.tsx`. Body co
 
 **Commit:** Batched via `SOCIAL_IMPORT_COMMIT_BATCH_SIZE`; progress step during commit.
 
+**Success colour:** The confirmation icon on the finished step and the onboarding result uses `green`, like the other success states. The theme has no success token.
+
 **Success:** Stats `{ imported, updated, skipped }` — onboarding shows inline success; Settings keeps the dialog open on the finished step (imported rows, **View contacts**, **Close**).
+
+---
+
+## Contacts file import (vCard and CSV)
+
+One modal (`VCardImportModal`) serves every contacts app. The sources are in `import/import-sources.ts`: Proton, Google Contacts, Outlook, Seznam, Samsung, Nextcloud, iPhone, and the generic vCard tile.
+
+- **Detection decides what a file is, not the tile.** The dropzone `accept` map is the union of the file kinds of every source (`ALL_IMPORT_ACCEPT`, built from `IMPORT_SOURCES` in `import-file-kinds.ts`). Every tile accepts a `.csv` and a `.vcf`, and the map has no source argument. A new source with a new file kind widens it with no other change. Do not test for a source id inside the modal.
+- **`fileKinds` is what a source exports.** It drives the export-steps copy and the tile wording only: `vcardUploadCopy` gives the `.vcf` title, "I have the file" label, select button, and upload step for a vCard-only source, and the `.csv or .vcf` wording when the source exports a CSV.
+- **The invalid-file message is the same on every tile.** The dropzone takes every kind, so the message names every kind (`InvalidFileCsvOrVcf`, chosen from the union, not from the tile).
+- **Export steps** describe the path a user can actually take. Outlook shows the CSV from Outlook on the web (`outlook.cloud.microsoft/people`, then Export contacts). Its description says a `.vcf` from classic Outlook works too. Outlook on the web writes English headings in every display language, so no step asks for a display language.
+- **A step links to the web page where the export starts.** `ImportSourceUi.steps` is a list of `{ key, link?, values? }`. A step with `link` has the link text wrapped in `<exportLink>…</exportLink>` in every locale. `renderImportInstruction` turns the tag into an anchor (`TypedTrans`, `Anchor`, new tab). The tag is `exportLink`, not `link`, because `link` is an HTML void element and the i18n parser would drop the text inside it. One tag name serves every source, and the modal does not test a source id. Proton, Google Contacts, Outlook, Seznam, and iPhone link. Nextcloud, Samsung, and the generic tile have no web page to open, so they have no link. Wrap the text that is already in the locale string. Do not retranslate the sentence.
+- **Quoted menu labels are values, not translated words.** Seznam shows its menu in Czech to every user, so the step passes `Všechny kontakty` and `Export kontaktů` as `{label}` values from `import-sources.ts`.
+- **Invalid values are skipped.** The importer keeps the person and drops a phone number, email, or website that is not valid. Seznam does not validate what a user types, so junk such as a phone `22` occurs. A Seznam name is one field: the importer reads it with the full-name parser, and a one-word name becomes the first name.
+- **Detection.** The API reports `detectedSource`. Outlook (vCard or CSV) is detected. Seznam and Nextcloud are not, because their files have no mark. The user starts from their tile. If detection finds another app, the modal switches the steps, the brand name, and the title, shows the "We detected a {app} export" note, and keeps the parsed contacts (`applyDetection`). It works in both directions: an Outlook CSV on the Google tile switches to Outlook, and a Google `.vcf` on the Outlook tile switches to Google. Back to upload after a switch still accepts both kinds.
+- **Parse errors are typed codes with translated messages.** The parse route answers a file the user can fix with HTTP 400 and its own catalog code: `import_file_invalid` (a file that cannot be read, or no file), `import_csv_unrecognized` (a CSV that is not an Outlook export that Bondery can read; the text says to open People in Outlook on the web and click Export contacts), `import_file_kinds_mixed` (a vCard and a CSV in one request), and `import_row_limit_exceeded` (more than 20,000 CSV rows). An unexpected failure is a 500 `import_vcard_failed`, and its text never reaches the user. The modal shows every parse error through `getUserFacingError`, which reads `common.errors.api.{code}`. It never shows the server `message`. A new user-fixable file problem gets a new code and a translation, not a new message string.
+- **The dropzone names why it refused a drop.** `dropzoneRejectionReason` reads the react-dropzone error codes. A file of the wrong type gets the invalid-file text (`InvalidFileCsvOrVcf`). A drop of several files gets `OneFileOnly`. A file over the limit gets `FileTooLarge`, with the limit from `IMPORT_MAX_FILE_MEGABYTES`, the same constant that sets the dropzone `maxSize`.
+- **Commit sends `source`**, the active source after detection. The API puts the people in a group for that source: `Outlook`, `Seznam`, or the generic vCard group.
 
 ---
 
@@ -93,6 +113,9 @@ Platforms: `linkedin` | `instagram` (`ImportFollowupPlatform` in `@bondery/schem
 | Instagram modal        | `apps/webapp/src/app/(app)/app/(shell)/settings/components/modals/InstagramImportModal.tsx` |
 | Getting Started state  | `apps/webapp/src/lib/home/gettingStartedItems.ts`                                           |
 | Query hooks            | `lib/query/hooks/useImports.ts`, `useSettings.ts`                                           |
+| Import sources         | `apps/webapp/src/app/(app)/app/(shell)/settings/components/import/import-sources.ts`        |
+| File kinds and copy    | `.../settings/components/import/import-file-kinds.ts` and `vcard-import-copy.ts`            |
+| Step links             | `.../settings/components/import/renderImportInstruction.tsx`                                |
 | Bondery JSON modal     | `apps/webapp/src/app/(app)/app/(shell)/settings/components/modals/BonderyImportModal.tsx`   |
 
 ---

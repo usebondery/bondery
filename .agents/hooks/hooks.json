@@ -1,0 +1,31 @@
+{
+  "claude": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/dev/setup-worktree.mjs\" --if-needed 1>&2",
+            "timeout": 900,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/dev/claude-prompt-hook.mjs\"",
+            "timeout": 10,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "stop": {
+    "cursorLoopLimit": 5,
+    "script": "scripts/check/agent-stop-hook.mjs",
+    "timeout": 600
+  }
+}

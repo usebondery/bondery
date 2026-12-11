@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildShareableFieldPreviews } from "./shareable-field-previews.js";
+import { buildShareableFieldPreviews } from "#contact/shareable-field-previews.js";
 
 describe("buildShareableFieldPreviews", () => {
   it("omits empty fields and includes populated ones", () => {

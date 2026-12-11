@@ -1,15 +1,36 @@
 @import "./brand-tokens.css";
 @import "./code-highlight.css";
+@import "./inputWrapper.css";
+@import "./InputWithButtons/inputWithButtons.css";
+@import "./SearchableComboboxPicker/searchableComboboxPicker.css";
+@import "./NumberedSteps/numberedSteps.css";
+@import "./rails.css";
+@import "./StoreBadgeButton/storeBadgeButton.css";
 
 :root {
   --transition-time: 200ms;
   --transition-ease: ease-in-out;
   --transition-ease-out: ease-out;
   --transition-time-quick: 100ms;
-  --scale-grow: 1.02;
+  --scale-grow: 1.01;
   --scale-shrink: 0.98;
   --active-filter: brightness(0.9);
+  /* One motion for interactive controls. Keep the transition on the control in every state, so
+     enabling and disabling fades. Hover, press, and active effects stay gated on :not(:disabled). */
+  --disabled-opacity: 0.5;
+  --control-transition:
+    color var(--transition-time) var(--transition-ease),
+    background-color var(--transition-time) var(--transition-ease),
+    border-color var(--transition-time) var(--transition-ease),
+    box-shadow var(--transition-time) var(--transition-ease),
+    opacity var(--transition-time) var(--transition-ease),
+    transform var(--transition-time) var(--transition-ease),
+    filter var(--transition-time) var(--transition-ease);
   --mantine-spacing-xxs: 0.375rem;
+  /* Rail metrics shared by the docs TOC, the app tabs underline and Divider:
+     a thin track line and its active segment, drawn as rounded bars. */
+  --rail-size: 2px;
+  --rail-radius: 999px;
 }
 
 .pressableCard {
@@ -30,11 +51,10 @@
   border-color: var(--mantine-primary-color-filled);
 }
 
-.button-scale-effect:not(:disabled):not([data-disabled]):not([disabled]) {
-  transition:
-    transform var(--transition-time) var(--transition-ease),
-    filter var(--transition-time) var(--transition-ease),
-    background-color var(--transition-time) var(--transition-ease);
+/* The transition sits on the control in every state, so the disabled look fades in and out.
+   Only the movement and the hover/press feedback stay gated on the control being enabled. */
+.button-scale-effect {
+  transition: var(--control-transition);
 }
 
 .button-scale-effect:hover:not(:disabled):not([data-disabled]):not([disabled]),
@@ -46,10 +66,7 @@
 .button-scale-effect-active:not(:disabled):not([data-disabled]):not([disabled]) {
   filter: var(--active-filter);
   transform: scale(var(--scale-shrink));
-  transition:
-    transform var(--transition-time) var(--transition-ease),
-    filter var(--transition-time) var(--transition-ease),
-    background-color var(--transition-time) var(--transition-ease);
+  transition: var(--control-transition);
 }
 
 .button-scale-effect.button-scale-effect-active:not(:disabled):not([data-disabled]):not([disabled]),
@@ -96,9 +113,7 @@
   background-color: var(--mantine-color-body);
   border: 1px solid var(--mantine-color-default-border);
   border-radius: var(--mantine-radius-default);
-  transition:
-    background-color var(--transition-time) var(--transition-ease),
-    border-color var(--transition-time) var(--transition-ease);
+  transition: var(--control-transition);
 }
 
 /* A `link` card is the button, so it gets the pointer affordances. An `action`
@@ -113,7 +128,7 @@ button.tileCard:focus-visible:not([data-disabled]) {
   cursor: not-allowed;
   background-color: var(--mantine-color-body);
   border-color: var(--mantine-color-default-border);
-  opacity: 0.6;
+  opacity: var(--disabled-opacity);
 }
 
 [data-mantine-color-scheme="light"] .emoji-picker-trigger:not(:disabled):not([data-disabled]) {
@@ -124,11 +139,8 @@ button.tileCard:focus-visible:not([data-disabled]) {
   background-color: var(--mantine-color-dark-5);
 }
 
-.checkbox-scale-effect:not(:disabled):not([data-disabled]):not([disabled]) {
-  transition:
-    transform var(--transition-time) var(--transition-ease),
-    filter var(--transition-time) var(--transition-ease),
-    background-color var(--transition-time) var(--transition-ease);
+.checkbox-scale-effect {
+  transition: var(--control-transition);
 }
 
 .mantine-Checkbox-input:hover:not(:disabled):not([data-disabled]):not([disabled]),
@@ -142,10 +154,7 @@ button.tileCard:focus-visible:not([data-disabled]) {
 ) {
   filter: var(--active-filter);
   transform: scale(var(--scale-shrink));
-  transition:
-    transform var(--transition-time) var(--transition-ease),
-    filter var(--transition-time) var(--transition-ease),
-    background-color var(--transition-time) var(--transition-ease);
+  transition: var(--control-transition);
 }
 
 /* ── Rounded tables ─────────────────────────────────────────────────────── */
@@ -191,11 +200,8 @@ ol {
   list-style-type: decimal;
 }
 
-.input-scale-effect:not(:disabled):not([data-disabled]):not([disabled]) {
-  transition:
-    transform var(--transition-time) var(--transition-ease),
-    background-color var(--transition-time) var(--transition-ease),
-    box-shadow var(--transition-time) var(--transition-ease);
+.input-scale-effect {
+  transition: var(--control-transition);
 }
 
 .input-scale-effect:hover:not(:disabled):not([data-disabled]):not([disabled]),
@@ -209,7 +215,7 @@ ol {
 }
 
 .card-scale-effect {
-  transition: transform var(--transition-time) var(--transition-ease);
+  transition: var(--control-transition);
 }
 
 .card-scale-effect:hover {
@@ -217,9 +223,7 @@ ol {
 }
 
 .card-press-effect {
-  transition:
-    transform var(--transition-time) var(--transition-ease),
-    filter var(--transition-time) var(--transition-ease);
+  transition: var(--control-transition);
 }
 
 .card-press-effect:active,
@@ -229,9 +233,7 @@ button:active .card-press-effect {
 }
 
 .selectable-card {
-  transition:
-    background-color var(--transition-time) var(--transition-ease),
-    border-color var(--transition-time) var(--transition-ease);
+  transition: var(--control-transition);
 }
 
 .personSearchOptionRow,
@@ -300,57 +302,6 @@ button:active .card-press-effect {
   padding-inline-end: 0;
 }
 
-.searchableComboboxOptionsScroll {
-  --combobox-padding: calc(0.25rem * var(--mantine-scale));
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.searchableComboboxOptionsScroll .mantine-ScrollArea-viewport,
-.searchableComboboxOptionsScroll .mantine-ScrollArea-content {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.searchableComboboxOptionsScroll .mantine-ScrollArea-content {
-  display: block;
-}
-
-.searchableComboboxOptionsScroll .mantine-Combobox-option {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.searchableComboboxOptionsScroll
-  .mantine-Combobox-option:is(
-    :hover,
-    :focus-visible,
-    [data-combobox-selected],
-    [data-combobox-active]
-  )
-  :is(.mantine-Text-root, span) {
-  color: var(--mantine-color-white);
-}
-
-.searchableComboboxOptionsScroll
-  .mantine-Combobox-option:is(
-    :hover,
-    :focus-visible,
-    [data-combobox-selected],
-    [data-combobox-active]
-  )
-  [data-muted="true"] {
-  color: var(--mantine-color-white);
-  opacity: 0.85;
-}
-
 /* PersonSearchOptionRow highlight — Combobox, Spotlight, and custom hit targets */
 :is(
   .personSearchOptionHit,
@@ -414,20 +365,6 @@ button:active .card-press-effect {
   transition: border-color var(--transition-time) var(--transition-ease);
 }
 
-.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) {
-  padding-inline-end: 0;
-}
-
-.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) .mantine-Combobox-search {
-  padding-inline-end: 0;
-  margin-inline-end: 0;
-}
-
-.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) .mantine-Combobox-options {
-  width: 100%;
-  padding-inline-end: 0;
-}
-
 /* ── DatePickerWithPresets: active preset highlight ─────────────────────── */
 /* Applied via classNames={{ presetButton: "presetsButton" }} in the component */
 
@@ -441,26 +378,67 @@ button:active .card-press-effect {
 }
 
 /* Do not put width/display on day cells — that overrides Mantine's
-   `--day-size` and squeezes the month grid next to presets. */
-.mantine-DatePickerInput-day:not([data-disabled]),
-.mantine-DatePicker-day:not([data-disabled]),
-.mantine-DatePickerInput-calendarHeaderControl:not([data-disabled]),
-.mantine-DatePicker-calendarHeaderControl:not([data-disabled]),
-.mantine-DatePickerInput-calendarHeaderLevel:not([data-disabled]),
-.mantine-DatePicker-calendarHeaderLevel:not([data-disabled]),
-.mantine-DatePickerInput-yearsListControl:not([data-disabled]),
-.mantine-DatePicker-yearsListControl:not([data-disabled]),
-.mantine-DatePickerInput-monthsListControl:not([data-disabled]),
-.mantine-DatePicker-monthsListControl:not([data-disabled]),
+   `--day-size` and squeezes the month grid next to presets.
+   The transition is unconditional so a day that crosses a new `minDate`/`maxDate` fades. */
+.mantine-DatePickerInput-day,
+.mantine-DatePicker-day,
+.mantine-DatePickerInput-calendarHeaderControl,
+.mantine-DatePicker-calendarHeaderControl,
+.mantine-DatePickerInput-calendarHeaderLevel,
+.mantine-DatePicker-calendarHeaderLevel,
+.mantine-DatePickerInput-yearsListControl,
+.mantine-DatePicker-yearsListControl,
+.mantine-DatePickerInput-monthsListControl,
+.mantine-DatePicker-monthsListControl,
 .presetsButton {
-  transition:
-    transform var(--transition-time) var(--transition-ease),
-    filter var(--transition-time) var(--transition-ease),
-    background-color var(--transition-time) var(--transition-ease);
+  transition: var(--control-transition);
 }
 
 .presetsList {
   flex-shrink: 0;
+}
+
+/* The preset keeps its place and fades. `pointer-events: none` stops the click; the component
+   also skips a disabled preset in `__onPresetSelect`. */
+.presetsButton:has([data-preset-disabled]) {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity);
+}
+
+/* Without year sits above the presets in the same column. One vertical line splits the presets
+   from the calendar. One horizontal line of the same weight and colour splits Without year from
+   the presets. */
+.datePickerRow {
+  display: flex;
+  align-items: stretch;
+}
+
+.datePickerPresetColumn {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  padding-inline-end: 0.5em;
+  margin-inline-end: 0.5em;
+  border-inline-end: calc(0.0625rem * var(--mantine-scale)) solid;
+}
+
+[data-mantine-color-scheme="light"] .datePickerPresetColumn {
+  border-color: var(--mantine-color-gray-2);
+}
+
+[data-mantine-color-scheme="dark"] .datePickerPresetColumn {
+  border-color: var(--mantine-color-dark-5);
+}
+
+.omitYearHeader {
+  padding: 0.25em 0.8em 0.5em;
+  padding-inline-end: calc(0.8em + 0.5em);
+  margin-block-end: 0.5em;
+  margin-inline-end: -0.5em;
+  border-block-end-color: inherit;
+  border-block-end-style: solid;
+  border-block-end-width: calc(0.0625rem * var(--mantine-scale));
 }
 
 .presetsButton {
@@ -468,6 +446,13 @@ button:active .card-press-effect {
   align-self: stretch;
   justify-content: flex-start;
   text-align: start;
+}
+
+.datePickerPresetColumn .presetsButton {
+  padding: 0.52em 0.8em;
+  font-size: var(--mantine-font-size-sm);
+  white-space: nowrap;
+  border-radius: var(--mantine-radius-default);
 }
 
 .mantine-DatePickerInput-day:hover:not([data-disabled]),
@@ -510,4 +495,9 @@ button:active .card-press-effect {
 .presetsButton:active {
   filter: var(--active-filter);
   transform: scale(var(--scale-shrink));
+}
+
+/* CopyableInput: monospace for URLs, hosts and codes. */
+.copyableInputMonospace {
+  font-family: var(--mantine-font-family-monospace);
 }

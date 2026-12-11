@@ -2,8 +2,9 @@
 
 import { ModalFooter } from "@bondery/mantine-next";
 import type { InstagramImportStrategy } from "@bondery/schemas";
-import { Alert, Select, Stack, Text } from "@mantine/core";
+import { Alert, Stack, Text } from "@mantine/core";
 import { IconArrowLeft, IconArrowRight, IconHelpCircle } from "@tabler/icons-react";
+import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 
 interface InstagramImportStrategyStepProps {
   backLabel: string;
@@ -49,13 +50,10 @@ export function InstagramImportStrategyStep({
         </Stack>
       </Alert>
 
-      <Select
-        allowDeselect={false}
-        data={strategyOptions}
+      <SearchableOptionSelect
         label={strategyLabel}
-        onChange={(value) =>
-          onStrategyChange((value as InstagramImportStrategy) || "following_and_followers")
-        }
+        onChange={(value) => onStrategyChange(value as InstagramImportStrategy)}
+        options={strategyOptions}
         value={strategy}
       />
 

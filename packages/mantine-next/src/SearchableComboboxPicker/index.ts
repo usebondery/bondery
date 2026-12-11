@@ -1,14 +1,4 @@
 export {
-  SearchableComboboxItemText,
-  type SearchableComboboxItemTextProps,
-  type SearchableComboboxPickerItemProps,
-  SearchableComboboxPickerOption,
-  SearchableComboboxTargetItem,
-  type SearchableComboboxTargetItemProps,
-  type SearchableComboboxTextVariant,
-  selectedComboboxOptionStyle,
-} from "#SearchableComboboxPicker/SearchableComboboxItem.js";
-export {
   filterBySearchQuery,
   matchesSearchQuery,
   SEARCHABLE_COMBOBOX_OPTIONS_SCROLL_CLASS,
@@ -16,3 +6,12 @@ export {
   type SearchableComboboxPickerProps,
   type SearchableComboboxPickerRenderOptionsContext,
 } from "#SearchableComboboxPicker/SearchableComboboxPicker.js";
+export {
+  SearchableComboboxItemText,
+  type SearchableComboboxItemTextProps,
+  type SearchableComboboxPickerItemProps,
+  SearchableComboboxPickerOption,
+  SearchableComboboxTargetItem,
+  type SearchableComboboxTargetItemProps,
+  selectedComboboxOptionStyle,
+} from "#SearchableComboboxPicker/searchableComboboxItem.js";

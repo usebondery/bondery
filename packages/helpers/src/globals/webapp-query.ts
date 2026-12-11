@@ -1,4 +1,4 @@
-import { WEBAPP_ROUTES } from "./paths.js";
+import { WEBAPP_ROUTES } from "#globals/paths.js";
 
 export { TAG_IDS_QUERY_PARAM } from "@bondery/schemas/http";
 

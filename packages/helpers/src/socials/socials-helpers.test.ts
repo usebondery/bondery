@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { resolveContactSocialFieldCommit } from "./socials-helpers.js";
+import { resolveContactSocialFieldCommit } from "#socials/socials-helpers.js";
 
 describe("resolveContactSocialFieldCommit", () => {
   it("returns noop when draft is empty and nothing persisted", () => {

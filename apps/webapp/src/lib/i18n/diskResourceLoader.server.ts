@@ -3,13 +3,18 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { coerceSupportedLocale, DEFAULT_LOCALE, namespaceFilePath } from "@bondery/translations";
 
+/**
+ * The locale JSON source folder. Dev runs workspace packages from `src`
+ * (docs/adr/0039-workspace-packages-source-in-dev.mdx), so no build or copy
+ * step stands between a saved locale file and this reader.
+ */
 function localesRoot(): string {
   const fromThisFile = join(
     dirname(fileURLToPath(import.meta.url)),
-    "../../../../../packages/translations/dist/locales",
+    "../../../../../packages/translations/src/locales",
   );
-  const fromAppCwd = join(process.cwd(), "../../packages/translations/dist/locales");
-  const fromRepoCwd = join(process.cwd(), "packages/translations/dist/locales");
+  const fromAppCwd = join(process.cwd(), "../../packages/translations/src/locales");
+  const fromRepoCwd = join(process.cwd(), "packages/translations/src/locales");
   for (const candidate of [fromThisFile, fromAppCwd, fromRepoCwd]) {
     if (existsSync(/*turbopackIgnore: true*/ candidate)) {
       return candidate;

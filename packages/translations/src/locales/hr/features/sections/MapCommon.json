@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Atribucija karte",
   "AttributionTooltip": "Suradnici OpenStreetMapa. Pločice: OpenFreeMap.",
+  "ClusterCountAria": "{count} osoba na ovom mjestu",
+  "ClusterCountAria_one": "{count} osoba na ovom mjestu",
+  "ClusterCountAria_other": "{count} osoba na ovom mjestu",
   "Location": "Lokacija",
   "ZoomControls": "Zum karte",
   "ZoomIn": "Povećati",

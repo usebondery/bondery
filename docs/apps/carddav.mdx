@@ -1,0 +1,454 @@
+---
+title: "CardDAV"
+icon: AddressBook
+description: Sync your Bondery contacts with Apple Contacts, Android through DAVx5, Thunderbird, and other CardDAV apps. Each device gets its own password.
+docId: bondery.carddav
+docPath: apps/carddav
+docSections:
+  iphone-ipad: iphone-ipad
+  mac: mac
+  android: android
+  thunderbird: thunderbird
+  other-apps: other-apps
+  manage-devices: manage-devices
+hidden: true
+last_updated: 2026-12-04
+---
+
+{/*
+  NOTE FOR THE CTO. Review before launch. Do not delete this comment until then.
+
+  This page describes the finished feature. M1 ships read-only download only:
+  devices receive Bondery contacts. These parts need later milestones.
+
+  M2 (incremental sync tokens):
+  - "How it works": the claim that a device fetches only what changed.
+  - "Troubleshooting": "Contacts are slow to sync".
+
+  M3 (edits from devices):
+  - "What syncs": the "both directions" claim.
+  - "What happens when you change something": every device-to-Bondery row, merges, conflicts.
+  - "Manage devices": "A paused device" and Resume (the mass-change guard).
+  - "Troubleshooting": "New phone contacts do not show up in Bondery".
+  - "FAQ": "If I delete a contact on my phone", "Why do my phone's groups not appear in Bondery".
+
+  Launch steps:
+  1. Remove `hidden: true` from the frontmatter. It keeps the page out of the sidebar, the
+     sitemap and llms.txt, and tells search engines not to index it.
+  2. Add "carddav" to docs/apps/meta.json after "mobile-app".
+  3. Run `pnpm run generate:doc-links` and `pnpm run check:docs`.
+  4. Check each client section against the current OS or app version.
+  5. Add the changelog entry to docs/changelog/unreleased.mdx.
+*/}
+
+CardDAV is the standard that address book apps use to share contacts. Bondery speaks it. Add Bondery to your phone or computer once, and your contacts appear in the address book you already use.
+
+Changes flow both ways. A new contact on your phone arrives in Bondery. A phone number you fix in Bondery arrives on your phone. Each device signs in with its own password, so you can cut one off without touching the others.
+
+<Callout type="info">
+Bondery writes only to its own address book. Your iCloud, Google, and phone contacts stay as they are.
+</Callout>
+
+## What you can connect
+
+| App | Platform | How |
+|---|---|---|
+| Contacts (iPhone and iPad) | iOS, iPadOS | Built in. One-tap setup profile, or manual setup. |
+| Contacts (Mac) | macOS | Built in. One-tap setup profile, or manual setup. |
+| Your phone's contacts app, such as Google Contacts or Samsung Contacts | Android | Install [DAVx⁵](https://www.davx5.com) first. It is paid on Google Play and free on F-Droid. DAVx⁵ loads Bondery contacts into your contacts app. |
+| [Thunderbird](https://www.thunderbird.net) | Windows, macOS, Linux | Built in. |
+| GNOME Contacts, Evolution, KDE KAddressBook, eM Client | Linux, Windows | Should work. Not tested yet. |
+| Outlook, Windows People | Windows | Not supported. They have no CardDAV. |
+
+## How it works
+
+Bondery shows up on each device as a separate address book named **Bondery**. It sits beside your other accounts and never mixes with them.
+
+Your device asks Bondery for changes on its own schedule. It sends its own edits the same way. After the first full download, a device fetches only what changed.
+
+Cards are UTF-8. That is the CardDAV standard. A device that names another encoding is refused.
+
+You do not install anything on Bondery's side. Add a device in Settings, enter three values on the device, and wait for the first sync.
+
+## What syncs
+
+Each contact card carries what an address book shows.
+
+**Syncs:**
+
+- Name, including middle name
+- Headline, as the job title and company
+- Phone numbers and email addresses
+- Addresses
+- Website
+- LinkedIn, Instagram, Facebook, X, WhatsApp, Signal, and Telegram profiles
+- Birthday, anniversary, and other dates
+- Photo
+- Timezone, as the IANA name
+- Language
+- Tags
+
+Bondery sends tags to the address book. The address book cannot change them. A category edit on the device is discarded. The list updates when Bondery changes tags.
+
+**Stays in Bondery:**
+
+- Notes
+- Interactions and timeline
+- Keep-in-touch settings and reminders
+- Groups
+- Relationships
+- Work and education history
+- Location
+
+Notes do not sync. Your notes are private CRM content, and the address book format has no safe place for them. A note you type in your phone's address book stays on the phone. Bondery keeps it, but never shows it in your Bondery notes.
+
+Groups and keep-in-touch stay in Bondery. A device cannot read or change them.
+
+Anything else on a card that Bondery has no field for, such as a nickname or a phonetic name, is kept and sent back to your devices unchanged.
+
+## Set up
+
+<a id="before-you-start" />
+
+### Before you start
+
+1. Open **Settings → Apps → CardDAV**.
+2. Select **Set up**, then **Add device**.
+3. Name the device, for example `Alex's iPhone`.
+4. Confirm it is you.
+5. Pick your device from the tabs. Bondery shows the three values you need: the server, your user name, and the password.
+
+<Callout type="warn">
+Bondery shows the password once. Copy it now or finish setup from this screen. If you lose it, rotate the password in Settings.
+</Callout>
+
+The **server** is the host of your Bondery API. On hosted Bondery it is `api.usebondery.com`. On a self-hosted instance it is the host of your API URL. See [Self-hosted](#self-hosted).
+
+The **user name** is a long ID. It is not your email.
+
+<a id="iphone-ipad" />
+
+### iPhone and iPad
+
+The fast way is the setup profile.
+
+<Steps>
+<Step>
+
+On the iPhone or iPad, open Bondery in Safari and go to **Settings → Apps → CardDAV**.
+
+</Step>
+<Step>
+
+Add the device, then select **Download setup profile**.
+
+</Step>
+<Step>
+
+Open **Settings**. Select **Profile Downloaded** and install it.
+
+</Step>
+</Steps>
+
+iOS labels the profile **Unverified**. Bondery does not sign it yet. The profile holds your device password and nothing else, and it adds one Contacts account named Bondery.
+
+To set up by hand:
+
+<Steps>
+<Step>
+
+Open **Settings → Apps → Contacts → Contacts Accounts**.
+
+</Step>
+<Step>
+
+Select **Add Account → Other → Add CardDAV Account**.
+
+</Step>
+<Step>
+
+Enter these values:
+
+- **Server**: your server value
+- **User Name**: your user name
+- **Password**: your device password
+- **Description**: `Bondery`
+
+</Step>
+<Step>
+
+Select **Next**, then turn **Contacts** on.
+
+</Step>
+</Steps>
+
+<a id="mac" />
+
+### Mac
+
+The fast way is the setup profile.
+
+<Steps>
+<Step>
+
+On the Mac, open Bondery in your browser and go to **Settings → Apps → CardDAV**.
+
+</Step>
+<Step>
+
+Add the device, then select **Download setup profile**.
+
+</Step>
+<Step>
+
+Open the downloaded file. Approve it in **System Settings**.
+
+</Step>
+</Steps>
+
+To set up by hand:
+
+<Steps>
+<Step>
+
+Open **System Settings → Internet Accounts**.
+
+</Step>
+<Step>
+
+Select **Add Account → Add Other Account → CardDAV account**.
+
+</Step>
+<Step>
+
+Set **Account Type** to **Manual**. Enter your **User Name**, your **Password**, and your **Server Address**.
+
+</Step>
+<Step>
+
+Select **Sign In**. Keep **Contacts** on.
+
+</Step>
+</Steps>
+
+<a id="android" />
+
+### Android
+
+Android has no built-in CardDAV. Install [DAVx⁵](https://www.davx5.com) first. It is paid on Google Play and free on F-Droid. DAVx⁵ then loads your Bondery contacts into your phone's contacts app.
+
+<Steps>
+<Step>
+
+Install DAVx⁵ from Google Play or F-Droid.
+
+</Step>
+<Step>
+
+On the phone, open Bondery and select **Open in DAVx⁵**.
+
+</Step>
+<Step>
+
+In DAVx⁵, check the values and select **Login**. Pick the **Bondery** address book.
+
+</Step>
+<Step>
+
+Open your contacts app. Bondery contacts show under the DAVx⁵ account.
+
+</Step>
+</Steps>
+
+To make Bondery the home for new contacts, set the DAVx⁵ account as the default account in your contacts app.
+
+To set up by hand, or from a computer, open DAVx⁵ and select **+**. Choose **Login with URL and user name**. Enter these values:
+
+- **Base URL**: `https://api.usebondery.com/dav/`
+- **User name**: your user name
+- **Password**: your device password
+
+DAVx⁵ does not touch your Google or phone-only contacts.
+
+<a id="thunderbird" />
+
+### Thunderbird
+
+<Steps>
+<Step>
+
+Open the **Address Book** tab.
+
+</Step>
+<Step>
+
+Select **New Address Book → Add CardDAV Address Book**.
+
+</Step>
+<Step>
+
+Enter your **User name** and the **Location** `https://api.usebondery.com/dav/`. Select **Continue**.
+
+</Step>
+<Step>
+
+Enter your **Password** when Thunderbird asks. Pick the **Bondery** address book and select **Add**.
+
+</Step>
+</Steps>
+
+<a id="other-apps" />
+
+### Other apps
+
+Any CardDAV app can connect. Use these values:
+
+- **URL**: `https://api.usebondery.com/dav/`
+- **User name**: your user name
+- **Password**: your device password
+
+Some apps ask only for the host. Use `api.usebondery.com` there. Apps that look for CardDAV on their own find it through `/.well-known/carddav`.
+
+<a id="self-hosted" />
+
+### Self-hosted
+
+On a self-hosted instance, replace `api.usebondery.com` with the host of your API URL. Bondery fills this in for you on the setup screen.
+
+CardDAV is on by default. The operator can turn it off with `BONDERY_INFRA_CARDDAV_ENABLED=false` and a restart of the API. See [CardDAV contact sync](../deploy/configuration.mdx#carddav-contact-sync). While it is off, the CardDAV tile does not appear in Settings. A proxy or firewall in front of the API must pass the `PROPFIND` and `REPORT` methods.
+
+## What happens when you change something
+
+| You do this | Bondery does this |
+|---|---|
+| Edit a synced field in Bondery | Every device gets the change at its next check. |
+| Edit a Bondery-only field, such as a note or a tag | Nothing reaches your devices. |
+| Add a contact in Bondery | The contact appears on every device. |
+| Delete a contact in Bondery | The contact leaves every device. |
+| Edit a synced field on a device | Bondery updates the contact at once. Other devices get it at their next check. |
+| Add a contact on a device | Bondery creates the contact. It does not merge it with an existing one. If it looks like a duplicate, Bondery suggests a merge, as it does after an import. |
+| Delete a contact on a device | Bondery deletes the contact, with its notes and history. |
+| Link two contacts on an iPhone | Nothing changes in Bondery. Merge them in Bondery. |
+
+**Conflicts.** Two edits can meet before a device syncs. If they touch different parts of a contact, both stay. If they touch the same part, such as the phone numbers, the device wins. It made the later edit.
+
+**Deleting.** A delete on a device is a real delete, as in the Bondery web app. There is no undo. If you want to check first, delete in Bondery.
+
+**Groups on a device.** A group you create in your phone's contacts app lives only in the Bondery address book. All your devices share it. It never becomes a Bondery group, and it is not part of your Bondery export.
+
+**Other accounts on the device.** Bondery sees only its own address book. It cannot read your iCloud, Google, or phone-only contacts. If you set Bondery as the default account, new contacts you create on the phone go to Bondery.
+
+## Manage devices
+
+<a id="manage-devices" />
+
+Find your devices in **Settings → Apps → CardDAV**. Each row shows the device name, the start of its password, and when it last synced. The three-dot menu on a row holds **Rotate password** and **Disconnect device**.
+
+- **Last synced.** It reads "Last synced 5 min ago". Before the first sync it reads "Waiting for first sync". After 7 days without a sync, it turns orange. Check the Bondery account on that device.
+- **Rename.** Select the name and type a new one.
+- **Rotate password.** Bondery makes a new password and shows it once. The device stops syncing until you enter it. Use this after a leak, or when a device lost its password.
+- **Disconnect a device.** The device stops syncing at once. Contacts already on it stay until you remove the Bondery account there. When you disconnect the last device, Bondery also deletes its copy of the address book. Your Bondery contacts stay.
+- **Device limit.** You can connect up to 5 devices. Disconnect one to add another.
+
+Add, rotate, and disconnect ask you to confirm it is you.
+
+**A paused device.** If one device deletes or edits a very large number of contacts in a short time, Bondery pauses writes from it. The row reads "Paused after unusual activity". The device can still download. Check what happened, then select **Resume**. This stops a buggy app from wiping your contacts.
+
+In its first 24 hours, a device can add or edit up to 2,000 contacts in 10 minutes, so it can upload the contacts that live only on your phone. After that, the limit is 200. Deletes are limited to 20 in 10 minutes from the start.
+
+## Privacy and security
+
+- **One password per device.** You can revoke one without touching the rest.
+- **The password works only for CardDAV.** It cannot open your Bondery account, the API, or any other part of Bondery.
+- **Bondery shows it once.** It stores only a hash, so nobody at Bondery can read it back.
+- **Revoking is immediate.** The next request from a removed device fails.
+- **Contacts go only to devices you connect.** There is no new third party in the path.
+
+The setup profile and the DAVx⁵ link both contain the password. Do not share them. Bondery builds them in your browser and never sends them anywhere.
+
+## Troubleshooting
+
+**The device says the password is wrong.** Check that you used the long user ID, not your email. If you are not sure, rotate the password in Settings and enter the new one.
+
+**Contacts do not show up.**
+
+- Check that **Contacts** is on for the Bondery account on the device.
+- On Android, open DAVx⁵ and check that the Bondery address book is selected for sync.
+- On iPhone, make sure the Contacts app shows the **Bondery** group in **Lists**.
+- In Bondery, look at the device row. "Waiting for first sync" means the device has not connected yet.
+
+**New phone contacts do not show up in Bondery.** Check where the phone saves new contacts. Your phone might use iCloud or Google as the default account. Set Bondery as the default account, or move the contact to Bondery.
+
+**Contacts are slow to sync.** The device decides when to check. Open the Contacts app to check sooner. On Android, tap **Sync now** in DAVx⁵.
+
+If nothing helps, see [Getting help](../getting-help-and-troubleshooting.mdx).
+
+## FAQ
+
+<Accordions type="single">
+<Accordion title="Is Android supported?">
+
+Yes. Android has no built-in CardDAV, so install DAVx⁵ first. It is paid on Google Play and free on F-Droid. DAVx⁵ loads your Bondery contacts into your phone's contacts app, such as Google Contacts or Samsung Contacts. Set it up with one tap from the link in Bondery.
+
+</Accordion>
+<Accordion title="Do my Google Contacts or Samsung Contacts change?">
+
+Your contacts app shows Bondery contacts under a separate DAVx⁵ account. Your Google and Samsung contacts stay as they are.
+
+</Accordion>
+<Accordion title="Why does the setup link hold my password?">
+
+So DAVx⁵ can fill in everything for you. The password works only for contact sync, and you can revoke it in Settings at any time. Do not share the link.
+
+</Accordion>
+<Accordion title="Why is the server the API host?">
+
+CardDAV runs on the Bondery API, not on the web app. On hosted Bondery that host is `api.usebondery.com`. Beta and self-hosted instances use their own API host.
+
+</Accordion>
+<Accordion title="Why are some fields missing on my phone?">
+
+An address book card holds names, phones, emails, addresses, websites, socials, dates, and a photo. Notes, history, tags, groups, and reminders stay in Bondery. The card format has no place for them.
+
+</Accordion>
+<Accordion title="Why do my phone's groups not appear in Bondery?">
+
+A group made in your phone's contacts app is stored as a card in the address book. Bondery keeps it so all your devices see the same groups, but it does not turn it into a Bondery group.
+
+</Accordion>
+<Accordion title="If I delete a contact on my phone, is it gone from Bondery?">
+
+Yes. A contact you delete on a connected device is deleted in Bondery too, with its notes and history. There is no undo, so delete in Bondery if you want to check first.
+
+</Accordion>
+<Accordion title="How often does it sync?">
+
+Your phone or app decides. Most check every 15 minutes to a few hours. Open the Contacts app to check sooner.
+
+</Accordion>
+<Accordion title="Can I choose which contacts sync?">
+
+Not yet. All your contacts sync.
+
+</Accordion>
+<Accordion title="Why is my username a long ID?">
+
+Your email can change. This ID never does, so your devices keep working.
+
+</Accordion>
+<Accordion title="Does Bondery touch my iCloud or Google contacts?">
+
+No. Bondery writes only to its own address book.
+
+</Accordion>
+<Accordion title="What happens when I disconnect a device?">
+
+It stops syncing at once. The contacts stay on it until you remove the Bondery account there.
+
+</Accordion>
+<Accordion title="How many devices can I connect?">
+
+Up to 5.
+
+</Accordion>
+</Accordions>

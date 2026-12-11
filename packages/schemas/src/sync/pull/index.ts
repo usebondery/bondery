@@ -5,7 +5,7 @@ export {
   syncChangeOperationSchema,
   syncChangeSchema,
   syncPullResponseSchema,
-} from "./schema.js";
+} from "#sync/pull/schema.js";
 export type {
   SyncBatch,
   SyncBootstrapResponse,
@@ -13,4 +13,4 @@ export type {
   SyncChange,
   SyncChangeOperation,
   SyncPullResponse,
-} from "./types.js";
+} from "#sync/pull/types.js";

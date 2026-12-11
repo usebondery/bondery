@@ -470,9 +470,10 @@ components:
               type:
                 type: string
                 enum:
+                  - mobile
                   - home
                   - work
-                description: Phone category, such as home or work
+                description: "Phone category: mobile, home, or work"
               value:
                 type: string
                 minLength: 1
@@ -1730,6 +1731,229 @@ paths:
                       ok: true
                   status: ok
                   timestamp: 2026-01-15T12:00:00.000Z
+  /features:
+    get:
+      summary: List feature availability
+      tags:
+        - Features
+      description: "Which optional features this deployment can offer: billing, address lookup, AI chat and analytics. Each
+        entry is an id, a state (available, disabled, unconfigured or unlicensed) and a stable reason code. No env key
+        names, no values, and no operator detail. Resolved at API boot, so restart the API after changing the keys or
+        the switch of a feature. Unauthenticated, because a sign-in page needs the answer before a session exists.
+        Cached by clients for up to 60 seconds."
+      responses:
+        "200":
+          description: Feature availability on this deployment
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                features:
+                  - id: address-lookup
+                    reason: available
+                    state: available
+                  - id: ai-chat
+                    reason: available
+                    state: available
+                  - id: analytics
+                    reason: configuration_missing
+                    state: unconfigured
+                  - id: billing
+                    reason: operator_disabled
+                    state: disabled
+              schema:
+                type: object
+                properties:
+                  features:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          enum:
+                            - address-lookup
+                            - ai-chat
+                            - analytics
+                            - auth-github
+                            - auth-linkedin
+                            - billing
+                            - carddav
+                            - csp-reports
+                          description: The optional feature this entry describes
+                        reason:
+                          type: string
+                          enum:
+                            - available
+                            - configuration_invalid
+                            - configuration_missing
+                            - license_required
+                            - operator_disabled
+                          description: Stable code for why the feature is in this state
+                        state:
+                          type: string
+                          enum:
+                            - available
+                            - disabled
+                            - unconfigured
+                            - unlicensed
+                          description: available when the feature works on this deployment; disabled, unconfigured or unlicensed when it does not
+                      required:
+                        - id
+                        - reason
+                        - state
+                      additionalProperties: false
+                    description: Every optional feature, resolved for this deployment
+                required:
+                  - features
+                additionalProperties: false
+                example:
+                  features:
+                    - id: address-lookup
+                      reason: available
+                      state: available
+                    - id: ai-chat
+                      reason: available
+                      state: available
+                    - id: analytics
+                      reason: configuration_missing
+                      state: unconfigured
+                    - id: billing
+                      reason: operator_disabled
+                      state: disabled
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /mobile/manifest:
     get:
       summary: Fetch mobile manifest
@@ -1892,9 +2116,10 @@ paths:
       summary: List sign-in providers
       tags:
         - Auth
-      description: Public snapshot of which sign-in providers are configured on this API process. Booleans only — no client
-        ids, secrets, SMTP credentials, or reasons. The bitmap is computed at API boot from OAuth credentials and SMTP
-        env vars; restart the API after changing them. Unauthenticated. Cached by clients for up to 60 seconds.
+      description: Public snapshot of which sign-in providers this API offers. Booleans only. No client ids, secrets, SMTP
+        credentials, or reasons. GitHub and LinkedIn read the `auth-github` and `auth-linkedin` entries of `GET
+        /features`, so the two cannot disagree. Email reads the SMTP configuration. The snapshot is computed at API
+        boot; restart the API after changing the credentials. Unauthenticated. Cached by clients for up to 60 seconds.
       responses:
         "200":
           description: Configured social OAuth providers
@@ -2347,9 +2572,10 @@ paths:
                               type:
                                 type: string
                                 enum:
+                                  - mobile
                                   - home
                                   - work
-                                description: Phone category, such as home or work
+                                description: "Phone category: mobile, home, or work"
                               value:
                                 type: string
                                 minLength: 1
@@ -2902,9 +3128,10 @@ paths:
                       type:
                         type: string
                         enum:
+                          - mobile
                           - home
                           - work
-                        description: Phone category, such as home or work
+                        description: "Phone category: mobile, home, or work"
                       value:
                         type: string
                         minLength: 1
@@ -5593,9 +5820,10 @@ paths:
                       type:
                         type: string
                         enum:
+                          - mobile
                           - home
                           - work
-                        description: Phone category, such as home or work
+                        description: "Phone category: mobile, home, or work"
                       value:
                         type: string
                         minLength: 1
@@ -13708,14 +13936,978 @@ paths:
                 $ref: "#/components/schemas/ApiError"
   /contacts/import/vcard/parse:
     post:
-      summary: Parse a vCard file
+      summary: Parse a vCard or Outlook CSV file
       tags:
         - Import
-      description: Parse a vCard file and preview contacts for import.
+      description: "Parse vCard files or an Outlook contacts CSV and preview contacts for import. The request is multipart
+        form data: one or more `files` parts, and an optional text field `source` with the contact app the user picked
+        (one of the `VCardSourceId` values). The hint changes how a format with no marker in its content is read: for
+        `seznam` the name comes from the display name, because Seznam has one name field. An unknown or missing `source`
+        is ignored, and the hint never changes the detected source. A phone, website or email that fails the check the
+        app applies to a value typed by hand is dropped, and names and headline are cut to the length the app allows.
+        One request holds one kind of file. The response names the detected source: `outlook` for an Outlook CSV, and
+        for a vCard the app the card came from, or null when it cannot tell. Classic Outlook vCard files in windows-1250
+        are read with their own charset. A file the user can fix is rejected with HTTP 400 and one of these codes:
+        `import_file_invalid` (a file that cannot be read as a vCard or CSV, or no file), `import_csv_unrecognized` (a
+        CSV that is not an Outlook contacts export that Bondery can read: in Outlook on the web, open People, click
+        Export contacts, and upload that file), `import_file_kinds_mixed` (a vCard and a CSV in one request), or
+        `import_row_limit_exceeded` (a CSV with more than 20,000 rows)."
       security: *a1
       responses:
         "200":
-          description: Parsed vCard contacts
+          description: Parsed contacts
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                contacts:
+                  - addresses: []
+                    avatarUri: null
+                    emails:
+                      - preferred: true
+                        type: work
+                        value: ada@example.com
+                    facebook: null
+                    firstName: Ada
+                    headline: Mathematician
+                    importantDates: null
+                    instagram: null
+                    issues: []
+                    isValid: true
+                    lastName: Lovelace
+                    linkedin: null
+                    middleName: null
+                    phones:
+                      - preferred: true
+                        prefix: "+44"
+                        type: home
+                        value: "2079460958"
+                    signal: null
+                    tempId: tmp-vcard-1
+                    website: null
+                    whatsapp: null
+                detectedSource: google
+                dialect:
+                  encoding: null
+                  version: "2.1"
+                invalidCount: 0
+                totalCount: 1
+                validCount: 1
+              schema:
+                type: object
+                properties:
+                  contacts:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        addresses:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              addressCity:
+                                nullable: true
+                                description: City name
+                                type: string
+                              addressCountry:
+                                nullable: true
+                                description: Country name
+                                type: string
+                              addressCountryCode:
+                                nullable: true
+                                description: ISO 3166-1 alpha-2 country code
+                                type: string
+                              addressFormatted:
+                                nullable: true
+                                description: Full address on one line
+                                type: string
+                              addressLine1:
+                                nullable: true
+                                description: Street and house number
+                                type: string
+                              addressLine2:
+                                nullable: true
+                                description: Second address line, such as a unit
+                                type: string
+                              addressPostalCode:
+                                nullable: true
+                                description: Postal or ZIP code
+                                type: string
+                              addressState:
+                                nullable: true
+                                description: State or region name
+                                type: string
+                              addressStateCode:
+                                nullable: true
+                                description: State or region code
+                                type: string
+                              geocodeSource:
+                                nullable: true
+                                description: How the coordinates were resolved
+                                type: string
+                                enum:
+                                  - mapy.com
+                              latitude:
+                                nullable: true
+                                description: Latitude in decimal degrees
+                                type: number
+                              longitude:
+                                nullable: true
+                                description: Longitude in decimal degrees
+                                type: number
+                              preferred:
+                                type: boolean
+                                description: True when this is the contact's primary address
+                              timezone:
+                                nullable: true
+                                description: IANA timezone name for this address
+                                type: string
+                              type:
+                                type: string
+                                enum:
+                                  - home
+                                  - work
+                                  - other
+                                description: Address category
+                              validity:
+                                type: string
+                                enum:
+                                  - valid
+                                  - unverifiable
+                                  - invalid
+                                description: Whether the geocoder verified this address
+                              value:
+                                type: string
+                                description: Display value of the address
+                            required:
+                              - addressCity
+                              - addressCountry
+                              - addressCountryCode
+                              - addressFormatted
+                              - addressLine1
+                              - addressLine2
+                              - addressPostalCode
+                              - addressState
+                              - addressStateCode
+                              - geocodeSource
+                              - latitude
+                              - longitude
+                              - preferred
+                              - timezone
+                              - type
+                              - validity
+                              - value
+                            additionalProperties: false
+                          description: Postal addresses from the vCard
+                        avatarUri:
+                          nullable: true
+                          description: Embedded avatar data URI, or null when unset
+                          type: string
+                        emails:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              preferred:
+                                type: boolean
+                                description: True when this is the contact's primary email address
+                              type:
+                                type: string
+                                enum:
+                                  - home
+                                  - work
+                                description: Email category, such as home or work
+                              value:
+                                type: string
+                                description: Email address
+                            required:
+                              - preferred
+                              - type
+                              - value
+                            additionalProperties: false
+                          description: Email addresses from the vCard
+                        facebook:
+                          nullable: true
+                          description: Facebook profile URL or handle
+                          type: string
+                        firstName:
+                          type: string
+                          description: Given name
+                        headline:
+                          nullable: true
+                          description: Short role or description line
+                          type: string
+                        importantDates:
+                          nullable: true
+                          description: Birthdays and other recurring dates
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              date:
+                                type: string
+                                description: Date in `YYYY-MM-DD` form
+                              note:
+                                nullable: true
+                                description: Free-text note for this date
+                                type: string
+                              type:
+                                type: string
+                                enum:
+                                  - birthday
+                                  - anniversary
+                                  - nameday
+                                  - graduation
+                                  - other
+                                description: Kind of important date, such as birthday or anniversary
+                            required:
+                              - date
+                              - note
+                              - type
+                            additionalProperties: false
+                        instagram:
+                          nullable: true
+                          description: Instagram profile URL or handle
+                          type: string
+                        issues:
+                          type: array
+                          items:
+                            type: string
+                          description: Parse issues for this row
+                        isValid:
+                          type: boolean
+                          description: True when this row can be imported
+                        lastName:
+                          type: string
+                          description: Family name
+                        linkedin:
+                          nullable: true
+                          description: LinkedIn profile URL
+                          type: string
+                        middleName:
+                          nullable: true
+                          description: Middle name
+                          type: string
+                        phones:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              preferred:
+                                type: boolean
+                                description: True when this is the contact's primary phone number
+                              prefix:
+                                type: string
+                                description: Country calling code, digits only
+                              type:
+                                type: string
+                                enum:
+                                  - mobile
+                                  - home
+                                  - work
+                                description: "Phone category: mobile, home, or work"
+                              value:
+                                type: string
+                                description: Phone number in local or international form
+                            required:
+                              - preferred
+                              - prefix
+                              - type
+                              - value
+                            additionalProperties: false
+                          description: Phone numbers from the vCard
+                        signal:
+                          nullable: true
+                          description: Signal username
+                          type: string
+                        tempId:
+                          type: string
+                          description: Temporary identifier for this import row
+                        website:
+                          nullable: true
+                          description: Personal or company website URL
+                          type: string
+                        whatsapp:
+                          nullable: true
+                          description: WhatsApp number
+                          type: string
+                      required:
+                        - addresses
+                        - avatarUri
+                        - emails
+                        - facebook
+                        - firstName
+                        - headline
+                        - importantDates
+                        - instagram
+                        - issues
+                        - isValid
+                        - lastName
+                        - linkedin
+                        - middleName
+                        - phones
+                        - signal
+                        - tempId
+                        - website
+                        - whatsapp
+                      additionalProperties: false
+                    description: Prepared contacts from the uploaded vCard file or Outlook CSV
+                  detectedSource:
+                    nullable: true
+                    description: Detected contact app, or null when the file is mixed or unknown
+                    type: string
+                    enum:
+                      - proton
+                      - google
+                      - samsung
+                      - nextcloud
+                      - apple
+                      - outlook
+                      - seznam
+                      - other
+                  dialect:
+                    type: object
+                    properties:
+                      encoding:
+                        nullable: true
+                        description: Declared ENCODING parameter from the file, or null when none is set
+                        type: string
+                      version:
+                        nullable: true
+                        description: vCard VERSION of the upload, or null when cards disagree or the file is a CSV
+                        type: string
+                    required:
+                      - encoding
+                      - version
+                    additionalProperties: false
+                    description: vCard version and encoding observed in the file. Both are null for a CSV
+                  invalidCount:
+                    type: number
+                    description: Number of rows that cannot be imported
+                  totalCount:
+                    type: number
+                    description: Total rows in the file
+                  validCount:
+                    type: number
+                    description: Number of rows that can be imported
+                required:
+                  - contacts
+                  - detectedSource
+                  - dialect
+                  - invalidCount
+                  - totalCount
+                  - validCount
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /contacts/import/vcard/commit:
+    post:
+      summary: Commit a contacts-file import
+      tags:
+        - Import
+      description: "Commit a contacts-file import from previously parsed contacts. The optional `source` picks the default
+        group: Outlook and Seznam have their own groups, and any other source uses the vCard group."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                contacts:
+                  maxItems: 25
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      addresses:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            addressCity:
+                              nullable: true
+                              description: City name
+                              type: string
+                            addressCountry:
+                              nullable: true
+                              description: Country name
+                              type: string
+                            addressCountryCode:
+                              nullable: true
+                              description: ISO 3166-1 alpha-2 country code
+                              type: string
+                            addressFormatted:
+                              nullable: true
+                              description: Full address on one line
+                              type: string
+                            addressLine1:
+                              nullable: true
+                              description: Street and house number
+                              type: string
+                            addressLine2:
+                              nullable: true
+                              description: Second address line, such as a unit
+                              type: string
+                            addressPostalCode:
+                              nullable: true
+                              description: Postal or ZIP code
+                              type: string
+                            addressState:
+                              nullable: true
+                              description: State or region name
+                              type: string
+                            addressStateCode:
+                              nullable: true
+                              description: State or region code
+                              type: string
+                            geocodeSource:
+                              nullable: true
+                              description: How the coordinates were resolved
+                              type: string
+                              enum:
+                                - mapy.com
+                            latitude:
+                              nullable: true
+                              description: Latitude in decimal degrees
+                              type: number
+                            longitude:
+                              nullable: true
+                              description: Longitude in decimal degrees
+                              type: number
+                            preferred:
+                              type: boolean
+                              description: True when this is the contact's primary address
+                            timezone:
+                              nullable: true
+                              description: IANA timezone name for this address
+                              type: string
+                            type:
+                              type: string
+                              enum:
+                                - home
+                                - work
+                                - other
+                              description: Address category
+                            validity:
+                              type: string
+                              enum:
+                                - valid
+                                - unverifiable
+                                - invalid
+                              description: Whether the geocoder verified this address
+                            value:
+                              type: string
+                              description: Display value of the address
+                          required:
+                            - addressCity
+                            - addressCountry
+                            - addressCountryCode
+                            - addressFormatted
+                            - addressLine1
+                            - addressLine2
+                            - addressPostalCode
+                            - addressState
+                            - addressStateCode
+                            - geocodeSource
+                            - latitude
+                            - longitude
+                            - preferred
+                            - timezone
+                            - type
+                            - validity
+                            - value
+                        description: Postal addresses from the vCard
+                      avatarUri:
+                        nullable: true
+                        description: Embedded avatar data URI, or null when unset
+                        type: string
+                      emails:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            preferred:
+                              type: boolean
+                              description: True when this is the contact's primary email address
+                            type:
+                              type: string
+                              enum:
+                                - home
+                                - work
+                              description: Email category, such as home or work
+                            value:
+                              type: string
+                              description: Email address
+                          required:
+                            - preferred
+                            - type
+                            - value
+                        description: Email addresses from the vCard
+                      facebook:
+                        nullable: true
+                        description: Facebook profile URL or handle
+                        type: string
+                      firstName:
+                        type: string
+                        description: Given name
+                      headline:
+                        nullable: true
+                        description: Short role or description line
+                        type: string
+                      importantDates:
+                        nullable: true
+                        description: Birthdays and other recurring dates
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date:
+                              type: string
+                              description: Date in `YYYY-MM-DD` form
+                            note:
+                              nullable: true
+                              description: Free-text note for this date
+                              type: string
+                            type:
+                              type: string
+                              enum:
+                                - birthday
+                                - anniversary
+                                - nameday
+                                - graduation
+                                - other
+                              description: Kind of important date, such as birthday or anniversary
+                          required:
+                            - date
+                            - note
+                            - type
+                      instagram:
+                        nullable: true
+                        description: Instagram profile URL or handle
+                        type: string
+                      issues:
+                        type: array
+                        items:
+                          type: string
+                        description: Parse issues for this row
+                      isValid:
+                        type: boolean
+                        description: True when this row can be imported
+                      lastName:
+                        type: string
+                        description: Family name
+                      linkedin:
+                        nullable: true
+                        description: LinkedIn profile URL
+                        type: string
+                      middleName:
+                        nullable: true
+                        description: Middle name
+                        type: string
+                      phones:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            preferred:
+                              type: boolean
+                              description: True when this is the contact's primary phone number
+                            prefix:
+                              type: string
+                              description: Country calling code, digits only
+                            type:
+                              type: string
+                              enum:
+                                - mobile
+                                - home
+                                - work
+                              description: "Phone category: mobile, home, or work"
+                            value:
+                              type: string
+                              description: Phone number in local or international form
+                          required:
+                            - preferred
+                            - prefix
+                            - type
+                            - value
+                        description: Phone numbers from the vCard
+                      signal:
+                        nullable: true
+                        description: Signal username
+                        type: string
+                      tempId:
+                        type: string
+                        description: Temporary identifier for this import row
+                      website:
+                        nullable: true
+                        description: Personal or company website URL
+                        type: string
+                      whatsapp:
+                        nullable: true
+                        description: WhatsApp number
+                        type: string
+                    required:
+                      - addresses
+                      - avatarUri
+                      - emails
+                      - facebook
+                      - firstName
+                      - headline
+                      - importantDates
+                      - instagram
+                      - issues
+                      - isValid
+                      - lastName
+                      - linkedin
+                      - middleName
+                      - phones
+                      - signal
+                      - tempId
+                      - website
+                      - whatsapp
+                  description: Prepared contacts to import
+                source:
+                  description: Contact app of the file. It picks the default import group
+                  type: string
+                  enum:
+                    - proton
+                    - google
+                    - samsung
+                    - nextcloud
+                    - apple
+                    - outlook
+                    - seznam
+                    - other
+              required:
+                - contacts
+            example:
+              contacts:
+                - &a3
+                  addresses: []
+                  avatarUri: null
+                  emails:
+                    - preferred: true
+                      type: work
+                      value: ada@example.com
+                  facebook: null
+                  firstName: Ada
+                  headline: Mathematician
+                  importantDates: null
+                  instagram: null
+                  issues: []
+                  isValid: true
+                  lastName: Lovelace
+                  linkedin: null
+                  middleName: null
+                  phones:
+                    - preferred: true
+                      prefix: "+44"
+                      type: home
+                      value: "2079460958"
+                  signal: null
+                  tempId: tmp-vcard-1
+                  website: null
+                  whatsapp: null
+              source: google
+      security: *a1
+      responses:
+        "200":
+          description: Contacts-file import result
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                importedCount: 12
+                skippedCount: 0
+              schema:
+                type: object
+                properties:
+                  importedCount:
+                    type: number
+                    description: Number of contacts created
+                  skippedCount:
+                    type: number
+                    description: Number of contacts skipped
+                required:
+                  - importedCount
+                  - skippedCount
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /contacts/import/thunderbird/parse:
+    post:
+      summary: Parse a Thunderbird export
+      tags:
+        - Import
+      description: Parse a Thunderbird address book CSV and preview contacts for import.
+      security: *a1
+      responses:
+        "200":
+          description: Parsed Thunderbird contacts
           headers:
             RateLimit:
               $ref: "#/components/headers/RateLimit"
@@ -13963,9 +15155,10 @@ paths:
                               type:
                                 type: string
                                 enum:
+                                  - mobile
                                   - home
                                   - work
-                                description: Phone category, such as home or work
+                                description: "Phone category: mobile, home, or work"
                               value:
                                 type: string
                                 description: Phone number in local or international form
@@ -14011,13 +15204,13 @@ paths:
                         - website
                         - whatsapp
                       additionalProperties: false
-                    description: Prepared contacts from the vCard file
+                    description: Prepared contacts from the Thunderbird CSV
                   invalidCount:
                     type: number
                     description: Number of rows that cannot be imported
                   totalCount:
                     type: number
-                    description: Total rows in the file
+                    description: Total rows in the export
                   validCount:
                     type: number
                     description: Number of rows that can be imported
@@ -14156,12 +15349,12 @@ paths:
                   type: service_unavailable_error
               schema:
                 $ref: "#/components/schemas/ApiError"
-  /contacts/import/vcard/commit:
+  /contacts/import/thunderbird/commit:
     post:
-      summary: Commit a vCard import
+      summary: Commit a Thunderbird import
       tags:
         - Import
-      description: Commit a vCard import from previously parsed contacts.
+      description: Commit a Thunderbird import from previously parsed contacts.
       requestBody:
         required: true
         content:
@@ -14374,9 +15567,10 @@ paths:
                             type:
                               type: string
                               enum:
+                                - mobile
                                 - home
                                 - work
-                              description: Phone category, such as home or work
+                              description: "Phone category: mobile, home, or work"
                             value:
                               type: string
                               description: Phone number in local or international form
@@ -14425,35 +15619,11 @@ paths:
                 - contacts
             example:
               contacts:
-                - addresses: []
-                  avatarUri: null
-                  emails:
-                    - preferred: true
-                      type: work
-                      value: ada@example.com
-                  facebook: null
-                  firstName: Ada
-                  headline: Mathematician
-                  importantDates: null
-                  instagram: null
-                  issues: []
-                  isValid: true
-                  lastName: Lovelace
-                  linkedin: null
-                  middleName: null
-                  phones:
-                    - preferred: true
-                      prefix: "+44"
-                      type: home
-                      value: "2079460958"
-                  signal: null
-                  tempId: tmp-vcard-1
-                  website: null
-                  whatsapp: null
+                - *a3
       security: *a1
       responses:
         "200":
-          description: vCard import result
+          description: Thunderbird import result
           headers:
             RateLimit:
               $ref: "#/components/headers/RateLimit"
@@ -16049,9 +17219,10 @@ paths:
                               type:
                                 type: string
                                 enum:
+                                  - mobile
                                   - home
                                   - work
-                                description: Phone category, such as home or work
+                                description: "Phone category: mobile, home, or work"
                               value:
                                 type: string
                                 minLength: 1
@@ -16432,7 +17603,7 @@ paths:
                         $ref: "#/components/schemas/ContactId"
                   required:
                     - contactFilter
-            example: &a3
+            example: &a4
               personIds:
                 - 550e8400-e29b-41d4-a716-446655440000
       parameters:
@@ -18263,7 +19434,7 @@ paths:
                   description: Contact identifiers to include
               required:
                 - personIds
-            example: *a3
+            example: *a4
       parameters:
         - schema:
             pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
@@ -23008,7 +24179,7 @@ paths:
                         description: True when product analytics collection is on
                       reminderSendHour:
                         type: string
-                        pattern: ^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$
+                        pattern: ^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$
                         description: Local time of day to send reminder emails, as `HH:MM` or `HH:MM:SS`
                       rightSwipeAction:
                         type: string
@@ -23293,7 +24464,7 @@ paths:
                   description: True when product analytics collection is on
                 reminderSendHour:
                   type: string
-                  pattern: ^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$
+                  pattern: ^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$
                   description: Local time of day to send reminder emails, as `HH:MM` or `HH:MM:SS`
                 rightSwipeAction:
                   type: string
@@ -24933,6 +26104,1366 @@ paths:
                   type: service_unavailable_error
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /me/carddav:
+    get:
+      summary: Get CardDAV settings
+      tags:
+        - Me
+      description: Return the CardDAV server address, the username and the connected devices. `enabled` is false when this
+        server does not offer CardDAV sync.
+      security: *a2
+      responses:
+        "200":
+          description: CardDAV settings
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                carddav:
+                  devices:
+                    - clientFamily: AddressBookCore
+                      createdAt: 2026-01-15T12:00:00.000Z
+                      id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                      keyStart: bondery_dav_k9x2
+                      lastSeenAt: 2026-01-15T12:00:00.000Z
+                      lastSyncedAt: 2026-01-15T12:00:00.000Z
+                      name: Ada's iPhone
+                      pausedAt: null
+                  enabled: true
+                  maxDevices: 5
+                  serverUrl: https://api.usebondery.com/dav/
+                  username: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+              schema:
+                type: object
+                properties:
+                  carddav:
+                    type: object
+                    properties:
+                      devices:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            clientFamily:
+                              nullable: true
+                              description: "Client the device last used: dataaccessd, AddressBookCore, DAVx5, Thunderbird, or other. Null before the
+                                first request"
+                              type: string
+                            createdAt:
+                              type: string
+                              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                              description: Creation time as ISO 8601 with timezone offset
+                            id:
+                              type: string
+                              format: uuid
+                              description: Device identifier
+                            keyStart:
+                              type: string
+                              description: First characters of the device password, to tell devices apart
+                            lastSeenAt:
+                              nullable: true
+                              description: Time of the last signed-in request from the device
+                              type: string
+                              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                            lastSyncedAt:
+                              nullable: true
+                              description: Time of the last successful sync answer to the device
+                              type: string
+                              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                            name:
+                              type: string
+                              description: Display name for the device
+                            pausedAt:
+                              nullable: true
+                              description: Time the mass-change guard paused writes from the device. Null when the device can write
+                              type: string
+                              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                          required:
+                            - clientFamily
+                            - createdAt
+                            - id
+                            - keyStart
+                            - lastSeenAt
+                            - lastSyncedAt
+                            - name
+                            - pausedAt
+                          additionalProperties: false
+                        description: Devices connected to this account
+                      enabled:
+                        type: boolean
+                        description: True when this deployment offers CardDAV sync
+                      maxDevices:
+                        type: number
+                        description: Most devices one account can connect
+                      serverUrl:
+                        type: string
+                        description: CardDAV server address to enter on a device
+                      username:
+                        type: string
+                        description: Username to enter on a device. It is the account identifier
+                    required:
+                      - devices
+                      - enabled
+                      - maxDevices
+                      - serverUrl
+                      - username
+                    additionalProperties: false
+                    description: CardDAV sync settings and connected devices
+                required:
+                  - carddav
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/carddav/devices:
+    post:
+      summary: Connect a CardDAV device
+      tags:
+        - Me
+      description: Connect a device. The response holds the device password. It is shown once and cannot be read again.
+        Requires a one-shot `X-Bondery-Step-Up` token from `POST /me/step-up`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                  description: Display name for the device, for example the phone model
+              required:
+                - name
+            example: &a5
+              name: Ada's iPhone
+      security: *a2
+      responses:
+        "201":
+          description: Device created
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                credentials:
+                  password: bondery_dav_EXAMPLEONLYnotarealpassword
+                  serverUrl: https://api.usebondery.com/dav/
+                  username: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
+              schema:
+                type: object
+                properties:
+                  credentials:
+                    type: object
+                    properties:
+                      password:
+                        type: string
+                        description: Device password. Shown only once, when the device is created or rotated
+                      serverUrl:
+                        type: string
+                        description: CardDAV server address to enter on the device
+                      username:
+                        type: string
+                        description: Username to enter on the device. It is the account identifier
+                    required:
+                      - password
+                      - serverUrl
+                      - username
+                    additionalProperties: false
+                    description: Credentials to enter on the device
+                  device:
+                    type: object
+                    properties:
+                      clientFamily:
+                        nullable: true
+                        description: "Client the device last used: dataaccessd, AddressBookCore, DAVx5, Thunderbird, or other. Null before the
+                          first request"
+                        type: string
+                      createdAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Creation time as ISO 8601 with timezone offset
+                      id:
+                        type: string
+                        format: uuid
+                        description: Device identifier
+                      keyStart:
+                        type: string
+                        description: First characters of the device password, to tell devices apart
+                      lastSeenAt:
+                        nullable: true
+                        description: Time of the last signed-in request from the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      lastSyncedAt:
+                        nullable: true
+                        description: Time of the last successful sync answer to the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      name:
+                        type: string
+                        description: Display name for the device
+                      pausedAt:
+                        nullable: true
+                        description: Time the mass-change guard paused writes from the device. Null when the device can write
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                    required:
+                      - clientFamily
+                      - createdAt
+                      - id
+                      - keyStart
+                      - lastSeenAt
+                      - lastSyncedAt
+                      - name
+                      - pausedAt
+                    additionalProperties: false
+                    description: The device
+                required:
+                  - credentials
+                  - device
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Conflict
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Relationship already exists. Call get_relationships for that personId and update the existing
+                    relationship instead of creating another.
+                  code: relationship_already_exists
+                  doc_url: https://usebondery.com/docs/api/errors/relationship_already_exists
+                  message: Relationship already exists
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: conflict_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/carddav/devices/{id}:
+    patch:
+      summary: Rename a CardDAV device
+      tags:
+        - Me
+      description: Rename a device.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                  description: Display name for the device, for example the phone model
+              required:
+                - name
+            example: *a5
+      parameters:
+        - schema:
+            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            description: Contact identifier
+            allOf:
+              - $ref: "#/components/schemas/ContactId"
+          in: path
+          name: id
+          required: true
+          description: Contact identifier
+      security: *a2
+      responses:
+        "200":
+          description: Updated device
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
+              schema:
+                type: object
+                properties:
+                  device:
+                    type: object
+                    properties:
+                      clientFamily:
+                        nullable: true
+                        description: "Client the device last used: dataaccessd, AddressBookCore, DAVx5, Thunderbird, or other. Null before the
+                          first request"
+                        type: string
+                      createdAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Creation time as ISO 8601 with timezone offset
+                      id:
+                        type: string
+                        format: uuid
+                        description: Device identifier
+                      keyStart:
+                        type: string
+                        description: First characters of the device password, to tell devices apart
+                      lastSeenAt:
+                        nullable: true
+                        description: Time of the last signed-in request from the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      lastSyncedAt:
+                        nullable: true
+                        description: Time of the last successful sync answer to the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      name:
+                        type: string
+                        description: Display name for the device
+                      pausedAt:
+                        nullable: true
+                        description: Time the mass-change guard paused writes from the device. Null when the device can write
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                    required:
+                      - clientFamily
+                      - createdAt
+                      - id
+                      - keyStart
+                      - lastSeenAt
+                      - lastSyncedAt
+                      - name
+                      - pausedAt
+                    additionalProperties: false
+                    description: The device
+                required:
+                  - device
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      summary: Remove a CardDAV device
+      tags:
+        - Me
+      description: Remove a device. Its password stops working at once. Cards already on the device stay there. Removing the
+        last device also deletes the synced address book copy. Contacts stay. Requires a one-shot `X-Bondery-Step-Up`
+        token from `POST /me/step-up`.
+      parameters:
+        - schema:
+            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            description: Contact identifier
+            allOf:
+              - $ref: "#/components/schemas/ContactId"
+          in: path
+          name: id
+          required: true
+          description: Contact identifier
+      security: *a2
+      responses:
+        "204":
+          description: No content
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/carddav/devices/{id}/resume:
+    post:
+      summary: Resume a CardDAV device
+      tags:
+        - Me
+      description: Let a paused device write again. The mass-change guard pauses a device that sends too many changes at once.
+      parameters:
+        - schema:
+            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            description: Contact identifier
+            allOf:
+              - $ref: "#/components/schemas/ContactId"
+          in: path
+          name: id
+          required: true
+          description: Contact identifier
+      security: *a2
+      responses:
+        "200":
+          description: Resumed device
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
+              schema:
+                type: object
+                properties:
+                  device:
+                    type: object
+                    properties:
+                      clientFamily:
+                        nullable: true
+                        description: "Client the device last used: dataaccessd, AddressBookCore, DAVx5, Thunderbird, or other. Null before the
+                          first request"
+                        type: string
+                      createdAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Creation time as ISO 8601 with timezone offset
+                      id:
+                        type: string
+                        format: uuid
+                        description: Device identifier
+                      keyStart:
+                        type: string
+                        description: First characters of the device password, to tell devices apart
+                      lastSeenAt:
+                        nullable: true
+                        description: Time of the last signed-in request from the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      lastSyncedAt:
+                        nullable: true
+                        description: Time of the last successful sync answer to the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      name:
+                        type: string
+                        description: Display name for the device
+                      pausedAt:
+                        nullable: true
+                        description: Time the mass-change guard paused writes from the device. Null when the device can write
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                    required:
+                      - clientFamily
+                      - createdAt
+                      - id
+                      - keyStart
+                      - lastSeenAt
+                      - lastSyncedAt
+                      - name
+                      - pausedAt
+                    additionalProperties: false
+                    description: The device
+                required:
+                  - device
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/carddav/devices/{id}/rotate:
+    post:
+      summary: Rotate a CardDAV device password
+      tags:
+        - Me
+      description: Replace the device password. The old password stops working at once. The response holds the new password.
+        It is shown once. Requires a one-shot `X-Bondery-Step-Up` token from `POST /me/step-up`.
+      parameters:
+        - schema:
+            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            description: Contact identifier
+            allOf:
+              - $ref: "#/components/schemas/ContactId"
+          in: path
+          name: id
+          required: true
+          description: Contact identifier
+      security: *a2
+      responses:
+        "200":
+          description: Device rotated
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                credentials:
+                  password: bondery_dav_EXAMPLEONLYnotarealpassword
+                  serverUrl: https://api.usebondery.com/dav/
+                  username: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                device:
+                  clientFamily: AddressBookCore
+                  createdAt: 2026-01-15T12:00:00.000Z
+                  id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  keyStart: bondery_dav_k9x2
+                  lastSeenAt: 2026-01-15T12:00:00.000Z
+                  lastSyncedAt: 2026-01-15T12:00:00.000Z
+                  name: Ada's iPhone
+                  pausedAt: null
+              schema:
+                type: object
+                properties:
+                  credentials:
+                    type: object
+                    properties:
+                      password:
+                        type: string
+                        description: Device password. Shown only once, when the device is created or rotated
+                      serverUrl:
+                        type: string
+                        description: CardDAV server address to enter on the device
+                      username:
+                        type: string
+                        description: Username to enter on the device. It is the account identifier
+                    required:
+                      - password
+                      - serverUrl
+                      - username
+                    additionalProperties: false
+                    description: Credentials to enter on the device
+                  device:
+                    type: object
+                    properties:
+                      clientFamily:
+                        nullable: true
+                        description: "Client the device last used: dataaccessd, AddressBookCore, DAVx5, Thunderbird, or other. Null before the
+                          first request"
+                        type: string
+                      createdAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Creation time as ISO 8601 with timezone offset
+                      id:
+                        type: string
+                        format: uuid
+                        description: Device identifier
+                      keyStart:
+                        type: string
+                        description: First characters of the device password, to tell devices apart
+                      lastSeenAt:
+                        nullable: true
+                        description: Time of the last signed-in request from the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      lastSyncedAt:
+                        nullable: true
+                        description: Time of the last successful sync answer to the device
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      name:
+                        type: string
+                        description: Display name for the device
+                      pausedAt:
+                        nullable: true
+                        description: Time the mass-change guard paused writes from the device. Null when the device can write
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                    required:
+                      - clientFamily
+                      - createdAt
+                      - id
+                      - keyStart
+                      - lastSeenAt
+                      - lastSyncedAt
+                      - name
+                      - pausedAt
+                    additionalProperties: false
+                    description: The device
+                required:
+                  - credentials
+                  - device
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /me/mcp-consents:
     get:
       summary: List MCP consents
@@ -25666,7 +28197,8 @@ paths:
                     maximum: 9007199254740991
                     description: Next server sequence the client should pull from
                   requiresBootstrap:
-                    description: True when the client must run bootstrap before pull
+                    description: "True when the client must run bootstrap before pull: its cursor is above the server head, or below the
+                      user's bootstrap floor"
                     type: boolean
                 required:
                   - batches
@@ -26055,9 +28587,10 @@ paths:
                                     type:
                                       type: string
                                       enum:
+                                        - mobile
                                         - home
                                         - work
-                                      description: Phone category, such as home or work
+                                      description: "Phone category: mobile, home, or work"
                                     value:
                                       type: string
                                       minLength: 1
@@ -26334,9 +28867,10 @@ paths:
                                     type:
                                       type: string
                                       enum:
+                                        - mobile
                                         - home
                                         - work
-                                      description: Phone category, such as home or work
+                                      description: "Phone category: mobile, home, or work"
                                     value:
                                       type: string
                                       minLength: 1
@@ -27713,7 +30247,6 @@ paths:
       description: Public Chrome extension configuration. `minVersion` is the HTTP 426 floor (previous production CalVer).
         `latestVersion` is the current production CalVer for a non-blocking update nudge. Not a health probe — use `GET
         /health/live` for liveness.
-      security: *a2
       responses:
         "200":
           description: Extension manifest
@@ -29088,6 +31621,7 @@ paths:
                 data:
                   aiMessageLimit: 500
                   aiMessagesUsed: 12
+                  aiQuotaEnforced: true
                   aiMonthlyResetAt: 2026-01-15T12:00:00.000Z
                   amount: 900
                   billingStatus: active
@@ -29119,6 +31653,10 @@ paths:
                         description: When the chat quota resets, or null before the first message of the period
                         type: string
                         pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      aiQuotaEnforced:
+                        type: boolean
+                        description: True when a monthly chat message cap applies. False on a deployment that caps nothing, where aiMessageLimit
+                          is 0
                       amount:
                         nullable: true
                         description: Plan price in the smallest currency unit
@@ -29182,6 +31720,7 @@ paths:
                       - aiMessageLimit
                       - aiMessagesUsed
                       - aiMonthlyResetAt
+                      - aiQuotaEnforced
                       - amount
                       - billingStatus
                       - cancelAtPeriodEnd
@@ -29207,6 +31746,7 @@ paths:
                   data:
                     aiMessageLimit: 500
                     aiMessagesUsed: 12
+                    aiQuotaEnforced: true
                     aiMonthlyResetAt: 2026-01-15T12:00:00.000Z
                     amount: 900
                     billingStatus: active
@@ -30010,6 +32550,11 @@ tags:
       minute, rate limited to five requests per minute per client; returns 503 when critical dependencies are
       unavailable.
     name: Health
+  - description: Which optional features this deployment can offer. `GET /features` returns one entry per feature (billing,
+      maps, AI chat, analytics) with its state and a stable reason code — no env key names, no values, no operator
+      detail. Resolved at API boot and unauthenticated, so a sign-in page can hide what does not work here. A route that
+      belongs to an unavailable feature answers 404 `feature_unavailable`.
+    name: Features
   - description: Public authentication metadata. `GET /oauth-providers` reports which sign-in providers are configured on
       this API process (GitHub, LinkedIn, email/magic-link — booleans only). Social sign-in and account linking still go
       through Better Auth at `/auth/*`.

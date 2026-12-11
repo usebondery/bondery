@@ -25,9 +25,12 @@ pre-commit:
         - ".agents/agents/**"
         - ".agents/skills/**"
         - ".agents/mcp/**"
+        - ".agents/hooks/**"
         - ".claude/agents/**"
         - ".claude/skills/**"
+        - ".claude/settings.json"
         - ".cursor/agents/**"
+        - ".cursor/hooks.json"
         - ".mcp.json"
         - ".cursor/mcp.json"
       run: node scripts/dev/sync-agent-files.mjs --stage

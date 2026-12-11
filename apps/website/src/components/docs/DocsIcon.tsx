@@ -2,6 +2,7 @@
 
 import type { TablerIcon } from "@tabler/icons-react";
 import {
+  IconAddressBook,
   IconAdjustmentsHorizontal,
   IconAlertCircle,
   IconAppWindow,
@@ -64,6 +65,7 @@ import {
  * Add an entry when a new page needs an icon that is not here yet.
  */
 const DOCS_ICONS: Record<string, TablerIcon> = {
+  AddressBook: IconAddressBook,
   AdjustmentsHorizontal: IconAdjustmentsHorizontal,
   AlertCircle: IconAlertCircle,
   AppWindow: IconAppWindow,

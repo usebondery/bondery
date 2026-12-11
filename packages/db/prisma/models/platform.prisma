@@ -46,6 +46,8 @@ model Apikey {
   permissions         String?
   metadata            String?
 
+  carddavDevice       CarddavDevice?
+
   @@index([referenceId])
   @@index([configId])
   @@index([key])
@@ -149,6 +151,9 @@ model SyncChangeLog {
   // One server_sequence per emit batch; change_index distinguishes rows in the batch.
   @@id([userId, serverSequence, changeIndex])
   @@index([userId, serverSequence])
+  // The CardDAV reconciler finds the person of a child delete from the latest earlier row of
+  // the same entity.
+  @@index([userId, tableName, entityId, serverSequence(sort: Desc)], map: "sync_change_log_entity_lookup_idx")
   @@map("sync_change_log")
 }
 
@@ -188,6 +193,9 @@ model SyncUserSequence {
   userId       String @id @map("user_id") @db.Uuid
   user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   lastSequence BigInt @default(0) @map("last_sequence")
+  /// A client whose cursor is below this sequence must bootstrap again. Raised when the log
+  /// is known to hold gaps. `GET /sync/pull` answers `requiresBootstrap` for such a cursor.
+  bootstrapFloor BigInt @default(0) @map("bootstrap_floor")
 
   @@map("sync_user_sequence")
 }

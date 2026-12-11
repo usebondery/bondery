@@ -186,7 +186,12 @@ export interface VCardContactDraft {
   longitude: number | null;
   middleName: string | null;
   notes: string | null;
-  phones: Array<{ prefix: string; value: string; type: "home" | "work"; preferred: boolean }>;
+  phones: Array<{
+    prefix: string;
+    value: string;
+    type: "mobile" | "home" | "work";
+    preferred: boolean;
+  }>;
   raw: VCardRaw;
   signal: string | null;
   timezone: string | null;

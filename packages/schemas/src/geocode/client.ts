@@ -1,5 +1,5 @@
-import { geocodeSuggestResponseSchema, geocodeTimezoneResponseSchema } from "./schema.js";
-import type { GeocodeSuggestAddress } from "./types.js";
+import { geocodeSuggestResponseSchema, geocodeTimezoneResponseSchema } from "#geocode/schema.js";
+import type { GeocodeSuggestAddress } from "#geocode/types.js";
 
 export function parseGeocodeSuggestResponse(json: unknown): GeocodeSuggestAddress[] {
   const parsed = geocodeSuggestResponseSchema.parse(json);

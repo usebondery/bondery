@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
-import type { NamespacePrefixes } from "./generated/i18n/catalog-prefixes.js";
-import type { Catalog } from "./generated/i18n/catalog-types.js";
+import type { NamespacePrefixes } from "#generated/i18n/catalog-prefixes.js";
+import type { Catalog } from "#generated/i18n/catalog-types.js";
 
 /** Dot-joined nested key paths for a namespace JSON tree. */
 type JoinKeys<Prefix extends string, Key extends string> = Prefix extends ""
@@ -38,26 +38,26 @@ type SubtreeAtPrefix<T, Prefix extends string | undefined> = Prefix extends stri
     : never
   : T;
 
-export type * from "./generated/i18n/catalog-prefixes.js";
-export type { NamespacePrefixes } from "./generated/i18n/catalog-prefixes.js";
-export type { Catalog } from "./generated/i18n/catalog-types.js";
+export type * from "#generated/i18n/catalog-prefixes.js";
+export type { NamespacePrefixes } from "#generated/i18n/catalog-prefixes.js";
+export type { Catalog } from "#generated/i18n/catalog-types.js";
 
 /** Manifest namespace name. */
 export type NamespaceKey = keyof Catalog;
 
-export type WebNamespace = import("./generated/i18n/namespaces.js").WebNamespace;
-export type MobileNamespace = import("./generated/i18n/namespaces.js").MobileNamespace;
-export type ExtensionNamespace = import("./generated/i18n/namespaces.js").ExtensionNamespace;
-export type WebsiteNamespace = import("./generated/i18n/namespaces.js").WebsiteNamespace;
+export type WebNamespace = import("#generated/i18n/namespaces.js").WebNamespace;
+export type MobileNamespace = import("#generated/i18n/namespaces.js").MobileNamespace;
+export type ExtensionNamespace = import("#generated/i18n/namespaces.js").ExtensionNamespace;
+export type WebsiteNamespace = import("#generated/i18n/namespaces.js").WebsiteNamespace;
 
 /** Translation keys available under an optional keyPrefix within a namespace. */
 export type PrefixedKeys<
-  NS extends NamespaceKey,
+  Namespace extends NamespaceKey,
   Prefix extends string | undefined = undefined,
-> = NestedKeyPaths<SubtreeAtPrefix<Catalog[NS], Prefix>>;
+> = NestedKeyPaths<SubtreeAtPrefix<Catalog[Namespace], Prefix>>;
 
 /** Valid keyPrefix values for a namespace (object branch paths in the JSON tree). */
-export type BranchPrefixFor<NS extends NamespaceKey> = NamespacePrefixes[NS];
+export type BranchPrefixFor<Namespace extends NamespaceKey> = NamespacePrefixes[Namespace];
 
 /**
  * Bivariant translate fn for utilities that accept dynamic or cross-section keys.
@@ -72,6 +72,6 @@ export type LooseTranslateFn = {
 
 /** Namespace-scoped translate function with optional prefix narrowing. */
 export type TranslateFn<
-  NS extends NamespaceKey,
+  Namespace extends NamespaceKey,
   Prefix extends string | undefined = undefined,
-> = TFunction<NS, Prefix extends string ? Prefix : undefined>;
+> = TFunction<Namespace, Prefix extends string ? Prefix : undefined>;

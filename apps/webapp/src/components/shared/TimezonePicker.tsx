@@ -18,7 +18,7 @@ import { Combobox } from "@mantine/core";
 import { IconWorld } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
-import { useCurrentLocale } from "@/components/shell/UserLocaleProvider";
+import { useCurrentLocale } from "@/components/shell/localeProvider";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { nonEmpty } from "@/lib/shared/nonEmpty";

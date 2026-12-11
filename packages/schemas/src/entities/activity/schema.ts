@@ -5,7 +5,7 @@ import {
   entityIdentitySchema,
   makePaginatedListResponseSchema,
   updatedAtSchema,
-} from "../_shared/schema.js";
+} from "#entities/_shared/schema.js";
 import type {
   CreateInteractionInput,
   Interaction,
@@ -14,7 +14,7 @@ import type {
   InteractionsListResponse,
   InteractionType,
   UpdateInteractionInput,
-} from "./types.js";
+} from "#entities/activity/types.js";
 
 const interactionParticipantSchema: z.ZodType<InteractionParticipant> = z.object({
   avatar: z.string().nullable().describe("Avatar image URL, or null when unset"),

@@ -4,7 +4,7 @@ import {
   buildAndroidAssetLinks,
   buildAppleAppSiteAssociation,
   MOBILE_APP_PACKAGE_ID,
-} from "./associated-domains.js";
+} from "#auth/associated-domains.js";
 
 const TEAM_ID = "ABCDE12345";
 const ZERO_FINGERPRINT =

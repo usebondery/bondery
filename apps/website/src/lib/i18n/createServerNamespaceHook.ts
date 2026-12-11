@@ -11,23 +11,27 @@ import { resolveMarketingLocale } from "@/lib/i18n/resolveMarketingLocale.server
  * they have `params.lng` and no request headers during `next build`.
  */
 export async function getServerNamespaceTranslations<
-  NS extends NamespaceKey,
-  const Prefix extends BranchPrefixFor<NS> | undefined = undefined,
->(namespace: NS, locale: SupportedLocale, keyPrefix?: Prefix): Promise<TranslateFn<NS, Prefix>> {
+  Namespace extends NamespaceKey,
+  const Prefix extends BranchPrefixFor<Namespace> | undefined = undefined,
+>(
+  namespace: Namespace,
+  locale: SupportedLocale,
+  keyPrefix?: Prefix,
+): Promise<TranslateFn<Namespace, Prefix>> {
   const { t } = await getT(namespace as Parameters<typeof getT>[0], {
     lng: locale,
     ...(keyPrefix ? { keyPrefix } : {}),
   });
-  return t as TranslateFn<NS, Prefix>;
+  return t as TranslateFn<Namespace, Prefix>;
 }
 
 /**
  * Namespace-scoped server translation helper for metadata and RSC.
  */
 export async function createServerNamespaceHook<
-  NS extends NamespaceKey,
-  const Prefix extends BranchPrefixFor<NS> | undefined = undefined,
->(namespace: NS, keyPrefix?: Prefix): Promise<TranslateFn<NS, Prefix>> {
+  Namespace extends NamespaceKey,
+  const Prefix extends BranchPrefixFor<Namespace> | undefined = undefined,
+>(namespace: Namespace, keyPrefix?: Prefix): Promise<TranslateFn<Namespace, Prefix>> {
   const locale = await resolveMarketingLocale();
   return getServerNamespaceTranslations(namespace, locale, keyPrefix);
 }

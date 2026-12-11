@@ -28,15 +28,27 @@
   },
   "exports": {
     ".": {
+      "@bondery/source": "./src/index.ts",
+      "development": "./src/index.ts",
       "default": "./dist/index.js",
+      "import": "./dist/index.js",
+      "node": "./dist/index.js",
       "types": "./src/index.ts"
     },
     "./client": {
+      "@bondery/source": "./src/client.ts",
+      "development": "./src/client.ts",
       "default": "./dist/client.js",
+      "import": "./dist/client.js",
+      "node": "./dist/client.js",
       "types": "./src/client.ts"
     },
     "./release-migrate": {
+      "@bondery/source": "./src/release-migrate.ts",
+      "development": "./src/release-migrate.ts",
       "default": "./dist/release-migrate.js",
+      "import": "./dist/release-migrate.js",
+      "node": "./dist/release-migrate.js",
       "types": "./src/release-migrate.ts"
     }
   },
@@ -50,7 +62,7 @@
   "name": "@bondery/db",
   "private": true,
   "scripts": {
-    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc",
+    "build": "node ../../scripts/pkg/build-package.mjs @bondery/db -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc",
     "check:types": "tsc --noEmit",
     "db:functions": "tsx --env-file=.env.local scripts/apply-sql-functions.ts",
     "db:generate": "prisma generate",
@@ -59,9 +71,19 @@
     "db:studio": "dotenv run -f .env.local -- prisma studio",
     "db:validate": "dotenv run -f .env.local -- prisma validate",
     "release-migrate": "tsx scripts/release-migrate.ts",
-    "test": "tsx --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.11.5"
+  "version": "1.12.0-rc.2",
+  "imports": {
+    "#*.js": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": [
+        "./dist/*.js",
+        "./src/*.ts"
+      ]
+    }
+  }
 }

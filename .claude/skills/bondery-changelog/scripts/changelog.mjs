@@ -32,16 +32,16 @@ const CALENDAR_YEAR_OFFSET = 2025;
 const MIN_DESCRIPTION_LENGTH = 140;
 const MAX_DESCRIPTION_LENGTH = 160;
 
-const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)$/;
-const RELEASE_FILE_RE = /^(\d+)\.(\d+)\.(\d+)\.mdx$/;
-const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const UNRELEASED_HEADING_RE = /^## \[Unreleased\][ \t]*$/m;
-const CATEGORY_HEADING_RE = /^### (.+?)[ \t]*$/gm;
-const BULLET_RE = /^- /gm;
-const OUTER_WHITESPACE_RE = /^\s+|\s+$/g;
-const LAST_UPDATED_RE = /^last_updated: .*$/m;
-const MDX_EXTENSION_RE = /\.mdx$/;
-const NEEDS_YAML_QUOTES_RE = /(?:^[\s!&*[\]{}|>'"%@`#,-])|(?::\s)|(?:\s#)|(?:\s$)/;
+const VERSION_RE = /^(?<group1>\d+)\.(?<group2>\d+)\.(?<group3>\d+)$/u;
+const RELEASE_FILE_RE = /^(?<group1>\d+)\.(?<group2>\d+)\.(?<group3>\d+)\.mdx$/u;
+const ISO_DATE_RE = /^(?<group1>\d{4})-(?<group2>\d{2})-(?<group3>\d{2})$/u;
+const UNRELEASED_HEADING_RE = /^## \[Unreleased\][ \t]*$/mu;
+const CATEGORY_HEADING_RE = /^### (?<group1>.+?)[ \t]*$/gmu;
+const BULLET_RE = /^- /gmu;
+const OUTER_WHITESPACE_RE = /^\s+|\s+$/gu;
+const LAST_UPDATED_RE = /^last_updated: .*$/mu;
+const MDX_EXTENSION_RE = /\.mdx$/u;
+const NEEDS_YAML_QUOTES_RE = /(?:^[\s!&*[\]{}|>'"%@`#,-])|(?::\s)|(?:\s#)|(?:\s$)/u;
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const defaultRepoRoot = resolve(scriptDir, "../../../..");

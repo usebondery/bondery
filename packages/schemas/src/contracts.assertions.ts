@@ -152,6 +152,7 @@ function run() {
     aiMessageLimit: 100,
     aiMessagesUsed: 2,
     aiMonthlyResetAt: null,
+    aiQuotaEnforced: true,
     amount: 20,
     billingStatus: "active",
     cancelAtPeriodEnd: false,

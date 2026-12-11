@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   declineMergeRecommendationResponseSchema,
   mergeAvatarIdentityResponseSchema,
@@ -12,7 +11,7 @@ import type {
   mergeRecommendationsCountResponseSchema,
   mergeRecommendationsResponseSchema,
   refreshMergeRecommendationsResponseSchema,
-} from "./schema.js";
+} from "#entities/merge/schema.js";
 import type {
   DeclineMergeRecommendationResponse,
   MergeAvatarIdentityResponse,
@@ -25,7 +24,8 @@ import type {
   MergeRecommendationsCountResponse,
   MergeRecommendationsResponse,
   RefreshMergeRecommendationsResponse,
-} from "./types.js";
+} from "#entities/merge/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _MergeConflictChoice = Assert<
   IsEqual<MergeConflictChoice, z.infer<typeof mergeConflictChoiceSchema>>

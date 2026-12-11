@@ -1,1 +1,1 @@
-export { contactIdSchema, EXAMPLE_CONTACT_ID, wireIdsRequestSchema } from "./schema.js";
+export { contactIdSchema, EXAMPLE_CONTACT_ID, wireIdsRequestSchema } from "#http/ids/schema.js";

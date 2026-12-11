@@ -1,8 +1,8 @@
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type SupportedLocale } from "@bondery/schemas/locale";
 
-const ENGLISH_ONLY_SEGMENTS = /^(?:docs|blog|privacy|terms|security|about)(?:\/|$)/;
-const FIRST_SEGMENT = /^\/([^/]+)(?:\/|$)/;
-const PREFIXED_REST = /^\/([^/]+)\/(.+)$/;
+const ENGLISH_ONLY_SEGMENTS = /^(?:docs|blog|privacy|terms|security|about)(?:\/|$)/u;
+const FIRST_SEGMENT = /^\/(?<segment>[^/]+)(?:\/|$)/u;
+const PREFIXED_REST = /^\/(?<segment>[^/]+)\/(?<rest>.+)$/u;
 
 /** Unprefixed marketing paths that honor the locale cookie redirect. */
 export function isCookieRedirectMarketingPath(pathname: string): boolean {
@@ -11,7 +11,7 @@ export function isCookieRedirectMarketingPath(pathname: string): boolean {
 
 export function findNonDefaultLocalePrefix(pathname: string): SupportedLocale | undefined {
   const match = pathname.match(FIRST_SEGMENT);
-  const segment = match?.[1]?.toLowerCase();
+  const segment = match?.groups?.["segment"]?.toLowerCase();
   if (!segment) {
     return undefined;
   }
@@ -31,8 +31,8 @@ export function findNonDefaultLocalePrefix(pathname: string): SupportedLocale | 
  */
 export function englishOnlyPrefixedRedirectTarget(pathname: string): string | undefined {
   const match = pathname.match(PREFIXED_REST);
-  const segment = match?.[1];
-  const rest = match?.[2];
+  const segment = match?.groups?.["segment"];
+  const rest = match?.groups?.["rest"];
   if (!segment || !rest) {
     return undefined;
   }

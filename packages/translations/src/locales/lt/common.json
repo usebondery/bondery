@@ -23,6 +23,7 @@
     "retry": "Bandyti dar kartą",
     "save": "Išsaugoti",
     "saveChanges": "Išsaugoti pakeitimus",
+    "search": "Paieška…",
     "select": "Pasirinkti",
     "viewContacts": "Peržiūrėti kontaktus",
     "viewMergedContact": "Peržiūrėti sujungtą kontaktą"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Ne, atšaukti",
     "yesDelete": "Taip, ištrinti"
+  },
+  "dates": {
+    "withoutYear": "Be metų",
+    "withoutYearHint": "Pasikartojančiose datose, pvz., gimtadieniais, metai nerodomi"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Nepavyko išsaugoti laukiančios prenumeratos.",
       "billing_subscription_upsert_failed": "Nepavyko išsaugoti prenumeratos.",
       "billing_user_lookup_failed": "Nepavyko rasti mokėjimų naudotojo.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Nepavyko atnaujinti pokalbio sesijos.",
       "chat_quota_exceeded": "Viršytas pokalbio limitas.",
       "chat_session_failed_to_create_session": "Nepavyko sukurti pokalbio sesijos.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Nepavyko įkelti profilio kontakto.",
       "failed_to_process_webhook": "Nepavyko apdoroti webhook.",
       "failed_to_render_or_send_feedback_email_": "Nepavyko paruošti ar išsiųsti atsiliepimo el. laiško.",
+      "feature_unavailable": "Ši funkcija šiame serveryje nėra prieinama.",
       "group": "Netinkamas grupės narių šalinimo užklausos turinys.",
       "group_add_contacts_invalid_body": "Netinkamas kontaktų į grupę pridėjimo užklausos turinys.",
       "group_failed": "Grupės operacija nepavyko.",
@@ -122,10 +130,14 @@
       "import": "Nepavyko importuoti vCard.",
       "import_bondery_failed": "Importas nebaigtas. Bandyk dar kartą.",
       "import_bondery_invalid": "Tai nėra tinkamas Bondery eksportas. Atsisiųsk jį Nustatymuose ir bandyk dar kartą.",
+      "import_csv_unrecognized": "Šis CSV failas nėra „Outlook“ kontaktų eksportas, kurį Bondery gali nuskaityti. „Outlook“ internete atidaryk skyrių „Žmonės“, spustelėk „Eksportuoti kontaktus“ ir įkelk tą failą.",
       "import_failed": "Importas nepavyko.",
+      "import_file_invalid": "Nepavyko perskaityti šio failo. Dar kartą eksportuok savo kontaktus, tada įkelk naują failą.",
+      "import_file_kinds_mixed": "Vienu metu įkelk tik vieno tipo failus. vCard failus ir CSV failus importuok atskirai.",
       "import_instagram_failed": "Nepavyko importuoti iš Instagram.",
       "import_linkedin_failed": "Nepavyko importuoti iš LinkedIn.",
-      "import_vcard_failed": "Nepavyko importuoti vCard.",
+      "import_row_limit_exceeded": "Šiame CSV faile yra daugiau nei 20 000 eilučių. Padalyk jį į mažesnius failus ir importuok juos po vieną.",
+      "import_vcard_failed": "Importas nebaigtas. Bandyk dar kartą.",
       "important": "Tokia svarbi data jau yra.",
       "important_date_duplicate": "Tokia svarbi data jau yra.",
       "interaction": "Nepavyko atnaujinti sąveikos.",
@@ -142,11 +154,11 @@
       "invalid": "Netinkamas API raktas.",
       "invalid_api_key": "Netinkamas API raktas.",
       "jwt": "Netinkama JWT pasirašymo konfigūracija.",
+      "license_required": "Šiai funkcijai šiame serveryje reikalinga licencija.",
       "merge": "Sujungimo rekomendacija nerasta.",
       "merge_recommendation_id_required": "Reikalingas sujungimo rekomendacijos ID.",
       "merge_recommendation_not_found": "Sujungimo rekomendacija nerasta.",
       "not_found": "Nepavyko rasti to, ko ieškai.",
-      "oauth_provider_not_configured": "Šis prisijungimo būdas šiame instance nepasiekiamas.",
       "onboarding": "Nepavyko atnaujinti importo priminimo.",
       "onboarding_failed_to_complete_onboarding": "Nepavyko užbaigti įvadinių žingsnių.",
       "onboarding_failed_to_dismiss_getting_started": "Nepavyko paslėpti pradžios skilties.",
@@ -182,6 +194,7 @@
       "tag_failed": "Žymos operacija nepavyko.",
       "tag_label_exists": "Žyma tokiu pavadinimu jau yra.",
       "tag_not_found": "Žyma nerasta.",
+      "upstream_provider_error": "Prijungta paslauga neatsakė. Bandyk dar kartą netrukus.",
       "user": "Nepavyko rasti naudotojo.",
       "user_lookup_failed": "Nepavyko rasti naudotojo.",
       "validation_error": "Kai kuri įvesta informacija netinkama.",

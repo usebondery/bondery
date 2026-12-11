@@ -1,9 +1,9 @@
 import {
-  CONTACT_CHANNEL_TYPE_OPTIONS,
+  CONTACT_PHONE_TYPE_OPTIONS,
   countryCodes,
   TELEPHONE_PREFIX_OPTIONS,
 } from "@bondery/helpers";
-import type { PhoneEntry } from "@bondery/schemas";
+import type { PhoneEntry, PhoneType } from "@bondery/schemas";
 import { phoneEntrySchema, phoneEntrySheetSchema } from "@bondery/schemas";
 import { IconCheck, IconPhonePlus, IconTrash } from "@tabler/icons-react-native";
 import { StyleSheet, Text, View } from "react-native";
@@ -17,12 +17,12 @@ import { useMobileThemeColors } from "../../../theme/useMobileThemeColors";
 import { createDraftPhone } from "../contactChannelConstants";
 import { TelephonePrefixFlag } from "./TelephonePrefixFlag";
 
-const TRAILING_DASH_DIGITS_RE = /-\d+$/;
+const TRAILING_DASH_DIGITS_RE = /-\d+$/u;
 type SheetMode = "add" | "edit";
 
 type PhoneFormValues = {
   prefix: string;
-  type: "home" | "work";
+  type: PhoneType;
   value: string;
 };
 
@@ -59,7 +59,7 @@ function EditPhoneSheet({
       const entry = initialEntry ?? createDraftPhone();
       return {
         prefix: entry.prefix || "+1",
-        type: (entry.type === "work" ? "work" : "home") as "home" | "work",
+        type: entry.type,
         value: entry.value || "",
       };
     },
@@ -81,8 +81,13 @@ function EditPhoneSheet({
     value: option.value,
   }));
 
-  const typeOptions = CONTACT_CHANNEL_TYPE_OPTIONS.map((option) => ({
-    label: option.value === "work" ? tContactInfo("TypeWork") : tContactInfo("TypeHome"),
+  const typeLabels: Record<PhoneType, string> = {
+    home: tContactInfo("TypeHome"),
+    mobile: tContactInfo("TypeMobile"),
+    work: tContactInfo("TypeWork"),
+  };
+  const typeOptions = CONTACT_PHONE_TYPE_OPTIONS.map((option) => ({
+    label: typeLabels[option.value],
     leftSection: <Text style={styles.typeEmoji}>{option.emoji}</Text>,
     value: option.value,
   }));

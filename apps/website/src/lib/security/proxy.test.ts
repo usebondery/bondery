@@ -3,13 +3,13 @@ import { describe, it } from "node:test";
 import { NextRequest } from "next/server";
 import { config, proxy } from "../../proxy.js";
 
-const WHITESPACE_RE = /\s+/;
-const CSP_NONCE_RE = /'nonce-[^']+'/;
-const POLISH_HOME_RE = /\/pl\/?$/;
-const GERMAN_CONTACT_RE = /\/de\/kontakt/;
-const DOCS_RE = /\/docs/;
-const GERMAN_DOCS_RE = /\/de\/docs/;
-const ROOT_SLASH_RE = /\/$/;
+const WHITESPACE_RE = /\s+/u;
+const CSP_NONCE_RE = /'nonce-[^']+'/u;
+const POLISH_HOME_RE = /\/pl\/?$/u;
+const GERMAN_CONTACT_RE = /\/de\/kontakt/u;
+const DOCS_RE = /\/docs/u;
+const GERMAN_DOCS_RE = /\/de\/docs/u;
+const ROOT_SLASH_RE = /\/$/u;
 function requestFor(pathname: string, cookie?: string, acceptLanguage?: string): NextRequest {
   const headers = new Headers();
   if (cookie) {

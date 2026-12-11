@@ -1,11 +1,11 @@
-import type { ChannelType } from "#primitives/channel/types.js";
+import type { ChannelType, PhoneType } from "#primitives/channel/types.js";
 
 export type ContactType = ChannelType;
 
 export interface PhoneEntry {
   preferred: boolean;
   prefix: string;
-  type: ChannelType;
+  type: PhoneType;
   value: string;
 }
 
@@ -18,7 +18,7 @@ export interface EmailEntry {
 export interface PhoneEntryInput {
   preferred: boolean;
   prefix: string;
-  type: ChannelType;
+  type: PhoneType;
   value: string;
 }
 

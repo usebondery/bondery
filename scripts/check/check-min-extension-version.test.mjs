@@ -6,8 +6,8 @@ import {
   newestPublishedVersion,
 } from "./check-min-extension-version.mjs";
 
-const MIN_ABOVE_RE = /MIN_EXTENSION_VERSION 1\.11\.3 is above/;
-const RECORD_RE = /live-extension-version\.json/;
+const MIN_ABOVE_RE = /MIN_EXTENSION_VERSION 1\.11\.3 is above/u;
+const RECORD_RE = /live-extension-version\.json/u;
 
 const release = (tagName, flags = {}) => ({
   isDraft: false,

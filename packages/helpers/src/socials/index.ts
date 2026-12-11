@@ -4,6 +4,8 @@ export type {
   SocialInputRerouteReason,
 } from "#socials/analyze-social-input.js";
 export { analyzeSocialFieldInput } from "#socials/analyze-social-input.js";
+export type { WebPageFields } from "#socials/apply-web-page.js";
+export { applyWebPage } from "#socials/apply-web-page.js";
 export { normalizeWebsiteUrl } from "#socials/normalize-website-url.js";
 export type { ContactSocialPlatform } from "#socials/social-brand-colors.js";
 

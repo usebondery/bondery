@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isValidUuid } from "./generate-id.js";
-import { remapImportId } from "./remap-import-id.js";
+import { isValidUuid } from "#ids/generate-id.js";
+import { remapImportId } from "#ids/remap-import-id.js";
 
 const USER_A = "11111111-1111-4111-8111-111111111111";
 const USER_B = "22222222-2222-4222-8222-222222222222";

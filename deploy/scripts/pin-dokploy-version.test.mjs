@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { envPinsVersion, withVersionPin } from "./pin-dokploy-version.mjs";
 
-const DOMAIN_LINE_RE = /^BONDERY_INFRA_API_DOMAIN=api\.usebondery\.com$/m;
-const PIN_LINE_RE = /^BONDERY_INFRA_VERSION=1\.11\.5$/m;
-const PIN_KEY_RE = /BONDERY_INFRA_VERSION/g;
-const NEVER_RC_RE = /never an RC/;
+const DOMAIN_LINE_RE = /^BONDERY_INFRA_API_DOMAIN=api\.usebondery\.com$/mu;
+const PIN_LINE_RE = /^BONDERY_INFRA_VERSION=1\.11\.5$/mu;
+const PIN_KEY_RE = /BONDERY_INFRA_VERSION/gu;
+const NEVER_RC_RE = /never an RC/u;
 
 describe("withVersionPin", () => {
   it("adds the pin and keeps the other keys", () => {

@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   apiKeyCreatedSchema,
   apiKeyListItemSchema,
@@ -7,7 +6,7 @@ import type {
   apiKeysListResponseSchema,
   createApiKeyInputSchema,
   updateApiKeyLabelInputSchema,
-} from "./schema.js";
+} from "#entities/api-keys/schema.js";
 import type {
   ApiKeyCreated,
   ApiKeyListItem,
@@ -15,7 +14,8 @@ import type {
   ApiKeysListResponse,
   CreateApiKeyInput,
   UpdateApiKeyLabelInput,
-} from "./types.js";
+} from "#entities/api-keys/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ApiKeyPermission = Assert<
   IsEqual<ApiKeyPermission, z.infer<typeof apiKeyPermissionSchema>>

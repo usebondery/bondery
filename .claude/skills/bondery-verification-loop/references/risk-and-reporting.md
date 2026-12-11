@@ -59,12 +59,13 @@ Run verification:
 
 ## Mutating vs read-only commands
 
-| Read-only (preferred for verify) | Mutating (review diff after)                           |
-| -------------------------------- | ------------------------------------------------------ |
-| `pnpm exec biome check <files>`  | `pnpm run lint` (writes whole repo)                    |
-| `biome ci .`                     | `pnpm run generate:openapi`                            |
-| `pnpm run check:types`           | `pnpm run env -- --check` (may regenerate examples)    |
-| `pnpm run test:*`                | Translation `i18n:types` / build steps that emit files |
+| Read-only (preferred for verify) | Mutating (review diff after)                                     |
+| -------------------------------- | ---------------------------------------------------------------- |
+| `biome ci .`                     | `pnpm run check:changed` (Biome `--write` on changed files only) |
+| `pnpm exec biome check <files>`  | `pnpm run lint` (writes whole repo — do not use)                 |
+| `pnpm run check:types`           | `pnpm run generate:openapi`                                      |
+| `pnpm run test:*`                | `pnpm run env -- --check` (may regenerate examples)              |
+|                                  | Translation `i18n:types` / build steps that emit files           |
 
 ## Report format
 

@@ -14,10 +14,7 @@ import {
   webappSessionCookieOptions,
 } from "@/lib/auth/oauthClient.server";
 import { isSafeReturnPath, shouldBypassOnboardingForReturnPath } from "@/lib/auth/returnIntent";
-import {
-  buildWebappRuntimeConfigFromEnv,
-  getWebappPublicOrigin,
-} from "@/lib/platform/runtimeConfig.server";
+import { getWebappPublicOrigin, readWebappPublicUrls } from "@/lib/platform/runtimeConfig.server";
 
 function parseLocalePrefs(
   raw: string | undefined,
@@ -92,7 +89,7 @@ async function applyLocalePrefsViaApi(
  */
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
-  const webappOrigin = getWebappPublicOrigin(buildWebappRuntimeConfigFromEnv());
+  const webappOrigin = getWebappPublicOrigin(readWebappPublicUrls());
   const loginUrl = `${webappOrigin}${WEBAPP_ROUTES.LOGIN}?error=oauth`;
 
   const code = requestUrl.searchParams.get("code");

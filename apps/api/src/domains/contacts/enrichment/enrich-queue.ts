@@ -137,3 +137,96 @@ export async function cancelEnrichQueue(ctx: DomainContext): Promise<{ success: 
 
   return { success: true };
 }
+
+export async function getEnrichQueueStatusCounts(
+  ctx: DomainContext,
+): Promise<{ completed: number; failed: number; pending: number }> {
+  const { user } = ctx;
+  const db = domainDb(ctx);
+
+  try {
+    const grouped = await db.linkedinEnrichQueue.groupBy({
+      _count: { status: true },
+      by: ["status"],
+      where: { userId: user.id },
+    });
+
+    const counts = { completed: 0, failed: 0, pending: 0 };
+    for (const group of grouped) {
+      if (group.status === "pending" || group.status === "processing") {
+        counts.pending += group._count.status;
+      } else if (group.status === "completed") {
+        counts.completed += group._count.status;
+      } else if (group.status === "failed") {
+        counts.failed += group._count.status;
+      }
+    }
+
+    return counts;
+  } catch (error) {
+    throw internal(
+      "contact_enrich_failed",
+      error instanceof Error ? error.message : "contact_enrich_failed",
+    );
+  }
+}
+
+export async function getEnrichQueueNextBatch(ctx: DomainContext): Promise<{
+  items: Array<{
+    firstName: string | null;
+    lastName: string | null;
+    linkedinHandle: string | null;
+    personId: string;
+    queueItemId: string;
+  }>;
+}> {
+  const BATCH_LIMIT = 50;
+  const { user } = ctx;
+  const db = domainDb(ctx);
+
+  const queueItems = await db.linkedinEnrichQueue.findMany({
+    orderBy: { createdAt: "asc" },
+    select: { id: true, personId: true },
+    take: BATCH_LIMIT,
+    where: { status: "pending", userId: user.id },
+  });
+
+  if (queueItems.length === 0) {
+    return { items: [] };
+  }
+
+  const personIds = queueItems.map((item) => item.personId);
+
+  const [socials, people] = await Promise.all([
+    db.peopleSocial.findMany({
+      select: { handle: true, personId: true },
+      where: {
+        personId: { in: personIds },
+        platform: "linkedin",
+        userId: user.id,
+      },
+    }),
+    db.people.findMany({
+      select: { firstName: true, id: true, lastName: true },
+      where: { id: { in: personIds }, userId: user.id },
+    }),
+  ]);
+
+  const handleMap = new Map(socials.map((row) => [row.personId, row.handle]));
+  const nameMap = new Map(
+    people.map((person) => [
+      person.id,
+      { firstName: person.firstName ?? null, lastName: person.lastName ?? null },
+    ]),
+  );
+
+  return {
+    items: queueItems.map((item) => ({
+      firstName: nameMap.get(item.personId)?.firstName ?? null,
+      lastName: nameMap.get(item.personId)?.lastName ?? null,
+      linkedinHandle: handleMap.get(item.personId) ?? null,
+      personId: item.personId,
+      queueItemId: item.id,
+    })),
+  };
+}

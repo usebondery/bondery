@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { createdAtSchema, nullableDateTimeSchema } from "../_shared/schema.js";
+import { createdAtSchema, nullableDateTimeSchema } from "#entities/_shared/schema.js";
 import type {
   BonderyExportDataSchemaType,
   BonderyExportFormat,
@@ -28,12 +28,12 @@ import type {
   ImportResult,
   ImportResultResponse,
   ImportTypeResult,
-} from "./types.js";
+} from "#entities/export/types.js";
 import {
   BONDERY_EXPORT_DATA_SCHEMA_TYPES,
   BONDERY_EXPORT_FORMAT,
   BONDERY_EXPORT_SCHEMA_TYPES,
-} from "./types.js";
+} from "#entities/export/types.js";
 
 const exportPhoneRecordSchema: z.ZodType<ExportPhoneRecord> = z.object({
   createdAt: createdAtSchema,
@@ -152,7 +152,7 @@ export {
   BONDERY_EXPORT_SCHEMA_TYPES,
   isBonderyExportAvatarFolderPath,
   matchBonderyExportAvatarEntry,
-} from "./types.js";
+} from "#entities/export/types.js";
 
 export const bonderyExportFormatSchema: z.ZodType<BonderyExportFormat> =
   z.literal(BONDERY_EXPORT_FORMAT);

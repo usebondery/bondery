@@ -1,1 +1,6 @@
 * text=auto eol=lf
+
+# Fixtures made from a real export keep the raw bytes of that export: the Outlook vCard is
+# windows-1250, and the CRLF line endings of all three are part of what the importers must read.
+packages/tests/sample-data/outlook/* -text
+packages/tests/sample-data/seznam/* -text

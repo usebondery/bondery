@@ -1,6 +1,7 @@
 "use client";
 
 import { AnchorLink, ExternalLink } from "@bondery/mantine-next";
+import common from "@bondery/translations/locales/en/common.json" with { type: "json" };
 import { Anchor, type AnchorProps } from "@mantine/core";
 import type { ReactNode } from "react";
 import { routeAssert } from "@/lib/navigation/route/assert";
@@ -56,6 +57,7 @@ export function RichAnchor({
     <ExternalLink
       faviconSrc={faviconSrc}
       href={href}
+      newTabLabel={common.a11y.opensInNewTab}
       showExternalIcon={showExternalIcon}
       showFavicon={showFavicon}
       underline={underline}

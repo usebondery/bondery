@@ -1,4 +1,5 @@
 import type { InstagramPreparedContact } from "@bondery/schemas";
+import { IMPORT_UPLOAD_MAX_BYTES } from "@bondery/schemas/constants";
 
 type ZipValidationError = "no-file" | "file-too-large" | "invalid-extension" | "invalid-mime";
 
@@ -10,8 +11,6 @@ const ACCEPTED_ZIP_MIME_TYPES = new Set([
   "application/octet-stream",
   "",
 ]);
-
-export const INSTAGRAM_MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024;
 
 export type InstagramImportStep =
   | "intro"
@@ -51,7 +50,7 @@ export function validateInstagramZipFile(
     return { code: "invalid-extension", valid: false };
   }
 
-  if (file.size > INSTAGRAM_MAX_FILE_SIZE_BYTES) {
+  if (file.size > IMPORT_UPLOAD_MAX_BYTES) {
     return { code: "file-too-large", valid: false };
   }
 
@@ -70,22 +69,32 @@ export function sortInstagramContactsForPreview(
   return contacts
     .map((contact, index) => ({ contact, index }))
     .sort((left, right) => {
-      const leftRank =
-        left.contact.isValid && left.contact.likelyPerson && !left.contact.alreadyExists
-          ? 0
-          : left.contact.isValid && !left.contact.likelyPerson && !left.contact.alreadyExists
-            ? 1
-            : left.contact.alreadyExists
-              ? 2
-              : 3;
-      const rightRank =
-        right.contact.isValid && right.contact.likelyPerson && !right.contact.alreadyExists
-          ? 0
-          : right.contact.isValid && !right.contact.likelyPerson && !right.contact.alreadyExists
-            ? 1
-            : right.contact.alreadyExists
-              ? 2
-              : 3;
+      const resolveLeftRank = () => {
+        if (left.contact.isValid && left.contact.likelyPerson && !left.contact.alreadyExists) {
+          return 0;
+        }
+        if (left.contact.isValid && !left.contact.likelyPerson && !left.contact.alreadyExists) {
+          return 1;
+        }
+        if (left.contact.alreadyExists) {
+          return 2;
+        }
+        return 3;
+      };
+      const leftRank = resolveLeftRank();
+      const resolveRightRank = () => {
+        if (right.contact.isValid && right.contact.likelyPerson && !right.contact.alreadyExists) {
+          return 0;
+        }
+        if (right.contact.isValid && !right.contact.likelyPerson && !right.contact.alreadyExists) {
+          return 1;
+        }
+        if (right.contact.alreadyExists) {
+          return 2;
+        }
+        return 3;
+      };
+      const rightRank = resolveRightRank();
 
       if (leftRank !== rightRank) {
         return leftRank - rightRank;

@@ -1,4 +1,4 @@
-import { CSP_REPORT_GROUP } from "./csp.js";
+import { CSP_REPORT_GROUP } from "#security/csp.js";
 
 /**
  * Baseline response headers for every HTML surface.

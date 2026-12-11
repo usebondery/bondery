@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { CONTACT_LIMITS } from "#constants/index.js";
-import { channelTypeSchema } from "#primitives/channel/schema.js";
-import { emailAddressSchema } from "#primitives/email/schema.js";
 import type {
   EmailEntry,
   EmailEntryInput,
   PhoneEntry,
   PhoneEntryInput,
   ShareContactEmailInput,
-} from "./types.js";
+} from "#entities/channels/types.js";
+import { channelTypeSchema, phoneTypeSchema } from "#primitives/channel/schema.js";
+import { emailAddressSchema } from "#primitives/email/schema.js";
 
 const SHARE_CONTACT_EMAIL_MAX_RECIPIENTS = 10;
 const SHARE_CONTACT_EMAIL_MAX_MESSAGE_LENGTH = 2000;
@@ -17,7 +17,7 @@ function refinePhoneEntryDigits(
   data: { value: string },
   context: z.core.$RefinementCtx<{ value: string }>,
 ) {
-  if (data.value.replace(/\D/g, "").length === 0) {
+  if (data.value.replace(/\D/gu, "").length === 0) {
     context.addIssue({
       code: "custom",
       message: "Phone number is required",
@@ -33,7 +33,7 @@ const phoneEntryEntitySchema = z.object({
     .trim()
     .min(1, { error: "Country code is required" })
     .describe("Country calling code, digits only"),
-  type: channelTypeSchema.describe("Phone category, such as home or work"),
+  type: phoneTypeSchema.describe("Phone category: mobile, home, or work"),
   value: z
     .string()
     .trim()
@@ -78,7 +78,7 @@ export const phoneEntrySchema = phoneEntryInputSchema.transform((value) => ({
   ...value,
   preferred: value.preferred ?? false,
   prefix: value.prefix.trim(),
-  value: value.value.replace(/\D/g, ""),
+  value: value.value.replace(/\D/gu, ""),
 })) satisfies z.ZodType<PhoneEntryInput>;
 
 /** Single email row before PATCH /api/contacts/:id emails array. */

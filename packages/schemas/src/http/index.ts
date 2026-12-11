@@ -20,7 +20,7 @@ export {
   syncPullQuerySchema,
   TAG_IDS_QUERY_PARAM,
   uuidParamSchema,
-} from "./schema.js";
+} from "#http/schema.js";
 export type {
   AvatarTransformQuery,
   ChatMessagesQuery,
@@ -40,4 +40,4 @@ export type {
   SearchQuery,
   SyncPullQuery,
   UuidParam,
-} from "./types.js";
+} from "#http/types.js";

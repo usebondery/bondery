@@ -5,7 +5,7 @@ import {
   isEmailSignInEnabled,
   isOAuthProviderEnabled,
   parseOAuthProvidersResponse,
-} from "./oauth-providers.js";
+} from "#auth/oauth-providers.js";
 
 describe("parseOAuthProvidersResponse", () => {
   it("returns the bitmap for a closed resource-keyed payload", () => {

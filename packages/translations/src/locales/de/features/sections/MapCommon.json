@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Kartenquellen",
   "AttributionTooltip": "OpenStreetMap-Mitwirkende. Kacheln von OpenFreeMap.",
+  "ClusterCountAria": "{count} Personen an diesem Ort",
+  "ClusterCountAria_one": "{count} Person an diesem Ort",
+  "ClusterCountAria_other": "{count} Personen an diesem Ort",
   "Location": "Standort",
   "ZoomControls": "Kartenzoom",
   "ZoomIn": "Hineinzoomen",

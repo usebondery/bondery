@@ -42,7 +42,6 @@ import { PageWrapper } from "@/components/shell/PageWrapper";
 import { peopleSearchActions } from "@/components/shell/PeopleSearchSpotlight";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
 import { useCommonTranslations, useInteractionsPageTranslations } from "@/lib/i18n/generated/hooks";
-import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { calendarParamFromPicker } from "@/lib/interactions/interactionListRange";
 import { routeWithQuery } from "@/lib/navigation/route/query";
 import { DEBOUNCE_MS, HOTKEYS } from "@/lib/platform/config";
@@ -59,7 +58,7 @@ import {
 } from "@/lib/query/interactionsListParams";
 import { SELECTABLE_CONTACTS } from "@/lib/query/sharedListParams";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
-import { openNewActivityModal } from "./components/NewActivityModal";
+import { openNewActivityModal } from "./components/openNewActivityModal";
 
 type ActivityParticipantRef = string | InteractionParticipant;
 
@@ -95,8 +94,6 @@ function InteractionsSearchInput({
 export function InteractionsClient() {
   const t = useInteractionsPageTranslations();
   const tCommon = useCommonTranslations();
-  const formatter = useDateFormatter();
-  const dateValueFormat = formatter.dateInputValueFormat({ withYear: true });
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -306,6 +303,65 @@ export function InteractionsClient() {
     activities.length === 0 &&
     Boolean(listFilter.search || listFilter.start_date || listFilter.end_date);
 
+  const resolveValue = () => {
+    if (!interactionsData) {
+      if (isError) {
+        return (
+          <ShellScrollLoadMore
+            errorLabel={t("LoadMoreError")}
+            fallbackLabel={t("LoadMoreBatch")}
+            hasMore
+            isFetchingNextPage={false}
+            isFetchNextPageError
+            onLoadMore={() => {
+              detachPromise(refetch());
+            }}
+            retryLabel={t("LoadMoreRetry")}
+          />
+        );
+      }
+      return (
+        <Center>
+          <Loader />
+        </Center>
+      );
+    }
+    return (
+      <>
+        {filteredEmpty ? (
+          <Text c="dimmed" size="sm" ta="center">
+            {listFilter.search
+              ? t("NoMatchingSearch", { search: listFilter.search })
+              : t("NoMatchingActivities")}
+          </Text>
+        ) : (
+          <InteractionsList
+            actionsLabel={t("TableColumnActions")}
+            activities={sortedInteractionsActivities}
+            deleteLabel={t("DeleteAction")}
+            duplicateLabel={t("DuplicateAction")}
+            editLabel={t("EditAction")}
+            onDelete={handleDelete}
+            onDuplicate={handleDuplicate}
+            onEdit={handleActivityClick}
+            onOpen={handleActivityClick}
+            resolveParticipants={resolveParticipants}
+          />
+        )}
+        <ShellScrollLoadMore
+          errorLabel={t("LoadMoreError")}
+          fallbackLabel={t("LoadMoreBatch")}
+          hasMore={hasMore}
+          isFetchingNextPage={isFetchingNextPage}
+          isFetchNextPageError={isFetchNextPageError}
+          onLoadMore={() => {
+            detachPromise(fetchNextPage());
+          }}
+          retryLabel={t("LoadMoreRetry")}
+        />
+      </>
+    );
+  };
   return (
     <PageWrapper>
       <Stack gap="lg">
@@ -373,7 +429,6 @@ export function InteractionsClient() {
                     placeholder={t("PickDate")}
                     popoverProps={{ withinPortal: false }}
                     value={startDate}
-                    valueFormat={dateValueFormat}
                     w={180}
                   />
                   <DatePickerWithPresets
@@ -388,7 +443,6 @@ export function InteractionsClient() {
                     placeholder={t("PickDate")}
                     popoverProps={{ withinPortal: false }}
                     value={endDate}
-                    valueFormat={dateValueFormat}
                     w={180}
                   />
                 </Group>
@@ -400,59 +454,7 @@ export function InteractionsClient() {
               </FilterMenuDropdown>
             </Popover>
           </Group>
-          {!interactionsData ? (
-            isError ? (
-              <ShellScrollLoadMore
-                errorLabel={t("LoadMoreError")}
-                fallbackLabel={t("LoadMoreBatch")}
-                hasMore
-                isFetchingNextPage={false}
-                isFetchNextPageError
-                onLoadMore={() => {
-                  detachPromise(refetch());
-                }}
-                retryLabel={t("LoadMoreRetry")}
-              />
-            ) : (
-              <Center>
-                <Loader />
-              </Center>
-            )
-          ) : (
-            <>
-              {filteredEmpty ? (
-                <Text c="dimmed" size="sm" ta="center">
-                  {listFilter.search
-                    ? t("NoMatchingSearch", { search: listFilter.search })
-                    : t("NoMatchingActivities")}
-                </Text>
-              ) : (
-                <InteractionsList
-                  actionsLabel={t("TableColumnActions")}
-                  activities={sortedInteractionsActivities}
-                  deleteLabel={t("DeleteAction")}
-                  duplicateLabel={t("DuplicateAction")}
-                  editLabel={t("EditAction")}
-                  onDelete={handleDelete}
-                  onDuplicate={handleDuplicate}
-                  onEdit={handleActivityClick}
-                  onOpen={handleActivityClick}
-                  resolveParticipants={resolveParticipants}
-                />
-              )}
-              <ShellScrollLoadMore
-                errorLabel={t("LoadMoreError")}
-                fallbackLabel={t("LoadMoreBatch")}
-                hasMore={hasMore}
-                isFetchingNextPage={isFetchingNextPage}
-                isFetchNextPageError={isFetchNextPageError}
-                onLoadMore={() => {
-                  detachPromise(fetchNextPage());
-                }}
-                retryLabel={t("LoadMoreRetry")}
-              />
-            </>
-          )}
+          {resolveValue()}
         </Stack>
       </Stack>
     </PageWrapper>

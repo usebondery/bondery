@@ -10,12 +10,12 @@ import {
   formatUserDateField,
   formatUserDateTime,
   formatUserTime,
-} from "./format-user.js";
+} from "#date/format-user.js";
 
-const PATTERN_31317C3133_RE = /11|13/;
-const PATTERN_5E5C647B347D_RE = /^\d{4}-\d{2}-\d{2}$/;
-const PATTERN_32303236_RE = /2026/;
-const NOVEMBER_LISTOPAD_LISTOPADU_RE = /November|listopad|listopadu/i;
+const PATTERN_31317C3133_RE = /11|13/u;
+const PATTERN_5E5C647B347D_RE = /^\d{4}-\d{2}-\d{2}$/u;
+const PATTERN_32303236_RE = /2026/u;
+const NOVEMBER_LISTOPAD_LISTOPADU_RE = /November|listopad|listopadu/iu;
 
 const SAMPLE = new Date(Date.UTC(2026, 10, 13, 15, 30, 45));
 const EARLY = new Date(Date.UTC(2026, 10, 13, 8, 5, 0));
@@ -218,7 +218,11 @@ describe("dateInputValueFormat", () => {
     assert.equal(dateInputValueFormat(ctx("en", "dmy", "24h"), { withYear: false }), "DD/MM");
     assert.equal(dateInputValueFormat(ctx("en", "ymd", "24h"), { withYear: true }), "YYYY-MM-DD");
     assert.equal(dateInputValueFormat(ctx("en", "ymd", "24h"), { withYear: false }), "MM-DD");
-    assert.equal(dateInputValueFormat(ctx("en", "locale", "24h"), { withYear: true }), "LL");
+    assert.equal(
+      dateInputValueFormat(ctx("en", "locale", "24h"), { withYear: true }),
+      "MMMM D, YYYY",
+    );
+    assert.notEqual(dateInputValueFormat(ctx("en", "locale", "24h"), { withYear: true }), "LL");
   });
 
   it("picks month-first or day-first yearless locale tokens", () => {
@@ -226,5 +230,12 @@ describe("dateInputValueFormat", () => {
     const cs = dateInputValueFormat(ctx("cs", "locale", "24h"), { withYear: false });
     assert.equal(en, "MMMM D");
     assert.equal(cs, "D MMMM");
+  });
+
+  it("picks day-first locale tokens with a year", () => {
+    assert.equal(
+      dateInputValueFormat(ctx("cs", "locale", "24h"), { withYear: true }),
+      "D MMMM YYYY",
+    );
   });
 });

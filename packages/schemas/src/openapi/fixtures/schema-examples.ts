@@ -22,7 +22,7 @@ import {
   EXAMPLE_USER_SESSION,
   EXAMPLE_USER_SETTINGS,
   EXAMPLE_VCARD_PREPARED_CONTACT,
-} from "./entities.js";
+} from "#openapi/fixtures/entities.js";
 import {
   EXAMPLE_CONTACT_ID,
   EXAMPLE_CONTACT_ID_2,
@@ -30,7 +30,7 @@ import {
   EXAMPLE_ISO_TIMESTAMP,
   EXAMPLE_PAGINATION,
   EXAMPLE_USER_ID,
-} from "./primitives.js";
+} from "#openapi/fixtures/primitives.js";
 
 /** Small example objects for Zod `.meta({ example })` on entity/http/sync schemas. */
 export const EXAMPLE_MESSAGE_RESPONSE = { message: "OK" };
@@ -379,6 +379,15 @@ export const EXAMPLE_INSTAGRAM_IMPORT_COMMIT_RESPONSE = {
 
 export const EXAMPLE_VCARD_PARSE_RESPONSE = {
   contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
+  detectedSource: "google" as const,
+  dialect: { encoding: null, version: "2.1" },
+  invalidCount: 0,
+  totalCount: 1,
+  validCount: 1,
+};
+
+export const EXAMPLE_THUNDERBIRD_PARSE_RESPONSE = {
+  contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
   invalidCount: 0,
   totalCount: 1,
   validCount: 1,
@@ -603,4 +612,40 @@ export const EXAMPLE_HEALTH_UNHEALTHY_RESPONSE = {
     storage: { error: "Connection refused", ok: false },
   },
   status: "unhealthy" as const,
+};
+
+const EXAMPLE_CARDDAV_SERVER_URL = "https://api.usebondery.com/dav/";
+
+export const EXAMPLE_CARDDAV_DEVICE = {
+  clientFamily: "AddressBookCore",
+  createdAt: EXAMPLE_ISO_TIMESTAMP,
+  id: EXAMPLE_CONTACT_ID_2,
+  keyStart: "bondery_dav_k9x2",
+  lastSeenAt: EXAMPLE_ISO_TIMESTAMP,
+  lastSyncedAt: EXAMPLE_ISO_TIMESTAMP,
+  name: "Ada's iPhone",
+  pausedAt: null,
+};
+
+const EXAMPLE_CARDDAV_CREDENTIALS = {
+  password: "bondery_dav_EXAMPLEONLYnotarealpassword",
+  serverUrl: EXAMPLE_CARDDAV_SERVER_URL,
+  username: EXAMPLE_USER_ID,
+};
+
+export const EXAMPLE_CARDDAV_SETTINGS_RESPONSE = {
+  carddav: {
+    devices: [EXAMPLE_CARDDAV_DEVICE],
+    enabled: true,
+    maxDevices: 5,
+    serverUrl: EXAMPLE_CARDDAV_SERVER_URL,
+    username: EXAMPLE_USER_ID,
+  },
+};
+
+export const EXAMPLE_CARDDAV_DEVICE_RESPONSE = { device: EXAMPLE_CARDDAV_DEVICE };
+
+export const EXAMPLE_CARDDAV_DEVICE_CREDENTIALS_RESPONSE = {
+  credentials: EXAMPLE_CARDDAV_CREDENTIALS,
+  device: EXAMPLE_CARDDAV_DEVICE,
 };

@@ -11,4 +11,9 @@ export interface GenerateIconsOptions {
   svgPath: string;
 }
 
-export declare function generateIcons(options: GenerateIconsOptions): Promise<void>;
+export interface GenerateIconsResult {
+  unchanged: number;
+  written: number;
+}
+
+export declare function generateIcons(options: GenerateIconsOptions): Promise<GenerateIconsResult>;

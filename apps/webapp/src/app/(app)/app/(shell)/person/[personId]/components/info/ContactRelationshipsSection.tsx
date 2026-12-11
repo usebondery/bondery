@@ -1,18 +1,28 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
+import { filterBySearchQuery } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
-import { ActionIconButton, type PeoplePickerOnSearch, PersonChip } from "@bondery/mantine-next";
+import {
+  ActionIconButton,
+  type PeoplePickerOnSearch,
+  PersonChip,
+  SearchableComboboxPicker,
+  SearchableComboboxPickerOption,
+} from "@bondery/mantine-next";
 import type {
   ContactPreview,
   ContactRelationshipWithPeople,
   RelationshipType,
 } from "@bondery/schemas";
-import { Card, Group, Select, Stack, Text, Tooltip } from "@mantine/core";
+import { Card, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
-import { usePersonRelationshipsTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useCommonTranslations,
+  usePersonRelationshipsTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { DEBOUNCE_MS, RELATIONSHIP_TYPE_OPTIONS } from "@/lib/platform/config";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 
@@ -55,7 +65,7 @@ function getPerspectiveType(
   return relationshipType;
 }
 
-type RelationshipOption = { value: string; label: string };
+type RelationshipOption = { icon?: ReactNode; label: string; value: string };
 
 type RelationshipCardRowBaseProps = {
   addActionLabel?: string;
@@ -124,6 +134,7 @@ function RelationshipCardRow({
   onSearch,
   searchDebounceMs,
 }: RelationshipCardRowProps) {
+  const tCommon = useCommonTranslations();
   const [relationshipType, setRelationshipType] = useState<RelationshipType | null>(
     nonEmpty(initialRelationshipType) ?? null,
   );
@@ -208,6 +219,10 @@ function RelationshipCardRow({
     detachPromise(maybeCreate(relationshipType, nextPersonId));
   };
 
+  const selectedTypeOption = relationshipTypeOptions.find(
+    (option) => option.value === relationshipType,
+  );
+
   const relatedPersonChip =
     onSearch !== null &&
     onSearch !== undefined &&
@@ -269,23 +284,49 @@ function RelationshipCardRow({
           {isLabel}
         </Text>
 
-        <Select
-          clearable={mode === "create"}
-          data={relationshipTypeOptions}
+        <SearchableComboboxPicker
+          ariaLabel={relationshipTypePlaceholder}
           disabled={isSubmitting || isAutoCreating}
-          onChange={(value) => {
-            const nextType = value as RelationshipType | null;
+          dropdownWidth={220}
+          onChange={(next) => {
+            const nextType = next as RelationshipType;
             setRelationshipType(nextType);
 
-            if (mode === "edit" && onUpdate && nextType && relatedPersonId) {
+            if (mode === "edit" && onUpdate && relatedPersonId) {
               detachPromise(onUpdate(nextType, relatedPersonId));
             }
 
             detachPromise(maybeCreate(nextType, relatedPersonId));
           }}
-          placeholder={relationshipTypePlaceholder}
-          searchable
-          value={relationshipType}
+          renderOptions={({ query, selectedValue }) =>
+            filterBySearchQuery(relationshipTypeOptions, query, (option) => [option.label]).map(
+              (option) => (
+                <SearchableComboboxPickerOption
+                  icon={option.icon}
+                  isSelected={option.value === selectedValue}
+                  key={option.value}
+                  main={option.label}
+                  value={option.value}
+                />
+              ),
+            )
+          }
+          searchPlaceholder={tCommon("actions.search")}
+          size="sm"
+          targetFallback={
+            <Text c="dimmed" size="sm">
+              {relationshipTypePlaceholder}
+            </Text>
+          }
+          targetItem={
+            relationshipType
+              ? {
+                  icon: selectedTypeOption?.icon,
+                  main: selectedTypeOption?.label ?? relationshipType,
+                }
+              : undefined
+          }
+          value={relationshipType ?? ""}
         />
 
         <Text c="dimmed" size="sm">
@@ -323,7 +364,8 @@ export function ContactRelationshipsSection({
   const t = usePersonRelationshipsTranslations();
 
   const relationshipTypeOptions = RELATIONSHIP_TYPE_OPTIONS.map((typeOption) => ({
-    label: [typeOption.emoji, t(`Types.${typeOption.value}`)].join(" "),
+    icon: typeOption.emoji,
+    label: t(`Types.${typeOption.value}`),
     value: typeOption.value,
   }));
 

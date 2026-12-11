@@ -201,7 +201,7 @@ Follow [interpolation best practices](https://www.i18next.com/principles/best-pr
 
 ## Local dev (string values)
 
-With `pnpm run dev:webapp-api` (or any app `#dev` that `with`s `@bondery/translations#dev`), editing locale JSON copies into `dist/`. The webapp **dev** server reads those files from disk on each request (`reloadOnPrerender`), so new keys and new copy show after a tab refresh without restarting Next. Adding or removing a namespace file also regenerates `src/generated/resources.ts`.
+In dev, the webapp server reads locale JSON from `packages/translations/src/locales` on each request (`reloadOnPrerender`), so new keys and new copy show after a tab refresh without restarting Next or building the package. The dev API watches `packages/translations/src` and restarts. With `pnpm run dev`, `@bondery/translations#dev` also regenerates `src/generated/resources.ts` when you add or remove a locale file.
 
 ## Regenerate types and hooks
 

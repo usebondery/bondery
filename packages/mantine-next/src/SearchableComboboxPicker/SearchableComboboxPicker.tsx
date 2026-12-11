@@ -1,19 +1,17 @@
 "use client";
 
-import { filterBySearchQuery, matchesSearchQuery } from "@bondery/helpers";
 import { Combobox, Input, ScrollArea, Stack, Text, useCombobox } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import type { ReactElement, ReactNode } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { useState } from "react";
 import {
   SearchableComboboxTargetItem,
   type SearchableComboboxTargetItemProps,
-} from "#SearchableComboboxPicker/SearchableComboboxItem.js";
+} from "#SearchableComboboxPicker/searchableComboboxItem.js";
 
 const OPTIONS_MAX_HEIGHT = 240;
 
-export { selectedComboboxOptionStyle } from "#SearchableComboboxPicker/SearchableComboboxItem.js";
-export { filterBySearchQuery, matchesSearchQuery };
+export { selectedComboboxOptionStyle } from "#SearchableComboboxPicker/searchableComboboxItem.js";
 
 export const SEARCHABLE_COMBOBOX_OPTIONS_SCROLL_CLASS = "searchableComboboxOptionsScroll";
 
@@ -24,8 +22,11 @@ export type SearchableComboboxPickerRenderOptionsContext = {
 
 export interface SearchableComboboxPickerProps {
   ariaLabel?: string;
+  className?: string;
   description?: ReactNode;
   disabled?: boolean;
+  /** Dropdown width. Defaults to the target width. */
+  dropdownWidth?: number | string;
   label?: ReactNode;
   loading?: boolean;
   onBlur?: (value: string) => void;
@@ -33,16 +34,20 @@ export interface SearchableComboboxPickerProps {
   onOptionSubmit?: (value: string) => void;
   renderOptions: (context: SearchableComboboxPickerRenderOptionsContext) => ReactNode;
   searchPlaceholder?: string;
+  size?: "xs" | "sm" | "md" | "lg";
+  style?: CSSProperties;
   targetFallback?: ReactNode;
   targetItem?: SearchableComboboxTargetItemProps;
-  targetLeftSection: ReactNode;
+  targetLeftSection?: ReactNode;
   value: string;
 }
 
 export function SearchableComboboxPicker({
   ariaLabel,
+  className,
   description,
   disabled = false,
+  dropdownWidth,
   label,
   loading = false,
   onBlur,
@@ -50,6 +55,8 @@ export function SearchableComboboxPicker({
   onOptionSubmit,
   renderOptions,
   searchPlaceholder,
+  size,
+  style,
   targetFallback,
   targetItem,
   targetLeftSection,
@@ -84,7 +91,7 @@ export function SearchableComboboxPicker({
     }
   };
 
-  const isTargetDisabled = disabled ? true : loading;
+  const isTargetDisabled = disabled === true || loading === true;
 
   const targetBody = targetItem ? (
     <SearchableComboboxTargetItem {...targetItem} />
@@ -92,27 +99,41 @@ export function SearchableComboboxPicker({
     (targetFallback ?? value)
   );
 
-  return (
-    <Stack gap={4}>
-      {label ? (
-        typeof label === "string" ? (
-          <Text fw={500} size="sm">
-            {label}
-          </Text>
-        ) : (
-          label
-        )
-      ) : null}
-      {description ? (
-        typeof description === "string" ? (
+  const resolveValue2 = () => {
+    if (description) {
+      if (typeof description === "string") {
+        return (
           <Text c="dimmed" size="xs">
             {description}
           </Text>
-        ) : (
-          description
-        )
-      ) : null}
-      <Combobox onOptionSubmit={handleOptionSubmit} store={combobox}>
+        );
+      }
+      return description;
+    }
+    return null;
+  };
+  const resolveValue = () => {
+    if (label) {
+      if (typeof label === "string") {
+        return (
+          <Text fw={500} size="sm">
+            {label}
+          </Text>
+        );
+      }
+      return label;
+    }
+    return null;
+  };
+  return (
+    <Stack className={className} gap={4} style={style}>
+      {resolveValue()}
+      {resolveValue2()}
+      <Combobox
+        onOptionSubmit={handleOptionSubmit}
+        store={combobox}
+        {...(dropdownWidth !== undefined ? { width: dropdownWidth } : {})}
+      >
         <Combobox.Target>
           <Input
             aria-label={ariaLabel}
@@ -129,6 +150,7 @@ export function SearchableComboboxPicker({
             pointer
             rightSection={<Combobox.Chevron />}
             rightSectionPointerEvents="none"
+            size={size}
             styles={{
               input: {
                 borderColor: combobox.dropdownOpened
@@ -165,7 +187,11 @@ export function SearchableComboboxPicker({
               type="scroll"
               w="100%"
             >
-              {renderOptions({ query: searchQuery, selectedValue: value })}
+              {/* Build options only while open. A JSX child expression runs on every render
+                  even though the closed dropdown is not mounted. */}
+              {combobox.dropdownOpened
+                ? renderOptions({ query: searchQuery, selectedValue: value })
+                : null}
             </ScrollArea.Autosize>
           </Combobox.Options>
         </Combobox.Dropdown>
@@ -173,3 +199,5 @@ export function SearchableComboboxPicker({
     </Stack>
   );
 }
+
+export { filterBySearchQuery, matchesSearchQuery } from "@bondery/helpers";

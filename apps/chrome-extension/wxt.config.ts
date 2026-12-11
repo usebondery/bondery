@@ -8,7 +8,7 @@ import { defineConfig } from "wxt";
 import { CWS_EXTENSION_PUBLIC_KEY } from "./cws-public-key";
 import { loopbackHostPermissionPatterns } from "./src/lib/auth/oauth-urls";
 
-const LOOPBACK_HOST_RE = /localhost|127\.0\.0\.1/i;
+const LOOPBACK_HOST_RE = /localhost|127\.0\.0\.1/iu;
 const require = createRequire(import.meta.url);
 const { version } = require("./package.json") as { version: string };
 const parsedVersion = parseCalver(version);
@@ -24,12 +24,16 @@ const reactAlias = {
   "react-dom": path.join(extensionRoot, "node_modules/react-dom"),
 };
 const isCi = process.env["GITHUB_ACTIONS"] === "true" || process.env["CI"] === "true";
-const extensionFlavor =
-  process.env["BONDERY_EXTENSION_FLAVOR"] === "production"
-    ? "production"
-    : process.env["BONDERY_EXTENSION_FLAVOR"] === "staging"
-      ? "staging"
-      : "local";
+const resolveExtensionFlavor = () => {
+  if (process.env["BONDERY_EXTENSION_FLAVOR"] === "production") {
+    return "production";
+  }
+  if (process.env["BONDERY_EXTENSION_FLAVOR"] === "staging") {
+    return "staging";
+  }
+  return "local";
+};
+const extensionFlavor = resolveExtensionFlavor();
 const includeManifestKey = extensionFlavor !== "production";
 
 // Helper to extract origin from URL for host permissions
@@ -201,6 +205,12 @@ export default defineConfig({
         ...reactAlias,
         "@bondery/translations": path.join(repoRoot, "packages/translations/src"),
       },
+      // Dev reads workspace packages from `src`: no package build or watch
+      // (docs/adr/0039-workspace-packages-source-in-dev.mdx). Vite's default
+      // conditions stay; a production build resolves `default`, which is `dist`.
+      ...(mode === "development"
+        ? { conditions: ["@bondery/source", "module", "browser", "development|production"] }
+        : {}),
     },
     // Enable polling-based file watching on Windows where native FS events are unreliable
     server:

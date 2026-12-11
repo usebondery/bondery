@@ -1,6 +1,18 @@
 {
-  "description": "Task guides for the daily work around your network. Import contacts from LinkedIn or Instagram, and export a ZIP file.",
+  "description": "Task guides for the daily work around your network. Import contacts from LinkedIn, Instagram, Thunderbird, or a contacts app, and export a ZIP file.",
   "icon": "ListCheck",
-  "pages": ["import", "export"],
+  "pages": [
+    "import",
+    "import-proton",
+    "import-google-contacts",
+    "import-outlook",
+    "import-seznam",
+    "import-samsung",
+    "import-nextcloud",
+    "import-icloud",
+    "import-vcard",
+    "import-thunderbird",
+    "export"
+  ],
   "title": "How-to guides"
 }

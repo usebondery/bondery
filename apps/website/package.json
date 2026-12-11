@@ -71,21 +71,21 @@
     "check:docs:frontmatter": "node ../../scripts/check/check-docs-frontmatter.mjs",
     "check:docs:mdx": "tsx scripts/check-docs-mdx.ts",
     "check:docs:targets": "tsx scripts/check-docs-targets.ts",
-    "check:env": "tsx scripts/check-env.ts",
+    "check:env": "tsx --conditions=@bondery/source scripts/check-env.ts",
     "check:types": "next typegen && node ../../scripts/dev/tsc-native.mjs --noEmit",
-    "dev": "node ../../scripts/dev/portless-alias.mjs website && pnpm run dev:next",
-    "dev:classic": "next dev --port 26630",
-    "dev:next": "next dev --port 26630",
+    "dev": "node --conditions=@bondery/source ../../scripts/dev/portless-alias.mjs website && pnpm run dev:next",
+    "dev:classic": "cross-env NODE_OPTIONS=--conditions=@bondery/source next dev --port 26630",
+    "dev:next": "cross-env NODE_OPTIONS=--conditions=@bondery/source next dev --port 26630",
     "generate-icons": "tsx scripts/generate-icons.ts",
     "generate:api-docs": "tsx scripts/generate-api-docs.mts",
     "prebuild": "cross-env NODE_ENV=production pnpm run generate-icons && pnpm run generate:api-docs",
-    "predev": "node ../../scripts/dev/kill-website-dev.mjs && cross-env NODE_ENV=development pnpm run generate-icons && pnpm run generate:api-docs",
-    "predev:classic": "node ../../scripts/dev/kill-website-dev.mjs && cross-env NODE_ENV=development pnpm run generate-icons && pnpm run generate:api-docs",
+    "predev": "node ../../scripts/dev/kill-website-dev.mjs && cross-env NODE_ENV=development NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons && cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate:api-docs",
+    "predev:classic": "node ../../scripts/dev/kill-website-dev.mjs && cross-env NODE_ENV=development NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons && cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate:api-docs",
     "start": "next start",
     "test:api-samples": "tsx --test src/components/docs/api/api-sample-request.test.ts",
     "test:cors": "tsx --test src/lib/discovery-cors.test.ts",
     "test:i18n": "tsx --test src/lib/i18n/message.test.ts",
     "test:proxy": "tsx --test src/lib/security/proxy.test.ts"
   },
-  "version": "1.11.5"
+  "version": "1.12.0-rc.2"
 }

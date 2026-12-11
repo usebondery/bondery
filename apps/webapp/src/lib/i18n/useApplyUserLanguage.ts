@@ -3,7 +3,7 @@
 import type { SupportedLocale } from "@bondery/translations";
 import { useChangeLanguage } from "next-i18next/client";
 import { useMemo } from "react";
-import { useUserLocale } from "@/components/shell/UserLocaleProvider";
+import { useUserLocale } from "@/components/shell/localeProvider";
 import { getI18nCookieOptions } from "@/lib/i18n/getI18nCookieOptions";
 
 /**

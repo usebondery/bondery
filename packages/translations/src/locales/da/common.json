@@ -23,6 +23,7 @@
     "retry": "Prøv igen",
     "save": "Gem",
     "saveChanges": "Gem ændringer",
+    "search": "Søg…",
     "select": "Vælg",
     "viewContacts": "Vis kontakter",
     "viewMergedContact": "Vis sammenflettet kontakt"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Nej, annuller",
     "yesDelete": "Ja, slet"
+  },
+  "dates": {
+    "withoutYear": "Uden årstal",
+    "withoutYearHint": "Skjuler året for tilbagevendende datoer som f.eks. fødselsdage"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Kunne ikke spara ventende abonnement.",
       "billing_subscription_upsert_failed": "Kunne ikke spara abonnementet.",
       "billing_user_lookup_failed": "Kunne ikke finde brugeren for fakturering.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Kunne ikke opdatere chatsessionen.",
       "chat_quota_exceeded": "Chatkvoten er overskredet.",
       "chat_session_failed_to_create_session": "Kunne ikke oprette chatsessionen.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Kunne ikke läsa in profilkontakten.",
       "failed_to_process_webhook": "Kunne ikke behandle webhook.",
       "failed_to_render_or_send_feedback_email_": "Kunne ikke sende e-mail med feedback.",
+      "feature_unavailable": "Denne funktion er ikke tilgængelig på denne server.",
       "group": "Ugyldig anmodning for sletning av gruppemedlemmer.",
       "group_add_contacts_invalid_body": "Ugyldig anmodning for at lägga till kontakter i gruppen.",
       "group_failed": "Gruppen mislykkedes.",
@@ -122,10 +130,14 @@
       "import": "Import av vCard mislykkedes.",
       "import_bondery_failed": "Importen blev ikke fuldført. Prøv igen.",
       "import_bondery_invalid": "Dette er ingen gyldig Bondery-export. Download en fra Indstillinger og prøv igen.",
+      "import_csv_unrecognized": "Denne CSV-fil er ikke en eksport af Outlook-kontakter, som Bondery kan læse. Åbn Personer i Outlook på nettet, klik på Eksporter kontakter, og upload filen.",
       "import_failed": "Importen mislykkedes.",
+      "import_file_invalid": "Vi kunne ikke læse denne fil. Eksporter dine kontakter igen, og upload derefter den nye fil.",
+      "import_file_kinds_mixed": "Upload én filtype ad gangen. Importer dine vCard-filer og dine CSV-filer hver for sig.",
       "import_instagram_failed": "Import från Instagram mislykkedes.",
       "import_linkedin_failed": "Import från LinkedIn mislykkedes.",
-      "import_vcard_failed": "Import av vCard mislykkedes.",
+      "import_row_limit_exceeded": "Denne CSV-fil har mere end 20.000 rækker. Opdel den i mindre filer, og importer dem derefter én ad gangen.",
+      "import_vcard_failed": "Importen blev ikke fuldført. Prøv igen.",
       "important": "Dublet af vigtig dato.",
       "important_date_duplicate": "Dublet af vigtig dato.",
       "interaction": "Kunne ikke opdatere interaktionen.",
@@ -142,11 +154,11 @@
       "invalid": "Ugyldig API-nøgle.",
       "invalid_api_key": "Ugyldig API-nøgle.",
       "jwt": "JWT-signering er forkert konfigureret.",
+      "license_required": "Denne funktion kræver en licens på denne server.",
       "merge": "Fletningsanbefalingen blev ikke fundet.",
       "merge_recommendation_id_required": "ID for fletningsrekommendation kræves.",
       "merge_recommendation_not_found": "Fletningsanbefalingen blev ikke fundet.",
       "not_found": "Vi fandt ikke det, du leder efter.",
-      "oauth_provider_not_configured": "Denne login-metoden findes ikke på denne instans.",
       "onboarding": "Kunne ikke opdatere importopfølgningen.",
       "onboarding_failed_to_complete_onboarding": "Kunne ikke fuldføre introduktionen.",
       "onboarding_failed_to_dismiss_getting_started": "Kunne ikke skjule kom i gang.",
@@ -182,6 +194,7 @@
       "tag_failed": "Etiketten mislykkedes.",
       "tag_label_exists": "En etiket med det namnet findes allerede.",
       "tag_not_found": "Etiketten blev ikke fundet.",
+      "upstream_provider_error": "En tilknyttet tjeneste svarede ikke. Prøv igen om lidt.",
       "user": "Kunne ikke finde brugeren.",
       "user_lookup_failed": "Kunne ikke finde brugeren.",
       "validation_error": "Nogle af oplysningerne, du har angivet er ugyldig.",

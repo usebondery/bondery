@@ -95,7 +95,7 @@
     "android:dev": "pnpm run generate-icons && node ../../scripts/dev/ensure-java-home.mjs expo run:android --device",
     "android:pair": "adb pair",
     "audit:forms": "tsx scripts/audit-mobile-forms.ts",
-    "check:env": "tsx scripts/check-env.ts",
+    "check:env": "tsx --conditions=@bondery/source scripts/check-env.ts",
     "check:react-compiler": "pnpm dlx react-compiler-healthcheck@latest",
     "check:sync-patterns": "tsx scripts/check-sync-patterns.ts",
     "check:types": "node ../../scripts/dev/tsc-native.mjs --noEmit",
@@ -104,12 +104,12 @@
     "dev:tunnel": "cross-env EXPO_UNSTABLE_MCP_SERVER=1 expo start --port 26634 --tunnel",
     "generate-icons": "tsx scripts/generate-icons.ts",
     "ios": "expo run:ios",
-    "predev": "pnpm run generate-icons",
-    "predev:tunnel": "pnpm run generate-icons",
+    "predev": "cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons",
+    "predev:tunnel": "cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons",
     "test:api": "tsx --test src/lib/api/*.test.ts",
     "test:auth": "tsx --test src/lib/auth/*.test.ts",
     "test:navigation": "tsx --test src/lib/navigation/*.test.ts",
     "test:sync": "tsx --test src/lib/sync/**/*.test.ts"
   },
-  "version": "1.11.5"
+  "version": "1.12.0-rc.2"
 }

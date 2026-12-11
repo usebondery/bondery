@@ -5,6 +5,7 @@ import { internal } from "../../lib/platform/errors/http-errors.js";
 import { buildContactSnapshotChanges } from "../../lib/sync/build-changes.js";
 import { emitSyncBatch } from "../../lib/sync/emit-change.js";
 import { maybeCaptureActivation } from "../../services/analytics/maybe-capture-activation.js";
+import { runAfterCommit } from "../_shared/after-commit.js";
 import { type DomainContext, syncEmitMetaFromContext } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
 import { withPersonTxid } from "../_shared/with-txid.js";
@@ -67,12 +68,18 @@ export async function createContact(
     throw internal("contact_contact_was_created_but_could_not_be_rel");
   }
 
-  const { txid } = await withPersonTxid(user.id, async () => ({ personId: newContact.id }));
+  const { txid } = await withPersonTxid(domainDb(ctx), user.id, async () => ({
+    personId: newContact.id,
+  }));
 
   const changes = await buildContactSnapshotChanges(user.id, newContact.id, db);
-  const serverSequence = await emitSyncBatch(user.id, changes, syncEmitMetaFromContext(ctx));
+  // `db` is the client of an outer `withSyncedWrite` when a caller joins its transaction. The
+  // batch then commits with it, and the wake and the analytics event wait for that commit.
+  const serverSequence = await emitSyncBatch(user.id, changes, syncEmitMetaFromContext(ctx), db);
 
-  detachPromise(maybeCaptureActivation(ctx, "first_contact"));
+  runAfterCommit(ctx, (committedCtx) =>
+    detachPromise(maybeCaptureActivation(committedCtx, "first_contact")),
+  );
 
   return {
     data: { contact, personId: newContact.id },

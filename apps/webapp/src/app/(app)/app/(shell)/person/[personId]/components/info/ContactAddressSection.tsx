@@ -4,12 +4,7 @@
 import { buildManualContactAddress } from "@bondery/helpers/address";
 import { formatContactName } from "@bondery/helpers/contact";
 import { geocodeSuggestionDisplayLabel } from "@bondery/helpers/geocode";
-import {
-  ActionIconButton,
-  DescribedSelect,
-  type DescribedSelectOption,
-  errorNotificationTemplate,
-} from "@bondery/mantine-next";
+import { ActionIconButton, errorNotificationTemplate } from "@bondery/mantine-next";
 import {
   CONTACT_LIMITS,
   type Contact,
@@ -36,6 +31,7 @@ import {
   toSuggestionKey,
 } from "../../utils/contactAddressUtils";
 import { ContactAddressEntryCard } from "./ContactAddressEntryCard";
+import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactAddressSectionProps {
   contact: Contact;
@@ -45,16 +41,22 @@ interface ContactAddressSectionProps {
 
 export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddressSectionProps) {
   const t = useContactAddressTranslations();
-  const typeOptions = ADDRESS_TYPE_OPTIONS.map((option) => ({
-    label:
-      option.value === "home"
-        ? t("TypeHome")
-        : option.value === "work"
-          ? t("TypeWork")
-          : t("TypeOther"),
-    leftSection: <span>{option.emoji}</span>,
-    value: option.value,
-  }));
+  const typeOptions: ContactTypePickerOption[] = ADDRESS_TYPE_OPTIONS.map((option) => {
+    const resolveLabel = () => {
+      if (option.value === "home") {
+        return t("TypeHome");
+      }
+      if (option.value === "work") {
+        return t("TypeWork");
+      }
+      return t("TypeOther");
+    };
+    return {
+      icon: option.emoji,
+      label: resolveLabel(),
+      value: option.value,
+    };
+  });
 
   const [addresses, setAddresses] = useState<EditableAddress[]>(() => toEditableAddresses(contact));
   const [draft, setDraft] = useState<DraftAddress>({ suggestion: null, type: "home", value: "" });
@@ -107,14 +109,6 @@ export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddr
       value: "",
     });
   }, [contact.addresses, contact.location, contact.latitude, contact.longitude, contact]);
-
-  const getTypeData = (_currentType?: ContactAddressType): DescribedSelectOption[] => {
-    const options: DescribedSelectOption[] = [];
-    for (const option of typeOptions) {
-      options.push({ ...option, disabled: false });
-    }
-    return options;
-  };
 
   const canAddMore = addresses.length < CONTACT_LIMITS.maxAddresses;
   const preferredAddressId = addresses[0]?.id;
@@ -256,7 +250,6 @@ export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddr
               addresses={addresses}
               detectingTimezoneId={detectingTimezoneId}
               entry={entry}
-              getTypeData={getTypeData}
               isPreferred={entry.id === preferredAddressId}
               isSaving={isSaving}
               key={entry.id}
@@ -267,6 +260,7 @@ export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddr
               onSetMapFocus={setMapFocus}
               onSetSuggestionsByValue={setSuggestionsByValue}
               t={t}
+              typeOptions={typeOptions}
             />
           ))}
 
@@ -303,19 +297,16 @@ export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddr
                     value={draft.value}
                   />
 
-                  <DescribedSelect
-                    aria-label={t("TypeLabel")}
-                    data={getTypeData()}
+                  <ContactTypePicker
+                    ariaLabel={t("TypeLabel")}
                     disabled={isSaving}
-                    onChange={(value) => {
-                      if (!value) {
-                        return;
-                      }
+                    onChange={(value) =>
                       setDraft((previous) => ({
                         ...previous,
                         type: value as ContactAddressType,
-                      }));
-                    }}
+                      }))
+                    }
+                    options={typeOptions}
                     style={{ flex: "0 0 130px" }}
                     value={draft.type}
                   />
@@ -329,6 +320,8 @@ export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddr
           )}
         </Stack>
 
+        {/* The map is not gated: its tiles come from OpenFreeMap, so drawing needs no credential
+            of ours. Only address lookup is key-bound, and `LocationLookupInput` handles that. */}
         <Stack gap="xs" style={{ flex: "1 1 0", minWidth: 0 }}>
           {markers.length > 0 ? (
             <PeopleMap

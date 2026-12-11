@@ -6,11 +6,14 @@
 
 import { API_ROUTES } from "@bondery/helpers";
 import { registerOAuthProvidersRoutes } from "../lib/auth/oauth-providers-routes.js";
+import { registerDavHttpMethods } from "../lib/dav/protocol.js";
 import { registerDocsRedirectRoutes } from "../lib/docs/redirect-routes.js";
 import { registerHealthRoutes } from "../lib/health/routes.js";
 import { registerMobileManifestRoute } from "../lib/mobile/manifest-route.js";
 import type { AppFastifyInstance, AppRoutePlugin } from "../lib/platform/fastify-types.js";
+import { registerFeaturesRoutes } from "../lib/platform/features-routes.js";
 import {
+  davRoutes,
   integrationRoutes,
   internalRoutes,
   nativeSessionRoutes,
@@ -22,15 +25,20 @@ import { chatSessionRoutes } from "./chat/sessions.js";
 import { contactIntegrationRoutes } from "./contacts/index.js";
 import { contactSessionRoutes } from "./contacts/session-routes.js";
 import { shareRoutes } from "./contacts/share/index.js";
+import { davCollectionRoutes } from "./dav/index.js";
+import { davOptionsRoutes } from "./dav/options.js";
+import { davWellKnownRoutes } from "./dav/well-known.js";
 import { extensionRoutes } from "./extension/index.js";
 import { geocodeRoutes } from "./geocode/index.js";
 import { groupRoutes } from "./groups/index.js";
 import { instagramImportRoutes } from "./import/instagram/index.js";
 import { linkedInImportRoutes } from "./import/linkedin/index.js";
+import { thunderbirdImportRoutes } from "./import/thunderbird/index.js";
 import { vcardImportRoutes } from "./import/vcard/index.js";
 import { interactionRoutes } from "./interactions/index.js";
 import { mcpRoutes } from "./mcp/index.js";
 import { meApiKeysRoutes } from "./me/api-keys/index.js";
+import { meCarddavRoutes } from "./me/carddav/index.js";
 import { meExportRoutes } from "./me/export/index.js";
 import { meFeedbackRoutes } from "./me/feedback/index.js";
 import { meImportRoutes } from "./me/import/index.js";
@@ -59,7 +67,9 @@ type RouteMountArea =
   | "publicInternal"
   | "webhook"
   | "mcp"
-  | "composite";
+  | "composite"
+  | "dav"
+  | "publicDav";
 
 type RouteMount = {
   area: RouteMountArea;
@@ -70,10 +80,14 @@ type RouteMount = {
 const SHELLS: Record<RouteMountArea, (plugin: AppRoutePlugin) => AppRoutePlugin> = {
   /** Plugin composes sub-shells internally (e.g. sync HTTP vs WS ticket auth). */
   composite: (plugin) => plugin,
+  /** CardDAV behind HTTP Basic with a device key. */
+  dav: davRoutes,
   integration: integrationRoutes,
   internal: internalRoutes,
   mcp: (plugin) => openApiAreaRoutes("internal", plugin),
   nativeSession: nativeSessionRoutes,
+  /** CardDAV capability probe. OpenAPI-hidden, no auth hooks. */
+  publicDav: (plugin) => openApiAreaRoutes("dav", plugin),
   /**
    * OpenAPI-hidden route with NO auth hooks. For endpoints a browser must
    * reach without a secret, such as CSP violation reports.
@@ -98,6 +112,11 @@ const ROUTE_MOUNTS: RouteMount[] = [
     prefix: API_ROUTES.CONTACTS_IMPORT_INSTAGRAM,
   },
   { area: "integration", plugin: vcardImportRoutes, prefix: API_ROUTES.CONTACTS_IMPORT_VCARD },
+  {
+    area: "integration",
+    plugin: thunderbirdImportRoutes,
+    prefix: API_ROUTES.CONTACTS_IMPORT_THUNDERBIRD,
+  },
   { area: "integration", plugin: groupRoutes, prefix: API_ROUTES.GROUPS },
   { area: "integration", plugin: tagRoutes, prefix: API_ROUTES.TAGS },
   { area: "integration", plugin: interactionRoutes, prefix: API_ROUTES.INTERACTIONS },
@@ -118,10 +137,11 @@ const ROUTE_MOUNTS: RouteMount[] = [
   { area: "nativeSession", plugin: meStepUpRoutes, prefix: API_ROUTES.ME_STEP_UP },
   { area: "session", plugin: meFeedbackRoutes, prefix: API_ROUTES.ME_FEEDBACK },
   { area: "session", plugin: meApiKeysRoutes, prefix: API_ROUTES.ME_API_KEYS },
+  { area: "session", plugin: meCarddavRoutes, prefix: API_ROUTES.ME_CARDDAV },
   { area: "session", plugin: meMcpConsentsRoutes, prefix: API_ROUTES.ME_MCP_CONSENTS },
   { area: "mcp", plugin: mcpRoutes, prefix: API_ROUTES.MCP },
   { area: "composite", plugin: syncRoutes, prefix: API_ROUTES.SYNC },
-  { area: "session", plugin: extensionRoutes, prefix: API_ROUTES.EXTENSION },
+  { area: "composite", plugin: extensionRoutes, prefix: API_ROUTES.EXTENSION },
   { area: "session", plugin: chatRoutes, prefix: API_ROUTES.CHAT },
   { area: "session", plugin: chatSessionRoutes, prefix: API_ROUTES.CHAT_SESSIONS },
   { area: "session", plugin: subscriptionRoutes, prefix: API_ROUTES.SUBSCRIPTIONS },
@@ -136,14 +156,34 @@ const ROUTE_MOUNTS: RouteMount[] = [
   { area: "publicInternal", plugin: cspReportRoutes, prefix: API_ROUTES.SECURITY_CSP_REPORT },
 ];
 
+/**
+ * CardDAV routes. Mounted only when the `carddav` feature is available, so a deployment that
+ * does not offer it answers 404 for `/dav/*` and `/.well-known/carddav`. The mount cannot be a
+ * per-request gate like the other features: the `dav` shell authenticates in `onRequest`, so a
+ * registered route would answer 401 and a Basic challenge before any gate could say 404.
+ */
+const CARDDAV_ROUTE_MOUNTS: RouteMount[] = [
+  { area: "publicInternal", plugin: davWellKnownRoutes, prefix: API_ROUTES.WELL_KNOWN_CARDDAV },
+  { area: "publicDav", plugin: davOptionsRoutes, prefix: API_ROUTES.DAV },
+  { area: "dav", plugin: davCollectionRoutes, prefix: API_ROUTES.DAV },
+];
+
 export async function registerAllRoutes(fastify: AppFastifyInstance): Promise<void> {
   registerHealthRoutes(fastify);
+  registerFeaturesRoutes(fastify);
   registerMobileManifestRoute(fastify);
   registerDocsRedirectRoutes(fastify);
   registerOAuthProvidersRoutes(fastify);
 
   for (const { area, plugin, prefix } of ROUTE_MOUNTS) {
     await fastify.register(SHELLS[area](plugin), { prefix });
+  }
+
+  if (fastify.features.carddav.state === "available") {
+    registerDavHttpMethods(fastify);
+    for (const { area, plugin, prefix } of CARDDAV_ROUTE_MOUNTS) {
+      await fastify.register(SHELLS[area](plugin), { prefix });
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-import type { ShareableField } from "../contact/types.js";
+import type { ShareableField } from "#entities/contact/types.js";
 
 export interface ApiSuccessResponse {
   message?: string;

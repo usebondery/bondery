@@ -23,6 +23,7 @@
     "retry": "Reintentar",
     "save": "Guardar",
     "saveChanges": "Guardar cambios",
+    "search": "Buscar…",
     "select": "Seleccionar",
     "viewContacts": "Ver contactos",
     "viewMergedContact": "Ver contacto fusionado"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "No, cancelar",
     "yesDelete": "Sí, eliminar"
+  },
+  "dates": {
+    "withoutYear": "Sin año",
+    "withoutYearHint": "Oculta el año en fechas recurrentes como los cumpleaños"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "No se ha podido guardar la suscripción pendiente.",
       "billing_subscription_upsert_failed": "No se ha podido actualizar la suscripción.",
       "billing_user_lookup_failed": "No se ha podido buscar el usuario de facturación.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "No se ha podido actualizar la sesión del chat.",
       "chat_quota_exceeded": "Has superado la cuota del chat.",
       "chat_session_failed_to_create_session": "No se ha podido crear la sesión del chat.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "No se ha podido cargar el contacto del perfil.",
       "failed_to_process_webhook": "No se ha podido procesar el webhook.",
       "failed_to_render_or_send_feedback_email_": "No se ha podido generar ni enviar el correo de comentarios.",
+      "feature_unavailable": "Esta función no está disponible en este servidor.",
       "group": "La solicitud para quitar miembros del grupo no es válida.",
       "group_add_contacts_invalid_body": "La solicitud para añadir contactos al grupo no es válida.",
       "group_failed": "Error al procesar el grupo.",
@@ -122,10 +130,14 @@
       "import": "No se ha podido importar la vCard.",
       "import_bondery_failed": "Tu importación no se ha completado. Inténtalo de nuevo.",
       "import_bondery_invalid": "Este no es un archivo de exportación de Bondery válido. Descarga uno desde Ajustes e inténtalo de nuevo.",
+      "import_csv_unrecognized": "Este archivo CSV no es una exportación de contactos de Outlook que Bondery pueda leer. En Outlook en la web, abre «Personas», haz clic en «Exportar contactos» y sube ese archivo.",
       "import_failed": "No se ha podido importar.",
+      "import_file_invalid": "No hemos podido leer este archivo. Vuelve a exportar tus contactos y, a continuación, sube el nuevo archivo.",
+      "import_file_kinds_mixed": "Sube un tipo de archivo cada vez. Importa tus archivos vCard y tus archivos CSV por separado.",
       "import_instagram_failed": "No se ha podido importar desde Instagram.",
       "import_linkedin_failed": "No se ha podido importar desde LinkedIn.",
-      "import_vcard_failed": "No se ha podido importar la vCard.",
+      "import_row_limit_exceeded": "Este archivo CSV tiene más de 20 000 filas. Divídelo en archivos más pequeños y, a continuación, impórtalos uno por uno.",
+      "import_vcard_failed": "Tu importación no se ha completado. Inténtalo de nuevo.",
       "important": "Esta fecha importante ya existe.",
       "important_date_duplicate": "Esta fecha importante ya existe.",
       "interaction": "No se ha podido actualizar la interacción.",
@@ -142,11 +154,11 @@
       "invalid": "La clave API no es válida.",
       "invalid_api_key": "La clave API no es válida.",
       "jwt": "La firma JWT no está configurada correctamente.",
+      "license_required": "Esta función necesita una licencia en este servidor.",
       "merge": "No se ha encontrado la recomendación de fusión.",
       "merge_recommendation_id_required": "Se requiere el identificador de la recomendación de fusión.",
       "merge_recommendation_not_found": "No se ha encontrado la recomendación de fusión.",
       "not_found": "No hemos encontrado lo que buscas.",
-      "oauth_provider_not_configured": "Este método de inicio de sesión no está disponible en esta instancia.",
       "onboarding": "No se ha podido actualizar el seguimiento de la importación.",
       "onboarding_failed_to_complete_onboarding": "No se ha podido completar la incorporación.",
       "onboarding_failed_to_dismiss_getting_started": "No se ha podido ocultar la guía de primeros pasos.",
@@ -182,6 +194,7 @@
       "tag_failed": "Error al procesar la etiqueta.",
       "tag_label_exists": "Ya existe una etiqueta con este nombre.",
       "tag_not_found": "No se ha encontrado la etiqueta.",
+      "upstream_provider_error": "Un servicio conectado no ha respondido. Inténtalo de nuevo dentro de un rato.",
       "user": "No se ha podido buscar el usuario.",
       "user_lookup_failed": "No se ha podido buscar el usuario.",
       "validation_error": "Parte de la información que has introducido no es válida.",

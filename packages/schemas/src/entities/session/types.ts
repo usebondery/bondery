@@ -1,9 +1,9 @@
-import type { SupportedLocale } from "#locale/supported-locale/types.js";
 import type {
   ColorSchemePreference,
   DateFormatPreference,
   TimeFormatPreference,
-} from "../settings/types.js";
+} from "#entities/settings/types.js";
+import type { SupportedLocale } from "#locale/supported-locale/types.js";
 
 export interface UserSessionData {
   avatarUrl: string | null;

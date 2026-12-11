@@ -6,9 +6,10 @@ export {
   normalizeActionIconGraphicChild,
   renderActionIconGraphic,
 } from "#ActionIconButton/index.js";
+export { BrandMark, type BrandMarkProps } from "#BrandMark/index.js";
+export { Checkbox, type CheckboxProps } from "#Checkbox/index.js";
 export { ClockTime, type ClockTimeProps } from "#ClockTime/index.js";
 export {
-  BrandMark,
   CODE_BLOCK_PLATFORM_COOKIE,
   CODE_BLOCK_SNIPPET_COOKIE,
   CodeBlock,
@@ -30,6 +31,11 @@ export {
   useCodeBlockPlatform,
   useCodeBlockSnippet,
 } from "#CodeBlock/index.js";
+export {
+  CopyableInput,
+  type CopyableInputProps,
+  resolveCopyableInputType,
+} from "#CopyableInput/index.js";
 export { CopyButton, type CopyButtonProps } from "#CopyButton/index.js";
 export {
   CornerLabeledButton,
@@ -56,6 +62,7 @@ export {
   type SortOption,
 } from "#DataTable/index.js";
 export {
+  type DatePickerOmitYear,
   type DatePickerPresetLabels,
   DatePickerWithPresets,
   type DatePickerWithPresetsProps,
@@ -80,13 +87,18 @@ export {
   getRandomEmoji,
 } from "#EmojiPicker/index.js";
 export {
-  DEFAULT_NEW_TAB_LABEL,
   ExternalLink,
   type ExternalLinkProps,
   faviconUrlForHost,
   linkHostname,
 } from "#ExternalLink/index.js";
 export { HelpButton, type HelpButtonProps } from "#HelpButton/index.js";
+export {
+  type InputButton,
+  InputWithButtons,
+  type InputWithButtonsProps,
+  inputButtonSize,
+} from "#InputWithButtons/index.js";
 export {
   Kbd,
   type KbdProps,
@@ -101,6 +113,7 @@ export {
 export { LinkCard, type LinkCardProps } from "#LinkCard/index.js";
 export { LogoIcon, type LogoIconProps } from "#LogoIcon/index.js";
 export {
+  MODAL_SCROLL_MAX_HEIGHT,
   ModalFooter,
   type ModalFooterProps,
   ModalScrollLayout,
@@ -122,6 +135,12 @@ export {
   type WarningNotificationTemplateProps,
   warningNotificationTemplate,
 } from "#Notifications/index.js";
+export {
+  type NumberedStep,
+  NumberedSteps,
+  type NumberedStepsProps,
+  type NumberedStepsSize,
+} from "#NumberedSteps/index.js";
 export { ActionIconLink, type ActionIconLinkProps } from "#nextjs/ActionIconLink/index.js";
 export { AnchorLink, type AnchorLinkProps } from "#nextjs/AnchorLink/index.js";
 export {
@@ -130,7 +149,7 @@ export {
   type BrandTileLinkProps,
 } from "#nextjs/BrandTileLink/index.js";
 export { ButtonLink, type ButtonLinkProps } from "#nextjs/ButtonLink/index.js";
-export { type AppHref, hrefAssert } from "#nextjs/NextLink.js";
+export { type AppHref, hrefAssert } from "#nextjs/nextLink.js";
 export { PersonAvatar } from "#nextjs/PersonAvatar/index.js";
 export { PersonAvatarTooltip } from "#nextjs/PersonAvatar/PersonAvatarTooltip.js";
 export { PersonAvatarGroup } from "#nextjs/PersonAvatarGroup/index.js";
@@ -142,6 +161,13 @@ export {
   personChipBadgeStyles,
   personChipSizes,
 } from "#PersonChip/index.js";
+export {
+  type PlatformTabItem,
+  type PlatformTabOsDefaults,
+  PlatformTabs,
+  type PlatformTabsProps,
+  resolvePlatformTab,
+} from "#PlatformTabs/index.js";
 export { PressableCard, type PressableCardProps } from "#PressableCard/index.js";
 export {
   PEOPLE_PICKER_DROPDOWN_MAX_HEIGHT,
@@ -184,10 +210,15 @@ export {
   type SearchableComboboxPickerRenderOptionsContext,
   SearchableComboboxTargetItem,
   type SearchableComboboxTargetItemProps,
-  type SearchableComboboxTextVariant,
   selectedComboboxOptionStyle,
 } from "#SearchableComboboxPicker/index.js";
 export { SearchTrigger, type SearchTriggerProps } from "#SearchTrigger/index.js";
+export {
+  FDroidButton,
+  GooglePlayButton,
+  type StoreBadgeButtonProps,
+} from "#StoreBadgeButton/index.js";
+export { type TabItem, Tabs, type TabsProps } from "#Tabs/index.js";
 export { ThemePicker, type ThemePickerProps, type ThemePreference } from "#ThemePicker/index.js";
 export {
   SUCCESS_TONE_STYLE,

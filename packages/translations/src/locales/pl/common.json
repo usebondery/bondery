@@ -23,6 +23,7 @@
     "retry": "Spróbuj ponownie",
     "save": "Zapisz",
     "saveChanges": "Zapisz zmiany",
+    "search": "Wyszukaj…",
     "select": "Wybierz",
     "viewContacts": "Zobacz kontakty",
     "viewMergedContact": "Zobacz scalony kontakt"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Nie, anuluj",
     "yesDelete": "Tak, usuń"
+  },
+  "dates": {
+    "withoutYear": "Bez roku",
+    "withoutYearHint": "Ukrywa rok w przypadku powtarzających się dat, takich jak urodziny"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Nie udało się zapisać oczekującej subskrypcji.",
       "billing_subscription_upsert_failed": "Nie udało się zapisać subskrypcji.",
       "billing_user_lookup_failed": "Nie udało się wyszukać użytkownika rozliczeń.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Nie udało się zaktualizować sesji czatu.",
       "chat_quota_exceeded": "Przekroczono limit czatu.",
       "chat_session_failed_to_create_session": "Nie udało się utworzyć sesji czatu.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Nie udało się wczytać kontaktu profilowego.",
       "failed_to_process_webhook": "Nie udało się przetworzyć webhooka.",
       "failed_to_render_or_send_feedback_email_": "Nie udało się przygotować ani wysłać e-maila z opinią.",
+      "feature_unavailable": "Ta funkcja nie jest dostępna na tym serwerze.",
       "group": "Nieprawidłowa treść żądania usunięcia członków grupy.",
       "group_add_contacts_invalid_body": "Nieprawidłowa treść żądania dodania kontaktów do grupy.",
       "group_failed": "Operacja na grupie nie powiodła się.",
@@ -122,10 +130,14 @@
       "import": "Nie udało się zaimportować vCard.",
       "import_bondery_failed": "Import się nie zakończył. Spróbuj ponownie.",
       "import_bondery_invalid": "To nie jest prawidłowy eksport Bondery. Pobierz go w Ustawieniach i spróbuj ponownie.",
+      "import_csv_unrecognized": "Ten plik CSV nie jest eksportem kontaktów z Outlooka, który Bondery potrafi odczytać. W Outlooku w przeglądarce otwórz sekcję „Osoby”, kliknij „Eksportuj kontakty” i prześlij ten plik.",
       "import_failed": "Import nie powiódł się.",
+      "import_file_invalid": "Nie udało nam się odczytać tego pliku. Wyeksportuj ponownie swoje kontakty, a potem prześlij nowy plik.",
+      "import_file_kinds_mixed": "Przesyłaj po jednym typie pliku na raz. Pliki vCard i CSV importuj osobno.",
       "import_instagram_failed": "Nie udało się zaimportować z Instagram.",
       "import_linkedin_failed": "Nie udało się zaimportować z LinkedIn.",
-      "import_vcard_failed": "Nie udało się zaimportować vCard.",
+      "import_row_limit_exceeded": "Ten plik CSV ma ponad 20 000 wierszy. Podziel go na mniejsze pliki, a potem importuj je pojedynczo.",
+      "import_vcard_failed": "Import się nie zakończył. Spróbuj ponownie.",
       "important": "Taka ważna data już istnieje.",
       "important_date_duplicate": "Taka ważna data już istnieje.",
       "interaction": "Nie udało się zaktualizować interakcji.",
@@ -142,11 +154,11 @@
       "invalid": "Nieprawidłowy klucz API.",
       "invalid_api_key": "Nieprawidłowy klucz API.",
       "jwt": "Błędna konfiguracja podpisywania JWT.",
+      "license_required": "Ta funkcja wymaga licencji na tym serwerze.",
       "merge": "Nie znaleziono rekomendacji scalenia.",
       "merge_recommendation_id_required": "Wymagany jest identyfikator rekomendacji scalenia.",
       "merge_recommendation_not_found": "Nie znaleziono rekomendacji scalenia.",
       "not_found": "Nie znaleźliśmy tego, czego szukasz.",
-      "oauth_provider_not_configured": "Ta metoda logowania nie jest dostępna w tej instancji.",
       "onboarding": "Nie udało się zaktualizować przypomnienia o imporcie.",
       "onboarding_failed_to_complete_onboarding": "Nie udało się ukończyć wprowadzenia.",
       "onboarding_failed_to_dismiss_getting_started": "Nie udało się ukryć sekcji na start.",
@@ -182,6 +194,7 @@
       "tag_failed": "Operacja na etykiecie nie powiodła się.",
       "tag_label_exists": "Etykieta o tej nazwie już istnieje.",
       "tag_not_found": "Nie znaleziono etykiety.",
+      "upstream_provider_error": "Połączona usługa nie odpowiedziała. Spróbuj ponownie za chwilę.",
       "user": "Nie udało się wyszukać użytkownika.",
       "user_lookup_failed": "Nie udało się wyszukać użytkownika.",
       "validation_error": "Część wprowadzonych danych jest nieprawidłowa.",

@@ -1,134 +1,94 @@
-import { formatAddressLabel } from "@bondery/helpers";
-import type { VCardPreparedContact } from "@bondery/schemas";
-import { parseVCards, vCardToContactDraft } from "@bondery/vcard";
+import { decodeContactFileBytes, legacyCharsetForCountry } from "@bondery/helpers/contact-file";
+import type { VCardPreparedContact, VCardSourceId } from "@bondery/schemas";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
-import { getGeocoder } from "../../../lib/integrations/mapy.js";
+import { ContactFileError } from "../../../lib/import/contact-file-error.js";
+import { enrichPreparedAddresses } from "../../../lib/import/enrich-addresses.js";
+import { UPLOAD_READERS } from "./readers.js";
+import type { DecodedUpload, UploadContext, UploadReader, UploadReading } from "./reading.js";
 
-type PreparedAddress = VCardPreparedContact["addresses"][0];
+/** Reads uploaded files into contacts, source and dialect, before address enrichment. */
+interface UploadDispatcher {
+  read: (files: UploadFile[], context: UploadContext) => UploadReading;
+}
 
-const GEOCODE_BATCH_SIZE = 5;
+function matchesExtension(reader: UploadReader, fileName: string): boolean {
+  const name = fileName.toLowerCase();
+  return reader.extensions.some((extension) => name.endsWith(extension));
+}
 
 /**
- * Geocodes and validates a single address entry.
+ * Creates a dispatcher over a list of readers. The first reader is the fallback.
  *
- * - If the address has both a street and a city, street validation via the geocoder
- *   is REQUIRED. A successful match marks the address `"valid"` and uses the
- *   geocoder's standardised data (street name, postal code, region, etc.) rather
- *   than the vCard's raw values — which may have bad postal codes or non-standard
- *   street numbers.
- * - If street validation fails (geocoder cannot find the address) the address is
- *   marked `"invalid"` and filtered out during the commit step. This avoids saving
- *   addresses whose location cannot be confirmed.
- * - If the address has no street but has a city/region, a city-level geocode fills
- *   coordinates and the address is stored as `"unverifiable"` with lower granularity.
- * - If geocoding fails entirely, the address is returned as-is with `"unverifiable"`.
+ * A request holds one kind of file. Each file picks its reader in this order, and the content
+ * always wins over the file name:
+ * 1. The first reader whose `claims` is true for the decoded content.
+ * 2. The first reader whose `extensions` match the file name, so the error comes from the reader
+ *    that knows the format.
+ * 3. The fallback reader.
+ *
+ * Readers decide the detected source and dialect. The dispatcher only routes.
  */
-async function enrichAddress(addr: PreparedAddress): Promise<PreparedAddress> {
-  const geocoder = getGeocoder();
-  const {
-    addressLine1: street,
-    addressCity: city,
-    addressState: state,
-    addressCountry: country,
-  } = addr;
+function createUploadDispatcher(
+  readers: readonly [UploadReader, ...UploadReader[]],
+): UploadDispatcher {
+  const [fallback] = readers;
 
-  // ── Phase 1: Street validation (required when street is present) ─────────────
-  if (street && city) {
-    const streetQuery = [street, city, state, country].filter(Boolean).join(", ");
-    const streetResult = await geocoder.validateStreet(streetQuery, city);
-
-    if (streetResult) {
-      // Geocoder found the address — use its normalised fields instead of the
-      // vCard's values (which may have bad postal codes or non-standard numbering).
-      const timezone = await geocoder.timezoneForCoordinates(streetResult.lat, streetResult.lon);
-
-      const addressFormatted = formatAddressLabel({
-        addressLine1: streetResult.name,
-        addressLine2: addr.addressLine2 ?? undefined,
-        city: streetResult.city ?? undefined,
-        countryCode: streetResult.countryCode ?? undefined,
-        postalCode: streetResult.postalCode ?? undefined,
-        state: streetResult.state ?? undefined,
-      });
-
-      return {
-        ...addr,
-        addressCity: streetResult.city ?? city,
-        addressCountry: streetResult.country ?? country,
-        addressCountryCode: streetResult.countryCode,
-        addressFormatted,
-        addressLine1: streetResult.name || street,
-        addressPostalCode: streetResult.postalCode ?? addr.addressPostalCode,
-        addressState: streetResult.state ?? state,
-        addressStateCode: streetResult.stateCode,
-        geocodeSource: "mapy.com",
-        latitude: streetResult.lat,
-        longitude: streetResult.lon,
-        timezone,
-        validity: "valid",
-      };
-    }
-
-    // Street geocoding failed — the address cannot be confirmed; discard it.
-    return { ...addr, validity: "invalid" };
+  function pickReader(file: DecodedUpload): UploadReader {
+    return (
+      readers.find((reader) => reader.claims(file)) ??
+      readers.find((reader) => matchesExtension(reader, file.fileName)) ??
+      fallback
+    );
   }
 
-  // ── Phase 2: City-level geocode for addresses without a street ───────────────
-  // Only fills coordinates and codes; address is stored as unverifiable.
-  if (city || state || country) {
-    const candidates = [
-      [city, country].filter(Boolean).join(", "),
-      [state, country].filter(Boolean).join(", "),
-    ].filter((s): s is string => !!s && s.length > 0);
-
-    const seen = new Set<string>();
-    for (const candidate of candidates) {
-      const key = candidate.trim().toLowerCase();
-      if (seen.has(key)) {
-        continue;
-      }
-      seen.add(key);
-
-      const result = await geocoder.cachedGeocodeLocation(candidate);
-      if (!result) {
-        continue;
+  return {
+    /**
+     * Decodes the bytes and reads them with the one reader the files need.
+     *
+     * A CSV has no `CHARSET=`, so a file that is not UTF-8 is read in the code page that PCs in the
+     * user's country use for ANSI text. A vCard that names its charset ignores that guess.
+     * The context also carries the source the user picked, which the chosen reader may use.
+     *
+     * @throws ContactFileError `import_file_invalid` when no file is uploaded,
+     *   `import_file_kinds_mixed` when the kinds are mixed, and the reader's own code when a file
+     *   cannot be read.
+     */
+    read(files, context) {
+      if (files.length === 0) {
+        throw new ContactFileError("No files uploaded", { code: "import_file_invalid" });
       }
 
-      return {
-        ...addr,
-        addressCity: city ?? result.geo.city,
-        addressCountry: country ?? result.geo.country,
-        addressCountryCode: result.geo.countryCode,
-        addressFormatted: result.geo.formattedLabel,
-        addressState: state ?? result.geo.state,
-        addressStateCode: result.geo.stateCode,
-        geocodeSource: "mapy.com",
-        latitude: addr.latitude ?? result.geo.lat,
-        longitude: addr.longitude ?? result.geo.lon,
-        timezone: result.timezone,
-        validity: "unverifiable",
-      };
-    }
-  }
+      const fallbackCharset = legacyCharsetForCountry(context.defaultCountry);
+      const decoded = files.map((file) => ({
+        fileName: file.fileName,
+        text: decodeContactFileBytes(file.content, { fallbackCharset }).text,
+      }));
 
-  // Geocode produced no result — return as-is.
-  return { ...addr, validity: "unverifiable" };
+      const used = new Set(decoded.map(pickReader));
+      const [reader] = used;
+      if (reader === undefined || used.size > 1) {
+        const labels = Array.from(used, (value) => value.label).join(" and ");
+        throw new ContactFileError(
+          `Upload one kind of file at a time. This upload holds ${labels} files. Send each kind in a separate import.`,
+          { code: "import_file_kinds_mixed" },
+        );
+      }
+      return reader.read(decoded, context);
+    },
+  };
 }
 
-function normalizeString(value: string | null | undefined): string | null {
-  if (typeof value !== "string") {
-    return null;
-  }
-
-  const trimmed = value.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}
+const uploadDispatcher = createUploadDispatcher(UPLOAD_READERS);
 
 /**
- * Parses uploaded .vcf files, validates addresses via geocoding, and returns
- * normalized contacts ready for preview and import.
+ * Parses uploaded contact files, validates addresses via geocoding, and returns normalized
+ * contacts ready for preview and import.
  *
- * Each file may contain one or more vCard entries. Invalid entries (missing first+last name)
+ * A request holds one kind of file, for example vCard (`.vcf`) files or Outlook contacts CSV
+ * files. The kind comes from the decoded content, and the bytes are decoded by their own charset,
+ * so a classic Outlook vCard in windows-1250 keeps its letters.
+ *
+ * Each vCard file may contain one or more entries. Invalid entries (missing first+last name)
  * are flagged but still included so the user can see them in the preview.
  *
  * Address validation runs during parse so the commit step becomes a pure DB insert:
@@ -138,92 +98,32 @@ function normalizeString(value: string | null | undefined): string | null {
  *    are marked "unverifiable" and imported with city-level coordinates (or none).
  *  - No addresses are silently dropped — geocoder coverage gaps should not prevent import.
  *
- * @param files Uploaded .vcf file buffers.
- * @returns Array of prepared contacts for the import preview.
+ * @param files Uploaded file buffers.
+ * @param defaultCountry ISO country used to split national phone numbers.
+ * @param source The source the user picked in the app, when the request names one. It is a hint
+ *   for a format with no marker in its content, such as Seznam. It never changes the detected source.
+ * @returns Prepared contacts plus the detected source and dialect.
+ * @throws ContactFileError when no file is uploaded, the kinds are mixed, or a file cannot be
+ *   read. Any other error is unexpected.
  */
+export async function parseVCardUploadResult(
+  files: UploadFile[],
+  defaultCountry: string | null = null,
+  source: VCardSourceId | null = null,
+): Promise<UploadReading> {
+  const reading = uploadDispatcher.read(files, { defaultCountry, source });
+  await enrichPreparedAddresses(reading.contacts);
+
+  return reading;
+}
+
+/** Parses uploaded contact files and returns prepared contacts for the import preview. */
 export async function parseVCardUpload(
   files: UploadFile[],
   defaultCountry: string | null = null,
 ): Promise<VCardPreparedContact[]> {
-  if (files.length === 0) {
-    throw new Error("No files uploaded");
-  }
-
-  const contacts: VCardPreparedContact[] = [];
-
-  for (const file of files) {
-    const content = file.content.toString("utf8");
-    let parsed: ReturnType<typeof parseVCards>;
-
-    try {
-      parsed = parseVCards(content);
-    } catch (error) {
-      throw new Error(`Failed to parse ${file.fileName}: invalid vCard format`, { cause: error });
-    }
-
-    for (const entry of parsed) {
-      const draft = vCardToContactDraft(entry.card, { defaultCountry });
-      const issues: string[] = [];
-
-      const firstName = normalizeString(draft.firstName) ?? "";
-      const middleName = normalizeString(draft.middleName);
-      const lastName = normalizeString(draft.lastName);
-
-      const hasName = firstName.length > 0 || (lastName?.length ?? 0) > 0;
-      if (!hasName) {
-        issues.push("Missing first and last name");
-      }
-
-      contacts.push({
-        addresses: draft.addresses.map((addr) => ({
-          ...addr,
-          addressCountryCode: null,
-          addressFormatted: null,
-          addressStateCode: null,
-          geocodeSource: null,
-          timezone: null,
-          validity: "unverifiable" as const,
-        })),
-        avatarUri: normalizeString(draft.avatarUri),
-        emails: draft.emails,
-        facebook: normalizeString(draft.facebook),
-        firstName,
-        headline: normalizeString(draft.headline),
-        importantDates: draft.importantDates,
-        instagram: normalizeString(draft.instagram),
-        issues,
-        isValid: hasName,
-        lastName: lastName ?? "",
-        linkedin: normalizeString(draft.linkedin),
-        middleName,
-        phones: draft.phones,
-        signal: normalizeString(draft.signal),
-        tempId: crypto.randomUUID(),
-        website: normalizeString(draft.website),
-        whatsapp: normalizeString(draft.whatsapp),
-      });
-    }
-  }
-
-  // ── Geocode & validate all addresses ────────────────────────────────────────
-  type AddressJob = { contactIndex: number; addressIndex: number };
-  const jobs: AddressJob[] = contacts.flatMap((c, ci) =>
-    c.addresses.map((_, ai) => ({ addressIndex: ai, contactIndex: ci })),
-  );
-
-  for (let i = 0; i < jobs.length; i += GEOCODE_BATCH_SIZE) {
-    const batch = jobs.slice(i, i + GEOCODE_BATCH_SIZE);
-    await Promise.allSettled(
-      batch.map(async ({ contactIndex, addressIndex }) => {
-        const contact = contacts[contactIndex];
-        const addr = contact?.addresses[addressIndex];
-        if (!contact || !addr) {
-          return;
-        }
-        contact.addresses[addressIndex] = await enrichAddress(addr);
-      }),
-    );
-  }
-
+  const { contacts } = await parseVCardUploadResult(files, defaultCountry);
   return contacts;
 }
+
+export { createUploadDispatcher };

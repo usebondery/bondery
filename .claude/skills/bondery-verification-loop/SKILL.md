@@ -21,6 +21,10 @@ metadata:
 - When the user asks to verify, test, validate, or check work
 - When unsure which `pnpm run` gates apply to the current diff
 
+## Fresh package `dist`
+
+Packages resolve to `dist` for types and for Node scripts. After you change `packages/*`, or after a branch switch or another agent's edit, `dist` is stale and checks report errors that are not in the source. `pnpm run check:changed` compiles every package first. Before any manual generator or type check, run `pnpm run build:packages` (turbo cache makes it cheap). Never use plain `pnpm install` to refresh it.
+
 ## When not to use
 
 - Architecture-only planning — write `→ verify:` steps instead (see `references/risk-and-reporting.md`)
@@ -33,7 +37,7 @@ metadata:
 
 1. **Define success criteria first** — each item maps to a command or explicit manual check (`bondery-core` AGENTS.md §4).
 2. **Scope to the diff** — inspect changed, staged, and untracked files; never assume `HEAD~1`.
-3. **Fast checks first** — non-mutating Biome on changed files before full-repo gates.
+3. **Fast checks first** — `pnpm run check:changed` (Biome `--write` on changed files, never `.`) before full-repo gates.
 4. **Risk expands scope** — shared packages, auth, migrations, and contracts pull in consumer checks.
 5. **Loop until pass** — fix failures, re-run the failed gate, repeat.
 6. **Report honestly** — list skipped checks, blockers, generated drift, and residual risk.
@@ -44,7 +48,7 @@ metadata:
 
 1. **Scope** — `git status --short`, `git diff`, `git diff --cached` (or session edits if Git unavailable).
 2. **Classify risk** — low / standard / high (see `references/risk-and-reporting.md`).
-3. **Fast path** — `git diff --check`; `pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true <files>`.
+3. **Fast path** — `git diff --check`; `pnpm run check:changed` (Biome `--write` on the changed files only).
 4. **Workspace gates** — `check:types` and targeted `test:*` for every touched app/package.
 5. **Boundary gates** — contracts, OpenAPI, i18n, security, migrations, mobile sync, builds — only when those boundaries changed.
 6. **Review** — re-run failures; inspect generated artifacts; produce the report format in `references/risk-and-reporting.md`.
@@ -69,7 +73,8 @@ Full index: [references/README.md](references/README.md).
 
 ## Gotchas
 
-- **Do not use** root `pnpm run lint` for verification — it runs `biome check --write .` and mutates files.
+- **Do not use** root `pnpm run lint` for verification — it runs `biome check --write .` and mutates files the diff did not touch. `check:changed` writes only the changed files.
+- **`check:changed` caches last success** in `.temp/check-changed-cache.json`. A later agent in the same checkout skips a check whose inputs have not changed. Biome still writes files whose contents changed. Pass `--no-cache` to run every planned check.
 - **Do not use** `git diff HEAD~1` as the sole scope — misses unstaged work and assumes a commit.
 - **`check:schemas-imports`** is referenced by webapp `check:types` but the npm script may be missing — see `references/ci-parity.md`.
 - **Generators mutate** — `generate:openapi`, translation codegen, and `env --check` can dirty the tree; review diffs after running.
@@ -79,7 +84,7 @@ Full index: [references/README.md](references/README.md).
 
 - [ ] Success criteria written; each item has a verify command or manual check
 - [ ] Changed files mapped to workspaces and risk tier recorded
-- [ ] Non-mutating Biome passed on changed files (or full `biome ci .` for PR parity)
+- [ ] `pnpm run check:changed` passed (Biome `--write` on changed files; or full `biome ci .` for PR parity)
 - [ ] `check:types` passed for every touched workspace (and consumers when shared packages changed)
 - [ ] Boundary gates run for change type (OpenAPI, i18n, contracts, security, migrations, sync, build)
 - [ ] Failed commands fixed and re-run until green

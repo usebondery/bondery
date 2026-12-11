@@ -22,6 +22,7 @@ import {
   createManyReturning,
   emitSyncChunks,
   isValidLatLng,
+  readBackPeopleChanges,
   setGisPoint,
   typeResult,
   upsertChange,
@@ -110,13 +111,12 @@ export async function applyParsedImport(
   );
   const insertedPersonIds = new Set(insertedPeople.map((row) => row.id));
   const photosResult = await attachImportedPhotos({
-    db,
+    ctx,
     insertedPeople,
     insertedPersonIds,
     photos: parsed.photos,
     photosSkipped: parsed.photosSkipped,
     remapPersonId,
-    userId,
   });
 
   const phoneRows = peopleToInsert.flatMap((person) =>
@@ -407,30 +407,24 @@ export async function applyParsedImport(
   );
 
   const gisJobs: Promise<void>[] = [];
-  for (const person of insertedPeople) {
+  const gisTargets = [
+    ...insertedPeople.map((row) => ({ row, table: "people" as const })),
+    ...insertedAddresses.map((row) => ({ row, table: "people_addresses" as const })),
+  ];
+  for (const { row, table } of gisTargets) {
     if (
-      person.latitude !== null &&
-      person.longitude !== null &&
-      isValidLatLng(person.latitude, person.longitude)
-    ) {
-      gisJobs.push(setGisPoint(db, "people", person.id, userId, person.latitude, person.longitude));
-    }
-  }
-  for (const address of insertedAddresses) {
-    if (
-      address.latitude !== null &&
-      address.longitude !== null &&
-      isValidLatLng(address.latitude, address.longitude)
+      row.latitude !== null &&
+      row.longitude !== null &&
+      isValidLatLng(row.latitude, row.longitude)
     ) {
       gisJobs.push(
-        setGisPoint(
-          db,
-          "people_addresses",
-          address.id,
+        setGisPoint(db, {
+          id: row.id,
+          latitude: row.latitude,
+          longitude: row.longitude,
+          table,
           userId,
-          address.latitude,
-          address.longitude,
-        ),
+        }),
       );
     }
   }
@@ -441,7 +435,6 @@ export async function applyParsedImport(
   }
 
   const syncChanges: SyncChange[] = [
-    ...insertedPeople.map((row) => upsertChange("people", toSyncRow(row))),
     ...insertedGroups.map((row) => buildGroupRowChange(toSyncRow(row))),
     ...insertedTags.map((row) => buildTagRowChange(toSyncRow(row))),
     ...insertedPhones.map((row) => upsertChange("people_phones", toSyncRow(row))),
@@ -455,7 +448,12 @@ export async function applyParsedImport(
     ...insertedTagMemberships.map((row) => buildPeopleTagChangeFromRow(toPeopleTagSyncRow(row))),
   ];
   try {
-    await emitSyncChunks(ctx, db, syncChanges);
+    const peopleChanges = await readBackPeopleChanges(
+      db,
+      userId,
+      insertedPeople.map((row) => row.id),
+    );
+    await emitSyncChunks(ctx, db, [...peopleChanges, ...syncChanges]);
   } catch (error) {
     ctx.log?.error({ err: error }, "Failed to emit sync changelog after Bondery import writes");
   }

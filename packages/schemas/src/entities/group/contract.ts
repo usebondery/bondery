@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   addContactsToGroupRequestSchema,
   addContactsToGroupResponseSchema,
@@ -16,7 +15,7 @@ import type {
   removeGroupMembersRequestSchema,
   removeGroupMembersResponseSchema,
   updateGroupSchema,
-} from "./schema.js";
+} from "#entities/group/schema.js";
 import type {
   AddContactsToGroupRequest,
   AddContactsToGroupResponse,
@@ -33,7 +32,8 @@ import type {
   RemoveGroupMembersRequest,
   RemoveGroupMembersResponse,
   UpdateGroupInput,
-} from "./types.js";
+} from "#entities/group/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _Group = Assert<IsEqual<Group, z.infer<typeof groupSchema>>>;
 export type _GroupWithCount = Assert<IsEqual<GroupWithCount, z.infer<typeof groupWithCountSchema>>>;

@@ -9,7 +9,7 @@ import {
 } from "@bondery/schemas/locale";
 import { IconCalendar } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { useUserLocale } from "@/components/shell/UserLocaleProvider";
+import { useUserLocale } from "@/components/shell/localeProvider";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 

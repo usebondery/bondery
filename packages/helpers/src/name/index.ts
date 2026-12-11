@@ -8,11 +8,13 @@ export {
 } from "#name/common-person-name-tokens.js";
 export type { ExampleName } from "#name/example-names.js";
 export { getRandomExampleName } from "#name/example-names.js";
+export type { DirectoryNameInput, RepairedDirectoryName } from "#name/name-utils.js";
 export {
   cleanPersonName,
   extractNameParts,
   normalizeNameCase,
   parseFullName,
+  repairDirectoryName,
   stripEmojis,
   stripNameParentheticals,
   stripNameTitles,

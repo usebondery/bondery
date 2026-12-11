@@ -6,14 +6,14 @@
  * Creates a short-lived Stripe billing portal session and redirects the user.
  */
 
-import { prisma } from "@bondery/db";
 import { WEBAPP_ROUTES } from "@bondery/helpers";
 import { standardErrorResponses } from "@bondery/schemas/http/responses";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
-import type Stripe from "stripe";
 import { getAuth } from "../../lib/platform/auth/strategies.js";
+import { registerFeatureGate } from "../../lib/platform/require-feature.js";
 import { getStripeClient } from "../../services/billing/stripe.js";
+import { getUserSubscription } from "../../services/billing/subscription.js";
 
 export async function subscriptionPortalRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.addHook("onRoute", (routeOptions) => {
@@ -21,6 +21,8 @@ export async function subscriptionPortalRoutes(fastify: FastifyInstance): Promis
       routeOptions.schema.tags = ["Subscriptions"];
     }
   });
+
+  registerFeatureGate(fastify, "billing");
 
   fastify.get(
     "/",
@@ -40,18 +42,15 @@ export async function subscriptionPortalRoutes(fastify: FastifyInstance): Promis
       const { user } = getAuth(request);
       const settingsUrl = `${fastify.config.BONDERY_PUBLIC_WEBAPP_URL}${WEBAPP_ROUTES.SETTINGS}`;
 
-      let stripe: Stripe;
-      try {
-        stripe = getStripeClient();
-      } catch {
-        request.log.warn({ userId: user.id }, "subscription-portal: Stripe not configured");
+      // The route is gated on `billing`, so this is the boot wiring disagreeing with the
+      // snapshot. Send the user back to Settings rather than showing them a failure.
+      const stripe = getStripeClient();
+      if (!stripe) {
+        request.log.error({ userId: user.id }, "subscription-portal: Stripe not configured");
         return reply.redirect(settingsUrl);
       }
 
-      const subscription = await prisma.subscription.findFirst({
-        select: { stripeCustomerId: true },
-        where: { userId: user.id },
-      });
+      const subscription = await getUserSubscription(user.id);
 
       if (!subscription?.stripeCustomerId) {
         return reply.redirect(settingsUrl);

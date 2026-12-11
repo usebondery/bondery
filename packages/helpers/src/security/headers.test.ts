@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CSP_REPORT_GROUP } from "./csp.js";
-import { buildSecurityHeaders } from "./headers.js";
+import { CSP_REPORT_GROUP } from "#security/csp.js";
+import { buildSecurityHeaders } from "#security/headers.js";
 
-const GEOLOCATION_SELF_RE = /geolocation=\(self\)/;
+const GEOLOCATION_SELF_RE = /geolocation=\(self\)/u;
 
 const CSP = "default-src 'self'";
 

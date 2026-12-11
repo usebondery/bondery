@@ -1,23 +1,23 @@
-import type { DescribedSelectOption } from "@bondery/mantine-next";
 import { IconEye, IconShieldCheck } from "@tabler/icons-react";
+import type { SearchableOptionSelectOption } from "@/components/shared/SearchableOptionSelect";
 
 export function mcpAccessOptions(copy: {
   fullDescription: string;
   fullLabel: string;
   readDescription: string;
   readLabel: string;
-}): DescribedSelectOption[] {
+}): SearchableOptionSelectOption[] {
   return [
     {
       description: copy.readDescription,
+      icon: <IconEye size={16} stroke={1.5} />,
       label: copy.readLabel,
-      leftSection: <IconEye size={16} stroke={1.5} />,
       value: "read",
     },
     {
       description: copy.fullDescription,
+      icon: <IconShieldCheck size={16} stroke={1.5} />,
       label: copy.fullLabel,
-      leftSection: <IconShieldCheck size={16} stroke={1.5} />,
       value: "full",
     },
   ];

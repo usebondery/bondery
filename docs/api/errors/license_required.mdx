@@ -1,0 +1,47 @@
+---
+title: license_required
+description: The API returned 403 because the feature behind the endpoint needs a paid license this deployment does not hold. No feature needs one today, so expect no 403.
+last_updated: 2026-12-06
+---
+
+## When this happens
+
+The feature behind the endpoint is configured and switched on, but the deployment's license does
+not include it. The feature exists here and the operator can buy it, which is why the status is
+403 and not the 404 an absent feature returns.
+
+**No feature returns this code today.** Paid licenses are not built. The code, the state behind
+it and this page ship ahead of the license check so that adding one later is a new input rather
+than a new subsystem. A deployment therefore never sees this response.
+
+## What your integration should do
+
+Treat it as a permanent refusal for this deployment and stop calling the endpoint. Do not retry:
+the answer only changes when the operator installs a license.
+
+A 403 with this code is never about the signed-in user's own permissions, so do not sign the
+user out and do not ask them to log in again.
+
+## What end users should see
+
+The control stays visible and locked, with one short line explaining that the feature needs a
+license, and only for an account owner. Other members see nothing, because they cannot act on
+it. Use the catalog string (`common.errors.api.license_required`).
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `authorization_error` |
+| **HTTP status** | 403 |
+| **code** | `license_required` |
+| **doc_url** | `/docs/api/errors/license_required` |
+
+The `message` field names no feature and carries no license detail. The API `message` field is
+for developers debugging in logs. Product UI must key off `code`. `agent_message` states the
+same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/platform/require-feature.ts`
+- `packages/helpers/src/features/entitlements.ts`

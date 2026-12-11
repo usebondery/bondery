@@ -1,30 +1,25 @@
 "use client";
 
+import {
+  formatLocalCalendarDate,
+  isLocalCalendarDate,
+  localCalendarDayEnd,
+} from "@bondery/helpers/date";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   ActionIconButton,
-  AnchorLink,
+  ButtonLink,
   errorNotificationTemplate,
   PersonChip,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
-import {
-  Button,
-  Group,
-  Menu,
-  Paper,
-  SegmentedControl,
-  Stack,
-  Text,
-  Title,
-  Tooltip,
-} from "@mantine/core";
+import { Group, Menu, Paper, SegmentedControl, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconCalendarPlus, IconCheck, IconClock, IconHeartHandshake } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/NewActivityModal";
+import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
@@ -70,12 +65,15 @@ const WINDOW_OPTIONS = [
 function computeEndDate(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  return formatLocalCalendarDate(d);
 }
 
 function endDateToWindowValue(endDate: string): "7" | "30" | "90" {
+  if (!isLocalCalendarDate(endDate)) {
+    return "30";
+  }
   const now = new Date();
-  const end = new Date(`${endDate}T23:59:59`);
+  const end = localCalendarDayEnd(endDate);
   const diffDays = Math.round((end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
   if (diffDays <= 7) {
     return "7";
@@ -113,7 +111,12 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
     const dueContacts: Array<Contact & { daysUntilDue: number }> = [];
     for (const c of all) {
       const nextDue = computeNextDueDate(c.lastInteraction, c.keepFrequencyDays);
-      if (nextDue && nextDue > new Date() && nextDue > new Date(`${endDate}T23:59:59`)) {
+      if (
+        nextDue &&
+        nextDue > new Date() &&
+        isLocalCalendarDate(endDate) &&
+        nextDue > localCalendarDayEnd(endDate)
+      ) {
         continue;
       }
       dueContacts.push({ ...c, daysUntilDue: computeDaysUntilDue(c) });
@@ -224,9 +227,9 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
           <Text c="dimmed" maw={400} ta="center">
             {t("EmptyDescription")}
           </Text>
-          <Button component={AnchorLink} href={routeAssert(WEBAPP_ROUTES.PEOPLE)} variant="light">
+          <ButtonLink href={routeAssert(WEBAPP_ROUTES.PEOPLE)} variant="light">
             {t("GoToPeople")}
-          </Button>
+          </ButtonLink>
         </Stack>
       </Stack>
     );
@@ -251,13 +254,19 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
             contact.lastInteraction,
             contact.keepFrequencyDays,
           );
-          const dateTooltip = !nextDueDate
-            ? undefined
-            : isOverdue
-              ? t("OverdueBy", { days: Math.abs(contact.daysUntilDue) })
-              : contact.daysUntilDue === 0
-                ? t("DueToday")
-                : t("DueIn", { days: contact.daysUntilDue });
+          const resolveDateTooltip = () => {
+            if (!nextDueDate) {
+              return;
+            }
+            if (isOverdue) {
+              return t("OverdueBy", { days: Math.abs(contact.daysUntilDue) });
+            }
+            if (contact.daysUntilDue === 0) {
+              return t("DueToday");
+            }
+            return t("DueIn", { days: contact.daysUntilDue });
+          };
+          const dateTooltip = resolveDateTooltip();
           const relativeLastMet = (() => {
             if (!contact.lastInteraction) {
               return null;
@@ -276,6 +285,15 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
             return isToday ? "today" : formatter.relativeTime(d, today);
           })();
 
+          const resolveValue = () => {
+            if (relativeLastMet === "today") {
+              return t("LastMetToday");
+            }
+            if (relativeLastMet) {
+              return t("LastMetRelative", { time: relativeLastMet });
+            }
+            return t("LastMetNever");
+          };
           return (
             <Paper key={contact.id} p="sm" radius="md" withBorder>
               <Group align="center" justify="space-between" wrap="nowrap">
@@ -302,11 +320,7 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
                     size="md"
                   />
                   <Text c="dimmed" size="xs" style={{ flexShrink: 0 }}>
-                    {relativeLastMet === "today"
-                      ? t("LastMetToday")
-                      : relativeLastMet
-                        ? t("LastMetRelative", { time: relativeLastMet })
-                        : t("LastMetNever")}
+                    {resolveValue()}
                   </Text>
                 </Group>
 
