@@ -15,6 +15,7 @@ export {
   type LoadingNotificationTemplateProps,
   loadingNotificationTemplate,
 } from "#Notifications/loadingNotificationTemplate.js";
+export { BONDERY_NOTIFICATIONS_PROPS } from "#Notifications/notificationsProps.js";
 export {
   type StatusNotificationTemplateProps,
   statusNotificationTemplate,
