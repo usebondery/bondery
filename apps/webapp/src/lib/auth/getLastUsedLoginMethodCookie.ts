@@ -1,9 +1,12 @@
 import "server-only";
 
+import { resolveLastLoginMethodCookieName } from "@bondery/helpers/auth/resolve-cookie-domain";
 import { cookies } from "next/headers";
-import { LAST_USED_LOGIN_METHOD_COOKIE } from "@/lib/auth/constants";
+import { readWebappPublicUrls } from "@/lib/platform/runtimeConfig.server";
 
+/** Reads the last-used login method from the cookie this deployment sets. */
 export async function getLastUsedLoginMethodCookie(): Promise<string | null> {
   const cookieStore = await cookies();
-  return cookieStore.get(LAST_USED_LOGIN_METHOD_COOKIE)?.value ?? null;
+  const name = resolveLastLoginMethodCookieName(readWebappPublicUrls().webappUrl);
+  return cookieStore.get(name)?.value ?? null;
 }

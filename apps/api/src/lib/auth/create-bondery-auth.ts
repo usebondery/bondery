@@ -14,7 +14,11 @@ import { passkey } from "@better-auth/passkey";
 import { prisma } from "@bondery/db";
 import { detachPromise } from "@bondery/helpers/async";
 import { PLATFORM_ADMIN_ROLE, PLATFORM_USER_ROLE } from "@bondery/helpers/auth/platform-admin";
-import { resolveCookieDomain } from "@bondery/helpers/auth/resolve-cookie-domain";
+import {
+  resolveCookieDomain,
+  resolveCookiePrefix,
+  resolveLastLoginMethodCookieName,
+} from "@bondery/helpers/auth/resolve-cookie-domain";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
 import { generateId } from "@bondery/helpers/ids";
 import {
@@ -74,6 +78,7 @@ import { touchPasskeyLastUsed } from "./touch-passkey-last-used.js";
 export function createBonderyAuth() {
   const betterAuthSecrets = resolveBetterAuthSecrets();
   const crossSubdomainCookieDomain = resolveCookieDomain(process.env["BONDERY_PUBLIC_WEBAPP_URL"]);
+  const cookiePrefix = resolveCookiePrefix(process.env["BONDERY_PUBLIC_WEBAPP_URL"]);
   const webAuthnRpConfig = resolveWebAuthnRpConfig();
 
   return betterAuth({
@@ -95,6 +100,10 @@ export function createBonderyAuth() {
       },
     },
     advanced: {
+      // A subdomain deployment (beta) must not share cookie names with its parent (production):
+      // the browser sends the parent's `Domain=usebondery.com` cookie to the subdomain too, and
+      // the API would read the wrong session. The apex deployment keeps the default prefix.
+      ...(cookiePrefix && { cookiePrefix }),
       useSecureCookies: resolveUseSecureCookies(),
       ...(crossSubdomainCookieDomain && {
         crossSubDomainCookies: {
@@ -350,6 +359,8 @@ export function createBonderyAuth() {
       }),
       reviewerMagicLinkRedirect(),
       lastLoginMethod({
+        // Scoped like the session cookie, so production and beta do not overwrite each other.
+        cookieName: resolveLastLoginMethodCookieName(process.env["BONDERY_PUBLIC_WEBAPP_URL"]),
         // Better Auth 1.7.1 already maps `/magic-link/verify` → `"magic-link"`.
         storeInDatabase: false,
       }),

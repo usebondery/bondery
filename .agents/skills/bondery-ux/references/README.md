@@ -28,7 +28,7 @@ Also see [mobile/forms.md](./mobile/forms.md) (technical RHF patterns for mobile
 | [lists-and-selection.md](./common/lists-and-selection.md)               | Searchable lists, selection, bulk actions, pagination, load more |
 | [search-and-discovery.md](./common/search-and-discovery.md)             | Find principles (in-page vs global)                              |
 | [ux-writing.md](./common/ux-writing.md)                                 | Voice, errors, empty copy, destructive confirms                  |
-| [feedback-and-confirmations.md](./common/feedback-and-confirmations.md) | Toasts, when to skip success feedback                            |
+| [feedback-and-confirmations.md](./common/feedback-and-confirmations.md) | Toasts: when to skip, stacking, auto-close progress              |
 | [destructive-actions.md](./common/destructive-actions.md)               | Friction calibrated to reversibility                             |
 | [progressive-disclosure.md](./common/progressive-disclosure.md)         | Start minimal, reveal on demand                                  |
 | [forms-validation.md](./common/forms-validation.md)                     | Disable submit until valid (shared rules)                        |

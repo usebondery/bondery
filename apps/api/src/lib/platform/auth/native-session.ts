@@ -10,11 +10,19 @@ import { isSessionCreatedAtFresh } from "../../auth/session-freshness.js";
 import { forbidden, unauthorized } from "../errors/http-errors.js";
 import type { AppFastifyInstance } from "../fastify-types.js";
 
-const SESSION_COOKIE_RE = /(?:^|;\s*)(?:__Secure-)?(?:better-auth\.)?session_token=/u;
+/** The session cookie name this deployment sets: secure prefix and cookie prefix included. */
+async function sessionCookieName(): Promise<string> {
+  const context = await auth.$context;
+  return context.authCookies.sessionToken.name;
+}
 
-function hasBetterAuthSessionCookie(request: FastifyRequest): boolean {
+async function hasBetterAuthSessionCookie(request: FastifyRequest): Promise<boolean> {
   const raw = request.headers.cookie;
-  return typeof raw === "string" && SESSION_COOKIE_RE.test(raw);
+  if (typeof raw !== "string") {
+    return false;
+  }
+  const prefix = `${await sessionCookieName()}=`;
+  return raw.split(";").some((pair) => pair.trim().startsWith(prefix));
 }
 
 function cookieOnlyHeaders(request: FastifyRequest): Headers {
@@ -43,7 +51,7 @@ async function verifyNativeFreshSession(
   request: FastifyRequest,
   _reply: FastifyReply,
 ): Promise<void> {
-  if (!hasBetterAuthSessionCookie(request)) {
+  if (!(await hasBetterAuthSessionCookie(request))) {
     throw unauthorized("Unauthorized - Please log in", "auth_required");
   }
 

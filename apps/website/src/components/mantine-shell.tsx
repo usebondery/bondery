@@ -1,6 +1,10 @@
 "use client";
 
-import { bonderyTheme, CodeHighlightProvider } from "@bondery/mantine-next";
+import {
+  BONDERY_NOTIFICATIONS_PROPS,
+  bonderyTheme,
+  CodeHighlightProvider,
+} from "@bondery/mantine-next";
 import { MantineProvider, v8CssVariablesResolver } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
 import type { ReactNode } from "react";
@@ -13,7 +17,7 @@ export function MantineShell({ children }: { children: ReactNode }) {
       defaultColorScheme="auto"
       theme={bonderyTheme}
     >
-      <Notifications autoClose={6000} position="top-center" />
+      <Notifications {...BONDERY_NOTIFICATIONS_PROPS} />
       <CodeHighlightProvider>{children}</CodeHighlightProvider>
     </MantineProvider>
   );
