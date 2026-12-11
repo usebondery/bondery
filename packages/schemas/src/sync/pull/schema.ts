@@ -1,6 +1,4 @@
 import { z } from "zod";
-import { SYNC_TABLE_KEYS, type SyncTableKey } from "#sync/tables.js";
-import { syncTableKeySchema } from "#sync/ws/schema.js";
 import type {
   SyncBatch,
   SyncBootstrapResponse,
@@ -8,7 +6,9 @@ import type {
   SyncChange,
   SyncChangeOperation,
   SyncPullResponse,
-} from "./types.js";
+} from "#sync/pull/types.js";
+import { SYNC_TABLE_KEYS, type SyncTableKey } from "#sync/tables.js";
+import { syncTableKeySchema } from "#sync/ws/schema.js";
 
 const syncTableRowsSchema = z
   .array(z.record(z.string(), z.unknown()))
@@ -47,7 +47,9 @@ export const syncPullResponseSchema: z.ZodType<SyncPullResponse> = z.object({
   requiresBootstrap: z
     .boolean()
     .optional()
-    .describe("True when the client must run bootstrap before pull"),
+    .describe(
+      "True when the client must run bootstrap before pull: its cursor is above the server head, or below the user's bootstrap floor",
+    ),
 });
 
 export const syncBootstrapTablesSchema: z.ZodType<SyncBootstrapTables> =

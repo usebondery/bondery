@@ -1,12 +1,12 @@
 import { isApiErrorCode } from "@bondery/schemas/errors";
-import { isApiError } from "./ApiError.js";
+import { isApiError } from "#api/ApiError.js";
 import {
   getBetterAuthUserMessage,
   isBetterAuthClientError,
   resolveBetterAuthErrorCode,
-} from "./get-better-auth-user-message.js";
-import { getUserFacingError } from "./get-user-facing-error.js";
-import type { ApiErrorTranslateFn } from "./types.js";
+} from "#api/get-better-auth-user-message.js";
+import { getUserFacingError } from "#api/get-user-facing-error.js";
+import type { ApiErrorTranslateFn } from "#api/types.js";
 
 /**
  * Maps Better Auth client errors, ApiErrors, and generic failures to user-facing copy.

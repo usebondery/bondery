@@ -13,6 +13,9 @@ type PersonCardIdentity = ContactPreview & {
   location?: string | null;
 };
 
+/** Matches the theme tooltip `maw`. Truncate needs a hard cap, not only `minWidth`. */
+const PERSON_CARD_WIDTH_PX = 300;
+
 export interface PersonCardProps {
   person: PersonCardIdentity;
   size?: "xs" | "sm" | "md" | "lg" | "xl" | number;
@@ -28,13 +31,15 @@ export function PersonCard({ person, size = "md" }: PersonCardProps): ReactEleme
   return (
     <Paper
       bg="white"
+      maw={PERSON_CARD_WIDTH_PX}
+      miw={PERSON_CARD_WIDTH_PX}
       p="sm"
       radius="md"
       shadow="md"
-      style={{ borderColor: "var(--mantine-color-gray-3)", minWidth: 300 }}
+      style={{ borderColor: "var(--mantine-color-gray-3)" }}
       withBorder
     >
-      <Group align="center" gap="sm" wrap="nowrap">
+      <Group align="center" gap="sm" w="100%" wrap="nowrap">
         <Avatar
           color={getAvatarColorFromName(person.firstName, person.lastName)}
           name={fullName}
@@ -42,22 +47,22 @@ export function PersonCard({ person, size = "md" }: PersonCardProps): ReactEleme
           size={size}
           src={nonEmpty(person.avatar)}
         />
-        <Stack gap={2} style={{ minWidth: 0 }}>
+        <Stack flex={1} gap={2} miw={0}>
           <Text c="dark.8" fw={700} size="sm" truncate>
             {fullName}
           </Text>
           {person.headline ? (
-            <Group gap={4} style={{ minWidth: 0 }} wrap="nowrap">
+            <Group gap={4} miw={0} w="100%" wrap="nowrap">
               <IconBriefcase size={12} stroke={1.5} style={{ flexShrink: 0 }} />
-              <Text c="gray.7" size="xs" truncate>
+              <Text c="gray.7" flex={1} miw={0} size="xs" truncate>
                 {person.headline}
               </Text>
             </Group>
           ) : null}
           {person.location ? (
-            <Group gap={4} style={{ minWidth: 0 }} wrap="nowrap">
+            <Group gap={4} miw={0} w="100%" wrap="nowrap">
               <IconCompass size={12} stroke={1.5} style={{ flexShrink: 0 }} />
-              <Text c="gray.7" size="xs" truncate>
+              <Text c="gray.7" flex={1} miw={0} size="xs" truncate>
                 {person.location}
               </Text>
             </Group>

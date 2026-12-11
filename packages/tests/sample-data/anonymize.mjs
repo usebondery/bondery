@@ -6,6 +6,11 @@
  * Usage:
  *   node packages/tests/sample-data/anonymize.mjs vcf --input <source.vcf> --output <fixture.vcf>
  *   node packages/tests/sample-data/anonymize.mjs instagram --input <source.zip> --output <fixture.zip>
+ *   node packages/tests/sample-data/anonymize.mjs thunderbird --input <source.csv> --output <fixture.csv>
+ *   node packages/tests/sample-data/anonymize.mjs outlook-csv --input <source.csv> --output <fixture.csv>
+ *
+ * Seznam and Outlook vCard exports use the `vcf` mode. The fixture keeps the charset of its source:
+ * classic Outlook writes windows-1250, and the fixture is written back in windows-1250.
  *
  * The structure of the export is preserved line for line: the line count, the folded continuation
  * lines, the line ending, the parameter lists, the property order, and the field count of
@@ -20,8 +25,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { parseCsv, stringifyCsv } from "./csv.mjs";
+import { decodeText, detectCharset, encodeText, readTextFile } from "./encoding.mjs";
+import { isTitleText, isTitleToken, titlesOrEmpty } from "./name-titles.mjs";
+import { carryNonAscii } from "./non-ascii.mjs";
 
-const execFileAsync = promisify(execFile);
+const _execFileAsync = promisify(execFile);
 
 /**
  * Extracts a ZIP into `dir`.
@@ -52,7 +61,7 @@ async function writeZip(outputPath, files) {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BASE_DATA_PATH = path.join(HERE, "base-contact-values.json");
 
-const LINE_BREAK = /\r?\n/;
+const LINE_BREAK = /\r?\n/u;
 const CRLF = "\r\n";
 
 /** The newline the source file uses. A CRLF file stays CRLF. An LF file stays LF. */
@@ -64,7 +73,8 @@ function sourceLineEnding(text) {
   }
   return "\n";
 }
-const BYTE_ORDER_MARK = /^\uFEFF/;
+const BYTE_ORDER_MARK = /^\uFEFF/u;
+const LEADING_ZERO = /^0/u;
 
 /** The Android exporter folds at 74 octets plus the leading space, so a folded line is 75. */
 const FOLD_WIDTH = 74;
@@ -80,9 +90,14 @@ function usage() {
   console.log(`Usage:
   node packages/tests/sample-data/anonymize.mjs vcf --input <source.vcf> --output <fixture.vcf>
   node packages/tests/sample-data/anonymize.mjs instagram --input <source.zip> --output <fixture.zip>
+  node packages/tests/sample-data/anonymize.mjs thunderbird --input <source.csv> --output <fixture.csv>
+  node packages/tests/sample-data/anonymize.mjs outlook-csv --input <source.csv> --output <fixture.csv>
 
 VCF export structure is preserved. PHONE, EMAIL, address, name, organization,
-title, birthday, URL, custom values, and PHOTO values are replaced with synthetic values.`);
+title, birthday, URL, custom values, and PHOTO values are replaced with synthetic values.
+
+Thunderbird and Outlook CSV structure is preserved: headers, row count, empty-vs-filled cells, the
+line ending, and an Outlook byte-order mark. Both vcf and outlook-csv keep the charset of the source.`);
 }
 
 function parseArgs(argv) {
@@ -130,6 +145,102 @@ function fullName(contact) {
   return [contact.firstName, contact.middleName, contact.lastName].filter(Boolean).join(" ");
 }
 
+const WHITESPACE = /\s+/u;
+
+/** The first base-table value of a field. A filled source cell needs a filled substitute. */
+function fallbackFor(baseData, field) {
+  return baseData.contacts.map((contact) => contact[field]).find(Boolean) ?? "";
+}
+
+/** Fields an Outlook cell may need when the chosen base contact has none. Names stay out. */
+const FALLBACK_FIELDS = [
+  "address",
+  "birthday",
+  "city",
+  "country",
+  "email",
+  "instagram",
+  "notes",
+  "organization",
+  "phone",
+  "postalCode",
+  "region",
+  "title",
+  "website",
+];
+
+/**
+ * Copies a base contact and fills its empty fields from the first contact that has them.
+ *
+ * The chosen contact may have no website or notes while the source cell is filled. An empty
+ * substitute would change which cells are filled, and that is part of the structure.
+ */
+function withFallbacks(contact, baseData) {
+  const copy = { ...contact };
+  for (const field of FALLBACK_FIELDS) {
+    if (!copy[field]) {
+      copy[field] = fallbackFor(baseData, field);
+    }
+  }
+  return copy;
+}
+
+/**
+ * Rewrites a display name and keeps the titles around it.
+ *
+ * `Bc. et Bc. Real Person, MSc, Ph.D.` keeps `Bc. et Bc.`, `MSc` and `Ph.D.` and replaces the name
+ * between them. A name with no title becomes the plain synthetic name.
+ */
+function displayName(sourceName, contact, carry) {
+  const replacement = carry ? carryNonAscii(fullName(contact), sourceName) : fullName(contact);
+  const tokens = sourceName.split(WHITESPACE).filter(Boolean);
+  const start = tokens.findIndex((token) => !isTitleToken(token));
+  if (start === -1) {
+    return replacement;
+  }
+  let end = start;
+  while (end + 1 < tokens.length && !isTitleToken(tokens[end + 1])) {
+    end += 1;
+  }
+  const comma = tokens[end].endsWith(",") ? "," : "";
+  return [...tokens.slice(0, start), `${replacement}${comma}`, ...tokens.slice(end + 1)].join(" ");
+}
+
+/**
+ * Rewrites a vCard `N` value, `family;given;additional;prefix;suffix`.
+ *
+ * Two source shapes keep their shape, because an importer must handle them:
+ * - A directory export puts titles in the given slot (`Real Person;MSc;;Bc.;Ph.D.`). The titles
+ *   stay there and the family slot takes the whole synthetic name.
+ * - A card with only a family slot (`Name;;;`) keeps its given slot empty.
+ * Prefix and suffix survive only when they are titles.
+ */
+function nameValue({ carry, contact, fieldCount, sourceValue }) {
+  const [family = "", given = "", additional = "", prefix = "", suffix = ""] =
+    sourceValue.split(";");
+  const carried = (synthetic, source) => (carry ? carryNonAscii(synthetic, source) : synthetic);
+  const decoration = [titlesOrEmpty(prefix), titlesOrEmpty(suffix)];
+
+  if (family !== "" && isTitleText(given)) {
+    return structuredValue(
+      [carried(fullName(contact), family), given, "", ...decoration],
+      fieldCount,
+    );
+  }
+  if (family !== "" && given === "" && additional === "") {
+    return structuredValue([carried(fullName(contact), family), "", "", ...decoration], fieldCount);
+  }
+  return structuredValue(
+    [
+      carried(contact.lastName ?? "", family),
+      carried(contact.firstName ?? "", given),
+      carried(contact.middleName ?? "", additional),
+      ...decoration,
+    ],
+    fieldCount,
+  );
+}
+
 /** Group labels rotate across records, so a vCard carries a label the export also uses. */
 function categoryFor(index, baseData) {
   const labels = (baseData.groups ?? []).map((group) => group.label).filter(Boolean);
@@ -139,9 +250,9 @@ function categoryFor(index, baseData) {
   return labels[index % labels.length];
 }
 
-const QUOTED_PRINTABLE = /ENCODING=QUOTED-PRINTABLE/i;
-const UID_PREFIX = /^([\w.-]+-)[0-9a-fA-F-]{36}$/;
-const QUOTED_PRINTABLE_PARAM = /ENCODING=QUOTED-PRINTABLE/i;
+const QUOTED_PRINTABLE = /ENCODING=QUOTED-PRINTABLE/iu;
+const UID_PREFIX = /^(?<group1>[\w.-]+-)[0-9a-fA-F-]{36}$/u;
+const QUOTED_PRINTABLE_PARAM = /ENCODING=QUOTED-PRINTABLE/iu;
 
 /**
  * Encodes a value as vCard 2.1 quoted-printable.
@@ -291,32 +402,50 @@ function photoValue(sourceValue) {
 const CONTACT_VALUE_PROPERTIES = {
   BDAY: (contact) => contact.birthday,
   EMAIL: (contact) => contact.email,
-  FN: (contact) => fullName(contact),
   TEL: (contact) => contact.phone,
   TITLE: (contact) => contact.title,
   URL: (contact) => contact.website,
 };
 
-/** Properties that identify the exporting application, not the person: keep them as they are. */
-const KEPT_PROPERTIES = new Set(["BEGIN", "END", "PRODID", "VERSION"]);
+/**
+ * Properties that identify the exporting application, not the person: keep them as they are.
+ * `REV` is the export time. Outlook's `X-MS-OL-*` properties hold a layout and a flag, not a value
+ * about the person, and a replaced layout would no longer be a valid business card.
+ */
+const KEPT_PROPERTIES = new Set(["BEGIN", "END", "PRODID", "REV", "VERSION"]);
+const KEPT_PROPERTY_PREFIX = "X-MS-OL-";
+
+/** Properties that hold a base64 image. Their payload size is part of the structure. */
+const PHOTO_PROPERTIES = new Set(["PHOTO", "X-MS-CARDPICTURE"]);
 
 /** Properties whose value this script generates, keyed by property name. */
 const GENERATED_PROPERTIES = {
-  ADR: ({ contact, fieldCount }) => structuredValue(addressFields(contact), fieldCount),
+  // An empty source field stays empty. Seznam leaves the region out, and an importer must read
+  // that address.
+  ADR: ({ contact, fieldCount, sourceValue }) => {
+    const source = sourceValue.split(";");
+    const fields = addressFields(contact).map((value, position) =>
+      source[position] === "" ? "" : value,
+    );
+    return structuredValue(fields, fieldCount);
+  },
   CATEGORIES: ({ baseData, index }) => categoryFor(index, baseData) ?? "",
+  FN: ({ carry, contact, sourceValue }) => displayName(sourceValue, contact, carry),
   // vCard `N` is `family;given;additional;prefix;suffix`. A leading empty field would shift the
   // family name into the prefix slot and misname every contact.
-  N: ({ contact, fieldCount }) =>
-    structuredValue(
-      [contact.lastName ?? "", contact.firstName ?? "", contact.middleName ?? "", "", ""],
-      fieldCount,
-    ),
+  N: nameValue,
   NOTE: ({ index }) => `Synthetic contact note ${index + 1}`,
   // `ORG:Name;` is two fields and `ORG:Name` is one, so the source field count decides.
-  ORG: ({ contact, fieldCount }) => structuredValue([contact.organization ?? ""], fieldCount),
+  ORG: ({ baseData, contact, fieldCount, sourceValue }) => {
+    const sourceHasName = sourceValue.split(";")[0] !== "";
+    const organization =
+      contact.organization ?? (sourceHasName ? fallbackFor(baseData, "organization") : "");
+    return structuredValue([organization], fieldCount);
+  },
   PHOTO: ({ sourceValue }) => photoValue(sourceValue),
   UID: ({ index, sourceValue }) => syntheticUid(sourceValue, index),
   "X-ANDROID-CUSTOM": ({ index, sourceValue }) => androidCustomValue(sourceValue, index),
+  "X-MS-CARDPICTURE": ({ sourceValue }) => photoValue(sourceValue),
   "X-SAMSUNGADR": ({ contact, fieldCount }) => structuredValue(addressFields(contact), fieldCount),
 };
 
@@ -324,21 +453,29 @@ const GENERATED_PROPERTIES = {
  * Returns the replacement value for one property, or `null` to keep the line exactly as it is.
  * An empty result is valid: the property stays, an unknown value becomes empty.
  */
-function substituteValue({ baseData, contact, index, name, sourceValue }) {
+function substituteValue({ baseData, carry, contact, index, name, sourceValue }) {
   const fieldCount = sourceValue.split(";").length;
 
-  if (KEPT_PROPERTIES.has(name)) {
+  if (KEPT_PROPERTIES.has(name) || name.startsWith(KEPT_PROPERTY_PREFIX)) {
     return null;
   }
 
   const generator = GENERATED_PROPERTIES[name];
   if (generator !== undefined) {
-    return generator({ baseData, contact, fieldCount, index, sourceValue });
+    return generator({ baseData, carry, contact, fieldCount, index, sourceValue });
   }
 
   const readContactField = CONTACT_VALUE_PROPERTIES[name.split(".").at(-1)];
   if (readContactField !== undefined) {
-    return readContactField(contact) ?? "";
+    const own = readContactField(contact);
+    if (own !== null && own !== undefined && own !== "") {
+      return own;
+    }
+    // A filled source property stays filled. An empty one stays empty.
+    if (sourceValue.trim() === "") {
+      return "";
+    }
+    return baseData.contacts.map(readContactField).find(Boolean) ?? "";
   }
 
   // An unknown property keeps its shape and loses its value.
@@ -430,9 +567,26 @@ function joinedValue(property) {
   return property.logical.slice(property.logical.indexOf(":") + 1);
 }
 
-function anonymizeVCardBlock({ baseData, block, index, lineEnding, random }) {
+/** Properties a card can repeat with different values: a second `TEL` is another number. */
+const REPEATABLE_PROPERTIES = new Set(["EMAIL", "TEL"]);
+
+/**
+ * The base contact whose value a property takes. The first `TEL` or `EMAIL` of a card uses the
+ * card's own contact. A later one takes the next contact's value, so a card that holds three
+ * phone numbers still holds three different ones. Every other property uses the card's contact.
+ */
+function contactForOccurrence(contact, baseData, name, occurrence) {
+  if (occurrence === 0 || !REPEATABLE_PROPERTIES.has(name.split(".").at(-1))) {
+    return contact;
+  }
+  const at = baseData.contacts.indexOf(contact);
+  return baseData.contacts[(at + occurrence) % baseData.contacts.length];
+}
+
+function anonymizeVCardBlock({ baseData, block, carry, index, lineEnding, random }) {
   const contact = contactFor(index + 1, baseData.contacts, () => random());
   const lines = [];
+  const seen = new Map();
 
   for (const property of readLogicalProperties(block.split(LINE_BREAK))) {
     const parsed = splitProperty(property.line);
@@ -441,9 +595,13 @@ function anonymizeVCardBlock({ baseData, block, index, lineEnding, random }) {
       continue;
     }
 
+    const occurrence = seen.get(parsed.name) ?? 0;
+    seen.set(parsed.name, occurrence + 1);
+
     const value = substituteValue({
       baseData,
-      contact,
+      carry,
+      contact: contactForOccurrence(contact, baseData, parsed.name, occurrence),
       index,
       name: parsed.name,
       sourceValue: joinedValue(property),
@@ -465,7 +623,7 @@ function anonymizeVCardBlock({ baseData, block, index, lineEnding, random }) {
       folded = foldQuotedPrintable(quotedPrintableEncode(value), property.continuations.length + 1);
     } else {
       folded = foldValue(value, property.continuations.length + 1, sourceFoldLengths, {
-        keepSourceLengths: parsed.name === "PHOTO",
+        keepSourceLengths: PHOTO_PROPERTIES.has(parsed.name),
       });
     }
     lines.push(
@@ -477,8 +635,12 @@ function anonymizeVCardBlock({ baseData, block, index, lineEnding, random }) {
 }
 
 async function anonymizeVcf(inputPath, outputPath, baseData) {
-  const text = await readFile(inputPath, "utf8");
-  const blocks = text.match(/BEGIN:VCARD[\s\S]*?END:VCARD/gi) ?? [];
+  // Read the bytes, not UTF-8 text: classic Outlook writes a Windows code page. The fixture is
+  // written back in that code page, so it still exercises an importer's charset handling.
+  const bytes = await readFile(inputPath);
+  const charset = detectCharset(bytes);
+  const text = decodeText(bytes, charset);
+  const blocks = text.match(/BEGIN:VCARD[\s\S]*?END:VCARD/giu) ?? [];
   if (blocks.length === 0) {
     throw new Error("No vCard records found");
   }
@@ -486,15 +648,18 @@ async function anonymizeVcf(inputPath, outputPath, baseData) {
   const random = seededRandom(`${inputPath}:${outputPath}`);
   const lineEnding = sourceLineEnding(text);
   const outputBlocks = blocks.map((block, index) =>
-    anonymizeVCardBlock({ baseData, block, index, lineEnding, random }),
+    anonymizeVCardBlock({ baseData, block, carry: charset !== "utf-8", index, lineEnding, random }),
   );
 
   // Some exporters end the last record without a newline. Keep that ending, and keep LF when
   // the source is LF. A forced CRLF changes the line count the structure check compares.
   const trailingNewline = text.endsWith(lineEnding) ? lineEnding : "";
   await mkdir(path.dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, `${outputBlocks.join(lineEnding)}${trailingNewline}`, "utf8");
-  console.log(`Anonymized ${outputBlocks.length} vCards to ${outputPath}`);
+  await writeFile(
+    outputPath,
+    encodeText(`${outputBlocks.join(lineEnding)}${trailingNewline}`, charset),
+  );
+  console.log(`Anonymized ${outputBlocks.length} vCards (${charset}) to ${outputPath}`);
 }
 
 function syntheticTimestamp(index) {
@@ -652,6 +817,272 @@ async function anonymizeInstagram(inputPath, outputPath, baseData) {
   }
 }
 
+/** Splits a `YYYY-MM-DD` birthday into the three Thunderbird columns. */
+function birthdayParts(birthday) {
+  if (typeof birthday !== "string") {
+    return { day: "1", month: "1", year: "1990" };
+  }
+  const [year, month, day] = birthday.split("-");
+  return {
+    day: day?.replace(LEADING_ZERO, "") || "1",
+    month: month?.replace(LEADING_ZERO, "") || "1",
+    year: year || "1990",
+  };
+}
+
+/**
+ * Replacement for one filled Thunderbird cell. An empty source cell stays empty, so occupancy is
+ * the structure the fixture must keep.
+ *
+ * @param {string} header
+ * @param {{ address?: string, birthday?: string, city?: string, country?: string, email?: string, firstName?: string, instagram?: string, lastName?: string, linkedin?: string | null, middleName?: string | null, notes?: string | null, organization?: string | null, phone?: string, postalCode?: string, region?: string | null, title?: string | null, website?: string | null }} contact
+ * @param {number} index
+ * @returns {string}
+ */
+function substituteThunderbirdCell(header, contact, index) {
+  const fallback = `sample-value-${index + 1}`;
+  const birthday = birthdayParts(contact.birthday);
+  switch (header) {
+    case "First Name":
+      return contact.firstName ?? "";
+    case "Last Name":
+      return contact.lastName ?? "";
+    case "Display Name":
+      return fullName(contact);
+    case "Nickname":
+      return contact.firstName ?? fallback;
+    case "Primary Email":
+      return contact.email ?? "";
+    case "Secondary Email":
+      return `${contact.instagram}@example.test`;
+    case "Screen Name":
+      return contact.instagram ?? fallback;
+    case "Work Phone":
+    case "Home Phone":
+    case "Fax Number":
+    case "Pager Number":
+    case "Mobile Number":
+      return contact.phone ?? "";
+    case "Home Address":
+    case "Work Address":
+      return contact.address ?? "";
+    case "Home Address 2":
+    case "Work Address 2":
+      return `Unit ${index + 1}`;
+    case "Home City":
+    case "Work City":
+      return contact.city ?? "";
+    case "Home State":
+    case "Work State":
+      return contact.region ?? fallback;
+    case "Home ZipCode":
+    case "Work ZipCode":
+      return contact.postalCode ?? "";
+    case "Home Country":
+    case "Work Country":
+      return contact.country ?? "";
+    case "Job Title":
+      return contact.title ?? "Role";
+    case "Department":
+      return contact.organization ?? fallback;
+    case "Organization":
+      return contact.organization ?? fallback;
+    case "Web Page 1":
+      return contact.website ?? `https://www.example.test/${contact.instagram}`;
+    case "Web Page 2":
+      return contact.linkedin ?? `https://www.instagram.com/${contact.instagram}`;
+    case "Birth Year":
+      return birthday.year;
+    case "Birth Month":
+      return birthday.month;
+    case "Birth Day":
+      return birthday.day;
+    case "Custom 1":
+    case "Custom 2":
+    case "Custom 3":
+    case "Custom 4":
+      return fallback;
+    case "Notes":
+      return contact.notes ?? `Synthetic contact note ${index + 1}`;
+    default:
+      return fallback;
+  }
+}
+
+async function anonymizeThunderbird(inputPath, outputPath, baseData) {
+  const text = await readFile(inputPath, "utf8");
+  const parsed = parseCsv(text);
+  const records = parsed.records.map((row, index) => {
+    const contact = contactFor(index + 1, baseData.contacts);
+    return parsed.headers.map((header, column) => {
+      const source = row[column] ?? "";
+      if (source.trim() === "") {
+        return "";
+      }
+      return substituteThunderbirdCell(header, contact, index);
+    });
+  });
+
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(
+    outputPath,
+    stringifyCsv({
+      headers: parsed.headers,
+      lineEnding: parsed.lineEnding,
+      records,
+      trailingNewline: parsed.trailingNewline,
+    }),
+    "utf8",
+  );
+  console.log(`Anonymized ${records.length} Thunderbird contacts to ${outputPath}`);
+}
+
+const EMAIL_LIKE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
+const SLASH_DATE = /^\d{1,2}\/\d{1,2}\/\d{2,4}/u;
+const DOT_DATE = /^\d{1,2}\.\s?\d{1,2}\.\s?\d{2,4}/u;
+const ANNIVERSARY_YEAR = "2015";
+const OUTLOOK_ADDRESS_HEADER =
+  /^(?:Business|Home|Other) (?<part>Street|City|State|Postal Code|Country\/Region)$/u;
+
+/** Every Outlook CSV column that holds a phone or fax number. */
+const OUTLOOK_PHONE_HEADERS = new Set([
+  "Assistant's Phone",
+  "Business Fax",
+  "Business Phone",
+  "Business Phone 2",
+  "Callback",
+  "Car Phone",
+  "Company Main Phone",
+  "Home Fax",
+  "Home Phone",
+  "Home Phone 2",
+  "Mobile Phone",
+  "Other Fax",
+  "Other Phone",
+  "Pager",
+  "Primary Phone",
+  "Radio Phone",
+  "Telex",
+  "TTY/TDD Phone",
+]);
+
+/**
+ * Writes a `YYYY-MM-DD` date in the layout of the source cell. Outlook's date layout is not
+ * documented, so the fixture follows whatever the source used and falls back to ISO.
+ */
+function outlookDate(isoDate, sourceCell, yearOverride) {
+  const [isoYear = "1990", month = "01", day = "01"] = (isoDate ?? "1990-01-01").split("-");
+  const year = yearOverride ?? isoYear;
+  if (SLASH_DATE.test(sourceCell)) {
+    return `${Number(month)}/${Number(day)}/${year}`;
+  }
+  if (DOT_DATE.test(sourceCell)) {
+    return `${Number(day)}.${Number(month)}.${year}`;
+  }
+  return `${year}-${month}-${day}`;
+}
+
+/** The address cell for one Outlook column such as `Home City`. */
+function outlookAddressCell(part, contact, index) {
+  switch (part) {
+    case "Street":
+      return contact.address ?? "";
+    case "City":
+      return contact.city ?? "";
+    case "State":
+      return contact.region ?? `sample-value-${index + 1}`;
+    case "Postal Code":
+      return contact.postalCode ?? "";
+    default:
+      return contact.country ?? "";
+  }
+}
+
+/**
+ * One substitute per Outlook CSV column. Phone and address columns are handled by pattern in
+ * {@link substituteOutlookCell}, so they are not listed here.
+ *
+ * A directory export puts titles in `First Name` and the whole name in `Last Name`
+ * (`titleSlot`). The fixture keeps that shape, because a name importer must repair it.
+ */
+const OUTLOOK_CELLS = {
+  Anniversary: ({ contact, sourceCell }) =>
+    outlookDate(contact.birthday, sourceCell, ANNIVERSARY_YEAR),
+  "Assistant's Name": ({ other }) => fullName(other),
+  Birthday: ({ contact, sourceCell }) => outlookDate(contact.birthday, sourceCell),
+  Company: ({ contact, fallback }) => contact.organization ?? fallback,
+  "Company Yomi": ({ contact, fallback }) => contact.organization ?? fallback,
+  Department: ({ index }) => `Department ${index + 1}`,
+  "E-mail 2 Address": ({ handle }) => `${handle}@example.test`,
+  "E-mail 3 Address": ({ handle }) => `${handle}.alt@example.test`,
+  "E-mail Address": ({ contact }) => contact.email ?? "",
+  "First Name": ({ contact, sourceCell, titleSlot }) =>
+    titleSlot ? sourceCell : carryNonAscii(contact.firstName ?? "", sourceCell),
+  "Given Yomi": ({ contact, fallback }) => contact.firstName ?? fallback,
+  IMAddress: ({ handle, sourceCell }) =>
+    EMAIL_LIKE.test(sourceCell) ? `${handle}.im@example.test` : handle,
+  "Job Title": ({ contact }) => contact.title ?? "Role",
+  "Last Name": ({ contact, sourceCell, titleSlot }) =>
+    carryNonAscii(titleSlot ? fullName(contact) : (contact.lastName ?? ""), sourceCell),
+  Location: ({ index }) => `Room ${index + 1}`,
+  "Manager's Name": ({ other }) => fullName(other),
+  "Middle Name": ({ contact }) => contact.middleName || "M.",
+  Nickname: ({ contact, fallback }) => contact.firstName ?? fallback,
+  Notes: ({ contact, index }) => contact.notes ?? `Synthetic contact note ${index + 1}`,
+  "Office Location": ({ index }) => `Room ${index + 1}`,
+  "Personal Web Page": ({ contact, handle }) =>
+    contact.website ?? `https://www.example.test/${handle}`,
+  Spouse: ({ other }) => fullName(other),
+  Suffix: ({ sourceCell }) => titlesOrEmpty(sourceCell) || "Jr.",
+  "Surname Yomi": ({ contact, fallback }) => contact.lastName ?? fallback,
+  Title: ({ sourceCell }) => titlesOrEmpty(sourceCell) || "Dr.",
+  "Web Page": ({ contact, handle }) => contact.website ?? `https://www.example.test/${handle}`,
+};
+
+/**
+ * Replacement for one filled Outlook CSV cell. An empty source cell stays empty.
+ *
+ * @param {{ contact: object, header: string, index: number, other: object, sourceCell: string, titleSlot: boolean }} cell
+ * @returns {string}
+ */
+function substituteOutlookCell(cell) {
+  const { contact, header, index } = cell;
+  if (OUTLOOK_PHONE_HEADERS.has(header)) {
+    return contact.phone ?? "";
+  }
+  const address = OUTLOOK_ADDRESS_HEADER.exec(header)?.groups?.part;
+  if (address !== undefined) {
+    return outlookAddressCell(address, contact, index);
+  }
+  const fallback = `sample-value-${index + 1}`;
+  const build = OUTLOOK_CELLS[header];
+  return build === undefined
+    ? fallback
+    : build({ ...cell, fallback, handle: contact.instagram ?? fallback });
+}
+
+async function anonymizeOutlookCsv(inputPath, outputPath, baseData) {
+  const { charset, text } = await readTextFile(inputPath);
+  const parsed = parseCsv(text);
+  const records = parsed.records.map((row, index) => {
+    const contact = withFallbacks(contactFor(index + 1, baseData.contacts), baseData);
+    const other = contactFor(index + 2, baseData.contacts);
+    const sourceOf = (header) => row[parsed.headers.indexOf(header)] ?? "";
+    const titleSlot = isTitleText(sourceOf("First Name")) && sourceOf("Last Name").trim() !== "";
+    return parsed.headers.map((header, column) => {
+      const sourceCell = row[column] ?? "";
+      if (sourceCell.trim() === "") {
+        return "";
+      }
+      return substituteOutlookCell({ contact, header, index, other, sourceCell, titleSlot });
+    });
+  });
+
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, encodeText(stringifyCsv({ ...parsed, records }), charset));
+  console.log(`Anonymized ${records.length} Outlook contacts (${charset}) to ${outputPath}`);
+}
+
 async function main() {
   const { mode, options } = parseArgs(process.argv.slice(2));
   if (!mode || mode === "help" || mode === "--help" || !options.input || !options.output) {
@@ -667,6 +1098,10 @@ async function main() {
     await anonymizeVcf(options.input, options.output, baseData);
   } else if (mode === "instagram") {
     await anonymizeInstagram(options.input, options.output, baseData);
+  } else if (mode === "thunderbird") {
+    await anonymizeThunderbird(options.input, options.output, baseData);
+  } else if (mode === "outlook-csv") {
+    await anonymizeOutlookCsv(options.input, options.output, baseData);
   } else {
     throw new Error(`Unknown mode: ${mode}`);
   }

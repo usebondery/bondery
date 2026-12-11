@@ -7,22 +7,15 @@ import {
   DropzoneContent,
   errorNotificationTemplate,
   ModalFooter,
-  ModalTitle,
+  NumberedSteps,
   warningNotificationTemplate,
 } from "@bondery/mantine-next";
-import type { VCardPreparedContact } from "@bondery/schemas";
-import { VCARD_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
+import type { VCardPreparedContact, VCardSourceId } from "@bondery/schemas";
 import {
-  Center,
-  Divider,
-  Group,
-  Loader,
-  Paper,
-  Progress,
-  Stack,
-  Text,
-  ThemeIcon,
-} from "@mantine/core";
+  IMPORT_UPLOAD_MAX_BYTES,
+  VCARD_IMPORT_COMMIT_BATCH_SIZE,
+} from "@bondery/schemas/constants";
+import { Alert, Center, Divider, Loader, Paper, Progress, Stack, Text } from "@mantine/core";
 import { Dropzone } from "@mantine/dropzone";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -32,6 +25,7 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconDeviceMobile,
+  IconInfoCircle,
 } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import type { JSX } from "react";
@@ -46,9 +40,22 @@ import {
 } from "@/lib/query/hooks/useImports";
 import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
 import { useImporterNavigationProgress } from "../../hooks/useImporterNavigationProgress";
+import { applyDetection } from "../import/applyDetection";
+import { dropzoneRejectionReason } from "../import/dropzone-rejection";
 import { ImportFinishedStep } from "../import/ImportFinishedStep";
 import { ImportIntroStep } from "../import/ImportIntroStep";
+import { ImportSourceLogo } from "../import/ImportSourceLogo";
+import { ALL_IMPORT_ACCEPT } from "../import/import-file-kinds";
+import { importSourceUi } from "../import/import-sources";
+import { renderImportInstruction } from "../import/renderImportInstruction";
 import { VCardImportPreviewStep } from "../import/VCardImportPreviewStep";
+import {
+  vcardRejectionMessage,
+  vcardSourceDescription,
+  vcardSourceSteps,
+  vcardUploadCopy,
+} from "../import/vcard-import-copy";
+import { VCardImportModalTitle } from "./VCardImportModalTitle";
 
 type Step = "intro" | "instructions" | "upload" | "processing" | "preview" | "finished";
 
@@ -75,12 +82,26 @@ function sortVCardContactsForPreview(contacts: VCardPreparedContact[]): VCardPre
     .map((entry) => entry.contact);
 }
 
+function DetectionNote({ text }: { text: string | null }) {
+  if (text === null) {
+    return null;
+  }
+
+  return (
+    <Alert color="blue" icon={<IconInfoCircle size={16} />} variant="light">
+      {text}
+    </Alert>
+  );
+}
+
 export function VCardImportModal({
   modalId,
   showNavigationProgress = true,
+  source,
 }: {
   modalId: string;
   showNavigationProgress?: boolean;
+  source: VCardSourceId;
 }) {
   const tCommon = useCommonTranslations();
   const t = useSettingsPageTranslations("DataManagement.VCardImport");
@@ -88,6 +109,8 @@ export function VCardImportModal({
   const parseImport = useParseVCardImportMutation();
   const commitImport = useCommitVCardImportMutation();
   const { data: settingsResult } = useSettingsQuery();
+  const [activeSource, setActiveSource] = useState<VCardSourceId>(source);
+  const [detectionNote, setDetectionNote] = useState<string | null>(null);
   const [step, setStep] = useState<Step>("intro");
   const [isParsing, setIsParsing] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
@@ -101,6 +124,8 @@ export function VCardImportModal({
     skipped: number;
   } | null>(null);
   const openRef = useRef<(() => void) | null>(null);
+  const { brandName, fileKinds } = importSourceUi(activeSource);
+  const uploadCopy = vcardUploadCopy(t, fileKinds);
 
   /**
    * Every valid contact. Nothing is selectable in the preview, so this is also what the import
@@ -131,26 +156,27 @@ export function VCardImportModal({
   const isBlocking = isParsing || isImporting || step === "processing";
   const { closeModal } = useModalDismiss(modalId, isBlocking);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: step and isImporting are triggers: re-apply the modal chrome after each step change.
   useEffect(() => {
     modals.updateModal({
       modalId,
       // Every import step fits the same width, so the flow does not resize between steps.
       size: "lg",
-      title: (
-        <ModalTitle icon={<IconAddressBook size={20} stroke={1.5} />} text={t("ModalTitle")} />
-      ),
+      title: <VCardImportModalTitle source={activeSource} />,
     });
-  }, [isImporting, modalId, step, t]);
+  }, [activeSource, isImporting, modalId, step]);
 
   const parseUpload = async (files: File[]) => {
     if (files.length === 0) {
       return;
     }
 
+    setDetectionNote(null);
     setIsParsing(true);
     setStep("processing");
 
     const formData = new FormData();
+    formData.append("source", activeSource);
     for (const file of files) {
       formData.append("files", file, file.name);
     }
@@ -159,6 +185,13 @@ export function VCardImportModal({
       const result = await parseImport.mutateAsync(formData);
 
       const contacts = (result.contacts || []) as VCardPreparedContact[];
+      const detection = applyDetection(activeSource, result.detectedSource ?? null);
+      setActiveSource(detection.activeSource);
+      if (detection.didSwitch) {
+        setDetectionNote(
+          t("DetectedNote", { app: importSourceUi(detection.activeSource).brandName }),
+        );
+      }
       setParsedContacts(sortVCardContactsForPreview(contacts));
       setStep("preview");
     } catch (error) {
@@ -201,7 +234,7 @@ export function VCardImportModal({
         const isLastBatch = i + batchSize >= importableContacts.length;
 
         const result = await commitImport.mutateAsync({
-          body: { contacts: batch },
+          body: { contacts: batch, source: activeSource },
           finalize: isLastBatch,
         });
 
@@ -214,7 +247,10 @@ export function VCardImportModal({
         });
       }
 
-      captureImportComplete("vcard", totalImported, isFirstImport);
+      captureImportComplete("vcard", totalImported, isFirstImport, {
+        vcardSource: activeSource,
+        vcardSourceSelected: source,
+      });
 
       setFinishedStats({ imported: totalImported, skipped: totalSkipped });
       setStep("finished");
@@ -241,12 +277,17 @@ export function VCardImportModal({
       <ImportIntroStep
         cancelLabel={t("Cancel")}
         continueLabel={t("Continue")}
-        descriptions={[t("IntroDescription1"), t("IntroDescription2"), t("IntroDescription3")]}
+        descriptions={[
+          vcardSourceDescription(t, activeSource),
+          t("IntroDescription2"),
+          t("IntroDescription3"),
+        ]}
         icon={IconDeviceMobile}
         iconColor="green"
-        introTitle={t("IntroTitle")}
+        introTitle={t("IntroTitle", { app: brandName })}
         onCancel={closeModal}
         onContinue={() => setStep("instructions")}
+        visual={<ImportSourceLogo size={80} sourceId={activeSource} />}
       />,
     );
   }
@@ -260,32 +301,17 @@ export function VCardImportModal({
               {t("InstructionsTitle")}
             </Text>
             <Divider />
-            {[
-              { number: 1, step: t("InstructionStep1") },
-              { number: 2, step: t("InstructionStep2") },
-              { number: 3, step: t("InstructionStep3") },
-              { number: 4, step: t("InstructionStep4") },
-            ].map(({ step: instruction, number }) => (
-              <Group align="center" gap="sm" key={instruction} wrap="nowrap">
-                <ThemeIcon
-                  color="green"
-                  radius="xl"
-                  size={22}
-                  style={{ flexShrink: 0 }}
-                  variant="filled"
-                >
-                  <Text component="span" fw={700} lh={1} size="xs">
-                    {number}
-                  </Text>
-                </ThemeIcon>
-                <Text size="sm">{instruction}</Text>
-              </Group>
-            ))}
+            <NumberedSteps
+              steps={vcardSourceSteps(t, activeSource).map((instruction) => ({
+                content: renderImportInstruction(t, instruction, tCommon("a11y.opensInNewTab")),
+                id: instruction.text,
+              }))}
+            />
           </Stack>
         </Paper>
 
         <ModalFooter
-          actionLabel={t("HaveVcfFile")}
+          actionLabel={uploadCopy.haveFile}
           actionRightSection={<IconArrowRight size={16} />}
           backLabel={t("Back")}
           backLeftSection={<IconArrowLeft size={16} />}
@@ -301,34 +327,37 @@ export function VCardImportModal({
   if (step === "upload") {
     return renderWithNavigationProgress(
       <Stack gap="md">
+        <DetectionNote text={detectionNote} />
         <Dropzone
-          accept={{
-            "application/octet-stream": [".vcf"],
-            "text/directory": [".vcf"],
-            "text/vcard": [".vcf"],
-            "text/x-vcard": [".vcf"],
-          }}
+          accept={ALL_IMPORT_ACCEPT}
           loading={isParsing}
           maxFiles={1}
-          maxSize={30 * 1024 * 1024}
+          maxSize={IMPORT_UPLOAD_MAX_BYTES}
           onDrop={(files) => {
             detachPromise(parseUpload(files));
           }}
-          onReject={() => {
+          onReject={(fileRejections) => {
             notifications.show(
               errorNotificationTemplate({
-                description: t("InvalidFile"),
+                description: vcardRejectionMessage(
+                  t,
+                  dropzoneRejectionReason(fileRejections),
+                  uploadCopy,
+                ),
                 title: t("ErrorTitle"),
               }),
             );
           }}
           openRef={openRef}
         >
-          <DropzoneContent description={t("DropzoneDescription")} title={t("DropzoneTitle")} />
+          <DropzoneContent
+            description={t("DropzoneDescription")}
+            title={uploadCopy.dropzoneTitle}
+          />
         </Dropzone>
 
         <ModalFooter
-          actionLabel={t("SelectVcfFile")}
+          actionLabel={uploadCopy.selectFile}
           actionLeftSection={<IconAddressBook size={16} />}
           backLabel={t("Back")}
           backLeftSection={<IconArrowLeft size={16} />}
@@ -399,6 +428,7 @@ export function VCardImportModal({
       emptyLabel={t("NoContactsFound")}
       importLabel={t("ImportAction")}
       isImporting={isImporting}
+      note={<DetectionNote text={detectionNote} />}
       onBack={() => setStep("upload")}
       onCancel={closeModal}
       onImport={() => {

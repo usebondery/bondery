@@ -54,9 +54,6 @@ on:
         required: false
         type: string
         default: buildkit
-    secrets:
-      BONDERY_OPS_TURBO_TOKEN:
-        required: false
 
 permissions:
   contents: read
@@ -74,9 +71,6 @@ env:
 jobs:
   build-push:
     runs-on: ubuntu-latest
-    env:
-      TURBO_TEAM: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
-      TURBO_TOKEN: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -95,6 +89,9 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
+
+      - name: Turbo remote cache credentials
+        uses: ./.github/actions/shared/turbo-remote-cache
 
       - name: Log in to GHCR
         if: inputs.push
@@ -146,9 +143,9 @@ jobs:
           build-args: |
             ${{ inputs.build_args }}
             BUILD_DATE=${{ steps.build_time.outputs.created }}
-            TURBO_TEAM=${{ vars.BONDERY_OPS_TURBO_TEAM }}
+            TURBO_TEAM=${{ env.TURBO_TEAM }}
           secrets: |
-            turbo_token=${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
+            turbo_token=${{ env.TURBO_TOKEN }}
           cache-from: type=gha,scope=${{ inputs.cache_scope }}
           cache-to: type=gha,mode=max,scope=${{ inputs.cache_scope }}
           provenance: false
@@ -167,9 +164,9 @@ jobs:
           build-args: |
             ${{ inputs.build_args }}
             BUILD_DATE=${{ steps.build_time.outputs.created }}
-            TURBO_TEAM=${{ vars.BONDERY_OPS_TURBO_TEAM }}
+            TURBO_TEAM=${{ env.TURBO_TEAM }}
           secrets: |
-            turbo_token=${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
+            turbo_token=${{ env.TURBO_TOKEN }}
           cache-from: type=gha,scope=${{ inputs.cache_scope }}
           cache-to: type=gha,mode=max,scope=${{ inputs.cache_scope }}
           provenance: false

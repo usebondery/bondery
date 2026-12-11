@@ -30,7 +30,7 @@ export {
   importTypeResultSchema,
   isBonderyExportAvatarFolderPath,
   matchBonderyExportAvatarEntry,
-} from "./schema.js";
+} from "#entities/export/schema.js";
 export type {
   BonderyExportDataSchemaType,
   BonderyExportFormat,
@@ -64,4 +64,4 @@ export type {
   ImportResult,
   ImportResultResponse,
   ImportTypeResult,
-} from "./types.js";
+} from "#entities/export/types.js";

@@ -1,3 +1,4 @@
+import { formatLocalCalendarDate } from "@bondery/helpers/date";
 import type { Metadata } from "next";
 import { getKeepInTouchTranslations } from "@/lib/i18n/generated/hooks.server";
 import { staticPageTitle } from "@/lib/metadata/pageTitles";
@@ -6,7 +7,7 @@ import { KeepInTouchLoader } from "./KeepInTouchLoader";
 function defaultEndDate(): string {
   const d = new Date();
   d.setDate(d.getDate() + 30);
-  return d.toISOString().slice(0, 10);
+  return formatLocalCalendarDate(d);
 }
 
 export async function generateMetadata(): Promise<Metadata> {

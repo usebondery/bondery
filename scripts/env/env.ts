@@ -12,7 +12,7 @@
  * Codegen / CI (not day-to-day DX):
  *   pnpm run env:sync              # build helpers → examples + turbo → check:versions
  *   pnpm run env:examples          # regenerate only (no helpers build / version check)
- *   pnpm run env:check             # regenerate + fail if git dirty
+ *   pnpm run env:check             # regenerate + fail if a generated file changed
  */
 
 import { execSync } from "node:child_process";
@@ -42,6 +42,11 @@ import {
   quoteEnvValue,
   sortEnvRows,
 } from "./env-file-format.js";
+import {
+  changedSinceSnapshot,
+  type GeneratedSnapshot,
+  snapshotGenerated,
+} from "./env-generated-snapshot.js";
 import { mobilePublicUrl } from "./env-mobile.js";
 import { writeOpsExample } from "./env-ops-example.js";
 import { writePlausibleExample } from "./env-plausible-example.js";
@@ -242,8 +247,8 @@ function writeTurbo(dryRun) {
   const turbo = JSON.parse(readFileSync(turboPath, "utf-8"));
 
   const globalPassThroughEnv = [...TURBO_SYSTEM_PASSTHROUGH, ...getAllRuntimeNames()];
-  turbo.globalPassThroughEnv = [...new Set(globalPassThroughEnv)].toSorted((a, b) =>
-    a < b ? -1 : a > b ? 1 : 0,
+  turbo.globalPassThroughEnv = [...new Set(globalPassThroughEnv)].toSorted(
+    (a, b) => Number(a > b) - Number(a < b),
   );
 
   const packageEnv = {
@@ -295,7 +300,7 @@ function writeTurbo(dryRun) {
         ...inherit,
         ...existing,
         dependsOn: existing.dependsOn ?? inherit.dependsOn,
-        env: [...new Set(env)].toSorted((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
+        env: [...new Set(env)].toSorted((a, b) => Number(a > b) - Number(a < b)),
       };
     }
   }
@@ -320,7 +325,7 @@ function _upsertEnvFile(path, updates) {
   let content = readFileSync(path, "utf-8");
   for (const [key, value] of Object.entries(updates)) {
     const line = `${key}=${quoteEnvValue(value)}`;
-    const re = new RegExp(`^${key}=.*$`, "m");
+    const re = new RegExp(`^${key}=.*$`, "mu");
     if (re.test(content)) {
       content = content.replace(re, line);
     } else {
@@ -429,22 +434,22 @@ function checkRoot(environment: SyncMode) {
   }
 }
 
-function assertGeneratedFresh() {
-  const diff = execSync(
-    "git diff --name-only -- .env.local.example turbo.json 'apps/**/.env*.example' 'apps/**/.env.example' deploy/bondery/.env.example deploy/ops/.env.example",
-    { cwd: repoRoot, encoding: "utf-8" },
-  ).trim();
+function assertGeneratedFresh(before: GeneratedSnapshot) {
+  const changed = changedSinceSnapshot(repoRoot, before);
 
-  if (diff) {
-    log.error("Generated env files / turbo.json are stale. Commit the updates:");
-    for (const line of diff.split("\n")) {
-      log.error(`  ${line}`);
+  if (changed.length > 0) {
+    log.error(
+      "Generated env files / turbo.json were stale; the codegen rewrote them. Review and commit:",
+    );
+    for (const file of changed) {
+      log.error(`  ${file}`);
     }
     try {
-      const patch = execSync(
-        "git diff -- .env.local.example turbo.json 'apps/**/.env*.example' 'apps/**/.env.example' deploy/bondery/.env.example deploy/ops/.env.example",
-        { cwd: repoRoot, encoding: "utf-8", maxBuffer: 10 * 1024 * 1024 },
-      ).trim();
+      const patch = execSync(`git diff -- ${changed.join(" ")}`, {
+        cwd: repoRoot,
+        encoding: "utf-8",
+        maxBuffer: 10 * 1024 * 1024,
+      }).trim();
       if (patch) {
         log.error(patch.slice(0, 8000));
       }
@@ -463,9 +468,10 @@ function main() {
   const argv = process.argv.slice(2);
 
   if (flags.check) {
+    const before = snapshotGenerated(repoRoot);
     writeExamples(false);
     writeTurbo(false);
-    assertGeneratedFresh();
+    assertGeneratedFresh(before);
     return;
   }
 

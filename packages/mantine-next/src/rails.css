@@ -1,0 +1,85 @@
+/* ── Rounded rails ──────────────────────────────────────────────────────── */
+/* The docs TOC, the app tabs underline and Divider share one rail drawing:
+   a thin grey track with a primary segment marking the active item, both as
+   rounded bars (--rail-size / --rail-radius, defined in styles.css :root).
+   Mantine draws its equivalents with borders, which cannot have rounded ends,
+   so each is re-created with a bar or a pseudo-element. */
+
+/* Tabs: the tab list never wraps, so the Scroller around it scrolls instead.
+   The Scroller's content box is inline-flex (shrink-to-fit); a block flex gives the
+   list a definite width so its rail spans the full row when the tabs fit. */
+.appTabsScrollerContent.appTabsScrollerContent {
+  display: flex;
+}
+
+.appTabsList.appTabsList {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  min-width: 100%;
+}
+
+/* Grey track: Mantine's ::before is a bordered box; a background bar can round. */
+.appTabsList.appTabsList::before {
+  block-size: var(--rail-size);
+  background: var(--mantine-color-default-border);
+  border: 0;
+  border-radius: var(--rail-radius);
+}
+
+.appTabsTab.appTabsTab {
+  flex-shrink: 0;
+  white-space: nowrap;
+  /* Mantine's active/hover underline is a bottom border; the ::after segment
+     below replaces it, so the border is dropped for every tab. */
+  border-bottom-width: 0;
+  transition: background-color 120ms ease;
+}
+
+/* Same hover surface as the docs TOC links. */
+.appTabsTab.appTabsTab:hover {
+  color: var(--mantine-color-text);
+  background-color: var(--mantine-color-default-hover);
+}
+
+.appTabsTab.appTabsTab[data-active]:hover {
+  background-color: var(--mantine-primary-color-light);
+}
+
+/* Active segment on the track, rounded like the TOC indicator. */
+.appTabsTab.appTabsTab[data-active]::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--rail-size);
+  content: "";
+  background: var(--mantine-primary-color-filled);
+  border-radius: var(--rail-radius);
+}
+
+/* Divider: same rounded-rail drawing at Mantine's default 1px thickness (the
+   `size` prop still wins because it sets --divider-size inline). Labeled
+   dividers keep their label-drawn lines (styled below), so the root bar is
+   skipped for them. */
+.mantine-Divider-root.mantine-Divider-root {
+  border: 0;
+}
+
+.mantine-Divider-root.mantine-Divider-root[data-orientation="horizontal"]:not([data-with-label]) {
+  block-size: var(--divider-size);
+  background: var(--divider-color);
+  border-radius: var(--rail-radius);
+}
+
+.mantine-Divider-root.mantine-Divider-root[data-orientation="vertical"]:not([data-with-label]) {
+  inline-size: var(--divider-size);
+  background: var(--divider-color);
+  border-radius: var(--rail-radius);
+}
+
+.mantine-Divider-label.mantine-Divider-label::before,
+.mantine-Divider-label.mantine-Divider-label::after {
+  block-size: var(--divider-size);
+  background: var(--divider-color);
+  border-top: 0;
+  border-radius: var(--rail-radius);
+}

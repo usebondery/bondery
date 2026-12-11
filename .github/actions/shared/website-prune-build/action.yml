@@ -9,7 +9,8 @@ runs:
   steps:
     - name: Prune monorepo for website
       shell: bash
-      run: pnx turbo@2.10.12 prune website --docker
+      # The turbo version the repo pins, so prune and build agree.
+      run: pnx "turbo@$(node -p 'require("./package.json").devDependencies.turbo')" prune website --docker
 
     - name: Install pruned dependencies
       shell: bash

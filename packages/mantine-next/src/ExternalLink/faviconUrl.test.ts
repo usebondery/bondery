@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { faviconUrlForHost, linkHostname } from "./faviconUrl.js";
+import { faviconUrlForHost, linkHostname } from "#ExternalLink/faviconUrl.js";
 
 it("linkHostname reads http, https, and protocol-relative hosts", () => {
   assert.equal(linkHostname("https://www.linkedin.com/in/janedoe"), "www.linkedin.com");

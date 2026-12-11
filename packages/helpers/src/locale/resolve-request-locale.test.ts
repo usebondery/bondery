@@ -5,7 +5,7 @@ import {
   resolveLocaleFromAcceptLanguage,
   resolveLocaleFromAcceptLanguageHeader,
   resolveRequestLocale,
-} from "./resolve-request-locale.js";
+} from "#locale/resolve-request-locale.js";
 
 describe("resolveLocaleFromAcceptLanguageHeader", () => {
   it("defaults to en when header is empty", () => {

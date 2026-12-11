@@ -1,0 +1,20 @@
+// Rejects `Checkbox` imported from `@mantine/core`.
+//
+// `@bondery/mantine-next` exports a `Checkbox` wrapper that keeps the raw Mantine
+// control and adds a `hint` prop: a trailing help icon whose text shows in a
+// tooltip on hover and reaches screen readers through aria-describedby, without
+// printing a second line. The raw Mantine import skips that affordance, so hints
+// get re-implemented as `description` text or plain tooltips and drift apart.
+//
+// Import `Checkbox` from `@bondery/mantine-next` instead. The wrapper is a
+// drop-in Mantine Checkbox, so every prop keeps working. The wrapper itself
+// (packages/mantine-next/src/Checkbox) is the one file allowed to import the
+// raw control.
+
+language js
+
+`import $clause from "@mantine/core"` as $imp where {
+  $clause <: r"(?s).*\bCheckbox\b.*",
+  $filename <: not r"(?:.*\W)?packages\Wmantine-next\W.*",
+  register_diagnostic(span=$imp, message="Import Checkbox from @bondery/mantine-next, not @mantine/core. The shared Checkbox adds a hint prop (tooltip + aria-describedby) on top of the Mantine control.", severity="error")
+}

@@ -139,50 +139,6 @@
   margin-block-start: var(--mantine-spacing-xs);
 }
 
-/* ── Docs steps ─────────────────────────────────────────────────────────────
-   The marker is an `xl` ThemeIcon, so its box is 44px and its centre is half that.
-   The connector runs from the marker's bottom edge to the next marker's top edge,
-   which is one list gap below, and uses the same rounded cap as the TOC rail. */
-.docsSteps {
-  --docs-step-gap: var(--mantine-spacing-md);
-  --docs-step-marker: 44px;
-
-  display: grid;
-  /* An explicit `minmax(0, 1fr)` column stops the implicit track from sizing to
-     max-content. Without it the row keeps a code block's intrinsic width and the
-     page scrolls sideways below ~660px. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--docs-step-gap);
-  padding: 0;
-  list-style: none;
-}
-
-.docsSteps .docsStep {
-  position: relative;
-  /* A grid item defaults to an automatic minimum size, so it refuses to shrink
-     below its content and the `minmax(0, 1fr)` above has no effect without this. */
-  min-inline-size: 0;
-}
-
-/* The body takes the rest of the row, so a full-width code block fills the step.
-   Without this the flex item shrinks to its content and leaves the column empty. */
-.docsSteps .docsStepBody {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-}
-
-.docsSteps .docsStep:not(:last-child)::after {
-  position: absolute;
-  inset-block-start: var(--docs-step-marker);
-  inset-block-end: calc(-1 * var(--docs-step-gap));
-  inset-inline-start: calc(var(--docs-step-marker) / 2);
-  inline-size: 2px;
-  margin-inline-start: -1px;
-  content: "";
-  background: var(--mantine-color-default-border);
-  border-radius: 999px;
-}
-
 /* Sidebar column keeps the header and footer side gap. `75em` is the Mantine `lg`
    breakpoint, the same cutoff as the aside's `visibleFrom="lg"`. */
 [data-docs-body] {

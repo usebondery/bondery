@@ -15,12 +15,13 @@ import {
 import { BonderyExportSection } from "./BonderyExportSection";
 import { BonderyImportSection } from "./BonderyImportSection";
 import { DeleteAccountSection } from "./DeleteAccountSection";
+import { ImportSourceTile } from "./ImportSourceTile";
 import { InstagramImportSection } from "./InstagramImportSection";
 import { LinkedInImportSection } from "./LinkedInImportSection";
 import { LogoutSection } from "./LogoutSection";
 import { ProductAnalyticsSection } from "./ProductAnalyticsSection";
 import { SettingsSection } from "./SettingsSection";
-import { VCardImportSection } from "./VCardImportSection";
+import { ThunderbirdImportSection } from "./ThunderbirdImportSection";
 
 const SECTION_SCROLL_MARGIN = { scrollMarginTop: "var(--mantine-spacing-md)" };
 
@@ -74,7 +75,15 @@ export function DataManagementCard() {
           <TileCardGrid>
             <LinkedInImportSection />
             <InstagramImportSection />
-            <VCardImportSection />
+            <ImportSourceTile sourceId="proton" />
+            <ImportSourceTile sourceId="google" />
+            <ImportSourceTile sourceId="outlook" />
+            <ImportSourceTile sourceId="seznam" />
+            <ImportSourceTile sourceId="samsung" />
+            <ImportSourceTile sourceId="nextcloud" />
+            <ImportSourceTile sourceId="apple" />
+            <ThunderbirdImportSection />
+            <ImportSourceTile sourceId="other" />
             <BonderyImportSection />
           </TileCardGrid>
         </Stack>

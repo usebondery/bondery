@@ -9,7 +9,7 @@ import {
   betterAuthProtectedResourceMetadataPaths,
   publicOAuthDiscoveryPaths,
   WEBSITE_ROUTES,
-} from "./paths.js";
+} from "#globals/paths.js";
 
 describe("oauth discovery paths", () => {
   it("lists canonical RFC 8414, OIDC, and RFC 9728 documents plus aliases", () => {

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Client } from "pg";
 
-import { pgConnectionConfig } from "./connection/database-tls.js";
+import { pgConnectionConfig } from "#connection/database-tls.js";
 
 const sqlPath = fileURLToPath(new URL("../prisma/sql/functions.sql", import.meta.url));
 

@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Harita kaynakları",
   "AttributionTooltip": "© OpenStreetMap katkıda bulunanlar. Karolar: OpenFreeMap.",
+  "ClusterCountAria": "Bu yerde {count} kişi",
+  "ClusterCountAria_one": "Bu yerde {count} kişi",
+  "ClusterCountAria_other": "Bu yerde {count} kişi",
   "Location": "Konum",
   "ZoomControls": "Harita yakınlaştırma",
   "ZoomIn": "Yakınlaştır",

@@ -352,8 +352,12 @@ jobs:
 
       - uses: ./.github/actions/shared/setup-pnpm
 
+      - uses: ./.github/actions/shared/turbo-remote-cache
+
+      # turbo builds the packages helpers depends on first (`^build`), and replays them from the
+      # remote cache when their inputs did not change.
       - name: Build helpers (env manifest exports)
-        run: pnpm --filter @bondery/helpers run build
+        run: pnpm exec turbo run build --filter=@bondery/helpers
 
       - uses: ./.github/actions/shared/infisical-production-secrets
 

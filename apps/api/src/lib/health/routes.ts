@@ -62,19 +62,16 @@ export function registerHealthRoutes(fastify: AppFastifyInstance): void {
       } satisfies FastifyZodOpenApiSchema,
     },
     async (_request, reply) => {
-      const report = await getHealthReport({
-        anthropicApiKey: fastify.config.BONDERY_PRIVATE_ANTHROPIC_API_KEY,
-        mapsApiKey: fastify.config.BONDERY_PRIVATE_MAPS_KEY,
-        redisUrl: fastify.config.BONDERY_PRIVATE_REDIS_URL,
-        storageS3AccessKeyId: fastify.config.BONDERY_PRIVATE_S3_ACCESS_KEY_ID,
-        storageS3Endpoint: fastify.config.BONDERY_PRIVATE_S3_ENDPOINT,
-        storageS3Region: fastify.config.BONDERY_PRIVATE_S3_REGION,
-        storageS3SecretAccessKey: fastify.config.BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY,
-        stripePriceIdAnnual: fastify.config.BONDERY_PUBLIC_STRIPE_PRICE_ID_ANNUAL,
-        stripePriceIdMonthly: fastify.config.BONDERY_PUBLIC_STRIPE_PRICE_ID_MONTHLY,
-        stripeSecretKey: fastify.config.BONDERY_PRIVATE_STRIPE_SECRET_KEY,
-        stripeWebhookSecret: fastify.config.BONDERY_PRIVATE_STRIPE_WEBHOOK_SECRET,
-      });
+      const report = await getHealthReport(
+        {
+          redisUrl: fastify.config.BONDERY_PRIVATE_REDIS_URL,
+          storageS3AccessKeyId: fastify.config.BONDERY_PRIVATE_S3_ACCESS_KEY_ID,
+          storageS3Endpoint: fastify.config.BONDERY_PRIVATE_S3_ENDPOINT,
+          storageS3Region: fastify.config.BONDERY_PRIVATE_S3_REGION,
+          storageS3SecretAccessKey: fastify.config.BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY,
+        },
+        fastify.features,
+      );
 
       const statusCode = report.status === "unhealthy" ? 503 : 200;
       return reply.status(statusCode).send(report);

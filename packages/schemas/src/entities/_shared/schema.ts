@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { contactIdSchema } from "#contact-id/index.js";
-import type { PaginationMeta } from "./types.js";
+import type { PaginationMeta } from "#entities/_shared/types.js";
 
 /** RFC 3339 datetime with timezone offset — avoids Zod `iso.datetime` (Turbopack SSR TDZ). */
 const ISO_DATETIME_OFFSET_PATTERN =
-  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/u;
 
 const isoDateTimeSchema = z.string().regex(ISO_DATETIME_OFFSET_PATTERN, {
   message: "Expected ISO 8601 datetime with timezone offset",

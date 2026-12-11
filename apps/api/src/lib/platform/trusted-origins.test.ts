@@ -66,6 +66,43 @@ describe("isAllowedRequestOrigin", () => {
     webappUrl: "http://localhost:26632",
   });
 
+  describe("wildcard patterns", () => {
+    it("matches a leading, middle and trailing run", () => {
+      const allowed = ["https://*.example.com", "https://app.*.example.org", "https://a*"];
+      assert.equal(isAllowedRequestOrigin("https://eu.example.com", allowed), true);
+      assert.equal(isAllowedRequestOrigin("https://app.eu.example.org", allowed), true);
+      assert.equal(isAllowedRequestOrigin("https://app.example.com", allowed), true);
+      assert.equal(isAllowedRequestOrigin("https://abc", allowed), true);
+    });
+
+    it("rejects an origin that misses the fixed start or end", () => {
+      const allowed = ["https://*.example.com"];
+      assert.equal(isAllowedRequestOrigin("http://eu.example.com", allowed), false);
+      assert.equal(isAllowedRequestOrigin("https://eu.example.com.evil.test", allowed), false);
+      assert.equal(isAllowedRequestOrigin("https://example.com", allowed), false);
+    });
+
+    it("keeps the fixed parts in order and does not let them overlap", () => {
+      assert.equal(isAllowedRequestOrigin("https://b.a.example", ["https://a*b*example"]), false);
+      assert.equal(isAllowedRequestOrigin("ab", ["ab*ab"]), false);
+      assert.equal(isAllowedRequestOrigin("abab", ["ab*ab"]), true);
+    });
+
+    it("treats regular expression characters in a pattern as plain text", () => {
+      const allowed = ["https://*.ex(a+m)ple.com"];
+      assert.equal(isAllowedRequestOrigin("https://x.ex(a+m)ple.com", allowed), true);
+      assert.equal(isAllowedRequestOrigin("https://x.exaample.com", allowed), false);
+    });
+
+    it("answers a long origin against many stars at once", () => {
+      const pattern = `https://${"*.".repeat(12)}example.com`;
+      const origin = `https://${"a.".repeat(5000)}evil.test`;
+      const started = performance.now();
+      assert.equal(isAllowedRequestOrigin(origin, [pattern]), false);
+      assert.ok(performance.now() - started < 200, "the match must stay linear");
+    });
+  });
+
   it("allows Cursor-forwarded localhost ports in development", () => {
     assert.equal(isAllowedRequestOrigin("http://localhost:49171", devOrigins), true);
   });

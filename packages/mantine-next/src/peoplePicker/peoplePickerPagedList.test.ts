@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { PEOPLE_PICKER_PAGE_SIZE } from "./constants.js";
+import { PEOPLE_PICKER_PAGE_SIZE } from "#peoplePicker/constants.js";
 import {
   applyFirstPageFailure,
   applyLoadMoreFailure,
@@ -16,7 +16,7 @@ import {
   handlePeoplePickerArrowDownLoadMore,
   type PeoplePickerPagedState,
   shouldLoadMoreOnArrowDown,
-} from "./peoplePickerPagedList.js";
+} from "#peoplePicker/peoplePickerPagedList.js";
 
 type Item = { id: string };
 

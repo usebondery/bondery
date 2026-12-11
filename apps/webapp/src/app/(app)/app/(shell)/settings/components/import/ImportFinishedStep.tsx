@@ -44,7 +44,7 @@ export function ImportFinishedStep({
   const header = (
     <Stack gap="sm">
       <Stack align="center" gap="sm" pt="sm">
-        <ThemeIcon color="teal" radius="xl" size={64} variant="light">
+        <ThemeIcon color="green" radius="xl" size={64} variant="light">
           <IconCircleCheck size={36} stroke={1.5} />
         </ThemeIcon>
         <Title order={4} ta="center">

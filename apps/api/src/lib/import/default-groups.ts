@@ -1,6 +1,5 @@
-import type { InstagramImportSource } from "@bondery/schemas";
-import type { DomainContext } from "../../domains/_shared/context.js";
-import { domainDb } from "../../domains/_shared/domain-db.js";
+import type { InstagramImportSource, VCardSourceId } from "@bondery/schemas";
+import type { SyncedWrite } from "../sync/synced-write.js";
 
 type DefaultImportGroupKey =
   | "linkedin_import"
@@ -9,6 +8,9 @@ type DefaultImportGroupKey =
   | "instagram_close_friends"
   | "extension_linkedin"
   | "extension_instagram"
+  | "thunderbird_import"
+  | "outlook_import"
+  | "seznam_import"
   | "vcard_import";
 
 const DEFAULT_IMPORT_GROUPS: Record<
@@ -49,11 +51,32 @@ const DEFAULT_IMPORT_GROUPS: Record<
     emoji: "💼",
     label: "LinkedIn: Connections",
   },
+  outlook_import: {
+    color: "#0F6CBD",
+    emoji: "📨",
+    label: "Outlook",
+  },
+  seznam_import: {
+    color: "#CC0000",
+    emoji: "📮",
+    label: "Seznam",
+  },
+  thunderbird_import: {
+    color: "#1C71D8",
+    emoji: "📧",
+    label: "Thunderbird",
+  },
   vcard_import: {
     color: "#4CAF50",
     emoji: "📱",
     label: "Mobile Contacts",
   },
+};
+
+/** Sources that have their own group. A source that is not listed uses `vcard_import`. */
+const VCARD_SOURCE_GROUP_KEYS: Partial<Record<VCardSourceId, DefaultImportGroupKey>> = {
+  outlook: "outlook_import",
+  seznam: "seznam_import",
 };
 
 export type { DefaultImportGroupKey };
@@ -62,35 +85,35 @@ export type { DefaultImportGroupKey };
  * Ensures the given default import group exists for a user and returns its id.
  *
  * The group is identified by its default label. If no such group exists,
- * a new one is created with the default emoji and color.
+ * a new one is created with the default emoji and color and recorded for the sync log.
  */
 export async function ensureDefaultImportGroup(
-  ctx: DomainContext,
+  sw: SyncedWrite,
   key: DefaultImportGroupKey,
 ): Promise<string> {
-  const { user } = ctx;
-  const db = domainDb(ctx);
+  const { db, userId } = sw;
   const defaults = DEFAULT_IMPORT_GROUPS[key];
 
   const existing = await db.group.findFirst({
     orderBy: { createdAt: "asc" },
     select: { id: true },
-    where: { label: defaults.label, userId: user.id },
+    where: { label: defaults.label, userId },
   });
 
   if (existing?.id) {
     return existing.id;
   }
 
-  const createdGroup = await db.group.create({
+  const createdGroup = await sw.db.group.create({
     data: {
       color: defaults.color,
       emoji: defaults.emoji,
       label: defaults.label,
-      userId: user.id,
+      userId,
     },
     select: { id: true },
   });
+  sw.touch("groups", [createdGroup.id]);
 
   return createdGroup.id;
 }
@@ -99,30 +122,34 @@ export async function ensureDefaultImportGroup(
  * Ensures default import group exists and upserts memberships for provided contacts.
  *
  * Only unique person ids are inserted and duplicate memberships are ignored.
+ * Call it inside `withSyncedWrite` so the new rows reach the sync log.
  */
 export async function assignContactsToDefaultImportGroup(
-  ctx: DomainContext,
+  sw: SyncedWrite,
   key: DefaultImportGroupKey,
   personIds: string[],
 ): Promise<void> {
-  const { user } = ctx;
-  const db = domainDb(ctx);
   const uniquePersonIds = Array.from(new Set(personIds.filter(Boolean)));
 
   if (uniquePersonIds.length === 0) {
     return;
   }
 
-  const groupId = await ensureDefaultImportGroup(ctx, key);
+  const groupId = await ensureDefaultImportGroup(sw, key);
 
-  await db.peopleGroup.createMany({
+  const memberships = await sw.db.peopleGroup.createManyAndReturn({
     data: uniquePersonIds.map((personId) => ({
       groupId,
       personId,
-      userId: user.id,
+      userId: sw.userId,
     })),
+    select: { id: true },
     skipDuplicates: true,
   });
+  sw.touch(
+    "people_groups",
+    memberships.map((membership) => membership.id),
+  );
 }
 
 /**
@@ -153,4 +180,16 @@ export function toInstagramImportGroupKeys(
   }
 
   return Array.from(keys);
+}
+
+/**
+ * Maps the source of a contacts-file import to its default group key.
+ *
+ * Outlook and Seznam have their own groups. Every other source, and a missing one, keeps the
+ * shared `vcard_import` group.
+ *
+ * @param source Contact app the user chose or the detector found, when the client sent one.
+ */
+export function toVCardImportGroupKey(source: VCardSourceId | undefined): DefaultImportGroupKey {
+  return (source && VCARD_SOURCE_GROUP_KEYS[source]) ?? "vcard_import";
 }

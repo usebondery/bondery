@@ -12,1140 +12,1608 @@
   },
   "exports": {
     ".": {
+      "@bondery/source": "./src/index.ts",
+      "development": "./src/index.ts",
       "default": "./dist/index.js",
       "import": "./dist/index.js",
       "node": "./dist/index.js",
       "types": "./src/index.ts"
     },
     "./*": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
       "default": "./dist/*.js",
       "import": "./dist/*.js",
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
     "./constants": {
+      "@bondery/source": "./src/constants/index.ts",
+      "development": "./src/constants/index.ts",
       "default": "./dist/constants/index.js",
       "import": "./dist/constants/index.js",
       "node": "./dist/constants/index.js",
       "types": "./src/constants/index.ts"
     },
     "./contact-id": {
+      "@bondery/source": "./src/contact-id/index.ts",
+      "development": "./src/contact-id/index.ts",
       "default": "./dist/contact-id/index.js",
       "import": "./dist/contact-id/index.js",
       "node": "./dist/contact-id/index.js",
       "types": "./src/contact-id/index.ts"
     },
     "./entities": {
+      "@bondery/source": "./src/entities/index.ts",
+      "development": "./src/entities/index.ts",
       "default": "./dist/entities/index.js",
       "import": "./dist/entities/index.js",
       "node": "./dist/entities/index.js",
       "types": "./src/entities/index.ts"
     },
     "./entities/_shared": {
+      "@bondery/source": "./src/entities/_shared/index.ts",
+      "development": "./src/entities/_shared/index.ts",
       "default": "./dist/entities/_shared/index.js",
       "import": "./dist/entities/_shared/index.js",
       "node": "./dist/entities/_shared/index.js",
       "types": "./src/entities/_shared/index.ts"
     },
     "./entities/activity": {
+      "@bondery/source": "./src/entities/activity/index.ts",
+      "development": "./src/entities/activity/index.ts",
       "default": "./dist/entities/activity/index.js",
       "import": "./dist/entities/activity/index.js",
       "node": "./dist/entities/activity/index.js",
       "types": "./src/entities/activity/index.ts"
     },
     "./entities/address": {
+      "@bondery/source": "./src/entities/address/index.ts",
+      "development": "./src/entities/address/index.ts",
       "default": "./dist/entities/address/index.js",
       "import": "./dist/entities/address/index.js",
       "node": "./dist/entities/address/index.js",
       "types": "./src/entities/address/index.ts"
     },
     "./entities/api": {
+      "@bondery/source": "./src/entities/api/index.ts",
+      "development": "./src/entities/api/index.ts",
       "default": "./dist/entities/api/index.js",
       "import": "./dist/entities/api/index.js",
       "node": "./dist/entities/api/index.js",
       "types": "./src/entities/api/index.ts"
     },
     "./entities/api-keys": {
+      "@bondery/source": "./src/entities/api-keys/index.ts",
+      "development": "./src/entities/api-keys/index.ts",
       "default": "./dist/entities/api-keys/index.js",
       "import": "./dist/entities/api-keys/index.js",
       "node": "./dist/entities/api-keys/index.js",
       "types": "./src/entities/api-keys/index.ts"
     },
+    "./entities/carddav": {
+      "@bondery/source": "./src/entities/carddav/index.ts",
+      "development": "./src/entities/carddav/index.ts",
+      "default": "./dist/entities/carddav/index.js",
+      "import": "./dist/entities/carddav/index.js",
+      "node": "./dist/entities/carddav/index.js",
+      "types": "./src/entities/carddav/index.ts"
+    },
     "./entities/channels": {
+      "@bondery/source": "./src/entities/channels/index.ts",
+      "development": "./src/entities/channels/index.ts",
       "default": "./dist/entities/channels/index.js",
       "import": "./dist/entities/channels/index.js",
       "node": "./dist/entities/channels/index.js",
       "types": "./src/entities/channels/index.ts"
     },
     "./entities/chat": {
+      "@bondery/source": "./src/entities/chat/index.ts",
+      "development": "./src/entities/chat/index.ts",
       "default": "./dist/entities/chat/index.js",
       "import": "./dist/entities/chat/index.js",
       "node": "./dist/entities/chat/index.js",
       "types": "./src/entities/chat/index.ts"
     },
     "./entities/contact": {
+      "@bondery/source": "./src/entities/contact/index.ts",
+      "development": "./src/entities/contact/index.ts",
       "default": "./dist/entities/contact/index.js",
       "import": "./dist/entities/contact/index.js",
       "node": "./dist/entities/contact/index.js",
       "types": "./src/entities/contact/index.ts"
     },
     "./entities/export": {
+      "@bondery/source": "./src/entities/export/index.ts",
+      "development": "./src/entities/export/index.ts",
       "default": "./dist/entities/export/index.js",
       "import": "./dist/entities/export/index.js",
       "node": "./dist/entities/export/index.js",
       "types": "./src/entities/export/index.ts"
     },
     "./entities/group": {
+      "@bondery/source": "./src/entities/group/index.ts",
+      "development": "./src/entities/group/index.ts",
       "default": "./dist/entities/group/index.js",
       "import": "./dist/entities/group/index.js",
       "node": "./dist/entities/group/index.js",
       "types": "./src/entities/group/index.ts"
     },
     "./entities/import": {
+      "@bondery/source": "./src/entities/import/index.ts",
+      "development": "./src/entities/import/index.ts",
       "default": "./dist/entities/import/index.js",
       "import": "./dist/entities/import/index.js",
       "node": "./dist/entities/import/index.js",
       "types": "./src/entities/import/index.ts"
     },
     "./entities/important-date": {
+      "@bondery/source": "./src/entities/important-date/index.ts",
+      "development": "./src/entities/important-date/index.ts",
       "default": "./dist/entities/important-date/index.js",
       "import": "./dist/entities/important-date/index.js",
       "node": "./dist/entities/important-date/index.js",
       "types": "./src/entities/important-date/index.ts"
     },
     "./entities/mcp-consents": {
+      "@bondery/source": "./src/entities/mcp-consents/index.ts",
+      "development": "./src/entities/mcp-consents/index.ts",
       "default": "./dist/entities/mcp-consents/index.js",
       "import": "./dist/entities/mcp-consents/index.js",
       "node": "./dist/entities/mcp-consents/index.js",
       "types": "./src/entities/mcp-consents/index.ts"
     },
     "./entities/merge": {
+      "@bondery/source": "./src/entities/merge/index.ts",
+      "development": "./src/entities/merge/index.ts",
       "default": "./dist/entities/merge/index.js",
       "import": "./dist/entities/merge/index.js",
       "node": "./dist/entities/merge/index.js",
       "types": "./src/entities/merge/index.ts"
     },
     "./entities/notes": {
+      "@bondery/source": "./src/entities/notes/index.ts",
+      "development": "./src/entities/notes/index.ts",
       "default": "./dist/entities/notes/index.js",
       "import": "./dist/entities/notes/index.js",
       "node": "./dist/entities/notes/index.js",
       "types": "./src/entities/notes/index.ts"
     },
     "./entities/reminder": {
+      "@bondery/source": "./src/entities/reminder/index.ts",
+      "development": "./src/entities/reminder/index.ts",
       "default": "./dist/entities/reminder/index.js",
       "import": "./dist/entities/reminder/index.js",
       "node": "./dist/entities/reminder/index.js",
       "types": "./src/entities/reminder/index.ts"
     },
     "./entities/session": {
+      "@bondery/source": "./src/entities/session/index.ts",
+      "development": "./src/entities/session/index.ts",
       "default": "./dist/entities/session/index.js",
       "import": "./dist/entities/session/index.js",
       "node": "./dist/entities/session/index.js",
       "types": "./src/entities/session/index.ts"
     },
     "./entities/settings": {
+      "@bondery/source": "./src/entities/settings/index.ts",
+      "development": "./src/entities/settings/index.ts",
       "default": "./dist/entities/settings/index.js",
       "import": "./dist/entities/settings/index.js",
       "node": "./dist/entities/settings/index.js",
       "types": "./src/entities/settings/index.ts"
     },
     "./entities/social": {
+      "@bondery/source": "./src/entities/social/index.ts",
+      "development": "./src/entities/social/index.ts",
       "default": "./dist/entities/social/index.js",
       "import": "./dist/entities/social/index.js",
       "node": "./dist/entities/social/index.js",
       "types": "./src/entities/social/index.ts"
     },
     "./entities/step-up": {
+      "@bondery/source": "./src/entities/step-up/index.ts",
+      "development": "./src/entities/step-up/index.ts",
       "default": "./dist/entities/step-up/index.js",
       "import": "./dist/entities/step-up/index.js",
       "node": "./dist/entities/step-up/index.js",
       "types": "./src/entities/step-up/index.ts"
     },
     "./entities/subscription": {
+      "@bondery/source": "./src/entities/subscription/index.ts",
+      "development": "./src/entities/subscription/index.ts",
       "default": "./dist/entities/subscription/index.js",
       "import": "./dist/entities/subscription/index.js",
       "node": "./dist/entities/subscription/index.js",
       "types": "./src/entities/subscription/index.ts"
     },
     "./entities/tag": {
+      "@bondery/source": "./src/entities/tag/index.ts",
+      "development": "./src/entities/tag/index.ts",
       "default": "./dist/entities/tag/index.js",
       "import": "./dist/entities/tag/index.js",
       "node": "./dist/entities/tag/index.js",
       "types": "./src/entities/tag/index.ts"
     },
     "./errors": {
+      "@bondery/source": "./src/errors/index.ts",
+      "development": "./src/errors/index.ts",
       "default": "./dist/errors/index.js",
       "import": "./dist/errors/index.js",
       "node": "./dist/errors/index.js",
       "types": "./src/errors/index.ts"
     },
     "./errors/api-error-response": {
+      "@bondery/source": "./src/errors/api-error-response/index.ts",
+      "development": "./src/errors/api-error-response/index.ts",
       "default": "./dist/errors/api-error-response/index.js",
       "import": "./dist/errors/api-error-response/index.js",
       "node": "./dist/errors/api-error-response/index.js",
       "types": "./src/errors/api-error-response/index.ts"
     },
+    "./features": {
+      "@bondery/source": "./src/features/index.ts",
+      "development": "./src/features/index.ts",
+      "default": "./dist/features/index.js",
+      "import": "./dist/features/index.js",
+      "node": "./dist/features/index.js",
+      "types": "./src/features/index.ts"
+    },
     "./geocode": {
+      "@bondery/source": "./src/geocode/index.ts",
+      "development": "./src/geocode/index.ts",
       "default": "./dist/geocode/index.js",
       "import": "./dist/geocode/index.js",
       "node": "./dist/geocode/index.js",
       "types": "./src/geocode/index.ts"
     },
     "./health": {
+      "@bondery/source": "./src/health/index.ts",
+      "development": "./src/health/index.ts",
       "default": "./dist/health/index.js",
       "import": "./dist/health/index.js",
       "node": "./dist/health/index.js",
       "types": "./src/health/index.ts"
     },
     "./http": {
+      "@bondery/source": "./src/http/index.ts",
+      "development": "./src/http/index.ts",
       "default": "./dist/http/index.js",
       "import": "./dist/http/index.js",
       "node": "./dist/http/index.js",
       "types": "./src/http/index.ts"
     },
     "./http/ids": {
+      "@bondery/source": "./src/http/ids/index.ts",
+      "development": "./src/http/ids/index.ts",
       "default": "./dist/http/ids/index.js",
       "import": "./dist/http/ids/index.js",
       "node": "./dist/http/ids/index.js",
       "types": "./src/http/ids/index.ts"
     },
     "./locale": {
+      "@bondery/source": "./src/locale/index.ts",
+      "development": "./src/locale/index.ts",
       "default": "./dist/locale/index.js",
       "import": "./dist/locale/index.js",
       "node": "./dist/locale/index.js",
       "types": "./src/locale/index.ts"
     },
     "./locale/supported-locale": {
+      "@bondery/source": "./src/locale/supported-locale/index.ts",
+      "development": "./src/locale/supported-locale/index.ts",
       "default": "./dist/locale/supported-locale/index.js",
       "import": "./dist/locale/supported-locale/index.js",
       "node": "./dist/locale/supported-locale/index.js",
       "types": "./src/locale/supported-locale/index.ts"
     },
     "./oauth-providers": {
+      "@bondery/source": "./src/oauth-providers/index.ts",
+      "development": "./src/oauth-providers/index.ts",
       "default": "./dist/oauth-providers/index.js",
       "import": "./dist/oauth-providers/index.js",
       "node": "./dist/oauth-providers/index.js",
       "types": "./src/oauth-providers/index.ts"
     },
     "./openapi/fixtures": {
+      "@bondery/source": "./src/openapi/fixtures/index.ts",
+      "development": "./src/openapi/fixtures/index.ts",
       "default": "./dist/openapi/fixtures/index.js",
       "import": "./dist/openapi/fixtures/index.js",
       "node": "./dist/openapi/fixtures/index.js",
       "types": "./src/openapi/fixtures/index.ts"
     },
     "./primitives": {
+      "@bondery/source": "./src/primitives/index.ts",
+      "development": "./src/primitives/index.ts",
       "default": "./dist/primitives/index.js",
       "import": "./dist/primitives/index.js",
       "node": "./dist/primitives/index.js",
       "types": "./src/primitives/index.ts"
     },
     "./primitives/channel": {
+      "@bondery/source": "./src/primitives/channel/index.ts",
+      "development": "./src/primitives/channel/index.ts",
       "default": "./dist/primitives/channel/index.js",
       "import": "./dist/primitives/channel/index.js",
       "node": "./dist/primitives/channel/index.js",
       "types": "./src/primitives/channel/index.ts"
     },
     "./primitives/color": {
+      "@bondery/source": "./src/primitives/color/index.ts",
+      "development": "./src/primitives/color/index.ts",
       "default": "./dist/primitives/color/index.js",
       "import": "./dist/primitives/color/index.js",
       "node": "./dist/primitives/color/index.js",
       "types": "./src/primitives/color/index.ts"
     },
     "./primitives/email": {
+      "@bondery/source": "./src/primitives/email/index.ts",
+      "development": "./src/primitives/email/index.ts",
       "default": "./dist/primitives/email/index.js",
       "import": "./dist/primitives/email/index.js",
       "node": "./dist/primitives/email/index.js",
       "types": "./src/primitives/email/index.ts"
     },
     "./sync": {
+      "@bondery/source": "./src/sync/index.ts",
+      "development": "./src/sync/index.ts",
       "default": "./dist/sync/index.js",
       "import": "./dist/sync/index.js",
       "node": "./dist/sync/index.js",
       "types": "./src/sync/index.ts"
     },
     "./sync/conflict": {
+      "@bondery/source": "./src/sync/conflict/index.ts",
+      "development": "./src/sync/conflict/index.ts",
       "default": "./dist/sync/conflict/index.js",
       "import": "./dist/sync/conflict/index.js",
       "node": "./dist/sync/conflict/index.js",
       "types": "./src/sync/conflict/index.ts"
     },
     "./sync/mutations": {
+      "@bondery/source": "./src/sync/mutations/index.ts",
+      "development": "./src/sync/mutations/index.ts",
       "default": "./dist/sync/mutations/index.js",
       "import": "./dist/sync/mutations/index.js",
       "node": "./dist/sync/mutations/index.js",
       "types": "./src/sync/mutations/index.ts"
     },
     "./sync/pull": {
+      "@bondery/source": "./src/sync/pull/index.ts",
+      "development": "./src/sync/pull/index.ts",
       "default": "./dist/sync/pull/index.js",
       "import": "./dist/sync/pull/index.js",
       "node": "./dist/sync/pull/index.js",
       "types": "./src/sync/pull/index.ts"
     },
     "./sync/push": {
+      "@bondery/source": "./src/sync/push/index.ts",
+      "development": "./src/sync/push/index.ts",
       "default": "./dist/sync/push/index.js",
       "import": "./dist/sync/push/index.js",
       "node": "./dist/sync/push/index.js",
       "types": "./src/sync/push/index.ts"
     },
     "./sync/ws": {
+      "@bondery/source": "./src/sync/ws/index.ts",
+      "development": "./src/sync/ws/index.ts",
       "default": "./dist/sync/ws/index.js",
       "import": "./dist/sync/ws/index.js",
       "node": "./dist/sync/ws/index.js",
       "types": "./src/sync/ws/index.ts"
     },
     "./constants/dev-ports": {
+      "@bondery/source": "./src/constants/dev-ports.ts",
+      "development": "./src/constants/dev-ports.ts",
       "default": "./dist/constants/dev-ports.js",
       "import": "./dist/constants/dev-ports.js",
       "node": "./dist/constants/dev-ports.js",
       "types": "./src/constants/dev-ports.ts"
     },
     "./constants/import": {
+      "@bondery/source": "./src/constants/import.ts",
+      "development": "./src/constants/import.ts",
       "default": "./dist/constants/import.js",
       "import": "./dist/constants/import.js",
       "node": "./dist/constants/import.js",
       "types": "./src/constants/import.ts"
     },
     "./constants/license": {
+      "@bondery/source": "./src/constants/license.ts",
+      "development": "./src/constants/license.ts",
       "default": "./dist/constants/license.js",
       "import": "./dist/constants/license.js",
       "node": "./dist/constants/license.js",
       "types": "./src/constants/license.ts"
     },
     "./contact-id/contract": {
+      "@bondery/source": "./src/contact-id/contract.ts",
+      "development": "./src/contact-id/contract.ts",
       "default": "./dist/contact-id/contract.js",
       "import": "./dist/contact-id/contract.js",
       "node": "./dist/contact-id/contract.js",
       "types": "./src/contact-id/contract.ts"
     },
     "./contact-id/schema": {
+      "@bondery/source": "./src/contact-id/schema.ts",
+      "development": "./src/contact-id/schema.ts",
       "default": "./dist/contact-id/schema.js",
       "import": "./dist/contact-id/schema.js",
       "node": "./dist/contact-id/schema.js",
       "types": "./src/contact-id/schema.ts"
     },
     "./contact-id/types": {
+      "@bondery/source": "./src/contact-id/types.ts",
+      "development": "./src/contact-id/types.ts",
       "default": "./dist/contact-id/types.js",
       "import": "./dist/contact-id/types.js",
       "node": "./dist/contact-id/types.js",
       "types": "./src/contact-id/types.ts"
     },
     "./contracts.assertions": {
+      "@bondery/source": "./src/contracts.assertions.ts",
+      "development": "./src/contracts.assertions.ts",
       "default": "./dist/contracts.assertions.js",
       "import": "./dist/contracts.assertions.js",
       "node": "./dist/contracts.assertions.js",
       "types": "./src/contracts.assertions.ts"
     },
     "./entities/_shared/contract": {
+      "@bondery/source": "./src/entities/_shared/contract.ts",
+      "development": "./src/entities/_shared/contract.ts",
       "default": "./dist/entities/_shared/contract.js",
       "import": "./dist/entities/_shared/contract.js",
       "node": "./dist/entities/_shared/contract.js",
       "types": "./src/entities/_shared/contract.ts"
     },
     "./entities/_shared/schema": {
+      "@bondery/source": "./src/entities/_shared/schema.ts",
+      "development": "./src/entities/_shared/schema.ts",
       "default": "./dist/entities/_shared/schema.js",
       "import": "./dist/entities/_shared/schema.js",
       "node": "./dist/entities/_shared/schema.js",
       "types": "./src/entities/_shared/schema.ts"
     },
     "./entities/_shared/types": {
+      "@bondery/source": "./src/entities/_shared/types.ts",
+      "development": "./src/entities/_shared/types.ts",
       "default": "./dist/entities/_shared/types.js",
       "import": "./dist/entities/_shared/types.js",
       "node": "./dist/entities/_shared/types.js",
       "types": "./src/entities/_shared/types.ts"
     },
     "./entities/activity/contract": {
+      "@bondery/source": "./src/entities/activity/contract.ts",
+      "development": "./src/entities/activity/contract.ts",
       "default": "./dist/entities/activity/contract.js",
       "import": "./dist/entities/activity/contract.js",
       "node": "./dist/entities/activity/contract.js",
       "types": "./src/entities/activity/contract.ts"
     },
     "./entities/activity/schema": {
+      "@bondery/source": "./src/entities/activity/schema.ts",
+      "development": "./src/entities/activity/schema.ts",
       "default": "./dist/entities/activity/schema.js",
       "import": "./dist/entities/activity/schema.js",
       "node": "./dist/entities/activity/schema.js",
       "types": "./src/entities/activity/schema.ts"
     },
     "./entities/activity/types": {
+      "@bondery/source": "./src/entities/activity/types.ts",
+      "development": "./src/entities/activity/types.ts",
       "default": "./dist/entities/activity/types.js",
       "import": "./dist/entities/activity/types.js",
       "node": "./dist/entities/activity/types.js",
       "types": "./src/entities/activity/types.ts"
     },
     "./entities/address/contract": {
+      "@bondery/source": "./src/entities/address/contract.ts",
+      "development": "./src/entities/address/contract.ts",
       "default": "./dist/entities/address/contract.js",
       "import": "./dist/entities/address/contract.js",
       "node": "./dist/entities/address/contract.js",
       "types": "./src/entities/address/contract.ts"
     },
     "./entities/address/schema": {
+      "@bondery/source": "./src/entities/address/schema.ts",
+      "development": "./src/entities/address/schema.ts",
       "default": "./dist/entities/address/schema.js",
       "import": "./dist/entities/address/schema.js",
       "node": "./dist/entities/address/schema.js",
       "types": "./src/entities/address/schema.ts"
     },
     "./entities/address/types": {
+      "@bondery/source": "./src/entities/address/types.ts",
+      "development": "./src/entities/address/types.ts",
       "default": "./dist/entities/address/types.js",
       "import": "./dist/entities/address/types.js",
       "node": "./dist/entities/address/types.js",
       "types": "./src/entities/address/types.ts"
     },
     "./entities/api-keys/contract": {
+      "@bondery/source": "./src/entities/api-keys/contract.ts",
+      "development": "./src/entities/api-keys/contract.ts",
       "default": "./dist/entities/api-keys/contract.js",
       "import": "./dist/entities/api-keys/contract.js",
       "node": "./dist/entities/api-keys/contract.js",
       "types": "./src/entities/api-keys/contract.ts"
     },
     "./entities/api-keys/schema": {
+      "@bondery/source": "./src/entities/api-keys/schema.ts",
+      "development": "./src/entities/api-keys/schema.ts",
       "default": "./dist/entities/api-keys/schema.js",
       "import": "./dist/entities/api-keys/schema.js",
       "node": "./dist/entities/api-keys/schema.js",
       "types": "./src/entities/api-keys/schema.ts"
     },
     "./entities/api-keys/types": {
+      "@bondery/source": "./src/entities/api-keys/types.ts",
+      "development": "./src/entities/api-keys/types.ts",
       "default": "./dist/entities/api-keys/types.js",
       "import": "./dist/entities/api-keys/types.js",
       "node": "./dist/entities/api-keys/types.js",
       "types": "./src/entities/api-keys/types.ts"
     },
     "./entities/api/contract": {
+      "@bondery/source": "./src/entities/api/contract.ts",
+      "development": "./src/entities/api/contract.ts",
       "default": "./dist/entities/api/contract.js",
       "import": "./dist/entities/api/contract.js",
       "node": "./dist/entities/api/contract.js",
       "types": "./src/entities/api/contract.ts"
     },
     "./entities/api/schema": {
+      "@bondery/source": "./src/entities/api/schema.ts",
+      "development": "./src/entities/api/schema.ts",
       "default": "./dist/entities/api/schema.js",
       "import": "./dist/entities/api/schema.js",
       "node": "./dist/entities/api/schema.js",
       "types": "./src/entities/api/schema.ts"
     },
     "./entities/api/types": {
+      "@bondery/source": "./src/entities/api/types.ts",
+      "development": "./src/entities/api/types.ts",
       "default": "./dist/entities/api/types.js",
       "import": "./dist/entities/api/types.js",
       "node": "./dist/entities/api/types.js",
       "types": "./src/entities/api/types.ts"
     },
+    "./entities/carddav/contract": {
+      "@bondery/source": "./src/entities/carddav/contract.ts",
+      "development": "./src/entities/carddav/contract.ts",
+      "default": "./dist/entities/carddav/contract.js",
+      "import": "./dist/entities/carddav/contract.js",
+      "node": "./dist/entities/carddav/contract.js",
+      "types": "./src/entities/carddav/contract.ts"
+    },
+    "./entities/carddav/schema": {
+      "@bondery/source": "./src/entities/carddav/schema.ts",
+      "development": "./src/entities/carddav/schema.ts",
+      "default": "./dist/entities/carddav/schema.js",
+      "import": "./dist/entities/carddav/schema.js",
+      "node": "./dist/entities/carddav/schema.js",
+      "types": "./src/entities/carddav/schema.ts"
+    },
+    "./entities/carddav/types": {
+      "@bondery/source": "./src/entities/carddav/types.ts",
+      "development": "./src/entities/carddav/types.ts",
+      "default": "./dist/entities/carddav/types.js",
+      "import": "./dist/entities/carddav/types.js",
+      "node": "./dist/entities/carddav/types.js",
+      "types": "./src/entities/carddav/types.ts"
+    },
+    "./entities/channel-types.test": {
+      "@bondery/source": "./src/entities/channel-types.test.ts",
+      "development": "./src/entities/channel-types.test.ts",
+      "default": "./dist/entities/channel-types.test.js",
+      "import": "./dist/entities/channel-types.test.js",
+      "node": "./dist/entities/channel-types.test.js",
+      "types": "./src/entities/channel-types.test.ts"
+    },
     "./entities/channels/contract": {
+      "@bondery/source": "./src/entities/channels/contract.ts",
+      "development": "./src/entities/channels/contract.ts",
       "default": "./dist/entities/channels/contract.js",
       "import": "./dist/entities/channels/contract.js",
       "node": "./dist/entities/channels/contract.js",
       "types": "./src/entities/channels/contract.ts"
     },
     "./entities/channels/schema": {
+      "@bondery/source": "./src/entities/channels/schema.ts",
+      "development": "./src/entities/channels/schema.ts",
       "default": "./dist/entities/channels/schema.js",
       "import": "./dist/entities/channels/schema.js",
       "node": "./dist/entities/channels/schema.js",
       "types": "./src/entities/channels/schema.ts"
     },
     "./entities/channels/types": {
+      "@bondery/source": "./src/entities/channels/types.ts",
+      "development": "./src/entities/channels/types.ts",
       "default": "./dist/entities/channels/types.js",
       "import": "./dist/entities/channels/types.js",
       "node": "./dist/entities/channels/types.js",
       "types": "./src/entities/channels/types.ts"
     },
     "./entities/chat/contract": {
+      "@bondery/source": "./src/entities/chat/contract.ts",
+      "development": "./src/entities/chat/contract.ts",
       "default": "./dist/entities/chat/contract.js",
       "import": "./dist/entities/chat/contract.js",
       "node": "./dist/entities/chat/contract.js",
       "types": "./src/entities/chat/contract.ts"
     },
     "./entities/chat/schema": {
+      "@bondery/source": "./src/entities/chat/schema.ts",
+      "development": "./src/entities/chat/schema.ts",
       "default": "./dist/entities/chat/schema.js",
       "import": "./dist/entities/chat/schema.js",
       "node": "./dist/entities/chat/schema.js",
       "types": "./src/entities/chat/schema.ts"
     },
     "./entities/chat/types": {
+      "@bondery/source": "./src/entities/chat/types.ts",
+      "development": "./src/entities/chat/types.ts",
       "default": "./dist/entities/chat/types.js",
       "import": "./dist/entities/chat/types.js",
       "node": "./dist/entities/chat/types.js",
       "types": "./src/entities/chat/types.ts"
     },
     "./entities/contact/contract": {
+      "@bondery/source": "./src/entities/contact/contract.ts",
+      "development": "./src/entities/contact/contract.ts",
       "default": "./dist/entities/contact/contract.js",
       "import": "./dist/entities/contact/contract.js",
       "node": "./dist/entities/contact/contract.js",
       "types": "./src/entities/contact/contract.ts"
     },
     "./entities/contact/enrich-schema": {
+      "@bondery/source": "./src/entities/contact/enrich-schema.ts",
+      "development": "./src/entities/contact/enrich-schema.ts",
       "default": "./dist/entities/contact/enrich-schema.js",
       "import": "./dist/entities/contact/enrich-schema.js",
       "node": "./dist/entities/contact/enrich-schema.js",
       "types": "./src/entities/contact/enrich-schema.ts"
     },
     "./entities/contact/list-schema": {
+      "@bondery/source": "./src/entities/contact/list-schema.ts",
+      "development": "./src/entities/contact/list-schema.ts",
       "default": "./dist/entities/contact/list-schema.js",
       "import": "./dist/entities/contact/list-schema.js",
       "node": "./dist/entities/contact/list-schema.js",
       "types": "./src/entities/contact/list-schema.ts"
     },
     "./entities/contact/relationship-graph-schema": {
+      "@bondery/source": "./src/entities/contact/relationship-graph-schema.ts",
+      "development": "./src/entities/contact/relationship-graph-schema.ts",
       "default": "./dist/entities/contact/relationship-graph-schema.js",
       "import": "./dist/entities/contact/relationship-graph-schema.js",
       "node": "./dist/entities/contact/relationship-graph-schema.js",
       "types": "./src/entities/contact/relationship-graph-schema.ts"
     },
     "./entities/contact/schema": {
+      "@bondery/source": "./src/entities/contact/schema.ts",
+      "development": "./src/entities/contact/schema.ts",
       "default": "./dist/entities/contact/schema.js",
       "import": "./dist/entities/contact/schema.js",
       "node": "./dist/entities/contact/schema.js",
       "types": "./src/entities/contact/schema.ts"
     },
     "./entities/contact/share-schema": {
+      "@bondery/source": "./src/entities/contact/share-schema.ts",
+      "development": "./src/entities/contact/share-schema.ts",
       "default": "./dist/entities/contact/share-schema.js",
       "import": "./dist/entities/contact/share-schema.js",
       "node": "./dist/entities/contact/share-schema.js",
       "types": "./src/entities/contact/share-schema.ts"
     },
     "./entities/contact/types": {
+      "@bondery/source": "./src/entities/contact/types.ts",
+      "development": "./src/entities/contact/types.ts",
       "default": "./dist/entities/contact/types.js",
       "import": "./dist/entities/contact/types.js",
       "node": "./dist/entities/contact/types.js",
       "types": "./src/entities/contact/types.ts"
     },
     "./entities/export/contract": {
+      "@bondery/source": "./src/entities/export/contract.ts",
+      "development": "./src/entities/export/contract.ts",
       "default": "./dist/entities/export/contract.js",
       "import": "./dist/entities/export/contract.js",
       "node": "./dist/entities/export/contract.js",
       "types": "./src/entities/export/contract.ts"
     },
     "./entities/export/schema": {
+      "@bondery/source": "./src/entities/export/schema.ts",
+      "development": "./src/entities/export/schema.ts",
       "default": "./dist/entities/export/schema.js",
       "import": "./dist/entities/export/schema.js",
       "node": "./dist/entities/export/schema.js",
       "types": "./src/entities/export/schema.ts"
     },
     "./entities/export/types": {
+      "@bondery/source": "./src/entities/export/types.ts",
+      "development": "./src/entities/export/types.ts",
       "default": "./dist/entities/export/types.js",
       "import": "./dist/entities/export/types.js",
       "node": "./dist/entities/export/types.js",
       "types": "./src/entities/export/types.ts"
     },
     "./entities/group/contract": {
+      "@bondery/source": "./src/entities/group/contract.ts",
+      "development": "./src/entities/group/contract.ts",
       "default": "./dist/entities/group/contract.js",
       "import": "./dist/entities/group/contract.js",
       "node": "./dist/entities/group/contract.js",
       "types": "./src/entities/group/contract.ts"
     },
     "./entities/group/schema": {
+      "@bondery/source": "./src/entities/group/schema.ts",
+      "development": "./src/entities/group/schema.ts",
       "default": "./dist/entities/group/schema.js",
       "import": "./dist/entities/group/schema.js",
       "node": "./dist/entities/group/schema.js",
       "types": "./src/entities/group/schema.ts"
     },
     "./entities/group/types": {
+      "@bondery/source": "./src/entities/group/types.ts",
+      "development": "./src/entities/group/types.ts",
       "default": "./dist/entities/group/types.js",
       "import": "./dist/entities/group/types.js",
       "node": "./dist/entities/group/types.js",
       "types": "./src/entities/group/types.ts"
     },
     "./entities/import/contract": {
+      "@bondery/source": "./src/entities/import/contract.ts",
+      "development": "./src/entities/import/contract.ts",
       "default": "./dist/entities/import/contract.js",
       "import": "./dist/entities/import/contract.js",
       "node": "./dist/entities/import/contract.js",
       "types": "./src/entities/import/contract.ts"
     },
     "./entities/import/schema": {
+      "@bondery/source": "./src/entities/import/schema.ts",
+      "development": "./src/entities/import/schema.ts",
       "default": "./dist/entities/import/schema.js",
       "import": "./dist/entities/import/schema.js",
       "node": "./dist/entities/import/schema.js",
       "types": "./src/entities/import/schema.ts"
     },
     "./entities/import/types": {
+      "@bondery/source": "./src/entities/import/types.ts",
+      "development": "./src/entities/import/types.ts",
       "default": "./dist/entities/import/types.js",
       "import": "./dist/entities/import/types.js",
       "node": "./dist/entities/import/types.js",
       "types": "./src/entities/import/types.ts"
     },
+    "./entities/import/vcard-source": {
+      "@bondery/source": "./src/entities/import/vcard-source.ts",
+      "development": "./src/entities/import/vcard-source.ts",
+      "default": "./dist/entities/import/vcard-source.js",
+      "import": "./dist/entities/import/vcard-source.js",
+      "node": "./dist/entities/import/vcard-source.js",
+      "types": "./src/entities/import/vcard-source.ts"
+    },
     "./entities/important-date/contract": {
+      "@bondery/source": "./src/entities/important-date/contract.ts",
+      "development": "./src/entities/important-date/contract.ts",
       "default": "./dist/entities/important-date/contract.js",
       "import": "./dist/entities/important-date/contract.js",
       "node": "./dist/entities/important-date/contract.js",
       "types": "./src/entities/important-date/contract.ts"
     },
     "./entities/important-date/schema": {
+      "@bondery/source": "./src/entities/important-date/schema.ts",
+      "development": "./src/entities/important-date/schema.ts",
       "default": "./dist/entities/important-date/schema.js",
       "import": "./dist/entities/important-date/schema.js",
       "node": "./dist/entities/important-date/schema.js",
       "types": "./src/entities/important-date/schema.ts"
     },
     "./entities/important-date/types": {
+      "@bondery/source": "./src/entities/important-date/types.ts",
+      "development": "./src/entities/important-date/types.ts",
       "default": "./dist/entities/important-date/types.js",
       "import": "./dist/entities/important-date/types.js",
       "node": "./dist/entities/important-date/types.js",
       "types": "./src/entities/important-date/types.ts"
     },
     "./entities/mcp-consents/contract": {
+      "@bondery/source": "./src/entities/mcp-consents/contract.ts",
+      "development": "./src/entities/mcp-consents/contract.ts",
       "default": "./dist/entities/mcp-consents/contract.js",
       "import": "./dist/entities/mcp-consents/contract.js",
       "node": "./dist/entities/mcp-consents/contract.js",
       "types": "./src/entities/mcp-consents/contract.ts"
     },
     "./entities/mcp-consents/schema": {
+      "@bondery/source": "./src/entities/mcp-consents/schema.ts",
+      "development": "./src/entities/mcp-consents/schema.ts",
       "default": "./dist/entities/mcp-consents/schema.js",
       "import": "./dist/entities/mcp-consents/schema.js",
       "node": "./dist/entities/mcp-consents/schema.js",
       "types": "./src/entities/mcp-consents/schema.ts"
     },
     "./entities/mcp-consents/types": {
+      "@bondery/source": "./src/entities/mcp-consents/types.ts",
+      "development": "./src/entities/mcp-consents/types.ts",
       "default": "./dist/entities/mcp-consents/types.js",
       "import": "./dist/entities/mcp-consents/types.js",
       "node": "./dist/entities/mcp-consents/types.js",
       "types": "./src/entities/mcp-consents/types.ts"
     },
     "./entities/merge/contract": {
+      "@bondery/source": "./src/entities/merge/contract.ts",
+      "development": "./src/entities/merge/contract.ts",
       "default": "./dist/entities/merge/contract.js",
       "import": "./dist/entities/merge/contract.js",
       "node": "./dist/entities/merge/contract.js",
       "types": "./src/entities/merge/contract.ts"
     },
     "./entities/merge/schema": {
+      "@bondery/source": "./src/entities/merge/schema.ts",
+      "development": "./src/entities/merge/schema.ts",
       "default": "./dist/entities/merge/schema.js",
       "import": "./dist/entities/merge/schema.js",
       "node": "./dist/entities/merge/schema.js",
       "types": "./src/entities/merge/schema.ts"
     },
     "./entities/merge/types": {
+      "@bondery/source": "./src/entities/merge/types.ts",
+      "development": "./src/entities/merge/types.ts",
       "default": "./dist/entities/merge/types.js",
       "import": "./dist/entities/merge/types.js",
       "node": "./dist/entities/merge/types.js",
       "types": "./src/entities/merge/types.ts"
     },
     "./entities/notes/contract": {
+      "@bondery/source": "./src/entities/notes/contract.ts",
+      "development": "./src/entities/notes/contract.ts",
       "default": "./dist/entities/notes/contract.js",
       "import": "./dist/entities/notes/contract.js",
       "node": "./dist/entities/notes/contract.js",
       "types": "./src/entities/notes/contract.ts"
     },
     "./entities/notes/schema": {
+      "@bondery/source": "./src/entities/notes/schema.ts",
+      "development": "./src/entities/notes/schema.ts",
       "default": "./dist/entities/notes/schema.js",
       "import": "./dist/entities/notes/schema.js",
       "node": "./dist/entities/notes/schema.js",
       "types": "./src/entities/notes/schema.ts"
     },
     "./entities/notes/types": {
+      "@bondery/source": "./src/entities/notes/types.ts",
+      "development": "./src/entities/notes/types.ts",
       "default": "./dist/entities/notes/types.js",
       "import": "./dist/entities/notes/types.js",
       "node": "./dist/entities/notes/types.js",
       "types": "./src/entities/notes/types.ts"
     },
     "./entities/reminder/contract": {
+      "@bondery/source": "./src/entities/reminder/contract.ts",
+      "development": "./src/entities/reminder/contract.ts",
       "default": "./dist/entities/reminder/contract.js",
       "import": "./dist/entities/reminder/contract.js",
       "node": "./dist/entities/reminder/contract.js",
       "types": "./src/entities/reminder/contract.ts"
     },
     "./entities/reminder/schema": {
+      "@bondery/source": "./src/entities/reminder/schema.ts",
+      "development": "./src/entities/reminder/schema.ts",
       "default": "./dist/entities/reminder/schema.js",
       "import": "./dist/entities/reminder/schema.js",
       "node": "./dist/entities/reminder/schema.js",
       "types": "./src/entities/reminder/schema.ts"
     },
     "./entities/reminder/types": {
+      "@bondery/source": "./src/entities/reminder/types.ts",
+      "development": "./src/entities/reminder/types.ts",
       "default": "./dist/entities/reminder/types.js",
       "import": "./dist/entities/reminder/types.js",
       "node": "./dist/entities/reminder/types.js",
       "types": "./src/entities/reminder/types.ts"
     },
     "./entities/session/contract": {
+      "@bondery/source": "./src/entities/session/contract.ts",
+      "development": "./src/entities/session/contract.ts",
       "default": "./dist/entities/session/contract.js",
       "import": "./dist/entities/session/contract.js",
       "node": "./dist/entities/session/contract.js",
       "types": "./src/entities/session/contract.ts"
     },
     "./entities/session/schema": {
+      "@bondery/source": "./src/entities/session/schema.ts",
+      "development": "./src/entities/session/schema.ts",
       "default": "./dist/entities/session/schema.js",
       "import": "./dist/entities/session/schema.js",
       "node": "./dist/entities/session/schema.js",
       "types": "./src/entities/session/schema.ts"
     },
     "./entities/session/types": {
+      "@bondery/source": "./src/entities/session/types.ts",
+      "development": "./src/entities/session/types.ts",
       "default": "./dist/entities/session/types.js",
       "import": "./dist/entities/session/types.js",
       "node": "./dist/entities/session/types.js",
       "types": "./src/entities/session/types.ts"
     },
     "./entities/settings/contract": {
+      "@bondery/source": "./src/entities/settings/contract.ts",
+      "development": "./src/entities/settings/contract.ts",
       "default": "./dist/entities/settings/contract.js",
       "import": "./dist/entities/settings/contract.js",
       "node": "./dist/entities/settings/contract.js",
       "types": "./src/entities/settings/contract.ts"
     },
     "./entities/settings/schema": {
+      "@bondery/source": "./src/entities/settings/schema.ts",
+      "development": "./src/entities/settings/schema.ts",
       "default": "./dist/entities/settings/schema.js",
       "import": "./dist/entities/settings/schema.js",
       "node": "./dist/entities/settings/schema.js",
       "types": "./src/entities/settings/schema.ts"
     },
     "./entities/settings/types": {
+      "@bondery/source": "./src/entities/settings/types.ts",
+      "development": "./src/entities/settings/types.ts",
       "default": "./dist/entities/settings/types.js",
       "import": "./dist/entities/settings/types.js",
       "node": "./dist/entities/settings/types.js",
       "types": "./src/entities/settings/types.ts"
     },
     "./entities/social/contract": {
+      "@bondery/source": "./src/entities/social/contract.ts",
+      "development": "./src/entities/social/contract.ts",
       "default": "./dist/entities/social/contract.js",
       "import": "./dist/entities/social/contract.js",
       "node": "./dist/entities/social/contract.js",
       "types": "./src/entities/social/contract.ts"
     },
     "./entities/social/schema": {
+      "@bondery/source": "./src/entities/social/schema.ts",
+      "development": "./src/entities/social/schema.ts",
       "default": "./dist/entities/social/schema.js",
       "import": "./dist/entities/social/schema.js",
       "node": "./dist/entities/social/schema.js",
       "types": "./src/entities/social/schema.ts"
     },
     "./entities/social/types": {
+      "@bondery/source": "./src/entities/social/types.ts",
+      "development": "./src/entities/social/types.ts",
       "default": "./dist/entities/social/types.js",
       "import": "./dist/entities/social/types.js",
       "node": "./dist/entities/social/types.js",
       "types": "./src/entities/social/types.ts"
     },
     "./entities/step-up/schema": {
+      "@bondery/source": "./src/entities/step-up/schema.ts",
+      "development": "./src/entities/step-up/schema.ts",
       "default": "./dist/entities/step-up/schema.js",
       "import": "./dist/entities/step-up/schema.js",
       "node": "./dist/entities/step-up/schema.js",
       "types": "./src/entities/step-up/schema.ts"
     },
     "./entities/step-up/types": {
+      "@bondery/source": "./src/entities/step-up/types.ts",
+      "development": "./src/entities/step-up/types.ts",
       "default": "./dist/entities/step-up/types.js",
       "import": "./dist/entities/step-up/types.js",
       "node": "./dist/entities/step-up/types.js",
       "types": "./src/entities/step-up/types.ts"
     },
     "./entities/subscription/contract": {
+      "@bondery/source": "./src/entities/subscription/contract.ts",
+      "development": "./src/entities/subscription/contract.ts",
       "default": "./dist/entities/subscription/contract.js",
       "import": "./dist/entities/subscription/contract.js",
       "node": "./dist/entities/subscription/contract.js",
       "types": "./src/entities/subscription/contract.ts"
     },
     "./entities/subscription/schema": {
+      "@bondery/source": "./src/entities/subscription/schema.ts",
+      "development": "./src/entities/subscription/schema.ts",
       "default": "./dist/entities/subscription/schema.js",
       "import": "./dist/entities/subscription/schema.js",
       "node": "./dist/entities/subscription/schema.js",
       "types": "./src/entities/subscription/schema.ts"
     },
     "./entities/subscription/types": {
+      "@bondery/source": "./src/entities/subscription/types.ts",
+      "development": "./src/entities/subscription/types.ts",
       "default": "./dist/entities/subscription/types.js",
       "import": "./dist/entities/subscription/types.js",
       "node": "./dist/entities/subscription/types.js",
       "types": "./src/entities/subscription/types.ts"
     },
     "./entities/tag/contract": {
+      "@bondery/source": "./src/entities/tag/contract.ts",
+      "development": "./src/entities/tag/contract.ts",
       "default": "./dist/entities/tag/contract.js",
       "import": "./dist/entities/tag/contract.js",
       "node": "./dist/entities/tag/contract.js",
       "types": "./src/entities/tag/contract.ts"
     },
     "./entities/tag/schema": {
+      "@bondery/source": "./src/entities/tag/schema.ts",
+      "development": "./src/entities/tag/schema.ts",
       "default": "./dist/entities/tag/schema.js",
       "import": "./dist/entities/tag/schema.js",
       "node": "./dist/entities/tag/schema.js",
       "types": "./src/entities/tag/schema.ts"
     },
     "./entities/tag/types": {
+      "@bondery/source": "./src/entities/tag/types.ts",
+      "development": "./src/entities/tag/types.ts",
       "default": "./dist/entities/tag/types.js",
       "import": "./dist/entities/tag/types.js",
       "node": "./dist/entities/tag/types.js",
       "types": "./src/entities/tag/types.ts"
     },
     "./errors/agent-messages": {
+      "@bondery/source": "./src/errors/agent-messages.ts",
+      "development": "./src/errors/agent-messages.ts",
       "default": "./dist/errors/agent-messages.js",
       "import": "./dist/errors/agent-messages.js",
       "node": "./dist/errors/agent-messages.js",
       "types": "./src/errors/agent-messages.ts"
     },
     "./errors/api-error-codes.generated": {
+      "@bondery/source": "./src/errors/api-error-codes.generated.ts",
+      "development": "./src/errors/api-error-codes.generated.ts",
       "default": "./dist/errors/api-error-codes.generated.js",
       "import": "./dist/errors/api-error-codes.generated.js",
       "node": "./dist/errors/api-error-codes.generated.js",
       "types": "./src/errors/api-error-codes.generated.ts"
     },
     "./errors/api-error-response/contract": {
+      "@bondery/source": "./src/errors/api-error-response/contract.ts",
+      "development": "./src/errors/api-error-response/contract.ts",
       "default": "./dist/errors/api-error-response/contract.js",
       "import": "./dist/errors/api-error-response/contract.js",
       "node": "./dist/errors/api-error-response/contract.js",
       "types": "./src/errors/api-error-response/contract.ts"
     },
     "./errors/api-error-response/schema": {
+      "@bondery/source": "./src/errors/api-error-response/schema.ts",
+      "development": "./src/errors/api-error-response/schema.ts",
       "default": "./dist/errors/api-error-response/schema.js",
       "import": "./dist/errors/api-error-response/schema.js",
       "node": "./dist/errors/api-error-response/schema.js",
       "types": "./src/errors/api-error-response/schema.ts"
     },
     "./errors/api-error-response/types": {
+      "@bondery/source": "./src/errors/api-error-response/types.ts",
+      "development": "./src/errors/api-error-response/types.ts",
       "default": "./dist/errors/api-error-response/types.js",
       "import": "./dist/errors/api-error-response/types.js",
       "node": "./dist/errors/api-error-response/types.js",
       "types": "./src/errors/api-error-response/types.ts"
     },
     "./errors/api-error-types": {
+      "@bondery/source": "./src/errors/api-error-types.ts",
+      "development": "./src/errors/api-error-types.ts",
       "default": "./dist/errors/api-error-types.js",
       "import": "./dist/errors/api-error-types.js",
       "node": "./dist/errors/api-error-types.js",
       "types": "./src/errors/api-error-types.ts"
     },
+    "./features/constants": {
+      "@bondery/source": "./src/features/constants.ts",
+      "development": "./src/features/constants.ts",
+      "default": "./dist/features/constants.js",
+      "import": "./dist/features/constants.js",
+      "node": "./dist/features/constants.js",
+      "types": "./src/features/constants.ts"
+    },
+    "./features/features.contract": {
+      "@bondery/source": "./src/features/features.contract.ts",
+      "development": "./src/features/features.contract.ts",
+      "default": "./dist/features/features.contract.js",
+      "import": "./dist/features/features.contract.js",
+      "node": "./dist/features/features.contract.js",
+      "types": "./src/features/features.contract.ts"
+    },
+    "./features/schema": {
+      "@bondery/source": "./src/features/schema.ts",
+      "development": "./src/features/schema.ts",
+      "default": "./dist/features/schema.js",
+      "import": "./dist/features/schema.js",
+      "node": "./dist/features/schema.js",
+      "types": "./src/features/schema.ts"
+    },
+    "./features/types": {
+      "@bondery/source": "./src/features/types.ts",
+      "development": "./src/features/types.ts",
+      "default": "./dist/features/types.js",
+      "import": "./dist/features/types.js",
+      "node": "./dist/features/types.js",
+      "types": "./src/features/types.ts"
+    },
     "./format": {
+      "@bondery/source": "./src/format.ts",
+      "development": "./src/format.ts",
       "default": "./dist/format.js",
       "import": "./dist/format.js",
       "node": "./dist/format.js",
       "types": "./src/format.ts"
     },
     "./geocode/client": {
+      "@bondery/source": "./src/geocode/client.ts",
+      "development": "./src/geocode/client.ts",
       "default": "./dist/geocode/client.js",
       "import": "./dist/geocode/client.js",
       "node": "./dist/geocode/client.js",
       "types": "./src/geocode/client.ts"
     },
     "./geocode/contract": {
+      "@bondery/source": "./src/geocode/contract.ts",
+      "development": "./src/geocode/contract.ts",
       "default": "./dist/geocode/contract.js",
       "import": "./dist/geocode/contract.js",
       "node": "./dist/geocode/contract.js",
       "types": "./src/geocode/contract.ts"
     },
     "./geocode/schema": {
+      "@bondery/source": "./src/geocode/schema.ts",
+      "development": "./src/geocode/schema.ts",
       "default": "./dist/geocode/schema.js",
       "import": "./dist/geocode/schema.js",
       "node": "./dist/geocode/schema.js",
       "types": "./src/geocode/schema.ts"
     },
     "./geocode/types": {
+      "@bondery/source": "./src/geocode/types.ts",
+      "development": "./src/geocode/types.ts",
       "default": "./dist/geocode/types.js",
       "import": "./dist/geocode/types.js",
       "node": "./dist/geocode/types.js",
       "types": "./src/geocode/types.ts"
     },
     "./health/schema": {
+      "@bondery/source": "./src/health/schema.ts",
+      "development": "./src/health/schema.ts",
       "default": "./dist/health/schema.js",
       "import": "./dist/health/schema.js",
       "node": "./dist/health/schema.js",
       "types": "./src/health/schema.ts"
     },
     "./http/contract": {
+      "@bondery/source": "./src/http/contract.ts",
+      "development": "./src/http/contract.ts",
       "default": "./dist/http/contract.js",
       "import": "./dist/http/contract.js",
       "node": "./dist/http/contract.js",
       "types": "./src/http/contract.ts"
     },
     "./http/ids/schema": {
+      "@bondery/source": "./src/http/ids/schema.ts",
+      "development": "./src/http/ids/schema.ts",
       "default": "./dist/http/ids/schema.js",
       "import": "./dist/http/ids/schema.js",
       "node": "./dist/http/ids/schema.js",
       "types": "./src/http/ids/schema.ts"
     },
     "./http/responses": {
+      "@bondery/source": "./src/http/responses.ts",
+      "development": "./src/http/responses.ts",
       "default": "./dist/http/responses.js",
       "import": "./dist/http/responses.js",
       "node": "./dist/http/responses.js",
       "types": "./src/http/responses.ts"
     },
     "./http/schema": {
+      "@bondery/source": "./src/http/schema.ts",
+      "development": "./src/http/schema.ts",
       "default": "./dist/http/schema.js",
       "import": "./dist/http/schema.js",
       "node": "./dist/http/schema.js",
       "types": "./src/http/schema.ts"
     },
     "./http/types": {
+      "@bondery/source": "./src/http/types.ts",
+      "development": "./src/http/types.ts",
       "default": "./dist/http/types.js",
       "import": "./dist/http/types.js",
       "node": "./dist/http/types.js",
       "types": "./src/http/types.ts"
     },
     "./internal/type-equality": {
+      "@bondery/source": "./src/internal/type-equality.ts",
+      "development": "./src/internal/type-equality.ts",
       "default": "./dist/internal/type-equality.js",
       "import": "./dist/internal/type-equality.js",
       "node": "./dist/internal/type-equality.js",
       "types": "./src/internal/type-equality.ts"
     },
     "./locale/intl-format": {
+      "@bondery/source": "./src/locale/intl-format.ts",
+      "development": "./src/locale/intl-format.ts",
       "default": "./dist/locale/intl-format.js",
       "import": "./dist/locale/intl-format.js",
       "node": "./dist/locale/intl-format.js",
       "types": "./src/locale/intl-format.ts"
     },
     "./locale/intl-format.test": {
+      "@bondery/source": "./src/locale/intl-format.test.ts",
+      "development": "./src/locale/intl-format.test.ts",
       "default": "./dist/locale/intl-format.test.js",
       "import": "./dist/locale/intl-format.test.js",
       "node": "./dist/locale/intl-format.test.js",
       "types": "./src/locale/intl-format.test.ts"
     },
     "./locale/supported-locale/contract": {
+      "@bondery/source": "./src/locale/supported-locale/contract.ts",
+      "development": "./src/locale/supported-locale/contract.ts",
       "default": "./dist/locale/supported-locale/contract.js",
       "import": "./dist/locale/supported-locale/contract.js",
       "node": "./dist/locale/supported-locale/contract.js",
       "types": "./src/locale/supported-locale/contract.ts"
     },
     "./locale/supported-locale/schema": {
+      "@bondery/source": "./src/locale/supported-locale/schema.ts",
+      "development": "./src/locale/supported-locale/schema.ts",
       "default": "./dist/locale/supported-locale/schema.js",
       "import": "./dist/locale/supported-locale/schema.js",
       "node": "./dist/locale/supported-locale/schema.js",
       "types": "./src/locale/supported-locale/schema.ts"
     },
     "./locale/supported-locale/types": {
+      "@bondery/source": "./src/locale/supported-locale/types.ts",
+      "development": "./src/locale/supported-locale/types.ts",
       "default": "./dist/locale/supported-locale/types.js",
       "import": "./dist/locale/supported-locale/types.js",
       "node": "./dist/locale/supported-locale/types.js",
       "types": "./src/locale/supported-locale/types.ts"
     },
     "./oauth-providers/schema": {
+      "@bondery/source": "./src/oauth-providers/schema.ts",
+      "development": "./src/oauth-providers/schema.ts",
       "default": "./dist/oauth-providers/schema.js",
       "import": "./dist/oauth-providers/schema.js",
       "node": "./dist/oauth-providers/schema.js",
       "types": "./src/oauth-providers/schema.ts"
     },
     "./oauth-providers/types": {
+      "@bondery/source": "./src/oauth-providers/types.ts",
+      "development": "./src/oauth-providers/types.ts",
       "default": "./dist/oauth-providers/types.js",
       "import": "./dist/oauth-providers/types.js",
       "node": "./dist/oauth-providers/types.js",
       "types": "./src/oauth-providers/types.ts"
     },
     "./openapi/document-opts": {
+      "@bondery/source": "./src/openapi/document-opts.ts",
+      "development": "./src/openapi/document-opts.ts",
       "default": "./dist/openapi/document-opts.js",
       "import": "./dist/openapi/document-opts.js",
       "node": "./dist/openapi/document-opts.js",
       "types": "./src/openapi/document-opts.ts"
     },
     "./openapi/example-fixtures": {
+      "@bondery/source": "./src/openapi/example-fixtures.ts",
+      "development": "./src/openapi/example-fixtures.ts",
       "default": "./dist/openapi/example-fixtures.js",
       "import": "./dist/openapi/example-fixtures.js",
       "node": "./dist/openapi/example-fixtures.js",
       "types": "./src/openapi/example-fixtures.ts"
     },
     "./openapi/fixtures/entities": {
+      "@bondery/source": "./src/openapi/fixtures/entities.ts",
+      "development": "./src/openapi/fixtures/entities.ts",
       "default": "./dist/openapi/fixtures/entities.js",
       "import": "./dist/openapi/fixtures/entities.js",
       "node": "./dist/openapi/fixtures/entities.js",
       "types": "./src/openapi/fixtures/entities.ts"
     },
     "./openapi/fixtures/errors": {
+      "@bondery/source": "./src/openapi/fixtures/errors.ts",
+      "development": "./src/openapi/fixtures/errors.ts",
       "default": "./dist/openapi/fixtures/errors.js",
       "import": "./dist/openapi/fixtures/errors.js",
       "node": "./dist/openapi/fixtures/errors.js",
       "types": "./src/openapi/fixtures/errors.ts"
     },
     "./openapi/fixtures/primitives": {
+      "@bondery/source": "./src/openapi/fixtures/primitives.ts",
+      "development": "./src/openapi/fixtures/primitives.ts",
       "default": "./dist/openapi/fixtures/primitives.js",
       "import": "./dist/openapi/fixtures/primitives.js",
       "node": "./dist/openapi/fixtures/primitives.js",
       "types": "./src/openapi/fixtures/primitives.ts"
     },
     "./openapi/fixtures/requests": {
+      "@bondery/source": "./src/openapi/fixtures/requests.ts",
+      "development": "./src/openapi/fixtures/requests.ts",
       "default": "./dist/openapi/fixtures/requests.js",
       "import": "./dist/openapi/fixtures/requests.js",
       "node": "./dist/openapi/fixtures/requests.js",
       "types": "./src/openapi/fixtures/requests.ts"
     },
     "./openapi/fixtures/responses": {
+      "@bondery/source": "./src/openapi/fixtures/responses.ts",
+      "development": "./src/openapi/fixtures/responses.ts",
       "default": "./dist/openapi/fixtures/responses.js",
       "import": "./dist/openapi/fixtures/responses.js",
       "node": "./dist/openapi/fixtures/responses.js",
       "types": "./src/openapi/fixtures/responses.ts"
     },
     "./openapi/fixtures/schema-examples": {
+      "@bondery/source": "./src/openapi/fixtures/schema-examples.ts",
+      "development": "./src/openapi/fixtures/schema-examples.ts",
       "default": "./dist/openapi/fixtures/schema-examples.js",
       "import": "./dist/openapi/fixtures/schema-examples.js",
       "node": "./dist/openapi/fixtures/schema-examples.js",
       "types": "./src/openapi/fixtures/schema-examples.ts"
     },
     "./openapi/get-schema-example": {
+      "@bondery/source": "./src/openapi/get-schema-example.ts",
+      "development": "./src/openapi/get-schema-example.ts",
       "default": "./dist/openapi/get-schema-example.js",
       "import": "./dist/openapi/get-schema-example.js",
       "node": "./dist/openapi/get-schema-example.js",
       "types": "./src/openapi/get-schema-example.ts"
     },
     "./openapi/registry": {
+      "@bondery/source": "./src/openapi/registry.ts",
+      "development": "./src/openapi/registry.ts",
       "default": "./dist/openapi/registry.js",
       "import": "./dist/openapi/registry.js",
       "node": "./dist/openapi/registry.js",
       "types": "./src/openapi/registry.ts"
     },
     "./openapi/route-order": {
+      "@bondery/source": "./src/openapi/route-order.ts",
+      "development": "./src/openapi/route-order.ts",
       "default": "./dist/openapi/route-order.js",
       "import": "./dist/openapi/route-order.js",
       "node": "./dist/openapi/route-order.js",
       "types": "./src/openapi/route-order.ts"
     },
     "./openapi/schema-example-registry": {
+      "@bondery/source": "./src/openapi/schema-example-registry.ts",
+      "development": "./src/openapi/schema-example-registry.ts",
       "default": "./dist/openapi/schema-example-registry.js",
       "import": "./dist/openapi/schema-example-registry.js",
       "node": "./dist/openapi/schema-example-registry.js",
       "types": "./src/openapi/schema-example-registry.ts"
     },
     "./primitives/channel/contract": {
+      "@bondery/source": "./src/primitives/channel/contract.ts",
+      "development": "./src/primitives/channel/contract.ts",
       "default": "./dist/primitives/channel/contract.js",
       "import": "./dist/primitives/channel/contract.js",
       "node": "./dist/primitives/channel/contract.js",
       "types": "./src/primitives/channel/contract.ts"
     },
     "./primitives/channel/schema": {
+      "@bondery/source": "./src/primitives/channel/schema.ts",
+      "development": "./src/primitives/channel/schema.ts",
       "default": "./dist/primitives/channel/schema.js",
       "import": "./dist/primitives/channel/schema.js",
       "node": "./dist/primitives/channel/schema.js",
       "types": "./src/primitives/channel/schema.ts"
     },
     "./primitives/channel/types": {
+      "@bondery/source": "./src/primitives/channel/types.ts",
+      "development": "./src/primitives/channel/types.ts",
       "default": "./dist/primitives/channel/types.js",
       "import": "./dist/primitives/channel/types.js",
       "node": "./dist/primitives/channel/types.js",
       "types": "./src/primitives/channel/types.ts"
     },
     "./primitives/color/contract": {
+      "@bondery/source": "./src/primitives/color/contract.ts",
+      "development": "./src/primitives/color/contract.ts",
       "default": "./dist/primitives/color/contract.js",
       "import": "./dist/primitives/color/contract.js",
       "node": "./dist/primitives/color/contract.js",
       "types": "./src/primitives/color/contract.ts"
     },
     "./primitives/color/schema": {
+      "@bondery/source": "./src/primitives/color/schema.ts",
+      "development": "./src/primitives/color/schema.ts",
       "default": "./dist/primitives/color/schema.js",
       "import": "./dist/primitives/color/schema.js",
       "node": "./dist/primitives/color/schema.js",
       "types": "./src/primitives/color/schema.ts"
     },
     "./primitives/color/types": {
+      "@bondery/source": "./src/primitives/color/types.ts",
+      "development": "./src/primitives/color/types.ts",
       "default": "./dist/primitives/color/types.js",
       "import": "./dist/primitives/color/types.js",
       "node": "./dist/primitives/color/types.js",
       "types": "./src/primitives/color/types.ts"
     },
     "./primitives/email/contract": {
+      "@bondery/source": "./src/primitives/email/contract.ts",
+      "development": "./src/primitives/email/contract.ts",
       "default": "./dist/primitives/email/contract.js",
       "import": "./dist/primitives/email/contract.js",
       "node": "./dist/primitives/email/contract.js",
       "types": "./src/primitives/email/contract.ts"
     },
     "./primitives/email/schema": {
+      "@bondery/source": "./src/primitives/email/schema.ts",
+      "development": "./src/primitives/email/schema.ts",
       "default": "./dist/primitives/email/schema.js",
       "import": "./dist/primitives/email/schema.js",
       "node": "./dist/primitives/email/schema.js",
       "types": "./src/primitives/email/schema.ts"
     },
     "./primitives/email/types": {
+      "@bondery/source": "./src/primitives/email/types.ts",
+      "development": "./src/primitives/email/types.ts",
       "default": "./dist/primitives/email/types.js",
       "import": "./dist/primitives/email/types.js",
       "node": "./dist/primitives/email/types.js",
       "types": "./src/primitives/email/types.ts"
     },
     "./runtime-config": {
+      "@bondery/source": "./src/runtime-config.ts",
+      "development": "./src/runtime-config.ts",
       "default": "./dist/runtime-config.js",
       "import": "./dist/runtime-config.js",
       "node": "./dist/runtime-config.js",
       "types": "./src/runtime-config.ts"
     },
     "./runtime-config.contract": {
+      "@bondery/source": "./src/runtime-config.contract.ts",
+      "development": "./src/runtime-config.contract.ts",
       "default": "./dist/runtime-config.contract.js",
       "import": "./dist/runtime-config.contract.js",
       "node": "./dist/runtime-config.contract.js",
       "types": "./src/runtime-config.contract.ts"
     },
     "./runtime-config.types": {
+      "@bondery/source": "./src/runtime-config.types.ts",
+      "development": "./src/runtime-config.types.ts",
       "default": "./dist/runtime-config.types.js",
       "import": "./dist/runtime-config.types.js",
       "node": "./dist/runtime-config.types.js",
       "types": "./src/runtime-config.types.ts"
     },
     "./sync/conflict/contract": {
+      "@bondery/source": "./src/sync/conflict/contract.ts",
+      "development": "./src/sync/conflict/contract.ts",
       "default": "./dist/sync/conflict/contract.js",
       "import": "./dist/sync/conflict/contract.js",
       "node": "./dist/sync/conflict/contract.js",
       "types": "./src/sync/conflict/contract.ts"
     },
     "./sync/conflict/schema": {
+      "@bondery/source": "./src/sync/conflict/schema.ts",
+      "development": "./src/sync/conflict/schema.ts",
       "default": "./dist/sync/conflict/schema.js",
       "import": "./dist/sync/conflict/schema.js",
       "node": "./dist/sync/conflict/schema.js",
       "types": "./src/sync/conflict/schema.ts"
     },
     "./sync/conflict/types": {
+      "@bondery/source": "./src/sync/conflict/types.ts",
+      "development": "./src/sync/conflict/types.ts",
       "default": "./dist/sync/conflict/types.js",
       "import": "./dist/sync/conflict/types.js",
       "node": "./dist/sync/conflict/types.js",
       "types": "./src/sync/conflict/types.ts"
     },
     "./sync/mutations/contract": {
+      "@bondery/source": "./src/sync/mutations/contract.ts",
+      "development": "./src/sync/mutations/contract.ts",
       "default": "./dist/sync/mutations/contract.js",
       "import": "./dist/sync/mutations/contract.js",
       "node": "./dist/sync/mutations/contract.js",
       "types": "./src/sync/mutations/contract.ts"
     },
     "./sync/mutations/schema": {
+      "@bondery/source": "./src/sync/mutations/schema.ts",
+      "development": "./src/sync/mutations/schema.ts",
       "default": "./dist/sync/mutations/schema.js",
       "import": "./dist/sync/mutations/schema.js",
       "node": "./dist/sync/mutations/schema.js",
       "types": "./src/sync/mutations/schema.ts"
     },
     "./sync/mutations/types": {
+      "@bondery/source": "./src/sync/mutations/types.ts",
+      "development": "./src/sync/mutations/types.ts",
       "default": "./dist/sync/mutations/types.js",
       "import": "./dist/sync/mutations/types.js",
       "node": "./dist/sync/mutations/types.js",
       "types": "./src/sync/mutations/types.ts"
     },
     "./sync/protocol": {
+      "@bondery/source": "./src/sync/protocol.ts",
+      "development": "./src/sync/protocol.ts",
       "default": "./dist/sync/protocol.js",
       "import": "./dist/sync/protocol.js",
       "node": "./dist/sync/protocol.js",
       "types": "./src/sync/protocol.ts"
     },
     "./sync/pull/contract": {
+      "@bondery/source": "./src/sync/pull/contract.ts",
+      "development": "./src/sync/pull/contract.ts",
       "default": "./dist/sync/pull/contract.js",
       "import": "./dist/sync/pull/contract.js",
       "node": "./dist/sync/pull/contract.js",
       "types": "./src/sync/pull/contract.ts"
     },
     "./sync/pull/schema": {
+      "@bondery/source": "./src/sync/pull/schema.ts",
+      "development": "./src/sync/pull/schema.ts",
       "default": "./dist/sync/pull/schema.js",
       "import": "./dist/sync/pull/schema.js",
       "node": "./dist/sync/pull/schema.js",
       "types": "./src/sync/pull/schema.ts"
     },
     "./sync/pull/types": {
+      "@bondery/source": "./src/sync/pull/types.ts",
+      "development": "./src/sync/pull/types.ts",
       "default": "./dist/sync/pull/types.js",
       "import": "./dist/sync/pull/types.js",
       "node": "./dist/sync/pull/types.js",
       "types": "./src/sync/pull/types.ts"
     },
     "./sync/push/contract": {
+      "@bondery/source": "./src/sync/push/contract.ts",
+      "development": "./src/sync/push/contract.ts",
       "default": "./dist/sync/push/contract.js",
       "import": "./dist/sync/push/contract.js",
       "node": "./dist/sync/push/contract.js",
       "types": "./src/sync/push/contract.ts"
     },
     "./sync/push/schema": {
+      "@bondery/source": "./src/sync/push/schema.ts",
+      "development": "./src/sync/push/schema.ts",
       "default": "./dist/sync/push/schema.js",
       "import": "./dist/sync/push/schema.js",
       "node": "./dist/sync/push/schema.js",
       "types": "./src/sync/push/schema.ts"
     },
     "./sync/push/types": {
+      "@bondery/source": "./src/sync/push/types.ts",
+      "development": "./src/sync/push/types.ts",
       "default": "./dist/sync/push/types.js",
       "import": "./dist/sync/push/types.js",
       "node": "./dist/sync/push/types.js",
       "types": "./src/sync/push/types.ts"
     },
     "./sync/tables": {
+      "@bondery/source": "./src/sync/tables.ts",
+      "development": "./src/sync/tables.ts",
       "default": "./dist/sync/tables.js",
       "import": "./dist/sync/tables.js",
       "node": "./dist/sync/tables.js",
       "types": "./src/sync/tables.ts"
     },
     "./sync/ws/contract": {
+      "@bondery/source": "./src/sync/ws/contract.ts",
+      "development": "./src/sync/ws/contract.ts",
       "default": "./dist/sync/ws/contract.js",
       "import": "./dist/sync/ws/contract.js",
       "node": "./dist/sync/ws/contract.js",
       "types": "./src/sync/ws/contract.ts"
     },
     "./sync/ws/schema": {
+      "@bondery/source": "./src/sync/ws/schema.ts",
+      "development": "./src/sync/ws/schema.ts",
       "default": "./dist/sync/ws/schema.js",
       "import": "./dist/sync/ws/schema.js",
       "node": "./dist/sync/ws/schema.js",
       "types": "./src/sync/ws/schema.ts"
     },
     "./sync/ws/types": {
+      "@bondery/source": "./src/sync/ws/types.ts",
+      "development": "./src/sync/ws/types.ts",
       "default": "./dist/sync/ws/types.js",
       "import": "./dist/sync/ws/types.js",
       "node": "./dist/sync/ws/types.js",
       "types": "./src/sync/ws/types.ts"
     },
     "./locale/supported-locales.json": {
+      "@bondery/source": "./locale/supported-locales.json",
+      "development": "./locale/supported-locales.json",
       "default": "./dist/locale/supported-locales.json"
     }
   },
@@ -1154,22 +1622,20 @@
     "locale/supported-locales.json"
   ],
   "imports": {
-    "#*": [
-      "./dist/*",
-      "./dist/*.js",
-      "./dist/*/index.js",
-      "./src/*",
-      "./src/*.ts",
-      "./src/*.tsx",
-      "./src/*/index.ts",
-      "./src/*/index.tsx"
-    ]
+    "#*.js": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": [
+        "./dist/*.js",
+        "./src/*.ts"
+      ]
+    }
   },
   "main": "./dist/index.js",
   "name": "@bondery/schemas",
   "private": true,
   "scripts": {
-    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node scripts/copy-locale-json.mjs && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs schemas",
+    "build": "node ../../scripts/pkg/build-package.mjs @bondery/schemas -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc -- scripts/copy-locale-json.mjs",
     "check:contracts": "pnpm run check:contracts:no-internal-deps && pnpm run check:contracts:no-init-cycles && pnpm run check:contracts:no-zod-infer-exports && pnpm run build && pnpm run check:contracts:assertions && pnpm run check:contracts:openapi-examples",
     "check:contracts:assertions": "pnpm exec tsx ./src/contracts.assertions.ts",
     "check:contracts:no-init-cycles": "node scripts/check-contracts-no-init-cycles.mjs",
@@ -1177,10 +1643,9 @@
     "check:contracts:no-zod-infer-exports": "node scripts/check-contracts-no-zod-infer-exports.mjs",
     "check:contracts:openapi-examples": "pnpm exec tsx ./scripts/check-contracts-openapi-examples.ts",
     "check:types": "tsc --noEmit",
-    "compile": "tsc && node scripts/copy-locale-json.mjs && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs schemas",
-    "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs schemas",
+    "compile": "node ../../scripts/pkg/build-package.mjs @bondery/schemas -- tsc -- scripts/copy-locale-json.mjs",
     "prepare": "pnpm run build",
-    "test": "tsx --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
   },
   "type": "module",
   "types": "./src/index.ts",

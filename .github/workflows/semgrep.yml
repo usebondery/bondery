@@ -1,0 +1,74 @@
+name: Semgrep
+
+# Two jobs in one workflow:
+#   pr-gate      — every PR, fails on findings introduced by the diff
+#                  (--baseline-commit). Runs in parallel with verify.yml.
+#   weekly-scan  — deep whole-repo scan, SARIF uploads to Security →
+#                  Code scanning alerts alongside CodeQL and Trivy.
+
+on:
+  pull_request: {}
+  schedule:
+    - cron: "53 4 * * 3" # Wednesdays 04:53 UTC
+  workflow_dispatch: {}
+
+concurrency:
+  group: semgrep-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  pr-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0 # --baseline-commit needs the base commit object
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.x"
+
+      - name: Semgrep scan (new findings only)
+        run: |
+          python -m pip install semgrep
+          semgrep scan \
+            --config p/default \
+            --metrics off \
+            --baseline-commit "${{ github.event.pull_request.base.sha }}" \
+            --error
+
+  weekly-scan:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.x"
+
+      - name: Semgrep scan (whole repo)
+        run: |
+          python -m pip install semgrep
+          # Findings make semgrep exit non-zero; the SARIF is still written,
+          # and upload-sarif below is what surfaces them as alerts.
+          semgrep scan \
+            --config p/default \
+            --metrics off \
+            --sarif \
+            --output semgrep-results.sarif || true
+
+      - name: Upload SARIF to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+        with:
+          sarif_file: semgrep-results.sarif
+          category: semgrep

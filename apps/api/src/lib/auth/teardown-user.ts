@@ -55,6 +55,17 @@ async function cancelStripeSubscriptionIfAny(
   try {
     const { getStripeClient } = await import("../../services/billing/stripe.js");
     const stripe = getStripeClient();
+
+    // A deployment that holds no Stripe keys has nothing to cancel there. Deleting the account
+    // must still finish, so this is a log line and not a failure.
+    if (!stripe) {
+      log?.info(
+        { stripeSubscriptionId: subscription.stripeSubscriptionId, userId },
+        "Stripe is not configured on this deployment, so no subscription was cancelled",
+      );
+      return;
+    }
+
     await stripe.subscriptions.cancel(subscription.stripeSubscriptionId);
   } catch (error) {
     log?.warn(

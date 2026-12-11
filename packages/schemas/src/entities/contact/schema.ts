@@ -7,10 +7,9 @@ import {
   makeCollectionResponseSchema,
   messageResponseSchema,
   nullableDateTimeSchema,
-} from "../_shared/schema.js";
-import { contactAddressReadSchema } from "../address/schema.js";
-import { emailEntryEntitySchema, phoneEntryEntitySchema } from "../channels/schema.js";
-import { importantDateSchema } from "../important-date/schema.js";
+} from "#entities/_shared/schema.js";
+import { contactAddressReadSchema } from "#entities/address/schema.js";
+import { emailEntryEntitySchema, phoneEntryEntitySchema } from "#entities/channels/schema.js";
 import type {
   BySocialLookupResponse,
   Contact,
@@ -32,7 +31,8 @@ import type {
   PersonPreview,
   RelationshipType,
   UpdateContactIdentityInput,
-} from "./types.js";
+} from "#entities/contact/types.js";
+import { importantDateSchema } from "#entities/important-date/schema.js";
 
 const trimmedNameField = (max: number, label: string) =>
   z

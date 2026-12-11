@@ -4,19 +4,21 @@ import { docHref } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import {
+  AnchorLink,
   CodeBlock,
-  type CodeBlockSnippet,
-  DescribedSelect,
+  CopyableInput,
   faviconUrlForHost,
+  hrefAssert,
   linkHostname,
   ModalFooter,
   ModalScrollLayout,
 } from "@bondery/mantine-next";
 import type { McpConsentListItem } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
-import { Anchor, Button, Center, Loader, Stack, Text } from "@mantine/core";
+import { Box, Button, Center, Loader, Stack, Text } from "@mantine/core";
 import { IconBraces, IconLink, IconSparkles } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
+import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { mcpAccessFromScopes } from "@/lib/auth/mcp-access";
 import { mcpAccessOptions } from "@/lib/auth/mcp-access-options";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
@@ -31,7 +33,7 @@ import {
   SettingsCredentialIconImg,
 } from "../cards/SettingsCredentialIconImg";
 
-const TRAILING_SLASHES = /\/+$/;
+const TRAILING_SLASHES = /\/+$/u;
 
 const PERMISSION_SELECT_WIDTH = 172;
 
@@ -138,22 +140,6 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
   const consentsQuery = useMcpConsentsQuery();
   const revokeMutation = useRevokeMcpConsentMutation();
   const url = mcpServerUrl(apiBaseUrl);
-  const connectSnippets: CodeBlockSnippet[] = [
-    {
-      code: url,
-      icon: <IconLink size={14} />,
-      id: "url",
-      label: t("McpUrlLabel"),
-      language: "plaintext",
-    },
-    {
-      code: mcpJsonConfig(url),
-      icon: <IconBraces size={14} />,
-      id: "mcp-json",
-      label: t("McpJsonLabel"),
-      language: "json",
-    },
-  ];
   const permissionOptions = mcpAccessOptions({
     fullDescription: t("PermissionFullDescription"),
     fullLabel: t("PermissionFullLabel"),
@@ -189,16 +175,26 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
           {t("Description")}
         </Text>
 
-        <Stack gap={4}>
-          <CodeBlock
+        <Stack gap="sm">
+          <CopyableInput
             copiedLabel={t("CopiedButton")}
             copyLabel={t("CopyButton")}
-            defaultSnippetId="url"
-            snippets={connectSnippets}
+            isMonospace
+            label={t("McpUrlLabel")}
+            leftSection={<IconLink size={16} />}
+            value={url}
           />
-          <Anchor href={docsUrl} rel="noopener noreferrer" size="sm" target="_blank">
+          <CodeBlock
+            code={mcpJsonConfig(url)}
+            copiedLabel={t("CopiedButton")}
+            copyLabel={t("CopyButton")}
+            icon={<IconBraces size={14} />}
+            label={t("McpJsonLabel")}
+            language="json"
+          />
+          <AnchorLink href={hrefAssert(docsUrl)} size="sm" target="_blank">
             {t("LearnMoreMcpDocs")}
-          </Anchor>
+          </AnchorLink>
         </Stack>
 
         <Stack gap="sm">
@@ -230,18 +226,14 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
                 }}
                 stackBelowSm
               >
-                <DescribedSelect
-                  aria-label={t("PermissionField")}
-                  data={permissionOptions}
-                  disabled
-                  miw={{ base: 0, sm: PERMISSION_SELECT_WIDTH }}
-                  onChange={() => {
-                    // no-op: granted permission is read-only on this card
-                  }}
-                  style={{ flexShrink: 0 }}
-                  value={mcpAccessFromScopes(consent.scopes)}
-                  w={{ base: "100%", sm: PERMISSION_SELECT_WIDTH }}
-                />
+                <Box style={{ flexShrink: 0 }} w={{ base: "100%", sm: PERMISSION_SELECT_WIDTH }}>
+                  <SearchableOptionSelect
+                    ariaLabel={t("PermissionField")}
+                    disabled
+                    options={permissionOptions}
+                    value={mcpAccessFromScopes(consent.scopes)}
+                  />
+                </Box>
               </SettingsCredentialCard>
             ))}
           </McpClientRegion>

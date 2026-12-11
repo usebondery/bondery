@@ -1,6 +1,6 @@
 "use client";
 
-import { hrefAssert } from "@bondery/mantine-next";
+import { AnchorLink, hrefAssert } from "@bondery/mantine-next";
 import type * as PageTree from "fumadocs-core/page-tree";
 import Link from "next/link";
 import type { ReactNode, RefObject } from "react";
@@ -22,12 +22,13 @@ function DocsSidebarItem({ activeRef, node, pathname }: DocsSidebarItemProps) {
   const method = docsApiMethod(node.url);
   const errorStatus = docsErrorStatus(node.url);
 
-  const badge =
-    method !== null ? (
-      <DocsApiMethodBadge method={method} size="xs" />
-    ) : errorStatus !== null ? (
-      <DocsApiStatusBadge size="xs" status={errorStatus} />
-    ) : undefined;
+  const resolveBadge = () => {
+    if (method !== null) {
+      return <DocsApiMethodBadge method={method} size="xs" />;
+    }
+    return errorStatus !== null ? <DocsApiStatusBadge size="xs" status={errorStatus} /> : undefined;
+  };
+  const badge = resolveBadge();
 
   return (
     <SidebarLink
@@ -95,16 +96,9 @@ export function SidebarLink({
 
   if (external) {
     return (
-      <a
-        className={className}
-        href={href}
-        ref={ref}
-        rel="noreferrer"
-        target="_blank"
-        {...activeProps}
-      >
+      <AnchorLink className={className} href={hrefAssert(href)} target="_blank">
         {content}
-      </a>
+      </AnchorLink>
     );
   }
 

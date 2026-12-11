@@ -42,15 +42,21 @@ export function ContactInfoSection({
     ...labels,
   };
 
+  const phoneTypeLabels = {
+    home: text.typeHome,
+    mobile: text.typeMobile,
+    work: text.typeWork,
+  } as const;
+
   const phoneTypeOptions = PHONE_TYPE_OPTIONS.map((option) => ({
-    label: option.value === "home" ? text.typeHome : text.typeWork,
-    leftSection: <span>{option.emoji}</span>,
+    icon: option.emoji,
+    label: phoneTypeLabels[option.value],
     value: option.value,
   }));
 
   const emailTypeOptions = EMAIL_TYPE_OPTIONS.map((option) => ({
+    icon: option.emoji,
     label: option.value === "home" ? text.typeHome : text.typeWork,
-    leftSection: <span>{option.emoji}</span>,
     value: option.value,
   }));
 

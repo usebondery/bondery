@@ -15,7 +15,8 @@ import type Stripe from "stripe";
 import { z } from "zod";
 import { badRequest, internal } from "../../lib/platform/errors/http-errors.js";
 import { withUnmeteredOkResponse } from "../../lib/platform/openapi/responses.js";
-import { getStripeClient } from "../../services/billing/stripe.js";
+import { registerConfiguredFeatureGate } from "../../lib/platform/require-feature.js";
+import { getBilling } from "../../services/billing/stripe.js";
 import {
   isStripeWebhookEventProcessed,
   recordStripeWebhookEvent,
@@ -43,6 +44,21 @@ export async function stripeWebhookRoutes(fastify: FastifyInstance): Promise<voi
     }
   });
 
+  /*
+   * Gated on the deployment holding real Stripe credentials, and deliberately not on the
+   * `billing` state.
+   *
+   * `BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED` governs whether somebody may buy. An operator who
+   * holds real keys and switched it off only to hide the upgrade button still has subscribers,
+   * and a cancellation, a failed payment or a plan change has to reach the mirror. Gating this
+   * route on the switch would leave those users premium forever and rot the subscription table.
+   *
+   * A deployment with no real keys answers 404 before the signature check. A 4xx tells Stripe to
+   * stop retrying, which is right, because no later retry can succeed. The intentional 500
+   * further down is for a handler failure that a retry can still fix.
+   */
+  registerConfiguredFeatureGate(fastify, "billing");
+
   fastify.addContentTypeParser("application/json", { parseAs: "buffer" }, (_req, body, done) => {
     done(null, body);
   });
@@ -58,12 +74,12 @@ export async function stripeWebhookRoutes(fastify: FastifyInstance): Promise<voi
       } satisfies FastifyZodOpenApiSchema,
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
-      const secret = fastify.config.BONDERY_PRIVATE_STRIPE_WEBHOOK_SECRET;
+      // The gate and the boot wiring read the same `isConfigured`, so an absent handle here
+      // means the two disagree. Stripe retries a 500, which is what that fault deserves.
+      const billing = getBilling();
 
-      if (!secret) {
-        request.log.warn(
-          "BONDERY_PRIVATE_STRIPE_WEBHOOK_SECRET is not configured — rejecting webhook",
-        );
+      if (!billing) {
+        request.log.error("stripe-webhook: no billing credentials on this deployment");
         throw internal("webhook_not_configured");
       }
 
@@ -74,16 +90,9 @@ export async function stripeWebhookRoutes(fastify: FastifyInstance): Promise<voi
         throw badRequest("Missing Stripe signature", "bad_request");
       }
 
-      let stripe: Stripe;
-      try {
-        stripe = getStripeClient();
-      } catch (error) {
-        throw internal("webhook_not_configured", error);
-      }
-
       let event: Stripe.Event;
       try {
-        event = stripe.webhooks.constructEvent(rawBody, signature, secret);
+        event = billing.stripe.webhooks.constructEvent(rawBody, signature, billing.webhookSecret);
       } catch (error) {
         request.log.warn({ err: error }, "stripe-webhook: invalid signature");
         throw badRequest("Invalid webhook signature", "bad_request");

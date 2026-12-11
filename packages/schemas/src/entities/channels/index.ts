@@ -9,7 +9,7 @@ export {
   replaceEmailsSchema,
   replacePhonesSchema,
   shareContactEmailSchema,
-} from "./schema.js";
+} from "#entities/channels/schema.js";
 export type {
   ContactType,
   EmailEntry,
@@ -17,4 +17,4 @@ export type {
   PhoneEntry,
   PhoneEntryInput,
   ShareContactEmailInput,
-} from "./types.js";
+} from "#entities/channels/types.js";

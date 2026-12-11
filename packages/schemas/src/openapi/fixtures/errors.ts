@@ -1,6 +1,6 @@
 import { SYNC_PROTOCOL_VERSION } from "#sync/protocol.js";
 import { buildAgentMessage } from "#errors/agent-messages.js";
-import { EXAMPLE_CONTACT } from "./entities.js";
+import { EXAMPLE_CONTACT } from "#openapi/fixtures/entities.js";
 
 const EXAMPLE_REQUEST_ID = "00000000-0000-0000-0000-000000000000";
 const EXAMPLE_DOC_BASE = "https://usebondery.com";

@@ -1,4 +1,4 @@
-export { coerceDateFormatPreference } from "../intl-format.js";
+export { coerceDateFormatPreference } from "#locale/intl-format.js";
 export {
   APP_LOCALE_METADATA,
   coerceSupportedLocale,
@@ -8,5 +8,9 @@ export {
   SUPPORTED_LOCALE_POSTGRES_ENUM,
   SUPPORTED_LOCALES,
   supportedLocaleSchema,
-} from "./schema.js";
-export type { AppLocaleMetadata, LocaleTextDirection, SupportedLocale } from "./types.js";
+} from "#locale/supported-locale/schema.js";
+export type {
+  AppLocaleMetadata,
+  LocaleTextDirection,
+  SupportedLocale,
+} from "#locale/supported-locale/types.js";

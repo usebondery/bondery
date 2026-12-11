@@ -2,6 +2,7 @@ name: Docker verify build
 description: >-
   Build a production Docker image without pushing (PR verify).
   Caller must checkout the repo and gate with paths-filter before invoking.
+  The job needs `id-token: write` for the Turbo remote cache credentials.
 
 inputs:
   dockerfile:
@@ -18,14 +19,6 @@ inputs:
     required: true
   build_args:
     description: Multiline Docker build args (BUILD_DATE is appended automatically)
-    required: false
-    default: ""
-  turbo_token:
-    description: Turborepo remote cache token
-    required: false
-    default: ""
-  turbo_team:
-    description: Turborepo team slug
     required: false
     default: ""
   cache_scope:
@@ -49,6 +42,9 @@ runs:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v4
 
+    - name: Turbo remote cache credentials
+      uses: ./.github/actions/shared/turbo-remote-cache
+
     - name: Build (verify only)
       uses: docker/build-push-action@v7
       env:
@@ -61,9 +57,9 @@ runs:
         build-args: |
           ${{ inputs.build_args }}
           BUILD_DATE=${{ steps.build_time.outputs.created }}
-          TURBO_TEAM=${{ inputs.turbo_team }}
+          TURBO_TEAM=${{ env.TURBO_TEAM }}
         secrets: |
-          turbo_token=${{ inputs.turbo_token }}
+          turbo_token=${{ env.TURBO_TOKEN }}
         cache-from: type=gha,scope=${{ inputs.cache_scope }}
         cache-to: type=gha,mode=max,scope=${{ inputs.cache_scope }}
         provenance: false

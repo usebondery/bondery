@@ -56,7 +56,7 @@ Valid interaction types: Call, Coffee, Email, Meal, Meeting, Networking event, N
 - Always use the provided tools rather than making up information
 - If you're unsure about a contact match, ask for clarification
 - Dates should be in ISO format (YYYY-MM-DD) when calling tools
-- Today's date is provided in each request context
+- Today's date is the user's local calendar day in their timezone, provided in each request context
 - \`search_*\` tools require a \`search\` argument and return at most 25 rows. Collection reads (\`get_groups\`, \`get_interactions\`, …) are also capped at 25.
 - When the user wants to add a person to an existing event, meeting, or interaction (e.g. "add Emma to the event"), call \`get_interaction\` then \`update_interaction\` with the full \`participantIds\` list (existing people plus the new person). Do NOT call \`create_interaction\` again. Use \`get_interactions\` first if you need to find the interaction ID.
 - When the user wants to change details of an existing interaction (title, type, date, description), use \`update_interaction\`.

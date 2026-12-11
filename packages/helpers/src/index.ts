@@ -8,6 +8,7 @@ export type {
   ContactAddressTypeOption,
   ContactChannelTypeOption,
   ContactNameFields,
+  ContactPhoneTypeOption,
   ShareableFieldPreview,
   ShareableFieldPreviewSource,
 } from "#contact/index.js";
@@ -15,24 +16,38 @@ export {
   buildShareableFieldPreviews,
   CONTACT_ADDRESS_TYPE_OPTIONS,
   CONTACT_CHANNEL_TYPE_OPTIONS,
+  CONTACT_PHONE_TYPE_OPTIONS,
   formatContactName,
   getContactAddressTypeEmoji,
   getContactChannelTypeEmoji,
+  looksLikeEmail,
   SHAREABLE_FIELDS,
 } from "#contact/index.js";
 export type { DateTimeFormatContext, UserDateField, UserDateStyle } from "#date/index.js";
 export {
   amPmLabelsForLocale,
+  applyYearless,
   dateInputValueFormat,
+  defaultOmitYearForDateType,
   formatCalendarDate,
+  formatCalendarDateInTimeZone,
   formatClockTime,
   formatDateRange,
   formatDuration,
+  formatLocalCalendarDate,
   formatOrderedDate,
   formatUserDate,
   formatUserDateField,
   formatUserDateTime,
   formatUserTime,
+  isLocalCalendarDate,
+  isYearlessDate,
+  localCalendarDayEnd,
+  localCalendarDayStart,
+  parseLocalCalendarDate,
+  shiftDateToYear,
+  toLocalCalendarDate,
+  toLocalCalendarDateString,
 } from "#date/index.js";
 export { DOC_LINKS, type DocId, docHref } from "#docs/index.js";
 export type {
@@ -63,6 +78,7 @@ export {
   betterAuthProtectedResourceMetadataPaths,
   CHANGELOG_URL,
   CHROME_EXTENSION_URL,
+  CLAUDE_DIRECTORY_URL,
   contactsPathWithGroupId,
   DOCS_GITHUB_BLOB_BASE,
   formatLegalAddressLine,
@@ -101,10 +117,12 @@ export type { ImportRemapTable, RemapImportIdInput } from "#ids/index.js";
 export { generateId, isUuidV7, isValidUuid, remapImportId } from "#ids/index.js";
 
 export { INTERACTION_TYPES } from "#interactions/index.js";
+export type { DirectoryNameInput, RepairedDirectoryName } from "#name/index.js";
 export {
   cleanPersonName,
   extractNameParts,
   parseFullName,
+  repairDirectoryName,
   stripEmojis,
   stripNameTitles,
 } from "#name/index.js";
@@ -140,9 +158,11 @@ export type {
   ProcessContactSocialFieldResult,
   SocialInputRerouteReason,
   SocialPlatformConfig,
+  WebPageFields,
 } from "#socials/index.js";
 export {
   analyzeSocialFieldInput,
+  applyWebPage,
   CONTACT_SOCIAL_BRAND_COLORS,
   CONTACT_SOCIAL_FIELD_KEYS,
   createSocialUrl,

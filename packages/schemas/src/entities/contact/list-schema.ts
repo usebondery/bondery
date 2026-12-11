@@ -6,8 +6,8 @@ import {
   makePaginatedListResponseSchema,
   messageResponseSchema,
   nullableDateTimeSchema,
-} from "../_shared/schema.js";
-import { contactListItemSchema, contactSelectableSchema } from "./schema.js";
+} from "#entities/_shared/schema.js";
+import { contactListItemSchema, contactSelectableSchema } from "#entities/contact/schema.js";
 import type {
   AddressPin,
   ContactSortOrder,
@@ -20,7 +20,7 @@ import type {
   MapAddressPinsResponse,
   MapPin,
   MapPinsResponse,
-} from "./types.js";
+} from "#entities/contact/types.js";
 
 export const mapPinSchema: z.ZodType<MapPin> = z.object({
   avatar: z.string().nullable().describe("Avatar image URL, or null when unset"),

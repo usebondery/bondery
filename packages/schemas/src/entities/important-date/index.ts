@@ -7,7 +7,7 @@ export {
   importantDatesListResponseSchema,
   importantDateTypeSchema,
   replaceImportantDatesSchema,
-} from "./schema.js";
+} from "#entities/important-date/schema.js";
 export type {
   ImportantDate,
   ImportantDateInputValidated,
@@ -17,4 +17,4 @@ export type {
   ImportantDatesListResponse,
   ImportantDateType,
   ReplaceImportantDatesInput,
-} from "./types.js";
+} from "#entities/important-date/types.js";

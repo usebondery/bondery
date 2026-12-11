@@ -6,6 +6,7 @@
 import type { RouteOptions } from "fastify";
 import {
   registerApiKeyProtectedHooks,
+  registerDavAuthHooks,
   registerInternalAuthHooks,
   registerSessionAuthHooks,
 } from "./auth/api-key-access.js";
@@ -24,6 +25,8 @@ type AuditedRoute = {
   method: string;
   url: string;
   openApiArea: OpenApiRouteArea;
+  /** WebSocket routes authenticate in the handshake (a ticket), not with an HTTP 401. */
+  isWebSocket: boolean;
 };
 
 let routeSecurityAudit: AuditedRoute[] | null = null;
@@ -35,9 +38,11 @@ function recordAuditedRoute(routeOptions: RouteOptions, area: OpenApiRouteArea):
 
   const methods = Array.isArray(routeOptions.method) ? routeOptions.method : [routeOptions.method];
   const url = routeOptions.url ?? "";
+  const isWebSocket = (routeOptions as RouteOptions & { websocket?: boolean }).websocket === true;
 
   for (const method of methods) {
     routeSecurityAudit.push({
+      isWebSocket,
       method: String(method).toUpperCase(),
       openApiArea: area,
       url,
@@ -93,6 +98,18 @@ export function internalRoutes(plugin: AppRoutePlugin): AppRoutePlugin {
   return async (fastify) => {
     fastify.addHook("onRoute", stampOpenApiArea("internal"));
     registerInternalAuthHooks(fastify);
+    await fastify.register(plugin);
+  };
+}
+
+/**
+ * CardDAV routes: HTTP Basic with a device key (`bondery_dav_`), nothing else.
+ * The shell answers 401 with `WWW-Authenticate: Basic` itself. Hidden from OpenAPI.
+ */
+export function davRoutes(plugin: AppRoutePlugin): AppRoutePlugin {
+  return async (fastify) => {
+    fastify.addHook("onRoute", stampOpenApiArea("dav"));
+    registerDavAuthHooks(fastify);
     await fastify.register(plugin);
   };
 }

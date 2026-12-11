@@ -1,5 +1,5 @@
 /** Better Auth mount path on the API host (`api.example.com/auth/*`). */
-const PATTERN_5C2F2B24_RE = /\/+$/;
+const PATTERN_5C2F2B24_RE = /\/+$/u;
 
 const OAUTH_AUTHORIZATION_SERVER_WELL_KNOWN_PATH =
   "/.well-known/oauth-authorization-server" as const;
@@ -106,6 +106,7 @@ export const API_ROUTES = {
   CONTACTS_ENRICH_QUEUE_COUNT: "/contacts/enrich-queue/count",
   CONTACTS_IMPORT_INSTAGRAM: "/contacts/import/instagram",
   CONTACTS_IMPORT_LINKEDIN: "/contacts/import/linkedin",
+  CONTACTS_IMPORT_THUNDERBIRD: "/contacts/import/thunderbird",
   CONTACTS_IMPORT_VCARD: "/contacts/import/vcard",
   CONTACTS_KEEP_IN_TOUCH_COUNT: "/contacts/keep-in-touch/count",
   CONTACTS_MAP_ADDRESS_PINS: "/contacts/map-address-pins",
@@ -119,8 +120,10 @@ export const API_ROUTES = {
   CONTACTS_SELECT: "/contacts/select",
   CONTACTS_SHARE: "/contacts/share",
   CONTACTS_UPCOMING_REMINDERS: "/contacts/important-dates/upcoming",
+  DAV: "/dav",
   DOCS_API: "/docs/api",
   EXTENSION: "/extension",
+  FEATURES: "/features",
   GEOCODE: "/geocode",
   GEOCODE_SUGGEST: "/geocode/suggest",
   GEOCODE_TIMEZONE: "/geocode/timezone",
@@ -129,6 +132,7 @@ export const API_ROUTES = {
   MCP: "/mcp",
   ME: "/me",
   ME_API_KEYS: "/me/api-keys",
+  ME_CARDDAV: "/me/carddav",
   ME_EXPORT: "/me/export",
   ME_EXPORT_SUMMARY: "/me/export/summary",
   ME_FEEDBACK: "/me/feedback",
@@ -158,6 +162,7 @@ export const API_ROUTES = {
   SYNC_WS_TICKET: "/sync/ws-ticket",
   TAGS: "/tags",
   WEBHOOKS_STRIPE: "/webhooks/stripe",
+  WELL_KNOWN_CARDDAV: "/.well-known/carddav",
   WELL_KNOWN_MCP: "/.well-known/mcp",
 } as const;
 
@@ -236,6 +241,9 @@ export const METADATA_TITLE_DIVIDER = "•";
 export function formatMetadataTitle(pageTitle: string): string {
   return `${pageTitle} ${METADATA_TITLE_DIVIDER} ${WEBAPP_NAME}`;
 }
+
+/** Bondery plugin page in the Claude connector directory. */
+export const CLAUDE_DIRECTORY_URL = "https://claude.ai/directory/bondery";
 
 export const SOCIAL_LINKS = {
   discord: "https://discord.gg/vsTAMBMwxx",

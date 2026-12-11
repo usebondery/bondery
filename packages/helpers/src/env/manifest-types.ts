@@ -1,5 +1,7 @@
 /** Types shared by the env manifest modules. See `manifest.ts` for the naming contract. */
 
+import type { FeatureId } from "#features/types.js";
+
 export type EnvEnvironment = "development" | "production";
 
 export type TargetId = "api" | "webapp" | "website" | "mobile" | "chrome-extension" | "db";
@@ -81,6 +83,18 @@ export type EnvVarDef = {
   plausibleExample?: PlausibleExample;
   /** Boot without `.env` (OpenAPI generation, API integration tests) */
   boot?: BootExample;
+  /**
+   * The optional feature this variable belongs to (`packages/helpers/src/features`).
+   *
+   * A tagged variable is never `requiredIn` for startup. The feature registry decides whether
+   * it is needed, so the startup validator, the generated examples and the Dokploy sync read
+   * one field instead of each keeping a list of integration keys.
+   *
+   * Every key a registry entry names is tagged. A tagged key need not be one the registry
+   * requires: a companion such as a host or base URL belongs to the same feature and is tagged
+   * so the docs matrix lists it.
+   */
+  feature?: FeatureId;
   /** When false, omit from turbo cache env arrays (rare) */
   turboAffectsCache?: boolean;
   /**

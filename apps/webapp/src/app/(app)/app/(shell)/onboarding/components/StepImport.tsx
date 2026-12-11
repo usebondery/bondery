@@ -56,7 +56,7 @@ export function StepImport({
     return (
       <Stack gap="lg">
         <Center>
-          <ThemeIcon color="teal" radius="xl" size={64} variant="light">
+          <ThemeIcon color="green" radius="xl" size={64} variant="light">
             <IconCheck size={36} stroke={1.5} />
           </ThemeIcon>
         </Center>

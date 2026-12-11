@@ -1,0 +1,23 @@
+// A calendar day in the webapp and in mantine-next is local `YYYY-MM-DD`.
+// `toISOString()` is UTC. Slicing the first ten characters can be the previous
+// day west of UTC. `valueFormat={dateInputValueFormat()}` reprints the letters
+// `LL` because Bondery does not load the dayjs localizedFormat plugin.
+//
+// Use `formatLocalCalendarDate()`, `parseLocalCalendarDate()`, and
+// `toLocalCalendarDate()` from `@bondery/helpers/date`. Format the picker
+// field with `valueFormatter` and `formatUserDate`, not `valueFormat`.
+//
+// The API and `@bondery/helpers` still use UTC `toISOString().slice(0, 10)`
+// for stored instants. Those paths stay allowed.
+
+language js
+
+or {
+  `$recv.toISOString().slice(0, 10)`,
+  `$recv.toISOString().substring(0, 10)`,
+  `$recv.toISOString().split("T")[0]`,
+  jsx_attribute(name="valueFormat") as $attr where { $attr <: contains `dateInputValueFormat` }
+} as $bad where {
+  $filename <: r"(?:.*\W)?(?:apps\Wwebapp|packages\Wmantine-next)\W.*",
+  register_diagnostic(span=$bad, message="Do not take a calendar day from `toISOString()` or pass `valueFormat` with `dateInputValueFormat()`. Use `formatLocalCalendarDate()` from `@bondery/helpers/date` for a local `YYYY-MM-DD` day, and pass `valueFormatter` with `formatUserDate` for the picker field.", severity="error")
+}

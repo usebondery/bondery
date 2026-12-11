@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { API_ROUTES, WEBSITE_ROUTES } from "@bondery/helpers";
+import { fullyConfiguredFeatureEnv } from "./feature-snapshot.js";
 import { loadTestEnv } from "./load-test-env.js";
 
-const DOCS_API_ERRORS_AUTH_REQUIRED_PATTERN = /\/docs\/api\/errors\/auth_required$/;
-const TRAILING_SLASHES_PATTERN = /\/+$/;
-const MCP_PATTERN = /\/mcp$/;
+const DOCS_API_ERRORS_AUTH_REQUIRED_PATTERN = /\/docs\/api\/errors\/auth_required$/u;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
+const MCP_PATTERN = /\/mcp$/u;
 
 describe("error response smoke", () => {
   it("returns 401 with auth_required for unauthenticated session route", async () => {
@@ -59,6 +60,12 @@ describe("error response smoke", () => {
 
   it("does not require session auth on Stripe webhooks", async () => {
     loadTestEnv();
+    // The route belongs to the `billing` feature and is gated on real Stripe credentials. The
+    // deployment has to hold them here, or the gate answers 404 and the test proves nothing
+    // about the session boundary.
+    for (const [key, value] of Object.entries(fullyConfiguredFeatureEnv())) {
+      process.env[key] = value;
+    }
 
     const { createTestApp } = await import("./create-test-app.js");
     const app = await createTestApp();

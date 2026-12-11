@@ -5,7 +5,7 @@ import {
   findTelephonePrefixOption,
   localizeTelephonePrefixLabel,
   TELEPHONE_PREFIX_OPTIONS,
-} from "./prefix-options.js";
+} from "#phone/prefix-options.js";
 
 describe("findTelephonePrefixOption", () => {
   it("matches canonical dial codes for NANP territories", () => {

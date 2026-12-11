@@ -6,116 +6,150 @@
     "@react-email/ui": "^6.11.16",
     "@types/node": "^26.1.2",
     "@vitejs/plugin-react": "^6.0.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
     "react-email": "^6.11.16"
   },
   "description": "Bondery email templates using React Email",
   "devDependencies": {
     "@bondery/typescript-config": "workspace:*",
     "@types/react": "~19.3.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
     "rimraf": "^6.1.4",
     "tsx": "^4.23.1",
     "typescript": "^7.0.2"
   },
   "exports": {
     ".": {
+      "@bondery/source": "./src/index.ts",
+      "development": "./src/index.ts",
       "default": "./dist/index.js",
       "import": "./dist/index.js",
       "node": "./dist/index.js",
       "types": "./src/index.ts"
     },
     "./*": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
       "default": "./dist/*.js",
       "import": "./dist/*.js",
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
     "./fixtures/default-copy": {
+      "@bondery/source": "./src/fixtures/default-copy.ts",
+      "development": "./src/fixtures/default-copy.ts",
       "default": "./dist/fixtures/default-copy.js",
       "import": "./dist/fixtures/default-copy.js",
       "node": "./dist/fixtures/default-copy.js",
       "types": "./src/fixtures/default-copy.ts"
     },
     "./shared/EmailBody": {
+      "@bondery/source": "./src/shared/EmailBody.tsx",
+      "development": "./src/shared/EmailBody.tsx",
       "default": "./dist/shared/EmailBody.js",
       "import": "./dist/shared/EmailBody.js",
       "node": "./dist/shared/EmailBody.js",
       "types": "./src/shared/EmailBody.tsx"
     },
     "./shared/EmailCta": {
+      "@bondery/source": "./src/shared/EmailCta.tsx",
+      "development": "./src/shared/EmailCta.tsx",
       "default": "./dist/shared/EmailCta.js",
       "import": "./dist/shared/EmailCta.js",
       "node": "./dist/shared/EmailCta.js",
       "types": "./src/shared/EmailCta.tsx"
     },
     "./shared/EmailWrapper": {
+      "@bondery/source": "./src/shared/EmailWrapper.tsx",
+      "development": "./src/shared/EmailWrapper.tsx",
       "default": "./dist/shared/EmailWrapper.js",
       "import": "./dist/shared/EmailWrapper.js",
       "node": "./dist/shared/EmailWrapper.js",
       "types": "./src/shared/EmailWrapper.tsx"
     },
     "./shared/chrome": {
+      "@bondery/source": "./src/shared/chrome.ts",
+      "development": "./src/shared/chrome.ts",
       "default": "./dist/shared/chrome.js",
       "import": "./dist/shared/chrome.js",
       "node": "./dist/shared/chrome.js",
       "types": "./src/shared/chrome.ts"
     },
     "./shared/chrome.test": {
+      "@bondery/source": "./src/shared/chrome.test.ts",
+      "development": "./src/shared/chrome.test.ts",
       "default": "./dist/shared/chrome.test.js",
       "import": "./dist/shared/chrome.test.js",
       "node": "./dist/shared/chrome.test.js",
       "types": "./src/shared/chrome.test.ts"
     },
     "./shared/email-styles": {
+      "@bondery/source": "./src/shared/email-styles.ts",
+      "development": "./src/shared/email-styles.ts",
       "default": "./dist/shared/email-styles.js",
       "import": "./dist/shared/email-styles.js",
       "node": "./dist/shared/email-styles.js",
       "types": "./src/shared/email-styles.ts"
     },
     "./shared/interpolate-named-links": {
+      "@bondery/source": "./src/shared/interpolate-named-links.tsx",
+      "development": "./src/shared/interpolate-named-links.tsx",
       "default": "./dist/shared/interpolate-named-links.js",
       "import": "./dist/shared/interpolate-named-links.js",
       "node": "./dist/shared/interpolate-named-links.js",
       "types": "./src/shared/interpolate-named-links.tsx"
     },
     "./templates/account/AccountDeletedEmail": {
+      "@bondery/source": "./src/templates/account/AccountDeletedEmail.tsx",
+      "development": "./src/templates/account/AccountDeletedEmail.tsx",
       "default": "./dist/templates/account/AccountDeletedEmail.js",
       "import": "./dist/templates/account/AccountDeletedEmail.js",
       "node": "./dist/templates/account/AccountDeletedEmail.js",
       "types": "./src/templates/account/AccountDeletedEmail.tsx"
     },
     "./templates/account/MagicLinkEmail": {
+      "@bondery/source": "./src/templates/account/MagicLinkEmail.tsx",
+      "development": "./src/templates/account/MagicLinkEmail.tsx",
       "default": "./dist/templates/account/MagicLinkEmail.js",
       "import": "./dist/templates/account/MagicLinkEmail.js",
       "node": "./dist/templates/account/MagicLinkEmail.js",
       "types": "./src/templates/account/MagicLinkEmail.tsx"
     },
     "./templates/account/WelcomeEmail": {
+      "@bondery/source": "./src/templates/account/WelcomeEmail.tsx",
+      "development": "./src/templates/account/WelcomeEmail.tsx",
       "default": "./dist/templates/account/WelcomeEmail.js",
       "import": "./dist/templates/account/WelcomeEmail.js",
       "node": "./dist/templates/account/WelcomeEmail.js",
       "types": "./src/templates/account/WelcomeEmail.tsx"
     },
     "./templates/billing/TrialEndingEmail": {
+      "@bondery/source": "./src/templates/billing/TrialEndingEmail.tsx",
+      "development": "./src/templates/billing/TrialEndingEmail.tsx",
       "default": "./dist/templates/billing/TrialEndingEmail.js",
       "import": "./dist/templates/billing/TrialEndingEmail.js",
       "node": "./dist/templates/billing/TrialEndingEmail.js",
       "types": "./src/templates/billing/TrialEndingEmail.tsx"
     },
     "./templates/internal/FeedbackEmail": {
+      "@bondery/source": "./src/templates/internal/FeedbackEmail.tsx",
+      "development": "./src/templates/internal/FeedbackEmail.tsx",
       "default": "./dist/templates/internal/FeedbackEmail.js",
       "import": "./dist/templates/internal/FeedbackEmail.js",
       "node": "./dist/templates/internal/FeedbackEmail.js",
       "types": "./src/templates/internal/FeedbackEmail.tsx"
     },
     "./templates/notifications/ReminderDigestEmail": {
+      "@bondery/source": "./src/templates/notifications/ReminderDigestEmail.tsx",
+      "development": "./src/templates/notifications/ReminderDigestEmail.tsx",
       "default": "./dist/templates/notifications/ReminderDigestEmail.js",
       "import": "./dist/templates/notifications/ReminderDigestEmail.js",
       "node": "./dist/templates/notifications/ReminderDigestEmail.js",
       "types": "./src/templates/notifications/ReminderDigestEmail.tsx"
     },
     "./templates/notifications/ShareContactEmail": {
+      "@bondery/source": "./src/templates/notifications/ShareContactEmail.tsx",
+      "development": "./src/templates/notifications/ShareContactEmail.tsx",
       "default": "./dist/templates/notifications/ShareContactEmail.js",
       "import": "./dist/templates/notifications/ShareContactEmail.js",
       "node": "./dist/templates/notifications/ShareContactEmail.js",
@@ -127,30 +161,111 @@
     "src"
   ],
   "imports": {
-    "#*": [
-      "./dist/*",
-      "./dist/*.js",
-      "./dist/*/index.js",
-      "./src/*",
-      "./src/*.ts",
-      "./src/*.tsx",
-      "./src/*/index.ts",
-      "./src/*/index.tsx"
-    ]
+    "#*.js": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": [
+        "./dist/*.js",
+        "./src/*.ts"
+      ]
+    },
+    "#shared/EmailBody.js": {
+      "@bondery/source": "./src/shared/EmailBody.tsx",
+      "development": "./src/shared/EmailBody.tsx",
+      "default": [
+        "./dist/shared/EmailBody.js",
+        "./src/shared/EmailBody.tsx"
+      ]
+    },
+    "#shared/EmailCta.js": {
+      "@bondery/source": "./src/shared/EmailCta.tsx",
+      "development": "./src/shared/EmailCta.tsx",
+      "default": [
+        "./dist/shared/EmailCta.js",
+        "./src/shared/EmailCta.tsx"
+      ]
+    },
+    "#shared/EmailWrapper.js": {
+      "@bondery/source": "./src/shared/EmailWrapper.tsx",
+      "development": "./src/shared/EmailWrapper.tsx",
+      "default": [
+        "./dist/shared/EmailWrapper.js",
+        "./src/shared/EmailWrapper.tsx"
+      ]
+    },
+    "#shared/interpolate-named-links.js": {
+      "@bondery/source": "./src/shared/interpolate-named-links.tsx",
+      "development": "./src/shared/interpolate-named-links.tsx",
+      "default": [
+        "./dist/shared/interpolate-named-links.js",
+        "./src/shared/interpolate-named-links.tsx"
+      ]
+    },
+    "#templates/account/AccountDeletedEmail.js": {
+      "@bondery/source": "./src/templates/account/AccountDeletedEmail.tsx",
+      "development": "./src/templates/account/AccountDeletedEmail.tsx",
+      "default": [
+        "./dist/templates/account/AccountDeletedEmail.js",
+        "./src/templates/account/AccountDeletedEmail.tsx"
+      ]
+    },
+    "#templates/account/MagicLinkEmail.js": {
+      "@bondery/source": "./src/templates/account/MagicLinkEmail.tsx",
+      "development": "./src/templates/account/MagicLinkEmail.tsx",
+      "default": [
+        "./dist/templates/account/MagicLinkEmail.js",
+        "./src/templates/account/MagicLinkEmail.tsx"
+      ]
+    },
+    "#templates/account/WelcomeEmail.js": {
+      "@bondery/source": "./src/templates/account/WelcomeEmail.tsx",
+      "development": "./src/templates/account/WelcomeEmail.tsx",
+      "default": [
+        "./dist/templates/account/WelcomeEmail.js",
+        "./src/templates/account/WelcomeEmail.tsx"
+      ]
+    },
+    "#templates/billing/TrialEndingEmail.js": {
+      "@bondery/source": "./src/templates/billing/TrialEndingEmail.tsx",
+      "development": "./src/templates/billing/TrialEndingEmail.tsx",
+      "default": [
+        "./dist/templates/billing/TrialEndingEmail.js",
+        "./src/templates/billing/TrialEndingEmail.tsx"
+      ]
+    },
+    "#templates/internal/FeedbackEmail.js": {
+      "@bondery/source": "./src/templates/internal/FeedbackEmail.tsx",
+      "development": "./src/templates/internal/FeedbackEmail.tsx",
+      "default": [
+        "./dist/templates/internal/FeedbackEmail.js",
+        "./src/templates/internal/FeedbackEmail.tsx"
+      ]
+    },
+    "#templates/notifications/ReminderDigestEmail.js": {
+      "@bondery/source": "./src/templates/notifications/ReminderDigestEmail.tsx",
+      "development": "./src/templates/notifications/ReminderDigestEmail.tsx",
+      "default": [
+        "./dist/templates/notifications/ReminderDigestEmail.js",
+        "./src/templates/notifications/ReminderDigestEmail.tsx"
+      ]
+    },
+    "#templates/notifications/ShareContactEmail.js": {
+      "@bondery/source": "./src/templates/notifications/ShareContactEmail.tsx",
+      "development": "./src/templates/notifications/ShareContactEmail.tsx",
+      "default": [
+        "./dist/templates/notifications/ShareContactEmail.js",
+        "./src/templates/notifications/ShareContactEmail.tsx"
+      ]
+    }
   },
   "main": "./dist/index.js",
   "name": "@bondery/emails",
-  "peerDependencies": {
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
-  },
   "scripts": {
-    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs emails",
+    "build": "node ../../scripts/pkg/build-package.mjs @bondery/emails -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc",
     "check:types": "tsc --noEmit",
-    "compile": "tsc",
-    "dev": "tsc --watch --preserveWatchOutput",
+    "compile": "node ../../scripts/pkg/build-package.mjs @bondery/emails -- tsc",
     "preview": "email dev --dir ./src/templates --port 26639",
-    "test": "tsx --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
   },
   "type": "module",
   "types": "./src/index.ts",

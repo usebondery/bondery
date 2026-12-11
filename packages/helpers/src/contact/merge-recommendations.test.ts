@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { patchAffectsMergeRecommendations } from "./merge-recommendations.js";
+import { patchAffectsMergeRecommendations } from "#contact/merge-recommendations.js";
 
 describe("patchAffectsMergeRecommendations", () => {
   it("returns true for name and channel fields", () => {

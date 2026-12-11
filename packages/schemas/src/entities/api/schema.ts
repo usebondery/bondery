@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { AVATAR_UPLOAD, CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
 import { contactIdSchema } from "#contact-id/index.js";
-import { shareContactEmailSchema } from "../channels/schema.js";
-import { shareableFieldSchema } from "../contact/share-schema.js";
 import type {
   ApiSuccessResponse,
   AvatarQuality,
@@ -15,7 +13,9 @@ import type {
   IntegrationProvider,
   PhotoUploadResponse,
   ShareContactRequest,
-} from "./types.js";
+} from "#entities/api/types.js";
+import { shareContactEmailSchema } from "#entities/channels/schema.js";
+import { shareableFieldSchema } from "#entities/contact/share-schema.js";
 
 export const apiSuccessResponseSchema = z.object({
   message: z.string().optional().describe("Human-readable result message"),

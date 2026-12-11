@@ -8,8 +8,8 @@ import {
   getBetterAuthUserMessage,
   getUserFacingError,
   isUnauthorizedApiError,
-} from "./index.js";
-import type { ApiErrorTranslateFn } from "./types.js";
+} from "#api/index.js";
+import type { ApiErrorTranslateFn } from "#api/types.js";
 
 function mockT(translations: Record<string, string>): ApiErrorTranslateFn {
   return ((key: string, options?: { defaultValue?: string }) =>

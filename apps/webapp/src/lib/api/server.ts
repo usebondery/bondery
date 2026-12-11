@@ -5,7 +5,7 @@ import {
 import { joinApiUrl, resolveServerApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
 import { handleServerUnauthorizedSession } from "@/lib/auth/handleServerUnauthorizedSession";
 import { resolveServerSession } from "@/lib/auth/resolveServerSession";
-import { isUnauthorizedResponseStatus } from "@/lib/auth/unauthorized";
+import { isSessionExpiredResponse } from "@/lib/auth/unauthorized";
 import { parseApiJsonResponse, parseApiJsonResponseOrNull } from "./parseResponse";
 
 function resolveServerUrl(path: string): string {
@@ -98,7 +98,7 @@ export async function serverApiJsonOrNull<T>(
       transportPolicy: false,
     });
 
-    if (isUnauthorizedResponseStatus(response.status)) {
+    if (await isSessionExpiredResponse(response)) {
       await handleServerUnauthorizedSession();
     }
 

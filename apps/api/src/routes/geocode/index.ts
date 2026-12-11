@@ -2,6 +2,11 @@
  * Geocode proxy routes.
  * Proxies address suggestion lookups to Mapy.com so the private API key
  * never leaves the server.
+ *
+ * Both routes belong to the `maps` feature. A deployment without a Mapy.com key answers 404
+ * `feature_unavailable` rather than an empty result: an address field that never suggests
+ * anything, and a timezone that is always `null`, pretend the feature works. The client hides
+ * the dropdown and keeps a plain text field instead (ADR 0038 section 9).
  */
 
 import { mapSuggestionToContactAddress, parseMapSuggestions } from "@bondery/helpers/address";
@@ -13,9 +18,11 @@ import {
 } from "@bondery/schemas/http";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { getTimezoneForCoordinates } from "../../lib/integrations/mapy.js";
+import { suggestPlaces } from "../../lib/integrations/mapy-suggest.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { withOkResponse } from "../../lib/platform/openapi/responses.js";
 import { GEOCODE_TIER } from "../../lib/platform/rate-limit.js";
+import { registerFeatureGate } from "../../lib/platform/require-feature.js";
 
 export const geocodeRoutes: AppRoutePlugin = async (fastify) => {
   fastify.addHook("onRoute", (routeOptions) => {
@@ -23,6 +30,8 @@ export const geocodeRoutes: AppRoutePlugin = async (fastify) => {
       routeOptions.schema.tags = ["Geocode"];
     }
   });
+
+  registerFeatureGate(fastify, "address-lookup");
 
   fastify.get(
     "/suggest",
@@ -38,63 +47,11 @@ export const geocodeRoutes: AppRoutePlugin = async (fastify) => {
     async (request, reply) => {
       const { search, mode = "address" } = request.query;
 
-      const mapsKey = fastify.config.BONDERY_PRIVATE_MAPS_KEY;
-      const mapsUrl = fastify.config.BONDERY_PUBLIC_MAPS_URL;
-
-      if (!mapsKey) {
-        request.log.warn(
-          { mode, query: search.trim() },
-          "Geocode suggest skipped: missing maps API key",
-        );
-        return reply.send({ addresses: [] });
-      }
-
-      const upstream = new URL(`${mapsUrl}/v1/suggest`);
-      upstream.searchParams.set("apikey", mapsKey);
-      upstream.searchParams.set("query", search.trim());
-      upstream.searchParams.set("lang", "en");
-      upstream.searchParams.set("limit", "8");
-      upstream.searchParams.set(
-        "type",
-        mode === "place"
-          ? "regional.municipality"
-          : "regional.address,regional.street,regional.municipality",
+      const addresses = parseMapSuggestions(await suggestPlaces(search, mode)).map((item) =>
+        mapSuggestionToContactAddress(item, { type: "home" }),
       );
 
-      try {
-        const response = await fetch(upstream.toString(), {
-          headers: { Accept: "application/json" },
-          method: "GET",
-        });
-
-        if (!response.ok) {
-          request.log.warn(
-            { mode, query: search.trim(), status: response.status },
-            "Geocode suggest upstream request failed",
-          );
-          return reply.send({ addresses: [] });
-        }
-
-        const payload = await response.json();
-        const rawResults = Array.isArray(payload?.items)
-          ? payload.items
-          : Array.isArray(payload?.result)
-            ? payload.result
-            : Array.isArray(payload?.results)
-              ? payload.results
-              : [];
-
-        const addresses = parseMapSuggestions(rawResults).map((item) =>
-          mapSuggestionToContactAddress(item, { type: "home" }),
-        );
-        return reply.send({ addresses });
-      } catch (error) {
-        request.log.error(
-          { err: error, mode, query: search.trim() },
-          "Geocode suggest handler error",
-        );
-        return reply.send({ addresses: [] });
-      }
+      return reply.send({ addresses });
     },
   );
 

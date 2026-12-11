@@ -1,6 +1,8 @@
 import type { ServerResponse } from "node:http";
+import { formatCalendarDateInTimeZone } from "@bondery/helpers/date";
 import { isStepCount, type ModelMessage, streamText } from "ai";
 import type { DomainContext } from "../../domains/_shared/context.js";
+import { domainDb } from "../../domains/_shared/domain-db.js";
 import {
   buildToolActivity,
   type ChatToolActivity,
@@ -52,7 +54,7 @@ export function markWriteInterrupted(tracker: ChatActivityTracker): void {
 
 export interface RunChatAgentOptions {
   abortSignal?: AbortSignal;
-  apiKey?: string;
+  apiKey: string;
   modelId?: ChatModelId;
   tracker?: ChatActivityTracker;
 }
@@ -69,12 +71,16 @@ export interface ChatAgentResult {
  * Runs the AI chat agent with the given messages and domain context.
  * Returns a streaming text response using the Vercel AI SDK.
  */
-export function runChatAgent(
+export async function runChatAgent(
   messages: ModelMessage[],
   ctx: DomainContext,
-  options: RunChatAgentOptions = {},
-): ChatAgentResult {
-  const today = new Date().toISOString().slice(0, 10);
+  options: RunChatAgentOptions,
+): Promise<ChatAgentResult> {
+  const settings = await domainDb(ctx).userSettings.findUnique({
+    select: { timezone: true },
+    where: { userId: ctx.user.id },
+  });
+  const today = formatCalendarDateInTimeZone(new Date(), settings?.timezone ?? "UTC");
   const tracker = options.tracker ?? createChatActivityTracker();
 
   return streamText({

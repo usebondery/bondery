@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { GROUP_LABEL_MAX_LENGTH } from "#constants/index.js";
-import { hexColorSchema } from "#primitives/index.js";
 import {
   createdAtSchema,
   entityAuditSchema,
@@ -11,8 +10,8 @@ import {
   makeListResponseSchema,
   makePaginatedListResponseSchema,
   personIdsSelectionSchema,
-} from "../_shared/schema.js";
-import { contactPreviewSchema, contactSchema } from "../contact/schema.js";
+} from "#entities/_shared/schema.js";
+import { contactPreviewSchema, contactSchema } from "#entities/contact/schema.js";
 import type {
   AddContactsToTagResponse,
   ContactTagBody,
@@ -31,7 +30,8 @@ import type {
   TagUpdateResponse,
   TagWithCount,
   UpdateTagInput,
-} from "./types.js";
+} from "#entities/tag/types.js";
+import { hexColorSchema } from "#primitives/index.js";
 
 const tagLabelSchema = labelFieldSchema(GROUP_LABEL_MAX_LENGTH);
 

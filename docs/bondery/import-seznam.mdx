@@ -1,0 +1,32 @@
+---
+title: "Import from Seznam"
+description: Export Seznam Email contacts as a vCard and import them in Settings. Bondery adds new people and never deletes contacts that you already have.
+icon: Mail
+last_updated: 2026-12-04
+---
+
+Open **Settings → Data management → Import → Seznam**. The importer reads a `.vcf` file from Seznam Email.
+
+## Export from Seznam
+
+1. Open [email.seznam.cz/?&c=abook](https://email.seznam.cz/?&c=abook). The "Všechny kontakty" page opens.
+2. Click "Export kontaktů".
+3. Seznam saves a `.vcf` file to your computer.
+
+Seznam shows these menu names in Czech.
+
+## Import in Bondery
+
+Upload the file on the Seznam card. Bondery parses every contact and shows a preview. It adds people you do not have yet. It does not delete existing contacts.
+
+Imported people join a **Seznam** group so you can find them later.
+
+A Seznam file has no mark that tells it apart from other vCard files. Bondery cannot detect it, so start from the Seznam card.
+
+Seznam has one name field. Bondery reads it as a full name and splits it into a first and last name. A name of one word is imported as the first name.
+
+Seznam does not check what a user types. Bondery skips a phone number, email or website that is not valid, and imports the rest of the person.
+
+Bondery does not import notes yet.
+
+See also [Outlook](./import-outlook.mdx), [Google Contacts](./import-google-contacts.mdx), [Proton Mail](./import-proton.mdx), and [another app](./import-vcard.mdx).

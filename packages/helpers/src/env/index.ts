@@ -5,8 +5,14 @@ export {
   getBootIncludeExtraVarNames,
   resolveBootEnvValue,
 } from "#env/apply-boot-env.js";
-export type { EnvCheckConfig } from "#env/check-env.js";
-export { checkEnvVariables, parseEnvContent, parseEnvFile } from "#env/check-env.js";
+export type { EnvCheckConfig, EnvCheckSource } from "#env/check-env.js";
+export {
+  checkEnvVariables,
+  parseEnvContent,
+  parseEnvFile,
+  readEnvCheckSource,
+} from "#env/check-env.js";
+export { hasRealEnvValue, isPlaceholderEnvValue } from "#env/configured-keys.js";
 export {
   applyTransform,
   type BootExample,
@@ -30,6 +36,7 @@ export {
   type ExampleProfile,
   getAllRuntimeNames,
   getDokploySyncWebhookBranch,
+  getFeatureEnvVars,
   getRequiredVarsForTarget,
   getRuntimeNamesForTarget,
   getSyncableEnvVars,

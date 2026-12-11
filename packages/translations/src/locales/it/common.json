@@ -23,6 +23,7 @@
     "retry": "Riprovare",
     "save": "Salvare",
     "saveChanges": "Salvare le modifiche",
+    "search": "Cerca…",
     "select": "Selezionare",
     "viewContacts": "Vedere i contatti",
     "viewMergedContact": "Vedere il contatto unito"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "No, annullare",
     "yesDelete": "Sì, eliminare"
+  },
+  "dates": {
+    "withoutYear": "Senza l'anno",
+    "withoutYearHint": "Nasconde l'anno per le date ricorrenti come i compleanni"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Impossibile salvare l'abbonamento in sospeso.",
       "billing_subscription_upsert_failed": "Impossibile aggiornare l'abbonamento.",
       "billing_user_lookup_failed": "Impossibile trovare l'utente per la fatturazione.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Impossibile aggiornare la sessione della chat.",
       "chat_quota_exceeded": "Quota della chat superata.",
       "chat_session_failed_to_create_session": "Impossibile creare la sessione della chat.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Impossibile caricare il contatto del profilo.",
       "failed_to_process_webhook": "Impossibile elaborare il webhook.",
       "failed_to_render_or_send_feedback_email_": "Impossibile inviare l'email di feedback.",
+      "feature_unavailable": "Questa funzione non è disponibile su questo server.",
       "group": "Richiesta di rimozione membri del gruppo non valida.",
       "group_add_contacts_invalid_body": "Richiesta di aggiunta contatti al gruppo non valida.",
       "group_failed": "Errore del gruppo.",
@@ -122,10 +130,14 @@
       "import": "Importazione vCard non riuscita.",
       "import_bondery_failed": "L'importazione non è terminata. Riprova.",
       "import_bondery_invalid": "Questo non è un'esportazione Bondery valida. Scaricane una da Impostazioni e riprova.",
+      "import_csv_unrecognized": "Questo file CSV non è un'esportazione dei contatti di Outlook che Bondery può leggere. In Outlook sul web, apri \"Persone\", clicca su \"Esporta contatti\" e carica quel file.",
       "import_failed": "Importazione non riuscita.",
+      "import_file_invalid": "Non siamo riusciti a leggere questo file. Esporta di nuovo i tuoi contatti, poi carica il nuovo file.",
+      "import_file_kinds_mixed": "Carica un solo tipo di file alla volta. Importa i tuoi file vCard e i tuoi file CSV separatamente.",
       "import_instagram_failed": "Importazione da Instagram non riuscita.",
       "import_linkedin_failed": "Importazione da LinkedIn non riuscita.",
-      "import_vcard_failed": "Importazione vCard non riuscita.",
+      "import_row_limit_exceeded": "Questo file CSV ha più di 20.000 righe. Dividilo in file più piccoli, poi importali uno alla volta.",
+      "import_vcard_failed": "L'importazione non è terminata. Riprova.",
       "important": "Data importante duplicata.",
       "important_date_duplicate": "Data importante duplicata.",
       "interaction": "Impossibile aggiornare l'interazione.",
@@ -142,11 +154,11 @@
       "invalid": "Chiave API non valida.",
       "invalid_api_key": "Chiave API non valida.",
       "jwt": "Configurazione firma JWT non corretta.",
+      "license_required": "Questa funzione richiede una licenza su questo server.",
       "merge": "Suggerimento di unione non trovato.",
       "merge_recommendation_id_required": "ID suggerimento di unione obbligatorio.",
       "merge_recommendation_not_found": "Suggerimento di unione non trovato.",
       "not_found": "Non abbiamo trovato quello che cerchi.",
-      "oauth_provider_not_configured": "Questo metodo di accesso non è disponibile su questa istanza.",
       "onboarding": "Impossibile aggiornare il follow-up dell'importazione.",
       "onboarding_failed_to_complete_onboarding": "Impossibile completare l'onboarding.",
       "onboarding_failed_to_dismiss_getting_started": "Impossibile nascondere la guida iniziale.",
@@ -182,6 +194,7 @@
       "tag_failed": "Errore dell'etichetta.",
       "tag_label_exists": "Esiste già un'etichetta con questo nome.",
       "tag_not_found": "Etichetta non trovata.",
+      "upstream_provider_error": "Un servizio collegato non ha risposto. Riprova tra poco.",
       "user": "Impossibile trovare l'utente.",
       "user_lookup_failed": "Impossibile trovare l'utente.",
       "validation_error": "Alcune informazioni inserite non sono valide.",

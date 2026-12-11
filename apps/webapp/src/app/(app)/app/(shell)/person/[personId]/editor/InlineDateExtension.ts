@@ -1,3 +1,4 @@
+import { formatLocalCalendarDate } from "@bondery/helpers/date";
 import { mergeAttributes, Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
 import { InlineDateDisplay } from "../components/notes/InlineDateDisplay";
@@ -14,7 +15,7 @@ export const InlineDateExtension = Node.create({
   addAttributes() {
     return {
       timestamp: {
-        default: new Date().toISOString(),
+        default: formatLocalCalendarDate(new Date()),
         parseHTML: (element) => element.getAttribute("data-timestamp"),
         renderHTML: (attributes) => ({
           "data-timestamp": (attributes as InlineDateAttrs).timestamp ?? "",

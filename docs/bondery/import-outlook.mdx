@@ -1,0 +1,59 @@
+---
+title: "Import from Outlook"
+description: Export Outlook contacts as a CSV from Outlook on the web, or as a vCard from classic Outlook, and import them in Settings. Bondery never deletes people.
+icon: Mail
+last_updated: 2026-12-04
+---
+
+Open **Settings → Data management → Import → Outlook**. The importer reads a `.csv` file from Outlook. It also reads a `.vcf` file from classic Outlook.
+
+## Export a CSV from Outlook on the web
+
+1. Open [outlook.cloud.microsoft/people](https://outlook.cloud.microsoft/people/).
+2. Click Export contacts.
+3. Choose All contacts, then click Export.
+4. Outlook saves a `contacts.csv` file to your computer.
+
+## Export a CSV from classic Outlook
+
+1. In classic Outlook, click File.
+2. Click Open & Export, then Import/Export.
+3. Choose Export to a file, then Comma Separated Values.
+4. Select your Contacts folder, name the file, and finish the wizard.
+
+## Get a vCard from classic Outlook
+
+1. In classic Outlook, click People.
+2. Select a contact. Hold Ctrl to select more.
+3. In the Share group, click Forward Contact, then As a Business Card.
+4. Outlook attaches a `.vcf` file to a new message. Save the attachment to your computer.
+
+This path suits one person or a few. For a whole address book, use a CSV.
+
+## Import in Bondery
+
+Upload the `.csv` or `.vcf` file on the Outlook card. Bondery parses every contact and shows a preview. It adds people you do not have yet. It does not delete existing contacts.
+
+Imported people join an **Outlook** group so you can find them later.
+
+If the file came from a different contacts app, the importer switches to that app's steps and keeps the parsed contacts.
+
+## Column headings
+
+The CSV importer reads English column headings. Outlook on the web writes English headings in every display language, so you change nothing. A CSV from a Czech account has English headings, for example.
+
+Classic Outlook may write the headings in its display language. Bondery cannot read a file with translated headings. If that happens, export the contacts from Outlook on the web instead, and upload that file.
+
+## What the importer reads
+
+- Birthdays and anniversaries that use slashes, such as `04/05/1990`, can be day first or month first. Bondery looks at every date in the file to decide. A date such as `23/04/1990` shows that the file is day first. If no date decides it, Bondery reads month first, as a US Outlook writes it. Dates with dots, such as `23.4.1990`, are always day first.
+- Bondery reads up to 20,000 rows in one import. Split a larger file and import the parts one by one.
+- Bondery skips a phone number, email or website that is not valid, and imports the rest of the person.
+- Bondery has no title field. Titles such as Dr. and Ph.D. are not imported.
+- Bondery does not import notes yet.
+
+## If letters look wrong
+
+If accented letters look wrong after you upload, save or export the CSV as UTF-8. Microsoft recommends UTF-8 for contact files.
+
+See also [Thunderbird](./import-thunderbird.mdx), [Google Contacts](./import-google-contacts.mdx), [Seznam](./import-seznam.mdx), and [another app](./import-vcard.mdx).

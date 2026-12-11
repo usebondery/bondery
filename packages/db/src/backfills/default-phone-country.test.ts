@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { resolveBackfillPhoneCountryForTimezone } from "./default-phone-country.js";
+import { resolveBackfillPhoneCountryForTimezone } from "#backfills/default-phone-country.js";
 
 describe("resolveBackfillPhoneCountryForTimezone", () => {
   it("returns null for UTC and blank timezone", () => {

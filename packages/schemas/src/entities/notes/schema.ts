@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
-import type { ContactNotesUpdateOutput } from "./types.js";
+import type { ContactNotesUpdateOutput } from "#entities/notes/types.js";
 
 export const contactNotesUpdateSchema = z.object({
   notes: z

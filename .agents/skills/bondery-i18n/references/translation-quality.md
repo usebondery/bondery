@@ -1,6 +1,6 @@
 # Translation quality
 
-Translate from English. Use `cs` and `de` only as examples of plural shape. Czech `glossary.json` still has English `contact`, `group`, and `tag`. Do not copy those gaps. German is the quality bar for those nouns.
+Translate from English with DeepL ([deepl.md](./deepl.md)), then review against this page and the locale profile. Use `cs` and `de` only as examples of plural shape. Czech `glossary.json` still has English `contact`, `group`, and `tag`. Do not copy those gaps. German is the quality bar for those nouns.
 
 ## Voice
 

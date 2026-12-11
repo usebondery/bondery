@@ -4,12 +4,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 
-import { findDrift, prepareClaudeMcp, prepareCursorMcp } from "../dev/sync-agent-files.mjs";
+import {
+  findDrift,
+  prepareClaudeHooks,
+  prepareClaudeMcp,
+  prepareCursorHooks,
+  prepareCursorMcp,
+} from "../dev/sync-agent-files.mjs";
 
 const PLANE_WRAPPER = "scripts/dev/plane-mcp-stdio.mjs";
-const MISSING_MISSING_MD_RE = /missing .*missing\.md/;
-const CHANGED_KEEP_MD_RE = /changed .*keep\.md/;
-const EXTRA_EXTRA_MD_RE = /extra .*extra\.md/;
+const MISSING_MISSING_MD_RE = /missing .*missing\.md/u;
+const CHANGED_KEEP_MD_RE = /changed .*keep\.md/u;
+const EXTRA_EXTRA_MD_RE = /extra .*extra\.md/u;
 
 const root = mkdtempSync(join(tmpdir(), "agent-files-"));
 after(() => rmSync(root, { force: true, recursive: true }));
@@ -66,6 +72,28 @@ describe("findDrift", () => {
     const out = prepareCursorMcp(config);
     assert.equal(out.mcpServers.plane.type, undefined);
     assert.equal(out.mcpServers.local.type, "stdio");
+  });
+
+  it("points Claude and Cursor Stop hooks at the same script", () => {
+    const config = {
+      claude: { SessionStart: [], UserPromptSubmit: [] },
+      stop: {
+        cursorLoopLimit: 5,
+        script: "scripts/check/agent-stop-hook.mjs",
+        timeout: 600,
+      },
+    };
+    const claude = prepareClaudeHooks(config);
+    const cursor = prepareCursorHooks(config);
+    const claudeCommand = claude.hooks.Stop[0].hooks[0].command;
+    const cursorCommand = cursor.hooks.stop[0].command;
+    assert.ok(claudeCommand.includes("agent-stop-hook.mjs"));
+    assert.ok(claudeCommand.includes("--product claude"));
+    assert.equal(claude.hooks.Stop[0].hooks[0].timeout, 600);
+    assert.ok(cursorCommand.includes("agent-stop-hook.mjs"));
+    assert.ok(cursorCommand.includes("--product cursor"));
+    assert.equal(cursor.hooks.stop[0].loop_limit, 5);
+    assert.equal(cursor.hooks.stop[0].timeout, 600);
   });
 
   it("reports missing, changed and extra files", () => {

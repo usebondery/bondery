@@ -1,6 +1,7 @@
-import type { ChannelType } from "#primitives/channel/types.js";
-import type { Contact } from "../contact/types.js";
-import type { ImportantDateType } from "../important-date/types.js";
+import type { Contact } from "#entities/contact/types.js";
+import type { VCardSourceId } from "#entities/import/vcard-source.js";
+import type { ImportantDateType } from "#entities/important-date/types.js";
+import type { ChannelType, PhoneType } from "#primitives/channel/types.js";
 
 export interface ScrapedWorkHistoryEntry {
   companyLinkedinId?: string;
@@ -161,7 +162,7 @@ export interface VCardPreparedContact {
 export interface VCardPreparedPhone {
   preferred: boolean;
   prefix: string;
-  type: ChannelType;
+  type: PhoneType;
   value: string;
 }
 
@@ -197,7 +198,21 @@ export interface VCardPreparedImportantDate {
   type: ImportantDateType;
 }
 
+export interface VCardDialect {
+  encoding: string | null;
+  version: string | null;
+}
+
 export interface VCardParseResponse {
+  contacts: VCardPreparedContact[];
+  detectedSource: VCardSourceId | null;
+  dialect: VCardDialect;
+  invalidCount: number;
+  totalCount: number;
+  validCount: number;
+}
+
+export interface ThunderbirdParseResponse {
   contacts: VCardPreparedContact[];
   invalidCount: number;
   totalCount: number;
@@ -205,6 +220,13 @@ export interface VCardParseResponse {
 }
 
 export interface VCardImportCommitRequest {
+  contacts: VCardPreparedContact[];
+  /** Contact app of the file. It picks the default import group. Omitted means the generic group. */
+  source?: VCardSourceId;
+}
+
+/** The Thunderbird commit has one group, so unlike the vCard commit it takes no `source`. */
+export interface ThunderbirdImportCommitRequest {
   contacts: VCardPreparedContact[];
 }
 

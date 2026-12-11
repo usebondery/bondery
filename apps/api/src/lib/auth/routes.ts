@@ -17,14 +17,13 @@ import {
   betterAuthProtectedResourceMetadataPaths,
 } from "@bondery/helpers/globals/paths";
 import type { FastifyInstance, FastifyRequest } from "fastify";
-import { badRequest } from "../platform/errors/http-errors.js";
+import { assertFeatureAvailable } from "../platform/require-feature.js";
 import { CANONICAL_ORIGIN, sendFetchResponse, toFetchRequest } from "./fetch-bridge.js";
 import { auth } from "./index.js";
-import { oauthProviders } from "./oauth-provider-config.js";
-import { resolveUnconfiguredSocialOAuthProvider } from "./oauth-social-request.js";
+import { resolveSocialOAuthFeature } from "./oauth-social-request.js";
 import { isMagicLinkVerifyPath } from "./redact-auth-query.js";
 
-const TRAILING_SLASHES_PATTERN = /\/+$/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
 
 const authServerMetadataHandler = oauthProviderAuthServerMetadata(auth);
 const openIdConfigMetadataHandler = oauthProviderOpenIdConfigMetadata(auth);
@@ -105,18 +104,11 @@ export async function registerAuthRoutes(fastify: FastifyInstance): Promise<void
 
   fastify.route({
     async handler(request, reply) {
-      if (
-        resolveUnconfiguredSocialOAuthProvider(
-          request.method,
-          request.url,
-          request.body,
-          oauthProviders,
-        )
-      ) {
-        throw badRequest(
-          "OAuth provider is not configured on this instance",
-          "oauth_provider_not_configured",
-        );
+      // One wildcard route serves every provider, so the feature is read from the body. The
+      // registry decides, which is the rule `GET /features` reports.
+      const socialFeature = resolveSocialOAuthFeature(request.method, request.url, request.body);
+      if (socialFeature) {
+        assertFeatureAvailable(request, socialFeature);
       }
 
       const response = await auth.handler(toFetchRequest(request));

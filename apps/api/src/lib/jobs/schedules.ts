@@ -1,5 +1,13 @@
 import type { FastifyBaseLogger } from "fastify";
+import { runCarddavFirstBuild } from "../carddav/first-build.js";
+import { runCarddavNightly } from "../carddav/nightly.js";
 import { getBoss } from "./boss.js";
+import {
+  CARDDAV_FIRST_BUILD_QUEUE,
+  CARDDAV_RECONCILE_FULL_CRON,
+  CARDDAV_RECONCILE_FULL_QUEUE,
+  type CarddavFirstBuildPayload,
+} from "./carddav-jobs.js";
 import {
   runEnrichQueueCleanup,
   runIdempotencyKeyCleanup,
@@ -21,15 +29,34 @@ const JOB_QUEUES = [
   TLS_CERTIFICATE_QUEUE,
 ] as const;
 
+/** Deployment switches that decide which optional job groups run. */
+export interface JobOptions {
+  /** The `carddav` feature switch. Off registers no CardDAV queue, worker or schedule. */
+  isCarddavEnabled: boolean;
+}
+
 /** pg-boss requires queues to exist before workers or schedules attach. */
-export async function ensureJobQueues(): Promise<void> {
+export async function ensureJobQueues(options: JobOptions): Promise<void> {
   const boss = getBoss();
   for (const queue of JOB_QUEUES) {
     await boss.createQueue(queue);
   }
+  if (options.isCarddavEnabled) {
+    // One queued or active build per user (singletonKey). A failed build retries with backoff.
+    await boss.createQueue(CARDDAV_FIRST_BUILD_QUEUE, {
+      policy: "exclusive",
+      retryBackoff: true,
+      retryDelay: 30,
+      retryLimit: 3,
+    });
+    await boss.createQueue(CARDDAV_RECONCILE_FULL_QUEUE);
+  }
 }
 
-export async function registerJobWorkers(log: FastifyBaseLogger): Promise<void> {
+export async function registerJobWorkers(
+  log: FastifyBaseLogger,
+  options: JobOptions,
+): Promise<void> {
   const boss = getBoss();
 
   await boss.work(ENRICH_CLEANUP_QUEUE, async () => {
@@ -50,9 +77,24 @@ export async function registerJobWorkers(log: FastifyBaseLogger): Promise<void> 
   await boss.work(TLS_CERTIFICATE_QUEUE, async () => {
     await runTlsCertificateCheck(log);
   });
+
+  if (options.isCarddavEnabled) {
+    await boss.work<CarddavFirstBuildPayload>(CARDDAV_FIRST_BUILD_QUEUE, async (jobs) => {
+      for (const job of jobs) {
+        await runCarddavFirstBuild(job.data.userId, log);
+      }
+    });
+
+    await boss.work(CARDDAV_RECONCILE_FULL_QUEUE, async () => {
+      await runCarddavNightly(log);
+    });
+  }
 }
 
-export async function registerJobSchedules(log: FastifyBaseLogger): Promise<void> {
+export async function registerJobSchedules(
+  log: FastifyBaseLogger,
+  options: JobOptions,
+): Promise<void> {
   const boss = getBoss();
 
   // Hourly reminder digests (pg-boss replaces legacy pg_cron)
@@ -69,6 +111,15 @@ export async function registerJobSchedules(log: FastifyBaseLogger): Promise<void
 
   // Daily Postgres and object storage certificate expiry check at 03:30 UTC
   await boss.schedule(TLS_CERTIFICATE_QUEUE, "30 3 * * *", {}, { tz: "UTC" });
+
+  if (options.isCarddavEnabled) {
+    await boss.schedule(
+      CARDDAV_RECONCILE_FULL_QUEUE,
+      CARDDAV_RECONCILE_FULL_CRON,
+      {},
+      { tz: "UTC" },
+    );
+  }
 
   log.info({ queues: [...JOB_QUEUES] }, "pg-boss schedules registered");
 }

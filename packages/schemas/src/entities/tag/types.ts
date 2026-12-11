@@ -1,5 +1,5 @@
-import type { PaginationMeta } from "../_shared/types.js";
-import type { Contact, ContactPreview } from "../contact/types.js";
+import type { PaginationMeta } from "#entities/_shared/types.js";
+import type { Contact, ContactPreview } from "#entities/contact/types.js";
 
 export interface Tag {
   color: string | null;

@@ -1,5 +1,5 @@
 import type { ApiErrorType } from "@bondery/schemas/errors";
-import { ApiError } from "./ApiError.js";
+import { ApiError } from "#api/ApiError.js";
 
 type NestedApiErrorJson = {
   error?: {

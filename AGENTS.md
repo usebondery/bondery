@@ -21,10 +21,24 @@ Fix the root cause. Do not ship a stopgap and mention it in the report. Reproduc
 
 ## The loop: write, check, fix, report
 
-After every change, run `pnpm run check:changed` before you report. It runs only the checks your diff can break (Biome, stopgap wording, types for affected packages, docs, i18n, OpenAPI, API errors, env) in parallel, in well under a minute when cached. Fix failures at the cause, re-run, and report only when it passes. In Claude Code a Stop hook enforces this. CI runs the full `pnpm run check`.
+After every change, run `pnpm run check:changed` before you report. It runs only the checks your diff can break (Biome, stopgap wording, types for affected packages, docs, i18n, OpenAPI, API errors, env) in parallel, in well under a minute when cached. Biome applies safe fixes on the changed files (`--write`); it does not run `biome check --write .`. Fix failures at the cause, re-run, and report only when it passes. Claude Code and Cursor Stop hooks enforce this. CI runs the full `pnpm run check`.
+
+Package `dist` must be fresh. Types and Node generator scripts read compiled `dist`, so after you change `packages/*` (or switch branch) run `pnpm run build:packages` before any manual generator or type check. `check:changed` does this itself, first.
 
 Prefer a Biome rule for any code-structure rule (native rules first, GritQL plugins for custom patterns). Use a script only for what Biome cannot do: comment wording, rules scoped to the diff, commit messages and cross-file consistency.
 
+## Browser support: check, do not guess
+
+Never answer a browser-support question from memory. Run `pnpm exec caniuse <feature>` (`@bramus/caniuse-cli`, a root dev dependency) and read its table. Run `pnpm exec caniuse --update` when it reports old data. Use modern web APIs directly, with no fallback for a browser the table shows as unsupported by the browsers we target.
+
+## Commits: commit means push
+
+When the user asks you to commit, commit and push the branch in the same step. Never push `main` or `master` without asking first. Report a failed push; do not retry it silently.
+
+## Translations: use DeepL
+
+Translate UI strings with the DeepL API, never from memory: `pnpm run i18n:translate -- --file <catalog file> --keys <a.b,c.d>`. Pull the key once with `pnpm run env:pull:dev` (it lands in the gitignored `.agents/tools/deepl.env.local`). Send English catalog strings only, never user data. Read `.agents/skills/bondery-i18n/references/deepl.md` first: DeepL cannot set the form of address for 18 locales, and the tool leaves those for you to translate by hand.
+
 ## Agent files: one source
 
-Edit agent definitions in `.agents/agents/`, skills in `.agents/skills/`, and team MCP servers in `.agents/mcp/mcp.json`. Never edit `.claude/agents/`, `.claude/skills/`, `.cursor/agents/`, `.mcp.json`, or `.cursor/mcp.json`: they are generated mirrors so Claude Code (including inside Orca) and Cursor see the same files. Pre-commit runs `pnpm run agents:sync` and stages the mirrors; `check:agent-files` fails on drift in `check:changed` and CI. Plane MCP is stdio via `scripts/dev/plane-mcp-stdio.mjs` and reads `.agents/mcp/plane.env.local` (gitignored; seed from `plane.env.local.example` or `pnpm run setup:worktree`).
+Edit agent definitions in `.agents/agents/`, skills in `.agents/skills/`, team MCP servers in `.agents/mcp/mcp.json`, and agent hook config in `.agents/hooks/hooks.json`. Never edit `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, `.cursor/agents/`, `.cursor/hooks.json`, `.mcp.json`, or `.cursor/mcp.json`: they are generated mirrors so Claude Code (including inside Orca) and Cursor see the same files. Pre-commit runs `pnpm run agents:sync` and stages the mirrors; `check:agent-files` fails on drift in `check:changed` and CI. Plane MCP is stdio via `scripts/dev/plane-mcp-stdio.mjs` and reads `.agents/mcp/plane.env.local` (gitignored; seed from `plane.env.local.example`, `pnpm run env:pull:dev`, or `pnpm run setup:worktree`). Claude Code and Cursor Stop hooks both run `scripts/check/agent-stop-hook.mjs` (`check:changed`). Claude-only SessionStart and UserPromptSubmit hooks stay under `claude` in `.agents/hooks/hooks.json` and still call scripts in `scripts/` (see `scripts/dev/claude-prompt-hook.mjs`).

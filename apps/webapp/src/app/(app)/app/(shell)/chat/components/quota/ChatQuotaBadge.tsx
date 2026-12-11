@@ -12,6 +12,11 @@ import { useChatPageTranslations } from "@/lib/i18n/generated/hooks";
 export function ChatQuotaBadge({ subscriptionStatus }: { subscriptionStatus: SubscriptionStatus }) {
   const t = useChatPageTranslations();
 
+  // A deployment that caps nothing has no allowance to count down. See ADR 0038 question 1.
+  if (!subscriptionStatus.aiQuotaEnforced) {
+    return null;
+  }
+
   if (subscriptionStatus.plan === "premium") {
     const { aiMessagesUsed, aiMessageLimit } = subscriptionStatus;
     if (aiMessageLimit <= 0 || aiMessagesUsed / aiMessageLimit < 0.8) {
@@ -37,6 +42,15 @@ export function ChatQuotaBadge({ subscriptionStatus }: { subscriptionStatus: Sub
 
   const remaining = subscriptionStatus.aiMessageLimit - subscriptionStatus.aiMessagesUsed;
 
+  const resolveValue = () => {
+    if (remaining <= 1) {
+      return "red";
+    }
+    if (remaining <= 2) {
+      return "orange";
+    }
+    return "blue";
+  };
   return (
     <Tooltip
       label={t("quotaTooltip", {
@@ -44,11 +58,7 @@ export function ChatQuotaBadge({ subscriptionStatus }: { subscriptionStatus: Sub
         remaining,
       })}
     >
-      <Badge
-        color={remaining <= 1 ? "red" : remaining <= 2 ? "orange" : "blue"}
-        size="sm"
-        variant="light"
-      >
+      <Badge color={resolveValue()} size="sm" variant="light">
         {t("quotaBadge", {
           limit: subscriptionStatus.aiMessageLimit,
           remaining,

@@ -36,12 +36,15 @@ Before acting, read:
 - **Build** every touched workspace before declaring done
 - **Do not invent** breaking-change fixes — follow official migration guides and codemods
 - **Do not** upgrade multiple ecosystems in one PR
+- **Do not** merge Dependabot PRs directly — absorb bumps locally per workflow Step 2S so they pass verification and the normal PR → RC flow
 - **Do not** pin old versions without documenting why in the deferred table
 - **Do not** hand-edit upstream CLI skill files after `npx skills update`; first-party `bondery-*` skills are not CLI-updatable
 
 ## Workflow
 
 ### 1. Inventory
+
+First clear the Dependabot queue per [workflow Step 2S](../../.agents/workflows/chores/UPGRADE-PACKAGES.md): list open `app/dependabot` PRs, apply each bump locally, verify, fold into one `deps(security)` PR, and close the Dependabot PRs as superseded. Never merge a Dependabot PR yourself.
 
 ```bash
 pnpm outdated -r
@@ -53,7 +56,7 @@ Classify each entry:
 
 - **Patch/minor within range** → bulk path (Step 1 in workflow)
 - **Major / range edit** → one ecosystem per PR (Step 2 in workflow)
-- **Security advisory** → one fix per PR
+- **Security advisory / Dependabot PR** → workflow Step 2S (one unified verified PR)
 
 Save the baseline list for the handoff summary.
 
@@ -176,6 +179,7 @@ End every upgrade with the summary templates in [`.agents/workflows/chores/UPGRA
 ## Done Criteria
 
 - [ ] Baseline outdated list captured before changes
+- [ ] Open Dependabot security PRs absorbed into a verified local PR (or recorded as deferred)
 - [ ] Locked agent skills refreshed with `npx skills update` (or recorded as no-op / deferred)
 - [ ] Migration guides consulted for every major bump
 - [ ] Packages updated per workflow (one ecosystem per PR for majors)

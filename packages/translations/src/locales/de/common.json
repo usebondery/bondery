@@ -23,6 +23,7 @@
     "retry": "Erneut versuchen",
     "save": "Speichern",
     "saveChanges": "Änderungen speichern",
+    "search": "Suchen…",
     "select": "Auswählen",
     "viewContacts": "Kontakte ansehen",
     "viewMergedContact": "Zusammengeführten Kontakt ansehen"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Nein, abbrechen",
     "yesDelete": "Ja, löschen"
+  },
+  "dates": {
+    "withoutYear": "Ohne Jahresangabe",
+    "withoutYearHint": "Blendet das Jahr bei wiederkehrenden Terminen wie Geburtstagen aus"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Billing pending subscription store failed.",
       "billing_subscription_upsert_failed": "Billing subscription upsert failed.",
       "billing_user_lookup_failed": "Billing user lookup failed.",
+      "carddav_device_limit_exceeded": "Du hast das Gerätelimit erreicht. Entferne ein Gerät und versuch es nochmal.",
+      "carddav_device_not_found": "Dieses Gerät wurde nicht gefunden.",
       "chat": "Chat session failed to update session.",
       "chat_quota_exceeded": "Chat quota exceeded.",
       "chat_session_failed_to_create_session": "Chat session failed to create session.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Failed to load profile contact.",
       "failed_to_process_webhook": "Failed to process webhook.",
       "failed_to_render_or_send_feedback_email_": "Failed to render or send feedback email .",
+      "feature_unavailable": "Diese Funktion ist auf diesem Server nicht verfügbar.",
       "group": "Group remove members invalid body.",
       "group_add_contacts_invalid_body": "Group add contacts invalid body.",
       "group_failed": "Group failed.",
@@ -122,10 +130,14 @@
       "import": "Import vcard failed.",
       "import_bondery_failed": "Dein Import wurde nicht abgeschlossen. Versuche es erneut.",
       "import_bondery_invalid": "Das ist kein gültiger Bondery-Export. Lade ihn in den Einstellungen herunter und versuche es erneut.",
+      "import_csv_unrecognized": "Diese CSV-Datei ist kein Outlook-Kontaktexport, den Bondery lesen kann. Öffne in Outlook im Web den Bereich „Personen“, klicke auf „Kontakte exportieren“ und lade diese Datei hoch.",
       "import_failed": "Import failed.",
+      "import_file_invalid": "Wir konnten diese Datei nicht lesen. Exportiere deine Kontakte erneut und lade dann die neue Datei hoch.",
+      "import_file_kinds_mixed": "Lade immer nur eine Art von Dateien hoch. Importiere deine vCard-Dateien und deine CSV-Dateien getrennt.",
       "import_instagram_failed": "Import instagram failed.",
       "import_linkedin_failed": "Import linkedin failed.",
-      "import_vcard_failed": "Import vcard failed.",
+      "import_row_limit_exceeded": "Diese CSV-Datei hat mehr als 20.000 Zeilen. Teile sie in kleinere Dateien auf und importiere diese dann nacheinander.",
+      "import_vcard_failed": "Dein Import wurde nicht abgeschlossen. Versuche es erneut.",
       "important": "Important date duplicate.",
       "important_date_duplicate": "Important date duplicate.",
       "interaction": "Interaction update failed.",
@@ -142,11 +154,11 @@
       "invalid": "Invalid api key.",
       "invalid_api_key": "Invalid api key.",
       "jwt": "Jwt signing misconfigured.",
+      "license_required": "Für diese Funktion ist auf diesem Server eine Lizenz erforderlich.",
       "merge": "Merge recommendation not found.",
       "merge_recommendation_id_required": "Merge recommendation id required.",
       "merge_recommendation_not_found": "Merge recommendation not found.",
       "not_found": "Der angeforderte Eintrag wurde nicht gefunden.",
-      "oauth_provider_not_configured": "Diese Anmeldemethode ist auf dieser Instanz nicht verfügbar.",
       "onboarding": "Onboarding failed to update import follow up.",
       "onboarding_failed_to_complete_onboarding": "Onboarding failed to complete onboarding.",
       "onboarding_failed_to_dismiss_getting_started": "Onboarding failed to dismiss getting started.",
@@ -182,6 +194,7 @@
       "tag_failed": "Tag failed.",
       "tag_label_exists": "A tag with this name already exists.",
       "tag_not_found": "Tag not found.",
+      "upstream_provider_error": "Ein verbundener Dienst hat nicht geantwortet. Bitte versuche es in Kürze erneut.",
       "user": "User lookup failed.",
       "user_lookup_failed": "User lookup failed.",
       "validation_error": "Einige der eingegebenen Angaben sind ungültig.",

@@ -5,7 +5,7 @@ export {
   type PrismaClient,
   prisma,
   resetPrismaForTests,
-} from "./client.js";
+} from "#client.js";
 export {
   DATABASE_SSL_MODE_ENV,
   DATABASE_SSL_MODES,
@@ -19,5 +19,5 @@ export {
   prismaCliUrl,
   resolveDatabaseTls,
   stripTlsParams,
-} from "./connection/database-tls.js";
-export * from "./generated/prisma/client.js";
+} from "#connection/database-tls.js";
+export * from "#generated/prisma/client.js";

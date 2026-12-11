@@ -165,7 +165,7 @@ After schema changes, commit the new migration files and regenerate the Prisma c
 
 ## Shared packages
 
-All compilable packages extend `@bondery/typescript-config` (NodeNext, `declaration` + `declarationMap`). Internal imports use `#*` subpath imports with `.js` extensions; external consumers use `package.json` `exports` (`default` → `dist/`).
+All compilable packages extend `@bondery/typescript-config` (NodeNext, `declaration` + `declarationMap`). Internal imports use `#` subpath imports with `.js` extensions, never relative paths (a Biome rule enforces it); external consumers use `package.json` `exports` (`default` → `dist/`). In local dev, apps read package `src` through the `@bondery/source` and `development` conditions, so no package build or watcher runs.
 
 | Package | Role |
 |---------|------|
@@ -174,12 +174,12 @@ All compilable packages extend `@bondery/typescript-config` (NodeNext, `declarat
 | [`packages/schemas`](https://github.com/usebondery/bondery/tree/main/packages/schemas) | Zod schemas, types, sync protocol, locale catalog |
 | [`packages/translations`](https://github.com/usebondery/bondery/tree/main/packages/translations) | i18next namespaces and JSON locale files (`en`, `cs`, `de`, `es`, `fr`, `hu`, `pl`, `pt`, `ru`, `sk`, `uk`) |
 | [`packages/helpers`](https://github.com/usebondery/bondery/tree/main/packages/helpers) | Shared utilities, `API_ROUTES`, global URLs |
-| [`packages/emails`](https://github.com/usebondery/bondery/tree/main/packages/emails) | React Email templates (`preview` for local dev, `dev` for `tsc --watch`) |
+| [`packages/emails`](https://github.com/usebondery/bondery/tree/main/packages/emails) | React Email templates (`preview` for local dev) |
 | [`packages/mantine-next`](https://github.com/usebondery/bondery/tree/main/packages/mantine-next) | Reusable Mantine components for Next.js apps |
 | [`packages/branding`](https://github.com/usebondery/bondery/tree/main/packages/branding) | Logos, icon assets, React icon components (`@bondery/branding/react`) |
 | [`packages/vcard`](https://github.com/usebondery/bondery/tree/main/packages/vcard) | vCard generation for API export and share flows |
 
-**Build:** `rimraf dist && tsc` per package. **Exports:** run `pnpm run sync-exports` after adding public subpaths. **Go-to-definition:** `declarationMap` maps from `dist/*.d.ts` back to `src/`.
+**Build:** clean and `tsc` per package (`scripts/pkg/build-package.mjs`); production builds and the API image read `dist/`. **Exports:** run `pnpm run sync-exports` after adding public subpaths. **Go-to-definition:** `declarationMap` maps from `dist/*.d.ts` back to `src/`.
 
 ### Schemas
 

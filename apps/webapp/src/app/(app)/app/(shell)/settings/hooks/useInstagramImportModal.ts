@@ -1,9 +1,9 @@
 "use client";
 
 import { getUserFacingError } from "@bondery/helpers/api";
-import { errorNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate, warningNotificationTemplate } from "@bondery/mantine-next";
 import type { InstagramImportStrategy, InstagramPreparedContact } from "@bondery/schemas";
-import { SOCIAL_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
+import { IMPORT_UPLOAD_MAX_MIB, SOCIAL_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
 import { notifications } from "@mantine/notifications";
 import { useRef, useState } from "react";
 import { captureImportComplete } from "@/lib/analytics/imports";
@@ -49,7 +49,7 @@ export function useInstagramImportModal({
       case "no-file":
         return t("ZipNoFile");
       case "file-too-large":
-        return t("ZipTooLarge");
+        return t("ZipTooLarge", { maxMb: IMPORT_UPLOAD_MAX_MIB });
       case "invalid-extension":
         return t("ZipInvalidExtension");
       case "invalid-mime":
@@ -166,11 +166,12 @@ export function useInstagramImportModal({
 
   const parseUpload = async () => {
     if (!uploadedZip) {
-      notifications.show({
-        color: "yellow",
-        message: t("MissingUpload"),
-        title: t("ErrorTitle"),
-      });
+      notifications.show(
+        warningNotificationTemplate({
+          description: t("MissingUpload"),
+          title: t("ErrorTitle"),
+        }),
+      );
       return;
     }
 
@@ -201,11 +202,12 @@ export function useInstagramImportModal({
 
   const handleImport = async () => {
     if (importableContacts.length === 0) {
-      notifications.show({
-        color: "yellow",
-        message: t("NoContactsSelected"),
-        title: t("ErrorTitle"),
-      });
+      notifications.show(
+        warningNotificationTemplate({
+          description: t("NoContactsSelected"),
+          title: t("ErrorTitle"),
+        }),
+      );
       return;
     }
 

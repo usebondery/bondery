@@ -30,7 +30,7 @@ import { killDevPort } from "./kill-dev-port.mjs";
  * @param {unknown} value
  * @returns {unknown}
  */
-const PATTERN_5E5B5C774023_RE = /^[\w@#./:=+-]+$/;
+const PATTERN_5E5B5C774023_RE = /^[\w@#./:=+-]+$/u;
 
 function asUnknown(value) {
   return value;
@@ -303,9 +303,20 @@ function start() {
   console.log(`[dev] target: ${label}`);
   console.log(`[dev] run: ${commandLine}`);
 
+  // Turbo pipes the output of its tasks, so a task no longer sees a terminal. FORCE_COLOR tells
+  // each task, such as the boot report, that the terminal behind the pipe shows color.
+  const env = { ...process.env };
+  if (process.stdout.isTTY && env.NO_COLOR === undefined && env.FORCE_COLOR === undefined) {
+    env.FORCE_COLOR = "1";
+  }
+
+  // Windows runs `pnpm` as a .cmd shim, and a .cmd shim needs a shell. The command line is built
+  // from fixed task names and each part goes through shellQuote.
+  // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
   child = spawn(commandLine, {
     cwd: repoRoot,
     detached: !IS_WINDOWS,
+    env,
     shell: true,
     stdio: "inherit",
   });

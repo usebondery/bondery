@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   importantDateInputSchema,
   importantDateNotifyDaysSchema,
@@ -8,7 +7,7 @@ import type {
   importantDatesListResponseSchema,
   importantDateTypeSchema,
   replaceImportantDatesSchema,
-} from "./schema.js";
+} from "#entities/important-date/schema.js";
 import type {
   ImportantDate,
   ImportantDateInputValidated,
@@ -18,7 +17,8 @@ import type {
   ImportantDatesListResponse,
   ImportantDateType,
   ReplaceImportantDatesInput,
-} from "./types.js";
+} from "#entities/important-date/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ImportantDateType = Assert<
   IsEqual<ImportantDateType, z.infer<typeof importantDateTypeSchema>>

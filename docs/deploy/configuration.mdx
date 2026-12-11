@@ -2,7 +2,7 @@
 title: Configuration
 description: Set the BONDERY_* variables that the stack reads. Copy the generated env example, fill in the core secrets, then review each optional service.
 icon: AdjustmentsHorizontal
-last_updated: 2026-11-23
+last_updated: 2026-12-10
 ---
 
 ## Core secrets
@@ -162,7 +162,7 @@ Compose derives public `https://…` URLs and Traefik `Host()` rules. Do not set
 
 Auth runs on the API (`/auth/*`). The API is its own OAuth issuer (`baseURL` = `BONDERY_PUBLIC_API_URL`). Webapp, mobile, and the Chrome extension are independent OAuth 2.1 + PKCE clients.
 
-1. GitHub and LinkedIn OAuth apps are optional. Set **both** `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_ID` and `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_SECRET` (and/or the LinkedIn pair) to enable that method. Empty or half-set pairs stay unavailable until you set both and restart the API. Check `GET /oauth-providers`. Removing a provider locks out people who only use it.
+1. GitHub and LinkedIn OAuth apps are optional. Set **both** `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_ID` and `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_SECRET` (and/or the LinkedIn pair) to enable that method. Empty or half-set pairs stay unavailable until you set both and restart the API. Each provider is an [optional feature](./features.mdx) (`auth-github`, `auth-linkedin`). Check `GET /features` or `GET /oauth-providers`. Removing a provider locks out people who only use it.
 2. In GitHub / LinkedIn developer settings, callback URL:
 
    `https://<BONDERY_INFRA_API_DOMAIN>/auth/callback/github` (or `/linkedin`)
@@ -218,6 +218,23 @@ All listeners use TLS 1.3.
 
 **Certificate expiry.** The API logs the TLS version and the days left on the gateway certificate at boot, and checks it daily with the Postgres certificate. It warns 90 days before expiry and logs an error 14 days before. See [Object storage TLS certificate](./secrets.mdx#storage_tls_certificate) to renew it.
 
+## CardDAV contact sync
+
+`BONDERY_INFRA_CARDDAV_ENABLED` turns CardDAV on for the whole deployment. The default is `false`. Only the value `true` turns it on. CardDAV is one of the [optional features](./features.mdx), and it needs no other variable.
+
+| Value | Effect |
+|-------|--------|
+| `false` | The API registers no `/dav/*` route and no `/.well-known/carddav` route. Both answer `404`. |
+| `true` | The API serves CardDAV on its own host, `BONDERY_PUBLIC_API_URL`. `/.well-known/carddav` redirects to `/dav/` on that host. |
+
+The API reads the switch once at boot. Restart the API after you change it. Set it to `false` and restart to stop all CardDAV traffic during an incident. Data stays in the database.
+
+Each stack decides for itself. A staging stack and a production stack keep separate data, so enabling one does not enable the other. Devices sign in over HTTPS with a device key and never reach any other API route.
+
+## Optional features
+
+Stripe, Mapy.com, Anthropic and PostHog are optional. Leave their variables blank to run without them. [Optional features](./features.mdx) lists each variable and says what the product does when the feature is off.
+
 ## Local development parity
 
 Contributors use the same variable names in root `.env.local`. See [Environment configuration](../contributing/environment.mdx).
@@ -225,6 +242,7 @@ Contributors use the same variable names in root `.env.local`. See [Environment 
 ## Related
 
 * [Installation](./installation.mdx)
+* [Optional features](./features.mdx)
 * [Secrets management](./secrets.mdx)
 * [Updates](./update.mdx)
 * [Backups](./backups.mdx)

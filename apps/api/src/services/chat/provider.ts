@@ -3,17 +3,22 @@ import type { ChatModelId } from "./models.js";
 import { resolveAnthropicModelId } from "./models.js";
 
 /**
- * Real Anthropic keys are `sk-ant-api03-…` and much longer than the env
- * example `sk-ant-<your-anthropic-api-key>`. Health only checks non-empty.
+ * The Anthropic key this deployment holds, handed over once at boot.
+ *
+ * The module reads no environment variable. What counts as a real key is the `ai-chat` registry
+ * entry's rule, applied once by the boot wiring, so the chat provider and the health report can
+ * no longer disagree about the same key (ADR 0038 section 5).
  */
-const MIN_ANTHROPIC_API_KEY_LENGTH = 40;
+let apiKey: string | null = null;
 
-export function resolveAnthropicApiKey(configValue: string | undefined): string | undefined {
-  const key = (configValue ?? process.env["BONDERY_PRIVATE_ANTHROPIC_API_KEY"] ?? "").trim();
-  if (key.length < MIN_ANTHROPIC_API_KEY_LENGTH) {
-    return undefined;
-  }
-  return key;
+/** Hands the chat provider its key, or `null` when this deployment holds no real one. */
+export function configureChatProvider(key: string | null): void {
+  apiKey = key;
+}
+
+/** The Anthropic key, or `null` when AI chat is not available on this deployment. */
+export function getChatApiKey(): string | null {
+  return apiKey;
 }
 
 /**
@@ -23,14 +28,14 @@ export function resolveAnthropicApiKey(configValue: string | undefined): string 
  * `modelId` is the public chat model id. An omitted id stays on the default,
  * so title generation and old clients keep the cheap model.
  *
+ * The key is passed in rather than read here, because a chat turn and its title generation must
+ * use the one key the request started with.
+ *
  * @returns An AI SDK-compatible language model.
  */
-export function getChatModel(
-  apiKey = process.env["BONDERY_PRIVATE_ANTHROPIC_API_KEY"],
-  modelId?: ChatModelId,
-) {
+export function getChatModel(key: string, modelId?: ChatModelId) {
   const anthropic = createAnthropic({
-    apiKey,
+    apiKey: key,
   });
 
   return anthropic(resolveAnthropicModelId(modelId));

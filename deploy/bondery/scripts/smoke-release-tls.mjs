@@ -15,8 +15,8 @@ const GRPC_NODES = [
   "seaweedfs-filer:18888",
   "seaweedfs-s3:18333",
 ];
-const POSTGRES_NO_ENCRYPTION_RE = /no encryption/;
-const POSTGRES_CERT_VERIFY_FAILED_RE = /certificate verify failed/i;
+const POSTGRES_NO_ENCRYPTION_RE = /no encryption/u;
+const POSTGRES_CERT_VERIFY_FAILED_RE = /certificate verify failed/iu;
 
 /**
  * @param {unknown} value
@@ -325,7 +325,11 @@ export function apiHttpsOnlyFailures(results) {
 export function assertApiHttpsOnly({ compose, fail }) {
   let health = apiHealth(compose);
   // The healthcheck runs every 30 s after a 45 s start period.
-  for (let attempt = 0; attempt < 30 && health !== "healthy" && health !== "unhealthy"; attempt++) {
+  for (
+    let attempt = 0;
+    attempt < 30 && health !== "healthy" && health !== "unhealthy";
+    attempt += 1
+  ) {
     pause(3000);
     health = apiHealth(compose);
   }

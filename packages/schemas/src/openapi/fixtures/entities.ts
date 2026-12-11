@@ -3,7 +3,7 @@ import {
   EXAMPLE_CONTACT_ID_2,
   EXAMPLE_ISO_TIMESTAMP,
   EXAMPLE_USER_ID,
-} from "./primitives.js";
+} from "#openapi/fixtures/primitives.js";
 
 const nullContactFields = {
   addresses: null,
@@ -253,6 +253,7 @@ export const EXAMPLE_VCARD_PREPARED_CONTACT = {
 export const EXAMPLE_SUBSCRIPTION_STATUS = {
   aiMessageLimit: 500,
   aiMessagesUsed: 12,
+  aiQuotaEnforced: true,
   aiMonthlyResetAt: EXAMPLE_ISO_TIMESTAMP,
   amount: 900,
   billingStatus: "active" as const,

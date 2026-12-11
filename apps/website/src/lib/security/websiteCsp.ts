@@ -4,7 +4,7 @@ import {
   resolveCspReportEndpoint,
   WEBAPP_TRUSTED_TYPES_POLICIES,
 } from "@bondery/helpers/security";
-import { getApiUrl, getCspReportEnabled, getPlausibleHost, isDevelopment } from "@/lib/env";
+import { getCspReportEnv, getPlausibleHost, isDevelopment } from "@/lib/env";
 
 /**
  * Self-hosted Plausible origin for the analytics script.
@@ -51,10 +51,7 @@ export function buildWebsiteCsp(): WebsiteCsp {
   const nonce = createNonce();
   const isDev = isDevelopment();
   const plausibleOrigin = getPlausibleCspOrigin();
-  const reportEndpoint = resolveCspReportEndpoint({
-    BONDERY_PUBLIC_API_URL: getApiUrl(),
-    BONDERY_PUBLIC_CSP_REPORT_ENABLED: getCspReportEnabled(),
-  });
+  const reportEndpoint = resolveCspReportEndpoint(getCspReportEnv());
 
   const shared = {
     connectSrc: ["https://api.github.com", plausibleOrigin],

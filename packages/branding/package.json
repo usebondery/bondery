@@ -5,6 +5,7 @@
     "@vitejs/plugin-react": "^6.0.4",
     "cn": "^0.5.2",
     "fastify-zod-openapi": "^5.7.0",
+    "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-email": "^6.11.16",
     "react-i18next": "^18.0.3",
@@ -16,157 +17,214 @@
     "@types/node": "^26.1.2",
     "@types/react": "~19.3.0",
     "i18next-cli": "^1.91.0",
-    "react": "^19.3.0",
     "rimraf": "^6.1.4",
     "tsx": "^4.23.1",
     "typescript": "^7.0.2"
   },
   "exports": {
     ".": {
+      "@bondery/source": "./src/index.ts",
+      "development": "./src/index.ts",
       "default": "./dist/index.js",
       "import": "./dist/index.js",
       "node": "./dist/index.js",
       "types": "./src/index.ts"
     },
     "./*": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
       "default": "./dist/*.js",
       "import": "./dist/*.js",
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
     "./og": {
+      "@bondery/source": "./src/og/index.ts",
+      "development": "./src/og/index.ts",
       "default": "./dist/og/index.js",
       "import": "./dist/og/index.js",
       "node": "./dist/og/index.js",
       "types": "./src/og/index.ts"
     },
     "./react": {
+      "@bondery/source": "./src/react/index.ts",
+      "development": "./src/react/index.ts",
       "default": "./dist/react/index.js",
       "import": "./dist/react/index.js",
       "node": "./dist/react/index.js",
       "types": "./src/react/index.ts"
     },
     "./brandIcons.generated": {
+      "@bondery/source": "./src/brandIcons.generated.ts",
+      "development": "./src/brandIcons.generated.ts",
       "default": "./dist/brandIcons.generated.js",
       "import": "./dist/brandIcons.generated.js",
       "node": "./dist/brandIcons.generated.js",
       "types": "./src/brandIcons.generated.ts"
     },
     "./brandMarks.generated": {
+      "@bondery/source": "./src/brandMarks.generated.ts",
+      "development": "./src/brandMarks.generated.ts",
       "default": "./dist/brandMarks.generated.js",
       "import": "./dist/brandMarks.generated.js",
       "node": "./dist/brandMarks.generated.js",
       "types": "./src/brandMarks.generated.ts"
     },
     "./colors": {
+      "@bondery/source": "./src/colors.ts",
+      "development": "./src/colors.ts",
       "default": "./dist/colors.js",
       "import": "./dist/colors.js",
       "node": "./dist/colors.js",
       "types": "./src/colors.ts"
     },
     "./colors.test": {
+      "@bondery/source": "./src/colors.test.ts",
+      "development": "./src/colors.test.ts",
       "default": "./dist/colors.test.js",
       "import": "./dist/colors.test.js",
       "node": "./dist/colors.test.js",
       "types": "./src/colors.test.ts"
     },
     "./og/Logotype": {
+      "@bondery/source": "./src/og/Logotype.tsx",
+      "development": "./src/og/Logotype.tsx",
       "default": "./dist/og/Logotype.js",
       "import": "./dist/og/Logotype.js",
       "node": "./dist/og/Logotype.js",
       "types": "./src/og/Logotype.tsx"
     },
     "./og/OgMarketing": {
+      "@bondery/source": "./src/og/OgMarketing.tsx",
+      "development": "./src/og/OgMarketing.tsx",
       "default": "./dist/og/OgMarketing.js",
       "import": "./dist/og/OgMarketing.js",
       "node": "./dist/og/OgMarketing.js",
       "types": "./src/og/OgMarketing.tsx"
     },
     "./og/OgTitled": {
+      "@bondery/source": "./src/og/OgTitled.tsx",
+      "development": "./src/og/OgTitled.tsx",
       "default": "./dist/og/OgTitled.js",
       "import": "./dist/og/OgTitled.js",
       "node": "./dist/og/OgTitled.js",
       "types": "./src/og/OgTitled.tsx"
     },
     "./og/constants": {
+      "@bondery/source": "./src/og/constants.ts",
+      "development": "./src/og/constants.ts",
       "default": "./dist/og/constants.js",
       "import": "./dist/og/constants.js",
       "node": "./dist/og/constants.js",
       "types": "./src/og/constants.ts"
     },
     "./og/fonts": {
+      "@bondery/source": "./src/og/fonts.ts",
+      "development": "./src/og/fonts.ts",
       "default": "./dist/og/fonts.js",
       "import": "./dist/og/fonts.js",
       "node": "./dist/og/fonts.js",
       "types": "./src/og/fonts.ts"
     },
     "./og/truncate": {
+      "@bondery/source": "./src/og/truncate.ts",
+      "development": "./src/og/truncate.ts",
       "default": "./dist/og/truncate.js",
       "import": "./dist/og/truncate.js",
       "node": "./dist/og/truncate.js",
       "types": "./src/og/truncate.ts"
     },
     "./react/AnthropicIcon": {
+      "@bondery/source": "./src/react/AnthropicIcon.tsx",
+      "development": "./src/react/AnthropicIcon.tsx",
       "default": "./dist/react/AnthropicIcon.js",
       "import": "./dist/react/AnthropicIcon.js",
       "node": "./dist/react/AnthropicIcon.js",
       "types": "./src/react/AnthropicIcon.tsx"
     },
     "./react/BonderyDynamicLogotype": {
+      "@bondery/source": "./src/react/BonderyDynamicLogotype.tsx",
+      "development": "./src/react/BonderyDynamicLogotype.tsx",
       "default": "./dist/react/BonderyDynamicLogotype.js",
       "import": "./dist/react/BonderyDynamicLogotype.js",
       "node": "./dist/react/BonderyDynamicLogotype.js",
       "types": "./src/react/BonderyDynamicLogotype.tsx"
     },
     "./react/BonderyIcon": {
+      "@bondery/source": "./src/react/BonderyIcon.tsx",
+      "development": "./src/react/BonderyIcon.tsx",
       "default": "./dist/react/BonderyIcon.js",
       "import": "./dist/react/BonderyIcon.js",
       "node": "./dist/react/BonderyIcon.js",
       "types": "./src/react/BonderyIcon.tsx"
     },
     "./react/BonderyIconWhite": {
+      "@bondery/source": "./src/react/BonderyIconWhite.tsx",
+      "development": "./src/react/BonderyIconWhite.tsx",
       "default": "./dist/react/BonderyIconWhite.js",
       "import": "./dist/react/BonderyIconWhite.js",
       "node": "./dist/react/BonderyIconWhite.js",
       "types": "./src/react/BonderyIconWhite.tsx"
     },
     "./react/BonderyLogotypeBlack": {
+      "@bondery/source": "./src/react/BonderyLogotypeBlack.tsx",
+      "development": "./src/react/BonderyLogotypeBlack.tsx",
       "default": "./dist/react/BonderyLogotypeBlack.js",
       "import": "./dist/react/BonderyLogotypeBlack.js",
       "node": "./dist/react/BonderyLogotypeBlack.js",
       "types": "./src/react/BonderyLogotypeBlack.tsx"
     },
     "./react/BonderyLogotypeWhite": {
+      "@bondery/source": "./src/react/BonderyLogotypeWhite.tsx",
+      "development": "./src/react/BonderyLogotypeWhite.tsx",
       "default": "./dist/react/BonderyLogotypeWhite.js",
       "import": "./dist/react/BonderyLogotypeWhite.js",
       "node": "./dist/react/BonderyLogotypeWhite.js",
       "types": "./src/react/BonderyLogotypeWhite.tsx"
     },
     "./react/BrandIcon": {
+      "@bondery/source": "./src/react/BrandIcon.tsx",
+      "development": "./src/react/BrandIcon.tsx",
       "default": "./dist/react/BrandIcon.js",
       "import": "./dist/react/BrandIcon.js",
       "node": "./dist/react/BrandIcon.js",
       "types": "./src/react/BrandIcon.tsx"
     },
     "./react/index.d": {
+      "@bondery/source": "./src/react/index.d.ts",
+      "development": "./src/react/index.d.ts",
       "default": "./dist/react/index.d.js",
       "import": "./dist/react/index.d.js",
       "node": "./dist/react/index.d.js",
       "types": "./src/react/index.d.ts"
     },
     "./spacing": {
+      "@bondery/source": "./src/spacing.ts",
+      "development": "./src/spacing.ts",
       "default": "./dist/spacing.js",
       "import": "./dist/spacing.js",
       "node": "./dist/spacing.js",
       "types": "./src/spacing.ts"
     },
     "./spacing.test": {
+      "@bondery/source": "./src/spacing.test.ts",
+      "development": "./src/spacing.test.ts",
       "default": "./dist/spacing.test.js",
       "import": "./dist/spacing.test.js",
       "node": "./dist/spacing.test.js",
       "types": "./src/spacing.test.ts"
     },
+    "./storeBadges.generated": {
+      "@bondery/source": "./src/storeBadges.generated.ts",
+      "development": "./src/storeBadges.generated.ts",
+      "default": "./dist/storeBadges.generated.js",
+      "import": "./dist/storeBadges.generated.js",
+      "node": "./dist/storeBadges.generated.js",
+      "types": "./src/storeBadges.generated.ts"
+    },
     "./typography": {
+      "@bondery/source": "./src/typography.ts",
+      "development": "./src/typography.ts",
       "default": "./dist/typography.js",
       "import": "./dist/typography.js",
       "node": "./dist/typography.js",
@@ -184,30 +242,106 @@
     "src/assets"
   ],
   "imports": {
-    "#*": [
-      "./dist/*",
-      "./dist/*.js",
-      "./dist/*/index.js",
-      "./src/*",
-      "./src/*.ts",
-      "./src/*.tsx",
-      "./src/*/index.ts",
-      "./src/*/index.tsx"
-    ]
+    "#*.js": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": [
+        "./dist/*.js",
+        "./src/*.ts"
+      ]
+    },
+    "#og/Logotype.js": {
+      "@bondery/source": "./src/og/Logotype.tsx",
+      "development": "./src/og/Logotype.tsx",
+      "default": [
+        "./dist/og/Logotype.js",
+        "./src/og/Logotype.tsx"
+      ]
+    },
+    "#og/OgMarketing.js": {
+      "@bondery/source": "./src/og/OgMarketing.tsx",
+      "development": "./src/og/OgMarketing.tsx",
+      "default": [
+        "./dist/og/OgMarketing.js",
+        "./src/og/OgMarketing.tsx"
+      ]
+    },
+    "#og/OgTitled.js": {
+      "@bondery/source": "./src/og/OgTitled.tsx",
+      "development": "./src/og/OgTitled.tsx",
+      "default": [
+        "./dist/og/OgTitled.js",
+        "./src/og/OgTitled.tsx"
+      ]
+    },
+    "#react/AnthropicIcon.js": {
+      "@bondery/source": "./src/react/AnthropicIcon.tsx",
+      "development": "./src/react/AnthropicIcon.tsx",
+      "default": [
+        "./dist/react/AnthropicIcon.js",
+        "./src/react/AnthropicIcon.tsx"
+      ]
+    },
+    "#react/BonderyDynamicLogotype.js": {
+      "@bondery/source": "./src/react/BonderyDynamicLogotype.tsx",
+      "development": "./src/react/BonderyDynamicLogotype.tsx",
+      "default": [
+        "./dist/react/BonderyDynamicLogotype.js",
+        "./src/react/BonderyDynamicLogotype.tsx"
+      ]
+    },
+    "#react/BonderyIcon.js": {
+      "@bondery/source": "./src/react/BonderyIcon.tsx",
+      "development": "./src/react/BonderyIcon.tsx",
+      "default": [
+        "./dist/react/BonderyIcon.js",
+        "./src/react/BonderyIcon.tsx"
+      ]
+    },
+    "#react/BonderyIconWhite.js": {
+      "@bondery/source": "./src/react/BonderyIconWhite.tsx",
+      "development": "./src/react/BonderyIconWhite.tsx",
+      "default": [
+        "./dist/react/BonderyIconWhite.js",
+        "./src/react/BonderyIconWhite.tsx"
+      ]
+    },
+    "#react/BonderyLogotypeBlack.js": {
+      "@bondery/source": "./src/react/BonderyLogotypeBlack.tsx",
+      "development": "./src/react/BonderyLogotypeBlack.tsx",
+      "default": [
+        "./dist/react/BonderyLogotypeBlack.js",
+        "./src/react/BonderyLogotypeBlack.tsx"
+      ]
+    },
+    "#react/BonderyLogotypeWhite.js": {
+      "@bondery/source": "./src/react/BonderyLogotypeWhite.tsx",
+      "development": "./src/react/BonderyLogotypeWhite.tsx",
+      "default": [
+        "./dist/react/BonderyLogotypeWhite.js",
+        "./src/react/BonderyLogotypeWhite.tsx"
+      ]
+    },
+    "#react/BrandIcon.js": {
+      "@bondery/source": "./src/react/BrandIcon.tsx",
+      "development": "./src/react/BrandIcon.tsx",
+      "default": [
+        "./dist/react/BrandIcon.js",
+        "./src/react/BrandIcon.tsx"
+      ]
+    }
   },
   "main": "./dist/index.js",
   "name": "@bondery/branding",
-  "peerDependencies": {
-    "react": "^19.2.7"
-  },
   "scripts": {
-    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs branding && node scripts/copy-brand-assets.mjs",
+    "build": "node ../../scripts/pkg/build-package.mjs @bondery/branding -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc -- scripts/copy-brand-assets.mjs",
     "check:types": "tsc --noEmit",
-    "compile": "tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs branding && node scripts/copy-brand-assets.mjs",
-    "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs branding",
+    "compile": "node ../../scripts/pkg/build-package.mjs @bondery/branding -- tsc -- scripts/copy-brand-assets.mjs",
+    "prepare": "pnpm run build",
     "generate:brand-marks": "tsx scripts/generate-brand-marks.ts",
     "generate:brand-icons": "tsx scripts/generate-brand-icons.ts",
-    "test": "tsx --test src/**/*.test.ts"
+    "generate:store-badges": "tsx scripts/generate-store-badges.ts",
+    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
   },
   "type": "module",
   "types": "./src/index.ts",

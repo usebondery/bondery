@@ -24,10 +24,6 @@ linkWorkspacePackages: true
 preferWorkspacePackages: true
 saveWorkspaceProtocol: rolling
 enableGlobalVirtualStore: true
-injectWorkspacePackages: true
-syncInjectedDepsAfterScripts:
-  - build
-  - compile
 
 # Third-party peer gaps under isolated + global virtual store.
 # @mantine/hooks imports react-dom; Vite resolves from the store link path.

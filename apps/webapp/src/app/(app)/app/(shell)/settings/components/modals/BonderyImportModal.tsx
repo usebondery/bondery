@@ -3,6 +3,7 @@
 import { ApiError, getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { CountChip, ModalFooter, ModalTitle } from "@bondery/mantine-next";
+import { IMPORT_UPLOAD_MAX_BYTES, IMPORT_UPLOAD_MAX_MIB } from "@bondery/schemas/constants";
 import { Alert, Group, Stack, Text } from "@mantine/core";
 import type { FileRejection } from "@mantine/dropzone";
 import { modals } from "@mantine/modals";
@@ -30,11 +31,10 @@ import { useImportBonderyExportMutation } from "@/lib/query/hooks/useImports";
 import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
 import { useImporterNavigationProgress } from "../../hooks/useImporterNavigationProgress";
 import { ImportIntroStep } from "../import/ImportIntroStep";
-import { ImportProcessingStep } from "../import/ImportModalProcessingSteps";
 import { IMPORT_ZIP_ACCEPT, ImportZipUploadStep } from "../import/ImportZipUploadStep";
+import { ImportProcessingStep } from "../import/importModalProcessingSteps";
 
 const IMPORT_CLIENT_TIMEOUT_MS = 180_000;
-const IMPORT_MAX_ZIP_BYTES = 100 * 1024 * 1024;
 
 type ImportPhase = "checking" | "finished" | "importing" | "intro" | "review" | "upload";
 type ImportErrorKind =
@@ -146,7 +146,7 @@ export function BonderyImportModal({ modalId }: BonderyImportModalProps) {
       return t("WrongFileVCard");
     }
     if (kind === "file_too_large") {
-      return t("FileTooLarge");
+      return t("FileTooLarge", { maxMb: IMPORT_UPLOAD_MAX_MIB });
     }
     return t("WrongFileGeneric");
   };
@@ -446,7 +446,7 @@ export function BonderyImportModal({ modalId }: BonderyImportModalProps) {
           </Alert>
         ) : null
       }
-      maxSize={IMPORT_MAX_ZIP_BYTES}
+      maxSize={IMPORT_UPLOAD_MAX_BYTES}
       onBack={() => {
         clearError();
         setPhase("intro");

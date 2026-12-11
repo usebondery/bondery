@@ -1,6 +1,6 @@
-import { ENV_MANIFEST } from "./manifest-entries.js";
-import type { OPS_DOKPLOY_SYNC_CONFIG_KEYS } from "./manifest-ops-keys.js";
-import type { DokploySyncTarget, EnvVarDef } from "./manifest-types.js";
+import { ENV_MANIFEST } from "#env/manifest-entries.js";
+import type { OPS_DOKPLOY_SYNC_CONFIG_KEYS } from "#env/manifest-ops-keys.js";
+import type { DokploySyncTarget, EnvVarDef } from "#env/manifest-types.js";
 
 /** Keys never synced to deploy/bondery Dokploy compose (derived in compose or Dokploy UI). */
 export const SERVICES_DOKPLOY_SYNC_EXCLUDE: Set<string> = new Set<string>([
@@ -74,8 +74,16 @@ export function entrySyncsToDokployTarget(entry: EnvVarDef, target: DokploySyncT
     return true;
   }
 
-  const inheritedTarget =
-    target === "website-beta" ? "website" : target === "services-beta" ? "services" : null;
+  const resolveInheritedTarget = () => {
+    if (target === "website-beta") {
+      return "website";
+    }
+    if (target === "services-beta") {
+      return "services";
+    }
+    return null;
+  };
+  const inheritedTarget = resolveInheritedTarget();
   if (inheritedTarget && syncTargets?.includes(inheritedTarget)) {
     return true;
   }

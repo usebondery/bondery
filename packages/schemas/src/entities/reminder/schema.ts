@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { NOTIFY_DAY_BEFORE, NOTIFY_FEW_DAYS_BEFORE, NOTIFY_WEEK_BEFORE } from "#constants/index.js";
-import { nullableDateTimeSchema } from "../_shared/schema.js";
-import { contactPreviewSchema } from "../contact/schema.js";
-import { importantDateSchema, importantDateTypeSchema } from "../important-date/schema.js";
+import { nullableDateTimeSchema } from "#entities/_shared/schema.js";
+import { contactPreviewSchema } from "#entities/contact/schema.js";
+import { importantDateSchema, importantDateTypeSchema } from "#entities/important-date/schema.js";
 import type {
   ReminderDigestItem,
   ReminderDigestRequest,
@@ -10,7 +10,7 @@ import type {
   ReminderDigestUser,
   UpcomingReminder,
   UpcomingRemindersResponse,
-} from "./types.js";
+} from "#entities/reminder/types.js";
 
 export const upcomingReminderSchema = z.object({
   importantDate: importantDateSchema.describe("Important date this reminder belongs to"),

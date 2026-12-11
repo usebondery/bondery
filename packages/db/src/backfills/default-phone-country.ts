@@ -1,6 +1,6 @@
 import { getCountryCodeForTimezone } from "@bondery/helpers/phone";
 
-import type { PrismaClient } from "../generated/prisma/client.js";
+import type { PrismaClient } from "#generated/prisma/client.js";
 
 export type BackfillDefaultPhoneCountryResult = {
   scanned: number;

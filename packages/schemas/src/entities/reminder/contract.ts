@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   reminderDigestItemSchema,
   reminderDigestRequestSchema,
@@ -7,7 +6,7 @@ import type {
   reminderDigestUserSchema,
   upcomingReminderSchema,
   upcomingRemindersResponseSchema,
-} from "./schema.js";
+} from "#entities/reminder/schema.js";
 import type {
   ReminderDigestItem,
   ReminderDigestRequest,
@@ -15,7 +14,8 @@ import type {
   ReminderDigestUser,
   UpcomingReminder,
   UpcomingRemindersResponse,
-} from "./types.js";
+} from "#entities/reminder/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _UpcomingReminder = Assert<
   IsEqual<UpcomingReminder, z.infer<typeof upcomingReminderSchema>>

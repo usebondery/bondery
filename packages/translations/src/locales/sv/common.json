@@ -23,6 +23,7 @@
     "retry": "Försök igen",
     "save": "Spara",
     "saveChanges": "Spara ändringar",
+    "search": "Sök…",
     "select": "Markera",
     "viewContacts": "Visa kontakter",
     "viewMergedContact": "Visa sammanslagen kontakt"
@@ -33,6 +34,10 @@
   "confirm": {
     "noCancel": "Nej, avbryt",
     "yesDelete": "Ja, ta bort"
+  },
+  "dates": {
+    "withoutYear": "Utan år",
+    "withoutYearHint": "Döljer året för återkommande datum som födelsedagar"
   },
   "errors": {
     "api": {
@@ -55,6 +60,8 @@
       "billing_pending_subscription_store_failed": "Kunde inte spara väntande prenumeration.",
       "billing_subscription_upsert_failed": "Kunde inte spara prenumerationen.",
       "billing_user_lookup_failed": "Kunde inte hitta användaren för fakturering.",
+      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
+      "carddav_device_not_found": "This device could not be found.",
       "chat": "Kunde inte uppdatera chattsessionen.",
       "chat_quota_exceeded": "Chattkvoten är överskriden.",
       "chat_session_failed_to_create_session": "Kunde inte skapa chattsessionen.",
@@ -105,6 +112,7 @@
       "failed_to_load_profile_contact": "Kunde inte läsa in profilkontakten.",
       "failed_to_process_webhook": "Kunde inte bearbeta webhooken.",
       "failed_to_render_or_send_feedback_email_": "Kunde inte skicka e-post med feedback.",
+      "feature_unavailable": "Denna funktion är inte tillgänglig på denna server.",
       "group": "Ogiltig begäran för borttagning av gruppmedlemmar.",
       "group_add_contacts_invalid_body": "Ogiltig begäran för att lägga till kontakter i gruppen.",
       "group_failed": "Gruppen misslyckades.",
@@ -122,10 +130,14 @@
       "import": "Import av vCard misslyckades.",
       "import_bondery_failed": "Importen slutfördes inte. Försök igen.",
       "import_bondery_invalid": "Det här är ingen giltig Bondery-export. Ladda ner en från Inställningar och försök igen.",
+      "import_csv_unrecognized": "Den här CSV-filen är inte en export av Outlook-kontakter som Bondery kan läsa. Öppna Personer i Outlook på webben, klicka på Exportera kontakter och ladda upp filen.",
       "import_failed": "Importen misslyckades.",
+      "import_file_invalid": "Vi kunde inte läsa den här filen. Exportera dina kontakter igen och ladda sedan upp den nya filen.",
+      "import_file_kinds_mixed": "Ladda upp en filtyp i taget. Importera dina vCard-filer och dina CSV-filer separat.",
       "import_instagram_failed": "Import från Instagram misslyckades.",
       "import_linkedin_failed": "Import från LinkedIn misslyckades.",
-      "import_vcard_failed": "Import av vCard misslyckades.",
+      "import_row_limit_exceeded": "Den här CSV-filen har mer än 20 000 rader. Dela upp den i mindre filer och importera dem sedan en i taget.",
+      "import_vcard_failed": "Importen slutfördes inte. Försök igen.",
       "important": "Dubblett av viktigt datum.",
       "important_date_duplicate": "Dubblett av viktigt datum.",
       "interaction": "Kunde inte uppdatera interaktionen.",
@@ -142,11 +154,11 @@
       "invalid": "Ogiltig API-nyckel.",
       "invalid_api_key": "Ogiltig API-nyckel.",
       "jwt": "JWT-signering är felkonfigurerad.",
+      "license_required": "Denna funktion kräver en licens på denna server.",
       "merge": "Sammanslagningsrekommendationen hittades inte.",
       "merge_recommendation_id_required": "ID för sammanslagningsrekommendation krävs.",
       "merge_recommendation_not_found": "Sammanslagningsrekommendationen hittades inte.",
       "not_found": "Vi hittade inte det du söker.",
-      "oauth_provider_not_configured": "Den här inloggningsmetoden finns inte på den här instansen.",
       "onboarding": "Kunde inte uppdatera importuppföljningen.",
       "onboarding_failed_to_complete_onboarding": "Kunde inte slutföra introduktionen.",
       "onboarding_failed_to_dismiss_getting_started": "Kunde inte dölja kom igång.",
@@ -182,6 +194,7 @@
       "tag_failed": "Etiketten misslyckades.",
       "tag_label_exists": "En etikett med det namnet finns redan.",
       "tag_not_found": "Etiketten hittades inte.",
+      "upstream_provider_error": "En ansluten tjänst svarade inte. Försök igen om en stund.",
       "user": "Kunde inte hitta användaren.",
       "user_lookup_failed": "Kunde inte hitta användaren.",
       "validation_error": "Någon av uppgifterna du angav är ogiltig.",

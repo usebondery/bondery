@@ -4,13 +4,13 @@ import {
   EXAMPLE_LINKEDIN_PREPARED_CONTACT,
   EXAMPLE_TAG,
   EXAMPLE_VCARD_PREPARED_CONTACT,
-} from "./entities.js";
+} from "#openapi/fixtures/entities.js";
 import {
   EXAMPLE_CONTACT_ID,
   EXAMPLE_CONTACT_ID_2,
   EXAMPLE_DATE,
   EXAMPLE_ISO_TIMESTAMP,
-} from "./primitives.js";
+} from "#openapi/fixtures/primitives.js";
 
 /** POST /api/contacts body. */
 export const EXAMPLE_CREATE_CONTACT_REQUEST = {
@@ -236,6 +236,11 @@ export const EXAMPLE_INSTAGRAM_IMPORT_COMMIT_REQUEST = {
 
 export const EXAMPLE_VCARD_IMPORT_COMMIT_REQUEST = {
   contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
+  source: "google" as const,
+};
+
+export const EXAMPLE_THUNDERBIRD_IMPORT_COMMIT_REQUEST = {
+  contacts: [EXAMPLE_VCARD_PREPARED_CONTACT],
 };
 
 /** POST /api/extension/redirect body. */
@@ -248,6 +253,11 @@ export const EXAMPLE_EXTENSION_REDIRECT_REQUEST = {
 /** POST /api/contacts/:id/tags body. */
 export const EXAMPLE_CONTACT_TAG_REQUEST = {
   tagId: EXAMPLE_TAG.id,
+};
+
+/** POST /api/me/carddav/devices and PATCH /api/me/carddav/devices/:id body. */
+export const EXAMPLE_CARDDAV_DEVICE_REQUEST = {
+  name: "Ada's iPhone",
 };
 
 /** POST /api/internal/reminder-digest body. */

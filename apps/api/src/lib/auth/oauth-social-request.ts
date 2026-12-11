@@ -1,5 +1,6 @@
+import type { FeatureId } from "@bondery/helpers/features";
+import { SOCIAL_PROVIDER_FEATURES } from "@bondery/helpers/features";
 import { betterAuthPath } from "@bondery/helpers/globals/paths";
-import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
 
 function normalizePath(url: string): string {
   const path = url.split("?")[0] ?? url;
@@ -9,14 +10,14 @@ function normalizePath(url: string): string {
   return path;
 }
 
-function readProviderId(body: unknown): OAuthProviderId | null {
+function readProviderFeature(body: unknown): FeatureId | null {
   if (typeof body !== "object" || body === null || Array.isArray(body)) {
     return null;
   }
 
   const { provider } = body as Record<string, unknown>;
   if (provider === "github" || provider === "linkedin") {
-    return provider;
+    return SOCIAL_PROVIDER_FEATURES[provider];
   }
 
   return null;
@@ -32,27 +33,21 @@ export function isSocialOAuthMutationPath(url: string): boolean {
 }
 
 /**
- * Returns the social provider to reject when this request would start IdP
- * sign-in or link and the boot snapshot says that provider is off.
+ * The feature a request needs, when it would start IdP sign-in or link for a provider.
+ *
+ * It names the feature and decides nothing. The caller asks the registry whether that feature is
+ * available, so a provider is on or off by the same rule `GET /features` reports.
+ *
+ * @returns The `auth-*` feature the body names, or null for any other request.
  */
-export function resolveUnconfiguredSocialOAuthProvider(
+export function resolveSocialOAuthFeature(
   method: string,
   url: string,
   body: unknown,
-  snapshot: OAuthProvidersBitmap,
-): OAuthProviderId | null {
+): FeatureId | null {
   if (method !== "POST" || !isSocialOAuthMutationPath(url)) {
     return null;
   }
 
-  const provider = readProviderId(body);
-  if (!provider) {
-    return null;
-  }
-
-  if (snapshot[provider]) {
-    return null;
-  }
-
-  return provider;
+  return readProviderFeature(body);
 }
