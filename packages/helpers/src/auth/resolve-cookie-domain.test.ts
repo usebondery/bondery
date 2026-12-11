@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { resolveCookieDomain, resolveCookiePrefix } from "#auth/resolve-cookie-domain.js";
+import {
+  resolveCookieDomain,
+  resolveCookiePrefix,
+  resolveLastLoginMethodCookieName,
+} from "#auth/resolve-cookie-domain.js";
 
 const COOKIE_NAME_PATTERN = /^[a-z0-9-]+$/u;
 
@@ -58,6 +62,29 @@ describe("resolveCookiePrefix", () => {
     assert.match(
       resolveCookiePrefix("https://app.staging-eu.example.co.uk") ?? "",
       COOKIE_NAME_PATTERN,
+    );
+  });
+});
+
+describe("resolveLastLoginMethodCookieName", () => {
+  it("keeps the default name for the apex deployment", () => {
+    assert.equal(
+      resolveLastLoginMethodCookieName("https://app.usebondery.com"),
+      "better-auth.last_used_login_method",
+    );
+  });
+
+  it("gives a subdomain deployment its own name", () => {
+    assert.equal(
+      resolveLastLoginMethodCookieName("https://app.beta.usebondery.com"),
+      "better-auth-beta-usebondery-com.last_used_login_method",
+    );
+  });
+
+  it("keeps the default name for local hosts", () => {
+    assert.equal(
+      resolveLastLoginMethodCookieName("http://localhost:26632"),
+      "better-auth.last_used_login_method",
     );
   });
 });

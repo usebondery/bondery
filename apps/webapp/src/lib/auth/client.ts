@@ -1,6 +1,9 @@
 import { oauthProviderClient } from "@better-auth/oauth-provider/client";
 import { passkeyClient } from "@better-auth/passkey/client";
-import { resolveCookieDomain } from "@bondery/helpers/auth/resolve-cookie-domain";
+import {
+  resolveCookieDomain,
+  resolveLastLoginMethodCookieName,
+} from "@bondery/helpers/auth/resolve-cookie-domain";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
 import type { WebappRuntimeConfig } from "@bondery/schemas";
 import { createAuthClient } from "better-auth/client";
@@ -36,7 +39,10 @@ export function createWebappAuthClient(config?: WebappRuntimeConfig) {
       oauthProviderClient(),
       passkeyClient(),
       magicLinkClient(),
-      lastLoginMethodClient(cookieDomain ? { domain: cookieDomain } : {}),
+      lastLoginMethodClient({
+        cookieName: resolveLastLoginMethodCookieName(cfg.webappUrl),
+        ...(cookieDomain && { domain: cookieDomain }),
+      }),
     ],
   });
 }

@@ -22,6 +22,8 @@ import { loadTestEnv } from "./load-test-env.js";
 const BETA_WEBAPP_URL = "https://app.beta.usebondery.com";
 const BETA_API_URL = "https://api.beta.usebondery.com";
 const PRODUCTION_SESSION_COOKIE = "__Secure-better-auth.session_token";
+const PRODUCTION_LAST_METHOD_COOKIE = "better-auth.last_used_login_method";
+const BETA_LAST_METHOD_COOKIE = "better-auth-beta-usebondery-com.last_used_login_method";
 const NEWLINE_OR_COMMA_PATTERN = /[\n,]/u;
 const COOKIE_DOMAIN_PATTERN = /Domain=beta\.usebondery\.com/u;
 
@@ -106,6 +108,21 @@ describe("session cookie isolation between deployments", () => {
       sessionPair.split("=")[0],
       PRODUCTION_SESSION_COOKIE,
       "beta must not reuse the production session cookie name",
+    );
+  });
+
+  it("scopes the last-used login method cookie the same way", async () => {
+    const { setCookie } = await signIn(`cookie-last-method-${generateId()}@example.test`);
+    const names = cookiePairs(setCookie).map((pair) => pair.split("=")[0]);
+
+    assert.ok(
+      names.includes(BETA_LAST_METHOD_COOKIE),
+      `expected ${BETA_LAST_METHOD_COOKIE}, got ${names.join(", ")}`,
+    );
+    assert.equal(
+      names.includes(PRODUCTION_LAST_METHOD_COOKIE),
+      false,
+      "beta must not overwrite the production last-used cookie",
     );
   });
 

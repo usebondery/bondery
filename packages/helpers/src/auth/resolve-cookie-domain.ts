@@ -72,3 +72,13 @@ export function resolveCookiePrefix(webappUrl: string | undefined): string | und
   const slug = domain.replace(NON_COOKIE_NAME_CHARS_RE, "-").replace(EDGE_DASHES_RE, "");
   return `${DEFAULT_COOKIE_PREFIX}-${slug}`;
 }
+
+/**
+ * The name of the cookie that remembers how the user last signed in, scoped like the session
+ * cookie: the apex deployment keeps `better-auth.last_used_login_method`, a subdomain deployment
+ * gets its own. Without that, production and beta overwrite each other's value and the login
+ * page highlights a method the user did not use on that deployment.
+ */
+export function resolveLastLoginMethodCookieName(webappUrl: string | undefined): string {
+  return `${resolveCookiePrefix(webappUrl) ?? DEFAULT_COOKIE_PREFIX}.last_used_login_method`;
+}

@@ -17,6 +17,7 @@ import { PLATFORM_ADMIN_ROLE, PLATFORM_USER_ROLE } from "@bondery/helpers/auth/p
 import {
   resolveCookieDomain,
   resolveCookiePrefix,
+  resolveLastLoginMethodCookieName,
 } from "@bondery/helpers/auth/resolve-cookie-domain";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
 import { generateId } from "@bondery/helpers/ids";
@@ -358,6 +359,8 @@ export function createBonderyAuth() {
       }),
       reviewerMagicLinkRedirect(),
       lastLoginMethod({
+        // Scoped like the session cookie, so production and beta do not overwrite each other.
+        cookieName: resolveLastLoginMethodCookieName(process.env["BONDERY_PUBLIC_WEBAPP_URL"]),
         // Better Auth 1.7.1 already maps `/magic-link/verify` → `"magic-link"`.
         storeInDatabase: false,
       }),
