@@ -1,8 +1,27 @@
 # OpenAI portal submit
 
-This file is a human checklist. This change does not implement the portal.
+This file is a human checklist. This change does not implement the portal. OpenAI offers no submission API, so a human uploads the ZIP in the portal. Portal Submit and Portal Publish stay human steps.
 
-`pnpm run pack:openai-plugin` writes a gitignored ZIP. Do not commit that ZIP. Package limits are in [openai-package.md](./openai-package.md).
+Package limits are in [openai-package.md](./openai-package.md).
+
+## Get the ZIP
+
+CI builds the ZIP at each production tag. Do not build it locally for a submission.
+
+1. Open the GitHub release of the production tag `vX.Y.Z`.
+2. Download `bondery-openai-plugin-X.Y.Z.zip`.
+3. Open the `release_openai_plugin` job summary in the `Release - Bondery` run. It shows the size, the SHA-256, the release notes, and whether plugin content changed since the previous release. That comparison is against the previous release, not against your last portal submission.
+4. Submit the ZIP only when plugin content changed or the portal needs it.
+
+Never commit the ZIP. A release candidate tag builds a rehearsal ZIP as an Actions artifact only. Do not submit it.
+
+If the job failed, run `Shared - Release OpenAI plugin` by hand with the production tag and `publish` set to true.
+
+## Rules that shape each ZIP
+
+- A new release needs a new manifest version. The portal rejects a repeat with `plugin_version_unchanged`. The root `package.json` supplies the version.
+- `publication.release_notes` is required for the final remote MCP submission. When a later ZIP omits it, the portal keeps the old text. Every release ZIP therefore carries fresh notes. The builder adds them at pack time from the changelog page. Only entries whose area starts with `MCP` or `Plugins` count. The limit is 4000 characters.
+- `review.demo_recording_url` is optional in the ZIP. The builder omits it when the config value is empty. When a later ZIP omits it, the portal keeps the value you saved.
 
 ## Before submit
 
@@ -10,13 +29,21 @@ Use a verified individual identity or a verified business identity.
 
 The OpenAI project must use global data residency. When the project uses EU data residency, the portal cannot accept an MCP plugin.
 
-Before submit, the site must serve the challenge token as plain text. Use `https://api.usebondery.com/.well-known/openai-apps-challenge` or `usebondery.com`. Do not add that route in the plugin package. Record the route as a follow-up.
+The portal issues the domain-challenge token after the first ZIP upload. The site must then serve that token as plain text. Use `https://api.usebondery.com/.well-known/openai-apps-challenge` or `usebondery.com`. The route must serve a configured token, and the operator sets that token after the upload. Do not add that route in the plugin package. Record the route as a follow-up.
 
 Prepare five positive cases and three negative cases. Store those cases in `plugin.config.json`.
 
-Add a demo video URL before submit. The builder omits an empty `demo_recording_url`.
+Add a demo video URL before submit. Enter it in the portal when the ZIP omits it.
 
-Give the reviewer an account with sample data. Do not enable MFA on that account. Do not require an email code. Do not require a magic link.
+Give the reviewer an account with sample data. The account must meet these rules:
+
+- No MFA.
+- No email code and no SMS code.
+- No magic link.
+- No access that needs a private network.
+- Not expired.
+
+Every tool needs explicit `readOnlyHint`, `openWorldHint`, and `destructiveHint` values. Enter a short justification for each value in the portal. Hint values are in [guidelines.md](./guidelines.md).
 
 ## Commerce ban
 
@@ -38,12 +65,15 @@ A human runs Portal Submit. A human runs Portal Publish.
 
 - [ ] The identity is a verified individual or a verified business
 - [ ] The OpenAI project uses global data residency
-- [ ] The challenge token is served as plain text, and the route is not part of this package
+- [ ] The ZIP comes from the GitHub release of the production tag, not from a local build
+- [ ] The manifest version is new, and the ZIP carries fresh release notes
+- [ ] The challenge token is requested after the first ZIP upload, then served as plain text, and the route is not part of this package
 - [ ] Five positive cases and three negative cases are in the config
 - [ ] A demo video URL is ready before submit, and an empty `demo_recording_url` stays omitted
-- [ ] The reviewer account has sample data, no MFA, no email code, and no magic link
+- [ ] The reviewer account has sample data, no MFA, no email or SMS code, no magic link, no private-network need, and no expiry
+- [ ] Every tool has explicit `readOnlyHint`, `openWorldHint`, and `destructiveHint` values, with a justification in the portal
 - [ ] The listing and skills omit the $10 plan, the trial, and any checkout link
 - [ ] Tool updates rely on the live server scan
 - [ ] A skill or metadata change ships as a new ZIP
 - [ ] The MCP URL stays unchanged in the update flow
-- [ ] The ZIP from `pnpm run pack:openai-plugin` is not committed
+- [ ] The ZIP is not committed

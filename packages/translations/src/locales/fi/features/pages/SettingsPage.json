@@ -7,6 +7,7 @@
     "Description": "Yhdistä Claude, Cursor ja muut MCP-asiakkaat yhteystietoihisi. Asenna Bondery-lisäosa Claudeen, tai kopioi MCP-URL tai mcp.json-katkelma asiakkaaseen.",
     "EmptyTitle": "Yhtään asiakasta ei ole vielä yhdistetty",
     "GrantedAt": "Yhdistetty {time}",
+    "InstallFromRegistriesTitle": "Asenna virallisista rekistereistä",
     "LearnMoreMcpDocs": "Lue lisää MCP-asiakkaiden yhdistämisestä dokumentaatiossamme",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP-URL",

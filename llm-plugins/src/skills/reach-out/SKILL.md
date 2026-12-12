@@ -41,4 +41,4 @@ When both lists are empty, say nobody is due this week. Do not pad the answer.
 - **Nobody due:** when both lists are empty, say nobody is due this week. Suggest checking again next week or lowering a cadence in the app.
 - **Cap:** each list stops at 25 rows. Say when a list is capped, and page with `offset` when the user wants the rest.
 - **Own card delete block:** `delete_contact` cannot delete the user's own card. This skill never deletes.
-- **Wrong tool result:** if a tool returns a wrong or confusing result, call `create_agent_feedback` with the tool name, what you expected, what you got, and the `request_id`. Never include names, emails, notes, or phone numbers in the report.
+- **Wrong tool result:** if a tool returns a wrong or confusing result, tell the user what went wrong and offer to report it to the Bondery team. Call `create_agent_feedback` only after the user says yes, every time. Send a short description of the fault: the tool name, what you expected, what you got, and the `request_id`. Never send the conversation, its history, a summary of it, or any names, emails, notes, or phone numbers.

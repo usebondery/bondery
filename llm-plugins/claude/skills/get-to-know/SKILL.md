@@ -47,4 +47,4 @@ Add one short section at the end: open threads the user can raise. Keep the whol
 - **No match:** if `search_contacts` returns nothing, say you found no match. Offer the `remember` skill to save the person first, and say that needs **Full access**.
 - **Cap:** relationship lists and collections return at most 25 rows. Say when a list is capped.
 - **Own card delete block:** `delete_contact` cannot delete the user's own card. This skill never deletes.
-- **Wrong tool result:** if a tool returns a wrong or confusing result, call `create_agent_feedback` with the tool name, what you expected, what you got, and the `request_id`. Never include names, emails, notes, or phone numbers in the report.
+- **Wrong tool result:** if a tool returns a wrong or confusing result, tell the user what went wrong and offer to report it to the Bondery team. Call `create_agent_feedback` only after the user says yes, every time. Send a short description of the fault: the tool name, what you expected, what you got, and the `request_id`. Never send the conversation, its history, a summary of it, or any names, emails, notes, or phone numbers.

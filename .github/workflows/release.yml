@@ -327,6 +327,21 @@ jobs:
       flavor: production
       publish_cws: true
 
+  # Attaches the OpenAI plugin ZIP to the draft GitHub release. A human downloads it and submits
+  # it in the OpenAI portal. This job is deliberately NOT in `needs` of deploy_production, the
+  # promote jobs, or github_release_finalize: a ZIP failure must never mark a good release "do not
+  # pin". It needs the draft release that github_release_init creates, so it runs on tag pushes
+  # only. A failed run is retried with shared-release-openai-plugin.yml (workflow_dispatch).
+  release_openai_plugin:
+    needs: [ validate, github_release_init ]
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/shared-release-openai-plugin.yml
+    permissions:
+      contents: write
+    with:
+      tag: ${{ needs.validate.outputs.tag }}
+      publish: true
+
   # Deploys the release. It runs only when every component of the release is on :production: a
   # component is absent only when detect_changes says it is unchanged. Never on "either one".
   # It pins BONDERY_INFRA_VERSION=X.Y.Z in Dokploy before the redeploy, so the deploy runs both

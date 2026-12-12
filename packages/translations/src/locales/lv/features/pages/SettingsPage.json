@@ -7,6 +7,7 @@
     "Description": "Savieno Claude, Cursor un citus MCP klientus ar saviem kontaktiem. Instalē Bondery spraudni Claude vai kopē MCP URL vai mcp.json fragmentu klientā.",
     "EmptyTitle": "Vēl nav pievienots neviens klients",
     "GrantedAt": "Savienots {time}",
+    "InstallFromRegistriesTitle": "Instalēt no oficiālajiem reģistriem",
     "LearnMoreMcpDocs": "Uzzini vairāk par MCP klientu savienošanu mūsu dokumentos",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",

@@ -1,5 +1,9 @@
 /** Manifest builders for the Claude and OpenAI plugin trees. */
 import { MCP_SCHEMA, object, PLUGIN_SCHEMA } from "./json-format.mjs";
+import { pickOpenAiAuth } from "./openai-auth.mjs";
+
+/** Where the Claude package keeps its icon: Claude reads it from `.claude-plugin`. */
+const CLAUDE_ICON = ".claude-plugin/icon.png";
 
 function author(config) {
   return object([
@@ -38,7 +42,6 @@ function openAiInterfaceFields(config, brandColor) {
     ["composerIconDark", "./assets/icon.png"],
     ["logo", "./assets/icon.png"],
     ["logoDark", "./assets/icon.png"],
-    ["onboardingSkill", host.onboardingSkill],
   ]);
 }
 
@@ -63,6 +66,7 @@ function openAiReview(host) {
     ],
     ["commerce", host.review.commerce],
     ["commerce_description", host.review.commerce_description],
+    ["demo_recording_url", host.review.demo_recording_url],
   ]);
 }
 
@@ -74,7 +78,7 @@ export function claudeManifest(config, version) {
     ["displayName", config.displayName],
     ["documentationUrl", links.documentation],
     ["homepage", links.homepage],
-    ["icon", "./assets/icon.png"],
+    ["icon", `./${CLAUDE_ICON}`],
     ["keywords", config.keywords],
     ["license", config.license],
     ["name", config.name],
@@ -94,8 +98,10 @@ export function claudeMcp(config) {
 export function openAiManifest(config, version, brandColor) {
   const host = config.hosts.openai;
   const { links } = config;
+  // `onboardingSkill` is a sibling of `interface`. OpenAI rejects it inside `interface`.
   const extension = object([
     ["interface", openAiInterfaceFields(config, brandColor)],
+    ["onboardingSkill", host.onboardingSkill],
     ["publication", { countries: host.publication.countries }],
     ["review", openAiReview(host)],
   ]);
@@ -114,10 +120,7 @@ export function openAiManifest(config, version, brandColor) {
 }
 
 export function openAiMcp(config) {
-  const auth = object([
-    ["type", config.hosts.openai.auth.type],
-    ["client", object([["mode", config.hosts.openai.auth.client.mode]])],
-  ]);
+  const auth = pickOpenAiAuth(config.hosts.openai.auth);
   const extensions = object([["com.openai", object([["auth", auth]])]]);
   const server = mcpServer(config, config.hosts.openai.mcpType, [["extensions", extensions]]);
   return object([
@@ -125,3 +128,5 @@ export function openAiMcp(config) {
     ["mcpServers", object([[config.mcp.serverName, server]])],
   ]);
 }
+
+export { CLAUDE_ICON };

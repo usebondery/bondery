@@ -114,7 +114,7 @@ Add a page when you add a code. `pnpm run check:api-errors` gates the catalog, t
 
 ## Feedback channel
 
-An agent finds a defect that no error explains. A wrong description, a missing tool, a confusing argument, or a wrong result. The agent must report it in the session, without a human.
+An agent finds a defect that no error explains. A wrong description, a missing tool, a confusing argument, or a wrong result. The agent offers to report it in the session. The user agrees first.
 
 Requirements for the channel:
 
@@ -123,7 +123,9 @@ Requirements for the channel:
 | Discoverable            | A tool in `tools/list`, or an instruction in `MCP_SERVER_INSTRUCTIONS`. The agent learns about it without a human. |
 | Named by the tool rules | `{create\|get\|update\|delete\|search}_{resource}`. A write is `create_agent_feedback`.                            |
 | Structured              | Separate fields for kind, tool, summary, expected, actual, and `request_id`. No single free-text blob.             |
+| Asked first             | The agent asks the user before every report. It sends nothing until the user says yes.                             |
 | Redacted                | The agent must not send contact data, tokens, or emails. Ask for a description, not for a payload.                 |
+| Fault only              | The report holds a short fault description. Never the conversation, its history, or a summary of it.               |
 | Scoped                  | Writes need `mcp:write`. Reads stay open.                                                                          |
 | Rate limited            | One tool, one tier. Do not let a loop flood the inbox.                                                             |
 | Reviewable              | It lands where we read it. An email, a ticket, or a table we triage.                                               |

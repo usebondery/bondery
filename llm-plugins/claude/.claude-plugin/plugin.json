@@ -8,7 +8,7 @@
   "displayName": "Bondery",
   "documentationUrl": "https://usebondery.com/docs/bondery/mcp",
   "homepage": "https://usebondery.com",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["crm", "personal-crm", "relationships", "contacts", "mcp"],
   "license": "AGPL-3.0",
   "name": "bondery",

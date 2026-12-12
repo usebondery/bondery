@@ -114,6 +114,7 @@ const CHECKS = [
           file.startsWith("scripts/check/") ||
           file.startsWith("scripts/dev/") ||
           file.startsWith("scripts/pkg/") ||
+          file.startsWith("scripts/release/") ||
           file.startsWith("biome/plugins/") ||
           file.startsWith(".agents/skills/bondery-i18n/scripts/"),
       ),

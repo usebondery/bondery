@@ -1,0 +1,219 @@
+name: Shared - Release OpenAI plugin
+
+# Builds the OpenAI plugin ZIP for one tag, verifies it, and keeps it as an Actions artifact.
+# With `publish: true` it also attaches the ZIP to the GitHub release of that tag.
+#
+# A human downloads the ZIP from the release and submits it in the OpenAI portal. No API takes a
+# submission, so Portal Submit and Portal Publish stay human steps. The ZIP is never committed.
+# See .agents/skills/bondery-llm-plugins/references/openai-submission.md.
+#
+# The ZIP is built from the committed `llm-plugins/openai` folder plus fresh release notes. The
+# builder reads only `node:` modules and local files, so the job needs no `pnpm install`. The job
+# uses no secret and no Infisical: it is `contents: read`, except the publish job.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Git tag to pack. Production vX.Y.Z, or an RC vX.Y.Z-rc.N when publish is false
+        required: true
+        type: string
+      publish:
+        description: true attaches the ZIP to the GitHub release. false only builds, verifies and uploads an artifact
+        required: false
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to pack. Production vX.Y.Z, or an RC vX.Y.Z-rc.N when publish is false
+        required: true
+        type: string
+      publish:
+        description: true attaches the ZIP to the GitHub release. false only builds, verifies and uploads an artifact
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-openai-plugin-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check the tag shape
+        env:
+          TAG: ${{ inputs.tag }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [ "$PUBLISH" = "true" ]; then
+            PATTERN='^v[0-9]+\.[0-9]+\.[0-9]+$'
+            EXPECTED="a production tag vX.Y.Z. A release candidate is never published."
+          else
+            PATTERN='^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$'
+            EXPECTED="vX.Y.Z or vX.Y.Z-rc.N"
+          fi
+          if ! printf '%s' "$TAG" | grep -Eq "$PATTERN"; then
+            echo "::error::Tag '$TAG' is not $EXPECTED"
+            exit 1
+          fi
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.tag }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Assert the versions match the tag
+        run: |
+          set -euo pipefail
+          ROOT_VERSION=$(node -p "require('./package.json').version")
+          PLUGIN_VERSION=$(node -p "require('./llm-plugins/openai/plugin.json').version")
+          if [ "$ROOT_VERSION" != "$VERSION" ]; then
+            echo "::error::Root package.json version ($ROOT_VERSION) does not match the tag ($VERSION)."
+            exit 1
+          fi
+          if [ "$PLUGIN_VERSION" != "$VERSION" ]; then
+            echo "::error::llm-plugins/openai/plugin.json version ($PLUGIN_VERSION) does not match the tag ($VERSION). Run pnpm run build:llm-plugins."
+            exit 1
+          fi
+
+      - name: Check the plugin folders against the source
+        run: node scripts/check/check-llm-plugins.mjs
+
+      - name: Build the ZIP
+        run: |
+          set -euo pipefail
+          ZIP="$RUNNER_TEMP/bondery-openai-plugin-${VERSION}.zip"
+          node scripts/pkg/build-llm-plugins.mjs --zip --release-notes --out "$ZIP"
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Verify the ZIP
+        run: |
+          set -euo pipefail
+          node scripts/check/check-openai-zip.mjs "$ZIP" --require-release-notes --json > "$RUNNER_TEMP/zip-facts.json"
+          cat "$RUNNER_TEMP/zip-facts.json"
+
+      # This compares with the previous release, not with the last portal submission. A human
+      # decides whether the portal needs the new ZIP.
+      - name: Compare plugin content with the previous production tag
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          CORE_TAG="v${VERSION%%-rc.*}"
+          PREVIOUS=$(node scripts/release/plugin-diff.mjs --previous-production-tag "$CORE_TAG")
+          echo "PREVIOUS_TAG=$PREVIOUS" >> "$GITHUB_ENV"
+          if [ -z "$PREVIOUS" ]; then
+            echo "No production tag below $CORE_TAG. Nothing to compare with."
+            echo "CONTENT_CHANGED=unknown" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          if RESULT=$(node scripts/release/plugin-diff.mjs --host openai --base "$PREVIOUS" --head "$TAG"); then
+            echo "CONTENT_CHANGED=${RESULT#changed=}" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Could not compare llm-plugins/openai between $PREVIOUS and $TAG."
+            echo "CONTENT_CHANGED=unknown" >> "$GITHUB_ENV"
+          fi
+
+      - name: Write the job summary
+        env:
+          TAG: ${{ inputs.tag }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          FACTS="$RUNNER_TEMP/zip-facts.json"
+          NAME=$(basename "$ZIP")
+          SIZE=$(stat -c %s "$ZIP")
+          SHA256=$(sha256sum "$ZIP" | cut -d ' ' -f 1)
+          NOTES=$(jq -r '.releaseNotes' "$FACTS")
+          if [ "$(jq -r '.demoRecordingUrl' "$FACTS")" = "true" ]; then
+            DEMO="set"
+          else
+            DEMO="not set (optional in the ZIP; the portal keeps a saved value)"
+          fi
+          case "$CONTENT_CHANGED" in
+            true) CHANGED="changed since ${PREVIOUS_TAG}" ;;
+            false) CHANGED="unchanged since ${PREVIOUS_TAG} (only the version differs)" ;;
+            *) CHANGED="not compared (no previous production tag, or the comparison failed)" ;;
+          esac
+          if [ "$PUBLISH" = "true" ]; then
+            DESTINATION="Attached to the GitHub release of ${TAG}."
+          else
+            DESTINATION="Rehearsal. The ZIP is an Actions artifact only and is never a release asset."
+          fi
+          {
+            echo "## OpenAI plugin ZIP"
+            echo
+            echo "| Item | Value |"
+            echo "| --- | --- |"
+            echo "| File | \`${NAME}\` |"
+            echo "| Size | ${SIZE} bytes |"
+            echo "| SHA-256 | \`${SHA256}\` |"
+            echo "| Plugin content | ${CHANGED} |"
+            echo "| \`demo_recording_url\` | ${DEMO} |"
+            echo
+            echo "${DESTINATION}"
+            echo
+            echo "The content comparison is against the previous production release. It is not a comparison with the last portal submission."
+            echo
+            echo "### Release notes in the ZIP"
+            echo
+            echo '```text'
+            echo "$NOTES"
+            echo '```'
+            echo
+            echo "Submit the ZIP in the OpenAI portal by hand only when plugin content changed or the portal needs it. Steps: \`.agents/skills/bondery-llm-plugins/references/openai-submission.md\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: openai-plugin-zip-${{ inputs.tag }}
+          path: ${{ env.ZIP }}
+          if-no-files-found: error
+
+  # The only job that writes to the repository. It runs for production tags only.
+  publish:
+    needs: build
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: openai-plugin-zip-${{ inputs.tag }}
+          path: zip
+
+      - name: Attach the ZIP to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Refusing to publish '$TAG'. Only a production tag vX.Y.Z gets a release asset."
+            exit 1
+          fi
+          ZIP=$(find zip -type f -name 'bondery-openai-plugin-*.zip' | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "::error::The artifact holds no bondery-openai-plugin-*.zip."
+            exit 1
+          fi
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::error::The GitHub release for $TAG does not exist yet. release.yml creates it (github_release_init) before this job runs. Create the release, then run this workflow again."
+            exit 1
+          fi
+          gh release upload "$TAG" "$ZIP" --clobber
+          echo "Attached $(basename "$ZIP") to the release of $TAG."

@@ -7,6 +7,7 @@
     "Description": "Připojte Claude, Cursor a další MCP klienty ke svým kontaktům. Nainstalujte plugin Bondery v Claude, nebo zkopírujte adresu MCP nebo úryvek mcp.json do klienta.",
     "EmptyTitle": "Zatím žádní připojení klienti",
     "GrantedAt": "Připojeno {time}",
+    "InstallFromRegistriesTitle": "Instalace z oficiálních registrů",
     "LearnMoreMcpDocs": "Více o připojení MCP klientů v dokumentaci",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "Adresa MCP",

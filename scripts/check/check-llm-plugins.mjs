@@ -11,7 +11,9 @@ import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { openAiAuthProblems } from "../pkg/llm-plugins/openai-auth.mjs";
 import { createCheck } from "./check-report.mjs";
+import { checkBundleFile, checkHttpsFields } from "./llm-plugins/fields.mjs";
 
 const FA_RE = /^#[0-9a-fA-F]{6}$/u;
 const PATTERN_5C723F5C6E_RE = /\r?\n/u;
@@ -33,14 +35,22 @@ const EXPECTED_LICENSE = "AGPL-3.0";
 const PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
 
-/** Fields Anthropic's directory reads. Claude Code ignores them at load time. */
+/**
+ * Listing fields Anthropic's directory reads from `plugin.json`. Claude Code ignores them at
+ * load time. The manifest reference defines them:
+ * https://code.claude.com/docs/en/plugins/manifest-reference
+ */
 const CLAUDE_URL_FIELDS = [
   "documentationUrl",
   "supportUrl",
   "privacyPolicyUrl",
   "termsOfServiceUrl",
 ];
+const CLAUDE_ICON = "./.claude-plugin/icon.png";
 const OPENAI_URL_FIELDS = ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"];
+
+/** OpenAI's submission checker rejects a plugin description above this length. */
+const OPENAI_MAX_DESCRIPTION = 1024;
 
 const HOSTS = [
   {
@@ -152,55 +162,21 @@ function checkIdentity(manifest, label) {
   }
 }
 
-function checkBundleFile(label, field, value, dir) {
-  if (typeof value !== "string" || !value.startsWith("./")) {
+/**
+ * `onboardingSkill` sits beside `interface` under `extensions["com.openai"]`. OpenAI rejects it
+ * inside `interface`. It must name a skill the package holds.
+ */
+function checkOpenAiOnboarding(label, extension, iface, dir) {
+  if ("onboardingSkill" in iface) {
     check.add(
-      `${label}: ${field} must be a "./" path inside the plugin (got ${JSON.stringify(value)})`,
+      `${label}: onboardingSkill must not sit inside interface. Put it beside interface under extensions["com.openai"].`,
     );
+  }
+  if (extension.onboardingSkill !== "./skills/onboarding/SKILL.md") {
+    check.add(`${label}: onboardingSkill must be ./skills/onboarding/SKILL.md.`);
     return;
   }
-  const abs = resolve(dir, value.slice(2));
-  const prefix = `${resolve(dir)}${sep}`;
-  if (!abs.startsWith(prefix)) {
-    check.add(
-      `${label}: ${field} leaves the plugin folder. Point ${field} at a file inside the plugin root.`,
-    );
-    return;
-  }
-  let info;
-  try {
-    info = lstatSync(abs);
-  } catch {
-    check.add(
-      `${label}: ${field} ${value} does not exist in the bundle. Add the file to the plugin, or correct the path in ${label}.`,
-    );
-  }
-  if (info && !info.isFile()) {
-    check.add(
-      `${label}: ${field} ${value} is not a regular file. Replace the directory or symlink with a regular file.`,
-    );
-  }
-}
-
-function checkHttpsFields(label, record, fields) {
-  for (const field of fields) {
-    const value = record[field];
-    if (value === undefined) {
-      continue;
-    }
-    let parsed;
-    try {
-      parsed = new URL(String(value));
-    } catch {
-      check.add(
-        `${label}: ${field} is not a URL (got ${JSON.stringify(value)}). Set ${field} to a full https:// URL.`,
-      );
-      continue;
-    }
-    if (parsed.protocol !== "https:") {
-      check.add(`${label}: ${field} must use https:// (got ${JSON.stringify(value)})`);
-    }
-  }
+  checkBundleFile(check, label, "onboardingSkill", extension.onboardingSkill, dir);
 }
 
 function checkManifest(host) {
@@ -214,16 +190,25 @@ function checkManifest(host) {
     if (manifest.displayName !== "Bondery") {
       check.add(`${label}: displayName must be "Bondery"`);
     }
-    if (manifest.icon !== undefined) {
-      checkBundleFile(label, "icon", manifest.icon, pluginDir(host));
+    if (manifest.icon !== CLAUDE_ICON) {
+      check.add(`${label}: icon must be ${CLAUDE_ICON} (got ${JSON.stringify(manifest.icon)})`);
     }
-    checkHttpsFields(label, manifest, CLAUDE_URL_FIELDS);
+    checkBundleFile(check, label, "icon", manifest.icon, pluginDir(host));
+    for (const field of CLAUDE_URL_FIELDS) {
+      if (manifest[field] === undefined) {
+        check.add(
+          `${label}: ${field} is missing. The directory listing reads it, so set links in llm-plugins/src/plugin.config.json and run pnpm run build:llm-plugins.`,
+        );
+      }
+    }
+    checkHttpsFields(check, label, manifest, ["homepage", ...CLAUDE_URL_FIELDS]);
     return;
   }
   if (manifest.$schema !== PLUGIN_SCHEMA) {
     check.add(`${label}: $schema must be the Agent Plugins plugin schema.`);
   }
-  const iface = manifest.extensions?.["com.openai"]?.interface ?? {};
+  const extension = manifest.extensions?.["com.openai"] ?? {};
+  const iface = extension.interface ?? {};
   if (iface.displayName !== "Bondery") {
     check.add(`${label}: interface.displayName must be "Bondery"`);
   }
@@ -232,17 +217,23 @@ function checkManifest(host) {
     const length = typeof short === "string" ? String(short.length) : "none";
     check.add(`${label}: shortDescription must be 30 characters or fewer (got ${length}).`);
   }
-  checkHttpsFields(label, iface, OPENAI_URL_FIELDS);
+  checkHttpsFields(check, label, iface, OPENAI_URL_FIELDS);
   for (const field of ["composerIcon", "composerIconDark", "logo", "logoDark"]) {
-    checkBundleFile(label, field, iface[field], pluginDir(host));
+    checkBundleFile(check, label, field, iface[field], pluginDir(host));
   }
   const brandColor = iface.brandColor ?? "";
   const sameBrand = iface.brandColor === iface.brandColorDark;
   if (!FA_RE.test(brandColor) || !sameBrand) {
     check.add(`${label}: brandColor and brandColorDark must be the same #RRGGBB brand color.`);
   }
-  if (iface.onboardingSkill !== "./skills/onboarding/SKILL.md") {
-    check.add(`${label}: onboardingSkill must be ./skills/onboarding/SKILL.md.`);
+  checkOpenAiOnboarding(label, extension, iface, pluginDir(host));
+  if (
+    typeof manifest.description !== "string" ||
+    manifest.description.length > OPENAI_MAX_DESCRIPTION
+  ) {
+    check.add(
+      `${label}: description must be a string of ${OPENAI_MAX_DESCRIPTION} characters or fewer. OpenAI rejects a longer one.`,
+    );
   }
   const countries = manifest.extensions?.["com.openai"]?.publication?.countries;
   if (!Array.isArray(countries)) {
@@ -281,12 +272,10 @@ function checkLicense(host) {
 
 function checkOpenAiAuth(label, server) {
   const auth = server.extensions?.["com.openai"]?.auth;
-  const client = auth?.client ?? {};
-  if (auth?.type !== "oauth" || client.mode !== "cimd") {
-    check.add(`${label}: auth must be oauth with client mode "cimd".`);
-  }
-  if ("clientId" in client || "clientSecret" in client || (auth && "clientSecret" in auth)) {
-    check.add(`${label}: auth must not set clientId or clientSecret.`);
+  for (const problem of openAiAuthProblems(auth)) {
+    check.add(
+      `${label}: ${problem} Fix hosts.openai.auth in llm-plugins/src/plugin.config.json, then run pnpm run build:llm-plugins.`,
+    );
   }
 }
 
