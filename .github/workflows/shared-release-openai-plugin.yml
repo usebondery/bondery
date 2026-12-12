@@ -67,7 +67,7 @@ jobs:
           fi
           echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ inputs.tag }}
           fetch-depth: 0
@@ -176,7 +176,7 @@ jobs:
             echo "Submit the ZIP in the OpenAI portal by hand only when plugin content changed or the portal needs it. Steps: \`.agents/skills/bondery-llm-plugins/references/openai-submission.md\`."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: openai-plugin-zip-${{ inputs.tag }}
           path: ${{ env.ZIP }}
@@ -190,7 +190,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: openai-plugin-zip-${{ inputs.tag }}
           path: zip
