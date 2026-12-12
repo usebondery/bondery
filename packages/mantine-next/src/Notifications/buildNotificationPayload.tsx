@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { NotificationMessage } from "#Notifications/NotificationMessage.js";
+import { BONDERY_NOTIFICATIONS_PROPS } from "#Notifications/notificationsProps.js";
 
 /**
  * A follow-up action offered inside a notification.
@@ -35,6 +36,15 @@ interface NotificationTemplateProps {
  * its `data-${string}` keys. An `interface` would be rejected there.
  */
 type NotificationPayload = {
+  /**
+   * How long the notification stays open, in milliseconds, or `false` when code closes it.
+   *
+   * Every payload carries it, never leaving it to the host default. `notifications.update`
+   * merges shallowly, so a loading notification (`false`) that is replaced by a success or error
+   * payload keeps `false` unless the new payload sets a number. A missing value would leave the
+   * replacement open for good.
+   */
+  autoClose: number | false;
   color: string;
   icon: ReactNode;
   loading: boolean;
@@ -44,6 +54,7 @@ type NotificationPayload = {
 };
 
 interface BuildNotificationPayloadProps extends NotificationTemplateProps {
+  autoClose?: number | false;
   color: string;
   icon: ReactNode;
   loading?: boolean;
@@ -59,6 +70,7 @@ interface BuildNotificationPayloadProps extends NotificationTemplateProps {
  */
 function buildNotificationPayload({
   action,
+  autoClose = BONDERY_NOTIFICATIONS_PROPS.autoClose,
   color,
   description,
   icon,
@@ -67,6 +79,7 @@ function buildNotificationPayload({
   title,
 }: BuildNotificationPayloadProps): NotificationPayload {
   return {
+    autoClose,
     color,
     icon,
     loading,

@@ -920,6 +920,14 @@
       "node": "./dist/Notifications/loadingNotificationTemplate.js",
       "types": "./src/Notifications/loadingNotificationTemplate.ts"
     },
+    "./Notifications/notificationTemplates.test": {
+      "@bondery/source": "./src/Notifications/notificationTemplates.test.ts",
+      "development": "./src/Notifications/notificationTemplates.test.ts",
+      "default": "./dist/Notifications/notificationTemplates.test.js",
+      "import": "./dist/Notifications/notificationTemplates.test.js",
+      "node": "./dist/Notifications/notificationTemplates.test.js",
+      "types": "./src/Notifications/notificationTemplates.test.ts"
+    },
     "./Notifications/notificationsProps": {
       "@bondery/source": "./src/Notifications/notificationsProps.ts",
       "development": "./src/Notifications/notificationsProps.ts",
