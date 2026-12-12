@@ -90,7 +90,10 @@ overrides:
   "@tiptap/suggestion": "3.34.0"
   next: "16.4.6"
   postcss: "^8.5.28"
-  rolldown: "1.2.7"
+  # Vite declares the rolldown range it needs (vite 8.4 wants ~1.4.0). Keep this pin inside that
+  # range, and move it in the same change as any vite bump. A pin below the range builds, then
+  # fails at runtime: the Chrome extension build died on a missing rolldown option.
+  rolldown: "1.4.0"
   esbuild: "0.28.2"
   zod-openapi: "^6.0.2"
 
