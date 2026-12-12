@@ -1,6 +1,3 @@
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import {
   IconAffiliate,
   IconBellRinging,
@@ -9,6 +6,7 @@ import {
   IconTimelineEvent,
   IconUserPlus,
 } from "@tabler/icons-react";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { AiClientLinks } from "./AiClientLinks";
 import { AssistantVisual } from "./AssistantVisual";
 import { BentoCard, type BentoCardProps } from "./BentoCard";
@@ -31,69 +29,71 @@ const SPAN_CLASS: Record<BentoTile["span"], string> = {
   wide: "md:col-span-2 lg:col-span-4",
 };
 
-/*
- * Copy rules (see the bondery-brand skill): titles of five words or fewer,
- * descriptions of ten words or fewer.
- */
-const TILES: BentoTile[] = [
-  {
-    description: landing.Bento.Sources.Description,
-    icon: IconUserPlus,
-    id: "sources",
-    span: "wide",
-    title: landing.Bento.Sources.Title,
-    visual: <SourcesVisual />,
-  },
-  {
-    description: landing.Bento.Timeline.Description,
-    icon: IconTimelineEvent,
-    id: "timeline",
-    span: "narrow",
-    title: landing.Bento.Timeline.Title,
-    visual: <TimelineVisual />,
-  },
-  {
-    description: landing.Bento.KeepInTouch.Description,
-    icon: IconBellRinging,
-    id: "keep-in-touch",
-    span: "narrow",
-    title: landing.Bento.KeepInTouch.Title,
-    visual: <ReminderEmailVisual />,
-  },
-  {
-    aside: <AiClientLinks />,
-    description: landing.Bento.Assistant.Description,
-    icon: IconMessageChatbot,
-    id: "assistant",
-    span: "wide",
-    title: landing.Bento.Assistant.Title,
-    visual: <AssistantVisual />,
-  },
-  {
-    description: landing.Bento.Network.Description,
-    icon: IconAffiliate,
-    id: "network",
-    span: "half",
-    title: landing.Bento.Network.Title,
-    visual: <GlobeVisual />,
-  },
-  {
-    description: landing.Bento.Spreadsheet.Description,
-    icon: IconTable,
-    id: "spreadsheet",
-    span: "half",
-    title: landing.Bento.Spreadsheet.Title,
-    visual: <SpreadsheetVisual />,
-  },
-];
-
 /**
  * Six feature tiles on a responsive grid, each pairing a benefit with a product mock.
  */
-export function FeatureBento() {
+export async function FeatureBento() {
+  const t = await getWebsiteLandingTranslations("Bento");
+
+  /*
+   * Copy rules (see the bondery-brand skill): titles of five words or fewer,
+   * descriptions of ten words or fewer.
+   */
+  const tiles: BentoTile[] = [
+    {
+      description: t("Sources.Description"),
+      icon: IconUserPlus,
+      id: "sources",
+      span: "wide",
+      title: t("Sources.Title"),
+      visual: <SourcesVisual />,
+    },
+    {
+      description: t("Timeline.Description"),
+      icon: IconTimelineEvent,
+      id: "timeline",
+      span: "narrow",
+      title: t("Timeline.Title"),
+      visual: <TimelineVisual />,
+    },
+    {
+      description: t("KeepInTouch.Description"),
+      icon: IconBellRinging,
+      id: "keep-in-touch",
+      span: "narrow",
+      title: t("KeepInTouch.Title"),
+      visual: <ReminderEmailVisual />,
+    },
+    {
+      aside: <AiClientLinks />,
+      description: t("Assistant.Description"),
+      icon: IconMessageChatbot,
+      id: "assistant",
+      span: "wide",
+      title: t("Assistant.Title"),
+      visual: <AssistantVisual />,
+    },
+    {
+      description: t("Network.Description"),
+      icon: IconAffiliate,
+      id: "network",
+      span: "half",
+      title: t("Network.Title"),
+      visual: <GlobeVisual />,
+    },
+    {
+      description: t("Spreadsheet.Description"),
+      icon: IconTable,
+      id: "spreadsheet",
+      span: "half",
+      title: t("Spreadsheet.Title"),
+      visual: <SpreadsheetVisual />,
+    },
+  ];
+
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
-      {TILES.map(({ id, span, ...tile }, index) => (
+      {tiles.map(({ id, span, ...tile }, index) => (
         <Reveal className={SPAN_CLASS[span]} delay={(index % 2) * 0.08} key={id}>
           <BentoCard {...tile} />
         </Reveal>

@@ -5,8 +5,20 @@ import { config, proxy } from "../../proxy.js";
 
 const WHITESPACE_RE = /\s+/u;
 const CSP_NONCE_RE = /'nonce-[^']+'/u;
-function requestFor(pathname: string): NextRequest {
-  return new NextRequest(new URL(pathname, "https://www.example.test"));
+const POLISH_HOME_RE = /\/pl\/?$/u;
+const GERMAN_CONTACT_RE = /\/de\/kontakt/u;
+const DOCS_RE = /\/docs/u;
+const GERMAN_DOCS_RE = /\/de\/docs/u;
+const ROOT_SLASH_RE = /\/$/u;
+function requestFor(pathname: string, cookie?: string, acceptLanguage?: string): NextRequest {
+  const headers = new Headers();
+  if (cookie) {
+    headers.set("cookie", cookie);
+  }
+  if (acceptLanguage) {
+    headers.set("accept-language", acceptLanguage);
+  }
+  return new NextRequest(new URL(pathname, "https://www.example.test"), { headers });
 }
 
 function parsePolicy(policy: string): Map<string, string[]> {
@@ -92,5 +104,48 @@ describe("website proxy", () => {
     assert.match(csp, CSP_NONCE_RE);
     assert.equal(response.headers.get("X-Frame-Options"), null);
     assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+  });
+
+  it("redirects unprefixed / to /pl when the i18next cookie is pl", () => {
+    const response = proxy(requestFor("/", "i18next=pl"));
+    assert.ok(response.status >= 300 && response.status < 400);
+    const location = response.headers.get("location") ?? "";
+    assert.match(location, POLISH_HOME_RE);
+    assert.ok(response.headers.get("Content-Security-Policy"));
+  });
+
+  it("redirects unprefixed /contact to /de/kontakt when the i18next cookie is de", () => {
+    const response = proxy(requestFor("/contact", "i18next=de"));
+    const location = response.headers.get("location") ?? "";
+    assert.match(location, GERMAN_CONTACT_RE);
+  });
+
+  it("does not redirect /docs to a locale prefix when the i18next cookie is de", () => {
+    const response = proxy(requestFor("/docs", "i18next=de"));
+    assert.equal(response.status, 200);
+    const location = response.headers.get("location");
+    assert.equal(location, null);
+  });
+
+  it("redirects /de/docs to /docs", () => {
+    const response = proxy(requestFor("/de/docs"));
+    assert.ok(response.status >= 300 && response.status < 400);
+    const location = response.headers.get("location") ?? "";
+    assert.match(location, DOCS_RE);
+    assert.doesNotMatch(location, GERMAN_DOCS_RE);
+  });
+
+  it("redirects /en to /", () => {
+    const response = proxy(requestFor("/en"));
+    assert.ok(response.status >= 300 && response.status < 400);
+    const location = response.headers.get("location") ?? "";
+    assert.match(location, ROOT_SLASH_RE);
+  });
+
+  it("keeps / as English when Accept-Language is de and there is no cookie", () => {
+    const response = proxy(requestFor("/", undefined, "de"));
+    assert.equal(response.status, 200);
+    const location = response.headers.get("location");
+    assert.equal(location, null);
   });
 });

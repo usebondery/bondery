@@ -9,6 +9,7 @@ import { DocsApiStatusBadge } from "@/components/docs/api/DocsApiStatusBadge";
 import { docsApiMethod } from "@/lib/docs-api-tree";
 import { docsErrorStatus } from "@/lib/docs-errors-tree";
 import { isCurrentDocsPage } from "@/lib/docs-nav";
+import { routeAssert } from "@/lib/navigation/route/assert";
 import classes from "./DocsSidebar.module.css";
 
 type DocsSidebarItemProps = {
@@ -103,7 +104,7 @@ export function SidebarLink({
   }
 
   return (
-    <Link className={className} href={hrefAssert(href)} ref={ref} {...activeProps}>
+    <Link className={className} href={routeAssert(href)} ref={ref} {...activeProps}>
       {content}
     </Link>
   );

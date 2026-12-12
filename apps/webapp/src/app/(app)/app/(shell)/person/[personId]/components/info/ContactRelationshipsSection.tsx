@@ -3,7 +3,13 @@
 
 import { filterBySearchQuery } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
-import { ActionIconButton, type PeoplePickerOnSearch, PersonChip } from "@bondery/mantine-next";
+import {
+  ActionIconButton,
+  type PeoplePickerOnSearch,
+  PersonChip,
+  SearchableComboboxPicker,
+  SearchableComboboxPickerOption,
+} from "@bondery/mantine-next";
 import type {
   ContactPreview,
   ContactRelationshipWithPeople,
@@ -12,8 +18,6 @@ import type {
 import { Card, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
-import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import {
   useCommonTranslations,

@@ -1,7 +1,7 @@
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
+"use client";
+
 import { Avatar, type AvatarProps } from "@mantine/core";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 
 /*
  * The demo cast for every landing page mock-up. These are the same people as the
@@ -33,29 +33,19 @@ const SAMPLE_PEOPLE = {
 
 type SamplePersonId = keyof typeof SAMPLE_PEOPLE;
 
-const PEOPLE_COPY = {
-  ada: visuals.People.Ada,
-  alan: visuals.People.Alan,
-  grace: visuals.People.Grace,
-  hedy: visuals.People.Hedy,
-  john: visuals.People.John,
-  katherine: visuals.People.Katherine,
-  limor: visuals.People.Limor,
-  margaret: visuals.People.Margaret,
-  marissa: visuals.People.Marissa,
-  sheryl: visuals.People.Sheryl,
-  whitney: visuals.People.Whitney,
-} as const satisfies Record<SamplePersonId, { Headline: string }>;
-
-/** One-line description of a sample person, shown under the name in a mock. */
-function personHeadline(id: SamplePersonId): string {
-  return PEOPLE_COPY[id].Headline;
-}
-
-/** Birthday of a sample person who has one in the demo. */
-function personBirthday(id: "ada" | "alan"): string {
-  return PEOPLE_COPY[id].Birthday;
-}
+const PERSON_KEYS = {
+  ada: "Ada",
+  alan: "Alan",
+  grace: "Grace",
+  hedy: "Hedy",
+  john: "John",
+  katherine: "Katherine",
+  limor: "Limor",
+  margaret: "Margaret",
+  marissa: "Marissa",
+  sheryl: "Sheryl",
+  whitney: "Whitney",
+} as const satisfies Record<SamplePersonId, string>;
 
 type PersonAvatarProps = Omit<AvatarProps, "name" | "src"> & { person: SamplePersonId };
 
@@ -68,5 +58,15 @@ function PersonAvatar({ person, ...avatarProps }: PersonAvatarProps) {
   return <Avatar alt={name} name={name} radius="xl" src={photo} {...avatarProps} />;
 }
 
+/** Locale-aware headlines and birthdays for sample people in landing mocks. */
+function useSamplePeopleCopy() {
+  const t = useWebsiteLandingVisualsTranslations("People");
+
+  return {
+    personBirthday: (id: "ada" | "alan") => t(`${PERSON_KEYS[id]}.Birthday`),
+    personHeadline: (id: SamplePersonId) => t(`${PERSON_KEYS[id]}.Headline`),
+  };
+}
+
 export type { SamplePersonId };
-export { PersonAvatar, personBirthday, personHeadline, SAMPLE_PEOPLE };
+export { PersonAvatar, SAMPLE_PEOPLE, useSamplePeopleCopy };

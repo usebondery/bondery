@@ -7,7 +7,7 @@ import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.
 import { Box, Paper, ScrollArea, Stack, Text } from "@mantine/core";
 import { spotlight } from "@mantine/spotlight";
 import type * as PageTree from "fumadocs-core/page-tree";
-import { type RefObject, useEffect, useRef } from "react";
+import { type CSSProperties, type RefObject, useEffect, useRef } from "react";
 import { folderOwnUrl } from "@/lib/docs-folders";
 import classes from "./DocsSidebar.module.css";
 import { DocsSidebarFolder } from "./DocsSidebarFolder";
@@ -106,29 +106,8 @@ export function DocsSidebar({
     node.scrollIntoView({ block: "nearest" });
   }, [pathname, scrollActiveIntoView]);
 
-  return (
-    <Paper
-      p="xs"
-      radius="lg"
-      shadow="md"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "var(--mantine-spacing-xs)",
-        height: framed
-          ? "calc(100dvh - var(--site-header-sticky-bottom) - var(--mantine-spacing-xl))"
-          : undefined,
-        maxHeight: framed
-          ? "calc(100dvh - var(--site-header-sticky-bottom) - var(--mantine-spacing-xl))"
-          : "calc(100dvh - 4rem)",
-        overflow: "hidden",
-        position: framed ? "sticky" : undefined,
-        top: framed
-          ? "calc(var(--site-header-sticky-bottom) + var(--mantine-spacing-xs))"
-          : undefined,
-      }}
-      withBorder
-    >
+  const inner = (
+    <>
       <Stack gap="xs">
         <SearchTrigger
           height={36}
@@ -150,6 +129,30 @@ export function DocsSidebar({
           <DocsSidebarNodes activeRef={activeRef} nodes={tree.children} pathname={pathname} />
         </Box>
       </ScrollArea>
+    </>
+  );
+
+  const layoutStyle: CSSProperties = {
+    display: "flex",
+    flex: framed ? undefined : "1 1 auto",
+    flexDirection: "column",
+    gap: "var(--mantine-spacing-xs)",
+    height: framed
+      ? "calc(100dvh - var(--site-header-sticky-bottom) - var(--mantine-spacing-xl))"
+      : "100%",
+    minHeight: 0,
+    overflow: framed ? "hidden" : undefined,
+    position: framed ? "sticky" : undefined,
+    top: framed ? "calc(var(--site-header-sticky-bottom) + var(--mantine-spacing-xs))" : undefined,
+  };
+
+  if (!framed) {
+    return <Box style={layoutStyle}>{inner}</Box>;
+  }
+
+  return (
+    <Paper p="xs" radius="lg" shadow="md" style={layoutStyle} withBorder>
+      {inner}
     </Paper>
   );
 }

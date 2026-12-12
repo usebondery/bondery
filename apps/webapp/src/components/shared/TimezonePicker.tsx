@@ -8,14 +8,16 @@ import {
   getGroupedTimezones,
   TIMEZONES_DATA,
 } from "@bondery/helpers/locale";
-import { ClockTime } from "@bondery/mantine-next";
+import {
+  ClockTime,
+  SearchableComboboxPicker,
+  SearchableComboboxPickerOption,
+} from "@bondery/mantine-next";
 import { intlTagForLocale } from "@bondery/schemas/locale";
 import { Combobox } from "@mantine/core";
 import { IconWorld } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
-import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
-import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
 import { useCurrentLocale } from "@/components/shell/localeProvider";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";

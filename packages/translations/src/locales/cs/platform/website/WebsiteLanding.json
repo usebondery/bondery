@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Jak vzniklo Bondery"
+  },
+  "AiClients": {
+    "WorksWith": "Spolupracuje s"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Dejte Claudeovi nebo jakémukoli klientovi MCP svůj adresář.",
+      "Title": "Vaše síť kontaktů ve vaší AI"
+    },
+    "KeepInTouch": {
+      "Description": "Narozeniny a výročí se dostanou do vaší schránky s předstihem.",
+      "Title": "E-mailová upomínka na důležité termíny"
+    },
+    "Network": {
+      "Description": "Prohledejte svou síť kontaktů. Zjistěte si, kdo je ve městě, než tam vyrazíte.",
+      "Title": "Najít kohokoli"
+    },
+    "Sources": {
+      "Description": "Všechny zdroje se sloučí do jednoho seznamu, včetně duplicit.",
+      "Title": "Všichni lidé, které jste potkali, na jednom místě"
+    },
+    "Spreadsheet": {
+      "Description": "Vaše kontakty si zaslouží víc než jen tabulku v Excelu nebo poznámky v telefonu.",
+      "Title": "Lepší než tabulkový procesor"
+    },
+    "Timeline": {
+      "Description": "Poznámky a historie ke každé osobě.",
+      "Title": "Pamatujte si každý rozhovor"
+    }
+  },
+  "Contact": {
+    "Discord": "Chatujte s námi na Discordu",
+    "Reddit": "Publikujte na našem Redditu",
+    "Subtitle": "Máte dotazy nebo připomínky? Jsme tu, abychom vám pomohli nebo si jen popovídali!",
+    "Title": "Kontaktujte nás"
+  },
+  "Cta": {
+    "Button": "Začněte budovat svou síť kontaktů",
+    "Title": "Jste připraveni uspořádat si svou síť kontaktů?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Ano. Bondery je zdarma se všemi základními funkcemi. Pro další funkce existuje prémiová verze, ale základní funkce osobního PRM zůstanou navždy zdarma.",
+        "Question": "Je Bondery zdarma?"
+      },
+      "Private": {
+        "Answer": "Bondery je služba, která klade důraz na ochranu soukromí a je open source. S vašimi údaji o vztazích nakládáme s důrazem na kontrolu ze strany uživatele a transparentnost. Vaše údaje nikdy neprodáme ani je nepoužijeme k reklamním účelům.",
+        "Question": "Jsou moje údaje v Bondery v bezpečí?"
+      },
+      "SelfHost": {
+        "Answer": "Ano. Bondery je open source a obsahuje balíček Docker Compose pro vlastní hostování. Podívejte se na průvodce vlastním hostováním v dokumentaci.",
+        "DocsLinkLabel": "Průvodce vlastním hostováním v dokumentaci",
+        "Question": "Mohu si Bondery hostovat sám?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery je open-source osobní CRM (= PRM), který vám pomáhá sledovat vztahy, pamatovat si klíčové detaily a zůstat v kontaktu se svou sítí.",
+        "Question": "Co je to Bondery?"
+      }
+    },
+    "Title": "Často kladené otázky"
+  },
+  "Features": {
+    "Title": "Vše, co potřebujete k budování pevnějších vazeb"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Společnost",
+      "Connect": "Spojte se s námi",
+      "Legal": "Právní informace",
+      "Product": "Produkt"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Kontaktujte nás",
+      "Docs": "Dokumentace",
+      "Features": "Funkce",
+      "Pricing": "Ceny",
+      "Privacy": "Zásady ochrany osobních údajů",
+      "Roadmap": "Plán vývoje",
+      "Security": "Bezpečnost",
+      "Status": "Stav",
+      "Terms": "Podmínky používání"
+    },
+    "Theme": {
+      "Aria": "Motiv",
+      "Dark": "Tmavý",
+      "Light": "Světlý",
+      "System": "Systém"
+    }
+  },
+  "GetStarted": "Začít",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Zavřít nabídku",
+      "CloseNavigationMenu": "Zavřít navigační menu",
+      "MobileNavigation": "Mobilní navigace",
+      "OpenNavigationMenu": "Otevřít navigační menu",
+      "PrimaryNavigation": "Hlavní navigace"
+    },
+    "LoginOrSignUp": "Přihlásit se nebo zaregistrovat se",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Dokumentace",
+      "Features": "Funkce",
+      "Pricing": "Ceny"
+    },
+    "NavigationTitle": "Navigace"
+  },
+  "Hero": {
+    "ImageAlt": "Domovská obrazovka Bondery s časovou osou interakcí, statistikami kontaktů a připomenutími",
+    "LearnMore": "Více informací",
+    "Subtitle": "Bondery je osobní CRM, které shromažďuje všechny lidi, které jste kdy potkali, na jednom místě, udržuje jejich údaje synchronizované a připomíná vám, abyste s nimi zůstali v kontaktu.",
+    "Title": "Budujte silnější vazby"
+  },
+  "LanguageSearch": "Vyhledávací jazyk...",
+  "Logo": {
+    "HomepageAriaLabel": "Domovská stránka Bondery"
+  },
+  "Meta": {
+    "ContactDescription": "Kontaktujte tým Bondery, pokud potřebujete podporu, chcete poskytnout zpětnou vazbu nebo máte dotazy ohledně partnerství.",
+    "ContactTitle": "Kontakt",
+    "HomeImageAlt": "BonderySpravujte své osobní a profesní vztahy",
+    "SiteDescription": "Bondery je open-source PRM (Personal Relationship Manager), který vám pomůže sledovat vztahy, pamatovat si detaily a zůstat v kontaktu se svou sítí.",
+    "SiteTitle": "Bondery: Open-source osobní CRM pro budování lepších vztahů"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Neomezený počet kontaktů",
+        "History": "Historie interakcí",
+        "Reminders": "Připomenutí narozenin a dat"
+      },
+      "Name": "Zdarma",
+      "Price": "0 $",
+      "Tagline": "Všechny základní funkce."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI asistent",
+        "PrioritySupport": "Prioritní podpora",
+        "SmartSearch": "Chytré vyhledávání",
+        "WritingCopilot": "Psaní s Copilotem"
+      },
+      "Name": "Premium",
+      "Period": "/měsíc",
+      "Price": "10 dolarů",
+      "Tagline": "Pro pokročilé uživatele."
+    },
+    "Title": "Jednoduché ceny"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Hostováno v EU",
+      "OpenSource": "Open source (licence AGPL-3.0)",
+      "SelfHostOrExport": "Vlastní hosting nebo export kdykoli"
+    },
+    "SelfHostingGuide": "Průvodce vlastním hostováním",
+    "Title": "Soukromí je záměrné. Je to jen vaše.",
+    "ViewOnGitHub": "Zobrazit na GitHubu"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Vybudoval základy.",
+        "Role": "Zakladatel"
+      }
+    },
+    "Title": "Kdo vám zodpoví vaše dotazy?"
+  }
+}

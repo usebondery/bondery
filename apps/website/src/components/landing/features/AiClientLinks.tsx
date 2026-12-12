@@ -3,10 +3,8 @@
 import { ANTHROPIC_BRAND_COLOR, CHATGPT_TILE_COLOR, DARK_TILE_COLOR } from "@bondery/branding";
 import { CLAUDE_DIRECTORY_URL } from "@bondery/helpers";
 import { BrandTileLink, type BrandTileLinkProps } from "@bondery/mantine-next";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Tooltip } from "@mantine/core";
+import { useWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks";
 
 /**
  * One size for every tile and one glyph scale for every mark. Both live here, so a client can
@@ -65,8 +63,10 @@ const CLIENT_LINKS: readonly ClientLink[] = [
  * keyboard focus).
  */
 export function AiClientLinks() {
+  const t = useWebsiteLandingTranslations("AiClients");
+
   return (
-    <nav aria-label={landing.AiClients.WorksWith} className="w-full">
+    <nav aria-label={t("WorksWith")} className="w-full">
       <ul
         className="m-0 flex list-none flex-row flex-wrap justify-center gap-3 p-0"
         style={{ listStyle: "none" }}

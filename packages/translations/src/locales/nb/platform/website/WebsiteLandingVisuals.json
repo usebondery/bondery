@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Logg inn",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Han elsker å løpe. Prøv et par terrengsko.",
+        "Question": "Når har Alan bursdag? Noen gaveideer?"
+      },
+      "Grace": {
+        "Answer": "12. oktober, over en kaffe i Boston. Hun anbefalte en bok om lederskap.",
+        "Question": "Hva snakket jeg sist om med Grace?"
+      },
+      "Investors": {
+        "Answer": "To investorer.",
+        "Question": "Hvilke VC-investorer kjenner jeg?"
+      },
+      "Katherine": {
+        "Answer": "Dere møttes på et vitenskapelig foredrag i Houston.",
+        "Question": "Hvem er Katherine Johnson, og hvor har jeg hørt om henne før?"
+      },
+      "LogCoffee": {
+        "Answer": "Lagt ut på Adas tidslinje.",
+        "LoggedNote": "Hennes kommende lansering",
+        "LoggedTitle": "Kaffe med Ada",
+        "Question": "Jeg møtte Ada til en kaffe og snakket med henne om den kommende lanseringen hennes."
+      },
+      "Thailand": {
+        "Answer": "To personer.",
+        "Bangkok": "Bangkok",
+        "ChiangMai": "Chiang Mai",
+        "Question": "Jeg skal til Thailand. Hvem kjenner jeg der?"
+      },
+      "UxDesign": {
+        "Answer": "To personer i nettverket ditt.",
+        "Question": "Hvem kan hjelpe meg med UX-design?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Du snakket sist for seks uker siden.",
+      "Saved": "Lagret i Annas historikk."
+    },
+    "DemoNote": "Berlin · møttes på Web Summit",
+    "DueCatchUp": "Må ta igjen det tapte",
+    "InTouchToday": "Ta kontakt i dag",
+    "LastTalked": "Sist snakket",
+    "Questions": {
+      "Catchup": "Hvem bør jeg ta kontakt med?",
+      "SaveCoffee": "Vi tok en kaffe i dag. Lagre det."
+    }
+  },
+  "Encryption": {
+    "Birthday": "3. mars",
+    "Note": "Elsker fotturer og sci-fi-bøker"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "10. desember",
+      "Headline": "Matematiker"
+    },
+    "Alan": {
+      "Birthday": "23. juni",
+      "Headline": "Datavitenskapsmann"
+    },
+    "Grace": {
+      "Headline": "Kontreadmiral, US Navy"
+    },
+    "Hedy": {
+      "Headline": "Oppfinner og skuespiller"
+    },
+    "John": {
+      "Headline": "Matematiker"
+    },
+    "Katherine": {
+      "Headline": "Matematiker, NASA"
+    },
+    "Limor": {
+      "Headline": "Grunnlegger, Adafruit"
+    },
+    "Margaret": {
+      "Headline": "Programvareingeniør, Apollo"
+    },
+    "Marissa": {
+      "Headline": "Tidligere administrerende direktør, Yahoo"
+    },
+    "Sheryl": {
+      "Headline": "Operatør og forfatter"
+    },
+    "Whitney": {
+      "Headline": "Grunnlegger, Bumble"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Jubileum på jobben om 7 dager",
+    "Birthday": "Bursdag om 3 dager",
+    "ComingUp": "Påminnelser om {count} kommer snart"
+  },
+  "Sources": {
+    "FromSource": "Fra {source}",
+    "Merged": "Sammenslått",
+    "Soon": "Snart"
+  },
+  "Spreadsheet": {
+    "Company": "Selskap",
+    "MetOn": "Mø{date}",
+    "Name": "Navn",
+    "When": "Met"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "28. september 2026",
+      "Note": "Fikk en introduksjon til en medgrunnlegger",
+      "Title": "Samtale med Alan Turing"
+    },
+    "Coffee": {
+      "Date": "12. oktober 2026",
+      "Note": "Snakket om hennes kommende lansering",
+      "Title": "Kaffe med Ada Lovelace"
+    },
+    "Party": {
+      "Date": "30. august 2026",
+      "Note": "Møtte Grace og Margaret",
+      "Title": "Lanseringsfest"
+    }
+  }
+}

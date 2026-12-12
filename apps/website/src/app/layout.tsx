@@ -1,7 +1,11 @@
+import "@/lib/i18n/ensureServerI18next";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import type { ComponentProps } from "react";
 import "./globals.css";
+import "flag-icons/css/flag-icons.min.css";
 import { METADATA_TITLE_DIVIDER, WEBAPP_NAME } from "@bondery/helpers";
+import { coerceSupportedLocale, DEFAULT_LOCALE } from "@bondery/schemas/locale";
 import { ColorSchemeScript } from "@mantine/core";
 import { Lexend } from "next/font/google";
 import PlausibleProvider from "next-plausible";
@@ -62,15 +66,32 @@ const JSON_LD_ID_ORGANIZATION = "schema-organization";
 const JSON_LD_ID_SOFTWARE_APPLICATION = "schema-software-application";
 const JSON_LD_ID_WEBSITE = "schema-website";
 
+async function resolveDocumentLang(): Promise<string> {
+  try {
+    const { lng } = await import("next/root-params");
+    const value = await lng?.();
+    const locale = value ? coerceSupportedLocale(String(value)) : undefined;
+    if (locale) {
+      return locale;
+    }
+  } catch {
+    // Fall through to the proxy header.
+  }
+  const headerList = await headers();
+  const headerLocale = headerList.get("x-i18next-current-language");
+  return coerceSupportedLocale(headerLocale ?? DEFAULT_LOCALE) ?? DEFAULT_LOCALE;
+}
+
 async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const nonce = await getCspNonce();
+  const documentLang = await resolveDocumentLang();
 
   return (
-    <html className={lexend.variable} lang="en" suppressHydrationWarning>
+    <html className={lexend.variable} lang={documentLang} suppressHydrationWarning>
       <head>
         <ColorSchemeScript defaultColorScheme="auto" nonce={nonce} />
         <link

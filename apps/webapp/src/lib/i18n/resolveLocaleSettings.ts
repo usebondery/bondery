@@ -1,13 +1,17 @@
 import "server-only";
 
+import {
+  resolveI18nextCookieLanguage,
+  resolveRequestLocale,
+} from "@bondery/helpers/locale/resolve-request-locale";
 import type { DateFormatPreference } from "@bondery/schemas";
 import { coerceDateFormatPreference } from "@bondery/schemas/locale";
 import type { SupportedLocale } from "@bondery/translations";
 import { DEFAULT_LOCALE } from "@bondery/translations";
+import { cookies, headers } from "next/headers";
 import { cache } from "react";
 import { getRequestSession } from "@/lib/auth/getRequestSession";
 import { fetchBetterAuthSession } from "@/lib/auth/server";
-import { getLocaleFromHeaders } from "./getLocaleFromHeaders";
 
 const FALLBACK: LocaleSettings = {
   dateFormat: "locale",
@@ -27,8 +31,8 @@ export interface LocaleSettings {
  * Resolves locale settings for the current request.
  *
  * Strategy:
- * - If no session: derive locale from the browser's Accept-Language header,
- *   use UTC / 24h defaults (locale is cosmetic on unauthenticated routes).
+ * - If no session: prefer the shared `i18next` cookie, then Accept-Language,
+ *   with UTC / 24h defaults (locale is cosmetic on unauthenticated routes).
  * - If session exists: use the user's saved session from getRequestSession(),
  *   which is cache()-deduplicated so the API call runs at most once per render.
  *
@@ -41,7 +45,10 @@ export const resolveLocaleSettings = cache(async (): Promise<LocaleSettings> => 
     const session = await fetchBetterAuthSession();
 
     if (!session) {
-      const locale = await getLocaleFromHeaders();
+      const cookieStore = await cookies();
+      const cookieLanguage = resolveI18nextCookieLanguage(cookieStore.get("i18next")?.value);
+      const headersList = await headers();
+      const locale = resolveRequestLocale(headersList, null, cookieLanguage);
       return { dateFormat: "locale", locale, timeFormat: "24h", timezone: "UTC" };
     }
 

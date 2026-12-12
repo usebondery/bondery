@@ -2,6 +2,7 @@
 @import "./code-highlight.css";
 @import "./inputWrapper.css";
 @import "./InputWithButtons/inputWithButtons.css";
+@import "./SearchableComboboxPicker/searchableComboboxPicker.css";
 @import "./NumberedSteps/numberedSteps.css";
 @import "./rails.css";
 @import "./StoreBadgeButton/storeBadgeButton.css";

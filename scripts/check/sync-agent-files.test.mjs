@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { after, describe, it } from "node:test";
 
 import {
+  applyCursorCliAttribution,
+  cursorCliAttributionNeedsUpdate,
   findDrift,
   prepareClaudeHooks,
   prepareClaudeMcp,
@@ -103,5 +105,34 @@ describe("findDrift", () => {
     assert.match(drift, MISSING_MISSING_MD_RE);
     assert.match(drift, CHANGED_KEEP_MD_RE);
     assert.match(drift, EXTRA_EXTRA_MD_RE);
+  });
+});
+
+describe("cursor CLI attribution", () => {
+  it("sets both flags to false and keeps other keys", () => {
+    const out = applyCursorCliAttribution({
+      attribution: { attributeCommitsToAgent: true, extra: 1 },
+      version: 1,
+    });
+    assert.equal(out.attribution.attributeCommitsToAgent, false);
+    assert.equal(out.attribution.attributePRsToAgent, false);
+    assert.equal(out.attribution.extra, 1);
+    assert.equal(out.version, 1);
+  });
+
+  it("needs an update until both flags are false", () => {
+    assert.equal(cursorCliAttributionNeedsUpdate({}), true);
+    assert.equal(
+      cursorCliAttributionNeedsUpdate({
+        attribution: { attributeCommitsToAgent: false, attributePRsToAgent: true },
+      }),
+      true,
+    );
+    assert.equal(
+      cursorCliAttributionNeedsUpdate({
+        attribution: { attributeCommitsToAgent: false, attributePRsToAgent: false },
+      }),
+      false,
+    );
   });
 });

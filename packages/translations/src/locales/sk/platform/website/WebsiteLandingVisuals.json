@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Prihlásený",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Miluje beh. Vyskúšaj si pár trailových topánok.",
+        "Question": "Kedy má Alan narodeniny? Máte nejaké nápady na darček?"
+      },
+      "Grace": {
+        "Answer": "12. októbra pri káve v Bostone. Odporučila mi knihu o líderstve.",
+        "Question": "O čom som sa naposledy rozprával s Grace?"
+      },
+      "Investors": {
+        "Answer": "Dvaja investori.",
+        "Question": "Ktorých investorov z oblasti rizikového kapitálu poznám?"
+      },
+      "Katherine": {
+        "Answer": "Zoznámili ste sa na vedeckej prednáške v Houstone.",
+        "Question": "Kto je Katherine Johnson a odkiaľ ju poznám?"
+      },
+      "LogCoffee": {
+        "Answer": "Prihlásený na časovej osi Ady.",
+        "LoggedNote": "Jej nadchádzajúce uvedenie na trh",
+        "LoggedTitle": "Káva s Adou",
+        "Question": "Stretol som sa s Adou na káve a rozprávali sme sa o jej nadchádzajúcom uvedení na trh."
+      },
+      "Thailand": {
+        "Answer": "Dvaja ľudia.",
+        "Bangkok": "Bangkok",
+        "ChiangMai": "Čiang Mai",
+        "Question": "Som na návšteve v Thajsku. Koho tam poznám?"
+      },
+      "UxDesign": {
+        "Answer": "Dvaja ľudia vo vašej sieti.",
+        "Question": "Kto by mi mohol pomôcť s UX dizajnom?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Naposledy si s ňou hovoril pred šiestimi týždňami.",
+      "Saved": "Uložené do histórie Anny."
+    },
+    "DemoNote": "Berlín · stretli sme sa na Web Summite",
+    "DueCatchUp": "Je potrebné dohnať zameškané",
+    "InTouchToday": "Ozvi sa ešte dnes",
+    "LastTalked": "Naposledy sme sa rozprávali",
+    "Questions": {
+      "Catchup": "S kým by som sa mal stretnúť?",
+      "SaveCoffee": "Dnes sme boli na káve. Uložte si to."
+    }
+  },
+  "Encryption": {
+    "Birthday": "3. marca",
+    "Note": "Miluje turistiku a sci-fi knihy"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "10. december",
+      "Headline": "Matematik"
+    },
+    "Alan": {
+      "Birthday": "23. júna",
+      "Headline": "Informatik"
+    },
+    "Grace": {
+      "Headline": "Kontradmirál, Námorné sily USA"
+    },
+    "Hedy": {
+      "Headline": "Vynálezca a herec"
+    },
+    "John": {
+      "Headline": "Matematik"
+    },
+    "Katherine": {
+      "Headline": "Matematik, NASA"
+    },
+    "Limor": {
+      "Headline": "Zakladateľ, Adafruit"
+    },
+    "Margaret": {
+      "Headline": "Softvérový inžinier, Apollo"
+    },
+    "Marissa": {
+      "Headline": "Bývalý generálny riaditeľ spoločnosti Yahoo"
+    },
+    "Sheryl": {
+      "Headline": "Operátor a autor"
+    },
+    "Whitney": {
+      "Headline": "Zakladateľka, Bumble"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Výročie v práci o 7 dní",
+    "Birthday": "Narodeniny o 3 dni",
+    "ComingUp": "{count} pripomienok sa blíži"
+  },
+  "Sources": {
+    "FromSource": "Z {source}",
+    "Merged": "Zlúčené",
+    "Soon": "Čoskoro"
+  },
+  "Spreadsheet": {
+    "Company": "Spoločnosť",
+    "MetOn": "{date} stretnutia",
+    "Name": "Meno",
+    "When": "Met"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "28. septembra 2026",
+      "Note": "Ponúkol úvod pre spoluzakladateľa",
+      "Title": "Telefonát s Alanom Turingom"
+    },
+    "Coffee": {
+      "Date": "12. október 2026",
+      "Note": "Hovorila o svojom nadchádzajúcom uvedení na trh",
+      "Title": "Káva s Adou Lovelaceovou"
+    },
+    "Party": {
+      "Date": "30. augusta 2026",
+      "Note": "Stretol som sa s Grace a Margaret",
+      "Title": "Zahájenie"
+    }
+  }
+}
