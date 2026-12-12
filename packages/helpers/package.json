@@ -1636,5 +1636,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.0-rc.2"
+  "version": "1.12.0-rc.3"
 }
