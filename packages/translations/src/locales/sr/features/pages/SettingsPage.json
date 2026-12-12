@@ -7,6 +7,7 @@
     "Description": "Poveži Claude, Cursor i druge MCP klijente sa svojim kontaktima. Instaliraj Bondery dodatak u Claude ili kopiraj MCP URL ili isečak mcp.json u klijent.",
     "EmptyTitle": "Još nema povezanih klijenata",
     "GrantedAt": "Povežiono {time}",
+    "InstallFromRegistriesTitle": "Instalirati iz zvaničnih registara",
     "LearnMoreMcpDocs": "Saznaj više o povezivanju MCP klijenata u dokumentaciji",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",

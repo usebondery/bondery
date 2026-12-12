@@ -18,13 +18,13 @@ The root `package.json` supplies `version`. The config has no version key. The b
 
 ## Host-only output
 
-| Piece    | Claude                          | OpenAI               |
-| -------- | ------------------------------- | -------------------- |
-| Folder   | `llm-plugins/claude`            | `llm-plugins/openai` |
-| Manifest | `.claude-plugin/plugin.json`    | root `plugin.json`   |
-| MCP file | `.mcp.json`                     | root `mcp.json`      |
-| MCP type | `http`                          | `streamable-http`    |
-| Publish  | fast-forward of `claude-plugin` | human ZIP upload     |
+| Piece    | Claude                          | OpenAI                               |
+| -------- | ------------------------------- | ------------------------------------ |
+| Folder   | `llm-plugins/claude`            | `llm-plugins/openai`                 |
+| Manifest | `.claude-plugin/plugin.json`    | root `plugin.json`                   |
+| MCP file | `.mcp.json`                     | root `mcp.json`                      |
+| MCP type | `http`                          | `streamable-http`                    |
+| Publish  | fast-forward of `claude-plugin` | human ZIP upload of the CI-built ZIP |
 
 ## MCP skills
 
@@ -45,7 +45,7 @@ Host field rules are in [claude.md](./claude.md) and [source-config.md](./source
 
 `pnpm run check:claude-plugin` runs the same check.
 
-`pnpm run pack:openai-plugin` writes a gitignored ZIP for a human upload. Do not commit that ZIP. Portal steps are in [openai-submission.md](./openai-submission.md).
+CI builds the OpenAI ZIP at each production tag and attaches it to the GitHub release (`release_openai_plugin` in `release.yml`). A human downloads it and submits it. `pnpm run pack:openai-plugin` builds the same ZIP into `.temp/` for a local check. It writes no committed folder. Do not commit that ZIP. Get-the-ZIP and portal steps are in [openai-submission.md](./openai-submission.md). ZIP limits and the builder flags are in [openai-package.md](./openai-package.md).
 
 Token and secret rules stay in [bondery-security](../../bondery-security/SKILL.md).
 
@@ -56,4 +56,4 @@ Token and secret rules stay in [bondery-security](../../bondery-security/SKILL.m
 - [ ] Both generated folders are committed with the source
 - [ ] The builder is the only writer of the generated folders
 - [ ] `pnpm run check:llm-plugins` passes
-- [ ] The ZIP is not committed
+- [ ] The ZIP is not committed. CI attaches it to the production release

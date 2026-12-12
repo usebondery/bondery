@@ -1,6 +1,6 @@
 /** Connect-block substitution, host tree rendering, and the MCP skill catalog. */
 import { readBrandPrimaryColor, stringifyJson } from "./json-format.mjs";
-import { claudeManifest, claudeMcp, openAiManifest, openAiMcp } from "./manifests.mjs";
+import { CLAUDE_ICON, claudeManifest, claudeMcp, openAiManifest, openAiMcp } from "./manifests.mjs";
 import { repoRoot } from "./paths.mjs";
 import { requireVersion, validateConfig } from "./validate-config.mjs";
 
@@ -70,7 +70,17 @@ function assertCleanTree(tree, label) {
   }
 }
 
-function renderHost({ config, files, label, manifest, manifestRel, mcp, mcpRel, version }) {
+function renderHost({
+  config,
+  files,
+  iconRel,
+  label,
+  manifest,
+  manifestRel,
+  mcp,
+  mcpRel,
+  version,
+}) {
   validateConfig(config);
   const onboarding = config.hosts.openai.onboardingSkill.slice(2);
   if (!files.has(onboarding)) {
@@ -86,7 +96,7 @@ function renderHost({ config, files, label, manifest, manifestRel, mcp, mcpRel, 
     toBuffer(applyConnectBlock(textFile(files, "readme.md"), host.readmeConnect)),
   );
   tree.set("LICENSE", toBuffer(files.get("LICENSE")));
-  tree.set("assets/icon.png", toBuffer(files.get("assets/icon.png")));
+  tree.set(iconRel, toBuffer(files.get("assets/icon.png")));
   for (const [rel, body] of skillBodies(files)) {
     tree.set(rel, toBuffer(applyConnectBlock(body, host.skillConnect)));
   }
@@ -100,6 +110,7 @@ export function renderClaudeTree(config, files, version) {
   return renderHost({
     config,
     files,
+    iconRel: CLAUDE_ICON,
     label: "claude",
     manifest: claudeManifest(config, version),
     manifestRel: ".claude-plugin/plugin.json",
@@ -118,6 +129,7 @@ export function renderOpenAiTree(
   return renderHost({
     config,
     files,
+    iconRel: "assets/icon.png",
     label: "openai",
     manifest: openAiManifest(config, version, brandColor),
     manifestRel: "plugin.json",
@@ -125,6 +137,28 @@ export function renderOpenAiTree(
     mcpRel: "mcp.json",
     version,
   });
+}
+
+/**
+ * A copy of the OpenAI tree whose `plugin.json` carries `release_notes`. The committed folder
+ * never holds the notes: they change on every release, so they join the tree at pack time.
+ *
+ * @param {Map<string, Buffer>} tree
+ * @param {string} notes
+ */
+export function withReleaseNotes(tree, notes) {
+  if (typeof notes !== "string" || notes.trim() === "") {
+    throw new Error("Release notes must be a non-empty string.");
+  }
+  const manifest = JSON.parse(tree.get("plugin.json").toString("utf8"));
+  const extension = manifest.extensions?.["com.openai"];
+  if (!extension?.publication) {
+    throw new Error("plugin.json has no extensions.com.openai.publication to hold release notes.");
+  }
+  extension.publication.release_notes = notes;
+  const next = new Map(tree);
+  next.set("plugin.json", toBuffer(stringifyJson(manifest)));
+  return next;
 }
 
 /**

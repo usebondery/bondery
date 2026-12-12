@@ -36,4 +36,4 @@ Email a contact card to a colleague, a recruiter, or a friend. The user picks th
 - **No match:** if `search_contacts` returns nothing, say you found no match. Ask for another spelling or a company. Do not create a new contact from this skill.
 - **Cap:** a share email accepts at most 10 recipients. Say when the list is longer.
 - **Own card delete block:** `delete_contact` cannot delete the user's own card. This skill never deletes.
-- **Wrong tool result:** if a tool returns a wrong or confusing result, call `create_agent_feedback` with the tool name, what you expected, what you got, and the `request_id`. Never include names, emails, notes, or phone numbers in the report.
+- **Wrong tool result:** if a tool returns a wrong or confusing result, tell the user what went wrong and offer to report it to the Bondery team. Call `create_agent_feedback` only after the user says yes, every time. Send a short description of the fault: the tool name, what you expected, what you got, and the `request_id`. Never send the conversation, its history, a summary of it, or any names, emails, notes, or phone numbers.

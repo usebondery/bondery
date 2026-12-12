@@ -5,9 +5,19 @@
       "extensions": {
         "com.openai": {
           "auth": {
+            "authorizationServerBase": "https://api.usebondery.com/auth",
+            "authorizationUrl": "https://api.usebondery.com/auth/oauth2/authorize",
+            "baseScopes": ["openid", "email", "offline_access", "mcp:read"],
             "client": {
               "mode": "cimd"
             },
+            "defaultScopes": ["openid", "email", "offline_access", "mcp:read", "mcp:write"],
+            "oidcConfigurationUrl": "https://api.usebondery.com/auth/.well-known/openid-configuration",
+            "oidcEnabled": true,
+            "oidcScopesSupported": ["openid", "profile", "email", "offline_access"],
+            "oidcUserinfoEndpoint": "https://api.usebondery.com/auth/oauth2/userinfo",
+            "resource": "https://api.usebondery.com/mcp",
+            "tokenUrl": "https://api.usebondery.com/auth/oauth2/token",
             "type": "oauth"
           }
         }

@@ -4,12 +4,12 @@ icon: Sparkles
 description: "Let Claude, Cursor, or another AI assistant search your Bondery contacts, brief you before a meeting, and log what you talked about. Setup takes one URL."
 docId: bondery.mcp
 docPath: apps/mcp
-last_updated: 2026-11-17
+last_updated: 2026-12-11
 ---
 
 MCP (Model Context Protocol) is a standard connector. Your assistant speaks MCP, Bondery answers on MCP, and the two work together without custom code. Think of a wall socket that accepts any appliance: the shape is agreed in advance, so nothing needs rewiring.
 
-Bondery offers that connector at `https://api.usebondery.com/mcp`. Paste the URL into your assistant once, approve a sign-in, and then just ask. The assistant reads your contacts. It writes only when you allow it.
+Bondery offers that connector at `https://api.usebondery.com/mcp`. Claude installs it from its directory. Other assistants take the URL once. Then approve a sign-in and just ask. The assistant reads your contacts. It writes only when you allow it.
 
 <Callout type="info">
 This page covers the connection, the access levels, and the full tool list. If you want the short version, start with [What you can ask](#what-you-can-ask).
@@ -37,7 +37,7 @@ The assistant cannot dump your full address book, merge duplicates, import Linke
 
 <a id="how-to-connect" />
 
-Two steps. Copy the URL from Bondery, then add it to your assistant.
+Claude installs from its directory, so [skip to Claude](#claude). For any other assistant, copy the URL from Bondery, then add it to the assistant.
 
 ### Copy your MCP URL
 
@@ -50,30 +50,14 @@ The hosted server is listed in the [MCP Registry](https://registry.modelcontextp
 
 ### Claude
 
+On hosted Bondery, install the connector from Claude's directory. You do not need the MCP URL.
+
+<ClaudeConnector />
+
 <Steps>
 <Step>
 
-Open **Customize → Connectors**.
-
-</Step>
-<Step>
-
-Select **Add**, then **Add custom connector**.
-
-</Step>
-<Step>
-
-Enter a name, such as `Bondery`, and paste the MCP URL.
-
-</Step>
-<Step>
-
-For **OAuth client**, keep **Use Claude's published identity**. Bondery reads Claude's client details from its Client ID Metadata Document.
-
-</Step>
-<Step>
-
-Select **Add**, then **Connect**.
+Open the card above, or select **Add to Claude** in **Settings → AI assistants**. Then select **Connect**.
 
 </Step>
 <Step>
@@ -83,13 +67,35 @@ Sign in to Bondery in the browser window. Approve **Read only** or **Full access
 </Step>
 </Steps>
 
-<Callout type="warn">
-Do not choose **Register automatically**. Bondery disables dynamic client registration, so that option cannot sign in.
-</Callout>
-
 To use Bondery in only some chats, open the **+** menu in a chat, select **Connectors**, and turn Bondery off for that chat.
 
 On Team and Enterprise plans, an Owner adds the connector under **Organization settings → Connectors**. Each member then connects with a Bondery account.
+
+#### Self-hosted Bondery
+
+A self-hosted instance is not in the directory. Add it as a custom connector, with your own MCP URL.
+
+<Steps>
+<Step>
+
+Open **Customize → Connectors**, then select **Add → Add custom connector**.
+
+</Step>
+<Step>
+
+Enter a name and paste the MCP URL. For **OAuth client**, keep **Use Claude's published identity**.
+
+</Step>
+<Step>
+
+Select **Add**, then **Connect**, and sign in.
+
+</Step>
+</Steps>
+
+<Callout type="warn">
+Do not choose **Register automatically**. Bondery disables dynamic client registration, so that option cannot sign in.
+</Callout>
 
 ### Cursor
 
@@ -141,7 +147,7 @@ Two limits hold at every level. No tool returns your full address book: a search
 
 Every failed tool returns a structured error. It carries `message`, a required `agent_message` with the recovery step, the argument that was wrong, a `request_id`, and a `doc_url` that opens the recovery steps for that code. Your assistant can read `agent_message` and retry on its own, so most failures need no action from you.
 
-`create_agent_feedback` is the report channel. An assistant that finds a wrong result, a confusing argument, or a missing capability sends a report without you filing it. The report names the tool, what it expected, what it got, and the `request_id`. It writes no CRM data, so Read only can use it too. Reports reach the Bondery team by email.
+`create_agent_feedback` is the report channel. An assistant that finds a wrong result, a confusing argument, or a missing capability offers to report it. It asks you first, every time, and sends nothing until you agree. The report is a short description of the fault: the tool, what it expected, what it got, and the `request_id`. It never includes your conversation, its history, or contact data. It writes no CRM data, so Read only can use it too. Reports reach the Bondery team by email.
 
 ## Limits today
 

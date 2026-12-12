@@ -91,6 +91,7 @@ Lead with the reader's goal. A user page explains *what to do*; a contributor pa
 - **Files** — use `<Files>` / `<Folder>` / `<File>` for repository or directory trees instead of ASCII art
 - **Accordions** — use `<Accordions>` / `<Accordion>` for FAQ-style Q&A sections
 - **BonderyRepo** — use `<BonderyRepo />` for monorepo mentions (wraps `GithubInfo` with `usebondery/bondery`)
+- **ClaudeConnector** — use `<ClaudeConnector />` for the link to the Bondery connector in Claude's directory. It reads the shared `CLAUDE_DIRECTORY_URL`, so never paste that URL by hand
 - **Desktop OS code**: use `<PlatformCode windows={...} posix={...} />` when a shell command differs per desktop OS. `posix` covers macOS and Linux. Add `macos` or `linux` only when that platform really needs a different line. When all platforms run the same command, keep a plain fence, because a switch with three identical bodies is noise. See [Platform-specific commands](#platform-specific-commands)
 
 ### Platform-specific commands

@@ -114,6 +114,21 @@ jobs:
       publish_cws: false
       git_sha: ${{ needs.validate.outputs.short_sha }}
 
+  # Rehearsal of the production path: builds and verifies the OpenAI plugin ZIP from this RC tag.
+  # The ZIP is an Actions artifact only and never a release asset, so an RC manifest cannot be
+  # submitted to OpenAI by mistake. This job is not in the `needs` of github_release_finalize.
+  # The shared workflow holds a publish job that asks for `contents: write`. GitHub checks that
+  # request when the caller starts, even for a skipped job, so this call grants the same level.
+  # `publish: false` keeps that job from running, and the shared workflow refuses an RC tag there.
+  release_openai_plugin:
+    needs: [ validate ]
+    uses: ./.github/workflows/shared-release-openai-plugin.yml
+    permissions:
+      contents: write
+    with:
+      tag: ${{ needs.validate.outputs.tag }}
+      publish: false
+
   github_release_finalize:
     needs:
       - validate

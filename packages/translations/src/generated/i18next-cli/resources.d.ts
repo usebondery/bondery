@@ -1218,6 +1218,7 @@ export default interface Resources {
       "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
       "EmptyTitle": "No clients connected yet",
       "GrantedAt": "Connected {time}",
+      "InstallFromRegistriesTitle": "Install from official registries",
       "LearnMoreMcpDocs": "Learn more about connecting MCP clients in our docs",
       "McpJsonLabel": "mcp.json",
       "McpUrlLabel": "MCP URL",
@@ -3282,6 +3283,10 @@ export default interface Resources {
       "EarlierVersions": "Earlier Bondery versions were not published as GitHub Releases. See {link} for tagged versions.",
       "GitHubRelease": "GitHub release",
       "GitHubReleases": "GitHub Releases"
+    },
+    "ClaudeConnector": {
+      "Description": "Install the connector from Claude's directory, then sign in.",
+      "Title": "Add Bondery to Claude"
     },
     "Copy": {
       "CopyMarkdown": "Copy markdown",

@@ -13,7 +13,9 @@ const OWN_CONTACT_CARD_PATTERN = /own contact card/u;
 const DOC_URL_PATTERN = /doc_url/u;
 const CREATE_AGENT_FEEDBACK_PATTERN = /create_agent_feedback/u;
 const REQUEST_ID_PATTERN = /request_id/u;
-const DO_NOT_SEND_CONTACT_DATA_PATTERN = /do not send contact data/iu;
+const ASK_THE_USER_FIRST_PATTERN = /ask the user first/iu;
+const DO_NOT_SEND_CONVERSATION_PATTERN = /do not send the conversation/iu;
+const DO_NOT_SEND_CONTACT_DATA_PATTERN = /contact data/iu;
 
 describe("mCP_SERVER_INSTRUCTIONS", () => {
   it("names the search-then-get path and the write-access split", () => {
@@ -31,6 +33,8 @@ describe("mCP_SERVER_INSTRUCTIONS", () => {
     assert.match(MCP_SERVER_INSTRUCTIONS, DOC_URL_PATTERN);
     assert.match(MCP_SERVER_INSTRUCTIONS, CREATE_AGENT_FEEDBACK_PATTERN);
     assert.match(MCP_SERVER_INSTRUCTIONS, REQUEST_ID_PATTERN);
+    assert.match(MCP_SERVER_INSTRUCTIONS, ASK_THE_USER_FIRST_PATTERN);
+    assert.match(MCP_SERVER_INSTRUCTIONS, DO_NOT_SEND_CONVERSATION_PATTERN);
     assert.match(MCP_SERVER_INSTRUCTIONS, DO_NOT_SEND_CONTACT_DATA_PATTERN);
   });
 });

@@ -7,6 +7,7 @@
     "Description": "Verbinde Claude, Cursor und andere MCP-Clients mit deinen Kontakten. Installiere das Bondery-Plugin in Claude oder kopiere die MCP-URL oder das mcp.json-Snippet in den Client.",
     "EmptyTitle": "Noch keine Clients verbunden",
     "GrantedAt": "Verbunden {time}",
+    "InstallFromRegistriesTitle": "Aus offiziellen Registern installieren",
     "LearnMoreMcpDocs": "Erfahre mehr über das Verbinden von MCP-Clients in unserer Dokumentation",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP-URL",
