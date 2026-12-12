@@ -8,6 +8,10 @@ export type AddPeopleToGroupSelectionModalPrefix = never;
 
 export type AppNavigationPrefix = never;
 
+export type ChatPagePrefix = "activity" | "SuggestedPrompts";
+
+export type CheckoutPrefix = never;
+
 export type CommandPalettePrefix = never;
 
 export type CommonPrefix = "a11y" | "actions" | "app" | "confirm" | "dates" | "errors" | "errors.api" | "errors.auth" | "feedback";
@@ -57,10 +61,6 @@ export type GroupDetailPagePrefix = "RemoveContact" | "RemoveContacts" | "Table"
 export type GroupsPagePrefix = "AddGroupModal" | "AddPeopleModal" | "DeleteGroup" | "DuplicateGroup" | "EditGroupModal" | "SortMenu" | "Table";
 
 export type HomePagePrefix = "ExtensionNudge" | "ProgressRail" | "ProgressRail.Tasks" | "Stats";
-
-export type ChatPagePrefix = "activity" | "SuggestedPrompts";
-
-export type CheckoutPrefix = never;
 
 export type InteractionsPagePrefix = "DuplicateInteraction";
 
@@ -152,7 +152,7 @@ export type WebsiteBlogPrefix = "Categories" | "Descriptions" | "Tooltips";
 
 export type WebsiteDocsPrefix = "Api" | "Api.AuthTitle" | "Api.ParameterGroup" | "ApiErrors" | "ApiGroups" | "Changelog" | "Copy" | "ErrorGroups" | "Navigation" | "NotFound" | "Og" | "Repo" | "Search" | "Sidebar" | "Tabs";
 
-export type WebsiteLandingPrefix = "About" | "AiClients" | "Bento" | "Bento.Assistant" | "Bento.KeepInTouch" | "Bento.Network" | "Bento.Sources" | "Bento.Spreadsheet" | "Bento.Timeline" | "Contact" | "Cta" | "Faq" | "Faq.Items" | "Faq.Items.Free" | "Faq.Items.Private" | "Faq.Items.SelfHost" | "Faq.Items.WhatIs" | "Features" | "Footer" | "Footer.Groups" | "Footer.Links" | "Header" | "Header.Aria" | "Header.Nav" | "Hero" | "Logo" | "Meta" | "Pricing" | "Pricing.Free" | "Pricing.Free.Features" | "Pricing.Premium" | "Pricing.Premium.Features" | "PrivacyBand" | "PrivacyBand.Points" | "Team" | "Team.Members" | "Team.Members.Sveetya";
+export type WebsiteLandingPrefix = "About" | "AiClients" | "Bento" | "Bento.Assistant" | "Bento.KeepInTouch" | "Bento.Network" | "Bento.Sources" | "Bento.Spreadsheet" | "Bento.Timeline" | "Contact" | "Cta" | "Faq" | "Faq.Items" | "Faq.Items.Free" | "Faq.Items.Private" | "Faq.Items.SelfHost" | "Faq.Items.WhatIs" | "Features" | "Footer" | "Footer.Groups" | "Footer.Links" | "Footer.Theme" | "Header" | "Header.Aria" | "Header.Nav" | "Hero" | "Logo" | "Meta" | "Pricing" | "Pricing.Free" | "Pricing.Free.Features" | "Pricing.Premium" | "Pricing.Premium.Features" | "PrivacyBand" | "PrivacyBand.Points" | "Team" | "Team.Members" | "Team.Members.Sveetya";
 
 export type WebsiteLandingVisualsPrefix = "Assistant" | "Assistant.Scenarios" | "Assistant.Scenarios.Alan" | "Assistant.Scenarios.Grace" | "Assistant.Scenarios.Investors" | "Assistant.Scenarios.Katherine" | "Assistant.Scenarios.LogCoffee" | "Assistant.Scenarios.Thailand" | "Assistant.Scenarios.UxDesign" | "Briefing" | "Briefing.Answers" | "Briefing.Questions" | "Encryption" | "People" | "People.Ada" | "People.Alan" | "People.Grace" | "People.Hedy" | "People.John" | "People.Katherine" | "People.Limor" | "People.Margaret" | "People.Marissa" | "People.Sheryl" | "People.Whitney" | "Reminders" | "Sources" | "Spreadsheet" | "Timeline" | "Timeline.Call" | "Timeline.Coffee" | "Timeline.Party";
 
@@ -167,6 +167,8 @@ export interface NamespacePrefixes {
   "AccountDeletedEmail": AccountDeletedEmailPrefix;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalPrefix;
   "AppNavigation": AppNavigationPrefix;
+  "ChatPage": ChatPagePrefix;
+  "Checkout": CheckoutPrefix;
   "CommandPalette": CommandPalettePrefix;
   "common": CommonPrefix;
   "ContactActionMenu": ContactActionMenuPrefix;
@@ -192,8 +194,6 @@ export interface NamespacePrefixes {
   "GroupDetailPage": GroupDetailPagePrefix;
   "GroupsPage": GroupsPagePrefix;
   "HomePage": HomePagePrefix;
-  "ChatPage": ChatPagePrefix;
-  "Checkout": CheckoutPrefix;
   "InteractionsPage": InteractionsPagePrefix;
   "InteractionTypes": InteractionTypesPrefix;
   "KeepInTouch": KeepInTouchPrefix;

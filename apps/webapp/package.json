@@ -57,7 +57,7 @@
     "maplibre-gl": "^6.19.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
-    "next-i18next": "^16.4.11",
+    "next-i18next": "^16.5.2",
     "posthog-js": "^1.450.1",
     "posthog-node": "^6.0.4",
     "react": "^19.3.0",
@@ -129,5 +129,5 @@
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
   "type": "module",
-  "version": "1.12.0-rc.2"
+  "version": "1.12.0-rc.3"
 }

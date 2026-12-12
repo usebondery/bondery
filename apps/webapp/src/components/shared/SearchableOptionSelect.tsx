@@ -1,11 +1,10 @@
 "use client";
 
 import { filterBySearchQuery } from "@bondery/helpers";
+import { SearchableComboboxPicker, SearchableComboboxPickerOption } from "@bondery/mantine-next";
 import type { CSSProperties, ReactNode } from "react";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
-import { SearchableComboboxPicker } from "./SearchableComboboxPicker";
-import { SearchableComboboxPickerOption } from "./searchableComboboxItem";
 
 export interface SearchableOptionSelectOption {
   description?: ReactNode;

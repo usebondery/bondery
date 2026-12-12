@@ -7,10 +7,9 @@ import {
   localizeTelephonePrefixLabel,
   TELEPHONE_PREFIX_OPTIONS,
 } from "@bondery/helpers/phone";
+import { SearchableComboboxPicker, SearchableComboboxPickerOption } from "@bondery/mantine-next";
 import { intlTagForLocale } from "@bondery/schemas/locale";
 import type { ReactNode } from "react";
-import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
-import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
 import { useCurrentLocale } from "@/components/shell/localeProvider";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 

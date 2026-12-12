@@ -7,14 +7,16 @@ import {
   isYearlessDate,
   toLocalCalendarDate,
 } from "@bondery/helpers/date";
-import { ActionIconButton } from "@bondery/mantine-next";
+import {
+  ActionIconButton,
+  SearchableComboboxPicker,
+  SearchableComboboxPickerOption,
+} from "@bondery/mantine-next";
 import type { ImportantDateType } from "@bondery/schemas";
 import { Card, Group, Loader, Text, TextInput } from "@mantine/core";
 import { IconBell, IconCalendarEvent, IconTrash } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
-import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
-import { SearchableComboboxPickerOption } from "@/components/shared/searchableComboboxItem";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 
 type DateTypeOption = {

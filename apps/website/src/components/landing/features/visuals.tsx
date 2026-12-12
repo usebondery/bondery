@@ -1,13 +1,13 @@
+"use client";
+
 import { WEBAPP_NAME } from "@bondery/helpers";
 import { LogoIcon } from "@bondery/mantine-next";
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
 import { Group, Paper, type PaperProps, Text } from "@mantine/core";
 import { IconBriefcase, IconCake, IconMail } from "@tabler/icons-react";
 import type { CSSProperties, ReactNode } from "react";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 import { formatMessage } from "@/lib/i18n/message";
-import { PersonAvatar, SAMPLE_PEOPLE } from "./sample-people";
+import { PersonAvatar, SAMPLE_PEOPLE, type SamplePersonId } from "./sample-people";
 
 /*
  * Decorative product mocks for the feature tiles. They are built from Mantine
@@ -42,13 +42,15 @@ function Surface({ children, style, ...paperProps }: PaperProps & { children: Re
 /** Time the demo digest arrives. It is a sample, so it is not translated. */
 const DIGEST_TIME = "8:00";
 
-const REMINDERS = [
-  { icon: IconCake, label: visuals.Reminders.Birthday, person: "margaret" },
-  { icon: IconBriefcase, label: visuals.Reminders.Anniversary, person: "alan" },
-] as const;
-
 /** An incoming Bondery reminder email, with a second message peeking behind it. */
 function ReminderEmailVisual() {
+  const t = useWebsiteLandingVisualsTranslations("Reminders");
+
+  const reminders: { icon: typeof IconCake; label: string; person: SamplePersonId }[] = [
+    { icon: IconCake, label: t("Birthday"), person: "margaret" },
+    { icon: IconBriefcase, label: t("Anniversary"), person: "alan" },
+  ];
+
   return (
     <div className="relative w-full max-w-sm pt-3">
       <div
@@ -78,12 +80,12 @@ function ReminderEmailVisual() {
             <Group gap={4} wrap="nowrap">
               <IconMail className="shrink-0" size={14} stroke={1.75} />
               <Text fw={600} size="xs" truncate>
-                {formatMessage(visuals.Reminders.ComingUp, { count: REMINDERS.length })}
+                {formatMessage(t("ComingUp"), { count: reminders.length })}
               </Text>
             </Group>
           </div>
         </Group>
-        {REMINDERS.map((reminder) => (
+        {reminders.map((reminder) => (
           <div className="border-line border-t" key={reminder.person}>
             <Group gap="sm" px="sm" py={10} wrap="nowrap">
               <PersonAvatar person={reminder.person} size={32} />

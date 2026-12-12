@@ -1154,6 +1154,22 @@
       "node": "./dist/locale/resolve-request-locale.test.js",
       "types": "./src/locale/resolve-request-locale.test.ts"
     },
+    "./locale/serialize-i18n-language-cookie": {
+      "@bondery/source": "./src/locale/serialize-i18n-language-cookie.ts",
+      "development": "./src/locale/serialize-i18n-language-cookie.ts",
+      "default": "./dist/locale/serialize-i18n-language-cookie.js",
+      "import": "./dist/locale/serialize-i18n-language-cookie.js",
+      "node": "./dist/locale/serialize-i18n-language-cookie.js",
+      "types": "./src/locale/serialize-i18n-language-cookie.ts"
+    },
+    "./locale/serialize-i18n-language-cookie.test": {
+      "@bondery/source": "./src/locale/serialize-i18n-language-cookie.test.ts",
+      "development": "./src/locale/serialize-i18n-language-cookie.test.ts",
+      "default": "./dist/locale/serialize-i18n-language-cookie.test.js",
+      "import": "./dist/locale/serialize-i18n-language-cookie.test.js",
+      "node": "./dist/locale/serialize-i18n-language-cookie.test.js",
+      "types": "./src/locale/serialize-i18n-language-cookie.test.ts"
+    },
     "./locale/timezones": {
       "@bondery/source": "./src/locale/timezones.ts",
       "development": "./src/locale/timezones.ts",
@@ -1620,5 +1636,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.0-rc.2"
+  "version": "1.12.0-rc.3"
 }

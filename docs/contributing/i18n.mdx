@@ -141,6 +141,10 @@ t("Title");
 
 Hooks are regenerated from `manifest.json` when you run `pnpm run build -w @bondery/translations`. Each hook hardcodes its namespace and type-checks `keyPrefix` branches.
 
+### Website
+
+The marketing site uses `next-i18next` with `localeInPath` and localized `pathnames` (for example `/de/kontakt` for contact). Home and contact live under `app/[lng]/(marketing)`; docs, blog, and legal stay English-only at unprefixed URLs. Use the generated `useWebsite*` / `getWebsite*` hooks in `apps/website/src/lib/i18n/generated/`.
+
 ## Escape hatches (dynamic keys)
 
 Most call sites should use generated hooks and literal keys. Use these only when keys are computed at runtime.

@@ -1,7 +1,4 @@
 import { AnchorLink, hrefAssert } from "@bondery/mantine-next";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import {
   Accordion,
   AccordionControl,
@@ -11,6 +8,7 @@ import {
   Stack,
   Title,
 } from "@mantine/core";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { LANDING_SECTION_IDS } from "./sectionIds";
 
 type FaqItem = {
@@ -24,7 +22,8 @@ type FaqProps = {
   items: readonly FaqItem[];
 };
 
-function Faq({ items }: FaqProps) {
+async function Faq({ items }: FaqProps) {
+  const t = await getWebsiteLandingTranslations("Faq");
   return (
     <Container
       bg="var(--mantine-color-body)"
@@ -39,7 +38,7 @@ function Faq({ items }: FaqProps) {
       <Container size="md">
         <Stack gap="xs" mb="xl">
           <Title fw="bold" fz="3rem" order={2} ta="center">
-            {landing.Faq.Title}
+            {t("Title")}
           </Title>
         </Stack>
 
@@ -79,4 +78,4 @@ function renderAnswerWithDocsLink(answer: string, href: string, label: string) {
   );
 }
 
-export { Faq };
+export { Faq, type FaqItem };

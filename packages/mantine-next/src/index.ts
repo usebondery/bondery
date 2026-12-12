@@ -106,6 +106,10 @@ export {
   resolveShortcutKeyLabel,
   type ShortcutKeyToken,
 } from "#Kbd/index.js";
+export {
+  LanguagePicker,
+  type LanguagePickerProps,
+} from "#LanguagePicker/index.js";
 export { LinkCard, type LinkCardProps } from "#LinkCard/index.js";
 export { LogoIcon, type LogoIconProps } from "#LogoIcon/index.js";
 export {
@@ -118,6 +122,7 @@ export {
   type ModalTitleProps,
 } from "#Modal/index.js";
 export {
+  BONDERY_NOTIFICATIONS_PROPS,
   type ErrorNotificationTemplateProps,
   errorNotificationTemplate,
   type InformationNotificationTemplateProps,
@@ -193,6 +198,21 @@ export {
   shouldLoadMoreOnArrowDown,
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
+export {
+  filterBySearchQuery,
+  matchesSearchQuery,
+  SEARCHABLE_COMBOBOX_OPTIONS_SCROLL_CLASS,
+  SearchableComboboxItemText,
+  type SearchableComboboxItemTextProps,
+  SearchableComboboxPicker,
+  type SearchableComboboxPickerItemProps,
+  SearchableComboboxPickerOption,
+  type SearchableComboboxPickerProps,
+  type SearchableComboboxPickerRenderOptionsContext,
+  SearchableComboboxTargetItem,
+  type SearchableComboboxTargetItemProps,
+  selectedComboboxOptionStyle,
+} from "#SearchableComboboxPicker/index.js";
 export { SearchTrigger, type SearchTriggerProps } from "#SearchTrigger/index.js";
 export {
   FDroidButton,

@@ -2001,36 +2001,114 @@ import r1997 from "../locales/uk/validation.json" with { type: "json" };
 import r1998 from "../locales/en/platform/website/WebsiteBlog.json" with { type: "json" };
 import r1999 from "../locales/en/platform/website/WebsiteDocs.json" with { type: "json" };
 import r2000 from "../locales/en/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2001 from "../locales/en/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2002 from "../locales/en/platform/website/WebsiteLegal.json" with { type: "json" };
-import r2003 from "../locales/en/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2004 from "../locales/en/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2005 from "../locales/bg/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2006 from "../locales/cs/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2007 from "../locales/da/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2008 from "../locales/de/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2009 from "../locales/el/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2010 from "../locales/es/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2011 from "../locales/et/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2012 from "../locales/fi/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2013 from "../locales/fr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2014 from "../locales/hr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2015 from "../locales/hu/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2016 from "../locales/it/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2017 from "../locales/lt/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2018 from "../locales/lv/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2019 from "../locales/nb/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2020 from "../locales/nl/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2021 from "../locales/pl/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2022 from "../locales/pt/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2023 from "../locales/ro/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2024 from "../locales/ru/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2025 from "../locales/sk/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2026 from "../locales/sl/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2027 from "../locales/sr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2028 from "../locales/sv/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2029 from "../locales/tr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2030 from "../locales/uk/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2001 from "../locales/bg/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2002 from "../locales/cs/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2003 from "../locales/da/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2004 from "../locales/de/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2005 from "../locales/el/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2006 from "../locales/es/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2007 from "../locales/et/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2008 from "../locales/fi/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2009 from "../locales/fr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2010 from "../locales/hr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2011 from "../locales/hu/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2012 from "../locales/it/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2013 from "../locales/lt/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2014 from "../locales/lv/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2015 from "../locales/nb/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2016 from "../locales/nl/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2017 from "../locales/pl/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2018 from "../locales/pt/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2019 from "../locales/ro/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2020 from "../locales/ru/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2021 from "../locales/sk/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2022 from "../locales/sl/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2023 from "../locales/sr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2024 from "../locales/sv/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2025 from "../locales/tr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2026 from "../locales/uk/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2027 from "../locales/en/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2028 from "../locales/bg/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2029 from "../locales/cs/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2030 from "../locales/da/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2031 from "../locales/de/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2032 from "../locales/el/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2033 from "../locales/es/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2034 from "../locales/et/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2035 from "../locales/fi/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2036 from "../locales/fr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2037 from "../locales/hr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2038 from "../locales/hu/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2039 from "../locales/it/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2040 from "../locales/lt/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2041 from "../locales/lv/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2042 from "../locales/nb/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2043 from "../locales/nl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2044 from "../locales/pl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2045 from "../locales/pt/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2046 from "../locales/ro/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2047 from "../locales/ru/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2048 from "../locales/sk/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2049 from "../locales/sl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2050 from "../locales/sr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2051 from "../locales/sv/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2052 from "../locales/tr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2053 from "../locales/uk/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2054 from "../locales/en/platform/website/WebsiteLegal.json" with { type: "json" };
+import r2055 from "../locales/en/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2056 from "../locales/bg/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2057 from "../locales/cs/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2058 from "../locales/da/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2059 from "../locales/de/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2060 from "../locales/el/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2061 from "../locales/es/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2062 from "../locales/et/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2063 from "../locales/fi/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2064 from "../locales/fr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2065 from "../locales/hr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2066 from "../locales/hu/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2067 from "../locales/it/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2068 from "../locales/lt/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2069 from "../locales/lv/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2070 from "../locales/nb/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2071 from "../locales/nl/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2072 from "../locales/pl/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2073 from "../locales/pt/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2074 from "../locales/ro/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2075 from "../locales/ru/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2076 from "../locales/sk/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2077 from "../locales/sl/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2078 from "../locales/sr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2079 from "../locales/sv/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2080 from "../locales/tr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2081 from "../locales/uk/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2082 from "../locales/en/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2083 from "../locales/bg/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2084 from "../locales/cs/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2085 from "../locales/da/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2086 from "../locales/de/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2087 from "../locales/el/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2088 from "../locales/es/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2089 from "../locales/et/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2090 from "../locales/fi/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2091 from "../locales/fr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2092 from "../locales/hr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2093 from "../locales/hu/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2094 from "../locales/it/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2095 from "../locales/lt/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2096 from "../locales/lv/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2097 from "../locales/nb/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2098 from "../locales/nl/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2099 from "../locales/pl/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2100 from "../locales/pt/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2101 from "../locales/ro/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2102 from "../locales/ru/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2103 from "../locales/sk/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2104 from "../locales/sl/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2105 from "../locales/sr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2106 from "../locales/sv/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2107 from "../locales/tr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2108 from "../locales/uk/platform/email/WelcomeEmail.json" with { type: "json" };
 
 import type { SupportedLocale } from "@bondery/schemas/locale/supported-locale";
 
@@ -4193,44 +4271,122 @@ export const resourcesByNamespace: Record<
   },
   "WebsiteLanding": {
     en: r2000,
+    bg: r2001,
+    cs: r2002,
+    da: r2003,
+    de: r2004,
+    el: r2005,
+    es: r2006,
+    et: r2007,
+    fi: r2008,
+    fr: r2009,
+    hr: r2010,
+    hu: r2011,
+    it: r2012,
+    lt: r2013,
+    lv: r2014,
+    nb: r2015,
+    nl: r2016,
+    pl: r2017,
+    pt: r2018,
+    ro: r2019,
+    ru: r2020,
+    sk: r2021,
+    sl: r2022,
+    sr: r2023,
+    sv: r2024,
+    tr: r2025,
+    uk: r2026,
   },
   "WebsiteLandingVisuals": {
-    en: r2001,
+    en: r2027,
+    bg: r2028,
+    cs: r2029,
+    da: r2030,
+    de: r2031,
+    el: r2032,
+    es: r2033,
+    et: r2034,
+    fi: r2035,
+    fr: r2036,
+    hr: r2037,
+    hu: r2038,
+    it: r2039,
+    lt: r2040,
+    lv: r2041,
+    nb: r2042,
+    nl: r2043,
+    pl: r2044,
+    pt: r2045,
+    ro: r2046,
+    ru: r2047,
+    sk: r2048,
+    sl: r2049,
+    sr: r2050,
+    sv: r2051,
+    tr: r2052,
+    uk: r2053,
   },
   "WebsiteLegal": {
-    en: r2002,
+    en: r2054,
   },
   "WebsiteNotFound": {
-    en: r2003,
+    en: r2055,
+    bg: r2056,
+    cs: r2057,
+    da: r2058,
+    de: r2059,
+    el: r2060,
+    es: r2061,
+    et: r2062,
+    fi: r2063,
+    fr: r2064,
+    hr: r2065,
+    hu: r2066,
+    it: r2067,
+    lt: r2068,
+    lv: r2069,
+    nb: r2070,
+    nl: r2071,
+    pl: r2072,
+    pt: r2073,
+    ro: r2074,
+    ru: r2075,
+    sk: r2076,
+    sl: r2077,
+    sr: r2078,
+    sv: r2079,
+    tr: r2080,
+    uk: r2081,
   },
   "WelcomeEmail": {
-    en: r2004,
-    bg: r2005,
-    cs: r2006,
-    da: r2007,
-    de: r2008,
-    el: r2009,
-    es: r2010,
-    et: r2011,
-    fi: r2012,
-    fr: r2013,
-    hr: r2014,
-    hu: r2015,
-    it: r2016,
-    lt: r2017,
-    lv: r2018,
-    nb: r2019,
-    nl: r2020,
-    pl: r2021,
-    pt: r2022,
-    ro: r2023,
-    ru: r2024,
-    sk: r2025,
-    sl: r2026,
-    sr: r2027,
-    sv: r2028,
-    tr: r2029,
-    uk: r2030,
+    en: r2082,
+    bg: r2083,
+    cs: r2084,
+    da: r2085,
+    de: r2086,
+    el: r2087,
+    es: r2088,
+    et: r2089,
+    fi: r2090,
+    fr: r2091,
+    hr: r2092,
+    hu: r2093,
+    it: r2094,
+    lt: r2095,
+    lv: r2096,
+    nb: r2097,
+    nl: r2098,
+    pl: r2099,
+    pt: r2100,
+    ro: r2101,
+    ru: r2102,
+    sk: r2103,
+    sl: r2104,
+    sr: r2105,
+    sv: r2106,
+    tr: r2107,
+    uk: r2108,
   },
 };
 

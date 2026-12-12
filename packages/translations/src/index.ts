@@ -31,4 +31,5 @@ export type {
   PrefixedKeys,
   TranslateFn,
   WebNamespace,
+  WebsiteNamespace,
 } from "#i18n-types.js";

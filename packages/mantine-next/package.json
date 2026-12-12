@@ -200,6 +200,14 @@
       "node": "./dist/Kbd/index.js",
       "types": "./src/Kbd/index.ts"
     },
+    "./LanguagePicker": {
+      "@bondery/source": "./src/LanguagePicker/index.ts",
+      "development": "./src/LanguagePicker/index.ts",
+      "default": "./dist/LanguagePicker/index.js",
+      "import": "./dist/LanguagePicker/index.js",
+      "node": "./dist/LanguagePicker/index.js",
+      "types": "./src/LanguagePicker/index.ts"
+    },
     "./LinkCard": {
       "@bondery/source": "./src/LinkCard/index.ts",
       "development": "./src/LinkCard/index.ts",
@@ -279,6 +287,14 @@
       "import": "./dist/SearchTrigger/index.js",
       "node": "./dist/SearchTrigger/index.js",
       "types": "./src/SearchTrigger/index.ts"
+    },
+    "./SearchableComboboxPicker": {
+      "@bondery/source": "./src/SearchableComboboxPicker/index.ts",
+      "development": "./src/SearchableComboboxPicker/index.ts",
+      "default": "./dist/SearchableComboboxPicker/index.js",
+      "import": "./dist/SearchableComboboxPicker/index.js",
+      "node": "./dist/SearchableComboboxPicker/index.js",
+      "types": "./src/SearchableComboboxPicker/index.ts"
     },
     "./StoreBadgeButton": {
       "@bondery/source": "./src/StoreBadgeButton/index.ts",
@@ -816,6 +832,14 @@
       "node": "./dist/Kbd/resolveShortcutKeyLabel.js",
       "types": "./src/Kbd/resolveShortcutKeyLabel.ts"
     },
+    "./LanguagePicker/LanguagePicker": {
+      "@bondery/source": "./src/LanguagePicker/LanguagePicker.tsx",
+      "development": "./src/LanguagePicker/LanguagePicker.tsx",
+      "default": "./dist/LanguagePicker/LanguagePicker.js",
+      "import": "./dist/LanguagePicker/LanguagePicker.js",
+      "node": "./dist/LanguagePicker/LanguagePicker.js",
+      "types": "./src/LanguagePicker/LanguagePicker.tsx"
+    },
     "./LinkCard/LinkCard": {
       "@bondery/source": "./src/LinkCard/LinkCard.tsx",
       "development": "./src/LinkCard/LinkCard.tsx",
@@ -895,6 +919,14 @@
       "import": "./dist/Notifications/loadingNotificationTemplate.js",
       "node": "./dist/Notifications/loadingNotificationTemplate.js",
       "types": "./src/Notifications/loadingNotificationTemplate.ts"
+    },
+    "./Notifications/notificationsProps": {
+      "@bondery/source": "./src/Notifications/notificationsProps.ts",
+      "development": "./src/Notifications/notificationsProps.ts",
+      "default": "./dist/Notifications/notificationsProps.js",
+      "import": "./dist/Notifications/notificationsProps.js",
+      "node": "./dist/Notifications/notificationsProps.js",
+      "types": "./src/Notifications/notificationsProps.ts"
     },
     "./Notifications/statusNotificationTemplate": {
       "@bondery/source": "./src/Notifications/statusNotificationTemplate.ts",
@@ -1015,6 +1047,22 @@
       "import": "./dist/SearchTrigger/SearchTrigger.js",
       "node": "./dist/SearchTrigger/SearchTrigger.js",
       "types": "./src/SearchTrigger/SearchTrigger.tsx"
+    },
+    "./SearchableComboboxPicker/SearchableComboboxPicker": {
+      "@bondery/source": "./src/SearchableComboboxPicker/SearchableComboboxPicker.tsx",
+      "development": "./src/SearchableComboboxPicker/SearchableComboboxPicker.tsx",
+      "default": "./dist/SearchableComboboxPicker/SearchableComboboxPicker.js",
+      "import": "./dist/SearchableComboboxPicker/SearchableComboboxPicker.js",
+      "node": "./dist/SearchableComboboxPicker/SearchableComboboxPicker.js",
+      "types": "./src/SearchableComboboxPicker/SearchableComboboxPicker.tsx"
+    },
+    "./SearchableComboboxPicker/searchableComboboxItem": {
+      "@bondery/source": "./src/SearchableComboboxPicker/searchableComboboxItem.tsx",
+      "development": "./src/SearchableComboboxPicker/searchableComboboxItem.tsx",
+      "default": "./dist/SearchableComboboxPicker/searchableComboboxItem.js",
+      "import": "./dist/SearchableComboboxPicker/searchableComboboxItem.js",
+      "node": "./dist/SearchableComboboxPicker/searchableComboboxItem.js",
+      "types": "./src/SearchableComboboxPicker/searchableComboboxItem.tsx"
     },
     "./StoreBadgeButton/FDroidButton": {
       "@bondery/source": "./src/StoreBadgeButton/FDroidButton.tsx",
@@ -1559,6 +1607,14 @@
         "./src/Kbd/Kbd.tsx"
       ]
     },
+    "#LanguagePicker/LanguagePicker.js": {
+      "@bondery/source": "./src/LanguagePicker/LanguagePicker.tsx",
+      "development": "./src/LanguagePicker/LanguagePicker.tsx",
+      "default": [
+        "./dist/LanguagePicker/LanguagePicker.js",
+        "./src/LanguagePicker/LanguagePicker.tsx"
+      ]
+    },
     "#LinkCard/LinkCard.js": {
       "@bondery/source": "./src/LinkCard/LinkCard.tsx",
       "development": "./src/LinkCard/LinkCard.tsx",
@@ -1661,6 +1717,22 @@
       "default": [
         "./dist/SearchTrigger/SearchTrigger.js",
         "./src/SearchTrigger/SearchTrigger.tsx"
+      ]
+    },
+    "#SearchableComboboxPicker/SearchableComboboxPicker.js": {
+      "@bondery/source": "./src/SearchableComboboxPicker/SearchableComboboxPicker.tsx",
+      "development": "./src/SearchableComboboxPicker/SearchableComboboxPicker.tsx",
+      "default": [
+        "./dist/SearchableComboboxPicker/SearchableComboboxPicker.js",
+        "./src/SearchableComboboxPicker/SearchableComboboxPicker.tsx"
+      ]
+    },
+    "#SearchableComboboxPicker/searchableComboboxItem.js": {
+      "@bondery/source": "./src/SearchableComboboxPicker/searchableComboboxItem.tsx",
+      "development": "./src/SearchableComboboxPicker/searchableComboboxItem.tsx",
+      "default": [
+        "./dist/SearchableComboboxPicker/searchableComboboxItem.js",
+        "./src/SearchableComboboxPicker/searchableComboboxItem.tsx"
       ]
     },
     "#StoreBadgeButton/FDroidButton.js": {
@@ -1870,5 +1942,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.0-rc.2"
+  "version": "1.12.0-rc.3"
 }

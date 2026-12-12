@@ -2,13 +2,11 @@
 
 import { AnthropicIcon } from "@bondery/branding/react";
 import { LogoIcon } from "@bondery/mantine-next";
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
 import { Avatar, Badge, Box, Card, Group, Stack, Text } from "@mantine/core";
 import { IconCheck, IconClock, IconMessageCircle } from "@tabler/icons-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 
 type Phase = "answered" | "card" | "exit" | "question" | "saved";
 
@@ -36,28 +34,28 @@ const LOOP_MS = 9600;
 /** Reduced motion rests here: the read benefit, fully settled. */
 const RESTING_FRAME: Frame = { at: 1550, beat: 0, phase: "card" };
 
-const QUESTION = [
-  visuals.Briefing.Questions.Catchup,
-  visuals.Briefing.Questions.SaveCoffee,
-] as const;
-const ANSWER = [visuals.Briefing.Answers.Catchup, visuals.Briefing.Answers.Saved] as const;
-
 const HAIRLINE = "light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4))";
 const BUBBLE_SURFACE = "light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-7))";
 
 /** The assistant is a product name, so it is not translated. */
 const ASSISTANT_NAME = "Claude";
 
-/** Sample contact for the demo card. The name is fixture data. The note is catalog copy. */
+/** Sample contact for the demo card. The name is fixture data. */
 const DEMO_CONTACT = {
   initials: "AK",
   name: "Anna Kowalski",
-  note: visuals.Briefing.DemoNote,
 } as const;
 
 function AssistantBriefingAnimation() {
+  const t = useWebsiteLandingVisualsTranslations("Briefing");
   const reduceMotion = useReducedMotion();
   const [frame, setFrame] = useState<Frame>(INITIAL_FRAME);
+
+  const questions = useMemo(
+    () => [t("Questions.Catchup"), t("Questions.SaveCoffee")] as const,
+    [t],
+  );
+  const answers = useMemo(() => [t("Answers.Catchup"), t("Answers.Saved")] as const, [t]);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -112,9 +110,15 @@ function AssistantBriefingAnimation() {
           transition={{ duration: 0.3 }}
         >
           <Stack gap={6}>
-            <QuestionBubble active={active} />
-            <AnswerBubble active={active} isTyping={isTyping} />
-            <ContactCard isSaved={isSaved} />
+            <QuestionBubble active={active} questions={questions} />
+            <AnswerBubble active={active} answers={answers} isTyping={isTyping} />
+            <ContactCard
+              demoNote={t("DemoNote")}
+              dueCatchUp={t("DueCatchUp")}
+              inTouchToday={t("InTouchToday")}
+              isSaved={isSaved}
+              lastTalked={t("LastTalked")}
+            />
           </Stack>
         </motion.div>
       </Stack>
@@ -198,7 +202,13 @@ function ConnectionStrip({ active, reduced }: { active: Frame; reduced: boolean 
   );
 }
 
-function QuestionBubble({ active }: { active: Frame }) {
+function QuestionBubble({
+  active,
+  questions,
+}: {
+  active: Frame;
+  questions: readonly [string, string];
+}) {
   return (
     <Box style={{ display: "flex", justifyContent: "flex-end" }}>
       <AnimatePresence initial={false} mode="wait">
@@ -220,7 +230,7 @@ function QuestionBubble({ active }: { active: Frame }) {
             }}
           >
             <Text fw={500} style={{ fontSize: "clamp(11.5px, 3vw, 13px)", lineHeight: 1.35 }}>
-              {QUESTION[active.beat]}
+              {questions[active.beat]}
             </Text>
           </Box>
         </motion.div>
@@ -229,7 +239,15 @@ function QuestionBubble({ active }: { active: Frame }) {
   );
 }
 
-function AnswerBubble({ active, isTyping }: { active: Frame; isTyping: boolean }) {
+function AnswerBubble({
+  active,
+  answers,
+  isTyping,
+}: {
+  active: Frame;
+  answers: readonly [string, string];
+  isTyping: boolean;
+}) {
   return (
     <Box style={{ display: "flex", justifyContent: "flex-start" }}>
       <Box
@@ -270,7 +288,7 @@ function AnswerBubble({ active, isTyping }: { active: Frame; isTyping: boolean }
               transition={{ duration: 0.24 }}
             >
               <Text fw={500} style={{ fontSize: "clamp(11.5px, 3vw, 13px)", lineHeight: 1.35 }}>
-                {ANSWER[active.beat]}
+                {answers[active.beat]}
               </Text>
             </motion.div>
           )}
@@ -305,7 +323,19 @@ function TypingDots() {
   );
 }
 
-function ContactCard({ isSaved }: { isSaved: boolean }) {
+function ContactCard({
+  demoNote,
+  dueCatchUp,
+  inTouchToday,
+  isSaved,
+  lastTalked,
+}: {
+  demoNote: string;
+  dueCatchUp: string;
+  inTouchToday: string;
+  isSaved: boolean;
+  lastTalked: string;
+}) {
   return (
     <Card padding={10} radius="md" shadow="sm" withBorder>
       <Group gap={10} wrap="nowrap">
@@ -335,7 +365,7 @@ function ContactCard({ isSaved }: { isSaved: boolean }) {
                       size="xs"
                       variant="light"
                     >
-                      {visuals.Briefing.InTouchToday}
+                      {inTouchToday}
                     </Badge>
                   ) : (
                     <Badge
@@ -344,7 +374,7 @@ function ContactCard({ isSaved }: { isSaved: boolean }) {
                       size="xs"
                       variant="light"
                     >
-                      {visuals.Briefing.DueCatchUp}
+                      {dueCatchUp}
                     </Badge>
                   )}
                 </motion.div>
@@ -354,13 +384,13 @@ function ContactCard({ isSaved }: { isSaved: boolean }) {
 
           <Group gap="xs" justify="space-between" mt={2} wrap="nowrap">
             <Text c="dimmed" style={{ fontSize: 10.5, lineHeight: 1.3 }} truncate>
-              {DEMO_CONTACT.note}
+              {demoNote}
             </Text>
 
             <Group gap={4} style={{ flexShrink: 0 }} wrap="nowrap">
               <IconMessageCircle size={11} style={{ color: "var(--mantine-color-dimmed)" }} />
               <Text c="dimmed" style={{ fontSize: 10.5 }}>
-                {visuals.Briefing.LastTalked}
+                {lastTalked}
               </Text>
               <Box style={{ minWidth: 62, textAlign: "right" }}>
                 <AnimatePresence initial={false} mode="wait">

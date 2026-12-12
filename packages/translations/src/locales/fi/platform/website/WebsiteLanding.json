@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Bonderyn alku"
+  },
+  "AiClients": {
+    "WorksWith": "Toimii seuraavien kanssa"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Anna yhteystietoluettelosi Claudelle tai jollekin MCP-asiakkaalle.",
+      "Title": "Verkostosi, omassa tekoälyssäsi"
+    },
+    "KeepInTouch": {
+      "Description": "Syntymäpäivät ja merkkipäivät saapuvat sähköpostiisi etukäteen.",
+      "Title": "Sähköpostimuistutukset tärkeistä päivämääristä"
+    },
+    "Network": {
+      "Description": "Tutki verkostoasi. Katso, ketkä ovat kaupungissa ennen kuin lähdet sinne.",
+      "Title": "Etsi ketä tahansa"
+    },
+    "Sources": {
+      "Description": "Kaikki lähteet yhdistetään yhdeksi luetteloksi, mukaan lukien kaksoiskappaleet.",
+      "Title": "Kaikki tapaamasi ihmiset yhdessä paikassa"
+    },
+    "Spreadsheet": {
+      "Description": "Yhteystietosi ansaitsevat parempaa kuin taulukkolaskentaohjelman tai puhelimen muistiinpanot.",
+      "Title": "Parempi kuin taulukkolaskentaohjelma"
+    },
+    "Timeline": {
+      "Description": "Muistiinpanot ja historia jokaisesta henkilöstä.",
+      "Title": "Muista jokainen keskustelu"
+    }
+  },
+  "Contact": {
+    "Discord": "Juttele kanssamme Discordissa",
+    "Reddit": "Kirjoita viesti Redditiin",
+    "Subtitle": "Onko sinulla kysymyksiä tai palautetta? Olemme täällä auttamassa tai vain juttelemassa!",
+    "Title": "Ota yhteyttä"
+  },
+  "Cta": {
+    "Button": "Aloita verkostosi rakentaminen",
+    "Title": "Oletko valmis järjestämään verkostosi?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Kyllä. Bonderyn kaikki keskeiset ominaisuudet ovat ilmaisia. Lisäominaisuuksia varten on saatavilla premium-versio, mutta PRM:n keskeiset henkilökohtaiset toiminnot pysyvät ilmaisina ikuisesti.",
+        "Question": "Onko Bonderyn käyttö ilmaista?"
+      },
+      "Private": {
+        "Answer": "Bondery on yksityisyyttä ensisijaisesti kunnioittava ja avoimen lähdekoodin palvelu. Suhdetietojasi käsitellään painottaen käyttäjän hallintaa ja läpinäkyvyyttä. Emme koskaan myy tietojasi tai käytä niitä mainostarkoituksiin.",
+        "Question": "Ovatko tietoni yksityisiä Bonderyssä?"
+      },
+      "SelfHost": {
+        "Answer": "Kyllä. Bondery on avoimen lähdekoodin projekti, ja se sisältää Docker Compose-pinoon itseisännöintiä varten. Katso itseisännöinnin opas dokumentaatiosta.",
+        "DocsLinkLabel": "Itseisännöinnin opas dokumentaatiossa",
+        "Question": "Voinko ylläpitää Bonderyä itse?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery on avoimen lähdekoodin henkilökohtainen CRM (=PRM), jonka avulla voit seurata suhteitasi, muistaa tärkeitä yksityiskohtia ja pitää yhteyttä verkostoosi.",
+        "Question": "Mikä on Bondery?"
+      }
+    },
+    "Title": "Usein kysytyt kysymykset"
+  },
+  "Features": {
+    "Title": "Kaikki mitä tarvitset vahvempien siteiden luomiseen"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Yritys",
+      "Connect": "Ota yhteyttä",
+      "Legal": "Oikeudelliset tiedot",
+      "Product": "Tuote"
+    },
+    "Links": {
+      "Blog": "Blogi",
+      "Contact": "Ota yhteyttä",
+      "Docs": "Dokumentaatio",
+      "Features": "Ominaisuudet",
+      "Pricing": "Hinnasto",
+      "Privacy": "Tietosuojakäytäntö",
+      "Roadmap": "Tiekartta",
+      "Security": "Turvallisuus",
+      "Status": "Tila",
+      "Terms": "Käyttöehdot"
+    },
+    "Theme": {
+      "Aria": "Teema",
+      "Dark": "Tumma",
+      "Light": "Vaalea",
+      "System": "Järjestelmä"
+    }
+  },
+  "GetStarted": "Aloita",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Sulje valikko",
+      "CloseNavigationMenu": "Sulje navigointivalikko",
+      "MobileNavigation": "Mobiilinavigointi",
+      "OpenNavigationMenu": "Avaa navigointivalikko",
+      "PrimaryNavigation": "Päävalikko"
+    },
+    "LoginOrSignUp": "Kirjaudu sisään tai rekisteröidy",
+    "Nav": {
+      "Blog": "Blogi",
+      "Docs": "Dokumentaatio",
+      "Features": "Ominaisuudet",
+      "Pricing": "Hinnasto"
+    },
+    "NavigationTitle": "Navigointi"
+  },
+  "Hero": {
+    "ImageAlt": "Bonderyn kotinäyttö, jossa on vuorovaikutusten aikajana, yhteydenottotilastot ja muistutukset",
+    "LearnMore": "Lisätietoja",
+    "Subtitle": "Bondery on henkilökohtainen CRM-järjestelmä, joka kokoaa kaikki tapaamasi ihmiset yhteen paikkaan, pitää tiedot synkronoituna ja muistuttaa sinua pitämään yhteyttä.",
+    "Title": "Luo vahvempia siteitä"
+  },
+  "LanguageSearch": "Hakukieli...",
+  "Logo": {
+    "HomepageAriaLabel": "Bonderyn kotisivu"
+  },
+  "Meta": {
+    "ContactDescription": "Ota yhteyttä Bondery-tiimiin, jos tarvitset tukea, haluat antaa palautetta tai tiedustella yhteistyömahdollisuuksista.",
+    "ContactTitle": "Yhteystiedot",
+    "HomeImageAlt": "Bondery: Hallitse henkilökohtaisia ja ammatillisia suhteitasi",
+    "SiteDescription": "Bondery on avoimen lähdekoodin PRM-sovellus (Personal Relationship Manager), jonka avulla voit seurata suhteitasi, muistaa yksityiskohtia ja pitää yhteyttä verkostoosi.",
+    "SiteTitle": "Bondery: Avoimen lähdekoodin henkilökohtainen CRM, jonka avulla luodaan parempia suhteita"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Rajoittamaton määrä yhteystietoja",
+        "History": "Vuorovaikutushistoria",
+        "Reminders": "Syntymäpäivä- ja päivämäärämuistutukset"
+      },
+      "Name": "Ilmainen",
+      "Price": "0 $",
+      "Tagline": "Kaikki keskeiset ominaisuudet."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "Tekoälyavustaja",
+        "PrioritySupport": "Ensisijainen tuki",
+        "SmartSearch": "Älykäs haku",
+        "WritingCopilot": "Kirjoittamisen apulainen"
+      },
+      "Name": "Premium",
+      "Period": "/kuukausi",
+      "Price": "10 dollaria",
+      "Tagline": "Kokeneille käyttäjille."
+    },
+    "Title": "Yksinkertainen hinnoittelu"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Sijaitsee EU:ssa",
+      "OpenSource": "Avoin lähdekoodi (AGPL-3.0)",
+      "SelfHostOrExport": "Itse isännöinti tai vienti milloin tahansa"
+    },
+    "SelfHostingGuide": "Opas itseisännöintiin",
+    "Title": "Suunniteltu yksityiseksi. Sinun omaksesi.",
+    "ViewOnGitHub": "Katso GitHubsta"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Rakensin perustan.",
+        "Role": "Perustaja"
+      }
+    },
+    "Title": "Kuka vastaa kysymyksiisi?"
+  }
+}
