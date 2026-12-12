@@ -174,7 +174,7 @@
     "test:api:sync": "pnpm --filter api run test:sync",
     "test:auth": "pnpm --filter api run test:auth",
     "test:api:features": "pnpm --filter api run test:features",
-    "test:check-scripts": "node --test scripts/check/*.test.mjs scripts/dev/*.test.mjs scripts/pkg/*.test.mjs scripts/release/*.test.mjs apps/webapp/e2e/*.test.mjs deploy/bondery/scripts/*.test.mjs deploy/scripts/*.test.mjs .agents/skills/bondery-changelog/scripts/*.test.mjs .agents/skills/bondery-i18n/scripts/*.test.mjs",
+    "test:check-scripts": "node --test scripts/check/*.test.mjs scripts/dev/*.test.mjs scripts/pkg/*.test.mjs scripts/release/*.test.mjs apps/webapp/e2e/*.test.mjs deploy/bondery/scripts/*.test.mjs deploy/scripts/*.test.mjs .agents/skills/bondery-changelog/scripts/*.test.mjs .agents/skills/bondery-i18n/scripts/*.test.mjs .agents/skills/bondery-github-issues/scripts/*.test.mjs",
     "test:helpers": "pnpm --filter @bondery/helpers run test",
     "test:sample-data": "node --test \"packages/tests/sample-data/*.test.mjs\"",
     "test:mobile:sync": "pnpm --filter mobile run test:sync",
