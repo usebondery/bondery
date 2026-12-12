@@ -8,6 +8,7 @@ last_updated: 2026-12-12
 
 ### ✨ Added
 
+- Contributors: GitHub has Bug and Feature request issue forms, labels, and a pull request template that uses `Refs #N`. An issue stays open until its fix ships in the production version, not when the pull request merges. The `bondery-github-issues` skill covers triage and the follow-up comments.
 - Website: Home and contact pages follow the same languages as the webapp, with a footer language picker, an icon-only light/dark/system control, locale-prefixed URLs, and hreflang alternates. Docs, blog, and legal pages stay in English.
 - API: the server now prints a boot report to the terminal when it starts, showing each initialization step with a spinner and elapsed time, and a boxed summary with the server URL, docs URL, and Git SHA when available. The report works in TTY terminals with colors and spinners, in CI/agents with plain text, and in Docker logs with a plain-text box that self-hosters can use as a ready signal.
 - API: an endpoint that belongs to an optional feature now answers 404 with the error code `feature_unavailable` when the deployment does not offer that feature. A self-hosted install with no Stripe, Mapy.com or Anthropic key answers 404 for checkout, address suggestions and chat instead of half working. The status is 404 and not 403 on purpose: a caller cannot tell a feature an operator turned off from one that never existed, so the response says nothing about your configuration. A second code, `license_required`, answers 403 for a feature that needs a paid license. No feature needs one today, so it is reserved. See `/docs/api/errors/feature_unavailable` and `/docs/api/errors/license_required`.
@@ -84,4 +85,9 @@ last_updated: 2026-12-12
 
 ### 🤖 CI
 
+- Contributors: the pre-commit hook now formats files before it copies the agent mirrors. Before, a commit could hold a formatted `.agents` file and a stale `.claude` copy, and `check:agent-files` failed in CI.
 - Contributors: each production tag now builds the OpenAI plugin ZIP, checks it against the committed plugin folder, and attaches it to the GitHub release. A human still submits it in the OpenAI portal. A failed ZIP job never blocks the deploy. A release candidate builds the ZIP as an artifact only. The ZIP is deterministic and carries release notes taken from the plugin entries (`MCP:` and `Plugins:`) of the changelog. `pnpm run pack:openai-plugin` no longer rewrites the committed plugin folders, and the Claude plugin workflow shares its folder comparison with the new job (`scripts/release/plugin-diff.mjs`).
+
+### 📦 Dependencies
+
+- Security: 14 packages are updated to their patched versions, among them `hono`, `@modelcontextprotocol/sdk`, `body-parser`, `cross-spawn` and `dompurify`.
