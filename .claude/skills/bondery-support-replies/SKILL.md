@@ -24,6 +24,8 @@ This is **not** marketing copy ([bondery-brand](../bondery-brand/SKILL.md)), UI 
 - Responding to App Store / Play reviews, social DMs, or similar 1:1 messages
 - Answering a bug report, complaint, question, praise, or feature request from a real person
 
+For a GitHub bug or feature request, load [`bondery-github-issues`](../bondery-github-issues/SKILL.md) for the lifecycle and use this skill for the words.
+
 ## Do not activate for
 
 - Website, blog, ads, taglines → [bondery-brand](../bondery-brand/SKILL.md)
@@ -47,12 +49,13 @@ This is **not** marketing copy ([bondery-brand](../bondery-brand/SKILL.md)), UI 
 
 ## Decision tree
 
-| Task                                    | Read                                                           |
-| --------------------------------------- | -------------------------------------------------------------- |
-| Voice, anti-slop, YC founder bar        | [references/voice.md](references/voice.md)                     |
-| Greeting, body, sign-off, channel shape | [references/reply-structure.md](references/reply-structure.md) |
-| Whether and how to offer Premium        | [references/premium-offer.md](references/premium-offer.md)     |
-| Good vs bad examples                    | [references/examples.md](references/examples.md)               |
+| Task                                                            | Read                                                                                  |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Voice, anti-slop, YC founder bar                                | [references/voice.md](references/voice.md)                                            |
+| Greeting, body, sign-off, channel shape                         | [references/reply-structure.md](references/reply-structure.md)                        |
+| Whether and how to offer Premium                                | [references/premium-offer.md](references/premium-offer.md)                            |
+| Good vs bad examples                                            | [references/examples.md](references/examples.md)                                      |
+| GitHub bug or feature-request lifecycle (Plane, version, close) | [`bondery-github-issues`](../bondery-github-issues/SKILL.md) (reply voice stays here) |
 
 Full index: [references/README.md](references/README.md).
 

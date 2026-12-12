@@ -1,0 +1,38 @@
+name: Feature request
+description: Something you are trying to get done.
+labels:
+  - "💡 feature request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you are trying to get done. Do not paste passwords, tokens, or private contact details.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to get done
+    validations:
+      required: true
+  - type: textarea
+    id: blocker
+    attributes:
+      label: What gets in the way today
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where would you use this
+      options:
+        - Web app
+        - Mobile
+        - Chrome extension
+        - Self-hosted
+        - Website
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
