@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-10
+last_updated: 2026-12-12
 ---
 
 ## [Unreleased]
@@ -54,6 +54,7 @@ last_updated: 2026-12-10
 
 ### 🐛 Fixed
 
+- Webapp, Website: a notification that shows work in progress, such as deleting an account, no longer closes by itself or shows a countdown line. It stays until the result replaces it, and the result then closes after the usual time.
 - Webapp, API: signing in on a test deployment such as beta no longer fails when you are also signed in to the main app. Both set a session cookie that the browser sends to both, with the same name, and the API read the wrong one. Sign-in sent you back to the login page, and the confirmation page for CardDAV and API keys kept saying it still needed a recent confirmation. A deployment on a subdomain now names its cookie after its own domain, and so does the cookie that remembers your last sign-in method, so the login page highlights the method you used on that deployment. The main app keeps the old name, so nobody is signed out there.
 - Website: The production image builds again. Contact Open Graph images no longer read request headers when Next.js collects the route.
 - Webapp: the preview card on the people map shows its job and place icons in the light theme. Before, they were white on white and could not be seen.
