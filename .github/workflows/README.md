@@ -39,6 +39,7 @@ shared/
   release-validate.yml     -> shared-release-validate.yml
   release-container.yml    -> shared-release-container.yml
   release-extension.yml    -> shared-release-extension.yml
+  release-openai-plugin.yml -> shared-release-openai-plugin.yml  build + verify the OpenAI plugin ZIP; attach it to the release when `publish` is true
   smoke-bondery.yml        -> shared-smoke-bondery.yml  whole release (api + webapp) behind a real Traefik
   promote-production.yml   -> shared-promote-production.yml
 ```
@@ -154,7 +155,16 @@ If you change lockfile layout or pnpm major version, bump the BuildKit cache id 
 
 **Claude plugin** (`publish-claude-plugin.yml`): the Claude directory follows one git ref, `claude-plugin`. A new tag does not move a ref the directory already tracks, so the workflow fast-forwards that branch to the `vX.Y.Z` commit when the folder changed. Production tags `vX.Y.Z` may move `claude-plugin`; RC tags never do. `workflow_dispatch` takes a `vX.Y.Z` tag and checks out that tag. The run needs `contents: write` and nothing else: no Infisical, no registry key. It fails when `llm-plugins/claude/.claude-plugin/plugin.json` still carries an RC string, and it treats a version-only bump as a green skip so no review opens. The plugin folder is content, not a pnpm workspace package. `verify.yml` runs `pnpm run check:llm-plugins` on every pull request. Portal Submit and Publish stay human steps.
 
-**Claude plugin manifest.** The source of truth is `llm-plugins/src/plugin.config.json`. The config has no version. `node scripts/pkg/build-llm-plugins.mjs` writes `llm-plugins/claude` and `llm-plugins/openai`. `pnpm run sync-version` runs that builder in write mode. The builder stamps the root `package.json` version on both manifests. OpenAI has no git ref.
+**Claude plugin manifest.** The source of truth is `llm-plugins/src/plugin.config.json`. The config has no version. `node scripts/pkg/build-llm-plugins.mjs` writes `llm-plugins/claude` and `llm-plugins/openai`. `pnpm run sync-version` runs that builder in write mode. The builder stamps the root `package.json` version on both manifests. OpenAI has no git ref. Its ZIP is the artifact: see the OpenAI plugin ZIP paragraph.
+
+**OpenAI plugin ZIP** (`shared-release-openai-plugin.yml`): builds the OpenAI plugin ZIP from the tag, verifies it, and keeps it as an Actions artifact. With `publish: true` it also attaches `bondery-openai-plugin-X.Y.Z.zip` to the GitHub release of that tag. A human downloads the ZIP and submits it in the OpenAI portal. No API takes a submission, and Portal Submit and Publish stay human. The ZIP is never committed. The workflow takes `workflow_call` and `workflow_dispatch` with the inputs `tag` and `publish`. It uses no secret and no Infisical. Only the `publish` job has `contents: write`.
+
+| Caller                                  | Job                     | `publish` | Result                                                                                                                                                                                                                                    |
+| --------------------------------------- | ----------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `release.yml` (tag `vX.Y.Z`, push only) | `release_openai_plugin` | `true`    | Attaches the ZIP to the draft release. Needs `validate` and `github_release_init`. Not in `needs` of `deploy_production`, `promote_production_*`, or `github_release_finalize`, so a ZIP failure never marks a good release "do not pin". |
+| `rc-release.yml` (tag `vX.Y.Z-rc.N`)    | `release_openai_plugin` | `false`   | Rehearsal of the production path. Artifact only, never a release asset, so an RC manifest cannot be submitted by mistake. Not in `needs` of `github_release_finalize`.                                                                    |
+
+The job runs `check:llm-plugins`, then `build-llm-plugins.mjs --zip --release-notes`, then `check-openai-zip.mjs`. It compares `llm-plugins/openai` with the previous production tag through `scripts/release/plugin-diff.mjs` and writes the result to the job summary. That comparison is with the previous release, not with the last portal submission. `publish-claude-plugin.yml` uses the same script for the Claude folder.
 
 The Claude manifest sets `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, and `termsOfServiceUrl`. `apps/website/scripts/generate-icons.ts` writes `llm-plugins/src/assets/icon.png` on website `prebuild` and `predev`. The builder copies that file into both packages. These fields are absent: `dependencies`, `defaultEnabled`, `metadata`, `userConfig`, and every component key. `skills/` and `.mcp.json` use their default paths. `pnpm run check:llm-plugins` checks that a listing field points inside the bundle or uses `https://`.
 

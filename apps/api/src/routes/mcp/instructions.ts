@@ -30,4 +30,4 @@ Read-only tokens can search and read. Creating, updating, or deleting needs Full
 
 Every tool failure returns a structured error with a code, a message, a request_id, and a doc_url. Read doc_url before you retry: it gives the recovery steps for that code. Do not retry the same failing call with the same arguments.
 
-Report tool problems with create_agent_feedback. Use it when a tool returns a wrong result, an argument or description is unclear, or a capability is missing. Include the toolName, what you expected, what you got, and the request_id from the error. Describe the problem; do not send contact data.`;
+When a tool returns a wrong result, an argument or description is unclear, or a capability is missing, offer to report it with create_agent_feedback. Ask the user first, every time, and call it only after they agree. Send a short description of the fault: the toolName, what you expected, what you got, and the request_id from the error. Do not send the conversation, its history, a summary of it, or contact data.`;

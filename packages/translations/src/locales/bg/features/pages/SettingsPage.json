@@ -7,6 +7,7 @@
     "Description": "Свържи Claude, Cursor и други MCP клиенти с контактите си. Инсталирай плъгина Bondery в Claude или копирай URL на MCP или фрагмента mcp.json в клиента.",
     "EmptyTitle": "Клиенты пока не подключены",
     "GrantedAt": "Подключено {time}",
+    "InstallFromRegistriesTitle": "Инсталиране от официалните регистри",
     "LearnMoreMcpDocs": "Научи повече за свързването на MCP клиенти в документацията",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "URL MCP",

@@ -1,3 +1,4 @@
+import { CLAUDE_DIRECTORY_URL } from "@bondery/helpers";
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
 };
@@ -260,6 +261,15 @@ function bonderyRepoMarkdown(): string {
   )}\n`;
 }
 
+/** Link tile with a fixed target, so the connector URL stays visible to agents. */
+function claudeConnectorMarkdown(): string {
+  return `${bullet(
+    docs.ClaudeConnector.Title,
+    CLAUDE_DIRECTORY_URL,
+    docs.ClaudeConnector.Description,
+  )}\n`;
+}
+
 const HANDLERS = new Map<string, (node: JsxNode, state: State, info: Info) => string | undefined>([
   ["Card", cardMarkdown],
   ["Cards", containerMarkdown],
@@ -272,6 +282,7 @@ const HANDLERS = new Map<string, (node: JsxNode, state: State, info: Info) => st
   ["Folder", folderMarkdown],
   ["Files", containerMarkdown],
   ["BonderyRepo", bonderyRepoMarkdown],
+  ["ClaudeConnector", claudeConnectorMarkdown],
   ["PlatformCode", platformCodeMarkdown],
 ]);
 

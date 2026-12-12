@@ -1,10 +1,12 @@
 "use client";
 
-import { docHref } from "@bondery/helpers";
+import { AnthropicIcon } from "@bondery/branding/react";
+import { CLAUDE_DIRECTORY_URL, docHref } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import {
   AnchorLink,
+  ButtonLink,
   CodeBlock,
   CopyableInput,
   faviconUrlForHost,
@@ -15,7 +17,7 @@ import {
 } from "@bondery/mantine-next";
 import type { McpConsentListItem } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
-import { Box, Button, Center, Loader, Stack, Text } from "@mantine/core";
+import { Box, Button, Center, Group, Loader, Stack, Text } from "@mantine/core";
 import { IconBraces, IconLink, IconSparkles } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
@@ -174,6 +176,23 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
         <Text c="dimmed" size="sm">
           {t("Description")}
         </Text>
+
+        <Stack gap="sm">
+          <Text fw={500} size="sm">
+            {t("InstallFromRegistriesTitle")}
+          </Text>
+          <Group>
+            <ButtonLink
+              href={hrefAssert(CLAUDE_DIRECTORY_URL)}
+              leftSection={<AnthropicIcon size={16} />}
+              rel="noopener noreferrer"
+              target="_blank"
+              variant="default"
+            >
+              {t("AddToClaudeButton")}
+            </ButtonLink>
+          </Group>
+        </Stack>
 
         <Stack gap="sm">
           <CopyableInput

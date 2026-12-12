@@ -7,6 +7,7 @@
     "Description": "Csatlakoztasd a Claude-ot, a Cursort és más MCP-klienseket a kapcsolataidhoz. Telepítsd a Bondery plugint Claude-ba, vagy másold az MCP URL-t vagy az mcp.json-részletet a kliensbe.",
     "EmptyTitle": "Még nincs csatlakoztatott kliens",
     "GrantedAt": "Csatlakoztatva: {time}",
+    "InstallFromRegistriesTitle": "Telepítés a hivatalos nyilvántartásokból",
     "LearnMoreMcpDocs": "Tudj meg többet az MCP-kliensek csatlakoztatásáról a dokumentációnkban",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",

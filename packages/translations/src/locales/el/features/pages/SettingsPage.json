@@ -7,6 +7,7 @@
     "Description": "Σύνδεσε το Claude, το Cursor και άλλες εφαρμογές-πελάτες MCP με τις επαφές σου. Εγκατάστησε το πρόσθετο Bondery στο Claude, ή αντίγραψε τη διεύθυνση URL του MCP ή το απόσπασμα mcp.json στην εφαρμογή-πελάτη.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Συνδέθηκε {time}",
+    "InstallFromRegistriesTitle": "Εγκατάσταση από επίσημα μητρώα",
     "LearnMoreMcpDocs": "Μάθε περισσότερα για τη σύνδεση εφαρμογών-πελατών MCP στην τεκμηρίωσή μας",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "URL MCP",

@@ -33,6 +33,12 @@ Shipped releases use the same category layout under `## [1.8.0] - 12.08.2026` in
 - Prefix with the product area (`Webapp:`, `Mobile:`, `API:`, `Chrome extension:`) when it clarifies scope.
 - Link a migration or contributor guide when the user must take action.
 
+## Plugin and MCP entries
+
+Prefix an entry's area with `MCP` or `Plugins` when it changes what the OpenAI plugin, the Claude plugin, or the MCP server does for a user. That covers tools, tool behaviour, skills, MCP sign-in, and plugin metadata. Examples: `MCP:`, `Chat and MCP:`, `Plugins:`.
+
+The OpenAI plugin ZIP builder copies these entries into the portal release notes. It matches the whole word `MCP` or `Plugin`/`Plugins` in the text before the first colon. It ignores every other entry. Keep these entries short. The notes may not pass 4000 characters, and the build fails when they do.
+
 ## Release page description
 
 Every shipped release page needs a `description` in frontmatter. The string fills the paragraph under the title, the sitemap entry, the `<meta name="description">` tag, and the `llms.txt` line.
@@ -107,4 +113,5 @@ For API contract compatibility, deprecation, and versioning rules, follow [`bond
 - [ ] The category and commit prefix agree
 - [ ] Only populated category headings are included
 - [ ] The affected area and required action are explicit
+- [ ] A change to plugin or MCP behaviour starts with `MCP:` or `Plugins:`
 - [ ] Breaking changes include a migration or rollback path

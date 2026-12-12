@@ -1,28 +1,16 @@
-/** Read, diff, and write the generated plugin folders. */
-import { execFileSync } from "node:child_process";
+/** Read, diff, and write the generated plugin folders, and pack a tree into a ZIP. */
 import {
   existsSync,
   lstatSync,
   mkdirSync,
-  mkdtempSync,
   readdirSync,
   readFileSync,
   rmdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
-
-const ZIP_SCRIPT = [
-  "import pathlib, sys, zipfile",
-  "root = pathlib.Path('.')",
-  "destination = pathlib.Path(sys.argv[1])",
-  "with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED) as archive:",
-  "    paths = sorted(path for path in root.rglob('*') if path.is_file())",
-  "    for path in paths:",
-  "        archive.write(path, path.as_posix())",
-].join("\n");
+import { createZip } from "./zip.mjs";
 
 function resolveInside(dir, rel) {
   const segments = rel.split("/");
@@ -65,6 +53,11 @@ function removeEmptyDirs(dir) {
   }
 }
 
+/** Every file under `dir`, keyed by its `/` path relative to `dir`. */
+export function readTree(dir) {
+  return new Map(listFiles(dir).map((rel) => [rel, readFileSync(join(dir, rel))]));
+}
+
 export function diffTree(dir, files) {
   const diffs = [];
   const actual = new Set(listFiles(dir));
@@ -100,15 +93,17 @@ export function writeTree(dir, files) {
   removeEmptyDirs(dir);
 }
 
-export function writeZip(root, files) {
-  const dir = mkdtempSync(join(tmpdir(), "bondery-openai-plugin-"));
-  try {
-    writeTree(dir, files);
-    const zipPath = join(root, "tmp/bondery-openai-plugin.zip");
-    mkdirSync(dirname(zipPath), { recursive: true });
-    rmSync(zipPath, { force: true });
-    execFileSync("python3", ["-c", ZIP_SCRIPT, zipPath], { cwd: dir });
-  } finally {
-    rmSync(dir, { force: true, recursive: true });
-  }
+/**
+ * Write `files` as a deterministic ZIP at `zipPath`, in memory, with no folder on disk. Returns
+ * the bytes so the caller can hash them.
+ *
+ * @param {Map<string, Buffer | string>} files
+ * @param {string} zipPath
+ * @returns {Buffer}
+ */
+export function writeZip(files, zipPath) {
+  const zip = createZip(files);
+  mkdirSync(dirname(zipPath), { recursive: true });
+  writeFileSync(zipPath, zip);
+  return zip;
 }

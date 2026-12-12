@@ -7,6 +7,7 @@
     "Description": "Koppla Claude, Cursor och andra MCP-klienter till dina kontakter. Installera Bondery-tillägget i Claude, eller kopiera MCP-URL:en eller mcp.json-utdraget i klienten.",
     "EmptyTitle": "Inga klienter ansluten ännu",
     "GrantedAt": "Ansluten {time}",
+    "InstallFromRegistriesTitle": "Installera från officiella register",
     "LearnMoreMcpDocs": "Läs mer om att koppla MCP-klienter i dokumentationen",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP-URL",

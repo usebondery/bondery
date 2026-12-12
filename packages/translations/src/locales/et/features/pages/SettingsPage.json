@@ -7,6 +7,7 @@
     "Description": "Ühenda Claude, Cursor ja teised MCP-kliendid oma kontaktidega. Paigalda Bondery plugin Claude'i või kopeeri MCP URL või mcp.json katkend klienti.",
     "EmptyTitle": "Ühtegi klienti pole veel ühendatud",
     "GrantedAt": "Ühendatud {time}",
+    "InstallFromRegistriesTitle": "Paigalda ametlikest registritest",
     "LearnMoreMcpDocs": "Loe MCP-klientide ühendamise kohta meie dokumentatsioonis",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",

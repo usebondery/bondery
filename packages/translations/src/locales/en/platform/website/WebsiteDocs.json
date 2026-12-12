@@ -52,6 +52,10 @@
     "GitHubRelease": "GitHub release",
     "GitHubReleases": "GitHub Releases"
   },
+  "ClaudeConnector": {
+    "Description": "Install the connector from Claude's directory, then sign in.",
+    "Title": "Add Bondery to Claude"
+  },
   "Copy": {
     "CopyMarkdown": "Copy markdown",
     "FailedLinkDescription": "Select the address and press Ctrl+C.",
