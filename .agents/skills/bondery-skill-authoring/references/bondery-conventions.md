@@ -36,29 +36,30 @@ See [api-errors.md](../../bondery-api/references/api-errors.md)
 
 Do not duplicate content across skills — link and keep a single source of truth:
 
-| Domain                                                             | Owner skill                          |
-| ------------------------------------------------------------------ | ------------------------------------ |
-| Cross-cutting code craft, TypeScript, Biome                        | `bondery-coding-standards`           |
-| API contracts, Fastify, sync                                       | `bondery-api`                        |
-| UI patterns, empty states, error display                           | `bondery-ux`                         |
-| Adding a UI locale, plurals, exonyms, locale profiles              | `bondery-i18n`                       |
-| Monorepo boundaries, extension schema                              | `bondery-core`                       |
-| Prisma schema, migrations, Postgres usage (Bondery classic Prisma) | `bondery-database`                   |
-| Prisma Next (upstream CLI skills; routed from `bondery-database`)  | `prisma-next-*` in `.agents/skills/` |
-| E2E / Playwright                                                   | `bondery-e2e-tests`                  |
-| Security, auth, tenant isolation                                   | `bondery-security`                   |
-| Legal disclosure, subprocessors, policy claims                     | `bondery-legal`                      |
-| Product changelog, commit prefixes, release notes                  | `bondery-changelog`                  |
-| Public roadmap, Plane ROADMAP project                              | `bondery-roadmap`                    |
-| Internal MAIN board, cycles, sanity checks                         | `bondery-pm`                         |
-| Release operator runbook (deploy, tags, pins, gates)               | `bondery-release`                    |
-| English registers (Orwell-Hemingway vs ASD-100)                    | `bondery-writing`                    |
-| Skill authoring                                                    | `bondery-skill-authoring`            |
-| Verification loop, PR gates, change-scoped checks                  | `bondery-verification-loop`          |
-| Transactional email, templates, SMTP/Plunk                         | `bondery-emails`                     |
-| 1:1 GitHub/email/review replies (founder voice)                    | `bondery-support-replies`            |
-| Chrome extension runtime, WXT/MV3, CWS listing graphics            | `bondery-chrome-extension`           |
-| LLM plugin packages, Claude directory, OpenAI plugin ZIP           | `bondery-llm-plugins`                |
+| Domain                                                                     | Owner skill                          |
+| -------------------------------------------------------------------------- | ------------------------------------ |
+| Cross-cutting code craft, TypeScript, Biome                                | `bondery-coding-standards`           |
+| API contracts, Fastify, sync                                               | `bondery-api`                        |
+| UI patterns, empty states, error display                                   | `bondery-ux`                         |
+| Adding a UI locale, plurals, exonyms, locale profiles                      | `bondery-i18n`                       |
+| Monorepo boundaries, extension schema                                      | `bondery-core`                       |
+| Prisma schema, migrations, Postgres usage (Bondery classic Prisma)         | `bondery-database`                   |
+| Prisma Next (upstream CLI skills; routed from `bondery-database`)          | `prisma-next-*` in `.agents/skills/` |
+| E2E / Playwright                                                           | `bondery-e2e-tests`                  |
+| Security, auth, tenant isolation                                           | `bondery-security`                   |
+| Legal disclosure, subprocessors, policy claims                             | `bondery-legal`                      |
+| Product changelog, commit prefixes, release notes                          | `bondery-changelog`                  |
+| Public roadmap, Plane ROADMAP project                                      | `bondery-roadmap`                    |
+| Internal MAIN board, cycles, sanity checks                                 | `bondery-pm`                         |
+| Release operator runbook (deploy, tags, pins, gates)                       | `bondery-release`                    |
+| English registers (Orwell-Hemingway vs ASD-100)                            | `bondery-writing`                    |
+| Skill authoring                                                            | `bondery-skill-authoring`            |
+| Verification loop, PR gates, change-scoped checks                          | `bondery-verification-loop`          |
+| Transactional email, templates, SMTP/Plunk                                 | `bondery-emails`                     |
+| 1:1 GitHub/email/review replies (founder voice)                            | `bondery-support-replies`            |
+| GitHub bugs and feature requests, issue forms, release follow-up on issues | `bondery-github-issues`              |
+| Chrome extension runtime, WXT/MV3, CWS listing graphics                    | `bondery-chrome-extension`           |
+| LLM plugin packages, Claude directory, OpenAI plugin ZIP                   | `bondery-llm-plugins`                |
 
 ## Agent configuration
 
