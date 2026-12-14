@@ -1,14 +1,31 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
-  "description": "Settings window. It may call the typed commands only.",
+  "description": "Bridge windows. They may call the typed commands only.",
   "identifier": "ui",
   "permissions": [
     "core:default",
     "allow-app-info",
+    "allow-cancel-sign-in",
     "allow-change-server",
+    "allow-disconnect-linkedin",
+    "allow-export-diagnostics",
     "allow-get-status",
+    "allow-open-bondery",
+    "allow-open-import",
+    "allow-open-linkedin-password",
+    "allow-open-notification-settings",
+    "allow-open-people",
+    "allow-open-sign-in-link",
+    "allow-set-attention",
+    "allow-set-paused",
+    "allow-set-people-added",
+    "allow-set-start-at-login",
+    "allow-set-ui-locale",
+    "allow-set-updates-auto",
     "allow-sign-out",
-    "allow-start-sign-in"
+    "allow-start-sign-in",
+    "allow-welcome-state",
+    "allow-window-snapshot"
   ],
-  "windows": ["settings"]
+  "windows": ["welcome", "connect", "done", "settings"]
 }

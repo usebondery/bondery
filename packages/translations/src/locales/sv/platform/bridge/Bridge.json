@@ -1,7 +1,217 @@
 {
+  "Connect": {
+    "Cancel": "Avbryt",
+    "Closed": "LinkedIn är inte anslutet. Du kan ansluta det när som helst från menyraden.",
+    "Continue": "Fortsätt till LinkedIn",
+    "Expect": "LinkedIn kan mejla dig om en ny inloggning. Det är Bondery Bridge.",
+    "Header": "Inloggad som {name} på {host}",
+    "Lead": "En gång om dagen letar Bondery Bridge på LinkedIn efter personer du precis har skapat kontakt med och lägger till dem i Bondery.",
+    "NeverMessages": "Läsa dina meddelanden eller ditt flöde.",
+    "NeverPassword": "Spara ditt LinkedIn-lösenord.",
+    "NeverPost": "Publicera, gilla eller skicka inbjudningar.",
+    "NeverTitle": "Det den aldrig gör",
+    "NotNow": "Inte nu",
+    "PaceBody": "En gång om dagen, högst 25 profiler, i mänsklig takt.",
+    "PaceTitle": "Hur mycket",
+    "ReadsList": "Din lista med kontakter, för att hitta nya.",
+    "ReadsProfile": "Varje ny kontakts profil: jobb, utbildning, plats och foto.",
+    "ReadsTitle": "Det den läser",
+    "Risk": "LinkedIns regler tillåter inte automatiska verktyg. Vi låter Bondery Bridge gå långsamt, och den stannar vid LinkedIns första varning. Ändå kan LinkedIn begränsa ditt konto.",
+    "SetPassword": "Skapa ett LinkedIn-lösenord",
+    "ShowWindow": "Visa LinkedIn-fönstret",
+    "SignInNote": "Logga in med din LinkedIn-e-post och ditt lösenord. Inloggning med Google och Apple fungerar inte i det här fönstret.",
+    "Title": "Anslut LinkedIn",
+    "TryAgain": "Försök igen",
+    "Waiting": "Logga in på LinkedIn i det andra fönstret. Om LinkedIn ber om en kod skriver du in den där.",
+    "WrongBody": "Du loggade in som {newName}. Bondery Bridge var ansluten till {oldName}.",
+    "WrongHelp": "Om du byter läggs bara kontakter som {newName} skapar från och med nu till.",
+    "WrongStay": "Logga in som {oldName}",
+    "WrongSwitch": "Byt till {newName}",
+    "WrongTitle": "Ett annat LinkedIn-konto"
+  },
+  "Done": {
+    "Attention": "Säg till när något behöver min uppmärksamhet",
+    "Body": "Ansluten som {name}. Från och med nu dyker personer du skapar kontakt med på LinkedIn upp i Bondery dagen efter.",
+    "Done": "Klar",
+    "ImportBody": "Importera dem en gång från en LinkedIn-export.",
+    "ImportLink": "Importera befintliga kontakter",
+    "ImportTitle": "Vill du ha personerna du redan har kontakt med?",
+    "MacHint": "Bondery Bridge finns i menyraden, högst upp på skärmen.",
+    "StartAtLogin": "Starta Bondery Bridge när jag loggar in",
+    "Title": "Allt är klart",
+    "WindowsHint": "Bondery Bridge finns i meddelandefältet. Klicka på ^ bredvid klockan och dra sedan ikonen till aktivitetsfältet."
+  },
+  "Notice": {
+    "CheckIn": {
+      "Body": "LinkedIn behöver se dig ungefär en gång i månaden. Det tar några sekunder.",
+      "Title": "Öppna LinkedIn en gång"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge kan inte lägga till nya kontakter förrän du gör det.",
+      "Title": "Logga in på LinkedIn igen"
+    },
+    "PeopleAdded": {
+      "BodyCount": "Från LinkedIn.",
+      "BodyMore": "{first}, {second} och {count} till från LinkedIn.",
+      "BodyOne": "{name} från LinkedIn.",
+      "BodyTwo": "{first} och {second} från LinkedIn.",
+      "Title": "{count} nya personer i Bondery"
+    },
+    "Restricted": {
+      "Body": "LinkedIn visade en varning på ditt konto. Kolla LinkedIn och anslut sedan igen.",
+      "Title": "Bondery Bridge slutade synka LinkedIn"
+    },
+    "SignedOut": {
+      "Body": "Logga in igen för att fortsätta lägga till LinkedIn-kontakter.",
+      "Title": "Bondery Bridge loggades ut"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge försöker igen om några dagar. Du behöver inte göra något.",
+      "Title": "LinkedIn saktar ner"
+    },
+    "UpdateRequired": {
+      "Body": "Den här versionen fungerar inte längre med {host}.",
+      "Title": "Uppdatera Bondery Bridge för att fortsätta synka"
+    },
+    "Watchdog": {
+      "Body": "Öppna den för att se varför.",
+      "Title": "Bondery Bridge har inte synkat sedan {weekday}"
+    }
+  },
   "Settings": {
+    "Account": {
+      "DifferentServer": "Använd en annan server",
+      "Open": "Öppna Bondery",
+      "ServerLabel": "Serveradress",
+      "SignedOut": "Inte inloggad",
+      "SignOut": "Logga ut"
+    },
+    "Advanced": {
+      "Export": "Exportera diagnostik",
+      "ExportDone": "Diagnostiken är sparad.",
+      "ExportFailed": "Bondery Bridge kunde inte spara diagnostikfilen.",
+      "ExportHelp": "Filen innehåller felsökningsdetaljer för supporten. Den har inga inloggningshemligheter."
+    },
+    "Confirm": {
+      "Cancel": "Avbryt",
+      "DisconnectAction": "Koppla från",
+      "DisconnectBody": "Bondery Bridge slutar lägga till kontakter och loggar ut från LinkedIn på den här datorn. Personer som redan lagts till finns kvar i Bondery.",
+      "DisconnectTitle": "Koppla från LinkedIn?",
+      "ServerAction": "Logga ut och fortsätt",
+      "ServerBody": "För att använda en annan server loggar Bondery Bridge ut först. LinkedIn förblir anslutet.",
+      "ServerTitle": "Logga ut från {host}?",
+      "SignOutAction": "Logga ut",
+      "SignOutBody": "Synkningen stoppas tills du loggar in igen. LinkedIn förblir anslutet.",
+      "SignOutTitle": "Logga ut från Bondery?"
+    },
+    "General": {
+      "NotificationsOff": "Aviseringar är avstängda för Bondery Bridge i Systeminställningar.",
+      "OpenSystemSettings": "Öppna Systeminställningar",
+      "PeopleAdded": "Säg till när nya personer läggs till",
+      "StartAtLogin": "Starta Bondery Bridge när jag loggar in",
+      "SyncPace": "Synkar en gång om dagen, under natten eller när datorn vaknar.",
+      "UpdatesAuto": "Installera uppdateringar automatiskt",
+      "UpdatesUnavailable": "Den här versionen söker inte efter uppdateringar."
+    },
+    "Sync": {
+      "Disconnect": "Koppla från",
+      "LinkedIn": "LinkedIn",
+      "NextSync": "Nästa synk: {time}",
+      "NotConnected": "LinkedIn är inte anslutet",
+      "Pause": "Pausa synkning",
+      "Resume": "Återuppta synkning",
+      "SyncNow": "Synka nu",
+      "WaitingForSignIn": "LinkedIn är anslutet och väntar på inloggning i Bondery."
+    },
+    "Tabs": {
+      "Account": "Konto",
+      "Advanced": "Avancerat",
+      "General": "Allmänt",
+      "Sync": "Synk"
+    },
     "Title": "Inställningar",
     "Version": "Version {version}",
     "VersionUnavailable": "Versionen är inte tillgänglig."
+  },
+  "Tray": {
+    "CheckForUpdates": "Sök efter uppdateringar…",
+    "CheckIn": "Besök LinkedIn…",
+    "ConnectLinkedIn": "Anslut LinkedIn…",
+    "Exit": "Avsluta",
+    "LinkedInWaiting": "LinkedIn: ansluten, väntar på inloggning",
+    "NextSync": "Nästa synk: {time}",
+    "NotSignedIn": "Inte inloggad",
+    "OpenBondery": "Öppna Bondery",
+    "Pause": "Pausa synkning",
+    "Quit": "Avsluta Bondery Bridge",
+    "Reconnect": "Återanslut LinkedIn…",
+    "RestartToUpdate": "Starta om för att uppdatera till {version}",
+    "Resume": "Återuppta synkning",
+    "Settings": "Inställningar…",
+    "SignIn": "Logga in på Bondery…",
+    "SignInLinkedIn": "Logga in på LinkedIn igen…",
+    "Status": {
+      "auth_required": "LinkedIn: inloggning krävs",
+      "check_in": "LinkedIn: öppna en gång för att fortsätta synka",
+      "linkedin_not_connected": "LinkedIn är inte anslutet",
+      "offline": "Väntar på internet",
+      "ok": "LinkedIn: synkad {time} · {count} tillagda",
+      "paused": "LinkedIn: pausad",
+      "restricted": "LinkedIn: stoppad efter en varning",
+      "server_unreachable": "Kan inte nå {host}",
+      "signed_out": "Inte inloggad",
+      "synced_elsewhere": "LinkedIn: synkad på {computer} {time}",
+      "syncing": "LinkedIn: synkar…",
+      "throttled": "LinkedIn: går långsammare, nästa försök {day}",
+      "unsupported_server": "Din server kan inte synka än",
+      "update_required": "Uppdatering krävs för att fortsätta synka",
+      "watching": "LinkedIn: bevakar nya kontakter"
+    },
+    "SyncNow": "Synka nu",
+    "Tooltip": "Bondery Bridge – {line}",
+    "UpdateNow": "Uppdatera nu",
+    "WhenDate": "{date} kl. {time}",
+    "WhenToday": "idag kl. {time}"
+  },
+  "Weekday": {
+    "Fri": "fredag",
+    "Mon": "måndag",
+    "Sat": "lördag",
+    "Sun": "söndag",
+    "Thu": "torsdag",
+    "Tue": "tisdag",
+    "Wed": "onsdag"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} behöver en nyare Bondery Bridge.",
+    "Body": "Bondery Bridge lägger till personerna du skapar kontakt med på LinkedIn i Bondery. Den körs på den här datorn, en gång om dagen.",
+    "Browser": "Bondery Bridge kunde inte öppna webbläsaren.",
+    "Cancel": "Avbryt",
+    "Checking": "Kontrollerar {host}…",
+    "Continue": "Fortsätt",
+    "Copied": "Länken är kopierad. Klistra in den i webbläsaren.",
+    "CopyLink": "Kopiera inloggningslänk",
+    "Denied": "Du avbröt inloggningen i webbläsaren.",
+    "ExchangeFailed": "Inloggningen blev inte klar. Försök igen.",
+    "Http": "Ange en adress som börjar med https://.",
+    "InProgress": "Bondery Bridge håller fortfarande på att slutföra inloggningen.",
+    "NotBondery": "{host} är inte en Bondery-server. Ange adressen du använder för att öppna Bondery i webbläsaren.",
+    "OpenBrowser": "Öppna webbläsaren igen",
+    "ServerHelp": "Adressen du använder för att öppna Bondery i webbläsaren.",
+    "ServerLabel": "Serveradress",
+    "ServerLine": "Du loggar in på {host}.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} kör en äldre Bondery som inte kan synka. Be den som driver den att uppdatera Bondery.",
+    "SignIn": "Logga in på Bondery",
+    "Timeout": "Inloggningen tog för lång tid. Försök igen.",
+    "Title": "Välkommen till Bondery Bridge",
+    "Tls": "Bondery Bridge kan inte bekräfta att {host} är säker, så den ansluter inte. Be den som driver servern att åtgärda certifikatet.",
+    "TryAgain": "Försök igen",
+    "Unreachable": "Kan inte nå {host}. Kontrollera adressen och internetanslutningen.",
+    "UpdateBridge": "Uppdatera Bondery Bridge",
+    "UseDefault": "Använd usebondery.com istället",
+    "UseDifferentServer": "Använd en annan server",
+    "WaitingBody": "Vi öppnade {host} i webbläsaren. Logga in där och kom sedan tillbaka.",
+    "WaitingTitle": "Slutför inloggningen i webbläsaren"
   }
 }

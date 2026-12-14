@@ -59,6 +59,9 @@ pub enum Error {
     #[error("Bondery Bridge is still finishing sign-in.")]
     SignInInProgress,
 
+    #[error("Sign-in cancelled.")]
+    Cancelled,
+
     #[error("The server rejected the refresh token.")]
     InvalidGrant,
 
@@ -78,6 +81,39 @@ pub enum Error {
 impl Error {
     pub fn is_app_too_old(&self) -> bool {
         matches!(self, Self::AppTooOld { .. })
+    }
+
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::Unreachable { .. } => "unreachable",
+            Self::NotBondery { .. } | Self::BadManifest { .. } => "not_bondery",
+            Self::ServerTooOld { .. } => "server_too_old",
+            Self::AppTooOld { .. } => "app_too_old",
+            Self::Tls { .. } => "tls",
+            Self::HttpRefused => "http",
+            Self::Denied => "denied",
+            Self::TimedOut => "timeout",
+            Self::ExchangeFailed | Self::StateMismatch => "exchange_failed",
+            Self::Browser => "browser",
+            Self::Cancelled => "cancelled",
+            Self::SignInInProgress => "in_progress",
+            Self::KeychainUnavailable => "keychain",
+            Self::UnsupportedPlatform => "platform",
+            Self::InvalidGrant => "invalid_grant",
+            Self::Sqlite(_) | Self::Io(_) | Self::Json(_) | Self::Message(_) => "internal",
+        }
+    }
+
+    pub fn host(&self) -> Option<&str> {
+        match self {
+            Self::Unreachable { host }
+            | Self::NotBondery { host }
+            | Self::BadManifest { host }
+            | Self::ServerTooOld { host }
+            | Self::AppTooOld { host }
+            | Self::Tls { host } => Some(host.as_str()),
+            _ => None,
+        }
     }
 }
 

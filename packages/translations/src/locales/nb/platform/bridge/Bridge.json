@@ -1,7 +1,217 @@
 {
+  "Connect": {
+    "Cancel": "Avbryt",
+    "Closed": "LinkedIn er ikke tilkoblet. Du kan koble det til når som helst fra menylinjen.",
+    "Continue": "Fortsett til LinkedIn",
+    "Expect": "LinkedIn kan sende deg en e-post om en ny innlogging. Det er Bondery Bridge.",
+    "Header": "Logget inn som {name} på {host}",
+    "Lead": "Én gang om dagen sjekker Bondery Bridge LinkedIn etter personer du nettopp har opprettet forbindelse med, og legger dem til i Bondery.",
+    "NeverMessages": "Lese meldingene eller nyhetsstrømmen din.",
+    "NeverPassword": "Lagre LinkedIn-passordet ditt.",
+    "NeverPost": "Publisere, like eller sende invitasjoner.",
+    "NeverTitle": "Det den aldri gjør",
+    "NotNow": "Ikke nå",
+    "PaceBody": "Én gang om dagen, høyst 25 profiler, i menneskelig tempo.",
+    "PaceTitle": "Hvor mye",
+    "ReadsList": "Listen din over forbindelser, for å oppdage nye.",
+    "ReadsProfile": "Profilen til hver nye forbindelse: jobb, utdanning, sted og bilde.",
+    "ReadsTitle": "Det den leser",
+    "Risk": "Reglene til LinkedIn tillater ikke automatiske verktøy. Vi lar Bondery Bridge gå sakte, og den stopper ved den første advarselen fra LinkedIn. Likevel kan LinkedIn begrense kontoen din.",
+    "SetPassword": "Opprett et LinkedIn-passord",
+    "ShowWindow": "Vis LinkedIn-vinduet",
+    "SignInNote": "Logg inn med LinkedIn-e-posten og passordet ditt. Innlogging med Google og Apple virker ikke i dette vinduet.",
+    "Title": "Koble til LinkedIn",
+    "TryAgain": "Prøv igjen",
+    "Waiting": "Logg inn på LinkedIn i det andre vinduet. Hvis LinkedIn ber om en kode, skriver du den inn der.",
+    "WrongBody": "Du logget inn som {newName}. Bondery Bridge var koblet til {oldName}.",
+    "WrongHelp": "Hvis du bytter, legges bare forbindelser som {newName} oppretter fra nå av, til.",
+    "WrongStay": "Logg inn som {oldName}",
+    "WrongSwitch": "Bytt til {newName}",
+    "WrongTitle": "En annen LinkedIn-konto"
+  },
+  "Done": {
+    "Attention": "Si fra når noe trenger oppmerksomheten min",
+    "Body": "Koblet til som {name}. Fra nå av dukker personer du oppretter forbindelse med på LinkedIn, opp i Bondery dagen etter.",
+    "Done": "Ferdig",
+    "ImportBody": "Importer dem én gang fra en LinkedIn-eksport.",
+    "ImportLink": "Importer eksisterende forbindelser",
+    "ImportTitle": "Vil du ha personene du allerede er knyttet til?",
+    "MacHint": "Bondery Bridge ligger i menylinjen øverst på skjermen.",
+    "StartAtLogin": "Start Bondery Bridge når jeg logger inn",
+    "Title": "Alt er klart",
+    "WindowsHint": "Bondery Bridge ligger i systemstatusfeltet. Klikk på ^ ved siden av klokken, og dra deretter ikonet til oppgavelinjen."
+  },
+  "Notice": {
+    "CheckIn": {
+      "Body": "LinkedIn må se deg omtrent én gang i måneden. Det tar noen sekunder.",
+      "Title": "Åpne LinkedIn én gang"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge kan ikke legge til nye forbindelser før du gjør det.",
+      "Title": "Logg inn på LinkedIn igjen"
+    },
+    "PeopleAdded": {
+      "BodyCount": "Fra LinkedIn.",
+      "BodyMore": "{first}, {second} og {count} til fra LinkedIn.",
+      "BodyOne": "{name} fra LinkedIn.",
+      "BodyTwo": "{first} og {second} fra LinkedIn.",
+      "Title": "{count} nye personer i Bondery"
+    },
+    "Restricted": {
+      "Body": "LinkedIn viste en advarsel på kontoen din. Sjekk LinkedIn, og koble det til igjen.",
+      "Title": "Bondery Bridge stoppet synkroniseringen med LinkedIn"
+    },
+    "SignedOut": {
+      "Body": "Logg inn igjen for å fortsette å legge til LinkedIn-forbindelser.",
+      "Title": "Bondery Bridge ble logget ut"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge prøver igjen om noen dager. Du trenger ikke å gjøre noe.",
+      "Title": "LinkedIn senker tempoet"
+    },
+    "UpdateRequired": {
+      "Body": "Denne versjonen fungerer ikke lenger med {host}.",
+      "Title": "Oppdater Bondery Bridge for å fortsette synkroniseringen"
+    },
+    "Watchdog": {
+      "Body": "Åpne den for å se hvorfor.",
+      "Title": "Bondery Bridge har ikke synkronisert siden {weekday}"
+    }
+  },
   "Settings": {
+    "Account": {
+      "DifferentServer": "Bruk en annen server",
+      "Open": "Åpne Bondery",
+      "ServerLabel": "Serveradresse",
+      "SignedOut": "Ikke logget inn",
+      "SignOut": "Logg ut"
+    },
+    "Advanced": {
+      "Export": "Eksporter diagnostikk",
+      "ExportDone": "Diagnostikken er lagret.",
+      "ExportFailed": "Bondery Bridge kunne ikke lagre diagnostikkfilen.",
+      "ExportHelp": "Filen inneholder feilsøkingsdetaljer til brukerstøtte. Den har ingen innloggingshemmeligheter."
+    },
+    "Confirm": {
+      "Cancel": "Avbryt",
+      "DisconnectAction": "Koble fra",
+      "DisconnectBody": "Bondery Bridge slutter å legge til forbindelser og logger ut av LinkedIn på denne datamaskinen. Personer som allerede er lagt til, blir værende i Bondery.",
+      "DisconnectTitle": "Koble fra LinkedIn?",
+      "ServerAction": "Logg ut og fortsett",
+      "ServerBody": "For å bruke en annen server logger Bondery Bridge ut først. LinkedIn forblir tilkoblet.",
+      "ServerTitle": "Logg ut av {host}?",
+      "SignOutAction": "Logg ut",
+      "SignOutBody": "Synkroniseringen stopper til du logger inn igjen. LinkedIn forblir tilkoblet.",
+      "SignOutTitle": "Logg ut av Bondery?"
+    },
+    "General": {
+      "NotificationsOff": "Varsler er slått av for Bondery Bridge i Systeminnstillinger.",
+      "OpenSystemSettings": "Åpne Systeminnstillinger",
+      "PeopleAdded": "Si fra når nye personer blir lagt til",
+      "StartAtLogin": "Start Bondery Bridge når jeg logger inn",
+      "SyncPace": "Synkroniserer én gang om dagen, over natten eller når datamaskinen våkner.",
+      "UpdatesAuto": "Installer oppdateringer automatisk",
+      "UpdatesUnavailable": "Denne versjonen ser ikke etter oppdateringer."
+    },
+    "Sync": {
+      "Disconnect": "Koble fra",
+      "LinkedIn": "LinkedIn",
+      "NextSync": "Neste synkronisering: {time}",
+      "NotConnected": "LinkedIn er ikke tilkoblet",
+      "Pause": "Sett synkronisering på pause",
+      "Resume": "Gjenoppta synkronisering",
+      "SyncNow": "Synkroniser nå",
+      "WaitingForSignIn": "LinkedIn er tilkoblet og venter på innlogging i Bondery."
+    },
+    "Tabs": {
+      "Account": "Konto",
+      "Advanced": "Avansert",
+      "General": "Generelt",
+      "Sync": "Synkronisering"
+    },
     "Title": "Innstillinger",
     "Version": "Versjon {version}",
     "VersionUnavailable": "Versjonen er ikke tilgjengelig."
+  },
+  "Tray": {
+    "CheckForUpdates": "Se etter oppdateringer…",
+    "CheckIn": "Besøk LinkedIn…",
+    "ConnectLinkedIn": "Koble til LinkedIn…",
+    "Exit": "Avslutt",
+    "LinkedInWaiting": "LinkedIn: tilkoblet, venter på innlogging",
+    "NextSync": "Neste synkronisering: {time}",
+    "NotSignedIn": "Ikke logget inn",
+    "OpenBondery": "Åpne Bondery",
+    "Pause": "Sett synkronisering på pause",
+    "Quit": "Avslutt Bondery Bridge",
+    "Reconnect": "Koble til LinkedIn igjen…",
+    "RestartToUpdate": "Start på nytt for å oppdatere til {version}",
+    "Resume": "Gjenoppta synkronisering",
+    "Settings": "Innstillinger…",
+    "SignIn": "Logg inn på Bondery…",
+    "SignInLinkedIn": "Logg inn på LinkedIn igjen…",
+    "Status": {
+      "auth_required": "LinkedIn: innlogging kreves",
+      "check_in": "LinkedIn: åpne én gang for å fortsette synkroniseringen",
+      "linkedin_not_connected": "LinkedIn er ikke tilkoblet",
+      "offline": "Venter på internett",
+      "ok": "LinkedIn: synkronisert {time} · {count} lagt til",
+      "paused": "LinkedIn: på pause",
+      "restricted": "LinkedIn: stoppet etter en advarsel",
+      "server_unreachable": "Kan ikke nå {host}",
+      "signed_out": "Ikke logget inn",
+      "synced_elsewhere": "LinkedIn: synkronisert på {computer} {time}",
+      "syncing": "LinkedIn: synkroniserer…",
+      "throttled": "LinkedIn: senket tempo, neste forsøk {day}",
+      "unsupported_server": "Serveren din kan ikke synkronisere ennå",
+      "update_required": "Oppdatering kreves for å fortsette synkroniseringen",
+      "watching": "LinkedIn: følger med på nye forbindelser"
+    },
+    "SyncNow": "Synkroniser nå",
+    "Tooltip": "Bondery Bridge – {line}",
+    "UpdateNow": "Oppdater nå",
+    "WhenDate": "{date} kl. {time}",
+    "WhenToday": "i dag kl. {time}"
+  },
+  "Weekday": {
+    "Fri": "fredag",
+    "Mon": "mandag",
+    "Sat": "lørdag",
+    "Sun": "søndag",
+    "Thu": "torsdag",
+    "Tue": "tirsdag",
+    "Wed": "onsdag"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} trenger en nyere Bondery Bridge.",
+    "Body": "Bondery Bridge legger til personene du oppretter forbindelse med på LinkedIn, i Bondery. Den kjører på denne datamaskinen én gang om dagen.",
+    "Browser": "Bondery Bridge klarte ikke å åpne nettleseren din.",
+    "Cancel": "Avbryt",
+    "Checking": "Sjekker {host}…",
+    "Continue": "Fortsett",
+    "Copied": "Lenken er kopiert. Lim den inn i nettleseren.",
+    "CopyLink": "Kopier innloggingslenke",
+    "Denied": "Du avbrøt innloggingen i nettleseren.",
+    "ExchangeFailed": "Innloggingen ble ikke fullført. Prøv igjen.",
+    "Http": "Skriv inn en adresse som begynner med https://.",
+    "InProgress": "Bondery Bridge holder fortsatt på å fullføre innloggingen.",
+    "NotBondery": "{host} er ikke en Bondery-server. Skriv inn adressen du bruker for å åpne Bondery i nettleseren.",
+    "OpenBrowser": "Åpne nettleseren igjen",
+    "ServerHelp": "Adressen du bruker for å åpne Bondery i nettleseren.",
+    "ServerLabel": "Serveradresse",
+    "ServerLine": "Du logger inn på {host}.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} kjører en eldre Bondery som ikke kan synkronisere. Be den som driver den, om å oppdatere Bondery.",
+    "SignIn": "Logg inn på Bondery",
+    "Timeout": "Innloggingen tok for lang tid. Prøv igjen.",
+    "Title": "Velkommen til Bondery Bridge",
+    "Tls": "Bondery Bridge kan ikke bekrefte at {host} er sikker, og kobler seg derfor ikke til. Be den som driver serveren, om å rette sertifikatet.",
+    "TryAgain": "Prøv igjen",
+    "Unreachable": "Kan ikke nå {host}. Sjekk adressen og internettforbindelsen din.",
+    "UpdateBridge": "Oppdater Bondery Bridge",
+    "UseDefault": "Bruk usebondery.com i stedet",
+    "UseDifferentServer": "Bruk en annen server",
+    "WaitingBody": "Vi åpnet {host} i nettleseren din. Logg inn der, og kom tilbake etterpå.",
+    "WaitingTitle": "Fullfør innloggingen i nettleseren"
   }
 }

@@ -2,10 +2,27 @@ fn main() {
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
         tauri_build::AppManifest::new().commands(&[
             "app_info",
+            "cancel_sign_in",
             "change_server",
+            "disconnect_linkedin",
+            "export_diagnostics",
             "get_status",
+            "open_bondery",
+            "open_import",
+            "open_linkedin_password",
+            "open_notification_settings",
+            "open_people",
+            "open_sign_in_link",
+            "set_attention",
+            "set_paused",
+            "set_people_added",
+            "set_start_at_login",
+            "set_ui_locale",
+            "set_updates_auto",
             "sign_out",
             "start_sign_in",
+            "welcome_state",
+            "window_snapshot",
         ]),
     ))
     .expect("failed to run tauri-build");

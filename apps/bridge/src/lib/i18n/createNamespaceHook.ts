@@ -2,7 +2,7 @@ import type { BranchPrefixFor, NamespaceKey, TranslateFn } from "@bondery/transl
 import { useTranslation } from "react-i18next";
 
 /**
- * Namespace-scoped translation hook for the Bridge settings window.
+ * Namespace-scoped translation hook for Bondery Bridge windows.
  */
 export function createNamespaceHook<
   NS extends NamespaceKey,

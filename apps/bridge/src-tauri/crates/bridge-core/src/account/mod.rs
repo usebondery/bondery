@@ -10,7 +10,8 @@ mod tokens;
 #[cfg(all(test, feature = "it"))]
 mod it;
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -63,17 +64,28 @@ struct Profile {
     picture: Option<String>,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SignInPhase {
+    Idle,
+    Checking { host: String },
+    Waiting { host: String, url: String },
+    Failed { code: String, host: String },
+}
+
 pub struct BridgeCore {
-    db: Database,
+    pub(crate) db: Database,
     secrets: Arc<dyn SecretStore>,
     http: ApiClient,
     tokens: TokenStore,
-    version: String,
+    pub(crate) version: String,
     platform: Option<DesktopPlatform>,
     computer_name: String,
-    live: Mutex<LiveFlags>,
-    open_browser: OpenBrowser,
+    pub(crate) live: Mutex<LiveFlags>,
+    pub(crate) open_browser: OpenBrowser,
     sign_in: tokio::sync::Mutex<()>,
+    pub(crate) data_dir: PathBuf,
+    phase: Mutex<SignInPhase>,
+    cancel_sign_in: AtomicBool,
 }
 
 impl BridgeCore {
@@ -109,6 +121,9 @@ impl BridgeCore {
             live: Mutex::new(LiveFlags::default()),
             open_browser,
             sign_in: tokio::sync::Mutex::new(()),
+            data_dir: data_dir.to_path_buf(),
+            phase: Mutex::new(SignInPhase::Idle),
+            cancel_sign_in: AtomicBool::new(false),
         };
         core.restore_session()?;
         Ok(core)
@@ -133,7 +148,37 @@ impl BridgeCore {
             .sign_in
             .try_lock()
             .map_err(|_| Error::SignInInProgress)?;
-        self.sign_in_unlocked(address).await
+        let result = self.sign_in_unlocked(address).await;
+        self.store_sign_in_result(&result);
+        result
+    }
+
+    fn store_sign_in_result(&self, result: &Result<SignedIn, Error>) {
+        match result {
+            Ok(_) | Err(Error::Cancelled) => self.set_phase(SignInPhase::Idle),
+            Err(error) => self.set_phase(SignInPhase::Failed {
+                code: error.code().to_owned(),
+                host: error.host().unwrap_or("").to_owned(),
+            }),
+        }
+    }
+
+    pub fn cancel_sign_in(&self) {
+        self.cancel_sign_in.store(true, Ordering::SeqCst);
+    }
+
+    pub fn sign_in_phase(&self) -> SignInPhase {
+        self.phase
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
+    }
+
+    fn set_phase(&self, phase: SignInPhase) {
+        *self
+            .phase
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = phase;
     }
 
     pub async fn sign_out(&self) -> Result<(), Error> {
@@ -149,7 +194,9 @@ impl BridgeCore {
             .sign_in
             .try_lock()
             .map_err(|_| Error::SignInInProgress)?;
-        self.sign_in_unlocked(Some(address)).await
+        let result = self.sign_in_unlocked(Some(address)).await;
+        self.store_sign_in_result(&result);
+        result
     }
 
     pub async fn refresh_access_token(&self) -> Result<String, Error> {
@@ -199,10 +246,19 @@ impl BridgeCore {
     }
 
     async fn sign_in_unlocked(&self, address: Option<&str>) -> Result<SignedIn, Error> {
+        self.cancel_sign_in.store(false, Ordering::SeqCst);
         let account = self.db.account()?;
         let typed = address
             .map(str::to_owned)
             .unwrap_or(account.server_address.clone());
+        let checking_host = crate::error::host_of(&if typed.contains("://") {
+            typed.clone()
+        } else {
+            format!("https://{typed}")
+        });
+        self.set_phase(SignInPhase::Checking {
+            host: checking_host,
+        });
         let found = match discover(&self.http, &typed, &self.version).await {
             Err(error) if error.is_app_too_old() => {
                 self.db.set_update_required(true)?;
@@ -233,8 +289,13 @@ impl BridgeCore {
         .map_err(|_| Error::BadManifest {
             host: found.host.clone(),
         })?;
+        self.set_phase(SignInPhase::Waiting {
+            host: found.host.clone(),
+            url: url.clone(),
+        });
         tokio::task::yield_now().await;
-        let callback = await_callback(&self.open_browser, url, &mut loopback).await?;
+        let callback =
+            await_callback(&self.open_browser, url, &mut loopback, &self.cancel_sign_in).await?;
         let code = match callback {
             Callback::Code(code) => code,
             Callback::Denied => return Err(Error::Denied),
@@ -505,22 +566,39 @@ async fn await_callback(
     open_browser: &OpenBrowser,
     url: String,
     loopback: &mut Loopback,
+    cancel: &AtomicBool,
 ) -> Result<Callback, Error> {
     let open_browser = Arc::clone(open_browser);
     let mut browser = tokio::task::spawn_blocking(move || open_browser(&url));
     let pending = loopback.wait(SIGN_IN_TIMEOUT);
     tokio::pin!(pending);
+    let cancelled = wait_cancel(cancel);
+    tokio::pin!(cancelled);
     tokio::select! {
         biased;
+        () = &mut cancelled => Err(Error::Cancelled),
         opened = &mut browser => {
             opened.map_err(|_| Error::Browser)??;
-            pending.await
+            tokio::select! {
+                biased;
+                () = &mut cancelled => Err(Error::Cancelled),
+                callback = &mut pending => callback,
+            }
         }
         callback = &mut pending => {
             let opened = browser.await.map_err(|_| Error::Browser)?;
             opened?;
             callback
         }
+    }
+}
+
+async fn wait_cancel(cancel: &AtomicBool) {
+    loop {
+        if cancel.load(Ordering::SeqCst) {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(50)).await;
     }
 }
 

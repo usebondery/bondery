@@ -64,6 +64,7 @@ pub struct LiveFlags {
     pub elsewhere_computer: String,
     pub elsewhere_time: String,
     pub lease_allows_sync: bool,
+    pub next_allowed_at: Option<i64>,
 }
 
 impl Default for LiveFlags {
@@ -76,6 +77,7 @@ impl Default for LiveFlags {
             elsewhere_computer: String::new(),
             elsewhere_time: String::new(),
             lease_allows_sync: true,
+            next_allowed_at: None,
         }
     }
 }
@@ -107,6 +109,8 @@ pub struct StatusFacts {
     pub added_count: u32,
     pub lease_allows_sync: bool,
     pub days_since_success: Option<u32>,
+    pub last_success_unix: Option<i64>,
+    pub throttle_streak: i64,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -376,6 +380,11 @@ pub fn load_facts(db: &Database, live: &LiveFlags, now_unix: i64) -> Result<Stat
         added_count: account.added_count,
         lease_allows_sync: live.lease_allows_sync,
         days_since_success,
+        last_success_unix: connector.as_ref().and_then(|row| row.last_success_at),
+        throttle_streak: connector
+            .as_ref()
+            .map(|row| row.throttle_streak)
+            .unwrap_or(0),
     })
 }
 
@@ -640,6 +649,8 @@ mod tests {
             added_count: 3,
             lease_allows_sync: true,
             days_since_success: Some(0),
+            last_success_unix: Some(1_700_000_000),
+            throttle_streak: 0,
         }
     }
 

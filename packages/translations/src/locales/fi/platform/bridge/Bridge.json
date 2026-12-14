@@ -1,7 +1,217 @@
 {
+  "Connect": {
+    "Cancel": "Peruuta",
+    "Closed": "LinkedIn ei ole yhdistetty. Voit yhdistää sen milloin tahansa valikkoriviltä.",
+    "Continue": "Jatka LinkedIniin",
+    "Expect": "LinkedIn voi lähettää sinulle sähköpostia uudesta kirjautumisesta. Se on Bondery Bridge.",
+    "Header": "Kirjautuneena nimellä {name} osoitteessa {host}",
+    "Lead": "Kerran päivässä Bondery Bridge tarkistaa LinkedInistä henkilöt, joihin olet juuri luonut yhteyden, ja lisää heidät Bonderyyn.",
+    "NeverMessages": "Lukea viestejäsi tai syötettäsi.",
+    "NeverPassword": "Tallentaa LinkedIn-salasanaasi.",
+    "NeverPost": "Julkaista, tykätä tai lähettää kutsuja.",
+    "NeverTitle": "Mitä se ei koskaan tee",
+    "NotNow": "Ei nyt",
+    "PaceBody": "Kerran päivässä, enintään 25 profiilia, ihmisen tahdissa.",
+    "PaceTitle": "Kuinka paljon",
+    "ReadsList": "Yhteysluettelosi, jotta uudet löytyvät.",
+    "ReadsProfile": "Jokaisen uuden yhteyden profiili: työ, koulutus, sijainti ja kuva.",
+    "ReadsTitle": "Mitä se lukee",
+    "Risk": "LinkedInin säännöt eivät salli automaattisia työkaluja. Pidämme Bondery Bridgen hitaana, ja se pysähtyy LinkedInin ensimmäiseen varoitukseen. Silti LinkedIn voi rajoittaa tiliäsi.",
+    "SetPassword": "Luo LinkedIn-salasana",
+    "ShowWindow": "Näytä LinkedIn-ikkuna",
+    "SignInNote": "Kirjaudu sisään LinkedIn-sähköpostilla ja salasanalla. Google- ja Apple-kirjautuminen eivät toimi tässä ikkunassa.",
+    "Title": "Yhdistä LinkedIn",
+    "TryAgain": "Yritä uudelleen",
+    "Waiting": "Kirjaudu LinkedIniin toisessa ikkunassa. Jos LinkedIn pyytää koodia, kirjoita se sinne.",
+    "WrongBody": "Kirjauduit sisään nimellä {newName}. Bondery Bridge oli yhdistetty tiliin {oldName}.",
+    "WrongHelp": "Jos vaihdat, mukaan tulevat vain yhteydet, jotka {newName} luo tästä eteenpäin.",
+    "WrongStay": "Kirjaudu sisään nimellä {oldName}",
+    "WrongSwitch": "Vaihda tiliin {newName}",
+    "WrongTitle": "Eri LinkedIn-tili"
+  },
+  "Done": {
+    "Attention": "Kerro, kun jokin tarvitsee huomiotani",
+    "Body": "Yhdistetty nimellä {name}. Tästä eteenpäin henkilöt, joihin luot yhteyden LinkedInissä, näkyvät Bonderyssä seuraavana päivänä.",
+    "Done": "Valmis",
+    "ImportBody": "Tuo heidät kerran LinkedIn-viennistä.",
+    "ImportLink": "Tuo nykyiset yhteydet",
+    "ImportTitle": "Haluatko henkilöt, joihin olet jo yhteydessä?",
+    "MacHint": "Bondery Bridge on valikkorivillä näytön yläreunassa.",
+    "StartAtLogin": "Käynnistä Bondery Bridge, kun kirjaudun sisään",
+    "Title": "Kaikki on valmista",
+    "WindowsHint": "Bondery Bridge on ilmaisinalueella. Napsauta ^ kellon vieressä ja vedä kuvake tehtäväpalkkiin."
+  },
+  "Notice": {
+    "CheckIn": {
+      "Body": "LinkedInin pitää nähdä sinut noin kerran kuussa. Se vie muutaman sekunnin.",
+      "Title": "Avaa LinkedIn kerran"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge ei voi lisätä uusia yhteyksiä, ennen kuin teet sen.",
+      "Title": "Kirjaudu LinkedIniin uudelleen"
+    },
+    "PeopleAdded": {
+      "BodyCount": "LinkedInistä.",
+      "BodyMore": "{first}, {second} ja {count} muuta LinkedInistä.",
+      "BodyOne": "{name} LinkedInistä.",
+      "BodyTwo": "{first} ja {second} LinkedInistä.",
+      "Title": "{count} uutta henkilöä Bonderyssä"
+    },
+    "Restricted": {
+      "Body": "LinkedIn näytti varoituksen tililläsi. Tarkista LinkedIn ja yhdistä se uudelleen.",
+      "Title": "Bondery Bridge lopetti LinkedIn-synkronoinnin"
+    },
+    "SignedOut": {
+      "Body": "Kirjaudu uudelleen sisään, jotta LinkedIn-yhteyksiä voidaan lisätä.",
+      "Title": "Bondery Bridge kirjattiin ulos"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge yrittää uudelleen muutaman päivän kuluttua. Sinun ei tarvitse tehdä mitään.",
+      "Title": "LinkedIn hidastaa tahtia"
+    },
+    "UpdateRequired": {
+      "Body": "Tämä versio ei enää toimi palvelimen {host} kanssa.",
+      "Title": "Päivitä Bondery Bridge, jotta synkronointi jatkuu"
+    },
+    "Watchdog": {
+      "Body": "Avaa se, niin näet miksi.",
+      "Title": "Bondery Bridge ei ole synkronoinut. Viimeisin kerta oli {weekday}."
+    }
+  },
   "Settings": {
+    "Account": {
+      "DifferentServer": "Käytä toista palvelinta",
+      "Open": "Avaa Bondery",
+      "ServerLabel": "Palvelimen osoite",
+      "SignedOut": "Et ole kirjautunut sisään",
+      "SignOut": "Kirjaudu ulos"
+    },
+    "Advanced": {
+      "Export": "Vie diagnostiikka",
+      "ExportDone": "Diagnostiikka on tallennettu.",
+      "ExportFailed": "Bondery Bridge ei voinut tallentaa diagnostiikkatiedostoa.",
+      "ExportHelp": "Tiedosto sisältää tukitietoja vianmääritykseen. Siinä ei ole kirjautumissalaisuuksia."
+    },
+    "Confirm": {
+      "Cancel": "Peruuta",
+      "DisconnectAction": "Katkaise yhteys",
+      "DisconnectBody": "Bondery Bridge lakkaa lisäämästä yhteyksiä ja kirjaa sinut ulos LinkedInistä tällä tietokoneella. Henkilöt, jotka on jo lisätty, jäävät Bonderyyn.",
+      "DisconnectTitle": "Katkaise LinkedIn-yhteys?",
+      "ServerAction": "Kirjaudu ulos ja jatka",
+      "ServerBody": "Toista palvelinta varten Bondery Bridge kirjaa sinut ensin ulos. LinkedIn pysyy yhdistettynä.",
+      "ServerTitle": "Kirjaudu ulos osoitteesta {host}?",
+      "SignOutAction": "Kirjaudu ulos",
+      "SignOutBody": "Synkronointi pysähtyy, kunnes kirjaudut uudelleen sisään. LinkedIn pysyy yhdistettynä.",
+      "SignOutTitle": "Kirjaudu ulos Bonderystä?"
+    },
+    "General": {
+      "NotificationsOff": "Ilmoitukset on poistettu käytöstä Bondery Bridgelle Järjestelmäasetuksissa.",
+      "OpenSystemSettings": "Avaa Järjestelmäasetukset",
+      "PeopleAdded": "Kerro, kun uusia henkilöitä lisätään",
+      "StartAtLogin": "Käynnistä Bondery Bridge, kun kirjaudun sisään",
+      "SyncPace": "Synkronoi kerran päivässä, yöllä tai kun tietokone herää.",
+      "UpdatesAuto": "Asenna päivitykset automaattisesti",
+      "UpdatesUnavailable": "Tämä versio ei tarkista päivityksiä."
+    },
+    "Sync": {
+      "Disconnect": "Katkaise yhteys",
+      "LinkedIn": "LinkedIn",
+      "NextSync": "Seuraava synkronointi: {time}",
+      "NotConnected": "LinkedIn ei ole yhdistetty",
+      "Pause": "Keskeytä synkronointi",
+      "Resume": "Jatka synkronointia",
+      "SyncNow": "Synkronoi nyt",
+      "WaitingForSignIn": "LinkedIn on yhdistetty ja odottaa kirjautumista Bonderyyn."
+    },
+    "Tabs": {
+      "Account": "Tili",
+      "Advanced": "Lisäasetukset",
+      "General": "Yleiset",
+      "Sync": "Synkronointi"
+    },
     "Title": "Asetukset",
     "Version": "Versio {version}",
     "VersionUnavailable": "Versio ei ole saatavilla."
+  },
+  "Tray": {
+    "CheckForUpdates": "Tarkista päivitykset…",
+    "CheckIn": "Käy LinkedInissä…",
+    "ConnectLinkedIn": "Yhdistä LinkedIn…",
+    "Exit": "Poistu",
+    "LinkedInWaiting": "LinkedIn: yhdistetty, odottaa kirjautumista",
+    "NextSync": "Seuraava synkronointi: {time}",
+    "NotSignedIn": "Et ole kirjautunut sisään",
+    "OpenBondery": "Avaa Bondery",
+    "Pause": "Keskeytä synkronointi",
+    "Quit": "Lopeta Bondery Bridge",
+    "Reconnect": "Yhdistä LinkedIn uudelleen…",
+    "RestartToUpdate": "Käynnistä uudelleen ja päivitä versioon {version}",
+    "Resume": "Jatka synkronointia",
+    "Settings": "Asetukset…",
+    "SignIn": "Kirjaudu sisään Bonderyyn…",
+    "SignInLinkedIn": "Kirjaudu LinkedIniin uudelleen…",
+    "Status": {
+      "auth_required": "LinkedIn: kirjautuminen tarvitaan",
+      "check_in": "LinkedIn: avaa kerran, jotta synkronointi jatkuu",
+      "linkedin_not_connected": "LinkedIn ei ole yhdistetty",
+      "offline": "Odottaa internetyhteyttä",
+      "ok": "LinkedIn: synkronoitu {time} · {count} lisätty",
+      "paused": "LinkedIn: keskeytetty",
+      "restricted": "LinkedIn: pysäytetty varoituksen jälkeen",
+      "server_unreachable": "Ei yhteyttä osoitteeseen {host}",
+      "signed_out": "Et ole kirjautunut sisään",
+      "synced_elsewhere": "LinkedIn: synkronoitu tietokoneella {computer} {time}",
+      "syncing": "LinkedIn: synkronoidaan…",
+      "throttled": "LinkedIn: hidastettu, seuraava yritys {day}",
+      "unsupported_server": "Palvelimesi ei voi vielä synkronoida",
+      "update_required": "Päivitys tarvitaan, jotta synkronointi jatkuu",
+      "watching": "LinkedIn: seuraa uusia yhteyksiä"
+    },
+    "SyncNow": "Synkronoi nyt",
+    "Tooltip": "Bondery Bridge – {line}",
+    "UpdateNow": "Päivitä nyt",
+    "WhenDate": "{date} klo {time}",
+    "WhenToday": "tänään klo {time}"
+  },
+  "Weekday": {
+    "Fri": "perjantai",
+    "Mon": "maanantai",
+    "Sat": "lauantai",
+    "Sun": "sunnuntai",
+    "Thu": "torstai",
+    "Tue": "tiistai",
+    "Wed": "keskiviikko"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} tarvitsee uudemman version sovelluksesta Bondery Bridge.",
+    "Body": "Bondery Bridge lisää Bonderyyn henkilöt, joihin luot yhteyden LinkedInissä. Se toimii tällä tietokoneella kerran päivässä.",
+    "Browser": "Bondery Bridge ei voinut avata selaintasi.",
+    "Cancel": "Peruuta",
+    "Checking": "Tarkistetaan {host}…",
+    "Continue": "Jatka",
+    "Copied": "Linkki on kopioitu. Liitä se selaimeen.",
+    "CopyLink": "Kopioi kirjautumislinkki",
+    "Denied": "Peruit kirjautumisen selaimessa.",
+    "ExchangeFailed": "Kirjautuminen ei valmistunut. Yritä uudelleen.",
+    "Http": "Kirjoita osoite, joka alkaa merkeillä https://.",
+    "InProgress": "Bondery Bridge viimeistelee vielä kirjautumista.",
+    "NotBondery": "{host} ei ole Bondery-palvelin. Kirjoita osoite, jolla avaat Bonderyn selaimessa.",
+    "OpenBrowser": "Avaa selain uudelleen",
+    "ServerHelp": "Osoite, jolla avaat Bonderyn selaimessa.",
+    "ServerLabel": "Palvelimen osoite",
+    "ServerLine": "Kirjaudut sisään osoitteessa {host}.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} käyttää vanhempaa Bondery-versiota, joka ei voi synkronoida. Pyydä ylläpitäjää päivittämään Bondery.",
+    "SignIn": "Kirjaudu sisään Bonderyyn",
+    "Timeout": "Kirjautuminen kesti liian kauan. Yritä uudelleen.",
+    "Title": "Tervetuloa Bondery Bridgeen",
+    "Tls": "Bondery Bridge ei voi varmistaa, että {host} on turvallinen, eikä siksi muodosta yhteyttä. Pyydä palvelimen ylläpitäjää korjaamaan varmenne.",
+    "TryAgain": "Yritä uudelleen",
+    "Unreachable": "Yhteys osoitteeseen {host} ei onnistu. Tarkista osoite ja internetyhteys.",
+    "UpdateBridge": "Päivitä Bondery Bridge",
+    "UseDefault": "Käytä sen sijaan usebondery.com",
+    "UseDifferentServer": "Käytä toista palvelinta",
+    "WaitingBody": "Avasimme osoitteen {host} selaimessasi. Kirjaudu siellä sisään ja palaa sitten tänne.",
+    "WaitingTitle": "Viimeistele kirjautuminen selaimessa"
   }
 }

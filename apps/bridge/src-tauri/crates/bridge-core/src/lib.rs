@@ -6,13 +6,23 @@
 mod account;
 mod api;
 mod error;
+mod i18n;
 mod platform;
+mod present;
 mod settings;
+mod shell;
 mod sync;
 
 pub use account::{BridgeCore, CoreConfig, OpenBrowser, SignedIn};
 pub use error::Error;
+pub use i18n::{normalize_locale, translate};
 pub use platform::{computer_name, current_platform, DesktopPlatform};
+pub use present::{is_default_server, PresentQuery, TrayMenu, WelcomeState, WindowState};
+pub use shell::{
+    build_menu, commit_notice, format_clock, format_when, local_day, menu_labels, plan_notice,
+    reconcile, status_line, tooltip, weekday_label, MenuAction, MenuContext, MenuItem,
+    MenuPlatform, NoticeInput, NoticeKind, NoticeLedger, NoticeTarget, PlannedNotice,
+};
 pub use sync::state::{project_status, NotifyPlan, StatusProjection, TrayIcon};
 
 pub mod schemas {

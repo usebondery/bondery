@@ -25,6 +25,11 @@ pub const KEY_ISSUER: &str = "oauth.issuer";
 pub const KEY_INSTALL_ID: &str = "device.install_id";
 pub const KEY_START_AT_LOGIN: &str = "general.start_at_login";
 pub const KEY_NOTIFICATIONS: &str = "general.notifications";
+pub const KEY_PEOPLE_ADDED: &str = "notifications.people_added";
+pub const KEY_ATTENTION: &str = "notifications.attention";
+pub const KEY_LINKEDIN_DEFERRED: &str = "linkedin.deferred";
+pub const KEY_UI_LOCALE: &str = "ui.locale";
+pub const KEY_NOTICE_LEDGER: &str = "notifications.ledger";
 pub const KEY_SYNC_HOUR: &str = "sync.hour";
 pub const KEY_PAUSED: &str = "sync.paused";
 pub const KEY_LAST_TIME_LABEL: &str = "sync.last_time_label";
@@ -188,6 +193,50 @@ impl Database {
         self.set(KEY_PAUSED, bool_text(paused))
     }
 
+    pub fn set_start_at_login(&self, enabled: bool) -> Result<(), Error> {
+        self.set(KEY_START_AT_LOGIN, bool_text(enabled))
+    }
+
+    pub fn set_people_added(&self, enabled: bool) -> Result<(), Error> {
+        self.set(KEY_PEOPLE_ADDED, bool_text(enabled))
+    }
+
+    pub fn set_attention(&self, enabled: bool) -> Result<(), Error> {
+        self.set(KEY_ATTENTION, bool_text(enabled))
+    }
+
+    pub fn set_updates_auto(&self, enabled: bool) -> Result<(), Error> {
+        self.set(KEY_UPDATES_AUTO, bool_text(enabled))
+    }
+
+    pub fn set_linkedin_deferred(&self, deferred: bool) -> Result<(), Error> {
+        self.set(KEY_LINKEDIN_DEFERRED, bool_text(deferred))
+    }
+
+    pub fn set_ui_locale(&self, locale: &str) -> Result<(), Error> {
+        self.set(KEY_UI_LOCALE, locale)
+    }
+
+    pub fn people_added(&self) -> Result<bool, Error> {
+        self.flag(KEY_PEOPLE_ADDED, false)
+    }
+
+    pub fn attention(&self) -> Result<bool, Error> {
+        self.flag(KEY_ATTENTION, true)
+    }
+
+    pub fn updates_auto(&self) -> Result<bool, Error> {
+        self.flag(KEY_UPDATES_AUTO, true)
+    }
+
+    pub fn linkedin_deferred(&self) -> Result<bool, Error> {
+        self.flag(KEY_LINKEDIN_DEFERRED, false)
+    }
+
+    pub fn ui_locale(&self) -> Result<Option<String>, Error> {
+        self.get(KEY_UI_LOCALE)
+    }
+
     pub fn get(&self, key: &str) -> Result<Option<String>, Error> {
         self.with(|conn| {
             conn.query_row("SELECT value FROM settings WHERE key = ?1", [key], |row| {
@@ -231,6 +280,9 @@ fn ensure_defaults(conn: &Connection) -> Result<(), Error> {
         (KEY_SUPPORTS_SYNC, "true"),
         (KEY_START_AT_LOGIN, "true"),
         (KEY_NOTIFICATIONS, "true"),
+        (KEY_PEOPLE_ADDED, "false"),
+        (KEY_ATTENTION, "true"),
+        (KEY_LINKEDIN_DEFERRED, "false"),
         (KEY_SYNC_HOUR, "2"),
         (KEY_PAUSED, "false"),
         (KEY_UPDATES_AUTO, "true"),

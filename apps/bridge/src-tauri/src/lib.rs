@@ -1,6 +1,5 @@
 mod commands;
-mod tray;
-mod window;
+mod shell;
 
 use std::sync::Arc;
 
@@ -14,10 +13,27 @@ use tauri_specta::{collect_commands, Builder};
 fn command_builder() -> Builder<tauri::Wry> {
     Builder::<tauri::Wry>::new().commands(collect_commands![
         commands::app_info,
+        commands::cancel_sign_in,
         commands::change_server,
+        commands::disconnect_linkedin,
+        commands::export_diagnostics,
         commands::get_status,
+        commands::open_bondery,
+        commands::open_import,
+        commands::open_linkedin_password,
+        commands::open_notification_settings,
+        commands::open_people,
+        commands::open_sign_in_link,
+        commands::set_attention,
+        commands::set_paused,
+        commands::set_people_added,
+        commands::set_start_at_login,
+        commands::set_ui_locale,
+        commands::set_updates_auto,
         commands::sign_out,
         commands::start_sign_in,
+        commands::welcome_state,
+        commands::window_snapshot,
     ])
 }
 
@@ -30,9 +46,9 @@ pub fn run() {
         .export(Typescript::default(), "../src/lib/bindings.ts")
         .expect("export TypeScript bindings");
 
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            window::focus_settings(app);
+            shell::focus_for_launch(app);
         }))
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
@@ -59,16 +75,34 @@ pub fn run() {
                 opener,
             )
             .map_err(|error| -> Box<dyn std::error::Error> { error.to_string().into() })?;
+            let signed_out = core
+                .status()
+                .map(|status| status.status_code() == "signed_out")
+                .unwrap_or(true);
             app.manage(Arc::new(core));
             #[cfg(target_os = "macos")]
             app.handle()
                 .set_activation_policy(tauri::ActivationPolicy::Accessory)?;
-            tray::install(app.handle())?;
+            shell::register(app.handle());
+            shell::install(app.handle())?;
+            shell::sync_autostart(app.handle());
+            if signed_out {
+                shell::focus(app.handle(), "welcome", None);
+            }
             Ok(())
         })
         .invoke_handler(builder.invoke_handler())
-        .run(tauri::generate_context!())
+        .build(tauri::generate_context!())
         .expect("error while running Bondery Bridge");
+
+    app.run(|app_handle, event| {
+        #[cfg(target_os = "macos")]
+        if let tauri::RunEvent::Reopen { .. } = &event {
+            shell::focus_for_launch(app_handle);
+        }
+        #[cfg(not(target_os = "macos"))]
+        let _ = (app_handle, event);
+    });
 }
 
 #[cfg(test)]

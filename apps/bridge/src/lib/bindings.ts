@@ -7,10 +7,27 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 /** Commands */
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
+	cancelSignIn: (options?: InvokeOptions) => __TAURI_INVOKE<void>("cancel_sign_in", undefined, options),
 	changeServer: (address: string, options?: InvokeOptions) => __TAURI_INVOKE<SignedIn>("change_server", { address }, options),
+	disconnectLinkedin: (options?: InvokeOptions) => __TAURI_INVOKE<null>("disconnect_linkedin", undefined, options),
+	exportDiagnostics: (options?: InvokeOptions) => __TAURI_INVOKE<string>("export_diagnostics", undefined, options),
 	getStatus: (options?: InvokeOptions) => __TAURI_INVOKE<BridgeStatus_Serialize>("get_status", undefined, options),
+	openBondery: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_bondery", undefined, options),
+	openImport: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_import", undefined, options),
+	openLinkedinPassword: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_linkedin_password", undefined, options),
+	openNotificationSettings: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_notification_settings", undefined, options),
+	openPeople: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_people", undefined, options),
+	openSignInLink: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_sign_in_link", undefined, options),
+	setAttention: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_attention", { enabled }, options),
+	setPaused: (paused: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_paused", { paused }, options),
+	setPeopleAdded: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_people_added", { enabled }, options),
+	setStartAtLogin: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_start_at_login", { enabled }, options),
+	setUiLocale: (localeTag: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_ui_locale", { localeTag }, options),
+	setUpdatesAuto: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_updates_auto", { enabled }, options),
 	signOut: (options?: InvokeOptions) => __TAURI_INVOKE<null>("sign_out", undefined, options),
 	startSignIn: (address: string | null, options?: InvokeOptions) => __TAURI_INVOKE<SignedIn>("start_sign_in", { address }, options),
+	welcomeState: (options?: InvokeOptions) => __TAURI_INVOKE<WelcomeView_Serialize>("welcome_state", undefined, options),
+	windowSnapshot: (options?: InvokeOptions) => __TAURI_INVOKE<WindowSnapshot_Serialize>("window_snapshot", undefined, options),
 };
 
 /** Built-in Tauri events */
@@ -79,6 +96,78 @@ export type SignedIn = {
 	userId: string,
 	displayName: string,
 	apiOrigin: string,
+};
+
+export type WelcomeView = WelcomeView_Serialize | WelcomeView_Deserialize;
+
+export type WelcomeView_Deserialize = {
+	phase: string,
+	serverAddress: string,
+	host: string,
+	defaultServer: boolean,
+	errorCode?: string | null,
+	signInUrl?: string | null,
+};
+
+export type WelcomeView_Serialize = {
+	phase: string,
+	serverAddress: string,
+	host: string,
+	defaultServer: boolean,
+	errorCode: string | null,
+	signInUrl: string | null,
+};
+
+export type WindowSnapshot = WindowSnapshot_Serialize | WindowSnapshot_Deserialize;
+
+export type WindowSnapshot_Deserialize = {
+	status: string,
+	statusLine: string,
+	showSyncNow: boolean,
+	nextSync?: string | null,
+	paused: boolean,
+	signedIn: boolean,
+	displayName: string,
+	email: string,
+	picture?: string | null,
+	serverAddress: string,
+	serverHost: string,
+	defaultServer: boolean,
+	linkedinConnected: boolean,
+	linkedinName: string,
+	startAtLogin: boolean,
+	peopleAdded: boolean,
+	attention: boolean,
+	updatesAuto: boolean,
+	connectPhase: string,
+	version: string,
+	platform: string,
+	notificationsPermitted: boolean,
+};
+
+export type WindowSnapshot_Serialize = {
+	status: string,
+	statusLine: string,
+	showSyncNow: boolean,
+	nextSync: string | null,
+	paused: boolean,
+	signedIn: boolean,
+	displayName: string,
+	email: string,
+	picture: string | null,
+	serverAddress: string,
+	serverHost: string,
+	defaultServer: boolean,
+	linkedinConnected: boolean,
+	linkedinName: string,
+	startAtLogin: boolean,
+	peopleAdded: boolean,
+	attention: boolean,
+	updatesAuto: boolean,
+	connectPhase: string,
+	version: string,
+	platform: string,
+	notificationsPermitted: boolean,
 };
 
 /* Tauri Specta runtime */

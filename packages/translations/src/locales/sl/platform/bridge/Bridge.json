@@ -1,7 +1,217 @@
 {
+  "Connect": {
+    "Cancel": "Preklicati",
+    "Closed": "LinkedIn ni povezan. Povežeš ga lahko kadar koli iz menijske vrstice.",
+    "Continue": "Nadaljevati na LinkedIn",
+    "Expect": "LinkedIn ti lahko pošlje e-pošto o novi prijavi. To je Bondery Bridge.",
+    "Header": "Prijava kot {name} na {host}",
+    "Lead": "Enkrat na dan Bondery Bridge preveri LinkedIn in v Bondery doda osebe, s katerimi imaš novo povezavo.",
+    "NeverMessages": "Brati tvojih sporočil ali tvojega toka objav.",
+    "NeverPassword": "Shranjevati tvoje geslo za LinkedIn.",
+    "NeverPost": "Objavljati, všečkati ali pošiljati povabila.",
+    "NeverTitle": "Česa ne naredi nikoli",
+    "NotNow": "Ne zdaj",
+    "PaceBody": "Enkrat na dan, največ 25 profilov, s človeškim tempom.",
+    "PaceTitle": "Koliko",
+    "ReadsList": "Tvoj seznam stikov, da opazi nove.",
+    "ReadsProfile": "Profil vsakega novega stika: služba, izobrazba, kraj in fotografija.",
+    "ReadsTitle": "Kaj bere",
+    "Risk": "Pravila LinkedIna ne dovoljujejo samodejnih orodij. Bondery Bridge teče počasi in se ustavi ob prvem opozorilu LinkedIna. Vseeno lahko LinkedIn omeji tvoj račun.",
+    "SetPassword": "Določiti geslo za LinkedIn",
+    "ShowWindow": "Prikazati okno LinkedIna",
+    "SignInNote": "Prijavi se z e-pošto in geslom za LinkedIn. Prijava z Google in Apple v tem oknu ne deluje.",
+    "Title": "Povezati LinkedIn",
+    "TryAgain": "Poskusiti znova",
+    "Waiting": "Prijavi se v LinkedIn v drugem oknu. Če LinkedIn vpraša za kodo, jo vnesi tam.",
+    "WrongBody": "Prijava se glasi {newName}. Bondery Bridge je bil povezan z računom {oldName}.",
+    "WrongHelp": "Če preklopiš, se dodajo samo novi stiki računa {newName}.",
+    "WrongStay": "Prijaviti se kot {oldName}",
+    "WrongSwitch": "Preklopiti na {newName}",
+    "WrongTitle": "Drug račun LinkedIna"
+  },
+  "Done": {
+    "Attention": "Povej mi, ko nekaj potrebuje mojo pozornost",
+    "Body": "Povezano kot {name}. Od zdaj se osebe, s katerimi se povežeš na LinkedInu, pokažejo v Bondery naslednji dan.",
+    "Done": "Končano",
+    "ImportBody": "Uvozi jih enkrat iz izvoza LinkedIna.",
+    "ImportLink": "Uvoziti obstoječe stike",
+    "ImportTitle": "Želiš osebe, s katerimi že imaš stik?",
+    "MacHint": "Bondery Bridge je v menijski vrstici, na vrhu zaslona.",
+    "StartAtLogin": "Zagnati Bondery Bridge, ko se prijavim",
+    "Title": "Vse je pripravljeno",
+    "WindowsHint": "Bondery Bridge je v območju obvestil. Klikni ^ ob uri in povleci ikono v opravilno vrstico."
+  },
+  "Notice": {
+    "CheckIn": {
+      "Body": "LinkedIn te mora videti približno enkrat na mesec. Traja nekaj sekund.",
+      "Title": "Odpri LinkedIn enkrat"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge ne more dodati novih stikov, dok tega ne narediš.",
+      "Title": "Znova se prijavi v LinkedIn"
+    },
+    "PeopleAdded": {
+      "BodyCount": "Iz LinkedIna.",
+      "BodyMore": "{first}, {second} in še {count} iz LinkedIna.",
+      "BodyOne": "{name} iz LinkedIna.",
+      "BodyTwo": "{first} in {second} iz LinkedIna.",
+      "Title": "Nove osebe v Bondery: {count}"
+    },
+    "Restricted": {
+      "Body": "LinkedIn je na tvojem računu pokazal opozorilo. Preveri LinkedIn in ga znova poveži.",
+      "Title": "Bondery Bridge je ustavil sinhronizacijo LinkedIna"
+    },
+    "SignedOut": {
+      "Body": "Prijavi se znova, da se stiki iz LinkedIna še dodajajo.",
+      "Title": "Bondery Bridge je odjavljen"
+    },
+    "Throttled": {
+      "Body": "Čez nekaj dni bo nov poskus. Ničesar ti ni treba narediti.",
+      "Title": "LinkedIn vse upočasnjuje"
+    },
+    "UpdateRequired": {
+      "Body": "Ta različica ne dela več s strežnikom {host}.",
+      "Title": "Posodobi Bondery Bridge, da se sinhronizacija nadaljuje"
+    },
+    "Watchdog": {
+      "Body": "Odpri ga, da vidiš, zakaj.",
+      "Title": "Ni sinhronizacije od dneva: {weekday}"
+    }
+  },
   "Settings": {
+    "Account": {
+      "DifferentServer": "Uporabiti drug strežnik",
+      "Open": "Odpreti Bondery",
+      "ServerLabel": "Naslov strežnika",
+      "SignedOut": "Ni prijave",
+      "SignOut": "Odjaviti se"
+    },
+    "Advanced": {
+      "Export": "Izvoziti diagnostiko",
+      "ExportDone": "Diagnostika je shranjena.",
+      "ExportFailed": "Bondery Bridge ni mogel shraniti datoteke z diagnostiko.",
+      "ExportHelp": "Datoteka vsebuje podrobnosti za odpravljanje napak za podporo. Nima skrivnosti prijave."
+    },
+    "Confirm": {
+      "Cancel": "Preklicati",
+      "DisconnectAction": "Prekiniti povezavo",
+      "DisconnectBody": "Bondery Bridge preneha dodajati stike in se na tem računalniku odjavi iz LinkedIna. Osebe, ki jih je že dodal, ostanejo v Bondery.",
+      "DisconnectTitle": "Prekiniti povezavo z LinkedInom?",
+      "ServerAction": "Odjaviti se in nadaljevati",
+      "ServerBody": "Za drug strežnik te Bondery Bridge najprej odjavi. LinkedIn ostane povezan.",
+      "ServerTitle": "Odjaviti se s strežnika {host}?",
+      "SignOutAction": "Odjaviti se",
+      "SignOutBody": "Sinhronizacija se ustavi, dokler se spet ne prijaviš. LinkedIn ostane povezan.",
+      "SignOutTitle": "Odjaviti se iz Bondery?"
+    },
+    "General": {
+      "NotificationsOff": "Obvestila za Bondery Bridge so izklopljena v sistemskih nastavitvah.",
+      "OpenSystemSettings": "Odpreti sistemske nastavitve",
+      "PeopleAdded": "Povej mi, ko so dodane nove osebe",
+      "StartAtLogin": "Zagnati Bondery Bridge, ko se prijavim",
+      "SyncPace": "Sinhronizira se enkrat na dan, čez noč ali ko se tvoj računalnik zbudi.",
+      "UpdatesAuto": "Samodejno namestiti posodobitve",
+      "UpdatesUnavailable": "Ta različica ne preverja posodobitev."
+    },
+    "Sync": {
+      "Disconnect": "Prekiniti povezavo",
+      "LinkedIn": "LinkedIn",
+      "NextSync": "Naslednja sinhronizacija: {time}",
+      "NotConnected": "LinkedIn ni povezan",
+      "Pause": "Zaustaviti sinhronizacijo",
+      "Resume": "Nadaljevati sinhronizacijo",
+      "SyncNow": "Sinhronizirati zdaj",
+      "WaitingForSignIn": "LinkedIn je povezan in čaka prijavo v Bondery."
+    },
+    "Tabs": {
+      "Account": "Račun",
+      "Advanced": "Napredno",
+      "General": "Splošno",
+      "Sync": "Sinhronizacija"
+    },
     "Title": "Nastavitve",
     "Version": "Različica {version}",
     "VersionUnavailable": "Različica ni na voljo."
+  },
+  "Tray": {
+    "CheckForUpdates": "Preveriti posodobitve…",
+    "CheckIn": "Obiskati LinkedIn…",
+    "ConnectLinkedIn": "Povezati LinkedIn…",
+    "Exit": "Izstopiti",
+    "LinkedInWaiting": "LinkedIn: povezan, čaka prijavo",
+    "NextSync": "Naslednja sinhronizacija: {time}",
+    "NotSignedIn": "Ni prijave",
+    "OpenBondery": "Odpreti Bondery",
+    "Pause": "Zaustaviti sinhronizacijo",
+    "Quit": "Zapreti Bondery Bridge",
+    "Reconnect": "Znova povezati LinkedIn…",
+    "RestartToUpdate": "Znova zagnati za posodobitev na {version}",
+    "Resume": "Nadaljevati sinhronizacijo",
+    "Settings": "Nastavitve…",
+    "SignIn": "Prijaviti se v Bondery…",
+    "SignInLinkedIn": "Znova se prijaviti v LinkedIn…",
+    "Status": {
+      "auth_required": "LinkedIn: potrebna je prijava",
+      "check_in": "LinkedIn: odpri enkrat, da se sinhronizacija nadaljuje",
+      "linkedin_not_connected": "LinkedIn ni povezan",
+      "offline": "Čakanje na internet",
+      "ok": "LinkedIn: sinhronizirano {time} · dodanih {count}",
+      "paused": "LinkedIn: zaustavljeno",
+      "restricted": "LinkedIn: ustavil se je po opozorilu",
+      "server_unreachable": "Strežnik {host} ni dosegljiv",
+      "signed_out": "Ni prijave",
+      "synced_elsewhere": "LinkedIn: sinhronizirano na računalniku {computer} {time}",
+      "syncing": "LinkedIn: sinhronizacija…",
+      "throttled": "LinkedIn: upočasnjeno, naslednji poskus {day}",
+      "unsupported_server": "Tvoj strežnik še ne zna sinhronizirati",
+      "update_required": "Za nadaljevanje sinhronizacije je potrebna posodobitev",
+      "watching": "LinkedIn: spremlja nove stike"
+    },
+    "SyncNow": "Sinhronizirati zdaj",
+    "Tooltip": "Bondery Bridge – {line}",
+    "UpdateNow": "Posodobiti zdaj",
+    "WhenDate": "{date} ob {time}",
+    "WhenToday": "danes ob {time}"
+  },
+  "Weekday": {
+    "Fri": "petek",
+    "Mon": "ponedeljek",
+    "Sat": "sobota",
+    "Sun": "nedelja",
+    "Thu": "četrtek",
+    "Tue": "torek",
+    "Wed": "sreda"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} potrebuje novejši Bondery Bridge.",
+    "Body": "Bondery Bridge v Bondery doda osebe, s katerimi se povežeš na LinkedInu. Teče na tem računalniku, enkrat na dan.",
+    "Browser": "Bondery Bridge ni mogel odpreti tvojega brskalnika.",
+    "Cancel": "Preklicati",
+    "Checking": "Preverjanje strežnika {host}…",
+    "Continue": "Nadaljevati",
+    "Copied": "Povezava je kopirana. Prilepi jo v brskalnik.",
+    "CopyLink": "Kopirati povezavo za prijavo",
+    "Denied": "Prijava v brskalniku je preklicana.",
+    "ExchangeFailed": "Prijava ni dokončana. Poskusi znova.",
+    "Http": "Vnesi naslov, ki se začne s https://.",
+    "InProgress": "Bondery Bridge še dokončuje prijavo.",
+    "NotBondery": "{host} ni strežnik Bondery. Vnesi naslov, s katerim odpreš Bondery v brskalniku.",
+    "OpenBrowser": "Znova odpreti brskalnik",
+    "ServerHelp": "Naslov, s katerim odpreš Bondery v brskalniku.",
+    "ServerLabel": "Naslov strežnika",
+    "ServerLine": "Prijaviš se na naslovu {host}.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} poganja starejši Bondery, ki ne zna sinhronizirati. Prosi osebo, ki ga vodi, naj posodobi Bondery.",
+    "SignIn": "Prijaviti se v Bondery",
+    "Timeout": "Prijava je trajala predolgo. Poskusi znova.",
+    "Title": "Dobrodošel v Bondery Bridge",
+    "Tls": "Bondery Bridge ne more potrditi, da je {host} varen, zato se ne poveže. Prosi osebo, ki vodi strežnik, naj popravi potrdilo.",
+    "TryAgain": "Poskusiti znova",
+    "Unreachable": "Strežnik {host} ni dosegljiv. Preveri naslov in internetno povezavo.",
+    "UpdateBridge": "Posodobiti Bondery Bridge",
+    "UseDefault": "Namesto tega uporabiti usebondery.com",
+    "UseDifferentServer": "Uporabiti drug strežnik",
+    "WaitingBody": "V tvojem brskalniku je odprt naslov {host}. Prijavi se tam in se vrni.",
+    "WaitingTitle": "Dokončaj prijavo v brskalniku"
   }
 }
