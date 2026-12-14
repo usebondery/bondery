@@ -1,0 +1,217 @@
+{
+  "Connect": {
+    "Cancel": "Mégse",
+    "Closed": "A LinkedIn nincs csatlakoztatva. A menüsorból bármikor csatlakoztathatod.",
+    "Continue": "Tovább a LinkedInre",
+    "Expect": "A LinkedIn e-mailt küldhet egy új bejelentkezésről. Az a Bondery Bridge.",
+    "Header": "Bejelentkezve: {name}, szerver: {host}",
+    "Lead": "A Bondery Bridge naponta egyszer megnézi a LinkedInen, kikkel léptél épp kapcsolatba, és hozzáadja őket a Bonderyhez.",
+    "NeverMessages": "Az üzeneteid vagy a hírfolyamod olvasása.",
+    "NeverPassword": "A LinkedIn-jelszavad megőrzése.",
+    "NeverPost": "Bejegyzés, kedvelés vagy meghívó küldése.",
+    "NeverTitle": "Amit soha nem csinál",
+    "NotNow": "Most nem",
+    "PaceBody": "Naponta egyszer, legfeljebb 25 profil, emberi tempóban.",
+    "PaceTitle": "Mennyit",
+    "ReadsList": "A kapcsolataid listáját, hogy észrevegye az újakat.",
+    "ReadsProfile": "Minden új kapcsolat profilját: munka, tanulmányok, hely és fénykép.",
+    "ReadsTitle": "Mit olvas",
+    "Risk": "A LinkedIn szabályai nem engedik az automatikus eszközöket. A Bondery Bridge lassú marad, és leáll a LinkedIn első figyelmeztetésénél. A LinkedIn így is korlátozhatja a fiókodat.",
+    "SetPassword": "LinkedIn-jelszó beállítása",
+    "ShowWindow": "LinkedIn-ablak megjelenítése",
+    "SignInNote": "Jelentkezz be a LinkedIn-e-maileddel és a jelszavaddal. A Google- és az Apple-bejelentkezés ebben az ablakban nem működik.",
+    "Title": "LinkedIn csatlakoztatása",
+    "TryAgain": "Újrapróbálás",
+    "Waiting": "Jelentkezz be a LinkedInre a másik ablakban. Ha a LinkedIn kódot kér, ott add meg.",
+    "WrongBody": "Ezzel a fiókkal jelentkeztél be: {newName}. A Bondery Bridge ehhez volt csatlakoztatva: {oldName}.",
+    "WrongHelp": "Ha váltasz, csak azok a kapcsolatok kerülnek be, amelyeket {newName} ezután hoz létre.",
+    "WrongStay": "Bejelentkezés: {oldName}",
+    "WrongSwitch": "Váltás: {newName}",
+    "WrongTitle": "Másik LinkedIn-fiók"
+  },
+  "Done": {
+    "Attention": "Szólj, ha valami a figyelmemet kéri",
+    "Body": "Csatlakoztatva: {name}. Mostantól azok a személyek, akikkel a LinkedInen kapcsolatba lépsz, másnap megjelennek a Bonderyben.",
+    "Done": "Kész",
+    "ImportBody": "Importáld őket egyszer egy LinkedIn-exportból.",
+    "ImportLink": "Meglévő kapcsolatok importálása",
+    "ImportTitle": "Szeretnéd azokat a személyeket is, akikkel már kapcsolatban vagy?",
+    "MacHint": "A Bondery Bridge a menüsorban van, a képernyő tetején.",
+    "StartAtLogin": "A Bondery Bridge induljon, amikor bejelentkezem",
+    "Title": "Minden kész",
+    "WindowsHint": "A Bondery Bridge az értesítési területen van. Kattints a ^ jelre az óra mellett, majd húzd az ikont a tálcára."
+  },
+  "Notice": {
+    "CheckIn": {
+      "Body": "A LinkedIn nagyjából havonta egyszer látni szeretne téged. Ez pár másodperc.",
+      "Title": "Nyisd meg egyszer a LinkedIn oldalt"
+    },
+    "LinkedInSignIn": {
+      "Body": "A Bondery Bridge addig nem tud új kapcsolatokat hozzáadni, amíg ezt meg nem teszed.",
+      "Title": "Jelentkezz be újra a LinkedInre"
+    },
+    "PeopleAdded": {
+      "BodyCount": "A LinkedInről.",
+      "BodyMore": "{first}, {second} és még {count} személy a LinkedInről.",
+      "BodyOne": "{name} a LinkedInről.",
+      "BodyTwo": "{first} és {second} a LinkedInről.",
+      "Title": "{count} új személy a Bonderyben"
+    },
+    "Restricted": {
+      "Body": "A LinkedIn figyelmeztetést mutatott a fiókodon. Nézd meg a LinkedIn fiókodat, majd kapcsold újra.",
+      "Title": "A Bondery Bridge leállította a LinkedIn szinkronizálását"
+    },
+    "SignedOut": {
+      "Body": "Jelentkezz be újra, hogy a LinkedIn-kapcsolatok továbbra is bekerüljenek.",
+      "Title": "A Bondery Bridge nincs bejelentkezve"
+    },
+    "Throttled": {
+      "Body": "A Bondery Bridge néhány nap múlva újra próbálkozik. Nincs teendőd.",
+      "Title": "A LinkedIn lelassítja a folyamatot"
+    },
+    "UpdateRequired": {
+      "Body": "Ez a verzió már nem működik ezzel a címmel: {host}.",
+      "Title": "Frissítsd a Bondery Bridge-et, hogy a szinkronizálás folytatódjon"
+    },
+    "Watchdog": {
+      "Body": "Nyisd meg, és nézd meg, miért.",
+      "Title": "A Bondery Bridge nem szinkronizált {weekday} óta"
+    }
+  },
+  "Settings": {
+    "Account": {
+      "DifferentServer": "Másik szerver használata",
+      "Open": "Bondery megnyitása",
+      "ServerLabel": "Szervercím",
+      "SignedOut": "Nincs bejelentkezve",
+      "SignOut": "Kijelentkezés"
+    },
+    "Advanced": {
+      "Export": "Diagnosztika exportálása",
+      "ExportDone": "A diagnosztika mentve.",
+      "ExportFailed": "A Bondery Bridge nem tudta menteni a diagnosztikai fájlt.",
+      "ExportHelp": "A fájl hibakeresési adatokat tartalmaz a támogatáshoz. Nincs benne bejelentkezési titok."
+    },
+    "Confirm": {
+      "Cancel": "Mégse",
+      "DisconnectAction": "Leválasztás",
+      "DisconnectBody": "A Bondery Bridge nem ad hozzá több kapcsolatot, és kijelentkezik a LinkedInről ezen a számítógépen. A már hozzáadott személyek a Bonderyben maradnak.",
+      "DisconnectTitle": "Leválasztod a LinkedIn kapcsolatot?",
+      "ServerAction": "Kijelentkezés és folytatás",
+      "ServerBody": "Másik szerverhez a Bondery Bridge először kijelentkeztet. A LinkedIn csatlakoztatva marad.",
+      "ServerTitle": "Kijelentkezel innen: {host}?",
+      "SignOutAction": "Kijelentkezés",
+      "SignOutBody": "A szinkronizálás addig áll, amíg újra be nem jelentkezel. A LinkedIn csatlakoztatva marad.",
+      "SignOutTitle": "Kijelentkezel a Bonderyből?"
+    },
+    "General": {
+      "NotificationsOff": "A Bondery Bridge értesítései ki vannak kapcsolva a rendszerbeállításokban.",
+      "OpenSystemSettings": "Rendszerbeállítások megnyitása",
+      "PeopleAdded": "Szólj, ha új személyek kerülnek be",
+      "StartAtLogin": "A Bondery Bridge induljon, amikor bejelentkezem",
+      "SyncPace": "Naponta egyszer szinkronizál, éjszaka vagy amikor a számítógép felébred.",
+      "UpdatesAuto": "Frissítések automatikus telepítése",
+      "UpdatesUnavailable": "Ez a verzió nem keres frissítéseket."
+    },
+    "Sync": {
+      "Disconnect": "Leválasztás",
+      "LinkedIn": "LinkedIn",
+      "NextSync": "Következő szinkronizálás: {time}",
+      "NotConnected": "A LinkedIn nincs csatlakoztatva",
+      "Pause": "Szinkronizálás szüneteltetése",
+      "Resume": "Szinkronizálás folytatása",
+      "SyncNow": "Szinkronizálás most",
+      "WaitingForSignIn": "A LinkedIn csatlakoztatva van, és a Bondery-bejelentkezésre vár."
+    },
+    "Tabs": {
+      "Account": "Fiók",
+      "Advanced": "Speciális",
+      "General": "Általános",
+      "Sync": "Szinkronizálás"
+    },
+    "Title": "Beállítások",
+    "Version": "Verzió: {version}",
+    "VersionUnavailable": "A verzió nem érhető el."
+  },
+  "Tray": {
+    "CheckForUpdates": "Frissítések keresése…",
+    "CheckIn": "LinkedIn megnyitása egyszer…",
+    "ConnectLinkedIn": "LinkedIn csatlakoztatása…",
+    "Exit": "Kilépés",
+    "LinkedInWaiting": "LinkedIn: csatlakoztatva, bejelentkezésre vár",
+    "NextSync": "Következő szinkronizálás: {time}",
+    "NotSignedIn": "Nincs bejelentkezve",
+    "OpenBondery": "Bondery megnyitása",
+    "Pause": "Szinkronizálás szüneteltetése",
+    "Quit": "Kilépés a Bondery Bridge-ből",
+    "Reconnect": "LinkedIn újrakapcsolása…",
+    "RestartToUpdate": "Újraindítás ehhez a verzióhoz: {version}",
+    "Resume": "Szinkronizálás folytatása",
+    "Settings": "Beállítások…",
+    "SignIn": "Bejelentkezés a Bonderybe…",
+    "SignInLinkedIn": "Újra bejelentkezés a LinkedInre…",
+    "Status": {
+      "auth_required": "LinkedIn: bejelentkezés kell",
+      "check_in": "LinkedIn: nyisd meg egyszer a szinkronizáláshoz",
+      "linkedin_not_connected": "A LinkedIn nincs csatlakoztatva",
+      "offline": "Várakozás az internetre",
+      "ok": "LinkedIn: szinkronizálva {time} · {count} hozzáadva",
+      "paused": "LinkedIn: szünetel",
+      "restricted": "LinkedIn: leállt egy figyelmeztetés után",
+      "server_unreachable": "Nem érhető el: {host}",
+      "signed_out": "Nincs bejelentkezve",
+      "synced_elsewhere": "LinkedIn: szinkronizálva itt: {computer}, {time}",
+      "syncing": "LinkedIn: szinkronizálás…",
+      "throttled": "LinkedIn: lassítva, következő próba: {day}",
+      "unsupported_server": "A szervered még nem tud szinkronizálni",
+      "update_required": "Frissítés kell a szinkronizálás folytatásához",
+      "watching": "LinkedIn: új kapcsolatok figyelése"
+    },
+    "SyncNow": "Szinkronizálás most",
+    "Tooltip": "Bondery Bridge – {line}",
+    "UpdateNow": "Frissítés most",
+    "WhenDate": "{date}, {time}",
+    "WhenToday": "ma, {time}"
+  },
+  "Weekday": {
+    "Fri": "péntek",
+    "Mon": "hétfő",
+    "Sat": "szombat",
+    "Sun": "vasárnap",
+    "Thu": "csütörtök",
+    "Tue": "kedd",
+    "Wed": "szerda"
+  },
+  "Welcome": {
+    "AppTooOld": "Újabb Bondery Bridge kell ide: {host}.",
+    "Body": "A Bondery Bridge hozzáadja a Bonderyhez azokat a személyeket, akikkel a LinkedInen kapcsolatba lépsz. Ezen a számítógépen fut, naponta egyszer.",
+    "Browser": "A Bondery Bridge nem tudta megnyitni a böngésződet.",
+    "Cancel": "Mégse",
+    "Checking": "{host} ellenőrzése…",
+    "Continue": "Folytatás",
+    "Copied": "A link másolva. Illeszd be a böngésződbe.",
+    "CopyLink": "Bejelentkezési link másolása",
+    "Denied": "Megszakítottad a bejelentkezést a böngészőben.",
+    "ExchangeFailed": "A bejelentkezés nem fejeződött be. Próbáld újra.",
+    "Http": "Adj meg egy címet, amely így kezdődik: https://.",
+    "InProgress": "A Bondery Bridge még befejezi a bejelentkezést.",
+    "NotBondery": "Ez nem Bondery-szerver: {host}. Add meg azt a címet, amellyel a Bonderyt megnyitod a böngészőben.",
+    "OpenBrowser": "Böngésző megnyitása újra",
+    "ServerHelp": "Az a cím, amellyel a Bonderyt megnyitod a böngészőben.",
+    "ServerLabel": "Szervercím",
+    "ServerLine": "Itt jelentkezel be: {host}.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "Régebbi Bondery fut itt, és nem tud szinkronizálni: {host}. Kérd meg, aki üzemelteti, hogy frissítse a Bonderyt.",
+    "SignIn": "Bejelentkezés a Bonderybe",
+    "Timeout": "A bejelentkezés túl sokáig tartott. Próbáld újra.",
+    "Title": "Üdv a Bondery Bridge-ben",
+    "Tls": "A Bondery Bridge nem tudja megerősíteni, hogy ez a cím biztonságos, ezért nem csatlakozik: {host}. Kérd meg, aki a szervert üzemelteti, hogy javítsa a tanúsítványt.",
+    "TryAgain": "Újrapróbálás",
+    "Unreachable": "Nem érhető el: {host}. Ellenőrizd a címet és az internetkapcsolatot.",
+    "UpdateBridge": "Bondery Bridge frissítése",
+    "UseDefault": "Inkább a usebondery.com használata",
+    "UseDifferentServer": "Másik szerver használata",
+    "WaitingBody": "Megnyitottuk a böngésződben: {host}. Jelentkezz be ott, majd térj vissza.",
+    "WaitingTitle": "Fejezd be a bejelentkezést a böngészőben"
+  }
+}

@@ -1,0 +1,71 @@
+name: Bridge build
+
+on:
+  pull_request:
+    paths:
+      - "apps/bridge/**"
+      - "packages/connectors/**"
+      - "packages/schemas/src/bridge/**"
+      - ".github/workflows/bridge-build.yml"
+  workflow_dispatch: {}
+
+concurrency:
+  group: bridge-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            rust_target: universal-apple-darwin
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+            artifact_name: bondery-bridge-macos
+            artifact_path: apps/bridge/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          - os: windows-latest
+            rust_target: x86_64-pc-windows-msvc
+            rust_targets: x86_64-pc-windows-msvc
+            artifact_name: bondery-bridge-windows
+            artifact_path: apps/bridge/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/shared/setup-pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+          components: clippy, rustfmt
+          targets: ${{ matrix.rust_targets }}
+
+      - name: Build workspace packages the app needs
+        shell: bash
+        run: pnpm --filter "@bondery/bridge^..." build
+
+      - name: Check Rust formatting and bridge-core tests
+        shell: bash
+        working-directory: apps/bridge/src-tauri
+        run: |
+          cargo fmt --check
+          cargo test -p bridge-core
+
+      - name: Build unsigned Bondery Bridge
+        shell: bash
+        working-directory: apps/bridge
+        run: pnpm exec tauri build --target ${{ matrix.rust_target }} --config src-tauri/tauri.unsigned.conf.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}
+          if-no-files-found: error

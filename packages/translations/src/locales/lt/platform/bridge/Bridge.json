@@ -1,0 +1,217 @@
+{
+  "Connect": {
+    "Cancel": "Atšaukti",
+    "Closed": "LinkedIn neprijungtas. Gali jį prijungti bet kada iš meniu juostos.",
+    "Continue": "Tęsti į LinkedIn",
+    "Expect": "LinkedIn gali atsiųsti tau el. laišką apie naują prisijungimą. Tai yra Bondery Bridge.",
+    "Header": "Prisijungta kaip {name} serveryje {host}",
+    "Lead": "Kartą per dieną Bondery Bridge patikrina LinkedIn ir į Bondery prideda asmenis, su kuriais ką tik užsimezgė kontaktas.",
+    "NeverMessages": "Skaityti tavo žinučių ar tavo srauto.",
+    "NeverPassword": "Saugoti tavo LinkedIn slaptažodį.",
+    "NeverPost": "Skelbti, žymėti, kad patinka, ar siųsti kvietimus.",
+    "NeverTitle": "Ko jis niekada nedaro",
+    "NotNow": "Ne dabar",
+    "PaceBody": "Kartą per dieną, daugiausia 25 profilių, žmogaus tempu.",
+    "PaceTitle": "Kiek",
+    "ReadsList": "Tavo kontaktų sąrašą, kad pastebėtų naujus.",
+    "ReadsProfile": "Kiekvieno naujo kontakto profilį: darbą, išsilavinimą, vietą ir nuotrauką.",
+    "ReadsTitle": "Ką jis skaito",
+    "Risk": "LinkedIn taisyklės neleidžia automatinių įrankių. Bondery Bridge veikia lėtai ir sustoja po pirmo LinkedIn įspėjimo. Vis tiek LinkedIn gali apriboti tavo paskyrą.",
+    "SetPassword": "Nustatyti LinkedIn slaptažodį",
+    "ShowWindow": "Rodyti LinkedIn langą",
+    "SignInNote": "Prisijunk su LinkedIn el. paštu ir slaptažodžiu. Google ir Apple prisijungimas šiame lange neveikia.",
+    "Title": "Prijungti LinkedIn",
+    "TryAgain": "Bandyti dar kartą",
+    "Waiting": "Prisijunk prie LinkedIn kitame lange. Jei LinkedIn prašo kodo, įvesk jį ten.",
+    "WrongBody": "Prisijungta kaip {newName}. Bondery Bridge buvo prijungtas prie paskyros {oldName}.",
+    "WrongHelp": "Jei perjungi, pridedami tik nauji kontaktai, kuriuos nuo šiol užmezga paskyra {newName}.",
+    "WrongStay": "Prisijungti kaip {oldName}",
+    "WrongSwitch": "Perjungti į {newName}",
+    "WrongTitle": "Kita LinkedIn paskyra"
+  },
+  "Done": {
+    "Attention": "Pranešk man, kai kam nors reikia mano dėmesio",
+    "Body": "Prijungta kaip {name}. Nuo šiol asmenys, su kuriais užmezgi kontaktą LinkedIn, kitą dieną atsiranda Bondery.",
+    "Done": "Atlikta",
+    "ImportBody": "Importuok juos vieną kartą iš LinkedIn eksporto.",
+    "ImportLink": "Importuoti esamus kontaktus",
+    "ImportTitle": "Nori asmenų, su kuriais jau turi kontaktą?",
+    "MacHint": "Bondery Bridge yra meniu juostoje, ekrano viršuje.",
+    "StartAtLogin": "Paleisti Bondery Bridge, kai prisijungiu",
+    "Title": "Viskas paruošta",
+    "WindowsHint": "Bondery Bridge yra pranešimų srityje. Spustelėk ^ šalia laikrodžio ir tempk piktogramą į užduočių juostą."
+  },
+  "Notice": {
+    "CheckIn": {
+      "Body": "LinkedIn turi tave matyti maždaug kartą per mėnesį. Tai trunka kelias sekundes.",
+      "Title": "Atidaryk LinkedIn kartą"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge negali pridėti naujų kontaktų, kol to nepadarai.",
+      "Title": "Dar kartą prisijunk prie LinkedIn"
+    },
+    "PeopleAdded": {
+      "BodyCount": "Iš LinkedIn.",
+      "BodyMore": "{first}, {second} ir dar {count} iš LinkedIn.",
+      "BodyOne": "{name} iš LinkedIn.",
+      "BodyTwo": "{first} ir {second} iš LinkedIn.",
+      "Title": "Nauji asmenys Bondery: {count}"
+    },
+    "Restricted": {
+      "Body": "LinkedIn parodė įspėjimą tavo paskyroje. Patikrink LinkedIn ir prijunk jį iš naujo.",
+      "Title": "Bondery Bridge sustabdė LinkedIn sinchronizavimą"
+    },
+    "SignedOut": {
+      "Body": "Prisijunk dar kartą, kad LinkedIn kontaktai ir toliau būtų pridedami.",
+      "Title": "Bondery Bridge atsijungė"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge bandys dar kartą po kelių dienų. Tau nieko nereikia daryti.",
+      "Title": "LinkedIn viską sulėtina"
+    },
+    "UpdateRequired": {
+      "Body": "Ši versija nebeveikia su serveriu {host}.",
+      "Title": "Atnaujink Bondery Bridge, kad sinchronizavimas tęstųsi"
+    },
+    "Watchdog": {
+      "Body": "Atidaryk, kad pamatytum, kodėl.",
+      "Title": "Bondery Bridge nesinchronizavo vėliau nei {weekday}"
+    }
+  },
+  "Settings": {
+    "Account": {
+      "DifferentServer": "Naudoti kitą serverį",
+      "Open": "Atidaryti Bondery",
+      "ServerLabel": "Serverio adresas",
+      "SignedOut": "Neprisijungta",
+      "SignOut": "Atsijungti"
+    },
+    "Advanced": {
+      "Export": "Eksportuoti diagnostiką",
+      "ExportDone": "Diagnostika išsaugota.",
+      "ExportFailed": "Bondery Bridge nepavyko išsaugoti diagnostikos failo.",
+      "ExportHelp": "Faile yra derinimo informacija palaikymui. Prisijungimo paslapčių jame nėra."
+    },
+    "Confirm": {
+      "Cancel": "Atšaukti",
+      "DisconnectAction": "Atjungti",
+      "DisconnectBody": "Bondery Bridge nustoja pridėti kontaktus ir atsijungia nuo LinkedIn šiame kompiuteryje. Jau pridėti asmenys lieka Bondery.",
+      "DisconnectTitle": "Atjungti LinkedIn?",
+      "ServerAction": "Atsijungti ir tęsti",
+      "ServerBody": "Kad naudotum kitą serverį, Bondery Bridge pirmiausia tave atjungia. LinkedIn lieka prijungtas.",
+      "ServerTitle": "Atsijungti nuo serverio {host}?",
+      "SignOutAction": "Atsijungti",
+      "SignOutBody": "Sinchronizavimas sustoja, kol vėl prisijungi. LinkedIn lieka prijungtas.",
+      "SignOutTitle": "Atsijungti nuo Bondery?"
+    },
+    "General": {
+      "NotificationsOff": "Pranešimai programai Bondery Bridge išjungti sistemos nustatymuose.",
+      "OpenSystemSettings": "Atidaryti sistemos nustatymus",
+      "PeopleAdded": "Pranešk man, kai pridedama naujų asmenų",
+      "StartAtLogin": "Paleisti Bondery Bridge, kai prisijungiu",
+      "SyncPace": "Sinchronizuoja kartą per dieną, naktį arba kai tavo kompiuteris atsibunda.",
+      "UpdatesAuto": "Diegti naujinimus automatiškai",
+      "UpdatesUnavailable": "Ši versija netikrina naujinimų."
+    },
+    "Sync": {
+      "Disconnect": "Atjungti",
+      "LinkedIn": "LinkedIn",
+      "NextSync": "Kitas sinchronizavimas: {time}",
+      "NotConnected": "LinkedIn neprijungtas",
+      "Pause": "Pristabdyti sinchronizavimą",
+      "Resume": "Tęsti sinchronizavimą",
+      "SyncNow": "Sinchronizuoti dabar",
+      "WaitingForSignIn": "LinkedIn prijungtas ir laukia prisijungimo prie Bondery."
+    },
+    "Tabs": {
+      "Account": "Paskyra",
+      "Advanced": "Išplėstiniai",
+      "General": "Bendra",
+      "Sync": "Sinchronizavimas"
+    },
+    "Title": "Nustatymai",
+    "Version": "Versija {version}",
+    "VersionUnavailable": "Versija nepasiekiama."
+  },
+  "Tray": {
+    "CheckForUpdates": "Tikrinti naujinimus…",
+    "CheckIn": "Apsilankyti LinkedIn…",
+    "ConnectLinkedIn": "Prijungti LinkedIn…",
+    "Exit": "Išeiti",
+    "LinkedInWaiting": "LinkedIn: prijungtas, laukia prisijungimo",
+    "NextSync": "Kitas sinchronizavimas: {time}",
+    "NotSignedIn": "Neprisijungta",
+    "OpenBondery": "Atidaryti Bondery",
+    "Pause": "Pristabdyti sinchronizavimą",
+    "Quit": "Uždaryti Bondery Bridge",
+    "Reconnect": "Iš naujo prijungti LinkedIn…",
+    "RestartToUpdate": "Paleisti iš naujo ir atnaujinti į {version}",
+    "Resume": "Tęsti sinchronizavimą",
+    "Settings": "Nustatymai…",
+    "SignIn": "Prisijungti prie Bondery…",
+    "SignInLinkedIn": "Dar kartą prisijungti prie LinkedIn…",
+    "Status": {
+      "auth_required": "LinkedIn: reikia prisijungti",
+      "check_in": "LinkedIn: atidaryk kartą, kad sinchronizavimas tęstųsi",
+      "linkedin_not_connected": "LinkedIn neprijungtas",
+      "offline": "Laukiama interneto",
+      "ok": "LinkedIn: sinchronizuota {time} · pridėta {count}",
+      "paused": "LinkedIn: pristabdyta",
+      "restricted": "LinkedIn: sustojo po įspėjimo",
+      "server_unreachable": "Serveris {host} nepasiekiamas",
+      "signed_out": "Neprisijungta",
+      "synced_elsewhere": "LinkedIn: sinchronizuota kompiuteryje {computer} {time}",
+      "syncing": "LinkedIn: sinchronizuojama…",
+      "throttled": "LinkedIn: sulėtinta, kitas bandymas {day}",
+      "unsupported_server": "Tavo serveris dar negali sinchronizuoti",
+      "update_required": "Kad sinchronizavimas tęstųsi, reikia naujinimo",
+      "watching": "LinkedIn: stebi naujus kontaktus"
+    },
+    "SyncNow": "Sinchronizuoti dabar",
+    "Tooltip": "Bondery Bridge – {line}",
+    "UpdateNow": "Atnaujinti dabar",
+    "WhenDate": "{date}, {time}",
+    "WhenToday": "šiandien {time}"
+  },
+  "Weekday": {
+    "Fri": "penktadienis",
+    "Mon": "pirmadienis",
+    "Sat": "šeštadienis",
+    "Sun": "sekmadienis",
+    "Thu": "ketvirtadienis",
+    "Tue": "antradienis",
+    "Wed": "trečiadienis"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} reikia naujesnės Bondery Bridge versijos.",
+    "Body": "Bondery Bridge į Bondery prideda asmenis, su kuriais užmezgi kontaktą LinkedIn. Jis veikia šiame kompiuteryje, kartą per dieną.",
+    "Browser": "Bondery Bridge nepavyko atidaryti tavo naršyklės.",
+    "Cancel": "Atšaukti",
+    "Checking": "Tikrinamas serveris {host}…",
+    "Continue": "Tęsti",
+    "Copied": "Nuoroda nukopijuota. Įklijuok ją naršyklėje.",
+    "CopyLink": "Kopijuoti prisijungimo nuorodą",
+    "Denied": "Prisijungimas naršyklėje atšauktas.",
+    "ExchangeFailed": "Prisijungimas nebaigtas. Bandyk dar kartą.",
+    "Http": "Įvesk adresą, kuris prasideda https://.",
+    "InProgress": "Bondery Bridge dar baigia prisijungimą.",
+    "NotBondery": "{host} nėra Bondery serveris. Įvesk adresą, kuriuo atidarai Bondery naršyklėje.",
+    "OpenBrowser": "Dar kartą atidaryti naršyklę",
+    "ServerHelp": "Adresas, kuriuo atidarai Bondery naršyklėje.",
+    "ServerLabel": "Serverio adresas",
+    "ServerLine": "Prisijungsi serveryje {host}.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} veikia senesnę Bondery versiją, kuri negali sinchronizuoti. Paprašyk žmogaus, kuris jį prižiūri, atnaujinti Bondery.",
+    "SignIn": "Prisijungti prie Bondery",
+    "Timeout": "Prisijungimas truko per ilgai. Bandyk dar kartą.",
+    "Title": "Tave pasitinka Bondery Bridge",
+    "Tls": "Bondery Bridge negali patvirtinti, kad {host} yra saugus, todėl nesijungia. Paprašyk žmogaus, kuris prižiūri serverį, pataisyti sertifikatą.",
+    "TryAgain": "Bandyti dar kartą",
+    "Unreachable": "Serveris {host} nepasiekiamas. Patikrink adresą ir interneto ryšį.",
+    "UpdateBridge": "Atnaujinti Bondery Bridge",
+    "UseDefault": "Vietoj to naudoti usebondery.com",
+    "UseDifferentServer": "Naudoti kitą serverį",
+    "WaitingBody": "Atidarėme {host} tavo naršyklėje. Prisijunk ten ir grįžk.",
+    "WaitingTitle": "Užbaik prisijungimą naršyklėje"
+  }
+}

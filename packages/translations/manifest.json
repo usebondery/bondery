@@ -16,6 +16,10 @@
       "path": "platform/web/AppNavigation.json",
       "platforms": ["web"]
     },
+    "Bridge": {
+      "path": "platform/bridge/Bridge.json",
+      "platforms": ["bridge"]
+    },
     "ChatPage": {
       "path": "features/pages/ChatPage.json",
       "platforms": ["web"]
@@ -332,6 +336,7 @@
     }
   },
   "preload": {
+    "bridge.shell": ["common", "validation", "glossary", "Bridge"],
     "extension.shell": [
       "common",
       "validation",

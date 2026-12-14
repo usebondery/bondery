@@ -8,6 +8,8 @@ export type AddPeopleToGroupSelectionModalPrefix = never;
 
 export type AppNavigationPrefix = never;
 
+export type BridgePrefix = "Tray" | "Tray.Status" | "Weekday" | "Notice" | "Notice.LinkedInSignIn" | "Notice.CheckIn" | "Notice.SignedOut" | "Notice.Restricted" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "Notice.PeopleAdded" | "Welcome" | "Connect" | "Done" | "Settings" | "Settings.Tabs" | "Settings.General" | "Settings.Sync" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm";
+
 export type ChatPagePrefix = "activity" | "SuggestedPrompts";
 
 export type CheckoutPrefix = never;
@@ -167,6 +169,7 @@ export interface NamespacePrefixes {
   "AccountDeletedEmail": AccountDeletedEmailPrefix;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalPrefix;
   "AppNavigation": AppNavigationPrefix;
+  "Bridge": BridgePrefix;
   "ChatPage": ChatPagePrefix;
   "Checkout": CheckoutPrefix;
   "CommandPalette": CommandPalettePrefix;

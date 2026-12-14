@@ -1,0 +1,98 @@
+import {
+  type AppInfo,
+  type BridgeStatus,
+  commands,
+  type SignedIn,
+  type WelcomeView,
+  type WindowSnapshot,
+} from "./bindings";
+
+export type { AppInfo, BridgeStatus, SignedIn, WelcomeView, WindowSnapshot };
+
+export function getAppInfo(): Promise<AppInfo> {
+  return commands.appInfo();
+}
+
+export function getStatus(): Promise<BridgeStatus> {
+  return commands.getStatus();
+}
+
+export function startSignIn(address?: string): Promise<SignedIn> {
+  return commands.startSignIn(address ?? null);
+}
+
+export function signOut(): Promise<null> {
+  return commands.signOut();
+}
+
+export function changeServer(address: string): Promise<SignedIn> {
+  return commands.changeServer(address);
+}
+
+export function welcomeView(): Promise<WelcomeView> {
+  return commands.welcomeState();
+}
+
+export function windowSnapshot(): Promise<WindowSnapshot> {
+  return commands.windowSnapshot();
+}
+
+export function cancelSignIn(): Promise<void> {
+  return commands.cancelSignIn();
+}
+
+export function openBondery(): Promise<null> {
+  return commands.openBondery();
+}
+
+export function openImport(): Promise<null> {
+  return commands.openImport();
+}
+
+export function openPeople(): Promise<null> {
+  return commands.openPeople();
+}
+
+export function openSignInLink(): Promise<null> {
+  return commands.openSignInLink();
+}
+
+export function openLinkedInPassword(): Promise<void> {
+  return commands.openLinkedinPassword();
+}
+
+export function openNotificationSettings(): Promise<void> {
+  return commands.openNotificationSettings();
+}
+
+export function setPaused(paused: boolean): Promise<null> {
+  return commands.setPaused(paused);
+}
+
+export function setStartAtLogin(enabled: boolean): Promise<null> {
+  return commands.setStartAtLogin(enabled);
+}
+
+export function setPeopleAdded(enabled: boolean): Promise<null> {
+  return commands.setPeopleAdded(enabled);
+}
+
+export function setAttention(enabled: boolean): Promise<null> {
+  return commands.setAttention(enabled);
+}
+
+export function setUpdatesAuto(enabled: boolean): Promise<null> {
+  return commands.setUpdatesAuto(enabled);
+}
+
+export function setUiLocale(localeTag: string): Promise<null> {
+  return commands.setUiLocale(localeTag);
+}
+
+export function disconnectLinkedIn(): Promise<null> {
+  return commands.disconnectLinkedin();
+}
+
+export function exportDiagnostics(): Promise<string> {
+  return commands.exportDiagnostics();
+}

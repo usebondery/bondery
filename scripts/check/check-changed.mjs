@@ -193,6 +193,26 @@ const CHECKS = [
       ),
   },
   {
+    args: () => ["run", "check:bridge-schemas"],
+    command: "pnpm",
+    mutatesDist: true,
+    name: "bridge-schemas",
+    when: (files) =>
+      files.some(
+        (file) =>
+          file.startsWith("packages/schemas/src/bridge/") ||
+          file.startsWith("apps/bridge/src-tauri/schemas/") ||
+          file === "scripts/pkg/export-bridge-json-schema.mjs" ||
+          file.startsWith("scripts/check/check-bridge-schemas"),
+      ),
+  },
+  {
+    args: () => ["scripts/check/check-bridge-rust.mjs"],
+    command: "node",
+    name: "bridge-rust",
+    when: (files) => files.some((file) => file.startsWith("apps/bridge/src-tauri/")),
+  },
+  {
     args: () => ["run", "env:check"],
     command: "pnpm",
     mutatesDist: true,

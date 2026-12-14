@@ -1,0 +1,217 @@
+{
+  "Connect": {
+    "Cancel": "Ακύρωση",
+    "Closed": "Το LinkedIn δεν είναι συνδεδεμένο. Μπορείς να το συνδέσεις οποιαδήποτε στιγμή από τη γραμμή μενού.",
+    "Continue": "Συνέχεια στο LinkedIn",
+    "Expect": "Το LinkedIn μπορεί να σου στείλει ηλεκτρονικό μήνυμα για νέα σύνδεση. Αυτό είναι το Bondery Bridge.",
+    "Header": "Έχεις συνδεθεί ως {name} στο {host}",
+    "Lead": "Μία φορά την ημέρα, το Bondery Bridge ελέγχει το LinkedIn για άτομα με τα οποία μόλις συνδέθηκες και τα προσθέτει στο Bondery.",
+    "NeverMessages": "Να διαβάσει τα μηνύματά σου ή τη ροή σου.",
+    "NeverPassword": "Να κρατήσει τον κωδικό σου στο LinkedIn.",
+    "NeverPost": "Να δημοσιεύσει, να πει «μου αρέσει» ή να στείλει προσκλήσεις.",
+    "NeverTitle": "Τι δεν κάνει ποτέ",
+    "NotNow": "Όχι τώρα",
+    "PaceBody": "Μία φορά την ημέρα, το πολύ 25 προφίλ, με ανθρώπινο ρυθμό.",
+    "PaceTitle": "Πόσο",
+    "ReadsList": "Τη λίστα των επαφών σου, για να βρει νέες.",
+    "ReadsProfile": "Το προφίλ κάθε νέας επαφής: δουλειά, σπουδές, τοποθεσία και φωτογραφία.",
+    "ReadsTitle": "Τι διαβάζει",
+    "Risk": "Οι κανόνες του LinkedIn δεν επιτρέπουν αυτοματοποιημένα εργαλεία. Κρατάμε το Bondery Bridge αργό και σταματά στην πρώτη προειδοποίηση του LinkedIn. Ακόμα κι έτσι, το LinkedIn μπορεί να περιορίσει τον λογαριασμό σου.",
+    "SetPassword": "Ορισμός κωδικού LinkedIn",
+    "ShowWindow": "Εμφάνιση παραθύρου LinkedIn",
+    "SignInNote": "Συνδέσου με το ηλεκτρονικό ταχυδρομείο και τον κωδικό σου στο LinkedIn. Η σύνδεση με Google και Apple δεν λειτουργεί σε αυτό το παράθυρο.",
+    "Title": "Σύνδεση με το LinkedIn",
+    "TryAgain": "Δοκίμασε ξανά",
+    "Waiting": "Συνδέσου στο LinkedIn στο άλλο παράθυρο. Αν το LinkedIn ζητήσει κωδικό, γράψε τον εκεί.",
+    "WrongBody": "Συνδέθηκες ως {newName}. Το Bondery Bridge ήταν συνδεδεμένο με τον λογαριασμό {oldName}.",
+    "WrongHelp": "Αν αλλάξεις, προστίθενται μόνο νέες επαφές του λογαριασμού {newName}.",
+    "WrongStay": "Σύνδεση ως {oldName}",
+    "WrongSwitch": "Αλλαγή σε {newName}",
+    "WrongTitle": "Άλλος λογαριασμός LinkedIn"
+  },
+  "Done": {
+    "Attention": "Πες μου όταν κάτι χρειάζεται την προσοχή μου",
+    "Body": "Σύνδεση ως {name}. Από εδώ και πέρα, τα άτομα με τα οποία συνδέεσαι στο LinkedIn εμφανίζονται στο Bondery την επόμενη μέρα.",
+    "Done": "Τέλος",
+    "ImportBody": "Κάνε εισαγωγή μία φορά από εξαγωγή του LinkedIn.",
+    "ImportLink": "Εισαγωγή υπαρχουσών επαφών",
+    "ImportTitle": "Θέλεις τα άτομα με τα οποία έχεις ήδη συνδεθεί;",
+    "MacHint": "Το Bondery Bridge βρίσκεται στη γραμμή μενού, στο πάνω μέρος της οθόνης.",
+    "StartAtLogin": "Εκκίνηση του Bondery Bridge όταν συνδέομαι",
+    "Title": "Όλα έτοιμα",
+    "WindowsHint": "Το Bondery Bridge βρίσκεται στην περιοχή ειδοποιήσεων. Πάτησε το ^ δίπλα στο ρολόι και σύρε το εικονίδιο στη γραμμή εργασιών."
+  },
+  "Notice": {
+    "CheckIn": {
+      "Body": "Το LinkedIn χρειάζεται να σε βλέπει περίπου μία φορά τον μήνα. Παίρνει λίγα δευτερόλεπτα.",
+      "Title": "Άνοιξε το LinkedIn μία φορά"
+    },
+    "LinkedInSignIn": {
+      "Body": "Το Bondery Bridge δεν μπορεί να προσθέσει νέες επαφές αν δεν το κάνεις.",
+      "Title": "Συνδέσου ξανά στο LinkedIn"
+    },
+    "PeopleAdded": {
+      "BodyCount": "Από το LinkedIn.",
+      "BodyMore": "{first}, {second} και άλλοι {count} από το LinkedIn.",
+      "BodyOne": "{name} από το LinkedIn.",
+      "BodyTwo": "{first} και {second} από το LinkedIn.",
+      "Title": "{count} νέα άτομα στο Bondery"
+    },
+    "Restricted": {
+      "Body": "Το LinkedIn έδειξε προειδοποίηση στον λογαριασμό σου. Έλεγξε το LinkedIn και σύνδεσέ το ξανά.",
+      "Title": "Το Bondery Bridge σταμάτησε τον συγχρονισμό του LinkedIn"
+    },
+    "SignedOut": {
+      "Body": "Συνδέσου ξανά για να συνεχίσουν να προστίθενται οι επαφές από το LinkedIn.",
+      "Title": "Το Bondery Bridge αποσυνδέθηκε"
+    },
+    "Throttled": {
+      "Body": "Το Bondery Bridge θα δοκιμάσει ξανά σε λίγες μέρες. Δεν χρειάζεται να κάνεις κάτι.",
+      "Title": "Το LinkedIn χαμηλώνει τον ρυθμό"
+    },
+    "UpdateRequired": {
+      "Body": "Αυτή η έκδοση δεν λειτουργεί πια με το {host}.",
+      "Title": "Ενημέρωσε το Bondery Bridge για να συνεχιστεί ο συγχρονισμός"
+    },
+    "Watchdog": {
+      "Body": "Άνοιξέ το για να δεις γιατί.",
+      "Title": "Το Bondery Bridge δεν έχει συγχρονιστεί από {weekday}"
+    }
+  },
+  "Settings": {
+    "Account": {
+      "DifferentServer": "Χρήση άλλου διακομιστή",
+      "Open": "Άνοιγμα Bondery",
+      "ServerLabel": "Διεύθυνση διακομιστή",
+      "SignedOut": "Χωρίς σύνδεση",
+      "SignOut": "Αποσύνδεση"
+    },
+    "Advanced": {
+      "Export": "Εξαγωγή διαγνωστικών",
+      "ExportDone": "Τα διαγνωστικά αποθηκεύτηκαν.",
+      "ExportFailed": "Το Bondery Bridge δεν μπόρεσε να αποθηκεύσει το αρχείο διαγνωστικών.",
+      "ExportHelp": "Το αρχείο έχει λεπτομέρειες αποσφαλμάτωσης για την υποστήριξη. Δεν έχει μυστικά σύνδεσης."
+    },
+    "Confirm": {
+      "Cancel": "Ακύρωση",
+      "DisconnectAction": "Αποσύνδεση",
+      "DisconnectBody": "Το Bondery Bridge σταματά να προσθέτει επαφές και αποσυνδέεται από το LinkedIn σε αυτόν τον υπολογιστή. Τα άτομα που έχει ήδη προσθέσει μένουν στο Bondery.",
+      "DisconnectTitle": "Αποσύνδεση του LinkedIn;",
+      "ServerAction": "Αποσύνδεση και συνέχεια",
+      "ServerBody": "Για άλλον διακομιστή, το Bondery Bridge σε αποσυνδέει πρώτα. Το LinkedIn μένει συνδεδεμένο.",
+      "ServerTitle": "Αποσύνδεση από το {host};",
+      "SignOutAction": "Αποσύνδεση",
+      "SignOutBody": "Ο συγχρονισμός σταματά μέχρι να συνδεθείς ξανά. Το LinkedIn μένει συνδεδεμένο.",
+      "SignOutTitle": "Αποσύνδεση από το Bondery;"
+    },
+    "General": {
+      "NotificationsOff": "Οι ειδοποιήσεις για το Bondery Bridge είναι κλειστές στις Ρυθμίσεις συστήματος.",
+      "OpenSystemSettings": "Άνοιγμα Ρυθμίσεων συστήματος",
+      "PeopleAdded": "Πες μου όταν προστίθενται νέα άτομα",
+      "StartAtLogin": "Εκκίνηση του Bondery Bridge όταν συνδέομαι",
+      "SyncPace": "Συγχρονίζει μία φορά την ημέρα, μέσα στη νύχτα ή όταν ξυπνά ο υπολογιστής σου.",
+      "UpdatesAuto": "Αυτόματη εγκατάσταση ενημερώσεων",
+      "UpdatesUnavailable": "Αυτή η έκδοση δεν ελέγχει για ενημερώσεις."
+    },
+    "Sync": {
+      "Disconnect": "Αποσύνδεση",
+      "LinkedIn": "LinkedIn",
+      "NextSync": "Επόμενος συγχρονισμός: {time}",
+      "NotConnected": "Το LinkedIn δεν είναι συνδεδεμένο",
+      "Pause": "Παύση συγχρονισμού",
+      "Resume": "Συνέχεια συγχρονισμού",
+      "SyncNow": "Συγχρονισμός τώρα",
+      "WaitingForSignIn": "Το LinkedIn είναι συνδεδεμένο και περιμένει σύνδεση στο Bondery."
+    },
+    "Tabs": {
+      "Account": "Λογαριασμός",
+      "Advanced": "Προηγμένα",
+      "General": "Γενικά",
+      "Sync": "Συγχρονισμός"
+    },
+    "Title": "Ρυθμίσεις",
+    "Version": "Έκδοση {version}",
+    "VersionUnavailable": "Η έκδοση δεν είναι διαθέσιμη."
+  },
+  "Tray": {
+    "CheckForUpdates": "Έλεγχος για ενημερώσεις…",
+    "CheckIn": "Σύντομη επίσκεψη στο LinkedIn…",
+    "ConnectLinkedIn": "Σύνδεση με το LinkedIn…",
+    "Exit": "Έξοδος",
+    "LinkedInWaiting": "LinkedIn: συνδέθηκε, περιμένει σύνδεση",
+    "NextSync": "Επόμενος συγχρονισμός: {time}",
+    "NotSignedIn": "Χωρίς σύνδεση",
+    "OpenBondery": "Άνοιγμα Bondery",
+    "Pause": "Παύση συγχρονισμού",
+    "Quit": "Τερματισμός Bondery Bridge",
+    "Reconnect": "Επανασύνδεση LinkedIn…",
+    "RestartToUpdate": "Επανεκκίνηση για ενημέρωση σε {version}",
+    "Resume": "Συνέχεια συγχρονισμού",
+    "Settings": "Ρυθμίσεις…",
+    "SignIn": "Σύνδεση στο Bondery…",
+    "SignInLinkedIn": "Σύνδεση ξανά στο LinkedIn…",
+    "Status": {
+      "auth_required": "LinkedIn: χρειάζεται σύνδεση",
+      "check_in": "LinkedIn: άνοιγμα μία φορά για να συνεχιστεί ο συγχρονισμός",
+      "linkedin_not_connected": "Το LinkedIn δεν είναι συνδεδεμένο",
+      "offline": "Αναμονή για σύνδεση στο διαδίκτυο",
+      "ok": "LinkedIn: συγχρονίστηκε {time} · προστέθηκαν {count}",
+      "paused": "LinkedIn: σε παύση",
+      "restricted": "LinkedIn: σταμάτησε μετά από προειδοποίηση",
+      "server_unreachable": "Δεν γίνεται σύνδεση με το {host}",
+      "signed_out": "Χωρίς σύνδεση",
+      "synced_elsewhere": "LinkedIn: συγχρονίστηκε στον υπολογιστή {computer} {time}",
+      "syncing": "LinkedIn: συγχρονισμός…",
+      "throttled": "LinkedIn: πιο αργά, επόμενη δοκιμή {day}",
+      "unsupported_server": "Ο διακομιστής σου δεν μπορεί ακόμα να συγχρονίσει",
+      "update_required": "Χρειάζεται ενημέρωση για να συνεχιστεί ο συγχρονισμός",
+      "watching": "LinkedIn: παρακολουθεί νέες επαφές"
+    },
+    "SyncNow": "Συγχρονισμός τώρα",
+    "Tooltip": "Bondery Bridge – {line}",
+    "UpdateNow": "Ενημέρωση τώρα",
+    "WhenDate": "{date} στις {time}",
+    "WhenToday": "σήμερα στις {time}"
+  },
+  "Weekday": {
+    "Fri": "παρασκευή",
+    "Mon": "δευτέρα",
+    "Sat": "σάββατο",
+    "Sun": "κυριακή",
+    "Thu": "πέμπτη",
+    "Tue": "τρίτη",
+    "Wed": "τετάρτη"
+  },
+  "Welcome": {
+    "AppTooOld": "Το {host} χρειάζεται νεότερο Bondery Bridge.",
+    "Body": "Το Bondery Bridge προσθέτει στο Bondery τα άτομα με τα οποία συνδέεσαι στο LinkedIn. Τρέχει σε αυτόν τον υπολογιστή, μία φορά την ημέρα.",
+    "Browser": "Το Bondery Bridge δεν μπόρεσε να ανοίξει το πρόγραμμα περιήγησης.",
+    "Cancel": "Ακύρωση",
+    "Checking": "Έλεγχος του {host}…",
+    "Continue": "Συνέχεια",
+    "Copied": "Ο σύνδεσμος αντιγράφηκε. Επικόλλησέ τον στο πρόγραμμα περιήγησης.",
+    "CopyLink": "Αντιγραφή συνδέσμου σύνδεσης",
+    "Denied": "Ακύρωσες τη σύνδεση στο πρόγραμμα περιήγησης.",
+    "ExchangeFailed": "Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
+    "Http": "Βάλε διεύθυνση που αρχίζει με https://.",
+    "InProgress": "Το Bondery Bridge ολοκληρώνει ακόμα τη σύνδεση.",
+    "NotBondery": "Το {host} δεν είναι διακομιστής Bondery. Βάλε τη διεύθυνση με την οποία ανοίγεις το Bondery στο πρόγραμμα περιήγησης.",
+    "OpenBrowser": "Άνοιγμα προγράμματος περιήγησης ξανά",
+    "ServerHelp": "Η διεύθυνση με την οποία ανοίγεις το Bondery στο πρόγραμμα περιήγησης.",
+    "ServerLabel": "Διεύθυνση διακομιστή",
+    "ServerLine": "Θα συνδεθείς στο {host}.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "Το {host} τρέχει παλαιότερο Bondery που δεν μπορεί να συγχρονίσει. Ζήτησε από όποιον το διαχειρίζεται να ενημερώσει το Bondery.",
+    "SignIn": "Σύνδεση στο Bondery",
+    "Timeout": "Η σύνδεση άργησε πολύ. Δοκίμασε ξανά.",
+    "Title": "Καλώς ήρθες στο Bondery Bridge",
+    "Tls": "Το Bondery Bridge δεν μπορεί να επιβεβαιώσει ότι το {host} είναι ασφαλές, οπότε δεν συνδέεται. Ζήτησε από όποιον τρέχει τον διακομιστή να διορθώσει το πιστοποιητικό.",
+    "TryAgain": "Δοκίμασε ξανά",
+    "Unreachable": "Δεν γίνεται σύνδεση με το {host}. Έλεγξε τη διεύθυνση και τη σύνδεση στο διαδίκτυο.",
+    "UpdateBridge": "Ενημέρωση του Bondery Bridge",
+    "UseDefault": "Χρήση του usebondery.com αντί για αυτό",
+    "UseDifferentServer": "Χρήση άλλου διακομιστή",
+    "WaitingBody": "Ανοίξαμε το {host} στο πρόγραμμα περιήγησης. Συνδέσου εκεί και γύρνα πίσω.",
+    "WaitingTitle": "Ολοκλήρωσε τη σύνδεση στο πρόγραμμα περιήγησης"
+  }
+}

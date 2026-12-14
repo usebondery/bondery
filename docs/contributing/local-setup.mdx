@@ -2,7 +2,7 @@
 title: "Local development setup"
 description: Run the whole stack locally, from Postgres and Redis to the API and the apps. Follow the dependency order, then open a Portless HTTPS URL to test.
 icon: Terminal
-last_updated: 2026-11-17
+last_updated: 2026-12-14
 ---
 
 Follow the dependency chain: **Postgres → Redis → Mailpit → (optional) SeaweedFS → API → apps**. Each service reads from the one before it, so start them in that order.
@@ -357,6 +357,25 @@ pnpm exec wxt            # or: pnpm run dev
 ```
 
 Open `chrome://extensions` in Chrome, enable **Developer mode**, click **Load unpacked**, and select the generated `dist/chrome-mv3-dev` folder.
+
+---
+
+</Step>
+<Step>
+
+## Bridge (`apps/bridge`)
+
+Bondery Bridge is the desktop app. `pnpm dev` does not start it. The v1 app runs on macOS and on Windows. `tauri dev` under WSL2 builds a Linux binary, and Linux is not a v1 target.
+
+On a Mac or a Windows machine:
+
+```bash
+pnpm --filter @bondery/bridge dev
+```
+
+The settings window opens from the menu bar or the system tray. `cargo test -p bridge-core` still runs in this checkout. Run it from `apps/bridge/src-tauri`.
+
+Do not set an API URL when you build the app. The Bridge reads the server from its manifest.
 
 ---
 

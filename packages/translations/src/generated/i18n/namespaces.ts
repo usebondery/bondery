@@ -104,10 +104,14 @@ export const namespacesByPlatform = {
     "common",
     "glossary",
     "validation"
+  ],
+  "bridge": [
+    "Bridge"
   ]
 } as const;
 
 export type WebNamespace = (typeof namespacesByPlatform.web)[number];
 export type MobileNamespace = (typeof namespacesByPlatform.mobile)[number];
 export type ExtensionNamespace = (typeof namespacesByPlatform.extension)[number];
+export type BridgeNamespace = (typeof namespacesByPlatform.bridge)[number];
 export type Platform = keyof typeof namespacesByPlatform;

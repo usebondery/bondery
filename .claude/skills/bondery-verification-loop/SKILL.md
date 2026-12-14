@@ -74,6 +74,7 @@ Full index: [references/README.md](references/README.md).
 - **`check:schemas-imports`** is referenced by webapp `check:types` but the npm script may be missing — see `references/ci-parity.md`.
 - **Generators mutate** — `generate:openapi`, translation codegen, and `env --check` can dirty the tree; review diffs after running.
 - **CI ≠ complete** — Playwright E2E, mobile sync lint, extension pattern checks, and `@bondery/helpers` unit tests are not in `verify.yml`.
+- **Bridge schema drift** is `pnpm run check:bridge-schemas`. `check:changed` also runs `cargo fmt` and `cargo test -p bridge-core` when `apps/bridge/src-tauri` changes.
 
 ## Verification loop checklist (before handoff)
 

@@ -6,6 +6,7 @@ GitHub requires workflow files to live directly in `.github/workflows/` (no subf
 
 ```text
 verify.yml                 PR checks only (contract + path-filtered website-build)
+bridge-build.yml           PR path filter: unsigned macOS universal + Windows NSIS artifacts
 
 stage/
   images.yml               -> stage-images.yml    main -> :sha; on RC cuts: whole-release smoke, then :X.Y.Z-rc.N + :beta + Dokploy beta

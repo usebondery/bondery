@@ -95,6 +95,224 @@ export type AppNavigationCatalog = {
   Settings: string;
 };
 
+export type BridgeCatalog = {
+  Tray: {
+    NotSignedIn: string;
+    SignIn: string;
+    LinkedInWaiting: string;
+    Settings: string;
+    Quit: string;
+    Exit: string;
+    OpenBondery: string;
+    CheckForUpdates: string;
+    SyncNow: string;
+    NextSync: string;
+    Pause: string;
+    Resume: string;
+    UpdateNow: string;
+    RestartToUpdate: string;
+    ConnectLinkedIn: string;
+    SignInLinkedIn: string;
+    CheckIn: string;
+    Reconnect: string;
+    Tooltip: string;
+    WhenToday: string;
+    WhenDate: string;
+    Status: {
+      signed_out: string;
+      update_required: string;
+      unsupported_server: string;
+      linkedin_not_connected: string;
+      auth_required: string;
+      check_in: string;
+      restricted: string;
+      paused: string;
+      syncing: string;
+      throttled: string;
+      offline: string;
+      server_unreachable: string;
+      synced_elsewhere: string;
+      watching: string;
+      ok: string;
+    };
+  };
+  Weekday: {
+    Mon: string;
+    Tue: string;
+    Wed: string;
+    Thu: string;
+    Fri: string;
+    Sat: string;
+    Sun: string;
+  };
+  Notice: {
+    LinkedInSignIn: {
+      Title: string;
+      Body: string;
+    };
+    CheckIn: {
+      Title: string;
+      Body: string;
+    };
+    SignedOut: {
+      Title: string;
+      Body: string;
+    };
+    Restricted: {
+      Title: string;
+      Body: string;
+    };
+    Throttled: {
+      Title: string;
+      Body: string;
+    };
+    UpdateRequired: {
+      Title: string;
+      Body: string;
+    };
+    Watchdog: {
+      Title: string;
+      Body: string;
+    };
+    PeopleAdded: {
+      Title: string;
+      BodyOne: string;
+      BodyTwo: string;
+      BodyMore: string;
+      BodyCount: string;
+    };
+  };
+  Welcome: {
+    Title: string;
+    Body: string;
+    SignIn: string;
+    ServerLine: string;
+    UseDifferentServer: string;
+    ServerLabel: string;
+    ServerPlaceholder: string;
+    ServerHelp: string;
+    Continue: string;
+    UseDefault: string;
+    Checking: string;
+    WaitingTitle: string;
+    WaitingBody: string;
+    OpenBrowser: string;
+    CopyLink: string;
+    Copied: string;
+    Cancel: string;
+    Unreachable: string;
+    NotBondery: string;
+    ServerTooOld: string;
+    AppTooOld: string;
+    UpdateBridge: string;
+    Tls: string;
+    Http: string;
+    Denied: string;
+    TryAgain: string;
+    Timeout: string;
+    ExchangeFailed: string;
+    Browser: string;
+    InProgress: string;
+  };
+  Connect: {
+    Header: string;
+    Title: string;
+    Lead: string;
+    ReadsTitle: string;
+    ReadsList: string;
+    ReadsProfile: string;
+    NeverTitle: string;
+    NeverMessages: string;
+    NeverPost: string;
+    NeverPassword: string;
+    PaceTitle: string;
+    PaceBody: string;
+    Risk: string;
+    Expect: string;
+    SignInNote: string;
+    SetPassword: string;
+    Continue: string;
+    NotNow: string;
+    Waiting: string;
+    ShowWindow: string;
+    Cancel: string;
+    Closed: string;
+    TryAgain: string;
+    WrongTitle: string;
+    WrongBody: string;
+    WrongSwitch: string;
+    WrongStay: string;
+    WrongHelp: string;
+  };
+  Done: {
+    Title: string;
+    Body: string;
+    StartAtLogin: string;
+    Attention: string;
+    ImportTitle: string;
+    ImportBody: string;
+    ImportLink: string;
+    MacHint: string;
+    WindowsHint: string;
+    Done: string;
+  };
+  Settings: {
+    Title: string;
+    Version: string;
+    VersionUnavailable: string;
+    Tabs: {
+      General: string;
+      Sync: string;
+      Account: string;
+      Advanced: string;
+    };
+    General: {
+      StartAtLogin: string;
+      PeopleAdded: string;
+      UpdatesAuto: string;
+      UpdatesUnavailable: string;
+      SyncPace: string;
+      NotificationsOff: string;
+      OpenSystemSettings: string;
+    };
+    Sync: {
+      LinkedIn: string;
+      NotConnected: string;
+      SyncNow: string;
+      NextSync: string;
+      Pause: string;
+      Resume: string;
+      Disconnect: string;
+      WaitingForSignIn: string;
+    };
+    Account: {
+      Open: string;
+      SignOut: string;
+      DifferentServer: string;
+      ServerLabel: string;
+      SignedOut: string;
+    };
+    Advanced: {
+      Export: string;
+      ExportHelp: string;
+      ExportDone: string;
+      ExportFailed: string;
+    };
+    Confirm: {
+      Cancel: string;
+      SignOutTitle: string;
+      SignOutBody: string;
+      SignOutAction: string;
+      ServerTitle: string;
+      ServerBody: string;
+      ServerAction: string;
+      DisconnectTitle: string;
+      DisconnectBody: string;
+      DisconnectAction: string;
+    };
+  };
+};
+
 export type ChatPageCatalog = {
   actionsButton: string;
   activity: {
@@ -3589,6 +3807,7 @@ export interface Catalog {
   "AccountDeletedEmail": AccountDeletedEmailCatalog;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalCatalog;
   "AppNavigation": AppNavigationCatalog;
+  "Bridge": BridgeCatalog;
   "ChatPage": ChatPageCatalog;
   "Checkout": CheckoutCatalog;
   "CommandPalette": CommandPaletteCatalog;

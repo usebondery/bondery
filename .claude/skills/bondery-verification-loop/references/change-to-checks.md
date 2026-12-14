@@ -116,6 +116,15 @@ When `apps/api/src/services/notifications/**` or `apps/api/src/lib/notifications
 
 Not in CI today — run locally when mobile changes.
 
+## `apps/bridge` (`@bondery/bridge`)
+
+| Trigger            | Commands                                                                         |
+| ------------------ | -------------------------------------------------------------------------------- |
+| UI TypeScript      | `pnpm --filter @bondery/bridge typecheck`, `pnpm --filter @bondery/bridge build` |
+| `src-tauri`        | `cargo fmt --check`, `cargo test -p bridge-core` (cwd `apps/bridge/src-tauri`)   |
+| Bridge JSON Schema | `pnpm run check:bridge-schemas`                                                  |
+| WebKitGTK present  | `cargo clippy --workspace -- -D warnings`                                        |
+
 ## `apps/chrome-extension` (`chrome-extension`)
 
 | Trigger                        | Commands                                                |

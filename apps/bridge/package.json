@@ -1,0 +1,43 @@
+{
+  "name": "@bondery/bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bondery Bridge desktop app",
+  "scripts": {
+    "build": "vite build",
+    "check:types": "node ../../scripts/dev/tsc-native.mjs --noEmit",
+    "dev": "tauri dev",
+    "tauri": "tauri",
+    "test": "vitest run && cargo test -p bridge-core --manifest-path src-tauri/Cargo.toml",
+    "typecheck": "node ../../scripts/dev/tsc-native.mjs --noEmit"
+  },
+  "dependencies": {
+    "@bondery/helpers": "workspace:*",
+    "@bondery/mantine-next": "workspace:*",
+    "@bondery/schemas": "workspace:*",
+    "@bondery/translations": "workspace:*",
+    "@mantine/core": "^9.6.3",
+    "@mantine/hooks": "^9.6.3",
+    "@tauri-apps/api": "^2.13.0",
+    "i18next": "^27.2.2",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-i18next": "^18.0.3"
+  },
+  "devDependencies": {
+    "@bondery/typescript-config": "workspace:*",
+    "@tauri-apps/cli": "2.13.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.1.2",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "@vitejs/plugin-react": "^6.0.4",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2",
+    "vitest": "^5.1.2"
+  }
+}
