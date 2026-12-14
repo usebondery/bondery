@@ -1,5 +1,5 @@
 /**
- * Generates per-platform namespace hook modules for webapp, mobile, and chrome-extension.
+ * Generates per-platform namespace hook modules for webapp, mobile, chrome-extension, and bridge.
  * Run after i18next-cli types: node scripts/generate-client-i18n-hooks.mjs
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ const manifest = JSON.parse(readFileSync(join(packageRoot, "../manifest.json"), 
 
 generateI18nCatalog();
 
-const PLATFORMS = ["web", "mobile", "extension"];
+const PLATFORMS = ["web", "mobile", "extension", "bridge"];
 
 function namespacesForPlatform(platform) {
   return Object.entries(manifest.namespaces)
@@ -172,6 +172,7 @@ function generateNamespacesUnion() {
     "export type WebNamespace = (typeof namespacesByPlatform.web)[number];",
     "export type MobileNamespace = (typeof namespacesByPlatform.mobile)[number];",
     "export type ExtensionNamespace = (typeof namespacesByPlatform.extension)[number];",
+    "export type BridgeNamespace = (typeof namespacesByPlatform.bridge)[number];",
     "export type Platform = keyof typeof namespacesByPlatform;",
     "",
   ];
@@ -218,6 +219,17 @@ writeFileSync(
     "extension",
     'import { createNamespaceHook } from "../createNamespaceHook";',
     "Extension",
+  ),
+);
+
+const bridgeGenDir = join(repoRoot, "apps/bridge/src/lib/i18n/generated");
+mkdirSync(bridgeGenDir, { recursive: true });
+writeFileSync(
+  join(bridgeGenDir, "hooks.ts"),
+  generateClientHooks(
+    "bridge",
+    'import { createNamespaceHook } from "../createNamespaceHook";',
+    "Bridge",
   ),
 );
 

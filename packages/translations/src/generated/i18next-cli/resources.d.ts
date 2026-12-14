@@ -2466,6 +2466,13 @@ export default interface Resources {
       "name": "Bondery"
     }
   },
+  "platform/bridge/Bridge": {
+    "Settings": {
+      "Title": "Settings",
+      "Version": "Version {version}",
+      "VersionUnavailable": "The version is unavailable."
+    }
+  },
   "platform/email/AccountDeletedEmail": {
     "body": "This confirms that your Bondery account and associated data in our systems have been deleted.",
     "feedback": "If you have feedback about Bondery or why you left, you can reply to this email. We read every message.",

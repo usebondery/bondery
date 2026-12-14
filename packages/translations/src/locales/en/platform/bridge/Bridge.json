@@ -1,0 +1,7 @@
+{
+  "Settings": {
+    "Title": "Settings",
+    "Version": "Version {version}",
+    "VersionUnavailable": "The version is unavailable."
+  }
+}

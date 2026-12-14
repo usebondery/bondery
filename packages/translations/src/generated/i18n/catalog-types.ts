@@ -95,6 +95,14 @@ export type AppNavigationCatalog = {
   Settings: string;
 };
 
+export type BridgeCatalog = {
+  Settings: {
+    Title: string;
+    Version: string;
+    VersionUnavailable: string;
+  };
+};
+
 export type ChatPageCatalog = {
   actionsButton: string;
   activity: {
@@ -3589,6 +3597,7 @@ export interface Catalog {
   "AccountDeletedEmail": AccountDeletedEmailCatalog;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalCatalog;
   "AppNavigation": AppNavigationCatalog;
+  "Bridge": BridgeCatalog;
   "ChatPage": ChatPageCatalog;
   "Checkout": CheckoutCatalog;
   "CommandPalette": CommandPaletteCatalog;

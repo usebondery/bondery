@@ -154,6 +154,7 @@ jobs:
         run: |
           status=0
           pnpm run check:contracts || status=1
+          pnpm run check:bridge-schemas || status=1
           pnpm run check:api-errors || status=1
           exit "$status"
 

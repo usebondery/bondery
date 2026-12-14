@@ -6,13 +6,13 @@ import {
 } from "@bondery/schemas/locale/supported-locale";
 import manifestJson from "../manifest.json" with { type: "json" };
 
-const UI_GROUP_PREFIXES = ["web.", "mobile.", "extension."] as const;
+const UI_GROUP_PREFIXES = ["web.", "mobile.", "extension.", "bridge."] as const;
 
 function isUiGroup(group: string): boolean {
   return UI_GROUP_PREFIXES.some((prefix) => group.startsWith(prefix));
 }
 
-export type Platform = "web" | "mobile" | "website" | "extension";
+export type Platform = "web" | "mobile" | "website" | "extension" | "bridge";
 
 export interface NamespaceEntry {
   /**

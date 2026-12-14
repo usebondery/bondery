@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "appVersion": {
+      "description": "Bridge semver running on this computer",
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "installId": {
+      "description": "Install id the Bridge generated once",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+      "type": "string"
+    },
+    "name": {
+      "description": "Computer name. The user can rename it.",
+      "maxLength": 80,
+      "minLength": 1,
+      "type": "string"
+    },
+    "platform": {
+      "description": "Operating system of this computer",
+      "enum": ["macos", "windows"],
+      "type": "string"
+    }
+  },
+  "required": ["appVersion", "installId", "name", "platform"],
+  "title": "BridgeRegisterDeviceRequest",
+  "type": "object"
+}

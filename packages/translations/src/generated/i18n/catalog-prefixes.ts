@@ -8,6 +8,8 @@ export type AddPeopleToGroupSelectionModalPrefix = never;
 
 export type AppNavigationPrefix = never;
 
+export type BridgePrefix = "Settings";
+
 export type ChatPagePrefix = "activity" | "SuggestedPrompts";
 
 export type CheckoutPrefix = never;
@@ -167,6 +169,7 @@ export interface NamespacePrefixes {
   "AccountDeletedEmail": AccountDeletedEmailPrefix;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalPrefix;
   "AppNavigation": AppNavigationPrefix;
+  "Bridge": BridgePrefix;
   "ChatPage": ChatPagePrefix;
   "Checkout": CheckoutPrefix;
   "CommandPalette": CommandPalettePrefix;

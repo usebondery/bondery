@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "device": {
+      "additionalProperties": false,
+      "description": "Registered computer",
+      "properties": {
+        "appVersion": {
+          "description": "Bridge semver running on this computer",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "description": "Device identifier",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "installId": {
+          "description": "Install id the Bridge generated once",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "lastSeenAt": {
+          "description": "Last heartbeat from this computer",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Computer name. The user can rename it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "platform": {
+          "description": "Operating system of this computer",
+          "enum": ["macos", "windows"],
+          "type": "string"
+        },
+        "signedOutAt": {
+          "anyOf": [
+            {
+              "description": "Creation time as ISO 8601 with timezone offset",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Time this computer was signed out. Null while it is active."
+        }
+      },
+      "required": [
+        "appVersion",
+        "id",
+        "installId",
+        "lastSeenAt",
+        "name",
+        "platform",
+        "signedOutAt"
+      ],
+      "type": "object"
+    }
+  },
+  "required": ["device"],
+  "title": "BridgeRegisterDeviceResponse",
+  "type": "object"
+}

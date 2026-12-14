@@ -25,6 +25,17 @@ describe("planChecks", () => {
     assert.ok(!names(["apps/api/src/main.ts"]).includes("i18n"));
   });
 
+  it("checks Bridge schemas and Rust when those paths change", () => {
+    assert.ok(names(["packages/schemas/src/bridge/manifest.ts"]).includes("bridge-schemas"));
+    assert.ok(
+      names(["apps/bridge/src-tauri/schemas/bridge-manifest.json"]).includes("bridge-schemas"),
+    );
+    assert.ok(names(["scripts/pkg/export-bridge-json-schema.mjs"]).includes("bridge-schemas"));
+    assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-schemas"));
+    assert.ok(names(["apps/bridge/src-tauri/src/lib.rs"]).includes("bridge-rust"));
+    assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-rust"));
+  });
+
   it("checks the doc link registry when it or its generator changes", () => {
     assert.ok(names(["packages/helpers/src/docs/doc-links.generated.ts"]).includes("docs"));
     assert.ok(names(["scripts/pkg/generate-doc-links.mjs"]).includes("docs"));

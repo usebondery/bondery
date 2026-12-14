@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "Settings window. It may call the typed commands only.",
+  "identifier": "ui",
+  "permissions": ["core:default", "allow-app-info"],
+  "windows": ["settings"]
+}

@@ -1,0 +1,7 @@
+{
+  "Settings": {
+    "Title": "Beállítások",
+    "Version": "Verzió: {version}",
+    "VersionUnavailable": "A verzió nem érhető el."
+  }
+}
