@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { BRIDGE_OAUTH_CLIENT_ID } from "@bondery/helpers/env/oauth-client-ids";
 import {
   isFirstPartyOAuthClient,
   readOAuthPublicClientName,
@@ -8,12 +9,17 @@ import {
   resolveThirdPartyConsentClientDisplay,
 } from "./oauth-consent-client.js";
 
+const clients = {
+  bridge: BRIDGE_OAUTH_CLIENT_ID,
+  extension: "ext-id",
+  webapp: "webapp-id",
+};
+
 describe("resolveFirstPartyConsentClientName", () => {
   const names = {
-    chromeExtensionClientId: "ext-id",
+    ...clients,
     chromeExtensionName: "Bondery Chrome Extension",
     unknownName: "Unknown application",
-    webappClientId: "webapp-id",
     webappName: "Bondery",
   };
 
@@ -38,12 +44,11 @@ describe("resolveFirstPartyConsentClientName", () => {
 });
 
 describe("isFirstPartyOAuthClient", () => {
-  const ids = { chromeExtensionClientId: "ext-id", webappClientId: "webapp-id" };
-
-  it("matches only the provisioned first-party client ids", () => {
-    assert.equal(isFirstPartyOAuthClient("webapp-id", ids), true);
-    assert.equal(isFirstPartyOAuthClient("ext-id", ids), true);
-    assert.equal(isFirstPartyOAuthClient("opaque-assistant-id", ids), false);
+  it("matches the webapp, the extension, and the Bridge", () => {
+    assert.equal(isFirstPartyOAuthClient("webapp-id", clients), true);
+    assert.equal(isFirstPartyOAuthClient("ext-id", clients), true);
+    assert.equal(isFirstPartyOAuthClient(BRIDGE_OAUTH_CLIENT_ID, clients), true);
+    assert.equal(isFirstPartyOAuthClient("opaque-assistant-id", clients), false);
   });
 });
 

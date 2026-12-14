@@ -1,6 +1,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
+import type { FirstPartyOAuthClients } from "@bondery/helpers/env/oauth-client-ids";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
 import {
   DescribedSelect,
@@ -102,8 +103,7 @@ async function fetchOAuthPublicClientName(
 }
 
 type OAuthConsentClientProps = {
-  chromeExtensionClientId: string;
-  webappClientId: string;
+  firstPartyClients: FirstPartyOAuthClients;
 };
 
 /**
@@ -111,10 +111,7 @@ type OAuthConsentClientProps = {
  *
  * The AS redirects here with a signed `oauth_query` continuation on the URL.
  */
-export function OAuthConsentClient({
-  chromeExtensionClientId,
-  webappClientId,
-}: OAuthConsentClientProps) {
+export function OAuthConsentClient({ firstPartyClients }: OAuthConsentClientProps) {
   const t = useOAuthConsentTranslations();
   const searchParams = useSearchParams();
   const runtimeConfig = useWebappRuntimeConfig();
@@ -184,14 +181,13 @@ export function OAuthConsentClient({
 
       const requestScopes = splitScopes(request.scope);
       const isMcp = requestScopes.includes("mcp:read") || requestScopes.includes("mcp:write");
-      const firstPartyIds = { chromeExtensionClientId, webappClientId };
       const isLoopback = redirectUriIsLoopback(request.redirectUri);
 
-      if (isFirstPartyOAuthClient(request.clientId, firstPartyIds)) {
+      if (isFirstPartyOAuthClient(request.clientId, firstPartyClients)) {
         setAuthDetails({
           client: {
             name: resolveFirstPartyConsentClientName(request.clientId, {
-              ...firstPartyIds,
+              ...firstPartyClients,
               chromeExtensionName: t("ChromeExtensionClientName"),
               unknownName: t("UnknownClientName"),
               webappName: t("WebappClientName"),

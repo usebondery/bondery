@@ -1,0 +1,194 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { LINKEDIN_HANDLE_MAX_LENGTH } from "./linkedin.js";
+import {
+  BRIDGE_DISCOVER_CONNECTIONS_MAX,
+  BRIDGE_DISPLAY_NAME_MAX_LENGTH,
+  BRIDGE_ERROR_MESSAGE_MAX_LENGTH,
+  BRIDGE_PROTOCOL_ERROR_CODES,
+  BRIDGE_RECENT_URN_MAX_LENGTH,
+  BRIDGE_RECENT_URNS_MAX,
+  BRIDGE_REQUEST_ID_MAX_LENGTH,
+  bridgeDispatchSchema,
+  bridgeReplySchema,
+} from "./protocol.js";
+
+const RUN_ID = "33333333-3333-4333-8333-333333333333";
+const REQUEST_ID = "req-1";
+
+function envelope(op: "baseline" | "discover" | "enrich" | "session", args: unknown) {
+  return { args, op, requestId: REQUEST_ID, runId: RUN_ID, v: 1 as const };
+}
+
+describe("bridge protocol schemas", () => {
+  it("accepts each dispatch op", () => {
+    assert.equal(bridgeDispatchSchema.parse(envelope("session", {})).op, "session");
+    assert.equal(bridgeDispatchSchema.parse(envelope("baseline", {})).op, "baseline");
+    assert.equal(
+      bridgeDispatchSchema.parse(
+        envelope("discover", {
+          recentUrns: ["urn:li:fsd_connection:1"],
+          watermarkMs: 1_700_000_000_000,
+        }),
+      ).op,
+      "discover",
+    );
+    assert.equal(
+      bridgeDispatchSchema.parse(envelope("enrich", { handle: "ada-lovelace" })).op,
+      "enrich",
+    );
+  });
+
+  it("rejects an unknown op", () => {
+    assert.equal(
+      bridgeDispatchSchema.safeParse(envelope("refresh" as "session", {})).success,
+      false,
+    );
+  });
+
+  it("accepts one success result per op and an error reply", () => {
+    const base = { requestId: REQUEST_ID, runId: RUN_ID, v: 1 as const };
+    assert.equal(
+      bridgeReplySchema.parse({
+        ...base,
+        ok: true,
+        result: { displayName: "Ada Lovelace", status: "signed_in" },
+      }).ok,
+      true,
+    );
+    assert.equal(
+      bridgeReplySchema.parse({
+        ...base,
+        ok: true,
+        result: { recentUrns: [], watermarkMs: null },
+      }).ok,
+      true,
+    );
+    assert.equal(
+      bridgeReplySchema.parse({
+        ...base,
+        ok: true,
+        result: { connections: [], stoppedBecause: "watermark" },
+      }).ok,
+      true,
+    );
+    assert.equal(
+      bridgeReplySchema.parse({
+        ...base,
+        ok: true,
+        result: {
+          completeness: 1,
+          sections: {
+            bio: "ok",
+            education: "empty",
+            identity: "ok",
+            location: "empty",
+            workHistory: "ok",
+          },
+        },
+      }).ok,
+      true,
+    );
+    for (const code of BRIDGE_PROTOCOL_ERROR_CODES) {
+      const reply = bridgeReplySchema.parse({
+        ...base,
+        error: { code, message: "Stopped." },
+        ok: false,
+      });
+      assert.equal(reply.ok, false);
+    }
+  });
+
+  it("rejects an unknown error code", () => {
+    assert.equal(
+      bridgeReplySchema.safeParse({
+        error: { code: "nope", message: "Stopped." },
+        ok: false,
+        requestId: REQUEST_ID,
+        runId: RUN_ID,
+        v: 1,
+      }).success,
+      false,
+    );
+  });
+});
+
+function connection(handle = "ada") {
+  return {
+    connectedAt: "2026-12-14T12:00:00.000Z",
+    firstName: "Ada",
+    handle,
+    headline: null,
+    lastName: "Lovelace",
+    photoUrl: null,
+  };
+}
+
+describe("bridge protocol field limits", () => {
+  it("rejects strings past their maximum", () => {
+    const base = { requestId: REQUEST_ID, runId: RUN_ID, v: 1 as const };
+    assert.equal(
+      bridgeDispatchSchema.safeParse({
+        ...envelope("session", {}),
+        requestId: "r".repeat(BRIDGE_REQUEST_ID_MAX_LENGTH + 1),
+      }).success,
+      false,
+    );
+    assert.equal(
+      bridgeReplySchema.safeParse({
+        ...base,
+        error: { code: "timeout", message: "m".repeat(BRIDGE_ERROR_MESSAGE_MAX_LENGTH + 1) },
+        ok: false,
+      }).success,
+      false,
+    );
+    assert.equal(
+      bridgeDispatchSchema.safeParse(
+        envelope("discover", {
+          recentUrns: ["u".repeat(BRIDGE_RECENT_URN_MAX_LENGTH + 1)],
+          watermarkMs: null,
+        }),
+      ).success,
+      false,
+    );
+    assert.equal(
+      bridgeReplySchema.safeParse({
+        ...base,
+        ok: true,
+        result: {
+          displayName: "n".repeat(BRIDGE_DISPLAY_NAME_MAX_LENGTH + 1),
+          status: "signed_in",
+        },
+      }).success,
+      false,
+    );
+    assert.equal(
+      bridgeDispatchSchema.safeParse(
+        envelope("enrich", { handle: "h".repeat(LINKEDIN_HANDLE_MAX_LENGTH + 1) }),
+      ).success,
+      false,
+    );
+  });
+
+  it("rejects discover lists past their maximum", () => {
+    const urns = Array.from({ length: BRIDGE_RECENT_URNS_MAX + 1 }, (_, index) => `urn:${index}`);
+    assert.equal(
+      bridgeDispatchSchema.safeParse(envelope("discover", { recentUrns: urns, watermarkMs: null }))
+        .success,
+      false,
+    );
+    const connections = Array.from({ length: BRIDGE_DISCOVER_CONNECTIONS_MAX + 1 }, () =>
+      connection(),
+    );
+    assert.equal(
+      bridgeReplySchema.safeParse({
+        ok: true,
+        requestId: REQUEST_ID,
+        result: { connections, stoppedBecause: "page_cap" },
+        runId: RUN_ID,
+        v: 1,
+      }).success,
+      false,
+    );
+  });
+});

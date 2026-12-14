@@ -24,6 +24,12 @@
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
+    "./bridge": {
+      "default": "./dist/bridge/index.js",
+      "import": "./dist/bridge/index.js",
+      "node": "./dist/bridge/index.js",
+      "types": "./src/bridge/index.ts"
+    },
     "./constants": {
       "default": "./dist/constants/index.js",
       "import": "./dist/constants/index.js",
@@ -293,6 +299,42 @@
       "import": "./dist/sync/ws/index.js",
       "node": "./dist/sync/ws/index.js",
       "types": "./src/sync/ws/index.ts"
+    },
+    "./bridge/connector-status": {
+      "default": "./dist/bridge/connector-status.js",
+      "import": "./dist/bridge/connector-status.js",
+      "node": "./dist/bridge/connector-status.js",
+      "types": "./src/bridge/connector-status.ts"
+    },
+    "./bridge/device": {
+      "default": "./dist/bridge/device.js",
+      "import": "./dist/bridge/device.js",
+      "node": "./dist/bridge/device.js",
+      "types": "./src/bridge/device.ts"
+    },
+    "./bridge/linkedin": {
+      "default": "./dist/bridge/linkedin.js",
+      "import": "./dist/bridge/linkedin.js",
+      "node": "./dist/bridge/linkedin.js",
+      "types": "./src/bridge/linkedin.ts"
+    },
+    "./bridge/manifest": {
+      "default": "./dist/bridge/manifest.js",
+      "import": "./dist/bridge/manifest.js",
+      "node": "./dist/bridge/manifest.js",
+      "types": "./src/bridge/manifest.ts"
+    },
+    "./bridge/protocol": {
+      "default": "./dist/bridge/protocol.js",
+      "import": "./dist/bridge/protocol.js",
+      "node": "./dist/bridge/protocol.js",
+      "types": "./src/bridge/protocol.ts"
+    },
+    "./bridge/run": {
+      "default": "./dist/bridge/run.js",
+      "import": "./dist/bridge/run.js",
+      "node": "./dist/bridge/run.js",
+      "types": "./src/bridge/run.ts"
     },
     "./constants/dev-ports": {
       "default": "./dist/constants/dev-ports.js",

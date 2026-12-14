@@ -1111,6 +1111,9 @@ importers:
       '@bondery/helpers':
         specifier: workspace:*
         version: link:../helpers
+      '@bondery/schemas':
+        specifier: workspace:*
+        version: link:../schemas
     devDependencies:
       '@bondery/typescript-config':
         specifier: workspace:*

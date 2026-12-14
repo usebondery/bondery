@@ -238,7 +238,7 @@ export function createBonderyAuth() {
         // (GET `/oauth2/public-client` still requires a session cookie).
         allowPublicClientPrelogin: true,
         allowUnauthenticatedClientRegistration: false,
-        // First-party REST clients only (webapp BFF + Chrome extension).
+        // First-party REST clients (webapp BFF, Chrome extension, Bridge).
         cachedTrustedClients: resolveTrustedOAuthClientIds(),
         clientRegistrationAllowedResources: resolveMcpResourceIdentifiers(),
         clientRegistrationAllowedScopes: [...MCP_OAUTH_SCOPES],

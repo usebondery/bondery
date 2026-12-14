@@ -1,3 +1,5 @@
+import type { FirstPartyOAuthClients } from "@bondery/helpers/env/oauth-client-ids";
+
 export function isOAuthClientMetadataUrl(clientId: string): boolean {
   try {
     const url = new URL(clientId);
@@ -25,29 +27,34 @@ export function redirectUriIsLoopback(redirectUri: string): boolean {
 
 export function isFirstPartyOAuthClient(
   clientId: string,
-  options: { chromeExtensionClientId: string; webappClientId: string },
+  clients: FirstPartyOAuthClients,
 ): boolean {
-  if (options.webappClientId && clientId === options.webappClientId) {
+  if (clients.webapp.length > 0 && clientId === clients.webapp) {
     return true;
   }
-  return Boolean(options.chromeExtensionClientId && clientId === options.chromeExtensionClientId);
+  if (clients.extension.length > 0 && clientId === clients.extension) {
+    return true;
+  }
+  return clientId === clients.bridge;
 }
 
 export function resolveFirstPartyConsentClientName(
   clientId: string,
-  options: {
-    chromeExtensionClientId: string;
+  options: FirstPartyOAuthClients & {
+    bridgeName?: string;
     chromeExtensionName: string;
     unknownName: string;
-    webappClientId: string;
     webappName: string;
   },
 ): string {
-  if (options.webappClientId && clientId === options.webappClientId) {
+  if (options.webapp.length > 0 && clientId === options.webapp) {
     return options.webappName;
   }
-  if (options.chromeExtensionClientId && clientId === options.chromeExtensionClientId) {
+  if (options.extension.length > 0 && clientId === options.extension) {
     return options.chromeExtensionName;
+  }
+  if (options.bridgeName && clientId === options.bridge) {
+    return options.bridgeName;
   }
   return options.unknownName;
 }

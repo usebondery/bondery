@@ -101,7 +101,4 @@ checkEnvVariables({
   requiredVars: fromModule,
 });
 
-assertDistinctFirstPartyOAuthClientIds(
-  process.env["BONDERY_PUBLIC_OAUTH_CLIENT_ID"],
-  process.env["BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID"],
-);
+assertDistinctFirstPartyOAuthClientIds();

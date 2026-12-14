@@ -48,6 +48,7 @@
   "type": "module",
   "version": "1.11.5",
   "dependencies": {
-    "@bondery/helpers": "workspace:*"
+    "@bondery/helpers": "workspace:*",
+    "@bondery/schemas": "workspace:*"
   }
 }
