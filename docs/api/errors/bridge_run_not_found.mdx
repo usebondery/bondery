@@ -1,0 +1,34 @@
+---
+title: bridge_run_not_found
+description: No run with this id belongs to this user and the computer in X-Bondery-Bridge-Device. Use a run id returned by POST /bridge/runs for that computer.
+last_updated: 2026-12-14
+---
+
+## When this happens
+
+`PATCH /bridge/runs/{id}` did not find a run for this user and the computer in `X-Bondery-Bridge-Device`.
+
+A run that belongs to another user or another computer returns the same status.
+
+## What your integration should do
+
+Use a run id from `POST /bridge/runs` for this computer. Do not reuse a run id from a different computer.
+
+## What end users should see
+
+This failure is for the desktop app. Product UI should not show the API message.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `not_found_error` |
+| **HTTP status** | 404 |
+| **code** | `bridge_run_not_found` |
+| **doc_url** | `/docs/api/errors/bridge_run_not_found` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/bridge/runs.ts`

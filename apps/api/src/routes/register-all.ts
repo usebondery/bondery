@@ -19,6 +19,7 @@ import {
   openApiAreaRoutes,
   sessionRoutes,
 } from "../lib/platform/route-areas.js";
+import { bridgeDeviceRoutes } from "./bridge/index.js";
 import { chatRoutes } from "./chat/index.js";
 import { chatSessionRoutes } from "./chat/sessions.js";
 import { contactIntegrationRoutes } from "./contacts/index.js";
@@ -127,6 +128,7 @@ const ROUTE_MOUNTS: RouteMount[] = [
   { area: "mcp", plugin: mcpRoutes, prefix: API_ROUTES.MCP },
   { area: "composite", plugin: syncRoutes, prefix: API_ROUTES.SYNC },
   { area: "session", plugin: extensionRoutes, prefix: API_ROUTES.EXTENSION },
+  { area: "bridge", plugin: bridgeDeviceRoutes, prefix: API_ROUTES.BRIDGE },
   { area: "session", plugin: chatRoutes, prefix: API_ROUTES.CHAT },
   { area: "session", plugin: chatSessionRoutes, prefix: API_ROUTES.CHAT_SESSIONS },
   { area: "session", plugin: subscriptionRoutes, prefix: API_ROUTES.SUBSCRIPTIONS },

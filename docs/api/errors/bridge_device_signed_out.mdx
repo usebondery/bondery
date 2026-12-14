@@ -1,0 +1,34 @@
+---
+title: bridge_device_signed_out
+description: The computer named by X-Bondery-Bridge-Device has an ended session. Start a new Bridge session, then call POST /bridge/devices with the same install id.
+last_updated: 2026-12-14
+---
+
+## When this happens
+
+The computer in `X-Bondery-Bridge-Device` belongs to this user and its session has ended.
+
+The Bridge shell returns this status before the access token expires.
+
+## What your integration should do
+
+Start a new Bridge session. Call `POST /bridge/devices` with the same install id. That call clears the ended session when the token family is new.
+
+## What end users should see
+
+The desktop app shows the signed-out state. Product UI should not show the API message.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `authentication_error` |
+| **HTTP status** | 401 |
+| **code** | `bridge_device_signed_out` |
+| **doc_url** | `/docs/api/errors/bridge_device_signed_out` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/bridge/device-header.ts`

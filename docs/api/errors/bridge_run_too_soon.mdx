@@ -1,0 +1,36 @@
+---
+title: bridge_run_too_soon
+description: A run for this user and connector is still active, or the last run started less than 20 hours ago. Read details.nextAllowedAt and retry after that time.
+last_updated: 2026-12-14
+---
+
+## When this happens
+
+`POST /bridge/runs` refused a new run. Another run for this user and connector is still running, or the last run that was not abandoned started less than 20 hours ago.
+
+The window covers every computer for that user.
+
+## What your integration should do
+
+Read `error.details.nextAllowedAt`. Call `POST /bridge/runs` after that time. `lastRunDeviceName` names the computer that holds the window.
+
+## What end users should see
+
+The desktop app shows the next sync time from `nextAllowedAt`. Product UI should not show the API message.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `conflict_error` |
+| **HTTP status** | 409 |
+| **code** | `bridge_run_too_soon` |
+| **doc_url** | `/docs/api/errors/bridge_run_too_soon` |
+
+`error.details` contains `lastRunStartedAt`, `lastRunDeviceName`, and `nextAllowedAt`.
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/bridge/runs.ts`

@@ -26,7 +26,16 @@ const AGENT_RECOVERY_HINTS: Partial<Record<ApiErrorCode, string>> = {
     "Check the argument names and types against the tool input schema, then retry the call.",
   bridge_client_forbidden:
     "Call this route with an access token for the Bondery Bridge client bondery-bridge.",
+  bridge_device_required:
+    "Call POST /bridge/devices, then send the returned device id in the X-Bondery-Bridge-Device header.",
+  bridge_device_signed_out:
+    "Start a new Bridge session, then call POST /bridge/devices with the same installId.",
   bridge_outdated: "Ask the user to update Bondery Bridge, then retry the call.",
+  bridge_run_not_found:
+    "Use a run id from POST /bridge/runs for the device in X-Bondery-Bridge-Device.",
+  bridge_run_not_running:
+    "This run is closed. Call POST /bridge/runs when the next run is allowed.",
+  bridge_run_too_soon: "Read error.details.nextAllowedAt. Call POST /bridge/runs after that time.",
   chat_quota_exceeded:
     "Tell the user the chat quota is used up for now. Do not retry until the quota resets.",
   contact_delete_self_forbidden:

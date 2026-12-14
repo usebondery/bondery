@@ -323,7 +323,23 @@ describe("bridge route auth", () => {
     const sessionToken = await createNativeSession(user.id);
     const port = randomInt(1024, 65_535);
     const bridgeToken = await issueBridgeToken(app, sessionToken, port);
-    const deviceId = "018f6c8a-6c3e-7b2a-9c1d-4e5f60718293";
+    const registered = await app.inject({
+      headers: {
+        authorization: `Bearer ${bridgeToken}`,
+        "content-type": "application/json",
+        "x-bondery-bridge-version": MIN_BRIDGE_VERSION,
+      },
+      method: "POST",
+      payload: {
+        appVersion: MIN_BRIDGE_VERSION,
+        installId: "018f6c8a-6c3e-7b2a-9c1d-4e5f60718294",
+        name: "Probe Mac",
+        platform: "macos",
+      },
+      url: "/bridge/devices",
+    });
+    assert.equal(registered.statusCode, 201, registered.body);
+    const deviceId = (registered.json() as { device: { id: string } }).device.id;
 
     const accepted = await app.inject({
       headers: {
@@ -345,8 +361,11 @@ describe("bridge route auth", () => {
       method: "GET",
       url: PROBE_URL,
     });
-    assert.equal(withoutDevice.statusCode, 200, withoutDevice.body);
-    assert.deepEqual(withoutDevice.json(), { clientId: BRIDGE_OAUTH_CLIENT_ID, deviceId: null });
+    assert.equal(withoutDevice.statusCode, 401, withoutDevice.body);
+    assert.equal(
+      (withoutDevice.json() as { error: { code: string } }).error.code,
+      "bridge_device_required",
+    );
 
     const webappToken = await issueWebappToken(app, sessionToken);
     const rejected = await app.inject({

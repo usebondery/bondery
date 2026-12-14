@@ -1,14 +1,18 @@
 /**
- * Bridge area guard: OAuth JWT, Bridge client id, version floor, device header.
+ * Bridge area guard: OAuth JWT, Bridge client id, version floor, device binding.
  */
 
+import { API_ROUTES } from "@bondery/helpers";
 import { BRIDGE_OAUTH_CLIENT_ID } from "@bondery/helpers/env/oauth-client-ids";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { BEARER_PREFIX, isJwtShapedToken } from "../auth/bearer-token-format.js";
+import type { ResolvedAuthUser } from "../platform/auth/resolve-request-auth.js";
 import { resolveOAuthBearerUser } from "../platform/auth/resolve-request-auth.js";
 import { forbidden, unauthorized } from "../platform/errors/http-errors.js";
-import { rememberBridgeDeviceHeader } from "./device-header.js";
+import { bindBridgeDevice } from "./device-header.js";
 import { rejectOutdatedBridge } from "./version-check.js";
+
+const DEVICE_REGISTRATION_PATH = `${API_ROUTES.BRIDGE}/devices`;
 
 function extractBearerToken(request: FastifyRequest): string | undefined {
   const authHeader = request.headers.authorization;
@@ -18,11 +22,21 @@ function extractBearerToken(request: FastifyRequest): string | undefined {
   return authHeader.slice(BEARER_PREFIX.length).trim() || undefined;
 }
 
-function applyBridgeAuth(
+function requestPath(request: FastifyRequest): string {
+  const path = request.url.split("?")[0] ?? request.url;
+  return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+}
+
+/** Registration creates the computer, so it is the one Bridge route with no device yet. */
+function isBridgeDeviceRegistration(request: FastifyRequest): boolean {
+  return request.method === "POST" && requestPath(request) === DEVICE_REGISTRATION_PATH;
+}
+
+async function applyBridgeAuth(
   request: FastifyRequest,
   reply: FastifyReply,
-  user: NonNullable<FastifyRequest["authUser"]>,
-): FastifyReply | undefined {
+  user: ResolvedAuthUser,
+): Promise<FastifyReply | undefined> {
   if (user.clientId !== BRIDGE_OAUTH_CLIENT_ID) {
     throw forbidden("This route accepts only the Bondery Bridge client", "bridge_client_forbidden");
   }
@@ -35,13 +49,15 @@ function applyBridgeAuth(
     return rejected;
   }
 
-  rememberBridgeDeviceHeader(request);
+  if (!isBridgeDeviceRegistration(request)) {
+    await bindBridgeDevice(request);
+  }
   return undefined;
 }
 
 /**
  * Rejects the request when it is not a Bridge access token at an accepted version.
- * Stores `X-Bondery-Bridge-Device` when that header is present.
+ * Except on `POST /bridge/devices`, the device header must name this user's active computer.
  */
 export async function enforceBridgeRequest(
   request: FastifyRequest,

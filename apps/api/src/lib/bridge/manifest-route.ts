@@ -1,7 +1,7 @@
 /**
  * Public Bridge discovery. Not a health probe.
  * `linkedinConnectionSync` is the operator stop switch. It stays false until
- * the device routes and the run routes are registered.
+ * run ingestion exists. Device routes and the run lease do not flip it.
  */
 
 import { MIN_BRIDGE_VERSION } from "@bondery/helpers";

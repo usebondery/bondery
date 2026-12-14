@@ -22,8 +22,12 @@ export function notFound(message: string, code: ApiErrorCode): DomainError {
   return new DomainError(message, 404, code);
 }
 
-export function conflict(message: string, code: ApiErrorCode): DomainError {
-  return new DomainError(message, 409, code);
+export function conflict(
+  message: string,
+  code: ApiErrorCode,
+  details?: Record<string, unknown>,
+): DomainError {
+  return new DomainError(message, 409, code, undefined, details);
 }
 
 export function internal(code: ApiErrorCode, cause?: unknown): DomainError {

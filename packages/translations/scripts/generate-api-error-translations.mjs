@@ -18,6 +18,11 @@ function userFacingMessage(code, template, locale, existing) {
   const messages = {
     cs: {
       auth_required: "Pro pokračování se prosím přihlaste.",
+      bridge_device_required: "Před synchronizací zaregistrujte tento počítač.",
+      bridge_device_signed_out: "Tento počítač byl odhlášen z Bondery.",
+      bridge_run_not_found: "Tento běh synchronizace se nepodařilo najít.",
+      bridge_run_not_running: "Tento běh synchronizace už skončil.",
+      bridge_run_too_soon: "Synchronizace už proběhla. Další může začít později.",
       conflict: "Tato akce je v konfliktu s existujícími daty.",
       contact_not_found: "Tento kontakt se nepodařilo najít.",
       export_failed_to_generate: "Váš export se nepodařilo vytvořit. Zkuste to znovu.",
@@ -35,6 +40,12 @@ function userFacingMessage(code, template, locale, existing) {
     },
     de: {
       auth_required: "Bitte melden Sie sich an, um fortzufahren.",
+      bridge_device_required:
+        "Registrieren Sie diesen Computer, bevor die Synchronisierung startet.",
+      bridge_device_signed_out: "Dieser Computer wurde von Bondery abgemeldet.",
+      bridge_run_not_found: "Dieser Synchronisierungslauf wurde nicht gefunden.",
+      bridge_run_not_running: "Dieser Synchronisierungslauf ist bereits beendet.",
+      bridge_run_too_soon: "Eine Synchronisierung lief bereits. Die nächste kann später starten.",
       conflict: "Diese Aktion steht im Konflikt mit vorhandenen Daten.",
       contact_not_found: "Dieser Kontakt wurde nicht gefunden.",
       export_failed_to_generate: "Dein Export wurde nicht erstellt. Versuche es erneut.",
@@ -55,6 +66,11 @@ function userFacingMessage(code, template, locale, existing) {
     },
     en: {
       auth_required: "Please sign in to continue.",
+      bridge_device_required: "Register this computer before syncing.",
+      bridge_device_signed_out: "This computer was signed out of Bondery.",
+      bridge_run_not_found: "This sync run could not be found.",
+      bridge_run_not_running: "This sync run is already finished.",
+      bridge_run_too_soon: "A sync already ran. The next one can start later.",
       conflict: "That action conflicts with existing data.",
       contact_not_found: "This contact could not be found.",
       export_failed_to_generate: "Your export wasn't created. Try again.",
@@ -98,6 +114,10 @@ for (const locale of locales) {
       json.errors.api[code],
     );
   }
+
+  json.errors.api = Object.fromEntries(
+    Object.entries(json.errors.api).sort(([left], [right]) => left.localeCompare(right)),
+  );
 
   writeFileSync(path, `${JSON.stringify(json, null, 2)}\n`, "utf8");
   console.log(`updated ${path} (${Object.keys(json.errors.api).length} api error keys)`);

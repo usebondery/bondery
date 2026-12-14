@@ -19,6 +19,11 @@ type ResolvedAuthUser = {
   clientId: string | null;
   email: string;
   id: string;
+  /**
+   * OAuth session id (`sid`) for a resource JWT.
+   * Null for a cookie or opaque session. Bridge grant binding uses this value.
+   */
+  sessionId: string | null;
 };
 
 function extractBearerToken(request: FastifyRequest): string | undefined {
@@ -33,6 +38,7 @@ function extractBearerToken(request: FastifyRequest): string | undefined {
 async function loadAuthUser(
   userId: string,
   clientId: string | null,
+  sessionId: string | null,
 ): Promise<ResolvedAuthUser | null> {
   const user = await prisma.user.findUnique({
     select: { email: true, id: true },
@@ -43,7 +49,12 @@ async function loadAuthUser(
     return null;
   }
 
-  return { clientId, email: user.email, id: user.id };
+  return { clientId, email: user.email, id: user.id, sessionId };
+}
+
+function sessionIdFromPayload(payload: JWTPayload): string | null {
+  const { sid } = payload;
+  return typeof sid === "string" && sid.length > 0 ? sid : null;
 }
 
 function oauthClientIdFromPayload(payload: JWTPayload): string | null {
@@ -96,7 +107,7 @@ export async function resolveOAuthBearerUser(token: string): Promise<ResolvedAut
     return null;
   }
 
-  return loadAuthUser(userId, oauthClientIdFromPayload(payload));
+  return loadAuthUser(userId, oauthClientIdFromPayload(payload), sessionIdFromPayload(payload));
 }
 
 /**
@@ -114,6 +125,7 @@ export async function resolveBetterAuthSessionUser(
     clientId: null,
     email: session.user.email,
     id: session.user.id,
+    sessionId: null,
   };
 }
 
