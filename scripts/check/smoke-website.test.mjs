@@ -158,6 +158,8 @@ describe("findScriptsWithoutNonce", () => {
       ].join(""),
     );
     assert.deepEqual(
+      // Local fixture HTML, not a page body. Semgrep treats `html` plus `<script>` as XSS.
+      // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag
       findScriptsWithoutNonce(html, CSP_WITH_NONCE).map(({ excerpt }) => excerpt.slice(0, 24)),
       ['<script type="module">im', '<script type="text/javas'],
     );
