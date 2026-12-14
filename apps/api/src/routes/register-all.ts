@@ -6,11 +6,13 @@
 
 import { API_ROUTES } from "@bondery/helpers";
 import { registerOAuthProvidersRoutes } from "../lib/auth/oauth-providers-routes.js";
+import { registerBridgeManifestRoute } from "../lib/bridge/manifest-route.js";
 import { registerDocsRedirectRoutes } from "../lib/docs/redirect-routes.js";
 import { registerHealthRoutes } from "../lib/health/routes.js";
 import { registerMobileManifestRoute } from "../lib/mobile/manifest-route.js";
 import type { AppFastifyInstance, AppRoutePlugin } from "../lib/platform/fastify-types.js";
 import {
+  bridgeRoutes,
   integrationRoutes,
   internalRoutes,
   nativeSessionRoutes,
@@ -55,6 +57,7 @@ type RouteMountArea =
   | "integration"
   | "session"
   | "nativeSession"
+  | "bridge"
   | "internal"
   | "publicInternal"
   | "webhook"
@@ -68,6 +71,8 @@ type RouteMount = {
 };
 
 const SHELLS: Record<RouteMountArea, (plugin: AppRoutePlugin) => AppRoutePlugin> = {
+  /** OAuth JWT for the Bridge client, plus the version floor and device header. */
+  bridge: bridgeRoutes,
   /** Plugin composes sub-shells internally (e.g. sync HTTP vs WS ticket auth). */
   composite: (plugin) => plugin,
   integration: integrationRoutes,
@@ -139,6 +144,7 @@ const ROUTE_MOUNTS: RouteMount[] = [
 export async function registerAllRoutes(fastify: AppFastifyInstance): Promise<void> {
   registerHealthRoutes(fastify);
   registerMobileManifestRoute(fastify);
+  registerBridgeManifestRoute(fastify);
   registerDocsRedirectRoutes(fastify);
   registerOAuthProvidersRoutes(fastify);
 

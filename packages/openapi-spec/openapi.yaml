@@ -1887,6 +1887,266 @@ paths:
                   type: service_unavailable_error
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /bridge/manifest:
+    get:
+      summary: Fetch the Bridge manifest
+      tags:
+        - Bridge
+      description: Public Bondery Bridge configuration. `minBridgeVersion` is the HTTP 426 floor. `downloads` is empty until a
+        Bridge release is published. Not a health probe — use `GET /health/live` for liveness.
+      responses:
+        "200":
+          description: Bridge manifest
+          content:
+            application/json:
+              example:
+                apiBaseUrl: https://api.usebondery.com
+                capabilities:
+                  linkedinConnectionSync: false
+                downloads: []
+                minBridgeVersion: 0.1.0
+                oauth:
+                  authorizationEndpoint: https://api.usebondery.com/auth/oauth2/authorize
+                  clientId: bondery-bridge
+                  issuer: https://api.usebondery.com/auth
+                  revocationEndpoint: https://api.usebondery.com/auth/oauth2/revoke
+                  scopes:
+                    - openid
+                    - profile
+                    - email
+                    - offline_access
+                    - api:access
+                  tokenEndpoint: https://api.usebondery.com/auth/oauth2/token
+              schema:
+                type: object
+                properties:
+                  apiBaseUrl:
+                    type: string
+                    format: uri
+                    description: Base URL of this Bondery API
+                  capabilities:
+                    type: object
+                    properties:
+                      linkedinConnectionSync:
+                        type: boolean
+                        description: True when this server accepts LinkedIn connection sync
+                    required:
+                      - linkedinConnectionSync
+                    additionalProperties: false
+                    description: Features this server offers the Bridge
+                  downloads:
+                    maxItems: 8
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        platform:
+                          type: string
+                          enum:
+                            - macos
+                            - windows
+                          description: Operating system this installer targets
+                        url:
+                          type: string
+                          maxLength: 2048
+                          format: uri
+                          description: HTTPS URL of the installer
+                      required:
+                        - platform
+                        - url
+                      additionalProperties: false
+                    description: Installer URLs. Empty until a Bridge release is published.
+                  minBridgeVersion:
+                    type: string
+                    pattern: ^\d+\.\d+\.\d+$
+                    description: Oldest Bridge version this server accepts
+                  oauth:
+                    type: object
+                    properties:
+                      authorizationEndpoint:
+                        type: string
+                        format: uri
+                        description: OAuth 2.1 authorization endpoint
+                      clientId:
+                        type: string
+                        enum:
+                          - bondery-bridge
+                        description: OAuth client id of the Bridge
+                      issuer:
+                        type: string
+                        format: uri
+                        description: OAuth issuer identifier
+                      revocationEndpoint:
+                        type: string
+                        format: uri
+                        description: OAuth token revocation endpoint
+                      scopes:
+                        type: array
+                        items:
+                          type: string
+                          minLength: 1
+                          maxLength: 64
+                        description: Scopes the Bridge client may request
+                      tokenEndpoint:
+                        type: string
+                        format: uri
+                        description: OAuth token endpoint
+                    required:
+                      - authorizationEndpoint
+                      - clientId
+                      - issuer
+                      - revocationEndpoint
+                      - scopes
+                      - tokenEndpoint
+                    additionalProperties: false
+                    description: OAuth 2.1 endpoints for the Bridge client
+                required:
+                  - apiBaseUrl
+                  - capabilities
+                  - downloads
+                  - minBridgeVersion
+                  - oauth
+                additionalProperties: false
+                example:
+                  apiBaseUrl: https://api.usebondery.com
+                  capabilities:
+                    linkedinConnectionSync: false
+                  downloads: []
+                  minBridgeVersion: 0.1.0
+                  oauth:
+                    authorizationEndpoint: https://api.usebondery.com/auth/oauth2/authorize
+                    clientId: bondery-bridge
+                    issuer: https://api.usebondery.com/auth
+                    revocationEndpoint: https://api.usebondery.com/auth/oauth2/revoke
+                    scopes:
+                      - openid
+                      - profile
+                      - email
+                      - offline_access
+                      - api:access
+                    tokenEndpoint: https://api.usebondery.com/auth/oauth2/token
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /oauth-providers:
     get:
       summary: List sign-in providers
@@ -30037,6 +30297,9 @@ tags:
   - description: Public mobile app configuration. `GET /mobile/manifest` advertises the current production CalVer for a
       non-blocking update check. Not a health probe — use `GET /health/live` for liveness.
     name: Mobile
+  - description: Bondery Bridge. `GET /bridge/manifest` is public and advertises the OAuth client, the minimum Bridge
+      version, and installer URLs. Device routes require a Bridge access token and `X-Bondery-Bridge-Version`.
+    name: Bridge
   - description: AI chat assistant
     name: Chat
   - description: Subscription and billing management

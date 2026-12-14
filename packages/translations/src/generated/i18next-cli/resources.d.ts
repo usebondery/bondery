@@ -57,6 +57,8 @@ export default interface Resources {
         "billing_pending_subscription_store_failed": "Billing pending subscription store failed.",
         "billing_subscription_upsert_failed": "Billing subscription upsert failed.",
         "billing_user_lookup_failed": "Billing user lookup failed.",
+        "bridge_client_forbidden": "This route accepts only the Bondery Bridge client.",
+        "bridge_outdated": "Bridge update required.",
         "chat": "Chat session failed to update session.",
         "chat_quota_exceeded": "Chat quota exceeded.",
         "chat_session_failed_to_create_session": "Chat session failed to create session.",

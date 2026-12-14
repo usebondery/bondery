@@ -49,10 +49,11 @@ Some clients use **header-based** protocol versioning:
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | Mobile sync      | `X-Bondery-Sync-Protocol`, SQLite schema headers                                                                                         | 426 Upgrade Required |
 | Chrome extension | `X-Bondery-Extension-Version` below `MIN_EXTENSION_VERSION` (the extension version live in the Chrome Web Store, 3-part; never above it) | 426 Upgrade Required |
+| Bondery Bridge   | `X-Bondery-Bridge-Version` below `MIN_BRIDGE_VERSION` on `bridge` area routes                                                            | 426 Upgrade Required |
 
 `GET /extension/manifest` returns `minVersion` (426 floor) and `latestVersion` (current production CalVer for a non-blocking update nudge). While the API package is an RC, `latestVersion` is the previous production tag — never the RC string.
 
-Implementation: `apps/api/src/lib/sync/protocol.ts`, `apps/api/src/lib/extension/version-check.ts`, `apps/api/src/routes/extension/manifest-route.ts`.
+Implementation: `apps/api/src/lib/sync/protocol.ts`, `apps/api/src/lib/extension/version-check.ts`, `apps/api/src/routes/extension/manifest-route.ts`, `apps/api/src/lib/bridge/version-check.ts`, `apps/api/src/lib/bridge/manifest-route.ts`.
 
 ## Future public API
 

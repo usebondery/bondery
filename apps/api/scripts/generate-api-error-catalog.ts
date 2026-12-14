@@ -79,6 +79,9 @@ function walk(dir: string) {
       if (code === "extension_outdated") {
         addCode(code, 426, "extension");
       }
+      if (code === "bridge_outdated") {
+        addCode(code, 426, "bridge");
+      }
       if (code === "sync_protocol_mismatch" || code === "sqlite_schema_mismatch") {
         addCode(code, 426, "syncProtocol");
       }
@@ -159,6 +162,7 @@ function httpStatusFor(code: string, meta: CodeMeta): number {
   }
   if (
     code === "extension_outdated" ||
+    code === "bridge_outdated" ||
     code === "sync_protocol_mismatch" ||
     code === "sqlite_schema_mismatch"
   ) {

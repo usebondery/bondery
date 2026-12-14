@@ -88,6 +88,11 @@ export const swaggerOpenApiConfig = {
         "Public mobile app configuration. `GET /mobile/manifest` advertises the current production CalVer for a non-blocking update check. Not a health probe — use `GET /health/live` for liveness.",
       name: "Mobile",
     },
+    {
+      description:
+        "Bondery Bridge. `GET /bridge/manifest` is public and advertises the OAuth client, the minimum Bridge version, and installer URLs. Device routes require a Bridge access token and `X-Bondery-Bridge-Version`.",
+      name: "Bridge",
+    },
     { description: "AI chat assistant", name: "Chat" },
     {
       description: "Subscription and billing management",

@@ -55,6 +55,8 @@
       "billing_pending_subscription_store_failed": "Não foi possível guardar a subscrição pendente.",
       "billing_subscription_upsert_failed": "Não foi possível atualizar a subscrição.",
       "billing_user_lookup_failed": "Não foi possível obter o utilizador de faturação.",
+      "bridge_client_forbidden": "This route accepts only the Bondery Bridge client.",
+      "bridge_outdated": "Bridge update required.",
       "chat": "Não foi possível atualizar a sessão de chat.",
       "chat_quota_exceeded": "Quota de chat excedida.",
       "chat_session_failed_to_create_session": "Não foi possível criar a sessão de chat.",

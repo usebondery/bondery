@@ -58,7 +58,7 @@ Extension manifest: [`apps/api/src/routes/extension/manifest-route.ts`](../../..
 
 Mobile manifest: [`apps/api/src/lib/mobile/manifest-route.ts`](../../../apps/api/src/lib/mobile/manifest-route.ts)
 
-Auth bypass: health paths, `/extension/manifest`, and `/mobile/manifest` skip extension version enforcement in [`version-check.ts`](../../../apps/api/src/lib/extension/version-check.ts).
+Auth bypass: health paths, `/extension/manifest`, `/mobile/manifest`, and `/bridge/manifest` skip extension version enforcement in [`version-check.ts`](../../../apps/api/src/lib/extension/version-check.ts). The Bridge version floor applies only on the `bridge` route area.
 
 ## Webapp BFF
 

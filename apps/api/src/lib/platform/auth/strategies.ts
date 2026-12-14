@@ -39,7 +39,7 @@ declare module "fastify" {
       label: string;
     } | null;
     /** Authenticated user — set by verifySession / verifyAuth strategies */
-    authUser: { id: string; email: string } | null;
+    authUser: { clientId: string | null; id: string; email: string } | null;
   }
 
   interface FastifyInstance {
@@ -65,7 +65,7 @@ function extractBearerToken(request: FastifyRequest): string | undefined {
 
 async function applyResolvedAuth(
   request: FastifyRequest,
-  user: { id: string; email: string },
+  user: { clientId: string | null; id: string; email: string },
   apiKey: FastifyRequest["authApiKey"] = null,
 ): Promise<void> {
   request.authUser = user;
@@ -127,7 +127,7 @@ export function registerAuthStrategies(fastify: AppFastifyInstance): void {
 
         await applyResolvedAuth(
           request,
-          { email: keyUser.email, id: keyUser.id },
+          { clientId: null, email: keyUser.email, id: keyUser.id },
           {
             id: verification.key.id,
             label: verification.key.name ?? "",
@@ -193,7 +193,7 @@ export async function verifyAuthRuntime(fastify: AppFastifyInstance): Promise<vo
  * Only call this inside handlers protected by verifySession.
  */
 export function getAuth(request: FastifyRequest): {
-  user: { id: string; email: string };
+  user: { clientId: string | null; id: string; email: string };
 } {
   const user = request.authUser;
   if (!user) {

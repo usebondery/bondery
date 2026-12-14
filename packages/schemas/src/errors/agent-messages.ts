@@ -24,6 +24,9 @@ const AGENT_RECOVERY_HINTS: Partial<Record<ApiErrorCode, string>> = {
   auth_required: "Reconnect the client and approve access, then retry the call.",
   bad_request:
     "Check the argument names and types against the tool input schema, then retry the call.",
+  bridge_client_forbidden:
+    "Call this route with an access token for the Bondery Bridge client bondery-bridge.",
+  bridge_outdated: "Ask the user to update Bondery Bridge, then retry the call.",
   chat_quota_exceeded:
     "Tell the user the chat quota is used up for now. Do not retry until the quota resets.",
   contact_delete_self_forbidden:

@@ -33,6 +33,7 @@ function isPublicInfraPath(url: string): boolean {
     path.startsWith("/health/") ||
     path === `${API_ROUTES.EXTENSION}/manifest` ||
     path === `${API_ROUTES.MOBILE}/manifest` ||
+    path === `${API_ROUTES.BRIDGE}/manifest` ||
     path === API_ROUTES.OAUTH_PROVIDERS ||
     path === API_ROUTES.API_REFERENCE ||
     path === API_ROUTES.DOCS_API ||
