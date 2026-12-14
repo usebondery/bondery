@@ -16,6 +16,13 @@ import {
 const RUN_ID = "33333333-3333-4333-8333-333333333333";
 const REQUEST_ID = "req-1";
 
+function discoverResult(reply: ReturnType<typeof bridgeReplySchema.parse>) {
+  if (!reply.ok || !("connections" in reply.result)) {
+    throw new Error("discover reply was read as another op");
+  }
+  return reply.result;
+}
+
 function envelope(op: "baseline" | "discover" | "enrich" | "session", args: unknown) {
   return { args, op, requestId: REQUEST_ID, runId: RUN_ID, v: 1 as const };
 }
@@ -52,7 +59,11 @@ describe("bridge protocol schemas", () => {
       bridgeReplySchema.parse({
         ...base,
         ok: true,
-        result: { displayName: "Ada Lovelace", status: "signed_in" },
+        result: {
+          displayName: "Ada Lovelace",
+          publicIdentifier: "ada-lovelace",
+          status: "signed_in",
+        },
       }).ok,
       true,
     );
@@ -68,10 +79,24 @@ describe("bridge protocol schemas", () => {
       bridgeReplySchema.parse({
         ...base,
         ok: true,
-        result: { connections: [], stoppedBecause: "watermark" },
+        result: { connections: [], recentUrns: [], stopReason: "watermark", watermarkMs: null },
       }).ok,
       true,
     );
+    const discovered = discoverResult(
+      bridgeReplySchema.parse({
+        ...base,
+        ok: true,
+        result: {
+          connections: [connection()],
+          recentUrns: ["urn:li:fsd_connection:1"],
+          stopReason: "watermark",
+          watermarkMs: 1_700_000_000_000,
+        },
+      }),
+    );
+    assert.equal(discovered.connections.length, 1);
+    assert.equal(discovered.watermarkMs, 1_700_000_000_000);
     assert.equal(
       bridgeReplySchema.parse({
         ...base,
@@ -97,6 +122,33 @@ describe("bridge protocol schemas", () => {
       });
       assert.equal(reply.ok, false);
     }
+  });
+
+  it("accepts every discover stop reason and rejects the old end value", () => {
+    const base = { requestId: REQUEST_ID, runId: RUN_ID, v: 1 as const };
+    for (const stopReason of [
+      "auth_required",
+      "end_of_list",
+      "page_cap",
+      "throttled",
+      "watermark",
+    ] as const) {
+      const reply = bridgeReplySchema.parse({
+        ...base,
+        ok: true,
+        result: { connections: [], recentUrns: [], stopReason, watermarkMs: 1 },
+      });
+      const result = discoverResult(reply);
+      assert.equal(result.stopReason, stopReason);
+    }
+    assert.equal(
+      bridgeReplySchema.safeParse({
+        ...base,
+        ok: true,
+        result: { connections: [], recentUrns: [], stopReason: "end", watermarkMs: 1 },
+      }).success,
+      false,
+    );
   });
 
   it("rejects an unknown error code", () => {
@@ -157,6 +209,7 @@ describe("bridge protocol field limits", () => {
         ok: true,
         result: {
           displayName: "n".repeat(BRIDGE_DISPLAY_NAME_MAX_LENGTH + 1),
+          publicIdentifier: "ada",
           status: "signed_in",
         },
       }).success,
@@ -184,7 +237,7 @@ describe("bridge protocol field limits", () => {
       bridgeReplySchema.safeParse({
         ok: true,
         requestId: REQUEST_ID,
-        result: { connections, stoppedBecause: "page_cap" },
+        result: { connections, recentUrns: [], stopReason: "page_cap", watermarkMs: 1 },
         runId: RUN_ID,
         v: 1,
       }).success,

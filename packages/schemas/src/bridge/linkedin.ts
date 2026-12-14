@@ -3,10 +3,11 @@ import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
 import { createdAtSchema } from "#entities/_shared/schema.js";
 import { enrichContactRequestSchema } from "#entities/import/schema.js";
 import type { EnrichContactRequest } from "#entities/import/types.js";
-
-const LINKEDIN_HANDLE_MAX_LENGTH = 100;
-const LINKEDIN_CONNECTIONS_BATCH_MAX = 100;
-const LINKEDIN_PHOTO_URL_MAX_LENGTH = 2048;
+import {
+  LINKEDIN_CONNECTIONS_BATCH_MAX,
+  LINKEDIN_HANDLE_MAX_LENGTH,
+  LINKEDIN_PHOTO_URL_MAX_LENGTH,
+} from "./limits.js";
 
 const LINKEDIN_SECTION_IDS = ["bio", "education", "identity", "location", "workHistory"] as const;
 

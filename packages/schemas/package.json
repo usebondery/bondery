@@ -312,6 +312,18 @@
       "node": "./dist/bridge/device.js",
       "types": "./src/bridge/device.ts"
     },
+    "./bridge/dispatch-schema": {
+      "default": "./dist/bridge/dispatch-schema.js",
+      "import": "./dist/bridge/dispatch-schema.js",
+      "node": "./dist/bridge/dispatch-schema.js",
+      "types": "./src/bridge/dispatch-schema.ts"
+    },
+    "./bridge/limits": {
+      "default": "./dist/bridge/limits.js",
+      "import": "./dist/bridge/limits.js",
+      "node": "./dist/bridge/limits.js",
+      "types": "./src/bridge/limits.ts"
+    },
     "./bridge/linkedin": {
       "default": "./dist/bridge/linkedin.js",
       "import": "./dist/bridge/linkedin.js",

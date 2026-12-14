@@ -5,7 +5,8 @@
     "linkedom": "^0.18.15",
     "rimraf": "^6.1.4",
     "tsx": "4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "8.3.2"
   },
   "exports": {
     "./instagram": {
@@ -19,6 +20,9 @@
       "import": "./dist/linkedin/index.js",
       "node": "./dist/linkedin/index.js",
       "types": "./src/linkedin/index.ts"
+    },
+    "./linkedin.iife.js": {
+      "default": "./dist/linkedin.iife.js"
     }
   },
   "files": [
@@ -39,9 +43,10 @@
   "name": "@bondery/connectors",
   "private": true,
   "scripts": {
-    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs connectors",
+    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs connectors && vite build --config vite.bundle.config.mjs",
+    "build:bundle": "vite build --config vite.bundle.config.mjs && tsx --test src/linkedin/bundle/size.test.ts",
     "check:types": "tsc --noEmit -p tsconfig.check.json",
-    "compile": "tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs connectors",
+    "compile": "tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs connectors && vite build --config vite.bundle.config.mjs",
     "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs connectors",
     "test": "pnpm run compile && tsx --test \"src/**/*.test.ts\""
   },

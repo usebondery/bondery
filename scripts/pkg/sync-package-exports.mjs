@@ -41,10 +41,28 @@ const COMPILED_ENTRY = (srcPath, distPath) => ({
   types: srcPath,
 });
 
+function applyExtraExports(exports, config) {
+  if (!config.extraExports) {
+    return exports;
+  }
+  for (const [subpath, paths] of Object.entries(config.extraExports)) {
+    exports[subpath] = paths.types
+      ? COMPILED_ENTRY(paths.types, paths.default)
+      : { default: paths.default };
+  }
+  return exports;
+}
+
 const PACKAGE_CONFIGS = {
   "packages/branding/package.json": { srcDir: "src" },
   // Only the listed barrels are public. Internal modules stay unexported.
+  // The IIFE is not a TypeScript barrel. The Tauri app resolves it through this export.
   "packages/connectors/package.json": {
+    extraExports: {
+      "./linkedin.iife.js": {
+        default: "./dist/linkedin.iife.js",
+      },
+    },
     publicBarrels: ["./instagram", "./linkedin"],
     srcDir: "src",
   },
@@ -127,11 +145,14 @@ async function buildExports(pkgRel, config) {
   const pkgDir = dirname(join(root, pkgRel));
   const _srcRoot = join(pkgDir, config.srcDir);
   if (config.publicBarrels) {
-    return Object.fromEntries(
-      config.publicBarrels.map((subpath) => [
-        subpath,
-        COMPILED_ENTRY(`./src${subpath.slice(1)}/index.ts`, `./dist${subpath.slice(1)}/index.js`),
-      ]),
+    return applyExtraExports(
+      Object.fromEntries(
+        config.publicBarrels.map((subpath) => [
+          subpath,
+          COMPILED_ENTRY(`./src${subpath.slice(1)}/index.ts`, `./dist${subpath.slice(1)}/index.js`),
+        ]),
+      ),
+      config,
     );
   }
   const exports = {
@@ -171,13 +192,7 @@ async function buildExports(pkgRel, config) {
     exports[subpath] = COMPILED_ENTRY(srcPath, tsToDist(srcPath));
   }
 
-  if (config.extraExports) {
-    for (const [subpath, paths] of Object.entries(config.extraExports)) {
-      exports[subpath] = paths.types
-        ? COMPILED_ENTRY(paths.types, paths.default)
-        : { default: paths.default };
-    }
-  }
+  applyExtraExports(exports, config);
 
   if (config.jsonWildcard) {
     exports["./*.json"] = { default: "./dist/*.json" };
