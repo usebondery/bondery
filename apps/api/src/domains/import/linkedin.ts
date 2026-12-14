@@ -1,11 +1,57 @@
 import type { PrismaClient } from "@bondery/db";
 import type { LinkedInImportCommitResponse } from "@bondery/schemas";
+import type { SyncChange } from "@bondery/schemas/sync";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
+import { emitSyncBatch } from "../../lib/sync/emit-change.js";
 import { markBulkImportCompleted } from "../../services/import/followup.js";
-import type { DomainContext } from "../_shared/context.js";
+import { type DomainContext, syncEmitMetaFromContext } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
+import { toSyncRow } from "../_shared/prisma-helpers.js";
 import { scheduleMergeRecommendationsRefresh } from "../contacts/merge-recommendations.js";
+
+function rowChange(
+  table: "people" | "people_emails" | "people_groups" | "people_socials" | "groups",
+  row: object,
+): SyncChange {
+  const value = toSyncRow(row as Record<string, unknown>);
+  return { entityId: String(value["id"]), operation: "update", table, value };
+}
+
+/**
+ * One batch for the replicated rows this import wrote.
+ * LinkedIn child tables (`people_linkedin`, work, education) are not in `SYNC_TABLES`.
+ */
+async function emitLinkedInImportSync(ctx: DomainContext, personIds: string[]): Promise<void> {
+  if (personIds.length === 0) {
+    return;
+  }
+
+  const db = domainDb(ctx);
+  const userId = ctx.user.id;
+  const [people, socials, emails, memberships] = await Promise.all([
+    db.people.findMany({ where: { id: { in: personIds }, userId } }),
+    db.peopleSocial.findMany({
+      where: { personId: { in: personIds }, platform: "linkedin", userId },
+    }),
+    db.peopleEmail.findMany({ where: { personId: { in: personIds }, userId } }),
+    db.peopleGroup.findMany({ where: { personId: { in: personIds }, userId } }),
+  ]);
+  const groupIds = [...new Set(memberships.map((row) => row.groupId))];
+  const groups =
+    groupIds.length === 0
+      ? []
+      : await db.group.findMany({ where: { id: { in: groupIds }, userId } });
+
+  const changes: SyncChange[] = [
+    ...people.map((row) => rowChange("people", row)),
+    ...socials.map((row) => rowChange("people_socials", row)),
+    ...emails.map((row) => rowChange("people_emails", row)),
+    ...groups.map((row) => rowChange("groups", row)),
+    ...memberships.map((row) => rowChange("people_groups", row)),
+  ];
+  await emitSyncBatch(userId, changes, syncEmitMetaFromContext(ctx), db);
+}
 
 function buildImportedTitle(position: string | null, company: string | null): string | null {
   const normalizedPosition = typeof position === "string" ? position.trim() : "";
@@ -227,6 +273,14 @@ export async function commitLinkedInImport(
 
   await upsertPeopleSocials(db, user.id, socialRows);
 
+  const touchedPersonIds = [
+    ...new Set(
+      validContacts
+        .map((contact) => handleToPersonId.get(contact.linkedinUsername.trim()))
+        .filter((personId): personId is string => Boolean(personId)),
+    ),
+  ];
+
   const validContactsWithEmail = validContacts.filter((contact) => contact.email);
 
   if (validContactsWithEmail.length > 0) {
@@ -293,6 +347,8 @@ export async function commitLinkedInImport(
     }
     scheduleMergeRecommendationsRefresh(ctx);
   }
+
+  await emitLinkedInImportSync(ctx, touchedPersonIds);
 
   return {
     importedCount,

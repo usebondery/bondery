@@ -36,6 +36,8 @@ model User {
   idempotencyKeys           IdempotencyKey[]
   syncUserSequence          SyncUserSequence?
   reviewerAccess            ReviewerAccess?
+  bridgeDevices             BridgeDevice[]
+  bridgeRuns                BridgeRun[]
 
   oauthClients       OauthClient[]
   oauthRefreshTokens OauthRefreshToken[]

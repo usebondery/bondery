@@ -7,7 +7,9 @@ import {
   upsertLinkedInHistory,
 } from "../../../lib/import/linkedin-helpers.js";
 import { cachedGeocodeLinkedInLocation } from "../../../lib/integrations/mapy.js";
-import { type DomainContext, DomainError } from "../../_shared/context.js";
+import { buildPeopleRowChange } from "../../../lib/sync/build-changes.js";
+import { emitSyncBatch } from "../../../lib/sync/emit-change.js";
+import { type DomainContext, DomainError, syncEmitMetaFromContext } from "../../_shared/context.js";
 import { domainDb } from "../../_shared/domain-db.js";
 
 export async function enrichContact(
@@ -136,5 +138,11 @@ export async function enrichContact(
     },
     "[enrich] Enrichment complete",
   );
+
+  const peopleChange = await buildPeopleRowChange(user.id, personId, db);
+  if (peopleChange) {
+    await emitSyncBatch(user.id, [peopleChange], syncEmitMetaFromContext(ctx), db);
+  }
+
   return { success: true };
 }

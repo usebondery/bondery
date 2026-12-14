@@ -16,6 +16,7 @@ import {
   resolveMcpResourceIdentifiers,
 } from "../lib/auth/index.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
+import { registerTestCimdClient } from "./cimd-test-client.js";
 
 async function upsertClientResource(clientId: string, resourceId: string): Promise<void> {
   const existing = await prisma.oauthClientResource.findFirst({ where: { clientId, resourceId } });
@@ -75,11 +76,14 @@ export async function createNativeSession(userId: string): Promise<string> {
   return token;
 }
 
-/** Public MCP test client (CIMD stand-in) linked to every MCP resource identifier. */
+/** Public MCP test client linked to every MCP resource identifier. */
 export async function upsertMcpPublicClient(
   clientId: string,
   clientDiscoveryId: string | null,
 ): Promise<void> {
+  if (clientDiscoveryId === CIMD_CLIENT_DISCOVERY_ID) {
+    registerTestCimdClient(clientId, "MCP test client");
+  }
   await prisma.oauthClient.upsert({
     create: {
       clientDiscoveryId,

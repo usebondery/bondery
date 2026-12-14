@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import type { FastifyInstance } from "fastify";
+import { mcpTestClientId } from "./cimd-test-client.js";
 import { loadTestEnv } from "./load-test-env.js";
 
 const APPLICATION_JSON_PATTERN = /application\/json/;
@@ -32,9 +33,9 @@ const {
   upsertMcpPublicClient,
 } = await import("./mcp-test-harness.js");
 
-const MCP_CLIENT_ID = "mcp-endpoint-client";
+const MCP_CLIENT_ID = mcpTestClientId("endpoint");
 const MCP_NON_CIMD_CLIENT_ID = "mcp-non-cimd-gate-client";
-const MCP_DISABLE_CLIENT_ID = "mcp-disable-gate-client";
+const MCP_DISABLE_CLIENT_ID = mcpTestClientId("disable-gate");
 const MCP_CLIENT_IDS = [MCP_CLIENT_ID, MCP_NON_CIMD_CLIENT_ID, MCP_DISABLE_CLIENT_ID];
 
 const EXPECTED_PROMPTS = [

@@ -23,9 +23,8 @@ loadTestEnv();
 
 const { createTestApp } = await import("./create-test-app.js");
 const { prisma } = await import("@bondery/db");
-const { MCP_RESOURCE, resolveApiResourceIdentifier, resolveOAuthIssuerIdentifier } = await import(
-  "../lib/auth/index.js"
-);
+const { resolveApiResourceIdentifier, resolveMcpResourceIdentifier, resolveOAuthIssuerIdentifier } =
+  await import("../lib/auth/index.js");
 const { resolveResourceId, provisionWebappClient, upsertMcpResources } = await import(
   "../lib/bootstrap/provision-oauth-clients.js"
 );
@@ -454,7 +453,11 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
         resource?: string;
         scopes_supported?: string[];
       };
-      assert.equal(body.resource, MCP_RESOURCE, `${path} must advertise the MCP resource`);
+      assert.equal(
+        body.resource,
+        resolveMcpResourceIdentifier(),
+        `${path} must advertise the MCP resource`,
+      );
       assert.ok(
         Array.isArray(body.authorization_servers) && body.authorization_servers.length === 1,
         `${path} must point at one authorization server`,
