@@ -8,11 +8,18 @@ import {
   englishOnlyPrefixedRedirectTarget,
   findNonDefaultLocalePrefix,
   isCookieRedirectMarketingPath,
+  isLocalizedPath,
   parseI18nextCookie,
 } from "@/lib/i18n/proxy-locale";
 import { buildWebsiteCsp } from "@/lib/security/websiteCsp";
 
 const i18nProxy = createProxy(i18nProxyConfig);
+
+/**
+ * Header that `next-i18next` sets on the request of a rewrite it makes (`/` to `/en`,
+ * `/cs/kontakt` to `/cs/contact`).
+ */
+const I18N_REWRITTEN_HEADER = "x-i18next-rewritten";
 
 function applySecurityHeaders(
   response: NextResponse,
@@ -41,13 +48,25 @@ function redirectWithSecurity(
   return applySecurityHeaders(response, csp, reportOnlyCsp, reportEndpoint);
 }
 
-function requestWithCsp(request: NextRequest, csp: string, nonce: string): NextRequest {
-  const headers = new Headers(request.headers);
+/**
+ * Copy of the request headers that carries the nonce and the policy. The root layout reads
+ * `x-nonce` from the request to put the nonce on its inline scripts.
+ */
+function headersWithCsp(source: Headers, csp: string, nonce: string): Headers {
+  const headers = new Headers(source);
   headers.set("x-nonce", nonce);
   headers.set("Content-Security-Policy", csp);
+  return headers;
+}
+
+function requestWithCsp(request: NextRequest, csp: string, nonce: string): NextRequest {
+  const headers = headersWithCsp(request.headers, csp, nonce);
   if (!request.cookies.get(i18nProxyConfig.cookieName ?? "i18next")?.value) {
     headers.delete("accept-language");
   }
+  // A client cannot mark its own request as already rewritten: the library would skip its work
+  // and return a bare `NextResponse.next()`, which does not forward the nonce.
+  headers.delete(I18N_REWRITTEN_HEADER);
   return new NextRequest(request.url, {
     headers,
     method: request.method,
@@ -55,9 +74,35 @@ function requestWithCsp(request: NextRequest, csp: string, nonce: string): NextR
 }
 
 /**
+ * True for the second pass of the proxy over a request that the first pass rewrote.
+ *
+ * Next.js runs the proxy again for the URL a rewrite points to (seen in `next start`, not in
+ * `next dev`). That request already holds the nonce and the policy of the first pass, as request
+ * headers. A second pass that builds a new nonce replaces `x-nonce` with a value that the
+ * `Content-Security-Policy` header of the response does not list, and the browser blocks the
+ * layout's inline scripts (the colour-scheme script, so the page flashes white).
+ *
+ * The check needs the policy to list the nonce, so a stray `x-nonce` header cannot pass for a
+ * first pass. `next-i18next` makes the same choice for its own work and returns
+ * `NextResponse.next()` on this pass.
+ */
+function isI18nRewriteReentry(request: NextRequest): boolean {
+  const nonce = request.headers.get("x-nonce");
+  const policy = request.headers.get("Content-Security-Policy");
+  if (!request.headers.has(I18N_REWRITTEN_HEADER) || nonce === null) {
+    return false;
+  }
+  return policy?.includes(`'nonce-${nonce}'`) === true;
+}
+
+/**
  * Locale routing via next-i18next, with CSP and nonce on every response.
  */
 export function proxy(request: NextRequest) {
+  if (isI18nRewriteReentry(request)) {
+    return NextResponse.next();
+  }
+
   const { csp, nonce, reportOnlyCsp, reportEndpoint } = buildWebsiteCsp();
   const { pathname } = request.nextUrl;
 
@@ -83,6 +128,17 @@ export function proxy(request: NextRequest) {
   ) {
     const localizedPath = getLocalizedPath(pathname, cookieLng, i18nProxyConfig);
     return redirectWithSecurity(request, localizedPath, csp, reportOnlyCsp, reportUrl);
+  }
+
+  if (!isLocalizedPath(pathname)) {
+    // A route outside `src/app/[lng]` passes through. `next-i18next` would rewrite it to
+    // `/en/<path>` (404), or return a bare `NextResponse.next()` that does not forward `x-nonce`.
+    // The layout would then render its inline scripts with no nonce, and the CSP would block
+    // them (the dark-mode script, so the page flashes white).
+    const response = NextResponse.next({
+      request: { headers: headersWithCsp(request.headers, csp, nonce) },
+    });
+    return applySecurityHeaders(response, csp, reportOnlyCsp, reportUrl);
   }
 
   const strippedRequest = requestWithCsp(request, csp, nonce);

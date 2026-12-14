@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { OG_BACKGROUND, OG_FONT_FAMILY } from "#og/constants.js";
+import { OG_BACKGROUND, OG_FONT_STACK } from "#og/constants.js";
 import { Logotype } from "#og/Logotype.js";
 
 type OgMarketingProps = {
@@ -19,7 +19,7 @@ export function OgMarketing({ tagline }: OgMarketingProps): ReactElement {
         backgroundImage: OG_BACKGROUND,
         display: "flex",
         flexDirection: "column",
-        fontFamily: OG_FONT_FAMILY,
+        fontFamily: OG_FONT_STACK,
         height: "100%",
         justifyContent: "center",
         width: "100%",

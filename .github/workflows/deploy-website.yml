@@ -173,6 +173,12 @@ jobs:
       - name: Smoke test API reference docs page
         run: curl -sf http://127.0.0.1:26630/docs/api/api-reference >/dev/null
 
+      # The website renders on request, so a healthy start proves nothing about a page that
+      # throws or a route that does not exist. Fetch every sitemap URL. The sitemap holds the
+      # smoke domain from .env.smoke, so the script moves each URL onto the local port.
+      - name: Smoke test every public URL
+        run: node scripts/check/smoke-website.mjs --base http://127.0.0.1:26630
+
       - name: Tear down
         if: always()
         working-directory: deploy/ops

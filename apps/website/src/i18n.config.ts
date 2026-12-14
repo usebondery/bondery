@@ -4,34 +4,6 @@ import { routing } from "@/i18n.routing";
 import { getWebsiteUrl, isDevelopment } from "@/lib/env";
 import { buildI18nCookieOptions } from "@/lib/i18n/cookie-options";
 
-const DEFAULT_IGNORED_PATHS = ["/api", "/_next", "/static"] as const;
-
-const EXTRA_IGNORED_PATHS = [
-  "/docs",
-  "/blog",
-  "/privacy",
-  "/terms",
-  "/security",
-  "/about",
-  "/login",
-  "/signup",
-  "/sign-up",
-  "/register",
-  "/app",
-  "/auth",
-  "/help",
-  "/roadmap",
-  "/status",
-  "/api-reference",
-  "/health",
-  "/og",
-  "/llms.txt",
-  "/llms-full.txt",
-  "/openapi.yaml",
-  "/.well-known",
-  "/mcp-server-card.json",
-] as const;
-
 /**
  * Edge-safe subset for `createProxy`. No disk `resourceLoader`.
  * Server render uses the default export from `i18n.config.server.ts`.
@@ -47,7 +19,9 @@ export const i18nProxyConfig = {
     keySeparator: sharedI18nConfig.keySeparator,
     nsSeparator: sharedI18nConfig.nsSeparator,
   },
-  ignoredPaths: [...DEFAULT_IGNORED_PATHS, ...EXTRA_IGNORED_PATHS],
+  // Empty on purpose: the website proxy calls this library only for paths under `[lng]`
+  // (`isLocalizedPath`), and the proxy matcher already drops api, _next/static and _next/image.
+  ignoredPaths: [],
   ns: namespacesForPlatform("website"),
   persistCookie: true,
   reloadOnPrerender: isDevelopment(),

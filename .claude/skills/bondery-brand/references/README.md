@@ -8,3 +8,4 @@ Brand strategy and voice for agents and humans. Visual assets live in `packages/
 | [voice-and-tone.md](./voice-and-tone.md) | How Bondery sounds — examples, do/don't, proactivity level                                                     |
 | [messaging.md](./messaging.md)           | Headline and naming logic, pillars, sources and AI clients, brand marks, sample-data cast, landing copy limits |
 | [values.md](./values.md)                 | Company values mapped to product and communications behavior                                                   |
+| [og-images.md](./og-images.md)           | Adding an Open Graph image for a page or a locale, bundled fonts, the checks that guard them                   |

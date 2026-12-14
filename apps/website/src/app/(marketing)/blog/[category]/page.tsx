@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     title: label,
     twitter: {
+      card: "summary_large_image",
       description,
       title: formatMetadataTitle(label),
     },

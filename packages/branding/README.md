@@ -23,11 +23,15 @@ const iconPath = path.join(require.resolve("@bondery/branding"), "../icon.svg");
 
 ## Open Graph images (`@bondery/branding/og`)
 
-Two layouts: **default** (`OgMarketing`) for site roots, **titled** (`OgTitled`) for pages with a specific title.
+Two layouts: **default** (`OgMarketing`) for home pages, **titled** (`OgTitled`) for pages with a specific title.
 
-- All OG images export as **WebP** (1200×630).
+- `createOgImageResponse(element)` renders a card to a WebP `Response` (1200×630). The website and the webapp both call it. `OG_IMAGE_CONTENT_TYPE` and `OG_SIZE` are the matching `contentType` and `size` exports of an `opengraph-image` file.
 - Titled cards truncate titles longer than **72 characters** (`OG_TITLE_MAX_LENGTH`). Keep titles short and front-load important words — see the blog writing guide.
-- Default marketing cards use the tagline: `The open-source personal CRM for building better bonds`
+- Default marketing cards use a tagline. The English default is `OG_DEFAULT_TAGLINE`.
+- Fonts are files in `src/assets/fonts` (Lexend, Onest for Cyrillic, Noto Sans for Greek), loaded by `src/og/fonts.ts`. A render makes no network request. See `src/assets/fonts/README.md`.
+- The build copies `src/assets/fonts` to `dist/assets/fonts` (`scripts/copy-brand-assets.mjs`). A new asset folder needs the same copy step.
+
+Why it is built this way: `docs/adr/0040-og-images.mdx`. Steps to add a page or a locale: the `bondery-brand` skill, `references/og-images.md`.
 
 ## Brand marks (`src/assets/brands`)
 

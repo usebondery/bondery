@@ -11,7 +11,7 @@ The schema lives in `apps/website/src/lib/collections.ts`. It extends the fumado
 | ------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `title`       | Yes                                         | Sidebar label and the H1 on the page                                                     |
 | `description` | Yes for every in-scope page                 | Lead paragraph, tile text, meta description, `llms.txt` line. 140-160 characters         |
-| `icon`        | Per the authoring guide                     | Tabler name without the `Icon` prefix, shown in the sidebar and folder tiles             |
+| `icon`        | Per the authoring guide                     | Tabler name or `si:<Name>` brand logo, shown in the sidebar and folder tiles             |
 | `docId`       | Only for app-linked pages                   | Permanent identifier the app uses through `DOC_LINKS`. Never the file path               |
 | `docPath`     | Rarely                                      | Overrides the path derived from the file location. Use only when the public slug differs |
 | `docSections` | With `docId` when sections must be linkable | Maps a section suffix to an anchor id. Key becomes `<docId>.<key>`                       |
@@ -25,17 +25,32 @@ After a change, run `pnpm run generate:doc-links`.
 
 A folder sorts its children with a `meta.json` file. Nothing else sets sidebar order.
 
-| Field   | Type     | Meaning                                                           |
-| ------- | -------- | ----------------------------------------------------------------- |
-| `title` | string   | Folder label in the sidebar                                       |
-| `icon`  | string   | Tabler name for the folder, without the `Icon` prefix             |
-| `pages` | string[] | Ordered child slugs. A `"---Label---"` string renders a separator |
+| Field         | Type     | Meaning                                                           |
+| ------------- | -------- | ----------------------------------------------------------------- |
+| `title`       | string   | Folder label in the sidebar                                       |
+| `description` | string   | Text of the folder page and its meta description                  |
+| `icon`        | string   | Tabler name (`Server`) or `si:<Name>` logo for the folder         |
+| `pages`       | string[] | Ordered child slugs. A `"---Label---"` string renders a separator |
 
 Real example, `docs/deploy/meta.json`:
 
 ```json
 {
-  "pages": ["requirements", "installation", "configuration", "secrets", "update", "backups"],
+  "description": "Run Bondery on your own server. Size the machine, install the Docker Compose stack, set the environment variables and secrets, then update it.",
+  "icon": "Server",
+  "pages": [
+    "---Prerequisites---",
+    "requirements",
+    "---Getting started---",
+    "installation",
+    "configuration",
+    "---Advanced guides---",
+    "features",
+    "reverse-proxy",
+    "secrets",
+    "update",
+    "backups"
+  ],
   "title": "Self-hosting"
 }
 ```
@@ -56,9 +71,7 @@ The root `docs/meta.json` mixes sections with separators:
     "---Changelog---",
     "roadmap",
     "changelog",
-    "---Prerequisites---",
-    "deploy/requirements",
-    "deploy/installation"
+    "deploy"
   ],
   "title": "Bondery"
 }
@@ -66,10 +79,24 @@ The root `docs/meta.json` mixes sections with separators:
 
 ## Icons
 
-Use [Tabler](https://tabler.io/icons) names without the `Icon` prefix, for example `User` and `Bell`.
+Pick an icon in this order:
+
+1. **Tabler first.** Use a [Tabler](https://tabler.io/icons) name without the `Icon` prefix, for example `User` and `Bell`. When Tabler has the exact brand, use it (`BrandApple`, `BrandChrome`, `BrandNextcloud`).
+2. **Simple Icons for a brand logo Tabler lacks.** Write `si:<Name>`, where `<Name>` is the [Simple Icons](https://simpleicons.org) package export without the leading `si`. The export `siProtonmail` becomes `icon: si:Protonmail`. Check the logo exists in the installed `simple-icons` package. Some brands are missing or were removed.
+3. **Otherwise a generic Tabler icon** that matches the reader's mental model.
+
+Use a brand logo only on a page about that one product. A page that covers several products, or a concept, keeps a generic icon. A logo names the product. It is not an endorsement, and each one belongs to its owner.
+
 Top-level folders need a folder `icon`. Self-host, concepts, and apps pages need a page `icon`. The
-authoring guide page does not. Never put an emoji in `meta.json`. The name must exist in the
-allow-list in `apps/website/src/components/docs/DocsIcon.tsx`. The full per-folder icon table lives
+authoring guide page does not. Never put an emoji in `meta.json`.
+
+Every name must exist in `apps/website/src/lib/docs-icons.ts`. A Tabler icon goes in the `DOCS_ICONS` map. A
+Simple Icons logo is a named import from `simple-icons` plus an entry in `SIMPLE_ICONS`, with a
+trademark line in the comment above it. An unknown name throws when the page tree is built, and
+`pnpm --filter website run test:docs-icons` fails on it. A bare Simple Icons name (`Protonmail`) is not valid.
+
+Use a roughly square mark. A wide wordmark (Samsung) is unreadable at sidebar size, so that page keeps a generic icon. A Simple Icons logo is one filled shape, not an outline. It takes the sidebar text colour, in both light
+and dark, and it has the same size as a Tabler icon. The full per-folder icon table lives
 in [docs/contributing/how-to-write-docs.mdx](../../../../docs/contributing/how-to-write-docs.mdx).
 
 ## MDX components
