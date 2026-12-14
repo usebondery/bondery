@@ -34,6 +34,7 @@ import { vcardImportRoutes } from "./import/vcard/index.js";
 import { interactionRoutes } from "./interactions/index.js";
 import { mcpRoutes } from "./mcp/index.js";
 import { meApiKeysRoutes } from "./me/api-keys/index.js";
+import { meBridgeDeviceRoutes, meBridgeListRoutes } from "./me/bridge/index.js";
 import { meExportRoutes } from "./me/export/index.js";
 import { meFeedbackRoutes } from "./me/feedback/index.js";
 import { meImportRoutes } from "./me/import/index.js";
@@ -123,7 +124,9 @@ const ROUTE_MOUNTS: RouteMount[] = [
   { area: "session", plugin: meSettingsRoutes, prefix: API_ROUTES.ME_SETTINGS },
   { area: "nativeSession", plugin: meStepUpRoutes, prefix: API_ROUTES.ME_STEP_UP },
   { area: "session", plugin: meFeedbackRoutes, prefix: API_ROUTES.ME_FEEDBACK },
+  { area: "session", plugin: meBridgeListRoutes, prefix: API_ROUTES.ME },
   { area: "session", plugin: meApiKeysRoutes, prefix: API_ROUTES.ME_API_KEYS },
+  { area: "session", plugin: meBridgeDeviceRoutes, prefix: API_ROUTES.ME },
   { area: "session", plugin: meMcpConsentsRoutes, prefix: API_ROUTES.ME_MCP_CONSENTS },
   { area: "mcp", plugin: mcpRoutes, prefix: API_ROUTES.MCP },
   { area: "composite", plugin: syncRoutes, prefix: API_ROUTES.SYNC },

@@ -7,15 +7,18 @@ import {
   bridgeHeartbeatResponseSchema,
   bridgeRegisterDeviceRequestSchema,
   bridgeRegisterDeviceResponseSchema,
+  bridgeRunEnrichmentRequestSchema,
   bridgeRunFinishRequestSchema,
   bridgeRunLeaseRequestSchema,
   bridgeRunLeaseResponseSchema,
-  bridgeRunListItemSchema,
+  bridgeRunResponseSchema,
+  linkedInConnectionsBatchRequestSchema,
 } from "@bondery/schemas/bridge";
 import {
   conflictResponse,
   noContentResponse,
   standardErrorResponses,
+  unprocessableResponse,
 } from "@bondery/schemas/http/responses";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { z } from "zod";
@@ -25,12 +28,15 @@ import {
   registerBridgeDevice,
   uninstallBridgeDevice,
 } from "../../lib/bridge/devices.js";
+import { ingestBridgeConnections, ingestBridgeEnrichment } from "../../lib/bridge/ingest.js";
 import { acquireBridgeRun, finishBridgeRun } from "../../lib/bridge/runs.js";
 import { getAuth } from "../../lib/platform/auth/strategies.js";
 import { unauthorized } from "../../lib/platform/errors/http-errors.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { withCreatedResponse, withOkResponse } from "../../lib/platform/openapi/responses.js";
+import { ENRICH_TIER, IMPORT_TIER } from "../../lib/platform/rate-limit.js";
 import { withDomainRoute } from "../../lib/platform/with-domain-route.js";
+import { captureBridgeSyncRunComplete } from "../../services/analytics/bridge-run.js";
 
 const AT = "2026-12-14T08:00:00.000Z";
 const DEVICE_ID = "11111111-1111-4111-8111-111111111111";
@@ -116,31 +122,60 @@ const finishBodySchema = bridgeRunFinishRequestSchema.meta({
   example: { errorCode: null, status: "ok" },
 });
 
-const finishResponseSchema = z
-  .object({
-    run: bridgeRunListItemSchema.describe("Closed run, including the counts the server stored"),
-  })
-  .meta({
-    example: {
-      run: {
-        connector: "linkedin",
-        deviceId: DEVICE_ID,
-        discovered: 0,
-        enriched: 0,
-        errorCode: null,
-        failed: 0,
-        finishedAt: AT,
-        id: RUN_ID,
-        imported: 0,
-        startedAt: AT,
-        status: "ok",
-        trigger: "schedule",
-      },
+const finishResponseSchema = bridgeRunResponseSchema.meta({
+  example: {
+    run: {
+      connector: "linkedin",
+      deviceId: DEVICE_ID,
+      discovered: 0,
+      enriched: 0,
+      errorCode: null,
+      failed: 0,
+      finishedAt: AT,
+      id: RUN_ID,
+      imported: 0,
+      startedAt: AT,
+      status: "ok",
+      trigger: "schedule",
     },
-  });
+  },
+});
 
 const runParamsSchema = z.object({
   id: z.uuid().describe("Run identifier"),
+});
+
+const connectionsBodySchema = linkedInConnectionsBatchRequestSchema.meta({
+  example: {
+    connections: [
+      {
+        connectedAt: AT,
+        firstName: "Casey",
+        handle: "casey-quinn",
+        headline: "Keeps the studio calendar",
+        lastName: "Quinn",
+        photoUrl: null,
+      },
+    ],
+  },
+});
+
+const enrichmentBodySchema = bridgeRunEnrichmentRequestSchema.meta({
+  example: {
+    enrichment: {
+      completeness: 1,
+      firstName: "Casey",
+      linkedinBio: "Keeps the studio calendar",
+      sections: {
+        bio: "ok",
+        education: "empty",
+        identity: "ok",
+        location: "empty",
+        workHistory: "empty",
+      },
+    },
+    handle: "casey-quinn",
+  },
 });
 
 function requireBridgeSession(request: Parameters<typeof getAuth>[0]): {
@@ -284,13 +319,80 @@ export const bridgeDeviceRoutes: AppRoutePlugin = async (fastify) => {
     },
     withDomainRoute(
       { body: finishBodySchema, params: runParamsSchema },
-      async (_ctx, { body, params, request }) => {
+      async (ctx, { body, params, request }) => {
         const { userId } = requireBridgeSession(request);
-        return finishBridgeRun({
+        const result = await finishBridgeRun({
           deviceId: requireBridgeDeviceId(request),
           errorCode: body.errorCode,
           runId: params.id,
           status: body.status,
+          userId,
+        });
+        await captureBridgeSyncRunComplete(ctx, result.run);
+        return result;
+      },
+    ),
+  );
+
+  fastify.post(
+    "/runs/:id/connections",
+    {
+      config: { rateLimit: IMPORT_TIER },
+      schema: {
+        body: connectionsBodySchema,
+        description:
+          "Import up to 100 LinkedIn connections into this open run. The run accepts 200 connections in total. Sending the same handle again does not change the run. A closed run is rejected.",
+        params: runParamsSchema,
+        response: {
+          ...withOkResponse(bridgeRunResponseSchema, "Run after the connection write"),
+          ...conflictResponse,
+          ...unprocessableResponse,
+        },
+        summary: "Import Bridge connections",
+      } satisfies FastifyZodOpenApiSchema,
+    },
+    withDomainRoute(
+      { body: connectionsBodySchema, params: runParamsSchema },
+      async (ctx, { body, params, request }) => {
+        const { userId } = requireBridgeSession(request);
+        return ingestBridgeConnections({
+          connections: body.connections,
+          ctx,
+          deviceId: requireBridgeDeviceId(request),
+          runId: params.id,
+          userId,
+        });
+      },
+    ),
+  );
+
+  fastify.post(
+    "/runs/:id/enrichments",
+    {
+      config: { rateLimit: ENRICH_TIER },
+      schema: {
+        body: enrichmentBodySchema,
+        description:
+          "Enrich one imported LinkedIn profile on this open run. A run accepts 25 enrichments. A user accepts 70 enrichments in 24 hours. Sending the same handle again does not change the run.",
+        params: runParamsSchema,
+        response: {
+          ...withOkResponse(bridgeRunResponseSchema, "Run after the enrichment write"),
+          ...conflictResponse,
+          ...unprocessableResponse,
+        },
+        summary: "Enrich one Bridge profile",
+      } satisfies FastifyZodOpenApiSchema,
+    },
+    withDomainRoute(
+      { body: enrichmentBodySchema, params: runParamsSchema },
+      async (ctx, { body, params, request }) => {
+        const { userId } = requireBridgeSession(request);
+        return ingestBridgeEnrichment({
+          ctx,
+          deviceId: requireBridgeDeviceId(request),
+          enrichment: body.enrichment,
+          handle: body.handle,
+          runId: params.id,
           userId,
         });
       },

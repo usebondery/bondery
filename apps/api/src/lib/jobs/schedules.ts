@@ -1,12 +1,14 @@
 import type { FastifyBaseLogger } from "fastify";
 import { getBoss } from "./boss.js";
 import {
+  runBridgeCleanupJob,
   runEnrichQueueCleanup,
   runIdempotencyKeyCleanup,
   runReviewerAccessSweep,
   runTlsCertificateCheck,
 } from "./workers.js";
 
+const BRIDGE_CLEANUP_QUEUE = "bridge-cleanup";
 const ENRICH_CLEANUP_QUEUE = "enrich-queue-cleanup";
 const HOURLY_REMINDER_QUEUE = "reminder-digest-hourly";
 const IDEMPOTENCY_CLEANUP_QUEUE = "idempotency-key-cleanup";
@@ -19,6 +21,7 @@ const JOB_QUEUES = [
   IDEMPOTENCY_CLEANUP_QUEUE,
   REVIEWER_ACCESS_SWEEP_QUEUE,
   TLS_CERTIFICATE_QUEUE,
+  BRIDGE_CLEANUP_QUEUE,
 ] as const;
 
 /** pg-boss requires queues to exist before workers or schedules attach. */
@@ -50,6 +53,11 @@ export async function registerJobWorkers(log: FastifyBaseLogger): Promise<void> 
   await boss.work(TLS_CERTIFICATE_QUEUE, async () => {
     await runTlsCertificateCheck(log);
   });
+
+  await boss.work(BRIDGE_CLEANUP_QUEUE, async () => {
+    log.info("Running Bridge cleanup job");
+    await runBridgeCleanupJob(log);
+  });
 }
 
 export async function registerJobSchedules(log: FastifyBaseLogger): Promise<void> {
@@ -69,6 +77,9 @@ export async function registerJobSchedules(log: FastifyBaseLogger): Promise<void
 
   // Daily Postgres and object storage certificate expiry check at 03:30 UTC
   await boss.schedule(TLS_CERTIFICATE_QUEUE, "30 3 * * *", {}, { tz: "UTC" });
+
+  // Daily Bridge retention at 03:45 UTC
+  await boss.schedule(BRIDGE_CLEANUP_QUEUE, "45 3 * * *", {}, { tz: "UTC" });
 
   log.info({ queues: [...JOB_QUEUES] }, "pg-boss schedules registered");
 }

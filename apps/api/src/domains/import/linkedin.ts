@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@bondery/db";
 import type { LinkedInImportCommitResponse } from "@bondery/schemas";
 import type { SyncChange } from "@bondery/schemas/sync";
+import type { BridgeRunIngestContext } from "../../lib/bridge/run-context.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { emitSyncBatch } from "../../lib/sync/emit-change.js";
@@ -138,6 +139,7 @@ export async function commitLinkedInImport(
     email?: string | null;
     connectedAt?: string | null;
   }>,
+  run?: BridgeRunIngestContext,
 ): Promise<LinkedInImportCommitResponse> {
   const { user, log } = ctx;
   const db = domainDb(ctx);
@@ -349,6 +351,22 @@ export async function commitLinkedInImport(
   }
 
   await emitLinkedInImportSync(ctx, touchedPersonIds);
+
+  if (run) {
+    const createdHandles = new Set(toInsert.map((contact) => contact.linkedinUsername.trim()));
+    const items = [...toInsert, ...toUpdate].map((contact) => {
+      const handle = contact.linkedinUsername.trim();
+      const personId = handleToPersonId.get(handle) ?? null;
+      let outcome: "created" | "existed" | "failed" = "existed";
+      if (!personId) {
+        outcome = "failed";
+      } else if (createdHandles.has(handle)) {
+        outcome = "created";
+      }
+      return { handle, outcome, personId };
+    });
+    await run.recordItems(items);
+  }
 
   return {
     importedCount,

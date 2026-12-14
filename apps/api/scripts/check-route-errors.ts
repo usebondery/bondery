@@ -61,7 +61,7 @@ function checkCatalogCodes(filePath: string): void {
     const loc = `${rel}:${i + 1}`;
 
     for (const match of line.matchAll(
-      /(?:internal|badRequest|notFound|forbidden|conflict|unauthorized)\([^)]*?,\s*"([a-z][a-z0-9_]+)"/g,
+      /(?:internal|badRequest|notFound|forbidden|conflict|unauthorized|unprocessable)\([^)]*?,\s*"([a-z][a-z0-9_]+)"/g,
     )) {
       if (!isApiErrorCode(match[1])) {
         violations.push(`${loc}: unknown API error code "${match[1]}"`);
@@ -69,7 +69,7 @@ function checkCatalogCodes(filePath: string): void {
     }
 
     for (const match of line.matchAll(
-      /(?:internal|badRequest|notFound|forbidden|conflict|unauthorized)\(\s*"([a-z][a-z0-9_]+)"/g,
+      /(?:internal|badRequest|notFound|forbidden|conflict|unauthorized|unprocessable)\(\s*"([a-z][a-z0-9_]+)"/g,
     )) {
       if (!isApiErrorCode(match[1])) {
         violations.push(`${loc}: unknown API error code "${match[1]}"`);

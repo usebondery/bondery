@@ -7,6 +7,7 @@ import {
   EXAMPLE_ERROR_403,
   EXAMPLE_ERROR_404,
   EXAMPLE_ERROR_409,
+  EXAMPLE_ERROR_422,
   EXAMPLE_ERROR_426,
   EXAMPLE_ERROR_429,
   EXAMPLE_ERROR_500,
@@ -162,6 +163,11 @@ export const standardErrorResponsesWithoutRateLimit = standardErrorResponsesFor(
 /** HTTP 409 conflict with standard ApiError body. */
 export const conflictResponse = {
   409: errorResponse("Conflict", EXAMPLE_ERROR_409),
+} as const;
+
+/** HTTP 422 when a Bridge run is over its cap. */
+export const unprocessableResponse = {
+  422: errorResponse("Unprocessable", EXAMPLE_ERROR_422),
 } as const;
 
 /** HTTP 409 sync conflict including the current server contact. */

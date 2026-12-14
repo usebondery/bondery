@@ -24388,6 +24388,625 @@ paths:
                   type: service_unavailable_error
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /me/bridge/devices:
+    get:
+      summary: List Bridge computers
+      tags:
+        - Me
+      description: List computers that sync for the signed-in user, with connector state and the newest run. The provider
+        account id is omitted.
+      security: *a2
+      responses:
+        "200":
+          description: Bridge computers
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                devices:
+                  - appVersion: 0.1.0
+                    connectors:
+                      - accountLabel: Casey Quinn
+                        connector: linkedin
+                        nextRunAt: 2026-12-14T08:00:00.000Z
+                        status: watching
+                    id: 11111111-1111-4111-8111-111111111111
+                    installId: 22222222-2222-4222-8222-222222222222
+                    lastRun:
+                      errorCode: null
+                      finishedAt: 2026-12-14T08:00:00.000Z
+                      id: 33333333-3333-4333-8333-333333333333
+                      startedAt: 2026-12-14T08:00:00.000Z
+                      status: ok
+                      trigger: schedule
+                    lastSeenAt: 2026-12-14T08:00:00.000Z
+                    name: Studio Mac
+                    platform: macos
+                    signedOutAt: null
+              schema:
+                type: object
+                properties:
+                  devices:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        appVersion:
+                          type: string
+                          minLength: 1
+                          maxLength: 64
+                          description: Bridge semver running on this computer
+                        id:
+                          type: string
+                          format: uuid
+                          description: Device identifier
+                        installId:
+                          type: string
+                          format: uuid
+                          description: Install id the Bridge generated once
+                        lastSeenAt:
+                          type: string
+                          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                          description: Last heartbeat from this computer
+                        name:
+                          type: string
+                          minLength: 1
+                          maxLength: 80
+                          description: Computer name. The user can rename it.
+                        platform:
+                          type: string
+                          enum:
+                            - macos
+                            - windows
+                          description: Operating system of this computer
+                        signedOutAt:
+                          nullable: true
+                          description: Time this computer was signed out. Null while it is active.
+                          type: string
+                          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        connectors:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              accountLabel:
+                                nullable: true
+                                description: Display name of the connected account. Null when none is connected.
+                                type: string
+                                minLength: 1
+                                maxLength: 120
+                              connector:
+                                type: string
+                                enum:
+                                  - linkedin
+                                description: Connector this run belongs to
+                              nextRunAt:
+                                nullable: true
+                                description: Next time this connector may run
+                                type: string
+                                pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                              status:
+                                type: string
+                                enum:
+                                  - auth_required
+                                  - check_in
+                                  - linkedin_not_connected
+                                  - offline
+                                  - ok
+                                  - paused
+                                  - restricted
+                                  - server_unreachable
+                                  - signed_out
+                                  - stale
+                                  - synced_elsewhere
+                                  - syncing
+                                  - throttled
+                                  - unsupported_server
+                                  - update_required
+                                  - watching
+                                description: User-facing sync state for one connector
+                            required:
+                              - accountLabel
+                              - connector
+                              - nextRunAt
+                              - status
+                            additionalProperties: false
+                          description: Connectors on this computer. The provider account id is omitted.
+                        lastRun:
+                          nullable: true
+                          description: Newest run on this computer. Null when none.
+                          type: object
+                          properties:
+                            errorCode:
+                              nullable: true
+                              description: Machine-readable failure code. Null when the run has no error.
+                              type: string
+                              minLength: 1
+                              maxLength: 64
+                            finishedAt:
+                              nullable: true
+                              description: Time the run closed. Null while it is open.
+                              type: string
+                              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                            id:
+                              type: string
+                              format: uuid
+                              description: Run identifier
+                            startedAt:
+                              type: string
+                              pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                              description: Time the server opened this run
+                            status:
+                              type: string
+                              enum:
+                                - abandoned
+                                - auth_required
+                                - failed
+                                - ok
+                                - partial
+                                - running
+                                - throttled
+                              description: Server-owned outcome of a Bridge run
+                            trigger:
+                              type: string
+                              enum:
+                                - catch_up
+                                - manual
+                                - schedule
+                              description: Why the Bridge asked for this run
+                          required:
+                            - errorCode
+                            - finishedAt
+                            - id
+                            - startedAt
+                            - status
+                            - trigger
+                          additionalProperties: false
+                      required:
+                        - appVersion
+                        - id
+                        - installId
+                        - lastSeenAt
+                        - name
+                        - platform
+                        - signedOutAt
+                        - connectors
+                        - lastRun
+                      additionalProperties: false
+                    description: Computers registered for this account. The provider account id is omitted.
+                required:
+                  - devices
+                additionalProperties: false
+                example:
+                  devices:
+                    - appVersion: 0.1.0
+                      connectors:
+                        - accountLabel: Casey Quinn
+                          connector: linkedin
+                          nextRunAt: 2026-12-14T08:00:00.000Z
+                          status: watching
+                      id: 11111111-1111-4111-8111-111111111111
+                      installId: 22222222-2222-4222-8222-222222222222
+                      lastRun:
+                        errorCode: null
+                        finishedAt: 2026-12-14T08:00:00.000Z
+                        id: 33333333-3333-4333-8333-333333333333
+                        startedAt: 2026-12-14T08:00:00.000Z
+                        status: ok
+                        trigger: schedule
+                      lastSeenAt: 2026-12-14T08:00:00.000Z
+                      name: Studio Mac
+                      platform: macos
+                      signedOutAt: null
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/bridge/runs:
+    get:
+      summary: List Bridge runs
+      tags:
+        - Me
+      description: List Bridge runs for the signed-in user, newest start time first. `device_id` and `connector` are optional
+        filters.
+      parameters:
+        - schema:
+            default: 50
+            description: Maximum number of records to return. Defaults to 50, maximum 200.
+            type: integer
+            minimum: 1
+            maximum: 200
+          in: query
+          name: limit
+          description: Maximum number of records to return. Defaults to 50, maximum 200.
+        - schema:
+            default: 0
+            description: Number of records to skip before returning results. Defaults to 0.
+            type: integer
+            minimum: 0
+            maximum: 9007199254740991
+          in: query
+          name: offset
+          description: Number of records to skip before returning results. Defaults to 0.
+        - schema:
+            description: Limit the list to one connector
+            type: string
+            enum:
+              - linkedin
+          in: query
+          name: connector
+          description: Limit the list to one connector
+        - schema:
+            description: Limit the list to one computer
+            type: string
+            format: uuid
+          in: query
+          name: device_id
+          description: Limit the list to one computer
+      security: *a2
+      responses:
+        "200":
+          description: Bridge runs
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  runs:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        connector:
+                          type: string
+                          enum:
+                            - linkedin
+                          description: Connector this run belongs to
+                        deviceId:
+                          type: string
+                          format: uuid
+                          description: Device that ran this sync
+                        discovered:
+                          type: integer
+                          minimum: 0
+                          maximum: 9007199254740991
+                          description: Connections the run found
+                        enriched:
+                          type: integer
+                          minimum: 0
+                          maximum: 9007199254740991
+                          description: Profiles the run enriched
+                        errorCode:
+                          nullable: true
+                          description: Machine-readable failure code. Null when the run has no error.
+                          type: string
+                          minLength: 1
+                          maxLength: 64
+                        failed:
+                          type: integer
+                          minimum: 0
+                          maximum: 9007199254740991
+                          description: Items the run failed to write
+                        finishedAt:
+                          nullable: true
+                          description: Time the run closed. Null while it is open.
+                          type: string
+                          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        id:
+                          type: string
+                          format: uuid
+                          description: Run identifier
+                        imported:
+                          type: integer
+                          minimum: 0
+                          maximum: 9007199254740991
+                          description: Connections the run imported
+                        startedAt:
+                          type: string
+                          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                          description: Time the server opened this run
+                        status:
+                          type: string
+                          enum:
+                            - abandoned
+                            - auth_required
+                            - failed
+                            - ok
+                            - partial
+                            - running
+                            - throttled
+                          description: Server-owned outcome of a Bridge run
+                        trigger:
+                          type: string
+                          enum:
+                            - catch_up
+                            - manual
+                            - schedule
+                          description: Why the Bridge asked for this run
+                      required:
+                        - connector
+                        - deviceId
+                        - discovered
+                        - enriched
+                        - errorCode
+                        - failed
+                        - finishedAt
+                        - id
+                        - imported
+                        - startedAt
+                        - status
+                        - trigger
+                      additionalProperties: false
+                    description: Records on this page
+                  pagination:
+                    $ref: "#/components/schemas/PaginationMeta"
+                required:
+                  - runs
+                  - pagination
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /me/api-keys:
     get:
       summary: List API keys
@@ -25064,6 +25683,472 @@ paths:
               $ref: "#/components/headers/RateLimit"
             RateLimit-Policy:
               $ref: "#/components/headers/RateLimitPolicy"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/bridge/devices/{id}:
+    patch:
+      summary: Rename a Bridge computer
+      tags:
+        - Me
+      description: Rename one computer owned by the signed-in user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 80
+                  description: Computer name. The user can rename it.
+              required:
+                - name
+            example:
+              name: Studio Mac
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+            description: Computer identifier
+          in: path
+          name: id
+          required: true
+          description: Computer identifier
+      security: *a2
+      responses:
+        "200":
+          description: Renamed computer
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                device:
+                  appVersion: 0.1.0
+                  id: 11111111-1111-4111-8111-111111111111
+                  installId: 22222222-2222-4222-8222-222222222222
+                  lastSeenAt: 2026-12-14T08:00:00.000Z
+                  name: Studio Mac
+                  platform: macos
+                  signedOutAt: null
+              schema:
+                type: object
+                properties:
+                  device:
+                    type: object
+                    properties:
+                      appVersion:
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                        description: Bridge semver running on this computer
+                      id:
+                        type: string
+                        format: uuid
+                        description: Device identifier
+                      installId:
+                        type: string
+                        format: uuid
+                        description: Install id the Bridge generated once
+                      lastSeenAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Last heartbeat from this computer
+                      name:
+                        type: string
+                        minLength: 1
+                        maxLength: 80
+                        description: Computer name. The user can rename it.
+                      platform:
+                        type: string
+                        enum:
+                          - macos
+                          - windows
+                        description: Operating system of this computer
+                      signedOutAt:
+                        nullable: true
+                        description: Time this computer was signed out. Null while it is active.
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                    required:
+                      - appVersion
+                      - id
+                      - installId
+                      - lastSeenAt
+                      - name
+                      - platform
+                      - signedOutAt
+                    additionalProperties: false
+                    description: This computer
+                required:
+                  - device
+                additionalProperties: false
+                example:
+                  device:
+                    appVersion: 0.1.0
+                    id: 11111111-1111-4111-8111-111111111111
+                    installId: 22222222-2222-4222-8222-222222222222
+                    lastSeenAt: 2026-12-14T08:00:00.000Z
+                    name: Studio Mac
+                    platform: macos
+                    signedOutAt: null
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/bridge/devices/{id}/sign-out:
+    post:
+      summary: Sign out a Bridge computer
+      tags:
+        - Me
+      description: Revoke the token family for one computer and mark it signed out. The computer row stays.
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+            description: Computer identifier
+          in: path
+          name: id
+          required: true
+          description: Computer identifier
+      security: *a2
+      responses:
+        "200":
+          description: Signed-out computer
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              example:
+                device:
+                  appVersion: 0.1.0
+                  id: 11111111-1111-4111-8111-111111111111
+                  installId: 22222222-2222-4222-8222-222222222222
+                  lastSeenAt: 2026-12-14T08:00:00.000Z
+                  name: Studio Mac
+                  platform: macos
+                  signedOutAt: null
+              schema:
+                type: object
+                properties:
+                  device:
+                    type: object
+                    properties:
+                      appVersion:
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                        description: Bridge semver running on this computer
+                      id:
+                        type: string
+                        format: uuid
+                        description: Device identifier
+                      installId:
+                        type: string
+                        format: uuid
+                        description: Install id the Bridge generated once
+                      lastSeenAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Last heartbeat from this computer
+                      name:
+                        type: string
+                        minLength: 1
+                        maxLength: 80
+                        description: Computer name. The user can rename it.
+                      platform:
+                        type: string
+                        enum:
+                          - macos
+                          - windows
+                        description: Operating system of this computer
+                      signedOutAt:
+                        nullable: true
+                        description: Time this computer was signed out. Null while it is active.
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                    required:
+                      - appVersion
+                      - id
+                      - installId
+                      - lastSeenAt
+                      - name
+                      - platform
+                      - signedOutAt
+                    additionalProperties: false
+                    description: This computer
+                required:
+                  - device
+                additionalProperties: false
+                example:
+                  device:
+                    appVersion: 0.1.0
+                    id: 11111111-1111-4111-8111-111111111111
+                    installId: 22222222-2222-4222-8222-222222222222
+                    lastSeenAt: 2026-12-14T08:00:00.000Z
+                    name: Studio Mac
+                    platform: macos
+                    signedOutAt: null
         "400":
           description: Invalid request
           content:
@@ -29349,7 +30434,7 @@ paths:
                       - status
                       - trigger
                     additionalProperties: false
-                    description: Closed run, including the counts the server stored
+                    description: Run, including the counts the server stored
                 required:
                   - run
                 additionalProperties: false
@@ -29439,6 +30524,802 @@ paths:
                   message: Relationship already exists
                   request_id: 00000000-0000-0000-0000-000000000000
                   type: conflict_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /bridge/runs/{id}/connections:
+    post:
+      summary: Import Bridge connections
+      tags:
+        - Bridge
+      description: Import up to 100 LinkedIn connections into this open run. The run accepts 200 connections in total. Sending
+        the same handle again does not change the run. A closed run is rejected.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                connections:
+                  maxItems: 100
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      connectedAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Time LinkedIn recorded this connection
+                      firstName:
+                        type: string
+                        maxLength: 50
+                        description: Given name
+                      handle:
+                        type: string
+                        minLength: 1
+                        maxLength: 100
+                        description: LinkedIn public handle
+                      headline:
+                        nullable: true
+                        description: Short role or description line. Null when LinkedIn has none.
+                        type: string
+                        maxLength: 100
+                      lastName:
+                        type: string
+                        maxLength: 50
+                        description: Family name
+                      photoUrl:
+                        nullable: true
+                        description: Profile photo URL. Null when LinkedIn has none.
+                        type: string
+                        maxLength: 2048
+                        format: uri
+                    required:
+                      - connectedAt
+                      - firstName
+                      - handle
+                      - headline
+                      - lastName
+                      - photoUrl
+                  description: New connections to import. At most 100 items.
+              required:
+                - connections
+            example:
+              connections:
+                - connectedAt: 2026-12-14T08:00:00.000Z
+                  firstName: Casey
+                  handle: casey-quinn
+                  headline: Keeps the studio calendar
+                  lastName: Quinn
+                  photoUrl: null
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+            description: Run identifier
+          in: path
+          name: id
+          required: true
+          description: Run identifier
+      security: *a2
+      responses:
+        "200":
+          description: Run after the connection write
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run:
+                    type: object
+                    properties:
+                      connector:
+                        type: string
+                        enum:
+                          - linkedin
+                        description: Connector this run belongs to
+                      deviceId:
+                        type: string
+                        format: uuid
+                        description: Device that ran this sync
+                      discovered:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Connections the run found
+                      enriched:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Profiles the run enriched
+                      errorCode:
+                        nullable: true
+                        description: Machine-readable failure code. Null when the run has no error.
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                      failed:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Items the run failed to write
+                      finishedAt:
+                        nullable: true
+                        description: Time the run closed. Null while it is open.
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      id:
+                        type: string
+                        format: uuid
+                        description: Run identifier
+                      imported:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Connections the run imported
+                      startedAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Time the server opened this run
+                      status:
+                        type: string
+                        enum:
+                          - abandoned
+                          - auth_required
+                          - failed
+                          - ok
+                          - partial
+                          - running
+                          - throttled
+                        description: Server-owned outcome of a Bridge run
+                      trigger:
+                        type: string
+                        enum:
+                          - catch_up
+                          - manual
+                          - schedule
+                        description: Why the Bridge asked for this run
+                    required:
+                      - connector
+                      - deviceId
+                      - discovered
+                      - enriched
+                      - errorCode
+                      - failed
+                      - finishedAt
+                      - id
+                      - imported
+                      - startedAt
+                      - status
+                      - trigger
+                    additionalProperties: false
+                    description: Run, including the counts the server stored
+                required:
+                  - run
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Conflict
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Relationship already exists. Call get_relationships for that personId and update the existing
+                    relationship instead of creating another.
+                  code: relationship_already_exists
+                  doc_url: https://usebondery.com/docs/api/errors/relationship_already_exists
+                  message: Relationship already exists
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: conflict_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: Unprocessable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: This run has reached its limit. Stop sending items for this run. Call POST /bridge/runs when the next run
+                    is allowed.
+                  code: bridge_run_limit_reached
+                  doc_url: https://usebondery.com/docs/api/errors/bridge_run_limit_reached
+                  message: This run has reached its limit
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "426":
+          description: Upgrade required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Sync protocol version mismatch. Read doc_url for the recovery steps, then retry the call.
+                  code: sync_protocol_mismatch
+                  doc_url: https://usebondery.com/docs/api/errors/sync_protocol_mismatch
+                  message: Sync protocol version mismatch
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  details:
+                    clientVersion: null
+                    requiredVersion: 2
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many requests
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Rate limit exceeded. Retry in 42 seconds. Wait for the number of seconds in retry_after, then retry the
+                    same call. Do not retry in a loop.
+                  code: rate_limit_exceeded
+                  doc_url: https://usebondery.com/docs/api/errors/rate_limit_exceeded
+                  message: Rate limit exceeded. Retry in 42 seconds.
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: rate_limit_error
+                  retry_after: 42
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Internal Server Error. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: internal_server_error
+                  doc_url: https://usebondery.com/docs/api/errors/internal_server_error
+                  message: Internal Server Error
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: api_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Service unavailable. Retry the call once with the same arguments. If it fails again, tell the user the
+                    request_id and report the failure.
+                  code: service_unavailable
+                  doc_url: https://usebondery.com/docs/api/errors/service_unavailable
+                  message: Service unavailable
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: service_unavailable_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /bridge/runs/{id}/enrichments:
+    post:
+      summary: Enrich one Bridge profile
+      tags:
+        - Bridge
+      description: Enrich one imported LinkedIn profile on this open run. A run accepts 25 enrichments. A user accepts 70
+        enrichments in 24 hours. Sending the same handle again does not change the run.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                enrichment:
+                  type: object
+                  properties:
+                    educationHistory:
+                      description: Education history scraped from the profile
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          degree:
+                            description: Degree or program name
+                            type: string
+                          description:
+                            description: Education description
+                            type: string
+                          endDate:
+                            description: End date. Omit when this program is current.
+                            type: string
+                          schoolLinkedinId:
+                            description: LinkedIn school identifier
+                            type: string
+                          schoolLogoUrl:
+                            description: School logo image URL
+                            type: string
+                          schoolName:
+                            type: string
+                            description: School name
+                          startDate:
+                            description: Start date
+                            type: string
+                        required:
+                          - schoolName
+                    firstName:
+                      description: Given name
+                      type: string
+                    headline:
+                      description: Short role or description line
+                      nullable: true
+                      type: string
+                    lastName:
+                      description: Family name
+                      nullable: true
+                      type: string
+                    linkedinBio:
+                      description: LinkedIn about text
+                      nullable: true
+                      type: string
+                    location:
+                      description: Free-text location
+                      nullable: true
+                      type: string
+                    middleName:
+                      description: Middle name
+                      nullable: true
+                      type: string
+                    profileImageUrl:
+                      description: Profile image URL to import as the avatar
+                      nullable: true
+                      type: string
+                    workHistory:
+                      description: Work history scraped from the profile
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          companyLinkedinId:
+                            description: LinkedIn company identifier
+                            type: string
+                          companyLogoUrl:
+                            description: Company logo image URL
+                            type: string
+                          companyName:
+                            type: string
+                            description: Company name
+                          description:
+                            description: Role description
+                            type: string
+                          employmentType:
+                            description: Employment type, such as full-time
+                            type: string
+                          endDate:
+                            description: End date. Omit when this role is current.
+                            type: string
+                          location:
+                            description: Free-text location
+                            type: string
+                          startDate:
+                            description: Start date
+                            type: string
+                          title:
+                            description: Job title
+                            type: string
+                        required:
+                          - companyName
+                    completeness:
+                      type: number
+                      minimum: 0
+                      maximum: 1
+                      description: Share of sections that are ok or empty, from 0 to 1
+                    sections:
+                      type: object
+                      properties:
+                        bio:
+                          type: string
+                          enum:
+                            - blocked
+                            - empty
+                            - failed
+                            - layout-drift
+                            - ok
+                          description: Status of the bio section
+                        education:
+                          type: string
+                          enum:
+                            - blocked
+                            - empty
+                            - failed
+                            - layout-drift
+                            - ok
+                          description: Status of the education section
+                        identity:
+                          type: string
+                          enum:
+                            - blocked
+                            - empty
+                            - failed
+                            - layout-drift
+                            - ok
+                          description: Status of the identity section
+                        location:
+                          type: string
+                          enum:
+                            - blocked
+                            - empty
+                            - failed
+                            - layout-drift
+                            - ok
+                          description: Status of the location section
+                        workHistory:
+                          type: string
+                          enum:
+                            - blocked
+                            - empty
+                            - failed
+                            - layout-drift
+                            - ok
+                          description: Status of the work history section
+                      required:
+                        - bio
+                        - education
+                        - identity
+                        - location
+                        - workHistory
+                      description: Status of each profile section
+                  required:
+                    - completeness
+                    - sections
+                  description: Profile fields and how complete each section is
+                handle:
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                  description: LinkedIn public handle
+              required:
+                - enrichment
+                - handle
+            example:
+              enrichment:
+                completeness: 1
+                firstName: Casey
+                linkedinBio: Keeps the studio calendar
+                sections:
+                  bio: ok
+                  education: empty
+                  identity: ok
+                  location: empty
+                  workHistory: empty
+              handle: casey-quinn
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+            description: Run identifier
+          in: path
+          name: id
+          required: true
+          description: Run identifier
+      security: *a2
+      responses:
+        "200":
+          description: Run after the enrichment write
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimitPolicy"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run:
+                    type: object
+                    properties:
+                      connector:
+                        type: string
+                        enum:
+                          - linkedin
+                        description: Connector this run belongs to
+                      deviceId:
+                        type: string
+                        format: uuid
+                        description: Device that ran this sync
+                      discovered:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Connections the run found
+                      enriched:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Profiles the run enriched
+                      errorCode:
+                        nullable: true
+                        description: Machine-readable failure code. Null when the run has no error.
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                      failed:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Items the run failed to write
+                      finishedAt:
+                        nullable: true
+                        description: Time the run closed. Null while it is open.
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                      id:
+                        type: string
+                        format: uuid
+                        description: Run identifier
+                      imported:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        description: Connections the run imported
+                      startedAt:
+                        type: string
+                        pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        description: Time the server opened this run
+                      status:
+                        type: string
+                        enum:
+                          - abandoned
+                          - auth_required
+                          - failed
+                          - ok
+                          - partial
+                          - running
+                          - throttled
+                        description: Server-owned outcome of a Bridge run
+                      trigger:
+                        type: string
+                        enum:
+                          - catch_up
+                          - manual
+                          - schedule
+                        description: Why the Bridge asked for this run
+                    required:
+                      - connector
+                      - deviceId
+                      - discovered
+                      - enriched
+                      - errorCode
+                      - failed
+                      - finishedAt
+                      - id
+                      - imported
+                      - startedAt
+                      - status
+                      - trigger
+                    additionalProperties: false
+                    description: Run, including the counts the server stored
+                required:
+                  - run
+                additionalProperties: false
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: body.email Invalid input. Read details for the rejected fields, correct those arguments, then retry the
+                    call.
+                  code: validation_error
+                  doc_url: https://usebondery.com/docs/api/errors/validation_error
+                  message: body.email Invalid input
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
+                  param: body.email
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Unauthorized - Please log in. Reconnect the client and approve access, then retry the call.
+                  code: auth_required
+                  doc_url: https://usebondery.com/docs/api/errors/auth_required
+                  message: Unauthorized - Please log in
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authentication_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Forbidden. Read doc_url for the recovery steps, then retry the call.
+                  code: api_key_route_forbidden
+                  doc_url: https://usebondery.com/docs/api/errors/api_key_route_forbidden
+                  message: Forbidden
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: authorization_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Contact not found. Call search_contacts with the person's name and retry with a personId from the
+                    results.
+                  code: contact_not_found
+                  doc_url: https://usebondery.com/docs/api/errors/contact_not_found
+                  message: Contact not found
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: not_found_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Conflict
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: Relationship already exists. Call get_relationships for that personId and update the existing
+                    relationship instead of creating another.
+                  code: relationship_already_exists
+                  doc_url: https://usebondery.com/docs/api/errors/relationship_already_exists
+                  message: Relationship already exists
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: conflict_error
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: Unprocessable
+          content:
+            application/json:
+              example:
+                error:
+                  agent_message: This run has reached its limit. Stop sending items for this run. Call POST /bridge/runs when the next run
+                    is allowed.
+                  code: bridge_run_limit_reached
+                  doc_url: https://usebondery.com/docs/api/errors/bridge_run_limit_reached
+                  message: This run has reached its limit
+                  request_id: 00000000-0000-0000-0000-000000000000
+                  type: invalid_request_error
               schema:
                 $ref: "#/components/schemas/ApiError"
         "426":

@@ -41,6 +41,11 @@ interface LinkedInEnrichment extends EnrichContactRequest {
   sections: LinkedInEnrichmentSections;
 }
 
+interface BridgeRunEnrichmentRequest {
+  enrichment: LinkedInEnrichment;
+  handle: string;
+}
+
 const linkedInHandleSchema = z
   .string()
   .trim()
@@ -94,7 +99,13 @@ const linkedInEnrichmentSchema = enrichContactRequestSchema.extend({
   sections: linkedInEnrichmentSectionsSchema.describe("Status of each profile section"),
 }) satisfies z.ZodType<LinkedInEnrichment>;
 
+const bridgeRunEnrichmentRequestSchema = z.object({
+  enrichment: linkedInEnrichmentSchema.describe("Profile fields and how complete each section is"),
+  handle: linkedInHandleSchema,
+}) satisfies z.ZodType<BridgeRunEnrichmentRequest>;
+
 export type {
+  BridgeRunEnrichmentRequest,
   LinkedInConnectionItem,
   LinkedInConnectionsBatchRequest,
   LinkedInEnrichment,
@@ -102,6 +113,7 @@ export type {
   LinkedInSectionStatus,
 };
 export {
+  bridgeRunEnrichmentRequestSchema,
   LINKEDIN_CONNECTIONS_BATCH_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
   LINKEDIN_PHOTO_URL_MAX_LENGTH,

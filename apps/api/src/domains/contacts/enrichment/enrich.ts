@@ -1,6 +1,7 @@
 import type { Prisma } from "@bondery/db";
 import { cleanPersonName } from "@bondery/helpers/name";
 import type { EnrichContactRequest } from "@bondery/schemas";
+import type { BridgeRunIngestContext } from "../../../lib/bridge/run-context.js";
 import {
   updateContactPhoto,
   uploadAllLinkedInLogos,
@@ -16,6 +17,7 @@ export async function enrichContact(
   ctx: DomainContext,
   personId: string,
   input: EnrichContactRequest,
+  run?: BridgeRunIngestContext,
 ): Promise<{ success: true }> {
   const { user, log } = ctx;
   const db = domainDb(ctx);
@@ -142,6 +144,10 @@ export async function enrichContact(
   const peopleChange = await buildPeopleRowChange(user.id, personId, db);
   if (peopleChange) {
     await emitSyncBatch(user.id, [peopleChange], syncEmitMetaFromContext(ctx), db);
+  }
+
+  if (run?.handle) {
+    await run.recordItems([{ handle: run.handle, outcome: "enriched", personId }]);
   }
 
   return { success: true };

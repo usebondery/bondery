@@ -1,7 +1,7 @@
 /**
  * Public Bridge discovery. Not a health probe.
- * `linkedinConnectionSync` is the operator stop switch. It stays false until
- * run ingestion exists. Device routes and the run lease do not flip it.
+ * `linkedinConnectionSync` is the operator stop switch.
+ * It is on because run ingestion accepts connection and enrichment writes.
  */
 
 import { MIN_BRIDGE_VERSION } from "@bondery/helpers";
@@ -17,7 +17,7 @@ import {
 import type { AppFastifyInstance } from "../platform/fastify-types.js";
 import { withUnmeteredOkResponse } from "../platform/openapi/responses.js";
 
-const LINKEDIN_CONNECTION_SYNC_ENABLED = false;
+const LINKEDIN_CONNECTION_SYNC_ENABLED = true;
 
 export function registerBridgeManifestRoute(fastify: AppFastifyInstance): void {
   fastify.get(

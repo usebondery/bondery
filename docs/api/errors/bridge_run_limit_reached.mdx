@@ -1,0 +1,35 @@
+---
+title: bridge_run_limit_reached
+description: This sync run hit its connection cap or its enrichment cap, or this user hit 70 enrichments in 24 hours. Wait for the next run, or wait until that window moves.
+last_updated: 2026-12-14
+---
+
+## When this happens
+
+`POST /bridge/runs/{id}/connections` would put the run over 200 connections, or `POST /bridge/runs/{id}/enrichments` would put the run over 25 enrichments or the user over 70 enrichments in the last 24 hours.
+
+A repeat of a handle that is already on the run does not count toward the cap.
+
+## What your integration should do
+
+Stop sending new items for this run. Call `POST /bridge/runs` when the next run is allowed. For the daily enrichment cap, wait until the oldest enrichment in the last 24 hours ages out.
+
+## What end users should see
+
+The desktop app stops the run and shows the next sync time. Product UI should not show the API message.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `invalid_request_error` |
+| **HTTP status** | 422 |
+| **code** | `bridge_run_limit_reached` |
+| **doc_url** | `/docs/api/errors/bridge_run_limit_reached` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/bridge/run-context.ts`
+- `apps/api/src/lib/bridge/ingest.ts`

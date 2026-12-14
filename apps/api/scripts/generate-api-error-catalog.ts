@@ -57,6 +57,9 @@ function walk(dir: string) {
     for (const m of content.matchAll(new RegExp(`conflict\\([^)]*?,\\s*"(${CODE})"`, "g"))) {
       addCode(m[1], 409, "conflict");
     }
+    for (const m of content.matchAll(new RegExp(`unprocessable\\([^)]*?,\\s*"(${CODE})"`, "g"))) {
+      addCode(m[1], 422, "unprocessable");
+    }
     for (const m of content.matchAll(
       new RegExp(`new DomainError\\([\\s\\S]*?,\\s*(\\d+),\\s*"(${CODE})"`, "g"),
     )) {
@@ -112,11 +115,11 @@ function extractAllCodes(dir: string): Set<string> {
       const content = readFileSync(path, "utf8");
       const patterns = [
         new RegExp(
-          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized)\\([^)]*?,\\s*"(${CODE})"`,
+          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized|unprocessable)\\([^)]*?,\\s*"(${CODE})"`,
           "g",
         ),
         new RegExp(
-          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized)\\(\\s*"(${CODE})"`,
+          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized|unprocessable)\\(\\s*"(${CODE})"`,
           "g",
         ),
         new RegExp(`new DomainError\\([\\s\\S]*?,\\s*"(${CODE})"`, "g"),

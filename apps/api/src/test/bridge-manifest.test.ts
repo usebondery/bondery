@@ -17,7 +17,7 @@ describe("bridge manifest", () => {
     const manifest = bridgeManifestSchema.parse(body);
     assert.equal(manifest.minBridgeVersion, MIN_BRIDGE_VERSION);
     assert.equal(manifest.oauth.clientId, BRIDGE_OAUTH_CLIENT_ID);
-    assert.equal(manifest.capabilities.linkedinConnectionSync, false);
+    assert.equal(manifest.capabilities.linkedinConnectionSync, true);
     assert.deepEqual(manifest.downloads, []);
     assert.equal(manifest.oauth.authorizationEndpoint.endsWith("/oauth2/authorize"), true);
     assert.equal(manifest.oauth.tokenEndpoint.endsWith("/oauth2/token"), true);

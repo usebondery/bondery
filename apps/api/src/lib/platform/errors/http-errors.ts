@@ -30,6 +30,10 @@ export function conflict(
   return new DomainError(message, 409, code, undefined, details);
 }
 
+export function unprocessable(message: string, code: ApiErrorCode): DomainError {
+  return new DomainError(message, 422, code);
+}
+
 export function internal(code: ApiErrorCode, cause?: unknown): DomainError {
   return new DomainError(GENERIC_500_MESSAGE, 500, code, cause);
 }

@@ -11,8 +11,8 @@
 import { prisma } from "@bondery/db";
 import { generateId } from "@bondery/helpers/ids";
 import type {
+  BridgeConnector,
   BridgeRunFinishRequest,
-  BridgeRunLeaseRequest,
   BridgeRunLeaseResponse,
   BridgeRunListItem,
   BridgeTrigger,
@@ -21,7 +21,7 @@ import { conflict, notFound } from "../platform/errors/http-errors.js";
 import { BRIDGE_RUN_ABANDON_AFTER_MS, bridgeRunWindow, runStartsTooSoon } from "./schedule.js";
 
 type LeaseInput = {
-  connector: BridgeRunLeaseRequest["connector"];
+  connector: BridgeConnector;
   deviceId: string;
   trigger: BridgeTrigger;
   userId: string;
@@ -35,7 +35,7 @@ type FinishInput = {
   userId: string;
 };
 
-function toRunListItem(row: {
+function toBridgeRunListItem(row: {
   connector: string;
   deviceId: string;
   discovered: number;
@@ -162,5 +162,7 @@ export async function finishBridgeRun(input: FinishInput): Promise<{ run: Bridge
   if (!row) {
     throw notFound("Sync run not found", "bridge_run_not_found");
   }
-  return { run: toRunListItem(row) };
+  return { run: toBridgeRunListItem(row) };
 }
+
+export { toBridgeRunListItem };
