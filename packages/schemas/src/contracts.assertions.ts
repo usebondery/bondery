@@ -219,8 +219,10 @@ function run() {
       },
     ],
   });
+  const [firstImportedContact] = importCommit.contacts;
+  assert(firstImportedContact, "instagramImportCommitRequestSchema should keep the contact");
   assertEqual(
-    importCommit.contacts[0].instagramUsername,
+    firstImportedContact.instagramUsername,
     "ada",
     "instagramImportCommitRequestSchema should parse contacts",
   );

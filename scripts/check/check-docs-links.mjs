@@ -69,7 +69,16 @@ function hasAnchor(content, hash) {
 function main() {
   const errors = [];
 
-  execSync("node scripts/pkg/generate-doc-links.mjs", { cwd: REPO_ROOT, stdio: "inherit" });
+  try {
+    execSync("node scripts/pkg/generate-doc-links.mjs --check", {
+      cwd: REPO_ROOT,
+      stdio: "inherit",
+    });
+  } catch {
+    errors.push(
+      "doc-links.generated.ts differs from the generator output. Run: pnpm run generate:doc-links",
+    );
+  }
 
   const registry = loadRegistry();
   const knownIds = new Set(registry.keys());

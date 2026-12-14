@@ -17,6 +17,7 @@ const PACKAGE_SRC_DIRS = [
   "schemas",
   "helpers",
   "vcard",
+  "connectors",
   "emails",
   "branding",
   "mantine-next",

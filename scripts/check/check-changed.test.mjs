@@ -25,6 +25,13 @@ describe("planChecks", () => {
     assert.ok(!names(["apps/api/src/main.ts"]).includes("i18n"));
   });
 
+  it("checks the doc link registry when it or its generator changes", () => {
+    assert.ok(names(["packages/helpers/src/docs/doc-links.generated.ts"]).includes("docs"));
+    assert.ok(names(["scripts/pkg/generate-doc-links.mjs"]).includes("docs"));
+  });
+});
+
+describe("planChecks for scripts and config", () => {
   it("tests the check scripts when they change", () => {
     assert.ok(names(["scripts/check/check-changed.mjs"]).includes("check-script-tests"));
   });
@@ -46,6 +53,32 @@ describe("planChecks", () => {
     assert.ok(names(["apps/api/src/domains/import/linkedin.ts"]).includes("importer-tests"));
     assert.ok(names(["apps/api/src/lib/integrations/mapy.ts"]).includes("importer-tests"));
     assert.ok(!names(["apps/api/src/routes/tags/index.ts"]).includes("importer-tests"));
+  });
+
+  it("runs the connector tests when the connectors package or the LinkedIn handle helpers change", () => {
+    assert.ok(
+      names(["packages/connectors/src/linkedin/scrape/pollUntil.ts"]).includes("connector-tests"),
+    );
+    assert.ok(
+      names(["packages/helpers/src/platform/linkedin-handle.ts"]).includes("connector-tests"),
+    );
+    assert.ok(
+      !names(["packages/helpers/src/platform/linkedin-utils.ts"]).includes("connector-tests"),
+    );
+  });
+
+  it("checks connector selectors when the connectors source or the check changes", () => {
+    assert.ok(
+      names(["packages/connectors/src/linkedin/scrape/sduiProfile.ts"]).includes(
+        "connector-selectors",
+      ),
+    );
+    assert.ok(
+      names(["scripts/check/check-connector-selectors.mjs"]).includes("connector-selectors"),
+    );
+    assert.ok(
+      !names(["packages/helpers/src/platform/linkedin-utils.ts"]).includes("connector-selectors"),
+    );
   });
 
   it("lints and tests when a Biome plugin changes", () => {

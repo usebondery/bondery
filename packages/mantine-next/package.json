@@ -216,6 +216,12 @@
       "node": "./dist/nextjs/AnchorLink/index.js",
       "types": "./src/nextjs/AnchorLink/index.ts"
     },
+    "./nextjs/BrandTileLink": {
+      "default": "./dist/nextjs/BrandTileLink/index.js",
+      "import": "./dist/nextjs/BrandTileLink/index.js",
+      "node": "./dist/nextjs/BrandTileLink/index.js",
+      "types": "./src/nextjs/BrandTileLink/index.ts"
+    },
     "./nextjs/ButtonLink": {
       "default": "./dist/nextjs/ButtonLink/index.js",
       "import": "./dist/nextjs/ButtonLink/index.js",
@@ -288,23 +294,11 @@
       "node": "./dist/CodeBlock/platformPreference.js",
       "types": "./src/CodeBlock/platformPreference.ts"
     },
-    "./CodeBlock/platformPreference.test": {
-      "default": "./dist/CodeBlock/platformPreference.test.js",
-      "import": "./dist/CodeBlock/platformPreference.test.js",
-      "node": "./dist/CodeBlock/platformPreference.test.js",
-      "types": "./src/CodeBlock/platformPreference.test.ts"
-    },
     "./CodeBlock/snippetPreference": {
       "default": "./dist/CodeBlock/snippetPreference.js",
       "import": "./dist/CodeBlock/snippetPreference.js",
       "node": "./dist/CodeBlock/snippetPreference.js",
       "types": "./src/CodeBlock/snippetPreference.ts"
-    },
-    "./CodeBlock/snippetPreference.test": {
-      "default": "./dist/CodeBlock/snippetPreference.test.js",
-      "import": "./dist/CodeBlock/snippetPreference.test.js",
-      "node": "./dist/CodeBlock/snippetPreference.test.js",
-      "types": "./src/CodeBlock/snippetPreference.test.ts"
     },
     "./CodeBlock/useCodeBlockPlatform": {
       "default": "./dist/CodeBlock/useCodeBlockPlatform.js",
@@ -444,12 +438,6 @@
       "node": "./dist/ExternalLink/faviconUrl.js",
       "types": "./src/ExternalLink/faviconUrl.ts"
     },
-    "./ExternalLink/faviconUrl.test": {
-      "default": "./dist/ExternalLink/faviconUrl.test.js",
-      "import": "./dist/ExternalLink/faviconUrl.test.js",
-      "node": "./dist/ExternalLink/faviconUrl.test.js",
-      "types": "./src/ExternalLink/faviconUrl.test.ts"
-    },
     "./HelpButton/HelpButton": {
       "default": "./dist/HelpButton/HelpButton.js",
       "import": "./dist/HelpButton/HelpButton.js",
@@ -516,6 +504,12 @@
       "node": "./dist/Notifications/LoadingNotificationTemplate.js",
       "types": "./src/Notifications/LoadingNotificationTemplate.ts"
     },
+    "./Notifications/NotificationMessage": {
+      "default": "./dist/Notifications/NotificationMessage.js",
+      "import": "./dist/Notifications/NotificationMessage.js",
+      "node": "./dist/Notifications/NotificationMessage.js",
+      "types": "./src/Notifications/NotificationMessage.tsx"
+    },
     "./Notifications/StatusNotificationTemplate": {
       "default": "./dist/Notifications/StatusNotificationTemplate.js",
       "import": "./dist/Notifications/StatusNotificationTemplate.js",
@@ -534,17 +528,11 @@
       "node": "./dist/Notifications/WarningNotificationTemplate.js",
       "types": "./src/Notifications/WarningNotificationTemplate.ts"
     },
-    "./nextjs/BrandTileLink": {
-      "default": "./dist/nextjs/BrandTileLink/index.js",
-      "import": "./dist/nextjs/BrandTileLink/index.js",
-      "node": "./dist/nextjs/BrandTileLink/index.js",
-      "types": "./src/nextjs/BrandTileLink/index.ts"
-    },
-    "./nextjs/BrandTileLink/BrandTileLink": {
-      "default": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
-      "import": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
-      "node": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
-      "types": "./src/nextjs/BrandTileLink/BrandTileLink.tsx"
+    "./Notifications/buildNotificationPayload": {
+      "default": "./dist/Notifications/buildNotificationPayload.js",
+      "import": "./dist/Notifications/buildNotificationPayload.js",
+      "node": "./dist/Notifications/buildNotificationPayload.js",
+      "types": "./src/Notifications/buildNotificationPayload.tsx"
     },
     "./PeopleMultiPickerInput/PeopleMultiPickerInput": {
       "default": "./dist/PeopleMultiPickerInput/PeopleMultiPickerInput.js",
@@ -617,6 +605,12 @@
       "import": "./dist/nextjs/AnchorLink/AnchorLink.js",
       "node": "./dist/nextjs/AnchorLink/AnchorLink.js",
       "types": "./src/nextjs/AnchorLink/AnchorLink.tsx"
+    },
+    "./nextjs/BrandTileLink/BrandTileLink": {
+      "default": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
+      "import": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
+      "node": "./dist/nextjs/BrandTileLink/BrandTileLink.js",
+      "types": "./src/nextjs/BrandTileLink/BrandTileLink.tsx"
     },
     "./nextjs/ButtonLink/ButtonLink": {
       "default": "./dist/nextjs/ButtonLink/ButtonLink.js",
@@ -696,12 +690,6 @@
       "node": "./dist/peoplePicker/peoplePickerPagedList.js",
       "types": "./src/peoplePicker/peoplePickerPagedList.ts"
     },
-    "./peoplePicker/peoplePickerPagedList.test": {
-      "default": "./dist/peoplePicker/peoplePickerPagedList.test.js",
-      "import": "./dist/peoplePicker/peoplePickerPagedList.test.js",
-      "node": "./dist/peoplePicker/peoplePickerPagedList.test.js",
-      "types": "./src/peoplePicker/peoplePickerPagedList.test.ts"
-    },
     "./peoplePicker/usePeoplePickerPagedList": {
       "default": "./dist/peoplePicker/usePeoplePickerPagedList.js",
       "import": "./dist/peoplePicker/usePeoplePickerPagedList.js",
@@ -719,12 +707,6 @@
       "import": "./dist/theme.js",
       "node": "./dist/theme.js",
       "types": "./src/theme.ts"
-    },
-    "./theme.test": {
-      "default": "./dist/theme.test.js",
-      "import": "./dist/theme.test.js",
-      "node": "./dist/theme.test.js",
-      "types": "./src/theme.test.ts"
     },
     "./utils/avatarColor": {
       "default": "./dist/utils/avatarColor.js",
@@ -772,7 +754,7 @@
   "private": true,
   "scripts": {
     "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs mantine-next",
-    "check:types": "tsc --noEmit",
+    "check:types": "tsc --noEmit -p tsconfig.check.json",
     "compile": "tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs mantine-next",
     "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs mantine-next",
     "test": "tsx --test src/**/*.test.ts"

@@ -311,6 +311,9 @@ importers:
       '@bondery/branding':
         specifier: workspace:*
         version: link:../../packages/branding
+      '@bondery/connectors':
+        specifier: workspace:*
+        version: link:../../packages/connectors
       '@bondery/helpers':
         specifier: workspace:*
         version: link:../../packages/helpers
@@ -1103,6 +1106,31 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/connectors:
+    dependencies:
+      '@bondery/helpers':
+        specifier: workspace:*
+        version: link:../helpers
+    devDependencies:
+      '@bondery/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+      linkedom:
+        specifier: ^0.18.15
+        version: 0.18.15
+      rimraf:
+        specifier: ^6.1.4
+        version: 6.1.4
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
   packages/db:
     dependencies:
       '@aws-sdk/client-s3':
@@ -1343,6 +1371,9 @@ importers:
       '@bondery/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -6768,6 +6799,10 @@ packages:
   cssom@0.5.0:
     resolution: {integrity: sha512-iKuQcq+NdHqlAcwUY0o/HL69XQrUaQdMjmStJ8JFmUaiiQErlhrmuigkg/CU4E2J0IyUKUrMAgl36TvN67MqTw==}
 
+  cssomnom@0.1.12:
+    resolution: {integrity: sha512-nlsLjRxRN2RPomw3r+e+oD3KQBbEbKK0+oBUATbodf5N38FlOMg/5nqV0CdClNvpVsjFLikD63H6dgKTgeuuUg==}
+    engines: {node: '>=20.0.0'}
+
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
@@ -9053,6 +9088,15 @@ packages:
 
   linkedom@0.18.13:
     resolution: {integrity: sha512-ES/o9qotMpzpN2MHs+Iq/JcVoOj8Fa5wiQYrTdFpvAnwXL0g66XHHUc9WUMk6nAlBtGsFQ24ne+SYnvnaQ2FSw==}
+    engines: {node: '>=16'}
+    peerDependencies:
+      canvas: '>= 2'
+    peerDependenciesMeta:
+      canvas:
+        optional: true
+
+  linkedom@0.18.15:
+    resolution: {integrity: sha512-o0w7eD/SvoCao+pUi6dzocCLuMR11g4Tv/et0W2OUzwWmUcewntSzyl+Ua/K+0yKym0Y/Mav3nFAaI5Av5jvZg==}
     engines: {node: '>=16'}
     peerDependencies:
       canvas: '>= 2'
@@ -17528,6 +17572,8 @@ snapshots:
 
   cssom@0.5.0: {}
 
+  cssomnom@0.1.12: {}
+
   csstype@3.2.3: {}
 
   csv-parse@7.0.3: {}
@@ -19918,6 +19964,14 @@ snapshots:
     dependencies:
       css-select: 7.0.0
       cssom: 0.5.0
+      html-escaper: 3.0.3
+      htmlparser2: 10.1.0
+      uhyphen: 0.2.0
+
+  linkedom@0.18.15:
+    dependencies:
+      css-select: 7.0.0
+      cssomnom: 0.1.12
       html-escaper: 3.0.3
       htmlparser2: 10.1.0
       uhyphen: 0.2.0

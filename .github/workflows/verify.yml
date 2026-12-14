@@ -71,6 +71,9 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
 
+      - name: Keep LinkedIn CSS selectors in the connector registry
+        run: pnpm run check:connector-selectors
+
       - name: Require every diagnostic to say how to fix the problem
         run: pnpm run check:diagnostic-messages
 
@@ -255,6 +258,10 @@ jobs:
       # request because a parser regression silently drops contacts, which no type check catches.
       - name: Importer tests
         run: pnpm run test:importers
+
+      # The LinkedIn connector parsers and the shared handle helpers the extension depends on.
+      - name: Connector tests
+        run: pnpm run test:connectors
 
       # The fixture structure and the anonymizer guarantees, next to the corpus they guard.
       - name: Sample data tests

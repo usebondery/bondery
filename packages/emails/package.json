@@ -61,12 +61,6 @@
       "node": "./dist/shared/chrome.js",
       "types": "./src/shared/chrome.ts"
     },
-    "./shared/chrome.test": {
-      "default": "./dist/shared/chrome.test.js",
-      "import": "./dist/shared/chrome.test.js",
-      "node": "./dist/shared/chrome.test.js",
-      "types": "./src/shared/chrome.test.ts"
-    },
     "./shared/email-styles": {
       "default": "./dist/shared/email-styles.js",
       "import": "./dist/shared/email-styles.js",
@@ -146,7 +140,7 @@
   },
   "scripts": {
     "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs emails",
-    "check:types": "tsc --noEmit",
+    "check:types": "tsc --noEmit -p tsconfig.check.json",
     "compile": "tsc",
     "dev": "tsc --watch --preserveWatchOutput",
     "preview": "email dev --dir ./src/templates --port 26639",

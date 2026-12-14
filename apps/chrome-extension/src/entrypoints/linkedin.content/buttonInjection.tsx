@@ -1,8 +1,8 @@
+import { getTopcard } from "@bondery/connectors/linkedin";
 import { detachPromise } from "@bondery/helpers/async";
 import type ReactDOM from "react-dom/client";
 import type { ShadowRootContentScriptUi } from "wxt/utils/content-script-ui/shadow-root";
 import type { ContentScriptContext } from "#imports";
-import { getTopcard } from "../../features/linkedin/scrape/sduiProfile";
 import LinkedInButton from "../../features/linkedin/ui/LinkedInButton";
 import { extLog } from "../../lib/log";
 import { renderInShadowRoot } from "../../lib/ui";
@@ -38,7 +38,7 @@ function clearStaleButtonIfNeeded(newUsername: string | null): void {
  *      we skip those shortcut buttons and land on the real action row.
  */
 function getProfileScope(): Element {
-  return getTopcard() ?? document.body;
+  return getTopcard(document) ?? document.body;
 }
 
 function findProfileActionButton(): HTMLButtonElement | null {
@@ -190,7 +190,9 @@ function setupObserver(ctx: ContentScriptContext) {
     // false-positive on the company/school shortcut buttons that appear earlier
     // in the DOM and don't use that class.
     if (
-      !getTopcard()?.querySelector("button.artdeco-button, button[data-control-name='message']")
+      !getTopcard(document)?.querySelector(
+        "button.artdeco-button, button[data-control-name='message']",
+      )
     ) {
       return;
     }
@@ -222,7 +224,7 @@ function setupObserver(ctx: ContentScriptContext) {
  * @param timeoutMs Maximum time to wait in milliseconds.
  */
 function isProfileReady(): boolean {
-  const topcard = getTopcard();
+  const topcard = getTopcard(document);
   if (!topcard) {
     return false;
   }

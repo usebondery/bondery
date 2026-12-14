@@ -21,6 +21,7 @@ const DEFAULT_PACKAGES = [
   "schemas",
   "helpers",
   "vcard",
+  "connectors",
   "emails",
   "branding",
   "mantine-next",

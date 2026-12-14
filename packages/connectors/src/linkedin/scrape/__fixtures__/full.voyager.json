@@ -1,0 +1,327 @@
+{
+  "handle": "maren-holloway-6b3d9f21",
+  "routes": [
+    {
+      "body": {
+        "data": {},
+        "included": [
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Profile",
+            "entityUrn": "urn:li:fsd_profile:ACoAAAZsyntheticFixtureId00example",
+            "firstName": "Maren",
+            "geoLocation": {
+              "*geo": "urn:li:fsd_geo:910001"
+            },
+            "headline": "Head of Product at Northwind Lanterns",
+            "lastName": "Holloway",
+            "locationName": "Lindenmouth, Eastmark, Norland",
+            "middleName": "Quinn",
+            "multiLocaleSummary": {
+              "en_US": "Builds lantern software for small shops. Spent a decade turning paper ledgers into tools that keep neighbourhood stores open late."
+            },
+            "profilePicture": {
+              "displayImageReference": {
+                "vectorImage": {
+                  "artifacts": [
+                    {
+                      "fileIdentifyingUrlPathSegment": "200.png",
+                      "width": 200
+                    },
+                    {
+                      "fileIdentifyingUrlPathSegment": "400.png",
+                      "width": 400
+                    }
+                  ],
+                  "rootUrl": "https://media.example.test/voyager/maren/"
+                }
+              }
+            },
+            "publicIdentifier": "maren-holloway-6b3d9f21",
+            "summary": "Builds lantern software for small shops. Spent a decade turning paper ledgers into tools that keep neighbourhood stores open late."
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.common.Geo",
+            "defaultLocalizedName": "Lindenmouth, Eastmark, Norland",
+            "entityUrn": "urn:li:fsd_geo:910001"
+          },
+          {
+            "entityUrn": "urn:li:fsd_employmentType:1",
+            "name": "Full-time"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.organization.Company",
+            "entityUrn": "urn:li:fsd_company:900001",
+            "logo": {
+              "vectorImage": {
+                "artifacts": [
+                  {
+                    "fileIdentifyingUrlPathSegment": "100.png",
+                    "width": 100
+                  },
+                  {
+                    "fileIdentifyingUrlPathSegment": "200.png",
+                    "width": 200
+                  }
+                ],
+                "rootUrl": "https://media.example.test/included/northwind/"
+              }
+            }
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.organization.Company",
+            "entityUrn": "urn:li:fsd_company:900003",
+            "logo": {
+              "vectorImage": {
+                "artifacts": [
+                  {
+                    "fileIdentifyingUrlPathSegment": "100.png",
+                    "width": 100
+                  },
+                  {
+                    "fileIdentifyingUrlPathSegment": "200.png",
+                    "width": 200
+                  }
+                ],
+                "rootUrl": "https://media.example.test/network/quillmark/"
+              }
+            }
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.organization.Company",
+            "entityUrn": "urn:li:fsd_company:900004",
+            "logo": {
+              "vectorImage": {
+                "artifacts": [
+                  {
+                    "fileIdentifyingUrlPathSegment": "100.png",
+                    "width": 100
+                  },
+                  {
+                    "fileIdentifyingUrlPathSegment": "200.png",
+                    "width": 200
+                  }
+                ],
+                "rootUrl": "https://media.example.test/included/lamplighter/"
+              }
+            }
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.organization.School",
+            "entityUrn": "urn:li:fsd_school:700002",
+            "logo": {
+              "vectorImage": {
+                "artifacts": [
+                  {
+                    "fileIdentifyingUrlPathSegment": "100.png",
+                    "width": 100
+                  },
+                  {
+                    "fileIdentifyingUrlPathSegment": "200.png",
+                    "width": 200
+                  }
+                ],
+                "rootUrl": "https://media.example.test/network/westmarch/"
+              }
+            }
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.organization.Company",
+            "entityUrn": "urn:li:fsd_company:700003",
+            "logo": {
+              "vectorImage": {
+                "artifacts": [
+                  {
+                    "fileIdentifyingUrlPathSegment": "100.png",
+                    "width": 100
+                  },
+                  {
+                    "fileIdentifyingUrlPathSegment": "200.png",
+                    "width": 200
+                  }
+                ],
+                "rootUrl": "https://media.example.test/included/westmarch-academy/"
+              }
+            }
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Position",
+            "companyName": "Northwind Lanterns",
+            "companyUrn": "urn:li:fsd_company:900001",
+            "dateRange": {
+              "start": {
+                "month": 3,
+                "year": 2021
+              }
+            },
+            "description": "Leads the product team and the lantern roadmap.",
+            "employmentTypeUrn": "urn:li:fsd_employmentType:1",
+            "locationName": "Lindenmouth, Eastmark",
+            "title": "Head of Product"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Position",
+            "companyName": "Northwind Lanterns",
+            "companyUrn": "urn:li:fsd_company:900001",
+            "dateRange": {
+              "end": {
+                "month": 2,
+                "year": 2021
+              },
+              "start": {
+                "month": 6,
+                "year": 2018
+              }
+            },
+            "employmentTypeUrn": "urn:li:fsd_employmentType:1",
+            "locationName": "Lindenmouth, Eastmark",
+            "title": "Product Manager"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Position",
+            "company": {
+              "miniCompany": {
+                "logo": {
+                  "vectorImage": {
+                    "artifacts": [
+                      {
+                        "fileIdentifyingUrlPathSegment": "100.png",
+                        "width": 100
+                      },
+                      {
+                        "fileIdentifyingUrlPathSegment": "200.png",
+                        "width": 200
+                      }
+                    ],
+                    "rootUrl": "https://media.example.test/inline/brightfen/"
+                  }
+                },
+                "universalName": "brightfen-analytics"
+              }
+            },
+            "companyName": "Brightfen Analytics",
+            "companyUrn": "urn:li:fsd_company:900002",
+            "dateRange": {
+              "end": {
+                "month": 5,
+                "year": 2018
+              },
+              "start": {
+                "month": 9,
+                "year": 2014
+              }
+            },
+            "employmentTypeUrn": "urn:li:fsd_employmentType:INTERNSHIP",
+            "title": "Data Analyst"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Position",
+            "companyName": "Quillmark Press",
+            "companyUrn": "urn:li:fsd_company:900003",
+            "dateRange": {
+              "end": {
+                "month": 8,
+                "year": 2013
+              },
+              "start": {
+                "month": 6,
+                "year": 2013
+              }
+            },
+            "employmentTypeUrn": "urn:li:fsd_employmentType:INTERNSHIP",
+            "title": "Editorial Intern"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Position",
+            "companyName": "Lamplighter Guild",
+            "companyUrn": "urn:li:fsd_company:900004",
+            "dateRange": {
+              "end": {
+                "month": 5,
+                "year": 2013
+              },
+              "start": {
+                "month": 1,
+                "year": 2012
+              }
+            },
+            "employmentTypeUrn": "urn:li:fsd_employmentType:99",
+            "title": "Volunteer Archivist"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Education",
+            "dateRange": {
+              "end": {
+                "year": 2012
+              },
+              "start": {
+                "year": 2008
+              }
+            },
+            "degreeName": "BSc",
+            "fieldOfStudy": "Computer Science",
+            "school": {
+              "logo": {
+                "vectorImage": {
+                  "artifacts": [
+                    {
+                      "fileIdentifyingUrlPathSegment": "100.png",
+                      "width": 100
+                    },
+                    {
+                      "fileIdentifyingUrlPathSegment": "200.png",
+                      "width": 200
+                    }
+                  ],
+                  "rootUrl": "https://media.example.test/inline/halvorsen/"
+                }
+              },
+              "miniSchool": {
+                "universalName": "halvorsen-institute"
+              }
+            },
+            "schoolName": "Halvorsen Institute of Technology",
+            "schoolUrn": "urn:li:fsd_school:700001"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Education",
+            "dateRange": {
+              "end": {
+                "year": 2015
+              },
+              "start": {
+                "year": 2013
+              }
+            },
+            "description": "Thesis on map legends.",
+            "multiLocaleDegreeName": {
+              "en_US": "MSc"
+            },
+            "multiLocaleFieldOfStudy": {
+              "en_US": "Information Design"
+            },
+            "multiLocaleSchoolName": {
+              "en_US": "University of Westmarch"
+            },
+            "schoolName": null,
+            "schoolUrn": "urn:li:fsd_school:700002"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Education",
+            "activities": "Evening courses.",
+            "companyUrn": "urn:li:fsd_company:700003",
+            "dateRange": {
+              "start": {
+                "year": 2016
+              }
+            },
+            "multiLocaleSchoolName": {
+              "en_US": "Westmarch Language Academy"
+            },
+            "schoolName": null
+          }
+        ]
+      },
+      "match": "dash/profiles"
+    }
+  ]
+}

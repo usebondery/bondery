@@ -64,12 +64,6 @@
       "node": "./dist/colors.js",
       "types": "./src/colors.ts"
     },
-    "./colors.test": {
-      "default": "./dist/colors.test.js",
-      "import": "./dist/colors.test.js",
-      "node": "./dist/colors.test.js",
-      "types": "./src/colors.test.ts"
-    },
     "./og/Logotype": {
       "default": "./dist/og/Logotype.js",
       "import": "./dist/og/Logotype.js",
@@ -160,12 +154,6 @@
       "node": "./dist/spacing.js",
       "types": "./src/spacing.ts"
     },
-    "./spacing.test": {
-      "default": "./dist/spacing.test.js",
-      "import": "./dist/spacing.test.js",
-      "node": "./dist/spacing.test.js",
-      "types": "./src/spacing.test.ts"
-    },
     "./typography": {
       "default": "./dist/typography.js",
       "import": "./dist/typography.js",
@@ -202,7 +190,7 @@
   },
   "scripts": {
     "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs branding && node scripts/copy-brand-assets.mjs",
-    "check:types": "tsc --noEmit",
+    "check:types": "tsc --noEmit -p tsconfig.check.json",
     "compile": "tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs branding && node scripts/copy-brand-assets.mjs",
     "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs branding",
     "generate:brand-marks": "tsx scripts/generate-brand-marks.ts",

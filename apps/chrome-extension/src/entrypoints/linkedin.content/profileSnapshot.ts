@@ -1,5 +1,5 @@
-import { profileCache, scrapeLinkedInProfile } from "../../features/linkedin/scrape/scrapeProfile";
-import { extractProfilePhotoUrl } from "../../features/linkedin/ui/LinkedInButton";
+import { extractProfilePhotoUrl } from "@bondery/connectors/linkedin";
+import { profileCache, scrapeLinkedInProfile } from "../../features/linkedin/profileScraper";
 import { getLinkedInUsername } from "./username";
 
 export async function getLinkedInSnapshot() {
@@ -20,7 +20,7 @@ export async function getLinkedInSnapshot() {
       location: cached.location,
       middleName: cached.middleName,
       platform: "linkedin" as const,
-      profileImageUrl: cached.profilePhotoUrl ?? extractProfilePhotoUrl() ?? undefined,
+      profileImageUrl: cached.profilePhotoUrl ?? extractProfilePhotoUrl(document) ?? undefined,
       workHistory: cached.workHistory,
     };
   }
@@ -37,7 +37,7 @@ export async function getLinkedInSnapshot() {
     location: profile.location,
     middleName: profile.middleName,
     platform: "linkedin" as const,
-    profileImageUrl: profile.profilePhotoUrl ?? extractProfilePhotoUrl() ?? undefined,
+    profileImageUrl: profile.profilePhotoUrl ?? extractProfilePhotoUrl(document) ?? undefined,
     workHistory: profile.workHistory,
   };
 }

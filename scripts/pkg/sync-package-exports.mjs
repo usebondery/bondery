@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 import { writeFormattedJson } from "./write-formatted-json.mjs";
 
 const TSX_RE_2 = /\.tsx?$/;
+// Tests and fixtures are not public API. The build excludes them from `dist` too.
+const TEST_FILE_RE = /\.test\.tsx?$/;
+const FIXTURES_DIR = "__fixtures__";
 const SRC_RE = /^\.\/src\//;
 const TSX_RE = /\.tsx$/;
 const TS_RE = /\.ts$/;
@@ -40,6 +43,11 @@ const COMPILED_ENTRY = (srcPath, distPath) => ({
 
 const PACKAGE_CONFIGS = {
   "packages/branding/package.json": { srcDir: "src" },
+  // Only the listed barrels are public. Internal modules stay unexported.
+  "packages/connectors/package.json": {
+    publicBarrels: ["./instagram", "./linkedin"],
+    srcDir: "src",
+  },
   "packages/emails/package.json": { srcDir: "src" },
   "packages/helpers/package.json": { srcDir: "src" },
   "packages/mantine-next/package.json": { srcDir: "src" },
@@ -49,6 +57,8 @@ const PACKAGE_CONFIGS = {
         default: "./dist/locale/supported-locales.json",
       },
     },
+    // Dev-only modules the build excludes. Exporting them would point at a missing dist file.
+    privateModules: ["./contracts.assertions"],
     srcDir: "src",
   },
   "packages/translations/package.json": { jsonWildcard: true, srcDir: "src" },
@@ -65,10 +75,12 @@ async function collectModuleSubpaths(srcDir) {
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
       const full = join(dir, entry.name);
       if (entry.isDirectory()) {
-        await walk(full, rel);
+        if (entry.name !== FIXTURES_DIR) {
+          await walk(full, rel);
+        }
         continue;
       }
-      if (!TSX_RE_2.test(entry.name)) {
+      if (!TSX_RE_2.test(entry.name) || TEST_FILE_RE.test(entry.name)) {
         continue;
       }
       if (entry.name === "index.ts" || entry.name === "index.tsx") {
@@ -90,7 +102,7 @@ async function collectBarrelSubpaths(srcDir) {
   async function walk(dir, prefix = "") {
     const entries = await readdir(dir, { withFileTypes: true });
     for (const entry of entries) {
-      if (!entry.isDirectory()) {
+      if (!entry.isDirectory() || entry.name === FIXTURES_DIR) {
         continue;
       }
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
@@ -114,6 +126,14 @@ function tsToDist(srcPath) {
 async function buildExports(pkgRel, config) {
   const pkgDir = dirname(join(root, pkgRel));
   const _srcRoot = join(pkgDir, config.srcDir);
+  if (config.publicBarrels) {
+    return Object.fromEntries(
+      config.publicBarrels.map((subpath) => [
+        subpath,
+        COMPILED_ENTRY(`./src${subpath.slice(1)}/index.ts`, `./dist${subpath.slice(1)}/index.js`),
+      ]),
+    );
+  }
   const exports = {
     ".": COMPILED_ENTRY("./src/index.ts", "./dist/index.js"),
     "./*": COMPILED_ENTRY("./src/*.ts", "./dist/*.js"),
@@ -134,8 +154,12 @@ async function buildExports(pkgRel, config) {
     exports[subpath] = COMPILED_ENTRY(srcPath, tsToDist(srcPath));
   }
 
+  const privateModules = new Set(config.privateModules ?? []);
   const modules = await collectModuleSubpaths(srcDirRel);
   for (const subpath of modules) {
+    if (privateModules.has(subpath)) {
+      continue;
+    }
     const base = subpath.slice(2);
     let srcPath = `./src/${base}.ts`;
     try {
@@ -182,8 +206,13 @@ for (const [relPath, config] of Object.entries(PACKAGE_CONFIGS)) {
   const pkg = JSON.parse(await readFile(pkgPath, "utf8"));
   pkg.exports = await buildExports(relPath, config);
   pkg.imports = HASH_IMPORTS;
-  pkg.main = "./dist/index.js";
-  pkg.types = "./src/index.ts";
+  if (config.publicBarrels) {
+    delete pkg.main;
+    delete pkg.types;
+  } else {
+    pkg.main = "./dist/index.js";
+    pkg.types = "./src/index.ts";
+  }
   writeFormattedJson(pkgPath, pkg, { cwd: root });
   console.log(`Updated ${relPath}`);
 }

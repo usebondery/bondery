@@ -123,7 +123,12 @@ export {
   TELEPHONE_PREFIX_OPTIONS,
 } from "#phone/index.js";
 export type { ParsedInstagramName, ParseInstagramUsernameInput } from "#platform/index.js";
-export { extractLinkedinId, linkedinCompanyUrl, parseInstagramUsername } from "#platform/index.js";
+export {
+  extractLinkedinId,
+  linkedinCompanyUrl,
+  parseInstagramProfilePath,
+  parseInstagramUsername,
+} from "#platform/index.js";
 export { filterBySearchQuery, matchesSearchQuery, normalizeSearchText } from "#search/index.js";
 export {
   BONDERY_MCP_REGISTRY_AUTH_PROOF,

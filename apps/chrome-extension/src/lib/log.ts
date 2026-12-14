@@ -20,3 +20,6 @@ export const extLog = {
     }
   },
 };
+
+/** True in dev builds and in builds made with `WXT_DEBUG=true`. */
+export const isExtDebugBuild: boolean = DEBUG;

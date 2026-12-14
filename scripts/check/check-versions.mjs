@@ -141,6 +141,7 @@ function main() {
     "apps/website/package.json",
     "apps/mobile/package.json",
     "packages/branding/package.json",
+    "packages/connectors/package.json",
     "packages/db/package.json",
     "packages/emails/package.json",
     "packages/helpers/package.json",

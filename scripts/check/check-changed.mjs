@@ -88,6 +88,32 @@ const CHECKS = [
       ),
   },
   {
+    // The connector tests run against the compiled package, so they rebuild `dist`. The LinkedIn
+    // handle helpers moved to `@bondery/helpers`, and the connector tests cover them too.
+    args: () => ["run", "test:connectors"],
+    command: "pnpm",
+    mutatesDist: true,
+    name: "connector-tests",
+    when: (files) =>
+      files.some(
+        (file) =>
+          file.startsWith("packages/connectors/") ||
+          file.startsWith("packages/helpers/src/platform/linkedin-handle"),
+      ),
+  },
+  {
+    // CSS selector strings belong in the registry, so a parser change cannot hide one inline.
+    args: () => ["run", "check:connector-selectors"],
+    command: "pnpm",
+    name: "connector-selectors",
+    when: (files) =>
+      files.some(
+        (file) =>
+          file.startsWith("packages/connectors/src/") ||
+          file.startsWith("scripts/check/check-connector-selectors"),
+      ),
+  },
+  {
     args: () => ["run", "check:agent-files"],
     command: "pnpm",
     name: "agent-files",
@@ -131,7 +157,13 @@ const CHECKS = [
     args: () => ["run", "check:docs"],
     command: "pnpm",
     name: "docs",
-    when: (files) => files.some((file) => file.startsWith("docs/")),
+    when: (files) =>
+      files.some(
+        (file) =>
+          file.startsWith("docs/") ||
+          file === "scripts/pkg/generate-doc-links.mjs" ||
+          file === "packages/helpers/src/docs/doc-links.generated.ts",
+      ),
   },
   {
     args: () => ["run", "check:i18n"],

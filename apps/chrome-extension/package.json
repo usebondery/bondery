@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "@bondery/branding": "workspace:*",
+    "@bondery/connectors": "workspace:*",
     "@bondery/helpers": "workspace:*",
     "@bondery/mantine-next": "workspace:*",
     "@bondery/schemas": "workspace:*",

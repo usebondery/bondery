@@ -1,0 +1,93 @@
+{
+  "profile": {
+    "educationHistory": [
+      {
+        "degree": "BSc, Computer Science",
+        "endDate": "2012",
+        "schoolLinkedinId": "halvorsen-institute",
+        "schoolLogoUrl": "https://media.example.test/inline/halvorsen/200.png",
+        "schoolName": "Halvorsen Institute of Technology",
+        "startDate": "2008"
+      },
+      {
+        "degree": "MSc, Information Design",
+        "description": "Thesis on map legends.",
+        "endDate": "2015",
+        "schoolLinkedinId": "700002",
+        "schoolLogoUrl": "https://media.example.test/network/westmarch/200.png",
+        "schoolName": "University of Westmarch",
+        "startDate": "2013"
+      },
+      {
+        "description": "Evening courses.",
+        "schoolLinkedinId": "700003",
+        "schoolLogoUrl": "https://media.example.test/included/westmarch-academy/200.png",
+        "schoolName": "Westmarch Language Academy",
+        "startDate": "2016"
+      }
+    ],
+    "firstName": "Maren",
+    "headline": "Head of Product at Northwind Lanterns",
+    "lastName": "Holloway",
+    "linkedinBio": "Builds lantern software for small shops. Spent a decade turning paper ledgers into tools that keep neighbourhood stores open late.",
+    "location": "Lindenmouth, Eastmark, Norland",
+    "middleName": "Quinn",
+    "profilePhotoUrl": "https://media.example.test/dom/profile-displayphoto-shrink_200_200/maren.jpg",
+    "workHistory": [
+      {
+        "companyLinkedinId": "900001",
+        "companyLogoUrl": "https://media.example.test/dom/northwind.png",
+        "companyName": "Northwind Lanterns",
+        "companyUrn": "urn:li:fsd_company:900001",
+        "description": "Leads the product team and the lantern roadmap.",
+        "employmentType": "Full-time",
+        "location": "Lindenmouth, Eastmark",
+        "startDate": "2021-03",
+        "title": "Head of Product"
+      },
+      {
+        "companyLinkedinId": "900001",
+        "companyLogoUrl": "https://media.example.test/dom/northwind.png",
+        "companyName": "Northwind Lanterns",
+        "companyUrn": "urn:li:fsd_company:900001",
+        "employmentType": "Full-time",
+        "endDate": "2021-02",
+        "location": "Lindenmouth, Eastmark",
+        "startDate": "2018-06",
+        "title": "Product Manager"
+      },
+      {
+        "companyLinkedinId": "brightfen-analytics",
+        "companyLogoUrl": "https://media.example.test/inline/brightfen/200.png",
+        "companyName": "Brightfen Analytics",
+        "companyUrn": "urn:li:fsd_company:900002",
+        "employmentType": "Internship",
+        "endDate": "2018-05",
+        "startDate": "2014-09",
+        "title": "Data Analyst"
+      },
+      {
+        "companyLinkedinId": "900003",
+        "companyLogoUrl": "https://media.example.test/network/quillmark/200.png",
+        "companyName": "Quillmark Press",
+        "companyUrn": "urn:li:fsd_company:900003",
+        "employmentType": "Internship",
+        "endDate": "2013-08",
+        "startDate": "2013-06",
+        "title": "Editorial Intern"
+      },
+      {
+        "companyLinkedinId": "900004",
+        "companyLogoUrl": "https://media.example.test/included/lamplighter/200.png",
+        "companyName": "Lamplighter Guild",
+        "companyUrn": "urn:li:fsd_company:900004",
+        "endDate": "2013-05",
+        "startDate": "2012-01",
+        "title": "Volunteer Archivist"
+      }
+    ]
+  },
+  "requests": [
+    "/voyager/api/identity/dash/profiles?q=memberIdentity&memberIdentity=maren-holloway-6b3d9f21&decorationId=com.linkedin.voyager.dash.deco.identity.profile.FullProfileWithEntities-93"
+  ]
+}

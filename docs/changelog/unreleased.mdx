@@ -1,7 +1,16 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-11-25
+last_updated: 2026-12-14
 ---
 
 ## [Unreleased]
+
+### 🐛 Fixed
+
+- Chrome extension: Saving an Instagram profile after moving between profiles saves the profile on screen, not the one you opened first.
+
+### 🔄 Changed
+
+- Chrome extension: Saving or enriching a LinkedIn contact sends 1 to 3 requests to LinkedIn instead of up to 13, and reports which profile sections it could not read.
+- Contributors: LinkedIn and Instagram scraping lives in the new `@bondery/connectors` package, so the extension and the desktop app share one implementation.

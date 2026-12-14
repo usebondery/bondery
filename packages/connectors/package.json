@@ -1,0 +1,53 @@
+{
+  "devDependencies": {
+    "@bondery/typescript-config": "workspace:*",
+    "@types/node": "^26.1.2",
+    "linkedom": "^0.18.15",
+    "rimraf": "^6.1.4",
+    "tsx": "4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    "./instagram": {
+      "default": "./dist/instagram/index.js",
+      "import": "./dist/instagram/index.js",
+      "node": "./dist/instagram/index.js",
+      "types": "./src/instagram/index.ts"
+    },
+    "./linkedin": {
+      "default": "./dist/linkedin/index.js",
+      "import": "./dist/linkedin/index.js",
+      "node": "./dist/linkedin/index.js",
+      "types": "./src/linkedin/index.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "imports": {
+    "#*": [
+      "./dist/*",
+      "./dist/*.js",
+      "./dist/*/index.js",
+      "./src/*",
+      "./src/*.ts",
+      "./src/*.tsx",
+      "./src/*/index.ts",
+      "./src/*/index.tsx"
+    ]
+  },
+  "name": "@bondery/connectors",
+  "private": true,
+  "scripts": {
+    "build": "node ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache && tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs connectors",
+    "check:types": "tsc --noEmit -p tsconfig.check.json",
+    "compile": "tsc && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs connectors",
+    "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs connectors",
+    "test": "pnpm run compile && tsx --test \"src/**/*.test.ts\""
+  },
+  "type": "module",
+  "version": "1.11.5",
+  "dependencies": {
+    "@bondery/helpers": "workspace:*"
+  }
+}

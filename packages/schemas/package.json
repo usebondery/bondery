@@ -6,6 +6,7 @@
   "description": "Canonical types, Zod validation schemas, and constants for Bondery. Contract layer — no runtime business logic.",
   "devDependencies": {
     "@bondery/typescript-config": "workspace:*",
+    "@types/node": "^26.1.2",
     "rimraf": "^6.1.4",
     "tsx": "4.23.15",
     "typescript": "^7.0.2"
@@ -328,12 +329,6 @@
       "import": "./dist/contact-id/types.js",
       "node": "./dist/contact-id/types.js",
       "types": "./src/contact-id/types.ts"
-    },
-    "./contracts.assertions": {
-      "default": "./dist/contracts.assertions.js",
-      "import": "./dist/contracts.assertions.js",
-      "node": "./dist/contracts.assertions.js",
-      "types": "./src/contracts.assertions.ts"
     },
     "./entities/_shared/contract": {
       "default": "./dist/entities/_shared/contract.js",
@@ -863,12 +858,6 @@
       "node": "./dist/locale/intl-format.js",
       "types": "./src/locale/intl-format.ts"
     },
-    "./locale/intl-format.test": {
-      "default": "./dist/locale/intl-format.test.js",
-      "import": "./dist/locale/intl-format.test.js",
-      "node": "./dist/locale/intl-format.test.js",
-      "types": "./src/locale/intl-format.test.ts"
-    },
     "./locale/supported-locale/contract": {
       "default": "./dist/locale/supported-locale/contract.js",
       "import": "./dist/locale/supported-locale/contract.js",
@@ -1176,7 +1165,7 @@
     "check:contracts:no-internal-deps": "node scripts/check-contracts-no-internal-deps.mjs",
     "check:contracts:no-zod-infer-exports": "node scripts/check-contracts-no-zod-infer-exports.mjs",
     "check:contracts:openapi-examples": "pnpm exec tsx ./scripts/check-contracts-openapi-examples.ts",
-    "check:types": "tsc --noEmit",
+    "check:types": "tsc --noEmit -p tsconfig.check.json",
     "compile": "tsc && node scripts/copy-locale-json.mjs && node ../../scripts/pkg/rewrite-package-hash-imports-in-dist.mjs schemas",
     "dev": "node ../../scripts/pkg/tsc-watch-and-rewrite.mjs schemas",
     "prepare": "pnpm run build",
