@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { OG_BACKGROUND, OG_FONT_FAMILY, OG_GRADIENT_TO } from "#og/constants.js";
+import { OG_BACKGROUND, OG_FONT_STACK, OG_GRADIENT_TO } from "#og/constants.js";
 import { Logotype } from "#og/Logotype.js";
 import { truncateOgTitle } from "#og/truncate.js";
 
@@ -22,7 +22,7 @@ export function OgTitled({ title, subtype }: OgTitledProps): ReactElement {
         backgroundImage: OG_BACKGROUND,
         display: "flex",
         flexDirection: "column",
-        fontFamily: OG_FONT_FAMILY,
+        fontFamily: OG_FONT_STACK,
         height: "100%",
         justifyContent: "space-between",
         padding: "64px 72px",

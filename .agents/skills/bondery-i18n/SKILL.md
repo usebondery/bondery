@@ -41,7 +41,7 @@ Translate strings with the DeepL API through `pnpm run i18n:translate`. Do not t
 - `Languages.json` in every shipped locale needs an exonym for the new code. `check:i18n:structure` fails without it.
 - Extra plural keys `_few`, `_many`, and `_zero` are allowed. Every English key is still required.
 - One form of address per language. Do not mix formal and informal the way German `du` and `Sie` are mixed.
-- Lexend ships `latin` and `latin-ext`. It has no Cyrillic and no Greek. Russian, Ukrainian, Bulgarian, and Greek fall back to `sans-serif` for those glyphs. Do not add a second font in a translation change.
+- Lexend ships `latin` and `latin-ext`. It has no Cyrillic and no Greek. Russian, Ukrainian, Bulgarian, and Greek fall back to `sans-serif` for those glyphs. Do not add a second font in a translation change. Share images (OG) differ: they draw with bundled fonts in `packages/branding/src/assets/fonts` (Lexend, Onest for Cyrillic, Noto Sans for Greek). A new locale in another script needs a font there first. `pnpm --filter website run test:og-fonts` fails when an OG string has a character that no bundled font has.
 
 ## Decision tree
 

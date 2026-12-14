@@ -296,6 +296,26 @@ jobs:
       - name: Website message formatter tests
         run: pnpm --filter website run test:i18n
 
+      # Every name in docs frontmatter and meta.json must be in the icon allow-list. An unknown
+      # name throws at render, so the docs page answers 500 on request and no build sees it.
+      - name: Website docs icon tests
+        run: pnpm --filter website run test:docs-icons
+
+      # Only the pages under src/app/[lng] may count as localized. The i18n proxy rewrites a
+      # localized path under /[lng], so any other route that counted would answer 404.
+      - name: Website localized-path tests
+        run: pnpm --filter website run test:localized-paths
+
+      # The theme preference lives in the host-only bondery-theme cookie. The server reads it for the
+      # first paint, so its name, values and parsing must not drift between server and browser.
+      - name: Website theme cookie tests
+        run: pnpm --filter website run test:theme
+
+      # Every character of every OG image string, in every locale, must have a glyph in the bundled
+      # fonts. Takumi draws an empty box for a missing glyph and nothing fails.
+      - name: Website OG font coverage tests
+        run: pnpm --filter website run test:og-fonts
+
   website-docker-build:
     needs: [ lint, types, contracts ]
     runs-on: ubuntu-latest

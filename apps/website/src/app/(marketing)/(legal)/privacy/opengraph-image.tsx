@@ -1,13 +1,10 @@
-import { OgTitled } from "@bondery/branding/og";
-import legal from "@bondery/translations/locales/en/platform/website/WebsiteLegal.json" with {
-  type: "json",
-};
-import { createOgImageResponse, OG_IMAGE_CONTENT_TYPE } from "@/lib/og/imageResponse";
+import { OG_IMAGE_CONTENT_TYPE, OG_SIZE } from "@bondery/branding/og";
+import { createLegalOgImage, LEGAL_OG_TITLES } from "@/lib/og/legal";
 
-export const alt = legal.Documents.Privacy.Title;
+export const alt = LEGAL_OG_TITLES.privacy;
 export const contentType = OG_IMAGE_CONTENT_TYPE;
-export const size = { height: 630, width: 1200 };
+export const size = OG_SIZE;
 
-export default async function Image() {
-  return createOgImageResponse(<OgTitled title={legal.Documents.Privacy.Title} />);
+export default function Image() {
+  return createLegalOgImage("privacy");
 }

@@ -1,9 +1,13 @@
 {
   "description": "Run Bondery on your own server. Size the machine, install the Docker Compose stack, set the environment variables and secrets, then update it.",
+  "icon": "Server",
   "pages": [
+    "---Prerequisites---",
     "requirements",
+    "---Getting started---",
     "installation",
     "configuration",
+    "---Advanced guides---",
     "features",
     "reverse-proxy",
     "secrets",

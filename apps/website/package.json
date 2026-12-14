@@ -36,7 +36,7 @@
     "react-i18next": "^18.0.3",
     "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
-    "takumi-js": "^2.20.0",
+    "simple-icons": "^16.41.0",
     "three": "^0.187.0",
     "zod": "^4.6.7"
   },
@@ -84,8 +84,12 @@
     "start": "next start",
     "test:api-samples": "tsx --test src/components/docs/api/api-sample-request.test.ts",
     "test:cors": "tsx --test src/lib/discovery-cors.test.ts",
+    "test:docs-icons": "tsx --test src/lib/docs-icon.test.ts",
     "test:i18n": "tsx --test src/lib/i18n/message.test.ts",
-    "test:proxy": "tsx --test src/lib/security/proxy.test.ts"
+    "test:localized-paths": "tsx --test src/lib/i18n/localized-paths.test.ts",
+    "test:og-fonts": "tsx --test src/lib/og/font-coverage.test.ts",
+    "test:proxy": "tsx --test src/lib/security/proxy.test.ts",
+    "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
-  "version": "1.12.0-rc.4"
+  "version": "1.12.0-rc.5"
 }

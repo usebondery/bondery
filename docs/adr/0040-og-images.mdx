@@ -1,0 +1,131 @@
+---
+title: "ADR 0040: Open Graph images"
+hidden: true
+last_updated: 2026-12-14
+---
+
+# ADR 0040: Open Graph images
+
+**Status:** Accepted
+**Date:** 2026-12-14
+
+## Context
+
+A link to a Bondery page shows a preview card in chat apps, social networks and search. The card image is the Open Graph image (`og:image`). Before this decision the website had these faults:
+
+1. **Two renderers.** The default image used `next/og` (Satori) and a 190-line inline SVG, twice (`opengraph-image.tsx` and `twitter-image.tsx`), as PNG on a white card. Every other image used Takumi (`takumi-js`) with the `OgTitled` and `OgMarketing` cards of `@bondery/branding/og`. The helper that calls Takumi, `createOgImageResponse`, existed twice, once in the website and once in the webapp.
+2. **Hand-wired routes.** Blog post, docs page and API error images were route handlers under `src/app/og/**`. Each page named its image by hand in `generateMetadata` (`getPageImage`, `images: [...]`). A page that forgot the line had no image, and nothing said so.
+3. **The home page lost its image.** A page that sets its own `openGraph` object replaces the `openGraph` object of the layout. The layout held the `images` entry. The home page (`/` and every `/<locale>`) set `openGraph` without `images`, so it emitted no `og:image` and no `twitter:image`. No build, type check or test saw it.
+4. **Empty boxes for Cyrillic and Greek.** `@takumi-rs/helpers` `googleFonts()` loaded Lexend. Lexend has no Cyrillic and no Greek glyphs, so the localized contact image drew empty boxes for ru, uk, bg and el.
+5. **A network request at render time.** `googleFonts()` downloaded the font from `fonts.googleapis.com` the first time a process drew an image. A server without outbound access, or a Google outage, broke every image.
+6. **A redirect on the image URL.** Next.js writes the `og:image` URL of a page under `[lng]` with the `lng` param filled: `/en/contact/opengraph-image-395rii`. The proxy redirected every `/en/...` path (307) to the unprefixed path, and it rewrote the query string on the way. Czech worked only because the library accepted the untranslated slug in `/cs/contact/...`. A crawler does not follow a redirect to get a preview.
+7. **The smoke script did not look.** `smoke:website` fetched `/opengraph-image` and `/twitter-image`. It never fetched the image URL a page emits.
+
+## Decision
+
+### 1. One renderer, one helper, two cards
+
+Takumi draws every image. `createOgImageResponse(element)` and `OG_IMAGE_CONTENT_TYPE` live in `@bondery/branding/og` (`packages/branding/src/og/imageResponse.ts`). The website and the webapp both call it. The cards are `OgMarketing` (logotype and a tagline, for a home page) and `OgTitled` (a small label, a title and the logotype, for every other page). `next/og` is no longer imported anywhere in the website. `takumi-js` is a dependency of `@bondery/branding`, and no app lists it.
+
+### 2. WebP only
+
+Every image is WebP, 1200 by 630 pixels. The format is set in one place: `format: "webp"` in `createOgImageResponse`, and `OG_IMAGE_CONTENT_TYPE` for the `contentType` export of each file. A 1200 by 630 card is a few kilobytes, far under the 5 MB limit of X.
+
+### 3. The Next.js file convention, in the segment of the page
+
+Each page that has an image gets an `opengraph-image.tsx` file in the same folder as its `page.tsx`. The file exports `alt` (optional), `size` (`OG_SIZE`), `contentType` (`OG_IMAGE_CONTENT_TYPE`) and a default function that returns `createOgImageResponse(...)`. Next.js then adds `og:image`, `og:image:type`, `og:image:width`, `og:image:height` and `twitter:image` to the page. No `images:` entry exists in any page metadata that a file supplies.
+
+| Page                                        | File                                                              | Card                                    |
+| ------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------- |
+| Any page with no file of its own            | `src/app/opengraph-image.tsx`                                     | `OgMarketing`, English tagline          |
+| Home, per language                          | `src/app/[lng]/(marketing)/opengraph-image.tsx`                   | `OgMarketing`, the hero title of `lng`  |
+| Contact, per language                       | `src/app/[lng]/(marketing)/contact/opengraph-image.tsx`           | `OgTitled`, the contact title of `lng`  |
+| Blog category                               | `src/app/(marketing)/blog/[category]/opengraph-image.tsx`         | `OgTitled`, subtype "Blog"              |
+| Blog post                                   | `src/app/(marketing)/blog/[category]/[slug]/opengraph-image.tsx`  | `OgTitled`, subtype "Blog"              |
+| Privacy, terms, security                    | `src/app/(marketing)/(legal)/<slug>/opengraph-image.tsx`          | `OgTitled`, through `createLegalOgImage` |
+
+A file under a dynamic segment needs its own `generateStaticParams` to be prerendered. The `[lng]` layout list does not reach a metadata route: the build listed the home and contact images as dynamic until each file exported `generateStaticParams` (`generateI18nStaticParams()`).
+
+Each page also sets `twitter.card: "summary_large_image"` in its own metadata. A page `twitter` object replaces the layout one, and Next.js fills the card before it adds the file image, so a page with no `card` gets `summary`. X reads `twitter:image` and falls back to `og:image`. The layout has no `twitter-image` file, and Next.js emits `twitter:image` with the same URL as `og:image` for every page that has a file.
+
+### 4. The page `openGraph` object replaces the layout one
+
+Next.js merges metadata by top-level key. A page that returns `openGraph: {...}` drops every field of the layout `openGraph`, `images` included. The image file must therefore sit in the same segment as the page that sets `openGraph`. A file in a parent segment does not rescue the page. This is why the layout holds no `images` entry now: the file convention is the only source, and the smoke check proves each page has one.
+
+### 5. The font stack: bundled files, per-glyph fallback, no network
+
+`packages/branding/src/assets/fonts` holds three variable WOFF2 files:
+
+| Family      | File                  | Covers                                              |
+| ----------- | --------------------- | --------------------------------------------------- |
+| Lexend      | `Lexend.woff2`        | Latin, Latin Extended, Vietnamese (weights 100-900) |
+| Onest       | `Onest-Cyrillic.woff2` | Cyrillic and Cyrillic Extended (bg, ru, uk)         |
+| Noto Sans   | `NotoSans-Greek.woff2` | Greek (el), weights 400-700                         |
+
+Lexend is the brand font. Onest is close to it in shape. Noto Sans is the Greek fallback. All three are SIL OFL 1.1 and the licence text sits next to each file. `ogFonts()` reads the files from disk once per process. `OG_FONT_STACK` (`"Lexend", "Onest", "Noto Sans"`) is the `font-family` of both cards.
+
+Takumi falls back from one font to the next for each glyph that the first font lacks. Tested with Takumi 2.20: one text run `Контакт Επικοινωνία Kontakt Čeština`, with the three fonts registered, draws every word, each glyph from the first font that has it. The registration order does not change the result. The CSS stack decides the order. Takumi accepts WOFF2 and variable fonts, so one file serves the weights 400, 500, 600 and 700. Because the fallback works per glyph, one font list serves every image and no code picks a family by locale.
+
+The files are loaded with `new URL("../assets/fonts/<file>", import.meta.url)`, the way `AnthropicIcon` loads its SVG. The package build copies `src/assets/fonts` to `dist/assets/fonts` (`scripts/copy-brand-assets.mjs`), so the same relative URL works from `src/og` and from `dist/og`. No code path reaches the network at render time. Turbopack emits each file as a server asset (`.next/server/assets/Lexend.<hash>.woff2`) and the standalone output copies it, so `next.config.ts` needs no `outputFileTracingIncludes` entry for the fonts.
+
+Serbian uses the Latin script in Bondery (see the `bondery-i18n` skill), so it needs no Cyrillic. A locale in a new script needs a font added to this list first.
+
+### 6. Subtype labels have one source
+
+The small label above a title comes from `OG_SUBTYPES` in `apps/website/src/lib/og/subtypes.ts`: `blog` from `WebsiteBlog.Title` and `docs` from `WebsiteDocs.Og.Subtype`. Both namespaces are English only. No image hard-codes a label, and no new catalog key was needed.
+
+### 7. The URL of an image under `[lng]` is the real route
+
+Next.js fills the `lng` param and keeps the internal folder name, so the emitted URL is `/<locale>/<internal path>/opengraph-image-<hash>`, for example `/en/contact/opengraph-image-395rii` and `/cs/opengraph-image-k36u8f` (the hash comes from the route group in the path). This URL is the real route, and it differs from the page URL (`/contact`, `/cs/kontakt`) on purpose.
+
+The proxy treated every path with a locale prefix as a page. `next-i18next` then redirected `/en/...` to the unprefixed path with `hideDefaultLocale`, and it did not know a translated slug for a child path. `isLocalizedPath` now returns false for a path whose first segment is a supported locale and whose last segment is `opengraph-image` or `twitter-image`, with the optional hash (`isLocaleMetadataImagePath` in `src/lib/i18n/proxy-locale.ts`). Such a path takes the same branch as a route outside `[lng]`: it passes through with the nonce and the security headers. Every image URL now answers 200 at once, for `en` and for every other locale. The unprefixed `/contact/opengraph-image-<hash>` still goes to the library, which rewrites it to `/en/...`. `localized-paths.test.ts` does not count an `opengraph-image` file under `[lng]` as a localized route.
+
+### 8. Guards
+
+| Guard                                                       | What it catches                                                                                                                                      |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run smoke:website` (`scripts/check/smoke-website.mjs`) | For every sitemap page: exactly one `og:image`, `twitter:card` `summary_large_image`, no different `twitter:image`. It fetches the image: 200, no redirect, `image/webp`, 1200 by 630. |
+| `scripts/check/webp-size.mjs` and its test                  | Reads the canvas size from the WebP header (`VP8 `, `VP8L`, `VP8X`) with no image library and no bitwise operators.                                 |
+| `pnpm --filter website run test:og-fonts`                   | Every character of every OG string, in every locale (hero title, contact title, labels, legal, blog and docs titles, API error titles), has a glyph in the bundled fonts. It reads the `cmap` table of each WOFF2 file. |
+| `pnpm --filter website run test:localized-paths` and `test:proxy` | The proxy passes an image path of a `[lng]` page through, and no route outside `[lng]` counts as localized.                                         |
+
+The smoke check fails on the home page of the commit before this decision, which had no `og:image`.
+
+## Verification
+
+Run on 2026-12-14 against `next build` output (`output: "standalone"`) and a dev server:
+
+- A production build with the image files, then `node server.js` from the standalone folder under a preload script that makes every `fetch`, `http(s).request` and `net` connection to a non-local host throw and log. The prerendered image bodies were deleted first, so the server drew the images at request time (`x-nextjs-cache: MISS`): home and contact in `en`, `ru`, `el`, `uk`, `bg`, `cs`, `sk`, `sr`, `lt`, a blog post, a docs page, an API error page, privacy and the root image. All answered 200 `image/webp`. The log held no blocked request, and the server process had no non-local TCP connection.
+- `pnpm run smoke:website` against that server: 427 sitemap pages, no failure of the social tags or the image check.
+- The font files are in the standalone output (`.next/standalone/apps/website/.next/server/assets/`).
+
+## Exceptions
+
+- **Docs images are a route handler.** `docs/[[...slug]]` is an optional catch-all segment. Next.js 16.4 (Turbopack) rejects a metadata file below it and stops the dev server: `catch all segment must be the last segment modifying the path`. Docs pages, docs folders and API error pages therefore keep one route handler, `src/app/og/docs/[...slug]/route.tsx`, at `/og/docs/<docs slug>/image.webp`. `getDocsOgImageUrl(slug)` in `src/lib/docs-og-image.ts` builds the URL, and `generateMetadata` of the docs page names it for pages and for folders. `getDocsOgTitle(slug)` builds the title for all three: the page title, the folder name, or `{code} — API error` for an API error page. `listDocsStaticParams()` gives the prerender list to both the page and the route. The route handler is a single exception: if Next.js allows a metadata file below an optional catch-all, move the title logic to an `opengraph-image.tsx` and delete the route.
+- **The blog index (`/blog`) and `/about` have no image.** `/blog` redirects to `/blog/all`, and `/about` answers 404.
+- **Discord.** The Discord announcement reads the `og:image` of the published post page, because the URL has a content hash and cannot be built from the slug.
+
+## Rejected alternatives
+
+- **Keep Satori (`next/og`) for the default image.** A second renderer means a second font path and a second look. Satori also needed the inline SVG because the logotype used `useId`.
+- **PNG or JPEG.** The owner chose WebP: the files are smaller, and Takumi writes it. No crawler was tested against the production site when this was decided. See the flip conditions.
+- **Route handlers with a version query (`?v=2`).** They need a hand-written `images` entry on every page, which is the fault that dropped the home image. A file also gets a content hash in its URL from Next.js, so a changed image changes its URL with no manual bump.
+- **Google Fonts at render time.** It makes a network request in the render path and it has no Cyrillic or Greek in Lexend.
+- **A Fontsource dependency.** It adds a package and a version pin for three files that change once a year. A committed file is traced by the same `new URL(import.meta.url)` pattern as the existing SVG asset, and the licence text sits in the repo.
+- **One image for all pages.** Every shared link would show the same card. A title on the card is the part of a preview that people read.
+- **Pick the font family by locale.** Not needed: Takumi falls back per glyph.
+
+## Consequences
+
+- A new page with its own `openGraph` needs an `opengraph-image.tsx` next to it. The smoke check fails on a page that has none.
+- A new locale in a new script needs a font in `packages/branding/src/assets/fonts` and an entry in `src/og/fonts.ts`. `test:og-fonts` fails until then.
+- An image file under `[lng]` is not a localized route. Do not add it to `routing.pathnames`.
+- The package `@bondery/branding` now imports `node:fs` in `src/og/fonts.ts`, so its `tsconfig.json` lists the `node` types. Only server code imports `@bondery/branding/og`. `@bondery/branding/og/constants` stays free of Node imports for client code.
+- The webapp root image uses the same function and the same fonts.
+- `next/font/google` still loads Lexend for the website UI at build time. That is a separate font path and this decision does not change it.
+
+## Flip conditions
+
+- **A network rejects WebP** (LinkedIn or another crawler shows no preview): change `OG_IMAGE_CONTENT_TYPE` and `format` in `createOgImageResponse` to `image/png` and `"png"`, and update `SOCIAL_IMAGE.contentType` in `scripts/check/social-image.mjs` and `webp-size.mjs` use. One change in the shared helper moves every image of both apps.
+- **Next.js accepts a metadata file below an optional catch-all:** replace the docs route handler by an `opengraph-image.tsx`.
+- **Takumi loses per-glyph fallback in a new version:** the font test still passes, but the render check fails. Pick the family by locale script in `OgTitled` and `OgMarketing`.

@@ -67,7 +67,6 @@
     "react-is": "^19.3.0",
     "server-only": "^0.0.1",
     "supercluster": "^9.1.0",
-    "takumi-js": "^2.20.0",
     "tippy.js": "^6.3.7",
     "zod": "^4.6.7"
   },
@@ -129,5 +128,5 @@
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
   "type": "module",
-  "version": "1.12.0-rc.4"
+  "version": "1.12.0-rc.5"
 }

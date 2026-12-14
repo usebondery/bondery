@@ -33,6 +33,6 @@ export function legalMetadata(slug: LegalSlug): Metadata {
     description: meta.description,
     openGraph: { description: meta.description, title, type: meta.openGraphType, url },
     title: meta.title,
-    twitter: { description: meta.description, title },
+    twitter: { card: "summary_large_image", description: meta.description, title },
   };
 }

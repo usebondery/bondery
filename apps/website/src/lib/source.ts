@@ -93,14 +93,5 @@ function getFilteredPageTree(): PageTree.Root {
   };
 }
 
-function getPageImage(page: Page) {
-  const segments = [...page.slugs, "image.webp"];
-
-  return {
-    segments,
-    url: `/og/docs/${segments.join("/")}`,
-  };
-}
-
 export type { Page };
-export { getFilteredPageTree, getPageImage, source };
+export { getFilteredPageTree, source };

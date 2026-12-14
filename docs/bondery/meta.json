@@ -3,15 +3,15 @@
   "icon": "ListCheck",
   "pages": [
     "import",
-    "import-proton",
     "import-google-contacts",
-    "import-outlook",
-    "import-seznam",
-    "import-samsung",
-    "import-nextcloud",
     "import-icloud",
-    "import-vcard",
+    "import-nextcloud",
+    "import-outlook",
+    "import-proton",
+    "import-samsung",
+    "import-seznam",
     "import-thunderbird",
+    "import-vcard",
     "export"
   ],
   "title": "How-to guides"

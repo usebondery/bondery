@@ -1,138 +1,45 @@
 "use client";
 
-import type { TablerIcon } from "@tabler/icons-react";
-import {
-  IconAddressBook,
-  IconAdjustmentsHorizontal,
-  IconAlertCircle,
-  IconAppWindow,
-  IconArchive,
-  IconBell,
-  IconBook,
-  IconBoxMultiple,
-  IconCalendar,
-  IconCircleArrowUp,
-  IconCloud,
-  IconCode,
-  IconContainer,
-  IconCreditCard,
-  IconDeviceMobile,
-  IconDevices,
-  IconDownload,
-  IconFileExport,
-  IconFileImport,
-  IconGauge,
-  IconGitMerge,
-  IconGraph,
-  IconHeartbeat,
-  IconHeartHandshake,
-  IconHistory,
-  IconHome,
-  IconKey,
-  IconLanguage,
-  IconLifebuoy,
-  IconListCheck,
-  IconMap,
-  IconMapPin,
-  IconMessage,
-  IconNetwork,
-  IconPencil,
-  IconPuzzle,
-  IconRefresh,
-  IconRobot,
-  IconRocket,
-  IconRoute,
-  IconSearch,
-  IconServer,
-  IconSettings,
-  IconShield,
-  IconSparkles,
-  IconStack2,
-  IconTags,
-  IconTerminal,
-  IconUpload,
-  IconUser,
-  IconUserCircle,
-  IconUsers,
-  IconWebhook,
-} from "@tabler/icons-react";
-
-/**
- * Icons a docs page or folder can name. The key is the `icon` value in page
- * frontmatter or in `meta.json`, written without the `Icon` prefix.
- *
- * The allow-list keeps the docs bundle small: only the icons below are imported.
- * Add an entry when a new page needs an icon that is not here yet.
- */
-const DOCS_ICONS: Record<string, TablerIcon> = {
-  AddressBook: IconAddressBook,
-  AdjustmentsHorizontal: IconAdjustmentsHorizontal,
-  AlertCircle: IconAlertCircle,
-  AppWindow: IconAppWindow,
-  Archive: IconArchive,
-  Bell: IconBell,
-  Book: IconBook,
-  BoxMultiple: IconBoxMultiple,
-  Calendar: IconCalendar,
-  CircleArrowUp: IconCircleArrowUp,
-  Cloud: IconCloud,
-  Code: IconCode,
-  Container: IconContainer,
-  CreditCard: IconCreditCard,
-  DeviceMobile: IconDeviceMobile,
-  Devices: IconDevices,
-  Download: IconDownload,
-  FileExport: IconFileExport,
-  FileImport: IconFileImport,
-  Gauge: IconGauge,
-  GitMerge: IconGitMerge,
-  Graph: IconGraph,
-  Heartbeat: IconHeartbeat,
-  HeartHandshake: IconHeartHandshake,
-  History: IconHistory,
-  Home: IconHome,
-  Key: IconKey,
-  Language: IconLanguage,
-  Lifebuoy: IconLifebuoy,
-  ListCheck: IconListCheck,
-  Map: IconMap,
-  MapPin: IconMapPin,
-  Message: IconMessage,
-  Network: IconNetwork,
-  Pencil: IconPencil,
-  Puzzle: IconPuzzle,
-  Refresh: IconRefresh,
-  Robot: IconRobot,
-  Rocket: IconRocket,
-  Route: IconRoute,
-  Search: IconSearch,
-  Server: IconServer,
-  Settings: IconSettings,
-  Shield: IconShield,
-  Sparkles: IconSparkles,
-  Stack2: IconStack2,
-  Tags: IconTags,
-  Terminal: IconTerminal,
-  Upload: IconUpload,
-  User: IconUser,
-  UserCircle: IconUserCircle,
-  Users: IconUsers,
-  Webhook: IconWebhook,
-};
+import { DOCS_ICONS, getSimpleIcon, isDocsIconName, isSimpleIconName } from "@/lib/docs-icons";
 
 type DocsIconProps = {
-  /** Tabler name without the `Icon` prefix, for example `Server`. */
+  /**
+   * A Tabler name without the `Icon` prefix, for example `Server`, or a Simple Icons name
+   * with the `si:` prefix, for example `si:Protonmail`.
+   */
   name: string;
   size?: number;
 };
 
-/** Tabler icon for a docs navigation name. An unknown name throws, so a typo fails the build. */
+/**
+ * Icon for a docs navigation name. A Tabler icon is a stroked outline. A Simple Icons logo
+ * is one filled path that takes the text colour, so it sits in the sidebar like the outline
+ * icons beside it. An unknown name throws. `resolveDocsIcon` checks every name when the
+ * Fumadocs loader builds the page tree, so this throw is a second guard, not the first.
+ */
 export function DocsIcon({ name, size = 18 }: DocsIconProps) {
-  const Icon = DOCS_ICONS[name];
-
-  if (!Icon) {
-    throw new Error(`Unknown docs icon "${name}". Add it to DOCS_ICONS in DocsIcon.tsx.`);
+  if (!isDocsIconName(name)) {
+    throw new Error(
+      `Unknown docs icon "${name}". Add it to DOCS_ICONS or SIMPLE_ICONS in docs-icons.ts.`,
+    );
   }
+
+  if (isSimpleIconName(name)) {
+    return (
+      <svg
+        aria-hidden="true"
+        fill="currentColor"
+        focusable="false"
+        height={size}
+        viewBox="0 0 24 24"
+        width={size}
+      >
+        <path d={getSimpleIcon(name).path} />
+      </svg>
+    );
+  }
+
+  const Icon = DOCS_ICONS[name];
 
   return <Icon size={size} stroke={1.7} />;
 }

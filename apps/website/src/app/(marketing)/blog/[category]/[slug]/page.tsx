@@ -45,7 +45,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       authors: meta.author ? [meta.author] : undefined,
       description: meta.description,
-      images: [`/og/blog/${category}/${slug}/image.webp`],
       modifiedTime,
       publishedTime: meta.date,
       tags: meta.tags,
@@ -57,8 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       absolute: meta.title,
     },
     twitter: {
+      card: "summary_large_image",
       description: meta.description,
-      images: [`/og/blog/${category}/${slug}/image.webp`],
       title: meta.title,
     },
   };

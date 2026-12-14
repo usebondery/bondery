@@ -155,6 +155,7 @@
     "setup:seaweedfs": "pnpm run build:api && pnpm --filter api exec node --env-file=../../.env.local dist/cli/ensure-storage-buckets.js",
     "setup:stripe": "node --import tsx scripts/ops/setup-stripe.ts",
     "setup:worktree": "node scripts/dev/setup-worktree.mjs",
+    "smoke:website": "node scripts/check/smoke-website.mjs",
     "start:apps": "turbo start",
     "start:mailpit": "docker compose -f deploy/bondery/docker-compose.dev-mail.yml up -d && node --conditions=@bondery/source scripts/dev/portless-alias.mjs mailpit",
     "start:postgres": "pnpm run postgres:secrets && docker compose -f deploy/bondery/docker-compose.dev-db.yml --env-file .env.local up -d",
@@ -189,5 +190,5 @@
     "update:aaguid-catalog": "node --import tsx scripts/updater/refresh-aaguid-catalog.ts",
     "test:importers": "pnpm --filter api run test:importers"
   },
-  "version": "1.12.0-rc.4"
+  "version": "1.12.0-rc.5"
 }

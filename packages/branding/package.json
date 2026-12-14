@@ -1,7 +1,6 @@
 {
   "dependencies": {
     "@react-email/ui": "^6.11.16",
-    "@takumi-rs/helpers": "2.20.0",
     "@vitejs/plugin-react": "^6.0.4",
     "cn": "^0.5.2",
     "fastify-zod-openapi": "^5.7.0",
@@ -9,7 +8,8 @@
     "react-dom": "^19.3.0",
     "react-email": "^6.11.16",
     "react-i18next": "^18.0.3",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "takumi-js": "^2.20.0"
   },
   "description": "Bondery branding assets and icons",
   "devDependencies": {
@@ -125,6 +125,14 @@
       "import": "./dist/og/fonts.js",
       "node": "./dist/og/fonts.js",
       "types": "./src/og/fonts.ts"
+    },
+    "./og/imageResponse": {
+      "@bondery/source": "./src/og/imageResponse.ts",
+      "development": "./src/og/imageResponse.ts",
+      "default": "./dist/og/imageResponse.js",
+      "import": "./dist/og/imageResponse.js",
+      "node": "./dist/og/imageResponse.js",
+      "types": "./src/og/imageResponse.ts"
     },
     "./og/truncate": {
       "@bondery/source": "./src/og/truncate.ts",
@@ -345,5 +353,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.0-rc.4"
+  "version": "1.12.0-rc.5"
 }
