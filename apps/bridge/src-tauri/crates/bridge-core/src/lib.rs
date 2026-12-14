@@ -1,7 +1,19 @@
-//! Types generated from the Bridge JSON Schema files.
+//! Bridge account, local state, and status projection.
 //!
 //! `build.rs` emits one module per schema. Each module calls `typify::import_types!`.
 //! This crate does not depend on Tauri.
+
+mod account;
+mod api;
+mod error;
+mod platform;
+mod settings;
+mod sync;
+
+pub use account::{BridgeCore, CoreConfig, OpenBrowser, SignedIn};
+pub use error::Error;
+pub use platform::{computer_name, current_platform, DesktopPlatform};
+pub use sync::state::{project_status, NotifyPlan, StatusProjection, TrayIcon};
 
 pub mod schemas {
     #![allow(clippy::all, dead_code, unused_imports)]

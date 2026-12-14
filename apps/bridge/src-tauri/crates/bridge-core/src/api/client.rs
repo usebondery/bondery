@@ -1,0 +1,178 @@
+use std::sync::Mutex;
+use std::time::Duration;
+
+use reqwest::header::{HeaderMap, HeaderValue, AUTHORIZATION, CONTENT_TYPE};
+
+use crate::error::{host_of, transport_failure, Error};
+
+pub const VERSION_HEADER: &str = "X-Bondery-Bridge-Version";
+pub const DEVICE_HEADER: &str = "X-Bondery-Bridge-Device";
+const BODY_LIMIT: usize = 1_048_576;
+
+pub struct ApiClient {
+    http: reqwest::Client,
+    version: String,
+    device_id: Mutex<Option<String>>,
+}
+
+#[derive(Debug)]
+pub struct HttpResponse {
+    pub status: u16,
+    pub body: String,
+}
+
+impl ApiClient {
+    pub fn new(version: impl Into<String>) -> Result<Self, Error> {
+        let http = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::limited(5))
+            .timeout(Duration::from_secs(30))
+            .build()
+            .map_err(|error| Error::Message(error.to_string()))?;
+        Ok(Self {
+            http,
+            version: version.into(),
+            device_id: Mutex::new(None),
+        })
+    }
+
+    pub fn set_device_id(&self, device_id: Option<String>) {
+        *self
+            .device_id
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner()) = device_id;
+    }
+
+    pub async fn get(&self, url: &str) -> Result<HttpResponse, Error> {
+        self.send(self.http.get(url), url, None).await
+    }
+
+    pub async fn get_bearer(&self, url: &str, access_token: &str) -> Result<HttpResponse, Error> {
+        let builder = self.http.get(url).header(
+            AUTHORIZATION,
+            HeaderValue::from_str(&format!("Bearer {access_token}"))
+                .map_err(|_| Error::ExchangeFailed)?,
+        );
+        self.send(builder, url, None).await
+    }
+
+    pub async fn post_json_bearer(
+        &self,
+        url: &str,
+        body: &impl serde::Serialize,
+        access_token: &str,
+    ) -> Result<HttpResponse, Error> {
+        let bytes = serde_json::to_vec(body)?;
+        let mut builder = self.http.post(url).header(CONTENT_TYPE, "application/json");
+        if !access_token.is_empty() {
+            builder = builder.header(
+                AUTHORIZATION,
+                HeaderValue::from_str(&format!("Bearer {access_token}"))
+                    .map_err(|_| Error::ExchangeFailed)?,
+            );
+        }
+        self.send(builder, url, Some(bytes)).await
+    }
+
+    pub async fn post_form(
+        &self,
+        url: &str,
+        fields: &[(&str, &str)],
+    ) -> Result<HttpResponse, Error> {
+        let body = url::form_urlencoded::Serializer::new(String::new())
+            .extend_pairs(fields.iter().copied())
+            .finish()
+            .into_bytes();
+        let builder = self
+            .http
+            .post(url)
+            .header(CONTENT_TYPE, "application/x-www-form-urlencoded");
+        self.send(builder, url, Some(body)).await
+    }
+
+    async fn send(
+        &self,
+        mut builder: reqwest::RequestBuilder,
+        url: &str,
+        body: Option<Vec<u8>>,
+    ) -> Result<HttpResponse, Error> {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            VERSION_HEADER,
+            HeaderValue::from_str(&self.version)
+                .map_err(|_| Error::Message("invalid version".into()))?,
+        );
+        if let Some(device_id) = self
+            .device_id
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone()
+        {
+            headers.insert(
+                DEVICE_HEADER,
+                HeaderValue::from_str(&device_id)
+                    .map_err(|_| Error::Message("invalid device id".into()))?,
+            );
+        }
+        builder = builder.headers(headers);
+        if let Some(body) = body {
+            builder = builder.body(body);
+        }
+        let response = builder
+            .send()
+            .await
+            .map_err(|error| transport_failure(&error, &host_of(url)))?;
+        let status = response.status().as_u16();
+        let text = response
+            .text()
+            .await
+            .map_err(|error| transport_failure(&error, &host_of(url)))?;
+        if text.len() > BODY_LIMIT {
+            return Err(Error::NotBondery { host: host_of(url) });
+        }
+        if status == 426 {
+            return Err(Error::AppTooOld { host: host_of(url) });
+        }
+        Ok(HttpResponse { status, body: text })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn every_request_sends_the_version_and_a_426_is_update_needed() {
+        let seen = std::sync::Arc::new(std::sync::Mutex::new(String::new()));
+        let seen_task = std::sync::Arc::clone(&seen);
+        let origin = crate::api::test_http::spawn(move |path, raw| {
+            *seen_task.lock().expect("seen") = raw.to_owned();
+            if path.starts_with("/old") {
+                return crate::api::test_http::TestReply {
+                    status: 426,
+                    location: None,
+                    body: String::new(),
+                };
+            }
+            crate::api::test_http::TestReply {
+                status: 204,
+                location: None,
+                body: String::new(),
+            }
+        })
+        .await;
+        let client = ApiClient::new("0.1.0").expect("client");
+        let ok = client.get(&format!("{origin}/ping")).await.expect("get");
+        assert_eq!(ok.status, 204);
+        let raw = seen.lock().expect("seen").to_ascii_lowercase();
+        assert!(raw.contains("x-bondery-bridge-version: 0.1.0"), "{raw}");
+        assert!(!raw.contains("x-bondery-bridge-device"));
+
+        client.set_device_id(Some("11111111-1111-4111-8111-111111111111".to_owned()));
+        let _ = client.get(&format!("{origin}/ping")).await.expect("get");
+        let raw = seen.lock().expect("seen").to_ascii_lowercase();
+        assert!(raw.contains("x-bondery-bridge-device: 11111111-1111-4111-8111-111111111111"));
+
+        let error = client.get(&format!("{origin}/old")).await.expect_err("426");
+        assert!(error.is_app_too_old());
+    }
+}
