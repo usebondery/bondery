@@ -141,6 +141,29 @@ const finishResponseSchema = bridgeRunResponseSchema.meta({
   },
 });
 
+const ingestRunExample = {
+  connector: "linkedin",
+  deviceId: DEVICE_ID,
+  discovered: 1,
+  enriched: 0,
+  errorCode: null,
+  failed: 0,
+  finishedAt: null,
+  id: RUN_ID,
+  imported: 1,
+  startedAt: AT,
+  status: "running",
+  trigger: "schedule",
+} as const;
+
+const connectionsResponseSchema = bridgeRunResponseSchema.meta({
+  example: { run: ingestRunExample },
+});
+
+const enrichmentResponseSchema = bridgeRunResponseSchema.meta({
+  example: { run: { ...ingestRunExample, enriched: 1 } },
+});
+
 const runParamsSchema = z.object({
   id: z.uuid().describe("Run identifier"),
 });
@@ -344,7 +367,7 @@ export const bridgeDeviceRoutes: AppRoutePlugin = async (fastify) => {
           "Import up to 100 LinkedIn connections into this open run. The run accepts 200 connections in total. Sending the same handle again does not change the run. A closed run is rejected.",
         params: runParamsSchema,
         response: {
-          ...withOkResponse(bridgeRunResponseSchema, "Run after the connection write"),
+          ...withOkResponse(connectionsResponseSchema, "Run after the connection write"),
           ...conflictResponse,
           ...unprocessableResponse,
         },
@@ -376,7 +399,7 @@ export const bridgeDeviceRoutes: AppRoutePlugin = async (fastify) => {
           "Enrich one imported LinkedIn profile on this open run. A run accepts 25 enrichments. A user accepts 70 enrichments in 24 hours. Sending the same handle again does not change the run.",
         params: runParamsSchema,
         response: {
-          ...withOkResponse(bridgeRunResponseSchema, "Run after the enrichment write"),
+          ...withOkResponse(enrichmentResponseSchema, "Run after the enrichment write"),
           ...conflictResponse,
           ...unprocessableResponse,
         },

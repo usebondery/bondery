@@ -24783,6 +24783,27 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                pagination:
+                  hasMore: false
+                  limit: 20
+                  offset: 0
+                  search: null
+                  sort: startedAtDesc
+                  totalCount: 1
+                runs:
+                  - connector: linkedin
+                    deviceId: 11111111-1111-4111-8111-111111111111
+                    discovered: 3
+                    enriched: 2
+                    errorCode: null
+                    failed: 0
+                    finishedAt: 2026-12-14T08:00:00.000Z
+                    id: 33333333-3333-4333-8333-333333333333
+                    imported: 3
+                    startedAt: 2026-12-14T08:00:00.000Z
+                    status: ok
+                    trigger: schedule
               schema:
                 type: object
                 properties:
@@ -24878,6 +24899,27 @@ paths:
                   - runs
                   - pagination
                 additionalProperties: false
+                example:
+                  pagination:
+                    hasMore: false
+                    limit: 20
+                    offset: 0
+                    search: null
+                    sort: startedAtDesc
+                    totalCount: 1
+                  runs:
+                    - connector: linkedin
+                      deviceId: 11111111-1111-4111-8111-111111111111
+                      discovered: 3
+                      enriched: 2
+                      errorCode: null
+                      failed: 0
+                      finishedAt: 2026-12-14T08:00:00.000Z
+                      id: 33333333-3333-4333-8333-333333333333
+                      imported: 3
+                      startedAt: 2026-12-14T08:00:00.000Z
+                      status: ok
+                      trigger: schedule
         "400":
           description: Invalid request
           content:
@@ -30682,6 +30724,20 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                run:
+                  connector: linkedin
+                  deviceId: 11111111-1111-4111-8111-111111111111
+                  discovered: 1
+                  enriched: 0
+                  errorCode: null
+                  failed: 0
+                  finishedAt: null
+                  id: 33333333-3333-4333-8333-333333333333
+                  imported: 1
+                  startedAt: 2026-12-14T08:00:00.000Z
+                  status: running
+                  trigger: schedule
               schema:
                 type: object
                 properties:
@@ -30772,6 +30828,20 @@ paths:
                 required:
                   - run
                 additionalProperties: false
+                example:
+                  run:
+                    connector: linkedin
+                    deviceId: 11111111-1111-4111-8111-111111111111
+                    discovered: 1
+                    enriched: 0
+                    errorCode: null
+                    failed: 0
+                    finishedAt: null
+                    id: 33333333-3333-4333-8333-333333333333
+                    imported: 1
+                    startedAt: 2026-12-14T08:00:00.000Z
+                    status: running
+                    trigger: schedule
         "400":
           description: Invalid request
           content:
@@ -31143,6 +31213,20 @@ paths:
               $ref: "#/components/headers/RateLimitPolicy"
           content:
             application/json:
+              example:
+                run:
+                  connector: linkedin
+                  deviceId: 11111111-1111-4111-8111-111111111111
+                  discovered: 1
+                  enriched: 1
+                  errorCode: null
+                  failed: 0
+                  finishedAt: null
+                  id: 33333333-3333-4333-8333-333333333333
+                  imported: 1
+                  startedAt: 2026-12-14T08:00:00.000Z
+                  status: running
+                  trigger: schedule
               schema:
                 type: object
                 properties:
@@ -31233,6 +31317,20 @@ paths:
                 required:
                   - run
                 additionalProperties: false
+                example:
+                  run:
+                    connector: linkedin
+                    deviceId: 11111111-1111-4111-8111-111111111111
+                    discovered: 1
+                    enriched: 1
+                    errorCode: null
+                    failed: 0
+                    finishedAt: null
+                    id: 33333333-3333-4333-8333-333333333333
+                    imported: 1
+                    startedAt: 2026-12-14T08:00:00.000Z
+                    status: running
+                    trigger: schedule
         "400":
           description: Invalid request
           content:

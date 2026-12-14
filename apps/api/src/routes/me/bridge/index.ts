@@ -49,6 +49,35 @@ const deviceResponseSchema = bridgeDeviceResponseSchema.meta({
   },
 });
 
+const runListResponseSchema = bridgeRunListResponseSchema.meta({
+  example: {
+    pagination: {
+      hasMore: false,
+      limit: 20,
+      offset: 0,
+      search: null,
+      sort: "startedAtDesc",
+      totalCount: 1,
+    },
+    runs: [
+      {
+        connector: "linkedin",
+        deviceId: DEVICE_ID,
+        discovered: 3,
+        enriched: 2,
+        errorCode: null,
+        failed: 0,
+        finishedAt: AT,
+        id: RUN_ID,
+        imported: 3,
+        startedAt: AT,
+        status: "ok",
+        trigger: "schedule",
+      },
+    ],
+  },
+});
+
 const deviceListResponseSchema = bridgeDeviceListResponseSchema.meta({
   example: {
     devices: [
@@ -109,7 +138,7 @@ export const meBridgeListRoutes: AppRoutePlugin = async (fastify) => {
         description:
           "List Bridge runs for the signed-in user, newest start time first. `device_id` and `connector` are optional filters.",
         querystring: bridgeRunListQuerySchema,
-        response: withOkResponse(bridgeRunListResponseSchema, "Bridge runs"),
+        response: withOkResponse(runListResponseSchema, "Bridge runs"),
         summary: "List Bridge runs",
       } satisfies FastifyZodOpenApiSchema,
     },
