@@ -403,6 +403,10 @@ export const ModelName = {
   Verification: 'Verification',
   Jwks: 'Jwks',
   Passkey: 'Passkey',
+  BridgeDevice: 'BridgeDevice',
+  BridgeDeviceConnector: 'BridgeDeviceConnector',
+  BridgeRun: 'BridgeRun',
+  BridgeRunItem: 'BridgeRunItem',
   Group: 'Group',
   PeopleGroup: 'PeopleGroup',
   Interaction: 'Interaction',
@@ -457,7 +461,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
+    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "bridgeDevice" | "bridgeDeviceConnector" | "bridgeRun" | "bridgeRunItem" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -902,6 +906,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PasskeyCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PasskeyCountAggregateOutputType> | number
+        }
+      }
+    }
+    BridgeDevice: {
+      payload: Prisma.$BridgeDevicePayload<ExtArgs>
+      fields: Prisma.BridgeDeviceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BridgeDeviceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BridgeDeviceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>
+        }
+        findFirst: {
+          args: Prisma.BridgeDeviceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BridgeDeviceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>
+        }
+        findMany: {
+          args: Prisma.BridgeDeviceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>[]
+        }
+        create: {
+          args: Prisma.BridgeDeviceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>
+        }
+        createMany: {
+          args: Prisma.BridgeDeviceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BridgeDeviceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>[]
+        }
+        delete: {
+          args: Prisma.BridgeDeviceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>
+        }
+        update: {
+          args: Prisma.BridgeDeviceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>
+        }
+        deleteMany: {
+          args: Prisma.BridgeDeviceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BridgeDeviceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BridgeDeviceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>[]
+        }
+        upsert: {
+          args: Prisma.BridgeDeviceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDevicePayload>
+        }
+        aggregate: {
+          args: Prisma.BridgeDeviceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBridgeDevice>
+        }
+        groupBy: {
+          args: Prisma.BridgeDeviceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeDeviceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BridgeDeviceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeDeviceCountAggregateOutputType> | number
+        }
+      }
+    }
+    BridgeDeviceConnector: {
+      payload: Prisma.$BridgeDeviceConnectorPayload<ExtArgs>
+      fields: Prisma.BridgeDeviceConnectorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BridgeDeviceConnectorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BridgeDeviceConnectorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>
+        }
+        findFirst: {
+          args: Prisma.BridgeDeviceConnectorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BridgeDeviceConnectorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>
+        }
+        findMany: {
+          args: Prisma.BridgeDeviceConnectorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>[]
+        }
+        create: {
+          args: Prisma.BridgeDeviceConnectorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>
+        }
+        createMany: {
+          args: Prisma.BridgeDeviceConnectorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BridgeDeviceConnectorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>[]
+        }
+        delete: {
+          args: Prisma.BridgeDeviceConnectorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>
+        }
+        update: {
+          args: Prisma.BridgeDeviceConnectorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>
+        }
+        deleteMany: {
+          args: Prisma.BridgeDeviceConnectorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BridgeDeviceConnectorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BridgeDeviceConnectorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>[]
+        }
+        upsert: {
+          args: Prisma.BridgeDeviceConnectorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeDeviceConnectorPayload>
+        }
+        aggregate: {
+          args: Prisma.BridgeDeviceConnectorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBridgeDeviceConnector>
+        }
+        groupBy: {
+          args: Prisma.BridgeDeviceConnectorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeDeviceConnectorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BridgeDeviceConnectorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeDeviceConnectorCountAggregateOutputType> | number
+        }
+      }
+    }
+    BridgeRun: {
+      payload: Prisma.$BridgeRunPayload<ExtArgs>
+      fields: Prisma.BridgeRunFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BridgeRunFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BridgeRunFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>
+        }
+        findFirst: {
+          args: Prisma.BridgeRunFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BridgeRunFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>
+        }
+        findMany: {
+          args: Prisma.BridgeRunFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>[]
+        }
+        create: {
+          args: Prisma.BridgeRunCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>
+        }
+        createMany: {
+          args: Prisma.BridgeRunCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BridgeRunCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>[]
+        }
+        delete: {
+          args: Prisma.BridgeRunDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>
+        }
+        update: {
+          args: Prisma.BridgeRunUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>
+        }
+        deleteMany: {
+          args: Prisma.BridgeRunDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BridgeRunUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BridgeRunUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>[]
+        }
+        upsert: {
+          args: Prisma.BridgeRunUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunPayload>
+        }
+        aggregate: {
+          args: Prisma.BridgeRunAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBridgeRun>
+        }
+        groupBy: {
+          args: Prisma.BridgeRunGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeRunGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BridgeRunCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeRunCountAggregateOutputType> | number
+        }
+      }
+    }
+    BridgeRunItem: {
+      payload: Prisma.$BridgeRunItemPayload<ExtArgs>
+      fields: Prisma.BridgeRunItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BridgeRunItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BridgeRunItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>
+        }
+        findFirst: {
+          args: Prisma.BridgeRunItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BridgeRunItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>
+        }
+        findMany: {
+          args: Prisma.BridgeRunItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>[]
+        }
+        create: {
+          args: Prisma.BridgeRunItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>
+        }
+        createMany: {
+          args: Prisma.BridgeRunItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BridgeRunItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>[]
+        }
+        delete: {
+          args: Prisma.BridgeRunItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>
+        }
+        update: {
+          args: Prisma.BridgeRunItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.BridgeRunItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BridgeRunItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BridgeRunItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.BridgeRunItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BridgeRunItemPayload>
+        }
+        aggregate: {
+          args: Prisma.BridgeRunItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBridgeRunItem>
+        }
+        groupBy: {
+          args: Prisma.BridgeRunItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeRunItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BridgeRunItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BridgeRunItemCountAggregateOutputType> | number
         }
       }
     }
@@ -3924,6 +4224,67 @@ export const PasskeyScalarFieldEnum = {
 export type PasskeyScalarFieldEnum = (typeof PasskeyScalarFieldEnum)[keyof typeof PasskeyScalarFieldEnum]
 
 
+export const BridgeDeviceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  installId: 'installId',
+  name: 'name',
+  platform: 'platform',
+  appVersion: 'appVersion',
+  oauthGrantId: 'oauthGrantId',
+  lastSeenAt: 'lastSeenAt',
+  signedOutAt: 'signedOutAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BridgeDeviceScalarFieldEnum = (typeof BridgeDeviceScalarFieldEnum)[keyof typeof BridgeDeviceScalarFieldEnum]
+
+
+export const BridgeDeviceConnectorScalarFieldEnum = {
+  deviceId: 'deviceId',
+  connector: 'connector',
+  status: 'status',
+  accountRef: 'accountRef',
+  accountLabel: 'accountLabel',
+  nextRunAt: 'nextRunAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BridgeDeviceConnectorScalarFieldEnum = (typeof BridgeDeviceConnectorScalarFieldEnum)[keyof typeof BridgeDeviceConnectorScalarFieldEnum]
+
+
+export const BridgeRunScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  deviceId: 'deviceId',
+  connector: 'connector',
+  trigger: 'trigger',
+  status: 'status',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  discovered: 'discovered',
+  imported: 'imported',
+  enriched: 'enriched',
+  failed: 'failed',
+  errorCode: 'errorCode'
+} as const
+
+export type BridgeRunScalarFieldEnum = (typeof BridgeRunScalarFieldEnum)[keyof typeof BridgeRunScalarFieldEnum]
+
+
+export const BridgeRunItemScalarFieldEnum = {
+  runId: 'runId',
+  kind: 'kind',
+  handle: 'handle',
+  personId: 'personId',
+  outcome: 'outcome',
+  createdAt: 'createdAt'
+} as const
+
+export type BridgeRunItemScalarFieldEnum = (typeof BridgeRunItemScalarFieldEnum)[keyof typeof BridgeRunItemScalarFieldEnum]
+
+
 export const GroupScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -4906,6 +5267,10 @@ export type GlobalOmitConfig = {
   verification?: Prisma.VerificationOmit
   jwks?: Prisma.JwksOmit
   passkey?: Prisma.PasskeyOmit
+  bridgeDevice?: Prisma.BridgeDeviceOmit
+  bridgeDeviceConnector?: Prisma.BridgeDeviceConnectorOmit
+  bridgeRun?: Prisma.BridgeRunOmit
+  bridgeRunItem?: Prisma.BridgeRunItemOmit
   group?: Prisma.GroupOmit
   peopleGroup?: Prisma.PeopleGroupOmit
   interaction?: Prisma.InteractionOmit

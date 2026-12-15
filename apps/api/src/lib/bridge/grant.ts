@@ -25,7 +25,13 @@ export async function resolveOAuthGrantId(input: {
   return grantId.length > 0 ? grantId : null;
 }
 
-/** Mark every refresh and access token in this family revoked. */
+/**
+ * End one Bridge sign-in.
+ * Access tokens in the family are marked revoked.
+ * Refresh tokens in the family are deleted.
+ * A revoked refresh token makes the provider delete every refresh token
+ * for that user and client. That would sign out the other computers.
+ */
 export async function revokeOAuthGrant(oauthGrantId: string): Promise<void> {
   if (oauthGrantId.length === 0) {
     throw new Error("oauthGrantId is empty");
@@ -33,12 +39,11 @@ export async function revokeOAuthGrant(oauthGrantId: string): Promise<void> {
 
   const revoked = new Date();
   await prisma.$transaction([
-    prisma.oauthRefreshToken.updateMany({
-      data: { revoked },
+    prisma.oauthAccessToken.updateMany({
+      data: { refreshId: null, revoked },
       where: { authorizationCodeId: oauthGrantId },
     }),
-    prisma.oauthAccessToken.updateMany({
-      data: { revoked },
+    prisma.oauthRefreshToken.deleteMany({
       where: { authorizationCodeId: oauthGrantId },
     }),
   ]);

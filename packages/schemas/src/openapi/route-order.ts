@@ -38,6 +38,7 @@ export const OPENAPI_TAG_ORDER = [
   "Sync",
   "Extension",
   "Mobile",
+  "Bridge",
   "Chat",
   "Subscriptions",
   "Webhooks",

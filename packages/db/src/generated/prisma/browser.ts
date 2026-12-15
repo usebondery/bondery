@@ -55,6 +55,27 @@ export type Jwks = Prisma.JwksModel
  */
 export type Passkey = Prisma.PasskeyModel
 /**
+ * Model BridgeDevice
+ * One Bridge install. `installId` is stable for that computer.
+ * Status strings are validated by Zod in `@bondery/schemas/bridge`, not by a Postgres enum.
+ */
+export type BridgeDevice = Prisma.BridgeDeviceModel
+/**
+ * Model BridgeDeviceConnector
+ * 
+ */
+export type BridgeDeviceConnector = Prisma.BridgeDeviceConnectorModel
+/**
+ * Model BridgeRun
+ * 
+ */
+export type BridgeRun = Prisma.BridgeRunModel
+/**
+ * Model BridgeRunItem
+ * Idempotency key and per-run cap row. Owned by the run.
+ */
+export type BridgeRunItem = Prisma.BridgeRunItemModel
+/**
  * Model Group
  * 
  */

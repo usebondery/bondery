@@ -43,7 +43,7 @@ OAuth JWT verification checks:
 - `iss` = `BONDERY_PUBLIC_API_URL`
 - `aud` = API resource identifier
 - `api:access` scope present
-- `client_id` in trusted set (`BONDERY_PUBLIC_OAUTH_CLIENT_ID`, `BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID`)
+- `client_id` in trusted set (`BONDERY_PUBLIC_OAUTH_CLIENT_ID`, `BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID`, constant `bondery-bridge`)
 
 Integration tests: `apps/api/src/test/auth-integration.test.ts` and `apps/api/src/test/auth-mcp-protocol-integration.test.ts`.
 

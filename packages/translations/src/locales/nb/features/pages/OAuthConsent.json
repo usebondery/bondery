@@ -1,5 +1,9 @@
 {
   "Approve": "Godkjenn",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge på denne datamaskinen vil logge på {host}.",
+  "BridgeSignOutHint": "Du kan logge ut denne datamaskinen når som helst under Innstillinger → Synk.",
+  "BridgeTitle": "Logg på Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome-utvidelse",
   "Deny": "Avslå",
   "Description": "{clientName} ber om tilgang til Bondery-kontoen din.",

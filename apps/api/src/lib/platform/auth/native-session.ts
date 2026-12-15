@@ -35,7 +35,7 @@ function applyVerifiedNativeSession(request: FastifyRequest, session: NativeAuth
     throw forbidden("This action needs a recent confirmation", "session_not_fresh");
   }
 
-  request.authUser = { email: user.email, id: user.id };
+  request.authUser = { clientId: null, email: user.email, id: user.id };
   request.authApiKey = null;
 }
 

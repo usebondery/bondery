@@ -1,5 +1,9 @@
 {
   "Approve": "Genehmigen",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge auf diesem Computer möchte sich bei {host} anmelden.",
+  "BridgeSignOutHint": "Du kannst diesen Computer jederzeit unter Einstellungen → Sync abmelden.",
+  "BridgeTitle": "Bei Bondery Bridge anmelden",
   "ChromeExtensionClientName": "Bondery Chrome-Erweiterung",
   "Deny": "Ablehnen",
   "Description": "{clientName} möchte auf dein Bondery-Konto zugreifen.",

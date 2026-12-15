@@ -53,19 +53,38 @@ const bridgeManifestOAuthSchema = z.object({
   tokenEndpoint: z.string().url().describe("OAuth token endpoint"),
 }) satisfies z.ZodType<BridgeManifestOAuth>;
 
-const bridgeManifestSchema = z.object({
-  apiBaseUrl: z.string().url().describe("Base URL of this Bondery API"),
-  capabilities: bridgeManifestCapabilitiesSchema.describe("Features this server offers the Bridge"),
-  downloads: z
-    .array(bridgeDownloadSchema)
-    .max(BRIDGE_DOWNLOADS_MAX)
-    .describe("Installer URLs. Empty until a Bridge release is published."),
-  minBridgeVersion: z
-    .string()
-    .regex(BRIDGE_SEMVER_PATTERN, { error: "Expected semver X.Y.Z" })
-    .describe("Oldest Bridge version this server accepts"),
-  oauth: bridgeManifestOAuthSchema.describe("OAuth 2.1 endpoints for the Bridge client"),
-}) satisfies z.ZodType<BridgeManifest>;
+const BRIDGE_MANIFEST_EXAMPLE = {
+  apiBaseUrl: "https://api.usebondery.com",
+  capabilities: { linkedinConnectionSync: false },
+  downloads: [],
+  minBridgeVersion: "0.1.0",
+  oauth: {
+    authorizationEndpoint: "https://api.usebondery.com/auth/oauth2/authorize",
+    clientId: "bondery-bridge",
+    issuer: "https://api.usebondery.com/auth",
+    revocationEndpoint: "https://api.usebondery.com/auth/oauth2/revoke",
+    scopes: ["openid", "profile", "email", "offline_access", "api:access"],
+    tokenEndpoint: "https://api.usebondery.com/auth/oauth2/token",
+  },
+} satisfies BridgeManifest;
+
+const bridgeManifestSchema = z
+  .object({
+    apiBaseUrl: z.string().url().describe("Base URL of this Bondery API"),
+    capabilities: bridgeManifestCapabilitiesSchema.describe(
+      "Features this server offers the Bridge",
+    ),
+    downloads: z
+      .array(bridgeDownloadSchema)
+      .max(BRIDGE_DOWNLOADS_MAX)
+      .describe("Installer URLs. Empty until a Bridge release is published."),
+    minBridgeVersion: z
+      .string()
+      .regex(BRIDGE_SEMVER_PATTERN, { error: "Expected semver X.Y.Z" })
+      .describe("Oldest Bridge version this server accepts"),
+    oauth: bridgeManifestOAuthSchema.describe("OAuth 2.1 endpoints for the Bridge client"),
+  })
+  .meta({ example: BRIDGE_MANIFEST_EXAMPLE }) satisfies z.ZodType<BridgeManifest>;
 
 export type { BridgeDownload, BridgeManifest, BridgeManifestCapabilities, BridgeManifestOAuth };
 export {

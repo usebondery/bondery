@@ -3,6 +3,7 @@
 import { ModalFooter } from "@bondery/mantine-next";
 import { Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconArrowRight, IconCircleCheck, type Icon as TablerIconType } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 
 interface ImportIntroStepProps {
   cancelLabel: string;
@@ -11,6 +12,7 @@ interface ImportIntroStepProps {
   icon: TablerIconType;
   iconColor: string;
   introTitle: string;
+  note?: ReactNode;
   onCancel: () => void;
   onContinue: () => void;
 }
@@ -22,6 +24,7 @@ export function ImportIntroStep({
   icon: Icon,
   iconColor,
   introTitle,
+  note,
   onCancel,
   onContinue,
 }: ImportIntroStepProps) {
@@ -53,6 +56,8 @@ export function ImportIntroStep({
           ))}
         </Stack>
       </Paper>
+
+      {note}
 
       <ModalFooter
         actionLabel={continueLabel}

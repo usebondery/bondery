@@ -19,6 +19,7 @@ import {
   resolveMcpResourceIdentifiers,
 } from "../lib/auth/index.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
+import { mcpTestClientId, registerTestCimdClient } from "./cimd-test-client.js";
 
 function isJwtPayload(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -88,6 +89,12 @@ export const MCP_SCOPE = "openid profile email offline_access mcp:read mcp:write
 
 export const CIMD_DISCOVERY_ID = CIMD_CLIENT_DISCOVERY_ID;
 
+/**
+ * CIMD test client. The id is the HTTPS URL of its metadata document.
+ * It is not a first-party id from `resolveFirstPartyOAuthClients()`.
+ */
+export const MCP_TEST_CLIENT_ID = mcpTestClientId("client");
+
 export function base64url(input: Buffer): string {
   return input.toString("base64url");
 }
@@ -135,8 +142,9 @@ export async function createNativeSession(userId: string): Promise<string> {
   return token;
 }
 
-/** MCP-only public test client (CIMD stand-in). Linked only to the MCP resources. */
+/** MCP-only public test client. Linked only to the MCP resources. */
 export async function provisionMcpTestClient(clientId: string): Promise<void> {
+  registerTestCimdClient(clientId, "MCP spike test client");
   await prisma.oauthClient.upsert({
     create: {
       clientDiscoveryId: CIMD_DISCOVERY_ID,

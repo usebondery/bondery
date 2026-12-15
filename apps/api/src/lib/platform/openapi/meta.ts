@@ -1,6 +1,6 @@
 import type { FastifySchema, RouteOptions } from "fastify";
 
-type OpenApiRouteArea = "integration" | "session" | "internal";
+type OpenApiRouteArea = "integration" | "session" | "internal" | "bridge";
 
 declare module "fastify" {
   interface FastifyContextConfig {

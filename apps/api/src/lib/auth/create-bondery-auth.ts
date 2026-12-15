@@ -6,7 +6,6 @@
  */
 import { apiKey } from "@better-auth/api-key";
 import { cimd } from "@better-auth/cimd";
-import { fetchClientMetadataResource } from "@better-auth/cimd/node";
 import { expo } from "@better-auth/expo";
 import { i18n } from "@better-auth/i18n";
 import { mcp } from "@better-auth/mcp";
@@ -44,7 +43,7 @@ import {
   resolveWebappUrl,
   withPasskeyLastUsedAtField,
 } from "./auth-public.js";
-
+import { fetchBonderyClientMetadataResource } from "./cimd-metadata-fetch.js";
 import { MAGIC_LINK_BA_RATE_LIMIT, MAGIC_LINK_EXPIRES_IN_SECONDS } from "./magic-link-constants.js";
 import { resolveNewUserDisplayName } from "./new-user-name.js";
 import { oauthSocialProviders } from "./oauth-provider-config.js";
@@ -280,9 +279,23 @@ export function createBonderyAuth() {
         // minus OIDC (so `api:access` may appear next to mcp:* — that is
         // discovery metadata, not a token leak).
         scopes: [...OAUTH_PROVIDER_SCOPES, MCP_READ_SCOPE, MCP_WRITE_SCOPE],
+        // Path buckets are separate from the global limiter above. Inject
+        // tests share one client IP and one Redis, so the default token
+        // bucket (20 per minute) answers 429 while `test:auth` runs.
+        ...(process.env["NODE_ENV"] === "test"
+          ? {
+              rateLimit: {
+                authorize: { max: 10_000, window: 60 },
+                introspect: { max: 10_000, window: 60 },
+                register: { max: 10_000, window: 60 },
+                revoke: { max: 10_000, window: 60 },
+                token: { max: 10_000, window: 60 },
+              },
+            }
+          : {}),
       }),
       cimd({
-        fetchClientMetadataResource,
+        fetchClientMetadataResource: fetchBonderyClientMetadataResource,
         metadataProfile: "mcp-2026-07-28",
       }),
       apiKey({

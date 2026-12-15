@@ -202,6 +202,18 @@ function main() {
     );
   }
 
+  try {
+    execSync("node scripts/check/check-min-bridge-version.mjs", {
+      cwd: root,
+      encoding: "utf8",
+      stdio: "pipe",
+    });
+  } catch (error) {
+    errors.push(
+      `MIN_BRIDGE_VERSION is not a 3-part semver: ${error.stderr ?? error.message}`.trim(),
+    );
+  }
+
   checkReleaseChangelog(version);
 
   if (errors.length > 0) {

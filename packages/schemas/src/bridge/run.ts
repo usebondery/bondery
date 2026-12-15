@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { createdAtSchema } from "#entities/_shared/schema.js";
+import { createdAtSchema, makePaginatedListResponseSchema } from "#entities/_shared/schema.js";
+import { paginationQuerySchema } from "#http/schema.js";
 
 const BRIDGE_DEVICE_NAME_MAX_LENGTH = 80;
 const BRIDGE_ERROR_CODE_MAX_LENGTH = 64;
@@ -170,6 +171,22 @@ const bridgeRunListItemSchema = z.object({
   trigger: bridgeTriggerSchema,
 }) satisfies z.ZodType<BridgeRunListItem>;
 
+const bridgeRunResponseSchema = z.object({
+  run: bridgeRunListItemSchema.describe("Run, including the counts the server stored"),
+});
+
+const bridgeRunListQuerySchema = paginationQuerySchema
+  .extend({
+    connector: bridgeConnectorSchema.optional().describe("Limit the list to one connector"),
+    device_id: z.uuid().optional().describe("Limit the list to one computer"),
+  })
+  .describe("Filters and offset page for Bridge run history");
+
+const bridgeRunListResponseSchema = makePaginatedListResponseSchema(
+  "runs",
+  bridgeRunListItemSchema,
+);
+
 export type {
   BridgeConnector,
   BridgeRunFinishRequest,
@@ -191,6 +208,9 @@ export {
   bridgeRunLeaseRequestSchema,
   bridgeRunLeaseResponseSchema,
   bridgeRunListItemSchema,
+  bridgeRunListQuerySchema,
+  bridgeRunListResponseSchema,
+  bridgeRunResponseSchema,
   bridgeRunStatusSchema,
   bridgeRunTooSoonBodySchema,
   bridgeRunTooSoonDetailsSchema,

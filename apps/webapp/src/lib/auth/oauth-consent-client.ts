@@ -41,7 +41,7 @@ export function isFirstPartyOAuthClient(
 export function resolveFirstPartyConsentClientName(
   clientId: string,
   options: FirstPartyOAuthClients & {
-    bridgeName?: string;
+    bridgeName: string;
     chromeExtensionName: string;
     unknownName: string;
     webappName: string;
@@ -53,10 +53,27 @@ export function resolveFirstPartyConsentClientName(
   if (options.extension.length > 0 && clientId === options.extension) {
     return options.chromeExtensionName;
   }
-  if (options.bridgeName && clientId === options.bridge) {
+  if (clientId === options.bridge) {
     return options.bridgeName;
   }
   return options.unknownName;
+}
+
+/** The Bridge replaces the loopback warning with its own sign-in sentence. */
+export function showsOAuthConsentLoopbackWarning(
+  clientId: string,
+  clients: FirstPartyOAuthClients,
+  redirectUri: string,
+): boolean {
+  if (clientId === clients.bridge) {
+    return false;
+  }
+  return redirectUriIsLoopback(redirectUri);
+}
+
+/** Host the consent page is served from. Never the host in the OAuth request. */
+export function oauthConsentPageHost(pageOrigin: string): string {
+  return new URL(pageOrigin).host;
 }
 
 /** Opaque client id or CIMD URL: prefer the registered name, then the metadata hostname. */

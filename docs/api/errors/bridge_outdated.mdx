@@ -1,0 +1,32 @@
+---
+title: bridge_outdated
+description: The API rejected the Bridge version header. Install a newer Bondery Bridge build, or lower the minimum version that this server still accepts.
+last_updated: 2026-12-14
+---
+
+## When this happens
+
+Bridge version check failed in `version-check.ts`. The request omitted `X-Bondery-Bridge-Version`, or the value is below `minBridgeVersion`.
+
+## What your integration should do
+
+Install a newer Bondery Bridge. The API rejected the version header. Read `GET /bridge/manifest` for `minBridgeVersion`.
+
+## What end users should see
+
+Prompt the user to update Bondery Bridge.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `invalid_request_error` |
+| **HTTP status** | 426 |
+| **code** | `bridge_outdated` |
+| **doc_url** | `/docs/api/errors/bridge_outdated` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/bridge/version-check.ts`

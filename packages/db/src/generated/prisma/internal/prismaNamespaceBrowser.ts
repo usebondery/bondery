@@ -57,6 +57,10 @@ export const ModelName = {
   Verification: 'Verification',
   Jwks: 'Jwks',
   Passkey: 'Passkey',
+  BridgeDevice: 'BridgeDevice',
+  BridgeDeviceConnector: 'BridgeDeviceConnector',
+  BridgeRun: 'BridgeRun',
+  BridgeRunItem: 'BridgeRunItem',
   Group: 'Group',
   PeopleGroup: 'PeopleGroup',
   Interaction: 'Interaction',
@@ -206,6 +210,67 @@ export const PasskeyScalarFieldEnum = {
 } as const
 
 export type PasskeyScalarFieldEnum = (typeof PasskeyScalarFieldEnum)[keyof typeof PasskeyScalarFieldEnum]
+
+
+export const BridgeDeviceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  installId: 'installId',
+  name: 'name',
+  platform: 'platform',
+  appVersion: 'appVersion',
+  oauthGrantId: 'oauthGrantId',
+  lastSeenAt: 'lastSeenAt',
+  signedOutAt: 'signedOutAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BridgeDeviceScalarFieldEnum = (typeof BridgeDeviceScalarFieldEnum)[keyof typeof BridgeDeviceScalarFieldEnum]
+
+
+export const BridgeDeviceConnectorScalarFieldEnum = {
+  deviceId: 'deviceId',
+  connector: 'connector',
+  status: 'status',
+  accountRef: 'accountRef',
+  accountLabel: 'accountLabel',
+  nextRunAt: 'nextRunAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BridgeDeviceConnectorScalarFieldEnum = (typeof BridgeDeviceConnectorScalarFieldEnum)[keyof typeof BridgeDeviceConnectorScalarFieldEnum]
+
+
+export const BridgeRunScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  deviceId: 'deviceId',
+  connector: 'connector',
+  trigger: 'trigger',
+  status: 'status',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  discovered: 'discovered',
+  imported: 'imported',
+  enriched: 'enriched',
+  failed: 'failed',
+  errorCode: 'errorCode'
+} as const
+
+export type BridgeRunScalarFieldEnum = (typeof BridgeRunScalarFieldEnum)[keyof typeof BridgeRunScalarFieldEnum]
+
+
+export const BridgeRunItemScalarFieldEnum = {
+  runId: 'runId',
+  kind: 'kind',
+  handle: 'handle',
+  personId: 'personId',
+  outcome: 'outcome',
+  createdAt: 'createdAt'
+} as const
+
+export type BridgeRunItemScalarFieldEnum = (typeof BridgeRunItemScalarFieldEnum)[keyof typeof BridgeRunItemScalarFieldEnum]
 
 
 export const GroupScalarFieldEnum = {

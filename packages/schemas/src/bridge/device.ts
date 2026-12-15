@@ -210,6 +210,20 @@ const bridgeDeviceListItemSchema = bridgeDeviceSchema.extend({
     .describe("Newest run on this computer. Null when none."),
 }) satisfies z.ZodType<BridgeDeviceListItem>;
 
+const bridgeDeviceResponseSchema = z.object({
+  device: bridgeDeviceSchema.describe("This computer"),
+});
+
+const bridgeRenameDeviceRequestSchema = z.object({
+  name: bridgeDeviceNameSchema,
+}) satisfies z.ZodType<{ name: string }>;
+
+const bridgeDeviceListResponseSchema = z.object({
+  devices: z
+    .array(bridgeDeviceListItemSchema)
+    .describe("Computers registered for this account. The provider account id is omitted."),
+});
+
 export type {
   BridgeDevice,
   BridgeDeviceConnectorListItem,
@@ -225,8 +239,11 @@ export {
   BRIDGE_ACCOUNT_REF_MAX_LENGTH,
   BRIDGE_APP_VERSION_MAX_LENGTH,
   bridgeDeviceListItemSchema,
+  bridgeDeviceListResponseSchema,
+  bridgeDeviceResponseSchema,
   bridgeHeartbeatRequestSchema,
   bridgeHeartbeatResponseSchema,
   bridgeRegisterDeviceRequestSchema,
   bridgeRegisterDeviceResponseSchema,
+  bridgeRenameDeviceRequestSchema,
 };
