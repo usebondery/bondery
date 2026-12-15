@@ -47,6 +47,8 @@ Living list of product analytics events. **Canonical names** use PostHog `catego
 | `billing:subscription_create`      | `plan_interval`, `plan_tier`, `cancel_at_period_end`                                                                                | **server** | Stripe webhook                                                                                                              |
 | `billing:subscription_cancel`      | `plan_interval`, `plan_tier`, `cancel_at_period_end`                                                                                | **server** | Stripe webhook                                                                                                              |
 | `bridge:sync_run_complete`         | `connector`, `run_status`, `discovered_count`, `imported_count`, `enriched_count`, `failed_count`, `run_duration_ms`, `app_version` | **server** | Once, when a Bridge client closes a run. No names, handles, or account ids.                                                 |
+| `bridge:download_click`            | `platform` (`macos` \| `windows`)                                                                                                   | client     | The user follows a Bridge installer link. No computer name.                                                                 |
+| `bridge:device_sign_out`           | —                                                                                                                                   | client     | The user signs one computer out of Sync. No computer name.                                                                  |
 
 ### `activation_type` values
 

@@ -1,5 +1,9 @@
 {
   "Approve": "Hyväksy",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge tällä tietokoneella haluaa kirjautua kohteeseen {host}.",
+  "BridgeSignOutHint": "Voit kirjata tämän tietokoneen ulos milloin tahansa kohdassa Asetukset → Synkronointi.",
+  "BridgeTitle": "Kirjaudu Bondery Bridgeen",
   "ChromeExtensionClientName": "Bondery Chrome -laajennus",
   "Deny": "Kiellä",
   "Description": "{clientName} haluaa käyttää Bondery-tiliäsi.",

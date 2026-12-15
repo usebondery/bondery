@@ -52,6 +52,10 @@ export const contactKeys = {
 export const settingsKeys = {
   all: ["settings"] as const,
   apiKeys: () => [...settingsKeys.all, "api-keys"] as const,
+  bridgeDevices: () => [...settingsKeys.all, "bridge-devices"] as const,
+  bridgeManifest: () => [...settingsKeys.all, "bridge-manifest"] as const,
+  bridgeRuns: (deviceId: string) => [...settingsKeys.all, "bridge-runs", deviceId] as const,
+  bridgeRunsMonth: () => [...settingsKeys.all, "bridge-runs", "month"] as const,
   mcpConsents: () => [...settingsKeys.all, "mcp-consents"] as const,
   me: () => [...settingsKeys.all, "me"] as const,
   mePerson: (avatarPreset = "small") => [...settingsKeys.all, "me-person", avatarPreset] as const,

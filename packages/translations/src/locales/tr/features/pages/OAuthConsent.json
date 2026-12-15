@@ -1,5 +1,9 @@
 {
   "Approve": "Onayla",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bu bilgisayardaki Bondery Bridge {host} adresinde oturum açmak istiyor.",
+  "BridgeSignOutHint": "Bu bilgisayarın oturumunu istediğin zaman Ayarlar → Eşitleme bölümünden kapatabilirsin.",
+  "BridgeTitle": "Bondery Bridge'de oturum aç",
   "ChromeExtensionClientName": "Bondery Chrome uzantısı",
   "Deny": "Reddet",
   "Description": "{clientName} Bondery hesabına erişim istiyor.",

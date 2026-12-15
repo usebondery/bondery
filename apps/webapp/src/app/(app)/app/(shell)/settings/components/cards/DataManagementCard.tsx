@@ -11,6 +11,7 @@ import {
   SETTINGS_IMPORT_SECTION_ID,
   SETTINGS_LOGOUT_SECTION_ID,
   SETTINGS_PRODUCT_ANALYTICS_SECTION_ID,
+  SETTINGS_SYNC_SECTION_ID,
 } from "../../settingsSectionIds";
 import { BonderyExportSection } from "./BonderyExportSection";
 import { BonderyImportSection } from "./BonderyImportSection";
@@ -20,6 +21,7 @@ import { LinkedInImportSection } from "./LinkedInImportSection";
 import { LogoutSection } from "./LogoutSection";
 import { ProductAnalyticsSection } from "./ProductAnalyticsSection";
 import { SettingsSection } from "./SettingsSection";
+import { SyncSection } from "./SyncSection";
 import { VCardImportSection } from "./VCardImportSection";
 
 const SECTION_SCROLL_MARGIN = { scrollMarginTop: "var(--mantine-spacing-md)" };
@@ -34,24 +36,12 @@ export function DataManagementCard() {
       title={t("Title")}
     >
       <CardSection
-        id={SETTINGS_EXPORT_SECTION_ID}
+        id={SETTINGS_SYNC_SECTION_ID}
         inheritPadding
         py="md"
         style={SECTION_SCROLL_MARGIN}
       >
-        <Stack gap="sm">
-          <div>
-            <Text fw={500} size="sm">
-              {t("Export.SectionTitle")}
-            </Text>
-            <Text c="dimmed" size="xs">
-              {t("Export.Description")}
-            </Text>
-          </div>
-          <TileCardGrid>
-            <BonderyExportSection />
-          </TileCardGrid>
-        </Stack>
+        <SyncSection />
       </CardSection>
 
       <Divider />
@@ -76,6 +66,29 @@ export function DataManagementCard() {
             <InstagramImportSection />
             <VCardImportSection />
             <BonderyImportSection />
+          </TileCardGrid>
+        </Stack>
+      </CardSection>
+
+      <Divider />
+
+      <CardSection
+        id={SETTINGS_EXPORT_SECTION_ID}
+        inheritPadding
+        py="md"
+        style={SECTION_SCROLL_MARGIN}
+      >
+        <Stack gap="sm">
+          <div>
+            <Text fw={500} size="sm">
+              {t("Export.SectionTitle")}
+            </Text>
+            <Text c="dimmed" size="xs">
+              {t("Export.Description")}
+            </Text>
+          </div>
+          <TileCardGrid>
+            <BonderyExportSection />
           </TileCardGrid>
         </Stack>
       </CardSection>

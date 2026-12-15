@@ -112,6 +112,10 @@ export async function invalidateApiKeys(queryClient: QueryClient): Promise<void>
   await queryClient.invalidateQueries({ queryKey: settingsKeys.apiKeys() });
 }
 
+export async function invalidateBridgeDevices(queryClient: QueryClient): Promise<void> {
+  await queryClient.invalidateQueries({ queryKey: settingsKeys.bridgeDevices() });
+}
+
 export async function invalidateMcpConsents(queryClient: QueryClient): Promise<void> {
   await queryClient.invalidateQueries({ queryKey: settingsKeys.mcpConsents() });
 }
