@@ -115,6 +115,10 @@ When the production comment is posted:
 
 ## GitHub labels
 
+The repo keeps **five** labels and no more: the four below plus `dependencies` (Dependabot sets it). Triage state lives in Plane and in the issue state, so a label must earn its place by driving a script or a template. Do not add a label for priority, area, or status.
+
+GitHub seeds every new repo with nine default labels (`bug`, `enhancement`, `duplicate`, `question`, `invalid`, `wontfix`, `documentation`, `good first issue`, `help wanted`). They duplicate ours and stay empty. Delete them (`gh label delete <name> --yes`) if they come back, and keep Dependabot on `dependencies` only through `labels:` in `.github/dependabot.yml`, so it does not add `javascript`.
+
 Record these on the repo when missing:
 
 ```bash
