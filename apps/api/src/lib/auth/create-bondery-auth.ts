@@ -245,6 +245,10 @@ export function createBonderyAuth() {
         translations: authTranslations,
       }),
       mcp({
+        // Discovery (RFC 8414 and RFC 9728) lists only what a third-party client can get. MCP
+        // clients ask for every listed scope, and `api:access` ends their sign-in with
+        // `invalid_scope`. First-party apps send their scopes without reading discovery.
+        advertisedMetadata: { scopes_supported: [...MCP_OAUTH_SCOPES] },
         // MCP assistants use CIMD only (`cimd()`). RFC 7591 DCR is off.
         // Registration allowlists stay MCP-only — never REST `api:access`.
         allowDynamicClientRegistration: false,
@@ -289,10 +293,8 @@ export function createBonderyAuth() {
             name: "Bondery MCP",
           })),
         ],
-        // RFC 8414 advertises the union. Per-resource allowedScopes still
-        // gate tokens. RFC 9728 PRM from mcp() lists plugin-level scopes
-        // minus OIDC (so `api:access` may appear next to mcp:* — that is
-        // discovery metadata, not a token leak).
+        // Every scope this server can issue. Per-resource allowedScopes gate
+        // tokens, and `advertisedMetadata` above decides what discovery lists.
         scopes: [...OAUTH_PROVIDER_SCOPES, MCP_READ_SCOPE, MCP_WRITE_SCOPE],
       }),
       cimd({

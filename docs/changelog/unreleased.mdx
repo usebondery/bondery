@@ -1,7 +1,12 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 ## [Unreleased]
+
+### 🐛 Fixed
+
+- MCP: an AI assistant that asks for every scope the server lists can now sign in. The server listed `api:access`, a scope that only the web app and the Chrome extension can get, and refused the sign-in before the Bondery login page opened. It now lists only the scopes that an assistant can get.
+- Plugins: the support link in the OpenAI and Claude plugins now opens the contact page instead of the troubleshooting guide.

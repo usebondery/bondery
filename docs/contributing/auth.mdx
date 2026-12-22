@@ -43,6 +43,8 @@ These well-known documents live on the **API** host (`BONDERY_PUBLIC_API_URL`), 
 
 Unauthenticated `GET`/`HEAD` `/mcp` return the same RFC 9728 `WWW-Authenticate` challenge as `POST`. Authorize and token endpoints stay under `/auth`. MCP assistants register with CIMD, not RFC 7591 `/oauth2/register`. Website and API `/.well-known/mcp` are HTTP 308 pointers to `{API}/mcp`, not OAuth metadata (those documents stay in the table above).
 
+These documents list only the scopes that a third-party client can get. `api:access` is for the web app and the Chrome extension, which send it without reading discovery, so it is not listed.
+
 ## Local bootstrap
 
 <Steps>

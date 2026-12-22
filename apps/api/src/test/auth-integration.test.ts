@@ -23,7 +23,7 @@ loadTestEnv();
 
 const { createTestApp } = await import("./create-test-app.js");
 const { prisma } = await import("@bondery/db");
-const { MCP_RESOURCE, resolveApiResourceIdentifier, resolveOAuthIssuerIdentifier } = await import(
+const { resolveApiResourceIdentifier, resolveOAuthIssuerIdentifier } = await import(
   "../lib/auth/index.js"
 );
 const { resolveResourceId, provisionWebappClient, upsertMcpResources } = await import(
@@ -32,6 +32,7 @@ const { resolveResourceId, provisionWebappClient, upsertMcpResources } = await i
 const {
   CLIENT_ID,
   CLIENT_SECRET,
+  MCP_RESOURCE,
   MCP_TEST_CLIENT_ID,
   RESOURCE,
   authorize,
@@ -55,7 +56,7 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     const resourceId = await resolveResourceId();
     await provisionWebappClient(resourceId);
     await upsertMcpResources();
-    await provisionMcpTestClient(MCP_TEST_CLIENT_ID);
+    await provisionMcpTestClient(MCP_TEST_CLIENT_ID, null);
     app = await createTestApp();
   });
 
@@ -442,6 +443,27 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     );
   });
 
+  it("lets an MCP client authorize with every scope that discovery advertises", async () => {
+    const { authorizeMcp } = await import("./auth-test-harness.js");
+    const metadata = await app.inject({
+      method: "GET",
+      url: "/.well-known/oauth-authorization-server/auth",
+    });
+    const { scopes_supported: advertised } = metadata.json() as { scopes_supported: string[] };
+    const { challenge } = generatePkcePair();
+    const sessionToken = await newSession();
+
+    const response = await authorizeMcp(app, sessionToken, MCP_TEST_CLIENT_ID, {
+      challenge,
+      resource: MCP_RESOURCE,
+      scope: advertised.join(" "),
+      state: "mcp-advertised",
+    });
+    assert.equal(response.statusCode, 302, response.body);
+    const location = response.headers.location as string;
+    assert.equal(location.includes("error="), false, `authorize was refused: ${location}`);
+  });
+
   it("serves RFC 9728 protected-resource metadata for /mcp", async () => {
     const { betterAuthProtectedResourceMetadataPaths } = await import(
       "@bondery/helpers/globals/paths"
@@ -455,6 +477,7 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
         scopes_supported?: string[];
       };
       assert.equal(body.resource, MCP_RESOURCE, `${path} must advertise the MCP resource`);
+      assert.deepEqual(body.scopes_supported, ["mcp:read", "mcp:write"], path);
       assert.ok(
         Array.isArray(body.authorization_servers) && body.authorization_servers.length === 1,
         `${path} must point at one authorization server`,
