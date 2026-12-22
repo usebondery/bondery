@@ -1,0 +1,75 @@
+import { CLAUDE_DIRECTORY_URL, SOCIAL_LINKS } from "@bondery/helpers";
+
+export { postMeta } from "./december-2026-release.meta";
+
+You meet someone at a dinner and save their number in your phone. Bondery never hears about it. A month later you fix their email in Bondery, and your phone still has the old one.
+
+With v1.12, the two talk to each other.
+
+## Your contacts, in the address book you already use
+
+Bondery now syncs with the contacts app on your phone and computer. Add a person on your phone and they appear in Bondery. Fix a number in Bondery and it reaches your phone.
+
+It works over CardDAV, the open standard for address books:
+
+- **iPhone, iPad and Mac:** built in. Install a setup profile, or type in three values.
+- **Android:** through the DAVx⁵ app, which is free on F-Droid and paid on Google Play.
+- **Thunderbird:** built in, on Windows, Mac and Linux.
+
+Names, numbers, emails, addresses, birthdays, photos and social profiles all sync. Your notes, your history with a person and your reminders stay in Bondery.
+
+Bondery keeps its own address book on each device, next to your iCloud or Google contacts, and leaves those alone. You can connect up to five devices. Each has its own password, so if you lose a phone you can cut it off and keep the rest.
+
+**One thing to know first:** the sync goes both ways for deletes too. If you delete a Bondery contact on your phone, you delete it in Bondery, along with its notes and history.
+
+To start, open **Settings → Apps → CardDAV**. The [CardDAV guide](/docs/apps/carddav) covers each device.
+
+## Bring people in from Outlook, Seznam and Thunderbird
+
+Sync is for the contacts app you use every day. Import is for the address book you left behind.
+
+Three new sources join the list: [Outlook](/docs/bondery/import-outlook), [Seznam](/docs/bondery/import-seznam) and [Thunderbird](/docs/bondery/import-thunderbird). Each app has its own card in **Settings → Data management**, with the steps to get your file out. If you drop a file on the wrong card, Bondery switches to the right one.
+
+Imports also got more careful:
+
+- Czech names keep their `ě`, `ř` and `č`, even in files from classic Outlook or Excel.
+- One bad phone number no longer costs you the person. Bondery skips the number and keeps the rest.
+- If Bondery cannot read a file, it tells you why, in your language.
+
+## A map you can open up
+
+When ten friends lived in one city, the map piled them on one pin and you could not reach most of them. Now they fan out in a circle around the place. Small groups open as you zoom in. For a larger group, click the count.
+
+## Small things you will notice
+
+- **Birthdays without a year.** You often know the day and not the year. Now you can save only what you know.
+- **Mobile numbers.** A phone number can be Mobile, next to Home and Work.
+- **Dates that stay put.** A date in a note keeps the day you picked, wherever you are.
+- **Calmer notifications.** They stack in one pile and show when they will close.
+- **Add to Claude.** Install Bondery from <a href={CLAUDE_DIRECTORY_URL} target="_blank" rel="noopener noreferrer">Claude's connector directory</a>, with no URL to copy.
+- **A website in your language.** Our home and contact pages now come in all 27 languages the app speaks.
+
+## If you host Bondery yourself
+
+You no longer need a key for every service. Leave out Stripe, Mapy.com or Anthropic, and the features that need them disappear from the app. No dead buttons. With billing off, Bondery sets no limit on AI messages, because you pay Anthropic yourself.
+
+Two things to check when you update:
+
+- **CardDAV sync is on by default.** Set `BONDERY_INFRA_CARDDAV_ENABLED=false` to turn it off.
+- **Placeholder keys now count as missing.** If you watch `/health/ready`, a service that still holds an example key now reports `configured: false`.
+
+The new [optional features page](/docs/deploy/features) lists what each key turns on.
+
+## Try it
+
+Connect your phone, then add the last person you met. See if they turn up in Bondery.
+
+If something breaks, or a contacts app you use is missing, tell us on <a href={SOCIAL_LINKS.discord} target="_blank" rel="noopener noreferrer">Discord</a> or <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>. The full list of changes is in the [changelog](/docs/changelog).
+
+{/*
+## Images to generate
+
+1. Hero: the mascot holds a phone in one hand and a laptop in the other, with the same contact card on both. Place it above the first section.
+2. Screenshot: Settings, Apps, CardDAV with two connected devices. Use the sample cast. Place it in the sync section.
+3. Screenshot: the people map with one group fanned out in a circle. Place it in the map section.
+*/}
