@@ -66,6 +66,16 @@ function failure(code: BridgeProtocolErrorCode, message: string): OpFailure {
   };
 }
 
+/** Scan statuses use snake_case. A reply error uses `SectionErrorCode`. */
+function replyCode(
+  status: "auth_required" | "network" | "throttled" | "timeout" | "unknown",
+): BridgeProtocolErrorCode {
+  if (status === "auth_required") {
+    return "auth-required";
+  }
+  return status;
+}
+
 function accountGate(host: LinkedInHost): "challenge" | "restricted" | "signed_out" {
   const url = host.voyager.getReferrer();
   if (RESTRICTED_URL_RE.test(url)) {
@@ -181,7 +191,7 @@ async function session(host: LinkedInHost): Promise<OpOutcome> {
 async function baseline(host: LinkedInHost): Promise<OpOutcome> {
   const found = await readBaseline(host);
   if (found.status !== "ok") {
-    return failure(found.status, found.detail);
+    return failure(replyCode(found.status), found.detail);
   }
   return {
     ok: true,
@@ -213,7 +223,7 @@ async function discover(
     };
   }
   if (found.status !== "ok") {
-    return failure(found.status, found.detail);
+    return failure(replyCode(found.status), found.detail);
   }
   return {
     ok: true,
@@ -281,12 +291,12 @@ function hostOnDocument(host: LinkedInHost, page: Document): LinkedInHost {
 /** One profile: the fetched profile document, then the existing section scrape. */
 async function enrich(host: LinkedInHost, handle: string): Promise<OpOutcome> {
   if (host.voyager.getCsrfToken() === null) {
-    return failure("auth_required", "LinkedIn has no session cookie.");
+    return failure("auth-required", "LinkedIn has no session cookie.");
   }
   try {
     const page = await host.doc.get(linkedInProfileUrl(handle));
     if (!page) {
-      return failure("auth_required", "LinkedIn did not return the profile page.");
+      return failure("auth-required", "LinkedIn did not return the profile page.");
     }
     const report = await scrapeSections(createScrapeContext(hostOnDocument(host, page), handle));
     return { ok: true, op: "enrich", result: enrichmentFrom(report) };

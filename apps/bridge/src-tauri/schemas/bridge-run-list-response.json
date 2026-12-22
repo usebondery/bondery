@@ -149,6 +149,7 @@
           "status",
           "trigger"
         ],
+        "title": "BridgeRunListItem",
         "type": "object"
       },
       "type": "array"

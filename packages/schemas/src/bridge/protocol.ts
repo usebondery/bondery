@@ -94,94 +94,118 @@ type BridgeReply =
   | BridgeReplyOk<BridgeSessionResult>;
 
 const bridgeSessionResultSchema = z.discriminatedUnion("status", [
-  z.object({
-    displayName: z
-      .string()
-      .min(1)
-      .max(BRIDGE_DISPLAY_NAME_MAX_LENGTH)
-      .describe("Name LinkedIn shows for the signed-in member"),
-    publicIdentifier: z
-      .string()
-      .trim()
-      .min(1)
-      .max(LINKEDIN_HANDLE_MAX_LENGTH)
-      .describe("LinkedIn public handle of the signed-in member"),
-    status: z.literal("signed_in").describe("A member is signed in"),
-  }),
-  z.object({
-    status: z.literal("signed_out").describe("No member is signed in"),
-  }),
-  z.object({
-    status: z.literal("challenge").describe("LinkedIn is asking the member to verify"),
-  }),
-  z.object({
-    status: z.literal("restricted").describe("LinkedIn has restricted this session"),
-  }),
+  z
+    .object({
+      displayName: z
+        .string()
+        .min(1)
+        .max(BRIDGE_DISPLAY_NAME_MAX_LENGTH)
+        .describe("Name LinkedIn shows for the signed-in member"),
+      publicIdentifier: z
+        .string()
+        .trim()
+        .min(1)
+        .max(LINKEDIN_HANDLE_MAX_LENGTH)
+        .describe("LinkedIn public handle of the signed-in member"),
+      status: z.literal("signed_in").describe("A member is signed in"),
+    })
+    .meta({ title: "BridgeSessionSignedIn" }),
+  z
+    .object({
+      status: z.literal("signed_out").describe("No member is signed in"),
+    })
+    .meta({ title: "BridgeSessionSignedOut" }),
+  z
+    .object({
+      status: z.literal("challenge").describe("LinkedIn is asking the member to verify"),
+    })
+    .meta({ title: "BridgeSessionChallenge" }),
+  z
+    .object({
+      status: z.literal("restricted").describe("LinkedIn has restricted this session"),
+    })
+    .meta({ title: "BridgeSessionRestricted" }),
 ]) satisfies z.ZodType<BridgeSessionResult>;
 
-const bridgeBaselineResultSchema = z.strictObject({
-  recentUrns: bridgeRecentUrnsSchema,
-  watermarkMs: z
-    .number()
-    .int()
-    .nonnegative()
-    .nullable()
-    .describe("Watermark to store, in epoch milliseconds. Null when the page was empty."),
-}) satisfies z.ZodType<BridgeBaselineResult>;
+const bridgeBaselineResultSchema = z
+  .strictObject({
+    recentUrns: bridgeRecentUrnsSchema,
+    watermarkMs: z
+      .number()
+      .int()
+      .nonnegative()
+      .nullable()
+      .describe("Watermark to store, in epoch milliseconds. Null when the page was empty."),
+  })
+  .meta({ title: "BridgeBaselineResult" }) satisfies z.ZodType<BridgeBaselineResult>;
 
-const bridgeDiscoverResultSchema = z.object({
-  connections: z
-    .array(linkedInConnectionItemSchema)
-    .max(BRIDGE_DISCOVER_CONNECTIONS_MAX)
-    .describe("Connections newer than the watermark"),
-  recentUrns: bridgeRecentUrnsSchema,
-  stopReason: z
-    .enum(BRIDGE_DISCOVER_STOP_VALUES)
-    .describe(
-      "Why discovery stopped: the watermark, the page cap, the end of the list, a throttle, or a login wall",
-    ),
-  watermarkMs: z
-    .number()
-    .int()
-    .nonnegative()
-    .nullable()
-    .describe(
-      "Watermark to store after this scan, in epoch milliseconds. Null when the list was empty and none was passed.",
-    ),
-}) satisfies z.ZodType<BridgeDiscoverResult>;
+const bridgeDiscoverResultSchema = z
+  .object({
+    connections: z
+      .array(linkedInConnectionItemSchema)
+      .max(BRIDGE_DISCOVER_CONNECTIONS_MAX)
+      .describe("Connections newer than the watermark"),
+    recentUrns: bridgeRecentUrnsSchema,
+    stopReason: z
+      .enum(BRIDGE_DISCOVER_STOP_VALUES)
+      .describe(
+        "Why discovery stopped: the watermark, the page cap, the end of the list, a throttle, or a login wall",
+      ),
+    watermarkMs: z
+      .number()
+      .int()
+      .nonnegative()
+      .nullable()
+      .describe(
+        "Watermark to store after this scan, in epoch milliseconds. Null when the list was empty and none was passed.",
+      ),
+  })
+  .meta({ title: "BridgeDiscoverResult" }) satisfies z.ZodType<BridgeDiscoverResult>;
 
 const bridgeEnrichResultSchema = linkedInEnrichmentSchema;
 
-const bridgeProtocolErrorSchema = z.object({
-  code: z.enum(BRIDGE_PROTOCOL_ERROR_CODES).describe("Why this op failed"),
-  message: z
-    .string()
-    .min(1)
-    .max(BRIDGE_ERROR_MESSAGE_MAX_LENGTH)
-    .describe("Short explanation of the failure"),
-}) satisfies z.ZodType<BridgeProtocolError>;
+const bridgeProtocolErrorSchema = z
+  .object({
+    code: z.enum(BRIDGE_PROTOCOL_ERROR_CODES).describe("Why this op failed"),
+    message: z
+      .string()
+      .min(1)
+      .max(BRIDGE_ERROR_MESSAGE_MAX_LENGTH)
+      .describe("Short explanation of the failure"),
+  })
+  .meta({ title: "BridgeProtocolError" }) satisfies z.ZodType<BridgeProtocolError>;
 
-const bridgeReplySchema = z.union([
-  bridgeEnvelopeSchema.extend({
-    ok: z.literal(true).describe("The op succeeded"),
-    result: bridgeSessionResultSchema.describe("Session result"),
-  }),
-  bridgeEnvelopeSchema.extend({
-    ok: z.literal(true).describe("The op succeeded"),
-    result: bridgeDiscoverResultSchema.describe("Discover result"),
-  }),
-  bridgeEnvelopeSchema.extend({
-    ok: z.literal(true).describe("The op succeeded"),
-    result: bridgeBaselineResultSchema.describe("Baseline result"),
-  }),
-  bridgeEnvelopeSchema.extend({
-    ok: z.literal(true).describe("The op succeeded"),
-    result: bridgeEnrichResultSchema.describe("Enrich result"),
-  }),
-  bridgeEnvelopeSchema.extend({
-    error: bridgeProtocolErrorSchema.describe("Why the op failed"),
-    ok: z.literal(false).describe("The op failed"),
-  }),
+const bridgeReplySchema = z.xor([
+  bridgeEnvelopeSchema
+    .extend({
+      ok: z.literal(true).describe("The op succeeded"),
+      result: bridgeSessionResultSchema.describe("Session result"),
+    })
+    .meta({ title: "BridgeReplySession" }),
+  bridgeEnvelopeSchema
+    .extend({
+      ok: z.literal(true).describe("The op succeeded"),
+      result: bridgeDiscoverResultSchema.describe("Discover result"),
+    })
+    .meta({ title: "BridgeReplyDiscover" }),
+  bridgeEnvelopeSchema
+    .extend({
+      ok: z.literal(true).describe("The op succeeded"),
+      result: bridgeBaselineResultSchema.describe("Baseline result"),
+    })
+    .meta({ title: "BridgeReplyBaseline" }),
+  bridgeEnvelopeSchema
+    .extend({
+      ok: z.literal(true).describe("The op succeeded"),
+      result: bridgeEnrichResultSchema.describe("Enrich result"),
+    })
+    .meta({ title: "BridgeReplyEnrich" }),
+  bridgeEnvelopeSchema
+    .extend({
+      error: bridgeProtocolErrorSchema.describe("Why the op failed"),
+      ok: z.literal(false).describe("The op failed"),
+    })
+    .meta({ title: "BridgeReplyError" }),
 ]) satisfies z.ZodType<BridgeReply>;
 
 export type {

@@ -6,7 +6,6 @@
       "description": "Why this op failed",
       "enum": [
         "auth-required",
-        "auth_required",
         "network",
         "parse-failed",
         "section-absent",

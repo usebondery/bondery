@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "anyOf": [
+  "oneOf": [
     {
       "additionalProperties": false,
       "properties": {
@@ -40,6 +40,7 @@
                 }
               },
               "required": ["displayName", "publicIdentifier", "status"],
+              "title": "BridgeSessionSignedIn",
               "type": "object"
             },
             {
@@ -52,6 +53,7 @@
                 }
               },
               "required": ["status"],
+              "title": "BridgeSessionSignedOut",
               "type": "object"
             },
             {
@@ -64,6 +66,7 @@
                 }
               },
               "required": ["status"],
+              "title": "BridgeSessionChallenge",
               "type": "object"
             },
             {
@@ -76,6 +79,7 @@
                 }
               },
               "required": ["status"],
+              "title": "BridgeSessionRestricted",
               "type": "object"
             }
           ]
@@ -93,6 +97,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplySession",
       "type": "object"
     },
     {
@@ -173,6 +178,7 @@
                   "lastName",
                   "photoUrl"
                 ],
+                "title": "LinkedInConnectionItem",
                 "type": "object"
               },
               "maxItems": 500,
@@ -208,6 +214,7 @@
             }
           },
           "required": ["connections", "recentUrns", "stopReason", "watermarkMs"],
+          "title": "BridgeDiscoverResult",
           "type": "object"
         },
         "runId": {
@@ -223,6 +230,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplyDiscover",
       "type": "object"
     },
     {
@@ -268,6 +276,7 @@
             }
           },
           "required": ["recentUrns", "watermarkMs"],
+          "title": "BridgeBaselineResult",
           "type": "object"
         },
         "runId": {
@@ -283,6 +292,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplyBaseline",
       "type": "object"
     },
     {
@@ -407,6 +417,7 @@
                 }
               },
               "required": ["bio", "education", "identity", "location", "workHistory"],
+              "title": "LinkedInEnrichmentSections",
               "type": "object"
             },
             "workHistory": {
@@ -458,6 +469,7 @@
             }
           },
           "required": ["completeness", "sections"],
+          "title": "LinkedInEnrichment",
           "type": "object"
         },
         "runId": {
@@ -473,6 +485,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplyEnrich",
       "type": "object"
     },
     {
@@ -486,7 +499,6 @@
               "description": "Why this op failed",
               "enum": [
                 "auth-required",
-                "auth_required",
                 "network",
                 "parse-failed",
                 "section-absent",
@@ -505,6 +517,7 @@
             }
           },
           "required": ["code", "message"],
+          "title": "BridgeProtocolError",
           "type": "object"
         },
         "ok": {
@@ -531,6 +544,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "error", "ok"],
+      "title": "BridgeReplyError",
       "type": "object"
     }
   ],

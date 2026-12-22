@@ -351,6 +351,7 @@ dependencies = [
  "jiff",
  "log",
  "serde",
+ "serde_json",
  "specta",
  "specta-typescript",
  "sys-locale",

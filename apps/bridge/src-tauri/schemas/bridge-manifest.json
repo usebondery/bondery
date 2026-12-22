@@ -33,6 +33,7 @@
         }
       },
       "required": ["linkedinConnectionSync"],
+      "title": "BridgeManifestCapabilities",
       "type": "object"
     },
     "downloads": {
@@ -53,6 +54,7 @@
           }
         },
         "required": ["platform", "url"],
+        "title": "BridgeDownload",
         "type": "object"
       },
       "maxItems": 8,
@@ -110,6 +112,7 @@
         "scopes",
         "tokenEndpoint"
       ],
+      "title": "BridgeManifestOAuth",
       "type": "object"
     }
   },

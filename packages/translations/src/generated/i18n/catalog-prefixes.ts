@@ -8,7 +8,7 @@ export type AddPeopleToGroupSelectionModalPrefix = never;
 
 export type AppNavigationPrefix = never;
 
-export type BridgePrefix = "Tray" | "Tray.Status" | "Weekday" | "Notice" | "Notice.LinkedInSignIn" | "Notice.CheckIn" | "Notice.SignedOut" | "Notice.Restricted" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "Notice.PeopleAdded" | "Welcome" | "Connect" | "Done" | "Settings" | "Settings.Tabs" | "Settings.General" | "Settings.Sync" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm";
+export type BridgePrefix = "Connect" | "Done" | "Notice" | "Notice.CheckIn" | "Notice.LinkedInSignIn" | "Notice.PeopleAdded" | "Notice.Restricted" | "Notice.SignedOut" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "Settings" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm" | "Settings.General" | "Settings.Sync" | "Settings.Tabs" | "Tray" | "Tray.Status" | "Weekday" | "Welcome";
 
 export type ChatPagePrefix = "activity" | "SuggestedPrompts";
 

@@ -106,6 +106,7 @@
         }
       },
       "required": ["bio", "education", "identity", "location", "workHistory"],
+      "title": "LinkedInEnrichmentSections",
       "type": "object"
     },
     "workHistory": {

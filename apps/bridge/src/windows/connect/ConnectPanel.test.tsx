@@ -7,6 +7,7 @@ import { ConnectPanel, type ConnectPhase } from "./ConnectPanel";
 function renderPhase(phase: ConnectPhase, extra: Record<string, unknown> = {}) {
   const props = {
     onCancel: vi.fn(),
+    onConnectHere: vi.fn(),
     onContinue: vi.fn(),
     onNotNow: vi.fn(),
     onSetPassword: vi.fn(),
@@ -73,6 +74,18 @@ describe("connect panel", () => {
     expect(props.onSwitch).toHaveBeenCalledWith();
     await user.click(screen.getByRole("button", { name: "Sign in as Ada Lovelace" }));
     expect(props.onStay).toHaveBeenCalledWith();
+  });
+
+  it("asks before connecting on a second computer", async () => {
+    const user = userEvent.setup();
+    const props = renderPhase("elsewhere", { computer: "Studio" });
+    expect(
+      screen.getByText("LinkedIn already syncs on Studio", { exact: false }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Not now" }));
+    expect(props.onNotNow).toHaveBeenCalledWith();
+    await user.click(screen.getByRole("button", { name: "Connect here too" }));
+    expect(props.onConnectHere).toHaveBeenCalledWith();
   });
 
   it("shows a real connection without asking to connect again", () => {

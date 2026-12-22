@@ -58,23 +58,25 @@ const linkedInSectionStatusSchema = z
   .enum(LINKEDIN_SECTION_STATUS_VALUES)
   .describe("Whether this profile section was read");
 
-const linkedInConnectionItemSchema = z.object({
-  connectedAt: createdAtSchema.describe("Time LinkedIn recorded this connection"),
-  firstName: z.string().max(CONTACT_FIELD_MAX_LENGTHS.firstName).describe("Given name"),
-  handle: linkedInHandleSchema,
-  headline: z
-    .string()
-    .max(CONTACT_FIELD_MAX_LENGTHS.headline)
-    .nullable()
-    .describe("Short role or description line. Null when LinkedIn has none."),
-  lastName: z.string().max(CONTACT_FIELD_MAX_LENGTHS.lastName).describe("Family name"),
-  photoUrl: z
-    .string()
-    .url()
-    .max(LINKEDIN_PHOTO_URL_MAX_LENGTH)
-    .nullable()
-    .describe("Profile photo URL. Null when LinkedIn has none."),
-}) satisfies z.ZodType<LinkedInConnectionItem>;
+const linkedInConnectionItemSchema = z
+  .object({
+    connectedAt: createdAtSchema.describe("Time LinkedIn recorded this connection"),
+    firstName: z.string().max(CONTACT_FIELD_MAX_LENGTHS.firstName).describe("Given name"),
+    handle: linkedInHandleSchema,
+    headline: z
+      .string()
+      .max(CONTACT_FIELD_MAX_LENGTHS.headline)
+      .nullable()
+      .describe("Short role or description line. Null when LinkedIn has none."),
+    lastName: z.string().max(CONTACT_FIELD_MAX_LENGTHS.lastName).describe("Family name"),
+    photoUrl: z
+      .string()
+      .url()
+      .max(LINKEDIN_PHOTO_URL_MAX_LENGTH)
+      .nullable()
+      .describe("Profile photo URL. Null when LinkedIn has none."),
+  })
+  .meta({ title: "LinkedInConnectionItem" }) satisfies z.ZodType<LinkedInConnectionItem>;
 
 const linkedInConnectionsBatchRequestSchema = z.object({
   connections: z
@@ -83,22 +85,26 @@ const linkedInConnectionsBatchRequestSchema = z.object({
     .describe("New connections to import. At most 100 items."),
 }) satisfies z.ZodType<LinkedInConnectionsBatchRequest>;
 
-const linkedInEnrichmentSectionsSchema = z.object({
-  bio: linkedInSectionStatusSchema.describe("Status of the bio section"),
-  education: linkedInSectionStatusSchema.describe("Status of the education section"),
-  identity: linkedInSectionStatusSchema.describe("Status of the identity section"),
-  location: linkedInSectionStatusSchema.describe("Status of the location section"),
-  workHistory: linkedInSectionStatusSchema.describe("Status of the work history section"),
-}) satisfies z.ZodType<LinkedInEnrichmentSections>;
+const linkedInEnrichmentSectionsSchema = z
+  .object({
+    bio: linkedInSectionStatusSchema.describe("Status of the bio section"),
+    education: linkedInSectionStatusSchema.describe("Status of the education section"),
+    identity: linkedInSectionStatusSchema.describe("Status of the identity section"),
+    location: linkedInSectionStatusSchema.describe("Status of the location section"),
+    workHistory: linkedInSectionStatusSchema.describe("Status of the work history section"),
+  })
+  .meta({ title: "LinkedInEnrichmentSections" }) satisfies z.ZodType<LinkedInEnrichmentSections>;
 
-const linkedInEnrichmentSchema = enrichContactRequestSchema.extend({
-  completeness: z
-    .number()
-    .min(0)
-    .max(1)
-    .describe("Share of sections that are ok or empty, from 0 to 1"),
-  sections: linkedInEnrichmentSectionsSchema.describe("Status of each profile section"),
-}) satisfies z.ZodType<LinkedInEnrichment>;
+const linkedInEnrichmentSchema = enrichContactRequestSchema
+  .extend({
+    completeness: z
+      .number()
+      .min(0)
+      .max(1)
+      .describe("Share of sections that are ok or empty, from 0 to 1"),
+    sections: linkedInEnrichmentSectionsSchema.describe("Status of each profile section"),
+  })
+  .meta({ title: "LinkedInEnrichment" }) satisfies z.ZodType<LinkedInEnrichment>;
 
 const bridgeRunEnrichmentRequestSchema = z.object({
   enrichment: linkedInEnrichmentSchema.describe("Profile fields and how complete each section is"),

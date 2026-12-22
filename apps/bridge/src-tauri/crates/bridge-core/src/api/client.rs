@@ -73,6 +73,27 @@ impl ApiClient {
         self.send(builder, url, Some(bytes)).await
     }
 
+    pub async fn patch_json_bearer(
+        &self,
+        url: &str,
+        body: &(impl serde::Serialize + Sync),
+        access_token: &str,
+    ) -> Result<HttpResponse, Error> {
+        let bytes = serde_json::to_vec(body)?;
+        let mut builder = self
+            .http
+            .patch(url)
+            .header(CONTENT_TYPE, "application/json");
+        if !access_token.is_empty() {
+            builder = builder.header(
+                AUTHORIZATION,
+                HeaderValue::from_str(&format!("Bearer {access_token}"))
+                    .map_err(|_error| Error::ExchangeFailed)?,
+            );
+        }
+        self.send(builder, url, Some(bytes)).await
+    }
+
     pub async fn post_form(
         &self,
         url: &str,

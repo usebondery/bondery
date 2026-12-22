@@ -68,6 +68,7 @@
           }
         },
         "required": ["accountLabel", "accountRef", "connector", "status"],
+        "title": "BridgeHeartbeatConnector",
         "type": "object"
       },
       "type": "array"

@@ -55,6 +55,7 @@
           }
         },
         "required": ["connectedAt", "firstName", "handle", "headline", "lastName", "photoUrl"],
+        "title": "LinkedInConnectionItem",
         "type": "object"
       },
       "maxItems": 100,

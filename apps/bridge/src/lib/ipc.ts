@@ -61,6 +61,30 @@ export function openLinkedInPassword(): Promise<void> {
   return commands.openLinkedinPassword();
 }
 
+export function connectLinkedInStart(): Promise<null> {
+  return commands.connectLinkedinStart();
+}
+
+export function connectLinkedInCancel(): Promise<null> {
+  return commands.connectLinkedinCancel();
+}
+
+export function connectLinkedInShow(): Promise<null> {
+  return commands.connectLinkedinShow();
+}
+
+export function connectLinkedInSwitch(): Promise<null> {
+  return commands.connectLinkedinSwitch();
+}
+
+export function connectLinkedInStay(): Promise<null> {
+  return commands.connectLinkedinStay();
+}
+
+export function connectLinkedInHere(): Promise<null> {
+  return commands.connectLinkedinHere();
+}
+
 export function openNotificationSettings(): Promise<void> {
   return commands.openNotificationSettings();
 }

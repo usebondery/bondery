@@ -96,220 +96,223 @@ export type AppNavigationCatalog = {
 };
 
 export type BridgeCatalog = {
-  Tray: {
-    NotSignedIn: string;
-    SignIn: string;
-    LinkedInWaiting: string;
-    Settings: string;
-    Quit: string;
-    Exit: string;
-    OpenBondery: string;
-    CheckForUpdates: string;
-    SyncNow: string;
-    NextSync: string;
-    Pause: string;
-    Resume: string;
-    UpdateNow: string;
-    RestartToUpdate: string;
-    ConnectLinkedIn: string;
-    SignInLinkedIn: string;
-    CheckIn: string;
-    Reconnect: string;
-    Tooltip: string;
-    WhenToday: string;
-    WhenDate: string;
-    Status: {
-      signed_out: string;
-      update_required: string;
-      unsupported_server: string;
-      linkedin_not_connected: string;
-      auth_required: string;
-      check_in: string;
-      restricted: string;
-      paused: string;
-      syncing: string;
-      throttled: string;
-      offline: string;
-      server_unreachable: string;
-      synced_elsewhere: string;
-      watching: string;
-      ok: string;
-    };
-  };
-  Weekday: {
-    Mon: string;
-    Tue: string;
-    Wed: string;
-    Thu: string;
-    Fri: string;
-    Sat: string;
-    Sun: string;
-  };
-  Notice: {
-    LinkedInSignIn: {
-      Title: string;
-      Body: string;
-    };
-    CheckIn: {
-      Title: string;
-      Body: string;
-    };
-    SignedOut: {
-      Title: string;
-      Body: string;
-    };
-    Restricted: {
-      Title: string;
-      Body: string;
-    };
-    Throttled: {
-      Title: string;
-      Body: string;
-    };
-    UpdateRequired: {
-      Title: string;
-      Body: string;
-    };
-    Watchdog: {
-      Title: string;
-      Body: string;
-    };
-    PeopleAdded: {
-      Title: string;
-      BodyOne: string;
-      BodyTwo: string;
-      BodyMore: string;
-      BodyCount: string;
-    };
-  };
-  Welcome: {
-    Title: string;
-    Body: string;
-    SignIn: string;
-    ServerLine: string;
-    UseDifferentServer: string;
-    ServerLabel: string;
-    ServerPlaceholder: string;
-    ServerHelp: string;
-    Continue: string;
-    UseDefault: string;
-    Checking: string;
-    WaitingTitle: string;
-    WaitingBody: string;
-    OpenBrowser: string;
-    CopyLink: string;
-    Copied: string;
-    Cancel: string;
-    Unreachable: string;
-    NotBondery: string;
-    ServerTooOld: string;
-    AppTooOld: string;
-    UpdateBridge: string;
-    Tls: string;
-    Http: string;
-    Denied: string;
-    TryAgain: string;
-    Timeout: string;
-    ExchangeFailed: string;
-    Browser: string;
-    InProgress: string;
-  };
   Connect: {
-    Header: string;
-    Title: string;
-    Lead: string;
-    ReadsTitle: string;
-    ReadsList: string;
-    ReadsProfile: string;
-    NeverTitle: string;
-    NeverMessages: string;
-    NeverPost: string;
-    NeverPassword: string;
-    PaceTitle: string;
-    PaceBody: string;
-    Risk: string;
-    Expect: string;
-    SignInNote: string;
-    SetPassword: string;
-    Continue: string;
-    NotNow: string;
-    Waiting: string;
-    ShowWindow: string;
     Cancel: string;
     Closed: string;
+    Continue: string;
+    ElsewhereBody: string;
+    ElsewhereHere: string;
+    Expect: string;
+    Header: string;
+    Lead: string;
+    NeverMessages: string;
+    NeverPassword: string;
+    NeverPost: string;
+    NeverTitle: string;
+    NotNow: string;
+    PaceBody: string;
+    PaceTitle: string;
+    ReadsList: string;
+    ReadsProfile: string;
+    ReadsTitle: string;
+    Risk: string;
+    SetPassword: string;
+    ShowWindow: string;
+    SignInNote: string;
+    Title: string;
     TryAgain: string;
-    WrongTitle: string;
+    Waiting: string;
+    WindowTitle: string;
     WrongBody: string;
-    WrongSwitch: string;
-    WrongStay: string;
     WrongHelp: string;
+    WrongStay: string;
+    WrongSwitch: string;
+    WrongTitle: string;
   };
   Done: {
-    Title: string;
-    Body: string;
-    StartAtLogin: string;
     Attention: string;
-    ImportTitle: string;
+    Body: string;
+    Done: string;
     ImportBody: string;
     ImportLink: string;
+    ImportTitle: string;
     MacHint: string;
+    StartAtLogin: string;
+    Title: string;
     WindowsHint: string;
-    Done: string;
+  };
+  Notice: {
+    CheckIn: {
+      Body: string;
+      Title: string;
+    };
+    LinkedInSignIn: {
+      Body: string;
+      Title: string;
+    };
+    PeopleAdded: {
+      BodyCount: string;
+      BodyMore: string;
+      BodyOne: string;
+      BodyTwo: string;
+      Title: string;
+    };
+    Restricted: {
+      Body: string;
+      Title: string;
+    };
+    SignedOut: {
+      Body: string;
+      Title: string;
+    };
+    Throttled: {
+      Body: string;
+      Title: string;
+    };
+    UpdateRequired: {
+      Body: string;
+      Title: string;
+    };
+    Watchdog: {
+      Body: string;
+      Title: string;
+    };
   };
   Settings: {
-    Title: string;
-    Version: string;
-    VersionUnavailable: string;
-    Tabs: {
-      General: string;
-      Sync: string;
-      Account: string;
-      Advanced: string;
-    };
-    General: {
-      StartAtLogin: string;
-      PeopleAdded: string;
-      UpdatesAuto: string;
-      UpdatesUnavailable: string;
-      SyncPace: string;
-      NotificationsOff: string;
-      OpenSystemSettings: string;
-    };
-    Sync: {
-      LinkedIn: string;
-      NotConnected: string;
-      SyncNow: string;
-      NextSync: string;
-      Pause: string;
-      Resume: string;
-      Disconnect: string;
-      WaitingForSignIn: string;
-    };
     Account: {
-      Open: string;
-      SignOut: string;
       DifferentServer: string;
+      Open: string;
       ServerLabel: string;
       SignedOut: string;
+      SignOut: string;
     };
     Advanced: {
       Export: string;
-      ExportHelp: string;
       ExportDone: string;
       ExportFailed: string;
+      ExportHelp: string;
     };
     Confirm: {
       Cancel: string;
-      SignOutTitle: string;
-      SignOutBody: string;
-      SignOutAction: string;
-      ServerTitle: string;
-      ServerBody: string;
-      ServerAction: string;
-      DisconnectTitle: string;
-      DisconnectBody: string;
       DisconnectAction: string;
+      DisconnectBody: string;
+      DisconnectTitle: string;
+      ServerAction: string;
+      ServerBody: string;
+      ServerTitle: string;
+      SignOutAction: string;
+      SignOutBody: string;
+      SignOutTitle: string;
     };
+    General: {
+      NotificationsOff: string;
+      OpenSystemSettings: string;
+      PeopleAdded: string;
+      StartAtLogin: string;
+      SyncPace: string;
+      UpdatesAuto: string;
+      UpdatesUnavailable: string;
+    };
+    Sync: {
+      Disconnect: string;
+      LinkedIn: string;
+      NextSync: string;
+      NotConnected: string;
+      Pause: string;
+      Resume: string;
+      SyncNow: string;
+      WaitingForSignIn: string;
+    };
+    Tabs: {
+      Account: string;
+      Advanced: string;
+      General: string;
+      Sync: string;
+    };
+    Title: string;
+    Version: string;
+    VersionUnavailable: string;
+  };
+  Tray: {
+    CheckForUpdates: string;
+    CheckIn: string;
+    ConnectLinkedIn: string;
+    Exit: string;
+    LinkedInWaiting: string;
+    NextSync: string;
+    NotSignedIn: string;
+    OpenBondery: string;
+    Pause: string;
+    Quit: string;
+    Reconnect: string;
+    RestartToUpdate: string;
+    Resume: string;
+    Settings: string;
+    SignIn: string;
+    SignInLinkedIn: string;
+    Status: {
+      auth_required: string;
+      check_in: string;
+      linkedin_not_connected: string;
+      offline: string;
+      ok: string;
+      paused: string;
+      restricted: string;
+      server_unreachable: string;
+      signed_out: string;
+      synced_elsewhere: string;
+      syncing: string;
+      throttled: string;
+      unsupported_server: string;
+      update_required: string;
+      watching: string;
+    };
+    SyncNow: string;
+    Tooltip: string;
+    UpdateNow: string;
+    WhenDate: string;
+    WhenToday: string;
+  };
+  Weekday: {
+    Fri: string;
+    Mon: string;
+    Sat: string;
+    Sun: string;
+    Thu: string;
+    Tue: string;
+    Wed: string;
+  };
+  Welcome: {
+    AppTooOld: string;
+    Body: string;
+    Browser: string;
+    Cancel: string;
+    Checking: string;
+    Continue: string;
+    Copied: string;
+    CopyLink: string;
+    Denied: string;
+    ExchangeFailed: string;
+    Http: string;
+    InProgress: string;
+    NotBondery: string;
+    OpenBrowser: string;
+    ServerHelp: string;
+    ServerLabel: string;
+    ServerLine: string;
+    ServerPlaceholder: string;
+    ServerTooOld: string;
+    SignIn: string;
+    Timeout: string;
+    Title: string;
+    Tls: string;
+    TryAgain: string;
+    Unreachable: string;
+    UpdateBridge: string;
+    UseDefault: string;
+    UseDifferentServer: string;
+    WaitingBody: string;
+    WaitingTitle: string;
   };
 };
 

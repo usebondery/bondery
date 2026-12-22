@@ -1,4 +1,5 @@
 mod commands;
+mod connectors;
 mod shell;
 
 use std::sync::Arc;
@@ -15,7 +16,14 @@ fn command_builder() -> Builder<tauri::Wry> {
         commands::app_info,
         commands::cancel_sign_in,
         commands::change_server,
+        commands::connect_linkedin_cancel,
+        commands::connect_linkedin_here,
+        commands::connect_linkedin_show,
+        commands::connect_linkedin_start,
+        commands::connect_linkedin_stay,
+        commands::connect_linkedin_switch,
         commands::disconnect_linkedin,
+        connectors::bridge::connector_reply,
         commands::export_diagnostics,
         commands::get_status,
         commands::open_bondery,

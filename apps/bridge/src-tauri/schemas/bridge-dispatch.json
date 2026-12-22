@@ -8,6 +8,7 @@
           "additionalProperties": false,
           "description": "Session takes no arguments",
           "properties": {},
+          "title": "BridgeSessionArgs",
           "type": "object"
         },
         "op": {
@@ -34,6 +35,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchSession",
       "type": "object"
     },
     {
@@ -43,6 +45,7 @@
           "additionalProperties": false,
           "description": "Baseline takes no arguments",
           "properties": {},
+          "title": "BridgeBaselineArgs",
           "type": "object"
         },
         "op": {
@@ -69,6 +72,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchBaseline",
       "type": "object"
     },
     {
@@ -103,6 +107,7 @@
             }
           },
           "required": ["recentUrns", "watermarkMs"],
+          "title": "BridgeDiscoverArgs",
           "type": "object"
         },
         "op": {
@@ -129,6 +134,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchDiscover",
       "type": "object"
     },
     {
@@ -146,6 +152,7 @@
             }
           },
           "required": ["handle"],
+          "title": "BridgeEnrichArgs",
           "type": "object"
         },
         "op": {
@@ -172,6 +179,7 @@
         }
       },
       "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchEnrich",
       "type": "object"
     }
   ],

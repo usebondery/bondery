@@ -88,46 +88,64 @@ const bridgeRecentUrnsSchema = z
   .max(BRIDGE_RECENT_URNS_MAX)
   .describe("LinkedIn URNs already seen for this account");
 
-const bridgeSessionArgsSchema = z.object({}).describe("Session takes no arguments");
+const bridgeSessionArgsSchema = z
+  .object({})
+  .describe("Session takes no arguments")
+  .meta({ title: "BridgeSessionArgs" });
 
-const bridgeBaselineArgsSchema = z.object({}).describe("Baseline takes no arguments");
+const bridgeBaselineArgsSchema = z
+  .object({})
+  .describe("Baseline takes no arguments")
+  .meta({ title: "BridgeBaselineArgs" });
 
-const bridgeDiscoverArgsSchema = z.object({
-  recentUrns: bridgeRecentUrnsSchema,
-  watermarkMs: z
-    .number()
-    .int()
-    .nonnegative()
-    .nullable()
-    .describe("Stop paging at this createdAt time, in epoch milliseconds. Null on a cold run."),
-}) satisfies z.ZodType<BridgeDiscoverArgs>;
+const bridgeDiscoverArgsSchema = z
+  .object({
+    recentUrns: bridgeRecentUrnsSchema,
+    watermarkMs: z
+      .number()
+      .int()
+      .nonnegative()
+      .nullable()
+      .describe("Stop paging at this createdAt time, in epoch milliseconds. Null on a cold run."),
+  })
+  .meta({ title: "BridgeDiscoverArgs" }) satisfies z.ZodType<BridgeDiscoverArgs>;
 
-const bridgeEnrichArgsSchema = z.object({
-  handle: z
-    .string()
-    .trim()
-    .min(1)
-    .max(LINKEDIN_HANDLE_MAX_LENGTH)
-    .describe("LinkedIn handle to enrich"),
-}) satisfies z.ZodType<BridgeEnrichArgs>;
+const bridgeEnrichArgsSchema = z
+  .object({
+    handle: z
+      .string()
+      .trim()
+      .min(1)
+      .max(LINKEDIN_HANDLE_MAX_LENGTH)
+      .describe("LinkedIn handle to enrich"),
+  })
+  .meta({ title: "BridgeEnrichArgs" }) satisfies z.ZodType<BridgeEnrichArgs>;
 
 const bridgeDispatchSchema = z.discriminatedUnion("op", [
-  bridgeEnvelopeSchema.extend({
-    args: bridgeSessionArgsSchema,
-    op: z.literal("session").describe("Read whether the LinkedIn session is signed in"),
-  }),
-  bridgeEnvelopeSchema.extend({
-    args: bridgeBaselineArgsSchema,
-    op: z.literal("baseline").describe("Read one page and set the watermark. Import nothing."),
-  }),
-  bridgeEnvelopeSchema.extend({
-    args: bridgeDiscoverArgsSchema.describe("Watermark and URNs already seen"),
-    op: z.literal("discover").describe("Find connections newer than the watermark"),
-  }),
-  bridgeEnvelopeSchema.extend({
-    args: bridgeEnrichArgsSchema.describe("Profile to read"),
-    op: z.literal("enrich").describe("Read one LinkedIn profile"),
-  }),
+  bridgeEnvelopeSchema
+    .extend({
+      args: bridgeSessionArgsSchema,
+      op: z.literal("session").describe("Read whether the LinkedIn session is signed in"),
+    })
+    .meta({ title: "BridgeDispatchSession" }),
+  bridgeEnvelopeSchema
+    .extend({
+      args: bridgeBaselineArgsSchema,
+      op: z.literal("baseline").describe("Read one page and set the watermark. Import nothing."),
+    })
+    .meta({ title: "BridgeDispatchBaseline" }),
+  bridgeEnvelopeSchema
+    .extend({
+      args: bridgeDiscoverArgsSchema.describe("Watermark and URNs already seen"),
+      op: z.literal("discover").describe("Find connections newer than the watermark"),
+    })
+    .meta({ title: "BridgeDispatchDiscover" }),
+  bridgeEnvelopeSchema
+    .extend({
+      args: bridgeEnrichArgsSchema.describe("Profile to read"),
+      op: z.literal("enrich").describe("Read one LinkedIn profile"),
+    })
+    .meta({ title: "BridgeDispatchEnrich" }),
 ]) satisfies z.ZodType<BridgeDispatch>;
 
 export type { BridgeDispatch };

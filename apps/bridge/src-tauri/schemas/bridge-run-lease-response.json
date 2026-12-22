@@ -40,6 +40,7 @@
         }
       },
       "required": ["connector", "deviceId", "id", "startedAt", "status", "trigger"],
+      "title": "BridgeRunLease",
       "type": "object"
     }
   },

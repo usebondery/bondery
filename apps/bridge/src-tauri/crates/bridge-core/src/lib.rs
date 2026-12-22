@@ -5,8 +5,12 @@
 
 mod account;
 mod api;
+mod connector;
 mod error;
 mod i18n;
+mod linkedin;
+mod mailbox;
+mod navigation;
 mod platform;
 mod present;
 mod settings;
@@ -14,8 +18,15 @@ mod shell;
 mod sync;
 
 pub use account::{BridgeCore, CoreConfig, OpenBrowser, SignedIn};
+pub use connector::{
+    clear_connector_dir, linkedin_data_dir, policy_holds, Connector, ConnectorPolicy,
+    LinkedInConnector, LINKEDIN_PROFILE_ID,
+};
 pub use error::Error;
 pub use i18n::{normalize_locale, translate};
+pub use linkedin::{now_ms, ConnectAction, ConnectUpdate};
+pub use mailbox::{OpKind, Reject, OP_DEADLINE_MS, REPLY_LIMIT};
+pub use navigation::{linkedin_navigation, Navigation};
 pub use platform::{computer_name, current_platform, DesktopPlatform};
 pub use present::{is_default_server, PresentQuery, TrayMenu, WelcomeState, WindowState};
 pub use shell::{

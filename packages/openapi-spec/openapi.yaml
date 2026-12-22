@@ -1933,6 +1933,7 @@ paths:
                     required:
                       - linkedinConnectionSync
                     additionalProperties: false
+                    title: BridgeManifestCapabilities
                     description: Features this server offers the Bridge
                   downloads:
                     maxItems: 8
@@ -1955,6 +1956,7 @@ paths:
                         - platform
                         - url
                       additionalProperties: false
+                      title: BridgeDownload
                     description: Installer URLs. Empty until a Bridge release is published.
                   minBridgeVersion:
                     type: string
@@ -1999,6 +2001,7 @@ paths:
                       - scopes
                       - tokenEndpoint
                     additionalProperties: false
+                    title: BridgeManifestOAuth
                     description: OAuth 2.1 endpoints for the Bridge client
                 required:
                   - apiBaseUrl
@@ -24515,6 +24518,7 @@ paths:
                               - nextRunAt
                               - status
                             additionalProperties: false
+                            title: BridgeDeviceConnectorListItem
                           description: Connectors on this computer. The provider account id is omitted.
                         lastRun:
                           nullable: true
@@ -24566,6 +24570,7 @@ paths:
                             - status
                             - trigger
                           additionalProperties: false
+                          title: BridgeDeviceLastRun
                       required:
                         - appVersion
                         - id
@@ -24892,6 +24897,7 @@ paths:
                         - status
                         - trigger
                       additionalProperties: false
+                      title: BridgeRunListItem
                     description: Records on this page
                   pagination:
                     $ref: "#/components/schemas/PaginationMeta"
@@ -25953,6 +25959,7 @@ paths:
                       - platform
                       - signedOutAt
                     additionalProperties: false
+                    title: BridgeDevice
                     description: This computer
                 required:
                   - device
@@ -26178,6 +26185,7 @@ paths:
                       - platform
                       - signedOutAt
                     additionalProperties: false
+                    title: BridgeDevice
                     description: This computer
                 required:
                   - device
@@ -29377,6 +29385,7 @@ paths:
                       - platform
                       - signedOutAt
                     additionalProperties: false
+                    title: BridgeDevice
                     description: Registered computer
                 required:
                   - device
@@ -29456,6 +29465,7 @@ paths:
                       - platform
                       - signedOutAt
                     additionalProperties: false
+                    title: BridgeDevice
                     description: Registered computer
                 required:
                   - device
@@ -29664,6 +29674,7 @@ paths:
                       - accountRef
                       - connector
                       - status
+                    title: BridgeHeartbeatConnector
                   description: Connector states this computer is reporting
               required:
                 - appVersion
@@ -29729,10 +29740,12 @@ paths:
                           - lastRunStartedAt
                           - nextAllowedAt
                         additionalProperties: false
+                        title: BridgeConnectorSchedule
                         description: When LinkedIn sync may run again
                     required:
                       - linkedin
                     additionalProperties: false
+                    title: BridgeHeartbeatConnectors
                     description: Next-run window for each connector
                   device:
                     type: object
@@ -29779,6 +29792,7 @@ paths:
                       - platform
                       - signedOutAt
                     additionalProperties: false
+                    title: BridgeDevice
                     description: This computer
                 required:
                   - connectors
@@ -30164,6 +30178,7 @@ paths:
                       - status
                       - trigger
                     additionalProperties: false
+                    title: BridgeRunLease
                     description: Run the server leased to this device
                 required:
                   - run
@@ -30476,6 +30491,7 @@ paths:
                       - status
                       - trigger
                     additionalProperties: false
+                    title: BridgeRunListItem
                     description: Run, including the counts the server stored
                 required:
                   - run
@@ -30693,6 +30709,7 @@ paths:
                       - headline
                       - lastName
                       - photoUrl
+                    title: LinkedInConnectionItem
                   description: New connections to import. At most 100 items.
               required:
                 - connections
@@ -30824,6 +30841,7 @@ paths:
                       - status
                       - trigger
                     additionalProperties: false
+                    title: BridgeRunListItem
                     description: Run, including the counts the server stored
                 required:
                   - run
@@ -31168,10 +31186,12 @@ paths:
                         - identity
                         - location
                         - workHistory
+                      title: LinkedInEnrichmentSections
                       description: Status of each profile section
                   required:
                     - completeness
                     - sections
+                  title: LinkedInEnrichment
                   description: Profile fields and how complete each section is
                 handle:
                   type: string
@@ -31313,6 +31333,7 @@ paths:
                       - status
                       - trigger
                     additionalProperties: false
+                    title: BridgeRunListItem
                     description: Run, including the counts the server stored
                 required:
                   - run

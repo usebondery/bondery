@@ -73,6 +73,7 @@
                 }
               },
               "required": ["accountLabel", "connector", "nextRunAt", "status"],
+              "title": "BridgeDeviceConnectorListItem",
               "type": "object"
             },
             "type": "array"
@@ -151,6 +152,7 @@
                   }
                 },
                 "required": ["errorCode", "finishedAt", "id", "startedAt", "status", "trigger"],
+                "title": "BridgeDeviceLastRun",
                 "type": "object"
               },
               {

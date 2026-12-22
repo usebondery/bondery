@@ -27,8 +27,16 @@ use crate::api::devices::register_device;
 use crate::error::Error;
 use crate::platform::DesktopPlatform;
 use crate::settings::{AccountRecord, Database, SessionWrite};
+#[cfg(test)]
+pub use keychain::MemorySecretStore;
+
+use crate::api::devices::join_origin;
+use crate::linkedin::LinkedInFlow;
+use crate::schemas::bridge_heartbeat_request::BridgeHeartbeatRequest;
+use crate::schemas::bridge_heartbeat_response::BridgeHeartbeatResponse;
 use crate::sync::state::{
-    device_row, load_facts, project_status, upsert_device, DeviceRow, LiveFlags, StatusProjection,
+    connector_row, device_row, load_facts, project_status, upsert_device, DeviceRow, LiveFlags,
+    StatusProjection, LINKEDIN,
 };
 
 const SIGN_IN_TIMEOUT: Duration = Duration::from_mins(10);
@@ -86,6 +94,7 @@ pub struct BridgeCore {
     pub(crate) data_dir: PathBuf,
     phase: Mutex<SignInPhase>,
     cancel_sign_in: AtomicBool,
+    pub(crate) linkedin: Mutex<LinkedInFlow>,
 }
 
 impl BridgeCore {
@@ -134,6 +143,7 @@ impl BridgeCore {
             data_dir: data_dir.to_path_buf(),
             phase: Mutex::new(SignInPhase::Idle),
             cancel_sign_in: AtomicBool::new(false),
+            linkedin: Mutex::new(LinkedInFlow::new()),
         };
         core.restore_session()?;
         Ok(core)
@@ -161,6 +171,10 @@ impl BridgeCore {
     /// Returns [`Error`] when the settings rows cannot be read.
     pub fn account(&self) -> Result<AccountRecord, Error> {
         self.db.account()
+    }
+
+    pub(crate) fn computer_name(&self) -> &str {
+        &self.computer_name
     }
 
     /// Sign in to a Bondery server. `address` overrides the stored server when present.
@@ -280,6 +294,56 @@ impl BridgeCore {
             }
             other => other,
         }
+    }
+
+    /// Ask the server which computer last ran `LinkedIn`. A failure leaves the prompt unchanged.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the access token cannot refresh, the heartbeat request fails, or the response cannot be read.
+    pub async fn refresh_linkedin_elsewhere(&self) -> Result<(), Error> {
+        let account = self.db.account()?;
+        if !account.signed_in {
+            return Ok(());
+        }
+        let origin = account.api_origin.clone().unwrap_or_default();
+        let user_id = account.user_id.clone().unwrap_or_default();
+        let base = account.resource.clone().unwrap_or_default();
+        if origin.is_empty() || user_id.is_empty() || base.is_empty() {
+            return Ok(());
+        }
+        let token = self.refresh_access_token().await?;
+        if let Some(server_id) =
+            device_row(&self.db, &origin, &user_id)?.and_then(|row| row.server_id)
+        {
+            self.http.set_device_id(Some(server_id));
+        }
+        let status = self.status()?.status_code();
+        let row = connector_row(&self.db, &origin, &user_id, LINKEDIN)?;
+        let account_ref = row
+            .as_ref()
+            .map(|item| item.account_ref.clone())
+            .filter(|value| !value.is_empty());
+        let payload = serde_json::json!({
+            "appVersion": self.version,
+            "connectors": [{
+                "accountLabel": row.as_ref().and_then(|item| item.account_label.clone()),
+                "accountRef": account_ref,
+                "connector": "linkedin",
+                "status": status,
+            }]
+        });
+        let Ok(request) = serde_json::from_value::<BridgeHeartbeatRequest>(payload) else {
+            return Ok(());
+        };
+        let url = join_origin(&base, "bridge/devices/current")?;
+        let response = self.http.patch_json_bearer(&url, &request, &token).await?;
+        if response.status != 200 {
+            return Err(Error::ExchangeFailed);
+        }
+        let _: BridgeHeartbeatResponse = serde_json::from_str(&response.body)?;
+        self.apply_heartbeat(&response.body);
+        Ok(())
     }
 
     #[cfg(all(test, feature = "it"))]

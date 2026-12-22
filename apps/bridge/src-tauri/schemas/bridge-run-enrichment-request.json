@@ -110,6 +110,7 @@
             }
           },
           "required": ["bio", "education", "identity", "location", "workHistory"],
+          "title": "LinkedInEnrichmentSections",
           "type": "object"
         },
         "workHistory": {
@@ -161,6 +162,7 @@
         }
       },
       "required": ["completeness", "sections"],
+      "title": "LinkedInEnrichment",
       "type": "object"
     },
     "handle": {

@@ -504,7 +504,7 @@ pub fn connector_row(
                     recent_urns, session, last_success_at, throttle_day, throttle_streak, watching
              FROM connector_state
              WHERE api_origin = ?1 AND user_id = ?2 AND connector = ?3
-             ORDER BY updated_at DESC
+             ORDER BY updated_at DESC, rowid DESC
              LIMIT 1",
             rusqlite::params![api_origin, user_id, connector],
             read_connector,

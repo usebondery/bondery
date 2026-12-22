@@ -8,6 +8,9 @@ import { SettingsPanel } from "./SettingsPanel";
 function snapshot(overrides: Partial<WindowSnapshot> = {}): WindowSnapshot {
   return {
     attention: true,
+    connectComputer: "",
+    connectNewName: "",
+    connectOldName: "",
     connectPhase: "disclosure",
     defaultServer: true,
     displayName: "Ada Lovelace",

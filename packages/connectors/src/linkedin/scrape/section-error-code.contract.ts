@@ -7,9 +7,9 @@ type Equal<A, B> =
   (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 
 /**
- * Bridge reply errors are every `SectionErrorCode`, plus `auth_required` and `throttled`.
- * `throttled` is already a section code, so the extra member is `auth_required`.
+ * Bridge reply errors are exactly `SectionErrorCode`.
+ * That list already contains `auth-required` and `throttled`.
  */
 export type SectionErrorCodesMatchBridgeProtocol = Assert<
-  Equal<BridgeProtocolErrorCode, SectionErrorCode | "auth_required" | "throttled">
+  Equal<BridgeProtocolErrorCode, SectionErrorCode>
 >;

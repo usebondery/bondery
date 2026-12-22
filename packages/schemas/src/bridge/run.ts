@@ -117,6 +117,7 @@ const bridgeRunLeaseResponseSchema = z.object({
       status: z.literal("running").describe("A leased run is running"),
       trigger: bridgeTriggerSchema,
     })
+    .meta({ title: "BridgeRunLease" })
     .describe("Run the server leased to this device"),
 }) satisfies z.ZodType<BridgeRunLeaseResponse>;
 
@@ -130,15 +131,17 @@ const bridgeRunFinishRequestSchema = z.strictObject({
   status: bridgeRunFinishStatusSchema,
 }) satisfies z.ZodType<BridgeRunFinishRequest>;
 
-const bridgeRunTooSoonDetailsSchema = z.strictObject({
-  lastRunDeviceName: z
-    .string()
-    .min(1)
-    .max(BRIDGE_DEVICE_NAME_MAX_LENGTH)
-    .describe("Computer that started the last run"),
-  lastRunStartedAt: createdAtSchema.describe("Start time of the last run"),
-  nextAllowedAt: createdAtSchema.describe("Earliest time the next run may start"),
-}) satisfies z.ZodType<BridgeRunTooSoonDetails>;
+const bridgeRunTooSoonDetailsSchema = z
+  .strictObject({
+    lastRunDeviceName: z
+      .string()
+      .min(1)
+      .max(BRIDGE_DEVICE_NAME_MAX_LENGTH)
+      .describe("Computer that started the last run"),
+    lastRunStartedAt: createdAtSchema.describe("Start time of the last run"),
+    nextAllowedAt: createdAtSchema.describe("Earliest time the next run may start"),
+  })
+  .meta({ title: "BridgeRunTooSoonDetails" }) satisfies z.ZodType<BridgeRunTooSoonDetails>;
 
 const bridgeRunTooSoonBodySchema = z.object({
   error: z
@@ -148,28 +151,31 @@ const bridgeRunTooSoonBodySchema = z.object({
         "When the next run is allowed, and which computer holds the window",
       ),
     })
+    .meta({ title: "BridgeRunTooSoonError" })
     .describe("Error payload"),
 }) satisfies z.ZodType<BridgeRunTooSoonBody>;
 
-const bridgeRunListItemSchema = z.object({
-  connector: bridgeConnectorSchema,
-  deviceId: z.uuid().describe("Device that ran this sync"),
-  discovered: countSchema("Connections the run found"),
-  enriched: countSchema("Profiles the run enriched"),
-  errorCode: z
-    .string()
-    .min(1)
-    .max(BRIDGE_ERROR_CODE_MAX_LENGTH)
-    .nullable()
-    .describe("Machine-readable failure code. Null when the run has no error."),
-  failed: countSchema("Items the run failed to write"),
-  finishedAt: createdAtSchema.nullable().describe("Time the run closed. Null while it is open."),
-  id: z.uuid().describe("Run identifier"),
-  imported: countSchema("Connections the run imported"),
-  startedAt: createdAtSchema.describe("Time the server opened this run"),
-  status: bridgeRunStatusSchema,
-  trigger: bridgeTriggerSchema,
-}) satisfies z.ZodType<BridgeRunListItem>;
+const bridgeRunListItemSchema = z
+  .object({
+    connector: bridgeConnectorSchema,
+    deviceId: z.uuid().describe("Device that ran this sync"),
+    discovered: countSchema("Connections the run found"),
+    enriched: countSchema("Profiles the run enriched"),
+    errorCode: z
+      .string()
+      .min(1)
+      .max(BRIDGE_ERROR_CODE_MAX_LENGTH)
+      .nullable()
+      .describe("Machine-readable failure code. Null when the run has no error."),
+    failed: countSchema("Items the run failed to write"),
+    finishedAt: createdAtSchema.nullable().describe("Time the run closed. Null while it is open."),
+    id: z.uuid().describe("Run identifier"),
+    imported: countSchema("Connections the run imported"),
+    startedAt: createdAtSchema.describe("Time the server opened this run"),
+    status: bridgeRunStatusSchema,
+    trigger: bridgeTriggerSchema,
+  })
+  .meta({ title: "BridgeRunListItem" }) satisfies z.ZodType<BridgeRunListItem>;
 
 const bridgeRunResponseSchema = z.object({
   run: bridgeRunListItemSchema.describe("Run, including the counts the server stored"),

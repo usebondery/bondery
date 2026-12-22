@@ -43,10 +43,12 @@
             }
           },
           "required": ["lastRunDeviceName", "lastRunStartedAt", "nextAllowedAt"],
+          "title": "BridgeConnectorSchedule",
           "type": "object"
         }
       },
       "required": ["linkedin"],
+      "title": "BridgeHeartbeatConnectors",
       "type": "object"
     },
     "device": {
@@ -110,6 +112,7 @@
         "platform",
         "signedOutAt"
       ],
+      "title": "BridgeDevice",
       "type": "object"
     }
   },

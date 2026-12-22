@@ -70,4 +70,18 @@ describe("dispatchLinkedIn", () => {
     assert.equal(result.stopReason, "end_of_list");
     assert.equal(result.watermarkMs, 0);
   });
+
+  it("emits auth-required when enrich has no LinkedIn session", async () => {
+    const scripted = createScriptedHost({ csrfToken: null });
+    const reply = await dispatchLinkedIn(scripted.host, {
+      args: { handle: "ada-lovelace" },
+      op: "enrich",
+      requestId: "req-enrich",
+      runId: RUN_ID,
+      v: 1,
+    });
+    const error = errorReply(reply);
+    assert.equal(error.error.code, "auth-required");
+    assert.equal(bridgeReplySchema.safeParse(reply).success, true);
+  });
 });

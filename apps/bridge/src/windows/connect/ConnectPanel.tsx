@@ -2,14 +2,22 @@ import { Button, List, Stack, Text, Title } from "@mantine/core";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import { useFocusOnOpen } from "../useFocusOnOpen";
 
-type ConnectPhase = "disclosure" | "waiting" | "closed" | "wrong_account" | "connected";
+type ConnectPhase =
+  | "disclosure"
+  | "waiting"
+  | "closed"
+  | "wrong_account"
+  | "connected"
+  | "elsewhere";
 
 interface ConnectPanelProps {
+  computer?: string;
   host: string;
   name: string;
   newName?: string;
   oldName?: string;
   onCancel: () => void;
+  onConnectHere: () => void;
   onContinue: () => void;
   onNotNow: () => void;
   onSetPassword: () => void;
@@ -28,6 +36,7 @@ function ConnectPanel({
   statusLine,
   oldName = "",
   newName = "",
+  computer = "",
   onContinue,
   onNotNow,
   onShowWindow,
@@ -36,6 +45,7 @@ function ConnectPanel({
   onSetPassword,
   onSwitch,
   onStay,
+  onConnectHere,
 }: ConnectPanelProps) {
   const t = useBridgeTranslations();
   const headingRef = useFocusOnOpen<HTMLHeadingElement>(phase);
@@ -71,6 +81,15 @@ function ConnectPanel({
           <Button onClick={() => onSwitch()}>{t("Connect.WrongSwitch", { newName })}</Button>
           <Button onClick={() => onStay()} variant="default">
             {t("Connect.WrongStay", { oldName })}
+          </Button>
+        </Stack>
+      ) : null}
+      {phase === "elsewhere" ? (
+        <Stack gap="sm">
+          <Text>{t("Connect.ElsewhereBody", { computer })}</Text>
+          <Button onClick={() => onNotNow()}>{t("Connect.NotNow")}</Button>
+          <Button onClick={() => onConnectHere()} variant="default">
+            {t("Connect.ElsewhereHere")}
           </Button>
         </Stack>
       ) : null}

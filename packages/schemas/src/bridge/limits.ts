@@ -6,15 +6,14 @@
 
 /**
  * Errors a connector reply may carry.
- * The hyphenated codes match `SectionErrorCode` in `@bondery/connectors`.
- * `auth_required` and `throttled` are included for the run machine.
- * `throttled` is already a section code. `auth_required` is the extra member.
+ * These values are exactly `SectionErrorCode` in `@bondery/connectors`.
+ * That list already contains `auth-required` and `throttled`.
+ * The connector status enum stays snake_case. Rust maps `auth-required` to `auth_required`.
  * Schemas do not import `@bondery/connectors`. A type check in that package
  * fails the build when the two lists drift.
  */
 const BRIDGE_PROTOCOL_ERROR_CODES = [
   "auth-required",
-  "auth_required",
   "network",
   "parse-failed",
   "section-absent",

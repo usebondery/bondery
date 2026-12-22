@@ -1,12 +1,13 @@
 use std::sync::Arc;
 
 use bridge_core::{
-    BridgeCore, MenuPlatform, PresentQuery, StatusProjection, WelcomeState, WindowState,
+    now_ms, BridgeCore, MenuPlatform, PresentQuery, StatusProjection, WelcomeState, WindowState,
 };
 use serde::Serialize;
 use specta::Type;
 use tauri::{AppHandle, State};
 
+use crate::connectors::perform;
 use crate::shell::{
     apply_autostart, locale, notifications_permitted, now_unix, open_external, open_path, refresh,
     utc_offset_seconds,
@@ -153,6 +154,9 @@ pub struct WindowSnapshot {
     pub default_server: bool,
     pub linkedin_connected: bool,
     pub linkedin_name: String,
+    pub connect_new_name: String,
+    pub connect_old_name: String,
+    pub connect_computer: String,
     pub start_at_login: bool,
     pub people_added: bool,
     pub attention: bool,
@@ -193,6 +197,9 @@ impl WindowSnapshot {
             default_server: state.default_server,
             linkedin_connected: state.linkedin_connected,
             linkedin_name: state.linkedin_name,
+            connect_new_name: state.connect_new_name,
+            connect_old_name: state.connect_old_name,
+            connect_computer: state.connect_computer,
             start_at_login: state.start_at_login,
             people_added: state.people_added,
             attention: state.attention,
@@ -401,6 +408,83 @@ pub fn set_ui_locale(
 }
 
 #[tauri::command]
+pub async fn connect_linkedin_start(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    if let Err(error) = state.refresh_linkedin_elsewhere().await {
+        log::warn!("linkedin heartbeat skipped: {}", error.code());
+    }
+    let update = state
+        .linkedin_start(now_ms())
+        .map_err(|error| user_error(&error))?;
+    perform(&app, &update)
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn connect_linkedin_cancel(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    perform(&app, &state.linkedin_cancel())
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn connect_linkedin_show(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    perform(&app, &state.linkedin_show())
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn connect_linkedin_switch(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    let update = state
+        .linkedin_switch(now_ms())
+        .map_err(|error| user_error(&error))?;
+    perform(&app, &update)
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn connect_linkedin_stay(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    perform(&app, &state.linkedin_stay())
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn connect_linkedin_here(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    perform(&app, &state.linkedin_confirm_here(now_ms()))
+}
+
+#[tauri::command]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
@@ -409,11 +493,10 @@ pub fn disconnect_linkedin(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
-    state
+    let update = state
         .disconnect_linkedin()
         .map_err(|error| user_error(&error))?;
-    log_refresh(&app);
-    Ok(())
+    perform(&app, &update)
 }
 
 #[tauri::command]

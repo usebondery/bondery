@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-connect-linkedin-cancel"
+description = "Enables the connect_linkedin_cancel command without any pre-configured scope."
+commands.allow = ["connect_linkedin_cancel"]
+
+[[permission]]
+identifier = "deny-connect-linkedin-cancel"
+description = "Denies the connect_linkedin_cancel command without any pre-configured scope."
+commands.deny = ["connect_linkedin_cancel"]

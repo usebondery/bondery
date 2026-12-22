@@ -103,6 +103,7 @@
         "status",
         "trigger"
       ],
+      "title": "BridgeRunListItem",
       "type": "object"
     }
   },

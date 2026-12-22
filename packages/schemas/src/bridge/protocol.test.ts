@@ -163,6 +163,24 @@ describe("bridge protocol schemas", () => {
       false,
     );
   });
+
+  it("rejects the snake_case auth_required reply code", () => {
+    assert.equal(
+      bridgeReplySchema.safeParse({
+        error: { code: "auth_required", message: "Stopped." },
+        ok: false,
+        requestId: REQUEST_ID,
+        runId: RUN_ID,
+        v: 1,
+      }).success,
+      false,
+    );
+    assert.equal(BRIDGE_PROTOCOL_ERROR_CODES.includes("auth-required"), true);
+    assert.equal(
+      (BRIDGE_PROTOCOL_ERROR_CODES as readonly string[]).includes("auth_required"),
+      false,
+    );
+  });
 });
 
 function connection(handle = "ada") {

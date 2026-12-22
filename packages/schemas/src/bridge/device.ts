@@ -104,17 +104,19 @@ const bridgeAppVersionSchema = z
   .max(BRIDGE_APP_VERSION_MAX_LENGTH)
   .describe("Bridge semver running on this computer");
 
-const bridgeDeviceSchema = z.object({
-  appVersion: bridgeAppVersionSchema,
-  id: z.uuid().describe("Device identifier"),
-  installId: z.uuid().describe("Install id the Bridge generated once"),
-  lastSeenAt: createdAtSchema.describe("Last heartbeat from this computer"),
-  name: bridgeDeviceNameSchema,
-  platform: bridgePlatformSchema,
-  signedOutAt: createdAtSchema
-    .nullable()
-    .describe("Time this computer was signed out. Null while it is active."),
-}) satisfies z.ZodType<BridgeDevice>;
+const bridgeDeviceSchema = z
+  .object({
+    appVersion: bridgeAppVersionSchema,
+    id: z.uuid().describe("Device identifier"),
+    installId: z.uuid().describe("Install id the Bridge generated once"),
+    lastSeenAt: createdAtSchema.describe("Last heartbeat from this computer"),
+    name: bridgeDeviceNameSchema,
+    platform: bridgePlatformSchema,
+    signedOutAt: createdAtSchema
+      .nullable()
+      .describe("Time this computer was signed out. Null while it is active."),
+  })
+  .meta({ title: "BridgeDevice" }) satisfies z.ZodType<BridgeDevice>;
 
 const bridgeRegisterDeviceRequestSchema = z.object({
   appVersion: bridgeAppVersionSchema,
@@ -127,24 +129,26 @@ const bridgeRegisterDeviceResponseSchema = z.object({
   device: bridgeDeviceSchema.describe("Registered computer"),
 }) satisfies z.ZodType<BridgeRegisterDeviceResponse>;
 
-const bridgeHeartbeatConnectorSchema = z.object({
-  accountLabel: z
-    .string()
-    .trim()
-    .min(1)
-    .max(BRIDGE_ACCOUNT_LABEL_MAX_LENGTH)
-    .nullable()
-    .describe("Display name of the connected account. Null when none is connected."),
-  accountRef: z
-    .string()
-    .trim()
-    .min(1)
-    .max(BRIDGE_ACCOUNT_REF_MAX_LENGTH)
-    .nullable()
-    .describe("Provider account id. Stored to detect a reconnect. Never returned."),
-  connector: bridgeConnectorSchema,
-  status: bridgeConnectorStatusSchema,
-}) satisfies z.ZodType<BridgeHeartbeatConnector>;
+const bridgeHeartbeatConnectorSchema = z
+  .object({
+    accountLabel: z
+      .string()
+      .trim()
+      .min(1)
+      .max(BRIDGE_ACCOUNT_LABEL_MAX_LENGTH)
+      .nullable()
+      .describe("Display name of the connected account. Null when none is connected."),
+    accountRef: z
+      .string()
+      .trim()
+      .min(1)
+      .max(BRIDGE_ACCOUNT_REF_MAX_LENGTH)
+      .nullable()
+      .describe("Provider account id. Stored to detect a reconnect. Never returned."),
+    connector: bridgeConnectorSchema,
+    status: bridgeConnectorStatusSchema,
+  })
+  .meta({ title: "BridgeHeartbeatConnector" }) satisfies z.ZodType<BridgeHeartbeatConnector>;
 
 const bridgeHeartbeatRequestSchema = z.object({
   appVersion: bridgeAppVersionSchema,
@@ -153,53 +157,62 @@ const bridgeHeartbeatRequestSchema = z.object({
     .describe("Connector states this computer is reporting"),
 }) satisfies z.ZodType<BridgeHeartbeatRequest>;
 
-const bridgeConnectorScheduleSchema = z.object({
-  lastRunDeviceName: z
-    .string()
-    .min(1)
-    .max(BRIDGE_DEVICE_NAME_MAX_LENGTH)
-    .nullable()
-    .describe("Computer that started the last run. Null before the first run."),
-  lastRunStartedAt: createdAtSchema
-    .nullable()
-    .describe("Start time of the last run. Null before the first run."),
-  nextAllowedAt: createdAtSchema.describe("Earliest time the next run may start"),
-}) satisfies z.ZodType<BridgeConnectorSchedule>;
+const bridgeConnectorScheduleSchema = z
+  .object({
+    lastRunDeviceName: z
+      .string()
+      .min(1)
+      .max(BRIDGE_DEVICE_NAME_MAX_LENGTH)
+      .nullable()
+      .describe("Computer that started the last run. Null before the first run."),
+    lastRunStartedAt: createdAtSchema
+      .nullable()
+      .describe("Start time of the last run. Null before the first run."),
+    nextAllowedAt: createdAtSchema.describe("Earliest time the next run may start"),
+  })
+  .meta({ title: "BridgeConnectorSchedule" }) satisfies z.ZodType<BridgeConnectorSchedule>;
 
 const bridgeHeartbeatResponseSchema = z.object({
   connectors: z
     .object({
       linkedin: bridgeConnectorScheduleSchema.describe("When LinkedIn sync may run again"),
     })
+    .meta({ title: "BridgeHeartbeatConnectors" })
     .describe("Next-run window for each connector"),
   device: bridgeDeviceSchema.describe("This computer"),
 }) satisfies z.ZodType<BridgeHeartbeatResponse>;
 
-const bridgeDeviceConnectorListItemSchema = z.strictObject({
-  accountLabel: z
-    .string()
-    .min(1)
-    .max(BRIDGE_ACCOUNT_LABEL_MAX_LENGTH)
-    .nullable()
-    .describe("Display name of the connected account. Null when none is connected."),
-  connector: bridgeConnectorSchema,
-  nextRunAt: createdAtSchema.nullable().describe("Next time this connector may run"),
-  status: bridgeConnectorStatusSchema,
-}) satisfies z.ZodType<BridgeDeviceConnectorListItem>;
+const bridgeDeviceConnectorListItemSchema = z
+  .strictObject({
+    accountLabel: z
+      .string()
+      .min(1)
+      .max(BRIDGE_ACCOUNT_LABEL_MAX_LENGTH)
+      .nullable()
+      .describe("Display name of the connected account. Null when none is connected."),
+    connector: bridgeConnectorSchema,
+    nextRunAt: createdAtSchema.nullable().describe("Next time this connector may run"),
+    status: bridgeConnectorStatusSchema,
+  })
+  .meta({
+    title: "BridgeDeviceConnectorListItem",
+  }) satisfies z.ZodType<BridgeDeviceConnectorListItem>;
 
-const bridgeDeviceLastRunSchema = z.object({
-  errorCode: z
-    .string()
-    .min(1)
-    .max(BRIDGE_ERROR_CODE_MAX_LENGTH)
-    .nullable()
-    .describe("Machine-readable failure code. Null when the run has no error."),
-  finishedAt: createdAtSchema.nullable().describe("Time the run closed. Null while it is open."),
-  id: z.uuid().describe("Run identifier"),
-  startedAt: createdAtSchema.describe("Time the server opened this run"),
-  status: bridgeRunStatusSchema,
-  trigger: bridgeTriggerSchema,
-}) satisfies z.ZodType<BridgeDeviceLastRun>;
+const bridgeDeviceLastRunSchema = z
+  .object({
+    errorCode: z
+      .string()
+      .min(1)
+      .max(BRIDGE_ERROR_CODE_MAX_LENGTH)
+      .nullable()
+      .describe("Machine-readable failure code. Null when the run has no error."),
+    finishedAt: createdAtSchema.nullable().describe("Time the run closed. Null while it is open."),
+    id: z.uuid().describe("Run identifier"),
+    startedAt: createdAtSchema.describe("Time the server opened this run"),
+    status: bridgeRunStatusSchema,
+    trigger: bridgeTriggerSchema,
+  })
+  .meta({ title: "BridgeDeviceLastRun" }) satisfies z.ZodType<BridgeDeviceLastRun>;
 
 const bridgeDeviceListItemSchema = bridgeDeviceSchema.extend({
   connectors: z

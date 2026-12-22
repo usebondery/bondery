@@ -23,6 +23,7 @@
         }
       },
       "required": ["displayName", "publicIdentifier", "status"],
+      "title": "BridgeSessionSignedIn",
       "type": "object"
     },
     {
@@ -35,6 +36,7 @@
         }
       },
       "required": ["status"],
+      "title": "BridgeSessionSignedOut",
       "type": "object"
     },
     {
@@ -47,6 +49,7 @@
         }
       },
       "required": ["status"],
+      "title": "BridgeSessionChallenge",
       "type": "object"
     },
     {
@@ -59,6 +62,7 @@
         }
       },
       "required": ["status"],
+      "title": "BridgeSessionRestricted",
       "type": "object"
     }
   ],

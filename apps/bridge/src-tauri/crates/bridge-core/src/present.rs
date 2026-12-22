@@ -51,6 +51,9 @@ pub struct WindowState {
     pub linkedin_connected: bool,
     pub linkedin_name: String,
     pub linkedin_deferred: bool,
+    pub connect_new_name: String,
+    pub connect_old_name: String,
+    pub connect_computer: String,
     pub start_at_login: bool,
     pub people_added: bool,
     pub attention: bool,
@@ -119,6 +122,7 @@ impl BridgeCore {
             .then(|| connector_label(self))
             .flatten()
             .unwrap_or_default();
+        let prompt = self.linkedin_prompt();
         Ok(WindowState {
             status: parts.projection.status_code(),
             status_line: if parts.projection.status_code() == "signed_out" {
@@ -140,11 +144,18 @@ impl BridgeCore {
             linkedin_connected: parts.facts.linkedin_connected,
             linkedin_name,
             linkedin_deferred: self.db.linkedin_deferred()?,
+            connect_new_name: prompt.new_name,
+            connect_old_name: prompt.old_name,
+            connect_computer: prompt.computer,
             start_at_login: account.start_at_login,
             people_added: self.db.people_added()?,
             attention: self.db.attention()?,
             updates_auto: self.db.updates_auto()?,
-            connect_phase: connect_phase(self, parts.facts.linkedin_connected)?,
+            connect_phase: connect_phase(
+                self,
+                parts.facts.linkedin_connected,
+                parts.facts.auth_required || parts.facts.challenge || parts.facts.restricted,
+            )?,
         })
     }
 
@@ -294,28 +305,6 @@ impl BridgeCore {
         self.db.set_linkedin_deferred(true)
     }
 
-    /// Clear the connector session and the deferred flag.
-    ///
-    /// # Errors
-    ///
-    /// Returns [`Error`] when the account, connector row, or deferred flag cannot be read or written.
-    pub fn disconnect_linkedin(&self) -> Result<(), Error> {
-        let account = self.db.account()?;
-        let (Some(origin), Some(user_id)) = (account.api_origin, account.user_id) else {
-            return self.db.set_linkedin_deferred(false);
-        };
-        if let Some(mut row) = crate::sync::state::connector_row(
-            &self.db,
-            &origin,
-            &user_id,
-            crate::sync::state::LINKEDIN,
-        )? {
-            "not_connected".clone_into(&mut row.session);
-            crate::sync::state::upsert_connector(&self.db, &row)?;
-        }
-        self.db.set_linkedin_deferred(false)
-    }
-
     /// Write a diagnostics JSON file into the data directory.
     ///
     /// # Errors
@@ -453,8 +442,15 @@ const fn next_allowed_passed(next_allowed_at: Option<i64>, now: i64) -> bool {
     }
 }
 
-fn connect_phase(core: &BridgeCore, connected: bool) -> Result<String, Error> {
-    if connected {
+fn connect_phase(core: &BridgeCore, connected: bool, needs_sign_in: bool) -> Result<String, Error> {
+    let flow_phase = core.linkedin_phase();
+    if matches!(
+        flow_phase.as_str(),
+        "waiting" | "elsewhere" | "wrong_account" | "closed"
+    ) {
+        return Ok(flow_phase);
+    }
+    if connected && !needs_sign_in {
         return Ok("connected".to_owned());
     }
     if core.db.linkedin_deferred()? {
