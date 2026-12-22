@@ -10,7 +10,7 @@ use super::windows::focus;
 
 pub fn register(app: &AppHandle) {
     let handle = app.clone();
-    let _ = app.notification().on_action(move |performed| {
+    if let Err(error) = app.notification().on_action(move |performed| {
         let target = performed
             .notification()
             .and_then(|notice| notice.extra().get("target"))
@@ -18,8 +18,12 @@ pub fn register(app: &AppHandle) {
             .unwrap_or("settings")
             .to_owned();
         let opened = handle.clone();
-        let _ = handle.run_on_main_thread(move || open_target(&opened, &target));
-    });
+        if let Err(error) = handle.run_on_main_thread(move || open_target(&opened, &target)) {
+            log::error!("notification action: {error}");
+        }
+    }) {
+        log::error!("register notification action: {error}");
+    }
 }
 
 pub fn deliver(app: &AppHandle) {
@@ -44,7 +48,9 @@ pub fn deliver(app: &AppHandle) {
         return;
     };
     if show(app, &notice) {
-        let _ = core.commit_planned_notice(notice.kind, now, offset);
+        if let Err(error) = core.commit_planned_notice(notice.kind, now, offset) {
+            log::error!("commit notice: {error}");
+        }
     }
 }
 
@@ -64,7 +70,9 @@ fn open_target(app: &AppHandle, target: &str) {
         "welcome" => focus(app, "welcome", None),
         "people" => {
             if let Some(core) = app.try_state::<Arc<BridgeCore>>() {
-                let _ = core.open_stored_url("/app/people");
+                if let Err(error) = core.open_stored_url("/app/people") {
+                    log::error!("open people: {error}");
+                }
             }
         }
         "update" | "settings" => focus(app, "settings", Some("general")),
@@ -72,7 +80,7 @@ fn open_target(app: &AppHandle, target: &str) {
     }
 }
 
-fn target_id(target: NoticeTarget) -> &'static str {
+const fn target_id(target: NoticeTarget) -> &'static str {
     match target {
         NoticeTarget::Connect => "connect",
         NoticeTarget::Welcome => "welcome",

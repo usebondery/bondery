@@ -59,6 +59,11 @@ jobs:
           cargo fmt --check
           cargo test -p bridge-core
 
+      - name: Clippy
+        shell: bash
+        working-directory: apps/bridge/src-tauri
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
       - name: Build unsigned Bondery Bridge
         shell: bash
         working-directory: apps/bridge

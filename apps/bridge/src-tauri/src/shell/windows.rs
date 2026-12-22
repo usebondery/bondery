@@ -20,15 +20,23 @@ pub fn focus_for_launch(app: &AppHandle) {
 pub fn focus(app: &AppHandle, label: &str, hash: Option<&str>) {
     if let Some(window) = app.get_webview_window(label) {
         if let Some(hash) = hash.filter(|value| !value.is_empty()) {
-            let _ = window.eval(format!("window.location.hash = {hash:?}"));
+            if let Err(error) = window.eval(format!("window.location.hash = {hash:?}")) {
+                log::error!("set {label} hash: {error}");
+            }
         }
-        let _ = window.unminimize();
-        let _ = window.show();
-        let _ = window.set_focus();
+        if let Err(error) = window.unminimize() {
+            log::error!("unminimize {label}: {error}");
+        }
+        if let Err(error) = window.show() {
+            log::error!("show {label}: {error}");
+        }
+        if let Err(error) = window.set_focus() {
+            log::error!("focus {label}: {error}");
+        }
         return;
     }
     if let Err(error) = open(app, label, hash.unwrap_or("")) {
-        eprintln!("open {label} window: {error}");
+        log::error!("open {label} window: {error}");
     }
 }
 
@@ -70,20 +78,27 @@ fn window_title(app: &AppHandle, label: &str) -> String {
 
 pub fn open_path(app: &AppHandle, path: &str) {
     use tauri_plugin_opener::OpenerExt;
-    let _ = app.opener().open_path(path, None::<&str>);
+    if let Err(error) = app.opener().open_path(path, None::<&str>) {
+        log::error!("open path: {error}");
+    }
 }
 
 pub fn open_external(app: &AppHandle, url: &str) {
     use tauri_plugin_opener::OpenerExt;
-    let _ = app.opener().open_url(url, None::<&str>);
+    if let Err(error) = app.opener().open_url(url, None::<&str>) {
+        log::error!("open url: {error}");
+    }
 }
 
 pub fn apply_autostart(app: &AppHandle, enabled: bool) {
     use tauri_plugin_autostart::ManagerExt;
     let manager = app.autolaunch();
-    if enabled {
-        let _ = manager.enable();
+    let result = if enabled {
+        manager.enable()
     } else {
-        let _ = manager.disable();
+        manager.disable()
+    };
+    if let Err(error) = result {
+        log::error!("autostart: {error}");
     }
 }

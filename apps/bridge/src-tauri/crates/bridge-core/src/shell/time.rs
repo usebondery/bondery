@@ -3,6 +3,7 @@ use crate::i18n::translate;
 const DAY_SECONDS: i64 = 86_400;
 
 /// `HH:MM` on the local clock. The offset is seconds east of UTC.
+#[must_use]
 pub fn format_clock(unix: i64, offset_seconds: i32) -> String {
     let day_seconds = unix
         .saturating_add(i64::from(offset_seconds))
@@ -13,6 +14,7 @@ pub fn format_clock(unix: i64, offset_seconds: i32) -> String {
 }
 
 /// Absolute local time. The same local day uses the "today" catalog phrase.
+#[must_use]
 pub fn format_when(unix: i64, now: i64, offset_seconds: i32, locale: &str) -> String {
     let clock = format_clock(unix, offset_seconds);
     if civil_date(unix, offset_seconds) == civil_date(now, offset_seconds) {
@@ -27,11 +29,13 @@ pub fn format_when(unix: i64, now: i64, offset_seconds: i32, locale: &str) -> St
     )
 }
 
+#[must_use]
 pub fn local_day(unix: i64, offset_seconds: i32) -> String {
     let (year, month, day) = civil_date(unix, offset_seconds);
     format!("{year:04}-{month:02}-{day:02}")
 }
 
+#[must_use]
 pub fn weekday_label(unix: i64, offset_seconds: i32, locale: &str) -> String {
     const KEYS: [&str; 7] = [
         "Weekday.Mon",

@@ -3,6 +3,7 @@
   "requestId": "req-1",
   "result": {
     "displayName": "Sam Example",
+    "publicIdentifier": "sam-example",
     "status": "signed_in"
   },
   "runId": "33333333-3333-4333-8333-333333333333",

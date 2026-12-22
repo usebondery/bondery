@@ -47,8 +47,8 @@ pub fn applied_version(conn: &Connection) -> Result<i64, Error> {
 }
 
 fn now_seconds() -> String {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| duration.as_secs().to_string())
-        .unwrap_or_else(|_| "0".to_owned())
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or_else(
+        |_error| "0".to_owned(),
+        |duration| duration.as_secs().to_string(),
+    )
 }

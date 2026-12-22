@@ -39,7 +39,7 @@ impl ApiClient {
         *self
             .device_id
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner()) = device_id;
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = device_id;
     }
 
     pub async fn get(&self, url: &str) -> Result<HttpResponse, Error> {
@@ -50,7 +50,7 @@ impl ApiClient {
         let builder = self.http.get(url).header(
             AUTHORIZATION,
             HeaderValue::from_str(&format!("Bearer {access_token}"))
-                .map_err(|_| Error::ExchangeFailed)?,
+                .map_err(|_error| Error::ExchangeFailed)?,
         );
         self.send(builder, url, None).await
     }
@@ -58,7 +58,7 @@ impl ApiClient {
     pub async fn post_json_bearer(
         &self,
         url: &str,
-        body: &impl serde::Serialize,
+        body: &(impl serde::Serialize + Sync),
         access_token: &str,
     ) -> Result<HttpResponse, Error> {
         let bytes = serde_json::to_vec(body)?;
@@ -67,7 +67,7 @@ impl ApiClient {
             builder = builder.header(
                 AUTHORIZATION,
                 HeaderValue::from_str(&format!("Bearer {access_token}"))
-                    .map_err(|_| Error::ExchangeFailed)?,
+                    .map_err(|_error| Error::ExchangeFailed)?,
             );
         }
         self.send(builder, url, Some(bytes)).await
@@ -99,18 +99,18 @@ impl ApiClient {
         headers.insert(
             VERSION_HEADER,
             HeaderValue::from_str(&self.version)
-                .map_err(|_| Error::Message("invalid version".into()))?,
+                .map_err(|_error| Error::Message("invalid version".into()))?,
         );
-        if let Some(device_id) = self
+        let device_id = self
             .device_id
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner())
-            .clone()
-        {
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        if let Some(device_id) = device_id {
             headers.insert(
                 DEVICE_HEADER,
                 HeaderValue::from_str(&device_id)
-                    .map_err(|_| Error::Message("invalid device id".into()))?,
+                    .map_err(|_error| Error::Message("invalid device id".into()))?,
             );
         }
         builder = builder.headers(headers);
@@ -142,7 +142,7 @@ mod tests {
 
     #[tokio::test]
     async fn every_request_sends_the_version_and_a_426_is_update_needed() {
-        let seen = std::sync::Arc::new(std::sync::Mutex::new(String::new()));
+        let seen = std::sync::Arc::new(Mutex::new(String::new()));
         let seen_task = std::sync::Arc::clone(&seen);
         let origin = crate::api::test_http::spawn(move |path, raw| {
             *seen_task.lock().expect("seen") = raw.to_owned();

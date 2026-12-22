@@ -123,7 +123,10 @@ Not in CI today — run locally when mobile changes.
 | UI TypeScript      | `pnpm --filter @bondery/bridge typecheck`, `pnpm --filter @bondery/bridge build` |
 | `src-tauri`        | `cargo fmt --check`, `cargo test -p bridge-core` (cwd `apps/bridge/src-tauri`)   |
 | Bridge JSON Schema | `pnpm run check:bridge-schemas`                                                  |
-| WebKitGTK present  | `cargo clippy --workspace -- -D warnings`                                        |
+| WebKitGTK present  | `cargo clippy --workspace --all-targets --all-features -- -D warnings`           |
+| WebKitGTK missing  | `cargo clippy -p bridge-core --all-targets --all-features -- -D warnings`        |
+
+Silence a Bridge Rust lint with `#[expect(clippy::name, reason = "...")]` on the smallest item. Do not use `#[allow(...)]`. Line and complexity thresholds live in `apps/bridge/src-tauri/clippy.toml`.
 
 ## `apps/chrome-extension` (`chrome-extension`)
 

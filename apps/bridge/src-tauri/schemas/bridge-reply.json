@@ -27,13 +27,19 @@
                   "minLength": 1,
                   "type": "string"
                 },
+                "publicIdentifier": {
+                  "description": "LinkedIn public handle of the signed-in member",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
                 "status": {
                   "const": "signed_in",
                   "description": "A member is signed in",
                   "type": "string"
                 }
               },
-              "required": ["displayName", "status"],
+              "required": ["displayName", "publicIdentifier", "status"],
               "type": "object"
             },
             {
@@ -73,66 +79,6 @@
               "type": "object"
             }
           ]
-        },
-        "runId": {
-          "description": "Run id. The reply copies it.",
-          "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-          "type": "string"
-        },
-        "v": {
-          "const": 1,
-          "description": "Envelope version",
-          "type": "number"
-        }
-      },
-      "required": ["requestId", "runId", "v", "ok", "result"],
-      "type": "object"
-    },
-    {
-      "additionalProperties": false,
-      "properties": {
-        "ok": {
-          "const": true,
-          "description": "The op succeeded",
-          "type": "boolean"
-        },
-        "requestId": {
-          "description": "Id of this dispatch. The reply copies it.",
-          "maxLength": 80,
-          "minLength": 1,
-          "type": "string"
-        },
-        "result": {
-          "additionalProperties": false,
-          "description": "Baseline result",
-          "properties": {
-            "recentUrns": {
-              "description": "LinkedIn URNs already seen for this account",
-              "items": {
-                "maxLength": 200,
-                "minLength": 1,
-                "type": "string"
-              },
-              "maxItems": 500,
-              "type": "array"
-            },
-            "watermarkMs": {
-              "anyOf": [
-                {
-                  "maximum": 9007199254740991,
-                  "minimum": 0,
-                  "type": "integer"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Watermark to store, in epoch milliseconds. Null when the page was empty."
-            }
-          },
-          "required": ["recentUrns", "watermarkMs"],
-          "type": "object"
         },
         "runId": {
           "description": "Run id. The reply copies it.",
@@ -232,13 +178,96 @@
               "maxItems": 500,
               "type": "array"
             },
-            "stoppedBecause": {
-              "description": "Why discovery stopped: watermark, page cap, or the end of the list",
-              "enum": ["end", "page_cap", "watermark"],
+            "recentUrns": {
+              "description": "LinkedIn URNs already seen for this account",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            "stopReason": {
+              "description": "Why discovery stopped: the watermark, the page cap, the end of the list, a throttle, or a login wall",
+              "enum": ["auth_required", "end_of_list", "page_cap", "throttled", "watermark"],
               "type": "string"
+            },
+            "watermarkMs": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Watermark to store after this scan, in epoch milliseconds. Null when the list was empty and none was passed."
             }
           },
-          "required": ["connections", "stoppedBecause"],
+          "required": ["connections", "recentUrns", "stopReason", "watermarkMs"],
+          "type": "object"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "ok", "result"],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true,
+          "description": "The op succeeded",
+          "type": "boolean"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": false,
+          "description": "Baseline result",
+          "properties": {
+            "recentUrns": {
+              "description": "LinkedIn URNs already seen for this account",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            "watermarkMs": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Watermark to store, in epoch milliseconds. Null when the page was empty."
+            }
+          },
+          "required": ["recentUrns", "watermarkMs"],
           "type": "object"
         },
         "runId": {

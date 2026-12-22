@@ -45,6 +45,10 @@ pub struct PlannedNotice {
 /// Sends already made for the active episode. People-added days stay across episodes.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "NoticeLedger stores one sent-flag per notice kind from the UX table"
+)]
 pub struct NoticeLedger {
     pub linkedin_sign_in: Vec<i64>,
     pub check_in: bool,
@@ -98,6 +102,7 @@ pub fn reconcile(ledger: &mut NoticeLedger, status: &str) {
     }
 }
 
+#[must_use]
 pub fn plan_notice(input: &NoticeInput<'_>) -> Option<PlannedNotice> {
     let kind = kind_for(input)?;
     if !allowed(kind, input) {
@@ -156,7 +161,7 @@ fn allowed(kind: NoticeKind, input: &NoticeInput<'_>) -> bool {
     }
 }
 
-fn sign_in_allowed(sent: &[i64], now: i64) -> bool {
+const fn sign_in_allowed(sent: &[i64], now: i64) -> bool {
     if sent.len() >= SIGN_IN_MAX {
         return false;
     }

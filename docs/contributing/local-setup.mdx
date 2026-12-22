@@ -2,7 +2,7 @@
 title: "Local development setup"
 description: Run the whole stack locally, from Postgres and Redis to the API and the apps. Follow the dependency order, then open a Portless HTTPS URL to test.
 icon: Terminal
-last_updated: 2026-12-14
+last_updated: 2026-12-22
 ---
 
 Follow the dependency chain: **Postgres → Redis → Mailpit → (optional) SeaweedFS → API → apps**. Each service reads from the one before it, so start them in that order.
@@ -373,7 +373,25 @@ On a Mac or a Windows machine:
 pnpm --filter @bondery/bridge dev
 ```
 
-The settings window opens from the menu bar or the system tray. `cargo test -p bridge-core` still runs in this checkout. Run it from `apps/bridge/src-tauri`.
+The settings window opens from the menu bar or the system tray.
+
+Run the Rust checks from `apps/bridge/src-tauri`:
+
+```bash
+cargo fmt --check
+cargo test --workspace --all-features
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+```
+
+When `pkg-config` cannot see `webkit2gtk-4.1`, run clippy on the core crate only:
+
+```bash
+cargo clippy -p bridge-core --all-targets --all-features -- -D warnings
+```
+
+`pnpm run check:changed` runs the same Rust checks when `apps/bridge/src-tauri` changes.
+
+Silence a lint with `#[expect(clippy::name, reason = "...")]` on the smallest item. Do not use `#[allow(...)]`. Function length and cognitive complexity thresholds live in `apps/bridge/src-tauri/clippy.toml`. The workspace lint list lives in `apps/bridge/src-tauri/Cargo.toml`.
 
 Do not set an API URL when you build the app. The Bridge reads the server from its manifest.
 

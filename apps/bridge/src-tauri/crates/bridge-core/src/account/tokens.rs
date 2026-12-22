@@ -36,21 +36,26 @@ impl TokenStore {
         *self
             .access
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = None;
     }
 
     pub fn current_access(&self) -> Option<String> {
-        let slot = self
-            .access
-            .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
-        let token = slot.as_ref()?;
-        if let Some(expires_at) = token.expires_at {
+        let (value, expires_at) = {
+            let slot = self
+                .access
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let token = slot.as_ref()?;
+            let current = (token.value.clone(), token.expires_at);
+            drop(slot);
+            current
+        };
+        if let Some(expires_at) = expires_at {
             if expires_at <= Instant::now() + Duration::from_secs(60) {
                 return None;
             }
         }
-        Some(token.value.clone())
+        Some(value)
     }
 
     pub async fn store_issued(
@@ -106,7 +111,7 @@ impl TokenStore {
         let mut slot = self
             .access
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         apply_token_result(secrets, key, issued.refresh_token.as_deref(), || {
             let expires_at = issued
                 .expires_in
@@ -263,8 +268,8 @@ mod tests {
             "https://api.example.test",
         );
         let (left, right) = tokio::join!(first, second);
-        assert!(!left.expect("first").is_empty());
-        assert!(!right.expect("second").is_empty());
+        assert_ne!(left.expect("first"), "");
+        assert_ne!(right.expect("second"), "");
         assert_eq!(peak.load(Ordering::SeqCst), 1);
         assert_eq!(calls.load(Ordering::SeqCst), 2);
         let saved = secrets.get("key").expect("get").expect("refresh");

@@ -42,7 +42,8 @@ impl Drop for Loopback {
 }
 
 impl Loopback {
-    pub fn port(&self) -> u16 {
+    #[must_use]
+    pub const fn port(&self) -> u16 {
         self.port
     }
 
@@ -81,15 +82,18 @@ async fn serve(
         let service = service_fn(move |request: Request<Incoming>| {
             let expected_state = expected_state.clone();
             let slot = Arc::clone(&connection_slot);
-            async move { Ok::<_, hyper::Error>(handle(request, &expected_state, &slot)) }
+            async move { Ok::<_, hyper::Error>(handle(&request, &expected_state, &slot)) }
         });
-        let _ = http1::Builder::new()
+        if let Err(error) = http1::Builder::new()
             .keep_alive(false)
             .serve_connection(io, service)
-            .await;
+            .await
+        {
+            log::warn!("loopback connection: {error}");
+        }
         let finished = slot
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .is_none();
         if finished {
             return;
@@ -98,7 +102,7 @@ async fn serve(
 }
 
 fn handle(
-    request: Request<Incoming>,
+    request: &Request<Incoming>,
     expected_state: &str,
     slot: &Mutex<Option<tokio::sync::oneshot::Sender<Callback>>>,
 ) -> Response<Full<Bytes>> {
@@ -131,12 +135,14 @@ fn handle(
         Callback::Denied => DENIED_PAGE,
         Callback::StateMismatch => FAILED_PAGE,
     };
-    if let Some(sender) = slot
+    let sender = slot
         .lock()
-        .unwrap_or_else(|poisoned| poisoned.into_inner())
-        .take()
-    {
-        let _ = sender.send(callback);
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .take();
+    if let Some(sender) = sender {
+        if sender.send(callback).is_err() {
+            log::warn!("loopback callback receiver dropped");
+        }
     }
     page(StatusCode::OK, body)
 }
@@ -153,7 +159,13 @@ fn page(status: StatusCode, message: &str) -> Response<Full<Bytes>> {
         .status(status)
         .header(hyper::header::CONTENT_TYPE, "text/html; charset=utf-8")
         .body(Full::new(Bytes::from(html)))
-        .expect("loopback page")
+        .unwrap_or_else(|_error| {
+            let mut response = Response::new(Full::new(Bytes::from_static(
+                b"Sign-in didn't finish. You can close this tab.",
+            )));
+            *response.status_mut() = StatusCode::INTERNAL_SERVER_ERROR;
+            response
+        })
 }
 
 #[cfg(test)]

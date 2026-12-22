@@ -27,7 +27,7 @@ pub fn normalise_server_address(input: &str) -> Result<NormalisedAddress, Error>
     } else {
         format!("https://{trimmed}")
     };
-    let url = url::Url::parse(&with_scheme).map_err(|_| Error::NotBondery {
+    let url = url::Url::parse(&with_scheme).map_err(|_error| Error::NotBondery {
         host: trimmed.to_owned(),
     })?;
     if !url.username().is_empty() || url.password().is_some() {
@@ -99,8 +99,8 @@ async fn fetch_direct(http: &ApiClient, address: &NormalisedAddress) -> Result<S
     }
 }
 
-pub(crate) fn http_origin(value: &str) -> Result<String, Error> {
-    let url = url::Url::parse(value).map_err(|_| Error::BadManifest {
+pub fn http_origin(value: &str) -> Result<String, Error> {
+    let url = url::Url::parse(value).map_err(|_error| Error::BadManifest {
         host: crate::error::host_of(value),
     })?;
     if !matches!(url.scheme(), "https" | "http") {
@@ -123,10 +123,8 @@ fn display_host(url: &url::Url) -> String {
     let Some(host) = url.host_str() else {
         return "server".to_owned();
     };
-    match url.port() {
-        Some(port) => format!("{host}:{port}"),
-        None => host.to_owned(),
-    }
+    url.port()
+        .map_or_else(|| host.to_owned(), |port| format!("{host}:{port}"))
 }
 
 #[cfg(test)]

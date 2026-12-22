@@ -21,15 +21,16 @@ impl ServerManifest {
 }
 
 pub fn parse_manifest(body: &str, host: &str) -> Result<ServerManifest, Error> {
-    let parsed: BridgeManifest = serde_json::from_str(body).map_err(|_| Error::BadManifest {
-        host: host.to_owned(),
-    })?;
+    let parsed: BridgeManifest =
+        serde_json::from_str(body).map_err(|_error| Error::BadManifest {
+            host: host.to_owned(),
+        })?;
     let value = serde_json::to_value(&parsed)?;
     let api_base_url = required_string(&value, &["apiBaseUrl"], host)?;
     let minimum = required_string(&value, &["minBridgeVersion"], host)?;
     let sync = value
         .pointer("/capabilities/linkedinConnectionSync")
-        .and_then(|item| item.as_bool())
+        .and_then(serde_json::Value::as_bool)
         .ok_or_else(|| Error::BadManifest {
             host: host.to_owned(),
         })?;
@@ -109,7 +110,7 @@ fn required_string(value: &serde_json::Value, path: &[&str], host: &str) -> Resu
 }
 
 fn require_http_url(value: &str, host: &str) -> Result<(), Error> {
-    let url = url::Url::parse(value).map_err(|_| Error::BadManifest {
+    let url = url::Url::parse(value).map_err(|_error| Error::BadManifest {
         host: host.to_owned(),
     })?;
     let url_host = url.host_str().ok_or_else(|| Error::BadManifest {
@@ -118,9 +119,6 @@ fn require_http_url(value: &str, host: &str) -> Result<(), Error> {
     match url.scheme() {
         "https" => Ok(()),
         "http" if url_host == "localhost" || url_host == "127.0.0.1" => Ok(()),
-        "http" => Err(Error::BadManifest {
-            host: host.to_owned(),
-        }),
         _ => Err(Error::BadManifest {
             host: host.to_owned(),
         }),
@@ -149,6 +147,6 @@ mod tests {
         assert!(app_is_too_old("0.1.9", "0.2.0", "host").expect("minor"));
         assert!(app_is_too_old("0.9.9", "1.0.0", "host").expect("major"));
         assert!(!app_is_too_old("1.2.3", "1.2.2", "host").expect("newer"));
-        assert!(app_is_too_old("0.1.0", "1.2", "host").is_err());
+        app_is_too_old("0.1.0", "1.2", "host").expect_err("short version");
     }
 }

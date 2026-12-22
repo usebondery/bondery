@@ -20,14 +20,16 @@ pub fn refresh_key(api_origin: &str, user_id: &str) -> String {
 pub struct KeyringStore;
 
 impl KeyringStore {
-    pub fn new() -> Self {
+    #[must_use]
+    pub const fn new() -> Self {
         Self
     }
 }
 
 impl SecretStore for KeyringStore {
     fn get(&self, key: &str) -> Result<Option<String>, Error> {
-        let entry = keyring::Entry::new(SERVICE, key).map_err(|_| Error::KeychainUnavailable)?;
+        let entry =
+            keyring::Entry::new(SERVICE, key).map_err(|_error| Error::KeychainUnavailable)?;
         match entry.get_password() {
             Ok(secret) => Ok(Some(secret)),
             Err(keyring::Error::NoEntry) => Ok(None),
@@ -36,14 +38,16 @@ impl SecretStore for KeyringStore {
     }
 
     fn set(&self, key: &str, secret: &str) -> Result<(), Error> {
-        let entry = keyring::Entry::new(SERVICE, key).map_err(|_| Error::KeychainUnavailable)?;
+        let entry =
+            keyring::Entry::new(SERVICE, key).map_err(|_error| Error::KeychainUnavailable)?;
         entry
             .set_password(secret)
-            .map_err(|_| Error::KeychainUnavailable)
+            .map_err(|_error| Error::KeychainUnavailable)
     }
 
     fn delete(&self, key: &str) -> Result<(), Error> {
-        let entry = keyring::Entry::new(SERVICE, key).map_err(|_| Error::KeychainUnavailable)?;
+        let entry =
+            keyring::Entry::new(SERVICE, key).map_err(|_error| Error::KeychainUnavailable)?;
         match entry.delete_credential() {
             Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
             Err(_) => Err(Error::KeychainUnavailable),
@@ -87,7 +91,7 @@ impl MemorySecretStore {
     fn lock(&self) -> std::sync::MutexGuard<'_, HashMap<String, String>> {
         self.values
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 }
 
@@ -142,7 +146,10 @@ mod tests {
         }
 
         fn set(&self, key: &str, secret: &str) -> Result<(), Error> {
-            self.log.lock().expect("log").push("refresh");
+            self.log
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .push("refresh");
             self.inner.set(key, secret)
         }
 
@@ -153,12 +160,12 @@ mod tests {
 
     #[test]
     fn a_failed_refresh_write_does_not_publish_the_access_token() {
-        let published = Mutex::new(false);
+        let published = std::sync::atomic::AtomicBool::new(false);
         let error = apply_token_result(&FailStore, "key", Some("new-refresh"), || {
-            *published.lock().expect("flag") = true;
+            published.store(true, std::sync::atomic::Ordering::SeqCst);
         });
         assert!(matches!(error, Err(Error::KeychainUnavailable)));
-        assert!(!*published.lock().expect("flag"));
+        assert!(!published.load(std::sync::atomic::Ordering::SeqCst));
     }
 
     struct FailStore;

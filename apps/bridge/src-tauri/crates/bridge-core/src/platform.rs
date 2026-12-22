@@ -5,7 +5,8 @@ pub enum DesktopPlatform {
 }
 
 impl DesktopPlatform {
-    pub fn as_wire(self) -> &'static str {
+    #[must_use]
+    pub const fn as_wire(self) -> &'static str {
         match self {
             Self::Macos => "macos",
             Self::Windows => "windows",
@@ -13,6 +14,7 @@ impl DesktopPlatform {
     }
 }
 
+#[must_use]
 pub fn current_platform() -> Option<DesktopPlatform> {
     match std::env::consts::OS {
         "macos" => Some(DesktopPlatform::Macos),
@@ -21,6 +23,7 @@ pub fn current_platform() -> Option<DesktopPlatform> {
     }
 }
 
+#[must_use]
 pub fn computer_name() -> String {
     let raw = hostname::get()
         .ok()

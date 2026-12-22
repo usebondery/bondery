@@ -2,11 +2,83 @@
 members = [".", "crates/bridge-core"]
 resolver = "2"
 
+# Strict lints for every crate in this workspace, the Rust side of the repo's
+# strict Biome setup. `cargo clippy -- -D warnings` turns every warn into an error.
+# Silence a lint only with `#[expect(clippy::name, reason = "...")]` on the item.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unused_lifetimes = "warn"
+unused_qualifications = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+# Tauri and WebKit pull duplicate crate versions this workspace does not choose.
+multiple_crate_versions = "allow"
+
+# Selected restriction lints.
+allow_attributes_without_reason = "warn"
+as_underscore = "warn"
+assertions_on_result_states = "warn"
+clone_on_ref_ptr = "warn"
+dbg_macro = "warn"
+empty_drop = "warn"
+empty_enum_variants_with_brackets = "warn"
+empty_structs_with_brackets = "warn"
+error_impl_error = "warn"
+exit = "warn"
+expect_used = "warn"
+filetype_is_file = "warn"
+float_cmp_const = "warn"
+fn_to_numeric_cast_any = "warn"
+format_push_string = "warn"
+get_unwrap = "warn"
+if_then_some_else_none = "warn"
+infinite_loop = "warn"
+let_underscore_must_use = "warn"
+lossy_float_literal = "warn"
+map_err_ignore = "warn"
+mem_forget = "warn"
+mixed_read_write_in_expression = "warn"
+mutex_atomic = "warn"
+panic = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+rc_buffer = "warn"
+redundant_type_annotations = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+same_name_method = "warn"
+self_named_module_files = "warn"
+str_to_string = "warn"
+string_add = "warn"
+string_slice = "warn"
+todo = "warn"
+try_err = "warn"
+unimplemented = "warn"
+unnecessary_self_imports = "warn"
+unneeded_field_pattern = "warn"
+unwrap_in_result = "warn"
+unwrap_used = "warn"
+verbose_file_reads = "warn"
+
 [package]
 name = "bondery-bridge"
 version = "0.1.0"
 edition = "2021"
 publish = false
+description = "Bondery Bridge desktop app: tray, windows and the LinkedIn connector host"
+license = "AGPL-3.0"
+repository = "https://github.com/usebondery/bondery"
+readme = false
+keywords = ["bondery", "tauri", "sync"]
+categories = ["gui"]
+
+[lints]
+workspace = true
 
 [lib]
 name = "bondery_bridge"
@@ -28,9 +100,8 @@ tauri-plugin-process = "2.4.0"
 tauri-plugin-single-instance = "2.5.5"
 tauri-specta = { version = "=2.0.0-rc.30", features = ["typescript"] }
 sys-locale = "0.3"
-
-[target.'cfg(unix)'.dependencies]
-libc = "0.2"
+jiff = "1.1.1"
+log = "0.4.35"
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]

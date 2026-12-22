@@ -60,8 +60,15 @@ pub fn app_info() -> AppInfo {
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn get_status(state: State<'_, Arc<BridgeCore>>) -> Result<BridgeStatus, String> {
-    state.status().map(BridgeStatus::from).map_err(user_error)
+    state
+        .status()
+        .map(BridgeStatus::from)
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
@@ -71,8 +78,11 @@ pub async fn start_sign_in(
     address: Option<String>,
 ) -> Result<SignedIn, String> {
     let core = Arc::clone(&state);
-    let signed = core.sign_in(address.as_deref()).await.map_err(user_error)?;
-    let _ = refresh(&app);
+    let signed = core
+        .sign_in(address.as_deref())
+        .await
+        .map_err(|error| user_error(&error))?;
+    log_refresh(&app);
     Ok(SignedIn {
         user_id: signed.user_id,
         display_name: signed.display_name,
@@ -83,8 +93,8 @@ pub async fn start_sign_in(
 #[tauri::command]
 pub async fn sign_out(app: AppHandle, state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
     let core = Arc::clone(&state);
-    core.sign_out().await.map_err(user_error)?;
-    let _ = refresh(&app);
+    core.sign_out().await.map_err(|error| user_error(&error))?;
+    log_refresh(&app);
     Ok(())
 }
 
@@ -95,8 +105,11 @@ pub async fn change_server(
     address: String,
 ) -> Result<SignedIn, String> {
     let core = Arc::clone(&state);
-    let signed = core.change_server(&address).await.map_err(user_error)?;
-    let _ = refresh(&app);
+    let signed = core
+        .change_server(&address)
+        .await
+        .map_err(|error| user_error(&error))?;
+    log_refresh(&app);
     Ok(SignedIn {
         user_id: signed.user_id,
         display_name: signed.display_name,
@@ -104,7 +117,7 @@ pub async fn change_server(
     })
 }
 
-fn user_error(error: bridge_core::Error) -> String {
+fn user_error(error: &bridge_core::Error) -> String {
     error.to_string()
 }
 
@@ -121,6 +134,10 @@ pub struct WelcomeView {
 
 #[derive(Clone, Debug, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "WindowSnapshot is the settings UI payload; each bool is an independent flag"
+)]
 pub struct WindowSnapshot {
     pub status: String,
     pub status_line: String,
@@ -189,20 +206,30 @@ impl WindowSnapshot {
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn welcome_state(state: State<'_, Arc<BridgeCore>>) -> Result<WelcomeView, String> {
     state
         .welcome_state()
         .map(WelcomeView::from)
-        .map_err(user_error)
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn window_snapshot(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<WindowSnapshot, String> {
     let locale = locale(&state);
-    let view = state.window_state(&query(&locale)).map_err(user_error)?;
+    let view = state
+        .window_state(&query(&locale))
+        .map_err(|error| user_error(&error))?;
     Ok(WindowSnapshot::from_state(
         view,
         &app,
@@ -211,33 +238,61 @@ pub fn window_snapshot(
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn cancel_sign_in(state: State<'_, Arc<BridgeCore>>) {
     state.cancel_sign_in();
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn open_bondery(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
-    state.open_stored_url("/app/home").map_err(user_error)
+    state
+        .open_stored_url("/app/home")
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn open_import(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
     state
         .open_stored_url("/app/settings#data-management")
-        .map_err(user_error)
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn open_people(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
-    state.open_stored_url("/app/people").map_err(user_error)
+    state
+        .open_stored_url("/app/people")
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn open_sign_in_link(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
-    state.open_sign_in_url().map_err(user_error)
+    state.open_sign_in_url().map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn open_linkedin_password(app: AppHandle) {
     open_external(
         &app,
@@ -246,6 +301,10 @@ pub fn open_linkedin_password(app: AppHandle) {
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn open_notification_settings(app: AppHandle) {
     let url = if cfg!(windows) {
         "ms-settings:notifications"
@@ -258,64 +317,110 @@ pub fn open_notification_settings(app: AppHandle) {
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn set_paused(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
     paused: bool,
 ) -> Result<(), String> {
-    state.set_paused(paused).map_err(user_error)?;
-    let _ = refresh(&app);
+    state
+        .set_paused(paused)
+        .map_err(|error| user_error(&error))?;
+    log_refresh(&app);
     Ok(())
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn set_start_at_login(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
     enabled: bool,
 ) -> Result<(), String> {
-    state.set_start_at_login(enabled).map_err(user_error)?;
+    state
+        .set_start_at_login(enabled)
+        .map_err(|error| user_error(&error))?;
     apply_autostart(&app, enabled);
     Ok(())
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn set_people_added(state: State<'_, Arc<BridgeCore>>, enabled: bool) -> Result<(), String> {
-    state.set_people_added(enabled).map_err(user_error)
+    state
+        .set_people_added(enabled)
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn set_attention(state: State<'_, Arc<BridgeCore>>, enabled: bool) -> Result<(), String> {
-    state.set_attention(enabled).map_err(user_error)
+    state
+        .set_attention(enabled)
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn set_updates_auto(state: State<'_, Arc<BridgeCore>>, enabled: bool) -> Result<(), String> {
-    state.set_updates_auto(enabled).map_err(user_error)
+    state
+        .set_updates_auto(enabled)
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn set_ui_locale(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
     locale_tag: String,
 ) -> Result<(), String> {
-    state.set_ui_locale(&locale_tag).map_err(user_error)?;
-    let _ = refresh(&app);
+    state
+        .set_ui_locale(&locale_tag)
+        .map_err(|error| user_error(&error))?;
+    log_refresh(&app);
     Ok(())
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn disconnect_linkedin(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
-    state.disconnect_linkedin().map_err(user_error)?;
-    let _ = refresh(&app);
+    state
+        .disconnect_linkedin()
+        .map_err(|error| user_error(&error))?;
+    log_refresh(&app);
     Ok(())
 }
 
 #[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn export_diagnostics(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
@@ -323,10 +428,16 @@ pub fn export_diagnostics(
     let locale = locale(&state);
     let path = state
         .export_diagnostics(&query(&locale))
-        .map_err(user_error)?;
+        .map_err(|error| user_error(&error))?;
     let text = path.display().to_string();
     open_path(&app, &text);
     Ok(text)
+}
+
+fn log_refresh(app: &AppHandle) {
+    if let Err(error) = refresh(app) {
+        log::error!("refresh tray: {error}");
+    }
 }
 
 fn query(locale: &str) -> PresentQuery<'_> {

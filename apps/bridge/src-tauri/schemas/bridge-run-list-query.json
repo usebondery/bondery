@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "description": "Filters and offset page for Bridge run history",
+  "properties": {
+    "connector": {
+      "description": "Limit the list to one connector",
+      "enum": ["linkedin"],
+      "type": "string"
+    },
+    "device_id": {
+      "description": "Limit the list to one computer",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+      "type": "string"
+    },
+    "limit": {
+      "default": 50,
+      "description": "Maximum number of records to return. Defaults to 50, maximum 200.",
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "description": "Number of records to skip before returning results. Defaults to 0.",
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": ["limit", "offset"],
+  "title": "BridgeRunListQuery",
+  "type": "object"
+}

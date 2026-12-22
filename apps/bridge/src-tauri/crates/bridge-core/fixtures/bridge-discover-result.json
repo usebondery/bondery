@@ -9,5 +9,7 @@
       "photoUrl": null
     }
   ],
-  "stoppedBecause": "end"
+  "recentUrns": ["urn:li:fsd_connection:1"],
+  "stopReason": "watermark",
+  "watermarkMs": 1700000000000
 }

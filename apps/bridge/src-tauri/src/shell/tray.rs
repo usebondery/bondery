@@ -28,12 +28,20 @@ pub fn install(app: &AppHandle) -> tauri::Result<()> {
     }
     tray.build(app)?;
     let handle = app.clone();
+    #[expect(
+        clippy::infinite_loop,
+        reason = "the tray refresh thread runs until the process exits"
+    )]
     std::thread::spawn(move || loop {
-        std::thread::sleep(Duration::from_secs(60));
+        std::thread::sleep(Duration::from_mins(1));
         let tick = handle.clone();
-        let _ = handle.run_on_main_thread(move || {
-            let _ = refresh(&tick);
-        });
+        if let Err(error) = handle.run_on_main_thread(move || {
+            if let Err(error) = refresh(&tick) {
+                log::error!("tray refresh: {error}");
+            }
+        }) {
+            log::error!("tray tick: {error}");
+        }
     });
     Ok(())
 }
@@ -65,7 +73,7 @@ fn current(app: &AppHandle) -> tauri::Result<(tauri::menu::Menu<tauri::Wry>, Str
     match core.tray_menu(&query) {
         Ok(menu) => Ok((render(app, &menu.items)?, menu.tooltip)),
         Err(error) => {
-            eprintln!("tray menu: {error}");
+            log::error!("tray menu: {error}");
             Ok((render(app, &[])?, "Bondery Bridge".to_owned()))
         }
     }
@@ -85,14 +93,18 @@ fn handle(app: &AppHandle, action: MenuAction) {
         MenuAction::Pause | MenuAction::Resume => {
             let paused = matches!(action, MenuAction::Pause);
             if let Err(error) = core.set_paused(paused) {
-                eprintln!("pause: {error}");
+                log::error!("pause: {error}");
             }
-            let _ = refresh(app);
+            if let Err(error) = refresh(app) {
+                log::error!("refresh after pause: {error}");
+            }
         }
         MenuAction::OpenBondery => open_home(core.inner()),
-        MenuAction::Settings => focus(app, "settings", Some("general")),
-        MenuAction::UpdateNow | MenuAction::RestartToUpdate | MenuAction::CheckForUpdates => {
-            focus(app, "settings", Some("general"))
+        MenuAction::Settings
+        | MenuAction::UpdateNow
+        | MenuAction::RestartToUpdate
+        | MenuAction::CheckForUpdates => {
+            focus(app, "settings", Some("general"));
         }
         MenuAction::Quit => app.exit(0),
     }
@@ -100,11 +112,11 @@ fn handle(app: &AppHandle, action: MenuAction) {
 
 fn open_home(core: &BridgeCore) {
     if let Err(error) = core.open_stored_url("/app/home") {
-        eprintln!("open Bondery: {error}");
+        log::error!("open Bondery: {error}");
     }
 }
 
-fn platform() -> MenuPlatform {
+const fn platform() -> MenuPlatform {
     if cfg!(windows) {
         MenuPlatform::Windows
     } else {
@@ -126,7 +138,6 @@ pub fn sync_autostart(app: &AppHandle) {
     };
     let enabled = core
         .window_state(&query)
-        .map(|state| state.start_at_login)
-        .unwrap_or(true);
+        .map_or(true, |state| state.start_at_login);
     apply_autostart(app, enabled);
 }

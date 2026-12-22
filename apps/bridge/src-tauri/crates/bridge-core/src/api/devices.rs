@@ -33,16 +33,17 @@ pub async fn register_device(
         "name": name,
         "platform": platform.as_wire(),
     });
-    let request: BridgeRegisterDeviceRequest = serde_json::from_value(payload).map_err(|_| {
-        Error::Message("The device registration did not match the Bridge contract.".to_owned())
-    })?;
+    let request: BridgeRegisterDeviceRequest =
+        serde_json::from_value(payload).map_err(|_error| {
+            Error::Message("The device registration did not match the Bridge contract.".to_owned())
+        })?;
     let url = join_origin(api_base_url, "bridge/devices")?;
     let response = http.post_json_bearer(&url, &request, access_token).await?;
     if response.status != 200 && response.status != 201 {
         return Err(Error::ExchangeFailed);
     }
     let parsed: BridgeRegisterDeviceResponse =
-        serde_json::from_str(&response.body).map_err(|_| Error::ExchangeFailed)?;
+        serde_json::from_str(&response.body).map_err(|_error| Error::ExchangeFailed)?;
     let value = serde_json::to_value(&parsed)?;
     let device = value.get("device").cloned().ok_or(Error::ExchangeFailed)?;
     let server_id = device
@@ -68,7 +69,7 @@ pub async fn register_device(
 }
 
 pub fn join_origin(api_base_url: &str, path: &str) -> Result<String, Error> {
-    let mut base = url::Url::parse(api_base_url).map_err(|_| Error::BadManifest {
+    let mut base = url::Url::parse(api_base_url).map_err(|_error| Error::BadManifest {
         host: crate::error::host_of(api_base_url),
     })?;
     if !base.path().ends_with('/') {
@@ -76,7 +77,7 @@ pub fn join_origin(api_base_url: &str, path: &str) -> Result<String, Error> {
     }
     base.join(path)
         .map(|url| url.to_string())
-        .map_err(|_| Error::BadManifest {
+        .map_err(|_error| Error::BadManifest {
             host: crate::error::host_of(api_base_url),
         })
 }

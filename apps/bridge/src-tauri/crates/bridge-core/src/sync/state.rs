@@ -36,7 +36,13 @@ pub struct DeviceRow {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-#[allow(dead_code)]
+#[cfg_attr(
+    not(test),
+    expect(
+        dead_code,
+        reason = "unit tests insert sync_run rows; production code does not write that table yet"
+    )
+)]
 pub struct SyncRunRow {
     pub id: String,
     pub api_origin: String,
@@ -56,6 +62,10 @@ pub struct SyncRunRow {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "LiveFlags stores independent runtime conditions that the status projection reads"
+)]
 pub struct LiveFlags {
     pub syncing: bool,
     pub offline: bool,
@@ -84,6 +94,10 @@ impl Default for LiveFlags {
 
 /// Inputs for [`project_status`]. The first matching UX state wins.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "StatusFacts is the UX table input; each bool is one independent condition"
+)]
 pub struct StatusFacts {
     pub signed_in: bool,
     pub previously_signed_in: bool,
@@ -123,7 +137,8 @@ pub enum TrayIcon {
 }
 
 impl TrayIcon {
-    pub fn as_str(self) -> &'static str {
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
         match self {
             Self::Outline => "outline",
             Self::Attention => "attention",
@@ -146,7 +161,8 @@ pub enum NotifyPlan {
 }
 
 impl NotifyPlan {
-    pub fn as_str(self) -> &'static str {
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
         match self {
             Self::OnceIfPreviouslySignedIn => "once_if_previously_signed_in",
             Self::Once => "once",
@@ -170,8 +186,9 @@ pub struct StatusProjection {
 }
 
 impl StatusProjection {
+    #[must_use]
     pub fn status_code(&self) -> String {
-        status_wire(&self.status)
+        status_wire(self.status)
     }
 }
 
@@ -187,117 +204,166 @@ pub fn whole_days_between(last_unix_seconds: i64, now_unix_seconds: i64) -> u32 
 ///
 /// Precedence follows the UX state table from top to bottom.
 /// `stale` replaces `ok` or `watching` after three days without a success and keeps that line.
+#[must_use]
 pub fn project_status(facts: &StatusFacts) -> StatusProjection {
-    let projection = if !facts.signed_in {
-        view(
+    apply_stale(status_view(facts), facts)
+}
+
+fn status_view(facts: &StatusFacts) -> StatusProjection {
+    if let Some(projection) = account_status(facts) {
+        return projection;
+    }
+    if let Some(projection) = linkedin_status(facts) {
+        return projection;
+    }
+    runtime_status(facts)
+}
+
+fn account_status(facts: &StatusFacts) -> Option<StatusProjection> {
+    if !facts.signed_in {
+        return Some(view(
             "signed_out",
             TrayIcon::Outline,
             "Not signed in",
             Some("Sign in to Bondery…"),
             false,
             NotifyPlan::OnceIfPreviouslySignedIn,
-        )
-    } else if facts.update_required {
-        view(
+        ));
+    }
+    if facts.update_required {
+        return Some(view(
             "update_required",
             TrayIcon::Attention,
             "Update needed to keep syncing",
             Some("Update now"),
             false,
             NotifyPlan::Once,
-        )
-    } else if !facts.server_supports_sync {
-        view(
+        ));
+    }
+    if !facts.server_supports_sync {
+        return Some(view(
             "unsupported_server",
             TrayIcon::Attention,
             "Your server can't sync yet",
             None,
             false,
             NotifyPlan::Once,
-        )
-    } else if !facts.linkedin_connected {
-        view(
+        ));
+    }
+    None
+}
+
+fn linkedin_status(facts: &StatusFacts) -> Option<StatusProjection> {
+    if !facts.linkedin_connected {
+        return Some(view(
             "linkedin_not_connected",
             TrayIcon::Attention,
             "LinkedIn isn't connected",
             Some("Connect LinkedIn…"),
             false,
             NotifyPlan::No,
-        )
-    } else if facts.auth_required || facts.challenge {
-        view(
+        ));
+    }
+    if facts.auth_required || facts.challenge {
+        return Some(view(
             "auth_required",
             TrayIcon::Attention,
             "LinkedIn: sign-in needed",
             Some("Sign in to LinkedIn again…"),
             false,
             NotifyPlan::OnceThenAfterThreeDaysMaxTwo,
-        )
-    } else if facts.check_in_due {
-        view(
+        ));
+    }
+    if facts.check_in_due {
+        return Some(view(
             "check_in",
             TrayIcon::Attention,
             "LinkedIn: open once to keep syncing",
             Some("Check in with LinkedIn…"),
             false,
             NotifyPlan::Once,
-        )
-    } else if facts.restricted {
-        view(
+        ));
+    }
+    if facts.restricted {
+        return Some(view(
             "restricted",
             TrayIcon::Attention,
             "LinkedIn: stopped after a warning",
             Some("Reconnect LinkedIn…"),
             false,
             NotifyPlan::Once,
-        )
-    } else if facts.paused {
-        view(
+        ));
+    }
+    None
+}
+
+fn runtime_status(facts: &StatusFacts) -> StatusProjection {
+    if let Some(status) = paused_or_busy_status(facts) {
+        return status;
+    }
+    if let Some(status) = blocked_runtime_status(facts) {
+        return status;
+    }
+    watching_or_ok_status(facts)
+}
+
+fn paused_or_busy_status(facts: &StatusFacts) -> Option<StatusProjection> {
+    if facts.paused {
+        return Some(view(
             "paused",
             TrayIcon::IdleDim,
             "LinkedIn: paused",
             Some("Resume syncing"),
             false,
             NotifyPlan::No,
-        )
-    } else if facts.syncing {
-        view(
+        ));
+    }
+    if facts.syncing {
+        return Some(view(
             "syncing",
             TrayIcon::Syncing,
             "LinkedIn: syncing…",
             None,
             false,
             NotifyPlan::No,
-        )
-    } else if facts.throttled {
-        view(
+        ));
+    }
+    if facts.throttled {
+        return Some(view(
             "throttled",
             TrayIcon::Idle,
             &format!("LinkedIn: slowed down, next try {}", facts.throttle_day),
             None,
             false,
             NotifyPlan::AfterThreeInARow,
-        )
-    } else if facts.offline {
-        view(
+        ));
+    }
+    None
+}
+
+fn blocked_runtime_status(facts: &StatusFacts) -> Option<StatusProjection> {
+    if facts.offline {
+        return Some(view(
             "offline",
             TrayIcon::Idle,
             "Waiting for internet",
             None,
             false,
             NotifyPlan::WatchdogOnly,
-        )
-    } else if facts.server_unreachable {
-        view(
+        ));
+    }
+    if facts.server_unreachable {
+        return Some(view(
             "server_unreachable",
             TrayIcon::Idle,
             &format!("Can't reach {}", facts.server_host),
             None,
             false,
             NotifyPlan::WatchdogOnly,
-        )
-    } else if facts.synced_elsewhere {
-        view(
+        ));
+    }
+    if facts.synced_elsewhere {
+        return Some(view(
             "synced_elsewhere",
             TrayIcon::Idle,
             &format!(
@@ -307,31 +373,34 @@ pub fn project_status(facts: &StatusFacts) -> StatusProjection {
             None,
             false,
             NotifyPlan::No,
-        )
-    } else if facts.watching {
-        view(
+        ));
+    }
+    None
+}
+
+fn watching_or_ok_status(facts: &StatusFacts) -> StatusProjection {
+    if facts.watching {
+        return view(
             "watching",
             TrayIcon::Idle,
             "LinkedIn: watching for new connections",
             None,
             false,
             NotifyPlan::No,
-        )
-    } else {
-        let show_sync_now = facts.lease_allows_sync;
-        view(
-            "ok",
-            TrayIcon::Idle,
-            &format!(
-                "LinkedIn: synced {} · {} added",
-                facts.last_sync_time, facts.added_count
-            ),
-            show_sync_now.then_some("Sync now"),
-            show_sync_now,
-            NotifyPlan::OptInPeopleAdded,
-        )
-    };
-    apply_stale(projection, facts)
+        );
+    }
+    let show_sync_now = facts.lease_allows_sync;
+    view(
+        "ok",
+        TrayIcon::Idle,
+        &format!(
+            "LinkedIn: synced {} · {} added",
+            facts.last_sync_time, facts.added_count
+        ),
+        show_sync_now.then_some("Sync now"),
+        show_sync_now,
+        NotifyPlan::OptInPeopleAdded,
+    )
 }
 
 pub fn load_facts(db: &Database, live: &LiveFlags, now_unix: i64) -> Result<StatusFacts, Error> {
@@ -381,14 +450,10 @@ pub fn load_facts(db: &Database, live: &LiveFlags, now_unix: i64) -> Result<Stat
         lease_allows_sync: live.lease_allows_sync,
         days_since_success,
         last_success_unix: connector.as_ref().and_then(|row| row.last_success_at),
-        throttle_streak: connector
-            .as_ref()
-            .map(|row| row.throttle_streak)
-            .unwrap_or(0),
+        throttle_streak: connector.as_ref().map_or(0, |row| row.throttle_streak),
     })
 }
 
-#[allow(dead_code)]
 pub fn upsert_connector(db: &Database, row: &ConnectorRow) -> Result<(), Error> {
     db.with(|conn| {
         conn.execute(
@@ -502,7 +567,13 @@ pub fn device_row(
     })
 }
 
-#[allow(dead_code)]
+#[cfg_attr(
+    not(test),
+    expect(
+        dead_code,
+        reason = "unit tests insert sync_run rows; production code does not write that table yet"
+    )
+)]
 pub fn insert_sync_run(db: &Database, row: &SyncRunRow) -> Result<(), Error> {
     db.with(|conn| {
         conn.execute(
@@ -556,20 +627,21 @@ fn host_label(account: &crate::settings::AccountRecord) -> String {
         .ok()
         .and_then(|url| {
             let host = url.host_str()?;
-            Some(match url.port() {
-                Some(port) => format!("{host}:{port}"),
-                None => host.to_owned(),
-            })
+            Some(
+                url.port()
+                    .map_or_else(|| host.to_owned(), |port| format!("{host}:{port}")),
+            )
         })
         .unwrap_or_else(|| "server".to_owned())
 }
 
-#[allow(dead_code)]
 fn now_stamp() -> String {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|duration| duration.as_secs().to_string())
-        .unwrap_or_else(|_| "0".to_owned())
+        .map_or_else(
+            |_error| "0".to_owned(),
+            |duration| duration.as_secs().to_string(),
+        )
 }
 
 fn view(
@@ -606,11 +678,13 @@ fn apply_stale(mut projection: StatusProjection, facts: &StatusFacts) -> StatusP
 }
 
 fn status_from_wire(value: &str) -> BridgeConnectorStatus {
-    serde_json::from_value(serde_json::Value::String(value.to_owned()))
-        .unwrap_or_else(|error| panic!("connector status {value}: {error}"))
+    serde_json::from_value(serde_json::Value::String(value.to_owned())).unwrap_or_else(|error| {
+        log::error!("connector status {value}: {error}");
+        BridgeConnectorStatus::SignedOut
+    })
 }
 
-fn status_wire(status: &BridgeConnectorStatus) -> String {
+fn status_wire(status: BridgeConnectorStatus) -> String {
     match serde_json::to_value(status) {
         Ok(serde_json::Value::String(value)) => value,
         _ => String::new(),
@@ -671,7 +745,7 @@ mod tests {
     }
 
     #[test]
-    fn precedence_covers_every_state_row() {
+    fn signed_out_beats_every_later_row() {
         let mut facts = baseline();
         facts.signed_in = false;
         facts.update_required = true;
@@ -683,7 +757,10 @@ mod tests {
             Some("Sign in to Bondery…"),
             NotifyPlan::OnceIfPreviouslySignedIn,
         );
+    }
 
+    #[test]
+    fn account_rows_beat_linkedin_rows() {
         let mut facts = baseline();
         facts.update_required = true;
         facts.linkedin_connected = false;
@@ -719,7 +796,10 @@ mod tests {
             Some("Connect LinkedIn…"),
             NotifyPlan::No,
         );
+    }
 
+    #[test]
+    fn linkedin_attention_rows_follow_the_table() {
         let mut facts = baseline();
         facts.auth_required = true;
         facts.check_in_due = true;
@@ -767,7 +847,10 @@ mod tests {
             Some("Reconnect LinkedIn…"),
             NotifyPlan::Once,
         );
+    }
 
+    #[test]
+    fn runtime_rows_follow_the_table() {
         let mut facts = baseline();
         facts.paused = true;
         facts.syncing = true;
@@ -815,7 +898,10 @@ mod tests {
             None,
             NotifyPlan::WatchdogOnly,
         );
+    }
 
+    #[test]
+    fn quiet_rows_and_stale_follow_the_table() {
         let mut facts = baseline();
         facts.server_unreachable = true;
         facts.synced_elsewhere = true;
@@ -950,7 +1036,9 @@ mod tests {
         assert!(device_row(&db, "https://b.example", "user-1")
             .expect("device")
             .is_none());
-        let _ = std::fs::remove_dir_all(dir);
+        if let Err(error) = std::fs::remove_dir_all(dir) {
+            log::warn!("remove temp state dir: {error}");
+        }
     }
 
     fn sample_connector(origin: &str, watermark: i64) -> ConnectorRow {

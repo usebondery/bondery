@@ -1,6 +1,22 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": false,
+  "example": {
+    "apiBaseUrl": "https://api.usebondery.com",
+    "capabilities": {
+      "linkedinConnectionSync": false
+    },
+    "downloads": [],
+    "minBridgeVersion": "0.1.0",
+    "oauth": {
+      "authorizationEndpoint": "https://api.usebondery.com/auth/oauth2/authorize",
+      "clientId": "bondery-bridge",
+      "issuer": "https://api.usebondery.com/auth",
+      "revocationEndpoint": "https://api.usebondery.com/auth/oauth2/revoke",
+      "scopes": ["openid", "profile", "email", "offline_access", "api:access"],
+      "tokenEndpoint": "https://api.usebondery.com/auth/oauth2/token"
+    }
+  },
   "properties": {
     "apiBaseUrl": {
       "description": "Base URL of this Bondery API",

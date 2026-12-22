@@ -3,6 +3,15 @@ name = "bridge-core"
 version = "0.1.0"
 edition = "2021"
 publish = false
+description = "Bondery Bridge core: account, sync state and schemas, without Tauri"
+license = "AGPL-3.0"
+repository = "https://github.com/usebondery/bondery"
+readme = false
+keywords = ["bondery", "sync"]
+categories = ["network-programming"]
+
+[lints]
+workspace = true
 
 [build-dependencies]
 serde_json = "1"
@@ -20,6 +29,7 @@ hyper = { version = "1", features = ["http1", "server"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 json-serde = "1"
 keyring = "3"
+log = "0.4.35"
 regress = "0.12"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 rusqlite = { version = "0.32", features = ["bundled"] }

@@ -43,6 +43,10 @@ pub struct Database {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "AccountRecord mirrors independent stored settings flags, not a state machine"
+)]
 pub struct AccountRecord {
     pub signed_in: bool,
     pub user_id: Option<String>,
@@ -118,8 +122,9 @@ impl Database {
 
     pub fn install_id(&self) -> Result<Uuid, Error> {
         if let Some(existing) = self.get(KEY_INSTALL_ID)? {
-            return Uuid::parse_str(&existing)
-                .map_err(|_| Error::Message("The stored install id is not a UUID.".to_owned()));
+            return Uuid::parse_str(&existing).map_err(|_error| {
+                Error::Message("The stored install id is not a UUID.".to_owned())
+            });
         }
         let id = Uuid::now_v7();
         self.set(KEY_INSTALL_ID, &id.to_string())?;
@@ -188,7 +193,6 @@ impl Database {
         self.set(KEY_UPDATE_REQUIRED, bool_text(update_required))
     }
 
-    #[allow(dead_code)]
     pub fn set_paused(&self, paused: bool) -> Result<(), Error> {
         self.set(KEY_PAUSED, bool_text(paused))
     }
@@ -269,7 +273,7 @@ impl Database {
         let conn = self
             .conn
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         body(&conn)
     }
 }
@@ -316,7 +320,7 @@ fn put_optional(conn: &Connection, key: &str, value: Option<&str>) -> Result<(),
     Ok(())
 }
 
-fn bool_text(value: bool) -> &'static str {
+const fn bool_text(value: bool) -> &'static str {
     if value {
         "true"
     } else {
@@ -360,7 +364,9 @@ mod tests {
             Some("https://bondery.example.com")
         );
         assert_eq!(again.install_id().expect("same install"), id);
-        let _ = std::fs::remove_dir_all(dir);
+        if let Err(error) = std::fs::remove_dir_all(dir) {
+            log::warn!("remove temp settings dir: {error}");
+        }
     }
 
     #[test]
@@ -373,6 +379,8 @@ mod tests {
         assert_eq!(account.sync_hour, 2);
         assert_eq!(account.server_address, DEFAULT_SERVER);
         assert!(account.supports_sync);
-        let _ = std::fs::remove_dir_all(dir);
+        if let Err(error) = std::fs::remove_dir_all(dir) {
+            log::warn!("remove temp settings dir: {error}");
+        }
     }
 }

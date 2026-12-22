@@ -31,6 +31,10 @@ pub struct WelcomeState {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "WindowState is the settings snapshot; each bool is an independent stored flag"
+)]
 pub struct WindowState {
     pub status: String,
     pub status_line: String,
@@ -69,6 +73,11 @@ struct ViewParts {
 }
 
 impl BridgeCore {
+    /// Build the welcome window state from the stored account and the sign-in phase.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the account row cannot be read.
     pub fn welcome_state(&self) -> Result<WelcomeState, Error> {
         let account = self.db.account()?;
         let host = host_label(&account.server_address);
@@ -92,6 +101,11 @@ impl BridgeCore {
         })
     }
 
+    /// Build the settings window snapshot.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the account, live flags, or stored settings cannot be read.
     pub fn window_state(&self, query: &PresentQuery<'_>) -> Result<WindowState, Error> {
         let account = self.db.account()?;
         let parts = self.parts(query.now_unix)?;
@@ -134,6 +148,11 @@ impl BridgeCore {
         })
     }
 
+    /// Build the tray menu, tooltip, and status line.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the account or live facts cannot be read.
     pub fn tray_menu(&self, query: &PresentQuery<'_>) -> Result<TrayMenu, Error> {
         let account = self.db.account()?;
         let parts = self.parts(query.now_unix)?;
@@ -153,6 +172,11 @@ impl BridgeCore {
         })
     }
 
+    /// Plan the next notice and persist the reconciled ledger.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the ledger, facts, or people-added flag cannot be read or stored.
     pub fn peek_notice(&self, query: &PresentQuery<'_>) -> Result<Option<PlannedNotice>, Error> {
         let mut ledger = self.notice_ledger()?;
         let parts = self.parts(query.now_unix)?;
@@ -160,13 +184,10 @@ impl BridgeCore {
         reconcile(&mut ledger, &status);
         self.save_notice_ledger(&ledger)?;
         let names: Vec<&str> = Vec::new();
-        let weekday = parts
-            .facts
-            .last_success_unix
-            .map(|unix| weekday_label(unix, query.utc_offset_seconds, query.locale))
-            .unwrap_or_else(|| {
-                weekday_label(query.now_unix, query.utc_offset_seconds, query.locale)
-            });
+        let weekday = parts.facts.last_success_unix.map_or_else(
+            || weekday_label(query.now_unix, query.utc_offset_seconds, query.locale),
+            |unix| weekday_label(unix, query.utc_offset_seconds, query.locale),
+        );
         let day = local_day(query.now_unix, query.utc_offset_seconds);
         let input = NoticeInput {
             status: &status,
@@ -185,6 +206,11 @@ impl BridgeCore {
         Ok(plan_notice(&input))
     }
 
+    /// Record that a planned notice was shown.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the ledger cannot be read or stored.
     pub fn commit_planned_notice(
         &self,
         kind: NoticeKind,
@@ -196,38 +222,83 @@ impl BridgeCore {
         self.save_notice_ledger(&ledger)
     }
 
+    /// Store the paused flag.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be written.
     pub fn set_paused(&self, paused: bool) -> Result<(), Error> {
         self.db.set_paused(paused)
     }
 
+    /// Store the people-added notification flag.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be written.
     pub fn set_people_added(&self, enabled: bool) -> Result<(), Error> {
         self.db.set_people_added(enabled)
     }
 
+    /// Store the attention notification flag.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be written.
     pub fn set_attention(&self, enabled: bool) -> Result<(), Error> {
         self.db.set_attention(enabled)
     }
 
+    /// Store the automatic-updates flag.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be written.
     pub fn set_updates_auto(&self, enabled: bool) -> Result<(), Error> {
         self.db.set_updates_auto(enabled)
     }
 
+    /// Store the start-at-login flag.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be written.
     pub fn set_start_at_login(&self, enabled: bool) -> Result<(), Error> {
         self.db.set_start_at_login(enabled)
     }
 
+    /// Store the UI locale after mapping it to a catalog language.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be written.
     pub fn set_ui_locale(&self, locale: &str) -> Result<(), Error> {
         self.db.set_ui_locale(normalize_locale(locale))
     }
 
+    /// Read the stored UI locale, if one is set.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be read.
     pub fn stored_locale(&self) -> Result<Option<String>, Error> {
         self.db.ui_locale()
     }
 
+    /// Record that the user deferred the connect step.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the settings row cannot be written.
     pub fn defer_linkedin(&self) -> Result<(), Error> {
         self.db.set_linkedin_deferred(true)
     }
 
+    /// Clear the connector session and the deferred flag.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the account, connector row, or deferred flag cannot be read or written.
     pub fn disconnect_linkedin(&self) -> Result<(), Error> {
         let account = self.db.account()?;
         let (Some(origin), Some(user_id)) = (account.api_origin, account.user_id) else {
@@ -239,12 +310,17 @@ impl BridgeCore {
             &user_id,
             crate::sync::state::LINKEDIN,
         )? {
-            row.session = "not_connected".to_owned();
+            "not_connected".clone_into(&mut row.session);
             crate::sync::state::upsert_connector(&self.db, &row)?;
         }
         self.db.set_linkedin_deferred(false)
     }
 
+    /// Write a diagnostics JSON file into the data directory.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the window state cannot be read or the file cannot be written.
     pub fn export_diagnostics(&self, query: &PresentQuery<'_>) -> Result<PathBuf, Error> {
         let state = self.window_state(query)?;
         let body = serde_json::json!({
@@ -263,6 +339,11 @@ impl BridgeCore {
         Ok(path)
     }
 
+    /// Open a path on the stored Bondery server in the system browser.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the account cannot be read or the browser cannot open.
     pub fn open_stored_url(&self, path: &str) -> Result<(), Error> {
         let account = self.db.account()?;
         let origin = account.server_address.trim_end_matches('/');
@@ -274,6 +355,11 @@ impl BridgeCore {
         (self.open_browser)(&url)
     }
 
+    /// Open the pending sign-in URL, if sign-in is waiting.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the browser cannot open.
     pub fn open_sign_in_url(&self) -> Result<(), Error> {
         let SignInPhase::Waiting { url, .. } = self.sign_in_phase() else {
             return Ok(());
@@ -289,7 +375,7 @@ impl BridgeCore {
         let live = self
             .live
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .clone();
         let facts = load_facts(&self.db, &live, now)?;
         let projection = project_status(&facts);
@@ -316,7 +402,7 @@ impl BridgeCore {
 }
 
 impl PresentQuery<'_> {
-    fn platform_name(&self) -> &'static str {
+    const fn platform_name(&self) -> &'static str {
         match self.platform {
             MenuPlatform::Macos => "macos",
             MenuPlatform::Windows => "windows",
@@ -360,7 +446,7 @@ fn next_sync_clock(parts: &ViewParts, query: &PresentQuery<'_>) -> Option<String
     Some(format_clock(at, query.utc_offset_seconds))
 }
 
-fn next_allowed_passed(next_allowed_at: Option<i64>, now: i64) -> bool {
+const fn next_allowed_passed(next_allowed_at: Option<i64>, now: i64) -> bool {
     match next_allowed_at {
         None => true,
         Some(at) => now >= at,
@@ -404,6 +490,7 @@ fn host_label(address: &str) -> String {
     crate::error::host_of(&with_scheme)
 }
 
+#[must_use]
 pub fn is_default_server(address: &str) -> bool {
     let host = host_label(address);
     host == "usebondery.com" || address.trim_end_matches('/') == DEFAULT_SERVER

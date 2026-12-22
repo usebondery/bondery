@@ -31,7 +31,8 @@ pub enum MenuAction {
 }
 
 impl MenuAction {
-    pub fn id(self) -> &'static str {
+    #[must_use]
+    pub const fn id(self) -> &'static str {
         match self {
             Self::SignIn => "sign_in",
             Self::ConnectLinkedIn => "connect_linkedin",
@@ -50,6 +51,7 @@ impl MenuAction {
         }
     }
 
+    #[must_use]
     pub fn parse(id: &str) -> Option<Self> {
         Some(match id {
             "sign_in" => Self::SignIn,
@@ -105,6 +107,7 @@ pub struct MenuContext<'a> {
     pub watching_line: bool,
 }
 
+#[must_use]
 pub fn build_menu(ctx: &MenuContext<'_>) -> Vec<MenuItem> {
     if ctx.projection.status_code() == "signed_out" {
         return signed_out_menu(ctx);
@@ -112,12 +115,12 @@ pub fn build_menu(ctx: &MenuContext<'_>) -> Vec<MenuItem> {
     signed_in_menu(ctx)
 }
 
+#[must_use]
 pub fn status_line(ctx: &MenuContext<'_>) -> String {
     let code = line_code(ctx);
-    let when = ctx
-        .last_success_unix
-        .map(|unix| format_when(unix, ctx.now_unix, ctx.utc_offset_seconds, ctx.locale))
-        .unwrap_or_default();
+    let when = ctx.last_success_unix.map_or_else(String::new, |unix| {
+        format_when(unix, ctx.now_unix, ctx.utc_offset_seconds, ctx.locale)
+    });
     let count = ctx.added_count.to_string();
     translate(
         ctx.locale,
@@ -132,6 +135,7 @@ pub fn status_line(ctx: &MenuContext<'_>) -> String {
     )
 }
 
+#[must_use]
 pub fn tooltip(ctx: &MenuContext<'_>) -> String {
     let line = if ctx.projection.status_code() == "signed_out" {
         translate(ctx.locale, "Tray.NotSignedIn", &[])
@@ -141,6 +145,7 @@ pub fn tooltip(ctx: &MenuContext<'_>) -> String {
     translate(ctx.locale, "Tray.Tooltip", &[("line", &line)])
 }
 
+#[must_use]
 pub fn menu_labels(items: &[MenuItem]) -> String {
     items
         .iter()
@@ -152,9 +157,7 @@ pub fn menu_labels(items: &[MenuItem]) -> String {
                 accelerator,
                 ..
             } => {
-                let accel = accelerator
-                    .map(|value| format!(" [{value}]"))
-                    .unwrap_or_default();
+                let accel = accelerator.map_or_else(String::new, |value| format!(" [{value}]"));
                 if *enabled {
                     format!("{label}{accel}")
                 } else {
@@ -199,8 +202,6 @@ fn line_code(ctx: &MenuContext<'_>) -> &'static str {
             "server_unreachable" => "server_unreachable",
             "synced_elsewhere" => "synced_elsewhere",
             "watching" => "watching",
-            "ok" => "ok",
-            "stale" => "ok",
             _ => "ok",
         }
     }
@@ -334,11 +335,11 @@ fn primary_action(status: &str) -> Option<(MenuAction, &'static str)> {
 }
 
 /// Sync now is shown only when the projection allows a run and `nextAllowedAt` has passed.
-fn sync_now_allowed(ctx: &MenuContext<'_>) -> bool {
+const fn sync_now_allowed(ctx: &MenuContext<'_>) -> bool {
     ctx.projection.show_sync_now && next_allowed_passed(ctx.next_allowed_at, ctx.now_unix)
 }
 
-fn next_allowed_passed(next_allowed_at: Option<i64>, now: i64) -> bool {
+const fn next_allowed_passed(next_allowed_at: Option<i64>, now: i64) -> bool {
     match next_allowed_at {
         None => true,
         Some(at) => now >= at,
@@ -374,7 +375,7 @@ fn push_quit(items: &mut Vec<MenuItem>, ctx: &MenuContext<'_>) {
             Some(QUIT_ACCELERATOR),
         ),
         MenuPlatform::Windows => {
-            push_action(items, MenuAction::Quit, text(ctx, "Tray.Exit"), true, None)
+            push_action(items, MenuAction::Quit, text(ctx, "Tray.Exit"), true, None);
         }
     }
 }
@@ -536,7 +537,11 @@ mod tests {
                     MenuPlatform::Macos => "macos",
                     MenuPlatform::Windows => "windows",
                 };
-                out.push_str(&format!("# {status} {name}\n"));
+                out.push_str("# ");
+                out.push_str(status);
+                out.push(' ');
+                out.push_str(name);
+                out.push('\n');
                 out.push_str(&render(status, platform, Some(NEXT_PAST), None));
                 out.push_str("\n\n");
             }

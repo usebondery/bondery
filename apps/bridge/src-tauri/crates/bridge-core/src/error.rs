@@ -5,6 +5,10 @@ use std::error::Error as StdError;
 /// Display text for sign-in and discovery is the product copy.
 /// Other variants stay short and never include a token.
 #[derive(Debug, thiserror::Error)]
+#[expect(
+    clippy::error_impl_error,
+    reason = "the crate exports one error type, and callers already import bridge_core::Error"
+)]
 pub enum Error {
     #[error("Can't reach {host}. Check the address and your internet connection.")]
     Unreachable { host: String },
@@ -79,11 +83,13 @@ pub enum Error {
 }
 
 impl Error {
-    pub fn is_app_too_old(&self) -> bool {
+    #[must_use]
+    pub const fn is_app_too_old(&self) -> bool {
         matches!(self, Self::AppTooOld { .. })
     }
 
-    pub fn code(&self) -> &'static str {
+    #[must_use]
+    pub const fn code(&self) -> &'static str {
         match self {
             Self::Unreachable { .. } => "unreachable",
             Self::NotBondery { .. } | Self::BadManifest { .. } => "not_bondery",
@@ -104,7 +110,8 @@ impl Error {
         }
     }
 
-    pub fn host(&self) -> Option<&str> {
+    #[must_use]
+    pub const fn host(&self) -> Option<&str> {
         match self {
             Self::Unreachable { host }
             | Self::NotBondery { host }

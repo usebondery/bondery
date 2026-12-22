@@ -1,25 +1,30 @@
+use std::env;
+use std::fmt::Write as _;
 use std::fs;
+use std::io;
 use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn main() {
-    let manifest_dir =
-        PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR")?);
     let schema_dir = manifest_dir.join("../../schemas");
     println!("cargo:rerun-if-changed={}", schema_dir.display());
 
     let mut files: Vec<_> = fs::read_dir(&schema_dir)
-        .unwrap_or_else(|error| panic!("read {}: {error}", schema_dir.display()))
-        .map(|entry| entry.unwrap_or_else(|error| panic!("read schema entry: {error}")))
-        .map(|entry| entry.path())
-        .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("json"))
-        .collect();
+        .map_err(|error| io::Error::other(format!("read {}: {error}", schema_dir.display())))?
+        .map(|entry| {
+            entry
+                .map(|entry| entry.path())
+                .map_err(|error| io::Error::other(format!("read schema entry: {error}")))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    files.retain(|path| path.extension().and_then(|ext| ext.to_str()) == Some("json"));
     files.sort();
 
-    let out_dir = PathBuf::from(std::env::var("OUT_DIR").expect("OUT_DIR"));
+    let out_dir = PathBuf::from(env::var("OUT_DIR")?);
     let prepared_dir = out_dir.join("prepared-schemas");
-    fs::create_dir_all(&prepared_dir).expect("create prepared schema dir");
+    fs::create_dir_all(&prepared_dir)?;
 
     let mut modules = String::new();
     let mut tests = String::new();
@@ -27,39 +32,39 @@ fn main() {
         let stem = path
             .file_stem()
             .and_then(|name| name.to_str())
-            .unwrap_or_else(|| panic!("schema file name"));
+            .ok_or_else(|| io::Error::other("schema file name"))?;
         let mod_name = stem.replace('-', "_");
         let type_name = pascal(stem);
         println!("cargo:rerun-if-changed={}", path.display());
 
         let schema_path = if needs_prepare(stem) {
             let prepared = prepared_dir.join(format!("{stem}.json"));
-            let text =
-                fs::read_to_string(path).unwrap_or_else(|error| panic!("read {stem}: {error}"));
-            let mut value: Value =
-                serde_json::from_str(&text).unwrap_or_else(|error| panic!("parse {stem}: {error}"));
+            let text = fs::read_to_string(path)
+                .map_err(|error| io::Error::other(format!("read {stem}: {error}")))?;
+            let mut value: Value = serde_json::from_str(&text)
+                .map_err(|error| io::Error::other(format!("parse {stem}: {error}")))?;
             prepare_schema(&mut value, Some(&type_name), true);
-            fs::write(
-                &prepared,
-                serde_json::to_string(&value).expect("write schema"),
-            )
-            .unwrap_or_else(|error| panic!("write {stem}: {error}"));
+            fs::write(&prepared, serde_json::to_string(&value)?)
+                .map_err(|error| io::Error::other(format!("write {stem}: {error}")))?;
             prepared
         } else {
             path.clone()
         };
 
-        modules.push_str(&format!(
-            "pub mod {mod_name} {{\n    typify::import_types!(schema = \"{}\");\n}}\n",
+        writeln!(
+            modules,
+            "pub mod {mod_name} {{\n    typify::import_types!(schema = \"{}\");\n}}",
             schema_path.display()
-        ));
-        tests.push_str(&format!(
-            "#[test]\nfn round_trip_{mod_name}() {{\n    round_trip::<crate::schemas::{mod_name}::{type_name}>(\"{stem}.json\");\n}}\n"
-        ));
+        )?;
+        writeln!(
+            tests,
+            "#[test]\nfn round_trip_{mod_name}() {{\n    round_trip::<crate::schemas::{mod_name}::{type_name}>(\"{stem}.json\");\n}}"
+        )?;
     }
 
-    fs::write(out_dir.join("schemas.rs"), modules).expect("write schemas.rs");
-    fs::write(out_dir.join("round_trip_tests.rs"), tests).expect("write round_trip_tests.rs");
+    fs::write(out_dir.join("schemas.rs"), modules)?;
+    fs::write(out_dir.join("round_trip_tests.rs"), tests)?;
+    Ok(())
 }
 
 fn needs_prepare(stem: &str) -> bool {
@@ -157,10 +162,11 @@ fn pascal(kebab: &str) -> String {
         .filter(|part| !part.is_empty())
         .map(|part| {
             let mut chars = part.chars();
-            match chars.next() {
-                None => String::new(),
-                Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
-            }
+            chars.next().map_or_else(String::new, |first| {
+                let mut titled = first.to_uppercase().collect::<String>();
+                titled.push_str(chars.as_str());
+                titled
+            })
         })
         .collect()
 }

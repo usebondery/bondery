@@ -37,16 +37,24 @@ fn command_builder() -> Builder<tauri::Wry> {
     ])
 }
 
+/// Start the Tauri application.
+///
+/// A failure to export bindings, open the core, or build the app is logged, and `run` returns.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
+#[expect(
+    clippy::large_stack_frames,
+    reason = "tauri::generate_context! builds the invoke handler on the stack"
+)]
 pub fn run() {
     let builder = command_builder();
 
     #[cfg(debug_assertions)]
-    builder
-        .export(Typescript::default(), "../src/lib/bindings.ts")
-        .expect("export TypeScript bindings");
+    if let Err(error) = builder.export(Typescript::default(), "../src/lib/bindings.ts") {
+        log::error!("export TypeScript bindings: {error}");
+        return;
+    }
 
-    let app = tauri::Builder::default()
+    let app = match tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             shell::focus_for_launch(app);
         }))
@@ -63,7 +71,10 @@ pub fn run() {
                 handle
                     .opener()
                     .open_url(url, None::<&str>)
-                    .map_err(|_| bridge_core::Error::Browser)
+                    .map_err(|error| {
+                        log::error!("open browser: {error}");
+                        bridge_core::Error::Browser
+                    })
             });
             let core = BridgeCore::open(
                 &app.path().app_data_dir()?,
@@ -77,8 +88,7 @@ pub fn run() {
             .map_err(|error| -> Box<dyn std::error::Error> { error.to_string().into() })?;
             let signed_out = core
                 .status()
-                .map(|status| status.status_code() == "signed_out")
-                .unwrap_or(true);
+                .map_or(true, |status| status.status_code() == "signed_out");
             app.manage(Arc::new(core));
             #[cfg(target_os = "macos")]
             app.handle()
@@ -93,7 +103,13 @@ pub fn run() {
         })
         .invoke_handler(builder.invoke_handler())
         .build(tauri::generate_context!())
-        .expect("error while running Bondery Bridge");
+    {
+        Ok(app) => app,
+        Err(error) => {
+            log::error!("build Bondery Bridge: {error}");
+            return;
+        }
+    };
 
     app.run(|app_handle, event| {
         #[cfg(target_os = "macos")]

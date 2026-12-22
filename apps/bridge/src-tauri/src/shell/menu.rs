@@ -1,4 +1,4 @@
-use bridge_core::{MenuAction, MenuItem};
+use bridge_core::MenuItem;
 use tauri::menu::{Menu, MenuItem as TauriItem, PredefinedMenuItem};
 use tauri::AppHandle;
 
@@ -15,10 +15,8 @@ pub fn render(app: &AppHandle, items: &[MenuItem]) -> tauri::Result<Menu<tauri::
                 enabled,
                 accelerator,
             } => {
-                let id = action
-                    .map(MenuAction::id)
-                    .map(str::to_owned)
-                    .unwrap_or_else(|| format!("label-{index}"));
+                let id =
+                    action.map_or_else(|| format!("label-{index}"), |value| value.id().to_owned());
                 let entry = TauriItem::with_id(app, id, label, *enabled, *accelerator)?;
                 menu.append(&entry)?;
             }

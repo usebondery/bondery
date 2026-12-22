@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Connector this run belongs to",
+  "enum": ["linkedin"],
+  "title": "BridgeConnector",
+  "type": "string"
+}

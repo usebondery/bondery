@@ -10,13 +10,19 @@
           "minLength": 1,
           "type": "string"
         },
+        "publicIdentifier": {
+          "description": "LinkedIn public handle of the signed-in member",
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
         "status": {
           "const": "signed_in",
           "description": "A member is signed in",
           "type": "string"
         }
       },
-      "required": ["displayName", "status"],
+      "required": ["displayName", "publicIdentifier", "status"],
       "type": "object"
     },
     {

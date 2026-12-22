@@ -23,7 +23,9 @@ pub async fn spawn(handler: impl Fn(&str, &str) -> TestReply + Send + Sync + 'st
             };
             let handler = Arc::clone(&handler);
             tokio::spawn(async move {
-                let _ = answer(stream, handler).await;
+                if let Err(error) = answer(stream, handler).await {
+                    log::warn!("test http: {error}");
+                }
             });
         }
     });
@@ -60,7 +62,9 @@ async fn answer(mut stream: tokio::net::TcpStream, handler: Handler) -> std::io:
         reply.body.len()
     );
     if let Some(location) = &reply.location {
-        head.push_str(&format!("location: {location}\r\n"));
+        head.push_str("location: ");
+        head.push_str(location);
+        head.push_str("\r\n");
     }
     if !reply.body.is_empty() {
         head.push_str("content-type: application/json\r\n");

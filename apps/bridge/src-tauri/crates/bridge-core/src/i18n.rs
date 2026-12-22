@@ -178,8 +178,7 @@ fn catalogs() -> &'static HashMap<&'static str, Value> {
         LOCALES
             .iter()
             .map(|(code, text)| {
-                let value = serde_json::from_str(text)
-                    .unwrap_or_else(|error| panic!("Bridge catalog {code}: {error}"));
+                let value = serde_json::from_str(text).unwrap_or(Value::Null);
                 (*code, value)
             })
             .collect()
@@ -187,16 +186,17 @@ fn catalogs() -> &'static HashMap<&'static str, Value> {
 }
 
 /// Map a system tag such as `de-DE` to a catalog language code.
+#[must_use]
 pub fn normalize_locale(raw: &str) -> &'static str {
     let primary = raw.split(['-', '_']).next().unwrap_or("en");
     LOCALES
         .iter()
         .find(|(code, _)| *code == primary)
-        .map(|(code, _)| *code)
-        .unwrap_or("en")
+        .map_or("en", |(code, _)| *code)
 }
 
 /// Read one catalog string and replace `{name}` tokens.
+#[must_use]
 pub fn translate(locale: &str, key: &str, vars: &[(&str, &str)]) -> String {
     let template = lookup(normalize_locale(locale), key)
         .or_else(|| lookup("en", key))
@@ -215,14 +215,13 @@ fn lookup(locale: &str, key: &str) -> Option<String> {
 fn interpolate(template: &str, vars: &[(&str, &str)]) -> String {
     let mut out = String::new();
     let mut rest = template;
-    while let Some(start) = rest.find('{') {
-        out.push_str(&rest[..start]);
-        let after = &rest[start + '{'.len_utf8()..];
-        let Some(end) = after.find('}') else {
-            out.push_str(&rest[start..]);
+    while let Some((before, after_brace)) = rest.split_once('{') {
+        out.push_str(before);
+        let Some((name, after)) = after_brace.split_once('}') else {
+            out.push('{');
+            out.push_str(after_brace);
             return out;
         };
-        let name = &after[..end];
         if let Some((_, value)) = vars.iter().find(|(key, _)| *key == name) {
             out.push_str(value);
         } else {
@@ -230,7 +229,7 @@ fn interpolate(template: &str, vars: &[(&str, &str)]) -> String {
             out.push_str(name);
             out.push('}');
         }
-        rest = &after[end + '}'.len_utf8()..];
+        rest = after;
     }
     out.push_str(rest);
     out

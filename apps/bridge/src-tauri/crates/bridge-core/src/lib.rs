@@ -26,7 +26,13 @@ pub use shell::{
 pub use sync::state::{project_status, NotifyPlan, StatusProjection, TrayIcon};
 
 pub mod schemas {
-    #![allow(clippy::all, dead_code, unused_imports)]
+    // typify::import_types! emits empty enums for schemas with no values, plus
+    // unused helpers. The generated items cannot carry a local expect.
+    #![expect(
+        clippy::empty_enums,
+        dead_code,
+        reason = "typify::import_types! generates these items from the Bridge JSON Schema files"
+    )]
     include!(concat!(env!("OUT_DIR"), "/schemas.rs"));
 }
 
@@ -52,6 +58,8 @@ mod round_trip {
         assert_eq!(canonical(&original), canonical(&back), "{file}");
     }
 
+    const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_992.0;
+
     fn canonical(value: &serde_json::Value) -> serde_json::Value {
         match value {
             serde_json::Value::Number(number) => {
@@ -75,10 +83,17 @@ mod round_trip {
         let Some(value) = number.as_f64() else {
             return number.clone();
         };
-        if value.fract() == 0.0 && value.abs() < (1u64 << 53) as f64 {
-            return serde_json::Number::from(value as i64);
+        if value.fract() == 0.0 && value.abs() < MAX_SAFE_INTEGER {
+            if let Some(integer) = json_integer(value) {
+                return integer;
+            }
         }
         number.clone()
+    }
+
+    fn json_integer(value: f64) -> Option<serde_json::Number> {
+        let text = format!("{value:.0}");
+        text.parse::<i64>().ok().map(serde_json::Number::from)
     }
 
     include!(concat!(env!("OUT_DIR"), "/round_trip_tests.rs"));

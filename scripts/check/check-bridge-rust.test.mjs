@@ -5,15 +5,34 @@ import { clippyPlan } from "./check-bridge-rust.mjs";
 
 const WEBKIT_HEADER = /webkit2gtk-4\.1/;
 const SHELL_CRATE = /shell crate/;
+const WORKSPACE_CLIPPY = [
+  "clippy",
+  "--workspace",
+  "--all-targets",
+  "--all-features",
+  "--",
+  "-D",
+  "warnings",
+];
+const CORE_CLIPPY = [
+  "clippy",
+  "-p",
+  "bridge-core",
+  "--all-targets",
+  "--all-features",
+  "--",
+  "-D",
+  "warnings",
+];
 
 describe("clippyPlan", () => {
-  it("runs clippy when WebKitGTK is present", () => {
-    assert.deepEqual(clippyPlan(true), { reason: null, run: true });
+  it("runs workspace clippy when WebKitGTK is present", () => {
+    assert.deepEqual(clippyPlan(true), { args: WORKSPACE_CLIPPY, reason: null });
   });
 
-  it("skips clippy on the shell crate and says why", () => {
+  it("runs bridge-core clippy and says the shell crate was skipped", () => {
     const plan = clippyPlan(false);
-    assert.equal(plan.run, false);
+    assert.deepEqual(plan.args, CORE_CLIPPY);
     assert.match(plan.reason ?? "", WEBKIT_HEADER);
     assert.match(plan.reason ?? "", SHELL_CRATE);
   });
