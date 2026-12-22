@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-14
+last_updated: 2026-12-22
 ---
 
 ## [Unreleased]
@@ -92,7 +92,8 @@ last_updated: 2026-12-14
 - Contributors: the Rolldown pin now matches the range Vite 8.4 needs. After the security update moved Vite, the Chrome extension build stopped on a missing Rolldown option, and the release candidate had no extension ZIP.
 - Contributors: the pre-commit hook now formats files before it copies the agent mirrors. Before, a commit could hold a formatted `.agents` file and a stale `.claude` copy, and `check:agent-files` failed in CI.
 - Contributors: each production tag now builds the OpenAI plugin ZIP, checks it against the committed plugin folder, and attaches it to the GitHub release. A human still submits it in the OpenAI portal. A failed ZIP job never blocks the deploy. A release candidate builds the ZIP as an artifact only. The ZIP is deterministic and carries release notes taken from the plugin entries (`MCP:` and `Plugins:`) of the changelog. `pnpm run pack:openai-plugin` no longer rewrites the committed plugin folders, and the Claude plugin workflow shares its folder comparison with the new job (`scripts/release/plugin-diff.mjs`).
+- Contributors: the repo keeps five GitHub labels (`🐛 bug`, `💡 feature request`, `❓ needs info`, `🔁 duplicate` and `dependencies`). GitHub's nine default labels are gone, and Dependabot sets `dependencies` only. The `bondery-github-issues` skill says why.
 
 ### 📦 Dependencies
 
-- Security: 14 packages are updated to their patched versions, among them `hono`, `@modelcontextprotocol/sdk`, `body-parser`, `cross-spawn` and `dompurify`.
+- Security: 16 packages are updated to their patched versions, among them `hono`, `@modelcontextprotocol/sdk`, `body-parser`, `cross-spawn`, `dompurify`, `ip-address` and `semver`.
