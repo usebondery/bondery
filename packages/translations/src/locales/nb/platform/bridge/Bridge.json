@@ -94,26 +94,26 @@
       "ExportDone": "Diagnostikken er lagret.",
       "ExportFailed": "Bondery Bridge kunne ikke lagre diagnostikkfilen.",
       "ExportHelp": "Filen inneholder feilsøkingsdetaljer til brukerstøtte. Den har ingen innloggingshemmeligheter.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Fjern alle data",
+      "Uninstall": "Avinstaller Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Avbryt",
       "DisconnectAction": "Koble fra",
       "DisconnectBody": "Bondery Bridge slutter å legge til forbindelser og logger ut av LinkedIn på denne datamaskinen. Personer som allerede er lagt til, blir værende i Bondery.",
       "DisconnectTitle": "Koble fra LinkedIn?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Fjern og avslutt",
+      "RemoveBody": "Dette logger deg ut, kobler fra LinkedIn, sletter alt Bondery Bridge har lagret på denne maskinen, og avslutter. Personer som allerede er lagt til, blir i Bondery.",
+      "RemoveTitle": "Fjerne alle Bondery Bridge-data?",
       "ServerAction": "Logg ut og fortsett",
       "ServerBody": "For å bruke en annen server logger Bondery Bridge ut først. LinkedIn forblir tilkoblet.",
       "ServerTitle": "Logg ut av {host}?",
       "SignOutAction": "Logg ut",
       "SignOutBody": "Synkroniseringen stopper til du logger inn igjen. LinkedIn forblir tilkoblet.",
       "SignOutTitle": "Logg ut av Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Avinstaller",
+      "UninstallBody": "Dette logger deg ut av Bondery, kobler fra LinkedIn på denne maskinen og sletter alt Bondery Bridge har lagret her. Personer den allerede har lagt til, blir i Bondery.",
+      "UninstallTitle": "Avinstallere Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Varsler er slått av for Bondery Bridge i Systeminnstillinger.",

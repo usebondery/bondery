@@ -94,26 +94,26 @@
       "ExportDone": "Τα διαγνωστικά αποθηκεύτηκαν.",
       "ExportFailed": "Το Bondery Bridge δεν μπόρεσε να αποθηκεύσει το αρχείο διαγνωστικών.",
       "ExportHelp": "Το αρχείο έχει λεπτομέρειες αποσφαλμάτωσης για την υποστήριξη. Δεν έχει μυστικά σύνδεσης.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Αφαίρεση όλων των δεδομένων",
+      "Uninstall": "Απεγκατάσταση του Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Ακύρωση",
       "DisconnectAction": "Αποσύνδεση",
       "DisconnectBody": "Το Bondery Bridge σταματά να προσθέτει επαφές και αποσυνδέεται από το LinkedIn σε αυτόν τον υπολογιστή. Τα άτομα που έχει ήδη προσθέσει μένουν στο Bondery.",
       "DisconnectTitle": "Αποσύνδεση του LinkedIn;",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Αφαίρεση και έξοδος",
+      "RemoveBody": "Αυτό σε αποσυνδέει, αποσυνδέει το LinkedIn, διαγράφει ό,τι έχει αποθηκεύσει το Bondery Bridge σε αυτόν τον υπολογιστή και κλείνει. Τα άτομα που έχουν ήδη προστεθεί μένουν στο Bondery.",
+      "RemoveTitle": "Αφαίρεση όλων των δεδομένων του Bondery Bridge;",
       "ServerAction": "Αποσύνδεση και συνέχεια",
       "ServerBody": "Για άλλον διακομιστή, το Bondery Bridge σε αποσυνδέει πρώτα. Το LinkedIn μένει συνδεδεμένο.",
       "ServerTitle": "Αποσύνδεση από το {host};",
       "SignOutAction": "Αποσύνδεση",
       "SignOutBody": "Ο συγχρονισμός σταματά μέχρι να συνδεθείς ξανά. Το LinkedIn μένει συνδεδεμένο.",
       "SignOutTitle": "Αποσύνδεση από το Bondery;",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Απεγκατάσταση",
+      "UninstallBody": "Αυτό σε αποσυνδέει από το Bondery, αποσυνδέει το LinkedIn σε αυτόν τον υπολογιστή και διαγράφει ό,τι έχει αποθηκεύσει εδώ το Bondery Bridge. Τα άτομα που έχει ήδη προσθέσει μένουν στο Bondery.",
+      "UninstallTitle": "Απεγκατάσταση του Bondery Bridge;"
     },
     "General": {
       "NotificationsOff": "Οι ειδοποιήσεις για το Bondery Bridge είναι κλειστές στις Ρυθμίσεις συστήματος.",

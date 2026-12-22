@@ -2,7 +2,7 @@
 title: "Architecture"
 description: How the Turborepo monorepo fits together. Find the app and package boundaries, the dependency graph, and where the shared types and env live.
 icon: Stack2
-last_updated: 2026-11-04
+last_updated: 2026-12-22
 ---
 
 <BonderyRepo />
@@ -15,7 +15,7 @@ The monorepo uses [Turborepo](https://turbo.build/repo) and npm workspaces. Apps
 |---|---|
 | **Postgres** | Source of truth for all user data (`packages/db`, Prisma) |
 | **Fastify API** | Better Auth, business logic, list/search endpoints, imports, mobile sync (push/pull/bootstrap) |
-| **Clients** | Webapp, mobile, and Chrome extension — OAuth sessions via Better Auth on the API; app data via the API |
+| **Clients** | Webapp, mobile, Chrome extension, and Bondery Bridge. OAuth sessions via Better Auth on the API. App data via the API. |
 
 [Better Auth](https://www.better-auth.com/) runs on the API (`/auth/*`). Clients obtain session cookies or bearer tokens and attach them to API requests. The API uses Prisma (`@bondery/db`) to read and write Postgres — authorization is enforced in application code, not database RLS.
 
@@ -133,6 +133,28 @@ Saves contacts from social networks while browsing.
 | Authentication | Better Auth OAuth via `chrome.identity` (API as authorization server) |
 | Data | Fastify API (contact create/update, redirect endpoint) |
 | Supported sites | LinkedIn, Facebook, Instagram |
+
+---
+
+### Desktop Bridge
+
+**Source:** [`apps/bridge`](https://github.com/usebondery/bondery/tree/main/apps/bridge) · **Local dev:** `pnpm --filter @bondery/bridge dev` on macOS or Windows
+
+Tray app that adds new LinkedIn connections once a day. See [Local development setup](local-setup.mdx) for the WSL2 note.
+
+| Concern | Technology |
+|---|---|
+| Shell | Tauri 2, Vite, React 19, Mantine 9 |
+| Core | `bridge-core` crate. No Tauri dependency. |
+| Connector | `@bondery/connectors` IIFE injected into a LinkedIn webview |
+| Authentication | Native public client `bondery-bridge`, loopback PKCE |
+| Local state | SQLite. Refresh token in the OS keychain. |
+
+Trust boundaries:
+
+- The Rust core owns secrets and every Bondery API call.
+- The LinkedIn webview runs only the injected bundle. It talks to Rust through `connector_reply`.
+- UI webviews call typed Tauri commands. They make no network calls.
 
 ---
 

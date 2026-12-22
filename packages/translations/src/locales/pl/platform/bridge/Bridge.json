@@ -94,26 +94,26 @@
       "ExportDone": "Diagnostyka zapisana.",
       "ExportFailed": "Bondery Bridge nie zapisał pliku diagnostyki.",
       "ExportHelp": "Plik zawiera szczegóły techniczne dla pomocy. Nie zawiera tajemnic logowania.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Usunąć wszystkie dane",
+      "Uninstall": "Odinstalować Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Anulować",
       "DisconnectAction": "Odłączyć",
       "DisconnectBody": "Bondery Bridge przestaje dodawać kontakty. Wylogowuje LinkedIn na tym komputerze. Osoby już dodane zostają w Bondery.",
       "DisconnectTitle": "Odłączyć LinkedIn?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Usunąć i zakończyć",
+      "RemoveBody": "To wylogowuje, odłącza LinkedIn, usuwa wszystko, co Bondery Bridge zapisał na tym komputerze, i kończy działanie. Osoby już dodane zostają w Bondery.",
+      "RemoveTitle": "Usunąć wszystkie dane Bondery Bridge?",
       "ServerAction": "Wylogować się i kontynuować",
       "ServerBody": "Aby użyć innego serwera, Bondery Bridge najpierw wylogowuje z konta. LinkedIn zostaje połączony.",
       "ServerTitle": "Wylogować się z {host}?",
       "SignOutAction": "Wylogować się",
       "SignOutBody": "Synchronizacja zatrzymuje się, dopóki nie zalogujesz się ponownie. LinkedIn zostaje połączony.",
       "SignOutTitle": "Wylogować się z Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Odinstalować",
+      "UninstallBody": "To wylogowuje z Bondery, odłącza LinkedIn na tym komputerze i usuwa wszystko, co Bondery Bridge tutaj zapisał. Osoby, które już dodał, zostają w Bondery.",
+      "UninstallTitle": "Odinstalować Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Powiadomienia dla Bondery Bridge są wyłączone w Ustawieniach systemowych.",

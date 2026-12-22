@@ -94,26 +94,26 @@
       "ExportDone": "Diagnostika ir saglabāta.",
       "ExportFailed": "Bondery Bridge nevarēja saglabāt diagnostikas failu.",
       "ExportHelp": "Failā ir atkļūšošanas informācija atbalstam. Tajā nav pierakstīšanās noslēpumu.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Noņemt visus datus",
+      "Uninstall": "Atinstalēt Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Atcelt",
       "DisconnectAction": "Atvienot",
       "DisconnectBody": "Bondery Bridge vairs nepievieno kontaktus un izrakstās no LinkedIn šajā datorā. Personas, ko tas jau pievienoja, paliek Bondery.",
       "DisconnectTitle": "Atvienot LinkedIn?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Noņemt un iziet",
+      "RemoveBody": "Tas tevi izraksta, atvieno LinkedIn, izdzēš visu, ko Bondery Bridge saglabāja šajā datorā, un iziet. Jau pievienotie cilvēki paliek Bondery.",
+      "RemoveTitle": "Noņemt visus Bondery Bridge datus?",
       "ServerAction": "Izrakstīties un turpināt",
       "ServerBody": "Lai izmantotu citu serveri, Bondery Bridge tevi vispirms izraksta. LinkedIn paliek savienots.",
       "ServerTitle": "Izrakstīties no servera {host}?",
       "SignOutAction": "Izrakstīties",
       "SignOutBody": "Sinhronizācija apstājas, līdz pieraksties vēlreiz. LinkedIn paliek savienots.",
       "SignOutTitle": "Izrakstīties no Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Atinstalēt",
+      "UninstallBody": "Tas tevi izraksta no Bondery, atvieno LinkedIn šajā datorā un izdzēš visu, ko Bondery Bridge šeit saglabāja. Cilvēki, kurus tas jau pievienoja, paliek Bondery.",
+      "UninstallTitle": "Atinstalēt Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Paziņojumi lietotnei Bondery Bridge ir izslēgti sistēmas iestatījumos.",

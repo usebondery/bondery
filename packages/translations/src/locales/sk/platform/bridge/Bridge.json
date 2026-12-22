@@ -94,26 +94,26 @@
       "ExportDone": "Diagnostika uložená.",
       "ExportFailed": "Bondery Bridge neuložil súbor diagnostiky.",
       "ExportHelp": "Súbor obsahuje technické údaje pre podporu. Neobsahuje tajné údaje na prihlásenie.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Odstrániť všetky údaje",
+      "Uninstall": "Odinštalovať Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Zrušiť",
       "DisconnectAction": "Odpojiť",
       "DisconnectBody": "Bondery Bridge prestane pridávať spojenia. Odhlási LinkedIn na tomto počítači. Už pridané osoby zostávajú v Bondery.",
       "DisconnectTitle": "Odpojiť LinkedIn?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Odstrániť a ukončiť",
+      "RemoveBody": "Týmto sa odhlásite, odpojíte LinkedIn, vymažete všetko, čo Bondery Bridge uložil na tomto počítači, a aplikácia sa ukončí. Už pridané osoby zostanú v Bondery.",
+      "RemoveTitle": "Odstrániť všetky údaje Bondery Bridge?",
       "ServerAction": "Odhlásiť sa a pokračovať",
       "ServerBody": "Pre iný server sa Bondery Bridge najprv odhlási. LinkedIn zostane pripojený.",
       "ServerTitle": "Odhlásiť sa z {host}?",
       "SignOutAction": "Odhlásiť sa",
       "SignOutBody": "Synchronizácia sa zastaví, kým sa znova neprihlásite. LinkedIn zostane pripojený.",
       "SignOutTitle": "Odhlásiť sa z Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Odinštalovať",
+      "UninstallBody": "Týmto sa odhlásite z Bondery, odpojíte LinkedIn na tomto počítači a vymažete všetko, čo Bondery Bridge tu uložil. Osoby, ktoré už pridal, zostanú v Bondery.",
+      "UninstallTitle": "Odinštalovať Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Oznámenia pre Bondery Bridge sú vypnuté v Systémových nastaveniach.",

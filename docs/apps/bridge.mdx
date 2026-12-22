@@ -1,0 +1,148 @@
+---
+title: "Bondery Bridge"
+description: Tray app for Mac and Windows that adds new LinkedIn connections to Bondery once a day. Install it, sign in, connect LinkedIn, then pause or uninstall.
+icon: DeviceDesktop
+last_updated: 2026-12-22
+---
+
+Bondery Bridge lives on your computer. Once a day it looks at LinkedIn for people you recently connected with, then adds them to Bondery. Your computer needs to be on. Chrome does not.
+
+This version does not check for updates. macOS and Windows builds are unsigned.
+
+## What it does
+
+After you connect LinkedIn, Bondery Bridge watches for new connections. It does not import the people you already know. To bring those in, use a [LinkedIn export](../bondery/import.mdx).
+
+| It reads | It never does |
+|---|---|
+| Your list of connections, to spot new ones | Read your messages or your feed |
+| Each new connection's profile: job, education, location, and photo | Post, like, or send invitations |
+| | Keep your LinkedIn password |
+
+It runs once a day, overnight or when your computer wakes up. It fills in at most 25 profiles per run, at a slow pace. LinkedIn's rules do not allow automated tools. Bondery Bridge stays slow and stops at LinkedIn's first warning. Even so, LinkedIn could limit your account.
+
+LinkedIn may email you about a new sign-in. That email is from Bondery Bridge.
+
+## Install on a Mac
+
+1. Download the Mac installer when a download is offered in **Settings → Data management → Sync**. Until then, the Sync section says Bondery Bridge isn't available to download yet.
+2. Open the `.dmg` and drag **Bondery Bridge** to Applications.
+3. Open it from Applications.
+
+macOS may warn that the app is from an unidentified developer. Open **System Settings → Privacy & Security**, then choose **Open Anyway**.
+
+If you start the app from the disk image, move it to Applications first.
+
+## Install on Windows
+
+This early version is not signed. Windows will warn you.
+
+1. Download the Windows installer when a download is offered in **Settings → Data management → Sync**.
+2. If the browser keeps the file, open the menu next to it and choose **Keep**, then **Keep anyway**.
+3. Open the installer. If SmartScreen says Windows protected your PC, choose **More info**, then **Run anyway**.
+4. Finish the install. Leave **Run Bondery Bridge** checked.
+
+The installer does not need administrator rights.
+
+<Callout type="warn">
+Windows 11 Smart App Control blocks unsigned apps. There is no Run anyway step. If Smart App Control is on, wait for a signed release.
+</Callout>
+
+On a work computer, policy may block unsigned apps. Ask whoever runs that computer.
+
+## Sign in
+
+1. The Welcome window opens. The default server is `usebondery.com`.
+2. To use your own server, choose **Use a different server** and enter the address you use to open Bondery in your browser.
+3. Choose **Sign in to Bondery**. Your system browser opens.
+4. Sign in, then approve **Bondery Bridge**.
+5. Return to Bondery Bridge.
+
+The consent page names the server. Check that host before you approve.
+
+## Connect LinkedIn
+
+1. Read what Bondery Bridge reads, and what it never does.
+2. Choose **Continue to LinkedIn**.
+3. Sign in with your LinkedIn email and password. Google and Apple sign-in do not work in this window.
+4. If LinkedIn asks for a code, enter it in that window.
+
+Right after LinkedIn connects, Bondery Bridge makes one check. It imports nobody. The tray then says it is watching for new connections.
+
+People you connect with after that show up in Bondery the next day.
+
+Bondery Bridge lives in the menu bar on a Mac. On Windows it lives in the notification area. Click **^** next to the clock, then drag the icon onto the taskbar.
+
+## Tray menu
+
+Click the Bondery Bridge icon. The menu shows the signed-in name, the LinkedIn status line, and the actions that apply now.
+
+**Sync now** appears only when the server allows another run. Otherwise the menu shows the next sync time.
+
+**Pause syncing** is the stop control. It flips to **Resume syncing**.
+
+**Open Bondery** opens the web app. **Settings…** opens the Bridge settings. On a Mac, **Quit Bondery Bridge** leaves the app. On Windows, **Exit** does the same.
+
+## Settings
+
+Open **Settings…** from the tray. The window has four tabs.
+
+**General** shows the version and the daily pace. You can start Bondery Bridge when you log in, and you can ask it to tell you when new people are added. This version does not check for updates.
+
+**Sync** shows LinkedIn status. You can pause, resume, or disconnect LinkedIn here.
+
+**Account** shows the server. You can open Bondery, sign out, or use a different server.
+
+**Advanced** can export diagnostics, remove all data, or uninstall.
+
+## What it syncs, and when
+
+Bondery Bridge syncs once a day. **Sync now** appears only when the server allows another run. Otherwise the tray shows the next sync time.
+
+**Pause syncing** is the stop control. Choose **Resume syncing** when you want it to run again.
+
+If LinkedIn slows the requests, Bondery Bridge keeps what it already added and tries again later.
+
+If LinkedIn asks you to sign in again, open the tray and choose **Sign in to LinkedIn again**. About once a month, LinkedIn needs to see you. The tray then offers **Check in with LinkedIn**.
+
+## Settings → Sync in the web app
+
+Open **Settings → Data management → Sync**.
+
+The section lists each computer that runs Bondery Bridge. After the first check, the summary says **Watching for new connections.** After a sync, it says when LinkedIn last synced, and on which computer. Each row shows the computer name and a LinkedIn badge, such as **Working**, **Paused**, or **LinkedIn not connected**.
+
+You can rename a computer, open its sync history, or sign that computer out. People it already added stay in Bondery.
+
+On a self-hosted server, the section shows the address to enter when Bondery Bridge asks for a server.
+
+The Bridge does not appear in the Apps card.
+
+## Pause, disconnect, remove data, and uninstall
+
+**Pause syncing** stops the daily run. It does not sign you out.
+
+**Disconnect** is in Settings → Sync. Bondery Bridge stops adding connections and signs out of LinkedIn on this computer. People it already added stay in Bondery.
+
+**Remove all data** is in Settings → Advanced. It signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.
+
+On a Mac, uninstall from **Settings → Advanced → Uninstall Bondery Bridge**. Dragging the app to the Trash does not run that cleanup. If you did that, open **Settings → Sync** in the web app and sign the leftover computer out.
+
+On Windows, uninstall from **Settings → Apps**, or from **Settings → Advanced** in Bondery Bridge. Uninstall deletes the same local data.
+
+## If something goes wrong
+
+**Windows blocks the installer.** Follow the SmartScreen steps above. If Smart App Control is on, this unsigned build cannot install.
+
+**Bondery Bridge asks you to sign in to LinkedIn again.** Open the tray and sign in. Use email and password.
+
+**The tray says LinkedIn slowed things down.** Wait. Bondery Bridge tries again later. You do not need to do anything.
+
+**The tray says an update is needed.** This version cannot install updates itself. Install a newer build when one is available.
+
+**You use your own server.** See [Bondery Bridge for self-hosting](../deploy/bondery-bridge.mdx).
+
+## Related
+
+* [Import from data exports](../bondery/import.mdx)
+* [Chrome extension](./chrome-extension.mdx)
+* [Web app](./webapp.mdx)

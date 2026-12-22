@@ -94,26 +94,26 @@
       "ExportDone": "Diagnóstico guardado.",
       "ExportFailed": "Bondery Bridge no pudo guardar el archivo de diagnóstico.",
       "ExportHelp": "El archivo incluye detalles de depuración para el soporte. No tiene secretos de inicio de sesión.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Eliminar todos los datos",
+      "Uninstall": "Desinstalar Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Cancelar",
       "DisconnectAction": "Desconectar",
       "DisconnectBody": "Bondery Bridge deja de añadir contactos y cierra la sesión de LinkedIn en este ordenador. Las personas que ya añadió siguen en Bondery.",
       "DisconnectTitle": "¿Desconectar LinkedIn?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Eliminar y salir",
+      "RemoveBody": "Esto cierra tu sesión, desconecta LinkedIn, borra todo lo que Bondery Bridge guardó en este ordenador y sale. Las personas ya añadidas siguen en Bondery.",
+      "RemoveTitle": "¿Eliminar todos los datos de Bondery Bridge?",
       "ServerAction": "Cerrar sesión y continuar",
       "ServerBody": "Para usar otro servidor, Bondery Bridge cierra la sesión primero. LinkedIn sigue conectado.",
       "ServerTitle": "¿Cerrar la sesión de {host}?",
       "SignOutAction": "Cerrar sesión",
       "SignOutBody": "La sincronización se detiene hasta que vuelvas a iniciar sesión. LinkedIn sigue conectado.",
       "SignOutTitle": "¿Cerrar la sesión de Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Desinstalar",
+      "UninstallBody": "Esto cierra la sesión de Bondery, desconecta LinkedIn en este ordenador y borra todo lo que Bondery Bridge guardó aquí. Las personas que ya añadió siguen en Bondery.",
+      "UninstallTitle": "¿Desinstalar Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Las notificaciones de Bondery Bridge están desactivadas en los ajustes del sistema.",

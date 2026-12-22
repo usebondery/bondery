@@ -94,26 +94,26 @@
       "ExportDone": "Diagnostika on salvestatud.",
       "ExportFailed": "Bondery Bridge ei saanud diagnostikafaili salvestada.",
       "ExportHelp": "Failis on toe jaoks silumise üksikasjad. Sisselogimise saladusi seal ei ole.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Eemalda kõik andmed",
+      "Uninstall": "Desinstalli Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Tühista",
       "DisconnectAction": "Katkesta ühendus",
       "DisconnectBody": "Bondery Bridge lõpetab kontaktide lisamise ja logib selles arvutis teenusest LinkedIn välja. Juba lisatud inimesed jäävad Bonderysse.",
       "DisconnectTitle": "Katkesta ühendus teenusega LinkedIn?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Eemalda ja välju",
+      "RemoveBody": "See logib su välja, katkestab LinkedIni, kustutab kõik, mille Bondery Bridge sellesse arvutisse salvestas, ja väljub. Juba lisatud inimesed jäävad Bonderysse.",
+      "RemoveTitle": "Kas eemaldada kõik Bondery Bridge'i andmed?",
       "ServerAction": "Logi välja ja jätka",
       "ServerBody": "Teise serveri jaoks logib Bondery Bridge su kõigepealt välja. LinkedIn jääb ühendatuks.",
       "ServerTitle": "Logi aadressilt {host} välja?",
       "SignOutAction": "Logi välja",
       "SignOutBody": "Sünkroonimine peatub, kuni uuesti sisse logid. LinkedIn jääb ühendatuks.",
       "SignOutTitle": "Logi Bonderyst välja?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Desinstalli",
+      "UninstallBody": "See logib su Bonderyst välja, katkestab LinkedIni selles arvutis ja kustutab kõik, mille Bondery Bridge siia salvestas. Inimesed, kelle ta juba lisas, jäävad Bonderysse.",
+      "UninstallTitle": "Kas desinstallida Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Teavitused rakendusele Bondery Bridge on süsteemisätetes väljas.",

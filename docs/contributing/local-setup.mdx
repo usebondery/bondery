@@ -365,7 +365,7 @@ Open `chrome://extensions` in Chrome, enable **Developer mode**, click **Load un
 
 ## Bridge (`apps/bridge`)
 
-Bondery Bridge is the desktop app. `pnpm dev` does not start it. The v1 app runs on macOS and on Windows. `tauri dev` under WSL2 builds a Linux binary, and Linux is not a v1 target.
+Bondery Bridge is the desktop app. `pnpm dev` does not start it. The v1 app runs on macOS and on Windows. Build it on that OS. The Rust pin is `apps/bridge/src-tauri/rust-toolchain.toml`. `tauri dev` under WSL2 builds a Linux binary, and Linux is not a v1 target.
 
 On a Mac or a Windows machine:
 

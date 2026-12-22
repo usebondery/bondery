@@ -1,0 +1,38 @@
+# Trust boundaries
+
+## Rules
+
+1. The Rust core owns all secrets and every call to the Bondery API.
+2. The refresh token lives in the OS keychain. Service name `com.usebondery.bridge`. Account key `bondery-bridge:{api_origin}:{user_id}`.
+3. SQLite stores no secrets.
+4. The LinkedIn webview runs only the injected bundle.
+5. The LinkedIn webview talks to Rust through one command, `connector_reply`.
+6. Rust validates every reply: window label, size cap (`REPLY_LIMIT` 2 MiB), request match, schema.
+7. The LinkedIn webview never sees Bondery tokens.
+8. UI webviews (`welcome`, `connect`, `done`, `settings`) call typed Tauri commands only.
+9. UI webviews make no network calls. CSP `connect-src` is IPC only.
+
+## Capabilities
+
+`capabilities/ui.json`: local windows, listed commands, no remote URLs.
+
+`capabilities/linkedin-bridge.json`: `local: false`, remote `https://www.linkedin.com/*`, permission `allow-connector-reply` only, window `connector-linkedin`.
+
+A page on LinkedIn that invokes any other command must fail.
+
+## Bundle origin guard
+
+`packages/connectors/src/linkedin/bundle/entry.ts` returns at once when `location.origin !== "https://www.linkedin.com"`. The Vite bundle build keeps that guard as the first statement.
+
+## OAuth
+
+Sign-in opens the system browser. Never an embedded webview. Loopback listener binds `127.0.0.1` on a random port. Client `bondery-bridge`, PKCE, consent required.
+
+Device routes require JWT + client `bondery-bridge` + header `X-Bondery-Bridge-Device` + version gate. Management routes stay in the `session` area so a Bridge token cannot list or revoke other computers.
+
+## Checklist
+
+- [ ] No Bondery token reaches a webview
+- [ ] LinkedIn capability still lists only `connector_reply`
+- [ ] UI CSP still blocks outbound HTTP
+- [ ] Keychain remains the only refresh-token store

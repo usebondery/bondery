@@ -2,7 +2,7 @@
 title: Reverse proxy
 description: Put Bondery behind Dokploy's Traefik, another Traefik, Caddy, or nginx. Every hop to the stack uses TLS checked against a private CA, and no stack port is open.
 icon: ArrowsExchange
-last_updated: 2026-11-19
+last_updated: 2026-12-22
 ---
 
 Visitors always reach Bondery over HTTPS at your proxy. Behind the proxy, the stack serves the API and the storage gateway on HTTPS ports with private certificate authorities, which the one-shot `stack-secrets` service creates. The proxy checks those certificates, so the hop from the proxy to the stack is encrypted and authenticated too. The storage gateway also checks the proxy's client certificate.
@@ -69,3 +69,4 @@ If you use something else (HAProxy, a Cloudflare Tunnel, a load balancer), keep 
 - Set `X-Forwarded-For` to the address of the visitor only. Never pass on an `X-Forwarded-For` that the visitor sent: the API rate-limits sign-in by that address. Traefik and Caddy do this by default; in nginx, use `$remote_addr`, not `$proxy_add_x_forwarded_for`.
 - Limit the storage domain to reads, and do not forward cookies or credentials to it.
 - Keep the stack ports on `127.0.0.1`, or on a private network that only the proxy can reach.
+- Forward `/.well-known/bondery` on the webapp and website hosts. Forward `/bridge/manifest` and `/bridge/*` on the API host. Bondery Bridge uses those paths. See [Bondery Bridge](./bondery-bridge.mdx).

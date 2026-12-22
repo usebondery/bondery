@@ -94,26 +94,26 @@
       "ExportDone": "Diagnose opgeslagen.",
       "ExportFailed": "Bondery Bridge kon het diagnosebestand niet opslaan.",
       "ExportHelp": "Het bestand bevat debugdetails voor ondersteuning. Het bevat geen aanmeldgeheimen.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Alle gegevens verwijderen",
+      "Uninstall": "Bondery Bridge verwijderen"
     },
     "Confirm": {
       "Cancel": "Annuleren",
       "DisconnectAction": "Verbreken",
       "DisconnectBody": "Bondery Bridge voegt geen connecties meer toe en meldt LinkedIn af op deze computer. Mensen die het al heeft toegevoegd, blijven in Bondery.",
       "DisconnectTitle": "LinkedIn verbreken?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Verwijderen en stoppen",
+      "RemoveBody": "Dit meldt je af, verbreekt LinkedIn, wist alles wat Bondery Bridge op deze computer heeft bewaard en stopt. Mensen die al zijn toegevoegd, blijven in Bondery.",
+      "RemoveTitle": "Alle gegevens van Bondery Bridge verwijderen?",
       "ServerAction": "Afmelden en doorgaan",
       "ServerBody": "Om een andere server te gebruiken, meldt Bondery Bridge je eerst af. LinkedIn blijft verbonden.",
       "ServerTitle": "Afmelden bij {host}?",
       "SignOutAction": "Afmelden",
       "SignOutBody": "De synchronisatie stopt tot je je opnieuw aanmeldt. LinkedIn blijft verbonden.",
       "SignOutTitle": "Afmelden bij Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Verwijderen",
+      "UninstallBody": "Dit meldt je af bij Bondery, verbreekt LinkedIn op deze computer en wist alles wat Bondery Bridge hier heeft bewaard. Mensen die het al heeft toegevoegd, blijven in Bondery.",
+      "UninstallTitle": "Bondery Bridge verwijderen?"
     },
     "General": {
       "NotificationsOff": "Meldingen voor Bondery Bridge staan uit in de systeeminstellingen.",

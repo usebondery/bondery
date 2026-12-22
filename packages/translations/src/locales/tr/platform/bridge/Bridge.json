@@ -94,26 +94,26 @@
       "ExportDone": "Tanılama kaydedildi.",
       "ExportFailed": "Bondery Bridge tanılama dosyasını kaydedemedi.",
       "ExportHelp": "Dosyada destek için hata ayıklama ayrıntıları var. Oturum açma gizleri yok.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Tüm verileri kaldır",
+      "Uninstall": "Bondery Bridge uygulamasını kaldır"
     },
     "Confirm": {
       "Cancel": "İptal",
       "DisconnectAction": "Bağlantıyı kes",
       "DisconnectBody": "Bondery Bridge kişi eklemeyi bırakır ve bu bilgisayarda LinkedIn oturumunu kapatır. Daha önce eklenen kişiler Bondery’de kalır.",
       "DisconnectTitle": "LinkedIn bağlantısını kes?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Kaldır ve çık",
+      "RemoveBody": "Bu işlem oturumunu kapatır, LinkedIn bağlantısını keser, Bondery Bridge'in bu bilgisayara kaydettiği her şeyi siler ve çıkar. Zaten eklenen kişiler Bondery'de kalır.",
+      "RemoveTitle": "Tüm Bondery Bridge verileri kaldırılsın mı?",
       "ServerAction": "Oturumu kapat ve devam et",
       "ServerBody": "Başka bir sunucu kullanmak için Bondery Bridge önce oturumu kapatır. LinkedIn bağlı kalır.",
       "ServerTitle": "{host} oturumunu kapat?",
       "SignOutAction": "Oturumu kapat",
       "SignOutBody": "Yeniden oturum açana kadar eşitleme durur. LinkedIn bağlı kalır.",
       "SignOutTitle": "Bondery oturumunu kapat?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Kaldır",
+      "UninstallBody": "Bu işlem Bondery oturumunu kapatır, bu bilgisayarda LinkedIn bağlantısını keser ve Bondery Bridge'in buraya kaydettiği her şeyi siler. Zaten eklediği kişiler Bondery'de kalır.",
+      "UninstallTitle": "Bondery Bridge kaldırılsın mı?"
     },
     "General": {
       "NotificationsOff": "Bondery Bridge bildirimleri Sistem Ayarlarında kapalı.",

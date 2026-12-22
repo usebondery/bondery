@@ -4,6 +4,7 @@
     "requirements",
     "installation",
     "configuration",
+    "bondery-bridge",
     "reverse-proxy",
     "secrets",
     "update",

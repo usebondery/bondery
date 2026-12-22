@@ -94,26 +94,26 @@
       "ExportDone": "Diagnostic salvat.",
       "ExportFailed": "Bondery Bridge nu a putut salva fișierul de diagnostic.",
       "ExportHelp": "Fișierul conține detalii de depanare pentru asistență. Nu are secrete de autentificare.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Elimină toate datele",
+      "Uninstall": "Dezinstalează Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Anula",
       "DisconnectAction": "Deconecta",
       "DisconnectBody": "Bondery Bridge nu mai adaugă contacte și se deconectează de la LinkedIn pe acest computer. Persoanele deja adăugate rămân în Bondery.",
       "DisconnectTitle": "Deconecta LinkedIn?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Elimină și ieși",
+      "RemoveBody": "Aceasta te deconectează, deconectează LinkedIn, șterge tot ce a salvat Bondery Bridge pe acest computer și iese. Persoanele deja adăugate rămân în Bondery.",
+      "RemoveTitle": "Elimini toate datele Bondery Bridge?",
       "ServerAction": "Deconecta și continua",
       "ServerBody": "Pentru un alt server, Bondery Bridge te deconectează mai întâi. LinkedIn rămâne conectat.",
       "ServerTitle": "Deconectare de pe {host}?",
       "SignOutAction": "Deconecta",
       "SignOutBody": "Sincronizarea se oprește până te autentifici din nou. LinkedIn rămâne conectat.",
       "SignOutTitle": "Deconectare din Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Dezinstalează",
+      "UninstallBody": "Aceasta te deconectează din Bondery, deconectează LinkedIn pe acest computer și șterge tot ce a salvat Bondery Bridge aici. Persoanele pe care le-a adăugat deja rămân în Bondery.",
+      "UninstallTitle": "Dezinstalezi Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Notificările pentru Bondery Bridge sunt oprite în Configurări de sistem.",

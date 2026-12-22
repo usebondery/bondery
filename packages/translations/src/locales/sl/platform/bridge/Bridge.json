@@ -94,26 +94,26 @@
       "ExportDone": "Diagnostika je shranjena.",
       "ExportFailed": "Bondery Bridge ni mogel shraniti datoteke z diagnostiko.",
       "ExportHelp": "Datoteka vsebuje podrobnosti za odpravljanje napak za podporo. Nima skrivnosti prijave.",
-      "Remove": "Remove all data",
-      "Uninstall": "Uninstall Bondery Bridge"
+      "Remove": "Odstrani vse podatke",
+      "Uninstall": "Odstrani Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Preklicati",
       "DisconnectAction": "Prekiniti povezavo",
       "DisconnectBody": "Bondery Bridge preneha dodajati stike in se na tem računalniku odjavi iz LinkedIna. Osebe, ki jih je že dodal, ostanejo v Bondery.",
       "DisconnectTitle": "Prekiniti povezavo z LinkedInom?",
-      "RemoveAction": "Remove and quit",
-      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
-      "RemoveTitle": "Remove all Bondery Bridge data?",
+      "RemoveAction": "Odstrani in končaj",
+      "RemoveBody": "To te odjavi, prekine LinkedIn, izbriše vse, kar je Bondery Bridge shranil na tem računalniku, in konča. Osebe, ki so že dodane, ostanejo v Bonderyju.",
+      "RemoveTitle": "Odstranim vse podatke Bondery Bridge?",
       "ServerAction": "Odjaviti se in nadaljevati",
       "ServerBody": "Za drug strežnik te Bondery Bridge najprej odjavi. LinkedIn ostane povezan.",
       "ServerTitle": "Odjaviti se s strežnika {host}?",
       "SignOutAction": "Odjaviti se",
       "SignOutBody": "Sinhronizacija se ustavi, dokler se spet ne prijaviš. LinkedIn ostane povezan.",
       "SignOutTitle": "Odjaviti se iz Bondery?",
-      "UninstallAction": "Uninstall",
-      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
-      "UninstallTitle": "Uninstall Bondery Bridge?"
+      "UninstallAction": "Odstrani",
+      "UninstallBody": "To te odjavi iz Bonderyja, prekine LinkedIn na tem računalniku in izbriše vse, kar je Bondery Bridge tu shranil. Osebe, ki jih je že dodal, ostanejo v Bonderyju.",
+      "UninstallTitle": "Odstranim Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Obvestila za Bondery Bridge so izklopljena v sistemskih nastavitvah.",

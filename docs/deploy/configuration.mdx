@@ -2,7 +2,7 @@
 title: Configuration
 description: Set the BONDERY_* variables that the stack reads. Copy the generated env example, fill in the core secrets, then review each optional service.
 icon: AdjustmentsHorizontal
-last_updated: 2026-11-23
+last_updated: 2026-12-22
 ---
 
 ## Core secrets
@@ -160,7 +160,7 @@ Compose derives public `https://…` URLs and Traefik `Host()` rules. Do not set
 
 ## OAuth (Better Auth)
 
-Auth runs on the API (`/auth/*`). The API is its own OAuth issuer (`baseURL` = `BONDERY_PUBLIC_API_URL`). Webapp, mobile, and the Chrome extension are independent OAuth 2.1 + PKCE clients.
+Auth runs on the API (`/auth/*`). The API is its own OAuth issuer (`baseURL` = `BONDERY_PUBLIC_API_URL`). Webapp, mobile, the Chrome extension, and Bondery Bridge are independent OAuth 2.1 + PKCE clients. The Bridge client id is the constant `bondery-bridge`. `release-migrate` provisions it. There is no Bridge env var. See [Bondery Bridge](./bondery-bridge.mdx).
 
 1. GitHub and LinkedIn OAuth apps are optional. Set **both** `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_ID` and `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_SECRET` (and/or the LinkedIn pair) to enable that method. Empty or half-set pairs stay unavailable until you set both and restart the API. Check `GET /oauth-providers`. Removing a provider locks out people who only use it.
 2. In GitHub / LinkedIn developer settings, callback URL:
