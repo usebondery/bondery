@@ -29,7 +29,7 @@ Use a verified individual identity or a verified business identity.
 
 The OpenAI project must use global data residency. When the project uses EU data residency, the portal cannot accept an MCP plugin.
 
-The portal issues the domain-challenge token after the first ZIP upload. The site must then serve that token as plain text. Use `https://api.usebondery.com/.well-known/openai-apps-challenge` or `usebondery.com`. The route must serve a configured token, and the operator sets that token after the upload. Do not add that route in the plugin package. Record the route as a follow-up.
+The portal issues the domain-challenge token after the first ZIP upload. The website serves that token as plain text at `https://usebondery.com/.well-known/openai-apps-challenge`, from `apps/website/src/app/.well-known/openai-apps-challenge/route.ts`. Set **Challenge Base URL** in the portal to `https://usebondery.com`, because the default is the API host. When the portal issues a new token, change the constant in that route and deploy the website. The API and the extension do not need a release.
 
 Prepare five positive cases and three negative cases. Store those cases in `plugin.config.json`.
 
@@ -67,7 +67,7 @@ A human runs Portal Submit. A human runs Portal Publish.
 - [ ] The OpenAI project uses global data residency
 - [ ] The ZIP comes from the GitHub release of the production tag, not from a local build
 - [ ] The manifest version is new, and the ZIP carries fresh release notes
-- [ ] The challenge token is requested after the first ZIP upload, then served as plain text, and the route is not part of this package
+- [ ] The challenge token is requested after the first ZIP upload, then served as plain text by the website, and Challenge Base URL is `https://usebondery.com`
 - [ ] Five positive cases and three negative cases are in the config
 - [ ] A demo video URL is ready before submit, and an empty `demo_recording_url` stays omitted
 - [ ] The reviewer account has sample data, no MFA, no email or SMS code, no magic link, no private-network need, and no expiry
