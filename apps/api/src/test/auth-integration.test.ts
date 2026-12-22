@@ -464,6 +464,14 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     assert.equal(location.includes("error="), false, `authorize was refused: ${location}`);
   });
 
+  it("accepts the null that a CIMD refresh stores for an omitted DPoP flag", async () => {
+    const updated = await prisma.oauthClient.update({
+      data: { dpopBoundAccessTokens: null },
+      where: { clientId: MCP_TEST_CLIENT_ID },
+    });
+    assert.equal(updated.dpopBoundAccessTokens, null);
+  });
+
   it("serves RFC 9728 protected-resource metadata for /mcp", async () => {
     const { betterAuthProtectedResourceMetadataPaths } = await import(
       "@bondery/helpers/globals/paths"

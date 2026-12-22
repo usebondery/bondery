@@ -1,7 +1,7 @@
 /**
  * Short-lived cache of successful DAV key verifications.
  *
- * Better Auth 1.7.25 writes the key row twice on every `verifyApiKey` call (ADR 0036). A sync
+ * Better Auth 1.7.31 writes the key row twice on every `verifyApiKey` call (ADR 0036). A sync
  * client sends many requests in a burst, so the shell remembers a verified key for 60 seconds.
  *
  * Redis holds two kinds of keys:

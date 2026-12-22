@@ -122,6 +122,8 @@ Cursor's HTTP client still negotiates MCP `2025-11-25`. Tools do not run until C
 
 Use the same URL in any client that supports HTTP, OAuth 2.1 with PKCE, and Client ID Metadata Documents (CIMD). Assistants stay inside the MCP tools. They cannot call the REST API.
 
+In Gemini, add a custom MCP connector and paste the URL. You do not enter a client ID or a secret.
+
 Headless clients, such as Hermes, discover sign-in from a `HEAD` or `GET` on `/mcp`. An unauthenticated probe returns `401` with an RFC 9728 `WWW-Authenticate` header, so the client can start the OAuth flow. Configure `auth: oauth` in the client, not a REST API key. Device authorization is not offered: sign-in always opens a browser.
 
 Website `/.well-known/mcp` redirects in one hop (HTTP 308) to `/mcp`, and the API origin serves the same path. That pointer is a convenience. It is not MCP spec and not RFC 8414, so it returns no OAuth JSON.

@@ -349,7 +349,7 @@ export type OauthClientGroupByOutputType = {
   public: boolean | null
   type: string | null
   requirePKCE: boolean | null
-  dpopBoundAccessTokens: boolean
+  dpopBoundAccessTokens: boolean | null
   clientDiscoveryId: string | null
   clientCredentialsScopes: string[]
   applicationType: string | null
@@ -411,7 +411,7 @@ export type OauthClientWhereInput = {
   public?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   type?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   requirePKCE?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFilter<"OauthClient"> | boolean
+  dpopBoundAccessTokens?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   clientDiscoveryId?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   clientCredentialsScopes?: Prisma.StringNullableListFilter<"OauthClient">
   applicationType?: Prisma.StringNullableFilter<"OauthClient"> | string | null
@@ -457,7 +457,7 @@ export type OauthClientOrderByWithRelationInput = {
   public?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrderInput | Prisma.SortOrder
   requirePKCE?: Prisma.SortOrderInput | Prisma.SortOrder
-  dpopBoundAccessTokens?: Prisma.SortOrder
+  dpopBoundAccessTokens?: Prisma.SortOrderInput | Prisma.SortOrder
   clientDiscoveryId?: Prisma.SortOrderInput | Prisma.SortOrder
   clientCredentialsScopes?: Prisma.SortOrder
   applicationType?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -506,7 +506,7 @@ export type OauthClientWhereUniqueInput = Prisma.AtLeast<{
   public?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   type?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   requirePKCE?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFilter<"OauthClient"> | boolean
+  dpopBoundAccessTokens?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   clientDiscoveryId?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   clientCredentialsScopes?: Prisma.StringNullableListFilter<"OauthClient">
   applicationType?: Prisma.StringNullableFilter<"OauthClient"> | string | null
@@ -552,7 +552,7 @@ export type OauthClientOrderByWithAggregationInput = {
   public?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrderInput | Prisma.SortOrder
   requirePKCE?: Prisma.SortOrderInput | Prisma.SortOrder
-  dpopBoundAccessTokens?: Prisma.SortOrder
+  dpopBoundAccessTokens?: Prisma.SortOrderInput | Prisma.SortOrder
   clientDiscoveryId?: Prisma.SortOrderInput | Prisma.SortOrder
   clientCredentialsScopes?: Prisma.SortOrder
   applicationType?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -599,7 +599,7 @@ export type OauthClientScalarWhereWithAggregatesInput = {
   public?: Prisma.BoolNullableWithAggregatesFilter<"OauthClient"> | boolean | null
   type?: Prisma.StringNullableWithAggregatesFilter<"OauthClient"> | string | null
   requirePKCE?: Prisma.BoolNullableWithAggregatesFilter<"OauthClient"> | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolWithAggregatesFilter<"OauthClient"> | boolean
+  dpopBoundAccessTokens?: Prisma.BoolNullableWithAggregatesFilter<"OauthClient"> | boolean | null
   clientDiscoveryId?: Prisma.StringNullableWithAggregatesFilter<"OauthClient"> | string | null
   clientCredentialsScopes?: Prisma.StringNullableListFilter<"OauthClient">
   applicationType?: Prisma.StringNullableWithAggregatesFilter<"OauthClient"> | string | null
@@ -639,7 +639,7 @@ export type OauthClientCreateInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -685,7 +685,7 @@ export type OauthClientUncheckedCreateInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -729,7 +729,7 @@ export type OauthClientUpdateInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -775,7 +775,7 @@ export type OauthClientUncheckedUpdateInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -820,7 +820,7 @@ export type OauthClientCreateManyInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -860,7 +860,7 @@ export type OauthClientUpdateManyMutationInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -901,7 +901,7 @@ export type OauthClientUncheckedUpdateManyInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1232,7 +1232,7 @@ export type OauthClientCreateWithoutUserInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1276,7 +1276,7 @@ export type OauthClientUncheckedCreateWithoutUserInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1350,7 +1350,7 @@ export type OauthClientScalarWhereInput = {
   public?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   type?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   requirePKCE?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFilter<"OauthClient"> | boolean
+  dpopBoundAccessTokens?: Prisma.BoolNullableFilter<"OauthClient"> | boolean | null
   clientDiscoveryId?: Prisma.StringNullableFilter<"OauthClient"> | string | null
   clientCredentialsScopes?: Prisma.StringNullableListFilter<"OauthClient">
   applicationType?: Prisma.StringNullableFilter<"OauthClient"> | string | null
@@ -1390,7 +1390,7 @@ export type OauthClientCreateWithoutClientResourcesInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1435,7 +1435,7 @@ export type OauthClientUncheckedCreateWithoutClientResourcesInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1494,7 +1494,7 @@ export type OauthClientUpdateWithoutClientResourcesInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1539,7 +1539,7 @@ export type OauthClientUncheckedUpdateWithoutClientResourcesInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1582,7 +1582,7 @@ export type OauthClientCreateWithoutRefreshTokensInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1627,7 +1627,7 @@ export type OauthClientUncheckedCreateWithoutRefreshTokensInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1686,7 +1686,7 @@ export type OauthClientUpdateWithoutRefreshTokensInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1731,7 +1731,7 @@ export type OauthClientUncheckedUpdateWithoutRefreshTokensInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1774,7 +1774,7 @@ export type OauthClientCreateWithoutAccessTokensInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1819,7 +1819,7 @@ export type OauthClientUncheckedCreateWithoutAccessTokensInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -1878,7 +1878,7 @@ export type OauthClientUpdateWithoutAccessTokensInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1923,7 +1923,7 @@ export type OauthClientUncheckedUpdateWithoutAccessTokensInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1966,7 +1966,7 @@ export type OauthClientCreateWithoutConsentsInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -2011,7 +2011,7 @@ export type OauthClientUncheckedCreateWithoutConsentsInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -2070,7 +2070,7 @@ export type OauthClientUpdateWithoutConsentsInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2115,7 +2115,7 @@ export type OauthClientUncheckedUpdateWithoutConsentsInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2158,7 +2158,7 @@ export type OauthClientCreateManyUserInput = {
   public?: boolean | null
   type?: string | null
   requirePKCE?: boolean | null
-  dpopBoundAccessTokens?: boolean
+  dpopBoundAccessTokens?: boolean | null
   clientDiscoveryId?: string | null
   clientCredentialsScopes?: Prisma.OauthClientCreateclientCredentialsScopesInput | string[]
   applicationType?: string | null
@@ -2198,7 +2198,7 @@ export type OauthClientUpdateWithoutUserInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2242,7 +2242,7 @@ export type OauthClientUncheckedUpdateWithoutUserInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2286,7 +2286,7 @@ export type OauthClientUncheckedUpdateManyWithoutUserInput = {
   public?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requirePKCE?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  dpopBoundAccessTokens?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dpopBoundAccessTokens?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   clientDiscoveryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientCredentialsScopes?: Prisma.OauthClientUpdateclientCredentialsScopesInput | string[]
   applicationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2582,7 +2582,10 @@ export type $OauthClientPayload<ExtArgs extends runtime.Types.Extensions.Interna
     public: boolean | null
     type: string | null
     requirePKCE: boolean | null
-    dpopBoundAccessTokens: boolean
+    /**
+     * Nullable: a CIMD refresh stores null when the client document omits the field.
+     */
+    dpopBoundAccessTokens: boolean | null
     /**
      * CIMD provenance — Better Auth `getAuthTables` field `clientDiscoveryId`
      * (`"cimd"` for Client ID Metadata Documents). First-party provisioned
