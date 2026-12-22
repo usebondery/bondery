@@ -5,7 +5,7 @@ use bridge_core::{BridgeCore, MenuAction, MenuPlatform, PresentQuery};
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Manager};
 
-use super::clock::{locale, now_unix, utc_offset_seconds};
+use super::clock::{locale, now_unix, time_zone};
 use super::menu::render;
 use super::notifications::deliver;
 use super::windows::{apply_autostart, focus};
@@ -67,7 +67,7 @@ fn current(app: &AppHandle) -> tauri::Result<(tauri::menu::Menu<tauri::Wry>, Str
         platform: platform(),
         locale: &locale,
         now_unix: now_unix(),
-        utc_offset_seconds: utc_offset_seconds(),
+        time_zone: time_zone(),
         update_version: None,
     };
     match core.tray_menu(&query) {
@@ -89,7 +89,12 @@ fn handle(app: &AppHandle, action: MenuAction) {
         | MenuAction::SignInLinkedIn
         | MenuAction::CheckInLinkedIn
         | MenuAction::ReconnectLinkedIn => focus(app, "connect", None),
-        MenuAction::SyncNow => focus(app, "settings", Some("sync")),
+        MenuAction::SyncNow => {
+            let handle = app.clone();
+            tauri::async_runtime::spawn(async move {
+                crate::sync::sync_now(&handle).await;
+            });
+        }
         MenuAction::Pause | MenuAction::Resume => {
             let paused = matches!(action, MenuAction::Pause);
             if let Err(error) = core.set_paused(paused) {
@@ -133,7 +138,7 @@ pub fn sync_autostart(app: &AppHandle) {
         platform: platform(),
         locale: &locale,
         now_unix: now_unix(),
-        utc_offset_seconds: utc_offset_seconds(),
+        time_zone: time_zone(),
         update_version: None,
     };
     let enabled = core

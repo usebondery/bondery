@@ -45,9 +45,11 @@ function handlers() {
     onOpenNotificationSettings: vi.fn(),
     onPause: vi.fn(),
     onPeopleAdded: vi.fn(),
+    onRemoveAllData: vi.fn(),
     onSignOut: vi.fn(),
     onStartAtLogin: vi.fn(),
     onSyncNow: vi.fn(),
+    onUninstall: vi.fn(),
     onUpdatesAuto: vi.fn(),
   };
 }
@@ -164,7 +166,10 @@ describe("settings extras", () => {
     expect(screen.getByText("Diagnostics saved.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Export diagnostics" }));
     expect(props.onExport).toHaveBeenCalledWith();
-    expect(screen.queryByRole("button", { name: "Remove all data" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Remove all data" }));
+    expect(screen.getByText("Remove all Bondery Bridge data?")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Remove and quit" }));
+    expect(props.onRemoveAllData).toHaveBeenCalledWith();
   });
 
   it("shows a signed-out account", async () => {

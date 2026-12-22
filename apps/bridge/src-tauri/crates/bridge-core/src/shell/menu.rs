@@ -1,5 +1,7 @@
 //! Tray menu as data. The shell paints it. Tests read the labels with no display.
 
+use jiff::tz::TimeZone;
+
 use crate::i18n::translate;
 use crate::shell::time::{format_clock, format_when};
 use crate::sync::state::StatusProjection;
@@ -96,7 +98,7 @@ pub struct MenuContext<'a> {
     pub linkedin_connected: bool,
     pub next_allowed_at: Option<i64>,
     pub now_unix: i64,
-    pub utc_offset_seconds: i32,
+    pub time_zone: TimeZone,
     pub last_success_unix: Option<i64>,
     pub added_count: u32,
     pub throttle_day: &'a str,
@@ -119,7 +121,7 @@ pub fn build_menu(ctx: &MenuContext<'_>) -> Vec<MenuItem> {
 pub fn status_line(ctx: &MenuContext<'_>) -> String {
     let code = line_code(ctx);
     let when = ctx.last_success_unix.map_or_else(String::new, |unix| {
-        format_when(unix, ctx.now_unix, ctx.utc_offset_seconds, ctx.locale)
+        format_when(unix, ctx.now_unix, &ctx.time_zone, ctx.locale)
     });
     let count = ctx.added_count.to_string();
     translate(
@@ -354,7 +356,7 @@ fn next_sync_label(ctx: &MenuContext<'_>) -> Option<String> {
     if ctx.now_unix >= at {
         return None;
     }
-    let time = format_clock(at, ctx.utc_offset_seconds);
+    let time = format_clock(at, &ctx.time_zone);
     Some(translate(ctx.locale, "Tray.NextSync", &[("time", &time)]))
 }
 
@@ -499,7 +501,7 @@ mod tests {
             linkedin_connected: true,
             next_allowed_at,
             now_unix: NOW,
-            utc_offset_seconds: 0,
+            time_zone: TimeZone::UTC,
             last_success_unix: Some(LAST_SUCCESS),
             added_count: facts.added_count,
             throttle_day: &facts.throttle_day,
@@ -589,7 +591,7 @@ mod tests {
             linkedin_connected: true,
             next_allowed_at: Some(NEXT_PAST),
             now_unix: NOW,
-            utc_offset_seconds: 0,
+            time_zone: TimeZone::UTC,
             last_success_unix: Some(LAST_SUCCESS),
             added_count: 3,
             throttle_day: "Thursday",
@@ -621,7 +623,7 @@ mod tests {
             linkedin_connected: true,
             next_allowed_at: Some(NOW + 60),
             now_unix: NOW,
-            utc_offset_seconds: 0,
+            time_zone: TimeZone::UTC,
             last_success_unix: Some(LAST_SUCCESS),
             added_count: 3,
             throttle_day: "Thursday",

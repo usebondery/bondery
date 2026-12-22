@@ -1,6 +1,9 @@
 mod commands;
 mod connectors;
 mod shell;
+mod sync;
+
+pub use sync::uninstall_cleanup;
 
 use std::sync::Arc;
 
@@ -33,7 +36,10 @@ fn command_builder() -> Builder<tauri::Wry> {
         commands::open_people,
         commands::open_sign_in_link,
         commands::set_attention,
+        commands::remove_all_data,
         commands::set_paused,
+        commands::sync_now,
+        commands::uninstall,
         commands::set_people_added,
         commands::set_start_at_login,
         commands::set_ui_locale,
@@ -73,42 +79,7 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_process::init())
-        .setup(|app| {
-            let handle = app.handle().clone();
-            let opener: OpenBrowser = Arc::new(move |url: &str| {
-                handle
-                    .opener()
-                    .open_url(url, None::<&str>)
-                    .map_err(|error| {
-                        log::error!("open browser: {error}");
-                        bridge_core::Error::Browser
-                    })
-            });
-            let core = BridgeCore::open(
-                &app.path().app_data_dir()?,
-                CoreConfig {
-                    version: env!("CARGO_PKG_VERSION").to_owned(),
-                    platform: current_platform(),
-                    computer_name: computer_name(),
-                },
-                opener,
-            )
-            .map_err(|error| -> Box<dyn std::error::Error> { error.to_string().into() })?;
-            let signed_out = core
-                .status()
-                .map_or(true, |status| status.status_code() == "signed_out");
-            app.manage(Arc::new(core));
-            #[cfg(target_os = "macos")]
-            app.handle()
-                .set_activation_policy(tauri::ActivationPolicy::Accessory)?;
-            shell::register(app.handle());
-            shell::install(app.handle())?;
-            shell::sync_autostart(app.handle());
-            if signed_out {
-                shell::focus(app.handle(), "welcome", None);
-            }
-            Ok(())
-        })
+        .setup(setup_app)
         .invoke_handler(builder.invoke_handler())
         .build(tauri::generate_context!())
     {
@@ -127,6 +98,44 @@ pub fn run() {
         #[cfg(not(target_os = "macos"))]
         let _ = (app_handle, event);
     });
+}
+
+fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
+    let handle = app.handle().clone();
+    let opener: OpenBrowser = Arc::new(move |url: &str| {
+        handle
+            .opener()
+            .open_url(url, None::<&str>)
+            .map_err(|error| {
+                log::error!("open browser: {error}");
+                bridge_core::Error::Browser
+            })
+    });
+    let core = BridgeCore::open(
+        &app.path().app_data_dir()?,
+        CoreConfig {
+            version: env!("CARGO_PKG_VERSION").to_owned(),
+            platform: current_platform(),
+            computer_name: computer_name(),
+        },
+        opener,
+    )
+    .map_err(|error| -> Box<dyn std::error::Error> { error.to_string().into() })?;
+    let signed_out = core
+        .status()
+        .map_or(true, |status| status.status_code() == "signed_out");
+    app.manage(Arc::new(core));
+    #[cfg(target_os = "macos")]
+    app.handle()
+        .set_activation_policy(tauri::ActivationPolicy::Accessory)?;
+    shell::register(app.handle());
+    shell::install(app.handle())?;
+    shell::sync_autostart(app.handle());
+    sync::start(app.handle());
+    if signed_out {
+        shell::focus(app.handle(), "welcome", None);
+    }
+    Ok(())
 }
 
 #[cfg(test)]

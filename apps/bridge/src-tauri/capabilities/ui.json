@@ -22,6 +22,7 @@
     "allow-open-notification-settings",
     "allow-open-people",
     "allow-open-sign-in-link",
+    "allow-remove-all-data",
     "allow-set-attention",
     "allow-set-paused",
     "allow-set-people-added",
@@ -30,6 +31,8 @@
     "allow-set-updates-auto",
     "allow-sign-out",
     "allow-start-sign-in",
+    "allow-sync-now",
+    "allow-uninstall",
     "allow-welcome-state",
     "allow-window-snapshot"
   ],

@@ -93,19 +93,27 @@
       "Export": "Exportar o diagnóstico",
       "ExportDone": "Diagnóstico guardado.",
       "ExportFailed": "O Bondery Bridge não conseguiu guardar o ficheiro de diagnóstico.",
-      "ExportHelp": "O ficheiro inclui detalhes de depuração para o suporte. Não tem segredos de início de sessão."
+      "ExportHelp": "O ficheiro inclui detalhes de depuração para o suporte. Não tem segredos de início de sessão.",
+      "Remove": "Remove all data",
+      "Uninstall": "Uninstall Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Cancelar",
       "DisconnectAction": "Desligar",
       "DisconnectBody": "O Bondery Bridge deixa de adicionar ligações e termina a sessão do LinkedIn neste computador. As pessoas que já adicionou ficam no Bondery.",
       "DisconnectTitle": "Desligar o LinkedIn?",
+      "RemoveAction": "Remove and quit",
+      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+      "RemoveTitle": "Remove all Bondery Bridge data?",
       "ServerAction": "Terminar sessão e continuar",
       "ServerBody": "Para usar outro servidor, o Bondery Bridge termina a sessão primeiro. O LinkedIn permanece ligado.",
       "ServerTitle": "Terminar a sessão de {host}?",
       "SignOutAction": "Terminar sessão",
       "SignOutBody": "A sincronização pára até voltar a iniciar sessão. O LinkedIn permanece ligado.",
-      "SignOutTitle": "Terminar a sessão do Bondery?"
+      "SignOutTitle": "Terminar a sessão do Bondery?",
+      "UninstallAction": "Uninstall",
+      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+      "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "As notificações do Bondery Bridge estão desligadas nas definições do sistema.",

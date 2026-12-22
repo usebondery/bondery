@@ -46,14 +46,14 @@ impl Connector for LinkedInConnector {
     fn policy(&self) -> ConnectorPolicy {
         ConnectorPolicy {
             max_webviews: 1,
-            max_discovery_pages: 5,
+            max_discovery_pages: 3,
             max_imports_per_run: 200,
             max_enrichments_per_run: 25,
             max_enrichments_per_day: 70,
             request_gap_min: Duration::from_millis(900),
             request_gap_max: Duration::from_millis(1800),
-            item_gap_min: Duration::from_secs(8),
-            item_gap_max: Duration::from_secs(20),
+            item_gap_min: Duration::from_secs(20),
+            item_gap_max: Duration::from_secs(45),
             min_hours_between_runs: 20,
         }
     }

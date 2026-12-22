@@ -120,3 +120,15 @@ export function disconnectLinkedIn(): Promise<null> {
 export function exportDiagnostics(): Promise<string> {
   return commands.exportDiagnostics();
 }
+
+export function syncNow(): Promise<null> {
+  return commands.syncNow();
+}
+
+export function removeAllData(): Promise<null> {
+  return commands.removeAllData();
+}
+
+export function uninstallBridge(): Promise<null> {
+  return commands.uninstall();
+}

@@ -30,6 +30,11 @@ use crate::settings::{AccountRecord, Database, SessionWrite};
 #[cfg(test)]
 pub use keychain::MemorySecretStore;
 
+#[cfg(test)]
+pub fn memory_secrets(store: Arc<MemorySecretStore>) -> Arc<dyn SecretStore> {
+    store
+}
+
 use crate::api::devices::join_origin;
 use crate::linkedin::LinkedInFlow;
 use crate::schemas::bridge_heartbeat_request::BridgeHeartbeatRequest;
@@ -83,7 +88,7 @@ pub enum SignInPhase {
 pub struct BridgeCore {
     pub(crate) db: Database,
     secrets: Arc<dyn SecretStore>,
-    http: ApiClient,
+    pub(crate) http: ApiClient,
     tokens: TokenStore,
     pub(crate) version: String,
     platform: Option<DesktopPlatform>,
@@ -95,6 +100,7 @@ pub struct BridgeCore {
     phase: Mutex<SignInPhase>,
     cancel_sign_in: AtomicBool,
     pub(crate) linkedin: Mutex<LinkedInFlow>,
+    pub(crate) run: Mutex<crate::sync::linkedin_run::RunBridge>,
 }
 
 impl BridgeCore {
@@ -144,6 +150,7 @@ impl BridgeCore {
             phase: Mutex::new(SignInPhase::Idle),
             cancel_sign_in: AtomicBool::new(false),
             linkedin: Mutex::new(LinkedInFlow::new()),
+            run: Mutex::new(crate::sync::linkedin_run::RunBridge::new()),
         };
         core.restore_session()?;
         Ok(core)
@@ -175,6 +182,74 @@ impl BridgeCore {
 
     pub(crate) fn computer_name(&self) -> &str {
         &self.computer_name
+    }
+
+    #[must_use]
+    pub fn data_dir(&self) -> &Path {
+        &self.data_dir
+    }
+
+    /// Close SQLite so cleanup can delete the file.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the replacement connection cannot open.
+    pub fn close_database(&self) -> Result<(), Error> {
+        self.db.close()
+    }
+
+    /// Delete the stored refresh token and clear the in-memory session.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the keychain delete fails.
+    pub fn forget_local_secrets(&self) -> Result<(), Error> {
+        let account = self.db.account()?;
+        if let (Some(origin), Some(user_id)) = (account.api_origin, account.user_id) {
+            self.secrets.delete(&refresh_key(&origin, &user_id))?;
+        }
+        self.tokens.clear();
+        self.http.set_device_id(None);
+        Ok(())
+    }
+
+    /// Best-effort `DELETE /bridge/devices/current`. Offline does not fail cleanup.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when a token refresh fails for a reason other than transport.
+    pub async fn delete_server_device(&self) -> Result<(), Error> {
+        let account = self.db.account()?;
+        if !account.signed_in {
+            return Ok(());
+        }
+        let Some(base) = account.resource.clone() else {
+            return Ok(());
+        };
+        let token = match self.refresh_access_token().await {
+            Ok(token) => token,
+            Err(error) => {
+                log::warn!("device delete token: {}", error.code());
+                return Ok(());
+            }
+        };
+        crate::api::runs::delete_current_device(&self.http, &base, &token).await
+    }
+
+    #[cfg(test)]
+    pub fn refresh_token_present(&self) -> bool {
+        let Ok(account) = self.db.account() else {
+            return false;
+        };
+        match (account.api_origin, account.user_id) {
+            (Some(origin), Some(user_id)) => self
+                .secrets
+                .get(&refresh_key(&origin, &user_id))
+                .ok()
+                .flatten()
+                .is_some(),
+            _ => false,
+        }
     }
 
     /// Sign in to a Bondery server. `address` overrides the stored server when present.

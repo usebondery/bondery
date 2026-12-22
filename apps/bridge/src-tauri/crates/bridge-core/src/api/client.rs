@@ -94,6 +94,19 @@ impl ApiClient {
         self.send(builder, url, Some(bytes)).await
     }
 
+    pub async fn delete_bearer(
+        &self,
+        url: &str,
+        access_token: &str,
+    ) -> Result<HttpResponse, Error> {
+        let builder = self.http.delete(url).header(
+            AUTHORIZATION,
+            HeaderValue::from_str(&format!("Bearer {access_token}"))
+                .map_err(|_error| Error::ExchangeFailed)?,
+        );
+        self.send(builder, url, None).await
+    }
+
     pub async fn post_form(
         &self,
         url: &str,

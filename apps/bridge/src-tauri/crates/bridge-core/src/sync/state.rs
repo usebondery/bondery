@@ -36,13 +36,6 @@ pub struct DeviceRow {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-#[cfg_attr(
-    not(test),
-    expect(
-        dead_code,
-        reason = "unit tests insert sync_run rows; production code does not write that table yet"
-    )
-)]
 pub struct SyncRunRow {
     pub id: String,
     pub api_origin: String,
@@ -567,13 +560,6 @@ pub fn device_row(
     })
 }
 
-#[cfg_attr(
-    not(test),
-    expect(
-        dead_code,
-        reason = "unit tests insert sync_run rows; production code does not write that table yet"
-    )
-)]
 pub fn insert_sync_run(db: &Database, row: &SyncRunRow) -> Result<(), Error> {
     db.with(|conn| {
         conn.execute(
@@ -600,6 +586,70 @@ pub fn insert_sync_run(db: &Database, row: &SyncRunRow) -> Result<(), Error> {
             ],
         )?;
         Ok(())
+    })
+}
+
+pub fn update_sync_run(db: &Database, row: &SyncRunRow) -> Result<(), Error> {
+    db.with(|conn| {
+        conn.execute(
+            "UPDATE sync_run SET status = ?2, finished_at = ?3, cursor_json = ?4,
+                    discovered = ?5, imported = ?6, enriched = ?7, failed = ?8, error_code = ?9
+             WHERE id = ?1",
+            rusqlite::params![
+                row.id,
+                row.status,
+                row.finished_at,
+                row.cursor_json,
+                row.discovered,
+                row.imported,
+                row.enriched,
+                row.failed,
+                row.error_code,
+            ],
+        )?;
+        Ok(())
+    })
+}
+
+pub fn open_sync_run(
+    db: &Database,
+    api_origin: &str,
+    user_id: &str,
+    connector: &str,
+) -> Result<Option<SyncRunRow>, Error> {
+    db.with(|conn| {
+        conn.query_row(
+            "SELECT id, api_origin, user_id, connector, account_ref, trigger, status, started_at,
+                    finished_at, cursor_json, discovered, imported, enriched, failed, error_code
+             FROM sync_run
+             WHERE api_origin = ?1 AND user_id = ?2 AND connector = ?3 AND finished_at IS NULL
+             ORDER BY started_at DESC
+             LIMIT 1",
+            rusqlite::params![api_origin, user_id, connector],
+            read_sync_run,
+        )
+        .optional()
+        .map_err(Error::from)
+    })
+}
+
+fn read_sync_run(row: &rusqlite::Row<'_>) -> rusqlite::Result<SyncRunRow> {
+    Ok(SyncRunRow {
+        id: row.get(0)?,
+        api_origin: row.get(1)?,
+        user_id: row.get(2)?,
+        connector: row.get(3)?,
+        account_ref: row.get(4)?,
+        trigger: row.get(5)?,
+        status: row.get(6)?,
+        started_at: row.get(7)?,
+        finished_at: row.get(8)?,
+        cursor_json: row.get(9)?,
+        discovered: row.get(10)?,
+        imported: row.get(11)?,
+        enriched: row.get(12)?,
+        failed: row.get(13)?,
+        error_code: row.get(14)?,
     })
 }
 

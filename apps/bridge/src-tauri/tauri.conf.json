@@ -30,6 +30,7 @@
     "targets": ["nsis", "dmg", "app"],
     "windows": {
       "nsis": {
+        "installerHooks": "windows/hooks.nsh",
         "installMode": "currentUser"
       }
     }

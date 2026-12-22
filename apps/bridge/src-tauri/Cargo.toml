@@ -103,6 +103,7 @@ tauri-specta = { version = "=2.0.0-rc.30", features = ["typescript"] }
 sys-locale = "0.3"
 jiff = "1.1.1"
 log = "0.4.35"
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]

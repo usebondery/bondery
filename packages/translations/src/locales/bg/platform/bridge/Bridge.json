@@ -93,19 +93,27 @@
       "Export": "Експортиране на диагностика",
       "ExportDone": "Диагностиката е запазена.",
       "ExportFailed": "Bondery Bridge не успя да запази файла с диагностиката.",
-      "ExportHelp": "Файлът съдържа данни за отстраняване на грешки за поддръжката. Няма тайни за влизане."
+      "ExportHelp": "Файлът съдържа данни за отстраняване на грешки за поддръжката. Няма тайни за влизане.",
+      "Remove": "Remove all data",
+      "Uninstall": "Uninstall Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Отказ",
       "DisconnectAction": "Прекъсване",
       "DisconnectBody": "Bondery Bridge спира да добавя контакти и излиза от LinkedIn на този компютър. Хората, които вече са добавени, остават в Bondery.",
       "DisconnectTitle": "Прекъсване на LinkedIn?",
+      "RemoveAction": "Remove and quit",
+      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+      "RemoveTitle": "Remove all Bondery Bridge data?",
       "ServerAction": "Излизане и продължаване",
       "ServerBody": "За друг сървър Bondery Bridge първо те извежда. LinkedIn остава свързан.",
       "ServerTitle": "Излизане от {host}?",
       "SignOutAction": "Излизане",
       "SignOutBody": "Синхронизацията спира, докато не влезеш отново. LinkedIn остава свързан.",
-      "SignOutTitle": "Излизане от Bondery?"
+      "SignOutTitle": "Излизане от Bondery?",
+      "UninstallAction": "Uninstall",
+      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+      "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Известията за Bondery Bridge са изключени в системните настройки.",

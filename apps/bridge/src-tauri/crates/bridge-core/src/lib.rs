@@ -25,7 +25,7 @@ pub use connector::{
 pub use error::Error;
 pub use i18n::{normalize_locale, translate};
 pub use linkedin::{now_ms, ConnectAction, ConnectUpdate};
-pub use mailbox::{OpKind, Reject, OP_DEADLINE_MS, REPLY_LIMIT};
+pub use mailbox::{Accepted, OpKind, Reject, OP_DEADLINE_MS, REPLY_LIMIT, RUN_OP_DEADLINE_MS};
 pub use navigation::{linkedin_navigation, Navigation};
 pub use platform::{computer_name, current_platform, DesktopPlatform};
 pub use present::{is_default_server, PresentQuery, TrayMenu, WelcomeState, WindowState};
@@ -33,6 +33,17 @@ pub use shell::{
     build_menu, commit_notice, format_clock, format_when, local_day, menu_labels, plan_notice,
     reconcile, status_line, tooltip, weekday_label, MenuAction, MenuContext, MenuItem,
     MenuPlatform, NoticeInput, NoticeKind, NoticeLedger, NoticeTarget, PlannedNotice,
+};
+pub use sync::cleanup::{remove_all_data, CleanupHost, CleanupPaths};
+pub use sync::engine::{JitterPacer, TickAction};
+pub use sync::linkedin_run::{discover_from, enrich_from, session_from};
+pub use sync::run::{
+    execute_run, watchdog_due, ConnectionItem, DiscoverResult, DiscoverStop, EnrichOutcome,
+    InstantPacer, Lease, Pacer, RunApi, RunOutcome, RunRequest, SessionState, SyncConnector,
+};
+pub use sync::scheduler::{
+    jitter_minutes, last_passed_slot, next_daily_run_at, should_catch_up, should_resume,
+    should_start_scheduled, sync_now_allowed, DEFAULT_SYNC_HOUR, TICK_SECONDS,
 };
 pub use sync::state::{project_status, NotifyPlan, StatusProjection, TrayIcon};
 

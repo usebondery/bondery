@@ -7,7 +7,7 @@ import { useFocusOnOpen } from "../useFocusOnOpen";
 import { ConfirmDialog } from "./ConfirmDialog";
 
 type SettingsTab = "general" | "sync" | "account" | "advanced";
-type ConfirmKind = "signOut" | "server" | "disconnect";
+type ConfirmKind = "signOut" | "server" | "disconnect" | "remove" | "uninstall";
 
 const TABS: SettingsTab[] = ["general", "sync", "account", "advanced"];
 
@@ -20,9 +20,11 @@ interface SettingsPanelProps {
   onOpenNotificationSettings: () => void;
   onPause: (paused: boolean) => void;
   onPeopleAdded: (enabled: boolean) => void;
+  onRemoveAllData: () => void;
   onSignOut: () => void;
   onStartAtLogin: (enabled: boolean) => void;
   onSyncNow: () => void;
+  onUninstall: () => void;
   onUpdatesAuto: (enabled: boolean) => void;
   snapshot: WindowSnapshot;
 }
@@ -76,7 +78,11 @@ function SettingsPanel(props: SettingsPanelProps) {
           />
         </Tabs.Panel>
         <Tabs.Panel pt="md" value="advanced">
-          <AdvancedTab {...props} />
+          <AdvancedTab
+            onAskRemove={() => setConfirm("remove")}
+            onAskUninstall={() => setConfirm("uninstall")}
+            {...props}
+          />
         </Tabs.Panel>
       </Tabs>
       {confirm === null ? null : (
@@ -96,6 +102,12 @@ function SettingsPanel(props: SettingsPanelProps) {
             }
             if (kind === "server") {
               props.onChangeServer(server.trim());
+            }
+            if (kind === "remove") {
+              props.onRemoveAllData();
+            }
+            if (kind === "uninstall") {
+              props.onUninstall();
             }
           }}
           opened
@@ -238,13 +250,27 @@ function AccountTab({
   );
 }
 
-function AdvancedTab({ snapshot, exportMessage, onExport }: SettingsPanelProps) {
+function AdvancedTab({
+  snapshot,
+  exportMessage,
+  onExport,
+  onAskRemove,
+  onAskUninstall,
+}: SettingsPanelProps & { onAskRemove: () => void; onAskUninstall: () => void }) {
   const t = useBridgeTranslations();
   return (
     <Stack gap="sm">
       <Text>{t("Settings.Advanced.ExportHelp")}</Text>
       <Button onClick={() => onExport()}>{t("Settings.Advanced.Export")}</Button>
       {exportMessage === null ? null : <Text aria-live="polite">{exportMessage}</Text>}
+      <Button color="red" onClick={() => onAskRemove()} variant="default">
+        {t("Settings.Advanced.Remove")}
+      </Button>
+      {snapshot.platform === "macos" ? (
+        <Button color="red" onClick={() => onAskUninstall()} variant="subtle">
+          {t("Settings.Advanced.Uninstall")}
+        </Button>
+      ) : null}
       <Text size="sm">{t("Settings.Version", { version: snapshot.version })}</Text>
     </Stack>
   );
@@ -268,6 +294,12 @@ function confirmTitle(t: TranslateFn<"Bridge">, kind: ConfirmKind | null, host: 
   if (kind === "disconnect") {
     return t("Settings.Confirm.DisconnectTitle");
   }
+  if (kind === "remove") {
+    return t("Settings.Confirm.RemoveTitle");
+  }
+  if (kind === "uninstall") {
+    return t("Settings.Confirm.UninstallTitle");
+  }
   return t("Settings.Confirm.SignOutTitle");
 }
 
@@ -278,6 +310,12 @@ function confirmBody(t: TranslateFn<"Bridge">, kind: ConfirmKind | null, host: s
   if (kind === "disconnect") {
     return t("Settings.Confirm.DisconnectBody");
   }
+  if (kind === "remove") {
+    return t("Settings.Confirm.RemoveBody");
+  }
+  if (kind === "uninstall") {
+    return t("Settings.Confirm.UninstallBody");
+  }
   return t("Settings.Confirm.SignOutBody");
 }
 
@@ -287,6 +325,12 @@ function confirmAction(t: TranslateFn<"Bridge">, kind: ConfirmKind | null): stri
   }
   if (kind === "disconnect") {
     return t("Settings.Confirm.DisconnectAction");
+  }
+  if (kind === "remove") {
+    return t("Settings.Confirm.RemoveAction");
+  }
+  if (kind === "uninstall") {
+    return t("Settings.Confirm.UninstallAction");
   }
   return t("Settings.Confirm.SignOutAction");
 }

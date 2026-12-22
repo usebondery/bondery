@@ -24,6 +24,12 @@ pub fn connector_reply(
         log::warn!("connector reply rejected: Oversize");
         return Ok(());
     }
+    if state.run_active() {
+        if !state.accept_run_reply(&reply, now_ms()) {
+            log::warn!("connector reply rejected: run");
+        }
+        return Ok(());
+    }
     match state.linkedin_reply(&reply, now_ms()) {
         Ok(update) => perform(&app, &update),
         Err(error) => {

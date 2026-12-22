@@ -93,19 +93,27 @@
       "Export": "Diagnose exportieren",
       "ExportDone": "Diagnose gespeichert.",
       "ExportFailed": "Bondery Bridge konnte die Diagnosedatei nicht speichern.",
-      "ExportHelp": "Die Datei enthält Debug-Details für den Support. Sie enthält keine Anmeldegeheimnisse."
+      "ExportHelp": "Die Datei enthält Debug-Details für den Support. Sie enthält keine Anmeldegeheimnisse.",
+      "Remove": "Alle Daten entfernen",
+      "Uninstall": "Bondery Bridge deinstallieren"
     },
     "Confirm": {
       "Cancel": "Abbrechen",
       "DisconnectAction": "Trennen",
       "DisconnectBody": "Bondery Bridge fügt keine Kontakte mehr hinzu und meldet LinkedIn auf diesem Computer ab. Personen, die es schon hinzugefügt hat, bleiben in Bondery.",
       "DisconnectTitle": "LinkedIn trennen?",
+      "RemoveAction": "Entfernen und beenden",
+      "RemoveBody": "Das meldet dich ab, trennt LinkedIn, löscht alles, was Bondery Bridge auf diesem Computer gespeichert hat, und beendet die App. Bereits hinzugefügte Personen bleiben in Bondery.",
+      "RemoveTitle": "Alle Bondery-Bridge-Daten entfernen?",
       "ServerAction": "Abmelden und fortfahren",
       "ServerBody": "Für einen anderen Server meldet Bondery Bridge dich zuerst ab. LinkedIn bleibt verbunden.",
       "ServerTitle": "Von {host} abmelden?",
       "SignOutAction": "Abmelden",
       "SignOutBody": "Die Synchronisierung stoppt, bis du dich wieder anmeldest. LinkedIn bleibt verbunden.",
-      "SignOutTitle": "Von Bondery abmelden?"
+      "SignOutTitle": "Von Bondery abmelden?",
+      "UninstallAction": "Deinstallieren",
+      "UninstallBody": "Das meldet dich von Bondery ab, trennt LinkedIn auf diesem Computer und löscht alles, was Bondery Bridge hier gespeichert hat. Bereits hinzugefügte Personen bleiben in Bondery.",
+      "UninstallTitle": "Bondery Bridge deinstallieren?"
     },
     "General": {
       "NotificationsOff": "Mitteilungen für Bondery Bridge sind in den Systemeinstellungen aus.",

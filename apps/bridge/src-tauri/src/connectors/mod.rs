@@ -1,4 +1,4 @@
 pub mod bridge;
-mod host;
+pub mod host;
 
 pub use host::perform;

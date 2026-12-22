@@ -93,19 +93,27 @@
       "Export": "Izvesti dijagnostiku",
       "ExportDone": "Dijagnostika je spremljena.",
       "ExportFailed": "Bondery Bridge nije mogao spremiti datoteku dijagnostike.",
-      "ExportHelp": "Datoteka ima pojedinosti za otklanjanje pogrešaka za podršku. Nema tajni prijave."
+      "ExportHelp": "Datoteka ima pojedinosti za otklanjanje pogrešaka za podršku. Nema tajni prijave.",
+      "Remove": "Remove all data",
+      "Uninstall": "Uninstall Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Odustati",
       "DisconnectAction": "Odspojiti",
       "DisconnectBody": "Bondery Bridge prestaje dodavati kontakte i odjavljuje se s LinkedIna na ovom računalu. Osobe koje je već dodao ostaju u Bonderyju.",
       "DisconnectTitle": "Odspojiti LinkedIn?",
+      "RemoveAction": "Remove and quit",
+      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+      "RemoveTitle": "Remove all Bondery Bridge data?",
       "ServerAction": "Odjaviti se i nastaviti",
       "ServerBody": "Za drugi poslužitelj Bondery Bridge te prvo odjavljuje. LinkedIn ostaje povezan.",
       "ServerTitle": "Odjaviti se s poslužitelja {host}?",
       "SignOutAction": "Odjaviti se",
       "SignOutBody": "Sinkronizacija staje dok se ponovno ne prijaviš. LinkedIn ostaje povezan.",
-      "SignOutTitle": "Odjaviti se iz Bonderyja?"
+      "SignOutTitle": "Odjaviti se iz Bonderyja?",
+      "UninstallAction": "Uninstall",
+      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+      "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Obavijesti za Bondery Bridge isključene su u postavkama sustava.",

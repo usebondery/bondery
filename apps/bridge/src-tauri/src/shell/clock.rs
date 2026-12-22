@@ -12,8 +12,8 @@ pub fn now_unix() -> i64 {
 }
 
 #[must_use]
-pub fn utc_offset_seconds() -> i32 {
-    jiff::ZonedDateTime::now().offset().seconds()
+pub fn time_zone() -> jiff::tz::TimeZone {
+    jiff::tz::TimeZone::system()
 }
 
 pub fn locale(core: &BridgeCore) -> String {

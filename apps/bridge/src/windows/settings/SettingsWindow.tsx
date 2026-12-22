@@ -7,11 +7,14 @@ import {
   exportDiagnostics,
   openBondery,
   openNotificationSettings,
+  removeAllData,
   setPaused,
   setPeopleAdded,
   setStartAtLogin,
   setUpdatesAuto,
   signOut,
+  syncNow,
+  uninstallBridge,
   type WindowSnapshot,
   windowSnapshot,
 } from "../../lib/ipc";
@@ -63,13 +66,21 @@ export function SettingsWindow() {
       onPeopleAdded={(enabled) => {
         detachPromise(setPeopleAdded(enabled).then(reload));
       }}
+      onRemoveAllData={() => {
+        detachPromise(removeAllData());
+      }}
       onSignOut={() => {
         detachPromise(signOut().then(reload));
       }}
       onStartAtLogin={(enabled) => {
         detachPromise(setStartAtLogin(enabled).then(reload));
       }}
-      onSyncNow={reload}
+      onSyncNow={() => {
+        detachPromise(syncNow().then(reload, reload));
+      }}
+      onUninstall={() => {
+        detachPromise(uninstallBridge());
+      }}
       onUpdatesAuto={(enabled) => {
         detachPromise(setUpdatesAuto(enabled).then(reload));
       }}

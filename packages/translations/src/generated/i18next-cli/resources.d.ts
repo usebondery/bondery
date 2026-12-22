@@ -2651,19 +2651,27 @@ export default interface Resources {
         "Export": "Export diagnostics",
         "ExportDone": "Diagnostics saved.",
         "ExportFailed": "Bondery Bridge couldn't save the diagnostics file.",
-        "ExportHelp": "The file includes debug details for support. It has no sign-in secrets."
+        "ExportHelp": "The file includes debug details for support. It has no sign-in secrets.",
+        "Remove": "Remove all data",
+        "Uninstall": "Uninstall Bondery Bridge"
       },
       "Confirm": {
         "Cancel": "Cancel",
         "DisconnectAction": "Disconnect",
         "DisconnectBody": "Bondery Bridge stops adding connections and signs out of LinkedIn on this computer. People it already added stay in Bondery.",
         "DisconnectTitle": "Disconnect LinkedIn?",
+        "RemoveAction": "Remove and quit",
+        "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+        "RemoveTitle": "Remove all Bondery Bridge data?",
         "ServerAction": "Sign out and continue",
         "ServerBody": "To use a different server, Bondery Bridge signs out first. LinkedIn stays connected.",
         "ServerTitle": "Sign out of {host}?",
         "SignOutAction": "Sign out",
         "SignOutBody": "Syncing stops until you sign in again. LinkedIn stays connected.",
-        "SignOutTitle": "Sign out of Bondery?"
+        "SignOutTitle": "Sign out of Bondery?",
+        "UninstallAction": "Uninstall",
+        "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+        "UninstallTitle": "Uninstall Bondery Bridge?"
       },
       "General": {
         "NotificationsOff": "Notifications are off for Bondery Bridge in System Settings.",

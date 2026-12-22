@@ -89,6 +89,11 @@ impl Error {
     }
 
     #[must_use]
+    pub fn is_throttled(&self) -> bool {
+        matches!(self, Self::Message(text) if text == "throttled")
+    }
+
+    #[must_use]
     pub const fn code(&self) -> &'static str {
         match self {
             Self::Unreachable { .. } => "unreachable",

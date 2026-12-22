@@ -146,6 +146,7 @@ impl LinkedInFlow {
                 recent_urns,
             } => self.on_baseline(db, watermark_ms, &recent_urns),
             Accepted::Failed { code } => self.on_failed(db, &code),
+            Accepted::Discover { .. } | Accepted::Enrich { .. } => Ok(self.view(vec![])),
         }
     }
 
@@ -415,6 +416,8 @@ const fn op_name(op: OpKind) -> &'static str {
     match op {
         OpKind::Session => "session",
         OpKind::Baseline => "baseline",
+        OpKind::Discover => "discover",
+        OpKind::Enrich => "enrich",
     }
 }
 
@@ -507,6 +510,18 @@ pub fn other_linkedin_computer(body: &str, this_computer: &str) -> Option<String
     }
 }
 
+fn heartbeat_next_allowed(body: &str) -> Option<i64> {
+    let parsed: crate::schemas::bridge_heartbeat_response::BridgeHeartbeatResponse =
+        serde_json::from_str(body).ok()?;
+    let value = serde_json::to_value(parsed).ok()?;
+    let raw = value
+        .pointer("/connectors/linkedin/nextAllowedAt")?
+        .as_str()?;
+    raw.parse::<jiff::Timestamp>()
+        .ok()
+        .map(jiff::Timestamp::as_second)
+}
+
 fn lock<T>(mutex: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     mutex
         .lock()
@@ -516,6 +531,7 @@ fn lock<T>(mutex: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 impl BridgeCore {
     pub fn apply_heartbeat(&self, body: &str) {
         let name = other_linkedin_computer(body, self.computer_name());
+        let next = heartbeat_next_allowed(body);
         let mut live = lock(&self.live);
         if let Some(computer) = name {
             live.synced_elsewhere = true;
@@ -524,6 +540,8 @@ impl BridgeCore {
             live.synced_elsewhere = false;
             live.elsewhere_computer.clear();
         }
+        live.next_allowed_at = next;
+        live.lease_allows_sync = next.is_none_or(|at| now_ms() / 1000 >= at);
     }
 
     pub(crate) fn linkedin_phase(&self) -> String {
@@ -635,6 +653,10 @@ impl BridgeCore {
             let mut live = lock(&self.live);
             live.synced_elsewhere = false;
             live.elsewhere_computer.clear();
+            drop(live);
+            if let Err(error) = self.note_linkedin_seen(now_ms() / 1000) {
+                log::warn!("linkedin seen: {}", error.code());
+            }
         }
     }
 }

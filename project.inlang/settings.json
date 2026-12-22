@@ -37,6 +37,7 @@
       "AccountDeletedEmail": "./packages/translations/src/locales/{locale}/platform/email/AccountDeletedEmail.json",
       "AddPeopleToGroupSelectionModal": "./packages/translations/src/locales/{locale}/features/modals/AddPeopleToGroupSelectionModal.json",
       "AppNavigation": "./packages/translations/src/locales/{locale}/platform/web/AppNavigation.json",
+      "Bridge": "./packages/translations/src/locales/{locale}/platform/bridge/Bridge.json",
       "ChatPage": "./packages/translations/src/locales/{locale}/features/pages/ChatPage.json",
       "Checkout": "./packages/translations/src/locales/{locale}/features/pages/Checkout.json",
       "CommandPalette": "./packages/translations/src/locales/{locale}/platform/web/CommandPalette.json",
@@ -107,6 +108,12 @@
       "TrialEndingEmail": "./packages/translations/src/locales/{locale}/platform/email/TrialEndingEmail.json",
       "UnavailablePage": "./packages/translations/src/locales/{locale}/features/pages/UnavailablePage.json",
       "validation": "./packages/translations/src/locales/{locale}/validation.json",
+      "WebsiteBlog": "./packages/translations/src/locales/{locale}/platform/website/WebsiteBlog.json",
+      "WebsiteDocs": "./packages/translations/src/locales/{locale}/platform/website/WebsiteDocs.json",
+      "WebsiteLanding": "./packages/translations/src/locales/{locale}/platform/website/WebsiteLanding.json",
+      "WebsiteLandingVisuals": "./packages/translations/src/locales/{locale}/platform/website/WebsiteLandingVisuals.json",
+      "WebsiteLegal": "./packages/translations/src/locales/{locale}/platform/website/WebsiteLegal.json",
+      "WebsiteNotFound": "./packages/translations/src/locales/{locale}/platform/website/WebsiteNotFound.json",
       "WelcomeEmail": "./packages/translations/src/locales/{locale}/platform/email/WelcomeEmail.json"
     },
     "variableReferencePattern": ["{", "}"]

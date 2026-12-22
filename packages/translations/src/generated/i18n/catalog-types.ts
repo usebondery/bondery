@@ -191,6 +191,8 @@ export type BridgeCatalog = {
       ExportDone: string;
       ExportFailed: string;
       ExportHelp: string;
+      Remove: string;
+      Uninstall: string;
     };
     Confirm: {
       Cancel: string;
@@ -202,7 +204,13 @@ export type BridgeCatalog = {
       ServerTitle: string;
       SignOutAction: string;
       SignOutBody: string;
+      RemoveAction: string;
+      RemoveBody: string;
+      RemoveTitle: string;
       SignOutTitle: string;
+      UninstallAction: string;
+      UninstallBody: string;
+      UninstallTitle: string;
     };
     General: {
       NotificationsOff: string;

@@ -93,19 +93,27 @@
       "Export": "Vie diagnostiikka",
       "ExportDone": "Diagnostiikka on tallennettu.",
       "ExportFailed": "Bondery Bridge ei voinut tallentaa diagnostiikkatiedostoa.",
-      "ExportHelp": "Tiedosto sisältää tukitietoja vianmääritykseen. Siinä ei ole kirjautumissalaisuuksia."
+      "ExportHelp": "Tiedosto sisältää tukitietoja vianmääritykseen. Siinä ei ole kirjautumissalaisuuksia.",
+      "Remove": "Remove all data",
+      "Uninstall": "Uninstall Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Peruuta",
       "DisconnectAction": "Katkaise yhteys",
       "DisconnectBody": "Bondery Bridge lakkaa lisäämästä yhteyksiä ja kirjaa sinut ulos LinkedInistä tällä tietokoneella. Henkilöt, jotka on jo lisätty, jäävät Bonderyyn.",
       "DisconnectTitle": "Katkaise LinkedIn-yhteys?",
+      "RemoveAction": "Remove and quit",
+      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+      "RemoveTitle": "Remove all Bondery Bridge data?",
       "ServerAction": "Kirjaudu ulos ja jatka",
       "ServerBody": "Toista palvelinta varten Bondery Bridge kirjaa sinut ensin ulos. LinkedIn pysyy yhdistettynä.",
       "ServerTitle": "Kirjaudu ulos osoitteesta {host}?",
       "SignOutAction": "Kirjaudu ulos",
       "SignOutBody": "Synkronointi pysähtyy, kunnes kirjaudut uudelleen sisään. LinkedIn pysyy yhdistettynä.",
-      "SignOutTitle": "Kirjaudu ulos Bonderystä?"
+      "SignOutTitle": "Kirjaudu ulos Bonderystä?",
+      "UninstallAction": "Uninstall",
+      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+      "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Ilmoitukset on poistettu käytöstä Bondery Bridgelle Järjestelmäasetuksissa.",

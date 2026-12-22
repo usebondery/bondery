@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use jiff::tz::TimeZone;
+
 use crate::account::{BridgeCore, SignInPhase};
 use crate::error::Error;
 use crate::i18n::{normalize_locale, translate};
@@ -65,7 +67,7 @@ pub struct PresentQuery<'a> {
     pub platform: MenuPlatform,
     pub locale: &'a str,
     pub now_unix: i64,
-    pub utc_offset_seconds: i32,
+    pub time_zone: TimeZone,
     pub update_version: Option<&'a str>,
 }
 
@@ -196,10 +198,10 @@ impl BridgeCore {
         self.save_notice_ledger(&ledger)?;
         let names: Vec<&str> = Vec::new();
         let weekday = parts.facts.last_success_unix.map_or_else(
-            || weekday_label(query.now_unix, query.utc_offset_seconds, query.locale),
-            |unix| weekday_label(unix, query.utc_offset_seconds, query.locale),
+            || weekday_label(query.now_unix, &query.time_zone, query.locale),
+            |unix| weekday_label(unix, &query.time_zone, query.locale),
         );
-        let day = local_day(query.now_unix, query.utc_offset_seconds);
+        let day = local_day(query.now_unix, &query.time_zone);
         let input = NoticeInput {
             status: &status,
             previously_signed_in: parts.facts.previously_signed_in,
@@ -226,10 +228,10 @@ impl BridgeCore {
         &self,
         kind: NoticeKind,
         now: i64,
-        offset: i32,
+        tz: &TimeZone,
     ) -> Result<(), Error> {
         let mut ledger = self.notice_ledger()?;
-        commit_notice(&mut ledger, kind, now, &local_day(now, offset));
+        commit_notice(&mut ledger, kind, now, &local_day(now, tz));
         self.save_notice_ledger(&ledger)
     }
 
@@ -416,7 +418,7 @@ fn menu_context<'a>(
         linkedin_connected: parts.facts.linkedin_connected,
         next_allowed_at: parts.live.next_allowed_at,
         now_unix: query.now_unix,
-        utc_offset_seconds: query.utc_offset_seconds,
+        time_zone: query.time_zone.clone(),
         last_success_unix: parts.facts.last_success_unix,
         added_count: parts.facts.added_count,
         throttle_day: &parts.facts.throttle_day,
@@ -432,7 +434,7 @@ fn next_sync_clock(parts: &ViewParts, query: &PresentQuery<'_>) -> Option<String
     if query.now_unix >= at {
         return None;
     }
-    Some(format_clock(at, query.utc_offset_seconds))
+    Some(format_clock(at, &query.time_zone))
 }
 
 const fn next_allowed_passed(next_allowed_at: Option<i64>, now: i64) -> bool {

@@ -5,7 +5,7 @@ use tauri::plugin::PermissionState;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_notification::NotificationExt;
 
-use super::clock::{locale, now_unix, utc_offset_seconds};
+use super::clock::{locale, now_unix, time_zone};
 use super::windows::focus;
 
 pub fn register(app: &AppHandle) {
@@ -32,7 +32,7 @@ pub fn deliver(app: &AppHandle) {
     };
     let locale = locale(core.inner());
     let now = now_unix();
-    let offset = utc_offset_seconds();
+    let tz = time_zone();
     let query = PresentQuery {
         platform: if cfg!(windows) {
             bridge_core::MenuPlatform::Windows
@@ -41,14 +41,14 @@ pub fn deliver(app: &AppHandle) {
         },
         locale: &locale,
         now_unix: now,
-        utc_offset_seconds: offset,
+        time_zone: tz.clone(),
         update_version: None,
     };
     let Ok(Some(notice)) = core.peek_notice(&query) else {
         return;
     };
     if show(app, &notice) {
-        if let Err(error) = core.commit_planned_notice(notice.kind, now, offset) {
+        if let Err(error) = core.commit_planned_notice(notice.kind, now, &tz) {
             log::error!("commit notice: {error}");
         }
     }

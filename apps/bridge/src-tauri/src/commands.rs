@@ -10,7 +10,7 @@ use tauri::{AppHandle, State};
 use crate::connectors::perform;
 use crate::shell::{
     apply_autostart, locale, notifications_permitted, now_unix, open_external, open_path, refresh,
-    utc_offset_seconds,
+    time_zone,
 };
 
 #[derive(Clone, Debug, Serialize, Type)]
@@ -324,6 +324,36 @@ pub fn open_notification_settings(app: AppHandle) {
 }
 
 #[tauri::command]
+pub async fn sync_now(app: AppHandle) -> Result<(), String> {
+    crate::sync::sync_now(&app).await;
+    log_refresh(&app);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn remove_all_data(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    crate::sync::run_cleanup(&app, &state)
+        .await
+        .map_err(|error| user_error(&error))?;
+    app.exit(0);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn uninstall(app: AppHandle, state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
+    crate::sync::run_cleanup(&app, &state)
+        .await
+        .map_err(|error| user_error(&error))?;
+    #[cfg(target_os = "macos")]
+    crate::sync::move_app_to_trash().map_err(|error| user_error(&error))?;
+    app.exit(0);
+    Ok(())
+}
+
+#[tauri::command]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
@@ -532,7 +562,7 @@ fn query(locale: &str) -> PresentQuery<'_> {
         },
         locale,
         now_unix: now_unix(),
-        utc_offset_seconds: utc_offset_seconds(),
+        time_zone: time_zone(),
         update_version: None,
     }
 }

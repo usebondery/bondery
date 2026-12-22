@@ -93,19 +93,27 @@
       "Export": "Eksportuoti diagnostiką",
       "ExportDone": "Diagnostika išsaugota.",
       "ExportFailed": "Bondery Bridge nepavyko išsaugoti diagnostikos failo.",
-      "ExportHelp": "Faile yra derinimo informacija palaikymui. Prisijungimo paslapčių jame nėra."
+      "ExportHelp": "Faile yra derinimo informacija palaikymui. Prisijungimo paslapčių jame nėra.",
+      "Remove": "Remove all data",
+      "Uninstall": "Uninstall Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Atšaukti",
       "DisconnectAction": "Atjungti",
       "DisconnectBody": "Bondery Bridge nustoja pridėti kontaktus ir atsijungia nuo LinkedIn šiame kompiuteryje. Jau pridėti asmenys lieka Bondery.",
       "DisconnectTitle": "Atjungti LinkedIn?",
+      "RemoveAction": "Remove and quit",
+      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+      "RemoveTitle": "Remove all Bondery Bridge data?",
       "ServerAction": "Atsijungti ir tęsti",
       "ServerBody": "Kad naudotum kitą serverį, Bondery Bridge pirmiausia tave atjungia. LinkedIn lieka prijungtas.",
       "ServerTitle": "Atsijungti nuo serverio {host}?",
       "SignOutAction": "Atsijungti",
       "SignOutBody": "Sinchronizavimas sustoja, kol vėl prisijungi. LinkedIn lieka prijungtas.",
-      "SignOutTitle": "Atsijungti nuo Bondery?"
+      "SignOutTitle": "Atsijungti nuo Bondery?",
+      "UninstallAction": "Uninstall",
+      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+      "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Pranešimai programai Bondery Bridge išjungti sistemos nustatymuose.",

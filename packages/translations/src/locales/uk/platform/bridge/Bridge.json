@@ -93,19 +93,27 @@
       "Export": "Експортувати діагностику",
       "ExportDone": "Діагностику збережено.",
       "ExportFailed": "Bondery Bridge не вдалося зберегти файл діагностики.",
-      "ExportHelp": "Файл містить налагоджувальні відомості для підтримки. У ньому немає секретів входу."
+      "ExportHelp": "Файл містить налагоджувальні відомості для підтримки. У ньому немає секретів входу.",
+      "Remove": "Remove all data",
+      "Uninstall": "Uninstall Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Скасувати",
       "DisconnectAction": "Від’єднати",
       "DisconnectBody": "Bondery Bridge припиняє додавати контакти і виходить з LinkedIn на цьому комп’ютері. Особи, яких вже додали, лишаються в Bondery.",
       "DisconnectTitle": "Від’єднати LinkedIn?",
+      "RemoveAction": "Remove and quit",
+      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+      "RemoveTitle": "Remove all Bondery Bridge data?",
       "ServerAction": "Вийти і продовжити",
       "ServerBody": "Щоб використати інший сервер, Bondery Bridge спочатку виконує вихід. LinkedIn лишається підключеним.",
       "ServerTitle": "Вийти з {host}?",
       "SignOutAction": "Вийти",
       "SignOutBody": "Синхронізація зупиняється, доки ви не увійдете знову. LinkedIn лишається підключеним.",
-      "SignOutTitle": "Вийти з Bondery?"
+      "SignOutTitle": "Вийти з Bondery?",
+      "UninstallAction": "Uninstall",
+      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+      "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "Сповіщення Bondery Bridge вимкнено в системних налаштуваннях.",

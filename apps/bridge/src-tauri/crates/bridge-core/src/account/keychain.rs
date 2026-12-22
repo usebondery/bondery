@@ -93,6 +93,15 @@ impl MemorySecretStore {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
+
+    pub fn put(&self, key: &str, secret: &str) {
+        self.lock().insert(key.to_owned(), secret.to_owned());
+    }
+
+    #[must_use]
+    pub fn read(&self, key: &str) -> Option<String> {
+        self.lock().get(key).cloned()
+    }
 }
 
 /// Write a rotated refresh token, then publish the access token.

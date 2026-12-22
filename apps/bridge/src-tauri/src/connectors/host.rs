@@ -4,7 +4,7 @@ use std::time::Duration;
 use bridge_core::{
     clear_connector_dir, linkedin_data_dir, linkedin_navigation, now_ms, translate, BridgeCore,
     ConnectAction, ConnectUpdate, Connector, LinkedInConnector, Navigation, LINKEDIN_PROFILE_ID,
-    OP_DEADLINE_MS,
+    OP_DEADLINE_MS, RUN_OP_DEADLINE_MS,
 };
 use tauri::webview::PageLoadEvent;
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
@@ -141,12 +141,44 @@ fn close_linkedin(app: &AppHandle) {
     }
 }
 
+pub fn clear_store(app: &AppHandle) -> Result<(), String> {
+    clear_linkedin(app)
+}
+
 fn clear_linkedin(app: &AppHandle) -> Result<(), String> {
     if let Some(window) = app.get_webview_window(LABEL) {
         log_window("clear browsing data", window.clear_all_browsing_data());
         log_window("destroy", window.destroy());
     }
     clear_connector_dir(&connector_dir(app)?).map_err(|error| error.to_string())
+}
+
+pub fn open_hidden(app: &AppHandle) -> Result<(), String> {
+    open_linkedin(app, false)
+}
+
+pub fn close_if_idle(app: &AppHandle) {
+    let Some(core) = app.try_state::<Arc<BridgeCore>>() else {
+        return;
+    };
+    if core.run_active() {
+        return;
+    }
+    close_linkedin(app);
+}
+
+pub fn eval_run(app: &AppHandle, body: &str) -> Result<(), String> {
+    let Some(window) = app.get_webview_window(LABEL) else {
+        return Err("LinkedIn window is not open.".to_owned());
+    };
+    let quoted = serde_json::to_string(body).map_err(|error| error.to_string())?;
+    window
+        .eval(format!(
+            "window.__BONDERY_BRIDGE__?.dispatch(JSON.parse({quoted}))"
+        ))
+        .map_err(|error| error.to_string())?;
+    arm_run_deadline(app, body);
+    Ok(())
 }
 
 fn eval_dispatch(app: &AppHandle, body: &str) -> Result<(), String> {
@@ -190,8 +222,30 @@ fn arm_deadline(app: &AppHandle, body: &str) {
     });
 }
 
+fn arm_run_deadline(app: &AppHandle, body: &str) {
+    let Ok(value) = serde_json::from_str::<serde_json::Value>(body) else {
+        return;
+    };
+    let Some(request_id) = value.get("requestId").and_then(serde_json::Value::as_str) else {
+        return;
+    };
+    let request_id = request_id.to_owned();
+    let app = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(run_deadline_wait());
+        let Some(core) = app.try_state::<Arc<BridgeCore>>() else {
+            return;
+        };
+        core.expire_run_op(&request_id, now_ms());
+    });
+}
+
 fn deadline_wait() -> Duration {
     Duration::from_millis(u64::try_from(OP_DEADLINE_MS).unwrap_or(30_000))
+}
+
+fn run_deadline_wait() -> Duration {
+    Duration::from_millis(u64::try_from(RUN_OP_DEADLINE_MS).unwrap_or(90_000))
 }
 
 fn navigate(app: &AppHandle, url: &str) -> Result<(), String> {

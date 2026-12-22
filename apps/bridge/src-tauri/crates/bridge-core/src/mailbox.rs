@@ -4,11 +4,14 @@ use crate::schemas::bridge_reply::BridgeReply;
 
 pub const REPLY_LIMIT: usize = 2 * 1024 * 1024;
 pub const OP_DEADLINE_MS: i64 = 30_000;
+pub const RUN_OP_DEADLINE_MS: i64 = 90_000;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OpKind {
     Session,
     Baseline,
+    Discover,
+    Enrich,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -39,6 +42,12 @@ pub enum Accepted {
         watermark_ms: Option<i64>,
         recent_urns: Vec<String>,
     },
+    Discover {
+        result: serde_json::Value,
+    },
+    Enrich {
+        result: serde_json::Value,
+    },
     Failed {
         code: String,
     },
@@ -57,12 +66,23 @@ impl Mailbox {
     }
 
     pub fn begin(&mut self, run_id: String, request_id: String, op: OpKind, now_ms: i64) {
+        self.begin_until(run_id, request_id, op, now_ms, OP_DEADLINE_MS);
+    }
+
+    pub fn begin_until(
+        &mut self,
+        run_id: String,
+        request_id: String,
+        op: OpKind,
+        now_ms: i64,
+        deadline_ms: i64,
+    ) {
         self.active_run = Some(run_id.clone());
         self.pending = Some(Pending {
             request_id,
             run_id,
             op,
-            deadline_ms: now_ms.saturating_add(OP_DEADLINE_MS),
+            deadline_ms: now_ms.saturating_add(deadline_ms),
         });
     }
 
@@ -149,7 +169,25 @@ fn classify(wire: &serde_json::Value, op: OpKind) -> Option<Accepted> {
     match op {
         OpKind::Session => session_result(result),
         OpKind::Baseline => baseline_result(result),
+        OpKind::Discover => discover_result(result),
+        OpKind::Enrich => enrich_result(result),
     }
+}
+
+fn discover_result(result: &serde_json::Value) -> Option<Accepted> {
+    let _: crate::schemas::bridge_discover_result::BridgeDiscoverResult =
+        serde_json::from_value(result.clone()).ok()?;
+    Some(Accepted::Discover {
+        result: result.clone(),
+    })
+}
+
+fn enrich_result(result: &serde_json::Value) -> Option<Accepted> {
+    let _: crate::schemas::bridge_enrich_result::BridgeEnrichResult =
+        serde_json::from_value(result.clone()).ok()?;
+    Some(Accepted::Enrich {
+        result: result.clone(),
+    })
 }
 
 fn session_result(result: &serde_json::Value) -> Option<Accepted> {

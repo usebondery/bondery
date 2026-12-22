@@ -266,6 +266,23 @@ impl Database {
         })
     }
 
+    /// Close the SQLite connection so the file can be deleted.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when a replacement in-memory database cannot open.
+    pub fn close(&self) -> Result<(), Error> {
+        let mut conn = self
+            .conn
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let dummy = Connection::open_in_memory()?;
+        let old = std::mem::replace(&mut *conn, dummy);
+        drop(old);
+        drop(conn);
+        Ok(())
+    }
+
     pub(crate) fn with<T>(
         &self,
         body: impl FnOnce(&Connection) -> Result<T, Error>,

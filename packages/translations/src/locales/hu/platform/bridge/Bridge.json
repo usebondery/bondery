@@ -93,19 +93,27 @@
       "Export": "Diagnosztika exportálása",
       "ExportDone": "A diagnosztika mentve.",
       "ExportFailed": "A Bondery Bridge nem tudta menteni a diagnosztikai fájlt.",
-      "ExportHelp": "A fájl hibakeresési adatokat tartalmaz a támogatáshoz. Nincs benne bejelentkezési titok."
+      "ExportHelp": "A fájl hibakeresési adatokat tartalmaz a támogatáshoz. Nincs benne bejelentkezési titok.",
+      "Remove": "Remove all data",
+      "Uninstall": "Uninstall Bondery Bridge"
     },
     "Confirm": {
       "Cancel": "Mégse",
       "DisconnectAction": "Leválasztás",
       "DisconnectBody": "A Bondery Bridge nem ad hozzá több kapcsolatot, és kijelentkezik a LinkedInről ezen a számítógépen. A már hozzáadott személyek a Bonderyben maradnak.",
       "DisconnectTitle": "Leválasztod a LinkedIn kapcsolatot?",
+      "RemoveAction": "Remove and quit",
+      "RemoveBody": "This signs you out, disconnects LinkedIn, deletes everything Bondery Bridge saved on this computer, and quits. People already added stay in Bondery.",
+      "RemoveTitle": "Remove all Bondery Bridge data?",
       "ServerAction": "Kijelentkezés és folytatás",
       "ServerBody": "Másik szerverhez a Bondery Bridge először kijelentkeztet. A LinkedIn csatlakoztatva marad.",
       "ServerTitle": "Kijelentkezel innen: {host}?",
       "SignOutAction": "Kijelentkezés",
       "SignOutBody": "A szinkronizálás addig áll, amíg újra be nem jelentkezel. A LinkedIn csatlakoztatva marad.",
-      "SignOutTitle": "Kijelentkezel a Bonderyből?"
+      "SignOutTitle": "Kijelentkezel a Bonderyből?",
+      "UninstallAction": "Uninstall",
+      "UninstallBody": "This signs out of Bondery, disconnects LinkedIn on this computer and deletes everything Bondery Bridge saved here. People it already added stay in Bondery.",
+      "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
       "NotificationsOff": "A Bondery Bridge értesítései ki vannak kapcsolva a rendszerbeállításokban.",

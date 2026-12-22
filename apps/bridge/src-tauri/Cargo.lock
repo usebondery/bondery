@@ -363,6 +363,7 @@ dependencies = [
  "tauri-plugin-process",
  "tauri-plugin-single-instance",
  "tauri-specta",
+ "tokio",
 ]
 
 [[package]]
@@ -382,6 +383,7 @@ dependencies = [
  "http-body-util",
  "hyper",
  "hyper-util",
+ "jiff",
  "json-serde",
  "keyring",
  "log",
