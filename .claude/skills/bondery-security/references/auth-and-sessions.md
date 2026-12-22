@@ -58,6 +58,10 @@ OAuth JWT verification checks:
 
 Integration tests: `apps/api/src/test/auth-integration.test.ts` and `apps/api/src/test/auth-mcp-protocol-integration.test.ts`.
 
+### CIMD signing keys on another origin
+
+Anyone can publish a client document, so its `jwks_uri` must be on the `client_id` origin. The only exceptions are the exact pairs in `apps/api/src/lib/auth/cross-origin-jwks.ts`. Never add a key origin to `trustedOrigins` (that also trusts it for redirects), and never match by suffix or wildcard.
+
 ## API keys
 
 `@better-auth/api-key` plugin (`apps/api/src/lib/auth/index.ts`):

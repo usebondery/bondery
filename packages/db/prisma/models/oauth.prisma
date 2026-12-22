@@ -36,7 +36,8 @@ model OauthClient {
   public                           Boolean?
   type                             String?
   requirePKCE                      Boolean?  @map("require_pkce")
-  dpopBoundAccessTokens            Boolean   @default(false) @map("dpop_bound_access_tokens")
+  /// Nullable: a CIMD refresh stores null when the client document omits the field.
+  dpopBoundAccessTokens            Boolean?  @default(false) @map("dpop_bound_access_tokens")
   /// CIMD provenance — Better Auth `getAuthTables` field `clientDiscoveryId`
   /// (`"cimd"` for Client ID Metadata Documents). First-party provisioned
   /// clients leave this null.

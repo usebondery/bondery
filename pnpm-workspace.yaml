@@ -61,7 +61,7 @@ packageExtensions:
       "@types/react": "*"
 
 overrides:
-  "@better-auth/core": "1.7.25"
+  "@better-auth/core": "1.7.31"
   "@react-email/ui": "6.11.16"
   "@types/node": "26.6.6"
   "@vitejs/plugin-react": "6.3.0"

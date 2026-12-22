@@ -2,10 +2,10 @@
   "betterAuth": {
     "entryCount": 14,
     "package": "@better-auth/passkey",
-    "version": "1.7.25"
+    "version": "1.7.31"
   },
   "entryCount": 67,
-  "fetchedAt": "2026-11-19T11:24:10.142Z",
+  "fetchedAt": "2026-12-22T23:34:15.446Z",
   "gitSha": "e97ba94ce7f73faa58314110ce3314438bc355c0",
   "sha256": "2975a91ab5d24878bab9c7d4dc2341408cd013052a7a936921ca6117f551f075",
   "url": "https://raw.githubusercontent.com/passkeydeveloper/passkey-authenticator-aaguids/main/aaguid.json"
