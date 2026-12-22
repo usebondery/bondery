@@ -88,6 +88,9 @@ export const MCP_SCOPE = "openid profile email offline_access mcp:read mcp:write
 
 export const CIMD_DISCOVERY_ID = CIMD_CLIENT_DISCOVERY_ID;
 
+/** Unique per process, because each suite deletes its own client when it ends. */
+export const MCP_TEST_CLIENT_ID = `mcp-test-client-${randomBytes(8).toString("hex")}`;
+
 export function base64url(input: Buffer): string {
   return input.toString("base64url");
 }
@@ -135,11 +138,17 @@ export async function createNativeSession(userId: string): Promise<string> {
   return token;
 }
 
-/** MCP-only public test client (CIMD stand-in). Linked only to the MCP resources. */
-export async function provisionMcpTestClient(clientId: string): Promise<void> {
+/**
+ * MCP-only public test client. Linked only to the MCP resources. Pass `null` as the discovery id
+ * for a suite that signs in: Better Auth resolves a `cimd` client by its URL, and this id is not one.
+ */
+export async function provisionMcpTestClient(
+  clientId: string,
+  clientDiscoveryId: string | null = CIMD_DISCOVERY_ID,
+): Promise<void> {
   await prisma.oauthClient.upsert({
     create: {
-      clientDiscoveryId: CIMD_DISCOVERY_ID,
+      clientDiscoveryId,
       clientId,
       clientSecret: null,
       grantTypes: ["authorization_code", "refresh_token"],
@@ -155,7 +164,7 @@ export async function provisionMcpTestClient(clientId: string): Promise<void> {
       type: "user-agent-based",
     },
     update: {
-      clientDiscoveryId: CIMD_DISCOVERY_ID,
+      clientDiscoveryId,
       disabled: false,
       grantTypes: ["authorization_code", "refresh_token"],
       public: true,

@@ -14,6 +14,7 @@ Config: `apps/api/src/lib/auth/index.ts`
 - `account.encryptOAuthTokens: true` — IdP tokens in `Account` encrypted at rest (AES-256-GCM via Better Auth secret). Do not read those columns via Prisma; use `auth.api.getAccessToken` when a plaintext provider token is required.
 - OAuth 2.1 / OIDC provider with PKCE required
 - Canonical resource: `BONDERY_PUBLIC_API_URL` with scope `api:access`
+- Discovery lists only scopes that a third-party client can get (`advertisedMetadata.scopes_supported`, from `MCP_OAUTH_SCOPES`). MCP clients ask for every listed scope, so a scope the server refuses ends their sign-in with `invalid_scope`. `api:access` is first-party only and must never appear there. `oauth-advertised-scopes.test.ts` enforces this in CI.
 - Issuer is always `BONDERY_PUBLIC_API_URL` — not `Host` / `X-Forwarded-*` (`auth/routes.ts`)
 
 OAuth client secrets provisioned at deploy only: `apps/api/scripts/provision-oauth-clients.ts` (not runtime admin API).
