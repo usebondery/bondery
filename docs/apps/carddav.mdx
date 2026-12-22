@@ -11,35 +11,8 @@ docSections:
   thunderbird: thunderbird
   other-apps: other-apps
   manage-devices: manage-devices
-hidden: true
-last_updated: 2026-12-04
+last_updated: 2026-12-22
 ---
-
-{/*
-  NOTE FOR THE CTO. Review before launch. Do not delete this comment until then.
-
-  This page describes the finished feature. M1 ships read-only download only:
-  devices receive Bondery contacts. These parts need later milestones.
-
-  M2 (incremental sync tokens):
-  - "How it works": the claim that a device fetches only what changed.
-  - "Troubleshooting": "Contacts are slow to sync".
-
-  M3 (edits from devices):
-  - "What syncs": the "both directions" claim.
-  - "What happens when you change something": every device-to-Bondery row, merges, conflicts.
-  - "Manage devices": "A paused device" and Resume (the mass-change guard).
-  - "Troubleshooting": "New phone contacts do not show up in Bondery".
-  - "FAQ": "If I delete a contact on my phone", "Why do my phone's groups not appear in Bondery".
-
-  Launch steps:
-  1. Remove `hidden: true` from the frontmatter. It keeps the page out of the sidebar, the
-     sitemap and llms.txt, and tells search engines not to index it.
-  2. Add "carddav" to docs/apps/meta.json after "mobile-app".
-  3. Run `pnpm run generate:doc-links` and `pnpm run check:docs`.
-  4. Check each client section against the current OS or app version.
-  5. Add the changelog entry to docs/changelog/unreleased.mdx.
-*/}
 
 CardDAV is the standard that address book apps use to share contacts. Bondery speaks it. Add Bondery to your phone or computer once, and your contacts appear in the address book you already use.
 
@@ -322,7 +295,8 @@ CardDAV is on by default. The operator can turn it off with `BONDERY_INFRA_CARDD
 | You do this | Bondery does this |
 |---|---|
 | Edit a synced field in Bondery | Every device gets the change at its next check. |
-| Edit a Bondery-only field, such as a note or a tag | Nothing reaches your devices. |
+| Edit a Bondery-only field, such as a note | Nothing reaches your devices. |
+| Change a contact's tags in Bondery | Every device gets the new list at its next check. |
 | Add a contact in Bondery | The contact appears on every device. |
 | Delete a contact in Bondery | The contact leaves every device. |
 | Edit a synced field on a device | Bondery updates the contact at once. Other devices get it at their next check. |
@@ -408,7 +382,7 @@ CardDAV runs on the Bondery API, not on the web app. On hosted Bondery that host
 </Accordion>
 <Accordion title="Why are some fields missing on my phone?">
 
-An address book card holds names, phones, emails, addresses, websites, socials, dates, and a photo. Notes, history, tags, groups, and reminders stay in Bondery. The card format has no place for them.
+An address book card holds names, phones, emails, addresses, websites, socials, dates, tags, and a photo. Some contacts apps do not show tags. Notes, history, groups, and reminders stay in Bondery. The card format has no place for them.
 
 </Accordion>
 <Accordion title="Why do my phone's groups not appear in Bondery?">
