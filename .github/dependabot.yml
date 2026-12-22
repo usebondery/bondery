@@ -6,6 +6,9 @@
 # repo-level "Grouped security updates" toggle, which has no API — see
 # .github/scripts/apply-repo-settings.sh).
 #
+# `labels` replaces the ecosystem default (`javascript`, `docker`, `github_actions`) so
+# every Dependabot PR carries the one `dependencies` label and nothing else.
+#
 # Routine dependency upgrades stay with the package-updater agent, not here.
 #
 # `cooldown` waits 7 days before proposing a newly published version. It does not delay
@@ -20,6 +23,8 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
     groups:
       security:
         applies-to: security-updates
@@ -33,6 +38,8 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
     groups:
       security:
         applies-to: security-updates
@@ -46,6 +53,8 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
     groups:
       security:
         applies-to: security-updates
@@ -59,6 +68,8 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
     groups:
       security:
         applies-to: security-updates
@@ -72,6 +83,8 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
     groups:
       security:
         applies-to: security-updates
