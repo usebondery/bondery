@@ -8,7 +8,7 @@ import { updatesCategoryConfig } from "../../../src/lib/blog/categories";
  */
 export const postMeta: PostMeta = {
   announce: {
-    enabled: false,
+    enabled: true,
   },
   author: sveetya.name,
   category: updatesCategoryConfig.slug,
