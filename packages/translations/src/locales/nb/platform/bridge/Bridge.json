@@ -149,6 +149,16 @@
     "CheckIn": "Besøk LinkedIn…",
     "ConnectLinkedIn": "Koble til LinkedIn…",
     "Exit": "Avslutt",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Handling nødvendig",
+      "none": "Oppdatert",
+      "paused": "Satt på pause",
+      "signed_out": "Ikke logget inn",
+      "stopped": "Stoppet",
+      "syncing": "Synkroniserer",
+      "waiting": "Venter"
+    },
     "LinkedInWaiting": "LinkedIn: tilkoblet, venter på innlogging",
     "NextSync": "Neste synkronisering: {time}",
     "NotSignedIn": "Ikke logget inn",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: følger med på nye forbindelser"
     },
     "SyncNow": "Synkroniser nå",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Oppdater nå",
     "WhenDate": "{date} kl. {time}",
     "WhenToday": "i dag kl. {time}"

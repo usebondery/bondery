@@ -149,6 +149,16 @@
     "CheckIn": "Deschide LinkedIn o dată…",
     "ConnectLinkedIn": "Conecta LinkedIn…",
     "Exit": "Ieși",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Acțiune necesară",
+      "none": "La zi",
+      "paused": "În pauză",
+      "signed_out": "Neautentificat",
+      "stopped": "Oprit",
+      "syncing": "Sincronizare",
+      "waiting": "În așteptare"
+    },
     "LinkedInWaiting": "LinkedIn: conectat, așteaptă autentificarea",
     "NextSync": "Următoarea sincronizare: {time}",
     "NotSignedIn": "Fără autentificare",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: urmărește contacte noi"
     },
     "SyncNow": "Sincroniza acum",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Actualiza acum",
     "WhenDate": "{date} la {time}",
     "WhenToday": "azi la {time}"

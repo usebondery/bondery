@@ -149,6 +149,16 @@
     "CheckIn": "Apsilankyti LinkedIn…",
     "ConnectLinkedIn": "Prijungti LinkedIn…",
     "Exit": "Išeiti",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Reikia veiksmo",
+      "none": "Atnaujinta",
+      "paused": "Pristabdyta",
+      "signed_out": "Neprisijungta",
+      "stopped": "Sustabdyta",
+      "syncing": "Sinchronizuojama",
+      "waiting": "Laukiama"
+    },
     "LinkedInWaiting": "LinkedIn: prijungtas, laukia prisijungimo",
     "NextSync": "Kitas sinchronizavimas: {time}",
     "NotSignedIn": "Neprisijungta",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: stebi naujus kontaktus"
     },
     "SyncNow": "Sinchronizuoti dabar",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Atnaujinti dabar",
     "WhenDate": "{date}, {time}",
     "WhenToday": "šiandien {time}"

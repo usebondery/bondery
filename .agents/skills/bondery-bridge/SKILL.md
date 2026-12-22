@@ -69,6 +69,7 @@ Full index: [references/README.md](references/README.md).
 - WSL2 `tauri dev` builds a Linux binary. Linux is not a v1 target. Run the app on macOS or Windows.
 - When `pkg-config` cannot see `webkit2gtk-4.1`, clippy runs on `bridge-core` only.
 - Pause is the only user stop control. Sync now appears only when `nextAllowedAt` has passed.
+- The tray icon is the colour Bondery logo with a top-right status badge. Hover text is `Bondery Bridge: {state}`. Do not draw a monochrome or edited logo. `pnpm run check:bridge-tray-icons` fails when the committed PNGs drift.
 - Baseline after LinkedIn connect: one discovery request, no lease, no import, status `watching`.
 - A second run with nothing new makes one discovery request.
 - Code namespace `bridge`. Do not put Bridge tables or routes under `sync`.
@@ -78,6 +79,7 @@ Full index: [references/README.md](references/README.md).
 - [ ] Trust boundaries unchanged: core owns secrets, LinkedIn webview has only `connector_reply`, UI has no network
 - [ ] Logic stayed in `bridge-core` unless it needs Tauri
 - [ ] Schema change regenerated JSON Schema and passed `pnpm run check:bridge-schemas`
+- [ ] Tray icon change regenerated PNGs and passed `pnpm run check:bridge-tray-icons`
 - [ ] Clippy silence uses `#[expect(..., reason)]`
 - [ ] `cargo test -p bridge-core` passed
 - [ ] `pnpm run check:changed` passed

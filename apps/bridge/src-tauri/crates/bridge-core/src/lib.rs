@@ -30,9 +30,9 @@ pub use navigation::{linkedin_navigation, Navigation};
 pub use platform::{computer_name, current_platform, DesktopPlatform};
 pub use present::{is_default_server, PresentQuery, TrayMenu, WelcomeState, WindowState};
 pub use shell::{
-    build_menu, commit_notice, format_clock, format_when, local_day, menu_labels, plan_notice,
-    reconcile, status_line, tooltip, weekday_label, MenuAction, MenuContext, MenuItem,
-    MenuPlatform, NoticeInput, NoticeKind, NoticeLedger, NoticeTarget, PlannedNotice,
+    build_menu, commit_notice, format_clock, format_when, hover_text, local_day, menu_labels,
+    plan_notice, reconcile, status_line, tooltip, weekday_label, MenuAction, MenuContext, MenuItem,
+    MenuPlatform, NoticeInput, NoticeKind, NoticeLedger, NoticeTarget, PlannedNotice, TrayBadge,
 };
 pub use sync::cleanup::{remove_all_data, CleanupHost, CleanupPaths};
 pub use sync::engine::{JitterPacer, TickAction};

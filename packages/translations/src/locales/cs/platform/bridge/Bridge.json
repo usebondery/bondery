@@ -149,6 +149,16 @@
     "CheckIn": "Podívat se na LinkedIn…",
     "ConnectLinkedIn": "Připojit LinkedIn…",
     "Exit": "Odejít",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Je potřeba akce",
+      "none": "Aktuální",
+      "paused": "Pozastaveno",
+      "signed_out": "Nepřihlášeno",
+      "stopped": "Zastaveno",
+      "syncing": "Synchronizace",
+      "waiting": "Čekání"
+    },
     "LinkedInWaiting": "LinkedIn: připojeno, čeká na přihlášení",
     "NextSync": "Další synchronizace: {time}",
     "NotSignedIn": "Nepřihlášeno",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: hlídá nová spojení"
     },
     "SyncNow": "Synchronizovat teď",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Aktualizovat teď",
     "WhenDate": "{date} v {time}",
     "WhenToday": "dnes v {time}"

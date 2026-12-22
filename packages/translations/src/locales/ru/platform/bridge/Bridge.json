@@ -149,6 +149,16 @@
     "CheckIn": "Открыть LinkedIn один раз…",
     "ConnectLinkedIn": "Подключить LinkedIn…",
     "Exit": "Выход",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Нужно действие",
+      "none": "Актуально",
+      "paused": "Пауза",
+      "signed_out": "Вход не выполнен",
+      "stopped": "Остановлено",
+      "syncing": "Синхронизация",
+      "waiting": "Ожидание"
+    },
     "LinkedInWaiting": "LinkedIn: подключён, ждёт входа",
     "NextSync": "Следующая синхронизация: {time}",
     "NotSignedIn": "Нет входа",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: отслеживание новых контактов"
     },
     "SyncNow": "Синхронизировать сейчас",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Обновить сейчас",
     "WhenDate": "{date} в {time}",
     "WhenToday": "сегодня в {time}"

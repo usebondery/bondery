@@ -36,6 +36,15 @@ describe("planChecks", () => {
     assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-rust"));
   });
 
+  it("checks tray PNGs when the generator, logo, or committed icons change", () => {
+    assert.ok(
+      names(["apps/bridge/src-tauri/icons/tray/none-64.png"]).includes("bridge-tray-icons"),
+    );
+    assert.ok(names(["packages/branding/src/assets/icon.svg"]).includes("bridge-tray-icons"));
+    assert.ok(names(["scripts/pkg/generate-bridge-tray-icons.mjs"]).includes("bridge-tray-icons"));
+    assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-tray-icons"));
+  });
+
   it("checks the doc link registry when it or its generator changes", () => {
     assert.ok(names(["packages/helpers/src/docs/doc-links.generated.ts"]).includes("docs"));
     assert.ok(names(["scripts/pkg/generate-doc-links.mjs"]).includes("docs"));

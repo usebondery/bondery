@@ -149,6 +149,16 @@
     "CheckIn": "Кратко отваряне на LinkedIn…",
     "ConnectLinkedIn": "Свързване с LinkedIn…",
     "Exit": "Изход",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Нужно е действие",
+      "none": "Актуално",
+      "paused": "На пауза",
+      "signed_out": "Не сте влезли",
+      "stopped": "Спряно",
+      "syncing": "Синхронизиране",
+      "waiting": "Изчакване"
+    },
     "LinkedInWaiting": "LinkedIn: свързан, чака вход",
     "NextSync": "Следваща синхронизация: {time}",
     "NotSignedIn": "Няма вход",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: следене за нови контакти"
     },
     "SyncNow": "Синхронизиране сега",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Актуализиране сега",
     "WhenDate": "{date} в {time}",
     "WhenToday": "днес в {time}"

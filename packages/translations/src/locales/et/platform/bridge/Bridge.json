@@ -149,6 +149,16 @@
     "CheckIn": "Käi LinkedInist läbi…",
     "ConnectLinkedIn": "Ühenda LinkedIn…",
     "Exit": "Välju",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Tegevus vajalik",
+      "none": "Ajakohane",
+      "paused": "Peatatud",
+      "signed_out": "Pole sisse logitud",
+      "stopped": "Katkestatud",
+      "syncing": "Sünkroonimine",
+      "waiting": "Ootel"
+    },
     "LinkedInWaiting": "LinkedIn: ühendatud, ootab sisselogimist",
     "NextSync": "Järgmine sünkroonimine: {time}",
     "NotSignedIn": "Pole sisse logitud",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: jälgib uusi kontakte"
     },
     "SyncNow": "Sünkrooni kohe",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Värskenda kohe",
     "WhenDate": "{date} kell {time}",
     "WhenToday": "täna kell {time}"

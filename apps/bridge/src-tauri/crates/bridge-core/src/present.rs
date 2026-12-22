@@ -11,7 +11,7 @@ use crate::settings::DEFAULT_SERVER;
 use crate::shell::{
     build_menu, commit_notice, format_clock, local_day, plan_notice, reconcile, status_line,
     tooltip, weekday_label, MenuContext, MenuItem, MenuPlatform, NoticeInput, NoticeKind,
-    NoticeLedger, PlannedNotice,
+    NoticeLedger, PlannedNotice, TrayBadge,
 };
 use crate::sync::state::{load_facts, project_status, LiveFlags, StatusFacts, StatusProjection};
 
@@ -20,6 +20,7 @@ pub struct TrayMenu {
     pub items: Vec<MenuItem>,
     pub tooltip: String,
     pub status_line: String,
+    pub badge: TrayBadge,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -182,6 +183,7 @@ impl BridgeCore {
             items,
             tooltip: tooltip(&ctx),
             status_line: line,
+            badge: TrayBadge::from_projection(&parts.projection),
         })
     }
 

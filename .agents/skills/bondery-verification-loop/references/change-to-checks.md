@@ -123,6 +123,7 @@ Not in CI today — run locally when mobile changes.
 | UI TypeScript      | `pnpm --filter @bondery/bridge typecheck`, `pnpm --filter @bondery/bridge build` |
 | `src-tauri`        | `cargo fmt --check`, `cargo test -p bridge-core` (cwd `apps/bridge/src-tauri`)   |
 | Bridge JSON Schema | `pnpm run check:bridge-schemas`                                                  |
+| Bridge tray PNGs   | `pnpm run check:bridge-tray-icons`                                               |
 | WebKitGTK present  | `cargo clippy --workspace --all-targets --all-features -- -D warnings`           |
 | WebKitGTK missing  | `cargo clippy -p bridge-core --all-targets --all-features -- -D warnings`        |
 

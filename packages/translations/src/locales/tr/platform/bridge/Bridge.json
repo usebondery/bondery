@@ -149,6 +149,16 @@
     "CheckIn": "LinkedIn’e bir kez uğra…",
     "ConnectLinkedIn": "LinkedIn’e bağlan…",
     "Exit": "Çık",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "İşlem gerekli",
+      "none": "Güncel",
+      "paused": "Duraklatıldı",
+      "signed_out": "Oturum açılmadı",
+      "stopped": "Durduruldu",
+      "syncing": "Eşitleniyor",
+      "waiting": "Bekleniyor"
+    },
     "LinkedInWaiting": "LinkedIn: bağlı, oturum açmayı bekliyor",
     "NextSync": "Sonraki eşitleme: {time}",
     "NotSignedIn": "Oturum açık değil",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: yeni kişileri izliyor"
     },
     "SyncNow": "Şimdi eşitle",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Şimdi güncelle",
     "WhenDate": "{date} saat {time}",
     "WhenToday": "bugün saat {time}"

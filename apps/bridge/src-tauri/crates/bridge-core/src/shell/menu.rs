@@ -3,6 +3,7 @@
 use jiff::tz::TimeZone;
 
 use crate::i18n::translate;
+use crate::shell::badge::{hover_text, TrayBadge};
 use crate::shell::time::{format_clock, format_when};
 use crate::sync::state::StatusProjection;
 
@@ -139,12 +140,7 @@ pub fn status_line(ctx: &MenuContext<'_>) -> String {
 
 #[must_use]
 pub fn tooltip(ctx: &MenuContext<'_>) -> String {
-    let line = if ctx.projection.status_code() == "signed_out" {
-        translate(ctx.locale, "Tray.NotSignedIn", &[])
-    } else {
-        status_line(ctx)
-    };
-    translate(ctx.locale, "Tray.Tooltip", &[("line", &line)])
+    hover_text(ctx.locale, TrayBadge::from_projection(ctx.projection))
 }
 
 #[must_use]
@@ -603,7 +599,7 @@ mod tests {
         let labels = menu_labels(&build_menu(&ctx));
         assert!(labels.contains("Sign in to LinkedIn again…"));
         assert!(!labels.contains("bondery.example.com"));
-        assert_eq!(tooltip(&ctx), "Bondery Bridge – LinkedIn: sign-in needed");
+        assert_eq!(tooltip(&ctx), "Bondery Bridge: Action needed");
     }
 
     #[test]

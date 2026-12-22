@@ -149,6 +149,16 @@
     "CheckIn": "Käy LinkedInissä…",
     "ConnectLinkedIn": "Yhdistä LinkedIn…",
     "Exit": "Poistu",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Toimenpide tarvitaan",
+      "none": "Ajan tasalla",
+      "paused": "Keskeytetty",
+      "signed_out": "Ei kirjautunut",
+      "stopped": "Pysäytetty",
+      "syncing": "Synkronoidaan",
+      "waiting": "Odottaa"
+    },
     "LinkedInWaiting": "LinkedIn: yhdistetty, odottaa kirjautumista",
     "NextSync": "Seuraava synkronointi: {time}",
     "NotSignedIn": "Et ole kirjautunut sisään",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: seuraa uusia yhteyksiä"
     },
     "SyncNow": "Synkronoi nyt",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Päivitä nyt",
     "WhenDate": "{date} klo {time}",
     "WhenToday": "tänään klo {time}"

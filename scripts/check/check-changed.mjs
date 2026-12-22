@@ -207,6 +207,19 @@ const CHECKS = [
       ),
   },
   {
+    args: () => ["run", "check:bridge-tray-icons"],
+    command: "pnpm",
+    name: "bridge-tray-icons",
+    when: (files) =>
+      files.some(
+        (file) =>
+          file.startsWith("apps/bridge/src-tauri/icons/tray/") ||
+          file === "packages/branding/src/assets/icon.svg" ||
+          file === "scripts/pkg/generate-bridge-tray-icons.mjs" ||
+          file.startsWith("scripts/check/check-bridge-tray-icons"),
+      ),
+  },
+  {
     args: () => ["scripts/check/check-bridge-rust.mjs"],
     command: "node",
     name: "bridge-rust",

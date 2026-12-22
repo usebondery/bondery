@@ -1,7 +1,8 @@
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use bridge_core::{BridgeCore, MenuAction, MenuPlatform, PresentQuery};
+use bridge_core::{hover_text, BridgeCore, MenuAction, MenuPlatform, PresentQuery, TrayBadge};
+use tauri::image::Image;
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Manager};
 
@@ -12,10 +13,12 @@ use super::windows::{apply_autostart, focus};
 
 const TRAY_ID: &str = "main";
 
+static LAST_BADGE: Mutex<Option<TrayBadge>> = Mutex::new(None);
+
 pub fn install(app: &AppHandle) -> tauri::Result<()> {
-    let (menu, tooltip) = current(app)?;
+    let (menu, tooltip, badge) = current(app)?;
     let mut tray = TrayIconBuilder::with_id(TRAY_ID)
-        .tooltip(tooltip)
+        .tooltip(&tooltip)
         .menu(&menu)
         .show_menu_on_left_click(true)
         .on_menu_event(|app, event| {
@@ -23,10 +26,10 @@ pub fn install(app: &AppHandle) -> tauri::Result<()> {
                 handle(app, action);
             }
         });
-    if let Some(icon) = app.default_window_icon() {
-        tray = tray.icon(icon.clone());
-    }
-    tray.build(app)?;
+    tray = tray.icon(badge_image(badge)?);
+    let built = tray.build(app)?;
+    apply_accessibility(&built, &tooltip)?;
+    remember_badge(badge);
     let handle = app.clone();
     #[expect(
         clippy::infinite_loop,
@@ -50,17 +53,21 @@ pub fn refresh(app: &AppHandle) -> tauri::Result<()> {
     let Some(tray) = app.tray_by_id(TRAY_ID) else {
         return Ok(());
     };
-    let (menu, tooltip) = current(app)?;
+    let (menu, tooltip, badge) = current(app)?;
     tray.set_menu(Some(menu))?;
-    tray.set_tooltip(Some(tooltip))?;
+    apply_accessibility(&tray, &tooltip)?;
+    if badge_changed(badge) {
+        tray.set_icon(Some(badge_image(badge)?))?;
+        remember_badge(badge);
+    }
     deliver(app);
     Ok(())
 }
 
-fn current(app: &AppHandle) -> tauri::Result<(tauri::menu::Menu<tauri::Wry>, String)> {
+fn current(app: &AppHandle) -> tauri::Result<(tauri::menu::Menu<tauri::Wry>, String, TrayBadge)> {
     let Some(core) = app.try_state::<Arc<BridgeCore>>() else {
         let menu = render(app, &[])?;
-        return Ok((menu, "Bondery Bridge".to_owned()));
+        return Ok((menu, fallback_hover(app), TrayBadge::None));
     };
     let locale = locale(core.inner());
     let query = PresentQuery {
@@ -71,13 +78,76 @@ fn current(app: &AppHandle) -> tauri::Result<(tauri::menu::Menu<tauri::Wry>, Str
         update_version: None,
     };
     match core.tray_menu(&query) {
-        Ok(menu) => Ok((render(app, &menu.items)?, menu.tooltip)),
+        Ok(menu) => Ok((render(app, &menu.items)?, menu.tooltip, menu.badge)),
         Err(error) => {
             log::error!("tray menu: {error}");
-            Ok((render(app, &[])?, "Bondery Bridge".to_owned()))
+            Ok((render(app, &[])?, fallback_hover(app), TrayBadge::None))
         }
     }
 }
+
+fn fallback_hover(app: &AppHandle) -> String {
+    app.try_state::<Arc<BridgeCore>>().map_or_else(
+        || "Bondery Bridge".to_owned(),
+        |core| hover_text(&locale(core.inner()), TrayBadge::None),
+    )
+}
+
+fn apply_accessibility(tray: &tauri::tray::TrayIcon, tooltip: &str) -> tauri::Result<()> {
+    tray.set_tooltip(Some(tooltip))?;
+    Ok(())
+}
+
+fn badge_changed(badge: TrayBadge) -> bool {
+    LAST_BADGE
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .as_ref()
+        != Some(&badge)
+}
+
+fn remember_badge(badge: TrayBadge) {
+    *LAST_BADGE.lock().unwrap_or_else(PoisonError::into_inner) = Some(badge);
+}
+
+fn badge_image(badge: TrayBadge) -> tauri::Result<Image<'static>> {
+    Image::from_bytes(badge_png(badge))
+}
+
+const fn badge_png(badge: TrayBadge) -> &'static [u8] {
+    match badge {
+        TrayBadge::None => tray_png_none(),
+        TrayBadge::Syncing => tray_png_syncing(),
+        TrayBadge::Paused => tray_png_paused(),
+        TrayBadge::Waiting => tray_png_waiting(),
+        TrayBadge::Attention => tray_png_attention(),
+        TrayBadge::Stopped => tray_png_stopped(),
+        TrayBadge::SignedOut => tray_png_signed_out(),
+    }
+}
+
+macro_rules! tray_png {
+    ($name:ident, $stem:literal) => {
+        const fn $name() -> &'static [u8] {
+            #[cfg(windows)]
+            {
+                include_bytes!(concat!("../../icons/tray/", $stem, "-32.png"))
+            }
+            #[cfg(not(windows))]
+            {
+                include_bytes!(concat!("../../icons/tray/", $stem, "-64.png"))
+            }
+        }
+    };
+}
+
+tray_png!(tray_png_none, "none");
+tray_png!(tray_png_syncing, "syncing");
+tray_png!(tray_png_paused, "paused");
+tray_png!(tray_png_waiting, "waiting");
+tray_png!(tray_png_attention, "attention");
+tray_png!(tray_png_stopped, "stopped");
+tray_png!(tray_png_signed_out, "signed_out");
 
 fn handle(app: &AppHandle, action: MenuAction) {
     let Some(core) = app.try_state::<Arc<BridgeCore>>() else {

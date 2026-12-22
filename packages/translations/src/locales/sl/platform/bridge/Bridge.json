@@ -149,6 +149,16 @@
     "CheckIn": "Obiskati LinkedIn…",
     "ConnectLinkedIn": "Povezati LinkedIn…",
     "Exit": "Izstopiti",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Potrebno je dejanje",
+      "none": "Posodobljeno",
+      "paused": "Začasno ustavljeno",
+      "signed_out": "Niste prijavljeni",
+      "stopped": "Ustavljeno",
+      "syncing": "Sinhronizacija",
+      "waiting": "Čakanje"
+    },
     "LinkedInWaiting": "LinkedIn: povezan, čaka prijavo",
     "NextSync": "Naslednja sinhronizacija: {time}",
     "NotSignedIn": "Ni prijave",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: spremlja nove stike"
     },
     "SyncNow": "Sinhronizirati zdaj",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Posodobiti zdaj",
     "WhenDate": "{date} ob {time}",
     "WhenToday": "danes ob {time}"

@@ -149,6 +149,16 @@
     "CheckIn": "Besök LinkedIn…",
     "ConnectLinkedIn": "Anslut LinkedIn…",
     "Exit": "Avsluta",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Åtgärd krävs",
+      "none": "Uppdaterad",
+      "paused": "Pausad",
+      "signed_out": "Inte inloggad",
+      "stopped": "Stoppad",
+      "syncing": "Synkroniserar",
+      "waiting": "Väntar"
+    },
     "LinkedInWaiting": "LinkedIn: ansluten, väntar på inloggning",
     "NextSync": "Nästa synk: {time}",
     "NotSignedIn": "Inte inloggad",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: bevakar nya kontakter"
     },
     "SyncNow": "Synka nu",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Uppdatera nu",
     "WhenDate": "{date} kl. {time}",
     "WhenToday": "idag kl. {time}"

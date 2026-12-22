@@ -2707,6 +2707,16 @@ export default interface Resources {
       "CheckIn": "Check in with LinkedIn…",
       "ConnectLinkedIn": "Connect LinkedIn…",
       "Exit": "Exit",
+      "Hover": "Bondery Bridge: {label}",
+      "HoverLabel": {
+        "attention": "Action needed",
+        "none": "Up to date",
+        "paused": "Paused",
+        "signed_out": "Not signed in",
+        "stopped": "Stopped",
+        "syncing": "Synchronizing",
+        "waiting": "Waiting"
+      },
       "LinkedInWaiting": "LinkedIn: connected, waiting for sign-in",
       "NextSync": "Next sync: {time}",
       "NotSignedIn": "Not signed in",
@@ -2737,7 +2747,6 @@ export default interface Resources {
         "watching": "LinkedIn: watching for new connections"
       },
       "SyncNow": "Sync now",
-      "Tooltip": "Bondery Bridge – {line}",
       "UpdateNow": "Update now",
       "WhenDate": "{date} at {time}",
       "WhenToday": "today at {time}"

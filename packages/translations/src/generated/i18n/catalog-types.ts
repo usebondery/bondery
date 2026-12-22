@@ -199,14 +199,14 @@ export type BridgeCatalog = {
       DisconnectAction: string;
       DisconnectBody: string;
       DisconnectTitle: string;
+      RemoveAction: string;
+      RemoveBody: string;
+      RemoveTitle: string;
       ServerAction: string;
       ServerBody: string;
       ServerTitle: string;
       SignOutAction: string;
       SignOutBody: string;
-      RemoveAction: string;
-      RemoveBody: string;
-      RemoveTitle: string;
       SignOutTitle: string;
       UninstallAction: string;
       UninstallBody: string;
@@ -276,10 +276,19 @@ export type BridgeCatalog = {
       watching: string;
     };
     SyncNow: string;
-    Tooltip: string;
     UpdateNow: string;
     WhenDate: string;
     WhenToday: string;
+    Hover: string;
+    HoverLabel: {
+      attention: string;
+      none: string;
+      paused: string;
+      signed_out: string;
+      stopped: string;
+      syncing: string;
+      waiting: string;
+    };
   };
   Weekday: {
     Fri: string;

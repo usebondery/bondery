@@ -149,6 +149,16 @@
     "CheckIn": "Σύντομη επίσκεψη στο LinkedIn…",
     "ConnectLinkedIn": "Σύνδεση με το LinkedIn…",
     "Exit": "Έξοδος",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Απαιτείται ενέργεια",
+      "none": "Ενημερωμένο",
+      "paused": "Σε παύση",
+      "signed_out": "Δεν έχετε συνδεθεί",
+      "stopped": "Διακόπηκε",
+      "syncing": "Συγχρονισμός",
+      "waiting": "Αναμονή"
+    },
     "LinkedInWaiting": "LinkedIn: συνδέθηκε, περιμένει σύνδεση",
     "NextSync": "Επόμενος συγχρονισμός: {time}",
     "NotSignedIn": "Χωρίς σύνδεση",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: παρακολουθεί νέες επαφές"
     },
     "SyncNow": "Συγχρονισμός τώρα",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Ενημέρωση τώρα",
     "WhenDate": "{date} στις {time}",
     "WhenToday": "σήμερα στις {time}"

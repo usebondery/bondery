@@ -149,6 +149,16 @@
     "CheckIn": "Passer sur LinkedIn…",
     "ConnectLinkedIn": "Connecter LinkedIn…",
     "Exit": "Quitter",
+    "Hover": "Bondery Bridge : {label}",
+    "HoverLabel": {
+      "attention": "Action requise",
+      "none": "À jour",
+      "paused": "En pause",
+      "signed_out": "Non connecté",
+      "stopped": "Arrêté",
+      "syncing": "Synchronisation",
+      "waiting": "En attente"
+    },
     "LinkedInWaiting": "LinkedIn : connecté, en attente de la connexion",
     "NextSync": "Prochaine synchronisation : {time}",
     "NotSignedIn": "Non connecté",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn : surveillance des nouvelles relations"
     },
     "SyncNow": "Synchroniser maintenant",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Mettre à jour maintenant",
     "WhenDate": "{date} à {time}",
     "WhenToday": "aujourd’hui à {time}"

@@ -149,6 +149,16 @@
     "CheckIn": "LinkedIn megnyitása egyszer…",
     "ConnectLinkedIn": "LinkedIn csatlakoztatása…",
     "Exit": "Kilépés",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Teendő van",
+      "none": "Naprakész",
+      "paused": "Szüneteltetve",
+      "signed_out": "Nincs bejelentkezve",
+      "stopped": "Leállítva",
+      "syncing": "Szinkronizálás",
+      "waiting": "Várakozás"
+    },
     "LinkedInWaiting": "LinkedIn: csatlakoztatva, bejelentkezésre vár",
     "NextSync": "Következő szinkronizálás: {time}",
     "NotSignedIn": "Nincs bejelentkezve",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: új kapcsolatok figyelése"
     },
     "SyncNow": "Szinkronizálás most",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Frissítés most",
     "WhenDate": "{date}, {time}",
     "WhenToday": "ma, {time}"

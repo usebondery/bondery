@@ -149,6 +149,16 @@
     "CheckIn": "Ienākt LinkedIn…",
     "ConnectLinkedIn": "Savienot LinkedIn…",
     "Exit": "Iziet",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Nepieciešama darbība",
+      "none": "Aktuāls",
+      "paused": "Pauzēts",
+      "signed_out": "Nav pierakstījies",
+      "stopped": "Apturēts",
+      "syncing": "Sinhronizē",
+      "waiting": "Gaida"
+    },
     "LinkedInWaiting": "LinkedIn: savienots, gaida pierakstīšanos",
     "NextSync": "Nākamā sinhronizācija: {time}",
     "NotSignedIn": "Nav pieraksta",
@@ -179,7 +189,6 @@
       "watching": "LinkedIn: meklē jaunus kontaktus"
     },
     "SyncNow": "Sinhronizēt tagad",
-    "Tooltip": "Bondery Bridge – {line}",
     "UpdateNow": "Atjaunināt tagad",
     "WhenDate": "{date} plkst. {time}",
     "WhenToday": "šodien plkst. {time}"
