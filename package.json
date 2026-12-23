@@ -196,5 +196,5 @@
     "check:connector-selectors": "node scripts/check/check-connector-selectors.mjs",
     "test:connectors": "pnpm --filter @bondery/connectors run test && pnpm --filter @bondery/helpers exec tsx --test src/platform/linkedin-handle.test.ts src/socials/canonical.test.ts"
   },
-  "version": "1.12.1-rc.12"
+  "version": "1.12.1-rc.13"
 }

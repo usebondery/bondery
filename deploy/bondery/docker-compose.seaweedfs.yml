@@ -9,10 +9,13 @@
 # for gRPC and HTTPS between nodes; the gateway serves HTTPS on 8443 to the API and to Traefik
 # (public reads, verified with the storage CA). HTTP 8333 stays for the healthcheck and local
 # development.
+#
+# All four nodes run one version. To change it, read docs/adr/0046-seaweedfs-upgrade.mdx first.
 
 services:
   seaweedfs-master:
-    command: "master -ip=seaweedfs-master -mdir=/data -defaultReplication=000"
+    # -telemetry=false: SeaweedFS reports cluster statistics to its vendor by default since 4.41.
+    command: "master -ip=seaweedfs-master -mdir=/data -defaultReplication=000 -telemetry=false"
     depends_on:
       stack-secrets:
         condition: service_completed_successfully
@@ -29,7 +32,7 @@ services:
           "https://seaweedfs-master:9333/cluster/status",
         ]
       timeout: 5s
-    image: chrislusf/seaweedfs:4.40
+    image: chrislusf/seaweedfs:4.58
     networks:
       internal:
         aliases:
@@ -60,7 +63,7 @@ services:
       test:
         [ "CMD", "/bin/sh", "/etc/bondery/tls-health.sh", "https://seaweedfs-volume:8080/healthz" ]
       timeout: 5s
-    image: chrislusf/seaweedfs:4.40
+    image: chrislusf/seaweedfs:4.58
     networks:
       internal:
         aliases:
@@ -91,7 +94,7 @@ services:
       start_period: 10s
       test: [ "CMD", "/bin/sh", "/etc/bondery/tls-health.sh", "https://seaweedfs-filer:8888/" ]
       timeout: 5s
-    image: chrislusf/seaweedfs:4.40
+    image: chrislusf/seaweedfs:4.58
     networks:
       internal:
         aliases:
@@ -126,7 +129,7 @@ services:
       start_period: 15s
       test: [ "CMD", "/bin/sh", "/etc/seaweedfs/s3-ready.sh" ]
       timeout: 5s
-    image: chrislusf/seaweedfs:4.40
+    image: chrislusf/seaweedfs:4.58
     # Public storage domain: reads only (GET, HEAD, and CORS preflight). Cookies and Authorization
     # are dropped, because public reads never need them and the parent-domain session cookie would
     # otherwise reach SeaweedFS. Traefik forwards over HTTPS (8443) and verifies the storage CA with

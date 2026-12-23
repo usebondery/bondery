@@ -22,6 +22,7 @@ last_updated: 2026-12-23
 
 ### 🐛 Fixed
 
+- Photos: your own photo and contact photos no longer disappear after you have seen them once. When a browser asked if its copy was still current, the storage server sent a faulty answer and the connection broke.
 - Contacts: The same LinkedIn, Instagram, or Facebook profile is no longer saved as two contacts. Facebook `profile.php` links now open the profile.
 - Chrome extension: Saving an Instagram profile after moving between profiles saves the profile on screen, not the one you opened first.
 - Mobile: Contacts imported from LinkedIn, and contacts you enrich from LinkedIn, now appear on your phone without a full resync.
@@ -61,4 +62,5 @@ last_updated: 2026-12-23
 
 ### 📦 Dependencies
 
+- Self-hosted: SeaweedFS 4.40 to 4.58. The normal update command does everything and stored files stay, so there is no manual step. Photos and uploads are unavailable for about half a minute during the restart. You can go back to 4.40 with the same files. Newer SeaweedFS versions send usage statistics to their maker by default, and Bondery turns that off. See `docs/adr/0046-seaweedfs-upgrade.mdx`.
 - API, webapp and mobile: Better Auth 1.7.25 to 1.7.31. One migration lets `oauth_client.dpop_bound_access_tokens` be empty, because the new version clears that field when it refreshes an assistant's client document. It runs on API start. If you go back to 1.12.0 after an assistant has signed in, first run `UPDATE oauth_client SET dpop_bound_access_tokens = false WHERE dpop_bound_access_tokens IS NULL;`.

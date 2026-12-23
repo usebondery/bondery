@@ -138,9 +138,10 @@ const TRAEFIK_ROUTES = {
  * One request through the smoke's Traefik, for `host`.
  * @param {string} host
  * @param {string} path
+ * @param {string[]} [curlArgs] extra curl arguments, for example a header
  * @returns {{ status: number; body: string; error: string }}
  */
-function requestThroughTraefik(host, path) {
+function requestThroughTraefik(host, path, curlArgs = []) {
   const result = spawnSync(
     "curl",
     [
@@ -151,6 +152,7 @@ function requestThroughTraefik(host, path) {
       `${host}:${TRAEFIK_HTTPS_PORT}:127.0.0.1`,
       "-w",
       "\n%{http_code}",
+      ...curlArgs,
       `https://${host}:${TRAEFIK_HTTPS_PORT}${path}`,
     ],
     { encoding: "utf8" },
@@ -299,13 +301,63 @@ function assertTraefikRouting({ docker, fail, dynamicDir, domains, network }) {
   }
 }
 
+/** A small public object for the revalidation check. The smoke's teardown removes it. */
+const REVALIDATION_PATH = "/avatars/smoke/revalidation.jpg";
+const ETAG_RE = /^etag: *(?<etag>\S+)/imu;
+/** Writes the object from inside the gateway container, which holds the S3 credentials. */
+const PUT_REVALIDATION_OBJECT = `printf smoke > /tmp/revalidation.jpg
+curl -sSf --aws-sigv4 aws:amz:us-east-1:s3 \\
+  --user "$BONDERY_PRIVATE_S3_ACCESS_KEY_ID:$BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY" \\
+  -T /tmp/revalidation.jpg http://127.0.0.1:8333${REVALIDATION_PATH}
+`;
+
+/**
+ * What a photo load and its revalidation got wrong.
+ * @param {{ etag: string | undefined; first: { status: number; error: string }; second: { status: number; error: string } }} result
+ * @returns {string[]}
+ */
+function storageRevalidationFailures({ etag, first, second }) {
+  if (first.status !== 200 || !etag) {
+    return [`a public photo answered HTTP ${first.status} ${first.error}, ETag ${etag ?? "none"}`];
+  }
+  if (second.status !== 304 || second.error) {
+    return [`revalidation wanted HTTP 304, got HTTP ${second.status} ${second.error}`];
+  }
+  return [];
+}
+
+/**
+ * A browser that holds a photo asks the storage domain whether it changed (`If-None-Match`), and
+ * must get a clean 304 through Traefik. SeaweedFS 4.40 announced a body on that 304, so
+ * Traefik dropped the connection and every cached photo broke (docs/adr/0046-seaweedfs-upgrade.mdx).
+ * Runs after `assertTraefikRouting`, which starts Traefik.
+ *
+ * @param {{ compose: Function; fail: Function; host: string }} context
+ */
+function assertStorageRevalidation({ compose, fail, host }) {
+  const stored = compose("exec -T seaweedfs-s3 sh -s", PUT_REVALIDATION_OBJECT);
+  if (stored.status !== 0) {
+    fail("Could not store the photo for the revalidation check", stored.stderr);
+  }
+  const first = requestThroughTraefik(host, REVALIDATION_PATH, ["-D", "-"]);
+  const etag = ETAG_RE.exec(first.body)?.groups?.etag;
+  const second = requestThroughTraefik(host, REVALIDATION_PATH, ["-H", `If-None-Match: ${etag}`]);
+  const failures = storageRevalidationFailures({ etag, first, second });
+  if (failures.length > 0) {
+    fail(`Public storage: ${failures.join("; ")}`);
+  }
+  console.log("Public storage: a photo loads and revalidates with HTTP 304 through Traefik");
+}
+
 export {
+  assertStorageRevalidation,
   assertTraefikRouting,
   ROOT_HELPER_IMAGE,
   readDynamicFile,
   requestThroughTraefik,
   startTraefik,
   stopTraefik,
+  storageRevalidationFailures,
   TRAEFIK_API_PORT,
   TRAEFIK_CONTAINER,
   TRAEFIK_HTTPS_PORT,
