@@ -1,7 +1,8 @@
 name: Smoke · Bondery stack
 
-# Manual full-stack smoke drill: api and webapp at one tag, behind a real Traefik. The release
-# smoke runs inside release.yml (smoke_release) and stage-images.yml (smoke_rc).
+# Manual full-stack smoke drill: api and webapp at one tag, behind a real Traefik. It runs the same
+# shared smoke as release.yml (smoke_release) and stage-images.yml (smoke_rc), with the compose
+# files and scripts of the branch it is started from.
 
 on:
   workflow_dispatch:
@@ -11,36 +12,15 @@ on:
         required: true
         type: string
 
-env:
-  TURBO_TELEMETRY_DISABLED: 1
+permissions:
+  contents: read
+  packages: read
+  id-token: write
 
 jobs:
-  compose-smoke:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Set up Docker Compose
-        uses: docker/setup-compose-action@v2
-        with:
-          version: v2.40.2
-
-      - name: Ensure dokploy-network exists
-        run: docker network create dokploy-network || true
-
-      - name: Log in to GHCR
-        uses: ./.github/actions/shared/ghcr-login-infisical
-
-      - name: Fetch Infisical staging secrets
-        uses: ./.github/actions/shared/infisical-staging-secrets
-
-      - name: Run release smoke
-        run: |
-          node deploy/bondery/scripts/smoke-release.mjs \
-            --tag "${{ inputs.image_tag }}"
+  smoke:
+    uses: ./.github/workflows/shared-smoke-bondery.yml
+    secrets: inherit
+    with:
+      checkout_ref: ${{ github.sha }}
+      image_tag: ${{ inputs.image_tag }}
