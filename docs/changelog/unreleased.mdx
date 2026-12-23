@@ -48,6 +48,7 @@ last_updated: 2026-12-23
 - API: when you import contacts or a profile, the server now downloads a linked photo from public addresses only. Before, a signed-in user could make the server send a request to an address on its private network (server-side request forgery). The server also limits the time, the size and the redirects of each download. Photos inside a vCard, such as those from Samsung, and photos you upload are not affected.
 - Self-hosted: a vCard that links to a photo on a private address, such as a server on your home network, now imports the contact without that photo. Export the contacts with embedded photos to keep them.
 - API: `POST /auth/update-user` no longer accepts `image`. Upload a photo instead. No Bondery app used it.
+- Self-hosted: the nginx example no longer passes a visitor's own `Upgrade` header to the API. Only the sync route upgrades, and only to WebSocket, so a request cannot open an h2c tunnel past the rules of the proxy. The example also names TLS 1.2 and 1.3 as the only versions it accepts. If you copied the old file, copy the new one.
 
 ### 🔄 Changed
 
@@ -59,6 +60,7 @@ last_updated: 2026-12-23
 - Contributors: LinkedIn and Instagram scraping lives in the new `@bondery/connectors` package, so the extension and the desktop app share one implementation.
 - Bondery Bridge: The tray icon keeps the Bondery logo and adds a corner badge for the current state. Hover the icon to read that state.
 - Self-hosted: the migration `20261224000000_reminder_sent_occurrences` runs on API start. It adds the table that records each sent reminder and moves every user to their next send hour, so the update sends nothing at an odd hour. Reminder emails still need SMTP settings.
+- Self-hosted: the nginx example now serves HTTP/3, as the Caddy example already did. Copy the new `deploy/bondery/proxy/nginx.conf`, use nginx 1.25.1 or later with the HTTP/3 module, and open UDP 443 in your firewall. With UDP 443 closed, visitors stay on HTTP/2. The reverse proxy guide lists the ports to open and how to check HTTP/3. See `/docs/deploy/reverse-proxy`.
 
 ### 📦 Dependencies
 
