@@ -1,22 +1,18 @@
 {
-  "cta": "Открыть напоминания",
+  "cta": "Отваряне на напомнянията",
   "dateTypes": {
-    "anniversary": "Годовщина",
-    "birthday": "День рождения",
-    "graduation": "Выпуск",
-    "nameday": "Именины",
-    "other": "Важная дата"
+    "anniversary": "Годишнина",
+    "birthday": "Рожден ден",
+    "graduation": "Дипломиране",
+    "nameday": "Имен ден",
+    "other": "Важна дата"
   },
-  "dayFew": "{{count}} дней",
-  "dayMany": "{{count}} дней",
-  "dayOne": "1 день",
-  "description": "На {{headingDate}}. Откройте човека, чтобы увидеть детали или отправить сообщение.",
-  "headingFew": "Скоро {{count}} напоминаний",
-  "headingMany": "Скоро {{count}} напоминаний",
-  "headingOne": "Скоро 1 напоминание",
-  "preview": "{{firstTypeLabel}} у {{firstPersonName}} след {{firstRemainingLabel}}",
-  "previewMore": "{{firstTypeLabel}} у {{firstPersonName}} след {{firstRemainingLabel}} и ещё {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} след {{remainingLabel}}, {{dateLabel}}.",
-  "subject": "Напоминания Bondery на {{targetDate}}",
-  "whyReceiving": "Ти получили это письмо, потому что включили напоминания на эти даты."
+  "description": "За {{headingDate}}. Отвори човек, за да видиш подробности или да изпратиш съобщение.",
+  "headingMany": "{{count}} предстоящи напомняния",
+  "headingOne": "1 предстоящо напомняне",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
+  "subject": "Напомняния от Bondery за {{targetDate}}",
+  "whyReceiving": "Получаваш този имейл, защото напомнянията за тези дати са включени."
 }

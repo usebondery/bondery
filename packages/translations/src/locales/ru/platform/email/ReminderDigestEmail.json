@@ -7,16 +7,12 @@
     "nameday": "Именины",
     "other": "Важная дата"
   },
-  "dayFew": "{{count}} дней",
-  "dayMany": "{{count}} дней",
-  "dayOne": "1 день",
-  "description": "На {{headingDate}}. Откройте человека, чтобы увидеть детали или отправить сообщение.",
-  "headingFew": "Скоро {{count}} напоминаний",
-  "headingMany": "Скоро {{count}} напоминаний",
-  "headingOne": "Скоро 1 напоминание",
-  "preview": "{{firstTypeLabel}} у {{firstPersonName}} через {{firstRemainingLabel}}",
-  "previewMore": "{{firstTypeLabel}} у {{firstPersonName}} через {{firstRemainingLabel}} и ещё {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} через {{remainingLabel}}, {{dateLabel}}.",
+  "description": "На {{headingDate}}. Откройте карточку человека, чтобы увидеть подробности или отправить сообщение.",
+  "headingMany": "Предстоящие напоминания: {{count}}",
+  "headingOne": "1 предстоящее напоминание",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Напоминания Bondery на {{targetDate}}",
   "whyReceiving": "Вы получили это письмо, потому что включили напоминания на эти даты."
 }

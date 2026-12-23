@@ -618,6 +618,22 @@
       "node": "./dist/date/format-user.test.js",
       "types": "./src/date/format-user.test.ts"
     },
+    "./date/important-date-occurrence": {
+      "@bondery/source": "./src/date/important-date-occurrence.ts",
+      "development": "./src/date/important-date-occurrence.ts",
+      "default": "./dist/date/important-date-occurrence.js",
+      "import": "./dist/date/important-date-occurrence.js",
+      "node": "./dist/date/important-date-occurrence.js",
+      "types": "./src/date/important-date-occurrence.ts"
+    },
+    "./date/important-date-occurrence.test": {
+      "@bondery/source": "./src/date/important-date-occurrence.test.ts",
+      "development": "./src/date/important-date-occurrence.test.ts",
+      "default": "./dist/date/important-date-occurrence.test.js",
+      "import": "./dist/date/important-date-occurrence.test.js",
+      "node": "./dist/date/important-date-occurrence.test.js",
+      "types": "./src/date/important-date-occurrence.test.ts"
+    },
     "./date/local-calendar-date": {
       "@bondery/source": "./src/date/local-calendar-date.ts",
       "development": "./src/date/local-calendar-date.ts",
@@ -1636,5 +1652,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.1-rc.7"
+  "version": "1.12.1-rc.8"
 }

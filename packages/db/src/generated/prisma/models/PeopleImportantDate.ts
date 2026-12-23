@@ -41,7 +41,6 @@ export type PeopleImportantDateMinAggregateOutputType = {
   type: string | null
   date: Date | null
   note: string | null
-  notifyOn: Date | null
   notifyDaysBefore: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -54,7 +53,6 @@ export type PeopleImportantDateMaxAggregateOutputType = {
   type: string | null
   date: Date | null
   note: string | null
-  notifyOn: Date | null
   notifyDaysBefore: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -67,7 +65,6 @@ export type PeopleImportantDateCountAggregateOutputType = {
   type: number
   date: number
   note: number
-  notifyOn: number
   notifyDaysBefore: number
   createdAt: number
   updatedAt: number
@@ -90,7 +87,6 @@ export type PeopleImportantDateMinAggregateInputType = {
   type?: true
   date?: true
   note?: true
-  notifyOn?: true
   notifyDaysBefore?: true
   createdAt?: true
   updatedAt?: true
@@ -103,7 +99,6 @@ export type PeopleImportantDateMaxAggregateInputType = {
   type?: true
   date?: true
   note?: true
-  notifyOn?: true
   notifyDaysBefore?: true
   createdAt?: true
   updatedAt?: true
@@ -116,7 +111,6 @@ export type PeopleImportantDateCountAggregateInputType = {
   type?: true
   date?: true
   note?: true
-  notifyOn?: true
   notifyDaysBefore?: true
   createdAt?: true
   updatedAt?: true
@@ -216,7 +210,6 @@ export type PeopleImportantDateGroupByOutputType = {
   type: string
   date: Date
   note: string | null
-  notifyOn: Date | null
   notifyDaysBefore: number | null
   createdAt: Date
   updatedAt: Date
@@ -252,7 +245,6 @@ export type PeopleImportantDateWhereInput = {
   type?: Prisma.StringFilter<"PeopleImportantDate"> | string
   date?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
   note?: Prisma.StringNullableFilter<"PeopleImportantDate"> | string | null
-  notifyOn?: Prisma.DateTimeNullableFilter<"PeopleImportantDate"> | Date | string | null
   notifyDaysBefore?: Prisma.IntNullableFilter<"PeopleImportantDate"> | number | null
   createdAt?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
@@ -266,7 +258,6 @@ export type PeopleImportantDateOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   date?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
-  notifyOn?: Prisma.SortOrderInput | Prisma.SortOrder
   notifyDaysBefore?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -283,7 +274,6 @@ export type PeopleImportantDateWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.StringFilter<"PeopleImportantDate"> | string
   date?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
   note?: Prisma.StringNullableFilter<"PeopleImportantDate"> | string | null
-  notifyOn?: Prisma.DateTimeNullableFilter<"PeopleImportantDate"> | Date | string | null
   notifyDaysBefore?: Prisma.IntNullableFilter<"PeopleImportantDate"> | number | null
   createdAt?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
@@ -297,7 +287,6 @@ export type PeopleImportantDateOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   date?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
-  notifyOn?: Prisma.SortOrderInput | Prisma.SortOrder
   notifyDaysBefore?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -318,7 +307,6 @@ export type PeopleImportantDateScalarWhereWithAggregatesInput = {
   type?: Prisma.StringWithAggregatesFilter<"PeopleImportantDate"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"PeopleImportantDate"> | Date | string
   note?: Prisma.StringNullableWithAggregatesFilter<"PeopleImportantDate"> | string | null
-  notifyOn?: Prisma.DateTimeNullableWithAggregatesFilter<"PeopleImportantDate"> | Date | string | null
   notifyDaysBefore?: Prisma.IntNullableWithAggregatesFilter<"PeopleImportantDate"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PeopleImportantDate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PeopleImportantDate"> | Date | string
@@ -330,7 +318,6 @@ export type PeopleImportantDateCreateInput = {
   type: string
   date: Date | string
   note?: string | null
-  notifyOn?: Date | string | null
   notifyDaysBefore?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -344,7 +331,6 @@ export type PeopleImportantDateUncheckedCreateInput = {
   type: string
   date: Date | string
   note?: string | null
-  notifyOn?: Date | string | null
   notifyDaysBefore?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -356,7 +342,6 @@ export type PeopleImportantDateUpdateInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notifyOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyDaysBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -370,7 +355,6 @@ export type PeopleImportantDateUncheckedUpdateInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notifyOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyDaysBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -383,7 +367,6 @@ export type PeopleImportantDateCreateManyInput = {
   type: string
   date: Date | string
   note?: string | null
-  notifyOn?: Date | string | null
   notifyDaysBefore?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -395,7 +378,6 @@ export type PeopleImportantDateUpdateManyMutationInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notifyOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyDaysBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -408,7 +390,6 @@ export type PeopleImportantDateUncheckedUpdateManyInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notifyOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyDaysBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -431,7 +412,6 @@ export type PeopleImportantDateCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   date?: Prisma.SortOrder
   note?: Prisma.SortOrder
-  notifyOn?: Prisma.SortOrder
   notifyDaysBefore?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -448,7 +428,6 @@ export type PeopleImportantDateMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   date?: Prisma.SortOrder
   note?: Prisma.SortOrder
-  notifyOn?: Prisma.SortOrder
   notifyDaysBefore?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -461,7 +440,6 @@ export type PeopleImportantDateMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   date?: Prisma.SortOrder
   note?: Prisma.SortOrder
-  notifyOn?: Prisma.SortOrder
   notifyDaysBefore?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -519,7 +497,6 @@ export type PeopleImportantDateCreateWithoutPersonInput = {
   type: string
   date: Date | string
   note?: string | null
-  notifyOn?: Date | string | null
   notifyDaysBefore?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -531,7 +508,6 @@ export type PeopleImportantDateUncheckedCreateWithoutPersonInput = {
   type: string
   date: Date | string
   note?: string | null
-  notifyOn?: Date | string | null
   notifyDaysBefore?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -573,7 +549,6 @@ export type PeopleImportantDateScalarWhereInput = {
   type?: Prisma.StringFilter<"PeopleImportantDate"> | string
   date?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
   note?: Prisma.StringNullableFilter<"PeopleImportantDate"> | string | null
-  notifyOn?: Prisma.DateTimeNullableFilter<"PeopleImportantDate"> | Date | string | null
   notifyDaysBefore?: Prisma.IntNullableFilter<"PeopleImportantDate"> | number | null
   createdAt?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PeopleImportantDate"> | Date | string
@@ -585,7 +560,6 @@ export type PeopleImportantDateCreateManyPersonInput = {
   type: string
   date: Date | string
   note?: string | null
-  notifyOn?: Date | string | null
   notifyDaysBefore?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -597,7 +571,6 @@ export type PeopleImportantDateUpdateWithoutPersonInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notifyOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyDaysBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -609,7 +582,6 @@ export type PeopleImportantDateUncheckedUpdateWithoutPersonInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notifyOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyDaysBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -621,7 +593,6 @@ export type PeopleImportantDateUncheckedUpdateManyWithoutPersonInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notifyOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyDaysBefore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -636,7 +607,6 @@ export type PeopleImportantDateSelect<ExtArgs extends runtime.Types.Extensions.I
   type?: boolean
   date?: boolean
   note?: boolean
-  notifyOn?: boolean
   notifyDaysBefore?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -650,7 +620,6 @@ export type PeopleImportantDateSelectCreateManyAndReturn<ExtArgs extends runtime
   type?: boolean
   date?: boolean
   note?: boolean
-  notifyOn?: boolean
   notifyDaysBefore?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -664,7 +633,6 @@ export type PeopleImportantDateSelectUpdateManyAndReturn<ExtArgs extends runtime
   type?: boolean
   date?: boolean
   note?: boolean
-  notifyOn?: boolean
   notifyDaysBefore?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -678,13 +646,12 @@ export type PeopleImportantDateSelectScalar = {
   type?: boolean
   date?: boolean
   note?: boolean
-  notifyOn?: boolean
   notifyDaysBefore?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PeopleImportantDateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "personId" | "type" | "date" | "note" | "notifyOn" | "notifyDaysBefore" | "createdAt" | "updatedAt", ExtArgs["result"]["peopleImportantDate"]>
+export type PeopleImportantDateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "personId" | "type" | "date" | "note" | "notifyDaysBefore" | "createdAt" | "updatedAt", ExtArgs["result"]["peopleImportantDate"]>
 export type PeopleImportantDateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PeopleDefaultArgs<ExtArgs>
 }
@@ -707,7 +674,6 @@ export type $PeopleImportantDatePayload<ExtArgs extends runtime.Types.Extensions
     type: string
     date: Date
     note: string | null
-    notifyOn: Date | null
     notifyDaysBefore: number | null
     createdAt: Date
     updatedAt: Date
@@ -1141,7 +1107,6 @@ export interface PeopleImportantDateFieldRefs {
   readonly type: Prisma.FieldRef<"PeopleImportantDate", 'String'>
   readonly date: Prisma.FieldRef<"PeopleImportantDate", 'DateTime'>
   readonly note: Prisma.FieldRef<"PeopleImportantDate", 'String'>
-  readonly notifyOn: Prisma.FieldRef<"PeopleImportantDate", 'DateTime'>
   readonly notifyDaysBefore: Prisma.FieldRef<"PeopleImportantDate", 'Int'>
   readonly createdAt: Prisma.FieldRef<"PeopleImportantDate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PeopleImportantDate", 'DateTime'>

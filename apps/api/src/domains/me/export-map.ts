@@ -85,7 +85,8 @@ function mapImportantDate(
     id: row.id,
     note: row.note,
     notifyDaysBefore: row.notifyDaysBefore,
-    notifyOn: toIsoOrNull(row.notifyOn),
+    // Computed at read time, so an archive holds none. The key stays for older importers.
+    notifyOn: null,
     type: row.type,
     updatedAt: toIso(row.updatedAt),
   };
@@ -187,7 +188,6 @@ export const peopleExportSelect = {
       id: true,
       note: true,
       notifyDaysBefore: true,
-      notifyOn: true,
       type: true,
       updatedAt: true,
     },

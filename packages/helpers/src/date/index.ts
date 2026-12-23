@@ -10,6 +10,12 @@ export {
   formatUserDateTime,
   formatUserTime,
 } from "#date/format-user.js";
+export type { ReminderWindow } from "#date/important-date-occurrence.js";
+export {
+  getReminderWindow,
+  isReminderDue,
+  nextOccurrence,
+} from "#date/important-date-occurrence.js";
 export {
   formatCalendarDateInTimeZone,
   formatLocalCalendarDate,

@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model ReminderDispatchLog
- * 
+ * No longer read or written. `reminder_sent_occurrences` replaces it. The table stays until a
+ * release after the one that stopped writing it, so a rollback still works (docs/adr/0043).
  */
 export type ReminderDispatchLogModel = runtime.Types.Result.DefaultSelection<Prisma.$ReminderDispatchLogPayload>
 

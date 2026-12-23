@@ -31,6 +31,7 @@ model User {
   linkedinEnrichQueue       LinkedinEnrichQueue[]
   peopleMergeRecommendations PeopleMergeRecommendation[]
   reminderDispatchLogs      ReminderDispatchLog[]
+  reminderSentOccurrences   ReminderSentOccurrence[]
   syncChangeLogs            SyncChangeLog[]
   syncMutationReceipts      SyncMutationReceipt[]
   idempotencyKeys           IdempotencyKey[]

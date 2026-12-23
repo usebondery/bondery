@@ -125,6 +125,26 @@ model StripeWebhookEvent {
   @@map("stripe_webhook_events")
 }
 
+/// One row per important-date occurrence that a reminder email covered. Written after the send.
+/// The key holds person and type, not the important-date row id, so a replaced date list does not
+/// send the same occurrence again.
+model ReminderSentOccurrence {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  personId       String   @map("person_id") @db.Uuid
+  person         People   @relation(fields: [personId], references: [id], onDelete: Cascade)
+  type           String
+  occurrenceDate DateTime @map("occurrence_date") @db.Date
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, personId, type, occurrenceDate])
+  @@index([personId])
+  @@map("reminder_sent_occurrences")
+}
+
+/// No longer read or written. `reminder_sent_occurrences` replaces it. The table stays until a
+/// release after the one that stopped writing it, so a rollback still works (docs/adr/0043).
 model ReminderDispatchLog {
   id           String   @id @default(uuid()) @db.Uuid
   userId       String   @map("user_id") @db.Uuid

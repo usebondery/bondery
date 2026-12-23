@@ -19,7 +19,7 @@ Answer "who should I contact" with two clean lists. Do not mix them.
 Keep two lists. Give each list its own heading, and never merge them.
 
 - **Overdue keep-in-touch.** Each row: full name, cadence in days, and the last interaction date.
-- **Dates coming up.** Each row: full name, the date, and how many days away.
+- **Dates coming up.** Each row: full name, the date, and how many days away. The date is `occurrenceDate`. Do not use `importantDate.date`, which keeps the original year.
 
 Put the overdue total above the first list, taken from `get_keep_in_touch_count`. Each list stops at 25 rows. Say when it does.
 

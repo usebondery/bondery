@@ -7,16 +7,12 @@
     "nameday": "Namenstag",
     "other": "Wichtiges Datum"
   },
-  "dayFew": "{{count}} Tage",
-  "dayMany": "{{count}} Tage",
-  "dayOne": "1 Tag",
   "description": "Für {{headingDate}}. Öffnen Sie eine Person für Details oder senden Sie eine Nachricht.",
-  "headingFew": "{{count}} Erinnerungen stehen an",
   "headingMany": "{{count}} Erinnerungen stehen an",
   "headingOne": "1 Erinnerung steht an",
-  "preview": "{{firstPersonName}}s {{firstTypeLabel}} in {{firstRemainingLabel}}",
-  "previewMore": "{{firstPersonName}}s {{firstTypeLabel}} in {{firstRemainingLabel}} und {{remainingCount}} weitere",
-  "reminderLine": "{{emoji}} {{typeLabel}} steht in {{remainingLabel}} am {{dateLabel}} an.",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Bondery-Erinnerungen für {{targetDate}}",
   "whyReceiving": "Sie erhalten diese E-Mail, weil Sie Erinnerungen für diese Daten aktiviert haben."
 }

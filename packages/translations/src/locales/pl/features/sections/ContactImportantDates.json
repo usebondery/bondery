@@ -20,11 +20,11 @@
   "TypeDisabledNamedateHint": "{firstName} už má definované jmeniny",
   "TypePlaceholder": "Vyberte typ",
   "Types": {
-    "anniversary": "Výročí",
-    "birthday": "Narozeniny",
-    "graduation": "Promoce",
-    "nameday": "Jmeniny",
-    "other": "Jiné"
+    "anniversary": "Rocznica",
+    "birthday": "Urodziny",
+    "graduation": "Ukończenie studiów",
+    "nameday": "Imieniny",
+    "other": "Inne"
   },
   "UniqueTypeError": "Lze přidat pouze jedny {type}.",
   "UpdateError": "Důležitá data se nepodařilo aktualizovat",

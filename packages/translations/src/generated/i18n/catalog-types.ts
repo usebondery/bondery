@@ -2254,11 +2254,7 @@ export type ReminderDigestEmailCatalog = {
     nameday: string;
     other: string;
   };
-  dayFew: string;
-  dayMany: string;
-  dayOne: string;
   description: string;
-  headingFew: string;
   headingMany: string;
   headingOne: string;
   preview: string;

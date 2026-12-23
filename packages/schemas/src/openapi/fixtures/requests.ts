@@ -269,9 +269,11 @@ export const EXAMPLE_REMINDER_DIGEST_REQUEST = {
       reminders: [
         {
           date: EXAMPLE_DATE,
+          daysRemaining: 7,
           note: null,
           notifyDaysBefore: 7 as const,
-          notifyOn: EXAMPLE_DATE,
+          notifyOn: "2026-01-08",
+          occurrenceDate: EXAMPLE_DATE,
           personId: EXAMPLE_CONTACT_ID,
           personName: "Ada Lovelace",
           type: "birthday" as const,

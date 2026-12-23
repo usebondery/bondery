@@ -93,6 +93,7 @@ export const ModelName = {
   Subscription: 'Subscription',
   PendingSubscription: 'PendingSubscription',
   StripeWebhookEvent: 'StripeWebhookEvent',
+  ReminderSentOccurrence: 'ReminderSentOccurrence',
   ReminderDispatchLog: 'ReminderDispatchLog',
   SyncChangeLog: 'SyncChangeLog',
   SyncMutationReceipt: 'SyncMutationReceipt',
@@ -662,7 +663,6 @@ export const PeopleImportantDateScalarFieldEnum = {
   type: 'type',
   date: 'date',
   note: 'note',
-  notifyOn: 'notifyOn',
   notifyDaysBefore: 'notifyDaysBefore',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -819,6 +819,18 @@ export const StripeWebhookEventScalarFieldEnum = {
 } as const
 
 export type StripeWebhookEventScalarFieldEnum = (typeof StripeWebhookEventScalarFieldEnum)[keyof typeof StripeWebhookEventScalarFieldEnum]
+
+
+export const ReminderSentOccurrenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  personId: 'personId',
+  type: 'type',
+  occurrenceDate: 'occurrenceDate',
+  createdAt: 'createdAt'
+} as const
+
+export type ReminderSentOccurrenceScalarFieldEnum = (typeof ReminderSentOccurrenceScalarFieldEnum)[keyof typeof ReminderSentOccurrenceScalarFieldEnum]
 
 
 export const ReminderDispatchLogScalarFieldEnum = {

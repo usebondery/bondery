@@ -38,8 +38,6 @@ export interface ReminderDigestEmailItem {
 export interface ReminderDigestEmailCopy {
   cta: string;
   dateTypes: Record<ReminderDigestEmailItem["type"], string>;
-  dayMany: string;
-  dayOne: string;
   description: string;
   headingMany: string;
   headingOne: string;

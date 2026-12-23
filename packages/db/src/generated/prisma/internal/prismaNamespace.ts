@@ -439,6 +439,7 @@ export const ModelName = {
   Subscription: 'Subscription',
   PendingSubscription: 'PendingSubscription',
   StripeWebhookEvent: 'StripeWebhookEvent',
+  ReminderSentOccurrence: 'ReminderSentOccurrence',
   ReminderDispatchLog: 'ReminderDispatchLog',
   SyncChangeLog: 'SyncChangeLog',
   SyncMutationReceipt: 'SyncMutationReceipt',
@@ -463,7 +464,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "carddavAddressBook" | "carddavCard" | "carddavCardVersion" | "carddavDevice" | "carddavDeviceWrite" | "peopleVcardExtras" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
+    modelProps: "user" | "session" | "account" | "verification" | "jwks" | "passkey" | "carddavAddressBook" | "carddavCard" | "carddavCardVersion" | "carddavDevice" | "carddavDeviceWrite" | "peopleVcardExtras" | "group" | "peopleGroup" | "interaction" | "interactionParticipant" | "peopleLinkedin" | "peopleWorkHistory" | "peopleEducationHistory" | "linkedinEnrichQueue" | "oauthClient" | "oauthResource" | "oauthClientResource" | "oauthRefreshToken" | "oauthAccessToken" | "oauthConsent" | "oauthClientAssertion" | "people" | "peoplePhone" | "peopleEmail" | "peopleSocial" | "peopleAddress" | "peopleImportantDate" | "peopleRelationship" | "peopleMergeRecommendation" | "geocodeCache" | "apikey" | "chatSession" | "chatMessage" | "subscription" | "pendingSubscription" | "stripeWebhookEvent" | "reminderSentOccurrence" | "reminderDispatchLog" | "syncChangeLog" | "syncMutationReceipt" | "idempotencyKey" | "syncUserSequence" | "reviewerAccess" | "userSettings" | "tag" | "peopleTag"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3575,6 +3576,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ReminderSentOccurrence: {
+      payload: Prisma.$ReminderSentOccurrencePayload<ExtArgs>
+      fields: Prisma.ReminderSentOccurrenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReminderSentOccurrenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReminderSentOccurrenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>
+        }
+        findFirst: {
+          args: Prisma.ReminderSentOccurrenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReminderSentOccurrenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>
+        }
+        findMany: {
+          args: Prisma.ReminderSentOccurrenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>[]
+        }
+        create: {
+          args: Prisma.ReminderSentOccurrenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>
+        }
+        createMany: {
+          args: Prisma.ReminderSentOccurrenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReminderSentOccurrenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>[]
+        }
+        delete: {
+          args: Prisma.ReminderSentOccurrenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>
+        }
+        update: {
+          args: Prisma.ReminderSentOccurrenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>
+        }
+        deleteMany: {
+          args: Prisma.ReminderSentOccurrenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReminderSentOccurrenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReminderSentOccurrenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>[]
+        }
+        upsert: {
+          args: Prisma.ReminderSentOccurrenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReminderSentOccurrencePayload>
+        }
+        aggregate: {
+          args: Prisma.ReminderSentOccurrenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReminderSentOccurrence>
+        }
+        groupBy: {
+          args: Prisma.ReminderSentOccurrenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReminderSentOccurrenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReminderSentOccurrenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReminderSentOccurrenceCountAggregateOutputType> | number
+        }
+      }
+    }
     ReminderDispatchLog: {
       payload: Prisma.$ReminderDispatchLogPayload<ExtArgs>
       fields: Prisma.ReminderDispatchLogFieldRefs
@@ -4822,7 +4897,6 @@ export const PeopleImportantDateScalarFieldEnum = {
   type: 'type',
   date: 'date',
   note: 'note',
-  notifyOn: 'notifyOn',
   notifyDaysBefore: 'notifyDaysBefore',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -4979,6 +5053,18 @@ export const StripeWebhookEventScalarFieldEnum = {
 } as const
 
 export type StripeWebhookEventScalarFieldEnum = (typeof StripeWebhookEventScalarFieldEnum)[keyof typeof StripeWebhookEventScalarFieldEnum]
+
+
+export const ReminderSentOccurrenceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  personId: 'personId',
+  type: 'type',
+  occurrenceDate: 'occurrenceDate',
+  createdAt: 'createdAt'
+} as const
+
+export type ReminderSentOccurrenceScalarFieldEnum = (typeof ReminderSentOccurrenceScalarFieldEnum)[keyof typeof ReminderSentOccurrenceScalarFieldEnum]
 
 
 export const ReminderDispatchLogScalarFieldEnum = {
@@ -5494,6 +5580,7 @@ export type GlobalOmitConfig = {
   subscription?: Prisma.SubscriptionOmit
   pendingSubscription?: Prisma.PendingSubscriptionOmit
   stripeWebhookEvent?: Prisma.StripeWebhookEventOmit
+  reminderSentOccurrence?: Prisma.ReminderSentOccurrenceOmit
   reminderDispatchLog?: Prisma.ReminderDispatchLogOmit
   syncChangeLog?: Prisma.SyncChangeLogOmit
   syncMutationReceipt?: Prisma.SyncMutationReceiptOmit
