@@ -15,6 +15,7 @@
   "GroupsEditAccessibility": "Edit groups for {name}",
   "GroupsLoadError": "Could not load groups",
   "LastInteractionLabel": "Last interaction",
+  "Never": "Never",
   "NoGroups": "Not in any groups",
   "ShareContact": "Share vCard...",
   "ShareContactViaEmail": "Send via email...",

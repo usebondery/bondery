@@ -16,6 +16,11 @@ interface KeepInTouchSelectProps {
   compact?: boolean;
   disabled?: boolean;
   /**
+   * When true (full mode only), shows the existing Due today text.
+   * Used when the person has a cadence and no last interaction.
+   */
+  dueTodayWithoutInteraction?: boolean;
+  /**
    * When provided (full mode only), shows a "Next due: {date}" hint below the select.
    */
   nextDueDate?: Date | null;
@@ -35,6 +40,7 @@ export function KeepInTouchSelect({
   onChange,
   disabled,
   compact = false,
+  dueTodayWithoutInteraction = false,
   nextDueDate,
   ariaLabel,
 }: KeepInTouchSelectProps) {
@@ -69,13 +75,19 @@ export function KeepInTouchSelect({
   }
 
   const formattedNextDue = nextDueDate ? formatter.formatDate(nextDueDate, "short") : null;
+  let dueHint: string | null = null;
+  if (dueTodayWithoutInteraction) {
+    dueHint = t("DueToday");
+  } else if (formattedNextDue) {
+    dueHint = `${t("NextDue")}: ${formattedNextDue}`;
+  }
 
   return (
     <Stack gap={4}>
       {select}
-      {formattedNextDue ? (
+      {dueHint ? (
         <Text c="dimmed" size="xs">
-          {t("NextDue")}: {formattedNextDue}
+          {dueHint}
         </Text>
       ) : null}
     </Stack>

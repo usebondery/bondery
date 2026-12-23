@@ -6,7 +6,7 @@ import type { Contact } from "@bondery/schemas";
 import { Stack, Text, Tooltip } from "@mantine/core";
 import type { ReactNode } from "react";
 import type { ColumnKey } from "@/lib/contacts/table-types";
-import { useContactsTableTranslations } from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useContactsTableTranslations } from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 import { ContactSocialIcons } from "../ContactSocialIcons";
 import type { ColumnConfig } from "../contacts-table-types";
@@ -15,6 +15,7 @@ import {
   getPreferredEmail,
   getPreferredPhone,
 } from "../utils/contacts-table-channel-helpers";
+import { formatLastInteractionCell } from "../utils/formatLastInteractionCell";
 
 interface UseContactsTableColumnsParams {
   disableNameLink?: boolean;
@@ -30,6 +31,7 @@ export function useContactsTableColumns({
   renderLocationCell,
 }: UseContactsTableColumnsParams): DataColumnConfig<Contact>[] {
   const t = useContactsTableTranslations();
+  const tCommon = useCommonTranslations();
 
   return sourceColumns.map((column) => ({
     fixed: column.fixed,
@@ -80,8 +82,21 @@ export function useContactsTableColumns({
             </Tooltip>
           );
         }
-        case "lastInteraction":
-          return contact.lastInteraction ? formatDate(new Date(contact.lastInteraction)) : "-";
+        case "lastInteraction": {
+          const cell = formatLastInteractionCell(
+            contact.lastInteraction,
+            formatDate,
+            tCommon("dates.never"),
+          );
+          if (cell.dimmed) {
+            return (
+              <Text c="dimmed" size="sm">
+                {cell.text}
+              </Text>
+            );
+          }
+          return cell.text;
+        }
         case "social":
           return <ContactSocialIcons contact={contact} />;
         case "phone": {

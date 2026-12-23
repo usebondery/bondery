@@ -23,9 +23,13 @@ import {
 } from "@tabler/icons-react";
 import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { KeepInTouchSelect } from "@/app/(app)/app/(shell)/keep-in-touch/components/KeepInTouchSelect";
-import { computeNextDueDate } from "@/app/(app)/app/(shell)/keep-in-touch/utils/keepInTouchConfig";
+import {
+  computeNextDueDate,
+  keepInTouchDueWithoutInteraction,
+} from "@/app/(app)/app/(shell)/keep-in-touch/utils/keepInTouchConfig";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { datePickerValueToIsoDateTime } from "@/lib/dates/toIsoDateTime";
+import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { routeGroup } from "@/lib/navigation/route/group";
 import { GroupCard } from "../../../../groups/components/GroupCard";
 import { openNewActivityModal } from "../../../../interactions/components/openNewActivityModal";
@@ -118,6 +122,7 @@ export function PersonDetailTabs({
   tTabs,
   onUpdateRelationship,
 }: PersonDetailTabsProps) {
+  const tCommon = useCommonTranslations();
   const items: TabItem[] = [
     {
       content: (
@@ -125,6 +130,8 @@ export function PersonDetailTabs({
           <Group align="flex-start" gap="md" grow>
             <Stack gap={4}>
               <DatePickerWithPresets
+                clearable
+                clearButtonProps={{ "aria-label": tCommon("a11y.clearDate") }}
                 disabled={savingLastInteraction}
                 label={tInteractions("LastInteractionInput")}
                 onChange={(val) => {
@@ -134,6 +141,7 @@ export function PersonDetailTabs({
                     ),
                   );
                 }}
+                placeholder={tCommon("dates.never")}
                 value={contact.lastInteraction ?? null}
               />
               {lastInteractionSource ? (
@@ -147,6 +155,10 @@ export function PersonDetailTabs({
               ) : null}
             </Stack>
             <KeepInTouchSelect
+              dueTodayWithoutInteraction={keepInTouchDueWithoutInteraction(
+                contact.lastInteraction,
+                contact.keepFrequencyDays,
+              )}
               nextDueDate={computeNextDueDate(contact.lastInteraction, contact.keepFrequencyDays)}
               onChange={(val) => handleSaveKeepFrequency(val === "none" ? null : val)}
               value={contact.keepFrequencyDays?.toString() ?? "none"}

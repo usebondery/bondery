@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Tagasi",
+    "clearDate": "Tühjenda kuupäev",
     "close": "Sulge",
     "closeMenu": "Sulge menüü",
     "createMore": "Pärast loomist jää dialoogi, et lisada veel",
@@ -36,6 +37,7 @@
     "yesDelete": "Jah, kustuta"
   },
   "dates": {
+    "never": "Mitte kunagi",
     "withoutYear": "Ilma aastanumbrita",
     "withoutYearHint": "Peidab aasta korduvate kuupäevade puhul, nagu sünnipäevad"
   },

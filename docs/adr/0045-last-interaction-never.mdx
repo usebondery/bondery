@@ -1,0 +1,91 @@
+---
+title: "ADR 0045: Last interaction is empty until an interaction is known"
+hidden: true
+last_updated: 2026-12-23
+---
+
+# ADR 0045: Last interaction is empty until an interaction is known
+
+**Status:** Accepted
+**Date:** 2026-12-23
+**Issue:** [#201](https://github.com/usebondery/bondery/issues/201)
+
+## Context
+
+`people.last_interaction` says when the user last had contact with a person. The column, the API schema and the sync protocol already accept `null`. But the code writes a date when nobody gave one. To add or import a person is not an interaction, so these dates are false. They also hide the people that the user has never contacted.
+
+### Where Bondery guesses a date
+
+| #   | Path                                                       | What it writes                                                                  |
+| --- | ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1   | `domains/contacts/create-contact.ts`                       | The current time, when the input has no date. REST, MCP, chat, the Chrome extension, CardDAV devices and mobile sync all use it. |
+| 2   | `domains/import/linkedin.ts`                               | The import time                                                                 |
+| 3   | `domains/import/instagram.ts`                              | The import time                                                                 |
+| 4   | `domains/import/vcard.ts`                                  | The import time                                                                 |
+| 5   | `lib/auth/provision-new-user.ts`                           | The sign-up time, on the user's own contact                                     |
+| 6   | Mobile `sync/mutations/optimistic.ts`                      | The current time, until the server row arrives                                  |
+| 7   | Bondery ZIP import                                         | The guess that an older export holds                                            |
+
+### Where a real date becomes false
+
+| #   | Path                                          | Fault                                                                                             |
+| --- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 8   | Log an old interaction                        | It replaces a newer date.                                                                         |
+| 9   | Delete an interaction, or remove a participant | The date of the removed interaction stays on the person.                                          |
+| 10  | Move an interaction to an earlier date        | The date moves back, although a newer interaction exists.                                         |
+| 11  | Add a participant without sending a date      | The person gets no date.                                                                          |
+| 12  | Merge two people                              | The date moves to the kept person without the link to its interaction, so it shows "Manually set". |
+
+### Where the user cannot say "never"
+
+The date field on the person page has no clear button. The people table shows `-`, the chat card and the mobile page hide the row. The keep-in-touch count includes a person without a date, but the keep-in-touch search excludes that person.
+
+## Decision
+
+1. **`null` means that no interaction is known.** Only the user, or a logged interaction, sets the date. No create, import or sign-up path sets a default.
+2. **Every client shows "Never" for `null`.** The date field on the person page can be cleared.
+3. **One function owns the derived date.** `refreshLastInteraction` in the interactions service replaces the two partial updates. Each write that adds, moves or removes an interaction or a participant calls it for all affected people, in the same transaction, and records the sync change.
+4. **The rule of that function:**
+   - The candidate is the newest interaction of the person.
+   - A date that the user set by hand (no linked interaction) stays when it is newer than the candidate.
+   - When the linked interaction is gone, the candidate replaces the date. Without a candidate the date is `null`.
+   - An interaction more than one day in the future is used only when the person has no earlier one. This keeps a planned meeting from hiding a real one.
+5. **`null` from the user is final until the next interaction write.** The API keeps its contract: `null` clears the date.
+6. **A person with a cadence and no interaction is due now.** The count, the list and the search agree. The list shows them first, as "Due today" and not as overdue, because no due date has passed.
+7. **A migration removes the old guesses.** A guess has a fingerprint: no linked interaction, and a date within 10 seconds of `created_at`. The migration sets only those rows to `null`, and raises `bootstrap_floor` for the affected users, as `20261223120000_move_yearless_dates_to_1604` does.
+8. **The ZIP manifest gets the field `lastInteractionNullable: true`.** An archive without it is older, so the import applies the same fingerprint to its people.
+
+## Build plan
+
+| #   | Task                                                                                                              | Lane | Depends on | Acceptance check                                                                                                       |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ---- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 1   | Remove the defaults in paths 1 to 5                                                                                | API  | none       | A test for each path creates a person without a date and reads `null`. An explicit date stays.                          |
+| 2   | Add `refreshLastInteraction`. Use it for create, update, delete, add and remove participants. Fix the merge link.  | API  | none       | Tests cover faults 8 to 12, a newer manual date, and a future interaction. Each change reaches the sync log.            |
+| 3   | Include `null` in the keep-in-touch search                                                                         | API  | none       | Count and search return the same person.                                                                               |
+| 4   | Migration for the old guesses                                                                                      | API  | 1          | On seeded rows only the fingerprint rows change. A second run changes nothing. An affected phone bootstraps once.       |
+| 5   | ZIP manifest field and import rule                                                                                 | API  | 1          | An old archive loses its guesses. A new archive keeps every date.                                                      |
+| 6   | Field descriptions, OpenAPI, MCP text and the `reach-out` skill                                                    | API  | 2          | `check:openapi` passes.                                                                                                |
+| 7   | Webapp: "Never" in the table, the person page and the chat card, a clear button, "Due today"                       | UI   | none       | Component or unit tests cover `null`. Clear sends `null`.                                                              |
+| 8   | Mobile: no optimistic default, and "Never" on the person page                                                      | UI   | none       | The optimistic insert stores `null`.                                                                                   |
+| 9   | Translations for all locales, with DeepL                                                                           | UI   | 7, 8       | `check:i18n` passes.                                                                                                   |
+| 10  | Docs and changelog                                                                                                 | UI   | 1 to 8     | `check:docs` passes.                                                                                                   |
+
+## Consequences
+
+- Many people show "Never" after the update. That is correct, but the user will notice, so the changelog names it.
+- A person with a cadence and a guessed date becomes due at once.
+- A guess that the user saw and accepted looks the same as any other guess, so the migration clears it.
+- A real date that was set within 10 seconds of creation, without an interaction, is lost. This is possible only through an API or MCP client that sends the current time.
+- These false dates cannot be told apart from manual dates, so they stay: a guess that a merge moved to a person with another creation time, and the date of an interaction that was deleted before this change.
+- A rollback of the code is safe, because older code accepts `null`. To restore the guesses, set `last_interaction` to `created_at` where both `last_interaction` and `last_interaction_activity_id` are `null`. This also fills people that had no date before.
+
+## Alternatives
+
+- **Keep the default and mark it as a guess in a new column.** Rejected. Every reader must then test two fields, and a guess has no use.
+- **Remove the column and compute the date on each read.** Rejected. A manual date needs storage, and the lists sort on the column.
+- **Store the manual date in its own column.** Rejected. It would keep a manual date after a newer interaction is deleted, but it changes the sync row and the export for a rare case. Flip condition: users report lost manual dates.
+- **Do not touch old rows.** Rejected. The issue is about false data that is already stored.
+
+## Deferred
+
+- **A planned interaction becomes the last interaction on its day.** Today a future interaction counts at once when it is the only one. To fix this fully, a scheduled job must refresh people when the date passes. It is independent of this change. Trigger: Bondery gets planned interactions as a feature, or a user reports it.

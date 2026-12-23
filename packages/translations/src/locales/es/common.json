@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Atrás",
+    "clearDate": "Borrar fecha",
     "close": "Cerrar",
     "closeMenu": "Cerrar menú",
     "createMore": "Después de crear, permanece en este diálogo para añadir otro",
@@ -36,6 +37,7 @@
     "yesDelete": "Sí, eliminar"
   },
   "dates": {
+    "never": "Nunca",
     "withoutYear": "Sin año",
     "withoutYearHint": "Oculta el año en fechas recurrentes como los cumpleaños"
   },

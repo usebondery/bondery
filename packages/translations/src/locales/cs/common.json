@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Zpět",
+    "clearDate": "Vymazat datum",
     "close": "Zavřít",
     "closeMenu": "Zavřít nabídku",
     "createMore": "Po vytvoření zůstaňte v dialogu a přidejte další",
@@ -36,6 +37,7 @@
     "yesDelete": "Ano, smazat"
   },
   "dates": {
+    "never": "Nikdy",
     "withoutYear": "Bez uvedení roku",
     "withoutYearHint": "U opakujících se událostí, jako jsou narozeniny, se rok nezobrazuje"
   },

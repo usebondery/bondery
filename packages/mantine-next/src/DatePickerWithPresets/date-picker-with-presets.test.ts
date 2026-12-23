@@ -16,7 +16,9 @@ const PRESET_LABELS = {
   yesterday: "Yesterday",
 };
 
-function render(omitYear?: { checked: boolean }): string {
+const DAY_A = new Date(2026, 3, 23);
+
+function renderPicker(value: Date | null, omitYear?: { checked: boolean }): string {
   return renderToStaticMarkup(
     createElement(
       MantineProvider,
@@ -32,13 +34,19 @@ function render(omitYear?: { checked: boolean }): string {
                 onChange: () => undefined,
               }
             : undefined,
+          placeholder: "Never",
           presetLabels: PRESET_LABELS,
-          value: omitYear?.checked
-            ? new Date(YEARLESS_DATE_SENTINEL, 3, 23)
-            : new Date(2026, 3, 23),
+          value,
         }),
       ),
     ),
+  );
+}
+
+function render(omitYear?: { checked: boolean }): string {
+  return renderPicker(
+    omitYear?.checked ? new Date(YEARLESS_DATE_SENTINEL, 3, 23) : DAY_A,
+    omitYear,
   );
 }
 
@@ -52,5 +60,18 @@ describe("date picker with presets", () => {
   it("renders a year-required picker", () => {
     const html = render();
     assert.equal(html.includes("button"), true);
+  });
+
+  it("shows an empty value after null, day A, and null again", () => {
+    const empty = renderPicker(null);
+    assert.equal(empty.includes("Never"), true);
+    assert.equal(empty.includes("2026-04-23"), false);
+
+    const picked = renderPicker(DAY_A);
+    assert.equal(picked.includes("2026-04-23"), true);
+
+    const cleared = renderPicker(null);
+    assert.equal(cleared.includes("Never"), true);
+    assert.equal(cleared.includes("2026-04-23"), false);
   });
 });

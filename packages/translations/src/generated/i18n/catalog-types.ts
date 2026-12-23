@@ -121,6 +121,7 @@ export type CommandPaletteCatalog = {
 export type CommonCatalog = {
   a11y: {
     back: string;
+    clearDate: string;
     close: string;
     closeMenu: string;
     createMore: string;
@@ -156,6 +157,7 @@ export type CommonCatalog = {
     yesDelete: string;
   };
   dates: {
+    never: string;
     withoutYear: string;
     withoutYearHint: string;
   };
@@ -1298,7 +1300,6 @@ export type InteractionsPageCatalog = {
   NoActivitiesWithPerson: string;
   NoAttendees: string;
   NoContactsFound: string;
-  NoInteractionRecorded: string;
   NoMatchingActivities: string;
   NoMatchingSearch: string;
   Note: string;
@@ -1640,6 +1641,7 @@ export type MobileContactDetailCatalog = {
   GroupsEditAccessibility: string;
   GroupsLoadError: string;
   LastInteractionLabel: string;
+  Never: string;
   NoGroups: string;
   ShareContact: string;
   ShareContactViaEmail: string;
