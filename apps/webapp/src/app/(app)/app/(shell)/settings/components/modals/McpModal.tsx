@@ -1,13 +1,10 @@
 "use client";
 
-import { BrandIcon } from "@bondery/branding";
-import { AnthropicIcon } from "@bondery/branding/react";
-import { CLAUDE_DIRECTORY_URL, docHref, geminiConnectorUrl } from "@bondery/helpers";
+import { docHref } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import {
   AnchorLink,
-  ButtonLink,
   CodeBlock,
   CopyableInput,
   hrefAssert,
@@ -16,7 +13,7 @@ import {
 } from "@bondery/mantine-next";
 import type { McpConsentListItem } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
-import { Box, Button, Center, Group, Loader, Stack, Text } from "@mantine/core";
+import { Box, Button, Center, Loader, Stack, Text } from "@mantine/core";
 import { IconBraces, IconLink, IconSparkles } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
@@ -34,6 +31,7 @@ import {
   SETTINGS_CREDENTIAL_ICON_PX,
   SettingsCredentialIconImg,
 } from "../cards/SettingsCredentialIconImg";
+import { McpInstallLinks } from "./McpInstallLinks";
 
 const TRAILING_SLASHES = /\/+$/u;
 
@@ -126,43 +124,6 @@ function McpClientRegion({
     <Center>
       <Loader aria-label={tCommon("a11y.loading")} />
     </Center>
-  );
-}
-
-/** Assistants that open with Bondery filled in, so there is no URL to copy. */
-function McpInstallLinks({
-  mcpUrl,
-  t,
-}: {
-  mcpUrl: string;
-  t: TranslateFn<"SettingsPage", "AiAssistants">;
-}) {
-  return (
-    <Stack gap="sm">
-      <Text fw={500} size="sm">
-        {t("InstallFromRegistriesTitle")}
-      </Text>
-      <Group>
-        <ButtonLink
-          href={hrefAssert(CLAUDE_DIRECTORY_URL)}
-          leftSection={<AnthropicIcon size={16} />}
-          rel="noopener noreferrer"
-          target="_blank"
-          variant="default"
-        >
-          {t("AddToClaudeButton")}
-        </ButtonLink>
-        <ButtonLink
-          href={hrefAssert(geminiConnectorUrl(mcpUrl))}
-          leftSection={<BrandIcon name="gemini" size={16} />}
-          rel="noopener noreferrer"
-          target="_blank"
-          variant="default"
-        >
-          {t("AddToGeminiButton")}
-        </ButtonLink>
-      </Group>
-    </Stack>
   );
 }
 

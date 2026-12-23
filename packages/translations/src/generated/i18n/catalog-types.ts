@@ -2254,11 +2254,7 @@ export type ReminderDigestEmailCatalog = {
     nameday: string;
     other: string;
   };
-  dayFew: string;
-  dayMany: string;
-  dayOne: string;
   description: string;
-  headingFew: string;
   headingMany: string;
   headingOne: string;
   preview: string;
@@ -2270,15 +2266,19 @@ export type ReminderDigestEmailCatalog = {
 
 export type SettingsPageCatalog = {
   AiAssistants: {
+    AddToChatGptButton: string;
     AddToClaudeButton: string;
     AddToGeminiButton: string;
+    AddToGrokButton: string;
+    AddToHermesButton: string;
+    AssistantLinksTitle: string;
     ClientsLabel: string;
     CopiedButton: string;
     CopyButton: string;
     Description: string;
     EmptyTitle: string;
     GrantedAt: string;
-    InstallFromRegistriesTitle: string;
+    HermesTooltip: string;
     LearnMoreMcpDocs: string;
     McpJsonLabel: string;
     McpUrlLabel: string;
@@ -2294,6 +2294,10 @@ export type SettingsPageCatalog = {
     RevokeTooltip: string;
     TileTooltip: string;
     Title: string;
+    UrlCopiedDescription: string;
+    UrlCopiedTitle: string;
+    UrlCopyFailedDescription: string;
+    UrlCopyFailedTitle: string;
   };
   ApiKeys: {
     Cancel: string;

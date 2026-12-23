@@ -161,9 +161,9 @@ describe("buildDevicePatch", () => {
 
   it("stores a date with an unknown year under the sentinel year", () => {
     const { dates } = patchFor(["dates"], {
-      importantDates: [{ date: "1904-04-02", note: null, type: "birthday" }],
+      importantDates: [{ date: "1604-04-02", note: null, type: "birthday" }],
     });
-    assert.equal(dates?.[0]?.date, "1904-04-02");
+    assert.equal(dates?.[0]?.date, "1604-04-02");
   });
 
   it("maps timezone and language groups onto the contact patch", () => {

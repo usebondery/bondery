@@ -7,5 +7,6 @@
 | [input-storage-and-output.md](./input-storage-and-output.md)                       | Validation, uploads, XSS, errors, public files                              |
 | [headers-csp-and-cors.md](./headers-csp-and-cors.md)                               | Header matrix, shared CSP builder, Trusted Types, CORS, violation reporting |
 | [integrations-and-clients.md](./integrations-and-clients.md)                       | Webhooks, WS, AI, extension/mobile bridges                                  |
+| [outbound-requests.md](./outbound-requests.md)                                     | SSRF pattern, fixes that fail, the outbound module                          |
 | [secrets-deployment-and-supply-chain.md](./secrets-deployment-and-supply-chain.md) | Env manifest, deploy, Redis, dependencies                                   |
 | [review-playbook.md](./review-playbook.md)                                         | Severity, evidence, false positives, testing                                |

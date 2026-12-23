@@ -18,6 +18,18 @@ Bondery-specific sending policy plus pointers to generic best practices.
 - [ ] Subprocessor registry and Privacy Policy updated ([bondery-legal](../../bondery-legal/references/subprocessor-registry.md))
 - [ ] Test with real mailbox — never intentional hard bounces to fake addresses
 
+## BIMI (logo in the inbox)
+
+BIMI shows our logo next to our mail. It needs three parts: DMARC at `p=quarantine` or `p=reject`, a logo file, and a DNS record.
+
+- **Logo:** `https://usebondery.com/bimi.svg`. The website build makes it from `packages/branding/src/assets/icon.svg` with `packages/branding/scripts/bimi-svg.ts`. Do not point the record at `/logo.svg`: it is not SVG Tiny PS and its corners are transparent.
+- **DNS record:** TXT at `default._bimi.usebondery.com`, value `v=BIMI1; l=https://usebondery.com/bimi.svg;`. Publish it only after the file is live.
+- **DMARC:** never set `p=none`, `sp=none` or a `pct` below 100 on `usebondery.com`. Each one turns BIMI off.
+- **Who shows it with no certificate:** Yahoo and AOL, for bulk mail from a sender with enough reputation. Gmail never does. It needs a certificate (VMC or CMC) in the `a=` tag. That work is Plane MAIN-434.
+- **With a certificate:** the logo is tied to the certificate, so an icon change then needs a new certificate.
+
+Check the record: `dig TXT default._bimi.usebondery.com +short`.
+
 ## Content limits
 
 - Gmail clips HTML over **102KB** — keep templates lean; avoid heavy images

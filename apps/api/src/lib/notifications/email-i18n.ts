@@ -1,6 +1,7 @@
 import {
   type DateTimeFormatContext,
   formatUserDate,
+  isYearlessDate,
   type UserDateStyle,
 } from "@bondery/helpers/date";
 import {
@@ -93,7 +94,7 @@ export function readCopyString(
 export function formatEmailDate(
   date: Date,
   ctx: EmailFormatContext,
-  style: Extract<UserDateStyle, "medium" | "long"> = "medium",
+  style: Extract<UserDateStyle, "medium" | "long" | "monthDay"> = "medium",
 ): string {
   return formatUserDate(date, { ...ctx, timeZone: "UTC" }, style);
 }
@@ -101,14 +102,14 @@ export function formatEmailDate(
 export function formatEmailDateFromIso(
   isoDate: string,
   ctx: EmailFormatContext,
-  style: Extract<UserDateStyle, "medium" | "long"> = "medium",
+  style: Extract<UserDateStyle, "medium" | "long" | "monthDay"> = "medium",
 ): string {
   const parsed = new Date(`${isoDate}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime())) {
     return isoDate;
   }
 
-  return formatEmailDate(parsed, ctx, style);
+  return formatEmailDate(parsed, ctx, isYearlessDate(isoDate) ? "monthDay" : style);
 }
 
 export function preloadEmailNamespaces(

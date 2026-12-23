@@ -1,9 +1,10 @@
 import type { PrismaClient } from "@bondery/db";
 import { formatPlaceLabel } from "@bondery/helpers";
-import type {
-  VCardImportCommitResponse,
-  VCardPreparedContact,
-  VCardSourceId,
+import {
+  upgradeLegacyYearlessDate,
+  type VCardImportCommitResponse,
+  type VCardPreparedContact,
+  type VCardSourceId,
 } from "@bondery/schemas";
 import {
   setContactHasAvatarSynced,
@@ -16,8 +17,14 @@ import {
   toVCardImportGroupKey,
 } from "../../lib/import/default-groups.js";
 import { clampPreparedIdentity } from "../../lib/import/prepared-contact.js";
+import {
+  type FetchedImage,
+  fetchImage,
+  IMAGE_FETCH_CONCURRENCY,
+} from "../../lib/outbound/fetch-image.js";
 import { validateImageMagicBytes, validateImageUpload } from "../../lib/platform/config.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
+import { mapInBatches } from "../../lib/platform/map-in-batches.js";
 import { type SyncedWrite, withSyncedWrite } from "../../lib/sync/synced-write.js";
 import type { DomainContext } from "../_shared/context.js";
 import { scheduleMergeRecommendationsRefresh } from "../contacts/merge-recommendations.js";
@@ -237,7 +244,7 @@ async function writeContacts(
   const dates = await db.peopleImportantDate.createManyAndReturn({
     data: pairs.flatMap(({ contact, personId }) =>
       (contact.importantDates || []).map((event) => ({
-        date: new Date(event.date),
+        date: new Date(upgradeLegacyYearlessDate(event.date)),
         note: event.note,
         notifyDaysBefore: null,
         personId,
@@ -279,39 +286,33 @@ async function insertContacts(
   }
 }
 
+/** Decode and validate a photo that the vCard carries as a data URI. */
+function readEmbeddedPhoto(dataUri: string): FetchedImage | null {
+  const decoded = decodeDataUri(dataUri);
+  if (!decoded) {
+    return null;
+  }
+  const { buffer, contentType } = decoded;
+  const validation = validateImageUpload({ size: buffer.length, type: contentType });
+  return validation.isValid && validateImageMagicBytes(buffer)
+    ? { bytes: buffer, contentType }
+    : null;
+}
+
 /** Read, validate and store one vCard photo file. Returns true when the file was stored. */
 async function storeVCardAvatar(
   ctx: DomainContext,
   avatarUri: string,
   personId: string,
 ): Promise<boolean> {
-  let buffer: Buffer;
-  let contentType: string;
-
-  if (avatarUri.startsWith("data:")) {
-    const decoded = decodeDataUri(avatarUri);
-    if (!decoded) {
-      return false;
-    }
-    ({ buffer, contentType } = decoded);
-  } else if (avatarUri.startsWith("http")) {
-    const response = await fetch(avatarUri);
-    if (!response.ok) {
-      return false;
-    }
-    const blob = await response.blob();
-    buffer = Buffer.from(await blob.arrayBuffer());
-    contentType = blob.type;
-  } else {
+  const image = avatarUri.startsWith("data:")
+    ? readEmbeddedPhoto(avatarUri)
+    : await fetchImage(avatarUri, { purpose: "vcard_photo" });
+  if (!image) {
     return false;
   }
 
-  const validation = validateImageUpload({ size: buffer.length, type: contentType });
-  if (!validation.isValid || !validateImageMagicBytes(buffer)) {
-    return false;
-  }
-
-  await uploadContactAvatarFile(ctx.user.id, personId, buffer, contentType);
+  await uploadContactAvatarFile(ctx.user.id, personId, image.bytes, image.contentType);
   return true;
 }
 
@@ -322,8 +323,10 @@ async function storeVCardAvatar(
  */
 async function attachAvatars(ctx: DomainContext, pairs: ContactPersonPair[]): Promise<void> {
   const withAvatar = pairs.filter(({ contact }) => contact.avatarUri);
-  const stored = await Promise.all(
-    withAvatar.map(async ({ contact, personId }): Promise<string | null> => {
+  const stored = await mapInBatches(
+    withAvatar,
+    IMAGE_FETCH_CONCURRENCY,
+    async ({ contact, personId }): Promise<string | null> => {
       try {
         const isStored = await storeVCardAvatar(ctx, contact.avatarUri ?? "", personId);
         return isStored ? personId : null;
@@ -331,7 +334,7 @@ async function attachAvatars(ctx: DomainContext, pairs: ContactPersonPair[]): Pr
         ctx.log?.error({ err: error, personId }, "Failed to upload vCard avatar");
         return null;
       }
-    }),
+    },
   );
 
   const storedIds = stored.filter((id): id is string => id !== null);

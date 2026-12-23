@@ -16,6 +16,8 @@ import {
   exportTagsFileSchema,
   isBonderyExportAvatarFolderPath,
   matchBonderyExportAvatarEntry,
+  upgradeLegacyYearlessDate,
+  YEARLESS_DATE_SENTINEL,
 } from "@bondery/schemas";
 import AdmZip from "adm-zip";
 import type { FastifyBaseLogger } from "fastify";
@@ -147,6 +149,27 @@ function photoSourcePersonId(entryName: string): string | null {
     return null;
   }
   return sourcePersonId;
+}
+
+/**
+ * Moves the dates of an older archive to the current placeholder year. An older archive has no
+ * `yearlessDateYear` in its manifest, and its 1904 means "no year". A marked archive is
+ * unchanged, because its 1904 is a real year. Old archives do not expire, so this rule stays.
+ */
+function upgradeExportDates(
+  records: ExportPersonRecord[],
+  yearlessDateYear: number | undefined,
+): ExportPersonRecord[] {
+  if (yearlessDateYear === YEARLESS_DATE_SENTINEL) {
+    return records;
+  }
+  return records.map((person) => ({
+    ...person,
+    importantDates: person.importantDates.map((entry) => ({
+      ...entry,
+      date: upgradeLegacyYearlessDate(entry.date),
+    })),
+  }));
 }
 
 export type { ParsedBonderyExport, ParsedGroupMembership, ParsedTagMembership };
@@ -307,8 +330,8 @@ export function parseBonderyExportZip(
     ),
     groups: groupsFile.data.records,
     interactions: interactionsFile.data.records,
-    myself: myselfFile.data.records,
-    people: peopleFile.data.records,
+    myself: upgradeExportDates(myselfFile.data.records, manifestParsed.data.yearlessDateYear),
+    people: upgradeExportDates(peopleFile.data.records, manifestParsed.data.yearlessDateYear),
     photos,
     photosSkipped,
     relationships: relationshipsFile.data.records,

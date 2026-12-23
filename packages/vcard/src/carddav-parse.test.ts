@@ -421,3 +421,39 @@ describe("dates a device sends", () => {
     assert.equal(datesOf("BDAY;X-APPLE-OMIT-YEAR=1605:1605-02-30").birthday, null);
   });
 });
+
+describe("a date without a year from a device (ADR 0042)", () => {
+  function datesOf(...dateLines: string[]) {
+    const parsed = person(
+      card("VERSION:3.0", "UID:x", "N:Doe;Jane;;;", "FN:Jane Doe", ...dateLines),
+    );
+    return { birthday: parsed.projection.birthday, other: parsed.projection.otherDates };
+  }
+
+  it("reads the DAVx5 anniversary that lost its parameter", () => {
+    assert.deepEqual(
+      datesOf("item1.X-ABDATE:1604-05-17", "item1.X-ABLabel:_$!<Anniversary>!$_").other,
+      [{ date: "--05-17", note: "", type: "anniversary" }],
+    );
+  });
+
+  for (const parameter of ["", ";X-APPLE-OMIT-YEAR=1604"]) {
+    it(`reads birthday, anniversary and custom date${parameter || " without a parameter"}`, () => {
+      const dates = datesOf(
+        `BDAY${parameter}:1604-02-29`,
+        `ANNIVERSARY${parameter}:1604-05-17`,
+        `item1.X-ABDATE${parameter}:1604-06-01`,
+        "item1.X-ABLabel:Moved in",
+      );
+      assert.equal(dates.birthday, "--02-29");
+      assert.deepEqual(
+        dates.other.map((entry) => entry.date),
+        ["--05-17", "--06-01"],
+      );
+    });
+  }
+
+  it("keeps a real year", () => {
+    assert.equal(datesOf("BDAY:1904-05-17").birthday, "1904-05-17");
+  });
+});
