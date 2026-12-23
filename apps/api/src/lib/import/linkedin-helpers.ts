@@ -8,8 +8,9 @@
 import type { PrismaClient } from "@bondery/db";
 import type { ScrapedEducationEntry, ScrapedWorkHistoryEntry } from "@bondery/schemas";
 import { uploadContactAvatarAndSetFlag } from "../contacts/avatar-storage.js";
-import { validateImageMagicBytes, validateImageUpload } from "../platform/config.js";
+import { fetchImage, IMAGE_FETCH_CONCURRENCY } from "../outbound/fetch-image.js";
 import logger from "../platform/logger.js";
+import { mapInBatches } from "../platform/map-in-batches.js";
 import { getStorage, LINKEDIN_LOGOS_BUCKET } from "../storage/get-storage.js";
 import { LINKEDIN_LOGO_MAX_EDGE, normalizeImageToJpeg } from "../storage/normalize-image.js";
 import type { SyncedWriteContext } from "../sync/synced-write.js";
@@ -39,31 +40,14 @@ async function uploadLinkedInLogo(
   imageUrl: string,
 ): Promise<string | null> {
   try {
-    const response = await fetch(imageUrl, { signal: AbortSignal.timeout(8000) });
-    if (!response.ok) {
-      return null;
-    }
-
-    const blob = await response.blob();
-
-    const validation = validateImageUpload({
-      size: blob.size,
-      type: blob.type,
-    });
-    if (!validation.isValid) {
-      return null;
-    }
-
-    const arrayBuffer = await blob.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    if (!validateImageMagicBytes(buffer)) {
+    const image = await fetchImage(imageUrl, { purpose: "social_image" });
+    if (!image) {
       return null;
     }
 
     const fileName = `${userId}/${linkedInId}.jpg`;
     const storage = getStorage();
-    const normalized = await normalizeImageToJpeg(buffer, { maxEdge: LINKEDIN_LOGO_MAX_EDGE });
+    const normalized = await normalizeImageToJpeg(image.bytes, { maxEdge: LINKEDIN_LOGO_MAX_EDGE });
     await storage.put(LINKEDIN_LOGOS_BUCKET, fileName, normalized, { contentType: "image/jpeg" });
     return storage.getPublicUrl(LINKEDIN_LOGOS_BUCKET, fileName);
   } catch (error) {
@@ -183,29 +167,12 @@ export async function updateContactPhoto(
   imageUrl: string,
 ): Promise<void> {
   try {
-    const response = await fetch(imageUrl, { signal: AbortSignal.timeout(8000) });
-    if (!response.ok) {
+    const image = await fetchImage(imageUrl, { purpose: "social_image" });
+    if (!image) {
       return;
     }
 
-    const blob = await response.blob();
-
-    const validation = validateImageUpload({
-      size: blob.size,
-      type: blob.type,
-    });
-    if (!validation.isValid) {
-      return;
-    }
-
-    const arrayBuffer = await blob.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    if (!validateImageMagicBytes(buffer)) {
-      return;
-    }
-
-    await uploadContactAvatarAndSetFlag(ctx, contactId, buffer, blob.type);
+    await uploadContactAvatarAndSetFlag(ctx, contactId, image.bytes, image.contentType);
   } catch (error) {
     logger.error({ err: error }, "Error in updateContactPhoto");
   }
@@ -251,11 +218,13 @@ export async function uploadAllLinkedInLogos(
     return logoMap;
   }
 
-  const results = await Promise.all(
-    tasks.map(async ({ linkedInId, imageUrl }) => {
+  const results = await mapInBatches(
+    tasks,
+    IMAGE_FETCH_CONCURRENCY,
+    async ({ linkedInId, imageUrl }) => {
       const publicUrl = await uploadLinkedInLogo(userId, linkedInId, imageUrl);
       return { linkedInId, publicUrl };
-    }),
+    },
   );
 
   for (const { linkedInId, publicUrl } of results) {

@@ -10,7 +10,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { createServer, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
+import { type AddressInfo, BlockList } from "node:net";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { prisma } from "@bondery/db";
 import sharp from "sharp";
@@ -26,10 +26,13 @@ import { commitVCardImport } from "../domains/import/vcard.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
 import { updateContactPhoto } from "../lib/import/linkedin-helpers.js";
 import { setGeocoderForTests } from "../lib/integrations/mapy.js";
+import { configureMapsClient } from "../lib/integrations/mapy-client.js";
+import { setOutboundTransportForTests } from "../lib/outbound/outbound-fetch.js";
 import { resetStorageForTests, setStorageForTests } from "../lib/storage/get-storage.js";
 import { parseInstagramExportUpload } from "../routes/import/instagram/parser.js";
 import { parseLinkedInCsvUpload } from "../routes/import/linkedin/parser.js";
 import { parseVCardUpload } from "../routes/import/vcard/parser.js";
+import { syncProviderAvatarIfNeeded } from "../services/me/provider-avatar-import.js";
 import {
   assertSyncLogMatchesBootstrap,
   replaySyncLog,
@@ -74,6 +77,8 @@ before(async () => {
     photoServer.listen(0, "127.0.0.1", resolve);
   });
   photoUrl = `http://127.0.0.1:${(photoServer.address() as AddressInfo).port}/photo.jpg`;
+  // The photo server is on loopback, which the outbound guard refuses.
+  setOutboundTransportForTests({ blockList: new BlockList() });
 });
 
 beforeEach(() => {
@@ -83,9 +88,11 @@ beforeEach(() => {
 afterEach(() => {
   resetStorageForTests();
   setGeocoderForTests(null);
+  configureMapsClient(null);
 });
 
 after(async () => {
+  setOutboundTransportForTests(null);
   await new Promise<void>((resolve) => {
     photoServer.close(() => resolve());
   });
@@ -159,8 +166,23 @@ describe("contact photo", () => {
   });
 });
 
+describe("sign-in provider avatar", () => {
+  it("imports the provider photo for the myself person", async () => {
+    const { user } = await newProvisionedUser();
+    await prisma.user.update({ data: { image: photoUrl }, where: { id: user.id } });
+
+    await syncProviderAvatarIfNeeded(user.id);
+
+    const row = (await replaySyncLog(user.id)).get("people")?.get(user.id);
+    assert.equal(row?.["has_avatar"], true);
+    await assertSyncLogMatchesBootstrap(user.id);
+  });
+});
+
 describe("enrichContact", () => {
   it("writes headline, location, timezone, the geo point and the photo flag", async () => {
+    // Enrichment geocodes only when the deployment holds a maps key.
+    configureMapsClient({ apiKey: "test-key" });
     setGeocoderForTests({
       cachedGeocodeLocation: () =>
         Promise.resolve({

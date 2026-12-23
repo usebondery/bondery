@@ -251,7 +251,12 @@ export const instagramImportCommitResponseSchema = z.object({
 
 export const vcardPreparedContactSchema = z.object({
   addresses: z.array(vcardPreparedAddressSchema).describe("Postal addresses from the vCard"),
-  avatarUri: z.string().nullable().describe("Embedded avatar data URI, or null when unset"),
+  avatarUri: z
+    .string()
+    .nullable()
+    .describe(
+      "Photo as a data URI or a public http(s) URL, or null when unset. A URL on a private network is skipped.",
+    ),
   emails: z.array(vcardPreparedEmailSchema).describe("Email addresses from the vCard"),
   facebook: z.string().nullable().describe("Facebook profile URL or handle"),
   firstName: z.string().describe("Given name"),

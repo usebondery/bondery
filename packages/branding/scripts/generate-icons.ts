@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
+import { toBimiSvg } from "./bimi-svg.js";
 
 function writeFileIfChanged(filePath: string, contents: Buffer): boolean {
   if (existsSync(filePath) && readFileSync(filePath).equals(contents)) {
@@ -22,7 +23,8 @@ async function rasterizeIcon(svgPath: string, size: number, fileName: string): P
   }
 }
 export interface IconConfig {
-  format: "png" | "ico" | "svg";
+  /** `bimi` is the SVG that the BIMI DNS record points to. See `toBimiSvg`. */
+  format: "png" | "ico" | "svg" | "bimi";
   name: string;
   outDir: string;
   size?: number;
@@ -68,6 +70,8 @@ export async function generateIcons(options: GenerateIconsOptions): Promise<Gene
     let nextBytes: Buffer;
     if (icon.format === "svg") {
       nextBytes = readFileSync(svgPath);
+    } else if (icon.format === "bimi") {
+      nextBytes = Buffer.from(toBimiSvg(readFileSync(svgPath, "utf8")));
     } else {
       const { size } = icon;
       if (!size) {

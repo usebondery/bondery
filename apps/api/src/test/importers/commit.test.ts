@@ -8,12 +8,15 @@
  * write, so an assertion names a row that must exist rather than trusting a return count.
  */
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { type AddressInfo, BlockList } from "node:net";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { commitInstagramImport } from "../../domains/import/instagram.js";
 import { commitLinkedInImport } from "../../domains/import/linkedin.js";
 import { commitThunderbirdImport } from "../../domains/import/thunderbird.js";
 import { commitVCardImport } from "../../domains/import/vcard.js";
 import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
+import { setOutboundTransportForTests } from "../../lib/outbound/outbound-fetch.js";
 import { resetStorageForTests, setStorageForTests } from "../../lib/storage/get-storage.js";
 import { parseInstagramExportUpload } from "../../routes/import/instagram/parser.js";
 import { parseLinkedInCsvUpload } from "../../routes/import/linkedin/parser.js";
@@ -38,6 +41,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  setOutboundTransportForTests(null);
   resetStorageForTests();
 });
 
@@ -49,6 +53,50 @@ after(() => {
 function importedPeople(db: ReturnType<typeof createImportDb>): Record<string, unknown>[] {
   return db.peopleRows.filter((row) => row.userId === USER_ID && row.myself !== true);
 }
+
+/** A 1x1 PNG. */
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+/** Import one card whose PHOTO is a link to a local server. */
+async function importLinkedPhoto() {
+  let requests = 0;
+  const server = createServer((_request, response) => {
+    requests += 1;
+    response.writeHead(200, { "content-type": "image/png" }).end(PNG);
+  });
+  await new Promise<void>((resolve) => {
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const { port } = server.address() as AddressInfo;
+  const card = `BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ada Test\r\nN:Test;Ada;;;\r\nPHOTO:http://127.0.0.1:${port}/a.png\r\nEND:VCARD\r\n`;
+  const contacts = await parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
+  const db = createImportDb();
+  const storage = createMemoryStorage();
+  setStorageForTests(storage);
+  const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts);
+  server.close();
+  return { db, requests, result, storage };
+}
+
+describe("vCard commit: photo links", () => {
+  it("imports a linked photo from a host the guard allows", async () => {
+    setOutboundTransportForTests({ blockList: new BlockList() });
+    const { db, storage } = await importLinkedPhoto();
+    assert.equal(importedPeople(db)[0]?.["hasAvatar"], true);
+    assert.equal(storage.objects.size, 1);
+  });
+
+  it("skips a photo on a private address and still imports the contact", async () => {
+    const { db, requests, result, storage } = await importLinkedPhoto();
+    assert.equal(requests, 0, "the server must not connect");
+    assert.equal(result.importedCount, 1);
+    assert.notEqual(importedPeople(db)[0]?.["hasAvatar"], true);
+    assert.equal(storage.objects.size, 0);
+  });
+});
 
 describe("vCard commit: Samsung export", () => {
   it("writes every valid contact with its phones, birthdays, and socials", async () => {

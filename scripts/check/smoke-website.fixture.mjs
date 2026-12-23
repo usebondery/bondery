@@ -84,6 +84,7 @@ async function startSite(overrides = {}) {
     .join("");
   const routes = {
     "/": { body: htmlWithSocialTags(), status: 200, type: "text/html" },
+    "/bimi.svg": { body: "<svg/>", status: 200, type: "image/svg+xml" },
     "/docs": { body: htmlWithSocialTags(), status: 200, type: "text/html" },
     "/docs.md": { body: "# Docs", status: 200, type: "text/markdown; charset=utf-8" },
     "/docs/a": { body: htmlWithSocialTags(), status: 200, type: "text/html" },

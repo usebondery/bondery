@@ -2,11 +2,11 @@
 name: bondery-security
 description: >
   Bondery security patterns — tenant isolation, auth areas, sessions, secrets,
-  input validation, uploads, webhooks, client trust boundaries, and deployment hardening.
+  input validation, uploads, webhooks, outbound requests (SSRF), client trust boundaries, and deployment hardening.
   Use when adding authentication, authorization, API routes, secrets, uploads, webhooks,
-  payments, sensitive data, extension bridges, or reviewing security-sensitive changes.
+  payments, sensitive data, extension bridges, server code that opens a URL, or reviewing security-sensitive changes.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   namespace: bondery
 ---
 
@@ -19,6 +19,7 @@ metadata:
 - Handling user input, file uploads, or HTML/markdown rendering
 - Working with secrets, env vars, or client token storage
 - Integrating payments (Stripe), AI tools, sync WebSockets, or third-party APIs
+- Opening a URL from server code, or accepting a URL that the server will open
 - Reviewing changes that touch tenant data, cookies, CORS, or extension bridges
 - Planning self-hosted deployment or production hardening
 
@@ -53,6 +54,7 @@ Do **not** activate for routine UI refactors, copy changes, or non-security API 
 16. **Postgres requires verified TLS** — Every connection to Postgres (API pool, pg-boss, Prisma CLI, scripts, tunnelled tools) uses TLS that verifies the server (`verify-full` by default), and the bundled Postgres refuses plaintext TCP. Build every `pg` Pool, Client, and pg-boss with `...pgConnectionConfig(url)` and the Prisma CLI URL with `prismaCliUrl(url)` from `@bondery/db`; never pass `ssl` options or `sslmode` by hand, and never `rejectUnauthorized: false`. Details: [Postgres: TLS](references/secrets-deployment-and-supply-chain.md#postgres-tls-required). `check:db-connections` and `check-compose.mjs` enforce it.
 17. **Object storage requires mutual TLS** — The API reaches the S3 gateway over HTTPS that verifies the server and presents its own client certificate, the `traefik-transport` job publishes Traefik's separate client certificate, and the gateway accepts only callers from the storage CA (`-tlsVerifyClientCert`). The bundled SeaweedFS nodes also accept each other only over mutual TLS (`deploy/bondery/seaweedfs/security.toml`). Create every S3 client with `createS3Client()` (`apps/api/src/lib/storage/s3-client.ts`); never `new S3Client(` elsewhere and never turn certificate checks off. Details: [Object storage: TLS](references/secrets-deployment-and-supply-chain.md#object-storage-tls-required). Biome plugin `biome/plugins/use-s3-client-factory.grit`, `check-compose.mjs`, and the release smoke enforce it.
 18. **The API serves HTTPS only** — Traefik, the webapp's server side, and the healthcheck call its only listener (port 26631, TLS 1.3); development uses it too (Portless, `tailscale serve`). The webapp trusts the API CA through `trustInternalApiCa()` at startup; Traefik through the `serversTransport` that the `traefik-transport` job publishes to Traefik's file provider (Dokploy's folder, or `BONDERY_INFRA_TRAEFIK_DYNAMIC_DIR`). The public storage route also reaches SeaweedFS over verified HTTPS, for reads only and without `Cookie` or `Authorization`. There is no plain HTTP port. Never add one, never call the API over plain HTTP, and never disable certificate checks. Details: [Internal API: TLS](references/secrets-deployment-and-supply-chain.md#internal-api-tls-required). `check-compose.mjs` and the release smoke enforce it.
+19. **Never `fetch()` a URL you did not choose** — A URL is untrusted when its host comes from a request, an uploaded file, a stored user field, an OAuth profile, or a model. Open it with `fetchImage()` or `fetchUntrustedUrl()` (`apps/api/src/lib/outbound/`), which refuse private addresses on the socket, check each redirect, and limit time and bytes. A check on the URL text, or a DNS lookup before `fetch()`, does not stop SSRF. Biome plugin `biome/plugins/no-direct-outbound-request.grit` enforces it. Details: [Outbound requests](references/outbound-requests.md).
 
 ## Decision tree
 
@@ -63,6 +65,7 @@ Do **not** activate for routine UI refactors, copy changes, or non-security API 
 | Input validation, uploads, XSS, errors, public files  | [references/input-storage-and-output.md](references/input-storage-and-output.md)                       |
 | Security headers, CSP, Trusted Types, CORS, reporting | [references/headers-csp-and-cors.md](references/headers-csp-and-cors.md)                               |
 | Webhooks, WS, AI tools, extension/mobile bridges      | [references/integrations-and-clients.md](references/integrations-and-clients.md)                       |
+| Outbound requests, SSRF, opening a URL                | [references/outbound-requests.md](references/outbound-requests.md)                                     |
 | Secrets, env, deploy, Redis, supply chain             | [references/secrets-deployment-and-supply-chain.md](references/secrets-deployment-and-supply-chain.md) |
 | Security review process, severity, false positives    | [references/review-playbook.md](references/review-playbook.md)                                         |
 
@@ -118,6 +121,7 @@ pnpm run check:types -w chrome-extension
 - [ ] Any new server-side call to the API goes through `resolveServerApiBaseUrl()` (the API's HTTPS listener), never a hard-coded `http://` URL
 - [ ] No secrets, tokens, or PII in logs or client bundles
 - [ ] Webhook handler verifies signature on raw body before JSON parse
+- [ ] A URL from a caller, a file, or a provider is opened only through `lib/outbound/`
 - [ ] Secrets, signatures, and tokens are compared with `constantTimeEqual()`, not `===`
 - [ ] Upload routes enforce MIME whitelist + magic-byte validation + a size cap on the stream (`readUploadedFile` / `limits.fileSize`, named in `UPLOAD_LIMITS`), not only a check after `toBuffer()`
 - [ ] Stored HTML or markdown is sanitized at the API on every write path and rendered as text or through a schema; no `innerHTML`, `dangerouslySetInnerHTML`, or `document.write` with stored or imported strings

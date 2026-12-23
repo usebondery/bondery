@@ -18,6 +18,7 @@ const icons = [
   { format: "png" as const, name: "icon.png", outDir: "../src/app/icons", size: 512 },
   { format: "png" as const, name: "apple-icon.png", outDir: "../src/app/icons", size: 180 },
   { format: "svg" as const, name: "logo.svg", outDir: "../public" },
+  { format: "bimi" as const, name: "bimi.svg", outDir: "../public" },
   ...(includePluginIcon
     ? [
         {

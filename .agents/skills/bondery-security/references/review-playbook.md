@@ -117,6 +117,7 @@ Existing test infrastructure:
 - `dangerouslySetInnerHTML`, `innerHTML =`, or unsanitized HTML storage without documented threat model
 - A new write path for `people.notes` (or another stored-HTML field) that skips `sanitizeNotesHtml()`, and a Markdown or HTML converter that interpolates input into markup without escaping it
 - A multipart read with no per-call `limits.fileSize`, a size check that runs after `toBuffer()`, or a `fileSize` written as a literal instead of an `UPLOAD_LIMITS` entry
+- Server code that opens a URL whose host a caller, a file, or a provider controls, outside `lib/outbound/`. A check on the URL text or a separate DNS lookup is not a guard: see [outbound-requests.md](./outbound-requests.md)
 - A free-text field that can carry markup with no max length in `@bondery/schemas`
 - A wrong `config` export name in `proxy.ts`. Next.js ignores `proxyConfig` without an error, so the matcher and every header are silently dropped.
 - A policy shipped without verification. Read the live header with `curl -sSI`. An unchanged local policy string proves nothing about what a browser receives.

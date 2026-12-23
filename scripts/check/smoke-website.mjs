@@ -14,8 +14,8 @@
  * 3. Fetches each URL with GET and no redirect handling. A redirect in the sitemap is a finding.
  * 4. Fetches the `.md` form of every docs URL that `/llms.txt` links. See `markdownUrlFor` for
  *    why that list, and not the sitemap, decides which URLs have a `.md` route.
- * 5. Fetches the extra paths the sitemap does not list but the site serves: `/opengraph-image`
- *    and `/llms.txt`. `/oauth/consent` is left out on purpose: it redirects to a target that
+ * 5. Fetches the extra paths the sitemap does not list but the site serves: `/opengraph-image`,
+ *    `/bimi.svg` and `/llms.txt`. `/oauth/consent` is left out on purpose: it redirects to a target that
  *    depends on the query string, so no fixed request has a stable answer.
  *
  * 6. Checks the CSP nonce on every page that answers 200 with `text/html`. When the response
@@ -87,7 +87,11 @@ const SCRIPT_SNIPPET_LENGTH = 80;
  * `/llms.txt` is the third such path. It is fetched first because the `.md` rule reads it.
  * `contentType` is a prefix match.
  */
-const EXTRA_PATHS = [{ contentType: "image/", path: "/opengraph-image" }];
+const EXTRA_PATHS = [
+  { contentType: "image/", path: "/opengraph-image" },
+  // The BIMI DNS record names this URL. Mailbox providers drop the logo when it does not answer.
+  { contentType: "image/svg+xml", path: "/bimi.svg" },
+];
 
 /**
  * @typedef {object} Target
