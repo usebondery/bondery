@@ -112,5 +112,5 @@
     "test:navigation": "tsx --test src/lib/navigation/*.test.ts",
     "test:sync": "tsx --test src/lib/sync/**/*.test.ts"
   },
-  "version": "1.12.1-rc.11"
+  "version": "1.12.1-rc.12"
 }
