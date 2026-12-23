@@ -20,7 +20,6 @@ permissions:
 jobs:
   smoke:
     uses: ./.github/workflows/shared-smoke-bondery.yml
-    secrets: inherit
     with:
       checkout_ref: ${{ github.sha }}
       image_tag: ${{ inputs.image_tag }}
