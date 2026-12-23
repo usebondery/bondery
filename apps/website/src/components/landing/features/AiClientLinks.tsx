@@ -1,7 +1,12 @@
 "use client";
 
-import { ANTHROPIC_BRAND_COLOR, CHATGPT_TILE_COLOR, DARK_TILE_COLOR } from "@bondery/branding";
-import { CLAUDE_DIRECTORY_URL } from "@bondery/helpers";
+import {
+  ANTHROPIC_BRAND_COLOR,
+  CHATGPT_TILE_COLOR,
+  DARK_TILE_COLOR,
+  GEMINI_TILE_COLOR,
+} from "@bondery/branding";
+import { CLAUDE_DIRECTORY_URL, geminiConnectorUrl } from "@bondery/helpers";
 import { BrandTileLink, type BrandTileLinkProps } from "@bondery/mantine-next";
 import { Tooltip } from "@mantine/core";
 import { useWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks";
@@ -16,14 +21,14 @@ const TILE_GLYPH_SCALE = 0.58;
 type ClientLink = Omit<BrandTileLinkProps, "glyphScale" | "size">;
 
 /*
- * Claude goes to its connector directory page. Everything else goes to the MCP docs: MCP
- * itself, and the "Other assistants" section for the clients that are not Claude.
+ * Claude goes to its connector directory page, and Gemini to its connector form with the MCP URL
+ * filled in. Everything else goes to the MCP docs: MCP itself, and the "Other assistants" section.
  *
  * Each tile uses the product's real logo on its brand colour (marks from Dashboard Icons and
  * Simple Icons, see `brand-icons.ts`). Glyphs are masks, so one SVG serves any tile colour.
  * The fill colours come from `@bondery/branding`, not from literals here.
  */
-const CLIENT_LINKS: readonly ClientLink[] = [
+const clientLinks = (mcpUrl: string): readonly ClientLink[] => [
   {
     background: ANTHROPIC_BRAND_COLOR,
     external: true,
@@ -50,10 +55,11 @@ const CLIENT_LINKS: readonly ClientLink[] = [
     label: "Hermes",
   },
   {
-    background: DARK_TILE_COLOR,
-    glyph: { kind: "image", src: "/images/brands/openclaw.svg" },
-    href: "/docs/apps/mcp#other-clients",
-    label: "OpenClaw",
+    background: GEMINI_TILE_COLOR,
+    external: true,
+    glyph: { kind: "image", src: "/images/brands/gemini.svg" },
+    href: geminiConnectorUrl(mcpUrl),
+    label: "Gemini",
   },
 ];
 
@@ -62,7 +68,7 @@ const CLIENT_LINKS: readonly ClientLink[] = [
  * horizontal row under the chat. Each is named by an aria-label and a tooltip (hover and
  * keyboard focus).
  */
-export function AiClientLinks() {
+export function AiClientLinks({ mcpUrl }: { mcpUrl: string }) {
   const t = useWebsiteLandingTranslations("AiClients");
 
   return (
@@ -71,7 +77,7 @@ export function AiClientLinks() {
         className="m-0 flex list-none flex-row flex-wrap justify-center gap-3 p-0"
         style={{ listStyle: "none" }}
       >
-        {CLIENT_LINKS.map((client) => (
+        {clientLinks(mcpUrl).map((client) => (
           <li className="flex" key={client.label}>
             <Tooltip
               events={{ focus: true, hover: true, touch: false }}

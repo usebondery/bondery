@@ -1,6 +1,7 @@
 {
   "AiAssistants": {
     "AddToClaudeButton": "Add to Claude",
+    "AddToGeminiButton": "Add to Gemini",
     "ClientsLabel": "Client collegati",
     "CopiedButton": "Copiato!",
     "CopyButton": "Copia",

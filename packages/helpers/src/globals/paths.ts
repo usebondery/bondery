@@ -245,6 +245,20 @@ export function formatMetadataTitle(pageTitle: string): string {
 /** Bondery plugin page in the Claude connector directory. */
 export const CLAUDE_DIRECTORY_URL = "https://claude.ai/directory/bondery";
 
+/** Gemini page that adds a custom connector. Prefer {@link geminiConnectorUrl}, which fills in its form. */
+export const GEMINI_CONNECTORS_URL = "https://gemini.google.com/customize/connectors";
+
+/**
+ * Link that opens Gemini's "add connector" form with the MCP URL filled in.
+ *
+ * @param mcpUrl - The absolute MCP URL of this deployment, so self-hosted instances get their own.
+ */
+export function geminiConnectorUrl(mcpUrl: string): string {
+  const url = new URL(GEMINI_CONNECTORS_URL);
+  url.searchParams.set("mcp_url", mcpUrl);
+  return url.href;
+}
+
 export const SOCIAL_LINKS = {
   discord: "https://discord.gg/vsTAMBMwxx",
   github: "https://github.com/usebondery/bondery",

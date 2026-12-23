@@ -1,7 +1,8 @@
 "use client";
 
+import { BrandIcon } from "@bondery/branding";
 import { AnthropicIcon } from "@bondery/branding/react";
-import { CLAUDE_DIRECTORY_URL, docHref } from "@bondery/helpers";
+import { CLAUDE_DIRECTORY_URL, docHref, geminiConnectorUrl } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import {
@@ -190,6 +191,15 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
               variant="default"
             >
               {t("AddToClaudeButton")}
+            </ButtonLink>
+            <ButtonLink
+              href={hrefAssert(geminiConnectorUrl(url))}
+              leftSection={<BrandIcon name="gemini" size={16} />}
+              rel="noopener noreferrer"
+              target="_blank"
+              variant="default"
+            >
+              {t("AddToGeminiButton")}
             </ButtonLink>
           </Group>
         </Stack>

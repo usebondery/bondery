@@ -1212,6 +1212,7 @@ export default interface Resources {
   "features/pages/SettingsPage": {
     "AiAssistants": {
       "AddToClaudeButton": "Add to Claude",
+      "AddToGeminiButton": "Add to Gemini",
       "ClientsLabel": "Connected clients",
       "CopiedButton": "Copied!",
       "CopyButton": "Copy",
@@ -3315,6 +3316,10 @@ export default interface Resources {
       "RateLimits": "Rate limits",
       "Retired": "Retired codes",
       "ServiceUnavailable": "Service unavailable"
+    },
+    "GeminiConnector": {
+      "Description": "Open Gemini's connector form, add Bondery, then sign in.",
+      "Title": "Add Bondery to Gemini"
     },
     "LastUpdated": "Last updated {date}",
     "Navigation": {

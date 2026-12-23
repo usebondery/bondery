@@ -6,6 +6,11 @@ last_updated: 2026-12-23
 
 ## [Unreleased]
 
+### ✨ Added
+
+- MCP: **Add to Gemini** in Settings, on the landing page and in the docs. It opens Gemini with your MCP URL filled in. Self-hosted instances get their own URL. On the landing page it takes the place of OpenClaw.
+- MCP: a known assistant can still sign in when its own host is down for up to 6 hours. Before, a short outage there could block the sign-in here.
+
 ### 🐛 Fixed
 
 - MCP: an AI assistant that asks for every scope the server lists can now sign in. The server listed `api:access`, a scope that only the web app and the Chrome extension can get, and refused the sign-in before the Bondery login page opened. It now lists only the scopes that an assistant can get.

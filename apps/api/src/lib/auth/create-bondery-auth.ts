@@ -302,6 +302,9 @@ export function createBonderyAuth() {
         fetchClientMetadataResource,
         isCrossOriginJwksUriAllowed,
         metadataProfile: "mcp-2026-07-28",
+        // Known assistants keep working through a short outage at their host. The plugin applies
+        // the same limit to their cached signing keys (`jwksStaleIfError`).
+        metadataStaleIfError: "6h",
       }),
       // Two configurations share the `apikey` table. `configId` keeps them apart: REST keys
       // (`default`) never verify on the DAV shell and DAV keys (`carddav`) never verify on REST.
