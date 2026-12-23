@@ -122,7 +122,7 @@ export function registerContactMcpTools(
     {
       ...mcpToolMeta("create", "Create a contact"),
       description:
-        "Create a contact for the signed-in user. Optional phones, emails, socials, notes, geo, and keep-in-touch in the same call. Requires mcp:write.",
+        "Create a contact for the signed-in user. Optional phones, emails, socials, notes, geo, and keep-in-touch in the same call. lastInteraction stays null unless the caller sends a date. Null means no interaction is known. Requires mcp:write.",
       inputSchema: createContactInputSchema,
       outputSchema: createContactResponseSchema,
     },

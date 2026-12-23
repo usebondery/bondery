@@ -38,10 +38,7 @@ export async function createContact(
       data: {
         ...(input.id ? { id: input.id } : {}),
         firstName: input.firstName.trim(),
-        lastInteraction:
-          input.lastInteraction !== undefined && input.lastInteraction
-            ? new Date(input.lastInteraction)
-            : new Date(),
+        ...(input.lastInteraction ? { lastInteraction: new Date(input.lastInteraction) } : {}),
         myself: false,
         userId: user.id,
         ...(input.lastName && input.lastName.trim().length > 0

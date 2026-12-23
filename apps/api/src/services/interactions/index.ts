@@ -7,18 +7,14 @@ import type {
   UpdateInteractionInput,
 } from "@bondery/schemas";
 import { assertOwnedPersonIds } from "../../domains/_shared/assert-owned-person-ids.js";
-import {
-  type DomainContext,
-  DomainError,
-  syncEmitMetaFromContext,
-} from "../../domains/_shared/context.js";
+import { type DomainContext, DomainError } from "../../domains/_shared/context.js";
 import { domainDb } from "../../domains/_shared/domain-db.js";
 import { blankToNull } from "../../lib/platform/blank-text.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
-import { buildPeopleRowChange } from "../../lib/sync/build-changes.js";
-import { persistSyncChanges } from "../../lib/sync/persist-changes.js";
+import { withSyncedWrite } from "../../lib/sync/synced-write.js";
 import { maybeCaptureActivation } from "../analytics/maybe-capture-activation.js";
 import { loadFormattedInteraction } from "./format.js";
+import { refreshLastInteraction } from "./refresh-last-interaction.js";
 
 type FormattedInteraction = NonNullable<Awaited<ReturnType<typeof loadFormattedInteraction>>>;
 
@@ -36,113 +32,63 @@ async function requireOwnedInteraction(ctx: DomainContext, interactionId: string
   return interaction;
 }
 
-async function persistPeopleLastInteractionChanges(ctx: DomainContext, personIds: string[]) {
-  const uniqueIds = [...new Set(personIds)];
-  if (uniqueIds.length === 0) {
-    return;
-  }
-
-  const db = domainDb(ctx);
-  const changes = (
-    await Promise.all(uniqueIds.map((personId) => buildPeopleRowChange(ctx.user.id, personId, db)))
-  ).filter((change) => change !== null);
-
-  if (changes.length === 0) {
-    return;
-  }
-
-  await persistSyncChanges(ctx.user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx));
+function uniqueIds(ids: readonly string[]): string[] {
+  return [...new Set(ids)];
 }
 
-async function updateParticipantLastInteraction(
+async function refreshAndTouch(
   ctx: DomainContext,
-  participantIds: string[],
-  interactionId: string,
-  interactionDate: string,
-) {
-  if (participantIds.length === 0) {
-    return;
-  }
-
-  const db = domainDb(ctx);
-  await db.people.updateMany({
-    data: {
-      lastInteraction: new Date(interactionDate),
-      lastInteractionActivityId: interactionId,
-    },
-    where: { id: { in: participantIds }, userId: ctx.user.id },
-  });
-
-  await persistPeopleLastInteractionChanges(ctx, participantIds);
-}
-
-async function syncLastInteractionForExistingParticipants(
-  ctx: DomainContext,
-  interactionId: string,
-  interactionDate: string,
-) {
-  const db = domainDb(ctx);
-  const participants = await db.interactionParticipant.findMany({
-    select: { personId: true },
-    where: { interactionId },
-  });
-
-  if (participants.length === 0) {
-    return;
-  }
-
-  const personIds = participants.map((participant) => participant.personId);
-
-  await db.people.updateMany({
-    data: {
-      lastInteraction: new Date(interactionDate),
-      lastInteractionActivityId: interactionId,
-    },
-    where: {
-      id: { in: personIds },
-      lastInteractionActivityId: interactionId,
-      userId: ctx.user.id,
-    },
-  });
-
-  await persistPeopleLastInteractionChanges(ctx, personIds);
+  sw: { db: DomainContext["db"]; touch: (table: "people", ids: Iterable<string>) => void },
+  personIds: readonly string[],
+  linkedGonePersonIds?: readonly string[],
+): Promise<void> {
+  const changedIds = await refreshLastInteraction(
+    { ...ctx, db: sw.db },
+    personIds,
+    linkedGonePersonIds === undefined ? {} : { linkedGonePersonIds },
+  );
+  sw.touch("people", changedIds);
 }
 
 export { loadFormattedInteraction, mapInteractionParticipant } from "./format.js";
+export { refreshLastInteraction } from "./refresh-last-interaction.js";
 export type { FormattedInteraction };
 
 export async function createInteraction(
   ctx: DomainContext,
   input: CreateInteractionInput,
 ): Promise<FormattedInteraction> {
-  const db = domainDb(ctx);
   const { user } = ctx;
 
   await assertOwnedPersonIds(ctx, input.participantIds);
 
-  const interaction = await db.interaction.create({
-    data: {
-      date: new Date(input.date),
-      description: blankToNull(input.description),
-      title: blankToNull(input.title),
-      type: input.type,
-      userId: user.id,
-    },
-    select: { id: true },
-  });
-
-  if (input.participantIds.length > 0) {
-    await db.interactionParticipant.createMany({
-      data: input.participantIds.map((personId) => ({
-        interactionId: interaction.id,
-        personId,
-      })),
+  const interactionId = await withSyncedWrite(ctx, async (sw) => {
+    const interaction = await sw.db.interaction.create({
+      data: {
+        date: new Date(input.date),
+        description: blankToNull(input.description),
+        title: blankToNull(input.title),
+        type: input.type,
+        userId: user.id,
+      },
+      select: { id: true },
     });
 
-    await updateParticipantLastInteraction(ctx, input.participantIds, interaction.id, input.date);
-  }
+    if (input.participantIds.length > 0) {
+      await sw.db.interactionParticipant.createMany({
+        data: input.participantIds.map((personId) => ({
+          interactionId: interaction.id,
+          personId,
+        })),
+      });
 
-  const formatted = await loadFormattedInteraction(ctx, interaction.id);
+      await refreshAndTouch(ctx, sw, input.participantIds);
+    }
+
+    return interaction.id;
+  });
+
+  const formatted = await loadFormattedInteraction(ctx, interactionId);
   if (!formatted) {
     throw internal("interaction_interaction_was_created_but_could_not_be");
   }
@@ -158,7 +104,6 @@ export async function updateInteraction(
   input: UpdateInteractionInput,
   avatarOptions?: AvatarTransformOptions,
 ): Promise<FormattedInteraction> {
-  const db = domainDb(ctx);
   const { user } = ctx;
 
   await requireOwnedInteraction(ctx, interactionId);
@@ -167,55 +112,56 @@ export async function updateInteraction(
     await assertOwnedPersonIds(ctx, input.participantIds);
   }
 
-  const updates: Prisma.InteractionUpdateManyMutationInput = {};
-  if (input.title !== undefined) {
-    updates.title = input.title;
-  }
-  if (input.description !== undefined) {
-    updates.description = input.description;
-  }
-  if (input.type !== undefined) {
-    updates.type = input.type;
-  }
-  if (input.date !== undefined) {
-    updates.date = new Date(input.date);
-  }
-
-  if (Object.keys(updates).length > 0) {
-    const updated = await db.interaction.updateMany({
-      data: updates,
-      where: { id: interactionId, userId: user.id },
-    });
-    if (updated.count === 0) {
-      throw new DomainError("Interaction not found", 404, "interaction_not_found");
+  await withSyncedWrite(ctx, async (sw) => {
+    const updates: Prisma.InteractionUpdateManyMutationInput = {};
+    if (input.title !== undefined) {
+      updates.title = input.title;
     }
-  }
+    if (input.description !== undefined) {
+      updates.description = input.description;
+    }
+    if (input.type !== undefined) {
+      updates.type = input.type;
+    }
+    if (input.date !== undefined) {
+      updates.date = new Date(input.date);
+    }
 
-  if (input.participantIds) {
-    await db.interactionParticipant.deleteMany({
-      where: { interactionId },
-    });
-
-    if (input.participantIds.length > 0) {
-      await db.interactionParticipant.createMany({
-        data: input.participantIds.map((personId) => ({
-          interactionId,
-          personId,
-        })),
+    if (Object.keys(updates).length > 0) {
+      const updated = await sw.db.interaction.updateMany({
+        data: updates,
+        where: { id: interactionId, userId: user.id },
       });
-
-      if (input.date) {
-        await updateParticipantLastInteraction(
-          ctx,
-          input.participantIds,
-          interactionId,
-          input.date,
-        );
+      if (updated.count === 0) {
+        throw new DomainError("Interaction not found", 404, "interaction_not_found");
       }
     }
-  } else if (input.date !== undefined) {
-    await syncLastInteractionForExistingParticipants(ctx, interactionId, input.date);
-  }
+
+    const previousParticipants = await sw.db.interactionParticipant.findMany({
+      select: { personId: true },
+      where: { interactionId },
+    });
+    const previousIds = previousParticipants.map((participant) => participant.personId);
+
+    if (input.participantIds) {
+      await sw.db.interactionParticipant.deleteMany({
+        where: { interactionId },
+      });
+
+      if (input.participantIds.length > 0) {
+        await sw.db.interactionParticipant.createMany({
+          data: input.participantIds.map((personId) => ({
+            interactionId,
+            personId,
+          })),
+        });
+      }
+
+      await refreshAndTouch(ctx, sw, uniqueIds([...previousIds, ...input.participantIds]));
+    } else if (input.date !== undefined) {
+      await refreshAndTouch(ctx, sw, previousIds);
+    }
+  });
 
   const formatted = await loadFormattedInteraction(ctx, interactionId, avatarOptions);
   if (!formatted) {
@@ -226,20 +172,38 @@ export async function updateInteraction(
 }
 
 export async function deleteInteraction(ctx: DomainContext, interactionId: string) {
-  const db = domainDb(ctx);
-
   await requireOwnedInteraction(ctx, interactionId);
 
-  await db.interactionParticipant.deleteMany({
-    where: { interactionId },
-  });
+  await withSyncedWrite(ctx, async (sw) => {
+    const participants = await sw.db.interactionParticipant.findMany({
+      select: { personId: true },
+      where: { interactionId },
+    });
+    // Read pointers before DELETE. The FK is ON DELETE SET NULL, so a stale date
+    // would look manual after the interaction row is gone.
+    const pointers = await sw.db.people.findMany({
+      select: { id: true },
+      where: { lastInteractionActivityId: interactionId, userId: ctx.user.id },
+    });
+    const pointerIds = pointers.map((person) => person.id);
+    const affectedIds = uniqueIds([
+      ...participants.map((participant) => participant.personId),
+      ...pointerIds,
+    ]);
 
-  const deleted = await db.interaction.deleteMany({
-    where: { id: interactionId, userId: ctx.user.id },
+    await sw.db.interactionParticipant.deleteMany({
+      where: { interactionId },
+    });
+
+    const deleted = await sw.db.interaction.deleteMany({
+      where: { id: interactionId, userId: ctx.user.id },
+    });
+    if (deleted.count === 0) {
+      throw new DomainError("Interaction not found", 404, "interaction_not_found");
+    }
+
+    await refreshAndTouch(ctx, sw, affectedIds, pointerIds);
   });
-  if (deleted.count === 0) {
-    throw new DomainError("Interaction not found", 404, "interaction_not_found");
-  }
 }
 
 export async function logInteraction(
@@ -285,19 +249,33 @@ export async function addParticipantsToInteraction(
   interactionId: string,
   participantIds: string[],
 ) {
-  const db = domainDb(ctx);
-
-  const interaction = await requireOwnedInteraction(ctx, interactionId);
+  await requireOwnedInteraction(ctx, interactionId);
 
   await assertOwnedPersonIds(ctx, participantIds);
 
-  const existing = await db.interactionParticipant.findMany({
-    select: { personId: true },
-    where: { interactionId },
-  });
+  const newIds = await withSyncedWrite(ctx, async (sw) => {
+    const existing = await sw.db.interactionParticipant.findMany({
+      select: { personId: true },
+      where: { interactionId },
+    });
 
-  const existingIds = new Set(existing.map((p) => p.personId));
-  const newIds = participantIds.filter((id) => !existingIds.has(id));
+    const existingIds = new Set(existing.map((p) => p.personId));
+    const addedIds = participantIds.filter((id) => !existingIds.has(id));
+
+    if (addedIds.length === 0) {
+      return addedIds;
+    }
+
+    await sw.db.interactionParticipant.createMany({
+      data: addedIds.map((personId) => ({
+        interactionId,
+        personId,
+      })),
+    });
+
+    await refreshAndTouch(ctx, sw, addedIds);
+    return addedIds;
+  });
 
   if (newIds.length === 0) {
     return {
@@ -305,20 +283,7 @@ export async function addParticipantsToInteraction(
     };
   }
 
-  await db.interactionParticipant.createMany({
-    data: newIds.map((personId) => ({
-      interactionId,
-      personId,
-    })),
-  });
-
-  await updateParticipantLastInteraction(
-    ctx,
-    newIds,
-    interactionId,
-    interaction.date.toISOString(),
-  );
-
+  const db = domainDb(ctx);
   const participants = await db.people.findMany({
     select: { firstName: true, lastName: true },
     where: { id: { in: newIds }, userId: ctx.user.id },
@@ -340,18 +305,37 @@ export async function removeParticipantsFromInteraction(
   interactionId: string,
   participantIds: string[],
 ) {
-  const db = domainDb(ctx);
-
   await requireOwnedInteraction(ctx, interactionId);
   await assertOwnedPersonIds(ctx, participantIds);
 
-  await db.interactionParticipant.deleteMany({
-    where: {
-      interactionId,
-      personId: { in: participantIds },
-    },
+  await withSyncedWrite(ctx, async (sw) => {
+    const pointers = await sw.db.people.findMany({
+      select: { id: true },
+      where: {
+        id: { in: participantIds },
+        lastInteractionActivityId: interactionId,
+        userId: ctx.user.id,
+      },
+    });
+
+    await sw.db.interactionParticipant.deleteMany({
+      where: {
+        interactionId,
+        personId: { in: participantIds },
+      },
+    });
+
+    // A removed participant whose pointer is this interaction still holds the
+    // activity id. Refresh them so the stale date is not treated as manual.
+    await refreshAndTouch(
+      ctx,
+      sw,
+      participantIds,
+      pointers.map((person) => person.id),
+    );
   });
 
+  const db = domainDb(ctx);
   const people = await db.people.findMany({
     select: { firstName: true, lastName: true },
     where: { id: { in: participantIds }, userId: ctx.user.id },
@@ -395,35 +379,45 @@ export async function updateInteractionDetails(
     throw new DomainError("No fields to update were provided.", 400, "interaction_no_fields");
   }
 
-  const db = domainDb(ctx);
-
   await requireOwnedInteraction(ctx, interactionId);
 
-  const updated = await db.interaction.updateMany({
-    data: updates,
-    where: { id: interactionId, userId: ctx.user.id },
-  });
-  if (updated.count === 0) {
-    throw new DomainError("Interaction not found", 404, "interaction_not_found");
-  }
+  const interaction = await withSyncedWrite(ctx, async (sw) => {
+    const updated = await sw.db.interaction.updateMany({
+      data: updates,
+      where: { id: interactionId, userId: ctx.user.id },
+    });
+    if (updated.count === 0) {
+      throw new DomainError("Interaction not found", 404, "interaction_not_found");
+    }
 
-  const interaction = await db.interaction.findFirst({
-    select: {
-      date: true,
-      description: true,
-      id: true,
-      title: true,
-      type: true,
-    },
-    where: { id: interactionId, userId: ctx.user.id },
-  });
-  if (!interaction) {
-    throw new DomainError("Interaction not found", 404, "interaction_not_found");
-  }
+    const row = await sw.db.interaction.findFirst({
+      select: {
+        date: true,
+        description: true,
+        id: true,
+        title: true,
+        type: true,
+      },
+      where: { id: interactionId, userId: ctx.user.id },
+    });
+    if (!row) {
+      throw new DomainError("Interaction not found", 404, "interaction_not_found");
+    }
 
-  if (input.date !== undefined) {
-    await syncLastInteractionForExistingParticipants(ctx, interactionId, input.date);
-  }
+    if (input.date !== undefined) {
+      const participants = await sw.db.interactionParticipant.findMany({
+        select: { personId: true },
+        where: { interactionId },
+      });
+      await refreshAndTouch(
+        ctx,
+        sw,
+        participants.map((participant) => participant.personId),
+      );
+    }
+
+    return row;
+  });
 
   return {
     date: interaction.date.toISOString(),

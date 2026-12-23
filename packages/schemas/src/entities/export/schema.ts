@@ -220,6 +220,8 @@ export const exportManifestSchema: z.ZodType<ExportManifest> = z.object({
   files: z.array(exportManifestFileEntrySchema),
   format: bonderyExportFormatSchema,
   includedTypes: z.array(bonderyExportDataSchemaTypeSchema),
+  // Absent in older archives, which guessed lastInteraction at create and import.
+  lastInteractionNullable: z.literal(true).optional(),
   schemaType: z.literal("Manifest"),
   // Absent in older archives, which wrote 1904 for a date without a year.
   yearlessDateYear: z.literal(YEARLESS_DATE_SENTINEL).optional(),

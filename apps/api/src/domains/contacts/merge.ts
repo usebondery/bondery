@@ -99,7 +99,7 @@ export async function mergeContacts(
   const leftPersonSync = toSyncRow(leftPerson as unknown as Record<string, unknown>);
   const rightPersonSync = toSyncRow(rightPerson as unknown as Record<string, unknown>);
 
-  const scalarUpdates: Prisma.PeopleUpdateManyMutationInput = {};
+  const scalarUpdates: Prisma.PeopleUncheckedUpdateManyInput = {};
   let gisPointEwkt: string | null | undefined;
 
   for (const [field, dbColumn] of Object.entries(MERGEABLE_SCALAR_FIELDS)) {
@@ -131,6 +131,12 @@ export async function mergeContacts(
         (scalarUpdates as Record<string, unknown>)[field] = rightValue;
       }
     }
+  }
+
+  // The date and the interaction link travel together. A date copied from the right
+  // person without its activity id would show as "Manually set".
+  if (scalarUpdates.lastInteraction !== undefined) {
+    scalarUpdates.lastInteractionActivityId = rightPerson.lastInteractionActivityId;
   }
 
   scalarUpdates.updatedAt = new Date();

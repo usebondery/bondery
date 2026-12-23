@@ -80,7 +80,9 @@ export const contactSchema = entityIdentitySchema
       .nullable()
       .describe("Days between keep-in-touch reminders. Null disables reminders."),
     language: z.string().nullable().describe("Preferred language tag"),
-    lastInteraction: nullableDateTimeSchema.describe("Timestamp of the most recent interaction"),
+    lastInteraction: nullableDateTimeSchema.describe(
+      "Timestamp of the most recent interaction. Null means no interaction is known.",
+    ),
     lastInteractionActivityId: z
       .string()
       .nullable()
@@ -206,7 +208,7 @@ export const contactWritableFieldsSchema = z.object({
   language: z.string().nullable().optional().describe("Preferred language tag"),
   lastInteraction: nullableDateTimeSchema
     .optional()
-    .describe("Timestamp of the most recent interaction"),
+    .describe("Timestamp of the most recent interaction. Null means no interaction is known."),
   lastName: z.string().nullable().optional().describe("Family name"),
   latitude: z.number().nullable().optional().describe("Latitude in decimal degrees"),
   linkedin: z.string().nullable().optional().describe("LinkedIn profile URL"),
