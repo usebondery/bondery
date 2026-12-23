@@ -70,6 +70,7 @@ const mcpHttpHandler = createMcpHandler(
   },
   // MCP 2026-07-28 only (`@modelcontextprotocol/server` v2). Do not serve
   // 2025-era initialize (`legacy: "stateless"`).
+  // Older clients could never confirm a delete or a share. See ADR 0044.
   { legacy: "reject" },
 );
 

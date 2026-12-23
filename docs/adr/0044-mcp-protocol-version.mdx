@@ -1,0 +1,67 @@
+---
+title: "ADR 0044: MCP 2026-07-28 only"
+hidden: true
+last_updated: 2026-12-23
+description: The MCP server accepts protocol revision 2026-07-28 only and refuses clients that speak an older revision, for security and performance.
+---
+
+# ADR 0044: MCP 2026-07-28 only
+
+**Status:** Accepted
+**Date:** 2026-12-23
+
+This ADR records a rule that the code has followed since 1.10.0. `createMcpHandler` in `apps/api/src/routes/mcp/index.ts` runs with `legacy: "reject"`. No ADR stated the reason, so the question came back when a new assistant could not connect.
+
+## Context
+
+MCP revision [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog) changed the core of the protocol. It removed the `initialize` handshake, protocol sessions and the `Mcp-Session-Id` header. Each request now carries its own protocol version and client capabilities. A server that needs an answer from the user returns `input_required`, and the client repeats the request with the answer. In 2025-11-25 the server sent its own request to the client over an open stream.
+
+The SDK (`@modelcontextprotocol/server` 2.4.0) can serve older clients. `legacy: "stateless"` is its default. The other choice is `legacy: "reject"`.
+
+## Decision
+
+1. **The MCP server accepts 2026-07-28 only.** `legacy: "reject"` stays. An older client gets HTTP 400 with JSON-RPC error `-32022`, which names the supported revision.
+2. **A popular client is not a reason for an exception.** An assistant that speaks only an older revision connects when its vendor updates it.
+
+## Reasons
+
+### Security
+
+- **Destructive tools depend on the new flow.** `delete_*` tools and `create_contact_share` ask the user to confirm. The server signs the confirmation state with an HMAC that binds the user, the tool, the arguments and an expiry (`tools/confirm-delete.ts`). That state travels in `requestState`, which 2025-11-25 does not have.
+- **One authorization profile.** The authorization server follows the `mcp-2026-07-28` profile and identifies clients with Client ID Metadata Documents. This revision also makes a client check the `iss` parameter and bind its credentials to one authorization server. An older client gives no such promise.
+- **One request path to review.** A second protocol era adds a second parser, a second set of transport rules and a second set of tests in front of private contact data.
+
+### Performance
+
+- **No session state.** Each POST is complete on its own. The API holds no session and no open stream between requests, so any instance can answer any request.
+- **Fewer requests.** An older client sends `initialize` and `notifications/initialized` before its first useful call. The API verifies the token and builds an `McpServer` with every tool for each request.
+
+No benchmark was run. The performance reasons follow from the design of the two revisions.
+
+## Verification
+
+Run on 2026-12-23 with SDK 2.4.0, a client that declares `elicitation`, and a tool that returns `input_required`:
+
+| Setting               | `initialize` with 2025-11-25 | Tool that needs a confirmation                                                                                |
+| --------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `legacy: "reject"`    | 400, `-32022`                | 400, `-32022`                                                                                                 |
+| `legacy: "stateless"` | 200                          | Error: "per-request legacy serving cannot receive server-to-client requests". The action does not run.        |
+
+`mcp-integration.test.ts` ("rejects MCP protocol 2025-11-25") guards the rule.
+
+## Alternatives
+
+- **`legacy: "stateless"`.** Rejected. Sign-in and reads would work, but a delete or a share by email would always fail, because the user can never confirm it. It fails safe, and it still gives the user a half-working assistant.
+- **A 2025 transport with sessions.** Rejected. It could carry confirmations, but it needs session state and open streams in the API, which is what 2026-07-28 removed.
+- **Read only for older clients.** Rejected. It avoids the confirmation problem but keeps the second protocol path, its tests and its review cost.
+
+## Consequences
+
+- Positive: one protocol path, and every connected assistant can use every tool that its access level allows.
+- Negative: an assistant that speaks only an older revision cannot use Bondery, even when its sign-in succeeds. Cursor is one today.
+- Negative: the failure is hard to read for the user. Sign-in succeeds, then the assistant shows its own generic connection error.
+- Open: Gemini signs in and then reports a connection error. An older protocol revision is the likely cause. No server log has confirmed it.
+
+## Revisit when
+
+A security fix or a required feature exists only in another revision, or MCP publishes a successor to 2026-07-28. A client that is slow to update is not a trigger.
