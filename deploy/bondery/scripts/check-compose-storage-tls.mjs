@@ -34,6 +34,8 @@ const STACK_SECRETS_COMPLETED_RE =
 const STORAGE_TMPFS_RE = /tmpfs:\s*\n\s*- \/run\/bondery-storage/u;
 const STORAGE_TLS_CA_OR_CLIENT_VOLUME_RE = /storage-tls-(?:ca|client):/u;
 const TLS_HEALTH_HTTPS_RE = /tls-health\.sh",\s*"https:\/\//u;
+const SEAWEEDFS_IMAGE_RE = /^\s+image: (?<image>chrislusf\/seaweedfs:\S+)$/mu;
+const MASTER_TELEMETRY_OFF_RE = /command: "master [^"]*-telemetry=false\b/u;
 const VOLUME_IP_RE = /command: "volume [^"]*-ip=seaweedfs-volume/u;
 const S3_HTTPS_PORT_RE = /-port\.https=8443/u;
 const S3_CERT_FILE_RE = /-cert\.file=\/run\/bondery-storage\/tls\/tls\.crt/u;
@@ -221,11 +223,13 @@ export function checkStorageTls({ root, serviceBlock }) {
     const fail = (message) => {
       errors.push(`${label}: ${message}`);
     };
+    const images = new Set();
     for (const name of NODES) {
       const block = serviceBlock(name, seaweedText);
       if (!block) {
         continue;
       }
+      images.add(SEAWEEDFS_IMAGE_RE.exec(block)?.groups?.image ?? `none on ${name}`);
       if (!TLS_WRAPPER_ENTRYPOINT.test(block)) {
         fail(`${name} must start through seaweedfs/tls-entrypoint.sh`);
       }
@@ -252,6 +256,12 @@ export function checkStorageTls({ root, serviceBlock }) {
       if (name !== "seaweedfs-s3" && !TLS_HEALTH_HTTPS_RE.test(block)) {
         fail(`${name} healthcheck must probe HTTPS through seaweedfs/tls-health.sh`);
       }
+    }
+    if (images.size !== 1) {
+      fail(`all SeaweedFS nodes must run one version (found ${[...images].join(", ")})`);
+    }
+    if (!MASTER_TELEMETRY_OFF_RE.test(seaweedText)) {
+      fail("seaweedfs-master must set -telemetry=false: SeaweedFS reports statistics by default");
     }
     if (!VOLUME_IP_RE.test(seaweedText)) {
       fail("seaweedfs-volume must register as -ip=seaweedfs-volume, a name the certificate covers");
@@ -382,7 +392,7 @@ export function checkStorageTls({ root, serviceBlock }) {
         fail(`[${section}] must verify client certificates`);
       }
     }
-    // With only a minimum, SeaweedFS 4.40 rejects the gRPC TLS settings and serves plaintext.
+    // With only a minimum, SeaweedFS rejects the gRPC TLS settings (before 4.52: serves plaintext).
     if (!(get("tls", "min_version") && get("tls", "max_version"))) {
       fail("[tls] must set both min_version and max_version");
     }

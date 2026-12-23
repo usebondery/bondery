@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  storageRevalidationFailures,
   TRAEFIK_IMAGE,
   TRAEFIK_VIEW_DIR,
   traefikRunArgs,
@@ -80,6 +81,25 @@ describe("traefikTransportFailures", () => {
       api,
     );
     assert.deepEqual(failures, ["serverName is not bondery-api"]);
+  });
+});
+
+describe("storageRevalidationFailures", () => {
+  const ok = { error: "", status: 200 };
+
+  it("accepts a photo that revalidates with 304", () => {
+    const result = { etag: '"a"', first: ok, second: { error: "", status: 304 } };
+    assert.deepEqual(storageRevalidationFailures(result), []);
+  });
+
+  it("rejects a dropped connection, which is what a 304 with a body length causes", () => {
+    const second = { error: "curl: (52) Empty reply from server", status: 0 };
+    assert.equal(storageRevalidationFailures({ etag: '"a"', first: ok, second }).length, 1);
+  });
+
+  it("rejects a photo without an ETag", () => {
+    const second = { error: "", status: 304 };
+    assert.equal(storageRevalidationFailures({ etag: undefined, first: ok, second }).length, 1);
   });
 });
 

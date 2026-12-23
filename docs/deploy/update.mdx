@@ -2,7 +2,7 @@
 title: Updates
 description: Move a self-hosted stack to a newer image tag. See what the pre_start init containers run, and why an ordinary restart skips the migrations.
 icon: CircleArrowUp
-last_updated: 2026-11-04
+last_updated: 2026-12-23
 ---
 
 ## Schema migrations
@@ -25,6 +25,8 @@ docker compose up -d`}
 />
 
 This pulls the `api`/`webapp` images that the compose file names and runs `docker compose up -d`. On Windows, run the two `docker compose` commands from `deploy/bondery`. When the `api` image changes, Compose recreates `api` and re-runs `pre_start`.
+
+A release can also move the bundled services, for example SeaweedFS. The same command downloads and restarts them, and stored files stay. Photos and uploads are unavailable while SeaweedFS restarts, for about half a minute.
 
 ### Pinning a version
 

@@ -58,8 +58,9 @@ cert = "/run/bondery-storage/tls/tls.crt"
 key = "/run/bondery-storage/tls/tls.key"
 ca = "/run/bondery-storage/tls/ca.crt"
 
-# Set both bounds: with only min_version, SeaweedFS 4.40 rejects the gRPC TLS settings and starts
-# gRPC in plaintext, logging only a warning. The release smoke checks that plaintext is refused.
+# Set both bounds: with only min_version, SeaweedFS rejects the gRPC TLS settings. Before 4.52 it
+# then started gRPC in plaintext, logging only a warning; since 4.52 it refuses to start. The
+# release smoke checks that plaintext is refused.
 [tls]
 min_version = "TLS 1.3"
 max_version = "TLS 1.3"

@@ -19,6 +19,7 @@ last_updated: 2026-12-23
 
 ### 🐛 Fixed
 
+- Photos: your own photo and contact photos no longer disappear after you have seen them once. When a browser asked if its copy was still current, the storage server sent a faulty answer and the connection broke.
 - Webapp: your own photo in the sidebar no longer shows as a broken image when you first open the app. If the photo cannot load, you see your initials, and the photo appears when the server answers again.
 - API, Mobile, Webapp: a person you add or import no longer gets today as the last interaction. Bondery shows **Never** until you log an interaction or set the date, and you can clear the date on the person page.
 - API, Mobile, Webapp: the last interaction is now always the newest one. Before, logging an old interaction replaced a newer date, and deleting an interaction left its date on the person.
@@ -50,4 +51,5 @@ last_updated: 2026-12-23
 
 ### 📦 Dependencies
 
+- Self-hosted: SeaweedFS 4.40 to 4.58. The normal update command does everything and stored files stay, so there is no manual step. Photos and uploads are unavailable for about half a minute during the restart. You can go back to 4.40 with the same files. Newer SeaweedFS versions send usage statistics to their maker by default, and Bondery turns that off. See `docs/adr/0046-seaweedfs-upgrade.mdx`.
 - API, webapp and mobile: Better Auth 1.7.25 to 1.7.31. One migration lets `oauth_client.dpop_bound_access_tokens` be empty, because the new version clears that field when it refreshes an assistant's client document. It runs on API start. If you go back to 1.12.0 after an assistant has signed in, first run `UPDATE oauth_client SET dpop_bound_access_tokens = false WHERE dpop_bound_access_tokens IS NULL;`.
