@@ -60,6 +60,13 @@ packageExtensions:
     peerDependencies:
       "@types/react": "*"
 
+# One Next.js version for every workspace. Manifests and the override below read it
+# through `catalog:`, so a bump changes only these lines.
+catalog:
+  "@next/env": "16.4.6"
+  "@next/mdx": "16.4.6"
+  next: "16.4.6"
+
 overrides:
   "@better-auth/core": "1.7.31"
   "@react-email/ui": "6.11.16"
@@ -88,7 +95,7 @@ overrides:
   "@tiptap/react": "3.34.0"
   "@tiptap/starter-kit": "3.34.0"
   "@tiptap/suggestion": "3.34.0"
-  next: "16.4.6"
+  next: "catalog:"
   postcss: "^8.5.28"
   # Vite declares the rolldown range it needs (vite 8.4 wants ~1.4.0). Keep this pin inside that
   # range, and move it in the same change as any vite bump. A pin below the range builds, then
