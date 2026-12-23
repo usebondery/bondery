@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Pridať do vášho asistenta",
     "ClientsLabel": "Pripojení klienti",
     "CopiedButton": "Skopírované!",
     "CopyButton": "Kopírovať",
     "Description": "Pripojte Claude, Cursor a ďalších MCP klientov k svojim kontaktom. Nainštalujte plugin Bondery v Claude, alebo skopírujte adresu MCP alebo úryvok mcp.json do klienta.",
     "EmptyTitle": "Zatiaľ žiadni pripojení klienti",
     "GrantedAt": "Pripojené {time}",
-    "InstallFromRegistriesTitle": "Inštalovať z oficiálnych registrov",
+    "HermesTooltip": "Otvorí desktopovú aplikáciu Hermes",
     "LearnMoreMcpDocs": "Viac o pripojení MCP klientov v dokumentácii",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "Adresa MCP",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Odobrať prístup pre „{name}“?",
     "RevokeTooltip": "Odobrať prístup",
     "TileTooltip": "Skopírujte adresu MCP alebo spravujte pripojených klientov.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Vložte ju do {client} a pridajte Bondery.",
+    "UrlCopiedTitle": "Adresa MCP skopírovaná",
+    "UrlCopyFailedDescription": "Skopírujte ju namiesto toho z poľa Adresa MCP.",
+    "UrlCopyFailedTitle": "Adresu MCP sa nepodarilo skopírovať"
   },
   "ApiKeys": {
     "Cancel": "Zrušiť",

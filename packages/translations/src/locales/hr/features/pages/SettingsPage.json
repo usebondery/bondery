@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Dodaj u svog asistenta",
     "ClientsLabel": "Povezani klijenti",
     "CopiedButton": "Kopirano!",
     "CopyButton": "Kopirati",
     "Description": "Poveži Claude, Cursor i druge MCP klijente sa svojim kontaktima. Instaliraj Bondery dodatak u Claude ili kopiraj MCP URL ili isječak mcp.json u klijent.",
     "EmptyTitle": "Još nema povezanih klijenata",
     "GrantedAt": "Povežiono {time}",
-    "InstallFromRegistriesTitle": "Instalirati iz službenih registara",
+    "HermesTooltip": "Otvara desktop aplikaciju Hermes",
     "LearnMoreMcpDocs": "Saznaj više o povezivanju MCP klijenata u dokumentaciji",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Cofnąć pristup za „{name}”?",
     "RevokeTooltip": "Cofnąć pristup",
     "TileTooltip": "Skopiuj adres MCP ili zarządzaj połączonymi klientami.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Zalijepi ga u {client} da dodaš Bondery.",
+    "UrlCopiedTitle": "URL MCP-a kopiran",
+    "UrlCopyFailedDescription": "Umjesto toga kopiraj ga iz polja MCP URL.",
+    "UrlCopyFailedTitle": "Nije moguće kopirati MCP URL"
   },
   "ApiKeys": {
     "Cancel": "Anulować",

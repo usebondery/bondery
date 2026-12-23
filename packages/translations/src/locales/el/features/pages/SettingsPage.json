@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Προσθήκη στον βοηθό σου",
     "ClientsLabel": "Connected clients",
     "CopiedButton": "Αντιγράφηκε!",
     "CopyButton": "Αντιγραφή",
     "Description": "Σύνδεσε το Claude, το Cursor και άλλες εφαρμογές-πελάτες MCP με τις επαφές σου. Εγκατάστησε το πρόσθετο Bondery στο Claude, ή αντίγραψε τη διεύθυνση URL του MCP ή το απόσπασμα mcp.json στην εφαρμογή-πελάτη.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Συνδέθηκε {time}",
-    "InstallFromRegistriesTitle": "Εγκατάσταση από επίσημα μητρώα",
+    "HermesTooltip": "Ανοίγει την εφαρμογή Hermes για επιτραπέζιους υπολογιστές",
     "LearnMoreMcpDocs": "Μάθε περισσότερα για τη σύνδεση εφαρμογών-πελατών MCP στην τεκμηρίωσή μας",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "URL MCP",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Ανάκληση πρόσβασης για «{name}»;",
     "RevokeTooltip": "Revoke access",
     "TileTooltip": "Copy the MCP URL or manage connected clients.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Επικόλλησέ τη στο {client} για να προσθέσεις το Bondery.",
+    "UrlCopiedTitle": "Αντιγράφηκε η διεύθυνση URL του MCP",
+    "UrlCopyFailedDescription": "Αντίγραψέ τη από το πεδίο URL MCP.",
+    "UrlCopyFailedTitle": "Δεν ήταν δυνατή η αντιγραφή της διεύθυνσης URL του MCP"
   },
   "ApiKeys": {
     "Cancel": "Ακύρωση",

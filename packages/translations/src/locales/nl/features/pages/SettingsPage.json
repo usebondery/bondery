@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Voeg toe aan je assistent",
     "ClientsLabel": "Gekoppelde clients",
     "CopiedButton": "Gekopieerd!",
     "CopyButton": "Kopiëren",
     "Description": "Verbind Claude, Cursor en andere MCP-clients met je contacten. Installeer de Bondery-plugin in Claude, of kopieer de MCP-URL of het mcp.json-fragment naar de client.",
     "EmptyTitle": "Nog geen clients gekoppeld",
     "GrantedAt": "Gekoppeld {time}",
-    "InstallFromRegistriesTitle": "Installeren via officiële registers",
+    "HermesTooltip": "Opent de Hermes-desktopapp",
     "LearnMoreMcpDocs": "Lees meer over het verbinden van MCP-clients in onze documentatie",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Toegang voor „{name}” intrekken?",
     "RevokeTooltip": "Toegang intrekken",
     "TileTooltip": "Kopieer de MCP-URL of beheer gekoppelde clients.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Plak hem in {client} om Bondery toe te voegen.",
+    "UrlCopiedTitle": "MCP-URL gekopieerd",
+    "UrlCopyFailedDescription": "Kopieer hem in plaats daarvan uit het veld MCP URL.",
+    "UrlCopyFailedTitle": "De MCP-URL kon niet worden gekopieerd"
   },
   "ApiKeys": {
     "Cancel": "Annuleren",

@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Pridėk prie savo asistento",
     "ClientsLabel": "Connected clients",
     "CopiedButton": "Copied!",
     "CopyButton": "Copy",
     "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Connected {time}",
-    "InstallFromRegistriesTitle": "Įdiegti iš oficialių registrų",
+    "HermesTooltip": "Atidaro „Hermes“ darbalaukio programą",
     "LearnMoreMcpDocs": "Learn more about connecting MCP clients in our docs",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Revoke access for \"{name}\"?",
     "RevokeTooltip": "Revoke access",
     "TileTooltip": "Copy the MCP URL or manage connected clients.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Įklijuok jį į {client}, kad pridėtum Bondery.",
+    "UrlCopiedTitle": "MCP URL nukopijuotas",
+    "UrlCopyFailedDescription": "Nukopijuok jį iš laukelio MCP URL.",
+    "UrlCopyFailedTitle": "Nepavyko nukopijuoti MCP URL"
   },
   "ApiKeys": {
     "Cancel": "Cancel",

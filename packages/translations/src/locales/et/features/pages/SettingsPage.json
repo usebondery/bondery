@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Lisa oma assistendile",
     "ClientsLabel": "Ühendatud kliendid",
     "CopiedButton": "Kopeeritud!",
     "CopyButton": "Kopeeri",
     "Description": "Ühenda Claude, Cursor ja teised MCP-kliendid oma kontaktidega. Paigalda Bondery plugin Claude'i või kopeeri MCP URL või mcp.json katkend klienti.",
     "EmptyTitle": "Ühtegi klienti pole veel ühendatud",
     "GrantedAt": "Ühendatud {time}",
-    "InstallFromRegistriesTitle": "Paigalda ametlikest registritest",
+    "HermesTooltip": "Avab Hermes'i töölaua rakenduse",
     "LearnMoreMcpDocs": "Loe MCP-klientide ühendamise kohta meie dokumentatsioonis",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Kas tühistada ligipääs: „{name}\"?",
     "RevokeTooltip": "Tühista ligipääs",
     "TileTooltip": "Kopeeri MCP URL või halda ühendatud kliente.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Kleebi see rakendusse {client}, et lisada Bondery.",
+    "UrlCopiedTitle": "MCP URL kopeeritud",
+    "UrlCopyFailedDescription": "Kopeeri see hoopis väljalt MCP URL.",
+    "UrlCopyFailedTitle": "MCP URL-i ei õnnestunud kopeerida"
   },
   "ApiKeys": {
     "Cancel": "Tühista",

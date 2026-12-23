@@ -260,6 +260,29 @@ export function geminiConnectorUrl(mcpUrl: string): string {
   return url.href;
 }
 
+/** ChatGPT page that adds a custom MCP server. It has no link that fills in the form. */
+export const CHATGPT_PLUGINS_URL = "https://chatgpt.com/plugins";
+
+/** Grok page that adds a custom connector. It has no link that fills in the form. */
+export const GROK_CONNECTORS_URL = "https://grok.com/?_s=connectors";
+
+/**
+ * Link that opens the Hermes desktop app with Bondery filled in. Hermes shows the server and asks
+ * before it saves it.
+ *
+ * `config` is base64url JSON. An API origin is ASCII, because `URL` stores hosts as punycode, so
+ * `btoa` never sees a character that it cannot encode.
+ *
+ * @param mcpUrl - The absolute MCP URL of this deployment, so self-hosted instances get their own.
+ */
+export function hermesInstallUrl(mcpUrl: string): string {
+  const config = btoa(JSON.stringify({ auth: "oauth", url: new URL(mcpUrl).href }))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replaceAll("=", "");
+  return `hermes://mcp/install?name=bondery&config=${config}`;
+}
+
 export const SOCIAL_LINKS = {
   discord: "https://discord.gg/vsTAMBMwxx",
   github: "https://github.com/usebondery/bondery",

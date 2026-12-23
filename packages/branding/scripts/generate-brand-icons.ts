@@ -38,6 +38,9 @@ const MARKS: ReadonlyArray<{
   { background: "transparent", kind: "color", name: "linkedinapp", svg: "linkedin-app.svg" },
   { background: "transparent", kind: "color", name: "instagram", svg: "instagram.svg" },
   { background: "transparent", kind: "color", name: "gemini", svg: "gemini.svg" },
+  { background: "#000000", kind: "mask", name: "chatgpt", svg: "openai.svg" },
+  { background: "#000000", kind: "mask", name: "grok", svg: "grok.svg" },
+  { background: "#16181D", kind: "mask", name: "hermes", svg: "hermes.svg" },
   { background: "#181717", kind: "mask", name: "github", svg: "github.svg" },
   {
     background: "#2F2F2F",
