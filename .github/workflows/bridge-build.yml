@@ -37,7 +37,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -45,7 +45,7 @@ jobs:
 
       - uses: ./.github/actions/shared/turbo-remote-cache
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch; the toolchain input below sets the version
         with:
           toolchain: "1.100.1"
           components: clippy, rustfmt
@@ -72,7 +72,7 @@ jobs:
         working-directory: apps/bridge
         run: pnpm exec tauri build --target ${{ matrix.rust_target }} --config src-tauri/tauri.unsigned.conf.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ matrix.artifact_name }}
           path: ${{ matrix.artifact_path }}

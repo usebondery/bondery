@@ -38,7 +38,8 @@ function installInstagramNetworkResponseListener() {
   hasInstalledInstagramNetworkResponseListener = true;
 
   window.addEventListener("message", (event: MessageEvent) => {
-    if (event.source !== window) {
+    // Accept only the MAIN-world interceptor of this page: same window and same origin.
+    if (event.source !== window || event.origin !== window.location.origin) {
       return;
     }
 
