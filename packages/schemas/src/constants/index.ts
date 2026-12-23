@@ -25,8 +25,25 @@ export const CONTACT_LIMITS = {
 /** Shared max length for group and tag labels. */
 export const GROUP_LABEL_MAX_LENGTH = 100;
 
-/** ISO date sentinel for year-less recurring dates (birthdays, namedays). */
-export const YEARLESS_DATE_SENTINEL = 1904;
+/**
+ * Year that a stored `YYYY-MM-DD` date carries when the year is unknown (ADR 0042). Contact apps
+ * use the same year, and it is a leap year, so 29 February stays valid.
+ */
+export const YEARLESS_DATE_SENTINEL = 1604;
+
+/** Year that meant "no year" before ADR 0042. Delete it in release B. */
+export const LEGACY_YEARLESS_DATE_SENTINEL = 1904;
+
+/**
+ * Moves a `YYYY-MM-DD` date from the legacy placeholder year to `YEARLESS_DATE_SENTINEL`, because
+ * an old client or an old export still sends it. Every write path calls this function. Delete it
+ * in release B.
+ */
+export function upgradeLegacyYearlessDate(date: string): string {
+  return date.startsWith(`${LEGACY_YEARLESS_DATE_SENTINEL}-`)
+    ? `${YEARLESS_DATE_SENTINEL}${date.slice(date.indexOf("-"))}`
+    : date;
+}
 
 export const IMPORTANT_DATE_TYPES = [
   "birthday",

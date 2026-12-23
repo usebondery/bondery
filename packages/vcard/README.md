@@ -33,7 +33,7 @@ A quoted-printable value is decoded with the `CHARSET` parameter of its own prop
 
 ## Dates
 
-`BDAY` and `ANNIVERSARY` accept `YYYY-MM-DD`, the basic form `YYYYMMDD`, and a date-time (the time is dropped). A date with no year (`--MM-DD` or `--MMDD`) gets the year 1904. A value that is not a real calendar date is dropped. `X-ANDROID-CUSTOM` contact events use the same rules.
+`BDAY` and `ANNIVERSARY` accept `YYYY-MM-DD`, the basic form `YYYYMMDD`, and a date-time (the time is dropped). A date with no year gets the placeholder year 1604 (ADR 0042). A date has no year when it is `--MM-DD` or `--MMDD`, when its year is 1604 (with or without `X-APPLE-OMIT-YEAR`), or when the property carries `X-APPLE-OMIT-YEAR`. The CardDAV reader and the file reader use the same function, `readVCardDate`. Both also read `itemN.X-ABDATE` with its `itemN.X-ABLabel` through `date-labels.ts`: a known label gives the type, and any other label becomes the note. The file reader keeps an exact repeat once. A value that is not a real calendar date is dropped. `X-ANDROID-CUSTOM` contact events use the same rules.
 
 ## Detection policy
 
@@ -61,7 +61,7 @@ The CardDAV server keeps one projection per person. A projection holds the field
 ### Card rules
 
 - The projection leaves out notes, groups, location, keep-in-touch and LinkedIn history. `timezone` and `language` are projection fields. `categories` holds tag labels the server fills from tags. The reader does not take `CATEGORIES` from a device card.
-- A date with year 1904 has no year. The writer gives it as `BDAY;X-APPLE-OMIT-YEAR=1604:1604-MM-DD`. Other dates are `itemN.X-ABDATE` with an `itemN.X-ABLabel`.
+- A date with year 1604 has no year. The writer gives it as `BDAY;X-APPLE-OMIT-YEAR=1604:1604-MM-DD`. Other dates are `itemN.X-ABDATE` with an `itemN.X-ABLabel`.
 - A profile URL of LinkedIn, Instagram or Facebook becomes a social profile. Any other URL stays a website.
 - WhatsApp and Signal are `IMPP` with `X-SERVICE-TYPE`. Other `IMPP` and `X-SOCIALPROFILE` values stay in the extras.
 - The writer never emits `REV`. A revision would change the text of an unchanged card, and the card would not reach a fixed point.

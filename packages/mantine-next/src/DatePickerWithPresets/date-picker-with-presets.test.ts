@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
 import { MantineProvider } from "@mantine/core";
 import { DatesProvider } from "@mantine/dates";
 import { createElement } from "react";
@@ -32,7 +33,9 @@ function render(omitYear?: { checked: boolean }): string {
               }
             : undefined,
           presetLabels: PRESET_LABELS,
-          value: omitYear?.checked ? new Date(1904, 3, 23) : new Date(2026, 3, 23),
+          value: omitYear?.checked
+            ? new Date(YEARLESS_DATE_SENTINEL, 3, 23)
+            : new Date(2026, 3, 23),
         }),
       ),
     ),

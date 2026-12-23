@@ -18,7 +18,7 @@ Only important dates may omit the year. Pass `omitYear` on `DatePickerWithPreset
 
 When Without year is on, keep every preset visible. Disable Last year only. Today, tomorrow, yesterday, last week, and last month stay usable (a birthday tomorrow with no year). Do not hide presets. A shorter list moves the remaining buttons. See [layout-stability.md](../common/layout-stability.md).
 
-Storage uses year `1904` (`YEARLESS_DATE_SENTINEL`). Devices already emit `--MM-DD` for that sentinel. The picker does not write `1904`. The caller uses `applyYearless` from `@bondery/helpers/date`.
+Storage uses year `1604` (`YEARLESS_DATE_SENTINEL`, [ADR 0042](../../../../../docs/adr/0042-yearless-dates-1604.mdx)). The CardDAV server sends such a date without a year. The picker does not write `1604`. The caller uses `applyYearless` from `@bondery/helpers/date`.
 
 Birthday and nameday start with the year omitted when the date is empty. Activity dates, last interaction, and list filters keep the year.
 

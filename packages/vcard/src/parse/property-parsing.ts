@@ -175,6 +175,7 @@ export function parseDateValue(property: VCardProperty): VCardDateValue {
       : "date-and-or-time";
   return {
     calscale: getParameter(property, "CALSCALE")?.values[0],
+    ...(getParameter(property, "X-APPLE-OMIT-YEAR") ? { omitYear: true } : {}),
     value: decodeTextValue(property.value),
     valueType,
   };

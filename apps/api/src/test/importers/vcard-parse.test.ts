@@ -229,6 +229,20 @@ describe("vCard import: vCard 2.1 quoted-printable (Samsung)", () => {
       "each EMAIL line must survive, except 1 that repeats an address of its own card",
     );
   });
+
+  it("imports the 4 birthdays with no year under the placeholder year 1604", async () => {
+    // A bare `BDAY:1604-MM-DD` is how a phone export says "no year" (ADR 0042).
+    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const yearless = contacts
+      .flatMap((contact) => contact.importantDates ?? [])
+      .filter((entry) => entry.date.startsWith("1604-"));
+
+    assert.deepEqual(
+      yearless.map((entry) => entry.date),
+      ["1604-01-13", "1604-10-22", "1604-04-08", "1604-07-07"],
+    );
+    assert.ok(yearless.every((entry) => entry.type === "birthday"));
+  });
 });
 
 describe("vCard import: geocoder availability", () => {

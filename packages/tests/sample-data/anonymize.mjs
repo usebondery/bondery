@@ -398,9 +398,26 @@ function photoValue(sourceValue) {
   );
 }
 
+/** A vCard date without a year: the year 1604 or `--`, then a month and a day (ADR 0042). */
+const YEARLESS_BIRTHDAY = /^(?<prefix>--|1604-?)\d{2}(?<separator>-?)\d{2}$/u;
+
+/**
+ * A source date without a year stays without a year, in its own form, with the month and day of
+ * the synthetic birthday. Any other source value takes the synthetic birthday as it is.
+ */
+function keepYearlessForm(sourceValue, birthday) {
+  const source = YEARLESS_BIRTHDAY.exec(sourceValue.trim())?.groups;
+  if (source === undefined) {
+    return birthday;
+  }
+  const [month, day] = birthday.slice(-5).split("-");
+  return `${source.prefix}${month}${source.separator}${day}`;
+}
+
 /** vCard properties that take a value straight from the base contact record. */
 const CONTACT_VALUE_PROPERTIES = {
-  BDAY: (contact) => contact.birthday,
+  BDAY: (contact, sourceValue) =>
+    contact.birthday && keepYearlessForm(sourceValue, contact.birthday),
   EMAIL: (contact) => contact.email,
   TEL: (contact) => contact.phone,
   TITLE: (contact) => contact.title,
@@ -467,7 +484,7 @@ function substituteValue({ baseData, carry, contact, index, name, sourceValue })
 
   const readContactField = CONTACT_VALUE_PROPERTIES[name.split(".").at(-1)];
   if (readContactField !== undefined) {
-    const own = readContactField(contact);
+    const own = readContactField(contact, sourceValue);
     if (own !== null && own !== undefined && own !== "") {
       return own;
     }
@@ -475,7 +492,9 @@ function substituteValue({ baseData, carry, contact, index, name, sourceValue })
     if (sourceValue.trim() === "") {
       return "";
     }
-    return baseData.contacts.map(readContactField).find(Boolean) ?? "";
+    return (
+      baseData.contacts.map((other) => readContactField(other, sourceValue)).find(Boolean) ?? ""
+    );
   }
 
   // An unknown property keeps its shape and loses its value.

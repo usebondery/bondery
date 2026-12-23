@@ -33,7 +33,6 @@ export {
   projectCard,
   readFieldGroup,
   splitHeadline,
-  YEARLESS_SENTINEL_YEAR,
 } from "#carddav-projection.js";
 export { stripInvalidVCardChars } from "#carddav-text.js";
 export type { VCardToContactDraftOptions } from "#contact-mapping.js";

@@ -58,7 +58,7 @@ describe("projectCard", () => {
 
   it("writes an unknown birthday year as --MM-DD and keeps a known year", () => {
     const yearless = projectCard(
-      makePerson({ importantDates: [{ date: "1904-05-17", note: null, type: "birthday" }] }),
+      makePerson({ importantDates: [{ date: "1604-05-17", note: null, type: "birthday" }] }),
     );
     assert.equal(yearless.birthday, "--05-17");
     const dated = projectCard(

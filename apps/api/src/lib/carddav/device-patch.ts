@@ -15,12 +15,8 @@ import type {
   ImportantDateType,
   PhoneEntry,
 } from "@bondery/schemas";
-import {
-  type CardAddress,
-  type CardProjection,
-  joinHeadline,
-  YEARLESS_SENTINEL_YEAR,
-} from "@bondery/vcard";
+import { upgradeLegacyYearlessDate, YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
+import { type CardAddress, type CardProjection, joinHeadline } from "@bondery/vcard";
 import type { ReplaceImportantDateInput } from "../../domains/contacts/important-dates.js";
 import type { MergedFieldGroup } from "./merge.js";
 
@@ -210,7 +206,9 @@ function socialFields(projection: CardProjection) {
 
 function toStoredDate(date: string): string {
   const yearless = YEARLESS_DATE_RE.exec(date);
-  return yearless ? `${YEARLESS_SENTINEL_YEAR}-${yearless[1]}-${yearless[2]}` : date;
+  return yearless
+    ? `${YEARLESS_DATE_SENTINEL}-${yearless[1]}-${yearless[2]}`
+    : upgradeLegacyYearlessDate(date);
 }
 
 /**

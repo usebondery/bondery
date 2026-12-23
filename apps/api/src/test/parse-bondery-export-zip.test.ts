@@ -100,3 +100,47 @@ describe("parseBonderyExportZip", () => {
     assert.equal(parsed.photosSkipped, 1);
   });
 });
+
+describe("parseBonderyExportZip dates without a year (ADR 0042)", () => {
+  // Building the archive reads the avatars from storage.
+  beforeEach(() => {
+    setStorageForTests(createMemoryStorage());
+  });
+
+  afterEach(() => {
+    resetStorageForTests();
+  });
+
+  async function dateFromArchive(
+    manifestPatch: Record<string, unknown>,
+  ): Promise<string | undefined> {
+    const zip = new AdmZip(await aliceZipBuffer());
+    const { yearlessDateYear, ...manifest } = JSON.parse(zip.readAsText("manifest.json")) as Record<
+      string,
+      unknown
+    >;
+    assert.equal(yearlessDateYear, 1604, "a new export carries the marker");
+    zip.updateFile("manifest.json", Buffer.from(JSON.stringify({ ...manifest, ...manifestPatch })));
+    const people = JSON.parse(zip.readAsText("people.json")) as {
+      records: { importantDates: { date: string }[] }[];
+    };
+    const [entry] = people.records.flatMap((person) => person.importantDates);
+    assert.ok(entry, "the fixture holds an important date");
+    entry.date = "1904-02-29";
+    zip.updateFile("people.json", Buffer.from(JSON.stringify(people)));
+    const [parsed] = parseBonderyExportZip(zip.toBuffer()).people.flatMap(
+      (person) => person.importantDates,
+    );
+    return parsed?.date;
+  }
+
+  for (const bonderyVersion of ["1.8.3", "1.12.0", "1.12.1-rc.3"]) {
+    it(`reads 1904 as no year in an unmarked archive of ${bonderyVersion}`, async () => {
+      assert.equal(await dateFromArchive({ bonderyVersion }), "1604-02-29");
+    });
+  }
+
+  it("keeps a real 1904 in an archive with the marker", async () => {
+    assert.equal(await dateFromArchive({ yearlessDateYear: 1604 }), "1904-02-29");
+  });
+});

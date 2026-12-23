@@ -1,4 +1,5 @@
 import { createSocialUrl } from "@bondery/helpers";
+import { YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
 import type {
   CardAddress,
   CardDate,
@@ -15,25 +16,11 @@ import {
   stripInvalidVCardChars,
   unescapeVCardText,
 } from "#carddav-text.js";
+import { DATE_TYPE_LABELS } from "#date-labels.js";
 import type { VCardParameter, VCardProperty } from "#model.js";
 
 /** Product identifier of cards the server writes. */
 const CARDDAV_PRODID = "-//Bondery//CardDAV//EN";
-
-/** Year Apple writes for a date with no year, and the value of `X-APPLE-OMIT-YEAR`. */
-const APPLE_OMIT_YEAR = "1604";
-
-/** Standard Apple labels are written as `_$!<Name>!$_`. */
-const APPLE_STANDARD_LABEL_RE: RegExp = /^_\$!<(?<group1>.*)>!\$_$/su;
-
-/** Labels the writer gives to important dates, and the reader maps back. */
-const DATE_TYPE_LABELS: Record<CardDate["type"], string> = {
-  anniversary: "Anniversary",
-  birthday: "Birthday",
-  graduation: "Graduation",
-  nameday: "Name day",
-  other: "Other",
-};
 
 const MESSENGER_SERVICES: Record<CardMessenger["platform"], string> = {
   signal: "Signal",
@@ -171,8 +158,8 @@ function linkProperties(projection: CardProjection): VCardProperty[] {
 function dateValue(date: string): { parameters: VCardParameter[]; value: string } {
   if (date.startsWith("--")) {
     return {
-      parameters: [{ name: "X-APPLE-OMIT-YEAR", values: [APPLE_OMIT_YEAR] }],
-      value: `${APPLE_OMIT_YEAR}-${date.slice(2)}`,
+      parameters: [{ name: "X-APPLE-OMIT-YEAR", values: [String(YEARLESS_DATE_SENTINEL)] }],
+      value: `${YEARLESS_DATE_SENTINEL}-${date.slice(2)}`,
     };
   }
   return { parameters: [], value: date };
@@ -326,11 +313,4 @@ function serializeCardV3(projection: CardProjection, options: SerializeCardV3Opt
 
 export type { SerializeCardV3Options };
 
-export {
-  APPLE_OMIT_YEAR,
-  APPLE_STANDARD_LABEL_RE,
-  CARDDAV_PRODID,
-  DATE_TYPE_LABELS,
-  fallbackDisplayName,
-  serializeCardV3,
-};
+export { CARDDAV_PRODID, fallbackDisplayName, serializeCardV3 };

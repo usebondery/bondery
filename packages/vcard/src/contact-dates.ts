@@ -1,4 +1,8 @@
+import { YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
+import { unescapeVCardText } from "#carddav-text.js";
+import { dateTypeFromLabel, findLabel, labelText } from "#date-labels.js";
 import type { VCard, VCardProperty } from "#model.js";
+import { getParameter } from "#parse/property-parsing.js";
 
 /** Android `ContactsContract.CommonDataKinds.Event` type codes. */
 const ANDROID_EVENT_TYPE_CUSTOM = 0;
@@ -41,11 +45,8 @@ const FULL_DATE_RE = /^(?<year>\d{4})-?(?<month>\d{2})-?(?<day>\d{2})$/u;
 /** A recurring date with no year: `--04-23` or `--0423`. */
 const YEARLESS_DATE_RE = /^--(?<month>\d{2})-?(?<day>\d{2})$/u;
 
-/**
- * Year used for a date that has no year (database epoch convention). It is a leap year, so
- * `--02-29` stays valid.
- */
-const YEARLESS_SENTINEL_YEAR = 1904;
+/** A date-time starts its time part with `T`. Some devices write a space. */
+const TIME_SEPARATOR_RE = /[T ]/u;
 
 /** Checks a calendar date: month 1 to 12 and a day that exists in that month and year. */
 function isRealCalendarDate(year: number, month: number, day: number): boolean {
@@ -56,32 +57,44 @@ function isRealCalendarDate(year: number, month: number, day: number): boolean {
 }
 
 /**
- * Normalizes a vCard date string to `YYYY-MM-DD`.
+ * The one reader of a vCard date, for the CardDAV reader and the file reader (ADR 0042).
  *
  * Accepts `YYYY-MM-DD` and `YYYYMMDD`, a time part after `T` (dropped), and the year-less forms
- * `--MM-DD` and `--MMDD`. A year-less date gets the year 1904.
+ * `--MM-DD` and `--MMDD`. A date has no year when it has one of those two forms, when its year is
+ * `YEARLESS_DATE_SENTINEL` (with or without a parameter, because DAVx5 loses it and Apple omits
+ * it), or when the property carries `X-APPLE-OMIT-YEAR`.
  *
- * @param dateStr Date string from a vCard.
- * @returns The normalized date, or null when the value is not a real calendar date.
+ * @param value Date value of a vCard property.
+ * @param hasOmitYear True when the property carries `X-APPLE-OMIT-YEAR`.
+ * @returns `YYYY-MM-DD`, with `YEARLESS_DATE_SENTINEL` for a date without a year, or null when
+ * the value is not a real calendar date.
  */
-function normalizeVCardDate(dateStr: string): string | null {
-  const [datePart = ""] = dateStr.trim().split("T");
+function readVCardDate(value: string, hasOmitYear: boolean): string | null {
+  const [datePart = ""] = value.trim().split(TIME_SEPARATOR_RE);
   const yearless = YEARLESS_DATE_RE.exec(datePart)?.groups;
-  const full = FULL_DATE_RE.exec(datePart)?.groups;
-  const parts = yearless ?? full;
+  const parts = yearless ?? FULL_DATE_RE.exec(datePart)?.groups;
   if (!parts) {
     return null;
   }
 
-  const year = yearless ? YEARLESS_SENTINEL_YEAR : Number.parseInt(parts["year"] ?? "", 10);
+  const year =
+    yearless || hasOmitYear ? YEARLESS_DATE_SENTINEL : Number.parseInt(parts["year"] ?? "", 10);
   const month = Number.parseInt(parts["month"] ?? "", 10);
   const day = Number.parseInt(parts["day"] ?? "", 10);
   if (!isRealCalendarDate(year, month, day)) {
     return null;
   }
 
-  const pad = (value: number, length: number) => String(value).padStart(length, "0");
+  const pad = (part: number, length: number) => String(part).padStart(length, "0");
   return `${pad(year, 4)}-${pad(month, 2)}-${pad(day, 2)}`;
+}
+
+/** Date of a raw property as `YYYY-MM-DD`, or null when it is not a real calendar date. */
+function readDateProperty(entry: VCardProperty): string | null {
+  return readVCardDate(
+    unescapeVCardText(entry.value),
+    getParameter(entry, "X-APPLE-OMIT-YEAR") !== undefined,
+  );
 }
 
 /**
@@ -116,7 +129,7 @@ function parseAndroidCustomDate(property: VCardProperty): {
   const [, , , labelValue] = parts;
   const label = labelValue && labelValue.trim() !== "" ? labelValue.trim() : null;
 
-  const normalizedDate = normalizeVCardDate(dateStr);
+  const normalizedDate = readVCardDate(dateStr, false);
   if (normalizedDate === null) {
     return null;
   }
@@ -129,8 +142,9 @@ function parseAndroidCustomDate(property: VCardProperty): {
 }
 
 /**
- * Extracts all important dates from a vCard (birthday, anniversary, X-ANDROID-CUSTOM).
- * Normalizes year-less dates to use epoch year 1904.
+ * Extracts all important dates from a vCard (birthday, anniversary, X-ABDATE, X-ANDROID-CUSTOM).
+ * A date that the card gives twice, such as in ANNIVERSARY and in X-ABDATE, is read once.
+ * A date without a year gets `YEARLESS_DATE_SENTINEL`.
  *
  * @param card Parsed vCard
  * @returns Array of important dates or null if none found
@@ -147,14 +161,28 @@ export function extractImportantDates(card: VCard): Array<{
   }> = [];
 
   // An invalid BDAY or ANNIVERSARY value is skipped.
-  const birthday = card.birthday?.value ? normalizeVCardDate(card.birthday.value) : null;
+  const birthday = card.birthday
+    ? readVCardDate(card.birthday.value, card.birthday.omitYear === true)
+    : null;
   if (birthday !== null) {
     dates.push({ date: birthday, note: null, type: "birthday" });
   }
 
-  const anniversary = card.anniversary?.value ? normalizeVCardDate(card.anniversary.value) : null;
+  const anniversary = card.anniversary
+    ? readVCardDate(card.anniversary.value, card.anniversary.omitYear === true)
+    : null;
   if (anniversary !== null) {
     dates.push({ date: anniversary, note: null, type: "anniversary" });
+  }
+
+  // Apple, Google and DAVx5 write a date other than the birthday as X-ABDATE with a label.
+  for (const property of card.customProperties) {
+    const date = property.name === "X-ABDATE" ? readDateProperty(property) : null;
+    if (date !== null) {
+      const label = findLabel(card.customProperties, property);
+      const { note, type } = dateTypeFromLabel(label ? labelText(label) : null);
+      dates.push({ date, note: note || null, type });
+    }
   }
 
   // Extract X-ANDROID-CUSTOM contact_event fields
@@ -165,7 +193,12 @@ export function extractImportantDates(card: VCard): Array<{
 
   dates.push(...androidDates);
 
-  return dates.length > 0 ? dates : null;
+  const unique = [
+    ...new Map(
+      dates.map((entry) => [JSON.stringify([entry.type, entry.date, entry.note]), entry]),
+    ).values(),
+  ];
+  return unique.length > 0 ? unique : null;
 }
 
-export { isRealCalendarDate };
+export { isRealCalendarDate, readDateProperty, readVCardDate };
