@@ -2,7 +2,7 @@
 title: Reverse proxy
 description: Put Bondery behind Dokploy's Traefik, another Traefik, Caddy, or nginx. Every hop to the stack uses TLS checked against a private CA, and no stack port is open.
 icon: ArrowsExchange
-last_updated: 2026-11-19
+last_updated: 2026-12-23
 ---
 
 Visitors always reach Bondery over HTTPS at your proxy. Behind the proxy, the stack serves the API and the storage gateway on HTTPS ports with private certificate authorities, which the one-shot `stack-secrets` service creates. The proxy checks those certificates, so the hop from the proxy to the stack is encrypted and authenticated too. The storage gateway also checks the proxy's client certificate.
@@ -15,9 +15,27 @@ Visitors always reach Bondery over HTTPS at your proxy. Behind the proxy, the st
 
 The default `BONDERY_INFRA_TRAEFIK_PREFIX` is `bondery`, so the names are `bondery-api` and `bondery-storage`.
 
+## Firewall ports
+
+Open these inbound ports, for IPv4 and IPv6, on the server and in your cloud provider's firewall:
+
+| Port | Protocol | Purpose |
+|------|----------|---------|
+| `80` | TCP | Redirects `http://` addresses to HTTPS. Let's Encrypt also uses it for the HTTP-01 challenge. |
+| `443` | TCP | HTTPS over HTTP/1.1 and HTTP/2, and WebSocket sync |
+| `443` | UDP | HTTPS over HTTP/3 |
+
+HTTP/3 uses UDP, so a rule for TCP `443` does not cover it. If UDP `443` is closed, Bondery still works: browsers stay on HTTP/2. If your proxy runs in Docker, publish `443/udp` as well as `443/tcp`.
+
+HTTP/3 applies between the visitor and your proxy only. The stack does not need it, and no stack port changes.
+
+To check it, run `curl --http3-only -I https://<your webapp domain>` from another machine. Your `curl` must list `HTTP3` in `curl -V`. An `Alt-Svc: h3` header alone is no proof: the proxy sends it even when a firewall blocks UDP.
+
 ## Dokploy's Traefik
 
 You do not configure anything. On each `docker compose up`, the `traefik-transport` service writes `${BONDERY_INFRA_TRAEFIK_PREFIX}-api-transport.yml` and `-storage-transport.yml` into `/etc/dokploy/traefik/dynamic`. Each holds a Traefik `serversTransport` with the CA inline, and the Compose labels point Traefik at it. You see both files under **Traefik File System** in Dokploy. See [Internal API TLS](./configuration.mdx#internal-api-tls).
+
+Dokploy turns on HTTP/3 in its Traefik and publishes UDP `443`. You only open UDP `443` in your firewall.
 
 ## Another Traefik (Coolify, your own)
 
@@ -26,6 +44,15 @@ Set `BONDERY_INFRA_TRAEFIK_DYNAMIC_DIR` in `.env` to the host folder that your T
 - The folder must exist; the service fails rather than create it.
 - Traefik must watch the folder itself. It reads subfolders, but only notices new files in the top folder.
 - The Compose labels use Dokploy's entry point `websecure` and certificate resolver `letsencrypt`. If your Traefik names them differently, change those labels in `docker-compose.override.yml`.
+- HTTP/3 is off by default in Traefik. It is a setting of the entry point, so the Compose labels cannot turn it on. Add it to Traefik's static configuration, publish `443/udp` on the Traefik container, and restart Traefik:
+
+  ```yaml
+  entryPoints:
+    websecure:
+      address: :443
+      http3:
+        advertisedPort: 443
+  ```
 
 ## Caddy or nginx on the same host
 
@@ -49,12 +76,13 @@ Run the stack without Traefik and let your proxy reach it on `127.0.0.1`:
 
 3. Use the ready-made configuration and set your domains:
    - Caddy: [`deploy/bondery/proxy/Caddyfile`](../../deploy/bondery/proxy/Caddyfile). It reads the domains from the same variables as `.env`, and gets the public certificates itself.
-   - nginx: [`deploy/bondery/proxy/nginx.conf`](../../deploy/bondery/proxy/nginx.conf). Replace the `example.com` names, and get certificates with certbot.
+   - nginx: [`deploy/bondery/proxy/nginx.conf`](../../deploy/bondery/proxy/nginx.conf). Replace the `example.com` names, and get certificates with certbot. It needs nginx 1.25.1 or later with the HTTP/3 module: `nginx -V` must list `--with-http_v3_module`.
 
 Both configurations:
 
 - verify the API and the storage gateway against their CAs, by the names in the table above, and require TLS 1.3;
 - present the storage client certificate to the gateway, which refuses a caller without one;
+- serve HTTP/3, HTTP/2, and HTTP/1.1 to visitors;
 - pass WebSocket upgrades to the API (sync);
 - serve the storage domain for reads only (`GET`, `HEAD`, `OPTIONS`) and drop the `Cookie` and `Authorization` headers there, because public images never need them;
 - allow uploads up to 100 MB on the API, the largest import Bondery accepts.
@@ -65,7 +93,7 @@ If you use something else (HAProxy, a Cloudflare Tunnel, a load balancer), keep 
 
 - Connect to `26631` and `8443` over HTTPS, trust only the exported CA, and verify the name from the table. Never turn verification off.
 - Present a client certificate from the storage CA to `8443`. The gateway requires one, so a proxy that cannot send one cannot serve the storage domain.
-- Pass WebSocket upgrades to the API.
+- Pass WebSocket upgrades to the API on `/sync/ws`, the only route that uses them. Do not copy the visitor's `Upgrade` header: send the fixed value `websocket`. A copied value such as `h2c` can open a tunnel that skips the rules of your proxy.
 - Set `X-Forwarded-For` to the address of the visitor only. Never pass on an `X-Forwarded-For` that the visitor sent: the API rate-limits sign-in by that address. Traefik and Caddy do this by default; in nginx, use `$remote_addr`, not `$proxy_add_x_forwarded_for`.
 - Limit the storage domain to reads, and do not forward cookies or credentials to it.
 - Keep the stack ports on `127.0.0.1`, or on a private network that only the proxy can reach.

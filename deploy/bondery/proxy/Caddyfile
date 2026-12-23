@@ -9,6 +9,8 @@
 # 3. Give Caddy the values from deploy/bondery/.env (for example in Caddy's environment file):
 #      BONDERY_INFRA_API_DOMAIN, BONDERY_INFRA_WEBAPP_DOMAIN, BONDERY_INFRA_STORAGE_DOMAIN,
 #      BONDERY_INFRA_TRAEFIK_PREFIX (only if you changed it; the default is bondery)
+# 4. Open TCP 80, TCP 443, and UDP 443 in your firewall. Caddy serves HTTP/3 by default, over UDP;
+#    without UDP 443 visitors stay on HTTP/2. If Caddy runs in Docker, publish 443/udp as well.
 
 {$BONDERY_INFRA_API_DOMAIN} {
 	# HTTPS to the API, WebSocket sync included, verified against the API CA.
