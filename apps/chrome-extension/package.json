@@ -54,5 +54,5 @@
     "test": "tsx --test 'src/**/*.test.ts'"
   },
   "type": "module",
-  "version": "1.12.1-rc.13"
+  "version": "1.12.1"
 }

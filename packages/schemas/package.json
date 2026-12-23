@@ -1770,5 +1770,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.1-rc.13"
+  "version": "1.12.1"
 }

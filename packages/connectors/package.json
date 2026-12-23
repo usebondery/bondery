@@ -50,7 +50,7 @@
     "test": "pnpm run compile && tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
   },
   "type": "module",
-  "version": "1.12.1-rc.13",
+  "version": "1.12.1",
   "dependencies": {
     "@bondery/helpers": "workspace:*",
     "@bondery/schemas": "workspace:*",

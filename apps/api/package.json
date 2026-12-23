@@ -123,5 +123,5 @@
     "test": "pnpm run test:api && pnpm run test:importers && pnpm run test:sync && pnpm run test:auth"
   },
   "type": "module",
-  "version": "1.12.1-rc.13"
+  "version": "1.12.1"
 }
