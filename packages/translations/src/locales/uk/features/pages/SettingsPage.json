@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Додати до вашого помічника",
     "ClientsLabel": "Підключені клієнти",
     "CopiedButton": "Скопійовано!",
     "CopyButton": "Копіювати",
     "Description": "Під’єднайте Claude, Cursor та інших MCP-клієнтів до контактів. Встановіть плагін Bondery у Claude або скопіюйте URL MCP чи фрагмент mcp.json у клієнт.",
     "EmptyTitle": "Клієнтів ще не підключено",
     "GrantedAt": "Підключеале {time}",
-    "InstallFromRegistriesTitle": "Встановити з офіційних реєстрів",
+    "HermesTooltip": "Відкриває настільний додаток Hermes",
     "LearnMoreMcpDocs": "Докладніше про підключення MCP-клієнтів у документації",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "URL MCP",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Скасувати доступ для «{name}»?",
     "RevokeTooltip": "Скасувати доступ",
     "TileTooltip": "Скопіюйте URL MCP або керуйте підключеними клієнтами.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Вставте її в {client}, щоб додати Bondery.",
+    "UrlCopiedTitle": "URL-адресу MCP скопійовано",
+    "UrlCopyFailedDescription": "Скопіюйте її з поля «URL MCP».",
+    "UrlCopyFailedTitle": "Не вдалося скопіювати URL-адресу MCP"
   },
   "ApiKeys": {
     "Cancel": "Скасувати",

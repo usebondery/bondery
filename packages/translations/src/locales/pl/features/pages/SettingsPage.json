@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Dodaj do swojego asystenta",
     "ClientsLabel": "Połączeni klienci",
     "CopiedButton": "Skopiowano!",
     "CopyButton": "Kopiować",
     "Description": "Połącz Claude, Cursor i innych klientów MCP ze swoimi kontaktami. Zainstaluj wtyczkę Bondery w Claude albo skopiuj adres MCP lub fragment mcp.json do klienta.",
     "EmptyTitle": "Brak połączonych klientów",
     "GrantedAt": "Połączono {time}",
-    "InstallFromRegistriesTitle": "Zainstaluj z oficjalnych rejestrów",
+    "HermesTooltip": "Otwiera aplikację Hermes na komputerze",
     "LearnMoreMcpDocs": "Dowiedz się więcej o łączeniu klientów MCP w dokumentacji",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "Adres MCP",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Cofnąć dostęp dla „{name}”?",
     "RevokeTooltip": "Cofnąć dostęp",
     "TileTooltip": "Skopiuj adres MCP lub zarządzaj połączonymi klientami.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Wklej go w {client}, żeby dodać Bondery.",
+    "UrlCopiedTitle": "Skopiowano adres MCP",
+    "UrlCopyFailedDescription": "Zamiast tego skopiuj go z pola Adres MCP.",
+    "UrlCopyFailedTitle": "Nie udało się skopiować adresu MCP"
   },
   "ApiKeys": {
     "Cancel": "Anulować",
