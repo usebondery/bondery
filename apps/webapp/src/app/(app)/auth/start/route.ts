@@ -9,17 +9,14 @@ import {
   oauthFlowCookieOptions,
 } from "@/lib/auth/oauthClient.server";
 import { parseReturnIntent } from "@/lib/auth/returnIntent";
-import {
-  buildWebappRuntimeConfigFromEnv,
-  getWebappPublicOrigin,
-} from "@/lib/platform/runtimeConfig.server";
+import { getWebappPublicOrigin, readWebappPublicUrls } from "@/lib/platform/runtimeConfig.server";
 
 /**
  * Hop 1 of the webapp OAuth-BFF login: mint PKCE/state, persist them in an
  * encrypted cookie, and redirect to the API authorization server.
  */
 export async function GET(request: Request) {
-  const webappOrigin = getWebappPublicOrigin(buildWebappRuntimeConfigFromEnv());
+  const webappOrigin = getWebappPublicOrigin(readWebappPublicUrls());
   const redirectTo = parseReturnIntent(new URL(request.url).searchParams);
   const codeVerifier = generateCodeVerifier();
   const codeChallenge = generateCodeChallenge(codeVerifier);

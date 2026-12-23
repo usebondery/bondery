@@ -1,5 +1,5 @@
 import { getContactAddressTypeEmoji, getContactChannelTypeEmoji } from "@bondery/helpers";
-import type { ContactAddressType, ContactType } from "@bondery/schemas";
+import type { ContactAddressType, ContactType, PhoneType } from "@bondery/schemas";
 import { IconStarFilled } from "@tabler/icons-react-native";
 import { View } from "react-native";
 import {
@@ -12,7 +12,7 @@ import { contactDetailStyles } from "./contactDetailStyles";
 
 interface ContactChannelBadgesProps {
   isPreferred?: boolean;
-  type: ContactType | ContactAddressType;
+  type: ContactType | PhoneType | ContactAddressType;
   typeNamespace?: "ContactInfo" | "ContactAddress";
 }
 
@@ -25,21 +25,30 @@ export function ContactChannelBadges({
   const tContactInfo = useContactInfoTranslations();
   const colors = useMobileThemeColors();
 
-  const typeLabel =
-    type === "work"
-      ? typeNamespace === "ContactAddress"
-        ? tContactAddress("TypeWork")
-        : tContactInfo("TypeWork")
-      : type === "other"
-        ? tContactAddress("TypeOther")
-        : typeNamespace === "ContactAddress"
-          ? tContactAddress("TypeHome")
-          : tContactInfo("TypeHome");
+  const resolveTypeLabel = () => {
+    if (type === "mobile") {
+      return tContactInfo("TypeMobile");
+    }
+    if (type === "work") {
+      if (typeNamespace === "ContactAddress") {
+        return tContactAddress("TypeWork");
+      }
+      return tContactInfo("TypeWork");
+    }
+    if (type === "other") {
+      return tContactAddress("TypeOther");
+    }
+    if (typeNamespace === "ContactAddress") {
+      return tContactAddress("TypeHome");
+    }
+    return tContactInfo("TypeHome");
+  };
+  const typeLabel = resolveTypeLabel();
 
   const typeEmoji =
     typeNamespace === "ContactAddress"
       ? getContactAddressTypeEmoji(type as ContactAddressType)
-      : getContactChannelTypeEmoji(type as ContactType);
+      : getContactChannelTypeEmoji(type as ContactType | PhoneType);
 
   return (
     <View style={contactDetailStyles.badgeRow}>

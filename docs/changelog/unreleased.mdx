@@ -11,12 +11,38 @@ last_updated: 2026-12-23
 - Bondery Bridge: A tray app for Mac and Windows adds people you recently connected with on LinkedIn to Bondery once a day.
 - Webapp: Settings → Data management → Sync lists the computers that run Bondery Bridge. You can rename one, open its history, or sign it out.
 - Self-hosting: After you upgrade, Bondery Bridge finds your server through `/.well-known/bondery`. No extra environment variable is needed.
+- Reminder emails say **today** or **tomorrow** when that is the day, and count days with the correct plural form in every language.
+- MCP: **Add to ChatGPT**, **Add to Grok** and **Add to Hermes** in Settings. Hermes opens its desktop app with Bondery filled in, so its button works only on a computer. ChatGPT and Grok have no such link, so Bondery copies your MCP URL and opens the page where you paste it.
+- MCP: a known assistant can still sign in when its own host is down for up to 6 hours. Before, a short outage there could block the sign-in here.
+- Website: the site now serves the Bondery icon at `/bimi.svg` in the format that mailbox providers need to show a sender's logo next to an email (BIMI). The logo appears in the inbox once the matching DNS record is live. Yahoo Mail and AOL can show it. Gmail also needs a certificate, which we do not have yet.
+
+### Breaking
+
+- API, Self-hosted: an important date without a year now carries the year 1604, not 1904, in the API, the sync protocol and the database. A client that tests for 1904 must test for 1604. A write with 1904 is changed to 1604 until a later release. A database migration moves every stored 1904 date and makes each affected phone reload its data once. Run the migration before the new API starts, as in every deploy. To roll back, move the 1604 dates back to 1904 and make those phones reload again. See `docs/adr/0042-yearless-dates-1604.mdx`.
 
 ### 🐛 Fixed
 
 - Contacts: The same LinkedIn, Instagram, or Facebook profile is no longer saved as two contacts. Facebook `profile.php` links now open the profile.
 - Chrome extension: Saving an Instagram profile after moving between profiles saves the profile on screen, not the one you opened first.
 - Mobile: Contacts imported from LinkedIn, and contacts you enrich from LinkedIn, now appear on your phone without a full resync.
+- Webapp: your own photo in the sidebar no longer shows as a broken image when you first open the app. If the photo cannot load, you see your initials, and the photo appears when the server answers again.
+- Reminders: yearly reminders now repeat. Before, a birthday or an anniversary with a past year never sent an email again. After this update you start to get reminders that you set up long ago, at your usual send hour. Turn off **Notify** on a date that you no longer want.
+- Reminders: the upcoming list on Home and in MCP now shows the next occurrence of each date, not the year that you saved.
+- Reminders: a date added late, or an email server outage, no longer loses the reminder. It is sent as long as the date has not passed.
+- Reminders and contact dates: the Polish, Bulgarian, Slovak, Spanish, Slovenian, Serbian and Ukrainian texts no longer mix in words from another language.
+- MCP: an AI assistant that asks for every scope the server lists can now sign in. The server listed `api:access`, a scope that only the web app and the Chrome extension can get, and refused the sign-in before the Bondery login page opened. It now lists only the scopes that an assistant can get.
+- MCP: ChatGPT and other assistants that sign their token requests can now finish connecting. After you approved access, the server failed with an internal error, so the assistant said that the connection or account linking did not work. The assistant still appeared under **Connected clients**.
+- MCP: **Connected clients** shows the right icon for ChatGPT and Hermes.
+- MCP: older versions of Hermes can now sign in. Their client document names a home page on another domain, and the server no longer treats that as an error.
+- MCP: **Add to Claude** opens the Bondery plugin instead of the connector alone. The plugin also brings the skills.
+- Plugins: the support link in the OpenAI and Claude plugins now opens the contact page instead of the troubleshooting guide.
+- API, Mobile, Webapp: a birthday or anniversary without a year no longer shows the year 1604 or 1904. A contacts app such as DAVx5 could send an anniversary through CardDAV that Bondery read as the year 1604, a `.vcf` import did the same, and a `.vcf` export and the reminder email printed the placeholder year. A `.vcf` import also reads the anniversaries and custom dates that Apple, Google and DAVx5 write as `X-ABDATE`, which it skipped before. CardDAV devices reload the affected cards once.
+
+### 🔒 Security
+
+- API: when you import contacts or a profile, the server now downloads a linked photo from public addresses only. Before, a signed-in user could make the server send a request to an address on its private network (server-side request forgery). The server also limits the time, the size and the redirects of each download. Photos inside a vCard, such as those from Samsung, and photos you upload are not affected.
+- Self-hosted: a vCard that links to a photo on a private address, such as a server on your home network, now imports the contact without that photo. Export the contacts with embedded photos to keep them.
+- API: `POST /auth/update-user` no longer accepts `image`. Upload a photo instead. No Bondery app used it.
 
 ### 🔄 Changed
 
@@ -25,3 +51,8 @@ last_updated: 2026-12-23
 - Contributors: The Bondery Bridge desktop app lives in `apps/bridge` (Tauri). CI builds unsigned macOS and Windows installers, and `check:changed` runs the Rust checks when its code changes.
 - Contributors: LinkedIn and Instagram scraping lives in the new `@bondery/connectors` package, so the extension and the desktop app share one implementation.
 - Bondery Bridge: The tray icon keeps the Bondery logo and adds a corner badge for the current state. Hover the icon to read that state.
+- Self-hosted: the migration `20261224000000_reminder_sent_occurrences` runs on API start. It adds the table that records each sent reminder and moves every user to their next send hour, so the update sends nothing at an odd hour. Reminder emails still need SMTP settings.
+
+### 📦 Dependencies
+
+- API, webapp and mobile: Better Auth 1.7.25 to 1.7.31. One migration lets `oauth_client.dpop_bound_access_tokens` be empty, because the new version clears that field when it refreshes an assistant's client document. It runs on API start. If you go back to 1.12.0 after an assistant has signed in, first run `UPDATE oauth_client SET dpop_bound_access_tokens = false WHERE dpop_bound_access_tokens IS NULL;`.

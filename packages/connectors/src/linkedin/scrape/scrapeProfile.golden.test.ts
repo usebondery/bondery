@@ -19,8 +19,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
+import {
+  createMemoryHost,
+  type VoyagerRoute,
+  withFakeTimers,
+} from "#linkedin/scrape/__fixtures__/memoryHost.js";
 import { scrapeLinkedInProfile } from "#linkedin/scrape/scrapeProfile.js";
-import { createMemoryHost, type VoyagerRoute, withFakeTimers } from "./__fixtures__/memoryHost.js";
 
 interface VoyagerFixture {
   handle: string;
@@ -34,11 +38,11 @@ interface GoldenExpectation {
 
 /** The only endpoints the plan uses. Education is inlined in `dash/profiles`, so it has none. */
 const PLANNED_REQUEST_RE =
-  /\/voyager\/api\/(identity\/dash\/(profiles|profilePositions|companies)\?|graphql\?|organization\/companies\/)/;
-const DASH_PROFILE_RE = /identity\/dash\/profiles\?/;
-const FOLLOW_UP_RE = /\/graphql|profilePositions|\/companies/;
-const POSITIONS_RE = /profilePositions/;
-const LOGO_OR_NAME_LOOKUP_RE = /\/companies/;
+  /\/voyager\/api\/(?:identity\/dash\/(?:profiles|profilePositions|companies)\?|graphql\?|organization\/companies\/)/u;
+const DASH_PROFILE_RE = /identity\/dash\/profiles\?/u;
+const FOLLOW_UP_RE = /\/graphql|profilePositions|\/companies/u;
+const POSITIONS_RE = /profilePositions/u;
+const LOGO_OR_NAME_LOOKUP_RE = /\/companies/u;
 
 /** A request that needs the answer to an earlier request. `before` must come first. */
 interface OrderRule {
@@ -81,7 +85,13 @@ async function scrapeFixture(name: string) {
 }
 
 function compareText(a: string, b: string): -1 | 0 | 1 {
-  return a < b ? -1 : a > b ? 1 : 0;
+  if (a < b) {
+    return -1;
+  }
+  if (a > b) {
+    return 1;
+  }
+  return 0;
 }
 
 function assertSameRequests(actual: string[], expected: string[]): void {

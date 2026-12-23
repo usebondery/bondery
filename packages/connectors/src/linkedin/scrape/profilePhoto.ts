@@ -1,7 +1,7 @@
 import { getTopcard } from "#linkedin/scrape/sduiProfile.js";
 import { S } from "#linkedin/scrape/selectors.js";
 
-const PROFILE_PHOTO_URL_RE = /profile|displayphoto|shrink/i;
+const PROFILE_PHOTO_URL_RE = /profile|displayphoto|shrink/iu;
 
 /**
  * Extracts the profile photo URL from the SDUI topcard.

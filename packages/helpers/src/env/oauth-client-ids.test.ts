@@ -4,9 +4,9 @@ import {
   assertDistinctFirstPartyOAuthClientIds,
   BRIDGE_OAUTH_CLIENT_ID,
   resolveFirstPartyOAuthClients,
-} from "./oauth-client-ids.js";
+} from "#env/oauth-client-ids.js";
 
-const MUST_BE_DISTINCT_RE = /must be distinct/;
+const MUST_BE_DISTINCT_RE = /must be distinct/u;
 
 function setExtension(value: string | undefined): void {
   if (value === undefined) {

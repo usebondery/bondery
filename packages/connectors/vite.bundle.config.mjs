@@ -9,9 +9,9 @@ import { defineConfig } from "vite";
 
 const root = import.meta.dirname;
 const src = join(root, "src");
-const JS_SUFFIX_RE = /\.js$/;
+const JS_SUFFIX_RE = /\.js$/u;
 const FORBIDDEN_MODULE_RE =
-  /\/react\/|\/react-dom\/|node_modules\/react\/|@mantine\/|chrome-extension|\/wxt\//;
+  /\/react\/|\/react-dom\/|node_modules\/react\/|@mantine\/|chrome-extension|\/wxt\//u;
 
 function hashFile(id) {
   if (!id.startsWith("#")) {

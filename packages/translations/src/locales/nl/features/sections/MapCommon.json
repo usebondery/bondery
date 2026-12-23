@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Kaartbronvermelding",
   "AttributionTooltip": "OpenStreetMap-bijdragers. Tegels door OpenFreeMap.",
+  "ClusterCountAria": "{count} personen op deze plek",
+  "ClusterCountAria_one": "{count} persoon op deze plek",
+  "ClusterCountAria_other": "{count} personen op deze plek",
   "Location": "Locatie",
   "ZoomControls": "Kaartzoom",
   "ZoomIn": "Inzoomen",

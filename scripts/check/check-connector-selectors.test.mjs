@@ -11,10 +11,10 @@ import {
   isScannedPath,
 } from "./check-connector-selectors.mjs";
 
-const LINE_2_MESSAGE_RE = /sections\/bio\.ts:2 /;
-const LINE_4_MESSAGE_RE = /bio\.ts:4 /;
-const REGISTRY_HINT_RE = /selectors\.ts/;
-const OK_RE = /check-connector-selectors: ok/;
+const LINE_2_MESSAGE_RE = /sections\/bio\.ts:2 /u;
+const LINE_4_MESSAGE_RE = /bio\.ts:4 /u;
+const REGISTRY_HINT_RE = /selectors\.ts/u;
+const OK_RE = /check-connector-selectors: ok/u;
 const PATH = "packages/connectors/src/linkedin/scrape/sections/bio.ts";
 const violationsOf = (source) => findViolations(source, PATH);
 
@@ -85,8 +85,8 @@ describe("findViolations", () => {
 
 const LINKEDIN_REGISTRY = "packages/connectors/src/linkedin/scrape/selectors.ts";
 const INSTAGRAM_REGISTRY = "packages/connectors/src/instagram/selectors.ts";
-const ZERO_REGISTRIES_RE = /instagram holds 0 selectors\.ts files \(none\)/;
-const TWO_REGISTRIES_RE = /instagram holds 2 selectors\.ts files/;
+const ZERO_REGISTRIES_RE = /instagram holds 0 selectors\.ts files \(none\)/u;
+const TWO_REGISTRIES_RE = /instagram holds 2 selectors\.ts files/u;
 
 describe("isScannedPath", () => {
   it("skips each network registry, tests, declaration files and fixtures", () => {
@@ -166,7 +166,7 @@ describe("the real parser source", () => {
   });
 
   it("fails once the registry entries are inlined again", () => {
-    const inlined = parser.replaceAll(/S\.(?:topcard|h1|paragraph)\.selector/g, '"inlined"');
+    const inlined = parser.replaceAll(/S\.(?:topcard|h1|paragraph)\.selector/gu, '"inlined"');
     assert.ok(findViolations(inlined, parserPath).length > 0);
   });
 });

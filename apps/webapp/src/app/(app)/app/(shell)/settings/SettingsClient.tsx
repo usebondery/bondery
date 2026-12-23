@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ErrorPageHeader } from "@/components/shell/ErrorPageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
+import { useFeature } from "@/hooks/useFeature";
 import { syncSubscription } from "@/lib/api/domains/subscription";
 import { CONFIRM_ACTION_PARAM, stripReconfirmSearchParam } from "@/lib/auth/reconfirm";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
@@ -21,7 +22,7 @@ import { ProfileCard } from "./components/cards/ProfileCard";
 import { SubscriptionCard } from "./components/cards/SubscriptionCard";
 import { SupportCard } from "./components/cards/SupportCard";
 import { TagsSection } from "./components/cards/TagsSection";
-import { SettingsCardsSkeleton } from "./components/chrome/SettingsSkeletons";
+import { SettingsCardsSkeleton } from "./components/chrome/settingsSkeletons";
 import { ReconfirmResume } from "./ReconfirmResume";
 
 type McpHashGate = {
@@ -55,6 +56,7 @@ function readSuppressMcpHashOpen(): boolean {
 
 export function SettingsClient() {
   const t = useSettingsPageTranslations();
+  const billing = useFeature("billing");
   const { apiBaseUrl } = useWebappRuntimeConfig();
   const suppressMcpHashOpen = readSuppressMcpHashOpen();
   const queryClient = useQueryClient();
@@ -74,6 +76,11 @@ export function SettingsClient() {
   }, []);
 
   useEffect(() => {
+    // A deployment that sells nothing answers 404 on the sync route, so do not ask it.
+    if (!billing.isAvailable) {
+      return;
+    }
+
     let cancelled = false;
     detachPromise(
       syncSubscription().then(async () => {
@@ -88,7 +95,7 @@ export function SettingsClient() {
     return () => {
       cancelled = true;
     };
-  }, [queryClient]);
+  }, [billing.isAvailable, queryClient]);
 
   if (isError && !data && isPageLoadFailure(error)) {
     throw error;

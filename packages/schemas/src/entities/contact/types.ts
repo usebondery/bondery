@@ -1,7 +1,7 @@
-import type { PaginationMeta } from "../_shared/types.js";
-import type { ContactAddressRead, ContactAddressType } from "../address/types.js";
-import type { EmailEntry, PhoneEntry } from "../channels/types.js";
-import type { ImportantDate } from "../important-date/types.js";
+import type { PaginationMeta } from "#entities/_shared/types.js";
+import type { ContactAddressRead, ContactAddressType } from "#entities/address/types.js";
+import type { EmailEntry, PhoneEntry } from "#entities/channels/types.js";
+import type { ImportantDate } from "#entities/important-date/types.js";
 
 export type RelationshipType =
   | "parent"

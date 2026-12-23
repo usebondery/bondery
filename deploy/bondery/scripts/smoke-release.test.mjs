@@ -10,12 +10,12 @@ import {
   traefikTransportFailures,
 } from "./smoke-release-traefik.mjs";
 
-const PUBLISHED_PORT_RE = /^\d+\.\d+\.\d+\.\d+:\d+:\d+$/;
+const PUBLISHED_PORT_RE = /^\d+\.\d+\.\d+\.\d+:\d+:\d+$/u;
 const INLINE_CERT_FAILURE = "inlines a client certificate";
-const CLIENT_PAIR_RE = /certificates:[\s\S]*?rootCAs:/;
-const NO_PASSED_RE = /passed/;
-const USAGE_RE = /Usage: smoke-release\.mjs --tag/;
-const UNKNOWN_SERVICE_ARG_RE = /Unknown argument: --service/;
+const CLIENT_PAIR_RE = /certificates:[\s\S]*?rootCAs:/u;
+const NO_PASSED_RE = /passed/u;
+const USAGE_RE = /Usage: smoke-release\.mjs --tag/u;
+const UNKNOWN_SERVICE_ARG_RE = /Unknown argument: --service/u;
 const SMOKE = resolve(dirname(fileURLToPath(import.meta.url)), "smoke-release.mjs");
 
 /** A transport as the current publish-transports.sh writes it: CA inline, client pair by path. */

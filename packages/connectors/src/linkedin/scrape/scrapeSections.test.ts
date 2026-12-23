@@ -5,11 +5,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { createMemoryHost, withFakeTimers } from "#linkedin/scrape/__fixtures__/memoryHost.js";
+import { loadFixture } from "#linkedin/scrape/__fixtures__/sectionHarness.js";
 import { createScrapeContext } from "#linkedin/scrape/context.js";
 import type { SectionId, SectionStatus } from "#linkedin/scrape/contract.js";
 import { scrapeSections } from "#linkedin/scrape/orchestrator.js";
-import { createMemoryHost, withFakeTimers } from "./__fixtures__/memoryHost.js";
-import { loadFixture } from "./__fixtures__/sectionHarness.js";
 
 /** The wire form: `undefined` fields do not exist in JSON, so they do not exist here either. */
 function toWire(value: unknown): unknown {

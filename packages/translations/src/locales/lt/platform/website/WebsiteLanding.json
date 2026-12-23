@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Kaip prasidėjo Bondery"
+  },
+  "AiClients": {
+    "WorksWith": "Dirba su"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Pateikite savo kontaktų knygą Claude arba bet kuriam MCP klientui.",
+      "Title": "Tavo tinklas, tavo AI"
+    },
+    "KeepInTouch": {
+      "Description": "Gimtadieniai ir jubiliejai pasiekia jūsų pašto dėžutę iš anksto.",
+      "Title": "El. laiškų priminimai apie svarbias datas"
+    },
+    "Network": {
+      "Description": "Išnaršykite savo tinklą. Prieš išvykdami pažiūrėkite, kas yra tame mieste.",
+      "Title": "Rask bet ką"
+    },
+    "Sources": {
+      "Description": "Visi šaltiniai sujungiami į vieną sąrašą, įskaitant pasikartojančius.",
+      "Title": "Visi žmonės, kuriuos sutikai, vienoje vietoje"
+    },
+    "Spreadsheet": {
+      "Description": "Jūsų kontaktams reikia daugiau nei skaičiuoklės ar telefono užrašų.",
+      "Title": "Geriau nei skaičiuoklė"
+    },
+    "Timeline": {
+      "Description": "Pastabos ir istorija apie kiekvieną asmenį.",
+      "Title": "Atmink kiekvieną pokalbį"
+    }
+  },
+  "Contact": {
+    "Discord": "Pabendraukite su mumis Discord",
+    "Reddit": "Parašykite mūsų Reddit",
+    "Subtitle": "Turite klausimų ar pastabų? Mes čia, kad padėtume arba tiesiog pasikalbėtume!",
+    "Title": "Susisiek su mumis"
+  },
+  "Cta": {
+    "Button": "Pradėk kurti savo tinklą",
+    "Title": "Pasirengęs sutvarkyti savo kontaktų tinklą?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Taip. Bondery yra nemokama su visomis pagrindinėmis funkcijomis. Yra „Premium“ versija su papildomomis funkcijomis, tačiau pagrindinės asmeninės PRM funkcijos visada liks nemokamos.",
+        "Question": "Ar Bondery naudoti nemokama?"
+      },
+      "Private": {
+        "Answer": "Bondery – tai privatumą į pirmą vietą iškelianti atviro kodo platforma. Jūsų santykių duomenys tvarkomi atsižvelgiant į vartotojo kontrolę ir skaidrumą. Mes niekada neparduosime jūsų duomenų ir nenaudosime jų reklamai.",
+        "Question": "Ar mano duomenys Bondery yra saugūs?"
+      },
+      "SelfHost": {
+        "Answer": "Taip. Bondery yra atviro kodo projektas ir pateikiamas su Docker Compose steku, skirtu savarankiškam diegimui. Žiūrėkite savarankiško diegimo vadovą dokumentacijoje.",
+        "DocsLinkLabel": "Savarankiško hostingo vadovas dokumentacijoje",
+        "Question": "Ar galiu pats įdiegti Bondery?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery – tai atvirojo kodo asmeninė CRM sistema (= PRM), padedanti stebėti santykius, įsiminti svarbiausius duomenis ir palaikyti ryšį su savo tinklu.",
+        "Question": "Kas yra Bondery?"
+      }
+    },
+    "Title": "Dažnai užduodami klausimai"
+  },
+  "Features": {
+    "Title": "Viskas, ko reikia, kad užmegztumėte tvirtesnius ryšius"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Įmonė",
+      "Connect": "Susisiek su mumis",
+      "Legal": "Teisinė informacija",
+      "Product": "Produktas"
+    },
+    "Links": {
+      "Blog": "Tinklaraštis",
+      "Contact": "Susisiek su mumis",
+      "Docs": "Dokumentai",
+      "Features": "Funkcijos",
+      "Pricing": "Kainos",
+      "Privacy": "Privatumo politika",
+      "Roadmap": "Veiklos planas",
+      "Security": "Saugumas",
+      "Status": "Būklė",
+      "Terms": "Naudojimo sąlygos"
+    },
+    "Theme": {
+      "Aria": "Tema",
+      "Dark": "Tamsi",
+      "Light": "Šviesi",
+      "System": "Sistema"
+    }
+  },
+  "GetStarted": "Pradėkite",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Uždaryti meniu",
+      "CloseNavigationMenu": "Uždaryti navigacijos meniu",
+      "MobileNavigation": "Mobilioji navigacija",
+      "OpenNavigationMenu": "Atidaryti navigacijos meniu",
+      "PrimaryNavigation": "Pagrindinė navigacija"
+    },
+    "LoginOrSignUp": "Prisijunkite arba užsiregistruokite",
+    "Nav": {
+      "Blog": "Tinklaraštis",
+      "Docs": "Dokumentai",
+      "Features": "Funkcijos",
+      "Pricing": "Kainos"
+    },
+    "NavigationTitle": "Navigacija"
+  },
+  "Hero": {
+    "ImageAlt": "Bondery pagrindinis valdymo skydas su sąveikų chronologija, kontaktų statistika ir priminimais",
+    "LearnMore": "Sužinokite daugiau",
+    "Subtitle": "Bondery – tai asmeninė CRM sistema, kuri vienoje vietoje sutelkia visus žmones, su kuriais kada nors susitikote, sinchronizuoja jų duomenis ir primena jums palaikyti ryšį.",
+    "Title": "Stiprinkite ryšius"
+  },
+  "LanguageSearch": "Paieškos kalba...",
+  "Logo": {
+    "HomepageAriaLabel": "Bondery pagrindinis puslapis"
+  },
+  "Meta": {
+    "ContactDescription": "Dėl pagalbos, atsiliepimų ir partnerystės klausimų kreipkitės į Bondery komandą.",
+    "ContactTitle": "Susisiekite",
+    "HomeImageAlt": "Bondery: tvarkykite savo asmeninius ir profesinius ryšius",
+    "SiteDescription": "Bondery – tai atvirojo kodo PRM (asmeninių santykių tvarkyklė), padedanti stebėti santykius, prisiminti detales ir palaikyti ryšį su savo tinklu.",
+    "SiteTitle": "Bondery: atvirojo kodo asmeninė CRM sistema, skirta stipresniems ryšiams kurti"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Neribotas kontaktų skaičius",
+        "History": "Bendravimo istorija",
+        "Reminders": "Gimtadienių ir datų priminimai"
+      },
+      "Name": "Nemokama",
+      "Price": "0 $",
+      "Tagline": "Visos pagrindinės funkcijos."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI asistentas",
+        "PrioritySupport": "Prioritetinė pagalba",
+        "SmartSearch": "Išmanioji paieška",
+        "WritingCopilot": "Rašymo pagalbininkas"
+      },
+      "Name": "„Premium“",
+      "Period": "/mėnesį",
+      "Price": "10 $",
+      "Tagline": "Skirta pažengusiems vartotojams."
+    },
+    "Title": "Paprasta kainodara"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Patalpinta ES",
+      "OpenSource": "Atvirojo kodo (AGPL-3.0)",
+      "SelfHostOrExport": "Bet kuriuo metu galite patys talpinti arba eksportuoti"
+    },
+    "SelfHostingGuide": "Savarankiško hostingo vadovas",
+    "Title": "Sukurta taip, kad būtų privati. Ji priklauso tik tau.",
+    "ViewOnGitHub": "Peržiūrėti GitHub"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Sukūriau pagrindą.",
+        "Role": "Įkūrėjas"
+      }
+    },
+    "Title": "Kas atsakys į jūsų klausimus?"
+  }
+}

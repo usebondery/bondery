@@ -13,9 +13,9 @@ import {
 } from "@tabler/icons-react";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
-import { openSyncHistoryModal } from "./SyncHistoryModal";
-import { openSyncRenameModal } from "./SyncRenameModal";
-import { openSyncSignOutModal } from "./SyncSignOutModal";
+import { openSyncHistoryModal } from "./openSyncHistoryModal";
+import { openSyncRenameModal } from "./openSyncRenameModal";
+import { openSyncSignOutModal } from "./openSyncSignOutModal";
 import { linkedInConnector, type SyncBadge, syncBadge } from "./sync-presentation";
 
 function badgeLabel(

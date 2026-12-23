@@ -107,6 +107,17 @@ export const namespacesByPlatform = {
   ],
   "bridge": [
     "Bridge"
+  ],
+  "website": [
+    "Languages",
+    "WebsiteBlog",
+    "WebsiteDocs",
+    "WebsiteLanding",
+    "WebsiteLandingVisuals",
+    "WebsiteLegal",
+    "WebsiteNotFound",
+    "common",
+    "glossary"
   ]
 } as const;
 
@@ -114,4 +125,5 @@ export type WebNamespace = (typeof namespacesByPlatform.web)[number];
 export type MobileNamespace = (typeof namespacesByPlatform.mobile)[number];
 export type ExtensionNamespace = (typeof namespacesByPlatform.extension)[number];
 export type BridgeNamespace = (typeof namespacesByPlatform.bridge)[number];
+export type WebsiteNamespace = (typeof namespacesByPlatform.website)[number];
 export type Platform = keyof typeof namespacesByPlatform;

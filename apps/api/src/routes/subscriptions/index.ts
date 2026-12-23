@@ -4,9 +4,12 @@
  *
  * Stripe billing mirror — subscription display fields come from the DB (webhook-maintained).
  * before large refactors in this folder (`checkout`, `portal`, `sync`, webhooks).
+ *
+ * This route is deliberately **not** gated on the `billing` feature. It carries the chat quota
+ * and the plan every deployment has, and `upgradesEnabled: false` is how a client learns that
+ * this deployment sells nothing. A 404 here would take the quota with it.
  */
 
-import { prisma } from "@bondery/db";
 import type { SubscriptionStatus } from "@bondery/schemas";
 import { subscriptionStatusSchema } from "@bondery/schemas";
 import { EXAMPLE_SUBSCRIPTION_STATUS_RESPONSE } from "@bondery/schemas/openapi/fixtures/responses";
@@ -19,9 +22,11 @@ import {
   hasPremiumAccess,
   PAST_DUE_ACCESS_FAILURE_LIMIT,
 } from "../../services/billing/entitlements.js";
+import { getUserSubscription } from "../../services/billing/subscription.js";
 import {
   checkChatQuota,
   FREE_MESSAGE_LIMIT,
+  isAiQuotaEnforced,
   PREMIUM_MESSAGE_LIMIT,
 } from "../../services/chat/quota.js";
 
@@ -60,10 +65,6 @@ function toBillingInterval(
     : null;
 }
 
-function isBillingUpgradesEnabled(value: string | undefined): boolean {
-  return value === "true";
-}
-
 export const subscriptionRoutes: AppRoutePlugin = async (fastify) => {
   fastify.addHook("onRoute", (routeOptions) => {
     if (routeOptions.schema) {
@@ -83,21 +84,7 @@ export const subscriptionRoutes: AppRoutePlugin = async (fastify) => {
     async (request) => {
       const { user } = getAuth(request);
 
-      const subscription = await prisma.subscription.findFirst({
-        select: {
-          billingInterval: true,
-          cancelAtPeriodEnd: true,
-          currency: true,
-          currentPeriodEnd: true,
-          paymentFailureCount: true,
-          productName: true,
-          status: true,
-          stripeStatus: true,
-          trialEndsAt: true,
-          unitAmount: true,
-        },
-        where: { userId: user.id },
-      });
+      const subscription = await getUserSubscription(user.id);
 
       const premiumAccess = hasPremiumAccess(
         subscription
@@ -108,16 +95,24 @@ export const subscriptionRoutes: AppRoutePlugin = async (fastify) => {
           : null,
       );
 
-      const quota = await checkChatQuota(user.id, premiumAccess);
+      const quota = await checkChatQuota(user.id, fastify.features, premiumAccess);
+      const quotaEnforced = isAiQuotaEnforced(fastify.features);
+      const planLimit = quota.plan === "premium" ? PREMIUM_MESSAGE_LIMIT : FREE_MESSAGE_LIMIT;
 
       const paymentBlocked =
         subscription?.status === "past_due" &&
         (subscription.paymentFailureCount ?? 0) >= PAST_DUE_ACCESS_FAILURE_LIMIT;
 
       const status: SubscriptionStatus = {
-        aiMessageLimit: quota.plan === "premium" ? PREMIUM_MESSAGE_LIMIT : FREE_MESSAGE_LIMIT,
+        /**
+         * 0 when nothing is capped. Both allowance meters already treat a limit of 0 as
+         * "nothing to show", so a client that has not adopted `aiQuotaEnforced` hides the meter
+         * instead of blocking chat at a limit this deployment does not apply.
+         */
+        aiMessageLimit: quotaEnforced ? planLimit : 0,
         aiMessagesUsed: quota.messagesUsed,
         aiMonthlyResetAt: quota.resetAt,
+        aiQuotaEnforced: quotaEnforced,
         amount: subscription?.unitAmount ?? null,
         billingStatus: toBillingStatus(subscription?.stripeStatus),
         cancelAtPeriodEnd: subscription?.cancelAtPeriodEnd ?? false,
@@ -129,9 +124,7 @@ export const subscriptionRoutes: AppRoutePlugin = async (fastify) => {
         productName: subscription?.productName ?? null,
         recurringInterval: toBillingInterval(subscription?.billingInterval),
         trialEndsAt: subscription?.trialEndsAt?.toISOString() ?? null,
-        upgradesEnabled: isBillingUpgradesEnabled(
-          fastify.config.BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED,
-        ),
+        upgradesEnabled: fastify.features.billing.state === "available",
       };
 
       return { data: status, success: true };

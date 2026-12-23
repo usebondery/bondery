@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "stop": [
+      {
+        "command": "node scripts/check/agent-stop-hook.mjs --product cursor",
+        "loop_limit": 5,
+        "timeout": 600
+      }
+    ]
+  },
+  "version": 1
+}

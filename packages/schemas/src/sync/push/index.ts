@@ -11,7 +11,7 @@ export {
   syncPushResultSchema,
   syncTagWriteDataSchema,
   writeResultSchema,
-} from "./schema.js";
+} from "#sync/push/schema.js";
 export type {
   SyncContactWriteData,
   SyncGroupWriteData,
@@ -25,4 +25,4 @@ export type {
   SyncPushResult,
   SyncTagWriteData,
   WriteResult,
-} from "./types.js";
+} from "#sync/push/types.js";

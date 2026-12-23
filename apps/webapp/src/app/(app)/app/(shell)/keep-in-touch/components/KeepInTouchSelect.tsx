@@ -1,8 +1,8 @@
 "use client";
 
-import { DescribedSelect } from "@bondery/mantine-next";
 import { Stack, Text } from "@mantine/core";
 import { IconHeartHandshake } from "@tabler/icons-react";
+import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { KEEP_IN_TOUCH_PRESETS } from "../utils/keepInTouchConfig";
@@ -50,17 +50,17 @@ export function KeepInTouchSelect({
   ];
 
   const select = (
-    <DescribedSelect
-      allowDeselect={false}
-      aria-label={ariaLabel}
-      data={data}
+    <SearchableOptionSelect
+      ariaLabel={ariaLabel}
       disabled={disabled}
+      dropdownWidth={compact ? 220 : undefined}
       label={compact ? undefined : t("Label")}
-      leftSection={<IconHeartHandshake size={compact ? 14 : 16} />}
       onChange={onChange}
-      size={compact ? "xs" : undefined}
+      options={data}
+      size={compact ? "xs" : "sm"}
+      style={compact ? { width: 150 } : undefined}
+      targetLeftSection={<IconHeartHandshake size={compact ? 14 : 16} />}
       value={value ?? "none"}
-      w={compact ? 150 : undefined}
     />
   );
 

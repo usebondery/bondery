@@ -44,6 +44,10 @@ These well-known documents live on the **API** host (`BONDERY_PUBLIC_API_URL`), 
 
 Unauthenticated `GET`/`HEAD` `/mcp` return the same RFC 9728 `WWW-Authenticate` challenge as `POST`. Authorize and token endpoints stay under `/auth`. MCP assistants register with CIMD, not RFC 7591 `/oauth2/register`. Website and API `/.well-known/mcp` are HTTP 308 pointers to `{API}/mcp`, not OAuth metadata (those documents stay in the table above).
 
+These documents list only the scopes that a third-party client can get. `api:access` is for the web app and the Chrome extension, which send it without reading discovery, so it is not listed.
+
+A CIMD client must publish its signing keys on the origin of its `client_id`. Gemini does not, so `apps/api/src/lib/auth/cross-origin-jwks.ts` lists its exact pair of origins. To add a client, add its pair there and a test. A client that uses `token_endpoint_auth_method: none`, such as Hermes, publishes no keys and needs no entry.
+
 ## Local bootstrap
 
 <Steps>

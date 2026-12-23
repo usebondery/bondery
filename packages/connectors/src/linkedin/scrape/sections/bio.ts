@@ -19,7 +19,7 @@ import { S } from "#linkedin/scrape/selectors.js";
 const BIO_WAIT_MS = 5000;
 /** Scroll position that brings the About card into view on a profile page. */
 const BIO_SCROLL_Y = 480;
-const ABOUT_HEADING_RE = /^about$/i;
+const ABOUT_HEADING_RE = /^about$/iu;
 
 /** Presence signals that do not depend on the UI language. */
 const LOCALE_FREE_SIGNALS = [S.aboutId, S.aboutSectionHasId, S.aboutAny] as const;

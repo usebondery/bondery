@@ -37,13 +37,13 @@ const SHARED_DIR = "shared";
 const REGISTRY_NAME = "selectors.ts";
 const REGISTRY_HINT = `Move the selector into the network's ${REGISTRY_NAME} and use its entry, for example S.topcard.selector.`;
 
-const SKIPPED_FILE = /(?:\.test\.ts|\.d\.ts)$|(?:^|\/)__fixtures__\//;
+const SKIPPED_FILE = /(?:\.test\.ts|\.d\.ts)$|(?:^|\/)__fixtures__\//u;
 const DOM_QUERY_BEFORE_LITERAL =
-  /\.(?:querySelector|querySelectorAll|closest|matches)\s*(?:<[^()]*>)?\s*\(\s*$/;
-const ATTRIBUTE_SELECTOR = /\[[a-z][\w-]*\s*[*^$|~]?=/i;
-const SELECTOR_FUNCTION = /:(?:has|not|is|where|nth-child|nth-of-type)\(/;
-const REGEX_CAN_FOLLOW = /[(,=:[!&|?{};+\-*%<>~^]$/;
-const REGEX_CAN_FOLLOW_KEYWORD = /(?:^|[^\w$])(?:return|typeof|case|void|delete|in|of)\s*$/;
+  /\.(?:querySelector|querySelectorAll|closest|matches)\s*(?:<[^()]*>)?\s*\(\s*$/u;
+const ATTRIBUTE_SELECTOR = /\[[a-z][\w-]*\s*[*^$|~]?=/iu;
+const SELECTOR_FUNCTION = /:(?:has|not|is|where|nth-child|nth-of-type)\(/u;
+const REGEX_CAN_FOLLOW = /[(,=:[!&|?{};+\-*%<>~^]$/u;
+const REGEX_CAN_FOLLOW_KEYWORD = /(?:^|[^\w$])(?:return|typeof|case|void|delete|in|of)\s*$/u;
 
 /** Moves past a template literal that starts at `from`, including nested `${}` code. */
 function skipTemplate(source, from) {
@@ -135,7 +135,7 @@ function scan(source) {
   let index = 0;
 
   const blank = (from, to) => {
-    for (let cursor = from; cursor < to; cursor++) {
+    for (let cursor = from; cursor < to; cursor += 1) {
       if (masked[cursor] !== "\n") {
         masked[cursor] = " ";
       }

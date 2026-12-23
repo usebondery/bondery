@@ -1,4 +1,4 @@
-import type { ApiErrorTranslateFn } from "./types.js";
+import type { ApiErrorTranslateFn } from "#api/types.js";
 
 export function getBetterAuthUserMessage(code: string, t: ApiErrorTranslateFn): string {
   return t(`errors.auth.${code}` as "errors.unknown", {

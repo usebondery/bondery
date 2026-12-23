@@ -3,7 +3,7 @@ import {
   entityAuditSchema,
   entityIdentitySchema,
   nullableDateTimeSchema,
-} from "../_shared/schema.js";
+} from "#entities/_shared/schema.js";
 import type {
   EducationEntry,
   EnrichEligibleCountResponse,
@@ -20,7 +20,7 @@ import type {
   LinkedInDataResponse,
   LinkedInDataUpsertResponse,
   WorkHistoryEntry,
-} from "./types.js";
+} from "#entities/contact/types.js";
 
 const linkedInHistoryFieldsSchema = z
   .object({

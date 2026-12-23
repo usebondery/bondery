@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { API_ROUTES, CHROME_EXTENSION_URL, MIN_EXTENSION_VERSION } from "@bondery/helpers";
+import { CHROME_EXTENSION_URL, MIN_EXTENSION_VERSION } from "@bondery/helpers";
 import { readRuntimeProductVersion } from "@bondery/helpers/infra/build-metadata";
 import { latestProductionCalver } from "@bondery/helpers/version/calver";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
@@ -11,11 +11,13 @@ const require = createRequire(import.meta.url);
 const { version: packageVersion } = require("../../../package.json") as { version: string };
 
 /** Public Chrome extension discovery. Not a health probe. */
-export function registerExtensionManifestRoute(fastify: AppFastifyInstance): void {
+export function registerManifestRoute(fastify: AppFastifyInstance): void {
   fastify.get(
-    `${API_ROUTES.EXTENSION}/manifest`,
+    "/manifest",
     {
-      config: { rateLimit: false },
+      // Public, and reachable by an outdated extension: it reads `minVersion` and
+      // `latestVersion` here to show its update prompt.
+      config: { allowOutdatedExtension: true, rateLimit: false },
       schema: {
         description:
           "Public Chrome extension configuration. `minVersion` is the HTTP 426 floor (previous production CalVer). " +

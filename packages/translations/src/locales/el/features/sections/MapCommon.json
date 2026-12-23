@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Απόδοση χάρτη",
   "AttributionTooltip": "Συντελεστές OpenStreetMap. Πλακίδια από OpenFreeMap.",
+  "ClusterCountAria": "{count} άτομα σε αυτό το μέρος",
+  "ClusterCountAria_one": "{count} άτομο σε αυτό το μέρος",
+  "ClusterCountAria_other": "{count} άτομα σε αυτό το μέρος",
   "Location": "Τοποθεσία",
   "ZoomControls": "Μεγέθυνση χάρτη",
   "ZoomIn": "Μεγέθυνση",

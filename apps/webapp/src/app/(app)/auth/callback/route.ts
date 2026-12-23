@@ -1,17 +1,14 @@
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { NextResponse } from "next/server";
 import { parseReturnIntent, RETURN_INTENT_PARAM } from "@/lib/auth/returnIntent";
-import {
-  buildWebappRuntimeConfigFromEnv,
-  getWebappPublicOrigin,
-} from "@/lib/platform/runtimeConfig.server";
+import { getWebappPublicOrigin, readWebappPublicUrls } from "@/lib/platform/runtimeConfig.server";
 
 /**
  * Legacy OAuth callback URL — redirects into the Better Auth BFF start hop.
  */
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
-  const cfg = buildWebappRuntimeConfigFromEnv();
+  const cfg = readWebappPublicUrls();
   const webappOrigin = getWebappPublicOrigin(cfg);
   const redirectTo = parseReturnIntent(requestUrl.searchParams);
   const startUrl = new URL(`${webappOrigin}/auth/start`);

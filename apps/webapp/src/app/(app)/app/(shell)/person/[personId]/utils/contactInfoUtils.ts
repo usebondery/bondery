@@ -7,7 +7,7 @@ export function createDraftPhone(): PhoneEntry {
   return {
     preferred: false,
     prefix: "+1",
-    type: "home",
+    type: "mobile",
     value: "",
   };
 }

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { isUuidV7 } from "@bondery/helpers/ids";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "./generated/prisma/client.js";
-import { injectCreateIds, runtimeModelsFromPrismaClient } from "./inject-create-ids.js";
+import { PrismaClient } from "#generated/prisma/client.js";
+import { injectCreateIds, runtimeModelsFromPrismaClient } from "#inject-create-ids.js";
 
 const models = runtimeModelsFromPrismaClient(
   new PrismaClient({
@@ -112,6 +112,18 @@ describe("injectCreateIds composite keys", () => {
 
     assert.equal("id" in inject("BridgeDeviceConnector", connector), false);
     assert.equal("id" in inject("BridgeRunItem", item), false);
+  });
+
+  it("does not inject id for CardDAV card versions and vCard extras", () => {
+    const version = { cardId: "01932f1a-7b2e-7000-8000-000000000003", etag: "abc", projection: {} };
+    const extras = {
+      personId: "01932f1a-7b2e-7000-8000-000000000002",
+      properties: {},
+      userId: "u",
+    };
+
+    assert.deepEqual(inject("CarddavCardVersion", version), version);
+    assert.deepEqual(inject("PeopleVcardExtras", extras), extras);
   });
 
   it("injects a v7 id for a Bridge run that also carries connector and status", () => {

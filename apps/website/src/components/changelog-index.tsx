@@ -1,4 +1,6 @@
 import { SOCIAL_LINKS } from "@bondery/helpers";
+import { ExternalLink } from "@bondery/mantine-next";
+import common from "@bondery/translations/locales/en/common.json" with { type: "json" };
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
 };
@@ -28,9 +30,13 @@ export function ChangelogIndex() {
               </li>
               {githubUrl ? (
                 <li>
-                  <a href={githubUrl} rel="noreferrer" target="_blank">
+                  <ExternalLink
+                    href={githubUrl}
+                    newTabLabel={common.a11y.opensInNewTab}
+                    showFavicon={false}
+                  >
                     {docs.Changelog.GitHubRelease}
-                  </a>
+                  </ExternalLink>
                 </li>
               ) : null}
             </ul>
@@ -40,9 +46,13 @@ export function ChangelogIndex() {
       <p>
         {formatMessage(docs.Changelog.EarlierVersions, {
           link: (
-            <a href={`${SOCIAL_LINKS.github}/releases`} rel="noreferrer" target="_blank">
+            <ExternalLink
+              href={`${SOCIAL_LINKS.github}/releases`}
+              newTabLabel={common.a11y.opensInNewTab}
+              showFavicon={false}
+            >
               {docs.Changelog.GitHubReleases}
-            </a>
+            </ExternalLink>
           ),
         })}
       </p>

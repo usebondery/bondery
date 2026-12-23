@@ -23,6 +23,18 @@ function serializeRawRow(row: Record<string, unknown>): DbRow {
   return out;
 }
 
+/**
+ * `notify_on` is an unused column: `notifyOn` is computed at read time (docs/adr/0043). Raw
+ * `SELECT *` would still carry its old value to clients.
+ */
+function serializeSyncRow(table: SyncTableKey, row: Record<string, unknown>): DbRow {
+  const serialized = serializeRawRow(row);
+  if (table === "people_important_dates") {
+    delete serialized["notify_on"];
+  }
+  return serialized;
+}
+
 type SyncChangeLogRow = {
   server_sequence: number;
   change_index: number;
@@ -54,7 +66,7 @@ export async function fetchSyncTableRows(
     SELECT * FROM ${Prisma.raw(table)} WHERE user_id = ${userId}::uuid
   `;
 
-  return rows.map(serializeRawRow);
+  return rows.map((row) => serializeSyncRow(table, row));
 }
 
 export async function fetchSyncTableRow(
@@ -73,7 +85,7 @@ export async function fetchSyncTableRow(
       AND ${Prisma.raw(filter.column)} = ${filter.value}
   `;
 
-  return rows.map(serializeRawRow);
+  return rows.map((row) => serializeSyncRow(table, row));
 }
 
 export async function fetchSyncTableRowsByIds(
@@ -95,7 +107,7 @@ export async function fetchSyncTableRowsByIds(
       AND ${Prisma.raw(filter.column)} IN (${Prisma.join(filter.values)})
   `;
 
-  return rows.map(serializeRawRow);
+  return rows.map((row) => serializeSyncRow(table, row));
 }
 
 export async function fetchSyncChildIds(

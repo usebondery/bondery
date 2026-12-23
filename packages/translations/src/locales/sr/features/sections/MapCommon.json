@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Izvori mapa",
   "AttributionTooltip": "Saradnici na OpenStreetMap-u. Pločice od OpenFreeMap-a.",
+  "ClusterCountAria": "{count} особа на овом месту",
+  "ClusterCountAria_one": "{count} особа на овом месту",
+  "ClusterCountAria_other": "{count} особа на овом месту",
   "Location": "Standort",
   "ZoomControls": "Zumiranje mape",
   "ZoomIn": "Uvećanje",

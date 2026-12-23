@@ -23,15 +23,17 @@ loadTestEnv();
 
 const { createTestApp } = await import("./create-test-app.js");
 const { prisma } = await import("@bondery/db");
-const { resolveApiResourceIdentifier, resolveMcpResourceIdentifier, resolveOAuthIssuerIdentifier } =
-  await import("../lib/auth/index.js");
+const { resolveApiResourceIdentifier, resolveOAuthIssuerIdentifier } = await import(
+  "../lib/auth/index.js"
+);
 const { resolveResourceId, provisionWebappClient, upsertMcpResources } = await import(
   "../lib/bootstrap/provision-oauth-clients.js"
 );
+const { mcpTestClientId } = await import("./cimd-test-client.js");
 const {
   CLIENT_ID,
   CLIENT_SECRET,
-  MCP_TEST_CLIENT_ID,
+  MCP_RESOURCE,
   RESOURCE,
   authorize,
   createNativeSession,
@@ -46,6 +48,9 @@ const {
   refreshToken,
 } = await import("./auth-test-harness.js");
 
+/** Own CIMD id. `auth-mcp-protocol-integration.test.ts` uses `mcpTestClientId("client")`. */
+const AUTH_MCP_CLIENT_ID = mcpTestClientId("auth-integration");
+
 describe("real-database OAuth 2.1 + PKCE protocol", () => {
   let app: FastifyInstance;
   const createdUserIds: string[] = [];
@@ -54,13 +59,13 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     const resourceId = await resolveResourceId();
     await provisionWebappClient(resourceId);
     await upsertMcpResources();
-    await provisionMcpTestClient(MCP_TEST_CLIENT_ID);
+    await provisionMcpTestClient(AUTH_MCP_CLIENT_ID);
     app = await createTestApp();
   });
 
   after(async () => {
     await app.close();
-    await deleteOAuthClientsAndUsers([MCP_TEST_CLIENT_ID], createdUserIds);
+    await deleteOAuthClientsAndUsers([AUTH_MCP_CLIENT_ID], createdUserIds);
   });
 
   async function newSession(): Promise<string> {
@@ -430,7 +435,7 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     const sessionToken = await newSession();
     const { challenge } = generatePkcePair();
 
-    const authorizeResponse = await authorizeMcp(app, sessionToken, MCP_TEST_CLIENT_ID, {
+    const authorizeResponse = await authorizeMcp(app, sessionToken, AUTH_MCP_CLIENT_ID, {
       challenge,
       resource: RESOURCE,
       state: "mcp-rest-denied",
@@ -439,6 +444,35 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
       isAuthorizationDenied(authorizeResponse),
       `an MCP-only client must not authorize the REST resource even if it asks: ${authorizeResponse.headers.location ?? authorizeResponse.body}`,
     );
+  });
+
+  it("lets an MCP client authorize with every scope that discovery advertises", async () => {
+    const { authorizeMcp } = await import("./auth-test-harness.js");
+    const metadata = await app.inject({
+      method: "GET",
+      url: "/.well-known/oauth-authorization-server/auth",
+    });
+    const { scopes_supported: advertised } = metadata.json() as { scopes_supported: string[] };
+    const { challenge } = generatePkcePair();
+    const sessionToken = await newSession();
+
+    const response = await authorizeMcp(app, sessionToken, AUTH_MCP_CLIENT_ID, {
+      challenge,
+      resource: MCP_RESOURCE,
+      scope: advertised.join(" "),
+      state: "mcp-advertised",
+    });
+    assert.equal(response.statusCode, 302, response.body);
+    const location = response.headers.location as string;
+    assert.equal(location.includes("error="), false, `authorize was refused: ${location}`);
+  });
+
+  it("accepts the null that a CIMD refresh stores for an omitted DPoP flag", async () => {
+    const updated = await prisma.oauthClient.update({
+      data: { dpopBoundAccessTokens: null },
+      where: { clientId: AUTH_MCP_CLIENT_ID },
+    });
+    assert.equal(updated.dpopBoundAccessTokens, null);
   });
 
   it("serves RFC 9728 protected-resource metadata for /mcp", async () => {
@@ -453,11 +487,8 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
         resource?: string;
         scopes_supported?: string[];
       };
-      assert.equal(
-        body.resource,
-        resolveMcpResourceIdentifier(),
-        `${path} must advertise the MCP resource`,
-      );
+      assert.equal(body.resource, MCP_RESOURCE, `${path} must advertise the MCP resource`);
+      assert.deepEqual(body.scopes_supported, ["mcp:read", "mcp:write"], path);
       assert.ok(
         Array.isArray(body.authorization_servers) && body.authorization_servers.length === 1,
         `${path} must point at one authorization server`,

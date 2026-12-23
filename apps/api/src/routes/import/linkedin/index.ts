@@ -9,6 +9,7 @@ import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { domainDb } from "../../../domains/_shared/domain-db.js";
 import { commitLinkedInImport } from "../../../domains/import/linkedin.js";
 import { canonicalHandleForPlatform } from "../../../lib/contacts/canonical-handle.js";
+import { loadDefaultPhoneCountryForUser } from "../../../lib/me/default-phone-country.js";
 import { UPLOAD_LIMITS } from "../../../lib/platform/config.js";
 import { domainContextFromRequest } from "../../../lib/platform/domain-context.js";
 import { badRequest } from "../../../lib/platform/errors/http-errors.js";
@@ -59,7 +60,8 @@ export const linkedInImportRoutes: AppRoutePlugin = async (fastify) => {
           });
         }
 
-        const contacts = parseLinkedInCsvUpload(files);
+        const defaultCountry = await loadDefaultPhoneCountryForUser(db, ctx.user.id);
+        const contacts = parseLinkedInCsvUpload(files, defaultCountry);
         const normalizedHandles = Array.from(
           new Set(
             contacts

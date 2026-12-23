@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Hogyan indult el a Bondery?"
+  },
+  "AiClients": {
+    "WorksWith": "Együttműködik"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Add át Claude-nak vagy bármelyik MCP-ügyfélnek a névjegyzékedet.",
+      "Title": "A hálózatod, a mesterséges intelligenciádban"
+    },
+    "KeepInTouch": {
+      "Description": "A születésnapok és évfordulók időben megjelennek a beérkező levelek között.",
+      "Title": "E-mailes emlékeztetők a fontos dátumokról"
+    },
+    "Network": {
+      "Description": "Nézz körül a kapcsolati hálózatodban! Nézd meg, ki van a városban, mielőtt elindulsz!",
+      "Title": "Bárkit megtalálhatsz"
+    },
+    "Sources": {
+      "Description": "Minden forrás egyetlen listába kerül, az ismétlődéseket is beleértve.",
+      "Title": "Mindenki, akivel valaha találkoztál, egy helyen"
+    },
+    "Spreadsheet": {
+      "Description": "A kapcsolataid többet érdemelnek, mint egy táblázat vagy telefonos jegyzetek.",
+      "Title": "Jobb, mint egy táblázat"
+    },
+    "Timeline": {
+      "Description": "Jegyzetek és előzmények minden személyről.",
+      "Title": "Ne felejtsd el az egyes beszélgetéseket!"
+    }
+  },
+  "Contact": {
+    "Discord": "Csevegj velünk a Discordon!",
+    "Reddit": "Írj be a Reddit-oldalunkra!",
+    "Subtitle": "Kérdésed vagy visszajelzésed van? Szívesen segítünk, vagy csak beszélgetünk!",
+    "Title": "Lépj kapcsolatba velünk"
+  },
+  "Cta": {
+    "Button": "Kezdd el kiépíteni a hálózatodat!",
+    "Title": "Készen állsz a hálózatod szervezésére?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Igen. A Bondery minden alapvető funkciójával ingyenes. Prémium verzió is létezik további funkciókkal, de az alapvető személyes PRM-funkciók örökre ingyenesek maradnak.",
+        "Question": "A Bondery használata ingyenes?"
+      },
+      "Private": {
+        "Answer": "A Bondery az adatvédelmet helyezi előtérbe, és nyílt forráskódú. Kapcsolati adataid kezelése során a felhasználói ellenőrzésre és az átláthatóságra helyezzük a hangsúlyt. Soha nem adjuk el adataidat, és nem használjuk fel őket reklámozási célokra.",
+        "Question": "Biztonságban vannak az adataim a Bondery-en?"
+      },
+      "SelfHost": {
+        "Answer": "Igen. A Bondery nyílt forráskódú, és tartalmaz egy Docker Compose-csomagot az önálló üzemeltetéshez. Lásd az önálló üzemeltetésről szóló útmutatót a dokumentációban.",
+        "DocsLinkLabel": "Útmutató az önálló üzemeltetéshez a dokumentációban",
+        "Question": "Saját szerveren is üzemeltethetem a Bondery-t?"
+      },
+      "WhatIs": {
+        "Answer": "A Bondery egy nyílt forráskódú személyes CRM (=PRM) alkalmazás, amely segít nyomon követni a kapcsolataidat, megjegyezni a legfontosabb részleteket, és kapcsolatban maradni a hálózatoddal.",
+        "Question": "Mi az a Bondery?"
+      }
+    },
+    "Title": "GYIK"
+  },
+  "Features": {
+    "Title": "Minden, amire szükséged van az erősebb kötelékek kiépítéséhez"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Cég",
+      "Connect": "Csatlakozz hozzánk!",
+      "Legal": "Jogi információk",
+      "Product": "Termék"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Lépj kapcsolatba velünk",
+      "Docs": "Dokumentáció",
+      "Features": "Funkciók",
+      "Pricing": "Árak",
+      "Privacy": "Adatvédelmi irányelvek",
+      "Roadmap": "Útiterv",
+      "Security": "Biztonság",
+      "Status": "Állapot",
+      "Terms": "Felhasználási feltételek"
+    },
+    "Theme": {
+      "Aria": "Téma",
+      "Dark": "Sötét",
+      "Light": "Világos",
+      "System": "Rendszer"
+    }
+  },
+  "GetStarted": "Kezdés",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Menü bezárása",
+      "CloseNavigationMenu": "Navigációs menü bezárása",
+      "MobileNavigation": "Mobil navigáció",
+      "OpenNavigationMenu": "Navigációs menü megnyitása",
+      "PrimaryNavigation": "Fő navigáció"
+    },
+    "LoginOrSignUp": "Bejelentkezés vagy regisztráció",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Dokumentáció",
+      "Features": "Funkciók",
+      "Pricing": "Árak"
+    },
+    "NavigationTitle": "Navigáció"
+  },
+  "Hero": {
+    "ImageAlt": "A Bondery kezdőlapja interakciós idővonallal, kapcsolattartási statisztikákkal és emlékeztetőkkal",
+    "LearnMore": "További információk",
+    "Subtitle": "A Bondery egy személyes CRM, amely egy helyen gyűjti össze mindazokat, akikkel valaha találkoztál, szinkronban tartja őket, és emlékeztet arra, hogy tartsd velük a kapcsolatot.",
+    "Title": "Erősítsd meg a kapcsolataidat!"
+  },
+  "LanguageSearch": "Keresési nyelv...",
+  "Logo": {
+    "HomepageAriaLabel": "A Bondery honlapja"
+  },
+  "Meta": {
+    "ContactDescription": "Támogatás, visszajelzés és partnerségi megkeresések esetén lépj kapcsolatba a Bondery-csapattal.",
+    "ContactTitle": "Kapcsolat",
+    "HomeImageAlt": "Bondery: Kezelje személyes és szakmai kapcsolatait",
+    "SiteDescription": "A Bondery egy nyílt forráskódú PRM (személyes kapcsolattartó) alkalmazás, amely segít nyomon követni a kapcsolataidat, emlékezni a részletekre és kapcsolatban maradni a hálózatoddal.",
+    "SiteTitle": "Bondery: A nyílt forráskódú személyes CRM a jobb kapcsolatok kiépítéséhez"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Korlátlan kapcsolatok",
+        "History": "Interakciós előzmények",
+        "Reminders": "Születésnapi és dátum-emlékeztetők"
+      },
+      "Name": "Ingyenes",
+      "Price": "0 dollár",
+      "Tagline": "Minden alapvető funkció."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI-asszisztens",
+        "PrioritySupport": "Elsőbbségi támogatás",
+        "SmartSearch": "Intelligens keresés",
+        "WritingCopilot": "Írási segédprogram"
+      },
+      "Name": "Prémium",
+      "Period": "/hónap",
+      "Price": "10 dollár",
+      "Tagline": "Haladó felhasználóknak."
+    },
+    "Title": "Egyszerű árazás"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Az EU-ban tárolva",
+      "OpenSource": "Nyílt forráskódú (AGPL-3.0)",
+      "SelfHostOrExport": "Bármikor saját szerveren tárolható vagy exportálható"
+    },
+    "SelfHostingGuide": "Útmutató az önálló üzemeltetéshez",
+    "Title": "Alapvetően privát. A tiéd marad.",
+    "ViewOnGitHub": "Megtekintés a GitHub-on"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Leraktam az alapokat.",
+        "Role": "Alapító"
+      }
+    },
+    "Title": "Ki fog válaszolni a kérdéseidre?"
+  }
+}

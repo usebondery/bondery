@@ -1,0 +1,54 @@
+---
+title: feature_unavailable
+description: The API returned 404 because this deployment does not offer the feature behind the endpoint. Treat the endpoint as absent and hide the control that calls it.
+last_updated: 2026-12-06
+---
+
+## When this happens
+
+Bondery runs as Bondery Cloud and as a self-hosted install. Some features need an outside
+service, and an operator can turn others off. An endpoint that belongs to such a feature is
+registered in every deployment, and it answers only where the feature works.
+
+This code means the feature is not available here. Either the operator switched it off, or the
+deployment holds no real keys for the outside service it needs. The response says which of the
+two it is on purpose: an operator's configuration is not something a caller may read.
+
+The status is 404 rather than 403 for the same reason. A caller cannot tell "the operator turned
+this off" from "this endpoint never existed".
+
+## What your integration should do
+
+Treat the endpoint as absent and stop calling it for this deployment. Do not retry: the answer
+only changes after the operator edits the environment and restarts the API.
+
+A 404 is never about your session or your permissions, so do not sign the user out and do not
+ask them to log in again.
+
+## What end users should see
+
+Nothing. A feature that is not available is hidden, not shown as broken: no menu item, no tab,
+no button, and no empty state that mentions it. A feature that keeps a reduced form, such as an
+address field with no suggestions, keeps the plain control and drops the enhanced part.
+
+Where a client cannot hide the control in time, show the catalog string
+(`common.errors.api.feature_unavailable`) and keep the user where they are.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `not_found_error` |
+| **HTTP status** | 404 |
+| **code** | `feature_unavailable` |
+| **doc_url** | `/docs/api/errors/feature_unavailable` |
+
+The `message` field names no feature, no reason and no environment variable, so the response
+leaks no deployment configuration. The API `message` field is for developers debugging in logs.
+Product UI must key off `code`. `agent_message` states the same failure plus how to fix the
+call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/platform/require-feature.ts`
+- `packages/helpers/src/features/`

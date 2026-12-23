@@ -3,6 +3,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
+import { ButtonLink } from "@bondery/mantine-next";
 import { Box, Button, Group, Loader, Stack, Text, Title } from "@mantine/core";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -61,6 +62,7 @@ export function UnavailableClient() {
 
   useEffect(() => {
     detachPromise(probeSession());
+    // biome-ignore lint/correctness/useExhaustiveDependencies: React Compiler memoizes this function, which Biome cannot see.
   }, [probeSession]);
 
   useEffect(() => {
@@ -79,6 +81,7 @@ export function UnavailableClient() {
     }, 1000);
 
     return () => clearInterval(countdown);
+    // biome-ignore lint/correctness/useExhaustiveDependencies: React Compiler memoizes this function, which Biome cannot see.
   }, [isNavigating, probeSession, sessionReachable]);
 
   const handleRetry = async () => {
@@ -98,12 +101,16 @@ export function UnavailableClient() {
 
   const isChecking = sessionReachable === null || isRetrying || isNavigating;
   const showPollCountdown = sessionReachable === false && !isChecking;
-  const statusLabel =
-    sessionReachable === true
-      ? t("StatusOnline")
-      : isChecking
-        ? t("StatusChecking")
-        : t("StatusOffline");
+  const resolveStatusLabel = () => {
+    if (sessionReachable === true) {
+      return t("StatusOnline");
+    }
+    if (isChecking) {
+      return t("StatusChecking");
+    }
+    return t("StatusOffline");
+  };
+  const statusLabel = resolveStatusLabel();
 
   const copyStack = (centered: boolean) => (
     <Stack align={centered ? "center" : "flex-start"} gap="sm">
@@ -131,22 +138,9 @@ export function UnavailableClient() {
           >
             {t("Retry")}
           </Button>
-          <Button
-            component="a"
-            data-disabled={isNavigating || undefined}
-            disabled={isNavigating}
-            href={STATUS_URL}
-            onClick={(event) => {
-              if (isNavigating) {
-                event.preventDefault();
-              }
-            }}
-            rel="noopener noreferrer"
-            target="_blank"
-            variant="default"
-          >
+          <ButtonLink href={STATUS_URL} target="_blank" variant="default">
             {t("StatusPageLink")}
-          </Button>
+          </ButtonLink>
         </Group>
       )}
       {showPollCountdown ? (

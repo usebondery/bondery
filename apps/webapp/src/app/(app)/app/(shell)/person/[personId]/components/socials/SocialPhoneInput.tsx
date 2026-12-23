@@ -2,21 +2,11 @@
 
 import { extractUsername, formatWhatsAppNumber } from "@bondery/helpers";
 import { getTelephoneReactMaskExpression, parsePhoneNumber } from "@bondery/helpers/phone";
-import { Group, Input, Select } from "@mantine/core";
-import { cn } from "cn";
+import { Group, Input } from "@mantine/core";
 import type { ClipboardEvent, KeyboardEvent } from "react";
 import { IMaskInput } from "react-imask";
-import {
-  filterTelephonePrefixOptions,
-  findTelephonePrefixSelectOption,
-  TELEPHONE_PREFIX_SELECT_DATA,
-} from "@/lib/phone/telephonePrefixSelect";
-import { nonEmpty } from "@/lib/shared/nonEmpty";
+import { TelephonePrefixPicker } from "@/components/shared/TelephonePrefixPicker";
 import type { SocialFieldKey } from "../../hooks/useSocialFieldEditor";
-
-function flagIconClass(code: string): string {
-  return `fi-${code}`;
-}
 
 function PrefixSelect({
   value,
@@ -27,31 +17,13 @@ function PrefixSelect({
   onChange: (value: string) => void;
   disabled?: boolean;
 }) {
-  const selectedOption = findTelephonePrefixSelectOption(value);
-
   return (
-    <Select
-      data={TELEPHONE_PREFIX_SELECT_DATA}
+    <TelephonePrefixPicker
       disabled={disabled}
-      filter={filterTelephonePrefixOptions}
-      leftSection={
-        <span className={cn("fi", flagIconClass(nonEmpty(selectedOption?.flag) ?? "us"))} />
-      }
-      onChange={(val) => onChange(val || "+1")}
-      renderOption={({ option }) => (
-        <Group gap="xs">
-          <span
-            className={cn(
-              "fi",
-              flagIconClass(nonEmpty(findTelephonePrefixSelectOption(option.value)?.flag) ?? "us"),
-            )}
-          />
-          <span>{option.label}</span>
-        </Group>
-      )}
-      searchable
+      dropdownWidth={280}
+      onChange={onChange}
       size="sm"
-      style={{ width: 100 }}
+      style={{ width: 110 }}
       value={value}
     />
   );

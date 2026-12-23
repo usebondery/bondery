@@ -1,5 +1,5 @@
 /**
- * Generates per-platform namespace hook modules for webapp, mobile, chrome-extension, and bridge.
+ * Generates per-platform namespace hook modules for webapp, mobile, chrome-extension, bridge, and website.
  * Run after i18next-cli types: node scripts/generate-client-i18n-hooks.mjs
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ const manifest = JSON.parse(readFileSync(join(packageRoot, "../manifest.json"), 
 
 generateI18nCatalog();
 
-const PLATFORMS = ["web", "mobile", "extension", "bridge"];
+const PLATFORMS = ["web", "mobile", "extension", "bridge", "website"];
 
 function namespacesForPlatform(platform) {
   return Object.entries(manifest.namespaces)
@@ -69,13 +69,13 @@ function generateClientHookFunction(ns) {
       `export function ${useName}<P extends ${prefixType}>(keyPrefix: P): import("@bondery/translations").TranslateFn<${JSON.stringify(ns)}, P>;`,
       `export function ${useName}(keyPrefix?: ${prefixType}) {`,
       `  return createNamespaceHook(${JSON.stringify(ns)}, keyPrefix);`,
-      `}`,
+      "}",
     );
   } else {
     lines.push(
       `export function ${useName}() {`,
       `  return createNamespaceHook(${JSON.stringify(ns)});`,
-      `}`,
+      "}",
     );
   }
 
@@ -95,13 +95,13 @@ function generateServerHookFunction(ns) {
       `export function ${getName}<P extends ${prefixType}>(keyPrefix: P): Promise<import("@bondery/translations").TranslateFn<${JSON.stringify(ns)}, P>>;`,
       `export async function ${getName}(keyPrefix?: ${prefixType}) {`,
       `  return createServerNamespaceHook(${JSON.stringify(ns)}, keyPrefix);`,
-      `}`,
+      "}",
     );
   } else {
     lines.push(
       `export async function ${getName}() {`,
       `  return createServerNamespaceHook(${JSON.stringify(ns)});`,
-      `}`,
+      "}",
     );
   }
 
@@ -173,6 +173,7 @@ function generateNamespacesUnion() {
     "export type MobileNamespace = (typeof namespacesByPlatform.mobile)[number];",
     "export type ExtensionNamespace = (typeof namespacesByPlatform.extension)[number];",
     "export type BridgeNamespace = (typeof namespacesByPlatform.bridge)[number];",
+    "export type WebsiteNamespace = (typeof namespacesByPlatform.website)[number];",
     "export type Platform = keyof typeof namespacesByPlatform;",
     "",
   ];
@@ -232,5 +233,18 @@ writeFileSync(
     "Bridge",
   ),
 );
+
+// Website
+const websiteGenDir = join(repoRoot, "apps/website/src/lib/i18n/generated");
+mkdirSync(websiteGenDir, { recursive: true });
+writeFileSync(
+  join(websiteGenDir, "hooks.ts"),
+  generateClientHooks(
+    "website",
+    'import { createNamespaceHook } from "../createNamespaceHook";',
+    "Website",
+  ),
+);
+writeFileSync(join(websiteGenDir, "hooks.server.ts"), generateServerHooks("website"));
 
 console.log("generate-client-i18n-hooks: ok");

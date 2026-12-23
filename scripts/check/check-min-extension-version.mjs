@@ -21,9 +21,10 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const PRODUCTION_TAG_RE = /^v(\d+)\.(\d+)\.(\d+)$/;
-const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)$/;
-const MIN_EXTENSION_VERSION_RE = /export const MIN_EXTENSION_VERSION: string = "([^"]*)";/;
+const PRODUCTION_TAG_RE = /^v(?<group1>\d+)\.(?<group2>\d+)\.(?<group3>\d+)$/u;
+const VERSION_RE = /^(?<group1>\d+)\.(?<group2>\d+)\.(?<group3>\d+)$/u;
+const MIN_EXTENSION_VERSION_RE =
+  /export const MIN_EXTENSION_VERSION: string = "(?<group1>[^"]*)";/u;
 
 /**
  * @param {string} version X.Y.Z

@@ -1,5 +1,7 @@
+import type { YEARLESS_DATE_SENTINEL } from "#constants/index.js";
+
 const BONDERY_EXPORT_AVATAR_ENTRY_PATTERN =
-  /^(?:avatars|photos)\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jpg$/i;
+  /^(?:avatars|photos)\/(?<group1>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jpg$/iu;
 export const BONDERY_EXPORT_FORMAT = "bondery-export" as const;
 
 /** ZIP folder for optional contact JPEGs (`avatars/{sourcePersonId}.jpg`). */
@@ -80,6 +82,8 @@ export interface ExportManifest {
   format: BonderyExportFormat;
   includedTypes: BonderyExportDataSchemaType[];
   schemaType: "Manifest";
+  /** Year that the archive uses for a date without a year. Absent in older archives. */
+  yearlessDateYear?: typeof YEARLESS_DATE_SENTINEL | undefined;
 }
 
 export interface ExportFileEnvelope<TSchemaType extends BonderyExportDataSchemaType, TRecord> {

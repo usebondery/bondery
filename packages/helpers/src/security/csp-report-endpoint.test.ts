@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isCspReportEnabled, resolveCspReportEndpoint } from "./csp-report-endpoint.js";
+import { isCspReportEnabled, resolveCspReportEndpoint } from "#security/csp-report-endpoint.js";
 
 const REPORT_PATH = "/security/csp-report";
 

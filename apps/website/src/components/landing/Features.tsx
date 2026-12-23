@@ -1,7 +1,5 @@
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Container } from "@mantine/core";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { FeatureBento } from "./features/FeatureBento";
 import { PrivacyBand } from "./features/PrivacyBand";
 import { SectionHeader } from "./features/SectionHeader";
@@ -10,7 +8,9 @@ import { LANDING_SECTION_IDS } from "./sectionIds";
 /**
  * Landing page features: the feature tiles and the privacy promise.
  */
-export function Features() {
+export async function Features() {
+  const t = await getWebsiteLandingTranslations("Features");
+
   return (
     <section
       aria-labelledby="features-title"
@@ -22,7 +22,7 @@ export function Features() {
     >
       <Container py={{ base: 64, md: 112 }} size="xl">
         <div className="flex flex-col gap-12 md:gap-16">
-          <SectionHeader title={landing.Features.Title} titleId="features-title" />
+          <SectionHeader title={t("Title")} titleId="features-title" />
           <FeatureBento />
           <PrivacyBand />
         </div>

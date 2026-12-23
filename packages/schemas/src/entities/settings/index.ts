@@ -18,7 +18,7 @@ export {
   userIdentitySchema,
   userSettingsResponseSchema,
   userSettingsSchema,
-} from "./schema.js";
+} from "#entities/settings/schema.js";
 export type {
   AuthUser,
   ColorSchemePreference,
@@ -37,4 +37,4 @@ export type {
   UserIdentity,
   UserSettings,
   UserSettingsResponse,
-} from "./types.js";
+} from "#entities/settings/types.js";

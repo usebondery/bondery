@@ -23,8 +23,8 @@ import type { LinkedInHost } from "#linkedin/scrape/transport/types.js";
 import { callVoyager } from "#linkedin/voyagerCall.js";
 
 const ME_PATH = "/voyager/api/me";
-const CHALLENGE_URL_RE = /\/checkpoint\b|\/challenge\b|login-challenge/i;
-const RESTRICTED_URL_RE = /account-restricted|\/restricted\b/i;
+const CHALLENGE_URL_RE = /\/checkpoint\b|\/challenge\b|login-challenge/iu;
+const RESTRICTED_URL_RE = /account-restricted|\/restricted\b/iu;
 
 interface OpFailure {
   error: { code: BridgeProtocolErrorCode; message: string };
@@ -87,6 +87,16 @@ function accountGate(host: LinkedInHost): "challenge" | "restricted" | "signed_o
   return "signed_out";
 }
 
+function publicIdentifierOf(pub: unknown, vanity: unknown): string | null {
+  if (typeof pub === "string") {
+    return pub;
+  }
+  if (typeof vanity === "string") {
+    return vanity;
+  }
+  return null;
+}
+
 function memberFields(record: Record<string, unknown>, kind: MemberFields["kind"]): MemberFields {
   const urn = record["entityUrn"];
   const pub = record["publicIdentifier"];
@@ -98,7 +108,7 @@ function memberFields(record: Record<string, unknown>, kind: MemberFields["kind"
     firstName: typeof firstName === "string" ? firstName : null,
     kind,
     lastName: typeof lastName === "string" ? lastName : null,
-    publicIdentifier: typeof pub === "string" ? pub : typeof vanity === "string" ? vanity : null,
+    publicIdentifier: publicIdentifierOf(pub, vanity),
   };
 }
 

@@ -36,8 +36,9 @@ metadata:
 5. Before a directory submit, UserInfo must return `email` and `email_verified` true. `apps/api/src/test/auth-integration.test.ts` checks `sub` only. Do not claim the email fields are done.
 6. Do not add a profile tool, a ChatGPT UI, or a domain-challenge route in this package work. Record each item as a follow-up.
 7. Do not name the $10 plan in listing copy or in a skill. Do not name the trial in listing copy or in a skill. Policy wording stays in [bondery-legal](../bondery-legal/SKILL.md).
-8. A human runs Portal Submit. A human runs Portal Publish. `pnpm run pack:openai-plugin` writes a gitignored ZIP. Do not commit that ZIP.
+8. A human runs Portal Submit. A human runs Portal Publish. CI builds the ZIP at each production tag `vX.Y.Z` and attaches it to the GitHub release. Never commit that ZIP. `pnpm run pack:openai-plugin` writes the same ZIP to `.temp/` for a local check. Do not submit a ZIP you built by hand.
 9. `llm-plugins/` is not a pnpm workspace. `pnpm-workspace.yaml` lists `apps/*` and `packages/*` only.
+10. OpenAI rejects a root `description` over 1024 characters. The builder and `check:llm-plugins` enforce that limit. `longDescription` keeps its own limit of 4000.
 
 ## Follow-ups
 
@@ -46,7 +47,7 @@ Do not implement these items in the package change.
 - UserInfo `email` and `email_verified` true. The auth integration test checks `sub` only.
 - A profile tool.
 - A ChatGPT UI.
-- A route for the OpenAI domain challenge. The portal need is in [openai-submission.md](references/openai-submission.md).
+- A route for the OpenAI domain challenge. The portal need is in [openai-submission.md](references/openai-submission.md). The portal issues the token after the first ZIP upload. The route must serve a configured token as plain text, and the operator sets that token after the upload.
 
 ## Decision tree
 
@@ -58,7 +59,7 @@ Read the file in the Read column when the task matches.
 | `plugin.config.json` or a manifest field          | [references/source-config.md](references/source-config.md)         |
 | Claude output or the `claude-plugin` branch       | [references/claude.md](references/claude.md)                       |
 | OpenAI package limits or ZIP contents             | [references/openai-package.md](references/openai-package.md)       |
-| Human OpenAI portal submit                        | [references/openai-submission.md](references/openai-submission.md) |
+| Get the ZIP, or the human OpenAI portal submit    | [references/openai-submission.md](references/openai-submission.md) |
 | Skill text, connect copy, or tool hints           | [references/guidelines.md](references/guidelines.md)               |
 | Index of every reference                          | [references/README.md](references/README.md)                       |
 | Privacy, Terms, or a policy claim                 | [bondery-legal](../bondery-legal/SKILL.md)                         |
@@ -80,7 +81,9 @@ Read the file in the Read column when the task matches.
 - [ ] OpenAI skill bodies do not contain the word Claude
 - [ ] Listing copy does not name the $10 plan or the trial
 - [ ] The package has no `clientId`, `clientSecret`, hooks, or `.app.json`
-- [ ] The ZIP from `pnpm run pack:openai-plugin` stays uncommitted
+- [ ] The OpenAI auth block has `authorizationUrl` and `tokenUrl`, and the API drift test passes
+- [ ] The ZIP stays uncommitted. CI attaches it to the production release
+- [ ] The root `description` is at or under 1024 characters
 - [ ] Portal Submit and Portal Publish stay human
 - [ ] No profile tool, ChatGPT UI, or domain-challenge route was added
 - [ ] UserInfo email work is not claimed done

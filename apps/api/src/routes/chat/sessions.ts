@@ -26,6 +26,7 @@ import {
 import { notFound } from "../../lib/platform/errors/http-errors.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { withCreatedResponse, withOkResponse } from "../../lib/platform/openapi/responses.js";
+import { registerFeatureGate } from "../../lib/platform/require-feature.js";
 import { withDomainRoute } from "../../lib/platform/with-domain-route.js";
 import {
   createChatSession,
@@ -40,6 +41,8 @@ export const chatSessionRoutes: AppRoutePlugin = async (fastify) => {
       routeOptions.schema.tags = ["Chat"];
     }
   });
+
+  registerFeatureGate(fastify, "ai-chat");
 
   fastify.get(
     "/",

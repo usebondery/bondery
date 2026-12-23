@@ -13,10 +13,18 @@ import { passkey } from "@better-auth/passkey";
 import { prisma } from "@bondery/db";
 import { detachPromise } from "@bondery/helpers/async";
 import { PLATFORM_ADMIN_ROLE, PLATFORM_USER_ROLE } from "@bondery/helpers/auth/platform-admin";
-import { resolveCookieDomain } from "@bondery/helpers/auth/resolve-cookie-domain";
+import {
+  resolveCookieDomain,
+  resolveCookiePrefix,
+  resolveLastLoginMethodCookieName,
+} from "@bondery/helpers/auth/resolve-cookie-domain";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
-import { generateId } from "@bondery/helpers/ids";
-import { API_KEY_PREFIX, API_KEY_START_DISPLAY_LENGTH } from "@bondery/schemas";
+import {
+  API_KEY_PREFIX,
+  API_KEY_START_DISPLAY_LENGTH,
+  CARDDAV_KEY_PREFIX,
+  CARDDAV_LIMITS,
+} from "@bondery/schemas";
 import { DEFAULT_LOCALE } from "@bondery/schemas/locale/supported-locale";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { betterAuth } from "better-auth/minimal";
@@ -44,6 +52,8 @@ import {
   withPasskeyLastUsedAtField,
 } from "./auth-public.js";
 import { fetchBonderyClientMetadataResource } from "./cimd-metadata-fetch.js";
+import { isCrossOriginJwksUriAllowed } from "./cross-origin-jwks.js";
+import { lockUserImage } from "./lock-user-image.js";
 import { MAGIC_LINK_BA_RATE_LIMIT, MAGIC_LINK_EXPIRES_IN_SECONDS } from "./magic-link-constants.js";
 import { resolveNewUserDisplayName } from "./new-user-name.js";
 import { oauthSocialProviders } from "./oauth-provider-config.js";
@@ -68,6 +78,7 @@ import { touchPasskeyLastUsed } from "./touch-passkey-last-used.js";
 export function createBonderyAuth() {
   const betterAuthSecrets = resolveBetterAuthSecrets();
   const crossSubdomainCookieDomain = resolveCookieDomain(process.env["BONDERY_PUBLIC_WEBAPP_URL"]);
+  const cookiePrefix = resolveCookiePrefix(process.env["BONDERY_PUBLIC_WEBAPP_URL"]);
   const webAuthnRpConfig = resolveWebAuthnRpConfig();
 
   return betterAuth({
@@ -89,6 +100,10 @@ export function createBonderyAuth() {
       },
     },
     advanced: {
+      // A subdomain deployment (beta) must not share cookie names with its parent (production):
+      // the browser sends the parent's `Domain=usebondery.com` cookie to the subdomain too, and
+      // the API would read the wrong session. The apex deployment keeps the default prefix.
+      ...(cookiePrefix && { cookiePrefix }),
       useSecureCookies: resolveUseSecureCookies(),
       ...(crossSubdomainCookieDomain && {
         crossSubDomainCookies: {
@@ -96,9 +111,12 @@ export function createBonderyAuth() {
           enabled: true,
         },
       }),
-      // Preserve Postgres uuid columns already referenced by every app table.
+      // Every Better Auth table has a Postgres uuid key. The named strategy, not a function, also
+      // formats the ids that Better Auth derives from a hash (the single-use `jti` of a signed
+      // token request). With a function those ids are base64url and Postgres refuses them. New rows
+      // get their UUIDv7 from the `@bondery/db` client (`inject-create-ids.ts`).
       database: {
-        generateId: () => generateId(),
+        generateId: "uuid",
         joins: true,
       },
     },
@@ -230,6 +248,10 @@ export function createBonderyAuth() {
         translations: authTranslations,
       }),
       mcp({
+        // Discovery (RFC 8414 and RFC 9728) lists only what a third-party client can get. MCP
+        // clients ask for every listed scope, and `api:access` ends their sign-in with
+        // `invalid_scope`. First-party apps send their scopes without reading discovery.
+        advertisedMetadata: { scopes_supported: [...MCP_OAUTH_SCOPES] },
         // MCP assistants use CIMD only (`cimd()`). RFC 7591 DCR is off.
         // Registration allowlists stay MCP-only — never REST `api:access`.
         allowDynamicClientRegistration: false,
@@ -274,10 +296,8 @@ export function createBonderyAuth() {
             name: "Bondery MCP",
           })),
         ],
-        // RFC 8414 advertises the union. Per-resource allowedScopes still
-        // gate tokens. RFC 9728 PRM from mcp() lists plugin-level scopes
-        // minus OIDC (so `api:access` may appear next to mcp:* — that is
-        // discovery metadata, not a token leak).
+        // Every scope this server can issue. Per-resource allowedScopes gate
+        // tokens, and `advertisedMetadata` above decides what discovery lists.
         scopes: [...OAUTH_PROVIDER_SCOPES, MCP_READ_SCOPE, MCP_WRITE_SCOPE],
         // Path buckets are separate from the global limiter above. Inject
         // tests share one client IP and one Redis, so the default token
@@ -296,23 +316,47 @@ export function createBonderyAuth() {
       }),
       cimd({
         fetchClientMetadataResource: fetchBonderyClientMetadataResource,
+        isCrossOriginJwksUriAllowed,
         metadataProfile: "mcp-2026-07-28",
+        // Known assistants keep working through a short outage at their host. The plugin applies
+        // the same limit to their cached signing keys (`jwksStaleIfError`).
+        metadataStaleIfError: "6h",
       }),
-      apiKey({
-        defaultPrefix: API_KEY_PREFIX,
-        enableSessionForAPIKeys: false,
-        maximumNameLength: 100,
-        permissions: {
-          defaultPermissions: { api: ["read"] },
+      // Two configurations share the `apikey` table. `configId` keeps them apart: REST keys
+      // (`default`) never verify on the DAV shell and DAV keys (`carddav`) never verify on REST.
+      // Every verify call names its `configId`, because the plugin falls back to `default` for
+      // a missing or unknown one.
+      apiKey([
+        {
+          configId: "default",
+          defaultPrefix: API_KEY_PREFIX,
+          enableSessionForAPIKeys: false,
+          maximumNameLength: 100,
+          permissions: {
+            defaultPermissions: { api: ["read"] },
+          },
+          rateLimit: { enabled: false },
+          references: "user",
+          requireName: true,
+          startingCharactersConfig: {
+            charactersLength: API_KEY_START_DISPLAY_LENGTH,
+            shouldStore: true,
+          },
         },
-        rateLimit: { enabled: false },
-        references: "user",
-        requireName: true,
-        startingCharactersConfig: {
-          charactersLength: API_KEY_START_DISPLAY_LENGTH,
-          shouldStore: true,
+        {
+          configId: "carddav",
+          defaultPrefix: CARDDAV_KEY_PREFIX,
+          enableSessionForAPIKeys: false,
+          maximumNameLength: CARDDAV_LIMITS.deviceNameMaxLength,
+          rateLimit: { enabled: false },
+          references: "user",
+          requireName: true,
+          startingCharactersConfig: {
+            charactersLength: 16,
+            shouldStore: true,
+          },
         },
-      }),
+      ]),
       withPasskeyLastUsedAtField(
         passkey({
           authentication: {
@@ -329,6 +373,7 @@ export function createBonderyAuth() {
         }),
       ),
       passkeyLimit(),
+      lockUserImage(),
       magicLink({
         disableSignUp: false,
         expiresIn: MAGIC_LINK_EXPIRES_IN_SECONDS,
@@ -338,6 +383,8 @@ export function createBonderyAuth() {
       }),
       reviewerMagicLinkRedirect(),
       lastLoginMethod({
+        // Scoped like the session cookie, so production and beta do not overwrite each other.
+        cookieName: resolveLastLoginMethodCookieName(process.env["BONDERY_PUBLIC_WEBAPP_URL"]),
         // Better Auth 1.7.1 already maps `/magic-link/verify` → `"magic-link"`.
         storeInDatabase: false,
       }),

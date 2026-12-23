@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   enrichContactRequestSchema,
   instagramImportCommitRequestSchema,
@@ -17,11 +16,15 @@ import type {
   redirectResponseSchema,
   scrapedEducationEntrySchema,
   scrapedWorkHistoryEntrySchema,
+  thunderbirdImportCommitRequestSchema,
+  thunderbirdParseResponseSchema,
+  vcardDialectSchema,
   vcardImportCommitRequestSchema,
   vcardImportCommitResponseSchema,
   vcardParseResponseSchema,
   vcardPreparedContactSchema,
-} from "./schema.js";
+  vcardSourceIdSchema,
+} from "#entities/import/schema.js";
 import type {
   EnrichContactRequest,
   InstagramImportCommitRequest,
@@ -39,11 +42,16 @@ import type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  ThunderbirdImportCommitRequest,
+  ThunderbirdParseResponse,
+  VCardDialect,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
-} from "./types.js";
+} from "#entities/import/types.js";
+import type { VCardSourceId } from "#entities/import/vcard-source.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ScrapedWorkHistoryEntry = Assert<
   IsEqual<ScrapedWorkHistoryEntry, z.infer<typeof scrapedWorkHistoryEntrySchema>>
@@ -96,11 +104,19 @@ export type _InstagramImportCommitResponse = Assert<
 export type _VCardPreparedContact = Assert<
   IsEqual<VCardPreparedContact, z.infer<typeof vcardPreparedContactSchema>>
 >;
+export type _VCardSourceId = Assert<IsEqual<VCardSourceId, z.infer<typeof vcardSourceIdSchema>>>;
+export type _VCardDialect = Assert<IsEqual<VCardDialect, z.infer<typeof vcardDialectSchema>>>;
 export type _VCardParseResponse = Assert<
   IsEqual<VCardParseResponse, z.infer<typeof vcardParseResponseSchema>>
 >;
+export type _ThunderbirdParseResponse = Assert<
+  IsEqual<ThunderbirdParseResponse, z.infer<typeof thunderbirdParseResponseSchema>>
+>;
 export type _VCardImportCommitRequest = Assert<
   IsEqual<VCardImportCommitRequest, z.infer<typeof vcardImportCommitRequestSchema>>
+>;
+export type _ThunderbirdImportCommitRequest = Assert<
+  IsEqual<ThunderbirdImportCommitRequest, z.infer<typeof thunderbirdImportCommitRequestSchema>>
 >;
 export type _VCardImportCommitResponse = Assert<
   IsEqual<VCardImportCommitResponse, z.infer<typeof vcardImportCommitResponseSchema>>

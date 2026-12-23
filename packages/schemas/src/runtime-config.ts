@@ -1,7 +1,8 @@
 import { z } from "zod";
-import type { WebappRuntimeConfig } from "./runtime-config.types.js";
+import { featureAvailabilityListSchema } from "#features/schema.js";
+import type { WebappRuntimeConfig } from "#runtime-config.types.js";
 
-export type { WebappRuntimeConfig };
+export type { WebappRuntimeConfig } from "#runtime-config.types.js";
 
 /**
  * Public runtime configuration for the webapp.
@@ -12,6 +13,7 @@ export type { WebappRuntimeConfig };
 export const webappRuntimeConfigSchema = z
   .object({
     apiBaseUrl: z.string().url(),
+    features: featureAvailabilityListSchema,
     gitSha: z.string().min(1).optional(),
     posthogHost: z.string().url().optional(),
     posthogKey: z.string().min(1).optional(),

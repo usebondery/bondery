@@ -72,5 +72,6 @@ Return the failure to the agent that caused it, in a form it can act on:
 - State the fix, not the rule.
 - Give the command to confirm the fix.
 
-`check:changed` already trims each failure to its last 40 lines, and the Claude Code Stop hook
-returns the whole summary, so the agent can fix and re-run in one turn.
+`check:changed` already trims each failure to its last 40 lines. Claude Code and Cursor Stop
+hooks both run `scripts/check/agent-stop-hook.mjs` and return that summary, so the agent can
+fix and re-run in one turn. Edit hook config in `.agents/hooks/hooks.json`, then `pnpm run agents:sync`.

@@ -5,6 +5,12 @@ inputs:
   env-slug:
     description: Infisical environment slug (development, staging, or production)
     required: true
+  secret-path:
+    description: >-
+      Infisical folder to fetch (not recursive). A folder keeps a job's environment to the keys it
+      needs, for example `/turbo-remote-cache`.
+    required: false
+    default: /
 
 runs:
   using: composite
@@ -17,3 +23,4 @@ runs:
         project-slug: bondery-secrets
         env-slug: ${{ inputs.env-slug }}
         domain: https://eu.infisical.com
+        secret-path: ${{ inputs.secret-path }}

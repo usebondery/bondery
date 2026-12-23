@@ -14,7 +14,7 @@ export {
   removeGroupMembersRequestSchema,
   removeGroupMembersResponseSchema,
   updateGroupSchema,
-} from "./schema.js";
+} from "#entities/group/schema.js";
 export type {
   AddContactsToGroupRequest,
   AddContactsToGroupResponse,
@@ -31,4 +31,4 @@ export type {
   RemoveGroupMembersRequest,
   RemoveGroupMembersResponse,
   UpdateGroupInput,
-} from "./types.js";
+} from "#entities/group/types.js";

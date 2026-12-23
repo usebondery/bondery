@@ -22,8 +22,16 @@ describe("applyTransportErrorPolicy", () => {
 });
 
 describe("applyTransportResponsePolicy", () => {
-  it("does not throw on hop-down statuses", () => {
-    assert.doesNotThrow(() => applyTransportResponsePolicy(new Response(null, { status: 503 })));
-    assert.doesNotThrow(() => applyTransportResponsePolicy(new Response(null, { status: 502 })));
+  it("does not reject on hop-down statuses", async () => {
+    await assert.doesNotReject(applyTransportResponsePolicy(new Response(null, { status: 503 })));
+    await assert.doesNotReject(applyTransportResponsePolicy(new Response(null, { status: 502 })));
+  });
+
+  it("leaves the response body readable", async () => {
+    const response = new Response('{"error":{"code":"upstream_provider_error"}}', { status: 502 });
+
+    await applyTransportResponsePolicy(response);
+
+    assert.equal(await response.text(), '{"error":{"code":"upstream_provider_error"}}');
   });
 });

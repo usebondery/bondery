@@ -18,5 +18,5 @@ export {
   updatedAtSchema,
   userIdSchema,
   withCountAndPreviewSchema,
-} from "./schema.js";
-export type { PaginationMeta } from "./types.js";
+} from "#entities/_shared/schema.js";
+export type { PaginationMeta } from "#entities/_shared/types.js";

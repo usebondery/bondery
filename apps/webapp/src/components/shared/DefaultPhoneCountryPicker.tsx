@@ -7,12 +7,11 @@ import {
   localizeTelephonePrefixLabel,
   TELEPHONE_PREFIX_OPTIONS,
 } from "@bondery/helpers/phone";
+import { SearchableComboboxPicker, SearchableComboboxPickerOption } from "@bondery/mantine-next";
 import { intlTagForLocale } from "@bondery/schemas/locale";
 import { IconPhone } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { SearchableComboboxPickerOption } from "@/components/shared/SearchableComboboxItem";
-import { SearchableComboboxPicker } from "@/components/shared/SearchableComboboxPicker";
-import { useCurrentLocale } from "@/components/shell/UserLocaleProvider";
+import { useCurrentLocale } from "@/components/shell/localeProvider";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 
 interface DefaultPhoneCountryPickerProps {

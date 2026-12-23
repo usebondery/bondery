@@ -1,0 +1,90 @@
+.searchableComboboxOptionsScroll {
+  --combobox-padding: calc(0.25rem * var(--mantine-scale));
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.searchableComboboxOptionsScroll .mantine-ScrollArea-viewport,
+.searchableComboboxOptionsScroll .mantine-ScrollArea-content {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.searchableComboboxOptionsScroll .mantine-ScrollArea-content {
+  display: block;
+}
+
+.searchableComboboxOptionsScroll .mantine-Combobox-option {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+/*
+  Every filled row uses the primary color: hover, keyboard-active, and selected.
+  Text inside must follow, otherwise the dimmed bracket text and the trailing
+  clock stay gray on a purple fill. Mirrors the people-picker rule above.
+*/
+.searchableComboboxOptionsScroll
+  .mantine-Combobox-option:is(
+    :hover,
+    :focus-visible,
+    [data-combobox-selected],
+    [data-combobox-active]
+  ) {
+  --searchable-combobox-muted: var(--mantine-color-white);
+}
+
+.searchableComboboxOptionsScroll
+  .mantine-Combobox-option:is(
+    :hover,
+    :focus-visible,
+    [data-combobox-selected],
+    [data-combobox-active]
+  )
+  :is(.mantine-Text-root, span) {
+  color: var(--mantine-color-white);
+}
+
+/* Opacity carries the muted look on a filled row instead of a gray color. */
+.searchableComboboxOptionsScroll
+  .mantine-Combobox-option:is(
+    :hover,
+    :focus-visible,
+    [data-combobox-selected],
+    [data-combobox-active]
+  )
+  [data-muted="true"] {
+  color: var(--mantine-color-white);
+  opacity: 0.85;
+}
+
+/*
+  Muted text (supporting lines, descriptions, trailing values) resolves through a variable so it
+  can flip to white on filled rows. A Mantine `c="dimmed"` prop would win over the stylesheet, so
+  these elements must not use it.
+*/
+.searchableComboboxMuted {
+  color: var(--searchable-combobox-muted, var(--mantine-color-dimmed));
+}
+
+/* Flush search, options, and scrollbar to the dropdown end edge (Mantine Select pattern). */
+.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) {
+  padding-inline-end: 0;
+}
+
+.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) .mantine-Combobox-search {
+  padding-inline-end: 0;
+  margin-inline-end: 0;
+}
+
+.mantine-Combobox-dropdown:has(.searchableComboboxOptionsScroll) .mantine-Combobox-options {
+  inline-size: 100%;
+  padding-inline-end: 0;
+}

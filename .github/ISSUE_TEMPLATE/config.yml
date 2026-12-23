@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://usebondery.com/security
+    about: Report a vulnerability in private. Do not open a public issue.
+  - name: Ask a question
+    url: mailto:team@usebondery.com
+    about: A question that is not a bug or a feature request.
+  - name: Documentation
+    url: https://usebondery.com/docs
+    about: Product and self-host docs.

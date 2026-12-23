@@ -1,21 +1,17 @@
 "use client";
 
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
 import { Avatar } from "@mantine/core";
 import { IconCalendarEvent, IconMessageCircle, IconPhone } from "@tabler/icons-react";
 import { motion } from "motion/react";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 
 /** Sample contact for the encryption demo. Name and phone are fixture data. */
-const DEMO_PERSON = {
-  birthday: visuals.Encryption.Birthday,
-  name: "Sarah Jenkins",
-  note: visuals.Encryption.Note,
-  phone: "+1 (555) 123-4567",
-} as const;
+const DEMO_NAME = "Sarah Jenkins";
+const DEMO_PHONE = "+1 (555) 123-4567";
 
 export function PersonEncryptionAnimation() {
+  const t = useWebsiteLandingVisualsTranslations("Encryption");
+
   return (
     <div
       className="border-line bg-surface-demo relative mx-auto w-full max-w-125 overflow-hidden rounded-2xl border p-8 shadow-xl"
@@ -40,32 +36,24 @@ export function PersonEncryptionAnimation() {
               style={{ boxShadow: "var(--mantine-shadow-md)" }}
             />
           </motion.div>
-
-          <div className="text-heading text-center text-xl font-bold sm:text-2xl">
-            {DEMO_PERSON.name}
+          <div className="text-center">
+            <p className="m-0 text-base font-semibold sm:text-lg">{DEMO_NAME}</p>
+            <p className="text-dimmed m-0 mt-1 text-sm">{DEMO_PHONE}</p>
           </div>
         </div>
 
-        <div className="space-y-3 pt-4">
-          <div className="flex items-center gap-3">
-            <div className="bg-phone-soft text-phone rounded-lg p-2">
-              <IconPhone size={18} />
-            </div>
-            <div className="text-demo-text text-sm font-medium">{DEMO_PERSON.phone}</div>
+        <div className="mt-4 flex flex-col gap-3">
+          <div className="flex items-center gap-2 text-sm">
+            <IconCalendarEvent color="var(--mantine-color-dimmed)" size={18} stroke={1.5} />
+            <span>{t("Birthday")}</span>
           </div>
-
-          <div className="flex items-center gap-3">
-            <div className="bg-date-soft text-date rounded-lg p-2">
-              <IconCalendarEvent size={18} />
-            </div>
-            <div className="text-demo-text text-sm font-medium">{DEMO_PERSON.birthday}</div>
+          <div className="flex items-center gap-2 text-sm">
+            <IconPhone color="var(--mantine-color-dimmed)" size={18} stroke={1.5} />
+            <span>{DEMO_PHONE}</span>
           </div>
-
-          <div className="flex items-center gap-3">
-            <div className="bg-note-soft text-note rounded-lg p-2">
-              <IconMessageCircle size={18} />
-            </div>
-            <div className="text-demo-text text-sm font-medium">{DEMO_PERSON.note}</div>
+          <div className="flex items-start gap-2 text-sm">
+            <IconMessageCircle color="var(--mantine-color-dimmed)" size={18} stroke={1.5} />
+            <span className="text-dimmed">{t("Note")}</span>
           </div>
         </div>
       </div>

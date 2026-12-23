@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { isApiUnavailableError, isApiUnavailableResponseStatus } from "@/lib/api/availability";
 import { handleServerUnauthorizedSession } from "@/lib/auth/handleServerUnauthorizedSession";
 import { getRequestReturnPathForLogin, parseReturnIntent } from "@/lib/auth/returnIntent";
-import { isUnauthorizedApiError, isUnauthorizedResponseStatus } from "@/lib/auth/unauthorized";
+import { isSessionExpiredApiError, isSessionExpiredResponse } from "@/lib/auth/unauthorized";
 import { redirectRoute } from "@/lib/navigation/redirect/route";
 import { routeAssert } from "@/lib/navigation/route/assert";
 
@@ -54,7 +54,7 @@ async function applyUnavailablePolicy(error: unknown): Promise<never> {
 
 /** Apply global session/outage policy for thrown transport errors (server RSC). */
 export async function applyServerTransportErrorPolicy(error: unknown): Promise<never> {
-  if (isUnauthorizedApiError(error)) {
+  if (isSessionExpiredApiError(error)) {
     return applyUnauthorizedPolicy(error);
   }
 
@@ -67,7 +67,7 @@ export async function applyServerTransportErrorPolicy(error: unknown): Promise<n
 
 /** Apply global session/outage policy for raw fetch Response objects (server RSC). */
 export async function applyServerTransportResponsePolicy(response: Response): Promise<void> {
-  if (isUnauthorizedResponseStatus(response.status)) {
+  if (await isSessionExpiredResponse(response)) {
     await applyUnauthorizedPolicy();
     return;
   }

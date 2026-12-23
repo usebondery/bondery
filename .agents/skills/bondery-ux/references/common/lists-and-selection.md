@@ -49,6 +49,17 @@ When rows are selectable:
 
 ---
 
+## Add action in the section header
+
+When a titled section lists resources the user can add to — Passkeys, CardDAV devices, API keys — the **add button sits on the title's level, right-aligned**, never at the bottom of the list.
+
+- The button stays in one place and visible without scrolling, however long the list grows.
+- Render the section header even when the list is empty, so a new account can add the first item.
+- On webapp this is a `Group justify="space-between"` with the title on the left and the button on the right — see `PasskeysBlock` and `CardDavDevicesList`.
+- A `Tooltip` around a disabled add button must wrap a shrink-wrapped element (`span`/`Box`) inside that `Group`. Do not leave the wrapper as a direct child of a vertical `Stack`: it stretches to full width and the tooltip fires beside the button, not on it.
+
+---
+
 ## Bulk actions
 
 - Show **selected count** in the bulk bar.

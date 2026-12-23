@@ -19,5 +19,6 @@ Blog post is optional. Changelog entry is still required on `main` per `bondery-
 ## Post-release checklist
 
 - [ ] Login + one authenticated mutation verified on production
+- [ ] OpenAI plugin ZIP is attached to the GitHub release (job `release_openai_plugin`). Read its job summary. Submit it in the OpenAI portal by hand only when plugin content changed or the portal needs it
 - [ ] Blog published (monthly releases)
 - [ ] Community channels updated if applicable

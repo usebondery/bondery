@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Источники карты",
   "AttributionTooltip": "Участники OpenStreetMap. Тайлы от OpenFreeMap.",
+  "ClusterCountAria": "{count} души на това място",
+  "ClusterCountAria_one": "{count} човек на това място",
+  "ClusterCountAria_other": "{count} души на това място",
   "Location": "Местоположение",
   "ZoomControls": "Масштаб карты",
   "ZoomIn": "Приблизить",

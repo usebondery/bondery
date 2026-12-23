@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Hoe Bondery is ontstaan"
+  },
+  "AiClients": {
+    "WorksWith": "Werkt met"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Geef Claude of een andere MCP-klant je adresboek.",
+      "Title": "Jouw netwerk, in jouw AI"
+    },
+    "KeepInTouch": {
+      "Description": "Verjaardagen en jubilea worden ruim van tevoren naar je inbox gestuurd.",
+      "Title": "E-mailherinneringen voor belangrijke data"
+    },
+    "Network": {
+      "Description": "Doorzoek je netwerk. Kijk wie er in een stad is voordat je erheen gaat.",
+      "Title": "Zoek iemand"
+    },
+    "Sources": {
+      "Description": "Alle bronnen worden samengevoegd tot één lijst, inclusief duplicaten.",
+      "Title": "Alle mensen die je hebt ontmoet op één plek"
+    },
+    "Spreadsheet": {
+      "Description": "Je contacten verdienen meer dan een spreadsheet of aantekeningen op je telefoon.",
+      "Title": "Beter dan een spreadsheet"
+    },
+    "Timeline": {
+      "Description": "Aantekeningen en achtergrondinformatie over elke persoon.",
+      "Title": "Onthoud elk gesprek"
+    }
+  },
+  "Contact": {
+    "Discord": "Chat met ons op Discord",
+    "Reddit": "Plaats een bericht op onze Reddit",
+    "Subtitle": "Heb je vragen of feedback? We staan klaar om je te helpen of gewoon even te kletsen!",
+    "Title": "Neem contact met ons op"
+  },
+  "Cta": {
+    "Button": "Begin met het opbouwen van je netwerk",
+    "Title": "Klaar om je netwerk te organiseren?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Ja. Bondery is gratis en bevat alle basisfuncties. Er is een premiumversie met extra functies, maar de basisfunctionaliteit voor persoonlijke PRM blijft voor altijd gratis.",
+        "Question": "Is Bondery gratis te gebruiken?"
+      },
+      "Private": {
+        "Answer": "Bondery stelt privacy voorop en is open source. Je relatiegegevens worden verwerkt met de nadruk op gebruikerscontrole en transparantie. We zullen je gegevens nooit verkopen of gebruiken voor reclamedoeleinden.",
+        "Question": "Zijn mijn gegevens privé bij Bondery?"
+      },
+      "SelfHost": {
+        "Answer": "Ja. Bondery is open source en wordt geleverd met een Docker Compose-stack voor zelfhosting. Zie de handleiding voor zelfhosting in de documentatie.",
+        "DocsLinkLabel": "handleiding voor zelfhosting in de documentatie",
+        "Question": "Kan ik Bondery zelf hosten?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery is een open-source persoonlijk CRM (= PRM) waarmee je relaties kunt bijhouden, belangrijke details kunt onthouden en in contact kunt blijven met je netwerk.",
+        "Question": "Wat is Bondery?"
+      }
+    },
+    "Title": "Veelgestelde vragen"
+  },
+  "Features": {
+    "Title": "Alles wat je nodig hebt om sterkere banden te smeden"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Bedrijf",
+      "Connect": "Neem contact met ons op",
+      "Legal": "Juridisch",
+      "Product": "Product"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Neem contact met ons op",
+      "Docs": "Documentatie",
+      "Features": "Functies",
+      "Pricing": "Prijzen",
+      "Privacy": "Privacybeleid",
+      "Roadmap": "Roadmap",
+      "Security": "Beveiliging",
+      "Status": "Status",
+      "Terms": "Gebruiksvoorwaarden"
+    },
+    "Theme": {
+      "Aria": "Thema",
+      "Dark": "Donker",
+      "Light": "Licht",
+      "System": "Systeem"
+    }
+  },
+  "GetStarted": "Aan de slag",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Menu sluiten",
+      "CloseNavigationMenu": "Navigatiemenu sluiten",
+      "MobileNavigation": "Mobiele navigatie",
+      "OpenNavigationMenu": "Navigatiemenu openen",
+      "PrimaryNavigation": "Hoofdnavigatie"
+    },
+    "LoginOrSignUp": "Inloggen of aanmelden",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Documentatie",
+      "Features": "Functies",
+      "Pricing": "Prijzen"
+    },
+    "NavigationTitle": "Navigatie"
+  },
+  "Hero": {
+    "ImageAlt": "Bondery-startpagina met tijdlijn van interacties, contactstatistieken en herinneringen",
+    "LearnMore": "Meer informatie",
+    "Subtitle": "Bondery is een persoonlijk CRM-systeem dat iedereen die je ooit hebt ontmoet op één plek samenbrengt, de gegevens synchroon houdt en je eraan herinnert om contact te houden.",
+    "Title": "Sterkere banden smeden"
+  },
+  "LanguageSearch": "Zoektaal...",
+  "Logo": {
+    "HomepageAriaLabel": "Bondery-startpagina"
+  },
+  "Meta": {
+    "ContactDescription": "Neem contact op met het Bondery-team voor ondersteuning, feedback en vragen over samenwerkingsverbanden.",
+    "ContactTitle": "Contact",
+    "HomeImageAlt": "Bondery: Beheer je persoonlijke en professionele relaties",
+    "SiteDescription": "Bondery is een open-source PRM (Personal Relationship Manager) waarmee je relaties kunt bijhouden, details kunt onthouden en contact kunt houden met je netwerk.",
+    "SiteTitle": "Bondery: het open-source CRM-systeem voor het opbouwen van betere banden"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Onbeperkt aantal contacten",
+        "History": "Interactiegeschiedenis",
+        "Reminders": "Herinneringen voor verjaardagen en data"
+      },
+      "Name": "Gratis",
+      "Price": "$0",
+      "Tagline": "Alle kernfuncties."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI-assistent",
+        "PrioritySupport": "Prioritaire ondersteuning",
+        "SmartSearch": "Slim zoeken",
+        "WritingCopilot": "Schrijfcopiloot"
+      },
+      "Name": "Premium",
+      "Period": "/maand",
+      "Price": "$10",
+      "Tagline": "Voor gevorderde gebruikers."
+    },
+    "Title": "Eenvoudige prijsstelling"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Gehost in de EU",
+      "OpenSource": "Open source (AGPL-3.0)",
+      "SelfHostOrExport": "Zelf hosten of op elk moment exporteren"
+    },
+    "SelfHostingGuide": "Handleiding voor zelfhosting",
+    "Title": "Van nature privé. Alleen voor jou.",
+    "ViewOnGitHub": "Bekijk op GitHub"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "De basis gelegd.",
+        "Role": "Oprichter"
+      }
+    },
+    "Title": "Wie beantwoordt je vragen?"
+  }
+}

@@ -18,6 +18,7 @@
  * (`packages/helpers/src/env/manifest.ts`). Add a key there before reading it
  * here.
  */
+import type { CspReportEnv } from "@bondery/helpers/security";
 
 /** Trim the value, and treat an empty value as unset. */
 function normalize(value: string | undefined): string | undefined {
@@ -63,9 +64,13 @@ export function getPlausibleHost(): string | undefined {
   return normalize(process.env["BONDERY_PUBLIC_PLAUSIBLE_HOST"]);
 }
 
-/** CSP report flag (`BONDERY_PUBLIC_CSP_REPORT_ENABLED`), passed through unparsed. */
-export function getCspReportEnabled(): string | undefined {
-  return normalize(process.env["BONDERY_PUBLIC_CSP_REPORT_ENABLED"]);
+/**
+ * The environment the CSP report endpoint resolves from. The API URL is read through `getApiUrl`
+ * and the rest passes through whole, because the `csp-reports` registry entry owns its switch and
+ * no other module reads that key by name.
+ */
+export function getCspReportEnv(): CspReportEnv {
+  return { ...process.env, BONDERY_PUBLIC_API_URL: getApiUrl() };
 }
 
 /** Apple Team ID for `apple-app-site-association`. The route returns 404 when unset. */
@@ -76,11 +81,6 @@ export function getIosAppTeamId(): string | undefined {
 /** Android SHA-256 fingerprints for `assetlinks.json`. The route returns 404 when unset. */
 export function getAndroidCertFingerprints(): string | undefined {
   return normalize(process.env["BONDERY_PUBLIC_ANDROID_SHA256_CERT_FINGERPRINTS"]);
-}
-
-/** Current runtime (`NEXT_RUNTIME`): `nodejs` or `edge`. Used by instrumentation only. */
-export function getNextRuntime(): string | undefined {
-  return normalize(process.env["NEXT_RUNTIME"]);
 }
 
 /** True in `next dev` (`NODE_ENV=development`). */

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isVersionBelow } from "../version/version-utils.js";
-import { MIN_BRIDGE_VERSION } from "./paths.js";
+import { MIN_BRIDGE_VERSION } from "#globals/paths.js";
+import { isVersionBelow } from "#version/version-utils.js";
 
-const SEMVER_PATTERN = /^\d+\.\d+\.\d+$/;
+const SEMVER_PATTERN = /^\d+\.\d+\.\d+$/u;
 
 describe("min bridge version", () => {
   it("is a 3-part semver the existing version comparator can order", () => {

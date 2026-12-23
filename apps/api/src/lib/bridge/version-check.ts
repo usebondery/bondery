@@ -8,7 +8,7 @@ import { buildAgentMessage, getErrorDocUrl } from "@bondery/schemas/errors";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { URLS } from "../platform/config.js";
 
-const TRAILING_SLASH_PATTERN = /\/$/;
+const TRAILING_SLASH_PATTERN = /\/$/u;
 const BRIDGE_VERSION_HEADER = "x-bondery-bridge-version";
 
 function websiteBaseUrl(): string {

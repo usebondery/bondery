@@ -1,6 +1,6 @@
 ---
 title: import_vcard_failed
-description: "The vCard import failed. Confirm the `.vcf` file is UTF-8, is under the upload limit, and contains at least one contact, then retry the parse."
+description: "The vCard import failed. Confirm the file is a `.vcf` or an Outlook `.csv`, is under the upload limit, and has at least one contact, then retry the parse."
 last_updated: 2026-07-28
 ---
 
@@ -30,3 +30,4 @@ The API `message` field is for developers debugging in logs. Product UI must key
 ## Source references
 
 - `apps/api/src/domains/import/vcard.ts`
+- `apps/api/src/routes/import/vcard/parse-failure.ts`

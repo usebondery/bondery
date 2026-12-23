@@ -1,0 +1,355 @@
+/**
+ * Helpers for `deepl-translate.mjs`. No network. The tests call these directly.
+ * Catalog JSON writes live in the translate script. This module formats those files with Biome.
+ */
+
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+
+const FREE_KEY_SUFFIX = ":fx";
+const FREE_ENDPOINT = "https://api-free.deepl.com";
+const PRO_ENDPOINT = "https://api.deepl.com";
+const BIOME_WRITE_ARGS = [
+  "check",
+  "--write",
+  "--no-errors-on-unmatched",
+  "--files-ignore-unknown=true",
+];
+
+/**
+ * DeepL target code and the form of address of each shipped locale.
+ *
+ * `address` follows `references/locale-profiles.md`: "informal" is `tu`, `du`, `ty` and the like,
+ * "formal" is `vous`, `vy`, `вы`. Czech has no profile, so it keeps the form the catalog already
+ * uses. A test fails when `supported-locales.json` has a code that this table lacks.
+ */
+const LOCALE_TARGETS = {
+  bg: { address: "informal", deepl: "BG" },
+  cs: { address: "formal", deepl: "CS" },
+  da: { address: "informal", deepl: "DA" },
+  de: { address: "informal", deepl: "DE" },
+  el: { address: "informal", deepl: "EL" },
+  es: { address: "informal", deepl: "ES" },
+  et: { address: "informal", deepl: "ET" },
+  fi: { address: "informal", deepl: "FI" },
+  fr: { address: "formal", deepl: "FR" },
+  hr: { address: "informal", deepl: "HR" },
+  hu: { address: "informal", deepl: "HU" },
+  it: { address: "informal", deepl: "IT" },
+  lt: { address: "informal", deepl: "LT" },
+  lv: { address: "informal", deepl: "LV" },
+  nb: { address: "informal", deepl: "NB" },
+  nl: { address: "informal", deepl: "NL" },
+  pl: { address: "informal", deepl: "PL" },
+  pt: { address: "formal", deepl: "PT-PT" },
+  ro: { address: "informal", deepl: "RO" },
+  ru: { address: "formal", deepl: "RU" },
+  sk: { address: "formal", deepl: "SK" },
+  sl: { address: "informal", deepl: "SL" },
+  sr: { address: "informal", deepl: "SR" },
+  sv: { address: "informal", deepl: "SV" },
+  tr: { address: "informal", deepl: "TR" },
+  uk: { address: "formal", deepl: "UK" },
+};
+
+/**
+ * Names that stay in English in every locale (`references/translation-quality.md`). They are NOT
+ * wrapped in ignore tags, because DeepL then glues the next word to the tag ("Bonderyen tant").
+ * The validator checks that each one survives in the translation.
+ */
+const KEEP_AS_IS = [
+  "Bondery",
+  "CardDAV",
+  "GitHub",
+  "Google",
+  "Instagram",
+  "LinkedIn",
+  "MCP",
+  "PRM",
+  "Signal",
+  "Stripe",
+  "WhatsApp",
+];
+
+const PLACEHOLDER_PATTERN = /\{\{[^{}]+\}\}|\{[^{}]+\}/gu;
+const MARKUP_TAG_PATTERN = /<\/?[A-Za-z][^<>]*>/gu;
+const API_KEY_LINE_PATTERN = /^DEEPL_API_KEY=(?<value>.*)$/mu;
+const QUOTED_VALUE_PATTERN = /^(?<quote>["'])(?<inner>.*)\k<quote>$/u;
+const PROTECT_TAG = "x";
+const PROTECT_TAG_PATTERN = new RegExp(`</?${PROTECT_TAG}>`, "gu");
+
+/** Context DeepL reads without billing it. It steers short UI text toward UI wording. */
+const DEEPL_CONTEXT =
+  "Short interface text of a personal CRM app (buttons, labels, tooltips, settings). Keep it brief.";
+
+/**
+ * Code-unit order, the order catalog files keep their keys in. Do not use `localeCompare`: it
+ * follows the machine's locale, and under cs-CZ "Charlie" sorts after "Delta".
+ */
+function byText(left, right) {
+  return Number(left > right) - Number(left < right);
+}
+
+/** API base URL for a key. Free keys end in `:fx`. */
+function deeplEndpoint(apiKey) {
+  return apiKey.endsWith(FREE_KEY_SUFFIX) ? FREE_ENDPOINT : PRO_ENDPOINT;
+}
+
+/** Reads `DEEPL_API_KEY` from dotenv text. Quotes around the value are removed. */
+function readApiKeyFromEnvText(text) {
+  const match = API_KEY_LINE_PATTERN.exec(text);
+  if (!match) {
+    return null;
+  }
+  const value = match.groups.value.trim().replace(QUOTED_VALUE_PATTERN, "$<inner>");
+  return value === "" ? null : value;
+}
+
+function escapeText(text) {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function unescapeText(text) {
+  return text
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&apos;", "'")
+    .replaceAll("&#39;", "'")
+    .replaceAll("&amp;", "&");
+}
+
+function protectSegment(segment) {
+  return escapeText(segment).replaceAll(
+    PLACEHOLDER_PATTERN,
+    (found) => `<${PROTECT_TAG}>${found}</${PROTECT_TAG}>`,
+  );
+}
+
+/**
+ * Prepares a string for DeepL's XML mode. Placeholders such as `{name}` sit inside `<x>` tags
+ * that the request marks as ignored. Real markup such as `<b>` passes through. Bare `&`, `<`
+ * and `>` are escaped.
+ */
+function protectText(text) {
+  let result = "";
+  let lastIndex = 0;
+  for (const tag of text.matchAll(MARKUP_TAG_PATTERN)) {
+    result += protectSegment(text.slice(lastIndex, tag.index));
+    result += tag[0];
+    lastIndex = tag.index + tag[0].length;
+  }
+  return result + protectSegment(text.slice(lastIndex));
+}
+
+/** Reverses `protectText` on a translation. */
+function restoreText(text) {
+  return unescapeText(text.replaceAll(PROTECT_TAG_PATTERN, ""));
+}
+
+function sortedMatches(text, pattern) {
+  return [...text.matchAll(pattern)].map((match) => match[0]).sort(byText);
+}
+
+/**
+ * Compares a translation with its source. Returns a list of problems, empty when the
+ * placeholders and the markup tags match.
+ */
+function validateTranslation(source, translated) {
+  const problems = [];
+  const sourcePlaceholders = sortedMatches(source, PLACEHOLDER_PATTERN);
+  const translatedPlaceholders = sortedMatches(translated, PLACEHOLDER_PATTERN);
+  if (sourcePlaceholders.join("|") !== translatedPlaceholders.join("|")) {
+    problems.push(
+      `placeholders differ: source [${sourcePlaceholders.join(", ")}], translation [${translatedPlaceholders.join(", ")}]`,
+    );
+  }
+  const sourceTags = sortedMatches(source, MARKUP_TAG_PATTERN);
+  const translatedTags = sortedMatches(translated, MARKUP_TAG_PATTERN);
+  if (sourceTags.join("|") !== translatedTags.join("|")) {
+    problems.push(
+      `markup tags differ: source [${sourceTags.join(", ")}], translation [${translatedTags.join(", ")}]`,
+    );
+  }
+  for (const name of KEEP_AS_IS) {
+    if (source.includes(name) && !translated.includes(name)) {
+      problems.push(`"${name}" is missing from the translation`);
+    }
+  }
+  if (translated.trim() === "") {
+    problems.push("translation is empty");
+  }
+  return problems;
+}
+
+function collectLeaves(node, prefix, found) {
+  if (typeof node === "string") {
+    found.set(prefix, node);
+    return;
+  }
+  if (node !== null && typeof node === "object") {
+    for (const [key, child] of Object.entries(node)) {
+      collectLeaves(child, `${prefix}.${key}`, found);
+    }
+  }
+}
+
+/**
+ * Resolves key paths against the English catalog. A path to a string gives that string. A path
+ * to an object gives every string below it.
+ *
+ * @returns Map of dotted path to English text.
+ * @throws When a path does not exist or holds no strings.
+ */
+function collectSourceStrings(catalog, keyPaths) {
+  const found = new Map();
+  for (const keyPath of keyPaths) {
+    let node = catalog;
+    for (const part of keyPath.split(".")) {
+      if (node === null || typeof node !== "object" || !(part in node)) {
+        throw new Error(`Key "${keyPath}" does not exist in the English catalog`);
+      }
+      node = node[part];
+    }
+    const before = found.size;
+    collectLeaves(node, keyPath, found);
+    if (found.size === before) {
+      throw new Error(`Key "${keyPath}" holds no strings`);
+    }
+  }
+  return found;
+}
+
+/** Reads a dotted path. Returns undefined when any part is missing. */
+function getByPath(object, keyPath) {
+  let node = object;
+  for (const part of keyPath.split(".")) {
+    if (node === null || typeof node !== "object" || !(part in node)) {
+      return;
+    }
+    node = node[part];
+  }
+  return node;
+}
+
+function withSortedKeys(object) {
+  return Object.fromEntries(
+    Object.keys(object)
+      .sort(byText)
+      .map((key) => [key, object[key]]),
+  );
+}
+
+/**
+ * Returns a copy of `object` with a string at a dotted path. Objects on the way are created.
+ * The object that receives the key keeps its keys in alphabetical order, as every catalog file
+ * does. The input is not changed.
+ */
+function setByPath(object, keyPath, value) {
+  const [head, ...rest] = keyPath.split(".");
+  const base = object !== null && typeof object === "object" ? object : {};
+  if (rest.length === 0) {
+    return withSortedKeys({ ...base, [head]: value });
+  }
+  return { ...base, [head]: setByPath(base[head], rest.join("."), value) };
+}
+
+/** Parses `--name value` and `--flag` arguments. */
+function parseArgs(argv) {
+  const args = { flags: new Set(), values: {} };
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (!token.startsWith("--")) {
+      continue;
+    }
+    const name = token.slice(2);
+    const next = argv[index + 1];
+    if (next !== undefined && !next.startsWith("--")) {
+      args.values[name] = next;
+      index += 1;
+    } else {
+      args.flags.add(name);
+    }
+  }
+  return args;
+}
+
+/**
+ * Chooses the locales to translate. `requested` is a comma list or undefined for all.
+ *
+ * @throws For a code that is not a shipped locale or is `en`.
+ */
+function resolveLocales(requested) {
+  const all = Object.keys(LOCALE_TARGETS);
+  if (!requested) {
+    return all;
+  }
+  const codes = requested
+    .split(",")
+    .map((code) => code.trim())
+    .filter(Boolean);
+  for (const code of codes) {
+    if (!(code in LOCALE_TARGETS)) {
+      throw new Error(`Unknown locale "${code}". Shipped targets: ${all.join(", ")}`);
+    }
+  }
+  return codes;
+}
+
+/**
+ * The `formality` value for a locale, or null when DeepL cannot set it for the language.
+ *
+ * @param supportsFormality From `GET /v2/languages?type=target`.
+ */
+function formalityFor(locale, supportsFormality) {
+  if (!supportsFormality) {
+    return null;
+  }
+  return LOCALE_TARGETS[locale].address === "formal" ? "prefer_more" : "prefer_less";
+}
+
+/**
+ * Runs Biome `--write` on catalogs the translator just wrote. Key order then matches the
+ * repo formatter. No-op when `paths` is empty.
+ *
+ * @param {string[]} paths Absolute catalog paths.
+ * @param {{ biomeBin?: string, cwd: string, spawn?: typeof spawnSync }} options
+ */
+function formatWrittenCatalogs(paths, options) {
+  if (paths.length === 0) {
+    return;
+  }
+
+  const spawn = options.spawn ?? spawnSync;
+  const biomeBin =
+    options.biomeBin ?? createRequire(import.meta.url).resolve("@biomejs/biome/bin/biome");
+  const result = spawn(process.execPath, [biomeBin, ...BIOME_WRITE_ARGS, ...paths], {
+    cwd: options.cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  if (result.error || result.status !== 0) {
+    const detail = `${result.stderr ?? ""}${result.stdout ?? ""}`.trim();
+    throw new Error(
+      `Biome could not format the catalogs it wrote. Run: pnpm exec biome check --write --no-errors-on-unmatched ${paths.join(" ")}. ${detail}`,
+    );
+  }
+}
+
+export {
+  BIOME_WRITE_ARGS,
+  collectSourceStrings,
+  DEEPL_CONTEXT,
+  deeplEndpoint,
+  formalityFor,
+  formatWrittenCatalogs,
+  getByPath,
+  LOCALE_TARGETS,
+  parseArgs,
+  protectText,
+  readApiKeyFromEnvText,
+  resolveLocales,
+  restoreText,
+  setByPath,
+  validateTranslation,
+};

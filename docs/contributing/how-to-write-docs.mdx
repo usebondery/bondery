@@ -2,7 +2,7 @@
 title: "How to write docs"
 description: "The rules for every page under `docs/`. Covers register, audience, structure, frontmatter, icons, in-app links, and the checks that gate a merge."
 icon: Pencil
-last_updated: 2026-11-04
+last_updated: 2026-12-14
 ---
 
 This guide applies to everyone who writes or edits documentation in `docs/` — contributors, maintainers, and AI agents. AI agents should also read the `bondery-docs` skill, which maps each folder to its owner skill and lists the checks that gate a merge.
@@ -91,6 +91,7 @@ Lead with the reader's goal. A user page explains *what to do*; a contributor pa
 - **Files** — use `<Files>` / `<Folder>` / `<File>` for repository or directory trees instead of ASCII art
 - **Accordions** — use `<Accordions>` / `<Accordion>` for FAQ-style Q&A sections
 - **BonderyRepo** — use `<BonderyRepo />` for monorepo mentions (wraps `GithubInfo` with `usebondery/bondery`)
+- **ClaudeConnector** — use `<ClaudeConnector />` for the link to the Bondery plugin in Claude's directory. It reads the shared `CLAUDE_DIRECTORY_URL`, so never paste that URL by hand
 - **Desktop OS code**: use `<PlatformCode windows={...} posix={...} />` when a shell command differs per desktop OS. `posix` covers macOS and Linux. Add `macos` or `linux` only when that platform really needs a different line. When all platforms run the same command, keep a plain fence, because a switch with three identical bodies is noise. See [Platform-specific commands](#platform-specific-commands)
 
 ### Platform-specific commands
@@ -134,20 +135,35 @@ Any class whose CSS sets a `max-width` works too. A plain fence has no `classNam
 
 ## Icons
 
-Sidebar icons help readers scan the tree. Use [Tabler](https://tabler.io/icons) icon names without the `Icon` prefix (`Server`, not `IconServer`).
+Sidebar icons help readers scan the tree. The same icon shows in the sidebar and on folder tiles.
+
+Choose an icon in this order:
+
+1. **Tabler first.** Use a [Tabler](https://tabler.io/icons) icon name without the `Icon` prefix (`Server`, not `IconServer`). If Tabler has the logo of the exact brand, use that (`BrandApple`, `BrandChrome`, `BrandNextcloud`).
+2. **Simple Icons for a brand logo that Tabler does not have.** Write `si:` and then the export name of the [Simple Icons](https://simpleicons.org) package without its leading `si`. The export `siProtonmail` becomes `icon: si:Protonmail`. Simple Icons is CC0.
+3. **A generic Tabler icon** when the page has no single brand, or when neither library has the logo.
 
 | Where | Rule | Example |
 |---|---|---|
 | **Top-level folders** (`meta.json`) | One `icon` per section | API → `Webhook` |
 | **Core concepts** (`docs/concepts/`) | `icon` on every page — maps to a product entity | `people.mdx` → `User` |
-| **Product guides** (`docs/bondery/`, `docs/apps/`) | `icon` on user-facing task pages | Extension → `Puzzle`, Mobile → `DeviceMobile` |
+| **Product guides** (`docs/bondery/`, `docs/apps/`) | `icon` on user-facing task pages | Extension → `BrandChrome`, Mobile → `DeviceMobile`, Proton import → `si:Protonmail` |
 | **Welcome & changelog** | `icon` on index pages | Welcome → `Home`, Changelog → `History` |
 | **Self-hosting** (`docs/deploy/`) | `icon` on every page | Requirements → `Server`, Installation → `Download` |
 | **Contributing** | Folder or page `icon` where it helps scan | Environment → `Settings`, Local setup → `Terminal` |
 | **API reference** | Folder + overview pages only; OpenAPI operation pages inherit tag grouping | Auth → `Key` |
 | **Authoring guide** | No icon | `how-to-write-docs` |
 
-The docs site resolves a name through the allow-list in `apps/website/src/components/docs/DocsIcon.tsx`. An unknown name fails the build. Add the Tabler icon to that list when a page needs a new one.
+The docs site resolves a name through `apps/website/src/lib/docs-icons.ts`. An unknown name throws when the docs page tree is built, and `pnpm --filter website run test:docs-icons` fails on it. A bare Simple Icons name such as `Protonmail` is not valid. It needs the `si:` prefix.
+
+To add an icon:
+
+- **Tabler icon.** Import it from `@tabler/icons-react` and add it to `DOCS_ICONS`.
+- **Simple Icons logo.** Check that the `simple-icons` package has it. Some brands are missing, and some were removed for trademark reasons. Import it by name from `simple-icons` (never `import *`, so the bundle holds only the logos in use). Add it to `SIMPLE_ICONS`. Pick a mark that is roughly square. A wide wordmark such as Samsung shrinks to an unreadable line in the 18 pixel slot, so that page keeps a generic icon. Add a line to the comment above `SIMPLE_ICONS` that names the trademark owner.
+
+A Simple Icons logo is one filled shape, so it has no outline. It takes the sidebar text colour and follows the colour scheme. It does not show the brand colour.
+
+Use a logo only to name the real product a page covers, such as the app a file is imported from. Do not use it to suggest that the owner endorses Bondery. Each logo is a trademark of its owner. A page about several products keeps a generic icon (`reverse-proxy` → `ArrowsExchange`).
 
 **Do not use emojis in navigation** (sidebar, tabs, or `meta.json`). Emojis are fine in page body content where they already carry meaning (e.g. changelog category headings).
 

@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Kartan lähteet",
   "AttributionTooltip": "OpenStreetMapin avustajat. Laatat: OpenFreeMap.",
+  "ClusterCountAria": "{count} henkilöä tässä paikassa",
+  "ClusterCountAria_one": "{count} henkilö tässä paikassa",
+  "ClusterCountAria_other": "{count} henkilöä tässä paikassa",
   "Location": "Paikka",
   "ZoomControls": "Kartan zoomaus",
   "ZoomIn": "Lähennä",

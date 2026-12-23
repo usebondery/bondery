@@ -1,2 +1,2 @@
-export { contactNotesUpdateSchema } from "./schema.js";
-export type { ContactNotesUpdateInput, ContactNotesUpdateOutput } from "./types.js";
+export { contactNotesUpdateSchema } from "#entities/notes/schema.js";
+export type { ContactNotesUpdateInput, ContactNotesUpdateOutput } from "#entities/notes/types.js";

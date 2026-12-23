@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Comment Bondery a vu le jour"
+  },
+  "AiClients": {
+    "WorksWith": "Collabore avec"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Transmettez votre carnet d'adresses à Claude ou à n'importe quel client MCP.",
+      "Title": "Votre réseau, dans votre IA"
+    },
+    "KeepInTouch": {
+      "Description": "Les dates d'anniversaire et les dates importantes vous sont envoyées à l'avance dans votre boîte de réception.",
+      "Title": "Rappels par e-mail pour les dates clés"
+    },
+    "Network": {
+      "Description": "Recherchez dans votre réseau. Voyez qui se trouve dans une ville avant de vous y rendre.",
+      "Title": "Retrouver n'importe qui"
+    },
+    "Sources": {
+      "Description": "Toutes les sources sont regroupées en une seule liste, doublons compris.",
+      "Title": "Toutes les personnes que vous avez rencontrées réunies au même endroit"
+    },
+    "Spreadsheet": {
+      "Description": "Vos contacts méritent mieux qu'un simple tableur ou des notes sur votre téléphone.",
+      "Title": "Mieux qu'un tableur"
+    },
+    "Timeline": {
+      "Description": "Notes et historique sur chaque personne.",
+      "Title": "Se souvenir de chaque conversation"
+    }
+  },
+  "Contact": {
+    "Discord": "Venez discuter avec nous sur Discord",
+    "Reddit": "Publiez sur notre Reddit",
+    "Subtitle": "Vous avez des questions ou des commentaires ? Nous sommes là pour vous aider ou simplement discuter !",
+    "Title": "Contactez-nous"
+  },
+  "Cta": {
+    "Button": "Commencez à développer votre réseau",
+    "Title": "Prêt à organiser votre réseau ?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Oui. Bondery est gratuit et propose toutes les fonctionnalités essentielles. Il existe une version premium offrant des fonctionnalités supplémentaires, mais les fonctionnalités essentielles du PRM personnel resteront gratuites pour toujours.",
+        "Question": "L'utilisation de Bondery est-elle gratuite ?"
+      },
+      "Private": {
+        "Answer": "Bondery est une plateforme open source qui privilégie la confidentialité. Vos données relationnelles sont traitées dans le respect du contrôle de l'utilisateur et de la transparence. Nous ne vendrons jamais vos données ni ne les utiliserons à des fins publicitaires.",
+        "Question": "Mes données sont-elles confidentielles sur Bondery ?"
+      },
+      "SelfHost": {
+        "Answer": "Oui. Bondery est open source et fournit une pile Docker Compose pour l'auto-hébergement. Consultez le guide d'auto-hébergement dans la documentation.",
+        "DocsLinkLabel": "Guide d'auto-hébergement dans la documentation",
+        "Question": "Puis-je héberger moi-même Bondery ?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery est un CRM (= PRM) open source qui vous aide à suivre vos relations, à mémoriser les détails importants et à rester en contact avec votre réseau.",
+        "Question": "Qu'est-ce que Bondery ?"
+      }
+    },
+    "Title": "Foire aux questions"
+  },
+  "Features": {
+    "Title": "Tout ce dont vous avez besoin pour tisser des liens plus solides"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Entreprise",
+      "Connect": "Rejoignez-nous",
+      "Legal": "Mentions légales",
+      "Product": "Produit"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Contactez-nous",
+      "Docs": "Documentation",
+      "Features": "Fonctionnalités",
+      "Pricing": "Tarifs",
+      "Privacy": "Politique de confidentialité",
+      "Roadmap": "Feuille de route",
+      "Security": "Sécurité",
+      "Status": "Statut",
+      "Terms": "Conditions générales d'utilisation"
+    },
+    "Theme": {
+      "Aria": "Thème",
+      "Dark": "Sombre",
+      "Light": "Clair",
+      "System": "Système"
+    }
+  },
+  "GetStarted": "Commencer",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Fermer le menu",
+      "CloseNavigationMenu": "Fermer le menu de navigation",
+      "MobileNavigation": "Navigation mobile",
+      "OpenNavigationMenu": "Ouvrir le menu de navigation",
+      "PrimaryNavigation": "Navigation principale"
+    },
+    "LoginOrSignUp": "Se connecter ou s'inscrire",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Documentation",
+      "Features": "Fonctionnalités",
+      "Pricing": "Tarifs"
+    },
+    "NavigationTitle": "Navigation"
+  },
+  "Hero": {
+    "ImageAlt": "Tableau de bord d'accueil de Bondery avec chronologie des interactions, statistiques de contact et rappels",
+    "LearnMore": "En savoir plus",
+    "Subtitle": "Bondery est un CRM personnel qui rassemble toutes les personnes que vous avez rencontrées au cours de votre vie en un seul endroit, assure leur synchronisation et vous rappelle de rester en contact avec elles.",
+    "Title": "Renforcer les liens"
+  },
+  "LanguageSearch": "Rechercher une langue...",
+  "Logo": {
+    "HomepageAriaLabel": "Page d'accueil de Bondery"
+  },
+  "Meta": {
+    "ContactDescription": "Contactez l'équipe de Bondery pour toute demande d'assistance, de commentaires ou de partenariat.",
+    "ContactTitle": "Contact",
+    "HomeImageAlt": "Bondery : gérez vos relations personnelles et professionnelles",
+    "SiteDescription": "Bondery est un PRM (Personal Relationship Manager) open source qui vous aide à suivre vos relations, à vous souvenir des détails et à rester en contact avec votre réseau.",
+    "SiteTitle": "Bondery : le CRM personnel open source pour tisser de meilleurs liens"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Contacts illimités",
+        "History": "Historique des interactions",
+        "Reminders": "Rappels d'anniversaires et de dates"
+      },
+      "Name": "Gratuit",
+      "Price": "0 $",
+      "Tagline": "Toutes les fonctionnalités essentielles."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "Assistant IA",
+        "PrioritySupport": "Assistance prioritaire",
+        "SmartSearch": "Recherche avancée",
+        "WritingCopilot": "Copilote de rédaction"
+      },
+      "Name": "Premium",
+      "Period": "/mois",
+      "Price": "10 $",
+      "Tagline": "Pour les utilisateurs avancés."
+    },
+    "Title": "Tarification simple"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Hébergé dans l'UE",
+      "OpenSource": "Open source (licence AGPL-3.0)",
+      "SelfHostOrExport": "Auto-hébergement ou exportation à tout moment"
+    },
+    "SelfHostingGuide": "Guide d'auto-hébergement",
+    "Title": "Conçu pour préserver la confidentialité. À vous de le garder.",
+    "ViewOnGitHub": "Voir sur GitHub"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "J'ai posé les bases.",
+        "Role": "Fondateur"
+      }
+    },
+    "Title": "Qui répondra à vos questions ?"
+  }
+}

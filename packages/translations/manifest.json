@@ -142,7 +142,7 @@
     },
     "Languages": {
       "path": "features/sections/Languages.json",
-      "platforms": ["web", "mobile"]
+      "platforms": ["web", "mobile", "website"]
     },
     "LinkedInData": {
       "path": "features/sections/LinkedInData.json",
@@ -311,12 +311,10 @@
       "platforms": ["website"]
     },
     "WebsiteLanding": {
-      "englishOnly": true,
       "path": "platform/website/WebsiteLanding.json",
       "platforms": ["website"]
     },
     "WebsiteLandingVisuals": {
-      "englishOnly": true,
       "path": "platform/website/WebsiteLandingVisuals.json",
       "platforms": ["website"]
     },
@@ -326,7 +324,6 @@
       "platforms": ["website"]
     },
     "WebsiteNotFound": {
-      "englishOnly": true,
       "path": "platform/website/WebsiteNotFound.json",
       "platforms": ["website"]
     },
@@ -396,6 +393,14 @@
       "PageHeader",
       "ChatPage"
     ],
-    "web.unavailable": ["UnavailablePage"]
+    "web.unavailable": ["UnavailablePage"],
+    "website.shell": [
+      "common",
+      "glossary",
+      "Languages",
+      "WebsiteLanding",
+      "WebsiteLandingVisuals",
+      "WebsiteNotFound"
+    ]
   }
 }

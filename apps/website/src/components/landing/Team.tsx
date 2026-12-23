@@ -1,10 +1,8 @@
 import { ActionIconLink, hrefAssert } from "@bondery/mantine-next";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Avatar, Card, Container, Flex, Group, Stack, Text, Title } from "@mantine/core";
 import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
-import { TEAM_MEMBERS, type TeamMember } from "@/data/team";
+import { buildTeamMembers, type TeamMember } from "@/data/team";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { LANDING_SECTION_IDS } from "./sectionIds";
 
 interface TeamProps {
@@ -59,14 +57,18 @@ function TeamCard({ member }: { member: TeamMember }) {
   );
 }
 
-export function Team({ title }: TeamProps) {
+export async function Team({ title }: TeamProps) {
+  const tTeam = await getWebsiteLandingTranslations("Team");
+  const tMembers = await getWebsiteLandingTranslations("Team.Members");
+  const members = buildTeamMembers(tMembers);
+
   return (
     <Container id={LANDING_SECTION_IDS.team} mb="xl" py="xl" size="lg">
       <Title fw={700} fz="1.875rem" mb="3rem" order={2} ta="center">
-        {title ?? landing.Team.Title}
+        {title ?? tTeam("Title")}
       </Title>
       <Flex gap="xl" justify="center" wrap="wrap">
-        {TEAM_MEMBERS.map((member) => (
+        {members.map((member) => (
           <TeamCard key={member.name} member={member} />
         ))}
       </Flex>

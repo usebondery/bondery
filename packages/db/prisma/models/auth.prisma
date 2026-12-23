@@ -31,6 +31,7 @@ model User {
   linkedinEnrichQueue       LinkedinEnrichQueue[]
   peopleMergeRecommendations PeopleMergeRecommendation[]
   reminderDispatchLogs      ReminderDispatchLog[]
+  reminderSentOccurrences   ReminderSentOccurrence[]
   syncChangeLogs            SyncChangeLog[]
   syncMutationReceipts      SyncMutationReceipt[]
   idempotencyKeys           IdempotencyKey[]
@@ -38,6 +39,10 @@ model User {
   reviewerAccess            ReviewerAccess?
   bridgeDevices             BridgeDevice[]
   bridgeRuns                BridgeRun[]
+  carddavAddressBook        CarddavAddressBook?
+  carddavCards              CarddavCard[]
+  carddavDevices            CarddavDevice[]
+  peopleVcardExtras         PeopleVcardExtras[]
 
   oauthClients       OauthClient[]
   oauthRefreshTokens OauthRefreshToken[]

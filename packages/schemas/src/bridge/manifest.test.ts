@@ -5,7 +5,7 @@ import {
   BRIDGE_DOWNLOADS_MAX,
   BRIDGE_SCOPE_MAX_LENGTH,
   bridgeManifestSchema,
-} from "./manifest.js";
+} from "#bridge/manifest.js";
 
 function manifest() {
   return {

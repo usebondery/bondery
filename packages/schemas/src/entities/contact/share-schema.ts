@@ -3,7 +3,7 @@ import type {
   ContactShareFieldPreview,
   ContactSharePreviewResponse,
   ShareableField,
-} from "./types.js";
+} from "#entities/contact/types.js";
 
 export const shareableFieldSchema = z
   .enum([

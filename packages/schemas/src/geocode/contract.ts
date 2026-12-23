@@ -1,15 +1,15 @@
 import type { z } from "zod";
 import type { contactAddressReadSchema } from "#entities/address/schema.js";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   geocodeSuggestResponseSchema,
   geocodeTimezoneResponseSchema,
-} from "../geocode/schema.js";
+} from "#geocode/schema.js";
 import type {
   GeocodeSuggestAddress,
   GeocodeSuggestResponse,
   GeocodeTimezoneResponse,
-} from "../geocode/types.js";
+} from "#geocode/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _GeocodeSuggestAddress = Assert<
   IsEqual<GeocodeSuggestAddress, z.infer<typeof contactAddressReadSchema>>

@@ -6,7 +6,7 @@ export {
   apiKeysListResponseSchema,
   createApiKeyInputSchema,
   updateApiKeyLabelInputSchema,
-} from "./schema.js";
+} from "#entities/api-keys/schema.js";
 export type {
   ApiKeyBaAction,
   ApiKeyCreated,
@@ -15,4 +15,4 @@ export type {
   ApiKeysListResponse,
   CreateApiKeyInput,
   UpdateApiKeyLabelInput,
-} from "./types.js";
+} from "#entities/api-keys/types.js";

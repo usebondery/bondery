@@ -5,7 +5,7 @@
 
 import { registerCimdMetadataDocument } from "../lib/auth/cimd-metadata-fetch.js";
 
-const TRAILING_SLASHES_PATTERN = /\/+$/;
+const TRAILING_SLASHES_PATTERN = /\/+$/u;
 const MCP_TEST_CLIENT_ORIGIN = "https://mcp-test-client.usebondery.test";
 
 function testRedirectUri(): string {

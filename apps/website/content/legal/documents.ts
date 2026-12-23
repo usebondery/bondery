@@ -31,7 +31,7 @@ export const legalDocuments = {
     Content: Privacy,
     meta: {
       description: legal.Documents.Privacy.Description,
-      lastUpdated: "2026-11-02",
+      lastUpdated: "2026-12-14",
       openGraphType: "website",
       title: legal.Documents.Privacy.Title,
     },

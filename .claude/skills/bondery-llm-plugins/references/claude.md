@@ -11,19 +11,17 @@ The generated tree includes:
 - rendered skills
 - the rendered readme
 - the copied `LICENSE`
-- `assets/icon.png`
+- `.claude-plugin/icon.png`
 
 The builder writes `version` from the root `package.json`.
 
 `.mcp.json` uses server name `bondery`, `type` `http`, and `https://api.usebondery.com/mcp`.
 
-Set these listing keys:
+Set `icon` as `./.claude-plugin/icon.png`.
 
-- `icon` as `./assets/icon.png`
-- `documentationUrl`
-- `supportUrl`
-- `privacyPolicyUrl`
-- `termsOfServiceUrl`
+Write `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, and `termsOfServiceUrl` from `links` in the source config. Anthropic's directory reads them for the listing. Claude Code ignores them at load time, so a "Claude Code ignores it" notice from the submission check needs no action.
+
+The [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) is the source of truth for which manifest fields exist. Check it before you add or remove a field.
 
 Do not add a component key.
 
@@ -47,7 +45,8 @@ Put that text inside the connect block. The OpenAI replacement of the block must
 
 - [ ] Output has `.claude-plugin/plugin.json` and `.mcp.json`
 - [ ] `.mcp.json` uses `type` `http`
-- [ ] Listing keys are `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, and `termsOfServiceUrl`
+- [ ] `icon` is `./.claude-plugin/icon.png`
+- [ ] The manifest has `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, and `termsOfServiceUrl` from `links`
 - [ ] The manifest has no component key
 - [ ] `version` matches the root `package.json`
 - [ ] A production tag fast-forward is limited to a real `llm-plugins/claude` change

@@ -29,6 +29,15 @@ export interface SubscriptionStatus {
   aiMessageLimit: number;
   aiMessagesUsed: number;
   aiMonthlyResetAt: string | null;
+  /**
+   * False when this deployment applies no AI message cap at all.
+   *
+   * `aiMessageLimit` is then 0, which both allowance meters already read as "nothing to show",
+   * so a client that does not know this field hides the meter rather than blocking chat. A
+   * self-hoster pays their own Anthropic bill, so metering them serves no purpose of ours. See
+   * ADR 0038 open question 1.
+   */
+  aiQuotaEnforced: boolean;
   amount: number | null;
   billingStatus: BillingSubscriptionStatus | null;
   cancelAtPeriodEnd: boolean;

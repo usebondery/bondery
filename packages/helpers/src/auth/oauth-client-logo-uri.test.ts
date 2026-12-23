@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { resolveOAuthClientLogoUri } from "./oauth-client-logo-uri.js";
+import { resolveOAuthClientLogoUri } from "#auth/oauth-client-logo-uri.js";
 
 describe("resolveOAuthClientLogoUri", () => {
   it("returns HTTPS URLs unchanged", () => {

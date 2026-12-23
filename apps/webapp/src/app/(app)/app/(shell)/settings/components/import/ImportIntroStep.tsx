@@ -15,6 +15,8 @@ interface ImportIntroStepProps {
   note?: ReactNode;
   onCancel: () => void;
   onContinue: () => void;
+  /** Replaces the Tabler icon in the header when set. */
+  visual?: ReactNode;
 }
 
 export function ImportIntroStep({
@@ -27,13 +29,16 @@ export function ImportIntroStep({
   note,
   onCancel,
   onContinue,
+  visual,
 }: ImportIntroStepProps) {
   return (
     <Stack gap="xl">
       <Stack align="center" gap="md" pt="sm">
-        <ThemeIcon color={iconColor} radius="xl" size={110} variant="light">
-          <Icon size={64} />
-        </ThemeIcon>
+        {visual ?? (
+          <ThemeIcon color={iconColor} radius="xl" size={110} variant="light">
+            <Icon size={64} />
+          </ThemeIcon>
+        )}
         <Title order={4} ta="center">
           {introTitle}
         </Title>

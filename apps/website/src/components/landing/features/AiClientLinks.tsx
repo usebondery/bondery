@@ -1,11 +1,10 @@
 "use client";
 
 import { ANTHROPIC_BRAND_COLOR, CHATGPT_TILE_COLOR, DARK_TILE_COLOR } from "@bondery/branding";
+import { CLAUDE_DIRECTORY_URL } from "@bondery/helpers";
 import { BrandTileLink, type BrandTileLinkProps } from "@bondery/mantine-next";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Tooltip } from "@mantine/core";
+import { useWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks";
 
 /**
  * One size for every tile and one glyph scale for every mark. Both live here, so a client can
@@ -17,8 +16,8 @@ const TILE_GLYPH_SCALE = 0.58;
 type ClientLink = Omit<BrandTileLinkProps, "glyphScale" | "size">;
 
 /*
- * Claude goes to its connector settings. Everything else goes to the MCP docs: MCP
- * itself, and the "Other assistants" section for the clients that are not Claude.
+ * Claude goes to the plugin page in its directory. Everything else goes to its section in the MCP
+ * docs. Gemini is not here: it signs in but cannot connect yet (ADR 0044).
  *
  * Each tile uses the product's real logo on its brand colour (marks from Dashboard Icons and
  * Simple Icons, see `brand-icons.ts`). Glyphs are masks, so one SVG serves any tile colour.
@@ -29,13 +28,13 @@ const CLIENT_LINKS: readonly ClientLink[] = [
     background: ANTHROPIC_BRAND_COLOR,
     external: true,
     glyph: { color: "#FFFFFF", kind: "mask", src: "/images/brands/claude-ai.svg" },
-    href: "https://claude.ai/customize/connectors",
+    href: CLAUDE_DIRECTORY_URL,
     label: "Claude",
   },
   {
     background: CHATGPT_TILE_COLOR,
     glyph: { color: "#000000", kind: "mask", src: "/images/brands/openai.svg" },
-    href: "/docs/apps/mcp#other-clients",
+    href: "/docs/apps/mcp#chatgpt-and-grok",
     label: "ChatGPT",
   },
   {
@@ -47,14 +46,8 @@ const CLIENT_LINKS: readonly ClientLink[] = [
   {
     background: DARK_TILE_COLOR,
     glyph: { color: "#FFFFFF", kind: "mask", src: "/images/brands/hermes.svg" },
-    href: "/docs/apps/mcp#other-clients",
+    href: "/docs/apps/mcp#hermes",
     label: "Hermes",
-  },
-  {
-    background: DARK_TILE_COLOR,
-    glyph: { kind: "image", src: "/images/brands/openclaw.svg" },
-    href: "/docs/apps/mcp#other-clients",
-    label: "OpenClaw",
   },
 ];
 
@@ -64,8 +57,10 @@ const CLIENT_LINKS: readonly ClientLink[] = [
  * keyboard focus).
  */
 export function AiClientLinks() {
+  const t = useWebsiteLandingTranslations("AiClients");
+
   return (
-    <nav aria-label={landing.AiClients.WorksWith} className="w-full">
+    <nav aria-label={t("WorksWith")} className="w-full">
       <ul
         className="m-0 flex list-none flex-row flex-wrap justify-center gap-3 p-0"
         style={{ listStyle: "none" }}

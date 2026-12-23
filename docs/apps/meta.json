@@ -1,6 +1,6 @@
 {
   "description": "The ways to use Bondery: the web app, Bondery Bridge, the Chrome extension, the mobile app, and the MCP server for AI assistants, plus the REST API.",
   "icon": "Devices",
-  "pages": ["webapp", "chrome-extension", "bridge", "mobile-app", "mcp", "api"],
+  "pages": ["webapp", "chrome-extension", "bridge", "mobile-app", "carddav", "mcp", "api"],
   "title": "Apps"
 }

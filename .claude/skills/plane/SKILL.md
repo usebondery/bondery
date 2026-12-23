@@ -17,7 +17,7 @@ argument-hint: "Describe what you want to do in Plane (e.g. 'create a bug for th
 
 ## Mandatory First Step
 
-Project MCP config (`.agents/mcp/mcp.json`, synced to `.mcp.json` and `.cursor/mcp.json`) runs Plane over stdio (`scripts/dev/plane-mcp-stdio.mjs`). Credentials live in gitignored `.agents/mcp/plane.env.local` (`PLANE_API_KEY`, `PLANE_WORKSPACE_SLUG`); copy `plane.env.local.example` or run `pnpm run setup:worktree`.
+Project MCP config (`.agents/mcp/mcp.json`, synced to `.mcp.json` and `.cursor/mcp.json`) runs Plane over stdio (`scripts/dev/plane-mcp-stdio.mjs`). Credentials live in gitignored `.agents/mcp/plane.env.local` (`PLANE_API_KEY`, `PLANE_WORKSPACE_SLUG`); pull the shared key with `pnpm run env:pull:dev`, copy `plane.env.local.example`, or run `pnpm run setup:worktree`.
 
 **Claude Code:** `mcp_plane_*` tools are deferred. Load them once with `tool_search_tool_regex("mcp_plane")`.
 

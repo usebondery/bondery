@@ -6,9 +6,13 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import {
+  createMemoryHost,
+  type VoyagerRoute,
+  withFakeTimers,
+} from "#linkedin/scrape/__fixtures__/memoryHost.js";
+import { loadFixture } from "#linkedin/scrape/__fixtures__/sectionHarness.js";
 import { scrapeLinkedInProfile } from "#linkedin/scrape/scrapeProfile.js";
-import { createMemoryHost, type VoyagerRoute, withFakeTimers } from "../__fixtures__/memoryHost.js";
-import { loadFixture } from "../__fixtures__/sectionHarness.js";
 
 type VoyagerRecord = {
   $type?: string;
@@ -18,7 +22,7 @@ type VoyagerRecord = {
 };
 
 const DASH = "dash/profiles";
-const ENDPOINT_RE = /\/voyager\/api\/(?:identity\/dash|organization)\/([A-Za-z]+)/;
+const ENDPOINT_RE = /\/voyager\/api\/(?:identity\/dash|organization)\/(?<endpoint>[A-Za-z]+)/u;
 const NORTHWIND_LOGO = "https://media.example.test/dom/northwind.png";
 
 function logoOf(root: string): VoyagerRecord {
@@ -62,7 +66,7 @@ function kindsOf(requests: string[]): string[] {
       return "graphql";
     }
     const match = path.match(ENDPOINT_RE);
-    return match?.[1] ?? path;
+    return match?.groups?.["endpoint"] ?? path;
   });
 }
 

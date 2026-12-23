@@ -1,0 +1,127 @@
+{
+  "Assistant": {
+    "Logged": "Prisijungęs",
+    "Scenarios": {
+      "Alan": {
+        "Answer": "{birthday}. Jis mėgsta bėgioti. Išbandyk porą bėgimo batelių.",
+        "Question": "Kada yra Alano gimtadienis? Turite kokių nors dovanų idėjų?"
+      },
+      "Grace": {
+        "Answer": "Spalio 12 d., prie kavos Bostone. Ji rekomendavo knygą apie lyderystę.",
+        "Question": "Apie ką paskutinį kartą kalbėjau su Grace?"
+      },
+      "Investors": {
+        "Answer": "Du investuotojai.",
+        "Question": "Kokius rizikos kapitalo investuotojus pažįstu?"
+      },
+      "Katherine": {
+        "Answer": "Susitikote mokslo konferencijoje Hiustone.",
+        "Question": "Kas yra Katherine Johnson ir iš kur ją pažįstu?"
+      },
+      "LogCoffee": {
+        "Answer": "Prisijungta prie Ados naujienų srauto.",
+        "LoggedNote": "Jos artėjantis produkto pristatymas",
+        "LoggedTitle": "Kava su Ada",
+        "Question": "Susitikau su Ada išgerti kavos ir pasikalbėjome apie jos artėjantį produkto pristatymą."
+      },
+      "Thailand": {
+        "Answer": "Du žmonės.",
+        "Bangkok": "Bangkokas",
+        "ChiangMai": "Čiang Majus",
+        "Question": "Aš keliauju į Tailandą. Ką ten pažįstu?"
+      },
+      "UxDesign": {
+        "Answer": "Du žmonės jūsų tinkle.",
+        "Question": "Kas galėtų man padėti su UX dizainu?"
+      }
+    }
+  },
+  "Briefing": {
+    "Answers": {
+      "Catchup": "Anna. Paskutinį kartą kalbėjotės prieš šešias savaites.",
+      "Saved": "Išsaugota Anos istorijoje."
+    },
+    "DemoNote": "Berlynas · susitikome „Web Summit“ konferencijoje",
+    "DueCatchUp": "Reikia pasivyti",
+    "InTouchToday": "Susisiekime šiandien",
+    "LastTalked": "Paskutinis pokalbis",
+    "Questions": {
+      "Catchup": "Su kuo man reikėtų susitikti?",
+      "SaveCoffee": "Šiandien gėrėme kavą. Išsaugok tai."
+    }
+  },
+  "Encryption": {
+    "Birthday": "Kovo 3 d.",
+    "Note": "Mėgsta pėsčiųjų žygius ir mokslinės fantastikos knygas"
+  },
+  "People": {
+    "Ada": {
+      "Birthday": "Gruodžio 10 d.",
+      "Headline": "Matematikas"
+    },
+    "Alan": {
+      "Birthday": "Birželio 23 d.",
+      "Headline": "Kompiuterių mokslininkas"
+    },
+    "Grace": {
+      "Headline": "JAV karinio jūrų laivyno kontradmirolas"
+    },
+    "Hedy": {
+      "Headline": "Išradėjas ir aktorius"
+    },
+    "John": {
+      "Headline": "Matematikas"
+    },
+    "Katherine": {
+      "Headline": "Matematikas, NASA"
+    },
+    "Limor": {
+      "Headline": "„Adafruit“ įkūrėjas"
+    },
+    "Margaret": {
+      "Headline": "Programinės įrangos inžinierius, „Apollo“"
+    },
+    "Marissa": {
+      "Headline": "Buvęs „Yahoo“ generalinis direktorius"
+    },
+    "Sheryl": {
+      "Headline": "Operatorius ir autorius"
+    },
+    "Whitney": {
+      "Headline": "„Bumble“ įkūrėja"
+    }
+  },
+  "Reminders": {
+    "Anniversary": "Darbo jubiliejus po 7 dienų",
+    "Birthday": "Gimtadienis po 3 dienų",
+    "ComingUp": "Netrukus pasirodys priminimai apie {count}"
+  },
+  "Sources": {
+    "FromSource": "Iš {source}",
+    "Merged": "Sujungta",
+    "Soon": "Netrukus"
+  },
+  "Spreadsheet": {
+    "Company": "Įmonė",
+    "MetOn": "Susitikimo {date}",
+    "Name": "Vardas",
+    "When": "Susitikome"
+  },
+  "Timeline": {
+    "Call": {
+      "Date": "2026 m. rugsėjo 28 d.",
+      "Note": "Pasiūlyta susipažinti su vienu iš įkūrėjų",
+      "Title": "Pokalbis su Alanu Turingu"
+    },
+    "Coffee": {
+      "Date": "2026 m. spalio 12 d.",
+      "Note": "Kalbėjo apie savo būsimą produkto pristatymą",
+      "Title": "Kava su Ada Lovelace"
+    },
+    "Party": {
+      "Date": "2026 m. rugpjūčio 30 d.",
+      "Note": "Susipažinau su Grace ir Margaret",
+      "Title": "Pristatymo vakarėlis"
+    }
+  }
+}

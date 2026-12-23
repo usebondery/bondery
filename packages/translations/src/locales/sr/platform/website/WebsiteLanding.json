@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Kako je počeo Bondery"
+  },
+  "AiClients": {
+    "WorksWith": "Radi sa"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Dajte Claude-u ili bilo kom MCP klijentu svoju knjigu kontakata.",
+      "Title": "Tvoja mreža, u tvojoj veštačkoj inteligenciji"
+    },
+    "KeepInTouch": {
+      "Description": "Rođendani i godišnjice stižu u vaš inboks unapred.",
+      "Title": "Imejl podsetnici za ključne datume"
+    },
+    "Network": {
+      "Description": "Pretraži svoju mrežu. Vidi ko je u gradu pre nego što odeš.",
+      "Title": "Pronađi bilo koga"
+    },
+    "Sources": {
+      "Description": "Svi izvori se spajaju u jednu listu, uključujući duplikate.",
+      "Title": "Svi ljudi koje si upoznao na jednom mestu"
+    },
+    "Spreadsheet": {
+      "Description": "Vaši kontakti zaslužuju više od tabele ili beleški na telefonu.",
+      "Title": "Bolje od elektronske tabele"
+    },
+    "Timeline": {
+      "Description": "Beleške i istorija svake osobe.",
+      "Title": "Zapamti svaki razgovor"
+    }
+  },
+  "Contact": {
+    "Discord": "Četujte sa nama na Discord",
+    "Reddit": "Objavi na našem Reddit",
+    "Subtitle": "Imate pitanja ili povratne informacije? Tu smo da pomognemo ili samo da ćaskamo!",
+    "Title": "Kontaktirajte nas"
+  },
+  "Cta": {
+    "Button": "Počnite da gradite svoju mrežu",
+    "Title": "Spremni da organizuješ svoju mrežu?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Da. Bondery je besplatan sa svim osnovnim funkcijama. Postoji premium verzija za dodatne funkcije, ali osnovna lična funkcionalnost PRM ostaje besplatna zauvek.",
+        "Question": "Da li je Bondery besplatan za korišćenje?"
+      },
+      "Private": {
+        "Answer": "Bondery je platforma koja stavlja privatnost na prvo mesto i zasnovana je na otvorenom kodu. Podaci o vašim odnosima se obrađuju sa fokusom na kontrolu korisnika i transparentnost. Nikada nećemo prodati vaše podatke niti ih koristiti za oglašavanje.",
+        "Question": "Da li su moji podaci privatni u Bondery?"
+      },
+      "SelfHost": {
+        "Answer": "Da. Bondery je otvorenog koda i isporučuje Docker Compose stek za samostalno hostovanje. Pogledajte vodič za samostalno hostovanje u dokumentaciji.",
+        "DocsLinkLabel": "vodič za samostalno hostiranje u dokumentaciji",
+        "Question": "Mogu li sam da hostujem Bondery?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery je otvoreni lični CRM (=PRM) koji vam pomaže da pratite odnose, pamtite ključne detalje i ostanete u kontaktu sa svojom mrežom.",
+        "Question": "Šta je Bondery?"
+      }
+    },
+    "Title": "Često postavljana pitanja"
+  },
+  "Features": {
+    "Title": "Sve što vam je potrebno da izgradite jače veze"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Kompanija",
+      "Connect": "Povežite se sa nama",
+      "Legal": "Pravno",
+      "Product": "Proizvod"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Kontaktirajte nas",
+      "Docs": "Dokumenti",
+      "Features": "Funkcije",
+      "Pricing": "Cene",
+      "Privacy": "Politika privatnosti",
+      "Roadmap": "Plan razvoja",
+      "Security": "Bezbednost",
+      "Status": "Status",
+      "Terms": "Uslovi korišćenja"
+    },
+    "Theme": {
+      "Aria": "Theme",
+      "Dark": "Dark",
+      "Light": "Light",
+      "System": "System"
+    }
+  },
+  "GetStarted": "Počni",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Zatvori meni",
+      "CloseNavigationMenu": "Zatvori meni za navigaciju",
+      "MobileNavigation": "Mobilna navigacija",
+      "OpenNavigationMenu": "Otvori meni za navigaciju",
+      "PrimaryNavigation": "Primarna navigacija"
+    },
+    "LoginOrSignUp": "Prijavite se ili se registrujte",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Dokumenti",
+      "Features": "Funkcije",
+      "Pricing": "Cene"
+    },
+    "NavigationTitle": "Navigacija"
+  },
+  "Hero": {
+    "ImageAlt": "Bondery početni kontrolni panel sa hronologijom interakcija, statistikom kontakata i podsetnicima",
+    "LearnMore": "Saznajte više",
+    "Subtitle": "Bondery je lični CRM koji sve koje ste ikada sreli stavlja na jedno mesto, sinhronizuje ih i podseća vas da ostanete u kontaktu.",
+    "Title": "Izgradi jače veze"
+  },
+  "LanguageSearch": "Pretraži jezik...",
+  "Logo": {
+    "HomepageAriaLabel": "Bondery početna stranica"
+  },
+  "Meta": {
+    "ContactDescription": "Kontaktirajte tim Bondery za podršku, povratne informacije i upite za partnerstvo.",
+    "ContactTitle": "Kontakt",
+    "HomeImageAlt": "Bondery: Upravljajte svojim ličnim i profesionalnim odnosima",
+    "SiteDescription": "Bondery je softver otvorenog koda za upravljanje ličnim odnosima (PRM) koji vam pomaže da pratite odnose, pamtite detalje i ostanete u kontaktu sa svojom mrežom.",
+    "SiteTitle": "Bondery: Lični CRM otvorenog koda za izgradnju boljih veza"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Neograničeni kontakti",
+        "History": "Istorija interakcija",
+        "Reminders": "Podsetnici za rođendan i datum"
+      },
+      "Name": "Besplatno",
+      "Price": "$0",
+      "Tagline": "Sve osnovne funkcije."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI asistent",
+        "PrioritySupport": "Prioritetna podrška",
+        "SmartSearch": "Pametna pretraga",
+        "WritingCopilot": "Pisanje kopilota"
+      },
+      "Name": "Premijum",
+      "Period": "/mesec",
+      "Price": "$10",
+      "Tagline": "Za napredne korisnike."
+    },
+    "Title": "Jednostavna cena"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Gostovano u EU",
+      "OpenSource": "Otvoreni kod (AGPL-3.0)",
+      "SelfHostOrExport": "Samostalno hostovati ili izvoziti u bilo kom trenutku"
+    },
+    "SelfHostingGuide": "Vodič za samostalno hostiranje",
+    "Title": "Privatno po dizajnu. Vaše zauvek.",
+    "ViewOnGitHub": "Pogledajte na GitHub"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Izgrađen temelj.",
+        "Role": "Osnivač"
+      }
+    },
+    "Title": "Ko će odgovoriti na vaša pitanja?"
+  }
+}

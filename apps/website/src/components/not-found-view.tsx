@@ -1,37 +1,40 @@
-import { ButtonLink } from "@bondery/mantine-next";
-import notFound from "@bondery/translations/locales/en/platform/website/WebsiteNotFound.json" with {
-  type: "json",
-};
+import { ButtonLink, hrefAssert } from "@bondery/mantine-next";
 import { Container, Stack, Text, Title } from "@mantine/core";
 import { IconHome } from "@tabler/icons-react";
 import type { Metadata } from "next";
 import { PageTopSpacer } from "@/components/page-top-spacer";
+import { getWebsiteNotFoundTranslations } from "@/lib/i18n/generated/hooks.server";
 
-/** Metadata shared by every 404 page: the page is not indexed and carries no canonical URL. */
+/**
+ * Metadata for the English-only root `not-found.tsx` (no request locale).
+ * Localized routes use `generateMetadata` with `getWebsiteNotFoundTranslations`.
+ */
 export const notFoundMetadata: Metadata = {
-  description: notFound.Description,
+  description: "The page you are looking for does not exist.",
   robots: {
     follow: false,
     index: false,
   },
-  title: notFound.Title,
+  title: "Page Not Found",
 };
 
-export function NotFoundView() {
+export async function NotFoundView() {
+  const t = await getWebsiteNotFoundTranslations();
+
   return (
     <Container pb="xl" size="sm">
       <PageTopSpacer />
       <Stack align="center" gap="xl" justify="center" style={{ minHeight: "60vh" }}>
         <Stack align="center" gap="md">
           <Title order={1} ta="center">
-            {notFound.Title}
+            {t("Title")}
           </Title>
           <Text c="dimmed" size="lg" ta="center">
-            {notFound.Description}
+            {t("Description")}
           </Text>
         </Stack>
-        <ButtonLink href="/" leftSection={<IconHome size={20} />} size="lg">
-          {notFound.BackToHome}
+        <ButtonLink href={hrefAssert("/")} leftSection={<IconHome size={20} />} size="lg">
+          {t("BackToHome")}
         </ButtonLink>
       </Stack>
     </Container>

@@ -1,7 +1,7 @@
 export {
   type BridgeConnectorStatus,
   bridgeConnectorStatusSchema,
-} from "./connector-status.js";
+} from "#bridge/connector-status.js";
 export {
   BRIDGE_ACCOUNT_LABEL_MAX_LENGTH,
   BRIDGE_ACCOUNT_REF_MAX_LENGTH,
@@ -21,7 +21,7 @@ export {
   bridgeRegisterDeviceRequestSchema,
   bridgeRegisterDeviceResponseSchema,
   bridgeRenameDeviceRequestSchema,
-} from "./device.js";
+} from "#bridge/device.js";
 export {
   type BridgeRunEnrichmentRequest,
   bridgeRunEnrichmentRequestSchema,
@@ -36,7 +36,7 @@ export {
   linkedInConnectionsBatchRequestSchema,
   linkedInEnrichmentSchema,
   linkedInSectionStatusSchema,
-} from "./linkedin.js";
+} from "#bridge/linkedin.js";
 export {
   BRIDGE_DOWNLOAD_URL_MAX_LENGTH,
   BRIDGE_DOWNLOADS_MAX,
@@ -45,7 +45,7 @@ export {
   type BridgeManifest,
   type BridgeManifestOAuth,
   bridgeManifestSchema,
-} from "./manifest.js";
+} from "#bridge/manifest.js";
 export {
   BRIDGE_DISCOVER_CONNECTIONS_MAX,
   BRIDGE_DISPLAY_NAME_MAX_LENGTH,
@@ -68,7 +68,7 @@ export {
   bridgeProtocolErrorSchema,
   bridgeReplySchema,
   bridgeSessionResultSchema,
-} from "./protocol.js";
+} from "#bridge/protocol.js";
 export {
   BRIDGE_DEVICE_NAME_MAX_LENGTH,
   BRIDGE_ERROR_CODE_MAX_LENGTH,
@@ -91,4 +91,4 @@ export {
   bridgeRunStatusSchema,
   bridgeRunTooSoonBodySchema,
   bridgeTriggerSchema,
-} from "./run.js";
+} from "#bridge/run.js";

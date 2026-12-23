@@ -7,7 +7,7 @@ import "./lib/i18n/i18n";
 import { AppProviders } from "./lib/ui/AppProviders";
 import { BridgeApp } from "./windows/BridgeApp";
 
-const root = document.getElementById("root");
+const root = document.querySelector("#root");
 if (root === null) {
   throw new Error("The window root is missing.");
 }

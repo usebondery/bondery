@@ -1,22 +1,18 @@
 {
-  "cta": "Otvoriti podsjetnike",
+  "cta": "Otvori podsjetnike",
   "dateTypes": {
     "anniversary": "Godišnjica",
     "birthday": "Rođendan",
-    "graduation": "Matura / diplomiranje",
+    "graduation": "Diplomiranje",
     "nameday": "Imendan",
     "other": "Važan datum"
   },
-  "dayFew": "{{count}} dana",
-  "dayMany": "{{count}} dana",
-  "dayOne": "1 dan",
   "description": "Za {{headingDate}}. Otvori osobu za detalje ili pošalji poruku.",
-  "headingFew": "Nadolaze podsjetnici: {{count}}",
-  "headingMany": "Nadolazi podsjetnika: {{count}}",
+  "headingMany": "Nadolazeći podsjetnici: {{count}}",
   "headingOne": "1 nadolazeći podsjetnik",
-  "preview": "{{firstTypeLabel}} osobe {{firstPersonName}} za {{firstRemainingLabel}}",
-  "previewMore": "{{firstTypeLabel}} osobe {{firstPersonName}} za {{firstRemainingLabel}} i još {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} dolazi za {{remainingLabel}} – {{dateLabel}}.",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Bondery podsjetnici za {{targetDate}}",
-  "whyReceiving": "Ovo primaš jer su uključeni podsjetnici za te datume."
+  "whyReceiving": "Ovo primaš jer su uključeni podsjetnici za ove datume."
 }

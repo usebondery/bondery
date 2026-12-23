@@ -48,8 +48,6 @@ jobs:
       TURBO_TELEMETRY_DISABLED: 1
       PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON: ${{ secrets.PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON }}
       PRIVATE_CHROME_PRIVATE_SIGNING_KEY: ${{ secrets.PRIVATE_CHROME_PRIVATE_SIGNING_KEY }}
-      TURBO_TEAM: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
-      TURBO_TOKEN: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
       BONDERY_EXTENSION_FLAVOR: ${{ inputs.flavor }}
 
     steps:
@@ -69,6 +67,8 @@ jobs:
         run: node .github/scripts/check-ci-infisical.mjs ${{ inputs.flavor == 'staging' && 'extension-staging' || 'extension' }}
 
       - uses: ./.github/actions/shared/setup-pnpm
+
+      - uses: ./.github/actions/shared/turbo-remote-cache
 
       - name: Resolve asset paths
         id: paths

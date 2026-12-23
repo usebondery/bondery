@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
 import {
   LINKEDIN_CONNECTIONS_BATCH_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
   LINKEDIN_PHOTO_URL_MAX_LENGTH,
   linkedInConnectionsBatchRequestSchema,
   linkedInEnrichmentSchema,
-} from "./linkedin.js";
+} from "#bridge/linkedin.js";
+import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
 
 const AT = "2026-12-14T12:00:00.000Z";
 

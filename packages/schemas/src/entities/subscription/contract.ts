@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   billingIntervalSchema,
   billingSubscriptionStatusSchema,
@@ -7,7 +6,7 @@ import type {
   subscriptionSchema,
   subscriptionStatusSchema,
   subscriptionStatusValueSchema,
-} from "./schema.js";
+} from "#entities/subscription/schema.js";
 import type {
   BillingInterval,
   BillingSubscriptionStatus,
@@ -15,7 +14,8 @@ import type {
   Subscription,
   SubscriptionStatus,
   SubscriptionStatusValue,
-} from "./types.js";
+} from "#entities/subscription/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _SubscriptionStatusValue = Assert<
   IsEqual<SubscriptionStatusValue, z.infer<typeof subscriptionStatusValueSchema>>

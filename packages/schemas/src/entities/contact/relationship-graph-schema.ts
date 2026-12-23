@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { relationshipTypeSchema } from "./schema.js";
+import { relationshipTypeSchema } from "#entities/contact/schema.js";
 import type {
   RelationshipGraphEdge,
   RelationshipGraphGroup,
@@ -7,7 +7,7 @@ import type {
   RelationshipGraphNode,
   RelationshipGraphResponse,
   RelationshipGraphUnlinkedPerson,
-} from "./types.js";
+} from "#entities/contact/types.js";
 
 export const relationshipGraphNodeSchema = z.object({
   avatar: z.string().nullable().describe("Avatar image URL, or null when unset"),

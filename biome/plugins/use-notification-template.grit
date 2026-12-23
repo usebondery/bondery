@@ -1,0 +1,31 @@
+// Rejects a hand-rolled `notifications.show({ color, title, message })` /
+// `notifications.update({ ... })` payload.
+//
+// `@bondery/mantine-next` ships notification templates — errorNotificationTemplate,
+// warningNotificationTemplate, informationNotificationTemplate,
+// successNotificationTemplate, loadingNotificationTemplate and
+// statusNotificationTemplate — that fix the color, icon, radius and message layout
+// for every toast. A literal object picks its own colors and skips the shared
+// NotificationMessage layout, so toasts drift apart.
+//
+// Pass the template call as the argument: `notifications.show(errorNotificationTemplate({...}))`,
+// or spread it when you need extra fields such as `id` or `autoClose`:
+// `notifications.show({ id, ...loadingNotificationTemplate({...}) })`.
+//
+// Only literal payloads that set both `color` and `title` are matched. Persistent,
+// fully custom notifications (a fixed `id`, `autoClose: false`, bespoke message
+// content such as ExtensionUpdateNotificationManager) carry no `title` key and
+// stay allowed. Genuinely custom payloads that do set `title`/`color` need a
+// `biome-ignore lint/plugin` comment that says why no template fits.
+
+language js
+
+or {
+  `notifications.show($payload)`,
+  `notifications.update($payload)`
+} as $call where {
+  $payload <: r"(?s)^\s*\{[\s\S]*\bcolor\s*:[\s\S]*$",
+  $payload <: r"(?s)^\s*\{[\s\S]*\btitle\s*:[\s\S]*$",
+  $payload <: not r"(?s)^[\s\S]*NotificationTemplate\s*\([\s\S]*$",
+  register_diagnostic(span=$payload, message="Do not hand-roll a notification payload with color/title/message. Use a template from @bondery/mantine-next (errorNotificationTemplate, warningNotificationTemplate, informationNotificationTemplate, successNotificationTemplate, loadingNotificationTemplate, statusNotificationTemplate) and pass it to notifications.show/update, spreading it only when you need extra fields like id or autoClose.", severity="error")
+}

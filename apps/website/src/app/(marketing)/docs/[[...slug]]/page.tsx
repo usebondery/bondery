@@ -13,15 +13,17 @@ import {
   isChangelogIndexSlug,
   isUnpublishedChangelogSlug,
 } from "@/lib/changelog";
-import { findFolderByPath, folderDescription, listFolderSlugs } from "@/lib/docs-folders";
+import { findFolderByPath, folderDescription } from "@/lib/docs-folders";
 import { resolveDocsHref } from "@/lib/docs-href";
 import { getDocsLastUpdated } from "@/lib/docs-last-updated";
+import { getDocsOgImageUrl } from "@/lib/docs-og-image";
+import { listDocsStaticParams } from "@/lib/docs-static-params";
 import { filterPageTreeForPathname } from "@/lib/docs-tree";
 import { getDocsGithubUrl, getDocsPageUrl, getPageMarkdownUrl } from "@/lib/get-llm-text";
 import { openapi } from "@/lib/openapi";
-import { getFilteredPageTree, getPageImage, source } from "@/lib/source";
+import { getFilteredPageTree, source } from "@/lib/source";
 
-const HASH_PREFIX_RE = /^#/;
+const HASH_PREFIX_RE = /^#/u;
 type PageProps = {
   params: Promise<{ slug?: string[] }>;
 };
@@ -161,15 +163,8 @@ export default async function DocPage(props: PageProps) {
   );
 }
 
-export async function generateStaticParams() {
-  const pageParams = source
-    .generateParams()
-    .filter((param) => !isUnpublishedChangelogSlug(param.slug));
-  const known = new Set(pageParams.map((param) => (param.slug ?? []).join("/")));
-  const folderParams = listFolderSlugs(getFilteredPageTree().children, known).map((slug) => ({
-    slug,
-  }));
-  return [...pageParams, ...folderParams];
+export function generateStaticParams() {
+  return listDocsStaticParams();
 }
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
@@ -180,6 +175,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     notFound();
   }
 
+  const image = getDocsOgImageUrl(slug);
   const page = source.getPage(slug);
   if (!page) {
     const folder = findFolderByPath(getFilteredPageTree().children, `/docs/${slug.join("/")}`);
@@ -192,11 +188,12 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
         canonical: `/docs/${slug.join("/")}`,
       },
       description: folderDescription(folder),
+      openGraph: { images: [image] },
       title: folder.name,
+      twitter: { card: "summary_large_image", images: [image] },
     };
   }
 
-  const image = getPageImage(page).url;
   const isHidden = page.data.hidden === true;
 
   return {
@@ -204,14 +201,9 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       canonical: page.url,
     },
     description: page.data.description,
-    openGraph: {
-      images: [image],
-    },
+    openGraph: { images: [image] },
     robots: isHidden ? { follow: false, index: false } : undefined,
     title: page.data.title,
-    twitter: {
-      card: "summary_large_image",
-      images: [image],
-    },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }

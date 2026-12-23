@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { GROUP_LABEL_MAX_LENGTH } from "#constants/index.js";
-import { hexColorSchema } from "#primitives/index.js";
 import {
   createdAtSchema,
   entityAuditSchema,
@@ -13,9 +12,9 @@ import {
   makePaginatedListResponseSchema,
   messageResponseSchema,
   personIdsSelectionSchema,
-} from "../_shared/schema.js";
-import { contactsFilterSchema } from "../contact/list-schema.js";
-import { contactListItemSchema, contactPreviewSchema } from "../contact/schema.js";
+} from "#entities/_shared/schema.js";
+import { contactsFilterSchema } from "#entities/contact/list-schema.js";
+import { contactListItemSchema, contactPreviewSchema } from "#entities/contact/schema.js";
 import type {
   AddContactsToGroupRequest,
   AddContactsToGroupResponse,
@@ -32,7 +31,8 @@ import type {
   RemoveGroupMembersRequest,
   RemoveGroupMembersResponse,
   UpdateGroupInput,
-} from "./types.js";
+} from "#entities/group/types.js";
+import { hexColorSchema } from "#primitives/index.js";
 
 const groupEditableFieldsSchema = z.object({
   color: hexColorSchema.describe("Hex color used for the group chip"),

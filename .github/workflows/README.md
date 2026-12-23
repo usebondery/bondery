@@ -40,21 +40,25 @@ shared/
   release-validate.yml     -> shared-release-validate.yml
   release-container.yml    -> shared-release-container.yml
   release-extension.yml    -> shared-release-extension.yml
+  release-openai-plugin.yml -> shared-release-openai-plugin.yml  build + verify the OpenAI plugin ZIP; attach it to the release when `publish` is true
   smoke-bondery.yml        -> shared-smoke-bondery.yml  whole release (api + webapp) behind a real Traefik
   promote-production.yml   -> shared-promote-production.yml
 ```
 
 ## Naming rules
 
-| Prefix             | Meaning                                     | Trigger                                                                                                       |
-| ------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `verify`           | Quality gates                               | **PR only** (`website-build` path-filtered; `contract` always runs). Uses `concurrency` to cancel stale runs. |
-| `stage-images`     | Integration images on main                  | Push to `main` (path-filtered matrix: api, webapp, website)                                                   |
-| `deploy-*`         | Production CD (floating channel)            | Push to `release` (path-filtered); website promotes `:sha` when staged on main                                |
-| `release-*`        | Versioned production releases               | Git tag `vX.Y.Z` (skips `-rc.`)                                                                               |
-| `rc-release`       | Named RC / beta                             | Git tag `vX.Y.Z-rc.N`                                                                                         |
-| `shared-*`         | Reusable workflows (not triggered directly) | `workflow_call` only                                                                                          |
-| `sync-dokploy-env` | Infisical → Dokploy ops env sync            | `workflow_dispatch` (OIDC only; no GitHub secrets)                                                            |
+| Prefix             | Meaning                                                           | Trigger                                                                                                       |
+| ------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `verify`           | Quality gates                                                     | **PR only** (`website-build` path-filtered; `contract` always runs). Uses `concurrency` to cancel stale runs. |
+| `stage-images`     | Integration images on main                                        | Push to `main` (path-filtered matrix: api, webapp, website)                                                   |
+| `deploy-*`         | Production CD (floating channel)                                  | Push to `release` (path-filtered); website promotes `:sha` when staged on main                                |
+| `release-*`        | Versioned production releases                                     | Git tag `vX.Y.Z` (skips `-rc.`)                                                                               |
+| `rc-release`       | Named RC / beta                                                   | Git tag `vX.Y.Z-rc.N`                                                                                         |
+| `shared-*`         | Reusable workflows (not triggered directly)                       | `workflow_call` only                                                                                          |
+| `sync-dokploy-env` | Infisical → Dokploy ops env sync                                  | `workflow_dispatch` (OIDC only; no GitHub secrets)                                                            |
+| `codeql`           | Weekly CodeQL scan → code scanning alerts                         | `schedule` (Mon 04:41 UTC) + `workflow_dispatch`; no PR gate (Semgrep owns that)                              |
+| `semgrep`          | PR gate (new findings fail) + weekly SARIF scan                   | `pull_request` (parallel with `verify`) + `schedule` (Wed 04:53 UTC) + `workflow_dispatch`                    |
+| `trivy`            | Weekly fs scan (deps, Dockerfile, secrets) → code scanning alerts | `schedule` (Tue 04:47 UTC) + `workflow_dispatch`; built-image scan is a follow-up                             |
 
 Display names use ASCII hyphens (for example `Stage - Webapp`) because GitHub rejects some workflow expressions when combined with certain name encodings, and because reusable-workflow `with:` blocks cannot use the `env` context.
 
@@ -73,19 +77,23 @@ Display names use ASCII hyphens (for example `Stage - Webapp`) because GitHub re
 
 Workflows fetch production secrets with `infisical-production-secrets`. Empty webhook skips redeploy (manual Dokploy).
 
-**Extension release** (`shared-release-extension.yml`): `flavor: production` (CWS; omit `manifest.key`) or `flavor: staging` (GitHub RC zip; include key). Production Infisical vs staging Infisical accordingly. **Still on GitHub secrets:** `PRIVATE_CHROME_*` signing keys (CWS CRX only), `BONDERY_OPS_TURBO_*`. **GHCR:** `BONDERY_OPS_GHCR_WRITE_TOKEN` from Infisical production (`ghcr-login-infisical`).
+**Extension release** (`shared-release-extension.yml`): `flavor: production` (CWS; omit `manifest.key`) or `flavor: staging` (GitHub RC zip; include key). Production Infisical vs staging Infisical accordingly. **Still on GitHub secrets:** `PRIVATE_CHROME_*` signing keys (CWS CRX only). **GHCR:** `BONDERY_OPS_GHCR_WRITE_TOKEN` from Infisical production (`ghcr-login-infisical`).
 
-**Turbo remote cache** (`BONDERY_OPS_TURBO_TOKEN` secret + `BONDERY_OPS_TURBO_TEAM` variable):
+**Turbo remote cache** (Vercel Remote Cache): `BONDERY_OPS_TURBO_TOKEN` and `BONDERY_OPS_TURBO_TEAM` live in Infisical **production**, folder `/turbo-remote-cache`. The `turbo-remote-cache` action fetches only that folder via OIDC and exports `TURBO_TOKEN` and `TURBO_TEAM`, so every job that uses it needs `id-token: write`. A job without an OIDC token (a pull request from a fork) or without the keys runs turbo without the remote cache and shows a warning; it does not fail.
 
-| Where                                | Mechanism                                                                                                                  |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `verify` `contract`, `website-build` | `turbo-remote-cache` action                                                                                                |
-| `shared-release-extension`           | job `env` `TURBO_TOKEN` / `TURBO_TEAM`                                                                                     |
-| Docker builds (api, webapp, website) | `shared-docker-build-push` passes `TURBO_TEAM` build-arg + `turbo_token` secret; Dockerfiles mount secret on `turbo build` |
+| Where                                                                                   | Mechanism                                                                                                                                           |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify` `openapi`, `schema-contracts`, `types`, `api-tests`                            | `turbo-remote-cache` action, then `turbo run build --filter=api^...`                                                                                |
+| `bridge-build`                                                                          | `turbo-remote-cache` action, then `turbo run build --filter=@bondery/bridge^...`                                                                    |
+| `release` (Dokploy pin), `sync-dokploy-env`                                             | `turbo-remote-cache` action, then `turbo run build --filter=@bondery/helpers`                                                                       |
+| `shared-release-extension`                                                              | `turbo-remote-cache` action, then `turbo build --filter=chrome-extension...`                                                                        |
+| Docker builds (api, webapp, website): `shared-docker-build-push`, `docker-verify-build` | `turbo-remote-cache` action, then `TURBO_TEAM` build-arg and `turbo_token` BuildKit secret; each Dockerfile mounts the secret only on `turbo build` |
+
+Build workspace packages with `turbo run build`, not `pnpm -r run build` or `pnpm --filter … run build`: only turbo reads the remote cache, and only turbo builds a package's dependencies first. Every `turbo prune` reads the turbo version from the root `package.json` (exact pin), so prune and build use the same turbo.
 
 **Verify path filters:** `website-build` runs when marketing-site paths change. `contract` always runs. API HTTP integration (`test:api`) is not in CI; run manually when changing routes if needed. Auth integration (`pnpm --filter api run test:auth`) is local-only until the suite is repaired.
 
-Docker builds also use GHA layer cache (`cache-from: type=gha`). Builder stages copy pruned manifests and sources, then run a single `pnpm install --no-runtime` with a BuildKit cache mount for the pnpm store (`id=bondery-pnpm-store-v4`). The lockfile does not record `devEngines.runtime` (`runtime: false`); a second frozen install against a turbo-prune lockfile otherwise fails with `missing snapshot for node@runtime`. **Next.js images (webapp, website)** use `output: 'standalone'` and copy only `.next/standalone` into the runner (plus `public` / `.next/static` into that tree). Production builds use Turbopack (Next 16.4+) with `turbopack.root` at the monorepo root and `experimental.turbopackAdditionalRoots` for the pnpm global virtual store (`PNPM_STORE_DIR` in Docker). **API** uses `pnpm deploy --filter=api --prod` for a portable production tree. `--no-runtime` skips downloading Node (already in the image); `pnpm fetch` is not used because it cannot skip runtime packages. Requires BuildKit (enabled by default in Docker 23+ and GitHub Actions `docker/build-push-action`).
+Docker builds also use GHA layer cache (`cache-from: type=gha`). Builder stages copy pruned manifests and sources, then run a single `pnpm install --no-runtime` with a BuildKit cache mount for the pnpm store (`id=bondery-pnpm-store-v4`). The lockfile does not record `devEngines.runtime` (`runtime: false`); a second frozen install against a turbo-prune lockfile otherwise fails with `missing snapshot for node@runtime`. **Next.js images (webapp, website)** use `output: 'standalone'` and copy only `.next/standalone` into the runner (plus `public` / `.next/static` into that tree). Production builds use Turbopack (Next 16.4+) with `turbopack.root` at the monorepo root and `experimental.turbopackAdditionalRoots` for the pnpm global virtual store (`PNPM_STORE_DIR` in Docker). **API** copies the `turbo prune` tree: a `prod-deps` stage installs production dependencies only, `scripts/pkg/stage-package-files.mjs` stages each runtime workspace package's `package.json` and `files`, and the runner copies that workspace with its relative symlinks (no `pnpm deploy`, so pnpm does not need injected workspace packages). `--no-runtime` skips downloading Node (already in the image); `pnpm fetch` is not used because it cannot skip runtime packages. Requires BuildKit (enabled by default in Docker 23+ and GitHub Actions `docker/build-push-action`).
 
 ## Docker channels
 
@@ -149,7 +157,16 @@ If you change lockfile layout or pnpm major version, bump the BuildKit cache id 
 
 **Claude plugin** (`publish-claude-plugin.yml`): the Claude directory follows one git ref, `claude-plugin`. A new tag does not move a ref the directory already tracks, so the workflow fast-forwards that branch to the `vX.Y.Z` commit when the folder changed. Production tags `vX.Y.Z` may move `claude-plugin`; RC tags never do. `workflow_dispatch` takes a `vX.Y.Z` tag and checks out that tag. The run needs `contents: write` and nothing else: no Infisical, no registry key. It fails when `llm-plugins/claude/.claude-plugin/plugin.json` still carries an RC string, and it treats a version-only bump as a green skip so no review opens. The plugin folder is content, not a pnpm workspace package. `verify.yml` runs `pnpm run check:llm-plugins` on every pull request. Portal Submit and Publish stay human steps.
 
-**Claude plugin manifest.** The source of truth is `llm-plugins/src/plugin.config.json`. The config has no version. `node scripts/pkg/build-llm-plugins.mjs` writes `llm-plugins/claude` and `llm-plugins/openai`. `pnpm run sync-version` runs that builder in write mode. The builder stamps the root `package.json` version on both manifests. OpenAI has no git ref.
+**Claude plugin manifest.** The source of truth is `llm-plugins/src/plugin.config.json`. The config has no version. `node scripts/pkg/build-llm-plugins.mjs` writes `llm-plugins/claude` and `llm-plugins/openai`. `pnpm run sync-version` runs that builder in write mode. The builder stamps the root `package.json` version on both manifests. OpenAI has no git ref. Its ZIP is the artifact: see the OpenAI plugin ZIP paragraph.
+
+**OpenAI plugin ZIP** (`shared-release-openai-plugin.yml`): builds the OpenAI plugin ZIP from the tag, verifies it, and keeps it as an Actions artifact. With `publish: true` it also attaches `bondery-openai-plugin-X.Y.Z.zip` to the GitHub release of that tag. A human downloads the ZIP and submits it in the OpenAI portal. No API takes a submission, and Portal Submit and Publish stay human. The ZIP is never committed. The workflow takes `workflow_call` and `workflow_dispatch` with the inputs `tag` and `publish`. It uses no secret and no Infisical. Only the `publish` job has `contents: write`.
+
+| Caller                                  | Job                     | `publish` | Result                                                                                                                                                                                                                                    |
+| --------------------------------------- | ----------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `release.yml` (tag `vX.Y.Z`, push only) | `release_openai_plugin` | `true`    | Attaches the ZIP to the draft release. Needs `validate` and `github_release_init`. Not in `needs` of `deploy_production`, `promote_production_*`, or `github_release_finalize`, so a ZIP failure never marks a good release "do not pin". |
+| `rc-release.yml` (tag `vX.Y.Z-rc.N`)    | `release_openai_plugin` | `false`   | Rehearsal of the production path. Artifact only, never a release asset, so an RC manifest cannot be submitted by mistake. Not in `needs` of `github_release_finalize`.                                                                    |
+
+The job runs `check:llm-plugins`, then `build-llm-plugins.mjs --zip --release-notes`, then `check-openai-zip.mjs`. It compares `llm-plugins/openai` with the previous production tag through `scripts/release/plugin-diff.mjs` and writes the result to the job summary. That comparison is with the previous release, not with the last portal submission. `publish-claude-plugin.yml` uses the same script for the Claude folder.
 
 The Claude manifest sets `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, and `termsOfServiceUrl`. `apps/website/scripts/generate-icons.ts` writes `llm-plugins/src/assets/icon.png` on website `prebuild` and `predev`. The builder copies that file into both packages. These fields are absent: `dependencies`, `defaultEnabled`, `metadata`, `userConfig`, and every component key. `skills/` and `.mcp.json` use their default paths. `pnpm run check:llm-plugins` checks that a listing field points inside the bundle or uses `https://`.
 
@@ -159,7 +176,8 @@ The Claude manifest sets `icon`, `documentationUrl`, `supportUrl`, `privacyPolic
 2. Machine identity `f8b9e69d-bc32-4066-ad99-8ad6ecff2d21` — **read** on **production** and **staging**.
 3. OIDC subjects cover: `release.yml`, `rc-release.yml`, `shared-release-extension.yml`, `deploy-website.yml`, `publish-mcp-registry.yml`, smoke workflows, `sync-dokploy-env.yml`.
 4. Audience: `https://github.com/usebondery`.
-5. GitHub retains only Turbo (`BONDERY_OPS_TURBO_*`) and Chrome signing (`PRIVATE_CHROME_*`) secrets.
+5. Production folder `/turbo-remote-cache` holds `BONDERY_OPS_TURBO_TOKEN` and `BONDERY_OPS_TURBO_TEAM`.
+6. GitHub retains only Chrome signing (`PRIVATE_CHROME_*`) secrets.
 
 Release smoke (`shared-smoke-bondery.yml`, `smoke-bondery-stack.yml`) boots the API with `NODE_ENV=production`, which **live-verifies SMTP** at startup. Fake `smtp.example.com` placeholders from `deploy/bondery/.env.example` fail that check.
 

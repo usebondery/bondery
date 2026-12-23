@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Kuidas Bondery alguse sai"
+  },
+  "AiClients": {
+    "WorksWith": "Töötab koos"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Anna oma kontaktide nimekiri Claude'ile või mõnele teisele MCP-kliendile.",
+      "Title": "Sinu võrgustik, sinu tehisintellektis"
+    },
+    "KeepInTouch": {
+      "Description": "Sünnipäevad ja tähtpäevad jõuavad sinu postkasti juba varakult.",
+      "Title": "Meeldetuletused oluliste kuupäevade kohta e-posti teel"
+    },
+    "Network": {
+      "Description": "Otsi oma võrgustikust. Vaata enne minekut, kes on selles linnas.",
+      "Title": "Leia kedagi"
+    },
+    "Sources": {
+      "Description": "Kõik allikad koondatakse ühte nimekirja, ka dubleeritud andmed.",
+      "Title": "Kõik inimesed, keda oled kohanud, ühes kohas"
+    },
+    "Spreadsheet": {
+      "Description": "Sinu kontaktid väärivad enamat kui tabelit või telefonimärke.",
+      "Title": "Parem kui tabel"
+    },
+    "Timeline": {
+      "Description": "Märkmed ja ajalugu iga isiku kohta.",
+      "Title": "Pea meeles iga vestlust"
+    }
+  },
+  "Contact": {
+    "Discord": "Vestle meiega Discordis",
+    "Reddit": "Postita meie Redditisse",
+    "Subtitle": "On sul küsimusi või tagasisidet? Oleme siin, et aidata või lihtsalt vestelda!",
+    "Title": "Võta meiega ühendust"
+  },
+  "Cta": {
+    "Button": "Alusta oma võrgustiku loomist",
+    "Title": "Kas oled valmis oma võrgustikku korraldama?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Jah. Bondery on kõigi põhiliste funktsioonidega tasuta. Lisafunktsioonide jaoks on olemas premium-versioon, kuid põhiline isiklik PRM-funktsionaalsus jääb igaveseks tasuta.",
+        "Question": "Kas Bonderyt saab kasutada tasuta?"
+      },
+      "Private": {
+        "Answer": "Bondery on privaatsust esikohale seadev ja avatud lähtekoodiga. Sinu suhete andmeid käsitletakse, pöörates erilist tähelepanu kasutaja kontrollile ja läbipaistvusele. Me ei müü kunagi sinu andmeid ega kasuta neid reklaami eesmärgil.",
+        "Question": "Kas mu andmed on Bonderys privaatsed?"
+      },
+      "SelfHost": {
+        "Answer": "Jah. Bondery on avatud lähtekoodiga ja sisaldab Docker Compose'i paketti isehostimiseks. Vaata isehostimise juhendit dokumentatsioonis.",
+        "DocsLinkLabel": "dokumentides olev isehostimise juhend",
+        "Question": "Kas ma saan Bondery ise hostida?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery on avatud lähtekoodiga isiklik CRM (=PRM), mis aitab sul jälgida suhteid, meeles pidada olulisi üksikasju ja hoida sidet oma võrgustikuga.",
+        "Question": "Mis on Bondery?"
+      }
+    },
+    "Title": "Korduma kippuvad küsimused"
+  },
+  "Features": {
+    "Title": "Kõik, mida vajad tugevamate sidemete loomiseks"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Ettevõte",
+      "Connect": "Võta meiega ühendust",
+      "Legal": "Õiguslik teave",
+      "Product": "Toode"
+    },
+    "Links": {
+      "Blog": "Blogi",
+      "Contact": "Võta meiega ühendust",
+      "Docs": "Dokumendid",
+      "Features": "Funktsioonid",
+      "Pricing": "Hinnad",
+      "Privacy": "Privaatsuspoliitika",
+      "Roadmap": "Tegevuskava",
+      "Security": "Turvalisus",
+      "Status": "Staatus",
+      "Terms": "Kasutustingimused"
+    },
+    "Theme": {
+      "Aria": "Teema",
+      "Dark": "Tume",
+      "Light": "Hele",
+      "System": "Süsteem"
+    }
+  },
+  "GetStarted": "Alusta",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Sulge menüü",
+      "CloseNavigationMenu": "Sulge navigeerimismenüü",
+      "MobileNavigation": "Mobiilne navigeerimine",
+      "OpenNavigationMenu": "Ava navigeerimismenüü",
+      "PrimaryNavigation": "Peamine navigeerimine"
+    },
+    "LoginOrSignUp": "Logi sisse või registreeru",
+    "Nav": {
+      "Blog": "Blogi",
+      "Docs": "Dokumendid",
+      "Features": "Funktsioonid",
+      "Pricing": "Hinnad"
+    },
+    "NavigationTitle": "Navigatsioon"
+  },
+  "Hero": {
+    "ImageAlt": "Bonderyi avaleht koos suhtluse ajajoone, kontaktide statistika ja meeldetuletustega",
+    "LearnMore": "Lisateave",
+    "Subtitle": "Bondery on isiklik CRM, mis koondab kõik sinu kunagi kohtatud inimesed ühte kohta, hoiab nende andmed sünkroonis ja tuletab meelde, et nendega ühendust hoida.",
+    "Title": "Loome tugevamaid sidemeid"
+  },
+  "LanguageSearch": "Otsi keelt...",
+  "Logo": {
+    "HomepageAriaLabel": "Bonderyi koduleht"
+  },
+  "Meta": {
+    "ContactDescription": "Võta ühendust Bondery meeskonnaga, kui vajad abi, soovid anda tagasisidet või küsida koostöö võimaluste kohta.",
+    "ContactTitle": "Kontakt",
+    "HomeImageAlt": "Bondery – halda oma isiklikke ja tööalaseid suhteid",
+    "SiteDescription": "Bondery on avatud lähtekoodiga PRM-rakendus (Personal Relationship Manager), mis aitab sul suhteid jälgida, üksikasju meeles pidada ja oma võrgustikuga ühenduses püsida.",
+    "SiteTitle": "Bondery: avatud lähtekoodiga isiklik CRM, mis aitab luua paremaid suhteid"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Piiramatu arv kontakte",
+        "History": "Suhtlusajalugu",
+        "Reminders": "Sünnipäeva- ja kuupäevamärguanded"
+      },
+      "Name": "Tasuta",
+      "Price": "0 dollarit",
+      "Tagline": "Kõik põhilised funktsioonid."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI-assistent",
+        "PrioritySupport": "Prioriteetne tugi",
+        "SmartSearch": "Nutikas otsing",
+        "WritingCopilot": "Kirjutamise abimees"
+      },
+      "Name": "Premium",
+      "Period": "/kuu",
+      "Price": "10 dollarit",
+      "Tagline": "Kogenud kasutajatele."
+    },
+    "Title": "Lihtne hinnakujundus"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "Hostitud ELis",
+      "OpenSource": "Avatud lähtekood (AGPL-3.0)",
+      "SelfHostOrExport": "Võid ise hostida või igal ajal eksportida"
+    },
+    "SelfHostingGuide": "Isemajutamise juhend",
+    "Title": "Privaatsus on selle olemus. See kuulub sulle.",
+    "ViewOnGitHub": "Vaata GitHubis"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Rajasin aluse.",
+        "Role": "Asutaja"
+      }
+    },
+    "Title": "Kes vastab sinu küsimustele?"
+  }
+}

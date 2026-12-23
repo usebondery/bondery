@@ -10,7 +10,7 @@ import {
   BRIDGE_RECENT_URNS_MAX,
   BRIDGE_REQUEST_ID_MAX_LENGTH,
   LINKEDIN_HANDLE_MAX_LENGTH,
-} from "./limits.js";
+} from "#bridge/limits.js";
 
 interface BridgeSessionArgs {
   [key: string]: never;

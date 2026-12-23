@@ -1,6 +1,6 @@
 import type { GroupWithCount } from "@bondery/schemas";
 import { useEffect, useState } from "react";
-import { SelectOptionRow, SelectSheet } from "@/components/ui/Select";
+import { SelectOptionRow, SelectSheet } from "@/components/ui/select";
 import { Text } from "@/components/ui/Text";
 import { useCommonTranslations, useMobileContactsTranslations } from "@/lib/i18n/generated/hooks";
 import { mapGroupToSelectItem } from "@/lib/select/mapGroupToSelectItem";
@@ -95,11 +95,13 @@ export function ContactsAddToGroupsSheet({
 
   function performAdd() {
     const selectionState = useContactsSelection.getState();
-    const scope = loadedGroupMembers
-      ? { loadedGroupMembers }
-      : filterGroupId
-        ? { groupId: filterGroupId }
-        : undefined;
+    const resolveScope = () => {
+      if (loadedGroupMembers) {
+        return { loadedGroupMembers };
+      }
+      return filterGroupId ? { groupId: filterGroupId } : undefined;
+    };
+    const scope = resolveScope();
     const personIds = resolveContactsSelectionPersonIds(selectionState, debouncedQuery, scope);
     const targetGroupIds = Array.from(selectedGroupIds);
 

@@ -6,10 +6,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { linkedInEnrichmentSchema } from "@bondery/schemas/bridge/linkedin";
 import { parseHTML } from "linkedom";
-import { createScriptedHost } from "./__fixtures__/scriptedHost.js";
-import { baseline, discover, enrich, session } from "./ops.js";
-import { withFakeTimers } from "./scrape/__fixtures__/memoryHost.js";
-import { loadFixture } from "./scrape/__fixtures__/sectionHarness.js";
+import { createScriptedHost } from "#linkedin/__fixtures__/scriptedHost.js";
+import { baseline, discover, enrich, session } from "#linkedin/ops.js";
+import { withFakeTimers } from "#linkedin/scrape/__fixtures__/memoryHost.js";
+import { loadFixture } from "#linkedin/scrape/__fixtures__/sectionHarness.js";
 
 const DAY = 86_400_000;
 const T = 1_700_000_000_000;

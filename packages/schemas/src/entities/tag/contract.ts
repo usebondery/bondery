@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   addContactsToTagResponseSchema,
   contactTagBodySchema,
@@ -18,7 +17,7 @@ import type {
   tagUpdateResponseSchema,
   tagWithCountSchema,
   updateTagSchema,
-} from "./schema.js";
+} from "#entities/tag/schema.js";
 import type {
   AddContactsToTagResponse,
   ContactTagBody,
@@ -37,7 +36,8 @@ import type {
   TagUpdateResponse,
   TagWithCount,
   UpdateTagInput,
-} from "./types.js";
+} from "#entities/tag/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _Tag = Assert<IsEqual<Tag, z.infer<typeof tagSchema>>>;
 export type _TagWithCount = Assert<IsEqual<TagWithCount, z.infer<typeof tagWithCountSchema>>>;

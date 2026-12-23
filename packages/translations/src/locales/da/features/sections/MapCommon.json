@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Kortkilder",
   "AttributionTooltip": "OpenStreetMap-bidrag. Brickor från OpenFreeMap.",
+  "ClusterCountAria": "{count} personer på dette sted",
+  "ClusterCountAria_one": "{count} person på dette sted",
+  "ClusterCountAria_other": "{count} personer på dette sted",
   "Location": "Plats",
   "ZoomControls": "Kartzoom",
   "ZoomIn": "Zooma in",

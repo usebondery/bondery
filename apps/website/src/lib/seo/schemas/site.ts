@@ -1,4 +1,5 @@
 import { SOCIAL_LINKS, SUPPORT_EMAIL } from "@bondery/helpers";
+import { SUPPORTED_LOCALES } from "@bondery/schemas/locale";
 import type { Organization, SoftwareApplication, WebSite, WithContext } from "schema-dts";
 import { LEGAL_ENTITY } from "@/data/company";
 import { sveetya } from "@/data/team";
@@ -21,7 +22,7 @@ export function buildOrganizationSchema(): WithContext<Organization> {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        availableLanguage: ["en"],
+        availableLanguage: [...SUPPORTED_LOCALES],
         contactType: "customer support",
         email: SUPPORT_EMAIL,
       },

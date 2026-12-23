@@ -5,7 +5,7 @@ export {
   subscriptionSchema,
   subscriptionStatusSchema,
   subscriptionStatusValueSchema,
-} from "./schema.js";
+} from "#entities/subscription/schema.js";
 export type {
   BillingInterval,
   BillingSubscriptionStatus,
@@ -13,4 +13,4 @@ export type {
   Subscription,
   SubscriptionStatus,
   SubscriptionStatusValue,
-} from "./types.js";
+} from "#entities/subscription/types.js";

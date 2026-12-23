@@ -1,4 +1,5 @@
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
+import type { FeatureId } from "@bondery/schemas/features";
 import type { Route } from "next";
 import { routeAssert } from "./route/assert";
 
@@ -15,6 +16,14 @@ export type AppNavLabelKey =
   | "Settings";
 
 export type AppNavLinkDef = {
+  /**
+   * The optional feature this destination belongs to.
+   *
+   * The sidebar and the command palette drop the link on a deployment that cannot offer it, and
+   * the route's own layout answers 404. A link to a page that does not work is worse than no
+   * link, so there is no disabled variant. See ADR 0038 section 7.
+   */
+  feature?: FeatureId;
   href: Route;
   labelKey: AppNavLabelKey;
 };
@@ -48,6 +57,7 @@ export const primaryAppNavLinks: AppNavLinkDef[] = [
 
 /** Chat lives in the sidebar Chat panel / collapsed icon, not the Browse list. */
 export const chatAppNavLink: AppNavLinkDef = {
+  feature: "ai-chat",
   href: routeAssert(WEBAPP_ROUTES.CHAT),
   labelKey: "Chat",
 };

@@ -19,7 +19,7 @@ Answer "who should I contact" with two clean lists. Do not mix them.
 Keep two lists. Give each list its own heading, and never merge them.
 
 - **Overdue keep-in-touch.** Each row: full name, cadence in days, and the last interaction date.
-- **Dates coming up.** Each row: full name, the date, and how many days away.
+- **Dates coming up.** Each row: full name, the date, and how many days away. The date is `occurrenceDate`. Do not use `importantDate.date`, which keeps the original year.
 
 Put the overdue total above the first list, taken from `get_keep_in_touch_count`. Each list stops at 25 rows. Say when it does.
 
@@ -41,4 +41,4 @@ When both lists are empty, say nobody is due this week. Do not pad the answer.
 - **Nobody due:** when both lists are empty, say nobody is due this week. Suggest checking again next week or lowering a cadence in the app.
 - **Cap:** each list stops at 25 rows. Say when a list is capped, and page with `offset` when the user wants the rest.
 - **Own card delete block:** `delete_contact` cannot delete the user's own card. This skill never deletes.
-- **Wrong tool result:** if a tool returns a wrong or confusing result, call `create_agent_feedback` with the tool name, what you expected, what you got, and the `request_id`. Never include names, emails, notes, or phone numbers in the report.
+- **Wrong tool result:** if a tool returns a wrong or confusing result, tell the user what went wrong and offer to report it to the Bondery team. Call `create_agent_feedback` only after the user says yes, every time. Send a short description of the fault: the tool name, what you expected, what you got, and the `request_id`. Never send the conversation, its history, a summary of it, or any names, emails, notes, or phone numbers.

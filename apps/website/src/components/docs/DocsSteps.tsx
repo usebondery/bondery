@@ -1,39 +1,27 @@
-import { Group, ThemeIcon } from "@mantine/core";
-import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import { type NumberedStep, NumberedSteps } from "@bondery/mantine-next";
+import { Children, isValidElement, type ReactNode } from "react";
 
 type DocsStepProps = {
   children: ReactNode;
-  /** Injected by `DocsSteps` so the marker shows the visible step number. */
-  index?: number;
 };
 
+/**
+ * The MDX `<Steps>` block. It renders the shared `NumberedSteps` at the large docs size and
+ * gives each step body the prose rhythm class, so headings, paragraphs and code blocks inside a
+ * step space the same way as in the page body.
+ */
 export function DocsSteps({ children }: { children: ReactNode }) {
-  return (
-    // Layout lives in `docs.css` under `.docsSteps`. Do not set `margin` or `gap`
-    // inline: the prose rhythm in that file owns the vertical spacing, and an
-    // inline margin beats it.
-    <ol className="docsSteps">
-      {Children.map(children, (child, index) => {
-        if (isValidElement<DocsStepProps>(child)) {
-          return cloneElement(child, { index: index + 1 });
-        }
-        return child;
-      })}
-    </ol>
-  );
+  const steps: NumberedStep[] = [];
+  for (const child of Children.toArray(children)) {
+    if (isValidElement<DocsStepProps>(child)) {
+      steps.push({ content: child.props.children, id: String(child.key) });
+    }
+  }
+
+  return <NumberedSteps bodyClassName="docsRhythm" size="lg" steps={steps} />;
 }
 
-export function DocsStep({ children, index }: DocsStepProps) {
-  return (
-    <li className="docsStep">
-      <Group align="flex-start" gap="sm" wrap="nowrap">
-        {typeof index === "number" ? (
-          <ThemeIcon radius="xl" size="xl" variant="light">
-            {index}
-          </ThemeIcon>
-        ) : null}
-        <div className="docsStepBody docsRhythm">{children}</div>
-      </Group>
-    </li>
-  );
+/** The MDX `<Step>`. `DocsSteps` reads its children, so it renders no markup of its own. */
+export function DocsStep({ children }: DocsStepProps) {
+  return children;
 }

@@ -1,6 +1,6 @@
 import { canonicalLinkedInHandle } from "#socials/canonical-profile.js";
 
-const LINKEDIN_IN_PATH_RE = /\/in\/([^/]+)/i;
+const LINKEDIN_IN_PATH_RE = /\/in\/(?<slug>[^/]+)/iu;
 
 function linkedInCanonical(value: string): string | null {
   const trimmed = value.trim();
@@ -28,8 +28,9 @@ export function linkedInProfileUrl(handle: string): string {
 
 export function getLinkedInUsernameFromPathname(pathname: string): string | null {
   const match = pathname.match(LINKEDIN_IN_PATH_RE);
-  if (!match?.[1]) {
+  const slug = match?.groups?.["slug"];
+  if (!slug) {
     return null;
   }
-  return linkedInCanonical(match[1]);
+  return linkedInCanonical(slug);
 }

@@ -89,6 +89,8 @@ export interface VCardRelated {
 
 export interface VCardDateValue {
   calscale?: string;
+  /** True when the property carries `X-APPLE-OMIT-YEAR`: the year in `value` is a placeholder. */
+  omitYear?: boolean;
   value: string;
   valueType: "date-and-or-time" | "text";
 }
@@ -186,7 +188,12 @@ export interface VCardContactDraft {
   longitude: number | null;
   middleName: string | null;
   notes: string | null;
-  phones: Array<{ prefix: string; value: string; type: "home" | "work"; preferred: boolean }>;
+  phones: Array<{
+    prefix: string;
+    value: string;
+    type: "mobile" | "home" | "work";
+    preferred: boolean;
+  }>;
   raw: VCardRaw;
   signal: string | null;
   timezone: string | null;

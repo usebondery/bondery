@@ -6,14 +6,12 @@ import { getTelephoneReactMaskExpression, parsePhoneNumber } from "@bondery/help
 import {
   ActionIconButton,
   ActionIconLink,
-  DescribedSelect,
-  type DescribedSelectOption,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import {
-  type ContactType,
   firstZodErrorMessage,
   type PhoneEntry,
+  type PhoneType,
   replacePhonesSchema,
 } from "@bondery/schemas";
 import { Card, Group, Input, Loader, Menu, Stack, Tooltip } from "@mantine/core";
@@ -33,13 +31,14 @@ import { IMaskInput } from "react-imask";
 import type { ContactInfoLabels } from "@/lib/contacts/contact-info-labels";
 import { createDraftPhone, MAX_PHONE_ENTRIES } from "../../utils/contactInfoUtils";
 import { ContactInfoPrefixSelect } from "./ContactInfoPrefixSelect";
+import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactPhonesSectionProps {
   labels: ContactInfoLabels;
   onPhonesChange: (phones: PhoneEntry[]) => void;
   onSave: (payload?: { phones?: PhoneEntry[] }) => void;
   phones: PhoneEntry[];
-  phoneTypeOptions: DescribedSelectOption[];
+  phoneTypeOptions: ContactTypePickerOption[];
   savingField: string | null;
   showSchemaNotification: (message?: string) => void;
 }
@@ -111,7 +110,7 @@ export function ContactPhonesSection({
   };
 
   const handlePhoneChange = (index: number, value: string) => {
-    const rawValue = value.replace(/\D/g, "");
+    const rawValue = value.replace(/\D/gu, "");
     const parsed = parsePhoneNumber(value);
     const changes =
       parsed && value.includes("+")
@@ -121,7 +120,7 @@ export function ContactPhonesSection({
   };
 
   const handleDraftPhoneChange = (value: string) => {
-    const rawValue = value.replace(/\D/g, "");
+    const rawValue = value.replace(/\D/gu, "");
     const parsed = parsePhoneNumber(value);
 
     if (parsed && value.includes("+")) {
@@ -143,7 +142,7 @@ export function ContactPhonesSection({
     persistPhones(localPhones.map((phone, i) => (i === index ? { ...phone, prefix } : phone)));
   };
 
-  const handlePhoneTypeChange = (index: number, type: ContactType) => {
+  const handlePhoneTypeChange = (index: number, type: PhoneType) => {
     persistPhones(localPhones.map((phone, i) => (i === index ? { ...phone, type } : phone)));
   };
 
@@ -208,16 +207,10 @@ export function ContactPhonesSection({
               value={phone.value}
             />
 
-            <DescribedSelect
-              aria-label={text.typeLabel}
-              data={phoneTypeOptions}
-              onChange={(value) => {
-                if (!value) {
-                  return;
-                }
-                handlePhoneTypeChange(index, value as ContactType);
-              }}
-              size="sm"
+            <ContactTypePicker
+              ariaLabel={text.typeLabel}
+              onChange={(value) => handlePhoneTypeChange(index, value as PhoneType)}
+              options={phoneTypeOptions}
               style={{ flex: "0 0 110px" }}
               value={phone.type}
             />
@@ -334,20 +327,16 @@ export function ContactPhonesSection({
               value={draftPhone.value}
             />
 
-            <DescribedSelect
-              aria-label={text.typeLabel}
-              data={phoneTypeOptions}
+            <ContactTypePicker
+              ariaLabel={text.typeLabel}
               disabled={savingField === "phones"}
-              onChange={(value) => {
-                if (!value) {
-                  return;
-                }
+              onChange={(value) =>
                 setDraftPhone((previous) => ({
                   ...previous,
-                  type: value as ContactType,
-                }));
-              }}
-              size="sm"
+                  type: value as PhoneType,
+                }))
+              }
+              options={phoneTypeOptions}
               style={{ flex: "0 0 110px" }}
               value={draftPhone.type}
             />

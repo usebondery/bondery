@@ -4,9 +4,9 @@ import {
 } from "@bondery/helpers/name";
 import { canonicalSocialHandle } from "@bondery/helpers/socials";
 
-const REPEATED_CHAR_PATTERN = /^(.)\1+$/u;
-const HTTP_PROTOCOL_PATTERN = /^https?:\/\//i;
-const DOT_UNDERSCORE_SEPARATOR_PATTERN = /[._]+/;
+const REPEATED_CHAR_PATTERN = /^(?<group1>.)\1+$/u;
+const HTTP_PROTOCOL_PATTERN = /^https?:\/\//iu;
+const DOT_UNDERSCORE_SEPARATOR_PATTERN = /[._]+/u;
 
 /** Shortest username the compact-name splitter tries to split. */
 const MIN_COMPACT_USERNAME_LENGTH = 4;

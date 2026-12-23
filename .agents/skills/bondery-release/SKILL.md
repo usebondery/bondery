@@ -70,6 +70,7 @@ Full index: [references/README.md](references/README.md).
 
 - [ ] `pnpm check` and `pnpm run check:versions` pass on the release branch before the first push
 - [ ] Target RC cut merged to `main`; `stage-images` produced `:sha-<short>` + `:X.Y.Z-rc.N` + `:beta`; `vX.Y.Z-rc.N` verify succeeded
+- [ ] After RC verify succeeds: run the issue follow-up dry run for that RC via [`.agents/skills/bondery-github-issues/scripts/issue-follow-up.mjs`](../bondery-github-issues/scripts/issue-follow-up.mjs) ([`bondery-github-issues`](../bondery-github-issues/SKILL.md)). Read each printed comment; ask the operator before any `--post`. Do not post as an unattended checklist step.
 - [ ] Production drop-`-rc` prerequisites on `main` complete ([prerequisites.md](references/prerequisites.md))
 - [ ] Changelog dated section cut (`bondery-changelog`) for production only
 - [ ] `vX.Y.Z` tagged; CWS job succeeded; **user confirmed CWS live** before approving `production-containers`
@@ -77,5 +78,6 @@ Full index: [references/README.md](references/README.md).
 - [ ] `deploy_production` succeeded: Dokploy holds `BONDERY_INFRA_VERSION=X.Y.Z` and api + webapp redeployed together
 - [ ] Live extension recorded: `pnpm run release:record-extension X.Y.Z`, then `pnpm run sync-version` (next PR)
 - [ ] Manual smoke: login + one authenticated mutation on product stack
+- [ ] After production checklist passes: run the production issue follow-up dry run ([`bondery-github-issues`](../bondery-github-issues/SKILL.md), same script). Ask before each comment and before each close; use `--post` only with explicit approval.
 - [ ] ROADMAP cards updated (Ready for Release → Released) per [`bondery-roadmap`](../bondery-roadmap/SKILL.md)
 - [ ] Post-release comms if monthly release ([post-release.md](references/post-release.md))

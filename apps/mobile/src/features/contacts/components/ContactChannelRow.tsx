@@ -1,4 +1,4 @@
-import type { ContactAddressType, ContactType } from "@bondery/schemas";
+import type { ContactAddressType, ContactType, PhoneType } from "@bondery/schemas";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { Pressable } from "@/components/ui/Pressable";
@@ -22,7 +22,7 @@ interface ContactChannelRowProps {
   onLongPress: () => void;
   onPress: () => void;
   primaryLabel: string;
-  type: ContactType | ContactAddressType;
+  type: ContactType | PhoneType | ContactAddressType;
   typeNamespace?: "ContactInfo" | "ContactAddress";
 }
 

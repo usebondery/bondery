@@ -1,0 +1,31 @@
+// Rejects relative imports and re-exports (`./x.js`, `../x.js`) in workspace package source.
+//
+// Dev runs every app from package `src` (docs/adr/0039-workspace-packages-source-in-dev.mdx).
+// Turbopack does not map a NodeNext `./x.js` specifier to the `./x.ts` file next to it, so a
+// relative import that works under tsc and Node breaks `next dev`. A `#` specifier goes through
+// the package.json `imports` map, which `pnpm run sync-exports` writes: the source conditions
+// point it at `src/*.ts` (or the exact `.tsx` file) and `default` at `dist/*.js`.
+//
+// Write the path from the package `src` folder with a `.js` extension:
+// `import { x } from "#boot/report.js"` for `src/boot/report.ts`.
+//
+// Allowed: JSON data files outside `src` (`../manifest.json`), which resolve the same from
+// `src` and `dist`, and generated folders (Prisma, i18n codegen) that another tool writes.
+
+language js
+
+or {
+  `import $_ from $source`,
+  `import $source`,
+  `export $_ from $source`,
+  `export { $names } from $source`,
+  `export type { $names } from $source`,
+  `export * from $source`,
+  `import($source)`
+} as $stmt where {
+  $source <: r".\.\.?/.*",
+  $source <: not r".*\.json.",
+  $filename <: r"(?:.*\W)?packages\W[a-z-]+\Wsrc\W.*",
+  $filename <: not r"(?:.*\W)?packages\W[a-z-]+\Wsrc\W(?:.*\W)?generated\W.*",
+  register_diagnostic(span=$stmt, message="Import package-internal modules with a `#` path, not a relative one. Write the path from the package `src` folder with a `.js` extension, for example `#boot/report.js` for `src/boot/report.ts`. Turbopack in `next dev` cannot map a relative `.js` specifier to its `.ts` file.", severity="error")
+}

@@ -81,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           PLUGIN="llm-plugins/claude"
-          mkdir -p "$RUNNER_TEMP/tag" "$RUNNER_TEMP/branch"
+          BASE="refs/remotes/origin/claude-plugin"
 
           if ! git cat-file -e "HEAD:$PLUGIN" 2>/dev/null; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -89,35 +89,13 @@ jobs:
             exit 0
           fi
 
-          if git fetch origin "+refs/heads/claude-plugin:refs/remotes/origin/claude-plugin" 2>/dev/null; then
-            # A branch without the plugin path reads as "everything is new".
-            git archive refs/remotes/origin/claude-plugin "$PLUGIN" 2>/dev/null \
-              | tar -x -C "$RUNNER_TEMP/branch" 2>/dev/null \
-              || echo "claude-plugin has no $PLUGIN yet."
-          else
+          if ! git fetch origin "+refs/heads/claude-plugin:$BASE" 2>/dev/null; then
             echo "claude-plugin branch does not exist yet. This run seeds it."
           fi
 
-          git archive HEAD "$PLUGIN" | tar -x -C "$RUNNER_TEMP/tag"
-
-          # The manifest version moves on every release and must not open a review.
-          node - "$RUNNER_TEMP/tag/$PLUGIN/.claude-plugin/plugin.json" "$RUNNER_TEMP/branch/$PLUGIN/.claude-plugin/plugin.json" <<'NODE'
-          const fs = require("node:fs");
-          for (const path of process.argv.slice(2)) {
-            if (!fs.existsSync(path)) continue;
-            const manifest = JSON.parse(fs.readFileSync(path, "utf8"));
-            manifest.version = "0.0.0";
-            fs.writeFileSync(path, `${JSON.stringify(manifest, null, 2)}\n`);
-          }
-          NODE
-
-          if diff -r "$RUNNER_TEMP/tag/$PLUGIN" "$RUNNER_TEMP/branch/$PLUGIN" > "$RUNNER_TEMP/plugin.diff"; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No plugin change at $PLUGIN_TAG. Nothing to publish."
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            cat "$RUNNER_TEMP/plugin.diff"
-          fi
+          # The manifest version moves on every release and must not open a review. The script
+          # ignores it. A branch without the plugin path, or no branch at all, reads as changed.
+          node scripts/release/plugin-diff.mjs --host claude --base "$BASE" --head HEAD --allow-missing-base >> "$GITHUB_OUTPUT"
 
       - name: Fast-forward the claude-plugin branch
         if: steps.diff.outputs.changed == 'true'

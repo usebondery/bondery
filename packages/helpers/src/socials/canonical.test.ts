@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { canonicalSocialHandle } from "./canonical.js";
-import { CANONICAL_SOCIAL_FIXTURES } from "./canonical-fixtures.js";
-import { createSocialUrl, processContactSocialFieldValue } from "./socials-helpers.js";
+import { canonicalSocialHandle } from "#socials/canonical.js";
+import { CANONICAL_SOCIAL_FIXTURES } from "#socials/canonical-fixtures.js";
+import { createSocialUrl, processContactSocialFieldValue } from "#socials/socials-helpers.js";
 
-const LINKEDIN_IN_PATH_RE = /\/in\//;
-const DIGITS_RE = /^\d+$/;
+const LINKEDIN_IN_PATH_RE = /\/in\//u;
+const DIGITS_RE = /^\d+$/u;
 
 describe("canonicalSocialHandle", () => {
   for (const fixture of CANONICAL_SOCIAL_FIXTURES) {

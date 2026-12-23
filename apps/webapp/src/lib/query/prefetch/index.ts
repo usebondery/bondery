@@ -1,4 +1,5 @@
 export { prefetchApiKeys } from "./apiKeys";
+export { prefetchCarddav } from "./carddav";
 export { fetchChatSessionMessages, prefetchChatSessions } from "./chat";
 export {
   fetchContactDetail,

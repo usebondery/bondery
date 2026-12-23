@@ -6,7 +6,8 @@ import {
 } from "#socials/canonical-profile.js";
 import { normalizeWebsiteUrl } from "#socials/normalize-website-url.js";
 
-const WHATSAPP_URL_RE = /(?:https?:\/\/)?(?:wa\.me|api\.whatsapp\.com\/send\?phone=)\/?([\d]+)/i;
+const WHATSAPP_URL_RE =
+  /(?:https?:\/\/)?(?:wa\.me|api\.whatsapp\.com\/send\?phone=)\/?(?<phone>[\d]+)/iu;
 
 type CanonicalSocialHandleOptionsFields = {
   defaultCountry?: string | null;
@@ -19,7 +20,7 @@ function canonicalPhoneHandle(
   options?: CanonicalSocialHandleOptionsFields,
 ): string | null {
   if (platform === "whatsapp") {
-    const fromUrl = input.match(WHATSAPP_URL_RE)?.[1];
+    const fromUrl = input.match(WHATSAPP_URL_RE)?.groups?.["phone"];
     if (fromUrl) {
       const stored = normalizePhoneSocialStorage(`+${fromUrl}`, options);
       return stored.length > 0 ? stored : null;

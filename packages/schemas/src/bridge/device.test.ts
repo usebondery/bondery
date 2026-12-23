@@ -7,8 +7,8 @@ import {
   bridgeHeartbeatRequestSchema,
   bridgeHeartbeatResponseSchema,
   bridgeRegisterDeviceRequestSchema,
-} from "./device.js";
-import { BRIDGE_DEVICE_NAME_MAX_LENGTH } from "./run.js";
+} from "#bridge/device.js";
+import { BRIDGE_DEVICE_NAME_MAX_LENGTH } from "#bridge/run.js";
 
 const AT = "2026-12-14T12:00:00.000Z";
 const DEVICE_ID = "11111111-1111-4111-8111-111111111111";

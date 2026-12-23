@@ -1,4 +1,4 @@
-const SINGLE_PATH_SEGMENT_RE = /^\/([^/]+)\/?$/;
+const SINGLE_PATH_SEGMENT_RE = /^\/(?<segment>[^/]+)\/?$/u;
 
 /** First path segments that are Instagram sections, not profiles. */
 const RESERVED_SEGMENTS: ReadonlySet<string> = new Set([
@@ -18,6 +18,6 @@ const RESERVED_SEGMENTS: ReadonlySet<string> = new Set([
  * @param pathname A URL path, for example `window.location.pathname`.
  */
 export function parseInstagramProfilePath(pathname: string): string | null {
-  const segment = pathname.match(SINGLE_PATH_SEGMENT_RE)?.[1];
+  const segment = pathname.match(SINGLE_PATH_SEGMENT_RE)?.groups?.["segment"];
   return segment && !RESERVED_SEGMENTS.has(segment) ? segment : null;
 }

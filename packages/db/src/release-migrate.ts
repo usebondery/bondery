@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applySqlFunctions } from "./apply-sql-functions.js";
-import { backfillDefaultPhoneCountry } from "./backfills/default-phone-country.js";
-import { prisma } from "./client.js";
+import { applySqlFunctions } from "#apply-sql-functions.js";
+import { backfillDefaultPhoneCountry } from "#backfills/default-phone-country.js";
+import { prisma } from "#client.js";
 
 type ReleaseMigrateHooks = {
   provisionOAuthClients: () => Promise<void>;

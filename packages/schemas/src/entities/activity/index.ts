@@ -7,7 +7,7 @@ export {
   interactionsListResponseSchema,
   interactionTypeSchema,
   updateInteractionInputSchema,
-} from "./schema.js";
+} from "#entities/activity/schema.js";
 export type {
   Activity,
   ActivityType,
@@ -20,4 +20,4 @@ export type {
   InteractionType,
   UpdateActivityInput,
   UpdateInteractionInput,
-} from "./types.js";
+} from "#entities/activity/types.js";

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { makePaginatedListResponseSchema } from "../_shared/schema.js";
-import { contactSchema } from "../contact/schema.js";
+import { makePaginatedListResponseSchema } from "#entities/_shared/schema.js";
+import { contactSchema } from "#entities/contact/schema.js";
 import type {
   DeclineMergeRecommendationResponse,
   MergeAvatarIdentityResponse,
@@ -13,7 +13,7 @@ import type {
   MergeRecommendationsCountResponse,
   MergeRecommendationsResponse,
   RefreshMergeRecommendationsResponse,
-} from "./types.js";
+} from "#entities/merge/types.js";
 
 export const mergeConflictChoiceSchema = z.enum([
   "left",

@@ -7,6 +7,7 @@ import type { FastifyInstance } from "fastify";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { z } from "zod";
 import { withOkResponse } from "../../lib/platform/openapi/responses.js";
+import { registerFeatureGate } from "../../lib/platform/require-feature.js";
 import { withDomainRoute } from "../../lib/platform/with-domain-route.js";
 import { syncSubscriptionFromStripe } from "../../services/billing/sync.js";
 
@@ -29,6 +30,8 @@ export async function subscriptionSyncRoutes(fastify: FastifyInstance): Promise<
       routeOptions.schema.tags = ["Subscriptions"];
     }
   });
+
+  registerFeatureGate(fastify, "billing");
 
   fastify.post(
     "/",

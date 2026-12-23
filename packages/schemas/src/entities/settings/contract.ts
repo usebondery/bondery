@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   authUserSchema,
   colorSchemePreferenceSchema,
@@ -18,7 +17,7 @@ import type {
   userIdentitySchema,
   userSettingsResponseSchema,
   userSettingsSchema,
-} from "./schema.js";
+} from "#entities/settings/schema.js";
 import type {
   AuthUser,
   ColorSchemePreference,
@@ -37,7 +36,8 @@ import type {
   UserIdentity,
   UserSettings,
   UserSettingsResponse,
-} from "./types.js";
+} from "#entities/settings/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ColorSchemePreference = Assert<
   IsEqual<ColorSchemePreference, z.infer<typeof colorSchemePreferenceSchema>>

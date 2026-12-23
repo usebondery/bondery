@@ -15,11 +15,15 @@ export {
   redirectResponseSchema,
   scrapedEducationEntrySchema,
   scrapedWorkHistoryEntrySchema,
+  thunderbirdImportCommitRequestSchema,
+  thunderbirdParseResponseSchema,
+  vcardDialectSchema,
   vcardImportCommitRequestSchema,
   vcardImportCommitResponseSchema,
   vcardParseResponseSchema,
   vcardPreparedContactSchema,
-} from "./schema.js";
+  vcardSourceIdSchema,
+} from "#entities/import/schema.js";
 export type {
   EnrichContactRequest,
   InstagramImportCommitRequest,
@@ -37,8 +41,13 @@ export type {
   RedirectResponse,
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  ThunderbirdImportCommitRequest,
+  ThunderbirdParseResponse,
+  VCardDialect,
   VCardImportCommitRequest,
   VCardImportCommitResponse,
   VCardParseResponse,
   VCardPreparedContact,
-} from "./types.js";
+} from "#entities/import/types.js";
+export type { VCardSourceId } from "#entities/import/vcard-source.js";
+export { VCARD_SOURCE_IDS } from "#entities/import/vcard-source.js";

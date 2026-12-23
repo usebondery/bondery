@@ -1,13 +1,13 @@
 import about from "@bondery/translations/locales/en/features/pages/AboutPage.json" with {
   type: "json",
 };
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Box, Container, Grid, GridCol, Image, Stack, Text, Title } from "@mantine/core";
 import { Team } from "@/components/landing/Team";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 
-export function About() {
+export async function About() {
+  const t = await getWebsiteLandingTranslations("About");
+
   return (
     <Container mt="xl" py="xl" size="lg">
       <Stack gap="xl">
@@ -35,7 +35,7 @@ export function About() {
             </GridCol>
             <GridCol span={{ base: 12, md: 6 }}>
               <Stack gap="sm">
-                <Title order={2}>{landing.About.StoryTitle}</Title>
+                <Title order={2}>{t("StoryTitle")}</Title>
                 <Text c="dimmed">{about.Story}</Text>
               </Stack>
             </GridCol>

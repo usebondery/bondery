@@ -1,9 +1,6 @@
 /** Encrypted webapp OAuth-BFF session (server-only). */
 export const WEBAPP_SESSION_COOKIE = "bondery_webapp_session";
 
-/** Better Auth last-login-method cookie (`httpOnly: false`, parent domain). */
-export const LAST_USED_LOGIN_METHOD_COOKIE = "better-auth.last_used_login_method";
-
 /** Short-lived PKCE/state cookie for the webapp OAuth-BFF authorize hop. */
 export const OAUTH_FLOW_COOKIE = "bondery_oauth_flow";
 

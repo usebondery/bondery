@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Kartattribusjon",
   "AttributionTooltip": "Bidragsytere fra OpenStreetMap. Fliser fra OpenFreeMap.",
+  "ClusterCountAria": "{count} personer på dette stedet",
+  "ClusterCountAria_one": "{count} person på dette stedet",
+  "ClusterCountAria_other": "{count} personer på dette stedet",
   "Location": "Sted",
   "ZoomControls": "Kartzoom",
   "ZoomIn": "Zoom inn",

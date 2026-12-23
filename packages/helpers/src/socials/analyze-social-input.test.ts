@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { analyzeSocialFieldInput } from "./analyze-social-input.js";
+import { analyzeSocialFieldInput } from "#socials/analyze-social-input.js";
 
 describe("analyzeSocialFieldInput", () => {
   it("suggests instagram when instagram URL is pasted in facebook field", () => {

@@ -1,0 +1,26 @@
+BEGIN:VCARD
+VERSION:4.0
+FN:Maya Chen
+N:Maya Chen;;;
+URL:https://example.com/ada.lovelace
+ORG:Cedar and Coast
+TITLE:Operations Lead
+NOTE:Synthetic contact note 1
+ADR:;;18 River Road;London;;N1 2AB;United Kingdom
+TEL:+447700900101
+EMAIL:maya.chen@example.test
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+FN:Taylor Brooks
+N:Brooks;Taylor;;
+URL:https://example.com/taylor.brooks
+ORG:Northwind Labs
+TITLE:Customer success
+NOTE:Synthetic contact note 2
+TEL:+15550100060
+TEL:+15559990061
+TEL:+15559990062
+EMAIL:taylor.brooks@example.com
+EMAIL:jamie.ortega@example.com
+END:VCARD

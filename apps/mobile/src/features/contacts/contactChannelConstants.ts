@@ -6,7 +6,7 @@ export function createDraftPhone(preferred = false): PhoneEntry {
   return {
     preferred,
     prefix: "+1",
-    type: "home",
+    type: "mobile",
     value: "",
   };
 }
@@ -25,7 +25,7 @@ export function normalizePhonesForSave(phones: PhoneEntry[]): PhoneEntry[] {
     .map((phone) => ({
       preferred: phone.preferred === true,
       prefix: phone.prefix?.trim() || "+1",
-      type: phone.type === "work" ? ("work" as const) : ("home" as const),
+      type: phone.type,
       value: phone.value.trim(),
     }));
 

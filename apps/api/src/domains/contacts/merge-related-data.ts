@@ -122,6 +122,7 @@ export async function mergeContactSocials(
     }
 
     socialUpdatePromises.push(
+      // biome-ignore lint/plugin: Called from merge, which writes the sync log for the surviving contact.
       db.peopleSocial.update({
         data: {
           connectedAt: rightSocial.connectedAt,
@@ -136,6 +137,7 @@ export async function mergeContactSocials(
   const socialWriteResults = await Promise.allSettled([
     ...(socialInserts.length > 0
       ? [
+          // biome-ignore lint/plugin: Called from merge, which writes the sync log for the surviving contact.
           db.peopleSocial.createMany({
             data: socialInserts,
             skipDuplicates: true,
@@ -171,6 +173,7 @@ export async function mergeContactGroupMemberships(
   }
 
   try {
+    // biome-ignore lint/plugin: Called from merge, which writes the sync log for the surviving contact.
     await db.peopleGroup.createMany({
       data: rightGroupMemberships.map((membership) => ({
         groupId: membership.groupId,
@@ -243,6 +246,7 @@ export async function mergeContactImportantDates(
     conflictResolutions,
   );
 
+  // biome-ignore lint/plugin: Called from merge, which writes the sync log for the surviving contact.
   await db.peopleImportantDate.deleteMany({
     where: { personId: leftPersonId, userId },
   });
@@ -252,6 +256,7 @@ export async function mergeContactImportantDates(
   }
 
   try {
+    // biome-ignore lint/plugin: Called from merge, which writes the sync log for the surviving contact.
     await db.peopleImportantDate.createMany({
       data: mergedImportantDates.map((event) => ({
         date: event.date,
@@ -336,13 +341,23 @@ export async function mergeContactRelationships(
 
 export async function mergeContactAvatar(
   db: PrismaClient,
-  userId: string,
-  leftPersonId: string,
-  rightPersonId: string,
-  leftHasAvatar: boolean,
-  rightHasAvatar: boolean,
-  conflictResolutions: ConflictResolutions,
+  input: {
+    conflictResolutions: ConflictResolutions;
+    leftHasAvatar: boolean;
+    leftPersonId: string;
+    rightHasAvatar: boolean;
+    rightPersonId: string;
+    userId: string;
+  },
 ): Promise<void> {
+  const {
+    conflictResolutions,
+    leftHasAvatar,
+    leftPersonId,
+    rightHasAvatar,
+    rightPersonId,
+    userId,
+  } = input;
   const rightAvatarPath = `${userId}/${rightPersonId}.jpg`;
   const leftAvatarPath = `${userId}/${leftPersonId}.jpg`;
 

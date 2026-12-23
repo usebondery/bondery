@@ -4,19 +4,52 @@ import { getCategoryConfig } from "@/lib/blog/categories";
 /** Discord embed color — Bondery brand primary (#a34bcb as decimal). */
 const BRAND_COLOR = 0xa3_4b_cb;
 
+const OG_IMAGE_TAG_RE = /<meta\b[^>]*\bproperty=["']og:image["'][^>]*>/iu;
+const CONTENT_ATTRIBUTE_RE = /\bcontent=(?:"(?<double>[^"]*)"|'(?<single>[^']*)')/iu;
+const AMP_ENTITY_RE = /&amp;/gu;
+
 interface DiscordEmbed {
   color: number;
   description: string;
-  image: { url: string };
+  image?: { url: string };
   title: string;
 }
 
-function buildEmbed(post: PostMeta, postUrl: string): DiscordEmbed {
-  const ogImageUrl = `${new URL(postUrl).origin}/opengraph-image`;
+/**
+ * The preview image URL a published page names in its `og:image` tag.
+ *
+ * The URL carries a content hash (`.../opengraph-image-1larz8?4cc1...`), so the script cannot
+ * build it from the post slug. The page is the one source that always has the current URL.
+ */
+async function readOgImageUrl(pageUrl: string): Promise<string> {
+  const response = await fetch(pageUrl);
+  if (!response.ok) {
+    throw new Error(`Cannot read the og:image of ${pageUrl}: HTTP ${response.status}`);
+  }
+  const tag = (await response.text()).match(OG_IMAGE_TAG_RE)?.[0];
+  const groups = tag?.match(CONTENT_ATTRIBUTE_RE)?.groups;
+  const content = groups?.["double"] ?? groups?.["single"];
+  if (!content) {
+    throw new Error(`${pageUrl} has no og:image tag with a content value`);
+  }
+  return new URL(content.replace(AMP_ENTITY_RE, "&"), pageUrl).href;
+}
+
+async function buildEmbed(post: PostMeta, postUrl: string, dryRun: boolean): Promise<DiscordEmbed> {
+  let imageUrl: string | undefined;
+  try {
+    imageUrl = await readOgImageUrl(postUrl);
+  } catch (error) {
+    // A dry run may run before the post is live. A real run must not post a card with no image.
+    if (!dryRun) {
+      throw error;
+    }
+    console.log(`[Discord] Dry run: no og:image yet (${String(error)}).`);
+  }
   return {
     color: BRAND_COLOR,
     description: post.description,
-    image: { url: ogImageUrl },
+    ...(imageUrl ? { image: { url: imageUrl } } : {}),
     title: post.title,
   };
 }
@@ -39,7 +72,7 @@ export async function postDiscordAnnouncement(
 ): Promise<void> {
   const categoryConfig = getCategoryConfig(post.category);
   const emoji = categoryConfig?.emoji ?? "📝";
-  const embed = buildEmbed(post, postUrl);
+  const embed = await buildEmbed(post, postUrl, dryRun);
 
   const payload = {
     // applied_tags pins the thread under the matching forum tag.
@@ -67,5 +100,5 @@ export async function postDiscordAnnouncement(
     throw new Error(`Discord webhook failed: ${response.status} ${response.statusText}\n${body}`);
   }
 
-  console.log(`[Discord] ✅ Announcement posted successfully.`);
+  console.log("[Discord] ✅ Announcement posted successfully.");
 }

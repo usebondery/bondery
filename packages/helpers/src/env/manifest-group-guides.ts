@@ -78,7 +78,10 @@ export const DEPLOY_GROUP_GUIDES: Readonly<Record<string, readonly string[]>> = 
     "Production secret key: openssl rand -hex 32   # BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY",
     "The API reaches SeaweedFS over HTTPS; the stack-secrets job creates its CA and Compose sets the endpoint.",
   ],
-  Stripe: ["Stripe live-mode placeholders — replace with Dashboard values."],
+  Stripe: [
+    "Optional. Billing is off until every key below holds a live-mode Dashboard value.",
+    "Leave them blank to run Bondery without subscriptions; the app then shows no plan or checkout.",
+  ],
   "Webapp OAuth": [
     "Generate:",
     "  openssl rand -hex 16   # BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID",

@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Atribuição do mapa",
   "AttributionTooltip": "Colaboradores do OpenStreetMap. Mosaicos do OpenFreeMap.",
+  "ClusterCountAria": "{count} pessoas neste local",
+  "ClusterCountAria_one": "{count} pessoa neste local",
+  "ClusterCountAria_other": "{count} pessoas neste local",
   "Location": "Localização",
   "ZoomControls": "Zoom do mapa",
   "ZoomIn": "Aproximar",

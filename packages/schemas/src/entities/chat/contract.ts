@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   chatMessageContentSchema,
   chatMessageRoleSchema,
@@ -14,7 +13,7 @@ import type {
   chatToolActivitySchema,
   chatToolKindSchema,
   chatTurnIntentSchema,
-} from "./schema.js";
+} from "#entities/chat/schema.js";
 import type {
   ChatMessage,
   ChatMessageContent,
@@ -29,7 +28,8 @@ import type {
   ChatToolActivity,
   ChatToolKind,
   ChatTurnIntent,
-} from "./types.js";
+} from "#entities/chat/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ChatSession = Assert<IsEqual<ChatSession, z.infer<typeof chatSessionSchema>>>;
 export type _ChatMessageRole = Assert<

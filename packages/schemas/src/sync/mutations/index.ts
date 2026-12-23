@@ -12,5 +12,5 @@ export {
   syncMutationTypeSchema,
   tagCreatePayloadSchema,
   tagUpdatePayloadSchema,
-} from "./schema.js";
-export type { SyncMutation, SyncMutationInput, SyncMutationType } from "./types.js";
+} from "#sync/mutations/schema.js";
+export type { SyncMutation, SyncMutationInput, SyncMutationType } from "#sync/mutations/types.js";

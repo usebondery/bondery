@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocalCalendarDate, toLocalCalendarDate } from "@bondery/helpers/date";
 import { Badge, Popover } from "@mantine/core";
 import { DatePicker } from "@mantine/dates";
 import { IconCalendar } from "@tabler/icons-react";
@@ -11,6 +12,17 @@ type InlineDateDisplayProps =
   | (NodeViewProps & { isDisplayOnly?: never })
   | { isDisplayOnly: true; timestamp: string };
 
+function formatInlineDate(
+  timestamp: string,
+  formatDate: ReturnType<typeof useFormatter>["formatDate"],
+) {
+  const date = toLocalCalendarDate(timestamp);
+  if (!date) {
+    return "";
+  }
+  return formatDate(date, "long", { timeZone: undefined });
+}
+
 /**
  * Renders a localised date badge.
  *
@@ -20,14 +32,16 @@ type InlineDateDisplayProps =
  * - **Display-only mode** (`isDisplayOnly={true}`): used outside the editor
  *   (e.g. in the AI chat). Renders a non-interactive badge from a plain
  *   `timestamp` prop. No Tiptap wrapper, no popover.
+ *
+ * Storage is a local calendar day (`YYYY-MM-DD`). An older ISO instant is
+ * read from its date prefix so the picked day does not shift west of UTC.
  */
 export function InlineDateDisplay(props: InlineDateDisplayProps) {
   const formatter = useFormatter();
   const [opened, setOpened] = useState(false);
 
   if (props.isDisplayOnly) {
-    const date = new Date(props.timestamp);
-    const display = formatter.formatDate(date);
+    const display = formatInlineDate(props.timestamp, formatter.formatDate);
     return (
       <span style={{ display: "inline-block", verticalAlign: "middle" }}>
         <Badge
@@ -42,11 +56,10 @@ export function InlineDateDisplay(props: InlineDateDisplayProps) {
     );
   }
 
-  // Editor mode — Tiptap NodeView
   const { node, updateAttributes } = props;
   const { timestamp } = node.attrs as { timestamp: string };
-  const date = new Date(timestamp);
-  const display = formatter.formatDate(date);
+  const date = toLocalCalendarDate(timestamp);
+  const display = formatInlineDate(timestamp, formatter.formatDate);
 
   return (
     <NodeViewWrapper
@@ -82,8 +95,9 @@ export function InlineDateDisplay(props: InlineDateDisplayProps) {
         <Popover.Dropdown p="xs">
           <DatePicker
             onChange={(newDate) => {
-              if (newDate) {
-                updateAttributes({ timestamp: new Date(newDate).toISOString() });
+              const next = toLocalCalendarDate(newDate);
+              if (next) {
+                updateAttributes({ timestamp: formatLocalCalendarDate(next) });
                 setOpened(false);
               }
             }}

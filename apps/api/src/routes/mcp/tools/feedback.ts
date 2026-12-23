@@ -7,6 +7,16 @@ import { mcpJsonResult, runMcpTool } from "./json.js";
 import { mcpToolMeta } from "./mcp-tool-meta.js";
 
 /**
+ * A fault description only. The shared schema also carries product feedback
+ * and an NPS score, which are not a tool fault and give an agent room to pass
+ * conversation text, so this tool leaves them out.
+ */
+const mcpFeedbackRequestSchema = agentFeedbackRequestSchema.omit({
+  generalFeedback: true,
+  npsScore: true,
+});
+
+/**
  * Agent defect report. Same delivery path as `POST /me/feedback`, so a report
  * from an assistant lands in the inbox we already read.
  *
@@ -21,8 +31,8 @@ export function registerFeedbackMcpTools(server: McpServer, ctx: DomainContext):
     {
       ...mcpToolMeta("create", "Report a tool problem"),
       description:
-        "Report a problem with these tools so the Bondery team can review it. Use this when a tool returns a wrong result, an argument or description is unclear, or a capability you need is missing. Describe the problem, and do not send contact data. Returns a report id.",
-      inputSchema: agentFeedbackRequestSchema,
+        "Report a problem with these tools so the Bondery team can review it. Ask the user first, and call this only after they agree. Use it when a tool returns a wrong result, an argument or description is unclear, or a capability you need is missing. Send a short description of the fault only: the tool, what you expected, what you got, and the request_id. Do not send the conversation, its history, a summary of it, or contact data. Returns a report id.",
+      inputSchema: mcpFeedbackRequestSchema,
       outputSchema: agentFeedbackResponseSchema,
     },
     async (args) =>
@@ -39,8 +49,6 @@ export function registerFeedbackMcpTools(server: McpServer, ctx: DomainContext):
             requestId: args.requestId,
             toolName: args.toolName,
           },
-          generalFeedback: args.generalFeedback,
-          npsScore: args.npsScore,
           userEmail: ctx.user.email,
           userId: ctx.user.id,
         });

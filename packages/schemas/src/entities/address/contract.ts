@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   contactAddressConfidenceSchema,
   contactAddressEntrySchema,
@@ -10,7 +9,7 @@ import type {
   contactAddressTypeSchema,
   geocodeSuggestAddressSchema,
   replaceAddressesSchema,
-} from "./schema.js";
+} from "#entities/address/schema.js";
 import type {
   ContactAddressConfidence,
   ContactAddressEntry,
@@ -25,7 +24,8 @@ import type {
   GeocodeSuggestAddressInput,
   GeocodeSuggestAddressOutput,
   ReplaceAddressesInput,
-} from "./types.js";
+} from "#entities/address/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ContactAddressType = Assert<
   IsEqual<ContactAddressType, z.infer<typeof contactAddressTypeSchema>>

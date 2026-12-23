@@ -29,6 +29,7 @@ model People {
   socials              PeopleSocial[]
   addresses            PeopleAddress[]
   importantDates       PeopleImportantDate[]
+  reminderSentOccurrences ReminderSentOccurrence[]
   groups               PeopleGroup[]
   tags                 PeopleTag[]
   linkedin             PeopleLinkedin?
@@ -39,6 +40,7 @@ model People {
   mergeRecommendationsRight PeopleMergeRecommendation[] @relation("RightPerson")
   enrichQueue          LinkedinEnrichQueue[]
   interactionsLast     Interaction[] @relation("LastInteractionActivity")
+  vcardExtras          PeopleVcardExtras?
 
   @@map("people")
   @@index([userId])
@@ -128,7 +130,9 @@ model PeopleImportantDate {
   type             String
   date             DateTime  @db.Date
   note             String?
-  notifyOn         DateTime? @map("notify_on") @db.Date
+  /// Unused: `notifyOn` is computed at read time. The column stays until a later release drops it
+  /// (docs/adr/0043).
+  notifyOn         DateTime? @map("notify_on") @db.Date @ignore
   notifyDaysBefore  Int?      @map("notify_days_before")
   createdAt        DateTime  @default(now()) @map("created_at")
   updatedAt        DateTime  @updatedAt @map("updated_at")

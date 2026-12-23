@@ -23,5 +23,6 @@ export interface ContactInfoLabels {
   title: string;
   typeHome: string;
   typeLabel: string;
+  typeMobile: string;
   typeWork: string;
 }

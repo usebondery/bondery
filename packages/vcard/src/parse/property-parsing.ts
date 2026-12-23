@@ -114,11 +114,16 @@ export function normalizeMediaUri(property: VCardProperty): VCardMedia {
   }
 
   if (encoding === "b" || encoding === "base64") {
-    const normalizedMediaType = mediaType?.includes("/")
-      ? mediaType
-      : mediaType
-        ? `image/${mediaType.toLowerCase()}`
-        : "application/octet-stream";
+    const resolveNormalizedMediaType = () => {
+      if (mediaType?.includes("/")) {
+        return mediaType;
+      }
+      if (mediaType) {
+        return `image/${mediaType.toLowerCase()}`;
+      }
+      return "application/octet-stream";
+    };
+    const normalizedMediaType = resolveNormalizedMediaType();
     return {
       altId: getParameter(property, "ALTID")?.values[0],
       mediaType: normalizedMediaType,
@@ -126,7 +131,7 @@ export function normalizeMediaUri(property: VCardProperty): VCardMedia {
       pref: parsePref(property),
       source: "legacy-inline",
       types: getParameterValues(property, "TYPE").map((type) => type.toLowerCase()),
-      uri: `data:${normalizedMediaType};base64,${rawValue.replace(/\s+/g, "")}`,
+      uri: `data:${normalizedMediaType};base64,${rawValue.replace(/\s+/gu, "")}`,
     };
   }
 
@@ -170,6 +175,7 @@ export function parseDateValue(property: VCardProperty): VCardDateValue {
       : "date-and-or-time";
   return {
     calscale: getParameter(property, "CALSCALE")?.values[0],
+    ...(getParameter(property, "X-APPLE-OMIT-YEAR") ? { omitYear: true } : {}),
     value: decodeTextValue(property.value),
     valueType,
   };
@@ -211,8 +217,8 @@ export function getParameterValues(property: VCardProperty, name: string): strin
 
 export function decodeTextValue(value: string): string {
   return value
-    .replace(/\\n/gi, "\n")
-    .replace(/\\,/g, ",")
-    .replace(/\\;/g, ";")
-    .replace(/\\\\/g, "\\");
+    .replace(/\\n/giu, "\n")
+    .replace(/\\,/gu, ",")
+    .replace(/\\;/gu, ";")
+    .replace(/\\\\/gu, "\\");
 }

@@ -5,8 +5,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { bridgeReplySchema } from "@bondery/schemas/bridge/protocol";
-import { createScriptedHost } from "../__fixtures__/scriptedHost.js";
-import { dispatchLinkedIn } from "./dispatch.js";
+import { createScriptedHost } from "#linkedin/__fixtures__/scriptedHost.js";
+import { dispatchLinkedIn } from "#linkedin/bridge/dispatch.js";
 
 const RUN_ID = "33333333-3333-4333-8333-333333333333";
 

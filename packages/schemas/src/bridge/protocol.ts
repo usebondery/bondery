@@ -1,26 +1,18 @@
 import { z } from "zod";
-import type { BridgeDispatch } from "./dispatch-schema.js";
-import {
-  bridgeDispatchSchema,
-  bridgeEnvelopeSchema,
-  bridgeRecentUrnsSchema,
-} from "./dispatch-schema.js";
+import { bridgeEnvelopeSchema, bridgeRecentUrnsSchema } from "#bridge/dispatch-schema.js";
 import {
   BRIDGE_DISCOVER_CONNECTIONS_MAX,
   BRIDGE_DISCOVER_STOP_VALUES,
   BRIDGE_DISPLAY_NAME_MAX_LENGTH,
   BRIDGE_ERROR_MESSAGE_MAX_LENGTH,
   BRIDGE_PROTOCOL_ERROR_CODES,
-  BRIDGE_RECENT_URN_MAX_LENGTH,
-  BRIDGE_RECENT_URNS_MAX,
-  BRIDGE_REQUEST_ID_MAX_LENGTH,
-} from "./limits.js";
-import type { LinkedInConnectionItem, LinkedInEnrichment } from "./linkedin.js";
+} from "#bridge/limits.js";
+import type { LinkedInConnectionItem, LinkedInEnrichment } from "#bridge/linkedin.js";
 import {
   LINKEDIN_HANDLE_MAX_LENGTH,
   linkedInConnectionItemSchema,
   linkedInEnrichmentSchema,
-} from "./linkedin.js";
+} from "#bridge/linkedin.js";
 
 type BridgeProtocolErrorCode = (typeof BRIDGE_PROTOCOL_ERROR_CODES)[number];
 type BridgeDiscoverStop = (typeof BRIDGE_DISCOVER_STOP_VALUES)[number];
@@ -208,16 +200,8 @@ const bridgeReplySchema = z.xor([
     .meta({ title: "BridgeReplyError" }),
 ]) satisfies z.ZodType<BridgeReply>;
 
-export type {
-  BridgeBaselineResult,
-  BridgeDiscoverResult,
-  BridgeDispatch,
-  BridgeEnrichResult,
-  BridgeProtocolError,
-  BridgeProtocolErrorCode,
-  BridgeReply,
-  BridgeSessionResult,
-};
+export type { BridgeDispatch } from "#bridge/dispatch-schema.js";
+export { bridgeDispatchSchema } from "#bridge/dispatch-schema.js";
 export {
   BRIDGE_DISCOVER_CONNECTIONS_MAX,
   BRIDGE_DISPLAY_NAME_MAX_LENGTH,
@@ -226,9 +210,19 @@ export {
   BRIDGE_RECENT_URN_MAX_LENGTH,
   BRIDGE_RECENT_URNS_MAX,
   BRIDGE_REQUEST_ID_MAX_LENGTH,
+} from "#bridge/limits.js";
+export type {
+  BridgeBaselineResult,
+  BridgeDiscoverResult,
+  BridgeEnrichResult,
+  BridgeProtocolError,
+  BridgeProtocolErrorCode,
+  BridgeReply,
+  BridgeSessionResult,
+};
+export {
   bridgeBaselineResultSchema,
   bridgeDiscoverResultSchema,
-  bridgeDispatchSchema,
   bridgeEnrichResultSchema,
   bridgeProtocolErrorSchema,
   bridgeReplySchema,

@@ -51,14 +51,18 @@ function ringWidth(size) {
 }
 
 /**
- * @param {Uint8ClampedArray} pixels
- * @param {number} size
+ * @typedef {{ pixels: Uint8ClampedArray, size: number }} TrayCanvas
+ */
+
+/**
+ * @param {TrayCanvas} canvas
  * @param {number} x
  * @param {number} y
  * @param {number[]} rgb
  * @param {number} alpha
  */
-function blend(pixels, size, x, y, rgb, alpha) {
+function blend(canvas, x, y, rgb, alpha) {
+  const { pixels, size } = canvas;
   if (x < 0 || y < 0 || x >= size || y >= size || alpha <= 0) {
     return;
   }
@@ -90,36 +94,31 @@ function circleCover(x, y, cx, cy, radius) {
 }
 
 /**
- * @param {Uint8ClampedArray} pixels
- * @param {number} size
- * @param {number} cx
- * @param {number} cy
- * @param {number} radius
- * @param {number[]} rgb
+ * @param {TrayCanvas} canvas
+ * @param {{ cx: number, cy: number, radius: number, rgb: number[] }} circle
  */
-function fillCircle(pixels, size, cx, cy, radius, rgb) {
+function fillCircle(canvas, circle) {
+  const { size } = canvas;
+  const { cx, cy, radius, rgb } = circle;
   const minX = Math.max(0, Math.floor(cx - radius - 1));
   const maxX = Math.min(size - 1, Math.ceil(cx + radius + 1));
   const minY = Math.max(0, Math.floor(cy - radius - 1));
   const maxY = Math.min(size - 1, Math.ceil(cy + radius + 1));
   for (let y = minY; y <= maxY; y += 1) {
     for (let x = minX; x <= maxX; x += 1) {
-      blend(pixels, size, x, y, rgb, circleCover(x, y, cx, cy, radius));
+      blend(canvas, x, y, rgb, circleCover(x, y, cx, cy, radius));
     }
   }
 }
 
 /**
- * @param {Uint8ClampedArray} pixels
- * @param {number} size
- * @param {number} x0
- * @param {number} y0
- * @param {number} x1
- * @param {number} y1
- * @param {number} thickness
+ * @param {TrayCanvas} canvas
+ * @param {{ x0: number, y0: number, x1: number, y1: number }} rect
  * @param {number[]} rgb
  */
-function fillRect(pixels, size, x0, y0, x1, y1, rgb) {
+function fillRect(canvas, rect, rgb) {
+  const { size } = canvas;
+  const { x0, y0, x1, y1 } = rect;
   const minX = Math.max(0, Math.floor(x0));
   const maxX = Math.min(size - 1, Math.ceil(x1));
   const minY = Math.max(0, Math.floor(y0));
@@ -128,22 +127,17 @@ function fillRect(pixels, size, x0, y0, x1, y1, rgb) {
     for (let x = minX; x <= maxX; x += 1) {
       const coverX = Math.max(0, Math.min(x + 1, x1) - Math.max(x, x0));
       const coverY = Math.max(0, Math.min(y + 1, y1) - Math.max(y, y0));
-      blend(pixels, size, x, y, rgb, coverX * coverY);
+      blend(canvas, x, y, rgb, coverX * coverY);
     }
   }
 }
 
 /**
- * @param {Uint8ClampedArray} pixels
- * @param {number} size
- * @param {number} x0
- * @param {number} y0
- * @param {number} x1
- * @param {number} y1
- * @param {number} thickness
- * @param {number[]} rgb
+ * @param {TrayCanvas} canvas
+ * @param {{ x0: number, y0: number, x1: number, y1: number, thickness: number, rgb: number[] }} line
  */
-function strokeLine(pixels, size, x0, y0, x1, y1, thickness, rgb) {
+function strokeLine(canvas, line) {
+  const { x0, y0, x1, y1, thickness, rgb } = line;
   const dx = x1 - x0;
   const dy = y1 - y0;
   const length = Math.hypot(dx, dy) || 1;
@@ -151,131 +145,166 @@ function strokeLine(pixels, size, x0, y0, x1, y1, thickness, rgb) {
   const radius = thickness / 2;
   for (let i = 0; i <= steps; i += 1) {
     const t = i / steps;
-    fillCircle(pixels, size, x0 + dx * t, y0 + dy * t, radius, rgb);
+    fillCircle(canvas, { cx: x0 + dx * t, cy: y0 + dy * t, radius, rgb });
   }
 }
 
 /**
- * @param {Uint8ClampedArray} pixels
- * @param {number} size
- * @param {number} cx
- * @param {number} cy
- * @param {number} radius
- * @param {number} start
- * @param {number} end
- * @param {number} thickness
- * @param {number[]} rgb
+ * @param {TrayCanvas} canvas
+ * @param {{ cx: number, cy: number, radius: number, start: number, end: number, thickness: number, rgb: number[] }} arc
  */
-function strokeArc(pixels, size, cx, cy, radius, start, end, thickness, rgb) {
+function strokeArc(canvas, arc) {
+  const { cx, cy, radius, start, end, thickness, rgb } = arc;
   const sweep = end - start;
   const steps = Math.max(8, Math.ceil(Math.abs(sweep) * radius * 2));
   for (let i = 0; i <= steps; i += 1) {
     const angle = start + (sweep * i) / steps;
-    fillCircle(
-      pixels,
-      size,
-      cx + Math.cos(angle) * radius,
-      cy + Math.sin(angle) * radius,
-      thickness / 2,
+    fillCircle(canvas, {
+      cx: cx + Math.cos(angle) * radius,
+      cy: cy + Math.sin(angle) * radius,
+      radius: thickness / 2,
       rgb,
-    );
+    });
   }
 }
 
 /**
- * @param {Uint8ClampedArray} pixels
- * @param {number} size
- * @param {string} badge
- * @param {number} cx
- * @param {number} cy
- * @param {number} inner
+ * @param {TrayCanvas} canvas
+ * @param {{ badge: string, cx: number, cy: number, inner: number }} glyph
  */
-function drawGlyph(pixels, size, badge, cx, cy, inner) {
+function drawGlyph(canvas, glyph) {
+  const { badge, cx, cy, inner } = glyph;
   const white = [255, 255, 255];
   const unit = inner / 8;
   if (badge === "paused") {
     const barW = Math.max(1.2, unit * 1.4);
     const barH = inner * 0.7;
     fillRect(
-      pixels,
-      size,
-      cx - unit * 1.8,
-      cy - barH / 2,
-      cx - unit * 1.8 + barW,
-      cy + barH / 2,
+      canvas,
+      {
+        x0: cx - unit * 1.8,
+        x1: cx - unit * 1.8 + barW,
+        y0: cy - barH / 2,
+        y1: cy + barH / 2,
+      },
       white,
     );
     fillRect(
-      pixels,
-      size,
-      cx + unit * 0.4,
-      cy - barH / 2,
-      cx + unit * 0.4 + barW,
-      cy + barH / 2,
+      canvas,
+      {
+        x0: cx + unit * 0.4,
+        x1: cx + unit * 0.4 + barW,
+        y0: cy - barH / 2,
+        y1: cy + barH / 2,
+      },
       white,
     );
     return;
   }
   if (badge === "waiting") {
-    strokeArc(pixels, size, cx, cy, inner * 0.42, 0, Math.PI * 2, Math.max(1, unit * 0.7), white);
-    strokeLine(pixels, size, cx, cy, cx, cy - inner * 0.28, Math.max(1, unit * 0.7), white);
-    strokeLine(
-      pixels,
-      size,
+    strokeArc(canvas, {
       cx,
       cy,
-      cx + inner * 0.22,
-      cy + inner * 0.08,
-      Math.max(1, unit * 0.7),
-      white,
-    );
+      end: Math.PI * 2,
+      radius: inner * 0.42,
+      rgb: white,
+      start: 0,
+      thickness: Math.max(1, unit * 0.7),
+    });
+    strokeLine(canvas, {
+      rgb: white,
+      thickness: Math.max(1, unit * 0.7),
+      x0: cx,
+      x1: cx,
+      y0: cy,
+      y1: cy - inner * 0.28,
+    });
+    strokeLine(canvas, {
+      rgb: white,
+      thickness: Math.max(1, unit * 0.7),
+      x0: cx,
+      x1: cx + inner * 0.22,
+      y0: cy,
+      y1: cy + inner * 0.08,
+    });
     return;
   }
   if (badge === "attention") {
     fillRect(
-      pixels,
-      size,
-      cx - unit * 0.55,
-      cy - inner * 0.38,
-      cx + unit * 0.55,
-      cy + inner * 0.12,
+      canvas,
+      {
+        x0: cx - unit * 0.55,
+        x1: cx + unit * 0.55,
+        y0: cy - inner * 0.38,
+        y1: cy + inner * 0.12,
+      },
       white,
     );
-    fillCircle(pixels, size, cx, cy + inner * 0.32, Math.max(0.8, unit * 0.55), white);
+    fillCircle(canvas, {
+      cx,
+      cy: cy + inner * 0.32,
+      radius: Math.max(0.8, unit * 0.55),
+      rgb: white,
+    });
     return;
   }
   if (badge === "stopped") {
     const arm = inner * 0.32;
     const thick = Math.max(1.1, unit * 0.9);
-    strokeLine(pixels, size, cx - arm, cy - arm, cx + arm, cy + arm, thick, white);
-    strokeLine(pixels, size, cx + arm, cy - arm, cx - arm, cy + arm, thick, white);
+    strokeLine(canvas, {
+      rgb: white,
+      thickness: thick,
+      x0: cx - arm,
+      x1: cx + arm,
+      y0: cy - arm,
+      y1: cy + arm,
+    });
+    strokeLine(canvas, {
+      rgb: white,
+      thickness: thick,
+      x0: cx + arm,
+      x1: cx - arm,
+      y0: cy - arm,
+      y1: cy + arm,
+    });
     return;
   }
   if (badge === "signed_out") {
-    fillCircle(pixels, size, cx, cy, inner * 0.28, white);
+    fillCircle(canvas, { cx, cy, radius: inner * 0.28, rgb: white });
     return;
   }
   if (badge === "syncing") {
     const radius = inner * 0.42;
     const thick = Math.max(1.2, unit * 0.85);
-    strokeArc(pixels, size, cx, cy, radius, -Math.PI * 0.35, Math.PI * 0.7, thick, white);
-    strokeArc(pixels, size, cx, cy, radius, Math.PI * 0.65, Math.PI * 1.7, thick, white);
-    drawArrowHead(pixels, size, cx, cy, radius, Math.PI * 0.7, 1, white, unit);
-    drawArrowHead(pixels, size, cx, cy, radius, Math.PI * 1.7, 1, white, unit);
+    strokeArc(canvas, {
+      cx,
+      cy,
+      end: Math.PI * 0.7,
+      radius,
+      rgb: white,
+      start: -Math.PI * 0.35,
+      thickness: thick,
+    });
+    strokeArc(canvas, {
+      cx,
+      cy,
+      end: Math.PI * 1.7,
+      radius,
+      rgb: white,
+      start: Math.PI * 0.65,
+      thickness: thick,
+    });
+    drawArrowHead(canvas, { angle: Math.PI * 0.7, cx, cy, direction: 1, radius, rgb: white, unit });
+    drawArrowHead(canvas, { angle: Math.PI * 1.7, cx, cy, direction: 1, radius, rgb: white, unit });
   }
 }
 
 /**
- * @param {Uint8ClampedArray} pixels
- * @param {number} size
- * @param {number} cx
- * @param {number} cy
- * @param {number} radius
- * @param {number} angle
- * @param {number[]} rgb
- * @param {number} unit
+ * @param {TrayCanvas} canvas
+ * @param {{ cx: number, cy: number, radius: number, angle: number, direction: number, rgb: number[], unit: number }} arrow
  */
-function drawArrowHead(pixels, size, cx, cy, radius, angle, direction, rgb, unit) {
+function drawArrowHead(canvas, arrow) {
+  const { cx, cy, radius, angle, direction, rgb, unit } = arrow;
   const tipX = cx + Math.cos(angle) * (radius + unit * 0.15);
   const tipY = cy + Math.sin(angle) * (radius + unit * 0.15);
   const tangent = angle + (direction * Math.PI) / 2;
@@ -283,26 +312,22 @@ function drawArrowHead(pixels, size, cx, cy, radius, angle, direction, rgb, unit
   const wing = Math.max(1.3, unit * 1.2);
   const baseX = tipX - Math.cos(tangent) * back;
   const baseY = tipY - Math.sin(tangent) * back;
-  strokeLine(
-    pixels,
-    size,
-    tipX,
-    tipY,
-    baseX + Math.cos(angle) * wing,
-    baseY + Math.sin(angle) * wing,
-    Math.max(1, unit * 0.8),
+  strokeLine(canvas, {
     rgb,
-  );
-  strokeLine(
-    pixels,
-    size,
-    tipX,
-    tipY,
-    baseX - Math.cos(angle) * wing,
-    baseY - Math.sin(angle) * wing,
-    Math.max(1, unit * 0.8),
+    thickness: Math.max(1, unit * 0.8),
+    x0: tipX,
+    x1: baseX + Math.cos(angle) * wing,
+    y0: tipY,
+    y1: baseY + Math.sin(angle) * wing,
+  });
+  strokeLine(canvas, {
     rgb,
-  );
+    thickness: Math.max(1, unit * 0.8),
+    x0: tipX,
+    x1: baseX - Math.cos(angle) * wing,
+    y0: tipY,
+    y1: baseY - Math.sin(angle) * wing,
+  });
 }
 
 /**
@@ -320,9 +345,10 @@ function paintBadge(pixels, size, badge) {
   const ring = ringWidth(size);
   const cx = size - diameter / 2;
   const cy = diameter / 2;
-  fillCircle(pixels, size, cx, cy, diameter / 2, [255, 255, 255]);
-  fillCircle(pixels, size, cx, cy, diameter / 2 - ring, FILL[badge]);
-  drawGlyph(pixels, size, badge, cx, cy, diameter / 2 - ring);
+  const canvas = { pixels, size };
+  fillCircle(canvas, { cx, cy, radius: diameter / 2, rgb: [255, 255, 255] });
+  fillCircle(canvas, { cx, cy, radius: diameter / 2 - ring, rgb: FILL[badge] });
+  drawGlyph(canvas, { badge, cx, cy, inner: diameter / 2 - ring });
 }
 
 /**

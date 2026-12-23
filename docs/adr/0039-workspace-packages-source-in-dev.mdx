@@ -1,0 +1,88 @@
+---
+title: "ADR 0039: Workspace packages from source in dev"
+hidden: true
+last_updated: 2026-12-10
+---
+
+# ADR 0039: Workspace packages from source in dev
+
+**Status:** Accepted
+**Date:** 2026-12-10
+
+## Context
+
+Bondery has eight compiled workspace packages (`@bondery/branding`, `db`, `emails`, `helpers`, `mantine-next`, `schemas`, `translations`, `vcard`). Each one builds `src` to `dist` with `tsc`. Before this decision:
+
+1. Every app read `dist`, in dev too. A dev session ran one `tsc --watch` per package beside the apps, and a cold start needed a package build first.
+2. `pnpm-workspace.yaml` set `injectWorkspacePackages: true`. Each app got a copy of each package, not a symlink. pnpm syncs those copies only after `build` and `compile` exit (`syncInjectedDepsAfterScripts`), so the watchers ran `scripts/pkg/sync-injected-dist.mjs` after each emit to copy `dist` into every copy.
+3. Injection existed for one reason: `pnpm deploy --filter=api --prod` in `apps/api/Dockerfile` needs it to copy workspace packages into a portable tree.
+4. Injection hardlinks package files into the pnpm store, so any generated file inside a package broke install (`ERR_PNPM_INJECTED_DEPS_SYNC_LINK`). `check:injected-packages` guarded that.
+5. An earlier step removed the rewrite of `#` imports in `dist`. Node, Next 16.4.6 (webpack and Turbopack, build and dev) and Vite 8 resolve `#` specifiers through the package `imports` map.
+
+The result was slow cold starts, a watcher per package, a copy step after every emit, and a class of install failures, all to serve one Dockerfile line.
+
+## Decision
+
+### 1. Workspace packages are symlinks
+
+`injectWorkspacePackages` and `syncInjectedDepsAfterScripts` are gone. Every app links each package with a plain pnpm symlink. `scripts/pkg/sync-injected-dist.mjs`, `scripts/pkg/tsc-watch-and-sync.mjs`, `scripts/check/check-injected-packages.mjs` and the `check:injected-packages` step are deleted. The webapp and website images no longer pass `--force` to `turbo build`: that flag only worked around a remote-cache hit that skipped the injected-copy sync.
+
+### 2. The API image is built from `turbo prune` without `pnpm deploy`
+
+`apps/api/Dockerfile` keeps the `prune` and `builder` stages. The builder stages each runtime workspace package with `scripts/pkg/stage-package-files.mjs`, which copies `package.json` and the entries of its `files` field. A `prod-deps` stage installs production dependencies only, from the pruned manifests (`pnpm install --prod --filter-prod "api..."`), then copies the staged files over the workspace. Workspace packages stay relative symlinks into `/app/packages`. The pnpm store lives in that stage, not in a cache mount, so pnpm hardlinks `node_modules` files to it and equal files share one inode. The runner copies the whole `/app` tree. `CMD`, `HEALTHCHECK` and the user do not change.
+
+The builder runs every assertion the old image ran, plus three: `@bondery/db` is a symlink into `/app/packages/db`, `typescript` is absent, and importing `dist/build-app.js` fails the build on `ERR_MODULE_NOT_FOUND`.
+
+### 3. Dev reads package `src` through two conditions
+
+`pnpm run sync-exports` (`scripts/pkg/sync-package-exports.mjs`) writes every `exports` and `imports` entry with two conditions ahead of `default`, both pointing at `src`:
+
+- `@bondery/source`: the opt-in for Node and tsx (`--conditions=@bondery/source`) and for Vite (`resolve.conditions` in `apps/chrome-extension/wxt.config.ts`, dev mode only).
+- `development`: a mirror for Turbopack. Next 16 has no option for a custom resolve condition under Turbopack, but Turbopack applies `development` in `next dev` and never in `next build`.
+
+`default`, `import` and `node` point at `dist`, and `types` at `src`. `@bondery/db` joins the generator with an explicit list of public modules, because its Prisma client under `src/generated` must stay internal.
+
+The dev entries that set the condition: the API `dev` script (Node with the condition, watching the `src` of every package the API loads), every app `check:env`, `api:secrets`, `setup:dev`, the dev supervisor and other Node-run dev tools that import `@bondery/*`, the webapp and website icon and API-docs generators in `predev`, the website `next dev` through `NODE_OPTIONS` (fumadocs loads `.source/source.config.mjs` in Node), and the extension `wxt` through `NODE_OPTIONS` (jiti loads `wxt.config.ts`). The webapp `next dev` needs no `NODE_OPTIONS`: `next.config.ts` imports no workspace package, and Turbopack compiles instrumentation and the proxy. Package `test` scripts run tsx with the condition, so tests exercise `src`, not a stale `dist`.
+
+Every dev entry works on its own (`pnpm --filter webapp dev`), not only through `scripts/dev/supervisor.mjs`. No package keeps a `dev` watcher. `@bondery/translations#dev` only regenerates `src/generated/resources.ts` when the set of locale files changes; the webapp's dev locale loader reads `src/locales` directly. No app `dev` task in `turbo.json` depends on `^build`: `website#dev` lost its dependency on `website#generate:api-docs` (the `predev` script already runs that generator, with the condition).
+
+### 4. Package source imports its own modules only through `#`
+
+Turbopack does not map a NodeNext `./x.js` specifier to the `./x.ts` file next to it. Every internal import in package `src` is therefore a `#` path from the `src` folder with a `.js` suffix (`#boot/report.js`). The `imports` map has `#*.js` → `src/*.ts` under the source conditions and one exact key per `.tsx` module. A one-time codemod rewrote 462 specifiers in 244 files across all eight packages; Prisma output under `packages/db/src/generated` was not touched. `generate-resource-map.mjs` emits a `#` path. The Biome plugin `biome/plugins/use-package-hash-imports.grit` rejects a relative import or re-export in `packages/*/src`, outside `generated` folders. JSON files outside `src` (`../manifest.json`) stay relative, because they resolve the same from `src` and `dist`.
+
+`@bondery/db` follows the same rule although only Node loads it. One rule for every package is easier to keep than a list of exceptions, and the plugin needs no package list.
+
+### 5. Runtime imports are declared dependencies
+
+With symlinks, a package resolves its imports from its own `node_modules`. The API image installs production dependencies only, so a package the API loads must list every runtime import in `dependencies`. `devDependencies` are not installed, and a production install does not add a workspace package's peers. Turning injection off exposed this: `@bondery/emails` and `@bondery/branding` listed `react` only as a peer and dev dependency. Their source imports `react` only as `import type`, but tsc emits `react/jsx-runtime` for every `.tsx` module. `react` (and `react-dom` for emails) moved to `dependencies`, and out of `peerDependencies`, because Biome's `noDuplicateDependencies` forbids listing a package in both.
+
+Biome's `noUndeclaredDependencies` cannot see an import that tsc adds, so `scripts/check/check-package-imports.mjs` (`pnpm run check:package-imports`, in `check:changed`, `check` and CI) now enforces the rule. It reads every non-test module in `packages/*/src`, counts value, side-effect, re-export and dynamic imports (not `import type`), counts `react` for each `.tsx` module, and requires `dependencies`. A package outside the API runtime closure, such as `@bondery/mantine-next`, may also use `peerDependencies`, because an app bundles it.
+
+## Verification
+
+Measured on this change:
+
+- The API image builds from the `turbo prune` output without `pnpm deploy` (neither the default mode nor `--legacy`), and every in-image assertion passes: the staged package files, `@bondery/db` and the `@bondery/translations/manifest` subpath resolve, the `dist/build-app.js` module graph links, and `prisma version` and `prisma validate` run from `@bondery/db`.
+- With every package `dist` deleted, these start and load from `src`: webapp `next dev` (`/login` returns 200, no `NODE_OPTIONS`), website `next dev` (200), extension `wxt` dev (built in 16 s) and the API `dev` command (it builds the Fastify app). Without `NODE_OPTIONS`, the website and the extension fail on a missing `dist` file in their Node-loaded config, as section 3 says.
+- A helper source edit (`GITHUB_REPO_SLUG` in `@bondery/helpers`) shows in the website docs page HTML 4 s later, and restarts the API `dev` command in under a second, with no build.
+- `next build` for the webapp and website, run without a condition, bundles package modules from `dist` only, by a source-map scan. The one `src` entry is `@bondery/mantine-next/styles.css`, a CSS export that has always pointed at `src`. `wxt build` emits no source maps; with every `dist` deleted it fails on `@bondery/helpers/dist`, so it reads `dist`.
+
+Measured earlier in two verification worktrees on the same base commit: the container boots against Postgres, `/health/live` and `/health/ready` return 200, and the image grows by 0.56 MB. The webapp's cold first compile in `next dev` fell from about 21 s to about 13 s, and no package build runs before it.
+
+## Rejected alternatives
+
+- **`pnpm deploy --legacy`.** It works without injection, but it keeps a deploy-only code path and a second resolution of the dependency tree that the dev tree never exercises. The `turbo prune` image installs from the same lockfile and ships the same workspace layout as dev.
+- **Bundle the API into one file.** It removes `node_modules` from the image, but Prisma's engines, `pg` native code and the CLI entry points (`release-migrate`, `ensure-*`) need real packages on disk, and a bundle hides the very dependency bugs the module-graph assertion now catches.
+- **`transpilePackages` in Next.** It compiles packages from `src` in `next build` too, so production would stop using the tested `dist`, and it does nothing for the API, the extension or Node-run tools.
+- **Keep the `tsc --watch` companions.** They are the slow part: a build before the first compile, a watcher per package, and a race between each emit and the reload. With source conditions they have no job.
+- **Keep relative imports and add a resolver plugin.** Next 16 offers no resolver hook for Turbopack, and a `.js` to `.ts` alias would differ per bundler.
+
+## Consequences
+
+- A package edit reaches every dev app without a build. A cold dev start builds nothing.
+- Production artifacts are unchanged: `next build`, `wxt build` and `node dist/...` resolve `default`, which is `dist`.
+- A new Node-run dev tool that imports `@bondery/*` must pass `--conditions=@bondery/source` (or set `NODE_OPTIONS`), or it needs a built `dist`.
+- Types and generator scripts read `dist` unless they opt into `@bondery/source`, so a stale `dist` gives errors that are not in the source. `check:changed` compiles every package first (`pnpm run build:packages`, cached by turbo) and stops on a compile failure. Outside `check:changed`, run `pnpm run build:packages` before any generator or type check that reads a package you changed.
+- A new module or public subpath needs `pnpm run sync-exports`; `check:package-exports` fails on drift, including a new `.tsx` module without its exact `#` key.
+- Mutating checks in `check:changed` no longer skip while a dev session runs, because dev no longer holds package `dist` folders. The Stop hook no longer accepts that skip.
+- Mobile is unaffected: Metro reads package `src` with its own resolver.

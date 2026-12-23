@@ -1,20 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { BootReporter } from "#boot/report.js";
 
 /**
  * Configuration for environment variable validation
  */
 
-/**
- * ANSI color codes for terminal output
- */
-const colors = {
-  blue: "\x1b[34m",
-  green: "\x1b[32m",
-  red: "\x1b[31m",
-  reset: "\x1b[0m",
-  yellow: "\x1b[33m",
-};
+/** Where a check reads an app's local env file from. */
+function envFilePathFor(config: EnvCheckSource): string {
+  return resolve(config.appPath, `.env.${config.environment}.local`);
+}
+
 export interface EnvCheckConfig {
   /** Absolute path to the app directory */
   appPath: string;
@@ -65,6 +61,24 @@ export function parseEnvFile(filePath: string): Record<string, string> {
   return parseEnvContent(readFileSync(filePath, "utf-8"));
 }
 
+export interface EnvCheckSource {
+  /** Absolute path to the app directory */
+  appPath: string;
+  /** Environment type: 'production' or 'development' */
+  environment: "production" | "development";
+}
+
+/**
+ * The environment a check reads: the app's local env file, with `process.env` winning.
+ *
+ * `checkEnvVariables` reads the same merge. A caller that must decide *which* variables are
+ * required, such as the startup validator asking the feature registry which features the
+ * operator switched on, needs the merged values before it can build that list.
+ */
+export function readEnvCheckSource(config: EnvCheckSource): Record<string, string | undefined> {
+  return { ...parseEnvFile(envFilePathFor(config)), ...process.env };
+}
+
 /**
  * Checks if all required environment variables are defined.
  * Throws when any required variable is missing.
@@ -82,57 +96,35 @@ export function parseEnvFile(filePath: string): Record<string, string> {
  * ```
  */
 export function checkEnvVariables(config: EnvCheckConfig): void {
-  const { environment, appPath, requiredVars } = config;
+  const { environment, requiredVars } = config;
   const envFile = `.env.${environment}.local`;
-  const envFilePath = resolve(appPath, envFile);
+  const fileExists = existsSync(envFilePathFor(config));
+  const source = fileExists ? envFile : "process.env";
+  const step = "Checking environment variables";
 
-  console.log(`\n${colors.blue}🔍 Checking environment variables...${colors.reset}`);
-  console.log(`   Environment: ${colors.green}${environment}${colors.reset}`);
-
-  // Check if env file exists (optional for CI/CD and container deployments)
-  const fileExists = existsSync(envFilePath);
-
-  if (fileExists) {
-    console.log(`   Source: ${colors.green}${envFile}${colors.reset}\n`);
-  } else {
-    console.log(`   Source: ${colors.yellow}process.env (CI/CD mode)${colors.reset}\n`);
-  }
-
-  // Parse env file if it exists
-  const envVars = fileExists ? parseEnvFile(envFilePath) : {};
+  const reporter = new BootReporter();
+  reporter.beginStep(step);
 
   // Merge with process.env (process.env takes precedence for CI/CD)
-  const allEnv = { ...envVars, ...process.env };
+  const allEnv = readEnvCheckSource(config);
+  const missing = requiredVars.filter((varName) => !allEnv[varName]);
 
-  // Check for missing variables
-  const missing: string[] = [];
-
-  for (const varName of requiredVars) {
-    if (!allEnv[varName] || allEnv[varName] === "") {
-      missing.push(varName);
-    }
+  if (missing.length === 0) {
+    reporter.endStep(
+      step,
+      `Checked ${requiredVars.length} ${environment} environment variables from ${source}`,
+    );
+    return;
   }
 
-  // Report results
-  if (missing.length > 0) {
-    console.error(`${colors.red}❌ Missing required environment variables:${colors.reset}\n`);
-    for (const varName of missing) {
-      console.error(`   ${colors.red}✗${colors.reset} ${varName}`);
-    }
-
-    if (fileExists) {
-      console.error(
-        `\n${colors.yellow}Please add these variables to ${envFile} or set them in your environment${colors.reset}`,
-      );
-    } else {
-      console.error(
-        `\n${colors.yellow}Please set these variables in your deployment environment (e.g. Dokploy, GitHub Actions)${colors.reset}`,
-      );
-    }
-    throw new Error(`Missing required environment variables: ${missing.join(", ")}`);
+  reporter.failStep(step, new Error(`${missing.length} required variable(s) missing`));
+  for (const varName of missing) {
+    console.error(`  - ${varName}`);
   }
-
-  console.log(
-    `${colors.green}✅ All ${requiredVars.length} required environment variables are set${colors.reset}\n`,
+  console.error(
+    fileExists
+      ? `Add them to ${envFile} or set them in your environment.`
+      : "Set them in your deployment environment (for example Dokploy or GitHub Actions).",
   );
+  throw new Error(`Missing required environment variables: ${missing.join(", ")}`);
 }

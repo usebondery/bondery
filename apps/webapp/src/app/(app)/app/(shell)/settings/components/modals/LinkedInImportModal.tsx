@@ -3,9 +3,16 @@
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
+import {
+  errorNotificationTemplate,
+  ModalTitle,
+  warningNotificationTemplate,
+} from "@bondery/mantine-next";
 import type { LinkedInPreparedContact } from "@bondery/schemas";
-import { SOCIAL_IMPORT_COMMIT_BATCH_SIZE } from "@bondery/schemas/constants";
+import {
+  IMPORT_UPLOAD_MAX_BYTES,
+  SOCIAL_IMPORT_COMMIT_BATCH_SIZE,
+} from "@bondery/schemas/constants";
 import { MIME_TYPES } from "@mantine/dropzone";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -32,13 +39,12 @@ import {
 } from "../../utils/linkedin-import-helpers";
 import { ImportFinishedStep } from "../import/ImportFinishedStep";
 import { ImportIntroStep } from "../import/ImportIntroStep";
-import { ImportProcessingStep, ImportProgressStep } from "../import/ImportModalProcessingSteps";
 import { ImportZipUploadStep } from "../import/ImportZipUploadStep";
+import { ImportProcessingStep, ImportProgressStep } from "../import/importModalProcessingSteps";
 import { LinkedInImportInstructionsStep } from "../import/LinkedInImportInstructionsStep";
 import { LinkedInImportPreviewStep } from "../import/LinkedInImportPreviewStep";
 import { BridgeImportCrossLink } from "../sync/BridgeImportCrossLink";
 
-const LINKEDIN_MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
 const LINKEDIN_UPLOAD_ACCEPT = {
   [MIME_TYPES.csv]: [".csv"],
   [MIME_TYPES.zip]: [".zip"],
@@ -51,7 +57,7 @@ const LINKEDIN_UPLOAD_ACCEPT = {
   "text/plain": [".csv"],
 };
 
-export type { LinkedInImportStep };
+export type { LinkedInImportStep } from "../../utils/linkedin-import-helpers";
 
 export function LinkedInImportModal({
   modalId,
@@ -136,6 +142,7 @@ export function LinkedInImportModal({
     closeModal();
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: step and isImporting are triggers: re-apply the modal chrome after each step change.
   useEffect(() => {
     modals.updateModal({
       modalId,
@@ -182,11 +189,12 @@ export function LinkedInImportModal({
 
   const handleImport = async () => {
     if (importableContacts.length === 0) {
-      notifications.show({
-        color: "yellow",
-        message: t("NoContactsSelected"),
-        title: t("ErrorTitle"),
-      });
+      notifications.show(
+        warningNotificationTemplate({
+          description: t("NoContactsSelected"),
+          title: t("ErrorTitle"),
+        }),
+      );
       return;
     }
 
@@ -314,7 +322,7 @@ export function LinkedInImportModal({
         dropzoneDescription={t("DropzoneDescription")}
         dropzoneTitle={t("DropzoneTitle")}
         loading={isParsing}
-        maxSize={LINKEDIN_MAX_UPLOAD_BYTES}
+        maxSize={IMPORT_UPLOAD_MAX_BYTES}
         onBack={() => setStep("instructions")}
         onCancel={closeModal}
         onDrop={(files) => {

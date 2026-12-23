@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { createdAtSchema } from "../_shared/schema.js";
-import type { McpConsentListItem, McpConsentsListResponse } from "./types.js";
+import { createdAtSchema } from "#entities/_shared/schema.js";
+import type { McpConsentListItem, McpConsentsListResponse } from "#entities/mcp-consents/types.js";
 
 export const mcpConsentListItemSchema = z.object({
   clientId: z.string().describe("OAuth client identifier"),

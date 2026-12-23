@@ -11,6 +11,11 @@ export async function deleteTag(
   const { user } = ctx;
   const db = domainDb(ctx);
 
+  const memberships = await db.peopleTag.findMany({
+    select: { id: true },
+    where: { tagId, userId: user.id },
+  });
+
   const deleted = await db.tag.deleteMany({
     where: { id: tagId, userId: user.id },
   });
@@ -19,9 +24,20 @@ export async function deleteTag(
     throw new DomainError("Tag not found", 404, "tag_not_found");
   }
 
-  const txid = await captureCurrentSyncTxid();
+  const txid = await captureCurrentSyncTxid(domainDb(ctx));
   const serverSequence =
-    (await emitSyncBatch(user.id, [buildTagDeleteChange(tagId)], syncEmitMetaFromContext(ctx))) ??
-    0;
+    (await emitSyncBatch(
+      user.id,
+      [
+        ...memberships.map((membership) => ({
+          entityId: membership.id,
+          operation: "delete" as const,
+          table: "people_tags" as const,
+          value: null,
+        })),
+        buildTagDeleteChange(tagId),
+      ],
+      syncEmitMetaFromContext(ctx),
+    )) ?? 0;
   return { data: { deletedId: tagId }, serverSequence, txid };
 }

@@ -24,7 +24,7 @@ type UserDateField = "monthShort" | "monthLong" | "yearNumeric" | "dayTwoDigit";
 
 type NumericDateOrder = "mdy" | "dmy" | "ymd";
 
-const CLOCK_PATTERN = /^(\d{1,2}):([0-5]\d)(?::([0-5]\d))?$/;
+const CLOCK_PATTERN = /^(?<group1>\d{1,2}):(?<group2>[0-5]\d)(?::(?<group3>[0-5]\d))?$/u;
 const LAST_HOUR_OF_DAY = 23;
 
 /** Fixed sample dates. Only the clock or the field order is read from them, never the day itself. */
@@ -224,18 +224,29 @@ function parseClockTime(hhmmss: string): { hour: number; minute: number; second:
   return { hour, minute, second };
 }
 
-function localeYearlessDayjsToken(ctx: DateTimeFormatContext): "MMMM D" | "D MMMM" {
+type LocaleDayjsToken = "D MMMM" | "D MMMM YYYY" | "MMMM D" | "MMMM D, YYYY" | "YYYY MMMM D";
+
+function localeDayjsToken(ctx: DateTimeFormatContext, withYear: boolean): LocaleDayjsToken {
   const sample = new Date(SAMPLE_YEAR, 10, UNAMBIGUOUS_SAMPLE_DAY);
   const parts = cachedDateTimeFormat(intlTag(ctx), {
     day: "numeric",
     month: "long",
+    ...(withYear ? { year: "numeric" as const } : {}),
   }).formatToParts(sample);
-  const monthIndex = parts.findIndex((part) => part.type === "month");
-  const dayIndex = parts.findIndex((part) => part.type === "day");
-  if (monthIndex >= 0 && dayIndex >= 0 && monthIndex < dayIndex) {
-    return "MMMM D";
+  const order = parts
+    .filter((part) => part.type === "year" || part.type === "month" || part.type === "day")
+    .map((part) => part.type);
+
+  if (!withYear) {
+    return order[0] === "month" ? "MMMM D" : "D MMMM";
   }
-  return "D MMMM";
+  if (order[0] === "year") {
+    return "YYYY MMMM D";
+  }
+  if (order[0] === "month") {
+    return "MMMM D, YYYY";
+  }
+  return "D MMMM YYYY";
 }
 
 /**
@@ -285,19 +296,23 @@ export function amPmLabelsForLocale(ctx: DateTimeFormatContext): { am: string; p
 
 /**
  * Mantine `DateInput` / `DatePickerInput` `valueFormat` token string.
+ * Prefer `valueFormatter` + `formatUserDate` for locale display. These tokens are a
+ * fallback. Do not return dayjs `LL` — that plugin is not loaded.
  */
 export function dateInputValueFormat(
   ctx: DateTimeFormatContext,
   options?: { withYear?: boolean },
 ):
   | "D MMMM"
+  | "D MMMM YYYY"
   | "DD/MM"
   | "DD/MM/YYYY"
-  | "LL"
   | "MM-DD"
   | "MM/DD"
   | "MM/DD/YYYY"
   | "MMMM D"
+  | "MMMM D, YYYY"
+  | "YYYY MMMM D"
   | "YYYY-MM-DD" {
   const withYear = options?.withYear ?? true;
 
@@ -311,7 +326,7 @@ export function dateInputValueFormat(
     return withYear ? "YYYY-MM-DD" : "MM-DD";
   }
 
-  return withYear ? "LL" : localeYearlessDayjsToken(ctx);
+  return localeDayjsToken(ctx, withYear);
 }
 
 export type { DateTimeFormatContext, UserDateField, UserDateStyle };
@@ -337,5 +352,6 @@ export function formatUserDateField(
   }).format(date);
 }
 
-export type { DateFormatPreference, TimeFormatPreference };
-export { cachedDateTimeFormat, formatOrderedDate };
+export type { DateFormatPreference, TimeFormatPreference } from "@bondery/schemas";
+export { formatOrderedDate } from "@bondery/schemas/locale";
+export { cachedDateTimeFormat };

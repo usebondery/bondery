@@ -1,7 +1,7 @@
 ---
 title: "ADR 0016: LLM plugin source"
 hidden: true
-last_updated: 2026-11-13
+last_updated: 2026-12-11
 ---
 
 # ADR 0016: LLM plugin source
@@ -44,6 +44,19 @@ Portal Submit stays a human step.
 - Commit `llm-plugins/claude` and `llm-plugins/openai`.
 - Do not edit the generated folders.
 - `pnpm run check:llm-plugins` fails when a generated tree drifts from source.
+
+## Amendment
+
+**Date:** 2026-12-11
+
+CI builds the OpenAI plugin ZIP at each production tag `vX.Y.Z` and attaches it to the GitHub release.
+The job is `release_openai_plugin` in `release.yml`.
+A release candidate tag runs the same job as a rehearsal and keeps the ZIP as an Actions artifact only.
+The builder adds release notes to the ZIP at pack time. The committed folder never holds them.
+A human still downloads the ZIP and submits it in the OpenAI portal.
+Portal Submit and Portal Publish stay human steps.
+The ZIP is never committed.
+The decision list above is otherwise unchanged.
 
 ## Related
 

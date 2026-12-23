@@ -1,10 +1,11 @@
+"use client";
+
 import { BonderyLogotypeBlack, BonderyLogotypeWhite } from "@bondery/branding/react";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Flex } from "@mantine/core";
 import type { Route } from "next";
 import Link from "next/link";
+import { useWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks";
+import { routeAssert } from "@/lib/navigation/route/assert";
 
 /** The logotype (icon plus wordmark) is this many times wider than it is tall. */
 const LOGOTYPE_ASPECT_RATIO = 3;
@@ -23,13 +24,14 @@ type LogoProps = {
 /**
  * Reusable Logo component displaying the Bondery white logotype
  */
-export function Logo({ size, iconSize, href = "/" }: LogoProps) {
+export function Logo({ size, iconSize, href = routeAssert("/") }: LogoProps) {
+  const t = useWebsiteLandingTranslations("Logo");
   const homeHref: Route = href;
   const logoSize = size ?? iconSize ?? 120;
 
   return (
     <Link
-      aria-label={landing.Logo.HomepageAriaLabel}
+      aria-label={t("HomepageAriaLabel")}
       href={homeHref}
       style={{ color: "inherit", textDecoration: "none" }}
     >

@@ -16,6 +16,10 @@ Before a card moves from **Inbox** → **Icebox** or **Bet**, the description mu
 4. **Smallest shippable slice** — This week's slice, or `not this week`.
 5. **How will we know it worked?** — Metric, qualitative signal, or concrete outcome (e.g. "unblocks self-host docs", "reduces API p95 by 20%").
 
+## GitHub issues
+
+Create a MAIN card only when the GitHub issue is **accepted** for work (not on first open). Use label **Source: Users**, state **Inbox**, and put the public GitHub issue URL in the description. Never put a Plane id or Plane URL in a GitHub comment. Duplicate, needs-info, decline, and already-shipped issues do **not** get a card. Lifecycle and comment templates live in [`bondery-github-issues`](../../bondery-github-issues/SKILL.md).
+
 ## Triage outcomes
 
 | Result                 | Next state                                            |

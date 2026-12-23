@@ -9,10 +9,12 @@ import {
   UnstyledButton,
   useCombobox,
 } from "@mantine/core";
-import { IconChevronDown, IconX } from "@tabler/icons-react";
+import { IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
 import { type ReactElement, type ReactNode, useEffect, useRef } from "react";
-import Link, { hrefAssert } from "#nextjs/NextLink.js";
+import Link, { hrefAssert } from "#nextjs/nextLink.js";
 import { PersonAvatarTooltip } from "#nextjs/PersonAvatar/PersonAvatarTooltip.js";
+import { PersonChip as PersonChipView } from "#PersonChip/PersonChip.js";
+import { personChipSizes } from "#PersonChip/personChipLayout.js";
 import { PEOPLE_PICKER_DROPDOWN_WIDTH } from "#peoplePicker/constants.js";
 import { PeoplePickerDropdownBody } from "#peoplePicker/PeoplePickerDropdownBody.js";
 import {
@@ -21,8 +23,6 @@ import {
 } from "#peoplePicker/peoplePickerPagedList.js";
 import { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
 import { nonEmpty } from "#utils/nonEmpty.js";
-import { PersonChip as PersonChipView } from "../../PersonChip/PersonChip.js";
-import { personChipSizes } from "../../PersonChip/personChipLayout.js";
 
 type PersonChipIdentity = ContactPreview & {
   headline?: string | null;
@@ -202,33 +202,37 @@ function PersonChip({
 
   const shouldShowChevron = isSelectable && !disabled && (person ? !onClear : showChevronWhenEmpty);
 
-  const endSection =
-    rightSection !== undefined ? (
-      rightSection
-    ) : onClear && person ? (
-      <UnstyledButton
-        aria-label="Clear"
-        onClick={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          onClear();
-        }}
-        onMouseDown={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-        }}
-        style={{
-          alignItems: "center",
-          cursor: "pointer",
-          display: "inline-flex",
-        }}
-        type="button"
-      >
-        <IconX size={clearSize} />
-      </UnstyledButton>
-    ) : shouldShowChevron ? (
-      <IconChevronDown size={chevronSize} />
-    ) : undefined;
+  const resolveEndSection = () => {
+    if (rightSection !== undefined) {
+      return rightSection;
+    }
+    if (onClear && person) {
+      return (
+        <UnstyledButton
+          aria-label="Clear"
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            onClear();
+          }}
+          onMouseDown={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+          }}
+          style={{
+            alignItems: "center",
+            cursor: "pointer",
+            display: "inline-flex",
+          }}
+          type="button"
+        >
+          <IconX size={clearSize} />
+        </UnstyledButton>
+      );
+    }
+    return shouldShowChevron ? <IconChevronDown size={chevronSize} /> : undefined;
+  };
+  const endSection = resolveEndSection();
 
   const renderBadge = () => (
     <PersonChipView
@@ -300,6 +304,7 @@ function PersonChip({
       <Combobox.Dropdown data-composed>
         <Combobox.Search
           autoFocus
+          leftSection={<IconSearch size={16} />}
           loading={isFirstPageSearching}
           onChange={(event) => {
             setQuery(event.currentTarget.value);

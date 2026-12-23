@@ -5,7 +5,7 @@ import {
   linkedInHandlesMatch,
   linkedInProfileUrl,
   normalizeLinkedInVanityHandle,
-} from "./linkedin-handle.js";
+} from "#platform/linkedin-handle.js";
 
 describe("normalizeLinkedInVanityHandle", () => {
   it("decodes a percent-encoded slug and NFC-normalises it", () => {

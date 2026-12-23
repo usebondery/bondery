@@ -5,7 +5,7 @@
 | Layer     | Package / path                                                                   | Role                                                                                                                                     |
 | --------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Templates | `packages/emails` (`@bondery/emails`)                                            | React Email; files under `src/templates/{account,billing,internal,notifications}/`                                                       |
-| Copy      | `packages/translations` (`platform/email/*`)                                     | en / cs / de namespaces loaded in API                                                                                                    |
+| Copy      | `packages/translations` (`platform/email/*`)                                     | Namespaces of every UI locale, loaded in API                                                                                             |
 | i18n      | `apps/api/src/lib/notifications/email-i18n.ts`                                   | Locale resolution + `loadNamespace` + interpolation                                                                                      |
 | Render    | `apps/api`                                                                       | `renderEmailParts` — `@react-email/render` `render` + [`toPlainText`](https://react.email/docs/utilities/render#4-convert-to-plain-text) |
 | Transport | `apps/api/src/lib/notifications/transporter.ts`                                  | Nodemailer → Plunk SMTP (production)                                                                                                     |
@@ -37,7 +37,7 @@ Plunk SMTP (BONDERY_PRIVATE_EMAIL_*)
 | Job                 | pg-boss schedule           | Reminder digest hourly        |
 | Teardown            | Account deletion flow      | Account deleted (best-effort) |
 
-Reminder digests run via **pg-boss** (`reminder-digest-hourly`, `0 * * * *` UTC). See [triggers-and-idempotency.md](./triggers-and-idempotency.md).
+Reminder digests run via **pg-boss**: `reminder-digest-hourly` (`0 * * * *` UTC) queues one `reminder-digest-user` job per due user. See [reminder-jobs.md](./reminder-jobs.md).
 
 ## Localization
 
@@ -46,7 +46,7 @@ Reminder digests run via **pg-boss** (`reminder-digest-hourly`, `0 * * * *` UTC)
 | Trial ending, account deleted, feedback, reminder digest | Recipient/submitter `user_settings.language`                        |
 | Share contact                                            | **Sender's** language (external recipients have no Bondery account) |
 
-Namespaces live under `packages/translations/src/locales/{en,cs,de}/platform/email/` and are registered in `manifest.json` with `"platforms": ["email"]`.
+Namespaces live under `packages/translations/src/locales/<locale>/platform/email/` and are registered in `manifest.json` with `"platforms": ["email"]`.
 
 Preview in `@bondery/emails` uses English defaults from `packages/emails/src/fixtures/default-copy.ts`.
 

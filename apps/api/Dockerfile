@@ -5,17 +5,19 @@ RUN npm install -g pnpm@12.11.2
 WORKDIR /app
 ENV TURBO_TELEMETRY_DISABLED=1
 ENV CI=true
+ENV PNPM_HOME=/pnpm
+ENV PATH="${PNPM_HOME}:${PATH}"
+ENV PNPM_STORE_DIR=/pnpm/store
 
 FROM base AS prune
 COPY . .
-RUN pnx turbo@2.10.12 prune api --docker
+# Prune with the turbo version the repo pins, so prune and build agree. pnx downloads it; the
+# repo's dependencies are not installed yet in this stage.
+RUN pnx "turbo@$(node -p 'require("./package.json").devDependencies.turbo')" prune api --docker
 
 FROM base AS builder
 ARG TURBO_TEAM
 ENV TURBO_TEAM=$TURBO_TEAM
-ENV PNPM_HOME=/pnpm
-ENV PATH="${PNPM_HOME}:${PATH}"
-ENV PNPM_STORE_DIR=/pnpm/store
 COPY --from=prune /app/out/json/ .
 COPY --from=prune /app/out/full/ .
 COPY --from=prune /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
@@ -28,22 +30,49 @@ RUN sed -i '/^enableGlobalVirtualStore:/d' pnpm-workspace.yaml
 RUN --mount=type=cache,id=bondery-pnpm-store-v4,target=/pnpm/store,sharing=locked \
     pnpm install --frozen-lockfile --ignore-scripts --no-runtime --store-dir "${PNPM_STORE_DIR}"
 ENV DATABASE_URL=postgresql://postgres:password@127.0.0.1:54322/bondery
-RUN pnpm -r --filter "api^..." run build && pnpm --filter api run build
-# Materialize a portable production tree (workspace deps resolved into node_modules).
-# See https://pnpm.io/docker — injectWorkspacePackages must be true in pnpm-workspace.yaml.
-RUN pnpm deploy --filter=api --prod /deploy/api
-WORKDIR /deploy/api
-# Resolve prisma from @bondery/db (its dependency). Isolated + `pnpm deploy` does
-# not hoist it to the deploy root the way `nodeLinker: hoisted` did.
-RUN node -e "import('@bondery/db').then(() => console.log('@bondery/db resolvable'))" \
+# turbo builds the API after its workspace packages and replays unchanged ones from the remote
+# cache. The token is a BuildKit secret, so it never lands in an image layer.
+RUN --mount=type=secret,id=turbo_token \
+    export TURBO_TOKEN="$(cat /run/secrets/turbo_token 2>/dev/null || true)" && \
+    pnpm exec turbo run build --filter=api
+# Stage the files each runtime workspace package publishes (package.json + its `files`
+# field) at the same relative paths. --filter-prod skips devDependency-only packages.
+RUN pnpm -r --filter-prod "api..." exec node /app/scripts/pkg/stage-package-files.mjs /app /stage
+
+# Production dependencies of the API and its workspace packages, installed from the
+# pruned manifests only. Workspace packages stay relative symlinks into /app/packages.
+FROM base AS prod-deps
+COPY --from=prune /app/out/json/ .
+COPY --from=prune /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
+COPY --from=prune /app/out/pnpm-workspace.yaml ./pnpm-workspace.yaml
+RUN sed -i '/^enableGlobalVirtualStore:/d' pnpm-workspace.yaml
+# --ignore-scripts keeps workspace `prepare` scripts (they need devDependencies) from
+# running. `rebuild --pending` then runs the allowBuilds dependency scripts that were
+# skipped, for example @prisma/engines downloading the schema engine for `migrate deploy`.
+# The store lives in this stage, not in a cache mount, so pnpm hardlinks node_modules files
+# to it: files with the same content share one inode, and the runner COPY keeps those links.
+# A cache-mounted store is another filesystem, so pnpm would copy every file instead.
+RUN pnpm install --frozen-lockfile --prod --ignore-scripts --no-runtime \
+      --filter-prod "api..." --store-dir /prod-store \
+  && pnpm rebuild --pending --store-dir /prod-store
+COPY --from=builder /stage/ ./
+WORKDIR /app/apps/api
+# Resolve prisma from @bondery/db (its dependency). Workspace packages are symlinks, so
+# node_modules/@bondery/* paths below resolve into /app/packages.
+RUN test "$(readlink -f node_modules/@bondery/db)" = /app/packages/db \
+  && test ! -e node_modules/typescript \
+  && ls /app/node_modules/.pnpm/@prisma+engines@*/node_modules/@prisma/engines/schema-engine-* \
+  && node -e "import('@bondery/db').then(() => console.log('@bondery/db resolvable'))" \
+  && node -e "import('./dist/build-app.js').then(() => console.log('API module graph links'), (e) => { if (e.code === 'ERR_MODULE_NOT_FOUND') { console.error(e); process.exit(1); } console.log('API module graph links (evaluation stopped without runtime env: ' + e.message + ')'); })" \
   && node -e "import('@bondery/test-fixtures/fixtures').then((m) => { require('node:fs').accessSync(m.BONDERY_SAMPLE_EXPORT_ZIP); console.log('@bondery/test-fixtures ships the reviewer sample export'); })" \
   && test -f node_modules/@bondery/db/prisma.config.ts \
   && test -f node_modules/@bondery/db/prisma/migrations/migration_lock.toml \
+  && test -f node_modules/@bondery/db/prisma/sql/functions.sql \
   && test -f node_modules/@bondery/schemas/locale/supported-locales.json \
   && test -f node_modules/@bondery/schemas/dist/locale/supported-locales.json \
   && test -f node_modules/@bondery/translations/manifest.json \
   && node -e "import('@bondery/translations/manifest').then(() => console.log('@bondery/translations/manifest resolvable'))" \
-  && sh -c 'cd node_modules/@bondery/db && node -e "import { createRequire } from '\''node:module'\''; import { execFileSync } from '\''node:child_process'\''; const entry=createRequire(import.meta.url).resolve('\''prisma/build/index.js'\''); execFileSync(process.execPath, [entry, '\''version'\''], {stdio:'\''inherit'\''}); console.log('\''prisma runnable from @bondery/db'\'')"' \
+  && sh -c 'cd node_modules/@bondery/db && DATABASE_URL=postgresql://postgres:password@127.0.0.1:54322/bondery node -e "import { createRequire } from '\''node:module'\''; import { execFileSync } from '\''node:child_process'\''; const entry=createRequire(import.meta.url).resolve('\''prisma/build/index.js'\''); execFileSync(process.execPath, [entry, '\''version'\''], {stdio:'\''inherit'\''}); console.log('\''prisma runnable from @bondery/db'\'')"' \
   && sh -c 'cd node_modules/@bondery/db && DATABASE_URL=postgresql://postgres:password@127.0.0.1:54322/bondery node -e "import { createRequire } from '\''node:module'\''; import { execFileSync } from '\''node:child_process'\''; const entry=createRequire(import.meta.url).resolve('\''prisma/build/index.js'\''); execFileSync(process.execPath, [entry, '\''validate'\''], {stdio:'\''inherit'\''}); console.log('\''prisma validate from @bondery/db cwd'\'')"' \
   && node --check dist/cli/release-migrate.js \
   && node --check dist/cli/ensure-storage-buckets.js \
@@ -65,9 +94,9 @@ ENV BONDERY_INFRA_GIT_SHA=$BONDERY_INFRA_GIT_SHA
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 --ingroup nodejs nodejs
 
-COPY --from=builder --chown=nodejs:nodejs /deploy/api/node_modules ./node_modules
-COPY --from=builder --chown=nodejs:nodejs /deploy/api/dist ./apps/api/dist
-COPY --from=builder --chown=nodejs:nodejs /deploy/api/package.json ./apps/api/package.json
+# The whole pruned workspace: root node_modules/.pnpm virtual store, apps/api, and the
+# workspace packages it links to. COPY keeps the relative symlinks.
+COPY --from=prod-deps --chown=nodejs:nodejs /app ./
 
 USER nodejs
 EXPOSE 26631

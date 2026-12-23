@@ -9,7 +9,7 @@ import type {
   syncPushResultSchema,
   syncTagWriteDataSchema,
   writeResultSchema,
-} from "./schema.js";
+} from "#sync/push/schema.js";
 import type {
   SyncContactWriteData,
   SyncGroupWriteData,
@@ -19,7 +19,7 @@ import type {
   SyncPushResult,
   SyncTagWriteData,
   WriteResult,
-} from "./types.js";
+} from "#sync/push/types.js";
 
 export type _SyncPushRequest = Assert<
   IsEqual<SyncPushRequest, z.infer<typeof syncPushRequestSchema>>

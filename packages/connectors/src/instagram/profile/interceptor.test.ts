@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import {
+  createFakeWindow,
+  OTHER_URL,
+  silentLog,
+  TARGET_URL,
+} from "#instagram/profile/__fixtures__/fakeWindow.js";
+import { FULL_RESPONSE } from "#instagram/profile/__fixtures__/profileQuery.js";
 import { installInstagramNetworkInterceptor } from "#instagram/profile/interceptor.js";
 import type { NetworkMetaPayload } from "#instagram/profile/networkMeta.js";
-import { createFakeWindow, OTHER_URL, silentLog, TARGET_URL } from "./__fixtures__/fakeWindow.js";
-import { FULL_RESPONSE } from "./__fixtures__/profileQuery.js";
 
 describe("installInstagramNetworkInterceptor", () => {
   it("calls onMeta once with the meta of a matching fetch response, and returns the response", async () => {

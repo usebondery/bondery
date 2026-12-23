@@ -9,6 +9,7 @@
   "extension/schemas.ts",
   "import/linkedin/parser.ts",
   "import/instagram/parser.ts",
+  "import/thunderbird/parser.ts",
   "import/vcard/parser.ts",
   "mcp/tools/confirm-delete.ts",
   "mcp/tools/contacts.ts",

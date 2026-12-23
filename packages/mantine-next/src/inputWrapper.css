@@ -1,0 +1,8 @@
+/* Every Mantine input: the description sits below the field, and a validation error or a success
+   message takes its place. Mantine marks the wrapper with data-error, and with data-success only
+   when there is no error, and renders the error or the success in one slot. The theme sets the
+   order and the class (see InputWrapper in theme.ts). */
+[data-error] > .inputDescription,
+[data-success] > .inputDescription {
+  display: none;
+}

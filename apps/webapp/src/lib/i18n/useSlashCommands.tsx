@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocalCalendarDate } from "@bondery/helpers/date";
 import type { LooseTranslateFn } from "@bondery/translations";
 import type { TablerIcon } from "@tabler/icons-react";
 import {
@@ -261,7 +262,7 @@ const SLASH_COMMAND_DEFINITIONS: SlashCommandDefinition[] = [
   {
     action: (editor) => {
       (editor.commands as { insertContent: (c: unknown) => void }).insertContent({
-        attrs: { timestamp: new Date().toISOString() },
+        attrs: { timestamp: formatLocalCalendarDate(new Date()) },
         type: "inlineDate",
       });
     },

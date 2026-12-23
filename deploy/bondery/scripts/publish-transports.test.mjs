@@ -21,9 +21,9 @@ const STORAGE_CLIENT_CERT =
 const STORAGE_CLIENT_KEY =
   "-----BEGIN PRIVATE KEY-----\nMIIBdzCCAR2gAwIBAgIUQUJD\nS0VZ\n-----END PRIVATE KEY-----\n";
 
-const API_TRANSPORT_NAME_RE = /^ {4}bondery-beta-api:$/m;
-const API_SERVER_NAME_RE = /^ {6}serverName: bondery-beta-api$/m;
-const STORAGE_SERVER_NAME_RE = /^ {6}serverName: bondery-beta-storage$/m;
+const API_TRANSPORT_NAME_RE = /^ {4}bondery-beta-api:$/mu;
+const API_SERVER_NAME_RE = /^ {6}serverName: bondery-beta-api$/mu;
+const STORAGE_SERVER_NAME_RE = /^ {6}serverName: bondery-beta-storage$/mu;
 
 /**
  * A serversTransport accepts `certFile` and `keyFile` only. An inline `cert`/`key` pair is not part
@@ -31,31 +31,31 @@ const STORAGE_SERVER_NAME_RE = /^ {6}serverName: bondery-beta-storage$/m;
  * drops the router and leaves the public domain on Traefik's own 404.
  */
 const STORAGE_CERT_FILE_RE =
-  /^ {8}- certFile: \/etc\/dokploy\/traefik\/dynamic\/certificates\/bondery-beta\/storage-client\.crt$/m;
+  /^ {8}- certFile: \/etc\/dokploy\/traefik\/dynamic\/certificates\/bondery-beta\/storage-client\.crt$/mu;
 const STORAGE_KEY_FILE_RE =
-  /^ {10}keyFile: \/etc\/dokploy\/traefik\/dynamic\/certificates\/bondery-beta\/storage-client\.key$/m;
+  /^ {10}keyFile: \/etc\/dokploy\/traefik\/dynamic\/certificates\/bondery-beta\/storage-client\.key$/mu;
 /** The CA is inline under rootCAs: a rootCAs path that Traefik cannot read fails silently. */
 const STORAGE_ROOT_CA_INLINE_RE =
-  /^ {6}rootCAs:\n {8}- \|\n {10}-----BEGIN CERTIFICATE-----\n {10}MIIBdzCCAR2gAwIBAgIUU1RP$/m;
+  /^ {6}rootCAs:\n {8}- \|\n {10}-----BEGIN CERTIFICATE-----\n {10}MIIBdzCCAR2gAwIBAgIUU1RP$/mu;
 /** Only the client pair is forbidden inline: a serversTransport has no inline `cert` field. */
-const INLINE_CERT_KEY_RE = /^\s+(?:- )?cert: \||^\s+key: \|/m;
+const INLINE_CERT_KEY_RE = /^\s+(?:- )?cert: \||^\s+key: \|/mu;
 
 /** Every file path the transport YAML references, in the forms the job writes. */
-const REFERENCED_PATH_RE = /(?:- |certFile: |keyFile: )(\/[^\s]+)/g;
+const REFERENCED_PATH_RE = /(?:- |certFile: |keyFile: )(?<group1>\/[^\s]+)/gu;
 
-const PREFIX_CHARSET_ERROR_RE = /lowercase letters, digits, and dashes/;
-const UNKNOWN_SERVICE_RE = /unknown service/;
-const NO_CERTIFICATE_RE = /has no certificate/;
-const NO_PRIVATE_KEY_RE = /has no private key/;
-const DYNAMIC_DIR_ERROR_RE = /BONDERY_INFRA_TRAEFIK_DYNAMIC_DIR/;
-const WROTE_TRANSPORT_RE = /wrote .*bondery-reload-storage-transport\.yml/;
-const PERMISSION_BITS_RE = /[0-7]{3}$/;
+const PREFIX_CHARSET_ERROR_RE = /lowercase letters, digits, and dashes/u;
+const UNKNOWN_SERVICE_RE = /unknown service/u;
+const NO_CERTIFICATE_RE = /has no certificate/u;
+const NO_PRIVATE_KEY_RE = /has no private key/u;
+const DYNAMIC_DIR_ERROR_RE = /BONDERY_INFRA_TRAEFIK_DYNAMIC_DIR/u;
+const WROTE_TRANSPORT_RE = /wrote .*bondery-reload-storage-transport\.yml/u;
+const PERMISSION_BITS_RE = /[0-7]{3}$/u;
 
 /** PEM shape and a distinctive body marker, so a copy is proven to be the source's bytes. */
-const BEGIN_CERTIFICATE_RE = /-----BEGIN CERTIFICATE-----/;
-const BEGIN_PRIVATE_KEY_RE = /-----BEGIN PRIVATE KEY-----/;
-const STORAGE_CERT_BODY_RE = /RU5U/;
-const STORAGE_KEY_BODY_RE = /S0VZ/;
+const BEGIN_CERTIFICATE_RE = /-----BEGIN CERTIFICATE-----/u;
+const BEGIN_PRIVATE_KEY_RE = /-----BEGIN PRIVATE KEY-----/u;
+const STORAGE_CERT_BODY_RE = /RU5U/u;
+const STORAGE_KEY_BODY_RE = /S0VZ/u;
 
 /**
  * The job runs under `/bin/sh` in a busybox container, so these tests exercise it the same way.
@@ -222,7 +222,7 @@ describe("publish-transports.sh", requiresSh, () => {
     const mtimeBefore = (await stat(target)).mtimeMs;
     const result = run("bondery-beta");
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(result.stdout.match(/up to date/g)?.length, 2);
+    assert.equal(result.stdout.match(/up to date/gu)?.length, 2);
     assert.equal((await stat(target)).mtimeMs, mtimeBefore);
   });
 

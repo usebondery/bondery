@@ -25,16 +25,14 @@ export type HealthReport = {
   services: HealthServices;
 };
 
+/**
+ * What the probes need. It holds no key of an optional feature: whether Anthropic, Stripe or
+ * Mapy is configured is the feature snapshot's answer, and the report reads it from there.
+ */
 export type HealthCheckConfig = {
   storageS3Endpoint: string;
   storageS3Region: string;
   storageS3AccessKeyId: string;
   storageS3SecretAccessKey: string;
   redisUrl: string;
-  anthropicApiKey: string;
-  stripeSecretKey: string;
-  stripePriceIdMonthly: string;
-  stripePriceIdAnnual: string;
-  stripeWebhookSecret: string;
-  mapsApiKey: string;
 };

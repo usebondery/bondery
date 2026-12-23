@@ -1,4 +1,8 @@
-import { SYNC_WS_PROTOCOL_VERSION, syncWsPongSchema, syncWsServerMessageSchema } from "./schema.js";
+import {
+  SYNC_WS_PROTOCOL_VERSION,
+  syncWsPongSchema,
+  syncWsServerMessageSchema,
+} from "#sync/ws/schema.js";
 import type {
   SyncWakeEvent,
   SyncWsBatchMessage,
@@ -6,12 +10,12 @@ import type {
   SyncWsHelloMessage,
   SyncWsPingMessage,
   SyncWsServerMessage,
-} from "./types.js";
+} from "#sync/ws/types.js";
 
-const API_RE = /\/api$/;
-const PATTERN_5C2F2B24_RE = /\/+$/;
-const HTTP_RE = /^http:/;
-const HTTPS_RE = /^https:/;
+const API_RE = /\/api$/u;
+const PATTERN_5C2F2B24_RE = /\/+$/u;
+const HTTP_RE = /^http:/u;
+const HTTPS_RE = /^https:/u;
 
 export {
   SYNC_WS_PROTOCOL_VERSION,
@@ -23,7 +27,7 @@ export {
   syncWsPongSchema,
   syncWsServerMessageSchema,
   syncWsTicketResponseSchema,
-} from "./schema.js";
+} from "#sync/ws/schema.js";
 export type {
   SyncEmitMeta,
   SyncWakeEvent,
@@ -34,7 +38,7 @@ export type {
   SyncWsProtocolVersion,
   SyncWsServerMessage,
   SyncWsTicketResponse,
-} from "./types.js";
+} from "#sync/ws/types.js";
 
 export function parseSyncWsServerMessage(raw: unknown): SyncWsServerMessage | null {
   const parsed = syncWsServerMessageSchema.safeParse(raw);

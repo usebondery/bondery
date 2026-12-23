@@ -1,6 +1,6 @@
-import type { ImportantDateType } from "@bondery/schemas";
-import { toImportantDate } from "../../lib/contacts/important-dates.js";
-import { internal } from "../../lib/platform/errors/http-errors.js";
+import type { ImportantDate, ImportantDateType } from "@bondery/schemas";
+import { getUserLocalDate, toImportantDate } from "../../lib/contacts/important-dates.js";
+import { conflict, internal } from "../../lib/platform/errors/http-errors.js";
 import {
   buildChildTableReplaceChanges,
   listContactChildIds,
@@ -8,7 +8,7 @@ import {
 import { persistSyncChanges } from "../../lib/sync/persist-changes.js";
 import { type DomainContext, DomainError, syncEmitMetaFromContext } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
-import { isUniqueViolation, toSyncRow } from "../_shared/prisma-helpers.js";
+import { isUniqueViolation } from "../_shared/prisma-helpers.js";
 import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
 interface ReplaceImportantDateInput {
@@ -19,33 +19,6 @@ interface ReplaceImportantDateInput {
   type: ImportantDateType;
 }
 
-function toImportantDateFromRow(row: {
-  id: string;
-  userId: string;
-  personId: string;
-  type: string;
-  date: Date;
-  note: string | null;
-  notifyOn: Date | null;
-  notifyDaysBefore: number | null;
-  createdAt: Date;
-  updatedAt: Date;
-}) {
-  const sync = toSyncRow(row as unknown as Record<string, unknown>);
-  return toImportantDate({
-    created_at: String(sync["created_at"]),
-    date: String(sync["date"]).slice(0, 10),
-    id: String(sync["id"]),
-    note: (sync["note"] as string | null) ?? null,
-    notify_days_before: (sync["notify_days_before"] as number | null) ?? null,
-    notify_on: sync["notify_on"] ? String(sync["notify_on"]).slice(0, 10) : null,
-    person_id: String(sync["person_id"]),
-    type: String(sync["type"]),
-    updated_at: String(sync["updated_at"]),
-    user_id: String(sync["user_id"]),
-  });
-}
-
 export type { ReplaceImportantDateInput };
 
 export async function replaceImportantDates(
@@ -53,7 +26,7 @@ export async function replaceImportantDates(
   personId: string,
   dates: ReplaceImportantDateInput[],
 ): Promise<{
-  data: { dates: ReturnType<typeof toImportantDate>[] };
+  data: { dates: ImportantDate[] };
   txid: string;
   serverSequence: number;
 }> {
@@ -82,9 +55,10 @@ export async function replaceImportantDates(
       table: "people_important_dates" as const,
       value: null,
     }));
-    const txid = await captureCurrentSyncTxid();
+    const txid = await captureCurrentSyncTxid(domainDb(ctx));
     const serverSequence =
-      (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx))) ?? 0;
+      (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ??
+      0;
     return { data: { dates: [] }, serverSequence, txid };
   }
 
@@ -95,7 +69,6 @@ export async function replaceImportantDates(
     type: string;
     date: Date;
     note: string | null;
-    notifyOn: Date | null;
     notifyDaysBefore: number | null;
     createdAt: Date;
     updatedAt: Date;
@@ -119,7 +92,7 @@ export async function replaceImportantDates(
     );
   } catch (error) {
     if (isUniqueViolation(error)) {
-      throw new DomainError("Duplicate important date", 409, "important_date_duplicate");
+      throw conflict("Duplicate important date", "important_date_duplicate", error);
     }
     throw internal("contact_failed", error instanceof Error ? error.message : "contact_failed");
   }
@@ -133,12 +106,13 @@ export async function replaceImportantDates(
     priorIds,
     db,
   );
-  const txid = await captureCurrentSyncTxid();
+  const txid = await captureCurrentSyncTxid(domainDb(ctx));
   const serverSequence =
-    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx))) ?? 0;
+    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ?? 0;
 
+  const today = await getUserLocalDate(db, user.id);
   return {
-    data: { dates: insertedRows.map(toImportantDateFromRow) },
+    data: { dates: insertedRows.map((row) => toImportantDate(row, today)) },
     serverSequence,
     txid,
   };

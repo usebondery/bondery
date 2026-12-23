@@ -1,7 +1,7 @@
 import type { Contact } from "#entities/contact/types.js";
 import type { Group } from "#entities/group/types.js";
 import type { Tag } from "#entities/tag/types.js";
-import type { SyncMutation } from "../mutations/types.js";
+import type { SyncMutation } from "#sync/mutations/types.js";
 
 export interface SyncPushRequest {
   deviceId: string;

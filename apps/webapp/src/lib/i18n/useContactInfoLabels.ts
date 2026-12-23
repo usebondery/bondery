@@ -31,6 +31,7 @@ export function useContactInfoLabels(): ContactInfoLabels {
     title: t("Title"),
     typeHome: t("TypeHome"),
     typeLabel: t("TypeLabel"),
+    typeMobile: t("TypeMobile"),
     typeWork: t("TypeWork"),
   };
 }

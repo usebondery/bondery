@@ -1,7 +1,11 @@
+import "@/lib/i18n/ensureServerI18next";
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import type { ComponentProps } from "react";
 import "./globals.css";
+import "flag-icons/css/flag-icons.min.css";
 import { METADATA_TITLE_DIVIDER, WEBAPP_NAME } from "@bondery/helpers";
+import { coerceSupportedLocale, DEFAULT_LOCALE } from "@bondery/schemas/locale";
 import { ColorSchemeScript } from "@mantine/core";
 import { Lexend } from "next/font/google";
 import PlausibleProvider from "next-plausible";
@@ -15,22 +19,20 @@ import {
   buildSoftwareApplicationSchema,
   buildWebsiteSchema,
 } from "@/lib/seo/schemas/site";
+import { ThemePreferenceProvider } from "@/lib/theme/ThemePreferenceProvider";
+import {
+  parseThemePreference,
+  serverColorScheme,
+  THEME_COOKIE_NAME,
+} from "@/lib/theme/theme-preference";
 
-const TRAILING_SLASHES_RE = /\/+$/;
-const TRAILING_SLASH_RE = /\/$/;
+const TRAILING_SLASHES_RE = /\/+$/u;
+const TRAILING_SLASH_RE = /\/$/u;
 const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   metadataBase: new URL(WEBSITE_URL),
   openGraph: {
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        alt: SITE_TITLE,
-        height: 630,
-        url: "/opengraph-image",
-        width: 1200,
-      },
-    ],
     locale: "en_US",
     siteName: "Bondery",
     title: SITE_TITLE,
@@ -44,7 +46,6 @@ const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     description: SITE_DESCRIPTION,
-    images: ["/twitter-image"],
     title: SITE_TITLE,
   },
 };
@@ -62,17 +63,46 @@ const JSON_LD_ID_ORGANIZATION = "schema-organization";
 const JSON_LD_ID_SOFTWARE_APPLICATION = "schema-software-application";
 const JSON_LD_ID_WEBSITE = "schema-website";
 
+async function resolveDocumentLang(): Promise<string> {
+  try {
+    const { lng } = await import("next/root-params");
+    const value = await lng?.();
+    const locale = value ? coerceSupportedLocale(String(value)) : undefined;
+    if (locale) {
+      return locale;
+    }
+  } catch {
+    // Fall through to the proxy header.
+  }
+  const headerList = await headers();
+  const headerLocale = headerList.get("x-i18next-current-language");
+  return coerceSupportedLocale(headerLocale ?? DEFAULT_LOCALE) ?? DEFAULT_LOCALE;
+}
+
 async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const nonce = await getCspNonce();
+  const documentLang = await resolveDocumentLang();
+  const preference = parseThemePreference((await cookies()).get(THEME_COOKIE_NAME)?.value);
 
   return (
-    <html className={lexend.variable} lang="en" suppressHydrationWarning>
+    <html
+      className={lexend.variable}
+      data-mantine-color-scheme={serverColorScheme(preference)}
+      lang={documentLang}
+      suppressHydrationWarning
+    >
       <head>
-        <ColorSchemeScript defaultColorScheme="auto" nonce={nonce} />
+        {/* The preference is in a cookie, so the script never reads the old localStorage key. A key
+            that nothing writes makes it use `defaultColorScheme` instead of a stale stored value. */}
+        <ColorSchemeScript
+          defaultColorScheme={preference}
+          localStorageKey={THEME_COOKIE_NAME}
+          nonce={nonce}
+        />
         <link
           href={`${WEBSITE_URL.replace(TRAILING_SLASHES_RE, "")}/.well-known/ard.json`}
           rel="ard"
@@ -86,24 +116,26 @@ async function RootLayout({
           id={JSON_LD_ID_SOFTWARE_APPLICATION}
           nonce={nonce}
         />
-        {plausibleHost && plausibleDomain ? (
-          <PlausibleProvider
-            enabled={analyticsEnabled}
-            init={{
-              captureOnLocalhost: isDevelopment(),
-            }}
-            scriptProps={
-              { "data-domain": plausibleDomain } as NonNullable<
-                ComponentProps<typeof PlausibleProvider>["scriptProps"]
-              >
-            }
-            src={`${plausibleHost.replace(TRAILING_SLASH_RE, "")}/js/script.js`}
-          >
-            {children}
-          </PlausibleProvider>
-        ) : (
-          children
-        )}
+        <ThemePreferenceProvider preference={preference}>
+          {plausibleHost && plausibleDomain ? (
+            <PlausibleProvider
+              enabled={analyticsEnabled}
+              init={{
+                captureOnLocalhost: isDevelopment(),
+              }}
+              scriptProps={
+                { "data-domain": plausibleDomain } as NonNullable<
+                  ComponentProps<typeof PlausibleProvider>["scriptProps"]
+                >
+              }
+              src={`${plausibleHost.replace(TRAILING_SLASH_RE, "")}/js/script.js`}
+            >
+              {children}
+            </PlausibleProvider>
+          ) : (
+            children
+          )}
+        </ThemePreferenceProvider>
       </body>
     </html>
   );

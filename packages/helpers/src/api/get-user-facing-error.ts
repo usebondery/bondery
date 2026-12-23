@@ -1,5 +1,5 @@
-import { isApiError } from "./ApiError.js";
-import type { ApiErrorTranslateFn } from "./types.js";
+import { isApiError } from "#api/ApiError.js";
+import type { ApiErrorTranslateFn } from "#api/types.js";
 
 export function getUserFacingError(error: unknown, t: ApiErrorTranslateFn): string {
   if (isApiError(error)) {

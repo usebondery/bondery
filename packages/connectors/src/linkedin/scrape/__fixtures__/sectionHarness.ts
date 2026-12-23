@@ -5,9 +5,13 @@
 
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import {
+  createMemoryHost,
+  type MemoryHost,
+  type VoyagerRoute,
+} from "#linkedin/scrape/__fixtures__/memoryHost.js";
 import { createScrapeContext } from "#linkedin/scrape/context.js";
 import type { ScrapeContext } from "#linkedin/scrape/contract.js";
-import { createMemoryHost, type MemoryHost, type VoyagerRoute } from "./memoryHost.js";
 
 const FIXTURE_DIR = resolve("src/linkedin/scrape/__fixtures__");
 

@@ -75,7 +75,7 @@ function tokenRequestBody(
   return body;
 }
 
-export const WEBAPP_URL = (process.env["BONDERY_PUBLIC_WEBAPP_URL"] ?? "").replace(/\/+$/, "");
+export const WEBAPP_URL = (process.env["BONDERY_PUBLIC_WEBAPP_URL"] ?? "").replace(/\/+$/u, "");
 export const REDIRECT_URI = `${WEBAPP_URL}/auth/oauth-callback`;
 export const CLIENT_ID = process.env["BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID"] as string;
 export const CLIENT_SECRET = process.env["BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET"] as string;
@@ -139,12 +139,18 @@ export async function createNativeSession(userId: string): Promise<string> {
   return token;
 }
 
-/** MCP-only public test client. Linked only to the MCP resources. */
-export async function provisionMcpTestClient(clientId: string): Promise<void> {
+/**
+ * MCP-only public test client. Linked only to the MCP resources. Pass `null` as the discovery id
+ * for a suite that signs in: Better Auth resolves a `cimd` client by its URL, and this id is not one.
+ */
+export async function provisionMcpTestClient(
+  clientId: string,
+  clientDiscoveryId: string | null = CIMD_DISCOVERY_ID,
+): Promise<void> {
   registerTestCimdClient(clientId, "MCP spike test client");
   await prisma.oauthClient.upsert({
     create: {
-      clientDiscoveryId: CIMD_DISCOVERY_ID,
+      clientDiscoveryId,
       clientId,
       clientSecret: null,
       grantTypes: ["authorization_code", "refresh_token"],
@@ -160,7 +166,7 @@ export async function provisionMcpTestClient(clientId: string): Promise<void> {
       type: "user-agent-based",
     },
     update: {
-      clientDiscoveryId: CIMD_DISCOVERY_ID,
+      clientDiscoveryId,
       disabled: false,
       grantTypes: ["authorization_code", "refresh_token"],
       public: true,

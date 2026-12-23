@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@bondery/db";
 import type { ContactAddressEntry, EmailEntry, PhoneEntry } from "@bondery/schemas";
 import { getContactExtrasWithDb } from "../data/contact-rpc.js";
+import { normalizeContactType, normalizePhoneType } from "./channels.js";
 
 type ContactExtrasPayload = {
   phones: PhoneEntry[];
@@ -25,10 +26,6 @@ const EMPTY_EXTRAS: ContactExtrasPayload = {
   website: null,
   whatsapp: null,
 };
-
-function normalizeContactType(value: unknown): "home" | "work" {
-  return value === "work" ? "work" : "home";
-}
 
 function normalizeAddressType(value: unknown): ContactAddressEntry["type"] {
   if (value === "work") {
@@ -64,7 +61,7 @@ function parsePhoneEntry(value: unknown): PhoneEntry | null {
   return {
     preferred: row["preferred"] === true,
     prefix: row["prefix"],
-    type: normalizeContactType(row["type"]),
+    type: normalizePhoneType(row["type"]),
     value: row["value"],
   };
 }

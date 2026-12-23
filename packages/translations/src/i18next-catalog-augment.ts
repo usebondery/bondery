@@ -1,4 +1,4 @@
-import type { Catalog } from "./generated/i18n/catalog-types.js";
+import type { Catalog } from "#generated/i18n/catalog-types.js";
 
 declare module "i18next" {
   interface CustomTypeOptions {

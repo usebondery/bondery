@@ -61,6 +61,26 @@ success or error notification that carries it.
 
 ---
 
+## How a notification behaves
+
+A notification must never just vanish. The user should see that it will close and when.
+
+| Rule                                                                                                                                                                                                                                                                                   | Why                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Notifications stack.** Several open notifications fold into one pile (`layout="stacked"`). Expand the pile to read each one.                                                                                                                                                         | One glance shows that more than one thing needs attention, and the screen does not fill with toasts.                                                                   |
+| **Every notification that closes by itself shows a progress line** (`withAutoCloseProgress`). The line runs out as it closes.                                                                                                                                                          | The user expects the close. A notification that disappears without a sign looks like a bug, or like something they missed.                                             |
+| **A notification that stays has no line.** A loading or status notification that code closes sets `autoClose: false`; `loadingNotificationTemplate` and `statusNotificationTemplate` do it for you. A loading notification covers work with no known end, such as deleting an account. | A countdown that never ends would lie.                                                                                                                                 |
+| **Do not turn the line off for one notification.** If it should not close by itself, use `autoClose: false`.                                                                                                                                                                           | One rule is easier to learn than two.                                                                                                                                  |
+| **The result replaces the loading notification.** Use `notifications.update` with a success or error template. Those templates set `autoClose`, so the countdown starts when the result appears.                                                                                       | `notifications.update` merges shallowly. A payload without `autoClose` would keep `false` and stay open for good.                                                      |
+| **Show at most three at once** (`limit: 3`). More wait in a queue and appear as earlier ones close.                                                                                                                                                                                    | The rule of three: people take in about three items at a glance. A fourth and fifth add clutter and cover the page, and the user reads none of them. Five is too many. |
+| **A notification that stays holds a slot.** Keep at most one of them open at a time.                                                                                                                                                                                                   | Three that never close fill the limit, and every other notification would wait in the queue for good.                                                                  |
+
+The default time is 6 seconds. Give a notification with an action, or one the user must read twice, a longer `autoClose`, never a shorter one.
+
+**Implementation:** both web apps render `<Notifications {...BONDERY_NOTIFICATIONS_PROPS} />` from `@bondery/mantine-next` (`WebappMantineProvider.tsx`, `mantine-shell.tsx`). Change the behavior there, in one place. Mobile uses its own toast (`apps/mobile/src/lib/toast/notifications`) and does not follow this section.
+
+---
+
 ## Implementation
 
 - **Mobile:** `notifications` from `apps/mobile/src/lib/toast/notifications` for errors and invisible successes only.

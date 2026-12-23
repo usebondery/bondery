@@ -8,7 +8,7 @@ import type {
   syncWsPongSchema,
   syncWsServerMessageSchema,
   syncWsTicketResponseSchema,
-} from "./schema.js";
+} from "#sync/ws/schema.js";
 import type {
   SyncEmitMeta,
   SyncWsBatchMessage,
@@ -17,7 +17,7 @@ import type {
   SyncWsPingMessage,
   SyncWsServerMessage,
   SyncWsTicketResponse,
-} from "./types.js";
+} from "#sync/ws/types.js";
 
 export type _SyncEmitMeta = Assert<IsEqual<SyncEmitMeta, z.infer<typeof syncEmitMetaSchema>>>;
 export type _SyncWsHelloMessage = Assert<

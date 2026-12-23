@@ -1,0 +1,39 @@
+---
+title: "ADR 0037: Map same-place spiderfy"
+hidden: true
+last_updated: 2026-12-05
+---
+
+# ADR 0037: Map same-place spiderfy
+
+**Status:** Accepted
+**Date:** 2026-12-05
+
+## Context
+
+City-level locations share one coordinate. Shared street addresses also share one coordinate. Supercluster groups pins by pixel radius. Pins with the same latitude and longitude never split. A cluster click currently calls `getClusterExpansionZoom` and `easeTo`. That call does not split pins that share one place. Prague-style pins stay stacked.
+
+## Decision
+
+1. Keep Supercluster for proximity clustering. Do not jitter coordinates in the API or the geocoder.
+2. A same-place cluster is a cluster where every leaf is within about `1e-5` degrees. A cluster is also a same-place cluster when expansion zoom cannot split it before `maxZoom`.
+3. At city zoom (about 13) a same-place group of 8 or fewer fans on its own. A larger same-place group stays a count bubble until click. If zoom is below city zoom and the click is a same-place cluster, the map flies to city zoom. Then a small group auto-fans and a large group spiderfies from the click. Mixed clusters keep zoom-to-expand.
+4. Layout uses pixel space. A circle holds up to 8 leaves. An Archimedean spiral holds more than 8 leaves. Radius grows so 34px avatars plus a gap remain tappable. There is no count cap. The viewport already bounds N.
+5. SVG legs run from a small center anchor to each avatar. Avatars are MapLibre `Marker` objects. Each marker uses the true latitude and longitude. A pixel offset places the avatar on the fan. The tooltip stays. A click on a person still opens the profile.
+6. Auto-fans close when zoom drops below city zoom. A click-opened large fan closes on zoom change, a background click, or another cluster click. A pan keeps the fan.
+7. Do not add an npm package. Do not add a feature flag. Do not change the API, the schema, or mobile.
+
+## Alternatives
+
+- Always-on spiderfy at every zoom. Rejected. Proximity clusters still zoom to expand.
+- A pie or count-only bubble. Rejected. The fan shows each person.
+- `maplibre-gl-js-spiderify` or Leaflet.markercluster. Rejected. This slice adds no npm package.
+- Geocode jitter. Rejected. Coordinates stay exact.
+- A list popover as the primary signal. Rejected. The map shows the people.
+
+## Consequences
+
+- Same-place groups become readable.
+- A large fan can cover nearby map area.
+- A zoom-out closes the fan.
+- Globe projection works. Spiderfy runs at city zoom after the map reaches that zoom.

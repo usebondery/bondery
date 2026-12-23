@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { displayContinentName, displayRegionName, displayTimeZoneCity } from "./display-names.js";
+import {
+  displayContinentName,
+  displayRegionName,
+  displayTimeZoneCity,
+} from "#locale/display-names.js";
 
 function supportsTimeZoneDisplayNames(): boolean {
   try {

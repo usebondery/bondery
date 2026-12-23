@@ -7,6 +7,7 @@ import { deleteOrphanedInteractionsForDeletedContacts } from "../../lib/contacts
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { buildPeopleDeleteChange } from "../../lib/sync/build-changes.js";
 import { persistSyncChanges } from "../../lib/sync/persist-changes.js";
+import { awaitOrRunAfterCommit } from "../_shared/after-commit.js";
 import { type DomainContext, syncEmitMetaFromContext } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
 import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
@@ -71,7 +72,12 @@ export async function deleteContacts(
     return { data: { deletedCount: 0 }, serverSequence: 0, txid: "" };
   }
 
-  await deleteContactAvatarFiles(user.id, deletedIds);
+  // Files cannot roll back, so inside a caller's transaction they go only after its commit.
+  await awaitOrRunAfterCommit(
+    ctx,
+    () => deleteContactAvatarFiles(user.id, deletedIds),
+    "[deleteContacts] Failed to delete avatar files after the commit",
+  );
 
   try {
     await removeOrphanedLinkedInLogos(db, user.id, candidateLogoIds);
@@ -80,9 +86,9 @@ export async function deleteContacts(
   }
 
   const changes = deletedIds.map((id) => buildPeopleDeleteChange(id));
-  const txid = await captureCurrentSyncTxid();
+  const txid = await captureCurrentSyncTxid(domainDb(ctx));
   const serverSequence =
-    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx))) ?? 0;
+    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ?? 0;
 
   return { data: { deletedCount }, serverSequence, txid };
 }

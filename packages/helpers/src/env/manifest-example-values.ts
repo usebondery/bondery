@@ -1,4 +1,4 @@
-import type { EnvVarDef, ExampleProfile } from "./manifest-types.js";
+import type { EnvVarDef, ExampleProfile } from "#env/manifest-types.js";
 
 /** True when a public URL example is Portless local (`.test` or classic `.localhost`). */
 function isPortlessLocalPublicUrl(value: string): boolean {

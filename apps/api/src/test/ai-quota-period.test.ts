@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { prisma } from "@bondery/db";
 import { generateId } from "@bondery/helpers/ids";
+import { availableFeatureSnapshot, featureSnapshotFor } from "./feature-snapshot.js";
 import { loadTestEnv } from "./load-test-env.js";
 
 loadTestEnv();
@@ -17,6 +18,15 @@ loadTestEnv();
 const { checkAndIncrementQuota, checkChatQuota } = await import("../services/chat/quota.js");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Billing available, which is Bondery Cloud. Every test below passes this, so the cases that
+ * were here before the feature snapshot existed still assert cloud behaviour unchanged.
+ */
+const CLOUD = availableFeatureSnapshot();
+
+/** A bare self-host: no Stripe keys at all, so billing is unconfigured. */
+const SELF_HOST = featureSnapshotFor({});
 
 describe("ai chat quota period", () => {
   const createdUserIds: string[] = [];
@@ -97,11 +107,11 @@ describe("ai chat quota period", () => {
     const resetAt = new Date(Date.now() + 10 * DAY_MS);
     await setWindow(userId, 4, resetAt);
 
-    const read = await checkChatQuota(userId, true);
+    const read = await checkChatQuota(userId, CLOUD, true);
     assert.equal(read.messagesUsed, 4);
     assert.equal(read.resetAt, resetAt.toISOString());
 
-    const gate = await checkAndIncrementQuota(premiumContext(userId));
+    const gate = await checkAndIncrementQuota(premiumContext(userId), CLOUD);
     assert.equal(gate.messagesUsed, 5);
     // One window, so the reset instant cannot move between the two calls.
     assert.equal(gate.resetAt, read.resetAt);
@@ -111,7 +121,7 @@ describe("ai chat quota period", () => {
     const { userId } = await seedUser();
     await setWindow(userId, 40, new Date(Date.now() - DAY_MS));
 
-    const read = await checkChatQuota(userId, true);
+    const read = await checkChatQuota(userId, CLOUD, true);
     assert.equal(read.messagesUsed, 0);
     assert.equal(read.resetAt, null);
   });
@@ -122,7 +132,7 @@ describe("ai chat quota period", () => {
     const endedAt = new Date(Date.now() - DAY_MS);
     await setWindow(userId, 40, endedAt);
 
-    const gate = await checkAndIncrementQuota(premiumContext(userId));
+    const gate = await checkAndIncrementQuota(premiumContext(userId), CLOUD);
     assert.equal(gate.messagesUsed, 1, "a new window starts empty");
 
     const expectedEnd = new Date(endedAt);
@@ -150,10 +160,10 @@ describe("ai chat quota period", () => {
       },
     });
 
-    const read = await checkChatQuota(userId);
+    const read = await checkChatQuota(userId, CLOUD);
     assert.equal(read.resetAt, periodEnd.toISOString());
     // The usage screen and the renewal line above it now name one date.
-    assert.equal(read.resetAt, (await checkChatQuota(userId, true)).resetAt);
+    assert.equal(read.resetAt, (await checkChatQuota(userId, CLOUD, true)).resetAt);
   });
 
   it("gives a free account a monthly counter inside its period", async () => {
@@ -161,7 +171,7 @@ describe("ai chat quota period", () => {
     const resetAt = new Date(Date.now() + 12 * DAY_MS);
     await setWindow(userId, 3, resetAt);
 
-    const read = await checkChatQuota(userId);
+    const read = await checkChatQuota(userId, CLOUD);
     assert.equal(read.plan, "free");
     assert.equal(read.limit, 5);
     assert.equal(read.messagesUsed, 3);
@@ -176,7 +186,7 @@ describe("ai chat quota period", () => {
       where: { userId },
     });
 
-    const read = await checkChatQuota(userId);
+    const read = await checkChatQuota(userId, CLOUD);
     assert.equal(read.plan, "free");
     assert.equal(
       read.messagesUsed,
@@ -191,7 +201,7 @@ describe("ai chat quota period", () => {
     const { userId } = await seedUser();
     await setWindow(userId, 5, new Date(Date.now() - DAY_MS));
 
-    const gate = await checkAndIncrementQuota(freeContext(userId));
+    const gate = await checkAndIncrementQuota(freeContext(userId), CLOUD);
     assert.equal(gate.allowed, true, "a new free period starts with the full allowance");
     assert.equal(gate.messagesUsed, 1);
   });
@@ -201,8 +211,33 @@ describe("ai chat quota period", () => {
     await makePremium(userId);
     await setWindow(userId, 300, new Date(Date.now() + 10 * DAY_MS));
 
-    const gate = await checkAndIncrementQuota(premiumContext(userId));
+    const gate = await checkAndIncrementQuota(premiumContext(userId), CLOUD);
     assert.equal(gate.allowed, false, "premium is a cap, not an unlimited plan");
     assert.equal(gate.messagesUsed, 300);
+  });
+
+  it("applies no cap and writes no counter when billing is off", async () => {
+    const { userId } = await seedUser();
+    // A used-up free allowance inside a live window: on cloud this account is blocked.
+    await setWindow(userId, 5, new Date(Date.now() + 12 * DAY_MS));
+
+    const blocked = await checkChatQuota(userId, CLOUD);
+    assert.equal(blocked.allowed, false, "the same row is over the cap on cloud");
+
+    const read = await checkChatQuota(userId, SELF_HOST);
+    assert.equal(read.allowed, true);
+    assert.equal(read.limit, 0, "0 is what both allowance meters read as nothing to show");
+    assert.equal(read.messagesUsed, 0);
+    assert.equal(read.resetAt, null);
+
+    const gate = await checkAndIncrementQuota(freeContext(userId), SELF_HOST);
+    assert.equal(gate.allowed, true);
+    assert.equal(gate.limit, 0);
+
+    const stored = await prisma.userSettings.findUniqueOrThrow({
+      select: { aiMessagesThisMonth: true },
+      where: { userId },
+    });
+    assert.equal(stored.aiMessagesThisMonth, 5, "an unmetered turn increments nothing");
   });
 });

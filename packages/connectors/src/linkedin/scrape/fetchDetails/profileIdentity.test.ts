@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { extractVoyagerBio, extractVoyagerIdentity } from "./profileIdentity.js";
+import {
+  extractVoyagerBio,
+  extractVoyagerIdentity,
+} from "#linkedin/scrape/fetchDetails/profileIdentity.js";
 
 describe("extractVoyagerIdentity", () => {
   it("reads first and last name from a dash Profile entity", () => {

@@ -48,7 +48,7 @@ function createFakeWindow(options: { cookie: string; responses: FakeResponse[] }
   return { calls, scrolls, win: fakeWindow as unknown as LiveWindow };
 }
 
-const JSESSIONID_ERROR_RE = /JSESSIONID/;
+const JSESSIONID_ERROR_RE = /JSESSIONID/u;
 const quietLog = { debug: () => undefined, error: () => undefined, warn: () => undefined };
 
 describe("createLiveLinkedInHost", () => {

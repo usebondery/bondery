@@ -9,12 +9,14 @@ import type {
 import type { DomainContext } from "../../domains/_shared/context.js";
 import { domainDb } from "../../domains/_shared/domain-db.js";
 import { toGroupDto, toTagDto } from "../../domains/_shared/prisma-helpers.js";
+import { getContactAvatarStoragePath } from "../../lib/contacts/avatar-storage.js";
 import { attachContactExtras, loadEnrichedContact } from "../../lib/contacts/enrichment.js";
 import { findPersonIdBySocial } from "../../lib/contacts/socials.js";
 import { generateVCard } from "../../lib/contacts/vcard.js";
 import { contactDetailSelect, mapContactDetailRecord } from "../../lib/data/prisma-mappers.js";
 import { extractAvatarOptions } from "../../lib/data/select-fragments.js";
 import { badRequest, internal, notFound } from "../../lib/platform/errors/http-errors.js";
+import { AVATARS_BUCKET, getStorage } from "../../lib/storage/get-storage.js";
 import { withEmptyChannels, withEmptySocials } from "./helpers.js";
 import {
   type BySocialQuery,
@@ -25,6 +27,25 @@ import {
 } from "./queries-shared.js";
 
 type ContactDetailContext = Pick<DomainContext, "db" | "user"> & { log?: ServiceLog };
+
+/** The stored photo for an export. A storage failure exports the card without a photo. */
+async function readStoredAvatar(
+  ctx: ContactDetailContext,
+  contactId: string,
+): Promise<Buffer | null> {
+  try {
+    return await getStorage().get(
+      AVATARS_BUCKET,
+      getContactAvatarStoragePath(ctx.user.id, contactId),
+    );
+  } catch (error) {
+    ctx.log?.error(
+      { err: error, personId: contactId },
+      "Failed to read the avatar for vCard export",
+    );
+    return null;
+  }
+}
 
 export async function getContact(
   ctx: ContactDetailContext,
@@ -346,7 +367,9 @@ export async function getContactVCardExport(
       });
 
       exportCategories = Array.from(
-        new Set(tags.map((entry) => entry.label).filter((label): label is string => !!label)),
+        new Set(
+          tags.map((entry) => entry.label).filter((label): label is string => Boolean(label)),
+        ),
       );
     }
   } catch (extrasError) {
@@ -355,9 +378,10 @@ export async function getContactVCardExport(
 
   let vcard: string;
   try {
-    vcard = await generateVCard(contactWithChannels, {
+    vcard = generateVCard(contactWithChannels, {
       categories: exportCategories,
       importantDates: exportImportantDates,
+      photoJpeg: contact.hasAvatar ? await readStoredAvatar(ctx, contactId) : null,
     });
   } catch (vcardError) {
     ctx.log?.error({ vcardError }, "Failed to generate vCard");

@@ -1,23 +1,23 @@
 "use client";
 
-import type { DescribedSelectOption } from "@bondery/mantine-next";
 import { IconEye, IconShieldCheck } from "@tabler/icons-react";
+import type { SearchableOptionSelectOption } from "@/components/shared/SearchableOptionSelect";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 
-export function useApiKeyPermissionOptions(): DescribedSelectOption[] {
+export function useApiKeyPermissionOptions(): SearchableOptionSelectOption[] {
   const t = useSettingsPageTranslations("ApiKeys");
 
   return [
     {
       description: t("PermissionReadDescription"),
+      icon: <IconEye size={16} stroke={1.5} />,
       label: t("PermissionReadLabel"),
-      leftSection: <IconEye size={16} stroke={1.5} />,
       value: "read",
     },
     {
       description: t("PermissionFullDescription"),
+      icon: <IconShieldCheck size={16} stroke={1.5} />,
       label: t("PermissionFullLabel"),
-      leftSection: <IconShieldCheck size={16} stroke={1.5} />,
       value: "full",
     },
   ];

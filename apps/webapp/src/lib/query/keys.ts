@@ -56,6 +56,7 @@ export const settingsKeys = {
   bridgeManifest: () => [...settingsKeys.all, "bridge-manifest"] as const,
   bridgeRuns: (deviceId: string) => [...settingsKeys.all, "bridge-runs", deviceId] as const,
   bridgeRunsMonth: () => [...settingsKeys.all, "bridge-runs", "month"] as const,
+  carddav: () => [...settingsKeys.all, "carddav"] as const,
   mcpConsents: () => [...settingsKeys.all, "mcp-consents"] as const,
   me: () => [...settingsKeys.all, "me"] as const,
   mePerson: (avatarPreset = "small") => [...settingsKeys.all, "me-person", avatarPreset] as const,

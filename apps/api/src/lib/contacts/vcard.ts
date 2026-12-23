@@ -3,12 +3,11 @@
  * Generates vCard 4.0 formatted files from contact data
  */
 
-import type { Contact } from "@bondery/schemas";
+import { type Contact, YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
 import { attachMedia, contactToVCard, serializeVCard } from "@bondery/vcard";
-import logger from "../platform/logger.js";
 
-const D_D_D_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
-const EIGHT_DIGIT_DATE_PATTERN = /^\d{8}$/;
+const D_D_D_PATTERN = /^(?<group1>\d{4})-(?<group2>\d{2})-(?<group3>\d{2})$/u;
+const EIGHT_DIGIT_DATE_PATTERN = /^\d{8}$/u;
 
 type VCardExportImportantDate = {
   type: "birthday" | "anniversary" | "nameday" | "graduation" | "other";
@@ -18,9 +17,21 @@ type VCardExportImportantDate = {
 type VCardExportExtras = {
   importantDates?: VCardExportImportantDate[];
   categories?: string[];
+  /** Stored avatar bytes. */
+  photoJpeg?: Buffer | null;
 };
 
+/**
+ * A vCard 4.0 date. A date without a year is `--MMDD`, so the placeholder year never leaves
+ * Bondery as a real year (ADR 0042).
+ */
 function formatVCardDate(dateString: string | null | undefined): string | null {
+  const basic = toBasicDate(dateString);
+  const placeholder = String(YEARLESS_DATE_SENTINEL);
+  return basic?.startsWith(placeholder) ? `--${basic.slice(placeholder.length)}` : basic;
+}
+
+function toBasicDate(dateString: string | null | undefined): string | null {
   if (!dateString) {
     return null;
   }
@@ -65,7 +76,7 @@ function formatVCardTimestamp(dateString: string | null): string | null {
   }
 }
 
-export async function generateVCard(contact: Contact, extras?: VCardExportExtras): Promise<string> {
+export function generateVCard(contact: Contact, extras?: VCardExportExtras): string {
   let card = contactToVCard(contact);
 
   const birthdayDate = extras?.importantDates?.find((entry) => entry.type === "birthday")?.date;
@@ -87,25 +98,8 @@ export async function generateVCard(contact: Contact, extras?: VCardExportExtras
     categories,
   };
 
-  if (contact.avatar) {
-    const avatarUrl = contact.avatar.trim();
-    if (avatarUrl) {
-      try {
-        const response = await fetch(avatarUrl);
-        if (response.ok) {
-          const buffer = await response.arrayBuffer();
-          const mediaType = response.headers.get("content-type") ?? "image/jpeg";
-          card = attachMedia(card, "PHOTO", { data: buffer, mediaType });
-        } else {
-          logger.warn(
-            { status: response.status, url: avatarUrl },
-            "Failed to fetch avatar for vCard embedding",
-          );
-        }
-      } catch (error) {
-        logger.error({ err: error }, "Failed to fetch and embed avatar for vCard");
-      }
-    }
+  if (extras?.photoJpeg) {
+    card = attachMedia(card, "PHOTO", { data: extras.photoJpeg, mediaType: "image/jpeg" });
   }
 
   const revision = formatVCardTimestamp(contact.updatedAt);

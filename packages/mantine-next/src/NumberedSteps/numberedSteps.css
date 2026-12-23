@@ -1,0 +1,59 @@
+/* Numbered steps: round markers joined by a thin line. The two sizes set the marker diameter and
+   the gap between steps. The connector runs from a marker's bottom edge to the next marker's top
+   edge, which is one gap below, and uses the same rounded cap as the docs table-of-contents rail.
+   The marker size here must match MARKER_SIZE_PX in NumberedSteps.tsx. */
+.numberedSteps {
+  display: grid;
+  /* An explicit minmax(0, 1fr) column stops the implicit track from sizing to max-content.
+     Without it a code block's intrinsic width makes the page scroll sideways on a phone. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--numbered-step-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.numberedSteps[data-size="sm"] {
+  --numbered-step-marker: 28px;
+  --numbered-step-gap: var(--mantine-spacing-sm);
+
+  margin-block: 0;
+}
+
+.numberedSteps[data-size="lg"] {
+  --numbered-step-marker: 44px;
+  --numbered-step-gap: var(--mantine-spacing-md);
+}
+
+.numberedStep {
+  position: relative;
+  /* A grid item defaults to an automatic minimum size, so it refuses to shrink below its
+     content and the minmax(0, 1fr) above has no effect without this. */
+  min-inline-size: 0;
+}
+
+/* The body takes the rest of the row, so a full-width code block or input fills the step. */
+.numberedStepBody {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* In the compact size a one-line step is shorter than its marker, so center it on the marker.
+   A taller body sets the row height and this changes nothing. */
+.numberedSteps[data-size="sm"] .numberedStepBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: var(--numbered-step-marker);
+}
+
+.numberedStep:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: var(--numbered-step-marker);
+  inset-block-end: calc(-1 * var(--numbered-step-gap));
+  inset-inline-start: calc(var(--numbered-step-marker) / 2);
+  inline-size: 2px;
+  margin-inline-start: -1px;
+  content: "";
+  background: var(--mantine-color-default-border);
+  border-radius: 999px;
+}

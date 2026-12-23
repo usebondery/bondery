@@ -1,6 +1,6 @@
 "use client";
 
-import { bonderyTheme } from "@bondery/mantine-next";
+import { BONDERY_NOTIFICATIONS_PROPS, bonderyTheme } from "@bondery/mantine-next";
 import type { MantineColorScheme } from "@mantine/core";
 import { DirectionProvider, MantineProvider, v8CssVariablesResolver } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
@@ -28,7 +28,7 @@ export function WebappMantineProvider({
         defaultColorScheme={defaultColorScheme}
         theme={bonderyTheme}
       >
-        <Notifications autoClose={6000} position="top-center" />
+        <Notifications {...BONDERY_NOTIFICATIONS_PROPS} />
         {children}
       </MantineProvider>
     </DirectionProvider>

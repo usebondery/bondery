@@ -1,13 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  FULL_RESPONSE,
+  SPARSE_RESPONSE,
+  UNRELATED_RESPONSE,
+} from "#instagram/profile/__fixtures__/profileQuery.js";
+import {
   extractProfileMetaFromResponse,
   getAddressPlace,
   isTargetRequest,
   type NetworkMetaPayload,
   parseNetworkMetaPayload,
 } from "#instagram/profile/networkMeta.js";
-import { FULL_RESPONSE, SPARSE_RESPONSE, UNRELATED_RESPONSE } from "./__fixtures__/profileQuery.js";
 
 describe("extractProfileMetaFromResponse", () => {
   it("reads every field of a full payload and prefers the HD picture", () => {

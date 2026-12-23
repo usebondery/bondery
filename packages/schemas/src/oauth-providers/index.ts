@@ -2,9 +2,9 @@ export {
   oauthProviderIdSchema,
   oauthProvidersBitmapSchema,
   oauthProvidersResponseSchema,
-} from "./schema.js";
+} from "#oauth-providers/schema.js";
 export type {
   OAuthProviderId,
   OAuthProvidersBitmap,
   OAuthProvidersResponse,
-} from "./types.js";
+} from "#oauth-providers/types.js";

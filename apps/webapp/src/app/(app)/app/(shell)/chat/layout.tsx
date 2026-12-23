@@ -9,6 +9,10 @@ import { getAppNavigationTranslations } from "@/lib/i18n/generated/hooks.server"
 import { preloadWebNamespaces } from "@/lib/i18n/preloadNamespaces.server";
 import { resolveLocaleSettings } from "@/lib/i18n/resolveLocaleSettings";
 import { staticPageTitle } from "@/lib/metadata/pageTitles";
+import {
+  isDeploymentFeatureAvailable,
+  requireDeploymentFeature,
+} from "@/lib/platform/deploymentFeatures.server";
 import { getQueryClient } from "@/lib/query/client";
 import { settingsKeys } from "@/lib/query/keys";
 import { prefetchChatSessions, prefetchSubscription } from "@/lib/query/prefetch";
@@ -21,6 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Chat layout — prefetches sessions, settings, and subscription into TanStack Query. */
 export default async function ChatLayout({ children }: { children: React.ReactNode }) {
+  // No Anthropic key means no chat on this deployment, so the page does not exist. The sidebar
+  // drops the link and the API refuses `/chat/*`; this catches a bookmark.
+  await requireDeploymentFeature("ai-chat");
   const { locale } = await resolveLocaleSettings();
   await preloadWebNamespaces(locale, ["web.chat"]);
 
@@ -33,7 +40,9 @@ export default async function ChatLayout({ children }: { children: React.ReactNo
       settingsKeys.subscription(),
     );
 
-    if (subscriptionStatus?.plan !== "premium") {
+    // A deployment that sells nothing answers 404 on the sync route, so do not call it. The
+    // quota still comes from `GET /subscriptions`, which stays ungated for exactly that reason.
+    if (subscriptionStatus?.plan !== "premium" && (await isDeploymentFeatureAvailable("billing"))) {
       serverApiFetch(API_ROUTES.SUBSCRIPTIONS_SYNC, { method: "POST" }).catch(() => {
         // no-op: chat still renders if subscription sync fails
       });

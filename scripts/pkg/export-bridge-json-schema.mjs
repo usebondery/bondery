@@ -10,9 +10,9 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const SCHEMA_SUFFIX = /Schema$/;
-const CAMEL_BOUNDARY = /([a-z0-9])([A-Z])/g;
-const ACRONYM_BOUNDARY = /([A-Z]+)([A-Z][a-z])/g;
+const SCHEMA_SUFFIX = /Schema$/u;
+const CAMEL_BOUNDARY = /(?<head>[a-z0-9])(?<tail>[A-Z])/gu;
+const ACRONYM_BOUNDARY = /(?<acronym>[A-Z]+)(?<word>[A-Z][a-z])/gu;
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const schemaPackage = join(repoRoot, "packages/schemas");
@@ -28,7 +28,10 @@ const bridge = await import(pathToFileURL(join(schemaPackage, "dist/bridge/index
  */
 function kebabSchemaName(exportName) {
   const base = exportName.replace(SCHEMA_SUFFIX, "");
-  return base.replace(CAMEL_BOUNDARY, "$1-$2").replace(ACRONYM_BOUNDARY, "$1-$2").toLowerCase();
+  return base
+    .replace(CAMEL_BOUNDARY, "$<head>-$<tail>")
+    .replace(ACRONYM_BOUNDARY, "$<acronym>-$<word>")
+    .toLowerCase();
 }
 
 /**

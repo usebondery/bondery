@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bridgeConnectorStatusSchema } from "./connector-status.js";
+import { bridgeConnectorStatusSchema } from "#bridge/connector-status.js";
 
 const STATUSES = [
   "auth_required",

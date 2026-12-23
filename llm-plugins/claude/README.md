@@ -39,6 +39,10 @@ Bondery never sends your full address book. The search tools require a search te
 
 See the [Bondery privacy policy](https://usebondery.com/privacy) for how your account data is handled. The [Terms of Service](https://usebondery.com/terms) cover your use of Bondery.
 
+## Reporting a problem
+
+When a tool misbehaves, the assistant can offer to report it to the Bondery team. It asks you first, every time, and sends nothing until you say yes. The report is a short description of the fault: the tool name, what it expected, what it got, and the request ID. It never includes your conversation, its history, or your contact data.
+
 ## Learn more
 
 - [Connect AI assistants (MCP)](https://usebondery.com/docs/bondery/mcp)

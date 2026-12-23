@@ -1,5 +1,5 @@
-import { t } from "./manifest-targets.js";
-import type { EnvVarDef } from "./manifest-types.js";
+import { t } from "#env/manifest-targets.js";
+import type { EnvVarDef } from "#env/manifest-types.js";
 
 export const RUNTIME_ENTRIES: EnvVarDef[] = [
   // --- Analytics ---
@@ -8,6 +8,7 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
     deployExample: { group: "Optional webapp analytics", include: true, value: "" },
     description: "PostHog project API key (browser and server capture)",
     exampleValue: "",
+    feature: "analytics",
     group: "Analytics",
     requiredIn: [],
     secret: false,
@@ -19,6 +20,7 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
     deployExample: { group: "Optional webapp analytics", include: true, value: "" },
     description: "PostHog host URL (browser and server capture)",
     exampleValue: "",
+    feature: "analytics",
     group: "Analytics",
     requiredIn: [],
     secret: false,
@@ -106,6 +108,7 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
   {
     canonical: "BONDERY_INFRA_INTERNAL_API_URL",
     description:
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: the description quotes a literal ${VAR} placeholder.
       "Webapp SSR/BFF API base URL: the API's HTTPS listener (Compose: https://${BONDERY_INFRA_TRAEFIK_PREFIX}-api:26631). Browser clients keep using BONDERY_PUBLIC_API_URL. Local dev: https://127.0.0.1:26631",
     exampleValue: "https://127.0.0.1:26631",
     group: "Infra",
@@ -166,6 +169,18 @@ export const RUNTIME_ENTRIES: EnvVarDef[] = [
     description:
       "Chrome Web Store extension ID. Derives the https://{id}.chromiumapp.org/ OAuth redirect URI and allows chrome-extension://{id} CORS on the authorization server.",
     exampleValue: "lpcmokfekjjejnpobhbkgmjkodfhpmha",
+    group: "Infra",
+    requiredIn: [],
+    secret: false,
+    targets: [t("api")],
+  },
+  {
+    canonical: "BONDERY_INFRA_CARDDAV_ENABLED",
+    deployExample: { group: "Optional integrations (API)", include: true, value: "true" },
+    description:
+      "Deployment switch for CardDAV contact sync (true | false). On by default, and only the value false turns it off. When off, the API registers no /dav/* and no /.well-known/carddav route, so both answer 404. Read once at boot: restart the API after a change. Also the incident kill switch.",
+    exampleValue: "true",
+    feature: "carddav",
     group: "Infra",
     requiredIn: [],
     secret: false,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { formatContactName } from "./format-contact-name.js";
+import { formatContactName } from "#contact/format-contact-name.js";
 
 describe("formatContactName", () => {
   it("joins first, middle, and last name", () => {

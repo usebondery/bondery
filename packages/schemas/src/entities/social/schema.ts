@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { SocialHandleInput, SocialPlatform } from "./types.js";
+import type { SocialHandleInput, SocialPlatform } from "#entities/social/types.js";
 
 export const socialPlatformSchema = z.enum([
   "linkedin",

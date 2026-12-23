@@ -15,10 +15,8 @@ function main() {
    * The mirror is build-time input for `i18next-cli` only. Nothing at runtime
    * reads it and it is not copied into `dist`.
    *
-   * Keep it OUTSIDE the package directory. This package is a workspace dependency
-   * injected into the pnpm store (`injectWorkspacePackages: true`), so pnpm
-   * hardlinks its files. Writing generated files inside the package breaks those
-   * hardlinks and aborts install with `ERR_PNPM_INJECTED_DEPS_SYNC_LINK`.
+   * Keep it outside the package directory, in the gitignored `.temp/` scratch
+   * folder, so it never mixes with the source that dev reads.
    */
   const mirrorRoot = path.join(repoRoot, ".temp/i18next-cli-mirror");
   const manifestPath = path.join(packageRoot, "manifest.json");
@@ -95,7 +93,7 @@ function main() {
       // An englishOnly namespace has no file in other locales. Mirror the source locale's copy so
       // i18next-cli sees a complete tree. Nothing is written back to src/locales.
       const sourceLocale = localesForNamespace(entry).includes(locale) ? locale : SOURCE_LOCALE;
-      const source = path.join(localesRoot, sourceLocale, entry.path.replace(/\\/g, "/"));
+      const source = path.join(localesRoot, sourceLocale, entry.path.replace(/\\/gu, "/"));
       const target = path.join(mirrorRoot, locale, `${namespace}.json`);
 
       if (!fs.existsSync(source)) {

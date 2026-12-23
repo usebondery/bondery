@@ -14,6 +14,7 @@ Config: `apps/api/src/lib/auth/index.ts`
 - `account.encryptOAuthTokens: true` — IdP tokens in `Account` encrypted at rest (AES-256-GCM via Better Auth secret). Do not read those columns via Prisma; use `auth.api.getAccessToken` when a plaintext provider token is required.
 - OAuth 2.1 / OIDC provider with PKCE required
 - Canonical resource: `BONDERY_PUBLIC_API_URL` with scope `api:access`
+- Discovery lists only scopes that a third-party client can get (`advertisedMetadata.scopes_supported`, from `MCP_OAUTH_SCOPES`). MCP clients ask for every listed scope, so a scope the server refuses ends their sign-in with `invalid_scope`. `api:access` is first-party only and must never appear there. `oauth-advertised-scopes.test.ts` enforces this in CI.
 - Issuer is always `BONDERY_PUBLIC_API_URL` — not `Host` / `X-Forwarded-*` (`auth/routes.ts`)
 
 OAuth client secrets provisioned at deploy only: `apps/api/scripts/provision-oauth-clients.ts` (not runtime admin API).
@@ -27,6 +28,16 @@ Registered in `apps/api/src/lib/platform/auth/strategies.ts`:
 | `verifySession`       | Session or OAuth resource JWT           |
 | `verifyAuth`          | Session, OAuth JWT, or API key          |
 | `verifyServiceSecret` | `BONDERY_PRIVATE_SERVICE_SECRET` bearer |
+
+### No global credential pre-check
+
+Route shells are the only auth layer ([ADR 0034](../../../../docs/adr/0034-route-shells-own-auth.mdx)). Do not add a global hook that answers 401 when credential headers are missing. It saves no I/O:
+
+- Shell strategies run in `onRequest`, before body parsing.
+- With no cookie and no Bearer, Better Auth `getSession` returns `null` after reading the cookie, before any Postgres or Redis read.
+- `src/test/route-auth-coverage.test.ts` proves every `session` and `integration` route answers 401 without credentials.
+
+If a strategy ever costs I/O with no credential present, short-circuit inside `strategies.ts`, not in a global hook.
 
 ### JWT vs opaque bearer (no fallback)
 
@@ -46,6 +57,14 @@ OAuth JWT verification checks:
 - `client_id` in trusted set (`BONDERY_PUBLIC_OAUTH_CLIENT_ID`, `BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID`, constant `bondery-bridge`)
 
 Integration tests: `apps/api/src/test/auth-integration.test.ts` and `apps/api/src/test/auth-mcp-protocol-integration.test.ts`.
+
+### CIMD signing keys on another origin
+
+Anyone can publish a client document, so its `jwks_uri` must be on the `client_id` origin. The only exceptions are the exact pairs in `apps/api/src/lib/auth/cross-origin-jwks.ts`. Never add a key origin to `trustedOrigins` (that also trusts it for redirects), and never match by suffix or wildcard.
+
+### Signed token requests (`private_key_jwt`)
+
+ChatGPT and Gemini sign their token requests. Better Auth stores each `jti` once, under an id that it derives from a hash. Keep `advanced.database.generateId: "uuid"`: with a function the derived id is not a UUID, Postgres refuses it, and every signed token request returns 500. `oauth-signed-token-request.test.ts` covers a signed request and a replay.
 
 ## API keys
 
@@ -82,6 +101,15 @@ API keys shown once at creation in UI — never stored in client localStorage.
 
 **CSRF:** No explicit CSRF tokens. Mitigations: `sameSite: lax`, OAuth `state` validation, server-side Bearer injection. Document reliance — do not add cookie-authenticated API endpoints without CSRF analysis.
 
+### Cookie names per deployment
+
+Better Auth sets cookies on the **parent** of the webapp host (`resolveCookieDomain`): `usebondery.com` for production, `beta.usebondery.com` for beta. A browser sends production's cookie to the beta API too. With one name, the API reads the wrong session and a valid login looks missing (login loops back to `/oauth/login`, `/confirm` never sees a fresh session).
+
+- **Rule:** two deployments that share a registrable domain must not share a cookie name. A deployment on a subdomain prefixes its cookies; the apex deployment keeps `better-auth` so no one is signed out.
+- **One helper:** `resolveCookiePrefix(webappUrl)` in `@bondery/helpers/auth/resolve-cookie-domain` (`app.beta.usebondery.com` → `better-auth-beta-usebondery-com`). The API sets it as `advanced.cookiePrefix`. `resolveLastLoginMethodCookieName` applies it to the last-used login method cookie.
+- **Never hard-code a cookie name.** Read it from Better Auth (`(await auth.$context).authCookies.sessionToken.name`) or the helper. A literal `better-auth.session_token` only matches production.
+- **Test:** `apps/api/src/test/auth-cookie-isolation.test.ts` sends a production-named cookie before and after the real one.
+
 ## Mobile
 
 `apps/mobile/src/lib/auth/client.ts`:
@@ -107,9 +135,10 @@ Deep link scheme: `bondery://` (trusted origin on API).
 
 `apps/api/src/lib/extension/version-check.ts`:
 
-- Unauthenticated requests without Cookie, Bearer, or extension version → 401
-- Extension below `MIN_EXTENSION_VERSION` (generated 3-part previous production CalVer) → 426 `extension_outdated`. `GET /extension/manifest` also exposes `latestVersion` for a non-blocking nudge.
-- Skips `/auth/*`, `/webhooks/*`, `/health/*`, `/extension/manifest`
+- The gate checks only requests that send `X-Bondery-Extension-Version`. A Bearer token does not skip it. Requests without the header (webapp, mobile, MCP, webhooks, CardDAV) are never gated.
+- Extension below `MIN_EXTENSION_VERSION` (generated 3-part previous production CalVer), or a malformed version → 426 `extension_outdated`.
+- A route that an outdated extension must still reach sets `config: { allowOutdatedExtension: true }`. Today only `GET /extension/manifest` does, which also exposes `latestVersion` for a non-blocking nudge.
+- The gate does not authenticate and keeps no path list. Route shells own auth (see [No global credential pre-check](#no-global-credential-pre-check)).
 
 ## Service secret (internal)
 
@@ -127,4 +156,5 @@ No live route uses the `internalRoutes` shell today. Reminder digests run in-pro
 - [ ] Webapp secrets stay server-only; mobile/extension use PKCE
 - [ ] API key verified via Better Auth; route allowlist respected
 - [ ] Session cookies: `httpOnly`, appropriate `sameSite`, `secure` in prod
+- [ ] A new cookie name comes from the cookie-prefix helper, so beta and production do not collide
 - [ ] OAuth `state` validated on callback flows

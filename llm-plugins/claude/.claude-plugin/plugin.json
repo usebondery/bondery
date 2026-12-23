@@ -8,13 +8,13 @@
   "displayName": "Bondery",
   "documentationUrl": "https://usebondery.com/docs/bondery/mcp",
   "homepage": "https://usebondery.com",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["crm", "personal-crm", "relationships", "contacts", "mcp"],
   "license": "AGPL-3.0",
   "name": "bondery",
   "privacyPolicyUrl": "https://usebondery.com/privacy",
   "repository": "https://github.com/usebondery/bondery",
-  "supportUrl": "https://usebondery.com/docs/getting-help-and-troubleshooting",
+  "supportUrl": "https://usebondery.com/contact",
   "termsOfServiceUrl": "https://usebondery.com/terms",
-  "version": "1.11.5"
+  "version": "1.12.1-rc.10"
 }

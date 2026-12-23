@@ -3,10 +3,11 @@
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
 };
-import { Burger, Drawer } from "@mantine/core";
+import { Burger } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { useEffect } from "react";
+import { SiteDrawer } from "@/components/SiteDrawer";
 import { DocsSidebar } from "./DocsSidebar";
 import type { DocsTab } from "./DocsTabs";
 
@@ -33,20 +34,14 @@ export function DocsMobileNav({ pathname, tabs, tree }: DocsMobileNavProps) {
         onClick={toggle}
         opened={opened}
       />
-      <Drawer.Root onClose={close} opened={opened} position="right" size={320}>
-        <Drawer.Overlay />
-        <Drawer.Content>
-          <Drawer.Header>
-            <Drawer.Title>{docs.Navigation.DrawerTitle}</Drawer.Title>
-            <Drawer.CloseButton />
-          </Drawer.Header>
-          <Drawer.Body>
-            {opened ? (
-              <DocsSidebar framed={false} pathname={pathname} tabs={tabs} tree={tree} />
-            ) : null}
-          </Drawer.Body>
-        </Drawer.Content>
-      </Drawer.Root>
+      <SiteDrawer
+        closeLabel={docs.Navigation.CloseMenu}
+        onClose={close}
+        opened={opened}
+        title={docs.Navigation.DrawerTitle}
+      >
+        {opened ? <DocsSidebar framed={false} pathname={pathname} tabs={tabs} tree={tree} /> : null}
+      </SiteDrawer>
     </>
   );
 }

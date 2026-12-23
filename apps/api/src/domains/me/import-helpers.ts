@@ -3,6 +3,7 @@ import { remapImportId } from "@bondery/helpers/ids";
 import type { ExportPersonRecord, ImportTypeResult } from "@bondery/schemas";
 import type { SyncChange } from "@bondery/schemas/sync";
 import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
+import { fetchSyncTableRowsByIds } from "../../lib/data/prisma-sync.js";
 import { emitSyncBatch } from "../../lib/sync/emit-change.js";
 import type { DomainContext } from "../_shared/context.js";
 import { syncEmitMetaFromContext } from "../_shared/context.js";
@@ -106,12 +107,15 @@ export async function createManyReturning<T, R>(
 
 export async function setGisPoint(
   db: PrismaClient,
-  table: "people" | "people_addresses",
-  id: string,
-  userId: string,
-  latitude: number,
-  longitude: number,
+  point: {
+    id: string;
+    latitude: number;
+    longitude: number;
+    table: "people" | "people_addresses";
+    userId: string;
+  },
 ): Promise<void> {
+  const { id, latitude, longitude, table, userId } = point;
   const ewkt = `SRID=4326;POINT(${longitude} ${latitude})`;
   if (table === "people") {
     await db.$executeRaw`
@@ -131,6 +135,26 @@ export async function setGisPoint(
 export function upsertChange(table: SyncChange["table"], row: Record<string, unknown>): SyncChange {
   const id = String(row["id"]);
   return { entityId: id, operation: "update", table, value: row };
+}
+
+/**
+ * Change rows for people read back from the database, in bootstrap shape. Photos, geocoding
+ * and raw SQL change a person after the insert returns, so the insert result would be stale.
+ */
+export async function readBackPeopleChanges(
+  db: PrismaClient,
+  userId: string,
+  personIds: string[],
+): Promise<SyncChange[]> {
+  const changes: SyncChange[] = [];
+  for (const chunk of chunkArray(personIds, WRITE_CHUNK_SIZE)) {
+    const rows = await fetchSyncTableRowsByIds(db, "people", userId, {
+      column: "id",
+      values: chunk,
+    });
+    changes.push(...rows.map((row) => upsertChange("people", row)));
+  }
+  return changes;
 }
 
 export async function emitSyncChunks(

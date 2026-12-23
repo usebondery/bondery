@@ -1,20 +1,17 @@
 "use client";
 
 import { LogoIcon } from "@bondery/mantine-next";
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
 import { Badge, Group, Indicator, Text, ThemeIcon } from "@mantine/core";
 import { IconCheck, IconCoffee } from "@tabler/icons-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 import { formatText } from "@/lib/i18n/message";
 import {
   PersonAvatar,
-  personBirthday,
-  personHeadline,
   SAMPLE_PEOPLE,
   type SamplePersonId,
+  useSamplePeopleCopy,
 } from "./sample-people";
 import { Surface } from "./visuals";
 
@@ -28,61 +25,6 @@ type Scenario = {
   logged?: LoggedInteraction;
 };
 
-const chip = (person: SamplePersonId, detail: string = personHeadline(person)): Chip => ({
-  detail,
-  person,
-});
-
-/*
- * One scenario per job the assistant does: find, recall, identify, remind, log,
- * and search by place or role. Everyone comes from the shared sample cast; headlines
- * are verbatim, while places and topics are invented and harmless.
- */
-const SCENARIO_COPY = visuals.Assistant.Scenarios;
-
-const SCENARIOS: readonly Scenario[] = [
-  {
-    answer: SCENARIO_COPY.UxDesign.Answer,
-    chips: [chip("whitney"), chip("limor")],
-    question: SCENARIO_COPY.UxDesign.Question,
-  },
-  {
-    answer: SCENARIO_COPY.Grace.Answer,
-    question: SCENARIO_COPY.Grace.Question,
-  },
-  {
-    answer: SCENARIO_COPY.Katherine.Answer,
-    chips: [chip("katherine")],
-    question: SCENARIO_COPY.Katherine.Question,
-  },
-  {
-    answer: formatText(SCENARIO_COPY.Alan.Answer, { birthday: personBirthday("alan") }),
-    question: SCENARIO_COPY.Alan.Question,
-  },
-  {
-    answer: SCENARIO_COPY.LogCoffee.Answer,
-    logged: {
-      note: SCENARIO_COPY.LogCoffee.LoggedNote,
-      person: "ada",
-      title: SCENARIO_COPY.LogCoffee.LoggedTitle,
-    },
-    question: SCENARIO_COPY.LogCoffee.Question,
-  },
-  {
-    answer: SCENARIO_COPY.Thailand.Answer,
-    chips: [
-      chip("margaret", SCENARIO_COPY.Thailand.Bangkok),
-      chip("hedy", SCENARIO_COPY.Thailand.ChiangMai),
-    ],
-    question: SCENARIO_COPY.Thailand.Question,
-  },
-  {
-    answer: SCENARIO_COPY.Investors.Answer,
-    chips: [chip("sheryl"), chip("marissa")],
-    question: SCENARIO_COPY.Investors.Question,
-  },
-];
-
 const CYCLE_MS = 5500;
 
 /**
@@ -92,18 +34,69 @@ const CYCLE_MS = 5500;
 function AssistantVisual() {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const tScenarios = useWebsiteLandingVisualsTranslations("Assistant.Scenarios");
+  const tAssistant = useWebsiteLandingVisualsTranslations("Assistant");
+  const { personBirthday, personHeadline } = useSamplePeopleCopy();
+
+  const chip = (person: SamplePersonId, detail: string = personHeadline(person)): Chip => ({
+    detail,
+    person,
+  });
+
+  const scenarios: readonly Scenario[] = [
+    {
+      answer: tScenarios("UxDesign.Answer"),
+      chips: [chip("whitney"), chip("limor")],
+      question: tScenarios("UxDesign.Question"),
+    },
+    {
+      answer: tScenarios("Grace.Answer"),
+      question: tScenarios("Grace.Question"),
+    },
+    {
+      answer: tScenarios("Katherine.Answer"),
+      chips: [chip("katherine")],
+      question: tScenarios("Katherine.Question"),
+    },
+    {
+      answer: formatText(tScenarios("Alan.Answer"), { birthday: personBirthday("alan") }),
+      question: tScenarios("Alan.Question"),
+    },
+    {
+      answer: tScenarios("LogCoffee.Answer"),
+      logged: {
+        note: tScenarios("LogCoffee.LoggedNote"),
+        person: "ada",
+        title: tScenarios("LogCoffee.LoggedTitle"),
+      },
+      question: tScenarios("LogCoffee.Question"),
+    },
+    {
+      answer: tScenarios("Thailand.Answer"),
+      chips: [
+        chip("margaret", tScenarios("Thailand.Bangkok")),
+        chip("hedy", tScenarios("Thailand.ChiangMai")),
+      ],
+      question: tScenarios("Thailand.Question"),
+    },
+    {
+      answer: tScenarios("Investors.Answer"),
+      chips: [chip("sheryl"), chip("marissa")],
+      question: tScenarios("Investors.Question"),
+    },
+  ];
 
   useEffect(() => {
     if (reduceMotion) {
       return;
     }
     const interval = setInterval(() => {
-      setIndex((current) => (current + 1) % SCENARIOS.length);
+      setIndex((current) => (current + 1) % scenarios.length);
     }, CYCLE_MS);
     return () => clearInterval(interval);
-  }, [reduceMotion]);
+  }, [reduceMotion, scenarios.length]);
 
-  const scenario = SCENARIOS[index];
+  const scenario = scenarios[index];
   if (!scenario) {
     return null;
   }
@@ -154,7 +147,9 @@ function AssistantVisual() {
                       ))}
                     </div>
                   ) : null}
-                  {scenario.logged ? <LoggedCard interaction={scenario.logged} /> : null}
+                  {scenario.logged ? (
+                    <LoggedCard interaction={scenario.logged} loggedLabel={tAssistant("Logged")} />
+                  ) : null}
                 </Surface>
               </Group>
             </motion.div>
@@ -183,7 +178,13 @@ function PersonChip({ person, detail }: Chip) {
   );
 }
 
-function LoggedCard({ interaction }: { interaction: LoggedInteraction }) {
+function LoggedCard({
+  interaction,
+  loggedLabel,
+}: {
+  interaction: LoggedInteraction;
+  loggedLabel: string;
+}) {
   return (
     <div className="border-line mt-3 rounded-lg border px-2.5 py-2">
       <Group gap="xs" justify="space-between" wrap="nowrap">
@@ -217,7 +218,7 @@ function LoggedCard({ interaction }: { interaction: LoggedInteraction }) {
           variant="light"
           visibleFrom="sm"
         >
-          {visuals.Assistant.Logged}
+          {loggedLabel}
         </Badge>
       </Group>
     </div>

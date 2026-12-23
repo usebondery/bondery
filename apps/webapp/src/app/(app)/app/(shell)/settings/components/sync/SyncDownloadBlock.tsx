@@ -1,11 +1,11 @@
 "use client";
 
 import { GITHUB_REPO_WEB_URL } from "@bondery/helpers/globals/paths";
-import { CopyButton, ModalFooter, ModalTitle } from "@bondery/mantine-next";
+import { CopyButton, ExternalLink, ModalFooter, ModalTitle } from "@bondery/mantine-next";
 import type { BridgeDownload, BridgeManifest } from "@bondery/schemas/bridge";
 import { Anchor, Button, Group, Skeleton, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { IconAlertTriangle, IconDownload } from "@tabler/icons-react";
+import { IconAlertTriangle } from "@tabler/icons-react";
 import { captureBridgeDownloadClick } from "@/lib/analytics/bridge";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
@@ -44,37 +44,25 @@ function openInstallStepsModal(): void {
 function DownloadControl({
   download,
   label,
+  newTabLabel,
   primary,
 }: {
   download: BridgeDownload;
   label: string;
+  newTabLabel: string;
   primary: boolean;
 }) {
-  if (primary) {
-    return (
-      <Button
-        component="a"
-        href={download.url}
-        leftSection={<IconDownload size={16} />}
-        onClick={() => captureBridgeDownloadClick(download.platform)}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        {label}
-      </Button>
-    );
-  }
-
   return (
-    <Anchor
+    <ExternalLink
+      fw={primary ? 600 : undefined}
       href={download.url}
+      newTabLabel={newTabLabel}
       onClick={() => captureBridgeDownloadClick(download.platform)}
-      rel="noopener noreferrer"
+      showFavicon={false}
       size="sm"
-      target="_blank"
     >
       {label}
-    </Anchor>
+    </ExternalLink>
   );
 }
 
@@ -111,9 +99,14 @@ function SyncDownloadBlock({
             <Button onClick={onRetryManifest} variant="light">
               {tCommon("actions.retry")}
             </Button>
-            <Anchor href={RELEASES_URL} rel="noopener noreferrer" size="sm" target="_blank">
+            <ExternalLink
+              href={RELEASES_URL}
+              newTabLabel={tCommon("a11y.opensInNewTab")}
+              showFavicon={false}
+              size="sm"
+            >
               {t("ReleasesFallback")}
-            </Anchor>
+            </ExternalLink>
           </Group>
         </Stack>
       ) : null}
@@ -174,11 +167,23 @@ function DownloadPair({
   const macPrimary = onlyMac || clientOs === "macos";
   const windowsPrimary = onlyWindows || clientOs === "windows";
   const macFirst = clientOs !== "windows";
+  const tCommon = useCommonTranslations();
+  const newTabLabel = tCommon("a11y.opensInNewTab");
   const macControl = mac ? (
-    <DownloadControl download={mac} label={t("DownloadMac")} primary={macPrimary} />
+    <DownloadControl
+      download={mac}
+      label={t("DownloadMac")}
+      newTabLabel={newTabLabel}
+      primary={macPrimary}
+    />
   ) : null;
   const windowsControl = windows ? (
-    <DownloadControl download={windows} label={t("DownloadWindows")} primary={windowsPrimary} />
+    <DownloadControl
+      download={windows}
+      label={t("DownloadWindows")}
+      newTabLabel={newTabLabel}
+      primary={windowsPrimary}
+    />
   ) : null;
 
   return macFirst ? (

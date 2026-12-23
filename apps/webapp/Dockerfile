@@ -8,7 +8,9 @@ ENV CI=true
 
 FROM base AS prune
 COPY . .
-RUN pnx turbo@2.10.12 prune webapp --docker
+# Prune with the turbo version the repo pins, so prune and build agree. pnx downloads it; the
+# repo's dependencies are not installed yet in this stage.
+RUN pnx "turbo@$(node -p 'require("./package.json").devDependencies.turbo')" prune webapp --docker
 
 FROM base AS builder
 ARG TURBO_TEAM
@@ -32,11 +34,9 @@ ENV BONDERY_PUBLIC_WEBAPP_URL=https://app.example.com
 ENV BONDERY_PUBLIC_WEBSITE_URL=https://example.com
 RUN --mount=type=cache,id=bondery-pnpm-store-v4,target=/pnpm/store,sharing=locked \
     pnpm install --frozen-lockfile --ignore-scripts --no-runtime --store-dir "${PNPM_STORE_DIR}"
-# --force: a remote-cache hit skips pnpm syncInjectedDepsAfterScripts, so
-# dependents cannot resolve workspace packages (TS2307 / missing scripts).
 RUN --mount=type=secret,id=turbo_token \
     export TURBO_TOKEN="$(cat /run/secrets/turbo_token 2>/dev/null || true)" && \
-    pnpm exec turbo build --filter=webapp --force
+    pnpm exec turbo build --filter=webapp
 # Standalone output traces a portable tree under apps/webapp/.next/standalone.
 # Copy public + static into that tree before the runner stage.
 RUN cp -r apps/webapp/public apps/webapp/.next/standalone/apps/webapp/public \

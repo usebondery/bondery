@@ -25,7 +25,7 @@ This skill adds the agent-facing parts: which folder, which sibling skill, and w
 - Writing or changing frontmatter keys: `title`, `description`, `icon`, `docId`, `docSections`
 - Adding, moving, or renaming a page in a `meta.json` sidebar
 - Adding an in-app help link (`docId`) or a section anchor (`docSections`)
-- Choosing an icon for a page or folder
+- Choosing an icon for a page or folder, including a brand logo for a page about one product
 - Deciding which folder holds a change: `concepts/`, `apps/`, `bondery/`, `api/`, `deploy/`,
   `contributing/`, `changelog/`, `adr/`
 - Checking that a docs change is complete before handoff
@@ -108,6 +108,11 @@ Full index: [references/README.md](references/README.md).
 - **Each API error code needs a page.** `docs/api/errors/*.mdx` is checked by
   `check:api-errors:catalog` against `API_ERROR_CODES`. Add a page when you add a code. Never
   rename an existing error page.
+- **Icons: Tabler first, Simple Icons for a brand logo Tabler lacks.** Write the logo as `icon: si:<Name>`
+  (`si:Protonmail`). Every name must exist in `apps/website/src/lib/docs-icons.ts`, in `DOCS_ICONS` or in
+  `SIMPLE_ICONS`. An unknown name makes the page answer 500, and `test:docs-icons` fails first. A logo is
+  for a page about one product, never a page that covers several. See
+  [references/page-anatomy.md](references/page-anatomy.md#icons).
 - **The welcome page has no repository tile.** It links readers to a task, not to the source.
 
 ## Commands
@@ -128,7 +133,7 @@ Full index: [references/README.md](references/README.md).
 - [ ] `description` is one line of 140-160 characters, front-loaded with the object noun
 - [ ] No two pages in the same folder start with the same three words
 - [ ] The nearest `meta.json` lists the page in the right position
-- [ ] `icon` set where the authoring guide requires one, and no emoji in `meta.json`
+- [ ] `icon` set where the authoring guide requires one: Tabler first, `si:<Name>` only for a brand logo Tabler lacks, no emoji in `meta.json`, and `pnpm --filter website run test:docs-icons` passes
 - [ ] `docId` and `docSections` added when the app links to the page, then `pnpm run generate:doc-links`
 - [ ] Every internal link resolves, and no published page links to an ADR
 - [ ] Changelog entry added for a user-visible change (`bondery-changelog`)

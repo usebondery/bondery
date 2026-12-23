@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { CONTACT_FIELD_MAX_LENGTHS, CONTACT_LIMITS } from "#constants/index.js";
-import { nullableTrimmedStringSchema } from "../_shared/schema.js";
+import { nullableTrimmedStringSchema } from "#entities/_shared/schema.js";
 import type {
   ContactAddressEntryOutput,
   ContactAddressRead,
   ContactAddressSheetOutput,
   ReplaceAddressesInput,
-} from "./types.js";
+} from "#entities/address/types.js";
 
 const optionalTrimmedString = nullableTrimmedStringSchema();
 

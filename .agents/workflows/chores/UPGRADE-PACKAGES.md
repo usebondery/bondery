@@ -18,11 +18,11 @@ Upgrade dependencies in small steps. One ecosystem per PR. Every touched workspa
 
 **Choose a path:**
 
-| Path     | When                               | Go to                   |
-| -------- | ---------------------------------- | ----------------------- |
-| Bulk     | Patch/minor within existing ranges | Step 1                  |
-| Major    | Range edit or breaking release     | Step 2                  |
-| Security | Advisory / `pnpm audit`            | Step 2 (one fix per PR) |
+| Path     | When                               | Go to   |
+| -------- | ---------------------------------- | ------- |
+| Bulk     | Patch/minor within existing ranges | Step 1  |
+| Major    | Range edit or breaking release     | Step 2  |
+| Security | Advisory / Dependabot PR           | Step 2S |
 
 **Workspaces:** `apps/api`, `apps/webapp`, `apps/mobile`, `apps/website`, `apps/chrome-extension`, `apps/supabase-db`, and `packages/*`. Package manager: pnpm workspaces + Turborepo.
 
@@ -117,6 +117,39 @@ Upgrade shared foundations first, then apps:
 | **Fastify**           | `apps/api`                                             | `fastify` + `@fastify/*` together.                                                                                                      |
 
 Per ecosystem: edit ranges → `pnpm install` → Steps 3–6 → merge before starting the next.
+
+---
+
+## 2S. Security bumps (Dependabot intake)
+
+Dependabot opens security PRs automatically (`.github/dependabot.yml` groups them per ecosystem). **Never merge those PRs directly** — an unverified dependency bump must not reach `main`, because every merge feeds the release-candidate flow. Instead, absorb the bumps into your own verified PR.
+
+1. **List the queue:**
+
+   ```bash
+   gh pr list --author app/dependabot --state open --json number,title,headRefName
+   ```
+
+2. **Apply each bump locally** on your upgrade branch — do not check out or push to Dependabot's branches:
+
+   ```bash
+   pnpm --filter <workspace> add <pkg>@<fixed-version>
+   # or edit package.json ranges, then: pnpm install
+   ```
+
+   Take the target version from the Dependabot PR title/body or `pnpm audit`. For grouped PRs, apply every package in the group.
+
+3. **Verify** — Steps 3–5 for the touched workspaces (migration guides for any major bump; a security bump that is itself a major follows the major path instead of being folded in).
+
+4. **One unified PR** — commit all security bumps together as `deps(security): …`, unless a bump is major (then it gets its own PR per Step 2). Include the absorbed Dependabot PR numbers in the PR body.
+
+5. **Close the Dependabot PRs** once your PR is open — comment on each with a link to your PR so the advisory stays tracked until merge:
+
+   ```bash
+   gh pr close <n> --comment "Superseded by #<your-pr> — bump applied locally and verified."
+   ```
+
+The human merges your PR; that merge is what produces the release candidate. Do not merge, do not cut RCs yourself.
 
 ---
 
@@ -292,6 +325,7 @@ Mark each row **tested / not tested** in the PR. UI-facing upgrades should not m
 - Skip the Step 0 baseline
 - Leave `react` / `react-dom` on different versions across workspaces
 - Merge without building every touched workspace
+- Merge Dependabot PRs directly — absorb bumps locally per Step 2S
 - Skip manual testing on UI-facing changes
 - Commit `package.json` without `pnpm-lock.yaml`
 - Hand-edit upstream CLI skill files after `npx skills update`

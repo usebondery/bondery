@@ -14,7 +14,7 @@ import { getChatModel } from "./provider.js";
  */
 export async function generateSessionTitle(
   userMessage: string,
-  apiKey?: string,
+  apiKey: string,
 ): Promise<string | null> {
   const { text } = await generateText({
     instructions:

@@ -6,8 +6,6 @@ import { resolveToCanonicalTimezone } from "@bondery/helpers/locale";
 import {
   ActionIconButton,
   ActionIconLink,
-  DescribedSelect,
-  type DescribedSelectOption,
   errorNotificationTemplate,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
@@ -35,6 +33,7 @@ import {
 import Image from "next/image";
 import type { PeopleMapFocus } from "@/components/map/PeopleMap";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
+import { useFeature } from "@/hooks/useFeature";
 import { fetchTimezoneForCoordinates } from "@/lib/api/geocode";
 import {
   applyGeocodedSuggestion,
@@ -43,12 +42,12 @@ import {
   hasValidCoordinates,
   toSuggestionKey,
 } from "../../utils/contactAddressUtils";
+import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactAddressEntryCardProps {
   addresses: EditableAddress[];
   detectingTimezoneId: string | null;
   entry: EditableAddress;
-  getTypeData: (currentType?: ContactAddressType) => DescribedSelectOption[];
   isPreferred: boolean;
   isSaving?: boolean;
   onSave: (payload: ContactAddressSavePayload) => void;
@@ -64,6 +63,7 @@ interface ContactAddressEntryCardProps {
     React.SetStateAction<Record<string, ContactAddressEntry>>
   >;
   t: TranslateFn<"ContactAddress">;
+  typeOptions: ContactTypePickerOption[];
 }
 
 export function ContactAddressEntryCard({
@@ -71,7 +71,7 @@ export function ContactAddressEntryCard({
   isPreferred,
   isSaving,
   addresses,
-  getTypeData,
+  typeOptions,
   detectingTimezoneId,
   onSetAddresses,
   onSetSuggestionsByValue,
@@ -81,6 +81,8 @@ export function ContactAddressEntryCard({
   onSaveNow,
   t,
 }: ContactAddressEntryCardProps) {
+  const addressLookup = useFeature("address-lookup");
+
   return (
     <Card
       key={entry.id}
@@ -112,20 +114,25 @@ export function ContactAddressEntryCard({
             disabled={isSaving}
             onChange={(value) =>
               onSetAddresses(
-                addresses.map((address) =>
-                  address.id === entry.id
-                    ? value === address.value
-                      ? address
-                      : {
-                          ...address,
-                          addressFormatted: null,
-                          addressGeocodeSource: "manual",
-                          latitude: null,
-                          longitude: null,
-                          value,
-                        }
-                    : address,
-                ),
+                addresses.map((address) => {
+                  const resolveValue = (): EditableAddress => {
+                    if (address.id === entry.id) {
+                      if (value === address.value) {
+                        return address;
+                      }
+                      return {
+                        ...address,
+                        addressFormatted: null,
+                        addressGeocodeSource: "manual",
+                        latitude: null,
+                        longitude: null,
+                        value,
+                      };
+                    }
+                    return address;
+                  };
+                  return resolveValue();
+                }),
               )
             }
             onSuggestionSelect={(selected) => {
@@ -146,22 +153,19 @@ export function ContactAddressEntryCard({
             value={entry.value}
           />
 
-          <DescribedSelect
-            aria-label={t("TypeLabel")}
-            data={getTypeData(entry.type)}
+          <ContactTypePicker
+            ariaLabel={t("TypeLabel")}
             disabled={isSaving}
-            onChange={(value) => {
-              if (!value) {
-                return;
-              }
+            onChange={(value) =>
               onSetAddresses(
                 addresses.map((address) =>
                   address.id === entry.id
                     ? { ...address, type: value as ContactAddressType }
                     : address,
                 ),
-              );
-            }}
+              )
+            }
+            options={typeOptions}
             style={{ flex: "0 0 130px" }}
             value={entry.type}
           />
@@ -284,69 +288,75 @@ export function ContactAddressEntryCard({
                     {t("SetAsPreferred")}
                   </Menu.Item>
 
-                  <Tooltip
-                    disabled={hasValidCoordinates(entry.latitude, entry.longitude)}
-                    label={t("DisabledReasonNoCoordinates")}
-                    withinPortal
-                  >
-                    <span>
-                      <Menu.Item
-                        leftSection={
-                          detectingTimezoneId === entry.id ? (
-                            <span className="animate-spin">
-                              <IconLoader2 size={14} />
-                            </span>
-                          ) : (
-                            <IconClock size={14} />
-                          )
-                        }
-                        onClick={async () => {
-                          if (
-                            !hasValidCoordinates(entry.latitude, entry.longitude) ||
-                            detectingTimezoneId !== null
-                          ) {
-                            return;
+                  {/* Deriving a timezone from an address needs the geocode proxy, which has
+                      no key here, so the row the app cannot fill is not offered. The timezone
+                      picker on the person's preferences stays: a user sets that one by hand.
+                      See ADR 0038 section 9. */}
+                  {addressLookup.isAvailable ? (
+                    <Tooltip
+                      disabled={hasValidCoordinates(entry.latitude, entry.longitude)}
+                      label={t("DisabledReasonNoCoordinates")}
+                      withinPortal
+                    >
+                      <span>
+                        <Menu.Item
+                          leftSection={
+                            detectingTimezoneId === entry.id ? (
+                              <span className="animate-spin">
+                                <IconLoader2 size={14} />
+                              </span>
+                            ) : (
+                              <IconClock size={14} />
+                            )
                           }
-                          onSetDetectingTimezoneId(entry.id);
-                          try {
-                            const tz = await fetchTimezoneForCoordinates(
-                              entry.latitude as number,
-                              entry.longitude as number,
-                            );
-                            if (!tz) {
+                          onClick={async () => {
+                            if (
+                              !hasValidCoordinates(entry.latitude, entry.longitude) ||
+                              detectingTimezoneId !== null
+                            ) {
+                              return;
+                            }
+                            onSetDetectingTimezoneId(entry.id);
+                            try {
+                              const tz = await fetchTimezoneForCoordinates(
+                                entry.latitude as number,
+                                entry.longitude as number,
+                              );
+                              if (!tz) {
+                                notifications.show(
+                                  errorNotificationTemplate({
+                                    description: "",
+                                    title: t("SetAsTimezoneError"),
+                                  }),
+                                );
+                                return;
+                              }
+                              const canonical = resolveToCanonicalTimezone(tz);
+                              onSave({
+                                addresses: [],
+                                suggestedLocation: null,
+                                timezone: canonical,
+                                timezoneOnly: true,
+                              });
+                            } catch {
                               notifications.show(
                                 errorNotificationTemplate({
                                   description: "",
                                   title: t("SetAsTimezoneError"),
                                 }),
                               );
-                              return;
+                            } finally {
+                              onSetDetectingTimezoneId(null);
                             }
-                            const canonical = resolveToCanonicalTimezone(tz);
-                            onSave({
-                              addresses: [],
-                              suggestedLocation: null,
-                              timezone: canonical,
-                              timezoneOnly: true,
-                            });
-                          } catch {
-                            notifications.show(
-                              errorNotificationTemplate({
-                                description: "",
-                                title: t("SetAsTimezoneError"),
-                              }),
-                            );
-                          } finally {
-                            onSetDetectingTimezoneId(null);
-                          }
-                        }}
-                      >
-                        {detectingTimezoneId === entry.id
-                          ? t("DetectingTimezone")
-                          : t("SetAsTimezone")}
-                      </Menu.Item>
-                    </span>
-                  </Tooltip>
+                          }}
+                        >
+                          {detectingTimezoneId === entry.id
+                            ? t("DetectingTimezone")
+                            : t("SetAsTimezone")}
+                        </Menu.Item>
+                      </span>
+                    </Tooltip>
+                  ) : null}
                 </Menu.Sub.Dropdown>
               </Menu.Sub>
               <Menu.Sub>

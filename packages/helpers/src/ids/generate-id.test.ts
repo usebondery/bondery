@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { generateId, isUuidV7, isValidUuid } from "./generate-id.js";
+import { generateId, isUuidV7, isValidUuid } from "#ids/generate-id.js";
 
 describe("generateId", () => {
   it("returns a valid UUIDv7", () => {

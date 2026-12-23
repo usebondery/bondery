@@ -4,10 +4,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { createScriptedHost } from "../__fixtures__/scriptedHost.js";
-import { withFakeTimers } from "../scrape/__fixtures__/memoryHost.js";
-import type { VoyagerJsonResponse } from "../scrape/transport/types.js";
-import { discoverConnections } from "./connections.js";
+import { createScriptedHost } from "#linkedin/__fixtures__/scriptedHost.js";
+import { discoverConnections } from "#linkedin/discover/connections.js";
+import { withFakeTimers } from "#linkedin/scrape/__fixtures__/memoryHost.js";
+import type { VoyagerJsonResponse } from "#linkedin/scrape/transport/types.js";
 
 const DAY = 86_400_000;
 const T = 1_700_000_000_000;

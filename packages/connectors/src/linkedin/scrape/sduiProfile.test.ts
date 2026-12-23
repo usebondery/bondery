@@ -4,7 +4,7 @@ import {
   displayNameFromLinkedInHandle,
   looksLikeLinkedInVanityHandle,
   parseFsdProfileUrnFromComponentKey,
-} from "./sduiProfile.js";
+} from "#linkedin/scrape/sduiProfile.js";
 
 describe("parseFsdProfileUrnFromComponentKey", () => {
   it("reads the ACo id before an SDUI section suffix", () => {

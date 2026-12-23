@@ -2,13 +2,14 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { DescribedSelect, errorNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { API_KEY_LIMITS, type ApiKeyCreated, type ApiKeyListItem } from "@bondery/schemas";
 import { Button, CardSection, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconKey, IconPlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { InlineEditableInput } from "@/app/(app)/app/(shell)/person/[personId]/components/info/InlineEditableInput";
+import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { formatLastUsedAtWithFormatter, useDateFormatter } from "@/lib/i18n/useDateFormatter";
@@ -108,17 +109,12 @@ function ApiKeyRow({
       lastUsedLabel={lastUsedLabel}
       onDelete={onDelete}
     >
-      <DescribedSelect
-        aria-label={t("PermissionField")}
-        data={permissionOptions}
+      <SearchableOptionSelect
+        ariaLabel={t("PermissionField")}
         disabled
-        miw={PERMISSION_SELECT_WIDTH}
-        onChange={() => {
-          // no-op: permission is read-only after an API key is created
-        }}
-        style={{ flexShrink: 0 }}
+        options={permissionOptions}
+        style={{ flexShrink: 0, width: PERMISSION_SELECT_WIDTH }}
         value={apiKey.permission}
-        w={PERMISSION_SELECT_WIDTH}
       />
 
       <Text

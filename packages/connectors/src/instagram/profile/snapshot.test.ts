@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { parseHTML } from "linkedom";
+import { meta, page, snapshotCases } from "#instagram/profile/__fixtures__/snapshotCases.js";
 import { readInstagramProfile } from "#instagram/profile/snapshot.js";
-import { meta, page, snapshotCases } from "./__fixtures__/snapshotCases.js";
 
 const baseline = JSON.parse(
   readFileSync(new URL("./__fixtures__/snapshot.baseline.json", import.meta.url), "utf8"),

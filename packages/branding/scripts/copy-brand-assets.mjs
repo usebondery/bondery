@@ -1,14 +1,15 @@
 /**
- * tsc does not copy SVG files. AnthropicIcon resolves the official mark
- * relative to the compiled module, so the file must sit in dist too.
+ * tsc does not copy non-TypeScript files. Modules resolve these assets relative to the compiled
+ * file (`new URL("../assets/...", import.meta.url)`), so they must sit in dist too:
+ * the official Anthropic mark (`AnthropicIcon`) and the OG image fonts (`og/fonts.ts`).
  */
-import { copyFileSync, mkdirSync } from "node:fs";
+import { cpSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const from = join(root, "src/assets/brands/anthropic.svg");
-const toDir = join(root, "dist/assets/brands");
+const brandsDir = join(root, "dist/assets/brands");
 
-mkdirSync(toDir, { recursive: true });
-copyFileSync(from, join(toDir, "anthropic.svg"));
+mkdirSync(brandsDir, { recursive: true });
+cpSync(join(root, "src/assets/brands/anthropic.svg"), join(brandsDir, "anthropic.svg"));
+cpSync(join(root, "src/assets/fonts"), join(root, "dist/assets/fonts"), { recursive: true });

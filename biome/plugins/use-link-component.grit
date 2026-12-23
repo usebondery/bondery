@@ -1,0 +1,19 @@
+// Rejects `component={AnchorLink}` / `component={ExternalLink}` /
+// `component={ButtonLink}` on a JSX element.
+//
+// The link components of `@bondery/mantine-next` already render the right element:
+// `ButtonLink` is a Mantine Button that navigates, `ActionIconLink` is the icon
+// variant, and `AnchorLink` is the bare link. Passing one as Mantine's `component`
+// prop wraps a link inside a control that was never meant to be one, so the result
+// misses the typed route, the external-link marker and the screen-reader hint that
+// the dedicated components add.
+//
+// Use `ButtonLink` for a button that navigates, `ActionIconLink` for an icon
+// button, and `AnchorLink`/`ExternalLink` for plain text links.
+
+language js
+
+jsx_attribute(name="component") as $attr where {
+  $attr <: r"^component\s*=\s*\{\s*(?:AnchorLink|ExternalLink|ButtonLink)\s*\}$",
+  register_diagnostic(span=$attr, message="Do not pass a link component as Mantine's component prop. Use ButtonLink for a button that navigates, ActionIconLink for an icon button, or AnchorLink/ExternalLink for a plain link.", severity="error")
+}

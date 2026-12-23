@@ -1,0 +1,37 @@
+// Rejects `target="_blank"` (and `target={"_blank"}`) on any JSX element except the five link
+// components of `@bondery/mantine-next`: ExternalLink, AnchorLink, ButtonLink, ActionIconLink and
+// BrandTileLink.
+//
+// A hand-rolled `<Anchor target="_blank">` or `<a target="_blank">` skips what those components
+// add: the external-link marker, the screen-reader "opens in new tab" hint, the favicon and the
+// typed in-app route. ExternalLink takes a required `newTabLabel`, so the hint cannot ship
+// untranslated.
+//
+// Only the literal forms are matched. A computed value such as
+// `target={isExternal ? "_blank" : undefined}` stays allowed, because the link component that
+// receives it decides what to render.
+//
+// Excluded files are the three mantine-next primitives that build a link from a raw anchor,
+// because no link component can wrap them:
+//   - ExternalLink/ExternalLink.tsx: the component that sets the attribute for every caller.
+//   - PressableCard/PressableCard.tsx: a card whose whole surface is the anchor.
+//   - StoreBadgeButton/StoreBadgeLink.tsx: a store badge with the store's fixed artwork.
+
+language js
+
+jsx_attribute(name="target") as $attr where {
+  $attr <: r"^target\s*=\s*(?:\{\s*)?[\x22\x27]_blank[\x22\x27](?:\s*\})?$",
+  $attr <: within or {
+    jsx_opening_element(name=$tag),
+    jsx_self_closing_element(name=$tag)
+  },
+  not $tag <: or {
+    `ExternalLink`,
+    `AnchorLink`,
+    `ButtonLink`,
+    `ActionIconLink`,
+    `BrandTileLink`
+  },
+  $filename <: not r"(?:.*\W)?packages\Wmantine-next\Wsrc\W(?:ExternalLink\WExternalLink|PressableCard\WPressableCard|StoreBadgeButton\WStoreBadgeLink)\.tsx",
+  register_diagnostic(span=$attr, message="Use ExternalLink from @bondery/mantine-next for a page on another site (pass newTabLabel from common a11y.opensInNewTab). Use AnchorLink, ButtonLink or ActionIconLink for a Bondery page that must open in a new tab.", severity="error")
+}

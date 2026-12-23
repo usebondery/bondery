@@ -4,6 +4,7 @@ import type { ContactAddressEntry } from "@bondery/schemas";
 import { Group, Paper, SegmentedControl, Stack, Tooltip } from "@mantine/core";
 import { IconHome, IconMapPin, IconSearch } from "@tabler/icons-react";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
+import { useFeature } from "@/hooks/useFeature";
 import { useMapPageTranslations } from "@/lib/i18n/generated/hooks";
 import { MAP_CHROME_Z_INDEX } from "../utils/mapConstants";
 import type { MapView } from "../utils/types";
@@ -25,6 +26,7 @@ export function MapControlsPanel({
   view,
 }: MapControlsPanelProps) {
   const t = useMapPageTranslations();
+  const addressLookup = useFeature("address-lookup");
 
   return (
     <Paper
@@ -67,14 +69,19 @@ export function MapControlsPanel({
           size="xs"
           value={view}
         />
-        <LocationLookupInput
-          ariaLabel={t("SearchLabel")}
-          leftSection={<IconSearch size={16} />}
-          onChange={onLocationQueryChange}
-          onSuggestionSelect={onLocationSelect}
-          placeholder={t("SearchPlaceholder")}
-          value={locationQuery}
-        />
+        {/* Place search is the one control here that cannot degrade: without the geocoder a
+            text field has nothing to search, so it goes rather than sits there inert. The view
+            switcher and the map itself stay, since neither needs a key. */}
+        {addressLookup.isAvailable ? (
+          <LocationLookupInput
+            ariaLabel={t("SearchLabel")}
+            leftSection={<IconSearch size={16} />}
+            onChange={onLocationQueryChange}
+            onSuggestionSelect={onLocationSelect}
+            placeholder={t("SearchPlaceholder")}
+            value={locationQuery}
+          />
+        ) : null}
       </Stack>
     </Paper>
   );

@@ -13,7 +13,7 @@ export {
   integrationProviderSchema,
   photoUploadResponseSchema,
   shareContactRequestSchema,
-} from "./schema.js";
+} from "#entities/api/schema.js";
 export type {
   AgentFeedbackRequest,
   ApiSuccessResponse,
@@ -27,4 +27,4 @@ export type {
   IntegrationProvider,
   PhotoUploadResponse,
   ShareContactRequest,
-} from "./types.js";
+} from "#entities/api/types.js";

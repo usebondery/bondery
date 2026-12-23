@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BRAND_SPACING_PX, BRAND_SPACING_REM } from "./spacing.js";
+import { BRAND_SPACING_PX, BRAND_SPACING_REM } from "#spacing.js";
 
 describe("brand spacing", () => {
   it("matches Mantine sm/md/lg pixel values at a 16px root", () => {

@@ -89,26 +89,26 @@ There is no standalone "Works with" strip. The two lists live **inside the tiles
 
 `features/AssistantVisual.tsx` is the chat. The clients are **real links**, in `features/AiClientLinks.tsx`, passed to the tile as `aside` so they sit outside the `aria-hidden` visual.
 
-- **Mantine light-variant icon buttons with Tabler icons** (`ActionIconLink`), coloured like the webapp's social buttons. Tabler has a brand icon only for OpenAI. Claude (asterisk), MCP (plug), Hermes (feather), and OpenClaw (paw) use the closest glyph.
+- **Mantine light-variant icon buttons with Tabler icons** (`ActionIconLink`), coloured like the webapp's social buttons. Tabler has a brand icon only for OpenAI. Claude (asterisk), MCP (plug), and Hermes (feather) use the closest glyph.
 - **Icons only, no visible names.** Each link keeps an `aria-label` and a hover and focus `Tooltip`.
 - **Vertical column** beside the chat on desktop, a row under it on phones.
 - **No glow, ring, or highlight.** Hover is a subtle background or border change.
 
-| Client   | Status             | Note                                                                                    |
-| -------- | ------------------ | --------------------------------------------------------------------------------------- |
-| Claude   | Shipped            | Custom connector over MCP, documented in `docs/apps/mcp.mdx`                            |
-| MCP      | Shipped            | `/mcp` on the API origin; the protocol itself                                           |
-| Hermes   | Documented         | Named as a headless MCP client in `docs/apps/mcp.mdx`                                   |
-| ChatGPT  | **Not documented** | Shown as an MCP-compatible client. Add a docs section or soften the claim before launch |
-| OpenClaw | **Not documented** | Same as ChatGPT                                                                         |
+| Client  | Status     | Note                                                              |
+| ------- | ---------- | ----------------------------------------------------------------- |
+| Claude  | Shipped    | Plugin from Claude's directory, documented in `docs/apps/mcp.mdx` |
+| MCP     | Shipped    | `/mcp` on the API origin; the protocol itself                     |
+| Hermes  | Documented | Own section in `docs/apps/mcp.mdx`                                |
+| ChatGPT | Documented | Shares a section with Grok in `docs/apps/mcp.mdx`                 |
 
-| Link targets              |                                                                                                                                                                                                    |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude                    | `https://claude.ai/customize/connectors` (the connector page). **The deep link is unverified**: signed out it redirects to sign-in, and so does a nonsense path. Fallback: `/docs/apps/mcp#claude` |
-| MCP                       | `/docs/apps/mcp`                                                                                                                                                                                   |
-| ChatGPT, Hermes, OpenClaw | `/docs/apps/mcp#other-clients`                                                                                                                                                                     |
+| Link targets |                                                                                              |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| Claude       | `CLAUDE_DIRECTORY_URL`: the Bondery plugin page in Claude's directory (connector and skills) |
+| MCP          | `/docs/apps/mcp`                                                                             |
+| ChatGPT      | `/docs/apps/mcp#chatgpt-and-grok`                                                            |
+| Hermes       | `/docs/apps/mcp#hermes`                                                                      |
 
-Do not name Cursor: the MCP docs say its tools do not run yet.
+Do not name Cursor: the MCP docs say its tools do not run yet. Do not name Gemini: it signs in but cannot connect yet (ADR 0044).
 
 Update these tables **and** the visuals together. Drop the "Soon" flag only when the integration ships.
 
@@ -116,9 +116,10 @@ Update these tables **and** the visuals together. Drop the "Soon" flag only when
 
 - **Source:** [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons) (`homarr-labs/dashboard-icons`). No CLI or MCP was installed when this was built, so files were fetched from the public CDN (`cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/<name>.svg`; MCP is `png/mcp.png`). The index is `metadata.json` in that repo.
 - **Vet before adding:** download into an empty folder, grep for `<script`, `on*=`, `foreignObject`, and external `href`, and check the bytes really are an SVG (two "svg" files turned out to be PNG data).
-- **Store:** `apps/website/public/images/brands/`, listed in `features/brand-icons.ts` (`BRAND_ICONS`).
-- **Render on a neutral rounded tile.** Some marks are dark on transparent and vanish on a dark surface.
-- **Only contact sources use logos** (LinkedIn, Instagram, WhatsApp, in `public/images/brands/`). The AI clients use Tabler icon buttons instead. Delete a logo file when nothing renders it.
+- **Store (website):** `apps/website/public/images/brands/`, listed in `features/brand-icons.ts` (`BRAND_ICONS`).
+- **Store (product import tiles):** `packages/branding/src/assets/brands/`. Proton Mail, Google Contacts, and Nextcloud Contacts SVGs come from Dashboard Icons. The catalog lists no licence for those native entries. Samsung is Simple Icons, CC0 (`#1428A0`). Apple was already in the folder. Nominative use of Apple and Google marks needs a human legal check before merge.
+- **Render on a neutral rounded tile.** Some marks are dark on transparent and vanish on a dark surface. Colour marks (`kind: "color"`) skip the tile and paint the SVG as a background image.
+- **Only contact sources use logos** (LinkedIn, Instagram, WhatsApp, in `public/images/brands/`; Proton, Google Contacts, Samsung, Nextcloud, Apple in `packages/branding`). The AI clients use Tabler icon buttons instead. Delete a logo file when nothing renders it.
 - A mark only names a real integration. It is not an endorsement claim.
 
 ---

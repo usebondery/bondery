@@ -1,9 +1,7 @@
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
+import type { TranslateFn } from "@bondery/translations";
 
 /** A member of the Bondery team. */
-export type TeamMember = {
+type TeamMember = {
   /** Display name — also used as `author` in PostMeta. */
   name: string;
   /** Avatar image path relative to /public (e.g. "/images/team/sveetya.png"). */
@@ -18,22 +16,39 @@ export type TeamMember = {
   x?: string;
 };
 
+const SVEETYA_BASE = {
+  image: "/images/team/sveetya.png",
+  linkedin: "https://linkedin.com/in/mareksvitek",
+  name: "Sveetya",
+  x: "https://x.com/sveetya",
+} as const;
+
+export type { TeamMember };
+
 /**
  * Named exports for each team member — use these as the source of truth for
  * the `author` field in PostMeta, instead of hardcoding a string.
  */
 export const sveetya: TeamMember = {
-  description: landing.Team.Members.Sveetya.Description,
-  image: "/images/team/sveetya.png",
-  linkedin: "https://linkedin.com/in/mareksvitek",
-  name: "Sveetya",
-  role: landing.Team.Members.Sveetya.Role,
-  x: "https://x.com/sveetya",
+  ...SVEETYA_BASE,
+  description: "Built the foundation.",
+  role: "Founder",
 };
+
+/** Team cards for the marketing site, with locale-specific role and description. */
+export function buildTeamMembers(t: TranslateFn<"WebsiteLanding", "Team.Members">): TeamMember[] {
+  return [
+    {
+      ...SVEETYA_BASE,
+      description: t("Sveetya.Description"),
+      role: t("Sveetya.Role"),
+    },
+  ];
+}
 
 /**
  * Single source of truth for Bondery team members.
- * Used in the Team component on the website and as the author registry for blog posts.
+ * Used as the author registry for blog posts (English routes).
  * The `name` field maps to PostMeta.author.
  */
 export const TEAM_MEMBERS: TeamMember[] = [sveetya];

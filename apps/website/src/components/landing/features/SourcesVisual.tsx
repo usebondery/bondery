@@ -1,8 +1,5 @@
 "use client";
 
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
 import { Badge, Image, Indicator, Paper, Text, ThemeIcon } from "@mantine/core";
 import {
   type Icon,
@@ -15,8 +12,14 @@ import {
 } from "@tabler/icons-react";
 import { cn } from "cn";
 import { useReducedMotion } from "motion/react";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 import { BRAND_ICONS } from "./brand-icons";
-import { PersonAvatar, personHeadline, SAMPLE_PEOPLE, type SamplePersonId } from "./sample-people";
+import {
+  PersonAvatar,
+  SAMPLE_PEOPLE,
+  type SamplePersonId,
+  useSamplePeopleCopy,
+} from "./sample-people";
 
 type SourceId = "linkedin" | "instagram" | "whatsapp" | "vcard" | "api";
 
@@ -91,7 +94,15 @@ function SourceMark({ source, size }: { source: Source; size: number }) {
   return SourceIcon ? <SourceIcon size={size} stroke={1.6} /> : null;
 }
 
-function SourceTile({ source, stacked }: { source: Source; stacked: boolean }) {
+function SourceTile({
+  soonLabel,
+  source,
+  stacked,
+}: {
+  soonLabel: string;
+  source: Source;
+  stacked: boolean;
+}) {
   return (
     <div
       className={
@@ -121,7 +132,7 @@ function SourceTile({ source, stacked }: { source: Source; stacked: boolean }) {
       </Text>
       {source.soon && !stacked ? (
         <Badge className="shrink-0" color="gray" radius="xl" size="xs" tt="none" variant="default">
-          {visuals.Sources.Soon}
+          {soonLabel}
         </Badge>
       ) : null}
     </div>
@@ -223,6 +234,8 @@ function PhoneFlow({ reduceMotion }: { reduceMotion: boolean | null }) {
 }
 
 function ContactRow({ row, hiddenOnPhone }: { row: Row; hiddenOnPhone: boolean }) {
+  const t = useWebsiteLandingVisualsTranslations("Sources");
+  const { personHeadline } = useSamplePeopleCopy();
   const { name } = SAMPLE_PEOPLE[row.person];
   const headline = personHeadline(row.person);
 
@@ -236,7 +249,7 @@ function ContactRow({ row, hiddenOnPhone }: { row: Row; hiddenOnPhone: boolean }
           </Text>
           {row.merged ? (
             <Badge radius="xl" size="xs" tt="none" variant="light">
-              {visuals.Sources.Merged}
+              {t("Merged")}
             </Badge>
           ) : null}
         </div>
@@ -268,18 +281,19 @@ function ContactRow({ row, hiddenOnPhone }: { row: Row; hiddenOnPhone: boolean }
  * the lines are static and no dots travel.
  */
 export function SourcesVisual() {
+  const t = useWebsiteLandingVisualsTranslations("Sources");
   const reduceMotion = useReducedMotion();
 
   return (
     <div className="sm:h-sources flex w-full max-w-3xl flex-col items-center sm:flex-row sm:items-stretch">
       <div className="w-sources-rail hidden shrink-0 flex-col justify-between sm:flex">
         {SOURCES.map((source) => (
-          <SourceTile key={source.id} source={source} stacked={false} />
+          <SourceTile key={source.id} soonLabel={t("Soon")} source={source} stacked={false} />
         ))}
       </div>
       <div className="max-w-sources-phone grid w-full grid-cols-5 sm:hidden">
         {SOURCES.map((source) => (
-          <SourceTile key={source.id} source={source} stacked />
+          <SourceTile key={source.id} soonLabel={t("Soon")} source={source} stacked />
         ))}
       </div>
 

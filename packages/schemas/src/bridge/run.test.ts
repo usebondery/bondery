@@ -8,7 +8,7 @@ import {
   bridgeRunLeaseResponseSchema,
   bridgeRunListItemSchema,
   bridgeRunTooSoonBodySchema,
-} from "./run.js";
+} from "#bridge/run.js";
 
 const AT = "2026-12-14T12:00:00.000Z";
 const RUN_ID = "33333333-3333-4333-8333-333333333333";

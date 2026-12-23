@@ -3,7 +3,7 @@
 import { Anchor, type AnchorProps, VisuallyHidden } from "@mantine/core";
 import { IconExternalLink, IconWorld } from "@tabler/icons-react";
 import { type ReactElement, type ReactNode, useState } from "react";
-import { faviconUrlForHost, linkHostname } from "./faviconUrl.js";
+import { faviconUrlForHost, linkHostname } from "#ExternalLink/faviconUrl.js";
 
 const FAVICON_SIZE = 16;
 
@@ -41,16 +41,17 @@ function LinkFavicon({ host, src }: { host: string; src: string }) {
   );
 }
 
-/** Default screen-reader hint for a link that opens in a new tab. */
-export const DEFAULT_NEW_TAB_LABEL = "opens in new tab";
-
 export type ExternalLinkProps = Omit<AnchorProps, "children" | "href" | "rel" | "target"> & {
   children: ReactNode;
   /** Override the DuckDuckGo favicon for the host. */
   faviconSrc?: string;
   href: string;
-  /** Screen-reader hint after the label. Defaults to {@link DEFAULT_NEW_TAB_LABEL}. */
-  newTabLabel?: string;
+  /**
+   * Screen-reader hint after the label. Required so a caller cannot ship an untranslated
+   * string. Pass the `common` catalog key `a11y.opensInNewTab` from the app's own translator.
+   */
+  newTabLabel: string;
+  onClick?: () => void;
   /** @default true */
   showExternalIcon?: boolean;
   /** @default true */
@@ -69,7 +70,8 @@ export function ExternalLink({
   children,
   faviconSrc,
   href,
-  newTabLabel = DEFAULT_NEW_TAB_LABEL,
+  newTabLabel,
+  onClick,
   showExternalIcon = true,
   showFavicon = true,
   underline = "hover",
@@ -79,7 +81,7 @@ export function ExternalLink({
 
   if (!host) {
     return (
-      <Anchor href={href} underline={underline} {...anchorProps}>
+      <Anchor href={href} onClick={onClick} underline={underline} {...anchorProps}>
         {children}
       </Anchor>
     );
@@ -90,6 +92,7 @@ export function ExternalLink({
       {...anchorProps}
       display="inline-flex"
       href={href}
+      onClick={onClick}
       rel="noopener noreferrer"
       style={{ alignItems: "center", flexWrap: "nowrap", gap: 6, ...anchorProps.style }}
       target="_blank"

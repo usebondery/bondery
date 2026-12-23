@@ -6,9 +6,9 @@ import type { ScrapeContext } from "#linkedin/scrape/contract.js";
 import { extractProfileUrnFromComponentKey } from "#linkedin/scrape/sduiProfile.js";
 import { S } from "#linkedin/scrape/selectors.js";
 
-const DIGITS_ONLY_RE = /^\d+$/;
-const HTML_COMMENT_WRAPPER_RE = /^<!--(.+)-->$/s;
-const URN_ID_SUFFIX_RE = /:([A-Za-z0-9_-]+)$/;
+const DIGITS_ONLY_RE = /^\d+$/u;
+const HTML_COMMENT_WRAPPER_RE = /^<!--(?<group1>.+)-->$/su;
+const URN_ID_SUFFIX_RE = /:(?<group1>[A-Za-z0-9_-]+)$/u;
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface VoyagerTimePeriod {
@@ -174,7 +174,7 @@ function resolveEmploymentType(urn: string, entityMap?: Map<string, string>): st
   if (DIGITS_ONLY_RE.test(key)) {
     return undefined;
   }
-  return key.replace(/-/g, " ");
+  return key.replace(/-/gu, " ");
 }
 
 function formatVoyagerDate(d?: { month?: number; year?: number }): string | undefined {

@@ -3,6 +3,7 @@
 import type {
   InstagramImportCommitRequest,
   LinkedInImportCommitRequest,
+  ThunderbirdImportCommitRequest,
   VCardImportCommitRequest,
 } from "@bondery/schemas";
 import { type QueryClient, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -10,9 +11,11 @@ import { importBonderyExportZip } from "@/lib/api/domains/bondery-import";
 import {
   commitInstagramImport,
   commitLinkedInImport,
+  commitThunderbirdImport,
   commitVCardImport,
   parseInstagramImport,
   parseLinkedInImport,
+  parseThunderbirdImport,
   parseVCardImport,
 } from "@/lib/api/domains/imports";
 import { invalidateAfterImport } from "@/lib/query/invalidation";
@@ -35,6 +38,23 @@ export function useCommitVCardImportMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ body }: CommitInput<VCardImportCommitRequest>) => commitVCardImport(body),
+    onSuccess: async (_data, { finalize = true }) => {
+      if (finalize) {
+        await afterImportCommit(queryClient);
+      }
+    },
+  });
+}
+
+export function useParseThunderbirdImportMutation() {
+  return useMutation({ mutationFn: parseThunderbirdImport });
+}
+
+export function useCommitThunderbirdImportMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ body }: CommitInput<ThunderbirdImportCommitRequest>) =>
+      commitThunderbirdImport(body),
     onSuccess: async (_data, { finalize = true }) => {
       if (finalize) {
         await afterImportCommit(queryClient);

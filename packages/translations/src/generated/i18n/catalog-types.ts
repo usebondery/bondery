@@ -187,8 +187,8 @@ export type BridgeCatalog = {
       DifferentServer: string;
       Open: string;
       ServerLabel: string;
-      SignOut: string;
       SignedOut: string;
+      SignOut: string;
     };
     Advanced: {
       Export: string;
@@ -535,6 +535,7 @@ export type CommonCatalog = {
     retry: string;
     save: string;
     saveChanges: string;
+    search: string;
     select: string;
     viewContacts: string;
     viewMergedContact: string;
@@ -545,6 +546,10 @@ export type CommonCatalog = {
   confirm: {
     noCancel: string;
     yesDelete: string;
+  };
+  dates: {
+    withoutYear: string;
+    withoutYearHint: string;
   };
   errors: {
     api: {
@@ -576,6 +581,8 @@ export type CommonCatalog = {
       bridge_run_not_found: string;
       bridge_run_not_running: string;
       bridge_run_too_soon: string;
+      carddav_device_limit_exceeded: string;
+      carddav_device_not_found: string;
       chat: string;
       chat_quota_exceeded: string;
       chat_session_failed_to_create_session: string;
@@ -626,6 +633,7 @@ export type CommonCatalog = {
       failed_to_load_profile_contact: string;
       failed_to_process_webhook: string;
       failed_to_render_or_send_feedback_email_: string;
+      feature_unavailable: string;
       group: string;
       group_add_contacts_invalid_body: string;
       group_failed: string;
@@ -643,9 +651,13 @@ export type CommonCatalog = {
       import: string;
       import_bondery_failed: string;
       import_bondery_invalid: string;
+      import_csv_unrecognized: string;
       import_failed: string;
+      import_file_invalid: string;
+      import_file_kinds_mixed: string;
       import_instagram_failed: string;
       import_linkedin_failed: string;
+      import_row_limit_exceeded: string;
       import_vcard_failed: string;
       important: string;
       important_date_duplicate: string;
@@ -663,6 +675,7 @@ export type CommonCatalog = {
       invalid: string;
       invalid_api_key: string;
       jwt: string;
+      license_required: string;
       merge: string;
       merge_recommendation_id_required: string;
       merge_recommendation_not_found: string;
@@ -703,6 +716,7 @@ export type CommonCatalog = {
       tag_failed: string;
       tag_label_exists: string;
       tag_not_found: string;
+      upstream_provider_error: string;
       user: string;
       user_lookup_failed: string;
       validation_error: string;
@@ -722,12 +736,9 @@ export type CommonCatalog = {
       FAILED_TO_CREATE_USER: string;
       FAILED_TO_UPDATE_PASSKEY: string;
       FAILED_TO_VERIFY_REGISTRATION: string;
-      failed_to_create_session: string;
-      failed_to_create_user: string;
       INVALID_EMAIL_OR_PASSWORD: string;
       INVALID_PASSWORD: string;
       INVALID_TOKEN: string;
-      oauth: string;
       PASSKEY_LIMIT_REACHED: string;
       PASSKEY_NOT_FOUND: string;
       PREVIOUSLY_REGISTERED: string;
@@ -740,6 +751,9 @@ export type CommonCatalog = {
       UNABLE_TO_CREATE_SESSION: string;
       USER_NOT_FOUND: string;
       YOU_ARE_NOT_ALLOWED_TO_REGISTER_THIS_PASSKEY: string;
+      failed_to_create_session: string;
+      failed_to_create_user: string;
+      oauth: string;
     };
     connection: string;
     requestFailed: string;
@@ -937,6 +951,7 @@ export type ContactInfoCatalog = {
   Title: string;
   TypeHome: string;
   TypeLabel: string;
+  TypeMobile: string;
   TypeWork: string;
 };
 
@@ -1737,6 +1752,9 @@ export type MagicLinkEmailCatalog = {
 export type MapCommonCatalog = {
   AttributionLabel: string;
   AttributionTooltip: string;
+  ClusterCountAria: string;
+  ClusterCountAria_one: string;
+  ClusterCountAria_other: string;
   Location: string;
   ZoomControls: string;
   ZoomIn: string;
@@ -2503,11 +2521,7 @@ export type ReminderDigestEmailCatalog = {
     nameday: string;
     other: string;
   };
-  dayFew: string;
-  dayMany: string;
-  dayOne: string;
   description: string;
-  headingFew: string;
   headingMany: string;
   headingOne: string;
   preview: string;
@@ -2519,13 +2533,19 @@ export type ReminderDigestEmailCatalog = {
 
 export type SettingsPageCatalog = {
   AiAssistants: {
+    AddToChatGptButton: string;
     AddToClaudeButton: string;
+    AddToGrokButton: string;
+    AddToHermesButton: string;
+    AssistantLinksTitle: string;
     ClientsLabel: string;
     CopiedButton: string;
     CopyButton: string;
     Description: string;
     EmptyTitle: string;
     GrantedAt: string;
+    HermesMobileTooltip: string;
+    HermesTooltip: string;
     LearnMoreMcpDocs: string;
     McpJsonLabel: string;
     McpUrlLabel: string;
@@ -2541,6 +2561,10 @@ export type SettingsPageCatalog = {
     RevokeTooltip: string;
     TileTooltip: string;
     Title: string;
+    UrlCopiedDescription: string;
+    UrlCopiedTitle: string;
+    UrlCopyFailedDescription: string;
+    UrlCopyFailedTitle: string;
   };
   ApiKeys: {
     Cancel: string;
@@ -2585,6 +2609,86 @@ export type SettingsPageCatalog = {
   Apps: {
     Description: string;
     Title: string;
+  };
+  CardDav: {
+    AboutDescription: string;
+    AddDeviceButton: string;
+    AndroidInstallHint: string;
+    AndroidManualTitle: string;
+    AndroidStepOpen: string;
+    BaseUrlField: string;
+    ClientIos: string;
+    ClientOther: string;
+    ClientUnknown: string;
+    ConnectedDescription: string;
+    ConnectedTitle: string;
+    ContinueButton: string;
+    CreateButton: string;
+    CreateErrorTitle: string;
+    CreateModalTitle: string;
+    DeleteMessage: string;
+    DeviceActionsLabel: string;
+    DevicesLabel: string;
+    DisconnectDeviceAction: string;
+    DisconnectDeviceConfirm: string;
+    DisconnectDeviceTitle: string;
+    EditErrorTitle: string;
+    FullUrlField: string;
+    HideLabel: string;
+    LastSynced: string;
+    LearnMoreTab: string;
+    LimitReached: string;
+    ManualStepIphoneOpen: string;
+    ManualStepMacEnter: string;
+    ManualStepMacOpen: string;
+    ManualTitle: string;
+    MoreQuestions: string;
+    NameField: string;
+    NamePlaceholder: string;
+    NameStepDescription: string;
+    OpenInDavx5Button: string;
+    OtherIntro: string;
+    PasswordDescription: string;
+    PasswordField: string;
+    PausedLabel: string;
+    PausedTooltip: string;
+    ProfileDownloadButton: string;
+    ProfileErrorDescription: string;
+    ProfileErrorTitle: string;
+    ProfileStepIphoneInstall: string;
+    ProfileStepMacInstall: string;
+    ProfileUnverifiedHint: string;
+    ResumeButton: string;
+    RotateConfirm: string;
+    RotateDescription: string;
+    RotateErrorTitle: string;
+    RotateTooltip: string;
+    ServerField: string;
+    SetUpAction: string;
+    ShowLabel: string;
+    StaleTooltip: string;
+    StaysItem1: string;
+    StaysItem2: string;
+    StaysItem3: string;
+    StaysTitle: string;
+    StepEnterValues: string;
+    SyncsItem1: string;
+    SyncsItem2: string;
+    SyncsItem3: string;
+    SyncsTitle: string;
+    TabIphone: string;
+    TabOther: string;
+    ThunderbirdStepAdd: string;
+    TileTooltip: string;
+    UrlHostnameField: string;
+    UserNameField: string;
+    UsernameDescription: string;
+    UsernameField: string;
+    UsernameLowerField: string;
+    WaitingDescription: string;
+    WaitingForFirstSync: string;
+    WaitingTimeout: string;
+    WaitingTitle: string;
   };
   DataManagement: {
     AccountDeleted: string;
@@ -2657,10 +2761,10 @@ export type SettingsPageCatalog = {
       CountPeople: string;
       CountPeople_one: string;
       CountPeople_other: string;
-      CountsError: string;
       CountTags: string;
       CountTags_one: string;
       CountTags_other: string;
+      CountsError: string;
       Description: string;
       DownloadZip: string;
       EmptyHelper: string;
@@ -2697,11 +2801,13 @@ export type SettingsPageCatalog = {
       HaveZipFile: string;
       ImportAction: string;
       ImportError: string;
-      ImportingProgress: string;
-      ImportingTitle: string;
       ImportSelected: string;
       ImportSuccess: string;
+      ImportingProgress: string;
+      ImportingTitle: string;
       Instagram: string;
+      InstructionStep10: string;
+      InstructionStep11: string;
       InstructionStep1LinkLabel: string;
       InstructionStep1Prefix: string;
       InstructionStep2: string;
@@ -2712,8 +2818,6 @@ export type SettingsPageCatalog = {
       InstructionStep7: string;
       InstructionStep8: string;
       InstructionStep9: string;
-      InstructionStep10: string;
-      InstructionStep11: string;
       InstructionsTitle: string;
       IntroDescription1: string;
       IntroDescription2: string;
@@ -2736,8 +2840,8 @@ export type SettingsPageCatalog = {
       ProcessingConnections: string;
       RequestedExport: string;
       SectionTitle: string;
-      SelectedZip: string;
       SelectZipFile: string;
+      SelectedZip: string;
       SkipLabel: string;
       StrategyCloseFriends: string;
       StrategyFollowers: string;
@@ -2780,10 +2884,10 @@ export type SettingsPageCatalog = {
       HaveZipFile: string;
       ImportAction: string;
       ImportError: string;
-      ImportingProgress: string;
-      ImportingTitle: string;
       ImportSelected: string;
       ImportSuccess: string;
+      ImportingProgress: string;
+      ImportingTitle: string;
       InstructionStep1LinkLabel: string;
       InstructionStep1Prefix: string;
       InstructionStep2: string;
@@ -2823,12 +2927,12 @@ export type SettingsPageCatalog = {
       SwitchLabel: string;
       Title: string;
     };
-    SigningOut: string;
     SignOut: string;
     SignOutButton: string;
     SignOutDescription: string;
     SignOutError: string;
     SignOutWait: string;
+    SigningOut: string;
     Sync: {
       ActiveAgo: string;
       BadgeNeedsCheckIn: string;
@@ -2906,6 +3010,41 @@ export type SettingsPageCatalog = {
       Version: string;
       WindowsNote: string;
     };
+    ThunderbirdImport: {
+      AndMore: string;
+      Back: string;
+      Cancel: string;
+      Continue: string;
+      DropzoneDescription: string;
+      DropzoneTitle: string;
+      ErrorTitle: string;
+      HaveCsvFile: string;
+      ImportAction: string;
+      ImportingProgress: string;
+      ImportingTitle: string;
+      ImportSuccess: string;
+      InstructionStep1: string;
+      InstructionStep2: string;
+      InstructionStep3: string;
+      InstructionStep4: string;
+      InstructionsTitle: string;
+      IntroDescription1: string;
+      IntroDescription2: string;
+      IntroDescription3: string;
+      IntroTitle: string;
+      InvalidFile: string;
+      ModalTitle: string;
+      NoContactsFound: string;
+      NoContactsSelected: string;
+      PeopleToAdd: string;
+      PreviewDescription: string;
+      ProcessingContacts: string;
+      SelectCsvFile: string;
+      SuccessTitle: string;
+      Thunderbird: string;
+      TotalLabel: string;
+      WillAddLabel: string;
+    };
     Title: string;
     UpdateError: string;
     VCardImport: {
@@ -2914,16 +3053,20 @@ export type SettingsPageCatalog = {
       Cancel: string;
       ChooseContactsHint: string;
       Continue: string;
+      DetectedNote: string;
       DropzoneDescription: string;
       DropzoneTitle: string;
+      DropzoneTitleCsvOrVcf: string;
       ErrorTitle: string;
+      FileTooLarge: string;
+      HaveCsvOrVcfFile: string;
       HaveVcfFile: string;
       ImportAction: string;
       ImportError: string;
-      ImportingProgress: string;
-      ImportingTitle: string;
       ImportSelected: string;
       ImportSuccess: string;
+      ImportingProgress: string;
+      ImportingTitle: string;
       InstructionStep1: string;
       InstructionStep2: string;
       InstructionStep3: string;
@@ -2935,26 +3078,95 @@ export type SettingsPageCatalog = {
       IntroTitle: string;
       Invalid: string;
       InvalidFile: string;
+      InvalidFileCsvOrVcf: string;
       MobileContacts: string;
       ModalTitle: string;
       NoContactsFound: string;
       NoContactsMatchSearch: string;
       NoContactsSelected: string;
+      OneFileOnly: string;
       ParseError: string;
       PeopleToAdd: string;
       PreviewDescription: string;
       ProcessingContacts: string;
+      SelectCsvOrVcfFile: string;
       SelectVcfFile: string;
       SkipLabel: string;
+      Sources: {
+        apple: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Step4: string;
+          Title: string;
+        };
+        google: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+        nextcloud: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+        other: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+        outlook: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Step4: string;
+          Title: string;
+        };
+        proton: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Step4: string;
+          Step5: string;
+          Title: string;
+        };
+        samsung: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Step4: string;
+          Title: string;
+        };
+        seznam: {
+          Description: string;
+          Step1: string;
+          Step2: string;
+          Step3: string;
+          Title: string;
+        };
+      };
       SuccessTitle: string;
       Total: string;
       TotalLabel: string;
+      UploadStep: string;
+      UploadStepCsvOrVcf: string;
       Valid: string;
       WillAddLabel: string;
     };
   };
   Integration: {
     BrowserExtension: string;
+    BrowserExtensionTileTooltip: string;
     Cancel: string;
     CannotUnlink: string;
     ChromeExtensionModal: {
@@ -2976,6 +3188,7 @@ export type SettingsPageCatalog = {
     Connecting: string;
     DesktopApp: string;
     DesktopAppInstalledTooltip: string;
+    DesktopAppTileTooltip: string;
     ExtensionModalTitle: string;
     GitHub: string;
     InstallAction: string;
@@ -3528,6 +3741,10 @@ export type WebsiteDocsCatalog = {
     GitHubRelease: string;
     GitHubReleases: string;
   };
+  ClaudeConnector: {
+    Description: string;
+    Title: string;
+  };
   Copy: {
     CopyMarkdown: string;
     FailedLinkDescription: string;
@@ -3687,6 +3904,12 @@ export type WebsiteLandingCatalog = {
       Status: string;
       Terms: string;
     };
+    Theme: {
+      Aria: string;
+      Dark: string;
+      Light: string;
+      System: string;
+    };
   };
   GetStarted: string;
   Header: {
@@ -3712,6 +3935,7 @@ export type WebsiteLandingCatalog = {
     Subtitle: string;
     Title: string;
   };
+  LanguageSearch: string;
   Logo: {
     HomepageAriaLabel: string;
   };
@@ -3719,6 +3943,8 @@ export type WebsiteLandingCatalog = {
     ContactDescription: string;
     ContactTitle: string;
     HomeImageAlt: string;
+    SiteDescription: string;
+    SiteTitle: string;
   };
   Pricing: {
     Free: {

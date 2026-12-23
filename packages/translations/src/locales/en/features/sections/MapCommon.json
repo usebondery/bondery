@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Map attribution",
   "AttributionTooltip": "OpenStreetMap contributors. Tiles by OpenFreeMap.",
+  "ClusterCountAria": "{count} people at this place",
+  "ClusterCountAria_one": "{count} person at this place",
+  "ClusterCountAria_other": "{count} people at this place",
   "Location": "Location",
   "ZoomControls": "Map zoom",
   "ZoomIn": "Zoom in",

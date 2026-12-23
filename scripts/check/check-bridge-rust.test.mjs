@@ -3,8 +3,8 @@ import { describe, it } from "node:test";
 
 import { clippyPlan } from "./check-bridge-rust.mjs";
 
-const WEBKIT_HEADER = /webkit2gtk-4\.1/;
-const SHELL_CRATE = /shell crate/;
+const WEBKIT_HEADER = /webkit2gtk-4\.1/u;
+const SHELL_CRATE = /shell crate/u;
 const WORKSPACE_CLIPPY = [
   "clippy",
   "--workspace",

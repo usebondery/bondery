@@ -1,15 +1,15 @@
-const HTTP_PROTOCOL_RE = /^https?:\/\//i;
-const LINKEDIN_HOST_RE = /(^|\.)linkedin\.com$/i;
-const INSTAGRAM_HOST_RE = /(^|\.)instagram\.com$/i;
-const FACEBOOK_HOST_RE = /(^|\.)(facebook\.com|fb\.com)$/i;
-const LINKEDIN_PERSON_PATH_RE = /\/in\/([^/?#]+)/i;
-const LINKEDIN_NON_PERSON_PATH_RE = /\/(company|school|showcase|organization)\//i;
+const HTTP_PROTOCOL_RE = /^https?:\/\//iu;
+const LINKEDIN_HOST_RE = /(?:^|\.)linkedin\.com$/iu;
+const INSTAGRAM_HOST_RE = /(?:^|\.)instagram\.com$/iu;
+const FACEBOOK_HOST_RE = /(?:^|\.)(?:facebook\.com|fb\.com)$/iu;
+const LINKEDIN_PERSON_PATH_RE = /\/in\/(?<slug>[^/?#]+)/iu;
+const LINKEDIN_NON_PERSON_PATH_RE = /\/(?:company|school|showcase|organization)\//iu;
 const INSTAGRAM_RESERVED_PATHS = new Set(["p", "reel", "reels", "stories", "explore", "accounts"]);
 const FACEBOOK_RESERVED_PATHS = new Set(["pages", "groups", "events", "watch", "share"]);
-const FACEBOOK_PEOPLE_PATH_RE = /^\/people\/[^/]+\/(\d+)\/?$/i;
-const DIGITS_RE = /^\d+$/;
-const LEADING_AT_RE = /^@+/;
-const TRAILING_SLASH_RE = /\/+$/;
+const FACEBOOK_PEOPLE_PATH_RE = /^\/people\/[^/]+\/(?<id>\d+)\/?$/iu;
+const DIGITS_RE = /^\d+$/u;
+const LEADING_AT_RE = /^@+/u;
+const TRAILING_SLASH_RE = /\/+$/u;
 
 function decodePercent(value: string): string {
   try {
@@ -67,7 +67,7 @@ function canonicalLinkedInHandle(input: string): string | null {
     if (!match) {
       return null;
     }
-    const [, slug] = match;
+    const slug = match.groups?.["slug"];
     if (!slug) {
       return null;
     }
@@ -79,7 +79,7 @@ function canonicalLinkedInHandle(input: string): string | null {
     if (!match) {
       return null;
     }
-    const [, slug] = match;
+    const slug = match.groups?.["slug"];
     if (!slug) {
       return null;
     }
@@ -101,8 +101,9 @@ function facebookHandleFromUrl(parsed: URL): string | null {
   }
 
   const peopleMatch = pathname.match(FACEBOOK_PEOPLE_PATH_RE);
-  if (peopleMatch?.[1]) {
-    return peopleMatch[1];
+  const peopleId = peopleMatch?.groups?.["id"];
+  if (peopleId) {
+    return peopleId;
   }
 
   if (!first || FACEBOOK_RESERVED_PATHS.has(first)) {

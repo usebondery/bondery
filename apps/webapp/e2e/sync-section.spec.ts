@@ -6,8 +6,8 @@ import {
 } from "./seed-bridge-devices";
 
 const SETTINGS = "/app/settings";
-const LINKEDIN_BUTTON = /LinkedIn/;
-const SYNC_HASH = /\/app\/settings#sync$/;
+const LINKEDIN_BUTTON = /LinkedIn/u;
+const SYNC_HASH = /\/app\/settings#sync$/u;
 
 async function openSync(page: Page, scenario: SyncSeedScenario) {
   await seedBridgeDevices(scenario);

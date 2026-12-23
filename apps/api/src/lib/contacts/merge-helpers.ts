@@ -17,8 +17,6 @@ import type {
 
 import { mergeContactsRequestSchema } from "@bondery/schemas";
 
-import { mergeRecommendationsQuerySchema } from "@bondery/schemas/http";
-
 // ── Constants ────────────────────────────────────────────────────
 
 export const MERGEABLE_SCALAR_FIELDS = {
@@ -87,8 +85,6 @@ export const MERGE_RECOMMENDATION_ALGORITHM_VERSION = "v1";
 
 export const mergeContactsBodySchema = mergeContactsRequestSchema;
 
-export { mergeRecommendationsQuerySchema };
-
 // ── Helper Types ─────────────────────────────────────────────────
 
 export type MergeRecommendationCandidate = {
@@ -104,7 +100,7 @@ export type MergeRecommendationCandidate = {
 // ── Normalisation Helpers ────────────────────────────────────────
 
 export function normalizeDiacritics(value: string): string {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/gu, "");
 }
 
 export function normalizeNamePart(value: string | null | undefined): string {
@@ -116,7 +112,7 @@ export function normalizeNamePart(value: string | null | undefined): string {
 
     .toLowerCase()
 
-    .replace(/[^a-z0-9]+/g, "")
+    .replace(/[^a-z0-9]+/gu, "")
 
     .trim();
 }
@@ -403,3 +399,5 @@ export function withEmptySocials<T extends { id: string }>(
     whatsapp: null,
   }));
 }
+
+export { mergeRecommendationsQuerySchema } from "@bondery/schemas/http";

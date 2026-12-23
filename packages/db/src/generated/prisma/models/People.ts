@@ -359,6 +359,7 @@ export type PeopleWhereInput = {
   socials?: Prisma.PeopleSocialListRelationFilter
   addresses?: Prisma.PeopleAddressListRelationFilter
   importantDates?: Prisma.PeopleImportantDateListRelationFilter
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceListRelationFilter
   groups?: Prisma.PeopleGroupListRelationFilter
   tags?: Prisma.PeopleTagListRelationFilter
   linkedin?: Prisma.XOR<Prisma.PeopleLinkedinNullableScalarRelationFilter, Prisma.PeopleLinkedinWhereInput> | null
@@ -369,6 +370,7 @@ export type PeopleWhereInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationListRelationFilter
   enrichQueue?: Prisma.LinkedinEnrichQueueListRelationFilter
   interactionsLast?: Prisma.InteractionListRelationFilter
+  vcardExtras?: Prisma.XOR<Prisma.PeopleVcardExtrasNullableScalarRelationFilter, Prisma.PeopleVcardExtrasWhereInput> | null
 }
 
 export type PeopleOrderByWithRelationInput = {
@@ -400,6 +402,7 @@ export type PeopleOrderByWithRelationInput = {
   socials?: Prisma.PeopleSocialOrderByRelationAggregateInput
   addresses?: Prisma.PeopleAddressOrderByRelationAggregateInput
   importantDates?: Prisma.PeopleImportantDateOrderByRelationAggregateInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceOrderByRelationAggregateInput
   groups?: Prisma.PeopleGroupOrderByRelationAggregateInput
   tags?: Prisma.PeopleTagOrderByRelationAggregateInput
   linkedin?: Prisma.PeopleLinkedinOrderByWithRelationInput
@@ -410,6 +413,7 @@ export type PeopleOrderByWithRelationInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationOrderByRelationAggregateInput
   enrichQueue?: Prisma.LinkedinEnrichQueueOrderByRelationAggregateInput
   interactionsLast?: Prisma.InteractionOrderByRelationAggregateInput
+  vcardExtras?: Prisma.PeopleVcardExtrasOrderByWithRelationInput
 }
 
 export type PeopleWhereUniqueInput = Prisma.AtLeast<{
@@ -444,6 +448,7 @@ export type PeopleWhereUniqueInput = Prisma.AtLeast<{
   socials?: Prisma.PeopleSocialListRelationFilter
   addresses?: Prisma.PeopleAddressListRelationFilter
   importantDates?: Prisma.PeopleImportantDateListRelationFilter
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceListRelationFilter
   groups?: Prisma.PeopleGroupListRelationFilter
   tags?: Prisma.PeopleTagListRelationFilter
   linkedin?: Prisma.XOR<Prisma.PeopleLinkedinNullableScalarRelationFilter, Prisma.PeopleLinkedinWhereInput> | null
@@ -454,6 +459,7 @@ export type PeopleWhereUniqueInput = Prisma.AtLeast<{
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationListRelationFilter
   enrichQueue?: Prisma.LinkedinEnrichQueueListRelationFilter
   interactionsLast?: Prisma.InteractionListRelationFilter
+  vcardExtras?: Prisma.XOR<Prisma.PeopleVcardExtrasNullableScalarRelationFilter, Prisma.PeopleVcardExtrasWhereInput> | null
 }, "id">
 
 export type PeopleOrderByWithAggregationInput = {
@@ -539,6 +545,7 @@ export type PeopleCreateInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -549,6 +556,7 @@ export type PeopleCreateInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateInput = {
@@ -578,6 +586,7 @@ export type PeopleUncheckedCreateInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -588,6 +597,7 @@ export type PeopleUncheckedCreateInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUpdateInput = {
@@ -617,6 +627,7 @@ export type PeopleUpdateInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -627,6 +638,7 @@ export type PeopleUpdateInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateInput = {
@@ -656,6 +668,7 @@ export type PeopleUncheckedUpdateInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -666,6 +679,7 @@ export type PeopleUncheckedUpdateInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateManyInput = {
@@ -877,6 +891,20 @@ export type PeopleUncheckedUpdateManyWithoutUserNestedInput = {
   update?: Prisma.PeopleUpdateWithWhereUniqueWithoutUserInput | Prisma.PeopleUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.PeopleUpdateManyWithWhereWithoutUserInput | Prisma.PeopleUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.PeopleScalarWhereInput | Prisma.PeopleScalarWhereInput[]
+}
+
+export type PeopleCreateNestedOneWithoutVcardExtrasInput = {
+  create?: Prisma.XOR<Prisma.PeopleCreateWithoutVcardExtrasInput, Prisma.PeopleUncheckedCreateWithoutVcardExtrasInput>
+  connectOrCreate?: Prisma.PeopleCreateOrConnectWithoutVcardExtrasInput
+  connect?: Prisma.PeopleWhereUniqueInput
+}
+
+export type PeopleUpdateOneRequiredWithoutVcardExtrasNestedInput = {
+  create?: Prisma.XOR<Prisma.PeopleCreateWithoutVcardExtrasInput, Prisma.PeopleUncheckedCreateWithoutVcardExtrasInput>
+  connectOrCreate?: Prisma.PeopleCreateOrConnectWithoutVcardExtrasInput
+  upsert?: Prisma.PeopleUpsertWithoutVcardExtrasInput
+  connect?: Prisma.PeopleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PeopleUpdateToOneWithWhereWithoutVcardExtrasInput, Prisma.PeopleUpdateWithoutVcardExtrasInput>, Prisma.PeopleUncheckedUpdateWithoutVcardExtrasInput>
 }
 
 export type PeopleCreateNestedOneWithoutGroupsInput = {
@@ -1149,6 +1177,20 @@ export type PeopleUpdateOneRequiredWithoutMergeRecommendationsRightNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.PeopleUpdateToOneWithWhereWithoutMergeRecommendationsRightInput, Prisma.PeopleUpdateWithoutMergeRecommendationsRightInput>, Prisma.PeopleUncheckedUpdateWithoutMergeRecommendationsRightInput>
 }
 
+export type PeopleCreateNestedOneWithoutReminderSentOccurrencesInput = {
+  create?: Prisma.XOR<Prisma.PeopleCreateWithoutReminderSentOccurrencesInput, Prisma.PeopleUncheckedCreateWithoutReminderSentOccurrencesInput>
+  connectOrCreate?: Prisma.PeopleCreateOrConnectWithoutReminderSentOccurrencesInput
+  connect?: Prisma.PeopleWhereUniqueInput
+}
+
+export type PeopleUpdateOneRequiredWithoutReminderSentOccurrencesNestedInput = {
+  create?: Prisma.XOR<Prisma.PeopleCreateWithoutReminderSentOccurrencesInput, Prisma.PeopleUncheckedCreateWithoutReminderSentOccurrencesInput>
+  connectOrCreate?: Prisma.PeopleCreateOrConnectWithoutReminderSentOccurrencesInput
+  upsert?: Prisma.PeopleUpsertWithoutReminderSentOccurrencesInput
+  connect?: Prisma.PeopleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PeopleUpdateToOneWithWhereWithoutReminderSentOccurrencesInput, Prisma.PeopleUpdateWithoutReminderSentOccurrencesInput>, Prisma.PeopleUncheckedUpdateWithoutReminderSentOccurrencesInput>
+}
+
 export type PeopleCreateNestedOneWithoutTagsInput = {
   create?: Prisma.XOR<Prisma.PeopleCreateWithoutTagsInput, Prisma.PeopleUncheckedCreateWithoutTagsInput>
   connectOrCreate?: Prisma.PeopleCreateOrConnectWithoutTagsInput
@@ -1189,6 +1231,7 @@ export type PeopleCreateWithoutUserInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -1199,6 +1242,7 @@ export type PeopleCreateWithoutUserInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutUserInput = {
@@ -1227,6 +1271,7 @@ export type PeopleUncheckedCreateWithoutUserInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -1237,6 +1282,7 @@ export type PeopleUncheckedCreateWithoutUserInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutUserInput = {
@@ -1292,6 +1338,182 @@ export type PeopleScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"People"> | Date | string
 }
 
+export type PeopleCreateWithoutVcardExtrasInput = {
+  id?: string
+  firstName: string
+  middleName?: string | null
+  lastName?: string | null
+  headline?: string | null
+  notes?: string | null
+  notesUpdatedAt?: Date | string | null
+  myself?: boolean | null
+  hasAvatar?: boolean
+  avatarUpdatedAt?: Date | string | null
+  language?: string | null
+  timezone?: string | null
+  location?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  keepFrequencyDays?: number | null
+  lastInteraction?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPeopleInput
+  lastInteractionActivity?: Prisma.InteractionCreateNestedOneWithoutPeopleWithLastInteractionInput
+  phones?: Prisma.PeoplePhoneCreateNestedManyWithoutPersonInput
+  emails?: Prisma.PeopleEmailCreateNestedManyWithoutPersonInput
+  socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
+  addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
+  importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
+  groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
+  tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
+  linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
+  interactionParticipant?: Prisma.InteractionParticipantCreateNestedManyWithoutPersonInput
+  relationshipsFrom?: Prisma.PeopleRelationshipCreateNestedManyWithoutSourcePersonInput
+  relationshipsTo?: Prisma.PeopleRelationshipCreateNestedManyWithoutTargetPersonInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutLeftPersonInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
+  interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+}
+
+export type PeopleUncheckedCreateWithoutVcardExtrasInput = {
+  id?: string
+  userId: string
+  firstName: string
+  middleName?: string | null
+  lastName?: string | null
+  headline?: string | null
+  notes?: string | null
+  notesUpdatedAt?: Date | string | null
+  myself?: boolean | null
+  hasAvatar?: boolean
+  avatarUpdatedAt?: Date | string | null
+  language?: string | null
+  timezone?: string | null
+  location?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  keepFrequencyDays?: number | null
+  lastInteraction?: Date | string | null
+  lastInteractionActivityId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  phones?: Prisma.PeoplePhoneUncheckedCreateNestedManyWithoutPersonInput
+  emails?: Prisma.PeopleEmailUncheckedCreateNestedManyWithoutPersonInput
+  socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
+  addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
+  importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
+  groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
+  tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
+  linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
+  interactionParticipant?: Prisma.InteractionParticipantUncheckedCreateNestedManyWithoutPersonInput
+  relationshipsFrom?: Prisma.PeopleRelationshipUncheckedCreateNestedManyWithoutSourcePersonInput
+  relationshipsTo?: Prisma.PeopleRelationshipUncheckedCreateNestedManyWithoutTargetPersonInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutLeftPersonInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
+  interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+}
+
+export type PeopleCreateOrConnectWithoutVcardExtrasInput = {
+  where: Prisma.PeopleWhereUniqueInput
+  create: Prisma.XOR<Prisma.PeopleCreateWithoutVcardExtrasInput, Prisma.PeopleUncheckedCreateWithoutVcardExtrasInput>
+}
+
+export type PeopleUpsertWithoutVcardExtrasInput = {
+  update: Prisma.XOR<Prisma.PeopleUpdateWithoutVcardExtrasInput, Prisma.PeopleUncheckedUpdateWithoutVcardExtrasInput>
+  create: Prisma.XOR<Prisma.PeopleCreateWithoutVcardExtrasInput, Prisma.PeopleUncheckedCreateWithoutVcardExtrasInput>
+  where?: Prisma.PeopleWhereInput
+}
+
+export type PeopleUpdateToOneWithWhereWithoutVcardExtrasInput = {
+  where?: Prisma.PeopleWhereInput
+  data: Prisma.XOR<Prisma.PeopleUpdateWithoutVcardExtrasInput, Prisma.PeopleUncheckedUpdateWithoutVcardExtrasInput>
+}
+
+export type PeopleUpdateWithoutVcardExtrasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  myself?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasAvatar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  keepFrequencyDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastInteraction?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPeopleNestedInput
+  lastInteractionActivity?: Prisma.InteractionUpdateOneWithoutPeopleWithLastInteractionNestedInput
+  phones?: Prisma.PeoplePhoneUpdateManyWithoutPersonNestedInput
+  emails?: Prisma.PeopleEmailUpdateManyWithoutPersonNestedInput
+  socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
+  addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
+  importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
+  groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
+  tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
+  linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
+  interactionParticipant?: Prisma.InteractionParticipantUpdateManyWithoutPersonNestedInput
+  relationshipsFrom?: Prisma.PeopleRelationshipUpdateManyWithoutSourcePersonNestedInput
+  relationshipsTo?: Prisma.PeopleRelationshipUpdateManyWithoutTargetPersonNestedInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUpdateManyWithoutLeftPersonNestedInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
+  interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+}
+
+export type PeopleUncheckedUpdateWithoutVcardExtrasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  myself?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasAvatar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  keepFrequencyDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastInteraction?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastInteractionActivityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  phones?: Prisma.PeoplePhoneUncheckedUpdateManyWithoutPersonNestedInput
+  emails?: Prisma.PeopleEmailUncheckedUpdateManyWithoutPersonNestedInput
+  socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
+  addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
+  importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
+  groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
+  tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
+  linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
+  interactionParticipant?: Prisma.InteractionParticipantUncheckedUpdateManyWithoutPersonNestedInput
+  relationshipsFrom?: Prisma.PeopleRelationshipUncheckedUpdateManyWithoutSourcePersonNestedInput
+  relationshipsTo?: Prisma.PeopleRelationshipUncheckedUpdateManyWithoutTargetPersonNestedInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutLeftPersonNestedInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
+  interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+}
+
 export type PeopleCreateWithoutGroupsInput = {
   id?: string
   firstName: string
@@ -1319,6 +1541,7 @@ export type PeopleCreateWithoutGroupsInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
   interactionParticipant?: Prisma.InteractionParticipantCreateNestedManyWithoutPersonInput
@@ -1328,6 +1551,7 @@ export type PeopleCreateWithoutGroupsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutGroupsInput = {
@@ -1357,6 +1581,7 @@ export type PeopleUncheckedCreateWithoutGroupsInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
   interactionParticipant?: Prisma.InteractionParticipantUncheckedCreateNestedManyWithoutPersonInput
@@ -1366,6 +1591,7 @@ export type PeopleUncheckedCreateWithoutGroupsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutGroupsInput = {
@@ -1411,6 +1637,7 @@ export type PeopleUpdateWithoutGroupsInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
   interactionParticipant?: Prisma.InteractionParticipantUpdateManyWithoutPersonNestedInput
@@ -1420,6 +1647,7 @@ export type PeopleUpdateWithoutGroupsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutGroupsInput = {
@@ -1449,6 +1677,7 @@ export type PeopleUncheckedUpdateWithoutGroupsInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
   interactionParticipant?: Prisma.InteractionParticipantUncheckedUpdateManyWithoutPersonNestedInput
@@ -1458,6 +1687,7 @@ export type PeopleUncheckedUpdateWithoutGroupsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutInteractionsLastInput = {
@@ -1487,6 +1717,7 @@ export type PeopleCreateWithoutInteractionsLastInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -1496,6 +1727,7 @@ export type PeopleCreateWithoutInteractionsLastInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutLeftPersonInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutInteractionsLastInput = {
@@ -1525,6 +1757,7 @@ export type PeopleUncheckedCreateWithoutInteractionsLastInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -1534,6 +1767,7 @@ export type PeopleUncheckedCreateWithoutInteractionsLastInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutLeftPersonInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutInteractionsLastInput = {
@@ -1567,6 +1801,7 @@ export type PeopleCreateWithoutLastInteractionActivityInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -1577,6 +1812,7 @@ export type PeopleCreateWithoutLastInteractionActivityInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutLastInteractionActivityInput = {
@@ -1605,6 +1841,7 @@ export type PeopleUncheckedCreateWithoutLastInteractionActivityInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -1615,6 +1852,7 @@ export type PeopleUncheckedCreateWithoutLastInteractionActivityInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutLastInteractionActivityInput = {
@@ -1686,6 +1924,7 @@ export type PeopleCreateWithoutInteractionParticipantInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -1695,6 +1934,7 @@ export type PeopleCreateWithoutInteractionParticipantInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutInteractionParticipantInput = {
@@ -1724,6 +1964,7 @@ export type PeopleUncheckedCreateWithoutInteractionParticipantInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -1733,6 +1974,7 @@ export type PeopleUncheckedCreateWithoutInteractionParticipantInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutInteractionParticipantInput = {
@@ -1778,6 +2020,7 @@ export type PeopleUpdateWithoutInteractionParticipantInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -1787,6 +2030,7 @@ export type PeopleUpdateWithoutInteractionParticipantInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutInteractionParticipantInput = {
@@ -1816,6 +2060,7 @@ export type PeopleUncheckedUpdateWithoutInteractionParticipantInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -1825,6 +2070,7 @@ export type PeopleUncheckedUpdateWithoutInteractionParticipantInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutLinkedinInput = {
@@ -1854,6 +2100,7 @@ export type PeopleCreateWithoutLinkedinInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   interactionParticipant?: Prisma.InteractionParticipantCreateNestedManyWithoutPersonInput
@@ -1863,6 +2110,7 @@ export type PeopleCreateWithoutLinkedinInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutLinkedinInput = {
@@ -1892,6 +2140,7 @@ export type PeopleUncheckedCreateWithoutLinkedinInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   interactionParticipant?: Prisma.InteractionParticipantUncheckedCreateNestedManyWithoutPersonInput
@@ -1901,6 +2150,7 @@ export type PeopleUncheckedCreateWithoutLinkedinInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutLinkedinInput = {
@@ -1946,6 +2196,7 @@ export type PeopleUpdateWithoutLinkedinInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   interactionParticipant?: Prisma.InteractionParticipantUpdateManyWithoutPersonNestedInput
@@ -1955,6 +2206,7 @@ export type PeopleUpdateWithoutLinkedinInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutLinkedinInput = {
@@ -1984,6 +2236,7 @@ export type PeopleUncheckedUpdateWithoutLinkedinInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   interactionParticipant?: Prisma.InteractionParticipantUncheckedUpdateManyWithoutPersonNestedInput
@@ -1993,6 +2246,7 @@ export type PeopleUncheckedUpdateWithoutLinkedinInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutEnrichQueueInput = {
@@ -2022,6 +2276,7 @@ export type PeopleCreateWithoutEnrichQueueInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -2031,6 +2286,7 @@ export type PeopleCreateWithoutEnrichQueueInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutLeftPersonInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutEnrichQueueInput = {
@@ -2060,6 +2316,7 @@ export type PeopleUncheckedCreateWithoutEnrichQueueInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -2069,6 +2326,7 @@ export type PeopleUncheckedCreateWithoutEnrichQueueInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutLeftPersonInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutEnrichQueueInput = {
@@ -2114,6 +2372,7 @@ export type PeopleUpdateWithoutEnrichQueueInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -2123,6 +2382,7 @@ export type PeopleUpdateWithoutEnrichQueueInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUpdateManyWithoutLeftPersonNestedInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutEnrichQueueInput = {
@@ -2152,6 +2412,7 @@ export type PeopleUncheckedUpdateWithoutEnrichQueueInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -2161,6 +2422,7 @@ export type PeopleUncheckedUpdateWithoutEnrichQueueInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutLeftPersonNestedInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutPhonesInput = {
@@ -2189,6 +2451,7 @@ export type PeopleCreateWithoutPhonesInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -2199,6 +2462,7 @@ export type PeopleCreateWithoutPhonesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutPhonesInput = {
@@ -2227,6 +2491,7 @@ export type PeopleUncheckedCreateWithoutPhonesInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -2237,6 +2502,7 @@ export type PeopleUncheckedCreateWithoutPhonesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutPhonesInput = {
@@ -2281,6 +2547,7 @@ export type PeopleUpdateWithoutPhonesInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -2291,6 +2558,7 @@ export type PeopleUpdateWithoutPhonesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutPhonesInput = {
@@ -2319,6 +2587,7 @@ export type PeopleUncheckedUpdateWithoutPhonesInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -2329,6 +2598,7 @@ export type PeopleUncheckedUpdateWithoutPhonesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutEmailsInput = {
@@ -2357,6 +2627,7 @@ export type PeopleCreateWithoutEmailsInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -2367,6 +2638,7 @@ export type PeopleCreateWithoutEmailsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutEmailsInput = {
@@ -2395,6 +2667,7 @@ export type PeopleUncheckedCreateWithoutEmailsInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -2405,6 +2678,7 @@ export type PeopleUncheckedCreateWithoutEmailsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutEmailsInput = {
@@ -2449,6 +2723,7 @@ export type PeopleUpdateWithoutEmailsInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -2459,6 +2734,7 @@ export type PeopleUpdateWithoutEmailsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutEmailsInput = {
@@ -2487,6 +2763,7 @@ export type PeopleUncheckedUpdateWithoutEmailsInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -2497,6 +2774,7 @@ export type PeopleUncheckedUpdateWithoutEmailsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutSocialsInput = {
@@ -2525,6 +2803,7 @@ export type PeopleCreateWithoutSocialsInput = {
   emails?: Prisma.PeopleEmailCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -2535,6 +2814,7 @@ export type PeopleCreateWithoutSocialsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutSocialsInput = {
@@ -2563,6 +2843,7 @@ export type PeopleUncheckedCreateWithoutSocialsInput = {
   emails?: Prisma.PeopleEmailUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -2573,6 +2854,7 @@ export type PeopleUncheckedCreateWithoutSocialsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutSocialsInput = {
@@ -2617,6 +2899,7 @@ export type PeopleUpdateWithoutSocialsInput = {
   emails?: Prisma.PeopleEmailUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -2627,6 +2910,7 @@ export type PeopleUpdateWithoutSocialsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutSocialsInput = {
@@ -2655,6 +2939,7 @@ export type PeopleUncheckedUpdateWithoutSocialsInput = {
   emails?: Prisma.PeopleEmailUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -2665,6 +2950,7 @@ export type PeopleUncheckedUpdateWithoutSocialsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutAddressesInput = {
@@ -2693,6 +2979,7 @@ export type PeopleCreateWithoutAddressesInput = {
   emails?: Prisma.PeopleEmailCreateNestedManyWithoutPersonInput
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -2703,6 +2990,7 @@ export type PeopleCreateWithoutAddressesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutAddressesInput = {
@@ -2731,6 +3019,7 @@ export type PeopleUncheckedCreateWithoutAddressesInput = {
   emails?: Prisma.PeopleEmailUncheckedCreateNestedManyWithoutPersonInput
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -2741,6 +3030,7 @@ export type PeopleUncheckedCreateWithoutAddressesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutAddressesInput = {
@@ -2785,6 +3075,7 @@ export type PeopleUpdateWithoutAddressesInput = {
   emails?: Prisma.PeopleEmailUpdateManyWithoutPersonNestedInput
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -2795,6 +3086,7 @@ export type PeopleUpdateWithoutAddressesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutAddressesInput = {
@@ -2823,6 +3115,7 @@ export type PeopleUncheckedUpdateWithoutAddressesInput = {
   emails?: Prisma.PeopleEmailUncheckedUpdateManyWithoutPersonNestedInput
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -2833,6 +3126,7 @@ export type PeopleUncheckedUpdateWithoutAddressesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutImportantDatesInput = {
@@ -2861,6 +3155,7 @@ export type PeopleCreateWithoutImportantDatesInput = {
   emails?: Prisma.PeopleEmailCreateNestedManyWithoutPersonInput
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -2871,6 +3166,7 @@ export type PeopleCreateWithoutImportantDatesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutImportantDatesInput = {
@@ -2899,6 +3195,7 @@ export type PeopleUncheckedCreateWithoutImportantDatesInput = {
   emails?: Prisma.PeopleEmailUncheckedCreateNestedManyWithoutPersonInput
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -2909,6 +3206,7 @@ export type PeopleUncheckedCreateWithoutImportantDatesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutImportantDatesInput = {
@@ -2953,6 +3251,7 @@ export type PeopleUpdateWithoutImportantDatesInput = {
   emails?: Prisma.PeopleEmailUpdateManyWithoutPersonNestedInput
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -2963,6 +3262,7 @@ export type PeopleUpdateWithoutImportantDatesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutImportantDatesInput = {
@@ -2991,6 +3291,7 @@ export type PeopleUncheckedUpdateWithoutImportantDatesInput = {
   emails?: Prisma.PeopleEmailUncheckedUpdateManyWithoutPersonNestedInput
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -3001,6 +3302,7 @@ export type PeopleUncheckedUpdateWithoutImportantDatesInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutRelationshipsFromInput = {
@@ -3030,6 +3332,7 @@ export type PeopleCreateWithoutRelationshipsFromInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -3039,6 +3342,7 @@ export type PeopleCreateWithoutRelationshipsFromInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutRelationshipsFromInput = {
@@ -3068,6 +3372,7 @@ export type PeopleUncheckedCreateWithoutRelationshipsFromInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -3077,6 +3382,7 @@ export type PeopleUncheckedCreateWithoutRelationshipsFromInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutRelationshipsFromInput = {
@@ -3111,6 +3417,7 @@ export type PeopleCreateWithoutRelationshipsToInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -3120,6 +3427,7 @@ export type PeopleCreateWithoutRelationshipsToInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutRelationshipsToInput = {
@@ -3149,6 +3457,7 @@ export type PeopleUncheckedCreateWithoutRelationshipsToInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -3158,6 +3467,7 @@ export type PeopleUncheckedCreateWithoutRelationshipsToInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutRelationshipsToInput = {
@@ -3203,6 +3513,7 @@ export type PeopleUpdateWithoutRelationshipsFromInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -3212,6 +3523,7 @@ export type PeopleUpdateWithoutRelationshipsFromInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutRelationshipsFromInput = {
@@ -3241,6 +3553,7 @@ export type PeopleUncheckedUpdateWithoutRelationshipsFromInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -3250,6 +3563,7 @@ export type PeopleUncheckedUpdateWithoutRelationshipsFromInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUpsertWithoutRelationshipsToInput = {
@@ -3290,6 +3604,7 @@ export type PeopleUpdateWithoutRelationshipsToInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -3299,6 +3614,7 @@ export type PeopleUpdateWithoutRelationshipsToInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutRelationshipsToInput = {
@@ -3328,6 +3644,7 @@ export type PeopleUncheckedUpdateWithoutRelationshipsToInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -3337,6 +3654,7 @@ export type PeopleUncheckedUpdateWithoutRelationshipsToInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutMergeRecommendationsLeftInput = {
@@ -3366,6 +3684,7 @@ export type PeopleCreateWithoutMergeRecommendationsLeftInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -3375,6 +3694,7 @@ export type PeopleCreateWithoutMergeRecommendationsLeftInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutMergeRecommendationsLeftInput = {
@@ -3404,6 +3724,7 @@ export type PeopleUncheckedCreateWithoutMergeRecommendationsLeftInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -3413,6 +3734,7 @@ export type PeopleUncheckedCreateWithoutMergeRecommendationsLeftInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutMergeRecommendationsLeftInput = {
@@ -3447,6 +3769,7 @@ export type PeopleCreateWithoutMergeRecommendationsRightInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
@@ -3456,6 +3779,7 @@ export type PeopleCreateWithoutMergeRecommendationsRightInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutLeftPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutMergeRecommendationsRightInput = {
@@ -3485,6 +3809,7 @@ export type PeopleUncheckedCreateWithoutMergeRecommendationsRightInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
@@ -3494,6 +3819,7 @@ export type PeopleUncheckedCreateWithoutMergeRecommendationsRightInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutLeftPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutMergeRecommendationsRightInput = {
@@ -3539,6 +3865,7 @@ export type PeopleUpdateWithoutMergeRecommendationsLeftInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -3548,6 +3875,7 @@ export type PeopleUpdateWithoutMergeRecommendationsLeftInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutMergeRecommendationsLeftInput = {
@@ -3577,6 +3905,7 @@ export type PeopleUncheckedUpdateWithoutMergeRecommendationsLeftInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -3586,6 +3915,7 @@ export type PeopleUncheckedUpdateWithoutMergeRecommendationsLeftInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUpsertWithoutMergeRecommendationsRightInput = {
@@ -3626,6 +3956,7 @@ export type PeopleUpdateWithoutMergeRecommendationsRightInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -3635,9 +3966,186 @@ export type PeopleUpdateWithoutMergeRecommendationsRightInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUpdateManyWithoutLeftPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutMergeRecommendationsRightInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  myself?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasAvatar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  keepFrequencyDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastInteraction?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastInteractionActivityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  phones?: Prisma.PeoplePhoneUncheckedUpdateManyWithoutPersonNestedInput
+  emails?: Prisma.PeopleEmailUncheckedUpdateManyWithoutPersonNestedInput
+  socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
+  addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
+  importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
+  groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
+  tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
+  linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
+  interactionParticipant?: Prisma.InteractionParticipantUncheckedUpdateManyWithoutPersonNestedInput
+  relationshipsFrom?: Prisma.PeopleRelationshipUncheckedUpdateManyWithoutSourcePersonNestedInput
+  relationshipsTo?: Prisma.PeopleRelationshipUncheckedUpdateManyWithoutTargetPersonNestedInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutLeftPersonNestedInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
+  interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
+}
+
+export type PeopleCreateWithoutReminderSentOccurrencesInput = {
+  id?: string
+  firstName: string
+  middleName?: string | null
+  lastName?: string | null
+  headline?: string | null
+  notes?: string | null
+  notesUpdatedAt?: Date | string | null
+  myself?: boolean | null
+  hasAvatar?: boolean
+  avatarUpdatedAt?: Date | string | null
+  language?: string | null
+  timezone?: string | null
+  location?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  keepFrequencyDays?: number | null
+  lastInteraction?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPeopleInput
+  lastInteractionActivity?: Prisma.InteractionCreateNestedOneWithoutPeopleWithLastInteractionInput
+  phones?: Prisma.PeoplePhoneCreateNestedManyWithoutPersonInput
+  emails?: Prisma.PeopleEmailCreateNestedManyWithoutPersonInput
+  socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
+  addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
+  importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
+  tags?: Prisma.PeopleTagCreateNestedManyWithoutPersonInput
+  linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
+  interactionParticipant?: Prisma.InteractionParticipantCreateNestedManyWithoutPersonInput
+  relationshipsFrom?: Prisma.PeopleRelationshipCreateNestedManyWithoutSourcePersonInput
+  relationshipsTo?: Prisma.PeopleRelationshipCreateNestedManyWithoutTargetPersonInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutLeftPersonInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
+  interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
+}
+
+export type PeopleUncheckedCreateWithoutReminderSentOccurrencesInput = {
+  id?: string
+  userId: string
+  firstName: string
+  middleName?: string | null
+  lastName?: string | null
+  headline?: string | null
+  notes?: string | null
+  notesUpdatedAt?: Date | string | null
+  myself?: boolean | null
+  hasAvatar?: boolean
+  avatarUpdatedAt?: Date | string | null
+  language?: string | null
+  timezone?: string | null
+  location?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  keepFrequencyDays?: number | null
+  lastInteraction?: Date | string | null
+  lastInteractionActivityId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  phones?: Prisma.PeoplePhoneUncheckedCreateNestedManyWithoutPersonInput
+  emails?: Prisma.PeopleEmailUncheckedCreateNestedManyWithoutPersonInput
+  socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
+  addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
+  importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
+  tags?: Prisma.PeopleTagUncheckedCreateNestedManyWithoutPersonInput
+  linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
+  interactionParticipant?: Prisma.InteractionParticipantUncheckedCreateNestedManyWithoutPersonInput
+  relationshipsFrom?: Prisma.PeopleRelationshipUncheckedCreateNestedManyWithoutSourcePersonInput
+  relationshipsTo?: Prisma.PeopleRelationshipUncheckedCreateNestedManyWithoutTargetPersonInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutLeftPersonInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
+  interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
+}
+
+export type PeopleCreateOrConnectWithoutReminderSentOccurrencesInput = {
+  where: Prisma.PeopleWhereUniqueInput
+  create: Prisma.XOR<Prisma.PeopleCreateWithoutReminderSentOccurrencesInput, Prisma.PeopleUncheckedCreateWithoutReminderSentOccurrencesInput>
+}
+
+export type PeopleUpsertWithoutReminderSentOccurrencesInput = {
+  update: Prisma.XOR<Prisma.PeopleUpdateWithoutReminderSentOccurrencesInput, Prisma.PeopleUncheckedUpdateWithoutReminderSentOccurrencesInput>
+  create: Prisma.XOR<Prisma.PeopleCreateWithoutReminderSentOccurrencesInput, Prisma.PeopleUncheckedCreateWithoutReminderSentOccurrencesInput>
+  where?: Prisma.PeopleWhereInput
+}
+
+export type PeopleUpdateToOneWithWhereWithoutReminderSentOccurrencesInput = {
+  where?: Prisma.PeopleWhereInput
+  data: Prisma.XOR<Prisma.PeopleUpdateWithoutReminderSentOccurrencesInput, Prisma.PeopleUncheckedUpdateWithoutReminderSentOccurrencesInput>
+}
+
+export type PeopleUpdateWithoutReminderSentOccurrencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  myself?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  hasAvatar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  avatarUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  keepFrequencyDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastInteraction?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPeopleNestedInput
+  lastInteractionActivity?: Prisma.InteractionUpdateOneWithoutPeopleWithLastInteractionNestedInput
+  phones?: Prisma.PeoplePhoneUpdateManyWithoutPersonNestedInput
+  emails?: Prisma.PeopleEmailUpdateManyWithoutPersonNestedInput
+  socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
+  addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
+  importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
+  tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
+  linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
+  interactionParticipant?: Prisma.InteractionParticipantUpdateManyWithoutPersonNestedInput
+  relationshipsFrom?: Prisma.PeopleRelationshipUpdateManyWithoutSourcePersonNestedInput
+  relationshipsTo?: Prisma.PeopleRelationshipUpdateManyWithoutTargetPersonNestedInput
+  mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUpdateManyWithoutLeftPersonNestedInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
+  enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
+  interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
+}
+
+export type PeopleUncheckedUpdateWithoutReminderSentOccurrencesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3671,8 +4179,10 @@ export type PeopleUncheckedUpdateWithoutMergeRecommendationsRightInput = {
   relationshipsFrom?: Prisma.PeopleRelationshipUncheckedUpdateManyWithoutSourcePersonNestedInput
   relationshipsTo?: Prisma.PeopleRelationshipUncheckedUpdateManyWithoutTargetPersonNestedInput
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutLeftPersonNestedInput
+  mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateWithoutTagsInput = {
@@ -3702,6 +4212,7 @@ export type PeopleCreateWithoutTagsInput = {
   socials?: Prisma.PeopleSocialCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinCreateNestedOneWithoutPersonInput
   interactionParticipant?: Prisma.InteractionParticipantCreateNestedManyWithoutPersonInput
@@ -3711,6 +4222,7 @@ export type PeopleCreateWithoutTagsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleUncheckedCreateWithoutTagsInput = {
@@ -3740,6 +4252,7 @@ export type PeopleUncheckedCreateWithoutTagsInput = {
   socials?: Prisma.PeopleSocialUncheckedCreateNestedManyWithoutPersonInput
   addresses?: Prisma.PeopleAddressUncheckedCreateNestedManyWithoutPersonInput
   importantDates?: Prisma.PeopleImportantDateUncheckedCreateNestedManyWithoutPersonInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutPersonInput
   groups?: Prisma.PeopleGroupUncheckedCreateNestedManyWithoutPersonInput
   linkedin?: Prisma.PeopleLinkedinUncheckedCreateNestedOneWithoutPersonInput
   interactionParticipant?: Prisma.InteractionParticipantUncheckedCreateNestedManyWithoutPersonInput
@@ -3749,6 +4262,7 @@ export type PeopleUncheckedCreateWithoutTagsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutRightPersonInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutPersonInput
   interactionsLast?: Prisma.InteractionUncheckedCreateNestedManyWithoutPeopleLastActiveInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedOneWithoutPersonInput
 }
 
 export type PeopleCreateOrConnectWithoutTagsInput = {
@@ -3794,6 +4308,7 @@ export type PeopleUpdateWithoutTagsInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
   interactionParticipant?: Prisma.InteractionParticipantUpdateManyWithoutPersonNestedInput
@@ -3803,6 +4318,7 @@ export type PeopleUpdateWithoutTagsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutTagsInput = {
@@ -3832,6 +4348,7 @@ export type PeopleUncheckedUpdateWithoutTagsInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
   interactionParticipant?: Prisma.InteractionParticipantUncheckedUpdateManyWithoutPersonNestedInput
@@ -3841,6 +4358,7 @@ export type PeopleUncheckedUpdateWithoutTagsInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleCreateManyUserInput = {
@@ -3892,6 +4410,7 @@ export type PeopleUpdateWithoutUserInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -3902,6 +4421,7 @@ export type PeopleUpdateWithoutUserInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutUserInput = {
@@ -3930,6 +4450,7 @@ export type PeopleUncheckedUpdateWithoutUserInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -3940,6 +4461,7 @@ export type PeopleUncheckedUpdateWithoutUserInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateManyWithoutUserInput = {
@@ -4015,6 +4537,7 @@ export type PeopleUpdateWithoutInteractionsLastInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -4024,6 +4547,7 @@ export type PeopleUpdateWithoutInteractionsLastInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUpdateManyWithoutLeftPersonNestedInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutInteractionsLastInput = {
@@ -4053,6 +4577,7 @@ export type PeopleUncheckedUpdateWithoutInteractionsLastInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -4062,6 +4587,7 @@ export type PeopleUncheckedUpdateWithoutInteractionsLastInput = {
   mergeRecommendationsLeft?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutLeftPersonNestedInput
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateManyWithoutInteractionsLastInput = {
@@ -4114,6 +4640,7 @@ export type PeopleUpdateWithoutLastInteractionActivityInput = {
   socials?: Prisma.PeopleSocialUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUpdateOneWithoutPersonNestedInput
@@ -4124,6 +4651,7 @@ export type PeopleUpdateWithoutLastInteractionActivityInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateWithoutLastInteractionActivityInput = {
@@ -4152,6 +4680,7 @@ export type PeopleUncheckedUpdateWithoutLastInteractionActivityInput = {
   socials?: Prisma.PeopleSocialUncheckedUpdateManyWithoutPersonNestedInput
   addresses?: Prisma.PeopleAddressUncheckedUpdateManyWithoutPersonNestedInput
   importantDates?: Prisma.PeopleImportantDateUncheckedUpdateManyWithoutPersonNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutPersonNestedInput
   groups?: Prisma.PeopleGroupUncheckedUpdateManyWithoutPersonNestedInput
   tags?: Prisma.PeopleTagUncheckedUpdateManyWithoutPersonNestedInput
   linkedin?: Prisma.PeopleLinkedinUncheckedUpdateOneWithoutPersonNestedInput
@@ -4162,6 +4691,7 @@ export type PeopleUncheckedUpdateWithoutLastInteractionActivityInput = {
   mergeRecommendationsRight?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutRightPersonNestedInput
   enrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutPersonNestedInput
   interactionsLast?: Prisma.InteractionUncheckedUpdateManyWithoutPeopleLastActiveNestedInput
+  vcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateOneWithoutPersonNestedInput
 }
 
 export type PeopleUncheckedUpdateManyWithoutLastInteractionActivityInput = {
@@ -4198,6 +4728,7 @@ export type PeopleCountOutputType = {
   socials: number
   addresses: number
   importantDates: number
+  reminderSentOccurrences: number
   groups: number
   tags: number
   interactionParticipant: number
@@ -4215,6 +4746,7 @@ export type PeopleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   socials?: boolean | PeopleCountOutputTypeCountSocialsArgs
   addresses?: boolean | PeopleCountOutputTypeCountAddressesArgs
   importantDates?: boolean | PeopleCountOutputTypeCountImportantDatesArgs
+  reminderSentOccurrences?: boolean | PeopleCountOutputTypeCountReminderSentOccurrencesArgs
   groups?: boolean | PeopleCountOutputTypeCountGroupsArgs
   tags?: boolean | PeopleCountOutputTypeCountTagsArgs
   interactionParticipant?: boolean | PeopleCountOutputTypeCountInteractionParticipantArgs
@@ -4269,6 +4801,13 @@ export type PeopleCountOutputTypeCountAddressesArgs<ExtArgs extends runtime.Type
  */
 export type PeopleCountOutputTypeCountImportantDatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PeopleImportantDateWhereInput
+}
+
+/**
+ * PeopleCountOutputType without action
+ */
+export type PeopleCountOutputTypeCountReminderSentOccurrencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReminderSentOccurrenceWhereInput
 }
 
 /**
@@ -4364,6 +4903,7 @@ export type PeopleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   socials?: boolean | Prisma.People$socialsArgs<ExtArgs>
   addresses?: boolean | Prisma.People$addressesArgs<ExtArgs>
   importantDates?: boolean | Prisma.People$importantDatesArgs<ExtArgs>
+  reminderSentOccurrences?: boolean | Prisma.People$reminderSentOccurrencesArgs<ExtArgs>
   groups?: boolean | Prisma.People$groupsArgs<ExtArgs>
   tags?: boolean | Prisma.People$tagsArgs<ExtArgs>
   linkedin?: boolean | Prisma.People$linkedinArgs<ExtArgs>
@@ -4374,6 +4914,7 @@ export type PeopleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   mergeRecommendationsRight?: boolean | Prisma.People$mergeRecommendationsRightArgs<ExtArgs>
   enrichQueue?: boolean | Prisma.People$enrichQueueArgs<ExtArgs>
   interactionsLast?: boolean | Prisma.People$interactionsLastArgs<ExtArgs>
+  vcardExtras?: boolean | Prisma.People$vcardExtrasArgs<ExtArgs>
   _count?: boolean | Prisma.PeopleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["people"]>
 
@@ -4462,6 +5003,7 @@ export type PeopleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   socials?: boolean | Prisma.People$socialsArgs<ExtArgs>
   addresses?: boolean | Prisma.People$addressesArgs<ExtArgs>
   importantDates?: boolean | Prisma.People$importantDatesArgs<ExtArgs>
+  reminderSentOccurrences?: boolean | Prisma.People$reminderSentOccurrencesArgs<ExtArgs>
   groups?: boolean | Prisma.People$groupsArgs<ExtArgs>
   tags?: boolean | Prisma.People$tagsArgs<ExtArgs>
   linkedin?: boolean | Prisma.People$linkedinArgs<ExtArgs>
@@ -4472,6 +5014,7 @@ export type PeopleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   mergeRecommendationsRight?: boolean | Prisma.People$mergeRecommendationsRightArgs<ExtArgs>
   enrichQueue?: boolean | Prisma.People$enrichQueueArgs<ExtArgs>
   interactionsLast?: boolean | Prisma.People$interactionsLastArgs<ExtArgs>
+  vcardExtras?: boolean | Prisma.People$vcardExtrasArgs<ExtArgs>
   _count?: boolean | Prisma.PeopleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PeopleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4493,6 +5036,7 @@ export type $PeoplePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     socials: Prisma.$PeopleSocialPayload<ExtArgs>[]
     addresses: Prisma.$PeopleAddressPayload<ExtArgs>[]
     importantDates: Prisma.$PeopleImportantDatePayload<ExtArgs>[]
+    reminderSentOccurrences: Prisma.$ReminderSentOccurrencePayload<ExtArgs>[]
     groups: Prisma.$PeopleGroupPayload<ExtArgs>[]
     tags: Prisma.$PeopleTagPayload<ExtArgs>[]
     linkedin: Prisma.$PeopleLinkedinPayload<ExtArgs> | null
@@ -4503,6 +5047,7 @@ export type $PeoplePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     mergeRecommendationsRight: Prisma.$PeopleMergeRecommendationPayload<ExtArgs>[]
     enrichQueue: Prisma.$LinkedinEnrichQueuePayload<ExtArgs>[]
     interactionsLast: Prisma.$InteractionPayload<ExtArgs>[]
+    vcardExtras: Prisma.$PeopleVcardExtrasPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4927,6 +5472,7 @@ export interface Prisma__PeopleClient<T, Null = never, ExtArgs extends runtime.T
   socials<T extends Prisma.People$socialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$socialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleSocialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   addresses<T extends Prisma.People$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   importantDates<T extends Prisma.People$importantDatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$importantDatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleImportantDatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reminderSentOccurrences<T extends Prisma.People$reminderSentOccurrencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$reminderSentOccurrencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderSentOccurrencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   groups<T extends Prisma.People$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tags<T extends Prisma.People$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   linkedin<T extends Prisma.People$linkedinArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$linkedinArgs<ExtArgs>>): Prisma.Prisma__PeopleLinkedinClient<runtime.Types.Result.GetResult<Prisma.$PeopleLinkedinPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -4937,6 +5483,7 @@ export interface Prisma__PeopleClient<T, Null = never, ExtArgs extends runtime.T
   mergeRecommendationsRight<T extends Prisma.People$mergeRecommendationsRightArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$mergeRecommendationsRightArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleMergeRecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enrichQueue<T extends Prisma.People$enrichQueueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$enrichQueueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedinEnrichQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   interactionsLast<T extends Prisma.People$interactionsLastArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$interactionsLastArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InteractionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  vcardExtras<T extends Prisma.People$vcardExtrasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.People$vcardExtrasArgs<ExtArgs>>): Prisma.Prisma__PeopleVcardExtrasClient<runtime.Types.Result.GetResult<Prisma.$PeopleVcardExtrasPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5527,6 +6074,30 @@ export type People$importantDatesArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * People.reminderSentOccurrences
+ */
+export type People$reminderSentOccurrencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReminderSentOccurrence
+   */
+  select?: Prisma.ReminderSentOccurrenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReminderSentOccurrence
+   */
+  omit?: Prisma.ReminderSentOccurrenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderSentOccurrenceInclude<ExtArgs> | null
+  where?: Prisma.ReminderSentOccurrenceWhereInput
+  orderBy?: Prisma.ReminderSentOccurrenceOrderByWithRelationInput | Prisma.ReminderSentOccurrenceOrderByWithRelationInput[]
+  cursor?: Prisma.ReminderSentOccurrenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReminderSentOccurrenceScalarFieldEnum | Prisma.ReminderSentOccurrenceScalarFieldEnum[]
+}
+
+/**
  * People.groups
  */
 export type People$groupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5759,6 +6330,25 @@ export type People$interactionsLastArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.InteractionScalarFieldEnum | Prisma.InteractionScalarFieldEnum[]
+}
+
+/**
+ * People.vcardExtras
+ */
+export type People$vcardExtrasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PeopleVcardExtras
+   */
+  select?: Prisma.PeopleVcardExtrasSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PeopleVcardExtras
+   */
+  omit?: Prisma.PeopleVcardExtrasOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PeopleVcardExtrasInclude<ExtArgs> | null
+  where?: Prisma.PeopleVcardExtrasWhereInput
 }
 
 /**

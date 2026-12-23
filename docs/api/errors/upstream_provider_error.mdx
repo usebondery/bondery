@@ -1,0 +1,44 @@
+---
+title: upstream_provider_error
+description: The API returned 502 because a call to an outside provider, such as Stripe or Anthropic, failed. Retry with backoff, then check that provider's keys.
+last_updated: 2026-12-05
+---
+
+## When this happens
+
+A call Bondery makes to an outside provider failed, and no route translated the failure into a
+more specific code. Common causes:
+
+- The operator key for that provider is missing, wrong, or still an example placeholder.
+- The provider is down or rate limiting the deployment.
+- The network between the API and the provider failed.
+
+## What your integration should do
+
+Retry with backoff. A 502 is never about your session or your permissions, so do not sign the
+user out and do not ask them to log in again. If the status persists, read `/health` for the
+provider's configured flag and check the operator keys for that provider.
+
+## What end users should see
+
+Show temporary outage copy (`common.errors.api.upstream_provider_error`). Keep the user where
+they are.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `service_unavailable_error` |
+| **HTTP status** | 502 |
+| **code** | `upstream_provider_error` |
+| **doc_url** | `/docs/api/errors/upstream_provider_error` |
+
+The `message` field never names the provider or repeats the provider's own message, so a failed
+call leaks no deployment configuration. The API `message` field is for developers debugging in
+logs. Product UI must key off `code`. `agent_message` states the same failure plus how to fix
+the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/platform/errors/upstream-provider.ts`
+- `apps/api/src/lib/platform/errors/map-to-response.ts`

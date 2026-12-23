@@ -14,7 +14,7 @@ import { writeFormattedJson } from "./write-formatted-json.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const RECORD = join(root, "scripts/pkg/live-extension-version.json");
-const PRODUCTION_RE = /^\d+\.\d+\.\d+$/;
+const PRODUCTION_RE = /^\d+\.\d+\.\d+$/u;
 
 function main() {
   const version = process.argv[2]?.trim() ?? "";

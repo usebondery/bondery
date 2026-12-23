@@ -8,7 +8,7 @@ import {
   markTrialEndingEmailSent,
 } from "../subscription.js";
 
-const UUID_PATTERN = /^[0-9a-f-]{36}$/i;
+const UUID_PATTERN = /^[0-9a-f-]{36}$/iu;
 
 async function resolveUserEmail(userId: string): Promise<string | null> {
   const user = await prisma.user.findUnique({
@@ -45,6 +45,14 @@ export async function handleTrialWillEnd(
   if (!email) {
     const { getStripeClient } = await import("../stripe.js");
     const stripe = getStripeClient();
+
+    // The webhook route is gated on `billing`, so this is the boot wiring disagreeing with the
+    // snapshot. Throwing keeps the event retryable: a restart with the keys in place sends the
+    // email, and swallowing it here would lose the trial notice for good.
+    if (!stripe) {
+      throw new Error("Stripe is not configured on this deployment");
+    }
+
     const customerId =
       typeof subscription.customer === "string" ? subscription.customer : subscription.customer.id;
     const customer = await stripe.customers.retrieve(customerId);

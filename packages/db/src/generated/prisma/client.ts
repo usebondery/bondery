@@ -100,6 +100,44 @@ export type BridgeRun = Prisma.BridgeRunModel
  */
 export type BridgeRunItem = Prisma.BridgeRunItemModel
 /**
+ * Model CarddavAddressBook
+ * One row per user. Holds the sync-token state and the reconciler watermark. Locking this row
+ * serializes every revision write.
+ */
+export type CarddavAddressBook = Prisma.CarddavAddressBookModel
+/**
+ * Model CarddavCard
+ * One row per card, live or tombstone. Person cards hold the version-neutral projection. Opaque
+ * cards (group vCards from a device) hold the vCard exactly as the device sent it.
+ */
+export type CarddavCard = Prisma.CarddavCardModel
+/**
+ * Model CarddavCardVersion
+ * Older projections of a card, kept as merge bases for conflict resolution. A device PUT names
+ * the ETag it last saw, and this table answers what that version held.
+ */
+export type CarddavCardVersion = Prisma.CarddavCardVersionModel
+/**
+ * Model CarddavDevice
+ * One row per connected device. A device and its Better Auth key (`apikey`, config `carddav`)
+ * live and die together.
+ */
+export type CarddavDevice = Prisma.CarddavDeviceModel
+/**
+ * Model CarddavDeviceWrite
+ * One row per device create, edit or delete. The mass-change guard counts the rows of the last
+ * window. The table lives in Postgres, not Redis, so the guard cannot fail open. The nightly job
+ * deletes rows older than a day.
+ */
+export type CarddavDeviceWrite = Prisma.CarddavDeviceWriteModel
+/**
+ * Model PeopleVcardExtras
+ * vCard properties that Bondery does not map, kept so a device round trip loses nothing. A
+ * separate table keeps this blob out of the mobile `row_data` payload. The extras belong to the
+ * person, so a full disconnect keeps them and a person delete removes them.
+ */
+export type PeopleVcardExtras = Prisma.PeopleVcardExtrasModel
+/**
  * Model Group
  * 
  */
@@ -255,8 +293,16 @@ export type PendingSubscription = Prisma.PendingSubscriptionModel
  */
 export type StripeWebhookEvent = Prisma.StripeWebhookEventModel
 /**
+ * Model ReminderSentOccurrence
+ * One row per important-date occurrence that a reminder email covered. Written after the send.
+ * The key holds person and type, not the important-date row id, so a replaced date list does not
+ * send the same occurrence again.
+ */
+export type ReminderSentOccurrence = Prisma.ReminderSentOccurrenceModel
+/**
  * Model ReminderDispatchLog
- * 
+ * No longer read or written. `reminder_sent_occurrences` replaces it. The table stays until a
+ * release after the one that stopped writing it, so a rollback still works (docs/adr/0043).
  */
 export type ReminderDispatchLog = Prisma.ReminderDispatchLogModel
 /**

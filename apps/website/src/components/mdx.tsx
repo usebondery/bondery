@@ -4,6 +4,7 @@ import { OpenAPIPage } from "@/components/api-page";
 import { ChangelogIndex } from "@/components/changelog-index";
 import { ApiErrorsIndex } from "@/components/docs/api-errors-index";
 import { BonderyRepo } from "@/components/docs/bondery-repo";
+import { ClaudeConnector } from "@/components/docs/claude-connector";
 import { DocsAccordion, DocsAccordions } from "@/components/docs/DocsAccordion";
 import { DocsCallout } from "@/components/docs/DocsCallout";
 import { DocsCard, DocsCards } from "@/components/docs/DocsCards";
@@ -51,6 +52,7 @@ function getMDXComponents(components?: MDXComponents): MDXComponents {
     Card: DocsCard,
     Cards: DocsCards,
     ChangelogIndex,
+    ClaudeConnector,
     File: DocsFile,
     Files: DocsFiles,
     Folder: DocsFolder,

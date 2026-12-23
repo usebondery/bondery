@@ -1,9 +1,9 @@
-import { API_SECRET_ENTRIES } from "./manifest-entries-api-secrets.js";
-import { AUTH_ENTRIES } from "./manifest-entries-auth.js";
-import { PUBLIC_DATABASE_ENTRIES } from "./manifest-entries-public-database.js";
-import { RUNTIME_ENTRIES } from "./manifest-entries-runtime.js";
-import { STORAGE_ENTRIES } from "./manifest-entries-storage.js";
-import type { EnvVarDef } from "./manifest-types.js";
+import { API_SECRET_ENTRIES } from "#env/manifest-entries-api-secrets.js";
+import { AUTH_ENTRIES } from "#env/manifest-entries-auth.js";
+import { PUBLIC_DATABASE_ENTRIES } from "#env/manifest-entries-public-database.js";
+import { RUNTIME_ENTRIES } from "#env/manifest-entries-runtime.js";
+import { STORAGE_ENTRIES } from "#env/manifest-entries-storage.js";
+import type { EnvVarDef } from "#env/manifest-types.js";
 
 /**
  * Every environment variable Bondery reads, in generated-file order.

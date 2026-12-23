@@ -3,9 +3,9 @@ import { describe, it } from "node:test";
 
 import { DATABASE_TLS_MODULE, findDbConnectionViolations } from "../../scripts/db-connections.ts";
 
-const PGCONNECTIONCONFIG_PATTERN = /pgConnectionConfig/;
-const PRISMACLIURL_PATTERN = /prismaCliUrl/;
-const IGNORES_PATTERN = /ignores/;
+const PGCONNECTIONCONFIG_PATTERN = /pgConnectionConfig/u;
+const PRISMACLIURL_PATTERN = /prismaCliUrl/u;
+const IGNORES_PATTERN = /ignores/u;
 
 const PG_IMPORT = 'import { Pool, Client } from "pg";\n';
 
@@ -54,6 +54,7 @@ describe("check-db-connections rules", () => {
 
   it("rejects libpq TLS parameters that Prisma ignores silently", () => {
     const source =
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: the text is a fixture that must contain a literal ${...}.
       "const url = `${base}?sslmode=verify-full&sslrootcert=/ca.crt`;\nexport default defineConfig({ datasource: { url: prismaCliUrl(url) } });";
     assert.match(
       findDbConnectionViolations(source, "packages/db/prisma.config.ts")[0]?.message ?? "",

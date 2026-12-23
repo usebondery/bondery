@@ -1,6 +1,6 @@
 import type { PrismaClient } from "@bondery/db";
 import { normalizePhoneParts } from "@bondery/helpers/phone";
-import type { EmailEntry, PhoneEntry } from "@bondery/schemas";
+import type { ChannelType, EmailEntry, PhoneEntry, PhoneType } from "@bondery/schemas";
 import type { ContactWithId } from "../data/select-fragments.js";
 
 type PersonChannelRows = {
@@ -8,8 +8,14 @@ type PersonChannelRows = {
   emails: EmailEntry[];
 };
 
-function normalizeContactType(value: unknown): "home" | "work" {
+/** Email types: anything other than "work" falls back to "home". */
+export function normalizeContactType(value: unknown): ChannelType {
   return value === "work" ? "work" : "home";
+}
+
+/** Phone types: unknown values fall back to "home", matching the email fallback. */
+export function normalizePhoneType(value: unknown): PhoneType {
+  return value === "mobile" || value === "work" ? value : "home";
 }
 
 /**
@@ -50,7 +56,7 @@ export function parsePhoneEntries(
     return {
       preferred: (item as Record<string, unknown>)["preferred"] === true,
       prefix: normalized.prefix,
-      type: normalizeContactType((item as Record<string, unknown>)["type"]),
+      type: normalizePhoneType((item as Record<string, unknown>)["type"]),
       value: normalized.value,
     };
   });
@@ -123,7 +129,7 @@ export async function attachContactChannels<T extends ContactWithId>(
     bucket.phones.push({
       preferred: row.preferred,
       prefix: row.prefix,
-      type: normalizeContactType(row.type),
+      type: normalizePhoneType(row.type),
       value: row.value,
     });
   }
@@ -157,6 +163,7 @@ export async function replaceContactPhones(
   personId: string,
   phones: PhoneEntry[],
 ): Promise<void> {
+  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
   await db.peoplePhone.deleteMany({
     where: { personId, userId },
   });
@@ -165,6 +172,7 @@ export async function replaceContactPhones(
     return;
   }
 
+  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
   await db.peoplePhone.createMany({
     data: phones.map((phone, index) => ({
       personId,
@@ -185,6 +193,7 @@ export async function replaceContactEmails(
   personId: string,
   emails: EmailEntry[],
 ): Promise<void> {
+  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
   await db.peopleEmail.deleteMany({
     where: { personId, userId },
   });
@@ -193,6 +202,7 @@ export async function replaceContactEmails(
     return;
   }
 
+  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
   await db.peopleEmail.createMany({
     data: emails.map((email, index) => ({
       personId,

@@ -1,11 +1,10 @@
 "use client";
 
 import { PersonChip } from "@bondery/mantine-next";
-import visuals from "@bondery/translations/locales/en/platform/website/WebsiteLandingVisuals.json" with {
-  type: "json",
-};
 import { Box, Group, Paper, Stack, Text, Timeline } from "@mantine/core";
 import type { CSSProperties } from "react";
+import { useMemo } from "react";
+import { useWebsiteLandingVisualsTranslations } from "@/lib/i18n/generated/hooks";
 import { Reveal } from "./Reveal";
 import { SAMPLE_PEOPLE, type SamplePersonId } from "./sample-people";
 
@@ -36,30 +35,6 @@ type TimelineEntry = {
   people: readonly SamplePersonId[];
   title: string;
 };
-
-const ENTRIES: readonly TimelineEntry[] = [
-  {
-    date: visuals.Timeline.Coffee.Date,
-    note: visuals.Timeline.Coffee.Note,
-    people: ["ada"],
-    title: visuals.Timeline.Coffee.Title,
-    type: { color: "orange", emoji: "☕" }, // Coffee
-  },
-  {
-    date: visuals.Timeline.Call.Date,
-    note: visuals.Timeline.Call.Note,
-    people: ["alan"],
-    title: visuals.Timeline.Call.Title,
-    type: { color: "blue", emoji: "📞" }, // Call
-  },
-  {
-    date: visuals.Timeline.Party.Date,
-    note: visuals.Timeline.Party.Note,
-    people: ["grace", "margaret"],
-    title: visuals.Timeline.Party.Title,
-    type: { color: "pink", emoji: "🎉" }, // Party/Social
-  },
-];
 
 function toPreview(id: SamplePersonId) {
   const { name, photo } = SAMPLE_PEOPLE[id];
@@ -124,10 +99,39 @@ function TimelineCard({ entry }: { entry: TimelineEntry }) {
 
 /** A contact's interaction history, as the webapp's timeline shows it. */
 export function TimelineVisual() {
+  const t = useWebsiteLandingVisualsTranslations("Timeline");
+
+  const entries = useMemo(
+    (): readonly TimelineEntry[] => [
+      {
+        date: t("Coffee.Date"),
+        note: t("Coffee.Note"),
+        people: ["ada"],
+        title: t("Coffee.Title"),
+        type: { color: "orange", emoji: "☕" },
+      },
+      {
+        date: t("Call.Date"),
+        note: t("Call.Note"),
+        people: ["alan"],
+        title: t("Call.Title"),
+        type: { color: "blue", emoji: "📞" },
+      },
+      {
+        date: t("Party.Date"),
+        note: t("Party.Note"),
+        people: ["grace", "margaret"],
+        title: t("Party.Title"),
+        type: { color: "pink", emoji: "🎉" },
+      },
+    ],
+    [t],
+  );
+
   return (
     <div className="w-full max-w-sm">
-      <Timeline active={ENTRIES.length} bulletSize={12} lineWidth={2} style={TIMELINE_LINE_VARS}>
-        {ENTRIES.map((entry, index) => (
+      <Timeline active={entries.length} bulletSize={12} lineWidth={2} style={TIMELINE_LINE_VARS}>
+        {entries.map((entry, index) => (
           <Timeline.Item key={entry.title}>
             <Reveal delay={index * 0.12}>
               <TimelineCard entry={entry} />

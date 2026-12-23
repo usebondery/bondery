@@ -14,7 +14,7 @@ export {
   chatToolKindSchema,
   chatTurnIntentSchema,
   updateChatSessionBodySchema,
-} from "./schema.js";
+} from "#entities/chat/schema.js";
 export type {
   ChatMessage,
   ChatMessageContent,
@@ -29,4 +29,4 @@ export type {
   ChatToolActivity,
   ChatToolKind,
   ChatTurnIntent,
-} from "./types.js";
+} from "#entities/chat/types.js";

@@ -4,6 +4,8 @@ export type {
   SocialInputRerouteReason,
 } from "#socials/analyze-social-input.js";
 export { analyzeSocialFieldInput } from "#socials/analyze-social-input.js";
+export type { WebPageFields } from "#socials/apply-web-page.js";
+export { applyWebPage } from "#socials/apply-web-page.js";
 export type { CanonicalSocialHandleOptions } from "#socials/canonical.js";
 export { canonicalSocialHandle } from "#socials/canonical.js";
 export type { CanonicalSocialFixture } from "#socials/canonical-fixtures.js";

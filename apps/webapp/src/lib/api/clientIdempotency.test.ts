@@ -97,6 +97,18 @@ describe("clientApiJson idempotency", () => {
     assert.equal(calls[2]?.key, null);
   });
 
+  it("sends no key and never retries when idempotency is off", async () => {
+    const calls = stubFetch(() => jsonResponse(503, errorBody("service_unavailable")));
+
+    await assert.rejects(
+      clientApiJson("/secrets", { body: '{"name":"a"}', method: "POST" }, { idempotency: false }),
+      ApiError,
+    );
+
+    assert.equal(calls.length, 1, "a secret-returning POST is never replayed");
+    assert.equal(calls[0]?.key, null);
+  });
+
   it("keeps a caller-supplied key", async () => {
     const calls = stubFetch(() => jsonResponse(200, { ok: true }));
 

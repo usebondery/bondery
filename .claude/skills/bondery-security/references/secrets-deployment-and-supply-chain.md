@@ -208,21 +208,46 @@ Singleton enforcement: `check-redis-singleton.ts`.
 
 ## Supply chain
 
-| Mechanism                | Present?                                              |
-| ------------------------ | ----------------------------------------------------- |
-| Biome lint in CI         | Yes (`.github/workflows/verify.yml`)                  |
-| Lefthook                 | Yes                                                   |
-| Route security scripts   | Yes (`check-route-security`, `check-no-route-writes`) |
-| OpenAPI lint             | Yes (`check:openapi`)                                 |
-| Compose policy lint      | Yes (`check-compose.mjs`)                             |
-| Dependabot               | **No**                                                |
-| CodeQL / Snyk / Trivy    | **No**                                                |
-| `pnpm audit` in CI       | **No**                                                |
-| Container image scanning | **No**                                                |
+| Mechanism                          | Present?                                                                     |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| Biome lint in CI                   | Yes (`.github/workflows/verify.yml`)                                         |
+| Lefthook                           | Yes                                                                          |
+| Route security scripts             | Yes (`check-route-security`, `check-no-route-writes`)                        |
+| OpenAPI lint                       | Yes (`check:openapi`)                                                        |
+| Compose policy lint                | Yes (`check-compose.mjs`)                                                    |
+| Secret scanning + push protection  | Yes — repo setting, managed via `repo-settings.json` `security_and_analysis` |
+| Dependabot security updates        | Yes — security only, grouped (`.github/dependabot.yml`)                      |
+| CodeQL                             | Yes — weekly SARIF → code scanning (`codeql.yml`)                            |
+| Semgrep                            | Yes — PR gate on new findings + weekly SARIF (`semgrep.yml`)                 |
+| Trivy                              | Yes — weekly fs scan → SARIF (`trivy.yml`); built-image scan is a follow-up  |
+| `pnpm audit` in CI                 | **No**                                                                       |
+| `actions/dependency-review-action` | **No**                                                                       |
 
 **Guidance:** evaluate `pnpm audit` findings by exploitability — do not blindly `pnpm audit fix`. Lock files committed; CI uses `pnpm install --frozen-lockfile`.
 
-**Review trigger:** add Dependabot and/or `pnpm audit` CI job; container scanning in release workflows.
+## CI/CD security architecture
+
+Layered scanning — each tool covers a different layer; all SARIF lands in **Security → Code scanning alerts** (categories `trivy`, `semgrep`, CodeQL default):
+
+| Layer                  | Tool                                                    | Trigger                                    | Scope                                                         | Failure mode                                         |
+| ---------------------- | ------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------- |
+| Repo settings          | `security_and_analysis` in `.github/repo-settings.json` | applied by `pnpm run github:repo-settings` | secret scanning, push protection, Dependabot security updates | n/a — keep enabled                                   |
+| Dependency CVEs        | Dependabot                                              | continuous                                 | security updates only                                         | opens grouped PRs — **never merge them** (see below) |
+| Code (deep)            | CodeQL `codeql.yml`                                     | weekly Mon 04:41 UTC + dispatch            | whole repo, JS/TS `build-mode: none`                          | alerts only, never blocks                            |
+| Code (PR gate)         | Semgrep `semgrep.yml` `pr-gate`                         | every PR, parallel to `verify`             | `--baseline-commit` = findings introduced by the diff         | **fails the check**                                  |
+| Code (deep)            | Semgrep `semgrep.yml` `weekly-scan`                     | weekly Wed 04:53 UTC + dispatch            | whole repo `p/default`                                        | alerts only                                          |
+| Filesystem/images prep | Trivy `trivy.yml`                                       | weekly Tue 04:47 UTC + dispatch            | `fs` scan: lockfile deps, Dockerfile misconfig, secrets       | alerts only                                          |
+
+**Why this split (decisions, do not re-litigate without reason):**
+
+- **Semgrep owns the PR gate, CodeQL does not run on PRs.** Semgrep's `--baseline-commit` reports only diff-introduced findings; CodeQL always analyzes the whole repo (dataflow needs cross-file context) and is too slow per-PR.
+- **CodeQL stays weekly** for deep whole-repo analysis and to pick up new query packs against unchanged code. Switch to `security-extended` queries once the alert baseline is clean.
+- **Dependabot version updates are disabled on purpose** (`open-pull-requests-limit: 0` per ecosystem in `dependabot.yml`). Routine upgrades belong to the `package-updater` agent. Security updates are grouped via `groups: applies-to: security-updates` — this overrides the repo-level "Grouped security updates" UI toggle, which has **no REST API** and cannot be managed by `repo-settings.json`.
+- **Dependabot PRs are an intake queue, not merge targets.** `package-updater` workflow Step 2S: apply bumps locally, verify, ship one `deps(security)` PR, close Dependabot PRs as superseded. Merging feeds the RC flow and stays manual.
+- **SARIF categories** (`trivy`, `semgrep`) keep alert sources distinguishable in the Security tab.
+- **Trivy `fs` does not see inside built images** — base-image OS package CVEs need the stage-images artifacts; tracked as follow-up work.
+
+**Pending:** triage existing CodeQL/Semgrep/Trivy alerts to zero, then add `semgrep/pr-gate` to required status checks in `.github/rulesets/protect-main.json`. Tracked in Plane MAIN-422.
 
 ## CI security gates
 

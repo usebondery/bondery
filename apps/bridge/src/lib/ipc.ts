@@ -1,13 +1,13 @@
-import {
-  type AppInfo,
-  type BridgeStatus,
-  commands,
-  type SignedIn,
-  type WelcomeView,
-  type WindowSnapshot,
-} from "./bindings";
+import type { AppInfo, BridgeStatus, SignedIn, WelcomeView, WindowSnapshot } from "./bindings";
+import { commands } from "./bindings";
 
-export type { AppInfo, BridgeStatus, SignedIn, WelcomeView, WindowSnapshot };
+export type {
+  AppInfo,
+  BridgeStatus,
+  SignedIn,
+  WelcomeView,
+  WindowSnapshot,
+} from "./bindings";
 
 export function getAppInfo(): Promise<AppInfo> {
   return commands.appInfo();

@@ -31,14 +31,19 @@ jobs:
           node scripts/check/biome-step-summary.mjs "${RUNNER_TEMP}/biome-report.json"
           exit "$status"
 
+      # tsc cannot see a missing subpath export: every `types` condition points at src/, so the
+      # package type-checks and Node fails to resolve dist/ when the API boots.
+      - name: Check package exports match the source tree
+        run: pnpm run check:package-exports
+
       - name: Check package imports
         run: pnpm run check:package-imports
 
       - name: Check every tsconfig extends a TypeScript preset
         run: pnpm run check:tsconfig-extends
 
-      - name: Check injected packages stay free of generated files
-        run: pnpm run check:injected-packages
+      - name: Check CI and Docker builds use the Turbo remote cache
+        run: pnpm run check:ci-turbo
 
       - name: Check security headers come from the shared CSP builder
         run: pnpm run check:security-headers
@@ -99,12 +104,14 @@ jobs:
           pnpm run env:check || status=1
           pnpm run check:versions || status=1
           pnpm run check:llm-plugins || status=1
+          pnpm run check:feature-registry || status=1
           exit "$status"
 
   openapi:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -113,14 +120,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
       - name: Build API workspace deps for OpenAPI checks
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: OpenAPI and docs checks
         run: |
@@ -133,6 +137,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -141,14 +146,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
       - name: Build API workspace deps for schema contracts
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Schema contracts and API error checks
         run: |
@@ -195,6 +197,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -203,17 +206,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
-      - name: Build API workspace deps for typecheck
+      - name: Build API workspace deps for typecheck (includes helpers for root scripts)
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
-
-      - name: Build helpers for root scripts
-        run: pnpm --filter @bondery/helpers run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Typecheck
         run: pnpm run check:types
@@ -222,6 +219,22 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
+    # Only the reminder tests use this database. The other steps run without one.
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bondery_test
+        ports:
+          - 5432:5432
+        # TCP, not the socket: the temporary server of the image init listens on the socket only.
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -230,17 +243,11 @@ jobs:
       - uses: ./.github/actions/shared/setup-pnpm
 
       - uses: ./.github/actions/shared/turbo-remote-cache
-        with:
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
 
-      - name: Build API workspace deps for tests
+      - name: Build API workspace deps for tests (includes helpers for root scripts)
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm -r --filter "api^..." run build
-
-      - name: Build helpers for root scripts
-        run: pnpm --filter @bondery/helpers run build
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Set up Docker Compose
         uses: docker/setup-compose-action@v2
@@ -272,6 +279,44 @@ jobs:
       - name: API sync unit tests
         run: pnpm run test:api:sync
 
+      # The reminder emails, from the hourly sweep through pg-boss to the sent log. A wrong date
+      # rule sends nothing and raises no error, so only a test against real Postgres sees it.
+      - name: Important-date reminder tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bondery_test
+          DATABASE_SSL_MODE: disable
+        run: |
+          pnpm --filter @bondery/db exec prisma migrate deploy
+          pnpm --filter @bondery/db exec tsx scripts/apply-sql-functions.ts
+          pnpm run test:api:reminders
+
+      # Every feature route sits behind a gate, and a bare self-host deployment boots and refuses
+      # feature routes cleanly. Neither needs Postgres: the app builds with no database. The wider
+      # `test:api` suite is not run in CI, so these four files get their own step.
+      - name: API feature availability tests
+        run: pnpm run test:api:features
+
+      # The CardDAV vCard writer and parser. A round-trip regression loses device data silently.
+      - name: vCard package tests
+        run: pnpm run test:vcard
+
+      # Charset decoding and name repair for contact files. A wrong decode turns names into
+      # replacement characters, and no type check sees it.
+      - name: Helpers package tests
+        run: pnpm run test:helpers
+
+      # Which file types each import source accepts, and the dropzone map built from them.
+      - name: Webapp import source tests
+        run: pnpm run test:webapp:imports
+
+      # The Home card must show the next occurrence, not the stored year.
+      - name: Webapp reminder card tests
+        run: pnpm run test:webapp:reminders
+
+      # Pure logic behind PlatformTabs and CopyableInput. The tab guess must not change the server render.
+      - name: Mantine package tests
+        run: pnpm run test:mantine-next
+
       # Assert the CSP and CORS headers the proxies emit. A wrong `config`
       # export name or a drifted allowlist produces no error and no header, so
       # these run on every pull request. They need the built `@bondery/helpers`.
@@ -290,12 +335,33 @@ jobs:
       - name: Website message formatter tests
         run: pnpm --filter website run test:i18n
 
+      # Every name in docs frontmatter and meta.json must be in the icon allow-list. An unknown
+      # name throws at render, so the docs page answers 500 on request and no build sees it.
+      - name: Website docs icon tests
+        run: pnpm --filter website run test:docs-icons
+
+      # Only the pages under src/app/[lng] may count as localized. The i18n proxy rewrites a
+      # localized path under /[lng], so any other route that counted would answer 404.
+      - name: Website localized-path tests
+        run: pnpm --filter website run test:localized-paths
+
+      # The theme preference lives in the host-only bondery-theme cookie. The server reads it for the
+      # first paint, so its name, values and parsing must not drift between server and browser.
+      - name: Website theme cookie tests
+        run: pnpm --filter website run test:theme
+
+      # Every character of every OG image string, in every locale, must have a glyph in the bundled
+      # fonts. Takumi draws an empty box for a missing glyph and nothing fails.
+      - name: Website OG font coverage tests
+        run: pnpm --filter website run test:og-fonts
+
   website-docker-build:
     needs: [ lint, types, contracts ]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -337,8 +403,6 @@ jobs:
           build_args: |
             BONDERY_INFRA_GIT_SHA=${{ github.sha }}
             BONDERY_INFRA_VERSION=verify
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
           cache_scope: website
 
   api-docker-build:
@@ -347,6 +411,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -386,8 +451,6 @@ jobs:
           build_args: |
             BONDERY_INFRA_GIT_SHA=${{ github.sha }}
             BONDERY_INFRA_VERSION=verify
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
           cache_scope: api
 
   webapp-docker-build:
@@ -396,6 +459,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -435,6 +499,4 @@ jobs:
           build_args: |
             BONDERY_INFRA_GIT_SHA=${{ github.sha }}
             BONDERY_INFRA_VERSION=verify
-          turbo_token: ${{ secrets.BONDERY_OPS_TURBO_TOKEN }}
-          turbo_team: ${{ vars.BONDERY_OPS_TURBO_TEAM }}
           cache_scope: webapp

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Apply repository settings from .github/repo-settings.json via the GitHub API.
+# Covers merge/PR settings plus security_and_analysis (secret scanning, push
+# protection, Dependabot security updates). Code scanning setup is NOT a repo
+# field — it is managed by .github/workflows/codeql.yml.
 #
 # Usage:
 #   pnpm run github:repo-settings
@@ -73,7 +76,8 @@ main() {
     allow_update_branch,
     delete_branch_on_merge,
     squash_merge_commit_title,
-    squash_merge_commit_message
+    squash_merge_commit_message,
+    security_and_analysis
   }'
   echo
   echo "Done."

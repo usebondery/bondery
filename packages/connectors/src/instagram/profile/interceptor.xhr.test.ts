@@ -1,12 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  createFakeWindow,
+  OTHER_URL,
+  silentLog,
+  TARGET_URL,
+} from "#instagram/profile/__fixtures__/fakeWindow.js";
+import { FULL_RESPONSE } from "#instagram/profile/__fixtures__/profileQuery.js";
+import {
   type InterceptableWindow,
   installInstagramNetworkInterceptor,
 } from "#instagram/profile/interceptor.js";
 import type { NetworkMetaPayload } from "#instagram/profile/networkMeta.js";
-import { createFakeWindow, OTHER_URL, silentLog, TARGET_URL } from "./__fixtures__/fakeWindow.js";
-import { FULL_RESPONSE } from "./__fixtures__/profileQuery.js";
 
 /** A minimal `XMLHttpRequest`. `respond` ends the request: it fires `onload` and the load listeners. */
 class FakeXhr {

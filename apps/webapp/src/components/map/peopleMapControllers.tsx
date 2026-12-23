@@ -1,7 +1,7 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync for React Compiler
 "use client";
 
-import { ActionIconButton } from "@bondery/mantine-next";
+import { ActionIconButton, ActionIconLink } from "@bondery/mantine-next";
 import { ActionIcon, Group, Loader, Paper, Text, Tooltip } from "@mantine/core";
 import { IconCopyright, IconCurrentLocation, IconMinus, IconPlus } from "@tabler/icons-react";
 import { type MapRef, useMap } from "@vis.gl/react-maplibre";
@@ -122,10 +122,10 @@ export function MapAttributionControl() {
 
   return (
     <Tooltip label={t("AttributionTooltip")}>
-      <ActionIcon
-        aria-label={t("AttributionLabel")}
-        component="a"
+      <ActionIconLink
+        ariaLabel={t("AttributionLabel")}
         href={OSM_COPYRIGHT_URL}
+        icon={<IconCopyright />}
         rel="noreferrer"
         size="lg"
         style={{
@@ -137,9 +137,7 @@ export function MapAttributionControl() {
         }}
         target="_blank"
         variant="default"
-      >
-        <IconCopyright />
-      </ActionIcon>
+      />
     </Tooltip>
   );
 }

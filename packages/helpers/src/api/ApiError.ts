@@ -1,6 +1,15 @@
 import type { ApiErrorType } from "@bondery/schemas/errors";
 import { isApiErrorCode } from "@bondery/schemas/errors";
-import type { ApiErrorTranslateFn } from "./types.js";
+import type { ApiErrorTranslateFn } from "#api/types.js";
+
+/**
+ * Codes that mean a Bondery session ended.
+ *
+ * Status alone is not enough. An outside provider can answer a Bondery request with its own 401,
+ * and a client that reads every 401 as its own session ending signs the user out over a failure
+ * they did not cause (GitHub issue #182). Only these codes end a session.
+ */
+const SESSION_EXPIRED_CODES = new Set(["auth_required"]);
 
 export class ApiError extends Error {
   readonly status: number;
@@ -57,4 +66,14 @@ export function isApiError(error: unknown): error is ApiError {
 
 export function isUnauthorizedApiError(error: unknown): boolean {
   return isApiError(error) && error.status === 401;
+}
+
+/** True when an error body code reports an ended Bondery session. */
+export function isSessionExpiredErrorCode(code: string | null | undefined): boolean {
+  return typeof code === "string" && SESSION_EXPIRED_CODES.has(code);
+}
+
+/** True when a thrown transport error reports an ended Bondery session. */
+export function isSessionExpiredApiError(error: unknown): boolean {
+  return isApiError(error) && error.status === 401 && isSessionExpiredErrorCode(error.code);
 }

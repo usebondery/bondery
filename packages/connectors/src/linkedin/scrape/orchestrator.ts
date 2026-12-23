@@ -86,7 +86,7 @@ function guardTransport(net: VoyagerTransport, state: GuardState): VoyagerTransp
 }
 
 /** Only an aborted request or a failed `fetch` counts as a network error. Anything else is a bug. */
-const NETWORK_MESSAGE_RE = /fetch|network/i;
+const NETWORK_MESSAGE_RE = /fetch|network/iu;
 
 function errorCodeOf(error: unknown): "network" | "unknown" {
   if (error instanceof Error) {

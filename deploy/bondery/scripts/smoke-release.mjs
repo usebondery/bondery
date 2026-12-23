@@ -21,7 +21,7 @@
  * "Release smoke passed" only when the exit code is 0.
  */
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -54,8 +54,8 @@ const DEFAULT_IMAGES = {
   webapp: "ghcr.io/usebondery/webapp",
 };
 
-const HTTP_200_RE = /HTTP\/[\d.]+ 200/;
-const HTTP_403_RE = /HTTP\/[\d.]+ 403/;
+const HTTP_200_RE = /HTTP\/[\d.]+ 200/u;
+const HTTP_403_RE = /HTTP\/[\d.]+ 403/u;
 const USAGE =
   "Usage: smoke-release.mjs --tag X.Y.Z [--api-image ghcr.io/usebondery/api] [--webapp-image ghcr.io/usebondery/webapp] [--skip-pull]";
 
@@ -83,14 +83,17 @@ function parseArgs() {
   let webappImage = DEFAULT_IMAGES.webapp;
   let skipPull = false;
 
-  for (let i = 0; i < args.length; i++) {
+  for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
     if (arg === "--tag") {
-      tag = args[++i];
+      i += 1;
+      tag = args[i];
     } else if (arg === "--api-image") {
-      apiImage = args[++i];
+      i += 1;
+      apiImage = args[i];
     } else if (arg === "--webapp-image") {
-      webappImage = args[++i];
+      i += 1;
+      webappImage = args[i];
     } else if (arg === "--skip-pull") {
       skipPull = true;
     } else {
@@ -204,7 +207,7 @@ function sleep(seconds) {
 }
 
 function waitFor(predicate, { attempts = 40, intervalSec = 3, label = "service", probeUrl }) {
-  for (let i = 1; i <= attempts; i++) {
+  for (let i = 1; i <= attempts; i += 1) {
     if (predicate()) {
       console.log(`${label} healthy`);
       return;

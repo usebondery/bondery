@@ -1,8 +1,9 @@
 "use client";
 
 import { ModalFooter, ModalScrollLayout } from "@bondery/mantine-next";
-import { Text } from "@mantine/core";
+import { Stack, Text } from "@mantine/core";
 import { IconAddressBook, IconArrowLeft } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 import {
   ImportPreviewBody,
   type ImportPreviewCount,
@@ -19,6 +20,8 @@ interface VCardImportPreviewStepProps {
   emptyLabel: string;
   importLabel: string;
   isImporting: boolean;
+  /** Optional detection note above the preview description. */
+  note?: ReactNode;
   onBack: () => void;
   onCancel: () => void;
   onImport: () => void;
@@ -41,6 +44,7 @@ export function VCardImportPreviewStep({
   isImporting,
   onBack,
   onCancel,
+  note,
   onImport,
   people,
   peopleLabel,
@@ -66,9 +70,12 @@ export function VCardImportPreviewStep({
         />
       }
       header={
-        <Text c="dimmed" size="sm">
-          {description}
-        </Text>
+        <Stack gap="sm">
+          {note}
+          <Text c="dimmed" size="sm">
+            {description}
+          </Text>
+        </Stack>
       }
     >
       <ImportPreviewBody

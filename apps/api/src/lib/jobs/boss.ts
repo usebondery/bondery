@@ -46,3 +46,8 @@ export function resetBossForTests(): void {
   boss = null;
   bossConnectionString = null;
 }
+
+/** @internal Test-only: installs a stand-in so job registration runs without a database. */
+export function setBossForTests(stub: PgBoss): void {
+  boss = stub;
+}

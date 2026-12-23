@@ -7,7 +7,7 @@ import type {
   syncChangeOperationSchema,
   syncChangeSchema,
   syncPullResponseSchema,
-} from "./schema.js";
+} from "#sync/pull/schema.js";
 import type {
   SyncBatch,
   SyncBootstrapResponse,
@@ -15,7 +15,7 @@ import type {
   SyncChange,
   SyncChangeOperation,
   SyncPullResponse,
-} from "./types.js";
+} from "#sync/pull/types.js";
 
 export type _SyncChangeOperation = Assert<
   IsEqual<SyncChangeOperation, z.infer<typeof syncChangeOperationSchema>>

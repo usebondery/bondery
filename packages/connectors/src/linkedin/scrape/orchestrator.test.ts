@@ -5,6 +5,12 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import {
+  createMemoryHost,
+  type MemoryHost,
+  type VoyagerRoute,
+} from "#linkedin/scrape/__fixtures__/memoryHost.js";
+import { HANDLE } from "#linkedin/scrape/__fixtures__/sectionHarness.js";
 import { createScrapeContext } from "#linkedin/scrape/context.js";
 import type {
   ScrapeContext,
@@ -13,8 +19,6 @@ import type {
   SectionScraper,
 } from "#linkedin/scrape/contract.js";
 import { MAX_CONCURRENT_SECTIONS, scrapeSections } from "#linkedin/scrape/orchestrator.js";
-import { createMemoryHost, type MemoryHost, type VoyagerRoute } from "./__fixtures__/memoryHost.js";
-import { HANDLE } from "./__fixtures__/sectionHarness.js";
 
 const EMPTY_PAGE = "<!doctype html><html><body><main><h1>Soraya Whitlock</h1></main></body></html>";
 const ALL_IDS: SectionId[] = ["identity", "location", "bio", "workHistory", "education"];

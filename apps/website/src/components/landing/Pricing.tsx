@@ -1,28 +1,29 @@
 import { ButtonLink } from "@bondery/mantine-next";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Container } from "@mantine/core";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { hrefWebappLogin } from "@/lib/navigation/href/webapp";
 import { Reveal } from "./features/Reveal";
 import { SectionHeader } from "./features/SectionHeader";
 import { PricingCard } from "./PricingCard";
 import { LANDING_SECTION_IDS } from "./sectionIds";
 
-const FREE_FEATURES = [
-  landing.Pricing.Free.Features.Contacts,
-  landing.Pricing.Free.Features.History,
-  landing.Pricing.Free.Features.Reminders,
-] as const;
+export async function Pricing() {
+  const t = await getWebsiteLandingTranslations("Pricing");
+  const tRoot = await getWebsiteLandingTranslations();
 
-const PREMIUM_FEATURES = [
-  landing.Pricing.Premium.Features.AiAssistant,
-  landing.Pricing.Premium.Features.SmartSearch,
-  landing.Pricing.Premium.Features.WritingCopilot,
-  landing.Pricing.Premium.Features.PrioritySupport,
-] as const;
+  const freeFeatures = [
+    t("Free.Features.Contacts"),
+    t("Free.Features.History"),
+    t("Free.Features.Reminders"),
+  ] as const;
 
-export function Pricing() {
+  const premiumFeatures = [
+    t("Premium.Features.AiAssistant"),
+    t("Premium.Features.SmartSearch"),
+    t("Premium.Features.WritingCopilot"),
+    t("Premium.Features.PrioritySupport"),
+  ] as const;
+
   return (
     <Container
       bg="var(--mantine-color-body)"
@@ -35,7 +36,7 @@ export function Pricing() {
       }}
     >
       <Reveal>
-        <SectionHeader title={landing.Pricing.Title} />
+        <SectionHeader title={t("Title")} />
       </Reveal>
 
       <Reveal className="max-w-pricing mx-auto mt-12 w-full md:mt-16" delay={0.1}>
@@ -43,26 +44,26 @@ export function Pricing() {
           <PricingCard
             action={
               <ButtonLink fullWidth href={hrefWebappLogin()} size="md" variant="default">
-                {landing.GetStarted}
+                {tRoot("GetStarted")}
               </ButtonLink>
             }
-            features={FREE_FEATURES}
-            name={landing.Pricing.Free.Name}
-            price={landing.Pricing.Free.Price}
-            tagline={landing.Pricing.Free.Tagline}
+            features={freeFeatures}
+            name={t("Free.Name")}
+            price={t("Free.Price")}
+            tagline={t("Free.Tagline")}
           />
           <PricingCard
             action={
               <ButtonLink fullWidth href={hrefWebappLogin()} size="md" variant="primary">
-                {landing.GetStarted}
+                {tRoot("GetStarted")}
               </ButtonLink>
             }
             featured
-            features={PREMIUM_FEATURES}
-            name={landing.Pricing.Premium.Name}
-            period={landing.Pricing.Premium.Period}
-            price={landing.Pricing.Premium.Price}
-            tagline={landing.Pricing.Premium.Tagline}
+            features={premiumFeatures}
+            name={t("Premium.Name")}
+            period={t("Premium.Period")}
+            price={t("Premium.Price")}
+            tagline={t("Premium.Tagline")}
           />
         </div>
       </Reveal>

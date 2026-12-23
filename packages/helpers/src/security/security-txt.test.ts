@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { SUPPORT_EMAIL } from "../globals/paths.js";
-import { BONDERY_PGP_PUBLIC_KEY } from "./pgp-public-key.js";
-import { buildSecurityTxt } from "./security-txt.js";
+import { SUPPORT_EMAIL } from "#globals/paths.js";
+import { BONDERY_PGP_PUBLIC_KEY } from "#security/pgp-public-key.js";
+import { buildSecurityTxt } from "#security/security-txt.js";
 
 describe("buildSecurityTxt", () => {
   const now = new Date("2026-08-31T12:00:00.000Z");

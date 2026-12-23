@@ -1,16 +1,16 @@
 .list {
   position: relative;
-  border-inline-start: 2px solid transparent;
+  border-inline-start: var(--rail-size, 2px) solid transparent;
 }
 
 .list::before {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: -2px;
-  inline-size: 2px;
+  inset-inline-start: calc(-1 * var(--rail-size, 2px));
+  inline-size: var(--rail-size, 2px);
   content: "";
   background: var(--mantine-color-default-border);
-  border-radius: 999px;
+  border-radius: var(--rail-radius, 999px);
 }
 
 .link {
@@ -43,11 +43,11 @@
 .indicator {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: -2px;
+  inset-inline-start: calc(-1 * var(--rail-size, 2px));
   z-index: 1;
-  inline-size: 2px;
+  inline-size: var(--rail-size, 2px);
   background: var(--mantine-primary-color-filled);
-  border-radius: 999px;
+  border-radius: var(--rail-radius, 999px);
   transition:
     height 150ms ease,
     transform 150ms ease;

@@ -1,0 +1,174 @@
+{
+  "About": {
+    "StoryTitle": "Bondery'nin başlangıcı"
+  },
+  "AiClients": {
+    "WorksWith": "Şunlarla çalışır"
+  },
+  "Bento": {
+    "Assistant": {
+      "Description": "Claude'a veya herhangi bir MCP müşterisine adres defterinizi verin.",
+      "Title": "Ağınız, yapay zekanızda"
+    },
+    "KeepInTouch": {
+      "Description": "Doğum günleri ve yıldönümleri, vaktinden önce gelen kutunuza ulaşsın.",
+      "Title": "Önemli tarihler için e-posta hatırlatıcıları"
+    },
+    "Network": {
+      "Description": "Ağınızı araştırın. Gitmeden önce o şehirde kimlerin olduğunu kontrol edin.",
+      "Title": "Herhangi birini bul"
+    },
+    "Sources": {
+      "Description": "Tüm kaynaklar, yinelenenler dahil olmak üzere tek bir listeye birleştirilir.",
+      "Title": "Tanıştığınız tüm kişiler tek bir yerde"
+    },
+    "Spreadsheet": {
+      "Description": "Kişileriniz, bir elektronik tablo veya telefon notlarından daha fazlasını hak ediyor.",
+      "Title": "Bir hesap tablosundan daha iyi"
+    },
+    "Timeline": {
+      "Description": "Her kişi hakkında notlar ve geçmiş bilgileri.",
+      "Title": "Her konuşmayı hatırlayın"
+    }
+  },
+  "Contact": {
+    "Discord": "Discord'da bizimle sohbet edin",
+    "Reddit": "Reddit'de paylaşın",
+    "Subtitle": "Sorularınız veya geri bildirimleriniz mi var? Yardım etmek veya sadece sohbet etmek için buradayız!",
+    "Title": "Bize ulaşın"
+  },
+  "Cta": {
+    "Button": "Ağınızı oluşturmaya başlayın",
+    "Title": "Ağınızı düzenlemeye hazır mısınız?"
+  },
+  "Faq": {
+    "Items": {
+      "Free": {
+        "Answer": "Evet. Bondery, tüm temel özellikleriyle birlikte ücretsizdir. Ek özellikler için premium bir sürüm mevcuttur, ancak temel kişisel PRM işlevselliği sonsuza kadar ücretsiz kalacaktır.",
+        "Question": "Bondery'nin kullanımı ücretsiz mi?"
+      },
+      "Private": {
+        "Answer": "Bondery, gizliliği ön planda tutan ve açık kaynaklı bir platformdur. İlişki verileriniz, kullanıcı kontrolü ve şeffaflığa odaklanılarak işlenir. Verilerinizi asla satmayız veya reklam amaçlı kullanmayız.",
+        "Question": "Bondery'de verilerim gizli mi?"
+      },
+      "SelfHost": {
+        "Answer": "Evet. Bondery açık kaynaklıdır ve kendi sunucunuzda barındırma için bir Docker Compose yığını sunar. Belgelerde yer alan kendi sunucunuzda barındırma kılavuzuna bakın.",
+        "DocsLinkLabel": "belgelerdeki kendi sunucunuzda barındırma kılavuzu",
+        "Question": "Bondery'yi kendi sunucumda barındırabilir miyim?"
+      },
+      "WhatIs": {
+        "Answer": "Bondery, ilişkilerinizi takip etmenize, önemli ayrıntıları hatırlamanıza ve ağınızla bağlantıda kalmanıza yardımcı olan açık kaynaklı bir kişisel CRM (=PRM) yazılımıdır.",
+        "Question": "Bondery nedir?"
+      }
+    },
+    "Title": "Sıkça Sorulan Sorular"
+  },
+  "Features": {
+    "Title": "Daha güçlü bağlar kurmak için ihtiyacınız olan her şey"
+  },
+  "Footer": {
+    "Groups": {
+      "Company": "Şirket",
+      "Connect": "Bizimle bağlantı kurun",
+      "Legal": "Yasal",
+      "Product": "Ürün"
+    },
+    "Links": {
+      "Blog": "Blog",
+      "Contact": "Bize ulaşın",
+      "Docs": "Belgeler",
+      "Features": "Özellikler",
+      "Pricing": "Fiyatlandırma",
+      "Privacy": "Gizlilik Politikası",
+      "Roadmap": "Yol Haritası",
+      "Security": "Güvenlik",
+      "Status": "Durum",
+      "Terms": "Hizmet Şartları"
+    },
+    "Theme": {
+      "Aria": "Tema",
+      "Dark": "Koyu",
+      "Light": "Açık",
+      "System": "Sistem"
+    }
+  },
+  "GetStarted": "Başlayın",
+  "Header": {
+    "Aria": {
+      "CloseMenu": "Menüyü kapat",
+      "CloseNavigationMenu": "Gezinme menüsünü kapat",
+      "MobileNavigation": "Mobil gezinme",
+      "OpenNavigationMenu": "Gezinti menüsünü aç",
+      "PrimaryNavigation": "Ana gezinme"
+    },
+    "LoginOrSignUp": "Giriş yapın veya kaydolun",
+    "Nav": {
+      "Blog": "Blog",
+      "Docs": "Belgeler",
+      "Features": "Özellikler",
+      "Pricing": "Fiyatlandırma"
+    },
+    "NavigationTitle": "Gezinti"
+  },
+  "Hero": {
+    "ImageAlt": "Etkileşim zaman çizelgesi, iletişim istatistikleri ve hatırlatıcıların bulunduğu Bondery ana panosu",
+    "LearnMore": "Daha fazla bilgi edinin",
+    "Subtitle": "Bondery, tanıştığınız herkesi tek bir yerde toplayan, bilgileri senkronize tutan ve iletişimde kalmanızı hatırlatan kişisel bir CRM'dir.",
+    "Title": "Daha güçlü bağlar kurun"
+  },
+  "LanguageSearch": "Arama dili...",
+  "Logo": {
+    "HomepageAriaLabel": "Bondery ana sayfası"
+  },
+  "Meta": {
+    "ContactDescription": "Destek, geri bildirim ve iş birliği talepleri için Bondery ekibiyle iletişime geçin.",
+    "ContactTitle": "İletişim",
+    "HomeImageAlt": "Bondery: Kişisel ve profesyonel ilişkilerinizi yönetin",
+    "SiteDescription": "Bondery, ilişkilerinizi takip etmenize, ayrıntıları hatırlamanıza ve ağınızla bağlantıda kalmanıza yardımcı olan açık kaynaklı bir PRM (Kişisel İlişki Yöneticisi) uygulamasıdır.",
+    "SiteTitle": "Bondery: Daha iyi bağlar kurmak için açık kaynaklı kişisel CRM"
+  },
+  "Pricing": {
+    "Free": {
+      "Features": {
+        "Contacts": "Sınırsız kişi",
+        "History": "Etkileşim geçmişi",
+        "Reminders": "Doğum günü ve tarih hatırlatıcıları"
+      },
+      "Name": "Ücretsiz",
+      "Price": "0 $",
+      "Tagline": "Tüm temel özellikler."
+    },
+    "Premium": {
+      "Features": {
+        "AiAssistant": "AI Asistanı",
+        "PrioritySupport": "Öncelikli destek",
+        "SmartSearch": "Akıllı arama",
+        "WritingCopilot": "Copilot ile yazma"
+      },
+      "Name": "Premium",
+      "Period": "/ay",
+      "Price": "10 dolar",
+      "Tagline": "İleri düzey kullanıcılar için."
+    },
+    "Title": "Basit fiyatlandırma"
+  },
+  "PrivacyBand": {
+    "Points": {
+      "EuHosted": "AB'de barındırılıyor",
+      "OpenSource": "Açık kaynak (AGPL-3.0)",
+      "SelfHostOrExport": "İstediğiniz zaman kendi sunucunuzda barındırın veya dışa aktarın"
+    },
+    "SelfHostingGuide": "Kendi sunucunuzda barındırma kılavuzu",
+    "Title": "Tasarım gereği gizlidir. Sizin kalır.",
+    "ViewOnGitHub": "GitHub'da görüntüle"
+  },
+  "Team": {
+    "Members": {
+      "Sveetya": {
+        "Description": "Temeli attım.",
+        "Role": "Kurucu"
+      }
+    },
+    "Title": "Sorularınızı kim yanıtlayacak?"
+  }
+}

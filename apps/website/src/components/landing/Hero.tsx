@@ -1,21 +1,20 @@
 import { ButtonLink } from "@bondery/mantine-next";
-import landing from "@bondery/translations/locales/en/platform/website/WebsiteLanding.json" with {
-  type: "json",
-};
 import { Box, Container, Flex, Image, Stack, Text, Title } from "@mantine/core";
 import { IconArrowDown, IconTopologyStar } from "@tabler/icons-react";
 import NextImage from "next/image";
 import { PageTopSpacer } from "@/components/page-top-spacer";
+import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { hrefWebappLogin } from "@/lib/navigation/href/webapp";
 import { LANDING_SECTION_IDS } from "./sectionIds";
-
-const HERO_DASHBOARD_ALT = landing.Hero.ImageAlt;
 
 /** Source asset: 16:9 desktop capture at native resolution. */
 const HERO_DASHBOARD_WIDTH = 2880;
 const HERO_DASHBOARD_HEIGHT = 1620;
 
-export function Hero() {
+export async function Hero() {
+  const t = await getWebsiteLandingTranslations("Hero");
+  const tRoot = await getWebsiteLandingTranslations();
+
   return (
     <>
       <PageTopSpacer />
@@ -37,7 +36,7 @@ export function Hero() {
                 order={1}
                 ta={{ base: "center", lg: "left" }}
               >
-                {landing.Hero.Title}
+                {t("Title")}
               </Title>
 
               <Text
@@ -47,7 +46,7 @@ export function Hero() {
                 size="lg"
                 ta={{ base: "center", lg: "left" }}
               >
-                {landing.Hero.Subtitle}
+                {t("Subtitle")}
               </Text>
 
               <Flex
@@ -64,7 +63,7 @@ export function Hero() {
                   leftSection={<IconTopologyStar size={20} />}
                   size="lg"
                 >
-                  {landing.GetStarted}
+                  {tRoot("GetStarted")}
                 </ButtonLink>
                 <ButtonLink
                   className="w-full! md:w-auto!"
@@ -73,7 +72,7 @@ export function Hero() {
                   size="lg"
                   variant="default"
                 >
-                  {landing.Hero.LearnMore}
+                  {t("LearnMore")}
                 </ButtonLink>
               </Flex>
             </Stack>
@@ -84,7 +83,7 @@ export function Hero() {
                 style={{ lineHeight: 0 }}
               >
                 <Image
-                  alt={HERO_DASHBOARD_ALT}
+                  alt={t("ImageAlt")}
                   className="h-auto w-full object-contain object-top-left"
                   component={NextImage}
                   fetchPriority="high"

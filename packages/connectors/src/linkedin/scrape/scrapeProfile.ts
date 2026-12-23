@@ -56,5 +56,6 @@ async function scrapeLinkedInProfile(
   }
 }
 
-export type { ScrapedLinkedInProfile, ScrapeOptions };
+export type { ScrapedLinkedInProfile } from "#linkedin/scrape/contract.js";
+export type { ScrapeOptions };
 export { scrapeLinkedInProfile };

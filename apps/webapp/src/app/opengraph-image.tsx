@@ -1,10 +1,15 @@
-import { OG_DEFAULT_TAGLINE, OgMarketing } from "@bondery/branding/og";
-import { createOgImageResponse, OG_IMAGE_CONTENT_TYPE } from "@/lib/og/imageResponse";
+import {
+  createOgImageResponse,
+  OG_DEFAULT_TAGLINE,
+  OG_IMAGE_CONTENT_TYPE,
+  OG_SIZE,
+  OgMarketing,
+} from "@bondery/branding/og";
 
 export const alt = "Bondery: The open-source personal CRM for building better bonds";
 export const contentType = OG_IMAGE_CONTENT_TYPE;
-export const size = { height: 630, width: 1200 };
+export const size = OG_SIZE;
 
-export default async function Image() {
+export default function Image() {
   return createOgImageResponse(<OgMarketing tagline={OG_DEFAULT_TAGLINE} />);
 }

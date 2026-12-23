@@ -1,9 +1,9 @@
-import { buildWebappRuntimeConfigFromEnv } from "@/lib/platform/runtimeConfig.server";
+import { resolveWebappRuntimeConfig } from "@/lib/platform/deploymentFeatures.server";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const config = buildWebappRuntimeConfigFromEnv();
+  const config = await resolveWebappRuntimeConfig();
 
   return Response.json(config, {
     headers: {

@@ -4,7 +4,7 @@ import {
   affectedTablesTouchContacts,
   affectedTablesTouchGroups,
   affectedTablesTouchTags,
-} from "./affected-tables.js";
+} from "#sync/affected-tables.js";
 
 describe("affected sync tables", () => {
   it("maps contact child tables to contacts", () => {

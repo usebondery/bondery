@@ -1,14 +1,11 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
-import type { channelTypeSchema } from "#primitives/channel/schema.js";
-import type { ChannelType } from "#primitives/channel/types.js";
 import type {
   emailEntryEntitySchema,
   emailEntrySchema,
   phoneEntryEntitySchema,
   phoneEntrySchema,
   shareContactEmailSchema,
-} from "./schema.js";
+} from "#entities/channels/schema.js";
 import type {
   ContactType,
   EmailEntry,
@@ -16,7 +13,10 @@ import type {
   PhoneEntry,
   PhoneEntryInput,
   ShareContactEmailInput,
-} from "./types.js";
+} from "#entities/channels/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
+import type { channelTypeSchema } from "#primitives/channel/schema.js";
+import type { ChannelType } from "#primitives/channel/types.js";
 
 export type _ContactType = Assert<IsEqual<ContactType, z.infer<typeof channelTypeSchema>>>;
 export type _PhoneEntry = Assert<IsEqual<PhoneEntry, z.infer<typeof phoneEntryEntitySchema>>>;

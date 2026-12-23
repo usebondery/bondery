@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { API_ERROR_TYPES } from "../api-error-types.js";
-import type { ApiErrorBody, ApiErrorResponse } from "./types.js";
+import type { ApiErrorBody, ApiErrorResponse } from "#errors/api-error-response/types.js";
+import { API_ERROR_TYPES } from "#errors/api-error-types.js";
 
 export const apiErrorBodySchema = z
   .object({

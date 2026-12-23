@@ -7,7 +7,7 @@ import type {
   SyncWsHelloMessage,
   SyncWsPingMessage,
   SyncWsTicketResponse,
-} from "./types.js";
+} from "#sync/ws/types.js";
 
 export const SYNC_WS_PROTOCOL_VERSION = 1 as const;
 

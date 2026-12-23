@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   avatarTransformQuerySchema,
   chatMessagesQuerySchema,
@@ -19,7 +18,7 @@ import type {
   searchQuerySchema,
   syncPullQuerySchema,
   uuidParamSchema,
-} from "./schema.js";
+} from "#http/schema.js";
 import type {
   AvatarTransformQuery,
   ChatMessagesQuery,
@@ -39,7 +38,8 @@ import type {
   SearchQuery,
   SyncPullQuery,
   UuidParam,
-} from "./types.js";
+} from "#http/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _UuidParam = Assert<IsEqual<UuidParam, z.infer<typeof uuidParamSchema>>>;
 export type _PaginationQuery = Assert<

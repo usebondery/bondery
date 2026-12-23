@@ -45,7 +45,7 @@ export const BIO_SELECTORS: readonly SelectorDef[] = [
  * viewer's language, so the selector only matches the English page.
  */
 export function profilePhotoSelector(username: string): SelectorDef {
-  const escaped = username.replace(/["\\]/g, "\\$&");
+  const escaped = username.replace(/["\\]/gu, "\\$&");
   return {
     id: "profile-photo-image",
     kind: "risky",

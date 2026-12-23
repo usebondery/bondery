@@ -5,7 +5,7 @@ import {
   entityAuditSchema,
   entityIdentitySchema,
   makePaginatedListResponseSchema,
-} from "../_shared/schema.js";
+} from "#entities/_shared/schema.js";
 import type {
   ChatMessage,
   ChatMessageRole,
@@ -18,7 +18,7 @@ import type {
   ChatToolActivity,
   ChatToolKind,
   ChatTurnIntent,
-} from "./types.js";
+} from "#entities/chat/types.js";
 
 export const updateChatSessionBodySchema = z.object({
   title: z.string().describe("Chat session title"),

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const BRIDGE_SEMVER_PATTERN = /^\d+\.\d+\.\d+$/;
+const BRIDGE_SEMVER_PATTERN = /^\d+\.\d+\.\d+$/u;
 const BRIDGE_DOWNLOAD_URL_MAX_LENGTH = 2048;
 const BRIDGE_SCOPE_MAX_LENGTH = 64;
 const BRIDGE_DOWNLOADS_MAX = 8;

@@ -1,11 +1,23 @@
-import { ENV_MANIFEST } from "./manifest-entries.js";
-import { OPS_ENV_VARS } from "./manifest-ops-keys.js";
-import { applyTransform } from "./manifest-targets.js";
-import type { EnvEnvironment, EnvTargetWrite, EnvVarDef, TargetId } from "./manifest-types.js";
+import { ENV_MANIFEST } from "#env/manifest-entries.js";
+import { OPS_ENV_VARS } from "#env/manifest-ops-keys.js";
+import { applyTransform } from "#env/manifest-targets.js";
+import type { EnvEnvironment, EnvTargetWrite, EnvVarDef, TargetId } from "#env/manifest-types.js";
+import type { FeatureId } from "#features/types.js";
 
 /** Manifest entries eligible for `pnpm run env:pull` (Infisical → root `.env.local`). */
 export function getSyncableEnvVars(): EnvVarDef[] {
   return ENV_MANIFEST.filter((entry) => entry.syncable === true);
+}
+
+/**
+ * Manifest entries tagged with this feature.
+ *
+ * The registry names the keys a feature needs; the manifest says which variables belong to it.
+ * One field feeds both, so a generated example file, the Dokploy sync and the registry cannot
+ * drift apart.
+ */
+export function getFeatureEnvVars(feature: FeatureId): EnvVarDef[] {
+  return ENV_MANIFEST.filter((entry) => entry.feature === feature);
 }
 
 export function getRequiredVarsForTarget(
@@ -24,7 +36,7 @@ export function getRequiredVarsForTarget(
       names.add(target.runtimeName ?? entry.canonical);
     }
   }
-  return [...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return [...names].sort((a, b) => Number(a > b) - Number(a < b));
 }
 
 export function getRuntimeNamesForTarget(targetId: TargetId): string[] {
@@ -40,7 +52,7 @@ export function getRuntimeNamesForTarget(targetId: TargetId): string[] {
       names.add(target.runtimeName ?? entry.canonical);
     }
   }
-  return [...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return [...names].sort((a, b) => Number(a > b) - Number(a < b));
 }
 
 export function getAllRuntimeNames(): string[] {
@@ -54,7 +66,7 @@ export function getAllRuntimeNames(): string[] {
   for (const name of OPS_ENV_VARS) {
     names.add(name);
   }
-  return [...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return [...names].sort((a, b) => Number(a > b) - Number(a < b));
 }
 
 export function resolveCanonicalValue(

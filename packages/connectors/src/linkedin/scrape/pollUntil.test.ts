@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { pollUntil } from "./pollUntil.js";
+import { pollUntil } from "#linkedin/scrape/pollUntil.js";
 
 describe("pollUntil", () => {
   it("resolves true immediately when ready", async () => {

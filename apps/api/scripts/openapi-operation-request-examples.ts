@@ -14,6 +14,7 @@ export const OPENAPI_OPERATION_REQUEST_EXAMPLES: Record<string, unknown> = {
   "PATCH /interactions/{id}": OPENAPI_SCHEMA_EXAMPLES.updateInteractionInputSchema,
   "PATCH /me": OPENAPI_SCHEMA_EXAMPLES.updateAccountInputSchema,
   "PATCH /me/api-keys/{id}": OPENAPI_SCHEMA_EXAMPLES.updateApiKeyLabelInputSchema,
+  "PATCH /me/carddav/devices/{id}": OPENAPI_SCHEMA_EXAMPLES.updateCarddavDeviceInputSchema,
   "PATCH /me/onboarding/import-followup": OPENAPI_SCHEMA_EXAMPLES.updateImportFollowupBodySchema,
   "PATCH /me/settings": OPENAPI_SCHEMA_EXAMPLES.updateSettingsBodySchema,
   "PATCH /tags/{id}": OPENAPI_SCHEMA_EXAMPLES.updateTagSchema,
@@ -28,6 +29,8 @@ export const OPENAPI_OPERATION_REQUEST_EXAMPLES: Record<string, unknown> = {
     OPENAPI_SCHEMA_EXAMPLES.instagramImportCommitRequestSchema,
   "POST /contacts/import/linkedin/commit":
     OPENAPI_SCHEMA_EXAMPLES.linkedInImportCommitRequestSchema,
+  "POST /contacts/import/thunderbird/commit":
+    OPENAPI_SCHEMA_EXAMPLES.thunderbirdImportCommitRequestSchema,
   "POST /contacts/import/vcard/commit": OPENAPI_SCHEMA_EXAMPLES.vcardImportCommitRequestSchema,
   "POST /contacts/merge": OPENAPI_SCHEMA_EXAMPLES.mergeContactsRequestSchema,
   "POST /contacts/share": OPENAPI_SCHEMA_EXAMPLES.shareContactRequestSchema,
@@ -36,6 +39,7 @@ export const OPENAPI_OPERATION_REQUEST_EXAMPLES: Record<string, unknown> = {
   "POST /groups/{id}/contacts": OPENAPI_SCHEMA_EXAMPLES.addContactsToGroupRequestSchema,
   "POST /interactions": OPENAPI_SCHEMA_EXAMPLES.createInteractionInputSchema,
   "POST /me/api-keys": OPENAPI_SCHEMA_EXAMPLES.createApiKeyInputSchema,
+  "POST /me/carddav/devices": OPENAPI_SCHEMA_EXAMPLES.createCarddavDeviceInputSchema,
   "POST /me/feedback": OPENAPI_SCHEMA_EXAMPLES.feedbackFormSchema,
   "POST /sync/push": OPENAPI_SCHEMA_EXAMPLES.syncPushRequestSchema,
   "POST /tags": OPENAPI_SCHEMA_EXAMPLES.createTagInputSchema,

@@ -5,8 +5,6 @@ import { detachPromise } from "@bondery/helpers/async";
 import {
   ActionIconButton,
   ActionIconLink,
-  DescribedSelect,
-  type DescribedSelectOption,
   errorNotificationTemplate,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
@@ -30,10 +28,11 @@ import {
 import { useEffect, useState } from "react";
 import type { ContactInfoLabels } from "@/lib/contacts/contact-info-labels";
 import { createDraftEmail, MAX_EMAIL_ENTRIES } from "../../utils/contactInfoUtils";
+import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
 
 interface ContactEmailsSectionProps {
   emails: EmailEntry[];
-  emailTypeOptions: DescribedSelectOption[];
+  emailTypeOptions: ContactTypePickerOption[];
   labels: ContactInfoLabels;
   onEmailsChange: (emails: EmailEntry[]) => void;
   onSave: (payload?: { emails?: EmailEntry[] }) => void;
@@ -187,16 +186,10 @@ export function ContactEmailsSection({
               value={email.value}
             />
 
-            <DescribedSelect
-              aria-label={text.typeLabel}
-              data={emailTypeOptions}
-              onChange={(value) => {
-                if (!value) {
-                  return;
-                }
-                handleEmailTypeChange(index, value as ContactType);
-              }}
-              size="sm"
+            <ContactTypePicker
+              ariaLabel={text.typeLabel}
+              onChange={(value) => handleEmailTypeChange(index, value as ContactType)}
+              options={emailTypeOptions}
               style={{ flex: "0 0 110px" }}
               value={email.type}
             />
@@ -292,20 +285,16 @@ export function ContactEmailsSection({
               value={draftEmail.value}
             />
 
-            <DescribedSelect
-              aria-label={text.typeLabel}
-              data={emailTypeOptions}
+            <ContactTypePicker
+              ariaLabel={text.typeLabel}
               disabled={savingField === "emails"}
-              onChange={(value) => {
-                if (!value) {
-                  return;
-                }
+              onChange={(value) =>
                 setDraftEmail((previous) => ({
                   ...previous,
                   type: value as ContactType,
-                }));
-              }}
-              size="sm"
+                }))
+              }
+              options={emailTypeOptions}
               style={{ flex: "0 0 110px" }}
               value={draftEmail.type}
             />

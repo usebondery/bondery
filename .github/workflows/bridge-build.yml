@@ -35,12 +35,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - uses: ./.github/actions/shared/setup-pnpm
+
+      - uses: ./.github/actions/shared/turbo-remote-cache
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -50,7 +53,7 @@ jobs:
 
       - name: Build workspace packages the app needs
         shell: bash
-        run: pnpm --filter "@bondery/bridge^..." build
+        run: pnpm exec turbo run build --filter=@bondery/bridge^...
 
       - name: Check Rust formatting and bridge-core tests
         shell: bash

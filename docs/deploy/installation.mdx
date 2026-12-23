@@ -2,7 +2,7 @@
 title: Installation
 description: Install Bondery on your own server with Docker Compose. Create the network, set the env file, then start the stack behind your own proxy today.
 icon: Download
-last_updated: 2026-11-04
+last_updated: 2026-12-10
 ---
 
 You need a server that meets [Requirements](./requirements.mdx), Docker with Compose v2.38 or newer, and hostnames for the API and the web app. Read [Configuration](./configuration.mdx) before you start, because the stack does not boot without its secrets.
@@ -23,7 +23,7 @@ cd deploy/bondery
 Copy-Item .env.example .env`}
 />
 
-Fill domains and secrets — see [Configuration](./configuration.mdx) for the full variable list.
+Fill domains and secrets — see [Configuration](./configuration.mdx) for the full variable list. Leave the Stripe, Mapy.com, Anthropic and PostHog variables blank to run without them. See [Optional features](./features.mdx).
 
 </Step>
 <Step>
@@ -77,7 +77,7 @@ curl.exe -sf https://app.example.com/health/ready
 curl.exe -sf https://app.example.com/api/health/ready`}
 />
 
-GitHub and LinkedIn sign-in are optional. Leave both `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_ID` / `_SECRET` (or the LinkedIn pair) empty to keep that method unavailable. After you set **both** values, restart the API — the public bitmap is frozen at boot. Removing a provider locks out people who only sign in with it.
+GitHub and LinkedIn sign-in are optional. Leave both `BONDERY_PRIVATE_AUTH_GITHUB_CLIENT_ID` / `_SECRET` (or the LinkedIn pair) empty to keep that method unavailable. After you set **both** values, restart the API. The feature list behind that bitmap is frozen at boot. Removing a provider locks out people who only sign in with it.
 
 Manually test: OAuth login, API key auth, avatar upload, and a reminder if you use scheduled jobs.
 

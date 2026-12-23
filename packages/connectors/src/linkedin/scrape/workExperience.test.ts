@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { toApiWorkHistory } from "./workExperience.js";
+import { toApiWorkHistory } from "#linkedin/scrape/workExperience.js";
 
 describe("toApiWorkHistory", () => {
   it("omits companyUrn and keeps schema fields", () => {

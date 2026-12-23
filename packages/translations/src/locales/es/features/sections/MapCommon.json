@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Atribución del mapa",
   "AttributionTooltip": "Colaboradores de OpenStreetMap. Teselas de OpenFreeMap.",
+  "ClusterCountAria": "{count} personas en este lugar",
+  "ClusterCountAria_one": "{count} persona en este lugar",
+  "ClusterCountAria_other": "{count} personas en este lugar",
   "Location": "Ubicación",
   "ZoomControls": "Zoom del mapa",
   "ZoomIn": "Acercar",

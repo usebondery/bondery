@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
+import { toBimiSvg } from "./bimi-svg.js";
 
 function writeFileIfChanged(filePath: string, contents: Buffer): boolean {
   if (existsSync(filePath) && readFileSync(filePath).equals(contents)) {
@@ -22,7 +23,8 @@ async function rasterizeIcon(svgPath: string, size: number, fileName: string): P
   }
 }
 export interface IconConfig {
-  format: "png" | "ico" | "svg";
+  /** `bimi` is the SVG that the BIMI DNS record points to. See `toBimiSvg`. */
+  format: "png" | "ico" | "svg" | "bimi";
   name: string;
   outDir: string;
   size?: number;
@@ -34,58 +36,56 @@ export interface GenerateIconsOptions {
   svgPath: string;
 }
 
+export interface GenerateIconsResult {
+  /** Icons that were already up to date. */
+  unchanged: number;
+  /** Icons whose bytes changed and were written. */
+  written: number;
+}
+
 /**
  * Generates icons from an SVG source file.
  * Skips the write when the destination already has the same bytes, so Next/Turbo
  * watchers do not treat a no-op regenerate as a source change.
+ *
+ * Prints nothing and throws on failure: the caller owns the progress line (see `runTask` in
+ * `@bondery/helpers/boot`) and the exit code.
  */
-export async function generateIcons(options: GenerateIconsOptions): Promise<void> {
+export async function generateIcons(options: GenerateIconsOptions): Promise<GenerateIconsResult> {
   const { svgPath, icons, baseDir } = options;
-
-  console.log("🎨 Generating icons from SVG...");
+  const result: GenerateIconsResult = { unchanged: 0, written: 0 };
 
   if (!existsSync(svgPath)) {
-    console.error("❌ SVG icon not found at:", svgPath);
-    process.exitCode = 1;
-    return;
+    throw new Error(`SVG icon not found at ${svgPath}`);
   }
 
-  try {
-    let wrote = 0;
-    for (const icon of icons) {
-      const outputPath = join(baseDir, icon.outDir, icon.name);
-      const outputDir = dirname(outputPath);
+  for (const icon of icons) {
+    const outputPath = join(baseDir, icon.outDir, icon.name);
+    const outputDir = dirname(outputPath);
 
-      if (!existsSync(outputDir)) {
-        mkdirSync(outputDir, { recursive: true });
-      }
-
-      let nextBytes: Buffer;
-      if (icon.format === "svg") {
-        nextBytes = readFileSync(svgPath);
-      } else {
-        const { size } = icon;
-        if (!size) {
-          console.error(`❌ Size is required for ${icon.format} format`);
-          process.exitCode = 1;
-          return;
-        }
-        nextBytes = await rasterizeIcon(svgPath, size, icon.name);
-      }
-
-      if (writeFileIfChanged(outputPath, nextBytes)) {
-        wrote += 1;
-        console.log(`✅ Generated ${icon.name} at ${icon.outDir}`);
-      } else {
-        console.log(`✅ Up to date ${icon.name} at ${icon.outDir}`);
-      }
+    if (!existsSync(outputDir)) {
+      mkdirSync(outputDir, { recursive: true });
     }
 
-    console.log(
-      wrote === 0 ? "✨ All icons already up to date!" : "✨ All icons generated successfully!",
-    );
-  } catch (error) {
-    console.error("❌ Error generating icons:", error);
-    process.exitCode = 1;
+    let nextBytes: Buffer;
+    if (icon.format === "svg") {
+      nextBytes = readFileSync(svgPath);
+    } else if (icon.format === "bimi") {
+      nextBytes = Buffer.from(toBimiSvg(readFileSync(svgPath, "utf8")));
+    } else {
+      const { size } = icon;
+      if (!size) {
+        throw new Error(`Size is required for ${icon.format} format`);
+      }
+      nextBytes = await rasterizeIcon(svgPath, size, icon.name);
+    }
+
+    if (writeFileIfChanged(outputPath, nextBytes)) {
+      result.written += 1;
+    } else {
+      result.unchanged += 1;
+    }
   }
+
+  return result;
 }

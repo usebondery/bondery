@@ -1,13 +1,13 @@
 import { z } from "zod";
-import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
-import { createdAtSchema } from "#entities/_shared/schema.js";
-import { enrichContactRequestSchema } from "#entities/import/schema.js";
-import type { EnrichContactRequest } from "#entities/import/types.js";
 import {
   LINKEDIN_CONNECTIONS_BATCH_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
   LINKEDIN_PHOTO_URL_MAX_LENGTH,
-} from "./limits.js";
+} from "#bridge/limits.js";
+import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
+import { createdAtSchema } from "#entities/_shared/schema.js";
+import { enrichContactRequestSchema } from "#entities/import/schema.js";
+import type { EnrichContactRequest } from "#entities/import/types.js";
 
 const LINKEDIN_SECTION_IDS = ["bio", "education", "identity", "location", "workHistory"] as const;
 
@@ -111,6 +111,11 @@ const bridgeRunEnrichmentRequestSchema = z.object({
   handle: linkedInHandleSchema,
 }) satisfies z.ZodType<BridgeRunEnrichmentRequest>;
 
+export {
+  LINKEDIN_CONNECTIONS_BATCH_MAX,
+  LINKEDIN_HANDLE_MAX_LENGTH,
+  LINKEDIN_PHOTO_URL_MAX_LENGTH,
+} from "#bridge/limits.js";
 export type {
   BridgeRunEnrichmentRequest,
   LinkedInConnectionItem,
@@ -121,9 +126,6 @@ export type {
 };
 export {
   bridgeRunEnrichmentRequestSchema,
-  LINKEDIN_CONNECTIONS_BATCH_MAX,
-  LINKEDIN_HANDLE_MAX_LENGTH,
-  LINKEDIN_PHOTO_URL_MAX_LENGTH,
   linkedInConnectionItemSchema,
   linkedInConnectionsBatchRequestSchema,
   linkedInEnrichmentSchema,

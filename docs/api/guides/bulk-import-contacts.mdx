@@ -1,13 +1,13 @@
 ---
 title: Bulk import custom contacts
 icon: Upload
-description: Import contacts from a vCard file or your own data over the REST API. Parse the rows first, preview them, then commit the ones you want to keep.
-last_updated: 2026-11-06
+description: Import contacts from a vCard file, an Outlook CSV, or your own data over the REST API. Parse the rows, preview them, then commit the ones you want to keep.
+last_updated: 2026-12-04
 ---
 
 ## Prerequisites
 
-Use the import endpoints when you have contact data outside LinkedIn or Instagram exports. A vCard (`.vcf`) export from another app is the simplest source, or you can build contacts programmatically.
+Use the import endpoints when you have contact data outside LinkedIn or Instagram exports. A vCard (`.vcf`) export from another app is the simplest source. An Outlook contacts export (`.csv`) also works. You can build contacts programmatically too.
 
 The flow is always **parse, preview, commit**. Parsing validates and normalizes rows. Committing writes the selected contacts to the account.
 
@@ -18,7 +18,7 @@ You need:
 
 All paths below are relative to your API origin. `https://api.usebondery.com` is the hosted origin.
 
-## vCard import
+## vCard and Outlook CSV import
 
 <Steps>
 <Step>
@@ -27,7 +27,22 @@ All paths below are relative to your API origin. `https://api.usebondery.com` is
 
 `POST /contacts/import/vcard/parse`
 
-Send the vCard file as `multipart/form-data`. The route reads every uploaded file part, so the field name is free. The response lists parsed contacts with validation metadata, so you can preview before writing anything.
+Send the file as `multipart/form-data`. The route reads every uploaded file part, so the field name is free. The response lists parsed contacts with validation metadata, so you can preview before writing anything.
+
+One request holds one kind of file: vCard files, or Outlook CSV files. The route reads the content of each file to find its kind, not only its name. A request that mixes the two fails with [`import_file_kinds_mixed`](/docs/api/errors/import_file_kinds_mixed).
+
+The route decodes each file by its own charset. A classic Outlook vCard in windows-1250 keeps its letters.
+
+For an Outlook CSV, use the export from Outlook on the web. It writes English column headings in every display language. A CSV with other headings fails with [`import_csv_unrecognized`](/docs/api/errors/import_csv_unrecognized). A CSV with more than 20,000 rows fails with [`import_row_limit_exceeded`](/docs/api/errors/import_row_limit_exceeded). A file that cannot be read, or a request with no file, fails with [`import_file_invalid`](/docs/api/errors/import_file_invalid). All four are HTTP 400.
+
+The response field `detectedSource` names the app that wrote the file:
+
+| File | `detectedSource` |
+|---|---|
+| Outlook CSV | `outlook` |
+| Classic Outlook vCard | `outlook` |
+| vCard from Google, Apple, Proton or Samsung | that app |
+| Seznam vCard, and any card with no marker | `null` |
 
 <PlatformCode
   posix={`curl -X POST "https://api.usebondery.com/contacts/import/vcard/parse" \\
@@ -52,12 +67,14 @@ Check each contact in the response. Drop invalid rows or duplicates before commi
 
 Send the contacts you want to import in the request body. Each commit accepts up to **25** contacts per request, so batch larger imports in chunks.
 
+Send the optional `source` field with the app name (for example `outlook` or `seznam`). It picks the default group for the new contacts. Outlook contacts go to a group named `Outlook`. Seznam contacts go to a group named `Seznam`. Any other source, or no source, uses the `Mobile Contacts` group.
+
 <PlatformCode
   posix={`curl -X POST "https://api.usebondery.com/contacts/import/vcard/commit" \\
   -H "Authorization: Bearer bondery_key_<keyId>_<secret>" \\
   -H "Content-Type: application/json" \\
-  -d '{"contacts": [/* contacts from the parse response */]}'`}
-  windows={`curl.exe -X POST "https://api.usebondery.com/contacts/import/vcard/commit" -H "Authorization: Bearer bondery_key_<keyId>_<secret>" -H "Content-Type: application/json" -d '{"contacts": [/* contacts from the parse response */]}'`}
+  -d '{"source": "outlook", "contacts": [/* contacts from the parse response */]}'`}
+  windows={`curl.exe -X POST "https://api.usebondery.com/contacts/import/vcard/commit" -H "Authorization: Bearer bondery_key_<keyId>_<secret>" -H "Content-Type: application/json" -d '{"source": "outlook", "contacts": [/* contacts from the parse response */]}'`}
 />
 
 Repeat until all batches are committed.

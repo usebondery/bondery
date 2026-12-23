@@ -19,10 +19,10 @@ import {
 } from "#linkedin/scrape/fetchDetails/voyagerShared.js";
 import { nonEmpty } from "#shared/text.js";
 
-const EDUCATION_WORD_RE = /education/i;
-const SCHOOL_WORD_RE = /school/i;
-const COLLECTION_WORD_RE = /collection/i;
-const SETTING_WORD_RE = /setting/i;
+const EDUCATION_WORD_RE = /education/iu;
+const SCHOOL_WORD_RE = /school/iu;
+const COLLECTION_WORD_RE = /collection/iu;
+const SETTING_WORD_RE = /setting/iu;
 /**
  * Resolves a school name from a schoolUrn or companyUrn via the Voyager API.
  * Returns the school name string or null if resolution fails.

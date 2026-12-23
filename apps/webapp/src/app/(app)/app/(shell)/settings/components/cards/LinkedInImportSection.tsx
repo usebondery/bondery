@@ -14,7 +14,7 @@ export function LinkedInImportSection() {
       actionLabel={t("ImportAction")}
       caption={tDataManagement("CategorySocials")}
       description={t("IntroDescription1")}
-      icon={<BrandIcon name="linkedin" size={32} />}
+      icon={<BrandIcon name="linkedinapp" size={32} />}
       onClick={() => openLinkedInImportModal()}
       title={t("LinkedIn")}
       variant="link"

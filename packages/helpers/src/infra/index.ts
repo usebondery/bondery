@@ -6,4 +6,4 @@ export {
   type ProbeReadinessStatus,
   readBuildMetadata,
   readRuntimeProductVersion,
-} from "./build-metadata.js";
+} from "#infra/build-metadata.js";

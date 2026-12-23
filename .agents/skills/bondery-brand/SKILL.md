@@ -25,7 +25,7 @@ For UI microcopy rules (buttons, errors, empty states, i18n), see `bondery-ux` �
 
 For 1:1 GitHub issue replies, support emails, and similar user messages, see [bondery-support-replies](../bondery-support-replies/SKILL.md).
 
-For visual assets (logo, colors, OG images), see `packages/branding` (`@bondery/branding`).
+For visual assets (logo, colors), see `packages/branding` (`@bondery/branding`). For Open Graph preview images (adding a page or a locale), read [references/og-images.md](references/og-images.md).
 
 ## Brand at a glance
 
@@ -65,6 +65,7 @@ For visual assets (logo, colors, OG images), see `packages/branding` (`@bondery/
 | Voice, tone, do/don't examples                                                                              | [references/voice-and-tone.md](references/voice-and-tone.md) |
 | Headline, taglines, pillars, **sources and AI clients**, brand marks, sample-data cast, landing copy limits | [references/messaging.md](references/messaging.md)           |
 | Values → product and comms behavior                                                                         | [references/values.md](references/values.md)                 |
+| Open Graph preview images: new page, new locale, fonts, checks                                              | [references/og-images.md](references/og-images.md)           |
 
 Full index: [references/README.md](references/README.md).
 
@@ -83,3 +84,4 @@ Related skills: [bondery-writing](../bondery-writing/SKILL.md) (Orwell-Hemingway
 - [ ] "Open startup" transparency only where appropriate (about, blog, changelog) — not forced into product UI
 - [ ] Speaks to a named **user group** and its job to be done, and still works for the secondary audience (thoughtful anyone)
 - [ ] Product UI strings still go through `packages/translations` per `bondery-ux`
+- [ ] A new page with its own `openGraph` has an `opengraph-image` file (see [og-images.md](references/og-images.md))

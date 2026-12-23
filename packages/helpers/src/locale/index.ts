@@ -17,10 +17,15 @@ export {
   resolveAppLanguageExonym,
 } from "#locale/languages.js";
 export {
+  resolveI18nextCookieLanguage,
   resolveLocaleFromAcceptLanguage,
   resolveLocaleFromAcceptLanguageHeader,
   resolveRequestLocale,
 } from "#locale/resolve-request-locale.js";
+export {
+  type I18nLanguageCookieOptions,
+  serializeI18nLanguageCookie,
+} from "#locale/serialize-i18n-language-cookie.js";
 export type {
   GroupedTimezoneGroup,
   GroupedTimezoneItem,

@@ -15,12 +15,12 @@ loadTestEnv();
 
 const MIGRATION_PATH = fileURLToPath(
   new URL(
-    "../../../../packages/db/prisma/migrations/20261223180000_canonical_social_handles/migration.sql",
+    "../../../../packages/db/prisma/migrations/20261224110000_canonical_social_handles/migration.sql",
     import.meta.url,
   ),
 );
 const FUNCTION_RE =
-  /CREATE OR REPLACE FUNCTION canonical_social_handle\([\s\S]*?\nAS \$\$[\s\S]*?\n\$\$;/;
+  /CREATE OR REPLACE FUNCTION canonical_social_handle\([\s\S]*?\nAS \$\$[\s\S]*?\n\$\$;/u;
 
 function temporaryFunctionSql(): string {
   const match = readFileSync(MIGRATION_PATH, "utf8").match(FUNCTION_RE);

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { htmlToMarkdown } from "./htmlToMarkdown.js";
-import { markdownToHtml } from "./markdownToHtml.js";
-import { extractPersonMentionIds } from "./personMentionFormat.js";
+import { htmlToMarkdown } from "#notes/htmlToMarkdown.js";
+import { markdownToHtml } from "#notes/markdownToHtml.js";
+import { extractPersonMentionIds } from "#notes/personMentionFormat.js";
 
 describe("notes mention conversion", () => {
   it("preserves mention id and label through html → markdown → html", () => {

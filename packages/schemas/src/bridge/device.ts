@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { createdAtSchema } from "#entities/_shared/schema.js";
-import { type BridgeConnectorStatus, bridgeConnectorStatusSchema } from "./connector-status.js";
+import {
+  type BridgeConnectorStatus,
+  bridgeConnectorStatusSchema,
+} from "#bridge/connector-status.js";
 import {
   BRIDGE_DEVICE_NAME_MAX_LENGTH,
   BRIDGE_ERROR_CODE_MAX_LENGTH,
@@ -9,7 +11,8 @@ import {
   bridgeConnectorSchema,
   bridgeRunStatusSchema,
   bridgeTriggerSchema,
-} from "./run.js";
+} from "#bridge/run.js";
+import { createdAtSchema } from "#entities/_shared/schema.js";
 
 const BRIDGE_ACCOUNT_LABEL_MAX_LENGTH = 120;
 const BRIDGE_ACCOUNT_REF_MAX_LENGTH = 100;

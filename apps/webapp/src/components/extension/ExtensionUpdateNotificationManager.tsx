@@ -2,6 +2,7 @@
 
 import { CHROME_EXTENSION_URL, isVersionBelow } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
+import { statusNotificationTemplate } from "@bondery/mantine-next";
 import { Button, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconPuzzle } from "@tabler/icons-react";
@@ -90,8 +91,7 @@ export function ExtensionUpdateNotificationManager() {
           }
 
           notifications.show(
-            {
-              autoClose: false,
+            statusNotificationTemplate({
               color: "red",
               id: EXTENSION_UPDATE_ID,
               message: (
@@ -109,10 +109,8 @@ export function ExtensionUpdateNotificationManager() {
                   </Button>
                 </Stack>
               ),
-              radius: "md",
               title: t("WebappNotificationTitle"),
-              withCloseButton: false,
-            },
+            }),
             statusNotificationsStore,
           );
         }

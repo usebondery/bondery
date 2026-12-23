@@ -1,0 +1,44 @@
+name: Bug
+description: Something broke.
+labels:
+  - "🐛 bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what broke. If this is a security vulnerability, use https://usebondery.com/security and do not open a public issue. Do not paste passwords, tokens, or private contact details.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Web app
+        - Mobile
+        - Chrome extension
+        - Self-hosted
+        - Website
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: Settings, or the image tag if you self-host. Leave this blank if you do not know.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Add steps only when the first box is not enough.

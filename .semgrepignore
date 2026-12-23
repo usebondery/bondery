@@ -1,0 +1,36 @@
+# Semgrep ignores generated output, vendored trees, tests, and docs —
+# findings there are noise, not actionable code.
+
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/.next/
+**/build/
+**/out/
+**/coverage/
+.turbo/
+
+# Generated code and artifacts
+**/generated/
+packages/db/src/generated/
+packages/translations/src/generated/
+**/*.generated.*
+llm-plugins/*/skills.generated.ts
+pnpm-lock.yaml
+
+# Tests and fixtures
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+**/fixtures/
+**/*.fixtures.*
+apps/api/src/test/
+apps/*/e2e/
+
+# Docs and agent config (markdown/yaml — not scannable JS/TS anyway,
+# but keeps intent explicit)
+docs/
+.agents/
+.claude/
+.github/instructions/

@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   agentFeedbackRequestSchema,
   apiSuccessResponseSchema,
@@ -13,7 +12,7 @@ import type {
   integrationProviderSchema,
   photoUploadResponseSchema,
   shareContactRequestSchema,
-} from "./schema.js";
+} from "#entities/api/schema.js";
 import type {
   AgentFeedbackRequest,
   ApiSuccessResponse,
@@ -27,7 +26,8 @@ import type {
   IntegrationProvider,
   PhotoUploadResponse,
   ShareContactRequest,
-} from "./types.js";
+} from "#entities/api/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _ApiSuccessResponse = Assert<
   IsEqual<ApiSuccessResponse, z.infer<typeof apiSuccessResponseSchema>>

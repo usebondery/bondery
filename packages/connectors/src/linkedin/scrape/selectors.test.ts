@@ -4,7 +4,7 @@ import { S } from "#linkedin/scrape/selectors.js";
 import type { SelectorDef } from "#shared/selectors.js";
 
 const KINDS = new Set(["risky", "stable", "test-hook"]);
-const KEBAB_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const KEBAB_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const entries = Object.entries(S) as [string, SelectorDef][];
 
 describe("selector registry", () => {
@@ -19,7 +19,8 @@ describe("selector registry", () => {
   });
 
   it("names each entry after its id", () => {
-    const camelOf = (id: string) => id.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+    const camelOf = (id: string) =>
+      id.replace(/-(?<char>[a-z0-9])/gu, (_, c: string) => c.toUpperCase());
     for (const [key, def] of entries) {
       assert.equal(key, camelOf(def.id));
     }

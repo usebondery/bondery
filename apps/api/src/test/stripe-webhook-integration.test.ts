@@ -16,8 +16,17 @@ import { loadTestEnv } from "./load-test-env.js";
 const WEBHOOK_SECRET = "whsec_stripe_webhook_integration_test";
 
 loadTestEnv();
+// getStripeClient() needs every Stripe key the `billing` registry entry names, because one
+// rule answers "Stripe is configured" for the health report, the client and the sync service.
 process.env["BONDERY_PRIVATE_STRIPE_WEBHOOK_SECRET"] = WEBHOOK_SECRET;
 process.env["BONDERY_PRIVATE_STRIPE_SECRET_KEY"] ??= "sk_test_stripe_webhook_integration_test";
+process.env["BONDERY_PUBLIC_STRIPE_PRICE_ID_MONTHLY"] ??= "price_monthly_integration_test";
+process.env["BONDERY_PUBLIC_STRIPE_PRICE_ID_ANNUAL"] ??= "price_annual_integration_test";
+process.env["BONDERY_PUBLIC_STRIPE_PUBLISHABLE_KEY"] ??= "pk_test_stripe_webhook_integration_test";
+// The webhook route belongs to the `billing` feature, and the operator switch is part of what
+// makes that feature available. Without it the route answers 404 and mirrors nothing, which is
+// the behaviour a deployment that sells no subscriptions wants.
+process.env["BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED"] = "true";
 
 const { createTestApp } = await import("./create-test-app.js");
 

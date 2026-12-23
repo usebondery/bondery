@@ -1,8 +1,7 @@
+import { resolvePosthogConnection } from "@bondery/helpers/features";
 import { type EventMessage, PostHog } from "posthog-node";
 import { isTestEnvironment } from "../../lib/platform/runtime-env.js";
 import { scrubEmails } from "../../lib/platform/telemetry/redact.js";
-
-const DEFAULT_POSTHOG_HOST = "https://eu.i.posthog.com";
 
 let client: PostHog | null | undefined;
 
@@ -52,15 +51,15 @@ export function getPosthogClient(): PostHog | null {
     return client;
   }
 
-  const key = process.env["BONDERY_PUBLIC_POSTHOG_KEY"] ?? "";
+  const connection = resolvePosthogConnection(process.env);
   client =
-    key && !isTestEnvironment()
-      ? new PostHog(key, {
+    connection && !isTestEnvironment()
+      ? new PostHog(connection.projectKey, {
           beforeSend: scrubExceptionEvent,
           enableExceptionAutocapture: true,
           flushAt: 1,
           flushInterval: 0,
-          host: process.env["BONDERY_PUBLIC_POSTHOG_HOST"] || DEFAULT_POSTHOG_HOST,
+          host: connection.host,
         })
       : null;
 

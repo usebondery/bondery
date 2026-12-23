@@ -102,3 +102,6 @@ scripts/dev/mcp-inspector.local.json
 
 # Plane MCP PAT (IDE only) — template is plane.env.local.example
 .agents/mcp/plane.env.local
+
+# DeepL API key for i18n translation tooling — template is deepl.env.local.example
+.agents/tools/deepl.env.local

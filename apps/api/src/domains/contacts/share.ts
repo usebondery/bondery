@@ -10,6 +10,7 @@ import { emailDocumentProps } from "../../lib/notifications/email-chrome.js";
 import { buildShareContactCopy } from "../../lib/notifications/email-copy-builders.js";
 import { formatEmailFrom } from "../../lib/notifications/email-from.js";
 import {
+  formatEmailDateFromIso,
   loadEmailNamespace,
   readCopyString,
   resolveEmailLocale,
@@ -173,6 +174,8 @@ export async function shareContact(
   const phones = has("phones") && Array.isArray(enriched.phones) ? enriched.phones : undefined;
   const emails = has("emails") && Array.isArray(enriched.emails) ? enriched.emails : undefined;
 
+  const formatContext = await resolveEmailLocale(user.id);
+
   const emailProps = {
     addresses: has("addresses")
       ? enriched.addresses
@@ -190,7 +193,7 @@ export async function shareContact(
     importantDates:
       has("importantDates") && importantDates.length > 0
         ? importantDates.map((entry) => ({
-            date: entry.date,
+            date: formatEmailDateFromIso(entry.date, formatContext),
             label: entry.type,
             type: entry.type,
           }))
@@ -220,7 +223,7 @@ export async function shareContact(
     whatsapp: has("whatsapp") ? (enriched.whatsapp ?? undefined) : undefined,
   };
 
-  const lng = (await resolveEmailLocale(user.id)).locale;
+  const lng = formatContext.locale;
   const bundle = loadEmailNamespace(lng, "ShareContactEmailBody");
   const copy = buildShareContactCopy(bundle);
   const subject = readCopyString(bundle, "subject", {

@@ -10,7 +10,7 @@ export {
   mergeRecommendationsCountResponseSchema,
   mergeRecommendationsResponseSchema,
   refreshMergeRecommendationsResponseSchema,
-} from "./schema.js";
+} from "#entities/merge/schema.js";
 export type {
   DeclineMergeRecommendationResponse,
   MergeAvatarIdentityResponse,
@@ -23,4 +23,4 @@ export type {
   MergeRecommendationsCountResponse,
   MergeRecommendationsResponse,
   RefreshMergeRecommendationsResponse,
-} from "./types.js";
+} from "#entities/merge/types.js";

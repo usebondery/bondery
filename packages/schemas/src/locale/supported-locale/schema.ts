@@ -1,6 +1,6 @@
 import { z } from "zod";
+import type { AppLocaleMetadata, SupportedLocale } from "#locale/supported-locale/types.js";
 import localeCatalog from "../../../locale/supported-locales.json" with { type: "json" };
-import type { AppLocaleMetadata, SupportedLocale } from "./types.js";
 
 /**
  * Postgres `public` enum name for `user_settings.language`.

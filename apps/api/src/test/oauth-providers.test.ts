@@ -7,22 +7,23 @@ import {
   serializerCompiler,
   validatorCompiler,
 } from "fastify-zod-openapi";
-import { oauthProviders } from "../lib/auth/oauth-provider-config.js";
 import { registerOAuthProvidersRoutes } from "../lib/auth/oauth-providers-routes.js";
 import {
   BETTER_AUTH_SIGN_IN_SOCIAL_PATH,
-  resolveUnconfiguredSocialOAuthProvider,
+  resolveSocialOAuthFeature,
 } from "../lib/auth/oauth-social-request.js";
-import { badRequest } from "../lib/platform/errors/http-errors.js";
 import { mapErrorToResponse } from "../lib/platform/errors/map-to-response.js";
 import type { AppFastifyInstance } from "../lib/platform/fastify-types.js";
+import { assertFeatureAvailable } from "../lib/platform/require-feature.js";
+import { featureSnapshotFor, fullyConfiguredFeatureEnv } from "./feature-snapshot.js";
 import { loadTestEnv } from "./load-test-env.js";
 
 /**
- * Minimal Fastify — no Better Auth, no Prisma. `buildApp` registers auth
- * strategies that construct the BA instance and probe Postgres.
+ * Minimal Fastify, with no Better Auth and no Prisma. `buildApp` registers auth strategies that
+ * construct the Better Auth instance and probe Postgres. The feature snapshot is decorated by
+ * hand, which is what `registerFeatures` does in the real app.
  */
-async function buildOAuthProvidersApp() {
+async function buildOAuthProvidersApp(env: Record<string, string>) {
   const app = Fastify()
     .withTypeProvider<FastifyZodOpenApiTypeProvider>()
     .setValidatorCompiler(validatorCompiler)
@@ -36,22 +37,14 @@ async function buildOAuthProvidersApp() {
     return reply.status(statusCode).send(body);
   });
 
+  app.decorate("features", featureSnapshotFor(env));
   registerOAuthProvidersRoutes(app as AppFastifyInstance);
 
   app.route({
     async handler(request) {
-      if (
-        resolveUnconfiguredSocialOAuthProvider(
-          request.method,
-          request.url,
-          request.body,
-          oauthProviders,
-        )
-      ) {
-        throw badRequest(
-          "OAuth provider is not configured on this instance",
-          "oauth_provider_not_configured",
-        );
+      const feature = resolveSocialOAuthFeature(request.method, request.url, request.body);
+      if (feature) {
+        assertFeatureAvailable(request, feature);
       }
 
       return { forwarded: true };
@@ -64,42 +57,73 @@ async function buildOAuthProvidersApp() {
   return app;
 }
 
+const SIGN_IN_GITHUB = {
+  headers: { "content-type": "application/json" },
+  method: "POST",
+  payload: { callbackURL: "http://localhost/login", provider: "github" },
+  url: BETTER_AUTH_SIGN_IN_SOCIAL_PATH,
+} as const;
+
 describe("oauth providers HTTP", () => {
-  it("gET /oauth-providers returns the boot snapshot from Fastify, not Better Auth", async () => {
+  it("gET /oauth-providers reads the feature snapshot, not Better Auth", async () => {
     loadTestEnv();
-    const app = await buildOAuthProvidersApp();
+    const app = await buildOAuthProvidersApp(fullyConfiguredFeatureEnv());
     const response = await app.inject({ method: "GET", url: API_ROUTES.OAUTH_PROVIDERS });
     assert.equal(response.statusCode, 200);
     assert.equal(response.headers["cache-control"], "public, max-age=60");
     const body = response.json() as {
       oauthProviders: { email: boolean; github: boolean; linkedin: boolean };
     };
-    assert.deepEqual(body.oauthProviders, oauthProviders);
+    assert.equal(body.oauthProviders.github, true);
+    assert.equal(body.oauthProviders.linkedin, true);
     assert.equal(typeof body.oauthProviders.email, "boolean");
-    assert.equal(typeof body.oauthProviders.github, "boolean");
-    assert.equal(typeof body.oauthProviders.linkedin, "boolean");
     await app.close();
   });
 
-  it("pOST /auth/sign-in/social returns oauth_provider_not_configured when the snapshot is false", async () => {
+  it("gET /oauth-providers reports a provider off while its feature is unconfigured", async () => {
     loadTestEnv();
-    if (oauthProviders.github) {
-      // Boot-time snapshot is frozen at module init; mutating process.env
-      // cannot flip it. Path matching is covered in oauth-social-request.test.ts.
-      return;
-    }
+    const app = await buildOAuthProvidersApp({});
+    const response = await app.inject({ method: "GET", url: API_ROUTES.OAUTH_PROVIDERS });
+    const body = response.json() as { oauthProviders: { github: boolean; linkedin: boolean } };
+    assert.equal(body.oauthProviders.github, false);
+    assert.equal(body.oauthProviders.linkedin, false);
+    await app.close();
+  });
 
-    const app = await buildOAuthProvidersApp();
-    const response = await app.inject({
-      headers: { "content-type": "application/json" },
-      method: "POST",
-      payload: { callbackURL: "http://localhost/login", provider: "github" },
-      url: BETTER_AUTH_SIGN_IN_SOCIAL_PATH,
-    });
-    assert.equal(response.statusCode, 400);
+  it("pOST /auth/sign-in/social answers 404 feature_unavailable while the feature is off", async () => {
+    loadTestEnv();
+    const app = await buildOAuthProvidersApp({});
+    const response = await app.inject(SIGN_IN_GITHUB);
+    assert.equal(response.statusCode, 404);
     const body = response.json() as { error: { code: string; type: string } };
-    assert.equal(body.error.code, "oauth_provider_not_configured");
-    assert.equal(body.error.type, "invalid_request_error");
+    assert.equal(body.error.code, "feature_unavailable");
+    assert.equal(body.error.type, "not_found_error");
+    await app.close();
+  });
+
+  it("pOST /auth/sign-in/social reaches Better Auth once the feature is available", async () => {
+    loadTestEnv();
+    const app = await buildOAuthProvidersApp(fullyConfiguredFeatureEnv());
+    const response = await app.inject(SIGN_IN_GITHUB);
+    assert.equal(response.statusCode, 200);
+    assert.deepEqual(response.json(), { forwarded: true });
+    await app.close();
+  });
+
+  it("gates GitHub and LinkedIn separately", async () => {
+    loadTestEnv();
+    const full = fullyConfiguredFeatureEnv();
+    const githubOnly = Object.fromEntries(
+      Object.entries(full).filter(([key]) => !key.includes("LINKEDIN")),
+    );
+    const app = await buildOAuthProvidersApp(githubOnly);
+
+    assert.equal((await app.inject(SIGN_IN_GITHUB)).statusCode, 200);
+    const linkedin = await app.inject({
+      ...SIGN_IN_GITHUB,
+      payload: { callbackURL: "http://localhost/login", provider: "linkedin" },
+    });
+    assert.equal(linkedin.statusCode, 404);
     await app.close();
   });
 });

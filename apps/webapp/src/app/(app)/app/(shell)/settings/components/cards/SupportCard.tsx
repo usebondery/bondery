@@ -1,6 +1,7 @@
 "use client";
 
 import { WEBSITE_ROUTES } from "@bondery/helpers/globals/paths";
+import { AnchorLink, hrefAssert } from "@bondery/mantine-next";
 import {
   CardSection,
   Group,
@@ -68,9 +69,16 @@ function SupportItemCard({ icon: Icon, title, description, href, onClick }: Supp
 
   if (href) {
     return (
-      <UnstyledButton component="a" href={href} rel="noopener noreferrer" target="_blank" w="100%">
+      <AnchorLink
+        c="inherit"
+        display="block"
+        href={hrefAssert(href)}
+        target="_blank"
+        underline="never"
+        w="100%"
+      >
         {inner}
-      </UnstyledButton>
+      </AnchorLink>
     );
   }
 

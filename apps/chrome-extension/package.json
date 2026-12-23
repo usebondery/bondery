@@ -1,7 +1,6 @@
 {
   "dependencies": {
     "@bondery/branding": "workspace:*",
-    "@bondery/connectors": "workspace:*",
     "@bondery/helpers": "workspace:*",
     "@bondery/mantine-next": "workspace:*",
     "@bondery/schemas": "workspace:*",
@@ -20,7 +19,8 @@
     "react-dom": "^19.3.0",
     "react-email": "^6.11.16",
     "react-i18next": "^18.0.3",
-    "transliteration": "^2.7.0"
+    "transliteration": "^2.7.0",
+    "@bondery/connectors": "workspace:*"
   },
   "description": "Bondery Extension",
   "devDependencies": {
@@ -41,18 +41,18 @@
   "scripts": {
     "build": "pnpm exec wxt build",
     "build:firefox": "pnpm exec wxt build -b firefox",
-    "check:env": "tsx scripts/check-env.ts",
+    "check:env": "tsx --conditions=@bondery/source scripts/check-env.ts",
     "check:extension-patterns": "tsx scripts/check-extension-patterns.ts",
     "check:types": "node ../../scripts/dev/tsc-native.mjs --noEmit",
-    "dev": "pnpm exec wxt",
-    "dev:firefox": "pnpm exec wxt -b firefox",
-    "test": "tsx --test 'src/**/*.test.ts'",
+    "dev": "cross-env NODE_OPTIONS=--conditions=@bondery/source wxt",
+    "dev:firefox": "cross-env NODE_OPTIONS=--conditions=@bondery/source wxt -b firefox",
     "generate-icons": "tsx scripts/generate-icons.ts",
     "postinstall": "wxt prepare",
     "prebuild": "tsx scripts/generate-icons.ts",
     "zip": "pnpm exec wxt zip",
-    "zip:firefox": "pnpm exec wxt zip -b firefox"
+    "zip:firefox": "pnpm exec wxt zip -b firefox",
+    "test": "tsx --test 'src/**/*.test.ts'"
   },
   "type": "module",
-  "version": "1.11.5"
+  "version": "1.12.1-rc.10"
 }

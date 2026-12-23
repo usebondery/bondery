@@ -1,5 +1,5 @@
-import { t } from "./manifest-targets.js";
-import type { EnvVarDef } from "./manifest-types.js";
+import { t } from "#env/manifest-targets.js";
+import type { EnvVarDef } from "#env/manifest-types.js";
 
 export const AUTH_ENTRIES: EnvVarDef[] = [
   // --- Auth (Better Auth) ---
@@ -24,6 +24,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
     description:
       "GitHub OAuth client id for Better Auth (from GitHub → Settings → Developer settings → OAuth apps)",
     exampleValue: "",
+    feature: "auth-github",
     group: "Auth",
     requiredIn: [],
     secret: false,
@@ -36,6 +37,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
     description:
       "GitHub OAuth client secret for Better Auth (shown once when you create the OAuth app)",
     exampleValue: "",
+    feature: "auth-github",
     group: "Auth",
     requiredIn: [],
     secret: true,
@@ -48,6 +50,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
     description:
       "LinkedIn OAuth client id for Better Auth (from LinkedIn Developer Portal → your app)",
     exampleValue: "",
+    feature: "auth-linkedin",
     group: "Auth",
     requiredIn: [],
     secret: false,
@@ -58,23 +61,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
     deployExample: { group: "Better Auth", include: true, value: "" },
     description: "LinkedIn OAuth client secret for Better Auth (from LinkedIn Developer Portal)",
     exampleValue: "",
-    group: "Auth",
-    requiredIn: [],
-    secret: true,
-    targets: [t("api")],
-  },
-  {
-    canonical: "BONDERY_AUTH_REVIEWER_EMAIL",
-    deployExample: {
-      commented: true,
-      group: "Better Auth",
-      include: true,
-      value: "",
-    },
-    description:
-      "Optional reviewer magic-link address. Empty disables reviewer sign-in. The value stays in Infisical.",
-    dokploySync: { targets: ["services"] },
-    exampleValue: "",
+    feature: "auth-linkedin",
     group: "Auth",
     requiredIn: [],
     secret: true,

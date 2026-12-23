@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { EmailAddress, LoginEmailFormValues } from "./types.js";
+import type { EmailAddress, LoginEmailFormValues } from "#primitives/email/types.js";
 
 export const emailAddressSchema = z
   .string()

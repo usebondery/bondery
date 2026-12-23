@@ -1,0 +1,38 @@
+---
+title: "ADR 0041: Outbound requests to untrusted URLs"
+hidden: true
+last_updated: 2026-12-23
+---
+
+# ADR 0041: Outbound requests to untrusted URLs
+
+**Status:** Accepted
+**Date:** 2026-12-23
+
+## Context
+
+The API downloads images from URLs that it does not choose: a photo link in a vCard, a profile photo or logo from the extension, and the avatar of a sign-in provider. Each place called `fetch()` directly. A signed-in user could make the server open an address on its private network (server-side request forgery).
+
+## Decision
+
+1. **One module opens untrusted URLs.** `apps/api/src/lib/outbound/` holds the address list, the agents, the request rules and the image helper. A Biome plugin rejects a direct request elsewhere in the API.
+2. **The address check runs on the socket.** Node's `net.BlockList` refuses a non-public address when the socket connects, after DNS. This closes DNS rebinding and adds no dependency. `https` ignores the option, so the HTTPS agent opens the TCP socket itself and runs TLS on it.
+3. **Each redirect is a new request.** The module follows three at most and applies every rule again.
+4. **Time and size are limits on the stream.** One deadline of 8 seconds covers all hops and the body. The byte cap is the avatar limit.
+5. **vCard photo links still work.** The guard makes the download safe. Accepting only embedded photos would drop photos without a message.
+6. **Expected hosts are logged, not enforced.** An incomplete list would drop photos silently. The logs show if the list can be enforced later.
+7. **A user cannot set `user.image`.** Better Auth `/update-user` refuses it. The image comes from the sign-in provider or an upload.
+8. **The vCard export reads the photo from storage,** not over HTTP.
+9. **No setting allows private addresses.** This includes self-hosted deployments.
+
+## Alternatives
+
+- **Resolve, check, then `fetch()`.** DNS can change between the check and the request.
+- **An `undici` dispatcher.** It works, but adds a dependency that must match the version inside Node.
+- **An egress proxy.** It also covers requests from dependencies, but every self-hoster would run one more service. Consider it when a feature opens arbitrary URLs often, such as outgoing webhooks or link previews.
+
+## Consequences
+
+- A photo link to a private address is skipped, and the contact is still imported. A self-hoster whose contacts app links to photos on a home network must export them embedded.
+- An import with many slow links takes longer, because five downloads run at a time.
+- The guard does not see a request that a dependency sends.

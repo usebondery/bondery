@@ -19,7 +19,7 @@ import { WebappRuntimeConfigShell } from "@/components/shell/WebappRuntimeConfig
 import { localeBodyFontStyle } from "@/lib/i18n/localeFont";
 import { resolveLocaleSettings } from "@/lib/i18n/resolveLocaleSettings";
 import { rootMetadata } from "@/lib/metadata/rootMetadata";
-import { buildWebappRuntimeConfigFromEnv } from "@/lib/platform/runtimeConfig.server";
+import { resolveWebappRuntimeConfig } from "@/lib/platform/deploymentFeatures.server";
 import { computeColorScheme } from "@/lib/theme/computeColorScheme";
 import { resolveSsrColorScheme } from "@/lib/theme/resolveSsrColorScheme";
 
@@ -43,15 +43,15 @@ export default async function RootLayout({
 }>) {
   const headersList = await headers();
   const nonce = headersList.get("x-nonce") ?? undefined;
-  const [{ locale }, colorScheme] = await Promise.all([
+  const [{ locale }, colorScheme, runtimeConfig] = await Promise.all([
     resolveLocaleSettings(),
     resolveSsrColorScheme(),
+    resolveWebappRuntimeConfig(),
   ]);
   const documentDirection = dirForLocale(locale);
   const localeFontStyle = localeBodyFontStyle(locale);
   const prefersDark = headersList.get("sec-ch-prefers-color-scheme") === "dark";
   const computedColorScheme = computeColorScheme(colorScheme, prefersDark);
-  const runtimeConfig = buildWebappRuntimeConfigFromEnv();
   const runtimeConfigJson = JSON.stringify(runtimeConfig).replaceAll("<", "\\u003c");
 
   return (

@@ -1,0 +1,20 @@
+/* InputWithButtons: buttons inside the input's right section. The section is as tall as the
+   input, each button fills it, and the last one follows the input's corner radius. Selectors
+   include the strip class so they win over Mantine's button styles whatever the load order. */
+.inputButtons {
+  display: flex;
+  flex-wrap: nowrap;
+  block-size: 100%;
+}
+
+.inputButtons .inputButton {
+  block-size: 100%;
+  /* A thin line between the text and the first button, and between buttons. */
+  border-inline-start: 1px solid var(--mantine-color-default-border);
+  border-radius: 0;
+}
+
+.inputButtons .inputButton:last-child {
+  border-start-end-radius: var(--input-radius);
+  border-end-end-radius: var(--input-radius);
+}

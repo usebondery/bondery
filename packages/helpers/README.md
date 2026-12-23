@@ -39,9 +39,10 @@ const names = createContactFromFullNameSchema.parse({ fullName: values.fullName 
 - `@bondery/helpers/globals` — routes, app links, product metadata
 - `@bondery/helpers/globals/paths` — `API_ROUTES`, `WEBAPP_ROUTES`, etc.
 - `@bondery/helpers/platform` — social platform URL details and parsers
-- `@bondery/helpers/name` — name cleaning and parsing
+- `@bondery/helpers/name` — name cleaning, parsing and `repairDirectoryName` (staff-directory names with titles in the given slot; pass `hasTitleAffixes` when the card has a title prefix or suffix, so a lone given name such as `Ma` is kept otherwise)
+- `@bondery/helpers/contact-file` — `decodeContactFileBytes(bytes, { fallbackCharset? })` turns uploaded vCard or CSV bytes into text (BOM, UTF-8, `CHARSET=`, then `fallbackCharset`, then windows-1252). `legacyCharsetForCountry(countryCode)` gives the Windows code page that a PC in that country most likely used, for `fallbackCharset`. It is a guess: an ANSI CSV has no BOM and no `CHARSET=`, so the bytes cannot name their code page. An unknown `fallbackCharset` label is ignored.
 - `@bondery/helpers/address` — address formatting and geocode suggestion mapping
-- `@bondery/helpers/date` — date range and duration formatting
+- `@bondery/helpers/date` — local calendar-day parse/format, date range and duration formatting
 - `@bondery/helpers/text` — inline token parsing and reading-time helpers
 - `@bondery/helpers/version` — semantic version comparison
 - `@bondery/helpers/interactions` — interaction type runtime constants

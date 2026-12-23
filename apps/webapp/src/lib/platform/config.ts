@@ -5,6 +5,7 @@
 import {
   CONTACT_ADDRESS_TYPE_OPTIONS,
   CONTACT_CHANNEL_TYPE_OPTIONS,
+  CONTACT_PHONE_TYPE_OPTIONS,
   IMPORTANT_DATE_TYPE_META,
 } from "@bondery/helpers";
 import { GEOCODE_SUGGEST_DEBOUNCE_MS } from "@bondery/helpers/address";
@@ -12,6 +13,7 @@ import type {
   ContactAddressType,
   ContactType,
   ImportantDateType,
+  PhoneType,
   RelationshipType,
 } from "@bondery/schemas";
 import {
@@ -98,36 +100,15 @@ export const RELATIONSHIP_TYPE_OPTIONS: ReadonlyArray<{
   { emoji: "🔗", value: "other" },
 ] as const;
 
-export const CONTACT_METHOD_TYPE_OPTIONS: ReadonlyArray<{
-  emoji: string;
-  label: string;
-  value: ContactType;
-}> = (() => {
-  const options: Array<{
-    emoji: string;
-    label: string;
-    value: ContactType;
-  }> = [];
-  for (const option of CONTACT_CHANNEL_TYPE_OPTIONS) {
-    options.push({
-      ...option,
-      label: option.value === "work" ? "Work" : "Home",
-    });
-  }
-  return options;
-})();
-
 export const PHONE_TYPE_OPTIONS: ReadonlyArray<{
-  value: ContactType;
+  value: PhoneType;
   emoji: string;
-  label: string;
-}> = CONTACT_METHOD_TYPE_OPTIONS;
+}> = CONTACT_PHONE_TYPE_OPTIONS;
 
 export const EMAIL_TYPE_OPTIONS: ReadonlyArray<{
   value: ContactType;
   emoji: string;
-  label: string;
-}> = CONTACT_METHOD_TYPE_OPTIONS;
+}> = CONTACT_CHANNEL_TYPE_OPTIONS;
 
 export const ADDRESS_TYPE_OPTIONS: ReadonlyArray<{
   emoji: string;
@@ -140,9 +121,18 @@ export const ADDRESS_TYPE_OPTIONS: ReadonlyArray<{
     value: ContactAddressType;
   }> = [];
   for (const option of CONTACT_ADDRESS_TYPE_OPTIONS) {
+    const resolveLabel = () => {
+      if (option.value === "work") {
+        return "Work";
+      }
+      if (option.value === "other") {
+        return "Other";
+      }
+      return "Home";
+    };
     options.push({
       ...option,
-      label: option.value === "work" ? "Work" : option.value === "other" ? "Other" : "Home",
+      label: resolveLabel(),
     });
   }
   return options;

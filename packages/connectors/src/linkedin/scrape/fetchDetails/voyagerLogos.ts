@@ -6,7 +6,7 @@ import type { ScrapeContext } from "#linkedin/scrape/contract.js";
 import { type VoyagerEntity, voyagerFetch } from "#linkedin/scrape/fetchDetails/voyagerShared.js";
 import type { WorkEntry } from "#linkedin/scrape/workExperience.js";
 
-const DIGITS_ONLY_RE = /^\d+$/;
+const DIGITS_ONLY_RE = /^\d+$/u;
 /** How deep the logo search descends into nested Voyager image objects. */
 const MAX_LOGO_SEARCH_DEPTH = 5;
 

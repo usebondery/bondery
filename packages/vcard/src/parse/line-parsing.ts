@@ -1,6 +1,6 @@
 import type { VCardParameter, VCardProperty } from "#model.js";
 
-const FA_RE = /^[0-9A-Fa-f]{2}$/;
+const FA_RE = /^[0-9A-Fa-f]{2}$/u;
 
 /** Checks whether a content line has ENCODING=QUOTED-PRINTABLE in the property parameters. */
 function isQuotedPrintableLine(line: string): boolean {
@@ -15,11 +15,23 @@ function isQuotedPrintableLine(line: string): boolean {
 /** A quoted-printable escape is `=` followed by two hex digits, as in `=C4`. */
 const QUOTED_PRINTABLE_ESCAPE_LENGTH = 3;
 
+const UTF8_LABEL = "utf-8";
+
+/** Decodes bytes with a `CHARSET` label. A missing, empty or unknown label means UTF-8. */
+function decodeBytes(bytes: Uint8Array, charset: string | undefined): string {
+  try {
+    return new TextDecoder(charset ?? UTF8_LABEL).decode(bytes);
+  } catch {
+    return new TextDecoder(UTF8_LABEL).decode(bytes);
+  }
+}
+
 /**
- * Decodes a quoted-printable encoded string to a UTF-8 string.
- * Handles multi-byte UTF-8 sequences (e.g. =C4=8D → č).
+ * Decodes a quoted-printable encoded string.
+ * The escaped bytes are text in the property's `CHARSET` (UTF-8 when it has none), so `=C4=8D`
+ * is `č` in UTF-8 and `=D8` is `Ř` in windows-1250.
  */
-function decodeQuotedPrintable(value: string): string {
+function decodeQuotedPrintable(value: string, charset?: string): string {
   const bytes: number[] = [];
   let i = 0;
   while (i < value.length) {
@@ -35,7 +47,7 @@ function decodeQuotedPrintable(value: string): string {
     bytes.push(value.charCodeAt(i));
     i += 1;
   }
-  return new TextDecoder("utf-8").decode(new Uint8Array(bytes));
+  return decodeBytes(new Uint8Array(bytes), charset);
 }
 
 function findContentDelimiter(line: string) {
@@ -119,7 +131,7 @@ function parseParameters(tokens: string[]): VCardParameter[] {
 
     const name = token.slice(0, equalsIndex).trim().toUpperCase();
     const rawValue = token.slice(equalsIndex + 1).trim();
-    const values = splitCommaTokens(rawValue).map((value) => value.replace(/^"|"$/g, ""));
+    const values = splitCommaTokens(rawValue).map((value) => value.replace(/^"|"$/gu, ""));
     parameters.push({ name, values });
   }
 
@@ -127,7 +139,7 @@ function parseParameters(tokens: string[]): VCardParameter[] {
 }
 
 export function unfoldLines(input: string): string[] {
-  const normalized = input.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const normalized = input.replace(/\r\n/gu, "\n").replace(/\r/gu, "\n");
   const physicalLines = normalized.split("\n");
   const logicalLines: string[] = [];
 
@@ -142,7 +154,7 @@ export function unfoldLines(input: string): string[] {
     }
 
     // vCard 2.1 quoted-printable soft line break: previous line ends with '='
-    if (previous !== undefined && previous.endsWith("=") && isQuotedPrintableLine(previous)) {
+    if (previous?.endsWith("=") && isQuotedPrintableLine(previous)) {
       // Remove trailing '=' and append current line
       logicalLines.pop();
       logicalLines.push(previous.slice(0, -1) + line);
@@ -179,7 +191,9 @@ export function parseContentLine(line: string): VCardProperty {
 
   // Decode quoted-printable value when the encoding parameter is present (vCard 2.1/3.0)
   const encoding = parameters.find((p) => p.name === "ENCODING")?.values[0]?.toLowerCase();
-  const decodedValue = encoding === "quoted-printable" ? decodeQuotedPrintable(value) : value;
+  const charset = parameters.find((p) => p.name === "CHARSET")?.values[0];
+  const decodedValue =
+    encoding === "quoted-printable" ? decodeQuotedPrintable(value, charset) : value;
 
   return {
     group,

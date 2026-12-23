@@ -1,6 +1,7 @@
 "use client";
 
-import { Checkbox, Group } from "@mantine/core";
+import { Checkbox } from "@bondery/mantine-next";
+import { Group } from "@mantine/core";
 import { NodeViewContent, type NodeViewProps, NodeViewWrapper } from "@tiptap/react";
 
 type TaskItemAttrs = {

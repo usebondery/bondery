@@ -1,0 +1,34 @@
+---
+title: import_file_invalid
+description: "The file could not be read as a vCard or an Outlook CSV, or the request had no file. Check that it is a .vcf or .csv export, then upload it again."
+last_updated: 2026-12-04
+---
+
+## When this happens
+
+The contacts-file parse could not read the upload. Typical causes: the request has no file; a `.vcf` file is not a valid vCard, or is cut off; a CSV is malformed, for example a quote that never closes. Nothing is written when this error is returned.
+
+## What your integration should do
+
+Do not retry the same bytes. Ask the user to export the contacts again from the source app and upload the new file. The file must be a `.vcf` vCard file or an Outlook contacts `.csv` file.
+
+## What end users should see
+
+Show `common.errors.api.import_file_invalid`. Never show the API `message` field.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `invalid_request_error` |
+| **HTTP status** | 400 |
+| **code** | `import_file_invalid` |
+| **doc_url** | `/docs/api/errors/import_file_invalid` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/routes/import/vcard/parser.ts`
+- `apps/api/src/routes/import/vcard/vcard-reader.ts`
+- `apps/api/src/lib/import/outlook-csv/index.ts`

@@ -16,14 +16,16 @@ import {
   exportTagsFileSchema,
   isBonderyExportAvatarFolderPath,
   matchBonderyExportAvatarEntry,
+  upgradeLegacyYearlessDate,
+  YEARLESS_DATE_SENTINEL,
 } from "@bondery/schemas";
 import AdmZip from "adm-zip";
 import type { FastifyBaseLogger } from "fastify";
 import { BYTES_PER_MIB, validateImageMagicBytes } from "../platform/config.js";
 import { badRequest } from "../platform/errors/http-errors.js";
 
-const A_ZA_Z_PATTERN = /^[a-zA-Z]:/;
-const TRAILING_SLASH_PATTERN = /\/$/;
+const A_ZA_Z_PATTERN = /^[a-zA-Z]:/u;
+const TRAILING_SLASH_PATTERN = /\/$/u;
 
 const MAX_NON_PHOTO_ZIP_ENTRIES = 32;
 const MAX_PHOTO_ZIP_FILES = 10_000;
@@ -31,7 +33,7 @@ const MAX_UNCOMPRESSED_MIB = 200;
 const MAX_UNCOMPRESSED_BYTES = MAX_UNCOMPRESSED_MIB * BYTES_PER_MIB;
 const MAX_PHOTO_BYTES = AVATAR_UPLOAD.maxFileSizeBytes;
 
-const FOLLOWERS_JSON_PATTERN = /^followers(?:_\d+)?\.json$/;
+const FOLLOWERS_JSON_PATTERN = /^followers(?:_\d+)?\.json$/u;
 
 const REQUIRED_ROOT_FILES = new Set<string>([
   "manifest.json",
@@ -147,6 +149,27 @@ function photoSourcePersonId(entryName: string): string | null {
     return null;
   }
   return sourcePersonId;
+}
+
+/**
+ * Moves the dates of an older archive to the current placeholder year. An older archive has no
+ * `yearlessDateYear` in its manifest, and its 1904 means "no year". A marked archive is
+ * unchanged, because its 1904 is a real year. Old archives do not expire, so this rule stays.
+ */
+function upgradeExportDates(
+  records: ExportPersonRecord[],
+  yearlessDateYear: number | undefined,
+): ExportPersonRecord[] {
+  if (yearlessDateYear === YEARLESS_DATE_SENTINEL) {
+    return records;
+  }
+  return records.map((person) => ({
+    ...person,
+    importantDates: person.importantDates.map((entry) => ({
+      ...entry,
+      date: upgradeLegacyYearlessDate(entry.date),
+    })),
+  }));
 }
 
 export type { ParsedBonderyExport, ParsedGroupMembership, ParsedTagMembership };
@@ -307,8 +330,8 @@ export function parseBonderyExportZip(
     ),
     groups: groupsFile.data.records,
     interactions: interactionsFile.data.records,
-    myself: myselfFile.data.records,
-    people: peopleFile.data.records,
+    myself: upgradeExportDates(myselfFile.data.records, manifestParsed.data.yearlessDateYear),
+    people: upgradeExportDates(peopleFile.data.records, manifestParsed.data.yearlessDateYear),
     photos,
     photosSkipped,
     relationships: relationshipsFile.data.records,

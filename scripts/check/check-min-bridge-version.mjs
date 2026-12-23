@@ -10,8 +10,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const VERSION_RE = /^(\d+)\.(\d+)\.(\d+)$/;
-const MIN_BRIDGE_VERSION_RE = /export const MIN_BRIDGE_VERSION: string = "([^"]*)";/;
+const VERSION_RE = /^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$/u;
+const MIN_BRIDGE_VERSION_RE = /export const MIN_BRIDGE_VERSION: string = "(?<version>[^"]*)";/u;
 
 /**
  * What is wrong with the Bridge floor.
@@ -27,7 +27,7 @@ function bridgeVersionFailures(min) {
 
 function readMinBridgeVersion(root) {
   const paths = readFileSync(join(root, "packages/helpers/src/globals/paths.ts"), "utf8");
-  const min = MIN_BRIDGE_VERSION_RE.exec(paths)?.[1];
+  const min = MIN_BRIDGE_VERSION_RE.exec(paths)?.groups?.version;
   if (min === undefined) {
     throw new Error("Could not find MIN_BRIDGE_VERSION in packages/helpers/src/globals/paths.ts");
   }

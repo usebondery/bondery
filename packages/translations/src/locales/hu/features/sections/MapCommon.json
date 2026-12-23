@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Térképforrások",
   "AttributionTooltip": "Az OpenStreetMap közreműködői. Csempék: OpenFreeMap.",
+  "ClusterCountAria": "{count} személy ezen a helyen",
+  "ClusterCountAria_one": "{count} személy ezen a helyen",
+  "ClusterCountAria_other": "{count} személy ezen a helyen",
   "Location": "Hely",
   "ZoomControls": "Térkép nagyítása",
   "ZoomIn": "Nagyítás",

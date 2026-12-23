@@ -42,4 +42,6 @@ detachPromise(
   }),
 );
 
-export default i18n;
+const bridgeI18n = i18n;
+
+export default bridgeI18n;

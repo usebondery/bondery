@@ -8,19 +8,19 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { withFakeTimers } from "#linkedin/scrape/__fixtures__/memoryHost.js";
+import {
+  createHarness,
+  FULL_DOM_PAGE,
+  loadFixture,
+  withoutSection,
+} from "#linkedin/scrape/__fixtures__/sectionHarness.js";
 import type { SectionResult, SectionScraper } from "#linkedin/scrape/contract.js";
 import { bioSection } from "#linkedin/scrape/sections/bio.js";
 import { educationSection } from "#linkedin/scrape/sections/education.js";
 import { identitySection } from "#linkedin/scrape/sections/identity.js";
 import { locationSection } from "#linkedin/scrape/sections/memberLocation.js";
 import { workHistorySection } from "#linkedin/scrape/sections/workHistory.js";
-import { withFakeTimers } from "../__fixtures__/memoryHost.js";
-import {
-  createHarness,
-  FULL_DOM_PAGE,
-  loadFixture,
-  withoutSection,
-} from "../__fixtures__/sectionHarness.js";
 
 const TOPCARD_KEY = 'componentkey="profile-refACoAAAZsyntheticDownId000000exampleTopcard"';
 const ABOUT_KEY =
@@ -29,7 +29,7 @@ const EXPERIENCE_KEY =
   'componentkey="profile-refACoAAAZsyntheticDownId000000exampleExperienceTopLevelSection"';
 const EDUCATION_KEY =
   'componentkey="profile-refACoAAAZsyntheticDownId000000exampleEducationTopLevelSection"';
-const TYPESETTING_RE = /typesetting tools/;
+const TYPESETTING_RE = /typesetting tools/u;
 /** A page that did not load: no heading at all. */
 const BLANK_PAGE = "<!doctype html><html><body><main></main></body></html>";
 

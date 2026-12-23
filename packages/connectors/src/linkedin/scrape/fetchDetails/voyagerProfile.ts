@@ -43,7 +43,7 @@ function profileGraphqlPathByVanity(username: string): string {
 
 function dashProfilePath(memberIdentity: string): string {
   return (
-    `/voyager/api/identity/dash/profiles?q=memberIdentity` +
+    "/voyager/api/identity/dash/profiles?q=memberIdentity" +
     `&memberIdentity=${encodeURIComponent(memberIdentity)}` +
     `&decorationId=${FULL_PROFILE_DECORATION}`
   );

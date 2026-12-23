@@ -14,8 +14,8 @@ import type {
 } from "#linkedin/scrape/transport/types.js";
 import type { LogSink } from "#shared/log.js";
 
-const JSESSIONID_COOKIE_RE = /JSESSIONID="?([^";]+)"?/;
-const AUTH_WALL_URL_RE = /\/checkpoint\b|authwall/i;
+const JSESSIONID_COOKIE_RE = /JSESSIONID="?(?<token>[^";]+)"?/u;
+const AUTH_WALL_URL_RE = /\/checkpoint\b|authwall/iu;
 const DEFAULT_VOYAGER_TIMEOUT_MS = 8000;
 const DOCUMENT_TIMEOUT_MS = 15_000;
 
@@ -25,7 +25,7 @@ function isAuthRedirect(response: Response): boolean {
 
 function createVoyagerTransport(win: LiveWindow, log: LogSink): VoyagerTransport {
   const getCsrfToken = (): string | null =>
-    win.document.cookie.match(JSESSIONID_COOKIE_RE)?.[1] ?? null;
+    win.document.cookie.match(JSESSIONID_COOKIE_RE)?.groups?.["token"] ?? null;
 
   return {
     getCsrfToken,

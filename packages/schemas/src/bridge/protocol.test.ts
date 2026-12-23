@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { LINKEDIN_HANDLE_MAX_LENGTH } from "./linkedin.js";
+import { LINKEDIN_HANDLE_MAX_LENGTH } from "#bridge/linkedin.js";
 import {
   BRIDGE_DISCOVER_CONNECTIONS_MAX,
   BRIDGE_DISPLAY_NAME_MAX_LENGTH,
@@ -11,7 +11,7 @@ import {
   BRIDGE_REQUEST_ID_MAX_LENGTH,
   bridgeDispatchSchema,
   bridgeReplySchema,
-} from "./protocol.js";
+} from "#bridge/protocol.js";
 
 const RUN_ID = "33333333-3333-4333-8333-333333333333";
 const REQUEST_ID = "req-1";

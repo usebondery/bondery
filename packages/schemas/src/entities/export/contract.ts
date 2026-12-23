@@ -1,5 +1,4 @@
 import type { z } from "zod";
-import type { Assert, IsEqual } from "#internal/type-equality.js";
 import type {
   bonderyExportFormatSchema,
   exportCountsSchema,
@@ -15,7 +14,7 @@ import type {
   importResultResponseSchema,
   importResultSchema,
   importTypeResultSchema,
-} from "./schema.js";
+} from "#entities/export/schema.js";
 import type {
   BonderyExportFormat,
   ExportCounts,
@@ -31,7 +30,8 @@ import type {
   ImportResult,
   ImportResultResponse,
   ImportTypeResult,
-} from "./types.js";
+} from "#entities/export/types.js";
+import type { Assert, IsEqual } from "#internal/type-equality.js";
 
 export type _BonderyExportFormat = Assert<
   IsEqual<BonderyExportFormat, z.infer<typeof bonderyExportFormatSchema>>

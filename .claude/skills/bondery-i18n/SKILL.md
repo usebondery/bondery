@@ -15,11 +15,15 @@ metadata:
 ## When to use
 
 - Adding a UI language
-- Translating `packages/translations`
+- Translating `packages/translations` (use DeepL, see below)
 - Fixing plurals, exonyms, dates, or speech for a locale
 - Reviewing a language pull request
 
 `bondery-ux` owns the rule that UI strings go through translations. This skill owns how a new locale ships. `bondery-legal` owns Privacy and Terms. Do not translate those here.
+
+## Translate with DeepL
+
+Translate strings with the DeepL API through `pnpm run i18n:translate`. Do not translate from memory. Run `pnpm run env:pull:dev` once to get the key. Add the English strings first, run with `--dry-run`, then without it. The tool refuses locales where DeepL cannot set the form of address, and you translate those by hand. After a write it runs Biome `--write` on those catalogs so key order matches the repo formatter. Read [references/deepl.md](references/deepl.md) before the first run.
 
 ## Non-negotiables
 
@@ -37,12 +41,13 @@ metadata:
 - `Languages.json` in every shipped locale needs an exonym for the new code. `check:i18n:structure` fails without it.
 - Extra plural keys `_few`, `_many`, and `_zero` are allowed. Every English key is still required.
 - One form of address per language. Do not mix formal and informal the way German `du` and `Sie` are mixed.
-- Lexend ships `latin` and `latin-ext`. It has no Cyrillic and no Greek. Russian, Ukrainian, Bulgarian, and Greek fall back to `sans-serif` for those glyphs. Do not add a second font in a translation change.
+- Lexend ships `latin` and `latin-ext`. It has no Cyrillic and no Greek. Russian, Ukrainian, Bulgarian, and Greek fall back to `sans-serif` for those glyphs. Do not add a second font in a translation change. Share images (OG) differ: they draw with bundled fonts in `packages/branding/src/assets/fonts` (Lexend, Onest for Cyrillic, Noto Sans for Greek). A new locale in another script needs a font there first. `pnpm --filter website run test:og-fonts` fails when an OG string has a character that no bundled font has.
 
 ## Decision tree
 
 | Task                                                    | Read                                                                   |
 | ------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Translate strings with DeepL                            | [references/deepl.md](references/deepl.md)                             |
 | Register a locale and touch the shared files            | [references/add-language.md](references/add-language.md)               |
 | Voice, placeholders, glossary, what to leave in English | [references/translation-quality.md](references/translation-quality.md) |
 | Plurals, gender, case, Hungarian suffixes               | [references/grammar.md](references/grammar.md)                         |

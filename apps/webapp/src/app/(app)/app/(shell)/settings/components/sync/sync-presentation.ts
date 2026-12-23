@@ -165,10 +165,10 @@ function syncSummary(devices: BridgeDeviceListItem[], now: Date): SyncSummary {
   return null;
 }
 
-const WINDOWS_USER_AGENT = /Windows/i;
-const PHONE_USER_AGENT = /iPhone|iPad|iPod/i;
-const MAC_USER_AGENT = /Mac OS X|Macintosh/i;
-const TRAILING_SLASHES = /\/+$/;
+const WINDOWS_USER_AGENT = /Windows/iu;
+const PHONE_USER_AGENT = /iPhone|iPad|iPod/iu;
+const MAC_USER_AGENT = /Mac OS X|Macintosh/iu;
+const TRAILING_SLASHES = /\/+$/u;
 
 /** macOS and Windows only. Phones that mention Mac OS X stay `other`. */
 function detectDesktopOs(userAgent: string): DesktopOs {

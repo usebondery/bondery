@@ -16,7 +16,7 @@ export type CheckoutPrefix = never;
 
 export type CommandPalettePrefix = never;
 
-export type CommonPrefix = "a11y" | "actions" | "app" | "confirm" | "errors" | "errors.api" | "errors.auth" | "feedback";
+export type CommonPrefix = "a11y" | "actions" | "app" | "confirm" | "dates" | "errors" | "errors.api" | "errors.auth" | "feedback";
 
 export type ContactActionMenuPrefix = never;
 
@@ -130,7 +130,7 @@ export type PersonTabsPrefix = never;
 
 export type ReminderDigestEmailPrefix = "dateTypes";
 
-export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.Sync" | "DataManagement.VCardImport" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
+export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "CardDav" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.Sync" | "DataManagement.ThunderbirdImport" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.outlook" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "DataManagement.VCardImport.Sources.seznam" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
 
 export type ShareContactEmailBodyPrefix = "labels";
 
@@ -152,9 +152,9 @@ export type ValidationPrefix = "email" | "fields" | "fields.firstName" | "fields
 
 export type WebsiteBlogPrefix = "Categories" | "Descriptions" | "Tooltips";
 
-export type WebsiteDocsPrefix = "Api" | "Api.AuthTitle" | "Api.ParameterGroup" | "ApiErrors" | "ApiGroups" | "Changelog" | "Copy" | "ErrorGroups" | "Navigation" | "NotFound" | "Og" | "Repo" | "Search" | "Sidebar" | "Tabs";
+export type WebsiteDocsPrefix = "Api" | "Api.AuthTitle" | "Api.ParameterGroup" | "ApiErrors" | "ApiGroups" | "Changelog" | "ClaudeConnector" | "Copy" | "ErrorGroups" | "Navigation" | "NotFound" | "Og" | "Repo" | "Search" | "Sidebar" | "Tabs";
 
-export type WebsiteLandingPrefix = "About" | "AiClients" | "Bento" | "Bento.Assistant" | "Bento.KeepInTouch" | "Bento.Network" | "Bento.Sources" | "Bento.Spreadsheet" | "Bento.Timeline" | "Contact" | "Cta" | "Faq" | "Faq.Items" | "Faq.Items.Free" | "Faq.Items.Private" | "Faq.Items.SelfHost" | "Faq.Items.WhatIs" | "Features" | "Footer" | "Footer.Groups" | "Footer.Links" | "Header" | "Header.Aria" | "Header.Nav" | "Hero" | "Logo" | "Meta" | "Pricing" | "Pricing.Free" | "Pricing.Free.Features" | "Pricing.Premium" | "Pricing.Premium.Features" | "PrivacyBand" | "PrivacyBand.Points" | "Team" | "Team.Members" | "Team.Members.Sveetya";
+export type WebsiteLandingPrefix = "About" | "AiClients" | "Bento" | "Bento.Assistant" | "Bento.KeepInTouch" | "Bento.Network" | "Bento.Sources" | "Bento.Spreadsheet" | "Bento.Timeline" | "Contact" | "Cta" | "Faq" | "Faq.Items" | "Faq.Items.Free" | "Faq.Items.Private" | "Faq.Items.SelfHost" | "Faq.Items.WhatIs" | "Features" | "Footer" | "Footer.Groups" | "Footer.Links" | "Footer.Theme" | "Header" | "Header.Aria" | "Header.Nav" | "Hero" | "Logo" | "Meta" | "Pricing" | "Pricing.Free" | "Pricing.Free.Features" | "Pricing.Premium" | "Pricing.Premium.Features" | "PrivacyBand" | "PrivacyBand.Points" | "Team" | "Team.Members" | "Team.Members.Sveetya";
 
 export type WebsiteLandingVisualsPrefix = "Assistant" | "Assistant.Scenarios" | "Assistant.Scenarios.Alan" | "Assistant.Scenarios.Grace" | "Assistant.Scenarios.Investors" | "Assistant.Scenarios.Katherine" | "Assistant.Scenarios.LogCoffee" | "Assistant.Scenarios.Thailand" | "Assistant.Scenarios.UxDesign" | "Briefing" | "Briefing.Answers" | "Briefing.Questions" | "Encryption" | "People" | "People.Ada" | "People.Alan" | "People.Grace" | "People.Hedy" | "People.John" | "People.Katherine" | "People.Limor" | "People.Margaret" | "People.Marissa" | "People.Sheryl" | "People.Whitney" | "Reminders" | "Sources" | "Spreadsheet" | "Timeline" | "Timeline.Call" | "Timeline.Coffee" | "Timeline.Party";
 

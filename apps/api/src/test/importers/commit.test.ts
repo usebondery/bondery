@@ -8,14 +8,19 @@
  * write, so an assertion names a row that must exist rather than trusting a return count.
  */
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { type AddressInfo, BlockList } from "node:net";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { commitInstagramImport } from "../../domains/import/instagram.js";
 import { commitLinkedInImport } from "../../domains/import/linkedin.js";
+import { commitThunderbirdImport } from "../../domains/import/thunderbird.js";
 import { commitVCardImport } from "../../domains/import/vcard.js";
 import { setGeocoderForTests } from "../../lib/integrations/mapy.js";
+import { setOutboundTransportForTests } from "../../lib/outbound/outbound-fetch.js";
 import { resetStorageForTests, setStorageForTests } from "../../lib/storage/get-storage.js";
 import { parseInstagramExportUpload } from "../../routes/import/instagram/parser.js";
 import { parseLinkedInCsvUpload } from "../../routes/import/linkedin/parser.js";
+import { parseThunderbirdCsvUpload } from "../../routes/import/thunderbird/parser.js";
 import { parseVCardUpload } from "../../routes/import/vcard/parser.js";
 import { loadUpload } from "./fixtures.js";
 import { createMemoryGeocoder, knownPlaces } from "./geocoder.js";
@@ -36,6 +41,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  setOutboundTransportForTests(null);
   resetStorageForTests();
 });
 
@@ -48,6 +54,50 @@ function importedPeople(db: ReturnType<typeof createImportDb>): Record<string, u
   return db.peopleRows.filter((row) => row.userId === USER_ID && row.myself !== true);
 }
 
+/** A 1x1 PNG. */
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+/** Import one card whose PHOTO is a link to a local server. */
+async function importLinkedPhoto() {
+  let requests = 0;
+  const server = createServer((_request, response) => {
+    requests += 1;
+    response.writeHead(200, { "content-type": "image/png" }).end(PNG);
+  });
+  await new Promise<void>((resolve) => {
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const { port } = server.address() as AddressInfo;
+  const card = `BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ada Test\r\nN:Test;Ada;;;\r\nPHOTO:http://127.0.0.1:${port}/a.png\r\nEND:VCARD\r\n`;
+  const contacts = await parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
+  const db = createImportDb();
+  const storage = createMemoryStorage();
+  setStorageForTests(storage);
+  const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts);
+  server.close();
+  return { db, requests, result, storage };
+}
+
+describe("vCard commit: photo links", () => {
+  it("imports a linked photo from a host the guard allows", async () => {
+    setOutboundTransportForTests({ blockList: new BlockList() });
+    const { db, storage } = await importLinkedPhoto();
+    assert.equal(importedPeople(db)[0]?.["hasAvatar"], true);
+    assert.equal(storage.objects.size, 1);
+  });
+
+  it("skips a photo on a private address and still imports the contact", async () => {
+    const { db, requests, result, storage } = await importLinkedPhoto();
+    assert.equal(requests, 0, "the server must not connect");
+    assert.equal(result.importedCount, 1);
+    assert.notEqual(importedPeople(db)[0]?.["hasAvatar"], true);
+    assert.equal(storage.objects.size, 0);
+  });
+});
+
 describe("vCard commit: Samsung export", () => {
   it("writes every valid contact with its phones, birthdays, and socials", async () => {
     const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
@@ -57,10 +107,26 @@ describe("vCard commit: Samsung export", () => {
     assert.equal(result.importedCount, 477);
     assert.equal(result.skippedCount, 0);
     assert.equal(importedPeople(db).length, 477);
-    assert.equal(db.phones.length, 478, "478 TEL lines become 478 phone rows");
-    assert.equal(db.emails.length, 36, "36 EMAIL lines become 36 email rows");
-    assert.equal(db.importantDates.length, 40, "40 BDAY lines become 40 birthday rows");
+    // The fixture has 478 TEL and 36 EMAIL lines. 11 numbers and 1 address repeat inside one card
+    // (the anonymizer gave a repeated line the same value), and a repeat is stored once.
+    assert.equal(db.phones.length, 467, "478 TEL lines, less 11 repeats in a card");
+    assert.equal(db.emails.length, 35, "36 EMAIL lines, less 1 repeat in a card");
+    // The fixture holds 36 real dates. Four more date values are anonymizer placeholders, which
+    // are not calendar dates and must not be stored (see `vcard-parse.test.ts`).
+    assert.equal(db.importantDates.length, 36, "36 real dates become 36 important date rows");
     assert.ok(db.socials.length > 0, "a non-empty social column must write socials");
+  });
+
+  it("stores a mixed-case LinkedIn URL as the canonical handle", async () => {
+    const card =
+      "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ada Test\r\nN:Test;Ada;;;\r\nURL:https://www.linkedin.com/in/Ada-Lovelace\r\nEND:VCARD\r\n";
+    const contacts = await parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
+    const db = createImportDb();
+    const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts);
+
+    assert.equal(result.importedCount, 1);
+    assert.equal(db.socials[0]?.handle, "ada-lovelace");
+    assert.equal(db.socials[0]?.platform, "linkedin");
   });
 
   it("writes only the addresses the geocoder confirmed", async () => {
@@ -295,7 +361,7 @@ describe("instagram commit", () => {
       ],
     });
     db.socials.push({
-      handle: existing.instagramUsername.trim().toLowerCase(),
+      handle: existing.instagramUsername,
       id: "social-existing",
       personId,
       platform: "instagram",
@@ -316,5 +382,71 @@ describe("instagram commit", () => {
       "the seeded person is updated, not duplicated",
     );
     assert.equal(importedPeople(db)[0]?.firstName, existing.firstName);
+  });
+});
+
+describe("vCard commit: default group by source", () => {
+  it("files an Outlook CSV import in the Outlook group", async () => {
+    const contacts = await parseVCardUpload([await loadUpload("outlook/contacts.csv")]);
+    const db = createImportDb();
+    const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
+      source: "outlook",
+    });
+
+    assert.equal(result.importedCount, 2);
+    assert.equal(db.groups.length, 1, "one default group is created");
+    assert.equal(db.groups[0]?.label, "Outlook");
+    assert.equal(db.groupMemberships.length, 2, "every imported person joins the group");
+  });
+
+  it("files a Seznam vCard import in the Seznam group", async () => {
+    const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+    const db = createImportDb();
+    const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
+      source: "seznam",
+    });
+
+    assert.equal(result.importedCount, 2, "the Seznam fixture holds two cards");
+    assert.equal(db.groups[0]?.label, "Seznam");
+    assert.equal(db.groupMemberships.length, 2);
+  });
+
+  for (const source of ["google", "apple", "nextcloud", "other", undefined] as const) {
+    it(`keeps the vCard group for the source ${String(source)}`, async () => {
+      const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+      const db = createImportDb();
+      await commitVCardImport(createImportCtx(USER_ID, db), contacts, { source });
+
+      assert.equal(db.groups[0]?.label, "Mobile Contacts");
+    });
+  }
+
+  it("lets an explicit group key win over the source", async () => {
+    const contacts = await parseVCardUpload([await loadUpload("seznam/contacts.vcf")]);
+    const db = createImportDb();
+    await commitVCardImport(createImportCtx(USER_ID, db), contacts, {
+      groupKey: "thunderbird_import",
+      source: "outlook",
+    });
+
+    assert.equal(db.groups[0]?.label, "Thunderbird");
+  });
+});
+
+describe("thunderbird commit", () => {
+  it("writes valid contacts into the Thunderbird import group", async () => {
+    const contacts = await parseThunderbirdCsvUpload([
+      await loadUpload("thunderbird/contacts.csv"),
+    ]);
+    const db = createImportDb();
+    const result = await commitThunderbirdImport(createImportCtx(USER_ID, db), contacts);
+    const validCount = contacts.filter((contact) => contact.isValid).length;
+
+    assert.equal(result.importedCount, validCount);
+    assert.equal(result.skippedCount, contacts.length - validCount);
+    assert.equal(importedPeople(db).length, validCount);
+    assert.equal(db.groups.length, 1, "one default group is created");
+    assert.equal(db.groups[0]?.label, "Thunderbird");
+    assert.equal(db.groupMemberships.length, validCount, "every imported person joins the group");
   });
 });

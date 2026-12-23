@@ -1,6 +1,9 @@
 {
   "AttributionLabel": "Zdroj mapy",
   "AttributionTooltip": "Prispevatelé OpenStreetMap. Dlaždice od OpenFreeMap.",
+  "ClusterCountAria": "{count} ľudí na tomto mieste",
+  "ClusterCountAria_one": "{count} osoba na tomto mieste",
+  "ClusterCountAria_other": "{count} ľudí na tomto mieste",
   "Location": "Poloha",
   "ZoomControls": "Priblížení mapy",
   "ZoomIn": "Priblížit",

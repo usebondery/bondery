@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { entityAuditSchema, nullableDateTimeSchema } from "../_shared/schema.js";
+import { entityAuditSchema, nullableDateTimeSchema } from "#entities/_shared/schema.js";
 import type {
   BillingInterval,
   BillingSubscriptionStatus,
@@ -7,7 +7,7 @@ import type {
   Subscription,
   SubscriptionStatus,
   SubscriptionStatusValue,
-} from "./types.js";
+} from "#entities/subscription/types.js";
 
 export const subscriptionStatusValueSchema: z.ZodType<SubscriptionStatusValue> = z.enum([
   "active",
@@ -50,6 +50,11 @@ export const subscriptionStatusSchema: z.ZodType<SubscriptionStatus> = z.object(
   aiMonthlyResetAt: nullableDateTimeSchema.describe(
     "When the chat quota resets, or null before the first message of the period",
   ),
+  aiQuotaEnforced: z
+    .boolean()
+    .describe(
+      "True when a monthly chat message cap applies. False on a deployment that caps nothing, where aiMessageLimit is 0",
+    ),
   amount: z.number().nullable().describe("Plan price in the smallest currency unit"),
   billingStatus: billingSubscriptionStatusSchema.nullable().describe("Stripe subscription status"),
   cancelAtPeriodEnd: z.boolean().describe("True when the plan cancels at period end"),
