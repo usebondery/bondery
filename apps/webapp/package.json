@@ -130,5 +130,5 @@
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
   "type": "module",
-  "version": "1.12.1-rc.12"
+  "version": "1.12.1-rc.13"
 }

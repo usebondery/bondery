@@ -1,0 +1,45 @@
+---
+title: "ADR 0046: SeaweedFS 4.58 and how to change its version"
+hidden: true
+last_updated: 2026-12-23
+---
+
+# ADR 0046: SeaweedFS 4.58 and how to change its version
+
+**Status:** Accepted
+**Date:** 2026-12-23
+
+## Context
+
+Photos loaded once and then broke with `ERR_HTTP2_PROTOCOL_ERROR`. A browser that holds a copy sends `If-None-Match`, and SeaweedFS 4.40 answers `304 Not Modified` with a `Content-Length` for a body that it does not send. Over HTTP/2, Traefik treats that as a broken response and drops the connection. Release 1.11.3 moved the hop from Traefik to the gateway to HTTPS ([ADR 0031](./0031-internal-api-tls.mdx)), and Go uses HTTP/2 there, so the fault became visible.
+
+Measured with the same request: SeaweedFS 4.40, 4.41, 4.43 and 4.46 send the length. 4.52, 4.55, 4.58 and 4.59 do not. Traefik 3.6.25, 3.7.19, 3.7.23, 3.8.0 and 3.8.3 all fail with 4.40 and all work with 4.59, so a Traefik or Dokploy update does not help.
+
+## Decision
+
+1. **Move all four nodes from 4.40 to 4.58.** 4.59 was two days old at the time and had nothing that we need. `check-compose` fails when the nodes name different versions.
+2. **No migration step.** The upgrade is a restart by `docker compose up -d`, on Dokploy and for self-hosters.
+3. **Vendor statistics stay off.** Since 4.41 the master reports cluster statistics to `telemetry.seaweedfs.com` by default. The master runs with `-telemetry=false`, and `check-compose` requires it.
+4. **The release smoke revalidates a photo through Traefik.** It failed to catch this fault because it only asked the gateway for an error page. It now stores a photo, loads it, and requires a clean `304`.
+
+## Alternatives
+
+- **HTTP/1.1 from Traefik to storage** (`disableHTTP2` in the published transport). It avoids the fault, but keeps it for every other HTTP/2 client and leaves storage on an old version.
+- **HTTP/3 off.** Not related. The broken hop is between Traefik and storage, and a browser on HTTP/1.1 or HTTP/2 fails the same way.
+
+## Measured on the real Compose files
+
+| Step | Result |
+|---|---|
+| 4.40 to 4.58 in place | 301 of 301 objects intact by SHA-256, one of 22 MB. Public reads stopped for 24 s |
+| 4.58 back to 4.40, with objects that 4.58 wrote | 602 of 602 intact. Public reads stopped for 43 s |
+| 4.40 to 4.58 again | 903 of 903 intact |
+
+## Changing the version again
+
+Read the upstream release notes for new defaults, new listeners and storage format changes. Repeat the three steps above with the old and the new version, and compare every object. A version that cannot go back needs a storage backup in the upgrade notes.
+
+## Consequences
+
+- Rollback to an earlier Bondery release works with the same data. The broken photos come back with it.
+- 4.52 and later refuse to start with incomplete gRPC TLS settings. Before, they fell back to plaintext.

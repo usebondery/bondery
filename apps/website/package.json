@@ -91,5 +91,5 @@
     "test:proxy": "tsx --test src/lib/security/proxy.test.ts",
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
-  "version": "1.12.1-rc.12"
+  "version": "1.12.1-rc.13"
 }

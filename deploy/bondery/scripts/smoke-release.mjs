@@ -37,7 +37,12 @@ import {
   assertRedisMutualTls,
   assertStorageTls,
 } from "./smoke-release-tls.mjs";
-import { assertTraefikRouting, ROOT_HELPER_IMAGE, stopTraefik } from "./smoke-release-traefik.mjs";
+import {
+  assertStorageRevalidation,
+  assertTraefikRouting,
+  ROOT_HELPER_IMAGE,
+  stopTraefik,
+} from "./smoke-release-traefik.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const BONDERY_DIR = resolve(__dirname, "..");
@@ -59,6 +64,12 @@ const HTTP_403_RE = /HTTP\/[\d.]+ 403/u;
 const USAGE =
   "Usage: smoke-release.mjs --tag X.Y.Z [--api-image ghcr.io/usebondery/api] [--webapp-image ghcr.io/usebondery/webapp] [--skip-pull]";
 
+/**
+ * The smoke's own Compose project. Without it the project is named after the folder, `bondery`, the
+ * same as the local development stack, and the teardown's `down -v` would delete its volumes.
+ */
+const COMPOSE_PROJECT = "bondery-smoke";
+
 /** Compose interpolates the process environment over `--env-file`. Infisical staging must not win. */
 let smokeImageTag = "";
 /** True once a compose command has started containers, so diagnostics have something to read. */
@@ -68,6 +79,7 @@ function subprocessEnv() {
   return {
     ...process.env,
     ...SMOKE_DOMAINS,
+    COMPOSE_PROJECT_NAME: COMPOSE_PROJECT,
     ...(smokeImageTag ? { BONDERY_INFRA_VERSION: smokeImageTag } : {}),
   };
 }
@@ -369,6 +381,11 @@ function smokeRelease({ skipPull }) {
     },
     dynamicDir: TRAEFIK_DYNAMIC_DIR,
     fail: failSmoke,
+  });
+  assertStorageRevalidation({
+    compose: composeSync,
+    fail: failSmoke,
+    host: SMOKE_DOMAINS.BONDERY_INFRA_STORAGE_DOMAIN,
   });
 }
 
