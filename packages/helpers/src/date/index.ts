@@ -17,6 +17,7 @@ export {
   nextOccurrence,
 } from "#date/important-date-occurrence.js";
 export {
+  calendarDayStartInTimeZone,
   formatCalendarDateInTimeZone,
   formatLocalCalendarDate,
   isLocalCalendarDate,

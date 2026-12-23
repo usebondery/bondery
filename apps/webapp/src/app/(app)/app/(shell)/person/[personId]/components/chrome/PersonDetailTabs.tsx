@@ -28,7 +28,11 @@ import {
   keepInTouchDueWithoutInteraction,
 } from "@/app/(app)/app/(shell)/keep-in-touch/utils/keepInTouchConfig";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
-import { datePickerValueToIsoDateTime } from "@/lib/dates/toIsoDateTime";
+import { useUserLocale } from "@/components/shell/localeProvider";
+import {
+  datePickerValueToIsoDateTime,
+  isoDateTimeToDatePickerValue,
+} from "@/lib/dates/toIsoDateTime";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { routeGroup } from "@/lib/navigation/route/group";
 import { GroupCard } from "../../../../groups/components/GroupCard";
@@ -123,6 +127,7 @@ export function PersonDetailTabs({
   onUpdateRelationship,
 }: PersonDetailTabsProps) {
   const tCommon = useCommonTranslations();
+  const { timezone } = useUserLocale();
   const items: TabItem[] = [
     {
       content: (
@@ -137,12 +142,12 @@ export function PersonDetailTabs({
                 onChange={(val) => {
                   detachPromise(
                     handleSaveLastInteraction(
-                      datePickerValueToIsoDateTime(val as Date | string | null),
+                      datePickerValueToIsoDateTime(val as Date | string | null, timezone),
                     ),
                   );
                 }}
                 placeholder={tCommon("dates.never")}
-                value={contact.lastInteraction ?? null}
+                value={isoDateTimeToDatePickerValue(contact.lastInteraction, timezone)}
               />
               {lastInteractionSource ? (
                 <Text c="dimmed" size="xs">

@@ -27,6 +27,7 @@ export type { DateTimeFormatContext, UserDateField, UserDateStyle } from "#date/
 export {
   amPmLabelsForLocale,
   applyYearless,
+  calendarDayStartInTimeZone,
   dateInputValueFormat,
   defaultOmitYearForDateType,
   formatCalendarDate,
