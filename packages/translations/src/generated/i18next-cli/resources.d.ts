@@ -1213,7 +1213,6 @@ export default interface Resources {
     "AiAssistants": {
       "AddToChatGptButton": "Add to ChatGPT",
       "AddToClaudeButton": "Add to Claude",
-      "AddToGeminiButton": "Add to Gemini",
       "AddToGrokButton": "Add to Grok",
       "AddToHermesButton": "Add to Hermes",
       "AssistantLinksTitle": "Add to your assistant",
@@ -1223,6 +1222,7 @@ export default interface Resources {
       "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
       "EmptyTitle": "No clients connected yet",
       "GrantedAt": "Connected {time}",
+      "HermesMobileTooltip": "Hermes connects only through its desktop app. Open Bondery on a computer.",
       "HermesTooltip": "Opens the Hermes desktop app",
       "LearnMoreMcpDocs": "Learn more about connecting MCP clients in our docs",
       "McpJsonLabel": "mcp.json",
@@ -3320,10 +3320,6 @@ export default interface Resources {
       "RateLimits": "Rate limits",
       "Retired": "Retired codes",
       "ServiceUnavailable": "Service unavailable"
-    },
-    "GeminiConnector": {
-      "Description": "Open Gemini's connector form, add Bondery, then sign in.",
-      "Title": "Add Bondery to Gemini"
     },
     "LastUpdated": "Last updated {date}",
     "Navigation": {

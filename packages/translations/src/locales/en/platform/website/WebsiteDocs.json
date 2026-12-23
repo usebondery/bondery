@@ -84,10 +84,6 @@
     "Retired": "Retired codes",
     "ServiceUnavailable": "Service unavailable"
   },
-  "GeminiConnector": {
-    "Description": "Open Gemini's connector form, add Bondery, then sign in.",
-    "Title": "Add Bondery to Gemini"
-  },
   "LastUpdated": "Last updated {date}",
   "Navigation": {
     "CloseMenu": "Close documentation menu",

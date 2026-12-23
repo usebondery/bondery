@@ -13,7 +13,6 @@ import { DocsHeading } from "@/components/docs/DocsHeading";
 import { DocsMdxPre } from "@/components/docs/DocsMdxPre";
 import { DocsPlatformCode } from "@/components/docs/DocsPlatformCode";
 import { DocsStep, DocsSteps } from "@/components/docs/DocsSteps";
-import { GeminiConnector } from "@/components/docs/gemini-connector";
 import { RepoStructureFiles } from "@/components/docs/repo-structure-files";
 import { MdxTable } from "@/components/mdx-table";
 
@@ -57,7 +56,6 @@ function getMDXComponents(components?: MDXComponents): MDXComponents {
     File: DocsFile,
     Files: DocsFiles,
     Folder: DocsFolder,
-    GeminiConnector,
     h2: DocsMdxH2,
     h3: DocsMdxH3,
     h4: DocsMdxH4,

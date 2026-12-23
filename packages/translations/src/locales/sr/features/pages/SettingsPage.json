@@ -2,7 +2,6 @@
   "AiAssistants": {
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
-    "AddToGeminiButton": "Add to Gemini",
     "AddToGrokButton": "Add to Grok",
     "AddToHermesButton": "Add to Hermes",
     "AssistantLinksTitle": "Dodaj u svog asistenta",
@@ -12,6 +11,7 @@
     "Description": "Poveži Claude, Cursor i druge MCP klijente sa svojim kontaktima. Instaliraj Bondery dodatak u Claude ili kopiraj MCP URL ili isečak mcp.json u klijent.",
     "EmptyTitle": "Još nema povezanih klijenata",
     "GrantedAt": "Povežiono {time}",
+    "HermesMobileTooltip": "Hermes se povezuje samo preko svoje desktop aplikacije. Otvori Bondery na računaru.",
     "HermesTooltip": "Otvara desktop aplikaciju Hermes",
     "LearnMoreMcpDocs": "Saznaj više o povezivanju MCP klijenata u dokumentaciji",
     "McpJsonLabel": "mcp.json",

@@ -2,7 +2,6 @@
   "AiAssistants": {
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
-    "AddToGeminiButton": "Add to Gemini",
     "AddToGrokButton": "Add to Grok",
     "AddToHermesButton": "Add to Hermes",
     "AssistantLinksTitle": "Lisää avustajaasi",
@@ -12,6 +11,7 @@
     "Description": "Yhdistä Claude, Cursor ja muut MCP-asiakkaat yhteystietoihisi. Asenna Bondery-lisäosa Claudeen, tai kopioi MCP-URL tai mcp.json-katkelma asiakkaaseen.",
     "EmptyTitle": "Yhtään asiakasta ei ole vielä yhdistetty",
     "GrantedAt": "Yhdistetty {time}",
+    "HermesMobileTooltip": "Hermes muodostaa yhteyden vain työpöytäsovelluksensa kautta. Avaa Bondery tietokoneella.",
     "HermesTooltip": "Avaa Hermes-työpöytäsovelluksen",
     "LearnMoreMcpDocs": "Lue lisää MCP-asiakkaiden yhdistämisestä dokumentaatiossamme",
     "McpJsonLabel": "mcp.json",

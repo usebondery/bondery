@@ -6,7 +6,6 @@ import {
   CHATGPT_PLUGINS_URL,
   CLAUDE_DIRECTORY_URL,
   GROK_CONNECTORS_URL,
-  geminiConnectorUrl,
   hermesInstallUrl,
 } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
@@ -17,7 +16,8 @@ import {
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
-import { Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Button, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { useOs } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 
 const ICON_PX = 18;
@@ -74,7 +74,42 @@ function CopyAndOpenLink({
 }
 
 /**
- * One button per assistant. Claude, Gemini and Hermes open with Bondery filled in. ChatGPT and Grok
+ * Opens the Hermes desktop app. Phones and tablets have no such app, so there the button is off and
+ * its tooltip says what to do. It uses `data-disabled`, not `disabled`, so that a tap or a screen
+ * reader can still reach the tooltip.
+ */
+function HermesLink({ mcpUrl, t }: McpInstallLinksProps) {
+  const os = useOs();
+  const icon = <BrandIcon name="hermes" size={ICON_PX} />;
+
+  if (os === "ios" || os === "android") {
+    return (
+      <Tooltip events={{ focus: true, hover: true, touch: true }} label={t("HermesMobileTooltip")}>
+        <Button aria-disabled data-disabled leftSection={icon} variant="default">
+          {t("AddToHermesButton")}
+        </Button>
+      </Tooltip>
+    );
+  }
+
+  return (
+    <Tooltip label={t("HermesTooltip")}>
+      {/* The span takes the tooltip ref. No new tab: the link opens an app, not a page. */}
+      <span>
+        <ButtonLink
+          href={hrefAssert(hermesInstallUrl(mcpUrl))}
+          leftSection={icon}
+          variant="default"
+        >
+          {t("AddToHermesButton")}
+        </ButtonLink>
+      </span>
+    </Tooltip>
+  );
+}
+
+/**
+ * One button per assistant. Claude and Hermes open with Bondery filled in. ChatGPT and Grok
  * cannot, so their buttons copy the MCP URL first.
  */
 export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
@@ -101,15 +136,6 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           mcpUrl={mcpUrl}
           t={t}
         />
-        <ButtonLink
-          href={hrefAssert(geminiConnectorUrl(mcpUrl))}
-          leftSection={<BrandIcon name="gemini" size={ICON_PX} />}
-          rel="noopener noreferrer"
-          target="_blank"
-          variant="default"
-        >
-          {t("AddToGeminiButton")}
-        </ButtonLink>
         <CopyAndOpenLink
           client="Grok"
           href={GROK_CONNECTORS_URL}
@@ -118,18 +144,7 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           mcpUrl={mcpUrl}
           t={t}
         />
-        <Tooltip label={t("HermesTooltip")}>
-          {/* The span takes the tooltip ref. No new tab: the link opens an app, not a page. */}
-          <span>
-            <ButtonLink
-              href={hrefAssert(hermesInstallUrl(mcpUrl))}
-              leftSection={<BrandIcon name="hermes" size={ICON_PX} />}
-              variant="default"
-            >
-              {t("AddToHermesButton")}
-            </ButtonLink>
-          </span>
-        </Tooltip>
+        <HermesLink mcpUrl={mcpUrl} t={t} />
       </Group>
     </Stack>
   );

@@ -1,4 +1,4 @@
-import { CLAUDE_DIRECTORY_URL, GEMINI_CONNECTORS_URL } from "@bondery/helpers";
+import { CLAUDE_DIRECTORY_URL } from "@bondery/helpers";
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
 };
@@ -270,18 +270,6 @@ function claudeConnectorMarkdown(): string {
   )}\n`;
 }
 
-/**
- * Gemini's connector page without the filled-in MCP URL. This runs at build time, when the API
- * origin is still a placeholder. The page text names the URL to paste.
- */
-function geminiConnectorMarkdown(): string {
-  return `${bullet(
-    docs.GeminiConnector.Title,
-    GEMINI_CONNECTORS_URL,
-    docs.GeminiConnector.Description,
-  )}\n`;
-}
-
 const HANDLERS = new Map<string, (node: JsxNode, state: State, info: Info) => string | undefined>([
   ["Card", cardMarkdown],
   ["Cards", containerMarkdown],
@@ -295,7 +283,6 @@ const HANDLERS = new Map<string, (node: JsxNode, state: State, info: Info) => st
   ["Files", containerMarkdown],
   ["BonderyRepo", bonderyRepoMarkdown],
   ["ClaudeConnector", claudeConnectorMarkdown],
-  ["GeminiConnector", geminiConnectorMarkdown],
   ["PlatformCode", platformCodeMarkdown],
 ]);
 

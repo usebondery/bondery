@@ -2268,7 +2268,6 @@ export type SettingsPageCatalog = {
   AiAssistants: {
     AddToChatGptButton: string;
     AddToClaudeButton: string;
-    AddToGeminiButton: string;
     AddToGrokButton: string;
     AddToHermesButton: string;
     AssistantLinksTitle: string;
@@ -2278,6 +2277,7 @@ export type SettingsPageCatalog = {
     Description: string;
     EmptyTitle: string;
     GrantedAt: string;
+    HermesMobileTooltip: string;
     HermesTooltip: string;
     LearnMoreMcpDocs: string;
     McpJsonLabel: string;
@@ -3422,10 +3422,6 @@ export type WebsiteDocsCatalog = {
     RateLimits: string;
     Retired: string;
     ServiceUnavailable: string;
-  };
-  GeminiConnector: {
-    Description: string;
-    Title: string;
   };
   LastUpdated: string;
   Navigation: {

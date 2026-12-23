@@ -2,7 +2,6 @@
   "AiAssistants": {
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
-    "AddToGeminiButton": "Add to Gemini",
     "AddToGrokButton": "Add to Grok",
     "AddToHermesButton": "Add to Hermes",
     "AssistantLinksTitle": "Adaugă la asistentul tău",
@@ -12,6 +11,7 @@
     "Description": "Conectează Claude, Cursor și alți clienți MCP la contactele tale. Instalează pluginul Bondery în Claude, sau copiază URL-ul MCP sau fragmentul mcp.json în client.",
     "EmptyTitle": "Niciun client conectat deocamdată",
     "GrantedAt": "Conectat {time}",
+    "HermesMobileTooltip": "Hermes se conectează numai prin aplicația sa pentru desktop. Deschide Bondery pe un computer.",
     "HermesTooltip": "Deschide aplicația desktop Hermes",
     "LearnMoreMcpDocs": "Află mai multe despre conectarea clienților MCP în documentația noastră",
     "McpJsonLabel": "mcp.json",
