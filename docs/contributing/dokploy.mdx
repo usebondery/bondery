@@ -2,7 +2,7 @@
 title: "Dokploy deployment (Bondery production)"
 description: "The Bondery production topology on Dokploy: the Compose apps, the image tags that they pin, and the steps that run before the API container starts."
 icon: Cloud
-last_updated: 2026-11-04
+last_updated: 2026-12-23
 ---
 
 ## Topology
@@ -72,17 +72,25 @@ A release is one unit. After a unified `vX.Y.Z` tag, [`release.yml`](../../.gith
 
 1. It makes api and webapp available at `X.Y.Z` (promote the named RC digest, or rebuild).
 2. It runs ONE release smoke that starts api and webapp together at `X.Y.Z`, behind a real Traefik. Neither component moves to `:production` unless that smoke passed.
-3. When the extension ships in the release, you approve `production-containers` after the Chrome Web Store listing is live.
+3. It waits until you approve `production-containers`. Approve after the Chrome Web Store listing is live and you have a fresh backup.
 4. It moves `:production` and `:latest` for api and webapp.
-5. Only when every component of the release is ready, `deploy_production` fetches **production Infisical**, sets `BONDERY_INFRA_VERSION=X.Y.Z` on this Compose app through the Dokploy API ([`deploy/scripts/pin-dokploy-version.mjs`](../../deploy/scripts/pin-dokploy-version.mjs), the same API client and `BONDERY_OPS_DOKPLOY_*` keys as the env sync), reads the value back, and POSTs to `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK` with `refs/heads/release`.
+5. Only when every component of the release is ready, `deploy_production` fetches **production Infisical**, sets `BONDERY_INFRA_VERSION=X.Y.Z` on this Compose app through the Dokploy API ([`deploy/scripts/pin-dokploy-version.mjs`](../../deploy/scripts/pin-dokploy-version.mjs), the same API client and `BONDERY_OPS_DOKPLOY_*` keys as the env sync), reads the value back, and starts the deploy through the same API.
 
-Set the Dokploy Compose app branch to **`release`**. Leave the webhook unset in Infisical to redeploy manually: the pin is still saved. The pin is `X.Y.Z`, never an RC. The deploy never follows the floating `:production` tag, so a failed or partial promotion cannot pair a new webapp with an old api.
+Set the Dokploy Compose app branch to **`release`** and turn **Autodeploy** off.
+
+<Callout type="warn">
+With Autodeploy on, Dokploy deploys the compose file as soon as `release` moves, before the smoke and the approval. That push comes before every tag, so storage, database and proxy changes go live early. This happened with SeaweedFS 4.58 in 1.12.1. Each release turns Autodeploy off again, but that is too late for its own push.
+</Callout>
+
+The approval works only while the `production-containers` environment has a required reviewer (GitHub repository settings, **Environments**).
+
+The pin is `X.Y.Z`, never an RC. The deploy never follows the floating `:production` tag, so a failed or partial promotion cannot pair a new webapp with an old api.
 
 ### Infisical → Dokploy env sync
 
 Product stack secrets and hostnames can be synced via [`.github/workflows/sync-dokploy-env.yml`](../../.github/workflows/sync-dokploy-env.yml):
 
-- **Production:** `deployment: production`, `target: services` — Infisical production; requires `BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID` (and optional `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK`).
+- **Production:** `deployment: production`, `target: services` — Infisical production; requires `BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID`. A redeploy waits for the `production-containers` approval.
 - **Beta:** `deployment: beta`, `target: services` — Infisical **staging** app secrets + production ops keys; requires `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID` and optional `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK` in Infisical **production**.
 
 See [workflows README](../../.github/workflows/README.md#dokploy-env-sync-sync-dokploy-envyml).

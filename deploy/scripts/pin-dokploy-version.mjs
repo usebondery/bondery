@@ -7,6 +7,9 @@
  * the deploy source: it moves per component, and a redeploy that follows it can pair a new webapp
  * with an old api.
  *
+ * It also keeps Autodeploy off on that app. With Autodeploy on, the push to `release` that
+ * precedes every tag deploys the new compose file before the smoke and the approval.
+ *
  * Prerequisites: Infisical production secrets are loaded into process.env (the ops keys
  * `BONDERY_OPS_DOKPLOY_*`), as for sync-infisical-to-dokploy.mjs, whose API client this reuses.
  *
@@ -15,15 +18,15 @@
  */
 
 import { pathToFileURL } from "node:url";
-import { DOKPLOY_SYNC_TARGETS, getDokploySyncWebhookBranch } from "@bondery/helpers/env";
 import { parseEnvContent } from "@bondery/helpers/env/check-env";
 import {
+  deployCompose,
+  disableAutoDeploy,
   fetchComposeEnv,
   mergeComposeEnv,
   quoteEnvValue,
   readDokployConfig,
   saveComposeEnv,
-  triggerDeployWebhook,
 } from "./sync-infisical-to-dokploy.mjs";
 
 const PIN_KEY = "BONDERY_INFRA_VERSION";
@@ -103,6 +106,10 @@ async function main() {
     return 0;
   }
 
+  const locked = await disableAutoDeploy(config);
+  if (!locked.ok) {
+    return fail(locked);
+  }
   const saved = await saveComposeEnv(config, payload);
   if (!saved.ok) {
     return fail(saved);
@@ -120,23 +127,11 @@ async function main() {
   }
   console.log(`pin-dokploy-version: Dokploy now holds ${PIN_KEY}=${version}`);
 
-  if (!config.deployWebhook) {
-    console.log(
-      `pin-dokploy-version: ${config.webhookKey} is not set; the pin is saved, redeploy in Dokploy`,
-    );
-    return 0;
+  const started = await deployCompose(config, `Release ${version}`);
+  if (!started.ok) {
+    return fail(started);
   }
-  const triggered = await triggerDeployWebhook(
-    config.deployWebhook,
-    // biome-ignore lint/suspicious/noUndeclaredEnvVars: GitHub Actions runner env, not a turbo task input
-    process.env.GITHUB_REPOSITORY ?? "usebondery/bondery",
-    DOKPLOY_SYNC_TARGETS[PRODUCTION_TARGET].webhookPathSentinels,
-    getDokploySyncWebhookBranch(PRODUCTION_TARGET),
-  );
-  if (!triggered.ok) {
-    return fail(triggered);
-  }
-  console.log("pin-dokploy-version: triggered the production deploy");
+  console.log("pin-dokploy-version: started the production deploy");
   return 0;
 }
 

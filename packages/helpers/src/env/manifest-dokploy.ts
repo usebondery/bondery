@@ -2,6 +2,26 @@ import { ENV_MANIFEST } from "#env/manifest-entries.js";
 import type { OPS_DOKPLOY_SYNC_CONFIG_KEYS } from "#env/manifest-ops-keys.js";
 import type { DokploySyncTarget, EnvVarDef } from "#env/manifest-types.js";
 
+type OpsKey = (typeof OPS_DOKPLOY_SYNC_CONFIG_KEYS)[number];
+
+/** CI redeploys the app through its Dokploy webhook. Dokploy also deploys it on a branch push. */
+type WebhookDeployConfig = {
+  composeIdKey: OpsKey;
+  deployVia: "webhook";
+  webhookBranch?: string;
+  webhookKey: OpsKey;
+  webhookPathSentinels: readonly string[];
+};
+
+/**
+ * Dokploy Autodeploy stays off, so a branch push deploys nothing and the webhook is refused. Only
+ * CI starts a deploy, through the Dokploy API, after the `production-containers` approval.
+ */
+type ApprovedDeployConfig = {
+  composeIdKey: OpsKey;
+  deployVia: "api";
+};
+
 /** Keys never synced to deploy/bondery Dokploy compose (derived in compose or Dokploy UI). */
 export const SERVICES_DOKPLOY_SYNC_EXCLUDE: Set<string> = new Set<string>([
   "BONDERY_INFRA_GIT_SHA",
@@ -10,38 +30,36 @@ export const SERVICES_DOKPLOY_SYNC_EXCLUDE: Set<string> = new Set<string>([
   "BONDERY_PUBLIC_STORAGE_URL",
 ]);
 
-export type DokploySyncTargetConfig = {
-  composeIdKey: (typeof OPS_DOKPLOY_SYNC_CONFIG_KEYS)[number];
-  webhookBranch?: string;
-  webhookKey: (typeof OPS_DOKPLOY_SYNC_CONFIG_KEYS)[number];
-  webhookPathSentinels: readonly string[];
-};
+export type DokploySyncTargetConfig = WebhookDeployConfig | ApprovedDeployConfig;
 
 export const DOKPLOY_SYNC_TARGETS: Record<DokploySyncTarget, DokploySyncTargetConfig> = {
   plausible: {
     composeIdKey: "BONDERY_OPS_DOKPLOY_PLAUSIBLE_COMPOSE_ID",
+    deployVia: "webhook",
     webhookKey: "BONDERY_OPS_DOKPLOY_PLAUSIBLE_DEPLOY_WEBHOOK",
     /** Satisfy Dokploy watch-path checks when CI triggers the deploy webhook. */
     webhookPathSentinels: ["deploy/plausible"] as const,
   },
   services: {
     composeIdKey: "BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID",
-    webhookKey: "BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK",
-    webhookPathSentinels: ["deploy/bondery"] as const,
+    deployVia: "api",
   },
   "services-beta": {
     composeIdKey: "BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID",
+    deployVia: "webhook",
     webhookBranch: "main",
     webhookKey: "BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK",
     webhookPathSentinels: ["deploy/bondery"] as const,
   },
   website: {
     composeIdKey: "BONDERY_OPS_DOKPLOY_OPS_COMPOSE_ID",
+    deployVia: "webhook",
     webhookKey: "BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK",
     webhookPathSentinels: ["deploy/ops"] as const,
   },
   "website-beta": {
     composeIdKey: "BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID",
+    deployVia: "webhook",
     webhookBranch: "main",
     webhookKey: "BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK",
     webhookPathSentinels: ["deploy/ops"] as const,

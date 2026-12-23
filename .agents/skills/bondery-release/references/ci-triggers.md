@@ -52,14 +52,15 @@ Release tags **do not rebuild by default**.
 
 Fetched from **Infisical production** (OIDC) in CI.
 
-| Infisical key                                         | Workflow                                                   |
-| ----------------------------------------------------- | ---------------------------------------------------------- |
-| `BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK`          | `deploy-website.yml`                                       |
-| `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK`         | `release.yml` (`deploy_production`, after the version pin) |
-| `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK` | `stage-images.yml` on named RC cuts                        |
-| `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK`  | `stage-images.yml` on named RC cuts                        |
+| Infisical key                                         | Workflow                            |
+| ----------------------------------------------------- | ----------------------------------- |
+| `BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK`          | `deploy-website.yml`                |
+| `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK` | `stage-images.yml` on named RC cuts |
+| `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK`  | `stage-images.yml` on named RC cuts |
 
 Payload uses `refs/heads/release` for production and `refs/heads/main` for staging.
+
+The production product stack has no webhook. Dokploy Autodeploy is off on it, and `deploy_production` starts the deploy through the Dokploy API after the `production-containers` approval.
 
 **Extension CI:** production Infisical + CWS on `vX.Y.Z`; staging Infisical + zip on `vX.Y.Z-rc.N`. `PRIVATE_CHROME_*` signing keys remain GitHub secrets (production CRX only).
 
