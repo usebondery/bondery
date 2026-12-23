@@ -12,6 +12,7 @@
     "Description": "Conectează Claude, Cursor și alți clienți MCP la contactele tale. Instalează pluginul Bondery în Claude, sau copiază URL-ul MCP sau fragmentul mcp.json în client.",
     "EmptyTitle": "Niciun client conectat deocamdată",
     "GrantedAt": "Conectat {time}",
+    "HermesMobileTooltip": "Hermes se conectează numai prin aplicația sa pentru desktop. Deschide Bondery pe un computer.",
     "HermesTooltip": "Deschide aplicația desktop Hermes",
     "LearnMoreMcpDocs": "Află mai multe despre conectarea clienților MCP în documentația noastră",
     "McpJsonLabel": "mcp.json",

@@ -12,6 +12,7 @@
     "Description": "Yhdistä Claude, Cursor ja muut MCP-asiakkaat yhteystietoihisi. Asenna Bondery-lisäosa Claudeen, tai kopioi MCP-URL tai mcp.json-katkelma asiakkaaseen.",
     "EmptyTitle": "Yhtään asiakasta ei ole vielä yhdistetty",
     "GrantedAt": "Yhdistetty {time}",
+    "HermesMobileTooltip": "Hermes muodostaa yhteyden vain työpöytäsovelluksensa kautta. Avaa Bondery tietokoneella.",
     "HermesTooltip": "Avaa Hermes-työpöytäsovelluksen",
     "LearnMoreMcpDocs": "Lue lisää MCP-asiakkaiden yhdistämisestä dokumentaatiossamme",
     "McpJsonLabel": "mcp.json",

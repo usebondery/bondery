@@ -12,6 +12,7 @@
     "Description": "Poveži Claude, Cursor i druge MCP klijente sa svojim kontaktima. Instaliraj Bondery dodatak u Claude ili kopiraj MCP URL ili isječak mcp.json u klijent.",
     "EmptyTitle": "Još nema povezanih klijenata",
     "GrantedAt": "Povežiono {time}",
+    "HermesMobileTooltip": "Hermes se povezuje samo putem desktop aplikacije. Otvori Bondery na računalu.",
     "HermesTooltip": "Otvara desktop aplikaciju Hermes",
     "LearnMoreMcpDocs": "Saznaj više o povezivanju MCP klijenata u dokumentaciji",
     "McpJsonLabel": "mcp.json",

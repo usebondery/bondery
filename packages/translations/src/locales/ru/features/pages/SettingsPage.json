@@ -12,6 +12,7 @@
     "Description": "Подключите Claude, Cursor и другие MCP-клиенты к контактам. Установите плагин Bondery в Claude или скопируйте URL MCP или фрагмент mcp.json в клиент.",
     "EmptyTitle": "Клиенты пока не подключены",
     "GrantedAt": "Подключено {time}",
+    "HermesMobileTooltip": "Hermes подключается только через своё настольное приложение. Откройте Bondery на компьютере.",
     "HermesTooltip": "Открывает настольное приложение Hermes",
     "LearnMoreMcpDocs": "Подробнее о подключении MCP-клиентов в документации",
     "McpJsonLabel": "mcp.json",

@@ -2282,6 +2282,7 @@ export type SettingsPageCatalog = {
     Description: string;
     EmptyTitle: string;
     GrantedAt: string;
+    HermesMobileTooltip: string;
     HermesTooltip: string;
     LearnMoreMcpDocs: string;
     McpJsonLabel: string;

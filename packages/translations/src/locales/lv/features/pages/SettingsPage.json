@@ -12,6 +12,7 @@
     "Description": "Savieno Claude, Cursor un citus MCP klientus ar saviem kontaktiem. Instalē Bondery spraudni Claude vai kopē MCP URL vai mcp.json fragmentu klientā.",
     "EmptyTitle": "Vēl nav pievienots neviens klients",
     "GrantedAt": "Savienots {time}",
+    "HermesMobileTooltip": "Hermes savienojas tikai caur savu datora lietotni. Atver Bondery datorā.",
     "HermesTooltip": "Atver Hermes datora lietotni",
     "LearnMoreMcpDocs": "Uzzini vairāk par MCP klientu savienošanu mūsu dokumentos",
     "McpJsonLabel": "mcp.json",

@@ -17,7 +17,8 @@ import {
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
-import { Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Button, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { useOs } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 
 const ICON_PX = 18;
@@ -74,6 +75,41 @@ function CopyAndOpenLink({
 }
 
 /**
+ * Opens the Hermes desktop app. Phones and tablets have no such app, so there the button is off and
+ * its tooltip says what to do. It uses `data-disabled`, not `disabled`, so that a tap or a screen
+ * reader can still reach the tooltip.
+ */
+function HermesLink({ mcpUrl, t }: McpInstallLinksProps) {
+  const os = useOs();
+  const icon = <BrandIcon name="hermes" size={ICON_PX} />;
+
+  if (os === "ios" || os === "android") {
+    return (
+      <Tooltip events={{ focus: true, hover: true, touch: true }} label={t("HermesMobileTooltip")}>
+        <Button aria-disabled data-disabled leftSection={icon} variant="default">
+          {t("AddToHermesButton")}
+        </Button>
+      </Tooltip>
+    );
+  }
+
+  return (
+    <Tooltip label={t("HermesTooltip")}>
+      {/* The span takes the tooltip ref. No new tab: the link opens an app, not a page. */}
+      <span>
+        <ButtonLink
+          href={hrefAssert(hermesInstallUrl(mcpUrl))}
+          leftSection={icon}
+          variant="default"
+        >
+          {t("AddToHermesButton")}
+        </ButtonLink>
+      </span>
+    </Tooltip>
+  );
+}
+
+/**
  * One button per assistant. Claude, Gemini and Hermes open with Bondery filled in. ChatGPT and Grok
  * cannot, so their buttons copy the MCP URL first.
  */
@@ -118,18 +154,7 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           mcpUrl={mcpUrl}
           t={t}
         />
-        <Tooltip label={t("HermesTooltip")}>
-          {/* The span takes the tooltip ref. No new tab: the link opens an app, not a page. */}
-          <span>
-            <ButtonLink
-              href={hrefAssert(hermesInstallUrl(mcpUrl))}
-              leftSection={<BrandIcon name="hermes" size={ICON_PX} />}
-              variant="default"
-            >
-              {t("AddToHermesButton")}
-            </ButtonLink>
-          </span>
-        </Tooltip>
+        <HermesLink mcpUrl={mcpUrl} t={t} />
       </Group>
     </Stack>
   );
