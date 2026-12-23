@@ -30,27 +30,11 @@ import { routeWithQuery } from "@/lib/navigation/route/query";
 import { usePatchContactMutation } from "@/lib/query/hooks/useContactMutations";
 import { useKeepInTouchQuery } from "@/lib/query/hooks/useKeepInTouch";
 import { KeepInTouchSelect } from "./components/KeepInTouchSelect";
-import { computeNextDueDate } from "./utils/keepInTouchConfig";
-
-function computeDaysUntilDue(contact: Contact): number {
-  const frequencyDays = contact.keepFrequencyDays;
-  if (!frequencyDays) {
-    return 0;
-  }
-
-  const lastInteraction = contact.lastInteraction ? new Date(contact.lastInteraction) : null;
-
-  if (!lastInteraction) {
-    return Number.NEGATIVE_INFINITY;
-  }
-
-  const nextDue = new Date(lastInteraction);
-  nextDue.setDate(nextDue.getDate() + frequencyDays);
-
-  const now = new Date();
-  const diffMs = nextDue.getTime() - now.getTime();
-  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-}
+import {
+  computeDaysUntilDue,
+  computeNextDueDate,
+  keepInTouchDueWithoutInteraction,
+} from "./utils/keepInTouchConfig";
 
 interface KeepInTouchClientProps {
   endDate: string;
@@ -119,7 +103,10 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
       ) {
         continue;
       }
-      dueContacts.push({ ...c, daysUntilDue: computeDaysUntilDue(c) });
+      dueContacts.push({
+        ...c,
+        daysUntilDue: computeDaysUntilDue(c.lastInteraction, c.keepFrequencyDays),
+      });
     }
     dueContacts.sort((a, b) => a.daysUntilDue - b.daysUntilDue);
     return dueContacts;
@@ -250,6 +237,10 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
           const isLoading = loadingIds.has(contact.id);
           const personName = [contact.firstName, contact.lastName].filter(Boolean).join(" ");
           const isOverdue = contact.daysUntilDue < 0 && Number.isFinite(contact.daysUntilDue);
+          const dueWithoutInteraction = keepInTouchDueWithoutInteraction(
+            contact.lastInteraction,
+            contact.keepFrequencyDays,
+          );
           const nextDueDate = computeNextDueDate(
             contact.lastInteraction,
             contact.keepFrequencyDays,
@@ -267,6 +258,15 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
             return t("DueIn", { days: contact.daysUntilDue });
           };
           const dateTooltip = resolveDateTooltip();
+          const resolveDueLabel = () => {
+            if (dueWithoutInteraction) {
+              return t("DueToday");
+            }
+            if (nextDueDate) {
+              return t("DueDateLabel", { date: formatDate(nextDueDate) });
+            }
+            return "—";
+          };
           const relativeLastMet = (() => {
             if (!contact.lastInteraction) {
               return null;
@@ -306,7 +306,7 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
                       style={{ flexShrink: 0 }}
                       ta="right"
                     >
-                      {nextDueDate ? t("DueDateLabel", { date: formatDate(nextDueDate) }) : "—"}
+                      {resolveDueLabel()}
                     </Text>
                   </Tooltip>
                   <PersonChip

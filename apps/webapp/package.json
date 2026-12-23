@@ -119,6 +119,7 @@
     "test:e2e:install": "node scripts/install-playwright-browser.mjs",
     "test:e2e:install-deps": "node scripts/install-playwright-deps.mjs",
     "test:imports": "tsx --test \"src/app/(app)/app/(shell)/settings/components/import/*.test.ts\"",
+    "test:last-interaction": "tsx --test \"src/app/(app)/app/(shell)/keep-in-touch/utils/*.test.ts\" \"src/app/(app)/app/(shell)/chat/components/message/*.test.ts\" src/components/contacts/utils/formatLastInteractionCell.test.ts src/lib/dates/toIsoDateTime.test.ts",
     "test:merge": "tsx --test src/lib/merge/*.test.ts",
     "test:proxy": "node --conditions=react-server --import tsx --test src/lib/security/proxy.test.ts",
     "test:reminders": "tsx --test src/components/home/upcomingReminderDates.test.ts",
@@ -129,5 +130,5 @@
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
   "type": "module",
-  "version": "1.12.1-rc.10"
+  "version": "1.12.1-rc.11"
 }

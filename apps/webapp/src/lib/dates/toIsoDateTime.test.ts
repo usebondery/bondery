@@ -20,4 +20,8 @@ describe("datePickerValueToIsoDateTime", () => {
     assert.equal(roundTrip.getDate(), 4);
     assert.equal(roundTrip.getMonth(), 4);
   });
+
+  it("returns null when the picker is cleared", () => {
+    assert.equal(datePickerValueToIsoDateTime(null), null);
+  });
 });

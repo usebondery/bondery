@@ -2,6 +2,7 @@ import type { SyncMutation } from "@bondery/schemas/sync";
 import { deleteLocalAvatarFile } from "../avatar-files";
 import { getSyncDatabase } from "../db";
 import { generateUuid, isValidUuid } from "../ids";
+import { lastInteractionForOptimisticCreate } from "./optimistic-last-interaction";
 
 function nowIso(): string {
   return new Date().toISOString();
@@ -93,7 +94,7 @@ function applyOptimisticContactCreate(
     mutation.payload.headline ?? null,
     mutation.payload.location ?? null,
     mutation.payload.notes ?? null,
-    mutation.payload.lastInteraction ?? ts,
+    lastInteractionForOptimisticCreate(mutation.payload.lastInteraction),
     mutation.payload.keepFrequencyDays ?? null,
     mutation.payload.language ?? null,
     mutation.payload.timezone ?? null,

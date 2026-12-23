@@ -14,10 +14,9 @@ interface ContactDetailInfoSectionProps {
 
 export function ContactDetailInfoSection({ colors, contact }: ContactDetailInfoSectionProps) {
   const t = useMobileContactDetailTranslations();
-
-  if (!contact.lastInteraction) {
-    return null;
-  }
+  const lastInteractionLabel = contact.lastInteraction
+    ? `${formatRelativeDate(contact.lastInteraction)} · ${formatAbsoluteDate(contact.lastInteraction)}`
+    : t("Never");
 
   return (
     <View style={contactDetailStyles.section}>
@@ -38,8 +37,7 @@ export function ContactDetailInfoSection({ colors, contact }: ContactDetailInfoS
               {t("LastInteractionLabel")}
             </Text>
             <Text style={[contactDetailStyles.infoValue, { color: colors.textPrimary }]}>
-              {formatRelativeDate(contact.lastInteraction)} ·{" "}
-              {formatAbsoluteDate(contact.lastInteraction)}
+              {lastInteractionLabel}
             </Text>
           </View>
         </View>

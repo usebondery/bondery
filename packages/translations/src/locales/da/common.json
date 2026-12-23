@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Tilbage",
+    "clearDate": "Ryd dato",
     "close": "Luk",
     "closeMenu": "Luk menu",
     "createMore": "Efter oprettelse kan du blive i dialogen og tilføje flere",
@@ -36,6 +37,7 @@
     "yesDelete": "Ja, slet"
   },
   "dates": {
+    "never": "Aldrig",
     "withoutYear": "Uden årstal",
     "withoutYearHint": "Skjuler året for tilbagevendende datoer som f.eks. fødselsdage"
   },

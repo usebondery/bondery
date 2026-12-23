@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Atgal",
+    "clearDate": "Išvalyti datą",
     "close": "Uždaryti",
     "closeMenu": "Uždaryti meniu",
     "createMore": "Sukūrus likti šiame dialoge ir pridėti kitą",
@@ -36,6 +37,7 @@
     "yesDelete": "Taip, ištrinti"
   },
   "dates": {
+    "never": "Niekada",
     "withoutYear": "Be metų",
     "withoutYearHint": "Pasikartojančiose datose, pvz., gimtadieniais, metai nerodomi"
   },

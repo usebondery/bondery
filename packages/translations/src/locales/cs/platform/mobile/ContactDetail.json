@@ -15,6 +15,7 @@
   "GroupsEditAccessibility": "Upravit skupiny pro {name}",
   "GroupsLoadError": "Skupiny se nepodařilo načíst",
   "LastInteractionLabel": "Poslední interakce",
+  "Never": "Nikdy",
   "NoGroups": "Není v žádných skupinách",
   "ShareContact": "Sdílet vCard...",
   "ShareContactViaEmail": "Poslat e-mailem...",

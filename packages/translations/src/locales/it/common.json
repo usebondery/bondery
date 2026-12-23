@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Indietro",
+    "clearDate": "Cancellare la data",
     "close": "Chiudere",
     "closeMenu": "Chiudere il menu",
     "createMore": "Dopo la creazione, resta in questa finestra per aggiungerne un altro",
@@ -36,6 +37,7 @@
     "yesDelete": "Sì, eliminare"
   },
   "dates": {
+    "never": "Mai",
     "withoutYear": "Senza l'anno",
     "withoutYearHint": "Nasconde l'anno per le date ricorrenti come i compleanni"
   },

@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Atpakaļ",
+    "clearDate": "Notīrīt datumu",
     "close": "Aizvērt",
     "closeMenu": "Aizvērt izvēlni",
     "createMore": "Pēc izveides paliec šajā dialogā, lai pievienotu vēl vienu",
@@ -36,6 +37,7 @@
     "yesDelete": "Jā, dzēst"
   },
   "dates": {
+    "never": "Nekad",
     "withoutYear": "Bez gada norādes",
     "withoutYearHint": "Paslēpj gadu atkārtojošos datumos, piemēram, dzimšanas dienās"
   },

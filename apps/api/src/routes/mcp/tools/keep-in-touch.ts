@@ -27,7 +27,8 @@ export function registerKeepInTouchMcpTools(
     "get_keep_in_touch_count",
     {
       ...mcpToolMeta("get", "Get keep-in-touch count"),
-      description: "Get how many keep-in-touch contacts are overdue for the signed-in user.",
+      description:
+        "Get how many keep-in-touch contacts are overdue for the signed-in user. A person with a cadence and no known interaction is due now.",
       inputSchema: getKeepInTouchCountInputSchema,
       outputSchema: keepInTouchCountResponseSchema,
     },
@@ -39,7 +40,7 @@ export function registerKeepInTouchMcpTools(
     {
       ...mcpToolMeta("get", "Get keep-in-touch contacts"),
       description:
-        "Get contacts that have a keep-in-touch cadence. Optional search; offset paging; at most 25.",
+        "Get contacts that have a keep-in-touch cadence. Optional search; offset paging; at most 25. lastInteraction null means the person was never contacted.",
       inputSchema: getKeepInTouchContactsInputSchema,
       outputSchema: contactsListResponseSchema,
     },
@@ -52,7 +53,7 @@ export function registerKeepInTouchMcpTools(
     {
       ...mcpToolMeta("update", "Update keep-in-touch"),
       description:
-        "Set or clear a contact's keep-in-touch cadence and/or last interaction. Requires mcp:write.",
+        "Set or clear a contact's keep-in-touch cadence and/or last interaction. Null lastInteraction means no interaction is known. Requires mcp:write.",
       inputSchema: updateKeepInTouchInputSchema,
       outputSchema: createContactResponseSchema,
     },

@@ -21,7 +21,7 @@ export function getPresetLabelKey(days: number): string | undefined {
 }
 
 /**
- * Computes the next due date string (YYYY-MM-DD) from lastInteraction + frequencyDays.
+ * Computes the next due date from lastInteraction + frequencyDays.
  * Returns null if either value is missing.
  */
 export function computeNextDueDate(
@@ -34,4 +34,39 @@ export function computeNextDueDate(
   const next = new Date(lastInteraction);
   next.setDate(next.getDate() + keepFrequencyDays);
   return next;
+}
+
+/**
+ * A person with a cadence and no last interaction is due today.
+ * No due date has passed, so the row is not overdue.
+ */
+export function keepInTouchDueWithoutInteraction(
+  lastInteraction: string | null | undefined,
+  keepFrequencyDays: number | null | undefined,
+): boolean {
+  return Boolean(keepFrequencyDays) && !lastInteraction;
+}
+
+/**
+ * Days until the next keep-in-touch due date.
+ * A person with a cadence and no last interaction sorts first.
+ */
+export function computeDaysUntilDue(
+  lastInteraction: string | null | undefined,
+  keepFrequencyDays: number | null | undefined,
+): number {
+  if (!keepFrequencyDays) {
+    return 0;
+  }
+
+  if (!lastInteraction) {
+    return Number.NEGATIVE_INFINITY;
+  }
+
+  const nextDue = new Date(lastInteraction);
+  nextDue.setDate(nextDue.getDate() + keepFrequencyDays);
+
+  const now = new Date();
+  const diffMs = nextDue.getTime() - now.getTime();
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 }

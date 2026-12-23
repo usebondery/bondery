@@ -304,6 +304,10 @@ jobs:
       - name: Webapp reminder card tests
         run: pnpm run test:webapp:reminders
 
+      # A person without an interaction must show Never and be due today, not a made-up date.
+      - name: Webapp last interaction tests
+        run: pnpm --filter webapp run test:last-interaction
+
       # Pure logic behind PlatformTabs and CopyableInput. The tab guess must not change the server render.
       - name: Mantine package tests
         run: pnpm run test:mantine-next

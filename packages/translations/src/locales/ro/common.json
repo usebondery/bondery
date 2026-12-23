@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Înapoi",
+    "clearDate": "Șterge data",
     "close": "Închide",
     "closeMenu": "Închide meniul",
     "createMore": "După creare, rămâi în această fereastră ca să adaugi încă unul",
@@ -36,6 +37,7 @@
     "yesDelete": "Da, șterge"
   },
   "dates": {
+    "never": "Niciodată",
     "withoutYear": "Fără an",
     "withoutYearHint": "Ascunde anul pentru datele recurente, cum ar fi zilele de naștere"
   },

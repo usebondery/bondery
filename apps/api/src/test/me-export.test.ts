@@ -385,6 +385,7 @@ describe("generateExportZip", () => {
     assert.equal(manifest.bonderyVersion, BONDERY_VERSION);
     assert.equal(manifest.exportedAt, iso(NOW));
     assert.equal(manifest.counts.people, 1);
+    assert.equal(manifest.lastInteractionNullable, true);
 
     const peopleFile = exportPeopleFileSchema.parse(readZipJson(zip, "people.json"));
     assert.equal(peopleFile.bonderyVersion, BONDERY_VERSION);

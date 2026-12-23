@@ -15,6 +15,7 @@
   "GroupsEditAccessibility": "Muokkaa henkilön {name} ryhmiä",
   "GroupsLoadError": "Ryhmiä ei voitu ladata",
   "LastInteractionLabel": "Viimeisin vuorovaikutus",
+  "Never": "Ei koskaan",
   "NoGroups": "Ei ryhmissä",
   "ShareContact": "Jaa vCard...",
   "ShareContactViaEmail": "Lähetä sähköpostilla...",

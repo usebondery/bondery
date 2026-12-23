@@ -173,7 +173,7 @@ export function DatePickerWithPresets({
   const valueRef = usePresetMatchDayRef(props.value, props.defaultValue, omitYearChecked, today);
 
   const displayValue = toPickerDisplayValue(
-    (props.value as Date | string | null | undefined) ?? undefined,
+    props.value as Date | string | null | undefined,
     omitYearChecked,
     today,
   );

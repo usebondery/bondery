@@ -81,6 +81,11 @@ export interface ExportManifest {
   files: ExportManifestFileEntry[];
   format: BonderyExportFormat;
   includedTypes: BonderyExportDataSchemaType[];
+  /**
+   * True when a null `lastInteraction` means that no interaction is known.
+   * Absent in older archives, which guessed a date at create and import.
+   */
+  lastInteractionNullable?: true | undefined;
   schemaType: "Manifest";
   /** Year that the archive uses for a date without a year. Absent in older archives. */
   yearlessDateYear?: typeof YEARLESS_DATE_SENTINEL | undefined;

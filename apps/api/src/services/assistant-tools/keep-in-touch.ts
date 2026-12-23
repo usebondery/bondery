@@ -24,7 +24,9 @@ export const updateKeepInTouchInputSchema = z.object({
     .string()
     .nullable()
     .optional()
-    .describe("ISO date or datetime; null clears last interaction"),
+    .describe(
+      "ISO date or datetime; null clears last interaction. Null means no interaction is known.",
+    ),
   personId: z.string().uuid(),
 });
 

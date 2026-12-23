@@ -15,6 +15,7 @@
   "GroupsEditAccessibility": "Csoportok szerkesztése: {name}",
   "GroupsLoadError": "A csoportok betöltése nem sikerült",
   "LastInteractionLabel": "Utolsó interakció",
+  "Never": "Soha",
   "NoGroups": "Nincs egyetlen csoportban sem",
   "ShareContact": "vCard megosztása…",
   "ShareContactViaEmail": "Küldés e-mailben…",

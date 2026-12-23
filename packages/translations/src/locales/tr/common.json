@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Geri",
+    "clearDate": "Tarihi temizle",
     "close": "Kapat",
     "closeMenu": "Menüyü kapat",
     "createMore": "Oluşturduktan sonra bir tane daha eklemek için bu iletişim kutusunda kal",
@@ -36,6 +37,7 @@
     "yesDelete": "Evet, sil"
   },
   "dates": {
+    "never": "Hiçbir zaman",
     "withoutYear": "Yıl belirtmeyin",
     "withoutYearHint": "Doğum günleri gibi tekrarlanan tarihlerde yılı gizler"
   },

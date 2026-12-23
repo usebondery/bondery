@@ -27,7 +27,9 @@ export const mapPinSchema: z.ZodType<MapPin> = z.object({
   firstName: z.string().describe("Given name"),
   headline: z.string().nullable().describe("Short role or description line"),
   id: z.string().describe("Contact identifier"),
-  lastInteraction: nullableDateTimeSchema.describe("Timestamp of the most recent interaction"),
+  lastInteraction: nullableDateTimeSchema.describe(
+    "Timestamp of the most recent interaction. Null means no interaction is known.",
+  ),
   lastName: z.string().nullable().describe("Family name"),
   latitude: z.number().describe("Latitude in decimal degrees"),
   location: z.string().nullable().describe("Free-text location"),
