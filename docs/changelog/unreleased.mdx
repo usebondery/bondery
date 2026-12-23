@@ -42,12 +42,14 @@ last_updated: 2026-12-23
 - API: when you import contacts or a profile, the server now downloads a linked photo from public addresses only. Before, a signed-in user could make the server send a request to an address on its private network (server-side request forgery). The server also limits the time, the size and the redirects of each download. Photos inside a vCard, such as those from Samsung, and photos you upload are not affected.
 - Self-hosted: a vCard that links to a photo on a private address, such as a server on your home network, now imports the contact without that photo. Export the contacts with embedded photos to keep them.
 - API: `POST /auth/update-user` no longer accepts `image`. Upload a photo instead. No Bondery app used it.
+- Self-hosted: the nginx example no longer passes a visitor's own `Upgrade` header to the API. Only the sync route upgrades, and only to WebSocket, so a request cannot open an h2c tunnel past the rules of the proxy. The example also names TLS 1.2 and 1.3 as the only versions it accepts. If you copied the old file, copy the new one.
 
 ### 🔄 Changed
 
 - Existing accounts: the update removes the last interaction dates that Bondery had filled in by itself, so many people change to **Never**. A person with a keep-in-touch frequency and only such a date is due at once. Dates you set and interactions you logged stay. Phones reload their data once.
 - Self-hosted: the migration `20261224010000_clear_guessed_last_interaction` runs on API start. It clears a last interaction that has no linked interaction and lies within 10 seconds of the time the person was created. It cannot be undone exactly, so make a backup first if you want to keep those dates. The earlier version runs on the migrated data. See `docs/adr/0045-last-interaction-never.mdx`.
 - Self-hosted: the migration `20261224000000_reminder_sent_occurrences` runs on API start. It adds the table that records each sent reminder and moves every user to their next send hour, so the update sends nothing at an odd hour. Reminder emails still need SMTP settings.
+- Self-hosted: the nginx example now serves HTTP/3, as the Caddy example already did. Copy the new `deploy/bondery/proxy/nginx.conf`, use nginx 1.25.1 or later with the HTTP/3 module, and open UDP 443 in your firewall. With UDP 443 closed, visitors stay on HTTP/2. The reverse proxy guide lists the ports to open and how to check HTTP/3. See `/docs/deploy/reverse-proxy`.
 
 ### 📦 Dependencies
 
