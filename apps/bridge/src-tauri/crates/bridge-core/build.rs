@@ -33,8 +33,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("cargo:rerun-if-changed={}", path.display());
         writeln!(
             modules,
-            "pub mod {mod_name} {{\n    typify::import_types!(schema = \"{}\");\n}}",
-            path.display()
+            // `{:?}` writes an escaped string literal, so Windows backslashes stay intact.
+            "pub mod {mod_name} {{\n    typify::import_types!(schema = {:?});\n}}",
+            path.display().to_string()
         )?;
         writeln!(
             tests,
