@@ -114,7 +114,6 @@ async function writeLinkedInImport(
   updatedCount: number;
 }> {
   const { db, userId } = sw;
-  const now = new Date();
   const handles = validContacts.map((contact) => contact.linkedinUsername);
   await lockSocialHandles(db, userId, "linkedin", handles);
 
@@ -150,7 +149,6 @@ async function writeLinkedInImport(
       data: toInsert.map((contact) => ({
         firstName: contact.firstName,
         headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-        lastInteraction: now,
         lastName: contact.lastName,
         middleName: contact.middleName,
         myself: false,

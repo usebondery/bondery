@@ -159,13 +159,11 @@ async function writeContacts(
   groupKey: DefaultImportGroupKey,
 ): Promise<ContactPersonPair[]> {
   const { db, userId } = sw;
-  const now = new Date();
 
   const insertedPeople = await db.people.createManyAndReturn({
     data: contacts.map((contact) => ({
       firstName: contact.firstName,
       headline: contact.headline,
-      lastInteraction: now,
       lastName: contact.lastName,
       middleName: contact.middleName,
       myself: false,

@@ -287,6 +287,7 @@ export async function generateExportZip(
       })),
       format: BONDERY_EXPORT_FORMAT,
       includedTypes: [...BONDERY_EXPORT_DATA_SCHEMA_TYPES],
+      lastInteractionNullable: true,
       schemaType: "Manifest",
       yearlessDateYear: YEARLESS_DATE_SENTINEL,
     };

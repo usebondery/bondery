@@ -410,7 +410,7 @@ components:
           type: string
         lastInteraction:
           nullable: true
-          description: Timestamp of the most recent interaction
+          description: Timestamp of the most recent interaction. Null means no interaction is known.
           type: string
           pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
         lastInteractionActivityId:
@@ -2775,7 +2775,7 @@ paths:
                           type: string
                         lastInteraction:
                           nullable: true
-                          description: Timestamp of the most recent interaction
+                          description: Timestamp of the most recent interaction. Null means no interaction is known.
                           type: string
                           pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
                         lastInteractionActivityId:
@@ -3342,7 +3342,7 @@ paths:
                   nullable: true
                   type: string
                 lastInteraction:
-                  description: Timestamp of the most recent interaction
+                  description: Timestamp of the most recent interaction. Null means no interaction is known.
                   nullable: true
                   type: string
                   pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
@@ -4755,7 +4755,7 @@ paths:
                           description: Contact identifier
                         lastInteraction:
                           nullable: true
-                          description: Timestamp of the most recent interaction
+                          description: Timestamp of the most recent interaction. Null means no interaction is known.
                           type: string
                           pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
                         lastName:
@@ -6041,7 +6041,7 @@ paths:
                   nullable: true
                   type: string
                 lastInteraction:
-                  description: Timestamp of the most recent interaction
+                  description: Timestamp of the most recent interaction. Null means no interaction is known.
                   nullable: true
                   type: string
                   pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
@@ -17437,7 +17437,7 @@ paths:
                           type: string
                         lastInteraction:
                           nullable: true
-                          description: Timestamp of the most recent interaction
+                          description: Timestamp of the most recent interaction. Null means no interaction is known.
                           type: string
                           pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
                         lastInteractionActivityId:
@@ -29948,7 +29948,7 @@ paths:
                                 nullable: true
                                 type: string
                               lastInteraction:
-                                description: Timestamp of the most recent interaction
+                                description: Timestamp of the most recent interaction. Null means no interaction is known.
                                 nullable: true
                                 type: string
                                 pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
@@ -30228,7 +30228,7 @@ paths:
                                 nullable: true
                                 type: string
                               lastInteraction:
-                                description: Timestamp of the most recent interaction
+                                description: Timestamp of the most recent interaction. Null means no interaction is known.
                                 nullable: true
                                 type: string
                                 pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$

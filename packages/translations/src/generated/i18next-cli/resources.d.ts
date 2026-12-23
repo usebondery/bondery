@@ -3,6 +3,7 @@ export default interface Resources {
   "common": {
     "a11y": {
       "back": "Back",
+      "clearDate": "Clear date",
       "close": "Close",
       "closeMenu": "Close menu",
       "createMore": "After creating, stay in this dialog to add another",
@@ -38,6 +39,7 @@ export default interface Resources {
       "yesDelete": "Yes, delete"
     },
     "dates": {
+      "never": "Never",
       "withoutYear": "Without year",
       "withoutYearHint": "Hides year for recurring dates like birthdays"
     },
@@ -942,7 +944,6 @@ export default interface Resources {
     "NoActivitiesWithPerson": "No interactions yet with this person.",
     "NoAttendees": "No attendees",
     "NoContactsFound": "No contacts found",
-    "NoInteractionRecorded": "No interaction recorded",
     "NoMatchingActivities": "No interactions match.",
     "NoMatchingSearch": "No interactions match \"{search}\".",
     "Note": "Notes",
@@ -3210,6 +3211,7 @@ export default interface Resources {
     "GroupsEditAccessibility": "Edit groups for {name}",
     "GroupsLoadError": "Could not load groups",
     "LastInteractionLabel": "Last interaction",
+    "Never": "Never",
     "NoGroups": "Not in any groups",
     "ShareContact": "Share vCard...",
     "ShareContactViaEmail": "Send via email...",

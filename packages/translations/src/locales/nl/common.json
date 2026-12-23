@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Terug",
+    "clearDate": "Datum wissen",
     "close": "Sluiten",
     "closeMenu": "Menu sluiten",
     "createMore": "Blijf in dit venster op het aanmaken om nog een toe te voegen",
@@ -36,6 +37,7 @@
     "yesDelete": "Ja, verwijderen"
   },
   "dates": {
+    "never": "Nooit",
     "withoutYear": "Zonder jaartal",
     "withoutYearHint": "Verbergt het jaar bij terugkerende data zoals verjaardagen"
   },

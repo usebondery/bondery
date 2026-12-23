@@ -143,4 +143,84 @@ describe("parseBonderyExportZip dates without a year (ADR 0042)", () => {
   it("keeps a real 1904 in an archive with the marker", async () => {
     assert.equal(await dateFromArchive({ yearlessDateYear: 1604 }), "1904-02-29");
   });
+
+  async function lastInteractionFromArchive(options: {
+    activityId: string | null;
+    lastInteraction: string;
+    marked: boolean;
+  }): Promise<string | null> {
+    const zip = new AdmZip(await aliceZipBuffer());
+    const manifest = JSON.parse(zip.readAsText("manifest.json")) as Record<string, unknown>;
+    assert.equal(manifest["lastInteractionNullable"], true, "a new export carries the marker");
+    if (!options.marked) {
+      const unmarked = { ...manifest };
+      delete unmarked["lastInteractionNullable"];
+      zip.updateFile("manifest.json", Buffer.from(JSON.stringify(unmarked)));
+    }
+    const people = JSON.parse(zip.readAsText("people.json")) as {
+      records: Array<{
+        createdAt: string;
+        lastInteraction: string | null;
+        lastInteractionActivityId: string | null;
+      }>;
+    };
+    const [person] = people.records;
+    assert.ok(person, "the fixture holds a person");
+    person.lastInteraction = options.lastInteraction;
+    person.lastInteractionActivityId = options.activityId;
+    zip.updateFile("people.json", Buffer.from(JSON.stringify(people)));
+    return parseBonderyExportZip(zip.toBuffer()).people[0]?.lastInteraction ?? null;
+  }
+
+  it("clears a guessed lastInteraction in an unmarked archive", async () => {
+    const zip = new AdmZip(await aliceZipBuffer());
+    const people = JSON.parse(zip.readAsText("people.json")) as {
+      records: Array<{ createdAt: string }>;
+    };
+    const createdAt = people.records[0]?.createdAt;
+    assert.ok(createdAt);
+    assert.equal(
+      await lastInteractionFromArchive({
+        activityId: null,
+        lastInteraction: createdAt,
+        marked: false,
+      }),
+      null,
+    );
+  });
+
+  it("keeps every lastInteraction in a marked archive", async () => {
+    const zip = new AdmZip(await aliceZipBuffer());
+    const people = JSON.parse(zip.readAsText("people.json")) as {
+      records: Array<{ createdAt: string }>;
+    };
+    const createdAt = people.records[0]?.createdAt;
+    assert.ok(createdAt);
+    assert.equal(
+      await lastInteractionFromArchive({
+        activityId: null,
+        lastInteraction: createdAt,
+        marked: true,
+      }),
+      createdAt,
+    );
+  });
+
+  it("keeps a manual lastInteraction more than 10 seconds from createdAt", async () => {
+    const zip = new AdmZip(await aliceZipBuffer());
+    const people = JSON.parse(zip.readAsText("people.json")) as {
+      records: Array<{ createdAt: string }>;
+    };
+    const createdAt = people.records[0]?.createdAt;
+    assert.ok(createdAt);
+    const later = new Date(Date.parse(createdAt) + 11_000).toISOString();
+    assert.equal(
+      await lastInteractionFromArchive({
+        activityId: null,
+        lastInteraction: later,
+        marked: false,
+      }),
+      later,
+    );
+  });
 });

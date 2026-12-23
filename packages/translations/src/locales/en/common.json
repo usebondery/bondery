@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Back",
+    "clearDate": "Clear date",
     "close": "Close",
     "closeMenu": "Close menu",
     "createMore": "After creating, stay in this dialog to add another",
@@ -36,6 +37,7 @@
     "yesDelete": "Yes, delete"
   },
   "dates": {
+    "never": "Never",
     "withoutYear": "Without year",
     "withoutYearHint": "Hides year for recurring dates like birthdays"
   },

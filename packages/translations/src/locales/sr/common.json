@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Nazad",
+    "clearDate": "Obriši datum",
     "close": "Zatvori",
     "closeMenu": "Zatvori meni",
     "createMore": "Posle kreiranja ostani u dijalogu da dodaš još jedan",
@@ -36,6 +37,7 @@
     "yesDelete": "Da, obriši"
   },
   "dates": {
+    "never": "Nikada",
     "withoutYear": "Bez godine",
     "withoutYearHint": "Sakriva godinu za ponavljajuće datume poput rođendana"
   },

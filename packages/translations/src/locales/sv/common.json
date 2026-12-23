@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Tillbaka",
+    "clearDate": "Rensa datum",
     "close": "Stäng",
     "closeMenu": "Stäng menyn",
     "createMore": "Efter att du skapat kan du stanna i dialogen och lägga till fler",
@@ -36,6 +37,7 @@
     "yesDelete": "Ja, ta bort"
   },
   "dates": {
+    "never": "Aldrig",
     "withoutYear": "Utan år",
     "withoutYearHint": "Döljer året för återkommande datum som födelsedagar"
   },

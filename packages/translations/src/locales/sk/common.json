@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Späť",
+    "clearDate": "Vymazať dátum",
     "close": "Zavrieť",
     "closeMenu": "Zavrieť ponuku",
     "createMore": "Po vytvorení zústaňte v dialógu a pridajte ďalší",
@@ -36,6 +37,7 @@
     "yesDelete": "Áno, zmazať"
   },
   "dates": {
+    "never": "Nikdy",
     "withoutYear": "Bez uvedenia roka",
     "withoutYearHint": "Skryje rok pri opakujúcich sa dátumoch, ako sú narodeniny"
   },

@@ -154,7 +154,14 @@ export function usePersonContactHandlers({
     setSavingLastInteraction(true);
     try {
       await updateContactMutation.mutateAsync({ lastInteraction: date });
-      setContact((prev) => ({ ...prev, lastInteraction: date }) as Contact);
+      setContact(
+        (prev) =>
+          ({
+            ...prev,
+            lastInteraction: date,
+            lastInteractionActivityId: null,
+          }) as Contact,
+      );
       notifications.show(
         successNotificationTemplate({
           description: tInteractions("LastInteractionUpdated"),

@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Tilbake",
+    "clearDate": "Tøm dato",
     "close": "Lukk",
     "closeMenu": "Lukk meny",
     "createMore": "Etter oppretting, bli i dialogen for å legge til en til",
@@ -36,6 +37,7 @@
     "yesDelete": "Ja, slett"
   },
   "dates": {
+    "never": "Aldri",
     "withoutYear": "Uten årstall",
     "withoutYearHint": "Skjuler året for gjentakende datoer som bursdager"
   },

@@ -88,7 +88,6 @@ async function writeInstagramImport(
   validContacts: InstagramPreparedContact[],
 ): Promise<{ importedCount: number; updatedCount: number }> {
   const { db, userId } = sw;
-  const now = new Date();
   const handles = validContacts.map((contact) => contact.instagramUsername);
   const handleToPersonId = new Map<string, string>();
 
@@ -125,7 +124,6 @@ async function writeInstagramImport(
     const insertedPeople = await db.people.createManyAndReturn({
       data: toInsert.map((contact) => ({
         firstName: contact.firstName,
-        lastInteraction: now,
         lastName: contact.lastName,
         middleName: contact.middleName,
         myself: false,

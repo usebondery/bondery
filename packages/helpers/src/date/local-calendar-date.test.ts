@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  calendarDayStartInTimeZone,
   formatCalendarDateInTimeZone,
   formatLocalCalendarDate,
   isLocalCalendarDate,
@@ -96,5 +97,33 @@ describe("formatCalendarDateInTimeZone", () => {
   it("falls back to UTC when the zone is empty or unknown", () => {
     assert.equal(formatCalendarDateInTimeZone(instant, ""), "2026-01-01");
     assert.equal(formatCalendarDateInTimeZone(instant, "Not/AZone"), "2026-01-01");
+  });
+});
+
+describe("calendarDayStartInTimeZone", () => {
+  const cases = [
+    ["UTC", "2026-12-22", "2026-12-22T00:00:00.000Z"],
+    ["Europe/Prague", "2026-12-22", "2026-12-21T23:00:00.000Z"],
+    ["America/New_York", "2026-12-22", "2026-12-22T05:00:00.000Z"],
+    ["Asia/Kolkata", "2026-12-22", "2026-12-21T18:30:00.000Z"],
+    ["Pacific/Kiritimati", "2026-12-22", "2026-12-21T10:00:00.000Z"],
+    // The clock changes later on these days.
+    ["Europe/Prague", "2026-03-29", "2026-03-28T23:00:00.000Z"],
+    ["Europe/Prague", "2026-10-25", "2026-10-24T22:00:00.000Z"],
+    // Midnight does not exist on this day. The clock goes from 23:59 to 01:00.
+    ["America/Santiago", "2026-09-06", "2026-09-06T04:00:00.000Z"],
+    ["Not/AZone", "2026-12-22", "2026-12-22T00:00:00.000Z"],
+  ] as const;
+
+  for (const [timeZone, day, expected] of cases) {
+    it(`starts ${day} in ${timeZone}`, () => {
+      const start = calendarDayStartInTimeZone(day, timeZone);
+      assert.equal(start.toISOString(), expected);
+      assert.equal(formatCalendarDateInTimeZone(start, timeZone), day);
+    });
+  }
+
+  it("rejects a value that is not a day", () => {
+    assert.throws(() => calendarDayStartInTimeZone("2026-02-31", "UTC"));
   });
 });

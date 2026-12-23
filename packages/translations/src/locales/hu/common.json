@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Vissza",
+    "clearDate": "Dátum törlése",
     "close": "Bezárás",
     "closeMenu": "Menü bezárása",
     "createMore": "Létrehozás után maradj ebben a párbeszédablakban, és adj hozzá még egyet",
@@ -36,6 +37,7 @@
     "yesDelete": "Igen, törlöm"
   },
   "dates": {
+    "never": "Soha",
     "withoutYear": "Évszám nélkül",
     "withoutYearHint": "Elrejti az évet az ismétlődő dátumoknál, például a születésnapoknál"
   },

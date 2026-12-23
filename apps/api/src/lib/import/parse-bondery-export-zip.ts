@@ -172,6 +172,33 @@ function upgradeExportDates(
   }));
 }
 
+const GUESSED_LAST_INTERACTION_WINDOW_MS = 10_000;
+
+/**
+ * Clears guessed last-interaction dates in an older archive. An older archive has no
+ * `lastInteractionNullable` in its manifest. A guess has no linked interaction and sits
+ * within 10 seconds of `createdAt`. A marked archive is unchanged. Old archives do not
+ * expire, so this rule stays.
+ */
+function clearGuessedLastInteractions(
+  records: ExportPersonRecord[],
+  lastInteractionNullable: true | undefined,
+): ExportPersonRecord[] {
+  if (lastInteractionNullable === true) {
+    return records;
+  }
+  return records.map((person) => {
+    if (person.lastInteraction === null || person.lastInteractionActivityId !== null) {
+      return person;
+    }
+    const distanceMs = Math.abs(Date.parse(person.lastInteraction) - Date.parse(person.createdAt));
+    if (distanceMs > GUESSED_LAST_INTERACTION_WINDOW_MS) {
+      return person;
+    }
+    return { ...person, lastInteraction: null };
+  });
+}
+
 export type { ParsedBonderyExport, ParsedGroupMembership, ParsedTagMembership };
 
 /**
@@ -330,8 +357,14 @@ export function parseBonderyExportZip(
     ),
     groups: groupsFile.data.records,
     interactions: interactionsFile.data.records,
-    myself: upgradeExportDates(myselfFile.data.records, manifestParsed.data.yearlessDateYear),
-    people: upgradeExportDates(peopleFile.data.records, manifestParsed.data.yearlessDateYear),
+    myself: clearGuessedLastInteractions(
+      upgradeExportDates(myselfFile.data.records, manifestParsed.data.yearlessDateYear),
+      manifestParsed.data.lastInteractionNullable,
+    ),
+    people: clearGuessedLastInteractions(
+      upgradeExportDates(peopleFile.data.records, manifestParsed.data.yearlessDateYear),
+      manifestParsed.data.lastInteractionNullable,
+    ),
     photos,
     photosSkipped,
     relationships: relationshipsFile.data.records,

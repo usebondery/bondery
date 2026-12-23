@@ -15,6 +15,7 @@
   "GroupsEditAccessibility": "Muuda gruppide seoseid: {name}",
   "GroupsLoadError": "Gruppe ei õnnestunud laadida",
   "LastInteractionLabel": "Viimane suhtlus",
+  "Never": "Mitte kunagi",
   "NoGroups": "Pole üheski grupis",
   "ShareContact": "Jaga vCard…",
   "ShareContactViaEmail": "Saada e-postiga…",

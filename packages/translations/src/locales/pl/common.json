@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Wstecz",
+    "clearDate": "Wyczyść datę",
     "close": "Zamknij",
     "closeMenu": "Zamknij menu",
     "createMore": "Po utworzeniu zostań w tym oknie, aby dodać kolejny",
@@ -36,6 +37,7 @@
     "yesDelete": "Tak, usuń"
   },
   "dates": {
+    "never": "Nigdy",
     "withoutYear": "Bez roku",
     "withoutYearHint": "Ukrywa rok w przypadku powtarzających się dat, takich jak urodziny"
   },

@@ -93,8 +93,8 @@ as $$
     and (
       p_keep_in_touch is not true
       or (p.keep_frequency_days is not null
-          and p.last_interaction is not null
-          and p.last_interaction < now() - (p.keep_frequency_days || ' days')::interval)
+          and (p.last_interaction is null
+               or p.last_interaction < now() - (p.keep_frequency_days || ' days')::interval))
     )
     and (
       p_query = ''

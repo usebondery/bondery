@@ -1,6 +1,7 @@
 {
   "a11y": {
     "back": "Takaisin",
+    "clearDate": "Tyhjennä päivämäärä",
     "close": "Sulje",
     "closeMenu": "Sulje valikko",
     "createMore": "Luomisen jälkeen pysy tässä valintaikkunassa ja lisää toinen",
@@ -36,6 +37,7 @@
     "yesDelete": "Kyllä, poista"
   },
   "dates": {
+    "never": "Ei koskaan",
     "withoutYear": "Ilman vuosilukua",
     "withoutYearHint": "Piilottaa vuoden toistuvissa päivämäärissä, kuten syntymäpäivissä"
   },

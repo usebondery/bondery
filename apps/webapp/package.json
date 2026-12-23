@@ -22,7 +22,7 @@
     "@mantine/nprogress": "^9.8.1",
     "@mantine/spotlight": "^9.8.1",
     "@mantine/tiptap": "^9.8.1",
-    "@next/env": "16.4.6",
+    "@next/env": "catalog:",
     "@stripe/stripe-js": "^10.3.0",
     "@tabler/icons-react": "^3.48.0",
     "@tanstack/react-query": "^5.108.0",
@@ -56,7 +56,7 @@
     "jose": "^6.2.17",
     "maplibre-gl": "^6.19.0",
     "motion": "^14.14.0",
-    "next": "16.4.6",
+    "next": "catalog:",
     "next-i18next": "^16.5.2",
     "posthog-js": "^1.450.1",
     "posthog-node": "^6.0.4",
@@ -120,6 +120,7 @@
     "test:e2e:install": "node scripts/install-playwright-browser.mjs",
     "test:e2e:install-deps": "node scripts/install-playwright-deps.mjs",
     "test:imports": "tsx --test \"src/app/(app)/app/(shell)/settings/components/import/*.test.ts\"",
+    "test:last-interaction": "tsx --test \"src/app/(app)/app/(shell)/keep-in-touch/utils/*.test.ts\" \"src/app/(app)/app/(shell)/chat/components/message/*.test.ts\" src/components/contacts/utils/formatLastInteractionCell.test.ts src/lib/dates/toIsoDateTime.test.ts",
     "test:merge": "tsx --test src/lib/merge/*.test.ts",
     "test:proxy": "node --conditions=react-server --import tsx --test src/lib/security/proxy.test.ts",
     "test:reminders": "tsx --test src/components/home/upcomingReminderDates.test.ts",
@@ -130,5 +131,5 @@
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
   "type": "module",
-  "version": "1.12.1-rc.10"
+  "version": "1.12.1-rc.12"
 }

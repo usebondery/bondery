@@ -4,10 +4,11 @@ import { PersonAvatar } from "@bondery/mantine-next";
 import { Badge, Group, Paper, Stack, Text } from "@mantine/core";
 import { IconBriefcase, IconCalendar, IconLanguage, IconMapPin } from "@tabler/icons-react";
 import Link from "next/link";
-import { useChatPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useChatPageTranslations, useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { routePerson } from "@/lib/navigation/route/person";
+import { contactCardLastInteractionKind } from "./contactCardLastInteraction";
 
 interface ContactCardContact {
   appLink?: string;
@@ -32,8 +33,14 @@ interface ContactCardProps {
 
 export function ContactCard({ contact, detailed }: ContactCardProps) {
   const t = useChatPageTranslations();
+  const tCommon = useCommonTranslations();
   const formatter = useDateFormatter();
   const link = contact.appLink ? routeAssert(contact.appLink) : routePerson(contact.id);
+  const lastInteractionKind = contactCardLastInteractionKind(contact.lastInteraction);
+  const lastInteractionDate =
+    lastInteractionKind === "date" && contact.lastInteraction
+      ? formatter.formatDate(new Date(contact.lastInteraction), "short")
+      : tCommon("dates.never");
 
   const tags = (contact.tags ?? []).map((tag) => (typeof tag === "string" ? tag : tag.label));
 
@@ -92,16 +99,16 @@ export function ContactCard({ contact, detailed }: ContactCardProps) {
               </Group>
             ) : null}
 
-            {contact.lastInteraction ? (
+            {lastInteractionKind === "absent" ? null : (
               <Group gap={4} wrap="nowrap">
                 <IconCalendar size={14} style={{ flexShrink: 0, opacity: 0.6 }} />
                 <Text c="dimmed" size="xs">
                   {t("contactLastInteraction", {
-                    date: formatter.formatDate(new Date(contact.lastInteraction), "short"),
+                    date: lastInteractionDate,
                   })}
                 </Text>
               </Group>
-            ) : null}
+            )}
 
             {detailed && contact.phones && contact.phones.length > 0 ? (
               <Text c="dimmed" size="xs">

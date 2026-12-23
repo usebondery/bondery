@@ -60,7 +60,6 @@ export async function provisionNewUser(params: {
         data: {
           firstName,
           id: userId,
-          lastInteraction: now,
           lastName,
           myself: true,
           userId,

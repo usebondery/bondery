@@ -9,6 +9,10 @@ import {
 const TODAY = new Date(2026, 5, 4);
 
 describe("toPickerDisplayValue", () => {
+  it("keeps a controlled null empty", () => {
+    assert.equal(toPickerDisplayValue(null, false, TODAY), null);
+  });
+
   it("leaves a dated value unchanged when the year is required", () => {
     const value = new Date(1990, 3, 23);
     assert.equal(toPickerDisplayValue(value, false, TODAY), value);
