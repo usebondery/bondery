@@ -3,8 +3,8 @@
 import { BonderyDynamicLogotype } from "@bondery/branding/react";
 import { isFeatureAvailable } from "@bondery/helpers/features/client";
 import { WEBAPP_NAME, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { AnchorLink, Kbd, parseShortcutKeys } from "@bondery/mantine-next";
-import { Avatar, Box, Group, SegmentedControl, Stack, Text, Tooltip } from "@mantine/core";
+import { AnchorLink, Kbd, PhotoAvatar, parseShortcutKeys } from "@bondery/mantine-next";
+import { Box, Group, SegmentedControl, Stack, Text, Tooltip } from "@mantine/core";
 import { useHover } from "@mantine/hooks";
 import { spotlight } from "@mantine/spotlight";
 import {
@@ -455,7 +455,7 @@ export function NavigationSidebarContent({
                 width: "var(--sidebar-nav-icon-size)",
               }}
             >
-              <Avatar name={userName} radius="xl" size="sm" src={avatarUrl ?? undefined} />
+              <PhotoAvatar name={userName} radius="xl" size="sm" src={avatarUrl ?? undefined} />
             </Box>
             {!collapsed && (
               <Text

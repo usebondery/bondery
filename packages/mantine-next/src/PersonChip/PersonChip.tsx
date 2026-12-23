@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, Badge, type BadgeProps, type MantineColor } from "@mantine/core";
+import { Badge, type BadgeProps, type MantineColor } from "@mantine/core";
 import type { ReactElement, ReactNode } from "react";
 import {
   type PersonChipSize,
@@ -8,6 +8,7 @@ import {
   personChipBadgeVars,
   personChipSizes,
 } from "#PersonChip/personChipLayout.js";
+import { PhotoAvatar } from "#PhotoAvatar/index.js";
 import { getAvatarColorFromName } from "#utils/avatarColor.js";
 
 export interface PersonChipProps {
@@ -66,7 +67,7 @@ export function PersonChip({
       leftSection={
         hasPerson ? (
           <span style={{ alignItems: "center", display: "inline-flex" }}>
-            <Avatar
+            <PhotoAvatar
               color={personAvatarColor}
               name={fullName}
               radius="xl"

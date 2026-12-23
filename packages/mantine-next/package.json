@@ -264,6 +264,14 @@
       "node": "./dist/PersonChip/index.js",
       "types": "./src/PersonChip/index.ts"
     },
+    "./PhotoAvatar": {
+      "@bondery/source": "./src/PhotoAvatar/index.ts",
+      "development": "./src/PhotoAvatar/index.ts",
+      "default": "./dist/PhotoAvatar/index.js",
+      "import": "./dist/PhotoAvatar/index.js",
+      "node": "./dist/PhotoAvatar/index.js",
+      "types": "./src/PhotoAvatar/index.ts"
+    },
     "./PlatformTabs": {
       "@bondery/source": "./src/PlatformTabs/index.ts",
       "development": "./src/PlatformTabs/index.ts",
@@ -1008,6 +1016,14 @@
       "node": "./dist/PersonChip/personChipLayout.js",
       "types": "./src/PersonChip/personChipLayout.ts"
     },
+    "./PhotoAvatar/PhotoAvatar": {
+      "@bondery/source": "./src/PhotoAvatar/PhotoAvatar.tsx",
+      "development": "./src/PhotoAvatar/PhotoAvatar.tsx",
+      "default": "./dist/PhotoAvatar/PhotoAvatar.js",
+      "import": "./dist/PhotoAvatar/PhotoAvatar.js",
+      "node": "./dist/PhotoAvatar/PhotoAvatar.js",
+      "types": "./src/PhotoAvatar/PhotoAvatar.tsx"
+    },
     "./PlatformTabs/PlatformTabs": {
       "@bondery/source": "./src/PlatformTabs/PlatformTabs.tsx",
       "development": "./src/PlatformTabs/PlatformTabs.tsx",
@@ -1703,6 +1719,14 @@
         "./src/PersonChip/PersonChip.tsx"
       ]
     },
+    "#PhotoAvatar/PhotoAvatar.js": {
+      "@bondery/source": "./src/PhotoAvatar/PhotoAvatar.tsx",
+      "development": "./src/PhotoAvatar/PhotoAvatar.tsx",
+      "default": [
+        "./dist/PhotoAvatar/PhotoAvatar.js",
+        "./src/PhotoAvatar/PhotoAvatar.tsx"
+      ]
+    },
     "#PlatformTabs/PlatformTabs.js": {
       "@bondery/source": "./src/PlatformTabs/PlatformTabs.tsx",
       "development": "./src/PlatformTabs/PlatformTabs.tsx",
@@ -1950,5 +1974,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.1-rc.9"
+  "version": "1.12.1-rc.10"
 }

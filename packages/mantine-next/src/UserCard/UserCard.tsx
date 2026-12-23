@@ -1,5 +1,6 @@
-import { Avatar, Group, Stack, Text } from "@mantine/core";
+import { Group, Stack, Text } from "@mantine/core";
 import type { ReactElement, ReactNode } from "react";
+import { PhotoAvatar } from "#PhotoAvatar/index.js";
 
 export interface UserCardProps {
   avatarUrl?: string | null;
@@ -15,7 +16,7 @@ export function UserCard({ name, subtitle, avatarUrl, rightSection }: UserCardPr
   return (
     <Group align="center" justify="space-between" wrap="nowrap">
       <Group align="center" gap="md" wrap="nowrap">
-        <Avatar name={name} radius="xl" size="md" src={avatarUrl ?? undefined} />
+        <PhotoAvatar name={name} radius="xl" size="md" src={avatarUrl ?? undefined} />
         <Stack gap={0}>
           <Text fw={500} size="sm" truncate>
             {name}
