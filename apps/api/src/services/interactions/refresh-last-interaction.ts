@@ -2,8 +2,9 @@
  * Recompute `people.last_interaction` from logged interactions (ADR 0045).
  *
  * The candidate is the newest interaction of the person. A date more than one day
- * in the future counts only when the person has no earlier interaction. A date the
- * user set by hand (no linked interaction) stays when it is newer than the candidate.
+ * in the future counts only when the person has no earlier interaction and no
+ * manual date. A date the user set by hand (no linked interaction) stays when it
+ * is newer than the candidate, and when the candidate is more than one day ahead.
  * When the linked interaction is gone, the candidate replaces the date.
  */
 import type { DomainContext } from "../../domains/_shared/context.js";
@@ -130,9 +131,13 @@ export async function refreshLastInteraction(
 
     let nextDate: Date | null;
     let nextActivityId: string | null;
+    const candidateIsFarFuture =
+      candidate !== null && candidate.date.getTime() > nowMs + FUTURE_INTERACTION_GRACE_MS;
     if (
       manualDate !== null &&
-      (candidate === null || manualDate.getTime() > candidate.date.getTime())
+      (candidate === null ||
+        candidateIsFarFuture ||
+        manualDate.getTime() > candidate.date.getTime())
     ) {
       nextDate = manualDate;
       nextActivityId = null;

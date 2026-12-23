@@ -50,6 +50,7 @@ The date field on the person page has no clear button. The people table shows `-
    - A date that the user set by hand (no linked interaction) stays when it is newer than the candidate.
    - When the linked interaction is gone, the candidate replaces the date. Without a candidate the date is `null`.
    - An interaction more than one day in the future is used only when the person has no earlier one. This keeps a planned meeting from hiding a real one.
+   - A manual date is a real one, so a planned meeting does not replace it.
 5. **`null` from the user is final until the next interaction write.** The API keeps its contract: `null` clears the date.
 6. **A person with a cadence and no interaction is due now.** The count, the list and the search agree. The list shows them first, as "Due today" and not as overdue, because no due date has passed.
 7. **A migration removes the old guesses.** A guess has a fingerprint: no linked interaction, and a date within 10 seconds of `created_at`. The migration sets only those rows to `null`, and raises `bootstrap_floor` for the affected users, as `20261223120000_move_yearless_dates_to_1604` does.

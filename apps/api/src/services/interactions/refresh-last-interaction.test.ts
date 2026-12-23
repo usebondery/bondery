@@ -234,6 +234,27 @@ describe("refreshLastInteraction (real Postgres)", () => {
     assert.equal(row.lastInteractionActivityId, earlier.id);
   });
 
+  it("keeps a manual date when the only interaction is more than one day ahead", async () => {
+    const person = await createPerson("ManualFuture");
+    await prisma.people.update({
+      data: {
+        lastInteraction: new Date("2026-05-01T00:00:00.000Z"),
+        lastInteractionActivityId: null,
+      },
+      where: { id: person.id },
+    });
+    const farFuture = new Date(Date.now() + 3 * DAY_MS).toISOString();
+    await createInteraction(ctx, {
+      date: farFuture,
+      participantIds: [person.id],
+      type: "Meeting",
+    });
+
+    const row = await readPerson(person.id);
+    assert.equal(row.lastInteraction?.toISOString(), "2026-05-01T00:00:00.000Z");
+    assert.equal(row.lastInteractionActivityId, null);
+  });
+
   it("uses a far-future interaction when it is the only one", async () => {
     const person = await createPerson("OnlyFuture");
     const farFuture = new Date(Date.now() + 3 * DAY_MS);
