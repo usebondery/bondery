@@ -10,9 +10,7 @@ import {
   ButtonLink,
   CodeBlock,
   CopyableInput,
-  faviconUrlForHost,
   hrefAssert,
-  linkHostname,
   ModalFooter,
   ModalScrollLayout,
 } from "@bondery/mantine-next";
@@ -24,6 +22,7 @@ import { type ReactNode, useState } from "react";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { mcpAccessFromScopes } from "@/lib/auth/mcp-access";
 import { mcpAccessOptions } from "@/lib/auth/mcp-access-options";
+import { mcpClientFaviconUrl } from "@/lib/auth/mcp-client-icon";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
@@ -64,14 +63,9 @@ function mcpJsonConfig(url: string): string {
   );
 }
 
-function clientFaviconSrc(logoUri: string): string | null {
-  const host = linkHostname(logoUri);
-  return host ? faviconUrlForHost(host) : null;
-}
-
 /** Host favicon. The raw logo host is outside the page image policy. */
-function McpClientRowIcon({ logoUri }: { logoUri: string | null }) {
-  const src = logoUri ? clientFaviconSrc(logoUri) : null;
+function McpClientRowIcon({ clientId, logoUri }: { clientId: string; logoUri: string | null }) {
+  const src = mcpClientFaviconUrl(clientId, logoUri);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   if (!src || failedSrc === src) {
@@ -135,6 +129,43 @@ function McpClientRegion({
   );
 }
 
+/** Assistants that open with Bondery filled in, so there is no URL to copy. */
+function McpInstallLinks({
+  mcpUrl,
+  t,
+}: {
+  mcpUrl: string;
+  t: TranslateFn<"SettingsPage", "AiAssistants">;
+}) {
+  return (
+    <Stack gap="sm">
+      <Text fw={500} size="sm">
+        {t("InstallFromRegistriesTitle")}
+      </Text>
+      <Group>
+        <ButtonLink
+          href={hrefAssert(CLAUDE_DIRECTORY_URL)}
+          leftSection={<AnthropicIcon size={16} />}
+          rel="noopener noreferrer"
+          target="_blank"
+          variant="default"
+        >
+          {t("AddToClaudeButton")}
+        </ButtonLink>
+        <ButtonLink
+          href={hrefAssert(geminiConnectorUrl(mcpUrl))}
+          leftSection={<BrandIcon name="gemini" size={16} />}
+          rel="noopener noreferrer"
+          target="_blank"
+          variant="default"
+        >
+          {t("AddToGeminiButton")}
+        </ButtonLink>
+      </Group>
+    </Stack>
+  );
+}
+
 export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
   const t = useSettingsPageTranslations("AiAssistants");
   const tCommon = useCommonTranslations();
@@ -178,31 +209,7 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
           {t("Description")}
         </Text>
 
-        <Stack gap="sm">
-          <Text fw={500} size="sm">
-            {t("InstallFromRegistriesTitle")}
-          </Text>
-          <Group>
-            <ButtonLink
-              href={hrefAssert(CLAUDE_DIRECTORY_URL)}
-              leftSection={<AnthropicIcon size={16} />}
-              rel="noopener noreferrer"
-              target="_blank"
-              variant="default"
-            >
-              {t("AddToClaudeButton")}
-            </ButtonLink>
-            <ButtonLink
-              href={hrefAssert(geminiConnectorUrl(url))}
-              leftSection={<BrandIcon name="gemini" size={16} />}
-              rel="noopener noreferrer"
-              target="_blank"
-              variant="default"
-            >
-              {t("AddToGeminiButton")}
-            </ButtonLink>
-          </Group>
-        </Stack>
+        <McpInstallLinks mcpUrl={url} t={t} />
 
         <Stack gap="sm">
           <CopyableInput
@@ -244,7 +251,7 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
               <SettingsCredentialCard
                 deleteAriaLabel={t("RevokeButton")}
                 deleteTooltip={t("RevokeTooltip")}
-                icon={<McpClientRowIcon logoUri={consent.logoUri} />}
+                icon={<McpClientRowIcon clientId={consent.clientId} logoUri={consent.logoUri} />}
                 key={consent.id}
                 label={consent.clientName}
                 lastUsedLabel={t("GrantedAt", {

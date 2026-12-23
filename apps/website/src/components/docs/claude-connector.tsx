@@ -5,7 +5,7 @@ import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.
   type: "json",
 };
 
-/** Tile that opens the Bondery connector in Claude's directory. The URL is shared with the landing page. */
+/** Tile that opens the Bondery plugin in Claude's directory. The URL is shared with the landing page. */
 export function ClaudeConnector() {
   return (
     <LinkCard

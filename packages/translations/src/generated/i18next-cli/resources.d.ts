@@ -3286,7 +3286,7 @@ export default interface Resources {
       "GitHubReleases": "GitHub Releases"
     },
     "ClaudeConnector": {
-      "Description": "Install the connector from Claude's directory, then sign in.",
+      "Description": "Install the plugin from Claude's directory, then sign in.",
       "Title": "Add Bondery to Claude"
     },
     "Copy": {

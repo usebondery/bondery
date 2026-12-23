@@ -96,18 +96,18 @@ There is no standalone "Works with" strip. The two lists live **inside the tiles
 
 | Client  | Status             | Note                                                                                    |
 | ------- | ------------------ | --------------------------------------------------------------------------------------- |
-| Claude  | Shipped            | Custom connector over MCP, documented in `docs/apps/mcp.mdx`                            |
+| Claude  | Shipped            | Plugin from Claude's directory, documented in `docs/apps/mcp.mdx`                       |
 | MCP     | Shipped            | `/mcp` on the API origin; the protocol itself                                           |
 | Hermes  | Documented         | Named as a headless MCP client in `docs/apps/mcp.mdx`                                   |
 | ChatGPT | **Not documented** | Shown as an MCP-compatible client. Add a docs section or soften the claim before launch |
 | Gemini  | Documented         | Own section in `docs/apps/mcp.mdx`                                                      |
 
-| Link targets    |                                                                                                                                                                                                    |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude          | `https://claude.ai/customize/connectors` (the connector page). **The deep link is unverified**: signed out it redirects to sign-in, and so does a nonsense path. Fallback: `/docs/apps/mcp#claude` |
-| MCP             | `/docs/apps/mcp`                                                                                                                                                                                   |
-| Gemini          | `geminiConnectorUrl(mcpUrl)`: Gemini's connector form with the MCP URL filled in                                                                                                                   |
-| ChatGPT, Hermes | `/docs/apps/mcp#other-clients`                                                                                                                                                                     |
+| Link targets    |                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| Claude          | `CLAUDE_DIRECTORY_URL`: the Bondery plugin page in Claude's directory (connector and skills) |
+| MCP             | `/docs/apps/mcp`                                                                             |
+| Gemini          | `geminiConnectorUrl(mcpUrl)`: Gemini's connector form with the MCP URL filled in             |
+| ChatGPT, Hermes | `/docs/apps/mcp#other-clients`                                                               |
 
 Do not name Cursor: the MCP docs say its tools do not run yet.
 

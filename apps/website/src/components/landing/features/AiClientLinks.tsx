@@ -21,7 +21,7 @@ const TILE_GLYPH_SCALE = 0.58;
 type ClientLink = Omit<BrandTileLinkProps, "glyphScale" | "size">;
 
 /*
- * Claude goes to its connector directory page, and Gemini to its connector form with the MCP URL
+ * Claude goes to the plugin page in its directory, and Gemini to its connector form with the MCP URL
  * filled in. Everything else goes to the MCP docs: MCP itself, and the "Other assistants" section.
  *
  * Each tile uses the product's real logo on its brand colour (marks from Dashboard Icons and
