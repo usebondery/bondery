@@ -1056,6 +1056,7 @@
   "plugins": [
     "./biome/plugins/no-unsafe-secret-compare.grit",
     "./biome/plugins/no-uncapped-multipart.grit",
+    "./biome/plugins/no-direct-outbound-request.grit",
     "./biome/plugins/no-raw-html-sink.grit",
     "./biome/plugins/use-cn-for-classname.grit",
     "./biome/plugins/use-external-link.grit",

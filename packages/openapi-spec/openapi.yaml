@@ -14106,7 +14106,7 @@ paths:
                           description: Postal addresses from the vCard
                         avatarUri:
                           nullable: true
-                          description: Embedded avatar data URI, or null when unset
+                          description: Photo as a data URI or a public http(s) URL, or null when unset. A URL on a private network is skipped.
                           type: string
                         emails:
                           type: array
@@ -14552,7 +14552,7 @@ paths:
                         description: Postal addresses from the vCard
                       avatarUri:
                         nullable: true
-                        description: Embedded avatar data URI, or null when unset
+                        description: Photo as a data URI or a public http(s) URL, or null when unset. A URL on a private network is skipped.
                         type: string
                       emails:
                         type: array
@@ -15054,7 +15054,7 @@ paths:
                           description: Postal addresses from the vCard
                         avatarUri:
                           nullable: true
-                          description: Embedded avatar data URI, or null when unset
+                          description: Photo as a data URI or a public http(s) URL, or null when unset. A URL on a private network is skipped.
                           type: string
                         emails:
                           type: array
@@ -15468,7 +15468,7 @@ paths:
                         description: Postal addresses from the vCard
                       avatarUri:
                         nullable: true
-                        description: Embedded avatar data URI, or null when unset
+                        description: Photo as a data URI or a public http(s) URL, or null when unset. A URL on a private network is skipped.
                         type: string
                       emails:
                         type: array

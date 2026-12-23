@@ -54,6 +54,7 @@ import {
 } from "./auth-public.js";
 
 import { isCrossOriginJwksUriAllowed } from "./cross-origin-jwks.js";
+import { lockUserImage } from "./lock-user-image.js";
 import { MAGIC_LINK_BA_RATE_LIMIT, MAGIC_LINK_EXPIRES_IN_SECONDS } from "./magic-link-constants.js";
 import { resolveNewUserDisplayName } from "./new-user-name.js";
 import { oauthSocialProviders } from "./oauth-provider-config.js";
@@ -359,6 +360,7 @@ export function createBonderyAuth() {
         }),
       ),
       passkeyLimit(),
+      lockUserImage(),
       magicLink({
         disableSignUp: false,
         expiresIn: MAGIC_LINK_EXPIRES_IN_SECONDS,
