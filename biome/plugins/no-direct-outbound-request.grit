@@ -1,0 +1,26 @@
+// Rejects a direct HTTP request in the API outside the outbound module.
+//
+// A URL that a caller, a file or a provider supplied can point into the private network
+// (server-side request forgery). fetch() connects to any address and follows redirects there.
+// The outbound module checks the address on the socket, each redirect, the time and the size.
+//
+// The Mapy.com client calls a host fixed in code, so its files are exempt. Add a file here only
+// when its host is fixed in code or in operator configuration. Read stored objects with
+// getStorage().get(), not over HTTP.
+
+language js
+
+or {
+  `fetch($...)`,
+  `globalThis.fetch($...)`,
+  `http.get($...)`,
+  `http.request($...)`,
+  `https.get($...)`,
+  `https.request($...)`
+} as $call where {
+  $filename <: r"(?:.*\W)?apps\Wapi\Wsrc\W.*",
+  $filename <: not r".*\.test\.ts",
+  $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wlib\Woutbound\W.*",
+  $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wlib\Wintegrations\Wmapy(?:-suggest)?\.ts",
+  register_diagnostic(span=$call, message="Do not open a URL directly. Use fetchImage() or fetchUntrustedUrl() from apps/api/src/lib/outbound/. They refuse private addresses and limit redirects, time and size.", severity="error")
+}

@@ -21,6 +21,12 @@ last_updated: 2026-12-23
 - MCP: **Add to Claude** opens the Bondery plugin instead of the connector alone. The plugin also brings the skills.
 - Plugins: the support link in the OpenAI and Claude plugins now opens the contact page instead of the troubleshooting guide.
 
+### 🔒 Security
+
+- API: when you import contacts or a profile, the server now downloads a linked photo from public addresses only. Before, a signed-in user could make the server send a request to an address on its private network (server-side request forgery). The server also limits the time, the size and the redirects of each download. Photos inside a vCard, such as those from Samsung, and photos you upload are not affected.
+- Self-hosted: a vCard that links to a photo on a private address, such as a server on your home network, now imports the contact without that photo. Export the contacts with embedded photos to keep them.
+- API: `POST /auth/update-user` no longer accepts `image`. Upload a photo instead. No Bondery app used it.
+
 ### 📦 Dependencies
 
 - API, webapp and mobile: Better Auth 1.7.25 to 1.7.31. One migration lets `oauth_client.dpop_bound_access_tokens` be empty, because the new version clears that field when it refreshes an assistant's client document. It runs on API start. If you go back to 1.12.0 after an assistant has signed in, first run `UPDATE oauth_client SET dpop_bound_access_tokens = false WHERE dpop_bound_access_tokens IS NULL;`.
