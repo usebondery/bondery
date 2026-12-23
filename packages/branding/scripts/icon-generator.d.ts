@@ -1,5 +1,5 @@
 export interface IconConfig {
-  format: "png" | "ico" | "svg";
+  format: "png" | "ico" | "svg" | "bimi";
   name: string;
   outDir: string;
   size?: number;

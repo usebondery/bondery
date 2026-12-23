@@ -19,7 +19,8 @@ const iconPath = path.join(require.resolve("@bondery/branding"), "../icon.svg");
 
 ## Assets
 
-- `icon.svg` - Main Bondery icon (128x128)
+- `icon.svg` - Main Bondery icon (512x512)
+- `/bimi.svg` on the website - The same icon as an SVG Tiny PS file with a square background, for the inbox logo (BIMI). `scripts/bimi-svg.ts` builds it from `icon.svg`. DNS record and rules: the `bondery-emails` skill, `references/deliverability.md`.
 
 ## Open Graph images (`@bondery/branding/og`)
 

@@ -349,9 +349,9 @@
     "generate:brand-marks": "tsx scripts/generate-brand-marks.ts",
     "generate:brand-icons": "tsx scripts/generate-brand-icons.ts",
     "generate:store-badges": "tsx scripts/generate-store-badges.ts",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts scripts/**/*.test.ts"
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.1-rc.4"
+  "version": "1.12.1-rc.5"
 }
