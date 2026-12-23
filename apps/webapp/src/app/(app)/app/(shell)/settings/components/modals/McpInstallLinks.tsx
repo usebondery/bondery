@@ -6,7 +6,6 @@ import {
   CHATGPT_PLUGINS_URL,
   CLAUDE_DIRECTORY_URL,
   GROK_CONNECTORS_URL,
-  geminiConnectorUrl,
   hermesInstallUrl,
 } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
@@ -110,7 +109,7 @@ function HermesLink({ mcpUrl, t }: McpInstallLinksProps) {
 }
 
 /**
- * One button per assistant. Claude, Gemini and Hermes open with Bondery filled in. ChatGPT and Grok
+ * One button per assistant. Claude and Hermes open with Bondery filled in. ChatGPT and Grok
  * cannot, so their buttons copy the MCP URL first.
  */
 export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
@@ -137,15 +136,6 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           mcpUrl={mcpUrl}
           t={t}
         />
-        <ButtonLink
-          href={hrefAssert(geminiConnectorUrl(mcpUrl))}
-          leftSection={<BrandIcon name="gemini" size={ICON_PX} />}
-          rel="noopener noreferrer"
-          target="_blank"
-          variant="default"
-        >
-          {t("AddToGeminiButton")}
-        </ButtonLink>
         <CopyAndOpenLink
           client="Grok"
           href={GROK_CONNECTORS_URL}

@@ -7,16 +7,12 @@
     "nameday": "Dia do nome",
     "other": "Data importante"
   },
-  "dayFew": "{{count}} dias",
-  "dayMany": "{{count}} dias",
-  "dayOne": "1 dia",
-  "description": "Para {{headingDate}}. Abra uma pessoa para ver detalhes ou enviar uma nota.",
-  "headingFew": "{{count}} lembretes a aproximar-se",
-  "headingMany": "{{count}} lembretes a aproximar-se",
-  "headingOne": "1 lembrete a aproximar-se",
-  "preview": "{{firstTypeLabel}} de {{firstPersonName}} daqui a {{firstRemainingLabel}}",
-  "previewMore": "{{firstTypeLabel}} de {{firstPersonName}} daqui a {{firstRemainingLabel}} e mais {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} aproxima-se daqui a {{remainingLabel}}, a {{dateLabel}}.",
+  "description": "Para {{headingDate}}. Abra uma pessoa para ver os detalhes ou enviar uma mensagem.",
+  "headingMany": "{{count}} lembretes próximos",
+  "headingOne": "1 lembrete próximo",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Lembretes Bondery para {{targetDate}}",
-  "whyReceiving": "Está a receber isto porque ativou lembretes para estas datas."
+  "whyReceiving": "Recebe este e-mail porque ativou lembretes para estas datas."
 }

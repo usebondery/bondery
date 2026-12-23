@@ -1,209 +1,128 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { Prisma } from "@bondery/db";
+import type { ReminderDigestUser } from "@bondery/schemas";
 
 import {
+  type RenderedEmailOptions,
   resetEmailTransporterForTests,
   setSendRenderedEmailOverrideForTests,
 } from "../lib/notifications/transporter.js";
 import { loadTestEnv } from "./load-test-env.js";
 
-const ISO_DATE_2026_07_29_PATTERN = /2026-07-29/u;
+const ISO_DATE_PATTERN = /2026-07-29/u;
 const YEAR_2026_PATTERN = /2026/u;
 const SMTP_DOWN_PATTERN = /smtp down/u;
+const MESSAGE_ID_PATTERN = /^<reminders\.[0-9a-f]{64}@usebondery\.com>$/u;
 
 loadTestEnv();
 
-const { prisma } = await import("@bondery/db");
-const emailI18n = await import("../lib/notifications/email-i18n.js");
-const { sendOneUserDigest, sendReminderDigest } = await import(
-  "../services/notifications/reminder-digest.js"
-);
+const { sendReminderDigestEmail } = await import("../services/notifications/reminder-digest.js");
 
-const userId = "00000000-0000-4000-8000-000000000001";
-const reminderUser = {
+const reminderUser: ReminderDigestUser = {
   email: "user@example.com",
   reminders: [
     {
-      date: "2026-08-01",
-      notifyDaysBefore: 3 as const,
+      date: "1990-08-01",
+      daysRemaining: 3,
+      notifyDaysBefore: 3,
       notifyOn: "2026-07-29",
+      occurrenceDate: "2026-08-01",
       personId: "00000000-0000-4000-8000-000000000002",
       personName: "Alex Example",
-      type: "birthday" as const,
+      type: "birthday",
     },
   ],
   targetDate: "2026-07-29",
   timezone: "UTC",
-  userId,
+  userId: "00000000-0000-4000-8000-000000000001",
 };
 
-function setConfiguredEmailEnv(): void {
-  process.env["BONDERY_PRIVATE_EMAIL_HOST"] = "smtp.example.com";
-  process.env["BONDERY_PRIVATE_EMAIL_PORT"] = "587";
-  process.env["BONDERY_PRIVATE_EMAIL_USER"] = "user";
-  process.env["BONDERY_PRIVATE_EMAIL_PASS"] = "secret";
-  process.env["BONDERY_PRIVATE_EMAIL_ADDRESS"] = "robot@usebondery.com";
-  process.env["BONDERY_PRIVATE_EMAIL_REPLY_TO"] = "team@usebondery.com";
-}
+const format = {
+  dateFormat: "locale" as const,
+  locale: "en" as const,
+  timeFormat: "24h" as const,
+  timeZone: "UTC",
+};
 
-function buildCtx(overrides?: Partial<emailI18n.EmailFormatContext>) {
-  return {
-    defaultTargetDate: "2026-07-29",
-    formatByUserId: new Map([
-      [
-        userId,
-        {
-          dateFormat: "locale" as const,
-          locale: "en" as const,
-          timeFormat: "24h" as const,
-          timeZone: "UTC",
-          ...overrides,
-        },
-      ],
-    ]),
-    namespaceCache: emailI18n.preloadEmailNamespaces("ReminderDigestEmail"),
-  };
-}
-
-describe("sendOneUserDigest", () => {
-  const originalCreate = prisma.reminderDispatchLog.create;
-  const originalExecuteRaw = prisma.$executeRaw;
+describe("sendReminderDigestEmail", () => {
+  let sent: RenderedEmailOptions[] = [];
 
   beforeEach(() => {
-    setConfiguredEmailEnv();
-    setSendRenderedEmailOverrideForTests(async () => undefined);
+    process.env["BONDERY_PRIVATE_EMAIL_HOST"] = "smtp.example.com";
+    process.env["BONDERY_PRIVATE_EMAIL_PORT"] = "587";
+    process.env["BONDERY_PRIVATE_EMAIL_USER"] = "user";
+    process.env["BONDERY_PRIVATE_EMAIL_PASS"] = "secret";
+    process.env["BONDERY_PRIVATE_EMAIL_ADDRESS"] = "robot@usebondery.com";
+    process.env["BONDERY_PRIVATE_EMAIL_REPLY_TO"] = "team@usebondery.com";
+    sent = [];
+    setSendRenderedEmailOverrideForTests(async (options) => {
+      sent.push(options);
+    });
   });
 
   afterEach(() => {
-    prisma.reminderDispatchLog.create = originalCreate;
-    prisma.$executeRaw = originalExecuteRaw;
     resetEmailTransporterForTests();
   });
 
-  it("records dispatch log and advances schedule on SMTP success", async () => {
-    let advanced = false;
-    prisma.reminderDispatchLog.create = (async () => ({ id: "log-id" })) as typeof originalCreate;
-    prisma.$executeRaw = (async () => {
-      advanced = true;
-      return 1;
-    }) as typeof originalExecuteRaw;
+  it("formats the date in the subject and counts days to the occurrence", async () => {
+    await sendReminderDigestEmail(reminderUser, { ...format, locale: "de" });
 
-    const result = await sendOneUserDigest(reminderUser, buildCtx());
+    assert.doesNotMatch(sent[0]?.subject ?? "", ISO_DATE_PATTERN);
+    assert.match(sent[0]?.subject ?? "", YEAR_2026_PATTERN);
 
-    assert.equal(result.ok, true, result.ok ? undefined : result.error);
-    assert.equal(advanced, true);
+    await sendReminderDigestEmail(reminderUser, format);
+    assert.ok(sent[1]?.text.includes("in 3 days"), sent[1]?.text);
   });
 
-  it("uses a formatted date in the digest subject, not ISO", async () => {
-    let capturedSubject = "";
-    setSendRenderedEmailOverrideForTests(async (options) => {
-      capturedSubject = options.subject;
-    });
-    prisma.reminderDispatchLog.create = (async () => ({ id: "log-id" })) as typeof originalCreate;
-    prisma.$executeRaw = (async () => 1) as typeof originalExecuteRaw;
+  it("says today and tomorrow, and uses the plural forms of the locale", async () => {
+    const cases = [
+      { daysRemaining: 0, expected: "Birthday: today,", locale: "en" },
+      { daysRemaining: 1, expected: "Birthday: tomorrow,", locale: "en" },
+      { daysRemaining: 0, expected: ": heute,", locale: "de" },
+      { daysRemaining: 3, expected: ": za 3 dny,", locale: "cs" },
+      { daysRemaining: 5, expected: ": za 5 dní,", locale: "cs" },
+      { daysRemaining: 3, expected: ": через 3 дня,", locale: "ru" },
+      { daysRemaining: 7, expected: ": через 7 дней,", locale: "ru" },
+    ] as const;
 
-    const result = await sendOneUserDigest(
-      reminderUser,
-      buildCtx({ dateFormat: "locale", locale: "de" }),
+    for (const { daysRemaining, expected, locale } of cases) {
+      sent = [];
+      await sendReminderDigestEmail(
+        {
+          ...reminderUser,
+          reminders: reminderUser.reminders.map((item) => ({ ...item, daysRemaining })),
+        },
+        { ...format, locale },
+      );
+
+      assert.ok(sent[0]?.text.includes(expected), `${locale} ${daysRemaining}: ${sent[0]?.text}`);
+    }
+  });
+
+  it("keeps one Message-ID for the same occurrences", async () => {
+    await sendReminderDigestEmail(reminderUser, format);
+    await sendReminderDigestEmail(reminderUser, format);
+    await sendReminderDigestEmail(
+      {
+        ...reminderUser,
+        reminders: reminderUser.reminders.map((item) => ({
+          ...item,
+          occurrenceDate: "2027-08-01",
+        })),
+      },
+      format,
     );
 
-    assert.equal(result.ok, true, result.ok ? undefined : result.error);
-    assert.doesNotMatch(capturedSubject, ISO_DATE_2026_07_29_PATTERN);
-    assert.match(capturedSubject, YEAR_2026_PATTERN);
+    assert.match(sent[0]?.messageId ?? "", MESSAGE_ID_PATTERN);
+    assert.equal(sent[0]?.messageId, sent[1]?.messageId);
+    assert.notEqual(sent[0]?.messageId, sent[2]?.messageId);
   });
 
-  it("does not log or advance when SMTP fails", async () => {
+  it("throws when the send fails", async () => {
     setSendRenderedEmailOverrideForTests(async () => {
       throw new Error("smtp down");
     });
 
-    let created = false;
-    let advanced = false;
-    prisma.reminderDispatchLog.create = (async () => {
-      created = true;
-      return { id: "log-id" };
-    }) as typeof originalCreate;
-    prisma.$executeRaw = (async () => {
-      advanced = true;
-      return 1;
-    }) as typeof originalExecuteRaw;
-
-    const result = await sendOneUserDigest(reminderUser, buildCtx());
-
-    assert.equal(result.ok, false);
-    assert.match(result.ok ? "" : result.error, SMTP_DOWN_PATTERN);
-    assert.equal(created, false);
-    assert.equal(advanced, false);
-  });
-
-  it("treats duplicate dispatch log as idempotent success without re-advancing", async () => {
-    let advanced = false;
-    prisma.reminderDispatchLog.create = (async () => {
-      throw new Prisma.PrismaClientKnownRequestError("Unique constraint", {
-        clientVersion: "test",
-        code: "P2002",
-      });
-    }) as typeof originalCreate;
-    prisma.$executeRaw = (async () => {
-      advanced = true;
-      return 1;
-    }) as typeof originalExecuteRaw;
-
-    const result = await sendOneUserDigest(reminderUser, buildCtx());
-
-    assert.equal(result.ok, true);
-    assert.equal(advanced, false);
-  });
-});
-
-describe("sendReminderDigest", () => {
-  const originalCreate = prisma.reminderDispatchLog.create;
-  const originalExecuteRaw = prisma.$executeRaw;
-  const originalFindMany = prisma.userSettings.findMany;
-
-  beforeEach(() => {
-    setConfiguredEmailEnv();
-    setSendRenderedEmailOverrideForTests(async () => undefined);
-    prisma.userSettings.findMany = (async () => []) as typeof originalFindMany;
-  });
-
-  afterEach(() => {
-    prisma.reminderDispatchLog.create = originalCreate;
-    prisma.$executeRaw = originalExecuteRaw;
-    prisma.userSettings.findMany = originalFindMany;
-    resetEmailTransporterForTests();
-  });
-
-  it("advances only successful users in a mixed batch", async () => {
-    setSendRenderedEmailOverrideForTests(async (options) => {
-      if (options.to === "fail@example.com") {
-        throw new Error("smtp down");
-      }
-    });
-
-    let advanceCount = 0;
-    prisma.reminderDispatchLog.create = (async () => ({ id: "log-id" })) as typeof originalCreate;
-    prisma.$executeRaw = (async () => {
-      advanceCount += 1;
-      return 1;
-    }) as typeof originalExecuteRaw;
-
-    const result = await sendReminderDigest({
-      targetDate: "2026-07-29",
-      users: [
-        reminderUser,
-        {
-          ...reminderUser,
-          email: "fail@example.com",
-          userId: "00000000-0000-4000-8000-000000000099",
-        },
-      ],
-    });
-
-    assert.equal(result.success, false);
-    assert.equal(result.sentUsers, 1);
-    assert.equal(result.failedUsers, 1);
-    assert.equal(advanceCount, 1);
+    await assert.rejects(sendReminderDigestEmail(reminderUser, format), SMTP_DOWN_PATTERN);
   });
 });

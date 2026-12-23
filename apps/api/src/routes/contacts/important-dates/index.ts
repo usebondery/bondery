@@ -52,12 +52,6 @@ export function isValidImportantDateNotifyDaysBefore(value: number): boolean {
   return (IMPORTANT_DATE_NOTIFY_VALUES as readonly number[]).includes(value);
 }
 
-export {
-  deriveReminderDateKey,
-  toImportantDate,
-  toIsoDateKey,
-} from "../../../lib/contacts/important-dates.js";
-
 // ── Route Registration ───────────────────────────────────────────
 
 export function registerUpcomingImportantDateRoutes(fastify: AppFastifyInstance): void {

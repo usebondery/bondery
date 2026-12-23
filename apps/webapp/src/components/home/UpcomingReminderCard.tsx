@@ -10,59 +10,11 @@ import {
 } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { IMPORTANT_DATE_TYPE_OPTIONS } from "@/lib/platform/config";
-
-const DAY_IN_MS = 24 * 60 * 60 * 1000;
+import { getUpcomingReminderDates } from "./upcomingReminderDates";
 
 interface UpcomingReminderCardProps {
   onClick: () => void;
   reminder: UpcomingReminder;
-}
-
-function parseDateOnly(value: string | null): Date | null {
-  if (!value) {
-    return null;
-  }
-
-  const [year, month, day] = value.split("-").map(Number);
-
-  if (!year || !month || !day) {
-    return null;
-  }
-
-  return new Date(Date.UTC(year, month - 1, day));
-}
-
-function getTodayUtc(): Date {
-  const now = new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-}
-
-function getReminderNotificationDate(reminder: UpcomingReminder): Date | null {
-  const notifyOnDate = parseDateOnly(reminder.importantDate.notifyOn);
-  if (notifyOnDate) {
-    return notifyOnDate;
-  }
-
-  const parsedDate = parseDateOnly(reminder.importantDate.date);
-  if (!parsedDate || reminder.importantDate.notifyDaysBefore === null) {
-    return null;
-  }
-
-  const notificationDate = new Date(parsedDate);
-  notificationDate.setUTCDate(
-    notificationDate.getUTCDate() - reminder.importantDate.notifyDaysBefore,
-  );
-  return notificationDate;
-}
-
-function getDaysUntilNotification(reminder: UpcomingReminder): number {
-  const notificationDate = getReminderNotificationDate(reminder);
-  if (!notificationDate) {
-    return 0;
-  }
-
-  const diffMs = notificationDate.getTime() - getTodayUtc().getTime();
-  return Math.max(0, Math.floor(diffMs / DAY_IN_MS));
 }
 
 /**
@@ -108,15 +60,17 @@ export function UpcomingReminderCard({ reminder, onClick }: UpcomingReminderCard
   const dateT = useContactImportantDatesTranslations();
   const formatter = useDateFormatter();
 
-  const importantDate = parseDateOnly(reminder.importantDate.date) ?? getTodayUtc();
+  const { daysUntilNotification: notificationInDays, eventDate } = getUpcomingReminderDates(
+    reminder,
+    new Date(),
+  );
   const dateMonth = formatter
-    .formatDateField(importantDate, "monthShort", { timeZone: "UTC" })
+    .formatDateField(eventDate, "monthShort", { timeZone: "UTC" })
     .replace(".", "")
     .toUpperCase();
-  const dateDay = formatter.formatDateField(importantDate, "dayTwoDigit", { timeZone: "UTC" });
+  const dateDay = formatter.formatDateField(eventDate, "dayTwoDigit", { timeZone: "UTC" });
   const dateTypeLabel = dateT(`Types.${reminder.importantDate.type}`);
   const dateEmoji = getDateEmoji(reminder.importantDate.type);
-  const notificationInDays = getDaysUntilNotification(reminder);
   const isNotificationSent = reminder.notificationSent;
   const notificationColor = isNotificationSent
     ? "gray"

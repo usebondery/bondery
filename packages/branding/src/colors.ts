@@ -45,9 +45,6 @@ export const DARK_TILE_COLOR = "#16181D";
 /** ChatGPT tile surface. The OpenAI mark is drawn in black on top of it. */
 export const CHATGPT_TILE_COLOR = "#FFFFFF";
 
-/** Gemini tile surface. The mark keeps its own colours on top of it. */
-export const GEMINI_TILE_COLOR = "#FFFFFF";
-
 export interface BrandSurfaceColors {
   /** `--mantine-color-body` */
   body: string;

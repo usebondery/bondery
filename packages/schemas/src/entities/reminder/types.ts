@@ -5,14 +5,17 @@ export interface UpcomingReminder {
   importantDate: ImportantDate;
   notificationSent: boolean;
   notificationSentAt: string | null;
+  occurrenceDate: string;
   person: ContactPreview;
 }
 
 export interface ReminderDigestItem {
   date: string;
+  daysRemaining: number;
   note?: string | null;
   notifyDaysBefore: 1 | 3 | 7;
   notifyOn: string;
+  occurrenceDate: string;
   personAvatar?: string | null;
   personId: string;
   personName: string;
@@ -22,7 +25,7 @@ export interface ReminderDigestItem {
 export interface ReminderDigestUser {
   email: string;
   reminders: ReminderDigestItem[];
-  targetDate?: string;
+  targetDate: string;
   timezone?: string;
   userId: string;
 }

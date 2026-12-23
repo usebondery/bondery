@@ -121,6 +121,7 @@
     "test:imports": "tsx --test \"src/app/(app)/app/(shell)/settings/components/import/*.test.ts\"",
     "test:merge": "tsx --test src/lib/merge/*.test.ts",
     "test:proxy": "node --conditions=react-server --import tsx --test src/lib/security/proxy.test.ts",
+    "test:reminders": "tsx --test src/components/home/upcomingReminderDates.test.ts",
     "test:runtime-config": "tsx --test src/lib/platform/runtimeConfig.server.test.ts src/lib/platform/internalApiTls.server.test.ts src/lib/platform/webappBootSummary.test.ts",
     "test:shell": "tsx --test src/components/shell/*.test.ts",
     "test:speech": "tsx --test src/lib/speech/*.test.ts src/lib/speech/dictation/*.test.ts",
@@ -128,5 +129,5 @@
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"
   },
   "type": "module",
-  "version": "1.12.1-rc.7"
+  "version": "1.12.1-rc.9"
 }

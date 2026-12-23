@@ -20,11 +20,11 @@
   "TypeDisabledNamedateHint": "У {firstName} уже вказано і именини",
   "TypePlaceholder": "Виберіть тип",
   "Types": {
-    "anniversary": "Годовщина",
-    "birthday": "День рождения",
-    "graduation": "Випуск",
-    "nameday": "Именини",
-    "other": "Другое"
+    "anniversary": "Річниця",
+    "birthday": "День народження",
+    "graduation": "Випускний",
+    "nameday": "Іменини",
+    "other": "Інше"
   },
   "UniqueTypeError": "Можна додати лише одну дату типа «{type}».",
   "UpdateError": "Не вдалося оновити важние дати",

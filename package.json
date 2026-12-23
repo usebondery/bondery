@@ -175,6 +175,7 @@
     "test:api:sync": "pnpm --filter api run test:sync",
     "test:auth": "pnpm --filter api run test:auth",
     "test:api:features": "pnpm --filter api run test:features",
+    "test:api:reminders": "pnpm --filter api run test:reminders",
     "test:check-scripts": "node --test scripts/check/*.test.mjs scripts/dev/*.test.mjs scripts/pkg/*.test.mjs scripts/release/*.test.mjs apps/webapp/e2e/*.test.mjs deploy/bondery/scripts/*.test.mjs deploy/scripts/*.test.mjs .agents/skills/bondery-changelog/scripts/*.test.mjs .agents/skills/bondery-i18n/scripts/*.test.mjs .agents/skills/bondery-github-issues/scripts/*.test.mjs",
     "test:helpers": "pnpm --filter @bondery/helpers run test",
     "test:sample-data": "node --test \"packages/tests/sample-data/*.test.mjs\"",
@@ -183,6 +184,7 @@
     "test:mantine-next": "pnpm --filter @bondery/mantine-next run test",
     "test:webapp:imports": "pnpm --filter webapp run test:imports",
     "test:webapp:runtime-config": "pnpm --filter webapp run test:runtime-config",
+    "test:webapp:reminders": "pnpm --filter webapp run test:reminders",
     "test:webapp:sync": "pnpm --filter webapp run test:sync",
     "test:webapp:theme": "pnpm --filter webapp run test:theme",
     "tsc-native": "node scripts/dev/tsc-native.mjs",
@@ -190,5 +192,5 @@
     "update:aaguid-catalog": "node --import tsx scripts/updater/refresh-aaguid-catalog.ts",
     "test:importers": "pnpm --filter api run test:importers"
   },
-  "version": "1.12.1-rc.7"
+  "version": "1.12.1-rc.9"
 }

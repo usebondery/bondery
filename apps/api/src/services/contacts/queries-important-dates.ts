@@ -1,10 +1,8 @@
+import { nextOccurrence } from "@bondery/helpers/date";
 import type { AvatarTransformOptions, UpcomingReminder } from "@bondery/schemas";
 import type { DomainContext } from "../../domains/_shared/context.js";
 import { domainDb } from "../../domains/_shared/domain-db.js";
-import {
-  deriveReminderDateKey,
-  toImportantDateFromPrisma,
-} from "../../lib/contacts/important-dates.js";
+import { getUserLocalDate, toImportantDate } from "../../lib/contacts/important-dates.js";
 import { notFound } from "../../lib/platform/errors/http-errors.js";
 import { toContactPreview } from "./queries-shared.js";
 
@@ -26,11 +24,13 @@ export async function listContactImportantDates(ctx: DomainContext, personId: st
     where: { personId, userId: user.id },
   });
 
+  const today = await getUserLocalDate(db, user.id);
   return {
-    dates: rows.map(toImportantDateFromPrisma),
+    dates: rows.map((row) => toImportantDate(row, today)),
   };
 }
 
+/** Important dates with a reminder whose next occurrence is within one month, soonest first. */
 export async function listUpcomingReminders(
   ctx: DomainContext,
   avatarOptions?: AvatarTransformOptions,
@@ -38,15 +38,10 @@ export async function listUpcomingReminders(
   const db = domainDb(ctx);
   const { user } = ctx;
 
-  const today = new Date();
-  const startDate = new Date(
-    Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()),
-  );
-  const endDate = new Date(startDate);
-  endDate.setUTCMonth(endDate.getUTCMonth() + 1);
-
-  const startDateIso = startDate.toISOString().slice(0, 10);
-  const endDateIso = endDate.toISOString().slice(0, 10);
+  const today = await getUserLocalDate(db, user.id);
+  const end = new Date(today);
+  end.setUTCMonth(end.getUTCMonth() + 1);
+  const endDate = end.toISOString().slice(0, 10);
 
   const rows = await db.peopleImportantDate.findMany({
     include: {
@@ -60,100 +55,53 @@ export async function listUpcomingReminders(
         },
       },
     },
-    orderBy: { date: "asc" },
-    where: {
-      OR: [{ notifyDaysBefore: { not: null } }, { notifyOn: { not: null } }],
-      userId: user.id,
-    },
+    where: { notifyDaysBefore: { not: null }, userId: user.id },
   });
 
-  const reminderRows = rows.filter((row) => {
-    const reminderDateKey = deriveReminderDateKey(row);
-    if (!reminderDateKey) {
-      return false;
-    }
+  const upcoming = rows
+    .map((row) => ({
+      occurrenceDate: nextOccurrence(row.date.toISOString().slice(0, 10), today),
+      row,
+    }))
+    .filter(({ occurrenceDate }) => occurrenceDate <= endDate)
+    .sort(
+      (a, b) =>
+        a.occurrenceDate.localeCompare(b.occurrenceDate) || a.row.id.localeCompare(b.row.id),
+    );
 
-    return reminderDateKey >= startDateIso && reminderDateKey <= endDateIso;
-  });
-
-  const reminderDateKeys = Array.from(
-    new Set(
-      reminderRows
-        .map((row) => deriveReminderDateKey(row))
-        .filter((value): value is string => Boolean(value)),
-    ),
+  const sentRows =
+    upcoming.length === 0
+      ? []
+      : await db.reminderSentOccurrence.findMany({
+          select: { createdAt: true, occurrenceDate: true, personId: true, type: true },
+          where: {
+            occurrenceDate: {
+              in: [...new Set(upcoming.map((item) => item.occurrenceDate))].map(
+                (day) => new Date(day),
+              ),
+            },
+            userId: user.id,
+          },
+        });
+  const sentAtByOccurrence = new Map(
+    sentRows.map((sent) => [
+      `${sent.personId}|${sent.type}|${sent.occurrenceDate.toISOString().slice(0, 10)}`,
+      sent.createdAt.toISOString(),
+    ]),
   );
 
-  let latestDispatchByReminderDate = new Map<string, string>();
-  if (reminderDateKeys.length > 0) {
-    const dispatchRows = await db.reminderDispatchLog.findMany({
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true, reminderDate: true },
-      where: {
-        reminderDate: { in: reminderDateKeys.map((key) => new Date(`${key}T00:00:00.000Z`)) },
-        userId: user.id,
-      },
-    });
+  const reminders: UpcomingReminder[] = upcoming.map(({ occurrenceDate, row }) => {
+    const notificationSentAt =
+      sentAtByOccurrence.get(`${row.personId}|${row.type}|${occurrenceDate}`) ?? null;
 
-    latestDispatchByReminderDate = dispatchRows.reduce((accumulator, row) => {
-      const reminderDateKey = row.reminderDate.toISOString().slice(0, 10);
-      if (!accumulator.has(reminderDateKey)) {
-        accumulator.set(reminderDateKey, row.createdAt.toISOString());
-      }
-
-      return accumulator;
-    }, new Map<string, string>());
-  }
-
-  const reminders: UpcomingReminder[] = reminderRows
-    .map((row) => {
-      const { person } = row;
-      if (!person) {
-        return null;
-      }
-
-      const importantDate = toImportantDateFromPrisma(row);
-      const reminderDateKey = deriveReminderDateKey(row);
-      const notificationSentAt = reminderDateKey
-        ? latestDispatchByReminderDate.get(reminderDateKey) || null
-        : null;
-
-      return {
-        importantDate,
-        notificationSent: Boolean(notificationSentAt),
-        notificationSentAt,
-        person: toContactPreview(
-          user.id,
-          {
-            avatarUpdatedAt: person.avatarUpdatedAt,
-            firstName: person.firstName,
-            hasAvatar: person.hasAvatar,
-            id: person.id,
-            lastName: person.lastName,
-          },
-          avatarOptions,
-        ),
-      };
-    })
-    .filter((value): value is NonNullable<typeof value> => value !== null)
-    .sort((a, b) => {
-      const aReminderDate = deriveReminderDateKey({
-        date: a.importantDate.date,
-        notifyDaysBefore: a.importantDate.notifyDaysBefore,
-        notifyOn: a.importantDate.notifyOn,
-      });
-      const bReminderDate = deriveReminderDateKey({
-        date: b.importantDate.date,
-        notifyDaysBefore: b.importantDate.notifyDaysBefore,
-        notifyOn: b.importantDate.notifyOn,
-      });
-
-      if (aReminderDate && bReminderDate && aReminderDate !== bReminderDate) {
-        return aReminderDate.localeCompare(bReminderDate);
-      }
-
-      return a.importantDate.date.localeCompare(b.importantDate.date);
-    });
+    return {
+      importantDate: toImportantDate(row, today),
+      notificationSent: notificationSentAt !== null,
+      notificationSentAt,
+      occurrenceDate,
+      person: toContactPreview(user.id, row.person, avatarOptions),
+    };
+  });
 
   return { reminders };
 }

@@ -1,0 +1,48 @@
+---
+title: "ADR 0043: Important-date reminders"
+hidden: true
+last_updated: 2026-12-23
+---
+
+# ADR 0043: Important-date reminders
+
+**Status:** Accepted
+**Date:** 2026-12-23
+
+## Context
+
+The reminder job sent an email only when `people_important_dates.notify_on` equalled the local date of the user. Only the Bondery ZIP import wrote that column. The removed Supabase trigger had set it to the date minus `notify_days_before` in the original year, so a yearly date never repeated. The upcoming list and the MCP tool `get_upcoming_reminders` had the same fault.
+
+Two more faults came with it. When any user in a run had a reminder, a due user without one kept a `next_reminder_at_utc` in the past, so a later email could leave at local midnight. A long SMTP outage lost reminders, because only one exact day matched.
+
+## Decision
+
+1. The rules are pure functions in `@bondery/helpers/date` on `YYYY-MM-DD` strings. Every important date repeats each year. A year-less date repeats in any year. A dated one never occurs before its own year. 29 February falls on 28 February in a common year.
+2. A reminder is due when `notifyOn <= today <= occurrence`, where today is the local date of the user. No or an unknown time zone means UTC. A date added late inside its window is sent, and so is one that an outage delayed.
+3. `reminder_sent_occurrences` records what was sent, unique on user, person, type and occurrence date. The key does not use the important-date row id, because a save replaces the rows. Two dates of one person with the same type and occurrence share a key and go in the same digest.
+4. The hourly sweep reads due users in batches and queues one pg-boss job per user, with one queued or active job per user and local date. It then moves `next_reminder_at_utc` for every queued user, with or without reminders. It queues before it moves, so a crash skips nobody. A user whose job cannot be queued stays due.
+5. The job sends one digest and then writes the sent rows. A failed send writes nothing and throws, and pg-boss retries with backoff. When the retries run out, the sweep of the next day tries again while the event is ahead.
+6. A crash between the send and the sent rows can repeat an email. We accept that. The `Message-ID` is the same for the same user and occurrences.
+7. Without SMTP configuration the sweep queues nothing, moves the schedules and logs a warning.
+8. The API computes `notifyOn` when it reads a date. The upcoming list uses the time zone of the user, filters and sorts by the next occurrence, and returns it as `occurrenceDate`. Sync rows no longer carry `notify_on`.
+9. Each sweep logs the due, queued and failed counts, and the sent, skipped and failed job counts since the sweep before it. It logs at error level when jobs failed and none sent. The counts are per API process.
+10. The migration moves every `next_reminder_at_utc` to the next local send hour, so the deploy sends nothing at an odd hour. The expression is inline, because `compute_next_reminder_at_utc` comes from `sql/functions.sql`, which runs after the migrations.
+
+## Alternatives
+
+- Restore the trigger. Rejected. A stored date goes stale every year and needs a second job to move it.
+- Put the date rules in SQL beside TypeScript. Rejected. The API needs them at read time, and two copies drift.
+- One loop over all users. Rejected. One failure or restart affects every user after it, and nothing retries one user.
+- Keep the key of one send per user and day. Rejected. It drops a date added after the send of that day.
+
+## Consequences
+
+- A yearly date reminds every year, without a write to the date row.
+- The first sweep after the deploy sends every reminder whose window is open.
+- A digest can leave up to a few hours late when the SMTP server is down, and on a later day when the outage is longer.
+- A retry that starts on a later local date uses that date, so it never announces a past event.
+- The upcoming list reads every date with a reminder of one user, and filters in the API.
+
+## Deferred drops
+
+The column `people_important_dates.notify_on` and the table `reminder_dispatch_log` stay in the database. Nothing reads or writes them. Drop both in the first release after a production release that contains this change, when a rollback to the older code is no longer needed.

@@ -3,20 +3,16 @@
   "dateTypes": {
     "anniversary": "Godišnjica",
     "birthday": "Rođendan",
-    "graduation": "Diploma",
-    "nameday": "Slava",
+    "graduation": "Diplomiranje",
+    "nameday": "Imendan",
     "other": "Važan datum"
   },
-  "dayFew": "{{count}} dana",
-  "dayMany": "{{count}} dana",
-  "dayOne": "1 dan",
   "description": "Za {{headingDate}}. Otvori osobu za detalje ili pošalji poruku.",
-  "headingFew": "Stiže {{count}} podsetnika",
-  "headingMany": "Stiže {{count}} podsetnika",
-  "headingOne": "Stiže 1 podsetnik",
-  "preview": "{{firstPersonName}} — {{firstTypeLabel}} za {{firstRemainingLabel}}",
-  "previewMore": "{{firstPersonName}} — {{firstTypeLabel}} za {{firstRemainingLabel}} i još {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} stiže za {{remainingLabel}}, {{dateLabel}}.",
+  "headingMany": "Predstojeći podsetnici: {{count}}",
+  "headingOne": "1 predstojeći podsetnik",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Bondery podsetnici za {{targetDate}}",
-  "whyReceiving": "Dobijaš ovo jer si uključio podsetnike za ove datume."
+  "whyReceiving": "Dobijaš ovo jer su podsetnici za ove datume uključeni."
 }

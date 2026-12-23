@@ -20,7 +20,7 @@
   "TypeDisabledNamedateHint": "{firstName} jau ir definējis nosaukuma datumu",
   "TypePlaceholder": "Atlasīt veidu",
   "Types": {
-    "anniversary": "gadadiena",
+    "anniversary": "Gadadiena",
     "birthday": "Dzimšanas diena",
     "graduation": "Izlaidums",
     "nameday": "Vārda diena",

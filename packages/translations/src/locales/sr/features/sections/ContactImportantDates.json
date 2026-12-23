@@ -20,10 +20,10 @@
   "TypeDisabledNamedateHint": "{firstName}već je odredio/la krsnu slavu",
   "TypePlaceholder": "Izabrati tip",
   "Types": {
-    "anniversary": "годишњица",
-    "birthday": "Datum rođenja",
-    "graduation": "Kraj",
-    "nameday": "Krsna slava",
+    "anniversary": "Godišnjica",
+    "birthday": "Rođendan",
+    "graduation": "Diplomiranje",
+    "nameday": "Imendan",
     "other": "Ostalo"
   },
   "UniqueTypeError": "Može biti samo jedan{type}se dodaju.",

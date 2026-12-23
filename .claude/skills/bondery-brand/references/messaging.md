@@ -89,27 +89,26 @@ There is no standalone "Works with" strip. The two lists live **inside the tiles
 
 `features/AssistantVisual.tsx` is the chat. The clients are **real links**, in `features/AiClientLinks.tsx`, passed to the tile as `aside` so they sit outside the `aria-hidden` visual.
 
-- **Mantine light-variant icon buttons with Tabler icons** (`ActionIconLink`), coloured like the webapp's social buttons. Tabler has a brand icon only for OpenAI. Claude (asterisk), MCP (plug), and Hermes (feather) use the closest glyph. Gemini uses its own colour mark.
+- **Mantine light-variant icon buttons with Tabler icons** (`ActionIconLink`), coloured like the webapp's social buttons. Tabler has a brand icon only for OpenAI. Claude (asterisk), MCP (plug), and Hermes (feather) use the closest glyph.
 - **Icons only, no visible names.** Each link keeps an `aria-label` and a hover and focus `Tooltip`.
 - **Vertical column** beside the chat on desktop, a row under it on phones.
 - **No glow, ring, or highlight.** Hover is a subtle background or border change.
 
-| Client  | Status             | Note                                                                                    |
-| ------- | ------------------ | --------------------------------------------------------------------------------------- |
-| Claude  | Shipped            | Plugin from Claude's directory, documented in `docs/apps/mcp.mdx`                       |
-| MCP     | Shipped            | `/mcp` on the API origin; the protocol itself                                           |
-| Hermes  | Documented         | Named as a headless MCP client in `docs/apps/mcp.mdx`                                   |
-| ChatGPT | **Not documented** | Shown as an MCP-compatible client. Add a docs section or soften the claim before launch |
-| Gemini  | Documented         | Own section in `docs/apps/mcp.mdx`                                                      |
+| Client  | Status     | Note                                                              |
+| ------- | ---------- | ----------------------------------------------------------------- |
+| Claude  | Shipped    | Plugin from Claude's directory, documented in `docs/apps/mcp.mdx` |
+| MCP     | Shipped    | `/mcp` on the API origin; the protocol itself                     |
+| Hermes  | Documented | Own section in `docs/apps/mcp.mdx`                                |
+| ChatGPT | Documented | Shares a section with Grok in `docs/apps/mcp.mdx`                 |
 
-| Link targets    |                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| Claude          | `CLAUDE_DIRECTORY_URL`: the Bondery plugin page in Claude's directory (connector and skills) |
-| MCP             | `/docs/apps/mcp`                                                                             |
-| Gemini          | `geminiConnectorUrl(mcpUrl)`: Gemini's connector form with the MCP URL filled in             |
-| ChatGPT, Hermes | `/docs/apps/mcp#other-clients`                                                               |
+| Link targets |                                                                                              |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| Claude       | `CLAUDE_DIRECTORY_URL`: the Bondery plugin page in Claude's directory (connector and skills) |
+| MCP          | `/docs/apps/mcp`                                                                             |
+| ChatGPT      | `/docs/apps/mcp#chatgpt-and-grok`                                                            |
+| Hermes       | `/docs/apps/mcp#hermes`                                                                      |
 
-Do not name Cursor: the MCP docs say its tools do not run yet.
+Do not name Cursor: the MCP docs say its tools do not run yet. Do not name Gemini: it signs in but cannot connect yet (ADR 0044).
 
 Update these tables **and** the visuals together. Drop the "Soon" flag only when the integration ships.
 

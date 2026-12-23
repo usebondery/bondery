@@ -8,7 +8,7 @@ last_updated: 2026-12-23
 
 ### ✨ Added
 
-- MCP: **Add to Gemini** in Settings, on the landing page and in the docs. It opens Gemini with your MCP URL filled in. Self-hosted instances get their own URL. On the landing page it takes the place of OpenClaw.
+- Reminder emails say **today** or **tomorrow** when that is the day, and count days with the correct plural form in every language.
 - MCP: **Add to ChatGPT**, **Add to Grok** and **Add to Hermes** in Settings. Hermes opens its desktop app with Bondery filled in, so its button works only on a computer. ChatGPT and Grok have no such link, so Bondery copies your MCP URL and opens the page where you paste it.
 - MCP: a known assistant can still sign in when its own host is down for up to 6 hours. Before, a short outage there could block the sign-in here.
 - Website: the site now serves the Bondery icon at `/bimi.svg` in the format that mailbox providers need to show a sender's logo next to an email (BIMI). The logo appears in the inbox once the matching DNS record is live. Yahoo Mail and AOL can show it. Gmail also needs a certificate, which we do not have yet.
@@ -19,10 +19,13 @@ last_updated: 2026-12-23
 
 ### 🐛 Fixed
 
+- Reminders: yearly reminders now repeat. Before, a birthday or an anniversary with a past year never sent an email again. After this update you start to get reminders that you set up long ago, at your usual send hour. Turn off **Notify** on a date that you no longer want.
+- Reminders: the upcoming list on Home and in MCP now shows the next occurrence of each date, not the year that you saved.
+- Reminders: a date added late, or an email server outage, no longer loses the reminder. It is sent as long as the date has not passed.
+- Reminders and contact dates: the Polish, Bulgarian, Slovak, Spanish, Slovenian, Serbian and Ukrainian texts no longer mix in words from another language.
 - MCP: an AI assistant that asks for every scope the server lists can now sign in. The server listed `api:access`, a scope that only the web app and the Chrome extension can get, and refused the sign-in before the Bondery login page opened. It now lists only the scopes that an assistant can get.
-- MCP: Gemini can now sign in. Google keeps the signing keys for Gemini on a second domain, and the server refused that. It now accepts this one pair of domains and still refuses any other.
-- MCP: Gemini, ChatGPT and other assistants that sign their token requests can now finish connecting. After you approved access, the server failed with an internal error, so the assistant said that the connection or account linking did not work. The assistant still appeared under **Connected clients**.
-- MCP: **Connected clients** shows the right icon for ChatGPT, Gemini and Hermes.
+- MCP: ChatGPT and other assistants that sign their token requests can now finish connecting. After you approved access, the server failed with an internal error, so the assistant said that the connection or account linking did not work. The assistant still appeared under **Connected clients**.
+- MCP: **Connected clients** shows the right icon for ChatGPT and Hermes.
 - MCP: older versions of Hermes can now sign in. Their client document names a home page on another domain, and the server no longer treats that as an error.
 - MCP: **Add to Claude** opens the Bondery plugin instead of the connector alone. The plugin also brings the skills.
 - Plugins: the support link in the OpenAI and Claude plugins now opens the contact page instead of the troubleshooting guide.
@@ -33,6 +36,10 @@ last_updated: 2026-12-23
 - API: when you import contacts or a profile, the server now downloads a linked photo from public addresses only. Before, a signed-in user could make the server send a request to an address on its private network (server-side request forgery). The server also limits the time, the size and the redirects of each download. Photos inside a vCard, such as those from Samsung, and photos you upload are not affected.
 - Self-hosted: a vCard that links to a photo on a private address, such as a server on your home network, now imports the contact without that photo. Export the contacts with embedded photos to keep them.
 - API: `POST /auth/update-user` no longer accepts `image`. Upload a photo instead. No Bondery app used it.
+
+### 🔄 Changed
+
+- Self-hosted: the migration `20261224000000_reminder_sent_occurrences` runs on API start. It adds the table that records each sent reminder and moves every user to their next send hour, so the update sends nothing at an odd hour. Reminder emails still need SMTP settings.
 
 ### 📦 Dependencies
 

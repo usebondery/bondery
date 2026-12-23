@@ -3,20 +3,16 @@
   "dateTypes": {
     "anniversary": "Rocznica",
     "birthday": "Urodziny",
-    "graduation": "Obrona pracy",
-    "nameday": "Svátek",
-    "other": "Dúležité dátum"
+    "graduation": "Ukończenie studiów",
+    "nameday": "Imieniny",
+    "other": "Ważna data"
   },
-  "dayFew": "{{count}} dní",
-  "dayMany": "{{count}} dní",
-  "dayOne": "1 den",
-  "description": "For {{headingDate}}. Open a person to see details or send a note.",
-  "headingFew": "{{count}} pripomienok sa blíži",
-  "headingMany": "{{count}} pripomienok sa blíži",
-  "headingOne": "1 pripomienka sa blíži",
-  "preview": "{{firstosobaName}} — {{firstTypeLabel}} za {{firstRemainingLabel}}",
-  "previewMore": "{{firstosobaName}} — {{firstTypeLabel}} za {{firstRemainingLabel}} a ješte {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} sa blíži za {{remainingLabel}} dne {{dateLabel}}.",
-  "subject": "Pripomienky Bondery na {{targetDate}}",
-  "whyReceiving": "You're receiving this because you turned on reminders for these dates."
+  "description": "Na {{headingDate}}. Otwórz osobę, aby zobaczyć szczegóły lub wysłać wiadomość.",
+  "headingMany": "Nadchodzące przypomnienia: {{count}}",
+  "headingOne": "1 nadchodzące przypomnienie",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
+  "subject": "Przypomnienia Bondery na {{targetDate}}",
+  "whyReceiving": "Otrzymujesz tę wiadomość, ponieważ przypomnienia o tych datach są włączone."
 }

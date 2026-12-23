@@ -1,22 +1,18 @@
 {
   "cta": "Atidaryti priminimus",
   "dateTypes": {
-    "anniversary": "Jubiliejus",
+    "anniversary": "Metinės",
     "birthday": "Gimtadienis",
-    "graduation": "Absolvavimas",
+    "graduation": "Mokslo baigimas",
     "nameday": "Vardų diena",
     "other": "Svarbi data"
   },
-  "dayFew": "{{count}} dienų",
-  "dayMany": "{{count}} dienų",
-  "dayOne": "1 diena",
-  "description": "{{headingDate}} datai. Atidaryk žmogų, kad pamatytum detales arba išsiųsk žinutę.",
-  "headingFew": "Artėja {{count}} priminimų",
-  "headingMany": "Artėja {{count}} priminimų",
-  "headingOne": "Artėja 1 priminimas",
-  "preview": "{{firstPersonName}} – {{firstTypeLabel}} po {{firstRemainingLabel}}",
-  "previewMore": "{{firstPersonName}} – {{firstTypeLabel}} po {{firstRemainingLabel}} ir dar {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} artėja po {{remainingLabel}}, {{dateLabel}}.",
+  "description": "{{headingDate}}. Atidaryk asmenį, kad pamatytum išsamią informaciją arba išsiųstum žinutę.",
+  "headingMany": "Artėjantys priminimai: {{count}}",
+  "headingOne": "1 artėjantis priminimas",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Bondery priminimai {{targetDate}}",
-  "whyReceiving": "Gavai tai, nes įjungė priminimus šioms datoms."
+  "whyReceiving": "Gauni šį laišką, nes šioms datoms įjungti priminimai."
 }

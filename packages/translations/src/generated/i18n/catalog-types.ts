@@ -2254,11 +2254,7 @@ export type ReminderDigestEmailCatalog = {
     nameday: string;
     other: string;
   };
-  dayFew: string;
-  dayMany: string;
-  dayOne: string;
   description: string;
-  headingFew: string;
   headingMany: string;
   headingOne: string;
   preview: string;
@@ -2272,7 +2268,6 @@ export type SettingsPageCatalog = {
   AiAssistants: {
     AddToChatGptButton: string;
     AddToClaudeButton: string;
-    AddToGeminiButton: string;
     AddToGrokButton: string;
     AddToHermesButton: string;
     AssistantLinksTitle: string;
@@ -3427,10 +3422,6 @@ export type WebsiteDocsCatalog = {
     RateLimits: string;
     Retired: string;
     ServiceUnavailable: string;
-  };
-  GeminiConnector: {
-    Description: string;
-    Title: string;
   };
   LastUpdated: string;
   Navigation: {

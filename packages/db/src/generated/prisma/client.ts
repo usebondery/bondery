@@ -272,8 +272,16 @@ export type PendingSubscription = Prisma.PendingSubscriptionModel
  */
 export type StripeWebhookEvent = Prisma.StripeWebhookEventModel
 /**
+ * Model ReminderSentOccurrence
+ * One row per important-date occurrence that a reminder email covered. Written after the send.
+ * The key holds person and type, not the important-date row id, so a replaced date list does not
+ * send the same occurrence again.
+ */
+export type ReminderSentOccurrence = Prisma.ReminderSentOccurrenceModel
+/**
  * Model ReminderDispatchLog
- * 
+ * No longer read or written. `reminder_sent_occurrences` replaces it. The table stays until a
+ * release after the one that stopped writing it, so a rollback still works (docs/adr/0043).
  */
 export type ReminderDispatchLog = Prisma.ReminderDispatchLogModel
 /**

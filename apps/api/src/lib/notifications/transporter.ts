@@ -32,6 +32,8 @@ type RenderedEmailOptions = {
   text: string;
   cc?: string;
   replyTo?: string;
+  /** Set it when a repeated send of the same content must keep one `Message-ID`. */
+  messageId?: string;
 };
 
 type EmailReadiness = {

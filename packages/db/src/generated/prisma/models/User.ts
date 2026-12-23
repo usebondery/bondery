@@ -244,6 +244,7 @@ export type UserWhereInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueListRelationFilter
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationListRelationFilter
   reminderDispatchLogs?: Prisma.ReminderDispatchLogListRelationFilter
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceListRelationFilter
   syncChangeLogs?: Prisma.SyncChangeLogListRelationFilter
   syncMutationReceipts?: Prisma.SyncMutationReceiptListRelationFilter
   idempotencyKeys?: Prisma.IdempotencyKeyListRelationFilter
@@ -285,6 +286,7 @@ export type UserOrderByWithRelationInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueOrderByRelationAggregateInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationOrderByRelationAggregateInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogOrderByRelationAggregateInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceOrderByRelationAggregateInput
   syncChangeLogs?: Prisma.SyncChangeLogOrderByRelationAggregateInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptOrderByRelationAggregateInput
   idempotencyKeys?: Prisma.IdempotencyKeyOrderByRelationAggregateInput
@@ -329,6 +331,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueListRelationFilter
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationListRelationFilter
   reminderDispatchLogs?: Prisma.ReminderDispatchLogListRelationFilter
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceListRelationFilter
   syncChangeLogs?: Prisma.SyncChangeLogListRelationFilter
   syncMutationReceipts?: Prisma.SyncMutationReceiptListRelationFilter
   idempotencyKeys?: Prisma.IdempotencyKeyListRelationFilter
@@ -404,6 +407,7 @@ export type UserCreateInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -445,6 +449,7 @@ export type UserUncheckedCreateInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -486,6 +491,7 @@ export type UserUpdateInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -527,6 +533,7 @@ export type UserUncheckedUpdateInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -932,6 +939,20 @@ export type UserUpdateOneRequiredWithoutSubscriptionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.UserUpdateWithoutSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutSubscriptionsInput>
 }
 
+export type UserCreateNestedOneWithoutReminderSentOccurrencesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderSentOccurrencesInput, Prisma.UserUncheckedCreateWithoutReminderSentOccurrencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderSentOccurrencesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReminderSentOccurrencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReminderSentOccurrencesInput, Prisma.UserUncheckedCreateWithoutReminderSentOccurrencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderSentOccurrencesInput
+  upsert?: Prisma.UserUpsertWithoutReminderSentOccurrencesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReminderSentOccurrencesInput, Prisma.UserUpdateWithoutReminderSentOccurrencesInput>, Prisma.UserUncheckedUpdateWithoutReminderSentOccurrencesInput>
+}
+
 export type UserCreateNestedOneWithoutReminderDispatchLogsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReminderDispatchLogsInput, Prisma.UserUncheckedCreateWithoutReminderDispatchLogsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReminderDispatchLogsInput
@@ -1069,6 +1090,7 @@ export type UserCreateWithoutSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -1109,6 +1131,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -1165,6 +1188,7 @@ export type UserUpdateWithoutSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -1205,6 +1229,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1245,6 +1270,7 @@ export type UserCreateWithoutAccountsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -1285,6 +1311,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -1341,6 +1368,7 @@ export type UserUpdateWithoutAccountsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -1381,6 +1409,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1421,6 +1450,7 @@ export type UserCreateWithoutPasskeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -1461,6 +1491,7 @@ export type UserUncheckedCreateWithoutPasskeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -1517,6 +1548,7 @@ export type UserUpdateWithoutPasskeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -1557,6 +1589,7 @@ export type UserUncheckedUpdateWithoutPasskeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1598,6 +1631,7 @@ export type UserCreateWithoutCarddavAddressBookInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -1638,6 +1672,7 @@ export type UserUncheckedCreateWithoutCarddavAddressBookInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -1694,6 +1729,7 @@ export type UserUpdateWithoutCarddavAddressBookInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -1734,6 +1770,7 @@ export type UserUncheckedUpdateWithoutCarddavAddressBookInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1774,6 +1811,7 @@ export type UserCreateWithoutCarddavCardsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -1814,6 +1852,7 @@ export type UserUncheckedCreateWithoutCarddavCardsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -1870,6 +1909,7 @@ export type UserUpdateWithoutCarddavCardsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -1910,6 +1950,7 @@ export type UserUncheckedUpdateWithoutCarddavCardsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1950,6 +1991,7 @@ export type UserCreateWithoutCarddavDevicesInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -1990,6 +2032,7 @@ export type UserUncheckedCreateWithoutCarddavDevicesInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -2046,6 +2089,7 @@ export type UserUpdateWithoutCarddavDevicesInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -2086,6 +2130,7 @@ export type UserUncheckedUpdateWithoutCarddavDevicesInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -2126,6 +2171,7 @@ export type UserCreateWithoutPeopleVcardExtrasInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -2166,6 +2212,7 @@ export type UserUncheckedCreateWithoutPeopleVcardExtrasInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -2222,6 +2269,7 @@ export type UserUpdateWithoutPeopleVcardExtrasInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -2262,6 +2310,7 @@ export type UserUncheckedUpdateWithoutPeopleVcardExtrasInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -2301,6 +2350,7 @@ export type UserCreateWithoutGroupsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -2341,6 +2391,7 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -2397,6 +2448,7 @@ export type UserUpdateWithoutGroupsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -2437,6 +2489,7 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -2477,6 +2530,7 @@ export type UserCreateWithoutInteractionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -2517,6 +2571,7 @@ export type UserUncheckedCreateWithoutInteractionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -2573,6 +2628,7 @@ export type UserUpdateWithoutInteractionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -2613,6 +2669,7 @@ export type UserUncheckedUpdateWithoutInteractionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -2653,6 +2710,7 @@ export type UserCreateWithoutLinkedinEnrichQueueInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -2693,6 +2751,7 @@ export type UserUncheckedCreateWithoutLinkedinEnrichQueueInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -2749,6 +2808,7 @@ export type UserUpdateWithoutLinkedinEnrichQueueInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -2789,6 +2849,7 @@ export type UserUncheckedUpdateWithoutLinkedinEnrichQueueInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -2830,6 +2891,7 @@ export type UserCreateWithoutOauthClientsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -2870,6 +2932,7 @@ export type UserUncheckedCreateWithoutOauthClientsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -2926,6 +2989,7 @@ export type UserUpdateWithoutOauthClientsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -2966,6 +3030,7 @@ export type UserUncheckedUpdateWithoutOauthClientsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -3006,6 +3071,7 @@ export type UserCreateWithoutOauthRefreshTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -3046,6 +3112,7 @@ export type UserUncheckedCreateWithoutOauthRefreshTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -3102,6 +3169,7 @@ export type UserUpdateWithoutOauthRefreshTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -3142,6 +3210,7 @@ export type UserUncheckedUpdateWithoutOauthRefreshTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -3182,6 +3251,7 @@ export type UserCreateWithoutOauthAccessTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -3222,6 +3292,7 @@ export type UserUncheckedCreateWithoutOauthAccessTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -3278,6 +3349,7 @@ export type UserUpdateWithoutOauthAccessTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -3318,6 +3390,7 @@ export type UserUncheckedUpdateWithoutOauthAccessTokensInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -3358,6 +3431,7 @@ export type UserCreateWithoutOauthConsentsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -3398,6 +3472,7 @@ export type UserUncheckedCreateWithoutOauthConsentsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -3454,6 +3529,7 @@ export type UserUpdateWithoutOauthConsentsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -3494,6 +3570,7 @@ export type UserUncheckedUpdateWithoutOauthConsentsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -3533,6 +3610,7 @@ export type UserCreateWithoutPeopleInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -3573,6 +3651,7 @@ export type UserUncheckedCreateWithoutPeopleInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -3629,6 +3708,7 @@ export type UserUpdateWithoutPeopleInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -3669,6 +3749,7 @@ export type UserUncheckedUpdateWithoutPeopleInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -3709,6 +3790,7 @@ export type UserCreateWithoutPeopleMergeRecommendationsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -3749,6 +3831,7 @@ export type UserUncheckedCreateWithoutPeopleMergeRecommendationsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -3805,6 +3888,7 @@ export type UserUpdateWithoutPeopleMergeRecommendationsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -3845,6 +3929,7 @@ export type UserUncheckedUpdateWithoutPeopleMergeRecommendationsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -3885,6 +3970,7 @@ export type UserCreateWithoutApikeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -3925,6 +4011,7 @@ export type UserUncheckedCreateWithoutApikeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -3981,6 +4068,7 @@ export type UserUpdateWithoutApikeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -4021,6 +4109,7 @@ export type UserUncheckedUpdateWithoutApikeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -4061,6 +4150,7 @@ export type UserCreateWithoutChatSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -4101,6 +4191,7 @@ export type UserUncheckedCreateWithoutChatSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -4157,6 +4248,7 @@ export type UserUpdateWithoutChatSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -4197,6 +4289,7 @@ export type UserUncheckedUpdateWithoutChatSessionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -4237,6 +4330,7 @@ export type UserCreateWithoutSubscriptionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -4277,6 +4371,7 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -4333,6 +4428,7 @@ export type UserUpdateWithoutSubscriptionsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -4370,6 +4466,187 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
   apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
   chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReminderSentOccurrencesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReminderSentOccurrencesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleUncheckedCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionUncheckedCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyUncheckedCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReminderSentOccurrencesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderSentOccurrencesInput, Prisma.UserUncheckedCreateWithoutReminderSentOccurrencesInput>
+}
+
+export type UserUpsertWithoutReminderSentOccurrencesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReminderSentOccurrencesInput, Prisma.UserUncheckedUpdateWithoutReminderSentOccurrencesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReminderSentOccurrencesInput, Prisma.UserUncheckedCreateWithoutReminderSentOccurrencesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReminderSentOccurrencesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReminderSentOccurrencesInput, Prisma.UserUncheckedUpdateWithoutReminderSentOccurrencesInput>
+}
+
+export type UserUpdateWithoutReminderSentOccurrencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUpdateManyWithoutUserNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReminderSentOccurrencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUncheckedUpdateManyWithoutUserNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
@@ -4413,6 +4690,7 @@ export type UserCreateWithoutReminderDispatchLogsInput = {
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -4453,6 +4731,7 @@ export type UserUncheckedCreateWithoutReminderDispatchLogsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -4509,6 +4788,7 @@ export type UserUpdateWithoutReminderDispatchLogsInput = {
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -4549,6 +4829,7 @@ export type UserUncheckedUpdateWithoutReminderDispatchLogsInput = {
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -4590,6 +4871,7 @@ export type UserCreateWithoutSyncChangeLogsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
@@ -4630,6 +4912,7 @@ export type UserUncheckedCreateWithoutSyncChangeLogsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
@@ -4686,6 +4969,7 @@ export type UserUpdateWithoutSyncChangeLogsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
@@ -4726,6 +5010,7 @@ export type UserUncheckedUpdateWithoutSyncChangeLogsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
@@ -4766,6 +5051,7 @@ export type UserCreateWithoutSyncMutationReceiptsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
@@ -4806,6 +5092,7 @@ export type UserUncheckedCreateWithoutSyncMutationReceiptsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
@@ -4862,6 +5149,7 @@ export type UserUpdateWithoutSyncMutationReceiptsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
@@ -4902,6 +5190,7 @@ export type UserUncheckedUpdateWithoutSyncMutationReceiptsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
@@ -4942,6 +5231,7 @@ export type UserCreateWithoutIdempotencyKeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
@@ -4982,6 +5272,7 @@ export type UserUncheckedCreateWithoutIdempotencyKeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
@@ -5038,6 +5329,7 @@ export type UserUpdateWithoutIdempotencyKeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
@@ -5078,6 +5370,7 @@ export type UserUncheckedUpdateWithoutIdempotencyKeysInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
@@ -5118,6 +5411,7 @@ export type UserCreateWithoutSyncUserSequenceInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -5158,6 +5452,7 @@ export type UserUncheckedCreateWithoutSyncUserSequenceInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -5214,6 +5509,7 @@ export type UserUpdateWithoutSyncUserSequenceInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -5254,6 +5550,7 @@ export type UserUncheckedUpdateWithoutSyncUserSequenceInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -5294,6 +5591,7 @@ export type UserCreateWithoutReviewerAccessInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -5334,6 +5632,7 @@ export type UserUncheckedCreateWithoutReviewerAccessInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -5390,6 +5689,7 @@ export type UserUpdateWithoutReviewerAccessInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -5430,6 +5730,7 @@ export type UserUncheckedUpdateWithoutReviewerAccessInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -5469,6 +5770,7 @@ export type UserCreateWithoutUserSettingsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -5509,6 +5811,7 @@ export type UserUncheckedCreateWithoutUserSettingsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -5565,6 +5868,7 @@ export type UserUpdateWithoutUserSettingsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -5605,6 +5909,7 @@ export type UserUncheckedUpdateWithoutUserSettingsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -5645,6 +5950,7 @@ export type UserCreateWithoutTagsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
@@ -5685,6 +5991,7 @@ export type UserUncheckedCreateWithoutTagsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
@@ -5741,6 +6048,7 @@ export type UserUpdateWithoutTagsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
@@ -5781,6 +6089,7 @@ export type UserUncheckedUpdateWithoutTagsInput = {
   linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
   peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
   reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
   syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -5815,6 +6124,7 @@ export type UserCountOutputType = {
   linkedinEnrichQueue: number
   peopleMergeRecommendations: number
   reminderDispatchLogs: number
+  reminderSentOccurrences: number
   syncChangeLogs: number
   syncMutationReceipts: number
   idempotencyKeys: number
@@ -5841,6 +6151,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   linkedinEnrichQueue?: boolean | UserCountOutputTypeCountLinkedinEnrichQueueArgs
   peopleMergeRecommendations?: boolean | UserCountOutputTypeCountPeopleMergeRecommendationsArgs
   reminderDispatchLogs?: boolean | UserCountOutputTypeCountReminderDispatchLogsArgs
+  reminderSentOccurrences?: boolean | UserCountOutputTypeCountReminderSentOccurrencesArgs
   syncChangeLogs?: boolean | UserCountOutputTypeCountSyncChangeLogsArgs
   syncMutationReceipts?: boolean | UserCountOutputTypeCountSyncMutationReceiptsArgs
   idempotencyKeys?: boolean | UserCountOutputTypeCountIdempotencyKeysArgs
@@ -5957,6 +6268,13 @@ export type UserCountOutputTypeCountReminderDispatchLogsArgs<ExtArgs extends run
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountReminderSentOccurrencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReminderSentOccurrenceWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountSyncChangeLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SyncChangeLogWhereInput
 }
@@ -6051,6 +6369,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   linkedinEnrichQueue?: boolean | Prisma.User$linkedinEnrichQueueArgs<ExtArgs>
   peopleMergeRecommendations?: boolean | Prisma.User$peopleMergeRecommendationsArgs<ExtArgs>
   reminderDispatchLogs?: boolean | Prisma.User$reminderDispatchLogsArgs<ExtArgs>
+  reminderSentOccurrences?: boolean | Prisma.User$reminderSentOccurrencesArgs<ExtArgs>
   syncChangeLogs?: boolean | Prisma.User$syncChangeLogsArgs<ExtArgs>
   syncMutationReceipts?: boolean | Prisma.User$syncMutationReceiptsArgs<ExtArgs>
   idempotencyKeys?: boolean | Prisma.User$idempotencyKeysArgs<ExtArgs>
@@ -6125,6 +6444,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   linkedinEnrichQueue?: boolean | Prisma.User$linkedinEnrichQueueArgs<ExtArgs>
   peopleMergeRecommendations?: boolean | Prisma.User$peopleMergeRecommendationsArgs<ExtArgs>
   reminderDispatchLogs?: boolean | Prisma.User$reminderDispatchLogsArgs<ExtArgs>
+  reminderSentOccurrences?: boolean | Prisma.User$reminderSentOccurrencesArgs<ExtArgs>
   syncChangeLogs?: boolean | Prisma.User$syncChangeLogsArgs<ExtArgs>
   syncMutationReceipts?: boolean | Prisma.User$syncMutationReceiptsArgs<ExtArgs>
   idempotencyKeys?: boolean | Prisma.User$idempotencyKeysArgs<ExtArgs>
@@ -6160,6 +6480,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     linkedinEnrichQueue: Prisma.$LinkedinEnrichQueuePayload<ExtArgs>[]
     peopleMergeRecommendations: Prisma.$PeopleMergeRecommendationPayload<ExtArgs>[]
     reminderDispatchLogs: Prisma.$ReminderDispatchLogPayload<ExtArgs>[]
+    reminderSentOccurrences: Prisma.$ReminderSentOccurrencePayload<ExtArgs>[]
     syncChangeLogs: Prisma.$SyncChangeLogPayload<ExtArgs>[]
     syncMutationReceipts: Prisma.$SyncMutationReceiptPayload<ExtArgs>[]
     idempotencyKeys: Prisma.$IdempotencyKeyPayload<ExtArgs>[]
@@ -6594,6 +6915,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   linkedinEnrichQueue<T extends Prisma.User$linkedinEnrichQueueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$linkedinEnrichQueueArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LinkedinEnrichQueuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   peopleMergeRecommendations<T extends Prisma.User$peopleMergeRecommendationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$peopleMergeRecommendationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeopleMergeRecommendationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reminderDispatchLogs<T extends Prisma.User$reminderDispatchLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reminderDispatchLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderDispatchLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reminderSentOccurrences<T extends Prisma.User$reminderSentOccurrencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reminderSentOccurrencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderSentOccurrencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   syncChangeLogs<T extends Prisma.User$syncChangeLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncChangeLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncChangeLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   syncMutationReceipts<T extends Prisma.User$syncMutationReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncMutationReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncMutationReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   idempotencyKeys<T extends Prisma.User$idempotencyKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$idempotencyKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7368,6 +7690,30 @@ export type User$reminderDispatchLogsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.ReminderDispatchLogScalarFieldEnum | Prisma.ReminderDispatchLogScalarFieldEnum[]
+}
+
+/**
+ * User.reminderSentOccurrences
+ */
+export type User$reminderSentOccurrencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReminderSentOccurrence
+   */
+  select?: Prisma.ReminderSentOccurrenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReminderSentOccurrence
+   */
+  omit?: Prisma.ReminderSentOccurrenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderSentOccurrenceInclude<ExtArgs> | null
+  where?: Prisma.ReminderSentOccurrenceWhereInput
+  orderBy?: Prisma.ReminderSentOccurrenceOrderByWithRelationInput | Prisma.ReminderSentOccurrenceOrderByWithRelationInput[]
+  cursor?: Prisma.ReminderSentOccurrenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReminderSentOccurrenceScalarFieldEnum | Prisma.ReminderSentOccurrenceScalarFieldEnum[]
 }
 
 /**

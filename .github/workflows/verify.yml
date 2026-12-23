@@ -215,6 +215,21 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    # Only the reminder tests use this database. The other steps run without one.
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bondery_test
+        ports:
+          - 5432:5432
+        # TCP, not the socket: the temporary server of the image init listens on the socket only.
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -255,6 +270,17 @@ jobs:
       - name: API sync unit tests
         run: pnpm run test:api:sync
 
+      # The reminder emails, from the hourly sweep through pg-boss to the sent log. A wrong date
+      # rule sends nothing and raises no error, so only a test against real Postgres sees it.
+      - name: Important-date reminder tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bondery_test
+          DATABASE_SSL_MODE: disable
+        run: |
+          pnpm --filter @bondery/db exec prisma migrate deploy
+          pnpm --filter @bondery/db exec tsx scripts/apply-sql-functions.ts
+          pnpm run test:api:reminders
+
       # Every feature route sits behind a gate, and a bare self-host deployment boots and refuses
       # feature routes cleanly. Neither needs Postgres: the app builds with no database. The wider
       # `test:api` suite is not run in CI, so these four files get their own step.
@@ -273,6 +299,10 @@ jobs:
       # Which file types each import source accepts, and the dropzone map built from them.
       - name: Webapp import source tests
         run: pnpm run test:webapp:imports
+
+      # The Home card must show the next occurrence, not the stored year.
+      - name: Webapp reminder card tests
+        run: pnpm run test:webapp:reminders
 
       # Pure logic behind PlatformTabs and CopyableInput. The tab guess must not change the server render.
       - name: Mantine package tests

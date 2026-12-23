@@ -1213,7 +1213,6 @@ export default interface Resources {
     "AiAssistants": {
       "AddToChatGptButton": "Add to ChatGPT",
       "AddToClaudeButton": "Add to Claude",
-      "AddToGeminiButton": "Add to Gemini",
       "AddToGrokButton": "Add to Grok",
       "AddToHermesButton": "Add to Hermes",
       "AssistantLinksTitle": "Add to your assistant",
@@ -2732,16 +2731,12 @@ export default interface Resources {
       "nameday": "Name day",
       "other": "Important date"
     },
-    "dayFew": "{{count}} days",
-    "dayMany": "{{count}} days",
-    "dayOne": "1 day",
     "description": "For {{headingDate}}. Open a person to see details or send a note.",
-    "headingFew": "{{count}} reminders coming up",
     "headingMany": "{{count}} reminders coming up",
     "headingOne": "1 reminder coming up",
-    "preview": "{{firstPersonName}}'s {{firstTypeLabel}} in {{firstRemainingLabel}}",
-    "previewMore": "{{firstPersonName}}'s {{firstTypeLabel}} in {{firstRemainingLabel}} and {{remainingCount}} more",
-    "reminderLine": "{{emoji}} {{typeLabel}} is coming up in {{remainingLabel}} on {{dateLabel}}.",
+    "preview": "{{firstPersonName}}'s {{firstTypeLabel}} {{firstRemainingLabel}}",
+    "previewMore": "{{firstPersonName}}'s {{firstTypeLabel}} {{firstRemainingLabel}} and {{remainingCount}} more",
+    "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
     "subject": "Bondery reminders for {{targetDate}}",
     "whyReceiving": "You're receiving this because you turned on reminders for these dates."
   },
@@ -3325,10 +3320,6 @@ export default interface Resources {
       "RateLimits": "Rate limits",
       "Retired": "Retired codes",
       "ServiceUnavailable": "Service unavailable"
-    },
-    "GeminiConnector": {
-      "Description": "Open Gemini's connector form, add Bondery, then sign in.",
-      "Title": "Add Bondery to Gemini"
     },
     "LastUpdated": "Last updated {date}",
     "Navigation": {

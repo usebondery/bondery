@@ -6,8 +6,8 @@
  *
  * Render marks on a neutral tile, not bare on the page.
  *
- * The AI clients (Claude, ChatGPT, MCP, Hermes, Gemini) use the same files in `AiClientLinks.tsx`:
- * `claude-ai`, `openai`, `mcp` (Simple Icons) and `hermes` as single-colour masks, `gemini` full colour.
+ * The AI clients (Claude, ChatGPT, MCP, Hermes) use the same files in `AiClientLinks.tsx`:
+ * `claude-ai`, `openai`, `mcp` (Simple Icons) and `hermes` as single-colour masks.
  * Each sits on a brand-coloured tile (`BrandTileLink` from `@bondery/mantine-next`).
  */
 export const BRAND_ICONS = {

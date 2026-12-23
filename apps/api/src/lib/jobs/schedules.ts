@@ -9,6 +9,11 @@ import {
   type CarddavFirstBuildPayload,
 } from "./carddav-jobs.js";
 import {
+  HOURLY_REMINDER_QUEUE,
+  USER_REMINDER_QUEUE,
+  USER_REMINDER_QUEUE_OPTIONS,
+} from "./reminder-jobs.js";
+import {
   runEnrichQueueCleanup,
   runIdempotencyKeyCleanup,
   runReviewerAccessSweep,
@@ -16,7 +21,6 @@ import {
 } from "./workers.js";
 
 const ENRICH_CLEANUP_QUEUE = "enrich-queue-cleanup";
-const HOURLY_REMINDER_QUEUE = "reminder-digest-hourly";
 const IDEMPOTENCY_CLEANUP_QUEUE = "idempotency-key-cleanup";
 const REVIEWER_ACCESS_SWEEP_QUEUE = "reviewer-access-sweep";
 const TLS_CERTIFICATE_QUEUE = "tls-certificate-check";
@@ -41,6 +45,7 @@ export async function ensureJobQueues(options: JobOptions): Promise<void> {
   for (const queue of JOB_QUEUES) {
     await boss.createQueue(queue);
   }
+  await boss.createQueue(USER_REMINDER_QUEUE, USER_REMINDER_QUEUE_OPTIONS);
   if (options.isCarddavEnabled) {
     // One queued or active build per user (singletonKey). A failed build retries with backoff.
     await boss.createQueue(CARDDAV_FIRST_BUILD_QUEUE, {

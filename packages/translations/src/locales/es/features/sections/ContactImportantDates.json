@@ -20,11 +20,11 @@
   "TypeDisabledNamedateHint": "{firstName} já tem dia do nome definido",
   "TypePlaceholder": "Seleccionar tipo",
   "Types": {
-    "anniversary": "Aniversário de relação",
-    "birthday": "Aniversário",
-    "graduation": "Formatura",
-    "nameday": "Dia do nome",
-    "other": "Outro"
+    "anniversary": "Aniversario",
+    "birthday": "Cumpleaños",
+    "graduation": "Graduación",
+    "nameday": "Santo",
+    "other": "Otro"
   },
   "UniqueTypeError": "Só pode añadir um {type}.",
   "UpdateError": "No foi possível atualizar as datas importantes",

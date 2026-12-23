@@ -76,7 +76,12 @@ export const importantDateSchema: z.ZodType<ImportantDate> = entityIdentitySchem
   .extend({
     personId: z.string().describe("Contact this date belongs to"),
     ...importantDateBaseFieldsSchema.shape,
-    notifyOn: z.string().nullable().describe("Computed date on which the reminder fires"),
+    notifyOn: z
+      .string()
+      .nullable()
+      .describe(
+        "Day on which the reminder for the next occurrence opens, computed at read time in the user's time zone. Null when notifyDaysBefore is null",
+      ),
   })
   .extend(entityAuditSchema.shape);
 

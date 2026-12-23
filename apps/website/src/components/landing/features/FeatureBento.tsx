@@ -1,4 +1,3 @@
-import { API_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   IconAffiliate,
   IconBellRinging,
@@ -7,7 +6,6 @@ import {
   IconTimelineEvent,
   IconUserPlus,
 } from "@tabler/icons-react";
-import { apiUrl } from "@/lib/api-url";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { AiClientLinks } from "./AiClientLinks";
 import { AssistantVisual } from "./AssistantVisual";
@@ -67,7 +65,7 @@ export async function FeatureBento() {
       visual: <ReminderEmailVisual />,
     },
     {
-      aside: <AiClientLinks mcpUrl={apiUrl(API_ROUTES.MCP)} />,
+      aside: <AiClientLinks />,
       description: t("Assistant.Description"),
       icon: IconMessageChatbot,
       id: "assistant",

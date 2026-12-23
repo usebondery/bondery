@@ -143,8 +143,6 @@ export function buildReminderDigestCopy(bundle: Record<string, unknown>): Remind
   return {
     cta: readCopyString(bundle, "cta"),
     dateTypes: readDateTypes(bundle),
-    dayMany: readCopyString(bundle, "dayMany"),
-    dayOne: readCopyString(bundle, "dayOne"),
     description: readCopyString(bundle, "description"),
     headingMany: readCopyString(bundle, "headingMany"),
     headingOne: readCopyString(bundle, "headingOne"),
