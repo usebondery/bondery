@@ -8,6 +8,7 @@ import { IMPORT_HANDLE_LOOKUP_CHUNK_SIZE } from "@bondery/schemas/constants";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { domainDb } from "../../../domains/_shared/domain-db.js";
 import { commitInstagramImport } from "../../../domains/import/instagram.js";
+import { canonicalHandleForPlatform } from "../../../lib/contacts/canonical-handle.js";
 import { UPLOAD_LIMITS } from "../../../lib/platform/config.js";
 import { domainContextFromRequest } from "../../../lib/platform/domain-context.js";
 import { badRequest } from "../../../lib/platform/errors/http-errors.js";
@@ -84,8 +85,8 @@ export const instagramImportRoutes: AppRoutePlugin = async (fastify) => {
         const normalizedHandles = Array.from(
           new Set(
             contacts
-              .map((contact) => contact.instagramUsername.trim().toLowerCase())
-              .filter((handle) => handle.length > 0),
+              .map((contact) => canonicalHandleForPlatform("instagram", contact.instagramUsername))
+              .filter((handle): handle is string => Boolean(handle)),
           ),
         );
 
@@ -116,20 +117,20 @@ export const instagramImportRoutes: AppRoutePlugin = async (fastify) => {
                 continue;
               }
 
-              const normalizedHandle = row.handle.trim().toLowerCase();
-              if (normalizedHandle.length > 0) {
-                existingHandleSet.add(normalizedHandle);
-              }
+              existingHandleSet.add(row.handle);
             }
           }
         }
 
         const contactsWithExistingState: InstagramParseResponse["contacts"] = [];
         for (const contact of contacts) {
-          const normalizedHandle = contact.instagramUsername.trim().toLowerCase();
+          const normalizedHandle = canonicalHandleForPlatform(
+            "instagram",
+            contact.instagramUsername,
+          );
           contactsWithExistingState.push({
             ...contact,
-            alreadyExists: normalizedHandle.length > 0 && existingHandleSet.has(normalizedHandle),
+            alreadyExists: Boolean(normalizedHandle && existingHandleSet.has(normalizedHandle)),
           });
         }
 

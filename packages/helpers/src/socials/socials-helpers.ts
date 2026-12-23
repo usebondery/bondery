@@ -1,6 +1,9 @@
 import { SOCIAL_PLATFORM_URL_DETAILS } from "#globals/social-platform-urls.js";
 import { combinePhoneNumber, normalizePhoneSocialStorage } from "#phone/index.js";
+import { canonicalSocialHandle } from "#socials/canonical.js";
 import { normalizeWebsiteUrl } from "#socials/normalize-website-url.js";
+
+const FACEBOOK_NUMERIC_ID_RE = /^\d+$/;
 
 function escapeRegexValue(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -68,17 +71,7 @@ export function extractUsername(platform: string, input: string): string {
     return "";
   }
 
-  const platformConfig = socialPlatforms[platform];
-  if (!platformConfig) {
-    return input.trim();
-  }
-
-  const match = input.match(platformConfig.urlPattern);
-  if (match?.[1]) {
-    return match[1];
-  }
-
-  return input.trim();
+  return canonicalSocialHandle(platform, input) ?? "";
 }
 
 /**
@@ -89,33 +82,43 @@ export function createSocialUrl(platform: string, username: string): string {
     return "";
   }
 
+  const canonical = canonicalSocialHandle(platform, username) ?? username;
+
   if (platform === "website") {
-    if (username.startsWith("http://") || username.startsWith("https://")) {
-      return username;
+    if (canonical.startsWith("http://") || canonical.startsWith("https://")) {
+      return canonical;
     }
 
-    return normalizeWebsiteUrl(username) ?? username;
+    return normalizeWebsiteUrl(canonical) ?? canonical;
   }
 
   if (platform === "signal") {
-    const digits = username.replace(/\D/g, "");
+    const digits = canonical.replace(/\D/g, "");
     return digits ? `https://signal.me/#p/${digits}` : "";
   }
 
   const platformConfig = socialPlatforms[platform];
   if (!platformConfig) {
-    return username;
+    return canonical;
   }
 
-  if (username.startsWith("http://") || username.startsWith("https://")) {
-    return username;
+  if (canonical.startsWith("http://") || canonical.startsWith("https://")) {
+    return canonical;
   }
 
   if (platform === "whatsapp") {
-    return platformConfig.baseUrl + formatWhatsAppNumber(username);
+    return platformConfig.baseUrl + formatWhatsAppNumber(canonical);
   }
 
-  return platformConfig.baseUrl + username;
+  if (platform === "linkedin") {
+    return `${platformConfig.baseUrl}${encodeURIComponent(canonical)}`;
+  }
+
+  if (platform === "facebook" && FACEBOOK_NUMERIC_ID_RE.test(canonical)) {
+    return `https://www.facebook.com/profile.php?id=${canonical}`;
+  }
+
+  return platformConfig.baseUrl + canonical;
 }
 
 /**
@@ -208,7 +211,7 @@ export function processContactSocialFieldValue(
   }
 
   if (field === "linkedin" || field === "instagram" || field === "facebook") {
-    return { value: extractUsername(field, inputValue) };
+    return { value: canonicalSocialHandle(field, inputValue) ?? "" };
   }
 
   if (field === "whatsapp" || field === "signal") {

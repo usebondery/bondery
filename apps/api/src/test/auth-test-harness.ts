@@ -26,12 +26,9 @@ function isJwtPayload(value: unknown): value is Record<string, unknown> {
 }
 
 async function upsertClientResource(clientId: string, resourceId: string): Promise<void> {
-  const existing = await prisma.oauthClientResource.findFirst({ where: { clientId, resourceId } });
-  if (existing) {
-    return;
-  }
-  await prisma.oauthClientResource.create({
-    data: { clientId, id: generateId(), resourceId },
+  await prisma.oauthClientResource.createMany({
+    data: [{ clientId, id: generateId(), resourceId }],
+    skipDuplicates: true,
   });
 }
 

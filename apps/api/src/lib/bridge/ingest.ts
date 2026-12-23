@@ -5,7 +5,7 @@
  */
 
 import { prisma } from "@bondery/db";
-import { normalizeLinkedInVanityHandle } from "@bondery/helpers/platform/linkedin-handle";
+import { canonicalSocialHandle } from "@bondery/helpers/socials";
 import type {
   BridgeRunListItem,
   LinkedInConnectionItem,
@@ -32,7 +32,7 @@ type OpenRunInput = {
 };
 
 function canonicalHandle(value: string): string {
-  return normalizeLinkedInVanityHandle(value).toLowerCase();
+  return canonicalSocialHandle("linkedin", value) ?? "";
 }
 
 async function requireOpenRun(input: OpenRunInput) {
@@ -112,7 +112,7 @@ function dedupedConnections(
   const byHandle = new Map<string, LinkedInConnectionItem & { handle: string }>();
   for (const connection of connections) {
     const handle = canonicalHandle(connection.handle);
-    if (!byHandle.has(handle)) {
+    if (handle && !byHandle.has(handle)) {
       byHandle.set(handle, { ...connection, handle });
     }
   }
@@ -175,6 +175,9 @@ export async function ingestBridgeEnrichment(input: {
   const scope = { deviceId: input.deviceId, runId: input.runId, userId: input.userId };
   await requireOpenRun(scope);
   const handle = canonicalHandle(input.handle);
+  if (!handle) {
+    throw notFound("Contact not found", "contact_not_found");
+  }
   const fresh = await freshHandles(input.runId, "enrichment", [handle]);
   await assertRoom({
     freshCount: fresh.length,

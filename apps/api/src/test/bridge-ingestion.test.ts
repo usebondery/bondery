@@ -236,6 +236,40 @@ describe("bridge ingestion", () => {
     await assertCountersMatchItems(runId);
   });
 
+  it("matches a mixed-case incoming handle to the canonical stored handle", async () => {
+    const { tokens, userId } = await signIn("Ada Lovelace");
+    const person = await prisma.people.create({
+      data: { firstName: "Ada", lastName: "Lovelace", userId },
+    });
+    await prisma.peopleSocial.create({
+      data: {
+        handle: "jane-doe",
+        personId: person.id,
+        platform: "linkedin",
+        userId,
+      },
+    });
+
+    const peopleBefore = await prisma.people.count({ where: { userId } });
+    const deviceId = await register(tokens.access_token, "Studio Mac");
+    const runId = await lease(tokens.access_token, deviceId);
+    const imported = await postConnections(tokens.access_token, deviceId, runId, [
+      { firstName: "Jane", handle: "Jane-Doe", lastName: "Doe" },
+    ]);
+    assert.equal(imported.statusCode, 200, imported.body);
+    assert.equal(await prisma.people.count({ where: { userId } }), peopleBefore);
+    const social = await prisma.peopleSocial.findFirst({
+      where: { personId: person.id, platform: "linkedin", userId },
+    });
+    assert.equal(social?.handle, "jane-doe");
+    assert.equal(
+      await prisma.peopleSocial.count({
+        where: { handle: "jane-doe", platform: "linkedin", userId },
+      }),
+      1,
+    );
+  });
+
   it("rejects a connection past the 200 item cap and accepts a replay", async () => {
     const { tokens } = await signIn("Riley Chen");
     const deviceId = await register(tokens.access_token, "Studio Mac");

@@ -730,6 +730,24 @@
       "node": "./dist/socials/analyze-social-input.js",
       "types": "./src/socials/analyze-social-input.ts"
     },
+    "./socials/canonical": {
+      "default": "./dist/socials/canonical.js",
+      "import": "./dist/socials/canonical.js",
+      "node": "./dist/socials/canonical.js",
+      "types": "./src/socials/canonical.ts"
+    },
+    "./socials/canonical-fixtures": {
+      "default": "./dist/socials/canonical-fixtures.js",
+      "import": "./dist/socials/canonical-fixtures.js",
+      "node": "./dist/socials/canonical-fixtures.js",
+      "types": "./src/socials/canonical-fixtures.ts"
+    },
+    "./socials/canonical-profile": {
+      "default": "./dist/socials/canonical-profile.js",
+      "import": "./dist/socials/canonical-profile.js",
+      "node": "./dist/socials/canonical-profile.js",
+      "types": "./src/socials/canonical-profile.ts"
+    },
     "./socials/normalize-website-url": {
       "default": "./dist/socials/normalize-website-url.js",
       "import": "./dist/socials/normalize-website-url.js",

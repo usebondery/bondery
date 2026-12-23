@@ -26,6 +26,7 @@ import { contactIntegrationRoutes } from "./contacts/index.js";
 import { contactSessionRoutes } from "./contacts/session-routes.js";
 import { shareRoutes } from "./contacts/share/index.js";
 import { extensionRoutes } from "./extension/index.js";
+import { registerExtensionManifestRoute } from "./extension/manifest-route.js";
 import { geocodeRoutes } from "./geocode/index.js";
 import { groupRoutes } from "./groups/index.js";
 import { instagramImportRoutes } from "./import/instagram/index.js";
@@ -156,6 +157,8 @@ export async function registerAllRoutes(fastify: AppFastifyInstance): Promise<vo
   for (const { area, plugin, prefix } of ROUTE_MOUNTS) {
     await fastify.register(SHELLS[area](plugin), { prefix });
   }
+
+  registerExtensionManifestRoute(fastify);
 }
 
 /** Exported for route-security CI checks. */

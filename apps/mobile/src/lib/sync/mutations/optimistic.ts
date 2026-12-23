@@ -1,3 +1,4 @@
+import { canonicalSocialHandle } from "@bondery/helpers/socials";
 import type { SyncMutation } from "@bondery/schemas/sync";
 import { deleteLocalAvatarFile } from "../avatar-files";
 import { getSyncDatabase } from "../db";
@@ -278,14 +279,15 @@ function applyOptimisticContactChannels(
       personId,
       platform,
     );
-    if (handle?.trim()) {
+    const canonical = handle ? canonicalSocialHandle(platform, handle) : null;
+    if (canonical) {
       db.runSync(
         `INSERT INTO people_socials (id, person_id, user_id, platform, handle, created_at, updated_at)
          VALUES (?, ?, '', ?, ?, ?, ?)`,
         newId(),
         personId,
         platform,
-        handle.trim(),
+        canonical,
         ts,
         ts,
       );

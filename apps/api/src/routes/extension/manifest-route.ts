@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { CHROME_EXTENSION_URL, MIN_EXTENSION_VERSION } from "@bondery/helpers";
+import { API_ROUTES, CHROME_EXTENSION_URL, MIN_EXTENSION_VERSION } from "@bondery/helpers";
 import { readRuntimeProductVersion } from "@bondery/helpers/infra/build-metadata";
 import { latestProductionCalver } from "@bondery/helpers/version/calver";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
@@ -10,9 +10,10 @@ import { extensionManifestSchema } from "./schemas.js";
 const require = createRequire(import.meta.url);
 const { version: packageVersion } = require("../../../package.json") as { version: string };
 
-export function registerManifestRoute(fastify: AppFastifyInstance): void {
+/** Public Chrome extension discovery. Not a health probe. */
+export function registerExtensionManifestRoute(fastify: AppFastifyInstance): void {
   fastify.get(
-    "/manifest",
+    `${API_ROUTES.EXTENSION}/manifest`,
     {
       config: { rateLimit: false },
       schema: {

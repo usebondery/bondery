@@ -1,6 +1,8 @@
 import type { PrismaClient } from "@bondery/db";
-import type { ImportTypeResult } from "@bondery/schemas";
+import { remapImportId } from "@bondery/helpers/ids";
+import type { ExportPersonRecord, ImportTypeResult } from "@bondery/schemas";
 import type { SyncChange } from "@bondery/schemas/sync";
+import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
 import { emitSyncBatch } from "../../lib/sync/emit-change.js";
 import type { DomainContext } from "../_shared/context.js";
 import { syncEmitMetaFromContext } from "../_shared/context.js";
@@ -25,6 +27,33 @@ export function asDate(value: string): Date {
 
 export function asDateOrNull(value: string | null): Date | null {
   return value ? new Date(value) : null;
+}
+
+export function canonicalImportSocialRows(
+  people: ExportPersonRecord[],
+  userId: string,
+  remapPersonId: (sourceId: string) => string,
+) {
+  return people.flatMap((person) =>
+    person.socials.flatMap((social) => {
+      const handle = canonicalHandleForPlatform(social.platform, social.handle);
+      if (!handle) {
+        return [];
+      }
+      return [
+        {
+          connectedAt: asDateOrNull(social.connectedAt),
+          createdAt: asDate(social.createdAt),
+          handle,
+          id: remapImportId({ sourceId: social.id, table: "people_socials", userId }),
+          personId: remapPersonId(person.id),
+          platform: social.platform,
+          updatedAt: asDate(social.updatedAt),
+          userId,
+        },
+      ];
+    }),
+  );
 }
 
 export function typeResult(

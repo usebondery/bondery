@@ -18,6 +18,7 @@ import { attachImportedPhotos } from "./import-apply-photos.js";
 import {
   asDate,
   asDateOrNull,
+  canonicalImportSocialRows,
   createManyCounted,
   createManyReturning,
   emitSyncChunks,
@@ -146,18 +147,7 @@ export async function applyParsedImport(
       value: email.value,
     })),
   );
-  const socialRows = peopleToInsert.flatMap((person) =>
-    person.socials.map((social) => ({
-      connectedAt: asDateOrNull(social.connectedAt),
-      createdAt: asDate(social.createdAt),
-      handle: social.handle,
-      id: remapImportId({ sourceId: social.id, table: "people_socials", userId }),
-      personId: remapPersonId(person.id),
-      platform: social.platform,
-      updatedAt: asDate(social.updatedAt),
-      userId,
-    })),
-  );
+  const socialRows = canonicalImportSocialRows(peopleToInsert, userId, remapPersonId);
   const addressRows = peopleToInsert.flatMap((person) =>
     person.addresses.map((address) => ({
       addressCity: address.addressCity,

@@ -5,6 +5,7 @@ import type {
   InstagramPreparedContact,
 } from "@bondery/schemas";
 import { IMPORT_HANDLE_LOOKUP_CHUNK_SIZE } from "@bondery/schemas/constants";
+import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
 import {
   assignContactsToDefaultImportGroup,
   type DefaultImportGroupKey,
@@ -89,13 +90,13 @@ export async function commitInstagramImport(
       continue;
     }
 
-    const handle = contact.instagramUsername.trim().toLowerCase();
+    const handle = canonicalHandleForPlatform("instagram", contact.instagramUsername);
     if (!handle || seenHandles.has(handle)) {
       continue;
     }
 
     seenHandles.add(handle);
-    validContacts.push(contact);
+    validContacts.push({ ...contact, instagramUsername: handle });
   }
 
   const skippedCount = rawContacts.length - validContacts.length;
@@ -109,7 +110,7 @@ export async function commitInstagramImport(
   }
 
   const now = new Date();
-  const handles = validContacts.map((contact) => contact.instagramUsername.trim().toLowerCase());
+  const handles = validContacts.map((contact) => contact.instagramUsername);
   const handleToPersonId = new Map<string, string>();
 
   for (let index = 0; index < handles.length; index += IMPORT_HANDLE_LOOKUP_CHUNK_SIZE) {
@@ -126,16 +127,16 @@ export async function commitInstagramImport(
 
     for (const row of existingRows) {
       if (row.handle && row.personId) {
-        handleToPersonId.set(row.handle.trim().toLowerCase(), row.personId);
+        handleToPersonId.set(row.handle, row.personId);
       }
     }
   }
 
   const toInsert = validContacts.filter(
-    (contact) => !handleToPersonId.has(contact.instagramUsername.trim().toLowerCase()),
+    (contact) => !handleToPersonId.has(contact.instagramUsername),
   );
   const toUpdate = validContacts.filter((contact) =>
-    handleToPersonId.has(contact.instagramUsername.trim().toLowerCase()),
+    handleToPersonId.has(contact.instagramUsername),
   );
 
   let importedCount = 0;
@@ -157,7 +158,7 @@ export async function commitInstagramImport(
     for (const [index, contact] of toInsert.entries()) {
       const inserted = insertedPeople[index];
       if (inserted) {
-        const handle = contact.instagramUsername.trim().toLowerCase();
+        const handle = contact.instagramUsername;
         handleToPersonId.set(handle, inserted.id);
 
         const sources = (contact.sources ?? []) as InstagramImportSource[];
@@ -178,7 +179,7 @@ export async function commitInstagramImport(
   if (toUpdate.length > 0) {
     const updateResults = await Promise.all(
       toUpdate.flatMap((contact) => {
-        const personId = handleToPersonId.get(contact.instagramUsername.trim().toLowerCase());
+        const personId = handleToPersonId.get(contact.instagramUsername);
         if (!personId) {
           return [];
         }
@@ -201,7 +202,7 @@ export async function commitInstagramImport(
 
   const socialRows = validContacts
     .map((contact) => {
-      const handle = contact.instagramUsername.trim().toLowerCase();
+      const handle = contact.instagramUsername;
       const personId = handleToPersonId.get(handle);
       if (!personId) {
         return null;

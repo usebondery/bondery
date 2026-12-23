@@ -1,6 +1,7 @@
 import { formatPlaceLabel } from "@bondery/helpers";
 import type { VCardImportCommitResponse, VCardPreparedContact } from "@bondery/schemas";
 import { uploadContactAvatarAndSetFlag } from "../../lib/contacts/avatar-storage.js";
+import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
 import { decodeDataUri } from "../../lib/import/decode-data-uri.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import { validateImageMagicBytes, validateImageUpload } from "../../lib/platform/config.js";
@@ -193,51 +194,23 @@ export async function commitVCardImport(
   }> = [];
 
   for (const { contact, personId } of contactPersonPairs) {
-    if (contact.linkedin) {
+    const socials: [string, string | null | undefined][] = [
+      ["linkedin", contact.linkedin],
+      ["instagram", contact.instagram],
+      ["whatsapp", contact.whatsapp],
+      ["facebook", contact.facebook],
+      ["signal", contact.signal],
+      ["website", contact.website],
+    ];
+    for (const [platform, raw] of socials) {
+      const handle = canonicalHandleForPlatform(platform, raw);
+      if (!handle) {
+        continue;
+      }
       socialRows.push({
-        handle: contact.linkedin,
+        handle,
         personId,
-        platform: "linkedin",
-        userId: user.id,
-      });
-    }
-    if (contact.instagram) {
-      socialRows.push({
-        handle: contact.instagram,
-        personId,
-        platform: "instagram",
-        userId: user.id,
-      });
-    }
-    if (contact.whatsapp) {
-      socialRows.push({
-        handle: contact.whatsapp,
-        personId,
-        platform: "whatsapp",
-        userId: user.id,
-      });
-    }
-    if (contact.facebook) {
-      socialRows.push({
-        handle: contact.facebook,
-        personId,
-        platform: "facebook",
-        userId: user.id,
-      });
-    }
-    if (contact.signal) {
-      socialRows.push({
-        handle: contact.signal,
-        personId,
-        platform: "signal",
-        userId: user.id,
-      });
-    }
-    if (contact.website) {
-      socialRows.push({
-        handle: contact.website,
-        personId,
-        platform: "website",
+        platform,
         userId: user.id,
       });
     }

@@ -8,6 +8,7 @@ import { IMPORT_HANDLE_LOOKUP_CHUNK_SIZE } from "@bondery/schemas/constants";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { domainDb } from "../../../domains/_shared/domain-db.js";
 import { commitLinkedInImport } from "../../../domains/import/linkedin.js";
+import { canonicalHandleForPlatform } from "../../../lib/contacts/canonical-handle.js";
 import { UPLOAD_LIMITS } from "../../../lib/platform/config.js";
 import { domainContextFromRequest } from "../../../lib/platform/domain-context.js";
 import { badRequest } from "../../../lib/platform/errors/http-errors.js";
@@ -62,8 +63,8 @@ export const linkedInImportRoutes: AppRoutePlugin = async (fastify) => {
         const normalizedHandles = Array.from(
           new Set(
             contacts
-              .map((contact) => contact.linkedinUsername.trim().toLowerCase())
-              .filter((handle) => handle.length > 0),
+              .map((contact) => canonicalHandleForPlatform("linkedin", contact.linkedinUsername))
+              .filter((handle): handle is string => Boolean(handle)),
           ),
         );
 
@@ -94,27 +95,17 @@ export const linkedInImportRoutes: AppRoutePlugin = async (fastify) => {
                 continue;
               }
 
-              let decodedHandle: string;
-              try {
-                decodedHandle = decodeURIComponent(row.handle.trim());
-              } catch {
-                decodedHandle = row.handle.trim();
-              }
-
-              const normalizedHandle = decodedHandle.toLowerCase();
-              if (normalizedHandle.length > 0) {
-                existingHandleSet.add(normalizedHandle);
-              }
+              existingHandleSet.add(row.handle);
             }
           }
         }
 
         const contactsWithExistingState: LinkedInParseResponse["contacts"] = [];
         for (const contact of contacts) {
-          const normalizedHandle = contact.linkedinUsername.trim().toLowerCase();
+          const normalizedHandle = canonicalHandleForPlatform("linkedin", contact.linkedinUsername);
           contactsWithExistingState.push({
             ...contact,
-            alreadyExists: normalizedHandle.length > 0 && existingHandleSet.has(normalizedHandle),
+            alreadyExists: Boolean(normalizedHandle && existingHandleSet.has(normalizedHandle)),
           });
         }
 

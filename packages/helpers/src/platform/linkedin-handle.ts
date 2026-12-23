@@ -1,37 +1,29 @@
-const LINKEDIN_IN_HANDLE_RE = /\/in\/([^/?#]+)/i;
+import { canonicalLinkedInHandle } from "#socials/canonical-profile.js";
+
 const LINKEDIN_IN_PATH_RE = /\/in\/([^/]+)/i;
-/** Normalise a LinkedIn vanity handle from a slug, encoded slug, or profile URL. */
 
+function linkedInCanonical(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+  return canonicalLinkedInHandle(trimmed);
+}
+
+/** Canonical LinkedIn vanity, or the NFC-decoded input when the value is not a person handle. */
 export function normalizeLinkedInVanityHandle(value: string): string {
-  let handle = value.trim();
-  try {
-    handle = decodeURIComponent(handle);
-  } catch {
-    // Keep the trimmed value when it is not percent-encoded.
-  }
-
-  const fromPath = handle.match(LINKEDIN_IN_HANDLE_RE);
-  if (fromPath?.[1]) {
-    [, handle] = fromPath;
-    try {
-      handle = decodeURIComponent(handle);
-    } catch {
-      // Already decoded.
-    }
-  }
-
-  return handle.normalize("NFC");
+  return linkedInCanonical(value) ?? value.trim().normalize("NFC");
 }
 
 export function linkedInHandlesMatch(left: string, right: string): boolean {
-  return (
-    normalizeLinkedInVanityHandle(left).toLowerCase() ===
-    normalizeLinkedInVanityHandle(right).toLowerCase()
-  );
+  const leftHandle = linkedInCanonical(left);
+  const rightHandle = linkedInCanonical(right);
+  return leftHandle !== null && leftHandle === rightHandle;
 }
 
 export function linkedInProfileUrl(handle: string): string {
-  return `https://www.linkedin.com/in/${encodeURIComponent(normalizeLinkedInVanityHandle(handle))}/`;
+  const vanity = linkedInCanonical(handle) ?? handle.trim();
+  return `https://www.linkedin.com/in/${encodeURIComponent(vanity)}/`;
 }
 
 export function getLinkedInUsernameFromPathname(pathname: string): string | null {
@@ -39,6 +31,5 @@ export function getLinkedInUsernameFromPathname(pathname: string): string | null
   if (!match?.[1]) {
     return null;
   }
-  const vanity = normalizeLinkedInVanityHandle(match[1]);
-  return vanity.length > 0 ? vanity : null;
+  return linkedInCanonical(match[1]);
 }

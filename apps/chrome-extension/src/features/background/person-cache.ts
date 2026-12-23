@@ -1,3 +1,4 @@
+import { canonicalSocialHandle } from "@bondery/helpers/socials";
 import { browser } from "wxt/browser";
 import {
   addOrFindPerson,
@@ -23,7 +24,8 @@ const personExistenceLookupInFlight = new Map<string, Promise<SocialLookupResult
 const PERSON_EXISTENCE_CACHE_TTL_MS = 30_000;
 
 function getPersonExistenceCacheKey(profile: ScrapedProfileData): string {
-  return `${profile.platform}:${profile.handle.toLowerCase()}`;
+  const handle = canonicalSocialHandle(profile.platform, profile.handle) ?? profile.handle;
+  return `${profile.platform}:${handle}`;
 }
 
 function clearPersonCaches(): void {
@@ -56,8 +58,12 @@ function parseProfileFromUrl(rawUrl?: string): ScrapedProfileData | null {
   if (hostname.includes("linkedin.com")) {
     const linkedInMatch = pathname.match(LINKEDIN_IN_PATHNAME_RE);
     if (linkedInMatch?.[1]) {
+      const handle = canonicalSocialHandle("linkedin", linkedInMatch[1]);
+      if (!handle) {
+        return null;
+      }
       return {
-        handle: decodeURIComponent(linkedInMatch[1]),
+        handle,
         platform: "linkedin",
       };
     }
@@ -77,8 +83,12 @@ function parseProfileFromUrl(rawUrl?: string): ScrapedProfileData | null {
     ]);
 
     if (instagramMatch?.[1] && !reservedPaths.has(instagramMatch[1].toLowerCase())) {
+      const handle = canonicalSocialHandle("instagram", instagramMatch[1]);
+      if (!handle) {
+        return null;
+      }
       return {
-        handle: decodeURIComponent(instagramMatch[1]),
+        handle,
         platform: "instagram",
       };
     }
@@ -191,7 +201,7 @@ async function handleAddPerson(
   }
 
   try {
-    const cacheKey = `${payload.platform}:${payload.handle.toLowerCase()}`;
+    const cacheKey = `${payload.platform}:${canonicalSocialHandle(payload.platform, payload.handle) ?? payload.handle}`;
 
     const result = await addOrFindPerson({
       [payload.platform]: payload.handle,

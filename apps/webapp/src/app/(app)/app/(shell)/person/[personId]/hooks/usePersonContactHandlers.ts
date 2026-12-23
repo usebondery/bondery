@@ -1,6 +1,6 @@
 "use client";
 
-import { extractUsername } from "@bondery/helpers";
+import { processContactSocialFieldValue } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
 import { combinePhoneNumber } from "@bondery/helpers/phone";
 import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
@@ -348,14 +348,15 @@ export function usePersonContactHandlers({
     }
 
     let processedValue = value;
-    if (["linkedin", "instagram", "facebook", "whatsapp"].includes(field)) {
-      processedValue = extractUsername(field, value);
-    }
-
     if (field === "whatsapp") {
       processedValue = combinePhoneNumber(whatsappPrefix, value);
     } else if (field === "signal") {
       processedValue = combinePhoneNumber(signalPrefix, value);
+    } else if (["linkedin", "instagram", "facebook", "website"].includes(field)) {
+      processedValue = processContactSocialFieldValue(
+        field as "linkedin" | "instagram" | "facebook" | "website",
+        value,
+      ).value;
     }
 
     const originalValue = contact[field as keyof Contact] || "";

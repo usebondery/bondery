@@ -40,6 +40,9 @@ function matches(row: Row, where: Where | undefined): boolean {
     return true;
   }
   return Object.entries(where).every(([key, expected]) => {
+    if (key === "OR" && Array.isArray(expected)) {
+      return expected.some((clause) => matches(row, clause as Where));
+    }
     if (expected !== null && typeof expected === "object" && "in" in expected) {
       const list = (expected as { in: unknown[] }).in;
       return list.includes(row[key]);
@@ -166,7 +169,7 @@ function createImportDb(seed: { people?: Row[] } = {}): ImportDb & Record<string
     // A person is unique by id; the import path never relies on a natural key.
   });
 
-  return {
+  const db = {
     $executeRaw: async () => {
       rawCalls += 1;
       return 1;
@@ -216,6 +219,9 @@ function createImportDb(seed: { people?: Row[] } = {}): ImportDb & Record<string
       }),
     },
   } as ImportDb & Record<string, unknown>;
+
+  db["$transaction"] = async (fn: (tx: Record<string, unknown>) => Promise<unknown>) => fn(db);
+  return db;
 }
 
 /** A domain context for the commit steps: the user id plus the in-memory client. */

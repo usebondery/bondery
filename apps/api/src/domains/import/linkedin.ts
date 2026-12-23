@@ -1,7 +1,9 @@
-import type { PrismaClient } from "@bondery/db";
+import type { Prisma, PrismaClient } from "@bondery/db";
 import type { LinkedInImportCommitResponse } from "@bondery/schemas";
 import type { SyncChange } from "@bondery/schemas/sync";
 import type { BridgeRunIngestContext } from "../../lib/bridge/run-context.js";
+import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
+import { lockSocialHandles } from "../../lib/contacts/social-handle-lock.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { emitSyncBatch } from "../../lib/sync/emit-change.js";
@@ -69,8 +71,10 @@ function buildImportedTitle(position: string | null, company: string | null): st
   return null;
 }
 
+type SocialDb = PrismaClient | Prisma.TransactionClient;
+
 async function upsertPeopleSocials(
-  db: PrismaClient,
+  db: SocialDb,
   userId: string,
   rows: Array<{
     personId: string;
@@ -126,19 +130,137 @@ async function upsertPeopleSocials(
   );
 }
 
+type LinkedInImportContact = {
+  isValid: boolean;
+  linkedinUsername: string;
+  firstName: string;
+  middleName?: string | null;
+  lastName?: string | null;
+  position?: string | null;
+  company?: string | null;
+  email?: string | null;
+  connectedAt?: string | null;
+};
+
+async function writeLockedLinkedInImport(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  validContacts: LinkedInImportContact[],
+  now: Date,
+) {
+  const handles = validContacts.map((contact) => contact.linkedinUsername);
+  await lockSocialHandles(tx, userId, "linkedin", handles);
+
+  const existingSocialRows = await tx.peopleSocial.findMany({
+    select: { handle: true, personId: true },
+    where: {
+      handle: { in: handles },
+      platform: "linkedin",
+      userId,
+    },
+  });
+
+  const personIdByHandle = new Map<string, string>();
+  for (const row of existingSocialRows) {
+    if (!row.handle || !row.personId) {
+      continue;
+    }
+    personIdByHandle.set(row.handle, row.personId);
+  }
+
+  const insertContacts = validContacts.filter(
+    (contact) => !personIdByHandle.has(contact.linkedinUsername),
+  );
+  const updateContacts = validContacts.filter((contact) =>
+    personIdByHandle.has(contact.linkedinUsername),
+  );
+
+  let createdCount = 0;
+  let createdPersonIds: string[] = [];
+
+  if (insertContacts.length > 0) {
+    const insertedPeople = await tx.people.createManyAndReturn({
+      data: insertContacts.map((contact) => ({
+        firstName: contact.firstName,
+        headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
+        lastInteraction: now,
+        lastName: contact.lastName,
+        middleName: contact.middleName,
+        myself: false,
+        userId,
+      })),
+      select: { id: true },
+    });
+
+    for (const [index, contact] of insertContacts.entries()) {
+      const inserted = insertedPeople[index];
+      if (inserted) {
+        personIdByHandle.set(contact.linkedinUsername, inserted.id);
+      }
+    }
+
+    createdCount = insertedPeople.length;
+    createdPersonIds = insertedPeople.map((person) => person.id);
+  }
+
+  let changedCount = 0;
+
+  if (updateContacts.length > 0) {
+    const updateResults = await Promise.all(
+      updateContacts.flatMap((contact) => {
+        const personId = personIdByHandle.get(contact.linkedinUsername);
+        if (!personId) {
+          return [];
+        }
+
+        return [
+          tx.people.updateMany({
+            data: {
+              firstName: contact.firstName,
+              headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
+              lastName: contact.lastName,
+              middleName: contact.middleName,
+            },
+            where: { id: personId, userId },
+          }),
+        ];
+      }),
+    );
+
+    changedCount = updateResults.filter((result) => result.count > 0).length;
+  }
+
+  const socialRows = validContacts
+    .map((contact) => {
+      const personId = personIdByHandle.get(contact.linkedinUsername);
+      if (!personId) {
+        return null;
+      }
+
+      return {
+        connectedAt: contact.connectedAt ? new Date(contact.connectedAt) : null,
+        handle: contact.linkedinUsername,
+        personId,
+        platform: "linkedin",
+      };
+    })
+    .filter((row): row is NonNullable<typeof row> => row !== null);
+
+  await upsertPeopleSocials(tx, userId, socialRows);
+
+  return {
+    handleToPersonId: personIdByHandle,
+    importedCount: createdCount,
+    importedPersonIds: createdPersonIds,
+    toInsert: insertContacts,
+    toUpdate: updateContacts,
+    updatedCount: changedCount,
+  };
+}
+
 export async function commitLinkedInImport(
   ctx: DomainContext,
-  rawImportContacts: Array<{
-    isValid: boolean;
-    linkedinUsername: string;
-    firstName: string;
-    middleName?: string | null;
-    lastName?: string | null;
-    position?: string | null;
-    company?: string | null;
-    email?: string | null;
-    connectedAt?: string | null;
-  }>,
+  rawImportContacts: LinkedInImportContact[],
   run?: BridgeRunIngestContext,
 ): Promise<LinkedInImportCommitResponse> {
   const { user, log } = ctx;
@@ -146,16 +268,16 @@ export async function commitLinkedInImport(
   const rawContacts = rawImportContacts;
 
   const seenHandles = new Set<string>();
-  const validContacts = rawContacts.filter((contact) => {
+  const validContacts = rawContacts.flatMap((contact) => {
     if (!contact.isValid || !contact.linkedinUsername) {
-      return false;
+      return [];
     }
-    const handle = contact.linkedinUsername.trim();
+    const handle = canonicalHandleForPlatform("linkedin", contact.linkedinUsername);
     if (!handle || seenHandles.has(handle)) {
-      return false;
+      return [];
     }
     seenHandles.add(handle);
-    return true;
+    return [{ ...contact, linkedinUsername: handle }];
   });
 
   const skippedCount = rawContacts.length - validContacts.length;
@@ -169,116 +291,16 @@ export async function commitLinkedInImport(
   }
 
   const now = new Date();
-  const handles = validContacts.map((contact) => contact.linkedinUsername.trim());
 
-  const existingSocialRows = await db.peopleSocial.findMany({
-    select: { handle: true, personId: true },
-    where: {
-      handle: { in: handles },
-      platform: "linkedin",
-      userId: user.id,
-    },
-  });
-
-  const handleToPersonId = new Map<string, string>();
-  for (const row of existingSocialRows) {
-    if (!row.handle || !row.personId) {
-      continue;
-    }
-
-    let decodedHandle: string;
-    try {
-      decodedHandle = decodeURIComponent(row.handle.trim());
-    } catch {
-      decodedHandle = row.handle.trim();
-    }
-    handleToPersonId.set(decodedHandle, row.personId);
-  }
-
-  const toInsert = validContacts.filter(
-    (contact) => !handleToPersonId.has(contact.linkedinUsername.trim()),
-  );
-  const toUpdate = validContacts.filter((contact) =>
-    handleToPersonId.has(contact.linkedinUsername.trim()),
-  );
-
-  let importedCount = 0;
-  let importedPersonIds: string[] = [];
-
-  if (toInsert.length > 0) {
-    const insertedPeople = await db.people.createManyAndReturn({
-      data: toInsert.map((contact) => ({
-        firstName: contact.firstName,
-        headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-        lastInteraction: now,
-        lastName: contact.lastName,
-        middleName: contact.middleName,
-        myself: false,
-        userId: user.id,
-      })),
-      select: { id: true },
+  const { handleToPersonId, importedCount, importedPersonIds, toInsert, toUpdate, updatedCount } =
+    await db.$transaction((tx) => writeLockedLinkedInImport(tx, user.id, validContacts, now), {
+      timeout: 120_000,
     });
-
-    for (const [index, contact] of toInsert.entries()) {
-      const inserted = insertedPeople[index];
-      if (inserted) {
-        handleToPersonId.set(contact.linkedinUsername.trim(), inserted.id);
-      }
-    }
-
-    importedCount = insertedPeople.length;
-    importedPersonIds = insertedPeople.map((person) => person.id);
-  }
-
-  let updatedCount = 0;
-
-  if (toUpdate.length > 0) {
-    const updateResults = await Promise.all(
-      toUpdate.flatMap((contact) => {
-        const personId = handleToPersonId.get(contact.linkedinUsername.trim());
-        if (!personId) {
-          return [];
-        }
-
-        return [
-          db.people.updateMany({
-            data: {
-              firstName: contact.firstName,
-              headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-              lastName: contact.lastName,
-              middleName: contact.middleName,
-            },
-            where: { id: personId, userId: user.id },
-          }),
-        ];
-      }),
-    );
-
-    updatedCount = updateResults.filter((result) => result.count > 0).length;
-  }
-
-  const socialRows = validContacts
-    .map((contact) => {
-      const personId = handleToPersonId.get(contact.linkedinUsername.trim());
-      if (!personId) {
-        return null;
-      }
-
-      return {
-        connectedAt: contact.connectedAt ? new Date(contact.connectedAt) : null,
-        handle: contact.linkedinUsername.trim(),
-        personId,
-        platform: "linkedin",
-      };
-    })
-    .filter((row): row is NonNullable<typeof row> => row !== null);
-
-  await upsertPeopleSocials(db, user.id, socialRows);
 
   const touchedPersonIds = [
     ...new Set(
       validContacts
-        .map((contact) => handleToPersonId.get(contact.linkedinUsername.trim()))
+        .map((contact) => handleToPersonId.get(contact.linkedinUsername))
         .filter((personId): personId is string => Boolean(personId)),
     ),
   ];
@@ -287,7 +309,7 @@ export async function commitLinkedInImport(
 
   if (validContactsWithEmail.length > 0) {
     const personIds = validContactsWithEmail
-      .map((contact) => handleToPersonId.get(contact.linkedinUsername.trim()))
+      .map((contact) => handleToPersonId.get(contact.linkedinUsername))
       .filter((id): id is string => Boolean(id));
 
     const existingEmails = await db.peopleEmail.findMany({
@@ -304,7 +326,7 @@ export async function commitLinkedInImport(
 
     const emailRowsToInsert = validContactsWithEmail
       .map((contact) => {
-        const personId = handleToPersonId.get(contact.linkedinUsername.trim());
+        const personId = handleToPersonId.get(contact.linkedinUsername);
         if (!personId || !contact.email) {
           return null;
         }
@@ -353,9 +375,9 @@ export async function commitLinkedInImport(
   await emitLinkedInImportSync(ctx, touchedPersonIds);
 
   if (run) {
-    const createdHandles = new Set(toInsert.map((contact) => contact.linkedinUsername.trim()));
+    const createdHandles = new Set(toInsert.map((contact) => contact.linkedinUsername));
     const items = [...toInsert, ...toUpdate].map((contact) => {
-      const handle = contact.linkedinUsername.trim();
+      const handle = contact.linkedinUsername;
       const personId = handleToPersonId.get(handle) ?? null;
       let outcome: "created" | "existed" | "failed" = "existed";
       if (!personId) {

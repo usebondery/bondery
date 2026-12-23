@@ -88,14 +88,9 @@ async function provisionNativeClient(): Promise<void> {
   });
 
   for (const resourceId of resolveApiResourceIdentifiers()) {
-    const existing = await prisma.oauthClientResource.findFirst({
-      where: { clientId: CLIENT_ID, resourceId },
-    });
-    if (existing) {
-      continue;
-    }
-    await prisma.oauthClientResource.create({
-      data: { clientId: CLIENT_ID, id: generateId(), resourceId },
+    await prisma.oauthClientResource.createMany({
+      data: [{ clientId: CLIENT_ID, id: generateId(), resourceId }],
+      skipDuplicates: true,
     });
   }
 }

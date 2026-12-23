@@ -46,6 +46,7 @@
     "check:types": "node ../../scripts/dev/tsc-native.mjs --noEmit",
     "dev": "pnpm exec wxt",
     "dev:firefox": "pnpm exec wxt -b firefox",
+    "test": "tsx --test 'src/**/*.test.ts'",
     "generate-icons": "tsx scripts/generate-icons.ts",
     "postinstall": "wxt prepare",
     "prebuild": "tsx scripts/generate-icons.ts",

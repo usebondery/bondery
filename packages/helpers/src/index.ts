@@ -151,6 +151,7 @@ export {
   analyzeSocialFieldInput,
   CONTACT_SOCIAL_BRAND_COLORS,
   CONTACT_SOCIAL_FIELD_KEYS,
+  canonicalSocialHandle,
   createSocialUrl,
   extractUsername,
   formatWhatsAppNumber,

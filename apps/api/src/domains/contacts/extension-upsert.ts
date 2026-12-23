@@ -1,11 +1,15 @@
+import type { Prisma } from "@bondery/db";
+import { detachPromise } from "@bondery/helpers/async";
 import { cleanPersonName } from "@bondery/helpers/name";
 import type {
   ScrapedEducationEntry,
   ScrapedWorkHistoryEntry,
+  SocialPlatform,
   UpdateContactInput,
 } from "@bondery/schemas";
 import { loadEnrichedContact } from "../../lib/contacts/enrichment.js";
-import { findPersonIdBySocial } from "../../lib/contacts/socials.js";
+import { lockSocialHandle } from "../../lib/contacts/social-handle-lock.js";
+import { findPersonIdBySocial, upsertContactSocials } from "../../lib/contacts/socials.js";
 import { resolveExtensionDefaultGroup, resolvePrimarySocial } from "../../lib/extension/helpers.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import {
@@ -13,13 +17,16 @@ import {
   uploadAllLinkedInLogos,
   upsertLinkedInHistory,
 } from "../../lib/import/linkedin-helpers.js";
+import { sanitizeNotesHtml } from "../../lib/notes/sanitize-notes-html.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
-import { type DomainContext, DomainError } from "../_shared/context.js";
+import { buildContactSnapshotChanges } from "../../lib/sync/build-changes.js";
+import { emitSyncBatch } from "../../lib/sync/emit-change.js";
+import { maybeCaptureActivation } from "../../services/analytics/maybe-capture-activation.js";
+import { type DomainContext, DomainError, syncEmitMetaFromContext } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
-import { createContact } from "./create-contact.js";
 import { updateContact } from "./update-contact.js";
 
-export type ExtensionUpsertInput = {
+type ExtensionUpsertFields = {
   instagram?: string;
   linkedin?: string;
   facebook?: string;
@@ -35,6 +42,55 @@ export type ExtensionUpsertInput = {
   linkedinBio?: string;
 };
 
+async function findOrCreateExtensionContact(
+  tx: Prisma.TransactionClient,
+  input: {
+    firstName?: string;
+    lastName?: string;
+    middleName?: string;
+    primarySocial: { handle: string; platform: SocialPlatform };
+    userId: string;
+  },
+): Promise<{ createdId: string | null; existingId: string | null }> {
+  await lockSocialHandle(
+    tx,
+    input.userId,
+    input.primarySocial.platform,
+    input.primarySocial.handle,
+  );
+  const foundId = await findPersonIdBySocial(
+    tx,
+    input.userId,
+    input.primarySocial.platform,
+    input.primarySocial.handle,
+  );
+  if (foundId) {
+    return { createdId: null, existingId: foundId };
+  }
+
+  const cleanedMiddleName = cleanPersonName(input.middleName);
+  const cleanedLastName = cleanPersonName(input.lastName);
+  const created = await tx.people.create({
+    data: {
+      firstName: cleanPersonName(input.firstName) || input.primarySocial.handle || "Unknown",
+      lastInteraction: new Date(),
+      myself: false,
+      userId: input.userId,
+      ...(cleanedLastName ? { lastName: cleanedLastName } : {}),
+      ...(cleanedMiddleName ? { middleName: cleanedMiddleName } : {}),
+    },
+    select: { id: true },
+  });
+  await upsertContactSocials(
+    tx,
+    input.userId,
+    created.id,
+    input.primarySocial.platform,
+    input.primarySocial.handle,
+  );
+  return { createdId: created.id, existingId: null };
+}
+
 /** Fill headline/location/notes only when the stored field is empty. */
 export function extensionEmptyFieldPatch(
   existing: { headline: string | null; location: string | null; notes: string | null },
@@ -48,12 +104,12 @@ export function extensionEmptyFieldPatch(
     patch.location = input.location;
   }
   if (input.notes && !existing.notes) {
-    patch.notes = input.notes;
+    patch.notes = sanitizeNotesHtml(input.notes);
   }
   return patch;
 }
 
-export async function upsertContactFromExtension(ctx: DomainContext, input: ExtensionUpsertInput) {
+export async function upsertContactFromExtension(ctx: DomainContext, input: ExtensionUpsertFields) {
   const { user, log } = ctx;
   const db = domainDb(ctx);
   const {
@@ -97,19 +153,25 @@ export async function upsertContactFromExtension(ctx: DomainContext, input: Exte
     );
   }
 
+  await uploadAllLinkedInLogos(user.id, workHistory, educationHistory);
+
   let existingContactId: string | null;
+  let createdContactId: string | null;
   try {
-    existingContactId = await findPersonIdBySocial(
-      db,
-      user.id,
-      primarySocial.platform,
-      primarySocial.handle,
+    const locked = await db.$transaction((tx) =>
+      findOrCreateExtensionContact(tx, {
+        firstName,
+        lastName,
+        middleName,
+        primarySocial,
+        userId: user.id,
+      }),
     );
+    existingContactId = locked.existingId;
+    createdContactId = locked.createdId;
   } catch (error) {
     throw internal("contact_failed_to_look_up_contact", error);
   }
-
-  await uploadAllLinkedInLogos(user.id, workHistory, educationHistory);
 
   if (existingContactId) {
     const existingContact = await db.people.findFirst({
@@ -153,20 +215,22 @@ export async function upsertContactFromExtension(ctx: DomainContext, input: Exte
     return { contact, existed: true };
   }
 
-  const cleanedMiddleName = cleanPersonName(middleName);
-  const cleanedLastName = cleanPersonName(lastName);
-  const created = await createContact(ctx, {
-    firstName: cleanPersonName(firstName) || primarySocial.handle || "Unknown",
-    ...(cleanedLastName ? { lastName: cleanedLastName } : {}),
-    ...(cleanedMiddleName ? { middleName: cleanedMiddleName } : {}),
-    ...(headline ? { headline } : {}),
-    ...(location ? { location } : {}),
-    ...(notes ? { notes } : {}),
-    ...(primarySocial.platform === "linkedin" ? { linkedin: primarySocial.handle } : {}),
-    ...(primarySocial.platform === "instagram" ? { instagram: primarySocial.handle } : {}),
-    ...(primarySocial.platform === "facebook" ? { facebook: primarySocial.handle } : {}),
-  });
-  const newContactId = created.data.personId;
+  if (!createdContactId) {
+    throw internal("contact_failed_to_look_up_contact");
+  }
+  const newContactId = createdContactId;
+
+  const createdChanges = await buildContactSnapshotChanges(user.id, newContactId, db);
+  await emitSyncBatch(user.id, createdChanges, syncEmitMetaFromContext(ctx), db);
+  detachPromise(maybeCaptureActivation(ctx, "first_contact"));
+
+  const createdPatch = extensionEmptyFieldPatch(
+    { headline: null, location: null, notes: null },
+    { headline, location, notes },
+  );
+  if (Object.keys(createdPatch).length > 0) {
+    await updateContact(ctx, { patch: createdPatch, personId: newContactId });
+  }
 
   const extensionGroup = resolveExtensionDefaultGroup(primarySocial.platform);
   if (extensionGroup) {
@@ -204,3 +268,5 @@ export async function upsertContactFromExtension(ctx: DomainContext, input: Exte
 
   return { contact, existed: false };
 }
+
+export type ExtensionUpsertInput = ExtensionUpsertFields;
