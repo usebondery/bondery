@@ -7,6 +7,7 @@ import {
   betterAuthOpenIdConfigurationPath,
   betterAuthOpenIdConfigurationPaths,
   betterAuthProtectedResourceMetadataPaths,
+  geminiConnectorUrl,
   publicOAuthDiscoveryPaths,
   WEBSITE_ROUTES,
 } from "#globals/paths.js";
@@ -57,5 +58,19 @@ describe("agent discovery pointer paths", () => {
     assert.equal(WEBSITE_ROUTES.DOCS_API_REFERENCE, "/docs/api/api-reference");
     assert.equal(API_ROUTES.API_REFERENCE, "/api-reference");
     assert.equal(API_ROUTES.DOCS_API, "/docs/api");
+  });
+});
+
+describe("geminiConnectorUrl", () => {
+  it("carries the MCP URL of this deployment", () => {
+    assert.equal(
+      geminiConnectorUrl("https://api.usebondery.com/mcp"),
+      "https://gemini.google.com/customize/connectors?mcp_url=https%3A%2F%2Fapi.usebondery.com%2Fmcp",
+    );
+  });
+
+  it("escapes a URL that has its own query", () => {
+    const link = new URL(geminiConnectorUrl("https://crm.example.com/api/mcp?a=1&b=2"));
+    assert.equal(link.searchParams.get("mcp_url"), "https://crm.example.com/api/mcp?a=1&b=2");
   });
 });

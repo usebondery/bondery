@@ -2271,6 +2271,7 @@ export type ReminderDigestEmailCatalog = {
 export type SettingsPageCatalog = {
   AiAssistants: {
     AddToClaudeButton: string;
+    AddToGeminiButton: string;
     ClientsLabel: string;
     CopiedButton: string;
     CopyButton: string;
@@ -3417,6 +3418,10 @@ export type WebsiteDocsCatalog = {
     RateLimits: string;
     Retired: string;
     ServiceUnavailable: string;
+  };
+  GeminiConnector: {
+    Description: string;
+    Title: string;
   };
   LastUpdated: string;
   Navigation: {

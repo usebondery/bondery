@@ -20,7 +20,6 @@ import {
   resolveLastLoginMethodCookieName,
 } from "@bondery/helpers/auth/resolve-cookie-domain";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
-import { generateId } from "@bondery/helpers/ids";
 import {
   API_KEY_PREFIX,
   API_KEY_START_DISPLAY_LENGTH,
@@ -112,9 +111,12 @@ export function createBonderyAuth() {
           enabled: true,
         },
       }),
-      // Preserve Postgres uuid columns already referenced by every app table.
+      // Every Better Auth table has a Postgres uuid key. The named strategy, not a function, also
+      // formats the ids that Better Auth derives from a hash (the single-use `jti` of a signed
+      // token request). With a function those ids are base64url and Postgres refuses them. New rows
+      // get their UUIDv7 from the `@bondery/db` client (`inject-create-ids.ts`).
       database: {
-        generateId: () => generateId(),
+        generateId: "uuid",
         joins: true,
       },
     },
@@ -302,6 +304,9 @@ export function createBonderyAuth() {
         fetchClientMetadataResource,
         isCrossOriginJwksUriAllowed,
         metadataProfile: "mcp-2026-07-28",
+        // Known assistants keep working through a short outage at their host. The plugin applies
+        // the same limit to their cached signing keys (`jwksStaleIfError`).
+        metadataStaleIfError: "6h",
       }),
       // Two configurations share the `apikey` table. `configId` keeps them apart: REST keys
       // (`default`) never verify on the DAV shell and DAV keys (`carddav`) never verify on REST.

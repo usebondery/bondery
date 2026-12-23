@@ -62,6 +62,10 @@ Integration tests: `apps/api/src/test/auth-integration.test.ts` and `apps/api/sr
 
 Anyone can publish a client document, so its `jwks_uri` must be on the `client_id` origin. The only exceptions are the exact pairs in `apps/api/src/lib/auth/cross-origin-jwks.ts`. Never add a key origin to `trustedOrigins` (that also trusts it for redirects), and never match by suffix or wildcard.
 
+### Signed token requests (`private_key_jwt`)
+
+ChatGPT and Gemini sign their token requests. Better Auth stores each `jti` once, under an id that it derives from a hash. Keep `advanced.database.generateId: "uuid"`: with a function the derived id is not a UUID, Postgres refuses it, and every signed token request returns 500. `oauth-signed-token-request.test.ts` covers a signed request and a replay.
+
 ## API keys
 
 `@better-auth/api-key` plugin (`apps/api/src/lib/auth/index.ts`):

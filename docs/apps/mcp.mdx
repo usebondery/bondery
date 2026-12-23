@@ -37,7 +37,7 @@ The assistant cannot dump your full address book, merge duplicates, import Linke
 
 <a id="how-to-connect" />
 
-Claude installs from its directory, so [skip to Claude](#claude). For any other assistant, copy the URL from Bondery, then add it to the assistant.
+Claude installs from its directory, so [skip to Claude](#claude). Gemini opens with the URL filled in, so [skip to Gemini](#gemini). For any other assistant, copy the URL from Bondery, then add it to the assistant.
 
 ### Copy your MCP URL
 
@@ -50,14 +50,19 @@ The hosted server is listed in the [MCP Registry](https://registry.modelcontextp
 
 ### Claude
 
-On hosted Bondery, install the connector from Claude's directory. You do not need the MCP URL.
+On hosted Bondery, install the plugin from Claude's directory. It adds the connector and the Bondery [skills](#skills). You do not need the MCP URL.
 
 <ClaudeConnector />
 
 <Steps>
 <Step>
 
-Open the card above, or select **Add to Claude** in **Settings → AI assistants**. Then select **Connect**.
+Open the card above, or select **Add to Claude** in **Settings → AI assistants**. Install the plugin.
+
+</Step>
+<Step>
+
+Open **Connectors** and select **Connect** on the Bondery connector. If Claude asks for the **OAuth client**, choose **Use Claude's published identity**.
 
 </Step>
 <Step>
@@ -97,6 +102,34 @@ Select **Add**, then **Connect**, and sign in.
 Do not choose **Register automatically**. Bondery disables dynamic client registration, so that option cannot sign in.
 </Callout>
 
+### Gemini
+
+<GeminiConnector />
+
+<Steps>
+<Step>
+
+On a computer, select **Add to Gemini** in **Settings → AI assistants**. On hosted Bondery you can also open the card above. Gemini opens its connector form with your MCP URL filled in.
+
+</Step>
+<Step>
+
+Add the connector. You do not need a client ID or a secret.
+
+</Step>
+<Step>
+
+Sign in to Bondery in the browser window. Approve **Read only** or **Full access**.
+
+</Step>
+</Steps>
+
+You connect once on the web. After that, Bondery also works in the Gemini mobile app. If the form does not open, paste the MCP URL yourself, as [Google's guide](https://support.google.com/gemini/answer/17209137) shows.
+
+Google sets a few limits. Gemini history must be on, and custom connectors work in English only.
+
+On a self-hosted instance, use the button in your own Settings. It carries your MCP URL. Gemini must be able to reach that URL from the internet.
+
 ### Cursor
 
 Copy the **mcp.json** snippet from Settings, or add this to `.cursor/mcp.json` or `~/.cursor/mcp.json`:
@@ -121,8 +154,6 @@ Cursor's HTTP client still negotiates MCP `2025-11-25`. Tools do not run until C
 ### Other assistants
 
 Use the same URL in any client that supports HTTP, OAuth 2.1 with PKCE, and Client ID Metadata Documents (CIMD). Assistants stay inside the MCP tools. They cannot call the REST API.
-
-In Gemini, add a custom MCP connector and paste the URL. You do not enter a client ID or a secret.
 
 Headless clients, such as Hermes, discover sign-in from a `HEAD` or `GET` on `/mcp`. An unauthenticated probe returns `401` with an RFC 9728 `WWW-Authenticate` header, so the client can start the OAuth flow. Configure `auth: oauth` in the client, not a REST API key. Device authorization is not offered: sign-in always opens a browser.
 

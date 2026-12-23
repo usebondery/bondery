@@ -6,11 +6,19 @@ last_updated: 2026-12-23
 
 ## [Unreleased]
 
+### ✨ Added
+
+- MCP: **Add to Gemini** in Settings, on the landing page and in the docs. It opens Gemini with your MCP URL filled in. Self-hosted instances get their own URL. On the landing page it takes the place of OpenClaw.
+- MCP: a known assistant can still sign in when its own host is down for up to 6 hours. Before, a short outage there could block the sign-in here.
+
 ### 🐛 Fixed
 
 - MCP: an AI assistant that asks for every scope the server lists can now sign in. The server listed `api:access`, a scope that only the web app and the Chrome extension can get, and refused the sign-in before the Bondery login page opened. It now lists only the scopes that an assistant can get.
 - MCP: Gemini can now sign in. Google keeps the signing keys for Gemini on a second domain, and the server refused that. It now accepts this one pair of domains and still refuses any other.
+- MCP: Gemini, ChatGPT and other assistants that sign their token requests can now finish connecting. After you approved access, the server failed with an internal error, so the assistant said that the connection or account linking did not work. The assistant still appeared under **Connected clients**.
+- MCP: **Connected clients** shows the right icon for ChatGPT, Gemini and Hermes.
 - MCP: older versions of Hermes can now sign in. Their client document names a home page on another domain, and the server no longer treats that as an error.
+- MCP: **Add to Claude** opens the Bondery plugin instead of the connector alone. The plugin also brings the skills.
 - Plugins: the support link in the OpenAI and Claude plugins now opens the contact page instead of the troubleshooting guide.
 
 ### 📦 Dependencies

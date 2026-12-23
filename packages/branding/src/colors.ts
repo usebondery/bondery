@@ -39,11 +39,14 @@ export const GITHUB_BRAND_COLOR = "#181717";
 /** Hover state for a GitHub-branded button: the brand black lifted slightly. */
 export const GITHUB_BRAND_HOVER = "#2f2f2f";
 
-/** Neutral dark tile that the white MCP, Hermes, and OpenClaw marks sit on. */
+/** Neutral dark tile that the white MCP and Hermes marks sit on. */
 export const DARK_TILE_COLOR = "#16181D";
 
 /** ChatGPT tile surface. The OpenAI mark is drawn in black on top of it. */
 export const CHATGPT_TILE_COLOR = "#FFFFFF";
+
+/** Gemini tile surface. The mark keeps its own colours on top of it. */
+export const GEMINI_TILE_COLOR = "#FFFFFF";
 
 export interface BrandSurfaceColors {
   /** `--mantine-color-body` */
