@@ -1,5 +1,9 @@
 import { createSocialUrl, extractUsername, SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
-import type { ImportantDateType, SocialPlatform } from "@bondery/schemas";
+import {
+  type ImportantDateType,
+  type SocialPlatform,
+  YEARLESS_DATE_SENTINEL,
+} from "@bondery/schemas";
 import { stableStringify } from "#carddav-etag.js";
 import { isRealCalendarDate } from "#contact-dates.js";
 import type { VCardProperty } from "#model.js";
@@ -8,7 +12,6 @@ import type { VCardProperty } from "#model.js";
  * Year that marks an important date with an unknown year. The vCard import stores year-less
  * dates the same way.
  */
-const YEARLESS_SENTINEL_YEAR: number = 1904;
 
 const SORT_BEFORE = -1;
 const SORT_AFTER = 1;
@@ -57,7 +60,7 @@ interface CardDavPersonInput {
   firstName: string;
   headline: string | null;
   id: string;
-  /** Dates as `YYYY-MM-DD`. Year 1904 means the year is unknown. */
+  /** Dates as `YYYY-MM-DD`. `YEARLESS_DATE_SENTINEL` as the year means it is unknown. */
   importantDates: Array<{ date: string; note: string | null; type: ImportantDateType }>;
   /** BCP 47 language tag for the card. */
   language?: string | null;
@@ -280,7 +283,7 @@ function projectDate(value: string): string | null {
   if (!isRealCalendarDate(Number(year), Number(month), Number(day))) {
     return null;
   }
-  return Number(year) === YEARLESS_SENTINEL_YEAR ? `--${month}-${day}` : `${year}-${month}-${day}`;
+  return Number(year) === YEARLESS_DATE_SENTINEL ? `--${month}-${day}` : `${year}-${month}-${day}`;
 }
 
 function projectPhones(input: CardDavPersonInput): CardPhone[] {
@@ -517,5 +520,4 @@ export {
   projectCard,
   readFieldGroup,
   splitHeadline,
-  YEARLESS_SENTINEL_YEAR,
 };

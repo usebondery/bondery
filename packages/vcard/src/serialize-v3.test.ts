@@ -76,7 +76,7 @@ describe("serializeCardV3", () => {
     );
     assert.ok(hasLine(withYear, "BDAY:1990-05-17"));
     const withoutYear = write(
-      makePerson({ importantDates: [{ date: "1904-05-17", note: null, type: "birthday" }] }),
+      makePerson({ importantDates: [{ date: "1604-05-17", note: null, type: "birthday" }] }),
     );
     assert.ok(hasLine(withoutYear, "BDAY;X-APPLE-OMIT-YEAR=1604:1604-05-17"));
   });
@@ -86,7 +86,7 @@ describe("serializeCardV3", () => {
       makePerson({
         importantDates: [
           { date: "2015-06-20", note: null, type: "anniversary" },
-          { date: "1904-02-29", note: "Aunt Eva", type: "nameday" },
+          { date: "1604-02-29", note: "Aunt Eva", type: "nameday" },
         ],
       }),
     );

@@ -24,7 +24,7 @@ function yearOf(value: Date | string): number | null {
   return Number.isFinite(year) ? year : null;
 }
 
-/** True when the calendar date uses the year-less sentinel `1904`. */
+/** True when the calendar date uses `YEARLESS_DATE_SENTINEL`, so it has no year. */
 function isYearlessDate(value: Date | string): boolean {
   return yearOf(value) === YEARLESS_DATE_SENTINEL;
 }

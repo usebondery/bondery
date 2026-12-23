@@ -19,6 +19,8 @@ import {
   thunderbirdCreateCard,
 } from "./dav-write-fixtures.js";
 
+const OMIT_YEAR_DATE_PATTERN = /X-ABDATE;[^\r\n]*X-APPLE-OMIT-YEAR=1604:1604-05-17/u;
+
 const NO_UID_CONFLICT_PATTERN = /no-uid-conflict/u;
 const MISSING_UID_LINE_PATTERN = /^UID:x\r\n/mu;
 const END_VCARD_PATTERN = /\r?\nEND:VCARD/u;
@@ -420,5 +422,36 @@ describe("putting a person card", () => {
         ["edit"],
       );
     });
+  });
+});
+
+describe("a date without a year (ADR 0042)", () => {
+  const dav = useDavHarness();
+
+  it("stores the DAVx5 anniversary without a year and reads it back with the parameter", async () => {
+    const { device } = await dav.setup(["Ada"]);
+    const href = "davx5-anniversary.vcf";
+    const card = setLine(
+      thunderbirdCreateCard("davx5-anniversary"),
+      "item1.X-ABDATE",
+      "item1.X-ABDATE:1604-05-17\r\nitem1.X-ABLabel:_$!<Anniversary>!$_",
+    );
+
+    const response = await put(dav, device, href, card, {
+      "if-none-match": "*",
+      "user-agent": DAVX5_AGENT,
+    });
+
+    assert.equal(response.statusCode, 201);
+    const stored = await cardByHref(device.userId, href);
+    const dates = await prisma.peopleImportantDate.findMany({
+      where: { personId: stored?.personId ?? "" },
+    });
+    assert.deepEqual(
+      dates.map((entry) => [entry.type, entry.date.toISOString().slice(0, 10)]),
+      [["anniversary", "1604-05-17"]],
+    );
+    const { body } = await fetchCard(dav, device, href);
+    assert.match(body, OMIT_YEAR_DATE_PATTERN);
   });
 });

@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { prisma } from "@bondery/db";
+import { replaceImportantDates } from "../../domains/contacts/important-dates.js";
 import { updateContact } from "../../domains/contacts/update-contact.js";
 import { CARDDAV_PROJECTION_VERSION, reconcileAddressBook } from "./reconcile.js";
 import {
@@ -103,5 +104,36 @@ describe("projection version", () => {
     assert.ok((await cardOf(id, gone as string)).deletedAt);
     const book = await prisma.carddavAddressBook.findUniqueOrThrow({ where: { userId: id } });
     assert.equal(book.projectionVersion, CARDDAV_PROJECTION_VERSION);
+  });
+});
+
+describe("a card built while 1604 was a real year", () => {
+  it("changes its ETag on the rebuild, and a correct card does not", async () => {
+    const { ctx, id } = await newUser();
+    const [wrong, correct] = (await addPeople(ctx, 2)) as [string, string];
+    await replaceImportantDates(ctx, wrong, [{ date: "1604-05-17", type: "birthday" }]);
+    await replaceImportantDates(ctx, correct, [{ date: "1990-05-17", type: "birthday" }]);
+    await reconcileAddressBook(id);
+    const correctCard = await cardOf(id, correct);
+    const wrongCard = await cardOf(id, wrong);
+    // The card as version 2 built it: the projection held 1604 as a real year.
+    await prisma.carddavCard.update({
+      data: {
+        etag: '"version-2"',
+        projection: { ...(wrongCard.projection as object), birthday: "1604-05-17" },
+      },
+      where: { id: wrongCard.id },
+    });
+    await prisma.carddavAddressBook.update({
+      data: { projectionVersion: 2 },
+      where: { userId: id },
+    });
+
+    await reconcileAddressBook(id);
+
+    const rebuilt = await cardOf(id, wrong);
+    assert.notEqual(rebuilt.etag, '"version-2"');
+    assert.equal((rebuilt.projection as { birthday: string }).birthday, "--05-17");
+    assert.equal((await cardOf(id, correct)).etag, correctCard.etag);
   });
 });

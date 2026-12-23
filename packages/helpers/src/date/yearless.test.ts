@@ -27,7 +27,7 @@ describe("shiftDateToYear", () => {
 describe("isYearlessDate", () => {
   it("detects the sentinel on a Date and an ISO string", () => {
     assert.equal(isYearlessDate(new Date(YEARLESS_DATE_SENTINEL, 3, 23)), true);
-    assert.equal(isYearlessDate("1904-04-23"), true);
+    assert.equal(isYearlessDate("1604-04-23"), true);
     assert.equal(isYearlessDate(new Date(1990, 3, 23)), false);
     assert.equal(isYearlessDate("1990-04-23"), false);
   });

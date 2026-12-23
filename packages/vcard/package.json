@@ -164,6 +164,14 @@
       "node": "./dist/contact-mapping.test.js",
       "types": "./src/contact-mapping.test.ts"
     },
+    "./date-labels": {
+      "@bondery/source": "./src/date-labels.ts",
+      "development": "./src/date-labels.ts",
+      "default": "./dist/date-labels.js",
+      "import": "./dist/date-labels.js",
+      "node": "./dist/date-labels.js",
+      "types": "./src/date-labels.ts"
+    },
     "./model": {
       "@bondery/source": "./src/model.ts",
       "development": "./src/model.ts",
@@ -357,5 +365,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.1-rc.5"
+  "version": "1.12.1-rc.7"
 }

@@ -9,6 +9,12 @@ import { promisify } from "node:util";
 import { decodeText, detectCharset, encodeText, readTextFile } from "./encoding.mjs";
 import { logicalProperties } from "./verify-structure.mjs";
 
+const YEARLESS_1604_EXTENDED = /^1604-\d{2}-\d{2}$/u;
+const YEARLESS_1604_BASIC = /^1604\d{4}$/u;
+const YEARLESS_DASH_EXTENDED = /^--\d{2}-\d{2}$/u;
+const YEARLESS_DASH_BASIC = /^--\d{4}$/u;
+const DATED_BIRTHDAY = /^(?!1604)\d{4}-\d{2}-\d{2}$/u;
+
 const execFileAsync = promisify(execFile);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SCRIPT = path.join(HERE, "anonymize.mjs");
@@ -501,6 +507,31 @@ describe("anonymize outlook-csv", () => {
       ]) {
         assert.equal(text.includes(leaked), false, `${leaked} survived anonymization`);
       }
+    });
+  });
+});
+
+describe("anonymize vcf dates without a year", () => {
+  it("keeps the 1604 and -- forms with a synthetic month and day", async () => {
+    await withTempDir(async (dir) => {
+      const input = path.join(dir, "source.vcf");
+      const output = path.join(dir, "output.vcf");
+      const sources = ["1604-01-02", "16040102", "--01-02", "--0102", "1970-01-02"];
+      const cards = sources.map(
+        (date) => `BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Real Person\r\nBDAY:${date}\r\nEND:VCARD`,
+      );
+      await writeFile(input, `${cards.join("\r\n")}\r\n`);
+
+      await anonymize("vcf", input, output);
+
+      const values = [...(await readFile(output, "utf8")).matchAll(/^BDAY:(?<date>\S+)/gmu)].map(
+        (match) => match.groups.date,
+      );
+      assert.match(values[0], YEARLESS_1604_EXTENDED);
+      assert.match(values[1], YEARLESS_1604_BASIC);
+      assert.match(values[2], YEARLESS_DASH_EXTENDED);
+      assert.match(values[3], YEARLESS_DASH_BASIC);
+      assert.match(values[4], DATED_BIRTHDAY);
     });
   });
 });

@@ -1,9 +1,10 @@
 import type { PrismaClient } from "@bondery/db";
 import { formatPlaceLabel } from "@bondery/helpers";
-import type {
-  VCardImportCommitResponse,
-  VCardPreparedContact,
-  VCardSourceId,
+import {
+  upgradeLegacyYearlessDate,
+  type VCardImportCommitResponse,
+  type VCardPreparedContact,
+  type VCardSourceId,
 } from "@bondery/schemas";
 import {
   setContactHasAvatarSynced,
@@ -243,7 +244,7 @@ async function writeContacts(
   const dates = await db.peopleImportantDate.createManyAndReturn({
     data: pairs.flatMap(({ contact, personId }) =>
       (contact.importantDates || []).map((event) => ({
-        date: new Date(event.date),
+        date: new Date(upgradeLegacyYearlessDate(event.date)),
         note: event.note,
         notifyDaysBefore: null,
         personId,

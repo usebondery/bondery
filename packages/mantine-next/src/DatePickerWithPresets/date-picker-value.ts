@@ -29,7 +29,7 @@ function toPickerDisplayValue(
  * The day a preset is matched against, as `YYYY-MM-DD`.
  *
  * Presets are built from today, so they carry this year. A year-less stored day carries the
- * sentinel `1904` and would never match. Move it to this year before the comparison, which is the
+ * placeholder year (`YEARLESS_DATE_SENTINEL`) and would never match. Move it to this year before the comparison, which is the
  * same day the calendar shows.
  */
 function toPresetMatchDay(

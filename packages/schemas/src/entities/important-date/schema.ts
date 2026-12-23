@@ -6,6 +6,7 @@ import {
   NOTIFY_DAY_BEFORE,
   NOTIFY_FEW_DAYS_BEFORE,
   NOTIFY_WEEK_BEFORE,
+  upgradeLegacyYearlessDate,
 } from "#constants/index.js";
 import {
   entityAuditSchema,
@@ -39,10 +40,11 @@ const importantDateNotifyDaysSchema: z.ZodType<ImportantDateNotifyDaysBefore> = 
 /** Wire/read shape — DB may return any integer before validation normalizes. */
 const importantDateNotifyDaysWireSchema = z.number().int().nullable();
 
+const IMPORTANT_DATE_DESCRIPTION =
+  "Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.";
+
 const importantDateCoreSchema = z.object({
-  date: isoDateSchema.describe(
-    "Date in `YYYY-MM-DD` form. The year is ignored for yearly repeats.",
-  ),
+  date: isoDateSchema.describe(IMPORTANT_DATE_DESCRIPTION),
   type: importantDateTypeSchema.describe("Kind of important date, such as birthday or anniversary"),
 });
 
@@ -82,6 +84,8 @@ export const importantDateSchema: z.ZodType<ImportantDate> = entityIdentitySchem
 export const importantDateInputSchema: z.ZodType<ImportantDateInputValidated> = z.object({
   id: z.string().optional().describe("Existing date identifier. Omit to create a new date."),
   ...importantDateCoreSchema.shape,
+  // Input only: a response never changes a stored date.
+  date: isoDateSchema.transform(upgradeLegacyYearlessDate).describe(IMPORTANT_DATE_DESCRIPTION),
   note: z
     .string()
     .trim()

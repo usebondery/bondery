@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Adaugă la asistentul tău",
     "ClientsLabel": "Clienți conectați",
     "CopiedButton": "Copiat!",
     "CopyButton": "Copiază",
     "Description": "Conectează Claude, Cursor și alți clienți MCP la contactele tale. Instalează pluginul Bondery în Claude, sau copiază URL-ul MCP sau fragmentul mcp.json în client.",
     "EmptyTitle": "Niciun client conectat deocamdată",
     "GrantedAt": "Conectat {time}",
-    "InstallFromRegistriesTitle": "Instalare din registrele oficiale",
+    "HermesTooltip": "Deschide aplicația desktop Hermes",
     "LearnMoreMcpDocs": "Află mai multe despre conectarea clienților MCP în documentația noastră",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "URL MCP",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Revoci accesul pentru „{name}”?",
     "RevokeTooltip": "Revocă accesul",
     "TileTooltip": "Copiază URL-ul MCP sau gestionează clienții conectați.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Lipește-l în {client} pentru a adăuga Bondery.",
+    "UrlCopiedTitle": "URL-ul MCP a fost copiat",
+    "UrlCopyFailedDescription": "Copiază-l în schimb din câmpul URL MCP.",
+    "UrlCopyFailedTitle": "Nu s-a putut copia adresa URL MCP"
   },
   "ApiKeys": {
     "Cancel": "Anula",

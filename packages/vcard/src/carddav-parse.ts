@@ -5,9 +5,7 @@ import type { DeviceCardPhoto } from "#carddav-parse-values.js";
 import {
   addressType,
   component,
-  dateTypeFromLabel,
   decodePhoto,
-  deviceDate,
   deviceNumber,
   emailType,
   isPreferred,
@@ -23,10 +21,12 @@ import type {
 } from "#carddav-projection.js";
 import { joinHeadline, profilePlatformOfUrl, projectCard } from "#carddav-projection.js";
 import { buildContentLine, normalizeNewlines, splitUnescaped } from "#carddav-text.js";
+import { readDateProperty } from "#contact-dates.js";
+import { APPLE_STANDARD_LABEL_RE, dateTypeFromLabel } from "#date-labels.js";
 import type { VCardProperty } from "#model.js";
 import { getParameter, getParameterValues } from "#parse/property-parsing.js";
 import { parseVCard } from "#parse.js";
-import { APPLE_STANDARD_LABEL_RE, fallbackDisplayName } from "#serialize-v3.js";
+import { fallbackDisplayName } from "#serialize-v3.js";
 
 /** Largest size of the serialized extras of one card, in bytes. */
 const MAX_CARD_EXTRAS_BYTES: number = 64 * 1024;
@@ -259,7 +259,7 @@ function readDates(claims: Claims): CardDavPersonInput["importantDates"] {
     if (entry.name !== "BDAY" && entry.name !== "ANNIVERSARY" && entry.name !== "X-ABDATE") {
       continue;
     }
-    const date = deviceDate(entry);
+    const date = readDateProperty(entry);
     if (!date) {
       continue;
     }

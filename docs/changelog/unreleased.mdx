@@ -9,8 +9,13 @@ last_updated: 2026-12-23
 ### ✨ Added
 
 - MCP: **Add to Gemini** in Settings, on the landing page and in the docs. It opens Gemini with your MCP URL filled in. Self-hosted instances get their own URL. On the landing page it takes the place of OpenClaw.
+- MCP: **Add to ChatGPT**, **Add to Grok** and **Add to Hermes** in Settings. Hermes opens its desktop app with Bondery filled in. ChatGPT and Grok have no such link, so Bondery copies your MCP URL and opens the page where you paste it.
 - MCP: a known assistant can still sign in when its own host is down for up to 6 hours. Before, a short outage there could block the sign-in here.
 - Website: the site now serves the Bondery icon at `/bimi.svg` in the format that mailbox providers need to show a sender's logo next to an email (BIMI). The logo appears in the inbox once the matching DNS record is live. Yahoo Mail and AOL can show it. Gmail also needs a certificate, which we do not have yet.
+
+### Breaking
+
+- API, Self-hosted: an important date without a year now carries the year 1604, not 1904, in the API, the sync protocol and the database. A client that tests for 1904 must test for 1604. A write with 1904 is changed to 1604 until a later release. A database migration moves every stored 1904 date and makes each affected phone reload its data once. Run the migration before the new API starts, as in every deploy. To roll back, move the 1604 dates back to 1904 and make those phones reload again. See `docs/adr/0042-yearless-dates-1604.mdx`.
 
 ### 🐛 Fixed
 
@@ -21,6 +26,7 @@ last_updated: 2026-12-23
 - MCP: older versions of Hermes can now sign in. Their client document names a home page on another domain, and the server no longer treats that as an error.
 - MCP: **Add to Claude** opens the Bondery plugin instead of the connector alone. The plugin also brings the skills.
 - Plugins: the support link in the OpenAI and Claude plugins now opens the contact page instead of the troubleshooting guide.
+- API, Mobile, Webapp: a birthday or anniversary without a year no longer shows the year 1604 or 1904. A contacts app such as DAVx5 could send an anniversary through CardDAV that Bondery read as the year 1604, a `.vcf` import did the same, and a `.vcf` export and the reminder email printed the placeholder year. A `.vcf` import also reads the anniversaries and custom dates that Apple, Google and DAVx5 write as `X-ABDATE`, which it skipped before. CardDAV devices reload the affected cards once.
 
 ### 🔒 Security
 

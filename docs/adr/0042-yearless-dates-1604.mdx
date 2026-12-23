@@ -1,0 +1,81 @@
+---
+title: "ADR 0042: Year 1604 marks a date without a year"
+hidden: true
+last_updated: 2026-12-23
+---
+
+# ADR 0042: Year 1604 marks a date without a year
+
+**Status:** Accepted. Release A is implemented. Release B is open.
+**Date:** 2026-12-23
+
+## Context
+
+An important date can have no year, such as a birthday where only the day is known. The `people_important_dates.date` column is a `DATE`, so it needs a year. Bondery stores year 1904 as the placeholder and names it `YEARLESS_DATE_SENTINEL`.
+
+Contact apps use another placeholder. vCard 3.0 cannot express a date without a year, so clients write year 1604, usually with the parameter `X-APPLE-OMIT-YEAR=1604`:
+
+| Platform                        | Date without a year                            | Evidence                              |
+| ------------------------------- | ---------------------------------------------- | ------------------------------------- |
+| vCard 4.0                       | `--0415`                                       | RFC 6350                              |
+| Apple devices and iCloud        | `1604`, with or without the parameter          | Comment in the Thunderbird source     |
+| DAVx5, vCard 3.0                | `1604`                                         | `ContactWriter.kt`                    |
+| Thunderbird, vCard 3.0          | `1604`                                         | `CardDAVDirectory.sys.mjs`            |
+| sabre/vobject, used by Nextcloud | `1604`                                        | `VCardConverter.php`                  |
+| Android contacts database (AOSP) | `--04-15`                                     | `CommonDateUtils.java`                |
+| Google People API               | year `0`                                       | People API reference                  |
+| Samsung Contacts                | Not verified. The source is closed.            | None                                  |
+
+Two placeholders caused these faults:
+
+1. **A CardDAV anniversary shows year 1604.** DAVx5 copies an anniversary into an `X-ABDATE` line and loses the parameter. The device reader (`deviceDate`) trusts only the parameter, so it stores 1604 as a real year.
+2. **A `.vcf` import shows year 1604.** The file reader (`normalizeVCardDate`) never reads the parameter.
+3. **A `.vcf` export shows year 1904.** `formatVCardDate` writes the placeholder as a real year.
+
+## Decision
+
+1. **Year 1604 means "no year" in the database, the API, the sync protocol and every client.** One constant holds it: `YEARLESS_DATE_SENTINEL` in `@bondery/schemas`. No other file declares the year.
+2. **A bare 1604 has no year.** The parameter is not required, because DAVx5 loses it and Apple omits it. A reader also accepts `--MM-DD`, `--MMDD`, and any year that `X-APPLE-OMIT-YEAR` names.
+3. **One function reads a vCard date.** The CardDAV reader and the file reader both call it, and both read `X-ABDATE` with its label.
+4. **The database format stays a `DATE` with a placeholder.** 1604 is a leap year, so 29 February stays valid.
+5. **Year 1904 becomes a real year, after a transition.** Before the migration every stored 1904 is a placeholder, because no client could store it as anything else. During the transition the API changes an incoming 1904 to 1604, because an old mobile build still sends it. A Bondery ZIP export names its placeholder year in the manifest field `yearlessDateYear`. An archive without the field is older, so its 1904 has no year. The product version does not decide this.
+6. **A vCard never leaks the placeholder as a real year.** vCard 3.0 gets 1604 with the parameter. vCard 4.0 gets `--MMDD`.
+
+## Build plan
+
+Release A holds tasks 1 to 8. The migration runs before the new API starts, as in every deploy. Release B holds task 9.
+
+| #   | Task                                                                                                                                                                                                                                                             | Depends on | Acceptance check                                                                                                                   |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Constant.** Set `YEARLESS_DATE_SENTINEL` to 1604. Add `LEGACY_YEARLESS_DATE_SENTINEL` (1904) for the transition. Delete the copies in `packages/vcard` (`contact-dates.ts`, `carddav-projection.ts`, `serialize-v3.ts`) and in mobile `importantDateUtils.ts`. | none       | A search for `1904` finds only the legacy constant, its uses and its tests.                                                         |
+| 2   | **vCard reader.** One date reader for `deviceDate` and `extractImportantDates`. `parseDateValue` passes the parameter through.                                                                                                                                      | 1          | Tests cover birthday, anniversary and custom date, with and without the parameter, plus 29 February. A real year does not change. |
+| 3   | **File export.** `formatVCardDate` writes `--MMDD` for a date without a year. The file is vCard 4.0.                                                                                                                                                              | 1          | Export, then import, keeps the date without a year.                                                                                |
+| 4   | **API input.** The shared important-date input schema changes 1904 to 1604. It covers REST, MCP and chat tools. State the 1604 rule in the field description, then regenerate the OpenAPI file.                                                                       | 1          | A `PUT` with `1904-04-23` answers and stores `1604-04-23`. `pnpm run check:openapi` passes.                                        |
+| 5   | **Bondery ZIP import.** The export writes `yearlessDateYear: 1604` in the manifest. The import changes 1904 to 1604 only when the manifest has no such field.                                                                                                      | 1          | An archive without the field imports without a year, whatever its version. An archive with the field keeps a real 1904.            |
+| 6   | **Migration.** Move every 1904 row to 1604 in SQL. In the same file, raise `bootstrap_floor` once for the affected users, as `20261127130000_add_sync_bootstrap_floor` does. Plain SQL writes no `sync_change_log` row, so phones need the new bootstrap.              | 1          | No 1904 row remains. A second run changes nothing. 29 February survives. A phone bootstraps once.                                  |
+| 7   | **CardDAV cards.** Raise `CARDDAV_PROJECTION_VERSION` from 2 to 3. A correct card keeps its content, because the projection holds `--MM-DD`. Only a card with a bare 1604 changes.                                                                                   | 2, 6       | A rebuild changes the ETag of a wrong card only. A `PUT` of the DAVx5 anniversary card reads back with the parameter.             |
+| 8   | **Clients and text.** Mobile imports the shared constant and shows 1604 and 1904 without a year. Update the webapp and picker tests, the `packages/vcard` README, `bondery-ux` `date-inputs.md`, and the changelog.                                                  | 1          | Webapp, picker and mobile show "23 April" for `1604-04-23`. `pnpm run check:changed` passes.                                       |
+| 9   | **Release B.** Delete the legacy constant, the API mapping and the mobile fallback. Keep the ZIP rule, which tests for the manifest field, because old archives do not expire.                                                                                                                            | release A  | A birthday in 1904 can be stored and shown.                                                                                        |
+
+The Samsung fixture (`packages/tests/sample-data/samsung/contacts.vcf`) already holds four birthdays with a bare `BDAY:1604-MM-DD`. `anonymize.mjs` replaces every `BDAY` with a base birthday, so task 2 must also make it keep a source date without a year.
+
+## Consequences
+
+- Rows that hold a wrong 1604 today become correct when task 1 ships. They need no repair script.
+- Every API consumer that tests for year 1904 breaks. The value was never in the public docs. The changelog must name the change.
+- An old mobile build shows year 1604 until the user updates. Mobile is in TestFlight and Play internal testing only, so few users see it.
+- During the transition nobody can store a real 1904 date. That is the behavior today.
+- A real date in 1604 cannot be stored. No living contact has one.
+- A rollback of release A needs the reverse update, 1604 to 1904, and a second bootstrap. The reverse is safe only before release B.
+
+## Alternatives
+
+- **Keep 1904 and convert at each boundary.** Rejected. It is the smaller change, but each new reader and writer must remember the conversion, and two of them did not.
+- **A nullable year, or month and day columns.** Rejected. It removes the placeholder, but it changes the public date format, the sync row and every client. Every vCard 3.0 boundary would still need 1604.
+- **Year 0, as in the Google API.** Rejected. A Postgres `DATE` has no year 0.
+- **Detect DAVx5 by its user agent.** Rejected. It does not help files, iCloud or other clients.
+
+## Flip conditions
+
+- **The mobile app reaches the public stores before release A:** ship a mobile build that reads both years first, then run the migration.
+- **A client uses another placeholder year without the parameter:** add the year to the shared reader, not to the database.

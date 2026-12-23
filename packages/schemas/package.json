@@ -1649,5 +1649,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.1-rc.5"
+  "version": "1.12.1-rc.7"
 }

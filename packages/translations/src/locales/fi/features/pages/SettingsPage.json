@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Lisää avustajaasi",
     "ClientsLabel": "Yhdistetyt asiakkaat",
     "CopiedButton": "Kopioitu!",
     "CopyButton": "Kopioi",
     "Description": "Yhdistä Claude, Cursor ja muut MCP-asiakkaat yhteystietoihisi. Asenna Bondery-lisäosa Claudeen, tai kopioi MCP-URL tai mcp.json-katkelma asiakkaaseen.",
     "EmptyTitle": "Yhtään asiakasta ei ole vielä yhdistetty",
     "GrantedAt": "Yhdistetty {time}",
-    "InstallFromRegistriesTitle": "Asenna virallisista rekistereistä",
+    "HermesTooltip": "Avaa Hermes-työpöytäsovelluksen",
     "LearnMoreMcpDocs": "Lue lisää MCP-asiakkaiden yhdistämisestä dokumentaatiossamme",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP-URL",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Perutaanko \"{name}\" käyttöoikeus?",
     "RevokeTooltip": "Peru käyttöoikeus",
     "TileTooltip": "Kopioi MCP-URL tai hallitse yhdistettyjä asiakkaita.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Liitä se palveluun {client}, niin voit lisätä Bonderyn.",
+    "UrlCopiedTitle": "MCP-URL kopioitu",
+    "UrlCopyFailedDescription": "Kopioi se sen sijaan kentästä MCP-URL.",
+    "UrlCopyFailedTitle": "MCP-URL-osoitetta ei voitu kopioida"
   },
   "ApiKeys": {
     "Cancel": "Peruuta",

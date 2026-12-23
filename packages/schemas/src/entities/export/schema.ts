@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { YEARLESS_DATE_SENTINEL } from "#constants/index.js";
 import { createdAtSchema, nullableDateTimeSchema } from "#entities/_shared/schema.js";
 import type {
   BonderyExportDataSchemaType,
@@ -220,6 +221,8 @@ export const exportManifestSchema: z.ZodType<ExportManifest> = z.object({
   format: bonderyExportFormatSchema,
   includedTypes: z.array(bonderyExportDataSchemaTypeSchema),
   schemaType: z.literal("Manifest"),
+  // Absent in older archives, which wrote 1904 for a date without a year.
+  yearlessDateYear: z.literal(YEARLESS_DATE_SENTINEL).optional(),
 });
 
 export const exportPersonRecordSchema: z.ZodType<ExportPersonRecord> = z.object({
