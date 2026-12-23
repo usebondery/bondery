@@ -3,7 +3,7 @@
  * Generates vCard 4.0 formatted files from contact data
  */
 
-import type { Contact } from "@bondery/schemas";
+import { type Contact, YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
 import { attachMedia, contactToVCard, serializeVCard } from "@bondery/vcard";
 
 const D_D_D_PATTERN = /^(?<group1>\d{4})-(?<group2>\d{2})-(?<group3>\d{2})$/u;
@@ -21,7 +21,17 @@ type VCardExportExtras = {
   photoJpeg?: Buffer | null;
 };
 
+/**
+ * A vCard 4.0 date. A date without a year is `--MMDD`, so the placeholder year never leaves
+ * Bondery as a real year (ADR 0042).
+ */
 function formatVCardDate(dateString: string | null | undefined): string | null {
+  const basic = toBasicDate(dateString);
+  const placeholder = String(YEARLESS_DATE_SENTINEL);
+  return basic?.startsWith(placeholder) ? `--${basic.slice(placeholder.length)}` : basic;
+}
+
+function toBasicDate(dateString: string | null | undefined): string | null {
   if (!dateString) {
     return null;
   }

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
 import type { CardDavPersonInput, CardExtras } from "#carddav-projection.js";
 
 const RANDOM_BYTES = 6;
@@ -76,7 +77,7 @@ function socialHandle(random: () => number, platform: string): string {
 }
 
 function isoDate(random: () => number): string {
-  const year = random() < 0.3 ? 1904 : 1940 + Math.floor(random() * 80);
+  const year = random() < 0.3 ? YEARLESS_DATE_SENTINEL : 1940 + Math.floor(random() * 80);
   const month = String(1 + Math.floor(random() * 12)).padStart(2, "0");
   const day = String(1 + Math.floor(random() * 28)).padStart(2, "0");
   return `${year}-${month}-${day}`;

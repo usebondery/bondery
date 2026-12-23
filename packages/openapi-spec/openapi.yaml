@@ -351,7 +351,7 @@ components:
               date:
                 type: string
                 pattern: ^\d{4}-\d{2}-\d{2}$
-                description: Date in `YYYY-MM-DD` form. The year is ignored for yearly repeats.
+                description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
               type:
                 type: string
                 enum:
@@ -5154,7 +5154,7 @@ paths:
                             date:
                               type: string
                               pattern: ^\d{4}-\d{2}-\d{2}$
-                              description: Date in `YYYY-MM-DD` form. The year is ignored for yearly repeats.
+                              description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                             type:
                               type: string
                               enum:
@@ -8865,7 +8865,7 @@ paths:
                         date:
                           type: string
                           pattern: ^\d{4}-\d{2}-\d{2}$
-                          description: Date in `YYYY-MM-DD` form. The year is ignored for yearly repeats.
+                          description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                         type:
                           type: string
                           enum:
@@ -9064,9 +9064,9 @@ paths:
                         description: Existing date identifier. Omit to create a new date.
                         type: string
                       date:
+                        description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                         type: string
                         pattern: ^\d{4}-\d{2}-\d{2}$
-                        description: Date in `YYYY-MM-DD` form. The year is ignored for yearly repeats.
                       type:
                         type: string
                         enum:
@@ -9162,7 +9162,7 @@ paths:
                         date:
                           type: string
                           pattern: ^\d{4}-\d{2}-\d{2}$
-                          description: Date in `YYYY-MM-DD` form. The year is ignored for yearly repeats.
+                          description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                         type:
                           type: string
                           enum:
@@ -29057,9 +29057,9 @@ paths:
                                       description: Existing date identifier. Omit to create a new date.
                                       type: string
                                     date:
+                                      description: Date in `YYYY-MM-DD` form. Year 1604 means the date has no year. Yearly repeats ignore the year.
                                       type: string
                                       pattern: ^\d{4}-\d{2}-\d{2}$
-                                      description: Date in `YYYY-MM-DD` form. The year is ignored for yearly repeats.
                                     type:
                                       type: string
                                       enum:

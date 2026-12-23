@@ -107,6 +107,7 @@
     "predev": "cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons",
     "predev:tunnel": "cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons",
     "test:api": "tsx --test src/lib/api/*.test.ts",
+    "test:contacts": "tsx --test src/features/contacts/*.test.ts",
     "test:auth": "tsx --test src/lib/auth/*.test.ts",
     "test:navigation": "tsx --test src/lib/navigation/*.test.ts",
     "test:sync": "tsx --test src/lib/sync/**/*.test.ts"

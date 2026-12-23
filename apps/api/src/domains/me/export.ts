@@ -14,6 +14,7 @@ import {
   type ExportRelationshipRecord,
   type ExportSummary,
   type ExportTagRecord,
+  YEARLESS_DATE_SENTINEL,
 } from "@bondery/schemas";
 import AdmZip from "adm-zip";
 import { internal } from "../../lib/platform/errors/http-errors.js";
@@ -287,6 +288,7 @@ export async function generateExportZip(
       format: BONDERY_EXPORT_FORMAT,
       includedTypes: [...BONDERY_EXPORT_DATA_SCHEMA_TYPES],
       schemaType: "Manifest",
+      yearlessDateYear: YEARLESS_DATE_SENTINEL,
     };
 
     const zip = new AdmZip();
