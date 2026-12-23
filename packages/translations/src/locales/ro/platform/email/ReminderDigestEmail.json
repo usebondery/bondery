@@ -7,16 +7,12 @@
     "nameday": "Onomastică",
     "other": "Dată importantă"
   },
-  "dayFew": "{{count}} zile",
-  "dayMany": "{{count}} zile",
-  "dayOne": "1 zi",
   "description": "Pentru {{headingDate}}. Deschide o persoană ca să vezi detalii sau trimite un mesaj.",
-  "headingFew": "{{count}} mementouri în curând",
-  "headingMany": "{{count}} mementouri în curând",
-  "headingOne": "1 memento în curând",
-  "preview": "{{firstTypeLabel}} lui {{firstPersonName}} peste {{firstRemainingLabel}}",
-  "previewMore": "{{firstTypeLabel}} lui {{firstPersonName}} peste {{firstRemainingLabel}} și încă {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} peste {{remainingLabel}}, pe {{dateLabel}}.",
+  "headingMany": "Mementouri apropiate: {{count}}",
+  "headingOne": "1 memento apropiat",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Mementouri Bondery pentru {{targetDate}}",
   "whyReceiving": "Primești acest e-mail pentru că ai activat mementouri pentru aceste date."
 }

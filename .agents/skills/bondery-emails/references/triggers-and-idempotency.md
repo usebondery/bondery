@@ -4,7 +4,7 @@
 
 | Email           | Trigger                                       | Path                                                                 |
 | --------------- | --------------------------------------------- | -------------------------------------------------------------------- |
-| Reminder digest | pg-boss `reminder-digest-hourly`              | `services/notifications/reminder-dispatch.ts` → `reminder-digest.ts` |
+| Reminder digest | pg-boss `reminder-digest-user`                | `services/notifications/reminder-dispatch.ts` → `reminder-digest.ts` |
 | Trial ending    | Stripe `customer.subscription.trial_will_end` | `webhook-handlers/trial-ending.ts` → `sendTrialEndingEmail`          |
 | Account deleted | User teardown                                 | `lib/auth/teardown-user.ts` → `sendAccountDeletedEmail`              |
 | Share contact   | User API                                      | `domains/contacts/share.ts`                                          |
@@ -24,10 +24,12 @@ Stripe may retry webhooks. Pattern:
 
 ### Reminder digest
 
-- **Per-user per-date dedup:** `reminder_dispatch_log` table
-- Job writes log after dispatch; unique constraint prevents double-send
-- **Partial failure:** `sendReminderDigest` returns `failedUsers` / `failures` array — continues batch on per-recipient errors
-- **Locale:** preloads `ReminderDigestEmail` namespace for all supported locales once per job run
+- **Per-occurrence dedup:** `reminder_sent_occurrences`, unique on user, person, date type, and occurrence date
+- The job writes the rows after a successful send. A failed send writes nothing and throws, and pg-boss retries
+- A crash between the send and the write can repeat an email. The `Message-ID` is the same for the same occurrences
+- One failed user does not affect another: each user has one job
+
+See [reminder-jobs.md](./reminder-jobs.md).
 
 ### Account deleted
 

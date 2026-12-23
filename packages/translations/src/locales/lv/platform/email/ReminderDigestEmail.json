@@ -1,22 +1,18 @@
 {
   "cta": "Atvērt atgādinājumus",
   "dateTypes": {
-    "anniversary": "gadadiena",
+    "anniversary": "Gadadiena",
     "birthday": "Dzimšanas diena",
     "graduation": "Izlaidums",
     "nameday": "Vārda diena",
     "other": "Svarīgs datums"
   },
-  "dayFew": "{{count}} dienas",
-  "dayMany": "{{count}} dienas",
-  "dayOne": "1 diena",
-  "description": "Par {{headingDate}}. Atvērt personu, lai skatītu detalizētu informāciju vai nosūtītu piezīmi.",
-  "headingFew": "Tuvojas {{count}} atgādinājumi",
-  "headingMany": "Tuvojas {{count}} atgādinājumi",
-  "headingOne": "Tuvojas 1 atgādinājums",
-  "preview": "{{firstPersonName}} {{firstTypeLabel}} {{firstRemainingLabel}}",
-  "previewMore": "{{firstPersonName}} {{firstTypeLabel}} {{firstRemainingLabel}} un vēl {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} notiks {{remainingLabel}} {{dateLabel}}.",
+  "description": "Par {{headingDate}}. Atver personu, lai skatītu informāciju vai nosūtītu ziņu.",
+  "headingMany": "Gaidāmie atgādinājumi: {{count}}",
+  "headingOne": "1 gaidāms atgādinājums",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Bondery atgādinājumi par {{targetDate}}",
-  "whyReceiving": "Tu to saņēmāt, jo ieslēdzāt atgādinājumus šiem datumiem."
+  "whyReceiving": "Tu saņem šo e-pastu, jo šiem datumiem ir ieslēgti atgādinājumi."
 }

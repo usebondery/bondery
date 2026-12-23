@@ -193,7 +193,6 @@ export async function applyParsedImport(
       id: remapImportId({ sourceId: item.id, table: "people_important_dates", userId }),
       note: item.note,
       notifyDaysBefore: item.notifyDaysBefore,
-      notifyOn: asDateOrNull(item.notifyOn),
       personId: remapPersonId(person.id),
       type: item.type,
       updatedAt: asDate(item.updatedAt),

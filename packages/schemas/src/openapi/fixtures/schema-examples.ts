@@ -331,6 +331,7 @@ export const EXAMPLE_UPCOMING_REMINDERS_RESPONSE = {
       importantDate: EXAMPLE_IMPORTANT_DATE,
       notificationSent: false,
       notificationSentAt: null,
+      occurrenceDate: "2026-12-10",
       person: EXAMPLE_CONTACT_PREVIEW,
     },
   ],

@@ -54,7 +54,7 @@ export function registerImportantDateMcpTools(
     {
       ...mcpToolMeta("get", "Get upcoming reminders"),
       description:
-        "Get upcoming important-date reminders with notifications configured (next month; at most 25).",
+        "Get upcoming important-date reminders with notifications configured (next month; at most 25). occurrenceDate is the day of the next event; importantDate.date keeps the original year.",
       inputSchema: getUpcomingRemindersInputSchema,
       outputSchema: upcomingRemindersResponseSchema,
     },

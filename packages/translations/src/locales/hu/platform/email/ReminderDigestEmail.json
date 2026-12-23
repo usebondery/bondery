@@ -3,20 +3,16 @@
   "dateTypes": {
     "anniversary": "Évforduló",
     "birthday": "Születésnap",
-    "graduation": "Érettségi / diploma",
+    "graduation": "Diplomaosztó",
     "nameday": "Névnap",
     "other": "Fontos dátum"
   },
-  "dayFew": "{{count}} nap",
-  "dayMany": "{{count}} nap",
-  "dayOne": "1 nap",
   "description": "{{headingDate}} napra. Nyisd meg a személyt a részletekért vagy üzenet küldéséhez.",
-  "headingFew": "{{count}} közelgő emlékeztető",
   "headingMany": "{{count}} közelgő emlékeztető",
   "headingOne": "1 közelgő emlékeztető",
-  "preview": "{{firstPersonName}} – {{firstTypeLabel}} {{firstRemainingLabel}} múlva",
-  "previewMore": "{{firstPersonName}} – {{firstTypeLabel}} {{firstRemainingLabel}} múlva, és még {{remainingCount}}",
-  "reminderLine": "{{emoji}} {{typeLabel}} {{remainingLabel}} múlva esedékes ({{dateLabel}}).",
+  "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
+  "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
+  "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Bondery emlékeztetők – {{targetDate}}",
   "whyReceiving": "Azért kapod, mert bekapcsoltad az emlékeztetőket ezekhez a dátumokhoz."
 }

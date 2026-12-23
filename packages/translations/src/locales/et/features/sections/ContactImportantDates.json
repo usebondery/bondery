@@ -24,7 +24,7 @@
     "birthday": "Sünnipäev",
     "graduation": "Lõpetamine",
     "nameday": "Nimipäev",
-    "other": "Other"
+    "other": "Muu"
   },
   "UniqueTypeError": "Lisada saab ainult ühe {type}.",
   "UpdateError": "Oluliste kuupäevade uuendamine ei õnnestunud",

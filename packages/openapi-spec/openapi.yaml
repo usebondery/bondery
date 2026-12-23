@@ -373,7 +373,8 @@ components:
                 maximum: 9007199254740991
               notifyOn:
                 nullable: true
-                description: Computed date on which the reminder fires
+                description: Day on which the reminder for the next occurrence opens, computed at read time in the user's time zone.
+                  Null when notifyDaysBefore is null
                 type: string
               createdAt:
                 type: string
@@ -5126,6 +5127,7 @@ paths:
                       userId: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
                     notificationSent: false
                     notificationSentAt: null
+                    occurrenceDate: 2026-12-10
                     person:
                       avatar: null
                       firstName: Ada
@@ -5176,7 +5178,8 @@ paths:
                               maximum: 9007199254740991
                             notifyOn:
                               nullable: true
-                              description: Computed date on which the reminder fires
+                              description: Day on which the reminder for the next occurrence opens, computed at read time in the user's time zone.
+                                Null when notifyDaysBefore is null
                               type: string
                             createdAt:
                               type: string
@@ -5207,6 +5210,10 @@ paths:
                           description: Time the reminder email was sent
                           type: string
                           pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$
+                        occurrenceDate:
+                          type: string
+                          description: "Next day on which this date occurs, on or after today in the user's time zone (YYYY-MM-DD). Show this day:
+                            importantDate.date keeps the original year"
                         person:
                           type: object
                           properties:
@@ -5235,6 +5242,7 @@ paths:
                         - importantDate
                         - notificationSent
                         - notificationSentAt
+                        - occurrenceDate
                         - person
                       additionalProperties: false
                     description: Upcoming important-date reminders
@@ -8887,7 +8895,8 @@ paths:
                           maximum: 9007199254740991
                         notifyOn:
                           nullable: true
-                          description: Computed date on which the reminder fires
+                          description: Day on which the reminder for the next occurrence opens, computed at read time in the user's time zone.
+                            Null when notifyDaysBefore is null
                           type: string
                         createdAt:
                           type: string
@@ -9184,7 +9193,8 @@ paths:
                           maximum: 9007199254740991
                         notifyOn:
                           nullable: true
-                          description: Computed date on which the reminder fires
+                          description: Day on which the reminder for the next occurrence opens, computed at read time in the user's time zone.
+                            Null when notifyDaysBefore is null
                           type: string
                         createdAt:
                           type: string

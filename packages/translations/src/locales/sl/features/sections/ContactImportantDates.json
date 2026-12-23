@@ -20,11 +20,11 @@
   "TypeDisabledNamedateHint": "{firstName} už má meniny",
   "TypePlaceholder": "Izberi typ",
   "Types": {
-    "anniversary": "Výročie",
-    "birthday": "Narodeniny",
-    "graduation": "Promócia",
-    "nameday": "Meniny",
-    "other": "Iné"
+    "anniversary": "Obletnica",
+    "birthday": "Rojstni dan",
+    "graduation": "Zaključek šolanja",
+    "nameday": "God",
+    "other": "Drugo"
   },
   "UniqueTypeError": "Možno pridat len jeden typ {type}.",
   "UpdateError": "Doležité dátumy ni bilo mogoče posodobiti",
