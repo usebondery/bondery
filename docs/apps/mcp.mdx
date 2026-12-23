@@ -37,7 +37,7 @@ The assistant cannot dump your full address book, merge duplicates, import Linke
 
 <a id="how-to-connect" />
 
-Claude installs from its directory, so [skip to Claude](#claude). Gemini opens with the URL filled in, so [skip to Gemini](#gemini). For any other assistant, copy the URL from Bondery, then add it to the assistant.
+Claude installs from its directory, so [skip to Claude](#claude). Gemini opens with the URL filled in, so [skip to Gemini](#gemini). [Hermes](#hermes) does the same in its desktop app. For [ChatGPT and Grok](#chatgpt-and-grok), Bondery copies the URL and opens the right page. For any other assistant, copy the URL from Bondery, then add it to the assistant.
 
 ### Copy your MCP URL
 
@@ -129,6 +129,43 @@ You connect once on the web. After that, Bondery also works in the Gemini mobile
 Google sets a few limits. Gemini history must be on, and custom connectors work in English only.
 
 On a self-hosted instance, use the button in your own Settings. It carries your MCP URL. Gemini must be able to reach that URL from the internet.
+
+### ChatGPT and Grok
+
+ChatGPT and Grok cannot open with the form filled in, so you paste the URL once.
+
+<Steps>
+<Step>
+
+Select **Add to ChatGPT** or **Add to Grok** in **Settings → AI assistants**. Bondery copies your MCP URL and opens the page where you add it.
+
+</Step>
+<Step>
+
+Add a custom MCP server in ChatGPT, or a custom connector in Grok. Paste the URL. You do not need a client ID or a secret.
+
+</Step>
+<Step>
+
+Sign in to Bondery in the browser window. Approve **Read only** or **Full access**.
+
+</Step>
+</Steps>
+
+Some plans do not include custom servers. On a work account, an admin may have to allow them first.
+
+### Hermes
+
+Select **Add to Hermes** in **Settings → AI assistants**. The Hermes desktop app opens and shows the Bondery server. Confirm it, then sign in to Bondery in the browser. If nothing opens, install the desktop app first.
+
+Without the desktop app, add the server to your Hermes config:
+
+```yaml
+mcp_servers:
+  bondery:
+    url: https://api.usebondery.com/mcp
+    auth: oauth
+```
 
 ### Cursor
 

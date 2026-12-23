@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, type ButtonProps } from "@mantine/core";
-import type { ReactElement, ReactNode } from "react";
+import type { MouseEventHandler, ReactElement, ReactNode } from "react";
 import Link, { type AppHref } from "#nextjs/nextLink.js";
 
 export type ButtonLinkProps = Omit<ButtonProps, "component" | "href" | "children"> & {
@@ -11,6 +11,8 @@ export type ButtonLinkProps = Omit<ButtonProps, "component" | "href" | "children
   rel?: string;
   scroll?: boolean;
   className?: string;
+  /** Runs before the link opens. */
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 
 /**
@@ -26,13 +28,14 @@ export function ButtonLink({
   rel,
   scroll,
   className,
+  onClick,
   ...buttonProps
 }: ButtonLinkProps): ReactElement {
   return (
     <Button
       className={className}
       renderRoot={(props) => (
-        <Link href={href} rel={rel} scroll={scroll} target={target} {...props} />
+        <Link href={href} rel={rel} scroll={scroll} target={target} {...props} onClick={onClick} />
       )}
       {...buttonProps}
     >

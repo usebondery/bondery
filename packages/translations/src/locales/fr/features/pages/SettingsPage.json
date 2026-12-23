@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Ajouter à votre assistant",
     "ClientsLabel": "Connected clients",
     "CopiedButton": "Copié !",
     "CopyButton": "Copier",
     "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Connected {time}",
-    "InstallFromRegistriesTitle": "Installer à partir des registres officiels",
+    "HermesTooltip": "Ouvre l'application de bureau Hermes",
     "LearnMoreMcpDocs": "Learn more about connecting MCP clients in our docs",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Revoke access for \"{name}\"?",
     "RevokeTooltip": "Revoke access",
     "TileTooltip": "Copy the MCP URL or manage connected clients.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Collez-la dans {client} pour ajouter Bondery.",
+    "UrlCopiedTitle": "URL MCP copiée",
+    "UrlCopyFailedDescription": "Copiez-la plutôt depuis le champ MCP URL.",
+    "UrlCopyFailedTitle": "Impossible de copier l'URL MCP"
   },
   "ApiKeys": {
     "Cancel": "Annuler",

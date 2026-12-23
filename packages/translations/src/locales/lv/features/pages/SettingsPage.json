@@ -1,14 +1,18 @@
 {
   "AiAssistants": {
+    "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGeminiButton": "Add to Gemini",
+    "AddToGrokButton": "Add to Grok",
+    "AddToHermesButton": "Add to Hermes",
+    "AssistantLinksTitle": "Pievieno savam asistentam",
     "ClientsLabel": "Pievienotie klienti",
     "CopiedButton": "Kopēts!",
     "CopyButton": "Kopēt",
     "Description": "Savieno Claude, Cursor un citus MCP klientus ar saviem kontaktiem. Instalē Bondery spraudni Claude vai kopē MCP URL vai mcp.json fragmentu klientā.",
     "EmptyTitle": "Vēl nav pievienots neviens klients",
     "GrantedAt": "Savienots {time}",
-    "InstallFromRegistriesTitle": "Instalēt no oficiālajiem reģistriem",
+    "HermesTooltip": "Atver Hermes datora lietotni",
     "LearnMoreMcpDocs": "Uzzini vairāk par MCP klientu savienošanu mūsu dokumentos",
     "McpJsonLabel": "mcp.json",
     "McpUrlLabel": "MCP URL",
@@ -23,7 +27,11 @@
     "RevokeTitle": "Vai atsaukt piekļuvi \"{name}\"?",
     "RevokeTooltip": "Atsaukt piekļuvi",
     "TileTooltip": "Kopē MCP URL vai pārvaldi pievienotos klientus.",
-    "Title": "MCP"
+    "Title": "MCP",
+    "UrlCopiedDescription": "Ielīmē to {client}, lai pievienotu Bondery.",
+    "UrlCopiedTitle": "MCP URL kopēts",
+    "UrlCopyFailedDescription": "Tā vietā kopē to no lauka MCP URL.",
+    "UrlCopyFailedTitle": "Neizdevās kopēt MCP URL"
   },
   "ApiKeys": {
     "Cancel": "Atcelt",
