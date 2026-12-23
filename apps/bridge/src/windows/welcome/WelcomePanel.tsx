@@ -1,4 +1,4 @@
-import { Button, Stack, Text, TextInput, Title } from "@mantine/core";
+import { Button, List, Stack, Text, TextInput, Title } from "@mantine/core";
 import { useState } from "react";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import type { WelcomeView } from "../../lib/ipc";
@@ -10,7 +10,9 @@ const DEFAULT_SERVER = "https://usebondery.com";
 interface WelcomePanelProps {
   copied: boolean;
   onCancel: () => void;
+  onContinueWithoutMove: () => void;
   onCopyLink: () => void;
+  onOpenApplications: () => void;
   onOpenBrowser: () => void;
   onSignIn: (address: string | null) => void;
   onTryAgain: () => void;
@@ -27,9 +29,12 @@ function WelcomePanel({
   onCopyLink,
   onTryAgain,
   onUpdate,
+  onOpenApplications,
+  onContinueWithoutMove,
 }: WelcomePanelProps) {
   const t = useBridgeTranslations();
-  const phase = view?.phase ?? "idle";
+  const showMove = view?.showMoveStep === true;
+  const phase = showMove ? "move" : (view?.phase ?? "idle");
   const headingRef = useFocusOnOpen<HTMLHeadingElement>(phase);
   const [custom, setCustom] = useState(false);
   const [preferDefault, setPreferDefault] = useState(false);
@@ -39,9 +44,15 @@ function WelcomePanel({
   return (
     <Stack gap="md" p="lg">
       <Title order={1} ref={headingRef} tabIndex={-1}>
-        {t("Welcome.Title")}
+        {showMove ? t("Welcome.MoveTitle") : t("Welcome.Title")}
       </Title>
-      {phase === "idle" ? (
+      {showMove ? (
+        <MoveBody
+          onContinueWithoutMove={onContinueWithoutMove}
+          onOpenApplications={onOpenApplications}
+        />
+      ) : null}
+      {!showMove && phase === "idle" ? (
         <IdleBody
           address={address}
           custom={custom}
@@ -53,7 +64,7 @@ function WelcomePanel({
           preferDefault={preferDefault}
         />
       ) : null}
-      {phase === "checking" ? (
+      {!showMove && phase === "checking" ? (
         <Stack gap="sm">
           <Text aria-live="polite" role="status">
             {t("Welcome.Checking", { host })}
@@ -63,7 +74,7 @@ function WelcomePanel({
           </Button>
         </Stack>
       ) : null}
-      {phase === "waiting" ? (
+      {!showMove && phase === "waiting" ? (
         <Stack gap="sm">
           <Text aria-live="polite" role="status">
             {t("Welcome.WaitingBody", { host })}
@@ -82,7 +93,7 @@ function WelcomePanel({
           </Button>
         </Stack>
       ) : null}
-      {phase === "error" ? (
+      {!showMove && phase === "error" ? (
         <Stack gap="sm">
           <Text aria-live="polite" role="status">
             {welcomeError(t, view?.errorCode ?? null, host)}
@@ -94,6 +105,31 @@ function WelcomePanel({
           )}
         </Stack>
       ) : null}
+    </Stack>
+  );
+}
+
+function MoveBody({
+  onOpenApplications,
+  onContinueWithoutMove,
+}: {
+  onOpenApplications: () => void;
+  onContinueWithoutMove: () => void;
+}) {
+  const t = useBridgeTranslations();
+  return (
+    <Stack gap="sm">
+      <Text>{t("Welcome.MoveWhy")}</Text>
+      <List type="ordered">
+        <List.Item>{t("Welcome.MoveStepQuit")}</List.Item>
+        <List.Item>{t("Welcome.MoveStepDrag")}</List.Item>
+        <List.Item>{t("Welcome.MoveStepOpen")}</List.Item>
+      </List>
+      <Button onClick={() => onOpenApplications()}>{t("Welcome.MoveOpen")}</Button>
+      <Text size="sm">{t("Welcome.MoveOpenHelp")}</Text>
+      <Button onClick={() => onContinueWithoutMove()} variant="subtle">
+        {t("Welcome.MoveContinue")}
+      </Button>
     </Stack>
   );
 }

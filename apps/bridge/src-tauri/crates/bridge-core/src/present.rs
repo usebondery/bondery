@@ -9,9 +9,9 @@ use crate::error::Error;
 use crate::i18n::{normalize_locale, translate};
 use crate::settings::DEFAULT_SERVER;
 use crate::shell::{
-    build_menu, commit_notice, format_clock, local_day, plan_notice, reconcile, status_line,
-    tooltip, weekday_label, MenuContext, MenuItem, MenuPlatform, NoticeInput, NoticeKind,
-    NoticeLedger, PlannedNotice, TrayBadge,
+    attention_switch_turned_on, attention_test_on_done, build_menu, commit_notice, format_clock,
+    local_day, plan_notice, reconcile, status_line, tooltip, weekday_label, MenuContext, MenuItem,
+    MenuPlatform, NoticeInput, NoticeKind, NoticeLedger, PlannedNotice, TrayBadge,
 };
 use crate::sync::state::{load_facts, project_status, LiveFlags, StatusFacts, StatusProjection};
 
@@ -208,6 +208,7 @@ impl BridgeCore {
             status: &status,
             previously_signed_in: parts.facts.previously_signed_in,
             throttle_streak: parts.facts.throttle_streak,
+            attention_opt_in: self.db.attention()?,
             people_opt_in: self.db.people_added()?,
             added_count: parts.facts.added_count,
             names: &names,
@@ -257,11 +258,42 @@ impl BridgeCore {
 
     /// Store the attention notification flag.
     ///
+    /// Returns true when the shell should send the test notification.
+    ///
     /// # Errors
     ///
-    /// Returns [`Error`] when the settings row cannot be written.
-    pub fn set_attention(&self, enabled: bool) -> Result<(), Error> {
-        self.db.set_attention(enabled)
+    /// Returns [`Error`] when the settings row or the notice ledger cannot be read or written.
+    pub fn set_attention(&self, enabled: bool) -> Result<bool, Error> {
+        let was_enabled = self.db.attention()?;
+        self.db.set_attention(enabled)?;
+        let mut ledger = self.notice_ledger()?;
+        if !enabled {
+            ledger.attention_test_sent = false;
+            self.save_notice_ledger(&ledger)?;
+            return Ok(false);
+        }
+        if attention_switch_turned_on(was_enabled, enabled) {
+            ledger.attention_test_sent = true;
+            self.save_notice_ledger(&ledger)?;
+            return Ok(true);
+        }
+        Ok(false)
+    }
+
+    /// Mark the Done-screen test notification as due, once.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error`] when the attention flag or the notice ledger cannot be read or written.
+    pub fn take_attention_test(&self) -> Result<bool, Error> {
+        let attention_on = self.db.attention()?;
+        let mut ledger = self.notice_ledger()?;
+        if !attention_test_on_done(attention_on, ledger.attention_test_sent) {
+            return Ok(false);
+        }
+        ledger.attention_test_sent = true;
+        self.save_notice_ledger(&ledger)?;
+        Ok(true)
     }
 
     /// Store the automatic-updates flag.

@@ -10,8 +10,10 @@ function view(overrides: Partial<WelcomeView> = {}): WelcomeView {
     defaultServer: true,
     errorCode: null,
     host: "usebondery.com",
+    needsMove: false,
     phase: "idle",
     serverAddress: "https://usebondery.com",
+    showMoveStep: false,
     signInUrl: null,
     ...overrides,
   };
@@ -20,7 +22,9 @@ function view(overrides: Partial<WelcomeView> = {}): WelcomeView {
 function handlers() {
   return {
     onCancel: vi.fn(),
+    onContinueWithoutMove: vi.fn(),
     onCopyLink: vi.fn(),
+    onOpenApplications: vi.fn(),
     onOpenBrowser: vi.fn(),
     onSignIn: vi.fn(),
     onTryAgain: vi.fn(),
@@ -37,6 +41,38 @@ describe("welcome panel", () => {
     expect(screen.getByRole("heading", { name: "Welcome to Bondery Bridge" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Sign in to Bondery" }));
     expect(props.onSignIn).toHaveBeenCalledWith(null);
+  });
+
+  it("shows the Move to Applications step before sign-in", async () => {
+    const user = userEvent.setup();
+    const props = handlers();
+    renderWindow(
+      <WelcomePanel
+        copied={false}
+        view={view({ needsMove: true, showMoveStep: true })}
+        {...props}
+      />,
+    );
+    expect(
+      screen.getByRole("heading", { name: "Move Bondery Bridge to Applications" }),
+    ).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Sign in to Bondery" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Open Applications folder" }));
+    expect(props.onOpenApplications).toHaveBeenCalledWith();
+    await user.click(screen.getByRole("button", { name: "Continue without moving" }));
+    expect(props.onContinueWithoutMove).toHaveBeenCalledWith();
+  });
+
+  it("hides the Move step after the user continues without moving", () => {
+    renderWindow(
+      <WelcomePanel
+        copied={false}
+        view={view({ needsMove: true, showMoveStep: false })}
+        {...handlers()}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: "Welcome to Bondery Bridge" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Sign in to Bondery" })).toBeInTheDocument();
   });
 
   it("submits a server address with Enter", async () => {

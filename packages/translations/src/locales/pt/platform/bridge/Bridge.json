@@ -33,7 +33,7 @@
     "WrongTitle": "Outra conta do LinkedIn"
   },
   "Done": {
-    "Attention": "Avisar-me quando algo precisar da minha atenção",
+    "Attention": "Avisar-me quando algo precisar de atenção",
     "Body": "Ligado como {name}. A partir de agora, as pessoas com quem se liga no LinkedIn aparecem no Bondery no dia seguinte.",
     "Done": "Concluído",
     "ImportBody": "Importe-as uma vez a partir de uma exportação do LinkedIn.",
@@ -45,6 +45,10 @@
     "WindowsHint": "O Bondery Bridge fica na área de notificação. Clique em ^ junto ao relógio e arraste o ícone para a barra de tarefas."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "O Bondery Bridge avisa aqui quando algo precisar de atenção.",
+      "Title": "As notificações estão ativas"
+    },
     "CheckIn": {
       "Body": "O LinkedIn precisa de o ver cerca de uma vez por mês. Demora alguns segundos.",
       "Title": "Abra o LinkedIn uma vez"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Desinstalar o Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "As notificações do Bondery Bridge estão desligadas nas definições do sistema.",
-      "OpenSystemSettings": "Abrir as definições do sistema",
+      "Attention": "Avisar-me quando algo precisar de atenção",
+      "NeedsMove": "O arranque ao iniciar sessão e as atualizações podem não funcionar enquanto o Bondery Bridge não estiver em Applications.",
+      "NeedsMoveHelp": "Saia do Bondery Bridge, arraste-o para a pasta Applications e abra-o a partir daí.",
+      "NotificationsHelp": "Não vê as notificações?",
+      "OpenNotificationSettings": "Abrir as definições de notificações",
       "PeopleAdded": "Avisar-me quando forem adicionadas pessoas novas",
       "StartAtLogin": "Iniciar o Bondery Bridge quando eu iniciar sessão",
       "SyncPace": "Sincroniza uma vez por dia, durante a noite ou quando o computador acorda.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "O início de sessão não terminou. Tente outra vez.",
     "Http": "Introduza um endereço que comece por https://.",
     "InProgress": "O Bondery Bridge ainda está a concluir o início de sessão.",
+    "MoveContinue": "Continuar sem mover",
+    "MoveOpen": "Abrir a pasta Applications",
+    "MoveOpenHelp": "Isto abre Applications e fecha o Bondery Bridge. Depois arraste a aplicação para essa pasta.",
+    "MoveStepDrag": "Arraste o Bondery Bridge para a pasta Applications.",
+    "MoveStepOpen": "Abra-o a partir daí.",
+    "MoveStepQuit": "Saia do Bondery Bridge.",
+    "MoveTitle": "Mova o Bondery Bridge para Applications",
+    "MoveWhy": "O Bondery Bridge tem de estar na pasta Applications para poder arrancar quando inicia sessão e atualizar-se sozinho.",
     "NotBondery": "{host} não é um servidor Bondery. Introduza o endereço que usa para abrir o Bondery no navegador.",
     "OpenBrowser": "Abrir o navegador outra vez",
     "ServerHelp": "O endereço que usa para abrir o Bondery no navegador.",

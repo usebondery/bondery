@@ -33,7 +33,7 @@
     "WrongTitle": "Jiný účet LinkedIn"
   },
   "Done": {
-    "Attention": "Upozornit mě, když je potřeba moje pozornost",
+    "Attention": "Upozornit mě, když něco potřebuje pozornost",
     "Body": "Připojeno jako {name}. Odteď se osoby, se kterými se na LinkedIn spojujete, objeví v Bondery další den.",
     "Done": "Hotovo",
     "ImportBody": "Importujte je jednou z exportu LinkedIn.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge je v oznamovací oblasti. Klikněte na ^ vedle hodin. Potom přetáhněte ikonu na hlavní panel."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge vám tady dá vědět, když něco potřebuje pozornost.",
+      "Title": "Oznámení jsou zapnutá"
+    },
     "CheckIn": {
       "Body": "LinkedIn vás musí vidět zhruba jednou za měsíc. Zabere to pár sekund.",
       "Title": "Otevřete LinkedIn jednou"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Odinstalovat Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Oznámení pro Bondery Bridge jsou vypnutá v Nastavení systému.",
-      "OpenSystemSettings": "Otevřít Nastavení systému",
+      "Attention": "Upozornit mě, když něco potřebuje pozornost",
+      "NeedsMove": "Spuštění při přihlášení a aktualizace nemusí fungovat, dokud Bondery Bridge není ve složce Applications.",
+      "NeedsMoveHelp": "Ukončete Bondery Bridge, přetáhněte ho do složky Applications a otevřete ho odtud.",
+      "NotificationsHelp": "Nevidíte oznámení?",
+      "OpenNotificationSettings": "Otevřít nastavení oznámení",
       "PeopleAdded": "Upozornit mě, když přibudou nové osoby",
       "StartAtLogin": "Spouštět Bondery Bridge, když se přihlásím",
       "SyncPace": "Synchronizace probíhá jednou denně, přes noc nebo když se počítač probudí.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Přihlášení se nedokončilo. Zkuste to znovu.",
     "Http": "Zadejte adresu, která začíná na https://.",
     "InProgress": "Bondery Bridge ještě dokončuje přihlášení.",
+    "MoveContinue": "Pokračovat bez přesunutí",
+    "MoveOpen": "Otevřít složku Applications",
+    "MoveOpenHelp": "Tím se otevře Applications a Bondery Bridge se ukončí. Potom aplikaci přetáhněte do této složky.",
+    "MoveStepDrag": "Přetáhněte Bondery Bridge do složky Applications.",
+    "MoveStepOpen": "Otevřete ho odtud.",
+    "MoveStepQuit": "Ukončete Bondery Bridge.",
+    "MoveTitle": "Přesuňte Bondery Bridge do Applications",
+    "MoveWhy": "Bondery Bridge musí být ve složce Applications, aby se mohl spustit při přihlášení a sám se aktualizovat.",
     "NotBondery": "{host} není server Bondery. Zadejte adresu, na které otevíráte Bondery v prohlížeči.",
     "OpenBrowser": "Otevřít prohlížeč znovu",
     "ServerHelp": "Adresa, na které otevíráte Bondery v prohlížeči.",

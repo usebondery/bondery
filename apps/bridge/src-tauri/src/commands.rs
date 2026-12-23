@@ -9,8 +9,9 @@ use tauri::{AppHandle, State};
 
 use crate::connectors::perform;
 use crate::shell::{
-    apply_autostart, locale, notifications_permitted, now_unix, open_external, open_path, refresh,
-    time_zone,
+    apply_autostart, continue_without_move as mark_continued_without_move, locale, needs_move,
+    now_unix, offer_attention_test as send_done_attention_test, open_external, open_path, refresh,
+    send_attention_test, show_move_step, time_zone,
 };
 
 #[derive(Clone, Debug, Serialize, Type)]
@@ -131,6 +132,8 @@ pub struct WelcomeView {
     pub default_server: bool,
     pub error_code: Option<String>,
     pub sign_in_url: Option<String>,
+    pub needs_move: bool,
+    pub show_move_step: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Type)]
@@ -164,7 +167,7 @@ pub struct WindowSnapshot {
     pub connect_phase: String,
     pub version: String,
     pub platform: String,
-    pub notifications_permitted: bool,
+    pub needs_move: bool,
 }
 
 impl From<WelcomeState> for WelcomeView {
@@ -176,12 +179,14 @@ impl From<WelcomeState> for WelcomeView {
             default_server: state.default_server,
             error_code: state.error_code,
             sign_in_url: state.sign_in_url,
+            needs_move: needs_move(),
+            show_move_step: show_move_step(),
         }
     }
 }
 
 impl WindowSnapshot {
-    fn from_state(state: WindowState, app: &AppHandle, version: &str) -> Self {
+    fn from_state(state: WindowState, version: &str) -> Self {
         Self {
             status: state.status,
             status_line: state.status_line,
@@ -207,7 +212,7 @@ impl WindowSnapshot {
             connect_phase: state.connect_phase,
             version: version.to_owned(),
             platform: std::env::consts::OS.to_owned(),
-            notifications_permitted: notifications_permitted(app),
+            needs_move: needs_move(),
         }
     }
 }
@@ -229,19 +234,12 @@ pub fn welcome_state(state: State<'_, Arc<BridgeCore>>) -> Result<WelcomeView, S
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
 )]
-pub fn window_snapshot(
-    app: AppHandle,
-    state: State<'_, Arc<BridgeCore>>,
-) -> Result<WindowSnapshot, String> {
+pub fn window_snapshot(state: State<'_, Arc<BridgeCore>>) -> Result<WindowSnapshot, String> {
     let locale = locale(&state);
     let view = state
         .window_state(&query(&locale))
         .map_err(|error| user_error(&error))?;
-    Ok(WindowSnapshot::from_state(
-        view,
-        &app,
-        state.version_label(),
-    ))
+    Ok(WindowSnapshot::from_state(view, state.version_label()))
 }
 
 #[tauri::command]
@@ -403,10 +401,57 @@ pub fn set_people_added(state: State<'_, Arc<BridgeCore>>, enabled: bool) -> Res
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
 )]
-pub fn set_attention(state: State<'_, Arc<BridgeCore>>, enabled: bool) -> Result<(), String> {
-    state
+pub fn set_attention(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+    enabled: bool,
+) -> Result<(), String> {
+    let send_test = state
         .set_attention(enabled)
-        .map_err(|error| user_error(&error))
+        .map_err(|error| user_error(&error))?;
+    if send_test {
+        send_attention_test(&app);
+    }
+    Ok(())
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn offer_attention_test(app: AppHandle) {
+    send_done_attention_test(&app);
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn continue_without_move(app: AppHandle, state: State<'_, Arc<BridgeCore>>) {
+    mark_continued_without_move();
+    let signed_in = state
+        .status()
+        .is_ok_and(|status| status.status_code() != "signed_out");
+    if signed_in {
+        crate::shell::focus(&app, "settings", None);
+        if let Some(window) = tauri::Manager::get_webview_window(&app, "welcome") {
+            if let Err(error) = window.close() {
+                log::error!("close welcome: {error}");
+            }
+        }
+    }
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn open_applications_folder(app: AppHandle) {
+    open_path(&app, "/Applications");
+    app.exit(0);
 }
 
 #[tauri::command]

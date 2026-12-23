@@ -33,7 +33,7 @@
     "WrongTitle": "Drug račun LinkedIna"
   },
   "Done": {
-    "Attention": "Povej mi, ko nekaj potrebuje mojo pozornost",
+    "Attention": "Obvesti me, ko nekaj potrebuje pozornost",
     "Body": "Povezano kot {name}. Od zdaj se osebe, s katerimi se povežeš na LinkedInu, pokažejo v Bondery naslednji dan.",
     "Done": "Končano",
     "ImportBody": "Uvozi jih enkrat iz izvoza LinkedIna.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge je v območju obvestil. Klikni ^ ob uri in povleci ikono v opravilno vrstico."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge ti bo tukaj povedal, ko bo nekaj potrebovalo pozornost.",
+      "Title": "Obvestila so vklopljena"
+    },
     "CheckIn": {
       "Body": "LinkedIn te mora videti približno enkrat na mesec. Traja nekaj sekund.",
       "Title": "Odpri LinkedIn enkrat"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Odstranim Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Obvestila za Bondery Bridge so izklopljena v sistemskih nastavitvah.",
-      "OpenSystemSettings": "Odpreti sistemske nastavitve",
+      "Attention": "Obvesti me, ko nekaj potrebuje pozornost",
+      "NeedsMove": "Zagon ob prijavi in posodobitve morda ne bodo delovali, dokler Bondery Bridge ni v mapi Applications.",
+      "NeedsMoveHelp": "Zapri Bondery Bridge, povleci ga v mapo Applications in ga odpri od tam.",
+      "NotificationsHelp": "Ne vidiš obvestil?",
+      "OpenNotificationSettings": "Odpri nastavitve obvestil",
       "PeopleAdded": "Povej mi, ko so dodane nove osebe",
       "StartAtLogin": "Zagnati Bondery Bridge, ko se prijavim",
       "SyncPace": "Sinhronizira se enkrat na dan, čez noč ali ko se tvoj računalnik zbudi.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Prijava ni dokončana. Poskusi znova.",
     "Http": "Vnesi naslov, ki se začne s https://.",
     "InProgress": "Bondery Bridge še dokončuje prijavo.",
+    "MoveContinue": "Nadaljuj brez premika",
+    "MoveOpen": "Odpri mapo Applications",
+    "MoveOpenHelp": "To odpre Applications in zapre Bondery Bridge. Nato povleci aplikacijo v to mapo.",
+    "MoveStepDrag": "Povleci Bondery Bridge v mapo Applications.",
+    "MoveStepOpen": "Odpri ga od tam.",
+    "MoveStepQuit": "Zapri Bondery Bridge.",
+    "MoveTitle": "Premakni Bondery Bridge v Applications",
+    "MoveWhy": "Bondery Bridge mora biti v mapi Applications, da se lahko zažene ob prijavi in se sam posodobi.",
     "NotBondery": "{host} ni strežnik Bondery. Vnesi naslov, s katerim odpreš Bondery v brskalniku.",
     "OpenBrowser": "Znova odpreti brskalnik",
     "ServerHelp": "Naslov, s katerim odpreš Bondery v brskalniku.",

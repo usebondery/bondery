@@ -33,7 +33,7 @@
     "WrongTitle": "Autre compte LinkedIn"
   },
   "Done": {
-    "Attention": "Prévenez-moi quand quelque chose demande mon attention",
+    "Attention": "Me prévenir quand quelque chose demande mon attention",
     "Body": "Connecté en tant que {name}. Désormais, les personnes avec qui vous vous connectez sur LinkedIn apparaissent dans Bondery le lendemain.",
     "Done": "Terminé",
     "ImportBody": "Importez-les une fois depuis un export LinkedIn.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge se trouve dans la zone de notification. Cliquez sur ^ à côté de l’horloge, puis faites glisser l’icône vers la barre des tâches."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge vous préviendra ici quand quelque chose demandera votre attention.",
+      "Title": "Les notifications sont activées"
+    },
     "CheckIn": {
       "Body": "LinkedIn doit vous voir environ une fois par mois. Cela prend quelques secondes.",
       "Title": "Ouvrez LinkedIn une fois"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Désinstaller Bondery Bridge ?"
     },
     "General": {
-      "NotificationsOff": "Les notifications de Bondery Bridge sont désactivées dans les réglages du système.",
-      "OpenSystemSettings": "Ouvrir les réglages du système",
+      "Attention": "Me prévenir quand quelque chose demande mon attention",
+      "NeedsMove": "Le lancement à la connexion et les mises à jour peuvent ne pas fonctionner tant que Bondery Bridge n’est pas dans Applications.",
+      "NeedsMoveHelp": "Quittez Bondery Bridge, glissez-le dans le dossier Applications, puis ouvrez-le depuis là.",
+      "NotificationsHelp": "Vous ne voyez pas les notifications ?",
+      "OpenNotificationSettings": "Ouvrir les réglages de notifications",
       "PeopleAdded": "Prévenez-moi quand de nouvelles personnes sont ajoutées",
       "StartAtLogin": "Lancer Bondery Bridge quand je me connecte",
       "SyncPace": "Synchronise une fois par jour, pendant la nuit ou quand votre ordinateur se réveille.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "La connexion ne s’est pas terminée. Réessayez.",
     "Http": "Saisissez une adresse qui commence par https://.",
     "InProgress": "Bondery Bridge termine encore la connexion.",
+    "MoveContinue": "Continuer sans déplacer",
+    "MoveOpen": "Ouvrir le dossier Applications",
+    "MoveOpenHelp": "Cela ouvre Applications et quitte Bondery Bridge. Glissez ensuite l’app dans ce dossier.",
+    "MoveStepDrag": "Glissez Bondery Bridge dans le dossier Applications.",
+    "MoveStepOpen": "Ouvrez-le depuis là.",
+    "MoveStepQuit": "Quittez Bondery Bridge.",
+    "MoveTitle": "Placez Bondery Bridge dans Applications",
+    "MoveWhy": "Bondery Bridge doit se trouver dans le dossier Applications pour pouvoir démarrer à la connexion et se mettre à jour tout seul.",
     "NotBondery": "{host} n’est pas un serveur Bondery. Saisissez l’adresse que vous utilisez pour ouvrir Bondery dans votre navigateur.",
     "OpenBrowser": "Rouvrir le navigateur",
     "ServerHelp": "L’adresse que vous utilisez pour ouvrir Bondery dans votre navigateur.",

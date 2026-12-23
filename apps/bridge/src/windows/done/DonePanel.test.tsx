@@ -31,7 +31,7 @@ describe("done panel", () => {
     expect(screen.getByText("Connected as Ada Lovelace", { exact: false })).toBeInTheDocument();
     expect(screen.getByText("menu bar", { exact: false })).toBeInTheDocument();
     await user.click(
-      screen.getByRole("checkbox", { name: "Tell me when something needs my attention" }),
+      screen.getByRole("switch", { name: "Notify me when something needs attention" }),
     );
     expect(props.onAttention).toHaveBeenCalledWith(false);
     await user.click(screen.getByRole("button", { name: "Done" }));

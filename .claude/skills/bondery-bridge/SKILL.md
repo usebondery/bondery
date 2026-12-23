@@ -73,6 +73,8 @@ Full index: [references/README.md](references/README.md).
 - Baseline after LinkedIn connect: one discovery request, no lease, no import, status `watching`.
 - A second run with nothing new makes one discovery request.
 - Code namespace `bridge`. Do not put Bridge tables or routes under `sync`.
+- On macOS, a release build outside `/Applications` or `~/Applications` shows Move to Applications before sign-in. Do not copy the bundle, call `xattr`, or change quarantine. Debug builds skip the check. Do not install autostart until the bundle is in Applications.
+- Desktop `permission_state()` always returns granted. Do not show a "notifications are off" warning from that API. The attention switch is `notifications.attention` and `general.notifications`. Turning it on sends one test notice.
 
 ## Pre-ship checklist
 

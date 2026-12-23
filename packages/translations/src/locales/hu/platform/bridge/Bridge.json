@@ -33,7 +33,7 @@
     "WrongTitle": "Másik LinkedIn-fiók"
   },
   "Done": {
-    "Attention": "Szólj, ha valami a figyelmemet kéri",
+    "Attention": "Szólj, ha valami figyelmet kér",
     "Body": "Csatlakoztatva: {name}. Mostantól azok a személyek, akikkel a LinkedInen kapcsolatba lépsz, másnap megjelennek a Bonderyben.",
     "Done": "Kész",
     "ImportBody": "Importáld őket egyszer egy LinkedIn-exportból.",
@@ -45,6 +45,10 @@
     "WindowsHint": "A Bondery Bridge az értesítési területen van. Kattints a ^ jelre az óra mellett, majd húzd az ikont a tálcára."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "A Bondery Bridge itt szól, ha valami figyelmet kér.",
+      "Title": "Az értesítések be vannak kapcsolva"
+    },
     "CheckIn": {
       "Body": "A LinkedIn nagyjából havonta egyszer látni szeretne téged. Ez pár másodperc.",
       "Title": "Nyisd meg egyszer a LinkedIn oldalt"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Eltávolítod a Bondery Bridge-et?"
     },
     "General": {
-      "NotificationsOff": "A Bondery Bridge értesítései ki vannak kapcsolva a rendszerbeállításokban.",
-      "OpenSystemSettings": "Rendszerbeállítások megnyitása",
+      "Attention": "Szólj, ha valami figyelmet kér",
+      "NeedsMove": "A bejelentkezéskori indítás és a frissítések lehet, hogy nem működnek, amíg a Bondery Bridge nincs az Applications mappában.",
+      "NeedsMoveHelp": "Lépj ki a Bondery Bridge-ből, húzd az Applications mappába, majd onnan nyisd meg.",
+      "NotificationsHelp": "Nem látod az értesítéseket?",
+      "OpenNotificationSettings": "Értesítési beállítások megnyitása",
       "PeopleAdded": "Szólj, ha új személyek kerülnek be",
       "StartAtLogin": "A Bondery Bridge induljon, amikor bejelentkezem",
       "SyncPace": "Naponta egyszer szinkronizál, éjszaka vagy amikor a számítógép felébred.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "A bejelentkezés nem fejeződött be. Próbáld újra.",
     "Http": "Adj meg egy címet, amely így kezdődik: https://.",
     "InProgress": "A Bondery Bridge még befejezi a bejelentkezést.",
+    "MoveContinue": "Folytatás áthelyezés nélkül",
+    "MoveOpen": "Applications mappa megnyitása",
+    "MoveOpenHelp": "Ez megnyitja az Applications mappát, és kilép a Bondery Bridge-ből. Utána húzd az appot abba a mappába.",
+    "MoveStepDrag": "Húzd a Bondery Bridge-et az Applications mappába.",
+    "MoveStepOpen": "Onnan nyisd meg.",
+    "MoveStepQuit": "Lépj ki a Bondery Bridge-ből.",
+    "MoveTitle": "Helyezd a Bondery Bridge-et az Applications mappába",
+    "MoveWhy": "A Bondery Bridge-nek az Applications mappában kell lennie, hogy bejelentkezéskor elindulhasson és frissíthesse magát.",
     "NotBondery": "Ez nem Bondery-szerver: {host}. Add meg azt a címet, amellyel a Bonderyt megnyitod a böngészőben.",
     "OpenBrowser": "Böngésző megnyitása újra",
     "ServerHelp": "Az a cím, amellyel a Bonderyt megnyitod a böngészőben.",

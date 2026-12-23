@@ -33,7 +33,7 @@
     "WrongTitle": "En anden LinkedIn-konto"
   },
   "Done": {
-    "Attention": "Giv mig besked, når noget kræver min opmærksomhed",
+    "Attention": "Giv mig besked, når noget kræver opmærksomhed",
     "Body": "Forbundet som {name}. Fra nu af dukker personer, du opretter forbindelse med på LinkedIn, op i Bondery dagen efter.",
     "Done": "Færdig",
     "ImportBody": "Importér dem én gang fra en LinkedIn-eksport.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge ligger i meddelelsesområdet. Klik på ^ ved siden af uret, og træk derefter ikonet hen på proceslinjen."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge giver dig besked her, når noget kræver opmærksomhed.",
+      "Title": "Meddelelser er slået til"
+    },
     "CheckIn": {
       "Body": "LinkedIn skal se dig cirka én gang om måneden. Det tager et par sekunder.",
       "Title": "Åbn LinkedIn én gang"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Afinstaller Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Meddelelser er slået fra for Bondery Bridge i Systemindstillinger.",
-      "OpenSystemSettings": "Åbn Systemindstillinger",
+      "Attention": "Giv mig besked, når noget kræver opmærksomhed",
+      "NeedsMove": "Start ved login og opdateringer virker måske ikke, før Bondery Bridge ligger i Applications.",
+      "NeedsMoveHelp": "Afslut Bondery Bridge, træk den til mappen Applications, og åbn den derfra.",
+      "NotificationsHelp": "Ser du ingen meddelelser?",
+      "OpenNotificationSettings": "Åbn meddelelsesindstillinger",
       "PeopleAdded": "Giv mig besked, når nye personer bliver tilføjet",
       "StartAtLogin": "Start Bondery Bridge, når jeg logger ind",
       "SyncPace": "Synkroniserer én gang om dagen, natten over eller når computeren vågner.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Login blev ikke fuldført. Prøv igen.",
     "Http": "Skriv en adresse, der begynder med https://.",
     "InProgress": "Bondery Bridge er stadig i gang med at færdiggøre login.",
+    "MoveContinue": "Fortsæt uden at flytte",
+    "MoveOpen": "Åbn mappen Applications",
+    "MoveOpenHelp": "Dette åbner Applications og afslutter Bondery Bridge. Træk derefter appen til den mappe.",
+    "MoveStepDrag": "Træk Bondery Bridge til mappen Applications.",
+    "MoveStepOpen": "Åbn den derfra.",
+    "MoveStepQuit": "Afslut Bondery Bridge.",
+    "MoveTitle": "Flyt Bondery Bridge til Applications",
+    "MoveWhy": "Bondery Bridge skal ligge i mappen Applications, så den kan starte, når du logger ind, og opdatere sig selv.",
     "NotBondery": "{host} er ikke en Bondery-server. Skriv den adresse, du bruger til at åbne Bondery i browseren.",
     "OpenBrowser": "Åbn browseren igen",
     "ServerHelp": "Adressen, du bruger til at åbne Bondery i browseren.",

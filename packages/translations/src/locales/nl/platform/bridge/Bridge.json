@@ -33,7 +33,7 @@
     "WrongTitle": "Ander LinkedIn-account"
   },
   "Done": {
-    "Attention": "Laat het me weten als iets mijn aandacht nodig heeft",
+    "Attention": "Waarschuw me wanneer iets aandacht nodig heeft",
     "Body": "Verbonden als {name}. Vanaf nu verschijnen mensen met wie je op LinkedIn verbindt de volgende dag in Bondery.",
     "Done": "Klaar",
     "ImportBody": "Importeer ze een keer uit een LinkedIn-export.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge staat in het systeemvak. Klik op ^ naast de klok en sleep het pictogram naar de taakbalk."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge laat het je hier weten wanneer iets aandacht nodig heeft.",
+      "Title": "Meldingen staan aan"
+    },
     "CheckIn": {
       "Body": "LinkedIn moet je ongeveer een keer per maand zien. Het duurt een paar seconden.",
       "Title": "Open LinkedIn een keer"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Bondery Bridge verwijderen?"
     },
     "General": {
-      "NotificationsOff": "Meldingen voor Bondery Bridge staan uit in de systeeminstellingen.",
-      "OpenSystemSettings": "Systeeminstellingen openen",
+      "Attention": "Waarschuw me wanneer iets aandacht nodig heeft",
+      "NeedsMove": "Starten bij inloggen en updates werken misschien niet zolang Bondery Bridge niet in Applications staat.",
+      "NeedsMoveHelp": "Stop Bondery Bridge, sleep de app naar de map Applications en open hem daarvandaan.",
+      "NotificationsHelp": "Zie je geen meldingen?",
+      "OpenNotificationSettings": "Meldingsinstellingen openen",
       "PeopleAdded": "Laat het me weten als er nieuwe mensen worden toegevoegd",
       "StartAtLogin": "Bondery Bridge starten als ik me aanmeld",
       "SyncPace": "Synchroniseert een keer per dag, 's nachts of als je computer ontwaakt.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Het aanmelden is niet afgerond. Probeer het opnieuw.",
     "Http": "Vul een adres in dat begint met https://.",
     "InProgress": "Bondery Bridge rondt het aanmelden nog af.",
+    "MoveContinue": "Doorgaan zonder te verplaatsen",
+    "MoveOpen": "Map Applications openen",
+    "MoveOpenHelp": "Dit opent Applications en stopt Bondery Bridge. Sleep daarna de app naar die map.",
+    "MoveStepDrag": "Sleep Bondery Bridge naar de map Applications.",
+    "MoveStepOpen": "Open hem daarvandaan.",
+    "MoveStepQuit": "Stop Bondery Bridge.",
+    "MoveTitle": "Verplaats Bondery Bridge naar Applications",
+    "MoveWhy": "Bondery Bridge moet in de map Applications staan, zodat de app kan starten bij inloggen en zichzelf kan bijwerken.",
     "NotBondery": "{host} is geen Bondery-server. Vul het adres in dat je gebruikt om Bondery in je browser te openen.",
     "OpenBrowser": "Browser opnieuw openen",
     "ServerHelp": "Het adres dat je gebruikt om Bondery in je browser te openen.",

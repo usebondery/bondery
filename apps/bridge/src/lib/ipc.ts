@@ -89,6 +89,18 @@ export function openNotificationSettings(): Promise<void> {
   return commands.openNotificationSettings();
 }
 
+export function openApplicationsFolder(): Promise<void> {
+  return commands.openApplicationsFolder();
+}
+
+export function continueWithoutMove(): Promise<void> {
+  return commands.continueWithoutMove();
+}
+
+export function offerAttentionTest(): Promise<void> {
+  return commands.offerAttentionTest();
+}
+
 export function setPaused(paused: boolean): Promise<null> {
   return commands.setPaused(paused);
 }

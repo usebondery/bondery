@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 ## [Unreleased]
@@ -19,6 +19,7 @@ last_updated: 2026-12-22
 
 ### 🔄 Changed
 
+- Bondery Bridge: On a Mac, if you open the app from the disk image or Downloads, it asks you to drag it to Applications first. The Done screen and Settings use a switch for attention notices, send one test notice when you turn that on, and no longer claim that notifications are off when the system has not said so.
 - Chrome extension: Saving or enriching a LinkedIn contact sends 1 to 3 requests to LinkedIn instead of up to 13, and reports which profile sections it could not read.
 - Contributors: The Bondery Bridge desktop app lives in `apps/bridge` (Tauri). CI builds unsigned macOS and Windows installers, and `check:changed` runs the Rust checks when its code changes.
 - Contributors: LinkedIn and Instagram scraping lives in the new `@bondery/connectors` package, so the extension and the desktop app share one implementation.

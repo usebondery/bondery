@@ -33,7 +33,7 @@
     "WrongTitle": "Cits LinkedIn konts"
   },
   "Done": {
-    "Attention": "Paziņo man, kad kaut kam vajag manu uzmanību",
+    "Attention": "Paziņot, kad kaut kam vajag uzmanību",
     "Body": "Savienojums kā {name}. Turpmāk personas, ar kurām veido kontaktu LinkedIn, parādās Bondery nākamajā dienā.",
     "Done": "Gatavs",
     "ImportBody": "Importē tās vienreiz no LinkedIn eksporta.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge atrodas paziņojumu apgabalā. Klikšķini uz ^ pie pulksteņa un velc ikonu uz uzdevumjoslas."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge šeit paziņos, kad kaut kam vajadzēs uzmanību.",
+      "Title": "Paziņojumi ir ieslēgti"
+    },
     "CheckIn": {
       "Body": "LinkedIn tev jāparādās aptuveni reizi mēnesī. Tas aizņem dažas sekundes.",
       "Title": "Atver LinkedIn vienreiz"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Atinstalēt Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Paziņojumi lietotnei Bondery Bridge ir izslēgti sistēmas iestatījumos.",
-      "OpenSystemSettings": "Atvērt sistēmas iestatījumus",
+      "Attention": "Paziņot, kad kaut kam vajag uzmanību",
+      "NeedsMove": "Palaišana piesakoties un atjauninājumi var nedarboties, kamēr Bondery Bridge nav mapē Applications.",
+      "NeedsMoveHelp": "Aizveriet Bondery Bridge, ievelciet to mapē Applications un atveriet no turienes.",
+      "NotificationsHelp": "Neredzat paziņojumus?",
+      "OpenNotificationSettings": "Atvērt paziņojumu iestatījumus",
       "PeopleAdded": "Paziņo man, kad tiek pievienotas jaunas personas",
       "StartAtLogin": "Palaist Bondery Bridge, kad pierakstos",
       "SyncPace": "Sinhronizē reizi dienā, pa nakti vai kad tavs dators mostas.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Pierakstīšanās nepabeidzās. Mēģini vēlreiz.",
     "Http": "Ievadi adresi, kas sākas ar https://.",
     "InProgress": "Bondery Bridge vēl pabeidz pierakstīšanos.",
+    "MoveContinue": "Turpināt nepārvietojot",
+    "MoveOpen": "Atvērt mapi Applications",
+    "MoveOpenHelp": "Tas atver Applications un aizver Bondery Bridge. Pēc tam ievelciet lietotni šajā mapē.",
+    "MoveStepDrag": "Ievelciet Bondery Bridge mapē Applications.",
+    "MoveStepOpen": "Atveriet to no turienes.",
+    "MoveStepQuit": "Aizveriet Bondery Bridge.",
+    "MoveTitle": "Pārvietojiet Bondery Bridge uz Applications",
+    "MoveWhy": "Bondery Bridge jābūt mapē Applications, lai tas varētu palaisties piesakoties un pats atjaunināties.",
     "NotBondery": "{host} nav Bondery serveris. Ievadi adresi, ar kuru atver Bondery pārlūkprogrammā.",
     "OpenBrowser": "Atvērt pārlūkprogrammu vēlreiz",
     "ServerHelp": "Adrese, ar kuru atver Bondery pārlūkprogrammā.",

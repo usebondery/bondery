@@ -10,10 +10,10 @@ pub fn focus_for_launch(app: &AppHandle) {
         .try_state::<Arc<BridgeCore>>()
         .and_then(|core| core.status().ok())
         .is_some_and(|status| status.status_code() != "signed_out");
-    if signed_in {
-        focus(app, "settings", None);
-    } else {
+    if super::show_move_step() || !signed_in {
         focus(app, "welcome", None);
+    } else {
+        focus(app, "settings", None);
     }
 }
 
@@ -93,6 +93,7 @@ pub fn open_external(app: &AppHandle, url: &str) {
 pub fn apply_autostart(app: &AppHandle, enabled: bool) {
     use tauri_plugin_autostart::ManagerExt;
     let manager = app.autolaunch();
+    let enabled = enabled && super::autostart_allowed();
     let result = if enabled {
         manager.enable()
     } else {

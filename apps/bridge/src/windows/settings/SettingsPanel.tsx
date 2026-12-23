@@ -13,6 +13,7 @@ const TABS: SettingsTab[] = ["general", "sync", "account", "advanced"];
 
 interface SettingsPanelProps {
   exportMessage: string | null;
+  onAttention: (enabled: boolean) => void;
   onChangeServer: (address: string) => void;
   onDisconnect: () => void;
   onExport: () => void;
@@ -121,6 +122,7 @@ function SettingsPanel(props: SettingsPanelProps) {
 function GeneralTab({
   snapshot,
   onStartAtLogin,
+  onAttention,
   onPeopleAdded,
   onUpdatesAuto,
   onOpenNotificationSettings,
@@ -131,11 +133,28 @@ function GeneralTab({
       <Text>{t("Settings.Version", { version: snapshot.version })}</Text>
       <Text>{t("Settings.General.SyncPace")}</Text>
       <Text>{t("Settings.General.UpdatesUnavailable")}</Text>
+      {snapshot.needsMove ? (
+        <Stack gap="xs">
+          <Text>{t("Settings.General.NeedsMove")}</Text>
+          <Text>{t("Settings.General.NeedsMoveHelp")}</Text>
+        </Stack>
+      ) : null}
       <Switch
         checked={snapshot.startAtLogin}
         label={t("Settings.General.StartAtLogin")}
         onChange={(event) => onStartAtLogin(event.currentTarget.checked)}
       />
+      <Switch
+        checked={snapshot.attention}
+        label={t("Settings.General.Attention")}
+        onChange={(event) => onAttention(event.currentTarget.checked)}
+      />
+      <Text size="sm">
+        {t("Settings.General.NotificationsHelp")}{" "}
+        <Button onClick={() => onOpenNotificationSettings()} variant="subtle">
+          {t("Settings.General.OpenNotificationSettings")}
+        </Button>
+      </Text>
       <Switch
         checked={snapshot.peopleAdded}
         label={t("Settings.General.PeopleAdded")}
@@ -146,14 +165,6 @@ function GeneralTab({
         label={t("Settings.General.UpdatesAuto")}
         onChange={(event) => onUpdatesAuto(event.currentTarget.checked)}
       />
-      {snapshot.notificationsPermitted ? null : (
-        <Stack gap="xs">
-          <Text>{t("Settings.General.NotificationsOff")}</Text>
-          <Button onClick={() => onOpenNotificationSettings()} variant="default">
-            {t("Settings.General.OpenSystemSettings")}
-          </Button>
-        </Stack>
-      )}
     </Stack>
   );
 }

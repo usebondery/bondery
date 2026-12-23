@@ -142,6 +142,10 @@ export type BridgeCatalog = {
     WindowsHint: string;
   };
   Notice: {
+    AttentionOn: {
+      Body: string;
+      Title: string;
+    };
     CheckIn: {
       Body: string;
       Title: string;
@@ -183,8 +187,8 @@ export type BridgeCatalog = {
       DifferentServer: string;
       Open: string;
       ServerLabel: string;
-      SignedOut: string;
       SignOut: string;
+      SignedOut: string;
     };
     Advanced: {
       Export: string;
@@ -213,8 +217,11 @@ export type BridgeCatalog = {
       UninstallTitle: string;
     };
     General: {
-      NotificationsOff: string;
-      OpenSystemSettings: string;
+      Attention: string;
+      NeedsMove: string;
+      NeedsMoveHelp: string;
+      NotificationsHelp: string;
+      OpenNotificationSettings: string;
       PeopleAdded: string;
       StartAtLogin: string;
       SyncPace: string;
@@ -246,6 +253,16 @@ export type BridgeCatalog = {
     CheckIn: string;
     ConnectLinkedIn: string;
     Exit: string;
+    Hover: string;
+    HoverLabel: {
+      attention: string;
+      none: string;
+      paused: string;
+      signed_out: string;
+      stopped: string;
+      syncing: string;
+      waiting: string;
+    };
     LinkedInWaiting: string;
     NextSync: string;
     NotSignedIn: string;
@@ -279,16 +296,6 @@ export type BridgeCatalog = {
     UpdateNow: string;
     WhenDate: string;
     WhenToday: string;
-    Hover: string;
-    HoverLabel: {
-      attention: string;
-      none: string;
-      paused: string;
-      signed_out: string;
-      stopped: string;
-      syncing: string;
-      waiting: string;
-    };
   };
   Weekday: {
     Fri: string;
@@ -312,6 +319,14 @@ export type BridgeCatalog = {
     ExchangeFailed: string;
     Http: string;
     InProgress: string;
+    MoveContinue: string;
+    MoveOpen: string;
+    MoveOpenHelp: string;
+    MoveStepDrag: string;
+    MoveStepOpen: string;
+    MoveStepQuit: string;
+    MoveTitle: string;
+    MoveWhy: string;
     NotBondery: string;
     OpenBrowser: string;
     ServerHelp: string;

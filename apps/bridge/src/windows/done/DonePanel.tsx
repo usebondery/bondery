@@ -1,4 +1,4 @@
-import { Button, Checkbox, Stack, Text, Title } from "@mantine/core";
+import { Button, Stack, Switch, Text, Title } from "@mantine/core";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import { useFocusOnOpen } from "../useFocusOnOpen";
 
@@ -33,12 +33,12 @@ export function DonePanel({
         {t("Done.Title")}
       </Title>
       <Text>{t("Done.Body", { name })}</Text>
-      <Checkbox
+      <Switch
         checked={startAtLogin}
         label={t("Done.StartAtLogin")}
         onChange={(event) => onStartAtLogin(event.currentTarget.checked)}
       />
-      <Checkbox
+      <Switch
         checked={attention}
         label={t("Done.Attention")}
         onChange={(event) => onAttention(event.currentTarget.checked)}

@@ -8,6 +8,7 @@ mod api;
 mod connector;
 mod error;
 mod i18n;
+mod install;
 mod linkedin;
 mod mailbox;
 mod navigation;
@@ -24,15 +25,17 @@ pub use connector::{
 };
 pub use error::Error;
 pub use i18n::{normalize_locale, translate};
+pub use install::{install_location, InstallLocation};
 pub use linkedin::{now_ms, ConnectAction, ConnectUpdate};
 pub use mailbox::{Accepted, OpKind, Reject, OP_DEADLINE_MS, REPLY_LIMIT, RUN_OP_DEADLINE_MS};
 pub use navigation::{linkedin_navigation, Navigation};
 pub use platform::{computer_name, current_platform, DesktopPlatform};
 pub use present::{is_default_server, PresentQuery, TrayMenu, WelcomeState, WindowState};
 pub use shell::{
-    build_menu, commit_notice, format_clock, format_when, hover_text, local_day, menu_labels,
-    plan_notice, reconcile, status_line, tooltip, weekday_label, MenuAction, MenuContext, MenuItem,
-    MenuPlatform, NoticeInput, NoticeKind, NoticeLedger, NoticeTarget, PlannedNotice, TrayBadge,
+    attention_switch_turned_on, attention_test_on_done, build_menu, commit_notice, format_clock,
+    format_when, hover_text, local_day, menu_labels, plan_notice, reconcile, status_line, tooltip,
+    weekday_label, MenuAction, MenuContext, MenuItem, MenuPlatform, NoticeInput, NoticeKind,
+    NoticeLedger, NoticeTarget, PlannedNotice, TrayBadge,
 };
 pub use sync::cleanup::{remove_all_data, CleanupHost, CleanupPaths};
 pub use sync::engine::{JitterPacer, TickAction};

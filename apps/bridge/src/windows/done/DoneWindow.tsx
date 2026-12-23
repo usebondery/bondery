@@ -3,6 +3,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useCallback, useEffect, useState } from "react";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import {
+  offerAttentionTest,
   openImport,
   setAttention,
   setStartAtLogin,
@@ -21,6 +22,7 @@ function DoneWindow() {
 
   useEffect(() => {
     reload();
+    detachPromise(offerAttentionTest());
   }, [reload]);
 
   if (snapshot === null) {

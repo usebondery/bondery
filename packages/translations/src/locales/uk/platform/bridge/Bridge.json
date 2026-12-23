@@ -33,7 +33,7 @@
     "WrongTitle": "Інший обліковий запис LinkedIn"
   },
   "Done": {
-    "Attention": "Повідомте, коли щось потребує моєї уваги",
+    "Attention": "Повідомляти, коли щось потребує уваги",
     "Body": "Підключено як {name}. Відтепер особи, з якими ви встановлюєте зв’язок у LinkedIn, з’являються в Bondery наступного дня.",
     "Done": "Готово",
     "ImportBody": "Імпортуйте їх один раз з експорту LinkedIn.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge є в області сповіщень. Натисніть ^ поруч із годинником, потім перетягніть піктограму на панель завдань."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge повідомить тут, коли щось потребуватиме уваги.",
+      "Title": "Сповіщення ввімкнено"
+    },
     "CheckIn": {
       "Body": "LinkedIn має бачити вас приблизно раз на місяць. Це триває кілька секунд.",
       "Title": "Відкрийте LinkedIn один раз"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Видалити Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Сповіщення Bondery Bridge вимкнено в системних налаштуваннях.",
-      "OpenSystemSettings": "Відкрити системні налаштування",
+      "Attention": "Повідомляти, коли щось потребує уваги",
+      "NeedsMove": "Запуск під час входу й оновлення можуть не працювати, доки Bondery Bridge не лежить у Applications.",
+      "NeedsMoveHelp": "Закрийте Bondery Bridge, перетягніть його в теку Applications і відкрийте звідти.",
+      "NotificationsHelp": "Не бачите сповіщень?",
+      "OpenNotificationSettings": "Відкрити налаштування сповіщень",
       "PeopleAdded": "Повідомте, коли додаються нові особи",
       "StartAtLogin": "Запускати Bondery Bridge, коли я вхожу",
       "SyncPace": "Синхронізується раз на день, уночі або коли комп’ютер прокидається.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Вхід не завершився. Спробуйте знову.",
     "Http": "Введіть адресу, яка починається з https://.",
     "InProgress": "Bondery Bridge ще завершує вхід.",
+    "MoveContinue": "Продовжити без переміщення",
+    "MoveOpen": "Відкрити теку Applications",
+    "MoveOpenHelp": "Це відкриє Applications і закриє Bondery Bridge. Потім перетягніть програму в цю теку.",
+    "MoveStepDrag": "Перетягніть Bondery Bridge в теку Applications.",
+    "MoveStepOpen": "Відкрийте його звідти.",
+    "MoveStepQuit": "Закрийте Bondery Bridge.",
+    "MoveTitle": "Перемістіть Bondery Bridge в Applications",
+    "MoveWhy": "Bondery Bridge має лежати в теці Applications, щоб запускатися під час входу й оновлювати себе.",
     "NotBondery": "{host} не є сервером Bondery. Введіть адресу, якою ви відкриваєте Bondery в браузері.",
     "OpenBrowser": "Відкрити браузер знову",
     "ServerHelp": "Адреса, якою ви відкриваєте Bondery в браузері.",

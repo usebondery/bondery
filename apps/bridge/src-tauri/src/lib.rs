@@ -33,8 +33,11 @@ fn command_builder() -> Builder<tauri::Wry> {
         commands::open_import,
         commands::open_linkedin_password,
         commands::open_notification_settings,
+        commands::open_applications_folder,
         commands::open_people,
         commands::open_sign_in_link,
+        commands::continue_without_move,
+        commands::offer_attention_test,
         commands::set_attention,
         commands::remove_all_data,
         commands::set_paused,
@@ -132,7 +135,7 @@ fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     shell::install(app.handle())?;
     shell::sync_autostart(app.handle());
     sync::start(app.handle());
-    if signed_out {
+    if signed_out || shell::show_move_step() {
         shell::focus(app.handle(), "welcome", None);
     }
     Ok(())

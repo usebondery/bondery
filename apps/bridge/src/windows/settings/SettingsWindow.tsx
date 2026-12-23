@@ -8,6 +8,7 @@ import {
   openBondery,
   openNotificationSettings,
   removeAllData,
+  setAttention,
   setPaused,
   setPeopleAdded,
   setStartAtLogin,
@@ -40,6 +41,9 @@ export function SettingsWindow() {
   return (
     <SettingsPanel
       exportMessage={exportMessage}
+      onAttention={(enabled) => {
+        detachPromise(setAttention(enabled).then(reload));
+      }}
       onChangeServer={(address) => {
         detachPromise(changeServer(address).then(reload, reload));
       }}

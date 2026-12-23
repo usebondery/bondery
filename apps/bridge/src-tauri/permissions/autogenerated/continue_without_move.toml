@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-continue-without-move"
+description = "Enables the continue_without_move command without any pre-configured scope."
+commands.allow = ["continue_without_move"]
+
+[[permission]]
+identifier = "deny-continue-without-move"
+description = "Denies the continue_without_move command without any pre-configured scope."
+commands.deny = ["continue_without_move"]

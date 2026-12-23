@@ -33,7 +33,7 @@
     "WrongTitle": "Farklı LinkedIn hesabı"
   },
   "Done": {
-    "Attention": "Bir şey ilgilenmemi gerektirince haber ver",
+    "Attention": "Bir şey dikkat istediğinde bana bildir",
     "Body": "{name} olarak bağlandı. Bundan sonra LinkedIn’de bağlandığın kişiler ertesi gün Bondery’de görünür.",
     "Done": "Tamam",
     "ImportBody": "Onları bir kez LinkedIn dışa aktarımından içe aktar.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge bildirim alanında durur. Saatin yanındaki ^ işaretine tıkla, sonra simgeyi görev çubuğuna sürükle."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge, bir şey dikkat istediğinde burada haber verir.",
+      "Title": "Bildirimler açık"
+    },
     "CheckIn": {
       "Body": "LinkedIn’in seni ayda bir kez görmesi gerekir. Birkaç saniye sürer.",
       "Title": "LinkedIn’i bir kez aç"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Bondery Bridge kaldırılsın mı?"
     },
     "General": {
-      "NotificationsOff": "Bondery Bridge bildirimleri Sistem Ayarlarında kapalı.",
-      "OpenSystemSettings": "Sistem Ayarlarını aç",
+      "Attention": "Bir şey dikkat istediğinde bana bildir",
+      "NeedsMove": "Oturum açınca başlama ve güncellemeler, Bondery Bridge Applications klasöründe olana kadar çalışmayabilir.",
+      "NeedsMoveHelp": "Bondery Bridge uygulamasından çık, onu Applications klasörüne sürükle, sonra oradan aç.",
+      "NotificationsHelp": "Bildirimleri görmüyor musun?",
+      "OpenNotificationSettings": "Bildirim ayarlarını aç",
       "PeopleAdded": "Yeni kişiler eklenince haber ver",
       "StartAtLogin": "Oturum açtığımda Bondery Bridge’i başlat",
       "SyncPace": "Günde bir eşitler, gece boyunca ya da bilgisayarın uyanınca.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Oturum açma bitmedi. Yeniden dene.",
     "Http": "https:// ile başlayan bir adres gir.",
     "InProgress": "Bondery Bridge oturum açmayı hâlâ bitiriyor.",
+    "MoveContinue": "Taşımadan devam et",
+    "MoveOpen": "Applications klasörünü aç",
+    "MoveOpenHelp": "Bu, Applications klasörünü açar ve Bondery Bridge uygulamasından çıkar. Sonra uygulamayı o klasöre sürükle.",
+    "MoveStepDrag": "Bondery Bridge uygulamasını Applications klasörüne sürükle.",
+    "MoveStepOpen": "Onu oradan aç.",
+    "MoveStepQuit": "Bondery Bridge uygulamasından çık.",
+    "MoveTitle": "Bondery Bridge uygulamasını Applications klasörüne taşı",
+    "MoveWhy": "Bondery Bridge, oturum açınca başlayabilmek ve kendini güncelleyebilmek için Applications klasöründe durmalı.",
     "NotBondery": "{host} bir Bondery sunucusu değil. Bondery’yi tarayıcıda açmak için kullandığın adresi gir.",
     "OpenBrowser": "Tarayıcıyı yeniden aç",
     "ServerHelp": "Bondery’yi tarayıcıda açmak için kullandığın adres.",

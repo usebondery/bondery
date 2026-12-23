@@ -17,8 +17,8 @@ function snapshot(overrides: Partial<WindowSnapshot> = {}): WindowSnapshot {
     email: "ada@example.com",
     linkedinConnected: true,
     linkedinName: "Ada Lovelace",
+    needsMove: false,
     nextSync: null,
-    notificationsPermitted: true,
     paused: false,
     peopleAdded: false,
     picture: null,
@@ -38,6 +38,7 @@ function snapshot(overrides: Partial<WindowSnapshot> = {}): WindowSnapshot {
 
 function handlers() {
   return {
+    onAttention: vi.fn(),
     onChangeServer: vi.fn(),
     onDisconnect: vi.fn(),
     onExport: vi.fn(),
@@ -141,19 +142,30 @@ describe("settings confirms", () => {
 });
 
 describe("settings extras", () => {
-  it("shows the notification banner only when permission is denied", async () => {
+  it("shows the notification helper and the attention switch", async () => {
     const user = userEvent.setup();
     const props = handlers();
+    renderWindow(<SettingsPanel exportMessage={null} snapshot={snapshot()} {...props} />);
+    expect(screen.getByText("Not seeing notifications?")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Open notification settings" }));
+    expect(props.onOpenNotificationSettings).toHaveBeenCalledWith();
+    await user.click(
+      screen.getByRole("switch", { name: "Notify me when something needs attention" }),
+    );
+    expect(props.onAttention).toHaveBeenCalledWith(false);
+  });
+
+  it("keeps the Applications notice when the app is not in Applications", () => {
     renderWindow(
       <SettingsPanel
         exportMessage={null}
-        snapshot={snapshot({ notificationsPermitted: false })}
-        {...props}
+        snapshot={snapshot({ needsMove: true })}
+        {...handlers()}
       />,
     );
-    expect(screen.getByText("Notifications are off", { exact: false })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Open System Settings" }));
-    expect(props.onOpenNotificationSettings).toHaveBeenCalledWith();
+    expect(
+      screen.getByText("Launch at login and updates may not work", { exact: false }),
+    ).toBeInTheDocument();
   });
 
   it("exports diagnostics from the advanced tab", async () => {

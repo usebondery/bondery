@@ -33,7 +33,7 @@
     "WrongTitle": "Different LinkedIn account"
   },
   "Done": {
-    "Attention": "Tell me when something needs my attention",
+    "Attention": "Notify me when something needs attention",
     "Body": "Connected as {name}. From now on, people you connect with on LinkedIn show up in Bondery the next day.",
     "Done": "Done",
     "ImportBody": "Import them once from a LinkedIn export.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge lives in the notification area. Click ^ next to the clock, then drag the icon onto the taskbar."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge will tell you here when something needs attention.",
+      "Title": "Notifications are on"
+    },
     "CheckIn": {
       "Body": "LinkedIn needs to see you about once a month. It takes a few seconds.",
       "Title": "Open LinkedIn once"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Uninstall Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Notifications are off for Bondery Bridge in System Settings.",
-      "OpenSystemSettings": "Open System Settings",
+      "Attention": "Notify me when something needs attention",
+      "NeedsMove": "Launch at login and updates may not work until Bondery Bridge is in Applications.",
+      "NeedsMoveHelp": "Quit Bondery Bridge, drag it into the Applications folder, then open it from there.",
+      "NotificationsHelp": "Not seeing notifications?",
+      "OpenNotificationSettings": "Open notification settings",
       "PeopleAdded": "Tell me when new people are added",
       "StartAtLogin": "Start Bondery Bridge when I log in",
       "SyncPace": "Syncs once a day, overnight or when your computer wakes up.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Sign-in didn't finish. Try again.",
     "Http": "Enter an address that starts with https://.",
     "InProgress": "Bondery Bridge is still finishing sign-in.",
+    "MoveContinue": "Continue without moving",
+    "MoveOpen": "Open Applications folder",
+    "MoveOpenHelp": "This opens Applications and quits Bondery Bridge. Then drag the app into that folder.",
+    "MoveStepDrag": "Drag Bondery Bridge into the Applications folder.",
+    "MoveStepOpen": "Open it from there.",
+    "MoveStepQuit": "Quit Bondery Bridge.",
+    "MoveTitle": "Move Bondery Bridge to Applications",
+    "MoveWhy": "Bondery Bridge needs to live in the Applications folder so it can start when you log in and update itself.",
     "NotBondery": "{host} isn't a Bondery server. Enter the address you use to open Bondery in your browser.",
     "OpenBrowser": "Open browser again",
     "ServerHelp": "The address you use to open Bondery in your browser.",

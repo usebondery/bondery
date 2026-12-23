@@ -2,6 +2,8 @@ import { detachPromise } from "@bondery/helpers/async";
 import { useEffect, useState } from "react";
 import {
   cancelSignIn,
+  continueWithoutMove,
+  openApplicationsFolder,
   openSignInLink,
   startSignIn,
   type WelcomeView,
@@ -47,6 +49,13 @@ export function WelcomeWindow() {
       onCancel={() => {
         detachPromise(cancelSignIn());
       }}
+      onContinueWithoutMove={() => {
+        detachPromise(
+          continueWithoutMove()
+            .then(() => welcomeView())
+            .then(setView, () => undefined),
+        );
+      }}
       onCopyLink={() => {
         const url = view?.signInUrl;
         if (url === null || url === undefined || url.length === 0) {
@@ -57,6 +66,9 @@ export function WelcomeWindow() {
             setCopied(true);
           }),
         );
+      }}
+      onOpenApplications={() => {
+        detachPromise(openApplicationsFolder());
       }}
       onOpenBrowser={() => {
         detachPromise(openSignInLink());

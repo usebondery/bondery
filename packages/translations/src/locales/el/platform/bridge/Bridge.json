@@ -33,7 +33,7 @@
     "WrongTitle": "Άλλος λογαριασμός LinkedIn"
   },
   "Done": {
-    "Attention": "Πες μου όταν κάτι χρειάζεται την προσοχή μου",
+    "Attention": "Ειδοποίησέ με όταν κάτι χρειάζεται προσοχή",
     "Body": "Σύνδεση ως {name}. Από εδώ και πέρα, τα άτομα με τα οποία συνδέεσαι στο LinkedIn εμφανίζονται στο Bondery την επόμενη μέρα.",
     "Done": "Τέλος",
     "ImportBody": "Κάνε εισαγωγή μία φορά από εξαγωγή του LinkedIn.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Το Bondery Bridge βρίσκεται στην περιοχή ειδοποιήσεων. Πάτησε το ^ δίπλα στο ρολόι και σύρε το εικονίδιο στη γραμμή εργασιών."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Το Bondery Bridge θα σου πει εδώ όταν κάτι χρειάζεται προσοχή.",
+      "Title": "Οι ειδοποιήσεις είναι ανοιχτές"
+    },
     "CheckIn": {
       "Body": "Το LinkedIn χρειάζεται να σε βλέπει περίπου μία φορά τον μήνα. Παίρνει λίγα δευτερόλεπτα.",
       "Title": "Άνοιξε το LinkedIn μία φορά"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Απεγκατάσταση του Bondery Bridge;"
     },
     "General": {
-      "NotificationsOff": "Οι ειδοποιήσεις για το Bondery Bridge είναι κλειστές στις Ρυθμίσεις συστήματος.",
-      "OpenSystemSettings": "Άνοιγμα Ρυθμίσεων συστήματος",
+      "Attention": "Ειδοποίησέ με όταν κάτι χρειάζεται προσοχή",
+      "NeedsMove": "Η εκκίνηση κατά τη σύνδεση και οι ενημερώσεις μπορεί να μην λειτουργούν όσο το Bondery Bridge δεν είναι στο Applications.",
+      "NeedsMoveHelp": "Κλείσε το Bondery Bridge, σύρε το στον φάκελο Applications και άνοιξέ το από εκεί.",
+      "NotificationsHelp": "Δεν βλέπεις ειδοποιήσεις;",
+      "OpenNotificationSettings": "Άνοιγμα ρυθμίσεων ειδοποιήσεων",
       "PeopleAdded": "Πες μου όταν προστίθενται νέα άτομα",
       "StartAtLogin": "Εκκίνηση του Bondery Bridge όταν συνδέομαι",
       "SyncPace": "Συγχρονίζει μία φορά την ημέρα, μέσα στη νύχτα ή όταν ξυπνά ο υπολογιστής σου.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Η σύνδεση δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
     "Http": "Βάλε διεύθυνση που αρχίζει με https://.",
     "InProgress": "Το Bondery Bridge ολοκληρώνει ακόμα τη σύνδεση.",
+    "MoveContinue": "Συνέχεια χωρίς μετακίνηση",
+    "MoveOpen": "Άνοιγμα φακέλου Applications",
+    "MoveOpenHelp": "Αυτό ανοίγει το Applications και κλείνει το Bondery Bridge. Μετά σύρε την εφαρμογή σε εκείνον τον φάκελο.",
+    "MoveStepDrag": "Σύρε το Bondery Bridge στον φάκελο Applications.",
+    "MoveStepOpen": "Άνοιξέ το από εκεί.",
+    "MoveStepQuit": "Κλείσε το Bondery Bridge.",
+    "MoveTitle": "Μετακίνησε το Bondery Bridge στο Applications",
+    "MoveWhy": "Το Bondery Bridge πρέπει να βρίσκεται στον φάκελο Applications για να ξεκινά όταν συνδέεσαι και να ενημερώνεται μόνο του.",
     "NotBondery": "Το {host} δεν είναι διακομιστής Bondery. Βάλε τη διεύθυνση με την οποία ανοίγεις το Bondery στο πρόγραμμα περιήγησης.",
     "OpenBrowser": "Άνοιγμα προγράμματος περιήγησης ξανά",
     "ServerHelp": "Η διεύθυνση με την οποία ανοίγεις το Bondery στο πρόγραμμα περιήγησης.",

@@ -206,7 +206,8 @@ impl Database {
     }
 
     pub fn set_attention(&self, enabled: bool) -> Result<(), Error> {
-        self.set(KEY_ATTENTION, bool_text(enabled))
+        self.set(KEY_ATTENTION, bool_text(enabled))?;
+        self.set(KEY_NOTIFICATIONS, bool_text(enabled))
     }
 
     pub fn set_updates_auto(&self, enabled: bool) -> Result<(), Error> {
@@ -226,7 +227,7 @@ impl Database {
     }
 
     pub fn attention(&self) -> Result<bool, Error> {
-        self.flag(KEY_ATTENTION, true)
+        Ok(self.flag(KEY_ATTENTION, true)? && self.flag(KEY_NOTIFICATIONS, true)?)
     }
 
     pub fn updates_auto(&self) -> Result<bool, Error> {
@@ -396,6 +397,16 @@ mod tests {
         assert_eq!(account.sync_hour, 2);
         assert_eq!(account.server_address, DEFAULT_SERVER);
         assert!(account.supports_sync);
+        assert!(db.attention().expect("attention"));
+        db.set_attention(false).expect("off");
+        assert!(!db.attention().expect("attention off"));
+        assert_eq!(
+            db.get(KEY_NOTIFICATIONS).expect("notifications").as_deref(),
+            Some("false")
+        );
+        db.set(KEY_NOTIFICATIONS, "false").expect("master off");
+        db.set(KEY_ATTENTION, "true").expect("attention on");
+        assert!(!db.attention().expect("both keys"));
         if let Err(error) = std::fs::remove_dir_all(dir) {
             log::warn!("remove temp settings dir: {error}");
         }

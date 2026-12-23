@@ -23,8 +23,11 @@ export const commands = {
 	openImport: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_import", undefined, options),
 	openLinkedinPassword: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_linkedin_password", undefined, options),
 	openNotificationSettings: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_notification_settings", undefined, options),
+	openApplicationsFolder: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_applications_folder", undefined, options),
 	openPeople: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_people", undefined, options),
 	openSignInLink: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_sign_in_link", undefined, options),
+	continueWithoutMove: (options?: InvokeOptions) => __TAURI_INVOKE<void>("continue_without_move", undefined, options),
+	offerAttentionTest: (options?: InvokeOptions) => __TAURI_INVOKE<void>("offer_attention_test", undefined, options),
 	setAttention: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_attention", { enabled }, options),
 	removeAllData: (options?: InvokeOptions) => __TAURI_INVOKE<null>("remove_all_data", undefined, options),
 	setPaused: (paused: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_paused", { paused }, options),
@@ -117,6 +120,8 @@ export type WelcomeView_Deserialize = {
 	defaultServer: boolean,
 	errorCode?: string | null,
 	signInUrl?: string | null,
+	needsMove: boolean,
+	showMoveStep: boolean,
 };
 
 export type WelcomeView_Serialize = {
@@ -126,6 +131,8 @@ export type WelcomeView_Serialize = {
 	defaultServer: boolean,
 	errorCode: string | null,
 	signInUrl: string | null,
+	needsMove: boolean,
+	showMoveStep: boolean,
 };
 
 export type WindowSnapshot = WindowSnapshot_Serialize | WindowSnapshot_Deserialize;
@@ -155,7 +162,7 @@ export type WindowSnapshot_Deserialize = {
 	connectPhase: string,
 	version: string,
 	platform: string,
-	notificationsPermitted: boolean,
+	needsMove: boolean,
 };
 
 export type WindowSnapshot_Serialize = {
@@ -183,7 +190,7 @@ export type WindowSnapshot_Serialize = {
 	connectPhase: string,
 	version: string,
 	platform: string,
-	notificationsPermitted: boolean,
+	needsMove: boolean,
 };
 
 /* Tauri Specta runtime */

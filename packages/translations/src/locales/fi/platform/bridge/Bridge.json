@@ -33,7 +33,7 @@
     "WrongTitle": "Eri LinkedIn-tili"
   },
   "Done": {
-    "Attention": "Kerro, kun jokin tarvitsee huomiotani",
+    "Attention": "Ilmoita, kun jokin tarvitsee huomiotani",
     "Body": "Yhdistetty nimellä {name}. Tästä eteenpäin henkilöt, joihin luot yhteyden LinkedInissä, näkyvät Bonderyssä seuraavana päivänä.",
     "Done": "Valmis",
     "ImportBody": "Tuo heidät kerran LinkedIn-viennistä.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge on ilmaisinalueella. Napsauta ^ kellon vieressä ja vedä kuvake tehtäväpalkkiin."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge kertoo täällä, kun jokin tarvitsee huomiotasi.",
+      "Title": "Ilmoitukset ovat päällä"
+    },
     "CheckIn": {
       "Body": "LinkedInin pitää nähdä sinut noin kerran kuussa. Se vie muutaman sekunnin.",
       "Title": "Avaa LinkedIn kerran"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Poistetaanko Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Ilmoitukset on poistettu käytöstä Bondery Bridgelle Järjestelmäasetuksissa.",
-      "OpenSystemSettings": "Avaa Järjestelmäasetukset",
+      "Attention": "Ilmoita, kun jokin tarvitsee huomiotani",
+      "NeedsMove": "Käynnistys kirjautuessa ja päivitykset eivät ehkä toimi, ennen kuin Bondery Bridge on kansiossa Applications.",
+      "NeedsMoveHelp": "Lopeta Bondery Bridge, vedä se Applications-kansioon ja avaa se sieltä.",
+      "NotificationsHelp": "Etkö näe ilmoituksia?",
+      "OpenNotificationSettings": "Avaa ilmoitusasetukset",
       "PeopleAdded": "Kerro, kun uusia henkilöitä lisätään",
       "StartAtLogin": "Käynnistä Bondery Bridge, kun kirjaudun sisään",
       "SyncPace": "Synkronoi kerran päivässä, yöllä tai kun tietokone herää.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Kirjautuminen ei valmistunut. Yritä uudelleen.",
     "Http": "Kirjoita osoite, joka alkaa merkeillä https://.",
     "InProgress": "Bondery Bridge viimeistelee vielä kirjautumista.",
+    "MoveContinue": "Jatka siirtämättä",
+    "MoveOpen": "Avaa Applications-kansio",
+    "MoveOpenHelp": "Tämä avaa Applications-kansion ja lopettaa Bondery Bridgen. Vedä sitten appi siihen kansioon.",
+    "MoveStepDrag": "Vedä Bondery Bridge Applications-kansioon.",
+    "MoveStepOpen": "Avaa se sieltä.",
+    "MoveStepQuit": "Lopeta Bondery Bridge.",
+    "MoveTitle": "Siirrä Bondery Bridge kansioon Applications",
+    "MoveWhy": "Bondery Bridgen pitää olla Applications-kansiossa, jotta se voi käynnistyä kirjautuessa ja päivittää itsensä.",
     "NotBondery": "{host} ei ole Bondery-palvelin. Kirjoita osoite, jolla avaat Bonderyn selaimessa.",
     "OpenBrowser": "Avaa selain uudelleen",
     "ServerHelp": "Osoite, jolla avaat Bonderyn selaimessa.",

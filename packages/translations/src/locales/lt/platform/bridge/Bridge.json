@@ -33,7 +33,7 @@
     "WrongTitle": "Kita LinkedIn paskyra"
   },
   "Done": {
-    "Attention": "Pranešk man, kai kam nors reikia mano dėmesio",
+    "Attention": "Pranešti, kai kam nors reikia dėmesio",
     "Body": "Prijungta kaip {name}. Nuo šiol asmenys, su kuriais užmezgi kontaktą LinkedIn, kitą dieną atsiranda Bondery.",
     "Done": "Atlikta",
     "ImportBody": "Importuok juos vieną kartą iš LinkedIn eksporto.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge yra pranešimų srityje. Spustelėk ^ šalia laikrodžio ir tempk piktogramą į užduočių juostą."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge čia praneš, kai kam nors reikės dėmesio.",
+      "Title": "Pranešimai įjungti"
+    },
     "CheckIn": {
       "Body": "LinkedIn turi tave matyti maždaug kartą per mėnesį. Tai trunka kelias sekundes.",
       "Title": "Atidaryk LinkedIn kartą"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Pašalinti Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Pranešimai programai Bondery Bridge išjungti sistemos nustatymuose.",
-      "OpenSystemSettings": "Atidaryti sistemos nustatymus",
+      "Attention": "Pranešti, kai kam nors reikia dėmesio",
+      "NeedsMove": "Paleidimas prisijungus ir naujinimai gali neveikti, kol Bondery Bridge nėra aplanke Applications.",
+      "NeedsMoveHelp": "Uždarykite Bondery Bridge, nuvilkite jį į aplanką Applications ir atidarykite iš ten.",
+      "NotificationsHelp": "Ar nematote pranešimų?",
+      "OpenNotificationSettings": "Atidaryti pranešimų nustatymus",
       "PeopleAdded": "Pranešk man, kai pridedama naujų asmenų",
       "StartAtLogin": "Paleisti Bondery Bridge, kai prisijungiu",
       "SyncPace": "Sinchronizuoja kartą per dieną, naktį arba kai tavo kompiuteris atsibunda.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Prisijungimas nebaigtas. Bandyk dar kartą.",
     "Http": "Įvesk adresą, kuris prasideda https://.",
     "InProgress": "Bondery Bridge dar baigia prisijungimą.",
+    "MoveContinue": "Tęsti neperkėlus",
+    "MoveOpen": "Atidaryti aplanką Applications",
+    "MoveOpenHelp": "Tai atidaro Applications ir uždaro Bondery Bridge. Tada nuvilkite programą į tą aplanką.",
+    "MoveStepDrag": "Nuvilkite Bondery Bridge į aplanką Applications.",
+    "MoveStepOpen": "Atidarykite jį iš ten.",
+    "MoveStepQuit": "Uždarykite Bondery Bridge.",
+    "MoveTitle": "Perkelkite Bondery Bridge į Applications",
+    "MoveWhy": "Bondery Bridge turi būti aplanke Applications, kad galėtų pasileisti prisijungus ir pats atsinaujinti.",
     "NotBondery": "{host} nėra Bondery serveris. Įvesk adresą, kuriuo atidarai Bondery naršyklėje.",
     "OpenBrowser": "Dar kartą atidaryti naršyklę",
     "ServerHelp": "Adresas, kuriuo atidarai Bondery naršyklėje.",

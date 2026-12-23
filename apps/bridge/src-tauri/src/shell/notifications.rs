@@ -1,7 +1,6 @@
 use std::sync::Arc;
 
 use bridge_core::{BridgeCore, NoticeTarget, PlannedNotice, PresentQuery};
-use tauri::plugin::PermissionState;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_notification::NotificationExt;
 
@@ -90,9 +89,33 @@ const fn target_id(target: NoticeTarget) -> &'static str {
     }
 }
 
-pub fn notifications_permitted(app: &AppHandle) -> bool {
-    !matches!(
-        app.notification().permission_state(),
-        Ok(PermissionState::Denied)
-    )
+/// Send the one test notification that puts the macOS permission prompt in context.
+pub fn send_attention_test(app: &AppHandle) {
+    let Some(core) = app.try_state::<Arc<BridgeCore>>() else {
+        return;
+    };
+    let locale = locale(core.inner());
+    let title = bridge_core::translate(&locale, "Notice.AttentionOn.Title", &[]);
+    let body = bridge_core::translate(&locale, "Notice.AttentionOn.Body", &[]);
+    if let Err(error) = app
+        .notification()
+        .builder()
+        .title(&title)
+        .body(&body)
+        .show()
+    {
+        log::error!("attention test notification: {error}");
+    }
+}
+
+/// Send the Done-screen test notification once, when attention is already on.
+pub fn offer_attention_test(app: &AppHandle) {
+    let Some(core) = app.try_state::<Arc<BridgeCore>>() else {
+        return;
+    };
+    match core.take_attention_test() {
+        Ok(true) => send_attention_test(app),
+        Ok(false) => {}
+        Err(error) => log::error!("attention test: {error}"),
+    }
 }

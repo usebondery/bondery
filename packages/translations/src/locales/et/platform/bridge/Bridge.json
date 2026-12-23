@@ -33,7 +33,7 @@
     "WrongTitle": "Teine LinkedIni konto"
   },
   "Done": {
-    "Attention": "Ütle mulle, kui miski vajab mu tähelepanu",
+    "Attention": "Teavita mind, kui miski vajab tähelepanu",
     "Body": "Ühendatud kasutajana {name}. Edaspidi ilmuvad inimesed, kellega LinkedInis ühenduse lood, Bonderysse järgmisel päeval.",
     "Done": "Valmis",
     "ImportBody": "Impordi nad üks kord LinkedIni väljavõttest.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge on teatiste alas. Klõpsa ^ kella kõrval ja lohista ikoon tegumiribale."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge annab siin teada, kui miski vajab tähelepanu.",
+      "Title": "Teavitused on sees"
+    },
     "CheckIn": {
       "Body": "LinkedIn peab sind nägema umbes kord kuus. See võtab paar sekundit.",
       "Title": "Ava LinkedIn üks kord"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Kas desinstallida Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Teavitused rakendusele Bondery Bridge on süsteemisätetes väljas.",
-      "OpenSystemSettings": "Ava süsteemisätted",
+      "Attention": "Teavita mind, kui miski vajab tähelepanu",
+      "NeedsMove": "Sisselogimisel käivitumine ja uuendused ei pruugi töötada, kuni Bondery Bridge pole kaustas Applications.",
+      "NeedsMoveHelp": "Sulge Bondery Bridge, lohista see kausta Applications ja ava see sealt.",
+      "NotificationsHelp": "Kas sa ei näe teavitusi?",
+      "OpenNotificationSettings": "Ava teavituste sätted",
       "PeopleAdded": "Ütle mulle, kui lisatakse uusi inimesi",
       "StartAtLogin": "Käivita Bondery Bridge, kui sisse login",
       "SyncPace": "Sünkroonib kord päevas, öösel või kui su arvuti ärkab.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Sisselogimine ei lõppenud. Proovi uuesti.",
     "Http": "Sisesta aadress, mis algab tekstiga https://.",
     "InProgress": "Bondery Bridge alles veel lõpetab sisselogimist.",
+    "MoveContinue": "Jätka ilma liigutamata",
+    "MoveOpen": "Ava kaust Applications",
+    "MoveOpenHelp": "See avab kausta Applications ja sulgeb Bondery Bridge'i. Seejärel lohista rakendus sellesse kausta.",
+    "MoveStepDrag": "Lohista Bondery Bridge kausta Applications.",
+    "MoveStepOpen": "Ava see sealt.",
+    "MoveStepQuit": "Sulge Bondery Bridge.",
+    "MoveTitle": "Liiguta Bondery Bridge kausta Applications",
+    "MoveWhy": "Bondery Bridge peab olema kaustas Applications, et see saaks sisselogimisel käivituda ja end ise uuendada.",
     "NotBondery": "{host} ei ole Bondery server. Sisesta aadress, millega avad Bondery brauseris.",
     "OpenBrowser": "Ava brauser uuesti",
     "ServerHelp": "Aadress, millega avad Bondery brauseris.",

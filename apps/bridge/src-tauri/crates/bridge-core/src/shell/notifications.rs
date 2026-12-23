@@ -58,12 +58,14 @@ pub struct NoticeLedger {
     pub update_required: bool,
     pub watchdog: bool,
     pub people_added_days: Vec<String>,
+    pub attention_test_sent: bool,
 }
 
 pub struct NoticeInput<'a> {
     pub status: &'a str,
     pub previously_signed_in: bool,
     pub throttle_streak: i64,
+    pub attention_opt_in: bool,
     pub people_opt_in: bool,
     pub added_count: u32,
     pub names: &'a [&'a str],
@@ -73,6 +75,18 @@ pub struct NoticeInput<'a> {
     pub local_day: &'a str,
     pub locale: &'a str,
     pub ledger: &'a NoticeLedger,
+}
+
+/// True when the attention switch moved from off to on.
+#[must_use]
+pub const fn attention_switch_turned_on(was_enabled: bool, enabled: bool) -> bool {
+    enabled && !was_enabled
+}
+
+/// True when the Done screen should send the test notification once.
+#[must_use]
+pub const fn attention_test_on_done(attention_on: bool, already_sent: bool) -> bool {
+    attention_on && !already_sent
 }
 
 /// Drop episode flags that no longer match the projected status.
@@ -105,6 +119,9 @@ pub fn reconcile(ledger: &mut NoticeLedger, status: &str) {
 #[must_use]
 pub fn plan_notice(input: &NoticeInput<'_>) -> Option<PlannedNotice> {
     let kind = kind_for(input)?;
+    if kind != NoticeKind::PeopleAdded && !input.attention_opt_in {
+        return None;
+    }
     if !allowed(kind, input) {
         return None;
     }
@@ -268,6 +285,7 @@ mod tests {
             status,
             previously_signed_in: true,
             throttle_streak: 3,
+            attention_opt_in: true,
             people_opt_in: true,
             added_count: 3,
             names: &["Ada", "Grace", "Lin"],
@@ -384,5 +402,30 @@ mod tests {
         assert!(plan_notice(&input("offline", &ledger)).is_none());
         assert!(plan_notice(&input("server_unreachable", &ledger)).is_none());
         assert!(plan_notice(&input("watching", &ledger)).is_none());
+    }
+
+    #[test]
+    fn attention_off_blocks_problem_notices_and_keeps_people_added() {
+        let ledger = NoticeLedger::default();
+        let mut off = input("auth_required", &ledger);
+        off.attention_opt_in = false;
+        assert!(plan_notice(&off).is_none());
+
+        let mut people = input("ok", &ledger);
+        people.attention_opt_in = false;
+        assert!(plan_notice(&people).is_some());
+    }
+
+    #[test]
+    fn attention_test_sends_once_per_switch_on_and_once_on_done() {
+        assert!(!attention_switch_turned_on(true, true));
+        assert!(!attention_switch_turned_on(true, false));
+        assert!(!attention_switch_turned_on(false, false));
+        assert!(attention_switch_turned_on(false, true));
+
+        assert!(attention_test_on_done(true, false));
+        assert!(!attention_test_on_done(true, true));
+        assert!(!attention_test_on_done(false, false));
+        assert!(!attention_test_on_done(false, true));
     }
 }

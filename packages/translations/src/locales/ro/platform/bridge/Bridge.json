@@ -33,7 +33,7 @@
     "WrongTitle": "Alt cont LinkedIn"
   },
   "Done": {
-    "Attention": "Anunță-mă când ceva are nevoie de atenția mea",
+    "Attention": "Anunță-mă când ceva are nevoie de atenție",
     "Body": "Conexiune activă pentru {name}. De acum, persoanele cu care te conectezi pe LinkedIn apar în Bondery a doua zi.",
     "Done": "Termina",
     "ImportBody": "Importă-i o singură dată dintr-un export LinkedIn.",
@@ -45,6 +45,10 @@
     "WindowsHint": "Bondery Bridge stă în zona de notificări. Apasă pe ^ lângă ceas, apoi trage pictograma pe bara de activități."
   },
   "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge îți va spune aici când ceva are nevoie de atenție.",
+      "Title": "Notificările sunt pornite"
+    },
     "CheckIn": {
       "Body": "LinkedIn trebuie să te vadă cam o dată pe lună. Durează câteva secunde.",
       "Title": "Deschide LinkedIn o dată"
@@ -116,8 +120,11 @@
       "UninstallTitle": "Dezinstalezi Bondery Bridge?"
     },
     "General": {
-      "NotificationsOff": "Notificările pentru Bondery Bridge sunt oprite în Configurări de sistem.",
-      "OpenSystemSettings": "Deschide Configurări de sistem",
+      "Attention": "Anunță-mă când ceva are nevoie de atenție",
+      "NeedsMove": "Pornirea la autentificare și actualizările pot să nu funcționeze cât timp Bondery Bridge nu este în Applications.",
+      "NeedsMoveHelp": "Închide Bondery Bridge, trage-l în dosarul Applications și deschide-l de acolo.",
+      "NotificationsHelp": "Nu vezi notificările?",
+      "OpenNotificationSettings": "Deschide setările de notificări",
       "PeopleAdded": "Anunță-mă când se adaugă persoane noi",
       "StartAtLogin": "Pornește Bondery Bridge când mă autentific",
       "SyncPace": "Sincronizează o dată pe zi, peste noapte sau când computerul se trezește.",
@@ -215,6 +222,14 @@
     "ExchangeFailed": "Autentificarea nu s-a încheiat. Încearcă din nou.",
     "Http": "Introdu o adresă care începe cu https://.",
     "InProgress": "Bondery Bridge încă termină autentificarea.",
+    "MoveContinue": "Continuă fără mutare",
+    "MoveOpen": "Deschide dosarul Applications",
+    "MoveOpenHelp": "Asta deschide Applications și închide Bondery Bridge. Apoi trage aplicația în acel dosar.",
+    "MoveStepDrag": "Trage Bondery Bridge în dosarul Applications.",
+    "MoveStepOpen": "Deschide-l de acolo.",
+    "MoveStepQuit": "Închide Bondery Bridge.",
+    "MoveTitle": "Mută Bondery Bridge în Applications",
+    "MoveWhy": "Bondery Bridge trebuie să stea în dosarul Applications ca să poată porni la autentificare și să se actualizeze singur.",
     "NotBondery": "{host} nu este un server Bondery. Introdu adresa cu care deschizi Bondery în browser.",
     "OpenBrowser": "Deschide browserul din nou",
     "ServerHelp": "Adresa cu care deschizi Bondery în browser.",
