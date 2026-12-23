@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar } from "@mantine/core";
+import { PhotoAvatar } from "@bondery/mantine-next";
 import { getAvatarColorFromName } from "@/lib/contacts/avatarColor";
 
 interface ContactAvatarProps {
@@ -35,7 +35,7 @@ export function ContactAvatar({
   style,
 }: ContactAvatarProps) {
   return (
-    <Avatar
+    <PhotoAvatar
       className={className}
       color={getAvatarColorFromName(firstName, lastName)}
       name={contactName}

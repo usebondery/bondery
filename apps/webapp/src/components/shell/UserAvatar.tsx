@@ -1,8 +1,8 @@
 "use client";
 
-import { Avatar, type AvatarProps } from "@mantine/core";
+import { PhotoAvatar, type PhotoAvatarProps } from "@bondery/mantine-next";
 
-interface UserAvatarProps extends Omit<AvatarProps, "name" | "alt" | "src"> {
+interface UserAvatarProps extends Omit<PhotoAvatarProps, "name" | "alt" | "src"> {
   avatarUrl: string | null;
   onClick?: () => void;
   style?: React.CSSProperties;
@@ -25,7 +25,7 @@ export function UserAvatar({
   const combinedStyle = typeof size === "number" ? { ...style, borderRadius: "50%" } : style;
 
   return (
-    <Avatar
+    <PhotoAvatar
       alt={`${userName}'s avatar`}
       name={userName}
       onClick={onClick}

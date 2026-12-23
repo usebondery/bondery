@@ -13,6 +13,7 @@ import { AppShellWrapper } from "@/components/shell/AppShellWrapper";
 import { ColorSchemeSync } from "@/components/shell/ColorSchemeSync";
 import { ProductAnalyticsShellSync } from "@/components/shell/ProductAnalyticsShellSync";
 import { ServiceWorkerRegistration } from "@/components/shell/ServiceWorkerRegistration";
+import { ShellSessionRecovery } from "@/components/shell/ShellSessionRecovery";
 import { SyncWakeRegistrar } from "@/components/shell/SyncWakeRegistrar";
 import { UserSessionProvider } from "@/components/shell/UserSessionProvider";
 import { BYPASS_ONBOARDING_ONCE_COOKIE } from "@/lib/auth/constants";
@@ -62,7 +63,7 @@ export default async function AppShellLayout({ children }: { children: React.Rea
     session.user.name,
     session.user.email,
   );
-  const avatarUrl = userSession?.avatarUrl ?? session.user.image ?? null;
+  const avatarUrl = userSession?.avatarUrl ?? null;
   const colorScheme = userSession?.colorScheme ?? "auto";
 
   if (shellReady && userSession) {
@@ -91,6 +92,7 @@ export default async function AppShellLayout({ children }: { children: React.Rea
       {/* Headless shell components render nothing on the server. See AfterHydration. */}
       <AfterHydration>
         <AppShellRefreshRegistrar />
+        {userSession ? null : <ShellSessionRecovery />}
         <ProductAnalyticsShellSync />
         <SyncWakeRegistrar />
         <ServiceWorkerRegistration />
