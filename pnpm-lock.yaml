@@ -356,6 +356,9 @@ importers:
         specifier: ^18.0.3
         version: 18.0.3(@types/react@19.3.0)(i18next@27.2.2(typescript@7.0.2))(react@19.3.0)(typescript@7.0.2)
     devDependencies:
+      '@bondery/connectors':
+        specifier: workspace:*
+        version: link:../../packages/connectors
       '@bondery/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config

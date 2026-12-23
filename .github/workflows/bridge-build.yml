@@ -53,9 +53,12 @@ jobs:
           components: clippy, rustfmt
           targets: ${{ matrix.rust_targets }}
 
-      - name: Build workspace packages the app needs
+      # The Rust build embeds the connectors bundle (packages/connectors/dist)
+      # and generate_context! needs the app's own frontend (apps/bridge/dist),
+      # so build the app and everything it depends on before cargo runs.
+      - name: Build the app frontend and the workspace packages it needs
         shell: bash
-        run: pnpm exec turbo run build --filter=@bondery/bridge^...
+        run: pnpm exec turbo run build --filter=@bondery/bridge...
 
       - name: Check Rust formatting and bridge-core tests
         shell: bash
