@@ -148,22 +148,20 @@ fn disable_autostart_files() {
 
 #[cfg(windows)]
 fn disable_windows_run_key() {
-    let _ = std::process::Command::new("reg")
-        .args([
-            "delete",
-            r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
-            "/v",
-            "Bondery Bridge",
-            "/f",
-        ])
-        .status();
-    let _ = std::process::Command::new("reg")
-        .args([
-            "delete",
-            r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
-            "/v",
-            "bondery-bridge",
-            "/f",
-        ])
-        .status();
+    for name in ["Bondery Bridge", "bondery-bridge"] {
+        // `reg` exits with 1 when the value is absent, which is the state we want.
+        // Only a failure to run `reg` at all is worth a log line.
+        if let Err(error) = std::process::Command::new("reg")
+            .args([
+                "delete",
+                r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+                "/v",
+                name,
+                "/f",
+            ])
+            .status()
+        {
+            log::warn!("remove Run value {name}: {error}");
+        }
+    }
 }
