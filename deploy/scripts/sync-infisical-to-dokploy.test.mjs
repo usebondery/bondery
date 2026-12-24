@@ -213,7 +213,8 @@ describe("sync-infisical-to-dokploy", () => {
   it("readDokployConfig resolves services compose id", () => {
     const config = configOf(servicesEnv, "services");
     assert.equal(config.composeId, "services-compose-id");
-    assert.equal(config.webhookKey, "BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK");
+    assert.equal(config.deployVia, "api");
+    assert.equal(config.deployWebhook, "");
     assert.equal(config.target, "services");
   });
 

@@ -26,7 +26,7 @@ on:
         type: boolean
         default: true
       redeploy:
-        description: "Trigger redeploy webhook"
+        description: "Redeploy after the sync (production services: waits for approval)"
         type: boolean
         default: false
 
@@ -35,7 +35,18 @@ permissions:
   id-token: write
 
 jobs:
+  # A redeploy of the production product stack applies whatever is on `release`, so it needs the
+  # same approval as a release.
+  production_gate:
+    if: inputs.deployment == 'production' && inputs.target == 'services' && inputs.redeploy && !inputs.dry_run
+    environment: production-containers
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Production redeploy approved"
+
   sync-ops:
+    needs: production_gate
+    if: always() && (needs.production_gate.result == 'success' || needs.production_gate.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -282,22 +282,28 @@ jobs:
       checkout_ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || needs.validate.outputs.tag }}
       image_tag: ${{ needs.validate.outputs.version }}
 
-  extension_production_gate:
+  # Every path to production waits here, a retry-promote of one component included. The approval is
+  # the required reviewer of this environment (repository settings): without one the job passes by
+  # itself. Approve when the Chrome Web Store shows this version.
+  production_gate:
     needs: [ detect_changes, smoke_release ]
-    if: ${{ needs.smoke_release.result == 'success' && needs.detect_changes.outputs.extension == 'true' }}
+    if: >-
+      always() &&
+      needs.smoke_release.result == 'success' &&
+      (needs.detect_changes.outputs.api == 'true' || needs.detect_changes.outputs.webapp == 'true')
     environment: production-containers
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Extension gate approved — promote to :production"
+      - run: echo "Production approved"
 
   # No component moves to :production unless the whole release passed its smoke.
   promote_production_api:
-    needs: [ validate, detect_changes, smoke_release, extension_production_gate ]
+    needs: [ validate, detect_changes, smoke_release, production_gate ]
     if: >-
       always() &&
       needs.smoke_release.result == 'success' &&
       needs.detect_changes.outputs.api == 'true' &&
-      (needs.extension_production_gate.result == 'success' || needs.extension_production_gate.result == 'skipped')
+      needs.production_gate.result == 'success'
     uses: ./.github/workflows/shared-promote-production.yml
     secrets: inherit
     with:
@@ -305,12 +311,12 @@ jobs:
       version: ${{ needs.validate.outputs.version }}
 
   promote_production_webapp:
-    needs: [ validate, detect_changes, smoke_release, extension_production_gate ]
+    needs: [ validate, detect_changes, smoke_release, production_gate ]
     if: >-
       always() &&
       needs.smoke_release.result == 'success' &&
       needs.detect_changes.outputs.webapp == 'true' &&
-      (needs.extension_production_gate.result == 'success' || needs.extension_production_gate.result == 'skipped')
+      needs.production_gate.result == 'success'
     uses: ./.github/workflows/shared-promote-production.yml
     secrets: inherit
     with:
@@ -389,6 +395,7 @@ jobs:
       - release_api
       - release_webapp
       - release_extension
+      - production_gate
       - deploy_production
     if: always() && needs.validate.result == 'success'
     runs-on: ubuntu-latest
@@ -409,6 +416,7 @@ jobs:
           RELEASE_WEBAPP_RESULT: ${{ needs.release_webapp.result }}
           EXTENSION_RESULT: ${{ needs.release_extension.result }}
           DEPLOY_RESULT: ${{ needs.deploy_production.result }}
+          GATE_RESULT: ${{ needs.production_gate.result }}
           API_CHANGED: ${{ needs.detect_changes.outputs.api }}
           WEBAPP_CHANGED: ${{ needs.detect_changes.outputs.webapp }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
@@ -444,6 +452,8 @@ jobs:
           BODY_FILE=$(mktemp)
           if component_ok "$RELEASE_API_RESULT" && \
             component_ok "$RELEASE_WEBAPP_RESULT" && \
+            component_ok "$GATE_RESULT" && \
+            component_ok "$DEPLOY_RESULT" && \
             extension_ok; then
             cat > "$BODY_FILE" <<EOF
           [Docs](https://usebondery.com/docs) · [Changelog](https://usebondery.com/docs/changelog)

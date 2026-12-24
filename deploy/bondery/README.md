@@ -74,15 +74,15 @@ Do not upgrade or roll back api/webapp independently in production — contract 
 
 Schema migrations run automatically via `api` `pre_start` on deploy — no separate `db:migrate:deploy` step for Compose deployments.
 
-### CI redeploy webhook (Bondery production)
+### CI deploy (Bondery production)
 
-After `vX.Y.Z` release tags: GitHub Actions promotes the semver images, runs ONE compose smoke for api and webapp together, and moves `:production` only for a release that passed. It then fetches **production Infisical**, sets `BONDERY_INFRA_VERSION=X.Y.Z` on the Dokploy Compose app through the Dokploy API, and calls `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK` with `refs/heads/release`. The deploy runs only when every component of the release is ready, and it runs the pinned version, not the floating `:production` tag. Configure the Dokploy Compose app branch to **`release`**. See [dokploy.mdx](../../docs/contributing/dokploy.mdx).
+After `vX.Y.Z` release tags: GitHub Actions promotes the semver images, runs ONE compose smoke for api and webapp together, and moves `:production` only for a release that passed. It then fetches **production Infisical**, sets `BONDERY_INFRA_VERSION=X.Y.Z` on the Dokploy Compose app and starts the deploy, both through the Dokploy API. All of this waits for the `production-containers` approval. The deploy runs only when every component of the release is ready, and it runs the pinned version, not the floating `:production` tag. Configure the Dokploy Compose app branch to **`release`** and turn **Autodeploy** off, or a push to `release` deploys at once, without the approval. See [dokploy.mdx](../../docs/contributing/dokploy.mdx).
 
 ### Infisical → Dokploy env sync
 
 Product stack secrets and hostnames can be synced via [`.github/workflows/sync-dokploy-env.yml`](../../.github/workflows/sync-dokploy-env.yml):
 
-- **Production:** `deployment: production`, `target: services` — Infisical production; requires `BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID` (and optional `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK`).
+- **Production:** `deployment: production`, `target: services` — Infisical production; requires `BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID`. A redeploy waits for the `production-containers` approval.
 - **Beta:** `deployment: beta`, `target: services` — Infisical **staging** app secrets + production ops keys; requires `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID` and optional `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK` in Infisical **production**.
 
 See [workflows README](../../.github/workflows/README.md#dokploy-env-sync-sync-dokploy-envyml).

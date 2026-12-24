@@ -11,7 +11,7 @@ PR → verify → merge main → stage-images (:sha; on a named RC cut: whole-re
 → ONE smoke of the whole release (api + webapp, real Traefik)
 → STOP until user confirms Chrome Web Store listing is live
 → approve production-containers → :production + :latest for both components
-→ deploy_production pins BONDERY_INFRA_VERSION=X.Y.Z in Dokploy, then redeploys (never "either component")
+→ deploy_production pins BONDERY_INFRA_VERSION=X.Y.Z in Dokploy, then deploys through the Dokploy API (never "either component")
 → record the live extension version: pnpm run release:record-extension X.Y.Z, then sync-version
 → git push origin main:release  (website CD; not extension-gated)
 → post-release comms (monthly)
@@ -24,6 +24,13 @@ PR → verify → merge main → stage-images (:sha; on a named RC cut: whole-re
 RC tags (`vX.Y.Z-rc.N`) never run CWS and never touch production-containers.
 
 Agents must **stop and ask** after the production tag's CWS job until the user confirms CWS approval.
+
+Before you push `release` or the tag, check that both locks hold:
+
+1. The `production-containers` environment has a required reviewer. Without one the gate passes by itself: `gh api repos/usebondery/bondery/environments/production-containers --jq .protection_rules`.
+2. Autodeploy is off on the Dokploy production product app. With it on, the push to `release` deploys the new compose file at once. CI turns it off in each release, but only after that push.
+
+The approval is also the moment for a fresh database and storage backup.
 
 ## Extension unchanged
 

@@ -5,3 +5,7 @@ last_updated: 2026-12-23
 ---
 
 ## [Unreleased]
+
+### 🤖 CI
+
+- Contributors: nothing of a production release goes live before its approval. Before, Dokploy deployed changes to storage, database and proxy settings as soon as the `release` branch moved, and a retry of one component skipped the approval. A release that is not approved also stays a draft on GitHub. See `/docs/contributing/dokploy`.
