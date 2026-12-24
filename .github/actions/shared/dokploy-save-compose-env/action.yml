@@ -7,7 +7,7 @@ inputs:
     required: false
     default: "true"
   redeploy:
-    description: Trigger redeploy webhook
+    description: Redeploy through the Dokploy API after the save
     required: false
     default: "false"
   target:

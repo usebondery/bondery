@@ -24,10 +24,10 @@ Two Compose apps, same file:
 ## Continuous deploy
 
 1. Merge website/marketing changes to `main` (PRs run path-filtered `website-build` in [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml) — pruned `turbo build --filter=website`, same recipe as Docker).
-2. [`stage-images.yml`](../../.github/workflows/stage-images.yml) on `main` tags website `:beta` + `:sha-<short>` and notifies the staging website webhook (`refs/heads/main`) when set.
+2. [`stage-images.yml`](../../.github/workflows/stage-images.yml) on `main` tags website `:beta` + `:sha-<short>` on a named RC cut, then deploys the beta website through the Dokploy API.
 3. Promote production: `git push origin main:release`.
 4. [`.github/workflows/deploy-website.yml`](../../.github/workflows/deploy-website.yml) builds the Docker image and pushes `:production` + `:sha-<short>` (no separate host gate; release smoke validates the image). Production CD stays on this workflow — it does not learn about beta.
-5. Dokploy pulls `:production` (`pull_policy: always`) — configure a redeploy webhook (`BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK` in Infisical production) or redeploy manually. In Dokploy, set the production Compose app branch to **`release`** (CI always sends `refs/heads/release` in the webhook payload, including manual workflow runs). Set the beta app branch to **`main`**.
+5. Dokploy pulls `:production` (`pull_policy: always`) — the workflow starts the deploy through the Dokploy API after the smoke. In Dokploy, set the production Compose app branch to **`release`** and the beta app branch to **`main`**, and turn **Autodeploy** off on both. CI turns it off again before each deploy.
 
 Host CI and production images pin Node 26 (`.nvmrc` / `node:26-slim`). Dependencies use pnpm 12.11.2. Release `smoke` validates the production container runtime.
 
@@ -69,16 +69,16 @@ node deploy/ops/scripts/check-compose.mjs
 2. **Stop** the old Nixpacks/Railpack website Dokploy app (avoid Traefik `Host()` collision on `usebondery.com`).
 3. Create this Compose app, set `.env` domains, deploy.
 4. Smoke: `/health/live`, `/health/ready`, home page, blog.
-5. Optionally set `BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK` in Infisical production for automatic redeploys after release pushes.
+5. Set `BONDERY_OPS_DOKPLOY_OPS_COMPOSE_ID` in Infisical production. `deploy-website.yml` needs it to deploy the app.
 
 ## Infisical → Dokploy env sync
 
 Domain hostnames (and `BONDERY_INFRA_TRAEFIK_PREFIX` when set) can be synced from Infisical to the website Dokploy app via [`.github/workflows/sync-dokploy-env.yml`](../../.github/workflows/sync-dokploy-env.yml):
 
 - **Production:** `deployment: production`, `target: website`.
-- **Beta:** `deployment: beta`, `target: website` → `website-beta`. Infisical **production** keys: `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID` and optional `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK`.
+- **Beta:** `deployment: beta`, `target: website` → `website-beta`. Infisical **production** key: `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID`.
 
-Dokploy API creds and optional redeploy webhooks are stored in Infisical (not GitHub secrets).
+Dokploy API creds are stored in Infisical (not GitHub secrets).
 
 **Not synced** (keep in Dokploy UI): `BONDERY_INFRA_GIT_SHA`, `BONDERY_INFRA_VERSION`. `BONDERY_INFRA_WEBSITE_IMAGE_TAG` syncs from Infisical (`production` or omit in production, `beta` in staging).
 

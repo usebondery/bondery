@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 
-import { getDokploySyncWebhookBranch } from "@bondery/helpers/env";
+import { runAgainstDokploy } from "./dokploy-stand-in.mjs";
 import {
-  buildDeployWebhookPayload,
   buildOpsUploadPayload,
   buildUploadPayload,
   formatEnvPayload,
@@ -13,6 +13,7 @@ import {
   readDokployConfig,
 } from "./sync-infisical-to-dokploy.mjs";
 
+const SCRIPT = fileURLToPath(new URL("./sync-infisical-to-dokploy.mjs", import.meta.url));
 const INFRA_VERSION_LINE_RE = /BONDERY_INFRA_VERSION=1\.8\.2/u;
 const WEBAPP_DOMAIN_LINE_RE = /BONDERY_INFRA_WEBAPP_DOMAIN=app\.usebondery\.com/u;
 
@@ -42,6 +43,11 @@ function uploadKeysOf(env, target) {
 /** @returns {ReturnType<typeof readDokployConfig> extends { ok: true; value: infer T } ? T : never} */
 function configOf(env, target) {
   return expectOk(readDokployConfig(env, target), `readDokployConfig(${target})`);
+}
+
+/** The app env without the connection keys, which the stand-in provides. */
+function syncEnv({ BONDERY_OPS_DOKPLOY_API_KEY: _key, BONDERY_OPS_DOKPLOY_HOST: _host, ...env }) {
+  return env;
 }
 
 describe("sync-infisical-to-dokploy", () => {
@@ -114,7 +120,6 @@ describe("sync-infisical-to-dokploy", () => {
   it("website payload excludes Dokploy config keys and plausible secrets", () => {
     const env = {
       ...websiteEnv,
-      BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK: "https://dokploy.example.com/hook",
       BONDERY_PRIVATE_PLAUSIBLE_SECRET_KEY_BASE: "should-not-upload",
     };
 
@@ -185,7 +190,6 @@ describe("sync-infisical-to-dokploy", () => {
     assert.equal(uploadKeys.includes("BONDERY_OPS_DOKPLOY_API_KEY"), false);
     assert.equal(uploadKeys.includes("BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID"), false);
     assert.equal(uploadKeys.includes("BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID"), false);
-    assert.equal(uploadKeys.includes("BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK"), false);
     assert.equal(uploadKeys.includes("BONDERY_INFRA_GIT_SHA"), false);
     assert.ok(uploadKeys.includes("BONDERY_INFRA_TRAEFIK_PREFIX"));
     assert.equal(uploadKeys.includes("BONDERY_INFRA_VERSION"), false);
@@ -213,8 +217,7 @@ describe("sync-infisical-to-dokploy", () => {
   it("readDokployConfig resolves services compose id", () => {
     const config = configOf(servicesEnv, "services");
     assert.equal(config.composeId, "services-compose-id");
-    assert.equal(config.deployVia, "api");
-    assert.equal(config.deployWebhook, "");
+    assert.equal(config.deploysOnPush, false);
     assert.equal(config.target, "services");
   });
 
@@ -222,13 +225,12 @@ describe("sync-infisical-to-dokploy", () => {
     const env = {
       ...servicesEnv,
       BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID: "beta-services-compose-id",
-      BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK: "https://dokploy.example.com/beta-hook",
     };
     delete env.BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID;
 
     const config = configOf(env, "services-beta");
     assert.equal(config.composeId, "beta-services-compose-id");
-    assert.equal(config.webhookKey, "BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK");
+    assert.equal(config.deploysOnPush, false);
     assert.equal(config.target, "services-beta");
   });
 
@@ -238,23 +240,16 @@ describe("sync-infisical-to-dokploy", () => {
     assert.deepEqual(betaKeys, servicesKeys);
   });
 
-  it("buildDeployWebhookPayload uses main ref for services-beta redeploy", () => {
-    const payload = buildDeployWebhookPayload("usebondery/bondery", ["deploy/bondery"], "main");
-    assert.equal(payload.ref, "refs/heads/main");
-  });
-
   it("readDokployConfig resolves website-beta staging compose id", () => {
     const env = {
       ...websiteEnv,
       BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID: "beta-website-compose-id",
-      BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK:
-        "https://dokploy.example.com/beta-website-hook",
     };
     delete env.BONDERY_OPS_DOKPLOY_OPS_COMPOSE_ID;
 
     const config = configOf(env, "website-beta");
     assert.equal(config.composeId, "beta-website-compose-id");
-    assert.equal(config.webhookKey, "BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK");
+    assert.equal(config.deploysOnPush, false);
     assert.equal(config.target, "website-beta");
   });
 
@@ -269,10 +264,6 @@ describe("sync-infisical-to-dokploy", () => {
 
     assert.deepEqual(betaKeys, websiteKeys);
     assert.ok(betaKeys.includes("BONDERY_INFRA_WEBSITE_IMAGE_TAG"));
-  });
-
-  it("getDokploySyncWebhookBranch uses main for website-beta", () => {
-    assert.equal(getDokploySyncWebhookBranch("website-beta"), "main");
   });
 
   it("buildOpsUploadPayload remains an alias for website target", () => {
@@ -326,7 +317,7 @@ describe("sync-infisical-to-dokploy", () => {
   it("readDokployConfig resolves plausible compose id", () => {
     const config = configOf(plausibleEnv, "plausible");
     assert.equal(config.composeId, "plausible-compose-id");
-    assert.equal(config.webhookKey, "BONDERY_OPS_DOKPLOY_PLAUSIBLE_DEPLOY_WEBHOOK");
+    assert.equal(config.deploysOnPush, true);
   });
 
   it("readDokployConfig fails when API key is missing", () => {
@@ -370,13 +361,28 @@ describe("sync-infisical-to-dokploy", () => {
     assert.equal(payload, 'BONDERY_INFRA_GIT_SHA="abc def"');
   });
 
-  it("buildDeployWebhookPayload includes path sentinels for Dokploy watch paths", () => {
-    const plausiblePayload = buildDeployWebhookPayload("usebondery/bondery", ["deploy/plausible"]);
-    assert.equal(plausiblePayload.ref, "refs/heads/release");
-    assert.equal(plausiblePayload.repository.full_name, "usebondery/bondery");
-    assert.deepEqual(plausiblePayload.commits[0].modified, ["deploy/plausible"]);
+  it("a website redeploy turns Autodeploy off, saves the env and deploys, in that order", async () => {
+    const { code, paths, stderr } = await runAgainstDokploy(
+      SCRIPT,
+      ["--target", "website", "--redeploy"],
+      { env: syncEnv(websiteEnv) },
+    );
+    assert.equal(code, 0, stderr);
+    assert.deepEqual(paths, [
+      "/api/compose.update",
+      "/api/compose.saveEnvironment",
+      "/api/compose.deploy",
+    ]);
+  });
 
-    const servicesPayload = buildDeployWebhookPayload("usebondery/bondery", ["deploy/bondery"]);
-    assert.deepEqual(servicesPayload.commits[0].modified, ["deploy/bondery"]);
+  it("a Plausible redeploy leaves its Autodeploy setting alone", async () => {
+    const { code, compose, paths, stderr } = await runAgainstDokploy(
+      SCRIPT,
+      ["--target", "plausible", "--redeploy"],
+      { env: syncEnv(plausibleEnv) },
+    );
+    assert.equal(code, 0, stderr);
+    assert.deepEqual(paths, ["/api/compose.saveEnvironment", "/api/compose.deploy"]);
+    assert.equal(compose.autoDeploy, true);
   });
 });

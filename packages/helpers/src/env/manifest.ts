@@ -27,7 +27,6 @@ export {
   collectOpsSyncRows,
   DOKPLOY_SYNC_TARGETS,
   entrySyncsToDokployTarget,
-  getDokploySyncWebhookBranch,
   resolveDokploySyncPayloadTarget,
   SERVICES_DOKPLOY_SYNC_EXCLUDE,
 } from "#env/manifest-dokploy.js";
