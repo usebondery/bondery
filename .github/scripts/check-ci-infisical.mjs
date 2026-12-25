@@ -4,7 +4,7 @@
  * Assert required CI env vars are set after Infisical production fetch.
  *
  * Usage: node .github/scripts/check-ci-infisical.mjs <profile>
- * Profiles: extension | extension-staging | services-webhook | website-webhook
+ * Profiles: extension | extension-staging
  */
 
 const profiles = {
@@ -20,8 +20,6 @@ const profiles = {
     "BONDERY_PUBLIC_API_URL",
     "BONDERY_PUBLIC_OAUTH_CLIENT_ID",
   ],
-  "services-webhook": ["BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK"],
-  "website-webhook": ["BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK"],
 };
 
 function main() {

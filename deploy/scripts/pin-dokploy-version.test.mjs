@@ -1,11 +1,47 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { runAgainstDokploy } from "./dokploy-stand-in.mjs";
 import { envPinsVersion, withVersionPin } from "./pin-dokploy-version.mjs";
 
 const DOMAIN_LINE_RE = /^BONDERY_INFRA_API_DOMAIN=api\.usebondery\.com$/mu;
 const PIN_LINE_RE = /^BONDERY_INFRA_VERSION=1\.11\.5$/mu;
 const PIN_KEY_RE = /BONDERY_INFRA_VERSION/gu;
 const NEVER_RC_RE = /never an RC/u;
+const AUTODEPLOY_RE = /Autodeploy off/u;
+const SCRIPT = fileURLToPath(new URL("./pin-dokploy-version.mjs", import.meta.url));
+
+/** @param {{ ignoresAutoDeploy?: boolean }} [options] */
+function runPin(options) {
+  return runAgainstDokploy(SCRIPT, ["--version", "1.12.1"], {
+    composeEnv: "A=b\nBONDERY_INFRA_VERSION=1.12.0",
+    env: { BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID: "prod-id" },
+    ...options,
+  });
+}
+
+describe("pin-dokploy-version", () => {
+  it("turns Autodeploy off and pins the version before it starts the deploy", async () => {
+    const { code, paths, stderr, writes } = await runPin();
+    assert.equal(code, 0, stderr);
+    assert.deepEqual(paths, [
+      "/api/compose.update",
+      "/api/compose.saveEnvironment",
+      "/api/compose.deploy",
+    ]);
+    assert.ok(writes.every(({ composeId }) => composeId === "prod-id"));
+    const { compose: atDeploy } = writes.at(-1);
+    assert.equal(atDeploy.autoDeploy, false);
+    assert.ok(envPinsVersion(atDeploy.env, "1.12.1"));
+  });
+
+  it("does not deploy when Autodeploy stays on", async () => {
+    const { code, paths, stderr } = await runPin({ ignoresAutoDeploy: true });
+    assert.equal(code, 1);
+    assert.match(stderr, AUTODEPLOY_RE);
+    assert.deepEqual(paths, ["/api/compose.update"]);
+  });
+});
 
 describe("withVersionPin", () => {
   it("adds the pin and keeps the other keys", () => {

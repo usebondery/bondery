@@ -35,7 +35,6 @@ export {
   EXAMPLE_POSTGRES_PASSWORD,
   type ExampleProfile,
   getAllRuntimeNames,
-  getDokploySyncWebhookBranch,
   getFeatureEnvVars,
   getRequiredVarsForTarget,
   getRuntimeNamesForTarget,

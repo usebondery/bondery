@@ -28,3 +28,8 @@ last_updated: 2026-12-25
 - Contributors: The Bondery Bridge desktop app lives in `apps/bridge` (Tauri). CI builds unsigned macOS and Windows installers, and `check:changed` runs the Rust checks when its code changes.
 - Contributors: LinkedIn and Instagram scraping lives in the new `@bondery/connectors` package, so the extension and the desktop app share one implementation.
 - Bondery Bridge: The tray icon keeps the Bondery logo and adds a corner badge for the current state. Hover the icon to read that state.
+
+### 🤖 CI
+
+- Contributors: nothing of a production release goes live before its approval. Before, Dokploy deployed changes to storage, database and proxy settings as soon as the `release` branch moved, and a retry of one component skipped the approval. A release that is not approved also stays a draft on GitHub. See `/docs/contributing/dokploy`.
+- Contributors: beta and the website deploy only when CI starts the deploy, the same way as production. Before, Dokploy applied a changed compose file as soon as `main` or `release` moved.

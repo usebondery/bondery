@@ -34,7 +34,7 @@ shared/
   dokploy-save-compose-env/  -> .github/actions/shared/dokploy-save-compose-env/
   turbo-remote-cache/      -> .github/actions/shared/turbo-remote-cache/
   website-prune-build/     -> .github/actions/shared/website-prune-build/
-  dokploy-deploy-webhook/  -> .github/actions/shared/dokploy-deploy-webhook/
+  dokploy-deploy/          -> .github/actions/shared/dokploy-deploy/
   docker-build-push.yml    -> shared-docker-build-push.yml
   promote-image-tag.yml    -> shared-promote-image-tag.yml
   release-validate.yml     -> shared-release-validate.yml
@@ -66,16 +66,17 @@ Display names use ASCII hyphens (for example `Stage - Webapp`) because GitHub re
 
 **Node on runners:** Host jobs pin Node 26 via `devEngines.runtime` in root `package.json` (`pnpm/setup@v1` reads it and installs the runtime). Production Docker images use `node:26-slim` with `pnpm install --no-runtime` (Node is already in the image). Host CI uses the shared `setup-pnpm` composite (`pnpm/setup` + `pnpm ci`); pnpm version comes from `packageManager` (`pnpm@12.11.2`). Docker builder stages install pnpm globally (`npm install -g pnpm@12.11.2`) — Node 25+ does not ship corepack.
 
-**Dokploy webhooks** (Infisical **production** via OIDC):
+**Dokploy deploys** go through the Dokploy API, never through a deploy webhook:
 
-| Infisical key                                         | Workflow                                     | Dokploy app                      |
-| ----------------------------------------------------- | -------------------------------------------- | -------------------------------- |
-| `BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK`          | `deploy-website.yml` (after smoke)           | `deploy/ops` marketing website   |
-| `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK`         | `release.yml`                                | `deploy/bondery` product stack   |
-| `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK` | `stage-images.yml` (named RC cuts on `main`) | `bondery-beta` product stack     |
-| `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK`  | `stage-images.yml` (named RC cuts on `main`) | `bondery-beta` marketing website |
+| Dokploy app                      | Deployed by                                                                        | Autodeploy |
+| -------------------------------- | ---------------------------------------------------------------------------------- | ---------- |
+| Production product stack         | `release.yml` (`deploy_production`, after the `production-containers` approval)    | Off        |
+| Production marketing website     | `deploy-website.yml` (after its smoke)                                             | Off        |
+| `bondery-beta` product stack     | `stage-images.yml` (named RC cuts on `main`, after the smoke and the `:beta` move) | Off        |
+| `bondery-beta` marketing website | `stage-images.yml` (named RC cuts on `main`, after the image build)                | Off        |
+| Plausible                        | Dokploy, on a push to `release` that changes `deploy/plausible/**`                 | On         |
 
-Workflows fetch production secrets with `infisical-production-secrets`. Empty webhook skips redeploy (manual Dokploy).
+With Autodeploy on, Dokploy deploys the compose file as soon as the branch moves, before CI tests anything. CI turns it off before each deploy (`deploy/scripts/deploy-dokploy-app.mjs` and `pin-dokploy-version.mjs`). A missing Dokploy key fails the deploy job.
 
 **Extension release** (`shared-release-extension.yml`): `flavor: production` (CWS; omit `manifest.key`) or `flavor: staging` (GitHub RC zip; include key). Production Infisical vs staging Infisical accordingly. **Still on GitHub secrets:** `PRIVATE_CHROME_*` signing keys (CWS CRX only). **GHCR:** `BONDERY_OPS_GHCR_WRITE_TOKEN` from Infisical production (`ghcr-login-infisical`).
 
@@ -115,9 +116,9 @@ Release workflows support `retry-promote` dispatch on `release.yml` with default
 
 1. `release_api` and `release_webapp` (`shared-release-container.yml`) only make the image available at `X.Y.Z`.
 2. `smoke_release` (`shared-smoke-bondery.yml`) runs `deploy/bondery/scripts/smoke-release.mjs --tag X.Y.Z`: api and webapp up together, behind a real Traefik (the version Dokploy runs) on a root-owned folder, with requests for the api and storage domains sent through it.
-3. `extension_production_gate` (environment `production-containers`) waits for you when the release includes the extension.
+3. `production_gate` (environment `production-containers`) waits for your approval on every path to production, a `retry-promote` of one component included. The environment must have a required reviewer: without one the job passes by itself.
 4. `promote_production_api` and `promote_production_webapp` move `:production` and `:latest`. Neither runs unless `smoke_release` passed.
-5. `deploy_production` runs only when every component is promoted. A component counts as absent only when `detect_changes` says it is unchanged (a `retry-promote` of one component). It pins `BONDERY_INFRA_VERSION=X.Y.Z` on the Dokploy production Compose app through the Dokploy API (`deploy/scripts/pin-dokploy-version.mjs`), then calls the deploy webhook. The deploy never follows the floating `:production` tag.
+5. `deploy_production` runs only when every component is promoted. A component counts as absent only when `detect_changes` says it is unchanged (a `retry-promote` of one component). It pins `BONDERY_INFRA_VERSION=X.Y.Z` on the Dokploy production Compose app through the Dokploy API (`deploy/scripts/pin-dokploy-version.mjs`), then starts the deploy through the same API. The deploy never follows the floating `:production` tag. Dokploy **Autodeploy** stays off on this app, and the script turns it off again if someone turned it on: with Autodeploy on, the push to `release` deploys the new compose file before the smoke and your approval.
 6. `github_release_finalize` publishes the GitHub release only when all of the above succeeded.
 
 `shared-release-validate.yml` also fails a release whose `MIN_EXTENSION_VERSION` is above the newest published GitHub release (`scripts/check/check-min-extension-version.mjs`).
@@ -139,14 +140,13 @@ If you change lockfile layout or pnpm major version, bump the BuildKit cache id 
 
 ## Release smoke and Infisical
 
-**Infisical environment slugs** (`bondery-secrets`, EU): `development` (local `pnpm run env:pull`), `staging` (release smoke SMTP), `production` (Dokploy sync, extension publish, Dokploy CD webhooks). Slugs match the Infisical display names.
+**Infisical environment slugs** (`bondery-secrets`, EU): `development` (local `pnpm run env:pull`), `staging` (release smoke SMTP), `production` (Dokploy sync, extension publish, Dokploy deploys). Slugs match the Infisical display names.
 
 **Production Infisical keys for CI** (in addition to runtime/Dokploy sync keys):
 
 | Key                                                                    | CI use                                                                         |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK`                          | Product stack redeploy after unified release                                   |
-| `BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK`                           | Marketing website redeploy (`deploy-website.yml`)                              |
+| `BONDERY_OPS_DOKPLOY_HOST`, `_API_KEY`, `_*_COMPOSE_ID`                | Dokploy deploys (see the table below)                                          |
 | `BONDERY_INFRA_CHROME_EXTENSION_ID`, `BONDERY_OPS_CHROME_PUBLISHER_ID` | Chrome Web Store API                                                           |
 | `BONDERY_OPS_GHCR_WRITE_TOKEN`                                         | GHCR login (docker build, promote, smoke pull)                                 |
 | `BONDERY_OPS_MCP_REGISTRY_PRIVATE_KEY`                                 | Ed25519 seed (hex) for `mcp-publisher login http` (`publish-mcp-registry.yml`) |
@@ -216,7 +216,7 @@ Manual workflow: upload manifest `dokploySync` keys to a Dokploy compose app via
 | `deployment` | `production` — Infisical production only. `beta` — staging app secrets + production ops keys (website and services).                                                                                                         |
 | `target`     | `website` (`deploy/ops`), `services` (`deploy/bondery`), or `plausible` (`deploy/plausible`). With `deployment=beta`, `website` maps to `website-beta` and `services` maps to `services-beta`. Plausible is production-only. |
 | `dry_run`    | Log env names to runner console instead of uploading to Dokploy API.                                                                                                                                                         |
-| `redeploy`   | POST Dokploy deploy webhook after save (`refs/heads/release` for production stacks; `refs/heads/main` for beta website and product stacks).                                                                                  |
+| `redeploy`   | Redeploy after save. The production product stack waits for the `production-containers` approval, then deploys. The others deploy at once. All of them use the Dokploy API.                                                  |
 
 **Infisical fetch by deployment:**
 
@@ -227,28 +227,23 @@ Manual workflow: upload manifest `dokploySync` keys to a Dokploy compose app via
 
 Dokploy connection creds and compose ids live in Infisical **production** — including `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_*` and `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_*` for the beta stacks.
 
-| Infisical key (production)                                | Role                                                                                                                                                 |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BONDERY_OPS_DOKPLOY_HOST`, `BONDERY_OPS_DOKPLOY_API_KEY` | Dokploy API (required for all targets)                                                                                                               |
-| `BONDERY_OPS_DOKPLOY_OPS_COMPOSE_ID`                      | Website stack compose id                                                                                                                             |
-| `BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK`              | Optional redeploy for **website** when `redeploy: true`                                                                                              |
-| `BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID`                 | Product stack compose id (`deploy/bondery`)                                                                                                          |
-| `BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK`             | Optional redeploy for **services** when `redeploy: true`                                                                                             |
-| `BONDERY_OPS_DOKPLOY_PLAUSIBLE_COMPOSE_ID`                | Plausible stack compose id                                                                                                                           |
-| `BONDERY_OPS_DOKPLOY_PLAUSIBLE_DEPLOY_WEBHOOK`            | Optional redeploy for **plausible** when `redeploy: true`                                                                                            |
-| `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID`         | Beta product stack compose id (`bondery-beta`)                                                                                                       |
-| `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK`     | Optional redeploy for **beta** (`deployment=beta`, `redeploy=true`) or when `stage-images` fires; payload `refs/heads/main`                          |
-| `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID`          | Beta marketing website compose id                                                                                                                    |
-| `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK`      | Optional redeploy for **beta website** (`deployment=beta` `target=website`, `redeploy=true`) or when `stage-images` fires; payload `refs/heads/main` |
+| Infisical key (production)                                | Role                                           |
+| --------------------------------------------------------- | ---------------------------------------------- |
+| `BONDERY_OPS_DOKPLOY_HOST`, `BONDERY_OPS_DOKPLOY_API_KEY` | Dokploy API (required for all targets)         |
+| `BONDERY_OPS_DOKPLOY_OPS_COMPOSE_ID`                      | Website stack compose id                       |
+| `BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID`                 | Product stack compose id (`deploy/bondery`)    |
+| `BONDERY_OPS_DOKPLOY_PLAUSIBLE_COMPOSE_ID`                | Plausible stack compose id                     |
+| `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID`         | Beta product stack compose id (`bondery-beta`) |
+| `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID`          | Beta marketing website compose id              |
 
 **Uploaded keys by target:**
 
 | Target          | Keys                                                                                                                                                                                                                                                                                                                                                                                 |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `website`       | `BONDERY_INFRA_WEBAPP_DOMAIN`, `BONDERY_INFRA_WEBSITE_DOMAIN`, `BONDERY_INFRA_PLAUSIBLE_DOMAIN`, plus `BONDERY_INFRA_TRAEFIK_PREFIX` and `BONDERY_INFRA_WEBSITE_IMAGE_TAG` when set                                                                                                                                                                                                  |
-| `website-beta`  | Same upload keys as `website`; compose id / webhook from `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_*` in production Infisical; app secret values from Infisical **staging** when `deployment=beta`                                                                                                                                                                                        |
+| `website-beta`  | Same upload keys as `website`; compose id from `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID` in production Infisical; app secret values from Infisical **staging** when `deployment=beta`                                                                                                                                                                                         |
 | `services`      | All `deploy/bondery/.env.example` manifest keys except `BONDERY_INFRA_GIT_SHA`, `BONDERY_INFRA_VERSION`, `BONDERY_PRIVATE_S3_ENDPOINT`, `BONDERY_PUBLIC_STORAGE_URL` (compose derives storage URL from `BONDERY_INFRA_STORAGE_DOMAIN`; image pin stays in the Dokploy UI). `BONDERY_INFRA_TRAEFIK_PREFIX` syncs from Infisical (`bondery` in production, `bondery-beta` in staging). |
-| `services-beta` | Same upload keys as `services`; compose id / webhook from `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_*` in production Infisical; app secret values from Infisical **staging** when `deployment=beta`                                                                                                                                                                                      |
+| `services-beta` | Same upload keys as `services`; compose id from `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID` in production Infisical; app secret values from Infisical **staging** when `deployment=beta`                                                                                                                                                                                       |
 | `plausible`     | `BONDERY_INFRA_PLAUSIBLE_DOMAIN`, `BONDERY_PRIVATE_PLAUSIBLE_SECRET_KEY_BASE`, `BONDERY_PRIVATE_PLAUSIBLE_TOTP_VAULT_KEY`, `BONDERY_PRIVATE_PLAUSIBLE_POSTGRES_PASSWORD`, `BONDERY_INFRA_PLAUSIBLE_DISABLE_REGISTRATION` (optional)                                                                                                                                                  |
 
 **Ops checklist:**
@@ -258,4 +253,4 @@ Dokploy connection creds and compose ids live in Infisical **production** — in
 3. First run with `dry_run: true` per target — verify upload keys (no `BONDERY_OPS_*` connection keys).
 4. `dry_run: false` — backup Dokploy env before first live sync; SHA / version stay in Dokploy UI. Website image tag syncs from Infisical.
 
-Release and deploy workflows read Dokploy webhook URLs from **production Infisical** (OIDC).
+Release and deploy workflows read the Dokploy API key and compose ids from **production Infisical** (OIDC).

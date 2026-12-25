@@ -2,6 +2,18 @@ import { ENV_MANIFEST } from "#env/manifest-entries.js";
 import type { OPS_DOKPLOY_SYNC_CONFIG_KEYS } from "#env/manifest-ops-keys.js";
 import type { DokploySyncTarget, EnvVarDef } from "#env/manifest-types.js";
 
+type OpsKey = (typeof OPS_DOKPLOY_SYNC_CONFIG_KEYS)[number];
+
+export type DokploySyncTargetConfig = {
+  composeIdKey: OpsKey;
+  /**
+   * Whether a push to the app's branch may deploy it (Dokploy Autodeploy). When false, CI keeps
+   * Autodeploy off and is the only one that deploys the app, after its checks. CI always deploys
+   * through the Dokploy API, which works with Autodeploy on or off.
+   */
+  deploysOnPush: boolean;
+};
+
 /** Keys never synced to deploy/bondery Dokploy compose (derived in compose or Dokploy UI). */
 export const SERVICES_DOKPLOY_SYNC_EXCLUDE: Set<string> = new Set<string>([
   "BONDERY_INFRA_GIT_SHA",
@@ -10,41 +22,27 @@ export const SERVICES_DOKPLOY_SYNC_EXCLUDE: Set<string> = new Set<string>([
   "BONDERY_PUBLIC_STORAGE_URL",
 ]);
 
-export type DokploySyncTargetConfig = {
-  composeIdKey: (typeof OPS_DOKPLOY_SYNC_CONFIG_KEYS)[number];
-  webhookBranch?: string;
-  webhookKey: (typeof OPS_DOKPLOY_SYNC_CONFIG_KEYS)[number];
-  webhookPathSentinels: readonly string[];
-};
-
 export const DOKPLOY_SYNC_TARGETS: Record<DokploySyncTarget, DokploySyncTargetConfig> = {
   plausible: {
     composeIdKey: "BONDERY_OPS_DOKPLOY_PLAUSIBLE_COMPOSE_ID",
-    webhookKey: "BONDERY_OPS_DOKPLOY_PLAUSIBLE_DEPLOY_WEBHOOK",
-    /** Satisfy Dokploy watch-path checks when CI triggers the deploy webhook. */
-    webhookPathSentinels: ["deploy/plausible"] as const,
+    /** No workflow deploys Plausible after a change to its compose file, so the push does. */
+    deploysOnPush: true,
   },
   services: {
     composeIdKey: "BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID",
-    webhookKey: "BONDERY_OPS_DOKPLOY_SERVICES_DEPLOY_WEBHOOK",
-    webhookPathSentinels: ["deploy/bondery"] as const,
+    deploysOnPush: false,
   },
   "services-beta": {
     composeIdKey: "BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID",
-    webhookBranch: "main",
-    webhookKey: "BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK",
-    webhookPathSentinels: ["deploy/bondery"] as const,
+    deploysOnPush: false,
   },
   website: {
     composeIdKey: "BONDERY_OPS_DOKPLOY_OPS_COMPOSE_ID",
-    webhookKey: "BONDERY_OPS_DOKPLOY_WEBSITE_DEPLOY_WEBHOOK",
-    webhookPathSentinels: ["deploy/ops"] as const,
+    deploysOnPush: false,
   },
   "website-beta": {
     composeIdKey: "BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID",
-    webhookBranch: "main",
-    webhookKey: "BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK",
-    webhookPathSentinels: ["deploy/ops"] as const,
+    deploysOnPush: false,
   },
 };
 
@@ -57,12 +55,6 @@ export function resolveDokploySyncPayloadTarget(target: DokploySyncTarget): Dokp
     return "website";
   }
   return target;
-}
-
-/** Git ref branch for Dokploy deploy webhook payload (default release). */
-export function getDokploySyncWebhookBranch(target: DokploySyncTarget): string {
-  const branch = DOKPLOY_SYNC_TARGETS[target] as { webhookBranch?: string };
-  return branch.webhookBranch ?? "release";
 }
 
 export type DokploySyncRow = { key: string; value: string };
