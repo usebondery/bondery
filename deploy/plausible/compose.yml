@@ -57,7 +57,7 @@ services:
       SECRET_KEY_BASE: ${BONDERY_PRIVATE_PLAUSIBLE_SECRET_KEY_BASE:?BONDERY_PRIVATE_PLAUSIBLE_SECRET_KEY_BASE must be set}
       TMPDIR: /var/lib/plausible/tmp
       TOTP_VAULT_KEY: ${BONDERY_PRIVATE_PLAUSIBLE_TOTP_VAULT_KEY:?BONDERY_PRIVATE_PLAUSIBLE_TOTP_VAULT_KEY must be set}
-    image: ghcr.io/plausible/community-edition:v3.2.1
+    image: ghcr.io/plausible/community-edition:v3.2.2
     labels:
       - traefik.enable=true
       - traefik.http.routers.bondery-plausible.rule=Host(`${BONDERY_INFRA_PLAUSIBLE_DOMAIN:?BONDERY_INFRA_PLAUSIBLE_DOMAIN must be set}`)
