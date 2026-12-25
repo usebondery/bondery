@@ -14,7 +14,7 @@ gh extension install github/gh-actions-lock --pin v0.5.1
 
 After any `uses:` change, run `gh actions-lock` from the repo root and commit the lockfile with the YAML. `$/` is the same-repo reference for local actions and reusable workflows (`$/.github/actions/...`, `$/.github/workflows/shared-....yml`). It needs no `@ref` and no checkout.
 
-CI job `actions-lock` in `verify.yml` runs `github/gh-actions-lock@verify/v0.5.1`. Local `pnpm run check` and `pnpm run check:changed` run `gh actions-lock --verify-local`, which is coverage only.
+CI job `actions-lock` in `verify.yml` runs `github/gh-actions-lock@verify/v0.5.1`. Local `pnpm run check` and `pnpm run check:changed` run `gh actions-lock --verify-local`, which is coverage only. Semgrep skips `github-actions-mutable-action-tag`: the lockfile is the pin, and `$/` is a same-repo path.
 
 The `package-updater` agent refreshes the lockfile with `gh actions-lock --relock` after reviewing upstream history. Dependabot version PRs stay off (`open-pull-requests-limit: 0`).
 
