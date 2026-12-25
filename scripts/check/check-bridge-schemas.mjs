@@ -59,10 +59,9 @@ function main() {
   const check = createCheck("bridge-schemas");
   const before = snapshot();
 
-  // On Windows `pnpm` is a `.cmd` file, which needs a shell. Every argument is a fixed string.
-  const build = spawnSync("pnpm", ["--filter", "@bondery/schemas", "run", "build"], {
-    cwd: repoRoot,
-    shell: process.platform === "win32",
+  // Node runs the package script. `pnpm` is a `.cmd` file on Windows and would need a shell.
+  const build = spawnSync(process.execPath, ["--run", "build"], {
+    cwd: join(repoRoot, "packages/schemas"),
     stdio: "inherit",
   });
   if ((build.status ?? 1) !== 0) {

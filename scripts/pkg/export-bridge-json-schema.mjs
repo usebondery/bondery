@@ -4,11 +4,11 @@
  * `bridge-core` generates Rust types from `apps/bridge/src-tauri/schemas`.
  * Run `pnpm run check:bridge-schemas` after a contract change and keep the files.
  */
-import { spawnSync } from "node:child_process";
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { formatWrittenFiles } from "./write-formatted-json.mjs";
 
 const SCHEMA_SUFFIX = /Schema$/u;
 const CAMEL_BOUNDARY = /(?<head>[a-z0-9])(?<tail>[A-Z])/gu;
@@ -98,16 +98,9 @@ if (contracts.length === 0) {
     }
   }
 
-  // On Windows `pnpm` is a `.cmd` file, which needs a shell. Every argument is a fixed string.
-  const formatted = spawnSync(
-    "pnpm",
-    ["exec", "biome", "format", "--write", "apps/bridge/src-tauri/schemas"],
-    { cwd: repoRoot, shell: process.platform === "win32", stdio: "inherit" },
+  formatWrittenFiles(
+    [...written].map((name) => join(outDir, name)),
+    { cwd: repoRoot },
   );
-  if (formatted.status !== 0) {
-    console.error("export-bridge-json-schema: biome format failed. Run `pnpm exec biome format`.");
-    process.exitCode = formatted.status ?? 1;
-  } else {
-    console.log(`export-bridge-json-schema: wrote ${written.size} schema file(s)`);
-  }
+  console.log(`export-bridge-json-schema: wrote ${written.size} schema file(s)`);
 }
