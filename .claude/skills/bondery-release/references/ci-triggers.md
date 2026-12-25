@@ -50,7 +50,7 @@ Release tags **do not rebuild by default**.
 
 ## Dokploy deploys
 
-CI starts every deploy through the Dokploy API, with the API key and compose ids from **Infisical production** (OIDC).
+CI starts every deploy through the Dokploy API, with the API key and compose ids from Infisical (OIDC): **staging** for the beta apps, **production** for the others.
 
 | Dokploy app              | Workflow                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------- |

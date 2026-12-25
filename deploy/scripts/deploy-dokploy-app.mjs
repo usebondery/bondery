@@ -7,8 +7,8 @@
  * The production product stack is refused: pin-dokploy-version.mjs deploys it, at a pinned version
  * and after the `production-containers` approval.
  *
- * Prerequisites: Infisical production secrets are loaded into process.env (the ops keys
- * `BONDERY_OPS_DOKPLOY_*`).
+ * Prerequisites: the Dokploy keys (`BONDERY_OPS_DOKPLOY_*`) are loaded into process.env, from
+ * Infisical staging for a beta target and from Infisical production otherwise.
  *
  * Usage:
  *   node deploy/scripts/deploy-dokploy-app.mjs --target website|website-beta|services-beta [--title text]

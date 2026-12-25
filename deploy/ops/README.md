@@ -76,7 +76,7 @@ node deploy/ops/scripts/check-compose.mjs
 Domain hostnames (and `BONDERY_INFRA_TRAEFIK_PREFIX` when set) can be synced from Infisical to the website Dokploy app via [`.github/workflows/sync-dokploy-env.yml`](../../.github/workflows/sync-dokploy-env.yml):
 
 - **Production:** `deployment: production`, `target: website`.
-- **Beta:** `deployment: beta`, `target: website` → `website-beta`. Infisical **production** key: `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID`.
+- **Beta:** `deployment: beta`, `target: website` → `website-beta`. Reads only Infisical **staging**: `BONDERY_OPS_DOKPLOY_HOST`, `BONDERY_OPS_DOKPLOY_API_KEY` and `BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_COMPOSE_ID`.
 
 Dokploy API creds are stored in Infisical (not GitHub secrets).
 

@@ -25,7 +25,7 @@ export const TURBO_SYSTEM_PASSTHROUGH = [
   "FORCE_COLOR",
 ] as const;
 
-/** Infisical production keys read by sync workflow (never uploaded to Dokploy). */
+/** Dokploy keys CI reads from Infisical (staging for the beta apps, production otherwise). Never uploaded to Dokploy. */
 export const OPS_DOKPLOY_SYNC_CONFIG_KEYS = [
   "BONDERY_OPS_DOKPLOY_HOST",
   "BONDERY_OPS_DOKPLOY_API_KEY",
