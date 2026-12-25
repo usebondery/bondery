@@ -26,7 +26,7 @@ runs:
     - name: Fetch Turbo remote cache credentials from Infisical
       if: steps.oidc.outputs.available == 'true'
       continue-on-error: true
-      uses: ./.github/actions/shared/infisical-fetch-secrets
+      uses: $/.github/actions/shared/infisical-fetch-secrets
       with:
         env-slug: production
         secret-path: /turbo-remote-cache

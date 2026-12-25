@@ -15,11 +15,11 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || !contains(github.ref_name, '-rc.')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/infisical-production-secrets
+      - uses: $/.github/actions/shared/infisical-production-secrets
 
       - name: Require Infisical publisher key
         run: |

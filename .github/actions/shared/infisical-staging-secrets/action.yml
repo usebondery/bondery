@@ -4,6 +4,6 @@ description: Fetch Infisical staging secrets via OIDC for release smoke.
 runs:
   using: composite
   steps:
-    - uses: ./.github/actions/shared/infisical-fetch-secrets
+    - uses: $/.github/actions/shared/infisical-fetch-secrets
       with:
         env-slug: staging

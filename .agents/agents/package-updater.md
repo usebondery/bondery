@@ -37,6 +37,7 @@ Before acting, read:
 - **Do not invent** breaking-change fixes — follow official migration guides and codemods
 - **Do not** upgrade multiple ecosystems in one PR
 - **Do not** merge Dependabot PRs directly — absorb bumps locally per workflow Step 2S so they pass verification and the normal PR → RC flow
+- **Do not** open Dependabot version PRs. Keep `open-pull-requests-limit: 0`. Refresh `.github/workflows/actions.lock` yourself.
 - **Do not** pin old versions without documenting why in the deferred table
 - **Do not** hand-edit upstream CLI skill files after `npx skills update`; first-party `bondery-*` skills are not CLI-updatable
 
@@ -66,6 +67,8 @@ Also check:
 - `allowBuilds` in `pnpm-workspace.yaml` — add entries for new native/postinstall packages (pnpm replaces npm’s `onlyBuiltDependencies`)
 - `patches/` for obsolete patches
 - Locked agent skills (`skills-lock.json`) — refresh in the bulk path with `npx skills update`; first-party `bondery-*` skills are not in the lock file
+- GitHub Actions tags in `.github/workflows/` and `.github/actions/`
+- `.github/workflows/actions.lock` — refresh with `gh actions-lock` or `gh actions-lock --relock`
 
 ### 2. Migration guides
 
@@ -113,6 +116,14 @@ npx skills update -y
 `-y` skips the project/global scope prompt (auto-detects project in this repo). Use `-p` to force project scope. Do not pass `-g`. This rewrites files for locked upstream skills under `.agents/skills/{upstream-name}/` and updates `skills-lock.json`. Do not hand-edit those files after the update. Do not treat first-party `bondery-*` skills as CLI-updatable.
 
 Review `git diff` of `.agents/skills/` + `skills-lock.json`. If a skill disappeared or was rewritten in a breaking way, call it out in the handoff Deferred table (same spirit as deferred packages). No-op if already current. Commit skills separately from package bumps when possible: `chore: update agent skills`.
+
+**GitHub Actions lockfile** (monthly / bulk maintenance, from repo root):
+
+```bash
+gh actions-lock --relock
+```
+
+Review the `commit`, `owner_id`, and `repo_id` diffs in `.github/workflows/actions.lock`. Read upstream history before you accept a moved pin. Never edit the lockfile by hand. YAML keeps version tags. Dependabot version PRs stay off. Dependabot security PRs still update lockfile entries for onboarded workflows. Absorb those PRs locally. Never merge a Dependabot PR directly.
 
 **Major (one ecosystem per PR):**
 
@@ -181,6 +192,7 @@ End every upgrade with the summary templates in [`.agents/workflows/chores/UPGRA
 - [ ] Baseline outdated list captured before changes
 - [ ] Open Dependabot security PRs absorbed into a verified local PR (or recorded as deferred)
 - [ ] Locked agent skills refreshed with `npx skills update` (or recorded as no-op / deferred)
+- [ ] GitHub Actions tags inventoried and `.github/workflows/actions.lock` refreshed with `gh actions-lock` or `--relock` (review `commit`, `owner_id`, and `repo_id` diffs)
 - [ ] Migration guides consulted for every major bump
 - [ ] Packages updated per workflow (one ecosystem per PR for majors)
 - [ ] Code refactored per official guides and codemods

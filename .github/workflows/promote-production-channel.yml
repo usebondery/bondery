@@ -20,27 +20,29 @@ on:
           - webapp
           - all
 
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
 jobs:
   api:
     if: ${{ inputs.services == 'api' || inputs.services == 'api+webapp' || inputs.services == 'all' }}
-    uses: ./.github/workflows/shared-promote-production.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-production.yml
     with:
       image_name: ghcr.io/usebondery/api
       version: ${{ inputs.version }}
 
   webapp:
     if: ${{ inputs.services == 'webapp' || inputs.services == 'api+webapp' || inputs.services == 'all' }}
-    uses: ./.github/workflows/shared-promote-production.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-production.yml
     with:
       image_name: ghcr.io/usebondery/webapp
       version: ${{ inputs.version }}
 
   website:
     if: ${{ inputs.services == 'all' }}
-    uses: ./.github/workflows/shared-promote-production.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-production.yml
     with:
       image_name: ghcr.io/usebondery/website
       version: ${{ inputs.version }}

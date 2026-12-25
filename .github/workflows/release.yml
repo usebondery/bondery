@@ -59,7 +59,7 @@ permissions:
 jobs:
   validate:
     if: github.event_name == 'workflow_dispatch' || !contains(github.ref_name, '-rc.')
-    uses: ./.github/workflows/shared-release-validate.yml
+    uses: $/.github/workflows/shared-release-validate.yml
     with:
       release_mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != '' && inputs.mode || 'release' }}
       dispatch_version: ${{ github.event_name == 'workflow_dispatch' && inputs.version != '' && inputs.version || '' }}
@@ -131,7 +131,7 @@ jobs:
       api_digest: ${{ steps.source.outputs.api_digest }}
       webapp_digest: ${{ steps.source.outputs.webapp_digest }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -143,11 +143,11 @@ jobs:
 
       - name: Set up Docker Buildx
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.force_rebuild == true) }}
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Log in to GHCR
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.force_rebuild == true) }}
-        uses: ./.github/actions/shared/ghcr-login-infisical
+        uses: $/.github/actions/shared/ghcr-login-infisical
 
       - name: Resolve promote source
         id: source
@@ -228,7 +228,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Create unified GitHub release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ needs.validate.outputs.tag }}
           name: Bondery ${{ needs.validate.outputs.version }}
@@ -243,8 +243,7 @@ jobs:
   release_api:
     needs: [ validate, detect_changes, resolve_meta ]
     if: needs.detect_changes.outputs.api == 'true'
-    uses: ./.github/workflows/shared-release-container.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-release-container.yml
     with:
       service: api
       version: ${{ needs.validate.outputs.version }}
@@ -255,8 +254,7 @@ jobs:
   release_webapp:
     needs: [ validate, detect_changes, resolve_meta ]
     if: needs.detect_changes.outputs.webapp == 'true'
-    uses: ./.github/workflows/shared-release-container.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-release-container.yml
     with:
       service: webapp
       version: ${{ needs.validate.outputs.version }}
@@ -276,8 +274,7 @@ jobs:
         (needs.detect_changes.outputs.api != 'true' && needs.release_api.result == 'skipped')) &&
       (needs.release_webapp.result == 'success' ||
         (needs.detect_changes.outputs.webapp != 'true' && needs.release_webapp.result == 'skipped'))
-    uses: ./.github/workflows/shared-smoke-bondery.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-smoke-bondery.yml
     with:
       checkout_ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || needs.validate.outputs.tag }}
       image_tag: ${{ needs.validate.outputs.version }}
@@ -304,8 +301,7 @@ jobs:
       needs.smoke_release.result == 'success' &&
       needs.detect_changes.outputs.api == 'true' &&
       needs.production_gate.result == 'success'
-    uses: ./.github/workflows/shared-promote-production.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-production.yml
     with:
       image_name: ghcr.io/usebondery/api
       version: ${{ needs.validate.outputs.version }}
@@ -317,8 +313,7 @@ jobs:
       needs.smoke_release.result == 'success' &&
       needs.detect_changes.outputs.webapp == 'true' &&
       needs.production_gate.result == 'success'
-    uses: ./.github/workflows/shared-promote-production.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-production.yml
     with:
       image_name: ghcr.io/usebondery/webapp
       version: ${{ needs.validate.outputs.version }}
@@ -326,8 +321,10 @@ jobs:
   release_extension:
     needs: [ validate, detect_changes ]
     if: needs.detect_changes.outputs.extension == 'true'
-    uses: ./.github/workflows/shared-release-extension.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-release-extension.yml
+    secrets:
+      PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON: ${{ secrets.PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON }}
+      PRIVATE_CHROME_PRIVATE_SIGNING_KEY: ${{ secrets.PRIVATE_CHROME_PRIVATE_SIGNING_KEY }}
     with:
       version: ${{ needs.validate.outputs.version }}
       flavor: production
@@ -341,7 +338,7 @@ jobs:
   release_openai_plugin:
     needs: [ validate, github_release_init ]
     if: github.event_name == 'push'
-    uses: ./.github/workflows/shared-release-openai-plugin.yml
+    uses: $/.github/workflows/shared-release-openai-plugin.yml
     permissions:
       contents: write
     with:
@@ -367,20 +364,20 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
       # turbo builds the packages helpers depends on first (`^build`), and replays them from the
       # remote cache when their inputs did not change.
       - name: Build helpers (env manifest exports)
         run: pnpm exec turbo run build --filter=@bondery/helpers
 
-      - uses: ./.github/actions/shared/infisical-production-secrets
+      - uses: $/.github/actions/shared/infisical-production-secrets
 
       - name: Pin the version in Dokploy and redeploy
         env:
@@ -402,7 +399,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.validate.outputs.tag }}
           persist-credentials: false

@@ -34,6 +34,10 @@
             "integration_id": 15368
           },
           {
+            "context": "actions-lock",
+            "integration_id": 15368
+          },
+          {
             "context": "contracts",
             "integration_id": 15368
           },
