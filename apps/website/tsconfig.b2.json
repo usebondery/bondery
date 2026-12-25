@@ -1,1 +1,0 @@
-{ "extends": "./tsconfig.json", "files": ["src/bisect2.ts"], "include": [] }
