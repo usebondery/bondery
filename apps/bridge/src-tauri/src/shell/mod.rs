@@ -1,5 +1,6 @@
 mod badge;
 mod clock;
+mod guard;
 mod install;
 mod launch;
 mod menu;

@@ -88,7 +88,6 @@ fn linkedin_spec(
                 .data_directory(dir)
                 .profile_identifier(LINKEDIN_PROFILE_ID)
                 .background_throttling(tauri::utils::config::BackgroundThrottlingPolicy::Disabled)
-                .on_new_window(|_url, _features| tauri::webview::NewWindowResponse::Deny)
                 .on_navigation(move |url| allow_navigation(&navigation_app, url.as_str()))
                 .on_page_load(move |_window, payload| {
                     if payload.event() == PageLoadEvent::Finished {

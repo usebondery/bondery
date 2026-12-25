@@ -33,16 +33,18 @@ runtime, so `node:crypto` and `Buffer` are not available there.
 
 ## Header matrix
 
-| Surface                               | `Content-Security-Policy`          | Report-Only             | `X-Content-Type-Options` | `Referrer-Policy`                 | `Permissions-Policy`           | COOP          | HSTS             |
-| ------------------------------------- | ---------------------------------- | ----------------------- | ------------------------ | --------------------------------- | ------------------------------ | ------------- | ---------------- |
-| Website (`apps/website/src/proxy.ts`) | Enforced, nonce + `strict-dynamic` | Yes, adds Trusted Types | `nosniff`                | `strict-origin-when-cross-origin` | From the builder               | `same-origin` | `next.config.ts` |
-| Webapp (`apps/webapp/src/proxy.ts`)   | Enforced, nonce + `strict-dynamic` | Yes, adds Trusted Types | `nosniff`                | `strict-origin-when-cross-origin` | From the builder               | `same-origin` | `next.config.ts` |
-| API (`apps/api/src/build-app.ts`)     | Disabled on purpose                | —                       | Helmet default           | Helmet default                    | `onSend` hook, shared constant | Disabled      | Production only  |
+| Surface                               | `Content-Security-Policy`                 | Report-Only             | `X-Content-Type-Options` | `Referrer-Policy`                 | `Permissions-Policy`           | COOP          | HSTS             |
+| ------------------------------------- | ----------------------------------------- | ----------------------- | ------------------------ | --------------------------------- | ------------------------------ | ------------- | ---------------- |
+| Website (`apps/website/src/proxy.ts`) | Enforced, nonce + `strict-dynamic`        | Yes, adds Trusted Types | `nosniff`                | `strict-origin-when-cross-origin` | From the builder               | `same-origin` | `next.config.ts` |
+| Webapp (`apps/webapp/src/proxy.ts`)   | Enforced, nonce + `strict-dynamic`        | Yes, adds Trusted Types | `nosniff`                | `strict-origin-when-cross-origin` | From the builder               | `same-origin` | `next.config.ts` |
+| API (`apps/api/src/build-app.ts`)     | Disabled on purpose                       | —                       | Helmet default           | Helmet default                    | `onSend` hook, shared constant | Disabled      | Production only  |
+| Bondery Bridge (`tauri.conf.json`)    | Enforced, bundled files only, style nonce | No                      | `nosniff`                | No option in Tauri                | All features denied            | `same-origin` | — (local files)  |
 
 The API serves JSON, so a policy adds no protection there. That is a known-safe
 pattern, not a gap. Helmet has no option for `Permissions-Policy`, so the API
 sets it from an `onSend` hook using the same `PERMISSIONS_POLICY` constant the
-builder uses. All three surfaces therefore deny the same features.
+builder uses. All three web surfaces therefore deny the same features. Bondery Bridge
+denies all of them, because it uses none.
 
 ## Framing: one owner per path
 
@@ -93,7 +95,30 @@ Both variants come from the same function, so they cannot drift. The
 report collector therefore sends no `Reporting-Endpoints` header and no
 `report-to` directive.
 
-### Why `style-src` keeps `'unsafe-inline'`
+### The desktop app
+
+`buildDesktopCsp()` and `buildDesktopSecurityHeaders()` hold the policy of Bondery Bridge. Tauri
+reads a JSON file, so `app.security` in `apps/bridge/src-tauri/tauri.conf.json` repeats the result.
+`pnpm run check:security-headers` fails when the two differ, and prints the value to paste.
+
+- **Style nonce.** Tauri writes a new nonce on each `<style>` tag of `index.html` at each load and
+  adds it to `style-src`. `src/lib/ui/styleNonce.ts` reads it from `<style id="style-nonce">` and
+  gives it to Mantine (`getStyleNonce`) and to the scroll lock of its modals
+  (`__webpack_nonce__`). So this policy has no `'unsafe-inline'`. A new library that adds
+  `<style>` tags needs the same nonce.
+- **No `devCsp`.** In `tauri dev` the page comes from Vite, which sends no policy. Test a policy
+  change in a built app.
+- **Navigation.** A policy has no rule for navigation. `build_window` in
+  `src-tauri/src/shell/windows.rs` keeps every window on the pages of the app and denies new
+  windows. Only the LinkedIn window sets its own list. On Windows that is not enough: WebView2
+  sends the request of a navigation before it learns of the cancel (measured with a local
+  listener). So the windows with the bundled pages also start with `OFFLINE_ARGS`
+  (`src-tauri/src/shell/guard.rs`), which resolve no host. The pages have no network, and only the
+  Rust side calls a server.
+- **LinkedIn window.** It shows LinkedIn's pages under LinkedIn's policy. Neither the policy nor the
+  headers of the app apply there.
+
+### Why `style-src` keeps `'unsafe-inline'` on the web
 
 Mantine writes inline `style` attributes and the server emits `<style>` tags
 without a nonce. A nonce-only `style-src` drops every page style. The report-only

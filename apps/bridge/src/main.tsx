@@ -10,6 +10,7 @@ import "flag-icons/css/flag-icons.min.css";
 import bridgeI18n from "./lib/i18n/i18n";
 import { uiPreferences } from "./lib/ipc";
 import { AppProviders } from "./lib/ui/AppProviders";
+import { shareStyleNonce } from "./lib/ui/styleNonce";
 import { BridgeApp } from "./windows/BridgeApp";
 import { TrayPopup } from "./windows/tray/TrayPopup";
 
@@ -37,4 +38,5 @@ async function start(container: Element) {
   );
 }
 
+shareStyleNonce();
 detachPromise(start(root));

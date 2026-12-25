@@ -9,13 +9,14 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use bridge_core::{allowed_view, BridgeCore, MainView, UiTheme, ViewTarget as CoreTarget};
-use tauri::webview::PageLoadEvent;
+use tauri::webview::{NewWindowResponse, PageLoadEvent};
 use tauri::window::Color;
 use tauri::{
     AppHandle, Emitter, Manager, Runtime, Theme, UserAttentionType, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder, Window, WindowEvent,
 };
 
+use super::guard::{is_app_page, OFFLINE_ARGS};
 use super::release::HiddenSince;
 use super::view::{ViewTarget, WindowAction};
 use super::{badge, notifications, popup};
@@ -70,6 +71,11 @@ impl<R: Runtime> WindowSpec<R> {
 }
 
 /// Return the window with this label, and build it first when there is none.
+///
+/// Every window stays on the pages of the app and opens no other window. A spec that calls
+/// `on_navigation` or `on_new_window` replaces that rule for its own window. A window with the
+/// bundled pages also has no network. Another page needs its own data directory, because all
+/// windows of one directory share their browser arguments.
 pub async fn build_window<R: Runtime>(
     app: &AppHandle<R>,
     spec: WindowSpec<R>,
@@ -78,11 +84,21 @@ pub async fn build_window<R: Runtime>(
     if let Some(window) = app.get_webview_window(spec.label) {
         return Ok(window);
     }
+    let bundled = matches!(spec.url, WebviewUrl::App(_));
     #[expect(
         clippy::disallowed_methods,
         reason = "the one place that creates a window: async, so off the main thread"
     )]
-    let builder = WebviewWindowBuilder::new(app, spec.label, spec.url);
+    let mut builder = WebviewWindowBuilder::new(app, spec.label, spec.url);
+    let dev_url = tauri::is_dev()
+        .then(|| app.config().build.dev_url.clone())
+        .flatten();
+    if bundled && dev_url.is_none() {
+        builder = builder.additional_browser_args(OFFLINE_ARGS);
+    }
+    let builder = builder
+        .on_navigation(move |url| is_app_page(url, dev_url.as_ref()))
+        .on_new_window(|_url, _features| NewWindowResponse::Deny);
     (spec.configure)(builder).build()
 }
 

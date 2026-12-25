@@ -94,7 +94,7 @@
     "check:openapi": "pnpm --filter api run check:openapi-spec && pnpm exec redocly lint packages/openapi-spec/openapi.yaml",
     "check:package-exports": "node scripts/pkg/sync-package-exports.mjs --check",
     "check:package-imports": "node scripts/check/check-package-imports.mjs",
-    "check:security-headers": "node scripts/check/check-security-headers.mjs",
+    "check:security-headers": "node --conditions=@bondery/source scripts/check/check-security-headers.mjs",
     "check:sync-patterns": "pnpm --filter mobile run check:sync-patterns",
     "check:ci-turbo": "node scripts/check/check-ci-turbo.mjs",
     "check:tsconfig-extends": "node scripts/check/check-tsconfig-extends.mjs",

@@ -12,6 +12,7 @@ import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLanguageSync } from "../useLanguageSync";
+import { styleNonce } from "./styleNonce";
 
 /** Lexend has no Cyrillic and no Greek, so those locales take the system font. */
 const FONT_FAMILY = 'Lexend, "Segoe UI", system-ui, sans-serif';
@@ -44,6 +45,7 @@ export function AppProviders({ children, toasts = true }: AppProvidersProps) {
       <MantineProvider
         cssVariablesResolver={v8CssVariablesResolver}
         defaultColorScheme="auto"
+        getStyleNonce={styleNonce}
         theme={theme}
       >
         {toasts ? <Notifications {...BONDERY_NOTIFICATIONS_PROPS} /> : null}

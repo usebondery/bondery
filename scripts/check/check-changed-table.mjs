@@ -265,6 +265,23 @@ const CHECKS = [
     when: (files) => files.some((file) => file.startsWith("apps/bridge/src-tauri/")),
   },
   {
+    args: () => ["run", "check:security-headers"],
+    command: "pnpm",
+    name: "security-headers",
+    when: (files) =>
+      files.some(
+        (file) =>
+          file === "apps/bridge/index.html" ||
+          file === "apps/bridge/src-tauri/tauri.conf.json" ||
+          file === "scripts/check/check-security-headers.mjs" ||
+          file.startsWith("packages/helpers/src/security/") ||
+          file === "apps/webapp/src/proxy.ts" ||
+          file === "apps/website/src/proxy.ts" ||
+          file.startsWith("apps/webapp/src/lib/security/") ||
+          file.startsWith("apps/website/src/lib/security/"),
+      ),
+  },
+  {
     args: () => ["run", "env:check"],
     command: "pnpm",
     mutatesDist: true,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CSP_REPORT_GROUP } from "#security/csp.js";
-import { buildSecurityHeaders } from "#security/headers.js";
+import { buildDesktopSecurityHeaders, buildSecurityHeaders } from "#security/headers.js";
 
 const GEOLOCATION_SELF_RE = /geolocation=\(self\)/u;
 
@@ -54,5 +54,26 @@ describe("buildSecurityHeaders", () => {
     const headers = buildSecurityHeaders({ csp: policy });
 
     assert.equal(headers["Content-Security-Policy"], policy);
+  });
+});
+
+describe("buildDesktopSecurityHeaders", () => {
+  it("denies every feature the web apps name", () => {
+    const entries = (value = "") => value.split(", ").map((entry) => entry.split("="));
+    const web = entries(buildSecurityHeaders({ csp: CSP })["Permissions-Policy"]);
+    const desktop = entries(buildDesktopSecurityHeaders()["Permissions-Policy"]);
+
+    assert.deepEqual(
+      desktop,
+      web.map(([name]) => [name, "()"]),
+    );
+  });
+
+  it("isolates the pages and stops type guessing", () => {
+    const headers = buildDesktopSecurityHeaders();
+
+    assert.equal(headers["X-Content-Type-Options"], "nosniff");
+    assert.equal(headers["Cross-Origin-Opener-Policy"], "same-origin");
+    assert.equal(headers["Cross-Origin-Resource-Policy"], "same-origin");
   });
 });

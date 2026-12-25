@@ -156,6 +156,18 @@ describe("planChecks for scripts and config", () => {
     assert.equal(check?.mutatesDist, true);
   });
 
+  it("checks security headers when a policy, a proxy or the desktop config changes", () => {
+    for (const file of [
+      "packages/helpers/src/security/csp.ts",
+      "apps/webapp/src/proxy.ts",
+      "apps/bridge/src-tauri/tauri.conf.json",
+      "apps/bridge/index.html",
+    ]) {
+      assert.ok(names([file]).includes("security-headers"), file);
+    }
+    assert.ok(!names(["apps/webapp/src/app/layout.tsx"]).includes("security-headers"));
+  });
+
   it("honours --only", () => {
     assert.deepEqual(names(["apps/api/src/main.ts"], ["biome"]), ["biome"]);
   });
