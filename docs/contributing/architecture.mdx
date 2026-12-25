@@ -148,7 +148,7 @@ Tray app that adds new LinkedIn connections once a day. See [Local development s
 | Core | `bridge-core` crate. No Tauri dependency. |
 | Connector | `@bondery/connectors` IIFE injected into a LinkedIn webview |
 | Authentication | Native public client `bondery-bridge`, loopback PKCE |
-| Local state | SQLite. Refresh token in the OS keychain. |
+| Local state | SQLite. Refresh token in the macOS Keychain, or on Windows in an encrypted file in the data folder. |
 
 Trust boundaries:
 

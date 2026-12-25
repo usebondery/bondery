@@ -5,6 +5,8 @@ mod keychain;
 mod loopback;
 mod manifest;
 mod oauth;
+#[cfg(windows)]
+mod sealed_file;
 mod tokens;
 
 #[cfg(all(test, feature = "it"))]
@@ -128,7 +130,7 @@ pub struct BridgeCore {
 }
 
 impl BridgeCore {
-    /// Open the core with the system keychain.
+    /// Open the core with the secret store of the operating system.
     ///
     /// # Errors
     ///
@@ -138,12 +140,11 @@ impl BridgeCore {
         config: CoreConfig,
         open_browser: OpenBrowser,
     ) -> Result<Self, Error> {
-        Self::open_with(
-            data_dir,
-            config,
-            Arc::new(keychain::KeyringStore::new()),
-            open_browser,
-        )
+        #[cfg(windows)]
+        let secrets = Arc::new(sealed_file::SealedFileStore::new(data_dir));
+        #[cfg(not(windows))]
+        let secrets = Arc::new(keychain::KeyringStore::new());
+        Self::open_with(data_dir, config, secrets, open_browser)
     }
 
     /// Open the core with a caller-supplied secret store.

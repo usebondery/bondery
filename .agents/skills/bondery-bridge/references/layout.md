@@ -17,7 +17,7 @@ apps/bridge/                      Tauri 2 app, package "@bondery/bridge"
     crates/bridge-core/           no Tauri dependency
 ```
 
-`bridge-core` modules: `account/`, `api/`, `store` via settings and sync state, `sync/`, `connector.rs`, `secrets` via keychain.
+`bridge-core` modules: `account/`, `api/`, `store` via settings and sync state, `sync/`, `connector.rs`, `secrets` via the macOS Keychain or an encrypted file on Windows.
 
 `WebviewWindowBuilder::build` deadlocks on Windows from a sync command or event handler. Create windows only from `async` functions in `shell/windows.rs` and the popup module.
 

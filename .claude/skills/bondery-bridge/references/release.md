@@ -29,7 +29,7 @@ The Bridge has the product version. `apps/bridge/src-tauri/Cargo.toml` holds it 
 - Install a local build with `pnpm run bridge:install` (Windows). It replaces the installed version. Do not start a built `.exe` by hand: it adds its own autostart entry and tray icon.
 - A release trusts public certificates only. A build for the local `.test` server needs `--features local-ca`, or sign-in fails with the code `tls`. `bridge:install` adds it when the build address ends in `.test`.
 - A test copy that must not touch the installed app needs its own product name (`Bondery Bridge <something>`) and identifier (`com.usebondery.bridge.<something>`). Remove it with `pnpm run bridge:clean` in the same session.
-- All copies share the keychain service `com.usebondery.bridge`. Never run the uninstaller or `--uninstall-cleanup` of a test copy: it signs out the installed app.
+- On macOS, all copies share the keychain service `com.usebondery.bridge`. Never run the uninstaller or `--uninstall-cleanup` of a test copy: it signs out the installed app.
 
 ## Checklist
 

@@ -34,14 +34,14 @@ Code namespace is `bridge`. User-facing webapp word is **Sync**. `/sync` is the 
 
 ## Non-negotiables
 
-1. **Rust core owns secrets and every Bondery API call.** Refresh token lives in the OS keychain (`com.usebondery.bridge`). SQLite stores no secrets.
+1. **Rust core owns secrets and every Bondery API call.** Refresh token lives in the macOS Keychain (`com.usebondery.bridge`), and on Windows in an encrypted file in the data folder. SQLite stores no secrets.
 2. **LinkedIn webview runs only the injected bundle.** It talks to Rust through `connector_reply`. Rust validates every reply against the generated schema. The webview never sees Bondery tokens.
 3. **UI webviews call typed Tauri commands only.** They make no network calls. Capability `ui.json` lists the main window commands, `tray.json` the popup commands. `linkedin-bridge.json` allows only `connector_reply` on `https://www.linkedin.com/*`.
 4. **`bridge-core` has no Tauri dependency.** Keep logic and unit tests there. `cargo test -p bridge-core` must run without WebKitGTK.
 5. **Contracts live once in Zod** (`@bondery/schemas/bridge`). Export JSON Schema. Generate Rust with `typify`. Do not hand-write those structs.
 6. **Strict clippy.** Silence a lint only with `#[expect(clippy::name, reason = "...")]` on the smallest item. Do not use `#[allow(...)]`. Thresholds live in `apps/bridge/src-tauri/clippy.toml`.
 7. **v1 is unsigned and has no updater.** `createUpdaterArtifacts` stays false. Do not create, export, or commit signing keys.
-8. **Uninstall and Remove all data delete everything** the Bridge stored: server device, token family, keychain, SQLite, LinkedIn webview store, autostart. People already imported stay in Bondery.
+8. **Uninstall and Remove all data delete everything** the Bridge stored: server device, token family, stored refresh token, SQLite, LinkedIn webview store, autostart. People already imported stay in Bondery.
 9. **NSIS pre-uninstall cleanup is skipped in update mode.** `$UpdateMode = 1` must keep sign-in, LinkedIn, and local data.
 10. **Budgets are constants, not settings.** Discovery stops at the watermark or after 3 pages. At most 200 imports per run. At most 25 enrichments per run and 70 per day. Enrich gap 20–45 s. Failed profiles count against the caps. After 3 failures in a row (`MAX_ENRICH_FAILURES_IN_ROW`) the run opens no more profiles and finishes as `partial`. Stop on HTTP 429/999, checkpoint, or authwall.
 11. **A background run never replaces what the user wrote** in name, headline, location, timezone, or photo. It fills empty fields only, for new and existing people. Work history, education, and the LinkedIn bio are refreshed from LinkedIn. Manual Enrich in the webapp is unchanged.

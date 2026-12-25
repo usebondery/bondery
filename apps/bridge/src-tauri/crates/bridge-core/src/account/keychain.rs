@@ -5,6 +5,7 @@ use std::sync::Mutex;
 
 use crate::error::Error;
 
+#[cfg(not(windows))]
 const SERVICE: &str = "com.usebondery.bridge";
 
 pub trait SecretStore: Send + Sync {
@@ -17,8 +18,11 @@ pub fn refresh_key(api_origin: &str, user_id: &str) -> String {
     format!("bondery-bridge:{api_origin}:{user_id}")
 }
 
+/// The macOS Keychain. Windows uses `SealedFileStore`.
+#[cfg(not(windows))]
 pub struct KeyringStore;
 
+#[cfg(not(windows))]
 impl KeyringStore {
     #[must_use]
     pub const fn new() -> Self {
@@ -26,6 +30,7 @@ impl KeyringStore {
     }
 }
 
+#[cfg(not(windows))]
 impl SecretStore for KeyringStore {
     fn get(&self, key: &str) -> Result<Option<String>, Error> {
         let entry =

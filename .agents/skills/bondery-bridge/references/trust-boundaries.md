@@ -3,7 +3,7 @@
 ## Rules
 
 1. The Rust core owns all secrets and every call to the Bondery API.
-2. The refresh token lives in the OS keychain. Service name `com.usebondery.bridge`. Account key `bondery-bridge:{api_origin}:{user_id}`.
+2. The refresh token lives in the macOS Keychain, service `com.usebondery.bridge`. On Windows it lives in `secrets/` in the data folder, encrypted for the Windows user, because an MSIX uninstall deletes that folder and keeps Credential Manager entries. Account key on both: `bondery-bridge:{api_origin}:{user_id}`.
 3. SQLite stores no secrets.
 4. The LinkedIn webview runs only the injected bundle.
 5. The LinkedIn webview talks to Rust through one command, `connector_reply`.
@@ -41,4 +41,4 @@ Device routes require JWT + client `bondery-bridge` + header `X-Bondery-Bridge-D
 - [ ] No Bondery token reaches a webview
 - [ ] LinkedIn capability still lists only `connector_reply`
 - [ ] UI CSP still blocks outbound HTTP
-- [ ] Keychain remains the only refresh-token store
+- [ ] `SecretStore` (Keychain on macOS, `SealedFileStore` on Windows) remains the only refresh-token store
