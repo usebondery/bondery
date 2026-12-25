@@ -1,4 +1,5 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { PageScrollArea } from "@bondery/mantine-next/PageScrollArea";
 import { PhotoAvatar } from "@bondery/mantine-next/PhotoAvatar";
 import { SidebarNavItem } from "@bondery/mantine-next/SidebarNavItem";
 import { SidebarUserCard } from "@bondery/mantine-next/SidebarUserCard";
@@ -28,47 +29,49 @@ function Sidebar({ onNavigate, snapshot, view }: SidebarProps) {
   // The structure and the spacing of the web app's sidebar, with Open Bondery in the search row.
   return (
     <nav className={classes["nav"]}>
-      <Box mb="xs">
-        <SidebarNavItem
-          bordered
-          collapsed={collapsed}
-          icon={IconExternalLink}
-          label={t("Tray.OpenBondery")}
-          onClick={() => detachPromise(openBondery())}
-        />
-      </Box>
-      <Stack gap="0.5rem">
-        <SidebarNavItem
-          active={view === "sync"}
-          collapsed={collapsed}
-          icon={IconRefresh}
-          indicator={
-            snapshot === null || color === null ? null : { color, label: snapshot.badgeLabel }
-          }
-          label={t("Settings.Tabs.Sync")}
-          onClick={() => onNavigate("sync")}
-        />
-      </Stack>
-      <Stack gap="0.5rem" mb="xs" mt="auto" style={{ flexShrink: 0 }}>
-        <SidebarNavItem
-          active={view === "general"}
-          collapsed={collapsed}
-          icon={IconSettings}
-          label={t("Settings.Title")}
-          onClick={() => onNavigate("general")}
-        />
-      </Stack>
-      <Box mb="xs">
-        {snapshot === null ? (
-          <UserCardSpace collapsed={collapsed} />
-        ) : (
-          <UserCard
+      <PageScrollArea styles={{ content: { padding: "var(--mantine-spacing-md)" } }}>
+        <Box mb="xs">
+          <SidebarNavItem
+            bordered
             collapsed={collapsed}
-            onClick={() => onNavigate("general")}
-            snapshot={snapshot}
+            icon={IconExternalLink}
+            label={t("Tray.OpenBondery")}
+            onClick={() => detachPromise(openBondery())}
           />
-        )}
-      </Box>
+        </Box>
+        <Stack gap="0.5rem">
+          <SidebarNavItem
+            active={view === "sync"}
+            collapsed={collapsed}
+            icon={IconRefresh}
+            indicator={
+              snapshot === null || color === null ? null : { color, label: snapshot.badgeLabel }
+            }
+            label={t("Settings.Tabs.Sync")}
+            onClick={() => onNavigate("sync")}
+          />
+        </Stack>
+        <Stack gap="0.5rem" mb="xs" mt="auto" style={{ flexShrink: 0 }}>
+          <SidebarNavItem
+            active={view === "general"}
+            collapsed={collapsed}
+            icon={IconSettings}
+            label={t("Settings.Title")}
+            onClick={() => onNavigate("general")}
+          />
+        </Stack>
+        <Box mb="xs">
+          {snapshot === null ? (
+            <UserCardSpace collapsed={collapsed} />
+          ) : (
+            <UserCard
+              collapsed={collapsed}
+              onClick={() => onNavigate("general")}
+              snapshot={snapshot}
+            />
+          )}
+        </Box>
+      </PageScrollArea>
     </nav>
   );
 }

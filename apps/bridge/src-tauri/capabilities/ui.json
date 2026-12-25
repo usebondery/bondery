@@ -19,6 +19,7 @@
     "allow-export-diagnostics",
     "allow-get-status",
     "allow-open-bondery",
+    "allow-open-account-settings",
     "allow-open-import",
     "allow-open-linkedin-password",
     "allow-open-notification-settings",

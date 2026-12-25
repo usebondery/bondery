@@ -39,7 +39,6 @@
     "ImportBody": "Importer dem én gang fra en LinkedIn-eksport.",
     "ImportLink": "Importer eksisterende forbindelser",
     "MacHint": "Bondery Bridge ligger i menylinjen øverst på skjermen.",
-    "StartAtLogin": "Start Bondery Bridge når jeg logger inn",
     "Title": "Alt er klart",
     "WindowsHint": "Bondery Bridge ligger i systemstatusfeltet. Klikk på ^ ved siden av klokken, og dra deretter ikonet til oppgavelinjen."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Mørk",
     "Language": "Språk",
+    "LanguageHelp": "Kun for denne appen, på denne datamaskinen.",
     "LanguageSearch": "Søk språk …",
     "Light": "Lys",
     "System": "System",
     "Theme": "Tema",
+    "ThemeHelp": "Lys, mørk eller samme som systemet.",
     "Title": "Preferanser"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Kontoinnstillinger",
       "DifferentServer": "Bruk en annen server",
       "ServerLabel": "Serveradresse",
       "SignOut": "Logg ut"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Åpne varslingsinnstillinger",
       "PeopleAdded": "Si fra når nye personer blir lagt til",
       "PeopleAddedHelp": "Etter at en synkronisering har lagt til noen i Bondery.",
-      "StartAtLogin": "Start Bondery Bridge når jeg logger inn",
-      "StartAtLoginHelp": "Den starter i bakgrunnen og åpner ikke noe vindu.",
+      "StartAtLogin": "Automatisk oppstart",
+      "StartAtLoginHelp": "Starter i bakgrunnen ved innlogging. Det åpnes ikke noe vindu.",
       "StartupTitle": "Oppstart",
-      "SyncPace": "En gang om dagen legger den til nye kontakter og fyller ut opplysninger for personer som allerede finnes i Bondery. Maksimalt 25 profiler, om natten eller når datamaskinen din våkner.",
-      "UpdatesUnavailable": "Denne versjonen ser ikke etter oppdateringer."
+      "SyncPace": "En gang om dagen legger den til nye kontakter og fyller ut opplysninger for personer som allerede finnes i Bondery. Maksimalt 25 profiler, om natten eller når datamaskinen din våkner."
     },
     "LoadFailed": "Bondery Bridge klarte ikke å lese innstillingene sine.",
     "Sync": {

@@ -39,7 +39,6 @@
     "ImportBody": "Onları bir kez LinkedIn dışa aktarımından içe aktar.",
     "ImportLink": "Mevcut kişileri içe aktar",
     "MacHint": "Bondery Bridge menü çubuğunda, ekranın üstünde durur.",
-    "StartAtLogin": "Oturum açtığımda Bondery Bridge’i başlat",
     "Title": "Her şey hazır",
     "WindowsHint": "Bondery Bridge bildirim alanında durur. Saatin yanındaki ^ işaretine tıkla, sonra simgeyi görev çubuğuna sürükle."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Koyu",
     "Language": "Dil",
+    "LanguageHelp": "Yalnızca bu uygulamada, bu bilgisayarda.",
     "LanguageSearch": "Dil ara...",
     "Light": "Açık",
     "System": "Sistem",
     "Theme": "Tema",
+    "ThemeHelp": "Açık, koyu veya sistemle aynı.",
     "Title": "Tercihler"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Hesap ayarları",
       "DifferentServer": "Başka bir sunucu kullan",
       "ServerLabel": "Sunucu adresi",
       "SignOut": "Oturumu kapat"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Bildirim ayarlarını aç",
       "PeopleAdded": "Yeni kişiler eklenince haber ver",
       "PeopleAddedHelp": "Bir eşitleme Bondery’ye birini eklediğinde.",
-      "StartAtLogin": "Oturum açtığımda Bondery Bridge’i başlat",
-      "StartAtLoginHelp": "Uygulama arka planda çalışmaya başlar ve pencere açmaz.",
+      "StartAtLogin": "Otomatik başlatma",
+      "StartAtLoginHelp": "Giriş yapıldığında arka planda çalışmaya başlar. Herhangi bir pencere açılmaz.",
       "StartupTitle": "Başlangıç",
-      "SyncPace": "Günde bir kez yeni bağlantılar ekler ve Bondery'de zaten bulunan kişilerin bilgilerini doldurur. En fazla 25 profil, gece boyunca veya bilgisayarın uyanınca.",
-      "UpdatesUnavailable": "Bu sürüm güncellemeleri denetlemez."
+      "SyncPace": "Günde bir kez yeni bağlantılar ekler ve Bondery'de zaten bulunan kişilerin bilgilerini doldurur. En fazla 25 profil, gece boyunca veya bilgisayarın uyanınca."
     },
     "LoadFailed": "Bondery Bridge, ayarlarını okuyamadı.",
     "Sync": {

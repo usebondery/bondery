@@ -136,7 +136,6 @@ export type BridgeCatalog = {
     ImportBody: string;
     ImportLink: string;
     MacHint: string;
-    StartAtLogin: string;
     Title: string;
     WindowsHint: string;
   };
@@ -193,12 +192,15 @@ export type BridgeCatalog = {
     System: string;
     Theme: string;
     Title: string;
+    ThemeHelp: string;
+    LanguageHelp: string;
   };
   Settings: {
     Account: {
       DifferentServer: string;
       ServerLabel: string;
       SignOut: string;
+      AccountSettings: string;
     };
     Advanced: {
       DataTitle: string;
@@ -245,7 +247,6 @@ export type BridgeCatalog = {
       StartAtLoginHelp: string;
       StartupTitle: string;
       SyncPace: string;
-      UpdatesUnavailable: string;
     };
     LoadFailed: string;
     Sync: {

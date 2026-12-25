@@ -263,7 +263,7 @@ describe("settings page", () => {
 
   it("disables start at login outside Applications", async () => {
     const user = await open("general", { needsMove: true, platform: "macos" });
-    const autostart = screen.getByRole("switch", { name: "Start Bondery Bridge when I log in" });
+    const autostart = screen.getByRole("switch", { name: "Auto-launch" });
     const before = (autostart as HTMLInputElement).checked;
     expect(autostart).toHaveAttribute("aria-disabled", "true");
     expect(autostart).toHaveAccessibleDescription(
@@ -271,6 +271,12 @@ describe("settings page", () => {
     );
     await user.click(autostart);
     expect((autostart as HTMLInputElement).checked).toBe(before);
+  });
+
+  it("opens the account settings of the web app", async () => {
+    const user = await open("general");
+    await user.click(screen.getByRole("button", { name: "Account settings" }));
+    expect(ipc.openAccountSettings).toHaveBeenCalledExactlyOnceWith();
   });
 
   it("offers a new read when the data cannot load", async () => {

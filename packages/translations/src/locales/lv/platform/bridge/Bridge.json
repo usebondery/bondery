@@ -39,7 +39,6 @@
     "ImportBody": "Importē tās vienreiz no LinkedIn eksporta.",
     "ImportLink": "Importēt esošos kontaktus",
     "MacHint": "Bondery Bridge atrodas izvēļņu joslā, ekrāna augšdaļā.",
-    "StartAtLogin": "Palaist Bondery Bridge, kad pierakstos",
     "Title": "Viss ir gatavs",
     "WindowsHint": "Bondery Bridge atrodas paziņojumu apgabalā. Klikšķini uz ^ pie pulksteņa un velc ikonu uz uzdevumjoslas."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Tumšs",
     "Language": "Valoda",
+    "LanguageHelp": "Tikai šai lietotnei, šajā datorā.",
     "LanguageSearch": "Meklēt valodu...",
     "Light": "Gaisma",
     "System": "Sistēma",
     "Theme": "Tēma",
+    "ThemeHelp": "Gaišs, tumšs vai tāds pats kā sistēmā.",
     "Title": "Preferences"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Konta iestatījumi",
       "DifferentServer": "Izmantot citu serveri",
       "ServerLabel": "Servera adrese",
       "SignOut": "Izrakstīties"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Atvērt paziņojumu iestatījumus",
       "PeopleAdded": "Paziņo man, kad tiek pievienotas jaunas personas",
       "PeopleAddedHelp": "Kad sinhronizācija kādu pievieno Bondery.",
-      "StartAtLogin": "Palaist Bondery Bridge, kad pierakstos",
-      "StartAtLoginHelp": "Lietotne sāk darboties fonā un neatver nekādu logu.",
+      "StartAtLogin": "Automātiska palaišana",
+      "StartAtLoginHelp": "Pieslēgšanās brīdī lietotne sāk darboties fonā. Logs netiek atvērts.",
       "StartupTitle": "Palaišana",
-      "SyncPace": "Reizi dienā tā pievieno jaunus kontaktus un aizpilda informāciju par cilvēkiem, kas jau ir Bondery. Ne vairāk kā 25 profili, nakts laikā vai tad, kad tavs dators atmostas.",
-      "UpdatesUnavailable": "Šī versija nepārbauda atjauninājumus."
+      "SyncPace": "Reizi dienā tā pievieno jaunus kontaktus un aizpilda informāciju par cilvēkiem, kas jau ir Bondery. Ne vairāk kā 25 profili, nakts laikā vai tad, kad tavs dators atmostas."
     },
     "LoadFailed": "Bondery Bridge nevarēja nolasīt savus iestatījumus.",
     "Sync": {

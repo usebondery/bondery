@@ -39,7 +39,6 @@
     "ImportBody": "Importáld őket egyszer egy LinkedIn-exportból.",
     "ImportLink": "Meglévő kapcsolatok importálása",
     "MacHint": "A Bondery Bridge a menüsorban van, a képernyő tetején.",
-    "StartAtLogin": "A Bondery Bridge induljon, amikor bejelentkezem",
     "Title": "Minden kész",
     "WindowsHint": "A Bondery Bridge az értesítési területen van. Kattints a ^ jelre az óra mellett, majd húzd az ikont a tálcára."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Sötét",
     "Language": "Sprache (Nyelv)",
+    "LanguageHelp": "Kizárólag ehhez az alkalmazáshoz, ezen a számítógépen.",
     "LanguageSearch": "Nyelv keresése…",
     "Light": "Világos",
     "System": "Rendszer",
     "Theme": "Téma",
+    "ThemeHelp": "Világos, sötét vagy a rendszerhez igazodó.",
     "Title": "Beállítások"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Fiókbeállítások",
       "DifferentServer": "Másik szerver használata",
       "ServerLabel": "Szervercím",
       "SignOut": "Kijelentkezés"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Értesítési beállítások megnyitása",
       "PeopleAdded": "Szólj, ha új személyek kerülnek be",
       "PeopleAddedHelp": "Miután egy szinkronizálás hozzáad valakit a Bonderyhez.",
-      "StartAtLogin": "A Bondery Bridge induljon, amikor bejelentkezem",
-      "StartAtLoginHelp": "Az alkalmazás a háttérben indul el, és nem nyit meg ablakot.",
+      "StartAtLogin": "Automatikus indítás",
+      "StartAtLoginHelp": "Bejelentkezéskor a háttérben indul el. Nem nyílik meg ablak.",
       "StartupTitle": "Indítás",
-      "SyncPace": "Naponta egyszer új kapcsolatokat ad hozzá, és kiegészíti a Bondery-ben már szereplő személyek adatait. Legfeljebb 25 profil, éjszaka vagy amikor a számítógép felébred.",
-      "UpdatesUnavailable": "Ez a verzió nem keres frissítéseket."
+      "SyncPace": "Naponta egyszer új kapcsolatokat ad hozzá, és kiegészíti a Bondery-ben már szereplő személyek adatait. Legfeljebb 25 profil, éjszaka vagy amikor a számítógép felébred."
     },
     "LoadFailed": "A Bondery Bridge nem tudta beolvasni a beállításait.",
     "Sync": {

@@ -39,7 +39,6 @@
     "ImportBody": "Zaimportuj je raz z eksportu LinkedIn.",
     "ImportLink": "Importować istniejące kontakty",
     "MacHint": "Bondery Bridge jest na pasku menu, u góry ekranu.",
-    "StartAtLogin": "Uruchamiać Bondery Bridge, gdy się loguję",
     "Title": "Wszystko gotowe",
     "WindowsHint": "Bondery Bridge jest w obszarze powiadomień. Kliknij ^ obok zegara. Potem przeciągnij ikonę na pasek zadań."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Dark",
     "Language": "Language",
+    "LanguageHelp": "Tylko dla tej aplikacji, na tym komputerze.",
     "LanguageSearch": "Search language...",
     "Light": "Light",
     "System": "System",
     "Theme": "Theme",
+    "ThemeHelp": "Jasny, ciemny albo taki sam jak w systemie.",
     "Title": "Preferences"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Ustawienia konta",
       "DifferentServer": "Użyć innego serwera",
       "ServerLabel": "Adres serwera",
       "SignOut": "Wylogować się"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Otwórz ustawienia powiadomień",
       "PeopleAdded": "Powiadamiać mnie, gdy dojdą nowe osoby",
       "PeopleAddedHelp": "Po synchronizacji ktoś zostaje dodany do Bondery.",
-      "StartAtLogin": "Uruchamiać Bondery Bridge, gdy się loguję",
-      "StartAtLoginHelp": "Aplikacja uruchamia się w tle i nie otwiera żadnego okna.",
+      "StartAtLogin": "Automatyczne uruchamianie",
+      "StartAtLoginHelp": "Uruchamia się w tle po zalogowaniu. Nie otwiera się żadne okno.",
       "StartupTitle": "Uruchamianie",
-      "SyncPace": "Raz dziennie dodaje nowe kontakty i uzupełnia dane osób, które już są w Bondery. Maksymalnie 25 profili, w nocy albo jak komputer się obudzi.",
-      "UpdatesUnavailable": "Ta wersja nie sprawdza aktualizacji."
+      "SyncPace": "Raz dziennie dodaje nowe kontakty i uzupełnia dane osób, które już są w Bondery. Maksymalnie 25 profili, w nocy albo jak komputer się obudzi."
     },
     "LoadFailed": "Bondery Bridge nie mógł odczytać swoich ustawień.",
     "Sync": {

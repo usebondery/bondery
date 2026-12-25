@@ -39,7 +39,6 @@
     "ImportBody": "Importér dem én gang fra en LinkedIn-eksport.",
     "ImportLink": "Importér eksisterende forbindelser",
     "MacHint": "Bondery Bridge ligger i menulinjen øverst på skærmen.",
-    "StartAtLogin": "Start Bondery Bridge, når jeg logger ind",
     "Title": "Du er klar",
     "WindowsHint": "Bondery Bridge ligger i meddelelsesområdet. Klik på ^ ved siden af uret, og træk derefter ikonet hen på proceslinjen."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Mørk",
     "Language": "Sprog",
+    "LanguageHelp": "Kun til denne app på denne computer.",
     "LanguageSearch": "Søg sprog...",
     "Light": "Lys",
     "System": "System",
     "Theme": "Tema",
+    "ThemeHelp": "Lys, mørk eller samme som systemet.",
     "Title": "Præferencer"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Kontoindstillinger",
       "DifferentServer": "Brug en anden server",
       "ServerLabel": "Serveradresse",
       "SignOut": "Log ud"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Åbn meddelelsesindstillinger",
       "PeopleAdded": "Giv mig besked, når nye personer bliver tilføjet",
       "PeopleAddedHelp": "Når en synkronisering tilføjer en person til Bondery.",
-      "StartAtLogin": "Start Bondery Bridge, når jeg logger ind",
-      "StartAtLoginHelp": "Den starter i baggrunden og åbner ikke noget vindue.",
+      "StartAtLogin": "Automatisk start",
+      "StartAtLoginHelp": "Starter i baggrunden ved login. Der åbnes ikke noget vindue.",
       "StartupTitle": "Opstart",
-      "SyncPace": "En gang om dagen tilføjer den nye kontakter og udfylder oplysninger om personer, der allerede findes i Bondery. Højst 25 profiler, om natten eller når din computer vågner.",
-      "UpdatesUnavailable": "Denne version søger ikke efter opdateringer."
+      "SyncPace": "En gang om dagen tilføjer den nye kontakter og udfylder oplysninger om personer, der allerede findes i Bondery. Højst 25 profiler, om natten eller når din computer vågner."
     },
     "LoadFailed": "Bondery Bridge kunne ikke læse sine indstillinger.",
     "Sync": {

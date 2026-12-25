@@ -20,6 +20,7 @@ export const commands = {
 	exportDiagnostics: (options?: InvokeOptions) => __TAURI_INVOKE<string>("export_diagnostics", undefined, options),
 	getStatus: (options?: InvokeOptions) => __TAURI_INVOKE<BridgeStatus_Serialize>("get_status", undefined, options),
 	openBondery: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_bondery", undefined, options),
+	openAccountSettings: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_account_settings", undefined, options),
 	openImport: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_import", undefined, options),
 	openLinkedinPassword: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_linkedin_password", undefined, options),
 	openNotificationSettings: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_notification_settings", undefined, options),

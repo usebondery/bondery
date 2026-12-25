@@ -3,8 +3,6 @@
   flex-shrink: 0;
   flex-direction: column;
   width: var(--bridge-sidebar-width);
-  padding: var(--mantine-spacing-md);
-  overflow: hidden auto;
   border-inline-end: 1px solid var(--mantine-color-default-border);
   transition: width var(--transition-time) var(--transition-ease);
 }

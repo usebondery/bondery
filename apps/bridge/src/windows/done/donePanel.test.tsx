@@ -48,7 +48,7 @@ describe("done panel", () => {
     const user = userEvent.setup();
     const props = renderDone("windows");
     props.onStartAtLogin.mockRejectedValue(new Error("not saved"));
-    const toggle = screen.getByRole("switch", { name: "Start Bondery Bridge when I log in" });
+    const toggle = screen.getByRole("switch", { name: "Auto-launch" });
     await user.click(toggle);
     expect(await screen.findByRole("alert")).toHaveTextContent("That didn't work.");
     expect(toggle).toBeChecked();

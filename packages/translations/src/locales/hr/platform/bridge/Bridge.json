@@ -39,7 +39,6 @@
     "ImportBody": "Uvezi ih jednom iz izvoza LinkedIna.",
     "ImportLink": "Uvesti postojeće kontakte",
     "MacHint": "Bondery Bridge je u traci izbornika, na vrhu zaslona.",
-    "StartAtLogin": "Pokrenuti Bondery Bridge kad se prijavim",
     "Title": "Sve je spremno",
     "WindowsHint": "Bondery Bridge je u području obavijesti. Klikni ^ pokraj sata, zatim povuci ikonu na traku zadataka."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Dark",
     "Language": "Language",
+    "LanguageHelp": "Samo za ovu aplikaciju, na ovom računalu.",
     "LanguageSearch": "Search language...",
     "Light": "Light",
     "System": "System",
     "Theme": "Theme",
+    "ThemeHelp": "Svijetla, tamna ili ista kao u sustavu.",
     "Title": "Preferences"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Postavke računa",
       "DifferentServer": "Koristiti drugi poslužitelj",
       "ServerLabel": "Adresa poslužitelja",
       "SignOut": "Odjaviti se"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Otvori postavke obavijesti",
       "PeopleAdded": "Javi mi kad se dodaju nove osobe",
       "PeopleAddedHelp": "Kad sinkronizacija doda nekoga u Bondery.",
-      "StartAtLogin": "Pokrenuti Bondery Bridge kad se prijavim",
-      "StartAtLoginHelp": "Pokreće se u pozadini i ne otvara nijedan prozor.",
+      "StartAtLogin": "Automatsko pokretanje",
+      "StartAtLoginHelp": "Pokreće se u pozadini pri prijavi. Ne otvara se nijedan prozor.",
       "StartupTitle": "Pokretanje",
-      "SyncPace": "Jednom dnevno dodaje nove kontakte i popunjava detalje za ljude koji su već u Bonderyju. Najviše 25 profila, preko noći ili kad se tvoje računalo probudi.",
-      "UpdatesUnavailable": "Ova verzija ne provjerava ažuriranja."
+      "SyncPace": "Jednom dnevno dodaje nove kontakte i popunjava detalje za ljude koji su već u Bonderyju. Najviše 25 profila, preko noći ili kad se tvoje računalo probudi."
     },
     "LoadFailed": "Bondery Bridge nije mogao pročitati svoje postavke.",
     "Sync": {

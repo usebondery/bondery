@@ -95,6 +95,11 @@ export function openBondery(): Promise<null> {
   return commands.openBondery();
 }
 
+/** Opens the settings of the Bondery web app in the browser. */
+export function openAccountSettings(): Promise<null> {
+  return commands.openAccountSettings();
+}
+
 export function openImport(): Promise<null> {
   return commands.openImport();
 }

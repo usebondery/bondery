@@ -24,7 +24,6 @@ function SupportCard({ version }: { version: string }) {
     >
       {cardRows([
         <SettingsRow
-          description={t("Settings.General.UpdatesUnavailable")}
           icon={<IconInfoCircle size={18} />}
           key="version"
           title={t("Settings.Version", { version })}

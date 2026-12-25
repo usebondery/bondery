@@ -1,8 +1,13 @@
+import { PageScrollArea } from "@bondery/mantine-next/PageScrollArea";
 import { VisuallyHidden } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import classes from "./SetupFrame.module.css";
 import { SetupPanel } from "./SetupPanel";
 import { type SetupChrome, SetupContext } from "./setupContext";
+
+/** The same width as the media query in SetupFrame.module.css. */
+const NARROW_QUERY = "(max-width: 599.98px)";
 
 /**
  * The frame of every setup view: the brand panel and the action area with its column and its
@@ -13,22 +18,31 @@ function SetupFrame({ children }: { children: ReactNode }) {
   const [footerNode, setFooterNode] = useState<HTMLDivElement | null>(null);
   const [liveNode, setLiveNode] = useState<HTMLElement | null>(null);
   const { more, scrollRef } = useMoreBelow();
+  const narrow = useMediaQuery(NARROW_QUERY, false, { getInitialValueInEffect: false }) === true;
   const context = useMemo(() => ({ footerNode, liveNode, setChrome }), [footerNode, liveNode]);
 
   return (
     <SetupContext.Provider value={context}>
-      <div className={classes["frame"]}>
-        <main className={classes["main"]}>
-          <div className={classes["scroll"]} ref={scrollRef}>
-            <div className={classes["column"]}>{children}</div>
-          </div>
-          <div className={classes["footer"]} data-more={more || undefined}>
-            <div className={classes["footerColumn"]} ref={setFooterNode} />
-          </div>
-          <VisuallyHidden aria-live="polite" ref={setLiveNode} />
-        </main>
-        <SetupPanel {...chrome} />
-      </div>
+      {/* A wide window scrolls the column only. A narrow one scrolls the whole frame. */}
+      <PageScrollArea locked={!narrow}>
+        <div className={classes["frame"]}>
+          <main className={classes["main"]}>
+            <PageScrollArea
+              classNames={{ content: classes["scroll"], viewport: classes["viewport"] }}
+              overscrollBehavior="auto"
+              style={narrow ? { flex: "none" } : undefined}
+              viewportRef={scrollRef}
+            >
+              <div className={classes["column"]}>{children}</div>
+            </PageScrollArea>
+            <div className={classes["footer"]} data-more={more || undefined}>
+              <div className={classes["footerColumn"]} ref={setFooterNode} />
+            </div>
+            <VisuallyHidden aria-live="polite" ref={setLiveNode} />
+          </main>
+          <SetupPanel {...chrome} />
+        </div>
+      </PageScrollArea>
     </SetupContext.Provider>
   );
 }

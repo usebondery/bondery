@@ -395,6 +395,17 @@ pub fn open_bondery(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
 )]
+pub fn open_account_settings(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
+    state
+        .open_stored_url("/app/settings")
+        .map_err(|error| user_error(&error))
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
 pub fn open_import(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
     state
         .open_stored_url("/app/settings#data-management")

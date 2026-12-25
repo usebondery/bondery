@@ -39,7 +39,6 @@
     "ImportBody": "Tuo heidät kerran LinkedIn-viennistä.",
     "ImportLink": "Tuo nykyiset yhteydet",
     "MacHint": "Bondery Bridge on valikkorivillä näytön yläreunassa.",
-    "StartAtLogin": "Käynnistä Bondery Bridge, kun kirjaudun sisään",
     "Title": "Kaikki on valmista",
     "WindowsHint": "Bondery Bridge on ilmaisinalueella. Napsauta ^ kellon vieressä ja vedä kuvake tehtäväpalkkiin."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Tumma",
     "Language": "Kieli",
+    "LanguageHelp": "Vain tätä sovellusta varten, tällä tietokoneella.",
     "LanguageSearch": "Hae kieltä…",
     "Light": "Vaalea",
     "System": "Järjestelmä",
     "Theme": "Teema",
+    "ThemeHelp": "Vaalea, tumma tai sama kuin järjestelmässä.",
     "Title": "Asetukset"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Tilin asetukset",
       "DifferentServer": "Käytä toista palvelinta",
       "ServerLabel": "Palvelimen osoite",
       "SignOut": "Kirjaudu ulos"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Avaa ilmoitusasetukset",
       "PeopleAdded": "Kerro, kun uusia henkilöitä lisätään",
       "PeopleAddedHelp": "Kun synkronointi lisää jonkun Bonderyyn.",
-      "StartAtLogin": "Käynnistä Bondery Bridge, kun kirjaudun sisään",
-      "StartAtLoginHelp": "Sovellus käynnistyy taustalla eikä avaa ikkunaa.",
+      "StartAtLogin": "Automaattinen käynnistys",
+      "StartAtLoginHelp": "Käynnistyy taustalla kirjautumisen yhteydessä. Ikkunaa ei avaudu.",
       "StartupTitle": "Käynnistys",
-      "SyncPace": "Sovellus lisää kerran päivässä uusia yhteyksiä ja täyttää jo Bonderyyn tallennettujen henkilöiden tiedot. Enintään 25 profiilia, yön aikana tai kun tietokoneesi herää lepotilasta.",
-      "UpdatesUnavailable": "Tämä versio ei tarkista päivityksiä."
+      "SyncPace": "Sovellus lisää kerran päivässä uusia yhteyksiä ja täyttää jo Bonderyyn tallennettujen henkilöiden tiedot. Enintään 25 profiilia, yön aikana tai kun tietokoneesi herää lepotilasta."
     },
     "LoadFailed": "Bondery Bridge ei pystynyt lukemaan asetuksiaan.",
     "Sync": {

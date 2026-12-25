@@ -17,6 +17,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "export_diagnostics",
             "get_status",
             "open_bondery",
+            "open_account_settings",
             "open_import",
             "open_linkedin_password",
             "open_notification_settings",

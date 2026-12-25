@@ -17,12 +17,10 @@
 }
 
 .scroll {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
   padding: 8px 24px;
-  overflow-y: auto;
+}
+
+.viewport {
   scroll-padding-bottom: 24px;
 }
 
@@ -67,18 +65,13 @@
 @media (max-width: 599.98px) {
   .frame {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
-    overflow-y: auto;
   }
 
   .main {
     flex: none;
     padding-top: 0;
-  }
-
-  .scroll {
-    flex: none;
-    overflow: visible;
   }
 
   /* Nothing is pinned here, so there is no edge to fade into. */

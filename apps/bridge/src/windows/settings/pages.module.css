@@ -1,10 +1,12 @@
 .main {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
-  overflow-y: auto;
 }
 
 .column {
+  width: 100%;
   max-width: calc(640px + 2 * 32px);
   padding: 24px 32px;
   margin-inline: auto;

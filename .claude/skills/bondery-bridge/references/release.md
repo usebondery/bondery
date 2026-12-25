@@ -12,7 +12,7 @@ v1 ships unsigned. There is no Tauri updater, no `latest.json`, and no notarisat
 
 Do not create, export, or commit signing keys or certificates. A human stores those in Infisical when a signed release is in scope.
 
-Settings, in the Support card, shows `This version does not check for updates.`
+No Bridge build checks for updates. The Microsoft Store will update the Windows app, so Settings says nothing about updates.
 
 Windows SmartScreen: More info → Run anyway. Smart App Control blocks unsigned apps with no bypass.
 

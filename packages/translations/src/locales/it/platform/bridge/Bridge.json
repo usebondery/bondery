@@ -39,7 +39,6 @@
     "ImportBody": "Importale una volta da un'esportazione LinkedIn.",
     "ImportLink": "Importare i collegamenti esistenti",
     "MacHint": "Bondery Bridge sta nella barra dei menu, in alto sullo schermo.",
-    "StartAtLogin": "Avviare Bondery Bridge quando accedo",
     "Title": "È tutto pronto",
     "WindowsHint": "Bondery Bridge sta nell'area di notifica. Fai clic su ^ accanto all'orologio. Poi trascina l'icona sulla barra delle applicazioni."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Escuro",
     "Language": "Lingua",
+    "LanguageHelp": "Solo per questa app, su questo computer.",
     "LanguageSearch": "Cercare lingua...",
     "Light": "Claro",
     "System": "Sistema",
     "Theme": "Tema",
+    "ThemeHelp": "Chiaro, scuro o uguale a quello del sistema.",
     "Title": "Preferenze"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Impostazioni account",
       "DifferentServer": "Usare un altro server",
       "ServerLabel": "Indirizzo del server",
       "SignOut": "Disconnettersi"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Apri le impostazioni delle notifiche",
       "PeopleAdded": "Avvisarmi quando arrivano nuove persone",
       "PeopleAddedHelp": "Dopo che una sincronizzazione ha aggiunto qualcuno a Bondery.",
-      "StartAtLogin": "Avviare Bondery Bridge quando accedo",
-      "StartAtLoginHelp": "Si avvia in background e non apre alcuna finestra.",
+      "StartAtLogin": "Avvio automatico",
+      "StartAtLoginHelp": "Si avvia in background al momento del login. Non si apre nessuna finestra.",
       "StartupTitle": "Avvio",
-      "SyncPace": "Una volta al giorno aggiunge nuovi contatti e completa i dettagli delle persone già presenti in Bondery. Al massimo 25 profili, durante la notte o quando il tuo computer si riattiva.",
-      "UpdatesUnavailable": "Questa versione non cerca aggiornamenti."
+      "SyncPace": "Una volta al giorno aggiunge nuovi contatti e completa i dettagli delle persone già presenti in Bondery. Al massimo 25 profili, durante la notte o quando il tuo computer si riattiva."
     },
     "LoadFailed": "Bondery Bridge non è riuscito a leggere le sue impostazioni.",
     "Sync": {

@@ -39,7 +39,6 @@
     "ImportBody": "Impordi nad üks kord LinkedIni väljavõttest.",
     "ImportLink": "Impordi olemasolevad kontaktid",
     "MacHint": "Bondery Bridge on menüüribal, ekraani ülaservas.",
-    "StartAtLogin": "Käivita Bondery Bridge, kui sisse login",
     "Title": "Kõik on valmis",
     "WindowsHint": "Bondery Bridge on teatiste alas. Klõpsa ^ kella kõrval ja lohista ikoon tegumiribale."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Tume",
     "Language": "Keel",
+    "LanguageHelp": "Ainult selle rakenduse jaoks, sellel arvutil.",
     "LanguageSearch": "Otsi keelt…",
     "Light": "Hele",
     "System": "Süsteem",
     "Theme": "Teema",
+    "ThemeHelp": "Hele, tume või sama kui süsteemis.",
     "Title": "Eelistused"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Konto sätted",
       "DifferentServer": "Kasuta teist serverit",
       "ServerLabel": "Serveri aadress",
       "SignOut": "Logi välja"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Ava teavituste sätted",
       "PeopleAdded": "Ütle mulle, kui lisatakse uusi inimesi",
       "PeopleAddedHelp": "Kui sünkroonimine lisab kellegi Bonderysse.",
-      "StartAtLogin": "Käivita Bondery Bridge, kui sisse login",
-      "StartAtLoginHelp": "Rakendus käivitub taustal ega ava ühtegi akent.",
+      "StartAtLogin": "Automaatne käivitamine",
+      "StartAtLoginHelp": "Käivitub sisselogimisel taustal. Akent ei avata.",
       "StartupTitle": "Käivitumine",
-      "SyncPace": "Kord päevas lisab rakendus uusi kontakte ja täidab andmeid inimeste kohta, kes on juba Bonderys olemas. Kõige rohkem 25 profiili, öösel või siis, kui arvuti ärkab.",
-      "UpdatesUnavailable": "See versioon ei kontrolli värskendusi."
+      "SyncPace": "Kord päevas lisab rakendus uusi kontakte ja täidab andmeid inimeste kohta, kes on juba Bonderys olemas. Kõige rohkem 25 profiili, öösel või siis, kui arvuti ärkab."
     },
     "LoadFailed": "Bondery Bridge ei suutnud oma seadeid lugeda.",
     "Sync": {

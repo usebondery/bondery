@@ -39,7 +39,6 @@
     "ImportBody": "Importiere sie einmal aus einem LinkedIn-Export.",
     "ImportLink": "Bestehende Kontakte importieren",
     "MacHint": "Bondery Bridge sitzt in der Menüleiste, oben auf dem Bildschirm.",
-    "StartAtLogin": "Bondery Bridge starten, wenn ich mich anmelde",
     "Title": "Alles bereit",
     "WindowsHint": "Bondery Bridge sitzt im Infobereich. Klicke auf ^ neben der Uhr und zieh das Symbol auf die Taskleiste."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Dunkel",
     "Language": "Sprache",
+    "LanguageHelp": "Nur für diese App, auf diesem Computer.",
     "LanguageSearch": "Sprache suchen...",
     "Light": "Hell",
     "System": "System",
     "Theme": "Design",
+    "ThemeHelp": "Hell, dunkel oder wie das System.",
     "Title": "Einstellungen"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Kontoeinstellungen",
       "DifferentServer": "Anderen Server verwenden",
       "ServerLabel": "Serveradresse",
       "SignOut": "Abmelden"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Mitteilungseinstellungen öffnen",
       "PeopleAdded": "Sag mir Bescheid, wenn neue Personen hinzugefügt werden",
       "PeopleAddedHelp": "Nachdem durch eine Synchronisierung jemand zu Bondery hinzugefügt wurde.",
-      "StartAtLogin": "Bondery Bridge starten, wenn ich mich anmelde",
-      "StartAtLoginHelp": "Die App startet im Hintergrund und öffnet kein Fenster.",
+      "StartAtLogin": "Automatischer Start",
+      "StartAtLoginHelp": "Startet beim Einloggen im Hintergrund. Es öffnet sich kein Fenster.",
       "StartupTitle": "Systemstart",
-      "SyncPace": "Einmal täglich fügt sie neue Kontakte hinzu und vervollständigt die Angaben zu Personen, die bereits in Bondery gespeichert sind. Maximal 25 Profile, über Nacht oder wenn dein Computer aus dem Ruhemodus erwacht.",
-      "UpdatesUnavailable": "Diese Version prüft nicht auf Updates."
+      "SyncPace": "Einmal täglich fügt sie neue Kontakte hinzu und vervollständigt die Angaben zu Personen, die bereits in Bondery gespeichert sind. Maximal 25 Profile, über Nacht oder wenn dein Computer aus dem Ruhemodus erwacht."
     },
     "LoadFailed": "Bondery Bridge konnte seine Einstellungen nicht lesen.",
     "Sync": {

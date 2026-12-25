@@ -38,6 +38,7 @@ fn command_builder() -> Builder<tauri::Wry> {
         commands::export_diagnostics,
         commands::get_status,
         commands::open_bondery,
+        commands::open_account_settings,
         commands::open_import,
         commands::open_linkedin_password,
         commands::open_notification_settings,

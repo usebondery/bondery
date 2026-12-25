@@ -2815,7 +2815,6 @@ export default interface Resources {
       "ImportBody": "Import them once from a LinkedIn export.",
       "ImportLink": "Import existing connections",
       "MacHint": "Bondery Bridge lives in the menu bar, at the top of your screen.",
-      "StartAtLogin": "Start Bondery Bridge when I log in",
       "Title": "You're all set",
       "WindowsHint": "Bondery Bridge lives in the notification area. Click ^ next to the clock, then drag the icon onto the taskbar."
     },
@@ -2867,14 +2866,17 @@ export default interface Resources {
     "Preferences": {
       "Dark": "Dark",
       "Language": "Language",
+      "LanguageHelp": "Only for this app, on this computer.",
       "LanguageSearch": "Search language...",
       "Light": "Light",
       "System": "System",
       "Theme": "Theme",
+      "ThemeHelp": "Light, dark, or the same as the system.",
       "Title": "Preferences"
     },
     "Settings": {
       "Account": {
+        "AccountSettings": "Account settings",
         "DifferentServer": "Use a different server",
         "ServerLabel": "Server address",
         "SignOut": "Sign out"
@@ -2920,11 +2922,10 @@ export default interface Resources {
         "OpenNotificationSettings": "Open notification settings",
         "PeopleAdded": "Tell me when new people are added",
         "PeopleAddedHelp": "After a sync adds someone to Bondery.",
-        "StartAtLogin": "Start Bondery Bridge when I log in",
-        "StartAtLoginHelp": "It starts in the background and opens no window.",
+        "StartAtLogin": "Auto-launch",
+        "StartAtLoginHelp": "Starts in the background at login. No window opens.",
         "StartupTitle": "Startup",
-        "SyncPace": "Once a day it adds new connections and fills in details for people already in Bondery. At most 25 profiles, overnight or when your computer wakes up.",
-        "UpdatesUnavailable": "This version does not check for updates."
+        "SyncPace": "Once a day it adds new connections and fills in details for people already in Bondery. At most 25 profiles, overnight or when your computer wakes up."
       },
       "LoadFailed": "Bondery Bridge couldn't read its settings.",
       "Sync": {

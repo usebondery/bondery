@@ -256,6 +256,14 @@
       "node": "./dist/NumberedSteps/index.js",
       "types": "./src/NumberedSteps/index.ts"
     },
+    "./PageScrollArea": {
+      "@bondery/source": "./src/PageScrollArea/index.ts",
+      "development": "./src/PageScrollArea/index.ts",
+      "default": "./dist/PageScrollArea/index.js",
+      "import": "./dist/PageScrollArea/index.js",
+      "node": "./dist/PageScrollArea/index.js",
+      "types": "./src/PageScrollArea/index.ts"
+    },
     "./PeopleMultiPickerInput": {
       "@bondery/source": "./src/PeopleMultiPickerInput/index.ts",
       "development": "./src/PeopleMultiPickerInput/index.ts",
@@ -1048,6 +1056,22 @@
       "node": "./dist/NumberedSteps/numberedSteps.test.js",
       "types": "./src/NumberedSteps/numberedSteps.test.ts"
     },
+    "./PageScrollArea/PageScrollArea": {
+      "@bondery/source": "./src/PageScrollArea/PageScrollArea.tsx",
+      "development": "./src/PageScrollArea/PageScrollArea.tsx",
+      "default": "./dist/PageScrollArea/PageScrollArea.js",
+      "import": "./dist/PageScrollArea/PageScrollArea.js",
+      "node": "./dist/PageScrollArea/PageScrollArea.js",
+      "types": "./src/PageScrollArea/PageScrollArea.tsx"
+    },
+    "./PageScrollArea/pageScrollArea.test": {
+      "@bondery/source": "./src/PageScrollArea/pageScrollArea.test.ts",
+      "development": "./src/PageScrollArea/pageScrollArea.test.ts",
+      "default": "./dist/PageScrollArea/pageScrollArea.test.js",
+      "import": "./dist/PageScrollArea/pageScrollArea.test.js",
+      "node": "./dist/PageScrollArea/pageScrollArea.test.js",
+      "types": "./src/PageScrollArea/pageScrollArea.test.ts"
+    },
     "./PeopleMultiPickerInput/PeopleMultiPickerInput": {
       "@bondery/source": "./src/PeopleMultiPickerInput/PeopleMultiPickerInput.tsx",
       "development": "./src/PeopleMultiPickerInput/PeopleMultiPickerInput.tsx",
@@ -1813,6 +1837,14 @@
       "default": [
         "./dist/NumberedSteps/NumberedSteps.js",
         "./src/NumberedSteps/NumberedSteps.tsx"
+      ]
+    },
+    "#PageScrollArea/PageScrollArea.js": {
+      "@bondery/source": "./src/PageScrollArea/PageScrollArea.tsx",
+      "development": "./src/PageScrollArea/PageScrollArea.tsx",
+      "default": [
+        "./dist/PageScrollArea/PageScrollArea.js",
+        "./src/PageScrollArea/PageScrollArea.tsx"
       ]
     },
     "#PeopleMultiPickerInput/PeopleMultiPickerInput.js": {

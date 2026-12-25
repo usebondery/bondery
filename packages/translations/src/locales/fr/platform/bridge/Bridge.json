@@ -39,7 +39,6 @@
     "ImportBody": "Importez-les une fois depuis un export LinkedIn.",
     "ImportLink": "Importer les relations existantes",
     "MacHint": "Bondery Bridge se trouve dans la barre des menus, en haut de votre écran.",
-    "StartAtLogin": "Lancer Bondery Bridge quand je me connecte",
     "Title": "Tout est prêt",
     "WindowsHint": "Bondery Bridge se trouve dans la zone de notification. Cliquez sur ^ à côté de l’horloge, puis faites glisser l’icône vers la barre des tâches."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Sombre",
     "Language": "Langue",
+    "LanguageHelp": "Uniquement pour cette application, sur cet ordinateur.",
     "LanguageSearch": "Rechercher une langue…",
     "Light": "Clair",
     "System": "Système",
     "Theme": "Thème",
+    "ThemeHelp": "Mode clair, mode sombre ou identique à celui du système.",
     "Title": "Préférences"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Paramètres du compte",
       "DifferentServer": "Utiliser un autre serveur",
       "ServerLabel": "Adresse du serveur",
       "SignOut": "Se déconnecter"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Ouvrir les réglages de notifications",
       "PeopleAdded": "Prévenez-moi quand de nouvelles personnes sont ajoutées",
       "PeopleAddedHelp": "Quand une synchronisation ajoute quelqu’un à Bondery.",
-      "StartAtLogin": "Lancer Bondery Bridge quand je me connecte",
-      "StartAtLoginHelp": "L’application se lance en arrière-plan et n’ouvre aucune fenêtre.",
+      "StartAtLogin": "Lancement automatique",
+      "StartAtLoginHelp": "L'application démarre en arrière-plan lors de la connexion. Aucune fenêtre ne s'ouvre.",
       "StartupTitle": "Démarrage",
-      "SyncPace": "Une fois par jour, l'application ajoute de nouveaux contacts et complète les informations relatives aux personnes déjà présentes dans Bondery. 25 profils au maximum, pendant la nuit ou lorsque votre ordinateur se réveille.",
-      "UpdatesUnavailable": "Cette version ne recherche pas de mises à jour."
+      "SyncPace": "Une fois par jour, l'application ajoute de nouveaux contacts et complète les informations relatives aux personnes déjà présentes dans Bondery. 25 profils au maximum, pendant la nuit ou lorsque votre ordinateur se réveille."
     },
     "LoadFailed": "Bondery Bridge n’a pas pu lire ses paramètres.",
     "Sync": {

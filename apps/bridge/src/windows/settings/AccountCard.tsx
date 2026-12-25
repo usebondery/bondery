@@ -1,11 +1,10 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { PhotoAvatar } from "@bondery/mantine-next/PhotoAvatar";
-import { SettingsRow } from "@bondery/mantine-next/SettingsRow";
 import { SettingsSection } from "@bondery/mantine-next/SettingsSection";
-import { IconLogout, IconServer2, IconUserCircle } from "@tabler/icons-react";
+import { IconExternalLink, IconLogout, IconServer2, IconUserCircle } from "@tabler/icons-react";
 import { useId, useState } from "react";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
-import { changeServer, type MainView, signOut } from "../../lib/ipc";
+import { changeServer, type MainView, openAccountSettings, signOut } from "../../lib/ipc";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { ButtonRow, cardRows } from "./rows";
 import { ServerDialog } from "./ServerDialog";
@@ -29,9 +28,11 @@ function AccountCard({
       title={t("Settings.Tabs.Account")}
     >
       {cardRows([
-        <SettingsRow
+        <ButtonRow
+          buttonProps={{ rightSection: <IconExternalLink size={14} />, variant: "default" }}
           description={snapshot.email}
           key="user"
+          label={t("Settings.Account.AccountSettings")}
           leading={
             <PhotoAvatar
               name={snapshot.displayName}
@@ -40,6 +41,7 @@ function AccountCard({
               src={snapshot.userPhoto ?? undefined}
             />
           }
+          onClick={openAccountSettings}
           title={snapshot.displayName}
         />,
         <ButtonRow

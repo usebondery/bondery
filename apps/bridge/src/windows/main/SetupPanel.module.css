@@ -4,10 +4,12 @@
   flex-direction: column;
   grid-area: panel;
   min-height: 0;
-  padding: 48px 32px 32px;
-  overflow-y: auto;
   color: var(--mantine-color-white);
   background: var(--panel-color);
+}
+
+.content {
+  padding: 48px 32px 32px;
 }
 
 .logo {
@@ -71,7 +73,7 @@
 }
 
 @media (max-width: 759.98px) {
-  .panel {
+  .content {
     padding-inline: 20px;
     padding-bottom: 20px;
   }
@@ -83,7 +85,7 @@
 
 /* The smallest window: less space between the lines, so long locales fit. */
 @media (max-height: 559.98px) {
-  .panel {
+  .content {
     padding-bottom: 12px;
   }
 
@@ -105,8 +107,10 @@
   /* The panel takes the rest of a tall page. */
   .panel {
     flex: 1 0 auto;
+  }
+
+  .content {
     padding: 24px;
-    overflow: visible;
   }
 }
 

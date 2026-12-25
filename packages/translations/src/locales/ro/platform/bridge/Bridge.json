@@ -39,7 +39,6 @@
     "ImportBody": "Importă-i o singură dată dintr-un export LinkedIn.",
     "ImportLink": "Importa contactele existente",
     "MacHint": "Bondery Bridge stă în bara de meniu, în partea de sus a ecranului.",
-    "StartAtLogin": "Pornește Bondery Bridge când mă autentific",
     "Title": "Totul e gata",
     "WindowsHint": "Bondery Bridge stă în zona de notificări. Apasă pe ^ lângă ceas, apoi trage pictograma pe bara de activități."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Întunecat",
     "Language": "Limbă",
+    "LanguageHelp": "Doar pentru această aplicație, pe acest computer.",
     "LanguageSearch": "Caută limbă…",
     "Light": "Deschis",
     "System": "Sistem",
     "Theme": "Temă",
+    "ThemeHelp": "Luminos, întunecat sau la fel ca sistemul.",
     "Title": "Preferințe"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Setări cont",
       "DifferentServer": "Folosi alt server",
       "ServerLabel": "Adresa serverului",
       "SignOut": "Deconecta"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Deschide setările de notificări",
       "PeopleAdded": "Anunță-mă când se adaugă persoane noi",
       "PeopleAddedHelp": "După ce o sincronizare adaugă pe cineva în Bondery.",
-      "StartAtLogin": "Pornește Bondery Bridge când mă autentific",
-      "StartAtLoginHelp": "Aplicația pornește în fundal și nu deschide nicio fereastră.",
+      "StartAtLogin": "Pornire automată",
+      "StartAtLoginHelp": "Se pornește în fundal la autentificare. Nu se deschide nicio fereastră.",
       "StartupTitle": "Pornire",
-      "SyncPace": "O dată pe zi, aplicația adaugă noi conexiuni și completează detaliile pentru persoanele care se află deja în Bondery. Cel mult 25 de profiluri, peste noapte sau când computerul se activează.",
-      "UpdatesUnavailable": "Această versiune nu verifică actualizări."
+      "SyncPace": "O dată pe zi, aplicația adaugă noi conexiuni și completează detaliile pentru persoanele care se află deja în Bondery. Cel mult 25 de profiluri, peste noapte sau când computerul se activează."
     },
     "LoadFailed": "Bondery Bridge nu a putut citi setările.",
     "Sync": {

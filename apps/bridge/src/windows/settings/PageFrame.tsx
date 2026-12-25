@@ -1,3 +1,4 @@
+import { PageScrollArea } from "@bondery/mantine-next/PageScrollArea";
 import { Group, Stack, Title } from "@mantine/core";
 import type { ComponentType, ReactNode } from "react";
 import { useFocusOnOpen } from "../useFocusOnOpen";
@@ -17,15 +18,23 @@ export function PageFrame({ children, icon: Icon, pageId, title }: PageFrameProp
 
   return (
     <main className={classes["main"]}>
-      <div className={classes["column"]}>
-        <Group gap="sm" mb="lg" wrap="nowrap">
-          <Icon size={28} stroke={1.5} />
-          <Title className={classes["heading"]} order={1} ref={headingRef} size="h2" tabIndex={-1}>
-            {title}
-          </Title>
-        </Group>
-        <Stack gap="xl">{children}</Stack>
-      </div>
+      <PageScrollArea>
+        <div className={classes["column"]}>
+          <Group gap="sm" mb="lg" wrap="nowrap">
+            <Icon size={28} stroke={1.5} />
+            <Title
+              className={classes["heading"]}
+              order={1}
+              ref={headingRef}
+              size="h2"
+              tabIndex={-1}
+            >
+              {title}
+            </Title>
+          </Group>
+          <Stack gap="xl">{children}</Stack>
+        </div>
+      </PageScrollArea>
     </main>
   );
 }

@@ -39,7 +39,6 @@
     "ImportBody": "Importera dem en gång från en LinkedIn-export.",
     "ImportLink": "Importera befintliga kontakter",
     "MacHint": "Bondery Bridge finns i menyraden, högst upp på skärmen.",
-    "StartAtLogin": "Starta Bondery Bridge när jag loggar in",
     "Title": "Allt är klart",
     "WindowsHint": "Bondery Bridge finns i meddelandefältet. Klicka på ^ bredvid klockan och dra sedan ikonen till aktivitetsfältet."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Mörk",
     "Language": "Språk",
+    "LanguageHelp": "Endast för den här appen, på den här datorn.",
     "LanguageSearch": "Sök språk...",
     "Light": "Lys",
     "System": "System",
     "Theme": "Tema",
+    "ThemeHelp": "Ljus, mörk eller samma som systemet.",
     "Title": "Präferencer"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Kontoinställningar",
       "DifferentServer": "Använd en annan server",
       "ServerLabel": "Serveradress",
       "SignOut": "Logga ut"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Öppna aviseringsinställningar",
       "PeopleAdded": "Säg till när nya personer läggs till",
       "PeopleAddedHelp": "Efter att en synkning har lagt till någon i Bondery.",
-      "StartAtLogin": "Starta Bondery Bridge när jag loggar in",
-      "StartAtLoginHelp": "Appen startar i bakgrunden och öppnar inget fönster.",
+      "StartAtLogin": "Automatisk start",
+      "StartAtLoginHelp": "Startar i bakgrunden vid inloggning. Inget fönster öppnas.",
       "StartupTitle": "Start",
-      "SyncPace": "En gång om dagen lägger den till nya kontakter och fyller i uppgifter för personer som redan finns i Bondery. Högst 25 profiler, under natten eller när datorn vaknar.",
-      "UpdatesUnavailable": "Den här versionen söker inte efter uppdateringar."
+      "SyncPace": "En gång om dagen lägger den till nya kontakter och fyller i uppgifter för personer som redan finns i Bondery. Högst 25 profiler, under natten eller när datorn vaknar."
     },
     "LoadFailed": "Bondery Bridge kunde inte läsa sina inställningar.",
     "Sync": {

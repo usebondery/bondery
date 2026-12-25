@@ -39,7 +39,6 @@
     "ImportBody": "Importuok juos vieną kartą iš LinkedIn eksporto.",
     "ImportLink": "Importuoti esamus kontaktus",
     "MacHint": "Bondery Bridge yra meniu juostoje, ekrano viršuje.",
-    "StartAtLogin": "Paleisti Bondery Bridge, kai prisijungiu",
     "Title": "Viskas paruošta",
     "WindowsHint": "Bondery Bridge yra pranešimų srityje. Spustelėk ^ šalia laikrodžio ir tempk piktogramą į užduočių juostą."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Tamsi",
     "Language": "Kalba",
+    "LanguageHelp": "Tik šiai programai, šiame kompiuteryje.",
     "LanguageSearch": "Ieškoti kalbos...",
     "Light": "Šviesi",
     "System": "Sistema",
     "Theme": "Tema",
+    "ThemeHelp": "Šviesus, tamsus arba toks pat kaip sistemos.",
     "Title": "Nuostatos"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Paskyros nustatymai",
       "DifferentServer": "Naudoti kitą serverį",
       "ServerLabel": "Serverio adresas",
       "SignOut": "Atsijungti"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Atidaryti pranešimų nustatymus",
       "PeopleAdded": "Pranešk man, kai pridedama naujų asmenų",
       "PeopleAddedHelp": "Kai sinchronizavimas ką nors prideda į Bondery.",
-      "StartAtLogin": "Paleisti Bondery Bridge, kai prisijungiu",
-      "StartAtLoginHelp": "Programa paleidžiama fone ir neatidaro jokio lango.",
+      "StartAtLogin": "Automatinis paleidimas",
+      "StartAtLoginHelp": "Paleidžiama fone prisijungus. Langas neatsidaro.",
       "StartupTitle": "Paleidimas",
-      "SyncPace": "Kartą per dieną ji prideda naujus ryšius ir užpildo duomenis apie žmones, kurie jau yra „Bondery“ sistemoje. Daugiausia 25 profiliai, per naktį arba kai tavo kompiuteris atsibunda.",
-      "UpdatesUnavailable": "Ši versija netikrina naujinimų."
+      "SyncPace": "Kartą per dieną ji prideda naujus ryšius ir užpildo duomenis apie žmones, kurie jau yra „Bondery“ sistemoje. Daugiausia 25 profiliai, per naktį arba kai tavo kompiuteris atsibunda."
     },
     "LoadFailed": "Bondery Bridge nepavyko perskaityti savo nustatymų.",
     "Sync": {

@@ -39,7 +39,6 @@
     "ImportBody": "Uvezi ih jednom iz izvoza LinkedIna.",
     "ImportLink": "Uvesti postojeće kontakte",
     "MacHint": "Bondery Bridge je u traci menija, na vrhu ekrana.",
-    "StartAtLogin": "Pokrenuti Bondery Bridge kada se prijavim",
     "Title": "Sve je spremno",
     "WindowsHint": "Bondery Bridge je u oblasti obaveštenja. Klikni ^ pored sata, zatim prevuci ikonu na traku zadataka."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Dark",
     "Language": "Language",
+    "LanguageHelp": "Само за ову апликацију, на овом рачунару.",
     "LanguageSearch": "Search language...",
     "Light": "Light",
     "System": "System",
     "Theme": "Theme",
+    "ThemeHelp": "Светло, тамно или исто као систем.",
     "Title": "Preferences"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Подешавања налога",
       "DifferentServer": "Koristiti drugi server",
       "ServerLabel": "Adresa servera",
       "SignOut": "Odjaviti se"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Otvori podešavanja obaveštenja",
       "PeopleAdded": "Javi mi kada se dodaju nove osobe",
       "PeopleAddedHelp": "Kada sinhronizacija doda nekoga u Bondery.",
-      "StartAtLogin": "Pokrenuti Bondery Bridge kada se prijavim",
-      "StartAtLoginHelp": "Pokreće se u pozadini i ne otvara nijedan prozor.",
+      "StartAtLogin": "Аутоматско покретање",
+      "StartAtLoginHelp": "Покреће се у позадини приликом пријаве. Не отвара се ниједан прозор.",
       "StartupTitle": "Pokretanje",
-      "SyncPace": "Jednom dnevno dodaje nove veze i popunjava podatke za ljude koji su već u aplikaciji Bondery. Najviše 25 profila, preko noći ili kada se tvoj računar probudi.",
-      "UpdatesUnavailable": "Ova verzija ne proverava ažuriranja."
+      "SyncPace": "Jednom dnevno dodaje nove veze i popunjava podatke za ljude koji su već u aplikaciji Bondery. Najviše 25 profila, preko noći ili kada se tvoj računar probudi."
     },
     "LoadFailed": "Bondery Bridge nije mogao da pročita svoja podešavanja.",
     "Sync": {

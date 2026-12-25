@@ -49,10 +49,11 @@ function DonePanel({
         <CardSection inheritPadding={true} py="sm">
           <SwitchRow
             checked={startAtLogin}
+            description={t("Settings.General.StartAtLoginHelp")}
             icon={<IconPower size={18} />}
             onChange={onStartAtLogin}
             reload={reload}
-            title={t("Done.StartAtLogin")}
+            title={t("Settings.General.StartAtLogin")}
           />
         </CardSection>
         <CardSection>
@@ -90,12 +91,14 @@ function DonePanel({
 /** A switch that goes back when the change was not saved. */
 function SwitchRow({
   checked,
+  description,
   icon,
   onChange,
   reload,
   title,
 }: {
   checked: boolean;
+  description?: string;
   icon: ReactNode;
   onChange: (enabled: boolean) => Promise<unknown>;
   reload: () => Promise<void>;
@@ -103,10 +106,12 @@ function SwitchRow({
 }) {
   const action = useRowAction(reload);
   const titleId = useId();
+  const descriptionId = useId();
   return (
     <SettingsRow
       control={
         <Switch
+          aria-describedby={description ? descriptionId : undefined}
           aria-labelledby={titleId}
           checked={action.next ?? checked}
           disabled={action.busy}
@@ -116,6 +121,8 @@ function SwitchRow({
           }}
         />
       }
+      description={description}
+      descriptionId={descriptionId}
       icon={icon}
       title={title}
       titleId={titleId}

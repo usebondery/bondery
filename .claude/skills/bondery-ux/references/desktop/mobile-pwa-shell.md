@@ -64,7 +64,7 @@ AppShellWrapper
       [Logotype → home] ………… [Menu button]
     AppShellNavbar          ← desktop = left rail; mobile = right overlay, expanded Browse IA
     AppShellMain
-      AppShellMainScrollArea  ← sole page scroller (`type="auto"`), thumb on the edge
+      AppShellMainScrollArea  ← sole page scroller (`PageScrollArea`), thumb on the edge
         content p="md"        ← former AppShell padding, grows with the page
           PageHeader / page   ← unchanged (back, icon, title, actions)
       ShellMainFooterHost     ← session chat composer; not inside the scroller

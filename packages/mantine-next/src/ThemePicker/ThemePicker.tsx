@@ -53,6 +53,8 @@ export type ThemePreference = "light" | "dark" | "auto";
 
 export interface ThemePickerProps {
   className?: string;
+  /** Leave out the visible title, for example when the settings row already shows it. */
+  hideTitle?: boolean;
   labels?: Partial<ThemePickerLabels>;
   onChange: (value: ThemePreference) => void;
   value: ThemePreference;
@@ -70,6 +72,7 @@ export function ThemePicker({
   onChange,
   labels,
   className,
+  hideTitle = false,
   variant = "labeled",
 }: ThemePickerProps): ReactElement {
   const resolvedLabels = {
@@ -81,7 +84,7 @@ export function ThemePicker({
 
   return (
     <Stack className={className} gap={4}>
-      {iconsOnly ? null : (
+      {iconsOnly || hideTitle ? null : (
         <Text fw={500} size="sm">
           {resolvedLabels.title}
         </Text>

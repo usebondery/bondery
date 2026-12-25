@@ -39,7 +39,6 @@
     "ImportBody": "Uvozi jih enkrat iz izvoza LinkedIna.",
     "ImportLink": "Uvoziti obstoječe stike",
     "MacHint": "Bondery Bridge je v menijski vrstici, na vrhu zaslona.",
-    "StartAtLogin": "Zagnati Bondery Bridge, ko se prijavim",
     "Title": "Vse je pripravljeno",
     "WindowsHint": "Bondery Bridge je v območju obvestil. Klikni ^ ob uri in povleci ikono v opravilno vrstico."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Temno",
     "Language": "Language",
+    "LanguageHelp": "Samo za to aplikacijo, na tem računalniku.",
     "LanguageSearch": "Search language...",
     "Light": "Light",
     "System": "Sysim",
     "Theme": "Theme",
+    "ThemeHelp": "Svetlo, temno ali enako kot sistem.",
     "Title": "Preferences"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Nastavitve računa",
       "DifferentServer": "Uporabiti drug strežnik",
       "ServerLabel": "Naslov strežnika",
       "SignOut": "Odjaviti se"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Odpri nastavitve obvestil",
       "PeopleAdded": "Povej mi, ko so dodane nove osebe",
       "PeopleAddedHelp": "Ko sinhronizacija nekoga doda v Bondery.",
-      "StartAtLogin": "Zagnati Bondery Bridge, ko se prijavim",
-      "StartAtLoginHelp": "Aplikacija se zažene v ozadju in ne odpre nobenega okna.",
+      "StartAtLogin": "Samodejni zagon",
+      "StartAtLoginHelp": "Aplikacija se ob prijavi zažene v ozadju. Ne odpre se nobeno okno.",
       "StartupTitle": "Zagon",
-      "SyncPace": "Enkrat na dan doda nove povezave in dopolni podatke o osebah, ki so že v Bonderyju. Največ 25 profilov, ponoči ali ko se računalnik prebudi.",
-      "UpdatesUnavailable": "Ta različica ne preverja posodobitev."
+      "SyncPace": "Enkrat na dan doda nove povezave in dopolni podatke o osebah, ki so že v Bonderyju. Največ 25 profilov, ponoči ali ko se računalnik prebudi."
     },
     "LoadFailed": "Bondery Bridge ni mogel prebrati svojih nastavitev.",
     "Sync": {

@@ -39,7 +39,6 @@
     "ImportBody": "Importeer ze een keer uit een LinkedIn-export.",
     "ImportLink": "Bestaande connecties importeren",
     "MacHint": "Bondery Bridge staat in de menubalk, bovenaan je scherm.",
-    "StartAtLogin": "Bondery Bridge starten als ik me aanmeld",
     "Title": "Je bent klaar",
     "WindowsHint": "Bondery Bridge staat in het systeemvak. Klik op ^ naast de klok en sleep het pictogram naar de taakbalk."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Donker",
     "Language": "Taal",
+    "LanguageHelp": "Alleen voor deze app, op deze computer.",
     "LanguageSearch": "Taal zoeken...",
     "Light": "Licht",
     "System": "Systeem",
     "Theme": "Thema",
+    "ThemeHelp": "Licht, donker of hetzelfde als het systeem.",
     "Title": "Voorkeuren"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Accountinstellingen",
       "DifferentServer": "Een andere server gebruiken",
       "ServerLabel": "Serveradres",
       "SignOut": "Afmelden"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Meldingsinstellingen openen",
       "PeopleAdded": "Laat het me weten als er nieuwe mensen worden toegevoegd",
       "PeopleAddedHelp": "Nadat iemand via een synchronisatie aan Bondery is toegevoegd.",
-      "StartAtLogin": "Bondery Bridge starten als ik me aanmeld",
-      "StartAtLoginHelp": "De app start op de achtergrond en opent geen venster.",
+      "StartAtLogin": "Automatisch starten",
+      "StartAtLoginHelp": "Start op de achtergrond zodra je inlogt. Er wordt geen venster geopend.",
       "StartupTitle": "Opstarten",
-      "SyncPace": "Eén keer per dag voegt de app nieuwe contacten toe en vult hij gegevens in voor mensen die al in Bondery staan. Maximaal 25 profielen, 's nachts of zodra je computer weer aan gaat.",
-      "UpdatesUnavailable": "Deze versie zoekt niet naar updates."
+      "SyncPace": "Eén keer per dag voegt de app nieuwe contacten toe en vult hij gegevens in voor mensen die al in Bondery staan. Maximaal 25 profielen, 's nachts of zodra je computer weer aan gaat."
     },
     "LoadFailed": "Bondery Bridge kon de instellingen niet lezen.",
     "Sync": {

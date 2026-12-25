@@ -39,7 +39,6 @@
     "ImportBody": "Importujte ich raz z exportu LinkedIn.",
     "ImportLink": "Importovať existujúce spojenia",
     "MacHint": "Bondery Bridge je v lište ponúk, hore na obrazovke.",
-    "StartAtLogin": "Spúšťať Bondery Bridge, keď sa prihlásim",
     "Title": "Všetko je pripravené",
     "WindowsHint": "Bondery Bridge je v oblasti oznámení. Kliknite na ^ vedľa hodín. Potom potiahnite ikonu na panel úloh."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Tmavý",
     "Language": "Jazyk",
+    "LanguageHelp": "Iba pre túto aplikáciu na tomto počítači.",
     "LanguageSearch": "Hľadať jazyk...",
     "Light": "Svetlý",
     "System": "Systém",
     "Theme": "Téma",
+    "ThemeHelp": "Svetlé, tmavé alebo rovnaké ako systém.",
     "Title": "Predvolby"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Nastavenia účtu",
       "DifferentServer": "Použiť iný server",
       "ServerLabel": "Adresa servera",
       "SignOut": "Odhlásiť sa"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Otvoriť nastavenia oznámení",
       "PeopleAdded": "Upozorniť ma, keď pribudnú nové osoby",
       "PeopleAddedHelp": "Keď synchronizácia niekoho pridá do Bondery.",
-      "StartAtLogin": "Spúšťať Bondery Bridge, keď sa prihlásim",
-      "StartAtLoginHelp": "Spustí sa na pozadí a neotvorí žiadne okno.",
+      "StartAtLogin": "Automatické spustenie",
+      "StartAtLoginHelp": "Spustí sa na pozadí pri prihlásení. Neotvorí sa žiadne okno.",
       "StartupTitle": "Spustenie",
-      "SyncPace": "Raz denne pridáva nové kontakty a dopĺňa údaje o osobách, ktoré už sú v Bondery. Najviac 25 profilov, cez noc alebo keď sa váš počítač prebudí.",
-      "UpdatesUnavailable": "Táto verzia nekontroluje aktualizácie."
+      "SyncPace": "Raz denne pridáva nové kontakty a dopĺňa údaje o osobách, ktoré už sú v Bondery. Najviac 25 profilov, cez noc alebo keď sa váš počítač prebudí."
     },
     "LoadFailed": "Aplikácia Bondery Bridge nedokázala načítať svoje nastavenia.",
     "Sync": {

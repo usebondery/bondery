@@ -39,7 +39,6 @@
     "ImportBody": "Importe-as uma vez a partir de uma exportação do LinkedIn.",
     "ImportLink": "Importar as ligações existentes",
     "MacHint": "O Bondery Bridge fica na barra de menus, no topo do ecrã.",
-    "StartAtLogin": "Iniciar o Bondery Bridge quando eu iniciar sessão",
     "Title": "Está tudo pronto",
     "WindowsHint": "O Bondery Bridge fica na área de notificação. Clique em ^ junto ao relógio e arraste o ícone para a barra de tarefas."
   },
@@ -91,14 +90,17 @@
   "Preferences": {
     "Dark": "Escuro",
     "Language": "Idioma",
+    "LanguageHelp": "Apenas para esta aplicação, neste computador.",
     "LanguageSearch": "Pesquisar idioma...",
     "Light": "Claro",
     "System": "Sistema",
     "Theme": "Tema",
+    "ThemeHelp": "Claro, escuro ou igual ao do sistema.",
     "Title": "Preferências"
   },
   "Settings": {
     "Account": {
+      "AccountSettings": "Definições da conta",
       "DifferentServer": "Usar outro servidor",
       "ServerLabel": "Endereço do servidor",
       "SignOut": "Terminar sessão"
@@ -144,11 +146,10 @@
       "OpenNotificationSettings": "Abrir as definições de notificações",
       "PeopleAdded": "Avisar-me quando forem adicionadas pessoas novas",
       "PeopleAddedHelp": "Depois de uma sincronização adicionar alguém ao Bondery.",
-      "StartAtLogin": "Iniciar o Bondery Bridge quando eu iniciar sessão",
-      "StartAtLoginHelp": "A aplicação inicia em segundo plano e não abre nenhuma janela.",
+      "StartAtLogin": "Arranque automático",
+      "StartAtLoginHelp": "Inicia em segundo plano no momento do início de sessão. Não se abre nenhuma janela.",
       "StartupTitle": "Arranque",
-      "SyncPace": "Uma vez por dia, a aplicação adiciona novas ligações e preenche os detalhes das pessoas que já se encontram no Bondery. No máximo 25 perfis, durante a noite ou quando o seu computador for ativado.",
-      "UpdatesUnavailable": "Esta versão não procura atualizações."
+      "SyncPace": "Uma vez por dia, a aplicação adiciona novas ligações e preenche os detalhes das pessoas que já se encontram no Bondery. No máximo 25 perfis, durante a noite ou quando o seu computador for ativado."
     },
     "LoadFailed": "O Bondery Bridge não conseguiu ler as suas definições.",
     "Sync": {
