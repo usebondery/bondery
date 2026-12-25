@@ -74,16 +74,19 @@ Commit prerequisites as one or more logical commits on `main` (often via a `chor
 2. Run `pnpm check` and `pnpm run check:versions` before the first push.
 3. Merge to `main` → `stage-images` → `:sha` + `:beta` + `:X.Y.Z-rc.1`.
 4. `git tag vX.Y.Z-rc.1 && git push` → verify `:sha` / `:rc.1` / `:beta` digests + GitHub prerelease + staging zip.
-5. Beta patch: `X.Y.Z-rc.2`, repeat.
+5. [Check that beta runs the RC](sequencing-and-gates.md#check-beta-before-production).
+6. Beta patch: `X.Y.Z-rc.2`, repeat.
 
 **Cut production `X.Y.Z`**
 
 1. PR: `X.Y.Z-rc.N` → `X.Y.Z`, dated changelog, `sync-version` (MIN = live extension record). Run `pnpm check` before the first push.
 2. Merge → `:sha` only (does not move `:beta`; drop-rc is not the GA container).
-3. `git tag vX.Y.Z` → promote last `:X.Y.Z-rc.N` → `:X.Y.Z` then `:production` + `:latest` after smoke/CWS, CWS CRX rebuild, GitHub release without zip.
-4. Approve `production-containers` after CWS is published.
+3. `git push origin main:release` → website deploy. The tag check needs the commit on `release`.
+4. `git tag vX.Y.Z` → promote last `:X.Y.Z-rc.N` → `:X.Y.Z` then `:production` + `:latest` after smoke/CWS, CWS CRX rebuild, GitHub release without zip.
+5. Approve `production-containers` after CWS is published. CI then pins the version and deploys.
 
 ```bash
+git push origin main:release
 git tag vX.Y.Z
 git push origin vX.Y.Z
 ```

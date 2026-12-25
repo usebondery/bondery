@@ -39,14 +39,9 @@ pnpm run env:sync
 | Product (api + webapp) | `deploy/bondery` | Product app |
 | Marketing website      | `deploy/ops`     | Website app |
 
-On Dokploy product Compose:
+In a release, **do nothing in Dokploy**. After the `production-containers` approval, `deploy_production` sets `BONDERY_INFRA_VERSION=X.Y.Z`, reads it back and deploys api and webapp together through the Dokploy API.
 
-1. Set `BONDERY_INFRA_VERSION=X.Y.Z` in app env (pins both container images).
-2. Save env and redeploy **api + webapp together**:
-
-```bash
-docker compose up -d api webapp
-```
+Set the version by hand only for a [rollback](rollback-hotfix.md#production-rollback-product-stack).
 
 Do not roll back or upgrade api/webapp independently in production.
 
@@ -63,5 +58,4 @@ Before changing pins, note the previous `BONDERY_INFRA_VERSION` in the PR or rel
 - [ ] `BONDERY_INFRA_VERSION` is production CalVer that passed CI smoke — never `X.Y.Z-rc.N`
 - [ ] `pnpm run sync-version` (or `env:sync`) run after manifest or version edit
 - [ ] `deploy/bondery/.env.example` committed
-- [ ] Dokploy product env updated
-- [ ] api + webapp redeployed together
+- [ ] `deploy_production` succeeded: it pinned the version and deployed api + webapp together
