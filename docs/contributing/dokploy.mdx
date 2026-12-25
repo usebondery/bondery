@@ -91,7 +91,7 @@ The pin is `X.Y.Z`, never an RC. The deploy never follows the floating `:product
 Product stack secrets and hostnames can be synced via [`.github/workflows/sync-dokploy-env.yml`](../../.github/workflows/sync-dokploy-env.yml):
 
 - **Production:** `deployment: production`, `target: services` — Infisical production; requires `BONDERY_OPS_DOKPLOY_SERVICES_COMPOSE_ID`. A redeploy waits for the `production-containers` approval.
-- **Beta:** `deployment: beta`, `target: services` — Infisical **staging** app secrets + production ops keys; requires `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID` in Infisical **production**.
+- **Beta:** `deployment: beta`, `target: services` — reads only Infisical **staging**; requires `BONDERY_OPS_DOKPLOY_HOST`, `BONDERY_OPS_DOKPLOY_API_KEY` and `BONDERY_OPS_DOKPLOY_STAGING_SERVICES_COMPOSE_ID` there.
 
 See [workflows README](../../.github/workflows/README.md#dokploy-env-sync-sync-dokploy-envyml).
 

@@ -1,13 +1,13 @@
 name: Sync Dokploy env
 
 # Manual Infisical -> Dokploy compose env sync (website, services, or plausible stack).
-# Beta fetches staging app secrets + production ops keys; website and services both supported.
+# Beta reads only Infisical staging, production only Infisical production.
 
 on:
   workflow_dispatch:
     inputs:
       deployment:
-        description: "Infisical source for app secrets (ops keys always from production)"
+        description: "Stack to sync; beta reads Infisical staging, production reads Infisical production"
         type: choice
         options:
           - production
@@ -71,23 +71,7 @@ jobs:
 
       - uses: ./.github/actions/shared/infisical-fetch-secrets
         with:
-          env-slug: production
-
-      - name: Snapshot production Dokploy ops keys
-        if: inputs.deployment == 'beta'
-        run: env | grep '^BONDERY_OPS_DOKPLOY_' > "$RUNNER_TEMP/dokploy-ops.env"
-
-      - uses: ./.github/actions/shared/infisical-fetch-secrets
-        if: inputs.deployment == 'beta'
-        with:
-          env-slug: staging
-
-      - name: Restore production Dokploy ops keys after staging fetch
-        if: inputs.deployment == 'beta'
-        run: |
-          while IFS= read -r line; do
-            echo "$line" >> "$GITHUB_ENV"
-          done < "$RUNNER_TEMP/dokploy-ops.env"
+          env-slug: ${{ inputs.deployment == 'beta' && 'staging' || 'production' }}
 
       - name: Resolve Dokploy sync target
         id: sync-target

@@ -49,6 +49,15 @@ Plausible secrets and domain can be synced from Infisical **production** via [`.
 1. First run: `target: plausible`, `dry_run: true` — verify upload keys (Plausible env vars only, not `BONDERY_OPS_*` connection keys).
 2. Backup Dokploy env before first live sync; `redeploy: true` restarts the plausible compose app only.
 
+## Upgrades
+
+Dependabot checks for a new Plausible version every day and opens a pull request. Before you merge it:
+
+1. Read the release notes. Compare the Postgres and ClickHouse versions with `compose.yml` of the same tag in [plausible/community-edition](https://github.com/plausible/community-edition), and change ours in the same pull request when they differ.
+2. Back up the Plausible volumes or take a server snapshot. A database migration has no way back.
+
+The next push to `release` deploys the upgrade.
+
 ## Onboarding
 
 1. Visit `https://<BONDERY_INFRA_PLAUSIBLE_DOMAIN>` and create the first admin user.
