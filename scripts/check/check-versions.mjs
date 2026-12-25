@@ -136,6 +136,7 @@ function main() {
   const packagePaths = [
     "package.json",
     "apps/api/package.json",
+    "apps/bridge/package.json",
     "apps/webapp/package.json",
     "apps/chrome-extension/package.json",
     "apps/website/package.json",

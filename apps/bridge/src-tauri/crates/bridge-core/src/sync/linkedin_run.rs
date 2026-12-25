@@ -7,6 +7,7 @@ use uuid::Uuid;
 
 use crate::error::Error;
 use crate::mailbox::{Accepted, Mailbox, OpKind, RUN_OP_DEADLINE_MS};
+use crate::photo::SeenPhoto;
 use crate::sync::run::{ConnectionItem, DiscoverResult, DiscoverStop, EnrichOutcome, SessionState};
 
 pub struct RunBridge {
@@ -14,6 +15,7 @@ pub struct RunBridge {
     run_id: Option<String>,
     mailbox: Mailbox,
     waiter: Option<oneshot::Sender<Accepted>>,
+    seen_photo: Option<SeenPhoto>,
 }
 
 impl RunBridge {
@@ -24,6 +26,7 @@ impl RunBridge {
             run_id: None,
             mailbox: Mailbox::default(),
             waiter: None,
+            seen_photo: None,
         }
     }
 
@@ -87,6 +90,15 @@ pub fn accept(bridge: &Mutex<RunBridge>, body: &str, now_ms: i64) -> bool {
     drop(run);
     match accepted {
         Ok(value) => {
+            if let Accepted::Session {
+                public_id,
+                photo_url,
+                ..
+            } = &value
+            {
+                lock(bridge).seen_photo =
+                    SeenPhoto::from_session(public_id.as_deref(), photo_url.clone());
+            }
             if let Some(waiter) = waiter {
                 let _sent = waiter.send(value);
             }
@@ -106,6 +118,11 @@ pub fn expire(bridge: &Mutex<RunBridge>, request_id: &str, now_ms: i64) {
             code: "timeout".to_owned(),
         });
     }
+}
+
+/// The picture of the last session reply of a run, once.
+pub fn take_seen_photo(bridge: &Mutex<RunBridge>) -> Option<SeenPhoto> {
+    lock(bridge).seen_photo.take()
 }
 
 #[must_use]

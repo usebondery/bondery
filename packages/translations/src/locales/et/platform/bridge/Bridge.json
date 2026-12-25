@@ -1,29 +1,29 @@
 {
+  "Common": {
+    "Failed": "See ei õnnestunud. Proovi uuesti."
+  },
   "Connect": {
     "Cancel": "Tühista",
-    "Closed": "LinkedIn ei ole ühendatud. Saad selle ühendada igal ajal menüüribalt.",
     "Continue": "Jätka LinkedIni",
     "ElsewhereBody": "LinkedIn sünkroonib juba arvutis {computer}.",
     "ElsewhereHere": "Ühenda ka siin",
     "Expect": "LinkedIn võib sulle saata e-kirja uue sisselogimise kohta. See on Bondery Bridge.",
-    "Header": "Sisse logitud kasutajana {name}, aadress {host}",
-    "Lead": "Kord päevas kontrollib Bondery Bridge LinkedIni ja lisab Bonderysse inimesed, kellega just ühenduse lõid.",
+    "Failed": "LinkedIniga ei õnnestunud ühendust luua. Proovi uuesti, kui oled valmis.",
+    "Lead": "Bondery Bridge leiab inimesed, kellega oled just ühenduse loonud, ja lisab nad Bonderysse.",
     "NeverMessages": "Lugeda sinu sõnumeid või sinu voogu.",
     "NeverPassword": "Hoida sinu LinkedIni parooli.",
     "NeverPost": "Postitada, märkida meeldivaks või saata kutseid.",
-    "NeverTitle": "Mida see ei tee iial",
+    "NeverTitle": "Mida Bondery Bridge kunagi ei tee",
     "NotNow": "Mitte praegu",
     "PaceBody": "Kord päevas, kõige rohkem 25 profiili, inimese tempos.",
-    "PaceTitle": "Kui palju",
     "ReadsList": "Sinu kontaktide loend, et märgata uusi.",
-    "ReadsProfile": "Iga uue kontakti profiil: töö, haridus, asukoht ja foto.",
+    "ReadsProfile": "Uute kontaktide ja Bonderys juba olevate inimeste profiilid koos LinkedIn-lingiga: töökoht, haridus, asukoht ja foto.",
     "ReadsTitle": "Mida see loeb",
     "Risk": "LinkedIni reeglid ei luba automaatseid tööriistu. Bondery Bridge töötab aeglaselt ja peatub LinkedIni esimese hoiatuse peale. Sellegipoolest võib LinkedIn su kontot piirata.",
     "SetPassword": "Määra LinkedIni parool",
     "ShowWindow": "Näita LinkedIni akent",
     "SignInNote": "Logi sisse LinkedIni e-posti ja parooliga. Google ja Apple sisselogimine selles aknas ei tööta.",
     "Title": "Ühenda LinkedIn",
-    "TryAgain": "Proovi uuesti",
     "Waiting": "Logi teises aknas LinkedIni sisse. Kui LinkedIn küsib koodi, sisesta see seal.",
     "WindowTitle": "Logi LinkedInisse sisse – Bondery Bridge",
     "WrongBody": "Sisselogitud kasutaja on {newName}. Bondery Bridge oli ühendatud kasutajaga {oldName}.",
@@ -38,7 +38,6 @@
     "Done": "Valmis",
     "ImportBody": "Impordi nad üks kord LinkedIni väljavõttest.",
     "ImportLink": "Impordi olemasolevad kontaktid",
-    "ImportTitle": "Kas tahad inimesi, kellega oled juba ühendatud?",
     "MacHint": "Bondery Bridge on menüüribal, ekraani ülaservas.",
     "StartAtLogin": "Käivita Bondery Bridge, kui sisse login",
     "Title": "Kõik on valmis",
@@ -72,6 +71,10 @@
       "Body": "Logi uuesti sisse, et LinkedIni kontaktid lisanduksid edasi.",
       "Title": "Bondery Bridge on välja logitud"
     },
+    "StillRunning": {
+      "Body": "Klõpsa kella kõrval asuval ikoonil, et rakendus avada või sulgeda.",
+      "Title": "Bondery Bridge töötab endiselt"
+    },
     "Throttled": {
       "Body": "Bondery Bridge proovib mõne päeva pärast uuesti. Sul ei ole vaja midagi teha.",
       "Title": "LinkedIn aeglustab tööd"
@@ -85,21 +88,33 @@
       "Title": "Bondery Bridge ei ole sünkrooninud hiljem kui {weekday}"
     }
   },
+  "Preferences": {
+    "Dark": "Tume",
+    "Language": "Keel",
+    "LanguageSearch": "Otsi keelt…",
+    "Light": "Hele",
+    "System": "Süsteem",
+    "Theme": "Teema",
+    "Title": "Eelistused"
+  },
   "Settings": {
     "Account": {
       "DifferentServer": "Kasuta teist serverit",
-      "Open": "Ava Bondery",
       "ServerLabel": "Serveri aadress",
-      "SignedOut": "Pole sisse logitud",
       "SignOut": "Logi välja"
     },
     "Advanced": {
+      "DataTitle": "Andmed selles arvutis",
       "Export": "Ekspordi diagnostika",
+      "ExportAction": "Ekspordi",
       "ExportDone": "Diagnostika on salvestatud.",
       "ExportFailed": "Bondery Bridge ei saanud diagnostikafaili salvestada.",
       "ExportHelp": "Failis on toe jaoks silumise üksikasjad. Sisselogimise saladusi seal ei ole.",
       "Remove": "Eemalda kõik andmed",
-      "Uninstall": "Desinstalli Bondery Bridge"
+      "RemoveHelp": "Logib su välja, katkestab LinkedIni ja kustutab kõik siia salvestatu.",
+      "SupportTitle": "Tugi",
+      "Uninstall": "Desinstalli Bondery Bridge",
+      "UninstallHelp": "Kustutab kõik andmed ja viib rakenduse prügikasti."
     },
     "Confirm": {
       "Cancel": "Tühista",
@@ -111,7 +126,6 @@
       "RemoveTitle": "Kas eemaldada kõik Bondery Bridge'i andmed?",
       "ServerAction": "Logi välja ja jätka",
       "ServerBody": "Teise serveri jaoks logib Bondery Bridge su kõigepealt välja. LinkedIn jääb ühendatuks.",
-      "ServerTitle": "Logi aadressilt {host} välja?",
       "SignOutAction": "Logi välja",
       "SignOutBody": "Sünkroonimine peatub, kuni uuesti sisse logid. LinkedIn jääb ühendatuks.",
       "SignOutTitle": "Logi Bonderyst välja?",
@@ -121,41 +135,42 @@
     },
     "General": {
       "Attention": "Teavita mind, kui miski vajab tähelepanu",
+      "AttentionHelp": "Kui pead sisse logima, uuendama või LinkedIni kontrollima.",
       "NeedsMove": "Sisselogimisel käivitumine ja uuendused ei pruugi töötada, kuni Bondery Bridge pole kaustas Applications.",
       "NeedsMoveHelp": "Sulge Bondery Bridge, lohista see kausta Applications ja ava see sealt.",
       "NotificationsHelp": "Kas sa ei näe teavitusi?",
+      "NotificationsHelpBody": "Kontrolli, kas su arvuti lubab neid.",
+      "NotificationsTitle": "Teavitused",
       "OpenNotificationSettings": "Ava teavituste sätted",
       "PeopleAdded": "Ütle mulle, kui lisatakse uusi inimesi",
+      "PeopleAddedHelp": "Kui sünkroonimine lisab kellegi Bonderysse.",
       "StartAtLogin": "Käivita Bondery Bridge, kui sisse login",
-      "SyncPace": "Sünkroonib kord päevas, öösel või kui su arvuti ärkab.",
-      "UpdatesAuto": "Paigalda värskendused automaatselt",
+      "StartAtLoginHelp": "Rakendus käivitub taustal ega ava ühtegi akent.",
+      "StartupTitle": "Käivitumine",
+      "SyncPace": "Kord päevas lisab rakendus uusi kontakte ja täidab andmeid inimeste kohta, kes on juba Bonderys olemas. Kõige rohkem 25 profiili, öösel või siis, kui arvuti ärkab.",
       "UpdatesUnavailable": "See versioon ei kontrolli värskendusi."
     },
+    "LoadFailed": "Bondery Bridge ei suutnud oma seadeid lugeda.",
     "Sync": {
+      "AccountHelp": "LinkedIni konto selles arvutis",
+      "ConnectedNotice": "LinkedIn on ühendatud. Sa ei pea midagi muud tegema.",
+      "DailyTitle": "Igapäevane sünkroonimine",
       "Disconnect": "Katkesta ühendus",
       "LinkedIn": "LinkedIn",
-      "NextSync": "Järgmine sünkroonimine: {time}",
-      "NotConnected": "LinkedIn ei ole ühendatud",
       "Pause": "Peata sünkroonimine",
-      "Resume": "Jätka sünkroonimist",
-      "SyncNow": "Sünkrooni kohe",
-      "WaitingForSignIn": "LinkedIn on ühendatud ja ootab sisselogimist Bonderysse."
+      "PauseHelp": "Bondery Bridge jätab LinkedIni rahule, kuni sa selle funktsiooni välja lülitad.",
+      "SyncNow": "Sünkrooni kohe"
     },
     "Tabs": {
       "Account": "Konto",
-      "Advanced": "Täpsem",
-      "General": "Üldine",
       "Sync": "Sünkroonimine"
     },
     "Title": "Sätted",
-    "Version": "Versioon {version}",
-    "VersionUnavailable": "Versioon ei ole saadaval."
+    "Version": "Versioon {version}"
   },
   "Tray": {
-    "CheckForUpdates": "Kontrolli värskendusi…",
     "CheckIn": "Käi LinkedInist läbi…",
     "ConnectLinkedIn": "Ühenda LinkedIn…",
-    "Exit": "Välju",
     "Hover": "Bondery Bridge: {label}",
     "HoverLabel": {
       "attention": "Tegevus vajalik",
@@ -166,7 +181,6 @@
       "syncing": "Sünkroonimine",
       "waiting": "Ootel"
     },
-    "LinkedInWaiting": "LinkedIn: ühendatud, ootab sisselogimist",
     "NextSync": "Järgmine sünkroonimine: {time}",
     "NotSignedIn": "Pole sisse logitud",
     "OpenBondery": "Ava Bondery",
@@ -211,6 +225,7 @@
   },
   "Welcome": {
     "AppTooOld": "{host} vajab uuemat rakendust Bondery Bridge.",
+    "Back": "Tagasi",
     "Body": "Bondery Bridge lisab Bonderysse inimesed, kellega LinkedInis ühenduse lood. See töötab selles arvutis, kord päevas.",
     "Browser": "Bondery Bridge ei saanud sinu brauserit avada.",
     "Cancel": "Tühista",
@@ -223,8 +238,7 @@
     "Http": "Sisesta aadress, mis algab tekstiga https://.",
     "InProgress": "Bondery Bridge alles veel lõpetab sisselogimist.",
     "MoveContinue": "Jätka ilma liigutamata",
-    "MoveOpen": "Ava kaust Applications",
-    "MoveOpenHelp": "See avab kausta Applications ja sulgeb Bondery Bridge'i. Seejärel lohista rakendus sellesse kausta.",
+    "MoveOpen": "Sulge ja ava kaust Applications",
     "MoveStepDrag": "Lohista Bondery Bridge kausta Applications.",
     "MoveStepOpen": "Ava see sealt.",
     "MoveStepQuit": "Sulge Bondery Bridge.",
@@ -234,7 +248,6 @@
     "OpenBrowser": "Ava brauser uuesti",
     "ServerHelp": "Aadress, millega avad Bondery brauseris.",
     "ServerLabel": "Serveri aadress",
-    "ServerLine": "Logid sisse aadressil {host}.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "Aadress {host} töötab vanema Bondery versiooniga, mis ei sünkrooni. Palu inimesel, kes seda haldab, Bondery uuendada.",
     "SignIn": "Logi sisse Bonderysse",
@@ -243,10 +256,16 @@
     "Tls": "Bondery Bridge ei saa kinnitada, et aadress {host} on turvaline, seepärast ei ühendu. Palu serveri haldajal parandada sertifikaat.",
     "TryAgain": "Proovi uuesti",
     "Unreachable": "Aadress {host} ei vasta. Kontrolli aadressi ja internetiühendust.",
+    "UnreachableDefault": "Bonderyga ei saa ühendust. Kontrolli oma internetiühendust ja proovi uuesti.",
     "UpdateBridge": "Värskenda Bondery Bridge",
-    "UseDefault": "Kasuta hoopis usebondery.com",
-    "UseDifferentServer": "Kasuta teist serverit",
-    "WaitingBody": "Avasime aadressi {host} sinu brauseris. Logi seal sisse ja tule tagasi.",
+    "UseOwnServer": "Kasuta oma serverit",
+    "WaitingBody": "Logi seal sisse ja tule siis siia tagasi.",
     "WaitingTitle": "Lõpeta sisselogimine brauseris"
+  },
+  "Window": {
+    "Close": "Sulge",
+    "Maximize": "Maksimeeri",
+    "Minimize": "Minimeeri",
+    "Restore": "Taasta"
   }
 }

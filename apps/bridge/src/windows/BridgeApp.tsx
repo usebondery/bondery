@@ -1,26 +1,61 @@
-import { detachPromise } from "@bondery/helpers/async";
-import { useEffect } from "react";
-import i18n from "../lib/i18n/i18n";
-import { setUiLocale } from "../lib/ipc";
+import type { MainView, ViewTarget } from "../lib/ipc";
+import { useAppPlatform } from "../lib/useAppPlatform";
+import { useMainView } from "../lib/useMainView";
+import classes from "./BridgeApp.module.css";
 import { ConnectWindow } from "./connect/ConnectWindow";
 import { DoneWindow } from "./done/DoneWindow";
-import { SettingsWindow } from "./settings/SettingsWindow";
+import { SetupFrame } from "./main/SetupFrame";
+import { TitleBar } from "./main/TitleBar";
+import { SettingsView } from "./settings/SettingsView";
 import { WelcomeWindow } from "./welcome/WelcomeWindow";
 
-export function BridgeApp({ label }: { label: string }) {
-  useEffect(() => {
-    const locale = i18n.resolvedLanguage ?? i18n.language;
-    detachPromise(setUiLocale(locale));
-  }, []);
+const SETUP_VIEWS = ["welcome", "connect", "done"] as const;
 
-  if (label === "welcome") {
+type SetupViewName = (typeof SETUP_VIEWS)[number];
+
+function BridgeApp() {
+  const { target, navigate } = useMainView();
+  const platform = useAppPlatform();
+
+  const setup = target !== null && isSetup(target.view);
+
+  return (
+    <div className={classes["app"]}>
+      <TitleBar platform={platform} setup={setup} sidebar={target !== null && !setup} />
+      <div className={classes["body"]}>
+        {target === null ? null : <View navigate={navigate} target={target} />}
+      </div>
+    </div>
+  );
+}
+
+function View({ navigate, target }: { navigate: (view: MainView) => void; target: ViewTarget }) {
+  if (isSetup(target.view)) {
+    // One frame for the three views, so the panel never remounts.
+    return (
+      <SetupFrame>
+        <SetupView view={target.view} />
+      </SetupFrame>
+    );
+  }
+  return (
+    <SettingsView
+      notice={target.linkedinConnectedNotice}
+      onNavigate={navigate}
+      page={target.view}
+    />
+  );
+}
+
+function SetupView({ view }: { view: SetupViewName }) {
+  if (view === "welcome") {
     return <WelcomeWindow />;
   }
-  if (label === "connect") {
-    return <ConnectWindow />;
-  }
-  if (label === "done") {
-    return <DoneWindow />;
-  }
-  return <SettingsWindow />;
+  return view === "connect" ? <ConnectWindow /> : <DoneWindow />;
 }
+
+function isSetup(view: MainView): view is SetupViewName {
+  return (SETUP_VIEWS as readonly MainView[]).includes(view);
+}
+
+export { BridgeApp };

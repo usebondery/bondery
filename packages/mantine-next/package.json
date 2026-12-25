@@ -304,6 +304,38 @@
       "node": "./dist/SearchableComboboxPicker/index.js",
       "types": "./src/SearchableComboboxPicker/index.ts"
     },
+    "./SettingsRow": {
+      "@bondery/source": "./src/SettingsRow/index.ts",
+      "development": "./src/SettingsRow/index.ts",
+      "default": "./dist/SettingsRow/index.js",
+      "import": "./dist/SettingsRow/index.js",
+      "node": "./dist/SettingsRow/index.js",
+      "types": "./src/SettingsRow/index.ts"
+    },
+    "./SettingsSection": {
+      "@bondery/source": "./src/SettingsSection/index.ts",
+      "development": "./src/SettingsSection/index.ts",
+      "default": "./dist/SettingsSection/index.js",
+      "import": "./dist/SettingsSection/index.js",
+      "node": "./dist/SettingsSection/index.js",
+      "types": "./src/SettingsSection/index.ts"
+    },
+    "./SidebarNavItem": {
+      "@bondery/source": "./src/SidebarNavItem/index.ts",
+      "development": "./src/SidebarNavItem/index.ts",
+      "default": "./dist/SidebarNavItem/index.js",
+      "import": "./dist/SidebarNavItem/index.js",
+      "node": "./dist/SidebarNavItem/index.js",
+      "types": "./src/SidebarNavItem/index.ts"
+    },
+    "./SidebarUserCard": {
+      "@bondery/source": "./src/SidebarUserCard/index.ts",
+      "development": "./src/SidebarUserCard/index.ts",
+      "default": "./dist/SidebarUserCard/index.js",
+      "import": "./dist/SidebarUserCard/index.js",
+      "node": "./dist/SidebarUserCard/index.js",
+      "types": "./src/SidebarUserCard/index.ts"
+    },
     "./StoreBadgeButton": {
       "@bondery/source": "./src/StoreBadgeButton/index.ts",
       "development": "./src/StoreBadgeButton/index.ts",
@@ -1088,6 +1120,54 @@
       "node": "./dist/SearchableComboboxPicker/searchableComboboxItem.js",
       "types": "./src/SearchableComboboxPicker/searchableComboboxItem.tsx"
     },
+    "./SettingsRow/SettingsRow": {
+      "@bondery/source": "./src/SettingsRow/SettingsRow.tsx",
+      "development": "./src/SettingsRow/SettingsRow.tsx",
+      "default": "./dist/SettingsRow/SettingsRow.js",
+      "import": "./dist/SettingsRow/SettingsRow.js",
+      "node": "./dist/SettingsRow/SettingsRow.js",
+      "types": "./src/SettingsRow/SettingsRow.tsx"
+    },
+    "./SettingsSection/SettingsSection": {
+      "@bondery/source": "./src/SettingsSection/SettingsSection.tsx",
+      "development": "./src/SettingsSection/SettingsSection.tsx",
+      "default": "./dist/SettingsSection/SettingsSection.js",
+      "import": "./dist/SettingsSection/SettingsSection.js",
+      "node": "./dist/SettingsSection/SettingsSection.js",
+      "types": "./src/SettingsSection/SettingsSection.tsx"
+    },
+    "./SidebarNavItem/SidebarNavItem": {
+      "@bondery/source": "./src/SidebarNavItem/SidebarNavItem.tsx",
+      "development": "./src/SidebarNavItem/SidebarNavItem.tsx",
+      "default": "./dist/SidebarNavItem/SidebarNavItem.js",
+      "import": "./dist/SidebarNavItem/SidebarNavItem.js",
+      "node": "./dist/SidebarNavItem/SidebarNavItem.js",
+      "types": "./src/SidebarNavItem/SidebarNavItem.tsx"
+    },
+    "./SidebarNavItem/sidebarNavStyles": {
+      "@bondery/source": "./src/SidebarNavItem/sidebarNavStyles.ts",
+      "development": "./src/SidebarNavItem/sidebarNavStyles.ts",
+      "default": "./dist/SidebarNavItem/sidebarNavStyles.js",
+      "import": "./dist/SidebarNavItem/sidebarNavStyles.js",
+      "node": "./dist/SidebarNavItem/sidebarNavStyles.js",
+      "types": "./src/SidebarNavItem/sidebarNavStyles.ts"
+    },
+    "./SidebarNavItem/sidebarParts.test": {
+      "@bondery/source": "./src/SidebarNavItem/sidebarParts.test.ts",
+      "development": "./src/SidebarNavItem/sidebarParts.test.ts",
+      "default": "./dist/SidebarNavItem/sidebarParts.test.js",
+      "import": "./dist/SidebarNavItem/sidebarParts.test.js",
+      "node": "./dist/SidebarNavItem/sidebarParts.test.js",
+      "types": "./src/SidebarNavItem/sidebarParts.test.ts"
+    },
+    "./SidebarUserCard/SidebarUserCard": {
+      "@bondery/source": "./src/SidebarUserCard/SidebarUserCard.tsx",
+      "development": "./src/SidebarUserCard/SidebarUserCard.tsx",
+      "default": "./dist/SidebarUserCard/SidebarUserCard.js",
+      "import": "./dist/SidebarUserCard/SidebarUserCard.js",
+      "node": "./dist/SidebarUserCard/SidebarUserCard.js",
+      "types": "./src/SidebarUserCard/SidebarUserCard.tsx"
+    },
     "./StoreBadgeButton/FDroidButton": {
       "@bondery/source": "./src/StoreBadgeButton/FDroidButton.tsx",
       "development": "./src/StoreBadgeButton/FDroidButton.tsx",
@@ -1765,6 +1845,38 @@
       "default": [
         "./dist/SearchableComboboxPicker/searchableComboboxItem.js",
         "./src/SearchableComboboxPicker/searchableComboboxItem.tsx"
+      ]
+    },
+    "#SettingsRow/SettingsRow.js": {
+      "@bondery/source": "./src/SettingsRow/SettingsRow.tsx",
+      "development": "./src/SettingsRow/SettingsRow.tsx",
+      "default": [
+        "./dist/SettingsRow/SettingsRow.js",
+        "./src/SettingsRow/SettingsRow.tsx"
+      ]
+    },
+    "#SettingsSection/SettingsSection.js": {
+      "@bondery/source": "./src/SettingsSection/SettingsSection.tsx",
+      "development": "./src/SettingsSection/SettingsSection.tsx",
+      "default": [
+        "./dist/SettingsSection/SettingsSection.js",
+        "./src/SettingsSection/SettingsSection.tsx"
+      ]
+    },
+    "#SidebarNavItem/SidebarNavItem.js": {
+      "@bondery/source": "./src/SidebarNavItem/SidebarNavItem.tsx",
+      "development": "./src/SidebarNavItem/SidebarNavItem.tsx",
+      "default": [
+        "./dist/SidebarNavItem/SidebarNavItem.js",
+        "./src/SidebarNavItem/SidebarNavItem.tsx"
+      ]
+    },
+    "#SidebarUserCard/SidebarUserCard.js": {
+      "@bondery/source": "./src/SidebarUserCard/SidebarUserCard.tsx",
+      "development": "./src/SidebarUserCard/SidebarUserCard.tsx",
+      "default": [
+        "./dist/SidebarUserCard/SidebarUserCard.js",
+        "./src/SidebarUserCard/SidebarUserCard.tsx"
       ]
     },
     "#StoreBadgeButton/FDroidButton.js": {

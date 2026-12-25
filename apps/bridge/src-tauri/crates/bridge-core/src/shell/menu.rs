@@ -1,4 +1,5 @@
-//! Tray menu as data. The shell paints it. Tests read the labels with no display.
+//! Tray menu as data. The popup and the native menu paint it. Tests read the labels with no
+//! display.
 
 use jiff::tz::TimeZone;
 
@@ -17,6 +18,8 @@ pub enum MenuPlatform {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MenuAction {
+    /// The header row: Sync when signed in, else Welcome.
+    Open,
     SignIn,
     ConnectLinkedIn,
     SignInLinkedIn,
@@ -29,14 +32,27 @@ pub enum MenuAction {
     Settings,
     UpdateNow,
     RestartToUpdate,
-    CheckForUpdates,
     Quit,
 }
 
 impl MenuAction {
+    /// What this action does for someone who is signed in or not. A row from a menu that
+    /// is out of date only leads to the sign-in.
+    #[must_use]
+    pub const fn guarded(self, signed_in: bool) -> Self {
+        match self {
+            Self::Open | Self::SignIn | Self::UpdateNow | Self::RestartToUpdate | Self::Quit => {
+                self
+            }
+            _ if signed_in => self,
+            _ => Self::SignIn,
+        }
+    }
+
     #[must_use]
     pub const fn id(self) -> &'static str {
         match self {
+            Self::Open => "open",
             Self::SignIn => "sign_in",
             Self::ConnectLinkedIn => "connect_linkedin",
             Self::SignInLinkedIn => "sign_in_linkedin",
@@ -49,7 +65,6 @@ impl MenuAction {
             Self::Settings => "settings",
             Self::UpdateNow => "update_now",
             Self::RestartToUpdate => "restart_to_update",
-            Self::CheckForUpdates => "check_for_updates",
             Self::Quit => "quit",
         }
     }
@@ -57,6 +72,7 @@ impl MenuAction {
     #[must_use]
     pub fn parse(id: &str) -> Option<Self> {
         Some(match id {
+            "open" => Self::Open,
             "sign_in" => Self::SignIn,
             "connect_linkedin" => Self::ConnectLinkedIn,
             "sign_in_linkedin" => Self::SignInLinkedIn,
@@ -69,7 +85,6 @@ impl MenuAction {
             "settings" => Self::Settings,
             "update_now" => Self::UpdateNow,
             "restart_to_update" => Self::RestartToUpdate,
-            "check_for_updates" => Self::CheckForUpdates,
             "quit" => Self::Quit,
             _ => return None,
         })
@@ -78,11 +93,18 @@ impl MenuAction {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum MenuItem {
+    /// Always first. `line` is `None` when it would repeat the title.
+    Header {
+        title: String,
+        line: Option<String>,
+    },
     Separator,
     Entry {
         action: Option<MenuAction>,
         label: String,
         enabled: bool,
+        /// The one thing the user must do now.
+        primary: bool,
         accelerator: Option<&'static str>,
     },
 }
@@ -92,11 +114,7 @@ pub struct MenuContext<'a> {
     pub projection: &'a StatusProjection,
     pub platform: MenuPlatform,
     pub locale: &'a str,
-    pub account_name: &'a str,
-    pub account_email: &'a str,
     pub server_host: &'a str,
-    pub default_server: bool,
-    pub linkedin_connected: bool,
     pub next_allowed_at: Option<i64>,
     pub now_unix: i64,
     pub time_zone: TimeZone,
@@ -112,14 +130,26 @@ pub struct MenuContext<'a> {
 
 #[must_use]
 pub fn build_menu(ctx: &MenuContext<'_>) -> Vec<MenuItem> {
+    let mut items = vec![header(ctx), MenuItem::Separator];
     if ctx.projection.status_code() == "signed_out" {
-        return signed_out_menu(ctx);
+        push_signed_out(&mut items, ctx);
+    } else {
+        push_signed_in(&mut items, ctx);
     }
-    signed_in_menu(ctx)
+    items
+}
+
+fn header(ctx: &MenuContext<'_>) -> MenuItem {
+    let title = TrayBadge::from_projection(ctx.projection).label(ctx.locale);
+    let line = Some(status_line(ctx)).filter(|line| *line != title);
+    MenuItem::Header { title, line }
 }
 
 #[must_use]
 pub fn status_line(ctx: &MenuContext<'_>) -> String {
+    if ctx.projection.status_code() == "signed_out" {
+        return text(ctx, "Tray.NotSignedIn");
+    }
     let code = line_code(ctx);
     let when = ctx.last_success_unix.map_or_else(String::new, |unix| {
         format_when(unix, ctx.now_unix, &ctx.time_zone, ctx.locale)
@@ -148,19 +178,25 @@ pub fn menu_labels(items: &[MenuItem]) -> String {
     items
         .iter()
         .map(|item| match item {
+            MenuItem::Header { title, line } => line.as_ref().map_or_else(
+                || format!("= {title}"),
+                |line| format!("= {title} / {line}"),
+            ),
             MenuItem::Separator => "---".to_owned(),
             MenuItem::Entry {
                 label,
                 enabled,
+                primary,
                 accelerator,
                 ..
             } => {
                 let accel = accelerator.map_or_else(String::new, |value| format!(" [{value}]"));
-                if *enabled {
-                    format!("{label}{accel}")
-                } else {
-                    format!("{label}{accel} | disabled")
-                }
+                let state = match (*enabled, *primary) {
+                    (false, _) => " | disabled",
+                    (true, true) => " | primary",
+                    (true, false) => "",
+                };
+                format!("{label}{accel}{state}")
             }
         })
         .collect::<Vec<_>>()
@@ -205,115 +241,52 @@ fn line_code(ctx: &MenuContext<'_>) -> &'static str {
     }
 }
 
-fn signed_out_menu(ctx: &MenuContext<'_>) -> Vec<MenuItem> {
-    let mut items = Vec::new();
-    push_disabled(&mut items, text(ctx, "Tray.NotSignedIn"));
-    push_action(
-        &mut items,
-        MenuAction::SignIn,
-        text(ctx, "Tray.SignIn"),
-        true,
-        None,
-    );
-    if ctx.linkedin_connected {
-        push_disabled(&mut items, text(ctx, "Tray.LinkedInWaiting"));
-    }
+fn push_signed_out(items: &mut Vec<MenuItem>, ctx: &MenuContext<'_>) {
+    push_primary(items, MenuAction::SignIn, text(ctx, "Tray.SignIn"));
     items.push(MenuItem::Separator);
-    push_action(
-        &mut items,
-        MenuAction::Settings,
-        text(ctx, "Tray.Settings"),
-        true,
-        None,
-    );
-    items.push(MenuItem::Separator);
-    push_quit(&mut items, ctx);
-    items
+    push_quit(items, ctx);
 }
 
-fn signed_in_menu(ctx: &MenuContext<'_>) -> Vec<MenuItem> {
-    let mut items = Vec::new();
-    if !ctx.account_name.is_empty() {
-        push_disabled(&mut items, ctx.account_name.to_owned());
-    }
-    if !ctx.account_email.is_empty() {
-        push_disabled(&mut items, ctx.account_email.to_owned());
-    }
-    if !ctx.default_server && !ctx.server_host.is_empty() {
-        push_disabled(&mut items, ctx.server_host.to_owned());
-    }
-    if !items.is_empty() {
-        items.push(MenuItem::Separator);
-    }
-    push_disabled(&mut items, status_line(ctx));
-    items.push(MenuItem::Separator);
-    push_sync_slot(&mut items, ctx);
-    if ctx.projection.status_code() == "paused" {
-        push_action(
-            &mut items,
-            MenuAction::Resume,
-            text(ctx, "Tray.Resume"),
-            true,
-            None,
-        );
+fn push_signed_in(items: &mut Vec<MenuItem>, ctx: &MenuContext<'_>) {
+    push_sync_slot(items, ctx);
+    let (action, key) = if ctx.projection.status_code() == "paused" {
+        (MenuAction::Resume, "Tray.Resume")
     } else {
-        push_action(
-            &mut items,
-            MenuAction::Pause,
-            text(ctx, "Tray.Pause"),
-            true,
-            None,
-        );
-    }
+        (MenuAction::Pause, "Tray.Pause")
+    };
+    push_action(items, action, text(ctx, key), None);
     items.push(MenuItem::Separator);
     push_action(
-        &mut items,
+        items,
         MenuAction::OpenBondery,
         text(ctx, "Tray.OpenBondery"),
-        true,
         None,
     );
     push_action(
-        &mut items,
+        items,
         MenuAction::Settings,
         text(ctx, "Tray.Settings"),
-        true,
         None,
     );
     items.push(MenuItem::Separator);
     if let Some(version) = ctx.update_version.filter(|value| !value.is_empty()) {
         push_action(
-            &mut items,
+            items,
             MenuAction::RestartToUpdate,
             translate(ctx.locale, "Tray.RestartToUpdate", &[("version", version)]),
-            true,
             None,
         );
     }
-    push_action(
-        &mut items,
-        MenuAction::CheckForUpdates,
-        text(ctx, "Tray.CheckForUpdates"),
-        true,
-        None,
-    );
-    push_quit(&mut items, ctx);
-    items
+    push_quit(items, ctx);
 }
 
 fn push_sync_slot(items: &mut Vec<MenuItem>, ctx: &MenuContext<'_>) {
     if let Some((action, key)) = primary_action(ctx.projection.status_code().as_str()) {
-        push_action(items, action, text(ctx, key), true, None);
+        push_primary(items, action, text(ctx, key));
         return;
     }
     if sync_now_allowed(ctx) {
-        push_action(
-            items,
-            MenuAction::SyncNow,
-            text(ctx, "Tray.SyncNow"),
-            true,
-            None,
-        );
+        push_action(items, MenuAction::SyncNow, text(ctx, "Tray.SyncNow"), None);
         return;
     }
     if let Some(label) = next_sync_label(ctx) {
@@ -364,18 +337,11 @@ fn shows_next_sync(status: &str) -> bool {
 }
 
 fn push_quit(items: &mut Vec<MenuItem>, ctx: &MenuContext<'_>) {
-    match ctx.platform {
-        MenuPlatform::Macos => push_action(
-            items,
-            MenuAction::Quit,
-            text(ctx, "Tray.Quit"),
-            true,
-            Some(QUIT_ACCELERATOR),
-        ),
-        MenuPlatform::Windows => {
-            push_action(items, MenuAction::Quit, text(ctx, "Tray.Exit"), true, None);
-        }
-    }
+    let accelerator = match ctx.platform {
+        MenuPlatform::Macos => Some(QUIT_ACCELERATOR),
+        MenuPlatform::Windows => None,
+    };
+    push_action(items, MenuAction::Quit, text(ctx, "Tray.Quit"), accelerator);
 }
 
 fn text(ctx: &MenuContext<'_>, key: &str) -> String {
@@ -387,6 +353,17 @@ fn push_disabled(items: &mut Vec<MenuItem>, label: String) {
         action: None,
         label,
         enabled: false,
+        primary: false,
+        accelerator: None,
+    });
+}
+
+fn push_primary(items: &mut Vec<MenuItem>, action: MenuAction, label: String) {
+    items.push(MenuItem::Entry {
+        action: Some(action),
+        label,
+        enabled: true,
+        primary: true,
         accelerator: None,
     });
 }
@@ -395,13 +372,13 @@ fn push_action(
     items: &mut Vec<MenuItem>,
     action: MenuAction,
     label: String,
-    enabled: bool,
     accelerator: Option<&'static str>,
 ) {
     items.push(MenuItem::Entry {
         action: Some(action),
         label,
-        enabled,
+        enabled: true,
+        primary: false,
         accelerator,
     });
 }
@@ -490,11 +467,7 @@ mod tests {
             projection: &projection,
             platform,
             locale: "en",
-            account_name: "Jana Nováková",
-            account_email: "jana@example.com",
             server_host: "bondery.example.com",
-            default_server: false,
-            linkedin_connected: true,
             next_allowed_at,
             now_unix: NOW,
             time_zone: TimeZone::UTC,
@@ -580,11 +553,7 @@ mod tests {
             projection: &projection,
             platform: MenuPlatform::Macos,
             locale: "en",
-            account_name: "Jana Nováková",
-            account_email: "jana@example.com",
             server_host: "bondery.example.com",
-            default_server: true,
-            linkedin_connected: true,
             next_allowed_at: Some(NEXT_PAST),
             now_unix: NOW,
             time_zone: TimeZone::UTC,
@@ -612,11 +581,7 @@ mod tests {
             projection: &projection,
             platform: MenuPlatform::Windows,
             locale: "de",
-            account_name: "Jana Nováková",
-            account_email: "jana@example.com",
             server_host: "usebondery.com",
-            default_server: true,
-            linkedin_connected: true,
             next_allowed_at: Some(NOW + 60),
             now_unix: NOW,
             time_zone: TimeZone::UTC,
@@ -649,5 +614,28 @@ mod tests {
             render("paused", MenuPlatform::Windows, Some(NEXT_PAST), None)
                 .contains("Resume syncing")
         );
+    }
+
+    #[test]
+    fn every_action_id_parses_back() {
+        for id in [
+            "open",
+            "sign_in",
+            "connect_linkedin",
+            "sign_in_linkedin",
+            "check_in_linkedin",
+            "reconnect_linkedin",
+            "sync_now",
+            "pause",
+            "resume",
+            "open_bondery",
+            "settings",
+            "update_now",
+            "restart_to_update",
+            "quit",
+        ] {
+            assert_eq!(MenuAction::parse(id).map(MenuAction::id), Some(id));
+        }
+        assert_eq!(MenuAction::parse("check_for_updates"), None);
     }
 }

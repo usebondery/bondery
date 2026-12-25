@@ -4,11 +4,11 @@
  * Callers finish network work before they call `recordItems`.
  */
 
-import { prisma } from "@bondery/db";
+import { type Prisma, prisma } from "@bondery/db";
+import { BRIDGE_ENRICHMENTS_PER_RUN } from "@bondery/schemas/bridge";
 import { conflict, notFound, unprocessable } from "../platform/errors/http-errors.js";
 
 const BRIDGE_CONNECTIONS_PER_RUN = 200;
-const BRIDGE_ENRICHMENTS_PER_RUN = 25;
 const BRIDGE_ENRICHMENTS_PER_DAY = 70;
 const BRIDGE_ENRICHMENT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
@@ -38,6 +38,27 @@ type RunContextInput = {
 
 function rejectRunLimit(): never {
   throw unprocessable("This run has reached its limit", "bridge_run_limit_reached");
+}
+
+/**
+ * New items this run still accepts, never below zero.
+ * Enrichments also count against the user's 24 hour cap, over every run and computer.
+ */
+async function bridgeRunRoom(
+  db: Pick<Prisma.TransactionClient, "bridgeRunItem">,
+  input: { kind: BridgeRunItemKind; runId: string; userId: string },
+): Promise<number> {
+  const cap = input.kind === "connection" ? BRIDGE_CONNECTIONS_PER_RUN : BRIDGE_ENRICHMENTS_PER_RUN;
+  const used = await db.bridgeRunItem.count({ where: { kind: input.kind, runId: input.runId } });
+  const roomInRun = Math.max(0, cap - used);
+  if (input.kind !== "enrichment") {
+    return roomInRun;
+  }
+  const since = new Date(Date.now() - BRIDGE_ENRICHMENT_WINDOW_MS);
+  const usedToday = await db.bridgeRunItem.count({
+    where: { createdAt: { gte: since }, kind: "enrichment", run: { userId: input.userId } },
+  });
+  return Math.max(0, Math.min(roomInRun, BRIDGE_ENRICHMENTS_PER_DAY - usedToday));
 }
 
 function countInserted(
@@ -72,9 +93,6 @@ function createBridgeRunIngestContext(input: RunContextInput): BridgeRunIngestCo
       if (items.length === 0) {
         return;
       }
-      const cap =
-        input.kind === "connection" ? BRIDGE_CONNECTIONS_PER_RUN : BRIDGE_ENRICHMENTS_PER_RUN;
-
       await prisma.$transaction(async (tx) => {
         const locked = await tx.$queryRaw<Array<{ id: string }>>`
           SELECT id FROM bridge_runs
@@ -109,25 +127,8 @@ function createBridgeRunIngestContext(input: RunContextInput): BridgeRunIngestCo
           return;
         }
 
-        const used = await tx.bridgeRunItem.count({
-          where: { kind: input.kind, runId: input.runId },
-        });
-        if (used + fresh.length > cap) {
+        if (fresh.length > (await bridgeRunRoom(tx, input))) {
           rejectRunLimit();
-        }
-
-        if (input.kind === "enrichment") {
-          const since = new Date(Date.now() - BRIDGE_ENRICHMENT_WINDOW_MS);
-          const usedToday = await tx.bridgeRunItem.count({
-            where: {
-              createdAt: { gte: since },
-              kind: "enrichment",
-              run: { userId: input.userId },
-            },
-          });
-          if (usedToday + fresh.length > BRIDGE_ENRICHMENTS_PER_DAY) {
-            rejectRunLimit();
-          }
         }
 
         const inserted = await tx.bridgeRunItem.createManyAndReturn({
@@ -160,10 +161,4 @@ function createBridgeRunIngestContext(input: RunContextInput): BridgeRunIngestCo
 }
 
 export type { BridgeRunIngestContext, BridgeRunItemDraft, BridgeRunItemKind, BridgeRunItemOutcome };
-export {
-  BRIDGE_CONNECTIONS_PER_RUN,
-  BRIDGE_ENRICHMENT_WINDOW_MS,
-  BRIDGE_ENRICHMENTS_PER_DAY,
-  BRIDGE_ENRICHMENTS_PER_RUN,
-  createBridgeRunIngestContext,
-};
+export { bridgeRunRoom, createBridgeRunIngestContext, rejectRunLimit };

@@ -1,8 +1,3 @@
-import { detachPromise } from "@bondery/helpers/async";
-import { listen } from "@tauri-apps/api/event";
-import { getCurrentWindow } from "@tauri-apps/api/window";
-import { useCallback, useEffect, useState } from "react";
-import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import {
   connectLinkedInCancel,
   connectLinkedInHere,
@@ -10,11 +5,12 @@ import {
   connectLinkedInStart,
   connectLinkedInStay,
   connectLinkedInSwitch,
+  finishSetup,
   openLinkedInPassword,
-  type WindowSnapshot,
-  windowSnapshot,
+  skipLinkedIn,
 } from "../../lib/ipc";
-import { WindowHeading } from "../WindowHeading";
+import { useBridgeSnapshot } from "../../lib/useBridgeSnapshot";
+import { useCommand } from "../main/useCommand";
 import { ConnectPanel, type ConnectPhase } from "./ConnectPanel";
 
 const PHASES = [
@@ -27,65 +23,29 @@ const PHASES = [
 ] as const;
 
 function ConnectWindow() {
-  const t = useBridgeTranslations();
-  const [snapshot, setSnapshot] = useState<WindowSnapshot | null>(null);
-  const reload = useCallback(() => {
-    detachPromise(
-      windowSnapshot().then(
-        (next) => {
-          setSnapshot(next);
-        },
-        () => undefined,
-      ),
-    );
-  }, []);
+  const { snapshot, reload } = useBridgeSnapshot();
+  const run = useCommand(reload);
 
-  useEffect(() => {
-    reload();
-    const pending = listen("connect-phase", () => {
-      reload();
-    });
-    return () => {
-      detachPromise(pending.then((stop) => stop()));
-    };
-  }, [reload]);
-
+  // The read is local and short: the panel stays and the column is empty.
   if (snapshot === null) {
-    return <WindowHeading title={t("Connect.Title")} />;
+    return null;
   }
 
   return (
     <ConnectPanel
       computer={snapshot.connectComputer}
-      host={snapshot.serverHost}
       name={snapshot.displayName}
       newName={snapshot.connectNewName}
       oldName={snapshot.connectOldName}
-      onCancel={() => {
-        detachPromise(connectLinkedInCancel().then(reload, reload));
-      }}
-      onConnectHere={() => {
-        detachPromise(connectLinkedInHere().then(reload, reload));
-      }}
-      onContinue={() => {
-        detachPromise(connectLinkedInStart().then(reload, reload));
-      }}
-      onNotNow={closeWindow}
-      onSetPassword={() => {
-        detachPromise(openLinkedInPassword());
-      }}
-      onShowWindow={() => {
-        detachPromise(connectLinkedInShow().then(reload, reload));
-      }}
-      onStay={() => {
-        detachPromise(connectLinkedInStay().then(reload, reload));
-      }}
-      onSwitch={() => {
-        detachPromise(connectLinkedInSwitch().then(reload, reload));
-      }}
-      onTryAgain={() => {
-        detachPromise(connectLinkedInStart().then(reload, reload));
-      }}
+      onCancel={() => run(connectLinkedInCancel)}
+      onConnectHere={() => run(connectLinkedInHere)}
+      onContinue={() => run(connectLinkedInStart)}
+      onDone={() => run(finishSetup)}
+      onNotNow={() => run(skipLinkedIn)}
+      onSetPassword={() => run(openLinkedInPassword)}
+      onShowWindow={() => run(connectLinkedInShow)}
+      onStay={() => run(connectLinkedInStay)}
+      onSwitch={() => run(connectLinkedInSwitch)}
       phase={connectPhase(snapshot.connectPhase)}
       statusLine={snapshot.statusLine}
     />
@@ -97,10 +57,6 @@ function connectPhase(phase: string): ConnectPhase {
     return phase as ConnectPhase;
   }
   return "disclosure";
-}
-
-function closeWindow() {
-  detachPromise(getCurrentWindow().close());
 }
 
 export { ConnectWindow };

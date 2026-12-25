@@ -16,13 +16,17 @@ import {
   LINKEDIN_HANDLE_MAX_LENGTH,
 } from "@bondery/schemas/bridge/limits";
 import { discoverConnections, readBaseline } from "#linkedin/discover/connections.js";
+import { photoUrlOf } from "#linkedin/photo.js";
 import { createScrapeContext } from "#linkedin/scrape/context.js";
 import type { ScrapeReport, SectionId, SectionStatus } from "#linkedin/scrape/contract.js";
 import { scrapeSections } from "#linkedin/scrape/orchestrator.js";
 import type { LinkedInHost } from "#linkedin/scrape/transport/types.js";
+import { toApiWorkHistory } from "#linkedin/scrape/workExperience.js";
 import { callVoyager } from "#linkedin/voyagerCall.js";
 
 const ME_PATH = "/voyager/api/me";
+/** The Bridge shows the picture small. */
+const SESSION_PHOTO_MIN_WIDTH = 100;
 const CHALLENGE_URL_RE = /\/checkpoint\b|\/challenge\b|login-challenge/iu;
 const RESTRICTED_URL_RE = /account-restricted|\/restricted\b/iu;
 
@@ -44,6 +48,7 @@ interface MemberFields {
   firstName: string | null;
   kind: "mini" | "profile";
   lastName: string | null;
+  photoUrl: string | null;
   publicIdentifier: string | null;
 }
 
@@ -108,6 +113,7 @@ function memberFields(record: Record<string, unknown>, kind: MemberFields["kind"
     firstName: typeof firstName === "string" ? firstName : null,
     kind,
     lastName: typeof lastName === "string" ? lastName : null,
+    photoUrl: photoUrlOf(record, SESSION_PHOTO_MIN_WIDTH),
     publicIdentifier: publicIdentifierOf(pub, vanity),
   };
 }
@@ -142,7 +148,9 @@ function membersOf(body: unknown): MemberFields[] {
   return members;
 }
 
-function signedInFrom(body: unknown): { displayName: string; publicIdentifier: string } | null {
+function signedInFrom(
+  body: unknown,
+): { displayName: string; photoUrl: string | null; publicIdentifier: string } | null {
   const members = membersOf(body);
   const data = recordOf(recordOf(body)?.["data"]);
   const pointer = data?.["*miniProfile"];
@@ -162,6 +170,7 @@ function signedInFrom(body: unknown): { displayName: string; publicIdentifier: s
       display.length > 0 ? display : publicIdentifier,
       BRIDGE_DISPLAY_NAME_MAX_LENGTH,
     ),
+    photoUrl: member.photoUrl?.startsWith("https:") ? member.photoUrl : null,
     publicIdentifier,
   };
 }
@@ -191,6 +200,7 @@ async function session(host: LinkedInHost): Promise<OpOutcome> {
   }
   const signedIn: BridgeSessionResult = {
     displayName: member.displayName,
+    photoUrl: member.photoUrl,
     publicIdentifier: member.publicIdentifier,
     status: "signed_in",
   };
@@ -274,7 +284,8 @@ function enrichmentFrom(report: ScrapeReport): BridgeEnrichResult {
     middleName: merged.middleName,
     profileImageUrl: merged.profilePhotoUrl,
     sections: sectionStatuses(report),
-    workHistory: merged.workHistory,
+    // The Bridge rejects a reply with a field the schema does not name.
+    workHistory: toApiWorkHistory(merged.workHistory),
   };
 }
 

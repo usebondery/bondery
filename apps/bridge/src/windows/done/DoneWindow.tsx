@@ -1,56 +1,43 @@
 import { detachPromise } from "@bondery/helpers/async";
-import { getCurrentWindow } from "@tauri-apps/api/window";
-import { useCallback, useEffect, useState } from "react";
-import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
+import { useEffect } from "react";
 import {
+  finishSetup,
   offerAttentionTest,
   openImport,
   setAttention,
   setStartAtLogin,
-  type WindowSnapshot,
-  windowSnapshot,
 } from "../../lib/ipc";
-import { WindowHeading } from "../WindowHeading";
+import { useBridgeSnapshot } from "../../lib/useBridgeSnapshot";
+import { useCommand } from "../main/useCommand";
 import { DonePanel } from "./DonePanel";
 
 function DoneWindow() {
-  const t = useBridgeTranslations();
-  const [snapshot, setSnapshot] = useState<WindowSnapshot | null>(null);
-  const reload = useCallback(() => {
-    detachPromise(windowSnapshot().then(setSnapshot, () => undefined));
-  }, []);
+  const { snapshot, reload } = useBridgeSnapshot();
+  const run = useCommand();
 
   useEffect(() => {
-    reload();
     detachPromise(offerAttentionTest());
-  }, [reload]);
+  }, []);
 
+  // The read is local and short: the panel stays and the column is empty.
   if (snapshot === null) {
-    return <WindowHeading title={t("Done.Title")} />;
+    return null;
   }
 
   return (
     <DonePanel
+      accountName={snapshot.displayName}
       attention={snapshot.attention}
-      name={snapshot.displayName}
-      onAttention={(enabled) => {
-        detachPromise(setAttention(enabled).then(reload));
-      }}
-      onDone={closeWindow}
-      onImport={() => {
-        detachPromise(openImport());
-      }}
-      onStartAtLogin={(enabled) => {
-        detachPromise(setStartAtLogin(enabled).then(reload));
-      }}
+      name={snapshot.linkedinName}
+      onAttention={setAttention}
+      onDone={() => run(finishSetup)}
+      onImport={() => run(openImport)}
+      onStartAtLogin={setStartAtLogin}
       platform={snapshot.platform}
+      reload={reload}
       startAtLogin={snapshot.startAtLogin}
     />
   );
-}
-
-function closeWindow() {
-  detachPromise(getCurrentWindow().close());
 }
 
 export { DoneWindow };

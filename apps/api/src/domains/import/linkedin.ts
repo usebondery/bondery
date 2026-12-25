@@ -7,6 +7,7 @@ import { internal } from "../../lib/platform/errors/http-errors.js";
 import { type SyncedWrite, withSyncedWrite } from "../../lib/sync/synced-write.js";
 import { markBulkImportCompleted } from "../../services/import/followup.js";
 import type { DomainContext } from "../_shared/context.js";
+import { onlyEmptyFields } from "../contacts/enrichment/fill-empty-fields.js";
 import { scheduleMergeRecommendationsRefresh } from "../contacts/merge-recommendations.js";
 
 function buildImportedTitle(position: string | null, company: string | null): string | null {
@@ -102,10 +103,51 @@ type LinkedInImportContact = {
 
 const LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS = 120_000;
 
-/** Insert new people, update known ones, and upsert socials and emails. Records every row. */
+/**
+ * Fill the empty name and headline fields of people a Bridge run found again.
+ * Returns the ids of the people it changed.
+ */
+async function fillKnownPeople(
+  sw: SyncedWrite,
+  contacts: LinkedInImportContact[],
+  handleToPersonId: Map<string, string>,
+): Promise<string[]> {
+  const changed = await Promise.all(
+    contacts.map(async (contact) => {
+      const personId = handleToPersonId.get(contact.linkedinUsername);
+      if (!personId) {
+        return [];
+      }
+      const write = await onlyEmptyFields(sw, personId, {
+        fields: {
+          firstName: contact.firstName,
+          headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
+          lastName: contact.lastName,
+          middleName: contact.middleName,
+        },
+        gisPointEwkt: undefined,
+      });
+      if (!write) {
+        return [];
+      }
+      await sw.db.people.updateMany({
+        data: write.fields,
+        where: { id: personId, userId: sw.userId },
+      });
+      return [personId];
+    }),
+  );
+  return changed.flat();
+}
+
+/**
+ * Insert new people, update known ones, and upsert socials and emails. Records every row.
+ * With `keepUserFields`, a known person keeps each name and headline that is not empty.
+ */
 async function writeLinkedInImport(
   sw: SyncedWrite,
   validContacts: LinkedInImportContact[],
+  options: { keepUserFields: boolean },
 ): Promise<{
   handleToPersonId: Map<string, string>;
   importedCount: number;
@@ -171,7 +213,11 @@ async function writeLinkedInImport(
 
   let updatedCount = 0;
 
-  if (toUpdate.length > 0) {
+  if (toUpdate.length > 0 && options.keepUserFields) {
+    // Every known person counts: the social row below is written for each of them.
+    updatedCount = toUpdate.length;
+    sw.touch("people", await fillKnownPeople(sw, toUpdate, handleToPersonId));
+  } else if (toUpdate.length > 0) {
     const updateResults = await Promise.all(
       toUpdate.flatMap((contact) => {
         const personId = handleToPersonId.get(contact.linkedinUsername);
@@ -278,6 +324,11 @@ async function writeLinkedInImport(
   return { handleToPersonId, importedCount, toInsert, toUpdate, updatedCount };
 }
 
+/**
+ * Import LinkedIn connections.
+ * Without `run` the user uploaded the file, so its names and headlines replace the stored ones.
+ * With `run` it is a background Bridge import, which fills only the fields that are empty.
+ */
 export async function commitLinkedInImport(
   ctx: DomainContext,
   rawImportContacts: LinkedInImportContact[],
@@ -317,9 +368,11 @@ export async function commitLinkedInImport(
     updatedCount: number;
   };
   try {
-    counts = await withSyncedWrite(ctx, (sw) => writeLinkedInImport(sw, validContacts), {
-      timeoutMs: LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS,
-    });
+    counts = await withSyncedWrite(
+      ctx,
+      (sw) => writeLinkedInImport(sw, validContacts, { keepUserFields: Boolean(run) }),
+      { timeoutMs: LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS },
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to import contacts";
     throw internal("import_linkedin_failed", message);

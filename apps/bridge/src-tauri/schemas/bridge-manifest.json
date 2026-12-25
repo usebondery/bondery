@@ -15,7 +15,8 @@
       "revocationEndpoint": "https://api.usebondery.com/auth/oauth2/revoke",
       "scopes": ["openid", "profile", "email", "offline_access", "api:access"],
       "tokenEndpoint": "https://api.usebondery.com/auth/oauth2/token"
-    }
+    },
+    "webappUrl": "https://app.usebondery.com"
   },
   "properties": {
     "apiBaseUrl": {
@@ -37,23 +38,23 @@
       "type": "object"
     },
     "downloads": {
-      "description": "Installer URLs. Empty until a Bridge release is published.",
+      "description": "Places to get the Bridge. Empty until a Bridge release is published.",
       "items": {
         "additionalProperties": false,
         "properties": {
-          "platform": {
-            "description": "Operating system this installer targets",
-            "enum": ["macos", "windows"],
+          "kind": {
+            "description": "How this download installs: a Microsoft Store page, a Windows .appinstaller file, or a macOS disk image",
+            "enum": ["microsoft-store", "appinstaller", "dmg"],
             "type": "string"
           },
           "url": {
-            "description": "HTTPS URL of the installer",
+            "description": "HTTPS URL of the Store page or the file",
             "format": "uri",
             "maxLength": 2048,
             "type": "string"
           }
         },
-        "required": ["platform", "url"],
+        "required": ["kind", "url"],
         "title": "BridgeDownload",
         "type": "object"
       },
@@ -114,9 +115,14 @@
       ],
       "title": "BridgeManifestOAuth",
       "type": "object"
+    },
+    "webappUrl": {
+      "description": "Origin of the Bondery webapp that people open in a browser",
+      "format": "uri",
+      "type": "string"
     }
   },
-  "required": ["apiBaseUrl", "capabilities", "downloads", "minBridgeVersion", "oauth"],
+  "required": ["apiBaseUrl", "capabilities", "downloads", "minBridgeVersion", "oauth", "webappUrl"],
   "title": "BridgeManifest",
   "type": "object"
 }

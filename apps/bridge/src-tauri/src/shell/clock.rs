@@ -1,6 +1,6 @@
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use bridge_core::{normalize_locale, BridgeCore};
+use bridge_core::BridgeCore;
 
 #[must_use]
 pub fn now_unix() -> i64 {
@@ -17,9 +17,5 @@ pub fn time_zone() -> jiff::tz::TimeZone {
 }
 
 pub fn locale(core: &BridgeCore) -> String {
-    if let Ok(Some(stored)) = core.stored_locale() {
-        return normalize_locale(&stored).to_owned();
-    }
-    sys_locale::get_locale()
-        .map_or_else(|| "en".to_owned(), |tag| normalize_locale(&tag).to_owned())
+    core.ui_language(sys_locale::get_locale().as_deref())
 }

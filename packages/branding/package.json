@@ -239,6 +239,11 @@
       "node": "./dist/typography.js",
       "types": "./src/typography.ts"
     },
+    "./fonts/Lexend.woff2": {
+      "@bondery/source": "./src/assets/fonts/Lexend.woff2",
+      "development": "./src/assets/fonts/Lexend.woff2",
+      "default": "./src/assets/fonts/Lexend.woff2"
+    },
     "./icon-generator": {
       "default": "./scripts/generate-icons.ts",
       "types": "./scripts/icon-generator.d.ts"

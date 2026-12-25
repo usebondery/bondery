@@ -1,11 +1,12 @@
 use crate::account::manifest::{app_is_too_old, parse_manifest, ServerManifest};
 use crate::api::client::ApiClient;
 use crate::error::Error;
-use crate::settings::DEFAULT_SERVER;
 
 #[derive(Debug)]
 pub struct Discovered {
-    pub typed_origin: String,
+    /// Where the server says its webapp is. This is the server the app remembers and names,
+    /// whichever of its addresses was typed.
+    pub webapp_origin: String,
     pub host: String,
     pub manifest: ServerManifest,
 }
@@ -17,11 +18,11 @@ pub struct NormalisedAddress {
 
 pub fn normalise_server_address(input: &str) -> Result<NormalisedAddress, Error> {
     let trimmed = input.trim();
-    let trimmed = if trimmed.is_empty() {
-        DEFAULT_SERVER
-    } else {
-        trimmed
-    };
+    if trimmed.is_empty() {
+        return Err(Error::NotBondery {
+            host: String::new(),
+        });
+    }
     let with_scheme = if trimmed.contains("://") {
         trimmed.to_owned()
     } else {
@@ -59,15 +60,17 @@ pub async fn discover(
     let address = normalise_server_address(address)?;
     let body = fetch_manifest(http, &address).await?;
     let manifest = parse_manifest(&body, &address.host)?;
-    if app_is_too_old(app_version, &manifest.min_bridge_version, &address.host)? {
-        return Err(Error::AppTooOld { host: address.host });
+    let webapp_origin = http_origin(&manifest.webapp_url)?;
+    let host = crate::error::host_of(&webapp_origin);
+    if app_is_too_old(app_version, &manifest.min_bridge_version, &host)? {
+        return Err(Error::AppTooOld { host });
     }
     if !manifest.linkedin_connection_sync {
-        return Err(Error::ServerTooOld { host: address.host });
+        return Err(Error::ServerTooOld { host });
     }
     Ok(Discovered {
-        typed_origin: address.origin,
-        host: address.host,
+        webapp_origin,
+        host,
         manifest,
     })
 }
@@ -153,8 +156,8 @@ mod tests {
             Err(Error::HttpRefused)
         ));
         assert!(matches!(
-            normalise_server_address(""),
-            Ok(address) if address.origin == "https://usebondery.com"
+            normalise_server_address("   "),
+            Err(Error::NotBondery { .. })
         ));
     }
 
@@ -182,6 +185,8 @@ mod tests {
         let found = discover(&http, &origin, "0.1.0").await.expect("ok");
         assert_eq!(found.manifest.client_id, "bondery-bridge");
         assert_eq!(found.manifest.api_base_url, "https://api.example.test");
+        assert_eq!(found.webapp_origin, "https://app.example.test");
+        assert_eq!(found.host, "app.example.test");
     }
 
     #[tokio::test]

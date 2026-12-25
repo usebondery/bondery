@@ -8,7 +8,7 @@ import { linkedInEnrichmentSchema } from "@bondery/schemas/bridge/linkedin";
 import { parseHTML } from "linkedom";
 import { createScriptedHost } from "#linkedin/__fixtures__/scriptedHost.js";
 import { baseline, discover, enrich, session } from "#linkedin/ops.js";
-import { withFakeTimers } from "#linkedin/scrape/__fixtures__/memoryHost.js";
+import { createMemoryHost, withFakeTimers } from "#linkedin/scrape/__fixtures__/memoryHost.js";
 import { loadFixture } from "#linkedin/scrape/__fixtures__/sectionHarness.js";
 
 const DAY = 86_400_000;
@@ -239,6 +239,39 @@ describe("linkedin ops", () => {
     assert.equal(member.publicIdentifier, "nia-pell");
   });
 
+  it("session takes the smallest https picture of at least 100 px, else null", async () => {
+    const photoOf = async (rootUrl: string, widths: number[]) => {
+      const scripted = createScriptedHost({
+        respond: () => ({
+          authRedirect: false,
+          body: {
+            miniProfile: {
+              firstName: "Nia",
+              picture: {
+                "com.linkedin.common.VectorImage": {
+                  artifacts: widths.map((width) => ({
+                    fileIdentifyingUrlPathSegment: `${width}.jpg`,
+                    width,
+                  })),
+                  rootUrl,
+                },
+              },
+              publicIdentifier: "nia-pell",
+            },
+          },
+          status: 200,
+        }),
+      });
+      return signedIn(await session(scripted.host)).photoUrl;
+    };
+    const cdn = "https://media.licdn.com/p_";
+
+    assert.equal(await photoOf(cdn, [800, 50, 200, 100]), `${cdn}100.jpg`);
+    assert.equal(await photoOf(cdn, [25, 50]), `${cdn}50.jpg`);
+    assert.equal(await photoOf(cdn, []), null);
+    assert.equal(await photoOf("http://media.licdn.com/p_", [100]), null);
+  });
+
   it("session reports signed_out when the cookie is missing", async () => {
     const scripted = createScriptedHost({ csrfToken: null });
     const outcome = await session(scripted.host);
@@ -275,5 +308,21 @@ describe("linkedin ops", () => {
     assert.equal(profile.sections.workHistory, "ok");
     assert.equal(profile.sections.location, "failed");
     assert.equal(profile.profileImageUrl?.includes("soraya.jpg"), true);
+  });
+
+  it("enrich sends no field that the reply schema does not name", async () => {
+    const fixture = loadFixture("full");
+    const { document } = parseHTML(fixture.html);
+    const { host: voyagerHost } = createMemoryHost({ html: fixture.html, routes: fixture.routes });
+    const scripted = createScriptedHost({ onGet: () => document as unknown as Document });
+    const host = { ...scripted.host, voyager: voyagerHost.voyager };
+
+    const outcome = await withFakeTimers(() => enrich(host, fixture.handle));
+
+    const wire = JSON.parse(JSON.stringify(enrichment(outcome)));
+    assert.equal(wire.workHistory.length > 0, true);
+    assert.equal(wire.educationHistory.length > 0, true);
+    // Zod drops unknown fields, and the Bridge rejects them. An equal result means there are none.
+    assert.deepEqual(linkedInEnrichmentSchema.parse(wire), wire);
   });
 });

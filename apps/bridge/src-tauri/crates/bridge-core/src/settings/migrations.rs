@@ -6,7 +6,10 @@ use rusqlite::OptionalExtension;
 
 use crate::error::Error;
 
-const MIGRATIONS: &[(i64, &str)] = &[(1, include_str!("001_initial.sql"))];
+const MIGRATIONS: &[(i64, &str)] = &[
+    (1, include_str!("001_initial.sql")),
+    (2, include_str!("002_photo.sql")),
+];
 
 pub fn apply(conn: &Connection) -> Result<(), Error> {
     conn.execute_batch(

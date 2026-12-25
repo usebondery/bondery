@@ -42,6 +42,13 @@ export const SYNC_TARGETS: SyncTargetConfig[] = [
     productionFile: "apps/chrome-extension/.env.production.local",
   },
   {
+    devFile: "apps/bridge/.env.development.local",
+    exampleFile: "apps/bridge/.env.development.example",
+    id: "bridge",
+    productionExampleFile: "apps/bridge/.env.production.example",
+    productionFile: "apps/bridge/.env.production.local",
+  },
+  {
     devFile: "packages/db/.env.local",
     exampleFile: "packages/db/.env.local.example",
     id: "db",

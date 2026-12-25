@@ -1,17 +1,34 @@
+mod badge;
 mod clock;
 mod install;
+mod launch;
 mod menu;
 mod notifications;
+mod popup;
+mod release;
+mod signal;
 mod tray;
+mod view;
 mod windows;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub use clock::{locale, now_unix, time_zone};
 pub use install::{autostart_allowed, current_install_location};
+pub use launch::{is_autostart, keeps_running, AUTOSTART_ARG};
 pub use notifications::{offer_attention_test, register, send_attention_test};
-pub use tray::{install, refresh, sync_autostart};
-pub use windows::{apply_autostart, focus, focus_for_launch, open_external, open_path};
+pub use popup::{hide as hide_popup, layout as layout_popup, view as popup_view};
+pub use signal::start as watch_changes;
+pub use tray::{handle as run_action, install, menu_data, open_download, sync_autostart};
+pub use view::{
+    MainView as PageView, PrimaryAction, ThemeChoice, TrayBadge, TrayPopupView, UiPreferences,
+    ViewTarget, WindowAction,
+};
+pub use windows::{
+    apply_autostart, apply_theme, build_window, control_main, current_view, hide_main, mark_shown,
+    navigate, on_window_event, open_external, open_launch_view, open_main, open_path, spawn_launch,
+    SpecBuilder, WindowSpec,
+};
 
 static CONTINUED_WITHOUT_MOVE: AtomicBool = AtomicBool::new(false);
 

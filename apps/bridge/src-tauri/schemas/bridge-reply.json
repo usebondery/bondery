@@ -27,6 +27,19 @@
                   "minLength": 1,
                   "type": "string"
                 },
+                "photoUrl": {
+                  "anyOf": [
+                    {
+                      "format": "uri",
+                      "maxLength": 2048,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "HTTPS photo URL of the signed-in member. Null when LinkedIn has none."
+                },
                 "publicIdentifier": {
                   "description": "LinkedIn public handle of the signed-in member",
                   "maxLength": 100,
@@ -39,7 +52,7 @@
                   "type": "string"
                 }
               },
-              "required": ["displayName", "publicIdentifier", "status"],
+              "required": ["displayName", "photoUrl", "publicIdentifier", "status"],
               "title": "BridgeSessionSignedIn",
               "type": "object"
             },

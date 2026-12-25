@@ -1,13 +1,63 @@
-import type { AppInfo, BridgeStatus, SignedIn, WelcomeView, WindowSnapshot } from "./bindings";
+import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import type {
+  AppInfo,
+  BridgeStatus,
+  MainView,
+  SignedIn,
+  ThemeChoice,
+  TrayPopupView,
+  UiPreferences,
+  ViewTarget,
+  WelcomeView,
+  WindowAction,
+  WindowSnapshot,
+} from "./bindings";
 import { commands } from "./bindings";
 
 export type {
   AppInfo,
   BridgeStatus,
+  MainView,
+  PrimaryAction,
   SignedIn,
+  ThemeChoice,
+  TrayBadge,
+  TrayPopupView,
+  TrayRow,
+  UiPreferences,
+  ViewTarget,
   WelcomeView,
+  WindowAction,
   WindowSnapshot,
 } from "./bindings";
+
+/** Rust sends this when it opens or moves the main window to a view. */
+export function onMainView(handler: (target: ViewTarget) => void): Promise<UnlistenFn> {
+  return listen<ViewTarget>("main-view", (event) => handler(event.payload));
+}
+
+/** Rust sends this when sign-in, pause, LinkedIn state or a run changes. */
+export function onBridgeChanged(handler: () => void): Promise<UnlistenFn> {
+  return listen("bridge-changed", () => handler());
+}
+
+export function mainView(): Promise<ViewTarget> {
+  return commands.mainView();
+}
+
+/** A move inside the window. Rust answers with the view the page may show. */
+export function navigateMain(view: MainView): Promise<ViewTarget> {
+  return commands.navigateMain(view);
+}
+
+export function skipLinkedIn(): Promise<null> {
+  return commands.skipLinkedin();
+}
+
+export function finishSetup(): Promise<null> {
+  return commands.finishSetup();
+}
 
 export function getAppInfo(): Promise<AppInfo> {
   return commands.appInfo();
@@ -117,12 +167,17 @@ export function setAttention(enabled: boolean): Promise<null> {
   return commands.setAttention(enabled);
 }
 
-export function setUpdatesAuto(enabled: boolean): Promise<null> {
-  return commands.setUpdatesAuto(enabled);
+/** The language (already resolved) and theme that the core stores for this computer. */
+export function uiPreferences(): Promise<UiPreferences> {
+  return commands.uiPreferences();
 }
 
-export function setUiLocale(localeTag: string): Promise<null> {
-  return commands.setUiLocale(localeTag);
+export function setUiLanguage(language: string): Promise<null> {
+  return commands.setUiLanguage(language);
+}
+
+export function setUiTheme(theme: ThemeChoice): Promise<null> {
+  return commands.setUiTheme(theme);
 }
 
 export function disconnectLinkedIn(): Promise<null> {
@@ -143,4 +198,39 @@ export function removeAllData(): Promise<null> {
 
 export function uninstallBridge(): Promise<null> {
   return commands.uninstall();
+}
+
+/** Run a tray menu action. `action` is a row id from the core menu. */
+export function runTrayAction(action: string): Promise<null> {
+  return commands.runTrayAction(action);
+}
+
+export function windowControl(action: WindowAction): Promise<void> {
+  return commands.windowControl(action);
+}
+
+/** Open the download section of the web app on the server of the last sign-in. */
+export function openDownload(): Promise<void> {
+  return commands.openDownload();
+}
+
+export function trayPopupView(): Promise<TrayPopupView> {
+  return commands.trayPopupView();
+}
+
+/** `height` is in CSS pixels. */
+export function trayPopupLayout(height: number): Promise<void> {
+  return commands.trayPopupLayout(height);
+}
+
+export function trayPopupHide(): Promise<void> {
+  return commands.trayPopupHide();
+}
+
+export function isWindowMaximized(): Promise<boolean> {
+  return getCurrentWindow().isMaximized();
+}
+
+export function onWindowResized(handler: () => void): Promise<UnlistenFn> {
+  return getCurrentWindow().onResized(() => handler());
 }

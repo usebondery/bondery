@@ -57,6 +57,7 @@ function enrichment(handle: string) {
       completeness: 1,
       firstName: "Casey",
       linkedinBio: "Builds bridges.",
+      middleName: "Lee",
       sections: {
         bio: "ok",
         education: "empty",

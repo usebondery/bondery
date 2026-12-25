@@ -13,6 +13,7 @@ import {
   OAUTH_PROVIDER_SCOPES,
   resolveApiResourceIdentifier,
   resolveOAuthIssuerIdentifier,
+  resolveWebappUrl,
 } from "../auth/auth-public.js";
 import type { AppFastifyInstance } from "../platform/fastify-types.js";
 import { withUnmeteredOkResponse } from "../platform/openapi/responses.js";
@@ -28,6 +29,7 @@ export function registerBridgeManifestRoute(fastify: AppFastifyInstance): void {
         description:
           "Public Bondery Bridge configuration. `minBridgeVersion` is the HTTP 426 floor. " +
           "`downloads` is empty until a Bridge release is published. " +
+          "`webappUrl` is the webapp origin that the Bridge stores as the server address. " +
           "Not a health probe — use `GET /health/live` for liveness.",
         response: withUnmeteredOkResponse(bridgeManifestSchema, "Bridge manifest"),
         summary: "Fetch the Bridge manifest",
@@ -50,6 +52,7 @@ export function registerBridgeManifestRoute(fastify: AppFastifyInstance): void {
           scopes: [...OAUTH_PROVIDER_SCOPES],
           tokenEndpoint: `${issuer}/oauth2/token`,
         },
+        webappUrl: resolveWebappUrl(),
       };
     },
   );

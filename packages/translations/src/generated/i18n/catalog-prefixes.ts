@@ -8,11 +8,7 @@ export type AddPeopleToGroupSelectionModalPrefix = never;
 
 export type AppNavigationPrefix = never;
 
-export type BridgePrefix = "Connect" | "Done" | "Notice" | "Notice.AttentionOn" | "Notice.CheckIn" | "Notice.LinkedInSignIn" | "Notice.PeopleAdded" | "Notice.Restricted" | "Notice.SignedOut" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "Settings" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm" | "Settings.General" | "Settings.Sync" | "Settings.Tabs" | "Tray" | "Tray.HoverLabel" | "Tray.Status" | "Weekday" | "Welcome";
-
-export type ChatPagePrefix = "activity" | "SuggestedPrompts";
-
-export type CheckoutPrefix = never;
+export type BridgePrefix = "Common" | "Connect" | "Done" | "Notice" | "Notice.AttentionOn" | "Notice.CheckIn" | "Notice.LinkedInSignIn" | "Notice.PeopleAdded" | "Notice.Restricted" | "Notice.SignedOut" | "Notice.StillRunning" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "Preferences" | "Settings" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm" | "Settings.General" | "Settings.Sync" | "Settings.Tabs" | "Tray" | "Tray.HoverLabel" | "Tray.Status" | "Weekday" | "Welcome" | "Window";
 
 export type CommandPalettePrefix = never;
 
@@ -63,6 +59,10 @@ export type GroupDetailPagePrefix = "RemoveContact" | "RemoveContacts" | "Table"
 export type GroupsPagePrefix = "AddGroupModal" | "AddPeopleModal" | "DeleteGroup" | "DuplicateGroup" | "EditGroupModal" | "SortMenu" | "Table";
 
 export type HomePagePrefix = "ExtensionNudge" | "ProgressRail" | "ProgressRail.Tasks" | "Stats";
+
+export type ChatPagePrefix = "activity" | "SuggestedPrompts";
+
+export type CheckoutPrefix = never;
 
 export type InteractionsPagePrefix = "DuplicateInteraction";
 
@@ -170,8 +170,6 @@ export interface NamespacePrefixes {
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalPrefix;
   "AppNavigation": AppNavigationPrefix;
   "Bridge": BridgePrefix;
-  "ChatPage": ChatPagePrefix;
-  "Checkout": CheckoutPrefix;
   "CommandPalette": CommandPalettePrefix;
   "common": CommonPrefix;
   "ContactActionMenu": ContactActionMenuPrefix;
@@ -197,6 +195,8 @@ export interface NamespacePrefixes {
   "GroupDetailPage": GroupDetailPagePrefix;
   "GroupsPage": GroupsPagePrefix;
   "HomePage": HomePagePrefix;
+  "ChatPage": ChatPagePrefix;
+  "Checkout": CheckoutPrefix;
   "InteractionsPage": InteractionsPagePrefix;
   "InteractionTypes": InteractionTypesPrefix;
   "KeepInTouch": KeepInTouchPrefix;

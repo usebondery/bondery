@@ -1,427 +1,289 @@
 # signed_out macos
-Not signed in | disabled
-Sign in to Bondery…
-LinkedIn: connected, waiting for sign-in | disabled
+= Not signed in
 ---
-Settings…
+Sign in to Bondery… | primary
 ---
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # signed_out windows
-Not signed in | disabled
-Sign in to Bondery…
-LinkedIn: connected, waiting for sign-in | disabled
+= Not signed in
 ---
-Settings…
+Sign in to Bondery… | primary
 ---
-Exit
+Quit Bondery Bridge
 
 # update_required macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / Update needed to keep syncing
 ---
-Update needed to keep syncing | disabled
----
-Update now
+Update now | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # update_required windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / Update needed to keep syncing
 ---
-Update needed to keep syncing | disabled
----
-Update now
+Update now | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # unsupported_server macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-Your server can't sync yet | disabled
+= Action needed / Your server can't sync yet
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # unsupported_server windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-Your server can't sync yet | disabled
+= Action needed / Your server can't sync yet
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # linkedin_not_connected macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / LinkedIn isn't connected
 ---
-LinkedIn isn't connected | disabled
----
-Connect LinkedIn…
+Connect LinkedIn… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # linkedin_not_connected windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / LinkedIn isn't connected
 ---
-LinkedIn isn't connected | disabled
----
-Connect LinkedIn…
+Connect LinkedIn… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # auth_required macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / LinkedIn: sign-in needed
 ---
-LinkedIn: sign-in needed | disabled
----
-Sign in to LinkedIn again…
+Sign in to LinkedIn again… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # auth_required windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / LinkedIn: sign-in needed
 ---
-LinkedIn: sign-in needed | disabled
----
-Sign in to LinkedIn again…
+Sign in to LinkedIn again… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # check_in macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / LinkedIn: open once to keep syncing
 ---
-LinkedIn: open once to keep syncing | disabled
----
-Check in with LinkedIn…
+Check in with LinkedIn… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # check_in windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Action needed / LinkedIn: open once to keep syncing
 ---
-LinkedIn: open once to keep syncing | disabled
----
-Check in with LinkedIn…
+Check in with LinkedIn… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # restricted macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Stopped / LinkedIn: stopped after a warning
 ---
-LinkedIn: stopped after a warning | disabled
----
-Reconnect LinkedIn…
+Reconnect LinkedIn… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # restricted windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
+= Stopped / LinkedIn: stopped after a warning
 ---
-LinkedIn: stopped after a warning | disabled
----
-Reconnect LinkedIn…
+Reconnect LinkedIn… | primary
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # paused macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: paused | disabled
+= Paused / LinkedIn: paused
 ---
 Resume syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # paused windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: paused | disabled
+= Paused / LinkedIn: paused
 ---
 Resume syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # syncing macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: syncing… | disabled
+= Synchronizing / LinkedIn: syncing…
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # syncing windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: syncing… | disabled
+= Synchronizing / LinkedIn: syncing…
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # throttled macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: slowed down, next try Thursday | disabled
+= Waiting / LinkedIn: slowed down, next try Thursday
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # throttled windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: slowed down, next try Thursday | disabled
+= Waiting / LinkedIn: slowed down, next try Thursday
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # offline macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-Waiting for internet | disabled
+= Waiting / Waiting for internet
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # offline windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-Waiting for internet | disabled
+= Waiting / Waiting for internet
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # server_unreachable macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-Can't reach bondery.example.com | disabled
+= Waiting / Can't reach bondery.example.com
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # server_unreachable windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-Can't reach bondery.example.com | disabled
+= Waiting / Can't reach bondery.example.com
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # synced_elsewhere macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced on MacBook Pro 14:30 | disabled
+= Up to date / LinkedIn: synced on MacBook Pro 14:30
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # synced_elsewhere windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced on MacBook Pro 14:30 | disabled
+= Up to date / LinkedIn: synced on MacBook Pro 14:30
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # watching macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: watching for new connections | disabled
+= Up to date / LinkedIn: watching for new connections
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # watching windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: watching for new connections | disabled
+= Up to date / LinkedIn: watching for new connections
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # ok macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced today at 02:14 · 3 added | disabled
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
 ---
 Sync now
 Pause syncing
@@ -429,15 +291,10 @@ Pause syncing
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # ok windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced today at 02:14 · 3 added | disabled
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
 ---
 Sync now
 Pause syncing
@@ -445,75 +302,50 @@ Pause syncing
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # stale macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced today at 02:14 · 3 added | disabled
+= Action needed / LinkedIn: synced today at 02:14 · 3 added
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # stale windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced today at 02:14 · 3 added | disabled
+= Action needed / LinkedIn: synced today at 02:14 · 3 added
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # stale_watching macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: watching for new connections | disabled
+= Action needed / LinkedIn: watching for new connections
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # stale_watching windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: watching for new connections | disabled
+= Action needed / LinkedIn: watching for new connections
 ---
 Pause syncing
 ---
 Open Bondery
 Settings…
 ---
-Check for updates…
-Exit
+Quit Bondery Bridge
 
 # ok_waiting macos
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced today at 02:14 · 3 added | disabled
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
 ---
 Next sync: 15:30 | disabled
 Pause syncing
@@ -521,15 +353,10 @@ Pause syncing
 Open Bondery
 Settings…
 ---
-Check for updates…
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # ok_update windows
-Jana Nováková | disabled
-jana@example.com | disabled
-bondery.example.com | disabled
----
-LinkedIn: synced today at 02:14 · 3 added | disabled
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
 ---
 Sync now
 Pause syncing
@@ -538,5 +365,4 @@ Open Bondery
 Settings…
 ---
 Restart to update to 1.13.0
-Check for updates…
-Exit
+Quit Bondery Bridge

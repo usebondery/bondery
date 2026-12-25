@@ -250,6 +250,8 @@ const CHECKS = [
       files.some(
         (file) =>
           file.startsWith("apps/bridge/src-tauri/icons/tray/") ||
+          file.startsWith("apps/bridge/src-tauri/icons/overlay/") ||
+          file.startsWith("apps/bridge/src/assets/tray/") ||
           file === "packages/branding/src/assets/icon.svg" ||
           file === "scripts/pkg/generate-bridge-tray-icons.mjs" ||
           file.startsWith("scripts/check/check-bridge-tray-icons"),

@@ -5,12 +5,12 @@ use std::time::Duration;
 
 use bridge_core::{
     discover_from, enrich_from, now_ms, session_from, BridgeCore, DiscoverResult, EnrichOutcome,
-    JitterPacer, OpKind, SessionState, SyncConnector, TickAction, TICK_SECONDS,
+    Error, JitterPacer, OpKind, RunTrigger, SessionState, SyncConnector, TickAction, TICK_SECONDS,
 };
 use tauri::{AppHandle, Manager};
 
 use crate::connectors::host::{self, LABEL};
-use crate::shell::{now_unix, refresh, time_zone};
+use crate::shell::{now_unix, time_zone};
 
 pub fn start(app: &AppHandle) {
     let handle = app.clone();
@@ -26,57 +26,76 @@ pub fn start(app: &AppHandle) {
     });
 }
 
-pub async fn sync_now(app: &AppHandle) {
+/// Run now when the core allows it. A failure is logged here and returned, so that the
+/// caller can show it: the user asked for this run.
+pub async fn sync_now(app: &AppHandle) -> Result<(), Error> {
     let Some(core) = app.try_state::<Arc<BridgeCore>>() else {
-        return;
+        return Ok(());
     };
-    match core.sync_now_ready(now_unix()) {
-        Ok(true) => start_run(app, core.inner(), "manual").await,
-        Ok(false) => {}
-        Err(error) => log::error!("sync now: {}", error.code()),
+    let ready = core
+        .sync_now_ready(now_unix())
+        .inspect_err(|error| log::error!("sync now: {}", error.code()))?;
+    if ready {
+        start_run(app, core.inner(), RunTrigger::Manual).await?;
     }
+    Ok(())
 }
 
 async fn tick(app: &AppHandle) {
     let Some(core) = app.try_state::<Arc<BridgeCore>>() else {
         return;
     };
-    if let Err(error) = core.refresh_linkedin_elsewhere().await {
-        log::warn!("heartbeat: {}", error.code());
-    }
+    heartbeat(&core).await;
     let tz = time_zone();
-    match core.tick_action(now_unix(), &tz) {
-        Ok(TickAction::None) => {}
-        Ok(TickAction::Resume) => start_run(app, core.inner(), "resume").await,
-        Ok(TickAction::Scheduled) => start_run(app, core.inner(), "scheduled").await,
-        Err(error) => log::error!("scheduler: {}", error.code()),
-    }
-    if let Err(error) = refresh(app) {
-        log::error!("refresh after tick: {error}");
+    let trigger = match core.tick_action(now_unix(), &tz) {
+        Ok(TickAction::None) => return,
+        Ok(TickAction::Resume) => RunTrigger::CatchUp,
+        Ok(TickAction::Scheduled) => RunTrigger::Schedule,
+        Err(error) => {
+            log::error!("scheduler: {}", error.code());
+            return;
+        }
+    };
+    if let Err(error) = start_run(app, core.inner(), trigger).await {
+        log::debug!("next tick tries again: {}", error.code());
     }
 }
 
-async fn start_run(app: &AppHandle, core: &Arc<BridgeCore>, trigger: &str) {
+async fn heartbeat(core: &BridgeCore) {
+    if let Err(error) = core.refresh_linkedin_elsewhere().await {
+        log::warn!("heartbeat: {}", error.code());
+    }
+}
+
+async fn start_run(
+    app: &AppHandle,
+    core: &Arc<BridgeCore>,
+    trigger: RunTrigger,
+) -> Result<(), Error> {
     if core.run_active() {
-        return;
+        return Ok(());
     }
-    if let Err(error) = host::open_hidden(app) {
-        log::error!("open linkedin for run: {error}");
-        return;
-    }
+    host::open_hidden(app).await.map_err(|message| {
+        // The message can name the profile folder, so it is not logged.
+        log::error!("open linkedin for run failed");
+        Error::Message(message)
+    })?;
     let connector = WebviewConnector {
         app: app.clone(),
         core: Arc::clone(core),
     };
     let tz = time_zone();
-    match core
+    let result = core
         .run_linkedin(trigger, &connector, &JitterPacer, now_unix(), &tz)
-        .await
-    {
-        Ok(outcome) => log::info!("run {trigger}: {}", outcome.status),
-        Err(error) => log::error!("run {trigger}: {}", error.code()),
+        .await;
+    match &result {
+        Ok(outcome) => log::info!("run {}: {}", trigger.as_str(), outcome.status),
+        Err(error) => log::error!("run {}: {}", trigger.as_str(), error.code()),
     }
     host::close_if_idle(app);
+    // The server opens the next window from this run, so `Sync now` must wait for it.
+    heartbeat(core).await;
+    result.map(|_outcome| ())
 }
 
 struct WebviewConnector {
@@ -99,7 +118,7 @@ impl SyncConnector for WebviewConnector {
         &self,
         watermark_ms: Option<i64>,
         recent_urns: &[String],
-    ) -> Result<DiscoverResult, bridge_core::Error> {
+    ) -> Result<DiscoverResult, Error> {
         let args = serde_json::json!({
             "recentUrns": recent_urns,
             "watermarkMs": watermark_ms,
@@ -125,15 +144,15 @@ impl WebviewConnector {
         &self,
         op: OpKind,
         args: serde_json::Value,
-    ) -> Result<bridge_core::Accepted, bridge_core::Error> {
+    ) -> Result<bridge_core::Accepted, Error> {
         if self.app.get_webview_window(LABEL).is_none() {
-            host::open_hidden(&self.app).map_err(bridge_core::Error::Message)?;
+            host::open_hidden(&self.app).await.map_err(Error::Message)?;
         }
         let (body, waiter) = self.core.begin_run_op(op, &args, now_ms())?;
-        host::eval_run(&self.app, &body).map_err(bridge_core::Error::Message)?;
+        host::eval_run(&self.app, &body).map_err(Error::Message)?;
         waiter
             .await
-            .map_err(|_error| bridge_core::Error::Message("LinkedIn run reply lost.".to_owned()))
+            .map_err(|_error| Error::Message("LinkedIn run reply lost.".to_owned()))
     }
 }
 

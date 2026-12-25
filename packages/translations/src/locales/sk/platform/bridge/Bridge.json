@@ -1,29 +1,29 @@
 {
+  "Common": {
+    "Failed": "To nefungovalo. Skúste to znova."
+  },
   "Connect": {
     "Cancel": "Zrušiť",
-    "Closed": "LinkedIn nie je pripojený. Môžete ho pripojiť kedykoľvek z lišty ponúk.",
     "Continue": "Pokračovať na LinkedIn",
     "ElsewhereBody": "LinkedIn sa už synchronizuje na {computer}.",
     "ElsewhereHere": "Pripojiť aj tu",
     "Expect": "LinkedIn vám môže poslať e-mail o novom prihlásení. To je Bondery Bridge.",
-    "Header": "Prihlásené ako {name} na {host}",
-    "Lead": "Raz denne Bondery Bridge kontroluje LinkedIn a hľadá osoby, s ktorými sa práve spájate. Pridá ich do Bondery.",
+    "Failed": "Nepodarilo sa pripojiť k LinkedIn. Skúste to znova, keď budete pripravení.",
+    "Lead": "Bondery Bridge vyhľadáva ľudí, s ktorými ste sa práve spojili, a pridáva ich do Bondery.",
     "NeverMessages": "Čítať vaše správy alebo kanál.",
     "NeverPassword": "Uchovávať vaše heslo k LinkedIn.",
     "NeverPost": "Publikovať, označiť Páči sa mi alebo poslať pozvánku.",
-    "NeverTitle": "Čo nikdy nerobí",
+    "NeverTitle": "Čo Bondery Bridge nikdy nerobí",
     "NotNow": "Teraz nie",
     "PaceBody": "Raz denne, najviac 25 profilov, ľudským tempom.",
-    "PaceTitle": "Koľko",
     "ReadsList": "Váš zoznam spojení, na nájdenie nových.",
-    "ReadsProfile": "Profil každého nového spojenia: práca, vzdelanie, miesto a fotka.",
+    "ReadsProfile": "Profily nových kontaktov a ľudí, ktorí už sú v Bondery a majú odkaz na LinkedIn: zamestnanie, vzdelanie, lokalita a fotografia.",
     "ReadsTitle": "Čo číta",
     "Risk": "Pravidlá LinkedIn nepovoľujú automatické nástroje. Nechávame Bondery Bridge pracovať pomaly. Zastaví sa pri prvom upozornení LinkedIn. Aj tak môže LinkedIn váš účet obmedziť.",
     "SetPassword": "Nastaviť heslo LinkedIn",
     "ShowWindow": "Zobraziť okno LinkedIn",
     "SignInNote": "Prihláste sa e-mailom a heslom k LinkedIn. Prihlásenie cez Google a Apple v tomto okne nefunguje.",
     "Title": "Pripojiť LinkedIn",
-    "TryAgain": "Skúsiť znova",
     "Waiting": "Prihláste sa do LinkedIn v druhom okne. Ak LinkedIn požiada o kód, zadajte ho tam.",
     "WindowTitle": "Prihlásiť sa do LinkedIn – Bondery Bridge",
     "WrongBody": "Prihlásenie prebehlo ako {newName}. Bondery Bridge bol pripojený k {oldName}.",
@@ -38,7 +38,6 @@
     "Done": "Hotovo",
     "ImportBody": "Importujte ich raz z exportu LinkedIn.",
     "ImportLink": "Importovať existujúce spojenia",
-    "ImportTitle": "Chcete osoby, s ktorými už máte spojenie?",
     "MacHint": "Bondery Bridge je v lište ponúk, hore na obrazovke.",
     "StartAtLogin": "Spúšťať Bondery Bridge, keď sa prihlásim",
     "Title": "Všetko je pripravené",
@@ -72,6 +71,10 @@
       "Body": "Prihláste sa znova, aby sa ďalej pridávali spojenia z LinkedIn.",
       "Title": "Bondery Bridge bol odhlásený"
     },
+    "StillRunning": {
+      "Body": "Kliknutím na ikonu vedľa hodín aplikáciu otvoríte alebo ukončíte.",
+      "Title": "Bondery Bridge stále funguje"
+    },
     "Throttled": {
       "Body": "Bondery Bridge to skúsi znova o niekoľko dní. Nemusíte nič robiť.",
       "Title": "LinkedIn spomaľuje tempo"
@@ -85,21 +88,33 @@
       "Title": "Bondery Bridge sa nesynchronizuje od {weekday}"
     }
   },
+  "Preferences": {
+    "Dark": "Tmavý",
+    "Language": "Jazyk",
+    "LanguageSearch": "Hľadať jazyk...",
+    "Light": "Svetlý",
+    "System": "Systém",
+    "Theme": "Téma",
+    "Title": "Predvolby"
+  },
   "Settings": {
     "Account": {
       "DifferentServer": "Použiť iný server",
-      "Open": "Otvoriť Bondery",
       "ServerLabel": "Adresa servera",
-      "SignedOut": "Neprihlásené",
       "SignOut": "Odhlásiť sa"
     },
     "Advanced": {
+      "DataTitle": "Údaje na tomto počítači",
       "Export": "Exportovať diagnostiku",
+      "ExportAction": "Exportovať",
       "ExportDone": "Diagnostika uložená.",
       "ExportFailed": "Bondery Bridge neuložil súbor diagnostiky.",
       "ExportHelp": "Súbor obsahuje technické údaje pre podporu. Neobsahuje tajné údaje na prihlásenie.",
       "Remove": "Odstrániť všetky údaje",
-      "Uninstall": "Odinštalovať Bondery Bridge"
+      "RemoveHelp": "Odhlási vás, odpojí LinkedIn a vymaže všetko, čo je tu uložené.",
+      "SupportTitle": "Podpora",
+      "Uninstall": "Odinštalovať Bondery Bridge",
+      "UninstallHelp": "Odstráni všetky údaje a presunie aplikáciu do koša."
     },
     "Confirm": {
       "Cancel": "Zrušiť",
@@ -111,7 +126,6 @@
       "RemoveTitle": "Odstrániť všetky údaje Bondery Bridge?",
       "ServerAction": "Odhlásiť sa a pokračovať",
       "ServerBody": "Pre iný server sa Bondery Bridge najprv odhlási. LinkedIn zostane pripojený.",
-      "ServerTitle": "Odhlásiť sa z {host}?",
       "SignOutAction": "Odhlásiť sa",
       "SignOutBody": "Synchronizácia sa zastaví, kým sa znova neprihlásite. LinkedIn zostane pripojený.",
       "SignOutTitle": "Odhlásiť sa z Bondery?",
@@ -121,41 +135,42 @@
     },
     "General": {
       "Attention": "Upozorniť ma, keď niečo potrebuje pozornosť",
+      "AttentionHelp": "Keď sa potrebujete prihlásiť, aktualizovať alebo skontrolovať LinkedIn.",
       "NeedsMove": "Spustenie pri prihlásení a aktualizácie nemusia fungovať, kým Bondery Bridge nie je v priečinku Applications.",
       "NeedsMoveHelp": "Ukončite Bondery Bridge, pretiahnite ho do priečinka Applications a otvorte ho odtiaľ.",
       "NotificationsHelp": "Nevidíte oznámenia?",
+      "NotificationsHelpBody": "Skontrolujte, či ich váš počítač povoľuje.",
+      "NotificationsTitle": "Oznámenia",
       "OpenNotificationSettings": "Otvoriť nastavenia oznámení",
       "PeopleAdded": "Upozorniť ma, keď pribudnú nové osoby",
+      "PeopleAddedHelp": "Keď synchronizácia niekoho pridá do Bondery.",
       "StartAtLogin": "Spúšťať Bondery Bridge, keď sa prihlásim",
-      "SyncPace": "Synchronizácia prebieha raz denne, cez noc alebo keď sa počítač zobudí.",
-      "UpdatesAuto": "Inštalovať aktualizácie automaticky",
+      "StartAtLoginHelp": "Spustí sa na pozadí a neotvorí žiadne okno.",
+      "StartupTitle": "Spustenie",
+      "SyncPace": "Raz denne pridáva nové kontakty a dopĺňa údaje o osobách, ktoré už sú v Bondery. Najviac 25 profilov, cez noc alebo keď sa váš počítač prebudí.",
       "UpdatesUnavailable": "Táto verzia nekontroluje aktualizácie."
     },
+    "LoadFailed": "Aplikácia Bondery Bridge nedokázala načítať svoje nastavenia.",
     "Sync": {
+      "AccountHelp": "Účet na LinkedIn na tomto počítači",
+      "ConnectedNotice": "LinkedIn je pripojený. Nemusíte robiť nič ďalšie.",
+      "DailyTitle": "Denná synchronizácia",
       "Disconnect": "Odpojiť",
       "LinkedIn": "LinkedIn",
-      "NextSync": "Ďalšia synchronizácia: {time}",
-      "NotConnected": "LinkedIn nie je pripojený",
       "Pause": "Pozastaviť synchronizáciu",
-      "Resume": "Obnoviť synchronizáciu",
-      "SyncNow": "Synchronizovať teraz",
-      "WaitingForSignIn": "LinkedIn je pripojený a čaká na prihlásenie do Bondery."
+      "PauseHelp": "Bondery Bridge nechá LinkedIn na pokoji, kým túto funkciu nevypnete.",
+      "SyncNow": "Synchronizovať teraz"
     },
     "Tabs": {
       "Account": "Účet",
-      "Advanced": "Rozšírené",
-      "General": "Všeobecné",
       "Sync": "Synchronizácia"
     },
     "Title": "Nastavenia",
-    "Version": "Verzia {version}",
-    "VersionUnavailable": "Verzia nie je dostupná."
+    "Version": "Verzia {version}"
   },
   "Tray": {
-    "CheckForUpdates": "Skontrolovať aktualizácie…",
     "CheckIn": "Pozrieť sa na LinkedIn…",
     "ConnectLinkedIn": "Pripojiť LinkedIn…",
-    "Exit": "Odísť",
     "Hover": "Bondery Bridge: {label}",
     "HoverLabel": {
       "attention": "Treba konať",
@@ -166,7 +181,6 @@
       "syncing": "Synchronizácia",
       "waiting": "Čakanie"
     },
-    "LinkedInWaiting": "LinkedIn: pripojené, čaká na prihlásenie",
     "NextSync": "Ďalšia synchronizácia: {time}",
     "NotSignedIn": "Neprihlásené",
     "OpenBondery": "Otvoriť Bondery",
@@ -211,6 +225,7 @@
   },
   "Welcome": {
     "AppTooOld": "{host} potrebuje novší Bondery Bridge.",
+    "Back": "Späť",
     "Body": "Bondery Bridge pridáva do Bondery osoby, s ktorými sa na LinkedIn spájate. Beží na tomto počítači, raz denne.",
     "Browser": "Bondery Bridge neotvoril prehliadač.",
     "Cancel": "Zrušiť",
@@ -223,8 +238,7 @@
     "Http": "Zadajte adresu, ktorá začína na https://.",
     "InProgress": "Bondery Bridge ešte dokončuje prihlásenie.",
     "MoveContinue": "Pokračovať bez presunutia",
-    "MoveOpen": "Otvoriť priečinok Applications",
-    "MoveOpenHelp": "Tým sa otvorí Applications a Bondery Bridge sa ukončí. Potom aplikáciu pretiahnite do tohto priečinka.",
+    "MoveOpen": "Ukončiť a otvoriť priečinok Applications",
     "MoveStepDrag": "Pretiahnite Bondery Bridge do priečinka Applications.",
     "MoveStepOpen": "Otvorte ho odtiaľ.",
     "MoveStepQuit": "Ukončite Bondery Bridge.",
@@ -234,7 +248,6 @@
     "OpenBrowser": "Otvoriť prehliadač znova",
     "ServerHelp": "Adresa, na ktorej otvárate Bondery v prehliadači.",
     "ServerLabel": "Adresa servera",
-    "ServerLine": "Prihlásite sa na {host}.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} používa staršie Bondery, ktoré nevie synchronizovať. Požiadajte toho, kto ho prevádzkuje, o aktualizáciu Bondery.",
     "SignIn": "Prihlásiť sa do Bondery",
@@ -243,10 +256,16 @@
     "Tls": "Bondery Bridge nepotvrdzuje, že {host} je bezpečný. Preto sa nepripojí. Požiadajte toho, kto server prevádzkuje, o opravu certifikátu.",
     "TryAgain": "Skúsiť znova",
     "Unreachable": "Nedá sa spojiť s {host}. Skontrolujte adresu a pripojenie na internet.",
+    "UnreachableDefault": "Nepodarilo sa spojiť s Bondery. Skontrolujte pripojenie k internetu a skúste to znovu.",
     "UpdateBridge": "Aktualizovať Bondery Bridge",
-    "UseDefault": "Použiť namiesto toho usebondery.com",
-    "UseDifferentServer": "Použiť iný server",
-    "WaitingBody": "Otvorili sme {host} vo vašom prehliadači. Prihláste sa tam. Potom sa vráťte.",
+    "UseOwnServer": "Použite vlastný server",
+    "WaitingBody": "Prihláste sa tam a potom sa vráťte sem.",
     "WaitingTitle": "Dokončite prihlásenie v prehliadači"
+  },
+  "Window": {
+    "Close": "Zatvoriť",
+    "Maximize": "Maximalizovať",
+    "Minimize": "Minimalizovať",
+    "Restore": "Obnoviť"
   }
 }

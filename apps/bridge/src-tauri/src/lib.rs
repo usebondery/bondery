@@ -1,7 +1,12 @@
+#[cfg(test)]
+mod acl_tests;
 mod commands;
 mod connectors;
+mod logging;
 mod shell;
 mod sync;
+#[cfg(test)]
+mod test_ipc;
 
 pub use sync::uninstall_cleanup;
 
@@ -13,6 +18,9 @@ use specta_typescript::Typescript;
 use tauri::Manager;
 use tauri_plugin_opener::OpenerExt;
 use tauri_specta::{collect_commands, Builder};
+
+/// The server of this build, from `BONDERY_PUBLIC_WEBAPP_URL`.
+const DEFAULT_SERVER: &str = env!("BONDERY_DEFAULT_SERVER");
 
 fn command_builder() -> Builder<tauri::Wry> {
     Builder::<tauri::Wry>::new().commands(collect_commands![
@@ -26,7 +34,7 @@ fn command_builder() -> Builder<tauri::Wry> {
         commands::connect_linkedin_stay,
         commands::connect_linkedin_switch,
         commands::disconnect_linkedin,
-        connectors::bridge::connector_reply,
+        connectors::bridge::connector_reply::<tauri::Wry>,
         commands::export_diagnostics,
         commands::get_status,
         commands::open_bondery,
@@ -45,12 +53,23 @@ fn command_builder() -> Builder<tauri::Wry> {
         commands::uninstall,
         commands::set_people_added,
         commands::set_start_at_login,
-        commands::set_ui_locale,
-        commands::set_updates_auto,
+        commands::set_ui_language,
+        commands::set_ui_theme,
+        commands::ui_preferences,
         commands::sign_out,
         commands::start_sign_in,
         commands::welcome_state,
         commands::window_snapshot,
+        commands::main_view,
+        commands::navigate_main,
+        commands::skip_linkedin,
+        commands::finish_setup,
+        commands::run_tray_action,
+        commands::window_control,
+        commands::open_download,
+        commands::tray_popup_view,
+        commands::tray_popup_layout,
+        commands::tray_popup_hide,
     ])
 }
 
@@ -58,10 +77,6 @@ fn command_builder() -> Builder<tauri::Wry> {
 ///
 /// A failure to export bindings, open the core, or build the app is logged, and `run` returns.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
-#[expect(
-    clippy::large_stack_frames,
-    reason = "tauri::generate_context! builds the invoke handler on the stack"
-)]
 pub fn run() {
     let builder = command_builder();
 
@@ -72,17 +87,21 @@ pub fn run() {
     }
 
     let app = match tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            shell::focus_for_launch(app);
+        // First, so a second process ends before it touches anything, the log file included.
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            if !shell::is_autostart(args) {
+                shell::spawn_launch(app);
+            }
         }))
+        .plugin(logging::plugin())
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-            None,
+            Some(vec![shell::AUTOSTART_ARG]),
         ))
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_process::init())
         .setup(setup_app)
+        .on_window_event(shell::on_window_event)
         .invoke_handler(builder.invoke_handler())
         .build(tauri::generate_context!())
     {
@@ -94,12 +113,17 @@ pub fn run() {
     };
 
     app.run(|app_handle, event| {
+        if let tauri::RunEvent::ExitRequested { code, api, .. } = &event {
+            if shell::keeps_running(*code) {
+                api.prevent_exit();
+            }
+        }
         #[cfg(target_os = "macos")]
         if let tauri::RunEvent::Reopen { .. } = &event {
-            shell::focus_for_launch(app_handle);
+            shell::spawn_launch(app_handle);
         }
         #[cfg(not(target_os = "macos"))]
-        let _ = (app_handle, event);
+        let _ = app_handle;
     });
 }
 
@@ -109,34 +133,37 @@ fn setup_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         handle
             .opener()
             .open_url(url, None::<&str>)
-            .map_err(|error| {
-                log::error!("open browser: {error}");
+            .map_err(|_error| {
+                // The error repeats the sign-in URL.
+                log::error!("open browser failed");
                 bridge_core::Error::Browser
             })
     });
     let core = BridgeCore::open(
         &app.path().app_data_dir()?,
         CoreConfig {
+            default_server: DEFAULT_SERVER.to_owned(),
             version: env!("CARGO_PKG_VERSION").to_owned(),
             platform: current_platform(),
             computer_name: computer_name(),
         },
         opener,
     )
-    .map_err(|error| -> Box<dyn std::error::Error> { error.to_string().into() })?;
-    let signed_out = core
-        .status()
-        .map_or(true, |status| status.status_code() == "signed_out");
+    .map_err(|error| -> Box<dyn std::error::Error> { error.code().to_owned().into() })?;
     app.manage(Arc::new(core));
+    // Before the first window, so no window opens in the other theme.
+    shell::apply_theme(app.handle());
     #[cfg(target_os = "macos")]
     app.handle()
         .set_activation_policy(tauri::ActivationPolicy::Accessory)?;
+    connectors::inbox::start(app.handle());
     shell::register(app.handle());
     shell::install(app.handle())?;
     shell::sync_autostart(app.handle());
+    shell::watch_changes(app.handle());
     sync::start(app.handle());
-    if signed_out || shell::show_move_step() {
-        shell::focus(app.handle(), "welcome", None);
+    if !shell::is_autostart(std::env::args()) {
+        shell::spawn_launch(app.handle());
     }
     Ok(())
 }

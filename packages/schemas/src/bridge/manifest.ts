@@ -5,8 +5,12 @@ const BRIDGE_DOWNLOAD_URL_MAX_LENGTH = 2048;
 const BRIDGE_SCOPE_MAX_LENGTH = 64;
 const BRIDGE_DOWNLOADS_MAX = 8;
 
+/** What a download opens with. It also tells the operating system: only `dmg` is for a Mac. */
+const BRIDGE_DOWNLOAD_KINDS = ["microsoft-store", "appinstaller", "dmg"] as const;
+type BridgeDownloadKind = (typeof BRIDGE_DOWNLOAD_KINDS)[number];
+
 interface BridgeDownload {
-  platform: "macos" | "windows";
+  kind: BridgeDownloadKind;
   url: string;
 }
 
@@ -29,16 +33,22 @@ interface BridgeManifest {
   downloads: BridgeDownload[];
   minBridgeVersion: string;
   oauth: BridgeManifestOAuth;
+  /** Origin of the webapp. The Bridge stores it, whatever address of this server was typed. */
+  webappUrl: string;
 }
 
 const bridgeDownloadSchema = z
   .object({
-    platform: z.enum(["macos", "windows"]).describe("Operating system this installer targets"),
+    kind: z
+      .enum(BRIDGE_DOWNLOAD_KINDS)
+      .describe(
+        "How this download installs: a Microsoft Store page, a Windows .appinstaller file, or a macOS disk image",
+      ),
     url: z
       .string()
       .url()
       .max(BRIDGE_DOWNLOAD_URL_MAX_LENGTH)
-      .describe("HTTPS URL of the installer"),
+      .describe("HTTPS URL of the Store page or the file"),
   })
   .meta({ title: "BridgeDownload" }) satisfies z.ZodType<BridgeDownload>;
 
@@ -76,6 +86,7 @@ const BRIDGE_MANIFEST_EXAMPLE = {
     scopes: ["openid", "profile", "email", "offline_access", "api:access"],
     tokenEndpoint: "https://api.usebondery.com/auth/oauth2/token",
   },
+  webappUrl: "https://app.usebondery.com",
 } satisfies BridgeManifest;
 
 const bridgeManifestSchema = z
@@ -87,16 +98,26 @@ const bridgeManifestSchema = z
     downloads: z
       .array(bridgeDownloadSchema)
       .max(BRIDGE_DOWNLOADS_MAX)
-      .describe("Installer URLs. Empty until a Bridge release is published."),
+      .describe("Places to get the Bridge. Empty until a Bridge release is published."),
     minBridgeVersion: z
       .string()
       .regex(BRIDGE_SEMVER_PATTERN, { error: "Expected semver X.Y.Z" })
       .describe("Oldest Bridge version this server accepts"),
     oauth: bridgeManifestOAuthSchema.describe("OAuth 2.1 endpoints for the Bridge client"),
+    webappUrl: z
+      .string()
+      .url()
+      .describe("Origin of the Bondery webapp that people open in a browser"),
   })
   .meta({ example: BRIDGE_MANIFEST_EXAMPLE }) satisfies z.ZodType<BridgeManifest>;
 
-export type { BridgeDownload, BridgeManifest, BridgeManifestCapabilities, BridgeManifestOAuth };
+export type {
+  BridgeDownload,
+  BridgeDownloadKind,
+  BridgeManifest,
+  BridgeManifestCapabilities,
+  BridgeManifestOAuth,
+};
 export {
   BRIDGE_DOWNLOAD_URL_MAX_LENGTH,
   BRIDGE_DOWNLOADS_MAX,

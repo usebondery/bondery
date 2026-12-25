@@ -23,7 +23,12 @@ export {
   bridgeRenameDeviceRequestSchema,
 } from "#bridge/device.js";
 export {
+  BRIDGE_ENRICHMENTS_PER_RUN,
+  type BridgeEnrichmentCandidatesResponse,
+  type BridgeRunEnrichmentFailureRequest,
   type BridgeRunEnrichmentRequest,
+  bridgeEnrichmentCandidatesResponseSchema,
+  bridgeRunEnrichmentFailureRequestSchema,
   bridgeRunEnrichmentRequestSchema,
   LINKEDIN_CONNECTIONS_BATCH_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
@@ -42,6 +47,7 @@ export {
   BRIDGE_DOWNLOADS_MAX,
   BRIDGE_SCOPE_MAX_LENGTH,
   type BridgeDownload,
+  type BridgeDownloadKind,
   type BridgeManifest,
   type BridgeManifestOAuth,
   bridgeManifestSchema,

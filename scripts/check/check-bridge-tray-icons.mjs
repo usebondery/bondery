@@ -1,22 +1,21 @@
 /**
  * Fail when committed tray PNGs drift from the branding logo and badge painter.
  *
- * Regenerates the images in memory and compares them with
- * `apps/bridge/src-tauri/icons/tray`. Run
+ * Regenerates the images in memory and compares them with the tray, overlay and
+ * page image folders. Run
  * `node scripts/pkg/generate-bridge-tray-icons.mjs` and keep the files.
  *
  * Usage: node scripts/check/check-bridge-tray-icons.mjs
  *        (pnpm run check:bridge-tray-icons)
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { renderTrayIcons, TRAY_ICON_DIR } from "../pkg/generate-bridge-tray-icons.mjs";
+import { ICON_DIRS, renderTrayIcons } from "../pkg/generate-bridge-tray-icons.mjs";
 import { createCheck } from "./check-report.mjs";
 
 const repoRoot = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
-const iconDir = join(repoRoot, TRAY_ICON_DIR);
 
 /**
  * File names whose bytes differ between two snapshots.
@@ -50,16 +49,17 @@ function trayIconDrift(before, after) {
 function snapshot() {
   /** @type {Map<string, Buffer>} */
   const files = new Map();
-  let names;
-  try {
-    names = readdirSync(iconDir)
-      .filter((name) => name.endsWith(".png"))
-      .sort((left, right) => left.localeCompare(right));
-  } catch {
-    return files;
-  }
-  for (const name of names) {
-    files.set(`${TRAY_ICON_DIR}/${name}`, readFileSync(join(iconDir, name)));
+  for (const dir of ICON_DIRS) {
+    const iconDir = join(repoRoot, dir);
+    // A folder that does not exist yet is drift: every file in it is missing.
+    if (!existsSync(iconDir)) {
+      continue;
+    }
+    for (const name of readdirSync(iconDir)) {
+      if (name.endsWith(".png")) {
+        files.set(`${dir}/${name}`, readFileSync(join(iconDir, name)));
+      }
+    }
   }
   return files;
 }
@@ -80,10 +80,10 @@ async function main() {
   const drifted = trayIconDrift(before, generated);
   if (drifted.length > 0) {
     check.add(
-      `Review \`${TRAY_ICON_DIR}\` (${drifted.join(", ")}). Run \`node scripts/pkg/generate-bridge-tray-icons.mjs\` and keep the generated files.`,
+      `Review ${drifted.join(", ")}. Run \`node scripts/pkg/generate-bridge-tray-icons.mjs\` and keep the generated files.`,
     );
   }
-  check.ok(`${generated.size} tray PNG(s)`);
+  check.ok(`${generated.size} PNG(s)`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -9,13 +9,17 @@ mod tokens;
 
 #[cfg(all(test, feature = "it"))]
 mod it;
+#[cfg(test)]
+mod sign_out_tests;
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use discovery::{discover, http_origin};
+use tokio::sync::watch;
+
+use discovery::{discover, http_origin, normalise_server_address};
 use keychain::{refresh_key, SecretStore};
 use loopback::{redirect_uri, Callback, Loopback};
 use manifest::ServerManifest;
@@ -25,6 +29,7 @@ use tokens::{exchange_code, revoke_refresh, TokenStore};
 use crate::api::client::ApiClient;
 use crate::api::devices::register_device;
 use crate::error::Error;
+use crate::photo::{HttpPhotoFetch, SeenPhoto};
 use crate::platform::DesktopPlatform;
 use crate::settings::{AccountRecord, Database, SessionWrite};
 #[cfg(test)]
@@ -45,10 +50,14 @@ use crate::sync::state::{
 };
 
 const SIGN_IN_TIMEOUT: Duration = Duration::from_mins(10);
+/// Sign-out must not wait long for a server that does not answer.
+const SIGN_OUT_NOTICE_LIMIT: Duration = Duration::from_secs(5);
 
 pub type OpenBrowser = Arc<dyn Fn(&str) -> Result<(), Error> + Send + Sync>;
 
 pub struct CoreConfig {
+    /// The server of this build. A sign-in without an address goes there.
+    pub default_server: String,
     pub version: String,
     pub platform: Option<DesktopPlatform>,
     pub computer_name: String,
@@ -65,7 +74,7 @@ struct SignInParts<'a> {
     pending: &'a str,
     refresh: &'a str,
     access_token: &'a str,
-    typed_origin: &'a str,
+    webapp_origin: &'a str,
     api_origin: &'a str,
     manifest: &'a ServerManifest,
 }
@@ -80,9 +89,19 @@ struct Profile {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum SignInPhase {
     Idle,
-    Checking { host: String },
-    Waiting { host: String, url: String },
-    Failed { code: String, host: String },
+    Checking {
+        host: String,
+    },
+    Waiting {
+        host: String,
+        url: String,
+        /// The browser did not open. The link still completes the sign-in.
+        browser_failed: bool,
+    },
+    Failed {
+        code: String,
+        host: String,
+    },
 }
 
 pub struct BridgeCore {
@@ -93,12 +112,17 @@ pub struct BridgeCore {
     pub(crate) version: String,
     platform: Option<DesktopPlatform>,
     computer_name: String,
+    default_server: String,
     pub(crate) live: Mutex<LiveFlags>,
     pub(crate) open_browser: OpenBrowser,
     sign_in: tokio::sync::Mutex<()>,
     pub(crate) data_dir: PathBuf,
     phase: Mutex<SignInPhase>,
+    typed_address: Mutex<Option<String>>,
     cancel_sign_in: AtomicBool,
+    changes: watch::Sender<u64>,
+    pub(crate) photo_fetch: HttpPhotoFetch,
+    seen_photo: Mutex<Option<SeenPhoto>>,
     pub(crate) linkedin: Mutex<LinkedInFlow>,
     pub(crate) run: Mutex<crate::sync::linkedin_run::RunBridge>,
 }
@@ -143,17 +167,42 @@ impl BridgeCore {
             version: config.version,
             platform: config.platform,
             computer_name: config.computer_name,
+            default_server: config.default_server,
             live: Mutex::new(LiveFlags::default()),
             open_browser,
             sign_in: tokio::sync::Mutex::new(()),
             data_dir: data_dir.to_path_buf(),
             phase: Mutex::new(SignInPhase::Idle),
+            typed_address: Mutex::new(None),
             cancel_sign_in: AtomicBool::new(false),
+            changes: watch::Sender::new(0),
+            photo_fetch: HttpPhotoFetch::new()?,
+            seen_photo: Mutex::new(None),
             linkedin: Mutex::new(LinkedInFlow::new()),
             run: Mutex::new(crate::sync::linkedin_run::RunBridge::new()),
         };
         core.restore_session()?;
         Ok(core)
+    }
+
+    /// A counter that moves when sign-in, pause, `LinkedIn` state, or a run changes what the
+    /// app shows. The notice ledger does not move it, because a repaint writes the ledger.
+    #[must_use]
+    pub fn changes(&self) -> watch::Receiver<u64> {
+        self.changes.subscribe()
+    }
+
+    pub(crate) fn touch(&self) {
+        self.changes
+            .send_modify(|count| *count = count.wrapping_add(1));
+    }
+
+    pub(crate) fn mark_update_required(&self, required: bool) -> Result<(), Error> {
+        if self.db.account()?.update_required != required {
+            self.db.set_update_required(required)?;
+            self.touch();
+        }
+        Ok(())
     }
 
     /// Project the current tray status.
@@ -162,22 +211,53 @@ impl BridgeCore {
     ///
     /// Returns [`Error`] when the live flags or stored facts cannot be read.
     pub fn status(&self) -> Result<StatusProjection, Error> {
-        let live = self
+        let unreachable = self
+            .live
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .server_unreachable;
+        self.status_with(unreachable)
+    }
+
+    fn status_with(&self, server_unreachable: bool) -> Result<StatusProjection, Error> {
+        let mut live = self
             .live
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .clone();
+        live.server_unreachable = server_unreachable;
         let facts = load_facts(&self.db, &live, now_unix())?;
         Ok(project_status(&facts))
     }
 
-    /// Read the stored account record.
+    /// Read the stored account record. Before the first sign-in the server is this build's.
     ///
     /// # Errors
     ///
     /// Returns [`Error`] when the settings rows cannot be read.
     pub fn account(&self) -> Result<AccountRecord, Error> {
-        self.db.account()
+        let mut account = self.db.account()?;
+        if account.server_address.is_empty() {
+            account.server_address.clone_from(&self.default_server);
+        }
+        Ok(account)
+    }
+
+    /// True when `address`, typed or a host, names the server of this build.
+    pub(crate) fn is_default_server(&self, address: &str) -> bool {
+        let origin = |value: &str| {
+            normalise_server_address(value)
+                .ok()
+                .map(|address| address.origin)
+        };
+        let default = origin(&self.default_server);
+        default.is_some() && origin(address) == default
+    }
+
+    pub(crate) fn seen_photo(&self) -> std::sync::MutexGuard<'_, Option<SeenPhoto>> {
+        self.seen_photo
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
     pub(crate) fn computer_name(&self) -> &str {
@@ -237,6 +317,16 @@ impl BridgeCore {
     }
 
     #[cfg(test)]
+    pub(crate) fn store_refresh_for_test(&self, refresh: &str) {
+        let account = self.db.account().expect("account");
+        let origin = account.api_origin.expect("origin");
+        let user_id = account.user_id.expect("user");
+        self.secrets
+            .set(&refresh_key(&origin, &user_id), refresh)
+            .expect("secret");
+    }
+
+    #[cfg(test)]
     pub fn refresh_token_present(&self) -> bool {
         let Ok(account) = self.db.account() else {
             return false;
@@ -252,7 +342,7 @@ impl BridgeCore {
         }
     }
 
-    /// Sign in to a Bondery server. `address` overrides the stored server when present.
+    /// Sign in to a Bondery server: the one `address` names, or without one this build's.
     ///
     /// # Errors
     ///
@@ -264,16 +354,54 @@ impl BridgeCore {
             .map_err(|_error| Error::SignInInProgress)?;
         let result = self.sign_in_unlocked(address).await;
         self.store_sign_in_result(&result);
+        self.refresh_photos().await;
         result
     }
 
     fn store_sign_in_result(&self, result: &Result<SignedIn, Error>) {
         match result {
-            Ok(_) | Err(Error::Cancelled) => self.set_phase(SignInPhase::Idle),
-            Err(error) => self.set_phase(SignInPhase::Failed {
-                code: error.code().to_owned(),
-                host: error.host().unwrap_or("").to_owned(),
-            }),
+            Ok(_) => {
+                self.set_typed_address(None);
+                self.set_phase(SignInPhase::Idle);
+            }
+            Err(Error::Cancelled) => self.set_phase(SignInPhase::Idle),
+            Err(error) => {
+                // Not every error names a host. The attempt knows which one it was for.
+                let attempted = match self.sign_in_phase() {
+                    SignInPhase::Checking { host } | SignInPhase::Waiting { host, .. } => host,
+                    SignInPhase::Idle | SignInPhase::Failed { .. } => String::new(),
+                };
+                self.set_phase(SignInPhase::Failed {
+                    code: error.code().to_owned(),
+                    host: error.host().map_or(attempted, str::to_owned),
+                });
+            }
+        }
+    }
+
+    /// What the user typed for the current or last failed or cancelled attempt. None means
+    /// the server of this build.
+    pub(crate) fn typed_address(&self) -> Option<String> {
+        self.typed_address
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+    }
+
+    fn set_typed_address(&self, address: Option<String>) {
+        *self
+            .typed_address
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = address;
+    }
+
+    pub(crate) fn set_browser_failed(&self, failed: bool) {
+        let mut phase = self.sign_in_phase();
+        if let SignInPhase::Waiting { browser_failed, .. } = &mut phase {
+            if *browser_failed != failed {
+                *browser_failed = failed;
+                self.set_phase(phase);
+            }
         }
     }
 
@@ -288,18 +416,28 @@ impl BridgeCore {
             .clone()
     }
 
+    #[cfg(test)]
+    pub(crate) fn fail_sign_in_for_test(&self, host: &str) {
+        self.set_phase(SignInPhase::Failed {
+            code: "app_too_old".to_owned(),
+            host: host.to_owned(),
+        });
+    }
+
     fn set_phase(&self, phase: SignInPhase) {
         *self
             .phase
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = phase;
+        self.touch();
     }
 
-    /// Sign out, revoke the refresh token, and clear the local session.
+    /// Sign out, tell the server, and clear the local session. A server that cannot take the
+    /// sign-out gets a revoke of the refresh token instead.
     ///
     /// # Errors
     ///
-    /// Returns [`Error`] when sign-in is running, or the keychain, revoke call, or database write fails.
+    /// Returns [`Error`] when sign-in is running, or the keychain or database write fails.
     pub async fn sign_out(&self) -> Result<(), Error> {
         let _guard = self
             .sign_in
@@ -320,6 +458,7 @@ impl BridgeCore {
             .map_err(|_error| Error::SignInInProgress)?;
         let result = self.sign_in_unlocked(Some(address)).await;
         self.store_sign_in_result(&result);
+        self.refresh_photos().await;
         result
     }
 
@@ -342,7 +481,7 @@ impl BridgeCore {
             .unwrap_or_else(|| "bondery-bridge".to_owned());
         let resource = account.resource.clone().ok_or(Error::InvalidGrant)?;
         let key = refresh_key(&origin, &user_id);
-        match self
+        let refreshed = self
             .tokens
             .refresh(
                 &self.http,
@@ -352,19 +491,20 @@ impl BridgeCore {
                 &client_id,
                 &resource,
             )
-            .await
-        {
-            Err(error) if error.is_app_too_old() => {
-                self.db.set_update_required(true)?;
-                Err(error)
-            }
+            .await;
+        // Success is not reported: a cached token answers without a server call.
+        if let Err(error) = &refreshed {
+            self.note_server_failure(error);
+        }
+        match refreshed {
             Err(Error::InvalidGrant) => {
                 if let Err(error) = self.secrets.delete(&key) {
-                    log::warn!("delete refresh token after invalid grant: {error}");
+                    log::warn!("delete refresh token after invalid grant: {}", error.code());
                 }
                 self.tokens.clear();
                 self.http.set_device_id(None);
-                self.db.set_signed_in(false)?;
+                self.db.expire_session()?;
+                self.touch();
                 Err(Error::InvalidGrant)
             }
             other => other,
@@ -393,7 +533,8 @@ impl BridgeCore {
         {
             self.http.set_device_id(Some(server_id));
         }
-        let status = self.status()?.status_code();
+        // This request reaching the server is what ends `server_unreachable`.
+        let status = self.status_with(false)?.status_code();
         let row = connector_row(&self.db, &origin, &user_id, LINKEDIN)?;
         let account_ref = row
             .as_ref()
@@ -412,13 +553,33 @@ impl BridgeCore {
             return Ok(());
         };
         let url = join_origin(&base, "bridge/devices/current")?;
-        let response = self.http.patch_json_bearer(&url, &request, &token).await?;
-        if response.status != 200 {
-            return Err(Error::ExchangeFailed);
+        match self.send_heartbeat(&url, &request, &token).await {
+            Ok(body) => {
+                self.note_server_answered();
+                self.apply_heartbeat(&body);
+                self.refresh_photos().await;
+                Ok(())
+            }
+            Err(error) => {
+                self.note_server_failure(&error);
+                Err(error)
+            }
         }
-        let _: BridgeHeartbeatResponse = serde_json::from_str(&response.body)?;
-        self.apply_heartbeat(&response.body);
-        Ok(())
+    }
+
+    async fn send_heartbeat(
+        &self,
+        url: &str,
+        request: &BridgeHeartbeatRequest,
+        token: &str,
+    ) -> Result<String, Error> {
+        let response = self.http.patch_json_bearer(url, request, token).await?;
+        if response.status != 200
+            || serde_json::from_str::<BridgeHeartbeatResponse>(&response.body).is_err()
+        {
+            return Err(response.rejection(url));
+        }
+        Ok(response.body)
     }
 
     #[cfg(all(test, feature = "it"))]
@@ -428,9 +589,26 @@ impl BridgeCore {
 
     async fn sign_in_unlocked(&self, address: Option<&str>) -> Result<SignedIn, Error> {
         let (found, platform) = self.begin_sign_in(address).await?;
+        self.finish_discovered(&found, platform)
+            .await
+            .map_err(|error| {
+                // The download lives on the webapp, not on the API that refused this version.
+                if error.is_app_too_old() {
+                    Error::AppTooOld { host: found.host }
+                } else {
+                    error
+                }
+            })
+    }
+
+    async fn finish_discovered(
+        &self,
+        found: &discovery::Discovered,
+        platform: DesktopPlatform,
+    ) -> Result<SignedIn, Error> {
         let api_origin = http_origin(&found.manifest.api_base_url)?;
-        let issued = self.authorize_and_exchange(&found).await?;
-        self.complete_sign_in(&found, &api_origin, issued, platform)
+        let issued = self.authorize_and_exchange(found).await?;
+        self.complete_sign_in(found, &api_origin, issued, platform)
             .await
     }
 
@@ -439,24 +617,24 @@ impl BridgeCore {
         address: Option<&str>,
     ) -> Result<(discovery::Discovered, DesktopPlatform), Error> {
         self.cancel_sign_in.store(false, Ordering::SeqCst);
-        let account = self.db.account()?;
-        let typed = address.map_or_else(|| account.server_address.clone(), str::to_owned);
+        self.set_typed_address(address.map(str::to_owned));
+        let typed = address.unwrap_or(&self.default_server);
         let checking_host = crate::error::host_of(&if typed.contains("://") {
-            typed.clone()
+            typed.to_owned()
         } else {
             format!("https://{typed}")
         });
         self.set_phase(SignInPhase::Checking {
             host: checking_host,
         });
-        let found = match discover(&self.http, &typed, &self.version).await {
+        let found = match discover(&self.http, typed, &self.version).await {
             Err(error) if error.is_app_too_old() => {
-                self.db.set_update_required(true)?;
+                self.mark_update_required(true)?;
                 return Err(error);
             }
             other => other?,
         };
-        self.db.set_update_required(false)?;
+        self.mark_update_required(false)?;
         let platform = self.platform.ok_or(Error::UnsupportedPlatform)?;
         if self.db.account()?.signed_in {
             self.sign_out_unlocked().await?;
@@ -488,10 +666,10 @@ impl BridgeCore {
         self.set_phase(SignInPhase::Waiting {
             host: found.host.clone(),
             url: url.clone(),
+            browser_failed: false,
         });
         tokio::task::yield_now().await;
-        let callback =
-            await_callback(&self.open_browser, url, &mut loopback, &self.cancel_sign_in).await?;
+        let callback = self.await_callback(url, &mut loopback).await?;
         let code = match callback {
             Callback::Code(code) => code,
             Callback::Denied => return Err(Error::Denied),
@@ -507,6 +685,37 @@ impl BridgeCore {
             &manifest.api_base_url,
         )
         .await
+    }
+
+    /// Open the browser and wait for the callback. A browser that does not open does not
+    /// end the wait: the user can copy the link.
+    async fn await_callback(
+        &self,
+        url: String,
+        loopback: &mut Loopback,
+    ) -> Result<Callback, Error> {
+        let open_browser = Arc::clone(&self.open_browser);
+        let mut browser = tokio::task::spawn_blocking(move || open_browser(&url));
+        let pending = loopback.wait(SIGN_IN_TIMEOUT);
+        tokio::pin!(pending);
+        let cancelled = wait_cancel(&self.cancel_sign_in);
+        tokio::pin!(cancelled);
+        tokio::select! {
+            biased;
+            () = &mut cancelled => return Err(Error::Cancelled),
+            callback = &mut pending => return callback,
+            opened = &mut browser => {
+                if !matches!(opened, Ok(Ok(()))) {
+                    log::warn!("sign-in: the browser did not open");
+                    self.set_browser_failed(true);
+                }
+            }
+        }
+        tokio::select! {
+            biased;
+            () = &mut cancelled => Err(Error::Cancelled),
+            callback = &mut pending => callback,
+        }
     }
 
     async fn complete_sign_in(
@@ -530,7 +739,7 @@ impl BridgeCore {
             pending: &pending,
             refresh: &refresh,
             access_token: &issued.access_token,
-            typed_origin: &found.typed_origin,
+            webapp_origin: &found.webapp_origin,
             api_origin,
             manifest,
         };
@@ -626,7 +835,7 @@ impl BridgeCore {
             .await;
             self.db.set_update_required(true)?;
             return Err(Error::AppTooOld {
-                host: crate::error::host_of(&parts.manifest.api_base_url),
+                host: crate::error::host_of(parts.webapp_origin),
             });
         };
         let profile = Profile {
@@ -672,7 +881,7 @@ impl BridgeCore {
             display_name: profile.display_name.clone(),
             email: profile.email.clone(),
             picture: profile.picture.clone(),
-            server_address: parts.typed_origin.to_owned(),
+            server_address: parts.webapp_origin.to_owned(),
             api_origin: parts.api_origin.to_owned(),
             supports_sync: parts.manifest.linkedin_connection_sync,
             token_endpoint: parts.manifest.token_endpoint.clone(),
@@ -682,6 +891,8 @@ impl BridgeCore {
             issuer: parts.manifest.issuer.clone(),
         })?;
         self.db.set_update_required(update_required)?;
+        self.set_server_unreachable(false);
+        self.touch();
         Ok(())
     }
 
@@ -695,33 +906,68 @@ impl BridgeCore {
             self.db.set_signed_in(false)?;
             self.tokens.clear();
             self.http.set_device_id(None);
+            self.touch();
             return Ok(());
         };
         let key = refresh_key(&origin, &user_id);
-        if let Some(refresh) = self.secrets.get(&key)? {
+        // First, because it can rotate the refresh token that the revoke below would need.
+        let told = self
+            .tell_server_signed_out(account.resource.as_deref())
+            .await;
+        if let Some(refresh) = self.secrets.get(&key)?.filter(|_| !told) {
             if let (Some(endpoint), Some(client_id)) = (
                 account.revocation_endpoint.as_deref(),
                 account.client_id.as_deref(),
             ) {
-                revoke_refresh(&self.http, endpoint, client_id, &refresh).await?;
+                // A server that cannot be reached must not keep the user signed in. The only
+                // copy of the token is deleted below, so nothing on this computer can use it.
+                if let Err(error) = revoke_refresh(&self.http, endpoint, client_id, &refresh).await
+                {
+                    log::warn!("revoke refresh token at sign-out: {}", error.code());
+                }
             }
         }
         self.secrets.delete(&key)?;
         self.tokens.clear();
         self.http.set_device_id(None);
         self.db.set_signed_in(false)?;
+        self.set_server_unreachable(false);
+        self.touch();
         Ok(())
+    }
+
+    /// True when the server marked this computer signed out and ended its token family.
+    async fn tell_server_signed_out(&self, api_base_url: Option<&str>) -> bool {
+        let Some(base) = api_base_url else {
+            return false;
+        };
+        let told = tokio::time::timeout(SIGN_OUT_NOTICE_LIMIT, async {
+            let token = self.refresh_access_token().await?;
+            crate::api::runs::sign_out_current_device(&self.http, base, &token).await
+        })
+        .await;
+        match told {
+            Ok(Ok(())) => true,
+            Ok(Err(error)) => {
+                log::warn!("server sign-out: {}", error.code());
+                false
+            }
+            Err(_elapsed) => {
+                log::warn!("server sign-out: timeout");
+                false
+            }
+        }
     }
 
     async fn rollback(&self, endpoint: &str, client_id: &str, keys: &[&str], refresh: &str) {
         if !endpoint.is_empty() && !refresh.is_empty() {
             if let Err(error) = revoke_refresh(&self.http, endpoint, client_id, refresh).await {
-                log::warn!("revoke refresh token during rollback: {error}");
+                log::warn!("revoke refresh token during rollback: {}", error.code());
             }
         }
         for key in keys {
             if let Err(error) = self.secrets.delete(key) {
-                log::warn!("delete secret {key} during rollback: {error}");
+                log::warn!("delete secret during rollback: {}", error.code());
             }
         }
         self.tokens.clear();
@@ -738,7 +984,7 @@ impl BridgeCore {
         };
         match self.secrets.get(&refresh_key(&origin, &user_id)) {
             Ok(None) => {
-                self.db.set_signed_in(false)?;
+                self.db.expire_session()?;
                 Ok(())
             }
             Ok(Some(_)) => {
@@ -751,37 +997,6 @@ impl BridgeCore {
             }
             Err(Error::KeychainUnavailable) => Ok(()),
             Err(error) => Err(error),
-        }
-    }
-}
-
-async fn await_callback(
-    open_browser: &OpenBrowser,
-    url: String,
-    loopback: &mut Loopback,
-    cancel: &AtomicBool,
-) -> Result<Callback, Error> {
-    let open_browser = Arc::clone(open_browser);
-    let mut browser = tokio::task::spawn_blocking(move || open_browser(&url));
-    let pending = loopback.wait(SIGN_IN_TIMEOUT);
-    tokio::pin!(pending);
-    let cancelled = wait_cancel(cancel);
-    tokio::pin!(cancelled);
-    tokio::select! {
-        biased;
-        () = &mut cancelled => Err(Error::Cancelled),
-        opened = &mut browser => {
-            opened.map_err(|_error| Error::Browser)??;
-            tokio::select! {
-                biased;
-                () = &mut cancelled => Err(Error::Cancelled),
-                callback = &mut pending => callback,
-            }
-        }
-        callback = &mut pending => {
-            let opened = browser.await.map_err(|_error| Error::Browser)?;
-            opened?;
-            callback
         }
     }
 }
@@ -950,7 +1165,7 @@ mod tests {
         let right = account_server("user-right").await;
         let secrets = Arc::new(MemorySecretStore::new());
         let dir = std::env::temp_dir().join(format!("bridge-account-{}", uuid::Uuid::now_v7()));
-        let core = open_account_core(&dir, Arc::clone(&secrets));
+        let core = open_account_core(&dir, Arc::clone(&secrets), "https://app.example.test");
 
         let signed = core.sign_in(Some(&left)).await.expect("sign in");
         assert_signed_in_without_sqlite_secret(&core, &secrets, &dir, &signed);
@@ -964,11 +1179,16 @@ mod tests {
         }
     }
 
-    fn open_account_core(dir: &Path, secrets: Arc<MemorySecretStore>) -> BridgeCore {
+    fn open_account_core(
+        dir: &Path,
+        secrets: Arc<MemorySecretStore>,
+        default_server: &str,
+    ) -> BridgeCore {
         let opener: OpenBrowser = Arc::new(complete_loopback);
         BridgeCore::open_with(
             dir,
             CoreConfig {
+                default_server: default_server.to_owned(),
                 version: "0.1.0".to_owned(),
                 platform: Some(DesktopPlatform::Macos),
                 computer_name: "Studio".to_owned(),
@@ -1071,6 +1291,7 @@ mod tests {
         let core = BridgeCore::open_with(
             &dir,
             CoreConfig {
+                default_server: "https://app.example.test".to_owned(),
                 version: "0.1.0".to_owned(),
                 platform: None,
                 computer_name: "Studio".to_owned(),
@@ -1141,13 +1362,18 @@ mod tests {
     }
 
     async fn account_server(sub: &'static str) -> String {
+        account_server_of(sub, None).await
+    }
+
+    /// An API whose manifest names `webapp`, or itself without one.
+    async fn account_server_of(sub: &'static str, webapp: Option<String>) -> String {
         spawn(move |path, raw| {
             let origin = format!("http://{}", host_header(raw));
             if path.starts_with("/.well-known/bondery") || path.starts_with("/bridge/manifest") {
                 return TestReply {
                     status: 200,
                     location: None,
-                    body: manifest_body(&origin),
+                    body: manifest_body(&origin, webapp.as_deref().unwrap_or(&origin)),
                 };
             }
             if path.contains("openid-configuration") {
@@ -1199,6 +1425,122 @@ mod tests {
         .await
     }
 
+    /// A website or webapp host: it only points at the manifest of the API.
+    async fn pointer_server(api: Arc<std::sync::OnceLock<String>>) -> String {
+        spawn(move |_path, _raw| TestReply {
+            status: 308,
+            location: api.get().map(|api| format!("{api}/bridge/manifest")),
+            body: String::new(),
+        })
+        .await
+    }
+
+    #[tokio::test]
+    async fn a_copied_link_completes_the_sign_in_when_the_browser_does_not_open() {
+        let server = account_server("user-copy").await;
+        let dir = std::env::temp_dir().join(format!("bridge-browser-{}", uuid::Uuid::now_v7()));
+        let link = Arc::new(Mutex::new(String::new()));
+        let seen = Arc::clone(&link);
+        let opener: OpenBrowser = Arc::new(move |url: &str| {
+            url.clone_into(&mut seen.lock().expect("link"));
+            Err(Error::Browser)
+        });
+        let core = BridgeCore::open_with(
+            &dir,
+            CoreConfig {
+                default_server: server.clone(),
+                version: "0.1.0".to_owned(),
+                platform: Some(DesktopPlatform::Macos),
+                computer_name: "Studio".to_owned(),
+            },
+            Arc::new(MemorySecretStore::new()),
+            opener,
+        )
+        .expect("open");
+
+        let paste = async {
+            loop {
+                let state = core.welcome_state().expect("welcome");
+                if state.error_code.is_some() {
+                    break state;
+                }
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        };
+        let (signed, waiting) = tokio::join!(core.sign_in(None), async {
+            let waiting = paste.await;
+            core.open_sign_in_url().expect_err("still no browser");
+            let url = link.lock().expect("link").clone();
+            tokio::task::spawn_blocking(move || complete_loopback(&url))
+                .await
+                .expect("join")
+                .expect("callback");
+            waiting
+        });
+        assert_eq!(waiting.phase, "waiting");
+        assert_eq!(waiting.error_code.as_deref(), Some("browser"));
+        assert!(waiting.sign_in_url.is_some());
+        assert_eq!(waiting.typed_address, None);
+        assert_eq!(signed.expect("signed in").user_id, "user-copy");
+        if let Err(error) = std::fs::remove_dir_all(dir) {
+            log::warn!("remove temp browser dir: {error}");
+        }
+    }
+
+    #[tokio::test]
+    async fn the_typed_address_stays_until_a_sign_in_succeeds() {
+        let server = account_server("user-typed").await;
+        let dir = std::env::temp_dir().join(format!("bridge-typed-{}", uuid::Uuid::now_v7()));
+        let core = open_account_core(&dir, Arc::new(MemorySecretStore::new()), &server);
+        let typed = || core.welcome_state().expect("welcome").typed_address;
+
+        core.sign_in(Some("http://example.com"))
+            .await
+            .expect_err("http");
+        assert_eq!(typed().as_deref(), Some("http://example.com"));
+        core.sign_in(Some(&server)).await.expect("sign in");
+        assert_eq!(typed(), None);
+        if let Err(error) = std::fs::remove_dir_all(dir) {
+            log::warn!("remove temp typed dir: {error}");
+        }
+    }
+
+    #[tokio::test]
+    async fn every_address_of_the_default_server_is_stored_as_its_webapp() {
+        let api_cell = Arc::new(std::sync::OnceLock::new());
+        let website = pointer_server(Arc::clone(&api_cell)).await;
+        let webapp = pointer_server(Arc::clone(&api_cell)).await;
+        let api = account_server_of("user-default", Some(webapp.clone())).await;
+        api_cell.set(api.clone()).expect("api origin");
+        let own = account_server("user-own").await;
+        let dir = std::env::temp_dir().join(format!("bridge-flows-{}", uuid::Uuid::now_v7()));
+        let core = open_account_core(&dir, Arc::new(MemorySecretStore::new()), &webapp);
+
+        for typed in [&website, &webapp, &api] {
+            core.sign_in(Some(typed)).await.expect("sign in");
+            assert_eq!(core.account().expect("account").server_address, webapp);
+            assert!(core.welcome_state().expect("welcome").default_server);
+            core.sign_out().await.expect("sign out");
+        }
+
+        core.sign_in(Some(&own)).await.expect("own server");
+        core.sign_out().await.expect("sign out");
+        let remembered = core.welcome_state().expect("welcome");
+        assert_eq!(remembered.server_address, own);
+        assert!(!remembered.default_server);
+
+        let back = core.sign_in(None).await.expect("default");
+        assert_eq!(back.user_id, "user-default");
+        assert_eq!(core.account().expect("account").server_address, webapp);
+
+        let empty = core.sign_in(Some("  ")).await.expect_err("empty");
+        assert!(matches!(empty, Error::NotBondery { .. }));
+        assert!(core.account().expect("account").signed_in);
+        if let Err(error) = std::fs::remove_dir_all(dir) {
+            log::warn!("remove temp flows dir: {error}");
+        }
+    }
+
     fn host_header(raw: &str) -> String {
         raw.lines()
             .find(|line| line.to_ascii_lowercase().starts_with("host:"))
@@ -1208,11 +1550,12 @@ mod tests {
             .to_owned()
     }
 
-    fn manifest_body(origin: &str) -> String {
+    fn manifest_body(origin: &str, webapp: &str) -> String {
         let mut body: serde_json::Value =
             serde_json::from_str(include_str!("../../fixtures/bridge-manifest.json"))
                 .expect("fixture");
         body["apiBaseUrl"] = serde_json::json!(origin);
+        body["webappUrl"] = serde_json::json!(webapp);
         body["oauth"]["authorizationEndpoint"] =
             serde_json::json!(format!("{origin}/auth/oauth2/authorize"));
         body["oauth"]["tokenEndpoint"] = serde_json::json!(format!("{origin}/auth/oauth2/token"));

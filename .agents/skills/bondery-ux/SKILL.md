@@ -39,6 +39,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 
 - All user-visible strings go through `packages/translations` — no hardcoded literals
 - API error notifications use `getUserFacingError` — never server `message`
+- The result of an action is a toast. An alert is for a state that stays true, a field error is for a value the user must change — see [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)
 - Paginated lists use server `pagination.hasMore`. A shell table loads the next page with the shell sentinel — see [lists-and-selection.md](references/common/lists-and-selection.md)
 - A link that opens in a new tab uses `ExternalLink` (another site) or `AnchorLink`, `ButtonLink`, `ActionIconLink` (a Bondery page). `ExternalLink` takes `newTabLabel` from `common` `a11y.opensInNewTab`. Biome rule `use-external-link` rejects a hand-written `target="_blank"` — see [links.md](references/common/links.md)
 - A webapp calendar day is local `YYYY-MM-DD` from `@bondery/helpers/date`. Biome plugin `use-local-calendar-date` rejects `toISOString().slice(0, 10)` and `valueFormat={dateInputValueFormat()}` — see [date-inputs.md](references/desktop/date-inputs.md)
@@ -63,6 +64,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | UX writing voice                                | [references/common/ux-writing.md](references/common/ux-writing.md)                                                               |
 | API error display                               | [references/common/api-errors-display.md](references/common/api-errors-display.md)                                               |
 | Agent / MCP tool errors, docs link, bug reports | [references/common/agent-interfaces.md](references/common/agent-interfaces.md)                                                   |
+| Toast, alert, or field error; success feedback  | [references/common/feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)                               |
 | Avatars                                         | [references/common/avatars.md](references/common/avatars.md)                                                                     |
 | Links that open in a new tab                    | [references/common/links.md](references/common/links.md)                                                                         |
 | Web modals / command palette                    | [references/desktop/modals.md](references/desktop/modals.md), [global-find.md](references/desktop/global-find.md)                |
@@ -87,6 +89,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] New API error code has a `/docs/api/errors/{code}` page with an imperative recovery step
 - [ ] Agent-facing tool failures return WHAT, WHY, HOW, and `doc_url` — not a plain string
 - [ ] Empty, loading, and error states handled (not just happy path)
+- [ ] A failed action shows a toast, not an alert in the page, and its retry control stays on the page — see [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)
 - [ ] Platform-appropriate pattern (Expo sheet vs web modal; webapp phone uses [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md), not Expo tabs)
 - [ ] A shell `DataTable` list uses the shell sentinel and server `pagination.hasMore`. Do not render a Load more button in `DataTable`. Do not derive the next page from the client page size.
 - [ ] Keyboard shortcuts use `Kbd` + `parseShortcutKeys` from `@bondery/mantine-next`

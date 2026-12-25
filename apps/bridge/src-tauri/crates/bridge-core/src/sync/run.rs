@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::Error;
 use crate::settings::Database;
-use crate::sync::budget::{enrich_allowance, import_batches};
+use crate::sync::budget::{enrich_allowance, import_batches, MAX_ENRICH_FAILURES_IN_ROW};
 use crate::sync::scheduler::should_resume;
 use crate::sync::state::{
     connector_row, insert_sync_run, open_sync_run, update_sync_run, upsert_connector, SyncRunRow,
@@ -95,10 +95,30 @@ pub trait SyncConnector: Send + Sync {
     fn enrich(&self, handle: &str) -> impl std::future::Future<Output = EnrichOutcome> + Send;
 }
 
+/// Why the Bridge asks the server for a run.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RunTrigger {
+    Schedule,
+    CatchUp,
+    Manual,
+}
+
+impl RunTrigger {
+    /// The wire value of the lease request.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Schedule => "schedule",
+            Self::CatchUp => "catch_up",
+            Self::Manual => "manual",
+        }
+    }
+}
+
 pub trait RunApi: Send + Sync {
     fn lease(
         &self,
-        trigger: &str,
+        trigger: RunTrigger,
     ) -> impl std::future::Future<Output = Result<Lease, Error>> + Send;
     fn import_batch(
         &self,
@@ -110,6 +130,16 @@ pub trait RunApi: Send + Sync {
         run_id: &str,
         handle: &str,
         enrichment: &serde_json::Value,
+    ) -> impl std::future::Future<Output = Result<(), Error>> + Send;
+    /// Handles of earlier imports the server still wants details for.
+    fn enrichment_candidates(
+        &self,
+        run_id: &str,
+    ) -> impl std::future::Future<Output = Result<Vec<String>, Error>> + Send;
+    fn enrichment_failed(
+        &self,
+        run_id: &str,
+        handle: &str,
     ) -> impl std::future::Future<Output = Result<(), Error>> + Send;
     fn finish(
         &self,
@@ -139,7 +169,7 @@ pub struct RunRequest<'a> {
     pub db: &'a Database,
     pub api_origin: &'a str,
     pub user_id: &'a str,
-    pub trigger: &'a str,
+    pub trigger: RunTrigger,
     pub now: i64,
     pub local_day: &'a str,
     pub signed_in: bool,
@@ -174,6 +204,13 @@ struct Cursor {
     watermark_ms: Option<i64>,
     recent_urns: Vec<String>,
     stop_reason: String,
+    #[serde(default)]
+    failed: Vec<String>,
+    /// The server was asked for older people to fill in. A run asks once.
+    #[serde(default)]
+    backfill_loaded: bool,
+    #[serde(default)]
+    failed_in_row: u32,
 }
 
 /// Run one sync. Pause and a failed preflight make no API or connector calls after the check.
@@ -402,42 +439,49 @@ where
     A: RunApi,
     P: Pacer,
 {
-    let mut sent = u32::try_from(cursor.enriched.len()).unwrap_or(0);
-    let today = enrich_today(request)?;
-    while enrich_allowance(today.saturating_add(sent), sent) > 0 {
+    // Every attempt opens a profile page, so failures are paced and capped too.
+    let mut sent = u32::try_from(cursor.enriched.len() + cursor.failed.len()).unwrap_or(u32::MAX);
+    let mut today = enrich_today(request)?;
+    // Many failures in a row point at the page or the server, not at these people.
+    while enrich_allowance(today, sent) > 0 && cursor.failed_in_row < MAX_ENRICH_FAILURES_IN_ROW {
         let Some(handle) = cursor.pending_enrich.first().cloned() else {
-            break;
+            if cursor.backfill_loaded {
+                break;
+            }
+            load_backfill(request, api, row, cursor).await?;
+            continue;
         };
         if sent > 0 {
             pacer.wait_enrich().await;
         }
-        match connector.enrich(&handle).await {
+        let outcome = connector.enrich(&handle).await;
+        sent = sent.saturating_add(1);
+        today = today.saturating_add(1);
+        store_enrich_count(request, today)?;
+        match outcome {
             EnrichOutcome::Ok(payload) => {
-                if let Err(error) = api.enrich_one(&row.id, &handle, &payload).await {
-                    if error.is_throttled() {
-                        mark_throttled(request)?;
-                        finish_local(request, api, row, "throttled", Some("throttled")).await?;
-                        return Ok(done_counts("throttled", row));
+                match send_enrichment(api, &row.id, &handle, &payload).await? {
+                    Sent::Stored => {
+                        cursor.pending_enrich.remove(0);
+                        cursor.enriched.push(handle);
+                        cursor.failed_in_row = 0;
+                        row.enriched = i64::try_from(cursor.enriched.len()).unwrap_or(0);
+                        persist_cursor(request.db, row, cursor)?;
                     }
-                    return Err(error);
+                    Sent::Rejected => record_failure(request, row, cursor, handle)?,
+                    Sent::Throttled => return stop_throttled(request, api, row).await,
                 }
-                cursor.pending_enrich.remove(0);
-                cursor.enriched.push(handle);
-                sent = sent.saturating_add(1);
-                row.enriched = i64::try_from(cursor.enriched.len()).unwrap_or(0);
-                persist_cursor(request.db, row, cursor)?;
-                store_enrich_count(request, today.saturating_add(sent))?;
             }
             EnrichOutcome::Failed => {
-                cursor.pending_enrich.remove(0);
-                row.failed = row.failed.saturating_add(1);
-                persist_cursor(request.db, row, cursor)?;
+                record_failure(request, row, cursor, handle.clone())?;
+                if let Err(error) = api.enrichment_failed(&row.id, &handle).await {
+                    if error.is_throttled() {
+                        return stop_throttled(request, api, row).await;
+                    }
+                    log::warn!("report failed enrichment: {}", error.code());
+                }
             }
-            EnrichOutcome::Throttled => {
-                mark_throttled(request)?;
-                finish_local(request, api, row, "throttled", Some("throttled")).await?;
-                return Ok(done_counts("throttled", row));
-            }
+            EnrichOutcome::Throttled => return stop_throttled(request, api, row).await,
             EnrichOutcome::AuthRequired => {
                 set_session(request, "auth_required")?;
                 finish_local(request, api, row, "auth_required", Some("auth_required")).await?;
@@ -454,6 +498,92 @@ where
     let status = if row.failed > 0 { "partial" } else { "ok" };
     finish_local(request, api, row, status, None).await?;
     Ok(done_counts(status, row))
+}
+
+/// What the server did with one profile.
+enum Sent {
+    Stored,
+    /// The server refused this profile and recorded the failure.
+    Rejected,
+    Throttled,
+}
+
+/// Send one profile. A server that refuses it but takes the failure report is up, so the
+/// profile is the problem. Without the report the person stays pending for the next run.
+async fn send_enrichment<A>(
+    api: &A,
+    run_id: &str,
+    handle: &str,
+    payload: &serde_json::Value,
+) -> Result<Sent, Error>
+where
+    A: RunApi,
+{
+    let Err(error) = api.enrich_one(run_id, handle, payload).await else {
+        return Ok(Sent::Stored);
+    };
+    if error.is_throttled() {
+        return Ok(Sent::Throttled);
+    }
+    match api.enrichment_failed(run_id, handle).await {
+        Ok(()) => Ok(Sent::Rejected),
+        Err(report) if report.is_throttled() => Ok(Sent::Throttled),
+        Err(_report) => Err(error),
+    }
+}
+
+/// Take the first pending person off the queue as failed.
+fn record_failure(
+    request: &RunRequest<'_>,
+    row: &mut SyncRunRow,
+    cursor: &mut Cursor,
+    handle: String,
+) -> Result<(), Error> {
+    cursor.pending_enrich.remove(0);
+    cursor.failed.push(handle);
+    cursor.failed_in_row = cursor.failed_in_row.saturating_add(1);
+    row.failed = row.failed.saturating_add(1);
+    persist_cursor(request.db, row, cursor)
+}
+
+/// Queue the older people the server names. A failed request leaves the run as it is.
+async fn load_backfill<A>(
+    request: &RunRequest<'_>,
+    api: &A,
+    row: &mut SyncRunRow,
+    cursor: &mut Cursor,
+) -> Result<(), Error>
+where
+    A: RunApi,
+{
+    match api.enrichment_candidates(&row.id).await {
+        Ok(handles) => {
+            for handle in handles {
+                let known = [&cursor.enriched, &cursor.failed, &cursor.pending_enrich]
+                    .iter()
+                    .any(|list| list.contains(&handle));
+                if !known {
+                    cursor.pending_enrich.push(handle);
+                }
+            }
+        }
+        Err(error) => log::warn!("enrichment candidates: {}", error.code()),
+    }
+    cursor.backfill_loaded = true;
+    persist_cursor(request.db, row, cursor)
+}
+
+async fn stop_throttled<A>(
+    request: &RunRequest<'_>,
+    api: &A,
+    row: &mut SyncRunRow,
+) -> Result<RunOutcome, Error>
+where
+    A: RunApi,
+{
+    mark_throttled(request)?;
+    finish_local(request, api, row, "throttled", Some("throttled")).await?;
+    Ok(done_counts("throttled", row))
 }
 
 async fn finish_local<A>(
@@ -496,6 +626,9 @@ fn write_success(request: &RunRequest<'_>, cursor: &Cursor) -> Result<(), Error>
     request
         .db
         .set("sync.added_count", &cursor.imported.to_string())?;
+    request
+        .db
+        .set("sync.enriched_count", &cursor.enriched.len().to_string())?;
     Ok(())
 }
 
@@ -516,6 +649,9 @@ fn load_cursor(row: &SyncRunRow) -> Result<Cursor, Error> {
             watermark_ms: None,
             recent_urns: Vec::new(),
             stop_reason: String::new(),
+            failed: Vec::new(),
+            backfill_loaded: false,
+            failed_in_row: 0,
         }),
     }
 }
@@ -529,7 +665,7 @@ fn new_run_row(request: &RunRequest<'_>, run_id: &str) -> Result<SyncRunRow, Err
         user_id: request.user_id.to_owned(),
         connector: LINKEDIN.to_owned(),
         account_ref,
-        trigger: request.trigger.to_owned(),
+        trigger: request.trigger.as_str().to_owned(),
         status: "running".to_owned(),
         started_at: request.now.to_string(),
         finished_at: None,

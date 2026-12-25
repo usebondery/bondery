@@ -36,14 +36,15 @@ Code namespace is `bridge`. User-facing webapp word is **Sync**. `/sync` is the 
 
 1. **Rust core owns secrets and every Bondery API call.** Refresh token lives in the OS keychain (`com.usebondery.bridge`). SQLite stores no secrets.
 2. **LinkedIn webview runs only the injected bundle.** It talks to Rust through `connector_reply`. Rust validates every reply against the generated schema. The webview never sees Bondery tokens.
-3. **UI webviews call typed Tauri commands only.** They make no network calls. Capability `ui.json` lists those commands. Capability `linkedin-bridge.json` allows only `connector_reply` on `https://www.linkedin.com/*`.
+3. **UI webviews call typed Tauri commands only.** They make no network calls. Capability `ui.json` lists the main window commands, `tray.json` the popup commands. `linkedin-bridge.json` allows only `connector_reply` on `https://www.linkedin.com/*`.
 4. **`bridge-core` has no Tauri dependency.** Keep logic and unit tests there. `cargo test -p bridge-core` must run without WebKitGTK.
 5. **Contracts live once in Zod** (`@bondery/schemas/bridge`). Export JSON Schema. Generate Rust with `typify`. Do not hand-write those structs.
 6. **Strict clippy.** Silence a lint only with `#[expect(clippy::name, reason = "...")]` on the smallest item. Do not use `#[allow(...)]`. Thresholds live in `apps/bridge/src-tauri/clippy.toml`.
 7. **v1 is unsigned and has no updater.** `createUpdaterArtifacts` stays false. Do not create, export, or commit signing keys.
 8. **Uninstall and Remove all data delete everything** the Bridge stored: server device, token family, keychain, SQLite, LinkedIn webview store, autostart. People already imported stay in Bondery.
 9. **NSIS pre-uninstall cleanup is skipped in update mode.** `$UpdateMode = 1` must keep sign-in, LinkedIn, and local data.
-10. **Budgets are constants, not settings.** Discovery stops at the watermark or after 3 pages. At most 200 imports per run. At most 25 enrichments per run and 70 per day. Enrich gap 20–45 s. Stop on HTTP 429/999, checkpoint, or authwall.
+10. **Budgets are constants, not settings.** Discovery stops at the watermark or after 3 pages. At most 200 imports per run. At most 25 enrichments per run and 70 per day. Enrich gap 20–45 s. Failed profiles count against the caps. After 3 failures in a row (`MAX_ENRICH_FAILURES_IN_ROW`) the run opens no more profiles and finishes as `partial`. Stop on HTTP 429/999, checkpoint, or authwall.
+11. **A background run never replaces what the user wrote** in name, headline, location, timezone, or photo. It fills empty fields only, for new and existing people. Work history, education, and the LinkedIn bio are refreshed from LinkedIn. Manual Enrich in the webapp is unchanged.
 
 ## Decision tree
 
@@ -63,15 +64,21 @@ Full index: [references/README.md](references/README.md).
 ## Gotchas
 
 - `/sync` is mobile. Bridge routes are `/bridge/*` and `/me/bridge/*`.
-- Default server is `https://usebondery.com`. Discovery is `/.well-known/bondery` → `/bridge/manifest`.
+- The default server is baked in by the shell `build.rs` from `BONDERY_PUBLIC_WEBAPP_URL` (`CoreConfig.default_server`). Do not write a public host into product code.
+- Discovery is `/.well-known/bondery` → `/bridge/manifest`. The app remembers the manifest `webappUrl`, not the typed address.
 - OAuth client id is the constant `bondery-bridge`. There is no env var.
 - `GET /bridge/manifest` `downloads` is empty in v1. The webapp then says the app isn't available to download yet.
 - WSL2 `tauri dev` builds a Linux binary. Linux is not a v1 target. Run the app on macOS or Windows.
 - When `pkg-config` cannot see `webkit2gtk-4.1`, clippy runs on `bridge-core` only.
+- Signed out, or after the server ended the session, the main window shows only Welcome (`allowed_view` in `launch.rs`; the page moves through `navigate_main`), and the tray menu is Sign in and Quit.
 - Pause is the only user stop control. Sync now appears only when `nextAllowedAt` has passed.
 - The tray icon is the colour Bondery logo with a top-right status badge. Hover text is `Bondery Bridge: {state}`. Do not draw a monochrome or edited logo. `pnpm run check:bridge-tray-icons` fails when the committed PNGs drift.
 - Baseline after LinkedIn connect: one discovery request, no lease, no import, status `watching`.
-- A second run with nothing new makes one discovery request.
+- A second run with nothing new makes one discovery request, then asks once for enrichment candidates.
+- Candidates are the user's people with a LinkedIn handle and no LinkedIn details. A profile with no history can be read again after about 90 days, so do not promise one read per person.
+- Closing the main window hides it. Only Quit ends the process. Windows sends one `Notice.StillRunning` notice on the first close.
+- Windows opens a webview popup from the tray (`tray` window). macOS uses a native menu. `bridge-core/src/shell/menu.rs` is the only source of rows.
+- Photos are fetched by the core and stored as `data:` URLs. Webviews load no remote image, so do not change the CSP.
 - Code namespace `bridge`. Do not put Bridge tables or routes under `sync`.
 - On macOS, a release build outside `/Applications` or `~/Applications` shows Move to Applications before sign-in. Do not copy the bundle, call `xattr`, or change quarantine. Debug builds skip the check. Do not install autostart until the bundle is in Applications.
 - Desktop `permission_state()` always returns granted. Do not show a "notifications are off" warning from that API. The attention switch is `notifications.attention` and `general.notifications`. Turning it on sends one test notice.

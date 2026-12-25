@@ -10,6 +10,7 @@ import {
 import type { LinkedInConnectionItem, LinkedInEnrichment } from "#bridge/linkedin.js";
 import {
   LINKEDIN_HANDLE_MAX_LENGTH,
+  LINKEDIN_PHOTO_URL_MAX_LENGTH,
   linkedInConnectionItemSchema,
   linkedInEnrichmentSchema,
 } from "#bridge/linkedin.js";
@@ -19,6 +20,8 @@ type BridgeDiscoverStop = (typeof BRIDGE_DISCOVER_STOP_VALUES)[number];
 
 interface BridgeSessionSignedIn {
   displayName: string;
+  /** Photo of the signed-in member. Null when LinkedIn has none. */
+  photoUrl: string | null;
   /** LinkedIn public handle of the signed-in member. The tray stores it with the display name. */
   publicIdentifier: string;
   status: "signed_in";
@@ -85,6 +88,8 @@ type BridgeReply =
   | BridgeReplyOk<BridgeEnrichResult>
   | BridgeReplyOk<BridgeSessionResult>;
 
+const HTTPS_PROTOCOL = /^https$/u;
+
 const bridgeSessionResultSchema = z.discriminatedUnion("status", [
   z
     .object({
@@ -93,6 +98,11 @@ const bridgeSessionResultSchema = z.discriminatedUnion("status", [
         .min(1)
         .max(BRIDGE_DISPLAY_NAME_MAX_LENGTH)
         .describe("Name LinkedIn shows for the signed-in member"),
+      photoUrl: z
+        .url({ protocol: HTTPS_PROTOCOL })
+        .max(LINKEDIN_PHOTO_URL_MAX_LENGTH)
+        .nullable()
+        .describe("HTTPS photo URL of the signed-in member. Null when LinkedIn has none."),
       publicIdentifier: z
         .string()
         .trim()

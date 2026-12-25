@@ -23,7 +23,9 @@ Discovery lives in `discover/connections.ts`. `sortType=RECENTLY_ADDED` is manda
 
 `bridge/dispatch.ts` handles envelopes from `@bondery/schemas/bridge`. The IIFE entry is `bundle/entry.ts`. Vite library build: `packages/connectors/vite.bundle.config.mjs` → `dist/linkedin.iife.js`. Bundle size budget is under 150 KB.
 
-Rust injects that file into the LinkedIn webview. Deadlines: `OP_DEADLINE_MS` 30 s, `RUN_OP_DEADLINE_MS` 90 s.
+Rust injects that file into the LinkedIn webview. The bundle sends the reply as a JSON string, so Rust can check its size before it parses it.
+
+Page loads, replies, closes, and deadlines of the LinkedIn window go through one queue with one consumer (`connectors/inbox.rs`). Webview handlers only post to it. Deadlines: `OP_DEADLINE_MS` 30 s, `RUN_OP_DEADLINE_MS` 90 s.
 
 ## Failure stops
 

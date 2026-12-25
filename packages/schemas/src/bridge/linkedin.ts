@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  BRIDGE_ENRICHMENTS_PER_RUN,
   LINKEDIN_CONNECTIONS_BATCH_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
   LINKEDIN_PHOTO_URL_MAX_LENGTH,
@@ -45,6 +46,14 @@ interface LinkedInEnrichment extends EnrichContactRequest {
 interface BridgeRunEnrichmentRequest {
   enrichment: LinkedInEnrichment;
   handle: string;
+}
+
+interface BridgeRunEnrichmentFailureRequest {
+  handle: string;
+}
+
+interface BridgeEnrichmentCandidatesResponse {
+  handles: string[];
 }
 
 const linkedInHandleSchema = z
@@ -111,12 +120,26 @@ const bridgeRunEnrichmentRequestSchema = z.object({
   handle: linkedInHandleSchema,
 }) satisfies z.ZodType<BridgeRunEnrichmentRequest>;
 
+const bridgeRunEnrichmentFailureRequestSchema = z.strictObject({
+  handle: linkedInHandleSchema,
+}) satisfies z.ZodType<BridgeRunEnrichmentFailureRequest>;
+
+const bridgeEnrichmentCandidatesResponseSchema = z.object({
+  handles: z
+    .array(linkedInHandleSchema)
+    .max(BRIDGE_ENRICHMENTS_PER_RUN)
+    .describe("LinkedIn handles of people to enrich, in order. Empty when there is nothing to do."),
+}) satisfies z.ZodType<BridgeEnrichmentCandidatesResponse>;
+
 export {
+  BRIDGE_ENRICHMENTS_PER_RUN,
   LINKEDIN_CONNECTIONS_BATCH_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
   LINKEDIN_PHOTO_URL_MAX_LENGTH,
 } from "#bridge/limits.js";
 export type {
+  BridgeEnrichmentCandidatesResponse,
+  BridgeRunEnrichmentFailureRequest,
   BridgeRunEnrichmentRequest,
   LinkedInConnectionItem,
   LinkedInConnectionsBatchRequest,
@@ -125,6 +148,8 @@ export type {
   LinkedInSectionStatus,
 };
 export {
+  bridgeEnrichmentCandidatesResponseSchema,
+  bridgeRunEnrichmentFailureRequestSchema,
   bridgeRunEnrichmentRequestSchema,
   linkedInConnectionItemSchema,
   linkedInConnectionsBatchRequestSchema,

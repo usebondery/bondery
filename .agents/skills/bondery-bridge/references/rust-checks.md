@@ -18,6 +18,8 @@ When `pkg-config --exists webkit2gtk-4.1` fails, run clippy on the core crate on
 cargo clippy -p bridge-core --all-targets --all-features -- -D warnings
 ```
 
+Run clippy on Windows too before a change to `#[cfg(windows)]` code, because Linux and macOS do not compile it.
+
 `pnpm run check:changed` runs the Rust step when `apps/bridge/src-tauri/**` changes.
 
 ## Clippy

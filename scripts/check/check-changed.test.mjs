@@ -40,6 +40,10 @@ describe("planChecks", () => {
     assert.ok(
       names(["apps/bridge/src-tauri/icons/tray/none-64.png"]).includes("bridge-tray-icons"),
     );
+    assert.ok(
+      names(["apps/bridge/src-tauri/icons/overlay/paused-16.png"]).includes("bridge-tray-icons"),
+    );
+    assert.ok(names(["apps/bridge/src/assets/tray/paused-128.png"]).includes("bridge-tray-icons"));
     assert.ok(names(["packages/branding/src/assets/icon.svg"]).includes("bridge-tray-icons"));
     assert.ok(names(["scripts/pkg/generate-bridge-tray-icons.mjs"]).includes("bridge-tray-icons"));
     assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-tray-icons"));

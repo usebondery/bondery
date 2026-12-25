@@ -1,0 +1,138 @@
+/* Every text here is white at full strength: on the brand colour, less fails AA. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  grid-area: panel;
+  min-height: 0;
+  padding: 48px 32px 32px;
+  overflow-y: auto;
+  color: var(--mantine-color-white);
+  background: var(--panel-color);
+}
+
+.logo {
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.logo svg {
+  display: block;
+}
+
+.step {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+.mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.step[data-state="current"] .mark::after {
+  width: 8px;
+  height: 8px;
+  content: "";
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.step[data-state="done"] .mark {
+  color: var(--panel-color);
+  background: var(--mantine-color-white);
+  border-color: var(--mantine-color-white);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.promises {
+  padding-top: var(--mantine-spacing-lg);
+  margin-top: auto;
+}
+
+.promiseList {
+  font-size: var(--mantine-font-size-sm);
+}
+
+/* The mark stays on the first line of its text. */
+.promiseList :global(.mantine-List-itemWrapper) {
+  align-items: flex-start;
+}
+
+@media (max-width: 759.98px) {
+  .panel {
+    padding-inline: 20px;
+    padding-bottom: 20px;
+  }
+
+  .promiseList {
+    font-size: var(--mantine-font-size-xs);
+  }
+}
+
+/* The smallest window: less space between the lines, so long locales fit. */
+@media (max-height: 559.98px) {
+  .panel {
+    padding-bottom: 12px;
+  }
+
+  .panel .steps {
+    gap: 6px;
+  }
+
+  .promises {
+    gap: 6px;
+    padding-top: 8px;
+  }
+
+  .promiseList li + li {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 599.98px) {
+  /* The panel takes the rest of a tall page. */
+  .panel {
+    flex: 1 0 auto;
+    padding: 24px;
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark {
+    animation: appear 150ms ease-in;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel {
+    color: CanvasText;
+    background: Canvas;
+    border-inline-end: 1px solid CanvasText;
+  }
+
+  /* The logotype is white and does not adapt, so it keeps its own ground. */
+  .logo {
+    padding: 4px 8px;
+    forced-color-adjust: none;
+    background: var(--panel-color);
+  }
+}

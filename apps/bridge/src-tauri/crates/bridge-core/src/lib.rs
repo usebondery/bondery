@@ -9,11 +9,15 @@ mod connector;
 mod error;
 mod i18n;
 mod install;
+mod launch;
 mod linkedin;
 mod mailbox;
 mod navigation;
+mod photo;
 mod platform;
+mod preferences;
 mod present;
+mod reachability;
 mod settings;
 mod shell;
 mod sync;
@@ -26,23 +30,27 @@ pub use connector::{
 pub use error::Error;
 pub use i18n::{normalize_locale, translate};
 pub use install::{install_location, InstallLocation};
+pub use launch::{allowed_view, launch_view, LaunchFacts, MainView, ViewTarget};
 pub use linkedin::{now_ms, ConnectAction, ConnectUpdate};
 pub use mailbox::{Accepted, OpKind, Reject, OP_DEADLINE_MS, REPLY_LIMIT, RUN_OP_DEADLINE_MS};
 pub use navigation::{linkedin_navigation, Navigation};
 pub use platform::{computer_name, current_platform, DesktopPlatform};
-pub use present::{is_default_server, PresentQuery, TrayMenu, WelcomeState, WindowState};
+pub use preferences::UiTheme;
+pub use present::{PresentQuery, TrayMenu, WelcomeState, WindowState};
 pub use shell::{
     attention_switch_turned_on, attention_test_on_done, build_menu, commit_notice, format_clock,
-    format_when, hover_text, local_day, menu_labels, plan_notice, reconcile, status_line, tooltip,
-    weekday_label, MenuAction, MenuContext, MenuItem, MenuPlatform, NoticeInput, NoticeKind,
-    NoticeLedger, NoticeTarget, PlannedNotice, TrayBadge,
+    format_when, hover_text, local_day, menu_labels, plan_notice, popup_origin, reconcile,
+    status_line, tooltip, weekday_label, MenuAction, MenuContext, MenuItem, MenuPlatform,
+    NoticeInput, NoticeKind, NoticeLedger, NoticeTarget, PlannedNotice, PopupPlacement, PopupStep,
+    PopupToggle, PxRect, TrayBadge,
 };
 pub use sync::cleanup::{remove_all_data, CleanupHost, CleanupPaths};
 pub use sync::engine::{JitterPacer, TickAction};
 pub use sync::linkedin_run::{discover_from, enrich_from, session_from};
 pub use sync::run::{
     execute_run, watchdog_due, ConnectionItem, DiscoverResult, DiscoverStop, EnrichOutcome,
-    InstantPacer, Lease, Pacer, RunApi, RunOutcome, RunRequest, SessionState, SyncConnector,
+    InstantPacer, Lease, Pacer, RunApi, RunOutcome, RunRequest, RunTrigger, SessionState,
+    SyncConnector,
 };
 pub use sync::scheduler::{
     jitter_minutes, last_passed_slot, next_daily_run_at, should_catch_up, should_resume,

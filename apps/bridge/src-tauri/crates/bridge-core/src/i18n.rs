@@ -195,6 +195,11 @@ pub fn normalize_locale(raw: &str) -> &'static str {
         .map_or("en", |(code, _)| *code)
 }
 
+#[must_use]
+pub fn is_catalog_language(code: &str) -> bool {
+    LOCALES.iter().any(|(known, _)| *known == code)
+}
+
 /// Read one catalog string and replace `{name}` tokens.
 #[must_use]
 pub fn translate(locale: &str, key: &str, vars: &[(&str, &str)]) -> String {

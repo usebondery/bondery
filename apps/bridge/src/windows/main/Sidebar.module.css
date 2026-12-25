@@ -1,0 +1,25 @@
+.nav {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  width: var(--bridge-sidebar-width);
+  padding: var(--mantine-spacing-md);
+  overflow: hidden auto;
+  border-inline-end: 1px solid var(--mantine-color-default-border);
+  transition: width var(--transition-time) var(--transition-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    --scale-grow: 1;
+    --scale-shrink: 1;
+
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}

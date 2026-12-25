@@ -4,6 +4,7 @@ use crate::schemas::bridge_manifest::BridgeManifest;
 #[derive(Debug)]
 pub struct ServerManifest {
     pub api_base_url: String,
+    pub webapp_url: String,
     pub min_bridge_version: String,
     pub linkedin_connection_sync: bool,
     pub authorization_endpoint: String,
@@ -27,6 +28,7 @@ pub fn parse_manifest(body: &str, host: &str) -> Result<ServerManifest, Error> {
         })?;
     let value = serde_json::to_value(&parsed)?;
     let api_base_url = required_string(&value, &["apiBaseUrl"], host)?;
+    let webapp_url = required_string(&value, &["webappUrl"], host)?;
     let minimum = required_string(&value, &["minBridgeVersion"], host)?;
     let sync = value
         .pointer("/capabilities/linkedinConnectionSync")
@@ -63,6 +65,7 @@ pub fn parse_manifest(body: &str, host: &str) -> Result<ServerManifest, Error> {
     }
     for endpoint in [
         api_base_url.as_str(),
+        webapp_url.as_str(),
         authorization_endpoint.as_str(),
         token_endpoint.as_str(),
         revocation_endpoint.as_str(),
@@ -72,6 +75,7 @@ pub fn parse_manifest(body: &str, host: &str) -> Result<ServerManifest, Error> {
     }
     Ok(ServerManifest {
         api_base_url,
+        webapp_url,
         min_bridge_version: minimum,
         linkedin_connection_sync: sync,
         authorization_endpoint,

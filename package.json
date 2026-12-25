@@ -191,6 +191,8 @@
     "turbo:clean": "turbo daemon clean",
     "update:aaguid-catalog": "node --import tsx scripts/updater/refresh-aaguid-catalog.ts",
     "test:importers": "pnpm --filter api run test:importers",
+    "bridge:clean": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev/bridge-install.ps1 -CleanOnly",
+    "bridge:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev/bridge-install.ps1",
     "check:bridge-schemas": "node scripts/check/check-bridge-schemas.mjs",
     "check:bridge-tray-icons": "node scripts/check/check-bridge-tray-icons.mjs",
     "check:connector-selectors": "node scripts/check/check-connector-selectors.mjs",

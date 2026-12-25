@@ -9,12 +9,18 @@
 5. The LinkedIn webview talks to Rust through one command, `connector_reply`.
 6. Rust validates every reply: window label, size cap (`REPLY_LIMIT` 2 MiB), request match, schema.
 7. The LinkedIn webview never sees Bondery tokens.
-8. UI webviews (`welcome`, `connect`, `done`, `settings`) call typed Tauri commands only.
+8. UI webviews (`main`, `tray`) call typed Tauri commands only.
 9. UI webviews make no network calls. CSP `connect-src` is IPC only.
+10. The core fetches the two photos: LinkedIn over https from `licdn.com` only, the Bondery picture over https or loopback http. No redirects, no cookies, no token. Size and type are checked, and a failure means no photo.
+11. Logs come from the two Bridge crates only, at most 2 MB, never from a webview. Log no names, emails, handles, URLs, or reply bodies. Diagnostics include the newest lines.
 
 ## Capabilities
 
-`capabilities/ui.json`: local windows, listed commands, no remote URLs.
+`capabilities/ui.json`: the `main` window, listed commands, no remote URLs.
+
+`capabilities/tray.json`: the `tray` popup, only its menu commands and events.
+
+`capabilities/ui-macos.json`: macOS only, window dragging for the overlay title bar.
 
 `capabilities/linkedin-bridge.json`: `local: false`, remote `https://www.linkedin.com/*`, permission `allow-connector-reply` only, window `connector-linkedin`.
 

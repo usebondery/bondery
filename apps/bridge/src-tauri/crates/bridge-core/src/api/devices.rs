@@ -40,10 +40,10 @@ pub async fn register_device(
     let url = join_origin(api_base_url, "bridge/devices")?;
     let response = http.post_json_bearer(&url, &request, access_token).await?;
     if response.status != 200 && response.status != 201 {
-        return Err(Error::ExchangeFailed);
+        return Err(response.rejection(&url));
     }
     let parsed: BridgeRegisterDeviceResponse =
-        serde_json::from_str(&response.body).map_err(|_error| Error::ExchangeFailed)?;
+        serde_json::from_str(&response.body).map_err(|_error| response.rejection(&url))?;
     let value = serde_json::to_value(&parsed)?;
     let device = value.get("device").cloned().ok_or(Error::ExchangeFailed)?;
     let server_id = device

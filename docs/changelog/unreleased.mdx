@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-23
+last_updated: 2026-12-25
 ---
 
 ## [Unreleased]
@@ -9,6 +9,9 @@ last_updated: 2026-12-23
 ### ✨ Added
 
 - Bondery Bridge: A tray app for Mac and Windows adds people you recently connected with on LinkedIn to Bondery once a day.
+- Bondery Bridge: The daily run also fills in people already in Bondery who have a LinkedIn link and no LinkedIn details yet, at most 25 profiles per run. For name, headline, location, timezone, and photo it fills only empty fields and never replaces what you wrote. Work history, education, and the LinkedIn bio are refreshed from LinkedIn.
+- Bondery Bridge: One window with a sidebar for Sync and Settings, with your LinkedIn and account photos. Closing the window keeps the app in the tray. The tray menu shows the state and the next step, and on Windows the taskbar button shows a status badge.
+- Bondery Bridge: Setup has two ways in: sign in to Bondery, or use your own server. Until you sign in, the app uses the language and theme of your computer. Sync and Settings open once you are signed in. In Settings you can choose another language or theme.
 - Webapp: Settings → Data management → Sync lists the computers that run Bondery Bridge. You can rename one, open its history, or sign it out.
 - Self-hosting: After you upgrade, Bondery Bridge finds your server through `/.well-known/bondery`. No extra environment variable is needed.
 

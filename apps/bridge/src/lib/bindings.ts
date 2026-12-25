@@ -16,7 +16,7 @@ export const commands = {
 	connectLinkedinStay: (options?: InvokeOptions) => __TAURI_INVOKE<null>("connect_linkedin_stay", undefined, options),
 	connectLinkedinSwitch: (options?: InvokeOptions) => __TAURI_INVOKE<null>("connect_linkedin_switch", undefined, options),
 	disconnectLinkedin: (options?: InvokeOptions) => __TAURI_INVOKE<null>("disconnect_linkedin", undefined, options),
-	connectorReply: (reply: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("connector_reply", { reply }, options),
+	connectorReply: (reply: string, options?: InvokeOptions) => __TAURI_INVOKE<void>("connector_reply", { reply }, options),
 	exportDiagnostics: (options?: InvokeOptions) => __TAURI_INVOKE<string>("export_diagnostics", undefined, options),
 	getStatus: (options?: InvokeOptions) => __TAURI_INVOKE<BridgeStatus_Serialize>("get_status", undefined, options),
 	openBondery: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_bondery", undefined, options),
@@ -35,12 +35,27 @@ export const commands = {
 	uninstall: (options?: InvokeOptions) => __TAURI_INVOKE<null>("uninstall", undefined, options),
 	setPeopleAdded: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_people_added", { enabled }, options),
 	setStartAtLogin: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_start_at_login", { enabled }, options),
-	setUiLocale: (localeTag: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_ui_locale", { localeTag }, options),
-	setUpdatesAuto: (enabled: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_updates_auto", { enabled }, options),
+	setUiLanguage: (language: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_ui_language", { language }, options),
+	setUiTheme: (theme: ThemeChoice, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_ui_theme", { theme }, options),
+	uiPreferences: (options?: InvokeOptions) => __TAURI_INVOKE<UiPreferences>("ui_preferences", undefined, options),
 	signOut: (options?: InvokeOptions) => __TAURI_INVOKE<null>("sign_out", undefined, options),
 	startSignIn: (address: string | null, options?: InvokeOptions) => __TAURI_INVOKE<SignedIn>("start_sign_in", { address }, options),
 	welcomeState: (options?: InvokeOptions) => __TAURI_INVOKE<WelcomeView_Serialize>("welcome_state", undefined, options),
 	windowSnapshot: (options?: InvokeOptions) => __TAURI_INVOKE<WindowSnapshot_Serialize>("window_snapshot", undefined, options),
+	mainView: (options?: InvokeOptions) => __TAURI_INVOKE<ViewTarget>("main_view", undefined, options),
+	/** A move inside the main window. The answer is the view the page may show. */
+	navigateMain: (view: MainView, options?: InvokeOptions) => __TAURI_INVOKE<ViewTarget>("navigate_main", { view }, options),
+	/** "Not now" on Connect. */
+	skipLinkedin: (options?: InvokeOptions) => __TAURI_INVOKE<null>("skip_linkedin", undefined, options),
+	/** "Done" at the end of setup. */
+	finishSetup: (options?: InvokeOptions) => __TAURI_INVOKE<null>("finish_setup", undefined, options),
+	/** A row of the popup, or the primary button of a page. */
+	runTrayAction: (action: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("run_tray_action", { action }, options),
+	windowControl: (action: WindowAction, options?: InvokeOptions) => __TAURI_INVOKE<void>("window_control", { action }, options),
+	openDownload: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_download", undefined, options),
+	trayPopupView: (options?: InvokeOptions) => __TAURI_INVOKE<TrayPopupView_Serialize>("tray_popup_view", undefined, options),
+	trayPopupLayout: (height: number | null, options?: InvokeOptions) => __TAURI_INVOKE<void>("tray_popup_layout", { height }, options),
+	trayPopupHide: (options?: InvokeOptions) => __TAURI_INVOKE<void>("tray_popup_hide", undefined, options),
 };
 
 /** Built-in Tauri events */
@@ -105,10 +120,58 @@ export type BridgeStatus_Serialize = {
 	notify: string,
 };
 
+export type MainView = "welcome" | "connect" | "done" | "sync" | "general";
+
+export type PrimaryAction = {
+	id: string,
+	label: string,
+};
+
 export type SignedIn = {
 	userId: string,
 	displayName: string,
 	apiOrigin: string,
+};
+
+/**  The theme the user chose. `auto` follows the system. */
+export type ThemeChoice = "auto" | "light" | "dark";
+
+/**  Mirror of the core badge. The UI picks its status image and dot colour from it. */
+export type TrayBadge = "none" | "syncing" | "paused" | "waiting" | "attention" | "stopped" | "signed_out";
+
+export type TrayPopupView = TrayPopupView_Serialize | TrayPopupView_Deserialize;
+
+export type TrayPopupView_Deserialize = {
+	badge: TrayBadge,
+	/**  The accessible name of the menu, the same text as the tray hover. */
+	label: string,
+	title: string,
+	line?: string | null,
+	rows: TrayRow[],
+};
+
+export type TrayPopupView_Serialize = {
+	badge: TrayBadge,
+	/**  The accessible name of the menu, the same text as the tray hover. */
+	label: string,
+	title: string,
+	line: string | null,
+	rows: TrayRow[],
+};
+
+export type TrayRow = { kind: "separator" } | 
+/**  An empty `id` is a row that only informs. */
+{ kind: "action"; id: string; label: string; enabled: boolean; primary: boolean };
+
+export type UiPreferences = {
+	/**  The language the app shows, already resolved. */
+	language: string,
+	theme: ThemeChoice,
+};
+
+export type ViewTarget = {
+	view: MainView,
+	linkedinConnectedNotice: boolean,
 };
 
 export type WelcomeView = WelcomeView_Serialize | WelcomeView_Deserialize;
@@ -116,6 +179,8 @@ export type WelcomeView = WelcomeView_Serialize | WelcomeView_Deserialize;
 export type WelcomeView_Deserialize = {
 	phase: string,
 	serverAddress: string,
+	/**  What the user typed for this attempt. Null is the server of this build. */
+	typedAddress?: string | null,
 	host: string,
 	defaultServer: boolean,
 	errorCode?: string | null,
@@ -127,6 +192,8 @@ export type WelcomeView_Deserialize = {
 export type WelcomeView_Serialize = {
 	phase: string,
 	serverAddress: string,
+	/**  What the user typed for this attempt. Null is the server of this build. */
+	typedAddress: string | null,
 	host: string,
 	defaultServer: boolean,
 	errorCode: string | null,
@@ -134,6 +201,9 @@ export type WelcomeView_Serialize = {
 	needsMove: boolean,
 	showMoveStep: boolean,
 };
+
+/**  A button of the custom title bar. */
+export type WindowAction = "minimize" | "toggle_maximize" | "close";
 
 export type WindowSnapshot = WindowSnapshot_Serialize | WindowSnapshot_Deserialize;
 
@@ -146,23 +216,26 @@ export type WindowSnapshot_Deserialize = {
 	signedIn: boolean,
 	displayName: string,
 	email: string,
-	picture?: string | null,
 	serverAddress: string,
 	serverHost: string,
 	defaultServer: boolean,
 	linkedinConnected: boolean,
 	linkedinName: string,
+	linkedinPhoto?: string | null,
+	userPhoto?: string | null,
 	connectNewName: string,
 	connectOldName: string,
 	connectComputer: string,
 	startAtLogin: boolean,
 	peopleAdded: boolean,
 	attention: boolean,
-	updatesAuto: boolean,
 	connectPhase: string,
 	version: string,
 	platform: string,
 	needsMove: boolean,
+	badge: TrayBadge,
+	badgeLabel: string,
+	primaryAction?: PrimaryAction | null,
 };
 
 export type WindowSnapshot_Serialize = {
@@ -174,23 +247,26 @@ export type WindowSnapshot_Serialize = {
 	signedIn: boolean,
 	displayName: string,
 	email: string,
-	picture: string | null,
 	serverAddress: string,
 	serverHost: string,
 	defaultServer: boolean,
 	linkedinConnected: boolean,
 	linkedinName: string,
+	linkedinPhoto: string | null,
+	userPhoto: string | null,
 	connectNewName: string,
 	connectOldName: string,
 	connectComputer: string,
 	startAtLogin: boolean,
 	peopleAdded: boolean,
 	attention: boolean,
-	updatesAuto: boolean,
 	connectPhase: string,
 	version: string,
 	platform: string,
 	needsMove: boolean,
+	badge: TrayBadge,
+	badgeLabel: string,
+	primaryAction: PrimaryAction | null,
 };
 
 /* Tauri Specta runtime */

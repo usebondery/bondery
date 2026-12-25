@@ -1,56 +1,64 @@
-import { ModalTitle } from "@bondery/mantine-next";
-import { Button, Group, Modal, Stack, Text } from "@mantine/core";
+import { detachPromise } from "@bondery/helpers/async";
+import { ModalFooter, ModalTitle } from "@bondery/mantine-next/Modal";
+import { Modal, Text } from "@mantine/core";
+import { IconAlertTriangle } from "@tabler/icons-react";
 import type { ReactNode } from "react";
+import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
+import { useRowAction } from "../../lib/useRowAction";
 
-function ConfirmDialog({
-  opened,
-  title,
-  body,
-  action,
-  cancel,
-  onConfirm,
-  onClose,
-}: {
-  opened: boolean;
-  title: string;
-  body: string;
+export interface ConfirmDialogProps {
   action: string;
-  cancel: string;
-  onConfirm: () => void;
+  body: string;
+  /** The icon of the action button. It matches the button that opened the dialog. */
+  icon: ReactNode;
   onClose: () => void;
-}) {
+  onConfirm: () => Promise<unknown>;
+  title: string;
+}
+
+/**
+ * Ask before a destructive action. Mount it to open it. Cancel has the first focus. The dialog
+ * cannot close while the action runs, and it stays open when the action fails.
+ */
+export function ConfirmDialog({
+  action,
+  body,
+  icon,
+  onClose,
+  onConfirm,
+  title,
+}: ConfirmDialogProps) {
+  const t = useBridgeTranslations();
+  const state = useRowAction();
+
+  const confirm = async () => {
+    if (await state.run(onConfirm)) {
+      onClose();
+    }
+  };
+
   return (
     <Modal
+      centered
+      closeOnClickOutside={!state.busy}
+      closeOnEscape={!state.busy}
       onClose={onClose}
-      opened={opened}
-      title={<ModalTitle icon={<WarningMark />} isDangerous text={title} />}
+      opened
+      title={<ModalTitle icon={<IconAlertTriangle size={20} />} isDangerous text={title} />}
+      // No close button: Cancel is then the first control, so the dialog focuses it.
+      withCloseButton={false}
     >
-      <Stack gap="md">
-        <Text>{body}</Text>
-        <Group justify="flex-end">
-          <Button onClick={() => onClose()} variant="default">
-            {cancel}
-          </Button>
-          <Button color="red" onClick={() => onConfirm()}>
-            {action}
-          </Button>
-        </Group>
-      </Stack>
+      <Text size="sm">{body}</Text>
+      <ModalFooter
+        actionColor="red"
+        actionLabel={action}
+        actionLeftSection={icon}
+        actionLoading={state.busy}
+        cancelDisabled={state.busy}
+        cancelLabel={t("Settings.Confirm.Cancel")}
+        onAction={() => detachPromise(confirm())}
+        onCancel={onClose}
+      />
     </Modal>
   );
 }
-
-function WarningMark(): ReactNode {
-  return (
-    <svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M8 1.5 15 14H1L8 1.5Zm0 4v4.2M8 12.2v.6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-    </svg>
-  );
-}
-
-export { ConfirmDialog };

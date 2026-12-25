@@ -1,29 +1,29 @@
 {
+  "Common": {
+    "Failed": "Това не проработи. Опитай отново."
+  },
   "Connect": {
     "Cancel": "Отказ",
-    "Closed": "LinkedIn не е свързан. Можеш да го свържеш по всяко време от лентата с менюта.",
     "Continue": "Продължаване към LinkedIn",
     "ElsewhereBody": "LinkedIn вече се синхронизира на {computer}.",
     "ElsewhereHere": "Свържи и тук",
     "Expect": "LinkedIn може да ти прати имейл за ново влизане. Това е Bondery Bridge.",
-    "Header": "Имаш сесия като {name} на {host}",
-    "Lead": "Веднъж на ден Bondery Bridge проверява LinkedIn за току-що създадени връзки с хора и ги добавя в Bondery.",
+    "Failed": "Връзката с LinkedIn не се установи. Опитай отново, когато ти е удобно.",
+    "Lead": "Bondery Bridge намира новите ти връзки и ги добавя в Bondery.",
     "NeverMessages": "Четене на съобщенията или на лентата ти.",
     "NeverPassword": "Пазене на паролата ти за LinkedIn.",
     "NeverPost": "Публикуване, харесване или изпращане на покани.",
-    "NeverTitle": "Какво никога не прави",
+    "NeverTitle": "Какво Bondery Bridge никога не прави",
     "NotNow": "Не сега",
     "PaceBody": "Веднъж на ден, най-много 25 профила, с човешко темпо.",
-    "PaceTitle": "Колко",
     "ReadsList": "Списъкът ти с контакти, за да забележи новите.",
-    "ReadsProfile": "Профилът на всеки нов контакт: работа, образование, местоположение и снимка.",
+    "ReadsProfile": "Профили на нови контакти и на хора, които вече са в Bondery и имат връзка към LinkedIn: работа, образование, местоположение и снимка.",
     "ReadsTitle": "Какво чете",
     "Risk": "Правилата на LinkedIn не позволяват автоматични инструменти. Държим Bondery Bridge бавен и той спира при първото предупреждение от LinkedIn. Въпреки това LinkedIn може да ограничи акаунта ти.",
     "SetPassword": "Задаване на парола за LinkedIn",
     "ShowWindow": "Показване на прозореца на LinkedIn",
     "SignInNote": "Влез с имейла и паролата си за LinkedIn. Влизането с Google и Apple не работи в този прозорец.",
     "Title": "Свързване с LinkedIn",
-    "TryAgain": "Нов опит",
     "Waiting": "Влез в LinkedIn в другия прозорец. Ако LinkedIn поиска код, въведи го там.",
     "WindowTitle": "Вход в LinkedIn – Bondery Bridge",
     "WrongBody": "Входът е с {newName}. Bondery Bridge имаше връзка с {oldName}.",
@@ -38,7 +38,6 @@
     "Done": "Готово",
     "ImportBody": "Импортирай ги веднъж от експорт на LinkedIn.",
     "ImportLink": "Импортиране на съществуващите контакти",
-    "ImportTitle": "Искаш ли хората, с които вече имаш връзка?",
     "MacHint": "Bondery Bridge е в лентата с менюта, най-отгоре на екрана.",
     "StartAtLogin": "Стартирай Bondery Bridge, когато вляза",
     "Title": "Всичко е готово",
@@ -72,6 +71,10 @@
       "Body": "Влез отново, за да продължи добавянето на контакти от LinkedIn.",
       "Title": "Bondery Bridge вече няма вход"
     },
+    "StillRunning": {
+      "Body": "Щракни върху иконата му до часовника, за да го отвориш или да излезеш от него.",
+      "Title": "Bondery Bridge все още работи"
+    },
     "Throttled": {
       "Body": "Bondery Bridge ще опита отново след няколко дни. Не е нужно да правиш нищо.",
       "Title": "LinkedIn забавя нещата"
@@ -85,21 +88,33 @@
       "Title": "Няма синхронизация на Bondery Bridge от {weekday}"
     }
   },
+  "Preferences": {
+    "Dark": "Тёмная",
+    "Language": "Язык",
+    "LanguageSearch": "Искать язык…",
+    "Light": "Светлая",
+    "System": "Системная",
+    "Theme": "Тема",
+    "Title": "Настройки"
+  },
   "Settings": {
     "Account": {
       "DifferentServer": "Използване на друг сървър",
-      "Open": "Отваряне на Bondery",
       "ServerLabel": "Адрес на сървъра",
-      "SignedOut": "Няма вход",
       "SignOut": "Излизане"
     },
     "Advanced": {
+      "DataTitle": "Данни на този компютър",
       "Export": "Експортиране на диагностика",
+      "ExportAction": "Експортиране",
       "ExportDone": "Диагностиката е запазена.",
       "ExportFailed": "Bondery Bridge не успя да запази файла с диагностиката.",
       "ExportHelp": "Файлът съдържа данни за отстраняване на грешки за поддръжката. Няма тайни за влизане.",
       "Remove": "Премахни всички данни",
-      "Uninstall": "Деинсталирай Bondery Bridge"
+      "RemoveHelp": "Отписва те, прекъсва LinkedIn и изтрива всичко, запазено тук.",
+      "SupportTitle": "Поддръжка",
+      "Uninstall": "Деинсталирай Bondery Bridge",
+      "UninstallHelp": "Изтрива всички данни и премества приложението в кошчето."
     },
     "Confirm": {
       "Cancel": "Отказ",
@@ -111,7 +126,6 @@
       "RemoveTitle": "Да се премахнат ли всички данни на Bondery Bridge?",
       "ServerAction": "Излизане и продължаване",
       "ServerBody": "За друг сървър Bondery Bridge първо те извежда. LinkedIn остава свързан.",
-      "ServerTitle": "Излизане от {host}?",
       "SignOutAction": "Излизане",
       "SignOutBody": "Синхронизацията спира, докато не влезеш отново. LinkedIn остава свързан.",
       "SignOutTitle": "Излизане от Bondery?",
@@ -121,41 +135,42 @@
     },
     "General": {
       "Attention": "Известявай ме, когато нещо се нуждае от внимание",
+      "AttentionHelp": "Когато трябва да влезеш, да обновиш или да провериш LinkedIn.",
       "NeedsMove": "Стартирането при вход и обновяванията може да не работят, докато Bondery Bridge не е в Applications.",
       "NeedsMoveHelp": "Затвори Bondery Bridge, плъзни го в папката Applications и го отвори оттам.",
       "NotificationsHelp": "Не виждаш известия?",
+      "NotificationsHelpBody": "Провери дали компютърът ти ги разрешава.",
+      "NotificationsTitle": "Известия",
       "OpenNotificationSettings": "Отвори настройките за известия",
       "PeopleAdded": "Кажи ми, когато се добавят нови хора",
+      "PeopleAddedHelp": "След като синхронизацията добави някого в Bondery.",
       "StartAtLogin": "Стартирай Bondery Bridge, когато вляза",
-      "SyncPace": "Синхронизира веднъж на ден, през нощта или когато компютърът се събуди.",
-      "UpdatesAuto": "Автоматично инсталиране на актуализации",
+      "StartAtLoginHelp": "Приложението се стартира във фонов режим и не отваря прозорец.",
+      "StartupTitle": "Стартиране",
+      "SyncPace": "Веднъж дневно приложението добавя нови връзки и попълва данните за хората, които вече са в Bondery. Максимум 25 профила, през нощта или когато компютърът ти се събуди.",
       "UpdatesUnavailable": "Тази версия не проверява за актуализации."
     },
+    "LoadFailed": "Bondery Bridge не можа да прочете настройките си.",
     "Sync": {
+      "AccountHelp": "Акаунт в LinkedIn на този компютър",
+      "ConnectedNotice": "LinkedIn е свързан. Не е необходимо да правиш нищо друго.",
+      "DailyTitle": "Ежедневна синхронизация",
       "Disconnect": "Прекъсване",
       "LinkedIn": "LinkedIn",
-      "NextSync": "Следваща синхронизация: {time}",
-      "NotConnected": "LinkedIn не е свързан",
       "Pause": "Пауза на синхронизацията",
-      "Resume": "Възобновяване на синхронизацията",
-      "SyncNow": "Синхронизиране сега",
-      "WaitingForSignIn": "LinkedIn е свързан и чака вход в Bondery."
+      "PauseHelp": "Bondery Bridge не прави нищо в LinkedIn, докато не изключиш тази опция.",
+      "SyncNow": "Синхронизиране сега"
     },
     "Tabs": {
       "Account": "Акаунт",
-      "Advanced": "Разширени",
-      "General": "Общи",
       "Sync": "Синхронизация"
     },
     "Title": "Настройки",
-    "Version": "Версия {version}",
-    "VersionUnavailable": "Версията не е налична."
+    "Version": "Версия {version}"
   },
   "Tray": {
-    "CheckForUpdates": "Проверка за актуализации…",
     "CheckIn": "Кратко отваряне на LinkedIn…",
     "ConnectLinkedIn": "Свързване с LinkedIn…",
-    "Exit": "Изход",
     "Hover": "Bondery Bridge: {label}",
     "HoverLabel": {
       "attention": "Нужно е действие",
@@ -166,7 +181,6 @@
       "syncing": "Синхронизиране",
       "waiting": "Изчакване"
     },
-    "LinkedInWaiting": "LinkedIn: свързан, чака вход",
     "NextSync": "Следваща синхронизация: {time}",
     "NotSignedIn": "Няма вход",
     "OpenBondery": "Отваряне на Bondery",
@@ -211,6 +225,7 @@
   },
   "Welcome": {
     "AppTooOld": "{host} се нуждае от по-нов Bondery Bridge.",
+    "Back": "Назад",
     "Body": "Bondery Bridge добавя в Bondery хората, с които се свързваш в LinkedIn. Работи на този компютър, веднъж на ден.",
     "Browser": "Bondery Bridge не успя да отвори браузъра ти.",
     "Cancel": "Отказ",
@@ -223,8 +238,7 @@
     "Http": "Въведи адрес, който започва с https://.",
     "InProgress": "Bondery Bridge все още довършва влизането.",
     "MoveContinue": "Продължи без преместване",
-    "MoveOpen": "Отвори папката Applications",
-    "MoveOpenHelp": "Това отваря Applications и затваря Bondery Bridge. После плъзни приложението в тази папка.",
+    "MoveOpen": "Затвори и отвори папката Applications",
     "MoveStepDrag": "Плъзни Bondery Bridge в папката Applications.",
     "MoveStepOpen": "Отвори го оттам.",
     "MoveStepQuit": "Затвори Bondery Bridge.",
@@ -234,7 +248,6 @@
     "OpenBrowser": "Повторно отваряне на браузъра",
     "ServerHelp": "Адресът, с който отваряш Bondery в браузъра.",
     "ServerLabel": "Адрес на сървъра",
-    "ServerLine": "Ще влезеш на {host}.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} работи с по-стар Bondery, който не може да синхронизира. Помоли този, който го поддържа, да актуализира Bondery.",
     "SignIn": "Влизане в Bondery",
@@ -243,10 +256,16 @@
     "Tls": "Bondery Bridge не може да потвърди сигурността на {host}, затова няма да се свърже. Помоли този, който управлява сървъра, да оправи сертификата.",
     "TryAgain": "Нов опит",
     "Unreachable": "Няма връзка с {host}. Провери адреса и интернет връзката.",
+    "UnreachableDefault": "Няма връзка с Bondery. Провери интернет връзката си и опитай отново.",
     "UpdateBridge": "Актуализиране на Bondery Bridge",
-    "UseDefault": "Използване на usebondery.com вместо това",
-    "UseDifferentServer": "Използване на друг сървър",
-    "WaitingBody": "Отворихме {host} в браузъра ти. Влез там, после се върни.",
+    "UseOwnServer": "Използвай свой сървър",
+    "WaitingBody": "Влез там, след което се върни тук.",
     "WaitingTitle": "Довърши влизането в браузъра"
+  },
+  "Window": {
+    "Close": "Затваряне",
+    "Maximize": "Максимизиране",
+    "Minimize": "Минимизиране",
+    "Restore": "Възстановяване"
   }
 }

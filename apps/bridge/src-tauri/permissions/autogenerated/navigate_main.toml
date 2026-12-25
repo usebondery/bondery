@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-navigate-main"
+description = "Enables the navigate_main command without any pre-configured scope."
+commands.allow = ["navigate_main"]
+
+[[permission]]
+identifier = "deny-navigate-main"
+description = "Denies the navigate_main command without any pre-configured scope."
+commands.deny = ["navigate_main"]

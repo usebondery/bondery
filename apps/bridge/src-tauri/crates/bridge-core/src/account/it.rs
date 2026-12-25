@@ -61,6 +61,7 @@ fn open_it_core(
     BridgeCore::open_with(
         dir,
         CoreConfig {
+            default_server: "https://app.example.test".to_owned(),
             version: env!("CARGO_PKG_VERSION").to_owned(),
             platform: Some(DesktopPlatform::Macos),
             computer_name: "Bridge IT".to_owned(),

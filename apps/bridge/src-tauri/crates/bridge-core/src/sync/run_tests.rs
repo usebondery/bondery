@@ -14,6 +14,7 @@ struct FakeConnector {
     enrich: Mutex<Vec<EnrichOutcome>>,
     discover_calls: Mutex<u32>,
     session_calls: Mutex<u32>,
+    enriched: Mutex<Vec<String>>,
 }
 
 impl FakeConnector {
@@ -24,6 +25,7 @@ impl FakeConnector {
             enrich: Mutex::new(Vec::new()),
             discover_calls: Mutex::new(0),
             session_calls: Mutex::new(0),
+            enriched: Mutex::new(Vec::new()),
         }
     }
 }
@@ -43,7 +45,11 @@ impl SyncConnector for FakeConnector {
         std::future::ready(Ok(self.discover.clone()))
     }
 
-    fn enrich(&self, _handle: &str) -> impl std::future::Future<Output = EnrichOutcome> + Send {
+    fn enrich(&self, handle: &str) -> impl std::future::Future<Output = EnrichOutcome> + Send {
+        self.enriched
+            .lock()
+            .expect("enriched")
+            .push(handle.to_owned());
         let mut queue = self.enrich.lock().expect("enrich");
         let outcome = if queue.is_empty() {
             EnrichOutcome::Ok(sample_enrichment())
@@ -54,9 +60,15 @@ impl SyncConnector for FakeConnector {
     }
 }
 
+type Report = fn() -> Result<(), Error>;
+
 struct FakeApi {
     lease: Mutex<Lease>,
     calls: Mutex<Vec<String>>,
+    /// `None` makes the candidate request fail.
+    candidates: Option<Vec<String>>,
+    failure_report: Report,
+    rejected: Option<&'static str>,
 }
 
 impl FakeApi {
@@ -66,7 +78,24 @@ impl FakeApi {
                 run_id: "33333333-3333-4333-8333-333333333333".to_owned(),
             }),
             calls: Mutex::new(Vec::new()),
+            candidates: Some(Vec::new()),
+            failure_report: || Ok(()),
+            rejected: None,
         }
+    }
+
+    fn with_candidates(handles: &[&str]) -> Self {
+        Self {
+            candidates: Some(handles.iter().map(|&handle| handle.to_owned()).collect()),
+            ..Self::grant()
+        }
+    }
+
+    fn count(&self, prefix: &str) -> usize {
+        self.calls()
+            .iter()
+            .filter(|call| call.starts_with(prefix))
+            .count()
     }
 
     fn too_soon() -> Self {
@@ -76,7 +105,7 @@ impl FakeApi {
                 last_started_at: "2026-12-14T02:14:00Z".to_owned(),
                 next_allowed_at: 1_797_300_000,
             }),
-            calls: Mutex::new(Vec::new()),
+            ..Self::grant()
         }
     }
 
@@ -92,9 +121,9 @@ impl FakeApi {
 impl RunApi for FakeApi {
     fn lease(
         &self,
-        trigger: &str,
+        trigger: RunTrigger,
     ) -> impl std::future::Future<Output = Result<Lease, Error>> + Send {
-        self.record(&format!("lease:{trigger}"));
+        self.record(&format!("lease:{}", trigger.as_str()));
         std::future::ready(Ok(self.lease.lock().expect("lease").clone()))
     }
 
@@ -114,7 +143,35 @@ impl RunApi for FakeApi {
         _enrichment: &serde_json::Value,
     ) -> impl std::future::Future<Output = Result<(), Error>> + Send {
         self.record(&format!("enrich:{run_id}:{handle}"));
-        std::future::ready(Ok(()))
+        let refused = self
+            .rejected
+            .is_some_and(|name| name == "*" || name == handle);
+        std::future::ready(if refused {
+            Err(Error::ExchangeFailed)
+        } else {
+            Ok(())
+        })
+    }
+
+    fn enrichment_candidates(
+        &self,
+        _run_id: &str,
+    ) -> impl std::future::Future<Output = Result<Vec<String>, Error>> + Send {
+        self.record("candidates");
+        std::future::ready(
+            self.candidates
+                .clone()
+                .ok_or_else(|| Error::Message("unavailable".to_owned())),
+        )
+    }
+
+    fn enrichment_failed(
+        &self,
+        _run_id: &str,
+        handle: &str,
+    ) -> impl std::future::Future<Output = Result<(), Error>> + Send {
+        self.record(&format!("failed:{handle}"));
+        std::future::ready((self.failure_report)())
     }
 
     fn finish(
@@ -221,7 +278,7 @@ impl Fixture {
             db: &self.db,
             api_origin: "https://api.example.test",
             user_id: "user-1",
-            trigger: "schedule",
+            trigger: RunTrigger::Schedule,
             now: 1_797_258_600,
             local_day: "2026-12-14",
             signed_in: true,
@@ -316,6 +373,9 @@ async fn crash_resume_continues_from_the_cursor() {
         watermark_ms: Some(1_800_000_000_000),
         recent_urns: vec!["urn:a".to_owned()],
         stop_reason: "watermark".to_owned(),
+        failed: Vec::new(),
+        backfill_loaded: false,
+        failed_in_row: 0,
     };
     row.cursor_json = Some(serde_json::to_string(&cursor).expect("cursor"));
     insert_sync_run(&fixture.db, &row).expect("insert");
@@ -507,6 +567,7 @@ async fn cleanup_removes_every_listed_item() {
     let core = BridgeCore::open_with(
         &dir,
         CoreConfig {
+            default_server: "https://app.example.test".to_owned(),
             version: "0.1.0".to_owned(),
             platform: Some(DesktopPlatform::Macos),
             computer_name: "Studio".to_owned(),
@@ -545,4 +606,354 @@ async fn cleanup_removes_every_listed_item() {
     assert!(!*host.webview.lock().expect("webview"));
     assert!(!*host.autostart.lock().expect("autostart"));
     assert!(!dir.exists());
+}
+
+#[derive(Default)]
+struct CountingPacer(Mutex<u32>);
+
+impl Pacer for CountingPacer {
+    fn wait_enrich(&self) -> impl std::future::Future<Output = ()> + Send {
+        *self.0.lock().expect("waits") += 1;
+        std::future::ready(())
+    }
+}
+
+async fn run(fixture: &Fixture, connector: &FakeConnector, api: &FakeApi) -> RunOutcome {
+    execute_run(&fixture.request(), connector, api, &InstantPacer)
+        .await
+        .expect("run")
+}
+
+fn attempted(connector: &FakeConnector) -> Vec<String> {
+    connector.enriched.lock().expect("enriched").clone()
+}
+
+fn insert_open_run(fixture: &Fixture, cursor_json: &str) {
+    let row = SyncRunRow {
+        id: "33333333-3333-4333-8333-333333333333".to_owned(),
+        api_origin: "https://api.example.test".to_owned(),
+        user_id: "user-1".to_owned(),
+        connector: LINKEDIN.to_owned(),
+        account_ref: "ada".to_owned(),
+        trigger: "schedule".to_owned(),
+        status: "running".to_owned(),
+        started_at: "1797258600".to_owned(),
+        finished_at: None,
+        cursor_json: Some(cursor_json.to_owned()),
+        discovered: 0,
+        imported: 0,
+        enriched: 0,
+        failed: 0,
+        error_code: None,
+    };
+    insert_sync_run(&fixture.db, &row).expect("insert");
+}
+
+fn enrich_phase_cursor(pending: &[&str], enriched: &[&str], failed: &[&str]) -> Cursor {
+    let owned = |list: &[&str]| list.iter().map(|&item| item.to_owned()).collect();
+    Cursor {
+        phase: "enrich".to_owned(),
+        candidates: Vec::new(),
+        imported: 0,
+        pending_enrich: owned(pending),
+        enriched: owned(enriched),
+        watermark_ms: None,
+        recent_urns: Vec::new(),
+        stop_reason: "watermark".to_owned(),
+        failed: owned(failed),
+        backfill_loaded: false,
+        failed_in_row: 0,
+    }
+}
+
+#[tokio::test]
+async fn a_run_with_no_imports_still_fills_people_in() {
+    let fixture = Fixture::open();
+    let connector = FakeConnector::new(empty_discover());
+    let api = FakeApi::with_candidates(&["old-one", "old-two"]);
+    let outcome = run(&fixture, &connector, &api).await;
+    assert_eq!(outcome.status, "ok");
+    assert_eq!(outcome.enriched, 2);
+    assert_eq!(attempted(&connector), ["old-one", "old-two"]);
+    let count = |key| fixture.db.get(key).expect("get");
+    assert_eq!(count("sync.added_count").as_deref(), Some("0"));
+    assert_eq!(count("sync.enriched_count").as_deref(), Some("2"));
+}
+
+#[tokio::test]
+async fn new_connections_come_first_and_nobody_is_done_twice() {
+    let fixture = Fixture::open();
+    let connector = FakeConnector::new(three_new());
+    let api = FakeApi::with_candidates(&["grace", "old-one", "old-one"]);
+    run(&fixture, &connector, &api).await;
+    assert_eq!(attempted(&connector), ["ada", "grace", "lin", "old-one"]);
+    assert_eq!(api.count("candidates"), 1);
+}
+
+#[tokio::test]
+async fn the_run_cap_and_the_day_cap_count_attempts() {
+    let handles: Vec<String> = (0..30).map(|index| format!("old-{index}")).collect();
+    let handles: Vec<&str> = handles.iter().map(String::as_str).collect();
+    for (already_today, expected) in [(0, 25), (68, 2)] {
+        let fixture = Fixture::open();
+        fixture.db.set(KEY_ENRICH_DAY, "2026-12-14").expect("day");
+        fixture
+            .db
+            .set(KEY_ENRICH_COUNT, &already_today.to_string())
+            .expect("count");
+        let mut connector = FakeConnector::new(empty_discover());
+        connector.enrich = Mutex::new(two_failures_then_a_success(30));
+        let api = FakeApi::with_candidates(&handles);
+        let outcome = run(&fixture, &connector, &api).await;
+        assert_eq!(outcome.status, "partial");
+        assert_eq!(attempted(&connector).len(), expected);
+        assert_eq!(api.count("failed:"), expected - expected / 3);
+        let stored = fixture.db.get(KEY_ENRICH_COUNT).expect("get");
+        assert_eq!(stored, Some((already_today + expected).to_string()));
+    }
+}
+
+#[tokio::test]
+async fn the_pause_applies_after_a_failure() {
+    let fixture = Fixture::open();
+    let mut connector = FakeConnector::new(three_new());
+    connector.enrich = Mutex::new(vec![EnrichOutcome::Failed, EnrichOutcome::Failed]);
+    let api = FakeApi::grant();
+    let pacer = CountingPacer::default();
+    execute_run(&fixture.request(), &connector, &api, &pacer)
+        .await
+        .expect("run");
+    assert_eq!(*pacer.0.lock().expect("waits"), 2);
+}
+
+#[tokio::test]
+async fn a_resumed_run_does_not_ask_again_or_repeat_a_person() {
+    let fixture = Fixture::open();
+    let mut cursor = enrich_phase_cursor(&["lin"], &["ada"], &["grace"]);
+    cursor.backfill_loaded = true;
+    insert_open_run(&fixture, &serde_json::to_string(&cursor).expect("cursor"));
+    let connector = FakeConnector::new(empty_discover());
+    let api = FakeApi::with_candidates(&["old-one"]);
+    run(&fixture, &connector, &api).await;
+    assert_eq!(attempted(&connector), ["lin"]);
+    assert_eq!(api.count("candidates"), 0);
+}
+
+#[tokio::test]
+async fn a_resumed_run_skips_the_people_it_already_tried() {
+    let fixture = Fixture::open();
+    let cursor = enrich_phase_cursor(&[], &["ada"], &["grace"]);
+    insert_open_run(&fixture, &serde_json::to_string(&cursor).expect("cursor"));
+    let connector = FakeConnector::new(empty_discover());
+    let api = FakeApi::with_candidates(&["ada", "grace", "lin"]);
+    run(&fixture, &connector, &api).await;
+    assert_eq!(attempted(&connector), ["lin"]);
+}
+
+#[tokio::test]
+async fn a_cursor_from_before_the_backfill_loads() {
+    let fixture = Fixture::open();
+    insert_open_run(
+        &fixture,
+        r#"{"phase":"enrich","candidates":[],"imported":0,"pending_enrich":["ada"],
+            "enriched":[],"watermark_ms":null,"recent_urns":[],"stop_reason":"watermark"}"#,
+    );
+    let connector = FakeConnector::new(empty_discover());
+    let api = FakeApi::with_candidates(&["old-one"]);
+    run(&fixture, &connector, &api).await;
+    assert_eq!(attempted(&connector), ["ada", "old-one"]);
+}
+
+#[tokio::test]
+async fn a_throttle_during_the_backfill_keeps_what_is_done() {
+    let fixture = Fixture::open();
+    let mut connector = FakeConnector::new(empty_discover());
+    connector.enrich = Mutex::new(vec![
+        EnrichOutcome::Ok(sample_enrichment()),
+        EnrichOutcome::Throttled,
+    ]);
+    let api = FakeApi::with_candidates(&["old-one", "old-two", "old-three"]);
+    let outcome = run(&fixture, &connector, &api).await;
+    assert_eq!(outcome.status, "throttled");
+    assert_eq!(outcome.enriched, 1);
+    assert_eq!(attempted(&connector), ["old-one", "old-two"]);
+}
+
+#[tokio::test]
+async fn a_failed_candidate_request_does_not_fail_the_run() {
+    let fixture = Fixture::open();
+    let connector = FakeConnector::new(three_new());
+    let api = FakeApi {
+        candidates: None,
+        ..FakeApi::grant()
+    };
+    let outcome = run(&fixture, &connector, &api).await;
+    assert_eq!(outcome.status, "ok");
+    assert_eq!(outcome.enriched, 3);
+    assert_eq!(api.count("candidates"), 1);
+    assert_eq!(api.count("finish:"), 1);
+}
+
+#[tokio::test]
+async fn only_a_throttled_failure_report_stops_the_run() {
+    let reports: [(Report, &str, usize); 2] = [
+        (
+            || Err(Error::Message("unavailable".to_owned())),
+            "partial",
+            3,
+        ),
+        (
+            || Err(Error::Message("throttled".to_owned())),
+            "throttled",
+            1,
+        ),
+    ];
+    for (failure_report, status, attempts) in reports {
+        let fixture = Fixture::open();
+        let mut connector = FakeConnector::new(three_new());
+        connector.enrich = Mutex::new(vec![EnrichOutcome::Failed]);
+        let api = FakeApi {
+            failure_report,
+            ..FakeApi::grant()
+        };
+        let outcome = run(&fixture, &connector, &api).await;
+        assert_eq!(outcome.status, status);
+        assert_eq!(attempted(&connector).len(), attempts);
+    }
+}
+
+#[tokio::test]
+async fn the_http_client_reads_candidates_and_reports_a_failure() {
+    let origin = crate::api::test_http::spawn(|path, raw| {
+        let body = if path.ends_with("/enrichment-candidates") {
+            assert!(raw.starts_with("GET /bridge/runs/run-1/"));
+            r#"{"handles":["ada","grace"]}"#
+        } else {
+            assert!(raw.starts_with("POST /bridge/runs/run-1/enrichment-failures "));
+            "{}"
+        };
+        crate::api::test_http::TestReply {
+            status: if path.contains("run-2") { 429 } else { 200 },
+            location: None,
+            body: body.to_owned(),
+        }
+    })
+    .await;
+    let http = crate::api::client::ApiClient::new("1.0.0").expect("client");
+    let api = crate::api::runs::HttpRunApi {
+        http: &http,
+        api_base_url: &origin,
+        access_token: "token",
+    };
+    let handles = api.enrichment_candidates("run-1").await.expect("handles");
+    assert_eq!(handles, ["ada", "grace"]);
+    api.enrichment_failed("run-1", "ada").await.expect("report");
+}
+
+fn two_failures_then_a_success(count: usize) -> Vec<EnrichOutcome> {
+    (0..count)
+        .map(|index| {
+            if index % 3 == 2 {
+                EnrichOutcome::Ok(sample_enrichment())
+            } else {
+                EnrichOutcome::Failed
+            }
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn a_rejected_profile_does_not_block_the_ones_after_it() {
+    let fixture = Fixture::open();
+    let connector = FakeConnector::new(three_new());
+    let api = FakeApi {
+        rejected: Some("ada"),
+        ..FakeApi::grant()
+    };
+    let outcome = run(&fixture, &connector, &api).await;
+    assert_eq!(outcome.status, "partial");
+    assert_eq!(outcome.enriched, 2);
+    assert_eq!(attempted(&connector), ["ada", "grace", "lin"]);
+    assert_eq!(api.count("failed:ada"), 1);
+}
+
+#[tokio::test]
+async fn a_server_that_is_down_keeps_the_person_pending() {
+    let fixture = Fixture::open();
+    let connector = FakeConnector::new(three_new());
+    let api = FakeApi {
+        rejected: Some("*"),
+        failure_report: || Err(Error::Message("down".to_owned())),
+        ..FakeApi::grant()
+    };
+    let result = execute_run(&fixture.request(), &connector, &api, &InstantPacer).await;
+    assert!(matches!(result, Err(Error::ExchangeFailed)));
+    let open = open_sync_run(&fixture.db, "https://api.example.test", "user-1", LINKEDIN)
+        .expect("read")
+        .expect("open run");
+    let cursor: Cursor =
+        serde_json::from_str(&open.cursor_json.expect("cursor")).expect("parse cursor");
+    assert_eq!(cursor.pending_enrich, ["ada", "grace", "lin"]);
+    assert_eq!(cursor.failed, [] as [String; 0]);
+}
+
+#[tokio::test]
+async fn three_failures_in_a_row_stop_the_run() {
+    let fixture = Fixture::open();
+    let mut connector = FakeConnector::new(empty_discover());
+    connector.enrich = Mutex::new(vec![EnrichOutcome::Failed; 5]);
+    let api = FakeApi::with_candidates(&["a", "b", "c", "d", "e"]);
+    let outcome = run(&fixture, &connector, &api).await;
+    assert_eq!(outcome.status, "partial");
+    assert_eq!(attempted(&connector), ["a", "b", "c"]);
+}
+
+#[tokio::test]
+async fn a_success_resets_the_failures_in_a_row() {
+    let fixture = Fixture::open();
+    let mut connector = FakeConnector::new(empty_discover());
+    connector.enrich = Mutex::new(two_failures_then_a_success(5));
+    let api = FakeApi::with_candidates(&["a", "b", "c", "d", "e"]);
+    run(&fixture, &connector, &api).await;
+    assert_eq!(attempted(&connector).len(), 5);
+}
+
+#[tokio::test]
+async fn a_resumed_run_keeps_the_failures_in_a_row() {
+    let fixture = Fixture::open();
+    let mut cursor = enrich_phase_cursor(&["c", "d"], &[], &["a", "b"]);
+    cursor.failed_in_row = 2;
+    insert_open_run(&fixture, &serde_json::to_string(&cursor).expect("cursor"));
+    let mut connector = FakeConnector::new(empty_discover());
+    connector.enrich = Mutex::new(vec![EnrichOutcome::Failed; 2]);
+    let api = FakeApi::grant();
+    run(&fixture, &connector, &api).await;
+    assert_eq!(attempted(&connector), ["c"]);
+}
+
+#[tokio::test]
+async fn a_report_for_a_deleted_person_counts_as_recorded() {
+    let origin = crate::api::test_http::spawn(|path, _raw| {
+        let code = if path.contains("run-gone") {
+            "bridge_run_not_found"
+        } else {
+            "contact_not_found"
+        };
+        crate::api::test_http::TestReply {
+            status: 404,
+            location: None,
+            body: format!(r#"{{"error":{{"code":"{code}"}}}}"#),
+        }
+    })
+    .await;
+    let http = crate::api::client::ApiClient::new("1.0.0").expect("client");
+    let api = crate::api::runs::HttpRunApi {
+        http: &http,
+        api_base_url: &origin,
+        access_token: "token",
+    };
+    api.enrichment_failed("run-1", "ada")
+        .await
+        .expect("deleted");
+    assert!(api.enrichment_failed("run-gone", "ada").await.is_err());
 }

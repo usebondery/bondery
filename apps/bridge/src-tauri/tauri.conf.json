@@ -36,6 +36,5 @@
     }
   },
   "identifier": "com.usebondery.bridge",
-  "productName": "Bondery Bridge",
-  "version": "0.1.0"
+  "productName": "Bondery Bridge"
 }

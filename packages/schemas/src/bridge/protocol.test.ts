@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { LINKEDIN_HANDLE_MAX_LENGTH } from "#bridge/linkedin.js";
+import { LINKEDIN_HANDLE_MAX_LENGTH, LINKEDIN_PHOTO_URL_MAX_LENGTH } from "#bridge/linkedin.js";
 import {
   BRIDGE_DISCOVER_CONNECTIONS_MAX,
   BRIDGE_DISPLAY_NAME_MAX_LENGTH,
@@ -11,6 +11,7 @@ import {
   BRIDGE_REQUEST_ID_MAX_LENGTH,
   bridgeDispatchSchema,
   bridgeReplySchema,
+  bridgeSessionResultSchema,
 } from "#bridge/protocol.js";
 
 const RUN_ID = "33333333-3333-4333-8333-333333333333";
@@ -61,6 +62,7 @@ describe("bridge protocol schemas", () => {
         ok: true,
         result: {
           displayName: "Ada Lovelace",
+          photoUrl: null,
           publicIdentifier: "ada-lovelace",
           status: "signed_in",
         },
@@ -227,6 +229,7 @@ describe("bridge protocol field limits", () => {
         ok: true,
         result: {
           displayName: "n".repeat(BRIDGE_DISPLAY_NAME_MAX_LENGTH + 1),
+          photoUrl: null,
           publicIdentifier: "ada",
           status: "signed_in",
         },
@@ -239,6 +242,25 @@ describe("bridge protocol field limits", () => {
       ).success,
       false,
     );
+  });
+
+  it("requires a nullable HTTPS photo on a signed-in session", () => {
+    const signedIn = {
+      displayName: "Ada Lovelace",
+      photoUrl: "https://media.licdn.com/ada.jpg",
+      publicIdentifier: "ada-lovelace",
+      status: "signed_in" as const,
+    };
+    const accepts = (value: unknown) => bridgeSessionResultSchema.safeParse(value).success;
+    const { photoUrl: _photoUrl, ...withoutPhoto } = signedIn;
+
+    assert.equal(accepts(signedIn), true);
+    assert.equal(accepts({ ...signedIn, photoUrl: null }), true);
+    assert.equal(accepts(withoutPhoto), false);
+    assert.equal(accepts({ ...signedIn, photoUrl: "http://media.licdn.com/ada.jpg" }), false);
+    assert.equal(accepts({ ...signedIn, photoUrl: "data:image/png;base64,AA==" }), false);
+    const long = `https://media.licdn.com/${"a".repeat(LINKEDIN_PHOTO_URL_MAX_LENGTH)}`;
+    assert.equal(accepts({ ...signedIn, photoUrl: long }), false);
   });
 
   it("rejects discover lists past their maximum", () => {

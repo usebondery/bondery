@@ -322,6 +322,9 @@ importers:
 
   apps/bridge:
     dependencies:
+      '@bondery/branding':
+        specifier: workspace:*
+        version: link:../../packages/branding
       '@bondery/helpers':
         specifier: workspace:*
         version: link:../../packages/helpers
@@ -340,9 +343,18 @@ importers:
       '@mantine/hooks':
         specifier: ^9.6.3
         version: 9.6.3(react@19.3.0)
+      '@mantine/notifications':
+        specifier: ^9.8.1
+        version: 9.8.1(@mantine/core@9.6.3(@mantine/hooks@9.6.3(react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@mantine/hooks@9.6.3(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@tabler/icons-react':
+        specifier: ^3.48.0
+        version: 3.48.0(react@19.3.0)
       '@tauri-apps/api':
         specifier: ^2.13.0
         version: 2.13.0
+      flag-icons:
+        specifier: ^7.6.0
+        version: 7.6.0
       i18next:
         specifier: ^27.2.2
         version: 27.2.2(typescript@7.0.2)

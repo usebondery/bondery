@@ -143,9 +143,10 @@ const bridgeRunTooSoonDetailsSchema = z
   })
   .meta({ title: "BridgeRunTooSoonDetails" }) satisfies z.ZodType<BridgeRunTooSoonDetails>;
 
+/** The server sends the shared error envelope, so `error` also has `message`, `doc_url` and others. */
 const bridgeRunTooSoonBodySchema = z.object({
   error: z
-    .object({
+    .looseObject({
       code: z.literal("bridge_run_too_soon").describe("Machine-readable error code"),
       details: bridgeRunTooSoonDetailsSchema.describe(
         "When the next run is allowed, and which computer holds the window",

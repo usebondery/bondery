@@ -8,6 +8,8 @@ import { loadTestEnv } from "./load-test-env.js";
 describe("bridge manifest", () => {
   it("returns the Bridge manifest without auth", async () => {
     loadTestEnv();
+    // An operator can write the origin with a trailing slash. The Bridge compares origins.
+    process.env["BONDERY_PUBLIC_WEBAPP_URL"] = "https://app.example.test/";
 
     const { createTestApp } = await import("./create-test-app.js");
     const app = await createTestApp();
@@ -22,6 +24,7 @@ describe("bridge manifest", () => {
     assert.equal(manifest.oauth.authorizationEndpoint.endsWith("/oauth2/authorize"), true);
     assert.equal(manifest.oauth.tokenEndpoint.endsWith("/oauth2/token"), true);
     assert.equal(manifest.oauth.revocationEndpoint.endsWith("/oauth2/revoke"), true);
+    assert.equal(manifest.webappUrl, "https://app.example.test");
     await app.close();
   });
 });

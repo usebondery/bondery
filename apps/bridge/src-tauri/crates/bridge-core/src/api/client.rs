@@ -5,6 +5,11 @@ use reqwest::header::{HeaderMap, HeaderValue, AUTHORIZATION, CONTENT_TYPE};
 
 use crate::error::{host_of, transport_failure, Error};
 
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
+/// Shared by all addresses of a host. Without it, one dead address uses up the request
+/// timeout and the next address is never tried.
+const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
+
 pub const VERSION_HEADER: &str = "X-Bondery-Bridge-Version";
 pub const DEVICE_HEADER: &str = "X-Bondery-Bridge-Device";
 const BODY_LIMIT: usize = 1_048_576;
@@ -21,11 +26,24 @@ pub struct HttpResponse {
     pub body: String,
 }
 
+impl HttpResponse {
+    /// The error for an answer that the caller cannot accept. A Bondery server answers in
+    /// JSON, so any other body comes from something in front of it.
+    pub fn rejection(&self, url: &str) -> Error {
+        if serde_json::from_str::<serde::de::IgnoredAny>(&self.body).is_ok() {
+            Error::ExchangeFailed
+        } else {
+            Error::Unreachable { host: host_of(url) }
+        }
+    }
+}
+
 impl ApiClient {
     pub fn new(version: impl Into<String>) -> Result<Self, Error> {
         let http = reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::limited(5))
-            .timeout(Duration::from_secs(30))
+            .timeout(REQUEST_TIMEOUT)
+            .connect_timeout(CONNECT_TIMEOUT)
             .build()
             .map_err(|error| Error::Message(error.to_string()))?;
         Ok(Self {
@@ -165,6 +183,10 @@ impl ApiClient {
         }
         if status == 426 {
             return Err(Error::AppTooOld { host: host_of(url) });
+        }
+        // The server or its gateway is down. No caller reads anything else from a 5xx.
+        if status >= 500 {
+            return Err(Error::Unreachable { host: host_of(url) });
         }
         Ok(HttpResponse { status, body: text })
     }

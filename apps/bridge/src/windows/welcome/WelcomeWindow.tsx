@@ -4,44 +4,29 @@ import {
   cancelSignIn,
   continueWithoutMove,
   openApplicationsFolder,
+  openDownload,
   openSignInLink,
   startSignIn,
-  type WelcomeView,
   welcomeView,
 } from "../../lib/ipc";
+import { useBridgeRead } from "../../lib/useBridgeSnapshot";
+import { useCommand } from "../main/useCommand";
 import { WelcomePanel } from "./WelcomePanel";
 
-const SIGN_IN_POLL_MS = 400;
+const COPIED_MS = 4000;
 
 export function WelcomeWindow() {
-  const [view, setView] = useState<WelcomeView | null>(null);
+  const { data: view, reload } = useBridgeRead(welcomeView);
   const [copied, setCopied] = useState(false);
-  const [hideError, setHideError] = useState(false);
+  const run = useCommand(reload);
 
   useEffect(() => {
-    let active = true;
-    const load = () => {
-      detachPromise(
-        welcomeView().then(
-          (next) => {
-            if (active) {
-              setView(next);
-            }
-          },
-          () => undefined,
-        ),
-      );
-    };
-    load();
-    const timer = window.setInterval(load, SIGN_IN_POLL_MS);
-    return () => {
-      active = false;
-      window.clearInterval(timer);
-    };
-  }, []);
-
-  const shown =
-    view !== null && hideError && view.phase === "error" ? { ...view, phase: "idle" } : view;
+    if (!copied) {
+      return;
+    }
+    const timer = setTimeout(() => setCopied(false), COPIED_MS);
+    return () => clearTimeout(timer);
+  }, [copied]);
 
   return (
     <WelcomePanel
@@ -50,11 +35,7 @@ export function WelcomeWindow() {
         detachPromise(cancelSignIn());
       }}
       onContinueWithoutMove={() => {
-        detachPromise(
-          continueWithoutMove()
-            .then(() => welcomeView())
-            .then(setView, () => undefined),
-        );
+        run(continueWithoutMove);
       }}
       onCopyLink={() => {
         const url = view?.signInUrl;
@@ -68,25 +49,20 @@ export function WelcomeWindow() {
         );
       }}
       onOpenApplications={() => {
-        detachPromise(openApplicationsFolder());
+        run(openApplicationsFolder);
       }}
       onOpenBrowser={() => {
         detachPromise(openSignInLink());
       }}
       onSignIn={(address) => {
-        setHideError(false);
         setCopied(false);
-        detachPromise(startSignIn(address ?? undefined));
+        // The view carries the reason of a failed sign-in, so a rejection only reloads.
+        detachPromise(startSignIn(address ?? undefined).then(reload, reload));
       }}
-      onTryAgain={() => setHideError(true)}
       onUpdate={() => {
-        detachPromise(
-          welcomeView().then((next) => {
-            setView(next);
-          }),
-        );
+        detachPromise(openDownload());
       }}
-      view={shown}
+      view={view}
     />
   );
 }

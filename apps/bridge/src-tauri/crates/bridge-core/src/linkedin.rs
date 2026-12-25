@@ -7,8 +7,10 @@ use uuid::Uuid;
 use crate::account::BridgeCore;
 use crate::connector::Connector;
 use crate::error::Error;
+use crate::launch::{landing, ViewTarget};
 use crate::mailbox::{reply_status, Accepted, Mailbox, OpKind};
 use crate::navigation::{linkedin_navigation, Navigation};
+use crate::photo::{delete_photo, PhotoOwner, PhotoSlot, SeenPhoto};
 use crate::settings::Database;
 use crate::sync::state::{connector_row, upsert_connector, ConnectorRow, LINKEDIN};
 
@@ -30,6 +32,8 @@ pub struct ConnectUpdate {
     pub new_name: String,
     pub old_name: String,
     pub computer: String,
+    /// Where the main window goes. Set only on the update that ends an attempt.
+    pub landing: Option<ViewTarget>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -59,6 +63,7 @@ pub struct LinkedInFlow {
     pending_member: Option<Member>,
     run_id: Option<String>,
     mailbox: Mailbox,
+    seen_photo: Option<SeenPhoto>,
 }
 
 impl LinkedInFlow {
@@ -72,6 +77,7 @@ impl LinkedInFlow {
             pending_member: None,
             run_id: None,
             mailbox: Mailbox::default(),
+            seen_photo: None,
         }
     }
 
@@ -140,7 +146,11 @@ impl LinkedInFlow {
                 status,
                 display_name,
                 public_id,
-            } => self.on_session(db, &status, display_name, public_id, now_ms),
+                photo_url,
+            } => {
+                self.seen_photo = SeenPhoto::from_session(public_id.as_deref(), photo_url);
+                self.on_session(db, &status, display_name, public_id, now_ms)
+            }
             Accepted::Baseline {
                 watermark_ms,
                 recent_urns,
@@ -172,6 +182,7 @@ impl LinkedInFlow {
                     "not_connected".clone_into(&mut row.session);
                     row.watching = false;
                     upsert_connector(db, &row)?;
+                    delete_photo(db, &linkedin_slot(&owner, row.account_ref))?;
                 }
             }
         }
@@ -226,8 +237,10 @@ impl LinkedInFlow {
                 "not_connected".clone_into(&mut row.session);
                 row.watching = false;
                 upsert_connector(db, &row)?;
+                delete_photo(db, &linkedin_slot(&owner, row.account_ref))?;
             }
         }
+        self.seen_photo = None;
         self.set_phase("disclosure");
         self.mailbox.clear();
         self.pending_member = None;
@@ -402,6 +415,7 @@ impl LinkedInFlow {
             new_name: self.new_name.clone(),
             old_name: self.old_name.clone(),
             computer: self.computer.clone(),
+            landing: None,
         }
     }
 }
@@ -431,6 +445,15 @@ fn envelope(op: &str, run_id: &str, request_id: &str) -> Result<String, Error> {
     });
     let _: crate::schemas::bridge_dispatch::BridgeDispatch = serde_json::from_value(value.clone())?;
     Ok(value.to_string())
+}
+
+fn linkedin_slot(owner: &Owner, account_ref: String) -> PhotoSlot {
+    PhotoSlot {
+        api_origin: owner.origin.clone(),
+        user_id: owner.user_id.clone(),
+        owner: PhotoOwner::LinkedIn,
+        account_ref,
+    }
 }
 
 fn signed_in(db: &Database) -> Result<bool, Error> {
@@ -533,6 +556,7 @@ impl BridgeCore {
         let name = other_linkedin_computer(body, self.computer_name());
         let next = heartbeat_next_allowed(body);
         let mut live = lock(&self.live);
+        let before = live.clone();
         if let Some(computer) = name {
             live.synced_elsewhere = true;
             live.elsewhere_computer = computer;
@@ -542,6 +566,11 @@ impl BridgeCore {
         }
         live.next_allowed_at = next;
         live.lease_allows_sync = next.is_none_or(|at| now_ms() / 1000 >= at);
+        let changed = *live != before;
+        drop(live);
+        if changed {
+            self.touch();
+        }
     }
 
     pub(crate) fn linkedin_phase(&self) -> String {
@@ -569,12 +598,12 @@ impl BridgeCore {
                 .then(|| live.elsewhere_computer.clone())
                 .filter(|name| !name.is_empty())
         };
-        lock(&self.linkedin).start(&self.db, elsewhere.as_deref(), now_ms)
+        self.flow_try(|flow| flow.start(&self.db, elsewhere.as_deref(), now_ms))
     }
 
     #[must_use]
     pub fn linkedin_confirm_here(&self, now_ms: i64) -> ConnectUpdate {
-        lock(&self.linkedin).confirm_here(now_ms)
+        self.flow(|flow| flow.confirm_here(now_ms))
     }
 
     /// Handle a `LinkedIn` page load during connect.
@@ -583,7 +612,7 @@ impl BridgeCore {
     ///
     /// Returns [`Error`] when a dispatch envelope cannot be built.
     pub fn linkedin_page(&self, url: &str, now_ms: i64) -> Result<ConnectUpdate, Error> {
-        lock(&self.linkedin).page(url, now_ms)
+        self.flow_try(|flow| flow.page(url, now_ms))
     }
 
     /// Accept one connector reply.
@@ -592,9 +621,10 @@ impl BridgeCore {
     ///
     /// Returns [`Error`] when connector state cannot be stored.
     pub fn linkedin_reply(&self, body: &str, now_ms: i64) -> Result<ConnectUpdate, Error> {
-        let update = lock(&self.linkedin).reply(&self.db, body, now_ms)?;
-        self.note_connected(&update);
-        Ok(update)
+        let update = self.flow_try(|flow| flow.reply(&self.db, body, now_ms));
+        let seen = lock(&self.linkedin).seen_photo.take();
+        self.note_seen_photo(seen);
+        update
     }
 
     /// Fail the outstanding request when its deadline has passed.
@@ -603,9 +633,7 @@ impl BridgeCore {
     ///
     /// Returns [`Error`] when connector state cannot be stored.
     pub fn linkedin_deadline(&self, request_id: &str, now_ms: i64) -> Result<ConnectUpdate, Error> {
-        let update = lock(&self.linkedin).deadline(&self.db, request_id, now_ms)?;
-        self.note_connected(&update);
-        Ok(update)
+        self.flow_try(|flow| flow.deadline(&self.db, request_id, now_ms))
     }
 
     /// Switch to the `LinkedIn` account that just signed in.
@@ -614,27 +642,27 @@ impl BridgeCore {
     ///
     /// Returns [`Error`] when connector state cannot be stored or a dispatch envelope cannot be built.
     pub fn linkedin_switch(&self, now_ms: i64) -> Result<ConnectUpdate, Error> {
-        lock(&self.linkedin).switch(&self.db, now_ms)
+        self.flow_try(|flow| flow.switch(&self.db, now_ms))
     }
 
     #[must_use]
     pub fn linkedin_stay(&self) -> ConnectUpdate {
-        lock(&self.linkedin).stay()
+        self.flow(LinkedInFlow::stay)
     }
 
     #[must_use]
     pub fn linkedin_show(&self) -> ConnectUpdate {
-        lock(&self.linkedin).show()
+        self.flow(|flow| flow.show())
     }
 
     #[must_use]
     pub fn linkedin_cancel(&self) -> ConnectUpdate {
-        lock(&self.linkedin).cancel()
+        self.flow(LinkedInFlow::cancel)
     }
 
     #[must_use]
     pub fn linkedin_closed(&self) -> ConnectUpdate {
-        lock(&self.linkedin).closed()
+        self.flow(LinkedInFlow::closed)
     }
 
     /// Disconnect `LinkedIn` on this computer and keep the watermark for the same account.
@@ -643,12 +671,53 @@ impl BridgeCore {
     ///
     /// Returns [`Error`] when connector state cannot be stored.
     pub fn disconnect_linkedin(&self) -> Result<ConnectUpdate, Error> {
-        let update = lock(&self.linkedin).disconnect(&self.db)?;
-        self.note_connected(&update);
+        let update = self.flow_try(|flow| flow.disconnect(&self.db))?;
+        // The connector row changed even when the flow was already at the disclosure.
+        self.touch();
         Ok(update)
     }
 
-    fn note_connected(&self, update: &ConnectUpdate) {
+    /// Run one flow step and report a phase change to the rest of the app.
+    fn flow_try(
+        &self,
+        step: impl FnOnce(&mut LinkedInFlow) -> Result<ConnectUpdate, Error>,
+    ) -> Result<ConnectUpdate, Error> {
+        let mut flow = lock(&self.linkedin);
+        let before = flow.phase.clone();
+        let result = step(&mut flow);
+        let moved = flow.phase != before;
+        drop(flow);
+        match result {
+            Ok(mut update) => {
+                if moved {
+                    self.settle(&mut update);
+                }
+                Ok(update)
+            }
+            Err(error) => {
+                if moved {
+                    self.touch();
+                }
+                Err(error)
+            }
+        }
+    }
+
+    /// [`Self::flow_try`] for a step that cannot fail.
+    fn flow(&self, step: impl FnOnce(&mut LinkedInFlow) -> ConnectUpdate) -> ConnectUpdate {
+        let mut flow = lock(&self.linkedin);
+        let before = flow.phase.clone();
+        let mut update = step(&mut flow);
+        let moved = flow.phase != before;
+        drop(flow);
+        if moved {
+            self.settle(&mut update);
+        }
+        update
+    }
+
+    /// The flow entered a new phase: store what follows from it, then announce it.
+    fn settle(&self, update: &mut ConnectUpdate) {
         if update.phase == "connected" {
             let mut live = lock(&self.live);
             live.synced_elsewhere = false;
@@ -658,6 +727,12 @@ impl BridgeCore {
                 log::warn!("linkedin seen: {}", error.code());
             }
         }
+        let setup_done = self.db.setup_done().unwrap_or_else(|error| {
+            log::warn!("read setup state: {}", error.code());
+            false
+        });
+        update.landing = landing(&update.phase, setup_done);
+        self.touch();
     }
 }
 
@@ -740,7 +815,7 @@ mod tests {
         let request_id = eval["requestId"].as_str().unwrap();
         let run_id = eval["runId"].as_str().unwrap();
         format!(
-            r#"{{"ok":true,"requestId":"{request_id}","result":{{"displayName":"{name}","publicIdentifier":"{public_id}","status":"signed_in"}},"runId":"{run_id}","v":1}}"#
+            r#"{{"ok":true,"requestId":"{request_id}","result":{{"displayName":"{name}","photoUrl":null,"publicIdentifier":"{public_id}","status":"signed_in"}},"runId":"{run_id}","v":1}}"#
         )
     }
 
@@ -1017,6 +1092,7 @@ mod tests {
         let core = BridgeCore::open_with(
             &dir,
             CoreConfig {
+                default_server: "https://app.example.test".to_owned(),
                 version: "0.1.0".to_owned(),
                 platform: None,
                 computer_name: "Laptop".to_owned(),

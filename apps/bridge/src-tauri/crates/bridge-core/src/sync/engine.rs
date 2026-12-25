@@ -7,7 +7,7 @@ use crate::api::runs::HttpRunApi;
 use crate::error::Error;
 use crate::shell::local_day;
 use crate::sync::budget::enrich_gap_seconds;
-use crate::sync::run::{execute_run, Pacer, RunOutcome, RunRequest, SyncConnector};
+use crate::sync::run::{execute_run, Pacer, RunOutcome, RunRequest, RunTrigger, SyncConnector};
 use crate::sync::scheduler::{
     jitter_minutes, next_daily_run_at, should_resume, should_start_scheduled, sync_now_allowed,
 };
@@ -90,7 +90,7 @@ impl BridgeCore {
     /// Returns [`Error`] when local state or the server call fails.
     pub async fn run_linkedin<C, P>(
         &self,
-        trigger: &str,
+        trigger: RunTrigger,
         connector: &C,
         pacer: &P,
         now: i64,
@@ -105,10 +105,23 @@ impl BridgeCore {
         let outcome = self
             .run_linkedin_inner(trigger, connector, pacer, now, tz)
             .await;
+        // Before the syncing flag drops, so no repaint shows the old result in between.
+        match &outcome {
+            Ok(done)
+                if done.status == "ok" || done.status == "partial" || done.elsewhere.is_some() =>
+            {
+                self.note_server_answered();
+            }
+            Ok(_) => {}
+            Err(error) => self.note_server_failure(error),
+        }
         self.set_syncing(false);
         crate::sync::linkedin_run::stop(&self.run);
         let outcome = outcome?;
-        self.apply_run_outcome(&outcome, now, tz)?;
+        let stored = self.apply_run_outcome(&outcome, now, tz);
+        self.touch();
+        stored?;
+        self.refresh_photos().await;
         Ok(outcome)
     }
 
@@ -135,7 +148,7 @@ impl BridgeCore {
 
     async fn run_linkedin_inner<C, P>(
         &self,
-        trigger: &str,
+        trigger: RunTrigger,
         connector: &C,
         pacer: &P,
         now: i64,
@@ -210,6 +223,7 @@ impl BridgeCore {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .syncing = syncing;
+        self.touch();
     }
 
     fn bind_device(&self, origin: &str, user_id: &str) -> Result<(), Error> {
@@ -260,6 +274,7 @@ impl BridgeCore {
         if row.session == "signed_in" {
             "check_in".clone_into(&mut row.session);
             crate::sync::state::upsert_connector(&self.db, &row)?;
+            self.touch();
         }
         Ok(())
     }
@@ -299,7 +314,9 @@ impl BridgeCore {
 
     /// Route a connector reply to the active run. Returns true when a run owns the reply.
     pub fn accept_run_reply(&self, body: &str, now_ms: i64) -> bool {
-        crate::sync::linkedin_run::accept(&self.run, body, now_ms)
+        let accepted = crate::sync::linkedin_run::accept(&self.run, body, now_ms);
+        self.note_seen_photo(crate::sync::linkedin_run::take_seen_photo(&self.run));
+        accepted
     }
 
     pub fn expire_run_op(&self, request_id: &str, now_ms: i64) {

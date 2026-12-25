@@ -238,6 +238,69 @@ describe("bridge devices and runs", () => {
     );
   });
 
+  it("signs out only the computer that asks and keeps its row", async () => {
+    assert.ok(app);
+    if (!app) {
+      throw new Error("test app was not created");
+    }
+    const server = app;
+    const owner = await signIn("Bridge Sign Out");
+    const other = await signIn("Bridge Sign Out Other");
+    // Each computer signs in from its own browser, so each has its own session.
+    const secondSession = await createNativeSession(owner.userId);
+    const secondTokens = await issueTokens(server, secondSession, randomInt(1024, 65_535));
+    const desk = await register(owner.tokens.access_token, { name: "Desk Mac" });
+    const travel = await register(secondTokens.access_token, { name: "Travel PC" });
+    const foreign = await register(other.tokens.access_token, { name: "Other Mac" });
+    const signOut = () =>
+      server.inject({
+        headers: bridgeHeaders(owner.tokens.access_token, desk.body.device.id),
+        method: "POST",
+        payload: {},
+        url: "/bridge/devices/current/sign-out",
+      });
+    const refresh = (tokens: TokenPair) =>
+      server.inject({
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        method: "POST",
+        payload: new URLSearchParams({
+          client_id: BRIDGE_OAUTH_CLIENT_ID,
+          grant_type: "refresh_token",
+          refresh_token: tokens.refresh_token,
+          resource: RESOURCE,
+        }).toString(),
+        url: "/auth/oauth2/token",
+      });
+    const signedOutAt = async (id: string) =>
+      (await prisma.bridgeDevice.findUniqueOrThrow({ where: { id } })).signedOutAt;
+
+    const crossTenant = await server.inject({
+      headers: bridgeHeaders(owner.tokens.access_token, foreign.body.device.id),
+      method: "POST",
+      payload: {},
+      url: "/bridge/devices/current/sign-out",
+    });
+    assert.equal(crossTenant.statusCode, 401, crossTenant.body);
+
+    const first = await signOut();
+    assert.equal(first.statusCode, 204, first.body);
+    assert.equal(first.body, "");
+    const at = await signedOutAt(desk.body.device.id);
+    assert.ok(at);
+
+    const second = await signOut();
+    assert.equal(second.statusCode, 401, second.body);
+    assert.equal(errorBody(second).error.code, "bridge_device_signed_out");
+    assert.deepEqual(await signedOutAt(desk.body.device.id), at);
+
+    const revoked = await refresh(owner.tokens);
+    assert.equal((revoked.json() as { error?: string }).error, "invalid_grant");
+    assert.equal(await signedOutAt(travel.body.device.id), null);
+    assert.equal(await signedOutAt(foreign.body.device.id), null);
+    assert.equal((await refresh(secondTokens)).statusCode, 200);
+    assert.equal((await refresh(other.tokens)).statusCode, 200);
+  });
+
   it("lets one of ten parallel acquires win", async () => {
     assert.ok(app);
     if (!app) {

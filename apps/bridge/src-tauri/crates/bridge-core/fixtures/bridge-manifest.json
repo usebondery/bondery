@@ -12,5 +12,6 @@
     "revocationEndpoint": "https://api.example.test/auth/oauth2/revoke",
     "scopes": ["openid"],
     "tokenEndpoint": "https://api.example.test/auth/oauth2/token"
-  }
+  },
+  "webappUrl": "https://app.example.test"
 }

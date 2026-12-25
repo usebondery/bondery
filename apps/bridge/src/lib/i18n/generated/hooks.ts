@@ -11,5 +11,10 @@ export function useBridgeTranslations(keyPrefix?: BridgePrefix) {
   return createNamespaceHook("Bridge", keyPrefix);
 }
 
-export const BRIDGE_NAMESPACES = ["Bridge"] as const;
+export function useLanguagesTranslations(): import("@bondery/translations").TranslateFn<"Languages">;
+export function useLanguagesTranslations() {
+  return createNamespaceHook("Languages");
+}
+
+export const BRIDGE_NAMESPACES = ["Bridge","Languages"] as const;
 export type BridgeNamespace = (typeof BRIDGE_NAMESPACES)[number];

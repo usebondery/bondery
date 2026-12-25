@@ -8,7 +8,6 @@ use uuid::Uuid;
 
 use crate::error::Error;
 
-pub const DEFAULT_SERVER: &str = "https://usebondery.com";
 pub const KEY_SERVER_ADDRESS: &str = "server.address";
 pub const KEY_API_ORIGIN: &str = "server.api_origin";
 pub const KEY_SUPPORTS_SYNC: &str = "server.supports_sync";
@@ -17,6 +16,7 @@ pub const KEY_DISPLAY_NAME: &str = "account.display_name";
 pub const KEY_EMAIL: &str = "account.email";
 pub const KEY_PICTURE: &str = "account.picture";
 pub const KEY_SIGNED_IN: &str = "account.signed_in";
+const KEY_SESSION_EXPIRED: &str = "account.session_expired";
 pub const KEY_TOKEN_ENDPOINT: &str = "oauth.token_endpoint";
 pub const KEY_REVOCATION_ENDPOINT: &str = "oauth.revocation_endpoint";
 pub const KEY_CLIENT_ID: &str = "oauth.client_id";
@@ -28,13 +28,13 @@ pub const KEY_NOTIFICATIONS: &str = "general.notifications";
 pub const KEY_PEOPLE_ADDED: &str = "notifications.people_added";
 pub const KEY_ATTENTION: &str = "notifications.attention";
 pub const KEY_LINKEDIN_DEFERRED: &str = "linkedin.deferred";
-pub const KEY_UI_LOCALE: &str = "ui.locale";
 pub const KEY_NOTICE_LEDGER: &str = "notifications.ledger";
+pub const KEY_SETUP_DONE: &str = "setup.done";
+pub const KEY_TRAY_HINT_SHOWN: &str = "ui.tray_hint_shown";
 pub const KEY_SYNC_HOUR: &str = "sync.hour";
 pub const KEY_PAUSED: &str = "sync.paused";
 pub const KEY_LAST_TIME_LABEL: &str = "sync.last_time_label";
 pub const KEY_ADDED_COUNT: &str = "sync.added_count";
-pub const KEY_UPDATES_AUTO: &str = "updates.auto";
 pub const KEY_LOG_LEVEL: &str = "log.level";
 pub const KEY_UPDATE_REQUIRED: &str = "runtime.update_required";
 
@@ -138,9 +138,7 @@ impl Database {
             display_name: self.get(KEY_DISPLAY_NAME)?,
             email: self.get(KEY_EMAIL)?,
             picture: self.get(KEY_PICTURE)?,
-            server_address: self
-                .get(KEY_SERVER_ADDRESS)?
-                .unwrap_or_else(|| DEFAULT_SERVER.to_owned()),
+            server_address: self.get(KEY_SERVER_ADDRESS)?.unwrap_or_default(),
             api_origin: self.get(KEY_API_ORIGIN)?,
             supports_sync: self.flag(KEY_SUPPORTS_SYNC, true)?,
             token_endpoint: self.get(KEY_TOKEN_ENDPOINT)?,
@@ -168,6 +166,7 @@ impl Database {
         self.with(|conn| {
             let tx = conn.unchecked_transaction()?;
             put(&tx, KEY_SIGNED_IN, bool_text(session.signed_in))?;
+            put(&tx, KEY_SESSION_EXPIRED, "false")?;
             put(&tx, KEY_USER_ID, &session.user_id)?;
             put(&tx, KEY_DISPLAY_NAME, &session.display_name)?;
             put(&tx, KEY_EMAIL, &session.email)?;
@@ -186,7 +185,26 @@ impl Database {
     }
 
     pub fn set_signed_in(&self, signed_in: bool) -> Result<(), Error> {
-        self.set(KEY_SIGNED_IN, bool_text(signed_in))
+        self.set(KEY_SIGNED_IN, bool_text(signed_in))?;
+        if !signed_in {
+            // Photos are personal data. They leave with the session, whatever ended it.
+            self.with(|conn| {
+                conn.execute("DELETE FROM photo", [])?;
+                Ok(())
+            })?;
+        }
+        Ok(())
+    }
+
+    /// The session ended without the user asking for it. The account is still theirs.
+    pub fn expire_session(&self) -> Result<(), Error> {
+        self.set_signed_in(false)?;
+        self.set(KEY_SESSION_EXPIRED, "true")
+    }
+
+    /// True while signed in, and while the account waits for a new sign-in.
+    pub fn has_account(&self) -> Result<bool, Error> {
+        Ok(self.flag(KEY_SIGNED_IN, false)? || self.flag(KEY_SESSION_EXPIRED, false)?)
     }
 
     pub fn set_update_required(&self, update_required: bool) -> Result<(), Error> {
@@ -210,16 +228,24 @@ impl Database {
         self.set(KEY_NOTIFICATIONS, bool_text(enabled))
     }
 
-    pub fn set_updates_auto(&self, enabled: bool) -> Result<(), Error> {
-        self.set(KEY_UPDATES_AUTO, bool_text(enabled))
-    }
-
     pub fn set_linkedin_deferred(&self, deferred: bool) -> Result<(), Error> {
         self.set(KEY_LINKEDIN_DEFERRED, bool_text(deferred))
     }
 
-    pub fn set_ui_locale(&self, locale: &str) -> Result<(), Error> {
-        self.set(KEY_UI_LOCALE, locale)
+    pub fn set_setup_done(&self) -> Result<(), Error> {
+        self.set(KEY_SETUP_DONE, bool_text(true))
+    }
+
+    pub fn setup_done(&self) -> Result<bool, Error> {
+        self.flag(KEY_SETUP_DONE, false)
+    }
+
+    pub fn set_tray_hint_shown(&self) -> Result<(), Error> {
+        self.set(KEY_TRAY_HINT_SHOWN, bool_text(true))
+    }
+
+    pub fn tray_hint_shown(&self) -> Result<bool, Error> {
+        self.flag(KEY_TRAY_HINT_SHOWN, false)
     }
 
     pub fn people_added(&self) -> Result<bool, Error> {
@@ -230,16 +256,8 @@ impl Database {
         Ok(self.flag(KEY_ATTENTION, true)? && self.flag(KEY_NOTIFICATIONS, true)?)
     }
 
-    pub fn updates_auto(&self) -> Result<bool, Error> {
-        self.flag(KEY_UPDATES_AUTO, true)
-    }
-
     pub fn linkedin_deferred(&self) -> Result<bool, Error> {
         self.flag(KEY_LINKEDIN_DEFERRED, false)
-    }
-
-    pub fn ui_locale(&self) -> Result<Option<String>, Error> {
-        self.get(KEY_UI_LOCALE)
     }
 
     pub fn get(&self, key: &str) -> Result<Option<String>, Error> {
@@ -298,7 +316,6 @@ impl Database {
 
 fn ensure_defaults(conn: &Connection) -> Result<(), Error> {
     for (key, value) in [
-        (KEY_SERVER_ADDRESS, DEFAULT_SERVER),
         (KEY_SUPPORTS_SYNC, "true"),
         (KEY_START_AT_LOGIN, "true"),
         (KEY_NOTIFICATIONS, "true"),
@@ -307,7 +324,6 @@ fn ensure_defaults(conn: &Connection) -> Result<(), Error> {
         (KEY_LINKEDIN_DEFERRED, "false"),
         (KEY_SYNC_HOUR, "2"),
         (KEY_PAUSED, "false"),
-        (KEY_UPDATES_AUTO, "true"),
         (KEY_LOG_LEVEL, "info"),
     ] {
         let present = conn
@@ -360,12 +376,16 @@ mod tests {
     #[test]
     fn migrations_apply_once_from_an_empty_file() {
         let (dir, db) = temp_db();
-        assert_eq!(db.applied_version().expect("version"), 1);
+        assert_eq!(db.applied_version().expect("version"), 2);
         let names = db.table_names().expect("tables");
-        for table in ["settings", "connector_state", "sync_run", "device"] {
+        for table in ["settings", "connector_state", "sync_run", "device", "photo"] {
             assert!(names.iter().any(|name| name == table), "{table}");
         }
-        let schema = include_str!("001_initial.sql").to_ascii_lowercase();
+        let schema = concat!(
+            include_str!("001_initial.sql"),
+            include_str!("002_photo.sql")
+        )
+        .to_ascii_lowercase();
         for word in ["token", "secret", "password", "cookie", "refresh"] {
             assert!(!schema.contains(word), "{word}");
         }
@@ -376,7 +396,7 @@ mod tests {
         drop(db);
 
         let again = Database::open(&dir.join("bridge.sqlite")).expect("reopen");
-        assert_eq!(again.applied_version().expect("version"), 1);
+        assert_eq!(again.applied_version().expect("version"), 2);
         assert_eq!(
             again.get(KEY_SERVER_ADDRESS).expect("get").as_deref(),
             Some("https://bondery.example.com")
@@ -395,7 +415,7 @@ mod tests {
         assert!(account.start_at_login);
         assert!(!account.paused);
         assert_eq!(account.sync_hour, 2);
-        assert_eq!(account.server_address, DEFAULT_SERVER);
+        assert_eq!(account.server_address, "");
         assert!(account.supports_sync);
         assert!(db.attention().expect("attention"));
         db.set_attention(false).expect("off");

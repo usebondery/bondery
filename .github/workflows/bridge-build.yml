@@ -5,6 +5,9 @@ on:
     paths:
       - "apps/bridge/**"
       - "packages/connectors/**"
+      - "packages/branding/**"
+      - "packages/mantine-next/**"
+      - "packages/translations/**"
       - "packages/schemas/src/bridge/**"
       - ".github/workflows/bridge-build.yml"
   workflow_dispatch: {}
@@ -60,17 +63,23 @@ jobs:
         shell: bash
         run: pnpm exec turbo run build --filter=@bondery/bridge...
 
-      - name: Check Rust formatting and bridge-core tests
+      - name: Check Rust formatting and tests
         shell: bash
         working-directory: apps/bridge/src-tauri
         run: |
           cargo fmt --check
-          cargo test -p bridge-core
+          cargo test --workspace
 
       - name: Clippy
         shell: bash
         working-directory: apps/bridge/src-tauri
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+      # The app has its default server built in. Pull requests have no secrets, so the public
+      # production address comes from the committed example.
+      - name: Create the Bridge production environment file
+        shell: bash
+        run: cp apps/bridge/.env.production.example apps/bridge/.env.production.local
 
       - name: Build unsigned Bondery Bridge
         shell: bash

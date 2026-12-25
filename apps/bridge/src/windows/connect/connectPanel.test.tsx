@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderWindow } from "../../test/render";
@@ -9,16 +9,15 @@ function renderPhase(phase: ConnectPhase, extra: Record<string, unknown> = {}) {
     onCancel: vi.fn(),
     onConnectHere: vi.fn(),
     onContinue: vi.fn(),
+    onDone: vi.fn(),
     onNotNow: vi.fn(),
     onSetPassword: vi.fn(),
     onShowWindow: vi.fn(),
     onStay: vi.fn(),
     onSwitch: vi.fn(),
-    onTryAgain: vi.fn(),
   };
   renderWindow(
     <ConnectPanel
-      host="usebondery.com"
       name="Ada Lovelace"
       phase={phase}
       statusLine="LinkedIn: synced today at 02:14 · 3 added"
@@ -28,6 +27,8 @@ function renderPhase(phase: ConnectPhase, extra: Record<string, unknown> = {}) {
   );
   return props;
 }
+
+const RISK = /don't allow automated tools/u;
 
 describe("connect panel", () => {
   it("shows the consent copy and keeps the legal note out of the UI", async () => {
@@ -44,22 +45,39 @@ describe("connect panel", () => {
     expect(props.onNotNow).toHaveBeenCalledWith();
   });
 
+  it("keeps the risk in the footer, tied to Continue", () => {
+    renderPhase("disclosure");
+    const risk = screen.getByText("LinkedIn's rules don't allow automated tools", { exact: false });
+    const next = screen.getByRole("button", { name: "Continue to LinkedIn" });
+    expect(next).toHaveAccessibleDescription(RISK);
+    // Outside the frame the footer is drawn in place: it holds the risk and both choices.
+    expect(risk.closest("div.mantine-Alert-root")?.parentElement).toContainElement(next);
+  });
+
   it("shows the waiting state", async () => {
     const user = userEvent.setup();
     const props = renderPhase("waiting");
     expect(
-      screen.getByText("Sign in to LinkedIn in the other window", { exact: false }),
+      screen.getByText("Sign in to LinkedIn in the other window", {
+        exact: false,
+        ignore: '[role="status"]',
+      }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Show LinkedIn window" }));
     expect(props.onShowWindow).toHaveBeenCalledWith();
   });
 
-  it("shows the closed state", async () => {
+  it("shows the disclosure again, with a toast, after the window closed", async () => {
     const user = userEvent.setup();
     const props = renderPhase("closed");
-    expect(screen.getByText("LinkedIn isn't connected", { exact: false })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Try again" }));
-    expect(props.onTryAgain).toHaveBeenCalledWith();
+    expect(await screen.findByText("LinkedIn didn't connect", { exact: false })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Continue to LinkedIn" }));
+    expect(props.onContinue).toHaveBeenCalledWith();
+    await waitFor(() =>
+      expect(
+        screen.queryByText("LinkedIn didn't connect", { exact: false }),
+      ).not.toBeInTheDocument(),
+    );
   });
 
   it("shows a different LinkedIn account", async () => {
@@ -86,6 +104,27 @@ describe("connect panel", () => {
     expect(props.onNotNow).toHaveBeenCalledWith();
     await user.click(screen.getByRole("button", { name: "Connect here too" }));
     expect(props.onConnectHere).toHaveBeenCalledWith();
+  });
+});
+
+describe("connect actions", () => {
+  it.each<[ConnectPhase, string]>([
+    ["disclosure", "Continue to LinkedIn"],
+    ["waiting", "Show LinkedIn window"],
+    ["closed", "Continue to LinkedIn"],
+    ["wrong_account", "Sign in as Ada Lovelace"],
+    ["elsewhere", "Not now"],
+    ["connected", "Done"],
+  ])("has one primary button in %s", (phase, primary) => {
+    renderPhase(phase, { newName: "Grace Hopper", oldName: "Ada Lovelace" });
+    const filled = screen
+      .getAllByRole("button")
+      .filter((button) => button.classList.contains("mantine-Button-root"))
+      .filter((button) => !["default", "subtle"].includes(button.dataset["variant"] ?? "filled"));
+    // While LinkedIn has its own window, the action is not here, so nothing is filled.
+    expect(filled.map((button) => button.textContent)).toEqual(
+      phase === "waiting" ? [] : [primary],
+    );
   });
 
   it("shows a real connection without asking to connect again", () => {

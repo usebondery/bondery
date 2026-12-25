@@ -50,6 +50,12 @@ impl TrayBadge {
         }
     }
 
+    /// The short status label: popup title, sidebar dot text, and hover text.
+    #[must_use]
+    pub fn label(self, locale: &str) -> String {
+        translate(locale, self.hover_key(), &[])
+    }
+
     /// File stem for the generated tray PNG.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
@@ -68,7 +74,7 @@ impl TrayBadge {
 /// Hover and accessibility text: `Bondery Bridge: {label}`.
 #[must_use]
 pub fn hover_text(locale: &str, badge: TrayBadge) -> String {
-    let label = translate(locale, badge.hover_key(), &[]);
+    let label = badge.label(locale);
     translate(locale, "Tray.Hover", &[("label", &label)])
 }
 

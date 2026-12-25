@@ -8,7 +8,9 @@ apps/bridge/                      Tauri 2 app, package "@bondery/bridge"
   src-tauri/
     Cargo.toml                    workspace members: ".", "crates/bridge-core"
     tauri.conf.json               identifier com.usebondery.bridge
-    capabilities/ui.json          local UI windows
+    capabilities/ui.json          main window
+    capabilities/ui-macos.json    macOS title bar drag
+    capabilities/tray.json        tray popup
     capabilities/linkedin-bridge.json
     schemas/*.json                generated from @bondery/schemas/bridge
     windows/hooks.nsh             NSIS_HOOK_PREUNINSTALL
@@ -16,6 +18,8 @@ apps/bridge/                      Tauri 2 app, package "@bondery/bridge"
 ```
 
 `bridge-core` modules: `account/`, `api/`, `store` via settings and sync state, `sync/`, `connector.rs`, `secrets` via keychain.
+
+`WebviewWindowBuilder::build` deadlocks on Windows from a sync command or event handler. Create windows only from `async` functions in `shell/windows.rs` and the popup module.
 
 Tauri shell modules stay thin: tray, windows, notifications, autostart, `connectors/{host,bridge}.rs`.
 

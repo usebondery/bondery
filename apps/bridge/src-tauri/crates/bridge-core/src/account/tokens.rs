@@ -192,11 +192,11 @@ async fn request_token(
         return Err(Error::InvalidGrant);
     }
     if !(200..300).contains(&response.status) {
-        return Err(Error::ExchangeFailed);
+        return Err(response.rejection(token_endpoint));
     }
     let access_token = body.access_token.filter(|value| !value.is_empty());
     let Some(access_token) = access_token else {
-        return Err(Error::ExchangeFailed);
+        return Err(response.rejection(token_endpoint));
     };
     Ok(IssuedTokens {
         access_token,

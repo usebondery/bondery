@@ -1,0 +1,88 @@
+/* The panel is at the inline start, but after the action area in the DOM. */
+.frame {
+  display: grid;
+  flex: 1;
+  grid-template: "panel main" minmax(0, 1fr) / var(--bridge-setup-panel-width) minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* The title bar lies over the top of this area. */
+.main {
+  display: flex;
+  flex-direction: column;
+  grid-area: main;
+  min-height: 0;
+  padding-top: var(--bridge-titlebar-height);
+  background: var(--mantine-color-body);
+}
+
+.scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 24px;
+  overflow-y: auto;
+  scroll-padding-bottom: 24px;
+}
+
+/* Auto margins centre a short column and still let a tall one scroll from its top. */
+.column {
+  width: 100%;
+  max-width: 24rem;
+  margin: auto;
+}
+
+.footer {
+  position: relative;
+  padding: 12px 24px 16px;
+  border-top: 1px solid transparent;
+}
+
+.footer:has(> :empty) {
+  display: none;
+}
+
+.footer[data-more] {
+  border-top-color: var(--mantine-color-default-border);
+}
+
+/* A line cut by the footer edge fades out, so it reads as more to scroll. */
+.footer[data-more]::before {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + 1px);
+  height: 24px;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(transparent, var(--mantine-color-body));
+}
+
+.footerColumn {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+/* Large text makes the page narrow: one scroll area, the panel below, nothing pinned. */
+@media (max-width: 599.98px) {
+  .frame {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .main {
+    flex: none;
+    padding-top: 0;
+  }
+
+  .scroll {
+    flex: none;
+    overflow: visible;
+  }
+
+  /* Nothing is pinned here, so there is no edge to fade into. */
+  .footer[data-more]::before {
+    content: none;
+  }
+}

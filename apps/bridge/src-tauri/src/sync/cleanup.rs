@@ -9,10 +9,13 @@ use bridge_core::{
     computer_name, current_platform, linkedin_data_dir, remove_all_data, BridgeCore, CleanupHost,
     CoreConfig, Error, OpenBrowser,
 };
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 
 use crate::connectors::host;
+use crate::logging;
 use crate::shell::apply_autostart;
+
+const IDENTIFIER: &str = "com.usebondery.bridge";
 
 pub struct AppCleanupHost<'a> {
     app: &'a AppHandle,
@@ -47,7 +50,12 @@ impl CleanupHost for CliCleanupHost {
 
 pub async fn run_cleanup(app: &AppHandle, core: &BridgeCore) -> Result<(), Error> {
     let host = AppCleanupHost { app };
-    remove_all_data(core, &host).await
+    remove_all_data(core, &host).await?;
+    match app.path().app_log_dir() {
+        Ok(dir) => logging::remove_dir(&dir),
+        Err(error) => log::warn!("log folder: {error}"),
+    }
+    Ok(())
 }
 
 /// Delete Bridge data without showing the UI. Used by `--uninstall-cleanup`.
@@ -61,6 +69,7 @@ pub fn uninstall_cleanup() -> Result<(), Error> {
     let core = BridgeCore::open(
         &data_dir,
         CoreConfig {
+            default_server: crate::DEFAULT_SERVER.to_owned(),
             version: env!("CARGO_PKG_VERSION").to_owned(),
             platform: current_platform(),
             computer_name: computer_name(),
@@ -69,28 +78,49 @@ pub fn uninstall_cleanup() -> Result<(), Error> {
     )?;
     let runtime = tokio::runtime::Runtime::new()?;
     let host = CliCleanupHost { data_dir };
-    runtime.block_on(remove_all_data(&core, &host))
+    runtime.block_on(remove_all_data(&core, &host))?;
+    logging::remove_dir(&default_log_dir()?);
+    Ok(())
 }
 
 pub fn default_data_dir() -> Result<PathBuf, Error> {
-    let home = std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(PathBuf::from)
-        .ok_or_else(|| Error::Message("The home directory is missing.".to_owned()))?;
+    let home = home_dir()?;
     if cfg!(target_os = "macos") {
         return Ok(home
             .join("Library")
             .join("Application Support")
-            .join("com.usebondery.bridge"));
+            .join(IDENTIFIER));
     }
     if cfg!(windows) {
         let appdata = std::env::var_os("APPDATA")
             .map_or_else(|| home.join("AppData").join("Roaming"), PathBuf::from);
-        return Ok(appdata.join("com.usebondery.bridge"));
+        return Ok(appdata.join(IDENTIFIER));
     }
     let data = std::env::var_os("XDG_DATA_HOME")
         .map_or_else(|| home.join(".local").join("share"), PathBuf::from);
-    Ok(data.join("com.usebondery.bridge"))
+    Ok(data.join(IDENTIFIER))
+}
+
+/// The same folder as Tauri's `app_log_dir`, for the cleanup that runs without an app.
+fn default_log_dir() -> Result<PathBuf, Error> {
+    if cfg!(target_os = "macos") {
+        return Ok(home_dir()?.join("Library").join("Logs").join(IDENTIFIER));
+    }
+    if cfg!(windows) {
+        let local = match std::env::var_os("LOCALAPPDATA") {
+            Some(local) => PathBuf::from(local),
+            None => home_dir()?.join("AppData").join("Local"),
+        };
+        return Ok(local.join(IDENTIFIER).join("logs"));
+    }
+    Ok(default_data_dir()?.join("logs"))
+}
+
+fn home_dir() -> Result<PathBuf, Error> {
+    std::env::var_os("HOME")
+        .or_else(|| std::env::var_os("USERPROFILE"))
+        .map(PathBuf::from)
+        .ok_or_else(|| Error::Message("The home directory is missing.".to_owned()))
 }
 
 #[cfg(target_os = "macos")]

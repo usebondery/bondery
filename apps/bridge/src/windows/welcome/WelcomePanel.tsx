@@ -1,206 +1,134 @@
-import { Button, List, Stack, Text, TextInput, Title } from "@mantine/core";
 import { useState } from "react";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import type { WelcomeView } from "../../lib/ipc";
-import { useFocusOnOpen } from "../useFocusOnOpen";
-import { welcomeError } from "./welcomeCopy";
-
-const DEFAULT_SERVER = "https://usebondery.com";
+import { hideToast } from "../../lib/resultToast";
+import { useSetupChrome } from "../main/setupContext";
+import { useResultToast } from "../main/useResultToast";
+import { DefaultServerStep } from "./DefaultServerStep";
+import { MoveStep } from "./MoveStep";
+import { OwnServerStep } from "./OwnServerStep";
+import { type SignInFlow, signInError } from "./signInError";
+import type { Arrival } from "./useSignInFocus";
+import { WaitingStep } from "./WaitingStep";
 
 interface WelcomePanelProps {
   copied: boolean;
+  /** A command other than sign-in did not work. */
   onCancel: () => void;
   onContinueWithoutMove: () => void;
   onCopyLink: () => void;
   onOpenApplications: () => void;
   onOpenBrowser: () => void;
+  /** Null signs in to the server of this build. */
   onSignIn: (address: string | null) => void;
-  onTryAgain: () => void;
   onUpdate: () => void;
   view: WelcomeView | null;
 }
 
-function WelcomePanel({
-  view,
-  copied,
-  onSignIn,
-  onCancel,
-  onOpenBrowser,
-  onCopyLink,
-  onTryAgain,
-  onUpdate,
-  onOpenApplications,
-  onContinueWithoutMove,
-}: WelcomePanelProps) {
-  const t = useBridgeTranslations();
-  const showMove = view?.showMoveStep === true;
-  const phase = showMove ? "move" : (view?.phase ?? "idle");
-  const headingRef = useFocusOnOpen<HTMLHeadingElement>(phase);
-  const [custom, setCustom] = useState(false);
-  const [preferDefault, setPreferDefault] = useState(false);
-  const [address, setAddress] = useState("");
-  const host = view?.host ?? "";
+const SIGN_IN_TOAST_ID = "bridge-sign-in";
 
-  return (
-    <Stack gap="md" p="lg">
-      <Title order={1} ref={headingRef} tabIndex={-1}>
-        {showMove ? t("Welcome.MoveTitle") : t("Welcome.Title")}
-      </Title>
-      {showMove ? (
-        <MoveBody
-          onContinueWithoutMove={onContinueWithoutMove}
-          onOpenApplications={onOpenApplications}
-        />
-      ) : null}
-      {!showMove && phase === "idle" ? (
-        <IdleBody
-          address={address}
-          custom={custom}
-          host={host}
-          onAddress={setAddress}
-          onCustom={setCustom}
-          onPreferDefault={setPreferDefault}
-          onSignIn={onSignIn}
-          preferDefault={preferDefault}
-        />
-      ) : null}
-      {!showMove && phase === "checking" ? (
-        <Stack gap="sm">
-          <Text aria-live="polite" role="status">
-            {t("Welcome.Checking", { host })}
-          </Text>
-          <Button onClick={() => onCancel()} variant="default">
-            {t("Welcome.Cancel")}
-          </Button>
-        </Stack>
-      ) : null}
-      {!showMove && phase === "waiting" ? (
-        <Stack gap="sm">
-          <Text aria-live="polite" role="status">
-            {t("Welcome.WaitingBody", { host })}
-          </Text>
-          <Button onClick={() => onOpenBrowser()}>{t("Welcome.OpenBrowser")}</Button>
-          <Button onClick={() => onCopyLink()} variant="default">
-            {t("Welcome.CopyLink")}
-          </Button>
-          {copied ? (
-            <Text aria-live="polite" role="status">
-              {t("Welcome.Copied")}
-            </Text>
-          ) : null}
-          <Button onClick={() => onCancel()} variant="default">
-            {t("Welcome.Cancel")}
-          </Button>
-        </Stack>
-      ) : null}
-      {!showMove && phase === "error" ? (
-        <Stack gap="sm">
-          <Text aria-live="polite" role="status">
-            {welcomeError(t, view?.errorCode ?? null, host)}
-          </Text>
-          {view?.errorCode === "app_too_old" ? (
-            <Button onClick={() => onUpdate()}>{t("Welcome.UpdateBridge")}</Button>
-          ) : (
-            <Button onClick={() => onTryAgain()}>{t("Welcome.TryAgain")}</Button>
-          )}
-        </Stack>
-      ) : null}
-    </Stack>
-  );
+/**
+ * The flow the screen opens on. An attempt tells it by its typed address. At rest, a stored
+ * server that is not the build's own opens the address form.
+ */
+function openingFlow(view: WelcomeView): SignInFlow {
+  // The binding also lets the field be absent.
+  if ((view.typedAddress ?? null) !== null) {
+    return "own";
+  }
+  return view.phase === "idle" && !view.defaultServer && view.serverAddress ? "own" : "default";
 }
 
-function MoveBody({
-  onOpenApplications,
-  onContinueWithoutMove,
-}: {
-  onOpenApplications: () => void;
-  onContinueWithoutMove: () => void;
-}) {
-  const t = useBridgeTranslations();
-  return (
-    <Stack gap="sm">
-      <Text>{t("Welcome.MoveWhy")}</Text>
-      <List type="ordered">
-        <List.Item>{t("Welcome.MoveStepQuit")}</List.Item>
-        <List.Item>{t("Welcome.MoveStepDrag")}</List.Item>
-        <List.Item>{t("Welcome.MoveStepOpen")}</List.Item>
-      </List>
-      <Button onClick={() => onOpenApplications()}>{t("Welcome.MoveOpen")}</Button>
-      <Text size="sm">{t("Welcome.MoveOpenHelp")}</Text>
-      <Button onClick={() => onContinueWithoutMove()} variant="subtle">
-        {t("Welcome.MoveContinue")}
-      </Button>
-    </Stack>
-  );
+/** The error the view reports now. A cancelled sign-in is not one. */
+function resultCode(view: WelcomeView, old: boolean): string | null {
+  const reports = view.phase === "waiting" || (view.phase === "error" && !old);
+  const code = reports ? (view.errorCode ?? null) : null;
+  return code === "cancelled" ? null : code;
 }
 
-function IdleBody({
-  host,
-  custom,
-  preferDefault,
-  address,
-  onAddress,
-  onCustom,
-  onPreferDefault,
-  onSignIn,
-}: {
-  host: string;
-  custom: boolean;
-  preferDefault: boolean;
-  address: string;
-  onAddress: (value: string) => void;
-  onCustom: (value: boolean) => void;
-  onPreferDefault: (value: boolean) => void;
-  onSignIn: (address: string | null) => void;
-}) {
-  const t = useBridgeTranslations();
+function WelcomePanel(props: WelcomePanelProps) {
+  const { view, onSignIn } = props;
+  useSetupChrome(view?.showMoveStep ? null : 1);
+  const [chosen, setChosen] = useState<SignInFlow | null>(null);
+  const [typed, setTyped] = useState<string | null>(null);
+  const [dismissed, setDismissed] = useState(false);
+  // The view a new attempt started from. Its error is old until the next read.
+  const [stale, setStale] = useState<WelcomeView | null>(null);
+  const [arrival, setArrival] = useState<Arrival>("open");
 
-  if (custom) {
+  const t = useBridgeTranslations();
+  const flow = view ? (chosen ?? openingFlow(view)) : "default";
+  const code = view ? resultCode(view, dismissed || view === stale) : null;
+  const result = code === null ? null : signInError(t, code, flow, view?.host ?? "");
+  useResultToast(SIGN_IN_TOAST_ID, result?.place === "toast" ? result.text : null);
+
+  if (view === null) {
+    return null;
+  }
+  if (view.showMoveStep) {
+    return <MoveStep {...props} />;
+  }
+  const cancel = () => {
+    setArrival("cancel");
+    props.onCancel();
+  };
+  if (view.phase === "waiting") {
     return (
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          onSignIn(address.trim());
+      <WaitingStep
+        {...props}
+        onCancel={cancel}
+        onOpenBrowser={() => {
+          hideToast(SIGN_IN_TOAST_ID);
+          props.onOpenBrowser();
         }}
-      >
-        <Stack gap="sm">
-          <TextInput
-            description={t("Welcome.ServerHelp")}
-            label={t("Welcome.ServerLabel")}
-            onChange={(event) => onAddress(event.currentTarget.value)}
-            placeholder={t("Welcome.ServerPlaceholder")}
-            spellCheck={false}
-            value={address}
-          />
-          <Button type="submit">{t("Welcome.Continue")}</Button>
-          <Button
-            onClick={() => {
-              onCustom(false);
-              onPreferDefault(true);
-              onAddress("");
-            }}
-            type="button"
-            variant="subtle"
-          >
-            {t("Welcome.UseDefault")}
-          </Button>
-        </Stack>
-      </form>
+      />
     );
   }
 
+  const shared = {
+    arrival,
+    checking: view.phase === "checking",
+    errorCode: view.phase === "error" ? code : null,
+    onCancel: cancel,
+    onUpdate: props.onUpdate,
+  };
+  const signIn = (address: string | null) => {
+    setChosen(flow);
+    setDismissed(false);
+    setStale(view);
+    hideToast(SIGN_IN_TOAST_ID);
+    setArrival("open");
+    onSignIn(address);
+  };
+  const switchFlow = (next: SignInFlow, how: Arrival) => {
+    setChosen(next);
+    setDismissed(true);
+    setArrival(how);
+  };
+
+  if (flow === "default") {
+    return (
+      <DefaultServerStep
+        {...shared}
+        onSignIn={() => signIn(null)}
+        onUseOwnServer={() => switchFlow("own", "open")}
+      />
+    );
+  }
   return (
-    <Stack gap="sm">
-      <Text>{t("Welcome.Body")}</Text>
-      {host.length > 0 ? <Text>{t("Welcome.ServerLine", { host })}</Text> : null}
-      <Button onClick={() => onSignIn(preferDefault ? DEFAULT_SERVER : null)}>
-        {t("Welcome.SignIn")}
-      </Button>
-      <Button onClick={() => onCustom(true)} variant="subtle">
-        {t("Welcome.UseDifferentServer")}
-      </Button>
-    </Stack>
+    <OwnServerStep
+      {...shared}
+      address={typed ?? view.typedAddress ?? (view.defaultServer ? "" : view.serverAddress)}
+      host={view.host}
+      onAddress={(value) => {
+        setTyped(value);
+        setDismissed(true);
+      }}
+      onBack={() => switchFlow("default", "back")}
+      onSignIn={signIn}
+    />
   );
 }
 
+export type { WelcomePanelProps };
 export { WelcomePanel };

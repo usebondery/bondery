@@ -1,17 +1,24 @@
 use std::sync::Arc;
 
 use bridge_core::{
-    now_ms, BridgeCore, MenuPlatform, PresentQuery, StatusProjection, WelcomeState, WindowState,
+    now_ms, BridgeCore, MainView, MenuAction, MenuPlatform, PresentQuery, StatusProjection,
+    WelcomeState, WindowState,
 };
 use serde::Serialize;
 use specta::Type;
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 
-use crate::connectors::perform;
+use crate::connectors::{host, perform};
+use crate::logging;
 use crate::shell::{
-    apply_autostart, continue_without_move as mark_continued_without_move, locale, needs_move,
-    now_unix, offer_attention_test as send_done_attention_test, open_external, open_path, refresh,
-    send_attention_test, show_move_step, time_zone,
+    apply_autostart, continue_without_move as mark_continued_without_move, current_view, hide_main,
+    locale, navigate, needs_move, now_unix, offer_attention_test as send_done_attention_test,
+    open_external, open_launch_view, open_main, open_path, send_attention_test, show_move_step,
+    time_zone, ViewTarget,
+};
+use crate::shell::{
+    control_main, hide_popup, layout_popup, menu_data, popup_view, run_action, PageView,
+    PrimaryAction, ThemeChoice, TrayBadge, TrayPopupView, UiPreferences, WindowAction,
 };
 
 #[derive(Clone, Debug, Serialize, Type)]
@@ -84,7 +91,7 @@ pub async fn start_sign_in(
         .sign_in(address.as_deref())
         .await
         .map_err(|error| user_error(&error))?;
-    log_refresh(&app);
+    open_launch_view(&app).await;
     Ok(SignedIn {
         user_id: signed.user_id,
         display_name: signed.display_name,
@@ -96,7 +103,7 @@ pub async fn start_sign_in(
 pub async fn sign_out(app: AppHandle, state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
     let core = Arc::clone(&state);
     core.sign_out().await.map_err(|error| user_error(&error))?;
-    log_refresh(&app);
+    open_launch_view(&app).await;
     Ok(())
 }
 
@@ -111,12 +118,121 @@ pub async fn change_server(
         .change_server(&address)
         .await
         .map_err(|error| user_error(&error))?;
-    log_refresh(&app);
+    open_launch_view(&app).await;
     Ok(SignedIn {
         user_id: signed.user_id,
         display_name: signed.display_name,
         api_origin: signed.api_origin,
     })
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn main_view(app: AppHandle) -> ViewTarget {
+    current_view(&app)
+}
+
+/// A move inside the main window. The answer is the view the page may show.
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn navigate_main(app: AppHandle, view: PageView) -> ViewTarget {
+    navigate(&app, view.into())
+}
+
+/// "Not now" on Connect.
+#[tauri::command]
+pub async fn skip_linkedin(
+    app: AppHandle,
+    state: State<'_, Arc<BridgeCore>>,
+) -> Result<(), String> {
+    state.defer_linkedin().map_err(|error| user_error(&error))?;
+    open_main(
+        &app,
+        bridge_core::ViewTarget {
+            view: MainView::Sync,
+            linkedin_connected_notice: false,
+        },
+    )
+    .await;
+    Ok(())
+}
+
+/// "Done" at the end of setup.
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn finish_setup(app: AppHandle, state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
+    state.finish_setup().map_err(|error| user_error(&error))?;
+    hide_main(&app);
+    Ok(())
+}
+
+/// A row of the popup, or the primary button of a page.
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn run_tray_action(app: AppHandle, action: String) -> Result<(), String> {
+    let action = MenuAction::parse(&action).ok_or_else(|| "Unknown action.".to_owned())?;
+    hide_popup(&app);
+    run_action(&app, action);
+    Ok(())
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn window_control(app: AppHandle, action: WindowAction) {
+    control_main(&app, action);
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn open_download(app: AppHandle, state: State<'_, Arc<BridgeCore>>) {
+    crate::shell::open_download(&app, &state);
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn tray_popup_view(state: State<'_, Arc<BridgeCore>>) -> Result<TrayPopupView, String> {
+    menu_data(&state)
+        .map(popup_view)
+        .map_err(|error| user_error(&error))
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn tray_popup_layout(app: AppHandle, height: f64) {
+    layout_popup(&app, height);
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn tray_popup_hide(app: AppHandle) {
+    hide_popup(&app);
 }
 
 fn user_error(error: &bridge_core::Error) -> String {
@@ -128,6 +244,8 @@ fn user_error(error: &bridge_core::Error) -> String {
 pub struct WelcomeView {
     pub phase: String,
     pub server_address: String,
+    /// What the user typed for this attempt. Null is the server of this build.
+    pub typed_address: Option<String>,
     pub host: String,
     pub default_server: bool,
     pub error_code: Option<String>,
@@ -151,23 +269,26 @@ pub struct WindowSnapshot {
     pub signed_in: bool,
     pub display_name: String,
     pub email: String,
-    pub picture: Option<String>,
     pub server_address: String,
     pub server_host: String,
     pub default_server: bool,
     pub linkedin_connected: bool,
     pub linkedin_name: String,
+    pub linkedin_photo: Option<String>,
+    pub user_photo: Option<String>,
     pub connect_new_name: String,
     pub connect_old_name: String,
     pub connect_computer: String,
     pub start_at_login: bool,
     pub people_added: bool,
     pub attention: bool,
-    pub updates_auto: bool,
     pub connect_phase: String,
     pub version: String,
     pub platform: String,
     pub needs_move: bool,
+    pub badge: TrayBadge,
+    pub badge_label: String,
+    pub primary_action: Option<PrimaryAction>,
 }
 
 impl From<WelcomeState> for WelcomeView {
@@ -175,6 +296,7 @@ impl From<WelcomeState> for WelcomeView {
         Self {
             phase: state.phase,
             server_address: state.server_address,
+            typed_address: state.typed_address,
             host: state.host,
             default_server: state.default_server,
             error_code: state.error_code,
@@ -196,23 +318,29 @@ impl WindowSnapshot {
             signed_in: state.signed_in,
             display_name: state.display_name,
             email: state.email,
-            picture: state.picture,
             server_address: state.server_address,
             server_host: state.server_host,
             default_server: state.default_server,
             linkedin_connected: state.linkedin_connected,
             linkedin_name: state.linkedin_name,
+            linkedin_photo: state.linkedin_photo,
+            user_photo: state.user_photo,
             connect_new_name: state.connect_new_name,
             connect_old_name: state.connect_old_name,
             connect_computer: state.connect_computer,
             start_at_login: state.start_at_login,
             people_added: state.people_added,
             attention: state.attention,
-            updates_auto: state.updates_auto,
             connect_phase: state.connect_phase,
             version: version.to_owned(),
             platform: std::env::consts::OS.to_owned(),
             needs_move: needs_move(),
+            badge: state.badge.into(),
+            badge_label: state.badge_label,
+            primary_action: state.primary_action.map(|(action, label)| PrimaryAction {
+                id: action.id().to_owned(),
+                label,
+            }),
         }
     }
 }
@@ -323,9 +451,9 @@ pub fn open_notification_settings(app: AppHandle) {
 
 #[tauri::command]
 pub async fn sync_now(app: AppHandle) -> Result<(), String> {
-    crate::sync::sync_now(&app).await;
-    log_refresh(&app);
-    Ok(())
+    crate::sync::sync_now(&app)
+        .await
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
@@ -356,16 +484,8 @@ pub async fn uninstall(app: AppHandle, state: State<'_, Arc<BridgeCore>>) -> Res
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
 )]
-pub fn set_paused(
-    app: AppHandle,
-    state: State<'_, Arc<BridgeCore>>,
-    paused: bool,
-) -> Result<(), String> {
-    state
-        .set_paused(paused)
-        .map_err(|error| user_error(&error))?;
-    log_refresh(&app);
-    Ok(())
+pub fn set_paused(state: State<'_, Arc<BridgeCore>>, paused: bool) -> Result<(), String> {
+    state.set_paused(paused).map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
@@ -425,23 +545,9 @@ pub fn offer_attention_test(app: AppHandle) {
 }
 
 #[tauri::command]
-#[expect(
-    clippy::needless_pass_by_value,
-    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
-)]
-pub fn continue_without_move(app: AppHandle, state: State<'_, Arc<BridgeCore>>) {
+pub async fn continue_without_move(app: AppHandle) {
     mark_continued_without_move();
-    let signed_in = state
-        .status()
-        .is_ok_and(|status| status.status_code() != "signed_out");
-    if signed_in {
-        crate::shell::focus(&app, "settings", None);
-        if let Some(window) = tauri::Manager::get_webview_window(&app, "welcome") {
-            if let Err(error) = window.close() {
-                log::error!("close welcome: {error}");
-            }
-        }
-    }
+    open_launch_view(&app).await;
 }
 
 #[tauri::command]
@@ -459,9 +565,21 @@ pub fn open_applications_folder(app: AppHandle) {
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
 )]
-pub fn set_updates_auto(state: State<'_, Arc<BridgeCore>>, enabled: bool) -> Result<(), String> {
+pub fn ui_preferences(state: State<'_, Arc<BridgeCore>>) -> Result<UiPreferences, String> {
+    Ok(UiPreferences {
+        language: locale(&state),
+        theme: state.ui_theme().map_err(|error| user_error(&error))?.into(),
+    })
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn set_ui_language(state: State<'_, Arc<BridgeCore>>, language: String) -> Result<(), String> {
     state
-        .set_updates_auto(enabled)
+        .set_ui_language(&language)
         .map_err(|error| user_error(&error))
 }
 
@@ -470,108 +588,69 @@ pub fn set_updates_auto(state: State<'_, Arc<BridgeCore>>, enabled: bool) -> Res
     clippy::needless_pass_by_value,
     reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
 )]
-pub fn set_ui_locale(
-    app: AppHandle,
-    state: State<'_, Arc<BridgeCore>>,
-    locale_tag: String,
-) -> Result<(), String> {
+pub fn set_ui_theme(state: State<'_, Arc<BridgeCore>>, theme: ThemeChoice) -> Result<(), String> {
     state
-        .set_ui_locale(&locale_tag)
-        .map_err(|error| user_error(&error))?;
-    log_refresh(&app);
-    Ok(())
+        .set_ui_theme(theme.into())
+        .map_err(|error| user_error(&error))
 }
 
 #[tauri::command]
-pub async fn connect_linkedin_start(
+pub async fn connect_linkedin_start(app: AppHandle) -> Result<(), String> {
+    host::start_connect(&app).await
+}
+
+#[tauri::command]
+pub async fn connect_linkedin_cancel(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
-    if let Err(error) = state.refresh_linkedin_elsewhere().await {
-        log::warn!("linkedin heartbeat skipped: {}", error.code());
-    }
-    let update = state
-        .linkedin_start(now_ms())
-        .map_err(|error| user_error(&error))?;
-    perform(&app, &update)
+    perform(&app, &state.linkedin_cancel()).await
 }
 
 #[tauri::command]
-#[expect(
-    clippy::needless_pass_by_value,
-    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
-)]
-pub fn connect_linkedin_cancel(
+pub async fn connect_linkedin_show(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
-    perform(&app, &state.linkedin_cancel())
+    perform(&app, &state.linkedin_show()).await
 }
 
 #[tauri::command]
-#[expect(
-    clippy::needless_pass_by_value,
-    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
-)]
-pub fn connect_linkedin_show(
-    app: AppHandle,
-    state: State<'_, Arc<BridgeCore>>,
-) -> Result<(), String> {
-    perform(&app, &state.linkedin_show())
-}
-
-#[tauri::command]
-#[expect(
-    clippy::needless_pass_by_value,
-    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
-)]
-pub fn connect_linkedin_switch(
+pub async fn connect_linkedin_switch(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
     let update = state
         .linkedin_switch(now_ms())
         .map_err(|error| user_error(&error))?;
-    perform(&app, &update)
+    perform(&app, &update).await
 }
 
 #[tauri::command]
-#[expect(
-    clippy::needless_pass_by_value,
-    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
-)]
-pub fn connect_linkedin_stay(
+pub async fn connect_linkedin_stay(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
-    perform(&app, &state.linkedin_stay())
+    perform(&app, &state.linkedin_stay()).await
 }
 
 #[tauri::command]
-#[expect(
-    clippy::needless_pass_by_value,
-    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
-)]
-pub fn connect_linkedin_here(
+pub async fn connect_linkedin_here(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
-    perform(&app, &state.linkedin_confirm_here(now_ms()))
+    perform(&app, &state.linkedin_confirm_here(now_ms())).await
 }
 
 #[tauri::command]
-#[expect(
-    clippy::needless_pass_by_value,
-    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
-)]
-pub fn disconnect_linkedin(
+pub async fn disconnect_linkedin(
     app: AppHandle,
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<(), String> {
     let update = state
         .disconnect_linkedin()
         .map_err(|error| user_error(&error))?;
-    perform(&app, &update)
+    perform(&app, &update).await
 }
 
 #[tauri::command]
@@ -584,18 +663,16 @@ pub fn export_diagnostics(
     state: State<'_, Arc<BridgeCore>>,
 ) -> Result<String, String> {
     let locale = locale(&state);
+    let log_tail = app
+        .path()
+        .app_log_dir()
+        .map_or_default(|dir| logging::tail(&dir));
     let path = state
-        .export_diagnostics(&query(&locale))
+        .export_diagnostics(&query(&locale), &log_tail)
         .map_err(|error| user_error(&error))?;
     let text = path.display().to_string();
     open_path(&app, &text);
     Ok(text)
-}
-
-fn log_refresh(app: &AppHandle) {
-    if let Err(error) = refresh(app) {
-        log::error!("refresh tray: {error}");
-    }
 }
 
 fn query(locale: &str) -> PresentQuery<'_> {

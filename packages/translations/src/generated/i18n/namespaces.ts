@@ -106,7 +106,8 @@ export const namespacesByPlatform = {
     "validation"
   ],
   "bridge": [
-    "Bridge"
+    "Bridge",
+    "Languages"
   ],
   "website": [
     "Languages",

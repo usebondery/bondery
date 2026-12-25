@@ -4,6 +4,8 @@ pub const MAX_IMPORTS_PER_RUN: usize = 200;
 pub const MAX_IMPORT_BATCH: usize = 100;
 pub const MAX_ENRICH_PER_RUN: usize = 25;
 pub const MAX_ENRICH_PER_DAY: u32 = 70;
+/// After this many failed profiles in a row, a run opens no more.
+pub const MAX_ENRICH_FAILURES_IN_ROW: u32 = 3;
 pub const ENRICH_GAP_MIN_SECS: u64 = 20;
 pub const ENRICH_GAP_MAX_SECS: u64 = 45;
 

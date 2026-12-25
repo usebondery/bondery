@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  BRIDGE_ENRICHMENTS_PER_RUN,
+  bridgeEnrichmentCandidatesResponseSchema,
+  bridgeRunEnrichmentFailureRequestSchema,
   LINKEDIN_CONNECTIONS_BATCH_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
   LINKEDIN_PHOTO_URL_MAX_LENGTH,
@@ -83,6 +86,25 @@ describe("linkedin bridge schemas", () => {
       sections: sections(),
     };
     assert.equal(linkedInEnrichmentSchema.parse(input).completeness, 0.8);
+  });
+
+  it("caps the candidate list at one run and accepts an empty list", () => {
+    const handles = Array.from({ length: BRIDGE_ENRICHMENTS_PER_RUN + 1 }, (_, i) => `ada-${i}`);
+    const accepts = (value: unknown) =>
+      bridgeEnrichmentCandidatesResponseSchema.safeParse(value).success;
+
+    assert.equal(accepts({ handles: [] }), true);
+    assert.equal(accepts({ handles: handles.slice(1) }), true);
+    assert.equal(accepts({ handles }), false);
+  });
+
+  it("accepts only a handle in an enrichment failure", () => {
+    const accepts = (value: unknown) =>
+      bridgeRunEnrichmentFailureRequestSchema.safeParse(value).success;
+
+    assert.equal(accepts({ handle: "ada-lovelace" }), true);
+    assert.equal(accepts({ handle: " " }), false);
+    assert.equal(accepts({ handle: "ada-lovelace", message: "Ada is private" }), false);
   });
 
   it("rejects completeness outside 0 to 1 and a missing section", () => {

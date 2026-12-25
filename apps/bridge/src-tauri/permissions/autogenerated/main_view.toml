@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-main-view"
+description = "Enables the main_view command without any pre-configured scope."
+commands.allow = ["main_view"]
+
+[[permission]]
+identifier = "deny-main-view"
+description = "Denies the main_view command without any pre-configured scope."
+commands.deny = ["main_view"]

@@ -37,6 +37,7 @@ pub enum Accepted {
         status: String,
         display_name: Option<String>,
         public_id: Option<String>,
+        photo_url: Option<String>,
     },
     Baseline {
         watermark_ms: Option<i64>,
@@ -197,11 +198,17 @@ fn session_result(result: &serde_json::Value) -> Option<Accepted> {
             status: status.to_owned(),
             display_name: Some(result.get("displayName")?.as_str()?.to_owned()),
             public_id: Some(result.get("publicIdentifier")?.as_str()?.to_owned()),
+            // Lenient on purpose: a bad picture must not reject the session.
+            photo_url: result
+                .get("photoUrl")
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_owned),
         }),
         "signed_out" | "challenge" | "restricted" => Some(Accepted::Session {
             status: status.to_owned(),
             display_name: None,
             public_id: None,
+            photo_url: None,
         }),
         _ => None,
     }
@@ -242,7 +249,7 @@ mod tests {
 
     fn session_body(request_id: &str, run_id: &str) -> String {
         format!(
-            r#"{{"ok":true,"requestId":"{request_id}","result":{{"displayName":"Sam Example","publicIdentifier":"sam-example","status":"signed_in"}},"runId":"{run_id}","v":1}}"#
+            r#"{{"ok":true,"requestId":"{request_id}","result":{{"displayName":"Sam Example","photoUrl":null,"publicIdentifier":"sam-example","status":"signed_in"}},"runId":"{run_id}","v":1}}"#
         )
     }
 
@@ -294,6 +301,20 @@ mod tests {
         ));
         assert_eq!(reply_status("auth-required"), "auth_required");
         assert_eq!(reply_status("timeout"), "not_connected");
+    }
+
+    #[test]
+    fn a_picture_the_bridge_will_not_fetch_does_not_reject_the_session() {
+        let mut mailbox = Mailbox::default();
+        let request_id = begin(&mut mailbox);
+        let body = session_body(&request_id, RUN).replace(
+            r#""photoUrl":null"#,
+            r#""photoUrl":"http://evil.test/a.jpg""#,
+        );
+        assert!(matches!(
+            mailbox.accept(&body, 0),
+            Ok(Accepted::Session { .. })
+        ));
     }
 
     #[test]

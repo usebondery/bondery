@@ -57,7 +57,7 @@ function DownloadControl({
       fw={primary ? 600 : undefined}
       href={download.url}
       newTabLabel={newTabLabel}
-      onClick={() => captureBridgeDownloadClick(download.platform)}
+      onClick={() => captureBridgeDownloadClick(download.kind)}
       showFavicon={false}
       size="sm"
     >
@@ -84,8 +84,10 @@ function SyncDownloadBlock({
   const t = useSettingsPageTranslations("DataManagement.Sync");
   const tCommon = useCommonTranslations();
   const downloads = manifest?.downloads ?? [];
-  const mac = downloads.find((item) => item.platform === "macos");
-  const windows = downloads.find((item) => item.platform === "windows");
+  const mac = downloads.find((item) => item.kind === "dmg");
+  const windows =
+    downloads.find((item) => item.kind === "microsoft-store") ??
+    downloads.find((item) => item.kind === "appinstaller");
   const hasDownloads = Boolean(mac || windows);
   const waitingForClient = hasDownloads && client === null;
 

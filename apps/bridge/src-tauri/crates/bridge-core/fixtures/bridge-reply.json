@@ -3,6 +3,7 @@
   "requestId": "req-1",
   "result": {
     "displayName": "Sam Example",
+    "photoUrl": null,
     "publicIdentifier": "sam-example",
     "status": "signed_in"
   },

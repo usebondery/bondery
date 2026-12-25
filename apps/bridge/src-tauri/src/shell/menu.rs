@@ -6,6 +6,12 @@ pub fn render(app: &AppHandle, items: &[MenuItem]) -> tauri::Result<Menu<tauri::
     let menu = Menu::new(app)?;
     for (index, item) in items.iter().enumerate() {
         match item {
+            // A native menu has one disabled row for the header.
+            MenuItem::Header { title, line } => {
+                let label = line.as_ref().unwrap_or(title);
+                let entry = TauriItem::with_id(app, "header", label, false, None::<&str>)?;
+                menu.append(&entry)?;
+            }
             MenuItem::Separator => {
                 menu.append(&PredefinedMenuItem::separator(app)?)?;
             }
@@ -14,6 +20,7 @@ pub fn render(app: &AppHandle, items: &[MenuItem]) -> tauri::Result<Menu<tauri::
                 label,
                 enabled,
                 accelerator,
+                ..
             } => {
                 let id =
                     action.map_or_else(|| format!("label-{index}"), |value| value.id().to_owned());

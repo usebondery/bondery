@@ -98,10 +98,11 @@ if (contracts.length === 0) {
     }
   }
 
+  // On Windows `pnpm` is a `.cmd` file, which needs a shell. Every argument is a fixed string.
   const formatted = spawnSync(
     "pnpm",
     ["exec", "biome", "format", "--write", "apps/bridge/src-tauri/schemas"],
-    { cwd: repoRoot, stdio: "inherit" },
+    { cwd: repoRoot, shell: process.platform === "win32", stdio: "inherit" },
   );
   if (formatted.status !== 0) {
     console.error("export-bridge-json-schema: biome format failed. Run `pnpm exec biome format`.");

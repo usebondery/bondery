@@ -3,7 +3,7 @@
 fn main() {
     if std::env::args().any(|arg| arg == "--uninstall-cleanup") {
         if let Err(error) = bondery_bridge::uninstall_cleanup() {
-            log::error!("uninstall cleanup: {error}");
+            log::error!("uninstall cleanup: {}", error.code());
         }
         return;
     }

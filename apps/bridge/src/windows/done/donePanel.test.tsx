@@ -6,10 +6,11 @@ import { DonePanel } from "./DonePanel";
 
 function renderDone(platform: string) {
   const props = {
-    onAttention: vi.fn(),
+    onAttention: vi.fn().mockResolvedValue(null),
     onDone: vi.fn(),
     onImport: vi.fn(),
-    onStartAtLogin: vi.fn(),
+    onStartAtLogin: vi.fn().mockResolvedValue(null),
+    reload: vi.fn().mockResolvedValue(undefined),
   };
   renderWindow(
     <DonePanel
@@ -41,5 +42,22 @@ describe("done panel", () => {
   it("describes the notification area on Windows", () => {
     renderDone("windows");
     expect(screen.getByText("notification area", { exact: false })).toBeInTheDocument();
+  });
+
+  it("puts a switch back and says so when the change is not saved", async () => {
+    const user = userEvent.setup();
+    const props = renderDone("windows");
+    props.onStartAtLogin.mockRejectedValue(new Error("not saved"));
+    const toggle = screen.getByRole("switch", { name: "Start Bondery Bridge when I log in" });
+    await user.click(toggle);
+    expect(await screen.findByRole("alert")).toHaveTextContent("That didn't work.");
+    expect(toggle).toBeChecked();
+  });
+
+  it("opens the import from the whole row", async () => {
+    const user = userEvent.setup();
+    const props = renderDone("windows");
+    await user.click(screen.getByRole("button", { name: "Import existing connections" }));
+    expect(props.onImport).toHaveBeenCalledExactlyOnceWith();
   });
 });

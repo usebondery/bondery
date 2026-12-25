@@ -2,6 +2,11 @@
 members = [".", "crates/bridge-core"]
 resolver = "2"
 
+# The product version. `pnpm run sync-version` writes it, and tauri.conf.json has no version so
+# that Tauri reads this one. Windows packages cannot start with 0.
+[workspace.package]
+version = "1.12.1"
+
 # Strict lints for every crate in this workspace, the Rust side of the repo's
 # strict Biome setup. `cargo clippy -- -D warnings` turns every warn into an error.
 # Silence a lint only with `#[expect(clippy::name, reason = "...")]` on the item.
@@ -67,7 +72,7 @@ verbose_file_reads = "warn"
 
 [package]
 name = "bondery-bridge"
-version = "0.1.0"
+version.workspace = true
 edition = "2021"
 publish = false
 description = "Bondery Bridge desktop app: tray, windows and the LinkedIn connector host"
@@ -95,16 +100,21 @@ specta = "=2.0.0-rc.29"
 specta-typescript = "0.0.16"
 tauri = { version = "2.13.1", features = ["image-png", "specta", "tray-icon"] }
 tauri-plugin-autostart = "2.7.0"
+tauri-plugin-log = "2.10.2"
 tauri-plugin-notification = "2.8.1"
 tauri-plugin-opener = "2.7.3"
-tauri-plugin-process = "2.4.0"
 tauri-plugin-single-instance = "2.5.5"
 tauri-specta = { version = "=2.0.0-rc.30", features = ["typescript"] }
 sys-locale = "0.3"
 jiff = "1.1.1"
 log = "0.4.35"
-tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
 default = ["custom-protocol"]
+# Trust the certificates of this computer, for a server with a private CA.
+local-ca = ["bridge-core/local-ca"]
+
+[dev-dependencies]
+tauri = { version = "2.13.1", features = ["test"] }

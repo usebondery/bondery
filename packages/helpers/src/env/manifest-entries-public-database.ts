@@ -25,7 +25,7 @@ export const PUBLIC_DATABASE_ENTRIES: EnvVarDef[] = [
     requiredIn: ["development", "production"],
     secret: false,
     syncable: true,
-    targets: [t("api"), t("webapp"), t("website"), t("chrome-extension"), t("mobile")],
+    targets: [t("api"), t("webapp"), t("website"), t("chrome-extension"), t("mobile"), t("bridge")],
   },
   {
     canonical: "BONDERY_PUBLIC_WEBSITE_URL",

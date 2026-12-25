@@ -2,8 +2,9 @@
  * Rasterize the Bondery mark and paint a status badge in the top-right corner.
  *
  * The tray always uses the colour logo from `@bondery/branding`. This script
- * does not draw a second mark. Run it after a logo or badge change, then keep
- * the PNGs. `pnpm run check:bridge-tray-icons` fails when those files drift.
+ * does not draw a second mark. It also writes the badge alone for the Windows
+ * taskbar overlay, and large tray images for the app's own pages. Run it after
+ * a logo or badge change, then keep the PNGs. `pnpm run check:bridge-tray-icons` fails when those files drift.
  *
  * Usage: node scripts/pkg/generate-bridge-tray-icons.mjs
  */
@@ -20,9 +21,33 @@ const TRAY_BADGES = ["none", "syncing", "paused", "waiting", "attention", "stopp
 const TRAY_SIZES = [16, 32, 64];
 const TRAY_ICON_DIR = "apps/bridge/src-tauri/icons/tray";
 
+const OVERLAY_SIZES = [16, 24, 32];
+const OVERLAY_ICON_DIR = "apps/bridge/src-tauri/icons/overlay";
+/** An overlay is only the disc, so its glyph is larger than the one on the logo. */
+const OVERLAY_GLYPH_SCALE = 1.4;
+const UI_SIZE = 128;
+const UI_ICON_DIR = "apps/bridge/src/assets/tray";
+
+const ICON_DIRS = [TRAY_ICON_DIR, OVERLAY_ICON_DIR, UI_ICON_DIR];
+
+/**
+ * Thin bars blur when they fall between pixels, so the 16px overlay places them
+ * on whole pixels.
+ */
+const OVERLAY_PIXEL_BARS = {
+  attention: [
+    { x0: 7, x1: 9, y0: 4, y1: 9 },
+    { x0: 7, x1: 9, y0: 10, y1: 12 },
+  ],
+  paused: [
+    { x0: 5, x1: 7, y0: 4, y1: 12 },
+    { x0: 9, x1: 11, y0: 4, y1: 12 },
+  ],
+};
+
 const LOGO_SVG = join(repoRoot, "packages/branding/src/assets/icon.svg");
 
-const FILL = {
+const BADGE_FILL = {
   attention: [217, 119, 6],
   paused: [107, 114, 128],
   signed_out: [107, 114, 128],
@@ -47,7 +72,10 @@ function trayIconPath(badge, size) {
  * @returns {number}
  */
 function ringWidth(size) {
-  return size <= 16 ? 1 : 2;
+  if (size <= 16) {
+    return 1;
+  }
+  return size <= 64 ? 2 : size / 32;
 }
 
 /**
@@ -342,13 +370,42 @@ function paintBadge(pixels, size, badge) {
     return;
   }
   const diameter = size * 0.45;
-  const ring = ringWidth(size);
-  const cx = size - diameter / 2;
-  const cy = diameter / 2;
-  const canvas = { pixels, size };
+  paintDisc(
+    { pixels, size },
+    { badge, cx: size - diameter / 2, cy: diameter / 2, diameter, glyphScale: 1 },
+  );
+}
+
+/**
+ * Paint the white ring, the badge colour and the glyph.
+ *
+ * @param {TrayCanvas} canvas
+ * @param {{ badge: string, cx: number, cy: number, diameter: number, glyphScale: number }} disc
+ */
+function paintDisc(canvas, disc) {
+  const { badge, cx, cy, diameter, glyphScale } = disc;
+  const inner = diameter / 2 - ringWidth(canvas.size);
   fillCircle(canvas, { cx, cy, radius: diameter / 2, rgb: [255, 255, 255] });
-  fillCircle(canvas, { cx, cy, radius: diameter / 2 - ring, rgb: FILL[badge] });
-  drawGlyph(canvas, { badge, cx, cy, inner: diameter / 2 - ring });
+  fillCircle(canvas, { cx, cy, radius: inner, rgb: BADGE_FILL[badge] });
+  const bars = diameter === 16 ? OVERLAY_PIXEL_BARS[badge] : undefined;
+  if (bars) {
+    for (const bar of bars) {
+      fillRect(canvas, bar, [255, 255, 255]);
+    }
+    return;
+  }
+  drawGlyph(canvas, { badge, cx, cy, inner: inner * glyphScale });
+}
+
+/**
+ * @param {Uint8ClampedArray} pixels
+ * @param {number} size
+ * @returns {Promise<Buffer>}
+ */
+function encodePng(pixels, size) {
+  return sharp(Buffer.from(pixels), { raw: { channels: 4, height: size, width: size } })
+    .png({ adaptiveFiltering: false, compressionLevel: 9, palette: false })
+    .toBuffer();
 }
 
 /**
@@ -368,24 +425,32 @@ async function rasterLogo(size) {
 }
 
 /**
- * Build every tray PNG as a path → bytes map. Does not write files.
+ * Build every tray, overlay and page PNG as a path → bytes map. Does not write files.
  *
  * @returns {Promise<Map<string, Buffer>>}
  */
 async function renderTrayIcons() {
   /** @type {Map<string, Buffer>} */
   const files = new Map();
-  for (const size of TRAY_SIZES) {
+  for (const size of [...TRAY_SIZES, UI_SIZE]) {
     const logo = await rasterLogo(size);
     for (const badge of TRAY_BADGES) {
       const pixels = new Uint8ClampedArray(logo);
       paintBadge(pixels, size, badge);
-      const png = await sharp(Buffer.from(pixels), {
-        raw: { channels: 4, height: size, width: size },
-      })
-        .png({ adaptiveFiltering: false, compressionLevel: 9, palette: false })
-        .toBuffer();
-      files.set(trayIconPath(badge, size), png);
+      const path =
+        size === UI_SIZE ? `${UI_ICON_DIR}/${badge}-${size}.png` : trayIconPath(badge, size);
+      files.set(path, await encodePng(pixels, size));
+    }
+  }
+  for (const size of OVERLAY_SIZES) {
+    for (const badge of Object.keys(BADGE_FILL)) {
+      const pixels = new Uint8ClampedArray(size * size * 4);
+      const center = size / 2;
+      paintDisc(
+        { pixels, size },
+        { badge, cx: center, cy: center, diameter: size, glyphScale: OVERLAY_GLYPH_SCALE },
+      );
+      files.set(`${OVERLAY_ICON_DIR}/${badge}-${size}.png`, await encodePng(pixels, size));
     }
   }
   return files;
@@ -398,7 +463,7 @@ async function main() {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, bytes);
   }
-  console.log(`wrote ${files.size} tray PNG(s) to ${TRAY_ICON_DIR}`);
+  console.log(`wrote ${files.size} PNG(s) to ${ICON_DIRS.join(", ")}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -408,4 +473,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { paintBadge, renderTrayIcons, TRAY_BADGES, TRAY_ICON_DIR, TRAY_SIZES, trayIconPath };
+export {
+  BADGE_FILL,
+  ICON_DIRS,
+  OVERLAY_ICON_DIR,
+  OVERLAY_SIZES,
+  paintBadge,
+  renderTrayIcons,
+  TRAY_BADGES,
+  TRAY_ICON_DIR,
+  TRAY_SIZES,
+  trayIconPath,
+  UI_ICON_DIR,
+};

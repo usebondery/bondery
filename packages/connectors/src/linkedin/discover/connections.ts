@@ -13,10 +13,10 @@ import {
   BRIDGE_RECENT_URN_MAX_LENGTH,
   BRIDGE_RECENT_URNS_MAX,
   LINKEDIN_HANDLE_MAX_LENGTH,
-  LINKEDIN_PHOTO_URL_MAX_LENGTH,
 } from "@bondery/schemas/bridge/limits";
 import type { LinkedInConnectionItem } from "@bondery/schemas/bridge/linkedin";
 import { CONTACT_FIELD_MAX_LENGTHS } from "@bondery/schemas/constants";
+import { photoUrlOf } from "#linkedin/photo.js";
 import type { LinkedInHost } from "#linkedin/scrape/transport/types.js";
 import { callVoyager, type VoyagerCallResult } from "#linkedin/voyagerCall.js";
 
@@ -29,14 +29,6 @@ const MAX_DISCOVERY_PAGES = 3;
 const PAGE_SIZE = 100;
 /** Minimum gap between Voyager requests. */
 const PAGE_GAP_MS = 900;
-const PHOTO_NEST_KEYS = [
-  "vectorImage",
-  "displayImageReference",
-  "displayImageReferenceResolutionResult",
-  "image",
-] as const;
-const MAX_PHOTO_DEPTH = 4;
-
 type ScanStatus = "auth_required" | "network" | "ok" | "throttled" | "timeout" | "unknown";
 type DiscoverStop = (typeof BRIDGE_DISCOVER_STOP_VALUES)[number];
 
@@ -102,69 +94,6 @@ function plainText(value: unknown, max: number): string | null {
     return null;
   }
   return clip(trimmed, max);
-}
-
-function httpUrl(value: string): string | null {
-  if (value.length === 0 || value.length > LINKEDIN_PHOTO_URL_MAX_LENGTH) {
-    return null;
-  }
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "http:" && url.protocol !== "https:") {
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-}
-
-function vectorUrl(value: unknown, depth: number): string | null {
-  if (depth > MAX_PHOTO_DEPTH) {
-    return null;
-  }
-  const record = recordOf(value);
-  if (!record) {
-    return null;
-  }
-  for (const key of PHOTO_NEST_KEYS) {
-    const nested = record[key];
-    if (nested && nested !== value) {
-      const found = vectorUrl(nested, depth + 1);
-      if (found) {
-        return found;
-      }
-    }
-  }
-  const rootUrl = record["rootUrl"];
-  const artifacts = record["artifacts"];
-  if (typeof rootUrl !== "string" || !Array.isArray(artifacts)) {
-    return null;
-  }
-  let best: string | null = null;
-  let bestWidth = -1;
-  for (const artifact of artifacts) {
-    const row = recordOf(artifact);
-    if (!row) {
-      continue;
-    }
-    const segment = row["fileIdentifyingUrlPathSegment"];
-    if (typeof segment !== "string") {
-      continue;
-    }
-    const width = row["width"];
-    const size = typeof width === "number" ? width : 0;
-    const url = httpUrl(`${rootUrl}${segment}`);
-    if (url && size >= bestWidth) {
-      bestWidth = size;
-      best = url;
-    }
-  }
-  return best;
-}
-
-function photoUrlOf(profile: Record<string, unknown>): string | null {
-  return vectorUrl(profile["profilePicture"], 0) ?? vectorUrl(profile["picture"], 0);
 }
 
 /** `count`, `decorationId`, `q`, `sortType` and `start`. `sortType` has no other value. */

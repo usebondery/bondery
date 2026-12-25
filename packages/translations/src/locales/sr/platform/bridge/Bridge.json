@@ -1,29 +1,29 @@
 {
+  "Common": {
+    "Failed": "To nije uspelo. Pokušaj ponovo."
+  },
   "Connect": {
     "Cancel": "Otkazati",
-    "Closed": "LinkedIn nije povezan. Možeš ga povezati bilo kada iz trake menija.",
     "Continue": "Nastaviti na LinkedIn",
     "ElsewhereBody": "LinkedIn se već sinhronizuje na {computer}.",
     "ElsewhereHere": "Poveži i ovde",
     "Expect": "LinkedIn ti može poslati imejl o novoj prijavi. To je Bondery Bridge.",
-    "Header": "Prijava kao {name} na {host}",
-    "Lead": "Jednom dnevno Bondery Bridge proverava LinkedIn i u Bondery dodaje osobe sa kojima imaš novu vezu.",
+    "Failed": "LinkedIn se nije povezao. Pokušaj ponovo kada ti bude odgovaralo.",
+    "Lead": "Bondery Bridge pronalazi tvoje nove veze i dodaje ih u Bondery.",
     "NeverMessages": "Čitati tvoje poruke ili tvoje vesti.",
     "NeverPassword": "Čuvati tvoju lozinku LinkedIna.",
     "NeverPost": "Objavljivati, označavati da ti se sviđa ili slati pozivnice.",
-    "NeverTitle": "Šta nikad ne radi",
+    "NeverTitle": "Šta Bondery Bridge nikada ne radi",
     "NotNow": "Ne sada",
     "PaceBody": "Jednom dnevno, najviše 25 profila, ljudskim tempom.",
-    "PaceTitle": "Koliko",
     "ReadsList": "Tvoj spisak kontakata, da uoči nove.",
-    "ReadsProfile": "Profil svakog novog kontakta: posao, obrazovanje, lokacija i fotografija.",
+    "ReadsProfile": "Profili novih veza i ljudi koji su već u aplikaciji Bondery i imaju LinkedIn link: posao, obrazovanje, lokacija i fotografija.",
     "ReadsTitle": "Šta čita",
     "Risk": "Pravila LinkedIna ne dozvoljavaju automatizovane alate. Bondery Bridge radi sporo i staje na prvom upozorenju LinkedIna. Ipak, LinkedIn može da ograniči tvoj nalog.",
     "SetPassword": "Podesiti lozinku LinkedIna",
     "ShowWindow": "Pokazati prozor LinkedIna",
     "SignInNote": "Prijavi se imejlom i lozinkom LinkedIna. Prijava preko Google i Apple ne radi u ovom prozoru.",
     "Title": "Povezati LinkedIn",
-    "TryAgain": "Pokušati ponovo",
     "Waiting": "Prijavi se na LinkedIn u drugom prozoru. Ako LinkedIn traži kod, upiši ga tamo.",
     "WindowTitle": "Prijava na LinkedIn – Bondery Bridge",
     "WrongBody": "Prijava glasi {newName}. Bondery Bridge je bio povezan sa nalogom {oldName}.",
@@ -38,7 +38,6 @@
     "Done": "Gotovo",
     "ImportBody": "Uvezi ih jednom iz izvoza LinkedIna.",
     "ImportLink": "Uvesti postojeće kontakte",
-    "ImportTitle": "Želiš li osobe sa kojima već imaš vezu?",
     "MacHint": "Bondery Bridge je u traci menija, na vrhu ekrana.",
     "StartAtLogin": "Pokrenuti Bondery Bridge kada se prijavim",
     "Title": "Sve je spremno",
@@ -72,6 +71,10 @@
       "Body": "Prijavi se ponovo da se kontakti sa LinkedIna i dalje dodaju.",
       "Title": "Bondery Bridge je odjavljen"
     },
+    "StillRunning": {
+      "Body": "Klikni na njegovu ikonu pored sata da ga otvoriš ili zatvoriš.",
+      "Title": "Bondery Bridge i dalje radi"
+    },
     "Throttled": {
       "Body": "Bondery Bridge pokušaće ponovo za nekoliko dana. Ne treba da radiš ništa.",
       "Title": "LinkedIn usporava"
@@ -85,21 +88,33 @@
       "Title": "Nema sinhronizacije posle ovog dana: {weekday}"
     }
   },
+  "Preferences": {
+    "Dark": "Dark",
+    "Language": "Language",
+    "LanguageSearch": "Search language...",
+    "Light": "Light",
+    "System": "System",
+    "Theme": "Theme",
+    "Title": "Preferences"
+  },
   "Settings": {
     "Account": {
       "DifferentServer": "Koristiti drugi server",
-      "Open": "Otvoriti Bondery",
       "ServerLabel": "Adresa servera",
-      "SignedOut": "Nema prijave",
       "SignOut": "Odjaviti se"
     },
     "Advanced": {
+      "DataTitle": "Podaci na ovom računaru",
       "Export": "Izvesti dijagnostiku",
+      "ExportAction": "Izvesti",
       "ExportDone": "Dijagnostika je sačuvana.",
       "ExportFailed": "Bondery Bridge nije mogao da sačuva datoteku dijagnostike.",
       "ExportHelp": "Datoteka ima detalje za otklanjanje grešaka za podršku. Nema tajni prijave.",
       "Remove": "Ukloni sve podatke",
-      "Uninstall": "Deinstaliraj Bondery Bridge"
+      "RemoveHelp": "Odjavljuje te, prekida LinkedIn i briše sve što je ovde sačuvano.",
+      "SupportTitle": "Podrška",
+      "Uninstall": "Deinstaliraj Bondery Bridge",
+      "UninstallHelp": "Briše sve podatke i premešta aplikaciju u Otpad."
     },
     "Confirm": {
       "Cancel": "Otkazati",
@@ -111,7 +126,6 @@
       "RemoveTitle": "Ukloniti sve podatke Bondery Bridge-a?",
       "ServerAction": "Odjaviti se i nastaviti",
       "ServerBody": "Za drugi server Bondery Bridge te prvo odjavljuje. LinkedIn ostaje povezan.",
-      "ServerTitle": "Odjaviti se sa servera {host}?",
       "SignOutAction": "Odjaviti se",
       "SignOutBody": "Sinhronizacija staje dok se ponovo ne prijaviš. LinkedIn ostaje povezan.",
       "SignOutTitle": "Odjaviti se iz Bondery-ja?",
@@ -121,41 +135,42 @@
     },
     "General": {
       "Attention": "Obavesti me kada nešto zahteva pažnju",
+      "AttentionHelp": "Kada treba da se prijaviš, ažuriraš ili proveriš LinkedIn.",
       "NeedsMove": "Pokretanje pri prijavi i ažuriranja možda neće raditi dok Bondery Bridge nije u fascikli Applications.",
       "NeedsMoveHelp": "Zatvori Bondery Bridge, prevuci ga u fasciklu Applications i otvori ga odatle.",
       "NotificationsHelp": "Ne vidiš obaveštenja?",
+      "NotificationsHelpBody": "Proveri da li ih tvoj računar dozvoljava.",
+      "NotificationsTitle": "Obaveštenja",
       "OpenNotificationSettings": "Otvori podešavanja obaveštenja",
       "PeopleAdded": "Javi mi kada se dodaju nove osobe",
+      "PeopleAddedHelp": "Kada sinhronizacija doda nekoga u Bondery.",
       "StartAtLogin": "Pokrenuti Bondery Bridge kada se prijavim",
-      "SyncPace": "Sinhronizuje se jednom dnevno, preko noći ili kada se tvoj računar probudi.",
-      "UpdatesAuto": "Automatski instalirati ažuriranja",
+      "StartAtLoginHelp": "Pokreće se u pozadini i ne otvara nijedan prozor.",
+      "StartupTitle": "Pokretanje",
+      "SyncPace": "Jednom dnevno dodaje nove veze i popunjava podatke za ljude koji su već u aplikaciji Bondery. Najviše 25 profila, preko noći ili kada se tvoj računar probudi.",
       "UpdatesUnavailable": "Ova verzija ne proverava ažuriranja."
     },
+    "LoadFailed": "Bondery Bridge nije mogao da pročita svoja podešavanja.",
     "Sync": {
+      "AccountHelp": "LinkedIn nalog na ovom računaru",
+      "ConnectedNotice": "LinkedIn je povezan. Ne moraš ništa više da radiš.",
+      "DailyTitle": "Dnevna sinhronizacija",
       "Disconnect": "Prekinuti vezu",
       "LinkedIn": "LinkedIn",
-      "NextSync": "Sledeća sinhronizacija: {time}",
-      "NotConnected": "LinkedIn nije povezan",
       "Pause": "Pauzirati sinhronizaciju",
-      "Resume": "Nastaviti sinhronizaciju",
-      "SyncNow": "Sinhronizovati sada",
-      "WaitingForSignIn": "LinkedIn je povezan i čeka prijavu u Bondery."
+      "PauseHelp": "Bondery Bridge ne dira LinkedIn dok ovo ne isključiš.",
+      "SyncNow": "Sinhronizovati sada"
     },
     "Tabs": {
       "Account": "Nalog",
-      "Advanced": "Napredno",
-      "General": "Opšte",
       "Sync": "Sinhronizacija"
     },
     "Title": "Podešavanja",
-    "Version": "Verzija {version}",
-    "VersionUnavailable": "Verzija nije dostupna."
+    "Version": "Verzija {version}"
   },
   "Tray": {
-    "CheckForUpdates": "Proveriti ažuriranja…",
     "CheckIn": "Posetiti LinkedIn…",
     "ConnectLinkedIn": "Povezati LinkedIn…",
-    "Exit": "Izaći",
     "Hover": "Bondery Bridge: {label}",
     "HoverLabel": {
       "attention": "Potrebna je radnja",
@@ -166,7 +181,6 @@
       "syncing": "Sinhronizacija",
       "waiting": "Čekanje"
     },
-    "LinkedInWaiting": "LinkedIn: povezan, čeka prijavu",
     "NextSync": "Sledeća sinhronizacija: {time}",
     "NotSignedIn": "Nema prijave",
     "OpenBondery": "Otvoriti Bondery",
@@ -211,6 +225,7 @@
   },
   "Welcome": {
     "AppTooOld": "{host} treba noviji Bondery Bridge.",
+    "Back": "Nazad",
     "Body": "Bondery Bridge u Bondery dodaje osobe sa kojima se povezuješ na LinkedInu. Radi na ovom računaru, jednom dnevno.",
     "Browser": "Bondery Bridge nije mogao da otvori tvoj pregledač.",
     "Cancel": "Otkazati",
@@ -223,8 +238,7 @@
     "Http": "Upiši adresu koja počinje sa https://.",
     "InProgress": "Bondery Bridge još dovršava prijavu.",
     "MoveContinue": "Nastavi bez premeštanja",
-    "MoveOpen": "Otvori fasciklu Applications",
-    "MoveOpenHelp": "Ovo otvara Applications i zatvara Bondery Bridge. Zatim prevuci aplikaciju u tu fasciklu.",
+    "MoveOpen": "Zatvori i otvori fasciklu Applications",
     "MoveStepDrag": "Prevuci Bondery Bridge u fasciklu Applications.",
     "MoveStepOpen": "Otvori ga odatle.",
     "MoveStepQuit": "Zatvori Bondery Bridge.",
@@ -234,7 +248,6 @@
     "OpenBrowser": "Ponovo otvoriti pregledač",
     "ServerHelp": "Adresa kojom otvaraš Bondery u pregledaču.",
     "ServerLabel": "Adresa servera",
-    "ServerLine": "Prijavićeš se na {host}.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} radi stariju verziju Bondery-ja koja ne može da sinhronizuje. Zamoli osobu koja ga vodi da ažurira Bondery.",
     "SignIn": "Prijaviti se u Bondery",
@@ -243,10 +256,16 @@
     "Tls": "Bondery Bridge ne može da potvrdi da je {host} bezbedan, pa se ne povezuje. Zamoli osobu koja vodi server da popravi sertifikat.",
     "TryAgain": "Pokušati ponovo",
     "Unreachable": "Server {host} nije dostupan. Proveri adresu i internet vezu.",
+    "UnreachableDefault": "Nije moguće povezati se sa Bondery. Proveri internet vezu, pa pokušaj ponovo.",
     "UpdateBridge": "Ažurirati Bondery Bridge",
-    "UseDefault": "Koristiti usebondery.com umesto toga",
-    "UseDifferentServer": "Koristiti drugi server",
-    "WaitingBody": "U tvom pregledaču je otvoren {host}. Prijavi se tamo, pa se vrati.",
+    "UseOwnServer": "Koristi svoj server",
+    "WaitingBody": "Prijavi se tamo, pa se vrati ovde.",
     "WaitingTitle": "Dovrši prijavu u pregledaču"
+  },
+  "Window": {
+    "Close": "Zatvoriti",
+    "Maximize": "Maksimizirati",
+    "Minimize": "Minimizirati",
+    "Restore": "Vratiti"
   }
 }
