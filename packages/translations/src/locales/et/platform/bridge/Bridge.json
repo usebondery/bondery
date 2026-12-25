@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Peata sünkroonimine",
       "PauseHelp": "Bondery Bridge jätab LinkedIni rahule, kuni sa selle funktsiooni välja lülitad.",
+      "StartsOnItsOwn": "Järgmine sünkroniseerimine algab automaatselt.",
       "SyncNow": "Sünkrooni kohe"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Ava brauser uuesti",
     "ServerHelp": "Aadress, millega avad Bondery brauseris.",
     "ServerLabel": "Serveri aadress",
+    "ServerMissing": "Serveri aadress puudub.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "Aadress {host} töötab vanema Bondery versiooniga, mis ei sünkrooni. Palu inimesel, kes seda haldab, Bondery uuendada.",
     "SignIn": "Logi sisse Bonderysse",

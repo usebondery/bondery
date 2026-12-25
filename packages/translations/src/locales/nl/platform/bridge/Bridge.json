@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Synchronisatie pauzeren",
       "PauseHelp": "Bondery Bridge laat LinkedIn met rust totdat je dit uitschakelt.",
+      "StartsOnItsOwn": "De volgende synchronisatie begint vanzelf.",
       "SyncNow": "Nu synchroniseren"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Browser opnieuw openen",
     "ServerHelp": "Het adres dat je gebruikt om Bondery in je browser te openen.",
     "ServerLabel": "Serveradres",
+    "ServerMissing": "Het serveradres ontbreekt.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} draait een oudere Bondery die niet kan synchroniseren. Vraag degene die hem beheert om Bondery bij te werken.",
     "SignIn": "Aanmelden bij Bondery",

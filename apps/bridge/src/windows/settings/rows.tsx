@@ -1,6 +1,7 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { ActionButton, type ActionButtonProps } from "@bondery/mantine-next/ActionButton";
 import { SettingsRow } from "@bondery/mantine-next/SettingsRow";
-import { Button, type ButtonProps, CardSection, Divider, Switch } from "@mantine/core";
+import { Box, CardSection, Divider, Switch, Tooltip, VisuallyHidden } from "@mantine/core";
 import { type ReactElement, type ReactNode, useId } from "react";
 import { useRowAction } from "../../lib/useRowAction";
 
@@ -25,7 +26,8 @@ export function cardRows(rows: (ReactElement | null)[]): ReactNode[] {
 export interface SwitchRowProps {
   checked: boolean;
   description: string;
-  disabled?: boolean;
+  /** Why the switch is off limits and what to do next. Its text shows as a tooltip. */
+  disabledReason?: string | null;
   icon: ReactNode;
   onChange: (next: boolean) => Promise<unknown>;
   reload: () => Promise<void>;
@@ -35,7 +37,7 @@ export interface SwitchRowProps {
 export function SwitchRow({
   checked,
   description,
-  disabled = false,
+  disabledReason = null,
   icon,
   onChange,
   reload,
@@ -44,20 +46,32 @@ export function SwitchRow({
   const action = useRowAction(reload);
   const titleId = useId();
   const descriptionId = useId();
+  const reasonId = useId();
+  const off = disabledReason !== null;
 
   return (
     <SettingsRow
       control={
-        <Switch
-          aria-describedby={descriptionId}
-          aria-labelledby={titleId}
-          checked={action.next ?? checked}
-          disabled={action.busy ? true : disabled}
-          onChange={(event) => {
-            const next = event.currentTarget.checked;
-            detachPromise(action.run(() => onChange(next), next));
-          }}
-        />
+        <Tooltip disabled={!off} label={disabledReason}>
+          <Box>
+            <Switch
+              aria-describedby={off ? `${descriptionId} ${reasonId}` : descriptionId}
+              aria-disabled={off || undefined}
+              aria-labelledby={titleId}
+              checked={action.next ?? checked}
+              disabled={action.busy}
+              onChange={(event) => {
+                if (off) {
+                  return;
+                }
+                const next = event.currentTarget.checked;
+                detachPromise(action.run(() => onChange(next), next));
+              }}
+              opacity={off ? "var(--disabled-opacity)" : undefined}
+            />
+            {off ? <VisuallyHidden id={reasonId}>{disabledReason}</VisuallyHidden> : null}
+          </Box>
+        </Tooltip>
       }
       description={description}
       descriptionId={descriptionId}
@@ -69,7 +83,7 @@ export function SwitchRow({
 }
 
 export interface ButtonRowProps {
-  buttonProps?: ButtonProps;
+  buttonProps?: Omit<ActionButtonProps, "children" | "onClick">;
   danger?: boolean;
   description?: ReactNode;
   icon?: ReactNode;
@@ -97,7 +111,7 @@ export function ButtonRow({
   return (
     <SettingsRow
       control={
-        <Button
+        <ActionButton
           size="xs"
           {...buttonProps}
           loading={action.busy || buttonProps?.loading === true}
@@ -109,7 +123,7 @@ export function ButtonRow({
           }}
         >
           {label}
-        </Button>
+        </ActionButton>
       }
       danger={danger}
       description={description}

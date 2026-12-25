@@ -256,6 +256,7 @@ export type BridgeCatalog = {
       LinkedIn: string;
       Pause: string;
       PauseHelp: string;
+      StartsOnItsOwn: string;
       SyncNow: string;
     };
     Tabs: {
@@ -345,6 +346,7 @@ export type BridgeCatalog = {
     OpenBrowser: string;
     ServerHelp: string;
     ServerLabel: string;
+    ServerMissing: string;
     ServerPlaceholder: string;
     ServerTooOld: string;
     SignIn: string;

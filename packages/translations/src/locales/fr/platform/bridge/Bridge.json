@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Mettre la synchronisation en pause",
       "PauseHelp": "Bondery Bridge ne se connecte pas à LinkedIn tant que vous n’avez pas désactivé cette option.",
+      "StartsOnItsOwn": "La prochaine synchronisation se lancera automatiquement.",
       "SyncNow": "Synchroniser maintenant"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Rouvrir le navigateur",
     "ServerHelp": "L’adresse que vous utilisez pour ouvrir Bondery dans votre navigateur.",
     "ServerLabel": "Adresse du serveur",
+    "ServerMissing": "L'adresse du serveur est manquante.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} utilise un Bondery plus ancien qui ne peut pas synchroniser. Demandez à la personne qui le gère de mettre Bondery à jour.",
     "SignIn": "Se connecter à Bondery",

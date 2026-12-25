@@ -1,0 +1,12 @@
+// Rejects `Button` imported from `@mantine/core` in Bondery Bridge.
+//
+// `ActionButton` from `@bondery/mantine-next` has no `disabled` prop. It takes `disabledReason`,
+// turns off, and shows that text as its tooltip. The raw Button can be off without telling why.
+
+language js
+
+`import $clause from "@mantine/core"` as $imp where {
+  $clause <: r"(?s).*[{,\s]Button\s*[,}].*",
+  $filename <: r"(?:.*\W)?apps\Wbridge\Wsrc\W.*",
+  register_diagnostic(span=$imp, message="Import ActionButton from @bondery/mantine-next/ActionButton, not Button from @mantine/core. A button that is off must tell why: pass disabledReason.", severity="error")
+}

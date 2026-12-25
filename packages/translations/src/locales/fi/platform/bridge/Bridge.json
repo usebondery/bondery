@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Keskeytä synkronointi",
       "PauseHelp": "Bondery Bridge jättää LinkedInin rauhaan, kunnes poistat tämän käytöstä.",
+      "StartsOnItsOwn": "Seuraava synkronointi käynnistyy automaattisesti.",
       "SyncNow": "Synkronoi nyt"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Avaa selain uudelleen",
     "ServerHelp": "Osoite, jolla avaat Bonderyn selaimessa.",
     "ServerLabel": "Palvelimen osoite",
+    "ServerMissing": "Palvelimen osoite puuttuu.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} käyttää vanhempaa Bondery-versiota, joka ei voi synkronoida. Pyydä ylläpitäjää päivittämään Bondery.",
     "SignIn": "Kirjaudu sisään Bonderyyn",

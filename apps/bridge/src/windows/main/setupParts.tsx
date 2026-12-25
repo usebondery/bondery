@@ -1,24 +1,23 @@
-import { Alert, Button, type ButtonProps, Stack, Text, type TextProps, Title } from "@mantine/core";
+import { ActionButton, type ActionButtonProps } from "@bondery/mantine-next/ActionButton";
+import { Alert, Stack, Text, type TextProps, Title } from "@mantine/core";
 import { IconAlertCircle } from "@tabler/icons-react";
-import type { ComponentPropsWithRef, ReactNode, Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import classes from "./setup.module.css";
 
-type SetupButtonProps = ButtonProps &
-  Omit<ComponentPropsWithRef<"button">, keyof ButtonProps | "onClick"> & {
-    /** The handler gets no event: it passes a command on as it is. */
-    onClick?: (() => void) | undefined;
-  };
+type SetupButtonProps = Omit<ActionButtonProps, "onClick"> & {
+  /** The handler gets no event: it passes a command on as it is. */
+  onClick?: (() => void) | undefined;
+};
 
 const BUTTON_CLASSES = { label: classes["buttonLabel"] ?? "", root: classes["button"] ?? "" };
 
 export function PrimaryButton({ onClick, ...props }: SetupButtonProps) {
   return (
-    <Button
+    <ActionButton
       classNames={BUTTON_CLASSES}
       fullWidth={true}
       onClick={() => onClick?.()}
       size="lg"
-      type="button"
       {...props}
     />
   );
@@ -26,12 +25,11 @@ export function PrimaryButton({ onClick, ...props }: SetupButtonProps) {
 
 export function SecondaryButton({ onClick, ...props }: SetupButtonProps) {
   return (
-    <Button
+    <ActionButton
       classNames={BUTTON_CLASSES}
       fullWidth={true}
       onClick={() => onClick?.()}
       size="md"
-      type="button"
       variant="subtle"
       {...props}
     />

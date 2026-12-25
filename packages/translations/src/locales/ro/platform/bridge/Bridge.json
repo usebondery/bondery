@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Suspenda sincronizarea",
       "PauseHelp": "Bondery Bridge nu se atinge de LinkedIn până nu dezactivezi opțiunea asta.",
+      "StartsOnItsOwn": "Următoarea sincronizare va începe automat.",
       "SyncNow": "Sincroniza acum"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Deschide browserul din nou",
     "ServerHelp": "Adresa cu care deschizi Bondery în browser.",
     "ServerLabel": "Adresa serverului",
+    "ServerMissing": "Lipsește adresa serverului.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} rulează un Bondery mai vechi, care nu poate sincroniza. Roagă persoana care îl administrează să actualizeze Bondery.",
     "SignIn": "Autentifica în Bondery",

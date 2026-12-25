@@ -2935,6 +2935,7 @@ export default interface Resources {
         "LinkedIn": "LinkedIn",
         "Pause": "Pause syncing",
         "PauseHelp": "Bondery Bridge leaves LinkedIn alone until you turn this off.",
+        "StartsOnItsOwn": "The next sync starts on its own.",
         "SyncNow": "Sync now"
       },
       "Tabs": {
@@ -3024,6 +3025,7 @@ export default interface Resources {
       "OpenBrowser": "Open browser again",
       "ServerHelp": "The address you use to open Bondery in your browser.",
       "ServerLabel": "Server address",
+      "ServerMissing": "The server address is missing.",
       "ServerPlaceholder": "bondery.example.com",
       "ServerTooOld": "{host} runs an older Bondery that can't sync. Ask whoever runs it to update Bondery.",
       "SignIn": "Sign in to Bondery",

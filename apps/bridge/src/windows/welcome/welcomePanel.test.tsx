@@ -118,7 +118,9 @@ describe("sign in to your own server", () => {
     await user.click(button("Use your own server"));
     expect(field()).toHaveFocus();
     expect(field()).toHaveValue("");
-    expect(button("Continue")).toBeDisabled();
+    expect(button("Continue")).toHaveAttribute("aria-disabled", "true");
+    await user.keyboard("{Enter}");
+    expect(props.onSignIn).not.toHaveBeenCalled();
     await user.type(field(), "bondery.example.com{Enter}");
     expect(props.onSignIn).toHaveBeenCalledExactlyOnceWith("bondery.example.com");
     await user.keyboard("{Escape}");

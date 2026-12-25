@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Приостановить синхронизацию",
       "PauseHelp": "Bondery Bridge не будет взаимодействовать с LinkedIn, пока вы не отключите эту функцию.",
+      "StartsOnItsOwn": "Следующая синхронизация начнётся автоматически.",
       "SyncNow": "Синхронизировать сейчас"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Открыть браузер снова",
     "ServerHelp": "Адрес, которым вы открываете Bondery в браузере.",
     "ServerLabel": "Адрес сервера",
+    "ServerMissing": "Отсутствует адрес сервера.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} работает на более старом Bondery, который не умеет синхронизировать. Попросите того, кто его обслуживает, обновить Bondery.",
     "SignIn": "Войти в Bondery",

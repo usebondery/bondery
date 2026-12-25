@@ -148,7 +148,7 @@ function OwnServerActions({
         </PrimaryButton>
       ) : (
         <PrimaryButton
-          disabled={address.trim().length === 0}
+          disabledReason={address.trim().length === 0 ? t("Welcome.ServerMissing") : null}
           key="continue"
           loading={checking}
           ref={primaryRef}

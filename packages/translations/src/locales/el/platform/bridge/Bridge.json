@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Παύση συγχρονισμού",
       "PauseHelp": "Το Bondery Bridge δεν αγγίζει το LinkedIn μέχρι να το απενεργοποιήσεις αυτό.",
+      "StartsOnItsOwn": "Ο επόμενος συγχρονισμός θα ξεκινήσει αυτόματα.",
       "SyncNow": "Συγχρονισμός τώρα"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Άνοιγμα προγράμματος περιήγησης ξανά",
     "ServerHelp": "Η διεύθυνση με την οποία ανοίγεις το Bondery στο πρόγραμμα περιήγησης.",
     "ServerLabel": "Διεύθυνση διακομιστή",
+    "ServerMissing": "Λείπει η διεύθυνση του διακομιστή.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "Το {host} τρέχει παλαιότερο Bondery που δεν μπορεί να συγχρονίσει. Ζήτησε από όποιον το διαχειρίζεται να ενημερώσει το Bondery.",
     "SignIn": "Σύνδεση στο Bondery",

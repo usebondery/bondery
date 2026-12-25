@@ -40,6 +40,14 @@
       "node": "./dist/*.js",
       "types": "./src/*.ts"
     },
+    "./ActionButton": {
+      "@bondery/source": "./src/ActionButton/index.ts",
+      "development": "./src/ActionButton/index.ts",
+      "default": "./dist/ActionButton/index.js",
+      "import": "./dist/ActionButton/index.js",
+      "node": "./dist/ActionButton/index.js",
+      "types": "./src/ActionButton/index.ts"
+    },
     "./ActionIconButton": {
       "@bondery/source": "./src/ActionIconButton/index.ts",
       "development": "./src/ActionIconButton/index.ts",
@@ -455,6 +463,22 @@
       "import": "./dist/peoplePicker/index.js",
       "node": "./dist/peoplePicker/index.js",
       "types": "./src/peoplePicker/index.ts"
+    },
+    "./ActionButton/ActionButton": {
+      "@bondery/source": "./src/ActionButton/ActionButton.tsx",
+      "development": "./src/ActionButton/ActionButton.tsx",
+      "default": "./dist/ActionButton/ActionButton.js",
+      "import": "./dist/ActionButton/ActionButton.js",
+      "node": "./dist/ActionButton/ActionButton.js",
+      "types": "./src/ActionButton/ActionButton.tsx"
+    },
+    "./ActionButton/actionButton.test": {
+      "@bondery/source": "./src/ActionButton/actionButton.test.ts",
+      "development": "./src/ActionButton/actionButton.test.ts",
+      "default": "./dist/ActionButton/actionButton.test.js",
+      "import": "./dist/ActionButton/actionButton.test.js",
+      "node": "./dist/ActionButton/actionButton.test.js",
+      "types": "./src/ActionButton/actionButton.test.ts"
     },
     "./ActionIconButton/ActionIconButton": {
       "@bondery/source": "./src/ActionIconButton/ActionIconButton.tsx",
@@ -1469,6 +1493,14 @@
       "default": [
         "./dist/*.js",
         "./src/*.ts"
+      ]
+    },
+    "#ActionButton/ActionButton.js": {
+      "@bondery/source": "./src/ActionButton/ActionButton.tsx",
+      "development": "./src/ActionButton/ActionButton.tsx",
+      "default": [
+        "./dist/ActionButton/ActionButton.js",
+        "./src/ActionButton/ActionButton.tsx"
       ]
     },
     "#ActionIconButton/ActionIconButton.js": {

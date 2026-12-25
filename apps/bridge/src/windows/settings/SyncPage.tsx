@@ -18,6 +18,17 @@ import { BADGES } from "../main/badges";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { ButtonRow, cardRows, SwitchRow } from "./rows";
 
+/** States in which nothing is wrong: only the schedule decides when the next run starts. */
+const SCHEDULED = new Set(["ok", "stale", "watching"]);
+
+/** Why "Sync now" is off. The status line already says it, except when only the schedule does. */
+function syncOffReason(snapshot: WindowSnapshot, scheduled: string): string | null {
+  if (snapshot.showSyncNow) {
+    return null;
+  }
+  return SCHEDULED.has(snapshot.status) ? scheduled : snapshot.statusLine;
+}
+
 interface PageProps {
   reload: () => Promise<void>;
   snapshot: WindowSnapshot;
@@ -46,7 +57,7 @@ function SyncPage({ notice, reload, snapshot }: PageProps & { notice: boolean })
           <StatusRow key="status" reload={reload} snapshot={snapshot} />,
           <ButtonRow
             buttonProps={{
-              disabled: !snapshot.showSyncNow,
+              disabledReason: syncOffReason(snapshot, t("Settings.Sync.StartsOnItsOwn")),
               leftSection: <IconRefresh size={14} />,
               loading: snapshot.status === "syncing",
               variant: "light",
@@ -72,7 +83,6 @@ function SyncPage({ notice, reload, snapshot }: PageProps & { notice: boolean })
           <SwitchRow
             checked={snapshot.paused}
             description={t("Settings.Sync.PauseHelp")}
-            disabled={!snapshot.signedIn}
             icon={<IconPlayerPause size={18} />}
             key="pause"
             onChange={setPaused}

@@ -48,7 +48,7 @@ export function ServerDialog({ host, onClose, onSubmit }: ServerDialogProps) {
           value={address}
         />
         <ModalFooter
-          actionDisabled={value.length === 0}
+          actionDisabledReason={value.length === 0 ? t("Welcome.ServerMissing") : null}
           actionLabel={t("Settings.Confirm.ServerAction")}
           actionType="submit"
           cancelLabel={t("Settings.Confirm.Cancel")}

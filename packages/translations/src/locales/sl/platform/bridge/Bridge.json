@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Zaustaviti sinhronizacijo",
       "PauseHelp": "Bondery Bridge ne bo posegal v LinkedIn, dokler tega ne izklopiš.",
+      "StartsOnItsOwn": "Naslednja sinhronizacija se bo začela samodejno.",
       "SyncNow": "Sinhronizirati zdaj"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Znova odpreti brskalnik",
     "ServerHelp": "Naslov, s katerim odpreš Bondery v brskalniku.",
     "ServerLabel": "Naslov strežnika",
+    "ServerMissing": "Manjka naslov strežnika.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} poganja starejši Bondery, ki ne zna sinhronizirati. Prosi osebo, ki ga vodi, naj posodobi Bondery.",
     "SignIn": "Prijaviti se v Bondery",

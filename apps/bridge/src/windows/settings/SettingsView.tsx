@@ -1,5 +1,6 @@
 import { detachPromise } from "@bondery/helpers/async";
-import { Alert, Button } from "@mantine/core";
+import { ActionButton } from "@bondery/mantine-next/ActionButton";
+import { Alert } from "@mantine/core";
 import { IconAlertTriangle, IconRefresh, IconSettings } from "@tabler/icons-react";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import type { MainView } from "../../lib/ipc";
@@ -37,9 +38,9 @@ function SettingsView({ notice, onNavigate, page }: SettingsViewProps) {
   if (failed) {
     content = (
       <Alert color="red" icon={<IconAlertTriangle size={18} />} title={t("Settings.LoadFailed")}>
-        <Button color="red" onClick={() => detachPromise(reload())} size="xs" variant="light">
+        <ActionButton color="red" onClick={() => detachPromise(reload())} size="xs" variant="light">
           {t("Welcome.TryAgain")}
-        </Button>
+        </ActionButton>
       </Alert>
     );
   } else if (snapshot !== null) {

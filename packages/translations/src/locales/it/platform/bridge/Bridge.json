@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Mettere in pausa la sincronizzazione",
       "PauseHelp": "Bondery Bridge non interferisce con LinkedIn finché non disattivi questa opzione.",
+      "StartsOnItsOwn": "La prossima sincronizzazione partirà automaticamente.",
       "SyncNow": "Sincronizzare ora"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Aprire di nuovo il browser",
     "ServerHelp": "L'indirizzo con cui apri Bondery nel browser.",
     "ServerLabel": "Indirizzo del server",
+    "ServerMissing": "Manca l'indirizzo del server.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} usa un Bondery più vecchio, che non può sincronizzare. Chiedi a chi lo gestisce di aggiornare Bondery.",
     "SignIn": "Accedere a Bondery",

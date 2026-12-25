@@ -53,7 +53,7 @@ function SettingsPage({
           <SwitchRow
             checked={snapshot.startAtLogin}
             description={t("Settings.General.StartAtLoginHelp")}
-            disabled={snapshot.needsMove}
+            disabledReason={snapshot.needsMove ? t("Settings.General.NeedsMoveHelp") : null}
             icon={<IconPower size={18} />}
             key="start"
             onChange={setStartAtLogin}

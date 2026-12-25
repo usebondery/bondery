@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Pozastaviť synchronizáciu",
       "PauseHelp": "Bondery Bridge nechá LinkedIn na pokoji, kým túto funkciu nevypnete.",
+      "StartsOnItsOwn": "Ďalšia synchronizácia sa spustí automaticky.",
       "SyncNow": "Synchronizovať teraz"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Otvoriť prehliadač znova",
     "ServerHelp": "Adresa, na ktorej otvárate Bondery v prehliadači.",
     "ServerLabel": "Adresa servera",
+    "ServerMissing": "Chýba adresa servera.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} používa staršie Bondery, ktoré nevie synchronizovať. Požiadajte toho, kto ho prevádzkuje, o aktualizáciu Bondery.",
     "SignIn": "Prihlásiť sa do Bondery",

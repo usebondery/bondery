@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Eşitlemeyi duraklat",
       "PauseHelp": "Bondery Bridge, sen bunu kapatana kadar LinkedIn’e dokunmaz.",
+      "StartsOnItsOwn": "Bir sonraki senkronizasyon otomatik olarak başlayacaktır.",
       "SyncNow": "Şimdi eşitle"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Tarayıcıyı yeniden aç",
     "ServerHelp": "Bondery’yi tarayıcıda açmak için kullandığın adres.",
     "ServerLabel": "Sunucu adresi",
+    "ServerMissing": "Sunucu adresi eksik.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "{host} eşitleme yapamayan eski bir Bondery çalıştırıyor. Onu yöneten kişiden Bondery’yi güncellemesini iste.",
     "SignIn": "Bondery’de oturum aç",

@@ -159,6 +159,7 @@
       "LinkedIn": "LinkedIn",
       "Pause": "Szinkronizálás szüneteltetése",
       "PauseHelp": "A Bondery Bridge békén hagyja a LinkedInt, amíg ezt ki nem kapcsolod.",
+      "StartsOnItsOwn": "A következő szinkronizálás automatikusan elindul.",
       "SyncNow": "Szinkronizálás most"
     },
     "Tabs": {
@@ -248,6 +249,7 @@
     "OpenBrowser": "Böngésző megnyitása újra",
     "ServerHelp": "Az a cím, amellyel a Bonderyt megnyitod a böngészőben.",
     "ServerLabel": "Szervercím",
+    "ServerMissing": "Hiányzik a szerver címe.",
     "ServerPlaceholder": "bondery.example.com",
     "ServerTooOld": "Régebbi Bondery fut itt, és nem tud szinkronizálni: {host}. Kérd meg, aki üzemelteti, hogy frissítse a Bonderyt.",
     "SignIn": "Bejelentkezés a Bonderybe",

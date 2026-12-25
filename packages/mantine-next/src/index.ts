@@ -1,3 +1,4 @@
+export { ActionButton, type ActionButtonProps } from "#ActionButton/index.js";
 export {
   ACTION_ICON_GRAPHIC_SCALE,
   ActionIconButton,

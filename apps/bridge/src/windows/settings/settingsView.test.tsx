@@ -129,9 +129,17 @@ describe("sync page", () => {
     expect(at).not.toContain(-1);
   });
 
-  it("disables sync now until the core allows a run", async () => {
-    await open("sync", { nextSync: "14:30", showSyncNow: false });
-    expect(screen.getByRole("button", { name: "Sync now" })).toBeDisabled();
+  it.each([
+    ["ok", "LinkedIn: synced today", "The next sync starts on its own."],
+    ["offline", "Waiting for internet", "Waiting for internet"],
+  ])("tells why sync now is off while the status is %s", async (status, statusLine, reason) => {
+    const user = await open("sync", { nextSync: "14:30", showSyncNow: false, status, statusLine });
+    const button = screen.getByRole("button", { name: "Sync now" });
+    await user.hover(button);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(reason);
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(ipc.syncNow).not.toHaveBeenCalled();
     expect(screen.getByText("Next sync: 14:30", { exact: false })).toBeInTheDocument();
   });
 
@@ -217,7 +225,11 @@ describe("confirm dialogs", () => {
     await user.click(screen.getByRole("button", { name: "Use a different server" }));
     const dialog = within(await screen.findByRole("dialog"));
     const confirm = dialog.getByRole("button", { name: "Sign out and continue" });
-    expect(confirm).toBeDisabled();
+    expect(confirm).toHaveAttribute("aria-disabled", "true");
+    await user.hover(confirm);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("The server address is missing.");
+    await user.click(confirm);
+    expect(ipc.changeServer).not.toHaveBeenCalled();
     await user.type(dialog.getByRole("textbox", { name: "Server address" }), "crm.example.com");
     await user.click(confirm);
     expect(ipc.changeServer).toHaveBeenCalledExactlyOnceWith("crm.example.com");
@@ -250,10 +262,15 @@ describe("settings page", () => {
   });
 
   it("disables start at login outside Applications", async () => {
-    await open("general", { needsMove: true, platform: "macos" });
-    expect(
-      screen.getByRole("switch", { name: "Start Bondery Bridge when I log in" }),
-    ).toBeDisabled();
+    const user = await open("general", { needsMove: true, platform: "macos" });
+    const autostart = screen.getByRole("switch", { name: "Start Bondery Bridge when I log in" });
+    const before = (autostart as HTMLInputElement).checked;
+    expect(autostart).toHaveAttribute("aria-disabled", "true");
+    expect(autostart).toHaveAccessibleDescription(
+      expect.stringContaining("drag it into the Applications folder"),
+    );
+    await user.click(autostart);
+    expect((autostart as HTMLInputElement).checked).toBe(before);
   });
 
   it("offers a new read when the data cannot load", async () => {

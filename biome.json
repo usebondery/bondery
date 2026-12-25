@@ -1077,6 +1077,7 @@
     "./biome/plugins/no-unsynced-sync-table-write.grit",
     "./biome/plugins/use-notification-template.grit",
     "./biome/plugins/use-shared-checkbox.grit",
+    "./biome/plugins/use-action-button.grit",
     "./biome/plugins/use-link-component.grit",
     "./biome/plugins/no-feature-env-read.grit",
     "./biome/plugins/use-package-hash-imports.grit"
