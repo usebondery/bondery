@@ -182,7 +182,7 @@ jobs:
         BONDERY_INFRA_GIT_SHA=${{ github.sha }}
         BONDERY_INFRA_VERSION=${{ needs.resolve.outputs.infra_version }}
 
-  notify_beta_website:
+  deploy_beta_website:
     needs: [ resolve, build_website ]
     if: always() && needs.build_website.result == 'success' && needs.resolve.outputs.is_rc_cut == 'true'
     runs-on: ubuntu-latest
@@ -194,12 +194,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/infisical-production-secrets
-
-      - uses: ./.github/actions/shared/dokploy-deploy-webhook
+      - uses: ./.github/actions/shared/dokploy-deploy
         with:
-          webhook_url: ${{ env.BONDERY_OPS_DOKPLOY_STAGING_WEBSITE_DEPLOY_WEBHOOK }}
-          branch: main
+          target: website-beta
 
   # An RC cut is a rehearsal of production, so it passes the same gate. The RC cut builds only
   # :sha-<short>. The whole-release smoke runs on those images, and only then do :X.Y.Z-rc.N and
@@ -239,7 +236,7 @@ jobs:
       target_tag: ${{ needs.resolve.outputs.npm_version }}
       extra_target_tags: beta
 
-  notify_beta_services:
+  deploy_beta_services:
     needs: [ promote_rc_api, promote_rc_webapp ]
     if: >-
       always() &&
@@ -254,9 +251,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/infisical-production-secrets
-
-      - uses: ./.github/actions/shared/dokploy-deploy-webhook
+      - uses: ./.github/actions/shared/dokploy-deploy
         with:
-          webhook_url: ${{ env.BONDERY_OPS_DOKPLOY_STAGING_SERVICES_DEPLOY_WEBHOOK }}
-          branch: main
+          target: services-beta

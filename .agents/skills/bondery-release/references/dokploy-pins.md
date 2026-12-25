@@ -34,10 +34,10 @@ pnpm run env:sync
 
 ## Dokploy redeploy
 
-| Stack                  | Compose path     | Dokploy app             |
-| ---------------------- | ---------------- | ----------------------- |
-| Product (api + webapp) | `deploy/bondery` | Services webhook target |
-| Marketing website      | `deploy/ops`     | Ops webhook target      |
+| Stack                  | Compose path     | Dokploy app |
+| ---------------------- | ---------------- | ----------- |
+| Product (api + webapp) | `deploy/bondery` | Product app |
+| Marketing website      | `deploy/ops`     | Website app |
 
 On Dokploy product Compose:
 

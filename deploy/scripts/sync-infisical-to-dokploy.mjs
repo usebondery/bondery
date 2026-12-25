@@ -14,7 +14,6 @@ import { pathToFileURL } from "node:url";
 import {
   collectDokploySyncRows,
   DOKPLOY_SYNC_TARGETS,
-  getDokploySyncWebhookBranch,
   OPS_DOKPLOY_SYNC_CONFIG_KEYS,
   resolveDokploySyncPayloadTarget,
 } from "@bondery/helpers/env";
@@ -34,7 +33,7 @@ function quoteEnvValue(value) {
 const SHARED_DOKPLOY_CONFIG_KEYS = ["BONDERY_OPS_DOKPLOY_HOST", "BONDERY_OPS_DOKPLOY_API_KEY"];
 
 /**
- * @typedef {{ host: string; apiKey: string; composeId: string; deployVia: "api" | "webhook"; deployWebhook: string; target: string; webhookKey: string }} DokployConfig
+ * @typedef {{ host: string; apiKey: string; composeId: string; deploysOnPush: boolean; target: string }} DokployConfig
  */
 
 /**
@@ -100,12 +99,9 @@ function readDokployConfig(env, target) {
   return ok({
     apiKey: env.BONDERY_OPS_DOKPLOY_API_KEY.trim(),
     composeId,
-    deployVia: targetConfig.deployVia,
-    deployWebhook:
-      targetConfig.deployVia === "webhook" ? (env[targetConfig.webhookKey]?.trim() ?? "") : "",
+    deploysOnPush: targetConfig.deploysOnPush,
     host: env.BONDERY_OPS_DOKPLOY_HOST.trim().replace(TRAILING_SLASH_RE, ""),
     target,
-    webhookKey: targetConfig.deployVia === "webhook" ? targetConfig.webhookKey : "",
   });
 }
 
@@ -271,7 +267,7 @@ async function disableAutoDeploy(config) {
 
 /**
  * Starts a deploy through the Dokploy API. It pulls the app's branch, and it works with
- * Autodeploy off, which the webhook does not.
+ * Autodeploy off.
  *
  * @param {DokployConfig} config
  * @param {string} title shown in the Dokploy deployment list
@@ -287,78 +283,6 @@ function deployCompose(config, title) {
  */
 function saveComposeEnv(config, envPayload) {
   return postCompose(config, "compose.saveEnvironment", { env: envPayload });
-}
-
-/**
- * GitHub push payload for Dokploy when watch paths are configured.
- *
- * @param {string} repository
- * @param {readonly string[]} pathSentinels
- * @param {string} [branch]
- */
-function buildDeployWebhookPayload(repository, pathSentinels, branch = "release") {
-  return {
-    commits: [
-      {
-        added: [],
-        modified: [...pathSentinels],
-        removed: [],
-      },
-    ],
-    ref: `refs/heads/${branch}`,
-    repository: { full_name: repository },
-  };
-}
-
-/**
- * @param {string} webhookUrl
- * @param {string} repository
- * @param {readonly string[]} pathSentinels
- * @param {string} [branch]
- * @returns {Promise<{ ok: true } | { ok: false; problems: string[] }>}
- */
-async function triggerDeployWebhook(webhookUrl, repository, pathSentinels, branch) {
-  const response = await fetch(webhookUrl, {
-    body: JSON.stringify(buildDeployWebhookPayload(repository, pathSentinels, branch)),
-    headers: {
-      "Content-Type": "application/json",
-      "X-GitHub-Event": "push",
-    },
-    method: "POST",
-  });
-
-  if (!response.ok) {
-    const body = await response.text();
-    return failed([
-      `sync-infisical-to-dokploy: deploy webhook failed (${response.status}): ${body}`,
-    ]);
-  }
-
-  return ok(undefined);
-}
-
-/**
- * Redeploys the app the way its target allows.
- *
- * @param {DokployConfig} config
- * @returns {Promise<{ ok: true } | { ok: false; problems: string[] }>}
- */
-async function redeployCompose(config) {
-  if (config.deployVia === "api") {
-    return await deployCompose(config, "Env sync from CI");
-  }
-  if (!config.deployWebhook) {
-    return failed([
-      `sync-infisical-to-dokploy: --redeploy requires ${config.webhookKey} in Infisical`,
-    ]);
-  }
-  return await triggerDeployWebhook(
-    config.deployWebhook,
-    // biome-ignore lint/suspicious/noUndeclaredEnvVars: GitHub Actions runner env, not a turbo task input
-    process.env.GITHUB_REPOSITORY ?? "usebondery/bondery",
-    DOKPLOY_SYNC_TARGETS[config.target].webhookPathSentinels,
-    getDokploySyncWebhookBranch(config.target),
-  );
 }
 
 function parseArgs(argv) {
@@ -444,7 +368,7 @@ async function main() {
     return;
   }
 
-  if (config.deployVia === "api") {
+  if (!config.deploysOnPush) {
     const locked = await disableAutoDeploy(config);
     if (!locked.ok) {
       reportFailure(locked);
@@ -461,12 +385,12 @@ async function main() {
   console.log("sync-infisical-to-dokploy: saved compose environment");
 
   if (args.redeploy) {
-    const triggered = await redeployCompose(config);
+    const triggered = await deployCompose(config, "Env sync from CI");
     if (!triggered.ok) {
       reportFailure(triggered);
       return;
     }
-    console.log(`sync-infisical-to-dokploy: started a deploy (${config.deployVia})`);
+    console.log("sync-infisical-to-dokploy: started a deploy");
   }
 }
 
@@ -475,7 +399,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 }
 
 export {
-  buildDeployWebhookPayload,
   buildOpsUploadPayload,
   buildUploadPayload,
   deployCompose,
