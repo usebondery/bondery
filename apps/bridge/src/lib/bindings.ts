@@ -138,7 +138,7 @@ export type SignedIn = {
 export type ThemeChoice = "auto" | "light" | "dark";
 
 /**  Mirror of the core badge. The UI picks its status image and dot colour from it. */
-export type TrayBadge = "none" | "syncing" | "paused" | "waiting" | "attention" | "stopped" | "signed_out";
+export type TrayBadge = "none" | "syncing" | "paused" | "waiting" | "attention" | "stopped";
 
 export type TrayPopupView = TrayPopupView_Serialize | TrayPopupView_Deserialize;
 

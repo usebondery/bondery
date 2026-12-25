@@ -53,7 +53,6 @@ pub enum TrayBadge {
     Waiting,
     Attention,
     Stopped,
-    SignedOut,
 }
 
 impl From<bridge_core::TrayBadge> for TrayBadge {
@@ -65,7 +64,6 @@ impl From<bridge_core::TrayBadge> for TrayBadge {
             bridge_core::TrayBadge::Waiting => Self::Waiting,
             bridge_core::TrayBadge::Attention => Self::Attention,
             bridge_core::TrayBadge::Stopped => Self::Stopped,
-            bridge_core::TrayBadge::SignedOut => Self::SignedOut,
         }
     }
 }

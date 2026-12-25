@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Sötét",
     "Language": "Sprache (Nyelv)",
-    "LanguageHelp": "Kizárólag ehhez az alkalmazáshoz, ezen a számítógépen.",
     "LanguageSearch": "Nyelv keresése…",
     "Light": "Világos",
     "System": "Rendszer",
     "Theme": "Téma",
-    "ThemeHelp": "Világos, sötét vagy a rendszerhez igazodó.",
     "Title": "Beállítások"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Teendő van",
       "none": "Naprakész",
       "paused": "Szüneteltetve",
-      "signed_out": "Nincs bejelentkezve",
       "stopped": "Leállítva",
       "syncing": "Szinkronizálás",
       "waiting": "Várakozás"

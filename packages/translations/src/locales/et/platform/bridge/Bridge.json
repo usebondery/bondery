@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Tume",
     "Language": "Keel",
-    "LanguageHelp": "Ainult selle rakenduse jaoks, sellel arvutil.",
     "LanguageSearch": "Otsi keelt…",
     "Light": "Hele",
     "System": "Süsteem",
     "Theme": "Teema",
-    "ThemeHelp": "Hele, tume või sama kui süsteemis.",
     "Title": "Eelistused"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Tegevus vajalik",
       "none": "Ajakohane",
       "paused": "Peatatud",
-      "signed_out": "Pole sisse logitud",
       "stopped": "Katkestatud",
       "syncing": "Sünkroonimine",
       "waiting": "Ootel"

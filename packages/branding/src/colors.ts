@@ -1,7 +1,7 @@
 /**
  * Bondery-owned paint tokens.
  *
- * Neutrals are pinned from installed `@mantine/core` 9.6.3 `DEFAULT_THEME` colors
+ * Neutrals and status colours are pinned from installed `@mantine/core` 9.6.3 `DEFAULT_THEME` colors
  * and `defaultCssVariablesResolver`. This module must not import `@mantine/core`.
  */
 
@@ -22,6 +22,27 @@ export const BRAND_PRIMARY_COLOR: (typeof BRAND_PRIMARY_SHADES)[5] = BRAND_PRIMA
 export const BRAND_PRIMARY_HOVER: (typeof BRAND_PRIMARY_SHADES)[6] = BRAND_PRIMARY_SHADES[6];
 export const BRAND_PRIMARY_PRESS: (typeof BRAND_PRIMARY_SHADES)[7] = BRAND_PRIMARY_SHADES[7];
 export const BRAND_PRIMARY_TEXT = "#ffffff";
+
+/**
+ * Status colours: what a state means, the same in every app. They are Mantine's shade 6, so an
+ * image or an icon matches a toast or a button with `color="red"`, `"yellow"`, `"green"`,
+ * `"blue"` or `"gray"`.
+ */
+export const BRAND_STATUS_COLORS = {
+  /** Failed, stopped or destructive. */
+  danger: "#fa5252",
+  /** In progress, or good to know. */
+  info: "#228be6",
+  /** Nothing to do: paused, waiting. */
+  neutral: "#868e96",
+  /** Done. */
+  success: "#40c057",
+  /** The user must act. Put dark content on it: white is not readable on yellow. */
+  warning: "#fab005",
+} as const;
+
+/** Near-black for outlines and for content on `BRAND_STATUS_COLORS.warning`. */
+export const BRAND_INK_COLOR = "#0b0b0d";
 
 /**
  * Third-party brand colours.

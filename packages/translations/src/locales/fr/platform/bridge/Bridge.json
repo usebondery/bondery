@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Sombre",
     "Language": "Langue",
-    "LanguageHelp": "Uniquement pour cette application, sur cet ordinateur.",
     "LanguageSearch": "Rechercher une langue…",
     "Light": "Clair",
     "System": "Système",
     "Theme": "Thème",
-    "ThemeHelp": "Mode clair, mode sombre ou identique à celui du système.",
     "Title": "Préférences"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Action requise",
       "none": "À jour",
       "paused": "En pause",
-      "signed_out": "Non connecté",
       "stopped": "Arrêté",
       "syncing": "Synchronisation",
       "waiting": "En attente"

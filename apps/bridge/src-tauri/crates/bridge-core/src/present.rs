@@ -591,8 +591,8 @@ mod tests {
     fn a_signed_out_window_has_the_tray_badge_and_primary_action() {
         let (dir, core) = temp_core();
         let state = core.window_state(&QUERY).expect("state");
-        assert_eq!(state.badge, TrayBadge::SignedOut);
-        assert_eq!(state.badge_label, "Not signed in");
+        assert_eq!(state.badge, TrayBadge::Attention);
+        assert_eq!(state.badge_label, "Action needed");
         assert_eq!(state.status_line, "Not signed in");
         assert_eq!(
             state.primary_action.map(|(action, _)| action),
@@ -602,8 +602,8 @@ mod tests {
         assert_eq!(
             menu.items.first(),
             Some(&MenuItem::Header {
-                title: "Not signed in".to_owned(),
-                line: None,
+                title: "Action needed".to_owned(),
+                line: Some("Not signed in".to_owned()),
             })
         );
         remove(dir);

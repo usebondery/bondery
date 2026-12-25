@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Dunkel",
     "Language": "Sprache",
-    "LanguageHelp": "Nur für diese App, auf diesem Computer.",
     "LanguageSearch": "Sprache suchen...",
     "Light": "Hell",
     "System": "System",
     "Theme": "Design",
-    "ThemeHelp": "Hell, dunkel oder wie das System.",
     "Title": "Einstellungen"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Aktion nötig",
       "none": "Aktuell",
       "paused": "Pausiert",
-      "signed_out": "Nicht angemeldet",
       "stopped": "Gestoppt",
       "syncing": "Synchronisierung",
       "waiting": "Warten"

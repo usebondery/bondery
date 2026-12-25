@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Donker",
     "Language": "Taal",
-    "LanguageHelp": "Alleen voor deze app, op deze computer.",
     "LanguageSearch": "Taal zoeken...",
     "Light": "Licht",
     "System": "Systeem",
     "Theme": "Thema",
-    "ThemeHelp": "Licht, donker of hetzelfde als het systeem.",
     "Title": "Voorkeuren"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Actie nodig",
       "none": "Bijgewerkt",
       "paused": "Gepauzeerd",
-      "signed_out": "Niet aangemeld",
       "stopped": "Gestopt",
       "syncing": "Synchroniseren",
       "waiting": "Wachten"

@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Dark",
     "Language": "Language",
-    "LanguageHelp": "Само за ову апликацију, на овом рачунару.",
     "LanguageSearch": "Search language...",
     "Light": "Light",
     "System": "System",
     "Theme": "Theme",
-    "ThemeHelp": "Светло, тамно или исто као систем.",
     "Title": "Preferences"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Potrebna je radnja",
       "none": "Ažurno",
       "paused": "Pauzirano",
-      "signed_out": "Niste prijavljeni",
       "stopped": "Zaustavljeno",
       "syncing": "Sinhronizacija",
       "waiting": "Čekanje"

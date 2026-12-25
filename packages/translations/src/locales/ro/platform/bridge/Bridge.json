@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Întunecat",
     "Language": "Limbă",
-    "LanguageHelp": "Doar pentru această aplicație, pe acest computer.",
     "LanguageSearch": "Caută limbă…",
     "Light": "Deschis",
     "System": "Sistem",
     "Theme": "Temă",
-    "ThemeHelp": "Luminos, întunecat sau la fel ca sistemul.",
     "Title": "Preferințe"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Acțiune necesară",
       "none": "La zi",
       "paused": "În pauză",
-      "signed_out": "Neautentificat",
       "stopped": "Oprit",
       "syncing": "Sincronizare",
       "waiting": "În așteptare"

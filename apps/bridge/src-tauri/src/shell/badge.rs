@@ -85,7 +85,6 @@ mod overlay {
             TrayBadge::Waiting => overlay_pngs!("waiting"),
             TrayBadge::Attention => overlay_pngs!("attention"),
             TrayBadge::Stopped => overlay_pngs!("stopped"),
-            TrayBadge::SignedOut => overlay_pngs!("signed_out"),
         };
         Some(images[size_index(scale)])
     }

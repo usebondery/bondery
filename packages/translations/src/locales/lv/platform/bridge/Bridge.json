@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Tumšs",
     "Language": "Valoda",
-    "LanguageHelp": "Tikai šai lietotnei, šajā datorā.",
     "LanguageSearch": "Meklēt valodu...",
     "Light": "Gaisma",
     "System": "Sistēma",
     "Theme": "Tēma",
-    "ThemeHelp": "Gaišs, tumšs vai tāds pats kā sistēmā.",
     "Title": "Preferences"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Nepieciešama darbība",
       "none": "Aktuāls",
       "paused": "Pauzēts",
-      "signed_out": "Nav pierakstījies",
       "stopped": "Apturēts",
       "syncing": "Sinhronizē",
       "waiting": "Gaida"

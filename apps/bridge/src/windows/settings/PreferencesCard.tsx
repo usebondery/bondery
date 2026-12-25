@@ -49,7 +49,6 @@ function PreferencesCard() {
               />
             )
           }
-          description={t("Preferences.ThemeHelp")}
           icon={<IconPalette size={18} />}
           key="theme"
           loading={loading}
@@ -71,7 +70,6 @@ function PreferencesCard() {
               </Box>
             )
           }
-          description={t("Preferences.LanguageHelp")}
           icon={<IconWorld size={18} />}
           key="language"
           loading={loading}

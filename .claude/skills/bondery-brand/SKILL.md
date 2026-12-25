@@ -54,18 +54,20 @@ For visual assets (logo, colors), see `packages/branding` (`@bondery/branding`).
 - **Warm friend voice** in public — honest and direct, but no internal-only edge (swearing, KISD shorthand) on the website or in product
 - **Privacy and transparency are different promises** — company runs openly; user relationship data stays private (see [values.md](references/values.md))
 - **Build in public** shapes how we work — it is **not** a homepage hero pillar
+- **Bondery is rounded** — corners, line ends and dots are round. See [visual-identity.md](references/visual-identity.md)
 - **Simplicity is brand** — if copy needs jargon to sound credible, rewrite it
 - UI microcopy still follows `bondery-ux` (sentence case, second person, `packages/translations`)
 
 ## Decision tree
 
-| Task                                                                                                        | Read                                                         |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Purpose, mission, **UVP**, **user groups**, PRM intro, claim guardrails                                     | [references/positioning.md](references/positioning.md)       |
-| Voice, tone, do/don't examples                                                                              | [references/voice-and-tone.md](references/voice-and-tone.md) |
-| Headline, taglines, pillars, **sources and AI clients**, brand marks, sample-data cast, landing copy limits | [references/messaging.md](references/messaging.md)           |
-| Values → product and comms behavior                                                                         | [references/values.md](references/values.md)                 |
-| Open Graph preview images: new page, new locale, fonts, checks                                              | [references/og-images.md](references/og-images.md)           |
+| Task                                                                                                        | Read                                                           |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Purpose, mission, **UVP**, **user groups**, PRM intro, claim guardrails                                     | [references/positioning.md](references/positioning.md)         |
+| Voice, tone, do/don't examples                                                                              | [references/voice-and-tone.md](references/voice-and-tone.md)   |
+| Headline, taglines, pillars, **sources and AI clients**, brand marks, sample-data cast, landing copy limits | [references/messaging.md](references/messaging.md)             |
+| Values → product and comms behavior                                                                         | [references/values.md](references/values.md)                   |
+| Shapes and **status colours** in icons, badges and images                                                   | [references/visual-identity.md](references/visual-identity.md) |
+| Open Graph preview images: new page, new locale, fonts, checks                                              | [references/og-images.md](references/og-images.md)             |
 
 Full index: [references/README.md](references/README.md).
 

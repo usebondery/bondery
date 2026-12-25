@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Tmavý",
     "Language": "Jazyk",
-    "LanguageHelp": "Pouze pro tuto aplikaci na tomto počítači.",
     "LanguageSearch": "Hledat jazyk...",
     "Light": "Světlý",
     "System": "Systém",
     "Theme": "Motiv",
-    "ThemeHelp": "Světlé, tmavé nebo stejné jako systém.",
     "Title": "Předvolby"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Je potřeba akce",
       "none": "Aktuální",
       "paused": "Pozastaveno",
-      "signed_out": "Nepřihlášeno",
       "stopped": "Zastaveno",
       "syncing": "Synchronizace",
       "waiting": "Čekání"

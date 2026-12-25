@@ -2866,12 +2866,10 @@ export default interface Resources {
     "Preferences": {
       "Dark": "Dark",
       "Language": "Language",
-      "LanguageHelp": "Only for this app, on this computer.",
       "LanguageSearch": "Search language...",
       "Light": "Light",
       "System": "System",
       "Theme": "Theme",
-      "ThemeHelp": "Light, dark, or the same as the system.",
       "Title": "Preferences"
     },
     "Settings": {
@@ -2954,7 +2952,6 @@ export default interface Resources {
         "attention": "Action needed",
         "none": "Up to date",
         "paused": "Paused",
-        "signed_out": "Not signed in",
         "stopped": "Stopped",
         "syncing": "Synchronizing",
         "waiting": "Waiting"

@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Koyu",
     "Language": "Dil",
-    "LanguageHelp": "Yalnızca bu uygulamada, bu bilgisayarda.",
     "LanguageSearch": "Dil ara...",
     "Light": "Açık",
     "System": "Sistem",
     "Theme": "Tema",
-    "ThemeHelp": "Açık, koyu veya sistemle aynı.",
     "Title": "Tercihler"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "İşlem gerekli",
       "none": "Güncel",
       "paused": "Duraklatıldı",
-      "signed_out": "Oturum açılmadı",
       "stopped": "Durduruldu",
       "syncing": "Eşitleniyor",
       "waiting": "Bekleniyor"

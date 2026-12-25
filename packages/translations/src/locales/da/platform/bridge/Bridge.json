@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Mørk",
     "Language": "Sprog",
-    "LanguageHelp": "Kun til denne app på denne computer.",
     "LanguageSearch": "Søg sprog...",
     "Light": "Lys",
     "System": "System",
     "Theme": "Tema",
-    "ThemeHelp": "Lys, mørk eller samme som systemet.",
     "Title": "Præferencer"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Handling nødvendig",
       "none": "Opdateret",
       "paused": "Sat på pause",
-      "signed_out": "Ikke logget ind",
       "stopped": "Stoppet",
       "syncing": "Synkroniserer",
       "waiting": "Venter"

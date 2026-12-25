@@ -1,12 +1,12 @@
 # signed_out macos
-= Not signed in
+= Action needed / Not signed in
 ---
 Sign in to Bondery… | primary
 ---
 Quit Bondery Bridge [CmdOrCtrl+Q]
 
 # signed_out windows
-= Not signed in
+= Action needed / Not signed in
 ---
 Sign in to Bondery… | primary
 ---

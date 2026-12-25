@@ -14,7 +14,6 @@ import type { ComponentType } from "react";
 import attention from "../../assets/tray/attention-128.png";
 import none from "../../assets/tray/none-128.png";
 import paused from "../../assets/tray/paused-128.png";
-import signedOut from "../../assets/tray/signed_out-128.png";
 import stopped from "../../assets/tray/stopped-128.png";
 import syncing from "../../assets/tray/syncing-128.png";
 import waiting from "../../assets/tray/waiting-128.png";
@@ -25,7 +24,6 @@ export const BADGE_IMAGES: Record<TrayBadge, string> = {
   attention,
   none,
   paused,
-  signed_out: signedOut,
   stopped,
   syncing,
   waiting,

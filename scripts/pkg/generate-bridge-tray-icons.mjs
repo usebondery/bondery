@@ -13,11 +13,13 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { BRAND_INK_COLOR, BRAND_STATUS_COLORS } from "../../packages/branding/src/colors.ts";
+
 const repoRoot = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
 const requireFromBranding = createRequire(join(repoRoot, "packages/branding/package.json"));
 const sharp = requireFromBranding("sharp");
 
-const TRAY_BADGES = ["none", "syncing", "paused", "waiting", "attention", "stopped", "signed_out"];
+const TRAY_BADGES = ["none", "syncing", "paused", "waiting", "attention", "stopped"];
 const TRAY_SIZES = [16, 32, 64];
 const TRAY_ICON_DIR = "apps/bridge/src-tauri/icons/tray";
 
@@ -31,16 +33,12 @@ const ICON_DIRS = [TRAY_ICON_DIR, OVERLAY_ICON_DIR, UI_ICON_DIR];
 const LOGO_SVG = join(repoRoot, "packages/branding/src/assets/icon.svg");
 
 const BADGE_FILL = {
-  attention: "#d97706",
-  paused: "#6b7280",
-  signed_out: "#6b7280",
-  stopped: "#dc2626",
-  syncing: "#2563eb",
-  waiting: "#6b7280",
+  attention: BRAND_STATUS_COLORS.warning,
+  paused: BRAND_STATUS_COLORS.neutral,
+  stopped: BRAND_STATUS_COLORS.danger,
+  syncing: BRAND_STATUS_COLORS.info,
+  waiting: BRAND_STATUS_COLORS.neutral,
 };
-
-/** The ring keeps the badge apart from the logo and from the taskbar. */
-const RING_FILL = "#0b0b0d";
 
 /** The badge covers half of the logo, so at 32px it is exactly one 16-unit grid. */
 const BADGE_SHARE = 0.5;
@@ -49,20 +47,16 @@ const BADGE_SHARE = 0.5;
 const MIN_GLYPH_DIAMETER = 12;
 
 /**
- * The white glyphs, on a grid of 16 units with the disc centre at 8,8. Straight edges lie on
- * whole units, so they stay sharp at 16px. In `waiting` the disc itself is the clock face.
+ * The glyphs, on a grid of 16 units with the disc centre at 8,8. Every end is round, like the
+ * brand. Straight edges lie on whole units, so they stay sharp at 16px. In `waiting` the disc
+ * itself is the clock face.
  */
 const BADGE_GLYPHS = {
-  attention: '<rect x="7" y="4" width="2" height="5"/><rect x="7" y="10" width="2" height="2"/>',
-  paused: '<rect x="5" y="5" width="2" height="6"/><rect x="9" y="5" width="2" height="6"/>',
-  signed_out:
-    '<circle cx="8" cy="6.1" r="2"/><path d="M4.4 11.9a3.6 3.1 0 0 1 7.2 0z" stroke-linejoin="round"/>',
-  stopped:
-    '<path d="M5.75 5.75l4.5 4.5m0-4.5l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
-  syncing:
-    '<path d="M11.25 8.5a3.25 3.25 0 1 1-1.1-2.95" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M11.9 3.4v3.6H8.3z"/>',
-  waiting:
-    '<path d="M8 4.5V8l2.4 1.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  attention: '<path d="M8 5v3" stroke-width="2"/><path d="M8 11h0" stroke-width="2.2"/>',
+  paused: '<path d="M6 6v4M10 6v4" stroke-width="2"/>',
+  stopped: '<path d="M5.75 5.75l4.5 4.5m0-4.5l-4.5 4.5" stroke-width="1.8"/>',
+  syncing: '<path d="M11.25 8.5a3.25 3.25 0 1 1-1.1-2.95M11.4 3.9v2.6H8.8" stroke-width="1.5"/>',
+  waiting: '<path d="M8 4.5V8l2.4 1.6" stroke-width="2"/>',
 };
 
 /**
@@ -77,7 +71,7 @@ function trayIconPath(badge, size) {
 }
 
 /**
- * One badge as SVG: the black ring, the badge colour and the white glyph.
+ * One badge as SVG: the dark ring, the badge colour and the glyph.
  *
  * @param {string} badge
  * @param {number} diameter Size of the image in pixels.
@@ -85,13 +79,14 @@ function trayIconPath(badge, size) {
  */
 function badgeSvg(badge, diameter) {
   const glyph = diameter < MIN_GLYPH_DIAMETER ? "" : BADGE_GLYPHS[badge];
+  const ink = badge === "attention" ? BRAND_INK_COLOR : "#fff";
   // The ring is one unit, and never thinner than one pixel.
   const ring = Math.max(1, 16 / diameter);
   return Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${diameter}" height="${diameter}" viewBox="0 0 16 16">` +
-      `<circle cx="8" cy="8" r="8" fill="${RING_FILL}"/>` +
+      `<circle cx="8" cy="8" r="8" fill="${BRAND_INK_COLOR}"/>` +
       `<circle cx="8" cy="8" r="${8 - ring}" fill="${BADGE_FILL[badge]}"/>` +
-      `<g fill="#fff">${glyph}</g></svg>`,
+      `<g fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">${glyph}</g></svg>`,
   );
 }
 

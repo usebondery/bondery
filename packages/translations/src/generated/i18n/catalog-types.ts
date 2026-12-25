@@ -192,15 +192,13 @@ export type BridgeCatalog = {
     System: string;
     Theme: string;
     Title: string;
-    ThemeHelp: string;
-    LanguageHelp: string;
   };
   Settings: {
     Account: {
+      AccountSettings: string;
       DifferentServer: string;
       ServerLabel: string;
       SignOut: string;
-      AccountSettings: string;
     };
     Advanced: {
       DataTitle: string;
@@ -275,7 +273,6 @@ export type BridgeCatalog = {
       attention: string;
       none: string;
       paused: string;
-      signed_out: string;
       stopped: string;
       syncing: string;
       waiting: string;

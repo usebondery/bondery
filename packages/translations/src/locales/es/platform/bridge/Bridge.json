@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Oscuro",
     "Language": "Language",
-    "LanguageHelp": "Solo para esta app, en este ordenador.",
     "LanguageSearch": "Search language...",
     "Light": "Light",
     "System": "System",
     "Theme": "Theme",
-    "ThemeHelp": "Claro, oscuro o igual que el sistema.",
     "Title": "Preferences"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Acción necesaria",
       "none": "Al día",
       "paused": "En pausa",
-      "signed_out": "Sin iniciar sesión",
       "stopped": "Detenido",
       "syncing": "Sincronizando",
       "waiting": "En espera"

@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Tumma",
     "Language": "Kieli",
-    "LanguageHelp": "Vain tätä sovellusta varten, tällä tietokoneella.",
     "LanguageSearch": "Hae kieltä…",
     "Light": "Vaalea",
     "System": "Järjestelmä",
     "Theme": "Teema",
-    "ThemeHelp": "Vaalea, tumma tai sama kuin järjestelmässä.",
     "Title": "Asetukset"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Toimenpide tarvitaan",
       "none": "Ajan tasalla",
       "paused": "Keskeytetty",
-      "signed_out": "Ei kirjautunut",
       "stopped": "Pysäytetty",
       "syncing": "Synkronoidaan",
       "waiting": "Odottaa"

@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Temno",
     "Language": "Language",
-    "LanguageHelp": "Samo za to aplikacijo, na tem računalniku.",
     "LanguageSearch": "Search language...",
     "Light": "Light",
     "System": "Sysim",
     "Theme": "Theme",
-    "ThemeHelp": "Svetlo, temno ali enako kot sistem.",
     "Title": "Preferences"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Potrebno je dejanje",
       "none": "Posodobljeno",
       "paused": "Začasno ustavljeno",
-      "signed_out": "Niste prijavljeni",
       "stopped": "Ustavljeno",
       "syncing": "Sinhronizacija",
       "waiting": "Čakanje"

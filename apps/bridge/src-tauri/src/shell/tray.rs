@@ -117,7 +117,6 @@ const fn badge_png(badge: TrayBadge) -> &'static [u8] {
         TrayBadge::Waiting => tray_png_waiting(),
         TrayBadge::Attention => tray_png_attention(),
         TrayBadge::Stopped => tray_png_stopped(),
-        TrayBadge::SignedOut => tray_png_signed_out(),
     }
 }
 
@@ -142,7 +141,6 @@ tray_png!(tray_png_paused, "paused");
 tray_png!(tray_png_waiting, "waiting");
 tray_png!(tray_png_attention, "attention");
 tray_png!(tray_png_stopped, "stopped");
-tray_png!(tray_png_signed_out, "signed_out");
 
 /// One row of the tray menu, the popup or a page.
 pub fn handle(app: &AppHandle, action: MenuAction) {

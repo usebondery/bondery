@@ -12,7 +12,6 @@ pub enum TrayBadge {
     Waiting,
     Attention,
     Stopped,
-    SignedOut,
 }
 
 impl TrayBadge {
@@ -25,7 +24,6 @@ impl TrayBadge {
             "paused" => Self::Paused,
             "throttled" | "offline" | "server_unreachable" => Self::Waiting,
             "restricted" => Self::Stopped,
-            "signed_out" => Self::SignedOut,
             _ => Self::Attention,
         }
     }
@@ -46,7 +44,6 @@ impl TrayBadge {
             Self::Waiting => "Tray.HoverLabel.waiting",
             Self::Attention => "Tray.HoverLabel.attention",
             Self::Stopped => "Tray.HoverLabel.stopped",
-            Self::SignedOut => "Tray.HoverLabel.signed_out",
         }
     }
 
@@ -66,7 +63,6 @@ impl TrayBadge {
             Self::Waiting => "waiting",
             Self::Attention => "attention",
             Self::Stopped => "stopped",
-            Self::SignedOut => "signed_out",
         }
     }
 }
@@ -194,8 +190,8 @@ mod tests {
             ("restricted", TrayBadge::Stopped, "Bondery Bridge: Stopped"),
             (
                 "signed_out",
-                TrayBadge::SignedOut,
-                "Bondery Bridge: Not signed in",
+                TrayBadge::Attention,
+                "Bondery Bridge: Action needed",
             ),
         ];
         for (status, badge, hover) in cases {

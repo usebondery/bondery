@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Tamsi",
     "Language": "Kalba",
-    "LanguageHelp": "Tik šiai programai, šiame kompiuteryje.",
     "LanguageSearch": "Ieškoti kalbos...",
     "Light": "Šviesi",
     "System": "Sistema",
     "Theme": "Tema",
-    "ThemeHelp": "Šviesus, tamsus arba toks pat kaip sistemos.",
     "Title": "Nuostatos"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Reikia veiksmo",
       "none": "Atnaujinta",
       "paused": "Pristabdyta",
-      "signed_out": "Neprisijungta",
       "stopped": "Sustabdyta",
       "syncing": "Sinchronizuojama",
       "waiting": "Laukiama"

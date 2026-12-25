@@ -90,12 +90,10 @@
   "Preferences": {
     "Dark": "Mörk",
     "Language": "Språk",
-    "LanguageHelp": "Endast för den här appen, på den här datorn.",
     "LanguageSearch": "Sök språk...",
     "Light": "Lys",
     "System": "System",
     "Theme": "Tema",
-    "ThemeHelp": "Ljus, mörk eller samma som systemet.",
     "Title": "Präferencer"
   },
   "Settings": {
@@ -178,7 +176,6 @@
       "attention": "Åtgärd krävs",
       "none": "Uppdaterad",
       "paused": "Pausad",
-      "signed_out": "Inte inloggad",
       "stopped": "Stoppad",
       "syncing": "Synkroniserar",
       "waiting": "Väntar"
