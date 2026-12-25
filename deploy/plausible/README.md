@@ -51,7 +51,7 @@ Plausible secrets and domain can be synced from Infisical **production** via [`.
 
 ## Upgrades
 
-Dependabot checks for a new Plausible version every day and opens a pull request. Before you merge it:
+Dependabot checks for a new Plausible version every day and opens a pull request 7 days after the release. To hear about a security release at once, watch the releases of [plausible/analytics](https://github.com/plausible/analytics/releases) on GitHub. Before you merge it:
 
 1. Read the release notes. Compare the Postgres and ClickHouse versions with `compose.yml` of the same tag in [plausible/community-edition](https://github.com/plausible/community-edition), and change ours in the same pull request when they differ.
 2. Back up the Plausible volumes or take a server snapshot. A database migration has no way back.

@@ -92,12 +92,14 @@ updates:
           - "*"
 
   # Plausible runs from its published image. GitHub raises no security alerts for container images,
-  # so a version PR is the only notice of a security release. Hence every day and no cooldown.
+  # so a version PR is the only notice of a security release, 7 days after it is published.
   # Postgres and ClickHouse stay out: they follow the versions in Plausible's own compose file.
   - package-ecosystem: "docker-compose"
     directory: "/deploy/plausible"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 1
     labels:
       - "dependencies"
