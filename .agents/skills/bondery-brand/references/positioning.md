@@ -124,6 +124,8 @@ What it means: the data must update from the tools people already use, not from 
 
 Three primary groups, one secondary. Lead copy with the **job**, not the feature.
 
+These groups decide who the copy speaks to. For how a person behaves (the sources they open, what makes them leave), including self-hosters and contributors, see [`bondery-personas`](../../bondery-personas/SKILL.md).
+
 ### 1. AI-native contact aggregators (agents and MCP)
 
 - **Who:** People who run Claude or other AI agents and want them to know their network

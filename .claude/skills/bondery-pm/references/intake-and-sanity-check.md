@@ -10,9 +10,9 @@ Inbox UUID: `94a37b5a-efab-4a97-ad54-bb175fbd5423`
 
 Before a card moves from **Inbox** → **Icebox** or **Bet**, the description must include a `## Sanity check` section with answers to all five:
 
-1. **Who is the user?** — Persona or `operator/founder`.
+1. **Who is the user?** — A persona from [`bondery-personas`](../../bondery-personas/SKILL.md), a user group from [`bondery-brand`](../../bondery-brand/references/positioning.md#user-groups), or `operator/founder`.
 2. **What pain or opportunity?** — One sentence on the problem or upside.
-3. **How do we know?** — Support ticket, churn, usage, founder, ROADMAP vote, agent, analytics, …
+3. **How do we know?** — Support ticket, churn, usage, founder, ROADMAP vote, agent, analytics, … A persona run is not evidence.
 4. **Smallest shippable slice** — This week's slice, or `not this week`.
 5. **How will we know it worked?** — Metric, qualitative signal, or concrete outcome (e.g. "unblocks self-host docs", "reduces API p95 by 20%").
 
