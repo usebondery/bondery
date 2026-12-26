@@ -3,10 +3,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as cheerio from "cheerio";
 import sharp from "sharp";
-import { renderSvg } from "takumi-js";
+import { render, renderSvg } from "takumi-js";
 
 /**
- * Draws the images of the root `README.md`: the buttons, and the app on a laptop.
+ * Draws the images of the root `README.md`: the buttons, the app on a laptop, and
+ * the hub diagram.
  *
  * GitHub shows an SVG in a README as an image, and an image cannot load a web font. So Takumi
  * converts the Lexend text to outlines, and the button looks the same on every machine.
@@ -195,6 +196,135 @@ async function drawButton(name: string, html: string, width: number, height: num
   writeFileSync(join(OUT_DIR, `${name}.svg`), `${svg.trim()}\n`, "utf8");
 }
 
+interface HubCard {
+  /** Vertical centre on the canvas. */
+  centerY: number;
+  /** File names in `src/assets/brands`. An empty list shows the code icon. */
+  logos: readonly string[];
+  subtitle: string;
+  title: string;
+}
+
+/** Contacts come in from these. The arrow points to Bondery. */
+const HUB_SOURCES: readonly HubCard[] = [
+  {
+    centerY: 220,
+    logos: ["linkedin-app", "instagram"],
+    subtitle: "Save with the browser extension",
+    title: "LinkedIn and Instagram",
+  },
+  {
+    centerY: 440,
+    logos: ["google-contacts", "ios-contacts", "microsoft-outlook"],
+    subtitle: "Import a file",
+    title: "Your old address books",
+  },
+];
+
+/** These read from Bondery and write to it. The arrow points both ways. */
+const HUB_CLIENTS: readonly HubCard[] = [
+  {
+    centerY: 110,
+    logos: ["apple", "android", "thunderbird"],
+    subtitle: "Two-way sync with CardDAV",
+    title: "Phone and computer",
+  },
+  {
+    centerY: 330,
+    logos: ["anthropic", "openai", "grok", "hermes"],
+    subtitle: "Read and write with MCP",
+    title: "AI agents",
+  },
+  { centerY: 550, logos: [], subtitle: "Read and write with the API", title: "Your own apps" },
+];
+
+const HUB_THEMES = {
+  dark: { border: "#3d444d", card: "#151b23", line: "#8b949e", muted: "#9198a1", text: "#f0f6fc" },
+  light: { border: "#d1d9e0", card: "#ffffff", line: "#818b98", muted: "#59636e", text: "#1f2328" },
+} as const;
+
+/** One-colour marks that follow the text colour, so they stay visible on both themes. */
+const SINGLE_COLOR_LOGOS = new Set(["apple", "grok", "hermes", "openai"]);
+
+const HUB = { cardHeight: 200, cardWidth: 560, height: 660, iconSize: 190, width: 1660 } as const;
+const HUB_LOGO_SIZE = 56;
+
+async function logoImage(name: string, textColor: string): Promise<string> {
+  const $ = cheerio.load(readFileSync(join(BRANDS_DIR, `${name}.svg`), "utf8"), { xml: true });
+  if (SINGLE_COLOR_LOGOS.has(name)) {
+    $("[fill]").removeAttr("fill");
+    $("svg").attr("fill", textColor);
+  }
+  const pixels = String(HUB_LOGO_SIZE * 2);
+  const svg = $("svg");
+  // Without a viewBox, a new size crops the drawing instead of scaling it.
+  const viewBox = svg.attr("viewBox") ?? `0 0 ${svg.attr("width")} ${svg.attr("height")}`;
+  svg.attr({ height: pixels, viewBox, width: pixels });
+  // Only the svg element: apple.svg starts with a byte order mark, which sharp rejects.
+  const png = await sharp(Buffer.from($.xml("svg")))
+    .png()
+    .toBuffer();
+  return `<img src="data:image/png;base64,${png.toString("base64")}" width="${HUB_LOGO_SIZE}" height="${HUB_LOGO_SIZE}" style="margin-right:16px" />`;
+}
+
+async function hubCardHtml(card: HubCard, left: number, theme: keyof typeof HUB_THEMES) {
+  const colors = HUB_THEMES[theme];
+  const logos = await Promise.all(card.logos.map((name) => logoImage(name, colors.text)));
+  const codeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="${HUB_LOGO_SIZE}" height="${HUB_LOGO_SIZE}" viewBox="0 0 24 24" fill="none" stroke="${colors.text}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg>`;
+
+  return `<div style="position:absolute;display:flex;flex-direction:column;justify-content:center;left:${left}px;top:${card.centerY - HUB.cardHeight / 2}px;width:${HUB.cardWidth}px;height:${HUB.cardHeight}px;padding:0 32px;background:${colors.card};border:2px solid ${colors.border};border-radius:24px">
+    <div style="display:flex;margin-bottom:14px">${logos.length > 0 ? logos.join("") : codeIcon}</div>
+    <div style="font-size:33px;line-height:42px;font-weight:600;color:${colors.text}">${card.title}</div>
+    <div style="font-size:27px;line-height:36px;color:${colors.muted}">${card.subtitle}</div>
+  </div>`;
+}
+
+/** A curve between a card and the hub, with an arrowhead at each end that receives data. */
+function hubArrow(fromX: number, fromY: number, toX: number, toY: number, isTwoWay: boolean) {
+  const middleX = (fromX + toX) / 2;
+  const head = (x: number, y: number, direction: number) =>
+    `<path d="M${x - 16 * direction} ${y - 12}L${x} ${y}L${x - 16 * direction} ${y + 12}" />`;
+  return `<path d="M${fromX} ${fromY}C${middleX} ${fromY} ${middleX} ${toY} ${toX} ${toY}" />${head(toX, toY, 1)}${isTwoWay ? head(fromX, fromY, -1) : ""}`;
+}
+
+/** Shows Bondery as the hub: contacts come in from the left, and apps on the right share them. */
+async function drawHub(theme: keyof typeof HUB_THEMES): Promise<void> {
+  const centerX = HUB.width / 2;
+  const centerY = HUB.height / 2;
+  const gap = 14;
+  const hubLeft = centerX - HUB.iconSize / 2;
+  const hubRight = centerX + HUB.iconSize / 2;
+  const clientsLeft = HUB.width - HUB.cardWidth;
+  const arrows = [
+    ...HUB_SOURCES.map((card, index) =>
+      hubArrow(
+        HUB.cardWidth + gap,
+        card.centerY,
+        hubLeft - gap,
+        centerY + (index * 2 - 1) * 28,
+        false,
+      ),
+    ),
+    ...HUB_CLIENTS.map((card, index) =>
+      hubArrow(hubRight + gap, centerY + (index - 1) * 56, clientsLeft - gap, card.centerY, true),
+    ),
+  ];
+  const cards = await Promise.all([
+    ...HUB_SOURCES.map((card) => hubCardHtml(card, 0, theme)),
+    ...HUB_CLIENTS.map((card) => hubCardHtml(card, clientsLeft, theme)),
+  ]);
+  const icon = readFileSync(join(__dirname, "../src/assets/icon.svg")).toString("base64");
+  const html = `<div style="position:relative;display:flex;width:100%;height:100%;font-family:Lexend">
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0" width="${HUB.width}" height="${HUB.height}" viewBox="0 0 ${HUB.width} ${HUB.height}" fill="none" stroke="${HUB_THEMES[theme].line}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${arrows.join("")}</svg>
+    ${cards.join("")}
+    <img src="data:image/svg+xml;base64,${icon}" style="position:absolute;left:${hubLeft}px;top:${centerY - HUB.iconSize / 2}px" width="${HUB.iconSize}" height="${HUB.iconSize}" />
+  </div>`;
+  const png = await render(html, { fonts, format: "png", height: HUB.height, width: HUB.width });
+  await sharp(png)
+    .webp({ quality: 92 })
+    .toFile(join(OUT_DIR, `bondery-hub-${theme}.webp`));
+}
+
 mkdirSync(OUT_DIR, { recursive: true });
 await Promise.all([
   ...BUTTONS.map((button) => drawButton(button.name, buttonHtml(button), button.width, HEIGHT)),
@@ -202,8 +332,10 @@ await Promise.all([
     drawButton(button.name, logoButtonHtml(button), button.width, LOGO_BUTTON_HEIGHT),
   ),
   drawLaptop(),
+  drawHub("light"),
+  drawHub("dark"),
 ]);
 
 console.log(
-  `Wrote ${BUTTONS.length + LOGO_BUTTONS.length} buttons and the laptop to .github/assets`,
+  `Wrote ${BUTTONS.length + LOGO_BUTTONS.length} buttons, the laptop and the hub to .github/assets`,
 );
