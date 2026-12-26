@@ -1,12 +1,9 @@
+import * as cheerio from "cheerio";
 import type { PostMeta } from "@/app/blog/_lib/types";
 import { getCategoryConfig } from "@/lib/blog/categories";
 
 /** Discord embed color — Bondery brand primary (#a34bcb as decimal). */
 const BRAND_COLOR = 0xa3_4b_cb;
-
-const OG_IMAGE_TAG_RE = /<meta\b[^>]*\bproperty=["']og:image["'][^>]*>/iu;
-const CONTENT_ATTRIBUTE_RE = /\bcontent=(?:"(?<double>[^"]*)"|'(?<single>[^']*)')/iu;
-const AMP_ENTITY_RE = /&amp;/gu;
 
 interface DiscordEmbed {
   color: number;
@@ -26,13 +23,12 @@ async function readOgImageUrl(pageUrl: string): Promise<string> {
   if (!response.ok) {
     throw new Error(`Cannot read the og:image of ${pageUrl}: HTTP ${response.status}`);
   }
-  const tag = (await response.text()).match(OG_IMAGE_TAG_RE)?.[0];
-  const groups = tag?.match(CONTENT_ATTRIBUTE_RE)?.groups;
-  const content = groups?.["double"] ?? groups?.["single"];
+  const $ = cheerio.load(await response.text());
+  const content = $('meta[property="og:image"]').attr("content");
   if (!content) {
     throw new Error(`${pageUrl} has no og:image tag with a content value`);
   }
-  return new URL(content.replace(AMP_ENTITY_RE, "&"), pageUrl).href;
+  return new URL(content, pageUrl).href;
 }
 
 async function buildEmbed(post: PostMeta, postUrl: string, dryRun: boolean): Promise<DiscordEmbed> {

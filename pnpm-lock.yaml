@@ -943,6 +943,9 @@ importers:
       '@tabler/icons-react':
         specifier: ^3.48.0
         version: 3.48.0(react@19.3.0)
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -1107,6 +1110,9 @@ importers:
       '@types/react':
         specifier: ~19.3.0
         version: 19.3.0
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
       i18next-cli:
         specifier: ^1.91.0
         version: 1.91.0(@swc/helpers@0.5.23)(@types/node@26.6.6)(@types/react@19.3.0)(react@19.3.0)(typescript@7.0.2)
