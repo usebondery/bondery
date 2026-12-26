@@ -92,6 +92,9 @@ jobs:
       - name: Require every diagnostic to say how to fix the problem
         run: pnpm run check:diagnostic-messages
 
+      - name: Require check scripts to parse HTML with Cheerio
+        run: pnpm run check:html-parser
+
   env:
     runs-on: ubuntu-latest
     permissions:

@@ -178,6 +178,12 @@ const CHECKS = [
       ),
   },
   {
+    args: () => ["run", "check:html-parser"],
+    command: "pnpm",
+    name: "html-parser",
+    when: (files) => files.some((file) => file.startsWith("scripts/check/")),
+  },
+  {
     args: () => ["run", "check:input-safety"],
     command: "pnpm",
     name: "input-safety",

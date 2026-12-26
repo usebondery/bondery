@@ -169,6 +169,11 @@ describe("findScriptsWithoutNonce", () => {
     const html = page(`<script data-x="a>b" nonce='${NONCE}'>${INLINE_SCRIPT}</script>`);
     assert.deepEqual(findScriptsWithoutNonce(html, CSP_WITH_NONCE), []);
   });
+
+  it("reads a script whose end tag has trailing whitespace and junk", () => {
+    const html = page(`<script>${INLINE_SCRIPT}</script\t\n bar>`);
+    assert.equal(findScriptsWithoutNonce(html, CSP_WITH_NONCE).length, 1);
+  });
 });
 
 describe("parseCliArgs", () => {

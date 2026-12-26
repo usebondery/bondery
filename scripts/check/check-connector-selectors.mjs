@@ -39,7 +39,7 @@ const REGISTRY_HINT = `Move the selector into the network's ${REGISTRY_NAME} and
 
 const SKIPPED_FILE = /(?:\.test\.ts|\.d\.ts)$|(?:^|\/)__fixtures__\//u;
 const DOM_QUERY_BEFORE_LITERAL =
-  /\.(?:querySelector|querySelectorAll|closest|matches)\s*(?:<[^()]*>)?\s*\(\s*$/u;
+  /\.(?:querySelector|querySelectorAll|closest|matches)\s*(?:<[\w\s,.|&<>[\]"'-]+>)?\s*\(\s*$/u;
 const ATTRIBUTE_SELECTOR = /\[[a-z][\w-]*\s*[*^$|~]?=/iu;
 const SELECTOR_FUNCTION = /:(?:has|not|is|where|nth-child|nth-of-type)\(/u;
 const REGEX_CAN_FOLLOW = /[(,=:[!&|?{};+\-*%<>~^]$/u;

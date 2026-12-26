@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-25
+last_updated: 2026-12-26
 ---
 
 ## [Unreleased]
@@ -28,6 +28,11 @@ last_updated: 2026-12-25
 - Contributors: The Bondery Bridge desktop app lives in `apps/bridge` (Tauri). CI builds unsigned macOS and Windows installers, and `check:changed` runs the Rust checks when its code changes.
 - Contributors: LinkedIn and Instagram scraping lives in the new `@bondery/connectors` package, so the extension and the desktop app share one implementation.
 - Bondery Bridge: The tray icon keeps the Bondery logo and adds a corner badge for the current state. Hover the icon to read that state.
+
+### 🔒 Security
+
+- Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
+- Contributors: check scripts parse HTML and XML with Cheerio. CI fails a pull request that matches tags with a regular expression in `scripts/check`.
 
 ### 🤖 CI
 
