@@ -72,7 +72,7 @@ shared/
 | `rc-release`       | Named RC / beta                                                   | Git tag `vX.Y.Z-rc.N`                                                                                         |
 | `shared-*`         | Reusable workflows (not triggered directly)                       | `workflow_call` only                                                                                          |
 | `sync-dokploy-env` | Infisical → Dokploy ops env sync                                  | `workflow_dispatch` (OIDC only; no GitHub secrets)                                                            |
-| `codeql`           | Weekly CodeQL scan (JS/TS, Rust) → code scanning alerts           | `schedule` (Mon 04:41 UTC) + `workflow_dispatch`; no PR gate (Semgrep owns that)                              |
+| `codeql`           | Weekly CodeQL scan (JS/TS, Actions, Rust) → code scanning alerts  | `schedule` (Mon 04:41 UTC) + `workflow_dispatch`; no PR gate (Semgrep owns that)                              |
 | `semgrep`          | PR gate (new findings fail) + weekly SARIF scan                   | `pull_request` (parallel with `verify`) + `schedule` (Wed 04:53 UTC) + `workflow_dispatch`                    |
 | `trivy`            | Weekly fs scan (deps, Dockerfile, secrets) → code scanning alerts | `schedule` (Tue 04:47 UTC) + `workflow_dispatch`; built-image scan is a follow-up                             |
 

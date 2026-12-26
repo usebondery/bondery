@@ -96,16 +96,21 @@ function main() {
     return;
   }
 
-  const child = isWindows
-    ? spawn(args.map(quoteArg).join(" "), {
-        env: process.env,
-        shell: true,
-        stdio: "inherit",
-      })
-    : spawn(args[0], args.slice(1), {
-        env: process.env,
-        stdio: "inherit",
-      });
+  function runCommand() {
+    if (!isWindows) {
+      return spawn(args[0], args.slice(1), { env: process.env, stdio: "inherit" });
+    }
+    // The command is often a .cmd shim on Windows, which needs a shell. It comes from a
+    // package.json script, and each part goes through quoteArg.
+    // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
+    return spawn(args.map(quoteArg).join(" "), {
+      env: process.env,
+      shell: true,
+      stdio: "inherit",
+    });
+  }
+
+  const child = runCommand();
   child.on("exit", (code, signal) => {
     if (signal) {
       process.exitCode = 1;

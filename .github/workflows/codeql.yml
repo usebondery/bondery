@@ -24,6 +24,8 @@ jobs:
           # The category from before Rust was added, so the alerts keep their history.
           - language: javascript-typescript
             category: ".github/workflows/codeql.yml:analyze"
+          - language: actions
+            category: "/language:actions"
           # apps/bridge/src-tauri
           - language: rust
             category: "/language:rust"
