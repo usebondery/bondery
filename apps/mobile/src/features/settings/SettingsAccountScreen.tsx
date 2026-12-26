@@ -1,4 +1,5 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { plainTextFromHtml } from "@bondery/helpers/text";
 import { IconLogout, IconTrash } from "@tabler/icons-react-native";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -25,10 +26,6 @@ import { MOBILE_LAYOUT } from "../../theme/tokens";
 import { useMobileThemeColors } from "../../theme/useMobileThemeColors";
 import { SettingsAccountProfileCard } from "./components/SettingsAccountProfileCard";
 import { SettingsAsyncState } from "./components/settingsAsyncState";
-
-function plainTextFromHtml(value: string): string {
-  return value.replace(/<[^>]+>/gu, "");
-}
 
 export function SettingsAccountScreen() {
   const tMobileAuth = useMobileAuthTranslations();
