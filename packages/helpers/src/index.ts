@@ -183,6 +183,7 @@ export {
   BP_TOKEN_RE,
   getReadingTime,
   parseInlineTokens,
+  plainTextFromHtml,
   tokensToString,
   tokenToString,
 } from "#text/index.js";

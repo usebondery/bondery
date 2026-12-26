@@ -1,3 +1,5 @@
+import { plainTextFromHtml } from "#text/plain-text-from-html.js";
+
 /** Average adult reading speed in words per minute. */
 const PATTERN_5C732B_RE = /\s+/u;
 
@@ -16,7 +18,7 @@ export function getReadingTime(text: string): { minutes: number; words: number }
     return { minutes: 1, words: 0 };
   }
 
-  const cleaned = text
+  const withoutMarkup = text
     // Remove fenced code blocks (``` ... ```)
     .replace(/```[\s\S]*?```/gu, "")
     // Remove inline code
@@ -24,9 +26,9 @@ export function getReadingTime(text: string): { minutes: number; words: number }
     // Remove images ![alt](url)
     .replace(/!\[[^\]]*\]\([^)]*\)/gu, "")
     // Convert links [text](url) → keep text only
-    .replace(/\[(?<group1>[^\]]*)\]\([^)]*\)/gu, "$1")
-    // Remove HTML / JSX tags
-    .replace(/<[^>]*>/gu, "")
+    .replace(/\[(?<group1>[^\]]*)\]\([^)]*\)/gu, "$1");
+
+  const cleaned = plainTextFromHtml(withoutMarkup)
     // Remove single-line import / export statements
     .replace(/^(?<group1>import|export)\b.*$/gmu, "")
     // Remove multi-line MDX export blocks: export const foo = { ... };

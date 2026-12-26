@@ -3,6 +3,8 @@
     "@bondery/branding": "workspace:*",
     "@bondery/schemas": "workspace:*",
     "@vvo/tzdb": "^6.204.0",
+    "cheerio": "^1.2.0",
+    "dompurify": "^3.5.2",
     "transliteration": "^2.7.0",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
@@ -11,8 +13,10 @@
   "devDependencies": {
     "@bondery/test-fixtures": "workspace:*",
     "@bondery/typescript-config": "workspace:*",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^26.1.2",
     "dotenv": "^18.0.5",
+    "jsdom": "^31.3.0",
     "rimraf": "^6.1.4",
     "tsx": "4.23.15",
     "typescript": "^7.0.2"
@@ -1490,6 +1494,22 @@
       "node": "./dist/security/security-txt.test.js",
       "types": "./src/security/security-txt.test.ts"
     },
+    "./security/set-safe-html": {
+      "@bondery/source": "./src/security/set-safe-html.ts",
+      "development": "./src/security/set-safe-html.ts",
+      "default": "./dist/security/set-safe-html.js",
+      "import": "./dist/security/set-safe-html.js",
+      "node": "./dist/security/set-safe-html.js",
+      "types": "./src/security/set-safe-html.ts"
+    },
+    "./security/set-safe-html.test": {
+      "@bondery/source": "./src/security/set-safe-html.test.ts",
+      "development": "./src/security/set-safe-html.test.ts",
+      "default": "./dist/security/set-safe-html.test.js",
+      "import": "./dist/security/set-safe-html.test.js",
+      "node": "./dist/security/set-safe-html.test.js",
+      "types": "./src/security/set-safe-html.test.ts"
+    },
     "./socials/analyze-social-input": {
       "@bondery/source": "./src/socials/analyze-social-input.ts",
       "development": "./src/socials/analyze-social-input.ts",
@@ -1585,6 +1605,22 @@
       "import": "./dist/text/inline-tokens.js",
       "node": "./dist/text/inline-tokens.js",
       "types": "./src/text/inline-tokens.ts"
+    },
+    "./text/plain-text-from-html": {
+      "@bondery/source": "./src/text/plain-text-from-html.ts",
+      "development": "./src/text/plain-text-from-html.ts",
+      "default": "./dist/text/plain-text-from-html.js",
+      "import": "./dist/text/plain-text-from-html.js",
+      "node": "./dist/text/plain-text-from-html.js",
+      "types": "./src/text/plain-text-from-html.ts"
+    },
+    "./text/plain-text-from-html.test": {
+      "@bondery/source": "./src/text/plain-text-from-html.test.ts",
+      "development": "./src/text/plain-text-from-html.test.ts",
+      "default": "./dist/text/plain-text-from-html.test.js",
+      "import": "./dist/text/plain-text-from-html.test.js",
+      "node": "./dist/text/plain-text-from-html.test.js",
+      "types": "./src/text/plain-text-from-html.test.ts"
     },
     "./text/reading-time": {
       "@bondery/source": "./src/text/reading-time.ts",
