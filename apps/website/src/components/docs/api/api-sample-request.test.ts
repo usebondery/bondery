@@ -7,6 +7,7 @@ import {
 } from "./api-sample-request.js";
 
 const CURL_GET_CONTACTS_RE = /^curl -X GET "https:\/\/api\.usebondery\.com\/contacts\?limit=50"/u;
+const HTTPS_URL_RE = /https:\/\/[^"'\s]+/gu;
 const SERVERS = [
   { description: "Local development server", url: "https://api.usebondery.test" },
   { description: "Production server", url: "https://api.usebondery.com" },
@@ -26,6 +27,11 @@ function build(input: Partial<SampleRequestInput> & Pick<SampleRequestInput, "me
 
   assert.ok(sample, "expected a sample for this operation");
   return sample;
+}
+
+/** Every address in a code sample, so a test compares whole URLs. */
+function urlsIn(code: string): string[] {
+  return code.match(HTTPS_URL_RE) ?? [];
 }
 
 describe("buildSampleRequest", () => {
@@ -73,8 +79,7 @@ describe("buildSampleRequest", () => {
 
     for (const code of [sample.curl, sample.javascript, sample.python]) {
       assert.ok(code.includes("Ada"), "expected the example value in every language");
-      assert.ok(code.includes(PRODUCTION_HOST));
-      assert.ok(!code.includes("api.usebondery.test"));
+      assert.deepEqual(urlsIn(code), [`${PRODUCTION_HOST}/contacts`]);
     }
 
     assert.ok(sample.curl.includes('-H "Content-Type: application/json"'));
@@ -139,7 +144,7 @@ describe("buildSampleRequest", () => {
       servers: [{ description: "Staging", url: "https://staging.example.com/" }],
     });
 
-    assert.ok(sample.curl.includes("https://staging.example.com/tags"));
+    assert.deepEqual(urlsIn(sample.curl), ["https://staging.example.com/tags"]);
   });
 
   it("falls back to the production host when no server is listed", () => {

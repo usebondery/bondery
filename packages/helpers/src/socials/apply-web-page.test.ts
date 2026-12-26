@@ -21,6 +21,20 @@ describe("applyWebPage", () => {
     });
   });
 
+  it("files a lookalike host as a website, not as a social handle", () => {
+    for (const url of [
+      "https://notlinkedin.com/in/ada",
+      "https://example.net/linkedin.com/in/ada",
+      "https://notinstagram.com/ada",
+      "https://example.net/?next=facebook.com/ada",
+    ]) {
+      const fields = emptyFields();
+      applyWebPage(fields, url);
+
+      assert.deepEqual(fields, { ...emptyFields(), website: url }, url);
+    }
+  });
+
   it("stores a normal website normalized", () => {
     const fields = emptyFields();
     applyWebPage(fields, "example.com");
