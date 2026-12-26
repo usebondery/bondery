@@ -350,6 +350,7 @@
     "generate:brand-marks": "tsx scripts/generate-brand-marks.ts",
     "generate:brand-icons": "tsx scripts/generate-brand-icons.ts",
     "generate:store-badges": "tsx scripts/generate-store-badges.ts",
+    "generate:readme-buttons": "tsx scripts/generate-readme-buttons.ts",
     "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts scripts/**/*.test.ts"
   },
   "type": "module",

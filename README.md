@@ -1,32 +1,61 @@
-<h1 align="center">Bondery</h1>
+<div align="center">
 
-![github.png](/packages/branding/src/platforms/github_social_preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="packages/branding/src/assets/logotype-white.svg">
+  <img src="packages/branding/src/assets/logotype-black.svg" width="300" alt="Bondery">
+</picture>
 
-<p align="center">
-  The open-source personal CRM for building better bonds
-</p>
+The open-source personal CRM for building better bonds.
 
-<p align="center">
-  <a href="https://usebondery.com">Website</a> ·
-  <a href="https://usebondery.com/docs">Documentation</a> ·
-  <a href="https://usebondery.com/roadmap">Roadmap</a> ·
-  <a href="https://usebondery.com/contact">Contact us</a>
-</p>
+</div>
 
----
+Bondery puts everyone you've ever met in one place, and reminds you to stay in touch.
 
-## 🟣 What is Bondery?
+Write down where you met, what you talked about, and when their birthday is. Read it again before you see them. It works for old friends, new colleagues, and the person from last week's coffee.
 
-Bondery is an open-source personal relationship manager (PRM). It helps you organize and maintain your personal and professional contacts in one place.
+Bondery is free, with unlimited contacts. Premium adds an AI assistant and smart search. You can also run it on your own server. Learn more at [usebondery.com](https://usebondery.com).
 
-Visit [usebondery.com](https://usebondery.com) to learn about the project. To learn about the core concepts, check out the [documentation](https://usebondery.com/docs).
+<br />
 
-## 🛠️ Contributing
+![The Bondery home page, with recent interactions, upcoming reminders, and people you added](apps/website/public/images/hero-app-dashboard.png)
 
-Contributions are welcome! Before you start, please read the [contribution guide](https://usebondery.com/docs/contributing).
+<br />
 
-To report a bug or request a feature, open an issue on the [GitHub repository](https://github.com/usebondery/bondery/issues).
+<div align="center">
 
-## 📝 License
+[<img height="48" src=".github/assets/sign-in-web.svg" alt="Sign in on the web">](https://app.usebondery.com) [<img height="48" src=".github/assets/download-desktop.svg" alt="Download for desktop">](https://usebondery.com/docs/apps/webapp#install-on-desktop) [<img height="48" src=".github/assets/self-host.svg" alt="Self-host on your server">](#self-host)
 
-Bondery is open-source software licensed under the [AGPL-3.0 license](LICENSE).
+</div>
+
+<br />
+
+## What it does
+
+- **Brings people together.** Import from LinkedIn, Instagram, Google Contacts, iPhone, or Outlook. Bondery finds the duplicates, and you merge them.
+- **Remembers the details.** Keep notes, dates, and a history for each person.
+- **Reminds you.** Get an email before a birthday. See who you haven't talked to in a while.
+- **Works with your AI.** Connect Claude and ask, "Who did I meet at the design meetup?" [See how](https://usebondery.com/docs/apps/mcp).
+
+## Self-host
+
+Your contacts can stay on your own server. You need Docker, two hostnames, and 2 GB of RAM. We recommend 4 GB.
+
+You don't need a license key. Stripe, analytics, and AI chat are optional, and Bondery runs without them.
+
+1. Check the [requirements](https://usebondery.com/docs/deploy/requirements).
+2. Follow the [installation guide](https://usebondery.com/docs/deploy/installation).
+3. Read how to [update](https://usebondery.com/docs/deploy/update) and [back up](https://usebondery.com/docs/deploy/backups).
+
+## Contributing
+
+You don't have to write code to help. [Report a bug](https://github.com/usebondery/bondery/issues/new/choose), suggest a feature, or fix a translation in your language.
+
+If you do write code, start with the [contributing guide](https://usebondery.com/docs/contributing). It takes you from a fresh clone to your first pull request.
+
+## Support
+
+Stuck? Email [team@usebondery.com](mailto:team@usebondery.com). It is the fastest way to reach us. The [help page](https://usebondery.com/docs/getting-help-and-troubleshooting) says what to include.
+
+You can also talk to us on [Discord](https://discord.gg/vsTAMBMwxx) or [Reddit](https://www.reddit.com/r/bondery).
+
+Found a security problem? Please don't open a public issue. [Report it privately](https://usebondery.com/security).

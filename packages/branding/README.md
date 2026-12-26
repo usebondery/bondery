@@ -64,3 +64,7 @@ The "Get it on" badges link to an app's page in a store. `pnpm run generate:stor
 - `f-droid.svg`: "Get it on F-Droid" badge, from Wikimedia Commons (`Get it on F-Droid (material design).svg`) by relan, licensed CC BY-SA 3.0. The file is unchanged. F-Droid is a trademark of F-Droid Limited. Bondery is not affiliated with or endorsed by F-Droid.
 
 Use a badge only to link to the app it names, in the app's own store.
+
+## README buttons (`.github/assets`)
+
+The three buttons at the top of the root `README.md`. To change a label or an icon, edit `scripts/generate-readme-buttons.ts` and run `pnpm run generate:readme-buttons`. Do not edit the SVG files by hand. The text is outlines, because an SVG image on GitHub cannot load a font.
