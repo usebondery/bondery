@@ -9,7 +9,7 @@ The open-source personal CRM for building better bonds.
 
 </div>
 
-## What is Bondery?
+## 🟣 What is Bondery?
 
 Bondery puts everyone you've ever met in one place, and reminds you to stay in touch.
 
@@ -33,19 +33,19 @@ Bondery is free, with unlimited contacts. You can also run it on your own server
 
 <div align="center">
 
-[<img height="48" src=".github/assets/sign-in-web.svg" alt="Sign in on the web">](https://app.usebondery.com) [<img height="48" src=".github/assets/download-desktop.svg" alt="Download for desktop">](https://usebondery.com/docs/apps/webapp#install-on-desktop) [<img height="48" src=".github/assets/self-host.svg" alt="Self-host on your server">](#self-host)
+[<img height="48" src=".github/assets/sign-in-web.svg" alt="Sign in on the web">](https://app.usebondery.com) [<img height="48" src=".github/assets/download-desktop.svg" alt="Download for desktop">](https://usebondery.com/docs/apps/webapp#install-on-desktop) [<img height="48" src=".github/assets/self-host.svg" alt="Self-host on your server">](#-self-host)
 
 </div>
 
 <br />
 
-## What it does
+## ✨ What it does
 
 - **Brings people together.** Import from LinkedIn, Instagram, Google Contacts, iPhone, or Outlook. Bondery finds the duplicates, and you merge them.
 - **Remembers the details.** Keep notes, dates, and a history for each person.
 - **Reminds you.** Get an email before a birthday. See who you haven't talked to in a while.
 
-## Self-host
+## 🏠 Self-host
 
 Your contacts can stay on your own server. You need Docker, two hostnames, and 2 GB of RAM. We recommend 4 GB.
 
@@ -53,13 +53,13 @@ Your contacts can stay on your own server. You need Docker, two hostnames, and 2
 2. Follow the [installation guide](https://usebondery.com/docs/deploy/installation).
 3. Read how to [update](https://usebondery.com/docs/deploy/update) and [back up](https://usebondery.com/docs/deploy/backups).
 
-## Contributing
+## 🛠️ Contributing
 
 You don't have to write code to help. [Report a bug](https://github.com/usebondery/bondery/issues/new/choose), suggest a feature, or fix a translation in your language.
 
 If you do write code, start with the [contributing guide](https://usebondery.com/docs/contributing). It takes you from a fresh clone to your first pull request.
 
-## Support
+## 💬 Support
 
 Stuck? Email [team@usebondery.com](mailto:team@usebondery.com). It is the fastest way to reach us. The [help page](https://usebondery.com/docs/getting-help-and-troubleshooting) says what to include.
 
