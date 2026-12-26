@@ -17,14 +17,26 @@ permissions:
 jobs:
   analyze:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The category from before Rust was added, so the alerts keep their history.
+          - language: javascript-typescript
+            category: ".github/workflows/codeql.yml:analyze"
+          # apps/bridge/src-tauri
+          - language: rust
+            category: "/language:rust"
     steps:
       - uses: actions/checkout@v4.4.0
 
       - uses: github/codeql-action/init@v4.39.7
         with:
-          languages: javascript-typescript
+          languages: ${{ matrix.language }}
           build-mode: none
           # Default query suite. Switch to security-extended for more findings
           # (and more triage) once the baseline is clean.
 
       - uses: github/codeql-action/analyze@v4.39.7
+        with:
+          category: ${{ matrix.category }}

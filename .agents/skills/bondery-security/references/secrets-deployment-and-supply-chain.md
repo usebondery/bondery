@@ -208,21 +208,22 @@ Singleton enforcement: `check-redis-singleton.ts`.
 
 ## Supply chain
 
-| Mechanism                          | Present?                                                                     |
-| ---------------------------------- | ---------------------------------------------------------------------------- |
-| Biome lint in CI                   | Yes (`.github/workflows/verify.yml`)                                         |
-| Lefthook                           | Yes                                                                          |
-| Route security scripts             | Yes (`check-route-security`, `check-no-route-writes`)                        |
-| OpenAPI lint                       | Yes (`check:openapi`)                                                        |
-| Compose policy lint                | Yes (`check-compose.mjs`)                                                    |
-| Secret scanning + push protection  | Yes — repo setting, managed via `repo-settings.json` `security_and_analysis` |
-| Dependabot security updates        | Yes — security only, grouped (`.github/dependabot.yml`)                      |
-| GitHub Actions lockfile            | Yes — `.github/workflows/actions.lock`; CI job `actions-lock`                |
-| CodeQL                             | Yes — weekly SARIF → code scanning (`codeql.yml`)                            |
-| Semgrep                            | Yes — PR gate on new findings + weekly SARIF (`semgrep.yml`)                 |
-| Trivy                              | Yes — weekly fs scan → SARIF (`trivy.yml`); built-image scan is a follow-up  |
-| `pnpm audit` in CI                 | **No**                                                                       |
-| `actions/dependency-review-action` | **No**                                                                       |
+| Mechanism                          | Present?                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| Biome lint in CI                   | Yes (`.github/workflows/verify.yml`)                                           |
+| Lefthook                           | Yes                                                                            |
+| Route security scripts             | Yes (`check-route-security`, `check-no-route-writes`)                          |
+| OpenAPI lint                       | Yes (`check:openapi`)                                                          |
+| Compose policy lint                | Yes (`check-compose.mjs`)                                                      |
+| Secret scanning + push protection  | Yes — repo setting, managed via `repo-settings.json` `security_and_analysis`   |
+| Dependabot security updates        | Yes — security only, grouped (`.github/dependabot.yml`)                        |
+| GitHub Actions lockfile            | Yes — `.github/workflows/actions.lock`; CI job `actions-lock`                  |
+| CodeQL                             | Yes — weekly SARIF → code scanning (`codeql.yml`)                              |
+| Semgrep                            | Yes — PR gate on new findings + weekly SARIF (`semgrep.yml`)                   |
+| Trivy                              | Yes — weekly fs scan → SARIF (`trivy.yml`); built-image scan is a follow-up    |
+| `cargo-deny`                       | Yes — PR gate for the crates of Bondery Bridge (`bridge-build.yml` job `deps`) |
+| `pnpm audit` in CI                 | **No**                                                                         |
+| `actions/dependency-review-action` | **No**                                                                         |
 
 **Guidance:** evaluate `pnpm audit` findings by exploitability — do not blindly `pnpm audit fix`. Lock files committed; CI uses `pnpm install --frozen-lockfile`.
 
@@ -235,10 +236,11 @@ Layered scanning — each tool covers a different layer; all SARIF lands in **Se
 | Repo settings          | `security_and_analysis` in `.github/repo-settings.json` | applied by `pnpm run github:repo-settings` | secret scanning, push protection, Dependabot security updates | n/a — keep enabled                                   |
 | Dependency CVEs        | Dependabot                                              | continuous                                 | security updates only                                         | opens grouped PRs — **never merge them** (see below) |
 | Actions supply chain   | `gh-actions-lock`                                       | every PR (`verify.yml` job `actions-lock`) | lockfile coverage and pin verify                              | **fails the check**                                  |
-| Code (deep)            | CodeQL `codeql.yml`                                     | weekly Mon 04:41 UTC + dispatch            | whole repo, JS/TS `build-mode: none`                          | alerts only, never blocks                            |
+| Code (deep)            | CodeQL `codeql.yml`                                     | weekly Mon 04:41 UTC + dispatch            | whole repo, JS/TS and Rust, `build-mode: none`                | alerts only, never blocks                            |
 | Code (PR gate)         | Semgrep `semgrep.yml` `pr-gate`                         | every PR, parallel to `verify`             | `--baseline-commit` = findings introduced by the diff         | **fails the check**                                  |
 | Code (deep)            | Semgrep `semgrep.yml` `weekly-scan`                     | weekly Wed 04:53 UTC + dispatch            | whole repo `p/default`, except mutable action tags            | alerts only                                          |
 | Filesystem/images prep | Trivy `trivy.yml`                                       | weekly Tue 04:47 UTC + dispatch            | `fs` scan: lockfile deps, Dockerfile misconfig, secrets       | alerts only                                          |
+| Rust crates (PR gate)  | `cargo-deny` `bridge-build.yml` `deps`                  | PRs that touch Bridge                      | known vulnerabilities, yanked crates, licences, sources       | **fails the check**                                  |
 
 **Why this split (decisions, do not re-litigate without reason):**
 
@@ -248,6 +250,7 @@ Layered scanning — each tool covers a different layer; all SARIF lands in **Se
 - **Dependabot PRs are an intake queue, not merge targets.** `package-updater` workflow Step 2S: apply bumps locally, verify, ship one `deps(security)` PR, close Dependabot PRs as superseded. Merging feeds the RC flow and stays manual. Dependabot security PRs still update `.github/workflows/actions.lock` for onboarded workflows. Absorb those PRs locally. Never merge a Dependabot PR directly.
 - **The Actions lockfile is the pin.** Workflow YAML keeps version tags. `.github/workflows/actions.lock` holds commit SHAs. `$/` is the same-repo reference. CI job `actions-lock` runs `gh actions-lock --verify`. Local checks run `--verify-local`. `package-updater` inventories GitHub Actions tags and refreshes the lockfile with `gh actions-lock` or `--relock`. Review `commit`, `owner_id`, and `repo_id` diffs. Never edit the lockfile by hand. Do not turn on `sha_pinning_required`. Do not enable Require lockfile. Org `usebondery` is Free. That policy is GitHub Enterprise Cloud. Semgrep excludes `github-actions-mutable-action-tag` because the lockfile pins those commits and `$/` is not a third-party tag.
 - **Trivy installs from the release tarball.** `trivy.yml` does not use `aquasecurity/trivy-action`. That organization's IP allow list blocks `gh actions-lock --verify` on GitHub-hosted runners.
+- **`cargo-deny` gates PRs, because a desktop app is slow to patch.** The rules are in `apps/bridge/src-tauri/deny.toml`, for the released platforms only. Fix a finding with an upgrade. Add an advisory to `ignore` only when no fixed version exists, with the reason. Add a licence to `allow` only after you read its terms. Run it with `pnpm run check:bridge-deps` (needs `cargo install cargo-deny --locked`). A new advisory against unchanged code on `main` comes from Dependabot and the weekly Trivy scan.
 - **SARIF categories** (`trivy`, `semgrep`) keep alert sources distinguishable in the Security tab.
 - **Trivy `fs` does not see inside built images** — base-image OS package CVEs need the stage-images artifacts; tracked as follow-up work.
 

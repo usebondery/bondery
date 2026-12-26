@@ -20,6 +20,35 @@ env:
   TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
+  # Fails on a known vulnerability, a yanked crate, a licence that is not on the list or an unknown
+  # source. The rules are in apps/bridge/src-tauri/deny.toml.
+  deps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # The release file with a fixed checksum, as trivy.yml does.
+      - name: Install cargo-deny
+        env:
+          CARGO_DENY_VERSION: "0.22.3"
+          CARGO_DENY_SHA256: "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c"
+        run: |
+          set -euo pipefail
+          name="cargo-deny-${CARGO_DENY_VERSION}-x86_64-unknown-linux-musl"
+          curl -fsSL -o /tmp/cargo-deny.tgz \
+            "https://github.com/EmbarkStudios/cargo-deny/releases/download/${CARGO_DENY_VERSION}/${name}.tar.gz"
+          echo "${CARGO_DENY_SHA256}  /tmp/cargo-deny.tgz" | sha256sum -c -
+          tar -xzf /tmp/cargo-deny.tgz -C /tmp "${name}/cargo-deny"
+          sudo install -m 0755 "/tmp/${name}/cargo-deny" /usr/local/bin/cargo-deny
+
+      - name: Check the crates that Bridge ships
+        working-directory: apps/bridge/src-tauri
+        run: cargo deny --locked check
+
   build:
     strategy:
       fail-fast: false
@@ -40,17 +69,17 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
         with:
           cache: ${{ runner.os == 'Windows' && 'false' || 'true' }}
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
-      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch; the toolchain input below sets the version
+      - uses: dtolnay/rust-toolchain@stable # the toolchain input below sets the version
         with:
           toolchain: "1.100.1"
           components: clippy, rustfmt
@@ -86,7 +115,7 @@ jobs:
         working-directory: apps/bridge
         run: pnpm exec tauri build --target ${{ matrix.rust_target }} --config src-tauri/tauri.unsigned.conf.json
 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@v4.6.2
         with:
           name: ${{ matrix.artifact_name }}
           path: ${{ matrix.artifact_path }}

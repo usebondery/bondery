@@ -3,6 +3,12 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/bridge-build.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v4.6.2'
+        - 'dtolnay/rust-toolchain@stable'
+        - 'infisical/secrets-action@v1.0.16'
+        - 'pnpm/setup@v1'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v4.4.0'
         - 'github/codeql-action@v4.39.7'
@@ -159,6 +165,11 @@ dependencies:
         commit: 'sha1-ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d'
         owner_id: 1588572
         repo_id: 265601040
+    'dtolnay/rust-toolchain@stable':
+        ref: 'stable'
+        commit: 'sha1-e3de266d830a87de7ef0d2a8fd0427848d6e58f1'
+        owner_id: 1940490
+        repo_id: 260749683
     'github/codeql-action@v4.39.7':
         ref: 'v4.39.7'
         commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
