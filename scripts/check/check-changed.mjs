@@ -209,12 +209,6 @@ const CHECKS = [
       ),
   },
   {
-    args: () => ["run", "check:html-parser"],
-    command: "pnpm",
-    name: "html-parser",
-    when: (files) => files.some((file) => file.startsWith("scripts/check/")),
-  },
-  {
     args: () => ["run", "check:diagnostic-messages"],
     command: "pnpm",
     name: "diagnostic-messages",

@@ -43,6 +43,7 @@ Packages resolve to `dist` for types and for Node scripts. After you change `pac
 6. **Report honestly** — list skipped checks, blockers, generated drift, and residual risk.
 7. **Read-only by default** — do not stage, commit, or amend unless the user explicitly asked.
 8. **Domain rules stay in owner skills** — complete linked checklists; do not duplicate them here.
+9. **Prefer GritQL for a one-file AST rule** — add a plugin in `biome/plugins/`. Do not add a `scripts/check` script for a pattern GritQL can match. See `references/adding-a-check.md`.
 
 ## Workflow
 

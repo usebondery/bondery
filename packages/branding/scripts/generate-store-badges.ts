@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import * as cheerio from "cheerio";
 
 /**
  * Embeds each store badge as an SVG data URI.
@@ -20,10 +21,7 @@ const OUT_FILE = join(__dirname, "../src/storeBadges.generated.ts");
 const BADGES = ["f-droid", "google-play"] as const;
 
 const FORBIDDEN_MARKUP = [
-  { name: "script element", pattern: /<script/iu },
   { name: "event handler", pattern: /\son[a-z]+\s*=/iu },
-  { name: "foreignObject", pattern: /<foreignObject/iu },
-  { name: "embedded raster image", pattern: /<image\b/iu },
   { name: "external reference", pattern: /(?:href|src)\s*=\s*["']\s*https?:/iu },
   { name: "external url()", pattern: /url\(\s*["']?https?:/iu },
 ];
@@ -32,6 +30,18 @@ const VIEW_BOX_PATTERN =
 
 function readBadge(name: string): { height: number; markup: string; width: number } {
   const markup = readFileSync(join(ASSETS_DIR, `${name}.svg`), "utf8");
+  const $ = cheerio.load(markup, { xml: true });
+  if ($("script").length > 0) {
+    throw new Error(`${name}.svg has a script element. Check the file before embedding it.`);
+  }
+  if ($("foreignObject").length > 0) {
+    throw new Error(`${name}.svg has a foreignObject. Check the file before embedding it.`);
+  }
+  if ($("image").length > 0) {
+    throw new Error(
+      `${name}.svg has an embedded raster image. Check the file before embedding it.`,
+    );
+  }
   for (const { name: label, pattern } of FORBIDDEN_MARKUP) {
     if (pattern.test(markup)) {
       throw new Error(`${name}.svg has a ${label}. Check the file before embedding it.`);
