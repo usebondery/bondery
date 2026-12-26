@@ -5,10 +5,8 @@
  * `og:image` with no build error. Only the HTML a crawler reads shows it.
  */
 
-import { decodeXmlEntities, parseAttributes } from "./html-markup.mjs";
+import { loadHtml } from "./html-markup.mjs";
 import { readWebpSize } from "./webp-size.mjs";
-
-const META_TAG_RE = /<meta\b(?<attributes>(?:[^>"']|"[^"]*"|'[^']*')*)>/giu;
 
 /** What every social preview image must be: the Open Graph and X large-card canvas, as WebP. */
 const SOCIAL_IMAGE = { contentType: "image/webp", height: 630, width: 1200 };
@@ -31,10 +29,11 @@ const SOCIAL_CARD = "summary_large_image";
 function parseSocialTags(html) {
   /** @type {SocialTags} */
   const tags = { ogImages: [], twitterCards: [], twitterImages: [] };
-  for (const match of html.matchAll(META_TAG_RE)) {
-    const attributes = parseAttributes(match.groups?.attributes ?? "");
-    const key = (attributes.get("property") ?? attributes.get("name") ?? "").toLowerCase();
-    const content = decodeXmlEntities(attributes.get("content") ?? "");
+  const $ = loadHtml(html);
+  $("meta").each((_, el) => {
+    const attribs = "attribs" in el ? el.attribs : {};
+    const key = (attribs.property ?? attribs.name ?? "").toLowerCase();
+    const content = attribs.content ?? "";
     if (key === "og:image") {
       tags.ogImages.push(content);
     } else if (key === "twitter:image") {
@@ -42,7 +41,7 @@ function parseSocialTags(html) {
     } else if (key === "twitter:card") {
       tags.twitterCards.push(content);
     }
-  }
+  });
   return tags;
 }
 
