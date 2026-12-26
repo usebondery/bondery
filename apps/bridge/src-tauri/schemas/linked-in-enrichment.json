@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "completeness": {
+      "description": "Share of sections that are ok or empty, from 0 to 1",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "educationHistory": {
+      "description": "Education history scraped from the profile",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "degree": {
+            "description": "Degree or program name",
+            "type": "string"
+          },
+          "description": {
+            "description": "Education description",
+            "type": "string"
+          },
+          "endDate": {
+            "description": "End date. Omit when this program is current.",
+            "type": "string"
+          },
+          "schoolLinkedinId": {
+            "description": "LinkedIn school identifier",
+            "type": "string"
+          },
+          "schoolLogoUrl": {
+            "description": "School logo image URL",
+            "type": "string"
+          },
+          "schoolName": {
+            "description": "School name",
+            "type": "string"
+          },
+          "startDate": {
+            "description": "Start date",
+            "type": "string"
+          }
+        },
+        "required": ["schoolName"],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "firstName": {
+      "description": "Given name",
+      "type": "string"
+    },
+    "headline": {
+      "description": "Short role or description line",
+      "type": ["string", "null"]
+    },
+    "lastName": {
+      "description": "Family name",
+      "type": ["string", "null"]
+    },
+    "linkedinBio": {
+      "description": "LinkedIn about text",
+      "type": ["string", "null"]
+    },
+    "location": {
+      "description": "Free-text location",
+      "type": ["string", "null"]
+    },
+    "middleName": {
+      "description": "Middle name",
+      "type": ["string", "null"]
+    },
+    "profileImageUrl": {
+      "description": "Profile image URL to import as the avatar",
+      "type": ["string", "null"]
+    },
+    "sections": {
+      "additionalProperties": false,
+      "description": "Status of each profile section",
+      "properties": {
+        "bio": {
+          "description": "Status of the bio section",
+          "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+          "type": "string"
+        },
+        "education": {
+          "description": "Status of the education section",
+          "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+          "type": "string"
+        },
+        "identity": {
+          "description": "Status of the identity section",
+          "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+          "type": "string"
+        },
+        "location": {
+          "description": "Status of the location section",
+          "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+          "type": "string"
+        },
+        "workHistory": {
+          "description": "Status of the work history section",
+          "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+          "type": "string"
+        }
+      },
+      "required": ["bio", "education", "identity", "location", "workHistory"],
+      "title": "LinkedInEnrichmentSections",
+      "type": "object"
+    },
+    "workHistory": {
+      "description": "Work history scraped from the profile",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "companyLinkedinId": {
+            "description": "LinkedIn company identifier",
+            "type": "string"
+          },
+          "companyLogoUrl": {
+            "description": "Company logo image URL",
+            "type": "string"
+          },
+          "companyName": {
+            "description": "Company name",
+            "type": "string"
+          },
+          "description": {
+            "description": "Role description",
+            "type": "string"
+          },
+          "employmentType": {
+            "description": "Employment type, such as full-time",
+            "type": "string"
+          },
+          "endDate": {
+            "description": "End date. Omit when this role is current.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Free-text location",
+            "type": "string"
+          },
+          "startDate": {
+            "description": "Start date",
+            "type": "string"
+          },
+          "title": {
+            "description": "Job title",
+            "type": "string"
+          }
+        },
+        "required": ["companyName"],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": ["completeness", "sections"],
+  "title": "LinkedInEnrichment",
+  "type": "object"
+}

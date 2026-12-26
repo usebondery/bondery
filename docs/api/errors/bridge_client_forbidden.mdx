@@ -1,0 +1,32 @@
+---
+title: bridge_client_forbidden
+description: The access token belongs to another OAuth client. Call this route with a token issued to the Bondery Bridge client, whose id is bondery-bridge.
+last_updated: 2026-12-14
+---
+
+## When this happens
+
+A signed-in caller used an access token whose `client_id` is not `bondery-bridge` on a Bridge device route.
+
+## What your integration should do
+
+Request a token for client `bondery-bridge` with PKCE. The webapp and the extension cannot call these routes.
+
+## What end users should see
+
+This failure is for the desktop app. Product UI in the webapp should not surface it.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `authorization_error` |
+| **HTTP status** | 403 |
+| **code** | `bridge_client_forbidden` |
+| **doc_url** | `/docs/api/errors/bridge_client_forbidden` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/bridge/guard.ts`

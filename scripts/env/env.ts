@@ -252,6 +252,7 @@ function writeTurbo(dryRun) {
   );
 
   const packageEnv = {
+    "@bondery/bridge": getRuntimeNamesForTarget("bridge"),
     api: getRuntimeNamesForTarget("api"),
     "chrome-extension": [
       ...getRuntimeNamesForTarget("chrome-extension"),

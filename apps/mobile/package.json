@@ -110,7 +110,7 @@
     "test:contacts": "tsx --test src/features/contacts/*.test.ts",
     "test:auth": "tsx --test src/lib/auth/*.test.ts",
     "test:navigation": "tsx --test src/lib/navigation/*.test.ts",
-    "test:sync": "tsx --test src/lib/sync/**/*.test.ts"
+    "test:sync": "tsx --test src/lib/sync/**/*.test.ts src/lib/sync/canonical-social-handle.test.ts"
   },
   "version": "1.12.1"
 }

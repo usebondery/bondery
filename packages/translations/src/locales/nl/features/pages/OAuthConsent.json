@@ -1,5 +1,9 @@
 {
   "Approve": "Goedkeuren",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge op deze computer wil zich aanmelden bij {host}.",
+  "BridgeSignOutHint": "Je kunt deze computer altijd afmelden via Instellingen → Sync.",
+  "BridgeTitle": "Aanmelden bij Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome-extensie",
   "Deny": "Weigeren",
   "Description": "{clientName} vraagt toegang tot je Bondery-account.",

@@ -1,0 +1,368 @@
+# signed_out macos
+= Action needed / Not signed in
+---
+Sign in to Bondery… | primary
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# signed_out windows
+= Action needed / Not signed in
+---
+Sign in to Bondery… | primary
+---
+Quit Bondery Bridge
+
+# update_required macos
+= Action needed / Update needed to keep syncing
+---
+Update now | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# update_required windows
+= Action needed / Update needed to keep syncing
+---
+Update now | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# unsupported_server macos
+= Action needed / Your server can't sync yet
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# unsupported_server windows
+= Action needed / Your server can't sync yet
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# linkedin_not_connected macos
+= Action needed / LinkedIn isn't connected
+---
+Connect LinkedIn… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# linkedin_not_connected windows
+= Action needed / LinkedIn isn't connected
+---
+Connect LinkedIn… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# auth_required macos
+= Action needed / LinkedIn: sign-in needed
+---
+Sign in to LinkedIn again… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# auth_required windows
+= Action needed / LinkedIn: sign-in needed
+---
+Sign in to LinkedIn again… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# check_in macos
+= Action needed / LinkedIn: open once to keep syncing
+---
+Check in with LinkedIn… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# check_in windows
+= Action needed / LinkedIn: open once to keep syncing
+---
+Check in with LinkedIn… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# restricted macos
+= Stopped / LinkedIn: stopped after a warning
+---
+Reconnect LinkedIn… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# restricted windows
+= Stopped / LinkedIn: stopped after a warning
+---
+Reconnect LinkedIn… | primary
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# paused macos
+= Paused / LinkedIn: paused
+---
+Resume syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# paused windows
+= Paused / LinkedIn: paused
+---
+Resume syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# syncing macos
+= Synchronizing / LinkedIn: syncing…
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# syncing windows
+= Synchronizing / LinkedIn: syncing…
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# throttled macos
+= Waiting / LinkedIn: slowed down, next try Thursday
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# throttled windows
+= Waiting / LinkedIn: slowed down, next try Thursday
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# offline macos
+= Waiting / Waiting for internet
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# offline windows
+= Waiting / Waiting for internet
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# server_unreachable macos
+= Waiting / Can't reach bondery.example.com
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# server_unreachable windows
+= Waiting / Can't reach bondery.example.com
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# synced_elsewhere macos
+= Up to date / LinkedIn: synced on MacBook Pro 14:30
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# synced_elsewhere windows
+= Up to date / LinkedIn: synced on MacBook Pro 14:30
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# watching macos
+= Up to date / LinkedIn: watching for new connections
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# watching windows
+= Up to date / LinkedIn: watching for new connections
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# ok macos
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
+---
+Sync now
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# ok windows
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
+---
+Sync now
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# stale macos
+= Action needed / LinkedIn: synced today at 02:14 · 3 added
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# stale windows
+= Action needed / LinkedIn: synced today at 02:14 · 3 added
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# stale_watching macos
+= Action needed / LinkedIn: watching for new connections
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# stale_watching windows
+= Action needed / LinkedIn: watching for new connections
+---
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge
+
+# ok_waiting macos
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
+---
+Next sync: 15:30 | disabled
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Quit Bondery Bridge [CmdOrCtrl+Q]
+
+# ok_update windows
+= Up to date / LinkedIn: synced today at 02:14 · 3 added
+---
+Sync now
+Pause syncing
+---
+Open Bondery
+Settings…
+---
+Restart to update to 1.13.0
+Quit Bondery Bridge

@@ -1,10 +1,10 @@
 import { detachPromise } from "@bondery/helpers/async";
+import { linkedInProfileUrl } from "@bondery/helpers/platform/linkedin-handle";
 import { browser } from "wxt/browser";
 import { enrichPersonFromLinkedIn } from "../../lib/api/domains/contacts";
 import { isAuthenticated } from "../../lib/auth";
 import { extLog } from "../../lib/log";
 import type { EnrichError, EnrichPersonRequest, SubmitEnrichData } from "../../lib/messaging/types";
-import { linkedInProfileUrl } from "../linkedin/handle";
 import { backgroundState } from "./state";
 
 const ENRICH_TIMEOUT_MINUTES = 3;

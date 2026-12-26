@@ -4,6 +4,41 @@ Do not add success notifications (toasts, banners, snackbars, modals) when the u
 
 ---
 
+## Where a message goes: event, state, or field
+
+Ask one question first: **is this an event, or a state?**
+
+| The message is                                              | It means                     | Put it in                                                 | Example                                                                         |
+| ----------------------------------------------------------- | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| An **event**: the result of what the user just did          | "This happened a moment ago" | **Toast** (`@bondery/mantine-next` notification template) | "Can't reach Bondery. Check your internet connection, then try again."          |
+| A **state**: true about this screen until something changes | "This is so now"             | **Alert** in the page                                     | "LinkedIn could limit your account." An app version that is too old to continue |
+| An **input error**: the user fixes it in one field          | "Change this value"          | **The field** (`error` prop)                              | "bondery.example.com isn't a Bondery server."                                   |
+| **No content**: the page itself could not load              | "There is nothing to show"   | **The page**, with a retry button                         | The settings page could not load                                                |
+
+### Why a result is not an alert
+
+- **It goes out of date.** "Can't reach Bondery" was true when the request failed. The network comes back, and an alert still says it. A toast has the life of the event: it arrives, the user reads it, it leaves.
+- **It moves the button.** An alert that appears above the primary button pushes it down at the moment the user wants to press it again. A toast lies over the page, so nothing moves. See [layout-stability.md](layout-stability.md).
+- **It wears out real warnings.** An alert means "read this before you decide". If every failed request looks the same, people stop reading them, and the one that matters is lost.
+- **It looks like content.** An alert in the page reads as part of the screen, not as an answer to the click. The user cannot tell what caused it.
+
+### Rules for a result toast
+
+1. **The way out stays on the page.** A toast closes after 6 seconds. The retry button, the link to copy, or the setting must stay where it was. Never put the only recovery in a toast.
+2. **Say what happened and what to do next**, in one or two short sentences. The title names the result. The description helps.
+3. **Give one kind of result one `id`.** A second failure replaces the first. Close the toast when the user tries again, so an old error never sits next to a new attempt.
+4. **Do not repeat it.** The same message must not also be an alert, a field error, or red text in a row.
+5. **Show it to a person who is looking.** If the window is hidden, show the toast when the window opens again, or use a system notice.
+6. **Leave focus alone.** The toast is announced as a live message. Focus stays on the control that the user pressed.
+
+### When a failure is not a toast
+
+- The user must read it to make a decision: use an alert, and keep it.
+- The user cannot continue until something changes, and the next step is a different one: use an alert, and change the button to that step ("Update Bondery Bridge").
+- The value in a field is wrong: use the field error, keep the typed text, and move focus to the field. A toast is far from the field and closes while the user types.
+
+---
+
 ## Skip success feedback when
 
 | Pattern                               | Confirmation the user already sees       | Bondery examples                               |
@@ -23,7 +58,7 @@ Do not add success notifications (toasts, banners, snackbars, modals) when the u
 
 | Situation                       | What to show                                                                                           |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **The action failed**           | Error toast or inline error (always)                                                                   |
+| **The action failed**           | Always. A result is an error toast, a wrong field value is a field error. See the section above        |
 | **Success is invisible**        | Background sync, **copy to clipboard**, email sent, export downloaded                                  |
 | **Success is easy to miss**     | Subtle off-screen change, no navigation                                                                |
 | **Destructive or irreversible** | Optional brief confirmation before; error if it fails                                                  |
@@ -77,14 +112,14 @@ A notification must never just vanish. The user should see that it will close an
 
 The default time is 6 seconds. Give a notification with an action, or one the user must read twice, a longer `autoClose`, never a shorter one.
 
-**Implementation:** both web apps render `<Notifications {...BONDERY_NOTIFICATIONS_PROPS} />` from `@bondery/mantine-next` (`WebappMantineProvider.tsx`, `mantine-shell.tsx`). Change the behavior there, in one place. Mobile uses its own toast (`apps/mobile/src/lib/toast/notifications`) and does not follow this section.
+**Implementation:** both web apps and Bondery Bridge render `<Notifications {...BONDERY_NOTIFICATIONS_PROPS} />` from `@bondery/mantine-next` (`WebappMantineProvider.tsx`, `mantine-shell.tsx`, the Bridge `AppProviders.tsx`). Change the behavior there, in one place. Mobile uses its own toast (`apps/mobile/src/lib/toast/notifications`) and does not follow this section.
 
 ---
 
 ## Implementation
 
 - **Mobile:** `notifications` from `apps/mobile/src/lib/toast/notifications` for errors and invisible successes only.
-- **Webapp:** Mantine `notifications` — same rule.
+- **Webapp, website, and Bondery Bridge:** Mantine `notifications` with the shared templates — same rule.
 - **Settings:** Changing a select/toggle is self-confirming. Revert control + error on API failure.
 - **Avoid double confirmation:** Do not combine "navigate to result" **and** "success toast". Create more **on** is not double confirmation (no navigate; an empty form is not proof). Create more **off** keeps skip-toast-when-navigate. Do not add toasts to an off path that already navigates just because the on path needs one.
 

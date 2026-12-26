@@ -1,0 +1,22 @@
+{
+  "profile": {
+    "educationHistory": [],
+    "firstName": "Ilario",
+    "headline": "Freelance cartographer",
+    "lastName": "Bexley",
+    "workHistory": [
+      {
+        "companyLinkedinId": "910002",
+        "companyLogoUrl": "https://media.example.test/included/bexley-maps/200.png",
+        "companyName": "Bexley Maps",
+        "companyUrn": "urn:li:fsd_company:910002",
+        "startDate": "2019-01",
+        "title": "Cartographer"
+      }
+    ]
+  },
+  "requests": [
+    "/voyager/api/identity/dash/profiles?q=memberIdentity&memberIdentity=ilario-bexley-4a1c77e0&decorationId=com.linkedin.voyager.dash.deco.identity.profile.FullProfileWithEntities-93",
+    "/voyager/api/graphql?includeWebMetadata=true&variables=(vanityName:ilario-bexley-4a1c77e0)&queryId=voyagerIdentityDashProfiles.34ead06db82a2cc9a778fac97f69ad6a"
+  ]
+}

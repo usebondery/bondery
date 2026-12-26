@@ -1,0 +1,64 @@
+{
+  "address-partial": {
+    "displayName": "mira.example",
+    "firstName": "Mira",
+    "handle": "mira.example",
+    "lastName": "Example",
+    "location": "Exampleville",
+    "platform": "instagram"
+  },
+  "dom-only": {
+    "displayName": "Mira Dom Example",
+    "firstName": "Mira",
+    "handle": "mira.example",
+    "lastName": "Example",
+    "middleName": "Dom",
+    "platform": "instagram",
+    "profileImageUrl": "https://img.example/dom.jpg"
+  },
+  "meta-and-dom": {
+    "displayName": "Mira Example",
+    "firstName": "Mira",
+    "handle": "mira.example",
+    "headline": "Bakery",
+    "lastName": "Example",
+    "location": "1 Test St, Exampleville, 12345",
+    "notes": "meta bio",
+    "platform": "instagram",
+    "profileImageUrl": "https://img.example/meta.jpg"
+  },
+  "meta-empty-fields": {
+    "displayName": "Mira Dom",
+    "firstName": "Mira",
+    "handle": "mira.example",
+    "lastName": "Dom",
+    "platform": "instagram",
+    "profileImageUrl": "https://img.example/dom.jpg"
+  },
+  "meta-only": {
+    "displayName": "Mira Example",
+    "firstName": "Mira",
+    "handle": "mira.example",
+    "headline": "Personal blog",
+    "lastName": "Example",
+    "notes": "meta bio",
+    "platform": "instagram",
+    "profileImageUrl": "https://img.example/meta.jpg"
+  },
+  "meta-other-user": {
+    "displayName": "Mira Dom Example",
+    "firstName": "Mira",
+    "handle": "mira.example",
+    "lastName": "Example",
+    "middleName": "Dom",
+    "platform": "instagram",
+    "profileImageUrl": "https://img.example/dom.jpg"
+  },
+  "nothing": {
+    "displayName": "mira.example",
+    "firstName": "Mira",
+    "handle": "mira.example",
+    "lastName": "Example",
+    "platform": "instagram"
+  }
+}

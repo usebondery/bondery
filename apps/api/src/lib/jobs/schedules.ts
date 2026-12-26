@@ -14,12 +14,14 @@ import {
   USER_REMINDER_QUEUE_OPTIONS,
 } from "./reminder-jobs.js";
 import {
+  runBridgeCleanupJob,
   runEnrichQueueCleanup,
   runIdempotencyKeyCleanup,
   runReviewerAccessSweep,
   runTlsCertificateCheck,
 } from "./workers.js";
 
+const BRIDGE_CLEANUP_QUEUE = "bridge-cleanup";
 const ENRICH_CLEANUP_QUEUE = "enrich-queue-cleanup";
 const IDEMPOTENCY_CLEANUP_QUEUE = "idempotency-key-cleanup";
 const REVIEWER_ACCESS_SWEEP_QUEUE = "reviewer-access-sweep";
@@ -31,6 +33,7 @@ const JOB_QUEUES = [
   IDEMPOTENCY_CLEANUP_QUEUE,
   REVIEWER_ACCESS_SWEEP_QUEUE,
   TLS_CERTIFICATE_QUEUE,
+  BRIDGE_CLEANUP_QUEUE,
 ] as const;
 
 /** Deployment switches that decide which optional job groups run. */
@@ -83,6 +86,11 @@ export async function registerJobWorkers(
     await runTlsCertificateCheck(log);
   });
 
+  await boss.work(BRIDGE_CLEANUP_QUEUE, async () => {
+    log.info("Running Bridge cleanup job");
+    await runBridgeCleanupJob(log);
+  });
+
   if (options.isCarddavEnabled) {
     await boss.work<CarddavFirstBuildPayload>(CARDDAV_FIRST_BUILD_QUEUE, async (jobs) => {
       for (const job of jobs) {
@@ -116,6 +124,9 @@ export async function registerJobSchedules(
 
   // Daily Postgres and object storage certificate expiry check at 03:30 UTC
   await boss.schedule(TLS_CERTIFICATE_QUEUE, "30 3 * * *", {}, { tz: "UTC" });
+
+  // Daily Bridge retention at 03:45 UTC
+  await boss.schedule(BRIDGE_CLEANUP_QUEUE, "45 3 * * *", {}, { tz: "UTC" });
 
   if (options.isCarddavEnabled) {
     await boss.schedule(

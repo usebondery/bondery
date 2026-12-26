@@ -93,6 +93,7 @@ export const WEBSITE_ROUTES = {
   PRIVACY: "/privacy",
   SECURITY: "/security",
   TERMS: "/terms",
+  WELL_KNOWN_BONDERY: "/.well-known/bondery",
   WELL_KNOWN_LLMS_TXT: "/.well-known/llms.txt",
   WELL_KNOWN_MCP: "/.well-known/mcp",
   WELL_KNOWN_MCP_REGISTRY_AUTH: "/.well-known/mcp-registry-auth",
@@ -100,6 +101,7 @@ export const WEBSITE_ROUTES = {
 
 export const API_ROUTES = {
   API_REFERENCE: "/api-reference",
+  BRIDGE: "/bridge",
   CHAT: "/chat",
   CHAT_SESSIONS: "/chat/sessions",
   CONTACTS: "/contacts",
@@ -178,6 +180,15 @@ export function toBffApiPath(apiPath: string): string {
 
 export const CHROME_EXTENSION_URL =
   "https://chromewebstore.google.com/detail/lpcmokfekjjejnpobhbkgmjkodfhpmha";
+
+/**
+ * Oldest Bondery Bridge this API accepts on `X-Bondery-Bridge-Version`.
+ * A request below this floor receives HTTP 426.
+ *
+ * The Bridge is a separately released desktop app, so this floor is semver.
+ * It does not follow the server CalVer, and `sync-version` does not rewrite it.
+ */
+export const MIN_BRIDGE_VERSION: string = "0.1.0";
 
 /**
  * Minimum Chrome extension version required by the API (HTTP 426 floor).
@@ -299,5 +310,6 @@ export const WEBAPP_ROUTES = {
   PERSON: "/app/person",
   SETTINGS: "/app/settings",
   UNAVAILABLE: "/app/unavailable",
+  WELL_KNOWN_BONDERY: "/.well-known/bondery",
   WELL_KNOWN_CHANGE_PASSWORD: "/.well-known/change-password",
 };

@@ -25,6 +25,37 @@ describe("planChecks", () => {
     assert.ok(!names(["apps/api/src/main.ts"]).includes("i18n"));
   });
 
+  it("checks Bridge schemas and Rust when those paths change", () => {
+    assert.ok(names(["packages/schemas/src/bridge/manifest.ts"]).includes("bridge-schemas"));
+    assert.ok(
+      names(["apps/bridge/src-tauri/schemas/bridge-manifest.json"]).includes("bridge-schemas"),
+    );
+    assert.ok(names(["scripts/pkg/export-bridge-json-schema.mjs"]).includes("bridge-schemas"));
+    assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-schemas"));
+    assert.ok(names(["apps/bridge/src-tauri/src/lib.rs"]).includes("bridge-rust"));
+    assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-rust"));
+  });
+
+  it("checks tray PNGs when the generator, logo, or committed icons change", () => {
+    assert.ok(
+      names(["apps/bridge/src-tauri/icons/tray/none-64.png"]).includes("bridge-tray-icons"),
+    );
+    assert.ok(
+      names(["apps/bridge/src-tauri/icons/overlay/paused-16.png"]).includes("bridge-tray-icons"),
+    );
+    assert.ok(names(["apps/bridge/src/assets/tray/paused-128.png"]).includes("bridge-tray-icons"));
+    assert.ok(names(["packages/branding/src/assets/icon.svg"]).includes("bridge-tray-icons"));
+    assert.ok(names(["scripts/pkg/generate-bridge-tray-icons.mjs"]).includes("bridge-tray-icons"));
+    assert.ok(!names(["apps/api/src/main.ts"]).includes("bridge-tray-icons"));
+  });
+
+  it("checks the doc link registry when it or its generator changes", () => {
+    assert.ok(names(["packages/helpers/src/docs/doc-links.generated.ts"]).includes("docs"));
+    assert.ok(names(["scripts/pkg/generate-doc-links.mjs"]).includes("docs"));
+  });
+});
+
+describe("planChecks for scripts and config", () => {
   it("tests the check scripts when they change", () => {
     assert.ok(names(["scripts/check/check-changed.mjs"]).includes("check-script-tests"));
     assert.ok(names(["scripts/dev/sync-agent-files.mjs"]).includes("check-script-tests"));
@@ -47,6 +78,32 @@ describe("planChecks", () => {
     assert.ok(names(["apps/api/src/domains/import/linkedin.ts"]).includes("importer-tests"));
     assert.ok(names(["apps/api/src/lib/integrations/mapy.ts"]).includes("importer-tests"));
     assert.ok(!names(["apps/api/src/routes/tags/index.ts"]).includes("importer-tests"));
+  });
+
+  it("runs the connector tests when the connectors package or the LinkedIn handle helpers change", () => {
+    assert.ok(
+      names(["packages/connectors/src/linkedin/scrape/pollUntil.ts"]).includes("connector-tests"),
+    );
+    assert.ok(
+      names(["packages/helpers/src/platform/linkedin-handle.ts"]).includes("connector-tests"),
+    );
+    assert.ok(
+      !names(["packages/helpers/src/platform/linkedin-utils.ts"]).includes("connector-tests"),
+    );
+  });
+
+  it("checks connector selectors when the connectors source or the check changes", () => {
+    assert.ok(
+      names(["packages/connectors/src/linkedin/scrape/sduiProfile.ts"]).includes(
+        "connector-selectors",
+      ),
+    );
+    assert.ok(
+      names(["scripts/check/check-connector-selectors.mjs"]).includes("connector-selectors"),
+    );
+    assert.ok(
+      !names(["packages/helpers/src/platform/linkedin-utils.ts"]).includes("connector-selectors"),
+    );
   });
 
   it("lints and tests when a Biome plugin changes", () => {
@@ -97,6 +154,18 @@ describe("planChecks", () => {
       (candidate) => candidate.name === "feature-registry",
     );
     assert.equal(check?.mutatesDist, true);
+  });
+
+  it("checks security headers when a policy, a proxy or the desktop config changes", () => {
+    for (const file of [
+      "packages/helpers/src/security/csp.ts",
+      "apps/webapp/src/proxy.ts",
+      "apps/bridge/src-tauri/tauri.conf.json",
+      "apps/bridge/index.html",
+    ]) {
+      assert.ok(names([file]).includes("security-headers"), file);
+    }
+    assert.ok(!names(["apps/webapp/src/app/layout.tsx"]).includes("security-headers"));
   });
 
   it("honours --only", () => {

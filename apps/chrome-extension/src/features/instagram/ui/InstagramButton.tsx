@@ -1,5 +1,5 @@
 import { BonderyIconWhite } from "@bondery/branding";
-import { parseInstagramUsername } from "@bondery/helpers";
+import type { InstagramProfileSnapshot } from "@bondery/connectors/instagram";
 import { detachPromise } from "@bondery/helpers/async";
 import { Button, Text } from "@mantine/core";
 import type React from "react";
@@ -10,109 +10,50 @@ import { extLog } from "../../../lib/log";
 import type { AddPersonResult } from "../../../lib/messaging/types";
 
 interface InstagramButtonProps {
-  getSnapshot?: () => InstagramProfileSnapshot | null;
-  username: string;
+  /**
+   * Reads the profile the page shows now, or `null` when the page is not a profile. The handle,
+   * name and photo of one snapshot always belong to the same profile.
+   */
+  getSnapshot: () => InstagramProfileSnapshot | null;
 }
 
-interface InstagramProfileSnapshot {
-  displayName: string;
-  firstName: string;
-  handle: string;
-  headline?: string;
-  lastName?: string;
-  location?: string;
-  middleName?: string;
-  notes?: string;
-  platform: "instagram";
-  profileImageUrl?: string;
-}
-
-function InstagramButton({ username, getSnapshot }: InstagramButtonProps) {
+function InstagramButton({ getSnapshot }: InstagramButtonProps) {
   const t = useExtensionSocialButtonsTranslations("Instagram");
   const [isLoading, setIsLoading] = useState(false);
   const requestInFlightRef = useRef<boolean>(false);
-
-  const extractProfileName = (): {
-    firstName: string;
-    middleName?: string;
-    lastName?: string;
-  } | null => {
-    const nameElement = document.querySelector(
-      ".x1lliihq.x1plvlek.xryxfnj.x1n2onr6.xyejjpt.x15dsfln.x193iq5w.xeuugli.x1fj9vlw.x13faqbe.x1vvkbs.x1s928wv.xhkezso.x1gmr53x.x1cpjm7i.x1fgarty.x1943h6x.x1i0vuye.xvs91rp.xo1l8bm.x5n08af.x10wh9bi.xpm28yp.x8viiok.x1o7cslx",
-    );
-
-    const parsed = parseInstagramUsername({
-      displayName: nameElement?.textContent?.trim(),
-      username,
-    });
-
-    return {
-      firstName: parsed.firstName,
-      ...(parsed.middleName ? { middleName: parsed.middleName } : {}),
-      ...(parsed.lastName ? { lastName: parsed.lastName } : {}),
-    };
-  };
-
-  const extractProfilePhotoUrl = (): string | null => {
-    const img = document.querySelector(
-      `img[alt="${username}'s profile picture"]`,
-    ) as HTMLImageElement;
-    if (img?.src) {
-      return img.src;
-    }
-    return null;
-  };
-
-  const extractBioText = (): string | undefined => {
-    const selectors = [
-      "header section div[dir='auto'] span",
-      "header div[dir='auto'] span",
-      "section main header div[dir='auto'] span",
-    ];
-
-    for (const selector of selectors) {
-      const value = document.querySelector(selector)?.textContent?.trim();
-      if (value) {
-        return value;
-      }
-    }
-
-    return undefined;
-  };
 
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   async function submitAddPerson(): Promise<void> {
     try {
-      const snapshot = getSnapshot?.();
-      const profileName = snapshot
-        ? {
-            firstName: snapshot.firstName,
-            lastName: snapshot.lastName,
-            middleName: snapshot.middleName,
-          }
-        : extractProfileName();
-      const profilePhotoUrl = snapshot?.profileImageUrl ?? extractProfilePhotoUrl();
-      const notes = snapshot?.notes ?? extractBioText();
+      const snapshot = getSnapshot();
+      if (!snapshot) {
+        setStatusMessage(t("SomethingWrong"));
+        return;
+      }
 
       extLog.debug("Instagram Profile Data:", {
-        name: profileName,
-        notes,
-        profilePicture: profilePhotoUrl,
-        username,
+        name: {
+          firstName: snapshot.firstName,
+          lastName: snapshot.lastName,
+          middleName: snapshot.middleName,
+        },
+        notes: snapshot.notes,
+        profilePicture: snapshot.profileImageUrl,
+        username: snapshot.handle,
       });
 
       const result: AddPersonResult = await browser.runtime.sendMessage({
         payload: {
-          firstName: profileName?.firstName,
-          handle: username,
-          headline: snapshot?.headline,
-          lastName: profileName?.lastName,
-          location: snapshot?.location,
-          middleName: profileName?.middleName,
-          notes,
-          platform: "instagram" as const,
-          profileImageUrl: profilePhotoUrl ?? undefined,
+          firstName: snapshot.firstName,
+          handle: snapshot.handle,
+          headline: snapshot.headline,
+          lastName: snapshot.lastName,
+          location: snapshot.location,
+          middleName: snapshot.middleName,
+          notes: snapshot.notes,
+          platform: snapshot.platform,
+          profileImageUrl: snapshot.profileImageUrl,
         },
         type: "ADD_PERSON_REQUEST",
       });

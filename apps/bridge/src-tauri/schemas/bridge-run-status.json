@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Server-owned outcome of a Bridge run",
+  "enum": ["abandoned", "auth_required", "failed", "ok", "partial", "running", "throttled"],
+  "title": "BridgeRunStatus",
+  "type": "string"
+}

@@ -14,4 +14,5 @@ export const SETTINGS_PRODUCT_ANALYTICS_SECTION_ID = "product-analytics";
 export const SETTINGS_PROFILE_SECTION_ID = "profile";
 export const SETTINGS_SUBSCRIPTION_SECTION_ID = "subscription";
 export const SETTINGS_SUPPORT_SECTION_ID = "support";
+export const SETTINGS_SYNC_SECTION_ID = "sync";
 export const SETTINGS_TAGS_SECTION_ID = "tags";

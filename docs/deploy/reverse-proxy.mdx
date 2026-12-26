@@ -97,3 +97,4 @@ If you use something else (HAProxy, a Cloudflare Tunnel, a load balancer), keep 
 - Set `X-Forwarded-For` to the address of the visitor only. Never pass on an `X-Forwarded-For` that the visitor sent: the API rate-limits sign-in by that address. Traefik and Caddy do this by default; in nginx, use `$remote_addr`, not `$proxy_add_x_forwarded_for`.
 - Limit the storage domain to reads, and do not forward cookies or credentials to it.
 - Keep the stack ports on `127.0.0.1`, or on a private network that only the proxy can reach.
+- Forward `/.well-known/bondery` on the webapp and website hosts. Forward `/bridge/manifest` and `/bridge/*` on the API host. Bondery Bridge uses those paths. See [Bondery Bridge](./bondery-bridge.mdx).

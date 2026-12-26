@@ -117,6 +117,18 @@ describe("vCard commit: Samsung export", () => {
     assert.ok(db.socials.length > 0, "a non-empty social column must write socials");
   });
 
+  it("stores a mixed-case LinkedIn URL as the canonical handle", async () => {
+    const card =
+      "BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Ada Test\r\nN:Test;Ada;;;\r\nURL:https://www.linkedin.com/in/Ada-Lovelace\r\nEND:VCARD\r\n";
+    const contacts = await parseVCardUpload([{ content: Buffer.from(card), fileName: "a.vcf" }]);
+    const db = createImportDb();
+    const result = await commitVCardImport(createImportCtx(USER_ID, db), contacts);
+
+    assert.equal(result.importedCount, 1);
+    assert.equal(db.socials[0]?.handle, "ada-lovelace");
+    assert.equal(db.socials[0]?.platform, "linkedin");
+  });
+
   it("writes only the addresses the geocoder confirmed", async () => {
     const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
     const db = createImportDb();
@@ -230,6 +242,54 @@ describe("linkedIn commit", () => {
     assert.equal(importedPeople(db).length, 1);
     assert.equal(importedPeople(db)[0]?.firstName, "Ada");
   });
+
+  it("stores a mixed-case LinkedIn URL as the canonical handle", async () => {
+    const header = "First Name,Last Name,URL,Email Address,Company,Position,Connected On";
+    const row =
+      "Ada,Lovelace,https://www.linkedin.com/in/Ada-Lovelace,ada@example.com,Analytical,Engineer,01/15/2024";
+    const contacts = parseLinkedInCsvUpload([
+      { content: Buffer.from([header, row].join("\n"), "utf8"), fileName: "Connections.csv" },
+    ]);
+    const db = createImportDb();
+
+    const result = await commitLinkedInImport(createImportCtx(USER_ID, db), contacts);
+
+    assert.equal(result.importedCount, 1);
+    assert.equal(db.socials[0]?.handle, "ada-lovelace");
+  });
+
+  it("matches a stored canonical handle when the CSV URL uses mixed case", async () => {
+    const header = "First Name,Last Name,URL,Email Address,Company,Position,Connected On";
+    const row =
+      "Ada,Lovelace,https://www.linkedin.com/in/Ada-Lovelace,ada@example.com,Analytical,Engineer,01/15/2024";
+    const contacts = parseLinkedInCsvUpload([
+      { content: Buffer.from([header, row].join("\n"), "utf8"), fileName: "Connections.csv" },
+    ]);
+    const db = createImportDb({
+      people: [
+        {
+          firstName: "Old",
+          id: "0192f2a0-0000-7000-8000-000000000043",
+          lastName: "Name",
+          myself: false,
+          userId: USER_ID,
+        },
+      ],
+    });
+    db.socials.push({
+      handle: "ada-lovelace",
+      id: "social-mixed",
+      personId: "0192f2a0-0000-7000-8000-000000000043",
+      platform: "linkedin",
+      userId: USER_ID,
+    });
+
+    const result = await commitLinkedInImport(createImportCtx(USER_ID, db), contacts);
+
+    assert.equal(result.importedCount, 0);
+    assert.equal(result.updatedCount, 1);
+    assert.equal(db.socials[0]?.handle, "ada-lovelace");
+  });
 });
 
 describe("instagram commit", () => {
@@ -301,7 +361,7 @@ describe("instagram commit", () => {
       ],
     });
     db.socials.push({
-      handle: existing.instagramUsername.trim().toLowerCase(),
+      handle: existing.instagramUsername,
       id: "social-existing",
       personId,
       platform: "instagram",

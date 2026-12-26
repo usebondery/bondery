@@ -8,8 +8,8 @@ import { Kbd, type ShortcutKeyToken } from "#Kbd/index.js";
 
 const ROW_PADDING = {
   paddingBottom: "var(--mantine-spacing-xs)",
-  paddingLeft: "var(--sidebar-icon-pl, var(--mantine-spacing-sm))",
-  paddingRight: "var(--sidebar-icon-pl, var(--mantine-spacing-sm))",
+  paddingLeft: "var(--mantine-spacing-sm)",
+  paddingRight: "var(--mantine-spacing-sm)",
   paddingTop: "var(--mantine-spacing-xs)",
 } as const;
 

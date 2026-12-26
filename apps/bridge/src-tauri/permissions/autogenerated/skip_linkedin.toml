@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-skip-linkedin"
+description = "Enables the skip_linkedin command without any pre-configured scope."
+commands.allow = ["skip_linkedin"]
+
+[[permission]]
+identifier = "deny-skip-linkedin"
+description = "Denies the skip_linkedin command without any pre-configured scope."
+commands.deny = ["skip_linkedin"]

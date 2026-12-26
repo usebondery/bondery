@@ -250,6 +250,8 @@ export type UserWhereInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyListRelationFilter
   syncUserSequence?: Prisma.XOR<Prisma.SyncUserSequenceNullableScalarRelationFilter, Prisma.SyncUserSequenceWhereInput> | null
   reviewerAccess?: Prisma.XOR<Prisma.ReviewerAccessNullableScalarRelationFilter, Prisma.ReviewerAccessWhereInput> | null
+  bridgeDevices?: Prisma.BridgeDeviceListRelationFilter
+  bridgeRuns?: Prisma.BridgeRunListRelationFilter
   carddavAddressBook?: Prisma.XOR<Prisma.CarddavAddressBookNullableScalarRelationFilter, Prisma.CarddavAddressBookWhereInput> | null
   carddavCards?: Prisma.CarddavCardListRelationFilter
   carddavDevices?: Prisma.CarddavDeviceListRelationFilter
@@ -292,6 +294,8 @@ export type UserOrderByWithRelationInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyOrderByRelationAggregateInput
   syncUserSequence?: Prisma.SyncUserSequenceOrderByWithRelationInput
   reviewerAccess?: Prisma.ReviewerAccessOrderByWithRelationInput
+  bridgeDevices?: Prisma.BridgeDeviceOrderByRelationAggregateInput
+  bridgeRuns?: Prisma.BridgeRunOrderByRelationAggregateInput
   carddavAddressBook?: Prisma.CarddavAddressBookOrderByWithRelationInput
   carddavCards?: Prisma.CarddavCardOrderByRelationAggregateInput
   carddavDevices?: Prisma.CarddavDeviceOrderByRelationAggregateInput
@@ -337,6 +341,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   idempotencyKeys?: Prisma.IdempotencyKeyListRelationFilter
   syncUserSequence?: Prisma.XOR<Prisma.SyncUserSequenceNullableScalarRelationFilter, Prisma.SyncUserSequenceWhereInput> | null
   reviewerAccess?: Prisma.XOR<Prisma.ReviewerAccessNullableScalarRelationFilter, Prisma.ReviewerAccessWhereInput> | null
+  bridgeDevices?: Prisma.BridgeDeviceListRelationFilter
+  bridgeRuns?: Prisma.BridgeRunListRelationFilter
   carddavAddressBook?: Prisma.XOR<Prisma.CarddavAddressBookNullableScalarRelationFilter, Prisma.CarddavAddressBookWhereInput> | null
   carddavCards?: Prisma.CarddavCardListRelationFilter
   carddavDevices?: Prisma.CarddavDeviceListRelationFilter
@@ -413,6 +419,8 @@ export type UserCreateInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -455,6 +463,8 @@ export type UserUncheckedCreateInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -497,6 +507,8 @@ export type UserUpdateInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -539,6 +551,8 @@ export type UserUncheckedUpdateInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -707,6 +721,34 @@ export type UserUpdateOneRequiredWithoutPasskeysNestedInput = {
   upsert?: Prisma.UserUpsertWithoutPasskeysInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasskeysInput, Prisma.UserUpdateWithoutPasskeysInput>, Prisma.UserUncheckedUpdateWithoutPasskeysInput>
+}
+
+export type UserCreateNestedOneWithoutBridgeDevicesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBridgeDevicesInput, Prisma.UserUncheckedCreateWithoutBridgeDevicesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBridgeDevicesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBridgeDevicesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBridgeDevicesInput, Prisma.UserUncheckedCreateWithoutBridgeDevicesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBridgeDevicesInput
+  upsert?: Prisma.UserUpsertWithoutBridgeDevicesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBridgeDevicesInput, Prisma.UserUpdateWithoutBridgeDevicesInput>, Prisma.UserUncheckedUpdateWithoutBridgeDevicesInput>
+}
+
+export type UserCreateNestedOneWithoutBridgeRunsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBridgeRunsInput, Prisma.UserUncheckedCreateWithoutBridgeRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBridgeRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBridgeRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBridgeRunsInput, Prisma.UserUncheckedCreateWithoutBridgeRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBridgeRunsInput
+  upsert?: Prisma.UserUpsertWithoutBridgeRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBridgeRunsInput, Prisma.UserUpdateWithoutBridgeRunsInput>, Prisma.UserUncheckedUpdateWithoutBridgeRunsInput>
 }
 
 export type UserCreateNestedOneWithoutCarddavAddressBookInput = {
@@ -1096,6 +1138,8 @@ export type UserCreateWithoutSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -1137,6 +1181,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -1194,6 +1240,8 @@ export type UserUpdateWithoutSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -1235,6 +1283,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -1276,6 +1326,8 @@ export type UserCreateWithoutAccountsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -1317,6 +1369,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -1374,6 +1428,8 @@ export type UserUpdateWithoutAccountsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -1415,6 +1471,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -1456,6 +1514,8 @@ export type UserCreateWithoutPasskeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -1497,6 +1557,8 @@ export type UserUncheckedCreateWithoutPasskeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -1554,6 +1616,8 @@ export type UserUpdateWithoutPasskeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -1595,6 +1659,384 @@ export type UserUncheckedUpdateWithoutPasskeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutBridgeDevicesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutBridgeDevicesInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleUncheckedCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionUncheckedCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyUncheckedCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutBridgeDevicesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBridgeDevicesInput, Prisma.UserUncheckedCreateWithoutBridgeDevicesInput>
+}
+
+export type UserUpsertWithoutBridgeDevicesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBridgeDevicesInput, Prisma.UserUncheckedUpdateWithoutBridgeDevicesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBridgeDevicesInput, Prisma.UserUncheckedCreateWithoutBridgeDevicesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBridgeDevicesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBridgeDevicesInput, Prisma.UserUncheckedUpdateWithoutBridgeDevicesInput>
+}
+
+export type UserUpdateWithoutBridgeDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUpdateManyWithoutUserNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBridgeDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUncheckedUpdateManyWithoutUserNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutBridgeRunsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutBridgeRunsInput = {
+  id?: string
+  name?: string | null
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passkeys?: Prisma.PasskeyUncheckedCreateNestedManyWithoutUserInput
+  userSettings?: Prisma.UserSettingsUncheckedCreateNestedOneWithoutUserInput
+  people?: Prisma.PeopleUncheckedCreateNestedManyWithoutUserInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  interactions?: Prisma.InteractionUncheckedCreateNestedManyWithoutUserInput
+  apikeys?: Prisma.ApikeyUncheckedCreateNestedManyWithoutUserInput
+  chatSessions?: Prisma.ChatSessionUncheckedCreateNestedManyWithoutUserInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedCreateNestedManyWithoutUserInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedCreateNestedManyWithoutUserInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedCreateNestedManyWithoutUserInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedCreateNestedManyWithoutUserInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedCreateNestedManyWithoutUserInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
+  carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
+  carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedManyWithoutUserInput
+  oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput
+  oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutBridgeRunsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBridgeRunsInput, Prisma.UserUncheckedCreateWithoutBridgeRunsInput>
+}
+
+export type UserUpsertWithoutBridgeRunsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBridgeRunsInput, Prisma.UserUncheckedUpdateWithoutBridgeRunsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBridgeRunsInput, Prisma.UserUncheckedCreateWithoutBridgeRunsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBridgeRunsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBridgeRunsInput, Prisma.UserUncheckedUpdateWithoutBridgeRunsInput>
+}
+
+export type UserUpdateWithoutBridgeRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUpdateManyWithoutUserNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
+  carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
+  carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
+  peopleVcardExtras?: Prisma.PeopleVcardExtrasUpdateManyWithoutUserNestedInput
+  oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput
+  oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput
+  oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput
+  oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBridgeRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passkeys?: Prisma.PasskeyUncheckedUpdateManyWithoutUserNestedInput
+  userSettings?: Prisma.UserSettingsUncheckedUpdateOneWithoutUserNestedInput
+  people?: Prisma.PeopleUncheckedUpdateManyWithoutUserNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  interactions?: Prisma.InteractionUncheckedUpdateManyWithoutUserNestedInput
+  apikeys?: Prisma.ApikeyUncheckedUpdateManyWithoutUserNestedInput
+  chatSessions?: Prisma.ChatSessionUncheckedUpdateManyWithoutUserNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  linkedinEnrichQueue?: Prisma.LinkedinEnrichQueueUncheckedUpdateManyWithoutUserNestedInput
+  peopleMergeRecommendations?: Prisma.PeopleMergeRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  reminderDispatchLogs?: Prisma.ReminderDispatchLogUncheckedUpdateManyWithoutUserNestedInput
+  reminderSentOccurrences?: Prisma.ReminderSentOccurrenceUncheckedUpdateManyWithoutUserNestedInput
+  syncChangeLogs?: Prisma.SyncChangeLogUncheckedUpdateManyWithoutUserNestedInput
+  syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
+  syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
+  reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -1637,6 +2079,8 @@ export type UserCreateWithoutCarddavAddressBookInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasCreateNestedManyWithoutUserInput
@@ -1678,6 +2122,8 @@ export type UserUncheckedCreateWithoutCarddavAddressBookInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedManyWithoutUserInput
@@ -1735,6 +2181,8 @@ export type UserUpdateWithoutCarddavAddressBookInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUpdateManyWithoutUserNestedInput
@@ -1776,6 +2224,8 @@ export type UserUncheckedUpdateWithoutCarddavAddressBookInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateManyWithoutUserNestedInput
@@ -1817,6 +2267,8 @@ export type UserCreateWithoutCarddavCardsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasCreateNestedManyWithoutUserInput
@@ -1858,6 +2310,8 @@ export type UserUncheckedCreateWithoutCarddavCardsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedManyWithoutUserInput
@@ -1915,6 +2369,8 @@ export type UserUpdateWithoutCarddavCardsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUpdateManyWithoutUserNestedInput
@@ -1956,6 +2412,8 @@ export type UserUncheckedUpdateWithoutCarddavCardsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateManyWithoutUserNestedInput
@@ -1997,6 +2455,8 @@ export type UserCreateWithoutCarddavDevicesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasCreateNestedManyWithoutUserInput
@@ -2038,6 +2498,8 @@ export type UserUncheckedCreateWithoutCarddavDevicesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedCreateNestedManyWithoutUserInput
@@ -2095,6 +2557,8 @@ export type UserUpdateWithoutCarddavDevicesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUpdateManyWithoutUserNestedInput
@@ -2136,6 +2600,8 @@ export type UserUncheckedUpdateWithoutCarddavDevicesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   peopleVcardExtras?: Prisma.PeopleVcardExtrasUncheckedUpdateManyWithoutUserNestedInput
@@ -2177,6 +2643,8 @@ export type UserCreateWithoutPeopleVcardExtrasInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -2218,6 +2686,8 @@ export type UserUncheckedCreateWithoutPeopleVcardExtrasInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -2275,6 +2745,8 @@ export type UserUpdateWithoutPeopleVcardExtrasInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -2316,6 +2788,8 @@ export type UserUncheckedUpdateWithoutPeopleVcardExtrasInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -2356,6 +2830,8 @@ export type UserCreateWithoutGroupsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -2397,6 +2873,8 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -2454,6 +2932,8 @@ export type UserUpdateWithoutGroupsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -2495,6 +2975,8 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -2536,6 +3018,8 @@ export type UserCreateWithoutInteractionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -2577,6 +3061,8 @@ export type UserUncheckedCreateWithoutInteractionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -2634,6 +3120,8 @@ export type UserUpdateWithoutInteractionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -2675,6 +3163,8 @@ export type UserUncheckedUpdateWithoutInteractionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -2716,6 +3206,8 @@ export type UserCreateWithoutLinkedinEnrichQueueInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -2757,6 +3249,8 @@ export type UserUncheckedCreateWithoutLinkedinEnrichQueueInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -2814,6 +3308,8 @@ export type UserUpdateWithoutLinkedinEnrichQueueInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -2855,6 +3351,8 @@ export type UserUncheckedUpdateWithoutLinkedinEnrichQueueInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -2897,6 +3395,8 @@ export type UserCreateWithoutOauthClientsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -2938,6 +3438,8 @@ export type UserUncheckedCreateWithoutOauthClientsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -2995,6 +3497,8 @@ export type UserUpdateWithoutOauthClientsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -3036,6 +3540,8 @@ export type UserUncheckedUpdateWithoutOauthClientsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -3077,6 +3583,8 @@ export type UserCreateWithoutOauthRefreshTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -3118,6 +3626,8 @@ export type UserUncheckedCreateWithoutOauthRefreshTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -3175,6 +3685,8 @@ export type UserUpdateWithoutOauthRefreshTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -3216,6 +3728,8 @@ export type UserUncheckedUpdateWithoutOauthRefreshTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -3257,6 +3771,8 @@ export type UserCreateWithoutOauthAccessTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -3298,6 +3814,8 @@ export type UserUncheckedCreateWithoutOauthAccessTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -3355,6 +3873,8 @@ export type UserUpdateWithoutOauthAccessTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -3396,6 +3916,8 @@ export type UserUncheckedUpdateWithoutOauthAccessTokensInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -3437,6 +3959,8 @@ export type UserCreateWithoutOauthConsentsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -3478,6 +4002,8 @@ export type UserUncheckedCreateWithoutOauthConsentsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -3535,6 +4061,8 @@ export type UserUpdateWithoutOauthConsentsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -3576,6 +4104,8 @@ export type UserUncheckedUpdateWithoutOauthConsentsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -3616,6 +4146,8 @@ export type UserCreateWithoutPeopleInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -3657,6 +4189,8 @@ export type UserUncheckedCreateWithoutPeopleInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -3714,6 +4248,8 @@ export type UserUpdateWithoutPeopleInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -3755,6 +4291,8 @@ export type UserUncheckedUpdateWithoutPeopleInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -3796,6 +4334,8 @@ export type UserCreateWithoutPeopleMergeRecommendationsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -3837,6 +4377,8 @@ export type UserUncheckedCreateWithoutPeopleMergeRecommendationsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -3894,6 +4436,8 @@ export type UserUpdateWithoutPeopleMergeRecommendationsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -3935,6 +4479,8 @@ export type UserUncheckedUpdateWithoutPeopleMergeRecommendationsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -3976,6 +4522,8 @@ export type UserCreateWithoutApikeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -4017,6 +4565,8 @@ export type UserUncheckedCreateWithoutApikeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -4074,6 +4624,8 @@ export type UserUpdateWithoutApikeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -4115,6 +4667,8 @@ export type UserUncheckedUpdateWithoutApikeysInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -4156,6 +4710,8 @@ export type UserCreateWithoutChatSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -4197,6 +4753,8 @@ export type UserUncheckedCreateWithoutChatSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -4254,6 +4812,8 @@ export type UserUpdateWithoutChatSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -4295,6 +4855,8 @@ export type UserUncheckedUpdateWithoutChatSessionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -4336,6 +4898,8 @@ export type UserCreateWithoutSubscriptionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -4377,6 +4941,8 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -4434,6 +5000,8 @@ export type UserUpdateWithoutSubscriptionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -4475,6 +5043,8 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -4516,6 +5086,8 @@ export type UserCreateWithoutReminderSentOccurrencesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -4557,6 +5129,8 @@ export type UserUncheckedCreateWithoutReminderSentOccurrencesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -4614,6 +5188,8 @@ export type UserUpdateWithoutReminderSentOccurrencesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -4655,6 +5231,8 @@ export type UserUncheckedUpdateWithoutReminderSentOccurrencesInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -4696,6 +5274,8 @@ export type UserCreateWithoutReminderDispatchLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -4737,6 +5317,8 @@ export type UserUncheckedCreateWithoutReminderDispatchLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -4794,6 +5376,8 @@ export type UserUpdateWithoutReminderDispatchLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -4835,6 +5419,8 @@ export type UserUncheckedUpdateWithoutReminderDispatchLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -4876,6 +5462,8 @@ export type UserCreateWithoutSyncChangeLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -4917,6 +5505,8 @@ export type UserUncheckedCreateWithoutSyncChangeLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -4974,6 +5564,8 @@ export type UserUpdateWithoutSyncChangeLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -5015,6 +5607,8 @@ export type UserUncheckedUpdateWithoutSyncChangeLogsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -5056,6 +5650,8 @@ export type UserCreateWithoutSyncMutationReceiptsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -5097,6 +5693,8 @@ export type UserUncheckedCreateWithoutSyncMutationReceiptsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -5154,6 +5752,8 @@ export type UserUpdateWithoutSyncMutationReceiptsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -5195,6 +5795,8 @@ export type UserUncheckedUpdateWithoutSyncMutationReceiptsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -5236,6 +5838,8 @@ export type UserCreateWithoutIdempotencyKeysInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -5277,6 +5881,8 @@ export type UserUncheckedCreateWithoutIdempotencyKeysInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -5334,6 +5940,8 @@ export type UserUpdateWithoutIdempotencyKeysInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -5375,6 +5983,8 @@ export type UserUncheckedUpdateWithoutIdempotencyKeysInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -5416,6 +6026,8 @@ export type UserCreateWithoutSyncUserSequenceInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -5457,6 +6069,8 @@ export type UserUncheckedCreateWithoutSyncUserSequenceInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -5514,6 +6128,8 @@ export type UserUpdateWithoutSyncUserSequenceInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -5555,6 +6171,8 @@ export type UserUncheckedUpdateWithoutSyncUserSequenceInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -5596,6 +6214,8 @@ export type UserCreateWithoutReviewerAccessInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -5637,6 +6257,8 @@ export type UserUncheckedCreateWithoutReviewerAccessInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedCreateNestedManyWithoutUserInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -5694,6 +6316,8 @@ export type UserUpdateWithoutReviewerAccessInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -5735,6 +6359,8 @@ export type UserUncheckedUpdateWithoutReviewerAccessInput = {
   syncMutationReceipts?: Prisma.SyncMutationReceiptUncheckedUpdateManyWithoutUserNestedInput
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -5776,6 +6402,8 @@ export type UserCreateWithoutUserSettingsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -5817,6 +6445,8 @@ export type UserUncheckedCreateWithoutUserSettingsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -5874,6 +6504,8 @@ export type UserUpdateWithoutUserSettingsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -5915,6 +6547,8 @@ export type UserUncheckedUpdateWithoutUserSettingsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -5956,6 +6590,8 @@ export type UserCreateWithoutTagsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceCreateNestedManyWithoutUserInput
@@ -5997,6 +6633,8 @@ export type UserUncheckedCreateWithoutTagsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedCreateNestedManyWithoutUserInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedCreateNestedOneWithoutUserInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedCreateNestedOneWithoutUserInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedCreateNestedManyWithoutUserInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedCreateNestedManyWithoutUserInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedCreateNestedOneWithoutUserInput
   carddavCards?: Prisma.CarddavCardUncheckedCreateNestedManyWithoutUserInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedCreateNestedManyWithoutUserInput
@@ -6054,6 +6692,8 @@ export type UserUpdateWithoutTagsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUpdateManyWithoutUserNestedInput
@@ -6095,6 +6735,8 @@ export type UserUncheckedUpdateWithoutTagsInput = {
   idempotencyKeys?: Prisma.IdempotencyKeyUncheckedUpdateManyWithoutUserNestedInput
   syncUserSequence?: Prisma.SyncUserSequenceUncheckedUpdateOneWithoutUserNestedInput
   reviewerAccess?: Prisma.ReviewerAccessUncheckedUpdateOneWithoutUserNestedInput
+  bridgeDevices?: Prisma.BridgeDeviceUncheckedUpdateManyWithoutUserNestedInput
+  bridgeRuns?: Prisma.BridgeRunUncheckedUpdateManyWithoutUserNestedInput
   carddavAddressBook?: Prisma.CarddavAddressBookUncheckedUpdateOneWithoutUserNestedInput
   carddavCards?: Prisma.CarddavCardUncheckedUpdateManyWithoutUserNestedInput
   carddavDevices?: Prisma.CarddavDeviceUncheckedUpdateManyWithoutUserNestedInput
@@ -6128,6 +6770,8 @@ export type UserCountOutputType = {
   syncChangeLogs: number
   syncMutationReceipts: number
   idempotencyKeys: number
+  bridgeDevices: number
+  bridgeRuns: number
   carddavCards: number
   carddavDevices: number
   peopleVcardExtras: number
@@ -6155,6 +6799,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   syncChangeLogs?: boolean | UserCountOutputTypeCountSyncChangeLogsArgs
   syncMutationReceipts?: boolean | UserCountOutputTypeCountSyncMutationReceiptsArgs
   idempotencyKeys?: boolean | UserCountOutputTypeCountIdempotencyKeysArgs
+  bridgeDevices?: boolean | UserCountOutputTypeCountBridgeDevicesArgs
+  bridgeRuns?: boolean | UserCountOutputTypeCountBridgeRunsArgs
   carddavCards?: boolean | UserCountOutputTypeCountCarddavCardsArgs
   carddavDevices?: boolean | UserCountOutputTypeCountCarddavDevicesArgs
   peopleVcardExtras?: boolean | UserCountOutputTypeCountPeopleVcardExtrasArgs
@@ -6296,6 +6942,20 @@ export type UserCountOutputTypeCountIdempotencyKeysArgs<ExtArgs extends runtime.
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountBridgeDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BridgeDeviceWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBridgeRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BridgeRunWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountCarddavCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CarddavCardWhereInput
 }
@@ -6375,6 +7035,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   idempotencyKeys?: boolean | Prisma.User$idempotencyKeysArgs<ExtArgs>
   syncUserSequence?: boolean | Prisma.User$syncUserSequenceArgs<ExtArgs>
   reviewerAccess?: boolean | Prisma.User$reviewerAccessArgs<ExtArgs>
+  bridgeDevices?: boolean | Prisma.User$bridgeDevicesArgs<ExtArgs>
+  bridgeRuns?: boolean | Prisma.User$bridgeRunsArgs<ExtArgs>
   carddavAddressBook?: boolean | Prisma.User$carddavAddressBookArgs<ExtArgs>
   carddavCards?: boolean | Prisma.User$carddavCardsArgs<ExtArgs>
   carddavDevices?: boolean | Prisma.User$carddavDevicesArgs<ExtArgs>
@@ -6450,6 +7112,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   idempotencyKeys?: boolean | Prisma.User$idempotencyKeysArgs<ExtArgs>
   syncUserSequence?: boolean | Prisma.User$syncUserSequenceArgs<ExtArgs>
   reviewerAccess?: boolean | Prisma.User$reviewerAccessArgs<ExtArgs>
+  bridgeDevices?: boolean | Prisma.User$bridgeDevicesArgs<ExtArgs>
+  bridgeRuns?: boolean | Prisma.User$bridgeRunsArgs<ExtArgs>
   carddavAddressBook?: boolean | Prisma.User$carddavAddressBookArgs<ExtArgs>
   carddavCards?: boolean | Prisma.User$carddavCardsArgs<ExtArgs>
   carddavDevices?: boolean | Prisma.User$carddavDevicesArgs<ExtArgs>
@@ -6486,6 +7150,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     idempotencyKeys: Prisma.$IdempotencyKeyPayload<ExtArgs>[]
     syncUserSequence: Prisma.$SyncUserSequencePayload<ExtArgs> | null
     reviewerAccess: Prisma.$ReviewerAccessPayload<ExtArgs> | null
+    bridgeDevices: Prisma.$BridgeDevicePayload<ExtArgs>[]
+    bridgeRuns: Prisma.$BridgeRunPayload<ExtArgs>[]
     carddavAddressBook: Prisma.$CarddavAddressBookPayload<ExtArgs> | null
     carddavCards: Prisma.$CarddavCardPayload<ExtArgs>[]
     carddavDevices: Prisma.$CarddavDevicePayload<ExtArgs>[]
@@ -6921,6 +7587,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   idempotencyKeys<T extends Prisma.User$idempotencyKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$idempotencyKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   syncUserSequence<T extends Prisma.User$syncUserSequenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncUserSequenceArgs<ExtArgs>>): Prisma.Prisma__SyncUserSequenceClient<runtime.Types.Result.GetResult<Prisma.$SyncUserSequencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reviewerAccess<T extends Prisma.User$reviewerAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewerAccessArgs<ExtArgs>>): Prisma.Prisma__ReviewerAccessClient<runtime.Types.Result.GetResult<Prisma.$ReviewerAccessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bridgeDevices<T extends Prisma.User$bridgeDevicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bridgeDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BridgeDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bridgeRuns<T extends Prisma.User$bridgeRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bridgeRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BridgeRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   carddavAddressBook<T extends Prisma.User$carddavAddressBookArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$carddavAddressBookArgs<ExtArgs>>): Prisma.Prisma__CarddavAddressBookClient<runtime.Types.Result.GetResult<Prisma.$CarddavAddressBookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   carddavCards<T extends Prisma.User$carddavCardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$carddavCardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarddavCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   carddavDevices<T extends Prisma.User$carddavDevicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$carddavDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarddavDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7824,6 +8492,54 @@ export type User$reviewerAccessArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.ReviewerAccessInclude<ExtArgs> | null
   where?: Prisma.ReviewerAccessWhereInput
+}
+
+/**
+ * User.bridgeDevices
+ */
+export type User$bridgeDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BridgeDevice
+   */
+  select?: Prisma.BridgeDeviceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BridgeDevice
+   */
+  omit?: Prisma.BridgeDeviceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BridgeDeviceInclude<ExtArgs> | null
+  where?: Prisma.BridgeDeviceWhereInput
+  orderBy?: Prisma.BridgeDeviceOrderByWithRelationInput | Prisma.BridgeDeviceOrderByWithRelationInput[]
+  cursor?: Prisma.BridgeDeviceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BridgeDeviceScalarFieldEnum | Prisma.BridgeDeviceScalarFieldEnum[]
+}
+
+/**
+ * User.bridgeRuns
+ */
+export type User$bridgeRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BridgeRun
+   */
+  select?: Prisma.BridgeRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BridgeRun
+   */
+  omit?: Prisma.BridgeRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BridgeRunInclude<ExtArgs> | null
+  where?: Prisma.BridgeRunWhereInput
+  orderBy?: Prisma.BridgeRunOrderByWithRelationInput | Prisma.BridgeRunOrderByWithRelationInput[]
+  cursor?: Prisma.BridgeRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BridgeRunScalarFieldEnum | Prisma.BridgeRunScalarFieldEnum[]
 }
 
 /**

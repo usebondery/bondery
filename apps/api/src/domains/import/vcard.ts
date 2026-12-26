@@ -10,6 +10,7 @@ import {
   setContactHasAvatarSynced,
   uploadContactAvatarFile,
 } from "../../lib/contacts/avatar-storage.js";
+import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
 import { decodeDataUri } from "../../lib/import/decode-data-uri.js";
 import {
   assignContactsToDefaultImportGroup,
@@ -46,7 +47,7 @@ const SOCIAL_FIELDS = [
 function buildSocialRows(userId: string, pairs: ContactPersonPair[]) {
   return pairs.flatMap(({ contact, personId }) =>
     SOCIAL_FIELDS.flatMap((platform) => {
-      const handle = contact[platform];
+      const handle = canonicalHandleForPlatform(platform, contact[platform]);
       return handle ? [{ handle, personId, platform, userId }] : [];
     }),
   );

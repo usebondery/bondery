@@ -188,4 +188,11 @@ describe("buildDevicePatch", () => {
     assert.deepEqual(patch, {});
     assert.equal(dates, undefined);
   });
+
+  it("stores a mixed-case LinkedIn profile as the canonical handle", () => {
+    const { patch } = patchFor(["websitesAndSocials"], {
+      socials: [{ handle: "https://www.linkedin.com/in/Ada-Lovelace", platform: "linkedin" }],
+    });
+    assert.equal(patch.linkedin, "ada-lovelace");
+  });
 });

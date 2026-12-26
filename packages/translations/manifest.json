@@ -16,6 +16,10 @@
       "path": "platform/web/AppNavigation.json",
       "platforms": ["web"]
     },
+    "Bridge": {
+      "path": "platform/bridge/Bridge.json",
+      "platforms": ["bridge"]
+    },
     "ChatPage": {
       "path": "features/pages/ChatPage.json",
       "platforms": ["web"]
@@ -138,7 +142,7 @@
     },
     "Languages": {
       "path": "features/sections/Languages.json",
-      "platforms": ["web", "mobile", "website"]
+      "platforms": ["web", "mobile", "website", "bridge"]
     },
     "LinkedInData": {
       "path": "features/sections/LinkedInData.json",
@@ -329,6 +333,7 @@
     }
   },
   "preload": {
+    "bridge.shell": ["common", "validation", "glossary", "Bridge", "Languages"],
     "extension.shell": [
       "common",
       "validation",

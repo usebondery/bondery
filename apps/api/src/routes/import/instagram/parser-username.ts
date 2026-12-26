@@ -2,8 +2,8 @@ import {
   COMMON_BRAND_NAME_TOKEN_SET as COMMON_BRANDS_NAME_TOKENS,
   COMMON_PERSON_NAME_TOKEN_SET as COMMON_NAME_TOKENS,
 } from "@bondery/helpers/name";
+import { canonicalSocialHandle } from "@bondery/helpers/socials";
 
-const LEADING_AT_PATTERN = /^@+/u;
 const REPEATED_CHAR_PATTERN = /^(?<group1>.)\1+$/u;
 const HTTP_PROTOCOL_PATTERN = /^https?:\/\//iu;
 const DOT_UNDERSCORE_SEPARATOR_PATTERN = /[._]+/u;
@@ -131,7 +131,7 @@ function hasLikelyBrandSignal(normalizedUsername: string): boolean {
 }
 
 export function normalizeHandle(rawHandle: string): string {
-  return rawHandle.trim().replace(LEADING_AT_PATTERN, "").toLowerCase();
+  return canonicalSocialHandle("instagram", rawHandle) ?? "";
 }
 
 export function normalizeUsernameFromHref(href: string): string | null {

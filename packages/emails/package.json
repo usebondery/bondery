@@ -265,7 +265,8 @@
     "check:types": "tsc --noEmit",
     "compile": "node ../../scripts/pkg/build-package.mjs @bondery/emails -- tsc",
     "preview": "email dev --dir ./src/templates --port 26639",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts",
+    "dev": "tsc --watch --preserveWatchOutput"
   },
   "type": "module",
   "types": "./src/index.ts",

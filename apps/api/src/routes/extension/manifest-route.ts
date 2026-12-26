@@ -10,6 +10,7 @@ import { extensionManifestSchema } from "./schemas.js";
 const require = createRequire(import.meta.url);
 const { version: packageVersion } = require("../../../package.json") as { version: string };
 
+/** Public Chrome extension discovery. Not a health probe. */
 export function registerManifestRoute(fastify: AppFastifyInstance): void {
   fastify.get(
     "/manifest",

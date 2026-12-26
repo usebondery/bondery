@@ -1,0 +1,271 @@
+{
+  "Common": {
+    "Failed": "Nu a funcționat. Încearcă din nou."
+  },
+  "Connect": {
+    "Cancel": "Anula",
+    "Continue": "Continua către LinkedIn",
+    "ElsewhereBody": "LinkedIn se sincronizează deja pe {computer}.",
+    "ElsewhereHere": "Conectează și aici",
+    "Expect": "LinkedIn îți poate trimite un e-mail despre o autentificare nouă. Acela este Bondery Bridge.",
+    "Failed": "Conectarea la LinkedIn nu s-a realizat. Încearcă din nou când vrei.",
+    "Lead": "Bondery Bridge găsește persoanele cu care tocmai te-ai conectat și le adaugă în Bondery.",
+    "NeverMessages": "Citirea mesajelor sau a fluxului tău.",
+    "NeverPassword": "Păstrarea parolei tale de LinkedIn.",
+    "NeverPost": "Publicarea, aprecierea sau trimiterea de invitații.",
+    "NeverTitle": "Ce nu face niciodată Bondery Bridge",
+    "NotNow": "Nu acum",
+    "PaceBody": "O dată pe zi, cel mult 25 de profiluri, într-un ritm uman.",
+    "ReadsList": "Lista ta de contacte, ca să vadă pe cele noi.",
+    "ReadsProfile": "Profilurile noilor contacte și ale persoanelor deja înregistrate în Bondery cu un link către LinkedIn: locul de muncă, studiile, locația și fotografia.",
+    "ReadsTitle": "Ce citește",
+    "Risk": "Regulile LinkedIn nu permit instrumente automate. Ținem Bondery Bridge lent, iar el se oprește la primul avertisment de la LinkedIn. Chiar și așa, LinkedIn îți poate limita contul.",
+    "SetPassword": "Seta o parolă LinkedIn",
+    "ShowWindow": "Afișa fereastra LinkedIn",
+    "SignInNote": "Autentifică-te cu e-mailul și parola de LinkedIn. Autentificarea cu Google și Apple nu funcționează în această fereastră.",
+    "Title": "Conectare la LinkedIn",
+    "Waiting": "Autentifică-te pe LinkedIn în cealaltă fereastră. Dacă LinkedIn cere un cod, introdu-l acolo.",
+    "WindowTitle": "Conectează-te la LinkedIn – Bondery Bridge",
+    "WrongBody": "Te-ai autentificat ca {newName}. Bondery Bridge avea conexiunea cu {oldName}.",
+    "WrongHelp": "Dacă schimbi, se adaugă doar contactele pe care {newName} le face de acum înainte.",
+    "WrongStay": "Autentifica ca {oldName}",
+    "WrongSwitch": "Schimba la {newName}",
+    "WrongTitle": "Alt cont LinkedIn"
+  },
+  "Done": {
+    "Attention": "Anunță-mă când ceva are nevoie de atenție",
+    "Body": "Conexiune activă pentru {name}. De acum, persoanele cu care te conectezi pe LinkedIn apar în Bondery a doua zi.",
+    "Done": "Termina",
+    "ImportBody": "Importă-i o singură dată dintr-un export LinkedIn.",
+    "ImportLink": "Importa contactele existente",
+    "MacHint": "Bondery Bridge stă în bara de meniu, în partea de sus a ecranului.",
+    "Title": "Totul e gata",
+    "WindowsHint": "Bondery Bridge stă în zona de notificări. Apasă pe ^ lângă ceas, apoi trage pictograma pe bara de activități."
+  },
+  "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge îți va spune aici când ceva are nevoie de atenție.",
+      "Title": "Notificările sunt pornite"
+    },
+    "CheckIn": {
+      "Body": "LinkedIn trebuie să te vadă cam o dată pe lună. Durează câteva secunde.",
+      "Title": "Deschide LinkedIn o dată"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge nu poate adăuga contacte noi până nu faci asta.",
+      "Title": "Autentifică-te din nou pe LinkedIn"
+    },
+    "PeopleAdded": {
+      "BodyCount": "De pe LinkedIn.",
+      "BodyMore": "{first}, {second} și încă {count} de pe LinkedIn.",
+      "BodyOne": "{name} de pe LinkedIn.",
+      "BodyTwo": "{first} și {second} de pe LinkedIn.",
+      "Title": "Persoane noi în Bondery: {count}"
+    },
+    "Restricted": {
+      "Body": "LinkedIn a arătat un avertisment pe contul tău. Verifică LinkedIn, apoi reconectează-l.",
+      "Title": "Bondery Bridge a oprit sincronizarea LinkedIn"
+    },
+    "SignedOut": {
+      "Body": "Autentifică-te din nou ca să continui să adaugi contacte LinkedIn.",
+      "Title": "Sesiunea Bondery Bridge s-a închis"
+    },
+    "StillRunning": {
+      "Body": "Apasă pe pictograma lui de lângă ceas ca să îl deschizi sau să îl închizi.",
+      "Title": "Bondery Bridge funcționează în continuare"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge încearcă din nou peste câteva zile. Nu trebuie să faci nimic.",
+      "Title": "LinkedIn încetinește lucrurile"
+    },
+    "UpdateRequired": {
+      "Body": "Această versiune nu mai funcționează cu {host}.",
+      "Title": "Actualizează Bondery Bridge ca să continui sincronizarea"
+    },
+    "Watchdog": {
+      "Body": "Deschide-l ca să vezi de ce.",
+      "Title": "Bondery Bridge nu s-a sincronizat de {weekday}"
+    }
+  },
+  "Preferences": {
+    "Dark": "Întunecat",
+    "Language": "Limbă",
+    "LanguageSearch": "Caută limbă…",
+    "Light": "Deschis",
+    "System": "Sistem",
+    "Theme": "Temă",
+    "Title": "Preferințe"
+  },
+  "Settings": {
+    "Account": {
+      "AccountSettings": "Setări cont",
+      "DifferentServer": "Folosi alt server",
+      "ServerLabel": "Adresa serverului",
+      "SignOut": "Deconecta"
+    },
+    "Advanced": {
+      "DataTitle": "Date de pe acest computer",
+      "Export": "Exporta diagnosticul",
+      "ExportAction": "Exporta",
+      "ExportDone": "Diagnostic salvat.",
+      "ExportFailed": "Bondery Bridge nu a putut salva fișierul de diagnostic.",
+      "ExportHelp": "Fișierul conține detalii de depanare pentru asistență. Nu are secrete de autentificare.",
+      "Remove": "Elimină toate datele",
+      "RemoveHelp": "Te deconectează, deconectează LinkedIn și șterge tot ce a fost salvat aici.",
+      "SupportTitle": "Asistență",
+      "Uninstall": "Dezinstalează Bondery Bridge",
+      "UninstallHelp": "Șterge toate datele și mută aplicația în Coșul de gunoi."
+    },
+    "Confirm": {
+      "Cancel": "Anula",
+      "DisconnectAction": "Deconecta",
+      "DisconnectBody": "Bondery Bridge nu mai adaugă contacte și se deconectează de la LinkedIn pe acest computer. Persoanele deja adăugate rămân în Bondery.",
+      "DisconnectTitle": "Deconecta LinkedIn?",
+      "RemoveAction": "Elimină și ieși",
+      "RemoveBody": "Aceasta te deconectează, deconectează LinkedIn, șterge tot ce a salvat Bondery Bridge pe acest computer și iese. Persoanele deja adăugate rămân în Bondery.",
+      "RemoveTitle": "Elimini toate datele Bondery Bridge?",
+      "ServerAction": "Deconecta și continua",
+      "ServerBody": "Pentru un alt server, Bondery Bridge te deconectează mai întâi. LinkedIn rămâne conectat.",
+      "SignOutAction": "Deconecta",
+      "SignOutBody": "Sincronizarea se oprește până te autentifici din nou. LinkedIn rămâne conectat.",
+      "SignOutTitle": "Deconectare din Bondery?",
+      "UninstallAction": "Dezinstalează",
+      "UninstallBody": "Aceasta te deconectează din Bondery, deconectează LinkedIn pe acest computer și șterge tot ce a salvat Bondery Bridge aici. Persoanele pe care le-a adăugat deja rămân în Bondery.",
+      "UninstallTitle": "Dezinstalezi Bondery Bridge?"
+    },
+    "General": {
+      "Attention": "Anunță-mă când ceva are nevoie de atenție",
+      "AttentionHelp": "Când trebuie să te autentifici, să actualizezi sau să verifici LinkedIn.",
+      "NeedsMove": "Pornirea la autentificare și actualizările pot să nu funcționeze cât timp Bondery Bridge nu este în Applications.",
+      "NeedsMoveHelp": "Închide Bondery Bridge, trage-l în dosarul Applications și deschide-l de acolo.",
+      "NotificationsHelp": "Nu vezi notificările?",
+      "NotificationsHelpBody": "Verifică dacă computerul tău le permite.",
+      "NotificationsTitle": "Notificări",
+      "OpenNotificationSettings": "Deschide setările de notificări",
+      "PeopleAdded": "Anunță-mă când se adaugă persoane noi",
+      "PeopleAddedHelp": "După ce o sincronizare adaugă pe cineva în Bondery.",
+      "StartAtLogin": "Pornire automată",
+      "StartAtLoginHelp": "Se pornește în fundal la autentificare. Nu se deschide nicio fereastră.",
+      "StartupTitle": "Pornire",
+      "SyncPace": "O dată pe zi, aplicația adaugă noi conexiuni și completează detaliile pentru persoanele care se află deja în Bondery. Cel mult 25 de profiluri, peste noapte sau când computerul se activează."
+    },
+    "LoadFailed": "Bondery Bridge nu a putut citi setările.",
+    "Sync": {
+      "AccountHelp": "Cont LinkedIn pe acest computer",
+      "ConnectedNotice": "LinkedIn este conectat. Nu trebuie să faci nimic altceva.",
+      "DailyTitle": "Sincronizare zilnică",
+      "Disconnect": "Deconecta",
+      "LinkedIn": "LinkedIn",
+      "Pause": "Suspenda sincronizarea",
+      "PauseHelp": "Bondery Bridge nu se atinge de LinkedIn până nu dezactivezi opțiunea asta.",
+      "StartsOnItsOwn": "Următoarea sincronizare va începe automat.",
+      "SyncNow": "Sincroniza acum"
+    },
+    "Tabs": {
+      "Account": "Cont",
+      "Sync": "Sincronizare"
+    },
+    "Title": "Setări",
+    "Version": "Versiunea {version}"
+  },
+  "Tray": {
+    "CheckIn": "Deschide LinkedIn o dată…",
+    "ConnectLinkedIn": "Conecta LinkedIn…",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Acțiune necesară",
+      "none": "La zi",
+      "paused": "În pauză",
+      "stopped": "Oprit",
+      "syncing": "Sincronizare",
+      "waiting": "În așteptare"
+    },
+    "NextSync": "Următoarea sincronizare: {time}",
+    "NotSignedIn": "Fără autentificare",
+    "OpenBondery": "Deschide Bondery",
+    "Pause": "Suspenda sincronizarea",
+    "Quit": "Închide Bondery Bridge",
+    "Reconnect": "Reconecta LinkedIn…",
+    "RestartToUpdate": "Reporni pentru actualizare la {version}",
+    "Resume": "Relua sincronizarea",
+    "Settings": "Setări…",
+    "SignIn": "Autentifica în Bondery…",
+    "SignInLinkedIn": "Autentifica din nou pe LinkedIn…",
+    "Status": {
+      "auth_required": "LinkedIn: autentificare necesară",
+      "check_in": "LinkedIn: deschide o dată ca să continui sincronizarea",
+      "linkedin_not_connected": "LinkedIn nu este conectat",
+      "offline": "Se așteaptă internetul",
+      "ok": "LinkedIn: sincronizat {time} · {count} adăugate",
+      "paused": "LinkedIn: în pauză",
+      "restricted": "LinkedIn: oprit după un avertisment",
+      "server_unreachable": "Nu se poate ajunge la {host}",
+      "signed_out": "Fără autentificare",
+      "synced_elsewhere": "LinkedIn: sincronizat pe {computer} {time}",
+      "syncing": "LinkedIn: se sincronizează…",
+      "throttled": "LinkedIn: încetinit, următoarea încercare: {day}",
+      "unsupported_server": "Serverul tău nu poate sincroniza încă",
+      "update_required": "Actualizare necesară ca să continui sincronizarea",
+      "watching": "LinkedIn: urmărește contacte noi"
+    },
+    "SyncNow": "Sincroniza acum",
+    "UpdateNow": "Actualiza acum",
+    "WhenDate": "{date} la {time}",
+    "WhenToday": "azi la {time}"
+  },
+  "Weekday": {
+    "Fri": "vineri",
+    "Mon": "luni",
+    "Sat": "sâmbătă",
+    "Sun": "duminică",
+    "Thu": "joi",
+    "Tue": "marți",
+    "Wed": "miercuri"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} are nevoie de un Bondery Bridge mai nou.",
+    "Back": "Înapoi",
+    "Body": "Bondery Bridge adaugă în Bondery persoanele cu care te conectezi pe LinkedIn. Rulează pe acest computer, o dată pe zi.",
+    "Browser": "Bondery Bridge nu a putut deschide browserul.",
+    "Cancel": "Anula",
+    "Checking": "Se verifică {host}…",
+    "Continue": "Continua",
+    "Copied": "Link copiat. Lipește-l în browser.",
+    "CopyLink": "Copia linkul de autentificare",
+    "Denied": "Ai anulat autentificarea în browser.",
+    "ExchangeFailed": "Autentificarea nu s-a încheiat. Încearcă din nou.",
+    "Http": "Introdu o adresă care începe cu https://.",
+    "InProgress": "Bondery Bridge încă termină autentificarea.",
+    "MoveContinue": "Continuă fără mutare",
+    "MoveOpen": "Închide și deschide dosarul Applications",
+    "MoveStepDrag": "Trage Bondery Bridge în dosarul Applications.",
+    "MoveStepOpen": "Deschide-l de acolo.",
+    "MoveStepQuit": "Închide Bondery Bridge.",
+    "MoveTitle": "Mută Bondery Bridge în Applications",
+    "MoveWhy": "Bondery Bridge trebuie să stea în dosarul Applications ca să poată porni la autentificare și să se actualizeze singur.",
+    "NotBondery": "{host} nu este un server Bondery. Introdu adresa cu care deschizi Bondery în browser.",
+    "OpenBrowser": "Deschide browserul din nou",
+    "ServerHelp": "Adresa cu care deschizi Bondery în browser.",
+    "ServerLabel": "Adresa serverului",
+    "ServerMissing": "Lipsește adresa serverului.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} rulează un Bondery mai vechi, care nu poate sincroniza. Roagă persoana care îl administrează să actualizeze Bondery.",
+    "SignIn": "Autentifica în Bondery",
+    "Timeout": "Autentificarea a durat prea mult. Încearcă din nou.",
+    "Title": "Bine ai venit la Bondery Bridge",
+    "Tls": "Bondery Bridge nu poate confirma securitatea pentru {host}, așa că nu se conectează. Roagă persoana care administrează serverul să repare certificatul.",
+    "TryAgain": "Reîncerca",
+    "Unreachable": "Nu se poate ajunge la {host}. Verifică adresa și conexiunea la internet.",
+    "UnreachableDefault": "Nu se poate stabili conexiunea cu Bondery. Verifică conexiunea la internet, apoi încearcă din nou.",
+    "UpdateBridge": "Actualiza Bondery Bridge",
+    "UseOwnServer": "Folosește propriul server",
+    "WaitingBody": "Conectează-te acolo, apoi revino aici.",
+    "WaitingTitle": "Termină autentificarea în browser"
+  },
+  "Window": {
+    "Close": "Închide",
+    "Maximize": "Maximiza",
+    "Minimize": "Minimiza",
+    "Restore": "Restabili"
+  }
+}

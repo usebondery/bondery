@@ -120,7 +120,7 @@ describe("analyzeSocialFieldInput", () => {
     });
 
     assert.deepEqual(result, {
-      action: { action: "save", value: "https://instagram.com/janedoe" },
+      action: { action: "noop" },
       outcome: "commit",
     });
   });

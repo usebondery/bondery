@@ -6,6 +6,29 @@ last_updated: 2026-12-26
 
 ## [Unreleased]
 
+### ✨ Added
+
+- Bondery Bridge: A tray app for Mac and Windows adds people you recently connected with on LinkedIn to Bondery once a day.
+- Bondery Bridge: The daily run also fills in people already in Bondery who have a LinkedIn link and no LinkedIn details yet, at most 25 profiles per run. For name, headline, location, timezone, and photo it fills only empty fields and never replaces what you wrote. Work history, education, and the LinkedIn bio are refreshed from LinkedIn.
+- Bondery Bridge: One window with a sidebar for Sync and Settings, with your LinkedIn and account photos. Closing the window keeps the app in the tray. The tray menu shows the state and the next step, and on Windows the taskbar button shows a status badge.
+- Bondery Bridge: Setup has two ways in: sign in to Bondery, or use your own server. Until you sign in, the app uses the language and theme of your computer. Sync and Settings open once you are signed in. In Settings you can choose another language or theme.
+- Webapp: Settings → Data management → Sync lists the computers that run Bondery Bridge. You can rename one, open its history, or sign it out.
+- Self-hosting: After you upgrade, Bondery Bridge finds your server through `/.well-known/bondery`. No extra environment variable is needed.
+
+### 🐛 Fixed
+
+- Contacts: The same LinkedIn, Instagram, or Facebook profile is no longer saved as two contacts. Facebook `profile.php` links now open the profile.
+- Chrome extension: Saving an Instagram profile after moving between profiles saves the profile on screen, not the one you opened first.
+- Mobile: Contacts imported from LinkedIn, and contacts you enrich from LinkedIn, now appear on your phone without a full resync.
+
+### 🔄 Changed
+
+- Bondery Bridge: On a Mac, if you open the app from the disk image or Downloads, it asks you to drag it to Applications first. The Done screen and Settings use a switch for attention notices, send one test notice when you turn that on, and no longer claim that notifications are off when the system has not said so.
+- Chrome extension: Saving or enriching a LinkedIn contact sends 1 to 3 requests to LinkedIn instead of up to 13, and reports which profile sections it could not read.
+- Contributors: The Bondery Bridge desktop app lives in `apps/bridge` (Tauri). CI builds unsigned macOS and Windows installers, and `check:changed` runs the Rust checks when its code changes.
+- Contributors: LinkedIn and Instagram scraping lives in the new `@bondery/connectors` package, so the extension and the desktop app share one implementation.
+- Bondery Bridge: The tray icon keeps the Bondery logo and adds a corner badge for the current state. Hover the icon to read that state.
+
 ### 🔒 Security
 
 - Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
@@ -13,6 +36,7 @@ last_updated: 2026-12-26
 
 ### 🤖 CI
 
+- Contributors: a pull request that touches Bondery Bridge fails when a Rust package has a known vulnerability, was withdrawn, or has a licence that is not on the list. CodeQL and Dependabot cover the Rust code too.
 - Contributors: nothing of a production release goes live before its approval. Before, Dokploy deployed changes to storage, database and proxy settings as soon as the `release` branch moved, and a retry of one component skipped the approval. A release that is not approved also stays a draft on GitHub. See `/docs/contributing/dokploy`.
 - Contributors: beta and the website deploy only when CI starts the deploy, the same way as production. Before, Dokploy applied a changed compose file as soon as `main` or `release` moved.
 - Contributors: GitHub Actions now pin every third-party action in `.github/workflows/actions.lock`. Workflow files keep version tags. CI fails a pull request when the lockfile is incomplete.

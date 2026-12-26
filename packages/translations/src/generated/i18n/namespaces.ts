@@ -105,6 +105,10 @@ export const namespacesByPlatform = {
     "glossary",
     "validation"
   ],
+  "bridge": [
+    "Bridge",
+    "Languages"
+  ],
   "website": [
     "Languages",
     "WebsiteBlog",
@@ -121,5 +125,6 @@ export const namespacesByPlatform = {
 export type WebNamespace = (typeof namespacesByPlatform.web)[number];
 export type MobileNamespace = (typeof namespacesByPlatform.mobile)[number];
 export type ExtensionNamespace = (typeof namespacesByPlatform.extension)[number];
+export type BridgeNamespace = (typeof namespacesByPlatform.bridge)[number];
 export type WebsiteNamespace = (typeof namespacesByPlatform.website)[number];
 export type Platform = keyof typeof namespacesByPlatform;

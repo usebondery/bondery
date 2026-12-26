@@ -118,6 +118,19 @@ When `apps/api/src/services/notifications/**` or `apps/api/src/lib/notifications
 
 Not in CI today — run locally when mobile changes.
 
+## `apps/bridge` (`@bondery/bridge`)
+
+| Trigger            | Commands                                                                         |
+| ------------------ | -------------------------------------------------------------------------------- |
+| UI TypeScript      | `pnpm --filter @bondery/bridge typecheck`, `pnpm --filter @bondery/bridge build` |
+| `src-tauri`        | `cargo fmt --check`, `cargo test -p bridge-core` (cwd `apps/bridge/src-tauri`)   |
+| Bridge JSON Schema | `pnpm run check:bridge-schemas`                                                  |
+| Bridge tray PNGs   | `pnpm run check:bridge-tray-icons`                                               |
+| WebKitGTK present  | `cargo clippy --workspace --all-targets --all-features -- -D warnings`           |
+| WebKitGTK missing  | `cargo clippy -p bridge-core --all-targets --all-features -- -D warnings`        |
+
+Silence a Bridge Rust lint with `#[expect(clippy::name, reason = "...")]` on the smallest item. Do not use `#[allow(...)]`. Line and complexity thresholds live in `apps/bridge/src-tauri/clippy.toml`.
+
 ## `apps/chrome-extension` (`chrome-extension`)
 
 | Trigger                        | Commands                                                |

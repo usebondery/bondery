@@ -3,7 +3,7 @@ import { Pool } from "pg";
 
 import { pgConnectionConfig } from "#connection/database-tls.js";
 import { PrismaClient as BasePrismaClient } from "#generated/prisma/client.js";
-import { injectCreateIds } from "#inject-create-ids.js";
+import { injectCreateIds, runtimeModelsFromPrismaClient } from "#inject-create-ids.js";
 
 const globalForPrisma = globalThis as unknown as {
   pool?: Pool;
@@ -24,23 +24,25 @@ function createPrismaPool(url: string): Pool {
 
 function createPrismaClientFromPool(pool: Pool): BasePrismaClient {
   const adapter = new PrismaPg(pool);
+  const base = new BasePrismaClient({ adapter });
+  const models = runtimeModelsFromPrismaClient(base);
 
   // Prisma 7.10 `$extends` + `$allModels` query hooks drop later model
   // delegates from the inferred type (e.g. `passkey`). The extension is
   // query-only, so the public surface stays the generated client.
-  return new BasePrismaClient({ adapter }).$extends({
+  return base.$extends({
     query: {
       $allModels: {
-        async create({ args, query }) {
-          args.data = injectCreateIds(args.data);
+        async create({ args, model, query }) {
+          args.data = injectCreateIds(args.data, { model, models });
           return query(args);
         },
-        async createMany({ args, query }) {
-          args.data = injectCreateIds(args.data);
+        async createMany({ args, model, query }) {
+          args.data = injectCreateIds(args.data, { model, models });
           return query(args);
         },
-        async upsert({ args, query }) {
-          args.create = injectCreateIds(args.create);
+        async upsert({ args, model, query }) {
+          args.create = injectCreateIds(args.create, { model, models });
           return query(args);
         },
       },

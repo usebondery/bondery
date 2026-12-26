@@ -1,0 +1,18 @@
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.column {
+  width: 100%;
+  max-width: calc(640px + 2 * 32px);
+  padding: 24px 32px;
+  margin-inline: auto;
+}
+
+/* The heading takes focus on a page change. It is not a control, so it shows no ring. */
+.heading {
+  outline: none;
+}

@@ -40,4 +40,5 @@ export { fetchMergeRecommendations, prefetchMergeRecommendations } from "./merge
 export { prefetchUpcomingReminders } from "./reminders";
 export { fetchSettings, prefetchOAuthProviders, prefetchSettings } from "./settings";
 export { prefetchSubscription } from "./subscription";
+export { prefetchBridgeDevices } from "./syncDevices";
 export { prefetchTagDetail, prefetchTagMembers, prefetchTagsList } from "./tags";

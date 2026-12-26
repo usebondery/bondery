@@ -30,6 +30,7 @@
       "!**/Untitled-1.html",
       "!**/*.generated.ts",
       "!**/generated",
+      "!apps/bridge/src/lib/bindings.ts",
       "!packages/schemas/src/openapi/fixtures",
       "!.temp",
       "!**/.dockerignore*",
@@ -611,6 +612,7 @@
               "DISPLAY",
               "E2E_.*",
               "WXT_.*",
+              "TAURI_.*",
               "BONDERY_PUBLIC_.*",
               "CHECK_.*_STRICT",
               "DEBUG_RUN_ID",
@@ -1005,13 +1007,23 @@
     },
     {
       "includes": [
-        "apps/chrome-extension/src/features/linkedin/scrape/workExperience.ts",
+        "packages/connectors/src/linkedin/scrape/workExperience.ts",
         "packages/helpers/src/instagram/parseInstagramUsername.ts"
       ],
       "linter": {
         "rules": {
           "style": {
             "useNamingConvention": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/connectors/src/instagram/profile/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": "off"
           }
         }
       }
@@ -1066,6 +1078,8 @@
     "./biome/plugins/no-unsynced-sync-table-write.grit",
     "./biome/plugins/use-notification-template.grit",
     "./biome/plugins/use-shared-checkbox.grit",
+    "./biome/plugins/use-action-button.grit",
+    "./biome/plugins/use-page-scroll-area.grit",
     "./biome/plugins/use-link-component.grit",
     "./biome/plugins/no-feature-env-read.grit",
     "./biome/plugins/use-package-hash-imports.grit"

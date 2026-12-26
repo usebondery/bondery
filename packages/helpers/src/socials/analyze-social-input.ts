@@ -163,44 +163,57 @@ export function analyzeSocialFieldInput(
   persistedValue: string,
   options?: AnalyzeSocialFieldInputOptions,
 ): AnalyzeSocialFieldInputResult {
-  const action = resolveContactSocialFieldCommit(field, rawValue, persistedValue, {
-    defaultCountry: options?.defaultCountry,
-    dialCode: options?.dialCode,
-  });
-
-  if (action.action === "noop" || action.action === "clear" || action.action === "error") {
-    return { action, outcome: "commit" };
-  }
-
-  if (options?.skipReroute) {
-    return { action, outcome: "commit" };
-  }
-
   const inputValue = rawValue.trim();
-  if (!inputValue) {
-    return { action, outcome: "commit" };
-  }
-
-  const detectedPlatform = detectPlatformFromUrl(inputValue);
-  if (detectedPlatform) {
-    const reroute = suggestReroute(field, detectedPlatform, inputValue, "wrong_platform", options);
-    if (reroute) {
-      return reroute;
+  if (!options?.skipReroute && inputValue) {
+    const detectedPlatform = detectPlatformFromUrl(inputValue);
+    if (detectedPlatform) {
+      const reroute = suggestReroute(
+        field,
+        detectedPlatform,
+        inputValue,
+        "wrong_platform",
+        options,
+      );
+      if (reroute) {
+        return reroute;
+      }
     }
-  }
 
-  if (HANDLE_FIELDS.has(field)) {
-    if (looksLikeGenericWebsite(inputValue)) {
-      const websiteValue = normalizeWebsiteUrl(inputValue);
-      if (websiteValue) {
-        const reroute = suggestReroute(field, "website", inputValue, "looks_like_website", options);
-        if (reroute) {
-          return reroute;
+    if (HANDLE_FIELDS.has(field)) {
+      if (looksLikeGenericWebsite(inputValue)) {
+        const websiteValue = normalizeWebsiteUrl(inputValue);
+        if (websiteValue) {
+          const reroute = suggestReroute(
+            field,
+            "website",
+            inputValue,
+            "looks_like_website",
+            options,
+          );
+          if (reroute) {
+            return reroute;
+          }
+        }
+      }
+
+      if (looksLikePhone(inputValue)) {
+        const phoneValue = normalizePhoneSocialValue("whatsapp", inputValue);
+        if (phoneValue) {
+          const reroute = suggestReroute(
+            field,
+            "whatsapp",
+            inputValue,
+            "looks_like_phone",
+            options,
+          );
+          if (reroute) {
+            return reroute;
+          }
         }
       }
     }
 
-    if (looksLikePhone(inputValue)) {
+    if (field === "website" && looksLikePhone(inputValue)) {
       const phoneValue = normalizePhoneSocialValue("whatsapp", inputValue);
       if (phoneValue) {
         const reroute = suggestReroute(field, "whatsapp", inputValue, "looks_like_phone", options);
@@ -211,15 +224,9 @@ export function analyzeSocialFieldInput(
     }
   }
 
-  if (field === "website" && looksLikePhone(inputValue)) {
-    const phoneValue = normalizePhoneSocialValue("whatsapp", inputValue);
-    if (phoneValue) {
-      const reroute = suggestReroute(field, "whatsapp", inputValue, "looks_like_phone", options);
-      if (reroute) {
-        return reroute;
-      }
-    }
-  }
-
+  const action = resolveContactSocialFieldCommit(field, rawValue, persistedValue, {
+    defaultCountry: options?.defaultCountry,
+    dialCode: options?.dialCode,
+  });
   return { action, outcome: "commit" };
 }

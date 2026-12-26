@@ -1,0 +1,18 @@
+/* Each mark sits on the first line of its text. */
+.reads :global(.mantine-List-itemWrapper) {
+  align-items: flex-start;
+}
+
+.mark {
+  display: block;
+  margin-top: 2px;
+}
+
+/* Less space around the pinned risk, so the facts above it fit. */
+.risk {
+  padding: 8px 10px;
+}
+
+.riskIcon {
+  margin-inline-end: 8px;
+}

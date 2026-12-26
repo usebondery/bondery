@@ -1,0 +1,17 @@
+{
+  "apiBaseUrl": "https://api.example.test",
+  "capabilities": {
+    "linkedinConnectionSync": true
+  },
+  "downloads": [],
+  "minBridgeVersion": "0.1.0",
+  "oauth": {
+    "authorizationEndpoint": "https://api.example.test/auth/oauth2/authorize",
+    "clientId": "bondery-bridge",
+    "issuer": "https://api.example.test/auth",
+    "revocationEndpoint": "https://api.example.test/auth/oauth2/revoke",
+    "scopes": ["openid"],
+    "tokenEndpoint": "https://api.example.test/auth/oauth2/token"
+  },
+  "webappUrl": "https://app.example.test"
+}

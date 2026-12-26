@@ -7,6 +7,7 @@ import {
   resolveWebAuthnAllowedOrigins,
 } from "@bondery/helpers/auth/resolve-webauthn-origins";
 import { resolveWebAuthnRp } from "@bondery/helpers/auth/resolve-webauthn-rp";
+import { resolveFirstPartyOAuthClients } from "@bondery/helpers/env/oauth-client-ids";
 import { API_ROUTES, BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
 import { buildAuthTranslations } from "./build-auth-translations.js";
 import { withLoopbackUrlAlias } from "./loopback-alias-urls.js";
@@ -76,10 +77,8 @@ export function resolveMcpResourceAudience(): string | string[] {
 }
 
 export function resolveTrustedOAuthClientIds(): Set<string> | undefined {
-  const clientIds = [
-    process.env["BONDERY_PUBLIC_OAUTH_CLIENT_ID"]?.trim(), // chrome-extension
-    process.env["BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID"]?.trim(), // webapp BFF
-  ].filter((value): value is string => Boolean(value));
+  const { bridge, extension, webapp } = resolveFirstPartyOAuthClients();
+  const clientIds = [extension, webapp, bridge].filter((value) => value.length > 0);
   return clientIds.length > 0 ? new Set(clientIds) : undefined;
 }
 

@@ -51,6 +51,7 @@ export type ExternalLinkProps = Omit<AnchorProps, "children" | "href" | "rel" | 
    * string. Pass the `common` catalog key `a11y.opensInNewTab` from the app's own translator.
    */
   newTabLabel: string;
+  onClick?: () => void;
   /** @default true */
   showExternalIcon?: boolean;
   /** @default true */
@@ -70,6 +71,7 @@ export function ExternalLink({
   faviconSrc,
   href,
   newTabLabel,
+  onClick,
   showExternalIcon = true,
   showFavicon = true,
   underline = "hover",
@@ -79,7 +81,7 @@ export function ExternalLink({
 
   if (!host) {
     return (
-      <Anchor href={href} underline={underline} {...anchorProps}>
+      <Anchor href={href} onClick={onClick} underline={underline} {...anchorProps}>
         {children}
       </Anchor>
     );
@@ -90,6 +92,7 @@ export function ExternalLink({
       {...anchorProps}
       display="inline-flex"
       href={href}
+      onClick={onClick}
       rel="noopener noreferrer"
       style={{ alignItems: "center", flexWrap: "nowrap", gap: 6, ...anchorProps.style }}
       target="_blank"

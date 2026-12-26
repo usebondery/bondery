@@ -37,6 +37,8 @@ model User {
   idempotencyKeys           IdempotencyKey[]
   syncUserSequence          SyncUserSequence?
   reviewerAccess            ReviewerAccess?
+  bridgeDevices             BridgeDevice[]
+  bridgeRuns                BridgeRun[]
   carddavAddressBook        CarddavAddressBook?
   carddavCards              CarddavCard[]
   carddavDevices            CarddavDevice[]

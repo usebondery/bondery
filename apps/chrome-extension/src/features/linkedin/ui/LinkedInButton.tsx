@@ -1,4 +1,5 @@
 import { BonderyIconWhite } from "@bondery/branding";
+import { toApiWorkHistory } from "@bondery/connectors/linkedin";
 import { Button, Text } from "@mantine/core";
 import type React from "react";
 import { useEffect, useState } from "react";
@@ -7,37 +8,10 @@ import { useExtensionSocialButtonsTranslations } from "../../../lib/i18n/generat
 import { extLog } from "../../../lib/log";
 import type { AddPersonResult } from "../../../lib/messaging/types";
 import { openWebappPersonWindow } from "../../../lib/navigation";
-import { profileCache, scrapeLinkedInProfile } from "../scrape/scrapeProfile";
-import { getTopcard } from "../scrape/sduiProfile";
-import { toApiWorkHistory } from "../scrape/workExperience";
-
-const PROFILE_PHOTO_URL_RE = /profile|displayphoto|shrink/iu;
+import { profileCache, scrapeLinkedInProfile } from "../profileScraper";
 
 interface LinkedInButtonProps {
   username: string;
-}
-
-/**
- * Extracts the profile photo URL from the SDUI topcard.
- */
-function extractProfilePhotoUrl(): string | null {
-  const topcard = getTopcard();
-  if (!topcard) {
-    return null;
-  }
-
-  const displayPhoto = topcard.querySelector<HTMLImageElement>('img[src*="profile-displayphoto"]');
-  if (displayPhoto?.src && !displayPhoto.src.includes("data:image")) {
-    return displayPhoto.src;
-  }
-
-  for (const img of topcard.querySelectorAll<HTMLImageElement>("img")) {
-    if (img.src && !img.src.includes("data:image") && PROFILE_PHOTO_URL_RE.test(img.src)) {
-      return img.src;
-    }
-  }
-
-  return null;
 }
 
 function LinkedInButton({ username }: LinkedInButtonProps) {
@@ -138,6 +112,4 @@ function LinkedInButton({ username }: LinkedInButtonProps) {
   );
 }
 
-export { profileCache } from "../scrape/scrapeProfile";
-export { extractProfilePhotoUrl };
 export default LinkedInButton;

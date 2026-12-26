@@ -1,0 +1,59 @@
+{
+  "devDependencies": {
+    "@bondery/typescript-config": "workspace:*",
+    "@types/node": "^26.1.2",
+    "tsx": "4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "8.3.2"
+  },
+  "exports": {
+    "./instagram": {
+      "@bondery/source": "./src/instagram/index.ts",
+      "development": "./src/instagram/index.ts",
+      "default": "./dist/instagram/index.js",
+      "import": "./dist/instagram/index.js",
+      "node": "./dist/instagram/index.js",
+      "types": "./src/instagram/index.ts"
+    },
+    "./linkedin": {
+      "@bondery/source": "./src/linkedin/index.ts",
+      "development": "./src/linkedin/index.ts",
+      "default": "./dist/linkedin/index.js",
+      "import": "./dist/linkedin/index.js",
+      "node": "./dist/linkedin/index.js",
+      "types": "./src/linkedin/index.ts"
+    },
+    "./linkedin.iife.js": {
+      "default": "./dist/linkedin.iife.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "imports": {
+    "#*.js": {
+      "@bondery/source": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": [
+        "./dist/*.js",
+        "./src/*.ts"
+      ]
+    }
+  },
+  "name": "@bondery/connectors",
+  "private": true,
+  "scripts": {
+    "build": "node ../../scripts/pkg/build-package.mjs @bondery/connectors -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc && vite build --config vite.bundle.config.mjs",
+    "build:bundle": "vite build --config vite.bundle.config.mjs && tsx --test src/linkedin/bundle/size.test.ts",
+    "check:types": "tsc --noEmit -p tsconfig.check.json",
+    "compile": "node ../../scripts/pkg/build-package.mjs @bondery/connectors -- tsc && vite build --config vite.bundle.config.mjs",
+    "test": "pnpm run compile && tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
+  },
+  "type": "module",
+  "version": "1.12.1",
+  "dependencies": {
+    "@bondery/helpers": "workspace:*",
+    "@bondery/schemas": "workspace:*",
+    "linkedom": "^0.18.15"
+  }
+}

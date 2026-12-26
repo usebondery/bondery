@@ -9,6 +9,7 @@ import {
   betterAuthProtectedResourceMetadataPaths,
   hermesInstallUrl,
   publicOAuthDiscoveryPaths,
+  WEBAPP_ROUTES,
   WEBSITE_ROUTES,
 } from "#globals/paths.js";
 
@@ -54,8 +55,11 @@ describe("agent discovery pointer paths", () => {
   it("keeps llms.txt and MCP well-known pointers as path constants", () => {
     assert.equal(WEBSITE_ROUTES.LLMS_TXT, "/llms.txt");
     assert.equal(WEBSITE_ROUTES.WELL_KNOWN_LLMS_TXT, "/.well-known/llms.txt");
+    assert.equal(WEBSITE_ROUTES.WELL_KNOWN_BONDERY, "/.well-known/bondery");
+    assert.equal(WEBAPP_ROUTES.WELL_KNOWN_BONDERY, "/.well-known/bondery");
     assert.equal(WEBSITE_ROUTES.WELL_KNOWN_MCP, "/.well-known/mcp");
     assert.equal(WEBSITE_ROUTES.WELL_KNOWN_MCP_REGISTRY_AUTH, "/.well-known/mcp-registry-auth");
+    assert.equal(API_ROUTES.BRIDGE, "/bridge");
     assert.equal(API_ROUTES.MCP, "/mcp");
     assert.equal(API_ROUTES.WELL_KNOWN_MCP, "/.well-known/mcp");
     assert.equal(WEBSITE_ROUTES.API_REFERENCE, "/api-reference");

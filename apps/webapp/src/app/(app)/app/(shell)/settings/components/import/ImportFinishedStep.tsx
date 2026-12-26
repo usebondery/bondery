@@ -9,6 +9,8 @@ interface ImportFinishedStepProps {
   /** Secondary action. Closes the dialog and stays on the current page. */
   closeLabel: string;
   description?: string;
+  /** Bridge cross-link on the LinkedIn importer. Other importers omit it. */
+  note?: ReactNode;
   onClose: () => void;
   /** Primary action. Opens the contacts list. */
   onViewContacts: () => void;
@@ -25,6 +27,7 @@ export function ImportFinishedStep({
   title,
   description,
   summary,
+  note,
   overview,
   viewContactsLabel,
   closeLabel,
@@ -59,6 +62,7 @@ export function ImportFinishedStep({
       ) : null}
 
       {summary}
+      {note}
     </Stack>
   );
 

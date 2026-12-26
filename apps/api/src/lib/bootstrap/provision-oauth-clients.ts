@@ -6,7 +6,10 @@
  */
 import { createHash } from "node:crypto";
 import { prisma } from "@bondery/db";
-import { assertDistinctFirstPartyOAuthClientIds } from "@bondery/helpers/env/oauth-client-ids";
+import {
+  assertDistinctFirstPartyOAuthClientIds,
+  BRIDGE_OAUTH_CLIENT_ID,
+} from "@bondery/helpers/env/oauth-client-ids";
 import { generateId } from "@bondery/helpers/ids";
 import {
   MCP_OAUTH_SCOPES,
@@ -71,6 +74,71 @@ function resourceIdList(resourceId: string | readonly string[]): string[] {
   return typeof resourceId === "string" ? [resourceId] : [...resourceId];
 }
 
+/**
+ * Registered redirect has no port.
+ * Better Auth strips the port on loopback when `applicationType` is not `web`
+ * (RFC 8252 §7.3). The `type` column is the same native class.
+ */
+const BRIDGE_REDIRECT_URI = "http://127.0.0.1/oauth/callback";
+const BRIDGE_CLIENT_NAME = "Bondery Bridge";
+
+function bridgeClientFields() {
+  return {
+    applicationType: "native" as const,
+    clientSecret: null,
+    disabled: false,
+    grantTypes: ["authorization_code", "refresh_token"],
+    name: BRIDGE_CLIENT_NAME,
+    public: true,
+    redirectUris: [BRIDGE_REDIRECT_URI],
+    requirePKCE: true,
+    responseTypes: ["code"],
+    scopes: [...OAUTH_PROVIDER_SCOPES],
+    skipConsent: false,
+    tokenEndpointAuthMethod: "none" as const,
+    type: "native" as const,
+  };
+}
+
+function sameStringList(left: readonly string[], right: readonly string[]): boolean {
+  return left.length === right.length && left.every((value, index) => value === right[index]);
+}
+
+type BridgeClientRow = {
+  applicationType: string | null;
+  clientSecret: string | null;
+  disabled: boolean;
+  grantTypes: string[];
+  name: string | null;
+  public: boolean | null;
+  redirectUris: string[];
+  requirePKCE: boolean | null;
+  responseTypes: string[];
+  scopes: string[];
+  skipConsent: boolean | null;
+  tokenEndpointAuthMethod: string | null;
+  type: string | null;
+};
+
+function bridgeClientMatches(row: BridgeClientRow): boolean {
+  const desired = bridgeClientFields();
+  return (
+    row.applicationType === desired.applicationType &&
+    row.clientSecret === null &&
+    row.disabled === false &&
+    sameStringList(row.grantTypes, desired.grantTypes) &&
+    row.name === desired.name &&
+    row.public === true &&
+    sameStringList(row.redirectUris, desired.redirectUris) &&
+    row.requirePKCE === true &&
+    sameStringList(row.responseTypes, desired.responseTypes) &&
+    sameStringList(row.scopes, desired.scopes) &&
+    row.skipConsent === false &&
+    row.tokenEndpointAuthMethod === desired.tokenEndpointAuthMethod &&
+    row.type === desired.type
+  );
+}
+
 export function hashOAuthClientSecret(secret: string): string {
   return createHash("sha256").update(Buffer.from(secret, "utf8")).digest("base64url");
 }
@@ -128,6 +196,53 @@ export async function provisionWebappClient(resourceId: string | readonly string
   }
   console.log(
     `Provisioned webapp OAuth client ${clientId} (redirect_uris: ${redirectUris.join(", ")}; resources: ${resourceIds.join(", ")})`,
+  );
+}
+
+/**
+ * Public native OAuth client for the Bondery Bridge.
+ * A second call writes nothing when the stored row already matches.
+ */
+export async function provisionBridgeClient(resourceId: string | readonly string[]): Promise<void> {
+  const clientId = BRIDGE_OAUTH_CLIENT_ID;
+  const fields = bridgeClientFields();
+  const existing = await prisma.oauthClient.findUnique({
+    select: {
+      applicationType: true,
+      clientSecret: true,
+      disabled: true,
+      grantTypes: true,
+      name: true,
+      public: true,
+      redirectUris: true,
+      requirePKCE: true,
+      responseTypes: true,
+      scopes: true,
+      skipConsent: true,
+      tokenEndpointAuthMethod: true,
+      type: true,
+    },
+    where: { clientId },
+  });
+
+  if (!existing || !bridgeClientMatches(existing)) {
+    await prisma.oauthClient.upsert({
+      create: {
+        ...fields,
+        clientId,
+        id: generateId(),
+      },
+      update: fields,
+      where: { clientId },
+    });
+  }
+
+  const resourceIds = resourceIdList(resourceId);
+  for (const id of resourceIds) {
+    await upsertResourceLink(clientId, id);
+  }
+  console.log(
+    `Provisioned Bridge OAuth client ${clientId} (redirect_uris: ${BRIDGE_REDIRECT_URI}; resources: ${resourceIds.join(", ")})`,
   );
 }
 
@@ -239,14 +354,12 @@ export async function upsertMcpResources(): Promise<string> {
 }
 
 export async function provisionOAuthClients(): Promise<void> {
-  assertDistinctFirstPartyOAuthClientIds(
-    process.env["BONDERY_PUBLIC_OAUTH_CLIENT_ID"],
-    process.env["BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID"],
-  );
+  assertDistinctFirstPartyOAuthClientIds();
   await resolveResourceId();
   await upsertMcpResources();
   const resourceIds = resolveApiResourceIdentifiers();
   await provisionWebappClient(resourceIds);
   await provisionExtensionClient(resourceIds);
+  await provisionBridgeClient(resourceIds);
   await disableDcrOAuthClients();
 }

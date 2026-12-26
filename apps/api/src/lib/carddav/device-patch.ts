@@ -7,6 +7,7 @@
  */
 import { formatAddressLabel } from "@bondery/helpers";
 import { parsePhoneParts } from "@bondery/helpers/phone";
+import { canonicalSocialHandle } from "@bondery/helpers/socials";
 import type {
   ContactAddressEntry,
   ContactAddressType,
@@ -189,17 +190,30 @@ function addressEntries(
 }
 
 /** Bondery keeps one handle per platform, so the first entry of a platform wins. */
+function canonicalCardHandle(platform: string, handle: string | null): string | null {
+  if (!handle) {
+    return null;
+  }
+  return canonicalSocialHandle(platform, handle);
+}
+
 function socialFields(projection: CardProjection) {
   const profile = (platform: "facebook" | "instagram" | "linkedin") =>
-    projection.socialProfiles.find((entry) => entry.platform === platform)?.handle ?? null;
+    canonicalCardHandle(
+      platform,
+      projection.socialProfiles.find((entry) => entry.platform === platform)?.handle ?? null,
+    );
   const messenger = (platform: "signal" | "whatsapp") =>
-    projection.messengers.find((entry) => entry.platform === platform)?.handle ?? null;
+    canonicalCardHandle(
+      platform,
+      projection.messengers.find((entry) => entry.platform === platform)?.handle ?? null,
+    );
   return {
     facebook: profile("facebook"),
     instagram: profile("instagram"),
     linkedin: profile("linkedin"),
     signal: messenger("signal"),
-    website: projection.websites[0] ?? null,
+    website: canonicalCardHandle("website", projection.websites[0] ?? null),
     whatsapp: messenger("whatsapp"),
   };
 }

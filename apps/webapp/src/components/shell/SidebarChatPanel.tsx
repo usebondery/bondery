@@ -3,6 +3,7 @@
 
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { DotsMenuButton } from "@bondery/mantine-next";
+import { ITEM_PADDING, NAV_LINK_ITEM_BORDER_RADIUS } from "@bondery/mantine-next/SidebarNavItem";
 import type { ChatSession } from "@bondery/schemas";
 import {
   Box,
@@ -28,7 +29,6 @@ import { useChatPageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { routeChatSession } from "@/lib/navigation/route/chat";
 import { useChatSessionsQuery } from "@/lib/query/hooks/useChat";
-import { ITEM_PADDING, NAV_LINK_ITEM_BORDER_RADIUS } from "./NavLinkItem";
 
 /** Matches DotsMenuButton `size="sm"` (`--ai-size-sm`) so age vs dots does not change row height. */
 const SESSION_ROW_TRAILING_SLOT_HEIGHT_PX = 22;

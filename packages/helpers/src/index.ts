@@ -96,6 +96,7 @@ export {
   IMPORTANT_DATE_TYPE_META,
   LEGAL_ENTITY,
   METADATA_TITLE_DIVIDER,
+  MIN_BRIDGE_VERSION,
   MIN_EXTENSION_VERSION,
   MOBILE_GROUP_ID_PARAM,
   MOBILE_ROUTES,
@@ -145,7 +146,12 @@ export {
   TELEPHONE_PREFIX_OPTIONS,
 } from "#phone/index.js";
 export type { ParsedInstagramName, ParseInstagramUsernameInput } from "#platform/index.js";
-export { extractLinkedinId, linkedinCompanyUrl, parseInstagramUsername } from "#platform/index.js";
+export {
+  extractLinkedinId,
+  linkedinCompanyUrl,
+  parseInstagramProfilePath,
+  parseInstagramUsername,
+} from "#platform/index.js";
 export { filterBySearchQuery, matchesSearchQuery, normalizeSearchText } from "#search/index.js";
 export {
   BONDERY_MCP_REGISTRY_AUTH_PROOF,
@@ -169,6 +175,7 @@ export {
   applyWebPage,
   CONTACT_SOCIAL_BRAND_COLORS,
   CONTACT_SOCIAL_FIELD_KEYS,
+  canonicalSocialHandle,
   createSocialUrl,
   extractUsername,
   formatWhatsAppNumber,

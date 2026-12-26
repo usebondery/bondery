@@ -1,0 +1,6 @@
+{
+  "args": {
+    "reply": "{\"error\":{\"code\":\"parse-failed\",\"message\":\"op: Invalid discriminator value. Expected 'session' | 'baseline' | 'discover' | 'enrich'\"},\"ok\":false,\"requestId\":\"req-bad\",\"runId\":\"33333333-3333-4333-8333-333333333333\",\"v\":1}"
+  },
+  "command": "connector_reply"
+}

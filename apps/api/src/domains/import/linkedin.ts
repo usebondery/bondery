@@ -1,9 +1,13 @@
 import type { LinkedInImportCommitResponse } from "@bondery/schemas";
+import type { BridgeRunIngestContext } from "../../lib/bridge/run-context.js";
+import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
+import { lockSocialHandles } from "../../lib/contacts/social-handle-lock.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { type SyncedWrite, withSyncedWrite } from "../../lib/sync/synced-write.js";
 import { markBulkImportCompleted } from "../../services/import/followup.js";
 import type { DomainContext } from "../_shared/context.js";
+import { onlyEmptyFields } from "../contacts/enrichment/fill-empty-fields.js";
 import { scheduleMergeRecommendationsRefresh } from "../contacts/merge-recommendations.js";
 
 function buildImportedTitle(position: string | null, company: string | null): string | null {
@@ -99,13 +103,61 @@ type LinkedInImportContact = {
 
 const LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS = 120_000;
 
-/** Insert new people, update known ones, and upsert socials and emails. Records every row. */
+/**
+ * Fill the empty name and headline fields of people a Bridge run found again.
+ * Returns the ids of the people it changed.
+ */
+async function fillKnownPeople(
+  sw: SyncedWrite,
+  contacts: LinkedInImportContact[],
+  handleToPersonId: Map<string, string>,
+): Promise<string[]> {
+  const changed = await Promise.all(
+    contacts.map(async (contact) => {
+      const personId = handleToPersonId.get(contact.linkedinUsername);
+      if (!personId) {
+        return [];
+      }
+      const write = await onlyEmptyFields(sw, personId, {
+        fields: {
+          firstName: contact.firstName,
+          headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
+          lastName: contact.lastName,
+          middleName: contact.middleName,
+        },
+        gisPointEwkt: undefined,
+      });
+      if (!write) {
+        return [];
+      }
+      await sw.db.people.updateMany({
+        data: write.fields,
+        where: { id: personId, userId: sw.userId },
+      });
+      return [personId];
+    }),
+  );
+  return changed.flat();
+}
+
+/**
+ * Insert new people, update known ones, and upsert socials and emails. Records every row.
+ * With `keepUserFields`, a known person keeps each name and headline that is not empty.
+ */
 async function writeLinkedInImport(
   sw: SyncedWrite,
   validContacts: LinkedInImportContact[],
-): Promise<{ importedCount: number; updatedCount: number }> {
+  options: { keepUserFields: boolean },
+): Promise<{
+  handleToPersonId: Map<string, string>;
+  importedCount: number;
+  toInsert: LinkedInImportContact[];
+  toUpdate: LinkedInImportContact[];
+  updatedCount: number;
+}> {
   const { db, userId } = sw;
-  const handles = validContacts.map((contact) => contact.linkedinUsername.trim());
+  const handles = validContacts.map((contact) => contact.linkedinUsername);
+  await lockSocialHandles(db, userId, "linkedin", handles);
 
   const existingSocialRows = await db.peopleSocial.findMany({
     select: { handle: true, personId: true },
@@ -121,21 +173,14 @@ async function writeLinkedInImport(
     if (!row.handle || !row.personId) {
       continue;
     }
-
-    let decodedHandle: string;
-    try {
-      decodedHandle = decodeURIComponent(row.handle.trim());
-    } catch {
-      decodedHandle = row.handle.trim();
-    }
-    handleToPersonId.set(decodedHandle, row.personId);
+    handleToPersonId.set(row.handle, row.personId);
   }
 
   const toInsert = validContacts.filter(
-    (contact) => !handleToPersonId.has(contact.linkedinUsername.trim()),
+    (contact) => !handleToPersonId.has(contact.linkedinUsername),
   );
   const toUpdate = validContacts.filter((contact) =>
-    handleToPersonId.has(contact.linkedinUsername.trim()),
+    handleToPersonId.has(contact.linkedinUsername),
   );
 
   let importedCount = 0;
@@ -157,7 +202,7 @@ async function writeLinkedInImport(
     for (const [index, contact] of toInsert.entries()) {
       const inserted = insertedPeople[index];
       if (inserted) {
-        handleToPersonId.set(contact.linkedinUsername.trim(), inserted.id);
+        handleToPersonId.set(contact.linkedinUsername, inserted.id);
       }
     }
 
@@ -168,10 +213,14 @@ async function writeLinkedInImport(
 
   let updatedCount = 0;
 
-  if (toUpdate.length > 0) {
+  if (toUpdate.length > 0 && options.keepUserFields) {
+    // Every known person counts: the social row below is written for each of them.
+    updatedCount = toUpdate.length;
+    sw.touch("people", await fillKnownPeople(sw, toUpdate, handleToPersonId));
+  } else if (toUpdate.length > 0) {
     const updateResults = await Promise.all(
       toUpdate.flatMap((contact) => {
-        const personId = handleToPersonId.get(contact.linkedinUsername.trim());
+        const personId = handleToPersonId.get(contact.linkedinUsername);
         if (!personId) {
           return [];
         }
@@ -193,20 +242,20 @@ async function writeLinkedInImport(
     updatedCount = updateResults.filter((result) => result.count > 0).length;
     sw.touch(
       "people",
-      toUpdate.flatMap((contact) => handleToPersonId.get(contact.linkedinUsername.trim()) ?? []),
+      toUpdate.flatMap((contact) => handleToPersonId.get(contact.linkedinUsername) ?? []),
     );
   }
 
   const socialRows = validContacts
     .map((contact) => {
-      const personId = handleToPersonId.get(contact.linkedinUsername.trim());
+      const personId = handleToPersonId.get(contact.linkedinUsername);
       if (!personId) {
         return null;
       }
 
       return {
         connectedAt: contact.connectedAt ? new Date(contact.connectedAt) : null,
-        handle: contact.linkedinUsername.trim(),
+        handle: contact.linkedinUsername,
         personId,
         platform: "linkedin",
       };
@@ -219,7 +268,7 @@ async function writeLinkedInImport(
 
   if (validContactsWithEmail.length > 0) {
     const personIds = validContactsWithEmail
-      .map((contact) => handleToPersonId.get(contact.linkedinUsername.trim()))
+      .map((contact) => handleToPersonId.get(contact.linkedinUsername))
       .filter((id): id is string => Boolean(id));
 
     const existingEmails = await db.peopleEmail.findMany({
@@ -236,7 +285,7 @@ async function writeLinkedInImport(
 
     const emailRowsToInsert = validContactsWithEmail
       .map((contact) => {
-        const personId = handleToPersonId.get(contact.linkedinUsername.trim());
+        const personId = handleToPersonId.get(contact.linkedinUsername);
         if (!personId || !contact.email) {
           return null;
         }
@@ -272,27 +321,33 @@ async function writeLinkedInImport(
 
   await assignContactsToDefaultImportGroup(sw, "linkedin_import", importedPersonIds);
 
-  return { importedCount, updatedCount };
+  return { handleToPersonId, importedCount, toInsert, toUpdate, updatedCount };
 }
 
+/**
+ * Import LinkedIn connections.
+ * Without `run` the user uploaded the file, so its names and headlines replace the stored ones.
+ * With `run` it is a background Bridge import, which fills only the fields that are empty.
+ */
 export async function commitLinkedInImport(
   ctx: DomainContext,
   rawImportContacts: LinkedInImportContact[],
+  run?: BridgeRunIngestContext,
 ): Promise<LinkedInImportCommitResponse> {
   const { log } = ctx;
   const rawContacts = rawImportContacts;
 
   const seenHandles = new Set<string>();
-  const validContacts = rawContacts.filter((contact) => {
+  const validContacts = rawContacts.flatMap((contact) => {
     if (!contact.isValid || !contact.linkedinUsername) {
-      return false;
+      return [];
     }
-    const handle = contact.linkedinUsername.trim();
+    const handle = canonicalHandleForPlatform("linkedin", contact.linkedinUsername);
     if (!handle || seenHandles.has(handle)) {
-      return false;
+      return [];
     }
     seenHandles.add(handle);
-    return true;
+    return [{ ...contact, linkedinUsername: handle }];
   });
 
   const skippedCount = rawContacts.length - validContacts.length;
@@ -305,16 +360,24 @@ export async function commitLinkedInImport(
     } satisfies LinkedInImportCommitResponse;
   }
 
-  let counts: { importedCount: number; updatedCount: number };
+  let counts: {
+    handleToPersonId: Map<string, string>;
+    importedCount: number;
+    toInsert: LinkedInImportContact[];
+    toUpdate: LinkedInImportContact[];
+    updatedCount: number;
+  };
   try {
-    counts = await withSyncedWrite(ctx, (sw) => writeLinkedInImport(sw, validContacts), {
-      timeoutMs: LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS,
-    });
+    counts = await withSyncedWrite(
+      ctx,
+      (sw) => writeLinkedInImport(sw, validContacts, { keepUserFields: Boolean(run) }),
+      { timeoutMs: LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS },
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to import contacts";
     throw internal("import_linkedin_failed", message);
   }
-  const { importedCount, updatedCount } = counts;
+  const { handleToPersonId, importedCount, toInsert, toUpdate, updatedCount } = counts;
 
   if (importedCount + updatedCount > 0) {
     try {
@@ -323,6 +386,22 @@ export async function commitLinkedInImport(
       log?.error({ err: followupError }, "[linkedin-import] Failed to mark import completed");
     }
     scheduleMergeRecommendationsRefresh(ctx);
+  }
+
+  if (run) {
+    const createdHandles = new Set(toInsert.map((contact) => contact.linkedinUsername));
+    const items = [...toInsert, ...toUpdate].map((contact) => {
+      const handle = contact.linkedinUsername;
+      const personId = handleToPersonId.get(handle) ?? null;
+      let outcome: "created" | "existed" | "failed" = "existed";
+      if (!personId) {
+        outcome = "failed";
+      } else if (createdHandles.has(handle)) {
+        outcome = "created";
+      }
+      return { handle, outcome, personId };
+    });
+    await run.recordItems(items);
   }
 
   return {

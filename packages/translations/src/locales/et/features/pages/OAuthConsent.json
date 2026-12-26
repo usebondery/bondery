@@ -1,5 +1,9 @@
 {
   "Approve": "Kiida heaks",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge selles arvutis tahab sisse logida aadressil {host}.",
+  "BridgeSignOutHint": "Saad selle arvuti igal ajal välja logida jaotises Seaded → Sünkroonimine.",
+  "BridgeTitle": "Logi sisse rakendusse Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome'i laiendus",
   "Deny": "Keela",
   "Description": "{clientName} taotleb ligipääsu sinu Bondery kontole.",

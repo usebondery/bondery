@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Propagate root package.json version to workspace packages and mobile native fields.
+ * Propagate root package.json version to workspace packages, mobile native fields and the
+ * Cargo workspace of Bondery Bridge.
  * Derives MIN_EXTENSION_VERSION from scripts/pkg/live-extension-version.json, the extension
  * version live in the Chrome Web Store (never a git tag: a tag can exist for a release that
  * never shipped). Stamps the compose image default tag with the production pin.
@@ -21,6 +22,10 @@ import { formatWrittenFiles, writeFormattedJson } from "./write-formatted-json.m
 
 const VERSION_RE = /version:\s*"[^"]*"/u;
 const VERSIONNAME_RE = /versionName\s+"[^"]*"/u;
+const CARGO_WORKSPACE_VERSION_RE = /(?<before>\[workspace\.package\]\r?\nversion = ")[^"]*/u;
+/** The lock entries of the two Bridge crates. Cargo with `--locked` refuses an old version there. */
+const CARGO_LOCK_VERSION_RE =
+  /(?<before>name = "(?:bondery-bridge|bridge-core)"\r?\nversion = ")[^"]*/gu;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const checkOnly = process.argv.includes("--check");
@@ -28,11 +33,13 @@ const checkOnly = process.argv.includes("--check");
 const PACKAGE_JSON_PATHS = [
   "package.json",
   "apps/api/package.json",
+  "apps/bridge/package.json",
   "apps/webapp/package.json",
   "apps/chrome-extension/package.json",
   "apps/website/package.json",
   "apps/mobile/package.json",
   "packages/branding/package.json",
+  "packages/connectors/package.json",
   "packages/db/package.json",
   "packages/emails/package.json",
   "packages/helpers/package.json",
@@ -124,6 +131,31 @@ function updateAndroidVersionName(nativeVersion) {
     writeFileSync(abs, updated);
   }
   return true;
+}
+
+/** Tauri, the package and the version header all read the Cargo version of the Bridge. */
+function updateBridgeCargoVersion(nativeVersion) {
+  const targets = [
+    ["apps/bridge/src-tauri/Cargo.toml", CARGO_WORKSPACE_VERSION_RE],
+    ["apps/bridge/src-tauri/Cargo.lock", CARGO_LOCK_VERSION_RE],
+  ];
+  const changed = [];
+  for (const [rel, pattern] of targets) {
+    const abs = join(root, rel);
+    const content = readFileSync(abs, "utf8");
+    if (content.search(pattern) === -1) {
+      throw new Error(`Could not find the Bridge version in ${rel}`);
+    }
+    const updated = content.replace(pattern, (_match, before) => `${before}${nativeVersion}`);
+    if (updated === content) {
+      continue;
+    }
+    changed.push(rel);
+    if (!checkOnly) {
+      writeFileSync(abs, updated);
+    }
+  }
+  return changed;
 }
 
 function updateServerJsonVersion(version) {
@@ -220,6 +252,7 @@ function main() {
   if (updateAndroidVersionName(nativeVersion)) {
     changes.push("apps/mobile/android/app/build.gradle");
   }
+  changes.push(...updateBridgeCargoVersion(nativeVersion));
   if (updateMinExtensionVersion(minVersion)) {
     changes.push("packages/helpers/src/globals/paths.ts");
   }

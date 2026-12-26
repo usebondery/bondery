@@ -8,7 +8,8 @@
     "@bondery/typescript-config": "workspace:*",
     "rimraf": "^6.1.4",
     "tsx": "4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "@types/node": "^26.1.2"
   },
   "exports": {
     ".": {
@@ -26,6 +27,14 @@
       "import": "./dist/*.js",
       "node": "./dist/*.js",
       "types": "./src/*.ts"
+    },
+    "./bridge": {
+      "@bondery/source": "./src/bridge/index.ts",
+      "development": "./src/bridge/index.ts",
+      "default": "./dist/bridge/index.js",
+      "import": "./dist/bridge/index.js",
+      "node": "./dist/bridge/index.js",
+      "types": "./src/bridge/index.ts"
     },
     "./constants": {
       "@bondery/source": "./src/constants/index.ts",
@@ -402,6 +411,118 @@
       "import": "./dist/sync/ws/index.js",
       "node": "./dist/sync/ws/index.js",
       "types": "./src/sync/ws/index.ts"
+    },
+    "./bridge/connector-status": {
+      "@bondery/source": "./src/bridge/connector-status.ts",
+      "development": "./src/bridge/connector-status.ts",
+      "default": "./dist/bridge/connector-status.js",
+      "import": "./dist/bridge/connector-status.js",
+      "node": "./dist/bridge/connector-status.js",
+      "types": "./src/bridge/connector-status.ts"
+    },
+    "./bridge/connector-status.test": {
+      "@bondery/source": "./src/bridge/connector-status.test.ts",
+      "development": "./src/bridge/connector-status.test.ts",
+      "default": "./dist/bridge/connector-status.test.js",
+      "import": "./dist/bridge/connector-status.test.js",
+      "node": "./dist/bridge/connector-status.test.js",
+      "types": "./src/bridge/connector-status.test.ts"
+    },
+    "./bridge/device": {
+      "@bondery/source": "./src/bridge/device.ts",
+      "development": "./src/bridge/device.ts",
+      "default": "./dist/bridge/device.js",
+      "import": "./dist/bridge/device.js",
+      "node": "./dist/bridge/device.js",
+      "types": "./src/bridge/device.ts"
+    },
+    "./bridge/device.test": {
+      "@bondery/source": "./src/bridge/device.test.ts",
+      "development": "./src/bridge/device.test.ts",
+      "default": "./dist/bridge/device.test.js",
+      "import": "./dist/bridge/device.test.js",
+      "node": "./dist/bridge/device.test.js",
+      "types": "./src/bridge/device.test.ts"
+    },
+    "./bridge/dispatch-schema": {
+      "@bondery/source": "./src/bridge/dispatch-schema.ts",
+      "development": "./src/bridge/dispatch-schema.ts",
+      "default": "./dist/bridge/dispatch-schema.js",
+      "import": "./dist/bridge/dispatch-schema.js",
+      "node": "./dist/bridge/dispatch-schema.js",
+      "types": "./src/bridge/dispatch-schema.ts"
+    },
+    "./bridge/limits": {
+      "@bondery/source": "./src/bridge/limits.ts",
+      "development": "./src/bridge/limits.ts",
+      "default": "./dist/bridge/limits.js",
+      "import": "./dist/bridge/limits.js",
+      "node": "./dist/bridge/limits.js",
+      "types": "./src/bridge/limits.ts"
+    },
+    "./bridge/linkedin": {
+      "@bondery/source": "./src/bridge/linkedin.ts",
+      "development": "./src/bridge/linkedin.ts",
+      "default": "./dist/bridge/linkedin.js",
+      "import": "./dist/bridge/linkedin.js",
+      "node": "./dist/bridge/linkedin.js",
+      "types": "./src/bridge/linkedin.ts"
+    },
+    "./bridge/linkedin.test": {
+      "@bondery/source": "./src/bridge/linkedin.test.ts",
+      "development": "./src/bridge/linkedin.test.ts",
+      "default": "./dist/bridge/linkedin.test.js",
+      "import": "./dist/bridge/linkedin.test.js",
+      "node": "./dist/bridge/linkedin.test.js",
+      "types": "./src/bridge/linkedin.test.ts"
+    },
+    "./bridge/manifest": {
+      "@bondery/source": "./src/bridge/manifest.ts",
+      "development": "./src/bridge/manifest.ts",
+      "default": "./dist/bridge/manifest.js",
+      "import": "./dist/bridge/manifest.js",
+      "node": "./dist/bridge/manifest.js",
+      "types": "./src/bridge/manifest.ts"
+    },
+    "./bridge/manifest.test": {
+      "@bondery/source": "./src/bridge/manifest.test.ts",
+      "development": "./src/bridge/manifest.test.ts",
+      "default": "./dist/bridge/manifest.test.js",
+      "import": "./dist/bridge/manifest.test.js",
+      "node": "./dist/bridge/manifest.test.js",
+      "types": "./src/bridge/manifest.test.ts"
+    },
+    "./bridge/protocol": {
+      "@bondery/source": "./src/bridge/protocol.ts",
+      "development": "./src/bridge/protocol.ts",
+      "default": "./dist/bridge/protocol.js",
+      "import": "./dist/bridge/protocol.js",
+      "node": "./dist/bridge/protocol.js",
+      "types": "./src/bridge/protocol.ts"
+    },
+    "./bridge/protocol.test": {
+      "@bondery/source": "./src/bridge/protocol.test.ts",
+      "development": "./src/bridge/protocol.test.ts",
+      "default": "./dist/bridge/protocol.test.js",
+      "import": "./dist/bridge/protocol.test.js",
+      "node": "./dist/bridge/protocol.test.js",
+      "types": "./src/bridge/protocol.test.ts"
+    },
+    "./bridge/run": {
+      "@bondery/source": "./src/bridge/run.ts",
+      "development": "./src/bridge/run.ts",
+      "default": "./dist/bridge/run.js",
+      "import": "./dist/bridge/run.js",
+      "node": "./dist/bridge/run.js",
+      "types": "./src/bridge/run.ts"
+    },
+    "./bridge/run.test": {
+      "@bondery/source": "./src/bridge/run.test.ts",
+      "development": "./src/bridge/run.test.ts",
+      "default": "./dist/bridge/run.test.js",
+      "import": "./dist/bridge/run.test.js",
+      "node": "./dist/bridge/run.test.js",
+      "types": "./src/bridge/run.test.ts"
     },
     "./constants/dev-ports": {
       "@bondery/source": "./src/constants/dev-ports.ts",

@@ -136,11 +136,13 @@ function main() {
   const packagePaths = [
     "package.json",
     "apps/api/package.json",
+    "apps/bridge/package.json",
     "apps/webapp/package.json",
     "apps/chrome-extension/package.json",
     "apps/website/package.json",
     "apps/mobile/package.json",
     "packages/branding/package.json",
+    "packages/connectors/package.json",
     "packages/db/package.json",
     "packages/emails/package.json",
     "packages/helpers/package.json",
@@ -198,6 +200,18 @@ function main() {
   } catch (error) {
     errors.push(
       `MIN_EXTENSION_VERSION is above the recorded live extension version: ${error.stderr ?? error.message}`.trim(),
+    );
+  }
+
+  try {
+    execSync("node scripts/check/check-min-bridge-version.mjs", {
+      cwd: root,
+      encoding: "utf8",
+      stdio: "pipe",
+    });
+  } catch (error) {
+    errors.push(
+      `MIN_BRIDGE_VERSION is not a 3-part semver: ${error.stderr ?? error.message}`.trim(),
     );
   }
 

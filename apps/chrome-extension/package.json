@@ -19,7 +19,8 @@
     "react-dom": "^19.3.0",
     "react-email": "^6.11.16",
     "react-i18next": "^18.0.3",
-    "transliteration": "^2.7.0"
+    "transliteration": "^2.7.0",
+    "@bondery/connectors": "workspace:*"
   },
   "description": "Bondery Extension",
   "devDependencies": {
@@ -49,7 +50,8 @@
     "postinstall": "wxt prepare",
     "prebuild": "tsx scripts/generate-icons.ts",
     "zip": "pnpm exec wxt zip",
-    "zip:firefox": "pnpm exec wxt zip -b firefox"
+    "zip:firefox": "pnpm exec wxt zip -b firefox",
+    "test": "tsx --test 'src/**/*.test.ts'"
   },
   "type": "module",
   "version": "1.12.1"

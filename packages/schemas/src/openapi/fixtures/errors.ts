@@ -76,6 +76,13 @@ export const EXAMPLE_ERROR_426 = exampleError({
   type: "invalid_request_error",
 });
 
+/** Bridge run over its connection, enrichment, or daily cap. */
+export const EXAMPLE_ERROR_422 = exampleError({
+  code: "bridge_run_limit_reached",
+  message: "This run has reached its limit",
+  type: "invalid_request_error",
+});
+
 /** Relationship duplicate from POST /api/contacts/:id/relationships. */
 export const EXAMPLE_ERROR_409 = exampleError({
   code: "relationship_already_exists",

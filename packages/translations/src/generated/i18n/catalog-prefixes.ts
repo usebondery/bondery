@@ -8,6 +8,8 @@ export type AddPeopleToGroupSelectionModalPrefix = never;
 
 export type AppNavigationPrefix = never;
 
+export type BridgePrefix = "Common" | "Connect" | "Done" | "Notice" | "Notice.AttentionOn" | "Notice.CheckIn" | "Notice.LinkedInSignIn" | "Notice.PeopleAdded" | "Notice.Restricted" | "Notice.SignedOut" | "Notice.StillRunning" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "Preferences" | "Settings" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm" | "Settings.General" | "Settings.Sync" | "Settings.Tabs" | "Tray" | "Tray.HoverLabel" | "Tray.Status" | "Weekday" | "Welcome" | "Window";
+
 export type CommandPalettePrefix = never;
 
 export type CommonPrefix = "a11y" | "actions" | "app" | "confirm" | "dates" | "errors" | "errors.api" | "errors.auth" | "feedback";
@@ -128,7 +130,7 @@ export type PersonTabsPrefix = never;
 
 export type ReminderDigestEmailPrefix = "dateTypes";
 
-export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "CardDav" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.ThunderbirdImport" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.outlook" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "DataManagement.VCardImport.Sources.seznam" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
+export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "CardDav" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.Sync" | "DataManagement.ThunderbirdImport" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.outlook" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "DataManagement.VCardImport.Sources.seznam" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
 
 export type ShareContactEmailBodyPrefix = "labels";
 
@@ -167,6 +169,7 @@ export interface NamespacePrefixes {
   "AccountDeletedEmail": AccountDeletedEmailPrefix;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalPrefix;
   "AppNavigation": AppNavigationPrefix;
+  "Bridge": BridgePrefix;
   "CommandPalette": CommandPalettePrefix;
   "common": CommonPrefix;
   "ContactActionMenu": ContactActionMenuPrefix;

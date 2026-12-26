@@ -1,5 +1,9 @@
 {
   "Approve": "Approve",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge on this computer wants to sign in to {host}.",
+  "BridgeSignOutHint": "You can sign out this computer any time in Settings → Sync.",
+  "BridgeTitle": "Sign in to Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome Extension",
   "Deny": "Deny",
   "Description": "{clientName} is requesting access to your Bondery account.",
@@ -23,7 +27,7 @@
     "phone": "View your phone number",
     "profile": "View your profile information"
   },
-  "Title": "Authorize Application",
+  "Title": "Authorize application",
   "UnexpectedError": "An unexpected error occurred. Please try again.",
   "UnknownClientName": "Unknown application",
   "WebappClientName": "Bondery"

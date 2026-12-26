@@ -1022,6 +1022,14 @@
       "node": "./dist/globals/important-dates.js",
       "types": "./src/globals/important-dates.ts"
     },
+    "./globals/min-bridge-version.test": {
+      "@bondery/source": "./src/globals/min-bridge-version.test.ts",
+      "development": "./src/globals/min-bridge-version.test.ts",
+      "default": "./dist/globals/min-bridge-version.test.js",
+      "import": "./dist/globals/min-bridge-version.test.js",
+      "node": "./dist/globals/min-bridge-version.test.js",
+      "types": "./src/globals/min-bridge-version.test.ts"
+    },
     "./globals/mobile-query": {
       "@bondery/source": "./src/globals/mobile-query.ts",
       "development": "./src/globals/mobile-query.ts",
@@ -1117,6 +1125,22 @@
       "import": "./dist/infra/build-metadata.test.js",
       "node": "./dist/infra/build-metadata.test.js",
       "types": "./src/infra/build-metadata.test.ts"
+    },
+    "./instagram/parseInstagramProfilePath": {
+      "@bondery/source": "./src/instagram/parseInstagramProfilePath.ts",
+      "development": "./src/instagram/parseInstagramProfilePath.ts",
+      "default": "./dist/instagram/parseInstagramProfilePath.js",
+      "import": "./dist/instagram/parseInstagramProfilePath.js",
+      "node": "./dist/instagram/parseInstagramProfilePath.js",
+      "types": "./src/instagram/parseInstagramProfilePath.ts"
+    },
+    "./instagram/parseInstagramProfilePath.test": {
+      "@bondery/source": "./src/instagram/parseInstagramProfilePath.test.ts",
+      "development": "./src/instagram/parseInstagramProfilePath.test.ts",
+      "default": "./dist/instagram/parseInstagramProfilePath.test.js",
+      "import": "./dist/instagram/parseInstagramProfilePath.test.js",
+      "node": "./dist/instagram/parseInstagramProfilePath.test.js",
+      "types": "./src/instagram/parseInstagramProfilePath.test.ts"
     },
     "./instagram/parseInstagramUsername": {
       "@bondery/source": "./src/instagram/parseInstagramUsername.ts",
@@ -1366,6 +1390,22 @@
       "node": "./dist/phone/types.js",
       "types": "./src/phone/types.ts"
     },
+    "./platform/linkedin-handle": {
+      "@bondery/source": "./src/platform/linkedin-handle.ts",
+      "development": "./src/platform/linkedin-handle.ts",
+      "default": "./dist/platform/linkedin-handle.js",
+      "import": "./dist/platform/linkedin-handle.js",
+      "node": "./dist/platform/linkedin-handle.js",
+      "types": "./src/platform/linkedin-handle.ts"
+    },
+    "./platform/linkedin-handle.test": {
+      "@bondery/source": "./src/platform/linkedin-handle.test.ts",
+      "development": "./src/platform/linkedin-handle.test.ts",
+      "default": "./dist/platform/linkedin-handle.test.js",
+      "import": "./dist/platform/linkedin-handle.test.js",
+      "node": "./dist/platform/linkedin-handle.test.js",
+      "types": "./src/platform/linkedin-handle.test.ts"
+    },
     "./platform/linkedin-utils": {
       "@bondery/source": "./src/platform/linkedin-utils.ts",
       "development": "./src/platform/linkedin-utils.ts",
@@ -1541,6 +1581,38 @@
       "import": "./dist/socials/apply-web-page.test.js",
       "node": "./dist/socials/apply-web-page.test.js",
       "types": "./src/socials/apply-web-page.test.ts"
+    },
+    "./socials/canonical": {
+      "@bondery/source": "./src/socials/canonical.ts",
+      "development": "./src/socials/canonical.ts",
+      "default": "./dist/socials/canonical.js",
+      "import": "./dist/socials/canonical.js",
+      "node": "./dist/socials/canonical.js",
+      "types": "./src/socials/canonical.ts"
+    },
+    "./socials/canonical-fixtures": {
+      "@bondery/source": "./src/socials/canonical-fixtures.ts",
+      "development": "./src/socials/canonical-fixtures.ts",
+      "default": "./dist/socials/canonical-fixtures.js",
+      "import": "./dist/socials/canonical-fixtures.js",
+      "node": "./dist/socials/canonical-fixtures.js",
+      "types": "./src/socials/canonical-fixtures.ts"
+    },
+    "./socials/canonical-profile": {
+      "@bondery/source": "./src/socials/canonical-profile.ts",
+      "development": "./src/socials/canonical-profile.ts",
+      "default": "./dist/socials/canonical-profile.js",
+      "import": "./dist/socials/canonical-profile.js",
+      "node": "./dist/socials/canonical-profile.js",
+      "types": "./src/socials/canonical-profile.ts"
+    },
+    "./socials/canonical.test": {
+      "@bondery/source": "./src/socials/canonical.test.ts",
+      "development": "./src/socials/canonical.test.ts",
+      "default": "./dist/socials/canonical.test.js",
+      "import": "./dist/socials/canonical.test.js",
+      "node": "./dist/socials/canonical.test.js",
+      "types": "./src/socials/canonical.test.ts"
     },
     "./socials/normalize-website-url": {
       "@bondery/source": "./src/socials/normalize-website-url.ts",

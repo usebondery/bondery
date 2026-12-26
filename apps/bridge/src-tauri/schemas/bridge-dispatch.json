@@ -1,0 +1,187 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": false,
+          "description": "Session takes no arguments",
+          "properties": {},
+          "title": "BridgeSessionArgs",
+          "type": "object"
+        },
+        "op": {
+          "const": "session",
+          "description": "Read whether the LinkedIn session is signed in",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchSession",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": false,
+          "description": "Baseline takes no arguments",
+          "properties": {},
+          "title": "BridgeBaselineArgs",
+          "type": "object"
+        },
+        "op": {
+          "const": "baseline",
+          "description": "Read one page and set the watermark. Import nothing.",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchBaseline",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": false,
+          "description": "Watermark and URNs already seen",
+          "properties": {
+            "recentUrns": {
+              "description": "LinkedIn URNs already seen for this account",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            "watermarkMs": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Stop paging at this createdAt time, in epoch milliseconds. Null on a cold run."
+            }
+          },
+          "required": ["recentUrns", "watermarkMs"],
+          "title": "BridgeDiscoverArgs",
+          "type": "object"
+        },
+        "op": {
+          "const": "discover",
+          "description": "Find connections newer than the watermark",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchDiscover",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "additionalProperties": false,
+          "description": "Profile to read",
+          "properties": {
+            "handle": {
+              "description": "LinkedIn handle to enrich",
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": ["handle"],
+          "title": "BridgeEnrichArgs",
+          "type": "object"
+        },
+        "op": {
+          "const": "enrich",
+          "description": "Read one LinkedIn profile",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "args", "op"],
+      "title": "BridgeDispatchEnrich",
+      "type": "object"
+    }
+  ],
+  "title": "BridgeDispatch"
+}

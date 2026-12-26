@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { getPrismaPool, prisma } from "@bondery/db";
 import type { FastifyBaseLogger } from "fastify";
 import { revokeEndedReviewerGrants } from "../bootstrap/revoke-expired-reviewers.js";
+import { runBridgeCleanup } from "../bridge/cleanup.js";
 import { inspectDatabaseTls, logCertificateExpiry } from "../data/postgres-tls.js";
 import { REDIS_TLS_CERT_FILE_ENV } from "../data/redis-connection-options.js";
 import {
@@ -79,6 +80,12 @@ async function checkRedisCertificates(log: FastifyBaseLogger): Promise<void> {
       "Redis TLS certificate check complete",
     );
   }
+}
+
+/** Daily Bridge retention. Deletes old runs and signs out idle devices. */
+export async function runBridgeCleanupJob(log: FastifyBaseLogger): Promise<void> {
+  const result = await runBridgeCleanup(new Date());
+  log.info(result, "Bridge cleanup complete");
 }
 
 /** Nightly enrich-queue cleanup — calls cleanup_stale_enrich_queue() in Postgres. */

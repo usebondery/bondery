@@ -1,0 +1,271 @@
+{
+  "Common": {
+    "Failed": "Isso não funcionou. Tente novamente."
+  },
+  "Connect": {
+    "Cancel": "Cancelar",
+    "Continue": "Continuar para o LinkedIn",
+    "ElsewhereBody": "O LinkedIn já sincroniza em {computer}.",
+    "ElsewhereHere": "Ligar também aqui",
+    "Expect": "O LinkedIn pode enviar-lhe um e-mail sobre um novo início de sessão. É o Bondery Bridge.",
+    "Failed": "Não foi possível estabelecer a ligação com o LinkedIn. Tente novamente quando estiver pronto.",
+    "Lead": "O Bondery Bridge identifica as pessoas com quem acabou de estabelecer contacto e adiciona-as ao Bondery.",
+    "NeverMessages": "Ler as suas mensagens ou o seu feed.",
+    "NeverPassword": "Guardar a sua palavra-passe do LinkedIn.",
+    "NeverPost": "Publicar, gostar ou enviar convites.",
+    "NeverTitle": "O que o Bondery Bridge nunca faz",
+    "NotNow": "Agora não",
+    "PaceBody": "Uma vez por dia, no máximo 25 perfis, a um ritmo humano.",
+    "ReadsList": "A sua lista de ligações, para detetar as novas.",
+    "ReadsProfile": "Perfis de novos contactos e de pessoas já registadas no Bondery com uma ligação ao LinkedIn: cargo, formação, localização e fotografia.",
+    "ReadsTitle": "O que lê",
+    "Risk": "As regras do LinkedIn não permitem ferramentas automáticas. Mantemos o Bondery Bridge lento e ele para no primeiro aviso do LinkedIn. Mesmo assim, o LinkedIn pode limitar a sua conta.",
+    "SetPassword": "Definir uma palavra-passe do LinkedIn",
+    "ShowWindow": "Mostrar a janela do LinkedIn",
+    "SignInNote": "Inicie sessão com o e-mail e a palavra-passe do LinkedIn. O início de sessão com Google e Apple não funciona nesta janela.",
+    "Title": "Ligar o LinkedIn",
+    "Waiting": "Inicie sessão no LinkedIn na outra janela. Se o LinkedIn pedir um código, introduza-o lá.",
+    "WindowTitle": "Iniciar sessão no LinkedIn – Bondery Bridge",
+    "WrongBody": "Iniciou sessão como {newName}. O Bondery Bridge estava ligado a {oldName}.",
+    "WrongHelp": "Se mudar, só são adicionadas as ligações que {newName} fizer a partir de agora.",
+    "WrongStay": "Iniciar sessão como {oldName}",
+    "WrongSwitch": "Mudar para {newName}",
+    "WrongTitle": "Outra conta do LinkedIn"
+  },
+  "Done": {
+    "Attention": "Avisar-me quando algo precisar de atenção",
+    "Body": "Ligado como {name}. A partir de agora, as pessoas com quem se liga no LinkedIn aparecem no Bondery no dia seguinte.",
+    "Done": "Concluído",
+    "ImportBody": "Importe-as uma vez a partir de uma exportação do LinkedIn.",
+    "ImportLink": "Importar as ligações existentes",
+    "MacHint": "O Bondery Bridge fica na barra de menus, no topo do ecrã.",
+    "Title": "Está tudo pronto",
+    "WindowsHint": "O Bondery Bridge fica na área de notificação. Clique em ^ junto ao relógio e arraste o ícone para a barra de tarefas."
+  },
+  "Notice": {
+    "AttentionOn": {
+      "Body": "O Bondery Bridge avisa aqui quando algo precisar de atenção.",
+      "Title": "As notificações estão ativas"
+    },
+    "CheckIn": {
+      "Body": "O LinkedIn precisa de o ver cerca de uma vez por mês. Demora alguns segundos.",
+      "Title": "Abra o LinkedIn uma vez"
+    },
+    "LinkedInSignIn": {
+      "Body": "O Bondery Bridge não pode adicionar novas ligações enquanto não o fizer.",
+      "Title": "Inicie sessão no LinkedIn outra vez"
+    },
+    "PeopleAdded": {
+      "BodyCount": "Do LinkedIn.",
+      "BodyMore": "{first}, {second} e mais {count} do LinkedIn.",
+      "BodyOne": "{name} do LinkedIn.",
+      "BodyTwo": "{first} e {second} do LinkedIn.",
+      "Title": "{count} pessoas novas no Bondery"
+    },
+    "Restricted": {
+      "Body": "O LinkedIn mostrou um aviso na sua conta. Verifique o LinkedIn e volte a ligá-lo.",
+      "Title": "O Bondery Bridge parou de sincronizar o LinkedIn"
+    },
+    "SignedOut": {
+      "Body": "Inicie sessão outra vez para continuar a adicionar ligações do LinkedIn.",
+      "Title": "A sessão do Bondery Bridge foi terminada"
+    },
+    "StillRunning": {
+      "Body": "Clique no ícone junto ao relógio para o abrir ou sair.",
+      "Title": "O Bondery Bridge continua em funcionamento"
+    },
+    "Throttled": {
+      "Body": "O Bondery Bridge tenta outra vez dentro de alguns dias. Não precisa de fazer nada.",
+      "Title": "O LinkedIn está a abrandar"
+    },
+    "UpdateRequired": {
+      "Body": "Esta versão já não funciona com {host}.",
+      "Title": "Atualize o Bondery Bridge para continuar a sincronizar"
+    },
+    "Watchdog": {
+      "Body": "Abra-o para ver porquê.",
+      "Title": "O Bondery Bridge não sincroniza desde {weekday}"
+    }
+  },
+  "Preferences": {
+    "Dark": "Escuro",
+    "Language": "Idioma",
+    "LanguageSearch": "Pesquisar idioma...",
+    "Light": "Claro",
+    "System": "Sistema",
+    "Theme": "Tema",
+    "Title": "Preferências"
+  },
+  "Settings": {
+    "Account": {
+      "AccountSettings": "Definições da conta",
+      "DifferentServer": "Usar outro servidor",
+      "ServerLabel": "Endereço do servidor",
+      "SignOut": "Terminar sessão"
+    },
+    "Advanced": {
+      "DataTitle": "Dados neste computador",
+      "Export": "Exportar o diagnóstico",
+      "ExportAction": "Exportar",
+      "ExportDone": "Diagnóstico guardado.",
+      "ExportFailed": "O Bondery Bridge não conseguiu guardar o ficheiro de diagnóstico.",
+      "ExportHelp": "O ficheiro inclui detalhes de depuração para o suporte. Não tem segredos de início de sessão.",
+      "Remove": "Remover todos os dados",
+      "RemoveHelp": "Encerra a sua sessão, desliga a ligação ao LinkedIn e elimina tudo o que está guardado aqui.",
+      "SupportTitle": "Suporte",
+      "Uninstall": "Desinstalar o Bondery Bridge",
+      "UninstallHelp": "Elimina todos os dados e envia a aplicação para o Caixote do Lixo."
+    },
+    "Confirm": {
+      "Cancel": "Cancelar",
+      "DisconnectAction": "Desligar",
+      "DisconnectBody": "O Bondery Bridge deixa de adicionar ligações e termina a sessão do LinkedIn neste computador. As pessoas que já adicionou ficam no Bondery.",
+      "DisconnectTitle": "Desligar o LinkedIn?",
+      "RemoveAction": "Remover e sair",
+      "RemoveBody": "Isto termina a sessão, desliga o LinkedIn, apaga tudo o que o Bondery Bridge guardou neste computador e sai. As pessoas já adicionadas ficam no Bondery.",
+      "RemoveTitle": "Remover todos os dados do Bondery Bridge?",
+      "ServerAction": "Terminar sessão e continuar",
+      "ServerBody": "Para usar outro servidor, o Bondery Bridge termina a sessão primeiro. O LinkedIn permanece ligado.",
+      "SignOutAction": "Terminar sessão",
+      "SignOutBody": "A sincronização pára até voltar a iniciar sessão. O LinkedIn permanece ligado.",
+      "SignOutTitle": "Terminar a sessão do Bondery?",
+      "UninstallAction": "Desinstalar",
+      "UninstallBody": "Isto termina a sessão no Bondery, desliga o LinkedIn neste computador e apaga tudo o que o Bondery Bridge guardou aqui. As pessoas que já adicionou ficam no Bondery.",
+      "UninstallTitle": "Desinstalar o Bondery Bridge?"
+    },
+    "General": {
+      "Attention": "Avisar-me quando algo precisar de atenção",
+      "AttentionHelp": "Quando precisar de iniciar sessão, atualizar ou consultar o LinkedIn.",
+      "NeedsMove": "O arranque ao iniciar sessão e as atualizações podem não funcionar enquanto o Bondery Bridge não estiver em Applications.",
+      "NeedsMoveHelp": "Saia do Bondery Bridge, arraste-o para a pasta Applications e abra-o a partir daí.",
+      "NotificationsHelp": "Não vê as notificações?",
+      "NotificationsHelpBody": "Verifique se o seu computador permite a sua utilização.",
+      "NotificationsTitle": "Notificações",
+      "OpenNotificationSettings": "Abrir as definições de notificações",
+      "PeopleAdded": "Avisar-me quando forem adicionadas pessoas novas",
+      "PeopleAddedHelp": "Depois de uma sincronização adicionar alguém ao Bondery.",
+      "StartAtLogin": "Arranque automático",
+      "StartAtLoginHelp": "Inicia em segundo plano no momento do início de sessão. Não se abre nenhuma janela.",
+      "StartupTitle": "Arranque",
+      "SyncPace": "Uma vez por dia, a aplicação adiciona novas ligações e preenche os detalhes das pessoas que já se encontram no Bondery. No máximo 25 perfis, durante a noite ou quando o seu computador for ativado."
+    },
+    "LoadFailed": "O Bondery Bridge não conseguiu ler as suas definições.",
+    "Sync": {
+      "AccountHelp": "Conta do LinkedIn neste computador",
+      "ConnectedNotice": "O LinkedIn está ligado. Não precisa de fazer mais nada.",
+      "DailyTitle": "Sincronização diária",
+      "Disconnect": "Desligar",
+      "LinkedIn": "LinkedIn",
+      "Pause": "Pausar a sincronização",
+      "PauseHelp": "O Bondery Bridge não acede ao LinkedIn até que desative esta funcionalidade.",
+      "StartsOnItsOwn": "A próxima sincronização inicia-se automaticamente.",
+      "SyncNow": "Sincronizar agora"
+    },
+    "Tabs": {
+      "Account": "Conta",
+      "Sync": "Sincronização"
+    },
+    "Title": "Definições",
+    "Version": "Versão {version}"
+  },
+  "Tray": {
+    "CheckIn": "Passar pelo LinkedIn…",
+    "ConnectLinkedIn": "Ligar o LinkedIn…",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Ação necessária",
+      "none": "Atualizado",
+      "paused": "Em pausa",
+      "stopped": "Parado",
+      "syncing": "A sincronizar",
+      "waiting": "Em espera"
+    },
+    "NextSync": "Próxima sincronização: {time}",
+    "NotSignedIn": "Sem sessão",
+    "OpenBondery": "Abrir o Bondery",
+    "Pause": "Pausar a sincronização",
+    "Quit": "Sair do Bondery Bridge",
+    "Reconnect": "Voltar a ligar o LinkedIn…",
+    "RestartToUpdate": "Reiniciar para atualizar para {version}",
+    "Resume": "Retomar a sincronização",
+    "Settings": "Definições…",
+    "SignIn": "Iniciar sessão no Bondery…",
+    "SignInLinkedIn": "Iniciar sessão no LinkedIn outra vez…",
+    "Status": {
+      "auth_required": "LinkedIn: é preciso iniciar sessão",
+      "check_in": "LinkedIn: abra-o uma vez para continuar a sincronizar",
+      "linkedin_not_connected": "O LinkedIn não está ligado",
+      "offline": "À espera da Internet",
+      "ok": "LinkedIn: sincronizado {time} · {count} adicionados",
+      "paused": "LinkedIn: em pausa",
+      "restricted": "LinkedIn: parado depois de um aviso",
+      "server_unreachable": "Não é possível contactar {host}",
+      "signed_out": "Sem sessão",
+      "synced_elsewhere": "LinkedIn: sincronizado em {computer} {time}",
+      "syncing": "LinkedIn: a sincronizar…",
+      "throttled": "LinkedIn: mais lento, próxima tentativa {day}",
+      "unsupported_server": "O seu servidor ainda não consegue sincronizar",
+      "update_required": "É precisa uma atualização para continuar a sincronizar",
+      "watching": "LinkedIn: atento a novas ligações"
+    },
+    "SyncNow": "Sincronizar agora",
+    "UpdateNow": "Atualizar agora",
+    "WhenDate": "{date} às {time}",
+    "WhenToday": "hoje às {time}"
+  },
+  "Weekday": {
+    "Fri": "sexta-feira",
+    "Mon": "segunda-feira",
+    "Sat": "sábado",
+    "Sun": "domingo",
+    "Thu": "quinta-feira",
+    "Tue": "terça-feira",
+    "Wed": "quarta-feira"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} precisa de um Bondery Bridge mais recente.",
+    "Back": "Voltar",
+    "Body": "O Bondery Bridge adiciona ao Bondery as pessoas com quem se liga no LinkedIn. Corre neste computador, uma vez por dia.",
+    "Browser": "O Bondery Bridge não conseguiu abrir o seu navegador.",
+    "Cancel": "Cancelar",
+    "Checking": "A verificar {host}…",
+    "Continue": "Continuar",
+    "Copied": "Ligação copiada. Cole-a no navegador.",
+    "CopyLink": "Copiar a ligação de início de sessão",
+    "Denied": "Cancelou o início de sessão no navegador.",
+    "ExchangeFailed": "O início de sessão não terminou. Tente outra vez.",
+    "Http": "Introduza um endereço que comece por https://.",
+    "InProgress": "O Bondery Bridge ainda está a concluir o início de sessão.",
+    "MoveContinue": "Continuar sem mover",
+    "MoveOpen": "Sair e abrir a pasta Applications",
+    "MoveStepDrag": "Arraste o Bondery Bridge para a pasta Applications.",
+    "MoveStepOpen": "Abra-o a partir daí.",
+    "MoveStepQuit": "Saia do Bondery Bridge.",
+    "MoveTitle": "Mova o Bondery Bridge para Applications",
+    "MoveWhy": "O Bondery Bridge tem de estar na pasta Applications para poder arrancar quando inicia sessão e atualizar-se sozinho.",
+    "NotBondery": "{host} não é um servidor Bondery. Introduza o endereço que usa para abrir o Bondery no navegador.",
+    "OpenBrowser": "Abrir o navegador outra vez",
+    "ServerHelp": "O endereço que usa para abrir o Bondery no navegador.",
+    "ServerLabel": "Endereço do servidor",
+    "ServerMissing": "Falta o endereço do servidor.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} usa um Bondery mais antigo que não consegue sincronizar. Peça a quem o gere para atualizar o Bondery.",
+    "SignIn": "Iniciar sessão no Bondery",
+    "Timeout": "O início de sessão demorou demasiado. Tente outra vez.",
+    "Title": "Bem-vindo ao Bondery Bridge",
+    "Tls": "O Bondery Bridge não consegue confirmar que {host} é seguro, por isso não se liga. Peça a quem gere o servidor para corrigir o certificado.",
+    "TryAgain": "Tentar outra vez",
+    "Unreachable": "Não é possível contactar {host}. Verifique o endereço e a sua ligação à Internet.",
+    "UnreachableDefault": "Não é possível estabelecer ligação com o Bondery. Verifique a sua ligação à Internet e tente novamente.",
+    "UpdateBridge": "Atualizar o Bondery Bridge",
+    "UseOwnServer": "Utilize o seu próprio servidor",
+    "WaitingBody": "Inicie sessão aí e, em seguida, volte aqui.",
+    "WaitingTitle": "Conclua o início de sessão no navegador"
+  },
+  "Window": {
+    "Close": "Fechar",
+    "Maximize": "Maximizar",
+    "Minimize": "Minimizar",
+    "Restore": "Restaurar"
+  }
+}

@@ -1,5 +1,9 @@
 {
   "Approve": "Aprovar",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "O Bondery Bridge neste computador quer iniciar sessão em {host}.",
+  "BridgeSignOutHint": "Pode terminar a sessão deste computador quando quiser em Definições → Sincronização.",
+  "BridgeTitle": "Iniciar sessão no Bondery Bridge",
   "ChromeExtensionClientName": "Extensão Chrome do Bondery",
   "Deny": "Recusar",
   "Description": "{clientName} está a pedir acesso à sua conta Bondery.",

@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "LinkedIn webview. It may reply to a dispatch. It has no other commands.",
+  "identifier": "linkedin-bridge",
+  "local": false,
+  "permissions": ["allow-connector-reply"],
+  "remote": {
+    "urls": ["https://www.linkedin.com/*"]
+  },
+  "windows": ["connector-linkedin"]
+}

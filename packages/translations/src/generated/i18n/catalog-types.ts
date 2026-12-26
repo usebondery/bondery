@@ -95,6 +95,278 @@ export type AppNavigationCatalog = {
   Settings: string;
 };
 
+export type BridgeCatalog = {
+  Common: {
+    Failed: string;
+  };
+  Connect: {
+    Cancel: string;
+    Continue: string;
+    ElsewhereBody: string;
+    ElsewhereHere: string;
+    Expect: string;
+    Failed: string;
+    Lead: string;
+    NeverMessages: string;
+    NeverPassword: string;
+    NeverPost: string;
+    NeverTitle: string;
+    NotNow: string;
+    PaceBody: string;
+    ReadsList: string;
+    ReadsProfile: string;
+    ReadsTitle: string;
+    Risk: string;
+    SetPassword: string;
+    ShowWindow: string;
+    SignInNote: string;
+    Title: string;
+    Waiting: string;
+    WindowTitle: string;
+    WrongBody: string;
+    WrongHelp: string;
+    WrongStay: string;
+    WrongSwitch: string;
+    WrongTitle: string;
+  };
+  Done: {
+    Attention: string;
+    Body: string;
+    Done: string;
+    ImportBody: string;
+    ImportLink: string;
+    MacHint: string;
+    Title: string;
+    WindowsHint: string;
+  };
+  Notice: {
+    AttentionOn: {
+      Body: string;
+      Title: string;
+    };
+    CheckIn: {
+      Body: string;
+      Title: string;
+    };
+    LinkedInSignIn: {
+      Body: string;
+      Title: string;
+    };
+    PeopleAdded: {
+      BodyCount: string;
+      BodyMore: string;
+      BodyOne: string;
+      BodyTwo: string;
+      Title: string;
+    };
+    Restricted: {
+      Body: string;
+      Title: string;
+    };
+    SignedOut: {
+      Body: string;
+      Title: string;
+    };
+    StillRunning: {
+      Body: string;
+      Title: string;
+    };
+    Throttled: {
+      Body: string;
+      Title: string;
+    };
+    UpdateRequired: {
+      Body: string;
+      Title: string;
+    };
+    Watchdog: {
+      Body: string;
+      Title: string;
+    };
+  };
+  Preferences: {
+    Dark: string;
+    Language: string;
+    LanguageSearch: string;
+    Light: string;
+    System: string;
+    Theme: string;
+    Title: string;
+  };
+  Settings: {
+    Account: {
+      AccountSettings: string;
+      DifferentServer: string;
+      ServerLabel: string;
+      SignOut: string;
+    };
+    Advanced: {
+      DataTitle: string;
+      Export: string;
+      ExportAction: string;
+      ExportDone: string;
+      ExportFailed: string;
+      ExportHelp: string;
+      Remove: string;
+      RemoveHelp: string;
+      SupportTitle: string;
+      Uninstall: string;
+      UninstallHelp: string;
+    };
+    Confirm: {
+      Cancel: string;
+      DisconnectAction: string;
+      DisconnectBody: string;
+      DisconnectTitle: string;
+      RemoveAction: string;
+      RemoveBody: string;
+      RemoveTitle: string;
+      ServerAction: string;
+      ServerBody: string;
+      SignOutAction: string;
+      SignOutBody: string;
+      SignOutTitle: string;
+      UninstallAction: string;
+      UninstallBody: string;
+      UninstallTitle: string;
+    };
+    General: {
+      Attention: string;
+      AttentionHelp: string;
+      NeedsMove: string;
+      NeedsMoveHelp: string;
+      NotificationsHelp: string;
+      NotificationsHelpBody: string;
+      NotificationsTitle: string;
+      OpenNotificationSettings: string;
+      PeopleAdded: string;
+      PeopleAddedHelp: string;
+      StartAtLogin: string;
+      StartAtLoginHelp: string;
+      StartupTitle: string;
+      SyncPace: string;
+    };
+    LoadFailed: string;
+    Sync: {
+      AccountHelp: string;
+      ConnectedNotice: string;
+      DailyTitle: string;
+      Disconnect: string;
+      LinkedIn: string;
+      Pause: string;
+      PauseHelp: string;
+      StartsOnItsOwn: string;
+      SyncNow: string;
+    };
+    Tabs: {
+      Account: string;
+      Sync: string;
+    };
+    Title: string;
+    Version: string;
+  };
+  Tray: {
+    CheckIn: string;
+    ConnectLinkedIn: string;
+    Hover: string;
+    HoverLabel: {
+      attention: string;
+      none: string;
+      paused: string;
+      stopped: string;
+      syncing: string;
+      waiting: string;
+    };
+    NextSync: string;
+    NotSignedIn: string;
+    OpenBondery: string;
+    Pause: string;
+    Quit: string;
+    Reconnect: string;
+    RestartToUpdate: string;
+    Resume: string;
+    Settings: string;
+    SignIn: string;
+    SignInLinkedIn: string;
+    Status: {
+      auth_required: string;
+      check_in: string;
+      linkedin_not_connected: string;
+      offline: string;
+      ok: string;
+      paused: string;
+      restricted: string;
+      server_unreachable: string;
+      signed_out: string;
+      synced_elsewhere: string;
+      syncing: string;
+      throttled: string;
+      unsupported_server: string;
+      update_required: string;
+      watching: string;
+    };
+    SyncNow: string;
+    UpdateNow: string;
+    WhenDate: string;
+    WhenToday: string;
+  };
+  Weekday: {
+    Fri: string;
+    Mon: string;
+    Sat: string;
+    Sun: string;
+    Thu: string;
+    Tue: string;
+    Wed: string;
+  };
+  Welcome: {
+    AppTooOld: string;
+    Back: string;
+    Body: string;
+    Browser: string;
+    Cancel: string;
+    Checking: string;
+    Continue: string;
+    Copied: string;
+    CopyLink: string;
+    Denied: string;
+    ExchangeFailed: string;
+    Http: string;
+    InProgress: string;
+    MoveContinue: string;
+    MoveOpen: string;
+    MoveStepDrag: string;
+    MoveStepOpen: string;
+    MoveStepQuit: string;
+    MoveTitle: string;
+    MoveWhy: string;
+    NotBondery: string;
+    OpenBrowser: string;
+    ServerHelp: string;
+    ServerLabel: string;
+    ServerMissing: string;
+    ServerPlaceholder: string;
+    ServerTooOld: string;
+    SignIn: string;
+    Timeout: string;
+    Title: string;
+    Tls: string;
+    TryAgain: string;
+    Unreachable: string;
+    UnreachableDefault: string;
+    UpdateBridge: string;
+    UseOwnServer: string;
+    WaitingBody: string;
+    WaitingTitle: string;
+  };
+  Window: {
+    Close: string;
+    Maximize: string;
+    Minimize: string;
+    Restore: string;
+  };
+};
+
 export type CommandPaletteCatalog = {
   ActionsGroup: string;
   AddPerson: string;
@@ -182,6 +454,15 @@ export type CommonCatalog = {
       billing_pending_subscription_store_failed: string;
       billing_subscription_upsert_failed: string;
       billing_user_lookup_failed: string;
+      bridge_client_forbidden: string;
+      bridge_device_not_found: string;
+      bridge_device_required: string;
+      bridge_device_signed_out: string;
+      bridge_outdated: string;
+      bridge_run_limit_reached: string;
+      bridge_run_not_found: string;
+      bridge_run_not_running: string;
+      bridge_run_too_soon: string;
       carddav_device_limit_exceeded: string;
       carddav_device_not_found: string;
       chat: string;
@@ -281,6 +562,7 @@ export type CommonCatalog = {
       merge_recommendation_id_required: string;
       merge_recommendation_not_found: string;
       not_found: string;
+      oauth_provider_not_configured: string;
       onboarding: string;
       onboarding_failed_to_complete_onboarding: string;
       onboarding_failed_to_dismiss_getting_started: string;
@@ -2054,6 +2336,10 @@ export type NotFoundPageCatalog = {
 
 export type OAuthConsentCatalog = {
   Approve: string;
+  BridgeClientName: string;
+  BridgeDescription: string;
+  BridgeSignOutHint: string;
+  BridgeTitle: string;
   ChromeExtensionClientName: string;
   Deny: string;
   Description: string;
@@ -2668,6 +2954,83 @@ export type SettingsPageCatalog = {
     SignOutDescription: string;
     SignOutError: string;
     SignOutWait: string;
+    Sync: {
+      ActiveAgo: string;
+      BadgeNeedsCheckIn: string;
+      BadgeNeedsSignIn: string;
+      BadgeNotConnected: string;
+      BadgePaused: string;
+      BadgeSignedOut: string;
+      BadgeSlowed: string;
+      BadgeStopped: string;
+      BadgeSyncedElsewhere: string;
+      BadgeSyncing: string;
+      BadgeUpdateNeeded: string;
+      BadgeWorking: string;
+      ColumnAdded: string;
+      ColumnDate: string;
+      ColumnFailed: string;
+      ColumnProfiles: string;
+      ColumnResult: string;
+      CopiedAddress: string;
+      CopyAddress: string;
+      Description: string;
+      DownloadMac: string;
+      DownloadWindows: string;
+      EmptyDescription: string;
+      EmptyTitle: string;
+      HistoryEmpty: string;
+      HistoryError: string;
+      HistoryTitle: string;
+      HowToInstall: string;
+      ImportCrossLink: string;
+      ImportCrossLinkAction: string;
+      InstallBrowser: string;
+      InstallSmartScreen: string;
+      InstallTitle: string;
+      LastSync: string;
+      LinkedInNamed: string;
+      LinkedInPlain: string;
+      LoadError: string;
+      LoadMore: string;
+      ManifestError: string;
+      MenuLabel: string;
+      NextSync: string;
+      NotSeenSince: string;
+      NotYetAvailable: string;
+      PhoneNote: string;
+      ReleasesFallback: string;
+      Rename: string;
+      RenameLabel: string;
+      RenameTitle: string;
+      ResultAbandoned: string;
+      ResultDone: string;
+      ResultFailed: string;
+      ResultPartial: string;
+      ResultRunning: string;
+      ResultSignIn: string;
+      ResultSlowed: string;
+      SectionTitle: string;
+      SelfHostedLabel: string;
+      SignedOutTitle: string;
+      SignedOutToast: string;
+      SignInHelp: string;
+      SignOutBody: string;
+      SignOutComputer: string;
+      SignOutConfirm: string;
+      SignOutTitle: string;
+      SummaryAddedThisMonth: string;
+      SummaryAddedThisMonth_one: string;
+      SummaryAddedThisMonth_other: string;
+      SummaryLastSynced: string;
+      SummaryWatching: string;
+      SyncHistory: string;
+      TriggerDaily: string;
+      TriggerNow: string;
+      TriggerWake: string;
+      Version: string;
+      WindowsNote: string;
+    };
     ThunderbirdImport: {
       AndMore: string;
       Back: string;
@@ -2725,13 +3088,19 @@ export type SettingsPageCatalog = {
       ImportingTitle: string;
       ImportSelected: string;
       ImportSuccess: string;
+      InstructionStep1: string;
+      InstructionStep2: string;
+      InstructionStep3: string;
+      InstructionStep4: string;
       InstructionsTitle: string;
+      IntroDescription1: string;
       IntroDescription2: string;
       IntroDescription3: string;
       IntroTitle: string;
       Invalid: string;
       InvalidFile: string;
       InvalidFileCsvOrVcf: string;
+      MobileContacts: string;
       ModalTitle: string;
       NoContactsFound: string;
       NoContactsMatchSearch: string;
@@ -3810,6 +4179,7 @@ export interface Catalog {
   "AccountDeletedEmail": AccountDeletedEmailCatalog;
   "AddPeopleToGroupSelectionModal": AddPeopleToGroupSelectionModalCatalog;
   "AppNavigation": AppNavigationCatalog;
+  "Bridge": BridgeCatalog;
   "CommandPalette": CommandPaletteCatalog;
   "common": CommonCatalog;
   "ContactActionMenu": ContactActionMenuCatalog;

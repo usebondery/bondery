@@ -1,0 +1,34 @@
+/* Window chrome that the title bar and the sidebar share. */
+:root {
+  --bridge-titlebar-height: 40px;
+  --bridge-sidebar-width: 240px;
+  --bridge-setup-panel-width: clamp(200px, 50vw - 120px, 400px);
+}
+
+@media (max-width: 759.98px) {
+  :root {
+    --bridge-sidebar-width: 80px;
+  }
+}
+
+/* The window never scrolls. Each page owns its scroll area, below the title bar. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Lexend;
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("@bondery/branding/fonts/Lexend.woff2") format("woff2");
+}
+
+/* Toasts lie under the title bar, so they never cover the window buttons. The rest of their
+   position is the shared one: centred in the window, like the dialogs. */
+.mantine-Notifications-root[data-position="top-center"] {
+  top: calc(var(--bridge-titlebar-height) + 8px);
+}

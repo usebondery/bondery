@@ -7,13 +7,22 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { messageResponseSchema } from "@bondery/schemas";
-import { callTool, deleteConfirmResponses, tamperMcpRequestState } from "./mcp-test-harness.js";
+import { mcpTestClientId } from "./cimd-test-client.js";
+import { loadTestEnv } from "./load-test-env.js";
 import type { ToolSuite } from "./mcp-tool-suite.js";
 
-const { closeToolSuite, createToolSuite, prisma } = await import("./mcp-tool-suite.js");
-const { mcpCallResult, mcpStructuredContent } = await import("./mcp-test-harness.js");
+loadTestEnv();
 
-const MCP_CLIENT_ID = "mcp-delete-client";
+const { closeToolSuite, createToolSuite, prisma } = await import("./mcp-tool-suite.js");
+const {
+  callTool,
+  deleteConfirmResponses,
+  mcpCallResult,
+  mcpStructuredContent,
+  tamperMcpRequestState,
+} = await import("./mcp-test-harness.js");
+
+const MCP_CLIENT_ID = mcpTestClientId("delete");
 const MCP_CLIENT_IDS = [MCP_CLIENT_ID];
 
 describe("mCP delete confirmation", () => {

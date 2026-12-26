@@ -13,6 +13,9 @@
  * `chrome-extension`, `webapp-api`, `webapp-api-emails`, `emails`. Pass turbo
  * task names (`webapp#dev api#dev`) for an explicit list.
  *
+ * `all` excludes `@bondery/bridge`. That `dev` script starts the desktop shell.
+ * Start it with `pnpm --filter @bondery/bridge dev` on macOS or Windows.
+ *
  * Usage:
  *   node scripts/dev/supervisor.mjs webapp
  *   node scripts/dev/supervisor.mjs "webapp#dev,api#dev"
@@ -299,6 +302,9 @@ function start() {
   }
 
   const args = ["exec", "turbo", "run", ...tasks, "--concurrency", "20"];
+  if (tasks.includes("dev")) {
+    args.push("--filter=!@bondery/bridge");
+  }
   const commandLine = ["pnpm", ...args].map(shellQuote).join(" ");
   console.log(`[dev] target: ${label}`);
   console.log(`[dev] run: ${commandLine}`);

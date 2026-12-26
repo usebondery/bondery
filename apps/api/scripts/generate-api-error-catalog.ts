@@ -66,6 +66,14 @@ function walk(dir: string) {
     for (const m of content.matchAll(new RegExp(`conflict\\([^)]*?,\\s*"(${CODE})"`, "gu"))) {
       addCode(m[1], 409, "conflict");
     }
+    for (const m of content.matchAll(new RegExp(`unprocessable\\([^)]*?,\\s*"(${CODE})"`, "gu"))) {
+      addCode(m[1], 422, "unprocessable");
+    }
+    for (const m of content.matchAll(
+      new RegExp(`payloadTooLarge\\([^)]*?,\\s*"(${CODE})"`, "gu"),
+    )) {
+      addCode(m[1], 413, "payloadTooLarge");
+    }
     for (const m of content.matchAll(
       new RegExp(`new DomainError\\([\\s\\S]*?,\\s*(\\d+),\\s*"(${CODE})"`, "gu"),
     )) {
@@ -91,6 +99,9 @@ function walk(dir: string) {
       }
       if (code === "extension_outdated") {
         addCode(code, 426, "extension");
+      }
+      if (code === "bridge_outdated") {
+        addCode(code, 426, "bridge");
       }
       if (code === "sync_protocol_mismatch" || code === "sqlite_schema_mismatch") {
         addCode(code, 426, "syncProtocol");
@@ -124,11 +135,11 @@ function extractAllCodes(dir: string): Set<string> {
       const content = readFileSync(path, "utf8");
       const patterns = [
         new RegExp(
-          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized)\\([^)]*?,\\s*"(${CODE})"`,
+          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized|unprocessable|payloadTooLarge)\\([^)]*?,\\s*"(${CODE})"`,
           "gu",
         ),
         new RegExp(
-          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized)\\(\\s*"(${CODE})"`,
+          `(?:internal|badRequest|notFound|forbidden|conflict|unauthorized|unprocessable|payloadTooLarge)\\(\\s*"(${CODE})"`,
           "gu",
         ),
         new RegExp(`new DomainError\\([\\s\\S]*?,\\s*"(${CODE})"`, "gu"),
@@ -175,6 +186,7 @@ function httpStatusFor(code: string, meta: CodeMeta): number {
   }
   if (
     code === "extension_outdated" ||
+    code === "bridge_outdated" ||
     code === "sync_protocol_mismatch" ||
     code === "sqlite_schema_mismatch"
   ) {

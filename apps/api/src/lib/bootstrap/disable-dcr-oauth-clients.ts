@@ -6,6 +6,7 @@
  * Keep rows (tokens FK to `oauth_client`). Disable, revoke tokens, delete consents.
  */
 import { prisma } from "@bondery/db";
+import { resolveFirstPartyOAuthClients } from "@bondery/helpers/env/oauth-client-ids";
 import { CIMD_CLIENT_DISCOVERY_ID, resolveTrustedOAuthClientIds } from "../auth/auth-public.js";
 
 type DisableDcrOAuthClientsResult = {
@@ -30,8 +31,9 @@ function dcrOAuthClientWhere(trustedClientIds: string[]) {
 export type { DisableDcrOAuthClientsResult };
 
 export async function disableDcrOAuthClients(): Promise<DisableDcrOAuthClientsResult> {
+  const { extension, webapp } = resolveFirstPartyOAuthClients();
   const trusted = resolveTrustedOAuthClientIds();
-  if (!trusted || trusted.size < 2) {
+  if (!extension || !webapp || !trusted) {
     throw new Error(
       "Cannot disable DCR OAuth clients unless BONDERY_PUBLIC_OAUTH_CLIENT_ID and BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID are both set",
     );

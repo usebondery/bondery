@@ -5,7 +5,13 @@
  * Also injects the network interceptor script into the MAIN world.
  */
 
-import { parseInstagramUsername, SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
+import {
+  type InstagramProfileSnapshot,
+  type NetworkMetaPayload,
+  parseNetworkMetaPayload,
+  readInstagramProfile,
+} from "@bondery/connectors/instagram";
+import { parseInstagramProfilePath, SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
 import type ReactDOM from "react-dom/client";
 import { browser } from "wxt/browser";
@@ -14,35 +20,15 @@ import { type ContentScriptContext, defineContentScript, injectScript } from "#i
 import {
   INSTAGRAM_NETWORK_MESSAGE_SOURCE,
   INSTAGRAM_NETWORK_MESSAGE_TYPE,
-  type NetworkMetaPayload,
-} from "../../features/instagram/intercept/networkInterceptor";
+} from "../../features/instagram/intercept/networkMessage";
 import InstagramButton from "../../features/instagram/ui/InstagramButton";
 import { extLog } from "../../lib/log";
-import { firstNonEmpty, nonEmpty } from "../../lib/text";
 import { renderInShadowRoot } from "../../lib/ui";
-
-const SINGLE_PATH_SEGMENT_RE = /^\/(?<group1>[^/]+)\/?$/u;
 
 // ─── Network Interceptor Communication ───────────────────────────────────────
 
 let hasInstalledInstagramNetworkResponseListener = false;
 let lastInterceptedProfileMeta: NetworkMetaPayload | null = null;
-
-function getAddressPlace(meta: NetworkMetaPayload | null): string | undefined {
-  if (!meta) {
-    return undefined;
-  }
-
-  const addressParts = [meta.addressStreet, meta.cityName, meta.zip]
-    .map((value) => value.trim())
-    .filter(Boolean);
-
-  if (addressParts.length === 0) {
-    return undefined;
-  }
-
-  return addressParts.join(", ");
-}
 
 function installInstagramNetworkResponseListener() {
   if (hasInstalledInstagramNetworkResponseListener) {
@@ -52,7 +38,8 @@ function installInstagramNetworkResponseListener() {
   hasInstalledInstagramNetworkResponseListener = true;
 
   window.addEventListener("message", (event: MessageEvent) => {
-    if (event.source !== window) {
+    // Accept only the MAIN-world interceptor of this page: same window and same origin.
+    if (event.source !== window || event.origin !== window.location.origin) {
       return;
     }
 
@@ -65,86 +52,47 @@ function installInstagramNetworkResponseListener() {
       return;
     }
 
-    const payload = data.payload as Partial<NetworkMetaPayload> | undefined;
-    if (!payload?.username) {
+    const meta = parseNetworkMetaPayload(data.payload);
+    if (!meta) {
       return;
     }
 
-    lastInterceptedProfileMeta = {
-      addressStreet: payload.addressStreet ?? "",
-      category: payload.category ?? "",
-      cityName: payload.cityName ?? "",
-      description: payload.description ?? "",
-      displayName: firstNonEmpty(payload.displayName) ?? payload.username,
-      photoUrl: payload.photoUrl ?? "",
-      username: payload.username,
-      zip: payload.zip ?? "",
-    };
-
-    extLog.debug(
-      "[instagram][network-intercept] Parsed profile metadata",
-      lastInterceptedProfileMeta,
-    );
+    lastInterceptedProfileMeta = meta;
+    extLog.debug("[instagram][network-intercept] Parsed profile metadata", meta);
   });
 }
 
 // ─── Profile Scraping ────────────────────────────────────────────────────────
 
-function getInstagramSnapshot() {
-  const username = getInstagramUsername();
-  if (!username) {
-    return null;
-  }
-
-  const interceptedMeta =
-    lastInterceptedProfileMeta?.username === username ? lastInterceptedProfileMeta : null;
-
-  const nameElement = document.querySelector(
-    ".x1lliihq.x1plvlek.xryxfnj.x1n2onr6.xyejjpt.x15dsfln.x193iq5w.xeuugli.x1fj9vlw.x13faqbe.x1vvkbs.x1s928wv.xhkezso.x1gmr53x.x1cpjm7i.x1fgarty.x1943h6x.x1i0vuye.xvs91rp.xo1l8bm.x5n08af.x10wh9bi.xpm28yp.x8viiok.x1o7cslx",
-  );
-  const displayName =
-    firstNonEmpty(interceptedMeta?.displayName, nameElement?.textContent?.trim()) ?? username;
-  const parsedName = parseInstagramUsername({
-    displayName,
-    username,
-  });
-
-  const img = document.querySelector(
-    `img[alt="${username}'s profile picture"]`,
-  ) as HTMLImageElement | null;
-
-  return {
-    displayName,
-    firstName: parsedName.firstName,
-    handle: username,
-    headline: nonEmpty(interceptedMeta?.category),
-    lastName: nonEmpty(parsedName.lastName),
-    location: getAddressPlace(interceptedMeta),
-    middleName: nonEmpty(parsedName.middleName),
-    notes: nonEmpty(interceptedMeta?.description),
-    platform: "instagram" as const,
-    profileImageUrl: firstNonEmpty(interceptedMeta?.photoUrl, img?.src),
-  };
+function getInstagramUsername(): string | null {
+  return parseInstagramProfilePath(window.location.pathname);
 }
 
-function getInstagramUsername(): string | null {
-  const { pathname } = window.location;
-  const match = pathname.match(SINGLE_PATH_SEGMENT_RE);
-
-  if (
-    match?.[1] &&
-    !["explore", "reels", "stories", "direct", "accounts", "settings"].includes(match[1])
-  ) {
-    return match[1];
-  }
-
-  return null;
+/** The profile of the page's current URL, or `null` when the URL is not a profile. */
+function getInstagramSnapshot(): InstagramProfileSnapshot | null {
+  const username = getInstagramUsername();
+  return username ? readInstagramProfile(document, username, lastInterceptedProfileMeta) : null;
 }
 
 // ─── Button Injection ────────────────────────────────────────────────────────
 
+const BUTTON_HOST_TAG = "bondery-instagram";
+
 let currentUi: ShadowRootContentScriptUi<ReactDOM.Root> | null = null;
+/** The profile the mounted button belongs to. `null` while no button is mounted. */
+let mountedUsername: string | null = null;
 let isInjecting = false;
+
+/**
+ * Whether the page needs a (new) button. Instagram is a single-page app and can keep the old
+ * button's host element in the DOM while the URL moves to another profile, so "a button exists"
+ * is not enough: it must also belong to the profile on screen.
+ */
+function needsButton(username: string | null): username is string {
+  return (
+    username !== null && (!document.querySelector(BUTTON_HOST_TAG) || mountedUsername !== username)
+  );
+}
 
 async function injectBonderyButton(ctx: ContentScriptContext) {
   if (isInjecting) {
@@ -153,7 +101,7 @@ async function injectBonderyButton(ctx: ContentScriptContext) {
 
   const username = getInstagramUsername();
 
-  if (!username) {
+  if (!needsButton(username)) {
     return;
   }
 
@@ -163,19 +111,20 @@ async function injectBonderyButton(ctx: ContentScriptContext) {
     return;
   }
 
-  // Check if button already exists
-  if (targetSection.querySelector("bondery-instagram")) {
-    return;
-  }
-
-  // Remove previous shadow root UI if navigating between profiles
-  if (currentUi) {
-    currentUi.remove();
-    currentUi = null;
-  }
+  removeMountedButton();
 
   isInjecting = true;
   await mountInstagramButton(ctx, targetSection, username);
+}
+
+/** Removes the button of the previous profile, including a host element WXT no longer tracks. */
+function removeMountedButton() {
+  currentUi?.remove();
+  currentUi = null;
+  mountedUsername = null;
+  for (const host of document.querySelectorAll(BUTTON_HOST_TAG)) {
+    host.remove();
+  }
 }
 
 async function mountInstagramButton(
@@ -187,11 +136,12 @@ async function mountInstagramButton(
     const ui = await renderInShadowRoot(ctx, {
       anchor: targetSection,
       append: "last",
-      name: "bondery-instagram",
+      name: BUTTON_HOST_TAG,
       position: "inline",
-      render: () => <InstagramButton getSnapshot={getInstagramSnapshot} username={username} />,
+      render: () => <InstagramButton getSnapshot={getInstagramSnapshot} />,
     });
     currentUi = ui;
+    mountedUsername = username;
     extLog.debug("Bondery Extension: Button injected successfully");
   } catch (error) {
     extLog.error("Bondery Extension: Button injection failed", error);
@@ -207,7 +157,14 @@ function setupObserver(ctx: ContentScriptContext) {
       return;
     }
     const username = getInstagramUsername();
-    if (username && !document.querySelector("bondery-instagram")) {
+    if (!username) {
+      // Left the profile page: a button that stays would save a profile that is no longer shown.
+      if (mountedUsername) {
+        removeMountedButton();
+      }
+      return;
+    }
+    if (needsButton(username)) {
       detachPromise(injectBonderyButton(ctx));
     }
   });

@@ -27,7 +27,13 @@ export type MergeConflictField =
   | "website"
   | "signal";
 
-export type MergeRecommendationReason = "fullName" | "email" | "phone";
+export type MergeRecommendationReason =
+  | "fullName"
+  | "email"
+  | "phone"
+  | "same_linkedin_handle"
+  | "same_instagram_handle"
+  | "same_facebook_handle";
 
 export interface MergeRecommendation {
   id: string;

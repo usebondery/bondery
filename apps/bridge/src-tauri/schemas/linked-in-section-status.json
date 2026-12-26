@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Whether this profile section was read",
+  "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+  "title": "LinkedInSectionStatus",
+  "type": "string"
+}

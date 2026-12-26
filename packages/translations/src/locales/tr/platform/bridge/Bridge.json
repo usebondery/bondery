@@ -1,0 +1,271 @@
+{
+  "Common": {
+    "Failed": "Bu işe yaramadı. Tekrar dene."
+  },
+  "Connect": {
+    "Cancel": "İptal",
+    "Continue": "LinkedIn’e devam et",
+    "ElsewhereBody": "LinkedIn zaten {computer} üzerinde eşitleniyor.",
+    "ElsewhereHere": "Burada da bağlan",
+    "Expect": "LinkedIn sana yeni bir oturum açma hakkında e-posta gönderebilir. Bu, Bondery Bridge.",
+    "Failed": "LinkedIn bağlanmadı. Hazır olduğunda tekrar dene.",
+    "Lead": "Bondery Bridge, yeni bağlantı kurduğun kişileri bulur ve onları Bondery'ye ekler.",
+    "NeverMessages": "İletilerini veya akışını okumak.",
+    "NeverPassword": "LinkedIn parolanı saklamak.",
+    "NeverPost": "Gönderi paylaşmak, beğenmek veya davet göndermek.",
+    "NeverTitle": "Bondery Bridge'in asla yapmadığı şeyler",
+    "NotNow": "Şimdi değil",
+    "PaceBody": "Günde bir, en fazla 25 profil, insan hızında.",
+    "ReadsList": "Yeni kişileri fark etmek için kişi listen.",
+    "ReadsProfile": "Yeni bağlantıların ve Bondery'de zaten bulunan, LinkedIn bağlantısı olan kişilerin profilleri: iş, eğitim, konum ve fotoğraf.",
+    "ReadsTitle": "Okudukları",
+    "Risk": "LinkedIn kuralları otomatik araçlara izin vermez. Bondery Bridge’i yavaş tutarız ve LinkedIn’in ilk uyarısında durur. Yine de LinkedIn hesabını kısıtlayabilir.",
+    "SetPassword": "LinkedIn parolası belirle",
+    "ShowWindow": "LinkedIn penceresini göster",
+    "SignInNote": "LinkedIn e-postan ve parolanla oturum aç. Google ve Apple ile oturum açma bu pencerede çalışmaz.",
+    "Title": "LinkedIn’e bağlan",
+    "Waiting": "Diğer pencerede LinkedIn oturumu aç. LinkedIn kod isterse, onu oraya gir.",
+    "WindowTitle": "LinkedIn'de oturum aç – Bondery Bridge",
+    "WrongBody": "Oturum açılan hesap: {newName}. Bondery Bridge, {oldName} hesabına bağlıydı.",
+    "WrongHelp": "Geçersen, bundan sonra yalnızca {newName} hesabının kurduğu kişiler eklenir.",
+    "WrongStay": "{oldName} olarak oturum aç",
+    "WrongSwitch": "{newName} hesabına geç",
+    "WrongTitle": "Farklı LinkedIn hesabı"
+  },
+  "Done": {
+    "Attention": "Bir şey dikkat istediğinde bana bildir",
+    "Body": "{name} olarak bağlandı. Bundan sonra LinkedIn’de bağlandığın kişiler ertesi gün Bondery’de görünür.",
+    "Done": "Tamam",
+    "ImportBody": "Onları bir kez LinkedIn dışa aktarımından içe aktar.",
+    "ImportLink": "Mevcut kişileri içe aktar",
+    "MacHint": "Bondery Bridge menü çubuğunda, ekranın üstünde durur.",
+    "Title": "Her şey hazır",
+    "WindowsHint": "Bondery Bridge bildirim alanında durur. Saatin yanındaki ^ işaretine tıkla, sonra simgeyi görev çubuğuna sürükle."
+  },
+  "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge, bir şey dikkat istediğinde burada haber verir.",
+      "Title": "Bildirimler açık"
+    },
+    "CheckIn": {
+      "Body": "LinkedIn’in seni ayda bir kez görmesi gerekir. Birkaç saniye sürer.",
+      "Title": "LinkedIn’i bir kez aç"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bunu yapana kadar Bondery Bridge yeni kişi ekleyemez.",
+      "Title": "LinkedIn’de yeniden oturum aç"
+    },
+    "PeopleAdded": {
+      "BodyCount": "LinkedIn’den.",
+      "BodyMore": "{first}, {second} ve {count} kişi daha, LinkedIn’den.",
+      "BodyOne": "{name}, LinkedIn’den.",
+      "BodyTwo": "{first} ve {second}, LinkedIn’den.",
+      "Title": "{count} yeni kişi Bondery’de"
+    },
+    "Restricted": {
+      "Body": "LinkedIn hesabında bir uyarı gösterdi. LinkedIn’i kontrol et, sonra yeniden bağla.",
+      "Title": "Bondery Bridge, LinkedIn eşitlemesini durdurdu"
+    },
+    "SignedOut": {
+      "Body": "LinkedIn kişilerinin eklenmeye devam etmesi için yeniden oturum aç.",
+      "Title": "Bondery Bridge oturumu kapatıldı"
+    },
+    "StillRunning": {
+      "Body": "Açmak veya kapatmak için saatin yanındaki simgesine tıkla.",
+      "Title": "Bondery Bridge hâlâ çalışıyor"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge birkaç gün sonra yeniden dener. Bir şey yapmana gerek yok.",
+      "Title": "LinkedIn işleri yavaşlatıyor"
+    },
+    "UpdateRequired": {
+      "Body": "Bu sürüm {host} ile artık çalışmıyor.",
+      "Title": "Eşitleme sürsün diye Bondery Bridge’i güncelle"
+    },
+    "Watchdog": {
+      "Body": "Nedenini görmek için onu aç.",
+      "Title": "Bondery Bridge, {weekday} gününden beri eşitlemedi"
+    }
+  },
+  "Preferences": {
+    "Dark": "Koyu",
+    "Language": "Dil",
+    "LanguageSearch": "Dil ara...",
+    "Light": "Açık",
+    "System": "Sistem",
+    "Theme": "Tema",
+    "Title": "Tercihler"
+  },
+  "Settings": {
+    "Account": {
+      "AccountSettings": "Hesap ayarları",
+      "DifferentServer": "Başka bir sunucu kullan",
+      "ServerLabel": "Sunucu adresi",
+      "SignOut": "Oturumu kapat"
+    },
+    "Advanced": {
+      "DataTitle": "Bu bilgisayardaki veriler",
+      "Export": "Tanılamayı dışa aktar",
+      "ExportAction": "Dışa aktar",
+      "ExportDone": "Tanılama kaydedildi.",
+      "ExportFailed": "Bondery Bridge tanılama dosyasını kaydedemedi.",
+      "ExportHelp": "Dosyada destek için hata ayıklama ayrıntıları var. Oturum açma gizleri yok.",
+      "Remove": "Tüm verileri kaldır",
+      "RemoveHelp": "Oturumunu kapatır, LinkedIn bağlantısını keser ve burada kaydedilen her şeyi siler.",
+      "SupportTitle": "Destek",
+      "Uninstall": "Bondery Bridge uygulamasını kaldır",
+      "UninstallHelp": "Tüm verileri siler ve uygulamayı Çöp Kutusu’na taşır."
+    },
+    "Confirm": {
+      "Cancel": "İptal",
+      "DisconnectAction": "Bağlantıyı kes",
+      "DisconnectBody": "Bondery Bridge kişi eklemeyi bırakır ve bu bilgisayarda LinkedIn oturumunu kapatır. Daha önce eklenen kişiler Bondery’de kalır.",
+      "DisconnectTitle": "LinkedIn bağlantısını kes?",
+      "RemoveAction": "Kaldır ve çık",
+      "RemoveBody": "Bu işlem oturumunu kapatır, LinkedIn bağlantısını keser, Bondery Bridge'in bu bilgisayara kaydettiği her şeyi siler ve çıkar. Zaten eklenen kişiler Bondery'de kalır.",
+      "RemoveTitle": "Tüm Bondery Bridge verileri kaldırılsın mı?",
+      "ServerAction": "Oturumu kapat ve devam et",
+      "ServerBody": "Başka bir sunucu kullanmak için Bondery Bridge önce oturumu kapatır. LinkedIn bağlı kalır.",
+      "SignOutAction": "Oturumu kapat",
+      "SignOutBody": "Yeniden oturum açana kadar eşitleme durur. LinkedIn bağlı kalır.",
+      "SignOutTitle": "Bondery oturumunu kapat?",
+      "UninstallAction": "Kaldır",
+      "UninstallBody": "Bu işlem Bondery oturumunu kapatır, bu bilgisayarda LinkedIn bağlantısını keser ve Bondery Bridge'in buraya kaydettiği her şeyi siler. Zaten eklediği kişiler Bondery'de kalır.",
+      "UninstallTitle": "Bondery Bridge kaldırılsın mı?"
+    },
+    "General": {
+      "Attention": "Bir şey dikkat istediğinde bana bildir",
+      "AttentionHelp": "Oturum açman, güncellemen veya LinkedIn’i kontrol etmen gerektiğinde.",
+      "NeedsMove": "Oturum açınca başlama ve güncellemeler, Bondery Bridge Applications klasöründe olana kadar çalışmayabilir.",
+      "NeedsMoveHelp": "Bondery Bridge uygulamasından çık, onu Applications klasörüne sürükle, sonra oradan aç.",
+      "NotificationsHelp": "Bildirimleri görmüyor musun?",
+      "NotificationsHelpBody": "Bilgisayarının bunlara izin verdiğini kontrol et.",
+      "NotificationsTitle": "Bildirimler",
+      "OpenNotificationSettings": "Bildirim ayarlarını aç",
+      "PeopleAdded": "Yeni kişiler eklenince haber ver",
+      "PeopleAddedHelp": "Bir eşitleme Bondery’ye birini eklediğinde.",
+      "StartAtLogin": "Otomatik başlatma",
+      "StartAtLoginHelp": "Giriş yapıldığında arka planda çalışmaya başlar. Herhangi bir pencere açılmaz.",
+      "StartupTitle": "Başlangıç",
+      "SyncPace": "Günde bir kez yeni bağlantılar ekler ve Bondery'de zaten bulunan kişilerin bilgilerini doldurur. En fazla 25 profil, gece boyunca veya bilgisayarın uyanınca."
+    },
+    "LoadFailed": "Bondery Bridge, ayarlarını okuyamadı.",
+    "Sync": {
+      "AccountHelp": "Bu bilgisayardaki LinkedIn hesabı",
+      "ConnectedNotice": "LinkedIn bağlı. Başka bir şey yapmana gerek yok.",
+      "DailyTitle": "Günlük eşitleme",
+      "Disconnect": "Bağlantıyı kes",
+      "LinkedIn": "LinkedIn",
+      "Pause": "Eşitlemeyi duraklat",
+      "PauseHelp": "Bondery Bridge, sen bunu kapatana kadar LinkedIn’e dokunmaz.",
+      "StartsOnItsOwn": "Bir sonraki senkronizasyon otomatik olarak başlayacaktır.",
+      "SyncNow": "Şimdi eşitle"
+    },
+    "Tabs": {
+      "Account": "Hesap",
+      "Sync": "Eşitleme"
+    },
+    "Title": "Ayarlar",
+    "Version": "Sürüm {version}"
+  },
+  "Tray": {
+    "CheckIn": "LinkedIn’e bir kez uğra…",
+    "ConnectLinkedIn": "LinkedIn’e bağlan…",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "İşlem gerekli",
+      "none": "Güncel",
+      "paused": "Duraklatıldı",
+      "stopped": "Durduruldu",
+      "syncing": "Eşitleniyor",
+      "waiting": "Bekleniyor"
+    },
+    "NextSync": "Sonraki eşitleme: {time}",
+    "NotSignedIn": "Oturum açık değil",
+    "OpenBondery": "Bondery’yi aç",
+    "Pause": "Eşitlemeyi duraklat",
+    "Quit": "Bondery Bridge’i kapat",
+    "Reconnect": "LinkedIn’i yeniden bağla…",
+    "RestartToUpdate": "{version} sürümüne geçmek için yeniden başlat",
+    "Resume": "Eşitlemeye devam et",
+    "Settings": "Ayarlar…",
+    "SignIn": "Bondery’de oturum aç…",
+    "SignInLinkedIn": "LinkedIn’de yeniden oturum aç…",
+    "Status": {
+      "auth_required": "LinkedIn: oturum açmak gerekli",
+      "check_in": "LinkedIn: eşitleme sürsün diye bir kez aç",
+      "linkedin_not_connected": "LinkedIn bağlı değil",
+      "offline": "İnternet bekleniyor",
+      "ok": "LinkedIn: eşitlendi {time} · {count} eklendi",
+      "paused": "LinkedIn: duraklatıldı",
+      "restricted": "LinkedIn: bir uyarıdan sonra durdu",
+      "server_unreachable": "{host} adresine ulaşılamıyor",
+      "signed_out": "Oturum açık değil",
+      "synced_elsewhere": "LinkedIn: {computer} bilgisayarında eşitlendi {time}",
+      "syncing": "LinkedIn: eşitleniyor…",
+      "throttled": "LinkedIn: yavaşladı, sonraki deneme {day}",
+      "unsupported_server": "Sunucun henüz eşitleyemiyor",
+      "update_required": "Eşitlemenin sürmesi için güncelleme gerekli",
+      "watching": "LinkedIn: yeni kişileri izliyor"
+    },
+    "SyncNow": "Şimdi eşitle",
+    "UpdateNow": "Şimdi güncelle",
+    "WhenDate": "{date} saat {time}",
+    "WhenToday": "bugün saat {time}"
+  },
+  "Weekday": {
+    "Fri": "Cuma",
+    "Mon": "Pazartesi",
+    "Sat": "Cumartesi",
+    "Sun": "Pazar",
+    "Thu": "Perşembe",
+    "Tue": "Salı",
+    "Wed": "Çarşamba"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} daha yeni bir Bondery Bridge gerektiriyor.",
+    "Back": "Geri",
+    "Body": "Bondery Bridge, LinkedIn’de bağlandığın kişileri Bondery’ye ekler. Bu bilgisayarda günde bir çalışır.",
+    "Browser": "Bondery Bridge tarayıcını açamadı.",
+    "Cancel": "İptal",
+    "Checking": "{host} adresi denetleniyor…",
+    "Continue": "Devam et",
+    "Copied": "Bağlantı kopyalandı. Tarayıcına yapıştır.",
+    "CopyLink": "Oturum açma bağlantısını kopyala",
+    "Denied": "Tarayıcıda oturum açmayı iptal ettin.",
+    "ExchangeFailed": "Oturum açma bitmedi. Yeniden dene.",
+    "Http": "https:// ile başlayan bir adres gir.",
+    "InProgress": "Bondery Bridge oturum açmayı hâlâ bitiriyor.",
+    "MoveContinue": "Taşımadan devam et",
+    "MoveOpen": "Çık ve Applications klasörünü aç",
+    "MoveStepDrag": "Bondery Bridge uygulamasını Applications klasörüne sürükle.",
+    "MoveStepOpen": "Onu oradan aç.",
+    "MoveStepQuit": "Bondery Bridge uygulamasından çık.",
+    "MoveTitle": "Bondery Bridge uygulamasını Applications klasörüne taşı",
+    "MoveWhy": "Bondery Bridge, oturum açınca başlayabilmek ve kendini güncelleyebilmek için Applications klasöründe durmalı.",
+    "NotBondery": "{host} bir Bondery sunucusu değil. Bondery’yi tarayıcıda açmak için kullandığın adresi gir.",
+    "OpenBrowser": "Tarayıcıyı yeniden aç",
+    "ServerHelp": "Bondery’yi tarayıcıda açmak için kullandığın adres.",
+    "ServerLabel": "Sunucu adresi",
+    "ServerMissing": "Sunucu adresi eksik.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} eşitleme yapamayan eski bir Bondery çalıştırıyor. Onu yöneten kişiden Bondery’yi güncellemesini iste.",
+    "SignIn": "Bondery’de oturum aç",
+    "Timeout": "Oturum açma çok uzun sürdü. Yeniden dene.",
+    "Title": "Bondery Bridge’e hoş geldin",
+    "Tls": "Bondery Bridge, {host} adresinin güvenli olduğunu doğrulayamıyor, bu yüzden bağlanmaz. Sunucuyu yöneten kişiden sertifikayı düzeltmesini iste.",
+    "TryAgain": "Yeniden dene",
+    "Unreachable": "{host} adresine ulaşılamıyor. Adresi ve internet bağlantını kontrol et.",
+    "UnreachableDefault": "Bondery'ye ulaşılamıyor. İnternet bağlantını kontrol edip tekrar dene.",
+    "UpdateBridge": "Bondery Bridge’i güncelle",
+    "UseOwnServer": "Kendi sunucunu kullan",
+    "WaitingBody": "Orada oturum aç, sonra buraya dön.",
+    "WaitingTitle": "Oturum açmayı tarayıcıda bitir"
+  },
+  "Window": {
+    "Close": "Kapat",
+    "Maximize": "Ekranı kapla",
+    "Minimize": "Simge durumuna küçült",
+    "Restore": "Geri yükle"
+  }
+}

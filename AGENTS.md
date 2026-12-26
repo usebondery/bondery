@@ -31,9 +31,9 @@ Prefer a Biome rule for any code-structure rule (native rules first, GritQL plug
 
 Never answer a browser-support question from memory. Run `pnpm exec caniuse <feature>` (`@bramus/caniuse-cli`, a root dev dependency) and read its table. Run `pnpm exec caniuse --update` when it reports old data. Use modern web APIs directly, with no fallback for a browser the table shows as unsupported by the browsers we target.
 
-## Commits: commit means push
+## Commits: commit and push your work
 
-When the user asks you to commit, commit and push the branch in the same step. Never push `main` or `master` without asking first. Report a failed push; do not retry it silently.
+Commit your own finished changes before you report, on a branch that is not `main` or `master`. Leave files that the user or another agent changed. Then push that branch without asking. Never push `main` or `master` without asking first. Report a failed push; do not retry it silently.
 
 ## Translations: use DeepL
 

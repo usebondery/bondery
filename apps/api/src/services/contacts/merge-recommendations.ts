@@ -58,7 +58,14 @@ export async function hydrateMergeRecommendations(
   }
 
   const contactsById = new Map(enrichedContacts.map((contact) => [contact.id, contact]));
-  const allowedReasons: MergeRecommendationReason[] = ["fullName", "email", "phone"];
+  const allowedReasons: MergeRecommendationReason[] = [
+    "fullName",
+    "email",
+    "phone",
+    "same_linkedin_handle",
+    "same_instagram_handle",
+    "same_facebook_handle",
+  ];
   const recommendations: MergeRecommendationsResponse["recommendations"] = [];
 
   for (const row of recommendationRows) {

@@ -7,14 +7,12 @@ import {
   stripNameParentheticals,
   stripNameTitles,
 } from "@bondery/helpers/name";
+import { canonicalSocialHandle } from "@bondery/helpers/socials";
 import type { LinkedInPreparedContact } from "@bondery/schemas";
 import AdmZip from "adm-zip";
 import { parse as parseCsv } from "csv-parse/sync";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
 
-const HTTP_PROTOCOL_PATTERN = /^https?:\/\//iu;
-const QUERY_SUFFIX_PATTERN = /\?.*$/u;
-const HASH_SUFFIX_PATTERN = /#.*$/u;
 const R_N_PATTERN = /\r?\n/u;
 
 const LINKEDIN_REQUIRED_HEADERS = [
@@ -59,40 +57,15 @@ function parseLinkedInUsername(rawUrl: string): { username: string | null; norma
     return { normalizedUrl: "", username: null };
   }
 
-  try {
-    const withProtocol = HTTP_PROTOCOL_PATTERN.test(fallback) ? fallback : `https://${fallback}`;
-    const parsed = new URL(withProtocol);
-    const segments = parsed.pathname.split("/").filter(Boolean);
-
-    const inIndex = segments.findIndex((segment) => segment.toLowerCase() === "in");
-    const afterInSegment = segments[inIndex + 1];
-    const username: string | null =
-      inIndex >= 0 && afterInSegment ? afterInSegment : (segments.at(-1) ?? null);
-
-    const raw = normalizeNullableString(
-      username?.replace(QUERY_SUFFIX_PATTERN, "").replace(HASH_SUFFIX_PATTERN, ""),
-    );
-
-    if (!raw) {
-      return { normalizedUrl: fallback, username: null };
-    }
-
-    // Decode percent-encoding so handles are stored consistently with the
-    // chrome extension, which also calls decodeURIComponent on extracted handles.
-    let cleaned: string;
-    try {
-      cleaned = decodeURIComponent(raw);
-    } catch {
-      cleaned = raw;
-    }
-
-    return {
-      normalizedUrl: `${SOCIAL_PLATFORM_URL_DETAILS.linkedin.profileBaseUrlWithWww}${cleaned}`,
-      username: cleaned,
-    };
-  } catch {
+  const username = canonicalSocialHandle("linkedin", fallback);
+  if (!username) {
     return { normalizedUrl: fallback, username: null };
   }
+
+  return {
+    normalizedUrl: `${SOCIAL_PLATFORM_URL_DETAILS.linkedin.profileBaseUrlWithWww}${username}`,
+    username,
+  };
 }
 
 /** LinkedIn writes "Connected On" as `month/day/year`. */

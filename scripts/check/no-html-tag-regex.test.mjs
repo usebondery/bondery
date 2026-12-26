@@ -64,6 +64,12 @@ const CASES = [
     0,
   ],
   ["packages/helpers/src/security/set-safe-html.ts", "const SCRIPT_RE = /<script/iu;", 1],
+  // A capture group that shares its name with a tag is not a tag.
+  ["scripts/pkg/named-group.mjs", "const CAMEL_RE = /(?<head>[a-z])(?<tail>[A-Z])/gu;", 0],
+  ["scripts/pkg/back-reference.mjs", "const TWICE_RE = /(?<body>[a-z])\\k<body>/gu;", 0],
+  ["scripts/pkg/tag-after-optional.mjs", "const OPTIONAL_RE = /x?<head>/u;", 1],
+  ["scripts/pkg/tag-after-k.mjs", "const AFTER_K_RE = /k<body>/u;", 1],
+  ["scripts/pkg/tag-in-named-group.mjs", "const IN_GROUP_RE = /(?<head><head>)/u;", 1],
   [
     "scripts/check/html-markup.mjs",
     readFileSync(join(repoRoot, "scripts/check/html-markup.mjs"), "utf8"),

@@ -1,0 +1,125 @@
+---
+title: Bondery Bridge
+description: Connect Bondery Bridge to a self-hosted Bondery server. Forward the discovery pointer and manifest, then confirm the OAuth client and version floor.
+icon: Devices
+last_updated: 2026-12-25
+---
+
+Bondery Bridge is the desktop tray app. A user types the address they open in their browser. The app then finds the API.
+
+No extra env var is required. Upgrade the stack. `release-migrate` provisions the Bridge OAuth client.
+
+## Requirements
+
+- HTTPS with a publicly trusted certificate on the API host and the webapp host.
+- The reverse proxy forwards `/.well-known/bondery` on the webapp and website hosts.
+- The reverse proxy forwards `/bridge/manifest` on the API host.
+- The API and webapp hosts are reachable from the user's computer.
+
+The Bridge refuses `http://`, except `localhost` and `127.0.0.1` for local development. It never offers to skip TLS verification.
+
+## Which address
+
+Give your users the webapp address or the website address. Those are the addresses they already open in a browser.
+
+The API is often on another host that users never see. The pointer at `/.well-known/bondery` exists for that reason: it leads from the address a person knows to the API.
+
+The API address also works. All the addresses of one server give the same result, because the manifest names the webapp and the Bridge keeps that address.
+
+## Discovery
+
+1. The user enters an address of your server.
+2. The Bridge sends `GET {address}/.well-known/bondery`.
+3. That route returns HTTP 308 to `{API}/bridge/manifest`.
+4. If step 2 returns 404, the Bridge tries `GET {address}/bridge/manifest`. The user may have typed the API address.
+5. The Bridge stores `webappUrl` from the manifest as the server address. It does not store the typed text.
+
+Verify the pointer:
+
+<PlatformCode
+  posix={`curl -sI https://bondery.example.com/.well-known/bondery`}
+  windows={`curl.exe -sI https://bondery.example.com/.well-known/bondery`}
+/>
+
+Expect `308` and a `Location` header that ends in `/bridge/manifest`.
+
+Then read the manifest:
+
+<PlatformCode
+  posix={`curl -sS https://api.bondery.example.com/bridge/manifest`}
+  windows={`curl.exe -sS https://api.bondery.example.com/bridge/manifest`}
+/>
+
+## Manifest
+
+`GET /bridge/manifest` is public. It returns:
+
+| Field | Meaning |
+|---|---|
+| `apiBaseUrl` | API origin the Bridge calls |
+| `webappUrl` | Webapp origin. The Bridge shows it and opens it with **Open Bondery**. The API reads it from `BONDERY_PUBLIC_WEBAPP_URL` |
+| `oauth.clientId` | Always `bondery-bridge` |
+| `oauth.issuer` | `{API}/auth` |
+| `oauth.authorizationEndpoint` | Authorize URL |
+| `oauth.tokenEndpoint` | Token URL |
+| `oauth.revocationEndpoint` | Revoke URL |
+| `oauth.scopes` | Scopes the Bridge may request |
+| `minBridgeVersion` | Oldest Bridge this server accepts |
+| `capabilities.linkedinConnectionSync` | `true` when this server accepts LinkedIn connection sync |
+| `downloads` | Places to get the Bridge. Each has a `kind` (`microsoft-store`, `appinstaller` or `dmg`) and a `url`. Empty until a Bridge release is published |
+
+`capabilities.linkedinConnectionSync` is also the operator stop switch. When it is `false`, the Bridge shows that the server cannot sync yet.
+
+## OAuth client
+
+The client id is the constant `bondery-bridge`. It is not an env var. An installed binary cannot learn a per-server id.
+
+`provisionBridgeClient` upserts a native public client:
+
+| Field | Value |
+|---|---|
+| `clientId` | `bondery-bridge` |
+| type | `native` |
+| public | `true` |
+| redirect | `http://127.0.0.1/oauth/callback` (the port varies) |
+| PKCE | required |
+| consent | required |
+
+`release-migrate` runs this on every deploy and on self-host start. There is nothing to set.
+
+## Version floor
+
+`MIN_BRIDGE_VERSION` lives in `packages/helpers/src/globals/paths.ts`. The current value is `0.1.0`.
+
+Every Bridge call sends `X-Bondery-Bridge-Version`. If the header is missing, or the version is below `MIN_BRIDGE_VERSION`, `bridge` area routes return `426` with code `bridge_outdated`.
+
+The coordinated-deploy rule for the webapp and the API does not apply to the Bridge. Self-hosted servers can run an older Bondery than the installed app. The header, the `426` response, and the manifest capabilities are the compatibility contract.
+
+Raise `MIN_BRIDGE_VERSION` only when older Bridge builds must stop. Then tell users to install a newer Bridge.
+
+## How users connect
+
+1. Open Bondery Bridge.
+2. Choose **Use your own server**.
+3. Enter the webapp address, for example `bondery.example.com`. Choose **Continue**.
+4. Sign in in the system browser.
+
+On a self-hosted webapp, **Settings → Data management → Sync** shows that same address with a copy button.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `{host} isn't a Bondery server` | `/.well-known/bondery` returns 308 to `/bridge/manifest`. The proxy forwards both paths. |
+| `{host} runs an older Bondery that can't sync` | Upgrade the stack. Confirm `capabilities.linkedinConnectionSync` is `true`. |
+| `{host} needs a newer Bondery Bridge` | Install a Bridge at or above `minBridgeVersion`. |
+| **Open Bondery** opens the wrong site | Set `BONDERY_PUBLIC_WEBAPP_URL` on the API to the address users open. Confirm `webappUrl` in the manifest, then sign in again. |
+| TLS error, no skip option | Fix the certificate on the host the user typed. The Bridge will not connect until TLS verifies. |
+| HTTP 426 `bridge_outdated` | The app is below `MIN_BRIDGE_VERSION`, or the version header is missing. |
+| Consent page does not name Bondery Bridge | Confirm `release-migrate` ran after the upgrade. |
+
+## Related
+
+* [Configuration](./configuration.mdx)
+* [Reverse proxy](./reverse-proxy.mdx)
+* [Bondery Bridge user guide](../apps/bridge.mdx)

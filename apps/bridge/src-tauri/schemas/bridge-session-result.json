@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "displayName": {
+          "description": "Name LinkedIn shows for the signed-in member",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "photoUrl": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "HTTPS photo URL of the signed-in member. Null when LinkedIn has none."
+        },
+        "publicIdentifier": {
+          "description": "LinkedIn public handle of the signed-in member",
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "const": "signed_in",
+          "description": "A member is signed in",
+          "type": "string"
+        }
+      },
+      "required": ["displayName", "photoUrl", "publicIdentifier", "status"],
+      "title": "BridgeSessionSignedIn",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "signed_out",
+          "description": "No member is signed in",
+          "type": "string"
+        }
+      },
+      "required": ["status"],
+      "title": "BridgeSessionSignedOut",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "challenge",
+          "description": "LinkedIn is asking the member to verify",
+          "type": "string"
+        }
+      },
+      "required": ["status"],
+      "title": "BridgeSessionChallenge",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "restricted",
+          "description": "LinkedIn has restricted this session",
+          "type": "string"
+        }
+      },
+      "required": ["status"],
+      "title": "BridgeSessionRestricted",
+      "type": "object"
+    }
+  ],
+  "title": "BridgeSessionResult"
+}

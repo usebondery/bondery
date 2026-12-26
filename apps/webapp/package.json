@@ -109,6 +109,7 @@
     "smoke-ssr": "node scripts/smoke-ssr-boot.mjs",
     "start": "next start",
     "store-shots": "pnpm dlx --package @playwright/test@1.62.1 playwright test -c e2e/store-shots.playwright.config.mjs",
+    "test": "tsx --test src/lib/auth/*.test.ts src/lib/auth/reconfirm/*.test.ts src/lib/api/*.test.ts src/lib/api/resources/*.test.ts src/lib/merge/*.test.ts src/lib/contacts/*.test.ts src/components/shell/*.test.ts src/lib/speech/*.test.ts src/lib/speech/dictation/*.test.ts src/lib/sync/sync-wake-client.test.ts src/lib/theme/theme.test.ts src/lib/platform/runtimeConfig.server.test.ts src/lib/platform/internalApiTls.server.test.ts",
     "test:auth": "tsx --test src/lib/auth/*.test.ts src/lib/auth/reconfirm/*.test.ts",
     "test:availability": "tsx --test src/lib/api/availabilityStore.test.ts src/lib/api/applyTransportErrorPolicy.test.ts src/lib/api/health.test.ts src/lib/api/resolveServerApiUrl.test.ts src/lib/api/isMissingContactError.test.ts src/lib/api/resources/subscription.test.ts",
     "test:carddav": "tsx --test src/lib/carddav/*.test.ts",

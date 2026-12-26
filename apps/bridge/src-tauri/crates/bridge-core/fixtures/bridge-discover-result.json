@@ -1,0 +1,15 @@
+{
+  "connections": [
+    {
+      "connectedAt": "2026-12-14T12:00:00.000Z",
+      "firstName": "Sam",
+      "handle": "sam-example",
+      "headline": null,
+      "lastName": "Example",
+      "photoUrl": null
+    }
+  ],
+  "recentUrns": ["urn:li:fsd_connection:1"],
+  "stopReason": "watermark",
+  "watermarkMs": 1700000000000
+}

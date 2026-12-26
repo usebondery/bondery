@@ -58,4 +58,9 @@ export {
   type TargetId,
   TURBO_SYSTEM_PASSTHROUGH,
 } from "#env/manifest.js";
-export { assertDistinctFirstPartyOAuthClientIds } from "#env/oauth-client-ids.js";
+export {
+  assertDistinctFirstPartyOAuthClientIds,
+  BRIDGE_OAUTH_CLIENT_ID,
+  type FirstPartyOAuthClients,
+  resolveFirstPartyOAuthClients,
+} from "#env/oauth-client-ids.js";

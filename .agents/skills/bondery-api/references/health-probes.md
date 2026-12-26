@@ -58,7 +58,7 @@ Extension manifest: [`apps/api/src/routes/extension/manifest-route.ts`](../../..
 
 Mobile manifest: [`apps/api/src/lib/mobile/manifest-route.ts`](../../../apps/api/src/lib/mobile/manifest-route.ts)
 
-Health paths and `/mobile/manifest` are public routes outside every auth shell. `/extension/manifest` is public too and sets `config: { allowOutdatedExtension: true }`, so an outdated extension can still read it. The extension version gate in [`version-check.ts`](../../../apps/api/src/lib/extension/version-check.ts) applies only to requests that send `X-Bondery-Extension-Version`.
+Health paths and `/mobile/manifest` are public routes outside every auth shell. `/extension/manifest` is public too and sets `config: { allowOutdatedExtension: true }`, so an outdated extension can still read it. `/bridge/manifest` is public. The extension version gate in [`version-check.ts`](../../../apps/api/src/lib/extension/version-check.ts) applies only to requests that send `X-Bondery-Extension-Version`. The Bridge version floor applies only on the `bridge` route area.
 
 ## Webapp BFF
 

@@ -43,6 +43,7 @@ import { ImportZipUploadStep } from "../import/ImportZipUploadStep";
 import { ImportProcessingStep, ImportProgressStep } from "../import/importModalProcessingSteps";
 import { LinkedInImportInstructionsStep } from "../import/LinkedInImportInstructionsStep";
 import { LinkedInImportPreviewStep } from "../import/LinkedInImportPreviewStep";
+import { BridgeImportCrossLink } from "../sync/BridgeImportCrossLink";
 
 const LINKEDIN_UPLOAD_ACCEPT = {
   [MIME_TYPES.csv]: [".csv"],
@@ -272,6 +273,7 @@ export function LinkedInImportModal({
         icon={IconBrandLinkedin}
         iconColor="blue"
         introTitle={t("IntroTitle")}
+        note={<BridgeImportCrossLink onNavigate={closeModal} />}
         onCancel={closeModal}
         onContinue={() => setStep("instructions")}
       />,
@@ -366,6 +368,7 @@ export function LinkedInImportModal({
       <ImportFinishedStep
         closeLabel={tCommon("a11y.close")}
         description={finishedStats ? t("ImportSuccess", finishedStats) : undefined}
+        note={<BridgeImportCrossLink onNavigate={closeModal} />}
         onClose={closeModal}
         onViewContacts={handleViewContacts}
         title={t("SuccessTitle")}

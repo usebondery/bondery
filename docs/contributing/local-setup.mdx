@@ -2,7 +2,7 @@
 title: "Local development setup"
 description: Run the whole stack locally, from Postgres and Redis to the API and the apps. Follow the dependency order, then open a Portless HTTPS URL to test.
 icon: Terminal
-last_updated: 2026-11-17
+last_updated: 2026-12-25
 ---
 
 Follow the dependency chain: **Postgres → Redis → Mailpit → (optional) SeaweedFS → API → apps**. Each service reads from the one before it, so start them in that order.
@@ -357,6 +357,52 @@ pnpm exec wxt            # or: pnpm run dev
 ```
 
 Open `chrome://extensions` in Chrome, enable **Developer mode**, click **Load unpacked**, and select the generated `dist/chrome-mv3-dev` folder.
+
+---
+
+</Step>
+<Step>
+
+## Bridge (`apps/bridge`)
+
+Bondery Bridge is the desktop app. `pnpm dev` does not start it. The v1 app runs on macOS and on Windows. Build it on that OS. The Rust pin is `apps/bridge/src-tauri/rust-toolchain.toml`. `tauri dev` under WSL2 builds a Linux binary, and Linux is not a v1 target.
+
+On a Mac or a Windows machine:
+
+```bash
+pnpm --filter @bondery/bridge dev
+```
+
+The settings window opens from the menu bar or the system tray.
+
+To try the real installer on Windows:
+
+```bash
+pnpm run bridge:install   # build, replace the installed version, start it
+pnpm run bridge:clean     # remove test copies and their data
+```
+
+The installed app keeps its data, so you stay signed in. The script leaves one Bridge on the computer: it removes every test copy, which is a build with another product name (`Bondery Bridge <something>`) and identifier (`com.usebondery.bridge.<something>`).
+
+Run the Rust checks from `apps/bridge/src-tauri`:
+
+```bash
+cargo fmt --check
+cargo test --workspace --all-features
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+```
+
+When `pkg-config` cannot see `webkit2gtk-4.1`, run clippy on the core crate only:
+
+```bash
+cargo clippy -p bridge-core --all-targets --all-features -- -D warnings
+```
+
+`pnpm run check:changed` runs the same Rust checks when `apps/bridge/src-tauri` changes.
+
+Silence a lint with `#[expect(clippy::name, reason = "...")]` on the smallest item. Do not use `#[allow(...)]`. Function length and cognitive complexity thresholds live in `apps/bridge/src-tauri/clippy.toml`. The workspace lint list lives in `apps/bridge/src-tauri/Cargo.toml`.
+
+The app has its default server built in, from `BONDERY_PUBLIC_WEBAPP_URL`. `pnpm run env` writes it to `apps/bridge/.env.development.local` and `apps/bridge/.env.production.local`. Do not set an API URL: the Bridge reads that from the server's manifest.
 
 ---
 

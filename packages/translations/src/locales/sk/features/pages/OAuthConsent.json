@@ -1,5 +1,9 @@
 {
   "Approve": "Schváliť",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge na tomto počítači sa chce prihlásiť k {host}.",
+  "BridgeSignOutHint": "Tento počítač môžete kedykoľvek odhlásiť v Nastavenia → Synchronizácia.",
+  "BridgeTitle": "Prihlásenie k Bondery Bridge",
   "ChromeExtensionClientName": "Rozšírenie Bondery pre Chrome",
   "Deny": "Zamietnuť",
   "Description": "{clientName} žiada o prístup k vášmu účtu Bondery.",

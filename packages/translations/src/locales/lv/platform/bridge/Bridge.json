@@ -1,0 +1,271 @@
+{
+  "Common": {
+    "Failed": "Tas nedarbojās. Mēģini vēlreiz."
+  },
+  "Connect": {
+    "Cancel": "Atcelt",
+    "Continue": "Turpināt uz LinkedIn",
+    "ElsewhereBody": "LinkedIn jau sinhronizējas ierīcē {computer}.",
+    "ElsewhereHere": "Savienot arī šeit",
+    "Expect": "LinkedIn var tev nosūtīt e-pastu par jaunu pierakstīšanos. Tas ir Bondery Bridge.",
+    "Failed": "LinkedIn netika savienots. Mēģini vēlreiz, kad tev ērti.",
+    "Lead": "Bondery Bridge atrod tavus jaunos kontaktus un pievieno tos Bondery.",
+    "NeverMessages": "Lasīt tavus ziņojumus vai tavu plūsmu.",
+    "NeverPassword": "Glabāt tavu LinkedIn paroli.",
+    "NeverPost": "Publicēt, atzīmēt Patīk vai sūtīt ielūgumus.",
+    "NeverTitle": "Ko Bondery Bridge nekad nedara",
+    "NotNow": "Ne tagad",
+    "PaceBody": "Reizi dienā, ne vairāk kā 25 profilu, cilvēka tempā.",
+    "ReadsList": "Tavu kontaktu sarakstu, lai pamanītu jaunos.",
+    "ReadsProfile": "Jauno kontaktu profili, kā arī to cilvēku profili, kuri jau ir reģistrēti Bondery un kuriem ir LinkedIn saite: darbs, izglītība, atrašanās vieta un fotogrāfija.",
+    "ReadsTitle": "Ko tas lasa",
+    "Risk": "LinkedIn noteikumi neatļauj automatizētus rīkus. Bondery Bridge strādā lēni un apstājas pie LinkedIn pirmā brīdinājuma. Tik un tā LinkedIn var ierobežot tavu kontu.",
+    "SetPassword": "Iestatīt LinkedIn paroli",
+    "ShowWindow": "Rādīt LinkedIn logu",
+    "SignInNote": "Pieraksties ar LinkedIn e-pastu un paroli. Google un Apple pierakstīšanās šajā logā nedarbojas.",
+    "Title": "Savienot LinkedIn",
+    "Waiting": "Pieraksties LinkedIn otrā logā. Ja LinkedIn prasa kodu, ievadi to tur.",
+    "WindowTitle": "Pierakstīties LinkedIn – Bondery Bridge",
+    "WrongBody": "Pieraksts ir {newName}. Bondery Bridge bija savienots ar kontu {oldName}.",
+    "WrongHelp": "Ja pārslēdzies, tiek pievienoti tikai jaunie kontakti, ko turpmāk veido konts {newName}.",
+    "WrongStay": "Pierakstīties kā {oldName}",
+    "WrongSwitch": "Pārslēgties uz {newName}",
+    "WrongTitle": "Cits LinkedIn konts"
+  },
+  "Done": {
+    "Attention": "Paziņot, kad kaut kam vajag uzmanību",
+    "Body": "Savienojums kā {name}. Turpmāk personas, ar kurām veido kontaktu LinkedIn, parādās Bondery nākamajā dienā.",
+    "Done": "Gatavs",
+    "ImportBody": "Importē tās vienreiz no LinkedIn eksporta.",
+    "ImportLink": "Importēt esošos kontaktus",
+    "MacHint": "Bondery Bridge atrodas izvēļņu joslā, ekrāna augšdaļā.",
+    "Title": "Viss ir gatavs",
+    "WindowsHint": "Bondery Bridge atrodas paziņojumu apgabalā. Klikšķini uz ^ pie pulksteņa un velc ikonu uz uzdevumjoslas."
+  },
+  "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge šeit paziņos, kad kaut kam vajadzēs uzmanību.",
+      "Title": "Paziņojumi ir ieslēgti"
+    },
+    "CheckIn": {
+      "Body": "LinkedIn tev jāparādās aptuveni reizi mēnesī. Tas aizņem dažas sekundes.",
+      "Title": "Atver LinkedIn vienreiz"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge nevar pievienot jaunus kontaktus, kamēr to neizdari.",
+      "Title": "Pieraksties LinkedIn vēlreiz"
+    },
+    "PeopleAdded": {
+      "BodyCount": "No LinkedIn.",
+      "BodyMore": "{first}, {second} un vēl {count} no LinkedIn.",
+      "BodyOne": "{name} no LinkedIn.",
+      "BodyTwo": "{first} un {second} no LinkedIn.",
+      "Title": "Jaunas personas Bondery: {count}"
+    },
+    "Restricted": {
+      "Body": "LinkedIn parādīja brīdinājumu tavā kontā. Pārbaudi LinkedIn un savieno to vēlreiz.",
+      "Title": "Bondery Bridge apturēja LinkedIn sinhronizāciju"
+    },
+    "SignedOut": {
+      "Body": "Pieraksties vēlreiz, lai LinkedIn kontakti turpinātu pievienoties.",
+      "Title": "Bondery Bridge tika izrakstīts"
+    },
+    "StillRunning": {
+      "Body": "Klikšķini uz tā ikonas pie pulksteņa, lai to atvērtu vai aizvērtu.",
+      "Title": "Bondery Bridge joprojām darbojas"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge mēģinās vēlreiz pēc dažām dienām. Tev nekas nav jādara.",
+      "Title": "LinkedIn visu palēnina"
+    },
+    "UpdateRequired": {
+      "Body": "Šī versija vairs nedarbojas ar serveri {host}.",
+      "Title": "Atjaunini Bondery Bridge, lai sinhronizācija turpinātos"
+    },
+    "Watchdog": {
+      "Body": "Atver to, lai redzētu, kāpēc.",
+      "Title": "Nav sinhronizācijas vēlāk kā {weekday}"
+    }
+  },
+  "Preferences": {
+    "Dark": "Tumšs",
+    "Language": "Valoda",
+    "LanguageSearch": "Meklēt valodu...",
+    "Light": "Gaisma",
+    "System": "Sistēma",
+    "Theme": "Tēma",
+    "Title": "Preferences"
+  },
+  "Settings": {
+    "Account": {
+      "AccountSettings": "Konta iestatījumi",
+      "DifferentServer": "Izmantot citu serveri",
+      "ServerLabel": "Servera adrese",
+      "SignOut": "Izrakstīties"
+    },
+    "Advanced": {
+      "DataTitle": "Dati šajā datorā",
+      "Export": "Eksportēt diagnostiku",
+      "ExportAction": "Eksportēt",
+      "ExportDone": "Diagnostika ir saglabāta.",
+      "ExportFailed": "Bondery Bridge nevarēja saglabāt diagnostikas failu.",
+      "ExportHelp": "Failā ir atkļūšošanas informācija atbalstam. Tajā nav pierakstīšanās noslēpumu.",
+      "Remove": "Noņemt visus datus",
+      "RemoveHelp": "Izraksta tevi, atvieno LinkedIn un izdzēš visu šeit saglabāto.",
+      "SupportTitle": "Atbalsts",
+      "Uninstall": "Atinstalēt Bondery Bridge",
+      "UninstallHelp": "Dzēš visus datus un pārvieto lietotni uz atkritumu grozu."
+    },
+    "Confirm": {
+      "Cancel": "Atcelt",
+      "DisconnectAction": "Atvienot",
+      "DisconnectBody": "Bondery Bridge vairs nepievieno kontaktus un izrakstās no LinkedIn šajā datorā. Personas, ko tas jau pievienoja, paliek Bondery.",
+      "DisconnectTitle": "Atvienot LinkedIn?",
+      "RemoveAction": "Noņemt un iziet",
+      "RemoveBody": "Tas tevi izraksta, atvieno LinkedIn, izdzēš visu, ko Bondery Bridge saglabāja šajā datorā, un iziet. Jau pievienotie cilvēki paliek Bondery.",
+      "RemoveTitle": "Noņemt visus Bondery Bridge datus?",
+      "ServerAction": "Izrakstīties un turpināt",
+      "ServerBody": "Lai izmantotu citu serveri, Bondery Bridge tevi vispirms izraksta. LinkedIn paliek savienots.",
+      "SignOutAction": "Izrakstīties",
+      "SignOutBody": "Sinhronizācija apstājas, līdz pieraksties vēlreiz. LinkedIn paliek savienots.",
+      "SignOutTitle": "Izrakstīties no Bondery?",
+      "UninstallAction": "Atinstalēt",
+      "UninstallBody": "Tas tevi izraksta no Bondery, atvieno LinkedIn šajā datorā un izdzēš visu, ko Bondery Bridge šeit saglabāja. Cilvēki, kurus tas jau pievienoja, paliek Bondery.",
+      "UninstallTitle": "Atinstalēt Bondery Bridge?"
+    },
+    "General": {
+      "Attention": "Paziņot, kad kaut kam vajag uzmanību",
+      "AttentionHelp": "Kad jāpierakstās, jāatjaunina vai jāpārbauda LinkedIn.",
+      "NeedsMove": "Palaišana piesakoties un atjauninājumi var nedarboties, kamēr Bondery Bridge nav mapē Applications.",
+      "NeedsMoveHelp": "Aizveriet Bondery Bridge, ievelciet to mapē Applications un atveriet no turienes.",
+      "NotificationsHelp": "Neredzat paziņojumus?",
+      "NotificationsHelpBody": "Pārbaudi, vai tavs dators tos atļauj.",
+      "NotificationsTitle": "Paziņojumi",
+      "OpenNotificationSettings": "Atvērt paziņojumu iestatījumus",
+      "PeopleAdded": "Paziņo man, kad tiek pievienotas jaunas personas",
+      "PeopleAddedHelp": "Kad sinhronizācija kādu pievieno Bondery.",
+      "StartAtLogin": "Automātiska palaišana",
+      "StartAtLoginHelp": "Pieslēgšanās brīdī lietotne sāk darboties fonā. Logs netiek atvērts.",
+      "StartupTitle": "Palaišana",
+      "SyncPace": "Reizi dienā tā pievieno jaunus kontaktus un aizpilda informāciju par cilvēkiem, kas jau ir Bondery. Ne vairāk kā 25 profili, nakts laikā vai tad, kad tavs dators atmostas."
+    },
+    "LoadFailed": "Bondery Bridge nevarēja nolasīt savus iestatījumus.",
+    "Sync": {
+      "AccountHelp": "LinkedIn konts šajā datorā",
+      "ConnectedNotice": "LinkedIn ir savienots. Tev nekas vairs nav jādara.",
+      "DailyTitle": "Ikdienas sinhronizācija",
+      "Disconnect": "Atvienot",
+      "LinkedIn": "LinkedIn",
+      "Pause": "Pauzēt sinhronizāciju",
+      "PauseHelp": "Bondery Bridge neaiztiek LinkedIn, kamēr to neizslēgsi.",
+      "StartsOnItsOwn": "Nākamā sinhronizācija sāksies automātiski.",
+      "SyncNow": "Sinhronizēt tagad"
+    },
+    "Tabs": {
+      "Account": "Konts",
+      "Sync": "Sinhronizācija"
+    },
+    "Title": "Iestatījumi",
+    "Version": "Versija {version}"
+  },
+  "Tray": {
+    "CheckIn": "Ienākt LinkedIn…",
+    "ConnectLinkedIn": "Savienot LinkedIn…",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Nepieciešama darbība",
+      "none": "Aktuāls",
+      "paused": "Pauzēts",
+      "stopped": "Apturēts",
+      "syncing": "Sinhronizē",
+      "waiting": "Gaida"
+    },
+    "NextSync": "Nākamā sinhronizācija: {time}",
+    "NotSignedIn": "Nav pieraksta",
+    "OpenBondery": "Atvērt Bondery",
+    "Pause": "Pauzēt sinhronizāciju",
+    "Quit": "Aizvērt Bondery Bridge",
+    "Reconnect": "Savienot LinkedIn vēlreiz…",
+    "RestartToUpdate": "Restartēt, lai atjauninātu uz {version}",
+    "Resume": "Turpināt sinhronizāciju",
+    "Settings": "Iestatījumi…",
+    "SignIn": "Pierakstīties Bondery…",
+    "SignInLinkedIn": "Pierakstīties LinkedIn vēlreiz…",
+    "Status": {
+      "auth_required": "LinkedIn: vajag pierakstīties",
+      "check_in": "LinkedIn: atver vienreiz, lai sinhronizācija turpinātos",
+      "linkedin_not_connected": "LinkedIn nav savienots",
+      "offline": "Gaida internetu",
+      "ok": "LinkedIn: sinhronizēts {time} · pievienoti {count}",
+      "paused": "LinkedIn: pauzēts",
+      "restricted": "LinkedIn: apstājās pēc brīdinājuma",
+      "server_unreachable": "Serveris {host} nav sasniedzams",
+      "signed_out": "Nav pieraksta",
+      "synced_elsewhere": "LinkedIn: sinhronizēts datorā {computer} {time}",
+      "syncing": "LinkedIn: sinhronizē…",
+      "throttled": "LinkedIn: palēnināts, nākamais mēģinājums {day}",
+      "unsupported_server": "Tavs serveris vēl nevar sinhronizēt",
+      "update_required": "Lai sinhronizācija turpinātos, vajag atjauninājumu",
+      "watching": "LinkedIn: meklē jaunus kontaktus"
+    },
+    "SyncNow": "Sinhronizēt tagad",
+    "UpdateNow": "Atjaunināt tagad",
+    "WhenDate": "{date} plkst. {time}",
+    "WhenToday": "šodien plkst. {time}"
+  },
+  "Weekday": {
+    "Fri": "piektdiena",
+    "Mon": "pirmdiena",
+    "Sat": "sestdiena",
+    "Sun": "svētdiena",
+    "Thu": "ceturtdiena",
+    "Tue": "otrdiena",
+    "Wed": "trešdiena"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} vajag jaunāku Bondery Bridge.",
+    "Back": "Atpakaļ",
+    "Body": "Bondery Bridge pievieno Bondery personas, ar kurām veido kontaktu LinkedIn. Tas darbojas šajā datorā, reizi dienā.",
+    "Browser": "Bondery Bridge nevarēja atvērt tavu pārlūkprogrammu.",
+    "Cancel": "Atcelt",
+    "Checking": "Notiek pārbaude: {host}…",
+    "Continue": "Turpināt",
+    "Copied": "Saite ir nokopēta. Ielīmē to pārlūkprogrammā.",
+    "CopyLink": "Kopēt pierakstīšanās saiti",
+    "Denied": "Pierakstīšanās pārlūkprogrammā ir atcelta.",
+    "ExchangeFailed": "Pierakstīšanās nepabeidzās. Mēģini vēlreiz.",
+    "Http": "Ievadi adresi, kas sākas ar https://.",
+    "InProgress": "Bondery Bridge vēl pabeidz pierakstīšanos.",
+    "MoveContinue": "Turpināt nepārvietojot",
+    "MoveOpen": "Aizvērt un atvērt mapi Applications",
+    "MoveStepDrag": "Ievelciet Bondery Bridge mapē Applications.",
+    "MoveStepOpen": "Atveriet to no turienes.",
+    "MoveStepQuit": "Aizveriet Bondery Bridge.",
+    "MoveTitle": "Pārvietojiet Bondery Bridge uz Applications",
+    "MoveWhy": "Bondery Bridge jābūt mapē Applications, lai tas varētu palaisties piesakoties un pats atjaunināties.",
+    "NotBondery": "{host} nav Bondery serveris. Ievadi adresi, ar kuru atver Bondery pārlūkprogrammā.",
+    "OpenBrowser": "Atvērt pārlūkprogrammu vēlreiz",
+    "ServerHelp": "Adrese, ar kuru atver Bondery pārlūkprogrammā.",
+    "ServerLabel": "Servera adrese",
+    "ServerMissing": "Trūkst servera adreses.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} darbina vecāku Bondery, kas nevar sinhronizēt. Palūdz cilvēkam, kurš to uztur, atjaunināt Bondery.",
+    "SignIn": "Pierakstīties Bondery",
+    "Timeout": "Pierakstīšanās ilga par ilgu. Mēģini vēlreiz.",
+    "Title": "Tevi sagaida Bondery Bridge",
+    "Tls": "Bondery Bridge nevar apstiprināt, ka {host} ir drošs, tāpēc nesavienojas. Palūdz cilvēkam, kurš uztur serveri, salabot sertifikātu.",
+    "TryAgain": "Mēģināt vēlreiz",
+    "Unreachable": "Serveris {host} nav sasniedzams. Pārbaudi adresi un interneta savienojumu.",
+    "UnreachableDefault": "Nav iespējams sazināties ar Bondery. Pārbaudi interneta savienojumu un mēģini vēlreiz.",
+    "UpdateBridge": "Atjaunināt Bondery Bridge",
+    "UseOwnServer": "Izmanto savu serveri",
+    "WaitingBody": "Piesakies tur, pēc tam atgriezies šeit.",
+    "WaitingTitle": "Pabeidz pierakstīšanos pārlūkprogrammā"
+  },
+  "Window": {
+    "Close": "Aizvērt",
+    "Maximize": "Maksimizēt",
+    "Minimize": "Samazināt",
+    "Restore": "Atjaunot"
+  }
+}

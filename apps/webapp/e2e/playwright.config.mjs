@@ -101,7 +101,7 @@ export default defineConfig({
     {
       dependencies: ["email-setup"],
       name: "auth",
-      testMatch: /login\.authenticated\.spec\.ts/u,
+      testMatch: /(?:login\.authenticated|sync-section)\.spec\.ts/u,
       timeout: 90_000,
       use: {
         storageState: ".auth/email-user.json",

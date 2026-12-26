@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tray-popup-view"
+description = "Enables the tray_popup_view command without any pre-configured scope."
+commands.allow = ["tray_popup_view"]
+
+[[permission]]
+identifier = "deny-tray-popup-view"
+description = "Denies the tray_popup_view command without any pre-configured scope."
+commands.deny = ["tray_popup_view"]

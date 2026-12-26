@@ -1,0 +1,271 @@
+{
+  "Common": {
+    "Failed": "Dat werkte niet. Probeer het nog eens."
+  },
+  "Connect": {
+    "Cancel": "Annuleren",
+    "Continue": "Doorgaan naar LinkedIn",
+    "ElsewhereBody": "LinkedIn synchroniseert al op {computer}.",
+    "ElsewhereHere": "Ook hier verbinden",
+    "Expect": "LinkedIn kan je mailen over een nieuwe aanmelding. Dat is Bondery Bridge.",
+    "Failed": "De verbinding met LinkedIn is mislukt. Probeer het nog eens als je er klaar voor bent.",
+    "Lead": "Bondery Bridge zoekt mensen waarmee je net contact hebt gelegd en voegt ze toe aan Bondery.",
+    "NeverMessages": "Je berichten of je feed lezen.",
+    "NeverPassword": "Je LinkedIn-wachtwoord bewaren.",
+    "NeverPost": "Plaatsen, liken of uitnodigingen sturen.",
+    "NeverTitle": "Wat Bondery Bridge nooit doet",
+    "NotNow": "Niet nu",
+    "PaceBody": "Een keer per dag, hoogstens 25 profielen, in een menselijk tempo.",
+    "ReadsList": "Je lijst met connecties, om nieuwe te herkennen.",
+    "ReadsProfile": "Profielen van nieuwe contacten en van mensen die al op Bondery staan met een LinkedIn-link: baan, opleiding, locatie en foto.",
+    "ReadsTitle": "Wat het leest",
+    "Risk": "De regels van LinkedIn staan geautomatiseerde hulpmiddelen niet toe. We houden Bondery Bridge langzaam, en het stopt bij de eerste waarschuwing van LinkedIn. Toch kan LinkedIn je account beperken.",
+    "SetPassword": "Een LinkedIn-wachtwoord instellen",
+    "ShowWindow": "LinkedIn-venster tonen",
+    "SignInNote": "Meld je aan met je LinkedIn-e-mailadres en wachtwoord. Aanmelden met Google en Apple werkt niet in dit venster.",
+    "Title": "LinkedIn verbinden",
+    "Waiting": "Meld je aan bij LinkedIn in het andere venster. Als LinkedIn om een code vraagt, vul die daar in.",
+    "WindowTitle": "Aanmelden bij LinkedIn – Bondery Bridge",
+    "WrongBody": "Je bent aangemeld als {newName}. Bondery Bridge was verbonden met {oldName}.",
+    "WrongHelp": "Als je wisselt, worden alleen connecties toegevoegd die {newName} vanaf nu maakt.",
+    "WrongStay": "Aanmelden als {oldName}",
+    "WrongSwitch": "Wisselen naar {newName}",
+    "WrongTitle": "Ander LinkedIn-account"
+  },
+  "Done": {
+    "Attention": "Waarschuw me wanneer iets aandacht nodig heeft",
+    "Body": "Verbonden als {name}. Vanaf nu verschijnen mensen met wie je op LinkedIn verbindt de volgende dag in Bondery.",
+    "Done": "Klaar",
+    "ImportBody": "Importeer ze een keer uit een LinkedIn-export.",
+    "ImportLink": "Bestaande connecties importeren",
+    "MacHint": "Bondery Bridge staat in de menubalk, bovenaan je scherm.",
+    "Title": "Je bent klaar",
+    "WindowsHint": "Bondery Bridge staat in het systeemvak. Klik op ^ naast de klok en sleep het pictogram naar de taakbalk."
+  },
+  "Notice": {
+    "AttentionOn": {
+      "Body": "Bondery Bridge laat het je hier weten wanneer iets aandacht nodig heeft.",
+      "Title": "Meldingen staan aan"
+    },
+    "CheckIn": {
+      "Body": "LinkedIn moet je ongeveer een keer per maand zien. Het duurt een paar seconden.",
+      "Title": "Open LinkedIn een keer"
+    },
+    "LinkedInSignIn": {
+      "Body": "Bondery Bridge kan geen nieuwe connecties toevoegen tot je dat doet.",
+      "Title": "Meld je opnieuw aan bij LinkedIn"
+    },
+    "PeopleAdded": {
+      "BodyCount": "Van LinkedIn.",
+      "BodyMore": "{first}, {second} en nog {count} van LinkedIn.",
+      "BodyOne": "{name} van LinkedIn.",
+      "BodyTwo": "{first} en {second} van LinkedIn.",
+      "Title": "{count} nieuwe mensen in Bondery"
+    },
+    "Restricted": {
+      "Body": "LinkedIn toonde een waarschuwing op je account. Controleer LinkedIn en verbind het daarna opnieuw.",
+      "Title": "Bondery Bridge is gestopt met LinkedIn synchroniseren"
+    },
+    "SignedOut": {
+      "Body": "Meld je opnieuw aan om LinkedIn-connecties te blijven toevoegen.",
+      "Title": "Bondery Bridge is afgemeld"
+    },
+    "StillRunning": {
+      "Body": "Klik op het icoontje naast de klok om de app te openen of te stoppen.",
+      "Title": "Bondery Bridge draait nog steeds"
+    },
+    "Throttled": {
+      "Body": "Bondery Bridge probeert het over een paar dagen opnieuw. Je hoeft niets te doen.",
+      "Title": "LinkedIn remt het af"
+    },
+    "UpdateRequired": {
+      "Body": "Deze versie werkt niet meer met {host}.",
+      "Title": "Werk Bondery Bridge bij om te blijven synchroniseren"
+    },
+    "Watchdog": {
+      "Body": "Open het om te zien waarom.",
+      "Title": "Bondery Bridge heeft niet gesynchroniseerd sinds {weekday}"
+    }
+  },
+  "Preferences": {
+    "Dark": "Donker",
+    "Language": "Taal",
+    "LanguageSearch": "Taal zoeken...",
+    "Light": "Licht",
+    "System": "Systeem",
+    "Theme": "Thema",
+    "Title": "Voorkeuren"
+  },
+  "Settings": {
+    "Account": {
+      "AccountSettings": "Accountinstellingen",
+      "DifferentServer": "Een andere server gebruiken",
+      "ServerLabel": "Serveradres",
+      "SignOut": "Afmelden"
+    },
+    "Advanced": {
+      "DataTitle": "Gegevens op deze computer",
+      "Export": "Diagnose exporteren",
+      "ExportAction": "Exporteren",
+      "ExportDone": "Diagnose opgeslagen.",
+      "ExportFailed": "Bondery Bridge kon het diagnosebestand niet opslaan.",
+      "ExportHelp": "Het bestand bevat debugdetails voor ondersteuning. Het bevat geen aanmeldgeheimen.",
+      "Remove": "Alle gegevens verwijderen",
+      "RemoveHelp": "Hiermee log je uit, verbreek je de verbinding met LinkedIn en verwijder je alles wat hier is opgeslagen.",
+      "SupportTitle": "Ondersteuning",
+      "Uninstall": "Bondery Bridge verwijderen",
+      "UninstallHelp": "Verwijdert alle gegevens en verplaatst de app naar de prullenbak."
+    },
+    "Confirm": {
+      "Cancel": "Annuleren",
+      "DisconnectAction": "Verbreken",
+      "DisconnectBody": "Bondery Bridge voegt geen connecties meer toe en meldt LinkedIn af op deze computer. Mensen die het al heeft toegevoegd, blijven in Bondery.",
+      "DisconnectTitle": "LinkedIn verbreken?",
+      "RemoveAction": "Verwijderen en stoppen",
+      "RemoveBody": "Dit meldt je af, verbreekt LinkedIn, wist alles wat Bondery Bridge op deze computer heeft bewaard en stopt. Mensen die al zijn toegevoegd, blijven in Bondery.",
+      "RemoveTitle": "Alle gegevens van Bondery Bridge verwijderen?",
+      "ServerAction": "Afmelden en doorgaan",
+      "ServerBody": "Om een andere server te gebruiken, meldt Bondery Bridge je eerst af. LinkedIn blijft verbonden.",
+      "SignOutAction": "Afmelden",
+      "SignOutBody": "De synchronisatie stopt tot je je opnieuw aanmeldt. LinkedIn blijft verbonden.",
+      "SignOutTitle": "Afmelden bij Bondery?",
+      "UninstallAction": "Verwijderen",
+      "UninstallBody": "Dit meldt je af bij Bondery, verbreekt LinkedIn op deze computer en wist alles wat Bondery Bridge hier heeft bewaard. Mensen die het al heeft toegevoegd, blijven in Bondery.",
+      "UninstallTitle": "Bondery Bridge verwijderen?"
+    },
+    "General": {
+      "Attention": "Waarschuw me wanneer iets aandacht nodig heeft",
+      "AttentionHelp": "Als je je moet aanmelden, moet updaten of LinkedIn moet controleren.",
+      "NeedsMove": "Starten bij inloggen en updates werken misschien niet zolang Bondery Bridge niet in Applications staat.",
+      "NeedsMoveHelp": "Stop Bondery Bridge, sleep de app naar de map Applications en open hem daarvandaan.",
+      "NotificationsHelp": "Zie je geen meldingen?",
+      "NotificationsHelpBody": "Controleer of je computer dit toestaat.",
+      "NotificationsTitle": "Meldingen",
+      "OpenNotificationSettings": "Meldingsinstellingen openen",
+      "PeopleAdded": "Laat het me weten als er nieuwe mensen worden toegevoegd",
+      "PeopleAddedHelp": "Nadat iemand via een synchronisatie aan Bondery is toegevoegd.",
+      "StartAtLogin": "Automatisch starten",
+      "StartAtLoginHelp": "Start op de achtergrond zodra je inlogt. Er wordt geen venster geopend.",
+      "StartupTitle": "Opstarten",
+      "SyncPace": "Eén keer per dag voegt de app nieuwe contacten toe en vult hij gegevens in voor mensen die al in Bondery staan. Maximaal 25 profielen, 's nachts of zodra je computer weer aan gaat."
+    },
+    "LoadFailed": "Bondery Bridge kon de instellingen niet lezen.",
+    "Sync": {
+      "AccountHelp": "LinkedIn-account op deze computer",
+      "ConnectedNotice": "LinkedIn is verbonden. Je hoeft verder niets te doen.",
+      "DailyTitle": "Dagelijkse synchronisatie",
+      "Disconnect": "Verbreken",
+      "LinkedIn": "LinkedIn",
+      "Pause": "Synchronisatie pauzeren",
+      "PauseHelp": "Bondery Bridge laat LinkedIn met rust totdat je dit uitschakelt.",
+      "StartsOnItsOwn": "De volgende synchronisatie begint vanzelf.",
+      "SyncNow": "Nu synchroniseren"
+    },
+    "Tabs": {
+      "Account": "Account",
+      "Sync": "Synchronisatie"
+    },
+    "Title": "Instellingen",
+    "Version": "Versie {version}"
+  },
+  "Tray": {
+    "CheckIn": "Even langs LinkedIn gaan…",
+    "ConnectLinkedIn": "LinkedIn verbinden…",
+    "Hover": "Bondery Bridge: {label}",
+    "HoverLabel": {
+      "attention": "Actie nodig",
+      "none": "Bijgewerkt",
+      "paused": "Gepauzeerd",
+      "stopped": "Gestopt",
+      "syncing": "Synchroniseren",
+      "waiting": "Wachten"
+    },
+    "NextSync": "Volgende synchronisatie: {time}",
+    "NotSignedIn": "Niet aangemeld",
+    "OpenBondery": "Bondery openen",
+    "Pause": "Synchronisatie pauzeren",
+    "Quit": "Bondery Bridge stoppen",
+    "Reconnect": "LinkedIn opnieuw verbinden…",
+    "RestartToUpdate": "Opnieuw starten om bij te werken naar {version}",
+    "Resume": "Synchronisatie hervatten",
+    "Settings": "Instellingen…",
+    "SignIn": "Aanmelden bij Bondery…",
+    "SignInLinkedIn": "Opnieuw aanmelden bij LinkedIn…",
+    "Status": {
+      "auth_required": "LinkedIn: aanmelding nodig",
+      "check_in": "LinkedIn: open het een keer om te blijven synchroniseren",
+      "linkedin_not_connected": "LinkedIn is niet verbonden",
+      "offline": "Wachten op internet",
+      "ok": "LinkedIn: gesynchroniseerd {time} · {count} toegevoegd",
+      "paused": "LinkedIn: gepauzeerd",
+      "restricted": "LinkedIn: gestopt na een waarschuwing",
+      "server_unreachable": "{host} is niet bereikbaar",
+      "signed_out": "Niet aangemeld",
+      "synced_elsewhere": "LinkedIn: gesynchroniseerd op {computer} {time}",
+      "syncing": "LinkedIn: synchroniseert…",
+      "throttled": "LinkedIn: vertraagd, volgende poging {day}",
+      "unsupported_server": "Je server kan nog niet synchroniseren",
+      "update_required": "Update nodig om te blijven synchroniseren",
+      "watching": "LinkedIn: let op nieuwe connecties"
+    },
+    "SyncNow": "Nu synchroniseren",
+    "UpdateNow": "Nu bijwerken",
+    "WhenDate": "{date} om {time}",
+    "WhenToday": "vandaag om {time}"
+  },
+  "Weekday": {
+    "Fri": "vrijdag",
+    "Mon": "maandag",
+    "Sat": "zaterdag",
+    "Sun": "zondag",
+    "Thu": "donderdag",
+    "Tue": "dinsdag",
+    "Wed": "woensdag"
+  },
+  "Welcome": {
+    "AppTooOld": "{host} heeft een nieuwere Bondery Bridge nodig.",
+    "Back": "Terug",
+    "Body": "Bondery Bridge voegt de mensen met wie je op LinkedIn verbindt toe aan Bondery. Het draait op deze computer, een keer per dag.",
+    "Browser": "Bondery Bridge kon je browser niet openen.",
+    "Cancel": "Annuleren",
+    "Checking": "{host} controleren…",
+    "Continue": "Doorgaan",
+    "Copied": "Link gekopieerd. Plak hem in je browser.",
+    "CopyLink": "Aanmeldlink kopiëren",
+    "Denied": "Je hebt het aanmelden in je browser geannuleerd.",
+    "ExchangeFailed": "Het aanmelden is niet afgerond. Probeer het opnieuw.",
+    "Http": "Vul een adres in dat begint met https://.",
+    "InProgress": "Bondery Bridge rondt het aanmelden nog af.",
+    "MoveContinue": "Doorgaan zonder te verplaatsen",
+    "MoveOpen": "Stoppen en map Applications openen",
+    "MoveStepDrag": "Sleep Bondery Bridge naar de map Applications.",
+    "MoveStepOpen": "Open hem daarvandaan.",
+    "MoveStepQuit": "Stop Bondery Bridge.",
+    "MoveTitle": "Verplaats Bondery Bridge naar Applications",
+    "MoveWhy": "Bondery Bridge moet in de map Applications staan, zodat de app kan starten bij inloggen en zichzelf kan bijwerken.",
+    "NotBondery": "{host} is geen Bondery-server. Vul het adres in dat je gebruikt om Bondery in je browser te openen.",
+    "OpenBrowser": "Browser opnieuw openen",
+    "ServerHelp": "Het adres dat je gebruikt om Bondery in je browser te openen.",
+    "ServerLabel": "Serveradres",
+    "ServerMissing": "Het serveradres ontbreekt.",
+    "ServerPlaceholder": "bondery.example.com",
+    "ServerTooOld": "{host} draait een oudere Bondery die niet kan synchroniseren. Vraag degene die hem beheert om Bondery bij te werken.",
+    "SignIn": "Aanmelden bij Bondery",
+    "Timeout": "Het aanmelden duurde te lang. Probeer het opnieuw.",
+    "Title": "Welkom bij Bondery Bridge",
+    "Tls": "Bondery Bridge kan niet bevestigen dat {host} veilig is, en maakt daarom geen verbinding. Vraag degene die de server beheert om het certificaat te herstellen.",
+    "TryAgain": "Opnieuw proberen",
+    "Unreachable": "{host} is niet bereikbaar. Controleer het adres en je internetverbinding.",
+    "UnreachableDefault": "Bondery is niet bereikbaar. Controleer je internetverbinding en probeer het dan nog eens.",
+    "UpdateBridge": "Bondery Bridge bijwerken",
+    "UseOwnServer": "Gebruik je eigen server",
+    "WaitingBody": "Log daar even in, en kom dan hier weer terug.",
+    "WaitingTitle": "Rond het aanmelden af in je browser"
+  },
+  "Window": {
+    "Close": "Sluiten",
+    "Maximize": "Maximaliseren",
+    "Minimize": "Minimaliseren",
+    "Restore": "Terugzetten"
+  }
+}

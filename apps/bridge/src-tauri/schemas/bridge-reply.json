@@ -1,0 +1,565 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true,
+          "description": "The op succeeded",
+          "type": "boolean"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "result": {
+          "description": "Session result",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "displayName": {
+                  "description": "Name LinkedIn shows for the signed-in member",
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "photoUrl": {
+                  "anyOf": [
+                    {
+                      "format": "uri",
+                      "maxLength": 2048,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "HTTPS photo URL of the signed-in member. Null when LinkedIn has none."
+                },
+                "publicIdentifier": {
+                  "description": "LinkedIn public handle of the signed-in member",
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "status": {
+                  "const": "signed_in",
+                  "description": "A member is signed in",
+                  "type": "string"
+                }
+              },
+              "required": ["displayName", "photoUrl", "publicIdentifier", "status"],
+              "title": "BridgeSessionSignedIn",
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "const": "signed_out",
+                  "description": "No member is signed in",
+                  "type": "string"
+                }
+              },
+              "required": ["status"],
+              "title": "BridgeSessionSignedOut",
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "const": "challenge",
+                  "description": "LinkedIn is asking the member to verify",
+                  "type": "string"
+                }
+              },
+              "required": ["status"],
+              "title": "BridgeSessionChallenge",
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "const": "restricted",
+                  "description": "LinkedIn has restricted this session",
+                  "type": "string"
+                }
+              },
+              "required": ["status"],
+              "title": "BridgeSessionRestricted",
+              "type": "object"
+            }
+          ]
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplySession",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true,
+          "description": "The op succeeded",
+          "type": "boolean"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": false,
+          "description": "Discover result",
+          "properties": {
+            "connections": {
+              "description": "Connections newer than the watermark",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "connectedAt": {
+                    "description": "Time LinkedIn recorded this connection",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+                    "type": "string"
+                  },
+                  "firstName": {
+                    "description": "Given name",
+                    "maxLength": 50,
+                    "type": "string"
+                  },
+                  "handle": {
+                    "description": "LinkedIn public handle",
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "headline": {
+                    "anyOf": [
+                      {
+                        "maxLength": 100,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Short role or description line. Null when LinkedIn has none."
+                  },
+                  "lastName": {
+                    "description": "Family name",
+                    "maxLength": 50,
+                    "type": "string"
+                  },
+                  "photoUrl": {
+                    "anyOf": [
+                      {
+                        "format": "uri",
+                        "maxLength": 2048,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Profile photo URL. Null when LinkedIn has none."
+                  }
+                },
+                "required": [
+                  "connectedAt",
+                  "firstName",
+                  "handle",
+                  "headline",
+                  "lastName",
+                  "photoUrl"
+                ],
+                "title": "LinkedInConnectionItem",
+                "type": "object"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            "recentUrns": {
+              "description": "LinkedIn URNs already seen for this account",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            "stopReason": {
+              "description": "Why discovery stopped: the watermark, the page cap, the end of the list, a throttle, or a login wall",
+              "enum": ["auth_required", "end_of_list", "page_cap", "throttled", "watermark"],
+              "type": "string"
+            },
+            "watermarkMs": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Watermark to store after this scan, in epoch milliseconds. Null when the list was empty and none was passed."
+            }
+          },
+          "required": ["connections", "recentUrns", "stopReason", "watermarkMs"],
+          "title": "BridgeDiscoverResult",
+          "type": "object"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplyDiscover",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true,
+          "description": "The op succeeded",
+          "type": "boolean"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": false,
+          "description": "Baseline result",
+          "properties": {
+            "recentUrns": {
+              "description": "LinkedIn URNs already seen for this account",
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            "watermarkMs": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Watermark to store, in epoch milliseconds. Null when the page was empty."
+            }
+          },
+          "required": ["recentUrns", "watermarkMs"],
+          "title": "BridgeBaselineResult",
+          "type": "object"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplyBaseline",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true,
+          "description": "The op succeeded",
+          "type": "boolean"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": false,
+          "description": "Enrich result",
+          "properties": {
+            "completeness": {
+              "description": "Share of sections that are ok or empty, from 0 to 1",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "educationHistory": {
+              "description": "Education history scraped from the profile",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "degree": {
+                    "description": "Degree or program name",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "Education description",
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "description": "End date. Omit when this program is current.",
+                    "type": "string"
+                  },
+                  "schoolLinkedinId": {
+                    "description": "LinkedIn school identifier",
+                    "type": "string"
+                  },
+                  "schoolLogoUrl": {
+                    "description": "School logo image URL",
+                    "type": "string"
+                  },
+                  "schoolName": {
+                    "description": "School name",
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "description": "Start date",
+                    "type": "string"
+                  }
+                },
+                "required": ["schoolName"],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "firstName": {
+              "description": "Given name",
+              "type": "string"
+            },
+            "headline": {
+              "description": "Short role or description line",
+              "type": ["string", "null"]
+            },
+            "lastName": {
+              "description": "Family name",
+              "type": ["string", "null"]
+            },
+            "linkedinBio": {
+              "description": "LinkedIn about text",
+              "type": ["string", "null"]
+            },
+            "location": {
+              "description": "Free-text location",
+              "type": ["string", "null"]
+            },
+            "middleName": {
+              "description": "Middle name",
+              "type": ["string", "null"]
+            },
+            "profileImageUrl": {
+              "description": "Profile image URL to import as the avatar",
+              "type": ["string", "null"]
+            },
+            "sections": {
+              "additionalProperties": false,
+              "description": "Status of each profile section",
+              "properties": {
+                "bio": {
+                  "description": "Status of the bio section",
+                  "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+                  "type": "string"
+                },
+                "education": {
+                  "description": "Status of the education section",
+                  "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+                  "type": "string"
+                },
+                "identity": {
+                  "description": "Status of the identity section",
+                  "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+                  "type": "string"
+                },
+                "location": {
+                  "description": "Status of the location section",
+                  "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+                  "type": "string"
+                },
+                "workHistory": {
+                  "description": "Status of the work history section",
+                  "enum": ["blocked", "empty", "failed", "layout-drift", "ok"],
+                  "type": "string"
+                }
+              },
+              "required": ["bio", "education", "identity", "location", "workHistory"],
+              "title": "LinkedInEnrichmentSections",
+              "type": "object"
+            },
+            "workHistory": {
+              "description": "Work history scraped from the profile",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "companyLinkedinId": {
+                    "description": "LinkedIn company identifier",
+                    "type": "string"
+                  },
+                  "companyLogoUrl": {
+                    "description": "Company logo image URL",
+                    "type": "string"
+                  },
+                  "companyName": {
+                    "description": "Company name",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "Role description",
+                    "type": "string"
+                  },
+                  "employmentType": {
+                    "description": "Employment type, such as full-time",
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "description": "End date. Omit when this role is current.",
+                    "type": "string"
+                  },
+                  "location": {
+                    "description": "Free-text location",
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "description": "Start date",
+                    "type": "string"
+                  },
+                  "title": {
+                    "description": "Job title",
+                    "type": "string"
+                  }
+                },
+                "required": ["companyName"],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": ["completeness", "sections"],
+          "title": "LinkedInEnrichment",
+          "type": "object"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "ok", "result"],
+      "title": "BridgeReplyEnrich",
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "additionalProperties": false,
+          "description": "Why the op failed",
+          "properties": {
+            "code": {
+              "description": "Why this op failed",
+              "enum": [
+                "auth-required",
+                "network",
+                "parse-failed",
+                "section-absent",
+                "selector-miss",
+                "throttled",
+                "timeout",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "message": {
+              "description": "Short explanation of the failure",
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": ["code", "message"],
+          "title": "BridgeProtocolError",
+          "type": "object"
+        },
+        "ok": {
+          "const": false,
+          "description": "The op failed",
+          "type": "boolean"
+        },
+        "requestId": {
+          "description": "Id of this dispatch. The reply copies it.",
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "runId": {
+          "description": "Run id. The reply copies it.",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "v": {
+          "const": 1,
+          "description": "Envelope version",
+          "type": "number"
+        }
+      },
+      "required": ["requestId", "runId", "v", "error", "ok"],
+      "title": "BridgeReplyError",
+      "type": "object"
+    }
+  ],
+  "title": "BridgeReply"
+}

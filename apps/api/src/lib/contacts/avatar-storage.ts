@@ -2,7 +2,7 @@
  * Avatar storage mutations and has_avatar flag maintenance.
  */
 
-import type { PrismaClient } from "@bondery/db";
+import { type PrismaClient, prisma } from "@bondery/db";
 import { isValidUuid } from "@bondery/helpers/ids";
 import { AVATARS_BUCKET, deleteStorageObjects, getStorage } from "../storage/get-storage.js";
 import { AVATAR_IMAGE_MAX_EDGE, normalizeImageToJpeg } from "../storage/normalize-image.js";
@@ -52,6 +52,18 @@ export async function setContactHasAvatar(
     },
     where: { id: contactId, userId },
   });
+}
+
+/** Read the avatar flag of one contact as it is now. */
+export async function contactHasAvatar(
+  ctx: SyncedWriteContext,
+  contactId: string,
+): Promise<boolean> {
+  const contact = await (ctx.db ?? prisma).people.findFirst({
+    select: { hasAvatar: true },
+    where: { id: contactId, userId: ctx.user.id },
+  });
+  return contact?.hasAvatar ?? false;
 }
 
 /** Set the avatar flag inside a `withSyncedWrite` and record the contact row for the sync log. */

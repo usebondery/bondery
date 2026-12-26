@@ -1,3 +1,5 @@
+import type { FirstPartyOAuthClients } from "@bondery/helpers/env/oauth-client-ids";
+
 export function isOAuthClientMetadataUrl(clientId: string): boolean {
   try {
     const url = new URL(clientId);
@@ -25,31 +27,53 @@ export function redirectUriIsLoopback(redirectUri: string): boolean {
 
 export function isFirstPartyOAuthClient(
   clientId: string,
-  options: { chromeExtensionClientId: string; webappClientId: string },
+  clients: FirstPartyOAuthClients,
 ): boolean {
-  if (options.webappClientId && clientId === options.webappClientId) {
+  if (clients.webapp.length > 0 && clientId === clients.webapp) {
     return true;
   }
-  return Boolean(options.chromeExtensionClientId && clientId === options.chromeExtensionClientId);
+  if (clients.extension.length > 0 && clientId === clients.extension) {
+    return true;
+  }
+  return clientId === clients.bridge;
 }
 
 export function resolveFirstPartyConsentClientName(
   clientId: string,
-  options: {
-    chromeExtensionClientId: string;
+  options: FirstPartyOAuthClients & {
+    bridgeName: string;
     chromeExtensionName: string;
     unknownName: string;
-    webappClientId: string;
     webappName: string;
   },
 ): string {
-  if (options.webappClientId && clientId === options.webappClientId) {
+  if (options.webapp.length > 0 && clientId === options.webapp) {
     return options.webappName;
   }
-  if (options.chromeExtensionClientId && clientId === options.chromeExtensionClientId) {
+  if (options.extension.length > 0 && clientId === options.extension) {
     return options.chromeExtensionName;
   }
+  if (clientId === options.bridge) {
+    return options.bridgeName;
+  }
   return options.unknownName;
+}
+
+/** The Bridge replaces the loopback warning with its own sign-in sentence. */
+export function showsOAuthConsentLoopbackWarning(
+  clientId: string,
+  clients: FirstPartyOAuthClients,
+  redirectUri: string,
+): boolean {
+  if (clientId === clients.bridge) {
+    return false;
+  }
+  return redirectUriIsLoopback(redirectUri);
+}
+
+/** Host the consent page is served from. Never the host in the OAuth request. */
+export function oauthConsentPageHost(pageOrigin: string): string {
+  return new URL(pageOrigin).host;
 }
 
 /** Opaque client id or CIMD URL: prefer the registered name, then the metadata hostname. */

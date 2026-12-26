@@ -2,6 +2,7 @@ import type { PrismaClient } from "@bondery/db";
 import { Prisma } from "@bondery/db";
 import type { MergeConflictChoice, MergeConflictField } from "@bondery/schemas";
 import { setContactHasAvatar } from "../../lib/contacts/avatar-storage.js";
+import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
 import {
   areValuesEquivalent,
   hasMeaningfulValue,
@@ -100,9 +101,10 @@ export async function mergeContactSocials(
     }
 
     if (!leftSocial) {
+      const handle = canonicalHandleForPlatform(platform, rightSocial.handle) ?? rightSocial.handle;
       socialInserts.push({
         connectedAt: rightSocial.connectedAt,
-        handle: rightSocial.handle,
+        handle,
         personId: leftPersonId,
         platform,
         userId,
@@ -124,7 +126,7 @@ export async function mergeContactSocials(
       db.peopleSocial.update({
         data: {
           connectedAt: rightSocial.connectedAt,
-          handle: rightSocial.handle,
+          handle: canonicalHandleForPlatform(platform, rightSocial.handle) ?? rightSocial.handle,
           updatedAt: new Date(),
         },
         where: { id: leftSocial.id, userId },

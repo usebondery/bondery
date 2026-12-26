@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "connections": {
+      "description": "Connections newer than the watermark",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "connectedAt": {
+            "description": "Time LinkedIn recorded this connection",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+            "type": "string"
+          },
+          "firstName": {
+            "description": "Given name",
+            "maxLength": 50,
+            "type": "string"
+          },
+          "handle": {
+            "description": "LinkedIn public handle",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Short role or description line. Null when LinkedIn has none."
+          },
+          "lastName": {
+            "description": "Family name",
+            "maxLength": 50,
+            "type": "string"
+          },
+          "photoUrl": {
+            "anyOf": [
+              {
+                "format": "uri",
+                "maxLength": 2048,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Profile photo URL. Null when LinkedIn has none."
+          }
+        },
+        "required": ["connectedAt", "firstName", "handle", "headline", "lastName", "photoUrl"],
+        "title": "LinkedInConnectionItem",
+        "type": "object"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "recentUrns": {
+      "description": "LinkedIn URNs already seen for this account",
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "stopReason": {
+      "description": "Why discovery stopped: the watermark, the page cap, the end of the list, a throttle, or a login wall",
+      "enum": ["auth_required", "end_of_list", "page_cap", "throttled", "watermark"],
+      "type": "string"
+    },
+    "watermarkMs": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Watermark to store after this scan, in epoch milliseconds. Null when the list was empty and none was passed."
+    }
+  },
+  "required": ["connections", "recentUrns", "stopReason", "watermarkMs"],
+  "title": "BridgeDiscoverResult",
+  "type": "object"
+}
