@@ -1,5 +1,54 @@
 {
   "bonderyVersion": "1.9.1",
-  "records": [],
+  "records": [
+    {
+      "createdAt": "2026-09-01T17:00:00.000Z",
+      "id": "de30d0c5-890e-53d1-8c09-cb016911abb9",
+      "relationshipType": "friend",
+      "sourcePersonId": "01a03e59-9e5d-71a5-8c62-1fea67b1e9af",
+      "targetPersonId": "01a03e59-979e-761f-803b-aae7f4010fbc",
+      "updatedAt": "2026-09-01T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-09-01T17:00:00.000Z",
+      "id": "de30d0c5-b976-5824-8a56-4f2ae8977a33",
+      "relationshipType": "friend",
+      "sourcePersonId": "01a03e59-9e5d-71a5-8c62-1fea67b1e9af",
+      "targetPersonId": "01a03e59-a3ef-768e-9773-0a7d1d9e9cab",
+      "updatedAt": "2026-09-01T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-09-01T17:00:00.000Z",
+      "id": "de30d0c5-b8bb-5ebf-8fcf-790888b3699b",
+      "relationshipType": "colleague",
+      "sourcePersonId": "01a03e59-9e5d-71a5-8c62-1fea67b1e9af",
+      "targetPersonId": "01a03e59-9fc9-762a-91f4-57e830467823",
+      "updatedAt": "2026-09-01T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-09-01T17:00:00.000Z",
+      "id": "de30d0c5-3d3b-5fce-88c0-1ce964277510",
+      "relationshipType": "friend",
+      "sourcePersonId": "01a03e59-979e-761f-803b-aae7f4010fbc",
+      "targetPersonId": "01a03e59-9fc9-762a-91f4-57e830467823",
+      "updatedAt": "2026-09-01T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-09-01T17:00:00.000Z",
+      "id": "de30d0c5-e996-535d-83f5-7a1f40c4726d",
+      "relationshipType": "friend",
+      "sourcePersonId": "01a03e59-9bdd-7337-b000-75ce0186c5f8",
+      "targetPersonId": "01a03e59-a1a8-77fd-b901-e37d784ec704",
+      "updatedAt": "2026-09-01T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-09-01T17:00:00.000Z",
+      "id": "de30d0c5-012a-57cc-8257-2098cbbc5dff",
+      "relationshipType": "other",
+      "sourcePersonId": "01a03e59-9bdd-7337-b000-75ce0186c5f8",
+      "targetPersonId": "01a03e59-a774-72bd-8837-444745e373ae",
+      "updatedAt": "2026-09-01T17:00:00.000Z"
+    }
+  ],
   "schemaType": "Relationships"
 }

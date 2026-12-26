@@ -3066,14 +3066,88 @@
       "hasAvatar": false,
       "headline": "Designer",
       "id": "01a03e59-979e-761f-803b-aae7f4010fbc",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "1994-01-19",
+          "id": "de30d0c5-17c4-5aa5-834d-46400d274ebe",
+          "note": null,
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "birthday",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-01-08",
+          "id": "de30d0c5-e0f5-533e-8fe0-18f2db6592c0",
+          "note": "Talk on accessible color",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-08-20",
+          "id": "de30d0c5-76d3-5de3-85cf-06b35d12e422",
+          "note": "Portfolio relaunch",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 30,
       "language": "es",
-      "lastInteraction": "2026-08-26T13:54:14.046Z",
-      "lastInteractionActivityId": null,
+      "lastInteraction": "2026-12-03T17:00:00.000Z",
+      "lastInteractionActivityId": "de30d0c5-b87f-5352-85c3-2d7c6432bb7e",
       "lastName": "Rivera",
       "latitude": 19.43263,
-      "linkedin": null,
+      "linkedin": {
+        "bio": "Product designer who builds design systems that engineers like to use.",
+        "educationHistory": [
+          {
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "degree": "BA Industrial Design",
+            "description": null,
+            "endDate": "2020-06-01",
+            "id": "de30d0c5-0998-5ed0-8eda-fab56adc5d91",
+            "schoolLinkedinId": null,
+            "schoolName": "Universidad Nacional Autónoma de México",
+            "startDate": "2016-09-01",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          }
+        ],
+        "workHistory": [
+          {
+            "companyLinkedinId": null,
+            "companyName": "Lumen Studio",
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "description": null,
+            "employmentType": "Full-time",
+            "endDate": null,
+            "id": "de30d0c5-82cd-5964-8520-0b3c018c39d9",
+            "location": "Mexico City",
+            "startDate": "2024-03-01",
+            "title": "Senior Product Designer",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          },
+          {
+            "companyLinkedinId": null,
+            "companyName": "Copper Kite Labs",
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "description": null,
+            "employmentType": "Full-time",
+            "endDate": "2024-02-29",
+            "id": "de30d0c5-167c-5186-893f-573f516dbb66",
+            "location": "Guadalajara",
+            "startDate": "2020-08-01",
+            "title": "Product Designer",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          }
+        ]
+      },
       "location": "Mexico City, state Mexico City, MX",
       "longitude": -99.13318,
       "middleName": null,
@@ -3119,14 +3193,88 @@
       "hasAvatar": false,
       "headline": "Founder",
       "id": "01a03e59-9bdd-7337-b000-75ce0186c5f8",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "1992-03-06",
+          "id": "de30d0c5-67e1-5ec5-8bee-114a3bcb611b",
+          "note": null,
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "birthday",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-01-22",
+          "id": "de30d0c5-674c-5783-888f-b21578e519d9",
+          "note": "Monsoon Grid product launch",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-10-01",
+          "id": "de30d0c5-3ea5-501b-810c-c427691d7d6d",
+          "note": "Pilot review",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 30,
       "language": "en",
-      "lastInteraction": "2026-08-26T13:54:15.132Z",
-      "lastInteractionActivityId": null,
+      "lastInteraction": "2026-12-10T17:00:00.000Z",
+      "lastInteractionActivityId": "de30d0c5-ee67-5490-862e-6bb14cc91e02",
       "lastName": "Patel",
       "latitude": 12.97679,
-      "linkedin": null,
+      "linkedin": {
+        "bio": "Building forecasting tools for rooftop solar.",
+        "educationHistory": [
+          {
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "degree": "BTech Mechanical Engineering",
+            "description": null,
+            "endDate": "2019-06-01",
+            "id": "de30d0c5-27c5-55a7-88a0-8fbca6f905cd",
+            "schoolLinkedinId": null,
+            "schoolName": "IIT Madras",
+            "startDate": "2015-09-01",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          }
+        ],
+        "workHistory": [
+          {
+            "companyLinkedinId": null,
+            "companyName": "Monsoon Grid",
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "description": null,
+            "employmentType": "Full-time",
+            "endDate": null,
+            "id": "de30d0c5-7a3f-5839-84d0-3e163a64241a",
+            "location": "Bengaluru",
+            "startDate": "2025-02-03",
+            "title": "Founder and CEO",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          },
+          {
+            "companyLinkedinId": null,
+            "companyName": "Tidewater Energy",
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "description": null,
+            "employmentType": "Full-time",
+            "endDate": "2025-01-31",
+            "id": "de30d0c5-2aaf-50ee-8e36-55953db589d2",
+            "location": "Pune",
+            "startDate": "2019-07-15",
+            "title": "Product Lead",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          }
+        ]
+      },
       "location": "Bengaluru, state Karnataka, IN",
       "longitude": 77.59008,
       "middleName": null,
@@ -3172,14 +3320,101 @@
       "hasAvatar": false,
       "headline": "Recruiter",
       "id": "01a03e59-9e5d-71a5-8c62-1fea67b1e9af",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "1995-02-11",
+          "id": "de30d0c5-a8b2-5db5-81e7-c465648ba339",
+          "note": null,
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "birthday",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-01-14",
+          "id": "de30d0c5-19ce-5099-8913-cf1f73b9e797",
+          "note": "Half marathon registration closes",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-09-10",
+          "id": "de30d0c5-14a8-5c34-8338-adc037c8bc53",
+          "note": "Work anniversary",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "anniversary",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 21,
       "language": "en",
-      "lastInteraction": "2026-08-26T13:54:15.773Z",
-      "lastInteractionActivityId": null,
+      "lastInteraction": "2026-11-18T17:00:00.000Z",
+      "lastInteractionActivityId": "de30d0c5-1183-5b74-83b8-86a35b730422",
       "lastName": "Lee",
       "latitude": 43.65348,
-      "linkedin": null,
+      "linkedin": {
+        "bio": "Recruiter for product and engineering teams. Honest feedback for every candidate.",
+        "educationHistory": [
+          {
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "degree": "BA Psychology",
+            "description": null,
+            "endDate": "2018-06-01",
+            "id": "de30d0c5-ef5a-5c4f-888a-168ed118fe80",
+            "schoolLinkedinId": null,
+            "schoolName": "University of Toronto",
+            "startDate": "2014-09-01",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          }
+        ],
+        "workHistory": [
+          {
+            "companyLinkedinId": null,
+            "companyName": "Harbor & Pine",
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "description": null,
+            "employmentType": "Full-time",
+            "endDate": null,
+            "id": "de30d0c5-c887-5145-8123-3c765f8a5efe",
+            "location": "Toronto",
+            "startDate": "2023-09-11",
+            "title": "Senior Talent Partner",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          },
+          {
+            "companyLinkedinId": null,
+            "companyName": "Northfield Labs",
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "description": null,
+            "employmentType": "Full-time",
+            "endDate": "2023-08-31",
+            "id": "de30d0c5-52c6-515c-8592-7611c7c0b35c",
+            "location": "Toronto",
+            "startDate": "2020-05-01",
+            "title": "Technical Recruiter",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          },
+          {
+            "companyLinkedinId": null,
+            "companyName": "Cedar Health",
+            "createdAt": "2026-09-01T17:00:00.000Z",
+            "description": null,
+            "employmentType": "Full-time",
+            "endDate": "2020-04-30",
+            "id": "de30d0c5-5b7e-5a70-82fe-b877f120fc84",
+            "location": "Ottawa",
+            "startDate": "2018-07-02",
+            "title": "Recruiting Coordinator",
+            "updatedAt": "2026-09-01T17:00:00.000Z"
+          }
+        ]
+      },
       "location": "Toronto, province Ontario, CA",
       "longitude": -79.38393,
       "middleName": null,
@@ -3236,11 +3471,42 @@
       "hasAvatar": false,
       "headline": "Staff engineer",
       "id": "01a03e59-9fc9-762a-91f4-57e830467823",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "1988-05-15",
+          "id": "de30d0c5-9097-5bc6-89c5-56bbdd3907a5",
+          "note": null,
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "birthday",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-03-05",
+          "id": "de30d0c5-3741-59b3-8477-a380611d07e8",
+          "note": "Starts as engineering lead",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-11-12",
+          "id": "de30d0c5-1838-5ebe-86c2-00a3e5f2ed7f",
+          "note": "Architecture review",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 30,
       "language": "en",
-      "lastInteraction": "2026-08-26T13:54:16.136Z",
-      "lastInteractionActivityId": null,
+      "lastInteraction": "2026-10-02T17:00:00.000Z",
+      "lastInteractionActivityId": "de30d0c5-8157-55b4-8bb4-5e5e755be924",
       "lastName": "Nguyen",
       "latitude": null,
       "linkedin": null,
@@ -3289,11 +3555,42 @@
       "hasAvatar": false,
       "headline": "Community lead",
       "id": "01a03e59-a1a8-77fd-b901-e37d784ec704",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "1993-07-02",
+          "id": "de30d0c5-5fcd-5cb9-8039-0627fc43b500",
+          "note": null,
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "birthday",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-03-26",
+          "id": "de30d0c5-d80d-56fe-83eb-cd9119fdd03c",
+          "note": "Founder circle anniversary",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "anniversary",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-12-03",
+          "id": "de30d0c5-75ca-5e1b-858b-fe4f068681ed",
+          "note": "Year-end founder dinner",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 21,
       "language": "en",
-      "lastInteraction": "2026-08-26T13:54:16.616Z",
-      "lastInteractionActivityId": null,
+      "lastInteraction": "2026-11-12T17:00:00.000Z",
+      "lastInteractionActivityId": "de30d0c5-0c11-5222-8594-a5b8a21069ec",
       "lastName": "Okonkwo",
       "latitude": 6.45506,
       "linkedin": null,
@@ -3342,11 +3639,42 @@
       "hasAvatar": false,
       "headline": "Data scientist",
       "id": "01a03e59-a3ef-768e-9773-0a7d1d9e9cab",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "1990-04-23",
+          "id": "de30d0c5-b4d4-5dd7-8bba-c117cccd71c4",
+          "note": null,
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "birthday",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-02-12",
+          "id": "de30d0c5-700d-55f7-8ec8-44820f316976",
+          "note": "Conference talk",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-10-22",
+          "id": "de30d0c5-a464-542b-86e9-854d458a24f5",
+          "note": "Submits a paper",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 30,
       "language": "zh",
-      "lastInteraction": "2026-08-26T13:54:17.198Z",
-      "lastInteractionActivityId": null,
+      "lastInteraction": "2026-11-27T17:00:00.000Z",
+      "lastInteractionActivityId": "de30d0c5-eec7-56d0-8428-c29b3f73f6b1",
       "lastName": "Chen",
       "latitude": 25.03752,
       "linkedin": null,
@@ -3406,11 +3734,32 @@
       "hasAvatar": false,
       "headline": "Venture associate",
       "id": "01a03e59-a774-72bd-8837-444745e373ae",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "1996-09-30",
+          "id": "de30d0c5-0030-51b7-8660-9703324d9484",
+          "note": null,
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "birthday",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-04-16",
+          "id": "de30d0c5-0b8b-5e4e-881a-d294c98dce1d",
+          "note": "Moves to Berlin",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 30,
       "language": "de",
-      "lastInteraction": "2026-08-26T13:54:18.100Z",
-      "lastInteractionActivityId": null,
+      "lastInteraction": "2026-12-01T17:00:00.000Z",
+      "lastInteractionActivityId": "de30d0c5-6793-5d14-84e4-9ad8f9643a0a",
       "lastName": "Schmidt",
       "latitude": 48.13711,
       "linkedin": null,
@@ -3459,7 +3808,18 @@
       "hasAvatar": false,
       "headline": "Researcher",
       "id": "01a03e59-aa04-70b9-9ed7-b2470bfe8b8e",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-05-07",
+          "id": "de30d0c5-9d44-5b37-83a2-d989837b1546",
+          "note": "Visits Toronto",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 60,
       "language": "ja",
       "lastInteraction": "2026-08-26T13:54:18.756Z",
@@ -3512,7 +3872,18 @@
       "hasAvatar": false,
       "headline": "Customer success",
       "id": "01a03e59-abb8-734e-8791-662cc45a4751",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-07-09",
+          "id": "de30d0c5-d6b4-5d5e-8b69-ae749ffa126c",
+          "note": "Team offsite",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 14,
       "language": "en",
       "lastInteraction": "2026-08-26T13:54:19.191Z",
@@ -3576,7 +3947,18 @@
       "hasAvatar": false,
       "headline": "Photographer",
       "id": "01a03e59-ae4f-7615-b8bf-e6d8e35751a0",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-05-28",
+          "id": "de30d0c5-666d-5035-84ef-c837cd22ea9e",
+          "note": "Photo exhibition opens",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 45,
       "language": "es",
       "lastInteraction": "2026-08-26T13:54:19.855Z",
@@ -3629,7 +4011,18 @@
       "hasAvatar": false,
       "headline": "DevRel",
       "id": "01a03e59-b0f7-70c4-b290-06a5db05e65e",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-06-18",
+          "id": "de30d0c5-b707-56ad-8a67-ce5d35085e97",
+          "note": "Speaks in London",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 30,
       "language": "en",
       "lastInteraction": "2026-08-26T13:54:20.535Z",
@@ -3682,7 +4075,18 @@
       "hasAvatar": false,
       "headline": "Operations",
       "id": "01a03e59-b22e-745c-8fe2-8f0b83016b70",
-      "importantDates": [],
+      "importantDates": [
+        {
+          "createdAt": "2026-09-01T17:00:00.000Z",
+          "date": "2027-07-30",
+          "id": "de30d0c5-a88a-5cb5-8b6c-7663da747ca8",
+          "note": "New office opens",
+          "notifyDaysBefore": 7,
+          "notifyOn": null,
+          "type": "other",
+          "updatedAt": "2026-09-01T17:00:00.000Z"
+        }
+      ],
       "keepFrequencyDays": 21,
       "language": "ko",
       "lastInteraction": "2026-08-26T13:54:20.846Z",

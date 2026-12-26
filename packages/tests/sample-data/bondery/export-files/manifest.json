@@ -2,9 +2,9 @@
   "bonderyVersion": "1.9.1",
   "counts": {
     "groups": 4,
-    "interactions": 20,
+    "interactions": 34,
     "people": 70,
-    "relationships": 0,
+    "relationships": 6,
     "tags": 10
   },
   "exportedAt": "2026-08-26T13:54:30.654Z",
@@ -30,17 +30,24 @@
       "schemaType": "Tags"
     },
     {
-      "count": 20,
+      "count": 34,
       "name": "interactions.json",
       "schemaType": "Interactions"
     },
     {
-      "count": 0,
+      "count": 6,
       "name": "relationships.json",
       "schemaType": "Relationships"
     }
   ],
   "format": "bondery-export",
-  "includedTypes": ["Myself", "People", "Groups", "Tags", "Interactions", "Relationships"],
+  "includedTypes": [
+    "Myself",
+    "People",
+    "Groups",
+    "Tags",
+    "Interactions",
+    "Relationships"
+  ],
   "schemaType": "Manifest"
 }

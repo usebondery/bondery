@@ -95,6 +95,24 @@ describe("llm plugin build", () => {
     assert.equal(Object.hasOwn(extension.interface, "onboardingSkill"), false);
   });
 
+  it("names only sample-data contacts in the review test prompts", () => {
+    // The reviewer account imports this export, so a name outside it fails review.
+    const zip = readFileSync(
+      join(root, "packages/tests/sample-data/bondery/bondery-sample-export.zip"),
+    );
+    const people = readCentralDirectory(zip).find((entry) => entry.name === "people.json");
+    const names = JSON.parse(readEntryData(zip, people).toString("utf8")).records.map((person) =>
+      [person.firstName, person.lastName].filter(Boolean).join(" "),
+    );
+    const { negative, positive } = config.hosts.openai.review.test_cases;
+    for (const { prompt } of [...positive, ...negative]) {
+      const rest = names.reduce((text, name) => text.replaceAll(name, ""), prompt);
+      // Any capitalized word left mid-sentence is a name the export does not hold.
+      const unknown = rest.match(/(?<!^|[.?!] )\b(?!Bondery\b)[A-Z][a-z]+/gu);
+      assert.equal(unknown, null, prompt);
+    }
+  });
+
   it("keeps the plugin description within the OpenAI limit of 1024", () => {
     assert.ok(json(openai, "plugin.json").description.length <= 1024);
   });

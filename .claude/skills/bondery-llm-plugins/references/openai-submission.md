@@ -33,9 +33,13 @@ The portal issues the domain-challenge token after the first ZIP upload. The web
 
 Prepare five positive cases and three negative cases. Store those cases in `plugin.config.json`.
 
-Add a demo video URL before submit. Enter it in the portal when the ZIP omits it.
+Add a demo video URL before submit. Enter it in the portal when the ZIP omits it. To record it, read [openai-demo-video.md](./openai-demo-video.md).
 
-Give the reviewer an account with sample data. The account must meet these rules:
+Give the reviewer an account with sample data. Import `packages/tests/sample-data/bondery/bondery-sample-export.zip` in **Settings → Import**. The test prompts name only contacts from that file, and `scripts/pkg/build-llm-plugins.test.mjs` fails on any other name.
+
+The history behind those contacts is in `packages/tests/sample-data/bondery/demo-story.mjs`. Edit it there, run `node packages/tests/sample-data/bondery/build-sample-zip.mjs`, then `pnpm run sample-data:base`. Its upcoming events run through 2027.
+
+The account must meet these rules:
 
 - No MFA.
 - No email code and no SMS code.

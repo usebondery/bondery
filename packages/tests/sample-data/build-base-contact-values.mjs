@@ -1,7 +1,7 @@
 /**
  * Derive `base-contact-values.json` from the Bondery export sample.
  *
- * The Bondery export under `bondery/export-files/` holds 70 people, 4 groups, 10 tags, and 20
+ * The Bondery export under `bondery/export-files/` holds 70 people, 4 groups, 10 tags, and 34
  * interactions. That file is the source of truth for names, handles, and memberships. This script
  * turns it into the substitute-value table the anonymizers read, so the table cannot drift from
  * the export.

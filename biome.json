@@ -43,6 +43,8 @@
       "!llm-plugins/claude",
       "!llm-plugins/openai",
       "!packages/openapi-spec/openapi.yaml",
+      "!packages/tests/sample-data/base-contact-values.json",
+      "!packages/tests/sample-data/bondery/export-files",
       "!apps/webapp/src/lib/auth/aaguid-catalog/aaguid.json",
       "!apps/webapp/src/lib/auth/aaguid-catalog/better-auth-authenticator-names.json",
       "!apps/webapp/e2e/probe-tmp",

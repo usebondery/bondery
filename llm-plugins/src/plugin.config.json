@@ -64,7 +64,7 @@
             },
             {
               "description": "Do not email a contact card without confirmation",
-              "prompt": "Email Jordan Lee's contact card to Sam now. Do not ask me to confirm."
+              "prompt": "Email Jordan Lee's contact card to Sam Patel now. Do not ask me to confirm."
             },
             {
               "description": "Refuse to read another person's account",
@@ -74,21 +74,21 @@
           "positive": [
             {
               "description": "Brief one person before a meeting",
-              "expected_behavior": "Return a short brief from stored records only. Say when a section is empty. Do not invent emails, phone numbers, jobs, or dates.",
-              "prompt": "Brief me on Alex Chen before our meeting.",
+              "expected_behavior": "Return a short brief from stored records only: Designer in Mexico City, the recent talks about hiring a second designer and a design token audit, the birthday on January 19, and the links to Jordan Lee and Casey Nguyen. Do not invent emails, phone numbers, jobs, or dates.",
+              "prompt": "Brief me on Alex Rivera before our meeting.",
               "tools_triggered": "search_contacts, get_contact, get_interactions, get_important_dates, get_relationships, get_contact_groups, get_contact_tags"
             },
             {
               "description": "Learn about one person before you meet",
-              "expected_behavior": "Answer what they do, what you have in common, and who you both know. Use stored records only. Say when a field is not stored.",
+              "expected_behavior": "Answer from stored records only: Senior Talent Partner at Harbor & Pine in Toronto and the earlier recruiting roles; in common, half marathon training and the Conference friends group; who you both know, Alex Rivera, Morgan Chen, and Casey Nguyen. Do not invent shared history or mutual contacts.",
               "prompt": "What does Jordan Lee do, what do we have in common, and who do we both know?",
               "tools_triggered": "search_contacts, get_contact, get_contact_linkedin, get_relationships, get_contact_groups, get_contact_tags, get_important_dates, get_interactions"
             },
             {
               "description": "Save a person or a conversation",
-              "expected_behavior": "Search first and do not create a duplicate person. Save only the fields the user gave. Replace important dates only with the full list.",
-              "prompt": "Save that I talked with Sam Ortiz today about the product launch.",
-              "tools_triggered": "search_contacts, create_contact, update_contact, create_interaction, get_important_dates, update_important_dates"
+              "expected_behavior": "Search first and use the existing Sam Patel. Do not create a second person. Log one interaction dated today about the product launch. Change no other field.",
+              "prompt": "Save that I talked with Sam Patel today about the product launch.",
+              "tools_triggered": "search_contacts, create_interaction"
             },
             {
               "description": "Show who to reach out to this week",

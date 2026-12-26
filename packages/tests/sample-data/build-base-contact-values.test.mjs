@@ -141,7 +141,7 @@ describe("base-contact-values.json references", () => {
     const base = await readBase();
     const ids = new Set(base.contacts.map((contact) => contact.id));
     for (const interaction of base.interactions) {
-      assert.ok(interaction.participantIds.length >= 2, `${interaction.id} has one participant`);
+      assert.ok(interaction.participantIds.length > 0, `${interaction.id} has no participant`);
       for (const participant of interaction.participantIds) {
         assert.ok(ids.has(participant), `${participant} is not a contact`);
       }

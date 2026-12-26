@@ -260,6 +260,178 @@
       "title": "Private note (20)",
       "type": "Note",
       "updatedAt": "2026-08-26T13:54:28.542Z"
+    },
+    {
+      "createdAt": "2026-09-16T17:00:00.000Z",
+      "date": "2026-09-16T17:00:00.000Z",
+      "description": "Met again at the Mexico City meetup. Talked about design tokens across web and mobile.",
+      "id": "de30d0c5-c06a-5faa-8b43-37d0ad309baa",
+      "participantIds": [
+        "01a03e59-979e-761f-803b-aae7f4010fbc"
+      ],
+      "title": "Design systems meetup",
+      "type": "Networking event",
+      "updatedAt": "2026-09-16T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-10-21T17:00:00.000Z",
+      "date": "2026-10-21T17:00:00.000Z",
+      "description": "Alex offered to review our color tokens. Send the audit sheet.",
+      "id": "de30d0c5-33f8-590b-8c7e-faa3fdac0e6a",
+      "participantIds": [
+        "01a03e59-979e-761f-803b-aae7f4010fbc"
+      ],
+      "title": "Design token audit",
+      "type": "Call",
+      "updatedAt": "2026-10-21T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-12-03T17:00:00.000Z",
+      "date": "2026-12-03T17:00:00.000Z",
+      "description": "Alex is hiring a second designer and is preparing a talk on accessible color.",
+      "id": "de30d0c5-b87f-5352-85c3-2d7c6432bb7e",
+      "participantIds": [
+        "01a03e59-979e-761f-803b-aae7f4010fbc"
+      ],
+      "title": "Coffee before the holidays",
+      "type": "Coffee",
+      "updatedAt": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-10-28T17:00:00.000Z",
+      "date": "2026-10-28T17:00:00.000Z",
+      "description": "Reviewed junior portfolios together. Jordan and Alex swapped hiring notes.",
+      "id": "de30d0c5-55ef-5504-8e39-8cd6125a679b",
+      "participantIds": [
+        "01a03e59-9e5d-71a5-8c62-1fea67b1e9af",
+        "01a03e59-979e-761f-803b-aae7f4010fbc"
+      ],
+      "title": "Portfolio review night",
+      "type": "Networking event",
+      "updatedAt": "2026-10-28T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-09-22T17:00:00.000Z",
+      "date": "2026-09-22T17:00:00.000Z",
+      "description": "Walked through two open roles. Jordan will share three candidate profiles.",
+      "id": "de30d0c5-0eaa-556d-845e-633d568e4b4f",
+      "participantIds": [
+        "01a03e59-9e5d-71a5-8c62-1fea67b1e9af"
+      ],
+      "title": "Hiring plan review",
+      "type": "Meeting",
+      "updatedAt": "2026-09-22T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-10-15T17:00:00.000Z",
+      "date": "2026-10-15T17:00:00.000Z",
+      "description": "We are both training for a spring half marathon. Jordan suggested the waterfront route.",
+      "id": "de30d0c5-dfe3-57fe-80b0-788269bb6b4a",
+      "participantIds": [
+        "01a03e59-9e5d-71a5-8c62-1fea67b1e9af"
+      ],
+      "title": "Lunch in Toronto",
+      "type": "Meal",
+      "updatedAt": "2026-10-15T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-11-18T17:00:00.000Z",
+      "date": "2026-11-18T17:00:00.000Z",
+      "description": "One candidate reached the final round. Jordan asked whether Morgan would join a hiring panel.",
+      "id": "de30d0c5-1183-5b74-83b8-86a35b730422",
+      "participantIds": [
+        "01a03e59-9e5d-71a5-8c62-1fea67b1e9af"
+      ],
+      "title": "Candidate follow-up",
+      "type": "Call",
+      "updatedAt": "2026-11-18T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-09-04T17:00:00.000Z",
+      "date": "2026-09-04T17:00:00.000Z",
+      "description": "Monsoon Grid forecasts rooftop solar output for apartment blocks. Sam is raising pre-seed.",
+      "id": "de30d0c5-d213-528e-8e63-bfc1a1c23211",
+      "participantIds": [
+        "01a03e59-9bdd-7337-b000-75ce0186c5f8"
+      ],
+      "title": "Demo day follow-up",
+      "type": "Meeting",
+      "updatedAt": "2026-09-04T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-11-05T17:00:00.000Z",
+      "date": "2026-11-05T17:00:00.000Z",
+      "description": "Two housing societies signed pilots. Sam wants feedback on the onboarding flow.",
+      "id": "de30d0c5-492c-5eb4-8482-812aece2973e",
+      "participantIds": [
+        "01a03e59-9bdd-7337-b000-75ce0186c5f8"
+      ],
+      "title": "Pilot check-in",
+      "type": "Call",
+      "updatedAt": "2026-11-05T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-12-10T17:00:00.000Z",
+      "date": "2026-12-10T17:00:00.000Z",
+      "description": "Sam shared the product launch plan for late January and asked for beta testers.",
+      "id": "de30d0c5-ee67-5490-862e-6bb14cc91e02",
+      "participantIds": [
+        "01a03e59-9bdd-7337-b000-75ce0186c5f8"
+      ],
+      "title": "Launch plan",
+      "type": "Email",
+      "updatedAt": "2026-12-10T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-10-02T17:00:00.000Z",
+      "date": "2026-10-02T17:00:00.000Z",
+      "description": "Casey reviewed the component API with Alex. Keep the props small.",
+      "id": "de30d0c5-8157-55b4-8bb4-5e5e755be924",
+      "participantIds": [
+        "01a03e59-9fc9-762a-91f4-57e830467823",
+        "01a03e59-979e-761f-803b-aae7f4010fbc"
+      ],
+      "title": "Component API review",
+      "type": "Meeting",
+      "updatedAt": "2026-10-02T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-11-12T17:00:00.000Z",
+      "date": "2026-11-12T17:00:00.000Z",
+      "description": "Riley hosted. Sam met two possible pilot customers.",
+      "id": "de30d0c5-0c11-5222-8594-a5b8a21069ec",
+      "participantIds": [
+        "01a03e59-a1a8-77fd-b901-e37d784ec704",
+        "01a03e59-9bdd-7337-b000-75ce0186c5f8"
+      ],
+      "title": "Founder circle dinner",
+      "type": "Party/Social",
+      "updatedAt": "2026-11-12T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-12-01T17:00:00.000Z",
+      "date": "2026-12-01T17:00:00.000Z",
+      "description": "Avery asked about retention targets before the next round.",
+      "id": "de30d0c5-6793-5d14-84e4-9ad8f9643a0a",
+      "participantIds": [
+        "01a03e59-a774-72bd-8837-444745e373ae",
+        "01a03e59-9bdd-7337-b000-75ce0186c5f8"
+      ],
+      "title": "Seed round questions",
+      "type": "Call",
+      "updatedAt": "2026-12-01T17:00:00.000Z"
+    },
+    {
+      "createdAt": "2026-11-27T17:00:00.000Z",
+      "date": "2026-11-27T17:00:00.000Z",
+      "description": "Morgan explained a difference-in-differences setup and recommended a book.",
+      "id": "de30d0c5-eec7-56d0-8428-c29b3f73f6b1",
+      "participantIds": [
+        "01a03e59-a3ef-768e-9773-0a7d1d9e9cab"
+      ],
+      "title": "Causal inference chat",
+      "type": "Coffee",
+      "updatedAt": "2026-11-27T17:00:00.000Z"
     }
   ],
   "schemaType": "Interactions"

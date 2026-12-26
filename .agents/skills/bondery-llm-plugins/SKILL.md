@@ -60,6 +60,7 @@ Read the file in the Read column when the task matches.
 | Claude output or the `claude-plugin` branch       | [references/claude.md](references/claude.md)                       |
 | OpenAI package limits or ZIP contents             | [references/openai-package.md](references/openai-package.md)       |
 | Get the ZIP, or the human OpenAI portal submit    | [references/openai-submission.md](references/openai-submission.md) |
+| Record or retake the OpenAI review video          | [references/openai-demo-video.md](references/openai-demo-video.md) |
 | Skill text, connect copy, or tool hints           | [references/guidelines.md](references/guidelines.md)               |
 | Index of every reference                          | [references/README.md](references/README.md)                       |
 | Privacy, Terms, or a policy claim                 | [bondery-legal](../bondery-legal/SKILL.md)                         |
