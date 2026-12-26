@@ -40,6 +40,7 @@ Third-party marks show a platform or app next to a setup step. Each source SVG i
 
 - `android.svg`: Android robot head, from dashboardicons.com (homarr-labs/dashboard-icons). Android and the Android logo are trademarks of Google LLC. Bondery is not affiliated with or endorsed by Google. One green fill reads on both themes.
 - `thunderbird.svg`: Thunderbird logo, from dashboardicons.com (homarr-labs/dashboard-icons). Thunderbird is a trademark of the Mozilla Foundation. Bondery is not affiliated with or endorsed by Mozilla. The blue artwork reads on both themes.
+- `discord.svg` and `reddit.svg`: the Discord and Reddit marks, from Simple Icons (CC0). They mark the community links in the root README. Discord is a trademark of Discord Inc. Reddit is a trademark of Reddit, Inc. Bondery is not affiliated with or endorsed by either.
 
 Use a mark only to name the app or platform it stands for.
 
@@ -65,6 +66,6 @@ The "Get it on" badges link to an app's page in a store. `pnpm run generate:stor
 
 Use a badge only to link to the app it names, in the app's own store.
 
-## README buttons (`.github/assets`)
+## README images (`.github/assets`)
 
-The three buttons at the top of the root `README.md`. To change a label or an icon, edit `scripts/generate-readme-buttons.ts` and run `pnpm run generate:readme-buttons`. Do not edit the SVG files by hand. The text is outlines, because an SVG image on GitHub cannot load a font.
+The buttons and the laptop in the root `README.md`. To change one, edit `scripts/generate-readme-assets.ts` and run `pnpm run generate:readme-assets`. Run it too after the website hero screenshot changes, because the laptop shows that image. Do not edit the files by hand. The text is outlines, because an SVG image on GitHub cannot load a font.

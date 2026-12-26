@@ -9,15 +9,25 @@ The open-source personal CRM for building better bonds.
 
 </div>
 
+## What is Bondery?
+
 Bondery puts everyone you've ever met in one place, and reminds you to stay in touch.
 
 Write down where you met, what you talked about, and when their birthday is. Read it again before you see them. It works for old friends, new colleagues, and the person from last week's coffee.
 
-Bondery is free, with unlimited contacts. Premium adds an AI assistant and smart search. You can also run it on your own server. Learn more at [usebondery.com](https://usebondery.com).
+It is also the contact book for your AI agents. Connect one and ask, "Who did I meet at the design meetup?"
+
+<div align="center">
+
+[<img height="40" src=".github/assets/add-to-claude.svg" alt="Add to Claude">](https://claude.ai/customize/plugins/id/e915882d-391e-44f0-acee-813a9dfe1035%40anthropic-plugin-directory?via=directory) [<img height="40" src=".github/assets/add-to-chatgpt.svg" alt="Add to ChatGPT">](https://usebondery.com/docs/apps/mcp#chatgpt-and-grok) [<img height="40" src=".github/assets/add-to-grok.svg" alt="Add to Grok">](https://usebondery.com/docs/apps/mcp#chatgpt-and-grok) [<img height="40" src=".github/assets/add-to-hermes.svg" alt="Add to Hermes">](https://usebondery.com/docs/apps/mcp#hermes)
+
+</div>
+
+Bondery is free, with unlimited contacts. You can also run it on your own server. Learn more at [usebondery.com](https://usebondery.com).
 
 <br />
 
-![The Bondery home page, with recent interactions, upcoming reminders, and people you added](apps/website/public/images/hero-app-dashboard.png)
+![The Bondery web app on a laptop, with recent interactions, upcoming reminders, and people you added](.github/assets/bondery-laptop.webp)
 
 <br />
 
@@ -34,13 +44,10 @@ Bondery is free, with unlimited contacts. Premium adds an AI assistant and smart
 - **Brings people together.** Import from LinkedIn, Instagram, Google Contacts, iPhone, or Outlook. Bondery finds the duplicates, and you merge them.
 - **Remembers the details.** Keep notes, dates, and a history for each person.
 - **Reminds you.** Get an email before a birthday. See who you haven't talked to in a while.
-- **Works with your AI.** Connect Claude and ask, "Who did I meet at the design meetup?" [See how](https://usebondery.com/docs/apps/mcp).
 
 ## Self-host
 
 Your contacts can stay on your own server. You need Docker, two hostnames, and 2 GB of RAM. We recommend 4 GB.
-
-You don't need a license key. Stripe, analytics, and AI chat are optional, and Bondery runs without them.
 
 1. Check the [requirements](https://usebondery.com/docs/deploy/requirements).
 2. Follow the [installation guide](https://usebondery.com/docs/deploy/installation).
@@ -56,6 +63,8 @@ If you do write code, start with the [contributing guide](https://usebondery.com
 
 Stuck? Email [team@usebondery.com](mailto:team@usebondery.com). It is the fastest way to reach us. The [help page](https://usebondery.com/docs/getting-help-and-troubleshooting) says what to include.
 
-You can also talk to us on [Discord](https://discord.gg/vsTAMBMwxx) or [Reddit](https://www.reddit.com/r/bondery).
+You can also talk to us and to other people who use Bondery:
+
+[<img height="40" src=".github/assets/discord.svg" alt="Discord">](https://discord.gg/vsTAMBMwxx) [<img height="40" src=".github/assets/reddit.svg" alt="Reddit">](https://www.reddit.com/r/bondery)
 
 Found a security problem? Please don't open a public issue. [Report it privately](https://usebondery.com/security).
