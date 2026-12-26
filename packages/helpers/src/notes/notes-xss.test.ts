@@ -1,37 +1,44 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import * as cheerio from "cheerio";
 import { htmlToMarkdown } from "#notes/htmlToMarkdown.js";
 import { markdownToHtml } from "#notes/markdownToHtml.js";
 
 /**
- * Names of event-handler attributes on live tags. It parses attributes the way a browser does, so
- * `onmouseover` inside a quoted `href` value, or in escaped text, is correctly not counted, while
- * an injected quote that ends the value early is.
+ * Names of event-handler attributes on live tags. Cheerio parses attributes the way a browser
+ * does, so `onmouseover` inside a quoted `href` value, or in escaped text, is correctly not
+ * counted, while an injected quote that ends the value early is.
  */
 const ON_RE = /^on/iu;
-const SCRIPT_IMG_SVG_IFRAME_SPAN_RE = /<(?<group1>script|img|svg|iframe|a|span)\b/iu;
 const LT_RE = /&lt;/u;
-const IMG_SCRIPT_RE = /<(?<group1>img|script|b|i)\b/iu;
 const HREF_RE = /href=/iu;
 const CLICK_RE = /click/u;
 const HREF_MAILTO_TEST_RE = /href="mailto:a@b\.test"/u;
 const HREF_TEL_RE = /href="tel:\+420123456789"/u;
-const SCRIPT_RE = /<script/iu;
 const LT_SCRIPT_GT_RE = /&lt;script&gt;/u;
 
+function loadFragment(html: string): cheerio.CheerioAPI {
+  return cheerio.load(html, undefined, false);
+}
+
 function eventHandlerAttributes(html: string): string[] {
+  const $ = loadFragment(html);
   const names: string[] = [];
-  for (const tag of html.matchAll(
-    /<[a-z][^\s>/]*(?<group1>(?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*\/?>/giu,
-  )) {
-    for (const attribute of (tag[1] ?? "").matchAll(/\s+(?<group1>[^\s=>/]+)(?:="[^"]*")?/gu)) {
-      const name = attribute[1] ?? "";
+  $("*").each((_, node) => {
+    if (!("attribs" in node) || node.attribs === undefined) {
+      return;
+    }
+    for (const name of Object.keys(node.attribs)) {
       if (ON_RE.test(name)) {
         names.push(name);
       }
     }
-  }
+  });
   return names;
+}
+
+function hasLiveTag(html: string, selector: string): boolean {
+  return loadFragment(html)(selector).length > 0;
 }
 
 /** Markup that must never reach the output as a live tag or attribute. */
@@ -48,7 +55,7 @@ describe("markdownToHtml escapes raw markup", () => {
   for (const payload of PAYLOADS) {
     it(`renders ${JSON.stringify(payload)} as text`, () => {
       const html = markdownToHtml(payload);
-      assert.doesNotMatch(html, SCRIPT_IMG_SVG_IFRAME_SPAN_RE);
+      assert.equal(hasLiveTag(html, "script, img, svg, iframe, a, span"), false);
       assert.match(html, LT_RE);
     });
   }
@@ -64,7 +71,7 @@ describe("markdownToHtml escapes raw markup", () => {
         "`<script>`",
       ].join("\n"),
     );
-    assert.doesNotMatch(html, IMG_SCRIPT_RE);
+    assert.equal(hasLiveTag(html, "img, script, b, i"), false);
     assert.deepEqual(eventHandlerAttributes(html), []);
   });
 
@@ -132,7 +139,7 @@ describe("notes round trip keeps special characters as text", () => {
   it("turns an escaped script tag back into the same text, never a tag", () => {
     const html = "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>";
     const roundTripped = markdownToHtml(htmlToMarkdown(html));
-    assert.doesNotMatch(roundTripped, SCRIPT_RE);
+    assert.equal(hasLiveTag(roundTripped, "script"), false);
     assert.match(roundTripped, LT_SCRIPT_GT_RE);
   });
 });

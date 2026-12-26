@@ -85,6 +85,8 @@ Root [`biome.json`](../../../../biome.json) enforces:
   [`use-local-calendar-date.grit`](../../../../biome/plugins/use-local-calendar-date.grit)
   rejects `toISOString().slice(0, 10)` and `valueFormat={dateInputValueFormat()}`.
 
+When a code-structure rule has no native Biome rule, add a GritQL plugin in `biome/plugins/`. Prefer GritQL where one file decides the rule. Do not add a `scripts/check` script for a pattern GritQL can match. See [`adding-a-check.md`](../../bondery-verification-loop/references/adding-a-check.md).
+
 Do not restate formatter choices in reviews or hand-format around them. Change `biome.json` only when the repository-wide policy itself is intentionally changing.
 
 ## Isolated declarations
