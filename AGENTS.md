@@ -25,7 +25,7 @@ After every change, run `pnpm run check:changed` before you report. It runs only
 
 Package `dist` must be fresh. Types and Node generator scripts read compiled `dist`, so after you change `packages/*` (or switch branch) run `pnpm run build:packages` before any manual generator or type check. `check:changed` does this itself, first.
 
-Prefer a Biome rule for any code-structure rule (native rules first, GritQL plugins for custom patterns). Use a script only for what Biome cannot do: comment wording, rules scoped to the diff, commit messages and cross-file consistency.
+Prefer a Biome rule for any code-structure rule (native rules first, GritQL plugins for custom patterns). Prefer GritQL where one file decides the rule. Use a script only for what Biome cannot do: comment wording, rules scoped to the diff, commit messages and cross-file consistency.
 
 ## Browser support: check, do not guess
 

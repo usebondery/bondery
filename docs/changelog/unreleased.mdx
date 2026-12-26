@@ -32,7 +32,7 @@ last_updated: 2026-12-26
 ### 🔒 Security
 
 - Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
-- Contributors: check scripts parse HTML and XML with Cheerio. CI fails a pull request that matches tags with a regular expression in `scripts/check`.
+- Contributors: Biome rejects a regular expression that matches HTML tags. Parse the document with Cheerio. The rule covers the repository, not only `scripts/check`.
 
 ### 🤖 CI
 
