@@ -335,7 +335,7 @@ function storageRevalidationFailures({ etag, first, second }) {
  * @param {{ compose: Function; fail: Function; host: string }} context
  */
 function assertStorageRevalidation({ compose, fail, host }) {
-  const stored = compose("exec -T seaweedfs-s3 sh -s", PUT_REVALIDATION_OBJECT);
+  const stored = compose(["exec", "-T", "seaweedfs-s3", "sh", "-s"], PUT_REVALIDATION_OBJECT);
   if (stored.status !== 0) {
     fail("Could not store the photo for the revalidation check", stored.stderr);
   }

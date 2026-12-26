@@ -157,6 +157,9 @@ async function main() {
   }
 
   function run(command, args, { optional = false, env = {}, cwd = repoRoot } = {}) {
+    // pnpm and codegraph are .cmd shims on Windows, which need a shell, and `shell` is true only
+    // there. Every command and argument is fixed in this script.
+    // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
     const result = spawnSync(command, args, {
       cwd,
       env: { ...process.env, ...env },

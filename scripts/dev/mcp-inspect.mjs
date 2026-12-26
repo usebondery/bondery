@@ -12,6 +12,7 @@ import {
   MCP_INSPECTOR_WEB_PORTS,
   mcpInspectorWebProcessEnv,
 } from "./mcp-inspector-env.mjs";
+import { npxCommand } from "./npx-command.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const seedPath = join(root, "scripts/dev/mcp-inspector.json");
@@ -84,17 +85,20 @@ ensureInspectorClientMetadataConfig(clientMetadataUrl);
 console.info(`MCP Inspector CIMD: ${clientMetadataUrl}`);
 console.info(`MCP Inspector API: ${MCP_INSPECTOR_API_URL}`);
 
-const child = spawn(
-  "npx",
-  ["--yes", "@modelcontextprotocol/inspector", "--web", "--catalog", catalogPath, ...userArgs],
-  {
-    cwd: root,
-    env: mcpInspectorWebProcessEnv(),
-    shell: process.platform === "win32",
-    stdio: "inherit",
-    windowsHide: true,
-  },
-);
+const npx = npxCommand([
+  "--yes",
+  "@modelcontextprotocol/inspector",
+  "--web",
+  "--catalog",
+  catalogPath,
+  ...userArgs,
+]);
+const child = spawn(npx.command, npx.args, {
+  cwd: root,
+  env: mcpInspectorWebProcessEnv(),
+  stdio: "inherit",
+  windowsHide: true,
+});
 
 child.on("exit", (code, signal) => {
   if (signal) {
