@@ -9,6 +9,7 @@ import {
   type WebPageFields,
 } from "@bondery/helpers";
 import { normalizePhoneParts } from "@bondery/helpers/phone";
+import { isUrlOnDomain } from "@bondery/helpers/security/host-match";
 import type {
   Contact,
   ContactAddressEntry,
@@ -462,7 +463,10 @@ export function vCardToContactDraft(
     language: bestLanguage,
     lastName: name.lastName,
     latitude: geoMatch ? Number.parseFloat(geoMatch[1] ?? "") : null,
-    linkedin: imppValues.find((value) => value.includes("linkedin.com/")) ?? web.linkedin,
+    linkedin:
+      imppValues.find((value) =>
+        isUrlOnDomain(value, SOCIAL_PLATFORM_URL_DETAILS.linkedin.domain),
+      ) ?? web.linkedin,
     longitude: geoMatch ? Number.parseFloat(geoMatch[2] ?? "") : null,
     middleName: name.middleName,
     notes: bestNote,

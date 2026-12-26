@@ -115,8 +115,8 @@ describe("website proxy", () => {
     const response = proxy(requestFor("/"));
     const policy = parsePolicy(response.headers.get("Content-Security-Policy") ?? "");
 
-    assert.equal(policy.get("connect-src")?.includes("https://api.github.com"), true);
-    assert.equal(policy.get("img-src")?.includes("https://icons.duckduckgo.com"), true);
+    assert.equal(new Set(policy.get("connect-src")).has("https://api.github.com"), true);
+    assert.equal(new Set(policy.get("img-src")).has("https://icons.duckduckgo.com"), true);
   });
 
   it("never allows a wildcard source", async () => {

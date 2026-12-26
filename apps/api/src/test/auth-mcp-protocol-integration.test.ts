@@ -189,7 +189,9 @@ describe("real-database MCP OAuth protocol", () => {
         token_endpoint?: string;
       };
       assert.equal(metadata.issuer, issuer, path);
-      assert.equal(String(metadata.issuer).includes("evil.example.com"), false, path);
+      for (const endpoint of [metadata.authorization_endpoint, metadata.token_endpoint]) {
+        assert.equal(URL.parse(endpoint ?? "")?.origin, new URL(issuer).origin, path);
+      }
       assert.ok(
         metadata.authorization_endpoint?.includes("/auth/oauth2/authorize"),
         `${path} authorization_endpoint missing: ${JSON.stringify(metadata)}`,

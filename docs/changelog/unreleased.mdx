@@ -8,6 +8,7 @@ last_updated: 2026-12-26
 
 ### 🔒 Security
 
+- Chrome extension, web app and contact import: a link counts as LinkedIn, Instagram or Facebook only when its host is that site. Before, a lookalike such as `notlinkedin.com` could pass.
 - Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
 - Contributors: Biome rejects a regular expression that matches HTML tags. Parse the document with Cheerio. The rule covers the repository, not only `scripts/check`.
 

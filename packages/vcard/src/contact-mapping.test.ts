@@ -358,6 +358,16 @@ describe("vCardToContactDraft import validation: websites", () => {
     );
   });
 
+  it("reads LinkedIn from an instant messaging address only when the host is LinkedIn", () => {
+    const linkedinOf = (impp: string) =>
+      vCardToContactDraft(parseVCard(seznamCard("FN:Jan Novak", `IMPP:${impp}`)).card).linkedin;
+
+    assert.equal(linkedinOf("https://linkedin.com/in/jan"), "https://linkedin.com/in/jan");
+    assert.equal(linkedinOf("https://cz.linkedin.com/in/jan"), "https://cz.linkedin.com/in/jan");
+    assert.equal(linkedinOf("https://notlinkedin.com/in/jan"), null);
+    assert.equal(linkedinOf("https://example.net/linkedin.com/in/jan"), null);
+  });
+
   it("files a LinkedIn, Instagram or Facebook URL as that social handle, not as the website", () => {
     const draft = vCardToContactDraft(
       parseVCard(
