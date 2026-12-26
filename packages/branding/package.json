@@ -354,5 +354,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.1"
+  "version": "1.12.2-rc.1"
 }
