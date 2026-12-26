@@ -15,6 +15,20 @@ describe("canonicalSocialHandle", () => {
   }
 });
 
+describe("canonicalSocialHandle on a long run of slashes", () => {
+  const slashes = "/".repeat(50_000);
+
+  it("answers in linear time", () => {
+    const start = performance.now();
+    assert.equal(canonicalSocialHandle("facebook", `https://facebook.com/${slashes}jane`), "jane");
+    assert.ok(performance.now() - start < 1000, "the input length must not multiply the time");
+  });
+
+  it("removes every trailing slash", () => {
+    assert.equal(canonicalSocialHandle("facebook", `https://facebook.com/jane${slashes}`), "jane");
+  });
+});
+
 describe("createSocialUrl from canonical values", () => {
   for (const fixture of CANONICAL_SOCIAL_FIXTURES) {
     if (fixture.expected === null) {

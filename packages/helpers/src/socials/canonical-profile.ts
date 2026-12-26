@@ -9,7 +9,6 @@ const FACEBOOK_RESERVED_PATHS = new Set(["pages", "groups", "events", "watch", "
 const FACEBOOK_PEOPLE_PATH_RE = /^\/people\/[^/]+\/(?<id>\d+)\/?$/iu;
 const DIGITS_RE = /^\d+$/u;
 const LEADING_AT_RE = /^@+/u;
-const TRAILING_SLASH_RE = /\/+$/u;
 
 function decodePercent(value: string): string {
   try {
@@ -36,16 +35,21 @@ function parseUrlLike(value: string): URL | null {
   }
 }
 
+/** A loop, because `/\/+$/` takes quadratic time on a long run of slashes inside the value. */
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 function stripLeadingAt(value: string): string {
   return value.replace(LEADING_AT_RE, "");
 }
 
 function finishLinkedInSlug(raw: string): string | null {
-  const slug = decodePercent(raw)
-    .normalize("NFC")
-    .trim()
-    .replace(TRAILING_SLASH_RE, "")
-    .toLowerCase();
+  const slug = stripTrailingSlashes(decodePercent(raw).normalize("NFC").trim()).toLowerCase();
   if (!slug || slug.includes("/") || slug.includes(" ")) {
     return null;
   }
@@ -90,7 +94,7 @@ function canonicalLinkedInHandle(input: string): string | null {
 }
 
 function facebookHandleFromUrl(parsed: URL): string | null {
-  const pathname = parsed.pathname.replace(TRAILING_SLASH_RE, "") || "/";
+  const pathname = stripTrailingSlashes(parsed.pathname) || "/";
   const segments = pathname.split("/").filter(Boolean);
   const [firstSegment] = segments;
   const first = firstSegment?.toLowerCase() ?? "";
