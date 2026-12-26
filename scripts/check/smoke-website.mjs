@@ -55,7 +55,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 import { createCheck } from "./check-report.mjs";
-import { decodeXmlEntities, parseAttributes } from "./html-markup.mjs";
+import { loadHtml, loadXml } from "./html-markup.mjs";
 import {
   describeImageSizeFailure,
   describeSocialTagFailures,
@@ -69,7 +69,6 @@ const BODY_SNIPPET_LENGTH = 200;
 const PROGRESS_EVERY = 100;
 const USAGE_EXIT_CODE = 2;
 
-const LOC_RE = /<loc>\s*(?<url>[^<]+?)\s*<\/loc>/gu;
 const LLMS_LINK_RE = /\]\((?<url>https?:\/\/[^)\s]+)\)/gu;
 const WHITESPACE_RE = /\s+/gu;
 const TRAILING_SLASH_RE = /\/+$/u;
@@ -78,9 +77,6 @@ const SOURCE_SEPARATOR_RE = /\s+/u;
 const NONCE_SOURCE_RE = /^'nonce-(?<nonce>.+)'$/u;
 const HTML_CONTENT_TYPE_RE = /^text\/html\b/iu;
 const JS_SCRIPT_TYPE_RE = /^(?:module|text\/javascript)?$/iu;
-// The attribute group skips quoted values, so a `>` inside one does not end the tag early.
-const SCRIPT_ELEMENT_RE =
-  /(?<tag><script\b(?<attributes>(?:[^>"']|"[^"]*"|'[^']*')*)>)(?<content>[\s\S]*?)<\/script\s*>/giu;
 const SCRIPT_SNIPPET_LENGTH = 80;
 /**
  * Paths the sitemap does not list but the site serves, with the content type each must return.
@@ -122,7 +118,11 @@ const EXTRA_PATHS = [
  * @returns {string[]}
  */
 function parseSitemapLocs(xml) {
-  return [...xml.matchAll(LOC_RE)].map((match) => decodeXmlEntities(match.groups?.url ?? ""));
+  const $ = loadXml(xml);
+  return $("loc")
+    .map((_, el) => $(el).text().trim())
+    .get()
+    .filter(Boolean);
 }
 
 /**
@@ -332,24 +332,22 @@ function findScriptsWithoutNonce(html, csp) {
   }
   /** @type {{ excerpt: string, hasNonce: boolean }[]} */
   const offenders = [];
-  for (const match of html.matchAll(SCRIPT_ELEMENT_RE)) {
-    const attributes = parseAttributes(match.groups?.attributes ?? "");
-    const isInline = attributes.get("src") === undefined;
-    if (!isInline || !JS_SCRIPT_TYPE_RE.test((attributes.get("type") ?? "").trim())) {
-      continue;
+  const $ = loadHtml(html);
+  $("script").each((_, el) => {
+    const attribs = "attribs" in el ? el.attribs : {};
+    const isInline = attribs.src === undefined;
+    if (!isInline || !JS_SCRIPT_TYPE_RE.test((attribs.type ?? "").trim())) {
+      return;
     }
-    const nonce = attributes.get("nonce");
+    const { nonce } = attribs;
     if (nonce !== undefined && allowed.includes(nonce)) {
-      continue;
+      return;
     }
     offenders.push({
-      excerpt: `${match.groups?.tag ?? ""}${match.groups?.content ?? ""}`
-        .replace(WHITESPACE_RE, " ")
-        .trim()
-        .slice(0, SCRIPT_SNIPPET_LENGTH),
+      excerpt: $.html(el).replace(WHITESPACE_RE, " ").trim().slice(0, SCRIPT_SNIPPET_LENGTH),
       hasNonce: nonce !== undefined,
     });
-  }
+  });
   return offenders;
 }
 

@@ -1058,6 +1058,7 @@
     "./biome/plugins/no-uncapped-multipart.grit",
     "./biome/plugins/no-direct-outbound-request.grit",
     "./biome/plugins/no-raw-html-sink.grit",
+    "./biome/plugins/no-html-tag-regex.grit",
     "./biome/plugins/use-cn-for-classname.grit",
     "./biome/plugins/use-external-link.grit",
     "./biome/plugins/use-local-calendar-date.grit",

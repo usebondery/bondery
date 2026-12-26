@@ -5,4 +5,5 @@ export {
   tokensToString,
   tokenToString,
 } from "#text/inline-tokens.js";
+export { plainTextFromHtml } from "#text/plain-text-from-html.js";
 export { getReadingTime } from "#text/reading-time.js";

@@ -1,8 +1,8 @@
 /**
  * Converts Tiptap-serialized HTML to a Markdown string.
  *
- * Regex-based implementation: compatible with React Native, Node.js, and browsers
- * (no DOMParser dependency).
+ * Cheerio parses the fragment, so React Native, Node.js, and browsers share one
+ * tree walk and no regular expression tries to match tags.
  *
  * Handles the full set of marks/nodes used by the notes editor:
  * headings (h1-h3), paragraphs, bold, italic, underline, strikethrough,
@@ -15,45 +15,158 @@
  * @param html - Raw HTML string from editor.getHTML()
  * @returns Markdown string
  */
-const DATA_CHECKED_RE = /data-checked="(?<group1>[^"]*)"/u;
-const TRUE_RE = /^(?<group1>true|1)$/iu;
-const DATA_ID_RE = /data-id="(?<group1>[^"]*)"/u;
-const DATA_LABEL_RE = /data-label="(?<group1>[^"]*)"/u;
-const PATTERN_5E40_RE = /^@/u;
+import * as cheerio from "cheerio";
 
-const HTML_ENTITIES: Record<string, string> = {
-  "&#39;": "'",
-  "&amp;": "&",
-  "&gt;": ">",
-  "&lt;": "<",
-  "&nbsp;": " ",
-  "&quot;": '"',
+type HtmlNode = {
+  attribs?: Record<string, string>;
+  children?: HtmlNode[];
+  data?: string;
+  name?: string;
+  type: string;
 };
 
-/** One pass, so `&amp;lt;` becomes `&lt;` and not `<`. */
-function decodeEntities(text: string): string {
-  return text.replace(
-    /&(?:#39|amp|gt|lt|nbsp|quot);/gu,
-    (entity) => HTML_ENTITIES[entity] ?? entity,
-  );
+const TRUE_RE = /^(?<group1>true|1)$/iu;
+const LEADING_AT_RE = /^@/u;
+const CLOSE_BRACKET_RE = /\]/gu;
+const EXCESS_BLANK_LINES_RE = /\n{3,}/gu;
+
+function isTag(node: HtmlNode): boolean {
+  return node.type === "tag";
 }
 
-function stripTags(html: string): string {
-  return html.replace(/<[^>]+>/gu, "");
+function childrenOf(node: HtmlNode): HtmlNode[] {
+  return Array.isArray(node.children) ? node.children : [];
 }
 
-function mentionSpanToMarkdown(span: string): string {
-  const id = span.match(DATA_ID_RE)?.[1];
+function serializeChildren($: cheerio.CheerioAPI, nodes: HtmlNode[]): string {
+  return nodes.map((node) => serializeNode($, node)).join("");
+}
+
+function plainText($: cheerio.CheerioAPI, node: HtmlNode): string {
+  return $(node as never).text();
+}
+
+function mentionToMarkdown($: cheerio.CheerioAPI, el: HtmlNode): string {
+  const id = el.attribs?.["data-id"];
   if (!id) {
     return "";
   }
-  const labelAttr = span.match(DATA_LABEL_RE)?.[1]?.trim();
-  const inner = stripTags(span).replace(PATTERN_5E40_RE, "").trim();
+  const labelAttr = el.attribs?.["data-label"]?.trim();
+  const inner = $(el as never)
+    .text()
+    .replace(LEADING_AT_RE, "")
+    .trim();
   const label = labelAttr || inner;
   if (!label) {
     return `[[bp:person:${id}]]`;
   }
-  return `[@${label.replace(/\]/gu, "")}](bp://person/${id})`;
+  return `[@${label.replace(CLOSE_BRACKET_RE, "")}](bp://person/${id})`;
+}
+
+function listItems(el: HtmlNode): HtmlNode[] {
+  return childrenOf(el).filter((child) => isTag(child) && child.name === "li");
+}
+
+function serializeSpan($: cheerio.CheerioAPI, node: HtmlNode, inner: string): string {
+  const type = node.attribs?.["data-type"];
+  if (type === "mention") {
+    return mentionToMarkdown($, node);
+  }
+  if (type === "inline-date") {
+    const timestamp = node.attribs?.["data-timestamp"];
+    return timestamp ? `[[bp:date:${timestamp}]]` : "";
+  }
+  const style = node.attribs?.["style"];
+  if (style) {
+    return `<span style="${style}">${$(node as never).html() ?? ""}</span>`;
+  }
+  return inner;
+}
+
+function serializeList($: cheerio.CheerioAPI, node: HtmlNode, ordered: boolean): string {
+  const items = listItems(node);
+  if (!ordered && node.attribs?.["data-type"] === "taskList") {
+    const rows = items.map((item) => {
+      const checked = TRUE_RE.test(item.attribs?.["data-checked"] ?? "");
+      return `- [${checked ? "x" : " "}] ${plainText($, item).trim()}`;
+    });
+    return `${rows.join("\n")}\n\n`;
+  }
+  const rows = items.map((item, index) =>
+    ordered ? `${index + 1}. ${plainText($, item).trim()}` : `- ${plainText($, item).trim()}`,
+  );
+  return `${rows.join("\n")}\n\n`;
+}
+
+function serializeMark(tag: string, inner: string): string | null {
+  switch (tag) {
+    case "strong":
+    case "b":
+      return `**${inner}**`;
+    case "em":
+    case "i":
+      return `_${inner}_`;
+    case "s":
+      return `~~${inner}~~`;
+    case "u":
+      return `<u>${inner}</u>`;
+    case "mark":
+      return `==${inner}==`;
+    case "code":
+      return `\`${inner}\``;
+    default:
+      return null;
+  }
+}
+
+function serializeNode($: cheerio.CheerioAPI, node: HtmlNode): string {
+  if (node.type === "text") {
+    return node.data ?? "";
+  }
+  if (!isTag(node) || !node.name) {
+    return "";
+  }
+
+  const tag = node.name.toLowerCase();
+  const inner = serializeChildren($, childrenOf(node));
+  const marked = serializeMark(tag, inner);
+  if (marked !== null) {
+    return marked;
+  }
+
+  switch (tag) {
+    case "span":
+      return serializeSpan($, node, inner);
+    case "h1":
+      return `# ${plainText($, node)}\n\n`;
+    case "h2":
+      return `## ${plainText($, node)}\n\n`;
+    case "h3":
+      return `### ${plainText($, node)}\n\n`;
+    case "a":
+      return `[${inner}](${node.attribs?.["href"] ?? ""})`;
+    case "ul":
+      return serializeList($, node, false);
+    case "ol":
+      return serializeList($, node, true);
+    case "blockquote": {
+      const text = plainText($, node).trim();
+      return `${text
+        .split("\n")
+        .map((line) => `> ${line}`)
+        .join("\n")}\n\n`;
+    }
+    case "hr":
+      return "---\n\n";
+    case "br":
+      return "\n";
+    case "p": {
+      const content = inner.trim();
+      return content ? `${content}\n\n` : "";
+    }
+    default:
+      return inner;
+  }
 }
 
 export function htmlToMarkdown(html: string): string {
@@ -61,105 +174,7 @@ export function htmlToMarkdown(html: string): string {
     return "";
   }
 
-  let md = html;
-
-  // @mention spans → named mobile link when the label survived, else [[bp:person:ID]]
-  md = md.replace(/<span[^>]*data-type="mention"[^>]*>.*?<\/span>/gsu, (span) =>
-    mentionSpanToMarkdown(span),
-  );
-
-  // Inline date spans → [[bp:date:TIMESTAMP]]
-  md = md.replace(
-    /<span[^>]*data-type="inline-date"[^>]*data-timestamp="(?<group1>[^"]*)"[^>]*>.*?<\/span>/gsu,
-    (_, ts) => (ts ? `[[bp:date:${ts}]]` : ""),
-  );
-
-  // Colour spans — preserve as HTML for round-trips
-  md = md.replace(
-    /<span[^>]*style="(?<group1>[^"]*)"[^>]*>(?<group2>.*?)<\/span>/gsu,
-    (_, style, inner) => `<span style="${style}">${inner}</span>`,
-  );
-
-  // Remaining generic spans — unwrap
-  md = md.replace(/<span[^>]*>(?<group1>.*?)<\/span>/gsu, "$1");
-
-  // Headings
-  md = md.replace(/<h1[^>]*>(?<group1>.*?)<\/h1>/gsu, (_, c) => `# ${stripTags(c)}\n\n`);
-  md = md.replace(/<h2[^>]*>(?<group1>.*?)<\/h2>/gsu, (_, c) => `## ${stripTags(c)}\n\n`);
-  md = md.replace(/<h3[^>]*>(?<group1>.*?)<\/h3>/gsu, (_, c) => `### ${stripTags(c)}\n\n`);
-
-  // Marks (order matters: bold before italic to avoid partial matches)
-  md = md.replace(/<strong[^>]*>(?<group1>.*?)<\/strong>/gsu, "**$1**");
-  md = md.replace(/<b[^>]*>(?<group1>.*?)<\/b>/gsu, "**$1**");
-  md = md.replace(/<em[^>]*>(?<group1>.*?)<\/em>/gsu, "_$1_");
-  md = md.replace(/<i[^>]*>(?<group1>.*?)<\/i>/gsu, "_$1_");
-  md = md.replace(/<s[^>]*>(?<group1>.*?)<\/s>/gsu, "~~$1~~");
-  md = md.replace(/<u[^>]*>(?<group1>.*?)<\/u>/gsu, "<u>$1</u>"); // keep as HTML
-  md = md.replace(/<mark[^>]*>(?<group1>.*?)<\/mark>/gsu, "==$1==");
-  md = md.replace(/<code[^>]*>(?<group1>.*?)<\/code>/gsu, "`$1`");
-
-  // Links
-  md = md.replace(/<a[^>]*href="(?<group1>[^"]*)"[^>]*>(?<group2>.*?)<\/a>/gsu, "[$2]($1)");
-
-  // Task lists (process before generic ul)
-  md = md.replace(/<ul[^>]*data-type="taskList"[^>]*>(?<group1>.*?)<\/ul>/gsu, (_, body) => {
-    const items =
-      body.match(/<li[^>]*data-checked="(?<group1>[^"]*)"[^>]*>(?<group2>.*?)<\/li>/gsu) ?? [];
-    const rows = items.map((item: string) => {
-      const checkedMatch = item.match(DATA_CHECKED_RE);
-      const checked = checkedMatch ? TRUE_RE.test(checkedMatch[1] ?? "") : false;
-      const content = stripTags(item.replace(/<li[^>]*>|<\/li>/gu, "")).trim();
-      return `- [${checked ? "x" : " "}] ${content}`;
-    });
-    return `${rows.join("\n")}\n\n`;
-  });
-
-  // Ordered lists
-  md = md.replace(/<ol[^>]*>(?<group1>.*?)<\/ol>/gsu, (_, body) => {
-    const items = body.match(/<li[^>]*>(?<group1>.*?)<\/li>/gsu) ?? [];
-    const rows = items.map((item: string, i: number) => {
-      const content = stripTags(item.replace(/<li[^>]*>|<\/li>/gu, "")).trim();
-      return `${i + 1}. ${content}`;
-    });
-    return `${rows.join("\n")}\n\n`;
-  });
-
-  // Unordered lists
-  md = md.replace(/<ul[^>]*>(?<group1>.*?)<\/ul>/gsu, (_, body) => {
-    const items = body.match(/<li[^>]*>(?<group1>.*?)<\/li>/gsu) ?? [];
-    const rows = items.map((item: string) => {
-      const content = stripTags(item.replace(/<li[^>]*>|<\/li>/gu, "")).trim();
-      return `- ${content}`;
-    });
-    return `${rows.join("\n")}\n\n`;
-  });
-
-  // Blockquotes
-  md = md.replace(/<blockquote[^>]*>(?<group1>.*?)<\/blockquote>/gsu, (_, inner) => {
-    const text = stripTags(inner).trim();
-    return `${text
-      .split("\n")
-      .map((l) => `> ${l}`)
-      .join("\n")}\n\n`;
-  });
-
-  // Horizontal rules
-  md = md.replace(/<hr[^>]*\/?>/gu, "---\n\n");
-
-  // Line breaks
-  md = md.replace(/<br[^>]*\/?>/gu, "\n");
-
-  // Paragraphs
-  md = md.replace(/<p[^>]*>(?<group1>.*?)<\/p>/gsu, (_, c) => {
-    const content = c.trim();
-    return content ? `${content}\n\n` : "";
-  });
-
-  // Strip any remaining tags
-  md = stripTags(md);
-
-  // Normalise excess blank lines, then turn entities back into the characters they stand for.
-  // Last, after every tag is gone: `markdownToHtml` escapes `& < > " '` on the way back in, so
-  // leaving `&lt;` here would come back as the literal text `&lt;`.
-  return decodeEntities(md.replace(/\n{3,}/gu, "\n\n").trim());
+  const $ = cheerio.load(html, undefined, false);
+  const markdown = serializeChildren($, $.root().contents().toArray() as HtmlNode[]);
+  return markdown.replace(EXCESS_BLANK_LINES_RE, "\n\n").trim();
 }
