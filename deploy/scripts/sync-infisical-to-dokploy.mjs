@@ -2,9 +2,8 @@
  * Sync Infisical env (dokploySync keys) to Dokploy compose environment.
  *
  * Prerequisites: Infisical secrets-action has loaded keys into process.env.
- * Production sync: production Infisical only.
- * Beta (services-beta / website-beta): workflow fetches production (ops keys) then staging (app secrets),
- * restores BONDERY_OPS_DOKPLOY_* from production before running this script.
+ * Production targets read Infisical production. Beta targets (services-beta, website-beta) read
+ * Infisical staging, the Dokploy host, API key and compose ids included.
  *
  * Usage:
  *   node deploy/scripts/sync-infisical-to-dokploy.mjs --target website|website-beta|plausible|services|services-beta [--dry-run] [--redeploy]

@@ -37,8 +37,7 @@ permissions:
 jobs:
   promote:
     if: ${{ !inputs.force_rebuild }}
-    uses: ./.github/workflows/shared-promote-image-tag.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-image-tag.yml
     with:
       image_name: ghcr.io/usebondery/${{ inputs.service }}
       source_tag: ${{ inputs.source_tag }}
@@ -46,8 +45,7 @@ jobs:
 
   build-push:
     if: ${{ inputs.force_rebuild }}
-    uses: ./.github/workflows/shared-docker-build-push.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-docker-build-push.yml
     with:
       checkout_ref: ${{ inputs.checkout_ref }}
       dockerfile: apps/${{ inputs.service }}/Dockerfile
@@ -70,4 +68,7 @@ jobs:
     if: ${{ always() && (needs.promote.result == 'success' || needs.build-push.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo "${{ inputs.service }} image ready at ${{ inputs.version }}"
+      - env:
+          SERVICE: ${{ inputs.service }}
+          VERSION: ${{ inputs.version }}
+        run: echo "${SERVICE} image ready at ${VERSION}"

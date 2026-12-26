@@ -72,7 +72,7 @@ jobs:
   build-push:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.checkout_ref != '' && inputs.checkout_ref || github.sha }}
           fetch-depth: 0
@@ -83,24 +83,24 @@ jobs:
         run: echo "created=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
 
       - name: Prepare Docker ignore file
-        uses: ./.github/actions/shared/prepare-dockerignore
+        uses: $/.github/actions/shared/prepare-dockerignore
         with:
           dockerignore_file: ${{ inputs.dockerignore_file }}
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Turbo remote cache credentials
-        uses: ./.github/actions/shared/turbo-remote-cache
+        uses: $/.github/actions/shared/turbo-remote-cache
 
       - name: Log in to GHCR
         if: inputs.push
-        uses: ./.github/actions/shared/ghcr-login-infisical
+        uses: $/.github/actions/shared/ghcr-login-infisical
 
       - name: Docker metadata
         if: inputs.push
         id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@v6.2.0
         with:
           images: ${{ inputs.image_name }}
           tags: ${{ inputs.docker_tags }}
@@ -131,7 +131,7 @@ jobs:
 
       - name: Build and push
         if: inputs.push
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v7.4.0
         env:
           BUILDKIT_PROGRESS: plain
         with:
@@ -153,7 +153,7 @@ jobs:
 
       - name: Build (verify only)
         if: ${{ !inputs.push }}
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v7.4.0
         env:
           BUILDKIT_PROGRESS: plain
         with:

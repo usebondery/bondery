@@ -18,7 +18,7 @@ jobs:
       tag: ${{ steps.meta.outputs.tag }}
       version: ${{ steps.meta.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Create RC GitHub prerelease (draft until zip is attached)
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ needs.validate.outputs.tag }}
           name: Bondery ${{ needs.validate.outputs.version }}
@@ -71,15 +71,15 @@ jobs:
       packages: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Log in to GHCR
-        uses: ./.github/actions/shared/ghcr-login-infisical
+        uses: $/.github/actions/shared/ghcr-login-infisical
 
       - name: Verify sha, named RC, and beta digests match
         env:
@@ -106,8 +106,10 @@ jobs:
 
   release_extension:
     needs: [ validate ]
-    uses: ./.github/workflows/shared-release-extension.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-release-extension.yml
+    secrets:
+      PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON: ${{ secrets.PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON }}
+      PRIVATE_CHROME_PRIVATE_SIGNING_KEY: ${{ secrets.PRIVATE_CHROME_PRIVATE_SIGNING_KEY }}
     with:
       version: ${{ needs.validate.outputs.version }}
       flavor: staging
@@ -122,7 +124,7 @@ jobs:
   # `publish: false` keeps that job from running, and the shared workflow refuses an RC tag there.
   release_openai_plugin:
     needs: [ validate ]
-    uses: ./.github/workflows/shared-release-openai-plugin.yml
+    uses: $/.github/workflows/shared-release-openai-plugin.yml
     permissions:
       contents: write
     with:
@@ -139,11 +141,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4.3.0
         if: needs.release_extension.result == 'success'
         with:
           name: extension-zip

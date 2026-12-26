@@ -16,11 +16,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
       - name: Biome
         run: |
@@ -48,17 +48,27 @@ jobs:
       - name: Check security headers come from the shared CSP builder
         run: pnpm run check:security-headers
 
+  actions-lock:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
+
   quality-rules:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
       - name: Unit tests for check scripts
         run: pnpm run test:check-scripts
@@ -87,7 +97,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -96,7 +106,7 @@ jobs:
       - name: Fetch git tags
         run: git fetch --tags --force
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
       - name: Env sync and version sync
         run: |
@@ -113,13 +123,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
       - name: Build API workspace deps for OpenAPI checks
         env:
@@ -139,13 +149,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
       - name: Build API workspace deps for schema contracts
         env:
@@ -166,11 +176,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
       - name: Translation checks
         run: pnpm run check:i18n
@@ -180,18 +190,25 @@ jobs:
     needs: [ env, openapi, schema-contracts, translations ]
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Require parallel contract checks
+        env:
+          ENV_RESULT: ${{ needs.env.result }}
+          OPENAPI_RESULT: ${{ needs.openapi.result }}
+          SCHEMA_CONTRACTS_RESULT: ${{ needs.schema-contracts.result }}
+          TRANSLATIONS_RESULT: ${{ needs.translations.result }}
         run: |
           set -euo pipefail
-          echo "env=${{ needs.env.result }}"
-          echo "openapi=${{ needs.openapi.result }}"
-          echo "schema-contracts=${{ needs.schema-contracts.result }}"
-          echo "translations=${{ needs.translations.result }}"
-          test "${{ needs.env.result }}" = "success"
-          test "${{ needs.openapi.result }}" = "success"
-          test "${{ needs.schema-contracts.result }}" = "success"
-          test "${{ needs.translations.result }}" = "success"
+          echo "env=${ENV_RESULT}"
+          echo "openapi=${OPENAPI_RESULT}"
+          echo "schema-contracts=${SCHEMA_CONTRACTS_RESULT}"
+          echo "translations=${TRANSLATIONS_RESULT}"
+          test "${ENV_RESULT}" = "success"
+          test "${OPENAPI_RESULT}" = "success"
+          test "${SCHEMA_CONTRACTS_RESULT}" = "success"
+          test "${TRANSLATIONS_RESULT}" = "success"
 
   types:
     runs-on: ubuntu-latest
@@ -199,13 +216,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
       - name: Build API workspace deps for typecheck (includes helpers for root scripts)
         env:
@@ -236,13 +253,13 @@ jobs:
           --health-timeout 5s
           --health-retries 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
       - name: Build API workspace deps for tests (includes helpers for root scripts)
         env:
@@ -250,7 +267,7 @@ jobs:
         run: pnpm exec turbo run build --filter=api^...
 
       - name: Set up Docker Compose
-        uses: docker/setup-compose-action@v2
+        uses: docker/setup-compose-action@v2.4.0
         with:
           version: v5.3.1
 
@@ -367,11 +384,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: dorny/paths-filter@v4
+      - uses: dorny/paths-filter@v4.0.3
         id: filter
         with:
           filters: |
@@ -397,7 +414,7 @@ jobs:
         if: steps.filter.outputs.website != 'true'
         run: echo "No website docker paths changed — skipping build"
 
-      - uses: ./.github/actions/shared/docker-verify-build
+      - uses: $/.github/actions/shared/docker-verify-build
         if: steps.filter.outputs.website == 'true'
         with:
           dockerfile: apps/website/Dockerfile
@@ -417,11 +434,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: dorny/paths-filter@v4
+      - uses: dorny/paths-filter@v4.0.3
         id: filter
         with:
           filters: |
@@ -445,7 +462,7 @@ jobs:
         if: steps.filter.outputs.api != 'true'
         run: echo "No api docker paths changed — skipping build"
 
-      - uses: ./.github/actions/shared/docker-verify-build
+      - uses: $/.github/actions/shared/docker-verify-build
         if: steps.filter.outputs.api == 'true'
         with:
           dockerfile: apps/api/Dockerfile
@@ -465,11 +482,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: dorny/paths-filter@v4
+      - uses: dorny/paths-filter@v4.0.3
         id: filter
         with:
           filters: |
@@ -493,7 +510,7 @@ jobs:
         if: steps.filter.outputs.webapp != 'true'
         run: echo "No webapp docker paths changed — skipping build"
 
-      - uses: ./.github/actions/shared/docker-verify-build
+      - uses: $/.github/actions/shared/docker-verify-build
         if: steps.filter.outputs.webapp == 'true'
         with:
           dockerfile: apps/webapp/Dockerfile

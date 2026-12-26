@@ -16,11 +16,13 @@ Keep hotfixes small. Prefer one logical fix per patch.
 ## Production rollback (product stack)
 
 1. Set `BONDERY_INFRA_VERSION` in Dokploy to the previous production version (e.g. `1.8.2`). Prefer a fix-forward release when the cause is known: it passes the same smoke and pin as any release.
-2. Save env and redeploy **api + webapp together**.
-3. Update [`manifest.ts`](../../../../packages/helpers/src/env/manifest.ts) deploy pin if documenting the rollback in git.
-4. Do **not** rely on floating `:production` as the rollback target in production/self-host configs.
+2. Save the env, then click **Deploy** on the app in Dokploy. It deploys **api + webapp together**.
+3. Leave **Autodeploy off**. It is off on purpose: with it on, the next push to `release` deploys without the approval. The Deploy button works with it off.
+4. Check that production reports the old version: `https://app.usebondery.com/runtime-config.json`.
+5. The pin lives only in Dokploy. No file in the repo needs a change, and the next release sets it again.
+6. Do **not** rely on floating `:production` as the rollback target in production/self-host configs.
 
-Changing Dokploy env alone does not rollback until you trigger a redeploy.
+Changing the Dokploy env alone does not roll back until you click **Deploy**.
 
 ## Website rollback
 
@@ -28,6 +30,8 @@ Marketing site uses `:production` on the ops stack. Rollback options:
 
 - Point ops Compose at a known `ghcr.io/usebondery/website:sha-<short>`, or
 - Use Dokploy's previous deployment snapshot.
+
+After a change to the env, click **Deploy** on the website app. Leave its Autodeploy off.
 
 ## Rollback via new patch (preferred for code defects)
 
@@ -59,6 +63,7 @@ If a workflow change breaks promote/smoke:
 
 - [ ] Previous `BONDERY_INFRA_VERSION` documented before deploy
 - [ ] Dokploy env restored or patch release cut
-- [ ] api + webapp redeployed together after pin change
+- [ ] **Deploy** clicked in Dokploy after the pin change; api + webapp redeployed together
+- [ ] Autodeploy still off
 - [ ] Smoke verified after rollback or patch deploy
 - [ ] Changelog documents the incident if user-visible

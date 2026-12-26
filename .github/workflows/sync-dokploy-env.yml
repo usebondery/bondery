@@ -1,13 +1,13 @@
 name: Sync Dokploy env
 
 # Manual Infisical -> Dokploy compose env sync (website, services, or plausible stack).
-# Beta fetches staging app secrets + production ops keys; website and services both supported.
+# Beta reads only Infisical staging, production only Infisical production.
 
 on:
   workflow_dispatch:
     inputs:
       deployment:
-        description: "Infisical source for app secrets (ops keys always from production)"
+        description: "Stack to sync; beta reads Infisical staging, production reads Infisical production"
         type: choice
         options:
           - production
@@ -49,13 +49,13 @@ jobs:
     if: always() && (needs.production_gate.result == 'success' || needs.production_gate.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
       # turbo builds the packages helpers depends on first (`^build`), and replays them from the
       # remote cache when their inputs did not change.
@@ -63,44 +63,34 @@ jobs:
         run: pnpm exec turbo run build --filter=@bondery/helpers
 
       - name: Validate deployment and target
+        env:
+          DEPLOYMENT: ${{ inputs.deployment }}
+          TARGET: ${{ inputs.target }}
         run: |
-          if [ "${{ inputs.deployment }}" = "beta" ] && [ "${{ inputs.target }}" = "plausible" ]; then
+          if [ "${DEPLOYMENT}" = "beta" ] && [ "${TARGET}" = "plausible" ]; then
             echo "sync-dokploy-env: deployment=beta does not support target=plausible (no beta Plausible)"
             exit 1
           fi
 
-      - uses: ./.github/actions/shared/infisical-fetch-secrets
+      - uses: $/.github/actions/shared/infisical-fetch-secrets
         with:
-          env-slug: production
-
-      - name: Snapshot production Dokploy ops keys
-        if: inputs.deployment == 'beta'
-        run: env | grep '^BONDERY_OPS_DOKPLOY_' > "$RUNNER_TEMP/dokploy-ops.env"
-
-      - uses: ./.github/actions/shared/infisical-fetch-secrets
-        if: inputs.deployment == 'beta'
-        with:
-          env-slug: staging
-
-      - name: Restore production Dokploy ops keys after staging fetch
-        if: inputs.deployment == 'beta'
-        run: |
-          while IFS= read -r line; do
-            echo "$line" >> "$GITHUB_ENV"
-          done < "$RUNNER_TEMP/dokploy-ops.env"
+          env-slug: ${{ inputs.deployment == 'beta' && 'staging' || 'production' }}
 
       - name: Resolve Dokploy sync target
         id: sync-target
+        env:
+          DEPLOYMENT: ${{ inputs.deployment }}
+          TARGET: ${{ inputs.target }}
         run: |
-          if [ "${{ inputs.deployment }}" = "beta" ] && [ "${{ inputs.target }}" = "website" ]; then
+          if [ "${DEPLOYMENT}" = "beta" ] && [ "${TARGET}" = "website" ]; then
             echo "target=website-beta" >> "$GITHUB_OUTPUT"
-          elif [ "${{ inputs.deployment }}" = "beta" ] && [ "${{ inputs.target }}" = "services" ]; then
+          elif [ "${DEPLOYMENT}" = "beta" ] && [ "${TARGET}" = "services" ]; then
             echo "target=services-beta" >> "$GITHUB_OUTPUT"
           else
-            echo "target=${{ inputs.target }}" >> "$GITHUB_OUTPUT"
+            echo "target=${TARGET}" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: ./.github/actions/shared/dokploy-save-compose-env
+      - uses: $/.github/actions/shared/dokploy-save-compose-env
         with:
           dry_run: ${{ inputs.dry_run }}
           redeploy: ${{ inputs.redeploy }}

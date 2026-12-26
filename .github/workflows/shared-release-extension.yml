@@ -22,6 +22,11 @@ on:
         required: false
         type: string
         default: ""
+    secrets:
+      PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON:
+        required: true
+      PRIVATE_CHROME_PRIVATE_SIGNING_KEY:
+        required: true
     outputs:
       zip_path:
         description: Path to extension zip artifact
@@ -51,24 +56,26 @@ jobs:
       BONDERY_EXTENSION_FLAVOR: ${{ inputs.flavor }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/infisical-production-secrets
+      - uses: $/.github/actions/shared/infisical-production-secrets
         if: inputs.flavor == 'production'
 
-      - uses: ./.github/actions/shared/infisical-staging-secrets
+      - uses: $/.github/actions/shared/infisical-staging-secrets
         if: inputs.flavor == 'staging'
 
-      - uses: ./.github/actions/shared/derive-public-urls
+      - uses: $/.github/actions/shared/derive-public-urls
 
       - name: Verify extension CI env
-        run: node .github/scripts/check-ci-infisical.mjs ${{ inputs.flavor == 'staging' && 'extension-staging' || 'extension' }}
+        env:
+          CHECK_TARGET: ${{ inputs.flavor == 'staging' && 'extension-staging' || 'extension' }}
+        run: node .github/scripts/check-ci-infisical.mjs "$CHECK_TARGET"
 
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
 
-      - uses: ./.github/actions/shared/turbo-remote-cache
+      - uses: $/.github/actions/shared/turbo-remote-cache
 
       - name: Resolve asset paths
         id: paths
@@ -87,11 +94,13 @@ jobs:
           echo "public_key_path=bondery-extension-${ASSET_SUFFIX}.public-key.pem" >> "$GITHUB_OUTPUT"
 
       - name: Create WXT environment file
+        env:
+          BONDERY_EXTENSION_FLAVOR: ${{ inputs.flavor }}
         run: |
           echo "BONDERY_PUBLIC_WEBAPP_URL=$BONDERY_PUBLIC_WEBAPP_URL" > apps/chrome-extension/.env.production.local
           echo "BONDERY_PUBLIC_API_URL=$BONDERY_PUBLIC_API_URL" >> apps/chrome-extension/.env.production.local
           echo "BONDERY_PUBLIC_OAUTH_CLIENT_ID=$BONDERY_PUBLIC_OAUTH_CLIENT_ID" >> apps/chrome-extension/.env.production.local
-          echo "BONDERY_EXTENSION_FLAVOR=${{ inputs.flavor }}" >> apps/chrome-extension/.env.production.local
+          echo "BONDERY_EXTENSION_FLAVOR=${BONDERY_EXTENSION_FLAVOR}" >> apps/chrome-extension/.env.production.local
 
       - name: Build Chrome Extension
         env:
@@ -111,7 +120,7 @@ jobs:
 
       - name: Upload staging zip artifact
         if: inputs.flavor == 'staging'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: extension-zip
           path: ${{ steps.paths.outputs.zip_path }}
@@ -155,7 +164,7 @@ jobs:
       - name: Authenticate to Google Cloud
         if: inputs.publish_cws
         id: gcp_auth
-        uses: google-github-actions/auth@v3
+        uses: google-github-actions/auth@v3.1.0
         with:
           credentials_json: ${{ secrets.PRIVATE_CHROME_SERVICE_ACCOUNT_KEY_JSON }}
           token_format: access_token
@@ -163,10 +172,12 @@ jobs:
 
       - name: Fetch Chrome Web Store item status
         if: inputs.publish_cws
+        env:
+          GCP_ACCESS_TOKEN: ${{ steps.gcp_auth.outputs.access_token }}
         run: |
           STATUS_RESPONSE=$(curl -sS -X GET \
             "https://chromewebstore.googleapis.com/v2/publishers/$BONDERY_OPS_CHROME_PUBLISHER_ID/items/$BONDERY_INFRA_CHROME_EXTENSION_ID:fetchStatus" \
-            -H "Authorization: Bearer ${{ steps.gcp_auth.outputs.access_token }}")
+            -H "Authorization: Bearer ${GCP_ACCESS_TOKEN}")
 
           echo "$STATUS_RESPONSE" | node -e "const fs=require('fs'); const input=fs.readFileSync(0,'utf8'); const data=JSON.parse(input); if(data.error){ console.error('❌ fetchStatus failed'); console.error(input); process.exit(1);} const itemState = data.itemState || 'UNKNOWN'; const uploadState = data.uploadState || 'UNKNOWN'; console.log(\`✅ fetchStatus OK | itemState=\${itemState} uploadState=\${uploadState}\`);"
 
@@ -174,13 +185,15 @@ jobs:
         if: inputs.publish_cws
         env:
           ASSET_SUFFIX: ${{ steps.paths.outputs.asset_suffix }}
+          GCP_ACCESS_TOKEN: ${{ steps.gcp_auth.outputs.access_token }}
+          VERSION: ${{ inputs.version }}
         run: |
           CRX_PATH="./apps/chrome-extension/bondery-extension-${ASSET_SUFFIX}.crx"
-          CRX_FILE_NAME="bondery-extension-${{ inputs.version }}.crx"
+          CRX_FILE_NAME="bondery-extension-${VERSION}.crx"
 
           HTTP_CODE=$(curl -sS -o /tmp/cws-upload-response.json -w "%{http_code}" -X POST \
             "https://chromewebstore.googleapis.com/upload/v2/publishers/$BONDERY_OPS_CHROME_PUBLISHER_ID/items/$BONDERY_INFRA_CHROME_EXTENSION_ID:upload" \
-            -H "Authorization: Bearer ${{ steps.gcp_auth.outputs.access_token }}" \
+            -H "Authorization: Bearer ${GCP_ACCESS_TOKEN}" \
             -H "X-Goog-Upload-Protocol: raw" \
             -H "X-Goog-Upload-File-Name: $CRX_FILE_NAME" \
             -H "Content-Type: application/x-chrome-extension" \
@@ -190,9 +203,11 @@ jobs:
 
       - name: Publish Chrome Web Store item
         if: inputs.publish_cws
+        env:
+          GCP_ACCESS_TOKEN: ${{ steps.gcp_auth.outputs.access_token }}
         run: |
           PUBLISH_RESPONSE=$(curl -sS -X POST \
             "https://chromewebstore.googleapis.com/v2/publishers/$BONDERY_OPS_CHROME_PUBLISHER_ID/items/$BONDERY_INFRA_CHROME_EXTENSION_ID:publish" \
-            -H "Authorization: Bearer ${{ steps.gcp_auth.outputs.access_token }}")
+            -H "Authorization: Bearer ${GCP_ACCESS_TOKEN}")
 
           echo "$PUBLISH_RESPONSE" | node -e "const fs=require('fs'); const input=fs.readFileSync(0,'utf8'); const data=JSON.parse(input); const state=String(data.state||'').toUpperCase(); const status=data.status; const okStatus = Array.isArray(status) ? status.map(String).map(s=>s.toUpperCase()).includes('OK') : String(status||'').toUpperCase()==='OK'; const okState = ['PENDING_REVIEW','PUBLISHED'].includes(state); if(!(okStatus || okState)){ console.error(input); process.exit(1);} console.log('✅ publish accepted | state=' + (state || 'UNKNOWN'));"

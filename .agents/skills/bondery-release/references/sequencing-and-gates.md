@@ -5,17 +5,35 @@
 ```text
 PR → verify → merge main → stage-images (:sha; on a named RC cut: whole-release smoke, then :X.Y.Z-rc.N + :beta + Dokploy beta)
 → RC (optional): package X.Y.Z-rc.N → tag vX.Y.Z-rc.N → verify digests + GitHub prerelease + staging zip
+→ STOP until beta runs the RC (see "Check beta before production")
 → production: drop -rc, dated changelog, sync-version
 → merge main → :sha only (unused for GA containers)
-→ git tag vX.Y.Z → validate (MIN_EXTENSION_VERSION <= live) → CWS + promote last :X.Y.Z-rc.N → :X.Y.Z (api and webapp)
+→ git push origin main:release  (required before the tag; deploys the website, and Plausible when its files changed)
+→ git tag vX.Y.Z → validate (tag commit on release) (MIN_EXTENSION_VERSION <= live) → CWS + promote last :X.Y.Z-rc.N → :X.Y.Z (api and webapp)
 → ONE smoke of the whole release (api + webapp, real Traefik)
 → STOP until user confirms Chrome Web Store listing is live
 → approve production-containers → :production + :latest for both components
 → deploy_production pins BONDERY_INFRA_VERSION=X.Y.Z in Dokploy, then deploys through the Dokploy API (never "either component")
 → record the live extension version: pnpm run release:record-extension X.Y.Z, then sync-version
-→ git push origin main:release  (website CD; not extension-gated)
 → post-release comms (monthly)
 ```
+
+## Check beta before production
+
+A green tag run is not enough: `rc-release.yml` compares image digests and does not look at beta. After every RC cut:
+
+1. In the `stage-images` run of the RC commit, `deploy_beta_services` and `deploy_beta_website` succeeded. They only **start** the deploy, so a green job does not prove that beta runs it.
+2. The beta containers run the RC. On the server, the `api:beta` and `webapp:beta` lines must both show `X.Y.Z-rc.N`:
+
+   ```bash
+   docker ps --format '{{.Image}} {{.Label "org.opencontainers.image.version"}}' | grep usebondery/
+   ```
+
+   Without server access, open the beta app in Dokploy: its newest deployment is titled `CI <first 7 characters of the RC commit>` and is done.
+3. `https://api.beta.usebondery.com/health/ready` answers `"status":"ok"`. Do not use its version: beta always reports `beta`, for every RC.
+4. Log in on beta and save one change.
+
+If beta still shows the old version after a few minutes, read the deployment log in Dokploy. Production uses the same deploy path, so do not go on until beta works.
 
 ## Critical ordering rule
 
@@ -38,21 +56,25 @@ A `package.json` version bump still publishes the extension on `vX.Y.Z` (store l
 
 For infra-only work that must not touch the store, do not cut `vX.Y.Z` until you intend to publish.
 
-## Website exception
+## Push to `release`
 
-Marketing website CD is **not** extension-gated.
+The push is **not** extension-gated. On a production release it comes **before** the tag: `shared-release-validate.yml` rejects a tag whose commit is not on `release`.
 
 ```bash
 git push origin main:release
 ```
 
-Triggers [`deploy-website.yml`](../../../../.github/workflows/deploy-website.yml) when website-related paths changed. The workflow promotes `website:sha-<short>` → `:production` and `:latest` when the image exists on `main`; otherwise it builds. No per-service `website-X.Y.Z` tag.
+It triggers [`deploy-website.yml`](../../../../.github/workflows/deploy-website.yml) when website-related paths changed. The workflow promotes `website:sha-<short>` → `:production` and `:latest` when the image exists on `main`; otherwise it builds. No per-service `website-X.Y.Z` tag.
 
-You may push website-only changes to `release` without waiting on Chrome Web Store review.
+It also deploys **Plausible** when `deploy/plausible/**` changed, through Dokploy Autodeploy and with no CI check. Look first with `git diff --stat origin/release origin/main -- deploy/plausible`, and follow the upgrade steps in [`deploy/plausible/README.md`](../../../../deploy/plausible/README.md).
+
+It does **not** deploy the product app.
+
+Between releases you may push `main` to `release` for a website or Plausible change without a tag and without waiting on Chrome Web Store review.
 
 ## Product container tags
 
-After the production SHA is on `main`:
+After the production commit is on `main` **and** on `release`:
 
 ```bash
 git tag vX.Y.Z
@@ -65,14 +87,15 @@ Do **not** use leftover `api-X.Y.Z` / `webapp-X.Y.Z` / `ext-X.Y.Z` tags.
 
 ## Human approval before production refs
 
-| Action                                             | Who approves                    |
-| -------------------------------------------------- | ------------------------------- |
-| `git push origin main:release`                     | Human (agent proposes commands) |
-| `git push origin vX.Y.Z` / `vX.Y.Z-rc.N`           | Human                           |
-| Approve `production-containers`                    | Human, after CWS live           |
-| Dokploy pin change + redeploy                      | Human                           |
-| `force_rebuild: true` on release workflow dispatch | Human                           |
-| `source: tag-sha` on release workflow dispatch     | Human (explicit no-RC hotfix)   |
+| Action                                             | Who approves                      |
+| -------------------------------------------------- | --------------------------------- |
+| `git push origin main:release`                     | Human (agent proposes commands)   |
+| `git push origin vX.Y.Z` / `vX.Y.Z-rc.N`           | Human                             |
+| Approve `production-containers`                    | Human, after CWS live             |
+| Dokploy pin + deploy in a release                  | CI, after `production-containers` |
+| Dokploy pin + Deploy by hand (rollback)            | Human                             |
+| `force_rebuild: true` on release workflow dispatch | Human                             |
+| `source: tag-sha` on release workflow dispatch     | Human (explicit no-RC hotfix)     |
 
 ## Release smoke failure decision tree
 
@@ -101,7 +124,7 @@ PR green but release smoke fails on image
 
 ### Tag commit requirements
 
-1. Production tags should be on `release` (enforced by [`shared-release-validate.yml`](../../../../.github/workflows/shared-release-validate.yml)). RC tags do **not** require `origin/release`.
+1. Production tags must be on `release` (enforced by [`shared-release-validate.yml`](../../../../.github/workflows/shared-release-validate.yml)). RC tags do **not** require `origin/release`.
 2. `ghcr.io/usebondery/api:X.Y.Z-rc.N` (and webapp) must exist — `stage-images` built the RC cut on `main`, and its digest equals `:sha-<7char>` of that cut.
 3. Deploy-only or Dockerfile-fix commit after tag → `force_rebuild: true`, or explicit `source: tag-sha` if promoting the drop-rc `:sha`.
 
@@ -115,6 +138,7 @@ PR green but release smoke fails on image
 
 - [ ] Prerequisites on `main` complete
 - [ ] `stage-images` succeeded on the RC cut (`:X.Y.Z-rc.N` for api and webapp)
+- [ ] The beta containers run `X.Y.Z-rc.N`
+- [ ] Production commit pushed to `release` before the tag
 - [ ] Production: CWS live confirmed before `production-containers`
-- [ ] `main:release` pushed when website/full stack ready
 - [ ] CI green on release workflows (use babysit if needed)

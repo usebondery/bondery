@@ -31,6 +31,9 @@ on:
         description: Semver extracted from the tag
         value: ${{ jobs.validate.outputs.version }}
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -38,7 +41,7 @@ jobs:
       tag: ${{ steps.release_meta.outputs.tag }}
       version: ${{ steps.release_meta.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -99,9 +102,10 @@ jobs:
 
       - name: Ensure root package.json matches release version
         if: inputs.release_mode == 'release'
+        env:
+          VERSION: ${{ steps.release_meta.outputs.version }}
         run: |
           ROOT_VERSION=$(node -p "require('./package.json').version")
-          VERSION="${{ steps.release_meta.outputs.version }}"
           if [ "$ROOT_VERSION" != "$VERSION" ]; then
             echo "root package.json version ($ROOT_VERSION) must equal release tag ($VERSION)"
             exit 1

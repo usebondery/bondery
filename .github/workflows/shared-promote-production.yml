@@ -21,20 +21,23 @@ jobs:
   promote:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Log in to GHCR
-        uses: ./.github/actions/shared/ghcr-login-infisical
+        uses: $/.github/actions/shared/ghcr-login-infisical
 
       - name: Promote semver tag to production and latest
+        env:
+          IMAGE_NAME: ${{ inputs.image_name }}
+          VERSION: ${{ inputs.version }}
         run: |
           docker buildx imagetools create \
             --prefer-index=false \
-            -t "${{ inputs.image_name }}:production" \
-            -t "${{ inputs.image_name }}:latest" \
-            "${{ inputs.image_name }}:${{ inputs.version }}"
+            -t "${IMAGE_NAME}:production" \
+            -t "${IMAGE_NAME}:latest" \
+            "${IMAGE_NAME}:${VERSION}"

@@ -33,11 +33,13 @@ metadata:
 1. **`:sha-<short>` must exist on `main`** before `vX.Y.Z` or `vX.Y.Z-rc.N` — merge first; [`stage-images.yml`](../../../.github/workflows/stage-images.yml) builds `:sha` on every main push. Named RC cuts also tag `:X.Y.Z-rc.N` and `:beta`. `:beta` moves only on **named RC cuts**, not on the RC git tag.
 2. **Product tags name artifacts, they do not rebuild** — [`rc-release.yml`](../../../.github/workflows/rc-release.yml) **verifies** `:sha-<short>`, `:X.Y.Z-rc.N`, and `:beta` share one digest (it does not retag). [`release.yml`](../../../.github/workflows/release.yml) **promotes** the highest named `:X.Y.Z-rc.N` digest to `:X.Y.Z`, then after smoke + CWS gate `:production` and `:latest`. Drop-rc is changelog / `package.json` / CWS — not the container source. Do not use `sha-${GITHUB_SHA}` of the `vX.Y.Z` tag.
 3. **Extension gate (production):** do not approve `production-containers` or update Dokploy until the user confirms the Chrome Web Store listing is live. CWS runs on `vX.Y.Z` only — never on RC tags.
-4. **Website exception:** `git push origin main:release` is **not** extension-gated — marketing CD only ([`deploy-website.yml`](../../../.github/workflows/deploy-website.yml)).
+4. **`release` moves before the tag.** `release.yml` rejects a `vX.Y.Z` tag whose commit is not on `release`. That push is **not** extension-gated: it deploys the marketing website ([`deploy-website.yml`](../../../.github/workflows/deploy-website.yml)) and, when `deploy/plausible/**` changed, Plausible. It does not deploy the product app.
 5. **Pin `BONDERY_INFRA_VERSION`** to production **`X.Y.Z` only** — never an RC string. `release.yml` sets it in Dokploy through the Dokploy API before it redeploys (`deploy_production`), and `sync-version` stamps it into `.env.example` and the compose image defaults. Pins **both** api and webapp; they deploy together. The floating `:production` tag is never the deploy source. RC is not a self-host channel.
 6. **A release is one unit** — one smoke runs api and webapp together behind a real Traefik. No component moves to `:production`, and nothing deploys, unless the whole release passed. The same smoke gates every RC before `:beta` moves, so beta is a real rehearsal.
 7. **`MIN_EXTENSION_VERSION` never exceeds the live Chrome Web Store version.** It derives from `scripts/pkg/live-extension-version.json`, not from git tags. After the listing is live, run `pnpm run release:record-extension X.Y.Z` and `pnpm run sync-version`.
-8. **CI truth:** [`.github/workflows/README.md`](../../../.github/workflows/README.md) overrides remembered release folklore.
+8. **Beta and production secrets never mix.** Beta deploys and syncs read only Infisical **staging**, the Dokploy host, API key and compose ids included. Production ones read only Infisical **production**. Never point a beta job at production to fill a missing key: add the key to staging.
+9. **Autodeploy stays off** on the production app, the beta app and both website apps. CI deploys them through the Dokploy API. Plausible is the exception: its Autodeploy stays on.
+10. **CI truth:** [`.github/workflows/README.md`](../../../.github/workflows/README.md) overrides remembered release folklore.
 
 ## Related skills and docs
 
@@ -70,11 +72,12 @@ Full index: [references/README.md](references/README.md).
 
 - [ ] `pnpm check` and `pnpm run check:versions` pass on the release branch before the first push
 - [ ] Target RC cut merged to `main`; `stage-images` produced `:sha-<short>` + `:X.Y.Z-rc.N` + `:beta`; `vX.Y.Z-rc.N` verify succeeded
+- [ ] Beta runs the RC: `deploy_beta_services` and `deploy_beta_website` succeeded, **and** the beta containers run `X.Y.Z-rc.N` ([how to check](references/sequencing-and-gates.md#check-beta-before-production)). Do not start production before that
 - [ ] After RC verify succeeds: run the issue follow-up dry run for that RC via [`.agents/skills/bondery-github-issues/scripts/issue-follow-up.mjs`](../bondery-github-issues/scripts/issue-follow-up.mjs) ([`bondery-github-issues`](../bondery-github-issues/SKILL.md)). Read each printed comment; ask the operator before any `--post`. Do not post as an unattended checklist step.
 - [ ] Production drop-`-rc` prerequisites on `main` complete ([prerequisites.md](references/prerequisites.md))
 - [ ] Changelog dated section cut (`bondery-changelog`) for production only
+- [ ] Drop-`-rc` commit pushed to `release` **before** the tag; website deploy succeeded
 - [ ] `vX.Y.Z` tagged; CWS job succeeded; **user confirmed CWS live** before approving `production-containers`
-- [ ] `main:release` pushed when website (or full stack) ready
 - [ ] `deploy_production` succeeded: Dokploy holds `BONDERY_INFRA_VERSION=X.Y.Z` and api + webapp redeployed together
 - [ ] Live extension recorded: `pnpm run release:record-extension X.Y.Z`, then `pnpm run sync-version` (next PR)
 - [ ] Manual smoke: login + one authenticated mutation on product stack

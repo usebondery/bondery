@@ -34,13 +34,13 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.checkout_ref }}
           persist-credentials: false
 
       - name: Set up Docker Compose
-        uses: docker/setup-compose-action@v2
+        uses: docker/setup-compose-action@v2.4.0
         with:
           version: v5.3.1
 
@@ -56,14 +56,18 @@ jobs:
         run: docker network create dokploy-network || true
 
       - name: Log in to GHCR
-        uses: ./.github/actions/shared/ghcr-login-infisical
+        uses: $/.github/actions/shared/ghcr-login-infisical
 
       - name: Fetch Infisical staging secrets
-        uses: ./.github/actions/shared/infisical-staging-secrets
+        uses: $/.github/actions/shared/infisical-staging-secrets
 
       - name: Run release smoke
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          API_IMAGE_NAME: ${{ inputs.api_image_name }}
+          WEBAPP_IMAGE_NAME: ${{ inputs.webapp_image_name }}
         run: |
           node deploy/bondery/scripts/smoke-release.mjs \
-            --tag "${{ inputs.image_tag }}" \
-            --api-image "${{ inputs.api_image_name }}" \
-            --webapp-image "${{ inputs.webapp_image_name }}"
+            --tag "${IMAGE_TAG}" \
+            --api-image "${API_IMAGE_NAME}" \
+            --webapp-image "${WEBAPP_IMAGE_NAME}"

@@ -162,6 +162,13 @@ const CHECKS = [
       ),
   },
   {
+    // Offline lockfile coverage. CI uses `--verify` through the dedicated actions-lock job.
+    args: () => ["run", "check:actions-lock"],
+    command: "pnpm",
+    name: "actions-lock",
+    when: (files) => files.some((file) => file.startsWith(".github/")),
+  },
+  {
     args: () => ["run", "check:tsconfig-extends"],
     command: "pnpm",
     name: "tsconfig-extends",

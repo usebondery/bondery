@@ -1,7 +1,8 @@
 name: Dokploy deploy
 description: >-
   Deploy one Compose app through the Dokploy API and keep its Autodeploy off, so only CI deploys it.
-  Run it after checkout. The job needs `id-token: write` for the Infisical production secrets.
+  Run it after checkout. The job needs `id-token: write` for Infisical. A beta target reads only
+  Infisical staging, a production target only Infisical production.
   The production product app is not a target: release.yml pins and deploys it after the approval.
 
 inputs:
@@ -12,9 +13,9 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: ./.github/actions/shared/setup-pnpm
+    - uses: $/.github/actions/shared/setup-pnpm
 
-    - uses: ./.github/actions/shared/turbo-remote-cache
+    - uses: $/.github/actions/shared/turbo-remote-cache
 
     # turbo builds the packages helpers depends on first (`^build`), and replays them from the
     # remote cache when their inputs did not change.
@@ -22,7 +23,9 @@ runs:
       shell: bash
       run: pnpm exec turbo run build --filter=@bondery/helpers
 
-    - uses: ./.github/actions/shared/infisical-production-secrets
+    - uses: $/.github/actions/shared/infisical-fetch-secrets
+      with:
+        env-slug: ${{ endsWith(inputs.target, '-beta') && 'staging' || 'production' }}
 
     - name: Deploy through the Dokploy API
       shell: bash
