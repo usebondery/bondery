@@ -1,6 +1,6 @@
 # Persona template
 
-Add a persona only when it opens different sources or leaves for different reasons than the existing ones. If only the job title differs, update an existing persona.
+Read [design-a-persona.md](../references/design-a-persona.md) first. It says when to add a persona and what each part is for.
 
 Look for evidence first: GitHub issues, support email, user calls, and the [user research](../../bondery-brand/references/positioning.md#user-research-insights) in `bondery-brand`. Link to public sources only. For a private source, write "support email, month and year" with no personal detail.
 

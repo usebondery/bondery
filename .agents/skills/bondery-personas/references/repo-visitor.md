@@ -58,12 +58,13 @@ They do not open `AGENTS.md`, ADRs, or source code.
 
 ## Evidence
 
-| Label      | Claim                                                                                                                                   |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Observed` | selfh.st sends visitors to the repository. GitHub traffic listed it as a referrer in December 2026                                      |
-| `Reported` | A visitor looked for the promised self-host instructions and did not find them ([#16](https://github.com/usebondery/bondery/issues/16)) |
-| `Reported` | A user compared a feature with Monica ([#199](https://github.com/usebondery/bondery/issues/199))                                        |
-| `Assumed`  | The time budget, the order of sources, and the ranking of cares                                                                         |
+| Label      | Claim                                                                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `Observed` | selfh.st sends visitors to the repository. GitHub traffic listed it as a referrer in December 2026                                        |
+| `Reported` | A visitor looked for the promised self-host instructions and did not find them ([#16](https://github.com/usebondery/bondery/issues/16))   |
+| `Observed` | The README does not mention self-hosting, and its only image is the logo. Only a repository topic says `self-hosted` (checked 2026-12-26) |
+| `Reported` | A user compared a feature with Monica ([#199](https://github.com/usebondery/bondery/issues/199))                                          |
+| `Assumed`  | The time budget, the order of sources, and the ranking of cares                                                                           |
 
 ## Questions to ask as this persona
 
