@@ -117,4 +117,7 @@ allowBuilds:
   react-native-enriched-markdown: true
   sharp: true
   spawn-sync: true
-minimumReleaseAge: 0
+# Minutes a version must be public before pnpm accepts it. `--frozen-lockfile` checks the
+# lockfile too, so CI and Docker builds reject a younger version. For an urgent security
+# patch, list the exact version under `minimumReleaseAgeExclude`.
+minimumReleaseAge: 1440
