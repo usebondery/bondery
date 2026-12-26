@@ -122,5 +122,5 @@
     "test:importers": "tsx --test src/test/importers/*.test.ts"
   },
   "type": "module",
-  "version": "1.12.1"
+  "version": "1.12.2-rc.1"
 }

@@ -150,6 +150,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     scheme: "bondery",
     slug: "bondery",
     userInterfaceStyle: "automatic",
-    version: "1.12.1",
+    version: "1.12.2",
   };
 };
