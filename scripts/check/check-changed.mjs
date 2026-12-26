@@ -209,12 +209,6 @@ const CHECKS = [
       ),
   },
   {
-    args: () => ["run", "check:html-parser"],
-    command: "pnpm",
-    name: "html-parser",
-    when: (files) => files.some((file) => file.startsWith("scripts/check/")),
-  },
-  {
     args: () => ["run", "check:diagnostic-messages"],
     command: "pnpm",
     name: "diagnostic-messages",
@@ -305,6 +299,9 @@ const BATCH_SIZE = 60;
 function capture(command, args, { shell = false } = {}) {
   return new Promise((resolve) => {
     let output = "";
+    // Only pnpm uses the shell, and only on Windows, where it is a .cmd shim. Its arguments are
+    // fixed script names and the git base; file names never go through the shell.
+    // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
     const child = spawn(command, args, {
       cwd: ROOT,
       env: { ...process.env, FORCE_COLOR: "0", NO_COLOR: "1" },

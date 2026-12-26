@@ -56,11 +56,6 @@ describe("planChecks", () => {
     assert.ok(plan.includes("diagnostic-messages"));
   });
 
-  it("checks that check scripts parse HTML with Cheerio", () => {
-    assert.ok(names(["scripts/check/smoke-website.mjs"]).includes("html-parser"));
-    assert.ok(!names(["apps/api/src/main.ts"]).includes("html-parser"));
-  });
-
   it("checks diagnostic wording when a check script changes", () => {
     assert.ok(names(["scripts/check/check-docs-links.mjs"]).includes("diagnostic-messages"));
     assert.ok(!names(["docs/api/index.mdx"]).includes("diagnostic-messages"));

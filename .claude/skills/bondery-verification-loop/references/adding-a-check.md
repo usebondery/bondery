@@ -15,10 +15,17 @@ less often, so it catches the defect later.
 | 3. Pre-commit         | The rule is about staged content or the commit message            | `lefthook.yml`                                                      |
 | 4. CI                 | The rule needs a database, Docker, a browser, or the built output | `.github/workflows/verify.yml`                                      |
 
-Prefer Biome. A native rule is faster, auto-fixable, and shows in the editor. Write a GritQL
-plugin only for a pattern Biome has no rule for. Write a script only for what Biome cannot do:
-comment wording, cross-file consistency, the diff scope, commit messages, or a generated-file
-guard.
+Prefer Biome. A native rule is faster, auto-fixable, and shows in the editor. When Biome has no
+rule for the pattern, write a GritQL plugin. Prefer GritQL wherever one file decides the rule
+and the defect is an AST pattern. Do not add a `scripts/check` script for a pattern GritQL can
+match.
+
+A GritQL plugin needs no extra `check:changed` row. `check:changed` already runs Biome on the
+changed files, and on the whole tree when `biome.json` or `biome/plugins/` changes. CI
+`biome ci .` runs the same plugins.
+
+Write a script only for what Biome cannot do: comment wording, cross-file consistency, the
+diff scope, commit messages, or a generated-file guard.
 
 ## Write the rule
 
@@ -52,7 +59,18 @@ live in `scripts/check/*.test.mjs` and run through `pnpm run test:check-scripts`
 
 ## Wire the rule
 
-A check that runs nowhere protects nothing. Add it in all four places that apply:
+A check that runs nowhere protects nothing.
+
+For a GritQL plugin:
+
+1. **`biome.json`** — add the plugin path to `plugins`.
+2. **`scripts/check/<plugin>.test.mjs`** — the plugin test.
+3. **The owning skill** — one line naming the plugin file.
+
+Do not add a `package.json` check, a `check:changed` row, or a CI step for a plugin. Biome
+already runs it.
+
+For a script, add it in all four places that apply:
 
 1. **`package.json`** — a `check:<name>` script.
 2. **`scripts/check/check-changed.mjs`** — an entry in `CHECKS`, with a `when` that matches the

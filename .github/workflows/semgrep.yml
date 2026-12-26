@@ -73,9 +73,15 @@ jobs:
             --sarif \
             --output semgrep-results.sarif || true
 
+      # Semgrep keeps a finding with a `nosemgrep` comment in the SARIF and marks it
+      # suppressed. Code scanning ignores that mark and opens an alert, so drop them here.
+      - name: Drop suppressed findings
+        run: |
+          jq '.runs[].results |= map(select((.suppressions // []) | length == 0))' \
+            semgrep-results.sarif > semgrep-open.sarif
+
       - name: Upload SARIF to code scanning
-        if: always()
         uses: github/codeql-action/upload-sarif@v4.39.7
         with:
-          sarif_file: semgrep-results.sarif
+          sarif_file: semgrep-open.sarif
           category: semgrep

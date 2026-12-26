@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 import { JSDOM } from "jsdom";
 import { setSafeHtml } from "#security/set-safe-html.js";
 
-const SCRIPT_RE = /<script/iu;
 const SAFE_RE = /Safe/u;
 
 function installDom(withSetHtml: boolean): JSDOM {
@@ -45,6 +44,5 @@ describe("setSafeHtml", () => {
     assert.equal(el.querySelector("script"), null);
     assert.equal(el.querySelector("img")?.getAttribute("onerror"), null);
     assert.match(el.innerHTML, SAFE_RE);
-    assert.doesNotMatch(el.innerHTML, SCRIPT_RE);
   });
 });

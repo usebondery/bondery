@@ -70,6 +70,9 @@ const USAGE =
  */
 const COMPOSE_PROJECT = "bondery-smoke";
 
+/** `docker` arguments that every compose command of the smoke starts with. */
+const COMPOSE_ARGS = ["compose", "--env-file", ".env.smoke"];
+
 /** Compose interpolates the process environment over `--env-file`. Infisical staging must not win. */
 let smokeImageTag = "";
 /** True once a compose command has started containers, so diagnostics have something to read. */
@@ -126,12 +129,11 @@ function docker(args, input) {
   return spawnSync("docker", args, { encoding: "utf8", input });
 }
 
-/** Runs a command in the bondery folder with output attached. Throws on a non-zero exit. */
-function runChecked(command, label) {
-  const result = spawnSync(command, {
+/** Runs a Node script in the bondery folder with output attached. Throws on a non-zero exit. */
+function runChecked(script, label) {
+  const result = spawnSync(process.execPath, [script], {
     cwd: BONDERY_DIR,
     env: subprocessEnv(),
-    shell: true,
     stdio: "inherit",
   });
   if (result.status !== 0) {
@@ -141,39 +143,39 @@ function runChecked(command, label) {
 
 /** Prints what the stack and its containers say, for a failure that happened with it running. */
 function dumpDiagnostics() {
-  const inherit = { cwd: BONDERY_DIR, env: subprocessEnv(), shell: true, stdio: "inherit" };
-  spawnSync("docker compose --env-file .env.smoke ps -a", inherit);
-  spawnSync("docker compose --env-file .env.smoke logs --tail=120", inherit);
+  const inherit = { cwd: BONDERY_DIR, env: subprocessEnv(), stdio: "inherit" };
+  spawnSync("docker", [...COMPOSE_ARGS, "ps", "-a"], inherit);
+  spawnSync("docker", [...COMPOSE_ARGS, "logs", "--tail=120"], inherit);
   console.error("Re-running release-migrate (api pre_start[0]) to capture output…");
   spawnSync(
-    "docker compose --env-file .env.smoke run --rm api node apps/api/dist/cli/release-migrate.js",
+    "docker",
+    [...COMPOSE_ARGS, "run", "--rm", "api", "node", "apps/api/dist/cli/release-migrate.js"],
     inherit,
   );
 }
 
 /** Runs `docker compose <args>` for the smoke stack and returns the result (utf8). */
 function composeSync(args, input) {
-  return spawnSync(`docker compose --env-file .env.smoke ${args}`, {
+  return spawnSync("docker", [...COMPOSE_ARGS, ...args], {
     cwd: BONDERY_DIR,
     encoding: "utf8",
     env: subprocessEnv(),
     input,
-    shell: true,
   });
 }
 
 /** Runs a compose command with output attached. Throws, naming the command, when it fails. */
-function runCompose(command) {
-  const result = spawnSync(`docker compose --env-file .env.smoke ${command}`, {
+function runCompose(args) {
+  const result = spawnSync("docker", [...COMPOSE_ARGS, ...args], {
     cwd: BONDERY_DIR,
     env: subprocessEnv(),
-    shell: true,
     stdio: "inherit",
   });
   if (result.status !== 0) {
-    throw new SmokeFailure(`docker compose ${command} failed (exit ${result.status ?? "none"})`, {
-      compose: true,
-    });
+    throw new SmokeFailure(
+      `docker compose ${args.join(" ")} failed (exit ${result.status ?? "none"})`,
+      { compose: true },
+    );
   }
 }
 
@@ -184,11 +186,11 @@ function failSmoke(message, output) {
 
 /** `curl` arguments that trust the API CA, for https://127.0.0.1:26631 URLs. */
 function curlTrust(url) {
-  return url.startsWith(API_HEALTH_BASE) ? `--cacert "${API_CA_FILE}" ` : "";
+  return url.startsWith(API_HEALTH_BASE) ? ["--cacert", API_CA_FILE] : [];
 }
 
 function curlOk(url) {
-  const result = spawnSync(`curl -sf ${curlTrust(url)}"${url}"`, { shell: true, stdio: "pipe" });
+  const result = spawnSync("curl", ["-sf", ...curlTrust(url), url], { stdio: "pipe" });
   return result.status === 0;
 }
 
@@ -197,7 +199,7 @@ function curlOk(url) {
  * healthcheck). False until the container runs.
  */
 function exportApiCa() {
-  const result = composeSync("exec -T api cat /bondery-api/client/ca.crt");
+  const result = composeSync(["exec", "-T", "api", "cat", "/bondery-api/client/ca.crt"]);
   if (result.status !== 0 || !(result.stdout ?? "").includes("BEGIN CERTIFICATE")) {
     return false;
   }
@@ -206,10 +208,7 @@ function exportApiCa() {
 }
 
 function readyProbeBody(url) {
-  const result = spawnSync(`curl -s ${curlTrust(url)}"${url}"`, {
-    encoding: "utf8",
-    shell: true,
-  });
+  const result = spawnSync("curl", ["-s", ...curlTrust(url), url], { encoding: "utf8" });
   return result.stdout?.trim() ? `Readiness probe body from ${url}:\n${result.stdout}` : "";
 }
 
@@ -300,9 +299,8 @@ function writeOverride({ apiImage, webappImage, tag, useLocalImages }) {
 }
 
 function assertS3GatewaySpeaksS3() {
-  const result = spawnSync("curl -sS -D- --max-time 5 http://127.0.0.1:8333/", {
+  const result = spawnSync("curl", ["-sS", "-D-", "--max-time", "5", "http://127.0.0.1:8333/"], {
     encoding: "utf8",
-    shell: true,
   });
   const out = `${result.stdout ?? ""}${result.stderr ?? ""}`;
   if (result.status !== 0) {
@@ -324,11 +322,9 @@ function assertS3GatewaySpeaksS3() {
 
 function assertWebappRuntimeConfig() {
   const body = spawnSync(
-    'curl -sf -H "Accept-Encoding: identity" http://127.0.0.1:26632/runtime-config.json',
-    {
-      encoding: "utf8",
-      shell: true,
-    },
+    "curl",
+    ["-sf", "-H", "Accept-Encoding: identity", "http://127.0.0.1:26632/runtime-config.json"],
+    { encoding: "utf8" },
   );
   if (body.status !== 0) {
     failSmoke("runtime-config.json request failed", body.stderr);
@@ -345,10 +341,10 @@ function assertWebappRuntimeConfig() {
 /** Brings api and webapp up together and asserts the whole release. */
 function smokeRelease({ skipPull }) {
   if (!skipPull) {
-    runCompose("pull api webapp");
+    runCompose(["pull", "api", "webapp"]);
   }
   stackStarted = true;
-  runCompose("up -d api webapp");
+  runCompose(["up", "-d", "api", "webapp"]);
 
   waitFor(
     () => exportApiCa() && curlOk(`${API_HEALTH_BASE}/live`) && curlOk(`${API_HEALTH_BASE}/ready`),
@@ -392,7 +388,7 @@ function smokeRelease({ skipPull }) {
 /** Removes everything the smoke created. Never throws: it must finish after a failure. */
 function tearDown() {
   stopTraefik(docker);
-  composeSync("down -v");
+  composeSync(["down", "-v"]);
   removeDynamicDir();
   rmSync(API_CA_FILE, { force: true });
 }
@@ -432,7 +428,7 @@ function main() {
     smokeImageTag = applySmokeVersion(tag);
     createRootOwnedDynamicDir();
     writeOverride({ apiImage, tag, useLocalImages: skipPull, webappImage });
-    runChecked("node scripts/check-compose.mjs", "check-compose.mjs");
+    runChecked("scripts/check-compose.mjs", "check-compose.mjs");
     smokeRelease({ skipPull });
   } catch (error) {
     failed = true;

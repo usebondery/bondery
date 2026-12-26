@@ -1,0 +1,36 @@
+// Rejects a regular expression that matches HTML or XML tags.
+//
+// CodeQL flags those patterns (`js/bad-tag-filter`,
+// `js/incomplete-multi-character-sanitization`) because an end tag can carry
+// whitespace or junk (`</script\t\n bar>`), and a `>` inside a quoted attribute
+// ends a naive tag match early. Parse the document with Cheerio.
+//
+// Check scripts load HTML through `scripts/check/html-markup.mjs`. Product code
+// uses `plainTextFromHtml()` or Cheerio. A custom `parseAttributes` in
+// `scripts/check` is the same defect: it reads a tag by hand.
+//
+// Suppress with `// biome-ignore lint/plugin/no-html-tag-regex: <why this regex is safe>`.
+
+language js
+
+or {
+  JsRegexLiteralExpression() as $re where {
+    $re <: r"(?s).*(?:<(?:\\\\/|\\/|/)?(?:script|meta|loc|style|link|html|body|head)\b|<\[\^).*",
+    $filename <: not r".*\.test\.(?:ts|tsx|mts|js|mjs)",
+    $filename <: not r".*\.fixture\.mjs",
+    register_diagnostic(span=$re, message="Parse HTML with Cheerio, not a tag regex. Check scripts load the document through `scripts/check/html-markup.mjs`. Product code calls `plainTextFromHtml()` or Cheerio.", severity="error")
+  },
+  `function parseAttributes($args) { $body }` as $fn where {
+    $filename <: r"(?:.*\W)?scripts\Wcheck\W.*",
+    $filename <: not r".*\.test\.mjs",
+    register_diagnostic(span=$fn, message="Read attributes from the Cheerio node. Do not write `parseAttributes` in `scripts/check`.", severity="error")
+  },
+  $program as $file where {
+    $filename <: r"(?:.*\W)?scripts\Wcheck\Whtml-markup\.mjs",
+    $program <: not contains or {
+      `import * as cheerio from "cheerio"`,
+      `import { $names } from "cheerio"`
+    },
+    register_diagnostic(span=$file, message="Import `cheerio` in `scripts/check/html-markup.mjs`. Check scripts parse HTML and XML through that module.", severity="error")
+  }
+}
