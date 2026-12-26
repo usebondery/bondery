@@ -22,7 +22,7 @@ jobs:
 
       - uses: github/codeql-action/init@v4.39.7
         with:
-          languages: javascript-typescript
+          languages: javascript-typescript, actions
           build-mode: none
           # Default query suite. Switch to security-extended for more findings
           # (and more triage) once the baseline is clean.
