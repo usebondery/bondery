@@ -22,11 +22,11 @@ jobs:
       webapp: ${{ steps.filter.outputs.webapp }}
       website: ${{ steps.filter.outputs.website }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: dorny/paths-filter@v4
+      - uses: dorny/paths-filter@v4.0.3
         id: filter
         with:
           filters: |
@@ -86,7 +86,7 @@ jobs:
       npm_version: ${{ steps.pkg.outputs.npm_version }}
       short_sha: ${{ steps.pkg.outputs.short_sha }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
           persist-credentials: false
@@ -120,8 +120,7 @@ jobs:
   build_api:
     needs: [ detect_changes, resolve ]
     if: needs.detect_changes.outputs.api == 'true'
-    uses: ./.github/workflows/shared-docker-build-push.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-docker-build-push.yml
     with:
       dockerfile: apps/api/Dockerfile
       dockerignore_file: .dockerignore.api
@@ -141,8 +140,7 @@ jobs:
   build_webapp:
     needs: [ detect_changes, resolve ]
     if: needs.detect_changes.outputs.webapp == 'true'
-    uses: ./.github/workflows/shared-docker-build-push.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-docker-build-push.yml
     with:
       dockerfile: apps/webapp/Dockerfile
       dockerignore_file: .dockerignore.webapp
@@ -162,8 +160,7 @@ jobs:
   build_website:
     needs: [ detect_changes, resolve ]
     if: needs.detect_changes.outputs.website == 'true'
-    uses: ./.github/workflows/shared-docker-build-push.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-docker-build-push.yml
     with:
       dockerfile: apps/website/Dockerfile
       dockerignore_file: .dockerignore.website
@@ -190,11 +187,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/dokploy-deploy
+      - uses: $/.github/actions/shared/dokploy-deploy
         with:
           target: website-beta
 
@@ -208,8 +205,7 @@ jobs:
       needs.resolve.outputs.is_rc_cut == 'true' &&
       needs.build_api.result == 'success' &&
       needs.build_webapp.result == 'success'
-    uses: ./.github/workflows/shared-smoke-bondery.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-smoke-bondery.yml
     with:
       checkout_ref: ${{ github.sha }}
       image_tag: sha-${{ needs.resolve.outputs.short_sha }}
@@ -217,8 +213,7 @@ jobs:
   promote_rc_api:
     needs: [ resolve, smoke_rc ]
     if: always() && needs.smoke_rc.result == 'success'
-    uses: ./.github/workflows/shared-promote-image-tag.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-image-tag.yml
     with:
       image_name: ghcr.io/usebondery/api
       source_tag: sha-${{ needs.resolve.outputs.short_sha }}
@@ -228,8 +223,7 @@ jobs:
   promote_rc_webapp:
     needs: [ resolve, smoke_rc ]
     if: always() && needs.smoke_rc.result == 'success'
-    uses: ./.github/workflows/shared-promote-image-tag.yml
-    secrets: inherit
+    uses: $/.github/workflows/shared-promote-image-tag.yml
     with:
       image_name: ghcr.io/usebondery/webapp
       source_tag: sha-${{ needs.resolve.outputs.short_sha }}
@@ -247,10 +241,10 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/shared/dokploy-deploy
+      - uses: $/.github/actions/shared/dokploy-deploy
         with:
           target: services-beta

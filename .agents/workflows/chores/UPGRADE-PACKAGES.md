@@ -52,6 +52,8 @@ Also check:
 - `allowBuilds` in `pnpm-workspace.yaml` — add entries for new native/postinstall packages (pnpm replaces npm’s `onlyBuiltDependencies`; run `pnpm approve-builds` locally after adding a dep that needs a build script)
 - `patches/` — remove obsolete patches
 - Locked agent skills (`skills-lock.json`) — refresh in Step 1 with `npx skills update`; first-party `bondery-*` skills are not in the lock file and must not be overwritten by the CLI
+- GitHub Actions tags in `.github/workflows/` and `.github/actions/`
+- `.github/workflows/actions.lock` — refresh in Step 1 with `gh actions-lock` or `gh actions-lock --relock`
 
 Save the outdated list for Step 6.
 
@@ -75,6 +77,14 @@ npx skills update -y
 `-y` skips the project/global scope prompt (auto-detects project in this repo). Use `-p` to force project scope. Do not pass `-g`. The command updates skill files under `.agents/skills/{upstream-name}/` and hashes in `skills-lock.json`. Do not hand-edit upstream skill content after the update. First-party `bondery-*` skills are not CLI-updatable.
 
 Review `git diff` of `.agents/skills/` and `skills-lock.json`. If a skill disappeared or was rewritten in a breaking way, record it in Step 6 Deferred (same spirit as deferred packages). A no-op is fine if already current.
+
+**GitHub Actions lockfile** — inventory tags, then refresh from repo root:
+
+```bash
+gh actions-lock --relock
+```
+
+Review `commit`, `owner_id`, and `repo_id` diffs in `.github/workflows/actions.lock`. Read upstream history before you accept a moved pin. Never edit the lockfile by hand. YAML keeps version tags. Dependabot version PRs stay off (`open-pull-requests-limit: 0`).
 
 Commit skills separately from package bumps when possible:
 
@@ -137,7 +147,7 @@ Dependabot opens security PRs automatically (`.github/dependabot.yml` groups the
    # or edit package.json ranges, then: pnpm install
    ```
 
-   Take the target version from the Dependabot PR title/body or `pnpm audit`. For grouped PRs, apply every package in the group.
+   Take the target version from the Dependabot PR title/body or `pnpm audit`. For grouped PRs, apply every package in the group. For a GitHub Actions security PR, apply the tag bump in YAML, then run `gh actions-lock`. Review `commit`, `owner_id`, and `repo_id` diffs.
 
 3. **Verify** — Steps 3–5 for the touched workspaces (migration guides for any major bump; a security bump that is itself a major follows the major path instead of being folded in).
 
@@ -326,6 +336,8 @@ Mark each row **tested / not tested** in the PR. UI-facing upgrades should not m
 - Leave `react` / `react-dom` on different versions across workspaces
 - Merge without building every touched workspace
 - Merge Dependabot PRs directly — absorb bumps locally per Step 2S
+- Open Dependabot version PRs — keep `open-pull-requests-limit: 0`
+- Edit `.github/workflows/actions.lock` by hand
 - Skip manual testing on UI-facing changes
 - Commit `package.json` without `pnpm-lock.yaml`
 - Hand-edit upstream CLI skill files after `npx skills update`

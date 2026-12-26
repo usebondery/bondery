@@ -4,7 +4,7 @@ description: Fetch BONDERY_OPS_GHCR_WRITE_TOKEN from Infisical production via OI
 runs:
   using: composite
   steps:
-    - uses: ./.github/actions/shared/infisical-production-secrets
+    - uses: $/.github/actions/shared/infisical-production-secrets
 
     - name: Verify GHCR token present
       shell: bash
@@ -15,7 +15,7 @@ runs:
           exit 1
         fi
 
-    - uses: ./.github/actions/shared/ghcr-login
+    - uses: $/.github/actions/shared/ghcr-login
       with:
         username: ${{ github.repository_owner }}
         password: ${{ env.BONDERY_OPS_GHCR_WRITE_TOKEN }}

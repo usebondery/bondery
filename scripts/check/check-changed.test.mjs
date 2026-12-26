@@ -115,4 +115,9 @@ describe("planChecks", () => {
     assert.ok(names(["package.json"]).includes("ci-turbo"));
     assert.ok(!names(["apps/api/package.json"]).includes("ci-turbo"));
   });
+
+  it("checks the GitHub Actions lockfile when a workflow changes", () => {
+    assert.ok(names([".github/workflows/verify.yml"]).includes("actions-lock"));
+    assert.ok(!names(["apps/api/src/main.ts"]).includes("actions-lock"));
+  });
 });

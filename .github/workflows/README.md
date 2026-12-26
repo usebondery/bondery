@@ -2,6 +2,22 @@
 
 GitHub requires workflow files to live directly in `.github/workflows/` (no subfolders). This repo uses a **logical tree** mapped to filenames and shared building blocks.
 
+## Actions lockfile
+
+Workflow YAML keeps readable version tags. Commit SHAs live in `.github/workflows/actions.lock`. Do not SHA-pin every `uses:` line. Never edit `actions.lock` by hand.
+
+Install the CLI once:
+
+```bash
+gh extension install github/gh-actions-lock --pin v0.5.1
+```
+
+After any `uses:` change, run `gh actions-lock` from the repo root and commit the lockfile with the YAML. `$/` is the same-repo reference for local actions and reusable workflows (`$/.github/actions/...`, `$/.github/workflows/shared-....yml`). It needs no `@ref` and no checkout.
+
+CI job `actions-lock` in `verify.yml` runs `github/gh-actions-lock@verify/v0.5.1`. Local `pnpm run check` and `pnpm run check:changed` run `gh actions-lock --verify-local`, which is coverage only. Semgrep skips `github-actions-mutable-action-tag`: the lockfile is the pin, and `$/` is a same-repo path.
+
+The `package-updater` agent refreshes the lockfile with `gh actions-lock --relock` after reviewing upstream history. Dependabot version PRs stay off (`open-pull-requests-limit: 0`).
+
 ## Logical structure
 
 ```text
@@ -179,7 +195,7 @@ The Claude manifest sets `icon`, `documentationUrl`, `supportUrl`, `privacyPolic
 
 Release smoke (`shared-smoke-bondery.yml`, `smoke-bondery-stack.yml`) boots the API with `NODE_ENV=production`, which **live-verifies SMTP** at startup. Fake `smtp.example.com` placeholders from `deploy/bondery/.env.example` fail that check.
 
-Before `smoke-release.mjs`, workflows run `./.github/actions/shared/infisical-staging-secrets`, which uses [Infisical/secrets-action](https://github.com/Infisical/secrets-action) with **OIDC** to fetch the **staging** environment from project `bondery-secrets` (EU: `https://eu.infisical.com`). The smoke script overlays these five keys into `.env.smoke`:
+Before `smoke-release.mjs`, workflows run `$/.github/actions/shared/infisical-staging-secrets`, which uses [Infisical/secrets-action](https://github.com/Infisical/secrets-action) with **OIDC** to fetch the **staging** environment from project `bondery-secrets` (EU: `https://eu.infisical.com`). The smoke script overlays these five keys into `.env.smoke`:
 
 - `BONDERY_PRIVATE_EMAIL_ADDRESS`
 - `BONDERY_PRIVATE_EMAIL_HOST`

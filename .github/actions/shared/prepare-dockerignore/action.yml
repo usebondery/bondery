@@ -11,4 +11,6 @@ runs:
   steps:
     - name: Copy dockerignore
       shell: bash
-      run: cp "${{ inputs.dockerignore_file }}" .dockerignore
+      env:
+        DOCKERIGNORE_FILE: ${{ inputs.dockerignore_file }}
+      run: cp "${DOCKERIGNORE_FILE}" .dockerignore

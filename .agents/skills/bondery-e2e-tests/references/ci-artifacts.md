@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/shared/setup-pnpm
+      - uses: $/.github/actions/shared/setup-pnpm
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run start:mailpit && pnpm run dev:webapp-api
       - run: pnpm run test:e2e -w webapp -- --project=unauth --project=oauth-callback --project=auth
