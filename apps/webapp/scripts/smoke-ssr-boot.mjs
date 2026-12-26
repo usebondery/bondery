@@ -4,6 +4,7 @@
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,10 +26,10 @@ async function main() {
   const port = 31_000 + Math.floor(Math.random() * 1000);
   const url = `http://127.0.0.1:${port}/login`;
   const stderrChunks = [];
+  const nextCli = createRequire(import.meta.url).resolve("next/dist/bin/next");
 
-  const child = spawn("npx", ["next", "start", "--port", String(port)], {
+  const child = spawn(process.execPath, [nextCli, "start", "--port", String(port)], {
     cwd: webappRoot,
-    shell: true,
     stdio: ["ignore", "pipe", "pipe"],
   });
 

@@ -55,18 +55,28 @@ function answeredPong(result) {
  * @param {(result: { stdout?: string; stderr?: string; status?: number | null }) => string} output
  */
 function assertRedisUntrustedClientCert({ compose, fail }, output) {
-  const opensslProbe = compose(
-    `exec -T redis sh -c 'command -v openssl >/dev/null 2>&1 && echo yes || echo no'`,
-  );
+  const opensslProbe = compose([
+    "exec",
+    "-T",
+    "redis",
+    "sh",
+    "-c",
+    "command -v openssl >/dev/null 2>&1 && echo yes || echo no",
+  ]);
   if (!(opensslProbe.stdout ?? "").trim().endsWith("yes")) {
     console.log(
       "Redis mutual TLS: skipped untrusted client certificate probe (openssl missing in image)",
     );
     return;
   }
-  const untrusted = compose(
-    `exec -T redis sh -c 'TMP=$(mktemp -d); openssl req -x509 -newkey rsa:2048 -keyout "$TMP/key.pem" -out "$TMP/cert.pem" -days 1 -nodes -subj /CN=wrong 2>/dev/null; REDISCLI_AUTH="$(cat /bondery-redis/server/password)" redis-cli --tls --cert "$TMP/cert.pem" --key "$TMP/key.pem" --cacert /bondery-redis/server/ca.crt -h localhost -p 6379 ping; ec=$?; rm -rf "$TMP"; exit $ec'`,
-  );
+  const untrusted = compose([
+    "exec",
+    "-T",
+    "redis",
+    "sh",
+    "-c",
+    'TMP=$(mktemp -d); openssl req -x509 -newkey rsa:2048 -keyout "$TMP/key.pem" -out "$TMP/cert.pem" -days 1 -nodes -subj /CN=wrong 2>/dev/null; REDISCLI_AUTH="$(cat /bondery-redis/server/password)" redis-cli --tls --cert "$TMP/cert.pem" --key "$TMP/key.pem" --cacert /bondery-redis/server/ca.crt -h localhost -p 6379 ping; ec=$?; rm -rf "$TMP"; exit $ec',
+  ]);
   if (answeredPong(untrusted)) {
     fail("Redis accepted a client certificate not signed by its CA", output(untrusted));
   }
@@ -74,7 +84,9 @@ function assertRedisUntrustedClientCert({ compose, fail }, output) {
 
 /** The Docker health status of the api container, from `docker compose ps --format json`. */
 function apiHealth(compose) {
-  const lines = (compose("ps --format json api").stdout ?? "").split("\n").filter(Boolean);
+  const lines = (compose(["ps", "--format", "json", "api"]).stdout ?? "")
+    .split("\n")
+    .filter(Boolean);
   for (const line of lines) {
     try {
       const row = JSON.parse(line);
@@ -164,7 +176,7 @@ export function storageTlsFailures(probeOutput) {
  * - no gRPC port answers plaintext.
  */
 export function assertStorageTls({ compose, fail }) {
-  const logs = compose("logs --no-color api");
+  const logs = compose(["logs", "--no-color", "api"]);
   const report = (logs.stdout ?? "")
     .split("\n")
     .find((line) => line.includes("Object storage connection security"));
@@ -181,7 +193,7 @@ export function assertStorageTls({ compose, fail }) {
     );
   }
 
-  const probes = compose("exec -T seaweedfs-s3 sh -s", STORAGE_TLS_PROBES);
+  const probes = compose(["exec", "-T", "seaweedfs-s3", "sh", "-s"], STORAGE_TLS_PROBES);
   const failures = storageTlsFailures(probes.stdout ?? "");
   if (failures.length > 0) {
     fail(
@@ -259,11 +271,14 @@ export function apiInternalTlsFailures(results) {
  * - the listener verifies against the API CA only, and refuses plaintext.
  */
 export function assertApiInternalTls({ compose, fail }) {
-  const logs = compose("logs --no-color api");
+  const logs = compose(["logs", "--no-color", "api"]);
   if (!(logs.stdout ?? "").includes("Bondery API running at https://")) {
     fail("The API did not start its HTTPS listener");
   }
-  const probes = compose("exec -T webapp node --input-type=module -", API_INTERNAL_TLS_PROBES);
+  const probes = compose(
+    ["exec", "-T", "webapp", "node", "--input-type=module", "-"],
+    API_INTERNAL_TLS_PROBES,
+  );
   const failures = apiInternalTlsFailures(parseLastJsonLine(probes.stdout ?? ""));
   if (failures.length > 0) {
     fail(
@@ -338,7 +353,10 @@ export function assertApiHttpsOnly({ compose, fail }) {
       `The api healthcheck (HTTPS with the API CA) did not report healthy (${health || "none"})`,
     );
   }
-  const probes = compose("exec -T api node --input-type=module -", API_HTTPS_ONLY_PROBES);
+  const probes = compose(
+    ["exec", "-T", "api", "node", "--input-type=module", "-"],
+    API_HTTPS_ONLY_PROBES,
+  );
   const failures = apiHttpsOnlyFailures(parseLastJsonLine(probes.stdout ?? ""));
   if (failures.length > 0) {
     fail(`API HTTPS only: ${failures.join("; ")}`, `${probes.stdout ?? ""}${probes.stderr ?? ""}`);
@@ -356,13 +374,27 @@ export function assertPostgresTls({ compose, fail }) {
   const output = (result) => `${result.stdout ?? ""}${result.stderr ?? ""}`;
   /** psql inside the db container. TCP to localhost there is subject to the TLS rule. */
   const dbPsql = (connection, sql) =>
-    compose(
-      `exec -T db sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql "${connection}" -Atc "${sql}"'`,
-    );
+    compose([
+      "exec",
+      "-T",
+      "db",
+      "sh",
+      "-c",
+      `PGPASSWORD="$POSTGRES_PASSWORD" psql "${connection}" -Atc "${sql}"`,
+    ]);
 
-  const sessions = compose(
-    `exec -T db psql -U postgres -d bondery -Atc "select count(*) filter (where not s.ssl or s.version not in ('TLSv1.2', 'TLSv1.3')), count(*) from pg_stat_activity a join pg_stat_ssl s using (pid) where a.backend_type = 'client backend' and a.client_addr is not null"`,
-  );
+  const sessions = compose([
+    "exec",
+    "-T",
+    "db",
+    "psql",
+    "-U",
+    "postgres",
+    "-d",
+    "bondery",
+    "-Atc",
+    "select count(*) filter (where not s.ssl or s.version not in ('TLSv1.2', 'TLSv1.3')), count(*) from pg_stat_activity a join pg_stat_ssl s using (pid) where a.backend_type = 'client backend' and a.client_addr is not null",
+  ]);
   const [insecure, total] = (sessions.stdout ?? "").trim().split("|").map(Number);
   if (sessions.status !== 0 || !(total > 0) || insecure !== 0) {
     fail(
@@ -406,21 +438,38 @@ export function assertPostgresTls({ compose, fail }) {
 export function assertRedisMutualTls({ compose, fail }) {
   const output = shellOutput;
 
-  const withCert = compose(
-    `exec -T redis sh -c 'REDISCLI_AUTH="$(cat /bondery-redis/server/password)" redis-cli --tls --cert /bondery-redis/server/healthcheck.crt --key /bondery-redis/server/healthcheck.key --cacert /bondery-redis/server/ca.crt -h localhost -p 6379 ping'`,
-  );
+  const withCert = compose([
+    "exec",
+    "-T",
+    "redis",
+    "sh",
+    "-c",
+    'REDISCLI_AUTH="$(cat /bondery-redis/server/password)" redis-cli --tls --cert /bondery-redis/server/healthcheck.crt --key /bondery-redis/server/healthcheck.key --cacert /bondery-redis/server/ca.crt -h localhost -p 6379 ping',
+  ]);
   if (!answeredPong(withCert)) {
     fail("Redis did not answer PONG with the healthcheck client certificate", output(withCert));
   }
 
-  const withoutCert = compose(
-    `exec -T redis sh -c 'REDISCLI_AUTH="$(cat /bondery-redis/server/password)" redis-cli --tls --cacert /bondery-redis/server/ca.crt -h localhost -p 6379 ping'`,
-  );
+  const withoutCert = compose([
+    "exec",
+    "-T",
+    "redis",
+    "sh",
+    "-c",
+    'REDISCLI_AUTH="$(cat /bondery-redis/server/password)" redis-cli --tls --cacert /bondery-redis/server/ca.crt -h localhost -p 6379 ping',
+  ]);
   if (answeredPong(withoutCert)) {
     fail("Redis accepted a TLS connection without a client certificate", output(withoutCert));
   }
 
-  const plaintext = compose(`exec -T redis sh -c 'redis-cli -h localhost -p 6379 ping'`);
+  const plaintext = compose([
+    "exec",
+    "-T",
+    "redis",
+    "sh",
+    "-c",
+    "redis-cli -h localhost -p 6379 ping",
+  ]);
   if (answeredPong(plaintext)) {
     fail("Redis answered a plaintext ping", output(plaintext));
   }
