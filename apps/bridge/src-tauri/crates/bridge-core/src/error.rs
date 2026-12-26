@@ -1,5 +1,7 @@
 use std::error::Error as StdError;
 
+use crate::api::address::InsecureRedirect;
+
 /// Failures the account flow can show or store.
 ///
 /// Display text for sign-in and discovery is the product copy.
@@ -138,7 +140,7 @@ pub fn host_of(url: &str) -> String {
 }
 
 pub fn transport_failure(error: &reqwest::Error, host: &str) -> Error {
-    if error_chain_is_tls(error) {
+    if is_insecure_redirect(error) || error_chain_is_tls(error) {
         return Error::Tls {
             host: host.to_owned(),
         };
@@ -146,6 +148,13 @@ pub fn transport_failure(error: &reqwest::Error, host: &str) -> Error {
     Error::Unreachable {
         host: host.to_owned(),
     }
+}
+
+fn is_insecure_redirect(error: &reqwest::Error) -> bool {
+    error.is_redirect()
+        && error
+            .source()
+            .is_some_and(<dyn StdError>::is::<InsecureRedirect>)
 }
 
 fn error_chain_is_tls(error: &dyn StdError) -> bool {

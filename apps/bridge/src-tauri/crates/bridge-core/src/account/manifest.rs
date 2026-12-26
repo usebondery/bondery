@@ -1,3 +1,4 @@
+use crate::api::address::is_secure;
 use crate::error::Error;
 use crate::schemas::bridge_manifest::BridgeManifest;
 
@@ -71,7 +72,7 @@ pub fn parse_manifest(body: &str, host: &str) -> Result<ServerManifest, Error> {
         revocation_endpoint.as_str(),
         issuer.as_str(),
     ] {
-        require_http_url(endpoint, host)?;
+        require_secure_url(endpoint, host)?;
     }
     Ok(ServerManifest {
         api_base_url,
@@ -113,20 +114,16 @@ fn required_string(value: &serde_json::Value, path: &[&str], host: &str) -> Resu
         })
 }
 
-fn require_http_url(value: &str, host: &str) -> Result<(), Error> {
+fn require_secure_url(value: &str, host: &str) -> Result<(), Error> {
     let url = url::Url::parse(value).map_err(|_error| Error::BadManifest {
         host: host.to_owned(),
     })?;
-    let url_host = url.host_str().ok_or_else(|| Error::BadManifest {
-        host: host.to_owned(),
-    })?;
-    match url.scheme() {
-        "https" => Ok(()),
-        "http" if url_host == "localhost" || url_host == "127.0.0.1" => Ok(()),
-        _ => Err(Error::BadManifest {
+    if !is_secure(&url) {
+        return Err(Error::BadManifest {
             host: host.to_owned(),
-        }),
+        });
     }
+    Ok(())
 }
 
 fn parse_semver(value: &str) -> Option<(u64, u64, u64)> {

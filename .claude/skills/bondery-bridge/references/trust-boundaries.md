@@ -13,6 +13,7 @@
 9. UI webviews make no network calls. CSP `connect-src` is IPC only.
 10. The core fetches the two photos: LinkedIn over https from `licdn.com` only, the Bondery picture over https or loopback http. No redirects, no cookies, no token. Size and type are checked, and a failure means no photo.
 11. Logs come from the two Bridge crates only, at most 2 MB, never from a webview. Log no names, emails, handles, URLs, or reply bodies. Diagnostics include the newest lines.
+12. The core talks to a server over https only, or over http to this computer. `is_secure` in `bridge-core/src/api/address.rs` is the one rule. `ApiClient::send` applies it to every address and the redirect policy to every redirect, because a 307 or 308 repeats a refresh token. A new HTTP client needs the same policy or no redirects.
 
 ## Capabilities
 

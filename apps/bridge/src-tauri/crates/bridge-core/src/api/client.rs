@@ -3,6 +3,7 @@ use std::time::Duration;
 
 use reqwest::header::{HeaderMap, HeaderValue, AUTHORIZATION, CONTENT_TYPE};
 
+use super::address::{is_secure, redirect_policy};
 use crate::error::{host_of, transport_failure, Error};
 
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
@@ -41,7 +42,7 @@ impl HttpResponse {
 impl ApiClient {
     pub fn new(version: impl Into<String>) -> Result<Self, Error> {
         let http = reqwest::Client::builder()
-            .redirect(reqwest::redirect::Policy::limited(5))
+            .redirect(redirect_policy())
             .timeout(REQUEST_TIMEOUT)
             .connect_timeout(CONNECT_TIMEOUT)
             .build()
@@ -141,12 +142,17 @@ impl ApiClient {
         self.send(builder, url, Some(body)).await
     }
 
+    /// Every call to a server goes through here, so this is where an address is refused. Some of
+    /// them come from an answer of the server, such as the one for the profile.
     async fn send(
         &self,
         mut builder: reqwest::RequestBuilder,
         url: &str,
         body: Option<Vec<u8>>,
     ) -> Result<HttpResponse, Error> {
+        if !url::Url::parse(url).is_ok_and(|url| is_secure(&url)) {
+            return Err(Error::Tls { host: host_of(url) });
+        }
         let mut headers = HeaderMap::new();
         headers.insert(
             VERSION_HEADER,
@@ -230,5 +236,43 @@ mod tests {
 
         let error = client.get(&format!("{origin}/old")).await.expect_err("426");
         assert!(error.is_app_too_old());
+    }
+
+    // 192.0.2.1 is reserved for examples. A request to it would end in `Unreachable`.
+    #[tokio::test]
+    async fn no_token_goes_to_a_plain_http_address() {
+        let client = ApiClient::new("0.1.0").expect("client");
+
+        let bearer = client.get_bearer("http://192.0.2.1/me", "access").await;
+        assert!(matches!(bearer, Err(Error::Tls { .. })), "{bearer:?}");
+        let form = client
+            .post_form("http://192.0.2.1/token", &[("refresh_token", "refresh")])
+            .await;
+        assert!(matches!(form, Err(Error::Tls { .. })), "{form:?}");
+    }
+
+    #[tokio::test]
+    async fn a_redirect_to_plain_http_is_refused_and_a_local_one_is_followed() {
+        let origin = crate::api::test_http::spawn(|path, _raw| {
+            let location = match path {
+                "/token" => Some("http://192.0.2.1/token".to_owned()),
+                "/moved" => Some("/here".to_owned()),
+                _ => None,
+            };
+            crate::api::test_http::TestReply {
+                status: if location.is_some() { 308 } else { 204 },
+                location,
+                body: String::new(),
+            }
+        })
+        .await;
+        let client = ApiClient::new("0.1.0").expect("client");
+
+        let refused = client
+            .post_form(&format!("{origin}/token"), &[("refresh_token", "refresh")])
+            .await;
+        assert!(matches!(refused, Err(Error::Tls { .. })), "{refused:?}");
+        let followed = client.get(&format!("{origin}/moved")).await;
+        assert_eq!(followed.expect("followed").status, 204);
     }
 }

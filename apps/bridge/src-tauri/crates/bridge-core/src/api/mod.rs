@@ -1,3 +1,4 @@
+pub mod address;
 pub mod client;
 pub mod devices;
 pub mod runs;

@@ -1,4 +1,5 @@
 use crate::account::manifest::{app_is_too_old, parse_manifest, ServerManifest};
+use crate::api::address::is_secure;
 use crate::api::client::ApiClient;
 use crate::error::Error;
 
@@ -41,8 +42,7 @@ pub fn normalise_server_address(input: &str) -> Result<NormalisedAddress, Error>
         return Err(Error::NotBondery { host });
     }
     match url.scheme() {
-        "https" => {}
-        "http" if matches!(url.host_str(), Some("localhost" | "127.0.0.1")) => {}
+        _ if is_secure(&url) => {}
         "http" => return Err(Error::HttpRefused),
         _ => return Err(Error::NotBondery { host }),
     }

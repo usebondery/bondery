@@ -9,6 +9,7 @@ mod tests;
 use base64::Engine;
 use rusqlite::{params, OptionalExtension};
 
+use crate::api::address::is_secure;
 use crate::error::{host_of, Error};
 use crate::settings::{Database, KEY_API_ORIGIN, KEY_SIGNED_IN, KEY_USER_ID};
 use crate::sync::state::{connector_row, LINKEDIN};
@@ -44,18 +45,9 @@ impl PhotoOwner {
                     && matches!(url.host(), Some(url::Host::Domain(host))
                         if host == "licdn.com" || host.ends_with(".licdn.com"))
             }
-            Self::User => url.scheme() == "https" || (url.scheme() == "http" && is_loopback(&url)),
+            Self::User => is_secure(&url),
         };
         allowed.then_some(url)
-    }
-}
-
-fn is_loopback(url: &url::Url) -> bool {
-    match url.host() {
-        Some(url::Host::Domain(host)) => host == "localhost",
-        Some(url::Host::Ipv4(address)) => address.is_loopback(),
-        Some(url::Host::Ipv6(address)) => address.is_loopback(),
-        None => false,
     }
 }
 

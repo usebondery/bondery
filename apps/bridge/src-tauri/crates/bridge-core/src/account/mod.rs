@@ -28,6 +28,7 @@ use manifest::ServerManifest;
 use oauth::{authorize_url, generate_pkce, generate_state};
 use tokens::{exchange_code, revoke_refresh, TokenStore};
 
+use crate::api::address::is_secure;
 use crate::api::client::ApiClient;
 use crate::api::devices::register_device;
 use crate::error::Error;
@@ -1051,11 +1052,7 @@ async fn fetch_profile(
     let picture = value
         .get("picture")
         .and_then(|item| item.as_str())
-        .filter(|item| {
-            item.starts_with("https://")
-                || item.starts_with("http://127.0.0.1")
-                || item.starts_with("http://localhost")
-        })
+        .filter(|item| url::Url::parse(item).is_ok_and(|url| is_secure(&url)))
         .map(str::to_owned);
     Ok(Profile {
         sub,
