@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { nullableDateTimeSchema } from "#entities/_shared/schema.js";
+import { contactTextFieldSchema, nullableDateTimeSchema } from "#entities/_shared/schema.js";
 import type {
   AuthUser,
   ColorSchemePreference,
@@ -213,14 +213,14 @@ export const userAccountResponseSchema: z.ZodType<UserAccountResponse> = z.objec
 });
 
 export const updateAccountInputSchema: z.ZodType<UpdateAccountInput> = z.object({
-  middlename: z.string().optional().describe("Middle name"),
-  name: z
-    .string()
-    .trim()
+  middlename: contactTextFieldSchema("middleName", "Middle name")
+    .optional()
+    .describe("Middle name"),
+  name: contactTextFieldSchema("firstName", "First name")
     .min(1, { error: "First name is required" })
     .optional()
     .describe("Given name"),
-  surname: z.string().optional().describe("Family name"),
+  surname: contactTextFieldSchema("lastName", "Last name").optional().describe("Family name"),
 });
 
 /** Alias retained for naming consistency in docs/plans. */

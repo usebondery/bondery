@@ -32,10 +32,7 @@ function toInternalPath(href: string): string {
  */
 function resolveLinkKind(href: string): LinkKind {
   const trimmed = href.trim();
-  if (!trimmed || trimmed.startsWith("javascript:")) {
-    return "special";
-  }
-  if (trimmed.startsWith("mailto:") || trimmed.startsWith("tel:")) {
+  if (!trimmed) {
     return "special";
   }
   if (trimmed.startsWith("#") || trimmed.startsWith("/")) {

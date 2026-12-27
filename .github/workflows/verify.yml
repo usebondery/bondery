@@ -313,6 +313,10 @@ jobs:
       - name: Helpers package tests
         run: pnpm run test:helpers
 
+      # The length limits of contact names and headlines, and the shared text helpers.
+      - name: Schemas package tests
+        run: pnpm run test:schemas
+
       # Which file types each import source accepts, and the dropzone map built from them.
       - name: Webapp import source tests
         run: pnpm run test:webapp:imports
@@ -356,6 +360,10 @@ jobs:
       # localized path under /[lng], so any other route that counted would answer 404.
       - name: Website localized-path tests
         run: pnpm --filter website run test:localized-paths
+
+      # A link with a scheme other than http or https must never render as an ordinary site link.
+      - name: Website link classification tests
+        run: pnpm --filter website run test:link-kind
 
       # The theme preference lives in the host-only bondery-theme cookie. The server reads it for the
       # first paint, so its name, values and parsing must not drift between server and browser.

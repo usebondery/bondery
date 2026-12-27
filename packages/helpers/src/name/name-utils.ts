@@ -1,10 +1,11 @@
 /**
  * Name parsing and cleaning utilities shared across import flows and the redirect API.
  */
+import { trimEndCharacters } from "@bondery/schemas/text/trim-characters";
 
 const PATTERN_2C24_RE = /,$/u;
 const PATTERN_5C732B_RE = /\s+/u;
-const TRAILING_TITLE_PUNCTUATION_RE = /[.,]+$/u;
+const TRAILING_TITLE_PUNCTUATION = ".,";
 
 /**
  * `Ph. D.`, `Ph.D`, `Ph D` and `PhD` in any spacing and case. The lookarounds keep `PhDr`, `Phil Dunn`
@@ -55,7 +56,7 @@ const NAME_TITLE_TOKENS = new Set([
 
 /** Lowercases a token and removes its trailing dots and commas, for the title lookup. */
 function normalizeNameToken(token: string): string {
-  return token.trim().replace(TRAILING_TITLE_PUNCTUATION_RE, "").toLowerCase();
+  return trimEndCharacters(token.trim(), TRAILING_TITLE_PUNCTUATION).toLowerCase();
 }
 
 /** Writes every spelling of Ph.D. the same way, so the token check sees one token. */
@@ -93,6 +94,21 @@ function joinMiddleNames(...parts: Array<string | null | undefined>): string | n
   return parts.filter(Boolean).join(" ") || null;
 }
 
+/** Removes each `(` and the first `)` after it. A bracket without a partner stays. */
+function unwrapParentheses(value: string): string {
+  let result = "";
+  let position = 0;
+  for (;;) {
+    const open = value.indexOf("(", position);
+    const close = open === -1 ? -1 : value.indexOf(")", open);
+    if (close === -1) {
+      return result + value.slice(position);
+    }
+    result += value.slice(position, open) + value.slice(open + 1, close);
+    position = close + 1;
+  }
+}
+
 /**
  * Unwraps parenthetical segments from a name string by removing the brackets
  * but keeping the content inside them.
@@ -103,8 +119,7 @@ function joinMiddleNames(...parts: Array<string | null | undefined>): string | n
  * @returns Name string with parentheses removed but their content preserved.
  */
 export function stripNameParentheticals(value: string): string {
-  return value
-    .replace(/\((?<group1>[^)]*)\)/gu, "$1")
+  return unwrapParentheses(value)
     .replace(/\s{2,}/gu, " ")
     .trim();
 }

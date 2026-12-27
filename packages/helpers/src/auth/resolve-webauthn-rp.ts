@@ -1,6 +1,5 @@
 import { resolveCookieDomain } from "#auth/resolve-cookie-domain.js";
 
-const PATTERN_5C2F2B24_RE = /\/+$/u;
 const Z0_Z0_Z0_Z0_Z0_Z0_RE =
   /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$/u;
 const PATTERN_5E5C647B312C_RE = /^\d{1,3}(?<group1>\.\d{1,3}){3}$/u;
@@ -74,7 +73,7 @@ export function resolveWebAuthnRp(input: ResolveWebAuthnRpInput): ResolveWebAuth
     return { ok: false, reason: "ip_hostname" };
   }
 
-  const origin = `${parsed.protocol}//${parsed.host}`.replace(PATTERN_5C2F2B24_RE, "");
+  const origin = `${parsed.protocol}//${parsed.host}`;
   const override = input.rpIdOverride?.trim().toLowerCase();
 
   if (override) {

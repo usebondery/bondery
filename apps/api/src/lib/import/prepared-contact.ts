@@ -7,7 +7,6 @@
 import { looksLikeEmail } from "@bondery/helpers";
 import { normalizePhoneParts } from "@bondery/helpers/phone";
 import type { PhoneType, VCardPreparedContact } from "@bondery/schemas";
-import { CONTACT_FIELD_MAX_LENGTHS } from "@bondery/schemas";
 
 const MAX_YEAR = 9999;
 const MIN_YEAR = 1000;
@@ -15,8 +14,6 @@ const MAX_MONTH = 12;
 const MAX_DAY = 31;
 const YEAR_DIGITS = 4;
 const PART_DIGITS = 2;
-const HIGH_SURROGATE_MIN = 0xd8_00;
-const HIGH_SURROGATE_MAX = 0xdb_ff;
 
 type PreparedAddress = VCardPreparedContact["addresses"][0];
 type PreparedEmail = VCardPreparedContact["emails"][0];
@@ -71,45 +68,6 @@ function toPreparedPhone(
   }
 
   return { preferred, prefix: parsed.prefix, type, value: parsed.value };
-}
-
-/** The identity fields of a prepared contact that the app limits when a person types them. */
-type PreparedIdentity = Pick<
-  VCardPreparedContact,
-  "firstName" | "headline" | "lastName" | "middleName"
->;
-
-/** Trims a value and cuts it to `maxLength` UTF-16 units, the unit `z.string().max()` counts. */
-function clampText(value: string, maxLength: number): string {
-  const trimmed = value.trim();
-  if (trimmed.length <= maxLength) {
-    return trimmed;
-  }
-
-  // Do not leave half of a surrogate pair at the cut.
-  const lastKept = trimmed.charCodeAt(maxLength - 1);
-  const isHighSurrogate = lastKept >= HIGH_SURROGATE_MIN && lastKept <= HIGH_SURROGATE_MAX;
-  return trimmed.slice(0, isHighSurrogate ? maxLength - 1 : maxLength).trimEnd();
-}
-
-function clampOptionalText(value: string | null, maxLength: number): string | null {
-  return value === null ? null : clampText(value, maxLength) || null;
-}
-
-/**
- * Cuts the names and the headline to the length the app allows when a person types them
- * (`CONTACT_FIELD_MAX_LENGTHS`). The database has no length limit and the commit request does not
- * check one, so an over-long value in a file would be stored as it is. Every source calls this once
- * per contact, and the commit calls it again for a request that did not come from a parse.
- */
-function clampPreparedIdentity<T extends PreparedIdentity>(contact: T): T {
-  return {
-    ...contact,
-    firstName: clampText(contact.firstName, CONTACT_FIELD_MAX_LENGTHS.firstName),
-    headline: clampOptionalText(contact.headline, CONTACT_FIELD_MAX_LENGTHS.headline),
-    lastName: clampText(contact.lastName, CONTACT_FIELD_MAX_LENGTHS.lastName),
-    middleName: clampOptionalText(contact.middleName, CONTACT_FIELD_MAX_LENGTHS.middleName),
-  };
 }
 
 /** The address fields that only the geocoder fills. */
@@ -195,11 +153,4 @@ function toIsoDate(year: string, month: string, day: string): string | null {
 }
 
 export type { PreparedAddress, PreparedEmail, PreparedPhone, RawAddressParts };
-export {
-  addPreparedEmail,
-  clampPreparedIdentity,
-  toIsoDate,
-  toPreparedAddress,
-  toPreparedPhone,
-  toUngeocodedAddress,
-};
+export { addPreparedEmail, toIsoDate, toPreparedAddress, toPreparedPhone, toUngeocodedAddress };

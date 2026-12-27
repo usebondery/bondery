@@ -13,4 +13,11 @@ describe("looksLikeEmail", () => {
       assert.equal(looksLikeEmail(value), false, JSON.stringify(value));
     }
   });
+
+  it("checks the at sign and the dots", () => {
+    for (const value of ["a@b@c.com", "a@.com", "a@b.", "a@b.com\n"]) {
+      assert.equal(looksLikeEmail(value), false, JSON.stringify(value));
+    }
+    assert.equal(looksLikeEmail("a@..b"), true);
+  });
 });

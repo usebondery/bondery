@@ -14,6 +14,7 @@ import {
   type SupportedLocale,
 } from "@bondery/schemas/locale/supported-locale";
 import { firstAiUsagePeriodEnd } from "../chat/ai-usage-period.js";
+import { clampContactIdentity } from "../contacts/clamp-identity.js";
 import { withSyncedWrite } from "../sync/synced-write.js";
 import { resolveNewUserDisplayName, splitDisplayName } from "./new-user-name.js";
 
@@ -26,8 +27,8 @@ export async function provisionNewUser(params: {
   const { userId } = params;
   const locale = coerceSupportedLocale(params.locale ?? DEFAULT_LOCALE) as DbSupportedLocale;
   const now = new Date();
-  const { firstName, lastName } = splitDisplayName(
-    resolveNewUserDisplayName({ email: params.email, name: params.name }),
+  const { firstName, lastName } = clampContactIdentity(
+    splitDisplayName(resolveNewUserDisplayName({ email: params.email, name: params.name })),
   );
 
   const [settings, myself] = await Promise.all([

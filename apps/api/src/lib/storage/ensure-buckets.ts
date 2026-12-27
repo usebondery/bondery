@@ -179,10 +179,11 @@ async function waitForHeadBucket(
 
       lastError = error;
       if (attempt < maxAttempts) {
-        console.warn(
-          `ensureStorageBuckets(${bucket}) HeadBucket attempt ${attempt} not ready, retrying…`,
+        console.warn("ensureStorageBuckets: HeadBucket not ready, retrying…", {
+          attempt,
+          bucket,
           error,
-        );
+        });
         await sleep(retryDelayMs);
       }
     }

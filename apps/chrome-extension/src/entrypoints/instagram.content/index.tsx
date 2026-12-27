@@ -52,7 +52,7 @@ function installInstagramNetworkResponseListener() {
   hasInstalledInstagramNetworkResponseListener = true;
 
   window.addEventListener("message", (event: MessageEvent) => {
-    if (event.source !== window) {
+    if (event.source !== window || event.origin !== window.location.origin) {
       return;
     }
 

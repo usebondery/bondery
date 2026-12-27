@@ -1,3 +1,4 @@
+import { trimEndCharacters, trimStartCharacters } from "@bondery/schemas/text/trim-characters";
 import { COMMON_PERSON_NAME_TOKEN_SET } from "#name/common-person-name-tokens.js";
 
 const PATTERN_285B272D5D29_RE = /(?<group1>['-])/u;
@@ -204,7 +205,7 @@ function parseFromDisplayName(displayName?: string | null): ParsedInstagramName 
 }
 
 function parseFromUsername(username: string): ParsedInstagramName {
-  const stripped = username.trim().replace(/^_+|_+$/gu, "");
+  const stripped = trimEndCharacters(trimStartCharacters(username.trim(), "_"), "_");
   const noNumbers = stripped.replace(/\d+/gu, "");
 
   const tokens = noNumbers

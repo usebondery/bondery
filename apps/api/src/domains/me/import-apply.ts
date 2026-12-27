@@ -2,6 +2,7 @@ import type { Prisma } from "@bondery/db";
 import { remapImportId } from "@bondery/helpers/ids";
 import type { ImportResult } from "@bondery/schemas";
 import type { SyncChange } from "@bondery/schemas/sync";
+import { clampContactIdentity } from "../../lib/contacts/clamp-identity.js";
 import type { ParsedBonderyExport } from "../../lib/import/parse-bondery-export-zip.js";
 import { sanitizeNotesHtml } from "../../lib/notes/sanitize-notes-html.js";
 import {
@@ -84,19 +85,21 @@ export async function applyParsedImport(
   );
 
   const personRows = peopleToInsert.map((person) => ({
+    ...clampContactIdentity({
+      firstName: person.firstName,
+      headline: person.headline,
+      lastName: person.lastName,
+      middleName: person.middleName,
+    }),
     createdAt: asDate(person.createdAt),
-    firstName: person.firstName,
     hasAvatar: false,
-    headline: person.headline,
     id: remapPersonId(person.id),
     keepFrequencyDays: person.keepFrequencyDays,
     language: person.language,
     lastInteraction: asDateOrNull(person.lastInteraction),
-    lastName: person.lastName,
     latitude: person.latitude,
     location: person.location,
     longitude: person.longitude,
-    middleName: person.middleName,
     myself: false,
     // ZIP content is client-controlled: sanitize like any other notes write.
     notes: sanitizeNotesHtml(person.notes),
