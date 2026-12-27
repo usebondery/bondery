@@ -7,36 +7,21 @@ import { magicLinkClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
-import { Platform } from "react-native";
 import { API_URL, HAS_MOBILE_CONFIG } from "../config";
 import { resolveExpoLastLoginMethod } from "./last-login-method";
 import { AUTH_SCHEME } from "./native-auth-deep-link";
 
 WebBrowser.maybeCompleteAuthSession();
 
-const webStorage = {
-  deleteItemAsync: async (key: string) => {
-    localStorage.removeItem(key);
-  },
-  getItem: (key: string) => localStorage.getItem(key),
-  getItemAsync: async (key: string) => localStorage.getItem(key),
-  setItem: (key: string, value: string) => {
-    localStorage.setItem(key, value);
-  },
-  setItemAsync: async (key: string, value: string) => {
-    localStorage.setItem(key, value);
-  },
-};
-
 const AUTH_STORAGE_PREFIX = "bondery";
 const AUTH_COOKIE_STORAGE_KEY = `${AUTH_STORAGE_PREFIX}_cookie`;
-const AUTH_NATIVE_STORAGE = Platform.OS === "web" ? webStorage : SecureStore;
+const AUTH_NATIVE_STORAGE = SecureStore;
 const LAST_LOGIN_METHOD_STORAGE_KEY = `${AUTH_STORAGE_PREFIX}_last_login_method`;
 
 const lastLoginMemory = new Map<string, string>();
 
 /**
- * Sync `getItem` over SecureStore / web storage. Expo `lastLoginMethodClient`
+ * Sync `getItem` over SecureStore. Expo `lastLoginMethodClient`
  * reads last-used synchronously and writes asynchronously.
  */
 const lastLoginStorage = {

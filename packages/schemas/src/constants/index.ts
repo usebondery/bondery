@@ -1,17 +1,21 @@
 const BYTES_PER_KIB = 1024;
 const BYTES_PER_MIB = BYTES_PER_KIB * BYTES_PER_KIB;
 const AVATAR_MAX_MIB = 5;
+/** One limit for each part of a name and for a full name typed in one field. */
+const NAME_MAX_LENGTH = 200;
+
+/** Most characters of a contact field. Every form, request schema and import reads this list. */
 export const CONTACT_FIELD_MAX_LENGTHS = {
   addressLabel: 64,
   dateName: 50,
   dateNote: 50,
   description: 500,
-  firstName: 50,
-  fullName: 150,
-  headline: 100,
-  lastName: 50,
+  firstName: NAME_MAX_LENGTH,
+  fullName: NAME_MAX_LENGTH,
+  headline: 500,
+  lastName: NAME_MAX_LENGTH,
   location: 100,
-  middleName: 50,
+  middleName: NAME_MAX_LENGTH,
   notesHtml: 20_000,
 } as const;
 

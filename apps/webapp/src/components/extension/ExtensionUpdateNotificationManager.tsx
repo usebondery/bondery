@@ -64,6 +64,7 @@ export function ExtensionUpdateNotificationManager() {
               function onAck(event: MessageEvent) {
                 if (
                   event.source === window &&
+                  event.origin === window.location.origin &&
                   event.data?.type === "BONDERY_OPEN_EXTENSIONS_PAGE_ACK" &&
                   event.data?.requestId === requestId
                 ) {

@@ -4,6 +4,7 @@ import type {
   ScrapedWorkHistoryEntry,
   UpdateContactInput,
 } from "@bondery/schemas";
+import { clampContactIdentity } from "../../lib/contacts/clamp-identity.js";
 import { loadEnrichedContact } from "../../lib/contacts/enrichment.js";
 import { lockSocialHandle } from "../../lib/contacts/social-handle-lock.js";
 import { findPersonIdBySocial } from "../../lib/contacts/socials.js";
@@ -53,7 +54,7 @@ export function extensionEmptyFieldPatch(
   if (input.notes && !existing.notes) {
     patch.notes = sanitizeNotesHtml(input.notes);
   }
-  return patch;
+  return clampContactIdentity(patch);
 }
 
 export async function upsertContactFromExtension(ctx: DomainContext, input: ExtensionUpsertInput) {
@@ -122,10 +123,12 @@ export async function upsertContactFromExtension(ctx: DomainContext, input: Exte
       const created = await createContact(
         { ...ctx, db: sw.db },
         {
-          firstName: cleanPersonName(firstName) || primarySocial.handle || "Unknown",
-          ...(cleanedLastName ? { lastName: cleanedLastName } : {}),
-          ...(cleanedMiddleName ? { middleName: cleanedMiddleName } : {}),
-          ...(headline ? { headline } : {}),
+          ...clampContactIdentity({
+            firstName: cleanPersonName(firstName) || primarySocial.handle || "Unknown",
+            ...(cleanedLastName ? { lastName: cleanedLastName } : {}),
+            ...(cleanedMiddleName ? { middleName: cleanedMiddleName } : {}),
+            ...(headline ? { headline } : {}),
+          }),
           ...(location ? { location } : {}),
           ...(notes ? { notes } : {}),
           ...(primarySocial.platform === "linkedin" ? { linkedin: primarySocial.handle } : {}),

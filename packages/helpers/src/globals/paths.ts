@@ -1,16 +1,14 @@
-/** Better Auth mount path on the API host (`api.example.com/auth/*`). */
-const PATTERN_5C2F2B24_RE = /\/+$/u;
+import { stripTrailingSlashes } from "@bondery/schemas/text/trim-characters";
 
 const OAUTH_AUTHORIZATION_SERVER_WELL_KNOWN_PATH =
   "/.well-known/oauth-authorization-server" as const;
 const OPENID_CONFIGURATION_WELL_KNOWN_PATH = "/.well-known/openid-configuration" as const;
 
 function betterAuthResourcePath(resourcePath: string): string {
-  return resourcePath.startsWith("/")
-    ? resourcePath.replace(PATTERN_5C2F2B24_RE, "")
-    : `/${resourcePath}`;
+  return resourcePath.startsWith("/") ? stripTrailingSlashes(resourcePath) : `/${resourcePath}`;
 }
 
+/** Better Auth mount path on the API host (`api.example.com/auth/*`). */
 export const BETTER_AUTH_BASE_PATH = "/auth" as const;
 
 /** Path under {@link BETTER_AUTH_BASE_PATH}, e.g. `/auth/oauth2/token`. */

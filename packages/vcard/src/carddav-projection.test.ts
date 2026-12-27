@@ -2,13 +2,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { generatePerson, makePerson } from "#carddav.fixtures.js";
 import { canonicalJson, projectionEtag } from "#carddav-etag.js";
+import { joinHeadline, splitHeadline } from "#carddav-headline.js";
 import {
   changedFieldGroups,
   emptyCardExtras,
-  joinHeadline,
   projectCard,
   readFieldGroup,
-  splitHeadline,
 } from "#carddav-projection.js";
 
 const ETAG_V3_RE = /^"[A-Za-z0-9_-]{27}-3"$/u;
@@ -28,6 +27,20 @@ describe("headline", () => {
       title: "write to jane@acme.com",
     });
     assert.deepEqual(splitHeadline("  "), { org: null, title: null });
+  });
+
+  it("splits at the first separated at sign that has text after it", () => {
+    assert.deepEqual(splitHeadline("CTO @ Acme @ Home"), { org: "Acme @ Home", title: "CTO" });
+    assert.deepEqual(splitHeadline("@ @a"), { org: "a", title: "@" });
+    assert.deepEqual(splitHeadline("@Acme @"), { org: "Acme @", title: null });
+    assert.deepEqual(splitHeadline("Engineer @"), { org: null, title: "Engineer @" });
+    assert.deepEqual(splitHeadline("@"), { org: null, title: "@" });
+  });
+
+  it("splits a hostile headline in linear time", () => {
+    const start = performance.now();
+    splitHeadline(`a${" ".repeat(100_000)}b`);
+    assert.ok(performance.now() - start < 500);
   });
 
   it("joins title and organization into one headline that splits back", () => {

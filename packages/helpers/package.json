@@ -1694,6 +1694,14 @@
       "node": "./dist/text/inline-tokens.js",
       "types": "./src/text/inline-tokens.ts"
     },
+    "./text/linear-time.test": {
+      "@bondery/source": "./src/text/linear-time.test.ts",
+      "development": "./src/text/linear-time.test.ts",
+      "default": "./dist/text/linear-time.test.js",
+      "import": "./dist/text/linear-time.test.js",
+      "node": "./dist/text/linear-time.test.js",
+      "types": "./src/text/linear-time.test.ts"
+    },
     "./text/plain-text-from-html": {
       "@bondery/source": "./src/text/plain-text-from-html.ts",
       "development": "./src/text/plain-text-from-html.ts",

@@ -182,6 +182,7 @@
     "test:helpers": "pnpm --filter @bondery/helpers run test",
     "test:sample-data": "node --test \"packages/tests/sample-data/*.test.mjs\"",
     "test:mobile:sync": "pnpm --filter mobile run test:sync",
+    "test:schemas": "pnpm --filter @bondery/schemas run test",
     "test:vcard": "pnpm --filter @bondery/vcard run test",
     "test:mantine-next": "pnpm --filter @bondery/mantine-next run test",
     "test:webapp:imports": "pnpm --filter webapp run test:imports",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ContactAddressEntry } from "@bondery/schemas";
+import { CONTACT_FIELD_MAX_LENGTHS, type ContactAddressEntry } from "@bondery/schemas";
 import { type CardDavPersonInput, projectCard } from "@bondery/vcard";
 import { buildDevicePatch, DeviceCardValueError } from "./device-patch.js";
 import type { MergedFieldGroup } from "./merge.js";
@@ -61,6 +61,13 @@ describe("buildDevicePatch", () => {
   it("writes only the groups it is given", () => {
     const { patch } = patchFor(["headline"], { firstName: "Changed", headline: "CTO @ Acme" });
     assert.deepEqual(patch, { headline: "CTO @Acme" });
+  });
+
+  it("cuts a long name and headline to the limit", () => {
+    const long = "a".repeat(CONTACT_FIELD_MAX_LENGTHS.headline + 1);
+    const { patch } = patchFor(["name", "headline"], { firstName: long, headline: long });
+    assert.equal(patch.firstName?.length, CONTACT_FIELD_MAX_LENGTHS.firstName);
+    assert.equal(patch.headline?.length, CONTACT_FIELD_MAX_LENGTHS.headline);
   });
 
   it("splits a phone number into prefix and national number", () => {

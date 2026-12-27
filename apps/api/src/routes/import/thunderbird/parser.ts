@@ -3,11 +3,11 @@ import { decodeContactFileBytes, legacyCharsetForCountry } from "@bondery/helper
 import { cleanPersonName, normalizeNameCase, stripNameParentheticals } from "@bondery/helpers/name";
 import type { VCardPreparedContact } from "@bondery/schemas";
 import { parse as parseCsv } from "csv-parse/sync";
+import { clampContactIdentity } from "../../../lib/contacts/clamp-identity.js";
 import type { UploadFile } from "../../../lib/data/select-fragments.js";
 import { enrichPreparedAddresses } from "../../../lib/import/enrich-addresses.js";
 import {
   addPreparedEmail,
-  clampPreparedIdentity,
   type PreparedAddress,
   type PreparedEmail,
   type PreparedPhone,
@@ -227,7 +227,7 @@ function mapRow(row: RawThunderbirdCsvRow, defaultCountry: string | null): VCard
   );
   const hasName = firstName.length > 0 || lastName.length > 0;
 
-  return clampPreparedIdentity({
+  return clampContactIdentity({
     addresses,
     avatarUri: null,
     emails,

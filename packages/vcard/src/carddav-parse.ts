@@ -1,4 +1,5 @@
 import { createSocialUrl } from "@bondery/helpers";
+import { joinHeadline } from "#carddav-headline.js";
 import { type Claims, claim } from "#carddav-parse-claims.js";
 import { readCategories, readLanguage, readTimezone } from "#carddav-parse-locale.js";
 import type { DeviceCardPhoto } from "#carddav-parse-values.js";
@@ -19,7 +20,7 @@ import type {
   CardProfilePlatform,
   CardProjection,
 } from "#carddav-projection.js";
-import { joinHeadline, profilePlatformOfUrl, projectCard } from "#carddav-projection.js";
+import { profilePlatformOfUrl, projectCard } from "#carddav-projection.js";
 import { buildContentLine, normalizeNewlines, splitUnescaped } from "#carddav-text.js";
 import { readDateProperty } from "#contact-dates.js";
 import { APPLE_STANDARD_LABEL_RE, dateTypeFromLabel } from "#date-labels.js";

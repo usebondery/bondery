@@ -143,7 +143,7 @@
                   },
                   "firstName": {
                     "description": "Given name",
-                    "maxLength": 50,
+                    "maxLength": 200,
                     "type": "string"
                   },
                   "handle": {
@@ -155,7 +155,7 @@
                   "headline": {
                     "anyOf": [
                       {
-                        "maxLength": 100,
+                        "maxLength": 500,
                         "type": "string"
                       },
                       {
@@ -166,7 +166,7 @@
                   },
                   "lastName": {
                     "description": "Family name",
-                    "maxLength": 50,
+                    "maxLength": 200,
                     "type": "string"
                   },
                   "photoUrl": {

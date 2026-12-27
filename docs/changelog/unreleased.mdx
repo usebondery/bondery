@@ -33,8 +33,15 @@ last_updated: 2026-12-27
 ### 🔒 Security
 
 - Chrome extension, web app and contact import: a link counts as LinkedIn, Instagram or Facebook only when its host is that site. Before, a lookalike such as `notlinkedin.com` could pass.
+- Imports, CardDAV and notes: very long values made of repeated characters no longer block the server or the app. The patterns that read emails, names, headlines, mentions and URLs could take seconds on 100,000 characters. They now take about a millisecond.
+- Chrome extension and web app: messages between the page and the extension go only to the own origin, and messages from another origin are ignored.
+- API: names and headlines above the length limit are refused on every write. Before, only some forms and imports applied the limit.
 - Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
 - Contributors: Biome rejects a regular expression that matches HTML tags. Parse the document with Cheerio. The rule covers the repository, not only `scripts/check`.
+
+### 🔄 Changed
+
+- Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
 
 ### 🤖 CI
 

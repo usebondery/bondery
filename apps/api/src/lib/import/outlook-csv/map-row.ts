@@ -2,9 +2,9 @@ import { applyWebPage, looksLikeEmail, type WebPageFields } from "@bondery/helpe
 import { repairDirectoryName } from "@bondery/helpers/name";
 import type { PhoneType, VCardPreparedContact } from "@bondery/schemas";
 import { joinHeadline } from "@bondery/vcard";
+import { clampContactIdentity } from "../../contacts/clamp-identity.js";
 import {
   addPreparedEmail,
-  clampPreparedIdentity,
   type PreparedAddress,
   type PreparedEmail,
   type PreparedPhone,
@@ -203,7 +203,7 @@ function mapOutlookRow(
   applyWebPage(web, cell("Web Page"));
   applyWebPage(web, cell("Personal Web Page"));
 
-  return clampPreparedIdentity({
+  return clampContactIdentity({
     addresses: readAddresses(cell),
     avatarUri: null,
     emails: readEmails(cell),

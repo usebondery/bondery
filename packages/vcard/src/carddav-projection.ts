@@ -1,10 +1,16 @@
-import { createSocialUrl, extractUsername, SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
+import {
+  createSocialUrl,
+  extractUsername,
+  SOCIAL_PLATFORM_URL_DETAILS,
+  stripTrailingSlashes,
+} from "@bondery/helpers";
 import {
   type ImportantDateType,
   type SocialPlatform,
   YEARLESS_DATE_SENTINEL,
 } from "@bondery/schemas";
 import { stableStringify } from "#carddav-etag.js";
+import { cleanLine, splitHeadline } from "#carddav-headline.js";
 import { isRealCalendarDate } from "#contact-dates.js";
 import type { VCardProperty } from "#model.js";
 
@@ -16,14 +22,11 @@ import type { VCardProperty } from "#model.js";
 const SORT_BEFORE = -1;
 const SORT_AFTER = 1;
 
-const HEADLINE_ORG_RE = /^(?:(?<group1>.*?)\s+)?@\s*(?<group2>\S.*)$/su;
 const ISO_DATE_RE = /^(?<group1>\d{4})-(?<group2>\d{2})-(?<group3>\d{2})$/u;
 const NON_PHONE_CHARACTER_RE = /[^\d+]/gu;
 const LEADING_PLUS_RE = /^\+/u;
-const LINE_BREAK_RE = /[\r\n]+/gu;
 const HTTP_SCHEME_RE = /^https?:\/\//iu;
 const WWW_PREFIX_RE = /^www\./iu;
-const TRAILING_SLASH_RE = /\/+$/u;
 
 /** Phone type values of `people_phones.type`. The column defaults to "mobile". */
 type CardPhoneInputType = "mobile" | "home" | "work";
@@ -181,43 +184,11 @@ function emptyCardExtras(): CardExtras {
   return { namePrefix: "", nameSuffix: "", properties: [] };
 }
 
-function clean(value: string | null | undefined): string {
-  return (value ?? "").replace(LINE_BREAK_RE, " ").trim();
-}
-
 function compareText(left: string, right: string) {
   if (left === right) {
     return 0;
   }
   return left < right ? SORT_BEFORE : SORT_AFTER;
-}
-
-/**
- * Splits a headline into title and organization. "Title @ Org" and "Title @Org" give the same
- * result. Any other headline is a title.
- */
-function splitHeadline(headline: string | null): {
-  org: string | null;
-  title: string | null;
-} {
-  const text = clean(headline);
-  if (!text) {
-    return { org: null, title: null };
-  }
-  const match = HEADLINE_ORG_RE.exec(text);
-  if (!match) {
-    return { org: null, title: text };
-  }
-  const title = clean(match[1]);
-  return { org: clean(match[2]) || null, title: title || null };
-}
-
-/** Joins title and organization into the headline form "Title @Org". */
-function joinHeadline(title: string | null, org: string | null): string | null {
-  const titleText = clean(title);
-  const orgText = clean(org);
-  const joined = orgText ? `${titleText} @${orgText}`.trim() : titleText;
-  return joined || null;
 }
 
 function projectPhoneValue(prefix: string, value: string): string {
@@ -235,7 +206,7 @@ function projectPhoneValue(prefix: string, value: string): string {
 /** True when `url` is `<profile base><handle>` apart from scheme, `www.` and trailing slash. */
 function isCanonicalProfileUrl(url: string, platform: CardProfilePlatform): boolean {
   const normalize = (value: string): string =>
-    value.replace(HTTP_SCHEME_RE, "").replace(WWW_PREFIX_RE, "").replace(TRAILING_SLASH_RE, "");
+    stripTrailingSlashes(value.replace(HTTP_SCHEME_RE, "").replace(WWW_PREFIX_RE, ""));
   const handle = extractProfileHandle(platform, url);
   const base = SOCIAL_PLATFORM_URL_DETAILS[platform].profileBaseUrl;
   return normalize(url) === normalize(`${base}${handle}`);
@@ -246,7 +217,7 @@ function isCanonicalProfileUrl(url: string, platform: CardProfilePlatform): bool
  * is. Plain `extractUsername` finds the host anywhere in the text, so it cannot decide this.
  */
 function extractProfileHandle(platform: CardProfilePlatform, value: string): string {
-  const text = clean(value);
+  const text = cleanLine(value);
   const { domain } = SOCIAL_PLATFORM_URL_DETAILS[platform];
   const host = text.replace(HTTP_SCHEME_RE, "").replace(WWW_PREFIX_RE, "");
   if (HTTP_SCHEME_RE.test(text) && host.toLowerCase().startsWith(`${domain}/`)) {
@@ -305,7 +276,7 @@ function projectEmails(input: CardDavPersonInput): CardEmail[] {
       preferred: email.preferred,
       sortOrder: email.sortOrder,
       type: email.type === "work" ? ("work" as const) : ("home" as const),
-      value: clean(email.value),
+      value: cleanLine(email.value),
     }))
     .filter((email) => email.value)
     .sort((a, b) => a.sortOrder - b.sortOrder || compareText(a.value, b.value))
@@ -315,13 +286,13 @@ function projectEmails(input: CardDavPersonInput): CardEmail[] {
 function projectAddresses(input: CardDavPersonInput): CardAddress[] {
   return input.addresses
     .map((address) => ({
-      city: clean(address.city),
-      country: clean(address.country),
-      label: clean(address.label),
-      line1: clean(address.line1),
-      line2: clean(address.line2),
-      postalCode: clean(address.postalCode),
-      state: clean(address.state),
+      city: cleanLine(address.city),
+      country: cleanLine(address.country),
+      label: cleanLine(address.label),
+      line1: cleanLine(address.line1),
+      line2: cleanLine(address.line2),
+      postalCode: cleanLine(address.postalCode),
+      state: cleanLine(address.state),
       type: address.type,
     }))
     .filter(
@@ -345,7 +316,7 @@ function projectSocials(input: CardDavPersonInput): {
   const messengers: CardMessenger[] = [];
 
   for (const social of input.socials) {
-    const handle = clean(social.handle);
+    const handle = cleanLine(social.handle);
     if (!handle) {
       continue;
     }
@@ -386,7 +357,7 @@ function projectDates(input: CardDavPersonInput): {
   for (const entry of input.importantDates) {
     const date = projectDate(entry.date);
     if (date) {
-      dates.push({ date, note: clean(entry.note), type: entry.type });
+      dates.push({ date, note: cleanLine(entry.note), type: entry.type });
     }
   }
   const byDateTypeNote = (a: CardDate, b: CardDate) =>
@@ -403,7 +374,7 @@ function projectCategories(input: CardDavPersonInput): string[] {
   const seen = new Set<string>();
   const categories: string[] = [];
   for (const tag of input.tags ?? []) {
-    const label = clean(tag.label);
+    const label = cleanLine(tag.label);
     if (!label) {
       continue;
     }
@@ -427,8 +398,8 @@ function projectCategories(input: CardDavPersonInput): string[] {
  * @returns Canonical projection.
  */
 function projectCard(input: CardDavPersonInput): CardProjection {
-  const language = clean(input.language);
-  const timezone = clean(input.timezone);
+  const language = cleanLine(input.language);
+  const timezone = cleanLine(input.timezone);
   return {
     addresses: projectAddresses(input),
     ...projectDates(input),
@@ -437,9 +408,9 @@ function projectCard(input: CardDavPersonInput): CardProjection {
     headline: splitHeadline(input.headline),
     language: language || null,
     name: {
-      first: clean(input.firstName),
-      last: clean(input.lastName),
-      middle: clean(input.middleName),
+      first: cleanLine(input.firstName),
+      last: cleanLine(input.lastName),
+      middle: cleanLine(input.middleName),
     },
     phones: projectPhones(input),
     photoVersion: input.photoVersion,
@@ -515,9 +486,7 @@ export {
   changedFieldGroups,
   emptyCardExtras,
   extractProfileHandle,
-  joinHeadline,
   profilePlatformOfUrl,
   projectCard,
   readFieldGroup,
-  splitHeadline,
 };

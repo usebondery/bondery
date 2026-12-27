@@ -11,13 +11,13 @@ import {
   uploadContactAvatarFile,
 } from "../../lib/contacts/avatar-storage.js";
 import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
+import { clampContactIdentity } from "../../lib/contacts/clamp-identity.js";
 import { decodeDataUri } from "../../lib/import/decode-data-uri.js";
 import {
   assignContactsToDefaultImportGroup,
   type DefaultImportGroupKey,
   toVCardImportGroupKey,
 } from "../../lib/import/default-groups.js";
-import { clampPreparedIdentity } from "../../lib/import/prepared-contact.js";
 import {
   type FetchedImage,
   fetchImage,
@@ -369,9 +369,7 @@ export async function commitVCardImport(
   options: CommitVCardImportOptions = {},
 ): Promise<VCardImportCommitResponse> {
   // The request is client data: cut names and headline to the length the app allows, as a parse does.
-  const contacts = rawImportContacts
-    .filter((contact) => contact.isValid)
-    .map(clampPreparedIdentity);
+  const contacts = rawImportContacts.filter((contact) => contact.isValid).map(clampContactIdentity);
   const skippedCount = rawImportContacts.length - contacts.length;
   const groupKey = options.groupKey ?? toVCardImportGroupKey(options.source);
 

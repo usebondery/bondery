@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
 import { contactIdSchema } from "#contact-id/schema.js";
 import {
+  contactTextFieldSchema,
   entityAuditSchema,
   entityIdentitySchema,
   makeCollectionResponseSchema,
@@ -33,12 +34,6 @@ import type {
   UpdateContactIdentityInput,
 } from "#entities/contact/types.js";
 import { importantDateSchema } from "#entities/important-date/schema.js";
-
-const trimmedNameField = (max: number, label: string) =>
-  z
-    .string()
-    .trim()
-    .max(max, { error: `${label} must be at most ${max} characters` });
 
 export const relationshipTypeSchema = z
   .enum([
@@ -196,9 +191,12 @@ export const contactWritableFieldsSchema = z.object({
     .optional()
     .describe("Email addresses. Replaces the full set when present."),
   facebook: z.string().nullable().optional().describe("Facebook profile URL or handle"),
-  firstName: z.string().optional().describe("Given name"),
+  firstName: contactTextFieldSchema("firstName", "First name").optional().describe("Given name"),
   gisPoint: z.unknown().nullable().optional().describe("PostGIS point for map placement"),
-  headline: z.string().nullable().optional().describe("Short role or description line"),
+  headline: contactTextFieldSchema("headline", "Headline")
+    .nullable()
+    .optional()
+    .describe("Short role or description line"),
   instagram: z.string().nullable().optional().describe("Instagram profile URL or handle"),
   keepFrequencyDays: z
     .number()
@@ -209,12 +207,18 @@ export const contactWritableFieldsSchema = z.object({
   lastInteraction: nullableDateTimeSchema
     .optional()
     .describe("Timestamp of the most recent interaction. Null means no interaction is known."),
-  lastName: z.string().nullable().optional().describe("Family name"),
+  lastName: contactTextFieldSchema("lastName", "Last name")
+    .nullable()
+    .optional()
+    .describe("Family name"),
   latitude: z.number().nullable().optional().describe("Latitude in decimal degrees"),
   linkedin: z.string().nullable().optional().describe("LinkedIn profile URL"),
   location: z.string().nullable().optional().describe("Free-text location"),
   longitude: z.number().nullable().optional().describe("Longitude in decimal degrees"),
-  middleName: z.string().nullable().optional().describe("Middle name"),
+  middleName: contactTextFieldSchema("middleName", "Middle name")
+    .nullable()
+    .optional()
+    .describe("Middle name"),
   notes: z
     .string()
     .max(CONTACT_FIELD_MAX_LENGTHS.notesHtml, {
@@ -235,7 +239,9 @@ export const contactWritableFieldsSchema = z.object({
 }) satisfies z.ZodType<ContactWritableFields>;
 
 export const createContactApiInputSchema = contactWritableFieldsSchema.extend({
-  firstName: z.string().trim().min(1, { error: "First name is required" }).describe("Given name"),
+  firstName: contactTextFieldSchema("firstName", "First name")
+    .min(1, { error: "First name is required" })
+    .describe("Given name"),
 }) satisfies z.ZodType<CreateContactInput>;
 
 /** POST /api/contacts body (optional client-supplied id). */
@@ -248,32 +254,16 @@ export const createContactBodySchema = createContactApiInputSchema.extend({
 /** PATCH /api/contacts/:id — identity fields edited from mobile identity sheet. */
 export const updateContactIdentitySchema = z
   .object({
-    firstName: trimmedNameField(CONTACT_FIELD_MAX_LENGTHS.firstName, "First name")
+    firstName: contactTextFieldSchema("firstName", "First name")
       .min(1, {
         error: "First name is required",
       })
       .describe("Given name"),
-    headline: z
-      .string()
-      .trim()
-      .max(CONTACT_FIELD_MAX_LENGTHS.headline, {
-        error: `Headline must be at most ${CONTACT_FIELD_MAX_LENGTHS.headline} characters`,
-      })
-      .describe("Short role or description line"),
-    lastName: z
-      .string()
-      .trim()
-      .max(CONTACT_FIELD_MAX_LENGTHS.lastName, {
-        error: `Last name must be at most ${CONTACT_FIELD_MAX_LENGTHS.lastName} characters`,
-      })
-      .describe("Family name"),
-    middleName: z
-      .string()
-      .trim()
-      .max(CONTACT_FIELD_MAX_LENGTHS.middleName, {
-        error: `Middle name must be at most ${CONTACT_FIELD_MAX_LENGTHS.middleName} characters`,
-      })
-      .describe("Middle name"),
+    headline: contactTextFieldSchema("headline", "Headline").describe(
+      "Short role or description line",
+    ),
+    lastName: contactTextFieldSchema("lastName", "Last name").describe("Family name"),
+    middleName: contactTextFieldSchema("middleName", "Middle name").describe("Middle name"),
   })
   .transform(({ firstName, middleName, lastName, headline }) => ({
     firstName,
@@ -284,13 +274,8 @@ export const updateContactIdentitySchema = z
 
 /** POST /api/contacts — minimal create from mobile FAB sheet. */
 export const createContactInputSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
+  fullName: contactTextFieldSchema("fullName", "Name")
     .min(1, { error: "Name is required" })
-    .max(CONTACT_FIELD_MAX_LENGTHS.fullName, {
-      error: `Name must be at most ${CONTACT_FIELD_MAX_LENGTHS.fullName} characters`,
-    })
     .describe("Full name. The API splits this into given, middle, and family names."),
 }) satisfies z.ZodType<CreateContactFromFullNameInput>;
 

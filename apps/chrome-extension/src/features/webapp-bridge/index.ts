@@ -18,7 +18,7 @@ export function installWebappBridge(): void {
   const targetOrigin = window.location.origin;
 
   window.addEventListener("message", async (event: MessageEvent) => {
-    if (event.source !== window) {
+    if (event.source !== window || event.origin !== targetOrigin) {
       return;
     }
 

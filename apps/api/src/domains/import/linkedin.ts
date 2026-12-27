@@ -1,6 +1,7 @@
 import type { LinkedInImportCommitResponse } from "@bondery/schemas";
 import type { BridgeRunIngestContext } from "../../lib/bridge/run-context.js";
 import { canonicalHandleForPlatform } from "../../lib/contacts/canonical-handle.js";
+import { clampContactIdentity } from "../../lib/contacts/clamp-identity.js";
 import { lockSocialHandles } from "../../lib/contacts/social-handle-lock.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
@@ -101,6 +102,16 @@ type LinkedInImportContact = {
   connectedAt?: string | null;
 };
 
+/** The name and headline columns that an import row writes, for a new and for a known person. */
+function toPersonIdentity(contact: LinkedInImportContact) {
+  return clampContactIdentity({
+    firstName: contact.firstName,
+    headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
+    lastName: contact.lastName,
+    middleName: contact.middleName,
+  });
+}
+
 const LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS = 120_000;
 
 /**
@@ -119,12 +130,7 @@ async function fillKnownPeople(
         return [];
       }
       const write = await onlyEmptyFields(sw, personId, {
-        fields: {
-          firstName: contact.firstName,
-          headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-          lastName: contact.lastName,
-          middleName: contact.middleName,
-        },
+        fields: toPersonIdentity(contact),
         gisPointEwkt: undefined,
       });
       if (!write) {
@@ -189,10 +195,7 @@ async function writeLinkedInImport(
   if (toInsert.length > 0) {
     const insertedPeople = await db.people.createManyAndReturn({
       data: toInsert.map((contact) => ({
-        firstName: contact.firstName,
-        headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-        lastName: contact.lastName,
-        middleName: contact.middleName,
+        ...toPersonIdentity(contact),
         myself: false,
         userId,
       })),
@@ -227,12 +230,7 @@ async function writeLinkedInImport(
 
         return [
           db.people.updateMany({
-            data: {
-              firstName: contact.firstName,
-              headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-              lastName: contact.lastName,
-              middleName: contact.middleName,
-            },
+            data: toPersonIdentity(contact),
             where: { id: personId, userId },
           }),
         ];

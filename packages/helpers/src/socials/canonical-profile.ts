@@ -1,3 +1,5 @@
+import { stripTrailingSlashes } from "@bondery/schemas/text/trim-characters";
+
 const HTTP_PROTOCOL_RE = /^https?:\/\//iu;
 const LINKEDIN_HOST_RE = /(?:^|\.)linkedin\.com$/iu;
 const INSTAGRAM_HOST_RE = /(?:^|\.)instagram\.com$/iu;
@@ -33,15 +35,6 @@ function parseUrlLike(value: string): URL | null {
   } catch {
     return null;
   }
-}
-
-/** A loop, because `/\/+$/` takes quadratic time on a long run of slashes inside the value. */
-function stripTrailingSlashes(value: string): string {
-  let end = value.length;
-  while (end > 0 && value[end - 1] === "/") {
-    end -= 1;
-  }
-  return value.slice(0, end);
 }
 
 function stripLeadingAt(value: string): string {

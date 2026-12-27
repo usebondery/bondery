@@ -52,6 +52,14 @@
       "node": "./dist/carddav-etag.js",
       "types": "./src/carddav-etag.ts"
     },
+    "./carddav-headline": {
+      "@bondery/source": "./src/carddav-headline.ts",
+      "development": "./src/carddav-headline.ts",
+      "default": "./dist/carddav-headline.js",
+      "import": "./dist/carddav-headline.js",
+      "node": "./dist/carddav-headline.js",
+      "types": "./src/carddav-headline.ts"
+    },
     "./carddav-parse": {
       "@bondery/source": "./src/carddav-parse.ts",
       "development": "./src/carddav-parse.ts",

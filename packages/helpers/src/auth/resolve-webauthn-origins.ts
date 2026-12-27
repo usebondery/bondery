@@ -1,5 +1,6 @@
+import { stripTrailingSlashes } from "@bondery/schemas/text/trim-characters";
+
 const PATTERN_5E5B302D3941_RE = /^[0-9A-F]+$/u;
-const PATTERN_5C2F2B24_RE = /\/+$/u;
 const PATTERN_5E5C647B312C_RE = /^\d{1,3}(?<group1>\.\d{1,3}){3}$/u;
 
 const SHA256_HEX_LENGTH = 64;
@@ -40,14 +41,10 @@ function parseHttpsOrHttpOrigin(value: string | undefined): string | null {
     if (!parsed.hostname) {
       return null;
     }
-    return `${parsed.protocol}//${parsed.host}`.replace(PATTERN_5C2F2B24_RE, "");
+    return `${parsed.protocol}//${parsed.host}`;
   } catch {
     return null;
   }
-}
-
-function stripTrailingSlash(value: string): string {
-  return value.replace(PATTERN_5C2F2B24_RE, "");
 }
 
 function isIpHostname(hostname: string): boolean {
@@ -72,7 +69,7 @@ export type ResolveWebAuthnAllowedOriginsInput = {
  */
 export function resolveWebAuthnAllowedOrigins(input: ResolveWebAuthnAllowedOriginsInput): string[] {
   const origins = new Set<string>();
-  const webappOrigin = stripTrailingSlash(input.webappOrigin);
+  const webappOrigin = stripTrailingSlashes(input.webappOrigin);
   if (webappOrigin) {
     origins.add(webappOrigin);
   }
