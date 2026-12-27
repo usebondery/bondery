@@ -2,7 +2,7 @@
  * Trims by scanning from the edges, so the time grows with the length of the text. A regular
  * expression such as `/\/+$/` starts again at every slash, and its time grows with the square.
  *
- * This lives in the schemas package because it is the lowest one: `@bondery/helpers` depends on it.
+ * This lives in the schemas package because it is the lowest one: the helpers package depends on it.
  */
 
 /** Removes every leading character that is in `characters`. */
