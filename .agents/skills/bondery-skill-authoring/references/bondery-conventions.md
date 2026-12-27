@@ -49,6 +49,7 @@ Do not duplicate content across skills — link and keep a single source of trut
 | Security, auth, tenant isolation                                           | `bondery-security`                   |
 | Legal disclosure, subprocessors, policy claims                             | `bondery-legal`                      |
 | Product changelog, commit prefixes, release notes                          | `bondery-changelog`                  |
+| Pull request title, body, squash commit message                            | `bondery-pull-requests`              |
 | Public roadmap, Plane ROADMAP project                                      | `bondery-roadmap`                    |
 | Internal MAIN board, cycles, sanity checks                                 | `bondery-pm`                         |
 | Release operator runbook (deploy, tags, pins, gates)                       | `bondery-release`                    |
