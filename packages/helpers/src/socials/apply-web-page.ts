@@ -1,3 +1,5 @@
+import { SOCIAL_PLATFORM_URL_DETAILS } from "#globals/social-platform-urls.js";
+import { isUrlOnDomain } from "#security/host-match.js";
 import { normalizeWebsiteUrl } from "#socials/normalize-website-url.js";
 import { extractUsername, socialPlatforms } from "#socials/socials-helpers.js";
 
@@ -26,7 +28,8 @@ export function applyWebPage(fields: WebPageFields, url: string): void {
 
   for (const platform of SOCIAL_WEB_PLATFORMS) {
     const platformConfig = socialPlatforms[platform];
-    if (!platformConfig?.urlPattern.test(trimmedUrl)) {
+    const { domain } = SOCIAL_PLATFORM_URL_DETAILS[platform];
+    if (!(isUrlOnDomain(trimmedUrl, domain) && platformConfig?.urlPattern.test(trimmedUrl))) {
       continue;
     }
     if (fields[platform] === null) {

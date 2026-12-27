@@ -26,7 +26,7 @@ Before proposing anything, deeply understand:
 
 - What is the user ultimately trying to achieve? (Jobs to be Done)
 - What is painful or broken about the current experience?
-- Who is the user — their technical level, context, mental model?
+- Who is the user — their technical level, context, mental model? Pick the matching persona from the `bondery-personas` skill (`.agents/skills/bondery-personas/SKILL.md`), and check the flow against what it cares about and when it leaves
 
 Use `read` and `search` tools to explore the existing codebase and understand the current UI, components, and patterns already in use.
 

@@ -1,6 +1,6 @@
 {
   "name": "@bondery/bridge",
-  "version": "1.12.1",
+  "version": "1.12.2-rc.1",
   "private": true,
   "type": "module",
   "description": "Bondery Bridge desktop app",

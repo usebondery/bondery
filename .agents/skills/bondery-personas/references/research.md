@@ -1,0 +1,34 @@
+# Research behind the rules
+
+What studies say about LLMs that act as users, and the rule that each one gives us. Read on 2026-12-26. The **Read** column says how much of each source was read.
+
+## The short version
+
+An LLM with a grounded persona can rank options in a useful way. It cannot tell you how many people will like something. It is too patient, too direct, and too kind. So give it real evidence, limit what it sees, let it leave, and test the important results with people.
+
+## Findings and rules
+
+| Source                                                                                                            | Finding                                                                                                                                                                                     | Our rule                                                                                           | Read                    |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------- |
+| [Colgate-Palmolive and PyMC Labs, 2025](https://arxiv.org/abs/2510.08338). 57 product surveys, about 9,300 people | A direct request for a 1 to 5 rating gave unrealistic answers, mostly 3. A free-text answer, matched to reference statements afterwards, reached about 90% of human test-retest reliability | Reaction first, score second, with fixed statements                                                | Most of the paper       |
+| Same study                                                                                                        | Without the persona's attributes, the model rated products more positively and its product ranking became much worse                                                                        | Name one specific persona. Never ask as "a user"                                                   | Most of the paper       |
+| [Park et al., 2024, revised 2026](https://arxiv.org/abs/2411.10109). 1,000-person study                           | Simulations from interviews matched people's survey answers better than simulations from demographics: 69% against 60%. People matched their own answers 80% of the time after two weeks    | Ground a persona in what people said, not in age or job title                                      | Abstract                |
+| [Li et al., 2025](https://arxiv.org/abs/2503.16527). About one million personas                                   | More LLM-written persona detail made the results more biased. The text also became more positive, and life problems disappeared                                                             | No invented biography. Keep files short. Put guesses under `Assumed`                               | First half of the paper |
+| [Zhou et al., 2026](https://arxiv.org/abs/2603.11245). 451 people, 31 simulators                                  | Simulated users were too cooperative and too uniform, and gave more positive feedback than people. Stronger models were not always better simulators                                        | Ignore praise. Do not trust a run more because the model is new                                    | Abstract                |
+| [Chen, 2026](https://arxiv.org/abs/2606.20708). 2,790 sales conversations                                         | Simulated non-buyers stayed in the conversation when real ones left. The instruction "you may leave" did not repair this                                                                    | Concrete **Leaves when** triggers, checked at each step, in place of a general permission to leave | Abstract                |
+| [AgentA/B, 2025](https://arxiv.org/abs/2504.09723). 1,000 agents on Amazon                                        | Agents used about 6 actions per session, and people used about 16. Agents went directly to the goal                                                                                         | A path that works for the agent is not proof. Look for wrong turns                                 | About half of the paper |
+| [UXAgent, 2025](https://arxiv.org/abs/2504.09407). 16 UX researchers                                              | Simulated sessions helped researchers to improve a study before the real one. The paper did not compare the agents with real people                                                         | Use a run to prepare for real users, not to replace them                                           | About half of the paper |
+| [SimulatorArena, 2025](https://arxiv.org/abs/2510.05444). 909 conversations                                       | A user profile with background and message style brought simulators closer to human judgment                                                                                                | Each persona has **Knows and does not know**, and a line in their voice                            | Abstract                |
+| [Zheng et al., 2024](https://arxiv.org/abs/2311.10054). 162 roles, 2,410 questions                                | A persona in the prompt did not improve factual accuracy                                                                                                                                    | Check technical facts in your own role                                                             | Abstract                |
+| [Nielsen Norman Group, 2024](https://www.nngroup.com/articles/synthetic-users/)                                   | Synthetic users liked every idea and cared about everything. They helped with hypotheses, not with decisions                                                                                | Rank the cares. Treat output as a hypothesis                                                       | Full article            |
+
+## Limits of this evidence
+
+- The Colgate study covers personal-care products and purchase intent in one country. Bondery uses its method, not its accuracy figure.
+- That study also found that synthetic consumers rated weak products lower than people did. "Too positive" is a common error, not a law.
+- Most of these studies test shopping, surveys, or chat. None test self-hosting or open-source contribution.
+- No study tested this skill. Its rules are our own reading of the results.
+
+## Keep it honest
+
+The best improvement is more real evidence. When an issue, an email, or a user call contradicts a persona, change the persona. Move the claim from `Assumed` to `Reported`, and add the link.

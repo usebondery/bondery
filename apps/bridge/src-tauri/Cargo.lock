@@ -362,7 +362,7 @@ dependencies = [
 
 [[package]]
 name = "bondery-bridge"
-version = "1.12.1"
+version = "1.12.2"
 dependencies = [
  "bridge-core",
  "jiff",
@@ -391,7 +391,7 @@ checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
 
 [[package]]
 name = "bridge-core"
-version = "1.12.1"
+version = "1.12.2"
 dependencies = [
  "base64 0.22.1",
  "bytes",

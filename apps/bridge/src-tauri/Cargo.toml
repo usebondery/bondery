@@ -5,7 +5,7 @@ resolver = "2"
 # The product version. `pnpm run sync-version` writes it, and tauri.conf.json has no version so
 # that Tauri reads this one. Windows packages cannot start with 0.
 [workspace.package]
-version = "1.12.1"
+version = "1.12.2"
 
 # Strict lints for every crate in this workspace, the Rust side of the repo's
 # strict Biome setup. `cargo clippy -- -D warnings` turns every warn into an error.

@@ -1,3 +1,4 @@
+import { isUrlOnDomain } from "#security/host-match.js";
 import { normalizeWebsiteUrl } from "#socials/normalize-website-url.js";
 import {
   type ContactSocialFieldCommitAction,
@@ -7,11 +8,6 @@ import {
   resolveContactSocialFieldCommit,
 } from "#socials/socials-helpers.js";
 
-const INSTAGRAM_COM_INSTAGR_AM_RE = /instagram\.com|instagr\.am/iu;
-const FACEBOOK_COM_FB_COM_FACEBOOK_COM_RE = /facebook\.com|fb\.com|m\.facebook\.com/iu;
-const LINKEDIN_COM_RE = /linkedin\.com/iu;
-const WA_ME_API_WHATSAPP_COM_RE = /wa\.me|api\.whatsapp\.com/iu;
-const SIGNAL_ME_RE = /signal\.me/iu;
 const HTTPS_RE = /^https?:\/\//iu;
 
 type SocialInputRerouteReason = "wrong_platform" | "looks_like_phone" | "looks_like_website";
@@ -43,23 +39,23 @@ function detectPlatformFromUrl(
     return null;
   }
 
-  if (INSTAGRAM_COM_INSTAGR_AM_RE.test(trimmed)) {
+  if (isUrlOnDomain(trimmed, "instagram.com", "instagr.am")) {
     return "instagram";
   }
 
-  if (FACEBOOK_COM_FB_COM_FACEBOOK_COM_RE.test(trimmed)) {
+  if (isUrlOnDomain(trimmed, "facebook.com", "fb.com")) {
     return "facebook";
   }
 
-  if (LINKEDIN_COM_RE.test(trimmed)) {
+  if (isUrlOnDomain(trimmed, "linkedin.com")) {
     return "linkedin";
   }
 
-  if (WA_ME_API_WHATSAPP_COM_RE.test(trimmed)) {
+  if (isUrlOnDomain(trimmed, "wa.me", "api.whatsapp.com")) {
     return "whatsapp";
   }
 
-  if (SIGNAL_ME_RE.test(trimmed)) {
+  if (isUrlOnDomain(trimmed, "signal.me")) {
     return "signal";
   }
 

@@ -60,6 +60,7 @@ Do not duplicate content across skills — link and keep a single source of trut
 | GitHub bugs and feature requests, issue forms, release follow-up on issues | `bondery-github-issues`              |
 | Chrome extension runtime, WXT/MV3, CWS listing graphics                    | `bondery-chrome-extension`           |
 | LLM plugin packages, Claude directory, OpenAI plugin ZIP                   | `bondery-llm-plugins`                |
+| Personas, persona walkthroughs, simulated users                            | `bondery-personas`                   |
 
 ## Agent configuration
 
