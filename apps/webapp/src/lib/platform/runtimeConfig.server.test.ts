@@ -11,6 +11,7 @@ import {
   WEBAPP_INTERNAL_API_URL_ENV,
   WEBAPP_RUNTIME_BUILD_PLACEHOLDERS,
   WEBAPP_RUNTIME_ENV,
+  WEBAPP_SECRET_ENV,
 } from "./runtimeConfig.env.js";
 import {
   buildWebappRuntimeConfigFromEnv,
@@ -73,10 +74,34 @@ describe("webapp runtime config", () => {
     process.env[WEBAPP_RUNTIME_ENV.webappUrl] = "https://app.example.com";
     process.env[WEBAPP_RUNTIME_ENV.websiteUrl] = "https://example.com";
 
+    for (const name of WEBAPP_SECRET_ENV) {
+      process.env[name] = "a".repeat(32);
+    }
+
     assert.deepEqual(validateWebappRuntimeConfigAtStartup().features, []);
 
     process.env = previous;
   });
+
+  for (const shortName of WEBAPP_SECRET_ENV) {
+    it(`refuses to start when ${shortName} is too short`, () => {
+      const previous = { ...process.env };
+
+      process.env[WEBAPP_RUNTIME_ENV.apiUrl] = "https://api.example.com";
+      process.env[WEBAPP_RUNTIME_ENV.webappUrl] = "https://app.example.com";
+      process.env[WEBAPP_RUNTIME_ENV.websiteUrl] = "https://example.com";
+      for (const name of WEBAPP_SECRET_ENV) {
+        process.env[name] = "a".repeat(name === shortName ? 31 : 32);
+      }
+
+      assert.throws(
+        () => validateWebappRuntimeConfigAtStartup(),
+        (error: Error) => error.message.startsWith(`${shortName} must have at least 32`),
+      );
+
+      process.env = previous;
+    });
+  }
 });
 
 describe("resolveServerApiBaseUrl", () => {

@@ -4,6 +4,7 @@
  */
 
 import {
+  assertSecretLength,
   checkEnvVariables,
   getRequiredVarsForTarget,
   readEnvCheckSource,
@@ -41,7 +42,8 @@ export function getApiStartupRequiredEnvVars(
 }
 
 /**
- * Fails the boot, loudly, when a required variable is missing.
+ * Fails the boot, loudly, when a required variable is missing or the webapp's OAuth client
+ * secret is too short.
  *
  * @param appPath - The API app directory, which holds the local env file for this environment.
  */
@@ -54,4 +56,8 @@ export function assertRequiredEnvAtStartup(appPath: string): void {
     environment,
     requiredVars: [...getApiStartupRequiredEnvVars(env, environment)],
   });
+  assertSecretLength(
+    "BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET",
+    env["BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET"],
+  );
 }

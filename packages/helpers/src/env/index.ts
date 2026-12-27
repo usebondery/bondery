@@ -59,3 +59,4 @@ export {
   TURBO_SYSTEM_PASSTHROUGH,
 } from "#env/manifest.js";
 export { assertDistinctFirstPartyOAuthClientIds } from "#env/oauth-client-ids.js";
+export { assertSecretLength, MIN_SECRET_LENGTH } from "#env/secret-length.js";

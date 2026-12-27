@@ -15,7 +15,11 @@ import {
   FEATURE_REGISTRY,
   getRequiredEnvKeysForEnabledFeatures,
 } from "@bondery/helpers/features";
-import { getApiStartupRequiredEnvVars } from "../lib/platform/required-env.js";
+import { provisionWebappClient } from "../lib/bootstrap/provision-oauth-clients.js";
+import {
+  assertRequiredEnvAtStartup,
+  getApiStartupRequiredEnvVars,
+} from "../lib/platform/required-env.js";
 
 const BILLING_FLAG = "BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED";
 
@@ -23,6 +27,9 @@ const BILLING_FLAG = "BONDERY_PUBLIC_BILLING_UPGRADES_ENABLED";
 const NO_ENV_FILE_PATH = "/bondery-startup-required-env-test";
 
 const STRIPE_KEYS = FEATURE_REGISTRY.billing.requires;
+
+const OAUTH_SECRET = "BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET";
+const SHORT_OAUTH_SECRET_RE = /BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET must have at least 32/u;
 
 const MISSING_SECRET_KEY_RE = /BONDERY_PRIVATE_STRIPE_SECRET_KEY/u;
 
@@ -137,5 +144,45 @@ describe("the startup validator, against that list", () => {
     }
 
     assert.doesNotThrow(() => validate(env));
+  });
+});
+
+describe("the length of the webapp OAuth client secret", () => {
+  /** Runs the whole startup check with every required variable set and the given secret. */
+  function boot(secret: string): void {
+    const previous = process.env;
+    const required = getApiStartupRequiredEnvVars({}, "production");
+    process.env = {
+      ...Object.fromEntries(required.map((key) => [key, "set"])),
+      NODE_ENV: "production",
+      [OAUTH_SECRET]: secret,
+    };
+    try {
+      assertRequiredEnvAtStartup(NO_ENV_FILE_PATH);
+    } finally {
+      process.env = previous;
+    }
+  }
+
+  it("stops the boot when the secret is one character short", () => {
+    assert.throws(() => boot("a".repeat(31)), SHORT_OAUTH_SECRET_RE);
+  });
+
+  it("stops provisioning before it stores the hash of a short secret", async () => {
+    const previous = process.env;
+    process.env = {
+      ...previous,
+      BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID: "webapp-client",
+      [OAUTH_SECRET]: "a".repeat(31),
+    };
+    try {
+      await assert.rejects(provisionWebappClient("https://api.example.com"), SHORT_OAUTH_SECRET_RE);
+    } finally {
+      process.env = previous;
+    }
+  });
+
+  it("boots when the secret has the minimum length", () => {
+    assert.doesNotThrow(() => boot("a".repeat(32)));
   });
 });

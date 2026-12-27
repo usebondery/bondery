@@ -878,6 +878,22 @@
       "node": "./dist/env/oauth-client-ids.test.js",
       "types": "./src/env/oauth-client-ids.test.ts"
     },
+    "./env/secret-length": {
+      "@bondery/source": "./src/env/secret-length.ts",
+      "development": "./src/env/secret-length.ts",
+      "default": "./dist/env/secret-length.js",
+      "import": "./dist/env/secret-length.js",
+      "node": "./dist/env/secret-length.js",
+      "types": "./src/env/secret-length.ts"
+    },
+    "./env/secret-length.test": {
+      "@bondery/source": "./src/env/secret-length.test.ts",
+      "development": "./src/env/secret-length.test.ts",
+      "default": "./dist/env/secret-length.test.js",
+      "import": "./dist/env/secret-length.test.js",
+      "node": "./dist/env/secret-length.test.js",
+      "types": "./src/env/secret-length.test.ts"
+    },
     "./features/analytics": {
       "@bondery/source": "./src/features/analytics.ts",
       "development": "./src/features/analytics.ts",

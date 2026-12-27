@@ -28,9 +28,11 @@ Each var has `secret: boolean`, `requiredIn`, `targets`, and `exampleValue`.
 2. Commit — pre-commit regenerates examples when `manifest.ts` is staged
 3. Document in `docs/deploy/secrets.mdx` if rotation-relevant
 
-**API boot:** `assertRequiredEnvAtStartup()` via `checkEnvVariables` + manifest (`apps/api/src/index.ts`).
+**API boot:** `assertRequiredEnvAtStartup()` via `checkEnvVariables` + manifest (`apps/api/src/main.ts`). It also rejects a webapp OAuth client secret shorter than 32 characters.
 
-**Webapp boot:** `runtimeConfig.server.ts` — rejects build placeholders and localhost URLs in production.
+**Webapp boot:** `runtimeConfig.server.ts` — rejects build placeholders and localhost URLs in production, and an OAuth client secret or session secret shorter than 32 characters in every environment.
+
+**Secret length:** use `assertSecretLength()` from `@bondery/helpers/env/secret-length` for a secret that an operator creates. Call it at startup, and before the first use when another process reads the secret earlier (`release-migrate` hashes the OAuth client secret before the API starts).
 
 **Rotation runbooks:** `docs/deploy/secrets.mdx`.
 

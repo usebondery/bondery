@@ -17,6 +17,12 @@ export const WEBAPP_RUNTIME_REQUIRED_ENV = [
   WEBAPP_RUNTIME_ENV.websiteUrl,
 ] as const;
 
+/** Server-only secrets that must be long enough before the webapp starts. Never exposed in runtime-config.json. */
+export const WEBAPP_SECRET_ENV = [
+  "BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET",
+  "BONDERY_PRIVATE_WEBAPP_SESSION_SECRET",
+] as const;
+
 /** Values baked into the Docker image for build-time static generation only. */
 export const WEBAPP_RUNTIME_BUILD_PLACEHOLDERS = {
   apiUrl: "https://api.example.com",

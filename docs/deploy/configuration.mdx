@@ -2,7 +2,7 @@
 title: Configuration
 description: Set the BONDERY_* variables that the stack reads. Copy the generated env example, fill in the core secrets, then review each optional service.
 icon: AdjustmentsHorizontal
-last_updated: 2026-12-10
+last_updated: 2026-12-27
 ---
 
 ## Core secrets
@@ -14,7 +14,6 @@ Operators configure the stack with **`BONDERY_*`** names. Copy [`deploy/bondery/
 | `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` | Better Auth versioned signing secrets (`version:secret`, highest version first) |
 | `BONDERY_PRIVATE_POSTGRES_PASSWORD` | Postgres password (compose `db` service) |
 | `BONDERY_INFRA_POSTGRES_HOST_PORT` | Optional. Host loopback port for Compose Postgres (`127.0.0.1`). Default `5432`. A second stack on the same VPS must use another port (beta: `5433`). |
-| `BONDERY_PRIVATE_API_KEY_PEPPER` | API key hashing pepper |
 
 ### Redis
 
@@ -167,7 +166,7 @@ Auth runs on the API (`/auth/*`). The API is its own OAuth issuer (`baseURL` = `
 
    `https://<BONDERY_INFRA_API_DOMAIN>/auth/callback/github` (or `/linkedin`)
 
-3. Generate and set values for `BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID`, `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET`, `BONDERY_PUBLIC_OAUTH_CLIENT_ID` (extension), and `BONDERY_PRIVATE_WEBAPP_SESSION_SECRET` (≥32 chars) — e.g. `openssl rand -hex 32`. These are arbitrary values you choose, not issued by anything.
+3. Generate and set values for `BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID`, `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET`, `BONDERY_PUBLIC_OAUTH_CLIENT_ID` (extension), and `BONDERY_PRIVATE_WEBAPP_SESSION_SECRET` — e.g. `openssl rand -hex 32`. These are arbitrary values you choose, not issued by anything. Both secrets must have at least 32 characters. The API and the webapp do not start with a shorter value.
 4. Set `BONDERY_INFRA_CHROME_EXTENSION_ID` so the API allows the extension redirect URI.
 
    OAuth clients are upserted automatically when `api` `pre_start` runs `release-migrate` (right after `prisma migrate deploy`). There is no separate registration step or session cookie required.

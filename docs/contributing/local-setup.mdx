@@ -2,7 +2,7 @@
 title: "Local development setup"
 description: Run the whole stack locally, from Postgres and Redis to the API and the apps. Follow the dependency order, then open a Portless HTTPS URL to test.
 icon: Terminal
-last_updated: 2026-11-17
+last_updated: 2026-12-27
 ---
 
 Follow the dependency chain: **Postgres → Redis → Mailpit → (optional) SeaweedFS → API → apps**. Each service reads from the one before it, so start them in that order.
@@ -191,7 +191,7 @@ An older setup used `http://127.0.0.1:8333` for the API. Run `pnpm run setup:dev
 
 Prefer root `.env.local` + `pnpm run env` (see [Environment configuration](environment.mdx)). That writes `apps/api/.env.development.local`.
 
-Required secrets include `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` (format `1:<secret>`, each secret ≥32 characters) and `BONDERY_PRIVATE_API_KEY_PEPPER` — see [API keys](#api-keys-long-lived-integration-tokens) below.
+Required secrets include `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` (format `1:<secret>`, each secret ≥32 characters) and `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET` (≥32 characters). The API does not start with a shorter value.
 
 For mobile sync, set CORS for Expo web if needed:
 
@@ -270,13 +270,7 @@ If SMTP host is not loopback (`127.0.0.1` / `localhost`), the development API **
 
 #### API keys (long-lived integration tokens)
 
-| Variable | Purpose |
-|---|---|
-| `BONDERY_PRIVATE_API_KEY_PEPPER` | Server secret mixed into API key hashes before storage. Use a random value **at least 32 characters** (e.g. `openssl rand -hex 32`). |
-
-Validated API keys resolve directly to a `userId` in application code — no JWT minting step. See [API authentication](../api/authentication.mdx).
-
-Keep `BONDERY_PRIVATE_API_KEY_PEPPER` stable. If you change it after creating keys, existing keys stop working — create new keys after rotating the pepper.
+API keys need no environment variable. Validated API keys resolve directly to a `userId` in application code — no JWT minting step. See [API authentication](../api/authentication.mdx).
 
 ### Start
 

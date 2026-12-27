@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { prisma } from "@bondery/db";
 import { assertDistinctFirstPartyOAuthClientIds } from "@bondery/helpers/env/oauth-client-ids";
+import { assertSecretLength } from "@bondery/helpers/env/secret-length";
 import { generateId } from "@bondery/helpers/ids";
 import {
   MCP_OAUTH_SCOPES,
@@ -83,6 +84,8 @@ export async function provisionWebappClient(resourceId: string | readonly string
       "BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID and BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET must both be set",
     );
   }
+
+  assertSecretLength("BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET", clientSecret);
 
   const redirectUris = resolveWebappRedirectUris();
   const hashedSecret = hashOAuthClientSecret(clientSecret);
