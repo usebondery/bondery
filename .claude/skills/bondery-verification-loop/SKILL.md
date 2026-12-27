@@ -31,6 +31,7 @@ Packages resolve to `dist` for types and for Node scripts. After you change `pac
 - Deep security review — use `bondery-security`
 - Legal/subprocessor reconciliation — use `bondery-legal`
 - Post-push CI triage — use Cursor `babysit` skill
+- Pull request title and body — use `bondery-pull-requests`
 - Dependency upgrade matrices — use `.agents/workflows/chores/UPGRADE-PACKAGES.md`
 
 ## Non-negotiables

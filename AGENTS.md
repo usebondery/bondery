@@ -35,6 +35,10 @@ Never answer a browser-support question from memory. Run `pnpm exec caniuse <fea
 
 Commit your own finished changes before you report, on a branch that is not `main` or `master`. Leave files that the user or another agent changed. Then push that branch without asking. Never push `main` or `master` without asking first. Report a failed push; do not retry it silently.
 
+## Pull requests: use the skill
+
+Before you open or edit a pull request, read `.agents/skills/bondery-pull-requests/SKILL.md` and complete `.github/PULL_REQUEST_TEMPLATE.md`. `gh pr create` does not apply the template to a body you pass. The title is `type(scope): outcome` with a changelog type, for example `fix(webapp): stop crash when checkout has no user`.
+
 ## Translations: use DeepL
 
 Translate UI strings with the DeepL API, never from memory: `pnpm run i18n:translate -- --file <catalog file> --keys <a.b,c.d>`. Pull the key once with `pnpm run env:pull:dev` (it lands in the gitignored `.agents/tools/deepl.env.local`). Send English catalog strings only, never user data. Read `.agents/skills/bondery-i18n/references/deepl.md` first: DeepL cannot set the form of address for 18 locales, and the tool leaves those for you to translate by hand.

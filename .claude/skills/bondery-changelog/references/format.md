@@ -89,8 +89,9 @@ The description is written when the release is cut, in the same pass as the date
 | `### 🧪 Tests`         | Contributor-relevant test infrastructure or coverage changes | `test:`       |
 | `### 🤖 CI`            | CI, release automation, or build-pipeline changes            | `ci:`         |
 | `### 📦 Dependencies`  | Dependency and minimum-version updates                       | `deps:`       |
+| No entry               | Release cuts and housekeeping with no notable outcome        | `chore:`      |
 
-Commit scopes are allowed, for example `deps(webapp):` or `fix(mobile):`. The changelog bullet should describe the released outcome rather than copy the commit subject mechanically.
+Pull request titles use the same types: see [`bondery-pull-requests`](../../bondery-pull-requests/SKILL.md). Dependabot writes `chore(deps):` itself. Commit scopes are allowed, for example `deps(webapp):` or `fix(mobile):`. The changelog bullet should describe the released outcome rather than copy the commit subject mechanically.
 
 ## Breaking changes
 
