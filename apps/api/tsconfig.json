@@ -8,7 +8,7 @@
     "outDir": "./dist",
     // Force one Fastify module identity so plugin augmentations
     // (@fastify/swagger, multipart, websocket, rate-limit) apply under
-    // nodeLinker: isolated + enableGlobalVirtualStore.
+    // nodeLinker: isolated + virtualStoreType: global.
     "paths": {
       "fastify": ["./node_modules/fastify"],
       "fastify/*": ["./node_modules/fastify/*"]

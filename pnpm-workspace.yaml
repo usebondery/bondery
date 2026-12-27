@@ -23,7 +23,7 @@ autoInstallPeers: true
 linkWorkspacePackages: true
 preferWorkspacePackages: true
 saveWorkspaceProtocol: rolling
-enableGlobalVirtualStore: true
+virtualStoreType: global
 
 # Third-party peer gaps under isolated + global virtual store.
 # @mantine/hooks imports react-dom; Vite resolves from the store link path.
@@ -104,8 +104,9 @@ overrides:
   esbuild: "0.28.2"
   zod-openapi: "^6.0.2"
 
+# Packages that may run install scripts. Remove an entry when the lockfile no longer has the
+# package: a later version would run its script without a review.
 allowBuilds:
-  "@parcel/watcher": true
   "@prisma/engines": true
   "@swc/core": true
   core-js-pure: true
@@ -113,13 +114,22 @@ allowBuilds:
   esbuild: true
   lefthook: true
   prisma: true
-  protobufjs: true
   react-native-enriched-markdown: true
   sharp: true
-  spawn-sync: true
 # Minutes a version must be public before pnpm accepts it. `--frozen-lockfile` checks the
 # lockfile too, so CI and Docker builds reject a younger version. For an urgent security
 # patch, list the exact version under `minimumReleaseAgeExclude`.
 # Semgrep asks for 7 days. One day is our choice: security patches must not wait a week.
 # nosemgrep: package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age
 minimumReleaseAge: 1440
+# Only our own manifests may name a git repository or a tarball URL. A dependency may not.
+# This is the pnpm default. It is set here so that a changed default cannot remove it.
+blockExoticSubdeps: true
+# Reject a version that has weaker proof of origin than earlier versions of the package. That is
+# a sign of a stolen publisher account. Before you add an exception, compare the publisher and
+# the provenance on npm. Name one exact version, never a whole package.
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Published by the Prisma bot account, without provenance. @prisma/engines and @prisma/client
+  # 7.10.1 have it, and so has prisma 8. Remove this entry with the update to prisma 8.
+  - "prisma@7.10.1"

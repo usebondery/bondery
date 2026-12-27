@@ -9,7 +9,7 @@ const appDir = path.dirname(fileURLToPath(import.meta.url));
 const monorepoRoot = path.join(appDir, "../..");
 
 /**
- * Directory Turbopack must follow for pnpm `enableGlobalVirtualStore` junctions
+ * Directory Turbopack must follow for pnpm `virtualStoreType: global` junctions
  * (Next 16.4+ `turbopackAdditionalRoots`). Prefer PNPM_STORE_DIR (Docker);
  * otherwise derive from the real path of local `next`.
  */

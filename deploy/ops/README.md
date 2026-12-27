@@ -29,7 +29,7 @@ Two Compose apps, same file:
 4. [`.github/workflows/deploy-website.yml`](../../.github/workflows/deploy-website.yml) builds the Docker image and pushes `:production` + `:sha-<short>` (no separate host gate; release smoke validates the image). Production CD stays on this workflow — it does not learn about beta.
 5. Dokploy pulls `:production` (`pull_policy: always`) — the workflow starts the deploy through the Dokploy API after the smoke. In Dokploy, set the production Compose app branch to **`release`** and the beta app branch to **`main`**, and turn **Autodeploy** off on both. CI turns it off again before each deploy.
 
-Host CI and production images pin Node 26 (`.nvmrc` / `node:26-slim`). Dependencies use pnpm 12.11.2. Release `smoke` validates the production container runtime.
+Host CI and production images pin Node 26 (`.nvmrc` / `node:26-slim`). Dependencies use pnpm 12.31.0. Release `smoke` validates the production container runtime.
 
 There are **no** `website-X.Y.Z` release tags. Pin `BONDERY_INFRA_WEBSITE_IMAGE_TAG` to a semver or `:sha-<short>` for rollback. Infisical production: `production` (or omit for floating `:production`). Infisical staging: `beta`. Both sync to their Dokploy website apps.
 
