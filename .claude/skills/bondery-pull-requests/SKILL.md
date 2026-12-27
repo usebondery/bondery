@@ -8,7 +8,7 @@ description: >
   a PR title, description or body, naming a squash commit, or preparing a branch
   for review.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   namespace: bondery
 ---
 
@@ -73,7 +73,7 @@ GitHub enforces an up-to-date branch and green checks, so the checklist does not
 
 1. Read the full diff: `git fetch origin && git diff origin/main...HEAD`. Describe the diff, not the plan.
 2. Copy the template to `.temp/pr.md` and complete it. `gh pr create --body` and `--body-file` ignore the template.
-3. Set the commit subject. When a branch has one commit, the squash uses the **commit subject**, not the pull request title. Make both the same. When it has more commits, the squash uses the title.
+3. Check the title again before the merge. The squash commit on `main` always uses the **pull request title** (`squash_merge_commit_title` in [`repo-settings.json`](../../../.github/repo-settings.json)). CI does not check the format, so a bad title lands on `main`.
 4. Add `Refs #N` to a commit message when the change fully resolves an issue. The squash keeps commit messages and drops the body.
 5. Run `gh pr create --base main --title "..." --body-file .temp/pr.md`.
 6. Update the title and the body when the branch changes. An old description is worse than a short one.
@@ -82,7 +82,6 @@ GitHub enforces an up-to-date branch and green checks, so the checklist does not
 ## Pull request checklist (before you share the link)
 
 - [ ] Title is `type(scope): outcome`, uses a changelog type, and has 65 characters or fewer
-- [ ] A branch with one commit has the same commit subject as the title
 - [ ] "Context / Issue" states the root problem in words, not only a link
 - [ ] "Why" names an engineering goal and a user or business goal
 - [ ] Migrations, new environment variables, breaking changes and deploy order are named, or there are none
