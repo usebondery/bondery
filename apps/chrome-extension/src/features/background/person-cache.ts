@@ -1,3 +1,5 @@
+import { SOCIAL_PLATFORM_URL_DETAILS } from "@bondery/helpers";
+import { isHostOrSubdomain } from "@bondery/helpers/security/host-match";
 import { browser } from "wxt/browser";
 import {
   addOrFindPerson,
@@ -50,10 +52,9 @@ function parseProfileFromUrl(rawUrl?: string): ScrapedProfileData | null {
     return null;
   }
 
-  const hostname = parsedUrl.hostname.toLowerCase();
-  const { pathname } = parsedUrl;
+  const { hostname, pathname } = parsedUrl;
 
-  if (hostname.includes("linkedin.com")) {
+  if (isHostOrSubdomain(hostname, SOCIAL_PLATFORM_URL_DETAILS.linkedin.domain)) {
     const linkedInMatch = pathname.match(LINKEDIN_IN_PATHNAME_RE);
     if (linkedInMatch?.[1]) {
       return {
@@ -63,7 +64,7 @@ function parseProfileFromUrl(rawUrl?: string): ScrapedProfileData | null {
     }
   }
 
-  if (hostname.includes("instagram.com")) {
+  if (isHostOrSubdomain(hostname, SOCIAL_PLATFORM_URL_DETAILS.instagram.domain)) {
     const instagramMatch = pathname.match(SINGLE_PATH_SEGMENT_RE);
     const reservedPaths = new Set([
       "explore",

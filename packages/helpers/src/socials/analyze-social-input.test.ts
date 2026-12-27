@@ -78,6 +78,17 @@ describe("analyzeSocialFieldInput", () => {
     assert.equal(result.value, "janedoe");
   });
 
+  it("suggests website, not linkedin, for a lookalike host", () => {
+    const url = "https://notlinkedin.com/in/ada";
+    assert.deepEqual(analyzeSocialFieldInput("instagram", url, ""), {
+      outcome: "suggest_reroute",
+      reason: "looks_like_website",
+      suggestedField: "website",
+      targetHasValue: false,
+      value: url,
+    });
+  });
+
   it("suggests whatsapp for phone number in instagram field", () => {
     const result = analyzeSocialFieldInput("instagram", "+14155552671", "");
 

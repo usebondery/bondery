@@ -1438,6 +1438,22 @@
       "node": "./dist/security/headers.test.js",
       "types": "./src/security/headers.test.ts"
     },
+    "./security/host-match": {
+      "@bondery/source": "./src/security/host-match.ts",
+      "development": "./src/security/host-match.ts",
+      "default": "./dist/security/host-match.js",
+      "import": "./dist/security/host-match.js",
+      "node": "./dist/security/host-match.js",
+      "types": "./src/security/host-match.ts"
+    },
+    "./security/host-match.test": {
+      "@bondery/source": "./src/security/host-match.test.ts",
+      "development": "./src/security/host-match.test.ts",
+      "default": "./dist/security/host-match.test.js",
+      "import": "./dist/security/host-match.test.js",
+      "node": "./dist/security/host-match.test.js",
+      "types": "./src/security/host-match.test.ts"
+    },
     "./security/mcp-registry-auth": {
       "@bondery/source": "./src/security/mcp-registry-auth.ts",
       "development": "./src/security/mcp-registry-auth.ts",

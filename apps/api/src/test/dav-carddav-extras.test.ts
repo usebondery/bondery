@@ -18,6 +18,7 @@ const UNREADABLE_PHONE_PATTERN = /^item\d+\.TEL:12\r?$/mu;
 const SHORT_CODE_LABEL_PATTERN = /X-ABLABEL:short code/iu;
 const NICKNAME_PATTERN = /^NICKNAME:Janka/mu;
 const BLOG_URL_PATTERN = /https:\/\/blog\.example\.com/u;
+const HOME_URL_PATTERN = /^(?:item\d+\.)?URL[^:\r\n]*:https:\/\/jana\.example\.com\/?\r?$/mu;
 
 function withNickname(card: string, nickname: string): string {
   return setLine(card, "NICKNAME", `NICKNAME:${nickname}`);
@@ -66,7 +67,7 @@ describe("card extras on a device write", () => {
 
     const served = await fetchCard(dav, device, `${IOS_CREATE_UID}.vcf`);
     assert.match(served.body, BLOG_URL_PATTERN);
-    assert.ok(served.body.includes("https://jana.example.com"));
+    assert.match(served.body, HOME_URL_PATTERN);
   });
 
   it("does not erase an extra that another device added when the write names an older ETag", async () => {

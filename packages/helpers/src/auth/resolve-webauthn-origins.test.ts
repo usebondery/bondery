@@ -55,7 +55,7 @@ describe("resolveWebAuthnAllowedOrigins", () => {
       webappOrigin: HOSTED_WEBAPP,
       websiteUrl: "https://www.usebondery.com",
     });
-    assert.ok(origins.includes("https://www.usebondery.com"));
+    assert.deepEqual(origins, [HOSTED_WEBAPP, "https://www.usebondery.com"]);
   });
 
   it("appends Android apk-key-hash origins from fingerprints", () => {
