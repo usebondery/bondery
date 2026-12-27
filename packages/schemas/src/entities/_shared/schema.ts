@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CONTACT_FIELD_MAX_LENGTHS } from "#constants/index.js";
 import { contactIdSchema } from "#contact-id/index.js";
 import type { PaginationMeta } from "#entities/_shared/types.js";
 
@@ -127,4 +128,16 @@ export function withCountAndPreviewSchema<
       .optional()
       .describe("Small sample of members, for previews"),
   });
+}
+
+/** Trimmed text of a contact field, refused above its entry in `CONTACT_FIELD_MAX_LENGTHS`. */
+export function contactTextFieldSchema(
+  field: "firstName" | "fullName" | "headline" | "lastName" | "middleName",
+  label: string,
+) {
+  const max = CONTACT_FIELD_MAX_LENGTHS[field];
+  return z
+    .string()
+    .trim()
+    .max(max, { error: `${label} must be at most ${max} characters` });
 }

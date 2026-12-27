@@ -1,6 +1,7 @@
 import type { Prisma } from "@bondery/db";
 import { cleanPersonName } from "@bondery/helpers/name";
 import type { EnrichContactRequest } from "@bondery/schemas";
+import { clampIdentityField } from "../../../lib/contacts/clamp-identity.js";
 import {
   updateContactPhoto,
   uploadAllLinkedInLogos,
@@ -86,17 +87,18 @@ export async function enrichContact(
     fieldUpdates.updatedAt = new Date();
   }
   if (firstName !== undefined) {
-    fieldUpdates.firstName = cleanPersonName(firstName) || undefined;
+    fieldUpdates.firstName =
+      clampIdentityField("firstName", cleanPersonName(firstName)) || undefined;
   }
   if (middleName !== undefined) {
-    fieldUpdates.middleName = cleanPersonName(middleName) || null;
+    fieldUpdates.middleName = clampIdentityField("middleName", cleanPersonName(middleName)) || null;
   }
   if (lastName !== undefined) {
-    fieldUpdates.lastName = cleanPersonName(lastName) || null;
+    fieldUpdates.lastName = clampIdentityField("lastName", cleanPersonName(lastName)) || null;
   }
 
   if (headline && !person.headline) {
-    fieldUpdates.headline = headline;
+    fieldUpdates.headline = clampIdentityField("headline", headline) || null;
   }
 
   if (location) {

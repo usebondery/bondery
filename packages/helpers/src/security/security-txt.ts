@@ -1,8 +1,7 @@
+import { stripTrailingSlashes } from "@bondery/schemas/text/trim-characters";
 import { SUPPORT_EMAIL, WEBSITE_ROUTES } from "#globals/paths.js";
 
 /** RFC 9116 recommends Expires no more than one year out; 364 days stays under that. */
-const PATTERN_5C2F2B24_RE = /\/+$/u;
-
 const SECURITY_TXT_MAX_AGE_MS = 364 * 24 * 60 * 60 * 1000;
 
 export function buildSecurityTxt({
@@ -12,7 +11,7 @@ export function buildSecurityTxt({
   disclosureOrigin: string;
   now: Date;
 }): string {
-  const origin = disclosureOrigin.replace(PATTERN_5C2F2B24_RE, "");
+  const origin = stripTrailingSlashes(disclosureOrigin);
   const expires = new Date(now.getTime() + SECURITY_TXT_MAX_AGE_MS).toISOString();
 
   return `${[

@@ -225,8 +225,8 @@ describe("import validation: Thunderbird CSV", () => {
 });
 
 describe("import validation: text limits", () => {
-  const LONG = "A".repeat(200);
   const { firstName, headline, lastName, middleName } = CONTACT_FIELD_MAX_LENGTHS;
+  const LONG = "A".repeat(Math.max(firstName, headline, lastName, middleName) + 1);
 
   it("cuts the names and the headline of a vCard to the length of a typed value", async () => {
     const text = [

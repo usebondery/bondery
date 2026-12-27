@@ -87,6 +87,7 @@
     "test:cors": "tsx --test src/lib/discovery-cors.test.ts",
     "test:docs-icons": "tsx --test src/lib/docs-icon.test.ts",
     "test:i18n": "tsx --test src/lib/i18n/message.test.ts",
+    "test:link-kind": "tsx --test src/lib/resolve-link-kind.test.ts",
     "test:localized-paths": "tsx --test src/lib/i18n/localized-paths.test.ts",
     "test:og-fonts": "tsx --test src/lib/og/font-coverage.test.ts",
     "test:proxy": "tsx --test src/lib/security/proxy.test.ts",

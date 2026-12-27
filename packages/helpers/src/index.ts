@@ -184,6 +184,7 @@ export {
   getReadingTime,
   parseInlineTokens,
   plainTextFromHtml,
+  stripTrailingSlashes,
   tokensToString,
   tokenToString,
 } from "#text/index.js";

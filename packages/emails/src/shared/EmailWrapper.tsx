@@ -1,6 +1,11 @@
 import { BRAND_PRIMARY_COLOR } from "@bondery/branding";
 import { BonderyLogotypeBlack } from "@bondery/branding/react";
-import { formatLegalAddressLine, LEGAL_ENTITY, WEBSITE_ROUTES } from "@bondery/helpers";
+import {
+  formatLegalAddressLine,
+  LEGAL_ENTITY,
+  stripTrailingSlashes,
+  WEBSITE_ROUTES,
+} from "@bondery/helpers";
 import type { ReactElement, ReactNode } from "react";
 import {
   Body,
@@ -30,10 +35,8 @@ import {
 } from "#shared/email-styles.js";
 import { interpolateNamedLinks } from "#shared/interpolate-named-links.js";
 
-const PATTERN_5C2F2B24_RE = /\/+$/u;
-
 function joinUrl(origin: string, path: string): string {
-  return `${origin.replace(PATTERN_5C2F2B24_RE, "")}${path}`;
+  return `${stripTrailingSlashes(origin)}${path}`;
 }
 
 function EmailFooter({
@@ -91,7 +94,7 @@ export function EmailWrapper({
   children: ReactNode;
   preview: string;
 }): ReactElement {
-  const origin = websiteUrl.replace(PATTERN_5C2F2B24_RE, "");
+  const origin = stripTrailingSlashes(websiteUrl);
   const supportHref = joinUrl(origin, WEBSITE_ROUTES.CONTACT);
   const docsHref = joinUrl(origin, WEBSITE_ROUTES.DOCS);
   const clippedPreview = clipEmailPreview(preview);

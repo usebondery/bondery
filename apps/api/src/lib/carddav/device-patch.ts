@@ -18,6 +18,7 @@ import type {
 import { upgradeLegacyYearlessDate, YEARLESS_DATE_SENTINEL } from "@bondery/schemas";
 import { type CardAddress, type CardProjection, joinHeadline } from "@bondery/vcard";
 import type { ReplaceImportantDateInput } from "../../domains/contacts/important-dates.js";
+import { clampContactIdentity } from "../contacts/clamp-identity.js";
 import type { MergedFieldGroup } from "./merge.js";
 
 /** First name of a card that has no name, no email, no organization and no phone number. */
@@ -265,10 +266,11 @@ function buildDevicePatch(input: DevicePatchInput): DevicePatch {
   const patch: ContactWritableFields = {};
 
   if (groups.has("name")) {
-    Object.assign(patch, nameFields(projection));
+    Object.assign(patch, clampContactIdentity(nameFields(projection)));
   }
   if (groups.has("headline")) {
-    patch.headline = joinHeadline(projection.headline.title, projection.headline.org);
+    const { org, title } = projection.headline;
+    Object.assign(patch, clampContactIdentity({ headline: joinHeadline(title, org) }));
   }
   if (groups.has("phones")) {
     patch.phones = phoneEntries(projection, defaultCountry);

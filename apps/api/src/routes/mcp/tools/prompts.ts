@@ -1,3 +1,4 @@
+import { CONTACT_FIELD_MAX_LENGTHS } from "@bondery/schemas";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 
@@ -20,7 +21,11 @@ export function registerMcpPrompts(server: McpServer): void {
     "catch_up_on_contact",
     {
       argsSchema: z.object({
-        name: z.string().min(1).max(200).describe("The person's name as you know it"),
+        name: z
+          .string()
+          .min(1)
+          .max(CONTACT_FIELD_MAX_LENGTHS.fullName)
+          .describe("The person's name as you know it"),
       }),
       description: "Summarize who someone is and your recent history with them.",
       title: "Catch up on a contact",
@@ -40,7 +45,11 @@ Do not dump the full address book.`),
     "brief_before_meeting",
     {
       argsSchema: z.object({
-        name: z.string().min(1).max(200).describe("Who you are about to meet"),
+        name: z
+          .string()
+          .min(1)
+          .max(CONTACT_FIELD_MAX_LENGTHS.fullName)
+          .describe("Who you are about to meet"),
       }),
       description: "Prepare a short briefing before you meet or call someone.",
       title: "Brief me before a meeting",
@@ -57,9 +66,21 @@ Keep it brief.`),
     "save_new_contact",
     {
       argsSchema: z.object({
-        firstName: z.string().min(1).max(50).describe("Given name"),
-        headline: z.string().max(100).optional().describe("How you know them, or their role"),
-        lastName: z.string().max(50).optional().describe("Family name"),
+        firstName: z
+          .string()
+          .min(1)
+          .max(CONTACT_FIELD_MAX_LENGTHS.firstName)
+          .describe("Given name"),
+        headline: z
+          .string()
+          .max(CONTACT_FIELD_MAX_LENGTHS.headline)
+          .optional()
+          .describe("How you know them, or their role"),
+        lastName: z
+          .string()
+          .max(CONTACT_FIELD_MAX_LENGTHS.lastName)
+          .optional()
+          .describe("Family name"),
         notes: z.string().max(500).optional().describe("Anything to remember"),
       }),
       description: "Add someone you just met as a contact. Needs Full access.",
@@ -92,7 +113,11 @@ Keep it brief.`),
     {
       argsSchema: z.object({
         date: z.string().describe("When it happened (YYYY-MM-DD)"),
-        name: z.string().min(1).max(200).describe("Who you talked with"),
+        name: z
+          .string()
+          .min(1)
+          .max(CONTACT_FIELD_MAX_LENGTHS.fullName)
+          .describe("Who you talked with"),
         notes: z.string().max(1000).optional().describe("What you talked about"),
         type: z
           .string()
@@ -136,7 +161,11 @@ Do not dump the full address book. Do not delete people or interactions.`),
     "organize_contact",
     {
       argsSchema: z.object({
-        name: z.string().min(1).max(200).describe("The person's name as you know it"),
+        name: z
+          .string()
+          .min(1)
+          .max(CONTACT_FIELD_MAX_LENGTHS.fullName)
+          .describe("The person's name as you know it"),
       }),
       description: "Find someone and add them to groups or tags. Needs Full access.",
       title: "Organize a contact",

@@ -3058,6 +3058,7 @@ paths:
                 firstName:
                   type: string
                   minLength: 1
+                  maxLength: 200
                   description: Given name
                 gisPoint:
                   description: PostGIS point for map placement
@@ -3066,6 +3067,7 @@ paths:
                   description: Short role or description line
                   nullable: true
                   type: string
+                  maxLength: 500
                 instagram:
                   description: Instagram profile URL or handle
                   nullable: true
@@ -3087,6 +3089,7 @@ paths:
                   description: Family name
                   nullable: true
                   type: string
+                  maxLength: 200
                 latitude:
                   description: Latitude in decimal degrees
                   nullable: true
@@ -3107,6 +3110,7 @@ paths:
                   description: Middle name
                   nullable: true
                   type: string
+                  maxLength: 200
                 notes:
                   description: Free-text notes
                   nullable: true
@@ -5758,6 +5762,7 @@ paths:
                 firstName:
                   description: Given name
                   type: string
+                  maxLength: 200
                 gisPoint:
                   description: PostGIS point for map placement
                   nullable: true
@@ -5765,6 +5770,7 @@ paths:
                   description: Short role or description line
                   nullable: true
                   type: string
+                  maxLength: 500
                 instagram:
                   description: Instagram profile URL or handle
                   nullable: true
@@ -5786,6 +5792,7 @@ paths:
                   description: Family name
                   nullable: true
                   type: string
+                  maxLength: 200
                 latitude:
                   description: Latitude in decimal degrees
                   nullable: true
@@ -5806,6 +5813,7 @@ paths:
                   description: Middle name
                   nullable: true
                   type: string
+                  maxLength: 200
                 notes:
                   description: Free-text notes
                   nullable: true
@@ -21854,13 +21862,16 @@ paths:
                 middlename:
                   description: Middle name
                   type: string
+                  maxLength: 200
                 name:
                   description: Given name
                   type: string
                   minLength: 1
+                  maxLength: 200
                 surname:
                   description: Family name
                   type: string
+                  maxLength: 200
             example:
               name: Ada
               surname: Lovelace
@@ -28526,6 +28537,7 @@ paths:
                               firstName:
                                 type: string
                                 minLength: 1
+                                maxLength: 200
                                 description: Given name
                               gisPoint:
                                 description: PostGIS point for map placement
@@ -28534,6 +28546,7 @@ paths:
                                 description: Short role or description line
                                 nullable: true
                                 type: string
+                                maxLength: 500
                               instagram:
                                 description: Instagram profile URL or handle
                                 nullable: true
@@ -28555,6 +28568,7 @@ paths:
                                 description: Family name
                                 nullable: true
                                 type: string
+                                maxLength: 200
                               latitude:
                                 description: Latitude in decimal degrees
                                 nullable: true
@@ -28575,6 +28589,7 @@ paths:
                                 description: Middle name
                                 nullable: true
                                 type: string
+                                maxLength: 200
                               notes:
                                 description: Free-text notes
                                 nullable: true
@@ -28807,6 +28822,7 @@ paths:
                               firstName:
                                 description: Given name
                                 type: string
+                                maxLength: 200
                               gisPoint:
                                 description: PostGIS point for map placement
                                 nullable: true
@@ -28814,6 +28830,7 @@ paths:
                                 description: Short role or description line
                                 nullable: true
                                 type: string
+                                maxLength: 500
                               instagram:
                                 description: Instagram profile URL or handle
                                 nullable: true
@@ -28835,6 +28852,7 @@ paths:
                                 description: Family name
                                 nullable: true
                                 type: string
+                                maxLength: 200
                               latitude:
                                 description: Latitude in decimal degrees
                                 nullable: true
@@ -28855,6 +28873,7 @@ paths:
                                 description: Middle name
                                 nullable: true
                                 type: string
+                                maxLength: 200
                               notes:
                                 description: Free-text notes
                                 nullable: true

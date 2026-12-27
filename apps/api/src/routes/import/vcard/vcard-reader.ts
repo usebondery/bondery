@@ -5,11 +5,9 @@ import {
   parseVCards,
   vCardToContactDraft,
 } from "@bondery/vcard";
+import { clampContactIdentity } from "../../../lib/contacts/clamp-identity.js";
 import { ContactFileError } from "../../../lib/import/contact-file-error.js";
-import {
-  clampPreparedIdentity,
-  toUngeocodedAddress,
-} from "../../../lib/import/prepared-contact.js";
+import { toUngeocodedAddress } from "../../../lib/import/prepared-contact.js";
 import type { DecodedUpload, UploadContext, UploadReader, UploadReading } from "./reading.js";
 
 /** The source whose files have one name field instead of a given and a family name. */
@@ -63,7 +61,7 @@ function toPreparedContact(entry: ParsedVCard, context: UploadContext): VCardPre
     issues.push("Missing first and last name");
   }
 
-  return clampPreparedIdentity({
+  return clampContactIdentity({
     addresses: draft.addresses.map(toUngeocodedAddress),
     avatarUri: normalizeString(draft.avatarUri),
     emails: draft.emails,

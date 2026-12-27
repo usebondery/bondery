@@ -11,9 +11,9 @@ import type {
   SyncWsPingMessage,
   SyncWsServerMessage,
 } from "#sync/ws/types.js";
+import { stripTrailingSlashes } from "#text/trim-characters.js";
 
 const API_RE = /\/api$/u;
-const PATTERN_5C2F2B24_RE = /\/+$/u;
 const HTTP_RE = /^http:/u;
 const HTTPS_RE = /^https:/u;
 
@@ -51,7 +51,7 @@ export function parseSyncWsClientMessage(raw: unknown): SyncWsClientMessage | nu
 }
 
 export function buildSyncWsUrl(apiBaseUrl: string, ticket: string): string {
-  const base = apiBaseUrl.replace(PATTERN_5C2F2B24_RE, "").replace(API_RE, "");
+  const base = stripTrailingSlashes(apiBaseUrl).replace(API_RE, "");
   const wsBase = base.replace(HTTP_RE, "ws:").replace(HTTPS_RE, "wss:");
   const path = "/sync/ws";
   const url = new URL(`${wsBase}${path}`);
@@ -61,10 +61,7 @@ export function buildSyncWsUrl(apiBaseUrl: string, ticket: string): string {
 
 /** Same-origin BFF WebSocket URL for the webapp (proxied to the API). */
 export function buildBffSyncWsUrl(origin: string, ticket: string): string {
-  const wsBase = origin
-    .replace(PATTERN_5C2F2B24_RE, "")
-    .replace(HTTP_RE, "ws:")
-    .replace(HTTPS_RE, "wss:");
+  const wsBase = stripTrailingSlashes(origin).replace(HTTP_RE, "ws:").replace(HTTPS_RE, "wss:");
   const url = new URL(`${wsBase}/api/sync/ws`);
   url.searchParams.set("ticket", ticket);
   return url.toString();
