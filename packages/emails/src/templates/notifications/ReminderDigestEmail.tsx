@@ -1,5 +1,5 @@
 import { BRAND_PRIMARY_COLOR } from "@bondery/branding";
-import { IMPORTANT_DATE_TYPE_META, WEBAPP_ROUTES } from "@bondery/helpers";
+import { IMPORTANT_DATE_TYPE_META, stripTrailingSlashes, WEBAPP_ROUTES } from "@bondery/helpers";
 import type { JSX } from "react";
 import { Column, Img, Link, Row, Section, Text } from "react-email";
 import { defaultReminderDigestCopy, previewReminderDigestItems } from "#fixtures/default-copy.js";
@@ -9,7 +9,6 @@ import { EmailWrapper } from "#shared/EmailWrapper.js";
 import { EMAIL_MUTED, EMAIL_TEXT } from "#shared/email-styles.js";
 
 const PATTERN_5C732B_RE = /\s+/u;
-const PATTERN_5C2F2B24_RE = /\/+$/u;
 
 function getInitials(name: string) {
   return name
@@ -83,7 +82,7 @@ export default function ReminderDigestEmail({
           .replace("{{remainingCount}}", String(count - 1))
       : description,
   );
-  const homeUrl = `${appOrigin.replace(PATTERN_5C2F2B24_RE, "")}${WEBAPP_ROUTES.HOME}`;
+  const homeUrl = `${stripTrailingSlashes(appOrigin)}${WEBAPP_ROUTES.HOME}`;
 
   return (
     <EmailWrapper
@@ -102,7 +101,7 @@ export default function ReminderDigestEmail({
         notes={copy.whyReceiving}
       >
         {reminders.map((reminder) => {
-          const personUrl = `${appOrigin.replace(PATTERN_5C2F2B24_RE, "")}${WEBAPP_ROUTES.PERSON}/${encodeURIComponent(reminder.personId)}`;
+          const personUrl = `${stripTrailingSlashes(appOrigin)}${WEBAPP_ROUTES.PERSON}/${encodeURIComponent(reminder.personId)}`;
           const dateMeta = IMPORTANT_DATE_TYPE_META[reminder.type];
           const personInitials = getInitials(reminder.personName) || "?";
           const reminderLine = copy.reminderLine

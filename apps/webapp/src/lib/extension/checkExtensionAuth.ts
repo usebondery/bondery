@@ -15,7 +15,7 @@ function requestExtensionAuth(
     };
 
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== window) {
+      if (event.source !== window || event.origin !== window.location.origin) {
         return;
       }
       if (event.data?.type !== AUTH_STATUS_RESPONSE_TYPE) {

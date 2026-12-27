@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { CONTACT_FIELD_MAX_LENGTHS } from "@bondery/schemas";
 import { extensionEmptyFieldPatch } from "./extension-upsert.js";
 
 describe("extensionEmptyFieldPatch", () => {
@@ -21,5 +22,14 @@ describe("extensionEmptyFieldPatch", () => {
       ),
       {},
     );
+  });
+
+  it("cuts a scraped headline to the limit", () => {
+    const max = CONTACT_FIELD_MAX_LENGTHS.headline;
+    const patch = extensionEmptyFieldPatch(
+      { headline: null, location: null, notes: null },
+      { headline: "h".repeat(max + 1) },
+    );
+    assert.equal(patch.headline?.length, max);
   });
 });

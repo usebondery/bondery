@@ -1,5 +1,6 @@
 export { attachMedia, createDataUriAttachment, createMediaAttachment } from "#attachments.js";
 export { canonicalJson, projectionEtag } from "#carddav-etag.js";
+export { joinHeadline, splitHeadline } from "#carddav-headline.js";
 export type {
   DeviceCardErrorCode,
   DeviceCardParseResult,
@@ -28,11 +29,9 @@ export {
   CARD_FIELD_GROUPS,
   changedFieldGroups,
   emptyCardExtras,
-  joinHeadline,
   profilePlatformOfUrl,
   projectCard,
   readFieldGroup,
-  splitHeadline,
 } from "#carddav-projection.js";
 export { stripInvalidVCardChars } from "#carddav-text.js";
 export type { VCardToContactDraftOptions } from "#contact-mapping.js";

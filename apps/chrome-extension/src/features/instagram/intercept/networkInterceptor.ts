@@ -54,7 +54,7 @@ function emitProfileMeta(meta: NetworkMetaPayload | null): void {
       source: INSTAGRAM_NETWORK_MESSAGE_SOURCE,
       type: INSTAGRAM_NETWORK_MESSAGE_TYPE,
     },
-    "*",
+    window.location.origin,
   );
 }
 

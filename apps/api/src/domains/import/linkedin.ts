@@ -1,4 +1,5 @@
 import type { LinkedInImportCommitResponse } from "@bondery/schemas";
+import { clampContactIdentity } from "../../lib/contacts/clamp-identity.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { type SyncedWrite, withSyncedWrite } from "../../lib/sync/synced-write.js";
@@ -97,6 +98,16 @@ type LinkedInImportContact = {
   connectedAt?: string | null;
 };
 
+/** The name and headline columns that an import row writes, for a new and for a known person. */
+function toPersonIdentity(contact: LinkedInImportContact) {
+  return clampContactIdentity({
+    firstName: contact.firstName,
+    headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
+    lastName: contact.lastName,
+    middleName: contact.middleName,
+  });
+}
+
 const LINKEDIN_IMPORT_TRANSACTION_TIMEOUT_MS = 120_000;
 
 /** Insert new people, update known ones, and upsert socials and emails. Records every row. */
@@ -144,10 +155,7 @@ async function writeLinkedInImport(
   if (toInsert.length > 0) {
     const insertedPeople = await db.people.createManyAndReturn({
       data: toInsert.map((contact) => ({
-        firstName: contact.firstName,
-        headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-        lastName: contact.lastName,
-        middleName: contact.middleName,
+        ...toPersonIdentity(contact),
         myself: false,
         userId,
       })),
@@ -178,12 +186,7 @@ async function writeLinkedInImport(
 
         return [
           db.people.updateMany({
-            data: {
-              firstName: contact.firstName,
-              headline: buildImportedTitle(contact.position ?? null, contact.company ?? null),
-              lastName: contact.lastName,
-              middleName: contact.middleName,
-            },
+            data: toPersonIdentity(contact),
             where: { id: personId, userId },
           }),
         ];

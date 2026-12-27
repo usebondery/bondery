@@ -6,7 +6,7 @@
  *   pnpm run env:examples -- --stage  # also `git add` outputs (pre-commit via env:sync)
  */
 
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve as pathResolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,8 +14,9 @@ import { fileURLToPath } from "node:url";
 const root = pathResolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const stage = process.argv.includes("--stage");
 
-function run(command) {
-  execSync(command, { cwd: root, shell: true, stdio: "inherit" });
+/** Runs a program without a shell, so a file name is never read as a command. */
+function run(file, args) {
+  execFileSync(file, args, { cwd: root, stdio: "inherit" });
 }
 
 function isEnvExampleFile(name) {
@@ -36,7 +37,13 @@ function collectAppEnvExamples(dir, files = []) {
   return files;
 }
 
-run("node --import tsx scripts/env/env.ts --write-examples --write-turbo");
+run(process.execPath, [
+  "--import",
+  "tsx",
+  "scripts/env/env.ts",
+  "--write-examples",
+  "--write-turbo",
+]);
 
 if (stage) {
   const pathsToStage = [
@@ -58,6 +65,6 @@ if (stage) {
   });
 
   if (existingPaths.length > 0) {
-    run(`git add ${existingPaths.map((path) => JSON.stringify(path)).join(" ")}`);
+    run("git", ["add", "--", ...existingPaths]);
   }
 }

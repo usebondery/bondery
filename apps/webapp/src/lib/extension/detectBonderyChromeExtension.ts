@@ -29,7 +29,7 @@ export function detectBonderyChromeExtension(timeoutMs = 1200): Promise<Extensio
     };
 
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== window) {
+      if (event.source !== window || event.origin !== window.location.origin) {
         return;
       }
 
@@ -60,7 +60,7 @@ export function detectBonderyChromeExtension(timeoutMs = 1200): Promise<Extensio
         requestId,
         type: EXTENSION_PING_TYPE,
       },
-      "*",
+      window.location.origin,
     );
   });
 }

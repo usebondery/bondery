@@ -659,6 +659,14 @@
       "node": "./dist/entities/chat/types.js",
       "types": "./src/entities/chat/types.ts"
     },
+    "./entities/contact-text-limits.test": {
+      "@bondery/source": "./src/entities/contact-text-limits.test.ts",
+      "development": "./src/entities/contact-text-limits.test.ts",
+      "default": "./dist/entities/contact-text-limits.test.js",
+      "import": "./dist/entities/contact-text-limits.test.js",
+      "node": "./dist/entities/contact-text-limits.test.js",
+      "types": "./src/entities/contact-text-limits.test.ts"
+    },
     "./entities/contact/contract": {
       "@bondery/source": "./src/entities/contact/contract.ts",
       "development": "./src/entities/contact/contract.ts",
@@ -1610,6 +1618,22 @@
       "import": "./dist/sync/ws/types.js",
       "node": "./dist/sync/ws/types.js",
       "types": "./src/sync/ws/types.ts"
+    },
+    "./text/trim-characters": {
+      "@bondery/source": "./src/text/trim-characters.ts",
+      "development": "./src/text/trim-characters.ts",
+      "default": "./dist/text/trim-characters.js",
+      "import": "./dist/text/trim-characters.js",
+      "node": "./dist/text/trim-characters.js",
+      "types": "./src/text/trim-characters.ts"
+    },
+    "./text/trim-characters.test": {
+      "@bondery/source": "./src/text/trim-characters.test.ts",
+      "development": "./src/text/trim-characters.test.ts",
+      "default": "./dist/text/trim-characters.test.js",
+      "import": "./dist/text/trim-characters.test.js",
+      "node": "./dist/text/trim-characters.test.js",
+      "types": "./src/text/trim-characters.test.ts"
     },
     "./locale/supported-locales.json": {
       "@bondery/source": "./locale/supported-locales.json",

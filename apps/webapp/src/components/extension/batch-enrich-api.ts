@@ -20,7 +20,7 @@ export function enrichSinglePersonViaExtension(
     }, ENRICH_VIA_EXTENSION_TIMEOUT_MS);
 
     const onMessage = (event: MessageEvent) => {
-      if (event.source !== window) {
+      if (event.source !== window || event.origin !== window.location.origin) {
         return;
       }
       if (event.data?.type !== ENRICH_RESULT_TYPE) {

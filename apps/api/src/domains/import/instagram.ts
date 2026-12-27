@@ -4,6 +4,7 @@ import type {
   InstagramPreparedContact,
 } from "@bondery/schemas";
 import { IMPORT_HANDLE_LOOKUP_CHUNK_SIZE } from "@bondery/schemas/constants";
+import { clampContactIdentity } from "../../lib/contacts/clamp-identity.js";
 import {
   assignContactsToDefaultImportGroup,
   type DefaultImportGroupKey,
@@ -79,6 +80,15 @@ async function upsertPeopleSocials(
   sw.touch("people_socials", existingByKey.values());
 }
 
+/** The name columns that an import row writes, for a new and for a known person. */
+function toPersonIdentity(contact: InstagramPreparedContact) {
+  return clampContactIdentity({
+    firstName: contact.firstName,
+    lastName: contact.lastName,
+    middleName: contact.middleName,
+  });
+}
+
 const INSTAGRAM_IMPORT_TRANSACTION_TIMEOUT_MS = 120_000;
 
 /** Insert new people, update known ones, and upsert socials and groups. Records every row. */
@@ -122,9 +132,7 @@ async function writeInstagramImport(
   if (toInsert.length > 0) {
     const insertedPeople = await db.people.createManyAndReturn({
       data: toInsert.map((contact) => ({
-        firstName: contact.firstName,
-        lastName: contact.lastName,
-        middleName: contact.middleName,
+        ...toPersonIdentity(contact),
         myself: false,
         userId,
       })),
@@ -166,11 +174,7 @@ async function writeInstagramImport(
 
         return [
           db.people.updateMany({
-            data: {
-              firstName: contact.firstName,
-              lastName: contact.lastName,
-              middleName: contact.middleName,
-            },
+            data: toPersonIdentity(contact),
             where: { id: personId, userId },
           }),
         ];
