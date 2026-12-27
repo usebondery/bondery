@@ -1,5 +1,9 @@
 {
   "Approve": "Разрешить",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge на този компютър иска да влезе в {host}.",
+  "BridgeSignOutHint": "Можеш да излезеш от този компютър по всяко време в Настройки → Синхронизиране.",
+  "BridgeTitle": "Вход в Bondery Bridge",
   "ChromeExtensionClientName": "Расширение Bondery для Chrome",
   "Deny": "Отклонить",
   "Description": "{clientName} запрашивает доступ к твойему аккаунту Bondery.",

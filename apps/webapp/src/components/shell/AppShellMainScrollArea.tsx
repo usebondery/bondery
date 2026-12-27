@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollArea } from "@mantine/core";
+import { PageScrollArea } from "@bondery/mantine-next/PageScrollArea";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ShellScrollViewportProvider } from "./shellScrollViewportProvider";
@@ -96,38 +96,12 @@ export function AppShellMainScrollArea({
   }, [pathname]);
 
   return (
-    <ScrollArea
-      h="100%"
-      offsetScrollbars={false}
-      overscrollBehavior="contain"
-      scrollbars="y"
-      styles={{
-        content: {
-          boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-          ...(scrollLocked
-            ? { height: "100%", minHeight: 0, overflow: "hidden" }
-            : { minHeight: "100%" }),
-          padding: "var(--mantine-spacing-md)",
-        },
-        root: {
-          flex: 1,
-          minHeight: 0,
-        },
-        viewport: {
-          height: "100%",
-          // Set overflow here, not through Mantine's scrollbar flag. Locking hides the overflow,
-          // which unmounts the auto scrollbar, and the flag it left behind can keep the viewport
-          // `hidden` after the lock clears. The page then never scrolls again until a reload.
-          overflowX: "hidden",
-          overflowY: scrollLocked ? "hidden" : "auto",
-        },
-      }}
-      type="auto"
+    <PageScrollArea
+      locked={scrollLocked}
+      styles={{ content: { padding: "var(--mantine-spacing-md)" } }}
       viewportRef={setViewportNode}
     >
       <ShellScrollViewportProvider viewport={viewport}>{children}</ShellScrollViewportProvider>
-    </ScrollArea>
+    </PageScrollArea>
   );
 }

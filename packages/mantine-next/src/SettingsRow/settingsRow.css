@@ -1,0 +1,19 @@
+/* `stackControl` on SettingsRow: the control moves below the text in a narrow row. */
+.settingsRowStack {
+  container-type: inline-size;
+}
+
+@container (max-width: 399.98px) {
+  .settingsRowStack .settingsRowStackBody {
+    flex-wrap: wrap;
+  }
+
+  .settingsRowStack .settingsRowStackControl {
+    flex-basis: 100%;
+  }
+
+  /* Line up with the text: the 32px media column and the row gap. */
+  .settingsRowStack .settingsRowStackControl[data-with-media] {
+    padding-inline-start: calc(32px + var(--mantine-spacing-md));
+  }
+}

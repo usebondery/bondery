@@ -21,6 +21,8 @@ function isWorldLanguage(language: PickerLanguage): language is LanguageData {
 }
 
 export interface LanguagePickerProps {
+  /** Accessible name of the target. It replaces the visible content, so include the value. */
+  ariaLabel?: string;
   description?: ReactNode;
   disabled?: boolean;
   /** Override exonym resolution; app locales default to nativeName when omitted. */
@@ -47,6 +49,7 @@ export function LanguagePicker({
   getLocalizedLabel,
   loading = false,
   disabled = false,
+  ariaLabel,
 }: LanguagePickerProps): ReactElement {
   const language = value ?? initialValue;
 
@@ -86,6 +89,7 @@ export function LanguagePicker({
 
   return (
     <SearchableComboboxPicker
+      ariaLabel={ariaLabel}
       description={description}
       disabled={disabled}
       label={label}

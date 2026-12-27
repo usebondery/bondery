@@ -1,0 +1,150 @@
+/* The window is the surface: Windows draws its shadow and rounds its corners. */
+html:has(.surface),
+html:has(.surface) body {
+  overflow: hidden;
+  background: var(--mantine-color-white);
+}
+
+html[data-mantine-color-scheme="dark"]:has(.surface),
+html[data-mantine-color-scheme="dark"]:has(.surface) body {
+  background: var(--mantine-color-dark-6);
+}
+
+.surface {
+  --popup-border: var(--mantine-color-gray-2);
+  padding: 6px;
+  overflow: hidden;
+  /* biome-ignore lint/suspicious/useBaseline: the popup runs only in WebView2. */
+  user-select: none;
+  outline: none;
+  background: var(--mantine-color-white);
+  border: 1px solid var(--popup-border);
+  border-radius: 8px;
+}
+
+:global([data-mantine-color-scheme="dark"]) .surface {
+  --popup-border: var(--mantine-color-dark-4);
+  background: var(--mantine-color-dark-6);
+}
+
+.header,
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  color: var(--mantine-color-text);
+  text-align: start;
+  outline: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--mantine-radius-sm);
+}
+
+/* The 32px image shares its centre with the 18px row icons, so all text starts in one column. */
+.header {
+  gap: 5px;
+  min-height: 56px;
+  padding: 6px 10px 6px 3px;
+}
+
+.headerText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.image {
+  flex-shrink: 0;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--mantine-color-dimmed);
+}
+
+:global([dir="rtl"]) .chevron {
+  transform: scaleX(-1);
+}
+
+.row {
+  gap: 12px;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: var(--mantine-font-size-sm);
+}
+
+button.header,
+.row {
+  cursor: pointer;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 18px;
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Pointer movement moves focus, so one row at most is highlighted. */
+button.header:focus,
+.row:focus {
+  background: var(--mantine-color-default-hover);
+}
+
+/* The hover tint alone is too faint to show keyboard focus. */
+button.header:focus-visible,
+.row:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: -2px;
+}
+
+.row[data-primary] {
+  font-weight: 600;
+  color: var(--mantine-primary-color-light-color);
+  background: var(--mantine-primary-color-light);
+}
+
+.row[data-primary]:focus {
+  background: var(--mantine-primary-color-light-hover);
+}
+
+.row[aria-disabled="true"] {
+  color: var(--mantine-color-dimmed);
+  cursor: default;
+}
+
+.divider {
+  margin: 6px -6px;
+  border: 0;
+  border-top: 1px solid var(--popup-border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface[data-open="true"] {
+    animation: rise 120ms ease-out;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (forced-colors: active) {
+  button.header:focus,
+  .row:focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

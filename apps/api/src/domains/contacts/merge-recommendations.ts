@@ -159,7 +159,7 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
     }),
     db.peopleSocial.findMany({
       select: { handle: true, personId: true, platform: true },
-      where: { platform: { in: ["linkedin", "facebook"] }, userId },
+      where: { platform: { in: ["linkedin", "facebook", "instagram"] }, userId },
     }),
     db.peopleMergeRecommendation.findMany({
       select: { id: true, isDeclined: true, leftPersonId: true, rightPersonId: true },
@@ -202,19 +202,29 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
     phonesByPerson.set(row.personId, bucket);
   }
 
-  const socialByPerson = new Map<string, { linkedin: string; facebook: string }>();
+  const socialByPerson = new Map<
+    string,
+    { facebook: string; instagram: string; linkedin: string }
+  >();
   for (const row of socialRows) {
-    const normalized = normalizeSocialHandle(row.handle || "");
+    const normalized = normalizeSocialHandle(row.handle || "", row.platform);
     if (!normalized) {
       continue;
     }
 
-    const existing = socialByPerson.get(row.personId) ?? { facebook: "", linkedin: "" };
+    const existing = socialByPerson.get(row.personId) ?? {
+      facebook: "",
+      instagram: "",
+      linkedin: "",
+    };
     if (row.platform === "linkedin") {
       existing.linkedin = normalized;
     }
     if (row.platform === "facebook") {
       existing.facebook = normalized;
+    }
+    if (row.platform === "instagram") {
+      existing.instagram = normalized;
     }
     socialByPerson.set(row.personId, existing);
   }
@@ -227,7 +237,11 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
     });
     const leftEmails = emailsByPerson.get(leftPerson.id) ?? new Set<string>();
     const leftPhones = phonesByPerson.get(leftPerson.id) ?? new Set<string>();
-    const leftSocial = socialByPerson.get(leftPerson.id) ?? { facebook: "", linkedin: "" };
+    const leftSocial = socialByPerson.get(leftPerson.id) ?? {
+      facebook: "",
+      instagram: "",
+      linkedin: "",
+    };
 
     for (const rightPerson of people.slice(leftIndex + 1)) {
       const rightName = toFullNameKey({
@@ -236,7 +250,11 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
       });
       const rightEmails = emailsByPerson.get(rightPerson.id) ?? new Set<string>();
       const rightPhones = phonesByPerson.get(rightPerson.id) ?? new Set<string>();
-      const rightSocial = socialByPerson.get(rightPerson.id) ?? { facebook: "", linkedin: "" };
+      const rightSocial = socialByPerson.get(rightPerson.id) ?? {
+        facebook: "",
+        instagram: "",
+        linkedin: "",
+      };
 
       const hasLinkedinConflict =
         Boolean(leftSocial.linkedin) &&
@@ -265,6 +283,15 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
       if (phoneOverlapCount > 0) {
         reasons.push("phone");
       }
+      if (leftSocial.linkedin && leftSocial.linkedin === rightSocial.linkedin) {
+        reasons.push("same_linkedin_handle");
+      }
+      if (leftSocial.instagram && leftSocial.instagram === rightSocial.instagram) {
+        reasons.push("same_instagram_handle");
+      }
+      if (leftSocial.facebook && leftSocial.facebook === rightSocial.facebook) {
+        reasons.push("same_facebook_handle");
+      }
 
       if (reasons.length === 0) {
         continue;
@@ -275,12 +302,15 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
       const leftPersonId = leftSortsFirst ? leftPerson.id : rightPerson.id;
       const rightPersonId = leftSortsFirst ? rightPerson.id : leftPerson.id;
 
-      const score = Math.min(
-        1,
-        fullNameScore * 0.6 +
-          Math.min(emailOverlapCount, 1) * 0.25 +
-          Math.min(phoneOverlapCount, 1) * 0.2,
-      );
+      const hasSameHandle = reasons.some((reason) => reason.startsWith("same_"));
+      const score = hasSameHandle
+        ? 1
+        : Math.min(
+            1,
+            fullNameScore * 0.6 +
+              Math.min(emailOverlapCount, 1) * 0.25 +
+              Math.min(phoneOverlapCount, 1) * 0.2,
+          );
 
       candidates.push({
         leftPersonId,

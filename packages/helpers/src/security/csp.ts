@@ -56,6 +56,35 @@ export function buildCsp(input: CspPolicyInput): string {
   return directives.join("; ");
 }
 /**
+ * Builds the policy of the desktop app, Bondery Bridge. It is the value of `app.security.csp` in
+ * `tauri.conf.json`, and `check:security-headers` fails when the two differ.
+ *
+ * The pages are bundled files, so the policy names no nonce and no web origin:
+ *
+ * - `script-src` needs no `'strict-dynamic'`, because no script loads another one.
+ * - `style-src` gets a new nonce from Tauri on each load, from the `<style>` tag in the page.
+ * - `connect-src` allows only the channel to the Rust side (`ipc:` on macOS, the `http` form
+ *   on Windows). No report endpoint is possible, and no script can send data to a server.
+ */
+export function buildDesktopCsp(): string {
+  const self = "'self'";
+  const none = "'none'";
+  return [
+    directive("default-src", [self]),
+    directive("script-src", [self]),
+    directive("style-src", [self]),
+    // Profile photos arrive from the Rust side as `data:` URLs.
+    directive("img-src", [self, "data:"]),
+    directive("font-src", [self]),
+    directive("connect-src", ["ipc:", "http://ipc.localhost"]),
+    directive("object-src", [none]),
+    directive("base-uri", [none]),
+    directive("form-action", [none]),
+    directive("frame-ancestors", [none]),
+  ].join("; ");
+}
+
+/**
  * Content-Security-Policy builder shared by every Next.js app.
  *
  * The builder is pure and Edge-safe: no Node built-ins, so `proxy.ts` can run

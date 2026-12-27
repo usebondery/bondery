@@ -1,0 +1,4 @@
+{
+  "connector": "linkedin",
+  "trigger": "schedule"
+}

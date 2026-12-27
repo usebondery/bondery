@@ -25,6 +25,7 @@ const SCAN_ROOTS = [
   path.join(repoRoot, "apps/mobile/src"),
   path.join(repoRoot, "apps/mobile/app"),
   path.join(repoRoot, "apps/chrome-extension/src"),
+  path.join(repoRoot, "apps/bridge/src"),
   path.join(repoRoot, "apps/website/src"),
 ];
 

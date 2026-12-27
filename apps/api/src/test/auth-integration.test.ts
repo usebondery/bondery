@@ -29,11 +29,11 @@ const { resolveApiResourceIdentifier, resolveOAuthIssuerIdentifier } = await imp
 const { resolveResourceId, provisionWebappClient, upsertMcpResources } = await import(
   "../lib/bootstrap/provision-oauth-clients.js"
 );
+const { mcpTestClientId } = await import("./cimd-test-client.js");
 const {
   CLIENT_ID,
   CLIENT_SECRET,
   MCP_RESOURCE,
-  MCP_TEST_CLIENT_ID,
   RESOURCE,
   authorize,
   createNativeSession,
@@ -48,6 +48,9 @@ const {
   refreshToken,
 } = await import("./auth-test-harness.js");
 
+/** Own CIMD id. `auth-mcp-protocol-integration.test.ts` uses `mcpTestClientId("client")`. */
+const AUTH_MCP_CLIENT_ID = mcpTestClientId("auth-integration");
+
 describe("real-database OAuth 2.1 + PKCE protocol", () => {
   let app: FastifyInstance;
   const createdUserIds: string[] = [];
@@ -56,13 +59,13 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     const resourceId = await resolveResourceId();
     await provisionWebappClient(resourceId);
     await upsertMcpResources();
-    await provisionMcpTestClient(MCP_TEST_CLIENT_ID, null);
+    await provisionMcpTestClient(AUTH_MCP_CLIENT_ID);
     app = await createTestApp();
   });
 
   after(async () => {
     await app.close();
-    await deleteOAuthClientsAndUsers([MCP_TEST_CLIENT_ID], createdUserIds);
+    await deleteOAuthClientsAndUsers([AUTH_MCP_CLIENT_ID], createdUserIds);
   });
 
   async function newSession(): Promise<string> {
@@ -432,7 +435,7 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     const sessionToken = await newSession();
     const { challenge } = generatePkcePair();
 
-    const authorizeResponse = await authorizeMcp(app, sessionToken, MCP_TEST_CLIENT_ID, {
+    const authorizeResponse = await authorizeMcp(app, sessionToken, AUTH_MCP_CLIENT_ID, {
       challenge,
       resource: RESOURCE,
       state: "mcp-rest-denied",
@@ -453,7 +456,7 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
     const { challenge } = generatePkcePair();
     const sessionToken = await newSession();
 
-    const response = await authorizeMcp(app, sessionToken, MCP_TEST_CLIENT_ID, {
+    const response = await authorizeMcp(app, sessionToken, AUTH_MCP_CLIENT_ID, {
       challenge,
       resource: MCP_RESOURCE,
       scope: advertised.join(" "),
@@ -467,7 +470,7 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
   it("accepts the null that a CIMD refresh stores for an omitted DPoP flag", async () => {
     const updated = await prisma.oauthClient.update({
       data: { dpopBoundAccessTokens: null },
-      where: { clientId: MCP_TEST_CLIENT_ID },
+      where: { clientId: AUTH_MCP_CLIENT_ID },
     });
     assert.equal(updated.dpopBoundAccessTokens, null);
   });

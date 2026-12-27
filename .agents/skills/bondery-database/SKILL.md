@@ -67,6 +67,10 @@ Use `supabase-postgres-best-practices` for generic Postgres performance theory. 
 
 Full index: [references/README.md](references/README.md).
 
+## Social handles
+
+`canonicalSocialHandle` in `@bondery/helpers/socials` is the only definition of the stored handle form. Every write to `people_socials` and every lookup by handle uses that helper, then matches the stored value exactly.
+
 ## Verification commands
 
 Run only what applies:

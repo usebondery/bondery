@@ -19,18 +19,16 @@ import {
   resolveMcpResourceIdentifiers,
 } from "../lib/auth/index.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
+import { mcpTestClientId, registerTestCimdClient } from "./cimd-test-client.js";
 
 function isJwtPayload(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 async function upsertClientResource(clientId: string, resourceId: string): Promise<void> {
-  const existing = await prisma.oauthClientResource.findFirst({ where: { clientId, resourceId } });
-  if (existing) {
-    return;
-  }
-  await prisma.oauthClientResource.create({
-    data: { clientId, id: generateId(), resourceId },
+  await prisma.oauthClientResource.createMany({
+    data: [{ clientId, id: generateId(), resourceId }],
+    skipDuplicates: true,
   });
 }
 
@@ -88,8 +86,11 @@ export const MCP_SCOPE = "openid profile email offline_access mcp:read mcp:write
 
 export const CIMD_DISCOVERY_ID = CIMD_CLIENT_DISCOVERY_ID;
 
-/** Unique per process, because each suite deletes its own client when it ends. */
-export const MCP_TEST_CLIENT_ID = `mcp-test-client-${randomBytes(8).toString("hex")}`;
+/**
+ * CIMD test client. The id is the HTTPS URL of its metadata document.
+ * It is not a first-party id from `resolveFirstPartyOAuthClients()`.
+ */
+export const MCP_TEST_CLIENT_ID = mcpTestClientId("client");
 
 export function base64url(input: Buffer): string {
   return input.toString("base64url");
@@ -146,6 +147,7 @@ export async function provisionMcpTestClient(
   clientId: string,
   clientDiscoveryId: string | null = CIMD_DISCOVERY_ID,
 ): Promise<void> {
+  registerTestCimdClient(clientId, "MCP spike test client");
   await prisma.oauthClient.upsert({
     create: {
       clientDiscoveryId,

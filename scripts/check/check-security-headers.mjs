@@ -12,17 +12,23 @@
  *    allows any inline script, which is the exact risk the policy exists to
  *    stop.
  *
+ * The desktop app cannot call the builder, because Tauri reads a JSON file. So the check compares
+ * `app.security` in its `tauri.conf.json` with the shared desktop policy and headers.
+ *
  * The check reads the source of each `apps/*\/src/proxy.ts` and the CSP module
  * it delegates to, builds nothing, and needs no browser.
  *
- * Usage: node scripts/check/check-security-headers.mjs
+ * Usage: node --conditions=@bondery/source scripts/check/check-security-headers.mjs
  *        (pnpm run check:security-headers)
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
+import { buildDesktopCsp } from "../../packages/helpers/src/security/csp.ts";
+import { buildDesktopSecurityHeaders } from "../../packages/helpers/src/security/headers.ts";
 import { createCheck } from "./check-report.mjs";
 
 const check = createCheck("check-security-headers");
@@ -155,8 +161,28 @@ for (const app of EXPECTED_APPS) {
   }
 }
 
+const TAURI_CONFIG = "apps/bridge/src-tauri/tauri.conf.json";
+const BRIDGE_PAGE = "apps/bridge/index.html";
+const { security } = JSON.parse(readFileSync(join(repoRoot, TAURI_CONFIG), "utf8")).app;
+// Any other key, such as `devCsp` or `dangerousDisableAssetCspModification`, is a difference too.
+const expectedSecurity = { csp: buildDesktopCsp(), headers: buildDesktopSecurityHeaders() };
+
+if (!isDeepStrictEqual(security, expectedSecurity)) {
+  check.add(
+    `${TAURI_CONFIG}: \`app.security\` differs from the shared desktop policy in` +
+      ` \`@bondery/helpers/security\`. Set it to:\n${JSON.stringify(expectedSecurity, null, 2)}`,
+  );
+}
+
+if (!readFileSync(join(repoRoot, BRIDGE_PAGE), "utf8").includes('<style id="style-nonce">')) {
+  check.add(
+    `${BRIDGE_PAGE}: has no \`<style id="style-nonce">\` tag. Tauri puts the style nonce there, and` +
+      " without it the built app blocks every style that Mantine adds.",
+  );
+}
+
 if (check.violations.length === 0) {
-  check.ok(`${foundApps.length} proxy file(s) use the shared builder`);
+  check.ok(`${foundApps.length} proxy file(s) and the desktop app use the shared builder`);
 } else {
   check.failIfNeeded();
 }

@@ -1,0 +1,41 @@
+# Rules for the crates that Bondery Bridge ships to other computers.
+# Run `pnpm run check:bridge-deps`. CI runs it in bridge-build.yml.
+
+[graph]
+# Only the platforms of the released app. Tauri also lists crates for Linux and mobile.
+targets = ["x86_64-pc-windows-msvc", "x86_64-apple-darwin", "aarch64-apple-darwin"]
+all-features = true
+
+[advisories]
+# A known vulnerability always fails.
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"
+ignore = []
+
+[licenses]
+# Licences that may go into an AGPL-3.0 app. Add one only after you read its terms.
+allow = [
+  "Apache-2.0",
+  "BSD-3-Clause",
+  # The list of root certificates (webpki-roots).
+  "CDLA-Permissive-2.0",
+  "ISC",
+  "MIT",
+  "MIT-0",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Zlib",
+]
+# The crates of this workspace.
+private = { ignore = true }
+
+[bans]
+# Tauri pulls in duplicate versions that this workspace does not choose.
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

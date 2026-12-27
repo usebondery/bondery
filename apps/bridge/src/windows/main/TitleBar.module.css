@@ -1,0 +1,112 @@
+/* The bar has no background of its own: the body colour runs from edge to edge. */
+.bar {
+  app-region: drag;
+  display: flex;
+  flex-shrink: 0;
+  height: var(--bridge-titlebar-height);
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+
+/* The sidebar border runs through the bar without a break. */
+.bar[data-sidebar] .brand {
+  width: var(--bridge-sidebar-width);
+  border-inline-end: 1px solid var(--mantine-color-default-border);
+}
+
+/* The traffic lights sit on the physical left in every writing direction. */
+.bar[data-platform="macos"] .brand {
+  padding-left: 84px;
+}
+
+.logo {
+  display: flex;
+  pointer-events: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.controls {
+  app-region: no-drag;
+  display: flex;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: var(--bridge-titlebar-height);
+  color: var(--mantine-color-text);
+}
+
+.bar[data-unfocused] .name,
+.bar[data-unfocused] .control {
+  color: var(--mantine-color-dimmed);
+}
+
+.control:hover {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.control:active {
+  filter: brightness(0.9);
+}
+
+.control[data-close]:hover,
+.bar[data-unfocused] .control[data-close]:hover {
+  color: var(--mantine-color-white);
+  background-color: rgb(196 43 28);
+}
+
+@media (max-width: 759.98px) {
+  .name {
+    display: none;
+  }
+
+  .bar[data-sidebar] .brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  /* In the macOS rail only the traffic lights remain. */
+  .bar[data-sidebar][data-platform="macos"] .brand {
+    padding-left: 0;
+  }
+
+  .bar[data-sidebar][data-platform="macos"] .logo {
+    display: none;
+  }
+}
+
+/*
+ * Setup views. From 600px the bar lies over the frame, whose panel takes the start side: the
+ * brand goes and that side stays free to drag.
+ */
+@media (min-width: 600px) {
+  .bar[data-setup] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 1;
+  }
+
+  .bar[data-setup] .brand {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .control {
+    color: ButtonText;
+  }
+}

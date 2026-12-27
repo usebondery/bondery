@@ -4,7 +4,14 @@ import type { FeatureId } from "#features/types.js";
 
 export type EnvEnvironment = "development" | "production";
 
-export type TargetId = "api" | "webapp" | "website" | "mobile" | "chrome-extension" | "db";
+export type TargetId =
+  | "api"
+  | "webapp"
+  | "website"
+  | "mobile"
+  | "chrome-extension"
+  | "bridge"
+  | "db";
 
 export type EnvTargetWrite = {
   /** App / package id */

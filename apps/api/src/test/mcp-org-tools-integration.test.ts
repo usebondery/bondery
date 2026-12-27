@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { generateId } from "@bondery/helpers/ids";
 import { contactResponseSchema, groupResponseSchema, tagResponseSchema } from "@bondery/schemas";
+import { mcpTestClientId } from "./cimd-test-client.js";
 import type { ToolSuite } from "./mcp-tool-suite.js";
 
 const { closeToolSuite, createToolSuite, prisma } = await import("./mcp-tool-suite.js");
@@ -15,7 +16,7 @@ const { callTool, deleteConfirmResponses, mcpCallResult, mcpStructuredContent } 
   "./mcp-test-harness.js"
 );
 
-const MCP_CLIENT_ID = "mcp-org-client";
+const MCP_CLIENT_ID = mcpTestClientId("org");
 const MCP_CLIENT_IDS = [MCP_CLIENT_ID];
 
 type ErrorBody = { code?: string } | undefined;

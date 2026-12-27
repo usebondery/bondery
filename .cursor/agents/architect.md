@@ -35,12 +35,13 @@ Writing: default plans and replies use ASD-100 via `bondery-writing` (always-on)
 7. Read `bondery-legal` (`/.agents/skills/bondery-legal/SKILL.md`) when the plan introduces a new vendor integration, new data collection, analytics, AI tools, or retention/deletion behavior
 8. Read `bondery-emails` (`/.agents/skills/bondery-emails/SKILL.md`) when planning notification systems, email templates, ESP/SMTP changes, or transactional email flows
 9. Read `bondery-chrome-extension` (`/.agents/skills/bondery-chrome-extension/SKILL.md`) when planning Chrome extension / WXT / content scripts / CWS listing graphics
-10. Read `bondery-pm` (`/.agents/skills/bondery-pm/SKILL.md`) when planning MAIN work items, weekly cycles, task breakdown, or Plane internal board structure
-11. Use `read` and `search` tools to explore existing patterns, file structures, and conventions in the area you are planning for
-12. Identify what already exists — never rebuild something the codebase already provides
-13. When the task spans unfamiliar or independent areas, use the `agent` tool to explore them in parallel
-14. Record brief **Current State Findings** before designing: the patterns being extended or replaced, relevant constraints, and technical debt that affects this plan
-15. If the task touches `llm-plugins`, read `bondery-llm-plugins` (`/.agents/skills/bondery-llm-plugins/SKILL.md`) first.
+10. Read `bondery-bridge` (`/.agents/skills/bondery-bridge/SKILL.md`) when planning Bondery Bridge, `apps/bridge`, `bridge-core`, or `/bridge` routes
+11. Read `bondery-pm` (`/.agents/skills/bondery-pm/SKILL.md`) when planning MAIN work items, weekly cycles, task breakdown, or Plane internal board structure
+12. Use `read` and `search` tools to explore existing patterns, file structures, and conventions in the area you are planning for
+13. Identify what already exists — never rebuild something the codebase already provides
+14. When the task spans unfamiliar or independent areas, use the `agent` tool to explore them in parallel
+15. Record brief **Current State Findings** before designing: the patterns being extended or replaced, relevant constraints, and technical debt that affects this plan
+16. If the task touches `llm-plugins`, read `bondery-llm-plugins` (`/.agents/skills/bondery-llm-plugins/SKILL.md`) first.
 
 ## Step 0.5: Resolve Ambiguity Before Planning
 

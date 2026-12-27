@@ -83,7 +83,15 @@ const COMPILED_ENTRY = (srcPath, distPath) => ({
  * client must stay internal.
  */
 const PACKAGE_CONFIGS = {
-  "packages/branding/package.json": { srcDir: "src" },
+  "packages/branding/package.json": {
+    extraExports: {
+      "./fonts/Lexend.woff2": {
+        default: "./src/assets/fonts/Lexend.woff2",
+        source: "./src/assets/fonts/Lexend.woff2",
+      },
+    },
+    srcDir: "src",
+  },
   "packages/db/package.json": {
     explicitExports: { ".": "index", "./client": "client", "./release-migrate": "release-migrate" },
     srcDir: "src",

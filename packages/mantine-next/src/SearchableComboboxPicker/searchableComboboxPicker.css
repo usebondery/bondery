@@ -27,39 +27,25 @@
 }
 
 /*
-  Every filled row uses the primary color: hover, keyboard-active, and selected.
-  Text inside must follow, otherwise the dimmed bracket text and the trailing
-  clock stay gray on a purple fill. Mirrors the people-picker rule above.
+  The keyboard-active and the selected row are filled with the primary color. Text inside must
+  follow, otherwise the dimmed bracket text and the trailing clock stay gray on a purple fill.
+  A row under the pointer is not in this list: it gets the light color of `styles.css` and keeps
+  its dark text.
 */
 .searchableComboboxOptionsScroll
-  .mantine-Combobox-option:is(
-    :hover,
-    :focus-visible,
-    [data-combobox-selected],
-    [data-combobox-active]
-  ) {
+  .mantine-Combobox-option:is([data-combobox-selected], [data-combobox-active]) {
   --searchable-combobox-muted: var(--mantine-color-white);
 }
 
 .searchableComboboxOptionsScroll
-  .mantine-Combobox-option:is(
-    :hover,
-    :focus-visible,
-    [data-combobox-selected],
-    [data-combobox-active]
-  )
+  .mantine-Combobox-option:is([data-combobox-selected], [data-combobox-active])
   :is(.mantine-Text-root, span) {
   color: var(--mantine-color-white);
 }
 
 /* Opacity carries the muted look on a filled row instead of a gray color. */
 .searchableComboboxOptionsScroll
-  .mantine-Combobox-option:is(
-    :hover,
-    :focus-visible,
-    [data-combobox-selected],
-    [data-combobox-active]
-  )
+  .mantine-Combobox-option:is([data-combobox-selected], [data-combobox-active])
   [data-muted="true"] {
   color: var(--mantine-color-white);
   opacity: 0.85;

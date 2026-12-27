@@ -1,7 +1,7 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
-import { extractUsername } from "@bondery/helpers";
+import { canonicalSocialHandle } from "@bondery/helpers";
 import { getUserFacingError } from "@bondery/helpers/api";
 import { createContactFromFullNameSchema } from "@bondery/helpers/forms";
 import { getRandomExampleName } from "@bondery/helpers/name";
@@ -148,7 +148,9 @@ export function AddContactForm({
         fullName: values.fullName.trim(),
       });
       const linkedinRaw = values.linkedin.trim();
-      const linkedinHandle = linkedinRaw ? extractUsername("linkedin", linkedinRaw) : undefined;
+      const linkedinHandle = linkedinRaw
+        ? (canonicalSocialHandle("linkedin", linkedinRaw) ?? undefined)
+        : undefined;
 
       const createdContact = await createContactMutation.mutateAsync({
         firstName,
@@ -246,8 +248,10 @@ export function AddContactForm({
             setFocusedField(null);
             const raw = e.currentTarget.value.trim();
             if (raw) {
-              const extracted = extractUsername("linkedin", raw);
-              form.setFieldValue("linkedin", extracted);
+              const extracted = canonicalSocialHandle("linkedin", raw);
+              if (extracted) {
+                form.setFieldValue("linkedin", extracted);
+              }
             }
           }}
           onFocus={() => setFocusedField("linkedin")}

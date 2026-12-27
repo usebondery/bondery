@@ -1,6 +1,7 @@
-import type { PrismaClient } from "@bondery/db";
+import type { Prisma, PrismaClient } from "@bondery/db";
 import type { SocialPlatform } from "@bondery/schemas";
 import type { ContactWithId } from "../data/select-fragments.js";
+import { canonicalHandleForPlatform } from "./canonical-handle.js";
 
 const SOCIAL_PLATFORMS: SocialPlatform[] = [
   "linkedin",
@@ -38,6 +39,8 @@ function asSocialPlatform(value: string): SocialPlatform | null {
 
   return null;
 }
+
+type SocialDb = PrismaClient | Prisma.TransactionClient;
 
 export type { SocialPlatform } from "@bondery/schemas";
 
@@ -85,7 +88,7 @@ export async function attachContactSocials<T extends ContactWithId>(
 
 /** Upserts or deletes a socials handle for a specific person and platform. */
 export async function upsertContactSocials(
-  db: PrismaClient,
+  db: SocialDb,
   input: {
     connectedAt?: string | null;
     handle: string | null | undefined;
@@ -95,13 +98,18 @@ export async function upsertContactSocials(
   },
 ): Promise<void> {
   const { connectedAt, handle, personId, platform, userId } = input;
-  const normalizedHandle = typeof handle === "string" ? handle.trim() : "";
+  const trimmedHandle = typeof handle === "string" ? handle.trim() : "";
 
-  if (normalizedHandle.length === 0) {
+  if (trimmedHandle.length === 0) {
     // biome-ignore lint/plugin: Called from updateContact, extension upsert and merge, which write the sync log for the contact.
     await db.peopleSocial.deleteMany({
       where: { personId, platform, userId },
     });
+    return;
+  }
+
+  const normalizedHandle = canonicalHandleForPlatform(platform, trimmedHandle);
+  if (!normalizedHandle) {
     return;
   }
 
@@ -136,12 +144,12 @@ export async function upsertContactSocials(
 
 /** Finds person id by user and one social platform/handle pair. */
 export async function findPersonIdBySocial(
-  db: PrismaClient,
+  db: SocialDb,
   userId: string,
   platform: SocialPlatform,
   handle: string,
 ): Promise<string | null> {
-  const normalizedHandle = handle.trim();
+  const normalizedHandle = canonicalHandleForPlatform(platform, handle);
   if (!normalizedHandle) {
     return null;
   }

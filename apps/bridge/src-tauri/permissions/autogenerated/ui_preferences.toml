@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ui-preferences"
+description = "Enables the ui_preferences command without any pre-configured scope."
+commands.allow = ["ui_preferences"]
+
+[[permission]]
+identifier = "deny-ui-preferences"
+description = "Denies the ui_preferences command without any pre-configured scope."
+commands.deny = ["ui_preferences"]

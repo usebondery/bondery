@@ -1,0 +1,55 @@
+/* A setup title takes focus on a state change. It is not a control, so it shows no ring. */
+.title {
+  outline: none;
+}
+
+/* A long label wraps, so no translation is cut. */
+.button {
+  height: auto;
+  min-height: var(--button-height);
+  padding-block: 6px;
+}
+
+.buttonLabel {
+  height: auto;
+  overflow: visible;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
+/* `dimmed` fails AA in both themes. */
+.muted,
+.fieldDescription {
+  color: var(--mantine-color-gray-7);
+}
+
+.fieldError {
+  color: var(--mantine-color-red-9);
+}
+
+:global([data-mantine-color-scheme="dark"]) .muted,
+:global([data-mantine-color-scheme="dark"]) .fieldDescription {
+  color: var(--mantine-color-dark-1);
+}
+
+:global([data-mantine-color-scheme="dark"]) .fieldError {
+  color: var(--mantine-color-red-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step {
+    animation: fade 150ms ease-in;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Idle, own server, waiting and their errors start their title at the same height. */
+.step[data-sign-in] {
+  min-height: 340px;
+}

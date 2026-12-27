@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "connector": {
+      "description": "Connector this run belongs to",
+      "enum": ["linkedin"],
+      "type": "string"
+    },
+    "trigger": {
+      "description": "Why the Bridge asked for this run",
+      "enum": ["catch_up", "manual", "schedule"],
+      "type": "string"
+    }
+  },
+  "required": ["connector", "trigger"],
+  "title": "BridgeRunLeaseRequest",
+  "type": "object"
+}

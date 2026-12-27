@@ -1,5 +1,9 @@
 {
   "Approve": "Patvirtinti",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge šiame kompiuteryje nori prisijungti prie {host}.",
+  "BridgeSignOutHint": "Šį kompiuterį gali bet kada atjungti skiltyje Nustatymai → Sinchronizavimas.",
+  "BridgeTitle": "Prisijungti prie Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome plėtinys",
   "Deny": "Atmesti",
   "Description": "{clientName} prašo prieigos prie tavo Bondery paskyros.",

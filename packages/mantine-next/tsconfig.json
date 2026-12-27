@@ -3,7 +3,13 @@
     "outDir": "./dist",
     "rootDir": "./src"
   },
-  "exclude": ["node_modules", "dist", "src/**/*.test.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/__fixtures__/**"
+  ],
   "extends": "@bondery/typescript-config/react-library.json",
   "include": ["src/**/*"]
 }

@@ -249,7 +249,7 @@ describe("idempotency route allowlist", { concurrency: false }, () => {
     app.decorate("features", availableFeatureSnapshot());
     app.decorateRequest("authUser", null);
     app.addHook("onRequest", async (request) => {
-      request.authUser = { email: "ada@example.com", id: USER_ID };
+      request.authUser = { clientId: null, email: "ada@example.com", id: USER_ID };
     });
     app.setErrorHandler((error, request, reply) => {
       const mapped = mapErrorToResponse(error as Parameters<typeof mapErrorToResponse>[0], request);
@@ -320,7 +320,7 @@ async function runConcurrentClaims(): Promise<void> {
   const app = Fastify({ logger: false });
   app.decorateRequest("authUser", null);
   app.addHook("onRequest", async (request) => {
-    request.authUser = { email: user.email, id: user.id };
+    request.authUser = { clientId: null, email: user.email, id: user.id };
   });
   app.setErrorHandler((error, request, reply) => {
     const mapped = mapErrorToResponse(error as Parameters<typeof mapErrorToResponse>[0], request);

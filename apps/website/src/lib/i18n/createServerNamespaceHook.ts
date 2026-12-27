@@ -6,6 +6,8 @@ import type { BranchPrefixFor, NamespaceKey, TranslateFn } from "@bondery/transl
 import { getT } from "next-i18next/server";
 import { resolveMarketingLocale } from "@/lib/i18n/resolveMarketingLocale.server";
 
+type GetTArguments = Parameters<typeof getT>;
+
 /**
  * Load a namespace for an explicit locale. Open Graph image routes must use this:
  * they have `params.lng` and no request headers during `next build`.
@@ -18,10 +20,12 @@ export async function getServerNamespaceTranslations<
   locale: SupportedLocale,
   keyPrefix?: Prefix,
 ): Promise<TranslateFn<Namespace, Prefix>> {
-  const { t } = await getT(namespace as Parameters<typeof getT>[0], {
-    lng: locale,
-    ...(keyPrefix ? { keyPrefix } : {}),
-  });
+  // A plain string on purpose: see `createNamespaceHook`.
+  const prefix: string | undefined = keyPrefix;
+  const { t } = await getT(
+    namespace as GetTArguments[0],
+    { lng: locale, ...(prefix ? { keyPrefix: prefix } : {}) } as GetTArguments[1],
+  );
   return t as TranslateFn<Namespace, Prefix>;
 }
 

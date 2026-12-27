@@ -1,0 +1,32 @@
+---
+title: bridge_device_not_found
+description: The computer id is missing, or that computer belongs to someone else. Both cases use this code. Load the computer list and retry with an id from it.
+last_updated: 2026-12-14
+---
+
+## When this happens
+
+`PATCH /me/bridge/devices/{id}`, `POST /me/bridge/devices/{id}/sign-out`, or `GET /me/bridge/runs?device_id=` did not find that computer for the signed-in user.
+
+## What your integration should do
+
+Call `GET /me/bridge/devices` and retry with an id from that list.
+
+## What end users should see
+
+The settings page reloads the computer list. Product UI should not show the API message.
+
+## Response fields
+
+| Property | Value |
+|----------|-------|
+| **Type** | `not_found_error` |
+| **HTTP status** | 404 |
+| **code** | `bridge_device_not_found` |
+| **doc_url** | `/docs/api/errors/bridge_device_not_found` |
+
+The API `message` field is for developers debugging in logs. Product UI must key off `code` (and `details` for validation). `agent_message` states the same failure plus how to fix the call, for an AI agent.
+
+## Source references
+
+- `apps/api/src/lib/bridge/manage.ts`

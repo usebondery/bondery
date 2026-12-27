@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "recentUrns": {
+      "description": "LinkedIn URNs already seen for this account",
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 500,
+      "type": "array"
+    },
+    "watermarkMs": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Watermark to store, in epoch milliseconds. Null when the page was empty."
+    }
+  },
+  "required": ["recentUrns", "watermarkMs"],
+  "title": "BridgeBaselineResult",
+  "type": "object"
+}

@@ -1,0 +1,84 @@
+/// One Bridge install. `installId` is stable for that computer.
+/// Status strings are validated by Zod in `@bondery/schemas/bridge`, not by a Postgres enum.
+model BridgeDevice {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  /// Generated once by the Bridge. Registration is idempotent for this pair.
+  installId    String    @map("install_id") @db.Uuid
+  name         String
+  platform     String
+  appVersion   String    @map("app_version")
+  /// `authorizationCodeId` of the token family. Not a uuid column: that id is text.
+  oauthGrantId String?   @map("oauth_grant_id")
+  lastSeenAt   DateTime  @map("last_seen_at")
+  signedOutAt  DateTime? @map("signed_out_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user       User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  connectors BridgeDeviceConnector[]
+  runs       BridgeRun[]
+
+  @@unique([userId, installId])
+  @@index([userId, lastSeenAt])
+  @@map("bridge_devices")
+}
+
+model BridgeDeviceConnector {
+  deviceId     String    @map("device_id") @db.Uuid
+  connector    String
+  status       String
+  /// Provider account id. Stored to detect the same account. Never returned to the webapp.
+  accountRef   String?   @map("account_ref")
+  accountLabel String?   @map("account_label")
+  nextRunAt    DateTime? @map("next_run_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  device BridgeDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@id([deviceId, connector])
+  @@map("bridge_device_connectors")
+}
+
+model BridgeRun {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  deviceId   String    @map("device_id") @db.Uuid
+  connector  String
+  trigger    String
+  status     String
+  startedAt  DateTime  @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+  discovered Int       @default(0)
+  imported   Int       @default(0)
+  enriched   Int       @default(0)
+  failed     Int       @default(0)
+  errorCode  String?   @map("error_code")
+
+  user   User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device BridgeDevice    @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  items  BridgeRunItem[]
+
+  /// Lease lookup: latest run for one user and connector, stable on `id`.
+  @@index([userId, connector, startedAt(sort: Desc), id])
+  /// Retention delete is `started_at` older than 90 days. `user_id` is not in that predicate.
+  @@index([startedAt])
+  /// Cascade from `bridge_devices` scans this foreign key.
+  @@index([deviceId])
+  @@map("bridge_runs")
+}
+
+/// Idempotency key and per-run cap row. Owned by the run.
+model BridgeRunItem {
+  runId     String   @map("run_id") @db.Uuid
+  kind      String
+  handle    String
+  personId  String?  @map("person_id") @db.Uuid
+  outcome   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  run BridgeRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, kind, handle])
+  @@map("bridge_run_items")
+}

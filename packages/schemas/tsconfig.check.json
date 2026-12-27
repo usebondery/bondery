@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "${configDir}/tsconfig.check.tsbuildinfo",
+    "types": ["node"]
+  },
+  "exclude": ["node_modules", "dist"],
+  "extends": "./tsconfig.json"
+}

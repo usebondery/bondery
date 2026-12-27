@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "The overlay title bar on macOS drags the window from the page.",
+  "identifier": "ui-macos",
+  "permissions": ["core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize"],
+  "platforms": ["macOS"],
+  "windows": ["main"]
+}

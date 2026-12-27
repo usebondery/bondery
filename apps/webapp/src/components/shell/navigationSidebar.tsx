@@ -4,8 +4,8 @@ import { BonderyDynamicLogotype } from "@bondery/branding/react";
 import { isFeatureAvailable } from "@bondery/helpers/features/client";
 import { WEBAPP_NAME, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { AnchorLink, Kbd, PhotoAvatar, parseShortcutKeys } from "@bondery/mantine-next";
-import { Box, Group, SegmentedControl, Stack, Text, Tooltip } from "@mantine/core";
-import { useHover } from "@mantine/hooks";
+import { SidebarUserCard } from "@bondery/mantine-next/SidebarUserCard";
+import { Box, Group, SegmentedControl, Stack } from "@mantine/core";
 import { spotlight } from "@mantine/spotlight";
 import {
   type Icon,
@@ -37,11 +37,7 @@ import {
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { HOTKEYS } from "@/lib/platform/config";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
-import {
-  NAV_LINK_ITEM_BORDER_RADIUS,
-  NavLinkItem,
-  SIDEBAR_NAV_STACK_CLASSNAME,
-} from "./NavLinkItem";
+import { NavLinkItem, SIDEBAR_NAV_STACK_CLASSNAME } from "./NavLinkItem";
 import { SidebarChatPanel } from "./SidebarChatPanel";
 
 const navIcons: Record<AppNavLabelKey, Icon> = {
@@ -188,7 +184,6 @@ export function NavigationSidebarContent({
   // No chat link means this deployment has no AI chat, so there is no chat mode to be in.
   const isChat = chatLink !== null && (isChatRoute(pathname) || chatModePending);
   const sidebarScrollsWithChatList = !isMobileOverlay && !collapsed && isChat;
-  const { hovered: userCardHovered, ref: userCardRef } = useHover<HTMLDivElement>();
 
   useEffect(() => {
     rememberBrowsePath(pathname);
@@ -227,15 +222,6 @@ export function NavigationSidebarContent({
     }
   }
 
-  const resolveBackgroundColor = () => {
-    if (isMyselfActive) {
-      return "var(--mantine-primary-color-filled)";
-    }
-    if (userCardHovered) {
-      return "var(--mantine-primary-color-light-hover)";
-    }
-    return "transparent";
-  };
   const resolveValue = () => {
     if (isMobileOverlay) {
       return (
@@ -407,75 +393,17 @@ export function NavigationSidebarContent({
         ))}
       </Stack>
 
-      {/* User card — mirrors NavLinkItem structure exactly: same ITEM_PADDING,
-          same justify=flex-start, Avatar replaces the icon. */}
       <Box mb="xs">
-        <Tooltip
-          disabled={!collapsed}
-          label={t("MyselfGreeting", { name: userName })}
-          position="right"
-        >
-          <Group
-            aria-current={isMyselfActive ? "page" : undefined}
-            // Same reasoning as NavLinkItem: active state = background color only.
-            // button-scale-effect-active would apply brightness(0.9) permanently.
-            className="button-scale-effect"
-            gap="sm"
-            justify="flex-start"
-            ref={userCardRef}
-            renderRoot={(props) => <Link href={routeAssert(WEBAPP_ROUTES.MYSELF)} {...props} />}
-            style={{
-              // No inline transition — the button-scale-effect CSS class already
-              // defines transition for transform, filter, AND background-color.
-              // An inline override here would cause transform/filter to snap
-              // instantly (no animation) because inline styles beat CSS classes.
-              backgroundColor: resolveBackgroundColor(),
-              borderRadius: NAV_LINK_ITEM_BORDER_RADIUS,
-              color: isMyselfActive ? "white" : "inherit",
-              paddingBottom: "var(--mantine-spacing-xs)",
-              paddingInlineEnd: "var(--sidebar-icon-pl)",
-              paddingInlineStart: "var(--sidebar-icon-pl)",
-              paddingTop: "var(--mantine-spacing-xs)",
-              textDecoration: "none",
-              width: "100%",
-            }}
-            wrap="nowrap"
-          >
-            {/* Icon-slot wrapper: same 20px width as every NavLinkItem icon so the
-                avatar is visually centred in collapsed state and column-aligned
-                in expanded state. The avatar (sm = 26px) visually overflows
-                by 3px per side, which is fine for a round avatar. */}
-            <Box
-              style={{
-                alignItems: "center",
-                display: "flex",
-                flexShrink: 0,
-                justifyContent: "center",
-                overflow: "visible",
-                width: "var(--sidebar-nav-icon-size)",
-              }}
-            >
-              <PhotoAvatar name={userName} radius="xl" size="sm" src={avatarUrl ?? undefined} />
-            </Box>
-            {!collapsed && (
-              <Text
-                c={isMyselfActive ? "white" : undefined}
-                fw={500}
-                size="sm"
-                style={{
-                  flex: 1,
-                  lineHeight: 1.2,
-                  minWidth: 0,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {userName}
-              </Text>
-            )}
-          </Group>
-        </Tooltip>
+        <SidebarUserCard
+          active={isMyselfActive}
+          ariaLabel={t("MyselfGreeting", { name: userName })}
+          avatar={
+            <PhotoAvatar name={userName} radius="xl" size="sm" src={avatarUrl ?? undefined} />
+          }
+          collapsed={collapsed}
+          name={userName}
+          renderLink={(props) => <Link href={routeAssert(WEBAPP_ROUTES.MYSELF)} {...props} />}
+        />
       </Box>
     </Box>
   );

@@ -10,6 +10,7 @@ Mobile sheet implementation: [../mobile/forms.md](../mobile/forms.md). Mobile ph
 
 - **Required fields:** disable Save / Add until non-empty and format-valid.
 - **Inline errors:** after blur or submit attempt — not aggressive on first keystroke.
+- **Field icon:** give a text field an icon at its start (`leftSection`) that shows what to enter: a server, an email, a link, a search. Use the same icon as the row or dialog that opens the field. The icon does not replace the label.
 - **One handler** for button tap and keyboard submit (mobile Done key).
 
 ---

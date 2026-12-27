@@ -8,7 +8,7 @@ export function installMockApiKeyAuth(
   permission: ApiKeyPermission = "full",
 ): void {
   app.verifyAuth = async (request: FastifyRequest, _reply: FastifyReply) => {
-    request.authUser = { email: "test@example.com", id: "test-user-id" };
+    request.authUser = { clientId: null, email: "test@example.com", id: "test-user-id" };
     request.authApiKey = {
       id: "test-key-id",
       label: "test-key",

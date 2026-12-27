@@ -4,6 +4,7 @@
  */
 
 import type { RouteOptions } from "fastify";
+import { enforceBridgeRequest } from "../bridge/guard.js";
 import {
   registerApiKeyProtectedHooks,
   registerDavAuthHooks,
@@ -89,6 +90,18 @@ export function nativeSessionRoutes(plugin: AppRoutePlugin): AppRoutePlugin {
   return async (fastify) => {
     fastify.addHook("onRoute", stampOpenApiArea("session"));
     registerNativeSessionAuthHooks(fastify);
+    await fastify.register(plugin);
+  };
+}
+
+/**
+ * Bridge device routes: OAuth JWT for `bondery-bridge`, version floor, device header.
+ * Management routes stay on the session shell.
+ */
+export function bridgeRoutes(plugin: AppRoutePlugin): AppRoutePlugin {
+  return async (fastify) => {
+    fastify.addHook("onRoute", stampOpenApiArea("bridge"));
+    fastify.addHook("onRequest", async (request, reply) => enforceBridgeRequest(request, reply));
     await fastify.register(plugin);
   };
 }

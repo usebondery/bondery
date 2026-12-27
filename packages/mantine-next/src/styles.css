@@ -6,6 +6,8 @@
 @import "./NumberedSteps/numberedSteps.css";
 @import "./rails.css";
 @import "./StoreBadgeButton/storeBadgeButton.css";
+@import "./SettingsRow/settingsRow.css";
+@import "./SidebarNavItem/sidebarTokens.css";
 
 :root {
   --transition-time: 200ms;
@@ -247,7 +249,9 @@ button:active .card-press-effect {
   color: var(--action-description-color, var(--mantine-color-dimmed));
 }
 
-.mantine-Combobox-option:hover {
+/* A row that is already filled keeps its fill: its text is white, and white is unreadable on the
+   light hover color. */
+.mantine-Combobox-option:hover:where(:not([data-combobox-selected], [data-combobox-active])) {
   background-color: var(--mantine-primary-color-light);
 }
 

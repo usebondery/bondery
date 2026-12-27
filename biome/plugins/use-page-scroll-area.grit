@@ -1,0 +1,12 @@
+// Rejects a native scroller in the CSS of Bondery Bridge.
+//
+// `PageScrollArea` from `@bondery/mantine-next` draws the same scrollbar as the webapp. A CSS
+// `overflow: auto` shows the scrollbar of the operating system.
+
+language css
+
+CssGenericProperty() as $rule where {
+  $rule <: r"(?s)overflow(?:-x|-y)?\s*:.*\b(?:auto|scroll)\b.*",
+  $filename <: r"(?:.*\W)?apps\Wbridge\Wsrc\W.*",
+  register_diagnostic(span=$rule, message="Use PageScrollArea from @bondery/mantine-next/PageScrollArea, not a CSS overflow.", severity="error")
+}

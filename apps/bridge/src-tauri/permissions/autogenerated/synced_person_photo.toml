@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-synced-person-photo"
+description = "Enables the synced_person_photo command without any pre-configured scope."
+commands.allow = ["synced_person_photo"]
+
+[[permission]]
+identifier = "deny-synced-person-photo"
+description = "Denies the synced_person_photo command without any pre-configured scope."
+commands.deny = ["synced_person_photo"]

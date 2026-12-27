@@ -9,13 +9,16 @@
 // uses `plainTextFromHtml()` or Cheerio. A custom `parseAttributes` in
 // `scripts/check` is the same defect: it reads a tag by hand.
 //
+// A capture group named like a tag (`(?<head>...)`) and its back reference (`\k<head>`)
+// are not tags, so the text before `<` decides.
+//
 // Suppress with `// biome-ignore lint/plugin/no-html-tag-regex: <why this regex is safe>`.
 
 language js
 
 or {
   JsRegexLiteralExpression() as $re where {
-    $re <: r"(?s).*(?:<(?:\\\\/|\\/|/)?(?:script|meta|loc|style|link|html|body|head)\b|<\[\^).*",
+    $re <: r"(?s).*(?:(?:[^?k]|[^(]\?|[^\\]k)<(?:\\\\/|\\/|/)?(?:script|meta|loc|style|link|html|body|head)\b|<\[\^).*",
     $filename <: not r".*\.test\.(?:ts|tsx|mts|js|mjs)",
     $filename <: not r".*\.fixture\.mjs",
     register_diagnostic(span=$re, message="Parse HTML with Cheerio, not a tag regex. Check scripts load the document through `scripts/check/html-markup.mjs`. Product code calls `plainTextFromHtml()` or Cheerio.", severity="error")

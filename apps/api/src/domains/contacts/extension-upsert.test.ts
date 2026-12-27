@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { CONTACT_FIELD_MAX_LENGTHS } from "@bondery/schemas";
+import { resolvePrimarySocial } from "../../lib/extension/helpers.js";
 import { extensionEmptyFieldPatch } from "./extension-upsert.js";
 
 describe("extensionEmptyFieldPatch", () => {
@@ -12,6 +13,13 @@ describe("extensionEmptyFieldPatch", () => {
       ),
       { headline: "Engineer", location: "Prague", notes: "Met at dinner" },
     );
+  });
+
+  it("canonicalises the LinkedIn handle used for find-or-create", () => {
+    assert.deepEqual(resolvePrimarySocial({ linkedin: "Jane-Doe" }), {
+      handle: "jane-doe",
+      platform: "linkedin",
+    });
   });
 
   it("does not overwrite fields that already have values", () => {

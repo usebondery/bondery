@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-people-added"
+description = "Enables the set_people_added command without any pre-configured scope."
+commands.allow = ["set_people_added"]
+
+[[permission]]
+identifier = "deny-set-people-added"
+description = "Denies the set_people_added command without any pre-configured scope."
+commands.deny = ["set_people_added"]

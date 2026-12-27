@@ -142,7 +142,7 @@ export async function createApp(options?: {
   app.decorateRequest("authUser", null);
   if (options?.auth !== false) {
     app.addHook("onRequest", async (request) => {
-      request.authUser = { email: "ada@example.com", id: USER_ID };
+      request.authUser = { clientId: null, email: "ada@example.com", id: USER_ID };
     });
   }
   app.setErrorHandler((error, request, reply) => {

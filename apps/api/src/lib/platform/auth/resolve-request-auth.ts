@@ -15,8 +15,15 @@ import { toFetchHeaders } from "../../auth/request-headers.js";
 import { verifyBonderyAccessJwt } from "../../auth/verify-access-jwt.js";
 
 type ResolvedAuthUser = {
+  /** OAuth `client_id` for a resource JWT. Null for a cookie or opaque session. */
+  clientId: string | null;
   email: string;
   id: string;
+  /**
+   * OAuth session id (`sid`) for a resource JWT.
+   * Null for a cookie or opaque session. Bridge grant binding uses this value.
+   */
+  sessionId: string | null;
 };
 
 function extractBearerToken(request: FastifyRequest): string | undefined {
@@ -28,7 +35,11 @@ function extractBearerToken(request: FastifyRequest): string | undefined {
   return authHeader.slice(BEARER_PREFIX.length).trim() || undefined;
 }
 
-async function loadAuthUser(userId: string): Promise<ResolvedAuthUser | null> {
+async function loadAuthUser(
+  userId: string,
+  clientId: string | null,
+  sessionId: string | null,
+): Promise<ResolvedAuthUser | null> {
   const user = await prisma.user.findUnique({
     select: { email: true, id: true },
     where: { id: userId },
@@ -38,7 +49,22 @@ async function loadAuthUser(userId: string): Promise<ResolvedAuthUser | null> {
     return null;
   }
 
-  return { email: user.email, id: user.id };
+  return { clientId, email: user.email, id: user.id, sessionId };
+}
+
+function sessionIdFromPayload(payload: JWTPayload): string | null {
+  const { sid } = payload;
+  return typeof sid === "string" && sid.length > 0 ? sid : null;
+}
+
+function oauthClientIdFromPayload(payload: JWTPayload): string | null {
+  if (typeof payload["client_id"] === "string" && payload["client_id"].length > 0) {
+    return payload["client_id"];
+  }
+  if (typeof payload["azp"] === "string" && payload["azp"].length > 0) {
+    return payload["azp"];
+  }
+  return null;
 }
 
 function isTrustedOAuthClient(payload: JWTPayload): boolean {
@@ -47,11 +73,7 @@ function isTrustedOAuthClient(payload: JWTPayload): boolean {
     return true;
   }
 
-  const clientId =
-    (typeof payload["client_id"] === "string" && payload["client_id"]) ||
-    (typeof payload["azp"] === "string" && payload["azp"]) ||
-    null;
-
+  const clientId = oauthClientIdFromPayload(payload);
   return Boolean(clientId && trustedClientIds.has(clientId));
 }
 
@@ -85,7 +107,7 @@ export async function resolveOAuthBearerUser(token: string): Promise<ResolvedAut
     return null;
   }
 
-  return loadAuthUser(userId);
+  return loadAuthUser(userId, oauthClientIdFromPayload(payload), sessionIdFromPayload(payload));
 }
 
 /**
@@ -100,8 +122,10 @@ export async function resolveBetterAuthSessionUser(
   }
 
   return {
+    clientId: null,
     email: session.user.email,
     id: session.user.id,
+    sessionId: null,
   };
 }
 

@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "run": {
+      "additionalProperties": false,
+      "description": "Run, including the counts the server stored",
+      "properties": {
+        "connector": {
+          "description": "Connector this run belongs to",
+          "enum": ["linkedin"],
+          "type": "string"
+        },
+        "deviceId": {
+          "description": "Device that ran this sync",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "discovered": {
+          "description": "Connections the run found",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "enriched": {
+          "description": "Profiles the run enriched",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "errorCode": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Machine-readable failure code. Null when the run has no error."
+        },
+        "failed": {
+          "description": "Items the run failed to write",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "finishedAt": {
+          "anyOf": [
+            {
+              "description": "Creation time as ISO 8601 with timezone offset",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Time the run closed. Null while it is open."
+        },
+        "id": {
+          "description": "Run identifier",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "imported": {
+          "description": "Connections the run imported",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "startedAt": {
+          "description": "Time the server opened this run",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "type": "string"
+        },
+        "status": {
+          "description": "Server-owned outcome of a Bridge run",
+          "enum": ["abandoned", "auth_required", "failed", "ok", "partial", "running", "throttled"],
+          "type": "string"
+        },
+        "trigger": {
+          "description": "Why the Bridge asked for this run",
+          "enum": ["catch_up", "manual", "schedule"],
+          "type": "string"
+        }
+      },
+      "required": [
+        "connector",
+        "deviceId",
+        "discovered",
+        "enriched",
+        "errorCode",
+        "failed",
+        "finishedAt",
+        "id",
+        "imported",
+        "startedAt",
+        "status",
+        "trigger"
+      ],
+      "title": "BridgeRunListItem",
+      "type": "object"
+    }
+  },
+  "required": ["run"],
+  "title": "BridgeRunResponse",
+  "type": "object"
+}

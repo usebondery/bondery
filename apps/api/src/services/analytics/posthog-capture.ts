@@ -26,8 +26,32 @@ async function isProductAnalyticsEnabled(ctx: DomainContext): Promise<boolean> {
   return enabled;
 }
 
+type CapturedProductEvent = {
+  distinctId: string;
+  event: string;
+  properties?: Record<string, unknown>;
+};
+
+const capturedProductEvents: CapturedProductEvent[] = [];
+let productEventCaptureEnabled = false;
+
 export function invalidateProductAnalyticsCache(userId: string): void {
   analyticsEnabledCache.delete(userId);
+}
+
+/** Record `captureProductEvent` calls instead of sending them. Tests only. */
+export function enableProductEventCaptureForTests(): void {
+  productEventCaptureEnabled = true;
+  capturedProductEvents.length = 0;
+}
+
+export function disableProductEventCaptureForTests(): void {
+  productEventCaptureEnabled = false;
+  capturedProductEvents.length = 0;
+}
+
+export function productEventsCapturedForTests(distinctId: string): CapturedProductEvent[] {
+  return capturedProductEvents.filter((event) => event.distinctId === distinctId);
 }
 
 /**
@@ -39,6 +63,18 @@ export async function captureProductEvent(
   event: string,
   properties?: Record<string, unknown>,
 ): Promise<void> {
+  if (productEventCaptureEnabled) {
+    if (!(await isProductAnalyticsEnabled(ctx))) {
+      return;
+    }
+    capturedProductEvents.push({
+      distinctId: ctx.user.id,
+      event,
+      properties,
+    });
+    return;
+  }
+
   const posthogClient = getPosthogClient();
   if (!posthogClient) {
     return;

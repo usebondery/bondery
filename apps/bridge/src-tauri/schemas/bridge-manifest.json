@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "example": {
+    "apiBaseUrl": "https://api.usebondery.com",
+    "capabilities": {
+      "linkedinConnectionSync": false
+    },
+    "downloads": [],
+    "minBridgeVersion": "0.1.0",
+    "oauth": {
+      "authorizationEndpoint": "https://api.usebondery.com/auth/oauth2/authorize",
+      "clientId": "bondery-bridge",
+      "issuer": "https://api.usebondery.com/auth",
+      "revocationEndpoint": "https://api.usebondery.com/auth/oauth2/revoke",
+      "scopes": ["openid", "profile", "email", "offline_access", "api:access"],
+      "tokenEndpoint": "https://api.usebondery.com/auth/oauth2/token"
+    },
+    "webappUrl": "https://app.usebondery.com"
+  },
+  "properties": {
+    "apiBaseUrl": {
+      "description": "Base URL of this Bondery API",
+      "format": "uri",
+      "type": "string"
+    },
+    "capabilities": {
+      "additionalProperties": false,
+      "description": "Features this server offers the Bridge",
+      "properties": {
+        "linkedinConnectionSync": {
+          "description": "True when this server accepts LinkedIn connection sync",
+          "type": "boolean"
+        }
+      },
+      "required": ["linkedinConnectionSync"],
+      "title": "BridgeManifestCapabilities",
+      "type": "object"
+    },
+    "downloads": {
+      "description": "Places to get the Bridge. Empty until a Bridge release is published.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "How this download installs: a Microsoft Store page, a Windows .appinstaller file, or a macOS disk image",
+            "enum": ["microsoft-store", "appinstaller", "dmg"],
+            "type": "string"
+          },
+          "url": {
+            "description": "HTTPS URL of the Store page or the file",
+            "format": "uri",
+            "maxLength": 2048,
+            "type": "string"
+          }
+        },
+        "required": ["kind", "url"],
+        "title": "BridgeDownload",
+        "type": "object"
+      },
+      "maxItems": 8,
+      "type": "array"
+    },
+    "minBridgeVersion": {
+      "description": "Oldest Bridge version this server accepts",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "type": "string"
+    },
+    "oauth": {
+      "additionalProperties": false,
+      "description": "OAuth 2.1 endpoints for the Bridge client",
+      "properties": {
+        "authorizationEndpoint": {
+          "description": "OAuth 2.1 authorization endpoint",
+          "format": "uri",
+          "type": "string"
+        },
+        "clientId": {
+          "const": "bondery-bridge",
+          "description": "OAuth client id of the Bridge",
+          "type": "string"
+        },
+        "issuer": {
+          "description": "OAuth issuer identifier",
+          "format": "uri",
+          "type": "string"
+        },
+        "revocationEndpoint": {
+          "description": "OAuth token revocation endpoint",
+          "format": "uri",
+          "type": "string"
+        },
+        "scopes": {
+          "description": "Scopes the Bridge client may request",
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tokenEndpoint": {
+          "description": "OAuth token endpoint",
+          "format": "uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authorizationEndpoint",
+        "clientId",
+        "issuer",
+        "revocationEndpoint",
+        "scopes",
+        "tokenEndpoint"
+      ],
+      "title": "BridgeManifestOAuth",
+      "type": "object"
+    },
+    "webappUrl": {
+      "description": "Origin of the Bondery webapp that people open in a browser",
+      "format": "uri",
+      "type": "string"
+    }
+  },
+  "required": ["apiBaseUrl", "capabilities", "downloads", "minBridgeVersion", "oauth", "webappUrl"],
+  "title": "BridgeManifest",
+  "type": "object"
+}

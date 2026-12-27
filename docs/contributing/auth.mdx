@@ -2,7 +2,7 @@
 title: Authentication
 description: The API is the single OAuth 2.1 authorization server. See how the web app, the mobile app, and the extension sign in as first-party clients.
 icon: Shield
-last_updated: 2026-11-04
+last_updated: 2026-12-22
 ---
 
 The **API** is Bondery's single OAuth 2.1 authorization server. The webapp, mobile app, and Chrome extension are **first-party OAuth clients** of that server — they do not talk to GitHub or LinkedIn directly.
@@ -16,6 +16,7 @@ This page covers local bootstrap and troubleshooting. For production secret stor
 | **Authorization server** | `apps/api` (`/auth/*`) | Issues sessions, OAuth codes, and resource-bound JWTs |
 | **Confidential client** | `apps/webapp` | Server-side BFF — holds an OAuth client secret; browser only sees an encrypted webapp session cookie |
 | **Public clients** | `apps/mobile`, `apps/chrome-extension` | PKCE only — no client secret (cannot be kept secret in a distributed binary) |
+| **Native public client** | `apps/bridge` | Loopback PKCE. Client id is the constant `bondery-bridge`, not an env var. A distributed binary cannot learn a per-server id. Redirect is `http://127.0.0.1/oauth/callback`. The provider ignores the port. |
 | **Upstream IdPs** | GitHub, LinkedIn | Configured only on the API; social login callbacks hit the API, not the webapp |
 
 Webapp `/login` and `/oauth/login` also offer a **passwordless sign-in email** (Better Auth `magicLink` plugin — click the emailed link; no OTP, no passwords). First verify can create the user (`disableSignUp: false`). Mobile login is unchanged (GitHub / LinkedIn).
@@ -29,7 +30,7 @@ User → client (webapp / mobile / extension)
      → client calls API with Bearer JWT (or native session on mobile)
 ```
 
-OAuth clients are **not** registered through a UI or a logged-in session. `apps/api/src/lib/bootstrap/provision-oauth-clients.ts` upserts first-party clients in Postgres from env vars. It runs automatically after migrations in CI (`pnpm run release-migrate`) and self-host deploys (`api` `pre_start` → `release-migrate` CLI).
+OAuth clients are **not** registered through a UI or a logged-in session. `apps/api/src/lib/bootstrap/provision-oauth-clients.ts` upserts first-party clients in Postgres. Webapp and extension ids come from env vars. The Bridge id is `BRIDGE_OAUTH_CLIENT_ID` (`bondery-bridge`). Provisioning runs automatically after migrations in CI (`pnpm run release-migrate`) and self-host deploys (`api` `pre_start` → `release-migrate` CLI).
 
 ## OAuth discovery (API origin)
 

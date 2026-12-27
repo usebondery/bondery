@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "The tray popup. It reads its rows, runs one and closes.",
+  "identifier": "tray",
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-run-tray-action",
+    "allow-tray-popup-view",
+    "allow-tray-popup-layout",
+    "allow-tray-popup-hide",
+    "allow-ui-preferences"
+  ],
+  "windows": ["tray"]
+}

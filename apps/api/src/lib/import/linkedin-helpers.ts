@@ -7,7 +7,7 @@
 
 import type { PrismaClient } from "@bondery/db";
 import type { ScrapedEducationEntry, ScrapedWorkHistoryEntry } from "@bondery/schemas";
-import { uploadContactAvatarAndSetFlag } from "../contacts/avatar-storage.js";
+import { contactHasAvatar, uploadContactAvatarAndSetFlag } from "../contacts/avatar-storage.js";
 import { fetchImage, IMAGE_FETCH_CONCURRENCY } from "../outbound/fetch-image.js";
 import logger from "../platform/logger.js";
 import { mapInBatches } from "../platform/map-in-batches.js";
@@ -160,15 +160,22 @@ export async function upsertLinkedInHistory(
  * Downloads an image from a URL and uploads it as the contact's avatar.
  * The download and the upload finish before the transaction that sets `has_avatar` and writes
  * the sync log, so a phone receives the new photo flag.
+ *
+ * With `keepExisting`, a photo the contact already has stays. The flag is read after the
+ * download, because the user can upload a photo while the download runs.
  */
 export async function updateContactPhoto(
   ctx: SyncedWriteContext,
   contactId: string,
   imageUrl: string,
+  options: { keepExisting?: boolean } = {},
 ): Promise<void> {
   try {
     const image = await fetchImage(imageUrl, { purpose: "social_image" });
     if (!image) {
+      return;
+    }
+    if (options.keepExisting && (await contactHasAvatar(ctx, contactId))) {
       return;
     }
 

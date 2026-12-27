@@ -1,5 +1,9 @@
 {
   "Approve": "Apstiprināt",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge šajā datorā vēlas pierakstīties vietnē {host}.",
+  "BridgeSignOutHint": "Šo datoru vari jebkurā laikā izrakstīt sadaļā Iestatījumi → Sinhronizācija.",
+  "BridgeTitle": "Pierakstīties Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome paplašinājums",
   "Deny": "Noraidīt",
   "Description": "{clientName} pieprasa piekļuvi tavam Bondery kontam.",

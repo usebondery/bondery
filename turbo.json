@@ -134,6 +134,44 @@
     "npm_package_version"
   ],
   "tasks": {
+    "@bondery/bridge#build": {
+      "dependsOn": ["^build"],
+      "env": ["BONDERY_PUBLIC_WEBAPP_URL"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "apps/chrome-extension/.env.production.local",
+        "apps/webapp/.env.production.local",
+        "apps/website/.env.production.local",
+        "apps/api/.env.production.local"
+      ],
+      "outputs": [".next/**", "!.next/cache/**", "tsconfig.tsbuildinfo", "dist/**", "public/**"],
+      "passThroughEnv": [
+        "SYSTEMROOT",
+        "WINDIR",
+        "COMSPEC",
+        "PATHEXT",
+        "PATH",
+        "TEMP",
+        "TMP",
+        "APPDATA",
+        "LOCALAPPDATA",
+        "USERPROFILE",
+        "HOMEDRIVE",
+        "HOMEPATH"
+      ]
+    },
+    "@bondery/bridge#dev": {
+      "cache": false,
+      "env": ["BONDERY_PUBLIC_WEBAPP_URL"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "apps/chrome-extension/.env.development.local",
+        "apps/webapp/.env.development.local",
+        "apps/website/.env.development.local",
+        "apps/api/.env.development.local"
+      ],
+      "persistent": true
+    },
     "@bondery/db#build": {
       "dependsOn": ["db:generate", "^build"],
       "env": ["DATABASE_URL"],

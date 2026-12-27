@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-connect-linkedin-here"
+description = "Enables the connect_linkedin_here command without any pre-configured scope."
+commands.allow = ["connect_linkedin_here"]
+
+[[permission]]
+identifier = "deny-connect-linkedin-here"
+description = "Denies the connect_linkedin_here command without any pre-configured scope."
+commands.deny = ["connect_linkedin_here"]

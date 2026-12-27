@@ -13,12 +13,13 @@ import {
   importantDatesListResponseSchema,
   interactionResponseSchema,
 } from "@bondery/schemas";
+import { mcpTestClientId } from "./cimd-test-client.js";
 import type { ToolSuite } from "./mcp-tool-suite.js";
 
 const { closeToolSuite, createToolSuite, prisma } = await import("./mcp-tool-suite.js");
 const { callTool, mcpCallResult, mcpStructuredContent } = await import("./mcp-test-harness.js");
 
-const MCP_CLIENT_ID = "mcp-tools-client";
+const MCP_CLIENT_ID = mcpTestClientId("tools");
 const MCP_CLIENT_IDS = [MCP_CLIENT_ID];
 
 type ErrorBody = { code?: string } | undefined;
@@ -173,14 +174,14 @@ describe("mCP tool isolation", () => {
       firstName: "Ada",
       instagram: "ada_lovelace",
       lastName: "Lovelace",
-      phones: [{ preferred: true, prefix: "+1", type: "home", value: "5550100" }],
+      phones: [{ preferred: true, prefix: "+1", type: "home", value: "5555550100" }],
     });
     assert.equal(created.statusCode, 200, created.body);
     const createdContent = mcpStructuredContent(created);
     assert.ok(createdContent, created.body);
     const createdContact = createContactResponseSchema.parse(createdContent).contact;
     assert.equal(createdContact.instagram, "ada_lovelace");
-    assert.equal(createdContact.phones?.[0]?.value, "5550100");
+    assert.equal(createdContact.phones?.[0]?.value, "5555550100");
 
     const bySocial = await callTool(app, ownerToken, "get_contact_by_social", {
       handle: "ada_lovelace",

@@ -1,5 +1,9 @@
 {
   "Approve": "Έγκριση",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Το Bondery Bridge σε αυτόν τον υπολογιστή θέλει να συνδεθεί στο {host}.",
+  "BridgeSignOutHint": "Μπορείς να αποσυνδέσεις αυτόν τον υπολογιστή οποιαδήποτε στιγμή από τις Ρυθμίσεις → Συγχρονισμός.",
+  "BridgeTitle": "Σύνδεση στο Bondery Bridge",
   "ChromeExtensionClientName": "Επέκταση Chrome του Bondery",
   "Deny": "Άρνηση",
   "Description": "Αίτημα πρόσβασης στον λογαριασμό σου στο Bondery από: {clientName}.",

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-connect-linkedin-stay"
+description = "Enables the connect_linkedin_stay command without any pre-configured scope."
+commands.allow = ["connect_linkedin_stay"]
+
+[[permission]]
+identifier = "deny-connect-linkedin-stay"
+description = "Denies the connect_linkedin_stay command without any pre-configured scope."
+commands.deny = ["connect_linkedin_stay"]

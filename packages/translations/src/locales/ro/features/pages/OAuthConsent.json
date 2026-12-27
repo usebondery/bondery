@@ -1,5 +1,9 @@
 {
   "Approve": "Aproba",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge de pe acest computer vrea să se conecteze la {host}.",
+  "BridgeSignOutHint": "Poți deconecta acest computer oricând în Setări → Sincronizare.",
+  "BridgeTitle": "Conectează-te la Bondery Bridge",
   "ChromeExtensionClientName": "Extensia Chrome Bondery",
   "Deny": "Refuza",
   "Description": "{clientName} cere acces la contul tău Bondery.",

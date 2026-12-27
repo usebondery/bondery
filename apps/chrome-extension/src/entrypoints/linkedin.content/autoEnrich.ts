@@ -1,14 +1,15 @@
-import { browser } from "wxt/browser";
-import { linkedInHandlesMatch } from "../../features/linkedin/handle";
-import { pollUntil } from "../../features/linkedin/pollUntil";
-import { scrapeLinkedInProfile } from "../../features/linkedin/scrape/scrapeProfile";
 import {
   ensureProfileSectionsLoaded,
+  extractProfilePhotoUrl,
   extractProfileUrnFromComponentKey,
   getTopcard,
-} from "../../features/linkedin/scrape/sduiProfile";
-import { toApiWorkHistory } from "../../features/linkedin/scrape/workExperience";
-import { extractProfilePhotoUrl } from "../../features/linkedin/ui/LinkedInButton";
+  pollUntil,
+  toApiWorkHistory,
+} from "@bondery/connectors/linkedin";
+import { linkedInHandlesMatch } from "@bondery/helpers/platform/linkedin-handle";
+import { browser } from "wxt/browser";
+import { getLinkedInHost } from "../../features/linkedin/host";
+import { scrapeLinkedInProfile } from "../../features/linkedin/profileScraper";
 import { extLog } from "../../lib/log";
 import { getLinkedInUsername } from "./username";
 
@@ -55,7 +56,10 @@ async function waitForEnrichContext(
 
 /** Waits for SDUI topcard + Voyager URN — does not require action buttons (background tabs). */
 async function waitForEnrichScrapeReady(timeoutMs = 15_000): Promise<void> {
-  await pollUntil(() => Boolean(getTopcard() && extractProfileUrnFromComponentKey()), timeoutMs);
+  await pollUntil(
+    () => Boolean(getTopcard(document) && extractProfileUrnFromComponentKey(document)),
+    timeoutMs,
+  );
 }
 
 /**
@@ -135,7 +139,7 @@ async function executeEnrich(context: EnrichContextPayload): Promise<void> {
       await new Promise((resolve) => {
         setTimeout(resolve, 2000);
       });
-      await ensureProfileSectionsLoaded(undefined, 8000);
+      await ensureProfileSectionsLoaded(getLinkedInHost(), 8000);
       profile = await scrapeLinkedInProfile(username);
     }
     const {
@@ -168,7 +172,7 @@ async function executeEnrich(context: EnrichContextPayload): Promise<void> {
           location,
           middleName,
           platform: "linkedin" as const,
-          profileImageUrl: profileImageUrl ?? extractProfilePhotoUrl() ?? undefined,
+          profileImageUrl: profileImageUrl ?? extractProfilePhotoUrl(document) ?? undefined,
           workHistory: toApiWorkHistory(workHistory),
         },
         requestId,

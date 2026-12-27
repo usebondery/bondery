@@ -6,6 +6,7 @@ import type {
 } from "@bondery/schemas";
 import { clampContactIdentity } from "../../lib/contacts/clamp-identity.js";
 import { loadEnrichedContact } from "../../lib/contacts/enrichment.js";
+import { lockSocialHandle } from "../../lib/contacts/social-handle-lock.js";
 import { findPersonIdBySocial } from "../../lib/contacts/socials.js";
 import { resolveExtensionDefaultGroup, resolvePrimarySocial } from "../../lib/extension/helpers.js";
 import { assignContactsToDefaultImportGroup } from "../../lib/import/default-groups.js";
@@ -14,6 +15,7 @@ import {
   uploadAllLinkedInLogos,
   upsertLinkedInHistory,
 } from "../../lib/import/linkedin-helpers.js";
+import { sanitizeNotesHtml } from "../../lib/notes/sanitize-notes-html.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { withSyncedWrite } from "../../lib/sync/synced-write.js";
 import { type DomainContext, DomainError } from "../_shared/context.js";
@@ -50,7 +52,7 @@ export function extensionEmptyFieldPatch(
     patch.location = input.location;
   }
   if (input.notes && !existing.notes) {
-    patch.notes = input.notes;
+    patch.notes = sanitizeNotesHtml(input.notes);
   }
   return clampContactIdentity(patch);
 }
@@ -99,19 +101,48 @@ export async function upsertContactFromExtension(ctx: DomainContext, input: Exte
     );
   }
 
+  await uploadAllLinkedInLogos(user.id, workHistory, educationHistory);
+
   let existingContactId: string | null;
+  let createdContactId: string | null;
   try {
-    existingContactId = await findPersonIdBySocial(
-      db,
-      user.id,
-      primarySocial.platform,
-      primarySocial.handle,
-    );
+    const locked = await withSyncedWrite(ctx, async (sw) => {
+      await lockSocialHandle(sw.db, user.id, primarySocial.platform, primarySocial.handle);
+      const foundId = await findPersonIdBySocial(
+        sw.db,
+        user.id,
+        primarySocial.platform,
+        primarySocial.handle,
+      );
+      if (foundId) {
+        return { createdId: null, existingId: foundId };
+      }
+
+      const cleanedMiddleName = cleanPersonName(middleName);
+      const cleanedLastName = cleanPersonName(lastName);
+      const created = await createContact(
+        { ...ctx, db: sw.db },
+        {
+          ...clampContactIdentity({
+            firstName: cleanPersonName(firstName) || primarySocial.handle || "Unknown",
+            ...(cleanedLastName ? { lastName: cleanedLastName } : {}),
+            ...(cleanedMiddleName ? { middleName: cleanedMiddleName } : {}),
+            ...(headline ? { headline } : {}),
+          }),
+          ...(location ? { location } : {}),
+          ...(notes ? { notes } : {}),
+          ...(primarySocial.platform === "linkedin" ? { linkedin: primarySocial.handle } : {}),
+          ...(primarySocial.platform === "instagram" ? { instagram: primarySocial.handle } : {}),
+          ...(primarySocial.platform === "facebook" ? { facebook: primarySocial.handle } : {}),
+        },
+      );
+      return { createdId: created.data.personId, existingId: null };
+    });
+    existingContactId = locked.existingId;
+    createdContactId = locked.createdId;
   } catch (error) {
     throw internal("contact_failed_to_look_up_contact", error);
   }
-
-  await uploadAllLinkedInLogos(user.id, workHistory, educationHistory);
 
   if (existingContactId) {
     const existingContact = await db.people.findFirst({
@@ -154,22 +185,10 @@ export async function upsertContactFromExtension(ctx: DomainContext, input: Exte
     return { contact, existed: true };
   }
 
-  const cleanedMiddleName = cleanPersonName(middleName);
-  const cleanedLastName = cleanPersonName(lastName);
-  const created = await createContact(ctx, {
-    ...clampContactIdentity({
-      firstName: cleanPersonName(firstName) || primarySocial.handle || "Unknown",
-      ...(cleanedLastName ? { lastName: cleanedLastName } : {}),
-      ...(cleanedMiddleName ? { middleName: cleanedMiddleName } : {}),
-      ...(headline ? { headline } : {}),
-    }),
-    ...(location ? { location } : {}),
-    ...(notes ? { notes } : {}),
-    ...(primarySocial.platform === "linkedin" ? { linkedin: primarySocial.handle } : {}),
-    ...(primarySocial.platform === "instagram" ? { instagram: primarySocial.handle } : {}),
-    ...(primarySocial.platform === "facebook" ? { facebook: primarySocial.handle } : {}),
-  });
-  const newContactId = created.data.personId;
+  if (!createdContactId) {
+    throw internal("contact_failed_to_look_up_contact");
+  }
+  const newContactId = createdContactId;
 
   const extensionGroup = resolveExtensionDefaultGroup(primarySocial.platform);
   if (extensionGroup) {

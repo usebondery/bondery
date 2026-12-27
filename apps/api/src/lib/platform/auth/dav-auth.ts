@@ -181,7 +181,7 @@ function applyVerifiedDevice(request: FastifyRequest, device: VerifiedDevice): v
     userId: device.userId,
     vcardVersion: device.vcardVersion,
   };
-  request.authUser = { email: device.email, id: device.userId };
+  request.authUser = { clientId: null, email: device.email, id: device.userId };
   request.authApiKey = null;
 }
 

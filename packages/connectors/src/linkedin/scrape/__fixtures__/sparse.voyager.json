@@ -1,0 +1,67 @@
+{
+  "handle": "ilario-bexley-4a1c77e0",
+  "routes": [
+    {
+      "body": {
+        "data": {},
+        "included": [
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Profile",
+            "entityUrn": "urn:li:fsd_profile:ACoAAAZsyntheticSparseId0000example",
+            "firstName": "Ilario",
+            "lastName": "Bexley",
+            "publicIdentifier": "ilario-bexley-4a1c77e0"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Position",
+            "companyName": "Bexley Maps",
+            "companyUrn": "urn:li:fsd_company:910002",
+            "dateRange": {
+              "start": {
+                "month": 1,
+                "year": 2019
+              }
+            },
+            "employmentTypeUrn": "urn:li:fsd_employmentType:7",
+            "title": "Cartographer"
+          },
+          {
+            "$type": "com.linkedin.voyager.dash.organization.Company",
+            "entityUrn": "urn:li:fsd_company:910002",
+            "logo": {
+              "vectorImage": {
+                "artifacts": [
+                  {
+                    "fileIdentifyingUrlPathSegment": "100.png",
+                    "width": 100
+                  },
+                  {
+                    "fileIdentifyingUrlPathSegment": "200.png",
+                    "width": 200
+                  }
+                ],
+                "rootUrl": "https://media.example.test/included/bexley-maps/"
+              }
+            }
+          }
+        ]
+      },
+      "match": "dash/profiles"
+    },
+    {
+      "body": {
+        "data": {},
+        "included": [
+          {
+            "$type": "com.linkedin.voyager.dash.identity.profile.Profile",
+            "entityUrn": "urn:li:fsd_profile:ACoAAAZsyntheticSparseId0000example",
+            "firstName": "Ilario",
+            "lastName": "Bexley",
+            "publicIdentifier": "ilario-bexley-4a1c77e0"
+          }
+        ]
+      },
+      "match": "graphql"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildCsp, CSP_REPORT_GROUP } from "#security/csp.js";
+import { buildCsp, buildDesktopCsp, CSP_REPORT_GROUP } from "#security/csp.js";
 
 /** Parses a policy string into directive name → sources. */
 const PATTERN_5C732B_RE = /\s+/u;
@@ -142,5 +142,32 @@ describe("buildCsp", () => {
 
     assert.equal(withoutFrames.has("frame-src"), false);
     assert.deepEqual(withFrames.get("frame-src"), ["'self'", "https://js.stripe.com"]);
+  });
+});
+
+describe("buildDesktopCsp", () => {
+  const policy = parsePolicy(buildDesktopCsp());
+
+  it("allows no inline code and no eval", () => {
+    assert.equal(buildDesktopCsp().includes("unsafe-"), false);
+    assert.deepEqual(policy.get("script-src"), ["'self'"]);
+  });
+
+  it("connects only to the Rust side", () => {
+    assert.deepEqual(policy.get("connect-src"), ["ipc:", "http://ipc.localhost"]);
+  });
+
+  it("is never looser than the web policy", () => {
+    const web = parsePolicy(buildCsp({ nonce: NONCE, variant: "enforced" }));
+    for (const name of ["object-src", "frame-ancestors", "default-src"]) {
+      assert.deepEqual(policy.get(name), web.get(name), name);
+    }
+    for (const name of ["script-src", "style-src", "img-src", "font-src"]) {
+      const allowed = web.get(name) ?? [];
+      const extra = (policy.get(name) ?? []).filter((source) => !allowed.includes(source));
+      assert.deepEqual(extra, [], name);
+    }
+    assert.deepEqual(policy.get("base-uri"), ["'none'"]);
+    assert.deepEqual(policy.get("form-action"), ["'none'"]);
   });
 });

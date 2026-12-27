@@ -9,7 +9,8 @@
     "react-email": "^6.11.16",
     "react-i18next": "^18.0.3",
     "sharp": "^0.35.5",
-    "takumi-js": "^2.20.0"
+    "takumi-js": "^2.20.0",
+    "@takumi-rs/helpers": "2.20.0"
   },
   "description": "Bondery branding assets and icons",
   "devDependencies": {
@@ -238,6 +239,11 @@
       "import": "./dist/typography.js",
       "node": "./dist/typography.js",
       "types": "./src/typography.ts"
+    },
+    "./fonts/Lexend.woff2": {
+      "@bondery/source": "./src/assets/fonts/Lexend.woff2",
+      "development": "./src/assets/fonts/Lexend.woff2",
+      "default": "./src/assets/fonts/Lexend.woff2"
     },
     "./icon-generator": {
       "default": "./scripts/generate-icons.ts",

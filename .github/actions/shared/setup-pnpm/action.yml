@@ -4,12 +4,22 @@ description: >-
   package.json) via pnpm/setup, cache the pnpm store, then run pnpm ci.
   Caller must checkout the repo first.
 
+inputs:
+  cache:
+    description: >-
+      Cache the pnpm store. Windows runners pass "false": the checkout is on
+      D: and the cached store on C:, so pnpm cannot hard link from it and
+      uses a fresh store anyway, and tar cannot restore the global virtual
+      store's links there ("Access is denied" in pnpm ci).
+    required: false
+    default: "true"
+
 runs:
   using: composite
   steps:
     - uses: pnpm/setup@v1
       with:
-        cache: true
+        cache: ${{ inputs.cache == 'true' }}
         install: false
 
     - name: Install dependencies

@@ -1,5 +1,9 @@
 {
   "Approve": "Odobriti",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge na ovom računalu želi se prijaviti na {host}.",
+  "BridgeSignOutHint": "Ovo računalo možeš odjaviti bilo kada u Postavke → Sinkronizacija.",
+  "BridgeTitle": "Prijava u Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome proširenje",
   "Deny": "Odbiti",
   "Description": "{clientName} traži pristup tvom Bondery računu.",

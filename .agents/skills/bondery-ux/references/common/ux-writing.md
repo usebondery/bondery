@@ -68,3 +68,7 @@ Align with [destructive-actions.md](./destructive-actions.md):
 - Technical jargon in user-facing copy (HTTP status, table names).
 - Blaming the user ("Invalid input").
 - Duplicate confirmation in toast + navigation for the same success — see [feedback-and-confirmations.md](./feedback-and-confirmations.md).
+
+## Settings rows
+
+A row whose title says it all has no description: Language, Theme. Add a description only when it tells something new, such as a consequence, the current value, or when it runs.

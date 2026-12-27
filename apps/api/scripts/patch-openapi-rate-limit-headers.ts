@@ -29,6 +29,7 @@ const RETRY_AFTER_REF = "#/components/headers/RetryAfter";
 const UNMETERED_PATHS = new Set([
   "/api-reference",
   "/docs/api",
+  "/bridge/manifest",
   "/extension/manifest",
   "/health/live",
   "/mobile/manifest",

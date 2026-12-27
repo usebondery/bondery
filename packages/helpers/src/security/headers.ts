@@ -30,7 +30,23 @@ const BASE_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
 };
 
-export { PERMISSIONS_POLICY };
+/** The desktop app uses none of these features, so it denies the ones the web apps keep too. */
+const DESKTOP_PERMISSIONS_POLICY: string = PERMISSIONS_POLICY.replaceAll("(self)", "()");
+
+/**
+ * Headers for the bundled pages of the desktop app: `app.security.headers` in `tauri.conf.json`.
+ *
+ * The policy is not here, because Tauri takes it from `app.security.csp`. Tauri has no option for
+ * `Referrer-Policy`, and no page of the app opens a web address.
+ */
+export function buildDesktopSecurityHeaders(): Record<string, string> {
+  return {
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy": DESKTOP_PERMISSIONS_POLICY,
+    "X-Content-Type-Options": "nosniff",
+  };
+}
 
 export type SecurityHeaderInput = {
   /** Enforced policy string from {@link buildCsp}. */
@@ -67,3 +83,5 @@ export function buildSecurityHeaders(input: SecurityHeaderInput): Record<string,
 
   return headers;
 }
+
+export { PERMISSIONS_POLICY };

@@ -1,0 +1,9 @@
+{
+  "handle": "soraya-whitlock-2e7c40b9",
+  "routes": [
+    {
+      "match": "/voyager/",
+      "status": 500
+    }
+  ]
+}

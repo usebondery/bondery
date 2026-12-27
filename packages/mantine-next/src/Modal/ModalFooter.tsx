@@ -4,6 +4,7 @@ import type { MantineSpacing } from "@mantine/core";
 import { Button, Flex, Group, Stack, Switch, VisuallyHidden } from "@mantine/core";
 import { IconCheck, IconTrash } from "@tabler/icons-react";
 import { type ReactElement, type ReactNode, useId } from "react";
+import { ActionButton } from "#ActionButton/ActionButton.js";
 
 /** Equal-width actions below `sm`. Hug content from `sm` up. */
 const MOBILE_EQUAL_BUTTON_FLEX = { base: 1, sm: "none" } as const;
@@ -11,6 +12,8 @@ const MOBILE_EQUAL_BUTTON_FLEX = { base: 1, sm: "none" } as const;
 export interface ModalFooterProps {
   actionColor?: string;
   actionDisabled?: boolean;
+  /** Why the action is off. Prefer it over `actionDisabled`, which gives the user no reason. */
+  actionDisabledReason?: string | null;
   actionHref?: string;
   actionLabel?: string;
   actionLeftSection?: ReactNode;
@@ -70,6 +73,7 @@ export function ModalFooter({
   actionRightSection,
   actionLoading = false,
   actionDisabled,
+  actionDisabledReason,
 }: ModalFooterProps): ReactElement {
   const createMoreDescriptionId = useId();
   const showDanger = Boolean(dangerLabel && onDanger);
@@ -97,19 +101,36 @@ export function ModalFooter({
   const renderActionButton = (layoutProps: {
     flex?: typeof MOBILE_EQUAL_BUTTON_FLEX;
     fullWidth?: boolean;
-  }) =>
-    actionHref ? (
-      <Button
-        component="a"
-        href={actionHref}
-        rel={actionRel}
-        target={actionTarget}
+  }) => {
+    if (actionHref) {
+      return (
+        <Button
+          component="a"
+          href={actionHref}
+          rel={actionRel}
+          target={actionTarget}
+          {...layoutProps}
+          {...actionSharedProps}
+        />
+      );
+    }
+    // One caller always gets the same component: a swap would remount the button and drop its focus.
+    if (actionDisabled !== undefined && actionDisabledReason === undefined) {
+      return (
+        <Button onClick={onAction} type={actionType} {...layoutProps} {...actionSharedProps} />
+      );
+    }
+    const { disabled: _disabled, ...shared } = actionSharedProps;
+    return (
+      <ActionButton
+        disabledReason={actionDisabledReason}
+        onClick={onAction}
+        type={actionType}
         {...layoutProps}
-        {...actionSharedProps}
+        {...shared}
       />
-    ) : (
-      <Button onClick={onAction} type={actionType} {...layoutProps} {...actionSharedProps} />
     );
+  };
 
   if (singleAction) {
     return <Stack mt={mt}>{renderActionButton({ fullWidth: true })}</Stack>;

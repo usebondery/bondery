@@ -12,6 +12,7 @@ interface ImportIntroStepProps {
   icon: TablerIconType;
   iconColor: string;
   introTitle: string;
+  note?: ReactNode;
   onCancel: () => void;
   onContinue: () => void;
   /** Replaces the Tabler icon in the header when set. */
@@ -25,6 +26,7 @@ export function ImportIntroStep({
   icon: Icon,
   iconColor,
   introTitle,
+  note,
   onCancel,
   onContinue,
   visual,
@@ -59,6 +61,8 @@ export function ImportIntroStep({
           ))}
         </Stack>
       </Paper>
+
+      {note}
 
       <ModalFooter
         actionLabel={continueLabel}

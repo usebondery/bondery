@@ -22,8 +22,26 @@ export function notFound(message: string, code: ApiErrorCode): DomainError {
   return new DomainError(message, 404, code);
 }
 
-export function conflict(message: string, code: ApiErrorCode, cause?: unknown): DomainError {
-  return new DomainError(message, 409, code, { cause });
+export function conflict(
+  message: string,
+  code: ApiErrorCode,
+  causeOrDetails?: unknown,
+): DomainError {
+  if (
+    causeOrDetails !== undefined &&
+    typeof causeOrDetails === "object" &&
+    causeOrDetails !== null &&
+    !(causeOrDetails instanceof Error)
+  ) {
+    return new DomainError(message, 409, code, {
+      details: causeOrDetails as Record<string, unknown>,
+    });
+  }
+  return new DomainError(message, 409, code, { cause: causeOrDetails });
+}
+
+export function unprocessable(message: string, code: ApiErrorCode): DomainError {
+  return new DomainError(message, 422, code);
 }
 
 export function payloadTooLarge(message: string, code: ApiErrorCode, cause?: unknown): DomainError {

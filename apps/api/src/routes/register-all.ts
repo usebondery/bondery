@@ -6,6 +6,7 @@
 
 import { API_ROUTES } from "@bondery/helpers";
 import { registerOAuthProvidersRoutes } from "../lib/auth/oauth-providers-routes.js";
+import { registerBridgeManifestRoute } from "../lib/bridge/manifest-route.js";
 import { registerDavHttpMethods } from "../lib/dav/protocol.js";
 import { registerDocsRedirectRoutes } from "../lib/docs/redirect-routes.js";
 import { registerHealthRoutes } from "../lib/health/routes.js";
@@ -13,6 +14,7 @@ import { registerMobileManifestRoute } from "../lib/mobile/manifest-route.js";
 import type { AppFastifyInstance, AppRoutePlugin } from "../lib/platform/fastify-types.js";
 import { registerFeaturesRoutes } from "../lib/platform/features-routes.js";
 import {
+  bridgeRoutes,
   davRoutes,
   integrationRoutes,
   internalRoutes,
@@ -20,6 +22,7 @@ import {
   openApiAreaRoutes,
   sessionRoutes,
 } from "../lib/platform/route-areas.js";
+import { bridgeDeviceRoutes } from "./bridge/index.js";
 import { chatRoutes } from "./chat/index.js";
 import { chatSessionRoutes } from "./chat/sessions.js";
 import { contactIntegrationRoutes } from "./contacts/index.js";
@@ -38,6 +41,7 @@ import { vcardImportRoutes } from "./import/vcard/index.js";
 import { interactionRoutes } from "./interactions/index.js";
 import { mcpRoutes } from "./mcp/index.js";
 import { meApiKeysRoutes } from "./me/api-keys/index.js";
+import { meBridgeDeviceRoutes, meBridgeListRoutes } from "./me/bridge/index.js";
 import { meCarddavRoutes } from "./me/carddav/index.js";
 import { meExportRoutes } from "./me/export/index.js";
 import { meFeedbackRoutes } from "./me/feedback/index.js";
@@ -63,6 +67,7 @@ type RouteMountArea =
   | "integration"
   | "session"
   | "nativeSession"
+  | "bridge"
   | "internal"
   | "publicInternal"
   | "webhook"
@@ -78,6 +83,8 @@ type RouteMount = {
 };
 
 const SHELLS: Record<RouteMountArea, (plugin: AppRoutePlugin) => AppRoutePlugin> = {
+  /** OAuth JWT for the Bridge client, plus the version floor and device header. */
+  bridge: bridgeRoutes,
   /** Plugin composes sub-shells internally (e.g. sync HTTP vs WS ticket auth). */
   composite: (plugin) => plugin,
   /** CardDAV behind HTTP Basic with a device key. */
@@ -136,12 +143,15 @@ const ROUTE_MOUNTS: RouteMount[] = [
   { area: "session", plugin: meSettingsRoutes, prefix: API_ROUTES.ME_SETTINGS },
   { area: "nativeSession", plugin: meStepUpRoutes, prefix: API_ROUTES.ME_STEP_UP },
   { area: "session", plugin: meFeedbackRoutes, prefix: API_ROUTES.ME_FEEDBACK },
+  { area: "session", plugin: meBridgeListRoutes, prefix: API_ROUTES.ME },
   { area: "session", plugin: meApiKeysRoutes, prefix: API_ROUTES.ME_API_KEYS },
+  { area: "session", plugin: meBridgeDeviceRoutes, prefix: API_ROUTES.ME },
   { area: "session", plugin: meCarddavRoutes, prefix: API_ROUTES.ME_CARDDAV },
   { area: "session", plugin: meMcpConsentsRoutes, prefix: API_ROUTES.ME_MCP_CONSENTS },
   { area: "mcp", plugin: mcpRoutes, prefix: API_ROUTES.MCP },
   { area: "composite", plugin: syncRoutes, prefix: API_ROUTES.SYNC },
   { area: "composite", plugin: extensionRoutes, prefix: API_ROUTES.EXTENSION },
+  { area: "bridge", plugin: bridgeDeviceRoutes, prefix: API_ROUTES.BRIDGE },
   { area: "session", plugin: chatRoutes, prefix: API_ROUTES.CHAT },
   { area: "session", plugin: chatSessionRoutes, prefix: API_ROUTES.CHAT_SESSIONS },
   { area: "session", plugin: subscriptionRoutes, prefix: API_ROUTES.SUBSCRIPTIONS },
@@ -172,6 +182,7 @@ export async function registerAllRoutes(fastify: AppFastifyInstance): Promise<vo
   registerHealthRoutes(fastify);
   registerFeaturesRoutes(fastify);
   registerMobileManifestRoute(fastify);
+  registerBridgeManifestRoute(fastify);
   registerDocsRedirectRoutes(fastify);
   registerOAuthProvidersRoutes(fastify);
 

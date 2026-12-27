@@ -16,7 +16,7 @@ function mockRequest(input: {
   url: string;
   method: string;
   permission?: "read" | "full";
-  openApiArea?: "integration" | "session" | "internal";
+  openApiArea?: "integration" | "session" | "internal" | "bridge";
 }): FastifyRequest {
   const log = {
     warn: () => {
@@ -60,6 +60,22 @@ describe("assertApiKeyAccess", () => {
         }),
         mockReply(),
       ),
+    );
+  });
+
+  it("denies bridge routes", () => {
+    assert.throws(
+      () =>
+        assertApiKeyAccess(
+          mockRequest({
+            method: "POST",
+            openApiArea: "bridge",
+            permission: "full",
+            url: "/bridge/devices",
+          }),
+          mockReply(),
+        ),
+      (error: Error & { statusCode?: number }) => error.statusCode === 403,
     );
   });
 

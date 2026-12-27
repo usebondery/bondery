@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "User-facing sync state for one connector",
+  "enum": [
+    "auth_required",
+    "check_in",
+    "linkedin_not_connected",
+    "offline",
+    "ok",
+    "paused",
+    "restricted",
+    "server_unreachable",
+    "signed_out",
+    "stale",
+    "synced_elsewhere",
+    "syncing",
+    "throttled",
+    "unsupported_server",
+    "update_required",
+    "watching"
+  ],
+  "title": "BridgeConnectorStatus",
+  "type": "string"
+}

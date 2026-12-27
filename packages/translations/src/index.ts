@@ -23,6 +23,7 @@ export {
 } from "#config.js";
 export type {
   BranchPrefixFor,
+  BridgeNamespace,
   Catalog,
   ExtensionNamespace,
   LooseTranslateFn,

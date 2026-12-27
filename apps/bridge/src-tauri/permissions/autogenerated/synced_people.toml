@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-synced-people"
+description = "Enables the synced_people command without any pre-configured scope."
+commands.allow = ["synced_people"]
+
+[[permission]]
+identifier = "deny-synced-people"
+description = "Denies the synced_people command without any pre-configured scope."
+commands.deny = ["synced_people"]

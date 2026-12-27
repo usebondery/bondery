@@ -6,6 +6,10 @@ export type {
 export { analyzeSocialFieldInput } from "#socials/analyze-social-input.js";
 export type { WebPageFields } from "#socials/apply-web-page.js";
 export { applyWebPage } from "#socials/apply-web-page.js";
+export type { CanonicalSocialHandleOptions } from "#socials/canonical.js";
+export { canonicalSocialHandle } from "#socials/canonical.js";
+export type { CanonicalSocialFixture } from "#socials/canonical-fixtures.js";
+export { CANONICAL_SOCIAL_FIXTURES } from "#socials/canonical-fixtures.js";
 export { normalizeWebsiteUrl } from "#socials/normalize-website-url.js";
 export type { ContactSocialPlatform } from "#socials/social-brand-colors.js";
 

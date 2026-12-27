@@ -46,7 +46,7 @@ captureEvent("navigation:page_view", { page_name: pageName });
 
 Do not invent new verbs without updating this list and `event-catalog.md`:
 
-`click`, `submit`, `create`, `view`, `add`, `invite`, `update`, `delete`, `remove`, `start`, `end`, `cancel`, `fail`, `generate`, `send`
+`click`, `submit`, `create`, `view`, `add`, `invite`, `update`, `delete`, `remove`, `start`, `end`, `complete`, `cancel`, `fail`, `generate`, `send`
 
 If no verb fits, pick the closest allowed verb and add detail in properties (e.g. `enrichment:contact_update` with `source: "linkedin"`).
 
@@ -89,6 +89,7 @@ Use consistent categories so events group in PostHog:
 | `auth`             | Sign-in and session lifecycle             |
 | `navigation`       | Page views, shell navigation              |
 | `billing`          | Subscription, checkout (server-preferred) |
+| `bridge`           | Desktop Bridge sync runs                  |
 
 Add a new category only when the context is genuinely distinct — avoid one-off categories.
 

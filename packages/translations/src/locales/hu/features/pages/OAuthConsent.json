@@ -1,5 +1,9 @@
 {
   "Approve": "Jóváhagyás",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "A Bondery Bridge ezen a számítógépen be akar jelentkezni ide: {host}.",
+  "BridgeSignOutHint": "Ezt a számítógépet bármikor kijelentkeztetheted itt: Beállítások → Szinkronizálás.",
+  "BridgeTitle": "Bejelentkezés a Bondery Bridge-be",
   "ChromeExtensionClientName": "Bondery Chrome-bővítmény",
   "Deny": "Elutasítás",
   "Description": "A(z) {clientName} hozzáférést kér a Bondery-fiókodhoz.",

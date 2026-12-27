@@ -1,11 +1,12 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
+import type { FirstPartyOAuthClients } from "@bondery/helpers/env/oauth-client-ids";
 import { BETTER_AUTH_BASE_PATH } from "@bondery/helpers/globals/paths";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { Alert, Button, Group, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAlertTriangle, IconCheck, IconX } from "@tabler/icons-react";
+import { IconAlertTriangle, IconCheck, IconDeviceDesktop, IconX } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LoginBrandShell } from "@/components/auth/LoginBrandShell";
@@ -19,10 +20,11 @@ import type { McpAccessLevel } from "@/lib/auth/mcp-access";
 import { mcpAccessOptions } from "@/lib/auth/mcp-access-options";
 import {
   isFirstPartyOAuthClient,
+  oauthConsentPageHost,
   readOAuthPublicClientName,
-  redirectUriIsLoopback,
   resolveFirstPartyConsentClientName,
   resolveThirdPartyConsentClientDisplay,
+  showsOAuthConsentLoopbackWarning,
 } from "@/lib/auth/oauth-consent-client";
 import { resolveOAuthConsentRequestDetails } from "@/lib/auth/oauth-consent-request";
 import { buildSignedOAuthQuery } from "@/lib/auth/signedOAuthQuery";
@@ -102,8 +104,7 @@ async function fetchOAuthPublicClientName(
 }
 
 type OAuthConsentClientProps = {
-  chromeExtensionClientId: string;
-  webappClientId: string;
+  firstPartyClients: FirstPartyOAuthClients;
 };
 
 /**
@@ -111,10 +112,7 @@ type OAuthConsentClientProps = {
  *
  * The AS redirects here with a signed `oauth_query` continuation on the URL.
  */
-export function OAuthConsentClient({
-  chromeExtensionClientId,
-  webappClientId,
-}: OAuthConsentClientProps) {
+export function OAuthConsentClient({ firstPartyClients }: OAuthConsentClientProps) {
   const t = useOAuthConsentTranslations();
   const searchParams = useSearchParams();
   const runtimeConfig = useWebappRuntimeConfig();
@@ -127,8 +125,10 @@ export function OAuthConsentClient({
   const [error, setError] = useState<string | null>(null);
   const [authDetails, setAuthDetails] = useState<{
     client: { hostname?: string; name: string };
+    isBridge: boolean;
     isLoopback: boolean;
     isMcp: boolean;
+    pageHost: string;
     redirect_uri: string;
     scope: string;
   } | null>(null);
@@ -184,21 +184,29 @@ export function OAuthConsentClient({
 
       const requestScopes = splitScopes(request.scope);
       const isMcp = requestScopes.includes("mcp:read") || requestScopes.includes("mcp:write");
-      const firstPartyIds = { chromeExtensionClientId, webappClientId };
-      const isLoopback = redirectUriIsLoopback(request.redirectUri);
+      const isBridge = request.clientId === firstPartyClients.bridge;
+      const isLoopback = showsOAuthConsentLoopbackWarning(
+        request.clientId,
+        firstPartyClients,
+        request.redirectUri,
+      );
+      const pageHost = isBridge ? oauthConsentPageHost(window.location.origin) : "";
 
-      if (isFirstPartyOAuthClient(request.clientId, firstPartyIds)) {
+      if (isFirstPartyOAuthClient(request.clientId, firstPartyClients)) {
         setAuthDetails({
           client: {
             name: resolveFirstPartyConsentClientName(request.clientId, {
-              ...firstPartyIds,
+              ...firstPartyClients,
+              bridgeName: t("BridgeClientName"),
               chromeExtensionName: t("ChromeExtensionClientName"),
               unknownName: t("UnknownClientName"),
               webappName: t("WebappClientName"),
             }),
           },
+          isBridge,
           isLoopback,
           isMcp,
+          pageHost,
           redirect_uri: request.redirectUri,
           scope: request.scope,
         });
@@ -218,8 +226,10 @@ export function OAuthConsentClient({
           fetchedName,
           t("UnknownClientName"),
         ),
+        isBridge: false,
         isLoopback,
         isMcp,
+        pageHost: "",
         redirect_uri: request.redirectUri,
         scope: request.scope,
       });
@@ -348,13 +358,22 @@ export function OAuthConsentClient({
     <LoginBrandShell leftContent="userKey" websiteUrl={websiteUrl}>
       <Stack gap="lg">
         <Stack gap={6}>
-          <Title fw={700} fz="h2" lh={1.15} order={2}>
-            {t("Title")}
-          </Title>
+          <Group gap="sm" wrap="nowrap">
+            {authDetails.isBridge ? (
+              <ThemeIcon color="branding-primary" radius="md" size={40} variant="light">
+                <IconDeviceDesktop size={22} />
+              </ThemeIcon>
+            ) : null}
+            <Title fw={700} fz="h2" lh={1.15} order={2}>
+              {authDetails.isBridge ? t("BridgeTitle") : t("Title")}
+            </Title>
+          </Group>
           <Text c="dimmed" size="md">
-            {t("Description", { clientName: displayName })}
+            {authDetails.isBridge
+              ? t("BridgeDescription", { host: authDetails.pageHost })
+              : t("Description", { clientName: displayName })}
           </Text>
-          {hostname ? (
+          {hostname && !authDetails.isBridge ? (
             <Text c="dimmed" size="sm">
               {hostname}
             </Text>
@@ -368,6 +387,12 @@ export function OAuthConsentClient({
         ) : null}
 
         {resolveValue()}
+
+        {authDetails.isBridge ? (
+          <Text c="dimmed" size="sm">
+            {t("BridgeSignOutHint")}
+          </Text>
+        ) : null}
 
         <Group grow>
           <Button

@@ -1,4 +1,8 @@
-import { type ContactSocialFieldKey, extractUsername } from "@bondery/helpers";
+import {
+  type ContactSocialFieldKey,
+  extractUsername,
+  processContactSocialFieldValue,
+} from "@bondery/helpers";
 import { normalizedSocialHandleSchema } from "@bondery/helpers/forms";
 import { socialHandleInputSchema } from "@bondery/schemas";
 import { IconCheck, IconTrash } from "@tabler/icons-react-native";
@@ -45,12 +49,14 @@ function getDisplayValue(platform: ContactSocialFieldKey, value: string): string
     platform === "linkedin" ||
     platform === "instagram" ||
     platform === "facebook" ||
-    platform === "whatsapp"
+    platform === "whatsapp" ||
+    platform === "website" ||
+    platform === "signal"
   ) {
-    return extractUsername(platform, value);
+    return processContactSocialFieldValue(platform, value).value;
   }
 
-  return value;
+  return extractUsername(platform, value);
 }
 
 /**

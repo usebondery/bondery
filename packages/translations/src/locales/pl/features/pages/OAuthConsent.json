@@ -1,5 +1,9 @@
 {
   "Approve": "Zatwierdź",
+  "BridgeClientName": "Bondery Bridge",
+  "BridgeDescription": "Bondery Bridge na tym komputerze chce zalogować się do {host}.",
+  "BridgeSignOutHint": "Możesz wylogować ten komputer w dowolnej chwili w Ustawienia → Synchronizacja.",
+  "BridgeTitle": "Zaloguj się do Bondery Bridge",
   "ChromeExtensionClientName": "Bondery Chrome Extension",
   "Deny": "Odrzuć",
   "Description": "{clientName} prosi o dostęp do Twojego konta Bondery.",

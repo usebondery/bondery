@@ -34,6 +34,7 @@ const FORBIDDEN_IN_ROUTES = [
   "registerSessionAuthHooks",
   "registerNativeSessionAuthHooks",
   "registerInternalAuthHooks",
+  "enforceBridgeRequest",
   "fastify.auth([fastify.verify",
 ] as const;
 

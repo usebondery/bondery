@@ -1,0 +1,11 @@
+{
+  "appVersion": "0.1.0",
+  "connectors": [
+    {
+      "accountLabel": "Sam Example",
+      "accountRef": null,
+      "connector": "linkedin",
+      "status": "watching"
+    }
+  ]
+}

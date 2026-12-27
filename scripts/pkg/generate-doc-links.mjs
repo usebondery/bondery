@@ -1,4 +1,5 @@
 // Scans docs markdown frontmatter and generates the in-app doc link registry.
+// Pass --check to fail, without writing, when the committed file differs from the output.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,7 @@ const MDX_RE = /\.mdx$/u;
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, "../..");
 const DOCS_DIR = join(REPO_ROOT, "docs");
+const CHECK_ONLY = process.argv.includes("--check");
 const OUTPUT_FILE = join(REPO_ROOT, "packages/helpers/src/docs/doc-links.generated.ts");
 
 function walkMarkdownFiles(dir, acc = []) {
@@ -46,6 +48,14 @@ function defaultDocPath(filePath) {
     return withoutExt.slice(0, -"/index".length);
   }
   return withoutExt;
+}
+
+/** Sorts by code point so the order does not depend on the machine's locale. */
+function compareCodePoints(left, right) {
+  if (left < right) {
+    return -1;
+  }
+  return left > right ? 1 : 0;
 }
 
 function main() {
@@ -91,7 +101,7 @@ function main() {
     return;
   }
 
-  const sortedIds = [...entries.keys()].sort((left, right) => left.localeCompare(right));
+  const sortedIds = [...entries.keys()].sort(compareCodePoints);
   const lines = sortedIds.map((id) => {
     const entry = entries.get(id);
     const pathPart = `path: ${JSON.stringify(entry.path)}`;
@@ -107,9 +117,21 @@ ${lines.join("\n")}
 export type DocId = keyof typeof DOC_LINKS;
 `;
 
+  const current = existsSync(OUTPUT_FILE) ? readFileSync(OUTPUT_FILE, "utf8") : null;
+
+  if (CHECK_ONLY) {
+    if (current !== output) {
+      console.error(
+        `${relative(REPO_ROOT, OUTPUT_FILE)} is out of date. Run: pnpm run generate:doc-links`,
+      );
+      process.exitCode = 1;
+    }
+    return;
+  }
+
   // Write only on a real change. This file is helpers source: touching it unchanged made every
   // docs check rebuild helpers, every package that depends on it, and restart the dev API.
-  if (existsSync(OUTPUT_FILE) && readFileSync(OUTPUT_FILE, "utf8") === output) {
+  if (current === output) {
     console.log(`Doc links unchanged (${sortedIds.length}) in ${relative(REPO_ROOT, OUTPUT_FILE)}`);
   } else {
     writeFileSync(OUTPUT_FILE, output, "utf8");

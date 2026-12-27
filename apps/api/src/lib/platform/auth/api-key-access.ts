@@ -22,7 +22,7 @@ function isApiKeyAllowedOnRoute(request: FastifyRequest, path: string): boolean 
     return true;
   }
 
-  if (area === "session" || area === "internal") {
+  if (area === "session" || area === "internal" || area === "bridge") {
     return false;
   }
 

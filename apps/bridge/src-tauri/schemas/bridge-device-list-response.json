@@ -1,0 +1,213 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "devices": {
+      "description": "Computers registered for this account. The provider account id is omitted.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "appVersion": {
+            "description": "Bridge semver running on this computer",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "connectors": {
+            "description": "Connectors on this computer. The provider account id is omitted.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "accountLabel": {
+                  "anyOf": [
+                    {
+                      "maxLength": 120,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Display name of the connected account. Null when none is connected."
+                },
+                "connector": {
+                  "description": "Connector this run belongs to",
+                  "enum": ["linkedin"],
+                  "type": "string"
+                },
+                "nextRunAt": {
+                  "anyOf": [
+                    {
+                      "description": "Creation time as ISO 8601 with timezone offset",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Next time this connector may run"
+                },
+                "status": {
+                  "description": "User-facing sync state for one connector",
+                  "enum": [
+                    "auth_required",
+                    "check_in",
+                    "linkedin_not_connected",
+                    "offline",
+                    "ok",
+                    "paused",
+                    "restricted",
+                    "server_unreachable",
+                    "signed_out",
+                    "stale",
+                    "synced_elsewhere",
+                    "syncing",
+                    "throttled",
+                    "unsupported_server",
+                    "update_required",
+                    "watching"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": ["accountLabel", "connector", "nextRunAt", "status"],
+              "title": "BridgeDeviceConnectorListItem",
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Device identifier",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "installId": {
+            "description": "Install id the Bridge generated once",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "lastRun": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "errorCode": {
+                    "anyOf": [
+                      {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Machine-readable failure code. Null when the run has no error."
+                  },
+                  "finishedAt": {
+                    "anyOf": [
+                      {
+                        "description": "Creation time as ISO 8601 with timezone offset",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Time the run closed. Null while it is open."
+                  },
+                  "id": {
+                    "description": "Run identifier",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  "startedAt": {
+                    "description": "Time the server opened this run",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+                    "type": "string"
+                  },
+                  "status": {
+                    "description": "Server-owned outcome of a Bridge run",
+                    "enum": [
+                      "abandoned",
+                      "auth_required",
+                      "failed",
+                      "ok",
+                      "partial",
+                      "running",
+                      "throttled"
+                    ],
+                    "type": "string"
+                  },
+                  "trigger": {
+                    "description": "Why the Bridge asked for this run",
+                    "enum": ["catch_up", "manual", "schedule"],
+                    "type": "string"
+                  }
+                },
+                "required": ["errorCode", "finishedAt", "id", "startedAt", "status", "trigger"],
+                "title": "BridgeDeviceLastRun",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Newest run on this computer. Null when none."
+          },
+          "lastSeenAt": {
+            "description": "Last heartbeat from this computer",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+            "type": "string"
+          },
+          "name": {
+            "description": "Computer name. The user can rename it.",
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "platform": {
+            "description": "Operating system of this computer",
+            "enum": ["macos", "windows"],
+            "type": "string"
+          },
+          "signedOutAt": {
+            "anyOf": [
+              {
+                "description": "Creation time as ISO 8601 with timezone offset",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Time this computer was signed out. Null while it is active."
+          }
+        },
+        "required": [
+          "appVersion",
+          "id",
+          "installId",
+          "lastSeenAt",
+          "name",
+          "platform",
+          "signedOutAt",
+          "connectors",
+          "lastRun"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": ["devices"],
+  "title": "BridgeDeviceListResponse",
+  "type": "object"
+}

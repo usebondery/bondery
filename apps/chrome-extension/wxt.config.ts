@@ -71,10 +71,7 @@ export default defineConfig({
       ] as const;
       const missing = requiredEnvVars.filter((key) => !process.env[key]?.trim());
 
-      assertDistinctFirstPartyOAuthClientIds(
-        process.env["BONDERY_PUBLIC_OAUTH_CLIENT_ID"],
-        process.env["BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID"],
-      );
+      assertDistinctFirstPartyOAuthClientIds();
 
       if (missing.length > 0) {
         const message = `[wxt] Missing required environment variables: ${missing.join(", ")}`;

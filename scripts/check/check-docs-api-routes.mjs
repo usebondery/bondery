@@ -48,6 +48,7 @@ const EXCLUDED_DIRECTORIES = new Set(["_generated"]);
  */
 const API_FIRST_SEGMENTS = new Set([
   "auth",
+  "bridge",
   "chat",
   "contacts",
   "extension",

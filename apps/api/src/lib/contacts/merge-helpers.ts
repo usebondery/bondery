@@ -7,6 +7,7 @@
  */
 
 import { phoneIdentityKey } from "@bondery/helpers/phone";
+import { canonicalSocialHandle } from "@bondery/helpers/socials";
 import type {
   MergeConflictChoice,
   MergeConflictField,
@@ -15,10 +16,6 @@ import type {
 } from "@bondery/schemas";
 
 import { mergeContactsRequestSchema } from "@bondery/schemas";
-
-const HTTP_PROTOCOL_PATTERN = /^https?:\/\//u;
-const WWW_PREFIX_PATTERN = /^www\./u;
-const TRAILING_SLASH_PATTERN = /\/$/u;
 
 // ── Constants ────────────────────────────────────────────────────
 
@@ -128,22 +125,15 @@ export function normalizePhoneValue(prefix: string | null | undefined, value: st
   return phoneIdentityKey(prefix ?? "", value);
 }
 
-export function normalizeSocialHandle(value: string | null | undefined): string {
+export function normalizeSocialHandle(
+  value: string | null | undefined,
+  platform = "linkedin",
+): string {
   if (!value) {
     return "";
   }
 
-  return normalizeDiacritics(value)
-
-    .trim()
-
-    .toLowerCase()
-
-    .replace(HTTP_PROTOCOL_PATTERN, "")
-
-    .replace(WWW_PREFIX_PATTERN, "")
-
-    .replace(TRAILING_SLASH_PATTERN, "");
+  return canonicalSocialHandle(platform, value) ?? "";
 }
 
 export function toFullNameKey(person: { first_name: string; last_name: string | null }): string {

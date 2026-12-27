@@ -7,7 +7,13 @@
     "rootDir": "./src",
     "types": ["node"]
   },
-  "exclude": ["node_modules", "dist"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/__fixtures__/**"
+  ],
   "extends": "@bondery/typescript-config/base.json",
   "include": ["src/**/*"]
 }

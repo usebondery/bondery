@@ -1,3 +1,4 @@
+import { canonicalHandleForPlatform } from "../contacts/canonical-handle.js";
 import type { SocialPlatform } from "../contacts/socials.js";
 
 export function resolvePrimarySocial(payload: {
@@ -5,16 +6,19 @@ export function resolvePrimarySocial(payload: {
   linkedin?: string;
   facebook?: string;
 }): { platform: SocialPlatform; handle: string } | null {
-  if (payload.instagram?.trim()) {
-    return { handle: payload.instagram.trim(), platform: "instagram" };
+  const instagram = canonicalHandleForPlatform("instagram", payload.instagram);
+  if (instagram) {
+    return { handle: instagram, platform: "instagram" };
   }
 
-  if (payload.linkedin?.trim()) {
-    return { handle: payload.linkedin.trim(), platform: "linkedin" };
+  const linkedin = canonicalHandleForPlatform("linkedin", payload.linkedin);
+  if (linkedin) {
+    return { handle: linkedin, platform: "linkedin" };
   }
 
-  if (payload.facebook?.trim()) {
-    return { handle: payload.facebook.trim(), platform: "facebook" };
+  const facebook = canonicalHandleForPlatform("facebook", payload.facebook);
+  if (facebook) {
+    return { handle: facebook, platform: "facebook" };
   }
 
   return null;

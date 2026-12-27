@@ -1,3 +1,4 @@
+export { ActionButton, type ActionButtonProps } from "#ActionButton/index.js";
 export {
   ACTION_ICON_GRAPHIC_SCALE,
   ActionIconButton,
@@ -156,6 +157,7 @@ export { PersonAvatarTooltip } from "#nextjs/PersonAvatar/PersonAvatarTooltip.js
 export { PersonAvatarGroup } from "#nextjs/PersonAvatarGroup/index.js";
 export { PersonCard, type PersonCardProps } from "#nextjs/PersonCard/index.js";
 export { PersonChip, type PersonChipProps } from "#nextjs/PersonChip/index.js";
+export { PageScrollArea, type PageScrollAreaProps } from "#PageScrollArea/index.js";
 export { PeopleMultiPickerInput } from "#PeopleMultiPickerInput/index.js";
 export {
   type PersonChipSize,

@@ -49,6 +49,9 @@ export const mergeRecommendationReasonSchema = z.enum([
   "fullName",
   "email",
   "phone",
+  "same_linkedin_handle",
+  "same_instagram_handle",
+  "same_facebook_handle",
 ]) satisfies z.ZodType<MergeRecommendationReason>;
 
 export const mergeRecommendationSchema = z.object({
