@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge nu s-a sincronizat de {weekday}"
     }
   },
+  "People": {
+    "Added": "Adăugat",
+    "AddedWithDetails": "Adăugat cu detaliile profilului",
+    "AlreadyThere": "Deja în Bondery",
+    "Count": "Persoane sincronizate în ultimele 90 de zile: {count}",
+    "DetailsAdded": "Detaliile profilului au fost adăugate",
+    "EmptyBody": "Persoanele apar aici după ce Bondery Bridge le adaugă sau le citește profilul de pe LinkedIn.",
+    "EmptyTitle": "Nu există încă persoane sincronizate",
+    "LoadFailed": "Bondery Bridge nu a putut încărca persoanele sincronizate.",
+    "MoreFailed": "Restul listei nu s-a încărcat.",
+    "NoMatch": "Nicio persoană sincronizată nu corespunde cu „{search}”.",
+    "NoMatchHelp": "Lista acoperă ultimele 90 de zile.",
+    "NotRead": "Profilul nu a fost citit",
+    "NotReadHelp": "LinkedIn nu a afișat acest profil. Bondery Bridge încearcă din nou după 30 de zile.",
+    "Open": "Deschide {name} în Bondery",
+    "Search": "Caută după nume",
+    "SeeSync": "Vezi starea sincronizării",
+    "Title": "Persoane sincronizate"
+  },
   "Preferences": {
     "Dark": "Întunecat",
     "Language": "Limbă",

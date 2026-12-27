@@ -106,6 +106,12 @@ pub async fn refresh_photo<F: PhotoFetch>(
     save(db, slot, bare.as_str(), &data)
 }
 
+/// The photo at an address that the Bondery server gave, as a `data:` URL. It is not stored.
+pub async fn photo_at<F: PhotoFetch>(fetch: &F, url: &str) -> Option<String> {
+    let url = PhotoOwner::User.allowed(url)?;
+    data_url(&fetch.fetch(&url).await?)
+}
+
 /// The stored photo of this slot as a `data:` URL.
 ///
 /// # Errors

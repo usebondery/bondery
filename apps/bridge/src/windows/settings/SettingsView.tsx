@@ -1,20 +1,22 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { ActionButton } from "@bondery/mantine-next/ActionButton";
 import { Alert } from "@mantine/core";
-import { IconAlertTriangle, IconRefresh, IconSettings } from "@tabler/icons-react";
+import { IconAlertTriangle, IconRefresh, IconSettings, IconUsers } from "@tabler/icons-react";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import type { MainView } from "../../lib/ipc";
 import { useBridgeSnapshot } from "../../lib/useBridgeSnapshot";
 import { Sidebar } from "../main/Sidebar";
+import { PeoplePage } from "../people/PeoplePage";
 import { LoadingCards } from "./LoadingCards";
 import { PageFrame } from "./PageFrame";
 import { SettingsPage } from "./SettingsPage";
 import { type PageProps, SyncPage } from "./SyncPage";
 
-type AppPage = "sync" | "general";
+type AppPage = "sync" | "people" | "general";
 
 const ICONS = {
   general: IconSettings,
+  people: IconUsers,
   sync: IconRefresh,
 };
 
@@ -31,6 +33,7 @@ function SettingsView({ notice, onNavigate, page }: SettingsViewProps) {
   const { failed, reload, snapshot } = useBridgeSnapshot();
   const titles = {
     general: t("Settings.Title"),
+    people: t("People.Title"),
     sync: t("Settings.Tabs.Sync"),
   };
 
@@ -69,6 +72,9 @@ function SettingsView({ notice, onNavigate, page }: SettingsViewProps) {
 function Page({ notice, onNavigate, page, ...props }: PageProps & SettingsViewProps) {
   if (page === "general") {
     return <SettingsPage onNavigate={onNavigate} {...props} />;
+  }
+  if (page === "people") {
+    return <PeoplePage onNavigate={onNavigate} />;
   }
   return <SyncPage notice={notice} {...props} />;
 }

@@ -8,7 +8,7 @@ export type AddPeopleToGroupSelectionModalPrefix = never;
 
 export type AppNavigationPrefix = never;
 
-export type BridgePrefix = "Common" | "Connect" | "Done" | "Notice" | "Notice.AttentionOn" | "Notice.CheckIn" | "Notice.LinkedInSignIn" | "Notice.PeopleAdded" | "Notice.Restricted" | "Notice.SignedOut" | "Notice.StillRunning" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "Preferences" | "Settings" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm" | "Settings.General" | "Settings.Sync" | "Settings.Tabs" | "Tray" | "Tray.HoverLabel" | "Tray.Status" | "Weekday" | "Welcome" | "Window";
+export type BridgePrefix = "Common" | "Connect" | "Done" | "Notice" | "Notice.AttentionOn" | "Notice.CheckIn" | "Notice.LinkedInSignIn" | "Notice.PeopleAdded" | "Notice.Restricted" | "Notice.SignedOut" | "Notice.StillRunning" | "Notice.Throttled" | "Notice.UpdateRequired" | "Notice.Watchdog" | "People" | "Preferences" | "Settings" | "Settings.Account" | "Settings.Advanced" | "Settings.Confirm" | "Settings.General" | "Settings.Sync" | "Settings.Tabs" | "Tray" | "Tray.HoverLabel" | "Tray.Status" | "Weekday" | "Welcome" | "Window";
 
 export type CommandPalettePrefix = never;
 

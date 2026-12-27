@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use bridge_core::{
     now_ms, BridgeCore, MainView, MenuAction, MenuPlatform, PresentQuery, StatusProjection,
-    WelcomeState, WindowState,
+    WelcomeState, WhenFormat, WindowState,
 };
 use serde::Serialize;
 use specta::Type;
@@ -18,7 +18,8 @@ use crate::shell::{
 };
 use crate::shell::{
     control_main, hide_popup, layout_popup, menu_data, popup_view, run_action, PageView,
-    PrimaryAction, ThemeChoice, TrayBadge, TrayPopupView, UiPreferences, WindowAction,
+    PrimaryAction, SyncedPeople, ThemeChoice, TrayBadge, TrayPopupView, UiPreferences,
+    WindowAction,
 };
 
 #[derive(Clone, Debug, Serialize, Type)]
@@ -420,6 +421,50 @@ pub fn open_import(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
 pub fn open_people(state: State<'_, Arc<BridgeCore>>) -> Result<(), String> {
     state
         .open_stored_url("/app/people")
+        .map_err(|error| user_error(&error))
+}
+
+/// One page of the people that runs added or read.
+#[tauri::command]
+pub async fn synced_people(
+    state: State<'_, Arc<BridgeCore>>,
+    search: String,
+    offset: u32,
+) -> Result<SyncedPeople, String> {
+    let core = Arc::clone(&state);
+    let locale = locale(&core);
+    let format = WhenFormat {
+        locale: &locale,
+        now_unix: now_unix(),
+        time_zone: time_zone(),
+    };
+    core.synced_people(&search, offset, &format)
+        .await
+        .map(SyncedPeople::from)
+        .map_err(|error| {
+            log::warn!("read synced people: {}", error.code());
+            user_error(&error)
+        })
+}
+
+/// The photo of a listed person as a `data:` URL.
+#[tauri::command]
+pub async fn synced_person_photo(
+    state: State<'_, Arc<BridgeCore>>,
+    person_id: String,
+) -> Result<Option<String>, String> {
+    let core = Arc::clone(&state);
+    Ok(core.synced_person_photo(&person_id).await)
+}
+
+#[tauri::command]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Tauri command extractors pass AppHandle, State, and deserialized arguments by value"
+)]
+pub fn open_person(state: State<'_, Arc<BridgeCore>>, person_id: String) -> Result<(), String> {
+    state
+        .open_person(&person_id)
         .map_err(|error| user_error(&error))
 }
 

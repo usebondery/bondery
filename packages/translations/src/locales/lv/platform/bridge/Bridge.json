@@ -87,6 +87,25 @@
       "Title": "Nav sinhronizācijas vēlāk kā {weekday}"
     }
   },
+  "People": {
+    "Added": "Pievienots",
+    "AddedWithDetails": "Pievienots kopā ar profila informāciju",
+    "AlreadyThere": "Jau ir Bondery",
+    "Count": "Sinhronizēts pēdējo 90 dienu laikā: {count}",
+    "DetailsAdded": "Pievienota profila informācija",
+    "EmptyBody": "Cilvēki parādās šeit pēc tam, kad Bondery Bridge tos pievieno vai izlasa viņu LinkedIn profilu.",
+    "EmptyTitle": "Vēl nav sinhronizētu cilvēku",
+    "LoadFailed": "Bondery Bridge nevarēja ielādēt sinhronizētos cilvēkus.",
+    "MoreFailed": "Pārējā saraksta daļa netika ielādēta.",
+    "NoMatch": "Neviens sinhronizētais cilvēks neatbilst meklējumam „{search}”.",
+    "NoMatchHelp": "Saraksts aptver pēdējās 90 dienas.",
+    "NotRead": "Profils nav izlasīts",
+    "NotReadHelp": "LinkedIn neparādīja šo profilu. Bondery Bridge mēģinās vēlreiz pēc 30 dienām.",
+    "Open": "Atvērt {name} Bondery",
+    "Search": "Meklēt pēc vārda",
+    "SeeSync": "Skatīt sinhronizācijas statusu",
+    "Title": "Sinhronizētie cilvēki"
+  },
   "Preferences": {
     "Dark": "Tumšs",
     "Language": "Valoda",

@@ -21,6 +21,7 @@ mod reachability;
 mod settings;
 mod shell;
 mod sync;
+mod synced_people;
 
 pub use account::{BridgeCore, CoreConfig, OpenBrowser, SignedIn};
 pub use connector::{
@@ -57,6 +58,7 @@ pub use sync::scheduler::{
     should_start_scheduled, sync_now_allowed, DEFAULT_SYNC_HOUR, TICK_SECONDS,
 };
 pub use sync::state::{project_status, NotifyPlan, StatusProjection, TrayIcon};
+pub use synced_people::{ProfileResult, SyncedPeople, SyncedPerson, WhenFormat};
 
 pub mod schemas {
     // typify::import_types! emits empty enums for schemas with no values, plus

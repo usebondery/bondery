@@ -126,6 +126,7 @@ pub struct BridgeCore {
     changes: watch::Sender<u64>,
     pub(crate) photo_fetch: HttpPhotoFetch,
     seen_photo: Mutex<Option<SeenPhoto>>,
+    pub(crate) person_photos: Mutex<crate::synced_people::PersonPhotos>,
     pub(crate) linkedin: Mutex<LinkedInFlow>,
     pub(crate) run: Mutex<crate::sync::linkedin_run::RunBridge>,
 }
@@ -180,6 +181,7 @@ impl BridgeCore {
             changes: watch::Sender::new(0),
             photo_fetch: HttpPhotoFetch::new()?,
             seen_photo: Mutex::new(None),
+            person_photos: Mutex::default(),
             linkedin: Mutex::new(LinkedInFlow::new()),
             run: Mutex::new(crate::sync::linkedin_run::RunBridge::new()),
         };

@@ -87,6 +87,25 @@
       "Title": "Nema sinkronizacije nakon ovog dana: {weekday}"
     }
   },
+  "People": {
+    "Added": "Dodano",
+    "AddedWithDetails": "Dodano s pojedinostima profila",
+    "AlreadyThere": "Već u Bonderyju",
+    "Count": "Sinkronizirano u posljednjih 90 dana: {count}",
+    "DetailsAdded": "Dodane su pojedinosti profila",
+    "EmptyBody": "Osobe se ovdje pojavljuju nakon što ih Bondery Bridge doda ili pročita njihov LinkedIn profil.",
+    "EmptyTitle": "Još nema sinkroniziranih osoba",
+    "LoadFailed": "Bondery Bridge nije mogao učitati sinkronizirane osobe.",
+    "MoreFailed": "Ostatak popisa se nije učitao.",
+    "NoMatch": "Nijedna sinkronizirana osoba ne odgovara upitu „{search}”.",
+    "NoMatchHelp": "Popis obuhvaća posljednjih 90 dana.",
+    "NotRead": "Profil nije pročitan",
+    "NotReadHelp": "LinkedIn nije prikazao ovaj profil. Bondery Bridge će ponovno pokušati nakon 30 dana.",
+    "Open": "Otvoriti {name} u Bonderyju",
+    "Search": "Pretraživanje po imenu",
+    "SeeSync": "Stanje sinkronizacije",
+    "Title": "Sinkronizirane osobe"
+  },
   "Preferences": {
     "Dark": "Dark",
     "Language": "Language",

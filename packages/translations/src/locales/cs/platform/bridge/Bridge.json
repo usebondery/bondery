@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge se nesynchronizuje od {weekday}"
     }
   },
+  "People": {
+    "Added": "Přidáno",
+    "AddedWithDetails": "Přidáno včetně podrobností profilu",
+    "AlreadyThere": "Již v Bondery",
+    "Count": "Synchronizováno za posledních 90 dní: {count}",
+    "DetailsAdded": "Přidány podrobnosti profilu",
+    "EmptyBody": "Lidé se zde objeví poté, co je Bondery Bridge přidá nebo načte jejich profil na LinkedIn.",
+    "EmptyTitle": "Zatím žádné synchronizované osoby",
+    "LoadFailed": "Bondery Bridge nedokázal načíst synchronizované osoby.",
+    "MoreFailed": "Zbytek seznamu se nenačetl.",
+    "NoMatch": "Žádná synchronizovaná osoba neodpovídá výrazu „{search}“.",
+    "NoMatchHelp": "Seznam zahrnuje posledních 90 dní.",
+    "NotRead": "Profil nebyl načten",
+    "NotReadHelp": "LinkedIn tento profil nezobrazil. Bondery Bridge to zkusí znovu za 30 dní.",
+    "Open": "Otevřít {name} v Bondery",
+    "Search": "Hledat podle jména",
+    "SeeSync": "Zobrazit stav synchronizace",
+    "Title": "Synchronizované osoby"
+  },
   "Preferences": {
     "Dark": "Tmavý",
     "Language": "Jazyk",

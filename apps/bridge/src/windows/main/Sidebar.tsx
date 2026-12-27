@@ -5,7 +5,13 @@ import { SidebarNavItem } from "@bondery/mantine-next/SidebarNavItem";
 import { SidebarUserCard } from "@bondery/mantine-next/SidebarUserCard";
 import { Box, Stack } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconExternalLink, IconRefresh, IconSettings, IconUserCircle } from "@tabler/icons-react";
+import {
+  IconExternalLink,
+  IconRefresh,
+  IconSettings,
+  IconUserCircle,
+  IconUsers,
+} from "@tabler/icons-react";
 import { useBridgeTranslations } from "../../lib/i18n/generated/hooks";
 import { type MainView, openBondery, type WindowSnapshot } from "../../lib/ipc";
 import { BADGES } from "./badges";
@@ -49,6 +55,13 @@ function Sidebar({ onNavigate, snapshot, view }: SidebarProps) {
             }
             label={t("Settings.Tabs.Sync")}
             onClick={() => onNavigate("sync")}
+          />
+          <SidebarNavItem
+            active={view === "people"}
+            collapsed={collapsed}
+            icon={IconUsers}
+            label={t("People.Title")}
+            onClick={() => onNavigate("people")}
           />
         </Stack>
         <Stack gap="0.5rem" mb="xs" mt="auto" style={{ flexShrink: 0 }}>

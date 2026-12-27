@@ -26,6 +26,11 @@ export const commands = {
 	openNotificationSettings: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_notification_settings", undefined, options),
 	openApplicationsFolder: (options?: InvokeOptions) => __TAURI_INVOKE<void>("open_applications_folder", undefined, options),
 	openPeople: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_people", undefined, options),
+	openPerson: (personId: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("open_person", { personId }, options),
+	/** One page of the people that runs added or read. */
+	syncedPeople: (search: string, offset: number, options?: InvokeOptions) => __TAURI_INVOKE<SyncedPeople_Serialize>("synced_people", { search, offset }, options),
+	/** The photo of a listed person as a `data:` URL. */
+	syncedPersonPhoto: (personId: string, options?: InvokeOptions) => __TAURI_INVOKE<string | null>("synced_person_photo", { personId }, options),
 	openSignInLink: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_sign_in_link", undefined, options),
 	continueWithoutMove: (options?: InvokeOptions) => __TAURI_INVOKE<void>("continue_without_move", undefined, options),
 	offerAttentionTest: (options?: InvokeOptions) => __TAURI_INVOKE<void>("offer_attention_test", undefined, options),
@@ -121,17 +126,58 @@ export type BridgeStatus_Serialize = {
 	notify: string,
 };
 
-export type MainView = "welcome" | "connect" | "done" | "sync" | "general";
+export type MainView = "welcome" | "connect" | "done" | "sync" | "people" | "general";
 
 export type PrimaryAction = {
 	id: string,
 	label: string,
 };
 
+/**  Mirror of the core result. */
+export type ProfileResult = "saved" | "failed";
+
 export type SignedIn = {
 	userId: string,
 	displayName: string,
 	apiOrigin: string,
+};
+
+export type SyncedPeople = SyncedPeople_Serialize | SyncedPeople_Deserialize;
+
+export type SyncedPeople_Deserialize = {
+	people: SyncedPerson_Deserialize[],
+	total: number,
+	hasMore: boolean,
+};
+
+export type SyncedPeople_Serialize = {
+	people: SyncedPerson_Serialize[],
+	total: number,
+	hasMore: boolean,
+};
+
+export type SyncedPerson = SyncedPerson_Serialize | SyncedPerson_Deserialize;
+
+export type SyncedPerson_Deserialize = {
+	id: string,
+	name: string,
+	headline?: string | null,
+	hasPhoto: boolean,
+	added: boolean,
+	profile?: ProfileResult | null,
+	syncedAt: string,
+	when: string,
+};
+
+export type SyncedPerson_Serialize = {
+	id: string,
+	name: string,
+	headline: string | null,
+	hasPhoto: boolean,
+	added: boolean,
+	profile: ProfileResult | null,
+	syncedAt: string,
+	when: string,
 };
 
 /**  The theme the user chose. `auto` follows the system. */

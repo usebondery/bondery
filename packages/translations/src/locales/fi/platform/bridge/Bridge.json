@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge ei ole synkronoinut. Viimeisin kerta oli {weekday}."
     }
   },
+  "People": {
+    "Added": "Lisätty",
+    "AddedWithDetails": "Lisätty profiilitietoineen",
+    "AlreadyThere": "Jo Bonderyssä",
+    "Count": "Synkronoitu viimeisten 90 päivän aikana: {count}",
+    "DetailsAdded": "Profiilitiedot lisätty",
+    "EmptyBody": "Henkilöt näkyvät tässä, kun Bondery Bridge on lisännyt heidät tai lukenut heidän LinkedIn-profiilinsa.",
+    "EmptyTitle": "Ei vielä synkronoituja henkilöitä",
+    "LoadFailed": "Bondery Bridge ei pystynyt lataamaan synkronoituja henkilöitä.",
+    "MoreFailed": "Listan loppuosa ei latautunut.",
+    "NoMatch": "Yksikään synkronoitu henkilö ei vastaa hakua ”{search}”.",
+    "NoMatchHelp": "Luettelo kattaa viimeiset 90 päivää.",
+    "NotRead": "Profiilia ei luettu",
+    "NotReadHelp": "LinkedIn ei näyttänyt tätä profiilia. Bondery Bridge yrittää uudelleen 30 päivän kuluttua.",
+    "Open": "Avaa {name} Bonderyssä",
+    "Search": "Hae nimellä",
+    "SeeSync": "Katso synkronoinnin tila",
+    "Title": "Synkronoidut henkilöt"
+  },
   "Preferences": {
     "Dark": "Tumma",
     "Language": "Kieli",

@@ -41,5 +41,8 @@ const idle = () => undefined;
 window.ResizeObserver ??= function resizeObserverStub() {
   return { disconnect: idle, observe: idle, unobserve: idle };
 } as unknown as typeof ResizeObserver;
+window.IntersectionObserver ??= function intersectionObserverStub() {
+  return { disconnect: idle, observe: idle, takeRecords: () => [], unobserve: idle };
+} as unknown as typeof IntersectionObserver;
 // The language list scrolls to the selected option.
 Element.prototype.scrollIntoView ??= () => undefined;

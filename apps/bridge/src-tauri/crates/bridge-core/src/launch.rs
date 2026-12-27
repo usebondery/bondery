@@ -14,6 +14,7 @@ pub enum MainView {
     Connect,
     Done,
     Sync,
+    People,
     General,
 }
 

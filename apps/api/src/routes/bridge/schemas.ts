@@ -12,6 +12,7 @@ import {
   bridgeRunLeaseRequestSchema,
   bridgeRunLeaseResponseSchema,
   bridgeRunResponseSchema,
+  bridgeSyncedPeopleResponseSchema,
   linkedInConnectionsBatchRequestSchema,
 } from "@bondery/schemas/bridge";
 import { z } from "zod";
@@ -154,6 +155,31 @@ const enrichmentFailureResponseSchema = bridgeRunResponseSchema.meta({
   example: { run: { ...ingestRunExample, failed: 1 } },
 });
 
+const syncedPeopleResponseSchema = bridgeSyncedPeopleResponseSchema.meta({
+  example: {
+    pagination: {
+      hasMore: false,
+      limit: 50,
+      offset: 0,
+      search: null,
+      sort: "syncedAtDesc",
+      totalCount: 1,
+    },
+    people: [
+      {
+        added: true,
+        avatar: null,
+        firstName: "Casey",
+        headline: "Keeps the studio calendar",
+        id: "44444444-4444-4444-8444-444444444444",
+        lastName: "Quinn",
+        profile: "saved",
+        syncedAt: AT,
+      },
+    ],
+  },
+});
+
 const runParamsSchema = z.object({
   id: z.uuid().describe("Run identifier"),
 });
@@ -208,4 +234,5 @@ export {
   registerBodySchema,
   registerResponseSchema,
   runParamsSchema,
+  syncedPeopleResponseSchema,
 };

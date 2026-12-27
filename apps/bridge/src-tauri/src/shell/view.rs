@@ -12,6 +12,7 @@ pub enum MainView {
     Connect,
     Done,
     Sync,
+    People,
     General,
 }
 
@@ -29,6 +30,7 @@ impl From<bridge_core::MainView> for MainView {
             bridge_core::MainView::Connect => Self::Connect,
             bridge_core::MainView::Done => Self::Done,
             bridge_core::MainView::Sync => Self::Sync,
+            bridge_core::MainView::People => Self::People,
             bridge_core::MainView::General => Self::General,
         }
     }
@@ -64,6 +66,63 @@ impl From<bridge_core::TrayBadge> for TrayBadge {
             bridge_core::TrayBadge::Waiting => Self::Waiting,
             bridge_core::TrayBadge::Attention => Self::Attention,
             bridge_core::TrayBadge::Stopped => Self::Stopped,
+        }
+    }
+}
+
+/// Mirror of the core result.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Type)]
+#[serde(rename_all = "lowercase")]
+pub enum ProfileResult {
+    Saved,
+    Failed,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct SyncedPerson {
+    pub id: String,
+    pub name: String,
+    pub headline: Option<String>,
+    pub has_photo: bool,
+    pub added: bool,
+    pub profile: Option<ProfileResult>,
+    pub synced_at: String,
+    pub when: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct SyncedPeople {
+    pub people: Vec<SyncedPerson>,
+    pub total: u32,
+    pub has_more: bool,
+}
+
+impl From<bridge_core::SyncedPerson> for SyncedPerson {
+    fn from(person: bridge_core::SyncedPerson) -> Self {
+        Self {
+            id: person.id,
+            name: person.name,
+            headline: person.headline,
+            has_photo: person.has_photo,
+            added: person.added,
+            profile: person.profile.map(|result| match result {
+                bridge_core::ProfileResult::Saved => ProfileResult::Saved,
+                bridge_core::ProfileResult::Failed => ProfileResult::Failed,
+            }),
+            synced_at: person.synced_at,
+            when: person.when,
+        }
+    }
+}
+
+impl From<bridge_core::SyncedPeople> for SyncedPeople {
+    fn from(page: bridge_core::SyncedPeople) -> Self {
+        Self {
+            people: page.people.into_iter().map(SyncedPerson::from).collect(),
+            total: page.total,
+            has_more: page.has_more,
         }
     }
 }
@@ -149,6 +208,7 @@ impl From<MainView> for bridge_core::MainView {
             MainView::Connect => Self::Connect,
             MainView::Done => Self::Done,
             MainView::Sync => Self::Sync,
+            MainView::People => Self::People,
             MainView::General => Self::General,
         }
     }

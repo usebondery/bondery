@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge ei ole sünkrooninud hiljem kui {weekday}"
     }
   },
+  "People": {
+    "Added": "Lisatud",
+    "AddedWithDetails": "Lisatud koos profiiliandmetega",
+    "AlreadyThere": "Juba Bonderys",
+    "Count": "Viimase 90 päeva jooksul sünkroonitud: {count}",
+    "DetailsAdded": "Profiiliandmed lisatud",
+    "EmptyBody": "Inimesed ilmuvad siia pärast seda, kui Bondery Bridge on nad lisanud või nende LinkedIni profiili lugenud.",
+    "EmptyTitle": "Sünkroonitud inimesi pole veel",
+    "LoadFailed": "Bondery Bridge ei suutnud sünkroonitud inimesi laadida.",
+    "MoreFailed": "Ülejäänud nimekiri ei laadunud.",
+    "NoMatch": "Ükski sünkroonitud inimene ei vasta otsingule „{search}“.",
+    "NoMatchHelp": "Loend hõlmab viimaseid 90 päeva.",
+    "NotRead": "Profiili ei loetud",
+    "NotReadHelp": "LinkedIn ei näidanud seda profiili. Bondery Bridge proovib uuesti 30 päeva pärast.",
+    "Open": "Ava {name} Bonderys",
+    "Search": "Otsi nime järgi",
+    "SeeSync": "Vaata sünkroonimise olekut",
+    "Title": "Sünkroonitud inimesed"
+  },
   "Preferences": {
     "Dark": "Tume",
     "Language": "Keel",

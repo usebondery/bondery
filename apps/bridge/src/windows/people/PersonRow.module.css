@@ -1,0 +1,35 @@
+.item + .item {
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.row {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  width: 100%;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+}
+
+.row:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+/* The card clips an outline that sits outside the row. */
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.what {
+  flex-shrink: 0;
+  max-width: 50%;
+  text-align: end;
+}
+
+.when::first-letter {
+  text-transform: uppercase;
+}

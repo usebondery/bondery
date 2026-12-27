@@ -2,6 +2,7 @@
  * Bridge device routes. Auth, client id, version floor, and device binding live in the bridge shell.
  */
 
+import { bridgeSyncedPeopleQuerySchema } from "@bondery/schemas/bridge";
 import {
   conflictResponse,
   noContentResponse,
@@ -23,6 +24,8 @@ import {
 } from "../../lib/bridge/ingest.js";
 import { signOutBridgeDevice } from "../../lib/bridge/manage.js";
 import { acquireBridgeRun, finishBridgeRun } from "../../lib/bridge/runs.js";
+import { listBridgeSyncedPeople } from "../../lib/bridge/synced-people.js";
+import { parsePagination } from "../../lib/data/pagination.js";
 import { getAuth } from "../../lib/platform/auth/strategies.js";
 import { unauthorized } from "../../lib/platform/errors/http-errors.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
@@ -47,6 +50,7 @@ import {
   registerBodySchema,
   registerResponseSchema,
   runParamsSchema,
+  syncedPeopleResponseSchema,
 } from "./schemas.js";
 
 function requireBridgeSession(request: Parameters<typeof getAuth>[0]): {
@@ -164,6 +168,25 @@ export const bridgeDeviceRoutes: AppRoutePlugin = async (fastify) => {
       await signOutBridgeDevice({ deviceId: requireBridgeDeviceId(request), userId });
       return reply.code(204).send(null);
     },
+  );
+
+  fastify.get(
+    "/people",
+    {
+      schema: {
+        description:
+          "List the people that Bridge runs added or read for the signed-in user, on any of their computers. The newest record comes first. A run is kept for 90 days, and so is its part of this list. A deleted person is left out.",
+        querystring: bridgeSyncedPeopleQuerySchema,
+        response: withOkResponse(syncedPeopleResponseSchema, "Synced people"),
+        summary: "List synced people",
+      } satisfies FastifyZodOpenApiSchema,
+    },
+    withDomainRoute({ query: bridgeSyncedPeopleQuerySchema }, async (_ctx, { query, request }) => {
+      const { userId } = requireBridgeSession(request);
+      requireBridgeDeviceId(request);
+      const { limit, offset } = parsePagination(query);
+      return listBridgeSyncedPeople({ limit, offset, search: query.search, userId });
+    }),
   );
 
   fastify.post(

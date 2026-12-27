@@ -5,6 +5,7 @@ import type {
   BridgeStatus,
   MainView,
   SignedIn,
+  SyncedPeople_Serialize as SyncedPeople,
   ThemeChoice,
   TrayPopupView,
   UiPreferences,
@@ -21,6 +22,9 @@ export type {
   MainView,
   PrimaryAction,
   SignedIn,
+  // What the app receives. The plain names also allow the form that Rust would read.
+  SyncedPeople_Serialize as SyncedPeople,
+  SyncedPerson_Serialize as SyncedPerson,
   ThemeChoice,
   TrayBadge,
   TrayPopupView,
@@ -106,6 +110,21 @@ export function openImport(): Promise<null> {
 
 export function openPeople(): Promise<null> {
   return commands.openPeople();
+}
+
+/** One page of the people that Bondery Bridge added or read, newest first. */
+export function syncedPeople(search: string, offset: number): Promise<SyncedPeople> {
+  return commands.syncedPeople(search, offset);
+}
+
+/** The photo of a listed person as a `data:` URL. */
+export function syncedPersonPhoto(personId: string): Promise<string | null> {
+  return commands.syncedPersonPhoto(personId);
+}
+
+/** Opens one person of the Bondery web app in the browser. */
+export function openPerson(personId: string): Promise<null> {
+  return commands.openPerson(personId);
 }
 
 export function openSignInLink(): Promise<null> {

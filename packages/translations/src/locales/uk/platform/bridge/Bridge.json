@@ -87,6 +87,25 @@
       "Title": "Немає синхронізації Bondery Bridge від цього дня: {weekday}"
     }
   },
+  "People": {
+    "Added": "Додано",
+    "AddedWithDetails": "Додано з даними профілю",
+    "AlreadyThere": "Вже є в Bondery",
+    "Count": "Синхронізовано за останні 90 днів: {count}",
+    "DetailsAdded": "Дані профілю додано",
+    "EmptyBody": "Люди з’являються тут після того, як Bondery Bridge додасть їх або прочитає їхній профіль у LinkedIn.",
+    "EmptyTitle": "Поки що немає синхронізованих осіб",
+    "LoadFailed": "Bondery Bridge не вдалося завантажити синхронізованих осіб.",
+    "MoreFailed": "Решта списку не завантажилася.",
+    "NoMatch": "Жодна синхронізована особа не відповідає запиту «{search}».",
+    "NoMatchHelp": "Список охоплює останні 90 днів.",
+    "NotRead": "Профіль не прочитано",
+    "NotReadHelp": "LinkedIn не показав цей профіль. Bondery Bridge спробує ще раз через 30 днів.",
+    "Open": "Відкрити {name} у Bondery",
+    "Search": "Пошук за іменем",
+    "SeeSync": "Стан синхронізації",
+    "Title": "Синхронізовані особи"
+  },
   "Preferences": {
     "Dark": "Темна",
     "Language": "Мова",

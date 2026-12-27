@@ -87,6 +87,25 @@
       "Title": "O Bondery Bridge não sincroniza desde {weekday}"
     }
   },
+  "People": {
+    "Added": "Adicionado",
+    "AddedWithDetails": "Adicionado com os detalhes do perfil",
+    "AlreadyThere": "Já está no Bondery",
+    "Count": "Pessoas sincronizadas nos últimos 90 dias: {count}",
+    "DetailsAdded": "Detalhes do perfil adicionados",
+    "EmptyBody": "As pessoas aparecem aqui depois de o Bondery Bridge as adicionar ou ler o seu perfil no LinkedIn.",
+    "EmptyTitle": "Ainda não há pessoas sincronizadas",
+    "LoadFailed": "O Bondery Bridge não conseguiu carregar as pessoas sincronizadas.",
+    "MoreFailed": "O resto da lista não foi carregado.",
+    "NoMatch": "Nenhuma pessoa sincronizada corresponde a «{search}».",
+    "NoMatchHelp": "A lista abrange os últimos 90 dias.",
+    "NotRead": "Perfil não lido",
+    "NotReadHelp": "O LinkedIn não mostrou este perfil. O Bondery Bridge tentará novamente daqui a 30 dias.",
+    "Open": "Abrir {name} no Bondery",
+    "Search": "Pesquisar por nome",
+    "SeeSync": "Ver estado da sincronização",
+    "Title": "Pessoas sincronizadas"
+  },
   "Preferences": {
     "Dark": "Escuro",
     "Language": "Idioma",

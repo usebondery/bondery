@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge nesinchronizavo vėliau nei {weekday}"
     }
   },
+  "People": {
+    "Added": "Pridėta",
+    "AddedWithDetails": "Pridėta su profilio duomenimis",
+    "AlreadyThere": "Jau yra Bondery",
+    "Count": "Sinchronizuota per pastarąsias 90 dienų: {count}",
+    "DetailsAdded": "Pridėti profilio duomenys",
+    "EmptyBody": "Žmonės čia atsiranda po to, kai Bondery Bridge juos prideda arba nuskaito jų LinkedIn profilį.",
+    "EmptyTitle": "Sinchronizuotų žmonių dar nėra",
+    "LoadFailed": "Bondery Bridge nepavyko įkelti sinchronizuotų žmonių.",
+    "MoreFailed": "Likusi sąrašo dalis neįkelta.",
+    "NoMatch": "Nėra sinchronizuoto žmogaus, atitinkančio „{search}“.",
+    "NoMatchHelp": "Sąrašas apima pastarąsias 90 dienų.",
+    "NotRead": "Profilis nenuskaitytas",
+    "NotReadHelp": "LinkedIn neparodė šio profilio. Bondery Bridge bandys dar kartą po 30 dienų.",
+    "Open": "Atidaryti {name} Bondery",
+    "Search": "Paieška pagal vardą",
+    "SeeSync": "Peržiūrėti sinchronizavimo būseną",
+    "Title": "Sinchronizuoti žmonės"
+  },
   "Preferences": {
     "Dark": "Tamsi",
     "Language": "Kalba",

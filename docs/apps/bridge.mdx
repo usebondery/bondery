@@ -2,7 +2,7 @@
 title: "Bondery Bridge"
 description: Tray app for Mac and Windows that adds new LinkedIn connections to Bondery once a day. Install it, sign in, connect LinkedIn, then change settings or uninstall.
 icon: DeviceDesktop
-last_updated: 2026-12-25
+last_updated: 2026-12-27
 ---
 
 Bondery Bridge lives on your computer. Once a day it looks at LinkedIn for people you recently connected with, then adds them to Bondery. Your computer needs to be on. Chrome does not.
@@ -126,18 +126,35 @@ While you are signed out, the menu offers only **Sign in to Bondery…** and **Q
 
 Closing the window does not quit Bondery Bridge. It stays in the tray and keeps syncing. The first time you close it on Windows, a notice tells you so.
 
-**Sync** and **Settings** open only after you sign in. Before that, the window shows setup. If your sign-in ends on its own, the window asks you to sign in again.
+**Sync**, **Synced people**, and **Settings** open only after you sign in. Before that, the window shows setup. If your sign-in ends on its own, the window asks you to sign in again.
 
 The sidebar has these entries:
 
 * **Open Bondery**, at the top, opens the web app.
 * **Sync** shows the LinkedIn status.
+* **Synced people** lists who Bondery Bridge added or read, and when.
 * **Settings**, near the bottom, holds the app options.
 * Your name and photo, at the bottom, open **Settings** too. Your account is the first card there.
 
 ### Sync
 
 The page shows the current state and the next step, if there is one. You can sync now when the server allows it, pause syncing, or disconnect LinkedIn. It shows the connected LinkedIn account with its photo.
+
+### Synced people
+
+The list shows each person from the last 90 days, on any of your computers, with the newest sync first. While a sync runs, people appear as Bondery Bridge finishes them. Search by name to check one person. Click a person to open them in Bondery.
+
+Next to the time you see what happened:
+
+| Text | Meaning |
+|---|---|
+| Added | Bondery Bridge added this person |
+| Added with profile details | It added the person and read their LinkedIn profile |
+| Already in Bondery | It found the connection, and the person was in Bondery before |
+| Profile details added | The person was in Bondery before, and it filled in details from their LinkedIn profile |
+| Profile not read | LinkedIn did not show the profile. Bondery Bridge tries again after 30 days |
+
+A person you delete from Bondery leaves the list.
 
 ### Settings
 

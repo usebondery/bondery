@@ -98,3 +98,10 @@ export {
   bridgeRunTooSoonBodySchema,
   bridgeTriggerSchema,
 } from "#bridge/run.js";
+export {
+  BRIDGE_PEOPLE_SEARCH_MAX_LENGTH,
+  type BridgeSyncedPerson,
+  bridgeSyncedPeopleQuerySchema,
+  bridgeSyncedPeopleResponseSchema,
+  bridgeSyncedPersonSchema,
+} from "#bridge/synced-person.js";

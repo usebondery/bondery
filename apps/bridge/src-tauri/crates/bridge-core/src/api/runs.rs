@@ -18,6 +18,8 @@ pub struct HttpRunApi<'a> {
     pub http: &'a ApiClient,
     pub api_base_url: &'a str,
     pub access_token: &'a str,
+    /// Called after the server stored something about a person, so an open list reads it.
+    pub wrote: &'a (dyn Fn() + Sync),
 }
 
 impl RunApi for HttpRunApi<'_> {
@@ -65,6 +67,7 @@ impl RunApi for HttpRunApi<'_> {
         if !(200..300).contains(&response.status) {
             return Err(response.rejection(&url));
         }
+        (self.wrote)();
         Ok(())
     }
 
@@ -92,6 +95,7 @@ impl RunApi for HttpRunApi<'_> {
         if !(200..300).contains(&response.status) {
             return Err(response.rejection(&url));
         }
+        (self.wrote)();
         Ok(())
     }
 
@@ -133,6 +137,7 @@ impl RunApi for HttpRunApi<'_> {
         if !(200..300).contains(&response.status) {
             return Err(response.rejection(&url));
         }
+        (self.wrote)();
         Ok(())
     }
 

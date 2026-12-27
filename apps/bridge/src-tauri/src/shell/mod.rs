@@ -22,8 +22,8 @@ pub use popup::{hide as hide_popup, layout as layout_popup, view as popup_view};
 pub use signal::start as watch_changes;
 pub use tray::{handle as run_action, install, menu_data, open_download, sync_autostart};
 pub use view::{
-    MainView as PageView, PrimaryAction, ThemeChoice, TrayBadge, TrayPopupView, UiPreferences,
-    ViewTarget, WindowAction,
+    MainView as PageView, PrimaryAction, SyncedPeople, ThemeChoice, TrayBadge, TrayPopupView,
+    UiPreferences, ViewTarget, WindowAction,
 };
 pub use windows::{
     apply_autostart, apply_theme, build_window, control_main, current_view, hide_main, mark_shown,

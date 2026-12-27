@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge, {weekday} gününden beri eşitlemedi"
     }
   },
+  "People": {
+    "Added": "Eklendi",
+    "AddedWithDetails": "Profil ayrıntılarıyla eklendi",
+    "AlreadyThere": "Zaten Bondery’de",
+    "Count": "Son 90 günde eşitlenen: {count}",
+    "DetailsAdded": "Profil ayrıntıları eklendi",
+    "EmptyBody": "Kişiler, Bondery Bridge onları ekledikten veya LinkedIn profillerini okuduktan sonra burada görünür.",
+    "EmptyTitle": "Henüz eşitlenen kişi yok",
+    "LoadFailed": "Bondery Bridge eşitlenen kişileri yükleyemedi.",
+    "MoreFailed": "Listenin geri kalanı yüklenmedi.",
+    "NoMatch": "“{search}” ile eşleşen eşitlenmiş kişi yok.",
+    "NoMatchHelp": "Liste son 90 günü kapsar.",
+    "NotRead": "Profil okunmadı",
+    "NotReadHelp": "LinkedIn bu profili göstermedi. Bondery Bridge 30 gün sonra tekrar deneyecek.",
+    "Open": "{name} kişisini Bondery’de aç",
+    "Search": "Ada göre ara",
+    "SeeSync": "Eşitleme durumunu gör",
+    "Title": "Eşitlenen kişiler"
+  },
   "Preferences": {
     "Dark": "Koyu",
     "Language": "Dil",

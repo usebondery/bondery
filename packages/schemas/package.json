@@ -524,6 +524,22 @@
       "node": "./dist/bridge/run.test.js",
       "types": "./src/bridge/run.test.ts"
     },
+    "./bridge/synced-person": {
+      "@bondery/source": "./src/bridge/synced-person.ts",
+      "development": "./src/bridge/synced-person.ts",
+      "default": "./dist/bridge/synced-person.js",
+      "import": "./dist/bridge/synced-person.js",
+      "node": "./dist/bridge/synced-person.js",
+      "types": "./src/bridge/synced-person.ts"
+    },
+    "./bridge/synced-person.test": {
+      "@bondery/source": "./src/bridge/synced-person.test.ts",
+      "development": "./src/bridge/synced-person.test.ts",
+      "default": "./dist/bridge/synced-person.test.js",
+      "import": "./dist/bridge/synced-person.test.js",
+      "node": "./dist/bridge/synced-person.test.js",
+      "types": "./src/bridge/synced-person.test.ts"
+    },
     "./constants/dev-ports": {
       "@bondery/source": "./src/constants/dev-ports.ts",
       "development": "./src/constants/dev-ports.ts",

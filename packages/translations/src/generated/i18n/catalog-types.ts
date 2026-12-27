@@ -184,6 +184,25 @@ export type BridgeCatalog = {
       Title: string;
     };
   };
+  People: {
+    Added: string;
+    AddedWithDetails: string;
+    AlreadyThere: string;
+    Count: string;
+    DetailsAdded: string;
+    EmptyBody: string;
+    EmptyTitle: string;
+    LoadFailed: string;
+    MoreFailed: string;
+    NoMatch: string;
+    NoMatchHelp: string;
+    NotRead: string;
+    NotReadHelp: string;
+    Open: string;
+    Search: string;
+    SeeSync: string;
+    Title: string;
+  };
   Preferences: {
     Dark: string;
     Language: string;

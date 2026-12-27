@@ -87,6 +87,25 @@
       "Title": "A Bondery Bridge nem szinkronizált {weekday} óta"
     }
   },
+  "People": {
+    "Added": "Hozzáadva",
+    "AddedWithDetails": "Profiladatokkal együtt hozzáadva",
+    "AlreadyThere": "Már a Bonderyben van",
+    "Count": "Az elmúlt 90 napban szinkronizálva: {count}",
+    "DetailsAdded": "Profiladatok hozzáadva",
+    "EmptyBody": "Az emberek azután jelennek meg itt, hogy a Bondery Bridge hozzáadta őket, vagy beolvasta a LinkedIn-profiljukat.",
+    "EmptyTitle": "Még nincsenek szinkronizált személyek",
+    "LoadFailed": "A Bondery Bridge nem tudta betölteni a szinkronizált személyeket.",
+    "MoreFailed": "A lista többi része nem töltődött be.",
+    "NoMatch": "Egyetlen szinkronizált személy sem felel meg ennek: „{search}”.",
+    "NoMatchHelp": "A lista az elmúlt 90 napot fedi le.",
+    "NotRead": "A profil beolvasása nem sikerült",
+    "NotReadHelp": "A LinkedIn nem jelenítette meg ezt a profilt. A Bondery Bridge 30 nap múlva újra megpróbálja.",
+    "Open": "{name} megnyitása a Bonderyben",
+    "Search": "Keresés név szerint",
+    "SeeSync": "Szinkronizálási állapot megtekintése",
+    "Title": "Szinkronizált személyek"
+  },
   "Preferences": {
     "Dark": "Sötét",
     "Language": "Sprache (Nyelv)",

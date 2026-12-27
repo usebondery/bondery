@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge hasn't synced since {weekday}"
     }
   },
+  "People": {
+    "Added": "Added",
+    "AddedWithDetails": "Added with profile details",
+    "AlreadyThere": "Already in Bondery",
+    "Count": "Synced in the last 90 days: {count}",
+    "DetailsAdded": "Profile details added",
+    "EmptyBody": "People show up here after Bondery Bridge adds them or reads their LinkedIn profile.",
+    "EmptyTitle": "No synced people yet",
+    "LoadFailed": "Bondery Bridge couldn't load the people it synced.",
+    "MoreFailed": "The rest of the list didn't load.",
+    "NoMatch": "No synced person matches “{search}”.",
+    "NoMatchHelp": "The list covers the last 90 days.",
+    "NotRead": "Profile not read",
+    "NotReadHelp": "LinkedIn didn't show this profile. Bondery Bridge tries again after 30 days.",
+    "Open": "Open {name} in Bondery",
+    "Search": "Search by name",
+    "SeeSync": "See sync status",
+    "Title": "Synced people"
+  },
   "Preferences": {
     "Dark": "Dark",
     "Language": "Language",

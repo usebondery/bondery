@@ -90,12 +90,18 @@ describe("sidebar", () => {
     expect(screen.getByRole("button", { name: "Sync" })).not.toHaveAttribute("aria-current");
   });
 
-  it("has the order of the web app: Open Bondery, Sync, Settings, account", async () => {
+  it("has the order of the web app: Open Bondery, Sync, Synced people, Settings, account", async () => {
     await open("sync");
     const names = within(screen.getByRole("navigation"))
       .getAllByRole("button")
       .map((button) => button.getAttribute("aria-label") ?? button.textContent);
-    expect(names).toStrictEqual(["Open Bondery", "Sync", "Settings", "Settings, Ada Lovelace"]);
+    expect(names).toStrictEqual([
+      "Open Bondery",
+      "Sync",
+      "Synced people",
+      "Settings",
+      "Settings, Ada Lovelace",
+    ]);
   });
 
   it("shows initials without a photo, and no server on the card", async () => {

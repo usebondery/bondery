@@ -16,6 +16,7 @@ type SearchPeopleOptions = {
 const PEOPLE_SEARCH_WORD_SIMILARITY_THRESHOLD = 0.3;
 
 export type { RankedPerson };
+export { PEOPLE_SEARCH_WORD_SIMILARITY_THRESHOLD };
 
 /**
  * Fuzzy people search via `search_people_ids` (pg_trgm word_similarity).

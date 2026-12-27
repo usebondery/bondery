@@ -299,8 +299,8 @@ fn changes_move_on_state_and_not_on_the_notice_ledger() {
 
 #[test]
 fn signed_out_every_view_is_the_sign_in() {
-    use MainView::{Connect, Done, General, Sync, Welcome};
-    for asked in [Welcome, Connect, Done, Sync, General] {
+    use MainView::{Connect, Done, General, People, Sync, Welcome};
+    for asked in [Welcome, Connect, Done, Sync, People, General] {
         assert_eq!(allowed_view(asked, false), Welcome, "{asked:?}");
         assert_eq!(allowed_view(asked, true), asked, "{asked:?}");
     }

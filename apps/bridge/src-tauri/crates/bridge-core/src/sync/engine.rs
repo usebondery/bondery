@@ -181,6 +181,7 @@ impl BridgeCore {
             http: &self.http,
             api_base_url: &base,
             access_token: &token,
+            wrote: &|| self.touch(),
         };
         execute_run(&request, connector, &api, pacer).await
     }
@@ -226,7 +227,7 @@ impl BridgeCore {
         self.touch();
     }
 
-    fn bind_device(&self, origin: &str, user_id: &str) -> Result<(), Error> {
+    pub(crate) fn bind_device(&self, origin: &str, user_id: &str) -> Result<(), Error> {
         if let Some(server_id) =
             crate::sync::state::device_row(&self.db, origin, user_id)?.and_then(|row| row.server_id)
         {

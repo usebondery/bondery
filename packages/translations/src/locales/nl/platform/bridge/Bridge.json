@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge heeft niet gesynchroniseerd sinds {weekday}"
     }
   },
+  "People": {
+    "Added": "Toegevoegd",
+    "AddedWithDetails": "Toegevoegd met profielgegevens",
+    "AlreadyThere": "Al in Bondery",
+    "Count": "Gesynchroniseerd in de afgelopen 90 dagen: {count}",
+    "DetailsAdded": "Profielgegevens toegevoegd",
+    "EmptyBody": "Mensen verschijnen hier nadat Bondery Bridge ze heeft toegevoegd of hun LinkedIn-profiel heeft gelezen.",
+    "EmptyTitle": "Nog geen gesynchroniseerde mensen",
+    "LoadFailed": "Bondery Bridge kon de gesynchroniseerde mensen niet laden.",
+    "MoreFailed": "De rest van de lijst is niet geladen.",
+    "NoMatch": "Geen gesynchroniseerde persoon komt overeen met \"{search}\".",
+    "NoMatchHelp": "De lijst omvat de afgelopen 90 dagen.",
+    "NotRead": "Profiel niet gelezen",
+    "NotReadHelp": "LinkedIn heeft dit profiel niet getoond. Bondery Bridge probeert het over 30 dagen opnieuw.",
+    "Open": "{name} openen in Bondery",
+    "Search": "Zoeken op naam",
+    "SeeSync": "Synchronisatiestatus bekijken",
+    "Title": "Gesynchroniseerde mensen"
+  },
   "Preferences": {
     "Dark": "Donker",
     "Language": "Taal",

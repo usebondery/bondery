@@ -840,14 +840,20 @@ async fn the_http_client_reads_candidates_and_reports_a_failure() {
     })
     .await;
     let http = crate::api::client::ApiClient::new("1.0.0").expect("client");
+    let writes = std::sync::atomic::AtomicUsize::new(0);
     let api = crate::api::runs::HttpRunApi {
         http: &http,
         api_base_url: &origin,
         access_token: "token",
+        wrote: &|| {
+            writes.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        },
     };
     let handles = api.enrichment_candidates("run-1").await.expect("handles");
     assert_eq!(handles, ["ada", "grace"]);
+    assert_eq!(writes.load(std::sync::atomic::Ordering::SeqCst), 0);
     api.enrichment_failed("run-1", "ada").await.expect("report");
+    assert_eq!(writes.load(std::sync::atomic::Ordering::SeqCst), 1);
 }
 
 fn two_failures_then_a_success(count: usize) -> Vec<EnrichOutcome> {
@@ -951,6 +957,7 @@ async fn a_report_for_a_deleted_person_counts_as_recorded() {
         http: &http,
         api_base_url: &origin,
         access_token: "token",
+        wrote: &|| {},
     };
     api.enrichment_failed("run-1", "ada")
         .await

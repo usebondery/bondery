@@ -87,6 +87,25 @@
       "Title": "Bondery Bridge har inte synkat sedan {weekday}"
     }
   },
+  "People": {
+    "Added": "Lagt till",
+    "AddedWithDetails": "Lagt till med profiluppgifter",
+    "AlreadyThere": "Finns redan i Bondery",
+    "Count": "Synkade de senaste 90 dagarna: {count}",
+    "DetailsAdded": "Profiluppgifter har lagts till",
+    "EmptyBody": "Personer visas här när Bondery Bridge har lagt till dem eller läst deras LinkedIn-profil.",
+    "EmptyTitle": "Inga synkade personer ännu",
+    "LoadFailed": "Bondery Bridge kunde inte ladda de synkade personerna.",
+    "MoreFailed": "Resten av listan laddades inte.",
+    "NoMatch": "Ingen synkad person matchar ”{search}”.",
+    "NoMatchHelp": "Listan omfattar de senaste 90 dagarna.",
+    "NotRead": "Profilen lästes inte",
+    "NotReadHelp": "LinkedIn visade inte den här profilen. Bondery Bridge försöker igen om 30 dagar.",
+    "Open": "Öppna {name} i Bondery",
+    "Search": "Sök efter namn",
+    "SeeSync": "Visa synkstatus",
+    "Title": "Synkade personer"
+  },
   "Preferences": {
     "Dark": "Mörk",
     "Language": "Språk",
