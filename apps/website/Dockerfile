@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 FROM node:26-slim AS base
-RUN npm install -g pnpm@12.11.2
+RUN npm install -g pnpm@12.31.0
 WORKDIR /app
 ENV TURBO_TELEMETRY_DISABLED=1
 ENV CI=true
@@ -26,7 +26,7 @@ COPY scripts ./scripts
 COPY docs ./docs
 # GVS + BuildKit store mounts leave bin shims pointing at missing files under
 # --ignore-scripts. Keep GVS for local Next/Turbopack; disable in images.
-RUN sed -i '/^enableGlobalVirtualStore:/d' pnpm-workspace.yaml
+RUN sed -i '/^virtualStoreType:/d' pnpm-workspace.yaml
 # Placeholder public env vars for build-time static generation only.
 # Runtime injects real BONDERY_PUBLIC_* via deploy/ops Compose.
 ENV BONDERY_PUBLIC_API_URL=https://api.example.com

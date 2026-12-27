@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 ---
 
 ## [Unreleased]
@@ -14,6 +14,7 @@ last_updated: 2026-12-26
 - API: names and headlines above the length limit are refused on every write. Before, only some forms and imports applied the limit.
 - Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
 - Contributors: Biome rejects a regular expression that matches HTML tags. Parse the document with Cheerio. The rule covers the repository, not only `scripts/check`.
+- Contributors: pnpm rejects a package version that has weaker proof of origin than earlier versions (`trustPolicy: no-downgrade`), which can mean a stolen publisher account. It also refuses a dependency that comes from a git repository or a tarball URL. If an install fails with `ERR_PNPM_TRUST_DOWNGRADE`, compare the publisher and the provenance on npm before you add an exception in `pnpm-workspace.yaml`.
 
 ### 🔄 Changed
 
@@ -30,3 +31,8 @@ last_updated: 2026-12-26
 ### 📝 Documentation
 
 - Contributors: the pull request template asks for the problem, the change, the reason, the key decisions and the tests. A title is `type(scope): outcome` with a changelog type.
+
+### 📦 Dependencies
+
+- Tooling: pnpm 12.31.0 (`packageManager`) and lefthook 2.3.3. Docker image builds install the same pnpm. The minimum stays `>=12.4.0`.
+- Contributors: `pnpm-workspace.yaml` uses `virtualStoreType: global` in place of `enableGlobalVirtualStore: true`, which pnpm 13 will not read. The behavior is the same.

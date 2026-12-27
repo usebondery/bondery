@@ -1,6 +1,6 @@
 /**
  * Remove package build outputs without relying on the `rimraf` CLI.
- * pnpm `enableGlobalVirtualStore` + Docker `--ignore-scripts` can leave
+ * pnpm `virtualStoreType: global` + Docker `--ignore-scripts` can leave
  * store-link bin shims pointing at missing files.
  *
  * Retries cover Windows: antivirus, the search indexer, or a typecheck reading `dist` briefly hold

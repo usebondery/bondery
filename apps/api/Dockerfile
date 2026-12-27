@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 FROM node:26-slim AS base
-RUN npm install -g pnpm@12.11.2
+RUN npm install -g pnpm@12.31.0
 WORKDIR /app
 ENV TURBO_TELEMETRY_DISABLED=1
 ENV CI=true
@@ -26,7 +26,7 @@ COPY scripts ./scripts
 COPY docs ./docs
 # GVS + BuildKit store mounts leave bin shims (tsc, rimraf, …) pointing at missing
 # files under --ignore-scripts. Keep GVS for local Next/Turbopack; disable in images.
-RUN sed -i '/^enableGlobalVirtualStore:/d' pnpm-workspace.yaml
+RUN sed -i '/^virtualStoreType:/d' pnpm-workspace.yaml
 RUN --mount=type=cache,id=bondery-pnpm-store-v4,target=/pnpm/store,sharing=locked \
     pnpm install --frozen-lockfile --ignore-scripts --no-runtime --store-dir "${PNPM_STORE_DIR}"
 ENV DATABASE_URL=postgresql://postgres:password@127.0.0.1:54322/bondery
@@ -45,7 +45,7 @@ FROM base AS prod-deps
 COPY --from=prune /app/out/json/ .
 COPY --from=prune /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
 COPY --from=prune /app/out/pnpm-workspace.yaml ./pnpm-workspace.yaml
-RUN sed -i '/^enableGlobalVirtualStore:/d' pnpm-workspace.yaml
+RUN sed -i '/^virtualStoreType:/d' pnpm-workspace.yaml
 # --ignore-scripts keeps workspace `prepare` scripts (they need devDependencies) from
 # running. `rebuild --pending` then runs the allowBuilds dependency scripts that were
 # skipped, for example @prisma/engines downloading the schema engine for `migrate deploy`.
