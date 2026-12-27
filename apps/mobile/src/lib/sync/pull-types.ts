@@ -2,13 +2,7 @@ import type { SyncTableKey } from "@bondery/schemas/sync";
 
 type SyncSubscriber = (tables: readonly SyncTableKey[]) => void;
 type SyncPullReason =
-  | "wake"
-  | "reconnect"
-  | "safety"
-  | "foreground"
-  | "background"
-  | "long_poll"
-  | "manual";
+  "wake" | "reconnect" | "safety" | "foreground" | "background" | "long_poll" | "manual";
 type SyncPullMode = "long_poll" | "websocket_wake";
 
 const LONG_POLL_WAIT_MS = 25_000;

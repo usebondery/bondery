@@ -275,7 +275,7 @@ export function ChatMessage({
         )}
 
         {showStoppedNotice ? (
-          <ChatIncompleteNotice mayHaveSaved={activity?.writeMayHaveLanded === true} />
+          <ChatIncompleteNotice mayHaveSaved={activity.writeMayHaveLanded === true} />
         ) : null}
 
         {showTime || showRetry || canCopy || canSpeak ? (

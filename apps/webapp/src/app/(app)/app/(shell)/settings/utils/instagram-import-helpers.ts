@@ -13,13 +13,7 @@ const ACCEPTED_ZIP_MIME_TYPES = new Set([
 ]);
 
 export type InstagramImportStep =
-  | "intro"
-  | "instructions"
-  | "upload"
-  | "strategy"
-  | "processing"
-  | "preview"
-  | "finished";
+  "intro" | "instructions" | "upload" | "strategy" | "processing" | "preview" | "finished";
 
 export const INSTAGRAM_STEP_PROGRESS: Record<InstagramImportStep, number> = {
   finished: 100,

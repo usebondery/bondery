@@ -169,9 +169,7 @@ type DatabaseTlsEnv = Partial<
 >;
 
 type DatabaseCaSource =
-  | { kind: "file"; path: string }
-  | { kind: "inline"; pem: string }
-  | { kind: "system" };
+  { kind: "file"; path: string } | { kind: "inline"; pem: string } | { kind: "system" };
 
 export type { DatabaseCaSource, DatabaseTlsEnv };
 

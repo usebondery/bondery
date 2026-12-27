@@ -11,13 +11,7 @@ type DateTimeFormatContext = {
 };
 
 type UserDateStyle =
-  | "numeric"
-  | "short"
-  | "medium"
-  | "long"
-  | "monthDay"
-  | "monthYear"
-  | "monthYearLong";
+  "numeric" | "short" | "medium" | "long" | "monthDay" | "monthYear" | "monthYearLong";
 
 /** One calendar field, for a split date rail. Use `formatUserDate` for a full date. */
 type UserDateField = "monthShort" | "monthLong" | "yearNumeric" | "dayTwoDigit";

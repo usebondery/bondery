@@ -97,11 +97,7 @@ export interface LinkedInImportCommitResponse {
 }
 
 export type InstagramImportStrategy =
-  | "close_friends"
-  | "following"
-  | "followers"
-  | "following_and_followers"
-  | "mutual_following";
+  "close_friends" | "following" | "followers" | "following_and_followers" | "mutual_following";
 
 export type InstagramImportSource = "following" | "followers" | "close_friends";
 

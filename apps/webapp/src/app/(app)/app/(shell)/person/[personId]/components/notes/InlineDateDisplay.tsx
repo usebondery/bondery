@@ -9,8 +9,7 @@ import { useState } from "react";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
 
 type InlineDateDisplayProps =
-  | (NodeViewProps & { isDisplayOnly?: never })
-  | { isDisplayOnly: true; timestamp: string };
+  (NodeViewProps & { isDisplayOnly?: never }) | { isDisplayOnly: true; timestamp: string };
 
 function formatInlineDate(
   timestamp: string,

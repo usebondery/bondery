@@ -7,6 +7,7 @@ import {
 import type { GroupMembersParams, GroupsListParams } from "@/lib/api/resources/groups";
 import { fetchQueryOrThrow } from "@/lib/query/fetchQueryOrThrow";
 import { groupKeys } from "@/lib/query/keys";
+import { nextPaginatedOffset } from "@/lib/query/paginatedInfiniteQuery";
 
 export async function prefetchGroupsList(
   queryClient: QueryClient,
@@ -64,6 +65,7 @@ export async function prefetchGroupMembersInfinite(
   };
 
   await queryClient.prefetchInfiniteQuery({
+    getNextPageParam: nextPaginatedOffset,
     initialPageParam: 0,
     queryFn: async ({ pageParam }) =>
       getGroupMembersServer(groupId, {

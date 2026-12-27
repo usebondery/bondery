@@ -5,11 +5,7 @@ export type DateFormatPreference = "locale" | "mdy" | "dmy" | "ymd";
 export type TimeFormatPreference = "24h" | "12h";
 export type SwipeActionPreference = "call" | "message" | "email";
 export type GroupSortOrderPreference =
-  | "recent-opened"
-  | "count-desc"
-  | "count-asc"
-  | "alpha-asc"
-  | "alpha-desc";
+  "recent-opened" | "count-desc" | "count-asc" | "alpha-asc" | "alpha-desc";
 export type TagSortOrderPreference = "count-desc" | "count-asc" | "alpha-asc" | "alpha-desc";
 export type ImportFollowupStatus = "awaiting_export" | "dismissed";
 export type ImportFollowupPlatform = "linkedin" | "instagram";

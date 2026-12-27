@@ -16,6 +16,7 @@ import type { AvatarPreset } from "@/lib/contacts/avatarParams";
 import type { ContactsListFilterParams } from "@/lib/query/contactsListParams";
 import { fetchInfiniteQueryOrThrow, fetchQueryOrThrow } from "@/lib/query/fetchQueryOrThrow";
 import { contactKeys } from "@/lib/query/keys";
+import { nextPaginatedOffset } from "@/lib/query/paginatedInfiniteQuery";
 import { INTERACTIONS_TIMELINE } from "@/lib/query/sharedListParams";
 
 const CONTACTS_INFINITE_PAGE_SIZE = 50;
@@ -44,6 +45,7 @@ export async function fetchContactsInfinite(
   filter: ContactsListFilterParams,
 ): Promise<void> {
   await fetchInfiniteQueryOrThrow(queryClient, {
+    getNextPageParam: nextPaginatedOffset,
     initialPageParam: 0,
     queryFn: async ({ pageParam }) =>
       getContactsListServer({
@@ -154,6 +156,7 @@ export async function prefetchContactInteractionsInfinite(
   const infiniteParams = { limit: INTERACTIONS_TIMELINE.limit };
 
   await queryClient.prefetchInfiniteQuery({
+    getNextPageParam: nextPaginatedOffset,
     initialPageParam: 0,
     queryFn: async ({ pageParam }) =>
       getInteractionsListServer({

@@ -14,11 +14,7 @@ export type SwipeAction = "call" | "message" | "email";
 export type MobileLocale = SupportedLocale;
 export type ThemePreference = "system" | "light" | "dark";
 export type GroupSortOrder =
-  | "recent-opened"
-  | "count-desc"
-  | "count-asc"
-  | "alpha-asc"
-  | "alpha-desc";
+  "recent-opened" | "count-desc" | "count-asc" | "alpha-asc" | "alpha-desc";
 
 export type TagSortOrder = "count-desc" | "count-asc" | "alpha-asc" | "alpha-desc";
 

@@ -44,12 +44,7 @@ export const socialPlatforms: Record<string, SocialPlatformConfig> = {
 };
 
 export type ContactSocialFieldKey =
-  | "linkedin"
-  | "instagram"
-  | "facebook"
-  | "website"
-  | "whatsapp"
-  | "signal";
+  "linkedin" | "instagram" | "facebook" | "website" | "whatsapp" | "signal";
 
 export const CONTACT_SOCIAL_FIELD_KEYS: readonly [
   "linkedin",

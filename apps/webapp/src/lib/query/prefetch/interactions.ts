@@ -7,6 +7,7 @@ import {
   interactionsInfiniteParams,
 } from "@/lib/query/interactionsListParams";
 import { interactionKeys } from "@/lib/query/keys";
+import { nextPaginatedOffset } from "@/lib/query/paginatedInfiniteQuery";
 import { INTERACTIONS_TIMELINE } from "@/lib/query/sharedListParams";
 
 function infiniteListParams(filter: InteractionsTimelineFilter) {
@@ -33,6 +34,7 @@ export async function prefetchInteractionsInfinite(
   const infiniteParams = infiniteListParams(filter);
 
   await queryClient.prefetchInfiniteQuery({
+    getNextPageParam: nextPaginatedOffset,
     initialPageParam: 0,
     queryFn: async ({ pageParam }) =>
       getInteractionsListServer({
@@ -53,6 +55,7 @@ export async function fetchInteractionsInfinite(
   const infiniteParams = infiniteListParams(filter);
 
   await fetchInfiniteQueryOrThrow(queryClient, {
+    getNextPageParam: nextPaginatedOffset,
     initialPageParam: 0,
     queryFn: async ({ pageParam }) =>
       getInteractionsListServer({

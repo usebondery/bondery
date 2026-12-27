@@ -24,7 +24,8 @@ export interface TranslationManifest {
   preload: Record<string, string[]>;
 }
 
-export const manifest = manifestJson as TranslationManifest;
+// The JSON import has a loose type. `scripts/validate-manifest.mjs` checks the shape on every build.
+export const manifest = manifestJson as unknown as TranslationManifest;
 export type { SupportedLocale } from "@bondery/schemas/locale/supported-locale";
 
 export const ALL_NAMESPACE_NAMES: string[] = Object.keys(manifest.namespaces);

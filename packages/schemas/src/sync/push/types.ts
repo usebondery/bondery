@@ -45,10 +45,7 @@ export type SyncPushRejectedResult = {
 };
 
 export type SyncPushResult =
-  | SyncPushAppliedResult
-  | SyncPushDuplicateResult
-  | SyncPushConflictResult
-  | SyncPushRejectedResult;
+  SyncPushAppliedResult | SyncPushDuplicateResult | SyncPushConflictResult | SyncPushRejectedResult;
 
 export interface SyncPushResponse {
   nextServerSequence: number;

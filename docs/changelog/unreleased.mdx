@@ -13,6 +13,8 @@ last_updated: 2026-12-27
 - Chrome extension and web app: messages between the page and the extension go only to the own origin, and messages from another origin are ignored.
 - API: names and headlines above the length limit are refused on every write. Before, only some forms and imports applied the limit.
 - Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
+- Web app and website: Next.js 16.5.3. It closes eight security holes, among them a proxy authorization bypass through repeated query parameters, exposed Server Action credentials, a script injection through prefetch, and image requests that could stop the server.
+- API: Fastify 5.12.10 closes an authentication bypass and several ways to stop the server. pg-boss 12.43 also has security fixes.
 - Contributors: Biome rejects a regular expression that matches HTML tags. Parse the document with Cheerio. The rule covers the repository, not only `scripts/check`.
 - Contributors: pnpm rejects a package version that has weaker proof of origin than earlier versions (`trustPolicy: no-downgrade`), which can mean a stolen publisher account. It also refuses a dependency that comes from a git repository or a tarball URL. If an install fails with `ERR_PNPM_TRUST_DOWNGRADE`, compare the publisher and the provenance on npm before you add an exception in `pnpm-workspace.yaml`.
 
@@ -36,3 +38,6 @@ last_updated: 2026-12-27
 
 - Tooling: pnpm 12.31.0 (`packageManager`) and lefthook 2.3.3. Docker image builds install the same pnpm. The minimum stays `>=12.4.0`.
 - Contributors: `pnpm-workspace.yaml` uses `virtualStoreType: global` in place of `enableGlobalVirtualStore: true`, which pnpm 13 will not read. The behavior is the same.
+- API: the Stripe SDK is 23.4.0, and Bondery now calls Stripe API version `2026-12-16.endive` in place of `2026-09-30.endive`. Stripe lists no breaking change between the two.
+- All apps: 87 packages have minor and patch updates, among them TypeScript 7.1, Better Auth 1.7.32, TanStack Query 5.108.10, TipTap 3.35, AI SDK 7.1, MapLibre 6.23, three.js 0.188, i18next 27.2.17, Turborepo 2.11.17 and Biome 2.6.12.
+- Held back on purpose: React stays on 19.3.0, the version that Expo SDK 58 needs. `better-call` stays on 1.4.6, the version that Better Auth needs. `ai` stays on 7.1.9 and `@vvo/tzdb` on 6.207, because the later releases have weaker proof of origin and pnpm refuses them. Prisma and Mantine do not change.

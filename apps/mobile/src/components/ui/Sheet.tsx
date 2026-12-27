@@ -8,7 +8,7 @@ import {
 } from "@gorhom/bottom-sheet";
 import { IconSearch, IconX } from "@tabler/icons-react-native";
 import { cn } from "cn";
-import type { ComponentRef, ReactNode } from "react";
+import type { ComponentRef, ReactElement, ReactNode } from "react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { ActivityIndicator, BackHandler, Platform, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -44,7 +44,7 @@ type SheetSearch = {
   onQueryChange: (query: string) => void;
   placeholder: string;
   editable?: boolean;
-  rightAction?: ReactNode;
+  rightAction?: ReactElement | null;
 };
 
 type SheetProps = {

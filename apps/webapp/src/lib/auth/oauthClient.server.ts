@@ -173,15 +173,14 @@ function buildSessionPayload(
   user: WebappSessionUser,
   fallbackRefreshToken?: string,
 ): WebappSessionPayload | null {
-  const accessToken = tokens?.access_token;
   const refreshToken = tokens?.refresh_token ?? fallbackRefreshToken;
-  if (!accessToken || !refreshToken) {
+  if (!tokens?.access_token || !refreshToken) {
     return null;
   }
 
   return {
-    accessToken,
-    accessTokenExpiresAt: Math.floor(Date.now() / 1000) + (tokens?.expires_in ?? 3600),
+    accessToken: tokens.access_token,
+    accessTokenExpiresAt: Math.floor(Date.now() / 1000) + (tokens.expires_in ?? 3600),
     refreshToken,
     user,
   };

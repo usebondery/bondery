@@ -52,12 +52,7 @@ function getErrorMessage(error: unknown): string {
 }
 
 export type PasskeyCeremonyKind =
-  | "cancel"
-  | "fail"
-  | "not_found"
-  | "session_stale"
-  | "timeout"
-  | "unsupported";
+  "cancel" | "fail" | "not_found" | "session_stale" | "timeout" | "unsupported";
 
 /**
  * Classifies WebAuthn / Better Auth passkey client errors for toast vs silent cancel.
@@ -94,10 +89,7 @@ export function getPasskeyErrorCode(error: unknown): string | null {
 }
 
 export type PasskeyLoginCopyKey =
-  | "NoPasskeyFound"
-  | "PasskeySignInFailed"
-  | "PasskeyTimedOut"
-  | "PasskeysUnavailable";
+  "NoPasskeyFound" | "PasskeySignInFailed" | "PasskeyTimedOut" | "PasskeysUnavailable";
 
 /** Login toast key, or `null` when the OS sheet was cancelled (no toast). */
 export function getPasskeyLoginCopyKey(kind: PasskeyCeremonyKind): PasskeyLoginCopyKey | null {

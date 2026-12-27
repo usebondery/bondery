@@ -52,8 +52,7 @@ export function buildGettingStartedState(input: {
 }): GettingStartedState {
   const { settings, totalContacts, hasInteraction } = input;
 
-  const importComplete =
-    settings.importCompletedAt !== null && settings.importCompletedAt !== undefined;
+  const importComplete = settings.importCompletedAt !== null;
 
   const importAwaiting = !importComplete && settings.importFollowupStatus === "awaiting_export";
 
@@ -88,9 +87,7 @@ export function buildGettingStartedState(input: {
   return {
     completedCount,
 
-    showRail:
-      settings.gettingStartedDismissedAt === null ||
-      settings.gettingStartedDismissedAt === undefined,
+    showRail: settings.gettingStartedDismissedAt === null,
     tasks,
 
     totalCount: tasks.length,

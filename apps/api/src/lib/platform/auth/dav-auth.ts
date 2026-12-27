@@ -92,14 +92,12 @@ function isPermanentRejection(error: { code?: unknown; message?: unknown } | nul
 type VerifiedDevice = NonNullable<FastifyRequest["davDevice"]> & { email: string };
 
 type Verification =
-  | { device: VerifiedDevice; ok: true }
-  | { isPermanentRejection: boolean; ok: false };
+  { device: VerifiedDevice; ok: true } | { isPermanentRejection: boolean; ok: false };
 
 type VerifiedKey = { apiKeyId: string; referenceId: string };
 
 type KeyVerification =
-  | { key: VerifiedKey; ok: true }
-  | { isPermanentRejection: boolean; ok: false };
+  { key: VerifiedKey; ok: true } | { isPermanentRejection: boolean; ok: false };
 
 /**
  * Verifies the key with Better Auth, or answers from the verify cache. A cache hit skips the

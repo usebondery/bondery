@@ -26,10 +26,7 @@ export type WebAuthnRpConfig = {
 };
 
 export type ResolveWebAuthnRpFailureReason =
-  | "ip_hostname"
-  | "invalid_rp_id_override"
-  | "invalid_webapp_url"
-  | "missing_webapp_url";
+  "ip_hostname" | "invalid_rp_id_override" | "invalid_webapp_url" | "missing_webapp_url";
 
 export type ResolveWebAuthnRpResult =
   | { ok: true; origin: string; rpID: string }

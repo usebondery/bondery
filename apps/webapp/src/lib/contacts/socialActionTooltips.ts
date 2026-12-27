@@ -4,13 +4,7 @@ function normalizeFirstName(firstName: string | null | undefined): string {
 }
 
 export type SocialActionKey =
-  | "phone"
-  | "email"
-  | "linkedin"
-  | "instagram"
-  | "whatsapp"
-  | "facebook"
-  | "signal";
+  "phone" | "email" | "linkedin" | "instagram" | "whatsapp" | "facebook" | "signal";
 
 export const SOCIAL_ACTION_ORDER: SocialActionKey[] = [
   "phone",

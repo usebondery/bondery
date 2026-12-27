@@ -84,15 +84,9 @@ export function usePersonAddressSave({
           }),
         );
 
-        const lat = payload.suggestedLocation?.latitude;
-        const lon = payload.suggestedLocation?.longitude;
-        if (
-          canResolveTimezone &&
-          lat !== null &&
-          lat !== undefined &&
-          lon !== null &&
-          lon !== undefined
-        ) {
+        const lat = payload.suggestedLocation.latitude;
+        const lon = payload.suggestedLocation.longitude;
+        if (canResolveTimezone && lat !== null && lon !== null) {
           openStandardConfirmModal({
             cancelLabel: tAddress("LocationUpdateCancel"),
             confirmLabel: tAddress("LocationUpdateConfirm"),

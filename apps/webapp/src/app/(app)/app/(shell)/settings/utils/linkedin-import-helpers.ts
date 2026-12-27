@@ -1,12 +1,7 @@
 import type { LinkedInPreparedContact } from "@bondery/schemas";
 
 export type LinkedInImportStep =
-  | "intro"
-  | "instructions"
-  | "upload"
-  | "processing"
-  | "preview"
-  | "finished";
+  "intro" | "instructions" | "upload" | "processing" | "preview" | "finished";
 
 export const LINKEDIN_STEP_PROGRESS: Record<LinkedInImportStep, number> = {
   finished: 100,

@@ -1,12 +1,7 @@
 import type { VCardPreparedContact } from "@bondery/schemas";
 
 export type ThunderbirdImportStep =
-  | "intro"
-  | "instructions"
-  | "upload"
-  | "processing"
-  | "preview"
-  | "finished";
+  "intro" | "instructions" | "upload" | "processing" | "preview" | "finished";
 
 export const THUNDERBIRD_STEP_PROGRESS: Record<ThunderbirdImportStep, number> = {
   finished: 100,

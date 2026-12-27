@@ -4,11 +4,7 @@ type AuthRequiredReason = "missing_local_session" | "session_revoked";
 type EndLocalSessionReason = "account_deleted" | "session_expired" | "user_initiated";
 
 type TransportFailureKind =
-  | "aborted"
-  | "missing_local_session"
-  | "network"
-  | "protocol_mismatch"
-  | "session_revoked";
+  "aborted" | "missing_local_session" | "network" | "protocol_mismatch" | "session_revoked";
 
 const SESSION_TOKEN_COOKIE_NAMES = [
   "__Secure-better-auth.session_token",

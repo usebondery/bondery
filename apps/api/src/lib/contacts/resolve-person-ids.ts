@@ -12,8 +12,7 @@ export type ResolveContactPersonIdsFilterBody = {
 };
 
 export type ResolveContactPersonIdsBody =
-  | ResolveContactPersonIdsExplicitBody
-  | ResolveContactPersonIdsFilterBody;
+  ResolveContactPersonIdsExplicitBody | ResolveContactPersonIdsFilterBody;
 
 /**
  * Resolves contact person IDs from an explicit list or a contacts-list filter.

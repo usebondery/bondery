@@ -158,7 +158,7 @@ function ColorPickerSheet({ open, value, onOpenChange, onSelect }: ColorPickerSh
               autoCapitalize="characters"
               autoCorrect={false}
               enterKeyHint="done"
-              error={hexError !== null && hexError !== undefined}
+              error={hexError !== null}
               leftSection={colorPreview}
               onBlur={commitHexInput}
               onChangeText={(text) => {

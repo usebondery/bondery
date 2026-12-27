@@ -5,9 +5,7 @@ import { getRequestSession } from "@/lib/auth/getRequestSession";
 export type { MeSessionData } from "@/lib/api/resources/meSession";
 
 export type AppSessionResult =
-  | { status: "ok"; session: MeSessionData }
-  | { status: "unauthorized" }
-  | { status: "unavailable" };
+  { status: "ok"; session: MeSessionData } | { status: "unauthorized" } | { status: "unavailable" };
 
 /**
  * Shell read model derived from {@link getRequestSession}.

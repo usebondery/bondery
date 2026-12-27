@@ -1,6 +1,6 @@
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 import { cn } from "cn";
-import { type ComponentRef, type ReactNode, type Ref, useState } from "react";
+import { type ComponentRef, type ReactElement, type Ref, useState } from "react";
 import {
   TextInput as RNTextInput,
   type TextInputProps as RNTextInputProps,
@@ -19,9 +19,9 @@ export type TextInputProps = Omit<RNTextInputProps, "style"> & {
   error?: boolean;
   errorMessage?: string;
   label?: string;
-  leftSection?: ReactNode;
+  leftSection?: ReactElement | null;
   ref?: Ref<NativeTextInputRef>;
-  rightSection?: ReactNode;
+  rightSection?: ReactElement | null;
   statusMessage?: string;
   style?: RNTextInputProps["style"];
   /**

@@ -126,7 +126,7 @@ export function ContactImportantDatesSection({
       return;
     }
 
-    const formattedDate = nextDraft.date ? formatLocalCalendarDate(nextDraft.date) : null;
+    const formattedDate = formatLocalCalendarDate(nextDraft.date);
     if (!formattedDate) {
       return;
     }

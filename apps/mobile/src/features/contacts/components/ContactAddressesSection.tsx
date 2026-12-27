@@ -41,13 +41,7 @@ interface ContactAddressesSectionProps {
 function buildNativeMapsUrl(address: ContactAddressEntry): string {
   const label = formatDisplayAddress(address);
   const { latitude: lat, longitude: lon } = address;
-  const hasCoords =
-    lat !== null &&
-    lat !== undefined &&
-    lon !== null &&
-    lon !== undefined &&
-    !Number.isNaN(lat) &&
-    !Number.isNaN(lon);
+  const hasCoords = lat !== null && lon !== null && !Number.isNaN(lat) && !Number.isNaN(lon);
 
   if (Platform.OS === "ios") {
     return hasCoords

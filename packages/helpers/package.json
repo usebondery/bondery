@@ -2,7 +2,7 @@
   "dependencies": {
     "@bondery/branding": "workspace:*",
     "@bondery/schemas": "workspace:*",
-    "@vvo/tzdb": "^6.204.0",
+    "@vvo/tzdb": "^6.207.0",
     "cheerio": "^1.2.0",
     "dompurify": "^3.5.2",
     "transliteration": "^2.7.0",
@@ -14,12 +14,12 @@
     "@bondery/test-fixtures": "workspace:*",
     "@bondery/typescript-config": "workspace:*",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.1.2",
-    "dotenv": "^18.0.5",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
     "jsdom": "^31.3.0",
-    "rimraf": "^6.1.4",
-    "tsx": "4.23.15",
-    "typescript": "^7.0.2"
+    "rimraf": "^6.1.6",
+    "tsx": "4.23.16",
+    "typescript": "^7.1.2"
   },
   "exports": {
     ".": {

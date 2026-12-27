@@ -84,7 +84,7 @@ function SubscriptionCardContent({
   };
 
   const formatAmount = (amountMinor: number | null, currency: string | null): string | null => {
-    if (amountMinor === null || amountMinor === undefined || !currency) {
+    if (amountMinor === null || !currency) {
       return null;
     }
     const upperCurrency = currency.toUpperCase();

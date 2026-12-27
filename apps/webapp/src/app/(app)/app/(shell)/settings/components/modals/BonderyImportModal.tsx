@@ -38,13 +38,7 @@ const IMPORT_CLIENT_TIMEOUT_MS = 180_000;
 
 type ImportPhase = "checking" | "finished" | "importing" | "intro" | "review" | "upload";
 type ImportErrorKind =
-  | "api"
-  | "file_too_large"
-  | "instagram"
-  | "invalid"
-  | "linkedin"
-  | "timeout"
-  | "vcard";
+  "api" | "file_too_large" | "instagram" | "invalid" | "linkedin" | "timeout" | "vcard";
 
 const BONDERY_STEP_PROGRESS: Record<ImportPhase, number> = {
   checking: 44,

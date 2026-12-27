@@ -30,8 +30,7 @@ type ProbeLivenessStatus = BuildMetadata & {
 };
 
 type ProbeReadinessStatus =
-  | ProbeLivenessStatus
-  | (BuildMetadata & { error: string; status: "unhealthy"; timestamp: string });
+  ProbeLivenessStatus | (BuildMetadata & { error: string; status: "unhealthy"; timestamp: string });
 
 /** Shared liveness payload for api, webapp, and website container probes. */
 function buildLivenessStatus(): ProbeLivenessStatus {
