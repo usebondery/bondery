@@ -107,24 +107,24 @@ export function PageHeader({
           {title}
         </Title>
         {helpLabel ? <HelpButton doc={helpDoc} label={helpLabel} /> : null}
-        {itemActions || headerActions.length > 0 ? (
+        {headerActions.length > 0 ? (
           <Group gap="xs" ms="auto" wrap="nowrap">
             {headerActions.map((action) => (
               <PageHeaderActionIcon action={action} hiddenFrom="sm" key={action.label} size={44} />
             ))}
-            {itemActions ? <PageItemMenu {...itemActions} /> : null}
           </Group>
         ) : null}
       </Group>
 
       {controls ? <Box className={styles.controls}>{controls}</Box> : null}
 
-      {actions.length > 0 ? (
+      {actions.length > 0 || itemActions ? (
         <Group gap="sm" visibleFrom="sm" wrap="nowrap">
           {secondaryAction ? (
             <PageHeaderActionButton action={secondaryAction} variant="outline" />
           ) : null}
           {primaryAction ? <PageHeaderActionButton action={primaryAction} /> : null}
+          {itemActions ? <PageItemMenu {...itemActions} /> : null}
         </Group>
       ) : null}
 

@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Konto on kustutatud",
+    "AccountTitle": "Konto",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "See võtab tavaliselt mõne sekundi.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Kontaktid",
     "CategorySocials": "Sotsiaalmeedia",
+    "Connections": {
+      "Description": "Rakendused ja tööriistad, mis loevad ja muudavad Bondery andmeid.",
+      "Title": "Kahepoolsed ühendused"
+    },
     "DeleteAccount": "Kustuta oma konto",
     "DeleteAccountDescription": "Kustuta oma konto ja kõik seotud andmed jäädavalt",
     "DeleteButton": "Kustuta mu konto",
@@ -215,6 +220,10 @@
     "DeleteError": "Kontot ei õnnestunud kustutada",
     "DeleteSuccess": "Õnnestus",
     "DeletingAccount": "Kustutan kontot",
+    "Destinations": {
+      "Description": "Andmed, mis väljuvad Bonderyst.",
+      "Title": "Sihtkohad"
+    },
     "Export": {
       "BlockedBody": "Luba brauseris Bondery allalaadimised ja proovi uuesti.",
       "BlockedTitle": "Allalaadimine blokeeriti",
@@ -241,13 +250,13 @@
       "ModalTitle": "Ekspordi oma Bondery andmed",
       "PreparingBody": "See võib võtta minuti, kui sinu võrgustik on suur.",
       "PreparingTitle": "Valmistan eksporti ette…",
-      "SectionTitle": "Ekspordi",
+      "SectionTitle": "Ühekordsed ekspordid",
       "TimeoutBody": "Proovi uuesti. Kui see jätkub, proovi hiljem uuesti.",
       "TimeoutTitle": "Eksport kestis liiga kaua",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Impordi kontaktid teistest rakendustest Bondery-sse",
-    "ImportSectionTitle": "Ühekordne import",
+    "ImportSectionTitle": "Ühekordsed importimised",
     "InstagramImport": {
       "AlreadyExists": "Juba olemas: {count}",
       "AndMore": "ja veel {count}",
@@ -400,6 +409,12 @@
     "SignOutDescription": "Logi sellel seadmel oma kontolt välja",
     "SignOutError": "Väljalogimine ebaõnnestus",
     "SignOutWait": "Oota, kuni logime sind välja",
+    "Sources": {
+      "ContinuousDescription": "Lisab inimesi LinkedInis ja Instagramis sirvimise ajal.",
+      "ContinuousTitle": "Pidev sünkroniseerimine",
+      "Description": "Bondery-sse sisestatavad andmed.",
+      "Title": "Allikad"
+    },
     "ThunderbirdImport": {
       "AndMore": "ja veel {count}",
       "Back": "Tagasi",

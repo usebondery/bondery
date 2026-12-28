@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Ο λογαριασμός διαγράφηκε",
+    "AccountTitle": "Λογαριασμός",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Συνήθως παίρνει λίγα δευτερόλεπτα.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Επαφές",
     "CategorySocials": "Κοινωνικά δίκτυα",
+    "Connections": {
+      "Description": "Εφαρμογές και εργαλεία που διαβάζουν και τροποποιούν δεδομένα του Bondery.",
+      "Title": "Αμφίδρομες συνδέσεις"
+    },
     "DeleteAccount": "Διαγραφή του λογαριασμού σου",
     "DeleteAccountDescription": "Οριστική διαγραφή του λογαριασμού σου και όλων των σχετικών δεδομένων",
     "DeleteButton": "Διαγραφή του λογαριασμού μου",
@@ -215,6 +220,10 @@
     "DeleteError": "Δεν διαγράφηκε ο λογαριασμός",
     "DeleteSuccess": "Επιτυχία",
     "DeletingAccount": "Διαγραφή λογαριασμού",
+    "Destinations": {
+      "Description": "Δεδομένα που εξάγονται από το Bondery.",
+      "Title": "Προορισμοί"
+    },
     "Export": {
       "BlockedBody": "Επίτρεψε τις λήψεις από το Bondery στο πρόγραμμα περιήγησής σου και δοκίμασε ξανά.",
       "BlockedTitle": "Η λήψη αποκλείστηκε",
@@ -241,13 +250,13 @@
       "ModalTitle": "Εξαγωγή των δεδομένων σου από το Bondery",
       "PreparingBody": "Αν έχεις μεγάλο δίκτυο, μπορεί να πάρει ένα λεπτό.",
       "PreparingTitle": "Ετοιμάζουμε την εξαγωγή σου…",
-      "SectionTitle": "Εξαγωγή",
+      "SectionTitle": "Εφάπαξ εξαγωγές",
       "TimeoutBody": "Δοκίμασε ξανά. Αν συνεχίσει να συμβαίνει, δοκίμασε αργότερα.",
       "TimeoutTitle": "Η εξαγωγή πήρε πολύ χρόνο",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Εισαγωγή επαφών από άλλες εφαρμογές στο Bondery",
-    "ImportSectionTitle": "Εισαγωγή δεδομένων μία φορά",
+    "ImportSectionTitle": "Εφάπαξ εισαγωγές",
     "InstagramImport": {
       "AlreadyExists": "Υπάρχουν ήδη: {count}",
       "AndMore": "και άλλα {count}",
@@ -400,6 +409,12 @@
     "SignOutDescription": "Αποσύνδεση από τον λογαριασμό σου σε αυτή τη συσκευή",
     "SignOutError": "Δεν έγινε αποσύνδεση",
     "SignOutWait": "Περίμενε όσο σε αποσυνδέουμε",
+    "Sources": {
+      "ContinuousDescription": "Προσθέτει άτομα κατά την περιήγηση στο LinkedIn και το Instagram.",
+      "ContinuousTitle": "Συνεχής συγχρονισμός",
+      "Description": "Δεδομένα που εισάγονται στο Bondery.",
+      "Title": "Πηγές"
+    },
     "ThunderbirdImport": {
       "AndMore": "και {count} ακόμη",
       "Back": "Πίσω",

@@ -1371,6 +1371,7 @@ export default interface Resources {
     },
     "DataManagement": {
       "AccountDeleted": "Account deleted",
+      "AccountTitle": "Account",
       "BonderyImport": {
         "CardTitle": "Bondery JSON",
         "CheckingBody": "This usually takes a few seconds.",
@@ -1417,6 +1418,10 @@ export default interface Resources {
       },
       "CategoryContacts": "Contacts",
       "CategorySocials": "Socials",
+      "Connections": {
+        "Description": "Apps and tools that read and change Bondery data.",
+        "Title": "Two-way connections"
+      },
       "DeleteAccount": "Delete your account",
       "DeleteAccountDescription": "Permanently delete your account and all associated data",
       "DeleteButton": "Delete my account",
@@ -1427,6 +1432,10 @@ export default interface Resources {
       "DeleteError": "Failed to delete account",
       "DeleteSuccess": "Success",
       "DeletingAccount": "Deleting account",
+      "Destinations": {
+        "Description": "Data that goes out of Bondery.",
+        "Title": "Destinations"
+      },
       "Export": {
         "BlockedBody": "Allow downloads from Bondery in your browser, then try again.",
         "BlockedTitle": "Download was blocked",
@@ -1453,13 +1462,13 @@ export default interface Resources {
         "ModalTitle": "Export your Bondery data",
         "PreparingBody": "This can take a minute if you have a large network.",
         "PreparingTitle": "Preparing your export…",
-        "SectionTitle": "Export",
+        "SectionTitle": "One-time exports",
         "TimeoutBody": "Try again. If it keeps happening, try again later.",
         "TimeoutTitle": "Export took too long",
         "Title": "JSON"
       },
       "ImportContactsDescription": "Import contacts from other apps into Bondery",
-      "ImportSectionTitle": "One-time import",
+      "ImportSectionTitle": "One-time imports",
       "InstagramImport": {
         "AlreadyExists": "Already exist: {count}",
         "AndMore": "and {count} more",
@@ -1612,6 +1621,12 @@ export default interface Resources {
       "SignOutError": "Failed to sign out",
       "SignOutWait": "Please wait while we sign you out",
       "SigningOut": "Signing out…",
+      "Sources": {
+        "ContinuousDescription": "Adds people while browsing LinkedIn and Instagram.",
+        "ContinuousTitle": "Continuous syncing",
+        "Description": "Data that comes into Bondery.",
+        "Title": "Sources"
+      },
       "ThunderbirdImport": {
         "AndMore": "and {count} more",
         "Back": "Back",

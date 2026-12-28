@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Konts dzēsts",
+    "AccountTitle": "Konts",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Tas parasti aizņem dažas sekundes.",
@@ -209,6 +210,10 @@
     },
     "CategoryContacts": "Kontakti",
     "CategorySocials": "Sociālie tīkli",
+    "Connections": {
+      "Description": "Lietotnes un rīki, kas nolasa un maina Bondery datus.",
+      "Title": "Divvirzienu savienojumi"
+    },
     "DeleteAccount": "Dzēst savu kontu",
     "DeleteAccountDescription": "Neatgriezeniski dzēst savu kontu un visus saistītos datus",
     "DeleteButton": "Dzēst manu kontu",
@@ -219,6 +224,10 @@
     "DeleteError": "Neizdevās izdzēst kontu",
     "DeleteSuccess": "Panākumi",
     "DeletingAccount": "Notiek konta dzēšana",
+    "Destinations": {
+      "Description": "Dati, kas tiek nosūtīti ārpus Bondery.",
+      "Title": "Galamērķi"
+    },
     "Export": {
       "BlockedBody": "Atļauj savā pārlūkprogrammā lejupielādēt no Bondery un pēc tam mēģini vēlreiz.",
       "BlockedTitle": "Lejupielāde tika bloķēta",
@@ -249,13 +258,13 @@
       "ModalTitle": "Eksportēt savus Bondery datus",
       "PreparingBody": "Ja tev ir liels tīkls, tas var ilgt kādu minūti.",
       "PreparingTitle": "Notiek eksportēšanas sagatavošana…",
-      "SectionTitle": "Eksportēt",
+      "SectionTitle": "Vienreizējie eksporti",
       "TimeoutBody": "Mēģināt vēlreiz. Ja tas atkārtojas, vēlāk mēģini vēlreiz.",
       "TimeoutTitle": "Eksportēšana aizņēma pārāk ilgu laiku",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importēt kontaktus no citām lietotnēm uz Bondery",
-    "ImportSectionTitle": "Vienreizēja importēšana",
+    "ImportSectionTitle": "Vienreizējie importi",
     "InstagramImport": {
       "AlreadyExists": "Jau pastāv: {count}",
       "AndMore": "un vēl {count}",
@@ -408,6 +417,12 @@
     "SignOutDescription": "Izraksties no sava konta šajā ierīcē",
     "SignOutError": "Neizdevās izrakstīties",
     "SignOutWait": "Pagaidi, kamēr mēs tu izrakstīsim",
+    "Sources": {
+      "ContinuousDescription": "Pievieno kontaktus, pārlūkojot LinkedIn un Instagram.",
+      "ContinuousTitle": "Nepārtraukta sinhronizācija",
+      "Description": "Dati, kas nonāk Bondery.",
+      "Title": "Avoti"
+    },
     "ThunderbirdImport": {
       "AndMore": "un vēl {count}",
       "Back": "Atpakaļ",

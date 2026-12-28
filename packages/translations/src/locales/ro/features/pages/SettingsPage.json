@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Cont șters",
+    "AccountTitle": "Cont",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "De obicei durează câteva secunde.",
@@ -209,6 +210,10 @@
     },
     "CategoryContacts": "Contacte",
     "CategorySocials": "Rețele sociale",
+    "Connections": {
+      "Description": "Aplicații și instrumente care citesc și modifică datele din Bondery.",
+      "Title": "Conexiuni bidirecționale"
+    },
     "DeleteAccount": "Șterge contul",
     "DeleteAccountDescription": "Șterge definitiv contul și toate datele asociate",
     "DeleteButton": "Șterge contul meu",
@@ -219,6 +224,10 @@
     "DeleteError": "Nu s-a putut șterge contul",
     "DeleteSuccess": "Succes",
     "DeletingAccount": "Se șterge contul",
+    "Destinations": {
+      "Description": "Date care părăsesc Bondery.",
+      "Title": "Destinații"
+    },
     "Export": {
       "BlockedBody": "Permite descărcările de la Bondery în browser, apoi încearcă din nou.",
       "BlockedTitle": "Descărcarea a fost blocată",
@@ -249,13 +258,13 @@
       "ModalTitle": "Exportă datele tale Bondery",
       "PreparingBody": "Poate dura un minut dacă ai o rețea mare.",
       "PreparingTitle": "Se pregătește exportul…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Exporturi unice",
       "TimeoutBody": "Încearcă din nou. Dacă continuă, încearcă mai târziu.",
       "TimeoutTitle": "Exportul a durat prea mult",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importă contacte din alte aplicații în Bondery",
-    "ImportSectionTitle": "Import unic",
+    "ImportSectionTitle": "Importuri unice",
     "InstagramImport": {
       "AlreadyExists": "Există deja: {count}",
       "AndMore": "și încă {count}",
@@ -408,6 +417,12 @@
     "SignOutDescription": "Deconectează-te de pe acest dispozitiv",
     "SignOutError": "Nu s-a putut deconecta",
     "SignOutWait": "Așteaptă cât timp te deconectăm",
+    "Sources": {
+      "ContinuousDescription": "Adaugă persoane în timpul navigării pe LinkedIn și Instagram.",
+      "ContinuousTitle": "Sincronizare continuă",
+      "Description": "Date care intră în Bondery.",
+      "Title": "Surse"
+    },
     "ThunderbirdImport": {
       "AndMore": "și încă {count}",
       "Back": "Înapoi",

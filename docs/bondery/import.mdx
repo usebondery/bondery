@@ -9,13 +9,13 @@ last_updated: 2026-12-04
 
 Bondery reads four kinds of file on the import cards: a Bondery export ZIP, a LinkedIn or Instagram dump, a CSV from Thunderbird or Outlook, or a vCard. They are different products. A Bondery ZIP restores your CRM graph. A platform dump creates contacts from another service's file.
 
-If you downloaded `bondery-export-YYYY-MM-DD.zip` from Bondery, import it from **Settings → Import → Bondery JSON** (or the command palette **Import data**). The modal first explains how import works; then you drop the ZIP (up to 100 MB). Upload the whole archive. Bondery adds what's new and never deletes existing rows. Your current profile is kept; contact photos in the ZIP are attached only to newly added people, and your profile photo is not replaced.
+If you downloaded `bondery-export-YYYY-MM-DD.zip` from Bondery, import it from **Settings → Data management → One-time imports → Bondery JSON** (or the command palette **Import data**). The modal first explains how import works; then you drop the ZIP (up to 100 MB). Upload the whole archive. Bondery adds what's new and never deletes existing rows. Your current profile is kept; contact photos in the ZIP are attached only to newly added people, and your profile photo is not replaced.
 
 Servers that still cap ZIP archives at 32 entries reject avatar-rich ZIPs. Upgrade the API before importing a ZIP that contains an `avatars/` folder. JSON-only ZIPs keep working.
 
 This is not a complete account dump (no chat, billing, or API keys).
 
-This is not LinkedIn, Instagram, Thunderbird, or vCard. Use those cards in **Settings → Import** for platform dumps.
+This is not LinkedIn, Instagram, Thunderbird, or vCard. Use those cards in **Settings → Data management → One-time imports** for platform dumps.
 
 LinkedIn and Instagram are also available during onboarding.
 
@@ -101,7 +101,7 @@ The same **Imported / Updated / Skipped** counts are shown after the import. All
 
 ## Thunderbird
 
-Settings → Import has a Thunderbird card. Upload the CSV Address Book writes when you export. Bondery adds new people and never deletes contacts you already have.
+Settings → Data management → One-time imports has a Thunderbird card. Upload the CSV Address Book writes when you export. Bondery adds new people and never deletes contacts you already have.
 
 See [Import from Thunderbird](./import-thunderbird.mdx).
 
@@ -109,7 +109,7 @@ See [Import from Thunderbird](./import-thunderbird.mdx).
 
 ## Contacts apps (vCard)
 
-Settings → Import has one card per contacts app: Proton, Google Contacts, Outlook, Seznam, Samsung, Nextcloud, iPhone, and Import from another app. Each card opens the same importer with that app's export steps.
+Settings → Data management → One-time imports has one card per contacts app: Proton, Google Contacts, Outlook, Seznam, Samsung, Nextcloud, iPhone, and Import from another app. Each card opens the same importer with that app's export steps.
 
 Most cards take a `.vcf` file. The Outlook card takes a `.csv` file or a `.vcf` file.
 

@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Account deleted",
+    "AccountTitle": "Račun",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "This usually takes a few seconds.",
@@ -213,6 +214,10 @@
     },
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
+    "Connections": {
+      "Description": "Aplikacije in orodja, ki berejo in spreminjajo podatke v Bonderyju.",
+      "Title": "Dvosmerne povezave"
+    },
     "DeleteAccount": "Delete your account",
     "DeleteAccountDescription": "Permanently delete your account and all associated data",
     "DeleteButton": "Izbriši moj račun",
@@ -223,6 +228,10 @@
     "DeleteError": "Failed to delete account",
     "DeleteSuccess": "Success",
     "DeletingAccount": "Deleting account",
+    "Destinations": {
+      "Description": "Podatki, ki se pošiljajo iz Bonderyja.",
+      "Title": "Cilji"
+    },
     "Export": {
       "BlockedBody": "Allow downloads from Bondery in your browser, then try again.",
       "BlockedTitle": "Download was blocked",
@@ -257,13 +266,13 @@
       "ModalTitle": "Export your Bondery data",
       "PreparingBody": "This can take a minute if you have a large omrežje.",
       "PreparingTitle": "Preparing your export…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Enkratni izvozi",
       "TimeoutBody": "Try again. If it keeps happening, try again later.",
       "TimeoutTitle": "Export took too long",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Import stiki from other apps into Bondery",
-    "ImportSectionTitle": "Enkratni uvoz",
+    "ImportSectionTitle": "Enkratni uvozi",
     "InstagramImport": {
       "AlreadyExists": "Already exist: {count}",
       "AndMore": "in še {count}",
@@ -416,6 +425,12 @@
     "SignOutDescription": "Sign out of your account on this device",
     "SignOutError": "Failed to sign out",
     "SignOutWait": "Please wait while we sign you out",
+    "Sources": {
+      "ContinuousDescription": "Dodaja ljudi med brskanjem po LinkedInu in Instagramu.",
+      "ContinuousTitle": "Nenehno sinhroniziranje",
+      "Description": "Podatki, ki pridejo v Bondery.",
+      "Title": "Viri"
+    },
     "ThunderbirdImport": {
       "AndMore": "in še {count}",
       "Back": "Nazaj",

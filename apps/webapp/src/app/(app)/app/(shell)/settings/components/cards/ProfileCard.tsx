@@ -82,8 +82,6 @@ export function ProfileCard() {
         <ProviderIntegrations
           oauthProviders={oauthProviders}
           providers={providers}
-          showExtensionProvider={false}
-          showPWAProvider={false}
           userIdentities={userIdentities}
         />
       </CardSection>

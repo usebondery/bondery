@@ -14,7 +14,7 @@ import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
 import { invalidateSubscription } from "@/lib/query/invalidation";
 import { isPageLoadFailure } from "@/lib/query/pageLoadFailure";
-import { ApiKeysSection } from "./components/cards/ApiKeysSection";
+import { AccountCard } from "./components/cards/AccountCard";
 import { AppsCard } from "./components/cards/AppsCard";
 import { DataManagementCard } from "./components/cards/DataManagementCard";
 import { PreferencesCard } from "./components/cards/PreferencesCard";
@@ -108,13 +108,13 @@ export function SettingsClient() {
       {data ? (
         <Stack gap="xl">
           <SupportCard />
-          <AppsCard apiBaseUrl={apiBaseUrl} suppressMcpHashOpen={suppressMcpHashOpen} />
+          <AppsCard />
           <ProfileCard />
-          <ApiKeysSection apiBaseUrl={apiBaseUrl} />
           <SubscriptionCard />
           <PreferencesCard />
           <TagsSection />
-          <DataManagementCard />
+          <DataManagementCard apiBaseUrl={apiBaseUrl} suppressMcpHashOpen={suppressMcpHashOpen} />
+          <AccountCard />
         </Stack>
       ) : (
         <SettingsCardsSkeleton />

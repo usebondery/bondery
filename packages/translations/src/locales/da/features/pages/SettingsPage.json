@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Konto slettet",
+    "AccountTitle": "Konto",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Det tager som regel et par sekunder.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Kontakter",
     "CategorySocials": "Sociale medier",
+    "Connections": {
+      "Description": "Apps og værktøjer, der læser og ændrer Bondery-data.",
+      "Title": "Tovejsforbindelser"
+    },
     "DeleteAccount": "Konto slet",
     "DeleteAccountDescription": "Slet din konto og alle tilknyttede data permanent",
     "DeleteButton": "Slet min konto",
@@ -215,6 +220,10 @@
     "DeleteError": "Kunne ikke slette konto",
     "DeleteSuccess": "Lykkedes",
     "DeletingAccount": "Sletter konto",
+    "Destinations": {
+      "Description": "Data, der sendes ud af Bondery.",
+      "Title": "Destinationer"
+    },
     "Export": {
       "BlockedBody": "Tillad downloads fra Bondery i din browser, og prøv igen.",
       "BlockedTitle": "Download blev blokeret",
@@ -241,7 +250,7 @@
       "ModalTitle": "Eksportér dine Bondery-data",
       "PreparingBody": "Det kan tage et øjeblik, hvis dit netværk er stort.",
       "PreparingTitle": "Forbereder din eksport…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Engangseksport",
       "TimeoutBody": "Prøv igen. Hvis det bliver ved, prøv igen senere.",
       "TimeoutTitle": "Eksport tog for lang tid",
       "Title": "JSON"
@@ -400,6 +409,12 @@
     "SignOutDescription": "Log ud af din konto på denne enhed",
     "SignOutError": "Kunne ikke logge ud",
     "SignOutWait": "Vent, mens vi logger dig ud",
+    "Sources": {
+      "ContinuousDescription": "Tilføjer personer, mens du browser på LinkedIn og Instagram.",
+      "ContinuousTitle": "Kontinuerlig synkronisering",
+      "Description": "Data, der indgår i Bondery.",
+      "Title": "Kilder"
+    },
     "ThunderbirdImport": {
       "AndMore": "og {count} flere",
       "Back": "Tilbage",

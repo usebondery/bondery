@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Konto ta bortt",
+    "AccountTitle": "Konto",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Det tager som regel et par sekunder.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Kontakter",
     "CategorySocials": "Sociala medier",
+    "Connections": {
+      "Description": "Appar och verktyg som läser och ändrar Bondery-data.",
+      "Title": "Tvåvägsanslutningar"
+    },
     "DeleteAccount": "Konto ta bort",
     "DeleteAccountDescription": "Ta bort din konto och alle tilknyttede data permanent",
     "DeleteButton": "Ta bort min konto",
@@ -215,6 +220,10 @@
     "DeleteError": "Kunde inte ta bort konto",
     "DeleteSuccess": "Lykkedes",
     "DeletingAccount": "Ta bortter konto",
+    "Destinations": {
+      "Description": "Data som skickas ut från Bondery.",
+      "Title": "Mål"
+    },
     "Export": {
       "BlockedBody": "Tillad downloads fra Bondery i din browser, och försök igen.",
       "BlockedTitle": "Download blev blokeret",
@@ -241,13 +250,13 @@
       "ModalTitle": "Exportér dina Bondery-data",
       "PreparingBody": "Det kan tage et öjeblik, hvis dit netvärk er stort.",
       "PreparingTitle": "Forbereder din export…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Engångsexporter",
       "TimeoutBody": "Försök igen. Hvis det bliver ved, försök igen senere.",
       "TimeoutTitle": "Export tog för lang tid",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importera kontakter fra andra apps till Bondery",
-    "ImportSectionTitle": "Engångsimport",
+    "ImportSectionTitle": "Engångsimporter",
     "InstagramImport": {
       "AlreadyExists": "Findes allerede: {count}",
       "AndMore": "och {count} till",
@@ -400,6 +409,12 @@
     "SignOutDescription": "Logga ut af din konto på den här enhed",
     "SignOutError": "Kunde inte logge ud",
     "SignOutWait": "Vent, mens vi logger dig ud",
+    "Sources": {
+      "ContinuousDescription": "Lägger till personer medan du bläddrar på LinkedIn och Instagram.",
+      "ContinuousTitle": "Kontinuerlig synkronisering",
+      "Description": "Data som kommer in i Bondery.",
+      "Title": "Källor"
+    },
     "ThunderbirdImport": {
       "AndMore": "och {count} till",
       "Back": "Tillbaka",

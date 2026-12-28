@@ -8,7 +8,7 @@ const styles = {
 interface PageHeaderSkeletonProps {
   /** Width in px of the `controls` slot, such as a SegmentedControl. */
   controlsWidth?: number;
-  /** The page has a kebab menu at the end of the title row, from `sm` up. */
+  /** The page has a kebab menu after the page actions, from `sm` up. */
   hasMenu?: boolean;
   /** Width in px of the primary action button. */
   primaryActionWidth?: number;
@@ -36,9 +36,6 @@ export function PageHeaderSkeleton({
       <Group flex={1} gap="sm" mih={{ base: "2rem", sm: "2.25rem" }} wrap="nowrap">
         <Skeleton height={28} radius="sm" width={28} />
         <Skeleton height={28} radius="sm" width={160} />
-        {hasMenu ? (
-          <Skeleton height={44} ms="auto" radius="md" visibleFrom="sm" width={44} />
-        ) : null}
       </Group>
 
       {controlsWidth ? (
@@ -47,7 +44,7 @@ export function PageHeaderSkeleton({
         </Box>
       ) : null}
 
-      {primaryActionWidth || secondaryActionWidth ? (
+      {primaryActionWidth || secondaryActionWidth || hasMenu ? (
         <Group gap="sm" visibleFrom="sm" wrap="nowrap">
           {secondaryActionWidth ? (
             <Skeleton height={42} radius="sm" width={secondaryActionWidth} />
@@ -55,6 +52,7 @@ export function PageHeaderSkeleton({
           {primaryActionWidth ? (
             <Skeleton height={42} radius="sm" width={primaryActionWidth} />
           ) : null}
+          {hasMenu ? <Skeleton height={44} radius="md" width={44} /> : null}
         </Group>
       ) : null}
     </Flex>

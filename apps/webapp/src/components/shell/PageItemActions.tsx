@@ -32,7 +32,7 @@ export interface PageItemActions {
   title: string;
 }
 
-/** Kebab menu from `sm` up. `PageHeader` renders it at the end of the title row. */
+/** Kebab menu from `sm` up. `PageHeader` renders it last, after the page actions. */
 export function PageItemMenu({ actions, menuLabel }: PageItemActions) {
   const [opened, setOpened] = useState(false);
   const menuActions = actions.filter((action) => action.desktopMenu !== false);

@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Account verwijderd",
+    "AccountTitle": "Account",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Dit duurt meestal een paar seconden.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Contacten",
     "CategorySocials": "Sociale media",
+    "Connections": {
+      "Description": "Apps en tools die Bondery-gegevens lezen en wijzigen.",
+      "Title": "Verbindingen in twee richtingen"
+    },
     "DeleteAccount": "Account verwijderen",
     "DeleteAccountDescription": "Verwijder je account en alle bijbehorende gegevens permanent",
     "DeleteButton": "Mijn account verwijderen",
@@ -215,6 +220,10 @@
     "DeleteError": "Kan account niet verwijderen",
     "DeleteSuccess": "Gelukt",
     "DeletingAccount": "Account verwijderen",
+    "Destinations": {
+      "Description": "Gegevens die uit Bondery worden geëxporteerd.",
+      "Title": "Bestemmingen"
+    },
     "Export": {
       "BlockedBody": "Sta downloads van Bondery toe in je browser en probeer het opnieuw.",
       "BlockedTitle": "Download geblokkeerd",
@@ -241,13 +250,13 @@
       "ModalTitle": "Je Bondery-gegevens exporteren",
       "PreparingBody": "Dit kan even duren als je een groot netwerk hebt.",
       "PreparingTitle": "Je export voorbereiden…",
-      "SectionTitle": "Exporteren",
+      "SectionTitle": "Eenmalige exports",
       "TimeoutBody": "Probeer het opnieuw. Als het blijft gebeuren, probeer het later opnieuw.",
       "TimeoutTitle": "Export duurde te lang",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importeer contacten uit andere apps in Bondery",
-    "ImportSectionTitle": "Eenmalige import",
+    "ImportSectionTitle": "Eenmalige imports",
     "InstagramImport": {
       "AlreadyExists": "Bestaan al: {count}",
       "AndMore": "en nog {count}",
@@ -400,6 +409,12 @@
     "SignOutDescription": "Meld je af op dit apparaat",
     "SignOutError": "Kan niet afmelden",
     "SignOutWait": "Even geduld terwijl we je afmelden",
+    "Sources": {
+      "ContinuousDescription": "Voegt mensen toe terwijl je op LinkedIn en Instagram rondkijkt.",
+      "ContinuousTitle": "Doorlopende synchronisatie",
+      "Description": "Gegevens die in Bondery binnenkomen.",
+      "Title": "Bronnen"
+    },
     "ThunderbirdImport": {
       "AndMore": "en nog {count} meer",
       "Back": "Terug",

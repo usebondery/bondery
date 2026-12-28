@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Conta eliminada",
+    "AccountTitle": "Conta",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Isto costuma demorar alguns segundos.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Contactos",
     "CategorySocials": "Redes sociais",
+    "Connections": {
+      "Description": "Aplicações e ferramentas que leem e alteram dados do Bondery.",
+      "Title": "Ligações bidirecionais"
+    },
     "DeleteAccount": "Eliminar a conta",
     "DeleteAccountDescription": "Eliminar permanentemente a conta e todos os dados associados",
     "DeleteButton": "Eliminar a minha conta",
@@ -215,6 +220,10 @@
     "DeleteError": "Não foi possível eliminar a conta",
     "DeleteSuccess": "Sucesso",
     "DeletingAccount": "A eliminar conta",
+    "Destinations": {
+      "Description": "Dados que saem do Bondery.",
+      "Title": "Destinos"
+    },
     "Export": {
       "BlockedBody": "Permita transferências do Bondery no browser e tente novamente.",
       "BlockedTitle": "Transferência bloqueada",
@@ -241,13 +250,13 @@
       "ModalTitle": "Exportar dados Bondery",
       "PreparingBody": "Pode demorar um minuto se a rede for grande.",
       "PreparingTitle": "A preparar a exportação…",
-      "SectionTitle": "Exportar",
+      "SectionTitle": "Exportações pontuais",
       "TimeoutBody": "Tente novamente. Se continuar, tente mais tarde.",
       "TimeoutTitle": "A exportação demorou demasiado",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importar contactos de outras apps para o Bondery",
-    "ImportSectionTitle": "Importação única",
+    "ImportSectionTitle": "Importações pontuais",
     "InstagramImport": {
       "AlreadyExists": "Já existem: {count}",
       "AndMore": "e mais {count}",
@@ -400,6 +409,12 @@
     "SignOutDescription": "Terminar sessão neste dispositivo",
     "SignOutError": "Não foi possível terminar sessão",
     "SignOutWait": "Aguarde enquanto termina a sessão",
+    "Sources": {
+      "ContinuousDescription": "Adiciona pessoas enquanto navega no LinkedIn e no Instagram.",
+      "ContinuousTitle": "Sincronização contínua",
+      "Description": "Dados que entram no Bondery.",
+      "Title": "Fontes"
+    },
     "ThunderbirdImport": {
       "AndMore": "e mais {count}",
       "Back": "Voltar",

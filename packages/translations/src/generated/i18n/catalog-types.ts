@@ -607,6 +607,7 @@ export type ContactsTableCatalog = {
   MergeBulk: string;
   MergeExactlyTwoTooltip: string;
   MergeMenu: string;
+  MoreActions: string;
   NoHiddenColumns: string;
   NoVisibleColumns: string;
   OtherEmails: string;
@@ -631,7 +632,6 @@ export type ContactsTableCatalog = {
   TotalCountTemplate: string;
   VisibleColumnsButton: string;
   VisibleColumnsSection: string;
-  MoreActions: string;
 };
 
 export type EmailChromeCatalog = {
@@ -2431,6 +2431,7 @@ export type SettingsPageCatalog = {
   };
   DataManagement: {
     AccountDeleted: string;
+    AccountTitle: string;
     BonderyImport: {
       CardTitle: string;
       CheckingBody: string;
@@ -2477,6 +2478,10 @@ export type SettingsPageCatalog = {
     };
     CategoryContacts: string;
     CategorySocials: string;
+    Connections: {
+      Description: string;
+      Title: string;
+    };
     DeleteAccount: string;
     DeleteAccountDescription: string;
     DeleteButton: string;
@@ -2487,6 +2492,10 @@ export type SettingsPageCatalog = {
     DeleteError: string;
     DeleteSuccess: string;
     DeletingAccount: string;
+    Destinations: {
+      Description: string;
+      Title: string;
+    };
     Export: {
       BlockedBody: string;
       BlockedTitle: string;
@@ -2672,6 +2681,12 @@ export type SettingsPageCatalog = {
     SignOutDescription: string;
     SignOutError: string;
     SignOutWait: string;
+    Sources: {
+      ContinuousDescription: string;
+      ContinuousTitle: string;
+      Description: string;
+      Title: string;
+    };
     ThunderbirdImport: {
       AndMore: string;
       Back: string;

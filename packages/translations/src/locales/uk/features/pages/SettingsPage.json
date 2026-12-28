@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Обліковий запис видалено",
+    "AccountTitle": "Обліковий запис",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Зазвичай це займає кілька секунд.",
@@ -213,6 +214,10 @@
     },
     "CategoryContacts": "Контакти",
     "CategorySocials": "Соцмережі",
+    "Connections": {
+      "Description": "Додатки та інструменти, які зчитують та змінюють дані Bondery.",
+      "Title": "Двосторонні зв'язки"
+    },
     "DeleteAccount": "Видалити обліковий запис",
     "DeleteAccountDescription": "Безвозвратале видалити обліковий запис і усі зв’язанние дані",
     "DeleteButton": "Видалити мой обліковий запис",
@@ -223,6 +228,10 @@
     "DeleteError": "Не вдалося видалити обліковий запис",
     "DeleteSuccess": "Готово",
     "DeletingAccount": "Видалення облікового запису",
+    "Destinations": {
+      "Description": "Дані, що надсилаються з Bondery.",
+      "Title": "Пункти призначення"
+    },
     "Export": {
       "BlockedBody": "Дозвольте завантажки з Bondery в браузере і повторите спробу.",
       "BlockedTitle": "Завантажка заблокованоа",
@@ -257,7 +266,7 @@
       "ModalTitle": "Експорт даних Bondery",
       "PreparingBody": "Під большой мережі це может занять хвилину.",
       "PreparingTitle": "Подготавливаем експорт…",
-      "SectionTitle": "Експорт",
+      "SectionTitle": "Одноразовий експорт",
       "TimeoutBody": "Спробуйте ще раз. Якщо повторяется — спробуйте позже.",
       "TimeoutTitle": "Експорт занял надто много часу",
       "Title": "JSON"
@@ -416,6 +425,12 @@
     "SignOutDescription": "Вийти из облікового запису на цьому пристроїве",
     "SignOutError": "Не вдалося вийти",
     "SignOutWait": "Зачекайте, поки що виконується виход",
+    "Sources": {
+      "ContinuousDescription": "Додає контакти під час перегляду LinkedIn та Instagram.",
+      "ContinuousTitle": "Постійна синхронізація",
+      "Description": "Дані, що надходять у Bondery.",
+      "Title": "Джерела"
+    },
     "ThunderbirdImport": {
       "AndMore": "та ще {count}",
       "Back": "Назад",

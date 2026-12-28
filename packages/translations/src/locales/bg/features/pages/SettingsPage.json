@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Аккаунт удалён",
+    "AccountTitle": "Акаунт",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Обычно это занимает несколько секунд.",
@@ -213,6 +214,10 @@
     },
     "CategoryContacts": "Контакти",
     "CategorySocials": "Социални мрежи",
+    "Connections": {
+      "Description": "Приложения и инструменти, които четат и променят данни в Bondery.",
+      "Title": "Двупосочни връзки"
+    },
     "DeleteAccount": "Изтриване аккаунт",
     "DeleteAccountDescription": "Безвозвратно изтриване аккаунт и все связанные данные",
     "DeleteButton": "Изтриване мой аккаунт",
@@ -223,6 +228,10 @@
     "DeleteError": "Неуспешно изтриване аккаунт",
     "DeleteSuccess": "Готово",
     "DeletingAccount": "Удаление аккаунта",
+    "Destinations": {
+      "Description": "Данни, които се извеждат от Bondery.",
+      "Title": "Дестинации"
+    },
     "Export": {
       "BlockedBody": "Разрешите загрузки с Bondery в браузере и повторите попытку.",
       "BlockedTitle": "Загрузка заблокирована",
@@ -257,13 +266,13 @@
       "ModalTitle": "Экспорт данных Bondery",
       "PreparingBody": "При большой сети это может занять минуту.",
       "PreparingTitle": "Подготавливаем экспорт…",
-      "SectionTitle": "Экспорт",
+      "SectionTitle": "Еднократни експорти",
       "TimeoutBody": "Повторите попытку. Если повторяется — опитай позже.",
       "TimeoutTitle": "Экспорт занял слишком много времени",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Импорт контактов из других приложений в Bondery",
-    "ImportSectionTitle": "Еднократен импорт",
+    "ImportSectionTitle": "Еднократни импорти",
     "InstagramImport": {
       "AlreadyExists": "Уже существуют: {count}",
       "AndMore": "и още {count}",
@@ -416,6 +425,12 @@
     "SignOutDescription": "Выйти из аккаунта на этом устройстве",
     "SignOutError": "Неуспешно выйти",
     "SignOutWait": "Подождите, пока выполняется выход",
+    "Sources": {
+      "ContinuousDescription": "Добавя хора при разглеждане на LinkedIn и Instagram.",
+      "ContinuousTitle": "Непрекъсната синхронизация",
+      "Description": "Данни, които постъпват в Bondery.",
+      "Title": "Източници"
+    },
     "ThunderbirdImport": {
       "AndMore": "и още {count}",
       "Back": "Назад",

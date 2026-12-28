@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "A fiók törölve",
+    "AccountTitle": "Fiók",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Ez általában néhány másodperc.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Névjegyek",
     "CategorySocials": "Közösségi oldalak",
+    "Connections": {
+      "Description": "A Bondery adatait olvasó és módosító alkalmazások és eszközök.",
+      "Title": "Kétirányú kapcsolatok"
+    },
     "DeleteAccount": "Fiók törlése",
     "DeleteAccountDescription": "Fiók és minden kapcsolódó adat végleges törlése",
     "DeleteButton": "Fiók törlése",
@@ -215,6 +220,10 @@
     "DeleteError": "A fiók törlése nem sikerült",
     "DeleteSuccess": "Siker",
     "DeletingAccount": "Fiók törlése…",
+    "Destinations": {
+      "Description": "A Bondery-ből kikerülő adatok.",
+      "Title": "Célállomások"
+    },
     "Export": {
       "BlockedBody": "Engedélyezd a letöltéseket a Bonderytől a böngészőben, majd próbáld újra.",
       "BlockedTitle": "A letöltést a böngésző blokkolta",
@@ -241,13 +250,13 @@
       "ModalTitle": "Bondery-adatok exportálása",
       "PreparingBody": "Nagy hálózatnál ez eltarthat egy percig.",
       "PreparingTitle": "Export előkészítése…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Egyszeri exportálás",
       "TimeoutBody": "Próbáld újra. Ha továbbra is előfordul, próbáld később.",
       "TimeoutTitle": "Az export túl sokáig tartott",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Kapcsolatok importálása más alkalmazásokból a Bonderybe",
-    "ImportSectionTitle": "Egyszeri import",
+    "ImportSectionTitle": "Egyszeri importálás",
     "InstagramImport": {
       "AlreadyExists": "Már létezik: {count}",
       "AndMore": "és további {count}",
@@ -400,6 +409,12 @@
     "SignOutDescription": "Jelentkezz ki ezen az eszközön",
     "SignOutError": "A kijelentkezés nem sikerült",
     "SignOutWait": "Várj, amíg kijelentkeztetünk",
+    "Sources": {
+      "ContinuousDescription": "Személyeket ad hozzá a LinkedIn és az Instagram böngészése közben.",
+      "ContinuousTitle": "Folyamatos szinkronizálás",
+      "Description": "A Bondery-be beérkező adatok.",
+      "Title": "Források"
+    },
     "ThunderbirdImport": {
       "AndMore": "és még {count} további",
       "Back": "Vissza",

@@ -2,9 +2,9 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate, HelpButton } from "@bondery/mantine-next";
 import { API_KEY_LIMITS, type ApiKeyCreated, type ApiKeyListItem } from "@bondery/schemas";
-import { Box, Button, CardSection, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Box, Button, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconKey, IconPlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -24,9 +24,8 @@ import { SETTINGS_API_KEYS_SECTION_ID } from "../../settingsSectionIds";
 import { openApiKeyModal } from "../modals/openApiKeyModal";
 import { SettingsPhoneAction } from "./SettingsActionRow";
 import { SettingsCredentialCard } from "./SettingsCredentialCard";
-import { SettingsSection } from "./SettingsSection";
 
-interface ApiKeysSectionProps {
+interface ApiKeysBlockProps {
   apiBaseUrl: string;
 }
 
@@ -127,7 +126,7 @@ function ApiKeyRow({
   );
 }
 
-export function ApiKeysSection({ apiBaseUrl }: ApiKeysSectionProps) {
+export function ApiKeysBlock({ apiBaseUrl }: ApiKeysBlockProps) {
   const t = useSettingsPageTranslations("ApiKeys");
   const tCommon = useCommonTranslations();
   const formatter = useDateFormatter();
@@ -196,44 +195,48 @@ export function ApiKeysSection({ apiBaseUrl }: ApiKeysSectionProps) {
   );
 
   return (
-    <SettingsSection
-      action={<Box visibleFrom="sm">{createButton}</Box>}
-      helpDoc="api.authentication"
-      helpLabel={t("DocsHelpLabel")}
-      icon={<IconKey size={20} stroke={1.5} />}
+    <Stack
+      gap="sm"
       id={SETTINGS_API_KEYS_SECTION_ID}
-      title={t("Title")}
+      style={{ scrollMarginTop: "var(--mantine-spacing-md)" }}
     >
-      <CardSection inheritPadding py="md">
-        <Stack gap="md">
-          <Text c="dimmed" size="sm">
+      <Group align="flex-start" gap="md" justify="space-between" wrap="nowrap">
+        <div>
+          <Group gap={4}>
+            <Text fw={500} size="sm">
+              {t("Title")}
+            </Text>
+            <HelpButton doc="api.authentication" label={t("DocsHelpLabel")} variant="subtle" />
+          </Group>
+          <Text c="dimmed" size="xs">
             {t("Description")}
           </Text>
-          <SettingsPhoneAction>{createButton}</SettingsPhoneAction>
+        </div>
+        <Box style={{ flexShrink: 0 }} visibleFrom="sm">
+          {createButton}
+        </Box>
+      </Group>
+      <SettingsPhoneAction>{createButton}</SettingsPhoneAction>
 
-          {apiKeys.length === 0 ? (
-            <Text c="dimmed" size="sm">
-              {t("EmptyTitle")}
-            </Text>
-          ) : (
-            <Stack gap="sm">
-              {apiKeys.map((key) => (
-                <ApiKeyRow
-                  apiKey={key}
-                  deleteAriaLabel={t("DeleteButton")}
-                  key={key.id}
-                  lastUsedLabel={lastUsedLabel(key.lastUsedAt)}
-                  onDelete={() => detachPromise(handleDelete(key))}
-                  onLabelUpdated={() => {
-                    // no-op: the row already holds the saved label
-                  }}
-                  permissionOptions={permissionOptions}
-                />
-              ))}
-            </Stack>
-          )}
-        </Stack>
-      </CardSection>
-    </SettingsSection>
+      {apiKeys.length === 0 ? (
+        <Text c="dimmed" size="sm">
+          {t("EmptyTitle")}
+        </Text>
+      ) : (
+        apiKeys.map((key) => (
+          <ApiKeyRow
+            apiKey={key}
+            deleteAriaLabel={t("DeleteButton")}
+            key={key.id}
+            lastUsedLabel={lastUsedLabel(key.lastUsedAt)}
+            onDelete={() => detachPromise(handleDelete(key))}
+            onLabelUpdated={() => {
+              // no-op: the row already holds the saved label
+            }}
+            permissionOptions={permissionOptions}
+          />
+        ))
+      )}
+    </Stack>
   );
 }

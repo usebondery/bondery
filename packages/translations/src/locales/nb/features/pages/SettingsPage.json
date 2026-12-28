@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Konto slettet",
+    "AccountTitle": "Konto",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Dette tar vanligvis noen sekunder.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Kontakter",
     "CategorySocials": "Sosiale medier",
+    "Connections": {
+      "Description": "Apper og verktøy som leser og endrer Bondery-data.",
+      "Title": "Toveisforbindelser"
+    },
     "DeleteAccount": "Slett konto",
     "DeleteAccountDescription": "Slett kontoen din og alle tilknyttede data permanent",
     "DeleteButton": "Slett kontoen min",
@@ -215,6 +220,10 @@
     "DeleteError": "Kunne ikke slette konto",
     "DeleteSuccess": "Vellykket",
     "DeletingAccount": "Sletter konto …",
+    "Destinations": {
+      "Description": "Data som sendes ut fra Bondery.",
+      "Title": "Destinasjoner"
+    },
     "Export": {
       "BlockedBody": "Tillat nedlastinger fra Bondery i nettleseren din, og prøv igjen.",
       "BlockedTitle": "Nedlasting ble blokkert",
@@ -241,7 +250,7 @@
       "ModalTitle": "Eksporter Bondery-dataene dine",
       "PreparingBody": "Dette kan ta litt tid hvis nettverket ditt er stort.",
       "PreparingTitle": "Gjør eksporten klar …",
-      "SectionTitle": "Eksporter",
+      "SectionTitle": "Engangseksport",
       "TimeoutBody": "Prøv igjen. Hvis det fortsetter, prøv igjen senere.",
       "TimeoutTitle": "Eksporten tok for lang tid",
       "Title": "JSON"
@@ -400,6 +409,12 @@
     "SignOutDescription": "Logg ut av kontoen din på denne enheten",
     "SignOutError": "Kunne ikke logge ut",
     "SignOutWait": "Vent mens vi logger deg ut",
+    "Sources": {
+      "ContinuousDescription": "Legger til personer mens du surfer på LinkedIn og Instagram.",
+      "ContinuousTitle": "Kontinuerlig synkronisering",
+      "Description": "Data som kommer inn i Bondery.",
+      "Title": "Kilder"
+    },
     "ThunderbirdImport": {
       "AndMore": "og {count} til",
       "Back": "Tilbake",

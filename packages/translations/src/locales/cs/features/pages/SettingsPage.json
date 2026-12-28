@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Účet smazán",
+    "AccountTitle": "Účet",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Obvykle to trvá jen pár sekund.",
@@ -209,6 +210,10 @@
     },
     "CategoryContacts": "Kontakty",
     "CategorySocials": "Sociální sítě",
+    "Connections": {
+      "Description": "Aplikace a nástroje, které čtou a mění data Bondery.",
+      "Title": "Obousměrná propojení"
+    },
     "DeleteAccount": "Smazat váš účet",
     "DeleteAccountDescription": "Trvale smazat váš účet a všechna související data",
     "DeleteButton": "Smazat účet",
@@ -219,6 +224,10 @@
     "DeleteError": "Smazání účtu selhalo",
     "DeleteSuccess": "Úspěšně smazáno",
     "DeletingAccount": "Mazání účtu",
+    "Destinations": {
+      "Description": "Data, která opouštějí Bondery.",
+      "Title": "Cíle"
+    },
     "Export": {
       "BlockedBody": "Povolte v prohlížeči stahování z Bondery a zkuste to znovu.",
       "BlockedTitle": "Stažení bylo zablokováno",
@@ -249,13 +258,13 @@
       "ModalTitle": "Exportujte svá data z Bondery",
       "PreparingBody": "U velké sítě to může chvíli trvat.",
       "PreparingTitle": "Připravujeme váš export…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Jednorázové exporty",
       "TimeoutBody": "Zkuste to znovu. Pokud se to opakuje, zkuste to později.",
       "TimeoutTitle": "Export trval příliš dlouho",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importujte kontakty z jiných aplikací do Bondery",
-    "ImportSectionTitle": "Jednorázový import",
+    "ImportSectionTitle": "Jednorázové importy",
     "InstagramImport": {
       "AlreadyExists": "Již existuje: {count}",
       "AndMore": "a dalších {count}",
@@ -408,6 +417,12 @@
     "SignOutDescription": "Odhlásit se z vašeho účtu na tomto zařízení",
     "SignOutError": "Odhlášení selhalo",
     "SignOutWait": "Prosím čekejte, než vás odhlásíme",
+    "Sources": {
+      "ContinuousDescription": "Přidává kontakty při procházení LinkedIn a Instagramu.",
+      "ContinuousTitle": "Nepřetržitá synchronizace",
+      "Description": "Data, která přicházejí do Bondery.",
+      "Title": "Zdroje"
+    },
     "ThunderbirdImport": {
       "AndMore": "a dalších {count}",
       "Back": "Zpět",

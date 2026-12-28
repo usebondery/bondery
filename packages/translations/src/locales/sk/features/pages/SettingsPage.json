@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Účet zmazaný",
+    "AccountTitle": "Účet",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Zvyčajne to trvá len pár sekúnd.",
@@ -209,6 +210,10 @@
     },
     "CategoryContacts": "Kontakty",
     "CategorySocials": "Sociálne siete",
+    "Connections": {
+      "Description": "Aplikácie a nástroje, ktoré čítajú a menia údaje v Bondery.",
+      "Title": "Obojsmerné prepojenia"
+    },
     "DeleteAccount": "Zmazať váš účet",
     "DeleteAccountDescription": "Trvalo zmazať váš účet a všetky súvisiace údaje",
     "DeleteButton": "Zmazať účet",
@@ -219,6 +224,10 @@
     "DeleteError": "Smazanie účte zlyhalo",
     "DeleteSuccess": "Úspešne zmazanýo",
     "DeletingAccount": "Mazanie účte",
+    "Destinations": {
+      "Description": "Údaje, ktoré opúšťajú Bondery.",
+      "Title": "Ciele"
+    },
     "Export": {
       "BlockedBody": "Povolte v prehliadači sťahovanie z Bondery a skúste to znova.",
       "BlockedTitle": "Stažení bolo zablokovanýo",
@@ -249,13 +258,13 @@
       "ModalTitle": "Exportujte svoje údaje z Bondery",
       "PreparingBody": "U veľkej siete to môže chvíľu trvať.",
       "PreparingTitle": "Pripravujeme váš export…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Jednorazové exporty",
       "TimeoutBody": "Skúste to znova. Ak sa to opakuje, skúste to neskôr.",
       "TimeoutTitle": "Export trval príliš dlho",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importujte kontakty z iných aplikací do Bondery",
-    "ImportSectionTitle": "Jednorazový import",
+    "ImportSectionTitle": "Jednorazové importy",
     "InstagramImport": {
       "AlreadyExists": "Už existuje: {count}",
       "AndMore": "a ďalších {count}",
@@ -408,6 +417,12 @@
     "SignOutDescription": "Odhlásiť sa z vašeho účte na tomto zariadení",
     "SignOutError": "Odhlásenie zlyhalo",
     "SignOutWait": "Počkajte, prosím, kým vás odhlásime",
+    "Sources": {
+      "ContinuousDescription": "Pridáva ľudí počas prehliadania LinkedIn a Instagramu.",
+      "ContinuousTitle": "Neustála synchronizácia",
+      "Description": "Údaje, ktoré prichádzajú do Bondery.",
+      "Title": "Zdroje"
+    },
     "ThunderbirdImport": {
       "AndMore": "a ďalších {count}",
       "Back": "Späť",

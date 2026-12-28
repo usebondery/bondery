@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Аккаунт удалён",
+    "AccountTitle": "Учётная запись",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Обычно это занимает несколько секунд.",
@@ -213,6 +214,10 @@
     },
     "CategoryContacts": "Контакты",
     "CategorySocials": "Соцсети",
+    "Connections": {
+      "Description": "Приложения и инструменты, которые считывают и изменяют данные Bondery.",
+      "Title": "Двусторонние подключения"
+    },
     "DeleteAccount": "Удалить аккаунт",
     "DeleteAccountDescription": "Безвозвратно удалить аккаунт и все связанные данные",
     "DeleteButton": "Удалить мой аккаунт",
@@ -223,6 +228,10 @@
     "DeleteError": "Не удалось удалить аккаунт",
     "DeleteSuccess": "Готово",
     "DeletingAccount": "Удаление аккаунта",
+    "Destinations": {
+      "Description": "Данные, передаваемые из Bondery.",
+      "Title": "Назначения"
+    },
     "Export": {
       "BlockedBody": "Разрешите загрузки с Bondery в браузере и повторите попытку.",
       "BlockedTitle": "Загрузка заблокирована",
@@ -257,7 +266,7 @@
       "ModalTitle": "Экспорт данных Bondery",
       "PreparingBody": "При большой сети это может занять минуту.",
       "PreparingTitle": "Подготавливаем экспорт…",
-      "SectionTitle": "Экспорт",
+      "SectionTitle": "Однократный экспорт",
       "TimeoutBody": "Повторите попытку. Если повторяется — попробуйте позже.",
       "TimeoutTitle": "Экспорт занял слишком много времени",
       "Title": "JSON"
@@ -416,6 +425,12 @@
     "SignOutDescription": "Выйти из аккаунта на этом устройстве",
     "SignOutError": "Не удалось выйти",
     "SignOutWait": "Подождите, пока выполняется выход",
+    "Sources": {
+      "ContinuousDescription": "Добавляет людей при просмотре LinkedIn и Instagram.",
+      "ContinuousTitle": "Непрерывная синхронизация",
+      "Description": "Данные, поступающие в Bondery.",
+      "Title": "Источники"
+    },
     "ThunderbirdImport": {
       "AndMore": "и ещё {count}",
       "Back": "Назад",

@@ -12,12 +12,12 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 2. **`PageHeader` owns the actions.** Pass data, not buttons:
 
-   | Prop                               | Use                                          | Desktop              | Phone                             |
-   | ---------------------------------- | -------------------------------------------- | -------------------- | --------------------------------- |
-   | `primaryAction`, `secondaryAction` | Create or add records on this page           | Labelled buttons     | Floating icon buttons, bottom end |
-   | same, `phonePlacement: "header"`   | An action used now and then, such as Refresh | Labelled button      | Icon button in the title row      |
-   | `controls`                         | View switch, time window                     | Beside the title     | Full-width row below the title    |
-   | `itemActions`                      | Actions on the item that the page shows      | Kebab, title row end | Floating bar, bottom center       |
+   | Prop                               | Use                                          | Desktop               | Phone                             |
+   | ---------------------------------- | -------------------------------------------- | --------------------- | --------------------------------- |
+   | `primaryAction`, `secondaryAction` | Create or add records on this page           | Labelled buttons      | Floating icon buttons, bottom end |
+   | same, `phonePlacement: "header"`   | An action used now and then, such as Refresh | Labelled button       | Icon button in the title row      |
+   | `controls`                         | View switch, time window                     | Beside the title      | Full-width row below the title    |
+   | `itemActions`                      | Actions on the item that the page shows      | Kebab, last in header | Floating bar, bottom center       |
 
 3. **Floating actions create or add records on the current page.** Two at most. They never navigate between app sections and never open a speed dial. Chat, Map and Graph have none. Import contacts is the one exception to the navigation rule, because it opens the import settings. Do not build a floating button or bar by hand: `PageHeader` also handles the safe area, the space below the content, and the bulk selection.
 

@@ -159,6 +159,7 @@
   },
   "DataManagement": {
     "AccountDeleted": "Konto gelöscht",
+    "AccountTitle": "Konto",
     "BonderyImport": {
       "CardTitle": "Bondery JSON",
       "CheckingBody": "Das dauert meist nur ein paar Sekunden.",
@@ -205,6 +206,10 @@
     },
     "CategoryContacts": "Kontakte",
     "CategorySocials": "Soziale Netzwerke",
+    "Connections": {
+      "Description": "Apps und Tools, die Bondery-Daten auslesen und ändern.",
+      "Title": "Bidirektionale Verbindungen"
+    },
     "DeleteAccount": "Konto löschen",
     "DeleteAccountDescription": "Lösche dein Konto und alle zugehörigen Daten dauerhaft",
     "DeleteButton": "Mein Konto löschen",
@@ -215,6 +220,10 @@
     "DeleteError": "Konto konnte nicht gelöscht werden",
     "DeleteSuccess": "Erfolgreich",
     "DeletingAccount": "Konto wird gelöscht",
+    "Destinations": {
+      "Description": "Daten, die aus Bondery exportiert werden.",
+      "Title": "Ziele"
+    },
     "Export": {
       "BlockedBody": "Erlaube Downloads von Bondery in deinem Browser und versuche es erneut.",
       "BlockedTitle": "Download wurde blockiert",
@@ -241,13 +250,13 @@
       "ModalTitle": "Deine Bondery-Daten exportieren",
       "PreparingBody": "Das kann einen Moment dauern, wenn du ein großes Netzwerk hast.",
       "PreparingTitle": "Dein Export wird vorbereitet…",
-      "SectionTitle": "Export",
+      "SectionTitle": "Einmalige Exporte",
       "TimeoutBody": "Versuche es erneut. Wenn es weiter passiert, versuche es später noch einmal.",
       "TimeoutTitle": "Export hat zu lange gedauert",
       "Title": "JSON"
     },
     "ImportContactsDescription": "Importiere Kontakte aus anderen Apps in Bondery",
-    "ImportSectionTitle": "Einmaliger Import",
+    "ImportSectionTitle": "Einmalige Importe",
     "InstagramImport": {
       "AlreadyExists": "Bereits vorhanden: {count}",
       "AndMore": "und {count} weitere",
@@ -400,6 +409,12 @@
     "SignOutDescription": "Melde dich auf diesem Gerät von deinem Konto ab",
     "SignOutError": "Abmeldung fehlgeschlagen",
     "SignOutWait": "Bitte warte, während wir dich abmelden",
+    "Sources": {
+      "ContinuousDescription": "Fügt Kontakte hinzu, während du auf LinkedIn und Instagram stöberst.",
+      "ContinuousTitle": "Kontinuierliche Synchronisierung",
+      "Description": "Daten, die in Bondery eingehen.",
+      "Title": "Quellen"
+    },
     "ThunderbirdImport": {
       "AndMore": "und {count} weitere",
       "Back": "Zurück",
