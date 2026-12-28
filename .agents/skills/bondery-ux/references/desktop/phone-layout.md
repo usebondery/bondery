@@ -8,7 +8,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 ## Rules
 
-1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter.
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. Settings sections and the Interactions list have no card on a phone: their content lies directly on the page. Desktop keeps the card. `SettingsSection` does this for each section, and `InteractionsList` has `phonePlain`. Other pages keep their cards until the product owner extends this. Tiles and records inside a section keep their border.
 
 2. **`PageHeader` owns the actions.** Pass data, not buttons:
 
@@ -29,9 +29,9 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 5. **Toolbar buttons show only their icon on a phone.** Use `ToolbarMenuButton` (Filter, Sort, Visible columns). Its `icon` is required and its label becomes the accessible name. Do not hide the label by hand.
 
-6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. See [modals.md](./modals.md#phone-sheet).
+6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. A popover with form fields is a sheet too, see [filter-menus.md](./filter-menus.md). See [modals.md](./modals.md#phone-sheet).
 
-7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields.
+7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields. A settings row stacks too: title, description, then the button at full width. Use `SettingsActionRow`. A switch stays at the end of the row. For a character count in a field, spread `characterCountSection`.
 
 8. **Touch targets are 44px. Input text is 16px or more.** iOS zooms the page when a focused field has smaller text.
 
@@ -60,6 +60,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 ## Checklist
 
 - [ ] No horizontal scroll and no clipped label at 390px and 320px
+- [ ] Nothing covers the search button at the bottom start
 - [ ] Last row is clear of the floating actions and of the bulk action bar
 - [ ] Nothing moves or flashes while the page loads
 - [ ] Each icon-only button has an accessible name

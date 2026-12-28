@@ -29,6 +29,7 @@ A single-key shortcut does nothing while a visible `aria-modal="true"` overlay i
 ## Command palette
 
 - Mantine Spotlight via `CommandPalette.tsx`, actions from the registry.
+- On a phone, the floating search button opens it. See [mobile-pwa-shell.md](./mobile-pwa-shell.md) rule 15.
 - Show `CommandShortcutHint` on actions that have hotkeys.
 - Include the Find person action (opens people spotlight).
 - Navigation entries still come from `useAppNavigationLinks`, which already hides features a deployment does not offer.

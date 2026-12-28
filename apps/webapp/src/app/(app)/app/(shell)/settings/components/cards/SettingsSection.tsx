@@ -4,6 +4,11 @@ import type { DocId } from "@bondery/helpers";
 import { HelpButton } from "@bondery/mantine-next";
 import { Card, CardSection, Group, Text } from "@mantine/core";
 import type { ReactNode } from "react";
+import classes from "./SettingsSectionCard.module.css";
+
+const styles = {
+  root: classes["root"] ?? "",
+};
 
 interface SettingsSectionProps {
   action?: ReactNode;
@@ -17,7 +22,7 @@ interface SettingsSectionProps {
 
 /**
  * Reusable wrapper for settings page cards.
- * Provides consistent Card shell with a titled header section.
+ * Provides consistent Card shell with a titled header section. A phone shows the section without the card.
  * Must be a client component so that Mantine's Card correctly resolves
  * CardSection children types (RSC children lose their type references).
  */
@@ -31,7 +36,13 @@ export function SettingsSection({
   children,
 }: SettingsSectionProps) {
   return (
-    <Card id={id} shadow="sm" style={{ scrollMarginTop: "var(--mantine-spacing-md)" }} withBorder>
+    <Card
+      className={styles.root}
+      id={id}
+      shadow="sm"
+      style={{ scrollMarginTop: "var(--mantine-spacing-md)" }}
+      withBorder
+    >
       <CardSection inheritPadding py="md" withBorder>
         <Group gap="sm" justify="space-between" wrap="nowrap">
           <Group gap="xs" style={{ minWidth: 0 }} wrap="nowrap">

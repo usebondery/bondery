@@ -62,8 +62,6 @@ type SettingsCredentialCardProps = {
   lastUsedTooltip?: string;
   /** Mantine color for the last-used text. Use `orange` to flag a stale credential. */
   lastUsedColor?: string;
-  /** Phone: name and actions, then the control, then the date. From `sm`, one row. */
-  stackBelowSm?: boolean;
 } & (SingleActionProps | MenuActionProps);
 
 function ActionsMenu({
@@ -102,6 +100,7 @@ function ActionsMenu({
   );
 }
 
+/** Phone: name and actions, then the control, then the date. From `sm`, one row. */
 export function SettingsCredentialCard({
   actions,
   actionsAriaLabel,
@@ -115,7 +114,6 @@ export function SettingsCredentialCard({
   lastUsedTooltip,
   lastUsedColor = "dimmed",
   onDelete,
-  stackBelowSm = false,
 }: SettingsCredentialCardProps) {
   const iconNode = (
     <ThemeIcon color="gray" radius="md" size="lg" variant="light">
@@ -154,24 +152,6 @@ export function SettingsCredentialCard({
   };
 
   const labeledIcon = iconTooltip ? <Tooltip label={iconTooltip}>{iconNode}</Tooltip> : iconNode;
-
-  if (!stackBelowSm) {
-    return (
-      <Card padding="sm" radius="md" withBorder>
-        <Group align="center" gap="sm" wrap="nowrap">
-          {labeledIcon}
-
-          <Box style={{ flex: 1, minWidth: 120 }}>{label}</Box>
-
-          {children}
-
-          {renderLastUsed({ w: LAST_USED_COLUMN_WIDTH })}
-
-          {renderActions()}
-        </Group>
-      </Card>
-    );
-  }
 
   return (
     <Card padding="sm" radius="md" withBorder>

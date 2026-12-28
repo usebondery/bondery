@@ -3,9 +3,9 @@
   padding-block: var(--mantine-spacing-xl);
 }
 
-/* Keep the last row clear of the floating page actions and of the bulk action bar (56px, 16px gap on each side). */
+/* Keep the last row clear of the floating buttons and bars (56px, 16px gap on each side). A locked canvas goes behind them. */
 @media (max-width: 47.99em) {
-  .root:has([data-page-floating-actions], [data-table-selection]) {
+  .root:not([data-fill]) {
     padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

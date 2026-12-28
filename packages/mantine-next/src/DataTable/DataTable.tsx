@@ -231,12 +231,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
   };
   const hasBulkActions = Boolean(bulkActions && bulkActions.length > 0);
   const bulkActionsContent = showSelection ? (
-    <Group
-      align="center"
-      className="min-h-9"
-      data-table-selection={(hasBulkActions && effectiveSelectedCount > 0) || undefined}
-      justify="space-between"
-    >
+    <Group align="center" className="min-h-9" justify="space-between">
       <Stack gap={2}>
         <Text c="dimmed" size="sm">
           {resolveValue()}

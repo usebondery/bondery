@@ -1,0 +1,24 @@
+/*
+  A settings section is a card on desktop. On a phone it lies directly on the page, so its text uses
+  the full width of the page gutter. Literal breakpoint: custom properties are not valid in media
+  queries.
+*/
+.skeleton {
+  padding: var(--mantine-spacing-md);
+}
+
+@media (max-width: 47.99em) {
+  .root.root {
+    --card-padding: 0px;
+
+    overflow: visible;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .skeleton {
+    padding: 0;
+  }
+}

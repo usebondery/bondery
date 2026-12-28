@@ -1,0 +1,49 @@
+.root {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.type {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  font-size: 1rem;
+}
+
+.body {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--mantine-spacing-sm);
+}
+
+/* A long name shortens inside its chip and does not leave the row. */
+.participants > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/*
+  Without a card on a phone, the type color is a badge beside the text. Literal breakpoint: custom
+  properties are not valid in media queries.
+*/
+@media (max-width: 47.99em) {
+  .root[data-phone-plain] {
+    overflow: visible;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .root[data-phone-plain] .type {
+    align-self: flex-start;
+    block-size: 2.5rem;
+    border-radius: var(--mantine-radius-md);
+  }
+
+  .root[data-phone-plain] .body {
+    padding-block: 0;
+    padding-inline-end: 0;
+  }
+}

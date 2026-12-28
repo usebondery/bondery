@@ -1,12 +1,18 @@
 import { Group, Paper, Skeleton, Stack } from "@mantine/core";
+import { cn } from "cn";
+import classes from "../cards/SettingsSectionCard.module.css";
+
+const styles = {
+  card: cn(classes["root"], classes["skeleton"]),
+};
 
 /**
- * Skeleton for a settings section card (Paper withBorder).
+ * Skeleton for a settings section card. It has no card on a phone, like the section.
  * @param rows - Number of form-row-shaped skeletons to render inside.
  */
 function SettingsCardSkeleton({ rows = 2, title = true }: { rows?: number; title?: boolean }) {
   return (
-    <Paper p="md" radius="md" shadow="sm" withBorder>
+    <Paper className={styles.card} radius="md" shadow="sm" withBorder>
       <Stack gap="md">
         {title ? <Skeleton height={20} radius="sm" width={160} /> : null}
         {Array.from({ length: rows }, (_, row) => row).map((row) => (
@@ -31,7 +37,7 @@ export function SettingsCardsSkeleton() {
   return (
     <Stack gap="xl">
       <SettingsCardSkeleton rows={1} />
-      <Paper p="md" radius="md" shadow="sm" withBorder>
+      <Paper className={styles.card} radius="md" shadow="sm" withBorder>
         <Stack gap="md">
           <Skeleton height={20} radius="sm" width={100} />
           <Group gap="md">
@@ -51,7 +57,7 @@ export function SettingsCardsSkeleton() {
         </Stack>
       </Paper>
       <SettingsCardSkeleton rows={3} />
-      <Paper p="md" radius="md" shadow="sm" withBorder>
+      <Paper className={styles.card} radius="md" shadow="sm" withBorder>
         <Stack gap="md">
           <Skeleton height={20} radius="sm" width={80} />
           <Group gap="xs">
