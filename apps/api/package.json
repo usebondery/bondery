@@ -47,7 +47,7 @@
     "fastify-zod-openapi": "^5.7.0",
     "ioredis": "^6.2.0",
     "jose": "^6.3.1",
-    "nodemailer": "10.6.0",
+    "nodemailer": "11.4.0",
     "pg": "^8.23.1",
     "pg-boss": "^12.43.0",
     "pino": "^10.4.0",
