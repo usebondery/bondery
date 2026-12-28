@@ -99,8 +99,12 @@ export type CommandPaletteCatalog = {
   ActionsGroup: string;
   AddPerson: string;
   AddPersonDescription: string;
+  CommandPalette: string;
+  CommandPaletteDescription: string;
   ContactUs: string;
   ContactUsDescription: string;
+  Dictate: string;
+  DictateDescription: string;
   Documentation: string;
   DocumentationDescription: string;
   ExportData: string;
@@ -111,6 +115,8 @@ export type CommandPaletteCatalog = {
   HelpGroup: string;
   ImportData: string;
   ImportDataDescription: string;
+  KeyboardShortcuts: string;
+  KeyboardShortcutsDescription: string;
   LogInteraction: string;
   LogInteractionDescription: string;
   NavigateGroup: string;
