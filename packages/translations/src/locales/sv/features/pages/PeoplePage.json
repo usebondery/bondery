@@ -28,8 +28,8 @@
     "Title": "Ta bort {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Det gick inte att radera den personen",
-    "CouldNotDelete_other": "Det gick inte att ta bort {count} personer",
+    "CouldNotDelete_one": "Kunde inte radera den personen",
+    "CouldNotDelete_other": "Kunde inte ta bort {count} personer",
     "ErrorDescription": "Kunde inte ta bort kontakterna. Försök igen.",
     "LoadingDescription": "Vänta medan urvalet tas bort",
     "LoadingTitle": "Tar bort kontakter…",

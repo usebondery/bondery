@@ -28,8 +28,8 @@
     "Title": "Изтриване {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Не успях да изтрия този човек",
-    "CouldNotDelete_other": "Не можаха да бъдат изтрити {count} души",
+    "CouldNotDelete_one": "Не беше възможно да се изтрие този човек",
+    "CouldNotDelete_other": "Не беше възможно да се изтрият {count} души",
     "ErrorDescription": "Неуспешно изтриване контакты. Опитай снова.",
     "LoadingDescription": "Подождите, пока удаляются выбранные контакты",
     "LoadingTitle": "Удаление контактов…",

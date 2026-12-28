@@ -707,7 +707,7 @@
     "Passkeys": {
       "Add": "Add passkey",
       "CouldNotDelete": "Nie udało się usunąć hasła",
-      "CouldNotName": "Nie udało mi się nadać nazwy hasła",
+      "CouldNotName": "Nie udało się nadać nazwy kluczowi dostępu",
       "CouldNotRename": "Nie udało się zmienić nazwy klucza dostępu",
       "CreateErrorDescription": "Please try again.",
       "CreateErrorTitle": "Nie udało się dodać hasła",

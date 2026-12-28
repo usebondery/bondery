@@ -3,9 +3,9 @@
   "AvatarDescription": "Avatar van {name}",
   "AvatarRequiredTooltip": "De avatar maakt het contact persoonlijker en herkenbaarder voor de ontvanger.",
   "CancelButton": "Annuleren",
-  "CouldNotShare": "Ik kon die persoon niet delen",
+  "CouldNotShare": "Het was niet mogelijk om die persoon te delen",
   "ErrorDescription": "Kan het contact niet delen. Probeer het opnieuw.",
-  "ErrorTitle": "Ik kon die persoon niet delen",
+  "ErrorTitle": "Het was niet mogelijk om die persoon te delen",
   "Fields": {
     "addresses": "Adressen",
     "avatar": "Avatar",

@@ -15,7 +15,7 @@
     "SuccessDescription": "Contactul a fost eliminat din grup"
   },
   "RemoveContacts": {
-    "CouldNotRemove": "Nu am putut elimina acele persoane",
+    "CouldNotRemove": "Nu a fost posibil să îi eliminăm pe acei oameni",
     "ErrorDescription": "Nu s-au putut elimina contactele din grup. Încearcă din nou.",
     "LoadingDescription": "Se actualizează membrii grupului…",
     "LoadingTitle": "Se elimină contactele"

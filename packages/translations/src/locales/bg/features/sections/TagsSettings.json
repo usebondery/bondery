@@ -11,7 +11,7 @@
   "DeleteConfirmMessage": "Изтриване етикет „{label}”? Он будет снят со всех контактов. Это нельзя отказ.",
   "DeleteConfirmTitle": "Изтриване етикет?",
   "DeleteErrorDescription": "Неуспешно изтриване етикет.",
-  "DeleteErrorTitle": "Не успях да изтрия етикета",
+  "DeleteErrorTitle": "Не беше възможно да се изтрие етикетът",
   "EditTitle": "Редактировать етикет",
   "LabelLabel": "Название",
   "LabelPlaceholder": "Имя етикета",

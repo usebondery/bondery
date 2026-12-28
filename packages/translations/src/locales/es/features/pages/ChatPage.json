@@ -37,7 +37,7 @@
   "contactPhone": "Teléfono: {value}",
   "copyMessage": "Copiar mensaje",
   "copyMessageSuccess": "¡Copiado!",
-  "couldNotDeleteSession": "No he podido borrar la conversación",
+  "couldNotDeleteSession": "No ha sido posible borrar la conversación",
   "couldNotSendMessage": "No se ha podido enviar el mensaje",
   "couldNotSpeakMessage": "No se ha podido reproducir el mensaje",
   "couldNotStartDictation": "No se ha podido iniciar el dictado",

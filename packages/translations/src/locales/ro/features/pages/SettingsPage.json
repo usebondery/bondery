@@ -699,7 +699,7 @@
     "Passkeys": {
       "Add": "Adaugă passkey",
       "CouldNotDelete": "Nu s-a putut șterge parola",
-      "CouldNotName": "Nu am putut denumi parola",
+      "CouldNotName": "Nu a putut să numească parola",
       "CouldNotRename": "Nu s-a putut redenumi parola",
       "CreateErrorDescription": "Încearcă din nou.",
       "CreateErrorTitle": "Nu s-a putut adăuga parola",

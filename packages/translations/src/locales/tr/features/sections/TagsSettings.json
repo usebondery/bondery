@@ -11,7 +11,7 @@
   "DeleteConfirmMessage": "„{label}” etiketini silmek istediğine emin misin? Tüm kişilerden kaldırılır ve geri alınamaz.",
   "DeleteConfirmTitle": "Etiket silinsin mi?",
   "DeleteErrorDescription": "Etiket silinemedi.",
-  "DeleteErrorTitle": "Etiketi silemedim",
+  "DeleteErrorTitle": "Etiketi silmek mümkün değildi",
   "EditTitle": "Etiketi düzenle",
   "LabelLabel": "Etiket",
   "LabelPlaceholder": "Etiket adı",

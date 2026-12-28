@@ -1,5 +1,5 @@
 {
-  "CouldNotMarkComplete": "Non sono riuscito a contrassegnarlo come completato",
+  "CouldNotMarkComplete": "Non è stato possibile contrassegnarlo come completato",
   "CouldNotUpdateFrequency": "Impossibile aggiornare la frequenza",
   "DateTooltipFuture": "Per Resta in contatto {frequency}, interagisci prima del {date}",
   "Description": "Persone con cui vuoi restare in contatto regolarmente. Chi è più in ritardo compare per primo.",

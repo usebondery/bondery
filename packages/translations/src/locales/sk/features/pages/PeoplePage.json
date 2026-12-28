@@ -28,9 +28,9 @@
     "Title": "Zmazať {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_few": "Nepodarilo sa vymazať {count} osôb",
-    "CouldNotDelete_one": "Túto osobu sa nepodarilo odstrániť",
-    "CouldNotDelete_other": "Nepodarilo sa odstrániť {count} osôb",
+    "CouldNotDelete_few": "Nebolo možné vymazať {count} osoby",
+    "CouldNotDelete_one": "Tú osobu sa nepodarilo vymazať",
+    "CouldNotDelete_other": "Nepodarilo sa vymazať {count} osôb",
     "ErrorDescription": "Nepodarilo sa zmazať kontakty. Skúste to prosím znova.",
     "LoadingDescription": "Počkajte, kým zmažeme vybrané kontakty",
     "LoadingTitle": "Mazanie kontaktov…",

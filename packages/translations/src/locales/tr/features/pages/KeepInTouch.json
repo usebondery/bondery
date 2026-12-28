@@ -1,5 +1,5 @@
 {
-  "CouldNotMarkComplete": "Tamamlandı olarak işaretleyemedim",
+  "CouldNotMarkComplete": "Tamamlandı olarak işaretlemek mümkün değildi",
   "CouldNotUpdateFrequency": "Sıklığı güncelleyemedi",
   "DateTooltipFuture": "İletişimde kal: {frequency}, etkileşim son tarihi: {date}",
   "Description": "Düzenli iletişimde kalmak istediğin kişiler. En çok gecikmiş olanlar önce görünür.",

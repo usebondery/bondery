@@ -11,7 +11,7 @@
   "DeleteConfirmMessage": "Vuoi davvero eliminare l'etichetta «{label}»? Verrà rimossa da tutti i contatti. Questa azione è irreversibile.",
   "DeleteConfirmTitle": "Eliminare l'etichetta?",
   "DeleteErrorDescription": "Impossibile eliminare l'etichetta.",
-  "DeleteErrorTitle": "Non sono riuscito a eliminare il tag",
+  "DeleteErrorTitle": "Non è stato possibile eliminare il tag",
   "EditTitle": "Modificare l'etichetta",
   "LabelLabel": "Etichetta",
   "LabelPlaceholder": "Nome etichetta",

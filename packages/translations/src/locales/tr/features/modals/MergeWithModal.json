@@ -6,7 +6,7 @@
   "Cancel": "İptal",
   "ConflictHint": "Çakışan veri bulduk. Her alan için hangi değeri tutacağını seç.",
   "Continue": "Devam",
-  "CouldNotMerge": "Bu kişileri birleştiremedim",
+  "CouldNotMerge": "Bu kişileri birleştirmek mümkün değildi",
   "DifferentPeopleError": "İki farklı kişi seç.",
   "ErrorTitle": "Birleştirme işlemi başlatılamadı",
   "Fields": {

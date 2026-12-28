@@ -28,8 +28,8 @@
     "Title": "Izbrisati {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_few": "Nije moguće izbrisati {count} osoba",
-    "CouldNotDelete_one": "Nije moguće izbrisati tu osobu",
+    "CouldNotDelete_few": "Nije bilo moguće izbrisati {count} osobe",
+    "CouldNotDelete_one": "Nije bilo moguće izbrisati {count} osobu",
     "CouldNotDelete_other": "Nije moguće izbrisati {count} osoba",
     "ErrorDescription": "Brisanje kontakata nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Pričekaj dok brišem odabrane kontakte",

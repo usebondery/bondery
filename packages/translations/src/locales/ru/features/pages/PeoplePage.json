@@ -28,9 +28,9 @@
     "Title": "Удалить {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_few": "Не удалось удалить {count} человек",
+    "CouldNotDelete_few": "Не удалось удалить {count} человека",
     "CouldNotDelete_many": "Не удалось удалить {count} человек",
-    "CouldNotDelete_one": "Не удалось удалить этого человека",
+    "CouldNotDelete_one": "Не удалось удалить {count} человека",
     "CouldNotDelete_other": "Не удалось удалить {count} человек",
     "ErrorDescription": "Не удалось удалить контакты. Попробуйте снова.",
     "LoadingDescription": "Подождите, пока удаляются выбранные контакты",

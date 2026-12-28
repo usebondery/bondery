@@ -3,9 +3,9 @@
   "AvatarDescription": "Henkilön {name} avatar",
   "AvatarRequiredTooltip": "Avatar tekee yhteystiedosta henkilökohtaisemman ja helpommin muistettavan vastaanottajalle.",
   "CancelButton": "Peruuta",
-  "CouldNotShare": "En voinut jakaa kyseistä henkilöä",
+  "CouldNotShare": "Ei ollut mahdollista jakaa kyseistä henkilöä",
   "ErrorDescription": "Yhteystiedon jakaminen epäonnistui. Yritä uudelleen.",
-  "ErrorTitle": "En voinut jakaa kyseistä henkilöä",
+  "ErrorTitle": "Ei ollut mahdollista jakaa kyseistä henkilöä",
   "Fields": {
     "addresses": "Osoitteet",
     "avatar": "Avatar",

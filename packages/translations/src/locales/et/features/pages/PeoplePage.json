@@ -28,8 +28,8 @@
     "Title": "Kustuta {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Seda isikut ei õnnestunud kustutada",
-    "CouldNotDelete_other": "{count} inimest ei õnnestunud kustutada",
+    "CouldNotDelete_one": "Seda isikut ei saanud kustutada",
+    "CouldNotDelete_other": "Ei õnnestunud {count} inimest kustutada",
     "ErrorDescription": "Kontaktide kustutamine ei õnnestunud. Proovi uuesti.",
     "LoadingDescription": "Oota, kuni kustutame valitud kontaktid",
     "LoadingTitle": "Kustutan kontakid…",

@@ -1,7 +1,7 @@
 {
   "AcceptMerge": "Hyväksy yhdistäminen",
   "ActiveRecommendations": "Aktiiviset",
-  "CouldNotDecline": "En voinut kieltäytyä tuosta ehdotuksesta",
+  "CouldNotDecline": "Tuota ehdotusta ei ollut mahdollista hylätä",
   "CouldNotRefresh": "Ehdotuksia ei voitu päivittää",
   "CouldNotRestore": "Ehdotusta ei voitu palauttaa",
   "DeclinedEmpty": "Ei hylättyjä ehdotuksia toistaiseksi.",

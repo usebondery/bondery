@@ -411,7 +411,7 @@
       "Continue": "Continua",
       "DropzoneDescription": "Analizzeremo tutti i contatti e li prepareremo per l'importazione.",
       "DropzoneTitle": "Trascina qui il file CSV",
-      "ErrorTitle": "Non sono riuscito a importare da Thunderbird",
+      "ErrorTitle": "Non è stato possibile importare da Thunderbird",
       "HaveCsvFile": "Ho il file CSV",
       "ImportAction": "Importa",
       "ImportingProgress": "{current} su {total} contatti elaborati",
@@ -691,7 +691,7 @@
     "Passkeys": {
       "Add": "Aggiungere chiave di accesso",
       "CouldNotDelete": "Non è stato possibile eliminare la passkey",
-      "CouldNotName": "Non sono riuscito a dare un nome alla chiave di accesso",
+      "CouldNotName": "Non è stato possibile assegnare un nome alla chiave di accesso",
       "CouldNotRename": "Non è stato possibile rinominare la chiave di accesso",
       "CreateErrorDescription": "Tente novamente.",
       "CreateErrorTitle": "Non è stato possibile aggiungere la passkey",

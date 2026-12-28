@@ -8,14 +8,14 @@
   "NoContactsFound": "Noch keine Kontakte mit dieser Gruppe verknüpft.",
   "NoContactsMatchSearch": "Kein passender Kontakt gefunden.",
   "RemoveContact": {
-    "CouldNotRemove": "Ich konnte diese Person nicht entfernen",
+    "CouldNotRemove": "Es war nicht möglich, diese Person zu entfernen",
     "ErrorDescription": "Kontakt konnte nicht aus der Gruppe entfernt werden. Bitte versuche es erneut.",
     "LoadingDescription": "Gruppenmitglieder werden aktualisiert…",
     "LoadingTitle": "Kontakt wird entfernt",
     "SuccessDescription": "Kontakt aus der Gruppe entfernt"
   },
   "RemoveContacts": {
-    "CouldNotRemove": "Ich konnte diese Leute nicht entfernen",
+    "CouldNotRemove": "Es war nicht möglich, diese Leute zu entfernen",
     "ErrorDescription": "Kontakte konnten nicht aus der Gruppe entfernt werden. Bitte versuche es erneut.",
     "LoadingDescription": "Gruppenmitglieder werden aktualisiert…",
     "LoadingTitle": "Kontakte werden entfernt"

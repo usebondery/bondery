@@ -28,8 +28,8 @@
     "Title": "¿Eliminar a {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "No he podido borrar a esa persona",
-    "CouldNotDelete_other": "No se han podido eliminar {count} personas",
+    "CouldNotDelete_one": "No ha sido posible eliminar a esa persona",
+    "CouldNotDelete_other": "No ha sido posible eliminar a {count} personas",
     "ErrorDescription": "No se han podido eliminar los contactos. Inténtalo de nuevo.",
     "LoadingDescription": "Espera mientras eliminamos los contactos seleccionados",
     "LoadingTitle": "Eliminando contactos…",

@@ -1,5 +1,5 @@
 {
-  "CouldNotSend": "Ich konnte kein Feedback senden",
+  "CouldNotSend": "Es war nicht möglich, Feedback zu senden",
   "Description": "Hilf uns, Bondery zu verbessern, indem du deine Gedanken teilst. <3",
   "ErrorMessage": "Feedback konnte nicht gesendet werden. Bitte versuch es erneut.",
   "GeneralFeedbackLabel": "Hast du Feedback, Tipps oder Bugs, die du teilen möchtest?",

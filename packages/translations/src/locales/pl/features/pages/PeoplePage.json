@@ -28,7 +28,7 @@
     "Title": "Usunąć {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_few": "Nie udało się usunąć {count} osób",
+    "CouldNotDelete_few": "Nie udało się usunąć {count} osoby",
     "CouldNotDelete_many": "Nie udało się usunąć {count} osób",
     "CouldNotDelete_one": "Nie udało się usunąć tej osoby",
     "CouldNotDelete_other": "Nie udało się usunąć {count} osób",

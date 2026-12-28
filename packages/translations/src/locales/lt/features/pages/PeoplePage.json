@@ -28,8 +28,8 @@
     "Title": "Ištrinti {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_few": "Nepavyko ištrinti {count} asmenų",
-    "CouldNotDelete_one": "Nepavyko ištrinti to asmens",
+    "CouldNotDelete_few": "Nepavyko ištrinti {count} žmones",
+    "CouldNotDelete_one": "Nepavyko ištrinti {count} asmens",
     "CouldNotDelete_other": "Nepavyko ištrinti {count} žmonių",
     "ErrorDescription": "Nepavyko ištrinti kontaktų. Bandyk dar kartą.",
     "LoadingDescription": "Palauk, kol ištrinsime pasirinktus kontaktus",

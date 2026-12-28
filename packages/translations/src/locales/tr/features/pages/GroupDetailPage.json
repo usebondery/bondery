@@ -8,14 +8,14 @@
   "NoContactsFound": "Bu grupta henüz kişi yok.",
   "NoContactsMatchSearch": "Eşleşen kişi yok.",
   "RemoveContact": {
-    "CouldNotRemove": "O kişiyi silemedim",
+    "CouldNotRemove": "O kişiyi silmek mümkün değildi",
     "ErrorDescription": "Kişi gruptan kaldırılamadı. Yeniden dene.",
     "LoadingDescription": "Grup üyeleri güncelleniyor…",
     "LoadingTitle": "Kişi kaldırılıyor",
     "SuccessDescription": "Kişi gruptan çıkarıldı"
   },
   "RemoveContacts": {
-    "CouldNotRemove": "Bu kişileri silemedim",
+    "CouldNotRemove": "Bu kişileri silmek mümkün değildi",
     "ErrorDescription": "Kişiler gruptan kaldırılamadı. Yeniden dene.",
     "LoadingDescription": "Grup üyeleri güncelleniyor…",
     "LoadingTitle": "Kişiler kaldırılıyor"

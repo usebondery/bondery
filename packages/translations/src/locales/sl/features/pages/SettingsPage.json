@@ -707,7 +707,7 @@
     "Passkeys": {
       "Add": "Dodaj passkey",
       "CouldNotDelete": "Gesla ni bilo mogoče izbrisati",
-      "CouldNotName": "Nisem mogel poimenovati gesla",
+      "CouldNotName": "Imena gesla ni bilo mogoče določiti",
       "CouldNotRename": "Gesla ni bilo mogoče preimenovati",
       "CreateErrorDescription": "Please try again.",
       "CreateErrorTitle": "Gesla ni bilo mogoče dodati",

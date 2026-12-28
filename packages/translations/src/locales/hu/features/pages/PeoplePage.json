@@ -29,7 +29,7 @@
   },
   "DeleteContacts": {
     "CouldNotDelete_one": "Nem sikerült törölni azt a személyt",
-    "CouldNotDelete_other": "{count} főt nem sikerült törölni",
+    "CouldNotDelete_other": "Nem sikerült {count} embert törölni",
     "ErrorDescription": "A kapcsolatok törlése nem sikerült. Próbáld újra.",
     "LoadingDescription": "Várj, amíg töröljük a kijelölt kapcsolatokat",
     "LoadingTitle": "Kapcsolatok törlése…",

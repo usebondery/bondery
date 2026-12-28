@@ -1,5 +1,5 @@
 {
-  "CouldNotMarkComplete": "Nie udało mi się oznaczyć tego jako zrobione",
+  "CouldNotMarkComplete": "Nie dało się oznaczyć jako wykonane",
   "CouldNotUpdateFrequency": "Nie udało się zaktualizować częstotliwości",
   "DateTooltipFuture": "Aby utrzymać kontakt {frequency}, nawiąż interakcję do {date}",
   "Description": "Osoby, z którymi chcesz regularnie pozostawać w kontakcie. Najbardziej zaległe kontakty są na górze.",

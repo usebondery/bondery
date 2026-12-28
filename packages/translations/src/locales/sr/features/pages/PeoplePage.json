@@ -28,9 +28,9 @@
     "Title": "Izbrisati {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_few": "Није могуће обрисати {count} особа",
-    "CouldNotDelete_one": "Није могуће обрисати ту особу",
-    "CouldNotDelete_other": "Није могуће обрисати {count} особа",
+    "CouldNotDelete_few": "Није било могуће обрисати {count} особе",
+    "CouldNotDelete_one": "Није било могуће обрисати {count} особу",
+    "CouldNotDelete_other": "Није било могуће обрисати {count} особа",
     "ErrorDescription": "Brisanje kontakata nije uspelo. Pokušaj ponovno.",
     "LoadingDescription": "Sačekaj dok brišem odabrane kontakte",
     "LoadingTitle": "Brišem kontakte…",

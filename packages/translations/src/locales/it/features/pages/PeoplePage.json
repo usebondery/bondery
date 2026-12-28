@@ -28,7 +28,7 @@
     "Title": "Eliminare {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Non è stato possibile eliminare quella persona",
+    "CouldNotDelete_one": "Non è stato possibile cancellare quella persona",
     "CouldNotDelete_other": "Non è stato possibile eliminare {count} persone",
     "ErrorDescription": "Impossibile eliminare i contatti. Riprova.",
     "LoadingDescription": "Attendi mentre eliminiamo i contatti selezionati",

@@ -28,9 +28,9 @@
     "Title": "Vai dzēst {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Neizdevās dzēst šo personu",
+    "CouldNotDelete_one": "Nebija iespējams dzēst {count} cilvēku",
     "CouldNotDelete_other": "Neizdevās dzēst {count} cilvēkus",
-    "CouldNotDelete_zero": "Neizdevās dzēst {count} cilvēkus",
+    "CouldNotDelete_zero": "Nebija iespējams dzēst {count} cilvēku",
     "ErrorDescription": "Neizdevās izdzēst kontaktus. Mēģini vēlreiz.",
     "LoadingDescription": "Pagaidi, kamēr mēs dzēšam atlasītos kontaktus",
     "LoadingTitle": "Notiek kontaktu dzēšana…",

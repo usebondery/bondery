@@ -11,7 +11,7 @@
   "DeleteConfirmMessage": "Weet je zeker dat je het label \"{label}\" wilt verwijderen? Het wordt van alle contacten verwijderd en kan niet ongedaan worden gemaakt.",
   "DeleteConfirmTitle": "Label verwijderen?",
   "DeleteErrorDescription": "Kan het label niet verwijderen.",
-  "DeleteErrorTitle": "Ik kon de tag niet verwijderen",
+  "DeleteErrorTitle": "Kon de tag niet verwijderen",
   "EditTitle": "Label bewerken",
   "LabelLabel": "Label",
   "LabelPlaceholder": "Labelnaam",

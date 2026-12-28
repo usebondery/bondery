@@ -39,7 +39,7 @@
   "copyMessageSuccess": "Gekopieerd!",
   "couldNotDeleteSession": "Kon het gesprek niet verwijderen",
   "couldNotSendMessage": "Het bericht kon niet worden verzonden",
-  "couldNotSpeakMessage": "Ik kon het bericht niet uitspreken",
+  "couldNotSpeakMessage": "Kon het bericht niet uitspreken",
   "couldNotStartDictation": "Het dicteren kon niet worden gestart",
   "deleteSession": "Gesprek verwijderen",
   "deleteSessionConfirm": "Dit gesprek en alle berichten worden permanent verwijderd.",

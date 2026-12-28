@@ -39,7 +39,7 @@
   "copyMessageSuccess": "Скопировано!",
   "couldNotDeleteSession": "Не мога да изтрия разговора",
   "couldNotSendMessage": "Не можа да се изпрати съобщението",
-  "couldNotSpeakMessage": "Не можах да прочета съобщението",
+  "couldNotSpeakMessage": "Не беше възможно да се произнесе съобщението",
   "couldNotStartDictation": "Не може да се стартира диктовката",
   "deleteSession": "Изтриване беседу",
   "deleteSessionConfirm": "Беседа и все сообщения будут удалены навсегда.",

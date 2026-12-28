@@ -8,14 +8,14 @@
   "NoContactsFound": "Er zijn nog geen contacten aan deze groep gekoppeld.",
   "NoContactsMatchSearch": "Geen zo'n contact gevonden.",
   "RemoveContact": {
-    "CouldNotRemove": "Ik kon die persoon niet verwijderen",
+    "CouldNotRemove": "Het was niet mogelijk om die persoon te verwijderen",
     "ErrorDescription": "Kan contact niet uit groep verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Groepsleden bijwerken…",
     "LoadingTitle": "Contact verwijderen",
     "SuccessDescription": "Contactpersoon uit groep verwijderd"
   },
   "RemoveContacts": {
-    "CouldNotRemove": "Ik kon die mensen niet verwijderen",
+    "CouldNotRemove": "Het was niet mogelijk om die mensen te verwijderen",
     "ErrorDescription": "Kan contacten niet uit groep verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Groepsleden bijwerken…",
     "LoadingTitle": "Contacten verwijderen"

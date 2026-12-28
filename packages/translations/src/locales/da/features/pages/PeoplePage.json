@@ -28,7 +28,7 @@
     "Title": "Slet {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Kunne ikke slette den pågældende person",
+    "CouldNotDelete_one": "Kunne ikke slette den person",
     "CouldNotDelete_other": "Kunne ikke slette {count} personer",
     "ErrorDescription": "Kunde ikke slette kontakterna. FörSøg igen.",
     "LoadingDescription": "Vent medan urvalet tas bort",

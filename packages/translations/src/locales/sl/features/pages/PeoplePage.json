@@ -28,10 +28,10 @@
     "Title": "Izbrisati {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_few": "{count} oseb ni bilo mogoče izbrisati",
-    "CouldNotDelete_one": "Te osebe ni bilo mogoče izbrisati",
-    "CouldNotDelete_other": "{count} oseb ni bilo mogoče izbrisati",
-    "CouldNotDelete_two": "{count} oseb ni bilo mogoče izbrisati",
+    "CouldNotDelete_few": "Ni bilo mogoče izbrisati {count} osebe",
+    "CouldNotDelete_one": "Ni bilo mogoče izbrisati {count} osebo",
+    "CouldNotDelete_other": "Ni bilo mogoče izbrisati {count} oseb",
+    "CouldNotDelete_two": "Ni bilo mogoče izbrisati {count} osebi",
     "ErrorDescription": "Stikov ni bilo mogoče izbrisati. Poskusi znova.",
     "LoadingDescription": "Počakaj, da izbrišemo izbrane stike",
     "LoadingTitle": "Brisanje stikov …",

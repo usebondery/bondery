@@ -28,8 +28,8 @@
     "Title": "{name} verwijderen?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Ik kon die persoon niet verwijderen",
-    "CouldNotDelete_other": "{count} mensen konden niet worden verwijderd",
+    "CouldNotDelete_one": "Het was niet mogelijk om die persoon te verwijderen",
+    "CouldNotDelete_other": "Het was niet mogelijk om {count} mensen te verwijderen",
     "ErrorDescription": "Kan contacten niet verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Even geduld terwijl we de geselecteerde contacten verwijderen",
     "LoadingTitle": "Contacten verwijderen…",

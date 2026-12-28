@@ -11,7 +11,7 @@
   "Attendees": "Partecipanti",
   "Cancel": "Annullare",
   "CouldNotCreate": "Non è stato possibile aggiungere l'interazione",
-  "CouldNotDelete": "Non sono riuscito a eliminare quell'interazione",
+  "CouldNotDelete": "Non è stato possibile eliminare quell’interazione",
   "CouldNotDuplicate": "Impossibile duplicare quell'interazione",
   "CouldNotUpdate": "Impossibile salvare {name}",
   "CreateActivityFailed": "Impossibile creare l'attività. Riprova.",

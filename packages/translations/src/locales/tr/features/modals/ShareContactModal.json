@@ -3,9 +3,9 @@
   "AvatarDescription": "{name} profil fotoğrafı",
   "AvatarRequiredTooltip": "Profil fotoğrafı alıcı için kişiyi daha samimi gösterir.",
   "CancelButton": "İptal",
-  "CouldNotShare": "O kişiyi paylaşamadım",
+  "CouldNotShare": "O kişiyi paylaşmak mümkün değildi",
   "ErrorDescription": "Kişi paylaşılamadı. Yeniden dene.",
-  "ErrorTitle": "O kişiyi paylaşamadım",
+  "ErrorTitle": "O kişiyi paylaşmak mümkün değildi",
   "Fields": {
     "addresses": "Adresler",
     "avatar": "Profil fotoğrafı",
