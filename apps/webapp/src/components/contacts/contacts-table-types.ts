@@ -34,6 +34,8 @@ export interface BulkSelectionAction {
   label: string;
   loading?: boolean;
   onClick: (selectedIds: Set<string>) => void;
+  /** Where a phone shows the action. Default `menu`: behind the three-dot button. */
+  phonePlacement?: "bar" | "menu";
   variant?: "filled" | "light" | "outline" | "subtle" | "default";
 }
 

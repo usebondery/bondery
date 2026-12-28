@@ -1,13 +1,18 @@
 "use client";
 
 import type { ContactAddressEntry } from "@bondery/schemas";
-import { Box, Flex, Group, Paper, SegmentedControl, Tooltip } from "@mantine/core";
+import { Group, Paper, SegmentedControl, Stack, Tooltip } from "@mantine/core";
 import { IconHome, IconMapPin, IconSearch } from "@tabler/icons-react";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
 import { useFeature } from "@/hooks/useFeature";
 import { useMapPageTranslations } from "@/lib/i18n/generated/hooks";
 import { MAP_CHROME_Z_INDEX } from "../utils/mapConstants";
 import type { MapView } from "../utils/types";
+import classes from "./MapCanvas.module.css";
+
+const styles = {
+  viewLabel: classes["viewLabel"] ?? "",
+};
 
 interface MapControlsPanelProps {
   locationQuery: string;
@@ -17,7 +22,7 @@ interface MapControlsPanelProps {
   view: MapView;
 }
 
-/** Floating panel across the top of the map: view switcher and location search. */
+/** Floating panel over the map: view switcher and location search. Full width on a phone. */
 export function MapControlsPanel({
   locationQuery,
   onLocationQueryChange,
@@ -30,7 +35,7 @@ export function MapControlsPanel({
 
   return (
     <Paper
-      left={12}
+      left={{ base: 12, sm: "auto" }}
       p="xs"
       pos="absolute"
       radius="md"
@@ -38,13 +43,11 @@ export function MapControlsPanel({
       shadow="sm"
       style={{ zIndex: MAP_CHROME_Z_INDEX }}
       top={12}
+      w={{ base: "auto", sm: 320 }}
     >
-      <Flex
-        align={{ base: "stretch", sm: "center" }}
-        direction={{ base: "column", sm: "row" }}
-        gap="xs"
-      >
+      <Stack gap="xs">
         <SegmentedControl
+          classNames={{ label: styles.viewLabel }}
           data={[
             {
               label: (
@@ -69,26 +72,25 @@ export function MapControlsPanel({
               value: "addresses",
             },
           ]}
-          flex={addressLookup.isAvailable ? "none" : 1}
+          fullWidth
           onChange={onViewChange}
+          size="xs"
           value={view}
         />
         {/* Place search is the one control here that cannot degrade: without the geocoder a
             text field has nothing to search, so it goes rather than sits there inert. The view
             switcher and the map itself stay, since neither needs a key. */}
         {addressLookup.isAvailable ? (
-          <Box flex={1}>
-            <LocationLookupInput
-              ariaLabel={t("SearchLabel")}
-              leftSection={<IconSearch size={16} />}
-              onChange={onLocationQueryChange}
-              onSuggestionSelect={onLocationSelect}
-              placeholder={t("SearchPlaceholder")}
-              value={locationQuery}
-            />
-          </Box>
+          <LocationLookupInput
+            ariaLabel={t("SearchLabel")}
+            leftSection={<IconSearch size={16} />}
+            onChange={onLocationQueryChange}
+            onSuggestionSelect={onLocationSelect}
+            placeholder={t("SearchPlaceholder")}
+            value={locationQuery}
+          />
         ) : null}
-      </Flex>
+      </Stack>
     </Paper>
   );
 }

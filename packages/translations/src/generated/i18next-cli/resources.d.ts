@@ -2232,6 +2232,7 @@ export default interface Resources {
     "MergeBulk": "Merge",
     "MergeExactlyTwoTooltip": "Exactly two contacts must be selected.",
     "MergeMenu": "Merge…",
+    "MoreActions": "More actions",
     "NoHiddenColumns": "No hidden columns",
     "NoVisibleColumns": "No visible columns",
     "OtherEmails": "{count} other emails",

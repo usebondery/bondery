@@ -8,7 +8,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 ## Rules
 
-1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge.
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter.
 
 2. **`PageHeader` owns the actions.** Pass data, not buttons:
 
@@ -23,7 +23,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 4. **Item menus are a kebab, never a filled "Actions" button.** Use `DotsMenuButton` with `size="xl"` and the old label as `aria-label`, on every width. Primary color is for the main action of the page.
 
-5. **Toolbar buttons show only their icon on a phone.** Use `ToolbarMenuButton` (Filter, Sort, Visible columns). Its `icon` is required and its label becomes the accessible name. Do not hide the label by hand. `DataTable` bulk actions do the same when they have an `icon`.
+5. **Toolbar buttons show only their icon on a phone.** Use `ToolbarMenuButton` (Filter, Sort, Visible columns). Its `icon` is required and its label becomes the accessible name. Do not hide the label by hand.
 
 6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. See [modals.md](./modals.md#phone-sheet).
 
@@ -37,7 +37,11 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 11. **Titles are 24px on a phone and 28px on desktop.** `PageHeader` sets this. Hide the page icon on a phone when a back button is present.
 
-12. **Map controls sit at the bottom end,** my location above plus and minus. View switch and search span the top.
+12. **Map controls sit at the bottom end** on every width, my location above plus and minus. View switch and search span the top on a phone. On desktop they are a 320px panel at the top end.
+
+13. **Selected rows get a floating bar.** `DataTable` renders it: the count, at most three main actions as icons, then a three-dot button. The button opens a sheet that lists every action with its label: first the ones that are not in the bar, then the ones that are. Set `phonePlacement: "menu"` on an action that belongs only in the sheet. A disabled action shows its reason in the sheet, because a phone has no tooltip. The bar replaces the floating page actions while rows are selected.
+
+14. **A phone style must not wait for JavaScript.** The server does not know the screen width. A `useMediaQuery` branch paints the desktop style first, then jumps or slides. Put position, size and transform in a CSS media query.
 
 ---
 
@@ -52,7 +56,8 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 ## Checklist
 
 - [ ] No horizontal scroll and no clipped label at 390px and 320px
-- [ ] Last row is clear of the floating actions
+- [ ] Last row is clear of the floating actions and of the bulk action bar
+- [ ] Nothing moves or flashes while the page loads
 - [ ] Each icon-only button has an accessible name
 - [ ] Each action works with touch alone
 - [ ] Modal opens as a sheet, with the primary action in view

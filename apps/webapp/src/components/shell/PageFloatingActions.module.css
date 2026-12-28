@@ -19,7 +19,7 @@
     box-shadow: var(--mantine-shadow-md);
   }
 
-  /* `DataTable` sets this attribute while rows are selected. */
+  /* The bulk action bar of `DataTable` replaces the page actions while rows are selected. */
   :global(body):has([data-bulk-actions]) .bar {
     display: none;
   }

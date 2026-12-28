@@ -21,6 +21,7 @@ import {
 } from "@mantine/core";
 import { IconChecks } from "@tabler/icons-react";
 import { type ReactElement, useRef, useState } from "react";
+import { BulkActionBar } from "#DataTable/BulkActionBar.js";
 import { ColumnVisibilityMenu } from "#DataTable/ColumnVisibilityMenu.js";
 import { DataTableRow } from "#DataTable/DataTableRow.js";
 import { SearchInput } from "#DataTable/SearchInput.js";
@@ -228,8 +229,14 @@ export function DataTable<TRow, TSortKey extends string = string>({
       `${data.length} total items`
     );
   };
+  const hasBulkActions = Boolean(bulkActions && bulkActions.length > 0);
   const bulkActionsContent = showSelection ? (
-    <Group align="center" className="min-h-9" justify="space-between">
+    <Group
+      align="center"
+      className="min-h-9"
+      data-table-selection={(hasBulkActions && effectiveSelectedCount > 0) || undefined}
+      justify="space-between"
+    >
       <Stack gap={2}>
         <Text c="dimmed" size="sm">
           {resolveValue()}
@@ -238,7 +245,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Stack>
 
       {effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
-        <ButtonGroup data-bulk-actions>
+        <ButtonGroup visibleFrom="sm">
           {bulkActions.map((action) => (
             <Tooltip
               disabled={!action.disabled || !action.disabledTooltip}
@@ -246,7 +253,6 @@ export function DataTable<TRow, TSortKey extends string = string>({
               label={action.disabled ? action.disabledTooltip : undefined}
             >
               <Button
-                className={action.icon ? "phoneIconButton" : undefined}
                 color={action.color}
                 disabled={action.disabled}
                 leftSection={action.icon}
@@ -417,6 +423,16 @@ export function DataTable<TRow, TSortKey extends string = string>({
           </TableTbody>
         </Table>
       </Box>
+
+      {showSelection && selectedIds && bulkActions && hasBulkActions ? (
+        <BulkActionBar
+          actions={bulkActions}
+          moreActionsLabel={labels.moreActionsAriaLabel ?? "More actions"}
+          onAction={(action) => action.onClick(selectedIds)}
+          selectedCount={effectiveSelectedCount}
+          selectedLabel={resolveValue()}
+        />
+      ) : null}
     </>
   );
 }

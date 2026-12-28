@@ -65,8 +65,8 @@ export interface PeopleMapProps {
   disableChipNavigation?: boolean;
   /** Pin-query status on the map control overlay. Null hides the chip. */
   fetchingStatus?: string | null;
-  /** Drop the border, radius and shadow for a map that spans the page edge to edge. */
-  flush?: boolean;
+  /** On a phone, drop the border, radius and shadow for a map that spans the screen. */
+  flushOnPhone?: boolean;
   focus?: PeopleMapFocus | null;
   height?: number;
   hideZoomControls?: boolean;
@@ -102,7 +102,7 @@ export function PeopleMap({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
-  flush = false,
+  flushOnPhone = false,
   myLocationControl = null,
   selfLocation = null,
   selfMarker = null,
@@ -113,7 +113,7 @@ export function PeopleMap({
       disableAutoFit={disableAutoFit}
       disableChipNavigation={disableChipNavigation}
       fetchingStatus={fetchingStatus}
-      flush={flush}
+      flushOnPhone={flushOnPhone}
       focus={focus}
       height={height}
       hideZoomControls={hideZoomControls}

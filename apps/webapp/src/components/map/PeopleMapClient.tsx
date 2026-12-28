@@ -18,6 +18,7 @@ import type {
   PeopleMapMyLocationControl,
   PeopleMapSelfMarker,
 } from "./PeopleMap";
+import classes from "./PeopleMapClient.module.css";
 import {
   FitMarkersController,
   MapAttributionControl,
@@ -29,6 +30,10 @@ import {
 import type { MapSelfLocation } from "./useMapGeolocation";
 
 ensureMapLibreWorker();
+
+const styles = {
+  flushOnPhone: classes["flushOnPhone"] ?? "",
+};
 
 const SELF_MARKER_ID = "__self__";
 const MAP_CORNER_RADIUS_PX = 12;
@@ -43,8 +48,8 @@ interface PeopleMapClientProps {
   disableAutoFit?: boolean;
   disableChipNavigation?: boolean;
   fetchingStatus?: string | null;
-  /** Drop the border, radius and shadow for a map that spans the page edge to edge. */
-  flush?: boolean;
+  /** On a phone, drop the border, radius and shadow for a map that spans the screen. */
+  flushOnPhone?: boolean;
   focus?: PeopleMapFocus | null;
   height?: number;
   hideZoomControls?: boolean;
@@ -79,7 +84,7 @@ export function PeopleMapClient({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
-  flush = false,
+  flushOnPhone = false,
   myLocationControl = null,
   selfLocation = null,
   selfMarker = null,
@@ -95,8 +100,6 @@ export function PeopleMapClient({
   const showSkeleton = loading === true || !isMapReady;
   const showZoomControls = !hideZoomControls && isMapReady && !loading;
 
-  const cornerRadius = flush ? 0 : MAP_CORNER_RADIUS_PX;
-
   const handleMapLoad = () => {
     setIsMapReady(true);
     if (didNotifyReadyRef.current) {
@@ -109,12 +112,13 @@ export function PeopleMapClient({
   return (
     <Paper
       aria-busy={showSkeleton}
+      className={flushOnPhone ? styles.flushOnPhone : undefined}
       h={height}
       pos="relative"
-      radius={cornerRadius}
-      shadow={flush ? "none" : "sm"}
+      radius={MAP_CORNER_RADIUS_PX}
+      shadow="sm"
       style={{ overflow: "hidden", zIndex: 0 }}
-      withBorder={!flush}
+      withBorder
     >
       <MapLibreMap
         attributionControl={false}
@@ -167,7 +171,7 @@ export function PeopleMapClient({
       {showSkeleton ? (
         <Skeleton
           height="100%"
-          radius={cornerRadius}
+          radius={flushOnPhone ? 0 : MAP_CORNER_RADIUS_PX}
           style={{ inset: 0, position: "absolute", zIndex: 2 }}
           width="100%"
         />

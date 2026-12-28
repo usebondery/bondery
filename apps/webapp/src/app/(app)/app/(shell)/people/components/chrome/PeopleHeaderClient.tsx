@@ -21,10 +21,10 @@ export function PeopleHeaderClient() {
       helpLabel={t("HeaderDescription")}
       icon={IconUser}
       primaryAction={{
+        commandId: "add-person",
         icon: IconUserPlus,
         label: t("AddPerson"),
         onClick: () => run("add-person"),
-        commandId: "add-person",
       }}
       secondaryAction={{
         href: routeSettings("data-management"),

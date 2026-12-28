@@ -631,6 +631,7 @@ export type ContactsTableCatalog = {
   TotalCountTemplate: string;
   VisibleColumnsButton: string;
   VisibleColumnsSection: string;
+  MoreActions: string;
 };
 
 export type EmailChromeCatalog = {

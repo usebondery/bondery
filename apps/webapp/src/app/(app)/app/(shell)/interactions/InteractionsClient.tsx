@@ -361,10 +361,10 @@ export function InteractionsClient() {
           helpLabel={t("HeaderDescription")}
           icon={IconTimelineEventText}
           primaryAction={{
+            commandId: "log-interaction",
             icon: IconCalendarPlus,
             label: t("AddActivity"),
             onClick: () => run("log-interaction"),
-            commandId: "log-interaction",
           }}
           title={t("PageTitle")}
         />

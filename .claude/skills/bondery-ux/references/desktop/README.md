@@ -4,7 +4,7 @@ Patterns for **`apps/webapp`** — laptop/PC (keyboard + pointer) and phone/PWA 
 
 | File                                         | Topic                                                                            |
 | -------------------------------------------- | -------------------------------------------------------------------------------- |
-| [global-find.md](./global-find.md)           | Command palette, people spotlight, command registry                               |
+| [global-find.md](./global-find.md)           | Command palette, people spotlight, command registry                              |
 | [modals.md](./modals.md)                     | `ModalFooter`, loading jobs, blocking dismiss, scroll layout, full-width fields  |
 | [create-more.md](./create-more.md)           | Repeatable create modals, Create more switch                                     |
 | [tooltips.md](./tooltips.md)                 | Mantine Tooltip: theme `multiline`, `withArrow`, `w: 300`                        |

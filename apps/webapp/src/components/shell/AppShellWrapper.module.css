@@ -1,0 +1,25 @@
+/*
+  The phone navigation overlay enters from the inline end. These styles live in CSS, not in a
+  `useMediaQuery` branch, because the server does not know the screen width: a branch would paint
+  the desktop position first and then slide the menu across the screen on every page load.
+  Literal breakpoint: custom properties are not valid in media queries.
+*/
+.navbar {
+  overflow: hidden auto;
+}
+
+@media (max-width: 47.99em) {
+  .navbar.navbar {
+    inset-inline: auto 0;
+    visibility: hidden;
+    border-inline-start: 1px solid var(--app-shell-border-color);
+    border-inline-end: none;
+    transform: translateX(100%);
+    transition-property: transform, visibility;
+  }
+
+  .navbar.navbar[data-opened] {
+    visibility: visible;
+    transform: none;
+  }
+}

@@ -34,14 +34,18 @@ import {
   getAppShellNavbarWidth,
   isSidebarCollapsed,
   resolveSidebarCollapsed,
-  SIDEBAR_DEFAULT_EXPANDED_WIDTH,
   snapSidebarWidth,
 } from "@/lib/shell/sidebarWidth";
 import { AppShellMainScrollArea } from "./AppShellMainScrollArea";
+import classes from "./AppShellWrapper.module.css";
 import { CommandPalette, spotlight } from "./CommandPalette";
 import { NavigationSidebarContent } from "./navigationSidebar";
 import { PeopleSearchSpotlight } from "./PeopleSearchSpotlight";
 import { ShellMainFooterHost, ShellMainFooterProvider } from "./ShellMainFooter";
+
+const styles = {
+  navbar: classes["navbar"] ?? "",
+};
 
 const APP_SHELL_NAVBAR_ID = "app-shell-navbar";
 const APP_SHELL_MENU_BUTTON_ID = "app-shell-menu-button";
@@ -293,29 +297,11 @@ export function AppShellWrapper({
                 onToggleMenu={toggleMobileNav}
               />
               <AppShellNavbar
+                className={styles.navbar}
+                data-opened={mobileNavOpened || undefined}
                 id={APP_SHELL_NAVBAR_ID}
                 onClick={handleNavbarAnchorClick}
                 p="md"
-                style={
-                  isBelowSm
-                    ? ({
-                        "--app-shell-navbar-transform": mobileNavOpened
-                          ? "translateX(0)"
-                          : "translateX(100%)",
-                        borderInlineEnd: "none",
-                        borderInlineStart: "1px solid var(--app-shell-border-color)",
-                        insetInlineEnd: 0,
-                        insetInlineStart: "auto",
-                        left: "auto",
-                        overflowX: "hidden",
-                        overflowY: mobileNavOpened ? "auto" : "hidden",
-                        right: 0,
-                        top: "var(--app-shell-header-offset, 0px)",
-                        transform: mobileNavOpened ? "translateX(0)" : "translateX(100%)",
-                        width: SIDEBAR_DEFAULT_EXPANDED_WIDTH,
-                      } as React.CSSProperties)
-                    : { overflowX: "hidden", overflowY: "auto" }
-                }
               >
                 <NavigationSidebarContent
                   avatarUrl={avatarUrl}

@@ -1,6 +1,6 @@
-/* Keep the last row clear of the floating page actions (56px bar, 16px gap on each side). */
+/* Keep the last row clear of the floating page actions and of the bulk action bar (56px, 16px gap on each side). */
 @media (max-width: 47.99em) {
-  .root:has([data-page-floating-actions]) {
+  .root:has([data-page-floating-actions], [data-table-selection]) {
     padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

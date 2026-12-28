@@ -26,10 +26,9 @@
     --modal-inner-align: flex-end;
   }
 
+  /* The theme sets the radius. Square the two corners on the screen edge. */
   .modalSheetRoot .modalSheetContent.modalSheetContent {
     border-block-end: 0;
-    border-start-start-radius: var(--mantine-radius-lg);
-    border-start-end-radius: var(--mantine-radius-lg);
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }

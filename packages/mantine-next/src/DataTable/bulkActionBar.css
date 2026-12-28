@@ -1,0 +1,65 @@
+/* Phone bulk actions of `DataTable`: the floating bar and the list in its sheet. */
+
+/* Mantine puts the bar in a fixed strip across the screen. Taps beside the bar reach the page. */
+:has(> .bulkActionBar) {
+  pointer-events: none;
+}
+
+.bulkActionBar {
+  gap: 0.25rem;
+  pointer-events: auto;
+}
+
+/* The gray button color is too faint for the main actions. */
+.bulkActionBarIcon.bulkActionBarIcon:not(:disabled, [data-disabled]) {
+  color: var(--mantine-color-text);
+}
+
+.bulkActionCount {
+  min-inline-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.bulkActionList {
+  overflow: hidden;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-lg);
+}
+
+.bulkActionItem {
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  background-color: var(--mantine-color-default);
+  transition: var(--control-transition);
+}
+
+.bulkActionItem + .bulkActionItem {
+  border-block-start: 1px solid var(--mantine-color-default-border);
+}
+
+.bulkActionItem:active:not(:disabled) {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.bulkActionItem:disabled {
+  cursor: not-allowed;
+}
+
+.bulkActionItem:disabled :is(.bulkActionItemIcon, p:first-child) {
+  opacity: var(--disabled-opacity);
+}
+
+.bulkActionItemIcon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.bulkActionItemIcon svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}

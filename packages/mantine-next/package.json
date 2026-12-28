@@ -592,6 +592,14 @@
       "node": "./dist/CountChip/CountChip.js",
       "types": "./src/CountChip/CountChip.tsx"
     },
+    "./DataTable/BulkActionBar": {
+      "@bondery/source": "./src/DataTable/BulkActionBar.tsx",
+      "development": "./src/DataTable/BulkActionBar.tsx",
+      "default": "./dist/DataTable/BulkActionBar.js",
+      "import": "./dist/DataTable/BulkActionBar.js",
+      "node": "./dist/DataTable/BulkActionBar.js",
+      "types": "./src/DataTable/BulkActionBar.tsx"
+    },
     "./DataTable/ColumnVisibilityMenu": {
       "@bondery/source": "./src/DataTable/ColumnVisibilityMenu.tsx",
       "development": "./src/DataTable/ColumnVisibilityMenu.tsx",
@@ -1501,6 +1509,14 @@
       "default": [
         "./dist/CountChip/CountChip.js",
         "./src/CountChip/CountChip.tsx"
+      ]
+    },
+    "#DataTable/BulkActionBar.js": {
+      "@bondery/source": "./src/DataTable/BulkActionBar.tsx",
+      "development": "./src/DataTable/BulkActionBar.tsx",
+      "default": [
+        "./dist/DataTable/BulkActionBar.js",
+        "./src/DataTable/BulkActionBar.tsx"
       ]
     },
     "#DataTable/ColumnVisibilityMenu.js": {

@@ -155,7 +155,7 @@ export function MapAttributionControl() {
 export function MapPinsFetchingStatus({ label }: { label: string }) {
   return (
     <Paper
-      bottom={12}
+      bottom={{ base: 12, sm: "auto" }}
       left="50%"
       pos="absolute"
       px="sm"
@@ -167,6 +167,7 @@ export function MapPinsFetchingStatus({ label }: { label: string }) {
         transform: "translateX(-50%)",
         zIndex: MAP_CONTROLS_Z_INDEX,
       }}
+      top={{ base: "auto", sm: 12 }}
       withBorder
     >
       <Group gap="xs" wrap="nowrap">

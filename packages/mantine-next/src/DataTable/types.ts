@@ -74,6 +74,11 @@ export interface BulkAction {
   loading?: boolean;
   /** Callback when action is triggered with selected row IDs */
   onClick: (selectedIds: Set<string>) => void;
+  /**
+   * Phone only. `bar` (default) shows the icon in the floating bar, `menu` puts the action behind
+   * the three-dot button. The bar has room for three actions.
+   */
+  phonePlacement?: "bar" | "menu";
   /** Button variant */
   variant?: "filled" | "light" | "outline" | "subtle" | "default";
 }
@@ -114,6 +119,8 @@ export interface DataTableLabels {
   columnVisibility: ColumnVisibilityLabels;
   /** Message shown when no data matches filters */
   emptyStateMessage: string;
+  /** Aria label for the three-dot button in the phone bulk action bar */
+  moreActionsAriaLabel?: string;
   /** Placeholder text for search input */
   searchPlaceholder: string;
   /** Template for "select all" link (e.g., "Select all {count} people") */

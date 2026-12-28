@@ -337,16 +337,16 @@ export function HomeClient({
         <PageHeader
           icon={IconHome}
           primaryAction={{
+            commandId: "log-interaction",
             icon: IconCalendarPlus,
             label: t("AddInteraction"),
             onClick: () => run("log-interaction"),
-            commandId: "log-interaction",
           }}
           secondaryAction={{
+            commandId: "add-person",
             icon: IconUserPlus,
             label: t("AddPerson"),
             onClick: () => run("add-person"),
-            commandId: "add-person",
           }}
           title={t("Title")}
         />

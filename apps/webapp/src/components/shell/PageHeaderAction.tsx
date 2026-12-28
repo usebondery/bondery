@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  ActionIconButton,
-  ActionIconLink,
-  type AppHref,
-  ButtonLink,
-} from "@bondery/mantine-next";
+import { ActionIconButton, ActionIconLink, type AppHref, ButtonLink } from "@bondery/mantine-next";
 import {
   type ActionIconProps,
   Button,
