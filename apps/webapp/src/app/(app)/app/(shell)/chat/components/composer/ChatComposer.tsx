@@ -144,7 +144,7 @@ export function ChatComposer({
   };
 
   return (
-    <form onSubmit={handleFormSubmit}>
+    <form data-chat-composer onSubmit={handleFormSubmit}>
       <Box
         style={{
           backgroundColor: "var(--input-bg, var(--mantine-color-default))",

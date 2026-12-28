@@ -64,6 +64,13 @@
   block-size: 1.375rem;
 }
 
+/* On the narrowest phones the page bar moves to the end, clear of the button at the bottom start. */
+@media (max-width: 22em) {
+  .phoneActionBar:not([data-bulk-actions]) {
+    margin-inline-end: var(--mantine-spacing-md);
+  }
+}
+
 /* The bar of the selected rows replaces the bar of the page. */
 body:has([data-bulk-actions]) .phoneActionBar:not([data-bulk-actions]) {
   display: none;

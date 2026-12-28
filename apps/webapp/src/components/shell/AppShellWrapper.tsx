@@ -42,6 +42,7 @@ import { CommandPalette, spotlight } from "./CommandPalette";
 import { NavigationSidebarContent } from "./navigationSidebar";
 import { PeopleSearchSpotlight } from "./PeopleSearchSpotlight";
 import { ShellMainFooterHost, ShellMainFooterProvider } from "./ShellMainFooter";
+import { ShellSearchButton } from "./ShellSearchButton";
 
 const styles = {
   navbar: classes["navbar"] ?? "",
@@ -329,6 +330,8 @@ export function AppShellWrapper({
                 <ShellMainFooterHost />
               </AppShellMain>
             </AppShell>
+
+            <ShellSearchButton />
 
             {isMobileNavOpen ? (
               <Overlay

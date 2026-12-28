@@ -73,7 +73,6 @@ export function PageHeader({
   return (
     <Flex
       align={{ base: "stretch", sm: "center" }}
-      data-page-floating-actions={hasItemBar || hasFloatingActions || undefined}
       direction={{ base: "column", sm: "row" }}
       gap="sm"
       mb={{ base: "md", sm: "xl" }}

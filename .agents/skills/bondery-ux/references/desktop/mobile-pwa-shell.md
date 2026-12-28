@@ -29,7 +29,7 @@ The header exists because it is the only slot that stays reachable after scroll,
 5. **Header content is chrome, not a page toolbar.** `justify="space-between"`:
    - Left: compact logotype (home link), flex-centered in the header row — standalone PWA has no browser chrome to name the app
    - Right: menu `ActionIconButton` `size="xl"` `variant="default"` (same family as `PageHeader` back) — `IconMenu2` closed, `IconX` open
-   - No page title, no Import/Add/session actions, no search field
+   - No page title, no Import/Add/session actions, no search field (search is the floating button of rule 15)
 
 6. **Page title stays in `PageHeader`.** Do not move or duplicate `Title order={1}` into the sticky header. `PageHeader` remains in-flow and may scroll away.
 
@@ -51,7 +51,9 @@ The header exists because it is the only slot that stays reachable after scroll,
 
 13. **i18n.** No hardcoded English. Add `common.a11y.openMenu` / `common.a11y.closeMenu` (sentence case, like `a11y.back`). Wire `aria-expanded` and `aria-controls` on the button. Do not reuse marketing aria literals.
 
-14. **Do not clone Expo chrome.** No 2-tab bar, no FAB speed dial, no native-like IA. PWA is a compact webapp. Floating buttons are for page actions only: `PageHeader` floats at most two, see [phone-layout.md](./phone-layout.md).
+14. **Do not clone Expo chrome.** No 2-tab bar, no FAB speed dial, no native-like IA. PWA is a compact webapp. Floating buttons are for page actions (`PageHeader`, at most two, bottom end) and for search (rule 15). See [phone-layout.md](./phone-layout.md).
+
+15. **Search is a round floating button at the bottom start.** `ShellSearchButton` in `AppShellWrapper` opens the command palette on every shell page. The Search row in the overlay stays. The button hides while table rows are selected and on Chat, where the composer sits in the same place. Do not put another control in that corner on a phone.
 
 ---
 
@@ -81,6 +83,7 @@ Resize handle stays `visibleFrom="sm"`.
 | Tap menu                            | Toggle navbar overlay                            |
 | Tap overlay / Escape / route change | Close                                            |
 | Tap nav item / user card / logo     | Navigate and close                               |
+| Tap the floating search button      | Open the command palette                         |
 | Tap Search in overlay               | Close overlay, open existing command palette     |
 | After scroll on a long list         | Header (menu) still on screen                    |
 | Person/group detail                 | Menu still in header; back still in `PageHeader` |
@@ -92,7 +95,7 @@ Selected item: keep existing `NavLinkItem` `active` / `aria-current="page"`. Cha
 ## What to avoid
 
 - `PageHeader` burger (scrolls away; stacks with back; sits **below** Chat sessions)
-- Fixed floating control for navigation (covers Chat session list and Map). Page actions from `PageHeader` are the only floating buttons
+- Fixed floating control for navigation (covers Chat session list and Map). Page actions from `PageHeader` and `ShellSearchButton` are the only floating buttons
 - Full sticky bar that duplicates the page title
 - Bottom tabs / FAB as app nav
 - Website `Burger` + `Drawer` (marketing header, not AppShell)

@@ -1,6 +1,11 @@
 import { Group, Paper, Skeleton, Stack } from "@mantine/core";
 import { PageHeaderSkeleton } from "@/components/shell/PageHeaderSkeleton";
 import { PageWrapper } from "@/components/shell/PageWrapper";
+import classes from "./interactionsSkeletons.module.css";
+
+const styles = {
+  row: classes["row"] ?? "",
+};
 
 /**
  * Skeleton for a single interaction row in the timeline view.
@@ -8,7 +13,7 @@ import { PageWrapper } from "@/components/shell/PageWrapper";
  */
 function InteractionRowSkeleton({ opacity = 1 }: { opacity?: number }) {
   return (
-    <Paper p="md" radius="md" style={{ opacity }} withBorder>
+    <Paper className={styles.row} radius="md" style={{ opacity }} withBorder>
       <Group align="flex-start" gap="sm">
         <Skeleton height={36} radius="xl" width={36} />
         <Stack gap="xs" style={{ flex: 1 }}>

@@ -18,6 +18,8 @@ interface InteractionsListProps {
   onDuplicate: (activity: Activity) => void;
   onEdit: (activity: Activity) => void;
   onOpen: (activity: Activity) => void;
+  /** Show the interactions without cards on a phone. */
+  phonePlain?: boolean;
   resolveParticipants: (activity: Activity) => PersonPreview[];
 }
 
@@ -36,6 +38,7 @@ export function InteractionsList({
   onEdit,
   onDuplicate,
   onDelete,
+  phonePlain,
 }: InteractionsListProps) {
   const formatter = useFormatter();
 
@@ -83,6 +86,7 @@ export function InteractionsList({
                     onEdit={() => onEdit(activity)}
                     onOpen={() => onOpen(activity)}
                     participants={participants}
+                    phonePlain={phonePlain}
                   />
                 </Timeline.Item>
               );
