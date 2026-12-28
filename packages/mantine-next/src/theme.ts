@@ -89,6 +89,7 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
     },
     DrawerRoot: {
       defaultProps: {
+        radius: "lg",
         transitionProps: { timingFunction: defaultTimingFunction },
       },
     },
@@ -118,6 +119,7 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         shadow: "md",
       },
     },
+    // Spotlight renders a Modal, so it takes this radius too.
     Modal: {
       // `modalSheet.css` turns every modal into a bottom sheet below `sm`.
       classNames: {
@@ -127,6 +129,7 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         root: "modalSheetRoot",
       },
       defaultProps: {
+        radius: "lg",
         transitionProps: {
           duration: 200,
           timingFunction: defaultTimingFunction,

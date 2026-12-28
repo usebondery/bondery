@@ -91,7 +91,6 @@ function OnboardingFlowContent() {
         opened
         overlayProps={{ backgroundOpacity: 0.55, blur: 3 }}
         padding="xl"
-        radius="lg"
         size="lg"
         title={undefined}
         withCloseButton={false}

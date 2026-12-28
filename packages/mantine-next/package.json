@@ -1280,6 +1280,14 @@
       "node": "./dist/nextjs/nextLink.js",
       "types": "./src/nextjs/nextLink.tsx"
     },
+    "./overlayRadius.test": {
+      "@bondery/source": "./src/overlayRadius.test.ts",
+      "development": "./src/overlayRadius.test.ts",
+      "default": "./dist/overlayRadius.test.js",
+      "import": "./dist/overlayRadius.test.js",
+      "node": "./dist/overlayRadius.test.js",
+      "types": "./src/overlayRadius.test.ts"
+    },
     "./peoplePicker/PeoplePickerDropdownBody": {
       "@bondery/source": "./src/peoplePicker/PeoplePickerDropdownBody.tsx",
       "development": "./src/peoplePicker/PeoplePickerDropdownBody.tsx",
