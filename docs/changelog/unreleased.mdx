@@ -48,3 +48,4 @@ last_updated: 2026-12-27
 - Held back on purpose: React stays on 19.3.0, the version that Expo SDK 58 needs. `better-call` stays on 1.4.6, the version that Better Auth needs. `ai` stays on 7.1.9 and `@vvo/tzdb` on 6.207, because the later releases have weaker proof of origin and pnpm refuses them. Prisma and Mantine do not change.
 - Mobile: Expo SDK 58.1.5, Expo Router 58.1.2 and React Native 0.88.2 with their matching native packages. React Native fixes text that lost its last line on Android 15 and crashes on iOS. Expo Router blocks unsafe link schemes such as `javascript:`. The app needs a new native build, not only an over-the-air update.
 - API: Nodemailer 11.4. A malformed email address is refused. Before, Nodemailer guessed the address and could send to another domain. Self-hosters: set `BONDERY_PRIVATE_EMAIL_ADDRESS` to the address only, for example `robot@example.com`, without a name.
+- Web app and website: Motion 15 for animations. They look the same.
