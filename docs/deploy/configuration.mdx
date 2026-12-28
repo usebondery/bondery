@@ -2,7 +2,7 @@
 title: Configuration
 description: Set the BONDERY_* variables that the stack reads. Copy the generated env example, fill in the core secrets, then review each optional service.
 icon: AdjustmentsHorizontal
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 ---
 
 ## Core secrets
@@ -14,6 +14,21 @@ Operators configure the stack with **`BONDERY_*`** names. Copy [`deploy/bondery/
 | `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` | Better Auth versioned signing secrets (`version:secret`, highest version first) |
 | `BONDERY_PRIVATE_POSTGRES_PASSWORD` | Postgres password (compose `db` service) |
 | `BONDERY_INFRA_POSTGRES_HOST_PORT` | Optional. Host loopback port for Compose Postgres (`127.0.0.1`). Default `5432`. A second stack on the same VPS must use another port (beta: `5433`). |
+
+### Checks at startup
+
+In production, the API, the web app and the website check their settings before they start. They print every problem in one list and stop with exit code 1. The migration step checks the secrets too, so an unsafe one stops an upgrade before the database changes. Read the list with `docker compose logs api webapp`.
+
+| Setting | Refused when |
+|---------|--------------|
+| Any required variable | It is missing or blank |
+| `BONDERY_PRIVATE_BETTER_AUTH_SECRETS`, `BONDERY_PRIVATE_SERVICE_SECRET`, `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET`, `BONDERY_PRIVATE_WEBAPP_SESSION_SECRET` | It is the public value from `.env.example`, or has fewer than 32 characters |
+| `BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY` | It is the public value from `.env.example` |
+| The public URLs of the API, web app, website and storage | It is not a full URL, or points at `example.com` or localhost |
+
+The public example value of `BONDERY_PRIVATE_POSTGRES_PASSWORD` gives a warning only, because a new password also needs a change in the database. See [Postgres password](./secrets.mdx#bondery_private_postgres_password).
+
+To replace a value, see [Secrets management](./secrets.mdx#rotation-runbooks). `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` needs extra care: keep the old version in the list.
 
 ### Redis
 

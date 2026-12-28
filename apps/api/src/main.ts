@@ -11,9 +11,6 @@ import {
   readBuildMetadata,
   readRuntimeProductVersion,
 } from "@bondery/helpers/infra/build-metadata";
-import { buildServer } from "./build-server.js";
-
-import { runDevelopmentBootstrap } from "./lib/bootstrap/dev-startup.js";
 import {
   apiCertificateDaysLeft,
   logApiCertificateExpiry,
@@ -62,13 +59,19 @@ async function start() {
 
   bootStep("Environment");
   try {
-    assertRequiredEnvAtStartup(apiAppPath());
+    const warnings = assertRequiredEnvAtStartup(apiAppPath());
     bootStepDone("Environment");
+    for (const warning of warnings) {
+      reporter.line(`Warning: ${warning.message}`);
+    }
   } catch (error) {
     bootStepFail("Environment", error as Error);
     throw error;
   }
 
+  // Loaded after the check above. The auth module reads its secret as it loads, so an earlier
+  // import would stop at that one setting and hide the others.
+  const { buildServer } = await import("./build-server.js");
   const { app: server, tls } = await buildServer();
   builtServer = server;
 
@@ -95,6 +98,7 @@ async function start() {
   if (isDevelopment) {
     bootStep("Bootstrap");
     try {
+      const { runDevelopmentBootstrap } = await import("./lib/bootstrap/dev-startup.js");
       await runDevelopmentBootstrap();
       bootStepDone("Bootstrap");
     } catch (error) {
@@ -126,6 +130,3 @@ await runBootOrExit(start, {
   // No Fastify logger: `server` does not exist yet when `buildServer()` throws.
   report: (error) => logger.error(error),
 });
-
-export { buildApp } from "./build-app.js";
-export { buildServer } from "./build-server.js";

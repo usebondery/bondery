@@ -73,6 +73,11 @@ export function getCspReportEnv(): CspReportEnv {
   return { ...process.env, BONDERY_PUBLIC_API_URL: getApiUrl() };
 }
 
+/** The whole environment, for the startup check. It reads its keys from the env manifest. */
+export function getStartupEnv(): Readonly<Record<string, string | undefined>> {
+  return process.env;
+}
+
 /** Apple Team ID for `apple-app-site-association`. The route returns 404 when unset. */
 export function getIosAppTeamId(): string | undefined {
   return normalize(process.env["BONDERY_PUBLIC_IOS_APP_TEAM_ID"]);

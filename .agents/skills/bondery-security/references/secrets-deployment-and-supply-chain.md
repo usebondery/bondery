@@ -30,11 +30,14 @@ Each var has `secret: boolean`, `requiredIn`, `targets`, and `exampleValue`.
 
 **A failed startup ends the process:** start every server process through `runBootOrExit()` from `@bondery/helpers/boot`. It reports the error, gives the cleanup 5 seconds and exits with code 1. A throw is not enough: Next.js catches an error from `register()` and then answers 500 forever. `process.exitCode` is not enough either: an open database pool keeps the process alive. In Next.js apps, call it only from a `.node.ts` module, because the Edge bundle has no `process.exit`. `docker-verify-build` starts each image without settings and expects exit code 1.
 
-**API boot:** `assertRequiredEnvAtStartup()` via `checkEnvVariables` + manifest (`apps/api/src/main.ts`). It also rejects a webapp OAuth client secret shorter than 32 characters.
+**Startup check:** every server calls `findEnvProblems()` and `assertNoEnvProblems()` from `@bondery/helpers/env` before it starts ([ADR 0048](../../../../docs/adr/0048-startup-settings-check.mdx)). They report every problem in one error and never print a value. Do not add a separate check in an app. Add the rule to the manifest entry:
 
-**Webapp boot:** `runtimeConfig.server.ts` — rejects build placeholders and localhost URLs in production, and an OAuth client secret or session secret shorter than 32 characters in every environment.
+- `generated` for a secret that the operator creates: `ifExample` refuses the public example value or warns about it, `minLength` is `MIN_SECRET_LENGTH` (32), `isVersioned` is for `version:secret` lists. Leave out `minLength` when another provider can create the value.
+- `isPublicUrl` for a URL that browsers open: production refuses `example.com` and localhost.
 
-**Secret length:** use `assertSecretLength()` from `@bondery/helpers/env/secret-length` for a secret that an operator creates. Call it at startup, and before the first use when another process reads the secret earlier (`release-migrate` hashes the OAuth client secret before the API starts).
+The API must run this check before it imports `build-server.js`, because the auth module throws on its own secret as it loads. `release-migrate` checks the secrets before it migrates. Compose hooks do not get `env_file`, so a secret that it checks must be in the hook's `environment:` (`check-compose.mjs`). `provisionWebappClient` still calls `assertSecretLength()`, because it also runs from its own command.
+
+**Better Auth secrets:** never tell an operator to replace the whole value. The `jwks` signing key is encrypted with the older version. See the runbook.
 
 **Rotation runbooks:** `docs/deploy/secrets.mdx`.
 

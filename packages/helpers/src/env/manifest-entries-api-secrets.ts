@@ -1,5 +1,6 @@
 import { t } from "#env/manifest-targets.js";
 import type { EnvVarDef } from "#env/manifest-types.js";
+import { MIN_SECRET_LENGTH } from "#env/secret-length.js";
 
 export const API_SECRET_ENTRIES: EnvVarDef[] = [
   // --- API secrets ---
@@ -13,6 +14,7 @@ export const API_SECRET_ENTRIES: EnvVarDef[] = [
     },
     description: "Internal service-to-service HMAC secret\nGenerate: openssl rand -hex 32",
     exampleValue: "<your-service-secret>",
+    generated: { ifExample: "refuse", minLength: MIN_SECRET_LENGTH },
     group: "API secrets",
     requiredIn: ["development", "production"],
     secret: true,

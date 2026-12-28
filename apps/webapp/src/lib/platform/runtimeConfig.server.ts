@@ -1,14 +1,8 @@
-import { assertSecretLength } from "@bondery/helpers/env/secret-length";
+import { assertNoEnvProblems, findEnvProblems } from "@bondery/helpers/env/find-env-problems";
 import { type WebappRuntimeConfig, webappRuntimeConfigSchema } from "@bondery/schemas";
 import type { FeatureAvailability } from "@bondery/schemas/features";
 import { normalizeApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
-import {
-  WEBAPP_RUNTIME_BUILD_PLACEHOLDERS,
-  WEBAPP_RUNTIME_ENV,
-  WEBAPP_SECRET_ENV,
-} from "@/lib/platform/runtimeConfig.env";
-
-const LOCALHOST_OR_LOOPBACK = /localhost|127\.0\.0\.1/iu;
+import { WEBAPP_RUNTIME_ENV } from "@/lib/platform/runtimeConfig.env";
 
 /**
  * Read env at runtime. Never use literal `process.env.NEXT_PUBLIC_*` — Next.js inlines those at build time.
@@ -23,31 +17,6 @@ function requireValue(name: string, value: string | undefined): string {
     throw new Error(`Missing required environment variable: ${name}`);
   }
   return value;
-}
-
-function assertProductionRuntimeConfig(config: WebappPublicUrls): void {
-  const errors: string[] = [];
-
-  if (config.apiBaseUrl === WEBAPP_RUNTIME_BUILD_PLACEHOLDERS.apiUrl) {
-    errors.push(`${WEBAPP_RUNTIME_ENV.apiUrl} is still the Docker build placeholder`);
-  }
-
-  if (config.webappUrl === WEBAPP_RUNTIME_BUILD_PLACEHOLDERS.webappUrl) {
-    errors.push(`${WEBAPP_RUNTIME_ENV.webappUrl} is still the Docker build placeholder`);
-  }
-
-  if (config.websiteUrl === WEBAPP_RUNTIME_BUILD_PLACEHOLDERS.websiteUrl) {
-    errors.push(`${WEBAPP_RUNTIME_ENV.websiteUrl} is still the Docker build placeholder`);
-  }
-
-  if (LOCALHOST_OR_LOOPBACK.test(config.webappUrl)) {
-    errors.push(`${WEBAPP_RUNTIME_ENV.webappUrl} must not point at localhost in production`);
-  }
-
-  if (errors.length > 0) {
-    const details = errors.map((message) => `- ${message}`).join("\n");
-    throw new Error(`Invalid webapp runtime config:\n${details}`);
-  }
 }
 
 /**
@@ -103,22 +72,16 @@ export function buildWebappRuntimeConfigFromEnv(
   return webappRuntimeConfigSchema.parse(config);
 }
 
-/**
- * Fail fast on boot when production container env is missing or still uses build placeholders, or
- * when a secret is too short.
- */
+/** Fails with one list of every missing, unsafe or placeholder setting. */
 export function validateWebappRuntimeConfigAtStartup(): WebappRuntimeConfig {
-  const config = buildWebappRuntimeConfigFromEnv(NO_FEATURES_AT_STARTUP);
-
-  if (process.env["NODE_ENV"] === "production") {
-    assertProductionRuntimeConfig(config);
-  }
-
-  for (const name of WEBAPP_SECRET_ENV) {
-    assertSecretLength(name, runtimeEnv(name));
-  }
-
-  return config;
+  assertNoEnvProblems(
+    findEnvProblems({
+      env: process.env,
+      environment: process.env["NODE_ENV"] ?? "development",
+      target: "webapp",
+    }),
+  );
+  return buildWebappRuntimeConfigFromEnv(NO_FEATURES_AT_STARTUP);
 }
 
 /** Canonical public origin for redirects (uses BONDERY_PUBLIC_WEBAPP_URL, not request host). */
