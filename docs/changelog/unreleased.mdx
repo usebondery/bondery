@@ -22,6 +22,10 @@ last_updated: 2026-12-27
 - Contributors: Biome rejects a regular expression that matches HTML tags. Parse the document with Cheerio. The rule covers the repository, not only `scripts/check`.
 - Contributors: pnpm rejects a package version that has weaker proof of origin than earlier versions (`trustPolicy: no-downgrade`), which can mean a stolen publisher account. It also refuses a dependency that comes from a git repository or a tarball URL. If an install fails with `ERR_PNPM_TRUST_DOWNGRADE`, compare the publisher and the provenance on npm before you add an exception in `pnpm-workspace.yaml`.
 
+### ✨ Added
+
+- Webapp: one command list drives the palette, keyboard shortcuts, and header buttons. C, N, and F work on every page. A single-key shortcut does nothing while a dialog is open. Press ? for the shortcut list.
+
 ### 🔄 Changed
 
 - Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
