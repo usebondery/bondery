@@ -7,13 +7,21 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { messageResponseSchema } from "@bondery/schemas";
-import { callTool, deleteConfirmResponses, tamperMcpRequestState } from "./mcp-test-harness.js";
+import { cimdTestClientId } from "./cimd-test-client.js";
 import type { ToolSuite } from "./mcp-tool-suite.js";
 
 const { closeToolSuite, createToolSuite, prisma } = await import("./mcp-tool-suite.js");
-const { mcpCallResult, mcpStructuredContent } = await import("./mcp-test-harness.js");
+// Dynamic, because the harness loads the auth module and that needs the environment that
+// `mcp-tool-suite.js` sets.
+const {
+  callTool,
+  deleteConfirmResponses,
+  mcpCallResult,
+  mcpStructuredContent,
+  tamperMcpRequestState,
+} = await import("./mcp-test-harness.js");
 
-const MCP_CLIENT_ID = "mcp-delete-client";
+const MCP_CLIENT_ID = cimdTestClientId("mcp-delete");
 const MCP_CLIENT_IDS = [MCP_CLIENT_ID];
 
 describe("mCP delete confirmation", () => {

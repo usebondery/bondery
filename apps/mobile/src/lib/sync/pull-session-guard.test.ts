@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { detachPromise } from "@bondery/helpers/async";
 import { PullSessionGuard } from "./pull-session-guard.ts";
 
 describe("pull session guard", () => {
@@ -48,13 +47,12 @@ describe("pull session guard", () => {
     const guard = new PullSessionGuard();
     const priorGeneration = guard.activate();
     let ran = false;
+    let queued: Promise<void> | null | undefined;
 
     queueMicrotask(() => {
-      detachPromise(
-        guard.runIfCurrent(priorGeneration, async () => {
-          ran = true;
-        }),
-      );
+      queued = guard.runIfCurrent(priorGeneration, async () => {
+        ran = true;
+      });
     });
 
     await guard.deactivateAndWait();
@@ -62,6 +60,7 @@ describe("pull session guard", () => {
     await Promise.resolve();
 
     assert.notEqual(nextGeneration, priorGeneration);
+    assert.equal(queued, null);
     assert.equal(ran, false);
   });
 

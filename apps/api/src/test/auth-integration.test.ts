@@ -1,14 +1,14 @@
 /**
  * Real-Postgres OAuth 2.1/PKCE protocol + tenant-isolation gate.
  *
- * Unlike the rest of `test:api` (which never touches a live database), this suite requires
- * `DATABASE_URL` to point at a clean, migrated Postgres — the `oauthProvider` plugin seeds its
- * resource row at boot, and the whole authorization-code + refresh flow is exercised through
- * real Fastify injection against real Prisma-backed storage. Run via `pnpm run test:auth -w api`
- * (see package.json), never as part of the DB-less `test:api`.
+ * This suite requires `DATABASE_URL` to point at a clean, migrated Postgres. The `oauthProvider`
+ * plugin seeds its resource row at boot, and the whole authorization-code + refresh flow is
+ * exercised through real Fastify injection against real Prisma-backed storage. Run via
+ * `pnpm run test:auth -w api` (see package.json). It runs one file at a time, because suites change
+ * shared OAuth clients.
  *
  * Requires the schema to already be migrated (`prisma migrate deploy`) — this suite does not run
- * migrations itself. Run locally after `pnpm run release-migrate` (not wired in CI).
+ * migrations itself. Run locally after `pnpm run release-migrate`. CI runs it in `api-tests`.
  *
  * MCP-audience tokens, client registration, and discovery metadata live in
  * `auth-mcp-protocol-integration.test.ts`.
