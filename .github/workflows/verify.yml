@@ -275,6 +275,10 @@ jobs:
       - name: Webapp runtime config tests
         run: pnpm run test:webapp:runtime-config
 
+      # The webapp command registry: palette, hotkeys, overlay guard, and page context.
+      - name: Command registry tests
+        run: pnpm run test:webapp:commands
+
       # The importers read the sample corpus and the API import code. These run on every pull
       # request because a parser regression silently drops contacts, which no type check catches.
       - name: Importer tests
