@@ -122,6 +122,7 @@ export {
   type ModalTitleProps,
 } from "#Modal/index.js";
 export {
+  ACTION_NOTIFICATION_AUTO_CLOSE_MS,
   BONDERY_NOTIFICATIONS_PROPS,
   type ErrorNotificationTemplateProps,
   errorNotificationTemplate,

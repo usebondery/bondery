@@ -1,5 +1,5 @@
-import { Button, Stack, Text } from "@mantine/core";
 import type { ReactElement } from "react";
+import { closeOwningNotification } from "#Notifications/closeOwningNotification.js";
 
 /**
  * A single follow-up action offered inside a notification.
@@ -14,31 +14,40 @@ interface NotificationActionProps {
 
 interface NotificationMessageProps {
   action?: NotificationActionProps;
-  description: string;
+  description?: string;
 }
 
 /**
- * Notification body: the description, with the action below it when present.
- *
- * Returns the bare description string when there is no action, so a
- * notification without an action keeps the default Mantine body unchanged.
+ * Notification body: an optional second fact, with the action at the inline
+ * end when present. `display: contents` on the wrapper lets the title, the
+ * fact, and the action share one grid on the Mantine body.
  */
 function NotificationMessage({
   action,
   description,
-}: NotificationMessageProps): ReactElement | string {
-  if (!action) {
-    return description;
+}: NotificationMessageProps): ReactElement | null {
+  if (!description && !action) {
+    return null;
   }
 
   return (
-    <Stack align="flex-start" gap={6}>
-      <Text size="sm">{description}</Text>
-      <Button onClick={action.onClick} size="compact-sm" variant="light">
-        {action.label}
-      </Button>
-    </Stack>
+    <div className="notificationMessage">
+      {description ? <div className="notificationMessageCopy">{description}</div> : null}
+      {action ? (
+        <button
+          className="notificationAction"
+          onClick={(event) => {
+            action.onClick();
+            closeOwningNotification(event.currentTarget);
+          }}
+          type="button"
+        >
+          {action.label}
+        </button>
+      ) : null}
+    </div>
   );
 }
 
+export type { NotificationActionProps, NotificationMessageProps };
 export { NotificationMessage };

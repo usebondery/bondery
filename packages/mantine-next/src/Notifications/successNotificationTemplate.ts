@@ -2,23 +2,58 @@ import { IconCheck } from "@tabler/icons-react";
 import { createElement, type ReactNode } from "react";
 import {
   buildNotificationPayload,
+  type NotificationAction,
   type NotificationPayload,
-  type NotificationTemplateProps,
 } from "#Notifications/buildNotificationPayload.js";
 
-export type { NotificationAction } from "#Notifications/buildNotificationPayload.js";
-
-export interface SuccessNotificationTemplateProps extends NotificationTemplateProps {
+interface SuccessNotificationSharedProps {
+  description?: string;
   icon?: ReactNode;
+  radius?: string | number;
+  title: string;
 }
+
+/**
+ * Question 3: Is the result somewhere else? The user stays here, so the
+ * notification must offer a way to the result.
+ */
+interface SuccessNotificationElsewhereProps extends SuccessNotificationSharedProps {
+  action: NotificationAction;
+  reason: "elsewhere";
+}
+
+/**
+ * Question 4: Is the result invisible? Clipboard, email sent, and similar.
+ * Prefer feedback on the control when the control can show it.
+ */
+interface SuccessNotificationInvisibleProps extends SuccessNotificationSharedProps {
+  action?: never;
+  reason: "invisible";
+}
+
+/**
+ * Question 5: Did it take long enough to look away? Replace a loading
+ * notification with `notifications.update`. Hide the loading notification
+ * when the result needs no toast.
+ */
+interface SuccessNotificationLongRunningProps extends SuccessNotificationSharedProps {
+  action?: NotificationAction;
+  reason: "long-running";
+}
+
+export type SuccessNotificationTemplateProps =
+  | SuccessNotificationElsewhereProps
+  | SuccessNotificationInvisibleProps
+  | SuccessNotificationLongRunningProps;
+
 /**
  * Builds a consistent success notification payload.
  *
- * Copywriting guidance:
- * - `title` should be short (2-5 words), positive, and outcome-focused (for example: "Event deleted").
- * - `description` should be one clear sentence explaining what happened and, if useful, what the user can do next.
- * - Avoid technical jargon and error codes; write in plain language that confirms user intent.
- * - Pass `action` when the result is not visible on screen, so the user can open it.
+ * `reason` chooses the framework class. It is not passed to Mantine. Without a
+ * reason the call does not compile. Undo is not a reason: it is not available
+ * yet (Plane MAIN-436).
+ *
+ * Copy: the title is the message. `description` is only a second useful fact.
  */
 export function successNotificationTemplate({
   action,

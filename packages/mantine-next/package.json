@@ -904,6 +904,14 @@
       "node": "./dist/Notifications/buildNotificationPayload.js",
       "types": "./src/Notifications/buildNotificationPayload.tsx"
     },
+    "./Notifications/closeOwningNotification": {
+      "@bondery/source": "./src/Notifications/closeOwningNotification.ts",
+      "development": "./src/Notifications/closeOwningNotification.ts",
+      "default": "./dist/Notifications/closeOwningNotification.js",
+      "import": "./dist/Notifications/closeOwningNotification.js",
+      "node": "./dist/Notifications/closeOwningNotification.js",
+      "types": "./src/Notifications/closeOwningNotification.ts"
+    },
     "./Notifications/errorNotificationTemplate": {
       "@bondery/source": "./src/Notifications/errorNotificationTemplate.ts",
       "development": "./src/Notifications/errorNotificationTemplate.ts",
@@ -927,6 +935,14 @@
       "import": "./dist/Notifications/loadingNotificationTemplate.js",
       "node": "./dist/Notifications/loadingNotificationTemplate.js",
       "types": "./src/Notifications/loadingNotificationTemplate.ts"
+    },
+    "./Notifications/notificationMessage.test": {
+      "@bondery/source": "./src/Notifications/notificationMessage.test.ts",
+      "development": "./src/Notifications/notificationMessage.test.ts",
+      "default": "./dist/Notifications/notificationMessage.test.js",
+      "import": "./dist/Notifications/notificationMessage.test.js",
+      "node": "./dist/Notifications/notificationMessage.test.js",
+      "types": "./src/Notifications/notificationMessage.test.ts"
     },
     "./Notifications/notificationTemplates.test": {
       "@bondery/source": "./src/Notifications/notificationTemplates.test.ts",
