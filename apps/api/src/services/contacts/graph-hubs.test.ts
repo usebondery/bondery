@@ -85,7 +85,7 @@ describe("buildHubBuckets", () => {
         work("a", null, "Acme, Inc."),
         work("b", null, "The Acme LLC"),
         work("c", null, "Inc."),
-        work("d", null, "..."),
+        work("d", null, "…"),
       ],
       [],
     );

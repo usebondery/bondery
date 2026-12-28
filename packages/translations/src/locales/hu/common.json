@@ -241,18 +241,18 @@
     "unknown": "Valami hiba történt."
   },
   "feedback": {
-    "adding": "Hozzáadás...",
+    "adding": "Hozzáadás…",
     "closeToast": "Értesítés bezárása",
-    "creating": "Létrehozás...",
-    "deleting": "Törlés...",
-    "duplicating": "Másolás...",
+    "creating": "Létrehozás…",
+    "deleting": "Törlés…",
+    "duplicating": "Másolás…",
     "errorTitle": "Hiba",
     "mobileRuntimeError": "A mobilalkalmazás futásidejű hibája",
     "noResults": "Nincs találat",
-    "removing": "Eltávolítás...",
+    "removing": "Eltávolítás…",
     "savedTitle": "Mentve",
-    "saving": "Mentés...",
-    "sending": "Küldés...",
+    "saving": "Mentés…",
+    "sending": "Küldés…",
     "successTitle": "Siker",
     "unknownError": "Ismeretlen hiba"
   }

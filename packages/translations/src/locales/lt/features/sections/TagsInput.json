@@ -12,10 +12,10 @@
   "CreateTagTitle": "Sukurti naują žymą?",
   "Label": "Žymos",
   "NoTagsFound": "Žymų nerasta",
-  "Placeholder": "Pridėti žymų...",
+  "Placeholder": "Pridėti žymų…",
   "RemoveError": "Nepavyko pašalinti žymos",
   "RemoveTagTooltip": "Pašalinti žymą",
-  "SearchPlaceholder": "Ieškoti ar sukurti žymą...",
+  "SearchPlaceholder": "Ieškoti ar sukurti žymą…",
   "TagAlreadyAddedMessage": "Žyma „{name}“ jau pridėta prie šio kontakto.",
   "TagAlreadyAddedTitle": "Žyma jau pridėta",
   "TagAlreadyAppliedTooltip": "Žyma jau pritaikyta"

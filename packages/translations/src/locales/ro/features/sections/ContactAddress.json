@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Locația a fost actualizată",
   "LocationUpdateSuccessTitle": "Succes",
   "LookupLabel": "Căutare adresă",
-  "LookupPlaceholder": "Caută adresă, oraș, regiune sau țară",
+  "LookupPlaceholder": "Caută adresă, oraș, regiune sau țară…",
   "MapEmptyState": "Ca să vezi o hartă, adaugă mai întâi o adresă",
   "MaxAddressesReached": "Maximum 5 adrese permise",
   "NoAddresses": "Nicio adresă adăugată",

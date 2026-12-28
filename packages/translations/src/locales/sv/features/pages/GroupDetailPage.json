@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Ingen matchande kontakt hittades.",
   "RemoveContact": {
     "ErrorDescription": "Kunde inte ta bort kontakten från gruppen. Försök igen.",
-    "LoadingDescription": "Uppdaterar gruppmedlemmar...",
+    "LoadingDescription": "Uppdaterar gruppmedlemmar…",
     "LoadingTitle": "Tar bort kontakt",
     "SuccessDescription": "Kontakten togs bort från gruppen"
   },
   "RemoveContacts": {
     "ErrorDescription": "Kunde inte ta bort kontakter från gruppen. Försök igen.",
-    "LoadingDescription": "Uppdaterar gruppmedlemmar...",
+    "LoadingDescription": "Uppdaterar gruppmedlemmar…",
     "LoadingTitle": "Tar bort kontakter",
     "SuccessDescription": "{count} kontakt(er) borttagna från gruppen"
   },

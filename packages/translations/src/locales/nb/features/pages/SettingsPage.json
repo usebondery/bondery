@@ -411,7 +411,7 @@
       "HaveCsvFile": "Jeg har CSV-filen",
       "ImportAction": "Importer",
       "ImportingProgress": "{current} av {total} behandlede kontakter",
-      "ImportingTitle": "Importerer kontakter...",
+      "ImportingTitle": "Importerer kontakter…",
       "ImportSuccess": "Importert: {imported}, hoppet over: {skipped}",
       "InstructionStep1": "Åpne adresseboken i Thunderbird.",
       "InstructionStep2": "Velg adresseboken i sidepanelet.",

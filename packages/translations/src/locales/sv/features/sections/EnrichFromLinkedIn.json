@@ -18,7 +18,7 @@
   "ExtensionRequiredMessage": "Bondery Chrome-tillägget krävs för att berika från LinkedIn. Installera från Chrome Web Store för att fortsätta.",
   "ExtensionRequiredTitle": "Tillägg krävs",
   "InstallExtension": "Installera tillägg",
-  "MenuLabel": "Berika från LinkedIn...",
+  "MenuLabel": "Berika från LinkedIn…",
   "NoLinkedInHandle": "Inget LinkedIn-användarnamn för kontakten. Lägg till LinkedIn-profil först.",
   "NotAuthenticatedMessage": "Öppna Bondery Chrome-tillägget och logga in först, försök sedan igen.",
   "NotAuthenticatedTitle": "Inloggning i tillägget krävs",

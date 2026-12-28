@@ -25,7 +25,7 @@
   "OpenPerson": "Otevřít osobu",
   "SchoolSwatch": "Škola",
   "SearchLabel": "Hledat",
-  "SearchPlaceholder": "Hledat podle jména...",
+  "SearchPlaceholder": "Hledat podle jména…",
   "Sentence": "<source>{source}</source> je {type} osoby <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> a <target>{target}</target> jsou spojeni.",
   "Title": "Graf",

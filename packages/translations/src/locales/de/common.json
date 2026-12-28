@@ -241,18 +241,18 @@
     "unknown": "Etwas ist schiefgelaufen."
   },
   "feedback": {
-    "adding": "Wird hinzugefügt...",
+    "adding": "Wird hinzugefügt…",
     "closeToast": "Benachrichtigung schließen",
-    "creating": "Wird erstellt...",
-    "deleting": "Wird gelöscht...",
-    "duplicating": "Wird dupliziert...",
+    "creating": "Wird erstellt…",
+    "deleting": "Wird gelöscht…",
+    "duplicating": "Wird dupliziert…",
     "errorTitle": "Fehler",
     "mobileRuntimeError": "Laufzeitfehler der mobilen App",
     "noResults": "Keine Ergebnisse",
-    "removing": "Wird entfernt...",
+    "removing": "Wird entfernt…",
     "savedTitle": "Gespeichert",
-    "saving": "Wird gespeichert...",
-    "sending": "Wird gesendet...",
+    "saving": "Wird gespeichert…",
+    "sending": "Wird gesendet…",
     "successTitle": "Erfolg",
     "unknownError": "Unbekannter Fehler"
   }

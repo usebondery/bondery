@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Geen zo'n contact gevonden.",
   "RemoveContact": {
     "ErrorDescription": "Kan contact niet uit groep verwijderen. Probeer het opnieuw.",
-    "LoadingDescription": "Groepsleden bijwerken...",
+    "LoadingDescription": "Groepsleden bijwerken…",
     "LoadingTitle": "Contact verwijderen",
     "SuccessDescription": "Contact uit groep verwijderd"
   },
   "RemoveContacts": {
     "ErrorDescription": "Kan contacten niet uit groep verwijderen. Probeer het opnieuw.",
-    "LoadingDescription": "Groepsleden bijwerken...",
+    "LoadingDescription": "Groepsleden bijwerken…",
     "LoadingTitle": "Contacten verwijderen",
     "SuccessDescription": "{count} contact(en) uit groep verwijderd"
   },

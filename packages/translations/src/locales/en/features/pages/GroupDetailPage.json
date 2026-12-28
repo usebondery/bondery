@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "No such contact found.",
   "RemoveContact": {
     "ErrorDescription": "Could not remove contact from group. Please try again.",
-    "LoadingDescription": "Updating group members...",
+    "LoadingDescription": "Updating group members…",
     "LoadingTitle": "Removing contact",
     "SuccessDescription": "Contact removed from group successfully"
   },
   "RemoveContacts": {
     "ErrorDescription": "Could not remove contacts from group. Please try again.",
-    "LoadingDescription": "Updating group members...",
+    "LoadingDescription": "Updating group members…",
     "LoadingTitle": "Removing contacts",
     "SuccessDescription": "{count} contact(s) removed from group successfully"
   },

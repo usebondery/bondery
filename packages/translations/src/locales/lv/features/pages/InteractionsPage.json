@@ -6,7 +6,7 @@
   "ActivityUpdated": "Mijiedarbība ir veiksmīgi atjaunināta",
   "ActivityUpdateFailed": "Neizdevās atjaunināt mijiedarbību",
   "AddActivity": "Žurnāla mijiedarbība",
-  "AddParticipantsPlaceholder": "Pievienot dalībniekus...",
+  "AddParticipantsPlaceholder": "Pievienot dalībniekus…",
   "AlreadySelected": "jau izvēlēts",
   "Attendees": "Klātesošie",
   "Cancel": "Atcelt",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Vai tiešām vēlies dzēst šo mijiedarbību? Šo darbību nevar atsaukt.",
   "DeleteConfirmTitle": "Vai dzēst mijiedarbību?",
   "DeleteFailed": "Neizdevās izdzēst mijiedarbību",
-  "DescriptionPlaceholder": "Jebkura būtiska informācija par mijiedarbību. Tas var būt kaut kas līdzīgs tam, par ko runājāt, svarīgi mirkļi, URL uz fotoalbumiem...",
+  "DescriptionPlaceholder": "Jebkura būtiska informācija par mijiedarbību. Tas var būt kaut kas līdzīgs tam, par ko runājāt, svarīgi mirkļi, URL uz fotoalbumiem…",
   "DuplicateAction": "Dublikāts",
   "DuplicateFailed": "Neizdevās dublēt mijiedarbību",
   "DuplicateInteraction": {
-    "LoadingDescription": "Notiek mijiedarbības dublēšana..."
+    "LoadingDescription": "Notiek mijiedarbības dublēšana…"
   },
   "EditAction": "Rediģēt",
   "EndDateLabel": "Beigu datums",
@@ -71,7 +71,7 @@
   "ResetFilters": "Atiestatīt",
   "SaveChanges": "Saglabāt izmaiņas",
   "SearchingLabel": "Notiek meklēšana…",
-  "SearchPlaceholder": "Meklēšanas mijiedarbības",
+  "SearchPlaceholder": "Meklēšanas mijiedarbības…",
   "StartDateLabel": "Sākuma datums",
   "SuccessTitle": "Panākumi",
   "TableColumnActions": "Darbības",

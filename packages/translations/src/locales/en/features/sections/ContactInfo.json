@@ -25,7 +25,7 @@
   "PhoneNumbers": "Phones",
   "PhonePlaceholder": "Phone number",
   "PhonePrefixAccessibilityLabel": "Country code",
-  "PhonePrefixSearchPlaceholder": "Search country or code",
+  "PhonePrefixSearchPlaceholder": "Search country or code…",
   "PhonesUpdated": "Phone numbers updated successfully",
   "PhonesUpdateError": "Failed to update phone numbers",
   "Preferred": "Preferred",

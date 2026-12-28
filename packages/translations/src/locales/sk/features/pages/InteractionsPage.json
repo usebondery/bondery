@@ -6,7 +6,7 @@
   "ActivityUpdated": "Interakcia bola úspešne aktualizovaná",
   "ActivityUpdateFailed": "Nepodarilo sa aktualizovať interakciu",
   "AddActivity": "Pridať novou interakciu",
-  "AddParticipantsPlaceholder": "Pridať účastníky...",
+  "AddParticipantsPlaceholder": "Pridať účastníky…",
   "AlreadySelected": "už vybráno",
   "Attendees": "Účastníci",
   "Cancel": "Zrušiť",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Naozaj chcete túto interakciu zmazať? Túto akciu nemožno vrátiť späť.",
   "DeleteConfirmTitle": "Zmazať interakciu?",
   "DeleteFailed": "Interakciu sa nepodarilo zmazať",
-  "DescriptionPlaceholder": "Dôležité informácie, napríklad o čom ste hovorili, dôležité momenty, URL na fotoalbumy...",
+  "DescriptionPlaceholder": "Dôležité informácie, napríklad o čom ste hovorili, dôležité momenty, URL na fotoalbumy…",
   "DuplicateAction": "Duplikovať",
   "DuplicateFailed": "Interakciu sa nepodarilo duplikovať",
   "DuplicateInteraction": {
-    "LoadingDescription": "Duplikovanie interakcie..."
+    "LoadingDescription": "Duplikovanie interakcie…"
   },
   "EditAction": "Upraviť",
   "EndDateLabel": "Koncové dátum",
@@ -71,7 +71,7 @@
   "ResetFilters": "Resetovat",
   "SaveChanges": "Uložiť zmeny",
   "SearchingLabel": "Hľadanie…",
-  "SearchPlaceholder": "Hľadať interakcie",
+  "SearchPlaceholder": "Hľadať interakcie…",
   "StartDateLabel": "Počáteční dátum",
   "SuccessTitle": "Úspech",
   "TableColumnActions": "Akcia",

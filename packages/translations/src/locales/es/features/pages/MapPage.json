@@ -1,5 +1,5 @@
 {
-  "AddressSearchPlaceholder": "Buscar por nombre o dirección...",
+  "AddressSearchPlaceholder": "Buscar por nombre o dirección…",
   "Back": "Atrás",
   "Empty": "Aún no hay contactos con coordenadas. Añade una dirección o ubicación para empezar.",
   "MyLocation": "Mi ubicación",
@@ -19,7 +19,7 @@
   "PinColumnType": "Tipo",
   "RefreshingPins": "Actualizando marcadores del mapa",
   "SearchLabel": "Buscar un lugar",
-  "SearchPlaceholder": "Buscar un lugar...",
+  "SearchPlaceholder": "Buscar un lugar…",
   "Subtitle": "Mira dónde están tus contactos en el mapa.",
   "Title": "Mapa",
   "ViewAddresses": "Direcciones",

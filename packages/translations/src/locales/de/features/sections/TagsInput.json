@@ -12,10 +12,10 @@
   "CreateTagTitle": "Neuen Tag erstellen?",
   "Label": "Tags",
   "NoTagsFound": "Keine Tags gefunden",
-  "Placeholder": "Tags hinzufügen...",
+  "Placeholder": "Tags hinzufügen…",
   "RemoveError": "Tag konnte nicht entfernt werden",
   "RemoveTagTooltip": "Tag entfernen",
-  "SearchPlaceholder": "Tag suchen oder erstellen...",
+  "SearchPlaceholder": "Tag suchen oder erstellen…",
   "TagAlreadyAddedMessage": "Der Tag \"{name}\" wurde diesem Kontakt bereits hinzugefügt.",
   "TagAlreadyAddedTitle": "Tag bereits hinzugefügt",
   "TagAlreadyAppliedTooltip": "Tag bereits zugewiesen"

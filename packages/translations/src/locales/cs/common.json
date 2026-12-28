@@ -241,18 +241,18 @@
     "unknown": "Něco se pokazilo."
   },
   "feedback": {
-    "adding": "Přidávání...",
+    "adding": "Přidávání…",
     "closeToast": "Zavřít oznámení",
-    "creating": "Vytváření...",
-    "deleting": "Mazání...",
-    "duplicating": "Duplikování...",
+    "creating": "Vytváření…",
+    "deleting": "Mazání…",
+    "duplicating": "Duplikování…",
     "errorTitle": "Chyba",
     "mobileRuntimeError": "Chyba běhu mobilní aplikace",
     "noResults": "Žádné výsledky",
-    "removing": "Odebírání...",
+    "removing": "Odebírání…",
     "savedTitle": "Saved",
-    "saving": "Ukládání...",
-    "sending": "Odesílání...",
+    "saving": "Ukládání…",
+    "sending": "Odesílání…",
     "successTitle": "Úspěch",
     "unknownError": "Neznámá chyba"
   }

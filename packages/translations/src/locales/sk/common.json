@@ -241,18 +241,18 @@
     "unknown": "Niečo sa pokazilo."
   },
   "feedback": {
-    "adding": "Pridávanie...",
+    "adding": "Pridávanie…",
     "closeToast": "Zavrieť upozornenie",
-    "creating": "Vytváranie...",
-    "deleting": "Mazanie...",
-    "duplicating": "Duplikovanie...",
+    "creating": "Vytváranie…",
+    "deleting": "Mazanie…",
+    "duplicating": "Duplikovanie…",
     "errorTitle": "Chyba",
     "mobileRuntimeError": "Chyba behu mobilnej aplikácie",
     "noResults": "Žiadne výsledky",
-    "removing": "Odoberanie...",
+    "removing": "Odoberanie…",
     "savedTitle": "Uložené",
-    "saving": "Ukladanie...",
-    "sending": "Odosielanie...",
+    "saving": "Ukladanie…",
+    "sending": "Odosielanie…",
     "successTitle": "Úspech",
     "unknownError": "Neznáma chyba"
   }

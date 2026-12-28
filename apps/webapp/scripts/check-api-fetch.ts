@@ -116,7 +116,7 @@ function checkFile(absPath: string): Violation[] {
 
   if (FETCH_API_ROUTES.test(content)) {
     violations.push({
-      detail: "Use clientApiFetch/clientApiJson instead of raw fetch(API_ROUTES...)",
+      detail: "Use clientApiFetch/clientApiJson instead of raw fetch(API_ROUTES…)",
       file: rel,
       rule: "no-raw-fetch-api-routes",
     });
@@ -124,7 +124,7 @@ function checkFile(absPath: string): Violation[] {
 
   if (FETCH_API_ROUTES_2.test(content)) {
     violations.push({
-      detail: "Use clientApiFetch/clientApiJson instead of raw fetch(API_ROUTES...)",
+      detail: "Use clientApiFetch/clientApiJson instead of raw fetch(API_ROUTES…)",
       file: rel,
       rule: "no-raw-fetch-api-routes",
     });

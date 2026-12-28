@@ -1,5 +1,5 @@
 {
-  "ActionLabelMenu": "Dela...",
+  "ActionLabelMenu": "Dela…",
   "AvatarDescription": "Avatar for {name}",
   "AvatarRequiredTooltip": "Avataren gör kontakten mer personlig og minnesverd for mottagaren.",
   "CancelButton": "Annuller",
@@ -26,7 +26,7 @@
   "InvalidEmailsError": "En eller flera e-postadresseer er ogiltiga.",
   "MaxRecipientsError": "Du kan dela med højest 10 mottagare.",
   "MessageLabel": "Meddelande (valfritt)",
-  "MessagePlaceholder": "Lägg till ett personligt besked till mottagaren...",
+  "MessagePlaceholder": "Lägg till ett personligt besked till mottagaren…",
   "ModalTitle": "Dela kontakt",
   "NoFieldsSelectedError": "Vælg minst ett felt att dela.",
   "NoRecipientsError": "Lägg till minst en mottagare for at sende.",

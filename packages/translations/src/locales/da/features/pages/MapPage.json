@@ -1,5 +1,5 @@
 {
-  "AddressSearchPlaceholder": "Sök på navn eller adresse...",
+  "AddressSearchPlaceholder": "Sök på navn eller adresse…",
   "Back": "Tilbage",
   "Empty": "Inga kontakter med koordinater end. Lägg till adresse eller plats for at komma igång.",
   "MyLocation": "Min plats",
@@ -19,7 +19,7 @@
   "PinColumnType": "Typ",
   "RefreshingPins": "Opdaterr kartnålar",
   "SearchLabel": "Sök plats",
-  "SearchPlaceholder": "Sök plats...",
+  "SearchPlaceholder": "Sök plats…",
   "Subtitle": "Se var dina kontakter finns på kartan.",
   "Title": "Karta",
   "ViewAddresses": "Adresseer",

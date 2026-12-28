@@ -28,6 +28,7 @@ Translate strings with the DeepL API through `pnpm run i18n:translate`. Do not t
 ## Non-negotiables
 
 - English (`en`) is the source. Copy keys from `en`. Do not rename keys.
+- Use `…` (U+2026) for an ellipsis in catalog values. Do not write three ASCII full stops (`...`). Biome plugin `no-three-dot-ellipsis-json` enforces this.
 - One language per branch. Do not edit another locale's folder.
 - Register the code in `packages/schemas/locale/supported-locales.json` with `code`, `flag`, `intl`, and `nativeName`. `intl` is the BCP 47 tag. `pt` alone is not enough, because `Intl` treats bare `pt` as Brazilian Portuguese.
 - Add the same code to the Prisma enum `SupportedLocale` and ship a migration.

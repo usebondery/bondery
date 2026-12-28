@@ -12,10 +12,10 @@
   "CreateTagTitle": "Create new tag?",
   "Label": "Tags",
   "NoTagsFound": "No tags found",
-  "Placeholder": "Add tags...",
+  "Placeholder": "Add tags…",
   "RemoveError": "Failed to remove tag",
   "RemoveTagTooltip": "Remove tag",
-  "SearchPlaceholder": "Search or create a tag...",
+  "SearchPlaceholder": "Search or create a tag…",
   "TagAlreadyAddedMessage": "Tag \"{name}\" has already been added to this contact.",
   "TagAlreadyAddedTitle": "Tag already added",
   "TagAlreadyAppliedTooltip": "Tag already applied"

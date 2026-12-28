@@ -18,7 +18,7 @@
   "MembershipUpdated_other_other": "Medlemskalp opdatert for {count} personer i {groupCount} gruppeer",
   "NoGroupsMatch": "Inga gruppeer matchar din Søgning",
   "SearchLabel": "Sök gruppeer",
-  "SearchPlaceholder": "Sök på gruppenavn...",
+  "SearchPlaceholder": "Sök på gruppenavn…",
   "SkippedSuffix_one": " ({count} redan i gruppe)",
   "SkippedSuffix_other": " ({count} redan i gruppeer)",
   "Submit": "Redigera gruppeer",

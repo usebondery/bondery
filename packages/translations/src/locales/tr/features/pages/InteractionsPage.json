@@ -6,7 +6,7 @@
   "ActivityUpdated": "Etkileşim güncellendi",
   "ActivityUpdateFailed": "Etkileşim güncellenemedi",
   "AddActivity": "Etkileşim kaydet",
-  "AddParticipantsPlaceholder": "Katılımcı ekle...",
+  "AddParticipantsPlaceholder": "Katılımcı ekle…",
   "AlreadySelected": "zaten seçili",
   "Attendees": "Katılımcılar",
   "Cancel": "İptal",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Bu etkileşimi silmek istediğine emin misin? Geri alınamaz.",
   "DeleteConfirmTitle": "Etkileşim silinsin mi?",
   "DeleteFailed": "Etkileşim silinemedi",
-  "DescriptionPlaceholder": "Etkileşimden önemli ayrıntılar — ne konuştunuz, öne çıkan anlar, fotoğraf albümü bağlantıları...",
+  "DescriptionPlaceholder": "Etkileşimden önemli ayrıntılar — ne konuştunuz, öne çıkan anlar, fotoğraf albümü bağlantıları…",
   "DuplicateAction": "Çoğalt",
   "DuplicateFailed": "Etkileşim çoğaltılamadı",
   "DuplicateInteraction": {
-    "LoadingDescription": "Etkileşim çoğaltılıyor..."
+    "LoadingDescription": "Etkileşim çoğaltılıyor…"
   },
   "EditAction": "Düzenle",
   "EndDateLabel": "Bitiş tarihi",
@@ -71,7 +71,7 @@
   "ResetFilters": "Sıfırla",
   "SaveChanges": "Değişiklikleri kaydet",
   "SearchingLabel": "Aranıyor…",
-  "SearchPlaceholder": "Etkileşim ara",
+  "SearchPlaceholder": "Etkileşim ara…",
   "StartDateLabel": "Başlangıç tarihi",
   "SuccessTitle": "Başarılı",
   "TableColumnActions": "İşlemler",

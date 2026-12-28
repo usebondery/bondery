@@ -65,7 +65,7 @@ export function resolveBetterAuthSecrets(
   const raw = env["BONDERY_PRIVATE_BETTER_AUTH_SECRETS"];
   if (!raw?.trim()) {
     throw new Error(
-      "Missing BONDERY_PRIVATE_BETTER_AUTH_SECRETS (format: version:secret[,version:secret...])",
+      "Missing BONDERY_PRIVATE_BETTER_AUTH_SECRETS (format: version:secret[,version:secret…])",
     );
   }
 

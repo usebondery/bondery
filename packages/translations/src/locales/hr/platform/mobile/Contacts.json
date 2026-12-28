@@ -3,7 +3,7 @@
   "AddToGroups": "Dodati u grupe",
   "AddToGroupsConfirm": "Dodati",
   "AddToGroupsFailed": "Dodavanje kontakata u grupe nije uspjelo. Pokušaj ponovno.",
-  "AddToGroupsSearchPlaceholder": "Traži grupe",
+  "AddToGroupsSearchPlaceholder": "Traži grupe…",
   "AddToGroupsSheetSubtitle": "Odabrano kontakata: {count}",
   "AddToGroupsSheetSubtitleSingular": "Odabran 1 kontakt",
   "AddToGroupsSheetTitle": "Dodati u grupe",

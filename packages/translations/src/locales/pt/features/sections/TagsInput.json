@@ -12,10 +12,10 @@
   "CreateTagTitle": "Criar nova etiqueta?",
   "Label": "Etiquetas",
   "NoTagsFound": "Nenhuma etiqueta encontrada",
-  "Placeholder": "Adicionar etiquetas...",
+  "Placeholder": "Adicionar etiquetas…",
   "RemoveError": "Não foi possível remover a etiqueta",
   "RemoveTagTooltip": "Remover etiqueta",
-  "SearchPlaceholder": "Pesquisar ou criar etiqueta...",
+  "SearchPlaceholder": "Pesquisar ou criar etiqueta…",
   "TagAlreadyAddedMessage": "A etiqueta «{name}» já foi adicionada a este contacto.",
   "TagAlreadyAddedTitle": "Etiqueta já adicionada",
   "TagAlreadyAppliedTooltip": "Etiqueta já aplicada"

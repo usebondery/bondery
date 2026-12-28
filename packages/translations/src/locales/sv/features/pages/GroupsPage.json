@@ -1,7 +1,7 @@
 {
   "AddGroupModal": {
     "AddContactsFailed": "Kunde inte lägga till kontakter i gruppen",
-    "AddContactsPlaceholder": "Lägg till kontakter...",
+    "AddContactsPlaceholder": "Lägg till kontakter…",
     "AddPeople": "Lägg till personer",
     "Cancel": "Avbryt",
     "ColorInput": "Färg",
@@ -31,7 +31,7 @@
     "Action_one": "Lägg till 1 kontakt",
     "Action_other": "Lägg till {count} kontakter",
     "ActionDefault": "Lägg till kontakter",
-    "AddContactsPlaceholder": "Lägg till kontakter...",
+    "AddContactsPlaceholder": "Lägg till kontakter…",
     "AddError": "Kunde inte lägga till kontakter",
     "AddingDescription": "Vänta medan vi lägger till kontakter i gruppen",
     "AddingTitle": "Lägger till kontakter…",

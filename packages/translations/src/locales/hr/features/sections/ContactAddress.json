@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Lokacija je uspješno ažurirana",
   "LocationUpdateSuccessTitle": "Uspjeh",
   "LookupLabel": "Pretraga adrese",
-  "LookupPlaceholder": "Traži adresu, grad, regiju ili državu",
+  "LookupPlaceholder": "Traži adresu, grad, regiju ili državu…",
   "MapEmptyState": "Za kartu prvo dodaj adresu",
   "MaxAddressesReached": "Dopušteno je najviše 5 adresa",
   "NoAddresses": "Nema dodanih adresa",

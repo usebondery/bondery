@@ -25,7 +25,7 @@
   "PhoneNumbers": "Τηλέφωνα",
   "PhonePlaceholder": "Αριθμός τηλεφώνου",
   "PhonePrefixAccessibilityLabel": "Κωδικός χώρας",
-  "PhonePrefixSearchPlaceholder": "Αναζήτηση χώρας ή κωδικού",
+  "PhonePrefixSearchPlaceholder": "Αναζήτηση χώρας ή κωδικού…",
   "PhonesUpdated": "Οι αριθμοί τηλεφώνου ενημερώθηκαν",
   "PhonesUpdateError": "Δεν ενημερώθηκαν οι αριθμοί τηλεφώνου",
   "Preferred": "Προτιμώμενο",

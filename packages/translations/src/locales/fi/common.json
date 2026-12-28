@@ -241,18 +241,18 @@
     "unknown": "Jotain meni pieleen."
   },
   "feedback": {
-    "adding": "Lisätään...",
+    "adding": "Lisätään…",
     "closeToast": "Sulje ilmoitus",
-    "creating": "Luodaan...",
-    "deleting": "Poistetaan...",
-    "duplicating": "Kopioidaan...",
+    "creating": "Luodaan…",
+    "deleting": "Poistetaan…",
+    "duplicating": "Kopioidaan…",
     "errorTitle": "Virhe",
     "mobileRuntimeError": "Mobiilisovelluksen ajonaikainen virhe",
     "noResults": "Ei tuloksia",
-    "removing": "Poistetaan...",
+    "removing": "Poistetaan…",
     "savedTitle": "Tallennettu",
-    "saving": "Tallennetaan...",
-    "sending": "Lähetetään...",
+    "saving": "Tallennetaan…",
+    "sending": "Lähetetään…",
     "successTitle": "Onnistui",
     "unknownError": "Tuntematon virhe"
   }

@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "A hely frissítése sikerült",
   "LocationUpdateSuccessTitle": "Siker",
   "LookupLabel": "Címkeresés",
-  "LookupPlaceholder": "Cím, város, régió vagy ország keresése",
+  "LookupPlaceholder": "Cím, város, régió vagy ország keresése…",
   "MapEmptyState": "A térképhez előbb adj hozzá címet",
   "MaxAddressesReached": "Legfeljebb 5 cím adható meg",
   "NoAddresses": "Nincs hozzáadott cím",

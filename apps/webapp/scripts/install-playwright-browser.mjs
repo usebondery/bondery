@@ -31,7 +31,7 @@ function main() {
     execSync(command, { cwd: webappRoot, stdio: "inherit" });
   }
 
-  console.log("Downloading Playwright Chromium...");
+  console.log("Downloading Playwright Chromium…");
   run(`"${process.execPath}" "${resolvePlaywrightCli()}" install chromium`);
 
   const cacheRoot = join(homedir(), ".cache", "ms-playwright");

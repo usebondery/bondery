@@ -241,18 +241,18 @@
     "unknown": "Kaut kas nogāja greizi."
   },
   "feedback": {
-    "adding": "Notiek pievienošana...",
+    "adding": "Notiek pievienošana…",
     "closeToast": "Aizvērt paziņojumu",
-    "creating": "Notiek izveide...",
-    "deleting": "Notiek dzēšana...",
-    "duplicating": "Notiek dublēšana...",
+    "creating": "Notiek izveide…",
+    "deleting": "Notiek dzēšana…",
+    "duplicating": "Notiek dublēšana…",
     "errorTitle": "Kļūda",
     "mobileRuntimeError": "Mobilās lietotnes izpildes kļūda",
     "noResults": "Nav rezultātu",
-    "removing": "Notiek noņemšana...",
+    "removing": "Notiek noņemšana…",
     "savedTitle": "Saglabāts",
-    "saving": "Notiek saglabāšana...",
-    "sending": "Notiek sūtīšana...",
+    "saving": "Notiek saglabāšana…",
+    "sending": "Notiek sūtīšana…",
     "successTitle": "Panākumi",
     "unknownError": "Nezināma kļūda"
   }

@@ -25,7 +25,7 @@
   "PhoneNumbers": "Puhelin",
   "PhonePlaceholder": "Puhelinnumero",
   "PhonePrefixAccessibilityLabel": "Maatunnus",
-  "PhonePrefixSearchPlaceholder": "Hae maa tai suuntanumero",
+  "PhonePrefixSearchPlaceholder": "Hae maa tai suuntanumero…",
   "PhonesUpdated": "Puhelinnumerot päivitettiin",
   "PhonesUpdateError": "Puhelinnumeroiden päivitys epäonnistui",
   "Preferred": "Ensisijainen",

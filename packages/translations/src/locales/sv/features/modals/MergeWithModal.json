@@ -1,7 +1,7 @@
 {
   "ActionLabel": "Slå ihop med",
   "ActionLabelBulk": "Slå ihop personer",
-  "ActionLabelMenu": "Slå ihop med...",
+  "ActionLabelMenu": "Slå ihop med…",
   "Back": "Tillbaka",
   "Cancel": "Avbryt",
   "ConflictHint": "Vi hittade motsägande uppgifter. Välj vilket värde du vill behålla för varje fält.",
@@ -52,7 +52,7 @@
   "NoPeopleFound": "Inga personer hittades",
   "Processing": "Slår ihop kontakter…",
   "SearchingLabel": "Söker…",
-  "SearchPeople": "Sök personer...",
+  "SearchPeople": "Sök personer…",
   "SelectBothPeopleError": "Välj båda personerna innan du fortsätter.",
   "SelectLeftPerson": "Välj person",
   "SelectRightPerson": "Välj person",

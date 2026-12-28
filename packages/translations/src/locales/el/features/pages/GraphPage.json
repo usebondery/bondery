@@ -25,7 +25,7 @@
   "OpenPerson": "Άνοιγμα ατόμου",
   "SchoolSwatch": "Σχολή",
   "SearchLabel": "Αναζήτηση",
-  "SearchPlaceholder": "Αναζήτηση με όνομα...",
+  "SearchPlaceholder": "Αναζήτηση με όνομα…",
   "Sentence": "<source>{source}</source> είναι {type} του/της <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> και <target>{target}</target> συνδέονται.",
   "Title": "Γράφημα",

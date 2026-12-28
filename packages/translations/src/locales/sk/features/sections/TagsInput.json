@@ -12,10 +12,10 @@
   "CreateTagTitle": "Vytvoriť nový štítok?",
   "Label": "Štítky",
   "NoTagsFound": "Žiadne štítky nenájdené",
-  "Placeholder": "Pridať štítky...",
+  "Placeholder": "Pridať štítky…",
   "RemoveError": "Nepodarilo sa odobrať štítok",
   "RemoveTagTooltip": "Odobrať štítok",
-  "SearchPlaceholder": "Hľadať alebo vytvoriť štítok...",
+  "SearchPlaceholder": "Hľadať alebo vytvoriť štítok…",
   "TagAlreadyAddedMessage": "Štítok \"{name}\" již bol ke kontaktu pridán.",
   "TagAlreadyAddedTitle": "Štítok již pridán",
   "TagAlreadyAppliedTooltip": "Štítok je již prirazen"

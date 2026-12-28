@@ -1,5 +1,5 @@
 {
-  "AddressSearchPlaceholder": "Hledat podle jména nebo adresy...",
+  "AddressSearchPlaceholder": "Hledat podle jména nebo adresy…",
   "Back": "Zpět",
   "Empty": "Zatím nejsou žádné kontakty se souřadnicemi. Přidejte adresu nebo místo.",
   "MyLocation": "Moje poloha",
@@ -19,7 +19,7 @@
   "PinColumnType": "Typ",
   "RefreshingPins": "Obnovuji značky na mapě",
   "SearchLabel": "Hledat místo",
-  "SearchPlaceholder": "Hledat místo...",
+  "SearchPlaceholder": "Hledat místo…",
   "Subtitle": "Zobrazte všechny kontakty na jedné mapě s počátečním pohledem na Detroit.",
   "Title": "Mapa",
   "ViewAddresses": "Adresy",

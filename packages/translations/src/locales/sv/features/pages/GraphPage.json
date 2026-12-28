@@ -25,7 +25,7 @@
   "OpenPerson": "Öppna person",
   "SchoolSwatch": "Skola",
   "SearchLabel": "Sök",
-  "SearchPlaceholder": "Sök på namn...",
+  "SearchPlaceholder": "Sök på namn…",
   "Sentence": "<source>{source}</source> är {type} till <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> och <target>{target}</target> är kopplade.",
   "Title": "Graf",

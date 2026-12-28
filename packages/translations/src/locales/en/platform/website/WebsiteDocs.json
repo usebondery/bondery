@@ -113,7 +113,7 @@
     "Navigate": "Navigate",
     "NoResults": "No results for \"{query}\".",
     "Open": "Open",
-    "Placeholder": "Search docs"
+    "Placeholder": "Search docs…"
   },
   "Sidebar": {
     "PagesAria": "Documentation pages",

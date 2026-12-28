@@ -6,7 +6,7 @@
   "ActivityUpdated": "Interação atualizada",
   "ActivityUpdateFailed": "Não foi possível atualizar a interação",
   "AddActivity": "Registar interação",
-  "AddParticipantsPlaceholder": "Adicionar participantes...",
+  "AddParticipantsPlaceholder": "Adicionar participantes…",
   "AlreadySelected": "já selecionado",
   "Attendees": "Participantes",
   "Cancel": "Cancelar",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Tem a certeza de que quer eliminar esta interação? Esta ação não pode ser anulada.",
   "DeleteConfirmTitle": "Eliminar interação?",
   "DeleteFailed": "Não foi possível eliminar a interação",
-  "DescriptionPlaceholder": "Informação relevante sobre a interação — do que falaram, momentos importantes, URLs de álbuns de fotos...",
+  "DescriptionPlaceholder": "Informação relevante sobre a interação — do que falaram, momentos importantes, URLs de álbuns de fotos…",
   "DuplicateAction": "Duplicar",
   "DuplicateFailed": "Não foi possível duplicar a interação",
   "DuplicateInteraction": {
-    "LoadingDescription": "A duplicar interação..."
+    "LoadingDescription": "A duplicar interação…"
   },
   "EditAction": "Editar",
   "EndDateLabel": "Data de fim",
@@ -71,7 +71,7 @@
   "ResetFilters": "Repor",
   "SaveChanges": "Guardar alterações",
   "SearchingLabel": "A pesquisar…",
-  "SearchPlaceholder": "Pesquisar interações",
+  "SearchPlaceholder": "Pesquisar interações…",
   "StartDateLabel": "Data de início",
   "SuccessTitle": "Sucesso",
   "TableColumnActions": "Ações",
