@@ -1,13 +1,10 @@
 "use client";
 
-import { useHotkeys } from "@mantine/hooks";
 import { IconFileImport, IconUser, IconUserPlus } from "@tabler/icons-react";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { peopleSearchActions } from "@/components/shell/PeopleSearchSpotlight";
+import { useRunCommand } from "@/lib/commands";
 import { usePeoplePageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeSettings } from "@/lib/navigation/route/settings";
-import { HOTKEYS } from "@/lib/platform/config";
-import { openAddContactModal } from "../modals/openAddContactModal";
 
 /**
  * Client component for the People page header.
@@ -16,11 +13,7 @@ import { openAddContactModal } from "../modals/openAddContactModal";
  */
 export function PeopleHeaderClient() {
   const t = usePeoplePageTranslations();
-
-  useHotkeys([
-    [HOTKEYS.ADD_PERSON, () => openAddContactModal()],
-    [HOTKEYS.FIND_PERSON, () => peopleSearchActions.open()],
-  ]);
+  const run = useRunCommand();
 
   return (
     <PageHeader
@@ -30,8 +23,8 @@ export function PeopleHeaderClient() {
       primaryAction={{
         icon: IconUserPlus,
         label: t("AddPerson"),
-        onClick: () => openAddContactModal(),
-        shortcut: HOTKEYS.ADD_PERSON,
+        onClick: () => run("add-person"),
+        commandId: "add-person",
       }}
       secondaryAction={{
         href: routeSettings("data-management"),

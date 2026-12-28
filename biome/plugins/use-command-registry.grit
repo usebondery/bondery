@@ -1,0 +1,13 @@
+// In apps/webapp/src, `useHotkeys` may be imported only from the command
+// registry and from a short allow-list (shell Escape). Add a command in
+// `apps/webapp/src/lib/commands/` instead of binding a key on a page.
+
+language js
+
+`useHotkeys` as $name where {
+  $filename <: r"(?:.*\W)?apps\Wwebapp\Wsrc\W.*",
+  $filename <: not r"(?:.*\W)?apps\Wwebapp\Wsrc\Wlib\Wcommands\W.*",
+  $filename <: not r"(?:.*\W)?apps\Wwebapp\Wsrc\Wcomponents\Wshell\WAppShellWrapper\.tsx",
+  $name <: within `import { $imports } from "@mantine/hooks"`,
+  register_diagnostic(span=$name, message="Register a command in `apps/webapp/src/lib/commands/` instead of importing `useHotkeys` on a page. Shell Escape stays in `AppShellWrapper.tsx`. Chat dictation stays on the composer.", severity="error")
+}

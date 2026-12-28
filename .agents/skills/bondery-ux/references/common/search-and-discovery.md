@@ -34,7 +34,7 @@ Keyboard-driven global find is **required** on webapp — see [desktop/global-fi
 - `f` — find person spotlight
 - Shortcuts for add person, log interaction, sidebar toggle
 
-Always display shortcuts with `Kbd` + `HOTKEYS` from `@/lib/platform/config` — never hardcode ⌘/Ctrl.
+Always display shortcuts with `CommandShortcutHint` (or `Kbd` + `parseShortcutKeys` from the command catalog) — never hardcode ⌘/Ctrl.
 
 ---
 

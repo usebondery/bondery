@@ -14,7 +14,7 @@ import { optimisticPersonDocumentTitle } from "@/lib/metadata/optimisticTitles";
 import { useNavigateWithTitle } from "@/lib/metadata/useNavigateWithTitle";
 import { routePeopleSpotlightSearch } from "@/lib/navigation/route/people";
 import { routePerson } from "@/lib/navigation/route/person";
-import { DEBOUNCE_MS, HOTKEYS } from "@/lib/platform/config";
+import { DEBOUNCE_MS } from "@/lib/platform/config";
 
 const [peopleStore, peopleSearchActions] = createSpotlight();
 
@@ -81,7 +81,7 @@ export function PeopleSearchSpotlight() {
       onSpotlightClose={handleClose}
       query={query}
       scrollable
-      shortcut={HOTKEYS.FIND_PERSON}
+      shortcut={null}
       store={peopleStore}
     >
       <Spotlight.Search

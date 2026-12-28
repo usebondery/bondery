@@ -5,8 +5,6 @@ import {
   ActionIconLink,
   type AppHref,
   ButtonLink,
-  Kbd,
-  parseShortcutKeys,
 } from "@bondery/mantine-next";
 import {
   type ActionIconProps,
@@ -17,16 +15,17 @@ import {
   Tooltip,
 } from "@mantine/core";
 import type { Icon } from "@tabler/icons-react";
+import { type CommandId, CommandShortcutHint } from "@/lib/commands";
 
 interface PageHeaderActionBase {
+  /** Command whose hotkey shows in the desktop tooltip. */
+  commandId?: CommandId;
   icon: Icon;
   /** Button label on desktop and accessible name of the icon button on a phone. */
   label: string;
   loading?: boolean;
   /** `floating` (default) or an icon button in the title row, for an action used now and then. */
   phonePlacement?: "floating" | "header";
-  /** Hotkey shown in the desktop tooltip. */
-  shortcut?: string;
 }
 
 /** One page action. `PageHeader` renders it as a button on desktop and an icon on a phone. */
@@ -43,7 +42,7 @@ export function PageHeaderActionButton({
   action: PageHeaderAction;
   variant?: ButtonVariant;
 }) {
-  const { icon: ActionIcon, label, loading, shortcut } = action;
+  const { commandId, icon: ActionIcon, label, loading } = action;
   const sharedProps = {
     children: label,
     leftSection: <ActionIcon size={16} />,
@@ -57,7 +56,7 @@ export function PageHeaderActionButton({
     <Button onClick={action.onClick} {...sharedProps} />
   );
 
-  if (!shortcut) {
+  if (!commandId) {
     return button;
   }
 
@@ -68,7 +67,7 @@ export function PageHeaderActionButton({
           <Text inherit size="xs">
             {label}
           </Text>
-          <Kbd keys={parseShortcutKeys(shortcut)} size="xs" />
+          <CommandShortcutHint commandId={commandId} />
         </Group>
       }
     >

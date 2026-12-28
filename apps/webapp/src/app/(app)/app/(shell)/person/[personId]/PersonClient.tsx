@@ -10,6 +10,7 @@ import { useRef } from "react";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
+import { useProvideCommandContext } from "@/lib/commands";
 import { usePatchDocumentTitle } from "@/lib/documentTitle";
 import {
   useAddPeopleToGroupSelectionModalTranslations,
@@ -204,6 +205,18 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
     selectableContacts,
   });
 
+  useProvideCommandContext({
+    logInteraction: {
+      contacts: contact
+        ? [contact, ...selectableContacts].filter(
+            (item, index, self) => self.findIndex((other) => other.id === item.id) === index,
+          )
+        : selectableContacts,
+      contactsHasMore: selectableContactsData?.pagination.hasMore ?? false,
+      initialParticipantIds: myselfMode ? undefined : [personId],
+    },
+  });
+
   if (!contact || !linkedInData) {
     return (
       <PageWrapper>
@@ -300,7 +313,6 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
               router={router}
               savingField={savingField}
               savingLastInteraction={savingLastInteraction}
-              selectableContacts={selectableContacts}
               selectablePeople={selectablePeople}
               tEditGroupsTitle={tEditGroups("Title")}
               tInteractions={tInteractions}

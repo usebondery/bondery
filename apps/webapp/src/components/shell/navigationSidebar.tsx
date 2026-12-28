@@ -3,7 +3,7 @@
 import { BonderyDynamicLogotype } from "@bondery/branding/react";
 import { isFeatureAvailable } from "@bondery/helpers/features/client";
 import { WEBAPP_NAME, WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { AnchorLink, Kbd, PhotoAvatar, parseShortcutKeys } from "@bondery/mantine-next";
+import { AnchorLink, PhotoAvatar } from "@bondery/mantine-next";
 import { Box, Group, SegmentedControl, Stack, Text, Tooltip } from "@mantine/core";
 import { useHover } from "@mantine/hooks";
 import { spotlight } from "@mantine/spotlight";
@@ -26,6 +26,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { isChatRoute } from "@/lib/chat/isChatRoute";
 import { readLastBrowsePath, rememberBrowsePath } from "@/lib/chat/lastBrowsePath";
+import { CommandShortcutHint } from "@/lib/commands";
 import { useAppNavigationTranslations } from "@/lib/i18n/generated/hooks";
 import {
   type AppNavLabelKey,
@@ -35,7 +36,6 @@ import {
   secondaryAppNavLinks,
 } from "@/lib/navigation/appNavLinks";
 import { routeAssert } from "@/lib/navigation/route/assert";
-import { HOTKEYS } from "@/lib/platform/config";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 import {
   NAV_LINK_ITEM_BORDER_RADIUS,
@@ -347,9 +347,7 @@ export function NavigationSidebarContent({
             spotlight.open();
           }}
           rightSection={
-            isMobileOverlay ? undefined : (
-              <Kbd keys={parseShortcutKeys(HOTKEYS.COMMAND_PALETTE)} size="xs" />
-            )
+            isMobileOverlay ? undefined : <CommandShortcutHint commandId="command-palette" />
           }
         />
       </Box>
