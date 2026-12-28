@@ -12,6 +12,7 @@ export const PUBLIC_DATABASE_ENTRIES: EnvVarDef[] = [
     description: "Public API base URL (no trailing /api)",
     exampleValue: "https://api.usebondery.test",
     group: "Public URLs",
+    isPublicUrl: true,
     requiredIn: ["development", "production"],
     secret: false,
     syncable: true,
@@ -22,6 +23,7 @@ export const PUBLIC_DATABASE_ENTRIES: EnvVarDef[] = [
     description: "Public webapp origin",
     exampleValue: "https://app.usebondery.test",
     group: "Public URLs",
+    isPublicUrl: true,
     requiredIn: ["development", "production"],
     secret: false,
     syncable: true,
@@ -32,6 +34,7 @@ export const PUBLIC_DATABASE_ENTRIES: EnvVarDef[] = [
     description: "Public marketing website origin",
     exampleValue: "https://usebondery.test",
     group: "Public URLs",
+    isPublicUrl: true,
     requiredIn: ["development", "production"],
     secret: false,
     syncable: true,
@@ -197,6 +200,9 @@ export const PUBLIC_DATABASE_ENTRIES: EnvVarDef[] = [
     },
     description: "Postgres password for bundled self-hosted database",
     exampleValue: EXAMPLE_POSTGRES_PASSWORD,
+    // A new value also needs an ALTER USER in the existing database, so a refusal would lock
+    // the operator out. The port is not public.
+    generated: { ifExample: "warn" },
     group: "Database",
     requiredIn: ["development", "production"],
     secret: true,

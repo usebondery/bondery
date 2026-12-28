@@ -1,14 +1,19 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 ---
 
 ## [Unreleased]
 
 ### Breaking
 
-- **Self-hosting, short secrets:** the API and the web app do not start when `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET` or `BONDERY_PRIVATE_WEBAPP_SESSION_SECRET` has fewer than 32 characters. Before, a short value was accepted, and someone could guess it. Check both values before you upgrade. To replace one, run `openssl rand -hex 32`, set the new value in `.env` and run `docker compose up -d`. People must then log in to the web app again. Values made with the documented command are long enough and need no change.
+- **Self-hosting, unsafe secrets:** in production, Bondery does not start with a secret from `.env.example` or a short one. The example values are public, so anyone could use them to sign in as someone else. Check these before you upgrade:
+  - `BONDERY_PRIVATE_BETTER_AUTH_SECRETS`, `BONDERY_PRIVATE_SERVICE_SECRET`, `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET` and `BONDERY_PRIVATE_WEBAPP_SESSION_SECRET`: not the example value, and at least 32 characters.
+  - `BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY`: not the example value.
+  - The public URLs: full URLs that do not point at `example.com` or localhost.
+
+  To replace a secret, run `openssl rand -hex 32`, set the new value in `.env` and run `docker compose up -d`. People may have to log in again. For `BONDERY_PRIVATE_BETTER_AUTH_SECRETS`, add the new value in front and keep the old one: `2:<new>,1:<old>`. Without the old one, nobody can log in. The example `BONDERY_PRIVATE_POSTGRES_PASSWORD` gives a warning only. See `/docs/deploy/configuration`.
 
 ### 🔒 Security
 
@@ -24,6 +29,7 @@ last_updated: 2026-12-27
 
 ### 🔄 Changed
 
+- Self-hosting: the API, the web app and the website list every missing or unsafe setting in one error. Before, they stopped at the first one. The migration step checks the secrets too, before it changes the database.
 - Self-hosting: the API, the web app and the website stop with exit code 1 when their startup fails, for example because a setting is missing or the port is in use. Before, the web app and the website kept running and answered every request with an error, and the API could hang. Docker now shows such a container as `Restarting`. Read the reason with `docker compose logs`.
 - Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
 
@@ -38,6 +44,7 @@ last_updated: 2026-12-27
 
 ### 📝 Documentation
 
+- Self-hosting: the steps to rotate `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` were wrong. Removing the old version, or replacing the whole value, stopped every login. The new steps keep the old version and explain how to remove it safely.
 - Self-hosting: `BONDERY_PRIVATE_API_KEY_PEPPER` is gone from the docs. No current version reads it, so you can delete it from your `.env`. API keys keep working.
 - Contributors: the pull request template asks for the problem, the change, the reason, the key decisions and the tests. A title is `type(scope): outcome` with a changelog type.
 

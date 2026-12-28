@@ -13,6 +13,7 @@ export const STORAGE_ENTRIES: EnvVarDef[] = [
     description: "Public base URL for SeaweedFS S3 objects (no trailing slash).",
     exampleValue: "http://127.0.0.1:8333",
     group: "Storage",
+    isPublicUrl: true,
     requiredIn: ["development", "production"],
     secret: false,
     syncable: true,
@@ -96,6 +97,7 @@ export const STORAGE_ENTRIES: EnvVarDef[] = [
     description:
       "SeaweedFS S3 secret access key (API client + rendered into seaweedfs-s3 at startup). Local dev: any string; production: openssl rand -hex 32",
     exampleValue: "bondery_secret_key_change_me",
+    generated: { ifExample: "refuse" },
     group: "Storage",
     requiredIn: ["development", "production"],
     secret: true,

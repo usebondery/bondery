@@ -59,6 +59,19 @@ export type BootExample = {
 
 export type ExampleProfile = "development" | "production" | "deploy" | "ops" | "plausible";
 
+/** Rules for a secret that the operator creates, checked at a production startup. */
+export type GeneratedSecret = {
+  /**
+   * The startup refuses the public example value, or only warns about it. Warn when replacing
+   * the value takes more than an edit of `.env` and a restart.
+   */
+  ifExample: "refuse" | "warn";
+  /** `version:secret[,version:secret...]`, current version first. */
+  isVersioned?: boolean;
+  /** Leave it out when another provider can create the value, such as an S3 key. */
+  minLength?: number;
+};
+
 export type EnvVarDef = {
   canonical: string;
   description: string;
@@ -66,6 +79,10 @@ export type EnvVarDef = {
   exampleValue: string;
   /** Group header in generated files */
   group: string;
+  /** Set it for a secret that the operator creates (`openssl rand -hex 32`). */
+  generated?: GeneratedSecret;
+  /** A URL that browsers open. A production startup refuses placeholders and localhost. */
+  isPublicUrl?: boolean;
   requiredIn: EnvEnvironment[];
   secret: boolean;
   targets: EnvTargetWrite[];

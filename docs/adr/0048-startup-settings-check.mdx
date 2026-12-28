@@ -1,0 +1,43 @@
+---
+title: "ADR 0048: One check of the settings before a server starts"
+hidden: true
+last_updated: 2026-12-28
+---
+
+# ADR 0048: One check of the settings before a server starts
+
+**Status:** Accepted
+**Date:** 2026-12-28
+
+## Context
+
+Each server checked its settings in its own way. The API looked for missing values and one short secret. The web app refused some placeholder URLs and two short secrets. The website looked for missing URLs. No server refused the secrets in `deploy/bondery/.env.example`, which are public in this repository. Someone who copied that file and changed only the domains ran with signing keys that anyone can read.
+
+The checks also stopped at the first problem, so an operator fixed one setting for each restart.
+
+## Decision
+
+1. **One function, `findEnvProblems()`, checks every server.** It lives in `@bondery/helpers/env`, reads its rules from the env manifest and returns every problem at once. `assertNoEnvProblems()` turns them into one error. No message contains a value.
+2. **The manifest marks a generated secret.** `generated` holds the rules: refuse or warn about the example value, the minimum length, and whether the value is versioned. `isPublicUrl` marks a URL that browsers open.
+3. **Values are checked in production only.** Development, tests and builds use the examples on purpose.
+4. **`release-migrate` checks the secrets first**, so an unsafe one stops an upgrade before the database changes. It ignores missing settings, because an older compose file passes fewer of them.
+5. **The API checks before it loads its auth module.** That module reads its secret as it loads, and would hide every other problem.
+
+## Exceptions
+
+- **The Postgres password only warns.** Compose sets it when it creates the database. A new value also needs `ALTER USER`, so a refusal would lock an operator out, and the port is not public.
+- **The S3 key has no minimum length.** Some providers create keys with 31 characters.
+- **Only the current Better Auth version is refused.** The token signing key in the database is encrypted with an older version, so an operator must be able to keep that version while they rotate.
+- **HTTPS is not required.** A private network without TLS is a supported setup.
+
+## Alternatives
+
+- **Compare every secret with its example.** Optional keys such as Stripe already count as not set when they hold an example, and the feature stays off. A refusal would stop a deployment that does not use the feature.
+- **Generate missing secrets at the first start.** It needs a place to store them that a backup includes. The settings file is that place today.
+- **Measure how random a value is.** Such a check refuses good values and accepts bad ones. The docs give the command that makes a good one.
+
+## Consequences
+
+A deployment that still uses an example secret does not start after the upgrade. The changelog lists this as a breaking change.
+
+To add a secret that an operator creates, set `generated` on its manifest entry. If `release-migrate` must check it, add it to that hook in the three compose files and to `check-compose.mjs`.

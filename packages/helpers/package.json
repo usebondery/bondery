@@ -766,6 +766,22 @@
       "node": "./dist/env/configured-keys.test.js",
       "types": "./src/env/configured-keys.test.ts"
     },
+    "./env/find-env-problems": {
+      "@bondery/source": "./src/env/find-env-problems.ts",
+      "development": "./src/env/find-env-problems.ts",
+      "default": "./dist/env/find-env-problems.js",
+      "import": "./dist/env/find-env-problems.js",
+      "node": "./dist/env/find-env-problems.js",
+      "types": "./src/env/find-env-problems.ts"
+    },
+    "./env/find-env-problems.test": {
+      "@bondery/source": "./src/env/find-env-problems.test.ts",
+      "development": "./src/env/find-env-problems.test.ts",
+      "default": "./dist/env/find-env-problems.test.js",
+      "import": "./dist/env/find-env-problems.test.js",
+      "node": "./dist/env/find-env-problems.test.js",
+      "types": "./src/env/find-env-problems.test.ts"
+    },
     "./env/manifest": {
       "@bondery/source": "./src/env/manifest.ts",
       "development": "./src/env/manifest.ts",
