@@ -28,6 +28,8 @@ Each var has `secret: boolean`, `requiredIn`, `targets`, and `exampleValue`.
 2. Commit — pre-commit regenerates examples when `manifest.ts` is staged
 3. Document in `docs/deploy/secrets.mdx` if rotation-relevant
 
+**A failed startup ends the process:** start every server process through `runBootOrExit()` from `@bondery/helpers/boot`. It reports the error, gives the cleanup 5 seconds and exits with code 1. A throw is not enough: Next.js catches an error from `register()` and then answers 500 forever. `process.exitCode` is not enough either: an open database pool keeps the process alive. In Next.js apps, call it only from a `.node.ts` module, because the Edge bundle has no `process.exit`. `docker-verify-build` starts each image without settings and expects exit code 1.
+
 **API boot:** `assertRequiredEnvAtStartup()` via `checkEnvVariables` + manifest (`apps/api/src/main.ts`). It also rejects a webapp OAuth client secret shorter than 32 characters.
 
 **Webapp boot:** `runtimeConfig.server.ts` — rejects build placeholders and localhost URLs in production, and an OAuth client secret or session secret shorter than 32 characters in every environment.

@@ -1,6 +1,7 @@
 name: Docker verify build
 description: >-
-  Build a production Docker image without pushing (PR verify).
+  Build a production Docker image without pushing (PR verify), and check that it refuses to start
+  without settings.
   Caller must checkout the repo and gate with paths-filter before invoking.
   The job needs `id-token: write` for the Turbo remote cache credentials.
 
@@ -53,6 +54,7 @@ runs:
         context: .
         file: ${{ inputs.dockerfile }}
         push: false
+        load: true
         tags: ${{ format('{0}:verify', inputs.image_name) }}
         build-args: |
           ${{ inputs.build_args }}
@@ -64,3 +66,17 @@ runs:
         cache-to: type=gha,mode=max,scope=${{ inputs.cache_scope }}
         provenance: false
         sbom: false
+
+    # A process that stays alive after a failed startup answers 500 forever, and Docker never
+    # restarts it. Only the real image shows this: Next.js catches a startup error on its own.
+    - name: Check that a container without settings exits
+      shell: bash
+      env:
+        IMAGE: ${{ format('{0}:verify', inputs.image_name) }}
+      run: |
+        code=0
+        timeout --kill-after=5 60 docker run --rm "${IMAGE}" || code=$?
+        if [ "${code}" -ne 1 ]; then
+          echo "::error::Expected exit code 1 from a container without settings, got ${code} (124: still running after 60 s)"
+          exit 1
+        fi

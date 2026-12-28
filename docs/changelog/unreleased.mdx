@@ -24,6 +24,7 @@ last_updated: 2026-12-27
 
 ### 🔄 Changed
 
+- Self-hosting: the API, the web app and the website stop with exit code 1 when their startup fails, for example because a setting is missing or the port is in use. Before, the web app and the website kept running and answered every request with an error, and the API could hang. Docker now shows such a container as `Restarting`. Read the reason with `docker compose logs`.
 - Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
 
 ### 🤖 CI
