@@ -130,7 +130,7 @@ export default function ShareContactEmail({
   const preview = previewFromMessage(customMessage, copy.previewFallback);
   const description = copy.description.replace("{{senderName}}", senderName);
   const footerNotes = copy.footerNotes.replace("{{senderName}}", senderName);
-  const hasPhoneOrEmail = (phones?.length ?? 0) > 0 || (emails?.length ?? 0) > 0;
+  const hasPhoneOrEmail = phones.length > 0 || emails.length > 0;
   const replyCta = hasPhoneOrEmail
     ? undefined
     : {
@@ -201,7 +201,7 @@ export default function ShareContactEmail({
           </Row>
         </Section>
 
-        {phones && phones.length > 0 ? (
+        {phones.length > 0 ? (
           <InfoRow label={copy.labels.phone}>
             {phones.map((phone) => (
               <Link
@@ -222,7 +222,7 @@ export default function ShareContactEmail({
           </InfoRow>
         ) : null}
 
-        {emails && emails.length > 0 ? (
+        {emails.length > 0 ? (
           <InfoRow label={copy.labels.email}>
             {emails.map((email) => (
               <Link
@@ -330,7 +330,7 @@ export default function ShareContactEmail({
           </InfoRow>
         ) : null}
 
-        {importantDates && importantDates.length > 0 ? (
+        {importantDates.length > 0 ? (
           <InfoRow label={copy.labels.importantDates}>
             {importantDates.map((d) => (
               <Text

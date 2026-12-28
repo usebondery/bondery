@@ -15,13 +15,7 @@ export interface Subscription {
 export type PlanTier = "free" | "premium";
 
 export type BillingSubscriptionStatus =
-  | "incomplete"
-  | "incomplete_expired"
-  | "trialing"
-  | "active"
-  | "past_due"
-  | "canceled"
-  | "unpaid";
+  "incomplete" | "incomplete_expired" | "trialing" | "active" | "past_due" | "canceled" | "unpaid";
 
 export type BillingInterval = "month" | "year";
 

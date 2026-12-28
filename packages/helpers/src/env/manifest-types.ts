@@ -44,11 +44,7 @@ export type DokploySync = {
 };
 
 export type DokploySyncTarget =
-  | "website"
-  | "website-beta"
-  | "plausible"
-  | "services"
-  | "services-beta";
+  "website" | "website-beta" | "plausible" | "services" | "services-beta";
 
 /** Same shape as `DeployExample` — Plausible CE stack (`deploy/plausible/.env.example`). */
 export type PlausibleExample = DeployExample;

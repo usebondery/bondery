@@ -7,8 +7,7 @@ import {
 } from "@/lib/auth/server";
 
 export type ServerSessionResult =
-  | { status: "ok"; user: BetterAuthUser; accessToken: string }
-  | { status: "unauthorized" };
+  { status: "ok"; user: BetterAuthUser; accessToken: string } | { status: "unauthorized" };
 
 /**
  * Single server-side session primitive for auth guards and API transport.

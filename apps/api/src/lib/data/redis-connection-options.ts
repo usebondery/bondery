@@ -13,6 +13,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import type { ConnectionOptions } from "node:tls";
 
 import type { RedisOptions } from "ioredis";
 
@@ -26,7 +27,8 @@ type RedisConnectionEnv = Partial<
   >
 >;
 
-type RedisConnectionOptions = Pick<RedisOptions, "password" | "tls">;
+/** ioredis also accepts a TLS profile name; this module always builds the full TLS options. */
+type RedisConnectionOptions = Pick<RedisOptions, "password"> & { tls?: ConnectionOptions };
 
 type RedisSecurityPosture = {
   authenticated: boolean;

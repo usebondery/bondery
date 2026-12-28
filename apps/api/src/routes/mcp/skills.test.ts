@@ -10,13 +10,10 @@ const THE_BONDERY_MCP_SERVER_IS_NOT_CONNECTED_PATTERN = /the Bondery MCP server 
 const SKILLS = ["catch-up", "get-to-know", "onboarding", "reach-out", "remember", "share-person"];
 const PROTOCOL_VERSION = "2026-07-28";
 
-/** Builds a server per request, as `index.ts` does, with only the skills attached. */
+/** Builds a server per request, as `index.ts` does, with only the skills. */
 const handler = createMcpHandler(
-  async () => {
-    const server = new McpServer({ name: "Bondery", version: "0.0.0" });
-    (await loadMcpSkills()).attach(server);
-    return server;
-  },
+  async () =>
+    new McpServer({ name: "Bondery", version: "0.0.0" }, { extensions: [await loadMcpSkills()] }),
   { legacy: "reject" },
 );
 

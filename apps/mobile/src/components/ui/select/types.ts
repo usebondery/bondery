@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 import type { SheetAction } from "../Sheet";
 
@@ -13,7 +13,7 @@ export type SelectDataItem<TValue extends string = string> = {
   /** @deprecated Use `leftSection` with `{ type: "icon", icon }`. */
   icon?: ReactNode;
   leftSection?: SelectLeftSection | ReactNode;
-  rightSection?: ReactNode;
+  rightSection?: ReactElement | null;
   /** Extra haystack for search; `searchKeywords` is a legacy alias. */
   searchText?: string;
   searchKeywords?: string;
@@ -90,5 +90,4 @@ export type SelectPropsRequired<TValue extends string> = SelectBaseProps<TValue>
 };
 
 export type SelectProps<TValue extends string> =
-  | SelectPropsClearable<TValue>
-  | SelectPropsRequired<TValue>;
+  SelectPropsClearable<TValue> | SelectPropsRequired<TValue>;

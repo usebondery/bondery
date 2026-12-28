@@ -237,7 +237,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
         {resolveValue2()}
       </Stack>
 
-      {selectedIds && effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
+      {effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
         <ButtonGroup>
           {bulkActions.map((action) => (
             <Tooltip

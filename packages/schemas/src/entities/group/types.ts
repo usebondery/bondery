@@ -33,8 +33,7 @@ export interface CreateGroupInput {
 export type UpdateGroupInput = Partial<CreateGroupInput>;
 
 export type AddContactsToGroupRequest =
-  | { personIds: string[] }
-  | { contactFilter: ContactsFilter; excludePersonIds?: string[] };
+  { personIds: string[] } | { contactFilter: ContactsFilter; excludePersonIds?: string[] };
 
 export interface AddContactsToGroupResponse {
   addedCount: number;
@@ -43,8 +42,7 @@ export interface AddContactsToGroupResponse {
 }
 
 export type RemoveGroupMembersRequest =
-  | { personIds: string[] }
-  | { excludePersonIds?: string[]; memberFilter: ContactsFilter };
+  { personIds: string[] } | { excludePersonIds?: string[]; memberFilter: ContactsFilter };
 
 export interface RemoveGroupMembersResponse {
   message: string;

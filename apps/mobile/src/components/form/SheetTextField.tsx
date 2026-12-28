@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactElement, Ref } from "react";
 import { type Control, Controller, type FieldPath, type FieldValues } from "react-hook-form";
 import type { ViewStyle } from "react-native";
 import type { NativeTextInputRef } from "../../lib/native-host-refs";
@@ -7,9 +7,9 @@ import { TextInput, type TextInputProps } from "../ui/TextInput";
 
 type SheetTextFieldLegacyProps = {
   /** @deprecated Use `leftSection`. */
-  leadingIcon?: ReactNode;
+  leadingIcon?: ReactElement | null;
   /** @deprecated Use `rightSection`. */
-  trailingAccessory?: ReactNode;
+  trailingAccessory?: ReactElement | null;
   /** @deprecated Use `wrapperStyle`. */
   containerStyle?: ViewStyle;
 };

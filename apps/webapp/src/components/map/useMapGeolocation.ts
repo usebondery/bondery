@@ -91,8 +91,7 @@ export type MapGeolocationFailureStatus = Exclude<
 >;
 
 export type MapGeolocationResult =
-  | { location: MapSelfLocation; ok: true }
-  | { ok: false; status: MapGeolocationFailureStatus };
+  { location: MapSelfLocation; ok: true } | { ok: false; status: MapGeolocationFailureStatus };
 
 /**
  * Read GPS only when the browser already granted geolocation.

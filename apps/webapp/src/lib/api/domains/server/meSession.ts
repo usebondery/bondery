@@ -30,9 +30,7 @@ async function probeMeSessionResponse(response: Response): Promise<MeSessionProb
 }
 
 export type MeSessionProbeResult =
-  | { status: "ok"; session: MeSessionData }
-  | { status: "unauthorized" }
-  | { status: "unavailable" };
+  { status: "ok"; session: MeSessionData } | { status: "unauthorized" } | { status: "unavailable" };
 
 /** Routing probe with an explicit bearer token (avoids resolveServerSession recursion). */
 export async function probeMeSessionWithAccessToken(

@@ -14,7 +14,7 @@
 import Stripe from "stripe";
 
 /** Stripe version this API is written against. A bump is a deliberate, tested change. */
-const STRIPE_API_VERSION = "2026-09-30.endive";
+const STRIPE_API_VERSION = "2026-12-16.endive";
 
 /** The Stripe values this deployment holds. Comes from the boot wiring, never from env here. */
 type BillingCredentials = {

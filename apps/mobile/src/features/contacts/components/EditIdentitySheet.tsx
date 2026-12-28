@@ -165,9 +165,7 @@ function EditIdentitySheet({
               onPress={() => detachPromise(choosePhotoFromLibrary())}
               person={contact}
               size={MOBILE_LAYOUT.avatar.editor}
-              skipLocalFile={
-                avatarUri !== null && avatarUri !== undefined && !isHttpAvatarUri(avatarUri)
-              }
+              skipLocalFile={avatarUri !== null && !isHttpAvatarUri(avatarUri)}
               uri={avatarUri}
             />
 

@@ -11,8 +11,7 @@ import {
 } from "./subscription.js";
 
 type SubscriptionSyncResult =
-  | { synced: true; source: "pending" | "stripe_api" }
-  | { synced: false; reason: string };
+  { synced: true; source: "pending" | "stripe_api" } | { synced: false; reason: string };
 
 function extractMirrorFromStripeSubscription(subscription: Stripe.Subscription) {
   const [item] = subscription.items.data;
@@ -35,8 +34,7 @@ function extractMirrorFromStripeSubscription(subscription: Stripe.Subscription) 
 }
 
 type StripeSubscriptionLookup =
-  | { status: "found"; subscription: Stripe.Subscription }
-  | { status: "skipped"; reason: string };
+  { status: "found"; subscription: Stripe.Subscription } | { status: "skipped"; reason: string };
 
 /**
  * Read the user's current subscription from Stripe.

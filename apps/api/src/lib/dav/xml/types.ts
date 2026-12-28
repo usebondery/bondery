@@ -20,9 +20,7 @@ export interface AddressDataRequest {
 }
 
 export type PropfindRequest =
-  | { kind: "allprop"; include: QName[] }
-  | { kind: "propname" }
-  | { kind: "prop"; props: QName[] };
+  { kind: "allprop"; include: QName[] } | { kind: "propname" } | { kind: "prop"; props: QName[] };
 
 export type ReportRequest =
   | {
@@ -51,9 +49,7 @@ export type ReportRequest =
 
 /** Value of one property in a response. */
 export type XmlValue =
-  | { kind: "empty" }
-  | { kind: "text"; text: string }
-  | { kind: "elements"; elements: XmlElement[] };
+  { kind: "empty" } | { kind: "text"; text: string } | { kind: "elements"; elements: XmlElement[] };
 
 export interface XmlElement {
   /** Unprefixed attributes. Written in insertion order. */

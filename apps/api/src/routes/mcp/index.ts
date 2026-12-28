@@ -49,11 +49,11 @@ const mcpHttpHandler = createMcpHandler(
     const ctx = domainContextFromUser(
       { email, id: userId },
       undefined,
-      extra?.requestId ?? randomUUID(),
+      extra.requestId ?? randomUUID(),
     );
     const server = new McpServer(
       { name: "Bondery", version: MCP_SERVER_VERSION },
-      { instructions: MCP_SERVER_INSTRUCTIONS },
+      { extensions: [await loadMcpSkills()], instructions: MCP_SERVER_INSTRUCTIONS },
     );
     registerContactMcpTools(server, ctx, claims);
     registerFeedbackMcpTools(server, ctx);
@@ -65,7 +65,6 @@ const mcpHttpHandler = createMcpHandler(
     registerShareMcpTools(server, ctx, claims);
     registerTagMcpTools(server, ctx, claims);
     registerMcpPrompts(server);
-    (await loadMcpSkills()).attach(server);
     return server;
   },
   // MCP 2026-07-28 only (`@modelcontextprotocol/server` v2). Do not serve

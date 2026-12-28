@@ -298,7 +298,8 @@ describe("against a TLS Postgres", () => {
       const { rows } = await client.query<PgStatSslRow>(
         "select ssl, version from pg_stat_ssl where pid = pg_backend_pid()",
       );
-      return rows[0] ?? {};
+      const row: PgStatSslRow | undefined = rows[0];
+      return row ?? {};
     } finally {
       await client.end();
     }

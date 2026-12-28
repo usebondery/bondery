@@ -12,8 +12,7 @@ export type ResolveGroupMemberPersonIdsFilterBody = {
 };
 
 export type ResolveGroupMemberPersonIdsBody =
-  | ResolveGroupMemberPersonIdsExplicitBody
-  | ResolveGroupMemberPersonIdsFilterBody;
+  ResolveGroupMemberPersonIdsExplicitBody | ResolveGroupMemberPersonIdsFilterBody;
 
 /**
  * Resolves person IDs from an explicit list or a group-member filter.

@@ -4,7 +4,7 @@ import { Group, Indicator, Text, Tooltip, UnstyledButton } from "@mantine/core";
 import { useHover } from "@mantine/hooks";
 import type { Route } from "next";
 import Link from "next/link";
-import type { ComponentType, ReactNode, Ref } from "react";
+import type { ComponentType, ReactElement, Ref } from "react";
 
 type NavLinkItemBaseProps = {
   active?: boolean;
@@ -16,7 +16,7 @@ type NavLinkItemBaseProps = {
   icon: ComponentType<{ size?: number; stroke?: number }>;
   label: string;
   /** Content rendered after the label when the sidebar is expanded. */
-  rightSection?: ReactNode;
+  rightSection?: ReactElement | null;
   showIndicator?: boolean;
 };
 

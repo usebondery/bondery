@@ -1,12 +1,7 @@
 const TIMEOUT_MESSAGE_RE = /\btimed?\s*out\b/iu;
 const NOT_ALLOWED_MESSAGE_RE = /not allowed/iu;
 type PasskeyCeremonyKind =
-  | "cancel"
-  | "fail"
-  | "not_found"
-  | "session_stale"
-  | "timeout"
-  | "unsupported";
+  "cancel" | "fail" | "not_found" | "session_stale" | "timeout" | "unsupported";
 
 const CANCEL_CODES = new Set([
   "AbortError",
