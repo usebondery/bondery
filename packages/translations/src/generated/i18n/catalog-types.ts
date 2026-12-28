@@ -100,11 +100,8 @@ export type CommandPaletteCatalog = {
   AddPerson: string;
   AddPersonDescription: string;
   CommandPalette: string;
-  CommandPaletteDescription: string;
   ContactUs: string;
   ContactUsDescription: string;
-  Dictate: string;
-  DictateDescription: string;
   Documentation: string;
   DocumentationDescription: string;
   ExportData: string;
