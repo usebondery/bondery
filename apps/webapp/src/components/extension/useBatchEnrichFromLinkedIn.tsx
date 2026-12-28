@@ -41,11 +41,11 @@ function showCompletionNotification(
 
   notifications.show(
     successNotificationTemplate({
-      description:
+      reason: "long-running",
+      title:
         completedCount === 1
           ? t("AllDoneDescriptionSingle")
           : t("AllDoneDescriptionMultiple", { count: completedCount }),
-      title: t("AllDoneTitle"),
     }),
   );
 }
@@ -145,7 +145,7 @@ export function useBatchEnrichFromLinkedIn() {
       setState({ isLoading: false });
       notifications.show(
         successNotificationTemplate({
-          description: t("AllEnrichedDescription"),
+          reason: "invisible",
           title: t("AllEnrichedTitle"),
         }),
       );
@@ -273,8 +273,8 @@ export function useBatchEnrichFromLinkedIn() {
       captureEvent("enrichment:contact_update", { source: "linkedin" });
       notifications.show(
         successNotificationTemplate({
-          description: t("AllDoneDescriptionSingle"),
-          title: t("AllDoneTitle"),
+          reason: "long-running",
+          title: t("AllDoneDescriptionSingle"),
         }),
       );
     }

@@ -9,7 +9,6 @@ import {
   ModalFooter,
   ModalTitle,
   PeopleMultiPickerInput,
-  successNotificationTemplate,
   warningNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
@@ -20,7 +19,6 @@ import { IconUserPlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/generated/hooks";
-import { optionalPluralFragment } from "@/lib/i18n/optionalPluralFragment";
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
@@ -118,32 +116,9 @@ function AddPeopleToGroupForm({ groupId, groupLabel, modalId }: AddPeopleToGroup
     });
 
     try {
-      const result = await addContactsMutation.mutateAsync(selectedIds);
-      const addedCount = result.addedCount ?? selectedIds.length;
-      const skippedCount = result.skippedCount ?? 0;
+      await addContactsMutation.mutateAsync(selectedIds);
 
       notifications.hide(loadingNotification);
-
-      const skippedDetails =
-        skippedCount > 0 && addedCount > 0
-          ? optionalPluralFragment(t, "AddPeopleModal.SkippedAlreadyInGroup", skippedCount, {
-              skippedCount,
-            })
-          : "";
-
-      notifications.show(
-        successNotificationTemplate({
-          description:
-            addedCount === 0
-              ? t("AddPeopleModal.AllAlreadyInGroup", { groupLabel })
-              : t("AddPeopleModal.SuccessMessage", {
-                  count: addedCount,
-                  groupLabel,
-                  skippedDetails,
-                }),
-          title: t("AddPeopleModal.SuccessTitle"),
-        }),
-      );
 
       closeModal();
     } catch (error) {
@@ -152,7 +127,7 @@ function AddPeopleToGroupForm({ groupId, groupLabel, modalId }: AddPeopleToGroup
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("AddPeopleModal.ErrorTitle"),
+          title: t("AddPeopleModal.CouldNotAdd", { groupLabel }),
         }),
       );
     } finally {

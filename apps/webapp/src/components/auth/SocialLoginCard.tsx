@@ -194,6 +194,7 @@ export function SocialLoginCard({
           surface === "oauth"
             ? `${sentDescription} ${t("OpenLinkOnThisDeviceOauth")}`
             : sentDescription,
+        reason: "invisible",
         title: t("CheckYourEmail"),
       }),
     });

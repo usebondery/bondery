@@ -3,7 +3,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { geocodeSuggestionDisplayLabel } from "@bondery/helpers/geocode";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import {
   CONTACT_FIELD_MAX_LENGTHS,
   type Contact,
@@ -124,18 +124,11 @@ function usePersonNameFields(
       await updateContactMutation.mutateAsync({ [field]: value });
 
       persistNameField(field, value);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: copy.nameFieldUpdated(config.successLabel),
-          title: copy.savedTitle,
-        }),
-      );
     } catch {
       notifications.show(
         errorNotificationTemplate({
           description: copy.updateFieldFailed(field),
-          title: copy.errorTitle,
+          title: copy.couldNotSave,
         }),
       );
     } finally {
@@ -253,18 +246,11 @@ function usePersonProfileFields(
       });
 
       persistedValuesRef.current.location = value;
-
-      notifications.show(
-        successNotificationTemplate({
-          description: copy.locationUpdated,
-          title: copy.savedTitle,
-        }),
-      );
     } catch {
       notifications.show(
         errorNotificationTemplate({
           description: copy.updateFieldFailed("location"),
-          title: copy.errorTitle,
+          title: copy.couldNotSave,
         }),
       );
     } finally {
@@ -318,18 +304,11 @@ function usePersonProfileFields(
       await updateContactMutation.mutateAsync(payload);
 
       persistProfileField(field, value);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: copy.fieldUpdated(config.successLabel),
-          title: copy.savedTitle,
-        }),
-      );
     } catch {
       notifications.show(
         errorNotificationTemplate({
           description: copy.updateFieldFailed(field),
-          title: copy.errorTitle,
+          title: copy.couldNotSave,
         }),
       );
     } finally {

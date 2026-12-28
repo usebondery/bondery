@@ -9,7 +9,6 @@ import {
   ModalScrollLayout,
   ModalTitle,
   PeopleMultiPickerInput,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Contact, ContactSelectable, GroupWithCount } from "@bondery/schemas";
 import {
@@ -33,12 +32,10 @@ import {
   IconUsersGroup,
 } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
-import { compoundPluralKey } from "@/lib/i18n/compoundPluralKey";
 import {
   useAddPeopleToGroupSelectionModalTranslations,
   useCommonTranslations,
 } from "@/lib/i18n/generated/hooks";
-import { optionalPluralFragment } from "@/lib/i18n/optionalPluralFragment";
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { useContactDetailsQueries, useContactGroupsQueries } from "@/lib/query/hooks/useContacts";
 import {
@@ -207,46 +204,13 @@ function AddPeopleToGroupSelectionForm({
     });
 
     try {
-      const addResults = await syncMembershipsMutation.mutateAsync({
+      await syncMembershipsMutation.mutateAsync({
         addToGroupIds: targetGroupIds,
         personIds: deduplicatedPersonIds,
         removeFromGroupIds: removedGroupIds,
       });
 
-      const totalAdded = addResults.reduce((sum, result) => sum + (result.addedCount ?? 0), 0);
-      const totalSkipped = addResults.reduce((sum, result) => sum + (result.skippedCount ?? 0), 0);
-
       notifications.hide(loadingNotification);
-
-      const skippedDetails = optionalPluralFragment(t, "SkippedSuffix", totalSkipped);
-
-      const membershipSummary =
-        totalAdded === 0 && totalSkipped > 0
-          ? t("AllAlreadyInGroups")
-          : t(compoundPluralKey("AddedSummary", [totalAdded, targetGroupIds.length]) as never, {
-              count: totalAdded,
-              groupCount: targetGroupIds.length,
-              skippedDetails,
-            });
-
-      notifications.show(
-        successNotificationTemplate({
-          description:
-            removedGroupIds.length > 0
-              ? t(
-                  compoundPluralKey("MembershipUpdated", [
-                    deduplicatedPersonIds.length,
-                    selectedGroupIds.size,
-                  ]) as never,
-                  {
-                    count: deduplicatedPersonIds.length,
-                    groupCount: selectedGroupIds.size,
-                  },
-                )
-              : membershipSummary,
-          title: tCommon("feedback.successTitle"),
-        }),
-      );
 
       closeModalSync();
       if (onUpdated) {
@@ -261,7 +225,7 @@ function AddPeopleToGroupSelectionForm({
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: tCommon("feedback.errorTitle"),
+          title: t("CouldNotUpdateMembership"),
         }),
       );
     } finally {

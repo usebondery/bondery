@@ -4,7 +4,6 @@ import {
   errorNotificationTemplate,
   loadingNotificationTemplate,
   ModalTitle,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { ContactsFilter } from "@bondery/schemas";
 import { Text } from "@mantine/core";
@@ -91,22 +90,16 @@ function DeleteContactsModalBody({
           captureEvent("contacts:bulk_delete", { item_count: deletedCount });
 
           notifications.hide(loadingNotification);
-          notifications.show(
-            successNotificationTemplate({
-              description: t("SuccessDescription", { count: deletedCount }),
-              title: tCommon("feedback.successTitle"),
-            }),
-          );
 
           await onDeleted?.(deletedCount);
         } catch {
-          notifications.hide(loadingNotification);
-          notifications.show(
-            errorNotificationTemplate({
-              description: t("ErrorDescription"),
-              title: tCommon("feedback.errorTitle"),
+          notifications.update({
+            ...errorNotificationTemplate({
+              description: tCommon("feedback.tryAgain"),
+              title: t("CouldNotDelete", { count: contactCount }),
             }),
-          );
+            id: loadingNotification,
+          });
         }
       }}
     />

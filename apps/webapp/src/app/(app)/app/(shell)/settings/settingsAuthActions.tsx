@@ -5,7 +5,6 @@ import {
   errorNotificationTemplate,
   loadingNotificationTemplate,
   ModalTitle,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
 import { Text } from "@mantine/core";
@@ -145,22 +144,16 @@ export function openDeleteAccountConfirm(options: {
         await options.deleteAccount(token);
 
         notifications.hide("delete-account");
-        notifications.show(
-          successNotificationTemplate({
-            description: t("AccountDeleted"),
-            title: t("DeleteSuccess"),
-          }),
-        );
 
         await endSession({ reason: "account_deleted" });
       } catch (error) {
-        notifications.hide("delete-account");
-        notifications.show(
-          errorNotificationTemplate({
+        notifications.update({
+          ...errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),
-            title: t("UpdateError"),
+            title: t("CouldNotDeleteAccount"),
           }),
-        );
+          id: "delete-account",
+        });
       }
     },
     title: (

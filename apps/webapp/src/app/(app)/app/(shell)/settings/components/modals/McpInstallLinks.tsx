@@ -31,19 +31,18 @@ interface McpInstallLinksProps {
  * Opens an assistant that has no link to fill in its form, and copies the MCP URL to paste there.
  */
 function CopyAndOpenLink({
-  client,
   href,
   icon,
   label,
   mcpUrl,
   t,
-}: McpInstallLinksProps & { client: string; href: string; icon: BrandIconName; label: string }) {
+}: McpInstallLinksProps & { href: string; icon: BrandIconName; label: string }) {
   const copyMcpUrl = async () => {
     try {
       await navigator.clipboard.writeText(mcpUrl);
       notifications.show(
         successNotificationTemplate({
-          description: t("UrlCopiedDescription", { client }),
+          reason: "invisible",
           title: t("UrlCopiedTitle"),
         }),
       );
@@ -129,7 +128,6 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           {t("AddToClaudeButton")}
         </ButtonLink>
         <CopyAndOpenLink
-          client="ChatGPT"
           href={CHATGPT_PLUGINS_URL}
           icon="chatgpt"
           label={t("AddToChatGptButton")}
@@ -137,7 +135,6 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           t={t}
         />
         <CopyAndOpenLink
-          client="Grok"
           href={GROK_CONNECTORS_URL}
           icon="grok"
           label={t("AddToGrokButton")}

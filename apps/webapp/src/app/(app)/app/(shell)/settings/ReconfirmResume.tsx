@@ -2,7 +2,7 @@
 
 import { getAuthUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { ApiKeyListItem, McpConsentListItem, UserIdentity } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
 import { notifications } from "@mantine/notifications";
@@ -123,14 +123,8 @@ async function runResumedAction(options: {
         displayName:
           provider === "github" ? options.tIntegration("GitHub") : options.tIntegration("LinkedIn"),
         identities: options.identities,
-        onUnlinked: (unlinked) => {
+        onUnlinked: () => {
           detachPromise(invalidateSettings(options.queryClient));
-          notifications.show(
-            successNotificationTemplate({
-              description: options.tIntegration("UnlinkSuccess", { provider: unlinked }),
-              title: options.tProfile("UpdateSuccess"),
-            }),
-          );
         },
         provider,
         t: options.tProfile,

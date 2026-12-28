@@ -11,7 +11,6 @@ import {
   ButtonLink,
   errorNotificationTemplate,
   PersonChip,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import { Group, Menu, Paper, SegmentedControl, Stack, Text, Title, Tooltip } from "@mantine/core";
@@ -21,7 +20,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
 import { setOptimisticDocumentTitle } from "@/lib/metadata/navigationTitleStore";
 import { optimisticPersonDocumentTitle } from "@/lib/metadata/optimisticTitles";
@@ -70,6 +69,7 @@ function endDateToWindowValue(endDate: string): "7" | "30" | "90" {
 
 export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
   const t = useKeepInTouchTranslations();
+  const tCommon = useCommonTranslations();
   const formatter = useFormatter();
   const router = useRouter();
   const pathname = usePathname();
@@ -137,18 +137,11 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
         id: contactId,
         patch: { lastInteraction: new Date().toISOString() },
       });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("MarkCompleteSuccess"),
-          title: t("MarkComplete"),
-        }),
-      );
     } catch {
       notifications.show(
         errorNotificationTemplate({
           description: t("MarkCompleteFailed"),
-          title: t("MarkComplete"),
+          title: t("CouldNotMarkComplete"),
         }),
       );
     } finally {
@@ -165,18 +158,11 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
 
     try {
       await patchContact.mutateAsync({ id: contactId, patch: { keepFrequencyDays } });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: "",
-          title: t("FrequencyUpdated"),
-        }),
-      );
     } catch {
       notifications.show(
         errorNotificationTemplate({
-          description: "",
-          title: t("FrequencyUpdateFailed"),
+          description: tCommon("feedback.tryAgain"),
+          title: t("CouldNotUpdateFrequency"),
         }),
       );
     } finally {

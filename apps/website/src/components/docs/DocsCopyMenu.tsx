@@ -34,7 +34,7 @@ function DocsCopyMenu({ githubUrl, markdownUrl, pageUrl }: DocsCopyMenuProps) {
       await navigator.clipboard.writeText(url);
       notifications.show(
         successNotificationTemplate({
-          description: docs.Copy.LinkCopiedDescription,
+          reason: "invisible",
           title: docs.Copy.LinkCopiedTitle,
         }),
       );
@@ -72,7 +72,7 @@ function DocsCopyMenu({ githubUrl, markdownUrl, pageUrl }: DocsCopyMenuProps) {
       await navigator.clipboard.writeText(markdown);
       notifications.show(
         successNotificationTemplate({
-          description: docs.Copy.MarkdownCopiedDescription,
+          reason: "invisible",
           title: docs.Copy.MarkdownCopiedTitle,
         }),
       );

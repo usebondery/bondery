@@ -3,6 +3,7 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { formatLocalCalendarDate, parseLocalCalendarDate } from "@bondery/helpers/date";
+import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   errorNotificationTemplate,
   ModalFooter,
@@ -22,6 +23,7 @@ import { schemaResolver, useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { IconCalendarPlus, IconCheck } from "@tabler/icons-react";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
@@ -42,6 +44,7 @@ import {
   useCreateMore,
   useModalDismiss,
 } from "@/lib/modals";
+import { routeAssert } from "@/lib/navigation/route/assert";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import {
   useCreateInteractionMutation,
@@ -131,6 +134,7 @@ function NewActivityForm({
 }: NewActivityFormProps) {
   const tCommon = useCommonTranslations();
   const t = useInteractionsPageTranslations();
+  const router = useRouter();
   const getInteractionTypeLabel = useInteractionTypeLabel();
   const createInteractionMutation = useCreateInteractionMutation();
   const updateInteractionMutation = useUpdateInteractionMutation(activity?.id ?? "");
@@ -286,14 +290,19 @@ function NewActivityForm({
         },
       );
 
-      notifications.show(
-        successNotificationTemplate({
-          description: activity ? t("ActivityUpdated") : t("ActivityCreated"),
-          title: t("SuccessTitle"),
-        }),
-      );
-
       if (!isEditMode && createMore) {
+        notifications.show(
+          successNotificationTemplate({
+            action: {
+              label: tCommon("actions.viewInteraction"),
+              onClick: () => {
+                router.push(routeAssert(WEBAPP_ROUTES.INTERACTIONS));
+              },
+            },
+            reason: "elsewhere",
+            title: t("ActivityCreatedTitle", { name: values.title.trim() }),
+          }),
+        );
         form.setFieldValue("title", "");
         form.setFieldValue("description", "");
         form.setFieldValue("participantIds", resolvedInitialParticipantIds);
@@ -311,7 +320,9 @@ function NewActivityForm({
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: activity
+            ? t("CouldNotUpdate", { name: values.title.trim() })
+            : t("CouldNotCreate", { name: values.title.trim() }),
         }),
       );
     } finally {

@@ -8,7 +8,6 @@ import {
   ModalFooter,
   ModalTitle,
   PeopleMultiPickerInput,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import {
   type ContactPreview,
@@ -221,12 +220,6 @@ function TagEditorModalBody({
         captureEvent("tags:tag_create");
 
         closeModalSync();
-        notifications.show(
-          successNotificationTemplate({
-            description: t("CreateSuccessDescription"),
-            title: t("CreateSuccessTitle"),
-          }),
-        );
 
         let areMembersSynced = selectedIds.length === 0;
         if (selectedIds.length > 0) {
@@ -277,12 +270,6 @@ function TagEditorModalBody({
 
         notifications.hide(loadingId);
         closeModalSync();
-        notifications.show(
-          successNotificationTemplate({
-            description: t("SaveSuccessDescription"),
-            title: t("SaveSuccessTitle"),
-          }),
-        );
 
         try {
           onUpdated(
@@ -337,12 +324,6 @@ function TagEditorModalBody({
           captureEvent("tags:tag_delete");
 
           closeModalSync();
-          notifications.show(
-            successNotificationTemplate({
-              description: t("DeleteSuccessDescription"),
-              title: t("DeleteSuccessTitle"),
-            }),
-          );
           onDeleted(tag.id);
         } catch (error) {
           notifications.show(

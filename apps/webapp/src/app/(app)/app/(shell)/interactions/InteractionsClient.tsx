@@ -178,18 +178,11 @@ export function InteractionsClient() {
       onConfirm: async () => {
         try {
           await deleteInteractionMutation.mutateAsync(activity.id);
-
-          notifications.show(
-            successNotificationTemplate({
-              description: t("ActivityDeleted"),
-              title: t("SuccessTitle"),
-            }),
-          );
         } catch {
           notifications.show(
             errorNotificationTemplate({
               description: t("DeleteFailed"),
-              title: t("ErrorTitle"),
+              title: t("CouldNotDelete"),
             }),
           );
         }
@@ -219,7 +212,7 @@ export function InteractionsClient() {
     });
 
     try {
-      await createInteractionMutation.mutateAsync({
+      const created = await createInteractionMutation.mutateAsync({
         date: activity.date,
         description: activity.description ?? "",
         participantIds,
@@ -229,9 +222,19 @@ export function InteractionsClient() {
 
       notifications.update({
         ...successNotificationTemplate({
-          description: t("ActivityDuplicated"),
+          action: {
+            label: tCommon("actions.viewInteraction"),
+            onClick: () => {
+              openNewActivityModal({
+                activity: created,
+                contacts,
+                contactsHasMore,
+              });
+            },
+          },
           icon: <IconCopy size={18} />,
-          title: t("SuccessTitle"),
+          reason: "elsewhere",
+          title: t("ActivityDuplicated"),
         }),
         id: loadingNotificationId,
       });
@@ -239,7 +242,7 @@ export function InteractionsClient() {
       notifications.update({
         ...errorNotificationTemplate({
           description: t("DuplicateFailed"),
-          title: t("ErrorTitle"),
+          title: t("CouldNotDuplicate"),
         }),
         id: loadingNotificationId,
       });

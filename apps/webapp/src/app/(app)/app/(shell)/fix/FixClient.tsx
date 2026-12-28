@@ -2,11 +2,7 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import {
-  errorNotificationTemplate,
-  PersonChip,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, PersonChip } from "@bondery/mantine-next";
 import { Button, Group, Paper, SegmentedControl, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowMerge, IconEye, IconEyeOff, IconRefresh } from "@tabler/icons-react";
@@ -70,24 +66,13 @@ export function FixClient() {
 
   const handleRefreshSuggestions = async () => {
     try {
-      const refreshPayload = await refreshMutation.mutateAsync();
-      const recommendationsCount = Math.max(0, Number(refreshPayload.recommendationsCount) || 0);
+      await refreshMutation.mutateAsync();
       setShowDeclined(false);
-
-      notifications.show(
-        successNotificationTemplate({
-          description:
-            recommendationsCount === 0
-              ? t("NoNewSuggestionsFound")
-              : t("NewSuggestionsFound", { count: recommendationsCount }),
-          title: t("SuccessTitle"),
-        }),
-      );
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: t("CouldNotRefresh"),
         }),
       );
     }
@@ -102,17 +87,11 @@ export function FixClient() {
 
     try {
       await restoreMutation.mutateAsync(recommendationId);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("RestoreSuccess"),
-          title: t("SuccessTitle"),
-        }),
-      );
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: t("CouldNotRestore"),
         }),
       );
     } finally {

@@ -66,8 +66,8 @@ export function ContactActionMenu({
 
       notifications.show(
         successNotificationTemplate({
-          description: tActions("ExportSuccessDescription"),
-          title: tActions("ExportSuccess"),
+          reason: "invisible",
+          title: tActions("ExportSuccessDescription"),
         }),
       );
     } catch (error) {
