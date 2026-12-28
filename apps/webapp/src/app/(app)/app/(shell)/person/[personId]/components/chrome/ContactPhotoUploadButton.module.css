@@ -1,0 +1,8 @@
+/* The phone layout puts the avatar on its own row, so 96px is enough. */
+@media (max-width: 47.99em) {
+  .avatar.avatar {
+    inline-size: 6rem;
+    min-inline-size: 6rem;
+    block-size: 6rem;
+  }
+}

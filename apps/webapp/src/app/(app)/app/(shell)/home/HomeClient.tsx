@@ -4,11 +4,9 @@ import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   ActionIconLink,
   errorNotificationTemplate,
-  Kbd,
   loadingNotificationTemplate,
   ModalTitle,
   PersonChip,
-  parseShortcutKeys,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type {
@@ -17,7 +15,7 @@ import type {
   PersonPreview,
   UserSettingsResponse,
 } from "@bondery/schemas";
-import { Button, Group, Paper, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
+import { Group, Paper, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { useHotkeys } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
@@ -350,47 +348,18 @@ export function HomeClient({
       <Stack gap="xl">
         <PageHeader
           icon={IconHome}
-          primaryAction={
-            <Tooltip
-              label={
-                <Group gap="xs" wrap="nowrap">
-                  <Text inherit size="xs">
-                    {t("AddInteraction")}
-                  </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.LOG_INTERACTION)} size="xs" />
-                </Group>
-              }
-            >
-              <Button
-                leftSection={<IconCalendarPlus size={16} />}
-                onClick={handleLogInteraction}
-                size="md"
-              >
-                {t("AddInteraction")}
-              </Button>
-            </Tooltip>
-          }
-          secondaryAction={
-            <Tooltip
-              label={
-                <Group gap="xs" wrap="nowrap">
-                  <Text inherit size="xs">
-                    {t("AddPerson")}
-                  </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.ADD_PERSON)} size="xs" />
-                </Group>
-              }
-            >
-              <Button
-                leftSection={<IconUserPlus size={16} />}
-                onClick={handleAddPerson}
-                size="md"
-                variant="outline"
-              >
-                {t("AddPerson")}
-              </Button>
-            </Tooltip>
-          }
+          primaryAction={{
+            icon: IconCalendarPlus,
+            label: t("AddInteraction"),
+            onClick: handleLogInteraction,
+            shortcut: HOTKEYS.LOG_INTERACTION,
+          }}
+          secondaryAction={{
+            icon: IconUserPlus,
+            label: t("AddPerson"),
+            onClick: handleAddPerson,
+            shortcut: HOTKEYS.ADD_PERSON,
+          }}
           title={t("Title")}
         />
 

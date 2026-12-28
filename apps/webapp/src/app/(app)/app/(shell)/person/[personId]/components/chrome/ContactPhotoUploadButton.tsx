@@ -3,6 +3,11 @@
 import { openPhotoUploadModal } from "@/components/photo/openPhotoUploadModal";
 import { useUploadContactPhotoMutation } from "@/lib/query/hooks/useContactMutations";
 import { ContactAvatar } from "./ContactAvatar";
+import classes from "./ContactPhotoUploadButton.module.css";
+
+const styles = {
+  avatar: classes["avatar"] ?? "",
+};
 
 interface ContactPhotoUploadButtonProps {
   avatarUrl: string | null;
@@ -40,6 +45,7 @@ export function ContactPhotoUploadButton({
   return (
     <ContactAvatar
       avatarUrl={avatarUrl}
+      className={styles.avatar}
       contactName={contactName}
       firstName={firstName}
       lastName={lastName}

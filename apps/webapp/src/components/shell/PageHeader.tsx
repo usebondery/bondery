@@ -2,78 +2,78 @@
 
 import type { DocId } from "@bondery/helpers";
 import { ActionIconButton, ActionIconLink, type AppHref, HelpButton } from "@bondery/mantine-next";
-import { Flex, Group, Title } from "@mantine/core";
+import { Box, Flex, Group, Title } from "@mantine/core";
 import type { Icon } from "@tabler/icons-react";
 import { IconArrowLeft } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
+import { PageFloatingActions } from "./PageFloatingActions";
 import classes from "./PageHeader.module.css";
+import {
+  type PageHeaderAction,
+  PageHeaderActionButton,
+  PageHeaderActionIcon,
+} from "./PageHeaderAction";
 
 const styles = {
-  actions: classes["actions"] ?? "",
+  controls: classes["controls"] ?? "",
+  title: classes["title"] ?? "",
 };
 
 interface PageHeaderProps {
-  action?: ReactNode;
   backHref?: AppHref;
   backOnClick?: () => void;
+  /**
+   * Controls that change what the page shows, such as a view switch or a time window.
+   * They stay in the header at every width and span the full width on a phone.
+   */
+  controls?: ReactNode;
   helpDoc?: DocId;
   helpLabel?: string;
   icon: Icon;
-  primaryAction?: ReactNode;
-  secondaryAction?: ReactNode;
+  /** Kebab menu for the item this page shows. Sits at the end of the title row. */
+  menu?: ReactNode;
+  /** Main action. A phone shows it as a floating icon button. */
+  primaryAction?: PageHeaderAction;
+  /** Second action. A phone shows it beside the primary one. */
+  secondaryAction?: PageHeaderAction;
   title: string;
 }
 
-function PageHeaderActions({ children }: { children: ReactNode }) {
-  return (
-    <Flex
-      align={{ base: "stretch", sm: "center" }}
-      className={styles.actions}
-      direction={{ base: "column", sm: "row" }}
-      gap="sm"
-      justify="flex-end"
-      w={{ base: "100%", sm: "auto" }}
-    >
-      {children}
-    </Flex>
-  );
-}
-
+/**
+ * Page title row with its actions.
+ *
+ * From `sm` up the actions are labelled buttons beside the title. Below `sm` they leave the
+ * header and float at the bottom end of the screen as icon buttons, in reach of the thumb. An
+ * action with `phonePlacement: "header"` stays in the title row as an icon button instead.
+ */
 export function PageHeader({
   icon: HeaderIcon,
   title,
   helpDoc,
   helpLabel,
-  action,
+  menu,
+  controls,
   primaryAction,
   secondaryAction,
   backHref,
   backOnClick,
 }: PageHeaderProps) {
   const tCommon = useCommonTranslations();
-  const resolveResolvedAction = () => {
-    if (action) {
-      return <PageHeaderActions>{action}</PageHeaderActions>;
-    }
-    return primaryAction || secondaryAction ? (
-      <PageHeaderActions>
-        {secondaryAction}
-        {primaryAction}
-      </PageHeaderActions>
-    ) : undefined;
-  };
-  const resolvedAction = resolveResolvedAction();
+  const actions = [secondaryAction, primaryAction].filter((action) => action !== undefined);
+  const headerActions = actions.filter((action) => action.phonePlacement === "header");
+  const hasBack = Boolean(backOnClick ?? backHref);
+  const hasFloatingActions = actions.length > headerActions.length;
 
   return (
     <Flex
       align={{ base: "stretch", sm: "center" }}
+      data-page-floating-actions={hasFloatingActions || undefined}
       direction={{ base: "column", sm: "row" }}
       gap="sm"
-      justify={resolvedAction ? { base: "flex-start", sm: "space-between" } : "flex-start"}
-      mb="xl"
+      mb={{ base: "md", sm: "xl" }}
     >
-      <Group gap="sm" wrap="wrap">
+      <Group flex={1} gap="sm" miw={0} wrap="nowrap">
         {backOnClick ? (
           <ActionIconButton
             aria-label={tCommon("a11y.back")}
@@ -83,7 +83,7 @@ export function PageHeader({
             variant="default"
           />
         ) : null}
-        {!backOnClick && backHref && (
+        {!backOnClick && backHref ? (
           <ActionIconLink
             ariaLabel={tCommon("a11y.back")}
             href={backHref}
@@ -91,12 +91,42 @@ export function PageHeader({
             size="xl"
             variant="default"
           />
-        )}
-        <HeaderIcon size={32} stroke={1.5} />
-        <Title order={1}>{title}</Title>
+        ) : null}
+        <Box
+          component="span"
+          display={{ base: hasBack ? "none" : "inline-flex", sm: "inline-flex" }}
+          style={{ flexShrink: 0 }}
+        >
+          <HeaderIcon size={28} stroke={1.5} />
+        </Box>
+        <Title className={styles.title} lineClamp={2} order={1}>
+          {title}
+        </Title>
         {helpLabel ? <HelpButton doc={helpDoc} label={helpLabel} /> : null}
+        {menu || headerActions.length > 0 ? (
+          <Group gap="xs" ms="auto" wrap="nowrap">
+            {headerActions.map((action) => (
+              <PageHeaderActionIcon action={action} hiddenFrom="sm" key={action.label} size={44} />
+            ))}
+            {menu}
+          </Group>
+        ) : null}
       </Group>
-      {resolvedAction}
+
+      {controls ? <Box className={styles.controls}>{controls}</Box> : null}
+
+      {actions.length > 0 ? (
+        <Group gap="sm" visibleFrom="sm" wrap="nowrap">
+          {secondaryAction ? (
+            <PageHeaderActionButton action={secondaryAction} variant="outline" />
+          ) : null}
+          {primaryAction ? <PageHeaderActionButton action={primaryAction} /> : null}
+        </Group>
+      ) : null}
+
+      {hasFloatingActions ? (
+        <PageFloatingActions primaryAction={primaryAction} secondaryAction={secondaryAction} />
+      ) : null}
     </Flex>
   );
 }

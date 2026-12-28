@@ -30,10 +30,11 @@ export function LoginBrandShell({
   return (
     <Flex
       align="center"
+      // Same phone gutter as the signed-in shell (`AppShellMainScrollArea`).
       bg="light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8))"
       justify="center"
       mih="100dvh"
-      p="xl"
+      p={{ base: "md", sm: "xl" }}
     >
       <Card
         h={{ md: "calc(80dvh - var(--mantine-spacing-xl) * 2)" }}
@@ -46,7 +47,12 @@ export function LoginBrandShell({
         withBorder
       >
         <Flex direction={{ base: "column", md: "row" }} h="100%">
-          <Stack flex={1} gap="xl" p="xl" style={{ backgroundColor: BRAND_PRIMARY_COLOR }}>
+          <Stack
+            flex={1}
+            gap="xl"
+            p={{ base: "md", sm: "xl" }}
+            style={{ backgroundColor: BRAND_PRIMARY_COLOR }}
+          >
             <Logo
               ariaLabel={t("LogoAriaLabel")}
               color="white"
@@ -81,7 +87,7 @@ export function LoginBrandShell({
               </Flex>
             )}
           </Stack>
-          <Flex align="center" flex={1} justify="center" p="xl">
+          <Flex align="center" flex={1} justify="center" p={{ base: "md", sm: "xl" }}>
             {loading ? (
               <Loader
                 aria-label={tCommon("a11y.loading")}

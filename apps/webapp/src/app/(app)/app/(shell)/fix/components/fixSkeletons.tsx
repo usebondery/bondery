@@ -41,7 +41,7 @@ export function FixPageSkeleton() {
   return (
     <PageWrapper>
       {/* Header: Active/Hidden SegmentedControl (~200px) + Refresh button (~100px) */}
-      <PageHeaderSkeleton primaryActionWidth={100} secondaryActionWidth={200} />
+      <PageHeaderSkeleton controlsWidth={200} primaryActionWidth={190} />
 
       <Stack
         gap="md"

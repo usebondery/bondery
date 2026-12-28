@@ -1,17 +1,19 @@
 import { getUserFacingError } from "@bondery/helpers/api";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import {
+  DotsMenuButton,
+  errorNotificationTemplate,
+  successNotificationTemplate,
+} from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
-import { Button, Menu, MenuItem, Tooltip } from "@mantine/core";
+import { Menu, MenuItem, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconArrowMerge,
   IconBrandLinkedin,
-  IconDotsVertical,
   IconId,
   IconShare,
   IconTrash,
 } from "@tabler/icons-react";
-import { cn } from "cn";
 import { useState } from "react";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
 import { downloadContactVcard } from "@/lib/api/domains/contacts";
@@ -87,15 +89,11 @@ export function ContactActionMenu({
       onClose={() => setOpened(false)}
       onOpen={() => setOpened(true)}
       opened={opened}
+      position="bottom-end"
       shadow="md"
     >
       <Menu.Target>
-        <Button
-          className={cn("button-scale-effect", opened && "button-scale-effect-active")}
-          leftSection={<IconDotsVertical size={18} />}
-        >
-          {tActions("ActionsButton")}
-        </Button>
+        <DotsMenuButton aria-label={tActions("ActionsButton")} opened={opened} size="xl" />
       </Menu.Target>
 
       <Menu.Dropdown>

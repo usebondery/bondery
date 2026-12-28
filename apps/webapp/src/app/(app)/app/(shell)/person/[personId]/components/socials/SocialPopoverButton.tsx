@@ -1,8 +1,20 @@
 "use client";
 
-import { ActionIconLink, hrefAssert } from "@bondery/mantine-next";
+import { ActionIconLink, ButtonLink, hrefAssert } from "@bondery/mantine-next";
 import { Popover, Tooltip } from "@mantine/core";
+import { IconExternalLink } from "@tabler/icons-react";
 import type { ReactNode } from "react";
+import classes from "./SocialsSection.module.css";
+
+const styles = {
+  button: classes["button"] ?? "",
+  openLink: classes["openLink"] ?? "",
+};
+
+/** True on a touch screen. Matches the `hover: none` rule in `SocialsSection.module.css`. */
+function hasNoHover(): boolean {
+  return window.matchMedia("(hover: none)").matches;
+}
 
 export interface SocialPopoverButtonProps {
   ariaLabel: string;
@@ -22,6 +34,11 @@ export interface SocialPopoverButtonProps {
   tooltipLabel: string;
 }
 
+/**
+ * Channel icon with an edit popover. With a mouse, hover opens the popover and a click follows
+ * the link. On a touch screen there is no hover, so a tap opens the popover, which then also
+ * holds the link. Without this a tap on a filled channel leaves the page and never edits it.
+ */
 export function SocialPopoverButton({
   field,
   isOpen,
@@ -46,6 +63,7 @@ export function SocialPopoverButton({
       arrowPosition="center"
       middlewares={{ flip: true, shift: true }}
       offset={8}
+      onDismiss={() => onScheduleClose(field)}
       opened={isOpen}
       position="bottom"
       shadow="md"
@@ -56,11 +74,19 @@ export function SocialPopoverButton({
       <Popover.Target>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: hover/focus wrapper for Mantine Popover.Target */}
         {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: same wrapper; the focusable child is the link inside it */}
+        {/* biome-ignore lint/a11y/useKeyWithClickEvents: touch only; the keyboard opens the popover through focus */}
         <span
           onBlurCapture={(event) => {
             const nextFocused = event.relatedTarget as Node | null;
             if (!event.currentTarget.contains(nextFocused)) {
               onScheduleClose(field);
+            }
+          }}
+          onClick={(event) => {
+            if (hasNoHover()) {
+              event.preventDefault();
+              onCancelClose();
+              onHoverOpen(field);
             }
           }}
           onFocusCapture={() => {
@@ -77,13 +103,14 @@ export function SocialPopoverButton({
           <Tooltip label={tooltipLabel}>
             <ActionIconLink
               ariaLabel={ariaLabel}
+              className={styles.button}
               color={color}
               disabled={disabled && !loading}
               href={canNavigate && href ? hrefAssert(href) : undefined}
               icon={icon}
               loading={loading}
               onClick={() => {
-                if (canNavigate) {
+                if (canNavigate && !hasNoHover()) {
                   onLinkClick?.();
                 }
               }}
@@ -96,10 +123,29 @@ export function SocialPopoverButton({
       </Popover.Target>
 
       <Popover.Dropdown
+        // The field takes focus when it opens. That blurs the icon, which would close the popover.
+        onFocusCapture={onCancelClose}
         onMouseEnter={onCancelClose}
         onMouseLeave={() => onScheduleClose(field)}
         p="sm"
       >
+        {canNavigate && href ? (
+          <div className={styles.openLink}>
+            <ButtonLink
+              color={color}
+              fullWidth
+              href={hrefAssert(href)}
+              leftSection={<IconExternalLink size={16} />}
+              mb="xs"
+              onClick={onLinkClick}
+              size="md"
+              target={target}
+              variant="light"
+            >
+              {tooltipLabel}
+            </ButtonLink>
+          </div>
+        ) : null}
         {children}
       </Popover.Dropdown>
     </Popover>

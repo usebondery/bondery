@@ -3,24 +3,12 @@
 import { detachPromise } from "@bondery/helpers/async";
 import {
   errorNotificationTemplate,
-  Kbd,
   loadingNotificationTemplate,
   ModalTitle,
-  parseShortcutKeys,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Activity, InteractionParticipant, PersonPreview } from "@bondery/schemas";
-import {
-  Button,
-  Center,
-  Group,
-  Loader,
-  Popover,
-  Stack,
-  Text,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
+import { Center, Group, Loader, Popover, Stack, Text, TextInput } from "@mantine/core";
 import { useDebouncedCallback, useHotkeys } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
@@ -369,36 +357,17 @@ export function InteractionsClient() {
           helpDoc="concepts.interactions"
           helpLabel={t("HeaderDescription")}
           icon={IconTimelineEventText}
-          primaryAction={
-            <Tooltip
-              label={
-                <Group gap="xs" wrap="nowrap">
-                  <Text inherit size="xs">
-                    {t("AddActivity")}
-                  </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.LOG_INTERACTION)} size="xs" />
-                </Group>
-              }
-            >
-              <Button
-                leftSection={<IconCalendarPlus size={16} />}
-                onClick={() => {
-                  openNewActivityModal({
-                    contacts,
-                    contactsHasMore,
-                  });
-                }}
-                size="md"
-              >
-                {t("AddActivity")}
-              </Button>
-            </Tooltip>
-          }
+          primaryAction={{
+            icon: IconCalendarPlus,
+            label: t("AddActivity"),
+            onClick: () => openNewActivityModal({ contacts, contactsHasMore }),
+            shortcut: HOTKEYS.LOG_INTERACTION,
+          }}
           title={t("PageTitle")}
         />
 
         <Stack className="mx-auto w-full max-w-2xl" gap="md">
-          <Group gap="sm" wrap="nowrap">
+          <Group className="phoneToolbar" gap="sm" wrap="nowrap">
             <InteractionsSearchInput
               initialValue={urlSearch}
               loading={isSearchPending || (isFetching && !isFetchingNextPage)}

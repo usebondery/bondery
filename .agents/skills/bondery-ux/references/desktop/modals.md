@@ -1,6 +1,6 @@
 # Modals (desktop / webapp)
 
-Webapp modals for keyboard + pointer users. Mobile equivalent: `ui/Sheet` — see [mobile/action-sheets-and-keyboard.md](../mobile/action-sheets-and-keyboard.md).
+Webapp modals. Below `sm` each modal is a bottom sheet, see [Phone sheet](#phone-sheet). Expo equivalent: `ui/Sheet` — see [mobile/action-sheets-and-keyboard.md](../mobile/action-sheets-and-keyboard.md).
 
 ---
 
@@ -45,13 +45,26 @@ See `apps/webapp/src/lib/modals/README.md`. CI: `pnpm run check:modal-patterns -
 
 One component owns the button row — do not nest in another `Group`.
 
-| Props                                                                                                               | Role                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dangerLabel` + `onDanger`                                                                                          | Left destructive (`IconTrash`)                                                                                                                                                                                                                        |
-| `backLabel` + `onBack`                                                                                              | Import wizards                                                                                                                                                                                                                                        |
-| `cancelLabel` + `onCancel`                                                                                          | Dismiss                                                                                                                                                                                                                                               |
-| `actionLabel` / `actionType="submit"`                                                                               | Primary                                                                                                                                                                                                                                               |
-| `createMoreLabel` + `onCreateMoreChange` (+ `createMoreChecked`, `createMoreDisabled`, `createMoreAriaDescription`) | Switch for repetitive **create** only. Below `sm` it sits above Cancel + primary. From `sm` up it sits in the left cluster. App passes the translated label. Do not combine with `dangerLabel` / `backLabel`. See [create-more.md](./create-more.md). |
+| Props                                                                                                               | Role                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dangerLabel` + `onDanger`                                                                                          | Left destructive (`IconTrash`)                                                                                                                                                                                                                          |
+| `backLabel` + `onBack`                                                                                              | Import wizards                                                                                                                                                                                                                                          |
+| `cancelLabel` + `onCancel`                                                                                          | Dismiss                                                                                                                                                                                                                                                 |
+| `actionLabel` / `actionType="submit"`                                                                               | Primary                                                                                                                                                                                                                                                 |
+| `createMoreLabel` + `onCreateMoreChange` (+ `createMoreChecked`, `createMoreDisabled`, `createMoreAriaDescription`) | Switch for repetitive **create** only. Below `sm` it sits above the primary action. From `sm` up it sits in the left cluster. App passes the translated label. Do not combine with `dangerLabel` / `backLabel`. See [create-more.md](./create-more.md). |
+
+---
+
+## Phone sheet
+
+Below `sm` the theme turns each Mantine `Modal` into a bottom sheet (`Modal/modalSheet.css` in `packages/mantine-next`). Callers change nothing. There is no separate drawer component.
+
+- Full width, rounded top corners, slides up from the bottom edge, clear of the safe area.
+- `ModalFooter` stacks full-width pill buttons in this order: Create more switch, primary, Cancel, Back, danger. The DOM order matches, so the focus order is the same.
+- The footer stays at the bottom edge while a long form scrolls.
+- Always use `ModalFooter`. A button row made by hand does not get this layout.
+- The sheet closes with X, a tap outside or Escape. It has no drag handle, because it does not support a swipe.
+- Do not set `radius`, `yOffset` or `fullScreen`. For a height, use `MODAL_SCROLL_MAX_HEIGHT` or `MODAL_PANEL_MAX_HEIGHT`: both adapt to the sheet.
 
 ---
 

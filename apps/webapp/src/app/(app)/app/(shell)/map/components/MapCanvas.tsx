@@ -9,9 +9,14 @@ import {
   type PeopleMapProps,
 } from "@/components/map/PeopleMap";
 import type { MapSelfLocation } from "@/components/map/useMapGeolocation";
-import { MAP_CORNER_RADIUS_PX, MAP_HEIGHT_PX } from "../utils/mapConstants";
+import { MAP_HEIGHT_PX } from "../utils/mapConstants";
 import type { MapView } from "../utils/types";
+import classes from "./MapCanvas.module.css";
 import { MapControlsPanel } from "./MapControlsPanel";
+
+const styles = {
+  canvas: classes["canvas"] ?? "",
+};
 
 interface MapCanvasProps {
   avatarUrl: string | null;
@@ -56,10 +61,8 @@ export function MapCanvas({
   view,
 }: MapCanvasProps) {
   return (
-    <Box aria-busy={!mapReady} pos="relative">
-      {resolvedCamera === null || !mapReady ? (
-        <Skeleton height={MAP_HEIGHT_PX} radius={MAP_CORNER_RADIUS_PX} />
-      ) : null}
+    <Box aria-busy={!mapReady} className={styles.canvas}>
+      {resolvedCamera === null || !mapReady ? <Skeleton height={MAP_HEIGHT_PX} radius={0} /> : null}
 
       {resolvedCamera ? (
         <Box
@@ -74,6 +77,7 @@ export function MapCanvas({
             center={[resolvedCamera.latitude, resolvedCamera.longitude]}
             disableAutoFit
             fetchingStatus={fetchingStatus}
+            flush
             focus={focus}
             height={MAP_HEIGHT_PX}
             markers={markers}

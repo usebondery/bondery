@@ -3,7 +3,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { Button, Paper, Stack } from "@mantine/core";
+import { Paper, Stack } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import {
   IconBrandLinkedin,
@@ -226,11 +226,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
     <PageWrapper>
       <Stack gap="xl">
         <PageHeader
-          action={
-            <Button leftSection={<IconUserPlus size={16} />} onClick={handleAddContacts} size="md">
-              {tGroupDetail("AddPeopleToGroup")}
-            </Button>
-          }
           backOnClick={() => {
             if (typeof window !== "undefined" && window.history.length > 1) {
               router.back();
@@ -239,6 +234,11 @@ export function GroupClient({ groupId }: GroupClientProps) {
             }
           }}
           icon={IconUsersGroup}
+          primaryAction={{
+            icon: IconUserPlus,
+            label: tGroupDetail("AddPeopleToGroup"),
+            onClick: handleAddContacts,
+          }}
           title={tGroupDetail("DetailPageTitle")}
         />
 

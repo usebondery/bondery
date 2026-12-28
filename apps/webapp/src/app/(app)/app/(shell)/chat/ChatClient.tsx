@@ -453,14 +453,14 @@ export function ChatClient() {
 
   const header = (
     <PageHeader
-      action={
+      helpDoc="concepts.chat"
+      helpLabel={t("description")}
+      icon={IconMessageCircle}
+      menu={
         routeSessionId ? (
           <ChatSessionActionMenu onDelete={() => confirmDeleteChatSession(routeSessionId)} />
         ) : undefined
       }
-      helpDoc="concepts.chat"
-      helpLabel={t("description")}
-      icon={IconMessageCircle}
       title={pageHeaderTitle}
     />
   );

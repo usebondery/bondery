@@ -39,11 +39,7 @@ export function SortMenu<TSortKey extends string>({
   return (
     <DropdownOptionMenu onChange={setOpened} opened={opened} width={width}>
       <MenuTarget>
-        <ToolbarMenuButton
-          isActive={isActive}
-          leftSection={<IconArrowsSort size={16} />}
-          opened={opened}
-        >
+        <ToolbarMenuButton icon={<IconArrowsSort size={16} />} isActive={isActive} opened={opened}>
           {labels.buttonLabel}
         </ToolbarMenuButton>
       </MenuTarget>

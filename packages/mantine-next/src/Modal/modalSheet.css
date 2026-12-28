@@ -1,0 +1,65 @@
+/*
+  Phone modals are bottom sheets. Every Mantine `Modal` gets this from the theme, so a caller
+  opens a modal in the usual way and never picks between a modal and a drawer.
+
+  The breakpoint is a literal because custom properties are not valid in media queries. It is
+  just under the Mantine `sm` breakpoint (48em). `PHONE_MEDIA_QUERY` holds the same value.
+*/
+.modalSheetRoot {
+  --modal-enter-transform: translateY(-30px);
+}
+
+@media (max-width: 47.99em) {
+  .modalSheetRoot {
+    --modal-enter-transform: translateY(100%);
+    --modal-content-flex: 0 0 100%;
+    --modal-content-max-height: calc(100dvh - 2rem - env(safe-area-inset-top));
+    --modal-inner-x-offset: 0;
+    --modal-inner-y-offset: 0;
+    /* The stacked footer is taller than the desktop row, so the scrolling body gives up height. */
+    --modal-scroll-max-height: min(60dvh, calc(100dvh - 19rem));
+    --modal-panel-max-height: calc(100dvh - 9rem);
+  }
+
+  /* `centered` sets the alignment on the inner element, so the override must sit there too. */
+  .modalSheetRoot .modalSheetInner.modalSheetInner {
+    --modal-inner-align: flex-end;
+  }
+
+  .modalSheetRoot .modalSheetContent.modalSheetContent {
+    border-block-end: 0;
+    border-start-start-radius: var(--mantine-radius-lg);
+    border-start-end-radius: var(--mantine-radius-lg);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .modalSheetBody {
+    padding-block-end: calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom));
+  }
+
+  /* iOS zooms the page when a focused field has text below 16px. */
+  .modalSheetBody :is(input, textarea, select) {
+    font-size: max(1rem, 16px);
+  }
+
+  /* The actions stay in reach while a long form scrolls behind them. */
+  .modalSheetBody:has(.modalFooter) {
+    padding-block-end: 0;
+  }
+
+  .modalFooter {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 10;
+    padding-block: var(--mantine-spacing-xs)
+      calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom));
+    background-color: var(--mantine-color-body);
+  }
+}
+
+@media (max-width: 47.99em) and (prefers-reduced-motion: reduce) {
+  .modalSheetRoot {
+    --modal-enter-transform: none;
+  }
+}

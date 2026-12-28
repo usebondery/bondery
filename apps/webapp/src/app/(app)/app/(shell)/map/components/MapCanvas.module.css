@@ -1,0 +1,14 @@
+/*
+  The map spans the page edge to edge. The margins undo the shell scroller inset (`md`) and, from
+  `sm` up, the `PageWrapper` gutter (`xl`). Literal breakpoint: see `PageHeader.module.css`.
+*/
+.canvas {
+  position: relative;
+  margin-inline: calc(-1 * var(--mantine-spacing-md));
+}
+
+@media (min-width: 48em) {
+  .canvas {
+    margin-inline: calc(-1 * (var(--mantine-spacing-md) + var(--mantine-spacing-xl)));
+  }
+}

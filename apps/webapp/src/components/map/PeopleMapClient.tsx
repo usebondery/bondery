@@ -43,6 +43,8 @@ interface PeopleMapClientProps {
   disableAutoFit?: boolean;
   disableChipNavigation?: boolean;
   fetchingStatus?: string | null;
+  /** Drop the border, radius and shadow for a map that spans the page edge to edge. */
+  flush?: boolean;
   focus?: PeopleMapFocus | null;
   height?: number;
   hideZoomControls?: boolean;
@@ -77,6 +79,7 @@ export function PeopleMapClient({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
+  flush = false,
   myLocationControl = null,
   selfLocation = null,
   selfMarker = null,
@@ -92,6 +95,8 @@ export function PeopleMapClient({
   const showSkeleton = loading === true || !isMapReady;
   const showZoomControls = !hideZoomControls && isMapReady && !loading;
 
+  const cornerRadius = flush ? 0 : MAP_CORNER_RADIUS_PX;
+
   const handleMapLoad = () => {
     setIsMapReady(true);
     if (didNotifyReadyRef.current) {
@@ -106,10 +111,10 @@ export function PeopleMapClient({
       aria-busy={showSkeleton}
       h={height}
       pos="relative"
-      radius={MAP_CORNER_RADIUS_PX}
-      shadow="sm"
+      radius={cornerRadius}
+      shadow={flush ? "none" : "sm"}
       style={{ overflow: "hidden", zIndex: 0 }}
-      withBorder
+      withBorder={!flush}
     >
       <MapLibreMap
         attributionControl={false}
@@ -162,7 +167,7 @@ export function PeopleMapClient({
       {showSkeleton ? (
         <Skeleton
           height="100%"
-          radius={MAP_CORNER_RADIUS_PX}
+          radius={cornerRadius}
           style={{ inset: 0, position: "absolute", zIndex: 2 }}
           width="100%"
         />

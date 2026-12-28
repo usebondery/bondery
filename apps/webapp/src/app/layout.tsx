@@ -33,6 +33,8 @@ const BONDERY_RUNTIME_CONFIG_SCRIPT_ID = "bondery-runtime-config";
 export const metadata = rootMetadata;
 
 export const viewport: Viewport = {
+  // The keyboard shrinks the layout, so a bottom sheet and its actions stay above it.
+  interactiveWidget: "resizes-content",
   viewportFit: "cover",
 };
 

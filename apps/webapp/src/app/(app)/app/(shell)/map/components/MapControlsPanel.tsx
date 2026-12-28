@@ -1,7 +1,7 @@
 "use client";
 
 import type { ContactAddressEntry } from "@bondery/schemas";
-import { Group, Paper, SegmentedControl, Stack, Tooltip } from "@mantine/core";
+import { Box, Flex, Group, Paper, SegmentedControl, Tooltip } from "@mantine/core";
 import { IconHome, IconMapPin, IconSearch } from "@tabler/icons-react";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
 import { useFeature } from "@/hooks/useFeature";
@@ -17,7 +17,7 @@ interface MapControlsPanelProps {
   view: MapView;
 }
 
-/** Floating panel over the map: view switcher and location search. */
+/** Floating panel across the top of the map: view switcher and location search. */
 export function MapControlsPanel({
   locationQuery,
   onLocationQueryChange,
@@ -30,15 +30,20 @@ export function MapControlsPanel({
 
   return (
     <Paper
+      left={12}
       p="xs"
       pos="absolute"
       radius="md"
       right={12}
       shadow="sm"
-      style={{ width: "min(320px, calc(100% - 96px))", zIndex: MAP_CHROME_Z_INDEX }}
+      style={{ zIndex: MAP_CHROME_Z_INDEX }}
       top={12}
     >
-      <Stack gap="xs">
+      <Flex
+        align={{ base: "stretch", sm: "center" }}
+        direction={{ base: "column", sm: "row" }}
+        gap="xs"
+      >
         <SegmentedControl
           data={[
             {
@@ -64,25 +69,26 @@ export function MapControlsPanel({
               value: "addresses",
             },
           ]}
-          fullWidth
+          flex={addressLookup.isAvailable ? "none" : 1}
           onChange={onViewChange}
-          size="xs"
           value={view}
         />
         {/* Place search is the one control here that cannot degrade: without the geocoder a
             text field has nothing to search, so it goes rather than sits there inert. The view
             switcher and the map itself stay, since neither needs a key. */}
         {addressLookup.isAvailable ? (
-          <LocationLookupInput
-            ariaLabel={t("SearchLabel")}
-            leftSection={<IconSearch size={16} />}
-            onChange={onLocationQueryChange}
-            onSuggestionSelect={onLocationSelect}
-            placeholder={t("SearchPlaceholder")}
-            value={locationQuery}
-          />
+          <Box flex={1}>
+            <LocationLookupInput
+              ariaLabel={t("SearchLabel")}
+              leftSection={<IconSearch size={16} />}
+              onChange={onLocationQueryChange}
+              onSuggestionSelect={onLocationSelect}
+              placeholder={t("SearchPlaceholder")}
+              value={locationQuery}
+            />
+          </Box>
         ) : null}
-      </Stack>
+      </Flex>
     </Paper>
   );
 }

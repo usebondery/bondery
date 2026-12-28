@@ -24,6 +24,11 @@ import { useSocialFieldEditor } from "../../hooks/useSocialFieldEditor";
 import { openContactEmailsModal, openContactPhonesModal } from "../chrome/openContactInfoModals";
 import { SocialPopoverButton } from "./SocialPopoverButton";
 import { SocialPopoverField, type SocialPopoverFieldConfig } from "./SocialPopoverField";
+import classes from "./SocialsSection.module.css";
+
+const styles = {
+  socials: classes["socials"] ?? "",
+};
 
 interface SocialsSectionProps {
   contact: Contact;
@@ -173,7 +178,7 @@ export function SocialsSection({
   };
   return (
     <div>
-      <Group align="center" gap="xs" wrap="wrap">
+      <Group align="center" className={styles.socials} gap="xs" wrap="wrap">
         <SocialPopoverButton
           ariaLabel={t("AriaPhone")}
           color="blue"

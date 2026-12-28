@@ -1,16 +1,19 @@
+.title {
+  min-inline-size: 0;
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
 /*
-  Phone: actions stack full width, except the back icon button, which stays
-  compact and aligns to the end edge. Use a literal breakpoint because custom
-  properties are not valid in @media queries. Match Mantine classes through
-  attribute selectors so CSS-module hashing cannot rewrite them.
+  Phone: a smaller title keeps the page content near the top. Controls span the full width. Use a
+  literal breakpoint because custom properties are not valid in @media queries.
 */
 @media (max-width: 47.99em) {
-  .actions > * {
-    inline-size: 100%;
+  .title {
+    font-size: 1.5rem;
   }
 
-  .actions > [class*="mantine-ActionIcon-root"] {
-    align-self: flex-end;
-    inline-size: auto;
+  .controls > * {
+    inline-size: 100%;
   }
 }

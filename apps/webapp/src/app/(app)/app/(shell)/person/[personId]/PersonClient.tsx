@@ -218,16 +218,6 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
     <PageWrapper>
       <Stack gap="xl">
         <PageHeader
-          action={
-            <ContactActionMenu
-              contact={contact}
-              myselfMode={myselfMode}
-              onDelete={openDeleteModal}
-              onMergeWith={openMergeWithModalForCurrentPerson}
-              onShare={openShareModal}
-              personId={personId}
-            />
-          }
           backOnClick={
             myselfMode
               ? undefined
@@ -242,6 +232,16 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
           helpDoc={myselfMode ? "concepts.myself" : undefined}
           helpLabel={myselfMode ? tPersonPage("MyselfPageDescription") : undefined}
           icon={myselfMode ? IconUserCircle : IconUser}
+          menu={
+            <ContactActionMenu
+              contact={contact}
+              myselfMode={myselfMode}
+              onDelete={openDeleteModal}
+              onMergeWith={openMergeWithModalForCurrentPerson}
+              onShare={openShareModal}
+              personId={personId}
+            />
+          }
           title={myselfMode ? tPersonPage("MyselfPageTitle") : tPersonPage("DetailsPageTitle")}
         />
 
@@ -252,7 +252,7 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
           showEnrichCard={Boolean(contact.linkedin) && !linkedInData.syncedAt}
         />
 
-        <Paper p="xl" radius="md" shadow="sm" withBorder>
+        <Paper p={{ base: "md", sm: "xl" }} radius="md" shadow="sm" withBorder>
           <Stack gap="lg">
             <ContactIdentitySection
               contact={contact}

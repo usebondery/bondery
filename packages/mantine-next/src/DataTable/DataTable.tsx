@@ -238,7 +238,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Stack>
 
       {effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
-        <ButtonGroup>
+        <ButtonGroup data-bulk-actions>
           {bulkActions.map((action) => (
             <Tooltip
               disabled={!action.disabled || !action.disabledTooltip}
@@ -246,6 +246,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
               label={action.disabled ? action.disabledTooltip : undefined}
             >
               <Button
+                className={action.icon ? "phoneIconButton" : undefined}
                 color={action.color}
                 disabled={action.disabled}
                 leftSection={action.icon}
@@ -270,7 +271,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
     (sortOptions && currentSort && onSortChange);
 
   const headerControlsContent = hasHeaderControls ? (
-    <Group>
+    <Group className="phoneToolbar">
       {onSearchChange !== undefined ? (
         <SearchInput
           initialValue={searchValue ?? ""}

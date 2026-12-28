@@ -888,6 +888,14 @@
       "node": "./dist/Modal/ModalTitle.js",
       "types": "./src/Modal/ModalTitle.tsx"
     },
+    "./Modal/modalFooter.test": {
+      "@bondery/source": "./src/Modal/modalFooter.test.ts",
+      "development": "./src/Modal/modalFooter.test.ts",
+      "default": "./dist/Modal/modalFooter.test.js",
+      "import": "./dist/Modal/modalFooter.test.js",
+      "node": "./dist/Modal/modalFooter.test.js",
+      "types": "./src/Modal/modalFooter.test.ts"
+    },
     "./Notifications/NotificationMessage": {
       "@bondery/source": "./src/Notifications/NotificationMessage.tsx",
       "development": "./src/Notifications/NotificationMessage.tsx",
@@ -1375,6 +1383,14 @@
       "import": "./dist/utils/nonEmpty.js",
       "node": "./dist/utils/nonEmpty.js",
       "types": "./src/utils/nonEmpty.ts"
+    },
+    "./utils/phoneMediaQuery": {
+      "@bondery/source": "./src/utils/phoneMediaQuery.ts",
+      "development": "./src/utils/phoneMediaQuery.ts",
+      "default": "./dist/utils/phoneMediaQuery.js",
+      "import": "./dist/utils/phoneMediaQuery.js",
+      "node": "./dist/utils/phoneMediaQuery.js",
+      "types": "./src/utils/phoneMediaQuery.ts"
     },
     "./styles": {
       "default": "./src/styles.css",

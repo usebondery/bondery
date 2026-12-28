@@ -98,8 +98,8 @@ export function ColumnVisibilityMenu<TColumn extends SortableColumnItemColumn>({
     <Menu onChange={setOpened} opened={opened} width={width}>
       <MenuTarget>
         <ToolbarMenuButton
+          icon={<IconEye size={16} />}
           isActive={hiddenColumns.length > 0}
-          leftSection={<IconEye size={16} />}
           opened={opened}
         >
           {labels.buttonLabel}

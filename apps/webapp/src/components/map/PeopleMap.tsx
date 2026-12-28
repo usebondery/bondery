@@ -50,7 +50,7 @@ export interface PeopleMapSelfMarker {
   displayName: string;
 }
 
-/** Optional third control in the zoom ActionIcon.Group (map page only). */
+/** Optional control above the zoom pair (map page only). */
 export interface PeopleMapMyLocationControl {
   ariaLabel: string;
   disabled: boolean;
@@ -65,6 +65,8 @@ export interface PeopleMapProps {
   disableChipNavigation?: boolean;
   /** Pin-query status on the map control overlay. Null hides the chip. */
   fetchingStatus?: string | null;
+  /** Drop the border, radius and shadow for a map that spans the page edge to edge. */
+  flush?: boolean;
   focus?: PeopleMapFocus | null;
   height?: number;
   hideZoomControls?: boolean;
@@ -100,6 +102,7 @@ export function PeopleMap({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
+  flush = false,
   myLocationControl = null,
   selfLocation = null,
   selfMarker = null,
@@ -110,6 +113,7 @@ export function PeopleMap({
       disableAutoFit={disableAutoFit}
       disableChipNavigation={disableChipNavigation}
       fetchingStatus={fetchingStatus}
+      flush={flush}
       focus={focus}
       height={height}
       hideZoomControls={hideZoomControls}

@@ -10,7 +10,6 @@ export const MAP_TABLE_COLUMN_KEYS: ColumnKey[] = [
 ];
 
 export const MAP_HEIGHT_PX = 560;
-export const MAP_CORNER_RADIUS_PX = 12;
 /** Above the map canvas only — keep below Mantine Tooltip portals (~300). */
 export const MAP_CHROME_Z_INDEX = 5;
 /** Default camera when URL has no valid latitude/longitude/zoom (Atlantic overview). */

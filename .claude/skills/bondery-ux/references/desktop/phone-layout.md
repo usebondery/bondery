@@ -1,0 +1,58 @@
+# Phone layout (webapp / PWA)
+
+How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the phone version of the PWA, not the Expo app. For the header and the navigation overlay, see [mobile-pwa-shell.md](./mobile-pwa-shell.md).
+
+**When to read:** adding or changing a page, a page action, a table toolbar, a modal or a form in the webapp.
+
+---
+
+## Rules
+
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge.
+
+2. **`PageHeader` owns the actions.** Pass data, not buttons:
+
+   | Prop                               | Use                                          | Desktop              | Phone                             |
+   | ---------------------------------- | -------------------------------------------- | -------------------- | --------------------------------- |
+   | `primaryAction`, `secondaryAction` | Create or add records on this page           | Labelled buttons     | Floating icon buttons, bottom end |
+   | same, `phonePlacement: "header"`   | An action used now and then, such as Refresh | Labelled button      | Icon button in the title row      |
+   | `controls`                         | View switch, time window                     | Beside the title     | Full-width row below the title    |
+   | `menu`                             | Actions on the item that the page shows      | Kebab, title row end | The same                          |
+
+3. **Floating actions create or add records on the current page.** Two at most. They never navigate between app sections and never open a speed dial. Chat, Map and Graph have none. Import contacts is the one exception to the navigation rule, because it opens the import settings. Do not build a floating button by hand: `PageHeader` also handles the safe area, the space below the content, and the bulk selection.
+
+4. **Item menus are a kebab, never a filled "Actions" button.** Use `DotsMenuButton` with `size="xl"` and the old label as `aria-label`, on every width. Primary color is for the main action of the page.
+
+5. **Toolbar buttons show only their icon on a phone.** Use `ToolbarMenuButton` (Filter, Sort, Visible columns). Its `icon` is required and its label becomes the accessible name. Do not hide the label by hand. `DataTable` bulk actions do the same when they have an `icon`.
+
+6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. See [modals.md](./modals.md#phone-sheet).
+
+7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields.
+
+8. **Touch targets are 44px. Input text is 16px or more.** iOS zooms the page when a focused field has smaller text.
+
+9. **Nothing depends on hover.** If hover opens something, a tap must open it too, and the link or action must be inside it. Example: `SocialPopoverButton`.
+
+10. **An identity block is one centered column:** photo, name, headline, location, channels. The name is one line of text that opens into labelled fields on tap.
+
+11. **Titles are 24px on a phone and 28px on desktop.** `PageHeader` sets this. Hide the page icon on a phone when a back button is present.
+
+12. **Map controls sit at the bottom end,** my location above plus and minus. View switch and search span the top.
+
+---
+
+## How to write it
+
+- Use responsive props, `hiddenFrom="sm"` and `visibleFrom="sm"`. In a CSS module use the literal `@media (max-width: 47.99em)`, because custom properties are not valid in media queries.
+- Use `useMediaQuery` only when the phone needs a different DOM order, as `ModalFooter` does.
+- Keep the skeleton in the same layout as the page.
+
+---
+
+## Checklist
+
+- [ ] No horizontal scroll and no clipped label at 390px and 320px
+- [ ] Last row is clear of the floating actions
+- [ ] Each icon-only button has an accessible name
+- [ ] Each action works with touch alone
+- [ ] Modal opens as a sheet, with the primary action in view

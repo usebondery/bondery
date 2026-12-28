@@ -24,6 +24,7 @@ export function SearchInput({
   return (
     <TextInput
       aria-label={placeholder}
+      className="toolbarSearch"
       leftSection={<IconSearch size={16} />}
       loading={loading}
       onChange={(e) => {
@@ -31,7 +32,6 @@ export function SearchInput({
         onChange(e.currentTarget.value);
       }}
       placeholder={placeholder}
-      style={{ flex: 1 }}
       value={value}
     />
   );
