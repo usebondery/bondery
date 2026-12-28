@@ -29,6 +29,7 @@ function findOnClick(root: ReactNode): (() => void) | undefined {
 }
 
 const ACTION_TOAST_ID = ["toast", "action"].join("-");
+const OVERFLOW_WRAP = /overflow-wrap/u;
 
 describe("notification message layout", () => {
   it("renders a Mantine Button for the action", () => {
@@ -46,9 +47,30 @@ describe("notification message layout", () => {
     );
 
     assert.equal(html.includes("mantine-Button-root"), true);
+    assert.equal(html.includes("mantine-Flex-root"), true);
+    assert.equal(html.includes("notificationAction"), true);
+    assert.match(html, OVERFLOW_WRAP);
     assert.equal(html.includes("View person"), true);
     assert.equal(html.includes("Open the new record"), true);
     assert.equal(html.includes("Anna added"), true);
+  });
+
+  it("wraps a long word in the title", () => {
+    const longWord = "A".repeat(80);
+    const html = renderToStaticMarkup(
+      createElement(
+        MantineProvider,
+        { theme: bonderyTheme },
+        createElement(NotificationMessage, {
+          action: { label: "View person", onClick: () => undefined },
+          id: ACTION_TOAST_ID,
+          title: longWord,
+        }),
+      ),
+    );
+
+    assert.equal(html.includes(longWord), true);
+    assert.match(html, OVERFLOW_WRAP);
   });
 
   it("runs onClick and hides that id", () => {

@@ -94,6 +94,15 @@ describe("notification templates and auto-close", () => {
     assert.equal(props.description, undefined);
     assert.equal(props.action.label, "View person");
     assert.equal(props.id, payload.id);
+    assert.deepEqual(payload.styles, {
+      body: { overflow: "visible" },
+      description: { overflow: "visible" },
+    });
+  });
+
+  it("does not set overflow styles when there is no action", () => {
+    const payload = successNotificationTemplate(INVISIBLE);
+    assert.equal(payload.styles, undefined);
   });
 
   it("keeps a caller id on an update payload", () => {

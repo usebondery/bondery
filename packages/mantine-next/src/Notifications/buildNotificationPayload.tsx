@@ -1,4 +1,5 @@
 import { randomId } from "@mantine/hooks";
+import type { NotificationData } from "@mantine/notifications";
 import type { ReactNode } from "react";
 import { NotificationMessage } from "#Notifications/NotificationMessage.js";
 import {
@@ -64,6 +65,11 @@ type NotificationPayload = {
   loading: boolean;
   message: ReactNode;
   radius: string | number;
+  /**
+   * Styles API of Mantine `Notification`. Set only when the payload has an
+   * action, so the 44px tap area of the button is not clipped.
+   */
+  styles?: NotificationData["styles"];
   title?: string;
 };
 
@@ -120,6 +126,10 @@ function buildNotificationPayload({
         <NotificationMessage action={action} description={description} id={id} title={title} />
       ),
       radius,
+      styles: {
+        body: { overflow: "visible" },
+        description: { overflow: "visible" },
+      },
       title: undefined,
     };
   }

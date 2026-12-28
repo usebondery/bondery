@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Group, Stack, Text } from "@mantine/core";
+import { Button, Flex, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import type { ReactElement } from "react";
 
@@ -23,11 +23,12 @@ interface NotificationMessageProps {
 }
 
 /**
- * Title, optional second fact, and a Mantine action in one row.
+ * Title, optional second fact, and a Mantine action.
  *
- * Mantine puts `message` in the description slot, so this Group is the only
- * way the text and the button can share a row. `notifications.hide(id)` closes
- * this notification. The caller must pass the same `id` the store uses.
+ * Below `xs` the action sits under the text. From `xs` it sits at the inline
+ * end of the row. Mantine puts `message` in the description slot, so this Flex
+ * is how the text and the button share one payload. `notifications.hide(id)`
+ * closes this notification. The caller must pass the same `id` the store uses.
  */
 function NotificationMessage({
   action,
@@ -36,20 +37,25 @@ function NotificationMessage({
   title,
 }: NotificationMessageProps): ReactElement {
   return (
-    <Group align="center" gap="sm" justify="space-between" wrap="nowrap">
-      <Stack flex={1} gap={2} miw={0}>
-        <Text c="bright" fw={500} lh={1.45} size="sm">
+    <Flex
+      align={{ base: "flex-start", xs: "center" }}
+      direction={{ base: "column", xs: "row" }}
+      gap={{ base: "xs", xs: "sm" }}
+      justify="space-between"
+    >
+      <Stack flex={{ base: "none", xs: 1 }} gap={2} maw="100%" miw={0}>
+        <Text c="bright" fw={500} lh={1.45} size="sm" style={{ overflowWrap: "anywhere" }}>
           {title}
         </Text>
         {description ? (
-          <Text c="dimmed" lh={1.45} size="sm">
+          <Text c="dimmed" lh={1.45} size="sm" style={{ overflowWrap: "anywhere" }}>
             {description}
           </Text>
         ) : null}
       </Stack>
       <Button
+        className="notificationAction"
         flex="none"
-        mih={{ base: "2.75rem", sm: 0 }}
         onClick={() => {
           action.onClick();
           notifications.hide(id);
@@ -59,7 +65,7 @@ function NotificationMessage({
       >
         {action.label}
       </Button>
-    </Group>
+    </Flex>
   );
 }
 

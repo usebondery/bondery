@@ -7,7 +7,7 @@
   },
   "Bento": {
     "Assistant": {
-      "Description": "Facilita tu agenda de contactos a Claude o a cualquier cliente de MCP.",
+      "Description": "Dale a Claude o a cualquier cliente de MCP tu agenda de contactos.",
       "Title": "Tu red, en tu IA"
     },
     "KeepInTouch": {

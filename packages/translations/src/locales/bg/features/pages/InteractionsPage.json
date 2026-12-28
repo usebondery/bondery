@@ -1,6 +1,6 @@
 {
-  "ActivityCreated": "Създадена интеракция",
-  "ActivityCreatedTitle": "Добавена интеракция: {name}",
+  "ActivityCreated": "Създадено взаимодействие",
+  "ActivityCreatedTitle": "Добавено взаимодействие: {name}",
   "ActivityDeleted": "Взаимодействието е изтрито",
   "ActivityDetailNotePlaceholder": "Добави бележка за тази среща. Натисни (r) за фокус.",
   "ActivityDuplicated": "Взаимодействието е дублирано",
@@ -12,7 +12,7 @@
   "Cancel": "Отказ",
   "CouldNotCreate": "Не можа да се добави взаимодействието",
   "CouldNotDelete": "Не беше възможно да се изтрие това взаимодействие",
-  "CouldNotDuplicate": "Не можа да се дублира тази интеракция",
+  "CouldNotDuplicate": "Не беше възможно да се дублира това взаимодействие",
   "CouldNotUpdate": "Не можа да се запази {name}",
   "CreateActivityFailed": "Неуспешно създаване на дейност. Опитай отново.",
   "CreateNewPersonFallback": "Не намираш някого? Създай нов човек",

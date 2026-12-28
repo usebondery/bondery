@@ -8,7 +8,7 @@
     "ClientsLabel": "Client collegati",
     "CopiedButton": "Copiato!",
     "CopyButton": "Copia",
-    "CouldNotRevoke": "Non è stato possibile revocare quel cliente",
+    "CouldNotRevoke": "Non è stato possibile revocare quel client",
     "Description": "Collega Claude, Cursor e altri client MCP ai tuoi contatti. Installa il plugin Bondery in Claude, oppure copia l'URL MCP o lo snippet mcp.json nel client.",
     "EmptyTitle": "Ancora sem client collegati",
     "GrantedAt": "Collegato {time}",

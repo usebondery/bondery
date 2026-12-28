@@ -1,0 +1,18 @@
+/*
+  Compact-sm is about 26px. Mantine has no prop that grows only the tap area.
+  This transparent hit box extends 0.625rem above and below so a 44px tap
+  still hits the button.
+*/
+.notificationAction {
+  position: relative;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.notificationAction::after {
+  position: absolute;
+  inset-block: -0.625rem;
+  inset-inline: 0;
+  pointer-events: auto;
+  content: "";
+}

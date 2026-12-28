@@ -45,7 +45,7 @@ Failures: the title says what failed (`Couldn't delete Anna`). The description s
 
 Loading: replace `notifications.hide(loading)` plus `show(result)` with `notifications.update`. When the result needs no notification, hide the loading one. Do not show a loading notification for work that is normally under one second and has a pending state on its own control.
 
-A notification with an action stays open for `ACTION_NOTIFICATION_AUTO_CLOSE_MS`. The action is a Mantine `Button`. Pass the store `id` into the template, not beside the spread, so the button can call `notifications.hide(id)`.
+A notification with an action stays open for `ACTION_NOTIFICATION_AUTO_CLOSE_MS`. The action is a Mantine `Button`. On a phone the button sits under the text. From `xs` it sits at the end of the row. Pass the store `id` into the template, not beside the spread, so the button can call `notifications.hide(id)`.
 
 ---
 
