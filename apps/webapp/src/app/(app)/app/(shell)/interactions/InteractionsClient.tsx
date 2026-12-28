@@ -3,10 +3,8 @@
 import { detachPromise } from "@bondery/helpers/async";
 import {
   errorNotificationTemplate,
-  Kbd,
   loadingNotificationTemplate,
   ModalTitle,
-  parseShortcutKeys,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Activity, InteractionParticipant, PersonPreview } from "@bondery/schemas";
@@ -21,7 +19,7 @@ import {
   TextInput,
   Tooltip,
 } from "@mantine/core";
-import { useDebouncedCallback, useHotkeys } from "@mantine/hooks";
+import { useDebouncedCallback } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
   IconCalendarPlus,
@@ -39,12 +37,12 @@ import { InteractionsList } from "@/components/interactions/InteractionsList";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
-import { peopleSearchActions } from "@/components/shell/PeopleSearchSpotlight";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
+import { CommandShortcutHint, useProvideCommandContext, useRunCommand } from "@/lib/commands";
 import { useCommonTranslations, useInteractionsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { calendarParamFromPicker } from "@/lib/interactions/interactionListRange";
 import { routeWithQuery } from "@/lib/navigation/route/query";
-import { DEBOUNCE_MS, HOTKEYS } from "@/lib/platform/config";
+import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
 import {
   useCreateInteractionMutation,
@@ -92,6 +90,7 @@ function InteractionsSearchInput({
 }
 
 export function InteractionsClient() {
+  const run = useRunCommand();
   const t = useInteractionsPageTranslations();
   const tCommon = useCommonTranslations();
   const router = useRouter();
@@ -128,10 +127,12 @@ export function InteractionsClient() {
   const deleteInteractionMutation = useDeleteInteractionMutation();
   const createInteractionMutation = useCreateInteractionMutation();
 
-  useHotkeys([
-    [HOTKEYS.LOG_INTERACTION, () => openNewActivityModal({ contacts, contactsHasMore })],
-    [HOTKEYS.FIND_PERSON, () => peopleSearchActions.open()],
-  ]);
+  useProvideCommandContext({
+    logInteraction: {
+      contacts,
+      contactsHasMore,
+    },
+  });
 
   const contactsById = new Map(contacts.map((contact) => [contact.id, contact]));
 
@@ -376,18 +377,13 @@ export function InteractionsClient() {
                   <Text inherit size="xs">
                     {t("AddActivity")}
                   </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.LOG_INTERACTION)} size="xs" />
+                  <CommandShortcutHint commandId="log-interaction" />
                 </Group>
               }
             >
               <Button
                 leftSection={<IconCalendarPlus size={16} />}
-                onClick={() => {
-                  openNewActivityModal({
-                    contacts,
-                    contactsHasMore,
-                  });
-                }}
+                onClick={() => run("log-interaction")}
                 size="md"
               >
                 {t("AddActivity")}
