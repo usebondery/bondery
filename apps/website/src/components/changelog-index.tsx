@@ -9,12 +9,17 @@ import { getChangelogFeedPages, releaseHeadingLabel } from "@/lib/changelog";
 import { changelogGithubReleaseUrl, changelogVersionHeadingId } from "@/lib/changelog-github";
 import { formatMessage } from "@/lib/i18n/message";
 
-export function ChangelogIndex() {
-  const { releases } = getChangelogFeedPages();
+export async function ChangelogIndex() {
+  const releases = await Promise.all(
+    getChangelogFeedPages().releases.map(async (entry) => ({
+      entry,
+      heading: await releaseHeadingLabel(entry),
+    })),
+  );
 
   return (
     <>
-      {releases.map((entry) => {
+      {releases.map(({ entry, heading }) => {
         const [, version] = entry.slugs;
         if (!version) {
           return null;
@@ -23,7 +28,7 @@ export function ChangelogIndex() {
 
         return (
           <section key={entry.url}>
-            <h2 id={changelogVersionHeadingId(version)}>{releaseHeadingLabel(entry)}</h2>
+            <h2 id={changelogVersionHeadingId(version)}>{heading}</h2>
             <ul>
               <li>
                 <Link href={`/docs/changelog/${version}`}>{docs.Changelog.Changelog}</Link>
