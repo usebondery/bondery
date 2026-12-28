@@ -1,0 +1,23 @@
+// Rejects generic or padded English catalog values that the feedback
+// framework forbids. A toast title that is only "Success" or "Error" hides
+// what happened. "successfully" is filler. "contact(s)" is not an ICU
+// plural and breaks in translation.
+//
+// Limited to `packages/translations/src/locales/en`. Write a specific
+// sentence-case title, drop "successfully", and use ICU `_one` / `_other`
+// keys instead of `(s)`.
+
+language json
+
+JsonStringValue() as $s where {
+  $filename <: r"(?:.*\W)?packages\Wtranslations\Wsrc\Wlocales\Wen\W.*",
+  or {
+    $s <: r"(?s)^Success$",
+    $s <: r"(?s)^\"Success\"$",
+    $s <: r"(?s)^Error$",
+    $s <: r"(?s)^\"Error\"$",
+    $s <: r"(?s)(?i).*successfully.*",
+    $s <: r"(?s).*\(s\).*"
+  },
+  register_diagnostic(span=$s, message="Replace this English catalog value. Do not use a title that is only `Success` or `Error`, do not write `successfully`, and do not write `(s)` plurals. Name the thing and what happened, and use ICU `_one` / `_other` keys for counts.", severity="error")
+}

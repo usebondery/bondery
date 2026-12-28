@@ -16,10 +16,10 @@ Skip this pattern for edit, delete, confirm, import/export, share, merge, settin
 
 A Mantine `Switch` in `ModalFooter`, label **Create more**.
 
-| Switch            | After a successful create                                                                                                                                                         |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Off** (default) | Existing close, navigate, `onCreated`, and toast behavior. Do not change that path to "add or remove" toasts.                                                                     |
-| **On**            | Do **not** close. Do **not** navigate. Do **not** call picker `onCreated`. Show a **success notification** (required). Reset the form for the next create. Focus the first field. |
+| Switch            | After a successful create                                                                                                                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Off** (default) | Existing close, navigate, `onCreated`, and toast behavior. Do not change that path to "add or remove" toasts.                                                                                                                   |
+| **On**            | Do **not** close. Do **not** navigate. Do **not** call picker `onCreated`. Show an **`elsewhere` success notification** with an action to the new record (required). Reset the form for the next create. Focus the first field. |
 
 Default is **off**. Do not persist the switch. Every time the modal opens, it starts off. Do not use `sessionStorage` or `localStorage`.
 
@@ -145,7 +145,7 @@ Out of scope. `CreateContactSheet` / `GroupEditSheet` (create) stay close-and-na
 
 - [ ] Switch only on repetitive **create** modals (or `repeatable: false` documented at the caller)
 - [ ] Label and aria description from `common.*`, passed into `ModalFooter`
-- [ ] On path: no close, no navigate, success toast, reset, focus, `setIsSubmitting(false)`
+- [ ] On path: no close, no navigate, `elsewhere` success notification with an action, reset, focus, `setIsSubmitting(false)`
 - [ ] Off path: existing close / navigate / toast unchanged
 - [ ] Nested pickers pass `repeatable: false`
 - [ ] Switch disabled while `isBlocking`

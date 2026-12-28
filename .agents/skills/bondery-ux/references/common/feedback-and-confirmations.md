@@ -1,63 +1,52 @@
 # Feedback and confirmations
 
-Do not add success notifications (toasts, banners, snackbars, modals) when the user can already see that the action worked. The visible result **is** the confirmation.
+Ask in order. Stop at the first yes.
+
+| Question                                 | What to do                                     | Examples                                |
+| ---------------------------------------- | ---------------------------------------------- | --------------------------------------- |
+| 1. Did it fail?                          | Always say so, next to the control if possible | Save failed                             |
+| 2. Can the user undo it?                 | Notification with Undo                         | Removed from group, tag removed         |
+| 3. Is the result somewhere else?         | Notification with a link to it                 | Contacts merged, group duplicated       |
+| 4. Is the result invisible?              | Short confirmation, on the button if possible  | Link copied, feedback sent              |
+| 5. Did it take long enough to look away? | Update the progress notification               | Import, export                          |
+| 6. Otherwise                             | Show nothing                                   | Theme, timezone, name edit, deleted row |
+
+Supporting rules:
+
+- **Be specific.** "Anna removed from Family", not "Success: Contact removed from group successfully". Name the thing and what happened to it.
+- **Silence needs a visible change.** The screen updates at once. If the save fails, the control goes back and the user is told.
+
+**Undo is a known gap.** It is not available yet. Plane card [MAIN-436](https://app.plane.so/bondery/browse/MAIN-436/). Until then an undoable action follows questions 3 to 6, and its confirm dialog stays. Do not add an `undo` value to the code.
+
+This framework applies to webapp and to Expo mobile. Mobile still uses a generic error title and has not adopted the typed web template. See the mobile gaps at the end of this file.
+
+Copy rules for titles live here. Voice and punctuation: [ux-writing.md](./ux-writing.md). Confirm dialogs: [destructive-actions.md](./destructive-actions.md). Create more: [create-more.md](../desktop/create-more.md).
 
 ---
 
-## Skip success feedback when
+## Web implementation
 
-| Pattern                               | Confirmation the user already sees       | Bondery examples                               |
-| ------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
-| **Navigation after create**           | The new screen opens                     | Mobile: create contact sheet → `/contact/[id]` |
-| **Outage / session resume**           | Same page reappears (filters intact)     | Webapp: unavailable → auto-return              |
-| **Inline control update**             | Selected value, toggle, or theme updates | Mobile: theme / language / timezone            |
-| **Optimistic local preference**       | Control reflects new value instantly     | Mobile: group sort order (local only)          |
-| **Sheet closes into updated context** | Parent list or detail shows new state    | Social link saved on contact detail            |
-| **Settings preview updated**          | Preview component changed                | Mobile `SettingsPreviewSection`                |
+`successNotificationTemplate` in `@bondery/mantine-next` takes a discriminated union on `reason`:
 
-**Rule:** If the user can answer "did it work?" by looking at the screen they are already on, do **not** also show "Saved", "Success", or "Updated".
+| `reason`         | Question | `action`                                                                     |
+| ---------------- | -------- | ---------------------------------------------------------------------------- |
+| `"elsewhere"`    | 3        | Required. Names the destination.                                             |
+| `"invisible"`    | 4        | Forbidden. Prefer the control when it can show the result.                   |
+| `"long-running"` | 5        | Optional. Use with `notifications.update` to replace a loading notification. |
 
----
+Without a reason the call does not compile. `reason` is not passed to Mantine. The title is the message. `description` is optional and only a second useful fact.
 
-## Still show feedback when
+Biome plugins:
 
-| Situation                       | What to show                                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **The action failed**           | Error toast or inline error (always)                                                                   |
-| **Success is invisible**        | Background sync, **copy to clipboard**, email sent, export downloaded                                  |
-| **Success is easy to miss**     | Subtle off-screen change, no navigation                                                                |
-| **Destructive or irreversible** | Optional brief confirmation before; error if it fails                                                  |
-| **Create more is on**           | Success toast required even if the off path navigates. See [create-more.md](../desktop/create-more.md) |
+- `biome/plugins/use-success-notification-reason.grit` — every `successNotificationTemplate` call must pass `reason`. Do not pass `"undo"`.
+- `biome/plugins/use-notification-template.grit` — do not hand-roll a payload with `color` and `title`.
+- `biome/plugins/no-generic-catalog-copy.grit` — English catalog values must not be only `Success` or `Error`, must not contain `successfully`, and must not use `(s)` plurals.
 
-**Copy buttons:** Clipboard has no visible UI change — always show brief success toast. Error toast if copy fails.
+Failures: the title says what failed (`Couldn't delete Anna`). The description says what to do next. English uses one form: `Couldn't …`. API errors keep `getUserFacingError` for the description.
 
----
+Loading: replace `notifications.hide(loading)` plus `show(result)` with `notifications.update`. When the result needs no notification, hide the loading one. Do not show a loading notification for work that is normally under one second and has a pending state on its own control.
 
-## Offer a way to the result when it is not on screen
-
-When a create or update succeeds and the user stays where they were, the result
-is invisible. Add an **action** to the success notification that opens it.
-
-This is not a repeat of the confirmation. The toast says what happened; the
-action is the shortcut to the thing that changed.
-
-| Operation                               | Action                  |
-| --------------------------------------- | ----------------------- |
-| Merge two contacts                      | **View merged contact** |
-| Create a record while staying on a list | **View {record}**       |
-| Duplicate a record                      | **View copy**           |
-
-Rules:
-
-- **Name the destination.** "View merged contact", not "Open" or "Details".
-- **Skip it when you navigate.** If the flow already opens the result, the destination is the confirmation. Do not navigate and also show an action.
-- **One action.** A second action turns the toast into a menu. Offer recovery in the error toast instead.
-- **Keep the toast short-lived.** The action is a convenience, never the only path. The record stays reachable from its list.
-
-**Implementation:** pass `action` to `successNotificationTemplate` (or any
-`@bondery/mantine-next` notification template). The action renders below the
-description. `loadingNotificationTemplate` takes no action: it is replaced by a
-success or error notification that carries it.
+A notification with an action stays open for `ACTION_NOTIFICATION_AUTO_CLOSE_MS`. Activating the action closes the notification.
 
 ---
 
@@ -65,52 +54,40 @@ success or error notification that carries it.
 
 A notification must never just vanish. The user should see that it will close and when.
 
-| Rule                                                                                                                                                                                                                                                                                   | Why                                                                                                                                                                    |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Notifications stack.** Several open notifications fold into one pile (`layout="stacked"`). Expand the pile to read each one.                                                                                                                                                         | One glance shows that more than one thing needs attention, and the screen does not fill with toasts.                                                                   |
-| **Every notification that closes by itself shows a progress line** (`withAutoCloseProgress`). The line runs out as it closes.                                                                                                                                                          | The user expects the close. A notification that disappears without a sign looks like a bug, or like something they missed.                                             |
-| **A notification that stays has no line.** A loading or status notification that code closes sets `autoClose: false`; `loadingNotificationTemplate` and `statusNotificationTemplate` do it for you. A loading notification covers work with no known end, such as deleting an account. | A countdown that never ends would lie.                                                                                                                                 |
-| **Do not turn the line off for one notification.** If it should not close by itself, use `autoClose: false`.                                                                                                                                                                           | One rule is easier to learn than two.                                                                                                                                  |
-| **The result replaces the loading notification.** Use `notifications.update` with a success or error template. Those templates set `autoClose`, so the countdown starts when the result appears.                                                                                       | `notifications.update` merges shallowly. A payload without `autoClose` would keep `false` and stay open for good.                                                      |
-| **Show at most three at once** (`limit: 3`). More wait in a queue and appear as earlier ones close.                                                                                                                                                                                    | The rule of three: people take in about three items at a glance. A fourth and fifth add clutter and cover the page, and the user reads none of them. Five is too many. |
-| **A notification that stays holds a slot.** Keep at most one of them open at a time.                                                                                                                                                                                                   | Three that never close fill the limit, and every other notification would wait in the queue for good.                                                                  |
+| Rule                                                                                                                           | Why                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| **Notifications stack.** Several open notifications fold into one pile (`layout="stacked"`). Expand the pile to read each one. | One glance shows that more than one thing needs attention. |
+| **Every notification that closes by itself shows a progress line** (`withAutoCloseProgress`).                                  | The user expects the close.                                |
+| **A notification that stays has no line.** Loading or status with `autoClose: false`.                                          | A countdown that never ends would lie.                     |
+| **The result replaces the loading notification.** Use `notifications.update` with a success or error template.                 | `notifications.update` merges shallowly.                   |
+| **Show at most three at once** (`limit: 3`).                                                                                   | The rule of three.                                         |
+| **A notification that stays holds a slot.** Keep at most one of them open at a time.                                           | Three that never close fill the limit.                     |
 
-The default time is 6 seconds. Give a notification with an action, or one the user must read twice, a longer `autoClose`, never a shorter one.
-
-**Implementation:** both web apps render `<Notifications {...BONDERY_NOTIFICATIONS_PROPS} />` from `@bondery/mantine-next` (`WebappMantineProvider.tsx`, `mantine-shell.tsx`). Change the behavior there, in one place. Mobile uses its own toast (`apps/mobile/src/lib/toast/notifications`) and does not follow this section.
+**Implementation:** both web apps render `<Notifications {...BONDERY_NOTIFICATIONS_PROPS} />` from `@bondery/mantine-next`. Mobile uses `apps/mobile/src/lib/toast/notifications` and does not follow stacking, progress line, or the typed template yet.
 
 ---
 
-## Implementation
+## Create more
 
-- **Mobile:** `notifications` from `apps/mobile/src/lib/toast/notifications` for errors and invisible successes only.
-- **Webapp:** Mantine `notifications` — same rule.
-- **Settings:** Changing a select/toggle is self-confirming. Revert control + error on API failure.
-- **Avoid double confirmation:** Do not combine "navigate to result" **and** "success toast". Create more **on** is not double confirmation (no navigate; an empty form is not proof). Create more **off** keeps skip-toast-when-navigate. Do not add toasts to an off path that already navigates just because the on path needs one.
+Create more ON keeps a notification. It is `elsewhere`, with an action to the new record. Create more OFF that navigates skips the notification. See [create-more.md](../desktop/create-more.md).
 
-### Quick check before adding a success toast
-
-1. Does the screen or control already show the outcome?
-2. Did we navigate the user to the result?
-3. Would the toast only repeat what they already know?
-4. Is Create more on? If yes, always show a success notification.
-
-If yes to any of 1–3 — skip the success notification. Step 4 overrides that skip.
+A log interaction started from a page that does not show that interaction is `elsewhere`.
 
 ---
 
-## Async duplication — loading notification, then success or error
+## Clipboard and autosave
 
-Duplicating an entity (group, interaction, etc.) has no immediate on-screen change. Show **loading notification immediately**, then **update the same notification** to success or error.
+Clipboard: feedback on the button when the button can show it. Otherwise `invisible`.
 
-| Phase              | What to show                                                |
-| ------------------ | ----------------------------------------------------------- |
-| **Request starts** | Loading toast — `common.feedback.duplicating` + description |
-| **Success**        | Update same toast to success                                |
-| **Failure**        | Update same toast to error                                  |
+Autosaved notes: a quiet "Saved" beside the field, not a notification.
 
-**Webapp:** `notifications.show` + `notifications.update` with returned `id` and `@bondery/mantine-next` templates.
+---
 
-**Mobile:** same `show` + `update` API on `notifications` from `apps/mobile/src/lib/toast/notifications`. Loading toasts are available; group duplicate on mobile does not use them yet.
+## Mobile gaps
 
-**Reference:** `GroupsClient.tsx`, `useGroupDetailActions.tsx`, `InteractionsClient.tsx`, `PersonInteractionsSection.tsx`, `HomeClient.tsx`.
+Expo native is out of scope for this change. Until it follows the framework:
+
+- `common.feedback.errorTitle` is still the fallback error headline.
+- Success toasts on mobile are not typed with `reason`.
+- Loading toasts on mobile do not use `notifications.update` everywhere (group duplicate does not).
+- Undo is also missing on mobile (MAIN-436).

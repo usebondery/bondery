@@ -1080,7 +1080,10 @@
     "./biome/plugins/no-feature-env-read.grit",
     "./biome/plugins/use-package-hash-imports.grit",
     "./biome/plugins/no-three-dot-ellipsis.grit",
-    "./biome/plugins/no-three-dot-ellipsis-json.grit"
+    "./biome/plugins/no-three-dot-ellipsis-json.grit",
+    "./biome/plugins/use-success-notification-reason.grit",
+    "./biome/plugins/no-success-notification-undo.grit",
+    "./biome/plugins/no-generic-catalog-copy.grit"
   ],
   "tailwind": {
     "attributes": ["class", "className"],

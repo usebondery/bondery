@@ -1,0 +1,10 @@
+// Undo is not available yet (Plane MAIN-436). A `successNotificationTemplate`
+// call must not pass `reason: "undo"`. Follow questions 3 to 6 instead, and
+// keep the confirm dialog.
+
+language js
+
+`successNotificationTemplate({ $props })` as $call where {
+  $props <: contains `reason: "undo"`,
+  register_diagnostic(span=$props, message="Do not pass reason undo to successNotificationTemplate. Undo is not available yet (Plane MAIN-436). Follow questions 3 to 6 instead, and keep the confirm dialog.", severity="error")
+}
