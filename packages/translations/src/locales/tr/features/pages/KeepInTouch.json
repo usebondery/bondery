@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Tamamlandı olarak işaretleyemedim",
+  "CouldNotUpdateFrequency": "Sıklığı güncelleyemedi",
   "DateTooltipFuture": "İletişimde kal: {frequency}, etkileşim son tarihi: {date}",
   "Description": "Düzenli iletişimde kalmak istediğin kişiler. En çok gecikmiş olanlar önce görünür.",
   "DueDateLabel": "Son tarih: {date}",

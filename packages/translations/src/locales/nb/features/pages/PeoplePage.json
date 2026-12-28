@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Legg til i Bondery",
     "Cancel": "Avbryt",
+    "CouldNotCreate": "Kunne ikke legge til {name}",
+    "CreatedTitle": "{name} lagt til",
     "CreateFailed": "Kunne ikke opprette kontakten. Prøv igjen.",
     "ErrorTitle": "Feil",
     "FullNameInput": "Fullt navn",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Opprett person",
   "DeleteContact": {
+    "CouldNotDelete": "Kunne ikke slette {name}",
     "ErrorDescription": "Kunne ikke slette kontakten. Prøv igjen.",
     "LoadingDescription": "Vent mens vi sletter denne kontakten",
     "LoadingTitle": "Sletter kontakt …",
@@ -26,13 +29,14 @@
     "Title": "Slette {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Kunne ikke slette {count} personer",
+    "CouldNotDelete_other": "Kunne ikke slette {count} personer",
     "ErrorDescription": "Kunne ikke slette kontaktene. Prøv igjen.",
     "LoadingDescription": "Vent mens vi sletter valgte kontakter",
     "LoadingTitle": "Sletter kontakter …",
     "Message_one": "Er du sikker på at du vil slette {count} valgt kontakt? Handlingen kan ikke angres.",
     "Message_other": "Er du sikker på at du vil slette {count} valgte kontakter? Handlingen kan ikke angres.",
     "MessageAllMatching": "Er du sikker på at du vil slette alle matchende kontakter? Handlingen kan ikke angres.",
-    "SuccessDescription": "{count} kontakt(er) slettet",
     "Title_one": "Slette {count} kontakt?",
     "Title_other": "Slette {count} kontakter?",
     "TitleAllMatching": "Slette alle matchende kontakter?"

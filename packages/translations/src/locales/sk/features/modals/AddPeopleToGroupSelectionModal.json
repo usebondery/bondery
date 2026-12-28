@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Už je súčasťou",
   "BadgeRemoveFrom": "Odobrať ze",
   "Cancel": "Zrušiť",
+  "CouldNotUpdateMembership": "Nepodarilo sa aktualizovať skupiny",
   "CreateNewGroup": "Vytvoriť novou skupínu",
   "LoadError": "Nepodarilo sa načítať skupiny a členstvo",
   "MembershipUpdated_one_one": "Členstvo 1 osoby aktualizované v 1 skupíne",

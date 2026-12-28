@@ -27,7 +27,10 @@
     "search": "Buscar…",
     "select": "Seleccionar",
     "viewContacts": "Ver contactos",
-    "viewMergedContact": "Ver contacto fusionado"
+    "viewGroup": "Ver grupo",
+    "viewInteraction": "Ver interacción",
+    "viewMergedContact": "Ver contacto fusionado",
+    "viewPerson": "Ver persona"
   },
   "app": {
     "description": "El CRM personal de código abierto para crear mejores vínculos."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Añadiendo…",
     "closeToast": "Cerrar notificación",
+    "couldNotSave": "No se ha podido guardar",
     "creating": "Creando…",
     "deleting": "Eliminando…",
     "duplicating": "Duplicando…",
@@ -253,7 +257,7 @@
     "savedTitle": "Guardado",
     "saving": "Guardando…",
     "sending": "Enviando…",
-    "successTitle": "Correcto",
+    "tryAgain": "Inténtalo de nuevo",
     "unknownError": "Error desconocido"
   }
 }

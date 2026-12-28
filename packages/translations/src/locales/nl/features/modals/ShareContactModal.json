@@ -3,6 +3,7 @@
   "AvatarDescription": "Avatar van {name}",
   "AvatarRequiredTooltip": "De avatar maakt het contact persoonlijker en herkenbaarder voor de ontvanger.",
   "CancelButton": "Annuleren",
+  "CouldNotShare": "Ik kon die persoon niet delen",
   "ErrorDescription": "Kan het contact niet delen. Probeer het opnieuw.",
   "ErrorTitle": "Fout",
   "Fields": {
@@ -39,6 +40,7 @@
   "SendCopyCheckbox": "Stuur mij een kopie",
   "SendCopyTooltip": "Je ontvangt altijd een kopie voor je administratie.",
   "SendingButton": "Versturen…",
+  "SharedTitle": "Gedeeld door",
   "SubmitButton": "Versturen",
   "SubmitButtonWithCount_one": "Versturen naar {count} persoon",
   "SubmitButtonWithCount_other": "Versturen naar {count} personen",

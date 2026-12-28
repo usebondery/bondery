@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Kontaktid",
     "CategorySocials": "Sotsiaalmeedia",
+    "CouldNotDeleteAccount": "Kontot ei õnnestunud kustutada",
     "DeleteAccount": "Kustuta oma konto",
     "DeleteAccountDescription": "Kustuta oma konto ja kõik seotud andmed jäädavalt",
     "DeleteButton": "Kustuta mu konto",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "{provider} konto lahutatud"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Kuupäeva formaati ei õnnestunud uuendada",
+    "CouldNotUpdateDefaultPhoneCountry": "Vaikimisi riigikoodi ei õnnestunud uuendada",
+    "CouldNotUpdateLanguage": "Keelt ei õnnestunud uuendada",
+    "CouldNotUpdateReminderTime": "Meeldetuletuse aega ei õnnestunud uuendada",
+    "CouldNotUpdateTheme": "Teemat ei õnnestunud uuendada",
+    "CouldNotUpdateTimeFormat": "Ajaformaati ei õnnestunud uuendada",
+    "CouldNotUpdateTimezone": "Ajavööndit ei õnnestunud uuendada",
     "Dark": "Tume",
     "DateFormat": "Kuupäeva vorming",
     "DateFormatDmy": "Päev esimesena",

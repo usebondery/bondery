@@ -209,6 +209,7 @@
     },
     "CategoryContacts": "Kontakti",
     "CategorySocials": "Sociālie tīkli",
+    "CouldNotDeleteAccount": "Neizdevās dzēst kontu",
     "DeleteAccount": "Dzēst savu kontu",
     "DeleteAccountDescription": "Neatgriezeniski dzēst savu kontu un visus saistītos datus",
     "DeleteButton": "Dzēst manu kontu",
@@ -614,6 +615,13 @@
     "UnlinkSuccess": "{provider} konts ir veiksmīgi atsaistīts"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Neizdevās atjaunināt datuma formātu",
+    "CouldNotUpdateDefaultPhoneCountry": "Neizdevās atjaunināt noklusējuma valsts kodu",
+    "CouldNotUpdateLanguage": "Neizdevās atjaunināt valodu",
+    "CouldNotUpdateReminderTime": "Neizdevās atjaunināt atgādinājuma laiku",
+    "CouldNotUpdateTheme": "Neizdevās atjaunināt tēmu",
+    "CouldNotUpdateTimeFormat": "Neizdevās atjaunināt laika formātu",
+    "CouldNotUpdateTimezone": "Neizdevās atjaunināt laika zonu",
     "Dark": "Tumšs",
     "DateFormat": "Datuma formāts",
     "DateFormatDmy": "Vispirms diena",

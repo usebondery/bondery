@@ -12,6 +12,7 @@
   "BadgeAlreadyPartOf": "Deja în",
   "BadgeRemoveFrom": "Elimină din",
   "Cancel": "Anula",
+  "CouldNotUpdateMembership": "Nu s-au putut actualiza grupurile",
   "CreateNewGroup": "Creează un grup",
   "LoadError": "Nu s-au putut încărca grupurile și apartenențele",
   "MembershipUpdated_one_few": "Apartenența a 1 persoană a fost actualizată în {groupCount} grupuri",

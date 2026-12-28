@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Pieņemt apvienošanu",
   "ActiveRecommendations": "Aktīvs",
+  "CouldNotDecline": "Nevarēju noraidīt šo ieteikumu",
+  "CouldNotRefresh": "Neizdevās atjaunināt ieteikumus",
+  "CouldNotRestore": "Šo ieteikumu neizdevās atjaunot",
   "DeclinedEmpty": "Pašlaik nav noraidītu ieteikumu.",
   "DeclineError": "Neizdevās noraidīt apvienošanas ieteikumu",
   "DeclineMerge": "Noraidīt",

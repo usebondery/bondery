@@ -8,16 +8,17 @@
   "NoContactsFound": "V tej skupini še ni povezanih stikov.",
   "NoContactsMatchSearch": "Žiadny takový stik nenájdený.",
   "RemoveContact": {
+    "CouldNotRemove": "Te osebe ni bilo mogoče odstraniti",
     "ErrorDescription": "Stik ni bilo mogoče odstraniti zo skupiny. Poskusi to znova.",
     "LoadingDescription": "Posodabljanje členov skupiny…",
     "LoadingTitle": "Odstranjevanje stiku",
     "SuccessDescription": "Stik bol úspešne odebrán zo skupiny"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Teh ljudi nisem mogel odstraniti",
     "ErrorDescription": "Stiki ni bilo mogoče odstraniti zo skupiny. Poskusi to znova.",
     "LoadingDescription": "Posodabljanje členov skupiny…",
-    "LoadingTitle": "Odstranjevanje stikov",
-    "SuccessDescription": "{count} stik(ú) bolo úspešne odebráno zo skupiny"
+    "LoadingTitle": "Odstranjevanje stikov"
   },
   "RemoveFromGroup": "Odobrat zo skupiny",
   "Subtitle": "Stiki prirazené do tejto skupiny.",

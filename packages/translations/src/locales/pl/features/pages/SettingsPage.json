@@ -213,6 +213,7 @@
     },
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
+    "CouldNotDeleteAccount": "Nie udało się usunąć konta",
     "DeleteAccount": "Delete your account",
     "DeleteAccountDescription": "Permanently delete your account and all associated data",
     "DeleteButton": "Delete my account",
@@ -622,6 +623,13 @@
     "UnlinkSuccess": "{provider} account unlinked successfully"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Nie udało się zaktualizować formatu daty",
+    "CouldNotUpdateDefaultPhoneCountry": "Nie udało się zaktualizować domyślnego kodu kraju",
+    "CouldNotUpdateLanguage": "Nie udało się zaktualizować języka",
+    "CouldNotUpdateReminderTime": "Nie udało się zaktualizować czasu przypomnienia",
+    "CouldNotUpdateTheme": "Nie udało się zaktualizować motywu",
+    "CouldNotUpdateTimeFormat": "Nie udało się zaktualizować formatu czasu",
+    "CouldNotUpdateTimezone": "Nie udało się zaktualizować strefy czasowej",
     "Dark": "Dark",
     "DateFormat": "Format daty",
     "DateFormatDmy": "Dzień pierwszy",

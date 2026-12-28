@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Tagasisidet ei õnnestunud saata",
   "Description": "Aita meil Bonderyt paremaks teha ja jaga oma mõtteid. <3",
   "ErrorMessage": "Tagasiside saatmine ei õnnestunud. Proovi uuesti.",
   "ErrorTitle": "Viga",
@@ -7,6 +8,7 @@
   "NpsLabel": "Skaalal 0–10, kui tõenäoliselt soovitad Bonderyt sõbral või kolleegile?",
   "NpsReasonLabel": "Miks valisid skoori {score}?",
   "NpsReasonPlaceholder": "Sest see funktsioon oli kasulik/vigane/puudus…",
+  "SentTitle": "Tagasiside saadetud",
   "SubmitButton": "Saada tagasiside arendajatele",
   "SubmittingMessage": "Oota, kuni saadame sinu tagasisidet",
   "SubmittingTitle": "Saadan tagasisidet…",

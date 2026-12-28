@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Kon niet als voltooid markeren",
+  "CouldNotUpdateFrequency": "Kon de frequentie niet bijwerken",
   "DateTooltipFuture": "Om contact te houden ({frequency}), heb voor {date} interactie",
   "Description": "Personen met wie je regelmatig contact wilt houden. De meest achterstallige contacten staan bovenaan.",
   "DueDateLabel": "Deadline: {date}",

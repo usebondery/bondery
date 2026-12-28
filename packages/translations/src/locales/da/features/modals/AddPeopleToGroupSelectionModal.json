@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Redan med i",
   "BadgeRemoveFrom": "Slet från",
   "Cancel": "Annuller",
+  "CouldNotUpdateMembership": "Kunne ikke opdatere grupper",
   "CreateNewGroup": "Opret ny gruppe",
   "LoadError": "Kunde ikke ladda gruppeer og medlemskalp",
   "MembershipUpdated_one_one": "Medlemskalp opdatert for 1 person i 1 gruppe",

@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
+    "CouldNotDeleteAccount": "Tiliä ei voitu poistaa",
     "DeleteAccount": "Delete your account",
     "DeleteAccountDescription": "Permanently delete your account and all associated data",
     "DeleteButton": "Delete my account",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "{provider} account unlinked successfully"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Päivämäärämuotoa ei voitu päivittää",
+    "CouldNotUpdateDefaultPhoneCountry": "Oletusmaakoodia ei voitu päivittää",
+    "CouldNotUpdateLanguage": "Kieltä ei voitu päivittää",
+    "CouldNotUpdateReminderTime": "Muistutuksen aikaa ei voitu päivittää",
+    "CouldNotUpdateTheme": "Teemaa ei voitu päivittää",
+    "CouldNotUpdateTimeFormat": "Aikamuotoa ei voitu päivittää",
+    "CouldNotUpdateTimezone": "Aikavyöhykettä ei voitu päivittää",
     "Dark": "Tumma",
     "DateFormat": "Päivämäärän muoto",
     "DateFormatDmy": "Päivä ensin",

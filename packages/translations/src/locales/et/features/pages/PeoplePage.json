@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Lisa Bonderysse",
     "Cancel": "Tühista",
+    "CouldNotCreate": "{name} ei õnnestunud lisada",
+    "CreatedTitle": "Lisatud {name}",
     "CreateFailed": "Kontakti loomine ei õnnestunud. Proovi uuesti.",
     "ErrorTitle": "Viga",
     "FullNameInput": "Täisnimi",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Loo inimene",
   "DeleteContact": {
+    "CouldNotDelete": "{name} ei õnnestunud kustutada",
     "ErrorDescription": "Kontakti kustutamine ei õnnestunud. Proovi uuesti.",
     "LoadingDescription": "Oota, kuni kustutame selle kontakti",
     "LoadingTitle": "Kustutan kontakti…",
@@ -26,13 +29,14 @@
     "Title": "Kustuta {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "{count}-t inimest ei õnnestunud kustutada",
+    "CouldNotDelete_other": "{count} inimest ei õnnestunud kustutada",
     "ErrorDescription": "Kontaktide kustutamine ei õnnestunud. Proovi uuesti.",
     "LoadingDescription": "Oota, kuni kustutame valitud kontaktid",
     "LoadingTitle": "Kustutan kontakid…",
     "Message_one": "Kas oled kindel, et tahad kustutada {count} valitud kontakti? Seda toimingut ei saa tagasi võtta.",
     "Message_other": "Kas oled kindel, et tahad kustutada {count} valitud kontakti? Seda toimingut ei saa tagasi võtta.",
     "MessageAllMatching": "Kas oled kindel, et tahad kustutada kõik vastavad kontaktid? Seda toimingut ei saa tagasi võtta.",
-    "SuccessDescription": "{count} kontakti kustutati edukalt",
     "Title_one": "Kustuta {count} kontakt?",
     "Title_other": "Kustuta {count} kontakti?",
     "TitleAllMatching": "Kustuta kõik vastavad kontaktid?"

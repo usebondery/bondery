@@ -27,7 +27,10 @@
     "search": "Ara…",
     "select": "Seç",
     "viewContacts": "Kişileri görüntüle",
-    "viewMergedContact": "Birleştirilen kişiyi görüntüle"
+    "viewGroup": "Grubu görüntüle",
+    "viewInteraction": "Etkileşimi görüntüle",
+    "viewMergedContact": "Birleştirilen kişiyi görüntüle",
+    "viewPerson": "Kişiyi görüntüle"
   },
   "app": {
     "description": "Daha iyi bağlar kurmak için açık kaynak kişisel PRM."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Ekleniyor…",
     "closeToast": "Bildirimi kapat",
+    "couldNotSave": "Kaydedilemedi",
     "creating": "Oluşturuluyor…",
     "deleting": "Siliniyor…",
     "duplicating": "Çoğaltılıyor…",
@@ -253,7 +257,7 @@
     "savedTitle": "Kaydedildi",
     "saving": "Kaydediliyor…",
     "sending": "Gönderiliyor…",
-    "successTitle": "Başarılı",
+    "tryAgain": "Tekrar deneyin",
     "unknownError": "Bilinmeyen hata"
   }
 }

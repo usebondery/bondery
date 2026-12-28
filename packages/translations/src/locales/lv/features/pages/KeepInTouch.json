@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nevarēju atzīmēt kā pabeigtu",
+  "CouldNotUpdateFrequency": "Nespēja atjaunināt biežumu",
   "DateTooltipFuture": "Uzturi kontaktu: {frequency}, nākamā mijiedarbība {date}",
   "Description": "Personas, ar kurām vēlies regulāri sazināties. Vispirms rādām visilgāk nepieciešamos kontaktus.",
   "DueDateLabel": "Termiņš: {date}",

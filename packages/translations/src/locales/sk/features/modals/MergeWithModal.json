@@ -6,6 +6,7 @@
   "Cancel": "Zrušiť",
   "ConflictHint": "Našli sme konfliktné údaje. U každého pole výberte hodnotu, kterou chcete zachovat.",
   "Continue": "Pokračovať",
+  "CouldNotMerge": "Týchto ľudí sa nepodarilo zlúčiť",
   "DifferentPeopleError": "Vyberte dve rúzné osoby.",
   "ErrorTitle": "Chyba",
   "Fields": {

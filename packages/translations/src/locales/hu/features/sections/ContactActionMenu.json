@@ -4,8 +4,8 @@
   "CannotMergeMyself": "A saját profilkártyádat nem egyesítheted másokéval",
   "DeleteContact": "Kapcsolat törlése",
   "DownloadVCard": "vCard letöltése",
-  "ExportError": "Hiba",
+  "ExportError": "Nem sikerült letölteni a vCard-ot",
   "ExportErrorDescription": "Nem sikerült exportálni a kapcsolatot. Próbáld újra.",
   "ExportSuccess": "Kész",
-  "ExportSuccessDescription": "Kapcsolat exportálva vCard formátumban"
+  "ExportSuccessDescription": "vCard letöltve"
 }

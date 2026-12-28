@@ -14,6 +14,7 @@
   "BadgeAlreadyPartOf": "Уже в",
   "BadgeRemoveFrom": "Видалити из",
   "Cancel": "Скасувати",
+  "CouldNotUpdateMembership": "Не вдалося оновити групи",
   "CreateNewGroup": "Створити групу",
   "LoadError": "Не вдалося завантажити групи і участников",
   "MembershipUpdated_one_few": "Оновлеале участие 1 особ і в 1 групі",

@@ -6,6 +6,7 @@
   "Cancel": "Abbrechen",
   "ConflictHint": "Wir haben widersprüchliche Details gefunden. Wähle für jedes Feld aus, welchen Wert du behalten möchtest.",
   "Continue": "Weiter",
+  "CouldNotMerge": "Није било могуће спојити те људе",
   "DifferentPeopleError": "Bitte wähle zwei verschiedene Personen.",
   "ErrorTitle": "Fehler",
   "Fields": {

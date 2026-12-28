@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Pievienot Bondery",
     "Cancel": "Atcelt",
+    "CouldNotCreate": "Neizdevās pievienot {name}",
+    "CreatedTitle": "Pievienots {name}",
     "CreateFailed": "Neizdevās izveidot kontaktu. Mēģini vēlreiz.",
     "ErrorTitle": "Kļūda",
     "FullNameInput": "Pilns vārds",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Izveidot personu",
   "DeleteContact": {
+    "CouldNotDelete": "Neizdevās dzēst {name}",
     "ErrorDescription": "Neizdevās izdzēst kontaktu. Mēģini vēlreiz.",
     "LoadingDescription": "Pagaidi, kamēr mēs izdzēsīsim šo kontaktu",
     "LoadingTitle": "Notiek kontaktus dzēšana…",
@@ -26,6 +29,8 @@
     "Title": "Vai dzēst {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Neizdevās dzēst {count} personu",
+    "CouldNotDelete_other": "Neizdevās dzēst {count} cilvēkus",
     "ErrorDescription": "Neizdevās izdzēst kontaktus. Mēģini vēlreiz.",
     "LoadingDescription": "Pagaidi, kamēr mēs dzēšam atlasītos kontaktus",
     "LoadingTitle": "Notiek kontaktu dzēšana…",
@@ -33,7 +38,6 @@
     "Message_other": "Vai tiešām vēlies dzēst {count} atlasītos kontaktus? Šo darbību nevar atsaukt.",
     "Message_zero": "Vai tiešām vēlies dzēst {count} atlasīto kontaktu? Šo darbību nevar atsaukt.",
     "MessageAllMatching": "Vai tiešām vēlies dzēst visus atbilstošos kontaktus? Šo darbību nevar atsaukt.",
-    "SuccessDescription": "Veiksmīgi izdzēsti {count} kontakti",
     "Title_one": "Dzēst {count} kontaktu?",
     "Title_other": "Dzēst {count} kontaktus?",
     "Title_zero": "Dzēst {count} kontaktu?",

@@ -209,6 +209,7 @@
     },
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
+    "CouldNotDeleteAccount": "Nepavyko ištrinti paskyros",
     "DeleteAccount": "Delete your account",
     "DeleteAccountDescription": "Permanently delete your account and all associated data",
     "DeleteButton": "Delete my account",
@@ -614,6 +615,13 @@
     "UnlinkSuccess": "{provider} account unlinked successfully"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Nepavyko atnaujinti datos formato",
+    "CouldNotUpdateDefaultPhoneCountry": "Nepavyko atnaujinti numatytojo šalies kodo",
+    "CouldNotUpdateLanguage": "Nepavyko atnaujinti kalbos",
+    "CouldNotUpdateReminderTime": "Nepavyko atnaujinti priminimo laiko",
+    "CouldNotUpdateTheme": "Nepavyko atnaujinti temos",
+    "CouldNotUpdateTimeFormat": "Nepavyko atnaujinti laiko formato",
+    "CouldNotUpdateTimezone": "Nepavyko atnaujinti laiko juostos",
     "Dark": "Tamsi",
     "DateFormat": "Datos formatas",
     "DateFormatDmy": "Pirmiausia diena",

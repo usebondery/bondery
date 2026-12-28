@@ -3,6 +3,7 @@
   "AvatarDescription": "Avatar de {name}",
   "AvatarRequiredTooltip": "El avatar hace el contacto más personal y memorable para quien lo recibe.",
   "CancelButton": "Cancelar",
+  "CouldNotShare": "No se ha podido compartir esa persona",
   "ErrorDescription": "No se ha podido compartir el contacto. Inténtalo de nuevo.",
   "ErrorTitle": "Error",
   "Fields": {
@@ -39,6 +40,7 @@
   "SendCopyCheckbox": "Enviarme una copia",
   "SendCopyTooltip": "Siempre recibirás una copia para tus registros.",
   "SendingButton": "Enviando…",
+  "SharedTitle": "Compartido por una persona",
   "SubmitButton": "Enviar",
   "SubmitButtonWithCount_one": "Enviar a {count} persona",
   "SubmitButtonWithCount_other": "Enviar a {count} personas",

@@ -37,6 +37,7 @@
   "contactPhone": "Telefonas: {value}",
   "copyMessage": "Kopijuoti žinutę",
   "copyMessageSuccess": "Nukopijuota!",
+  "couldNotDeleteSession": "Nepavyko ištrinti pokalbio",
   "deleteSession": "Ištrinti pokalbį",
   "deleteSessionConfirm": "Šis pokalbis ir visos žinutės bus visam laikui ištrinti.",
   "deleteSessionError": "Nepavyko ištrinti pokalbio",

@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Det gick inte att skicka feedback",
   "Description": "Hjälp oss förbättra Bondery genom att dela dina tankar. <3",
   "ErrorMessage": "Kunde inte skicka feedback. Försök igen.",
   "ErrorTitle": "Fel",
@@ -7,6 +8,7 @@
   "NpsLabel": "På en skala 0–10: Hur sannolikt är det att du rekommenderar Bondery till en vän eller kollega?",
   "NpsReasonLabel": "Varför valde du betyget {score}?",
   "NpsReasonPlaceholder": "För att jag tyckte den här funktionen var användbar/felaktig/saknades…",
+  "SentTitle": "Feedback skickad",
   "SubmitButton": "Skicka feedback till utvecklarna",
   "SubmittingMessage": "Vänta medan vi skickar din feedback",
   "SubmittingTitle": "Skickar feedback…",

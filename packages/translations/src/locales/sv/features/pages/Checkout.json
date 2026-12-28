@@ -10,7 +10,7 @@
   "paymentBlockedMessage": "Vi kunde inte behandla betalningen efter flera försök. Uppdatera faktureringsuppgifter för att återställa Premium.",
   "paymentBlockedTitle": "Betalning krävs",
   "successMessage": "Njut av 300 AI-meddelanden per månad och alla Premium-funktioner.",
-  "successTitle": "Du är Premium nu!",
+  "successTitle": "Du är nu Premium-användare",
   "upgradePendingMessage": "Ditt konto uppgraderas till Premium inom kort.",
   "upgradePendingTitle": "Betalning mottagen",
   "upgradesDisabledTooltip": "Premium-uppgraderingar är inte tillgängliga än. Kom tillbaka snart.",

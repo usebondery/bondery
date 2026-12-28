@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Geri bildirim gönderilemedi",
   "Description": "Bondery’yi daha iyi yapmamıza yardım et; düşüncelerini paylaş. <3",
   "ErrorMessage": "Geri bildirim gönderilemedi. Yeniden dene.",
   "ErrorTitle": "Hata",
@@ -7,6 +8,7 @@
   "NpsLabel": "0–10: Bondery’yi bir arkadaşına veya iş arkadaşına önerme olasılığın ne?",
   "NpsReasonLabel": "Neden {score} puan verdin?",
   "NpsReasonPlaceholder": "Çünkü bu özellik yararlı/hatalı/eksikti…",
+  "SentTitle": "Geri bildirim gönderildi",
   "SubmitButton": "Geliştiricilere geri bildirim gönder",
   "SubmittingMessage": "Geri bildirimini gönderirken bekle",
   "SubmittingTitle": "Geri bildirim gönderiliyor…",

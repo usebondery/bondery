@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Már része a következőnek:",
   "BadgeRemoveFrom": "Eltávolítás innen:",
   "Cancel": "Mégse",
+  "CouldNotUpdateMembership": "A csoportok frissítése nem sikerült",
   "CreateNewGroup": "Új csoport készítése",
   "LoadError": "A csoportok és a tagságok betöltése nem sikerült",
   "MembershipUpdated_one_one": "1 személy tagsága frissítve 1 csoportban",

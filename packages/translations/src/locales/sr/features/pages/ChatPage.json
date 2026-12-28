@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Kopirati poruku",
   "copyMessageSuccess": "Kopirano!",
+  "couldNotDeleteSession": "Није могуће обрисати разговор",
   "deleteSession": "Izbrisati razgovor",
   "deleteSessionConfirm": "Ovaj razgovor i sve poruke bit će trajno izbrisani.",
   "deleteSessionError": "Brisanje razgovora nije uspjelo",

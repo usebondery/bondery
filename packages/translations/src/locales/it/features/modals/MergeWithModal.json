@@ -6,6 +6,7 @@
   "Cancel": "Annullare",
   "ConflictHint": "Abbiamo trovato dettagli in conflitto. Per ogni campo, scegli il valore da tenere.",
   "Continue": "Continuare",
+  "CouldNotMerge": "Non è stato possibile unire quelle persone",
   "DifferentPeopleError": "Scegli due persone diverse.",
   "ErrorTitle": "Errore",
   "Fields": {

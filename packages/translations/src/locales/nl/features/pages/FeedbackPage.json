@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Ik kon geen feedback versturen",
   "Description": "Help ons Bondery te verbeteren door je mening te delen. <3",
   "ErrorMessage": "Kan feedback niet versturen. Probeer het opnieuw.",
   "ErrorTitle": "Fout",
@@ -7,6 +8,7 @@
   "NpsLabel": "Hoe waarschijnlijk is het dat je Bondery aanbeveelt aan een vriend of collega? (0–10)",
   "NpsReasonLabel": "Waarom koos je score {score}?",
   "NpsReasonPlaceholder": "Omdat ik deze functie nuttig/buggig/missend vond…",
+  "SentTitle": "Feedback verzonden",
   "SubmitButton": "Feedback naar het team sturen",
   "SubmittingMessage": "Even geduld terwijl we je feedback versturen",
   "SubmittingTitle": "Feedback versturen…",

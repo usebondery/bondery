@@ -6,6 +6,7 @@
   "Cancel": "Anulować",
   "ConflictHint": "Znaleźliśmy sprzeczne dane. Wybierz, którą wartość zachować w każdym polu.",
   "Continue": "Kontynuować",
+  "CouldNotMerge": "Nie udało się połączyć tych osób",
   "DifferentPeopleError": "Wybierz dwie różne osoby.",
   "ErrorTitle": "Błąd",
   "Fields": {

@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interactie aangemaakt",
+  "ActivityCreatedTitle": "Ingelogd: {name}",
   "ActivityDeleted": "Interactie verwijderd",
   "ActivityDetailNotePlaceholder": "Voeg een notitie toe voor deze afspraak. Druk (r) om te focussen.",
   "ActivityDuplicated": "Interactie gedupliceerd",
@@ -10,6 +11,10 @@
   "AlreadySelected": "al geselecteerd",
   "Attendees": "Deelnemers",
   "Cancel": "Annuleren",
+  "CouldNotCreate": "{name} kon niet inloggen",
+  "CouldNotDelete": "Die interactie kon niet worden verwijderd",
+  "CouldNotDuplicate": "Ik kon die interactie niet namaken",
+  "CouldNotUpdate": "{name} kon niet worden opgeslagen",
   "CreateActivityFailed": "Kan activiteit niet aanmaken. Probeer het opnieuw.",
   "CreateNewPersonFallback": "Iemand niet gevonden? Nieuwe persoon aanmaken",
   "DateFilter": "Filteren",

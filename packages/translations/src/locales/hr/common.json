@@ -27,7 +27,10 @@
     "search": "Pretraži…",
     "select": "Odabrati",
     "viewContacts": "Prikaži kontakte",
-    "viewMergedContact": "Prikaži spojeni kontakt"
+    "viewGroup": "Pregled grupe",
+    "viewInteraction": "Pregled interakcije",
+    "viewMergedContact": "Prikaži spojeni kontakt",
+    "viewPerson": "Pregled osobe"
   },
   "app": {
     "description": "Otvoreni osobni CRM za jače veze."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Dodajem…",
     "closeToast": "Zatvoriti obavijest",
+    "couldNotSave": "Nije moguće spremiti",
     "creating": "Stvaram…",
     "deleting": "Brišem…",
     "duplicating": "Dupliciram…",
@@ -253,7 +257,7 @@
     "savedTitle": "Spremljeno",
     "saving": "Spremam…",
     "sending": "Šaljem…",
-    "successTitle": "Uspjeh",
+    "tryAgain": "Pokušaj ponovno",
     "unknownError": "Nepoznata pogreška"
   }
 }

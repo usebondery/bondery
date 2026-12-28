@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Mesajı kopyala",
   "copyMessageSuccess": "Kopyalandı!",
+  "couldNotDeleteSession": "Sohbeti silemedim",
   "deleteSession": "Sohbeti sil",
   "deleteSessionConfirm": "Bu sohbet ve tüm mesajları kalıcı olarak silinir.",
   "deleteSessionError": "Sohbet silinemedi",

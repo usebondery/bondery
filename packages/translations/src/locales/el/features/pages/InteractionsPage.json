@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Η αλληλεπίδραση δημιουργήθηκε",
+  "ActivityCreatedTitle": "Συνδεδεμένος: {name}",
   "ActivityDeleted": "Η αλληλεπίδραση διαγράφηκε",
   "ActivityDetailNotePlaceholder": "Πρόσθεσε μια σημείωση για αυτή τη συνάντηση. Πάτησε (r) για εστίαση.",
   "ActivityDuplicated": "Δημιουργήθηκε αντίγραφο της αλληλεπίδρασης",
@@ -10,6 +11,10 @@
   "AlreadySelected": "ήδη επιλεγμένο",
   "Attendees": "Συμμετέχοντες",
   "Cancel": "Ακύρωση",
+  "CouldNotCreate": "Δεν ήταν δυνατή η σύνδεση του {name}",
+  "CouldNotDelete": "Δεν ήταν δυνατή η διαγραφή αυτής της αλληλεπίδρασης",
+  "CouldNotDuplicate": "Δεν ήταν δυνατή η αναπαραγωγή αυτής της αλληλεπίδρασης",
+  "CouldNotUpdate": "Δεν ήταν δυνατή η αποθήκευση του {name}",
   "CreateActivityFailed": "Δεν δημιουργήθηκε η αλληλεπίδραση. Δοκίμασε ξανά.",
   "CreateNewPersonFallback": "Δεν βρίσκεις κάποιο άτομο; Δημιούργησε νέο",
   "DateFilter": "Φίλτρο",

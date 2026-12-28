@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interação criada",
+  "ActivityCreatedTitle": "Registado: {name}",
   "ActivityDeleted": "Interação eliminada",
   "ActivityDetailNotePlaceholder": "Adicione uma nota para este encontro. Prima (r) para focar.",
   "ActivityDuplicated": "Interação duplicada",
@@ -10,6 +11,10 @@
   "AlreadySelected": "já selecionado",
   "Attendees": "Participantes",
   "Cancel": "Cancelar",
+  "CouldNotCreate": "Não foi possível iniciar sessão com {name}",
+  "CouldNotDelete": "Não foi possível eliminar essa interação",
+  "CouldNotDuplicate": "Não foi possível reproduzir essa interação",
+  "CouldNotUpdate": "Não foi possível guardar {name}",
   "CreateActivityFailed": "Não foi possível criar a atividade. Tente novamente.",
   "CreateNewPersonFallback": "Não encontra alguém? Criar nova pessoa",
   "DateFilter": "Filtrar",

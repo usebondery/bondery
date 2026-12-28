@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Mijiedarbība ir veiksmīgi izveidota",
+  "ActivityCreatedTitle": "Pieslēdzies: {name}",
   "ActivityDeleted": "Mijiedarbība veiksmīgi izdzēsta",
   "ActivityDetailNotePlaceholder": "Pievienot piezīmi šai sapulcei. Nospiest (r), lai fokusētu.",
   "ActivityDuplicated": "Mijiedarbība veiksmīgi dublēta",
@@ -10,6 +11,10 @@
   "AlreadySelected": "jau izvēlēts",
   "Attendees": "Klātesošie",
   "Cancel": "Atcelt",
+  "CouldNotCreate": "Neizdevās pieteikties {name}",
+  "CouldNotDelete": "Neizdevās dzēst šo mijiedarbību",
+  "CouldNotDuplicate": "Nespēju atkārtot šo mijiedarbību",
+  "CouldNotUpdate": "Neizdevās saglabāt {name}",
   "CreateActivityFailed": "Neizdevās izveidot darbību. Mēģini vēlreiz.",
   "CreateNewPersonFallback": "Vai nevari atrast kādu? Izveidot jaunu personu",
   "DateFilter": "Filtrs",

@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Couldn't mark as done",
+  "CouldNotUpdateFrequency": "Couldn't update frequency",
   "DateTooltipFuture": "To keep in touch {frequency}, interact by {date}",
   "Description": "People you want to stay in regular contact with. The most overdue contacts appear first.",
   "DueDateLabel": "Due: {date}",

@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nu s-a putut marca ca fiind finalizat",
+  "CouldNotUpdateFrequency": "Nu s-a putut actualiza frecvența",
   "DateTooltipFuture": "Ca să păstrezi legătura {frequency}, interacționează până pe {date}",
   "Description": "Persoane cu care vrei să păstrezi contactul regulat. Cele mai întârziate apar primele.",
   "DueDateLabel": "Scadență: {date}",

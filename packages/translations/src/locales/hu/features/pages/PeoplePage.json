@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Hozzáadás a Bonderyhez",
     "Cancel": "Mégse",
+    "CouldNotCreate": "{name} nem adható hozzá",
+    "CreatedTitle": "{name} hozzáadva",
     "CreateFailed": "A kapcsolat létrehozása nem sikerült. Próbáld újra.",
     "ErrorTitle": "Hiba",
     "FullNameInput": "Teljes név",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Személy létrehozása",
   "DeleteContact": {
+    "CouldNotDelete": "{name} törlése nem sikerült",
     "ErrorDescription": "A kapcsolat törlése nem sikerült. Próbáld újra.",
     "LoadingDescription": "Várj, amíg töröljük ezt a kapcsolatot",
     "LoadingTitle": "Kapcsolat törlése…",
@@ -26,13 +29,14 @@
     "Title": "Törlöd: {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "{count} személyt nem sikerült törölni",
+    "CouldNotDelete_other": "{count} főt nem sikerült törölni",
     "ErrorDescription": "A kapcsolatok törlése nem sikerült. Próbáld újra.",
     "LoadingDescription": "Várj, amíg töröljük a kijelölt kapcsolatokat",
     "LoadingTitle": "Kapcsolatok törlése…",
     "Message_one": "Biztosan törlöd a kijelölt {count} kapcsolatot? A művelet nem vonható vissza.",
     "Message_other": "Biztosan törlöd a kijelölt {count} kapcsolatot? A művelet nem vonható vissza.",
     "MessageAllMatching": "Biztosan törlöd az összes egyező kapcsolatot? A művelet nem vonható vissza.",
-    "SuccessDescription": "{count} kapcsolat törlése sikerült",
     "Title_one": "Törlöd {count} kapcsolatot?",
     "Title_other": "Törlöd a kijelölt {count} kapcsolatot?",
     "TitleAllMatching": "Törlöd az összes egyező kapcsolatot?"

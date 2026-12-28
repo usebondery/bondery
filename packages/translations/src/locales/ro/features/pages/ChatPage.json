@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Copiază mesajul",
   "copyMessageSuccess": "Copiat!",
+  "couldNotDeleteSession": "Nu s-a putut șterge conversația",
   "deleteSession": "Șterge conversația",
   "deleteSessionConfirm": "Conversația și toate mesajele vor fi șterse definitiv.",
   "deleteSessionError": "Nu s-a putut șterge conversația",

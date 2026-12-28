@@ -60,6 +60,7 @@ export type AddPeopleToGroupSelectionModalCatalog = {
   BadgeAlreadyPartOf: string;
   BadgeRemoveFrom: string;
   Cancel: string;
+  CouldNotUpdateMembership: string;
   CreateNewGroup: string;
   LoadError: string;
   MembershipUpdated_one_one: string;
@@ -147,7 +148,10 @@ export type CommonCatalog = {
     search: string;
     select: string;
     viewContacts: string;
+    viewGroup: string;
+    viewInteraction: string;
     viewMergedContact: string;
+    viewPerson: string;
   };
   app: {
     description: string;
@@ -363,6 +367,7 @@ export type CommonCatalog = {
   feedback: {
     adding: string;
     closeToast: string;
+    couldNotSave: string;
     creating: string;
     deleting: string;
     duplicating: string;
@@ -373,7 +378,7 @@ export type CommonCatalog = {
     savedTitle: string;
     saving: string;
     sending: string;
-    successTitle: string;
+    tryAgain: string;
     unknownError: string;
   };
 };
@@ -777,6 +782,7 @@ export type FeedbackEmailCatalog = {
 };
 
 export type FeedbackPageCatalog = {
+  CouldNotSend: string;
   Description: string;
   ErrorMessage: string;
   ErrorTitle: string;
@@ -785,6 +791,7 @@ export type FeedbackPageCatalog = {
   NpsLabel: string;
   NpsReasonLabel: string;
   NpsReasonPlaceholder: string;
+  SentTitle: string;
   SubmitButton: string;
   SubmittingMessage: string;
   SubmittingTitle: string;
@@ -796,6 +803,9 @@ export type FeedbackPageCatalog = {
 export type FixContactsPageCatalog = {
   AcceptMerge: string;
   ActiveRecommendations: string;
+  CouldNotDecline: string;
+  CouldNotRefresh: string;
+  CouldNotRestore: string;
   DeclinedEmpty: string;
   DeclineError: string;
   DeclineMerge: string;
@@ -894,16 +904,17 @@ export type GroupDetailPageCatalog = {
   NoContactsFound: string;
   NoContactsMatchSearch: string;
   RemoveContact: {
+    CouldNotRemove: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
     SuccessDescription: string;
   };
   RemoveContacts: {
+    CouldNotRemove: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
-    SuccessDescription: string;
   };
   RemoveFromGroup: string;
   Subtitle: string;
@@ -928,6 +939,8 @@ export type GroupsPageCatalog = {
     ColorInput: string;
     ColorPlaceholder: string;
     ColorRequired: string;
+    CouldNotCreate: string;
+    CreatedTitle: string;
     CreateFailed: string;
     CreateGroup: string;
     EmojiRequired: string;
@@ -959,6 +972,7 @@ export type GroupsPageCatalog = {
     AllAlreadyInGroup: string;
     Cancel: string;
     Close: string;
+    CouldNotAdd: string;
     EmptyState: string;
     ErrorTitle: string;
     LoadError: string;
@@ -981,6 +995,7 @@ export type GroupsPageCatalog = {
   ContactCount_other: string;
   CreateNewGroup: string;
   DeleteGroup: {
+    CouldNotDelete: string;
     ErrorDescription: string;
     LoadingDescription: string;
     Message: string;
@@ -989,6 +1004,8 @@ export type GroupsPageCatalog = {
   };
   Duplicate: string;
   DuplicateGroup: {
+    CouldNotDuplicate: string;
+    CreatedTitle: string;
     DuplicatedName: string;
     ErrorDescription: string;
     LoadingDescription: string;
@@ -1000,6 +1017,7 @@ export type GroupsPageCatalog = {
     ColorInput: string;
     ColorPlaceholder: string;
     ColorRequired: string;
+    CouldNotSave: string;
     EmojiRequired: string;
     ErrorTitle: string;
     LabelInput: string;
@@ -1135,6 +1153,7 @@ export type ChatPageCatalog = {
   contactPhone: string;
   copyMessage: string;
   copyMessageSuccess: string;
+  couldNotDeleteSession: string;
   deleteSession: string;
   deleteSessionConfirm: string;
   deleteSessionError: string;
@@ -1237,6 +1256,7 @@ export type CheckoutCatalog = {
 
 export type InteractionsPageCatalog = {
   ActivityCreated: string;
+  ActivityCreatedTitle: string;
   ActivityDeleted: string;
   ActivityDetailNotePlaceholder: string;
   ActivityDuplicated: string;
@@ -1247,6 +1267,10 @@ export type InteractionsPageCatalog = {
   AlreadySelected: string;
   Attendees: string;
   Cancel: string;
+  CouldNotCreate: string;
+  CouldNotDelete: string;
+  CouldNotDuplicate: string;
+  CouldNotUpdate: string;
   CreateActivityFailed: string;
   CreateNewPersonFallback: string;
   DateFilter: string;
@@ -1335,6 +1359,8 @@ export type InteractionTypesCatalog = {
 };
 
 export type KeepInTouchCatalog = {
+  CouldNotMarkComplete: string;
+  CouldNotUpdateFrequency: string;
   DateTooltipFuture: string;
   Description: string;
   DueDateLabel: string;
@@ -1545,6 +1571,7 @@ export type MergeWithModalCatalog = {
   Cancel: string;
   ConflictHint: string;
   Continue: string;
+  CouldNotMerge: string;
   DifferentPeopleError: string;
   ErrorTitle: string;
   Fields: {
@@ -2138,6 +2165,8 @@ export type PeoplePageCatalog = {
   AddContactModal: {
     AddToBondery: string;
     Cancel: string;
+    CouldNotCreate: string;
+    CreatedTitle: string;
     CreateFailed: string;
     ErrorTitle: string;
     FullNameInput: string;
@@ -2154,6 +2183,7 @@ export type PeoplePageCatalog = {
   };
   AddPerson: string;
   DeleteContact: {
+    CouldNotDelete: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
@@ -2162,13 +2192,14 @@ export type PeoplePageCatalog = {
     Title: string;
   };
   DeleteContacts: {
+    CouldNotDelete_one: string;
+    CouldNotDelete_other: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
     Message_one: string;
     Message_other: string;
     MessageAllMatching: string;
-    SuccessDescription: string;
     Title_one: string;
     Title_other: string;
     TitleAllMatching: string;
@@ -2473,6 +2504,7 @@ export type SettingsPageCatalog = {
     };
     CategoryContacts: string;
     CategorySocials: string;
+    CouldNotDeleteAccount: string;
     DeleteAccount: string;
     DeleteAccountDescription: string;
     DeleteButton: string;
@@ -2874,6 +2906,13 @@ export type SettingsPageCatalog = {
     UnlinkSuccess: string;
   };
   Preferences: {
+    CouldNotUpdateDateFormat: string;
+    CouldNotUpdateDefaultPhoneCountry: string;
+    CouldNotUpdateLanguage: string;
+    CouldNotUpdateReminderTime: string;
+    CouldNotUpdateTheme: string;
+    CouldNotUpdateTimeFormat: string;
+    CouldNotUpdateTimezone: string;
     Dark: string;
     DateFormat: string;
     DateFormatDmy: string;
@@ -3062,6 +3101,7 @@ export type ShareContactModalCatalog = {
   AvatarDescription: string;
   AvatarRequiredTooltip: string;
   CancelButton: string;
+  CouldNotShare: string;
   ErrorDescription: string;
   ErrorTitle: string;
   Fields: {
@@ -3098,6 +3138,7 @@ export type ShareContactModalCatalog = {
   SendCopyCheckbox: string;
   SendCopyTooltip: string;
   SendingButton: string;
+  SharedTitle: string;
   SubmitButton: string;
   SubmitButtonWithCount_one: string;
   SubmitButtonWithCount_other: string;

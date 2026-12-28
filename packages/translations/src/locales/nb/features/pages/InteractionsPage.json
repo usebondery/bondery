@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interaksjon opprettet",
+  "ActivityCreatedTitle": "Loggført: {name}",
   "ActivityDeleted": "Interaksjon slettet",
   "ActivityDetailNotePlaceholder": "Legg til et notat for dette møtet. Trykk (r) for å fokusere.",
   "ActivityDuplicated": "Interaksjon duplisert",
@@ -10,6 +11,10 @@
   "AlreadySelected": "allerede valgt",
   "Attendees": "Deltakere",
   "Cancel": "Avbryt",
+  "CouldNotCreate": "Kunne ikke logge inn {name}",
+  "CouldNotDelete": "Kunne ikke slette den interaksjonen",
+  "CouldNotDuplicate": "Klarte ikke å gjenskape den interaksjonen",
+  "CouldNotUpdate": "Kunne ikke lagre {name}",
   "CreateActivityFailed": "Kunne ikke opprette aktiviteten. Prøv igjen.",
   "CreateNewPersonFallback": "Finner du ikke noen? Opprett ny person",
   "DateFilter": "Filter",

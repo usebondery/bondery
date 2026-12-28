@@ -4,8 +4,8 @@
   "CannotMergeMyself": "Δεν μπορείς να συγχωνεύσεις τη δική σου κάρτα επαφής με άλλες",
   "DeleteContact": "Διαγραφή επαφής",
   "DownloadVCard": "Λήψη vCard",
-  "ExportError": "Σφάλμα",
+  "ExportError": "Δεν ήταν δυνατή η λήψη της vCard",
   "ExportErrorDescription": "Η εξαγωγή της επαφής απέτυχε. Δοκίμασε ξανά.",
   "ExportSuccess": "Επιτυχία",
-  "ExportSuccessDescription": "Η επαφή εξήχθη ως vCard"
+  "ExportSuccessDescription": "Λήψη vCard"
 }

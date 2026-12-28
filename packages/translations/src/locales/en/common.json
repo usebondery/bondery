@@ -27,7 +27,10 @@
     "search": "Search…",
     "select": "Select",
     "viewContacts": "View contacts",
-    "viewMergedContact": "View merged contact"
+    "viewGroup": "View group",
+    "viewInteraction": "View interaction",
+    "viewMergedContact": "View merged contact",
+    "viewPerson": "View person"
   },
   "app": {
     "description": "The open-source personal CRM for building better bonds."
@@ -243,17 +246,18 @@
   "feedback": {
     "adding": "Adding…",
     "closeToast": "Close notification",
+    "couldNotSave": "Couldn't save",
     "creating": "Creating…",
     "deleting": "Deleting…",
     "duplicating": "Duplicating…",
-    "errorTitle": "Error",
+    "errorTitle": "Couldn't complete that",
     "mobileRuntimeError": "Mobile app runtime error",
     "noResults": "No results",
     "removing": "Removing…",
     "savedTitle": "Saved",
     "saving": "Saving…",
     "sending": "Sending…",
-    "successTitle": "Success",
+    "tryAgain": "Try again",
     "unknownError": "Unknown error"
   }
 }

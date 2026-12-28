@@ -6,6 +6,7 @@
   "Cancel": "Mégse",
   "ConflictHint": "Ütköző adatokat találtunk. Minden mezőnél válaszd ki, melyik értéket tartod meg.",
   "Continue": "Tovább",
+  "CouldNotMerge": "Ezeket az embereket nem sikerült összevonni",
   "DifferentPeopleError": "Kérjük, két különböző személyt válassz.",
   "ErrorTitle": "Hiba",
   "Fields": {

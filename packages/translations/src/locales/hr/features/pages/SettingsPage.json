@@ -213,6 +213,7 @@
     },
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
+    "CouldNotDeleteAccount": "Nije moguće izbrisati račun",
     "DeleteAccount": "Delete your account",
     "DeleteAccountDescription": "Permanently delete your account and all associated data",
     "DeleteButton": "Delete my account",
@@ -622,6 +623,13 @@
     "UnlinkSuccess": "{provider} account unlinked successfully"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Nije moguće ažurirati format datuma",
+    "CouldNotUpdateDefaultPhoneCountry": "Nije moguće ažurirati zadani kod zemlje",
+    "CouldNotUpdateLanguage": "Nije moguće ažurirati jezik",
+    "CouldNotUpdateReminderTime": "Nije moguće ažurirati vrijeme podsjetnika",
+    "CouldNotUpdateTheme": "Nije moguće ažurirati temu",
+    "CouldNotUpdateTimeFormat": "Nije moguće ažurirati format vremena",
+    "CouldNotUpdateTimezone": "Nije moguće ažurirati vremensku zonu",
     "Dark": "Dark",
     "DateFormat": "Format daty",
     "DateFormatDmy": "Dzień pierwszy",

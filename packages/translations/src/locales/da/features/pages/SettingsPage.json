@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Kontakter",
     "CategorySocials": "Sociale medier",
+    "CouldNotDeleteAccount": "Kunne ikke slette kontoen",
     "DeleteAccount": "Konto slet",
     "DeleteAccountDescription": "Slet din konto og alle tilknyttede data permanent",
     "DeleteButton": "Slet min konto",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "{provider}-konto fjernet"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Kunne ikke opdatere datoformatet",
+    "CouldNotUpdateDefaultPhoneCountry": "Kunne ikke opdatere standardlandekode",
+    "CouldNotUpdateLanguage": "Kunne ikke opdatere sproget",
+    "CouldNotUpdateReminderTime": "Kunne ikke opdatere påmindelsestidspunktet",
+    "CouldNotUpdateTheme": "Kunne ikke opdatere temaet",
+    "CouldNotUpdateTimeFormat": "Kunne ikke opdatere tidsformatet",
+    "CouldNotUpdateTimezone": "Kunne ikke opdatere tidszone",
     "Dark": "Mørk",
     "DateFormat": "Datoformat",
     "DateFormatDmy": "Dag først",

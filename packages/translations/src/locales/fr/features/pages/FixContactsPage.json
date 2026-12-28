@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Accepter la fusion",
   "ActiveRecommendations": "Actifs",
+  "CouldNotDecline": "Je ne pouvais pas refuser cette suggestion",
+  "CouldNotRefresh": "Impossible d'actualiser les suggestions",
+  "CouldNotRestore": "Impossible de restaurer cette suggestion",
   "DeclinedEmpty": "Aucune suggestion refusée pour le moment.",
   "DeclineError": "Impossible de refuser la suggestion de fusion",
   "DeclineMerge": "Refuser",

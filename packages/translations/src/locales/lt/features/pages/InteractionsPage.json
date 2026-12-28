@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Sąveika sėkmingai sukurta",
+  "ActivityCreatedTitle": "Prisijungęs: {name}",
   "ActivityDeleted": "Sąveika sėkmingai ištrinta",
   "ActivityDetailNotePlaceholder": "Pridėk pastabą šiam susitikimui. Paspausk (r), kad fokusuotum.",
   "ActivityDuplicated": "Sąveika sėkmingai nukopijuota",
@@ -10,6 +11,10 @@
   "AlreadySelected": "jau pasirinkta",
   "Attendees": "Dalyviai",
   "Cancel": "Atšaukti",
+  "CouldNotCreate": "Nepavyko prisijungti {name}",
+  "CouldNotDelete": "Nepavyko ištrinti tos sąveikos",
+  "CouldNotDuplicate": "Nepavyko atkurti tos sąveikos",
+  "CouldNotUpdate": "Nepavyko išsaugoti {name}",
   "CreateActivityFailed": "Nepavyko sukurti veiklos. Bandyk dar kartą.",
   "CreateNewPersonFallback": "Nerandi? Sukurti naują žmogų",
   "DateFilter": "Filtras",

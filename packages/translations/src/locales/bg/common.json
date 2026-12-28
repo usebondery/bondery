@@ -27,7 +27,10 @@
     "search": "Търсене…",
     "select": "Избор",
     "viewContacts": "Преглед на контактите",
-    "viewMergedContact": "Преглед на обединения контакт"
+    "viewGroup": "Група изгледи",
+    "viewInteraction": "Вижте взаимодействието",
+    "viewMergedContact": "Преглед на обединения контакт",
+    "viewPerson": "Преглед на лице"
   },
   "app": {
     "description": "Кодово отворена лична CRM за по-здрави връзки."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Добавяне…",
     "closeToast": "Затваряне на известието",
+    "couldNotSave": "Не можа да се запише",
     "creating": "Създаване…",
     "deleting": "Изтриване…",
     "duplicating": "Дублиране…",
@@ -253,7 +257,7 @@
     "savedTitle": "Запазено",
     "saving": "Запазване…",
     "sending": "Изпращане…",
-    "successTitle": "Готово",
+    "tryAgain": "Опитайте отново",
     "unknownError": "Неизвестна грешка"
   }
 }

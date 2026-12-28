@@ -6,6 +6,7 @@
   "Cancel": "Cancelar",
   "ConflictHint": "Hemos encontrado datos en conflicto. Elige qué valor conservar en cada campo.",
   "Continue": "Continuar",
+  "CouldNotMerge": "No se han podido fusionar esas personas",
   "DifferentPeopleError": "Elige dos personas distintas.",
   "ErrorTitle": "Error",
   "Fields": {

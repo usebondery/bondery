@@ -3,6 +3,7 @@
   "AvatarDescription": "Avatar: {name}",
   "AvatarRequiredTooltip": "Το avatar κάνει την επαφή πιο προσωπική και πιο εύκολη να τη θυμάται ο παραλήπτης.",
   "CancelButton": "Ακύρωση",
+  "CouldNotShare": "Δεν μπόρεσα να μοιραστώ αυτό το άτομο",
   "ErrorDescription": "Δεν κοινοποιήθηκε η επαφή. Δοκίμασε ξανά.",
   "ErrorTitle": "Σφάλμα",
   "Fields": {
@@ -39,6 +40,7 @@
   "SendCopyCheckbox": "Στείλε μου ένα αντίγραφο",
   "SendCopyTooltip": "Θα λαμβάνεις πάντα ένα αντίγραφο για το αρχείο σου.",
   "SendingButton": "Αποστολή…",
+  "SharedTitle": "Κοινοποίηση από χρήστη",
   "SubmitButton": "Αποστολή",
   "SubmitButtonWithCount_one": "Αποστολή σε {count} άτομο",
   "SubmitButtonWithCount_other": "Αποστολή σε {count} άτομα",

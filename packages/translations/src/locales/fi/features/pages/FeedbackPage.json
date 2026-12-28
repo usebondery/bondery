@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Palautetta ei voitu lähettää",
   "Description": "Auta meitä parantamaan Bonderya jakamalla ideasi. <3",
   "ErrorMessage": "Palautetta ei voitu lähettää. Yritä uudelleen.",
   "ErrorTitle": "Virhe",
@@ -7,6 +8,7 @@
   "NpsLabel": "Asteikolla 0–10, kuinka todennäköisesti suosittelisit Bonderya ystävälle tai kollegalle?",
   "NpsReasonLabel": "Miksi valitsit arvon {score}?",
   "NpsReasonPlaceholder": "Koska tämä ominaisuus on hyödyllinen / viallinen / puuttuu…",
+  "SentTitle": "Palaute lähetetty",
   "SubmitButton": "Lähetä palaute tiimille",
   "SubmittingMessage": "Odota, kunnes lähetys valmistuu",
   "SubmittingTitle": "Lähetetään palautetta…",

@@ -213,6 +213,7 @@
     },
     "CategoryContacts": "Контакты",
     "CategorySocials": "Соцсети",
+    "CouldNotDeleteAccount": "Не удалось удалить учётную запись",
     "DeleteAccount": "Удалить аккаунт",
     "DeleteAccountDescription": "Безвозвратно удалить аккаунт и все связанные данные",
     "DeleteButton": "Удалить мой аккаунт",
@@ -622,6 +623,13 @@
     "UnlinkSuccess": "Аккаунт {provider} отвязан"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Не удалось обновить формат даты",
+    "CouldNotUpdateDefaultPhoneCountry": "Не удалось обновить код страны по умолчанию",
+    "CouldNotUpdateLanguage": "Не удалось обновить язык",
+    "CouldNotUpdateReminderTime": "Не удалось обновить время напоминания",
+    "CouldNotUpdateTheme": "Не удалось обновить тему",
+    "CouldNotUpdateTimeFormat": "Не удалось обновить формат времени",
+    "CouldNotUpdateTimezone": "Не удалось обновить часовой пояс",
     "Dark": "Тёмная",
     "DateFormat": "Формат даты",
     "DateFormatDmy": "Сначала день",

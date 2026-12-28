@@ -6,8 +6,9 @@
   "Cancel": "Cancel",
   "ConflictHint": "We found conflicting details. Choose which value to keep for each field.",
   "Continue": "Continue",
+  "CouldNotMerge": "Couldn't merge those people",
   "DifferentPeopleError": "Please choose two different people.",
-  "ErrorTitle": "Error",
+  "ErrorTitle": "Couldn't complete that",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Connections",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Retry",
   "Merge": "Merge",
   "MergeFailed": "Failed to merge contacts.",
-  "MergeSuccess": "Contacts merged successfully",
+  "MergeSuccess": "Contacts merged",
   "MergeWithLabel": "merge with",
   "MergingDescription": "Please wait while we merge selected contacts",
   "MergingTitle": "Merging contacts…",
@@ -61,5 +62,5 @@
     "Process": "Processing",
     "Resolve": "Resolve conflicts"
   },
-  "SuccessTitle": "Success"
+  "SuccessTitle": "Saved"
 }

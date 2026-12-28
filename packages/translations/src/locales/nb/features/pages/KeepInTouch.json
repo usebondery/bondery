@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Kunne ikke merke som fullført",
+  "CouldNotUpdateFrequency": "Kunne ikke oppdatere frekvensen",
   "DateTooltipFuture": "For å holde kontakten {frequency}, ta kontakt innen {date}",
   "Description": "Personer du vil holde jevnlig kontakt med. De som er mest forsinket vises først.",
   "DueDateLabel": "Frist: {date}",

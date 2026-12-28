@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Nõustu ühendamisega",
   "ActiveRecommendations": "Aktiivsed",
+  "CouldNotDecline": "Seda soovitust ei saanud keelduda",
+  "CouldNotRefresh": "Soovitusi ei õnnestunud uuendada",
+  "CouldNotRestore": "Seda soovitust ei õnnestunud taastada",
   "DeclinedEmpty": "Tagasi lükatud soovitusi pole praegu.",
   "DeclineError": "Ühendamise soovituse tagasilükkamine ei õnnestunud",
   "DeclineMerge": "Lükka tagasi",

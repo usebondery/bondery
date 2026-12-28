@@ -27,7 +27,10 @@
     "search": "Otsi…",
     "select": "Vali",
     "viewContacts": "Vaata kontakte",
-    "viewMergedContact": "Vaata ühendatud kontakti"
+    "viewGroup": "Vaata rühma",
+    "viewInteraction": "Vaata interaktsiooni",
+    "viewMergedContact": "Vaata ühendatud kontakti",
+    "viewPerson": "Vaata isikut"
   },
   "app": {
     "description": "Avatud lähtekoodiga isiklik CRM paremate sidemete jaoks."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Lisan…",
     "closeToast": "Sulge teavitus",
+    "couldNotSave": "Salvestamine ebaõnnestus",
     "creating": "Loon…",
     "deleting": "Kustutan…",
     "duplicating": "Dubleerin…",
@@ -253,7 +257,7 @@
     "savedTitle": "Salvestatud",
     "saving": "Salvestan…",
     "sending": "Saadan…",
-    "successTitle": "Õnnestus",
+    "tryAgain": "Proovi uuesti",
     "unknownError": "Tundmatu viga"
   }
 }

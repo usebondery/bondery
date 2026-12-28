@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Samenvoeging accepteren",
   "ActiveRecommendations": "Actief",
+  "CouldNotDecline": "Die suggestie kon ik niet afslaan",
+  "CouldNotRefresh": "Suggesties konden niet worden vernieuwd",
+  "CouldNotRestore": "Die suggestie kon niet worden hersteld",
   "DeclinedEmpty": "Geen afgewezen suggesties op dit moment.",
   "DeclineError": "Kan samenvoegingssuggestie niet afwijzen",
   "DeclineMerge": "Afwijzen",

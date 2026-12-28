@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interaction créée",
+  "ActivityCreatedTitle": "Enregistré : {name}",
   "ActivityDeleted": "Interaction supprimée",
   "ActivityDetailNotePlaceholder": "Ajoutez une note pour cette rencontre. Appuyez sur (r) pour le focus.",
   "ActivityDuplicated": "Interaction dupliquée",
@@ -10,6 +11,10 @@
   "AlreadySelected": "déjà sélectionné",
   "Attendees": "Participants",
   "Cancel": "Annuler",
+  "CouldNotCreate": "Impossible de se connecter {name}",
+  "CouldNotDelete": "Impossible de supprimer cette interaction",
+  "CouldNotDuplicate": "Impossible de reproduire cette interaction",
+  "CouldNotUpdate": "Impossible d'enregistrer {name}",
   "CreateActivityFailed": "Impossible de créer l’activité. Réessayez.",
   "CreateNewPersonFallback": "Introuvable ? Créer une nouvelle personne",
   "DateFilter": "Filtrer",

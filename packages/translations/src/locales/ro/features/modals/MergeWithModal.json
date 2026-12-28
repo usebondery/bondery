@@ -6,6 +6,7 @@
   "Cancel": "Anula",
   "ConflictHint": "Am găsit detalii contradictorii. Pentru fiecare câmp, alege valoarea de păstrat.",
   "Continue": "Continua",
+  "CouldNotMerge": "Nu s-au putut combina aceste persoane",
   "DifferentPeopleError": "Alege două persoane diferite.",
   "ErrorTitle": "Eroare",
   "Fields": {

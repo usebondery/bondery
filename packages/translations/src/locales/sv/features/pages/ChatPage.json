@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Kopiera meddelande",
   "copyMessageSuccess": "Kopierat!",
+  "couldNotDeleteSession": "Kunde inte radera konversationen",
   "deleteSession": "Ta bort konversation",
   "deleteSessionConfirm": "Konversationen och alla meddelanden tas bort permanent.",
   "deleteSessionError": "Kunde inte ta bort konversationen",

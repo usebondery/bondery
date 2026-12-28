@@ -37,6 +37,7 @@
   "contactPhone": "Telefón: {value}",
   "copyMessage": "Kopírovať správu",
   "copyMessageSuccess": "Skopírované!",
+  "couldNotDeleteSession": "Nepodarilo sa vymazať konverzáciu",
   "deleteSession": "Zmazať konverzáciu",
   "deleteSessionConfirm": "Táto konverzácia a všetky jej správy sa natrvalo zmažú.",
   "deleteSessionError": "Konverzáciu sa nepodarilo zmazať",

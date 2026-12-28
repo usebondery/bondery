@@ -5,11 +5,11 @@
   "DragImageHere": "Drag image here or click to select",
   "InvalidFile": "Invalid file",
   "PhotoUpdateError": "Failed to update contact photo",
-  "PhotoUpdateSuccess": "Contact photo updated successfully",
+  "PhotoUpdateSuccess": "Contact photo updated",
   "PleaseWait": "Please wait",
   "TitleModal": "Upload Contact Photo",
-  "UpdateError": "Error",
+  "UpdateError": "Couldn't complete that",
   "UpdateProfilePhoto": "Update Contact Photo",
-  "UpdateSuccess": "Success",
+  "UpdateSuccess": "Saved",
   "UploadingPhoto": "Uploading…"
 }

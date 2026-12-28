@@ -41,7 +41,7 @@
   "TooltipSignal": "Open {name} on Signal",
   "TooltipWhatsApp": "Open {name} on WhatsApp",
   "UpdateError": "Failed to update {field}",
-  "UpdateSuccess": "{field} updated successfully",
+  "UpdateSuccess": "{field} updated",
   "ValidationErrorTitle": "Validation Error",
   "ViewAllEmails": "View all emails",
   "ViewAllPhones": "View all phones",

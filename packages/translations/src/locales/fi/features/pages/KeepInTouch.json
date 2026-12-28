@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Ei voitu merkitä valmiiksi",
+  "CouldNotUpdateFrequency": "Päivittämisen tiheyttä ei voitu muuttaa",
   "DateTooltipFuture": "Pidä yhteyttä taajuudella {frequency}: ota yhteyttä ennen {date}",
   "Description": "Henkilöt, joihin haluat pitää säännöllistä yhteyttä. Myöhässä olevat näkyvät ensin.",
   "DueDateLabel": "Määräaika: {date}",

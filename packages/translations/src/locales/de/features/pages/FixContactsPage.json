@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Zusammenführung akzeptieren",
   "ActiveRecommendations": "Aktiv",
+  "CouldNotDecline": "Diesen Vorschlag konnte ich nicht ablehnen",
+  "CouldNotRefresh": "Vorschläge konnten nicht aktualisiert werden",
+  "CouldNotRestore": "Dieser Vorschlag konnte nicht wiederhergestellt werden",
   "DeclinedEmpty": "Derzeit keine abgelehnten Vorschläge.",
   "DeclineError": "Zusammenführungsvorschlag konnte nicht abgelehnt werden",
   "DeclineMerge": "Ablehnen",

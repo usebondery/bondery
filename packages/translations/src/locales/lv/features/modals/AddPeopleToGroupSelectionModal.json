@@ -12,6 +12,7 @@
   "BadgeAlreadyPartOf": "Jau grupā",
   "BadgeRemoveFrom": "Noņemt no",
   "Cancel": "Atcelt",
+  "CouldNotUpdateMembership": "Neizdevās atjaunināt grupas",
   "CreateNewGroup": "Izveidot jaunu grupu",
   "LoadError": "Neizdevās ielādēt grupas un dalību",
   "MembershipUpdated_one_one": "1 personas dalība atjaunināta 1 grupā",

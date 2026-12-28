@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Принять обединение",
   "ActiveRecommendations": "Активние",
+  "CouldNotDecline": "Не міг відмовитися від цієї пропозиції",
+  "CouldNotRefresh": "Не вдалося оновити пропозиції",
+  "CouldNotRestore": "Не вдалося відновити цю пропозицію",
   "DeclinedEmpty": "Відхилених пропозицій зараз немає.",
   "DeclineError": "Не вдалося отклонить предложение об’єднання",
   "DeclineMerge": "Отклонить",

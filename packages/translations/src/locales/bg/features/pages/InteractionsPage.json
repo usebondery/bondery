@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Взаимодействие создано",
+  "ActivityCreatedTitle": "Влязъл: {name}",
   "ActivityDeleted": "Взаимодействие удалено",
   "ActivityDetailNotePlaceholder": "Добавьте заметку о встрече. Нажмите (r) для фокуса.",
   "ActivityDuplicated": "Взаимодействие продублировано",
@@ -10,6 +11,10 @@
   "AlreadySelected": "уже выбран",
   "Attendees": "Участники",
   "Cancel": "Отказ",
+  "CouldNotCreate": "Не можа да влезе {name}",
+  "CouldNotDelete": "Не успях да изтрия това взаимодействие",
+  "CouldNotDuplicate": "Не успях да възпроизведа това взаимодействие",
+  "CouldNotUpdate": "Не можа да се запише {name}",
   "CreateActivityFailed": "Неуспешно създаване активность. Попробуйте снова.",
   "CreateNewPersonFallback": "Не нашли? Създаване човека",
   "DateFilter": "Фильтр",

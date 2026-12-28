@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nedalo sa označiť ako hotové",
+  "CouldNotUpdateFrequency": "Nepodarilo sa aktualizovať frekvenciu",
   "DateTooltipFuture": "Ak chcete udržiavať kontakt {frequency}, ozvite sa do {date}",
   "Description": "Ľudia, s ktorými chcete byť v pravidelnom kontakte. Najdlhšie nekontaktovaní sa zobrazia ako prví.",
   "DueDateLabel": "Termín: {date}",

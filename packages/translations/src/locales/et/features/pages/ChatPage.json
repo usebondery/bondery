@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Kopeeri sõnum",
   "copyMessageSuccess": "Copied!",
+  "couldNotDeleteSession": "Vestlust ei õnnestunud kustutada",
   "deleteSession": "Kustuta vestlus",
   "deleteSessionConfirm": "See vestlus ja kõik selle sõnumid kustutatakse jäädavalt.",
   "deleteSessionError": "Vestlust ei õnnestunud kustutada",

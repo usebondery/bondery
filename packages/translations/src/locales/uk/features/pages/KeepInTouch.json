@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Не вдалося позначити як виконане",
+  "CouldNotUpdateFrequency": "Не вдалося оновити частоту",
   "DateTooltipFuture": "Щоб підтримувати зв’язок {frequency}, зверніться до них до {date}",
   "Description": "Люди, з якими ви хочете регулярале підтримувати зв’язок. Найдавніше без контакту — зверху.",
   "DueDateLabel": "Термін: {date}",

@@ -37,6 +37,7 @@
   "contactPhone": "Telefoon: {value}",
   "copyMessage": "Bericht kopiëren",
   "copyMessageSuccess": "Gekopieerd!",
+  "couldNotDeleteSession": "Kon het gesprek niet verwijderen",
   "deleteSession": "Gesprek verwijderen",
   "deleteSessionConfirm": "Dit gesprek en alle berichten worden permanent verwijderd.",
   "deleteSessionError": "Kan gesprek niet verwijderen",

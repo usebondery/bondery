@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Zaten şurada:",
   "BadgeRemoveFrom": "Şuradan kaldır:",
   "Cancel": "İptal",
+  "CouldNotUpdateMembership": "Gruplar güncellenemedi",
   "CreateNewGroup": "Yeni grup oluştur",
   "LoadError": "Gruplar ve üyelikler yüklenemedi",
   "MembershipUpdated_one_one": "1 kişinin üyeliği 1 grupta güncellendi",

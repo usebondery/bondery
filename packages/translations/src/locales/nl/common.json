@@ -27,7 +27,10 @@
     "search": "Zoeken…",
     "select": "Selecteren",
     "viewContacts": "Contacten bekijken",
-    "viewMergedContact": "Samengevoegd contact bekijken"
+    "viewGroup": "Groep bekijken",
+    "viewInteraction": "Interactie bekijken",
+    "viewMergedContact": "Samengevoegd contact bekijken",
+    "viewPerson": "Persoon bekijken"
   },
   "app": {
     "description": "Het open-source persoonlijke CRM om betere banden op te bouwen."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Toevoegen…",
     "closeToast": "Melding sluiten",
+    "couldNotSave": "Kon niet opslaan",
     "creating": "Aanmaken…",
     "deleting": "Verwijderen…",
     "duplicating": "Dupliceren…",
@@ -253,7 +257,7 @@
     "savedTitle": "Opgeslagen",
     "saving": "Opslaan…",
     "sending": "Verzenden…",
-    "successTitle": "Gelukt",
+    "tryAgain": "Probeer het nog eens",
     "unknownError": "Onbekende fout"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Neizdevās nosūtīt atsauksmi",
   "Description": "Palīdzēt mums uzlabot Bondery, daloties savās domās. <3",
   "ErrorMessage": "Neizdevās iesniegt atsauksmes. Mēģini vēlreiz.",
   "ErrorTitle": "Kļūda",
@@ -7,6 +8,7 @@
   "NpsLabel": "No 0 līdz 10, cik iespējams, tu ieteiktu Bondery draugam vai kolēģim?",
   "NpsReasonLabel": "Kāpēc izvēlējāties rezultātu {score}?",
   "NpsReasonPlaceholder": "Tā kā es atklāju, ka šī funkcija ir noderīga / kļūdaina / trūkst…",
+  "SentTitle": "Atsauksme nosūtīta",
   "SubmitButton": "Nosūtīt atsauksmes izstrādātājiem",
   "SubmittingMessage": "Pagaidi, kamēr mēs nosūtīsim tavs atsauksmes",
   "SubmittingTitle": "Notiek atsauksmju iesniegšana…",

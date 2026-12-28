@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
+    "CouldNotDeleteAccount": "No he podido borrar la cuenta",
     "DeleteAccount": "Delete your account",
     "DeleteAccountDescription": "Permanently delete your account and all associated data",
     "DeleteButton": "Delete my account",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "{provider} account unlinked successfully"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "No se ha podido actualizar el formato de fecha",
+    "CouldNotUpdateDefaultPhoneCountry": "No se ha podido actualizar el código de país predeterminado",
+    "CouldNotUpdateLanguage": "No se ha podido actualizar el idioma",
+    "CouldNotUpdateReminderTime": "No se ha podido actualizar la hora del recordatorio",
+    "CouldNotUpdateTheme": "No se ha podido actualizar el tema",
+    "CouldNotUpdateTimeFormat": "No se ha podido actualizar el formato de la hora",
+    "CouldNotUpdateTimezone": "No se ha podido actualizar la zona horaria",
     "Dark": "Oscuro",
     "DateFormat": "Formato de fecha",
     "DateFormatDmy": "Día primero",

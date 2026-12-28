@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Επαφές",
     "CategorySocials": "Κοινωνικά δίκτυα",
+    "CouldNotDeleteAccount": "Δεν ήταν δυνατή η διαγραφή του λογαριασμού",
     "DeleteAccount": "Διαγραφή του λογαριασμού σου",
     "DeleteAccountDescription": "Οριστική διαγραφή του λογαριασμού σου και όλων των σχετικών δεδομένων",
     "DeleteButton": "Διαγραφή του λογαριασμού μου",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "Ο λογαριασμός {provider} αποσυνδέθηκε"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Δεν ήταν δυνατή η ενημέρωση της μορφής ημερομηνίας",
+    "CouldNotUpdateDefaultPhoneCountry": "Δεν ήταν δυνατή η ενημέρωση του προεπιλεγμένου κωδικού χώρας",
+    "CouldNotUpdateLanguage": "Δεν ήταν δυνατή η ενημέρωση της γλώσσας",
+    "CouldNotUpdateReminderTime": "Δεν ήταν δυνατή η ενημέρωση της ώρας υπενθύμισης",
+    "CouldNotUpdateTheme": "Δεν ήταν δυνατή η ενημέρωση του θέματος",
+    "CouldNotUpdateTimeFormat": "Δεν ήταν δυνατή η ενημέρωση της μορφής ώρας",
+    "CouldNotUpdateTimezone": "Δεν ήταν δυνατή η ενημέρωση της ζώνης ώρας",
     "Dark": "Σκούρο",
     "DateFormat": "Μορφή ημερομηνίας",
     "DateFormatDmy": "Πρώτα η ημέρα",

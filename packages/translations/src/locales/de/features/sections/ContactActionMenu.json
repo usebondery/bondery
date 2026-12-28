@@ -4,8 +4,8 @@
   "CannotMergeMyself": "Du kannst deine eigene Kontaktkarte nicht mit anderen zusammenführen",
   "DeleteContact": "Kontakt löschen",
   "DownloadVCard": "vCard herunterladen",
-  "ExportError": "Fehler",
+  "ExportError": "vCard konnte nicht heruntergeladen werden",
   "ExportErrorDescription": "Kontakt konnte nicht exportiert werden. Bitte versuche es erneut.",
   "ExportSuccess": "Erfolg",
-  "ExportSuccessDescription": "Kontakt als vCard exportiert"
+  "ExportSuccessDescription": "vCard heruntergeladen"
 }

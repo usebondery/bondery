@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Dodaj v Bondery",
     "Cancel": "Prekliči",
+    "CouldNotCreate": "{name} ni bilo mogoče dodati",
+    "CreatedTitle": "Dodano {name}",
     "CreateFailed": "Stika ni bilo mogoče ustvariti. Poskusi znova.",
     "ErrorTitle": "Napaka",
     "FullNameInput": "Polno ime",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Ustvari osebo",
   "DeleteContact": {
+    "CouldNotDelete": "{name} ni bilo mogoče izbrisati",
     "ErrorDescription": "Stika ni bilo mogoče izbrisati. Poskusi znova.",
     "LoadingDescription": "Počakaj, da izbrišemo ta stik",
     "LoadingTitle": "Brisanje stika …",
@@ -26,6 +29,8 @@
     "Title": "Izbrisati {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "{count}-osebe ni bilo mogoče izbrisati",
+    "CouldNotDelete_other": "{count}-oseb ni bilo mogoče izbrisati",
     "ErrorDescription": "Stikov ni bilo mogoče izbrisati. Poskusi znova.",
     "LoadingDescription": "Počakaj, da izbrišemo izbrane stike",
     "LoadingTitle": "Brisanje stikov …",
@@ -34,7 +39,6 @@
     "Message_other": "Ali res želiš izbrisati {count} izbranih stikov? Tega dejanja ni mogoče razveljaviti.",
     "Message_two": "Ali res želiš izbrisati {count} izbrana stika? Tega dejanja ni mogoče razveljaviti.",
     "MessageAllMatching": "Ali res želiš izbrisati vse ujemajoče se stike? Tega dejanja ni mogoče razveljaviti.",
-    "SuccessDescription": "{count} stikov je bilo uspešno izbrisanih",
     "Title_few": "Izbrisati {count} stike?",
     "Title_one": "Izbrisati {count} stik?",
     "Title_other": "Izbrisati {count} stikov?",

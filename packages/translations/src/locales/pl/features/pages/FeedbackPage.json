@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Nie udało się wysłać opinii",
   "Description": "Pomóż nam ulepszyć Bondery — podziel się swoimi przemyśleniami. <3",
   "ErrorMessage": "Nie udało się wysłać opinii. Spróbuj ponownie.",
   "ErrorTitle": "Błąd",
@@ -7,6 +8,7 @@
   "NpsLabel": "W skali od 0 do 10, jak bardzo prawdopodobne jest, że polecisz Bondery znajomemu lub współpracownikowi?",
   "NpsReasonLabel": "Dlaczego taki wynik {score}?",
   "NpsReasonPlaceholder": "Bo ta funkcja jest przydatna / ma błędy / jej brakuje…",
+  "SentTitle": "Wysłano opinię",
   "SubmitButton": "Wysłać opinię do deweloperów",
   "SubmittingMessage": "Poczekaj, wysyłamy Twoją opinię",
   "SubmittingTitle": "Wysyłanie opinii…",

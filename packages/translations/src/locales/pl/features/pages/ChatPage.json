@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Kopiować wiadomość",
   "copyMessageSuccess": "Skopiowano!",
+  "couldNotDeleteSession": "Nie udało się usunąć rozmowy",
   "deleteSession": "Usunąć rozmowę",
   "deleteSessionConfirm": "Ta rozmowa i wszystkie wiadomości zostaną trwale usunięte.",
   "deleteSessionError": "Nie udało się usunąć rozmowy",

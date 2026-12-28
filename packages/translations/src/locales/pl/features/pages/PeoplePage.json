@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Dodaj do Bondery",
     "Cancel": "Anuluj",
+    "CouldNotCreate": "Nie udało się dodać {name}",
+    "CreatedTitle": "Dodano {name}",
     "CreateFailed": "Nie udało się utworzyć kontaktu. Spróbuj ponownie.",
     "ErrorTitle": "Błąd",
     "FullNameInput": "Imię i nazwisko",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Utwórz osobę",
   "DeleteContact": {
+    "CouldNotDelete": "Nie udało się usunąć {name}",
     "ErrorDescription": "Nie udało się usunąć kontaktu. Spróbuj ponownie.",
     "LoadingDescription": "Czekaj, usuwamy ten kontakt",
     "LoadingTitle": "Usuwanie kontaktu…",
@@ -26,6 +29,8 @@
     "Title": "Usunąć {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Nie udało się usunąć {count} osoby",
+    "CouldNotDelete_other": "Nie udało się usunąć {count} osób",
     "ErrorDescription": "Nie udało się usunąć kontaktów. Spróbuj ponownie.",
     "LoadingDescription": "Czekaj, usuwamy wybrane kontakty",
     "LoadingTitle": "Usuwanie kontaktów…",
@@ -34,7 +39,6 @@
     "Message_one": "Czy na pewno chcesz usunąć {count} wybrany kontakt? Tej czynności nie cofniesz.",
     "Message_other": "Czy na pewno chcesz usunąć {count} wybranego kontaktu? Tej czynności nie cofniesz.",
     "MessageAllMatching": "Czy na pewno chcesz usunąć wszystkie pasujące kontakty? Tej czynności nie cofniesz.",
-    "SuccessDescription": "Usunięto {count} kontakt(ów)",
     "Title_few": "Usunąć {count} kontakty?",
     "Title_many": "Usunąć {count} kontaktów?",
     "Title_one": "Usunąć {count} kontakt?",

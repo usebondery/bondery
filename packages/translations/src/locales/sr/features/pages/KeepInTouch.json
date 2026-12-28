@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Није могуће означити као завршено",
+  "CouldNotUpdateFrequency": "Не може да се ажурира учесталост",
   "DateTooltipFuture": "Da ostaneš u kontaktu {frequency}, javi im se do {date}",
   "Description": "Ljudi s kojima želiš redovito ostati u kontaktu. Najdulje zakašnjeli kontakti su na vrhu.",
   "DueDateLabel": "Rok: {date}",

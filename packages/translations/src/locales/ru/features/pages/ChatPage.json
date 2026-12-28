@@ -37,6 +37,7 @@
   "contactPhone": "Телефон: {value}",
   "copyMessage": "Копировать сообщение",
   "copyMessageSuccess": "Скопировано!",
+  "couldNotDeleteSession": "Не удалось удалить переписку",
   "deleteSession": "Удалить беседу",
   "deleteSessionConfirm": "Беседа и все сообщения будут удалены навсегда.",
   "deleteSessionError": "Не удалось удалить беседу",

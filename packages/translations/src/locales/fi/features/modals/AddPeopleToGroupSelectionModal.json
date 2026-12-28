@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Jo mukana",
   "BadgeRemoveFrom": "Poista",
   "Cancel": "Peruuta",
+  "CouldNotUpdateMembership": "Ryhmiä ei voitu päivittää",
   "CreateNewGroup": "Luo uusi ryhmä",
   "LoadError": "Ryhmiä ja jäsenyyksiä ei voitu ladata",
   "MembershipUpdated_one_one": "1 henkilön jäsenyys päivitetty 1 ryhmässä",

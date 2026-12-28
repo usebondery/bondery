@@ -8,16 +8,17 @@
   "NoContactsFound": "No contacts are linked to this group yet.",
   "NoContactsMatchSearch": "No such contact found.",
   "RemoveContact": {
+    "CouldNotRemove": "Couldn't remove that person",
     "ErrorDescription": "Could not remove contact from group. Please try again.",
     "LoadingDescription": "Updating group members…",
     "LoadingTitle": "Removing contact",
-    "SuccessDescription": "Contact removed from group successfully"
+    "SuccessDescription": "Contact removed from group"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Couldn't remove those people",
     "ErrorDescription": "Could not remove contacts from group. Please try again.",
     "LoadingDescription": "Updating group members…",
-    "LoadingTitle": "Removing contacts",
-    "SuccessDescription": "{count} contact(s) removed from group successfully"
+    "LoadingTitle": "Removing contacts"
   },
   "RemoveFromGroup": "Remove from group",
   "Subtitle": "Contacts assigned to this group.",

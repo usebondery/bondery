@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Potvrdiť zlúčenie",
   "ActiveRecommendations": "Aktivní",
+  "CouldNotDecline": "Tento návrh som nemohol odmietnuť",
+  "CouldNotRefresh": "Nepodarilo sa aktualizovať návrhy",
+  "CouldNotRestore": "Tento návrh sa nepodarilo obnoviť",
   "DeclinedEmpty": "Momentálne nesú dostupné žiadne odmítnuté návrhy.",
   "DeclineError": "Návrh zlúčenie sa nepodarilo odmítnout",
   "DeclineMerge": "Odmítnout",

@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Lägg till i Bondery",
     "Cancel": "Avbryt",
+    "CouldNotCreate": "Det gick inte att lägga till {name}",
+    "CreatedTitle": "{name} har lagts till",
     "CreateFailed": "Kunde inte skapa kontakten. Försök igen.",
     "ErrorTitle": "Fel",
     "FullNameInput": "Fullständigt namn",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Skapa person",
   "DeleteContact": {
+    "CouldNotDelete": "Det gick inte att radera {name}",
     "ErrorDescription": "Kunde inte ta bort kontakten. Försök igen.",
     "LoadingDescription": "Vänta medan kontakten tas bort",
     "LoadingTitle": "Tar bort kontakt…",
@@ -26,13 +29,14 @@
     "Title": "Ta bort {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Kunde inte radera {count} personer",
+    "CouldNotDelete_other": "Det gick inte att radera {count} personer",
     "ErrorDescription": "Kunde inte ta bort kontakterna. Försök igen.",
     "LoadingDescription": "Vänta medan urvalet tas bort",
     "LoadingTitle": "Tar bort kontakter…",
     "Message_one": "Vill du verkligen ta bort {count} markerad kontakt? Det går inte att ångra.",
     "Message_other": "Vill du verkligen ta bort {count} markerade kontakter? Det går inte att ångra.",
     "MessageAllMatching": "Vill du verkligen ta bort alla matchande kontakter? Det går inte att ångra.",
-    "SuccessDescription": "{count} kontakt(er) borttagna",
     "Title_one": "Ta bort {count} kontakt?",
     "Title_other": "Ta bort {count} kontakter?",
     "TitleAllMatching": "Ta bort alla matchande kontakter?"

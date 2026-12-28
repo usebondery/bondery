@@ -8,16 +8,17 @@
   "NoContactsFound": "С этой группой пока не связано ни одного контакта.",
   "NoContactsMatchSearch": "Такой контакт не найден.",
   "RemoveContact": {
+    "CouldNotRemove": "Не успях да премахна този човек",
     "ErrorDescription": "Неуспешно изтриване контакт из групи. Повторите попытку.",
     "LoadingDescription": "Обновление участников групи…",
     "LoadingTitle": "Удаление контакта",
     "SuccessDescription": "Контакт успешно удалён из групи"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Не успях да премахна тези хора",
     "ErrorDescription": "Неуспешно изтриване контакты из групи. Повторите попытку.",
     "LoadingDescription": "Обновление участников групи…",
-    "LoadingTitle": "Удаление контактов",
-    "SuccessDescription": "Из групи успешно удалено контактов: {count}"
+    "LoadingTitle": "Удаление контактов"
   },
   "RemoveFromGroup": "Изтриване из групи",
   "Subtitle": "Контакты, назначенные этой группе.",

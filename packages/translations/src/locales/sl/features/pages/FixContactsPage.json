@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Sprejmi združitev",
   "ActiveRecommendations": "Aktivni",
+  "CouldNotDecline": "Tega predloga nisem mogel zavrniti",
+  "CouldNotRefresh": "Predlogov ni bilo mogoče osvežiti",
+  "CouldNotRestore": "Tega predloga ni bilo mogoče obnoviti",
   "DeclinedEmpty": "Trenutno ni zavrnjenih predlogov.",
   "DeclineError": "Predloga za združitev ni bilo mogoče zavrniti",
   "DeclineMerge": "Zavrni",

@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Névjegyek",
     "CategorySocials": "Közösségi oldalak",
+    "CouldNotDeleteAccount": "Nem sikerült törölni a fiókot",
     "DeleteAccount": "Fiók törlése",
     "DeleteAccountDescription": "Fiók és minden kapcsolódó adat végleges törlése",
     "DeleteButton": "Fiók törlése",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "A(z) {provider}-fiók leválasztása sikerült"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "A dátumformátumot nem sikerült frissíteni",
+    "CouldNotUpdateDefaultPhoneCountry": "Nem sikerült frissíteni az alapértelmezett országkódot",
+    "CouldNotUpdateLanguage": "Nem sikerült frissíteni a nyelvet",
+    "CouldNotUpdateReminderTime": "Nem sikerült frissíteni az emlékeztető időpontját",
+    "CouldNotUpdateTheme": "A téma frissítése nem sikerült",
+    "CouldNotUpdateTimeFormat": "Nem sikerült frissíteni az időformátumot",
+    "CouldNotUpdateTimezone": "Nem sikerült frissíteni az időzónát",
     "Dark": "Sötét",
     "DateFormat": "Dátumformátum",
     "DateFormatDmy": "Nap először",

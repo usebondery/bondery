@@ -37,6 +37,7 @@
   "contactPhone": "Τηλέφωνο: {value}",
   "copyMessage": "Αντιγραφή μηνύματος",
   "copyMessageSuccess": "Αντιγράφηκε!",
+  "couldNotDeleteSession": "Δεν ήταν δυνατή η διαγραφή της συνομιλίας",
   "deleteSession": "Διαγραφή συνομιλίας",
   "deleteSessionConfirm": "Αυτή η συνομιλία και όλα τα μηνύματά της θα διαγραφούν οριστικά.",
   "deleteSessionError": "Δεν διαγράφηκε η συνομιλία",

@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Maakt al deel uit van",
   "BadgeRemoveFrom": "Verwijderen uit",
   "Cancel": "Annuleren",
+  "CouldNotUpdateMembership": "Kan groepen niet bijwerken",
   "CreateNewGroup": "Nieuwe groep aanmaken",
   "LoadError": "Kan groepen en lidmaatschappen niet laden",
   "MembershipUpdated_one_one": "Lidmaatschap van 1 persoon bijgewerkt in 1 groep",

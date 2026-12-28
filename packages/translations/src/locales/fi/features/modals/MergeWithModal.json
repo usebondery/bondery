@@ -6,6 +6,7 @@
   "Cancel": "Peruuta",
   "ConflictHint": "Löysimme ristiriitaisia tietoja. Valitse jokaiselle kentälle säilytettävä arvo.",
   "Continue": "Jatka",
+  "CouldNotMerge": "Näitä henkilöitä ei voitu yhdistää",
   "DifferentPeopleError": "Valitse kaksi eri henkilöä.",
   "ErrorTitle": "Virhe",
   "Fields": {

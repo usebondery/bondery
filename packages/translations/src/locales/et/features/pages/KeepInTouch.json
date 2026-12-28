@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Ei saanud märkida „valmis”",
+  "CouldNotUpdateFrequency": "Sagedust ei õnnestunud uuendada",
   "DateTooltipFuture": "Sagedusega {frequency} hoia ühendust ja suhtle hiljemalt {date}",
   "Description": "Inimesed, kellega tahad regulaarselt ühendust pidada. Kõige hiljumad tulevad ette esimesena.",
   "DueDateLabel": "Tähtaeg: {date}",

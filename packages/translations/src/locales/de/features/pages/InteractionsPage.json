@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interaktion erfolgreich erstellt",
+  "ActivityCreatedTitle": "Angemeldet: {name}",
   "ActivityDeleted": "Interaktion erfolgreich gelöscht",
   "ActivityDetailNotePlaceholder": "Notiz für dieses Treffen hinzufügen. Drücke (r) zum Fokussieren.",
   "ActivityDuplicated": "Interaktion erfolgreich dupliziert",
@@ -10,6 +11,10 @@
   "AlreadySelected": "bereits ausgewählt",
   "Attendees": "Teilnehmer",
   "Cancel": "Abbrechen",
+  "CouldNotCreate": "{name} konnte sich nicht anmelden",
+  "CouldNotDelete": "Diese Interaktion konnte nicht gelöscht werden",
+  "CouldNotDuplicate": "Diese Interaktion konnte nicht nachgestellt werden",
+  "CouldNotUpdate": "{name} konnte nicht gespeichert werden",
   "CreateActivityFailed": "Aktivität konnte nicht erstellt werden. Bitte versuche es erneut.",
   "CreateNewPersonFallback": "Nicht gefunden? Neue Person erstellen",
   "DateFilter": "Filter",

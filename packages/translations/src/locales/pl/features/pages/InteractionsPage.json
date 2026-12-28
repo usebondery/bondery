@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interakcja utworzona pomyślnie",
+  "ActivityCreatedTitle": "Zalogowano: {name}",
   "ActivityDeleted": "Interakcja usunięta pomyślnie",
   "ActivityDetailNotePlaceholder": "Dodaj notatkę do tego spotkania. Naciśnij (r), aby ustawić fokus.",
   "ActivityDuplicated": "Interakcja zduplikowana pomyślnie",
@@ -10,6 +11,10 @@
   "AlreadySelected": "już wybrano",
   "Attendees": "Uczestnicy",
   "Cancel": "Anulować",
+  "CouldNotCreate": "Nie udało się zalogować {name}",
+  "CouldNotDelete": "Nie udało się usunąć tej interakcji",
+  "CouldNotDuplicate": "Nie udało mi się odtworzyć tej interakcji",
+  "CouldNotUpdate": "Nie udało się zapisać {name}",
   "CreateActivityFailed": "Nie udało się utworzyć aktywności. Spróbuj ponownie.",
   "CreateNewPersonFallback": "Nie ma kogoś na liście? Utworzyć nową osobę",
   "DateFilter": "Filtrować",

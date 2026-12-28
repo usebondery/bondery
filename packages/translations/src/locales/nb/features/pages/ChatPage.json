@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Kopier melding",
   "copyMessageSuccess": "Kopiert!",
+  "couldNotDeleteSession": "Kunne ikke slette samtalen",
   "deleteSession": "Slett chat",
   "deleteSessionConfirm": "Denne chatten og alle meldinger slettes permanent.",
   "deleteSessionError": "Kunne ikke slette chatten",

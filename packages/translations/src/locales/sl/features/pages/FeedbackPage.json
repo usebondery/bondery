@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Povratne informacije ni bilo mogoče poslati",
   "Description": "Pomagaj nam izboljšati Bondery s svojimi mislimi. <3",
   "ErrorMessage": "Pošiljanje povratnih informacij ni uspelo. Poskusi znova.",
   "ErrorTitle": "Napaka",
@@ -7,6 +8,7 @@
   "NpsLabel": "Od 0 do 10, kako verjetno bi priporočil Bondery prijatelju ali sodelavcu?",
   "NpsReasonLabel": "Zakaj si izbral oceno {score}?",
   "NpsReasonPlaceholder": "Ker sem to funkcijo našel uporabno / pomanjkljivo / je manjkala …",
+  "SentTitle": "Povratne informacije poslane",
   "SubmitButton": "Pošlji povratne informacije razvijalcem",
   "SubmittingMessage": "Počakaj, da pošljemo tvoje povratne informacije",
   "SubmittingTitle": "Pošiljanje povratnih informacij …",

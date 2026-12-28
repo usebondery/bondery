@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Acceptă fuziunea",
   "ActiveRecommendations": "Active",
+  "CouldNotDecline": "Nu am putut refuza această sugestie",
+  "CouldNotRefresh": "Nu s-au putut reîmprospăta sugestiile",
+  "CouldNotRestore": "Nu s-a putut restabili sugestia respectivă",
   "DeclinedEmpty": "Nicio sugestie refuzată momentan.",
   "DeclineError": "Nu s-a putut refuza sugestia de fuziune",
   "DeclineMerge": "Refuză",

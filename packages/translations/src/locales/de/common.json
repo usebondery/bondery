@@ -27,7 +27,10 @@
     "search": "Suchen…",
     "select": "Auswählen",
     "viewContacts": "Kontakte ansehen",
-    "viewMergedContact": "Zusammengeführten Kontakt ansehen"
+    "viewGroup": "Ansichtsgruppe",
+    "viewInteraction": "Interaktion anzeigen",
+    "viewMergedContact": "Zusammengeführten Kontakt ansehen",
+    "viewPerson": "Person anzeigen"
   },
   "app": {
     "description": "Das Open-Source-Personal-CRM für bessere Bindungen."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Wird hinzugefügt…",
     "closeToast": "Benachrichtigung schließen",
+    "couldNotSave": "Konnte nicht gespeichert werden",
     "creating": "Wird erstellt…",
     "deleting": "Wird gelöscht…",
     "duplicating": "Wird dupliziert…",
@@ -253,7 +257,7 @@
     "savedTitle": "Gespeichert",
     "saving": "Wird gespeichert…",
     "sending": "Wird gesendet…",
-    "successTitle": "Erfolg",
+    "tryAgain": "Versuch’s noch mal",
     "unknownError": "Unbekannter Fehler"
   }
 }

@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Lisää Bonderyyn",
     "Cancel": "Peruuta",
+    "CouldNotCreate": "{name}-tietoa ei voitu lisätä",
+    "CreatedTitle": "{name} lisätty",
     "CreateFailed": "Yhteystiedon luonti epäonnistui. Yritä uudelleen.",
     "ErrorTitle": "Virhe",
     "FullNameInput": "Koko nimi",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Luo henkilö",
   "DeleteContact": {
+    "CouldNotDelete": "{name}-tietuetta ei voitu poistaa",
     "ErrorDescription": "Yhteystiedon poisto epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Odota, kun poistamme tämän yhteystiedon",
     "LoadingTitle": "Poistetaan yhteystietoa…",
@@ -26,13 +29,14 @@
     "Title": "Poistetaanko {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "{count}:ta henkilöä ei voitu poistaa",
+    "CouldNotDelete_other": "{count}:ta henkilöä ei voitu poistaa",
     "ErrorDescription": "Yhteystietojen poisto epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Odota, kun poistamme valitut yhteystiedot",
     "LoadingTitle": "Poistetaan yhteystietoja…",
     "Message_one": "Haluatko varmasti poistaa {count} valitun yhteystiedon? Toimintoa ei voi kumota.",
     "Message_other": "Haluatko varmasti poistaa {count} valittua yhteystietoa? Toimintoa ei voi kumota.",
     "MessageAllMatching": "Haluatko varmasti poistaa kaikki vastaavat yhteystiedot? Toimintoa ei voi kumota.",
-    "SuccessDescription": "{count} yhteystietoa poistettiin",
     "Title_one": "Poistetaanko {count} yhteystieto?",
     "Title_other": "Poistetaanko {count} yhteystietoa?",
     "TitleAllMatching": "Poistetaanko kaikki vastaavat yhteystiedot?"

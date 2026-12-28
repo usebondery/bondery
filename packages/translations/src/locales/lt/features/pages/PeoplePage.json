@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Pridėti į Bondery",
     "Cancel": "Atšaukti",
+    "CouldNotCreate": "Nepavyko pridėti {name}",
+    "CreatedTitle": "Pridėta {name}",
     "CreateFailed": "Nepavyko sukurti kontakto. Bandyk dar kartą.",
     "ErrorTitle": "Klaida",
     "FullNameInput": "Vardas ir pavardė",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Sukurti asmenį",
   "DeleteContact": {
+    "CouldNotDelete": "Nepavyko ištrinti {name}",
     "ErrorDescription": "Nepavyko ištrinti kontakto. Bandyk dar kartą.",
     "LoadingDescription": "Palauk, kol ištrinsime šį kontaktą",
     "LoadingTitle": "Trinamas kontaktas…",
@@ -26,6 +29,8 @@
     "Title": "Ištrinti {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Nepavyko ištrinti {count} asmens",
+    "CouldNotDelete_other": "Nepavyko ištrinti {count} žmonių",
     "ErrorDescription": "Nepavyko ištrinti kontaktų. Bandyk dar kartą.",
     "LoadingDescription": "Palauk, kol ištrinsime pasirinktus kontaktus",
     "LoadingTitle": "Trinami kontaktai…",
@@ -33,7 +38,6 @@
     "Message_one": "Ar tikrai nori ištrinti {count} pasirinktą kontaktą? Šio veiksmo negalėsi atšaukti.",
     "Message_other": "Ar tikrai nori ištrinti {count} pasirinktų kontaktų? Šio veiksmo negalėsi atšaukti.",
     "MessageAllMatching": "Ar tikrai nori ištrinti visus atitinkančius kontaktus? Šio veiksmo negalėsi atšaukti.",
-    "SuccessDescription": "Sėkmingai ištrinta kontaktų: {count}",
     "Title_few": "Ištrinti {count} kontaktus?",
     "Title_one": "Ištrinti {count} kontaktą?",
     "Title_other": "Ištrinti {count} kontaktų?",

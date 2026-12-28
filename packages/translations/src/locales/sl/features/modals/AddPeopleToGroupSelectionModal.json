@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Že je del",
   "BadgeRemoveFrom": "Odstrani iz",
   "Cancel": "Prekliči",
+  "CouldNotUpdateMembership": "Skupin ni bilo mogoče posodobiti",
   "CreateNewGroup": "Ustvari novo skupino",
   "LoadError": "Skupin in članstev ni bilo mogoče naložiti",
   "MembershipUpdated_one_one": "Članstvo 1 osebe posodobljeno v 1 skupini",

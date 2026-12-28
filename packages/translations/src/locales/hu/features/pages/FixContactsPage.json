@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Összevonás elfogadása",
   "ActiveRecommendations": "Aktív",
+  "CouldNotDecline": "Ezt a javaslatot nem tudtam elutasítani",
+  "CouldNotRefresh": "A javaslatok frissítése nem sikerült",
+  "CouldNotRestore": "Ezt a javaslatot nem sikerült visszaállítani",
   "DeclinedEmpty": "Jelenleg nincs elutasított javaslat.",
   "DeclineError": "Az összevonási javaslat elutasítása nem sikerült",
   "DeclineMerge": "Elutasítás",

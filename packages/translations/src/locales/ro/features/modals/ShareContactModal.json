@@ -3,6 +3,7 @@
   "AvatarDescription": "Avatarul lui {name}",
   "AvatarRequiredTooltip": "Avatarul face contactul mai personal și mai ușor de reținut pentru destinatar.",
   "CancelButton": "Anula",
+  "CouldNotShare": "Nu a putut partaja acea persoană",
   "ErrorDescription": "Nu s-a putut partaja contactul. Încearcă din nou.",
   "ErrorTitle": "Eroare",
   "Fields": {
@@ -39,6 +40,7 @@
   "SendCopyCheckbox": "Trimite-mi o copie",
   "SendCopyTooltip": "Vei primi mereu o copie pentru arhiva ta.",
   "SendingButton": "Se trimite…",
+  "SharedTitle": "Persoană partajată",
   "SubmitButton": "Trimite",
   "SubmitButtonWithCount_few": "Trimite către {count} persoane",
   "SubmitButtonWithCount_one": "Trimite către {count} persoană",

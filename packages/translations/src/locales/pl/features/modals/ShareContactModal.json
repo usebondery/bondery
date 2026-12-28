@@ -3,6 +3,7 @@
   "AvatarDescription": "Awatar użytkownika {name}",
   "AvatarRequiredTooltip": "Awatar sprawia, że kontakt jest bardziej osobisty i zapadający w pamięć odbiorcy.",
   "CancelButton": "Anulować",
+  "CouldNotShare": "Nie udało się udostępnić tej osoby",
   "ErrorDescription": "Nie udało się udostępnić kontaktu. Spróbuj ponownie.",
   "ErrorTitle": "Błąd",
   "Fields": {
@@ -39,6 +40,7 @@
   "SendCopyCheckbox": "Wysłać mi kopię",
   "SendCopyTooltip": "Zawsze otrzymasz kopię na własny użytek.",
   "SendingButton": "Wysyłanie…",
+  "SharedTitle": "Osoba udostępniła",
   "SubmitButton": "Wysłać",
   "SubmitButtonWithCount_few": "Wysłać do {count} osób",
   "SubmitButtonWithCount_many": "Wysłać do {count} osób",

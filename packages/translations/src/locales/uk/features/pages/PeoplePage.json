@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Додати в Bondery",
     "Cancel": "Скасувати",
+    "CouldNotCreate": "Не вдалося додати {name}",
+    "CreatedTitle": "Додано {name}",
     "CreateFailed": "Не вдалося створити контакт. Спробуйте знову.",
     "ErrorTitle": "Помилка",
     "FullNameInput": "Полное ім’я",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Створити особи",
   "DeleteContact": {
+    "CouldNotDelete": "Не вдалося видалити {name}",
     "ErrorDescription": "Не вдалося видалити контакт. Спробуйте знову.",
     "LoadingDescription": "Зачекайте, поки видаляється контакт",
     "LoadingTitle": "Видалення контакту…",
@@ -26,6 +29,8 @@
     "Title": "Видалити {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Не вдалося видалити {count} осіб",
+    "CouldNotDelete_other": "Не вдалося видалити {count} осіб",
     "ErrorDescription": "Не вдалося видалити контакти. Спробуйте знову.",
     "LoadingDescription": "Зачекайте, поки видаляються вибрані контакти",
     "LoadingTitle": "Видалення контактів…",
@@ -34,7 +39,6 @@
     "Message_one": "Видалити {count} вибранний контакт? Це не можна скасувати.",
     "Message_other": "Видалити {count} вибранного контакту? Це не можна скасувати.",
     "MessageAllMatching": "Видалити усі підходящие контакти? Це не можна скасувати.",
-    "SuccessDescription": "Успішно видалено контактів: {count}",
     "Title_few": "Видалити {count} контакти?",
     "Title_many": "Видалити {count} контактів?",
     "Title_one": "Видалити {count} контакт?",

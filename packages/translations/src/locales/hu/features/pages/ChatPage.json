@@ -37,6 +37,7 @@
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Üzenet másolása",
   "copyMessageSuccess": "Másolva!",
+  "couldNotDeleteSession": "Nem sikerült törölni a beszélgetést",
   "deleteSession": "Beszélgetés törlése",
   "deleteSessionConfirm": "Ez a beszélgetés és minden üzenete véglegesen törlődik.",
   "deleteSessionError": "A beszélgetés törlése nem sikerült",

@@ -10,7 +10,7 @@
   "paymentBlockedMessage": "Nie udało się przetworzyć płatności po kilku próbach. Zaktualizuj dane rozliczeniowe, aby przywrócić dostęp Premium.",
   "paymentBlockedTitle": "Wymagana płatność",
   "successMessage": "Masz 300 wiadomości AI miesięcznie i wszystkie funkcje Premium.",
-  "successTitle": "Masz teraz Premium!",
+  "successTitle": "Masz teraz konto Premium",
   "upgradePendingMessage": "Twoje konto wkrótce przejdzie na Premium.",
   "upgradePendingTitle": "Płatność otrzymana",
   "upgradesDisabledTooltip": "Ulepszenie do Premium nie jest jeszcze dostępne. Wróć wkrótce.",

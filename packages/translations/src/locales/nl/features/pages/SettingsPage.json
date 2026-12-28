@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Contacten",
     "CategorySocials": "Sociale media",
+    "CouldNotDeleteAccount": "Ik kon mijn account niet verwijderen",
     "DeleteAccount": "Account verwijderen",
     "DeleteAccountDescription": "Verwijder je account en alle bijbehorende gegevens permanent",
     "DeleteButton": "Mijn account verwijderen",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "{provider}-account ontkoppeld"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Kon de datumnotatie niet bijwerken",
+    "CouldNotUpdateDefaultPhoneCountry": "Kon de standaardlandcode niet bijwerken",
+    "CouldNotUpdateLanguage": "De taal kon niet worden bijgewerkt",
+    "CouldNotUpdateReminderTime": "De tijd van de herinnering kon niet worden bijgewerkt",
+    "CouldNotUpdateTheme": "Thema kon niet worden bijgewerkt",
+    "CouldNotUpdateTimeFormat": "Kon het tijdformaat niet bijwerken",
+    "CouldNotUpdateTimezone": "Kon de tijdzone niet bijwerken",
     "Dark": "Donker",
     "DateFormat": "Datumnotatie",
     "DateFormatDmy": "Dag eerst",

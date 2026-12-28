@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Přidat do Bondery",
     "Cancel": "Zrušit",
+    "CouldNotCreate": "Nelze přidat {name}",
+    "CreatedTitle": "Přidáno {name}",
     "CreateFailed": "Nepodařilo se vytvořit kontakt. Zkuste to prosím znovu.",
     "ErrorTitle": "Chyba",
     "FullNameInput": "Celé jméno",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Přidat osobu",
   "DeleteContact": {
+    "CouldNotDelete": "Nepodařilo se smazat {name}",
     "ErrorDescription": "Nepodařilo se smazat kontakt. Zkuste to prosím znovu.",
     "LoadingDescription": "Počkejte prosím, než smažeme tento kontakt",
     "LoadingTitle": "Mazání kontaktu…",
@@ -26,13 +29,14 @@
     "Title": "Smazat {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Nepodařilo se odstranit {count} osob",
+    "CouldNotDelete_other": "Nepodařilo se smazat {count} osob",
     "ErrorDescription": "Nepodařilo se smazat kontakty. Zkuste to prosím znovu.",
     "LoadingDescription": "Počkejte prosím, než smažeme vybrané kontakty",
     "LoadingTitle": "Mazání kontaktů…",
     "Message_one": "Opravdu chcete smazat {count} vybraný kontakt? Tuto akci nelze vrátit zpět.",
     "Message_other": "Opravdu chcete smazat {count} vybraných kontaktů? Tuto akci nelze vrátit zpět.",
     "MessageAllMatching": "Opravdu chcete smazat všechny odpovídající kontakty? Tuto akci nelze vrátit zpět.",
-    "SuccessDescription": "{count} kontakt(ů) bylo úspěšně smazáno",
     "Title_one": "Smazat {count} kontakt?",
     "Title_other": "Smazat {count} kontaktů?",
     "TitleAllMatching": "Smazat všechny odpovídající kontakty?"

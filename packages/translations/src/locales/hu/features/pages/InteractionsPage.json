@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Az interakció létrejött",
+  "ActivityCreatedTitle": "Bejelentkezett: {name}",
   "ActivityDeleted": "Az interakció törölve",
   "ActivityDetailNotePlaceholder": "Jegyzet ehhez a találkozóhoz. Nyomd meg az (r) billentyűt a fókuszhoz.",
   "ActivityDuplicated": "Az interakció másolva",
@@ -10,6 +11,10 @@
   "AlreadySelected": "már kijelölve",
   "Attendees": "Résztvevők",
   "Cancel": "Mégse",
+  "CouldNotCreate": "{name} nem tudott bejelentkezni",
+  "CouldNotDelete": "Nem sikerült törölni azt az interakciót",
+  "CouldNotDuplicate": "Nem sikerült lemásolni azt a műveletet",
+  "CouldNotUpdate": "{name} mentése nem sikerült",
   "CreateActivityFailed": "Az aktivitás létrehozása nem sikerült. Próbáld újra.",
   "CreateNewPersonFallback": "Nincs találat? Új személy létrehozása",
   "DateFilter": "Szűrő",

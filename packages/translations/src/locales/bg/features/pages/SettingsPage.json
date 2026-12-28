@@ -213,6 +213,7 @@
     },
     "CategoryContacts": "Контакти",
     "CategorySocials": "Социални мрежи",
+    "CouldNotDeleteAccount": "Не мога да изтрия профила си",
     "DeleteAccount": "Изтриване аккаунт",
     "DeleteAccountDescription": "Безвозвратно изтриване аккаунт и все связанные данные",
     "DeleteButton": "Изтриване мой аккаунт",
@@ -622,6 +623,13 @@
     "UnlinkSuccess": "Аккаунт {provider} отвязан"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Не може да се актуализира форматът на датата",
+    "CouldNotUpdateDefaultPhoneCountry": "Не може да се актуализира кодът на страната по подразбиране",
+    "CouldNotUpdateLanguage": "Не можа да се актуализира езикът",
+    "CouldNotUpdateReminderTime": "Не можа да се актуализира времето на напомнянето",
+    "CouldNotUpdateTheme": "Не можа да се актуализира темата",
+    "CouldNotUpdateTimeFormat": "Не може да се актуализира форматът на времето",
+    "CouldNotUpdateTimezone": "Не можа да се актуализира часовата зона",
     "Dark": "Тёмная",
     "DateFormat": "Формат даты",
     "DateFormatDmy": "Сначала день",

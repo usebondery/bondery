@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Não foi possível marcar como concluído",
+  "CouldNotUpdateFrequency": "Não foi possível atualizar a frequência",
   "DateTooltipFuture": "Para manter o contacto {frequency}, interaja até {date}",
   "Description": "Pessoas com quem quer manter contacto regular. Os contactos mais em atraso aparecem primeiro.",
   "DueDateLabel": "Prazo: {date}",

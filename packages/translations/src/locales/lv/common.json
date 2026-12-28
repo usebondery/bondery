@@ -27,7 +27,10 @@
     "search": "Meklēt…",
     "select": "Atlasīt",
     "viewContacts": "Skatīt kontaktus",
-    "viewMergedContact": "Skatīt apvienoto kontaktu"
+    "viewGroup": "Skatīt grupu",
+    "viewInteraction": "Skatīt mijiedarbību",
+    "viewMergedContact": "Skatīt apvienoto kontaktu",
+    "viewPerson": "Skatīt personu"
   },
   "app": {
     "description": "Atvērtā pirmkoda personaīgais CRM labāku saistību veidošanai."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Notiek pievienošana…",
     "closeToast": "Aizvērt paziņojumu",
+    "couldNotSave": "Neizdevās saglabāt",
     "creating": "Notiek izveide…",
     "deleting": "Notiek dzēšana…",
     "duplicating": "Notiek dublēšana…",
@@ -253,7 +257,7 @@
     "savedTitle": "Saglabāts",
     "saving": "Notiek saglabāšana…",
     "sending": "Notiek sūtīšana…",
-    "successTitle": "Panākumi",
+    "tryAgain": "Mēģiniet vēlreiz",
     "unknownError": "Nezināma kļūda"
   }
 }

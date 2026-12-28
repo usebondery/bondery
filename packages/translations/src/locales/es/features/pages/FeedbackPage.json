@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "No he podido enviar comentarios",
   "Description": "Ayúdanos a mejorar Bondery compartiendo tu opinión. <3",
   "ErrorMessage": "No se ha podido enviar el comentario. Inténtalo de nuevo.",
   "ErrorTitle": "Error",
@@ -7,6 +8,7 @@
   "NpsLabel": "Del 0 al 10, ¿qué probabilidad hay de que recomiendes Bondery a un amigo o colega?",
   "NpsReasonLabel": "¿Por qué has elegido la puntuación {score}?",
   "NpsReasonPlaceholder": "Porque he encontrado esta función útil/con errores/que falta…",
+  "SentTitle": "Comentario enviado",
   "SubmitButton": "Enviar comentario a los desarrolladores",
   "SubmittingMessage": "Espera mientras enviamos tu comentario",
   "SubmittingTitle": "Enviando comentario…",

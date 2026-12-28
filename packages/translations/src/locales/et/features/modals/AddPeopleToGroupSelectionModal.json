@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Juba osa",
   "BadgeRemoveFrom": "Eemalda",
   "Cancel": "Tühista",
+  "CouldNotUpdateMembership": "Rühmi ei õnnestunud uuendada",
   "CreateNewGroup": "Loo uus grupp",
   "LoadError": "Gruppide ja liikmesuste laadimine ei õnnestunud",
   "MembershipUpdated_one_one": "1 inimese liikmelisus uuendati 1 grupis",

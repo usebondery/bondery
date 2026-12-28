@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
+    "CouldNotDeleteAccount": "Hesabı silemedim",
     "DeleteAccount": "Delete your account",
     "DeleteAccountDescription": "Permanently delete your account and all associated data",
     "DeleteButton": "Delete my account",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "{provider} account unlinked successfully"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Tarih biçimini güncelleyemedi",
+    "CouldNotUpdateDefaultPhoneCountry": "Varsayılan ülke kodu güncellenemedi",
+    "CouldNotUpdateLanguage": "Dil güncellenemedi",
+    "CouldNotUpdateReminderTime": "Hatırlatma saatini güncelleyemedim",
+    "CouldNotUpdateTheme": "Tema güncellenemedi",
+    "CouldNotUpdateTimeFormat": "Zaman biçimi güncellenemedi",
+    "CouldNotUpdateTimezone": "Saat dilimi güncellenemedi",
     "Dark": "Koyu",
     "DateFormat": "Tarih formatı",
     "DateFormatDmy": "Önce gün",

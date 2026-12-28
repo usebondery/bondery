@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Prihvatiti spajanje",
   "ActiveRecommendations": "Aktivno",
+  "CouldNotDecline": "Није било могуће одбити тај предлог",
+  "CouldNotRefresh": "Није било могуће освежити предлоге",
+  "CouldNotRestore": "Није било могуће вратити тај предлог",
   "DeclinedEmpty": "Trenutačno nema odbijenih predloga.",
   "DeclineError": "Odbijanje predloga za spajanje nije uspjelo",
   "DeclineMerge": "Odbiti",

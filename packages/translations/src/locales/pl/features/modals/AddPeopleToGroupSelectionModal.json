@@ -14,6 +14,7 @@
   "BadgeAlreadyPartOf": "Already part of",
   "BadgeRemoveFrom": "Remove from",
   "Cancel": "Cancel",
+  "CouldNotUpdateMembership": "Nie udało się zaktualizować grup",
   "CreateNewGroup": "Create new group",
   "LoadError": "Failed to load groups and memberships",
   "MembershipUpdated_one_few": "1 person's membership updated in {groupCount} groups",

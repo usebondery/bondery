@@ -27,7 +27,10 @@
     "search": "Keresés…",
     "select": "Kijelölés",
     "viewContacts": "Kapcsolatok megtekintése",
-    "viewMergedContact": "Összevont kapcsolat megtekintése"
+    "viewGroup": "Csoport megtekintése",
+    "viewInteraction": "Interakció megtekintése",
+    "viewMergedContact": "Összevont kapcsolat megtekintése",
+    "viewPerson": "Személy megtekintése"
   },
   "app": {
     "description": "Nyílt forráskódú személyes PRM a jobb kapcsolatok építéséhez."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Hozzáadás…",
     "closeToast": "Értesítés bezárása",
+    "couldNotSave": "Nem sikerült menteni",
     "creating": "Létrehozás…",
     "deleting": "Törlés…",
     "duplicating": "Másolás…",
@@ -253,7 +257,7 @@
     "savedTitle": "Mentve",
     "saving": "Mentés…",
     "sending": "Küldés…",
-    "successTitle": "Siker",
+    "tryAgain": "Próbálja meg újra",
     "unknownError": "Ismeretlen hiba"
   }
 }

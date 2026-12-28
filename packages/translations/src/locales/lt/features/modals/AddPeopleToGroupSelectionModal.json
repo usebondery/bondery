@@ -12,6 +12,7 @@
   "BadgeAlreadyPartOf": "Jau yra",
   "BadgeRemoveFrom": "Pašalinti iš",
   "Cancel": "Atšaukti",
+  "CouldNotUpdateMembership": "Nepavyko atnaujinti grupių",
   "CreateNewGroup": "Sukurti naują grupę",
   "LoadError": "Nepavyko įkelti grupių ir narystės",
   "MembershipUpdated_one_few": "1 žmogaus narystė atnaujinta {groupCount} grupėse",

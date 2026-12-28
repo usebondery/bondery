@@ -4,8 +4,8 @@
   "CannotMergeMyself": "Sa ei saa ühendada oma profiilikaarti teistega",
   "DeleteContact": "Kustuta kontakt",
   "DownloadVCard": "Laadi alla vCard",
-  "ExportError": "Viga",
+  "ExportError": "vCardi allalaadimine ebaõnnestus",
   "ExportErrorDescription": "Kontakti eksport ei õnnestunud. Proovi uuesti.",
   "ExportSuccess": "Õnnestus",
-  "ExportSuccessDescription": "Kontakt eksporditi vCardina"
+  "ExportSuccessDescription": "vCard alla laaditud"
 }

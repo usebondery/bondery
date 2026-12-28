@@ -27,7 +27,10 @@
     "search": "Wyszukaj…",
     "select": "Wybierz",
     "viewContacts": "Zobacz kontakty",
-    "viewMergedContact": "Zobacz scalony kontakt"
+    "viewGroup": "Grupa widoków",
+    "viewInteraction": "Zobacz interakcję",
+    "viewMergedContact": "Zobacz scalony kontakt",
+    "viewPerson": "Wyświetl osobę"
   },
   "app": {
     "description": "Otwartoźródłowe PRM do budowania lepszych relacji."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Dodawanie…",
     "closeToast": "Zamknij powiadomienie",
+    "couldNotSave": "Nie udało się zapisać",
     "creating": "Tworzenie…",
     "deleting": "Usuwanie…",
     "duplicating": "Duplikowanie…",
@@ -253,7 +257,7 @@
     "savedTitle": "Zapisano",
     "saving": "Zapisywanie…",
     "sending": "Wysyłanie…",
-    "successTitle": "Sukces",
+    "tryAgain": "Spróbuj jeszcze raz",
     "unknownError": "Nieznany błąd"
   }
 }

@@ -12,6 +12,7 @@
   "BadgeAlreadyPartOf": "Već je u",
   "BadgeRemoveFrom": "Ukloniti iz",
   "Cancel": "Odustati",
+  "CouldNotUpdateMembership": "Nije moguće ažurirati grupe",
   "CreateNewGroup": "Stvoriti novu grupu",
   "LoadError": "Učitavanje grupa i članstva nije uspjelo",
   "MembershipUpdated_one_few": "Članstvo 1 osobe ažurirano u {groupCount} grupe",

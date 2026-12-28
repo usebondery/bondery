@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interaktion skapad",
+  "ActivityCreatedTitle": "Inloggad: {name}",
   "ActivityDeleted": "Interaktion borttagen",
   "ActivityDetailNotePlaceholder": "Lägg till anteckning för det här mötet. Tryck (r) för att fokusera.",
   "ActivityDuplicated": "Interaktion duplicerad",
@@ -10,6 +11,10 @@
   "AlreadySelected": "redan vald",
   "Attendees": "Deltagare",
   "Cancel": "Avbryt",
+  "CouldNotCreate": "Det gick inte att logga in {name}",
+  "CouldNotDelete": "Det gick inte att ta bort den interaktionen",
+  "CouldNotDuplicate": "Kunde inte återskapa den interaktionen",
+  "CouldNotUpdate": "Det gick inte att spara {name}",
   "CreateActivityFailed": "Kunde inte skapa aktiviteten. Försök igen.",
   "CreateNewPersonFallback": "Hittades inte? Skapa ny person",
   "DateFilter": "Filter",

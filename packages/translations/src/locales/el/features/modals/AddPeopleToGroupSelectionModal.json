@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Ήδη μέλος",
   "BadgeRemoveFrom": "Αφαίρεση από",
   "Cancel": "Ακύρωση",
+  "CouldNotUpdateMembership": "Δεν ήταν δυνατή η ενημέρωση των ομάδων",
   "CreateNewGroup": "Δημιουργία νέας ομάδας",
   "LoadError": "Δεν φορτώθηκαν οι ομάδες και οι συμμετοχές",
   "MembershipUpdated_one_one": "Ενημερώθηκε η συμμετοχή 1 ατόμου σε 1 ομάδα",

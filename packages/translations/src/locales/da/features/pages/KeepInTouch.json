@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Kunne ikke markere som færdig",
+  "CouldNotUpdateFrequency": "Kunne ikke opdatere frekvensen",
   "DateTooltipFuture": "For at holde kontakten {frequency}, interager senest {date}",
   "Description": "Personer, du vil have regelmæssig kontakt med. De mest forsømte vises først.",
   "DueDateLabel": "Forfalder: {date}",

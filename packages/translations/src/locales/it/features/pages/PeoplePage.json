@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Aggiungere a Bondery",
     "Cancel": "Annullare",
+    "CouldNotCreate": "Impossibile aggiungere {name}",
+    "CreatedTitle": "Aggiunto {name}",
     "CreateFailed": "Impossibile creare il contatto. Riprova.",
     "ErrorTitle": "Errore",
     "FullNameInput": "Nome completo",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Creare persona",
   "DeleteContact": {
+    "CouldNotDelete": "Impossibile eliminare {name}",
     "ErrorDescription": "Impossibile eliminare il contatto. Riprova.",
     "LoadingDescription": "Attendi mentre eliminiamo questo contatto",
     "LoadingTitle": "Eliminazione del contatto…",
@@ -26,13 +29,14 @@
     "Title": "Eliminare {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Non è stato possibile eliminare {count} persona",
+    "CouldNotDelete_other": "Non è stato possibile eliminare {count} persone",
     "ErrorDescription": "Impossibile eliminare i contatti. Riprova.",
     "LoadingDescription": "Attendi mentre eliminiamo i contatti selezionati",
     "LoadingTitle": "Eliminazione dei contatti…",
     "Message_one": "Vuoi davvero eliminare {count} contatto selezionato? Questa azione non può essere annullata.",
     "Message_other": "Vuoi davvero eliminare {count} contatti selezionati? Questa azione non può essere annullata.",
     "MessageAllMatching": "Vuoi davvero eliminare tutti i contatti corrispondenti? Questa azione non può essere annullata.",
-    "SuccessDescription": "{count} contatto/i eliminato/i con successo",
     "Title_one": "Eliminare {count} contatto?",
     "Title_other": "Eliminare {count} contatti?",
     "TitleAllMatching": "Eliminare tutti i contatti corrispondenti?"

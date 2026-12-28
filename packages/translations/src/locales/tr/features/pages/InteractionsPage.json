@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Etkileşim oluşturuldu",
+  "ActivityCreatedTitle": "Giriş yapıldı: {name}",
   "ActivityDeleted": "Etkileşim silindi",
   "ActivityDetailNotePlaceholder": "Bu buluşma için not. Odağı için (r) tuşuna bas.",
   "ActivityDuplicated": "Etkileşim çoğaltıldı",
@@ -10,6 +11,10 @@
   "AlreadySelected": "zaten seçili",
   "Attendees": "Katılımcılar",
   "Cancel": "İptal",
+  "CouldNotCreate": "{name} oturum açamadı",
+  "CouldNotDelete": "Bu etkileşimi silemedim",
+  "CouldNotDuplicate": "Bu etkileşimi taklit edemedim",
+  "CouldNotUpdate": "{name} kaydedilemedi",
   "CreateActivityFailed": "Etkileşim oluşturulamadı. Yeniden dene.",
   "CreateNewPersonFallback": "Sonuç yok mu? Yeni kişi oluştur",
   "DateFilter": "Filtre",

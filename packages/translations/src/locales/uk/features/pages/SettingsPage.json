@@ -213,6 +213,7 @@
     },
     "CategoryContacts": "Контакти",
     "CategorySocials": "Соцмережі",
+    "CouldNotDeleteAccount": "Не вдалося видалити обліковий запис",
     "DeleteAccount": "Видалити обліковий запис",
     "DeleteAccountDescription": "Безвозвратале видалити обліковий запис і усі зв’язанние дані",
     "DeleteButton": "Видалити мой обліковий запис",
@@ -622,6 +623,13 @@
     "UnlinkSuccess": "Обліковий запис {provider} від’язан"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Не вдалося оновити формат дати",
+    "CouldNotUpdateDefaultPhoneCountry": "Не вдалося оновити код країни за замовчуванням",
+    "CouldNotUpdateLanguage": "Не вдалося оновити мову",
+    "CouldNotUpdateReminderTime": "Не вдалося оновити час нагадування",
+    "CouldNotUpdateTheme": "Не вдалося оновити тему",
+    "CouldNotUpdateTimeFormat": "Не вдалося оновити формат часу",
+    "CouldNotUpdateTimezone": "Не вдалося оновити часовий пояс",
     "Dark": "Темна",
     "DateFormat": "Формат дати",
     "DateFormatDmy": "Спочатку день",

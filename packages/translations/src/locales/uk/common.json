@@ -27,7 +27,10 @@
     "search": "Пошук…",
     "select": "Вибрати",
     "viewContacts": "Переглянути контакти",
-    "viewMergedContact": "Переглянути об’єднаний контакт"
+    "viewGroup": "Перегляд групи",
+    "viewInteraction": "Перегляд взаємодії",
+    "viewMergedContact": "Переглянути об’єднаний контакт",
+    "viewPerson": "Переглянути особу"
   },
   "app": {
     "description": "Відкрита особиста CRM для міцніших зв’язків."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Додаємо…",
     "closeToast": "Закрити сповіщення",
+    "couldNotSave": "Не вдалося зберегти",
     "creating": "Створюємо…",
     "deleting": "Видаляємо…",
     "duplicating": "Дублюємо…",
@@ -253,7 +257,7 @@
     "savedTitle": "Збережено",
     "saving": "Зберігаємо…",
     "sending": "Надсилаємо…",
-    "successTitle": "Готово",
+    "tryAgain": "Спробуйте ще раз",
     "unknownError": "Невідома помилка"
   }
 }

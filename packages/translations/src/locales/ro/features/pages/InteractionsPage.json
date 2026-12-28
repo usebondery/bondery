@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interacțiune creată",
+  "ActivityCreatedTitle": "Conectat: {name}",
   "ActivityDeleted": "Interacțiune ștearsă",
   "ActivityDetailNotePlaceholder": "Adaugă o notă pentru această întâlnire. Apasă (r) pentru focus.",
   "ActivityDuplicated": "Interacțiune duplicată",
@@ -10,6 +11,10 @@
   "AlreadySelected": "deja selectat",
   "Attendees": "Participanți",
   "Cancel": "Anula",
+  "CouldNotCreate": "Nu s-a putut autentifica {name}",
+  "CouldNotDelete": "Nu s-a putut șterge acea interacțiune",
+  "CouldNotDuplicate": "Nu am putut reproduce acea interacțiune",
+  "CouldNotUpdate": "Nu s-a putut salva {name}",
   "CreateActivityFailed": "Nu s-a putut crea activitatea. Încearcă din nou.",
   "CreateNewPersonFallback": "Nu găsești? Creează o persoană nouă",
   "DateFilter": "Filtrează",

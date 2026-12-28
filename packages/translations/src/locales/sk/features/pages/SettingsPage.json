@@ -209,6 +209,7 @@
     },
     "CategoryContacts": "Kontakty",
     "CategorySocials": "Sociálne siete",
+    "CouldNotDeleteAccount": "Nepodarilo sa vymazať účet",
     "DeleteAccount": "Zmazať váš účet",
     "DeleteAccountDescription": "Trvalo zmazať váš účet a všetky súvisiace údaje",
     "DeleteButton": "Zmazať účet",
@@ -614,6 +615,13 @@
     "UnlinkSuccess": "Účet {provider} bol úspešne odpojený"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Nepodarilo sa aktualizovať formát dátumu",
+    "CouldNotUpdateDefaultPhoneCountry": "Nepodarilo sa aktualizovať predvolený kód krajiny",
+    "CouldNotUpdateLanguage": "Nepodarilo sa aktualizovať jazyk",
+    "CouldNotUpdateReminderTime": "Nepodarilo sa aktualizovať čas pripomienky",
+    "CouldNotUpdateTheme": "Tému sa nepodarilo aktualizovať",
+    "CouldNotUpdateTimeFormat": "Nepodarilo sa aktualizovať formát času",
+    "CouldNotUpdateTimezone": "Nepodarilo sa aktualizovať časové pásmo",
     "Dark": "Tmavý",
     "DateFormat": "Formát dátumu",
     "DateFormatDmy": "Deň prvý",

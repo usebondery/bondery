@@ -27,7 +27,10 @@
     "search": "Rechercher…",
     "select": "Sélectionner",
     "viewContacts": "Voir les contacts",
-    "viewMergedContact": "Voir le contact fusionné"
+    "viewGroup": "Afficher le groupe",
+    "viewInteraction": "Interaction avec l'affichage",
+    "viewMergedContact": "Voir le contact fusionné",
+    "viewPerson": "Afficher la fiche d'une personne"
   },
   "app": {
     "description": "Le CRM personnel open source pour de meilleurs liens."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Ajout…",
     "closeToast": "Fermer la notification",
+    "couldNotSave": "Impossible d'enregistrer",
     "creating": "Création…",
     "deleting": "Suppression…",
     "duplicating": "Duplication…",
@@ -253,7 +257,7 @@
     "savedTitle": "Enregistré",
     "saving": "Enregistrement…",
     "sending": "Envoi…",
-    "successTitle": "Succès",
+    "tryAgain": "Réessayez",
     "unknownError": "Erreur inconnue"
   }
 }

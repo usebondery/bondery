@@ -1,7 +1,9 @@
 {
+  "CouldNotMarkComplete": "Impossible de marquer comme terminé",
+  "CouldNotUpdateFrequency": "Impossible de mettre à jour la fréquence",
   "DateTooltipFuture": "Pour rester en contact {frequency}, interagissez avant le {date}",
   "Description": "Personnes avec qui vous voulez garder le contact régulièrement. Les plus en retard apparaissent en premier.",
-  "DueDateLabel": "Échéance\u00a0: {date}",
+  "DueDateLabel": "Échéance : {date}",
   "DueIn": "Échéance dans {days} jours",
   "DueIn_one": "Échéance dans {days} jour",
   "DueIn_other": "Échéance dans {days} jours",

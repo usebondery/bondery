@@ -8,16 +8,17 @@
   "NoContactsFound": "Ar šo grupu vēl nav saistīta neviena kontakts.",
   "NoContactsMatchSearch": "Tāds kontakts nav atrasts.",
   "RemoveContact": {
+    "CouldNotRemove": "Neizdevās izdzēst šo personu",
     "ErrorDescription": "Nevarēja noņemt kontaktu no grupas. Mēģini vēlreiz.",
     "LoadingDescription": "Notiek grupas dalībnieku atjaunināšana…",
     "LoadingTitle": "Kontakta noņemšana",
     "SuccessDescription": "Kontakts veiksmīgi noņemta no grupas"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Nespēju izdzēst šos cilvēkus",
     "ErrorDescription": "Nevarēja noņemt kontaktus no grupas. Mēģini vēlreiz.",
     "LoadingDescription": "Notiek grupas dalībnieku atjaunināšana…",
-    "LoadingTitle": "Kontaktu noņemšana",
-    "SuccessDescription": "{count} kontakts(-as) veiksmīgi noņemtas no grupas"
+    "LoadingTitle": "Kontaktu noņemšana"
   },
   "RemoveFromGroup": "Noņemt no grupas",
   "Subtitle": "Šai grupai piešķirtās kontaktus.",

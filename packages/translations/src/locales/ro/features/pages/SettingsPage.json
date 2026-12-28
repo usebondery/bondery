@@ -209,6 +209,7 @@
     },
     "CategoryContacts": "Contacte",
     "CategorySocials": "Rețele sociale",
+    "CouldNotDeleteAccount": "Nu s-a putut șterge contul",
     "DeleteAccount": "Șterge contul",
     "DeleteAccountDescription": "Șterge definitiv contul și toate datele asociate",
     "DeleteButton": "Șterge contul meu",
@@ -614,6 +615,13 @@
     "UnlinkSuccess": "Contul {provider} a fost deconectat"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Nu s-a putut actualiza formatul datei",
+    "CouldNotUpdateDefaultPhoneCountry": "Nu s-a putut actualiza codul de țară implicit",
+    "CouldNotUpdateLanguage": "Nu s-a putut actualiza limba",
+    "CouldNotUpdateReminderTime": "Nu s-a putut actualiza ora mementoului",
+    "CouldNotUpdateTheme": "Nu s-a putut actualiza tema",
+    "CouldNotUpdateTimeFormat": "Nu s-a putut actualiza formatul orei",
+    "CouldNotUpdateTimezone": "Nu s-a putut actualiza fusul orar",
     "Dark": "Întunecat",
     "DateFormat": "Format dată",
     "DateFormatDmy": "Ziua întâi",

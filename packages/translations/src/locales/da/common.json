@@ -27,7 +27,10 @@
     "search": "Søg…",
     "select": "Vælg",
     "viewContacts": "Vis kontakter",
-    "viewMergedContact": "Vis sammenflettet kontakt"
+    "viewGroup": "Vis gruppe",
+    "viewInteraction": "Vis interaktion",
+    "viewMergedContact": "Vis sammenflettet kontakt",
+    "viewPerson": "Vis person"
   },
   "app": {
     "description": "Det open source personlige CRM til stærkere bånd."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Tilføjer…",
     "closeToast": "Luk notifikation",
+    "couldNotSave": "Kunne ikke gemme",
     "creating": "Opretr…",
     "deleting": "Sletter…",
     "duplicating": "Duplikerer…",
@@ -253,7 +257,7 @@
     "savedTitle": "Gemt",
     "saving": "Gemr…",
     "sending": "Sender…",
-    "successTitle": "Lykkedes",
+    "tryAgain": "Prøv igen",
     "unknownError": "Ukendt fejl"
   }
 }

@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Zu Bondery hinzufügen",
     "Cancel": "Abbrechen",
+    "CouldNotCreate": "{name} konnte nicht hinzugefügt werden",
+    "CreatedTitle": "{name} hinzugefügt",
     "CreateFailed": "Kontakt konnte nicht erstellt werden. Bitte versuche es erneut.",
     "ErrorTitle": "Fehler",
     "FullNameInput": "Vollständiger Name",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Person erstellen",
   "DeleteContact": {
+    "CouldNotDelete": "{name} konnte nicht gelöscht werden",
     "ErrorDescription": "Kontakt konnte nicht gelöscht werden. Bitte versuche es erneut.",
     "LoadingDescription": "Bitte warte, während wir diesen Kontakt löschen",
     "LoadingTitle": "Kontakt wird gelöscht…",
@@ -26,13 +29,14 @@
     "Title": "{name} löschen?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "{count}. Person konnte nicht gelöscht werden",
+    "CouldNotDelete_other": "{count} Personen konnten nicht gelöscht werden",
     "ErrorDescription": "Kontakte konnten nicht gelöscht werden. Bitte versuche es erneut.",
     "LoadingDescription": "Bitte warte, während wir die ausgewählten Kontakte löschen",
     "LoadingTitle": "Kontakte werden gelöscht…",
     "Message_one": "Möchtest du {count} ausgewählten Kontakt wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
     "Message_other": "Möchtest du {count} ausgewählte Kontakte wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
     "MessageAllMatching": "Möchtest du wirklich alle passenden Kontakte löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
-    "SuccessDescription": "{count} Kontakt(e) erfolgreich gelöscht",
     "Title_one": "{count} Kontakt löschen?",
     "Title_other": "{count} Kontakte löschen?",
     "TitleAllMatching": "Alle passenden Kontakte löschen?"

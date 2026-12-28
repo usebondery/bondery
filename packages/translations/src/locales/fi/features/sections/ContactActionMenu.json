@@ -4,8 +4,8 @@
   "CannotMergeMyself": "Et voi yhdistää omaa korttiasi muihin",
   "DeleteContact": "Poista yhteystieto",
   "DownloadVCard": "Lataa vCard",
-  "ExportError": "Virhe",
+  "ExportError": "vCard-tiedostoa ei voitu ladata",
   "ExportErrorDescription": "Yhteystiedon vienti epäonnistui. Yritä uudelleen.",
   "ExportSuccess": "Onnistui",
-  "ExportSuccessDescription": "Yhteystieto vietiin vCardina"
+  "ExportSuccessDescription": "vCard ladattu"
 }

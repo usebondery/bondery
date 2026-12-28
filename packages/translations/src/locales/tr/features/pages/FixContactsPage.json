@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Birleştirmeyi kabul et",
   "ActiveRecommendations": "Aktif",
+  "CouldNotDecline": "Bu öneriyi reddedemedim",
+  "CouldNotRefresh": "Öneriler yenilenemedi",
+  "CouldNotRestore": "Bu öneri geri yüklenemedi",
   "DeclinedEmpty": "Şu an reddedilmiş öneri yok.",
   "DeclineError": "Birleştirme önerisi reddedilemedi",
   "DeclineMerge": "Reddet",

@@ -3,6 +3,7 @@
   "AvatarDescription": "{name} profil fotoğrafı",
   "AvatarRequiredTooltip": "Profil fotoğrafı alıcı için kişiyi daha samimi gösterir.",
   "CancelButton": "İptal",
+  "CouldNotShare": "O kişiyi paylaşamadım",
   "ErrorDescription": "Kişi paylaşılamadı. Yeniden dene.",
   "ErrorTitle": "Hata",
   "Fields": {
@@ -39,6 +40,7 @@
   "SendCopyCheckbox": "Bana kopya gönder",
   "SendCopyTooltip": "Kayıtların için her zaman bir kopya alırsın.",
   "SendingButton": "Gönderiliyor…",
+  "SharedTitle": "Kişi paylaştı",
   "SubmitButton": "Gönder",
   "SubmitButtonWithCount_one": "{count} kişiye gönder",
   "SubmitButtonWithCount_other": "{count} kişiye gönder",

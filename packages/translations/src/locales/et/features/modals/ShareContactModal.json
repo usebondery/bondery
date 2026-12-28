@@ -3,6 +3,7 @@
   "AvatarDescription": "{name} avatar",
   "AvatarRequiredTooltip": "Avatar muudab kontakti saajale isiklikumaks ja meeldejäävamaks.",
   "CancelButton": "Tühista",
+  "CouldNotShare": "Seda isikut ei saanud jagada",
   "ErrorDescription": "Kontakti jagamine ei õnnestunud. Proovi uuesti.",
   "ErrorTitle": "Viga",
   "Fields": {
@@ -39,6 +40,7 @@
   "SendCopyCheckbox": "Saada mulle koopia",
   "SendCopyTooltip": "Saad alati koopia oma arhiivi.",
   "SendingButton": "Saadan…",
+  "SharedTitle": "Isik jagas",
   "SubmitButton": "Saada",
   "SubmitButtonWithCount_one": "Saada {count} inimesele",
   "SubmitButtonWithCount_other": "Saada {count} inimesele",

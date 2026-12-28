@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Konnte nicht als erledigt markieren",
+  "CouldNotUpdateFrequency": "Häufigkeit konnte nicht aktualisiert werden",
   "DateTooltipFuture": "Um {frequency} in Kontakt zu bleiben, interagiere bis {date}",
   "Description": "Personen, mit denen du regelmäßig in Kontakt bleiben möchtest. Die am meisten überfälligen Kontakte erscheinen zuerst.",
   "DueDateLabel": "Fällig: {date}",

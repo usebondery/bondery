@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Priimti sujungimą",
   "ActiveRecommendations": "Aktyvūs",
+  "CouldNotDecline": "Negalėjau atmesti šio pasiūlymo",
+  "CouldNotRefresh": "Nepavyko atnaujinti pasiūlymų",
+  "CouldNotRestore": "Nepavyko atkurti šio pasiūlymo",
   "DeclinedEmpty": "Šiuo metu atmestų pasiūlymų nėra.",
   "DeclineError": "Nepavyko atmesti sujungimo pasiūlymo",
   "DeclineMerge": "Atmesti",

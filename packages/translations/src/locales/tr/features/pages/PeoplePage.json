@@ -2,6 +2,8 @@
   "AddContactModal": {
     "AddToBondery": "Bondery’ye ekle",
     "Cancel": "İptal",
+    "CouldNotCreate": "{name} eklenemedi",
+    "CreatedTitle": "{name} eklendi",
     "CreateFailed": "Kişi oluşturulamadı. Yeniden dene.",
     "ErrorTitle": "Hata",
     "FullNameInput": "Tam ad",
@@ -18,6 +20,7 @@
   },
   "AddPerson": "Kişi oluştur",
   "DeleteContact": {
+    "CouldNotDelete": "{name} silinemedi",
     "ErrorDescription": "Kişi silinemedi. Yeniden dene.",
     "LoadingDescription": "Bu kişi silinirken bekle",
     "LoadingTitle": "Kişi siliniyor…",
@@ -26,13 +29,14 @@
     "Title": "{name} silinsin mi?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "{count}. kişi silinemedi",
+    "CouldNotDelete_other": "{count} kişi silinemedi",
     "ErrorDescription": "Kişiler silinemedi. Yeniden dene.",
     "LoadingDescription": "Seçili kişiler silinirken bekle",
     "LoadingTitle": "Kişiler siliniyor…",
     "Message_one": "Seçili {count} kişi silinsin mi? Bu işlem geri alınamaz.",
     "Message_other": "Seçili {count} kişi silinsin mi? Bu işlem geri alınamaz.",
     "MessageAllMatching": "Eşleşen tüm kişiler silinsin mi? Bu işlem geri alınamaz.",
-    "SuccessDescription": "{count} kişi silindi",
     "Title_one": "{count} kişi silinsin mi?",
     "Title_other": "Seçili {count} kişi silinsin mi?",
     "TitleAllMatching": "Eşleşen tüm kişiler silinsin mi?"

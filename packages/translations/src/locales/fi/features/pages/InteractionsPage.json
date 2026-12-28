@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Vuorovaikutus luotiin",
+  "ActivityCreatedTitle": "Kirjautunut: {name}",
   "ActivityDeleted": "Vuorovaikutus poistettiin",
   "ActivityDetailNotePlaceholder": "Lisää muistiinpano tähän tapaamiseen. Paina (r) kohdistukseen.",
   "ActivityDuplicated": "Vuorovaikutus monistettiin",
@@ -10,6 +11,10 @@
   "AlreadySelected": "jo valittu",
   "Attendees": "Osallistujat",
   "Cancel": "Peruuta",
+  "CouldNotCreate": "{name} ei voinut kirjautua sisään",
+  "CouldNotDelete": "Tätä vuorovaikutusta ei voitu poistaa",
+  "CouldNotDuplicate": "Tätä vuorovaikutusta ei voitu toistaa",
+  "CouldNotUpdate": "{name}-tietoa ei voitu tallentaa",
   "CreateActivityFailed": "Vuorovaikutusta ei voitu luoda. Yritä uudelleen.",
   "CreateNewPersonFallback": "Ei löydy? Luo uusi henkilö",
   "DateFilter": "Suodata",

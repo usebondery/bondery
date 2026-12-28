@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Nepavyko nusiųsti atsiliepimo",
   "Description": "Padėk mums tobulinti Bondery pasidalindamas mintimis. <3",
   "ErrorMessage": "Nepavyko pateikti atsiliepimo. Bandyk dar kartą.",
   "ErrorTitle": "Klaida",
@@ -7,6 +8,7 @@
   "NpsLabel": "Nuo 0 iki 10, kaip tikėtina rekomenduotum Bondery draugui ar kolegai?",
   "NpsReasonLabel": "Kodėl pasirinkai balą {score}?",
   "NpsReasonPlaceholder": "Nes ši funkcija buvo naudinga/ su klaida/ trūko…",
+  "SentTitle": "Atsiliepimas išsiųstas",
   "SubmitButton": "Siųsti atsiliepimą kūrėjams",
   "SubmittingMessage": "Palauk, kol išsiųsime tavo atsiliepimą",
   "SubmittingTitle": "Siunčiamas atsiliepimas…",

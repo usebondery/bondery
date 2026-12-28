@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nepavyko pažymėti kaip atlikta",
+  "CouldNotUpdateFrequency": "Nepavyko atnaujinti dažnio",
   "DateTooltipFuture": "Kad palaikytum ryšį {frequency}, susisiek iki {date}",
   "Description": "Asmenys, su kuriais nori reguliariai bendrauti. Seniausiai nebendrauti pirmi.",
   "DueDateLabel": "Terminas: {date}",

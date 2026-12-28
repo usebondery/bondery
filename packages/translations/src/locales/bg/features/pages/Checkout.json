@@ -10,7 +10,7 @@
   "paymentBlockedMessage": "Неуспешно обработать платёж после нескольких попыток. Обновите платёжные данные, чтобы восстановить Premium.",
   "paymentBlockedTitle": "Требуется оплата",
   "successMessage": "300 сообщений ИИ в месяц и все функции Premium.",
-  "successTitle": "У теб Premium!",
+  "successTitle": "Вече сте Premium",
   "upgradePendingMessage": "Аккаунт скоро перейдёт на Premium.",
   "upgradePendingTitle": "Платёж получен",
   "upgradesDisabledTooltip": "Переход на Premium пока недоступен. Загляните позже.",

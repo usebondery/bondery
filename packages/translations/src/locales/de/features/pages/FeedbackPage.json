@@ -1,4 +1,5 @@
 {
+  "CouldNotSend": "Ich konnte kein Feedback senden",
   "Description": "Hilf uns, Bondery zu verbessern, indem du deine Gedanken teilst. <3",
   "ErrorMessage": "Feedback konnte nicht gesendet werden. Bitte versuch es erneut.",
   "ErrorTitle": "Fehler",
@@ -7,6 +8,7 @@
   "NpsLabel": "Auf einer Skala von 0 bis 10: Wie wahrscheinlich ist es, dass du Bondery einem Freund oder Kollegen empfiehlst?",
   "NpsReasonLabel": "Warum hast du die Bewertung {score} gewählt?",
   "NpsReasonPlaceholder": "Weil ich diese Funktion nützlich/fehlerhaft/vermisst habe…",
+  "SentTitle": "Feedback gesendet",
   "SubmitButton": "Feedback an die Entwickler senden",
   "SubmittingMessage": "Bitte warte, während wir dein Feedback senden",
   "SubmittingTitle": "Feedback wird gesendet…",

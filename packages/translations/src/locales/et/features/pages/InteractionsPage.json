@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Suhtlus salvestati edukalt",
+  "ActivityCreatedTitle": "Sisselogitud: {name}",
   "ActivityDeleted": "Suhtlus kustutati edukalt",
   "ActivityDetailNotePlaceholder": "Lisa selle kohtumise jaoks märge. Vajuta (r), et fokuseerida.",
   "ActivityDuplicated": "Suhtlus dubleeriti edukalt",
@@ -10,6 +11,10 @@
   "AlreadySelected": "juba valitud",
   "Attendees": "Osalejad",
   "Cancel": "Tühista",
+  "CouldNotCreate": "{name} sisselogimine ebaõnnestus",
+  "CouldNotDelete": "Seda interaktsiooni ei õnnestunud kustutada",
+  "CouldNotDuplicate": "Seda interaktsiooni ei õnnestunud dubleerida",
+  "CouldNotUpdate": "{name} salvestamine ebaõnnestus",
   "CreateActivityFailed": "Tegevuse loomine ei õnnestunud. Proovi uuesti.",
   "CreateNewPersonFallback": "Kas kedagi ei leia? Loo uus inimene",
   "DateFilter": "Filter",

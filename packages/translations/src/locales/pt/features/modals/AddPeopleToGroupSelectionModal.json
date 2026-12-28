@@ -10,6 +10,7 @@
   "BadgeAlreadyPartOf": "Já pertence a",
   "BadgeRemoveFrom": "Remover de",
   "Cancel": "Cancelar",
+  "CouldNotUpdateMembership": "Não foi possível atualizar os grupos",
   "CreateNewGroup": "Criar novo grupo",
   "LoadError": "Não foi possível carregar grupos e associações",
   "MembershipUpdated_one_one": "Associação de 1 pessoa atualizada em 1 grupo",

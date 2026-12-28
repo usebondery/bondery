@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nem sikerült befejezettként megjelölni",
+  "CouldNotUpdateFrequency": "A frissítési gyakoriságot nem sikerült beállítani",
   "DateTooltipFuture": "Maradj kapcsolatban: {frequency}, interakció határideje: {date}",
   "Description": "Emberek, akikkel rendszeresen szeretnél kapcsolatban maradni. A leginkább lejárt kapcsolatok jelennek meg először.",
   "DueDateLabel": "Határidő: {date}",

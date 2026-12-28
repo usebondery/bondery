@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interakcia bola úspešne vytvorená",
+  "ActivityCreatedTitle": "Prihlásený: {name}",
   "ActivityDeleted": "Interakcia bola úspešne zmazaná",
   "ActivityDetailNotePlaceholder": "Pridajte poznámku k tomuto stretnutie.",
   "ActivityDuplicated": "Interakcia bola úspešne duplikovaná",
@@ -10,6 +11,10 @@
   "AlreadySelected": "už vybráno",
   "Attendees": "Účastníci",
   "Cancel": "Zrušiť",
+  "CouldNotCreate": "Nepodarilo sa prihlásiť {name}",
+  "CouldNotDelete": "Túto interakciu sa nepodarilo odstrániť",
+  "CouldNotDuplicate": "Túto interakciu sa nepodarilo reprodukovať",
+  "CouldNotUpdate": "Nepodarilo sa uložiť {name}",
   "CreateActivityFailed": "Nepodarilo sa vytvoriť interakciu. Skúste to prosím znova.",
   "CreateNewPersonFallback": "Nemôžete nekoho nájsť? Vytvorte novú osobu",
   "DateFilter": "Filtr",

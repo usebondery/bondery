@@ -8,16 +8,17 @@
   "NoContactsFound": "Tähän ryhmään ei ole vielä linkitetty yhteystietoja.",
   "NoContactsMatchSearch": "Vastaavaa yhteystietoa ei löydy.",
   "RemoveContact": {
+    "CouldNotRemove": "En voinut poistaa kyseistä henkilöä",
     "ErrorDescription": "Yhteystiedon poisto ryhmästä epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Päivitetään ryhmän jäseniä…",
     "LoadingTitle": "Poistetaan yhteystietoa",
     "SuccessDescription": "Yhteystieto poistettiin ryhmästä"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "En voinut poistaa noita henkilöitä",
     "ErrorDescription": "Yhteystietojen poisto ryhmästä epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Päivitetään ryhmän jäseniä…",
-    "LoadingTitle": "Poistetaan yhteystietoja",
-    "SuccessDescription": "{count} yhteystietoa poistettiin ryhmästä"
+    "LoadingTitle": "Poistetaan yhteystietoja"
   },
   "RemoveFromGroup": "Poista ryhmästä",
   "Subtitle": "Tähän ryhmään kuuluvat yhteystiedot.",

@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Interakcija je uspješno stvorena",
+  "ActivityCreatedTitle": "Prijavljeno: {name}",
   "ActivityDeleted": "Interakcija je uspješno izbrisana",
   "ActivityDetailNotePlaceholder": "Dodaj bilješku za ovaj sastanak. Pritisni (r) za fokus.",
   "ActivityDuplicated": "Interakcija je uspješno duplicirana",
@@ -10,6 +11,10 @@
   "AlreadySelected": "već odabrano",
   "Attendees": "Sudionici",
   "Cancel": "Odustati",
+  "CouldNotCreate": "Nije moguće zabilježiti {name}",
+  "CouldNotDelete": "Nije moguće izbrisati tu interakciju",
+  "CouldNotDuplicate": "Nije bilo moguće duplicirati tu interakciju",
+  "CouldNotUpdate": "Nije moguće spremiti {name}",
   "CreateActivityFailed": "Stvaranje aktivnosti nije uspjelo. Pokušaj ponovno.",
   "CreateNewPersonFallback": "Ne nalaziš nekoga? Stvori novu osobu",
   "DateFilter": "Filtar",

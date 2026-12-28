@@ -1,5 +1,6 @@
 {
   "ActivityCreated": "Взаємодія створено",
+  "ActivityCreatedTitle": "Зареєстровано: {name}",
   "ActivityDeleted": "Взаємодія видалено",
   "ActivityDetailNotePlaceholder": "Додайте нотатку про зустріч. Натисніть (r) для фокусу.",
   "ActivityDuplicated": "Взаємодія продублировано",
@@ -10,6 +11,10 @@
   "AlreadySelected": "уже вибран",
   "Attendees": "Участники",
   "Cancel": "Скасувати",
+  "CouldNotCreate": "Не вдалося увійти {name}",
+  "CouldNotDelete": "Не вдалося видалити цю взаємодію",
+  "CouldNotDuplicate": "Не вдалося відтворити цю взаємодію",
+  "CouldNotUpdate": "Не вдалося зберегти {name}",
   "CreateActivityFailed": "Не вдалося створити активность. Спробуйте знову.",
   "CreateNewPersonFallback": "Не нашли? Створити особи",
   "DateFilter": "Фильтр",

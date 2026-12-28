@@ -37,6 +37,7 @@
   "contactPhone": "Tālrunis: {value}",
   "copyMessage": "Kopēt ziņojumu",
   "copyMessageSuccess": "Kopēts!",
+  "couldNotDeleteSession": "Neizdevās dzēst sarunu",
   "deleteSession": "Dzēst sarunu",
   "deleteSessionConfirm": "Šī saruna un visi tās ziņojumi tiks neatgriezeniski izdzēsti.",
   "deleteSessionError": "Nevarēja izdzēst sarunu",

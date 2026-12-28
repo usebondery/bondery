@@ -1,6 +1,9 @@
 {
   "AcceptMerge": "Acceptera sammanslagning",
   "ActiveRecommendations": "Aktiva",
+  "CouldNotDecline": "Det förslaget kunde jag inte avböja",
+  "CouldNotRefresh": "Kunde inte uppdatera förslagen",
+  "CouldNotRestore": "Det gick inte att återställa det förslaget",
   "DeclinedEmpty": "Inga avvisade förslag just nu.",
   "DeclineError": "Kunde inte avvisa sammanslagningsförslag",
   "DeclineMerge": "Avvisa",

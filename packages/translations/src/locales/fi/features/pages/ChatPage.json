@@ -37,6 +37,7 @@
   "contactPhone": "Puhelin: {value}",
   "copyMessage": "Kopioi viesti",
   "copyMessageSuccess": "Kopioitu!",
+  "couldNotDeleteSession": "Keskustelua ei voitu poistaa",
   "deleteSession": "Poista keskustelu",
   "deleteSessionConfirm": "Tämä keskustelu ja kaikki viestit poistetaan pysyvästi.",
   "deleteSessionError": "Keskustelua ei voitu poistaa",

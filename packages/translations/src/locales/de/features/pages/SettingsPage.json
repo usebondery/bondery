@@ -205,6 +205,7 @@
     },
     "CategoryContacts": "Kontakte",
     "CategorySocials": "Soziale Netzwerke",
+    "CouldNotDeleteAccount": "Konto konnte nicht gelöscht werden",
     "DeleteAccount": "Konto löschen",
     "DeleteAccountDescription": "Lösche dein Konto und alle zugehörigen Daten dauerhaft",
     "DeleteButton": "Mein Konto löschen",
@@ -606,6 +607,13 @@
     "UnlinkSuccess": "{provider}-Konto erfolgreich getrennt"
   },
   "Preferences": {
+    "CouldNotUpdateDateFormat": "Das Datumsformat konnte nicht aktualisiert werden",
+    "CouldNotUpdateDefaultPhoneCountry": "Der Standard-Ländercode konnte nicht aktualisiert werden",
+    "CouldNotUpdateLanguage": "Die Sprache konnte nicht aktualisiert werden",
+    "CouldNotUpdateReminderTime": "Die Erinnerungszeit konnte nicht aktualisiert werden",
+    "CouldNotUpdateTheme": "Das Theme konnte nicht aktualisiert werden",
+    "CouldNotUpdateTimeFormat": "Das Zeitformat konnte nicht aktualisiert werden",
+    "CouldNotUpdateTimezone": "Zeitzone konnte nicht aktualisiert werden",
     "Dark": "Dunkel",
     "DateFormat": "Datumsformat",
     "DateFormatDmy": "Tag zuerst",

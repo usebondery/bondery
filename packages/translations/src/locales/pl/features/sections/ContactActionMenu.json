@@ -4,8 +4,8 @@
   "CannotMergeMyself": "Nemożesz zlúčiť svoju vlastnú vizitku s ostatnými",
   "DeleteContact": "Usuń kontakt",
   "DownloadVCard": "Pobierz vCard",
-  "ExportError": "Błąd",
+  "ExportError": "Nie udało się pobrać vCard",
   "ExportErrorDescription": "Nie udało się eksportować kontakt. Spróbuj ponownie.",
   "ExportSuccess": "Sukces",
-  "ExportSuccessDescription": "Kontakt bol exportovaný ako vCard"
+  "ExportSuccessDescription": "Pobrano vCard"
 }
