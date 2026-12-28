@@ -12,7 +12,7 @@ function main() {
 
   const command = 'sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium';
 
-  console.log("Installing Playwright system dependencies (sudo required)...");
+  console.log("Installing Playwright system dependencies (sudo required)…");
   console.log(`> ${command}\n`);
 
   try {

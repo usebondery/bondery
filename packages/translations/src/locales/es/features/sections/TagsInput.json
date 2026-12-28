@@ -12,10 +12,10 @@
   "CreateTagTitle": "Crear nova etiqueta?",
   "Label": "Etiquetas",
   "NoTagsFound": "Nenhuma etiqueta encontrada",
-  "Placeholder": "Añadir etiquetas...",
+  "Placeholder": "Añadir etiquetas…",
   "RemoveError": "No foi possível quitar a etiqueta",
   "RemoveTagTooltip": "Quitar etiqueta",
-  "SearchPlaceholder": "Buscar o crear etiqueta...",
+  "SearchPlaceholder": "Buscar o crear etiqueta…",
   "TagAlreadyAddedMessage": "A etiqueta «{name}» já foi adicionada a este cuentacto.",
   "TagAlreadyAddedTitle": "Etiqueta já adicionada",
   "TagAlreadyAppliedTooltip": "Etiqueta já aplicada"

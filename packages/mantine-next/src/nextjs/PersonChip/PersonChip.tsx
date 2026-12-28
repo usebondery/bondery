@@ -106,7 +106,7 @@ function PersonChip({
   placeholder = "Select person",
   people = NO_PEOPLE,
   contactsHasMore = false,
-  searchPlaceholder = "Search...",
+  searchPlaceholder = "Search…",
   noResultsLabel = "No people found",
   searchingLabel = "Searching…",
   loadingMoreLabel = "Loading more…",

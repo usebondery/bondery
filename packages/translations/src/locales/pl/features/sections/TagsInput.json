@@ -12,10 +12,10 @@
   "CreateTagTitle": "Utworzyć nový etykieta?",
   "Label": "Etykiety",
   "NoTagsFound": "Brak etykiety nie znaleziono",
-  "Placeholder": "Dodaj etykiety...",
+  "Placeholder": "Dodaj etykiety…",
   "RemoveError": "Nie udało się cofnij etykieta",
   "RemoveTagTooltip": "Cofnij etykieta",
-  "SearchPlaceholder": "Search or create a tag...",
+  "SearchPlaceholder": "Search or create a tag…",
   "TagAlreadyAddedMessage": "Etykieta \"{name}\" již bol ke kontaktu pridán.",
   "TagAlreadyAddedTitle": "Etykieta již pridán",
   "TagAlreadyAppliedTooltip": "Etykieta je již prirazen"

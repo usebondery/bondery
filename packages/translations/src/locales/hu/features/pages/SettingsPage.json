@@ -388,7 +388,7 @@
       "Valid": "Érvényes: {count}",
       "WillAddLabel": "Hozzáadjuk"
     },
-    "PleaseWait": "Várj...",
+    "PleaseWait": "Várj…",
     "ProductAnalytics": {
       "Description": "A terméket névtelen használati adatokkal fejlesztjük. Funkcióhasználatot és számokat gyűjtünk. Személyes adatot nem osztunk meg.",
       "SwitchLabel": "Anonim használati adatok megosztása",
@@ -411,7 +411,7 @@
       "HaveCsvFile": "Megvan a CSV-fájl",
       "ImportAction": "Importálás",
       "ImportingProgress": "{current} a feldolgozott {total} névjegy közül",
-      "ImportingTitle": "Névjegyek importálása...",
+      "ImportingTitle": "Névjegyek importálása…",
       "ImportSuccess": "Importált: {imported}, kihagyott: {skipped}",
       "InstructionStep1": "Nyissa meg a Címjegyzéket a Thunderbirdben.",
       "InstructionStep2": "Válassza ki a címjegyzéket az oldalsávban.",

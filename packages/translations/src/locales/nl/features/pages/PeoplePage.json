@@ -9,7 +9,7 @@
     "LinkedInInput": "LinkedIn",
     "LinkedInPlaceholder": "linkedin.com/in/gebruikersnaam of alleen de gebruikersnaam",
     "LoadingDescription": "Even geduld terwijl we het nieuwe contact aanmaken",
-    "LoadingTitle": "Contact aanmaken...",
+    "LoadingTitle": "Contact aanmaken…",
     "NameRequired": "Voeg een naam toe",
     "NameTooLong": "Naam mag maximaal {max} tekens zijn",
     "SuccessDescription": "Contact aangemaakt",
@@ -20,7 +20,7 @@
   "DeleteContact": {
     "ErrorDescription": "Kan contact niet verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Even geduld terwijl we dit contact verwijderen",
-    "LoadingTitle": "Contact verwijderen...",
+    "LoadingTitle": "Contact verwijderen…",
     "Message": "Weet je zeker dat je {name} wilt verwijderen? De gegevens, vermeldingen en gerelateerde informatie van deze persoon worden verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
     "SuccessDescription": "Contact verwijderd",
     "Title": "{name} verwijderen?"
@@ -28,7 +28,7 @@
   "DeleteContacts": {
     "ErrorDescription": "Kan contacten niet verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Even geduld terwijl we de geselecteerde contacten verwijderen",
-    "LoadingTitle": "Contacten verwijderen...",
+    "LoadingTitle": "Contacten verwijderen…",
     "Message_one": "Weet je zeker dat je {count} geselecteerd contact wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
     "Message_other": "Weet je zeker dat je {count} geselecteerde contacten wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
     "MessageAllMatching": "Weet je zeker dat je alle overeenkomende contacten wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
@@ -45,7 +45,7 @@
   "NoContactsFound": "Je hebt nog geen contacten toegevoegd.",
   "NoContactsMatchSearch": "Geen contact gevonden.",
   "ResetFilters": "Resetten",
-  "SearchPlaceholder": "Zoeken op naam...",
+  "SearchPlaceholder": "Zoeken op naam…",
   "TagFilterLabel": "Labels",
   "TagFilterNoResults": "Geen labels gevonden",
   "TagFilterPlaceholder": "Filteren op label",

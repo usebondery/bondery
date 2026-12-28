@@ -111,7 +111,7 @@ for (const locale of LOCALES) {
     console.log(`  - ${file}`);
   }
   if (missing.length > MAX_LISTED_FILES) {
-    console.log(`  ... and ${missing.length - MAX_LISTED_FILES} more`);
+    console.log(`  … and ${missing.length - MAX_LISTED_FILES} more`);
   }
   for (const file of extra.slice(0, MAX_LISTED_FILES)) {
     console.log(`  + ${file}`);

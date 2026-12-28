@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Nenhum contatto encontrado.",
   "RemoveContact": {
     "ErrorDescription": "Impossibile remover o contatto do gruppo. Riprova.",
-    "LoadingDescription": "A atualizar membros do gruppo...",
+    "LoadingDescription": "A atualizar membros do gruppo…",
     "LoadingTitle": "A remover contatto",
     "SuccessDescription": "Contatto removido do gruppo"
   },
   "RemoveContacts": {
     "ErrorDescription": "Impossibile remover os contatti do gruppo. Riprova.",
-    "LoadingDescription": "A atualizar membros do gruppo...",
+    "LoadingDescription": "A atualizar membros do gruppo…",
     "LoadingTitle": "A remover contatti",
     "SuccessDescription": "{count} contatto(s) removido(s) do gruppo"
   },

@@ -241,18 +241,18 @@
     "unknown": "Algo correu mal."
   },
   "feedback": {
-    "adding": "A adicionar...",
+    "adding": "A adicionar…",
     "closeToast": "Fechar notificação",
-    "creating": "A criar...",
-    "deleting": "A eliminar...",
-    "duplicating": "A duplicar...",
+    "creating": "A criar…",
+    "deleting": "A eliminar…",
+    "duplicating": "A duplicar…",
     "errorTitle": "Erro",
     "mobileRuntimeError": "Erro de execução da aplicação móvel",
     "noResults": "Sem resultados",
-    "removing": "A remover...",
+    "removing": "A remover…",
     "savedTitle": "Guardado",
-    "saving": "A guardar...",
-    "sending": "A enviar...",
+    "saving": "A guardar…",
+    "sending": "A enviar…",
     "successTitle": "Sucesso",
     "unknownError": "Erro desconhecido"
   }

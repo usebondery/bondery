@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Ukloni iz grupe",
   "RemoveFromGroupConfirmTitle": "Ukloniti {count} iz grupe?",
   "RemoveFromGroupFailed": "Kontakti nisu uklonjeni iz grupe. Pokušaj ponovo.",
-  "SearchPlaceholder": "Pretraži po imenu...",
+  "SearchPlaceholder": "Pretraži po imenu…",
   "SelectAll": "Izaberi sve",
   "SelectAllCount": "Izaberi sve ({count})",
   "SelectedCount": "Izabrano: {count}",

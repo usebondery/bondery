@@ -6,10 +6,10 @@
   "GeneralFeedbackPlaceholder": "I love/hate this part of the app.. I would like to see this added.. I have struggled with..",
   "NpsLabel": "From 0 to 10, how likely are you to recommend Bondery to a friend or colleague?",
   "NpsReasonLabel": "Why did you pick the score of {score}?",
-  "NpsReasonPlaceholder": "Because I found this feature useful/buggy/missing...",
+  "NpsReasonPlaceholder": "Because I found this feature useful/buggy/missing…",
   "SubmitButton": "Send feedback to the developers",
   "SubmittingMessage": "Please wait while we send your feedback",
-  "SubmittingTitle": "Submitting feedback...",
+  "SubmittingTitle": "Submitting feedback…",
   "SuccessMessage": "Your feedback has been received",
   "SuccessTitle": "Thank you!",
   "Title": "Feedback"

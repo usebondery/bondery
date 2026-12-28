@@ -12,10 +12,10 @@
   "CreateTagTitle": "Opret ny etiket?",
   "Label": "Etiketer",
   "NoTagsFound": "Inga etiketer blev fundet",
-  "Placeholder": "Lägg till etiketer...",
+  "Placeholder": "Lägg till etiketer…",
   "RemoveError": "Kunde ikke slette etiket",
   "RemoveTagTooltip": "Slet etiket",
-  "SearchPlaceholder": "Sök eller opret etiket...",
+  "SearchPlaceholder": "Sök eller opret etiket…",
   "TagAlreadyAddedMessage": "Etiketen \"{name}\" er redan tillagd på kontakten.",
   "TagAlreadyAddedTitle": "Etiket redan tillagd",
   "TagAlreadyAppliedTooltip": "Etiket redan tilldelad"

@@ -1,5 +1,5 @@
 {
-  "AddressSearchPlaceholder": "Search by name or address...",
+  "AddressSearchPlaceholder": "Search by name or address…",
   "Back": "Back",
   "Empty": "No contacts with coordinates yet. Add an address or location to start.",
   "MyLocation": "My location",
@@ -19,7 +19,7 @@
   "PinColumnType": "Type",
   "RefreshingPins": "Refreshing map pins",
   "SearchLabel": "Search for a place",
-  "SearchPlaceholder": "Search for a place...",
+  "SearchPlaceholder": "Search for a place…",
   "Subtitle": "See where your contacts are on the map.",
   "Title": "Map",
   "ViewAddresses": "Addresses",

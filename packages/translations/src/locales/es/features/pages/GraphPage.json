@@ -25,7 +25,7 @@
   "OpenPerson": "Abrir persona",
   "SchoolSwatch": "Centro educativo",
   "SearchLabel": "Buscar",
-  "SearchPlaceholder": "Buscar por nombre...",
+  "SearchPlaceholder": "Buscar por nombre…",
   "Sentence": "<source>{source}</source> es {type} de <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> y <target>{target}</target> están conectados.",
   "Title": "Grafo",

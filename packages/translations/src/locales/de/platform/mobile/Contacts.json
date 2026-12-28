@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Aus Gruppe entfernen",
   "RemoveFromGroupConfirmTitle": "{count} aus Gruppe entfernen?",
   "RemoveFromGroupFailed": "Kontakte konnten nicht aus der Gruppe entfernt werden. Versuche es erneut.",
-  "SearchPlaceholder": "Nach Namen suchen...",
+  "SearchPlaceholder": "Nach Namen suchen…",
   "SelectAll": "Alle auswählen",
   "SelectAllCount": "Alle auswählen ({count})",
   "SelectedCount": "{count} ausgewählt",

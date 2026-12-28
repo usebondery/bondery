@@ -1,7 +1,7 @@
 {
   "ActionLabel": "Flet med",
   "ActionLabelBulk": "Flet personer",
-  "ActionLabelMenu": "Flet med...",
+  "ActionLabelMenu": "Flet med…",
   "Back": "Tillbaka",
   "Cancel": "Avbryt",
   "ConflictHint": "Vi fandt motsägande uppgifter. Vælg vilket værdi du vil behålla for hver felt.",
@@ -52,7 +52,7 @@
   "NoPeopleFound": "Inga personer blev fundet",
   "Processing": "Slår ihop kontakter…",
   "SearchingLabel": "Söker…",
-  "SearchPeople": "Sök personer...",
+  "SearchPeople": "Sök personer…",
   "SelectBothPeopleError": "Vælg båda personerna innan du fortsæter.",
   "SelectLeftPerson": "Vælg person",
   "SelectRightPerson": "Vælg person",

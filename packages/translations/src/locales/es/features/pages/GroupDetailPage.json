@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "No se ha encontrado ese contacto.",
   "RemoveContact": {
     "ErrorDescription": "No se ha podido quitar el contacto del grupo. Inténtalo de nuevo.",
-    "LoadingDescription": "Actualizando miembros del grupo...",
+    "LoadingDescription": "Actualizando miembros del grupo…",
     "LoadingTitle": "Quitando contacto",
     "SuccessDescription": "Contacto quitado del grupo correctamente"
   },
   "RemoveContacts": {
     "ErrorDescription": "No se han podido quitar los contactos del grupo. Inténtalo de nuevo.",
-    "LoadingDescription": "Actualizando miembros del grupo...",
+    "LoadingDescription": "Actualizando miembros del grupo…",
     "LoadingTitle": "Quitando contactos",
     "SuccessDescription": "{count} contacto(s) quitado(s) del grupo correctamente"
   },

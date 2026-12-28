@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Žiadny takový kontakt nenájdený.",
   "RemoveContact": {
     "ErrorDescription": "Kontakt sa nepodarilo odobrať zo skupiny. Skúste to prosím znova.",
-    "LoadingDescription": "Aktualizácia členov skupiny...",
+    "LoadingDescription": "Aktualizácia členov skupiny…",
     "LoadingTitle": "Odoberanie kontaktu",
     "SuccessDescription": "Kontakt bol úspešne odebrán zo skupiny"
   },
   "RemoveContacts": {
     "ErrorDescription": "Kontakty sa nepodarilo odobrať zo skupiny. Skúste to prosím znova.",
-    "LoadingDescription": "Aktualizácia členov skupiny...",
+    "LoadingDescription": "Aktualizácia členov skupiny…",
     "LoadingTitle": "Odoberanie kontaktov",
     "SuccessDescription": "{count} kontakt(ú) bolo úspešne odebráno zo skupiny"
   },

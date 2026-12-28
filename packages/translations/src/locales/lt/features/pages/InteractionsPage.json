@@ -6,7 +6,7 @@
   "ActivityUpdated": "Sąveika sėkmingai atnaujinta",
   "ActivityUpdateFailed": "Nepavyko atnaujinti sąveikos",
   "AddActivity": "Registruoti sąveiką",
-  "AddParticipantsPlaceholder": "Pridėti dalyvius...",
+  "AddParticipantsPlaceholder": "Pridėti dalyvius…",
   "AlreadySelected": "jau pasirinkta",
   "Attendees": "Dalyviai",
   "Cancel": "Atšaukti",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Ar tikrai nori ištrinti šią sąveiką? To nebus galima atšaukti.",
   "DeleteConfirmTitle": "Ištrinti sąveiką?",
   "DeleteFailed": "Nepavyko ištrinti sąveikos",
-  "DescriptionPlaceholder": "Bet kokia svarbi informacija apie sąveiką: apie ką kalbėjotės, svarbūs momentai, nuorodos į nuotraukų albumus...",
+  "DescriptionPlaceholder": "Bet kokia svarbi informacija apie sąveiką: apie ką kalbėjotės, svarbūs momentai, nuorodos į nuotraukų albumus…",
   "DuplicateAction": "Dubliuoti",
   "DuplicateFailed": "Nepavyko dubliuoti sąveikos",
   "DuplicateInteraction": {
-    "LoadingDescription": "Dubliuojama sąveika..."
+    "LoadingDescription": "Dubliuojama sąveika…"
   },
   "EditAction": "Redaguoti",
   "EndDateLabel": "Pabaigos data",

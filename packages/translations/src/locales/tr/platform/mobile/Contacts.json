@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Gruptan kaldır",
   "RemoveFromGroupConfirmTitle": "{count} kişi gruptan kaldırılsın mı?",
   "RemoveFromGroupFailed": "Kişiler gruptan kaldırılamadı. Yeniden dene.",
-  "SearchPlaceholder": "Ada göre ara...",
+  "SearchPlaceholder": "Ada göre ara…",
   "SelectAll": "Tümünü seç",
   "SelectAllCount": "Tümünü seç ({count})",
   "SelectedCount": "{count} seçildi",

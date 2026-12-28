@@ -241,18 +241,18 @@
     "unknown": "Algo ha fallado."
   },
   "feedback": {
-    "adding": "Añadiendo...",
+    "adding": "Añadiendo…",
     "closeToast": "Cerrar notificación",
-    "creating": "Creando...",
-    "deleting": "Eliminando...",
-    "duplicating": "Duplicando...",
+    "creating": "Creando…",
+    "deleting": "Eliminando…",
+    "duplicating": "Duplicando…",
     "errorTitle": "Error",
     "mobileRuntimeError": "Error de ejecución de la aplicación móvil",
     "noResults": "Sin resultados",
-    "removing": "Quitando...",
+    "removing": "Quitando…",
     "savedTitle": "Guardado",
-    "saving": "Guardando...",
-    "sending": "Enviando...",
+    "saving": "Guardando…",
+    "sending": "Enviando…",
     "successTitle": "Correcto",
     "unknownError": "Error desconocido"
   }

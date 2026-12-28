@@ -18,7 +18,7 @@
   "MembershipUpdated_other_other": "Medlemskap uppdaterat för {count} personer i {groupCount} grupper",
   "NoGroupsMatch": "Inga grupper matchar din sökning",
   "SearchLabel": "Sök grupper",
-  "SearchPlaceholder": "Sök på gruppnamn...",
+  "SearchPlaceholder": "Sök på gruppnamn…",
   "SkippedSuffix_one": " ({count} redan i grupp)",
   "SkippedSuffix_other": " ({count} redan i grupper)",
   "Submit": "Redigera grupper",

@@ -25,7 +25,7 @@
   "OpenPerson": "Atidaryti žmogų",
   "SchoolSwatch": "Mokykla",
   "SearchLabel": "Paieška",
-  "SearchPlaceholder": "Ieškoti pagal vardą...",
+  "SearchPlaceholder": "Ieškoti pagal vardą…",
   "Sentence": "<source>{source}</source> yra {type} <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> ir <target>{target}</target> yra susiję.",
   "Title": "Grafas",

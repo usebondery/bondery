@@ -6,7 +6,7 @@
   "ActivityUpdated": "Az interakció frissült",
   "ActivityUpdateFailed": "Az interakció frissítése nem sikerült",
   "AddActivity": "Interakció rögzítése",
-  "AddParticipantsPlaceholder": "Résztvevők hozzáadása...",
+  "AddParticipantsPlaceholder": "Résztvevők hozzáadása…",
   "AlreadySelected": "már kijelölve",
   "Attendees": "Résztvevők",
   "Cancel": "Mégse",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Biztosan törlöd ezt az interakciót? Ezt nem lehet visszavonni.",
   "DeleteConfirmTitle": "Törlöd az interakciót?",
   "DeleteFailed": "Az interakció törlése nem sikerült",
-  "DescriptionPlaceholder": "Fontos részletek az interakcióról – miről beszéltetek, kiemelt pillanatok, linkek fotóalbumokhoz...",
+  "DescriptionPlaceholder": "Fontos részletek az interakcióról – miről beszéltetek, kiemelt pillanatok, linkek fotóalbumokhoz…",
   "DuplicateAction": "Másolás",
   "DuplicateFailed": "Az interakció másolása nem sikerült",
   "DuplicateInteraction": {
-    "LoadingDescription": "Interakció másolása..."
+    "LoadingDescription": "Interakció másolása…"
   },
   "EditAction": "Szerkesztés",
   "EndDateLabel": "Befejezés dátuma",

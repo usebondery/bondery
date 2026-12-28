@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Remove from group",
   "RemoveFromGroupConfirmTitle": "Remove {count} from group?",
   "RemoveFromGroupFailed": "Couldn't remove contacts from group. Try again.",
-  "SearchPlaceholder": "Search by name...",
+  "SearchPlaceholder": "Search by name…",
   "SelectAll": "Select all",
   "SelectAllCount": "Select all ({count})",
   "SelectedCount": "{count} selected",

@@ -82,7 +82,7 @@ export function initBackground(): void {
       const REFRESH_BUFFER = 600;
 
       if (tokens.expiresAt < now + REFRESH_BUFFER) {
-        extLog.debug("[background] Proactively refreshing token...");
+        extLog.debug("[background] Proactively refreshing token…");
         await refreshAccessToken();
       }
     }

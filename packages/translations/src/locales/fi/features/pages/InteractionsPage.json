@@ -6,7 +6,7 @@
   "ActivityUpdated": "Vuorovaikutus päivitettiin",
   "ActivityUpdateFailed": "Vuorovaikutuksen päivitys epäonnistui",
   "AddActivity": "Kirjaa vuorovaikutus",
-  "AddParticipantsPlaceholder": "Lisää osallistujia...",
+  "AddParticipantsPlaceholder": "Lisää osallistujia…",
   "AlreadySelected": "jo valittu",
   "Attendees": "Osallistujat",
   "Cancel": "Peruuta",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Haluatko varmasti poistaa tämän vuorovaikutuksen? Toimintoa ei voi kumota.",
   "DeleteConfirmTitle": "Poistetaanko vuorovaikutus?",
   "DeleteFailed": "Vuorovaikutuksen poisto epäonnistui",
-  "DescriptionPlaceholder": "Olennaiset tiedot vuorovaikutuksesta — mistä puhuitte, tärkeät hetket, linkit albumeihin...",
+  "DescriptionPlaceholder": "Olennaiset tiedot vuorovaikutuksesta — mistä puhuitte, tärkeät hetket, linkit albumeihin…",
   "DuplicateAction": "Monista",
   "DuplicateFailed": "Vuorovaikutuksen monistus epäonnistui",
   "DuplicateInteraction": {
-    "LoadingDescription": "Monistetaan vuorovaikutusta..."
+    "LoadingDescription": "Monistetaan vuorovaikutusta…"
   },
   "EditAction": "Muokkaa",
   "EndDateLabel": "Päättymispäivä",

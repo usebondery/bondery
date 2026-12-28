@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Δεν βρέθηκε τέτοια επαφή.",
   "RemoveContact": {
     "ErrorDescription": "Δεν αφαιρέθηκε η επαφή από την ομάδα. Δοκίμασε ξανά.",
-    "LoadingDescription": "Ενημέρωση μελών ομάδας...",
+    "LoadingDescription": "Ενημέρωση μελών ομάδας…",
     "LoadingTitle": "Αφαίρεση επαφής",
     "SuccessDescription": "Η επαφή αφαιρέθηκε από την ομάδα"
   },
   "RemoveContacts": {
     "ErrorDescription": "Δεν αφαιρέθηκαν οι επαφές από την ομάδα. Δοκίμασε ξανά.",
-    "LoadingDescription": "Ενημέρωση μελών ομάδας...",
+    "LoadingDescription": "Ενημέρωση μελών ομάδας…",
     "LoadingTitle": "Αφαίρεση επαφών",
     "SuccessDescription": "Επαφές που αφαιρέθηκαν από την ομάδα: {count}"
   },

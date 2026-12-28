@@ -236,7 +236,7 @@ for (const locale of LOCALES) {
     console.log(`  ${key}`);
   }
   if (missing.length > 30) {
-    console.log(`  ... and ${missing.length - 30} more`);
+    console.log(`  … and ${missing.length - 30} more`);
   }
   if (missing.length > 0) {
     fail(`missing used translation keys for locale ${locale}`);

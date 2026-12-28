@@ -175,7 +175,7 @@ const fixturesPath = join(schemasRoot, "openapi", "fixtures", "errors.ts");
 if (statSync(fixturesPath).isFile()) {
   const fixtures = readFileSync(fixturesPath, "utf8");
   if (!fixtures.includes("error:")) {
-    violations.push("fixtures/errors.ts: examples must use nested { error: { ... } } envelope");
+    violations.push("fixtures/errors.ts: examples must use nested { error: { … } } envelope");
   }
 }
 

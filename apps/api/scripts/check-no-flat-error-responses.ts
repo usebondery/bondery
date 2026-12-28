@@ -28,7 +28,7 @@ const FLAT_PATTERNS: Array<{ name: string; regex: RegExp }> = [
     regex: /\.send\(\{\s*error:\s*["'`]/u,
   },
   {
-    name: "Response.json({ code: ... })",
+    name: "Response.json({ code: … })",
     regex: /Response\.json\(\s*\{\s*code:\s*["']/u,
   },
 ];

@@ -1,5 +1,5 @@
 {
-  "AddressSearchPlaceholder": "Ieškoti pagal vardą ar adresą...",
+  "AddressSearchPlaceholder": "Ieškoti pagal vardą ar adresą…",
   "Back": "Atgal",
   "Empty": "Dar nėra kontaktų su koordinatėmis. Pridėk adresą ar vietą, kad pradėtum.",
   "MyLocation": "Mano vieta",
@@ -19,7 +19,7 @@
   "PinColumnType": "Tipas",
   "RefreshingPins": "Atnaujinami žemėlapio žymekliai",
   "SearchLabel": "Ieškoti vietos",
-  "SearchPlaceholder": "Ieškoti vietos...",
+  "SearchPlaceholder": "Ieškoti vietos…",
   "Subtitle": "Matai, kur kontaktai yra žemėlapyje.",
   "Title": "Žemėlapis",
   "ViewAddresses": "Adresai",

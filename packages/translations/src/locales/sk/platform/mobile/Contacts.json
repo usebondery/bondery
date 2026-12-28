@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Odobrať zo skupiny",
   "RemoveFromGroupConfirmTitle": "Odobrať {count} zo skupiny?",
   "RemoveFromGroupFailed": "Kontakty sa nepodarilo odobrať zo skupiny. Skúste to znova.",
-  "SearchPlaceholder": "Hľadať podľa mena...",
+  "SearchPlaceholder": "Hľadať podľa mena…",
   "SelectAll": "Vybrať vše",
   "SelectAllCount": "Vybrať vše ({count})",
   "SelectedCount": "Vybráno: {count}",

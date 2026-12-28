@@ -9,7 +9,7 @@
     "LinkedInInput": "LinkedIn",
     "LinkedInPlaceholder": "linkedin.com/in/username ή μόνο το όνομα χρήστη",
     "LoadingDescription": "Περίμενε όσο δημιουργούμε τη νέα επαφή",
-    "LoadingTitle": "Δημιουργία επαφής...",
+    "LoadingTitle": "Δημιουργία επαφής…",
     "NameRequired": "Πρόσθεσε ένα όνομα",
     "NameTooLong": "Το όνομα πρέπει να έχει το πολύ {max} χαρακτήρες",
     "SuccessDescription": "Η επαφή δημιουργήθηκε",
@@ -20,7 +20,7 @@
   "DeleteContact": {
     "ErrorDescription": "Δεν διαγράφηκε η επαφή. Δοκίμασε ξανά.",
     "LoadingDescription": "Περίμενε όσο διαγράφουμε αυτή την επαφή",
-    "LoadingTitle": "Διαγραφή επαφής...",
+    "LoadingTitle": "Διαγραφή επαφής…",
     "Message": "Θέλεις σίγουρα να διαγραφεί {name}; Τα δεδομένα, οι αναφορές και οι σχετικές πληροφορίες αυτού του ατόμου θα διαγραφούν. Η ενέργεια δεν αναιρείται.",
     "SuccessDescription": "Η επαφή διαγράφηκε",
     "Title": "Να διαγραφεί {name};"
@@ -28,7 +28,7 @@
   "DeleteContacts": {
     "ErrorDescription": "Δεν διαγράφηκαν οι επαφές. Δοκίμασε ξανά.",
     "LoadingDescription": "Περίμενε όσο διαγράφουμε τις επιλεγμένες επαφές",
-    "LoadingTitle": "Διαγραφή επαφών...",
+    "LoadingTitle": "Διαγραφή επαφών…",
     "Message_one": "Θέλεις σίγουρα να διαγράψεις {count} επιλεγμένη επαφή; Η ενέργεια δεν αναιρείται.",
     "Message_other": "Θέλεις σίγουρα να διαγράψεις {count} επιλεγμένες επαφές; Η ενέργεια δεν αναιρείται.",
     "MessageAllMatching": "Θέλεις σίγουρα να διαγράψεις όλες τις επαφές που ταιριάζουν; Η ενέργεια δεν αναιρείται.",
@@ -45,7 +45,7 @@
   "NoContactsFound": "Δεν έχεις προσθέσει ακόμα επαφές.",
   "NoContactsMatchSearch": "Δεν βρέθηκε τέτοια επαφή.",
   "ResetFilters": "Επαναφορά",
-  "SearchPlaceholder": "Αναζήτηση με όνομα...",
+  "SearchPlaceholder": "Αναζήτηση με όνομα…",
   "TagFilterLabel": "Ετικέτες",
   "TagFilterNoResults": "Δεν βρέθηκαν ετικέτες",
   "TagFilterPlaceholder": "Φιλτράρισμα με ετικέτα",

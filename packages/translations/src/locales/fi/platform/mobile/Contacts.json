@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Poista ryhmästä",
   "RemoveFromGroupConfirmTitle": "Poistetaanko {count} ryhmästä?",
   "RemoveFromGroupFailed": "Yhteystietoja ei voitu poistaa ryhmästä. Yritä uudelleen.",
-  "SearchPlaceholder": "Hae nimen perusteella...",
+  "SearchPlaceholder": "Hae nimen perusteella…",
   "SelectAll": "Valitse kaikki",
   "SelectAllCount": "Valitse kaikki ({count})",
   "SelectedCount": "{count} valittu",

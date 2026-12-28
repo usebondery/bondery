@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Noņemt no grupas",
   "RemoveFromGroupConfirmTitle": "Vai noņemt {count} no grupas?",
   "RemoveFromGroupFailed": "Nevarēja noņemt kontaktus no grupas. Mēģināt vēlreiz.",
-  "SearchPlaceholder": "Meklēt pēc vārda...",
+  "SearchPlaceholder": "Meklēt pēc vārda…",
   "SelectAll": "Atlasīt visu",
   "SelectAllCount": "Atlasīt visu ({count})",
   "SelectedCount": "{count} atlasīts",

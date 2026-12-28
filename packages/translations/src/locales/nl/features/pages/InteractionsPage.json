@@ -6,7 +6,7 @@
   "ActivityUpdated": "Interactie bijgewerkt",
   "ActivityUpdateFailed": "Kan interactie niet bijwerken",
   "AddActivity": "Interactie registreren",
-  "AddParticipantsPlaceholder": "Deelnemers toevoegen...",
+  "AddParticipantsPlaceholder": "Deelnemers toevoegen…",
   "AlreadySelected": "al geselecteerd",
   "Attendees": "Deelnemers",
   "Cancel": "Annuleren",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Weet je zeker dat je deze interactie wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
   "DeleteConfirmTitle": "Interactie verwijderen?",
   "DeleteFailed": "Kan interactie niet verwijderen",
-  "DescriptionPlaceholder": "Relevante informatie over de interactie: waar jullie over spraken, belangrijke momenten, URL's naar fotoalbums...",
+  "DescriptionPlaceholder": "Relevante informatie over de interactie: waar jullie over spraken, belangrijke momenten, URL's naar fotoalbums…",
   "DuplicateAction": "Dupliceren",
   "DuplicateFailed": "Kan interactie niet dupliceren",
   "DuplicateInteraction": {
-    "LoadingDescription": "Interactie dupliceren..."
+    "LoadingDescription": "Interactie dupliceren…"
   },
   "EditAction": "Bewerken",
   "EndDateLabel": "Einddatum",

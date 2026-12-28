@@ -6,7 +6,7 @@
   "ActivityUpdated": "interakcija bola úspešne aktualizovaná",
   "ActivityUpdateFailed": "Ni bilo mogoče aktualizovat interakcijo",
   "AddActivity": "Pridat novou interakcijo",
-  "AddParticipantsPlaceholder": "Pridat účastníky...",
+  "AddParticipantsPlaceholder": "Pridat účastníky…",
   "AlreadySelected": "už vybráno",
   "Attendees": "Účastníci",
   "Cancel": "Zrušit",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Ali res želiš izbrisati to interakcijo? Tega dejanja ni mogoče razveljaviti.",
   "DeleteConfirmTitle": "Izbrisati interakcijo?",
   "DeleteFailed": "interakcijo ni bilo mogoče zmazat",
-  "DescriptionPlaceholder": "Doležité informácie, napríklad o čom ste hovorili, doležité momenty, URL na fotoalbumy...",
+  "DescriptionPlaceholder": "Doležité informácie, napríklad o čom ste hovorili, doležité momenty, URL na fotoalbumy…",
   "DuplicateAction": "Duplikovat",
   "DuplicateFailed": "interakcijo ni bilo mogoče podvojiti",
   "DuplicateInteraction": {
-    "LoadingDescription": "Podvajanje interakcije..."
+    "LoadingDescription": "Podvajanje interakcije…"
   },
   "EditAction": "Upravit",
   "EndDateLabel": "Koncové dátum",

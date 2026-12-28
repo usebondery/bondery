@@ -84,8 +84,8 @@ describe("boot reporter header", () => {
 
   it("prints start message", () => {
     const capture = createCapture();
-    reporter(true, capture).startMessage("Starting the API server...");
-    assert.equal(capture.output[0], "Starting the API server...\n");
+    reporter(true, capture).startMessage("Starting the API server…");
+    assert.equal(capture.output[0], "Starting the API server…\n");
   });
 
   it("writes a plain line when not interactive", () => {

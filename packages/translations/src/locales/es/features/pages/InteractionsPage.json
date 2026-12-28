@@ -6,7 +6,7 @@
   "ActivityUpdated": "Interacción actualizada correctamente",
   "ActivityUpdateFailed": "No se ha podido actualizar la interacción",
   "AddActivity": "Registrar interacción",
-  "AddParticipantsPlaceholder": "Añadir participantes...",
+  "AddParticipantsPlaceholder": "Añadir participantes…",
   "AlreadySelected": "ya seleccionado",
   "Attendees": "Asistentes",
   "Cancel": "Cancelar",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "¿Seguro que quieres eliminar esta interacción? Esta acción no se puede deshacer.",
   "DeleteConfirmTitle": "¿Eliminar interacción?",
   "DeleteFailed": "No se ha podido eliminar la interacción",
-  "DescriptionPlaceholder": "Cualquier información relevante sobre la interacción: de qué hablasteis, momentos importantes, enlaces a álbumes de fotos...",
+  "DescriptionPlaceholder": "Cualquier información relevante sobre la interacción: de qué hablasteis, momentos importantes, enlaces a álbumes de fotos…",
   "DuplicateAction": "Duplicar",
   "DuplicateFailed": "No se ha podido duplicar la interacción",
   "DuplicateInteraction": {
-    "LoadingDescription": "Duplicando interacción..."
+    "LoadingDescription": "Duplicando interacción…"
   },
   "EditAction": "Editar",
   "EndDateLabel": "Fecha de fin",

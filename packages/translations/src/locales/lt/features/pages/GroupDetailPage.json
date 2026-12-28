@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Tokio kontakto nerasta.",
   "RemoveContact": {
     "ErrorDescription": "Nepavyko pašalinti kontakto iš grupės. Bandyk dar kartą.",
-    "LoadingDescription": "Atnaujinami grupės nariai...",
+    "LoadingDescription": "Atnaujinami grupės nariai…",
     "LoadingTitle": "Šalinamas kontaktas",
     "SuccessDescription": "Kontaktas sėkmingai pašalintas iš grupės"
   },
   "RemoveContacts": {
     "ErrorDescription": "Nepavyko pašalinti kontaktų iš grupės. Bandyk dar kartą.",
-    "LoadingDescription": "Atnaujinami grupės nariai...",
+    "LoadingDescription": "Atnaujinami grupės nariai…",
     "LoadingTitle": "Šalinami kontaktai",
     "SuccessDescription": "{count} kontaktas (-ai) sėkmingai pašalinti iš grupės"
   },

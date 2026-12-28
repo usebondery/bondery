@@ -9,7 +9,7 @@
     "LinkedInInput": "LinkedIn",
     "LinkedInPlaceholder": "linkedin.com/in/username or just username",
     "LoadingDescription": "Please wait while we create the new contact",
-    "LoadingTitle": "Creating contact...",
+    "LoadingTitle": "Creating contact…",
     "NameRequired": "Please add a name",
     "NameTooLong": "Name must be {max} characters or less",
     "SuccessDescription": "Contact created successfully",
@@ -20,7 +20,7 @@
   "DeleteContact": {
     "ErrorDescription": "Failed to delete contact. Please try again.",
     "LoadingDescription": "Please wait while we delete this contact",
-    "LoadingTitle": "Deleting contact...",
+    "LoadingTitle": "Deleting contact…",
     "Message": "Are you sure you want to delete {name}? This person's data, mentions, and related information will be deleted. And this action cannot be restored.",
     "SuccessDescription": "Contact deleted successfully",
     "Title": "Delete {name}?"
@@ -28,7 +28,7 @@
   "DeleteContacts": {
     "ErrorDescription": "Failed to delete contacts. Please try again.",
     "LoadingDescription": "Please wait while we delete selected contacts",
-    "LoadingTitle": "Deleting contacts...",
+    "LoadingTitle": "Deleting contacts…",
     "Message_one": "Are you sure you want to delete {count} selected contact? This action cannot be undone.",
     "Message_other": "Are you sure you want to delete {count} selected contacts? This action cannot be undone.",
     "MessageAllMatching": "Are you sure you want to delete all matching contacts? This action cannot be undone.",
@@ -45,7 +45,7 @@
   "NoContactsFound": "You haven't added any contacts yet.",
   "NoContactsMatchSearch": "No such contact found.",
   "ResetFilters": "Reset",
-  "SearchPlaceholder": "Search by name...",
+  "SearchPlaceholder": "Search by name…",
   "TagFilterLabel": "Tags",
   "TagFilterNoResults": "No tags found",
   "TagFilterPlaceholder": "Filter by tag",

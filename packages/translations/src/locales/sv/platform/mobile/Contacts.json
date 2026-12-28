@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Ta bort från grupp",
   "RemoveFromGroupConfirmTitle": "Ta bort {count} från grupp?",
   "RemoveFromGroupFailed": "Kunde inte ta bort kontakter från gruppen. Försök igen.",
-  "SearchPlaceholder": "Sök på namn...",
+  "SearchPlaceholder": "Sök på namn…",
   "SelectAll": "Markera alla",
   "SelectAllCount": "Markera alla ({count})",
   "SelectedCount": "{count} markerade",

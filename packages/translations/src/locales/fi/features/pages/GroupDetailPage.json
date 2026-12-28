@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Vastaavaa yhteystietoa ei löydy.",
   "RemoveContact": {
     "ErrorDescription": "Yhteystiedon poisto ryhmästä epäonnistui. Yritä uudelleen.",
-    "LoadingDescription": "Päivitetään ryhmän jäseniä...",
+    "LoadingDescription": "Päivitetään ryhmän jäseniä…",
     "LoadingTitle": "Poistetaan yhteystietoa",
     "SuccessDescription": "Yhteystieto poistettiin ryhmästä"
   },
   "RemoveContacts": {
     "ErrorDescription": "Yhteystietojen poisto ryhmästä epäonnistui. Yritä uudelleen.",
-    "LoadingDescription": "Päivitetään ryhmän jäseniä...",
+    "LoadingDescription": "Päivitetään ryhmän jäseniä…",
     "LoadingTitle": "Poistetaan yhteystietoja",
     "SuccessDescription": "{count} yhteystietoa poistettiin ryhmästä"
   },

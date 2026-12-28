@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Tāds kontakts nav atrasts.",
   "RemoveContact": {
     "ErrorDescription": "Nevarēja noņemt kontaktu no grupas. Mēģini vēlreiz.",
-    "LoadingDescription": "Notiek grupas dalībnieku atjaunināšana...",
+    "LoadingDescription": "Notiek grupas dalībnieku atjaunināšana…",
     "LoadingTitle": "Kontakta noņemšana",
     "SuccessDescription": "Kontakts veiksmīgi noņemta no grupas"
   },
   "RemoveContacts": {
     "ErrorDescription": "Nevarēja noņemt kontaktus no grupas. Mēģini vēlreiz.",
-    "LoadingDescription": "Notiek grupas dalībnieku atjaunināšana...",
+    "LoadingDescription": "Notiek grupas dalībnieku atjaunināšana…",
     "LoadingTitle": "Kontaktu noņemšana",
     "SuccessDescription": "{count} kontakts(-as) veiksmīgi noņemtas no grupas"
   },

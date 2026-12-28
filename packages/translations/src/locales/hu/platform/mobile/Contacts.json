@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Eltávolítás a csoportból",
   "RemoveFromGroupConfirmTitle": "Eltávolítod a(z) {count} kapcsolatot a csoportból?",
   "RemoveFromGroupFailed": "Nem sikerült eltávolítani a kapcsolatokat a csoportból. Próbáld újra.",
-  "SearchPlaceholder": "Keresés név szerint...",
+  "SearchPlaceholder": "Keresés név szerint…",
   "SelectAll": "Összes kijelölése",
   "SelectAllCount": "Összes kijelölése ({count})",
   "SelectedCount": "{count} kijelölve",

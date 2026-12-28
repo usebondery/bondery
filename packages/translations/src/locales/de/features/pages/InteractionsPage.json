@@ -6,7 +6,7 @@
   "ActivityUpdated": "Interaktion erfolgreich aktualisiert",
   "ActivityUpdateFailed": "Interaktion konnte nicht aktualisiert werden",
   "AddActivity": "Interaktion erfassen",
-  "AddParticipantsPlaceholder": "Teilnehmer hinzufügen...",
+  "AddParticipantsPlaceholder": "Teilnehmer hinzufügen…",
   "AlreadySelected": "bereits ausgewählt",
   "Attendees": "Teilnehmer",
   "Cancel": "Abbrechen",
@@ -25,11 +25,11 @@
   "DeleteConfirmMessage": "Möchtest du diese Interaktion wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
   "DeleteConfirmTitle": "Interaktion löschen?",
   "DeleteFailed": "Interaktion konnte nicht gelöscht werden",
-  "DescriptionPlaceholder": "Relevante Informationen zur Interaktion – z. B. worüber ihr gesprochen habt, wichtige Momente, Links zu Fotoalben...",
+  "DescriptionPlaceholder": "Relevante Informationen zur Interaktion – z. B. worüber ihr gesprochen habt, wichtige Momente, Links zu Fotoalben…",
   "DuplicateAction": "Duplizieren",
   "DuplicateFailed": "Interaktion konnte nicht dupliziert werden",
   "DuplicateInteraction": {
-    "LoadingDescription": "Interaktion wird dupliziert..."
+    "LoadingDescription": "Interaktion wird dupliziert…"
   },
   "EditAction": "Bearbeiten",
   "EndDateLabel": "Enddatum",

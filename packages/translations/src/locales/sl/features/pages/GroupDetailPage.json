@@ -9,13 +9,13 @@
   "NoContactsMatchSearch": "Žiadny takový stik nenájdený.",
   "RemoveContact": {
     "ErrorDescription": "Stik ni bilo mogoče odstraniti zo skupiny. Poskusi to znova.",
-    "LoadingDescription": "Posodabljanje členov skupiny...",
+    "LoadingDescription": "Posodabljanje členov skupiny…",
     "LoadingTitle": "Odstranjevanje stiku",
     "SuccessDescription": "Stik bol úspešne odebrán zo skupiny"
   },
   "RemoveContacts": {
     "ErrorDescription": "Stiki ni bilo mogoče odstraniti zo skupiny. Poskusi to znova.",
-    "LoadingDescription": "Posodabljanje členov skupiny...",
+    "LoadingDescription": "Posodabljanje členov skupiny…",
     "LoadingTitle": "Odstranjevanje stikov",
     "SuccessDescription": "{count} stik(ú) bolo úspešne odebráno zo skupiny"
   },

@@ -1,5 +1,5 @@
 {
-  "AddressSearchPlaceholder": "Hae nimen tai osoitteen perusteella...",
+  "AddressSearchPlaceholder": "Hae nimen tai osoitteen perusteella…",
   "Back": "Takaisin",
   "Empty": "Ei vielä yhteystietoja, joilla on koordinaatit. Lisää osoite tai sijainti aloittaaksesi.",
   "MyLocation": "Oma sijainti",
@@ -19,7 +19,7 @@
   "PinColumnType": "Tyyppi",
   "RefreshingPins": "Päivitetään karttanappeja",
   "SearchLabel": "Hae paikkaa",
-  "SearchPlaceholder": "Hae paikkaa...",
+  "SearchPlaceholder": "Hae paikkaa…",
   "Subtitle": "Näe missä yhteystietosi ovat kartalla.",
   "Title": "Kartta",
   "ViewAddresses": "Osoitteet",

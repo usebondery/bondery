@@ -36,7 +36,7 @@
   "RemoveFromGroup": "Quitar do grupo",
   "RemoveFromGroupConfirmTitle": "Quitar {count} do grupo?",
   "RemoveFromGroupFailed": "No foi possível quitar cuentactos do grupo. Intenta de nuevo.",
-  "SearchPlaceholder": "Buscar por nome...",
+  "SearchPlaceholder": "Buscar por nome…",
   "SelectAll": "Seleccionar todos",
   "SelectAllCount": "Seleccionar todos ({count})",
   "SelectedCount": "{count} seleccionados",

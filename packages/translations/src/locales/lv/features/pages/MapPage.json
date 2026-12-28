@@ -1,5 +1,5 @@
 {
-  "AddressSearchPlaceholder": "Meklēt pēc vārda vai adreses...",
+  "AddressSearchPlaceholder": "Meklēt pēc vārda vai adreses…",
   "Back": "Atpakaļ",
   "Empty": "Pagaidām nav kontaktu ar koordinātēm. Lai sāktu, pievieno adresi vai atrašanās vietu.",
   "MyLocation": "Mana atrašanās vieta",
@@ -19,7 +19,7 @@
   "PinColumnType": "Tips",
   "RefreshingPins": "Kartes spraudīšu atsvaidzināšana",
   "SearchLabel": "Meklēt vietu",
-  "SearchPlaceholder": "Meklēt vietu...",
+  "SearchPlaceholder": "Meklēt vietu…",
   "Subtitle": "Skatīt, kur kartē atrodas tavs kontaktus.",
   "Title": "Karte",
   "ViewAddresses": "Adreses",

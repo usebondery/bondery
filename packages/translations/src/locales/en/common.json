@@ -241,18 +241,18 @@
     "unknown": "Something went wrong."
   },
   "feedback": {
-    "adding": "Adding...",
+    "adding": "Adding…",
     "closeToast": "Close notification",
-    "creating": "Creating...",
-    "deleting": "Deleting...",
-    "duplicating": "Duplicating...",
+    "creating": "Creating…",
+    "deleting": "Deleting…",
+    "duplicating": "Duplicating…",
     "errorTitle": "Error",
     "mobileRuntimeError": "Mobile app runtime error",
     "noResults": "No results",
-    "removing": "Removing...",
+    "removing": "Removing…",
     "savedTitle": "Saved",
-    "saving": "Saving...",
-    "sending": "Sending...",
+    "saving": "Saving…",
+    "sending": "Sending…",
     "successTitle": "Success",
     "unknownError": "Unknown error"
   }
