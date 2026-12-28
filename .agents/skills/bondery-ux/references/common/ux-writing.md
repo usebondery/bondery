@@ -63,6 +63,20 @@ Align with [destructive-actions.md](./destructive-actions.md):
 
 ---
 
+## Ellipsis
+
+Use `…` (U+2026), never three ASCII full stops (`...`). Biome plugins `no-three-dot-ellipsis` and `no-three-dot-ellipsis-json` reject the ASCII form.
+
+| Use                                         | Example       |
+| ------------------------------------------- | ------------- |
+| Work still running                          | "Saving…"     |
+| Action that needs more input before it runs | "Merge with…" |
+| Search placeholder                          | "Search…"     |
+
+Do not add an ellipsis only because the action asks for confirmation. The button stays "Delete".
+
+---
+
 ## What to avoid
 
 - Technical jargon in user-facing copy (HTTP status, table names).

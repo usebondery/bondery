@@ -1,0 +1,36 @@
+// Rejects three ASCII full stops (`...`) used as an ellipsis in product text.
+//
+// User-facing copy uses the ellipsis character `…` (U+2026). The spread
+// operator, import paths, glob filters such as `"--filter=...[origin/main]"`,
+// Next.js catch-all segments (`[...slug]`), and regular expressions are not
+// ellipses. Test files and repo `scripts/` are out of scope.
+
+language js
+
+or {
+  JsStringLiteralExpression(),
+  JsTemplateChunkElement(),
+  JsxText(),
+  JsxString()
+} as $s where {
+  $s <: r"(?s).*\.\.\..*",
+  $s <: not r"(?s).*\[\.\.\..*",
+  $s <: not r"(?s).*\.\.\.\[.*",
+  $s <: not r"(?s).*\.\.\.\..*",
+  $s <: not r"(?s).*\.\.\.[A-Za-z_$].*",
+  $filename <: not r".*\.test\.(?:ts|tsx|mts|cts|js|jsx|mjs)",
+  $filename <: not r".*\.spec\.(?:ts|tsx|mts|js|mjs)",
+  $filename <: not r"(?:.*\W)?(?:e2e|test|tests)\W.*",
+  $filename <: not r"(?:.*\W)?scripts\W.*",
+  not $s <: within or {
+    `import $_ from $_`,
+    `import $_`,
+    `export $_ from $_`,
+    `export { $names } from $_`,
+    `export type { $names } from $_`,
+    `export * from $_`,
+    `import($_)`
+  },
+  not $s <: within JsRegexLiteralExpression(),
+  register_diagnostic(span=$s, message="Replace `...` with `…` (U+2026) in this string. Do not write three ASCII full stops for an ellipsis.", severity="error")
+}

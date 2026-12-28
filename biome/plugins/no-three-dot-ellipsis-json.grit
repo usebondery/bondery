@@ -1,0 +1,20 @@
+// Rejects three ASCII full stops (`...`) in translation catalog string values.
+//
+// User-facing copy uses the ellipsis character `…` (U+2026). Three full stops
+// mix with that character across locales and count as three characters, which
+// breaks truncation and wrapping. Replace `...` with `…`. Do not change the
+// space before it: some locales need that space.
+//
+// Limited to `packages/translations/src/locales`. Keys, four-or-more dots,
+// and two dots are not this rule.
+
+language json
+
+JsonStringValue() as $s where {
+  $filename <: r"(?:.*\W)?packages\Wtranslations\Wsrc\Wlocales\W.*",
+  $s <: r"(?s).*\.\.\..*",
+  $s <: not r"(?s).*\[\.\.\..*",
+  $s <: not r"(?s).*\.\.\.\[.*",
+  $s <: not r"(?s).*\.\.\.\..*",
+  register_diagnostic(span=$s, message="Replace `...` with `…` (U+2026) in this catalog value. Do not write three ASCII full stops.", severity="error")
+}

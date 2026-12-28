@@ -1078,7 +1078,9 @@
     "./biome/plugins/use-shared-checkbox.grit",
     "./biome/plugins/use-link-component.grit",
     "./biome/plugins/no-feature-env-read.grit",
-    "./biome/plugins/use-package-hash-imports.grit"
+    "./biome/plugins/use-package-hash-imports.grit",
+    "./biome/plugins/no-three-dot-ellipsis.grit",
+    "./biome/plugins/no-three-dot-ellipsis-json.grit"
   ],
   "tailwind": {
     "attributes": ["class", "className"],
