@@ -1669,7 +1669,7 @@
     "check:types": "tsc --noEmit",
     "compile": "node ../../scripts/pkg/build-package.mjs @bondery/schemas -- tsc -- scripts/copy-locale-json.mjs",
     "prepare": "pnpm run build",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
   },
   "type": "module",
   "types": "./src/index.ts",
