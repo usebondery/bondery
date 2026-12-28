@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Group, Stack, Text } from "@mantine/core";
+import { Box, Button, Group, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import type { ReactElement } from "react";
 
@@ -38,7 +38,7 @@ function NotificationMessage({
   return (
     <Group align="center" gap="sm" justify="space-between" wrap="nowrap">
       <Stack flex={1} gap={2} miw={0}>
-        <Text fw={500} lh={1.45} size="sm">
+        <Text c="bright" fw={500} lh={1.45} size="sm">
           {title}
         </Text>
         {description ? (
@@ -47,17 +47,23 @@ function NotificationMessage({
           </Text>
         ) : null}
       </Stack>
-      <Button
+      <Box
+        display="flex"
         flex="none"
-        onClick={() => {
-          action.onClick();
-          notifications.hide(id);
-        }}
-        size="compact-sm"
-        variant="default"
+        mih={{ base: "2.75rem", sm: "auto" }}
+        style={{ alignItems: "center" }}
       >
-        {action.label}
-      </Button>
+        <Button
+          onClick={() => {
+            action.onClick();
+            notifications.hide(id);
+          }}
+          size="compact-sm"
+          variant="default"
+        >
+          {action.label}
+        </Button>
+      </Box>
     </Group>
   );
 }
