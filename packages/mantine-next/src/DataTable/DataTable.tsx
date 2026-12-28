@@ -21,12 +21,12 @@ import {
 } from "@mantine/core";
 import { IconChecks } from "@tabler/icons-react";
 import { type ReactElement, useRef, useState } from "react";
-import { BulkActionBar } from "#DataTable/BulkActionBar.js";
 import { ColumnVisibilityMenu } from "#DataTable/ColumnVisibilityMenu.js";
 import { DataTableRow } from "#DataTable/DataTableRow.js";
 import { SearchInput } from "#DataTable/SearchInput.js";
 import { SortMenu } from "#DataTable/SortMenu.js";
 import type { DataTableProps } from "#DataTable/types.js";
+import { PhoneActionBar } from "#PhoneActionBar/PhoneActionBar.js";
 
 /**
  * Generic data table component with search, sort, column visibility,
@@ -425,12 +425,14 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Box>
 
       {showSelection && selectedIds && bulkActions && hasBulkActions ? (
-        <BulkActionBar
+        <PhoneActionBar
           actions={bulkActions}
+          label={resolveValue()}
           moreActionsLabel={labels.moreActionsAriaLabel ?? "More actions"}
           onAction={(action) => action.onClick(selectedIds)}
+          opened={effectiveSelectedCount > 0}
           selectedCount={effectiveSelectedCount}
-          selectedLabel={resolveValue()}
+          sheetIcon={<IconChecks size={24} />}
         />
       ) : null}
     </>

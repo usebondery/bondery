@@ -7,6 +7,9 @@ import { Paper, Stack } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import {
   IconBrandLinkedin,
+  IconCopy,
+  IconEdit,
+  IconTrash,
   IconUserPlus,
   IconUsersGroup,
   IconUsersMinus,
@@ -26,7 +29,9 @@ import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
 import { usePatchDocumentTitle } from "@/lib/documentTitle";
 import {
   useCommonTranslations,
+  useContactsTableTranslations,
   useGroupDetailPageTranslations,
+  useGroupsPageTranslations,
   usePeoplePageTranslations,
 } from "@/lib/i18n/generated/hooks";
 import { useContactsTableCopy } from "@/lib/i18n/useContactsTableCopy";
@@ -51,6 +56,8 @@ interface GroupClientProps {
 
 export function GroupClient({ groupId }: GroupClientProps) {
   const tGroupDetail = useGroupDetailPageTranslations();
+  const tGroups = useGroupsPageTranslations();
+  const tContactsTable = useContactsTableTranslations();
   const tPeople = usePeoplePageTranslations();
   const tCommon = useCommonTranslations();
   const { columnDefinitions } = useContactsTableCopy();
@@ -234,6 +241,44 @@ export function GroupClient({ groupId }: GroupClientProps) {
             }
           }}
           icon={IconUsersGroup}
+          itemActions={{
+            actions: [
+              {
+                desktopMenu: false,
+                icon: IconUserPlus,
+                key: "addPeople",
+                label: tGroupDetail("AddPeopleToGroup"),
+                onClick: handleAddContacts,
+                phonePlacement: "bar",
+              },
+              {
+                desktopMenu: false,
+                icon: IconEdit,
+                key: "edit",
+                label: tGroups("Edit"),
+                onClick: () => handleEditGroup(groupCardData),
+                phonePlacement: "bar",
+              },
+              {
+                desktopMenu: false,
+                icon: IconCopy,
+                key: "duplicate",
+                label: tGroups("Duplicate"),
+                onClick: () => detachPromise(handleDuplicateGroup(groupCardData)),
+                phonePlacement: "bar",
+              },
+              {
+                color: "red",
+                desktopMenu: false,
+                icon: IconTrash,
+                key: "delete",
+                label: tCommon("actions.delete"),
+                onClick: () => handleDeleteGroup(groupId),
+              },
+            ],
+            menuLabel: tContactsTable("MoreActions"),
+            title: groupLabel,
+          }}
           primaryAction={{
             icon: IconUserPlus,
             label: tGroupDetail("AddPeopleToGroup"),
@@ -245,6 +290,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
         <GroupCard
           group={groupCardData}
           interactive={false}
+          menuVisibleFrom="sm"
           onAddPeople={handleAddContacts}
           onClick={() => {
             // no-op: this card is already on the group detail page

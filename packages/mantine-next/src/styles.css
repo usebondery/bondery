@@ -1,6 +1,6 @@
 @import "./brand-tokens.css";
 @import "./code-highlight.css";
-@import "./DataTable/bulkActionBar.css";
+@import "./PhoneActionBar/phoneActionBar.css";
 @import "./inputWrapper.css";
 @import "./InputWithButtons/inputWithButtons.css";
 @import "./Modal/modalSheet.css";

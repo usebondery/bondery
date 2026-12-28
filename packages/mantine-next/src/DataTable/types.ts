@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { PhoneAction } from "#PhoneActionBar/PhoneActionBar.js";
 
 /**
  * Configuration for a data table column.
@@ -57,29 +58,10 @@ export interface RowAction<TRow> {
 /**
  * Configuration for a bulk action button.
  */
-export interface BulkAction {
-  /** Color for the button */
-  color?: string;
-  /** Whether the action is disabled */
-  disabled?: boolean;
-  /** Tooltip shown when action is disabled */
-  disabledTooltip?: string;
-  /** Icon shown in the button */
-  icon?: ReactNode;
-  /** Unique key identifying this action */
-  key: string;
-  /** Display label for the action button */
-  label: string;
-  /** Whether the action is loading */
-  loading?: boolean;
+export interface BulkAction extends PhoneAction {
   /** Callback when action is triggered with selected row IDs */
   onClick: (selectedIds: Set<string>) => void;
-  /**
-   * Phone only. `bar` (default) shows the icon in the floating bar, `menu` puts the action behind
-   * the three-dot button. The bar has room for three actions.
-   */
-  phonePlacement?: "bar" | "menu";
-  /** Button variant */
+  /** Button variant on desktop */
   variant?: "filled" | "light" | "outline" | "subtle" | "default";
 }
 

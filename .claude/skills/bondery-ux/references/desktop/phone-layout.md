@@ -17,11 +17,15 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
    | `primaryAction`, `secondaryAction` | Create or add records on this page           | Labelled buttons     | Floating icon buttons, bottom end |
    | same, `phonePlacement: "header"`   | An action used now and then, such as Refresh | Labelled button      | Icon button in the title row      |
    | `controls`                         | View switch, time window                     | Beside the title     | Full-width row below the title    |
-   | `menu`                             | Actions on the item that the page shows      | Kebab, title row end | The same                          |
+   | `itemActions`                      | Actions on the item that the page shows      | Kebab, title row end | Floating bar, bottom center       |
 
-3. **Floating actions create or add records on the current page.** Two at most. They never navigate between app sections and never open a speed dial. Chat, Map and Graph have none. Import contacts is the one exception to the navigation rule, because it opens the import settings. Do not build a floating button by hand: `PageHeader` also handles the safe area, the space below the content, and the bulk selection.
+3. **Floating actions create or add records on the current page.** Two at most. They never navigate between app sections and never open a speed dial. Chat, Map and Graph have none. Import contacts is the one exception to the navigation rule, because it opens the import settings. Do not build a floating button or bar by hand: `PageHeader` also handles the safe area, the space below the content, and the bulk selection.
 
-4. **Item menus are a kebab, never a filled "Actions" button.** Use `DotsMenuButton` with `size="xl"` and the old label as `aria-label`, on every width. Primary color is for the main action of the page.
+4. **A page about one item (person, Myself, group) has `itemActions`.** Desktop shows a kebab, never a filled "Actions" button. A phone has no kebab at the top of the page. It shows a floating bar with the three most useful actions as icons, then a three-dot button. The button opens a sheet with every action, as in rule 13.
+   - Set `phonePlacement: "bar"` on the three actions a user needs most. Delete stays in the sheet.
+   - The bar replaces the floating buttons of rule 3, so list the `primaryAction` of the page there too.
+   - Set `desktopMenu: false` on an action that desktop already shows elsewhere on the page.
+   - Set `phoneBar: false` when the page has its own bar at the bottom. Chat does this for its composer. Then the same actions must be reachable elsewhere on a phone.
 
 5. **Toolbar buttons show only their icon on a phone.** Use `ToolbarMenuButton` (Filter, Sort, Visible columns). Its `icon` is required and its label becomes the accessible name. Do not hide the label by hand.
 
@@ -39,7 +43,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 12. **Map controls sit at the bottom end** on every width, my location above plus and minus. View switch and search span the top on a phone. On desktop they are a 320px panel at the top end.
 
-13. **Selected rows get a floating bar.** `DataTable` renders it: the count, at most three main actions as icons, then a three-dot button. The button opens a sheet that lists every action with its label: first the ones that are not in the bar, then the ones that are. Set `phonePlacement: "menu"` on an action that belongs only in the sheet. A disabled action shows its reason in the sheet, because a phone has no tooltip. The bar replaces the floating page actions while rows are selected.
+13. **Selected rows get a floating bar.** `DataTable` renders it: the count, at most three main actions as icons, then a three-dot button. The button opens a sheet that lists every action with its label: first the ones that are not in the bar, then the ones that are. Set `phonePlacement: "menu"` on an action that belongs only in the sheet. A disabled action shows its reason in the sheet, because a phone has no tooltip. The bar replaces the floating page actions and the item bar while rows are selected. Both bars are `PhoneActionBar`.
 
 14. **A phone style must not wait for JavaScript.** The server does not know the screen width. A `useMediaQuery` branch paints the desktop style first, then jumps or slides. Put position, size and transform in a CSS media query.
 

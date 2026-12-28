@@ -163,6 +163,11 @@ export {
   personChipBadgeStyles,
   personChipSizes,
 } from "#PersonChip/index.js";
+export {
+  type PhoneAction,
+  PhoneActionBar,
+  type PhoneActionBarProps,
+} from "#PhoneActionBar/index.js";
 export { PhotoAvatar, type PhotoAvatarProps } from "#PhotoAvatar/index.js";
 export {
   type PlatformTabItem,

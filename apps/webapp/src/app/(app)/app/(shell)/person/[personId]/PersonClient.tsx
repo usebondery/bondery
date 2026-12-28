@@ -15,6 +15,7 @@ import { usePatchDocumentTitle } from "@/lib/documentTitle";
 import {
   useAddPeopleToGroupSelectionModalTranslations,
   useCommonTranslations,
+  useContactActionMenuTranslations,
   useContactAddressTranslations,
   useContactImportantDatesTranslations,
   useContactInfoTranslations,
@@ -46,7 +47,6 @@ import {
 } from "@/lib/query/hooks/useContacts";
 import { useContactMergeRecommendation } from "@/lib/query/hooks/useMergeRecommendations";
 import { PERSON_SELECTABLE_CONTACTS } from "@/lib/query/personPageQueryParams";
-import { ContactActionMenu } from "./components/chrome/ContactActionMenu";
 import { PersonDetailTabs } from "./components/chrome/PersonDetailTabs";
 import { ContactIdentitySection } from "./components/info/ContactIdentitySection";
 import { RecommendationsSection } from "./components/linkedin/RecommendationsSection";
@@ -55,6 +55,7 @@ import { createMentionSuggestion } from "./editor/mentionSuggestion";
 import { createSlashCommandSuggestion } from "./editor/slashCommandSuggestion";
 import { usePersonContactFormState } from "./hooks/usePersonContactFormState";
 import { usePersonContactHandlers } from "./hooks/usePersonContactHandlers";
+import { usePersonItemActions } from "./hooks/usePersonItemActions";
 import { usePersonModalActions } from "./hooks/usePersonModalActions";
 import { usePersonNotesEditor } from "./hooks/usePersonNotesEditor";
 import { usePersonTabNavigation } from "./hooks/usePersonTabNavigation";
@@ -69,6 +70,7 @@ interface PersonClientProps {
 export function PersonClient({ personId, initialTab, myselfMode = false }: PersonClientProps) {
   const router = useRouter();
   const tCommon = useCommonTranslations();
+  const tActions = useContactActionMenuTranslations();
   const tEnrich = useEnrichFromLinkedInTranslations();
   const tImportantDates = useContactImportantDatesTranslations();
   const tPersonPage = useSingleContactPageTranslations();
@@ -205,6 +207,15 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
     selectableContacts,
   });
 
+  const itemActions = usePersonItemActions({
+    contact,
+    myselfMode,
+    onDelete: openDeleteModal,
+    onEditGroups: openAddToGroupsModal,
+    onMergeWith: openMergeWithModalForCurrentPerson,
+    onShare: openShareModal,
+  });
+
   useProvideCommandContext({
     logInteraction: {
       contacts: contact
@@ -245,16 +256,11 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
           helpDoc={myselfMode ? "concepts.myself" : undefined}
           helpLabel={myselfMode ? tPersonPage("MyselfPageDescription") : undefined}
           icon={myselfMode ? IconUserCircle : IconUser}
-          menu={
-            <ContactActionMenu
-              contact={contact}
-              myselfMode={myselfMode}
-              onDelete={openDeleteModal}
-              onMergeWith={openMergeWithModalForCurrentPerson}
-              onShare={openShareModal}
-              personId={personId}
-            />
-          }
+          itemActions={{
+            actions: itemActions,
+            menuLabel: tActions("ActionsButton"),
+            title: formatContactName(contact),
+          }}
           title={myselfMode ? tPersonPage("MyselfPageTitle") : tPersonPage("DetailsPageTitle")}
         />
 

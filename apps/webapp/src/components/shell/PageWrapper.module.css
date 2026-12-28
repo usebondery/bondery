@@ -1,3 +1,8 @@
+/* Block padding lives here, because an inline style from a `py` prop would win over the phone rule. */
+.root {
+  padding-block: var(--mantine-spacing-xl);
+}
+
 /* Keep the last row clear of the floating page actions and of the bulk action bar (56px, 16px gap on each side). */
 @media (max-width: 47.99em) {
   .root:has([data-page-floating-actions], [data-table-selection]) {

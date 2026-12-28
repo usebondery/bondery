@@ -14,6 +14,7 @@ import {
   PageHeaderActionButton,
   PageHeaderActionIcon,
 } from "./PageHeaderAction";
+import { PageItemActionBar, type PageItemActions, PageItemMenu } from "./PageItemActions";
 
 const styles = {
   controls: classes["controls"] ?? "",
@@ -31,8 +32,11 @@ interface PageHeaderProps {
   helpDoc?: DocId;
   helpLabel?: string;
   icon: Icon;
-  /** Kebab menu for the item this page shows. Sits at the end of the title row. */
-  menu?: ReactNode;
+  /**
+   * Actions on the item this page shows. Desktop: a kebab at the end of the title row. Phone: a
+   * floating bar that replaces the floating page actions, so list the primary action here too.
+   */
+  itemActions?: PageItemActions;
   /** Main action. A phone shows it as a floating icon button. */
   primaryAction?: PageHeaderAction;
   /** Second action. A phone shows it beside the primary one. */
@@ -52,7 +56,7 @@ export function PageHeader({
   title,
   helpDoc,
   helpLabel,
-  menu,
+  itemActions,
   controls,
   primaryAction,
   secondaryAction,
@@ -63,12 +67,13 @@ export function PageHeader({
   const actions = [secondaryAction, primaryAction].filter((action) => action !== undefined);
   const headerActions = actions.filter((action) => action.phonePlacement === "header");
   const hasBack = Boolean(backOnClick ?? backHref);
-  const hasFloatingActions = actions.length > headerActions.length;
+  const hasItemBar = itemActions !== undefined && itemActions.phoneBar !== false;
+  const hasFloatingActions = !hasItemBar && actions.length > headerActions.length;
 
   return (
     <Flex
       align={{ base: "stretch", sm: "center" }}
-      data-page-floating-actions={hasFloatingActions || undefined}
+      data-page-floating-actions={hasItemBar || hasFloatingActions || undefined}
       direction={{ base: "column", sm: "row" }}
       gap="sm"
       mb={{ base: "md", sm: "xl" }}
@@ -103,12 +108,12 @@ export function PageHeader({
           {title}
         </Title>
         {helpLabel ? <HelpButton doc={helpDoc} label={helpLabel} /> : null}
-        {menu || headerActions.length > 0 ? (
+        {itemActions || headerActions.length > 0 ? (
           <Group gap="xs" ms="auto" wrap="nowrap">
             {headerActions.map((action) => (
               <PageHeaderActionIcon action={action} hiddenFrom="sm" key={action.label} size={44} />
             ))}
-            {menu}
+            {itemActions ? <PageItemMenu {...itemActions} /> : null}
           </Group>
         ) : null}
       </Group>
@@ -123,6 +128,8 @@ export function PageHeader({
           {primaryAction ? <PageHeaderActionButton action={primaryAction} /> : null}
         </Group>
       ) : null}
+
+      {hasItemBar ? <PageItemActionBar icon={HeaderIcon} {...itemActions} /> : null}
 
       {hasFloatingActions ? (
         <PageFloatingActions primaryAction={primaryAction} secondaryAction={secondaryAction} />

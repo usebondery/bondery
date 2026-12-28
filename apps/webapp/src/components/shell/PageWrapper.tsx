@@ -25,7 +25,6 @@ export function PageWrapper({ children, fill = false }: PageWrapperProps) {
       h={fill ? "100%" : undefined}
       mih={fill ? 0 : undefined}
       px={{ base: 0, sm: "xl" }}
-      py="xl"
       style={
         fill ? { boxSizing: "border-box", display: "flex", flexDirection: "column" } : undefined
       }
