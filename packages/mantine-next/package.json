@@ -56,6 +56,14 @@
       "node": "./dist/BrandMark/index.js",
       "types": "./src/BrandMark/index.ts"
     },
+    "./CharacterCount": {
+      "@bondery/source": "./src/CharacterCount/index.ts",
+      "development": "./src/CharacterCount/index.ts",
+      "default": "./dist/CharacterCount/index.js",
+      "import": "./dist/CharacterCount/index.js",
+      "node": "./dist/CharacterCount/index.js",
+      "types": "./src/CharacterCount/index.ts"
+    },
     "./Checkbox": {
       "@bondery/source": "./src/Checkbox/index.ts",
       "development": "./src/Checkbox/index.ts",
@@ -455,6 +463,14 @@
       "import": "./dist/BrandMark/BrandMark.js",
       "node": "./dist/BrandMark/BrandMark.js",
       "types": "./src/BrandMark/BrandMark.tsx"
+    },
+    "./CharacterCount/characterCountSection": {
+      "@bondery/source": "./src/CharacterCount/characterCountSection.tsx",
+      "development": "./src/CharacterCount/characterCountSection.tsx",
+      "default": "./dist/CharacterCount/characterCountSection.js",
+      "import": "./dist/CharacterCount/characterCountSection.js",
+      "node": "./dist/CharacterCount/characterCountSection.js",
+      "types": "./src/CharacterCount/characterCountSection.tsx"
     },
     "./Checkbox/Checkbox": {
       "@bondery/source": "./src/Checkbox/Checkbox.tsx",
@@ -1453,6 +1469,14 @@
       "default": [
         "./dist/BrandMark/BrandMark.js",
         "./src/BrandMark/BrandMark.tsx"
+      ]
+    },
+    "#CharacterCount/characterCountSection.js": {
+      "@bondery/source": "./src/CharacterCount/characterCountSection.tsx",
+      "development": "./src/CharacterCount/characterCountSection.tsx",
+      "default": [
+        "./dist/CharacterCount/characterCountSection.js",
+        "./src/CharacterCount/characterCountSection.tsx"
       ]
     },
     "#Checkbox/Checkbox.js": {

@@ -5,12 +5,9 @@ import {
   serializeTagIdsQueryParam,
   TAG_IDS_QUERY_PARAM,
 } from "@bondery/helpers/globals/webapp-query";
-import { Popover } from "@mantine/core";
 import { IconTag } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { FilterMenuButton } from "@/components/filters/FilterMenuButton";
-import { FilterMenuDropdown } from "@/components/filters/FilterMenuDropdown";
+import { FilterMenu } from "@/components/filters/FilterMenu";
 import { TagsInput, type TagsInputTag } from "@/components/tags/TagsInput";
 import { usePeoplePageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeWithQuery } from "@/lib/navigation/route/query";
@@ -34,7 +31,6 @@ export function TagFilterSelect() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { data: tags = [] } = useTagsListQuery();
-  const [opened, setOpened] = useState(false);
 
   const selectedIds = parseTagIdsQueryParam(searchParams.getAll(TAG_IDS_QUERY_PARAM));
   const selectedIdSet = new Set(selectedIds);
@@ -57,17 +53,13 @@ export function TagFilterSelect() {
   };
 
   return (
-    <Popover onChange={setOpened} position="bottom-end">
-      <Popover.Target>
-        <FilterMenuButton isActive={selectedIds.length > 0} opened={opened}>
-          {t("Filter")}
-        </FilterMenuButton>
-      </Popover.Target>
-      <FilterMenuDropdown
-        onReset={() => replaceTagIds([])}
-        resetDisabled={selectedIds.length === 0}
-        resetLabel={t("ResetFilters")}
-      >
+    <FilterMenu
+      isActive={selectedIds.length > 0}
+      label={t("Filter")}
+      onReset={() => replaceTagIds([])}
+      resetLabel={t("ResetFilters")}
+    >
+      {({ withinPortal }) => (
         <TagsInput
           label={t("TagFilterLabel")}
           leftSection={<IconTag size={16} />}
@@ -85,10 +77,10 @@ export function TagFilterSelect() {
           placeholder={t("TagFilterPlaceholder")}
           selected={selectedTags}
           tags={workspaceTags}
-          w={260}
-          withinPortal={false}
+          w={{ base: "100%", sm: 260 }}
+          withinPortal={withinPortal}
         />
-      </FilterMenuDropdown>
-    </Popover>
+      )}
+    </FilterMenu>
   );
 }

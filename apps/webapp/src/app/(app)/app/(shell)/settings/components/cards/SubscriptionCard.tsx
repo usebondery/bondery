@@ -11,6 +11,7 @@ import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
 import { useSubscriptionQuery } from "@/lib/query/hooks/useSubscription";
 import { SETTINGS_SUBSCRIPTION_SECTION_ID } from "../../settingsSectionIds";
+import { SettingsActionRow } from "./SettingsActionRow";
 import { SettingsSection } from "./SettingsSection";
 
 /**
@@ -242,31 +243,32 @@ function SubscriptionCardContent({
       <CardSection inheritPadding py="md">
         <Stack gap="md">
           {showBilling ? (
-            <Group align="flex-start" justify="space-between">
-              <div>
-                <Group gap="xs">
-                  <Text fw={500}>{t("CurrentPlan")}</Text>
-                  <Badge color={isPremium ? "violet" : "gray"} variant="light">
-                    {planLabel}
-                  </Badge>
-                </Group>
-                <Text c="dimmed" mt={4} size="sm">
-                  {description.text}
-                </Text>
-              </div>
-              {isPremium ? (
-                <Button
-                  component="a"
-                  href={portalUrl}
-                  leftSection={<IconExternalLink size={16} />}
-                  variant="light"
-                >
-                  {t("ManageSubscription")}
-                </Button>
-              ) : (
-                <UpgradeButton />
-              )}
-            </Group>
+            <SettingsActionRow
+              action={
+                isPremium ? (
+                  <Button
+                    component="a"
+                    href={portalUrl}
+                    leftSection={<IconExternalLink size={16} />}
+                    variant="light"
+                  >
+                    {t("ManageSubscription")}
+                  </Button>
+                ) : (
+                  <UpgradeButton />
+                )
+              }
+            >
+              <Group gap="xs">
+                <Text fw={500}>{t("CurrentPlan")}</Text>
+                <Badge color={isPremium ? "violet" : "gray"} variant="light">
+                  {planLabel}
+                </Badge>
+              </Group>
+              <Text c="dimmed" mt={4} size="sm">
+                {description.text}
+              </Text>
+            </SettingsActionRow>
           ) : null}
           {showAllowance ? <AiAllowanceMeter subscriptionStatus={subscriptionStatus} /> : null}
         </Stack>

@@ -8,7 +8,7 @@ import {
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Activity, InteractionParticipant, PersonPreview } from "@bondery/schemas";
-import { Center, Group, Loader, Popover, Stack, Text, TextInput } from "@mantine/core";
+import { Center, Flex, Group, Loader, Stack, Text, TextInput } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
@@ -20,8 +20,7 @@ import {
 } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
-import { FilterMenuButton } from "@/components/filters/FilterMenuButton";
-import { FilterMenuDropdown } from "@/components/filters/FilterMenuDropdown";
+import { FilterMenu } from "@/components/filters/FilterMenu";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { InteractionsList } from "@/components/interactions/InteractionsList";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
@@ -98,7 +97,6 @@ export function InteractionsClient() {
   }
   const urlSearch = parsed.search ?? "";
   const [isSearchPending, startSearchTransition] = useTransition();
-  const [dateFilterOpened, setDateFilterOpened] = useState(false);
   const { data: contactsData } = useContactsSelectableListQuery(SELECTABLE_CONTACTS);
   const {
     data: interactionsData,
@@ -377,54 +375,52 @@ export function InteractionsClient() {
               onChange={commitSearch}
               placeholder={t("SearchPlaceholder")}
             />
-            <Popover onChange={setDateFilterOpened} position="bottom-end">
-              <Popover.Target>
-                <FilterMenuButton isActive={dateFilterActive} opened={dateFilterOpened}>
-                  {t("DateFilter")}
-                </FilterMenuButton>
-              </Popover.Target>
-              <FilterMenuDropdown
-                onReset={resetDateFilter}
-                resetDisabled={!dateFilterActive}
-                resetLabel={t("ResetFilters")}
-              >
-                <Group align="flex-start" gap="sm" wrap="nowrap">
-                  <DatePickerWithPresets
-                    clearable
-                    label={t("StartDateLabel")}
-                    maxDate={endDate ?? undefined}
-                    onChange={(value) => {
-                      const next = calendarParamFromPicker(value) ?? null;
-                      setStartDate(next);
-                      writeDate("start_date", next ?? undefined);
-                    }}
-                    placeholder={t("PickDate")}
-                    popoverProps={{ withinPortal: false }}
-                    value={startDate}
-                    w={180}
-                  />
-                  <DatePickerWithPresets
-                    clearable
-                    label={t("EndDateLabel")}
-                    minDate={startDate ?? undefined}
-                    onChange={(value) => {
-                      const next = calendarParamFromPicker(value) ?? null;
-                      setEndDate(next);
-                      writeDate("end_date", next ?? undefined);
-                    }}
-                    placeholder={t("PickDate")}
-                    popoverProps={{ withinPortal: false }}
-                    value={endDate}
-                    w={180}
-                  />
-                </Group>
-                {parsed.invalidRange ? (
-                  <Text c="red" size="sm">
-                    {t("InvalidDateRange")}
-                  </Text>
-                ) : null}
-              </FilterMenuDropdown>
-            </Popover>
+            <FilterMenu
+              isActive={dateFilterActive}
+              label={t("DateFilter")}
+              onReset={resetDateFilter}
+              resetLabel={t("ResetFilters")}
+            >
+              {({ withinPortal }) => (
+                <>
+                  <Flex direction={{ base: "column", sm: "row" }} gap={{ base: "md", sm: "sm" }}>
+                    <DatePickerWithPresets
+                      clearable
+                      label={t("StartDateLabel")}
+                      maxDate={endDate ?? undefined}
+                      onChange={(value) => {
+                        const next = calendarParamFromPicker(value) ?? null;
+                        setStartDate(next);
+                        writeDate("start_date", next ?? undefined);
+                      }}
+                      placeholder={t("PickDate")}
+                      popoverProps={{ withinPortal }}
+                      value={startDate}
+                      w={{ base: "100%", sm: 180 }}
+                    />
+                    <DatePickerWithPresets
+                      clearable
+                      label={t("EndDateLabel")}
+                      minDate={startDate ?? undefined}
+                      onChange={(value) => {
+                        const next = calendarParamFromPicker(value) ?? null;
+                        setEndDate(next);
+                        writeDate("end_date", next ?? undefined);
+                      }}
+                      placeholder={t("PickDate")}
+                      popoverProps={{ withinPortal }}
+                      value={endDate}
+                      w={{ base: "100%", sm: 180 }}
+                    />
+                  </Flex>
+                  {parsed.invalidRange ? (
+                    <Text c="red" size="sm">
+                      {t("InvalidDateRange")}
+                    </Text>
+                  ) : null}
+                </>
+              )}
+            </FilterMenu>
           </Group>
           {resolveValue()}
         </Stack>

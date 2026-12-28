@@ -2,6 +2,7 @@
 
 import {
   Box,
+  type BoxProps,
   Combobox,
   Group,
   PillsInput,
@@ -33,7 +34,7 @@ interface TagsInputProps {
   placeholder?: string;
   selected: TagsInputTag[];
   tags: TagsInputTag[];
-  w?: number;
+  w?: BoxProps["w"];
   /** Keep the option list inside a parent popover. */
   withinPortal?: boolean;
 }

@@ -29,9 +29,9 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 5. **Toolbar buttons show only their icon on a phone.** Use `ToolbarMenuButton` (Filter, Sort, Visible columns). Its `icon` is required and its label becomes the accessible name. Do not hide the label by hand.
 
-6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. See [modals.md](./modals.md#phone-sheet).
+6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. A popover with form fields is a sheet too, see [filter-menus.md](./filter-menus.md). See [modals.md](./modals.md#phone-sheet).
 
-7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields.
+7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields. A settings row stacks too: title, description, then the button at full width. Use `SettingsActionRow`. A switch stays at the end of the row. For a character count in a field, spread `characterCountSection`.
 
 8. **Touch targets are 44px. Input text is 16px or more.** iOS zooms the page when a focused field has smaller text.
 

@@ -221,7 +221,6 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
                 onDelete={() => {
                   detachPromise(handleRevoke(consent));
                 }}
-                stackBelowSm
               >
                 <Box style={{ flexShrink: 0 }} w={{ base: "100%", sm: PERMISSION_SELECT_WIDTH }}>
                   <SearchableOptionSelect

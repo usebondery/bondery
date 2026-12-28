@@ -4,7 +4,7 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { API_KEY_LIMITS, type ApiKeyCreated, type ApiKeyListItem } from "@bondery/schemas";
-import { Button, CardSection, Stack, Text, Tooltip } from "@mantine/core";
+import { Box, Button, CardSection, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconKey, IconPlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -22,6 +22,7 @@ import { useApiKeyPermissionOptions } from "../../hooks/useApiKeyPermissionOptio
 import { openRevokeApiKeyConfirm } from "../../settingsAuthActions";
 import { SETTINGS_API_KEYS_SECTION_ID } from "../../settingsSectionIds";
 import { openApiKeyModal } from "../modals/openApiKeyModal";
+import { SettingsPhoneAction } from "./SettingsActionRow";
 import { SettingsCredentialCard } from "./SettingsCredentialCard";
 import { SettingsSection } from "./SettingsSection";
 
@@ -109,24 +110,19 @@ function ApiKeyRow({
       lastUsedLabel={lastUsedLabel}
       onDelete={onDelete}
     >
-      <SearchableOptionSelect
-        ariaLabel={t("PermissionField")}
-        disabled
-        options={permissionOptions}
-        style={{ flexShrink: 0, width: PERMISSION_SELECT_WIDTH }}
-        value={apiKey.permission}
-      />
+      <Group gap="sm" wrap="nowrap">
+        <SearchableOptionSelect
+          ariaLabel={t("PermissionField")}
+          disabled
+          options={permissionOptions}
+          style={{ flexShrink: 0, width: PERMISSION_SELECT_WIDTH }}
+          value={apiKey.permission}
+        />
 
-      <Text
-        c="dimmed"
-        ff="monospace"
-        size="xs"
-        style={{ flexShrink: 0 }}
-        truncate
-        w={KEY_PREFIX_COLUMN_WIDTH}
-      >
-        {apiKey.keyPrefix}
-      </Text>
+        <Text c="dimmed" ff="monospace" size="xs" truncate w={KEY_PREFIX_COLUMN_WIDTH}>
+          {apiKey.keyPrefix}
+        </Text>
+      </Group>
     </SettingsCredentialCard>
   );
 }
@@ -201,7 +197,7 @@ export function ApiKeysSection({ apiBaseUrl }: ApiKeysSectionProps) {
 
   return (
     <SettingsSection
-      action={createButton}
+      action={<Box visibleFrom="sm">{createButton}</Box>}
       helpDoc="api.authentication"
       helpLabel={t("DocsHelpLabel")}
       icon={<IconKey size={20} stroke={1.5} />}
@@ -213,6 +209,7 @@ export function ApiKeysSection({ apiBaseUrl }: ApiKeysSectionProps) {
           <Text c="dimmed" size="sm">
             {t("Description")}
           </Text>
+          <SettingsPhoneAction>{createButton}</SettingsPhoneAction>
 
           {apiKeys.length === 0 ? (
             <Text c="dimmed" size="sm">

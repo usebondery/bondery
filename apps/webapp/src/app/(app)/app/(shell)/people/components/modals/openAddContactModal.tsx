@@ -6,6 +6,7 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import { createContactFromFullNameSchema } from "@bondery/helpers/forms";
 import { getRandomExampleName } from "@bondery/helpers/name";
 import {
+  characterCountSection,
   errorNotificationTemplate,
   loadingNotificationTemplate,
   ModalFooter,
@@ -19,7 +20,7 @@ import {
   createContactInputSchema,
   firstZodErrorMessage,
 } from "@bondery/schemas";
-import { Stack, Text, TextInput } from "@mantine/core";
+import { Stack, TextInput } from "@mantine/core";
 import { schemaResolver, useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -225,13 +226,9 @@ export function AddContactForm({
           onBlur={() => setFocusedField(null)}
           onFocus={() => setFocusedField("fullName")}
           ref={fullNameInputRef}
-          rightSection={
-            focusedField === "fullName" ? (
-              <Text c="dimmed" size="10px">
-                {form.values.fullName.length}/{CONTACT_FIELD_MAX_LENGTHS.fullName}
-              </Text>
-            ) : null
-          }
+          {...(focusedField === "fullName"
+            ? characterCountSection(form.values.fullName.length, CONTACT_FIELD_MAX_LENGTHS.fullName)
+            : {})}
         />
 
         <TextInput

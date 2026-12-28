@@ -7,6 +7,7 @@ export {
   renderActionIconGraphic,
 } from "#ActionIconButton/index.js";
 export { BrandMark, type BrandMarkProps } from "#BrandMark/index.js";
+export { characterCountSection } from "#CharacterCount/index.js";
 export { Checkbox, type CheckboxProps } from "#Checkbox/index.js";
 export { ClockTime, type ClockTimeProps } from "#ClockTime/index.js";
 export {
@@ -238,3 +239,4 @@ export {
 export { ToolbarMenuButton, type ToolbarMenuButtonProps } from "#ToolbarMenuButton/index.js";
 export { bonderyTheme, primaryColor } from "#theme.js";
 export { UserCard, type UserCardProps } from "#UserCard/index.js";
+export { PHONE_MEDIA_QUERY } from "#utils/phoneMediaQuery.js";

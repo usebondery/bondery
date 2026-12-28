@@ -5,7 +5,7 @@ import { getAuthUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import { PASSKEY_LIMITS } from "@bondery/schemas";
-import { Box, Button, Group, Skeleton, Stack, Text, Tooltip } from "@mantine/core";
+import { Box, Button, Skeleton, Stack, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAlertCircle, IconFingerprint, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -34,6 +34,7 @@ import {
 } from "@/lib/query/hooks/usePasskeys";
 import { settingsKeys } from "@/lib/query/keys";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
+import { SettingsActionRow } from "./SettingsActionRow";
 import { SettingsCredentialCard } from "./SettingsCredentialCard";
 import {
   SETTINGS_CREDENTIAL_ICON_PX,
@@ -375,17 +376,14 @@ export function PasskeysBlock() {
   };
   return (
     <Stack gap="md">
-      <Group align="flex-start" justify="space-between" wrap="nowrap">
-        <div>
-          <Text fw={500} mb={4} size="sm">
-            {t("Passkeys.Title")}
-          </Text>
-          <Text c="dimmed" size="xs">
-            {t("Passkeys.Description")}
-          </Text>
-        </div>
-        {addButton}
-      </Group>
+      <SettingsActionRow action={addButton}>
+        <Text fw={500} mb={4} size="sm">
+          {t("Passkeys.Title")}
+        </Text>
+        <Text c="dimmed" size="xs">
+          {t("Passkeys.Description")}
+        </Text>
+      </SettingsActionRow>
 
       {resolveValue()}
     </Stack>

@@ -24,6 +24,8 @@ type Violation = { file: string; rule: string; detail: string };
 const ALLOWED_DECLARATIVE_MODAL_FILES = new Set([
   "app/(app)/app/(shell)/onboarding/OnboardingClient.tsx",
   "components/billing/PaymentFailureModal.tsx",
+  // Its fields follow the live page state. `modals.open` keeps the content of the first render.
+  "components/filters/FilterMenu.tsx",
   "components/shared/UpgradeButton.tsx",
 ]);
 
