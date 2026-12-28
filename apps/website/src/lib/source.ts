@@ -1,10 +1,10 @@
 import type * as PageTree from "fumadocs-core/page-tree";
 import { loader } from "fumadocs-core/source";
-import { openapiPlugin } from "fumadocs-openapi/server";
 import { docs } from "@/lib/collections";
 import { decorateApiTree } from "@/lib/docs-api-tree";
 import { decorateErrorsTree } from "@/lib/docs-errors-tree";
 import { resolveDocsIcon } from "@/lib/docs-icon";
+import { openapi } from "@/lib/openapi";
 
 /** Folder the OpenAPI generator writes into. It is a build detail, not part of a URL. */
 const GENERATED_SEGMENT = "_generated";
@@ -32,7 +32,7 @@ const source = loader(
   {
     baseUrl: "/docs",
     icon: resolveDocsIcon,
-    plugins: [openapiPlugin()],
+    plugins: [openapi.loaderPlugin()],
     slugs: stripGeneratedSegment,
   },
 );
