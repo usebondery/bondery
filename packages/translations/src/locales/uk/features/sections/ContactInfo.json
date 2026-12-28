@@ -25,7 +25,7 @@
   "PhoneNumbers": "Телефони",
   "PhonePlaceholder": "Номер телефону",
   "PhonePrefixAccessibilityLabel": "Код страни",
-  "PhonePrefixSearchPlaceholder": "Шукати страну або код",
+  "PhonePrefixSearchPlaceholder": "Шукати страну або код…",
   "PhonesUpdated": "Номера телефону успішале оновлени",
   "PhonesUpdateError": "Не вдалося оновити номера телефону",
   "Preferred": "Основной",

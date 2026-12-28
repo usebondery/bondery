@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Standort erfolgreich aktualisiert",
   "LocationUpdateSuccessTitle": "Erfolg",
   "LookupLabel": "Adresse suchen",
-  "LookupPlaceholder": "Adresse, Stadt, Region oder Land suchen",
+  "LookupPlaceholder": "Adresse, Stadt, Region oder Land suchen…",
   "MapEmptyState": "Füge zuerst eine Adresse hinzu, um eine Karte zu sehen",
   "MaxAddressesReached": "Maximal 5 Adressen erlaubt",
   "NoAddresses": "Keine Adressen hinzugefügt",

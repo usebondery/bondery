@@ -3,7 +3,7 @@
   "ErrorMessage": "Kunde inte skicka feedback. Försök igen.",
   "ErrorTitle": "Fel",
   "GeneralFeedbackLabel": "Har du feedback, tips eller buggar att dela?",
-  "GeneralFeedbackPlaceholder": "Jag gillar ogillar den här delen av appen.. Jag skulle vilja att det här lades till.. Jag hade problem med..",
+  "GeneralFeedbackPlaceholder": "Jag gillar ogillar den här delen av appen… Jag skulle vilja att det här lades till… Jag hade problem med…",
   "NpsLabel": "På en skala 0–10: Hur sannolikt är det att du rekommenderar Bondery till en vän eller kollega?",
   "NpsReasonLabel": "Varför valde du betyget {score}?",
   "NpsReasonPlaceholder": "För att jag tyckte den här funktionen var användbar/felaktig/saknades…",

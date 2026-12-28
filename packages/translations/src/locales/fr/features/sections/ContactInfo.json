@@ -25,7 +25,7 @@
   "PhoneNumbers": "Téléphone",
   "PhonePlaceholder": "Numéro de téléphone",
   "PhonePrefixAccessibilityLabel": "Indicatif pays",
-  "PhonePrefixSearchPlaceholder": "Rechercher un pays ou un indicatif",
+  "PhonePrefixSearchPlaceholder": "Rechercher un pays ou un indicatif…",
   "PhonesUpdated": "Numéros de téléphone mis à jour",
   "PhonesUpdateError": "Impossible de mettre à jour les numéros",
   "Preferred": "Préféré",

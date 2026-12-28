@@ -3,7 +3,7 @@
   "AddToGroups": "Додати в групи",
   "AddToGroupsConfirm": "Додати",
   "AddToGroupsFailed": "Не вдалося додати контакти в групи. Спробуйте ще раз.",
-  "AddToGroupsSearchPlaceholder": "Шукати групи",
+  "AddToGroupsSearchPlaceholder": "Шукати групи…",
   "AddToGroupsSheetSubtitle": "Вибраале контактів: {count}",
   "AddToGroupsSheetSubtitleSingular": "Вибран 1 контакт",
   "AddToGroupsSheetTitle": "Додати в групи",

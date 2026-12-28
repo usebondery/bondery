@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Plats opdateret",
   "LocationUpdateSuccessTitle": "Færdigt",
   "LookupLabel": "Sök adresse",
-  "LookupPlaceholder": "Sök adresse, ort, region eller land",
+  "LookupPlaceholder": "Sök adresse, ort, region eller land…",
   "MapEmptyState": "Lägg till en adresse först for at se karta",
   "MaxAddressesReached": "Højest 5 adresseer tillåtna",
   "NoAddresses": "Inga adresseer tillagda",

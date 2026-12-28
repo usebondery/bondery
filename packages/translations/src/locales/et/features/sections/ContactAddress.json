@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Asukoht uuendati edukalt",
   "LocationUpdateSuccessTitle": "Õnnestus",
   "LookupLabel": "Aadressi otsing",
-  "LookupPlaceholder": "Otsi aadressi, linna, piirkonda või riiki",
+  "LookupPlaceholder": "Otsi aadressi, linna, piirkonda või riiki…",
   "MapEmptyState": "Kaardi nägemiseks lisa kõigepealt aadress",
   "MaxAddressesReached": "Lubatud on kuni 5 aadressi",
   "NoAddresses": "Aadresse pole lisatud",

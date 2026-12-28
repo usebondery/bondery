@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Location updated successfully",
   "LocationUpdateSuccessTitle": "Success",
   "LookupLabel": "Address lookup",
-  "LookupPlaceholder": "Search address, city, region or country",
+  "LookupPlaceholder": "Search address, city, region or country…",
   "MapEmptyState": "To see a map, add an address first",
   "MaxAddressesReached": "Maximum of 5 addresses allowed",
   "NoAddresses": "No addresses added",

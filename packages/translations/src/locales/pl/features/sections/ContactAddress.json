@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Poloha byla úspěšně aktualizována",
   "LocationUpdateSuccessTitle": "Úspěch",
   "LookupLabel": "Vyhledání adresy",
-  "LookupPlaceholder": "Hledejte adresu, město, region lub zemi",
+  "LookupPlaceholder": "Hledejte adresu, město, region lub zemi…",
   "MapEmptyState": "Dla zobrazení mapy nejprve přidejte adresu",
   "MaxAddressesReached": "Maximálně 5 adres",
   "NoAddresses": "Žádné adresy",
