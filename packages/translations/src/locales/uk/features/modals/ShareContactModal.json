@@ -5,7 +5,7 @@
   "CancelButton": "Скасувати",
   "CouldNotShare": "Не вдалося поділитися цією особою",
   "ErrorDescription": "Не вдалося піділитися контактом. Спробуйте ще раз.",
-  "ErrorTitle": "Помилка",
+  "ErrorTitle": "Не вдалося поділитися цією особою",
   "Fields": {
     "addresses": "Адреса",
     "avatar": "Аватар",

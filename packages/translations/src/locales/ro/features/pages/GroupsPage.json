@@ -12,7 +12,7 @@
     "CreateFailed": "Nu s-a putut crea grupul",
     "CreateGroup": "Creează grupul",
     "EmojiRequired": "Alege un emoji",
-    "ErrorTitle": "Eroare",
+    "ErrorTitle": "Nu s-a putut crea grupul",
     "LabelInput": "Etichetă",
     "LabelPlaceholder": "de ex. familie, muncă, prieteni",
     "LabelRequired": "Introdu o etichetă",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Niciun contact găsit",
     "SearchingLabel": "Căutare…",
     "SuccessDescription": "Grup creat",
-    "SuccessTitle": "Succes",
     "Title": "Adaugă un grup"
   },
   "AddPeopleModal": {
@@ -43,7 +42,7 @@
     "Close": "Închide",
     "CouldNotAdd": "Nu s-au putut adăuga persoane la {groupLabel}",
     "EmptyState": "Toate contactele tale sunt deja în acest grup sau nu ai încă niciun contact.",
-    "ErrorTitle": "Eroare",
+    "ErrorTitle": "Nu s-au putut adăuga persoane în grup",
     "LoadError": "Nu s-au putut încărca contactele",
     "LoadingMoreLabel": "Se încarcă…",
     "LoadMoreError": "Nu s-au putut încărca mai multe persoane.",
@@ -56,9 +55,6 @@
     "SkippedAlreadyInGroup_one": " ({skippedCount} era deja în grup)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} erau deja în grup)",
     "SuccessMessage_few": "{count} contacte adăugate în {groupLabel}{skippedDetails}",
-    "SuccessMessage_one": "{count} contact adăugat în {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} de contacte adăugate în {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Succes",
     "Title": "Adaugă persoane în {groupLabel}"
   },
   "AddPeopleToGroup": "Adaugă persoane în grup",
@@ -91,7 +87,7 @@
     "ColorRequired": "Alege o culoare",
     "CouldNotSave": "Nu s-a putut salva {name}",
     "EmojiRequired": "Alege un emoji",
-    "ErrorTitle": "Eroare",
+    "ErrorTitle": "Nu s-a putut salva grupul",
     "LabelInput": "Etichetă",
     "LabelPlaceholder": "de ex. familie, muncă, prieteni",
     "LabelRequired": "Introdu o etichetă",
@@ -100,7 +96,6 @@
     "LoadingTitle": "Se salvează…",
     "SaveChanges": "Salva modificările",
     "SuccessDescription": "Grup actualizat",
-    "SuccessTitle": "Succes",
     "Title": "Modifică grupul",
     "UpdateFailed": "Nu s-a putut actualiza grupul"
   },

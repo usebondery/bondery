@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome-Erweiterung",
   "Deny": "Ablehnen",
   "Description": "{clientName} möchte auf dein Bondery-Konto zugreifen.",
-  "ErrorTitle": "Autorisierungsfehler",
+  "ErrorTitle": "Die Autorisierung ist fehlgeschlagen",
   "InvalidRequest": "Ungültige Autorisierungsanfrage.",
   "LoopbackWarning": "Diese App läuft auf diesem Computer (localhost). Fahre nur fort, wenn du sie selbst gestartet hast.",
   "MissingAuthorizationId": "Autorisierungsanfrage fehlt. Bitte versuch es erneut über die Anwendung.",

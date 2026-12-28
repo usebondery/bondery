@@ -8,7 +8,7 @@
   "Continue": "Continue",
   "CouldNotMerge": "Couldn't merge those people",
   "DifferentPeopleError": "Please choose two different people.",
-  "ErrorTitle": "Couldn't complete that",
+  "ErrorTitle": "Couldn't start the merge",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Connections",
@@ -61,6 +61,5 @@
     "Pick": "Pick people",
     "Process": "Processing",
     "Resolve": "Resolve conflicts"
-  },
-  "SuccessTitle": "Saved"
+  }
 }

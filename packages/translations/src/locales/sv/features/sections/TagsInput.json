@@ -1,7 +1,6 @@
 {
   "AddError": "Kunde inte lägga till etikett",
   "AddNewTagTooltip": "Skapa ny etikett",
-  "AddSuccess": "Etikett tillagd",
   "AddTagTooltip": "Lägg till etikett",
   "CreateError": "Kunde inte skapa etikett",
   "CreateNewTagEmpty": "Skapa ny etikett",

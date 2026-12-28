@@ -8,7 +8,7 @@
   "Continue": "Продолжить",
   "CouldNotMerge": "Не успях да обединя тези хора",
   "DifferentPeopleError": "Избери двух разных хора.",
-  "ErrorTitle": "Грешка",
+  "ErrorTitle": "Не можа да се стартира обединяването",
   "Fields": {
     "avatar": "Аватар",
     "connections": "Связи",
@@ -61,6 +61,5 @@
     "Pick": "Выбрать хора",
     "Process": "Обработка",
     "Resolve": "Разрешить конфликты"
-  },
-  "SuccessTitle": "Готово"
+  }
 }

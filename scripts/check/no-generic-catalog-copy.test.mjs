@@ -22,7 +22,11 @@ const biomeBin = createRequire(join(repoRoot, "package.json")).resolve("@biomejs
 
 /** Each case: [relative path, source, expected diagnostic count]. */
 const CASES = [
-  ["packages/translations/src/locales/en/common.json", '{ "successTitle": "Success" }\n', 1],
+  [
+    "packages/translations/src/locales/en/common.json",
+    '{ "successTitle": "Success", "savedTitle": "Saved", "errorTitle": "Couldn\'t complete that" }\n',
+    1,
+  ],
   ["packages/translations/src/locales/en/error.json", '{ "errorTitle": "Error" }\n', 1],
   [
     "packages/translations/src/locales/en/features/pages/PeoplePage.json",
@@ -38,6 +42,21 @@ const CASES = [
     "packages/translations/src/locales/en/features/pages/Ok.json",
     '{ "title": "Anna removed from Family" }\n',
     0,
+  ],
+  [
+    "packages/translations/src/locales/en/features/pages/SettingsPage.json",
+    '{ "DeleteSuccess": "Saved" }\n',
+    1,
+  ],
+  [
+    "packages/translations/src/locales/en/features/sections/ContactIdentityFields.json",
+    '{ "SavedTitle": "Saved" }\n',
+    0,
+  ],
+  [
+    "packages/translations/src/locales/en/features/pages/Merge.json",
+    '{ "ErrorTitle": "Couldn\'t complete that" }\n',
+    1,
   ],
   ["packages/translations/src/locales/de/common.json", '{ "successTitle": "Success" }\n', 0],
   ["apps/webapp/package.json", '{ "description": "Success" }\n', 0],

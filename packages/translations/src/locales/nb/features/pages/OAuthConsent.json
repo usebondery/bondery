@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome-utvidelse",
   "Deny": "Avslå",
   "Description": "{clientName} ber om tilgang til Bondery-kontoen din.",
-  "ErrorTitle": "Autorisasjonsfeil",
+  "ErrorTitle": "Kunne ikke godkjenne",
   "InvalidRequest": "Ugyldig autorisasjonsforespørsel.",
   "LoopbackWarning": "Denne appen kjører på denne datamaskinen (localhost). Fortsett bare hvis du startet den.",
   "MissingAuthorizationId": "Autorisasjonsforespørsel mangler. Prøv igjen fra appen.",

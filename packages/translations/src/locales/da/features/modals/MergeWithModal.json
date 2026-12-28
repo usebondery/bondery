@@ -8,7 +8,7 @@
   "Continue": "Fortsæt",
   "CouldNotMerge": "Det var ikke muligt at sammenflette disse personer",
   "DifferentPeopleError": "Vælg to olika personer.",
-  "ErrorTitle": "Fel",
+  "ErrorTitle": "Kunne ikke starte sammenfletningen",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Kopplingar",
@@ -61,6 +61,5 @@
     "Pick": "Vælg personer",
     "Process": "Bearbetar",
     "Resolve": "Lös konflikter"
-  },
-  "SuccessTitle": "Færdigt"
+  }
 }

@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Extension Chrome Bondery",
   "Deny": "Refuser",
   "Description": "{clientName} souhaite accéder à votre compte Bondery.",
-  "ErrorTitle": "Erreur d’autorisation",
+  "ErrorTitle": "Impossible d'autoriser",
   "InvalidRequest": "Demande d’autorisation non valide.",
   "LoopbackWarning": "Cette application tourne sur cet ordinateur (localhost). Continuez uniquement si vous l’avez lancée vous-même.",
   "MissingAuthorizationId": "Demande d’autorisation manquante. Réessayez depuis l’application.",

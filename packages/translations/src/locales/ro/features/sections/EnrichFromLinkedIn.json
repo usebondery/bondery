@@ -13,7 +13,7 @@
   "EnrichingDescription": "Se preiau ultimele date LinkedIn. Poate dura puțin…",
   "EnrichingTitle": "Îmbogățire din LinkedIn",
   "ErrorDescription": "Nu s-a putut îmbogăți contactul din LinkedIn.",
-  "ErrorTitle": "Îmbogățire eșuată",
+  "ErrorTitle": "Nu s-au putut prelua date de pe LinkedIn",
   "ExtensionNotRespondingDescription": "Extensia Bondery nu a răspuns la timp. Verifică că este activată, apoi încearcă din nou.",
   "ExtensionNotRespondingTitle": "Extensia nu răspunde",
   "ExtensionRequiredMessage": "Extensia Chrome Bondery este necesară pentru îmbogățirea din LinkedIn. Instaleaz-o din Chrome Web Store.",

@@ -12,7 +12,7 @@
     "CreateFailed": "Grup oluşturulamadı",
     "CreateGroup": "Grup oluştur",
     "EmojiRequired": "Emoji seç",
-    "ErrorTitle": "Hata",
+    "ErrorTitle": "Grup oluşturulamadı",
     "LabelInput": "Ad",
     "LabelPlaceholder": "ör. Aile, İş, Arkadaşlar",
     "LabelRequired": "Ad gir",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Kişi yok",
     "SearchingLabel": "Aranıyor…",
     "SuccessDescription": "Grup oluşturuldu",
-    "SuccessTitle": "Başarılı",
     "Title": "Yeni grup"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Kapat",
     "CouldNotAdd": "{groupLabel} grubuna kişi eklenemedi",
     "EmptyState": "Tüm kişilerin zaten bu grupta veya henüz kişin yok.",
-    "ErrorTitle": "Hata",
+    "ErrorTitle": "Gruba kişi eklenemedi",
     "LoadError": "Kişiler yüklenemedi",
     "LoadingMoreLabel": "Daha fazlası yükleniyor…",
     "LoadMoreError": "Daha fazla kişi yüklenemedi.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Aranıyor…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} zaten gruptaydı)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} zaten gruptaydı)",
-    "SuccessMessage_one": "1 kişi eklendi: {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kişi eklendi: {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Başarılı",
     "Title": "Kişi ekle: {groupLabel}"
   },
   "AddPeopleToGroup": "Gruba kişi ekle",
@@ -87,7 +83,7 @@
     "ColorRequired": "Renk seç",
     "CouldNotSave": "{name} kaydedilemedi",
     "EmojiRequired": "Emoji seç",
-    "ErrorTitle": "Hata",
+    "ErrorTitle": "Grup kaydedilemedi",
     "LabelInput": "Ad",
     "LabelPlaceholder": "ör. Aile, İş, Arkadaşlar",
     "LabelRequired": "Ad gir",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Kaydediliyor…",
     "SaveChanges": "Değişiklikleri kaydet",
     "SuccessDescription": "Grup güncellendi",
-    "SuccessTitle": "Başarılı",
     "Title": "Grubu düzenle",
     "UpdateFailed": "Grup güncellenemedi"
   },

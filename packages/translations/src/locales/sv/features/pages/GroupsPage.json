@@ -12,7 +12,7 @@
     "CreateFailed": "Kunde inte skapa gruppen",
     "CreateGroup": "Skapa grupp",
     "EmojiRequired": "Välj en emoji",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Det gick inte att skapa gruppen",
     "LabelInput": "Namn",
     "LabelPlaceholder": "t.ex. Familj, Jobb, Vänner",
     "LabelRequired": "Ange ett namn",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Inga kontakter hittades",
     "SearchingLabel": "Söker…",
     "SuccessDescription": "Grupp skapad",
-    "SuccessTitle": "Klart",
     "Title": "Lägg till ny grupp"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Stäng",
     "CouldNotAdd": "Det gick inte att lägga till personer i {groupLabel}",
     "EmptyState": "Alla dina kontakter är redan i gruppen, eller du har inga kontakter än.",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Det gick inte att lägga till personer i gruppen",
     "LoadError": "Kunde inte ladda kontakter",
     "LoadingMoreLabel": "Laddar fler…",
     "LoadMoreError": "Kunde inte ladda fler personer.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Söker…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} fanns redan i gruppen)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} fanns redan i gruppen)",
-    "SuccessMessage_one": "1 kontakt tillagd i {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kontakter tillagda i {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Klart",
     "Title": "Lägg till personer i {groupLabel}"
   },
   "AddPeopleToGroup": "Lägg till personer i gruppen",
@@ -87,7 +83,7 @@
     "ColorRequired": "Välj en färg",
     "CouldNotSave": "Det gick inte att spara {name}",
     "EmojiRequired": "Välj en emoji",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Det gick inte att spara gruppen",
     "LabelInput": "Namn",
     "LabelPlaceholder": "t.ex. Familj, Jobb, Vänner",
     "LabelRequired": "Ange ett namn",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Sparar…",
     "SaveChanges": "Spara ändringar",
     "SuccessDescription": "Grupp uppdaterad",
-    "SuccessTitle": "Klart",
     "Title": "Redigera grupp",
     "UpdateFailed": "Kunde inte uppdatera gruppen"
   },

@@ -12,7 +12,7 @@
     "CreateFailed": "Neizdevās izveidot grupu",
     "CreateGroup": "Izveidot grupu",
     "EmojiRequired": "atlasi emocijzīmi",
-    "ErrorTitle": "Kļūda",
+    "ErrorTitle": "Neizdevās izveidot grupu",
     "LabelInput": "Etiķete",
     "LabelPlaceholder": "piemēram, ģimene, darbs, draugi",
     "LabelRequired": "pievieno iezīmi",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Netika atrasta neviena kontakts",
     "SearchingLabel": "Notiek meklēšana…",
     "SuccessDescription": "Grupa ir veiksmīgi izveidota",
-    "SuccessTitle": "Panākumi",
     "Title": "Pievienot jaunu grupu"
   },
   "AddPeopleModal": {
@@ -43,7 +42,7 @@
     "Close": "Aizvērt",
     "CouldNotAdd": "Neizdevās pievienot cilvēkus {groupLabel}",
     "EmptyState": "Visas tavs kontaktus jau ir šajā grupā, vai arī tev vēl nav nevienas kontaktus.",
-    "ErrorTitle": "Kļūda",
+    "ErrorTitle": "Neizdevās pievienot cilvēkus grupai",
     "LoadError": "Neizdevās ielādēt kontakti",
     "LoadingMoreLabel": "Ielādē vairāk…",
     "LoadMoreError": "Nevarēja ielādēt vairāk cilvēku.",
@@ -55,10 +54,7 @@
     "SkippedAlreadyInGroup_one": "({skippedCount} jau bija grupā)",
     "SkippedAlreadyInGroup_other": "({skippedCount} jau bija grupā)",
     "SkippedAlreadyInGroup_zero": "({skippedCount} jau bija grupā)",
-    "SuccessMessage_one": "1 kontakts pievienots {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kontaktus pievienoti {groupLabel}{skippedDetails}",
     "SuccessMessage_zero": "{count} kontaktu pievienoti {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Panākumi",
     "Title": "Pievienot personas {groupLabel}"
   },
   "AddPeopleToGroup": "Pievienot personas grupai",
@@ -91,7 +87,7 @@
     "ColorRequired": "izvēlies krāsu",
     "CouldNotSave": "Neizdevās saglabāt {name}",
     "EmojiRequired": "atlasi emocijzīmi",
-    "ErrorTitle": "Kļūda",
+    "ErrorTitle": "Neizdevās saglabāt grupu",
     "LabelInput": "Etiķete",
     "LabelPlaceholder": "piemēram, ģimene, darbs, draugi",
     "LabelRequired": "pievieno iezīmi",
@@ -100,7 +96,6 @@
     "LoadingTitle": "Notiek saglabāšana…",
     "SaveChanges": "Saglabāt izmaiņas",
     "SuccessDescription": "Grupa ir veiksmīgi atjaunināta",
-    "SuccessTitle": "Panākumi",
     "Title": "Rediģēt grupu",
     "UpdateFailed": "Neizdevās atjaunināt grupu"
   },

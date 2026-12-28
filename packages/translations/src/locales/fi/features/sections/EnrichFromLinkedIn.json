@@ -12,7 +12,7 @@
   "EnrichingDescription": "Haetaan uusimmat tiedot LinkedInistä. Tämä voi kestää hetken…",
   "EnrichingTitle": "Rikastetaan LinkedInistä",
   "ErrorDescription": "Yhteystietoa ei voitu rikastaa LinkedInistä.",
-  "ErrorTitle": "Rikastus epäonnistui",
+  "ErrorTitle": "LinkedIn-tietoja ei voitu lisätä",
   "ExtensionNotRespondingDescription": "Bondery-laajennus ei vastannut ajoissa. Varmista, että se on käytössä, ja yritä uudelleen.",
   "ExtensionNotRespondingTitle": "Laajennus ei vastaa",
   "ExtensionRequiredMessage": "Bondery Chrome -laajennusta tarvitaan yhteystietojen rikastamiseen LinkedInistä. Asenna se Chrome Web Storesta jatkaaksesi.",

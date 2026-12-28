@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Sök på namn eller adress…",
   "Back": "Tillbaka",
+  "CouldNotFindLocation": "Kunde inte hitta din plats",
   "Empty": "Inga kontakter med koordinater än. Lägg till adress eller plats för att komma igång.",
   "MyLocation": "Min plats",
   "MyLocationDenied": "Platsåtkomst är blockerad. Tillåt plats för webbplatsen i webbläsarinställningarna och försök igen.",

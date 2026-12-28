@@ -5,7 +5,7 @@
   "CancelButton": "Cancelar",
   "CouldNotShare": "No se ha podido compartir esa persona",
   "ErrorDescription": "No se ha podido compartir el contacto. Inténtalo de nuevo.",
-  "ErrorTitle": "Error",
+  "ErrorTitle": "No se ha podido compartir esa persona",
   "Fields": {
     "addresses": "Direcciones",
     "avatar": "Avatar",

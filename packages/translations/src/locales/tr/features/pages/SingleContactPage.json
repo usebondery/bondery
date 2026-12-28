@@ -2,7 +2,6 @@
   "Description": "Kişi ayrıntılarını görüntüle ve düzenle.",
   "DetailsPageTitle": "Kişi ayrıntıları",
   "FirstNameRequired": "Ad gerekli",
-  "LanguageUpdated": "Dil güncellendi",
   "LanguageUpdateFailed": "Dil güncellenemedi",
   "lessThanMinuteAgo": "bir dakikadan az önce",
   "MyselfPageDescription": "Kendi profil kişin. Paylaştığında bu bilgiler başkalarına da görünür.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Ayrıntıları görmek için bir kişi seç.",
   "ProfileNotFound": "Profil bulunamadı",
   "ProfileNotFoundDescription": "Kendi profil kişin bulunamadı.",
-  "TimezoneUpdated": "Saat dilimi güncellendi",
   "TimezoneUpdateFailed": "Saat dilimi güncellenemedi",
   "Title": "Kişi ayrıntıları",
   "ValidationErrorTitle": "Doğrulama hatası"

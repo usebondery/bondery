@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Kontakt",
+  "CouldNotSaveField": "Nie udało się zapisać tego pola",
   "FieldUpdated": "{label} aktualizované",
   "FirstNamePlaceholder": "Imię",
   "FirstNameSuccessLabel": "Imię",

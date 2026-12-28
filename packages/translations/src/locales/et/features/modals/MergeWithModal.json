@@ -8,7 +8,7 @@
   "Continue": "Jätka",
   "CouldNotMerge": "Neid inimesi ei õnnestunud ühendada",
   "DifferentPeopleError": "Vali kaks erinevat inimest.",
-  "ErrorTitle": "Viga",
+  "ErrorTitle": "Ühendamist ei õnnestunud alustada",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Ühendused",
@@ -61,6 +61,5 @@
     "Pick": "Vali inimesed",
     "Process": "Töötle",
     "Resolve": "Lahenda vastuolud"
-  },
-  "SuccessTitle": "Õnnestus"
+  }
 }

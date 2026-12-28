@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Keresés név vagy cím szerint…",
   "Back": "Vissza",
+  "CouldNotFindLocation": "Nem sikerült megtalálni a tartózkodási helyét",
   "Empty": "Még nincs koordinátával rendelkező kapcsolat. Adj hozzá címet vagy helyet a kezdéshez.",
   "MyLocation": "Saját helyzet",
   "MyLocationDenied": "A helyhez való hozzáférés blokkolva. Engedélyezd a helyet ehhez az oldalhoz a böngészőben, majd próbáld újra.",

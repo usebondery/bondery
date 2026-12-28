@@ -5,7 +5,7 @@
     "CouldNotCreate": "{name} kon niet worden toegevoegd",
     "CreatedTitle": "{name} toegevoegd",
     "CreateFailed": "Kan contact niet aanmaken. Probeer het opnieuw.",
-    "ErrorTitle": "Fout",
+    "ErrorTitle": "Kon de persoon niet toevoegen",
     "FullNameInput": "Volledige naam",
     "InvalidName": "Voeg een geldige naam toe",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Voeg een naam toe",
     "NameTooLong": "Naam mag maximaal {max} tekens zijn",
     "SuccessDescription": "Contact aangemaakt",
-    "SuccessTitle": "Gelukt",
     "Title": "Persoon aanmaken"
   },
   "AddPerson": "Persoon aanmaken",

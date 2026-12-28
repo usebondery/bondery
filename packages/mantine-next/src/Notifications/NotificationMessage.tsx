@@ -36,7 +36,7 @@ function NotificationMessage({
   title,
 }: NotificationMessageProps): ReactElement {
   return (
-    <Group align="center" gap="sm" justify="space-between" wrap="wrap">
+    <Group align="center" gap="sm" justify="space-between" wrap="nowrap">
       <Stack flex={1} gap={2} miw={0}>
         <Text fw={500} lh={1.45} size="sm">
           {title}

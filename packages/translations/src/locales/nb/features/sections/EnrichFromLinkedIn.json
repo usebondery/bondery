@@ -12,7 +12,7 @@
   "EnrichingDescription": "Henter de nyeste opplysningene fra LinkedIn. Dette kan ta litt tid …",
   "EnrichingTitle": "Beriker fra LinkedIn",
   "ErrorDescription": "Kunne ikke berike kontakten fra LinkedIn.",
-  "ErrorTitle": "Berikelse mislyktes",
+  "ErrorTitle": "Kunne ikke hente informasjon fra LinkedIn",
   "ExtensionNotRespondingDescription": "Bondery-utvidelsen svarte ikke i tide. Bekreft at den er aktiv og prøv igjen.",
   "ExtensionNotRespondingTitle": "Utvidelsen svarer ikke",
   "ExtensionRequiredMessage": "Bondery Chrome-utvidelsen kreves for å berike kontakter fra LinkedIn. Installer den fra Chrome Web Store for å fortsette.",

@@ -236,7 +236,7 @@ export function CardDavDevicesList({
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: tCommon("feedback.errorTitle"),
+          title: t("CouldNotResume"),
         }),
       );
     }

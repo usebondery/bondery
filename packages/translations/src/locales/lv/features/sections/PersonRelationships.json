@@ -2,11 +2,9 @@
   "AddAction": "Pievienot",
   "AddHint": "Lai pievienotu attiecības, aizpildi visus laukus",
   "CreateError": "Neizdevās pievienot attiecības",
-  "CreateSuccess": "Attiecības ir veiksmīgi pievienotas",
   "DeleteError": "Neizdevās noņemt attiecības",
-  "DeleteSuccess": "Attiecības ir veiksmīgi noņemtas",
   "Empty": "Attiecību vēl nav.",
-  "ErrorTitle": "Kļūda",
+  "ErrorTitle": "Neizdevās saglabāt saistību",
   "IsLabel": "ir",
   "IsText": "-> ir",
   "LoadingMoreLabel": "Ielādē vairāk…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Notiek meklēšana…",
   "SearchPlaceholder": "Meklēt personas…",
   "ShowOnGraph": "Parādīt grafikā",
-  "SuccessTitle": "Panākumi",
   "Title": "Attiecības",
   "Types": {
     "child": "Bērns",
@@ -38,6 +35,5 @@
     "sibling": "Brālis un māsa",
     "spouse": "Laulātais"
   },
-  "UpdateError": "Neizdevās atjaunināt attiecības",
-  "UpdateSuccess": "Attiecības ir veiksmīgi atjauninātas"
+  "UpdateError": "Neizdevās atjaunināt attiecības"
 }

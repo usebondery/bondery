@@ -12,7 +12,7 @@
   "EnrichingDescription": "Võtan LinkedInist värskeimad andmed. See võib võtta mõne hetke…",
   "EnrichingTitle": "Rikastan LinkedInist",
   "ErrorDescription": "Kontakti LinkedInist rikastamine ei õnnestunud.",
-  "ErrorTitle": "Rikastamine ebaõnnestus",
+  "ErrorTitle": "LinkedInist ei õnnestunud andmeid täiendada",
   "ExtensionNotRespondingDescription": "Bondery laiendus ei vastanud õigeaegselt. Veendu, et see on lubatud, ja proovi uuesti.",
   "ExtensionNotRespondingTitle": "Laiendus ei vasta",
   "ExtensionRequiredMessage": "Kontaktide LinkedInist rikastamiseks on vaja Bondery Chrome'i laiendust. Paigalda see Chrome Web Store'ist.",

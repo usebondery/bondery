@@ -8,7 +8,7 @@
   "Continue": "Tovább",
   "CouldNotMerge": "Ezeket az embereket nem sikerült összevonni",
   "DifferentPeopleError": "Kérjük, két különböző személyt válassz.",
-  "ErrorTitle": "Hiba",
+  "ErrorTitle": "Nem sikerült elindítani az egyesítést",
   "Fields": {
     "avatar": "Profilkép",
     "connections": "Kapcsolatok",
@@ -61,6 +61,5 @@
     "Pick": "Személyek kiválasztása",
     "Process": "Feldolgozás",
     "Resolve": "Ütközések feloldása"
-  },
-  "SuccessTitle": "Siker"
+  }
 }

@@ -42,10 +42,13 @@ interface SuccessNotificationLongRunningProps extends SuccessNotificationSharedP
   reason: "long-running";
 }
 
-export type SuccessNotificationTemplateProps =
+type SuccessNotificationTemplateProps =
   | SuccessNotificationElsewhereProps
   | SuccessNotificationInvisibleProps
   | SuccessNotificationLongRunningProps;
+
+type SuccessReason = SuccessNotificationTemplateProps["reason"];
+type UndoIsNotAReason = "undo" extends SuccessReason ? never : true;
 
 /**
  * Builds a consistent success notification payload.
@@ -56,7 +59,7 @@ export type SuccessNotificationTemplateProps =
  *
  * Copy: the title is the message. `description` is only a second useful fact.
  */
-export function successNotificationTemplate({
+function successNotificationTemplate({
   action,
   title,
   description,
@@ -74,3 +77,7 @@ export function successNotificationTemplate({
     title,
   });
 }
+
+export type { SuccessNotificationTemplateProps };
+export { successNotificationTemplate };
+export const SUCCESS_REASON_FORBIDS_UNDO: UndoIsNotAReason = true;

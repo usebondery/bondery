@@ -5,7 +5,7 @@
   "CancelButton": "Tühista",
   "CouldNotShare": "Seda isikut ei saanud jagada",
   "ErrorDescription": "Kontakti jagamine ei õnnestunud. Proovi uuesti.",
-  "ErrorTitle": "Viga",
+  "ErrorTitle": "Seda isikut ei saanud jagada",
   "Fields": {
     "addresses": "Aadressid",
     "avatar": "Avatar",

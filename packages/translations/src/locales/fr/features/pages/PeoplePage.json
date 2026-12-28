@@ -5,7 +5,7 @@
     "CouldNotCreate": "Impossible d'ajouter {name}",
     "CreatedTitle": "Ajout de {name}",
     "CreateFailed": "Impossible de créer le contact. Réessayez.",
-    "ErrorTitle": "Erreur",
+    "ErrorTitle": "Impossible d'ajouter la personne",
     "FullNameInput": "Nom complet",
     "InvalidName": "Saisissez un nom valide",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Saisissez un nom",
     "NameTooLong": "Le nom ne doit pas dépasser {max} caractères",
     "SuccessDescription": "Contact créé",
-    "SuccessTitle": "Succès",
     "Title": "Créer une personne"
   },
   "AddPerson": "Créer une personne",

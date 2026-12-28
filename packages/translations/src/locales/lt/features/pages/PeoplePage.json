@@ -5,7 +5,7 @@
     "CouldNotCreate": "Nepavyko pridėti {name}",
     "CreatedTitle": "Pridėta {name}",
     "CreateFailed": "Nepavyko sukurti kontakto. Bandyk dar kartą.",
-    "ErrorTitle": "Klaida",
+    "ErrorTitle": "Nepavyko pridėti asmens",
     "FullNameInput": "Vardas ir pavardė",
     "InvalidName": "Įvesk tinkamą vardą",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Įvesk vardą",
     "NameTooLong": "Vardas gali būti ne ilgesnis nei {max} simbolių",
     "SuccessDescription": "Kontaktas sukurtas",
-    "SuccessTitle": "Pavyko",
     "Title": "Sukurti asmenį"
   },
   "AddPerson": "Sukurti asmenį",

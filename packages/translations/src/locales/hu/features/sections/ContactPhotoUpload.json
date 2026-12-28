@@ -5,11 +5,9 @@
   "DragImageHere": "Húzd ide a képet, vagy kattints a kiválasztáshoz",
   "InvalidFile": "Érvénytelen fájl",
   "PhotoUpdateError": "A kapcsolat fényképe nem frissült",
-  "PhotoUpdateSuccess": "A kapcsolat fényképe frissült",
   "PleaseWait": "Várj",
   "TitleModal": "Kapcsolat fényképe feltöltése",
-  "UpdateError": "Hiba",
+  "UpdateError": "A fotó frissítése nem sikerült",
   "UpdateProfilePhoto": "Kapcsolat fényképe frissítése",
-  "UpdateSuccess": "Siker",
   "UploadingPhoto": "Feltöltés…"
 }

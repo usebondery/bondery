@@ -13,7 +13,7 @@
   "EnrichingDescription": "Tiek iegūti jaunākie dati no LinkedIn. Tas var ilgt dažus mirkļus…",
   "EnrichingTitle": "Bagātināšana no LinkedIn",
   "ErrorDescription": "Neizdevās bagātināt kontaktu no LinkedIn.",
-  "ErrorTitle": "Bagātināšana neizdevās",
+  "ErrorTitle": "Neizdevās papildināt informāciju no LinkedIn",
   "ExtensionNotRespondingDescription": "Bondery paplašinājums laikus neatbildēja. Pārliecinies, ka tas ir ieslēgts, un mēģini vēlreiz.",
   "ExtensionNotRespondingTitle": "Paplašinājums nereaģē",
   "ExtensionRequiredMessage": "Bondery Chrome paplašinājums ir nepieciešams, lai bagātinātu kontaktus no LinkedIn. Lai turpinātu, instalē to no Chrome interneta veikala.",

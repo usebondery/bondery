@@ -5,7 +5,7 @@
   "CancelButton": "Отказ",
   "CouldNotShare": "Не можах да споделя този човек",
   "ErrorDescription": "Неуспешно поделиться контактом. Повторите попытку.",
-  "ErrorTitle": "Грешка",
+  "ErrorTitle": "Не можах да споделя този човек",
   "Fields": {
     "addresses": "Адреса",
     "avatar": "Аватар",

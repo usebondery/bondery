@@ -7,13 +7,12 @@
   "DeleteAction": "Törlés",
   "DraftIncompleteError": "Új dátumhoz tölts ki minden mezőt.",
   "Empty": "Még nincs fontos dátum.",
-  "ErrorTitle": "Hiba",
+  "ErrorTitle": "A dátumokat nem sikerült elmenteni",
   "NotePlaceholder": "Opcionális megjegyzés",
   "NotifyDayBefore": "Értesítés {count} nappal előtte",
   "NotifyDaysBefore": "Értesítés {count} nappal előtte",
   "NotifyMe": "Értesítsen",
   "NotifyNone": "Ne értesítsen",
-  "SuccessTitle": "Siker",
   "Title": "Fontos dátumok",
   "TypeDisabledBirthdateHint": "{firstName} már megadott születésnapot",
   "TypeDisabledHint": "{firstName} már megadott születésnapot vagy névnapot",
@@ -27,6 +26,5 @@
     "other": "Egyéb"
   },
   "UniqueTypeError": "Csak egy {type} adható hozzá.",
-  "UpdateError": "A fontos dátumok frissítése nem sikerült",
-  "UpdateSuccess": "A fontos dátumok frissítése sikerült"
+  "UpdateError": "A fontos dátumok frissítése nem sikerült"
 }

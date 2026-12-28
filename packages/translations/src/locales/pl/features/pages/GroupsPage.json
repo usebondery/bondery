@@ -12,7 +12,7 @@
     "CreateFailed": "Nie udało się utworzyć grupy",
     "CreateGroup": "Utworzyć grupę",
     "EmojiRequired": "Wybierz emoji",
-    "ErrorTitle": "Błąd",
+    "ErrorTitle": "Nie udało się utworzyć grupy",
     "LabelInput": "Etykieta",
     "LabelPlaceholder": "np. Rodzina, Praca, Przyjaciele",
     "LabelRequired": "Dodaj etykietę",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Nie znaleziono kontaktów",
     "SearchingLabel": "Wyszukiwanie…",
     "SuccessDescription": "Grupa utworzona pomyślnie",
-    "SuccessTitle": "Sukces",
     "Title": "Dodać nową grupę"
   },
   "AddPeopleModal": {
@@ -44,7 +43,7 @@
     "Close": "Zamknąć",
     "CouldNotAdd": "Nie udało się dodać osób do {groupLabel}",
     "EmptyState": "Wszystkie kontakty są już w tej grupie albo nie masz jeszcze żadnych kontaktów.",
-    "ErrorTitle": "Błąd",
+    "ErrorTitle": "Nie udało się dodać osób do grupy",
     "LoadError": "Nie udało się wczytać kontaktów",
     "LoadingMoreLabel": "Wczytywanie kolejnych…",
     "LoadMoreError": "Nie udało się wczytać kolejnych osób.",
@@ -59,9 +58,6 @@
     "SkippedAlreadyInGroup_other": " ({skippedCount} było już w grupie)",
     "SuccessMessage_few": "{count} kontakty dodane do {groupLabel}{skippedDetails}",
     "SuccessMessage_many": "{count} kontaktów dodanych do {groupLabel}{skippedDetails}",
-    "SuccessMessage_one": "1 kontakt dodany do {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kontaktu dodane do {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Sukces",
     "Title": "Dodać osoby do {groupLabel}"
   },
   "AddPeopleToGroup": "Dodać osoby do grupy",
@@ -95,7 +91,7 @@
     "ColorRequired": "Wybierz kolor",
     "CouldNotSave": "Nie udało się zapisać {name}",
     "EmojiRequired": "Wybierz emoji",
-    "ErrorTitle": "Błąd",
+    "ErrorTitle": "Nie udało się zapisać grupy",
     "LabelInput": "Etykieta",
     "LabelPlaceholder": "np. Rodzina, Praca, Przyjaciele",
     "LabelRequired": "Dodaj etykietę",
@@ -104,7 +100,6 @@
     "LoadingTitle": "Zapisywanie…",
     "SaveChanges": "Zapisać zmiany",
     "SuccessDescription": "Grupa zaktualizowana pomyślnie",
-    "SuccessTitle": "Sukces",
     "Title": "Edytować grupę",
     "UpdateFailed": "Nie udało się zaktualizować grupy"
   },

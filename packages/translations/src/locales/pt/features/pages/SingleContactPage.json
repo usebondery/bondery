@@ -2,7 +2,6 @@
   "Description": "Ver e gerir os detalhes do contacto.",
   "DetailsPageTitle": "Detalhes da pessoa",
   "FirstNameRequired": "O nome próprio é obrigatório",
-  "LanguageUpdated": "Idioma atualizado",
   "LanguageUpdateFailed": "Não foi possível atualizar o idioma",
   "lessThanMinuteAgo": "há menos de um minuto",
   "MyselfPageDescription": "O seu cartão de perfil. Esta informação é partilhada quando envia ou partilha o contacto.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Selecione uma pessoa para ver os detalhes.",
   "ProfileNotFound": "Perfil não encontrado",
   "ProfileNotFoundDescription": "Não foi possível encontrar o contacto de perfil.",
-  "TimezoneUpdated": "Fuso horário atualizado",
   "TimezoneUpdateFailed": "Não foi possível atualizar o fuso horário",
   "Title": "Detalhes do contacto",
   "ValidationErrorTitle": "Erro de validação"

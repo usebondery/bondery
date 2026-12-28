@@ -5,7 +5,7 @@
     "CouldNotCreate": "Nelze přidat {name}",
     "CreatedTitle": "Přidáno {name}",
     "CreateFailed": "Nepodařilo se vytvořit kontakt. Zkuste to prosím znovu.",
-    "ErrorTitle": "Chyba",
+    "ErrorTitle": "Nepodařilo se přidat osobu",
     "FullNameInput": "Celé jméno",
     "InvalidName": "Přidejte prosím platné jméno",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Přidejte prosím jméno",
     "NameTooLong": "Jméno musí mít nejvýše {max} znaků",
     "SuccessDescription": "Kontakt byl úspěšně vytvořen",
-    "SuccessTitle": "Úspěch",
     "Title": "Přidat osobu"
   },
   "AddPerson": "Přidat osobu",

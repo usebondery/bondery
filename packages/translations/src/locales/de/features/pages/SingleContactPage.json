@@ -2,7 +2,6 @@
   "Description": "Sieh dir die Details deines Kontakts an und verwalte sie.",
   "DetailsPageTitle": "Details der Person",
   "FirstNameRequired": "Vorname ist erforderlich",
-  "LanguageUpdated": "Sprache erfolgreich aktualisiert",
   "LanguageUpdateFailed": "Sprache konnte nicht aktualisiert werden",
   "lessThanMinuteAgo": "vor weniger als einer Minute",
   "MyselfPageDescription": "Deine Profilkarte. Diese Informationen werden geteilt, wenn du deinen Kontakt sendest oder teilst.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Bitte wähle eine Person aus, um ihre Details anzuzeigen.",
   "ProfileNotFound": "Profil nicht gefunden",
   "ProfileNotFoundDescription": "Dein Profilkontakt konnte nicht gefunden werden.",
-  "TimezoneUpdated": "Zeitzone erfolgreich aktualisiert",
   "TimezoneUpdateFailed": "Zeitzone konnte nicht aktualisiert werden",
   "Title": "Kontaktdetails",
   "ValidationErrorTitle": "Validierungsfehler"

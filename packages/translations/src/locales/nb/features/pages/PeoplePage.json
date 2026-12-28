@@ -5,7 +5,7 @@
     "CouldNotCreate": "Kunne ikke legge til {name}",
     "CreatedTitle": "{name} lagt til",
     "CreateFailed": "Kunne ikke opprette kontakten. Prøv igjen.",
-    "ErrorTitle": "Feil",
+    "ErrorTitle": "Kunne ikke legge til personen",
     "FullNameInput": "Fullt navn",
     "InvalidName": "Skriv inn et gyldig navn",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Skriv inn et navn",
     "NameTooLong": "Navnet kan ha maks {max} tegn",
     "SuccessDescription": "Kontakt opprettet",
-    "SuccessTitle": "Fullført",
     "Title": "Opprett person"
   },
   "AddPerson": "Opprett person",

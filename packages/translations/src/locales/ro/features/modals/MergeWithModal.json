@@ -8,7 +8,7 @@
   "Continue": "Continua",
   "CouldNotMerge": "Nu s-au putut combina aceste persoane",
   "DifferentPeopleError": "Alege două persoane diferite.",
-  "ErrorTitle": "Eroare",
+  "ErrorTitle": "Nu s-a putut iniția îmbinarea",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Conexiuni",
@@ -61,6 +61,5 @@
     "Pick": "Alege persoanele",
     "Process": "Procesare",
     "Resolve": "Rezolvă conflictele"
-  },
-  "SuccessTitle": "Succes"
+  }
 }

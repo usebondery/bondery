@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome plėtinys",
   "Deny": "Atmesti",
   "Description": "{clientName} prašo prieigos prie tavo Bondery paskyros.",
-  "ErrorTitle": "Autorizacijos klaida",
+  "ErrorTitle": "Nepavyko autorizuoti",
   "InvalidRequest": "Netinkama autorizacijos užklausa.",
   "LoopbackWarning": "Ši programa veikia šiame kompiuteryje (localhost). Tęsk tik jei ją paleidai pats.",
   "MissingAuthorizationId": "Trūksta autorizacijos užklausos. Bandyk dar kartą iš programos.",

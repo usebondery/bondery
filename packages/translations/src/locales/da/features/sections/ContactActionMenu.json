@@ -6,6 +6,5 @@
   "DownloadVCard": "Download vCard",
   "ExportError": "Kunne ikke downloade vCard",
   "ExportErrorDescription": "Kunde ikke exportera kontakten. FörSøg igen.",
-  "ExportSuccess": "Færdigt",
   "ExportSuccessDescription": "vCard downloadet"
 }

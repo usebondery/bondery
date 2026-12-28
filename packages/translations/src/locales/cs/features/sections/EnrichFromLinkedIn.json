@@ -12,7 +12,7 @@
   "EnrichingDescription": "Stahujeme nejnovější data z LinkedIn. Může to chvíli trvat…",
   "EnrichingTitle": "Obohacování z LinkedIn",
   "ErrorDescription": "Nepodařilo se obohatit kontakt z LinkedIn.",
-  "ErrorTitle": "Obohacení selhalo",
+  "ErrorTitle": "Nepodařilo se načíst údaje z LinkedIn",
   "ExtensionNotRespondingDescription": "Rozšíření Bondery neodpovědělo včas. Zkontrolujte, zda je povoleno, a zkuste to znovu.",
   "ExtensionNotRespondingTitle": "Rozšíření neodpovídá",
   "ExtensionRequiredMessage": "K obohacení kontaktů z LinkedIn je potřeba rozšíření Bondery pro Chrome. Nainstalujte si ho z Chrome Web Store.",

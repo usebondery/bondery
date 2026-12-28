@@ -12,11 +12,11 @@ import { mintStepUpNonce } from "@/lib/api/domains/step-up";
 type CardDavTranslate = TranslateFn<"SettingsPage", "CardDav">;
 type CommonTranslate = TranslateFn<"common">;
 
-function showStepUpError(error: unknown, tCommon: CommonTranslate): void {
+function showStepUpError(error: unknown, t: CardDavTranslate, tCommon: CommonTranslate): void {
   notifications.show(
     errorNotificationTemplate({
       description: getUserFacingError(error, tCommon),
-      title: tCommon("feedback.errorTitle"),
+      title: t("CouldNotDisconnect"),
     }),
   );
 }
@@ -42,7 +42,7 @@ export function openDisconnectCardDavDeviceConfirm(options: {
         const token = await mintStepUpNonce();
         await options.removeDevice(options.id, token);
       } catch (error) {
-        showStepUpError(error, tCommon);
+        showStepUpError(error, t, tCommon);
       }
     },
     title: (

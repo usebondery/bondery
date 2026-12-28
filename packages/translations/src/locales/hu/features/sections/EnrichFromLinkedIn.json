@@ -12,7 +12,7 @@
   "EnrichingDescription": "A legfrissebb adatok letöltése LinkedInről. Ez eltarthat néhány percig…",
   "EnrichingTitle": "Kiegészítés LinkedInről",
   "ErrorDescription": "A kapcsolat LinkedInről történő kiegészítése nem sikerült.",
-  "ErrorTitle": "A kiegészítés nem sikerült",
+  "ErrorTitle": "Nem sikerült a LinkedIn-adatokkal kiegészíteni",
   "ExtensionNotRespondingDescription": "A Bondery-bővítmény nem válaszolt időben. Ellenőrizd, hogy be van-e kapcsolva, majd próbáld újra.",
   "ExtensionNotRespondingTitle": "A bővítmény nem válaszol",
   "ExtensionRequiredMessage": "A Bondery Chrome-bővítmény szükséges a LinkedInről történő kiegészítéshez. Telepítsd a Chrome Web Store-ból a folytatáshoz.",

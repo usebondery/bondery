@@ -5,7 +5,7 @@
     "CouldNotCreate": "{name} nem adható hozzá",
     "CreatedTitle": "{name} hozzáadva",
     "CreateFailed": "A kapcsolat létrehozása nem sikerült. Próbáld újra.",
-    "ErrorTitle": "Hiba",
+    "ErrorTitle": "Nem sikerült hozzáadni a személyt",
     "FullNameInput": "Teljes név",
     "InvalidName": "Adj meg érvényes nevet",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Adj meg nevet",
     "NameTooLong": "A név legfeljebb {max} karakter lehet",
     "SuccessDescription": "A kapcsolat létrehozása sikerült",
-    "SuccessTitle": "Siker",
     "Title": "Személy létrehozása"
   },
   "AddPerson": "Személy létrehozása",

@@ -1,7 +1,6 @@
 {
   "AddError": "Failed to add tag",
   "AddNewTagTooltip": "Create new tag",
-  "AddSuccess": "Tag added",
   "AddTagTooltip": "Add tag",
   "CreateError": "Failed to create tag",
   "CreateNewTagEmpty": "Create new tag",

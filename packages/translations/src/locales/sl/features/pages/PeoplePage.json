@@ -5,7 +5,7 @@
     "CouldNotCreate": "{name} ni bilo mogoče dodati",
     "CreatedTitle": "Dodano {name}",
     "CreateFailed": "Stika ni bilo mogoče ustvariti. Poskusi znova.",
-    "ErrorTitle": "Napaka",
+    "ErrorTitle": "Osebe ni bilo mogoče dodati",
     "FullNameInput": "Polno ime",
     "InvalidName": "Dodaj veljavno ime",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Dodaj ime",
     "NameTooLong": "Ime sme imeti največ {max} znakov",
     "SuccessDescription": "Stik je bil uspešno ustvarjen",
-    "SuccessTitle": "Uspeh",
     "Title": "Ustvari osebo"
   },
   "AddPerson": "Ustvari osebo",

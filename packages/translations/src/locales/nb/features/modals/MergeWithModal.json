@@ -8,7 +8,7 @@
   "Continue": "Fortsett",
   "CouldNotMerge": "Kunne ikke slå sammen disse personene",
   "DifferentPeopleError": "Velg to ulike personer.",
-  "ErrorTitle": "Feil",
+  "ErrorTitle": "Kunne ikke starte sammenslåingen",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Koblinger",
@@ -61,6 +61,5 @@
     "Pick": "Velg personer",
     "Process": "Behandler",
     "Resolve": "Løs konflikter"
-  },
-  "SuccessTitle": "Vellykket"
+  }
 }

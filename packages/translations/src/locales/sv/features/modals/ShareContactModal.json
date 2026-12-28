@@ -5,7 +5,7 @@
   "CancelButton": "Avbryt",
   "CouldNotShare": "Kunde inte dela den personen",
   "ErrorDescription": "Kunde inte dela kontakten. Försök igen.",
-  "ErrorTitle": "Fel",
+  "ErrorTitle": "Kunde inte dela den personen",
   "Fields": {
     "addresses": "Adresser",
     "avatar": "Avatar",

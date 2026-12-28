@@ -5,7 +5,7 @@
     "CouldNotCreate": "Neizdevās pievienot {name}",
     "CreatedTitle": "Pievienots {name}",
     "CreateFailed": "Neizdevās izveidot kontaktu. Mēģini vēlreiz.",
-    "ErrorTitle": "Kļūda",
+    "ErrorTitle": "Neizdevās pievienot personu",
     "FullNameInput": "Pilns vārds",
     "InvalidName": "pievieno derīgu vārdu",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "pievieno vārdu",
     "NameTooLong": "Nosaukumā ir jābūt {max} rakstzīmēm vai mazāk",
     "SuccessDescription": "Kontakts ir veiksmīgi izveidota",
-    "SuccessTitle": "Panākumi",
     "Title": "Izveidot personu"
   },
   "AddPerson": "Izveidot personu",

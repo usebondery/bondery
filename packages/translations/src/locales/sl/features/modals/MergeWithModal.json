@@ -8,7 +8,7 @@
   "Continue": "Pokračovat",
   "CouldNotMerge": "Teh oseb ni bilo mogoče združiti",
   "DifferentPeopleError": "Izberi dve rúzné osoby.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Združevanja ni bilo mogoče začeti",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Propojení",
@@ -61,6 +61,5 @@
     "Pick": "Výber osob",
     "Process": "Spracovanie",
     "Resolve": "Rešení konfliktú"
-  },
-  "SuccessTitle": "Úspech"
+  }
 }

@@ -2,7 +2,6 @@
   "Description": "Просматривайте и управляйте данными контакта.",
   "DetailsPageTitle": "Данные човека",
   "FirstNameRequired": "Укажите имя",
-  "LanguageUpdated": "Язык обновлён",
   "LanguageUpdateFailed": "Неуспешно обновить язык",
   "lessThanMinuteAgo": "меньше минуты назад",
   "MyselfPageDescription": "Твойа карточка. Эти данные попадают в контакт при отправке или общем доступе.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Избери човека, чтобы увидеть детали.",
   "ProfileNotFound": "Профиль не найден",
   "ProfileNotFoundDescription": "Контакт твойего профиля не найден.",
-  "TimezoneUpdated": "Часовой пояс обновлён",
   "TimezoneUpdateFailed": "Неуспешно обновить часовой пояс",
   "Title": "Данные контакта",
   "ValidationErrorTitle": "Грешка проверки"

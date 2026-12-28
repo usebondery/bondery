@@ -12,7 +12,7 @@
     "CreateFailed": "Kunde ikke opret gruppeen",
     "CreateGroup": "Opret gruppe",
     "EmojiRequired": "Vælg en emoji",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Det var ikke muligt at oprette gruppen",
     "LabelInput": "Navn",
     "LabelPlaceholder": "t.ex. Familj, Job, Venner",
     "LabelRequired": "Ange ett navn",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Inga kontakter blev fundet",
     "SearchingLabel": "Söker…",
     "SuccessDescription": "Gruppe oprettet",
-    "SuccessTitle": "Færdigt",
     "Title": "Lägg till ny gruppe"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Stendg",
     "CouldNotAdd": "Det var ikke muligt at tilføje personer til {groupLabel}",
     "EmptyState": "Alla dina kontakter er redan i gruppeen, eller du har inga kontakter end.",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Det var ikke muligt at tilføje personer til gruppen",
     "LoadError": "Kunde ikke ladda kontakter",
     "LoadingMoreLabel": "Indlæser fler…",
     "LoadMoreError": "Kunde ikke ladda fler personer.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Söker…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} fanns redan i gruppeen)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} fanns redan i gruppeen)",
-    "SuccessMessage_one": "1 kontakt tillagd i {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kontakter tillagda i {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Færdigt",
     "Title": "Lägg till personer i {groupLabel}"
   },
   "AddPeopleToGroup": "Lägg till personer i gruppeen",
@@ -87,7 +83,7 @@
     "ColorRequired": "Vælg en farve",
     "CouldNotSave": "Kunne ikke gemme {name}",
     "EmojiRequired": "Vælg en emoji",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Kunne ikke gemme gruppen",
     "LabelInput": "Navn",
     "LabelPlaceholder": "t.ex. Familj, Job, Venner",
     "LabelRequired": "Ange ett navn",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Gemr…",
     "SaveChanges": "Gem ændringer",
     "SuccessDescription": "Gruppe opdateret",
-    "SuccessTitle": "Færdigt",
     "Title": "Redigera gruppe",
     "UpdateFailed": "Kunde ikke opdater gruppeen"
   },

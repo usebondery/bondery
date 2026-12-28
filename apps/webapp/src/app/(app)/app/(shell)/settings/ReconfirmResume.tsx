@@ -101,7 +101,7 @@ async function runResumedAction(options: {
         notifications.show(
           errorNotificationTemplate({
             description: getAuthUserFacingError(error, options.tCommon),
-            title: options.tCommon("feedback.errorTitle"),
+            title: options.tIntegration("CouldNotLink"),
           }),
         );
       }

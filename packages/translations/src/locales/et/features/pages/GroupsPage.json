@@ -12,7 +12,7 @@
     "CreateFailed": "Grupi loomine ei õnnestunud",
     "CreateGroup": "Loo grupp",
     "EmojiRequired": "Vali emoji",
-    "ErrorTitle": "Viga",
+    "ErrorTitle": "Rühma ei õnnestunud luua",
     "LabelInput": "Silt",
     "LabelPlaceholder": "nt pere, töö, sõbrad",
     "LabelRequired": "Lisa silt",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Kontakte ei leitud",
     "SearchingLabel": "Otsin…",
     "SuccessDescription": "Grupp loodi edukalt",
-    "SuccessTitle": "Õnnestus",
     "Title": "Lisa uus grupp"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Sulge",
     "CouldNotAdd": "Ei õnnestunud lisada inimesi rühma {groupLabel}",
     "EmptyState": "Kõik sinu kontaktid on juba selles grupis või sul pole veel ühtegi kontakti.",
-    "ErrorTitle": "Viga",
+    "ErrorTitle": "Inimesi ei õnnestunud rühma lisada",
     "LoadError": "Kontaktide laadimine ei õnnestunud",
     "LoadingMoreLabel": "Laadin veel…",
     "LoadMoreError": "Rohkem inimesi laadimine ei õnnestunud.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Otsin…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} oli juba grupis)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} olid juba grupis)",
-    "SuccessMessage_one": "1 kontakt lisati gruppi {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kontakti lisati gruppi {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Õnnestus",
     "Title": "Lisa inimesi gruppi {groupLabel}"
   },
   "AddPeopleToGroup": "Lisa inimesi gruppi",
@@ -87,7 +83,7 @@
     "ColorRequired": "Vali värv",
     "CouldNotSave": "{name} salvestamine ebaõnnestus",
     "EmojiRequired": "Vali emoji",
-    "ErrorTitle": "Viga",
+    "ErrorTitle": "Rühma ei õnnestunud salvestada",
     "LabelInput": "Silt",
     "LabelPlaceholder": "nt pere, töö, sõbrad",
     "LabelRequired": "Lisa silt",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Salvestan…",
     "SaveChanges": "Salvesta muudatused",
     "SuccessDescription": "Grupp uuendati edukalt",
-    "SuccessTitle": "Õnnestus",
     "Title": "Muuda gruppi",
     "UpdateFailed": "Grupi uuendamine ei õnnestunud"
   },

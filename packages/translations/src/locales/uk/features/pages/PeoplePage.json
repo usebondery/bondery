@@ -5,7 +5,7 @@
     "CouldNotCreate": "Не вдалося додати {name}",
     "CreatedTitle": "Додано {name}",
     "CreateFailed": "Не вдалося створити контакт. Спробуйте знову.",
-    "ErrorTitle": "Помилка",
+    "ErrorTitle": "Не вдалося додати особу",
     "FullNameInput": "Полное ім’я",
     "InvalidName": "Укажите коректное ім’я",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Укажите ім’я",
     "NameTooLong": "Ім’я має містити не більше не більше {max} символів",
     "SuccessDescription": "Контакт створено",
-    "SuccessTitle": "Готово",
     "Title": "Створити особи"
   },
   "AddPerson": "Створити особи",

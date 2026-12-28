@@ -5,7 +5,7 @@
   "CancelButton": "Cancel",
   "CouldNotShare": "Couldn't share that person",
   "ErrorDescription": "Failed to share the contact. Please try again.",
-  "ErrorTitle": "Couldn't complete that",
+  "ErrorTitle": "Couldn't share that person",
   "Fields": {
     "addresses": "Addresses",
     "avatar": "Avatar",

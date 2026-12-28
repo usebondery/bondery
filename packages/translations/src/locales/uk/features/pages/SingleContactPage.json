@@ -2,7 +2,6 @@
   "Description": "Просматривайте і керуйте даним і контакту.",
   "DetailsPageTitle": "Дані особи",
   "FirstNameRequired": "Укажите ім’я",
-  "LanguageUpdated": "Мова оновлено",
   "LanguageUpdateFailed": "Не вдалося оновити мова",
   "lessThanMinuteAgo": "меньше хвилин і назад",
   "MyselfPageDescription": "Ваша картка. Ці дані потрапляють до контакту, коли ви надсилаєте або ділитеся ним.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Виберіть особи, щоб побачити детали.",
   "ProfileNotFound": "Профіль не знайдено",
   "ProfileNotFoundDescription": "Контакт вашого профілю не знайдено.",
-  "TimezoneUpdated": "Часовий пояс оновлено",
   "TimezoneUpdateFailed": "Не вдалося оновити годиний пояс",
   "Title": "Дані контакту",
   "ValidationErrorTitle": "Помилка перевірки"

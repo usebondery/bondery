@@ -2,7 +2,6 @@
   "Description": "Pregledaj i upravljaj detaljima kontakta.",
   "DetailsPageTitle": "Detalji osobe",
   "FirstNameRequired": "Ime je obavezno",
-  "LanguageUpdated": "Jezik je uspješno ažuriran",
   "LanguageUpdateFailed": "Ažuriranje jezika nije uspjelo",
   "lessThanMinuteAgo": "prije manje od minute",
   "MyselfPageDescription": "Tvoja profilna kartica. Ove se informacije dijele kad šalješ ili dijeliš kontakt.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Odaberi osobu da vidiš detalje.",
   "ProfileNotFound": "Profil nije pronađen",
   "ProfileNotFoundDescription": "Tvoj kontakt profila nije pronađen.",
-  "TimezoneUpdated": "Vremenska zona je uspješno ažurirana",
   "TimezoneUpdateFailed": "Ažuriranje vremenske zone nije uspjelo",
   "Title": "Detalji kontakta",
   "ValidationErrorTitle": "Greška validacije"

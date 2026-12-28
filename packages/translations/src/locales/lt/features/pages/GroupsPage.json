@@ -12,7 +12,7 @@
     "CreateFailed": "Nepavyko sukurti grupės",
     "CreateGroup": "Sukurti grupę",
     "EmojiRequired": "Pasirink emoji",
-    "ErrorTitle": "Klaida",
+    "ErrorTitle": "Nepavyko sukurti grupės",
     "LabelInput": "Pavadinimas",
     "LabelPlaceholder": "pvz. Šeima, Darbas, Draugai",
     "LabelRequired": "Įvesk pavadinimą",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Kontaktų nerasta",
     "SearchingLabel": "Ieškoma…",
     "SuccessDescription": "Grupa sukurta",
-    "SuccessTitle": "Pavyko",
     "Title": "Pridėti naują grupę"
   },
   "AddPeopleModal": {
@@ -43,7 +42,7 @@
     "Close": "Uždaryti",
     "CouldNotAdd": "Nepavyko pridėti žmonių į {groupLabel}",
     "EmptyState": "Visi kontaktai jau šioje grupėje arba dar neturi kontaktų.",
-    "ErrorTitle": "Klaida",
+    "ErrorTitle": "Nepavyko pridėti žmonių į grupę",
     "LoadError": "Nepavyko įkelti kontaktų",
     "LoadingMoreLabel": "Kraunama daugiau…",
     "LoadMoreError": "Nepavyko įkelti daugiau asmenų.",
@@ -56,9 +55,6 @@
     "SkippedAlreadyInGroup_one": " ({skippedCount} jau buvo grupėje)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} jau buvo grupėje)",
     "SuccessMessage_few": "{count} kontaktai pridėti į {groupLabel}{skippedDetails}",
-    "SuccessMessage_one": "1 kontaktas pridėtas į {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kontaktų pridėta į {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Pavyko",
     "Title": "Pridėti asmenis į {groupLabel}"
   },
   "AddPeopleToGroup": "Pridėti asmenis į grupę",
@@ -91,7 +87,7 @@
     "ColorRequired": "Pasirink spalvą",
     "CouldNotSave": "Nepavyko išsaugoti {name}",
     "EmojiRequired": "Pasirink emoji",
-    "ErrorTitle": "Klaida",
+    "ErrorTitle": "Nepavyko išsaugoti grupės",
     "LabelInput": "Pavadinimas",
     "LabelPlaceholder": "pvz. Šeima, Darbas, Draugai",
     "LabelRequired": "Įvesk pavadinimą",
@@ -100,7 +96,6 @@
     "LoadingTitle": "Saugoma…",
     "SaveChanges": "Išsaugoti pakeitimus",
     "SuccessDescription": "Grupa atnaujinta",
-    "SuccessTitle": "Pavyko",
     "Title": "Redaguoti grupę",
     "UpdateFailed": "Nepavyko atnaujinti grupės"
   },

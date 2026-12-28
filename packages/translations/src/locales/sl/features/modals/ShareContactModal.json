@@ -5,7 +5,7 @@
   "CancelButton": "Prekliči",
   "CouldNotShare": "Tej osebi ni bilo mogoče deliti",
   "ErrorDescription": "Stika ni bilo mogoče deliti. Poskusi znova.",
-  "ErrorTitle": "Napaka",
+  "ErrorTitle": "Tej osebi ni bilo mogoče deliti",
   "Fields": {
     "addresses": "Naslovi",
     "avatar": "Avatar",

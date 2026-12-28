@@ -2,11 +2,9 @@
   "AddAction": "Προσθήκη",
   "AddHint": "Για να προσθέσεις σχέση, συμπλήρωσε όλα τα πεδία",
   "CreateError": "Δεν προστέθηκε η σχέση",
-  "CreateSuccess": "Η σχέση προστέθηκε",
   "DeleteError": "Δεν αφαιρέθηκε η σχέση",
-  "DeleteSuccess": "Η σχέση αφαιρέθηκε",
   "Empty": "Δεν υπάρχουν ακόμα σχέσεις.",
-  "ErrorTitle": "Σφάλμα",
+  "ErrorTitle": "Δεν ήταν δυνατή η αποθήκευση της σχέσης",
   "IsLabel": "είναι",
   "IsText": "->είναι",
   "LoadingMoreLabel": "Φόρτωση περισσότερων…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Αναζήτηση…",
   "SearchPlaceholder": "Αναζήτηση ατόμων…",
   "ShowOnGraph": "Εμφάνιση στο γράφημα",
-  "SuccessTitle": "Επιτυχία",
   "Title": "Σχέσεις",
   "Types": {
     "child": "Παιδί",
@@ -38,6 +35,5 @@
     "sibling": "Αδελφός/Αδελφή",
     "spouse": "Σύζυγος"
   },
-  "UpdateError": "Δεν ενημερώθηκε η σχέση",
-  "UpdateSuccess": "Η σχέση ενημερώθηκε"
+  "UpdateError": "Δεν ενημερώθηκε η σχέση"
 }

@@ -6,6 +6,5 @@
   "DownloadVCard": "vCard indir",
   "ExportError": "vCard indirilemedi",
   "ExportErrorDescription": "Kişi dışa aktarılamadı. Yeniden dene.",
-  "ExportSuccess": "Tamam",
   "ExportSuccessDescription": "vCard indirildi"
 }

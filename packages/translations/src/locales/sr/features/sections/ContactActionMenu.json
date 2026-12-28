@@ -6,6 +6,5 @@
   "DownloadVCard": "Preuzmi vCard",
   "ExportError": "Није могуће преузети vCard",
   "ExportErrorDescription": "Kontakt nije mogao da se izveze. Pokušaj ponovo.",
-  "ExportSuccess": "Erfolg",
   "ExportSuccessDescription": "vCard преузета"
 }

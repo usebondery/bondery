@@ -5,7 +5,7 @@
     "CouldNotCreate": "Nu s-a putut adăuga {name}",
     "CreatedTitle": "S-a adăugat {name}",
     "CreateFailed": "Nu s-a putut crea contactul. Încearcă din nou.",
-    "ErrorTitle": "Eroare",
+    "ErrorTitle": "Nu s-a putut adăuga persoana",
     "FullNameInput": "Nume complet",
     "InvalidName": "Introdu un nume valid",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Introdu un nume",
     "NameTooLong": "Numele nu poate depăși {max} caractere",
     "SuccessDescription": "Contact creat",
-    "SuccessTitle": "Succes",
     "Title": "Creează o persoană"
   },
   "AddPerson": "Creează o persoană",

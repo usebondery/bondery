@@ -8,7 +8,7 @@
   "Continue": "Продолжить",
   "CouldNotMerge": "Не удалось объединить этих людей",
   "DifferentPeopleError": "Выберите двух разных людей.",
-  "ErrorTitle": "Ошибка",
+  "ErrorTitle": "Не удалось запустить слияние",
   "Fields": {
     "avatar": "Аватар",
     "connections": "Связи",
@@ -61,6 +61,5 @@
     "Pick": "Выбрать людей",
     "Process": "Обработка",
     "Resolve": "Разрешить конфликты"
-  },
-  "SuccessTitle": "Готово"
+  }
 }

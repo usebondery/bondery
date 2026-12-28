@@ -6,6 +6,5 @@
   "DownloadVCard": "Trasferire vCard",
   "ExportError": "Impossibile scaricare la vCard",
   "ExportErrorDescription": "Impossibile exportar o contatto. Riprova.",
-  "ExportSuccess": "Concluído",
   "ExportSuccessDescription": "vCard scaricata"
 }

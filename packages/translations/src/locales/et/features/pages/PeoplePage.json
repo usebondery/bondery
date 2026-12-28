@@ -5,7 +5,7 @@
     "CouldNotCreate": "{name} ei õnnestunud lisada",
     "CreatedTitle": "Lisatud {name}",
     "CreateFailed": "Kontakti loomine ei õnnestunud. Proovi uuesti.",
-    "ErrorTitle": "Viga",
+    "ErrorTitle": "Isikut ei õnnestunud lisada",
     "FullNameInput": "Täisnimi",
     "InvalidName": "Lisa kehtiv nimi",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Lisa nimi",
     "NameTooLong": "Nimi tohib olla kuni {max} märki",
     "SuccessDescription": "Kontakt loodi edukalt",
-    "SuccessTitle": "Õnnestus",
     "Title": "Loo inimene"
   },
   "AddPerson": "Loo inimene",

@@ -5,7 +5,7 @@
     "CouldNotCreate": "{name}-tietoa ei voitu lisätä",
     "CreatedTitle": "{name} lisätty",
     "CreateFailed": "Yhteystiedon luonti epäonnistui. Yritä uudelleen.",
-    "ErrorTitle": "Virhe",
+    "ErrorTitle": "Henkilöä ei voitu lisätä",
     "FullNameInput": "Koko nimi",
     "InvalidName": "Anna kelvollinen nimi",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Anna nimi",
     "NameTooLong": "Nimi saa olla enintään {max} merkkiä",
     "SuccessDescription": "Yhteystieto luotiin",
-    "SuccessTitle": "Onnistui",
     "Title": "Luo henkilö"
   },
   "AddPerson": "Luo henkilö",

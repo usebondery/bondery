@@ -6,6 +6,5 @@
   "DownloadVCard": "Lataa vCard",
   "ExportError": "vCard-tiedostoa ei voitu ladata",
   "ExportErrorDescription": "Yhteystiedon vienti epäonnistui. Yritä uudelleen.",
-  "ExportSuccess": "Onnistui",
   "ExportSuccessDescription": "vCard ladattu"
 }

@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Meklēt pēc vārda vai adreses…",
   "Back": "Atpakaļ",
+  "CouldNotFindLocation": "Nevar atrast jūsu atrašanās vietu",
   "Empty": "Pagaidām nav kontaktu ar koordinātēm. Lai sāktu, pievieno adresi vai atrašanās vietu.",
   "MyLocation": "Mana atrašanās vieta",
   "MyLocationDenied": "Piekļuve atrašanās vietai ir bloķēta. Pārlūkprogrammas iestatījumos atļauj šīs vietnes atrašanās vietu un pēc tam mēģini vēlreiz.",

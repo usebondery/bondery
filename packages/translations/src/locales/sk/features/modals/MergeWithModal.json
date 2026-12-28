@@ -8,7 +8,7 @@
   "Continue": "Pokračovať",
   "CouldNotMerge": "Týchto ľudí sa nepodarilo zlúčiť",
   "DifferentPeopleError": "Vyberte dve rúzné osoby.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Zlúčenie sa nepodarilo spustiť",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Propojení",
@@ -61,6 +61,5 @@
     "Pick": "Výber osôb",
     "Process": "Spracovanie",
     "Resolve": "Rešení konfliktú"
-  },
-  "SuccessTitle": "Úspech"
+  }
 }

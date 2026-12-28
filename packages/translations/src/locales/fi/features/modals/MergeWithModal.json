@@ -8,7 +8,7 @@
   "Continue": "Jatka",
   "CouldNotMerge": "Näitä henkilöitä ei voitu yhdistää",
   "DifferentPeopleError": "Valitse kaksi eri henkilöä.",
-  "ErrorTitle": "Virhe",
+  "ErrorTitle": "Yhdistämistä ei voitu aloittaa",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Yhteydet",
@@ -61,6 +61,5 @@
     "Pick": "Valitse henkilöt",
     "Process": "Käsittely",
     "Resolve": "Ratkaise ristiriidat"
-  },
-  "SuccessTitle": "Onnistui"
+  }
 }

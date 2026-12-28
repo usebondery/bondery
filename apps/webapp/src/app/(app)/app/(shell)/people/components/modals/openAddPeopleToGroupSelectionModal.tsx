@@ -127,11 +127,11 @@ function AddPeopleToGroupSelectionForm({
       notifications.show(
         errorNotificationTemplate({
           description: t("LoadError"),
-          title: tCommon("feedback.errorTitle"),
+          title: t("CouldNotLoad"),
         }),
       );
     }
-  }, [isGroupsError, isContactsError, membershipQueries, t, tCommon]);
+  }, [isGroupsError, isContactsError, membershipQueries, t]);
 
   // Seed the local selection once, when every query has loaded. Doing it while rendering
   // shows the loaded state in the same pass instead of one render later.

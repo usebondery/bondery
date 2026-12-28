@@ -1,20 +1,4 @@
-import { existsSync } from "node:fs";
-import { delimiter, dirname, join } from "node:path";
-
-/** Node beside Cursor Agent has no npm. PATH still has a Node that does. */
-function findWindowsNpxCli(execPath) {
-  const besideNode = join(dirname(execPath), "node_modules", "npm", "bin", "npx-cli.js");
-  if (existsSync(besideNode)) {
-    return besideNode;
-  }
-  for (const dir of (process.env.PATH ?? "").split(delimiter)) {
-    const inDir = join(dir, "node_modules", "npm", "bin", "npx-cli.js");
-    if (existsSync(inDir)) {
-      return inDir;
-    }
-  }
-  return besideNode;
-}
+import { dirname, join } from "node:path";
 
 /**
  * The command that runs `npx <args>` without a shell. On Windows `npx` is a .cmd shim, which
@@ -31,6 +15,6 @@ export function npxCommand(
   if (platform !== "win32") {
     return { args, command: "npx" };
   }
-  const npxCli = findWindowsNpxCli(execPath);
+  const npxCli = join(dirname(execPath), "node_modules", "npm", "bin", "npx-cli.js");
   return { args: [npxCli, ...args], command: execPath };
 }

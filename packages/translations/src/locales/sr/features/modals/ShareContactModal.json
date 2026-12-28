@@ -5,7 +5,7 @@
   "CancelButton": "Abbrechen",
   "CouldNotShare": "Није могуће поделити ту особу",
   "ErrorDescription": "Kontakt konnte nicht geteilt werden. Bitte versuche es erneut.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Није могуће поделити ту особу",
   "Fields": {
     "addresses": "Adressen",
     "avatar": "Avatar",

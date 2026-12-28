@@ -5,7 +5,7 @@
     "CouldNotCreate": "Није могуће додати {name}",
     "CreatedTitle": "{name} је додато",
     "CreateFailed": "Kreiranje kontakta nije uspelo. Pokušaj ponovno.",
-    "ErrorTitle": "Greška",
+    "ErrorTitle": "Није могуће додати особу",
     "FullNameInput": "Puno ime",
     "InvalidName": "Dodaj valjano ime",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Dodaj ime",
     "NameTooLong": "Ime smije imati najviše {max} znakova",
     "SuccessDescription": "Kontakt je uspešno stvoren",
-    "SuccessTitle": "Uspjeh",
     "Title": "Kreirati osobu"
   },
   "AddPerson": "Kreirati osobu",

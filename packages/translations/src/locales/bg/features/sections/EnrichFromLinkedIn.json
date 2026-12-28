@@ -14,7 +14,7 @@
   "EnrichingDescription": "Получаем актуальные данные из LinkedIn. Это может занять немного времени…",
   "EnrichingTitle": "Обогащение из LinkedIn",
   "ErrorDescription": "Неуспешно обогатить контакт из LinkedIn.",
-  "ErrorTitle": "Обогащение неуспешно",
+  "ErrorTitle": "Не успях да добавя информация от LinkedIn",
   "ExtensionNotRespondingDescription": "Расширение Bondery не ответило вовремя. Убедитесь, что оно включено, и повторите попытку.",
   "ExtensionNotRespondingTitle": "Расширение не отвечает",
   "ExtensionRequiredMessage": "Для обогащения контактов из LinkedIn нужно расширение Bondery для Chrome. Установите его из Chrome Web Store.",

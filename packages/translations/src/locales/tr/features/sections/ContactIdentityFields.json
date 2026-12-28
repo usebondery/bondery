@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Kişi",
+  "CouldNotSaveField": "Bu alan kaydedilemedi",
   "FieldUpdated": "{label} güncellendi",
   "FirstNamePlaceholder": "Ad",
   "FirstNameSuccessLabel": "Ad",

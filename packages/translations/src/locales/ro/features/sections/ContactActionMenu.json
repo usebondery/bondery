@@ -6,6 +6,5 @@
   "DownloadVCard": "Descarcă vCard",
   "ExportError": "Nu s-a putut descărca vCard",
   "ExportErrorDescription": "Nu s-a putut exporta contactul. Încearcă din nou.",
-  "ExportSuccess": "Succes",
   "ExportSuccessDescription": "vCard descărcată"
 }

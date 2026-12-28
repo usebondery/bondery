@@ -8,7 +8,7 @@
   "Continue": "Doorgaan",
   "CouldNotMerge": "Die mensen konden niet worden samengevoegd",
   "DifferentPeopleError": "Kies twee verschillende personen.",
-  "ErrorTitle": "Fout",
+  "ErrorTitle": "Het samenvoegen is niet gelukt",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Koppelingen",
@@ -61,6 +61,5 @@
     "Pick": "Personen kiezen",
     "Process": "Verwerken",
     "Resolve": "Conflicten oplossen"
-  },
-  "SuccessTitle": "Gelukt"
+  }
 }

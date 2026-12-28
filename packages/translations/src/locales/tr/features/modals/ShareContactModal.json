@@ -5,7 +5,7 @@
   "CancelButton": "İptal",
   "CouldNotShare": "O kişiyi paylaşamadım",
   "ErrorDescription": "Kişi paylaşılamadı. Yeniden dene.",
-  "ErrorTitle": "Hata",
+  "ErrorTitle": "O kişiyi paylaşamadım",
   "Fields": {
     "addresses": "Adresler",
     "avatar": "Profil fotoğrafı",

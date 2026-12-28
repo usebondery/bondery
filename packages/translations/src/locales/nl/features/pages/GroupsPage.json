@@ -12,7 +12,7 @@
     "CreateFailed": "Kan groep niet aanmaken",
     "CreateGroup": "Groep aanmaken",
     "EmojiRequired": "Selecteer een emoji",
-    "ErrorTitle": "Fout",
+    "ErrorTitle": "De groep kon niet worden aangemaakt",
     "LabelInput": "Label",
     "LabelPlaceholder": "bijv. Familie, Werk, Vrienden",
     "LabelRequired": "Voeg een label toe",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Geen contacten gevonden",
     "SearchingLabel": "Zoeken…",
     "SuccessDescription": "Groep aangemaakt",
-    "SuccessTitle": "Gelukt",
     "Title": "Nieuwe groep toevoegen"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Sluiten",
     "CouldNotAdd": "Het lukte niet om mensen toe te voegen aan {groupLabel}",
     "EmptyState": "Al je contacten zitten al in deze groep, of je hebt nog geen contacten.",
-    "ErrorTitle": "Fout",
+    "ErrorTitle": "Het lukte niet om mensen aan de groep toe te voegen",
     "LoadError": "Kan contacten niet laden",
     "LoadingMoreLabel": "Meer laden…",
     "LoadMoreError": "Kan niet meer personen laden.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Zoeken…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} zat al in de groep)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} zaten al in de groep)",
-    "SuccessMessage_one": "1 contact toegevoegd aan {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} contacten toegevoegd aan {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Gelukt",
     "Title": "Personen toevoegen aan {groupLabel}"
   },
   "AddPeopleToGroup": "Personen aan groep toevoegen",
@@ -87,7 +83,7 @@
     "ColorRequired": "Selecteer een kleur",
     "CouldNotSave": "{name} kon niet worden opgeslagen",
     "EmojiRequired": "Selecteer een emoji",
-    "ErrorTitle": "Fout",
+    "ErrorTitle": "De groep kon niet worden opgeslagen",
     "LabelInput": "Label",
     "LabelPlaceholder": "bijv. Familie, Werk, Vrienden",
     "LabelRequired": "Voeg een label toe",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Opslaan…",
     "SaveChanges": "Wijzigingen opslaan",
     "SuccessDescription": "Groep bijgewerkt",
-    "SuccessTitle": "Gelukt",
     "Title": "Groep bewerken",
     "UpdateFailed": "Kan groep niet bijwerken"
   },

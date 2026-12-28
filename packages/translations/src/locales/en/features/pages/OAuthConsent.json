@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome Extension",
   "Deny": "Deny",
   "Description": "{clientName} is requesting access to your Bondery account.",
-  "ErrorTitle": "Authorization Error",
+  "ErrorTitle": "Couldn't authorize",
   "InvalidRequest": "Invalid authorization request.",
   "LoopbackWarning": "This app is running on this computer (localhost). Continue only if you started it.",
   "MissingAuthorizationId": "Missing authorization request. Please try again from the application.",

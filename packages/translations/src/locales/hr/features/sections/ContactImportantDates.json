@@ -7,13 +7,12 @@
   "DeleteAction": "Izbrisati",
   "DraftIncompleteError": "Za novi datum unesi sve podatke.",
   "Empty": "Još nema važnih datuma.",
-  "ErrorTitle": "Greška",
+  "ErrorTitle": "Nije moguće spremiti datume",
   "NotePlaceholder": "Neobavezna bilješka",
   "NotifyDayBefore": "Obavijesti {count} dan ranije",
   "NotifyDaysBefore": "Obavijesti {count} dana ranije",
   "NotifyMe": "Obavijesti me",
   "NotifyNone": "Ne obavještavaj",
-  "SuccessTitle": "Uspjeh",
   "Title": "Važni datumi",
   "TypeDisabledBirthdateHint": "{firstName} već ima rođendan",
   "TypeDisabledHint": "{firstName} već ima rođendan ili imendan",
@@ -27,6 +26,5 @@
     "other": "Ostalo"
   },
   "UniqueTypeError": "Može se dodati samo jedan {type}.",
-  "UpdateError": "Ažuriranje važnih datuma nije uspjelo",
-  "UpdateSuccess": "Važni datumi su uspješno ažurirani"
+  "UpdateError": "Ažuriranje važnih datuma nije uspjelo"
 }

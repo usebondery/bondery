@@ -7,13 +7,12 @@
   "DeleteAction": "Poista",
   "DraftIncompleteError": "Lisätäksesi uuden päivämäärän täytä kaikki tiedot.",
   "Empty": "Ei vielä tärkeitä päivämääriä.",
-  "ErrorTitle": "Virhe",
+  "ErrorTitle": "Päivämääriä ei voitu tallentaa",
   "NotePlaceholder": "Valinnainen muistiinpano",
   "NotifyDayBefore": "Ilmoita {count} päivä ennen",
   "NotifyDaysBefore": "Ilmoita {count} päivää ennen",
   "NotifyMe": "Ilmoita minulle",
   "NotifyNone": "Älä ilmoita",
-  "SuccessTitle": "Onnistui",
   "Title": "Tärkeät päivämäärät",
   "TypeDisabledBirthdateHint": "{firstName} on jo määrittänyt syntymäpäivän",
   "TypeDisabledHint": "{firstName} on jo määrittänyt syntymäpäivän tai nimipäivän",
@@ -27,6 +26,5 @@
     "other": "Muu"
   },
   "UniqueTypeError": "Vain yksi {type} voidaan lisätä.",
-  "UpdateError": "Tärkeiden päivämäärien päivitys epäonnistui",
-  "UpdateSuccess": "Tärkeät päivämäärät päivitettiin"
+  "UpdateError": "Tärkeiden päivämäärien päivitys epäonnistui"
 }

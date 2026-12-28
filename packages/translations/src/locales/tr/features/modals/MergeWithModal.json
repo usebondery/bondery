@@ -8,7 +8,7 @@
   "Continue": "Devam",
   "CouldNotMerge": "Bu kişileri birleştiremedim",
   "DifferentPeopleError": "İki farklı kişi seç.",
-  "ErrorTitle": "Hata",
+  "ErrorTitle": "Birleştirme işlemi başlatılamadı",
   "Fields": {
     "avatar": "Profil fotoğrafı",
     "connections": "Bağlantılar",
@@ -61,6 +61,5 @@
     "Pick": "Kişileri seç",
     "Process": "İşle",
     "Resolve": "Çakışmaları çöz"
-  },
-  "SuccessTitle": "Başarılı"
+  }
 }

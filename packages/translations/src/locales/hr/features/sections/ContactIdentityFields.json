@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Kontakt",
+  "CouldNotSaveField": "Nije moguće spremiti to polje",
   "FieldUpdated": "{label} je ažuriran",
   "FirstNamePlaceholder": "Ime",
   "FirstNameSuccessLabel": "Ime",

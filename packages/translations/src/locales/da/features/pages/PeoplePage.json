@@ -5,7 +5,7 @@
     "CouldNotCreate": "Kunne ikke tilføje {name}",
     "CreatedTitle": "{name} tilføjet",
     "CreateFailed": "Kunde ikke opret kontakten. FörSøg igen.",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Kunne ikke tilføje personen",
     "FullNameInput": "Fuldstændigt navn",
     "InvalidName": "Ange ett giltigt navn",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Ange ett navn",
     "NameTooLong": "Navnet får ikke vara længere end {max} tecken",
     "SuccessDescription": "Kontakten oprettet",
-    "SuccessTitle": "Færdigt",
     "Title": "Opret person"
   },
   "AddPerson": "Opret person",

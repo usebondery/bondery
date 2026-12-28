@@ -12,7 +12,7 @@
   "EnrichingDescription": "De nieuwste gegevens van LinkedIn ophalen. Dit kan even duren…",
   "EnrichingTitle": "Verrijken vanuit LinkedIn",
   "ErrorDescription": "Kan het contact niet verrijken vanuit LinkedIn.",
-  "ErrorTitle": "Verrijking mislukt",
+  "ErrorTitle": "Kon geen gegevens uit LinkedIn ophalen",
   "ExtensionNotRespondingDescription": "De Bondery-extensie reageerde niet op tijd. Controleer of die aan staat en probeer het opnieuw.",
   "ExtensionNotRespondingTitle": "Extensie reageert niet",
   "ExtensionRequiredMessage": "De Bondery Chrome-extensie is nodig om contacten vanuit LinkedIn te verrijken. Installeer die via de Chrome Web Store om door te gaan.",

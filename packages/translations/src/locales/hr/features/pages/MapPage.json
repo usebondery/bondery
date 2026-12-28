@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Traži po imenu ili adresi…",
   "Back": "Natrag",
+  "CouldNotFindLocation": "Nije moguće pronaći vašu lokaciju",
   "Empty": "Još nema kontakata s koordinatama. Dodaj adresu ili lokaciju.",
   "MyLocation": "Moja lokacija",
   "MyLocationDenied": "Pristup lokaciji je blokiran. Dozvoli lokaciju za ovu stranicu u postavkama preglednika, zatim pokušaj ponovno.",

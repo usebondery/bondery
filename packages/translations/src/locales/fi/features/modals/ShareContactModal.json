@@ -5,7 +5,7 @@
   "CancelButton": "Peruuta",
   "CouldNotShare": "En voinut jakaa kyseistä henkilöä",
   "ErrorDescription": "Yhteystiedon jakaminen epäonnistui. Yritä uudelleen.",
-  "ErrorTitle": "Virhe",
+  "ErrorTitle": "En voinut jakaa kyseistä henkilöä",
   "Fields": {
     "addresses": "Osoitteet",
     "avatar": "Avatar",

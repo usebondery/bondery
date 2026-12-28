@@ -12,7 +12,7 @@
     "CreateFailed": "Δεν δημιουργήθηκε η ομάδα",
     "CreateGroup": "Δημιουργία ομάδας",
     "EmojiRequired": "Επίλεξε ένα emoji",
-    "ErrorTitle": "Σφάλμα",
+    "ErrorTitle": "Δεν ήταν δυνατή η δημιουργία της ομάδας",
     "LabelInput": "Όνομα",
     "LabelPlaceholder": "π.χ. Οικογένεια, Δουλειά, Φίλοι",
     "LabelRequired": "Πρόσθεσε ένα όνομα",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Δεν βρέθηκαν επαφές",
     "SearchingLabel": "Αναζήτηση…",
     "SuccessDescription": "Η ομάδα δημιουργήθηκε",
-    "SuccessTitle": "Επιτυχία",
     "Title": "Προσθήκη νέας ομάδας"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Κλείσιμο",
     "CouldNotAdd": "Δεν ήταν δυνατή η προσθήκη ατόμων στο {groupLabel}",
     "EmptyState": "Όλες οι επαφές σου είναι ήδη σε αυτή την ομάδα ή δεν έχεις ακόμα επαφές.",
-    "ErrorTitle": "Σφάλμα",
+    "ErrorTitle": "Δεν ήταν δυνατή η προσθήκη ατόμων στην ομάδα",
     "LoadError": "Δεν φορτώθηκαν οι επαφές",
     "LoadingMoreLabel": "Φόρτωση περισσότερων…",
     "LoadMoreError": "Δεν φορτώθηκαν περισσότερα άτομα.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Αναζήτηση…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} ήταν ήδη στην ομάδα)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} ήταν ήδη στην ομάδα)",
-    "SuccessMessage_one": "1 επαφή προστέθηκε στην ομάδα {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} επαφές προστέθηκαν στην ομάδα {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Επιτυχία",
     "Title": "Προσθήκη ατόμων στην ομάδα {groupLabel}"
   },
   "AddPeopleToGroup": "Προσθήκη ατόμων στην ομάδα",
@@ -87,7 +83,7 @@
     "ColorRequired": "Επίλεξε ένα χρώμα",
     "CouldNotSave": "Δεν ήταν δυνατή η αποθήκευση του {name}",
     "EmojiRequired": "Επίλεξε ένα emoji",
-    "ErrorTitle": "Σφάλμα",
+    "ErrorTitle": "Δεν ήταν δυνατή η αποθήκευση της ομάδας",
     "LabelInput": "Όνομα",
     "LabelPlaceholder": "π.χ. Οικογένεια, Δουλειά, Φίλοι",
     "LabelRequired": "Πρόσθεσε ένα όνομα",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Αποθήκευση…",
     "SaveChanges": "Αποθήκευση αλλαγών",
     "SuccessDescription": "Η ομάδα ενημερώθηκε",
-    "SuccessTitle": "Επιτυχία",
     "Title": "Επεξεργασία ομάδας",
     "UpdateFailed": "Δεν ενημερώθηκε η ομάδα"
   },

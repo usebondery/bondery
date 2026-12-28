@@ -6,6 +6,5 @@
   "DownloadVCard": "Завантажити vCard",
   "ExportError": "Не вдалося завантажити vCard",
   "ExportErrorDescription": "Не вдалося експортувати контакт. Спробуйте знову.",
-  "ExportSuccess": "Готово",
   "ExportSuccessDescription": "vCard завантажено"
 }

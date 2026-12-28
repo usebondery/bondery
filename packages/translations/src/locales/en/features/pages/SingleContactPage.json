@@ -2,7 +2,6 @@
   "Description": "View and manage details of your contact.",
   "DetailsPageTitle": "Person's details",
   "FirstNameRequired": "First name is required",
-  "LanguageUpdated": "Language updated",
   "LanguageUpdateFailed": "Failed to update language",
   "lessThanMinuteAgo": "less than a minute ago",
   "MyselfPageDescription": "Your profile card. This information is shared when you send or share your contact.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Please select a person to view their details.",
   "ProfileNotFound": "Profile not found",
   "ProfileNotFoundDescription": "Your profile contact could not be found.",
-  "TimezoneUpdated": "Timezone updated",
   "TimezoneUpdateFailed": "Failed to update timezone",
   "Title": "Contact Details",
   "ValidationErrorTitle": "Validation Error"

@@ -12,7 +12,7 @@
     "CreateFailed": "No se ha podido crear el grupo",
     "CreateGroup": "Crear grupo",
     "EmojiRequired": "Selecciona un emoji",
-    "ErrorTitle": "Error",
+    "ErrorTitle": "No se ha podido crear el grupo",
     "LabelInput": "Etiqueta",
     "LabelPlaceholder": "p. ej., Familia, Trabajo, Amigos",
     "LabelRequired": "Añade una etiqueta",
@@ -26,7 +26,6 @@
     "NoContactsFound": "No se han encontrado contactos",
     "SearchingLabel": "Buscando…",
     "SuccessDescription": "Grupo creado correctamente",
-    "SuccessTitle": "Correcto",
     "Title": "Añadir grupo nuevo"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Cerrar",
     "CouldNotAdd": "No se han podido añadir personas a {groupLabel}",
     "EmptyState": "Todos tus contactos ya están en este grupo, o aún no tienes contactos.",
-    "ErrorTitle": "Error",
+    "ErrorTitle": "No se han podido añadir personas al grupo",
     "LoadError": "No se han podido cargar los contactos",
     "LoadingMoreLabel": "Cargando más…",
     "LoadMoreError": "No se han podido cargar más personas.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Buscando…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} ya estaba en el grupo)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} ya estaban en el grupo)",
-    "SuccessMessage_one": "1 contacto añadido a {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} contactos añadidos a {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Correcto",
     "Title": "Añadir personas a {groupLabel}"
   },
   "AddPeopleToGroup": "Añadir personas al grupo",
@@ -87,7 +83,7 @@
     "ColorRequired": "Selecciona un color",
     "CouldNotSave": "No se ha podido guardar {name}",
     "EmojiRequired": "Selecciona un emoji",
-    "ErrorTitle": "Error",
+    "ErrorTitle": "No se ha podido guardar el grupo",
     "LabelInput": "Etiqueta",
     "LabelPlaceholder": "p. ej., Familia, Trabajo, Amigos",
     "LabelRequired": "Añade una etiqueta",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Guardando…",
     "SaveChanges": "Guardar cambios",
     "SuccessDescription": "Grupo actualizado correctamente",
-    "SuccessTitle": "Correcto",
     "Title": "Editar grupo",
     "UpdateFailed": "No se ha podido actualizar el grupo"
   },

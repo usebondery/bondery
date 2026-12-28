@@ -5,7 +5,7 @@
   "CancelButton": "Avbryt",
   "CouldNotShare": "Kunne ikke dele den personen",
   "ErrorDescription": "Kunne ikke dele kontakten. Prøv igjen.",
-  "ErrorTitle": "Feil",
+  "ErrorTitle": "Kunne ikke dele den personen",
   "Fields": {
     "addresses": "Adresser",
     "avatar": "Avatar",

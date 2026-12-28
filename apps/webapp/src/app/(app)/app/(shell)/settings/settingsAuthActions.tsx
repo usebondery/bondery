@@ -36,9 +36,10 @@ async function confirmUnlinkProvider(options: {
   identities: UserIdentity[];
   onUnlinked: (provider: "github" | "linkedin") => void;
   provider: "github" | "linkedin";
+  t: TranslateFn<"SettingsPage", "Profile">;
   tCommon: TranslateFn<"common">;
 }): Promise<void> {
-  const { provider, tCommon } = options;
+  const { provider, t, tCommon } = options;
   try {
     const targetIdentity = options.identities.find((identity) =>
       identityMatchesProvider(identity, provider),
@@ -61,7 +62,7 @@ async function confirmUnlinkProvider(options: {
     notifications.show(
       errorNotificationTemplate({
         description: getAuthUserFacingError(error, tCommon),
-        title: tCommon("feedback.errorTitle"),
+        title: t("CouldNotUnlinkAccount"),
       }),
     );
   }
@@ -189,7 +190,7 @@ export function openRevokeApiKeyConfirm(options: {
         notifications.show(
           errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),
-            title: tCommon("feedback.errorTitle"),
+            title: t("CouldNotRevoke"),
           }),
         );
       }
@@ -227,7 +228,7 @@ export function openRevokeMcpConsentConfirm(options: {
         notifications.show(
           errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),
-            title: tCommon("feedback.errorTitle"),
+            title: t("CouldNotRevoke"),
           }),
         );
       }

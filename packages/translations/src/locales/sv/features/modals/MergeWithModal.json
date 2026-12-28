@@ -8,7 +8,7 @@
   "Continue": "Fortsätt",
   "CouldNotMerge": "Det gick inte att slå samman dessa personer",
   "DifferentPeopleError": "Välj två olika personer.",
-  "ErrorTitle": "Fel",
+  "ErrorTitle": "Det gick inte att starta sammanslagningen",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Kopplingar",
@@ -61,6 +61,5 @@
     "Pick": "Välj personer",
     "Process": "Bearbetar",
     "Resolve": "Lös konflikter"
-  },
-  "SuccessTitle": "Klart"
+  }
 }

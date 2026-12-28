@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome proširenje",
   "Deny": "Odbiti",
   "Description": "{clientName} traži pristup tvom Bondery računu.",
-  "ErrorTitle": "Greška autorizacije",
+  "ErrorTitle": "Nije moguće autorizirati",
   "InvalidRequest": "Nevaljan zahtjev za autorizaciju.",
   "LoopbackWarning": "Ova aplikacija radi na ovom računalu (localhost). Nastavi samo ako si je ti pokrenuo.",
   "MissingAuthorizationId": "Nedostaje zahtjev za autorizaciju. Pokušaj ponovno iz aplikacije.",

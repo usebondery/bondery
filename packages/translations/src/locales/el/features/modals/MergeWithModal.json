@@ -8,7 +8,7 @@
   "Continue": "Συνέχεια",
   "CouldNotMerge": "Δεν ήταν δυνατή η συγχώνευση αυτών των ατόμων",
   "DifferentPeopleError": "Διάλεξε δύο διαφορετικά άτομα.",
-  "ErrorTitle": "Σφάλμα",
+  "ErrorTitle": "Δεν ήταν δυνατή η εκκίνηση της συγχώνευσης",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Συνδέσεις",
@@ -61,6 +61,5 @@
     "Pick": "Επιλογή ατόμων",
     "Process": "Επεξεργασία",
     "Resolve": "Επίλυση διαφορών"
-  },
-  "SuccessTitle": "Επιτυχία"
+  }
 }

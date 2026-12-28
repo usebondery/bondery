@@ -8,7 +8,7 @@
   "Continue": "Nastaviti",
   "CouldNotMerge": "Nije moguće spojiti te ljude",
   "DifferentPeopleError": "Odaberi dvije različite osobe.",
-  "ErrorTitle": "Greška",
+  "ErrorTitle": "Nije moguće pokrenuti spajanje",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Veze",
@@ -61,6 +61,5 @@
     "Pick": "Odaberi osobe",
     "Process": "Obrada",
     "Resolve": "Riješi sukobe"
-  },
-  "SuccessTitle": "Uspjeh"
+  }
 }

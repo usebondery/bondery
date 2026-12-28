@@ -34,13 +34,12 @@ Copy rules for titles live here. Voice and punctuation: [ux-writing.md](./ux-wri
 | `"invisible"`    | 4        | Forbidden. Prefer the control when it can show the result.                   |
 | `"long-running"` | 5        | Optional. Use with `notifications.update` to replace a loading notification. |
 
-Without a reason the call does not compile. `reason` is not passed to Mantine. The title is the message. `description` is optional and only a second useful fact.
+Without a reason the call does not compile. `reason: "undo"` does not compile. `reason` is not passed to Mantine. The title is the message. `description` is optional and only a second useful fact.
 
 Biome plugins:
 
-- `biome/plugins/use-success-notification-reason.grit` — every `successNotificationTemplate` call must pass `reason`. Do not pass `"undo"`.
 - `biome/plugins/use-notification-template.grit` — do not hand-roll a payload with `color` and `title`.
-- `biome/plugins/no-generic-catalog-copy.grit` — English catalog values must not be only `Success` or `Error`, must not contain `successfully`, and must not use `(s)` plurals.
+- `biome/plugins/no-generic-catalog-copy.grit` — English catalog values must not be only `Success`, `Error`, `Saved`, or `Couldn't complete that`, must not contain `successfully`, and must not use `(s)` plurals. The notes status `savedTitle` / `SavedTitle` and the mobile key `common.feedback.errorTitle` are the exceptions.
 
 Failures: the title says what failed (`Couldn't delete Anna`). The description says what to do next. English uses one form: `Couldn't …`. API errors keep `getUserFacingError` for the description.
 
@@ -54,14 +53,14 @@ A notification with an action stays open for `ACTION_NOTIFICATION_AUTO_CLOSE_MS`
 
 A notification must never just vanish. The user should see that it will close and when.
 
-| Rule                                                                                                                           | Why                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
-| **Notifications stack.** Several open notifications fold into one pile (`layout="stacked"`). Expand the pile to read each one. | One glance shows that more than one thing needs attention. |
-| **Every notification that closes by itself shows a progress line** (`withAutoCloseProgress`).                                  | The user expects the close.                                |
-| **A notification that stays has no line.** Loading or status with `autoClose: false`.                                          | A countdown that never ends would lie.                     |
-| **The result replaces the loading notification.** Use `notifications.update` with a success or error template.                 | `notifications.update` merges shallowly.                   |
-| **Show at most three at once** (`limit: 3`).                                                                                   | The rule of three.                                         |
-| **A notification that stays holds a slot.** Keep at most one of them open at a time.                                           | Three that never close fill the limit.                     |
+| Rule                                                                                                                           | Why                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Notifications stack.** Several open notifications fold into one pile (`layout="stacked"`). Expand the pile to read each one. | One glance shows that more than one thing needs attention.                                                                           |
+| **Every notification that closes by itself shows a progress line** (`withAutoCloseProgress`).                                  | The user expects the close.                                                                                                          |
+| **A notification that stays has no line.** Loading or status with `autoClose: false`.                                          | A countdown that never ends would lie.                                                                                               |
+| **The result replaces the loading notification.** Use `notifications.update` with a success or error template.                 | `notifications.update` merges shallowly: a field you omit keeps the loading value, so the result must set `autoClose` and `loading`. |
+| **Show at most three at once** (`limit: 3`).                                                                                   | Three is enough to scan. More than three hides older toasts behind the pile.                                                         |
+| **A notification that stays holds a slot.** Keep at most one of them open at a time.                                           | Three that never close fill the limit.                                                                                               |
 
 **Implementation:** both web apps render `<Notifications {...BONDERY_NOTIFICATIONS_PROPS} />` from `@bondery/mantine-next`. Mobile uses `apps/mobile/src/lib/toast/notifications` and does not follow stacking, progress line, or the typed template yet.
 

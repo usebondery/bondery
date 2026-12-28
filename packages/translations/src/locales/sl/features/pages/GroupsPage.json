@@ -12,7 +12,7 @@
     "CreateFailed": "Skupine ni bilo mogoče ustvariti",
     "CreateGroup": "Ustvari skupino",
     "EmojiRequired": "Izberi emoji",
-    "ErrorTitle": "Napaka",
+    "ErrorTitle": "Skupine ni bilo mogoče ustvariti",
     "LabelInput": "Naziv",
     "LabelPlaceholder": "npr. Družina, Služba, Prijatelji",
     "LabelRequired": "Dodaj naziv",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Stikov ni mogoče najti",
     "SearchingLabel": "Iskanje …",
     "SuccessDescription": "Skupina je bila uspešno ustvarjena",
-    "SuccessTitle": "Uspeh",
     "Title": "Dodaj novo skupino"
   },
   "AddPeopleModal": {
@@ -44,7 +43,7 @@
     "Close": "Zapri",
     "CouldNotAdd": "Osebe ni bilo mogoče dodati v {groupLabel}",
     "EmptyState": "Vsi tvoji stiki so že v tej skupini ali pa še nimaš nobenega stika.",
-    "ErrorTitle": "Napaka",
+    "ErrorTitle": "Osebe ni bilo mogoče dodati v skupino",
     "LoadError": "Stikov ni bilo mogoče naložiti",
     "LoadingMoreLabel": "Nalagam več …",
     "LoadMoreError": "Več oseb ni bilo mogoče naložiti.",
@@ -58,10 +57,7 @@
     "SkippedAlreadyInGroup_other": " ({skippedCount} je bilo že v skupini)",
     "SkippedAlreadyInGroup_two": " ({skippedCount} sta bila že v skupini)",
     "SuccessMessage_few": "{count} stiki so bili dodani v {groupLabel}{skippedDetails}",
-    "SuccessMessage_one": "1 stik je bil dodan v {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} stikov je bilo dodanih v {groupLabel}{skippedDetails}",
     "SuccessMessage_two": "{count} stika sta bila dodana v {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Uspeh",
     "Title": "Dodaj osebe v {groupLabel}"
   },
   "AddPeopleToGroup": "Dodaj osebe v skupino",
@@ -95,7 +91,7 @@
     "ColorRequired": "Izberi barvo",
     "CouldNotSave": "{name} ni bilo mogoče shraniti",
     "EmojiRequired": "Izberi emoji",
-    "ErrorTitle": "Napaka",
+    "ErrorTitle": "Skupine ni bilo mogoče shraniti",
     "LabelInput": "Naziv",
     "LabelPlaceholder": "npr. Družina, Služba, Prijatelji",
     "LabelRequired": "Dodaj naziv",
@@ -104,7 +100,6 @@
     "LoadingTitle": "Shranjevanje …",
     "SaveChanges": "Shrani spremembe",
     "SuccessDescription": "Skupina je bila uspešno posodobljena",
-    "SuccessTitle": "Uspeh",
     "Title": "Uredi skupino",
     "UpdateFailed": "Skupine ni bilo mogoče posodobiti"
   },

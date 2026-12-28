@@ -5,7 +5,7 @@
   "CancelButton": "Mégse",
   "CouldNotShare": "Nem tudtam megosztani azt a személyt",
   "ErrorDescription": "A kapcsolat megosztása nem sikerült. Próbáld újra.",
-  "ErrorTitle": "Hiba",
+  "ErrorTitle": "Nem tudtam megosztani azt a személyt",
   "Fields": {
     "addresses": "Címek",
     "avatar": "Profilkép",

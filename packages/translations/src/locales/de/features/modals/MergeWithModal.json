@@ -8,7 +8,7 @@
   "Continue": "Weiter",
   "CouldNotMerge": "Diese Personen konnten nicht zusammengeführt werden",
   "DifferentPeopleError": "Bitte wähle zwei verschiedene Personen.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Die Zusammenführung konnte nicht gestartet werden",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Verbindungen",
@@ -61,6 +61,5 @@
     "Pick": "Personen auswählen",
     "Process": "Verarbeitung",
     "Resolve": "Konflikte lösen"
-  },
-  "SuccessTitle": "Erfolg"
+  }
 }

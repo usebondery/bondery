@@ -8,7 +8,7 @@
   "Continue": "Turpināt",
   "CouldNotMerge": "Neizdevās apvienot šos cilvēkus",
   "DifferentPeopleError": "izvēlies divus dažādus personas.",
-  "ErrorTitle": "Kļūda",
+  "ErrorTitle": "Neizdevās sākt apvienošanu",
   "Fields": {
     "avatar": "Iemiesojums",
     "connections": "Savienojumi",
@@ -61,6 +61,5 @@
     "Pick": "Atlasīt personas",
     "Process": "Apstrāde",
     "Resolve": "Atrisināt konfliktus"
-  },
-  "SuccessTitle": "Panākumi"
+  }
 }

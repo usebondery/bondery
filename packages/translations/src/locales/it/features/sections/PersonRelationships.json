@@ -2,11 +2,9 @@
   "AddAction": "Aggiungere",
   "AddHint": "Per aggiungere uma relação, preencha todos os campos",
   "CreateError": "Impossibile aggiungere a relação",
-  "CreateSuccess": "Relação adicionada",
   "DeleteError": "Impossibile remover a relação",
-  "DeleteSuccess": "Relação removida",
   "Empty": "Nessun nessun relazioni.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "Impossibile salvare la relazione",
   "IsLabel": "é",
   "IsText": "->é",
   "LoadingMoreLabel": "A carregar mais…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "A cercare…",
   "SearchPlaceholder": "Cercare persone…",
   "ShowOnGraph": "Mostrar no grafo",
-  "SuccessTitle": "Operazione riuscita",
   "Title": "Relazioni",
   "Types": {
     "child": "Filho/a",
@@ -38,6 +35,5 @@
     "sibling": "Irmão/ã",
     "spouse": "Cônjuge"
   },
-  "UpdateError": "Impossibile atualizar a relação",
-  "UpdateSuccess": "Relação atualizada"
+  "UpdateError": "Impossibile atualizar a relação"
 }

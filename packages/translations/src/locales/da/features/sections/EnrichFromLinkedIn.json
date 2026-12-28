@@ -12,7 +12,7 @@
   "EnrichingDescription": "Sidste data hents från LinkedIn. Det kan ta en stund…",
   "EnrichingTitle": "Berikas från LinkedIn",
   "ErrorDescription": "Kontakten kunde ikke berikas från LinkedIn.",
-  "ErrorTitle": "Berikning misslyckades",
+  "ErrorTitle": "Kunne ikke hente oplysninger fra LinkedIn",
   "ExtensionNotRespondingDescription": "Bondery-udvidelseet svarade ikke i tid. Kontrollera att det er aktiverat og förSøg igen.",
   "ExtensionNotRespondingTitle": "Udvidelsen svarar inte",
   "ExtensionRequiredMessage": "Bondery Chrome-udvidelseet kræves for at berika från LinkedIn. Installera från Chrome Web Store for at fortsæta.",

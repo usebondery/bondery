@@ -7,13 +7,12 @@
   "DeleteAction": "Delete",
   "DraftIncompleteError": "To add a new date, specify all information.",
   "Empty": "No important dates yet.",
-  "ErrorTitle": "Couldn't complete that",
+  "ErrorTitle": "Couldn't save the dates",
   "NotePlaceholder": "Optional note",
   "NotifyDayBefore": "Notify {count} day before",
   "NotifyDaysBefore": "Notify {count} days before",
   "NotifyMe": "Notify me",
   "NotifyNone": "Don't notify",
-  "SuccessTitle": "Saved",
   "Title": "Important Dates",
   "TypeDisabledBirthdateHint": "{firstName} has already defined birthdate",
   "TypeDisabledHint": "{firstName} has already defined birthdate or name day",
@@ -27,6 +26,5 @@
     "other": "Other"
   },
   "UniqueTypeError": "Only one {type} can be added.",
-  "UpdateError": "Failed to update important dates",
-  "UpdateSuccess": "Important dates updated"
+  "UpdateError": "Failed to update important dates"
 }

@@ -12,7 +12,7 @@
   "EnrichingDescription": "A obter os dados mais recentes do LinkedIn. Pode demorar alguns momentos…",
   "EnrichingTitle": "A enriquecer a partir do LinkedIn",
   "ErrorDescription": "No foi possível enriquecer o cuentacto a partir do LinkedIn.",
-  "ErrorTitle": "Falha no enriquecimento",
+  "ErrorTitle": "No se ha podido obtener información de LinkedIn",
   "ExtensionNotRespondingDescription": "A extensão Bondery no respondeu a tempo. Confirme que está ativa e intenta de nuevo.",
   "ExtensionNotRespondingTitle": "Extensão sin resposta",
   "ExtensionRequiredMessage": "A extensão Chrome do Bondery é necessária para enriquecer cuentactos do LinkedIn. Instale-a na Chrome Web Store para continuar.",

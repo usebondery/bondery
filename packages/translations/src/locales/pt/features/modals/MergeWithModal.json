@@ -8,7 +8,7 @@
   "Continue": "Continuar",
   "CouldNotMerge": "Não foi possível juntar essas pessoas",
   "DifferentPeopleError": "Escolha duas pessoas diferentes.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "Não foi possível iniciar a fusão",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Ligações",
@@ -61,6 +61,5 @@
     "Pick": "Escolher pessoas",
     "Process": "A processar",
     "Resolve": "Resolver conflitos"
-  },
-  "SuccessTitle": "Sucesso"
+  }
 }

@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Extensión de Chrome de Bondery",
   "Deny": "Denegar",
   "Description": "{clientName} solicita acceso a tu cuenta de Bondery.",
-  "ErrorTitle": "Error de autorización",
+  "ErrorTitle": "No se ha podido autorizar",
   "InvalidRequest": "Solicitud de autorización no válida.",
   "LoopbackWarning": "Esta aplicación se ejecuta en este ordenador (localhost). Continúa solo si la has iniciado tú.",
   "MissingAuthorizationId": "Falta la solicitud de autorización. Inténtalo de nuevo desde la aplicación.",

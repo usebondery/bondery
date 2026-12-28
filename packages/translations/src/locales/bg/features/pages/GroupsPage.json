@@ -12,7 +12,7 @@
     "CreateFailed": "Неуспешно създаване группу",
     "CreateGroup": "Създаване группу",
     "EmojiRequired": "Избери эмодзи",
-    "ErrorTitle": "Грешка",
+    "ErrorTitle": "Не можа да се създаде групата",
     "LabelInput": "Название",
     "LabelPlaceholder": "например, Семья, Работа, Друзья",
     "LabelRequired": "Укажите название",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Контакты не найдены",
     "SearchingLabel": "Поиск…",
     "SuccessDescription": "Група создана",
-    "SuccessTitle": "Готово",
     "Title": "Добавяне группу"
   },
   "AddPeopleModal": {
@@ -44,7 +43,7 @@
     "Close": "Закрыть",
     "CouldNotAdd": "Не можа да добави хора към {groupLabel}",
     "EmptyState": "Все контакты уже в этой группе или у теб ещё няма контактов.",
-    "ErrorTitle": "Грешка",
+    "ErrorTitle": "Не можах да добавя хора към групата",
     "LoadError": "Неуспешно загрузить контакты",
     "LoadingMoreLabel": "Загрузка…",
     "LoadMoreError": "Неуспешно загрузить хора.",
@@ -59,9 +58,6 @@
     "SkippedAlreadyInGroup_other": " ({skippedCount} уже были в группе)",
     "SuccessMessage_few": "В группу {groupLabel} добавлено {count} контакта{skippedDetails}",
     "SuccessMessage_many": "В группу {groupLabel} добавлено {count} контактов{skippedDetails}",
-    "SuccessMessage_one": "В группу {groupLabel} добавлен 1 контакт{skippedDetails}",
-    "SuccessMessage_other": "В группу {groupLabel} добавлено {count} контакта{skippedDetails}",
-    "SuccessTitle": "Готово",
     "Title": "Добавяне хора в {groupLabel}"
   },
   "AddPeopleToGroup": "Добавяне хора в группу",
@@ -95,7 +91,7 @@
     "ColorRequired": "Избери цвет",
     "CouldNotSave": "Не можа да се запише {name}",
     "EmojiRequired": "Избери эмодзи",
-    "ErrorTitle": "Грешка",
+    "ErrorTitle": "Не можа да се запише групата",
     "LabelInput": "Название",
     "LabelPlaceholder": "например, Семья, Работа, Друзья",
     "LabelRequired": "Укажите название",
@@ -104,7 +100,6 @@
     "LoadingTitle": "Сохранение…",
     "SaveChanges": "Запазване изменения",
     "SuccessDescription": "Група обновлена",
-    "SuccessTitle": "Готово",
     "Title": "Редактировать группу",
     "UpdateFailed": "Неуспешно обновить группу"
   },

@@ -12,7 +12,7 @@
   "EnrichingDescription": "Recupero degli ultimi dati da LinkedIn. Potrebbe volerci qualche istante…",
   "EnrichingTitle": "Arricchimento da LinkedIn",
   "ErrorDescription": "Impossibile arricchire il contatto da LinkedIn.",
-  "ErrorTitle": "Arricchimento non riuscito",
+  "ErrorTitle": "Non è stato possibile integrare i dati da LinkedIn",
   "ExtensionNotRespondingDescription": "L'estensione Bondery non ha risposto in tempo. Verifica che sia attiva e riprova.",
   "ExtensionNotRespondingTitle": "L'estensione non risponde",
   "ExtensionRequiredMessage": "L'estensione Bondery per Chrome è necessaria per arricchire i contatti da LinkedIn. Installala dal Chrome Web Store per continuare.",

@@ -2,7 +2,6 @@
   "CouldNotSend": "Non sono riuscito a inviare il feedback",
   "Description": "Ajude-nos a melhorar o Bondery partilhando la tua opinião. <3",
   "ErrorMessage": "Impossibile inviare o feedback. Riprova.",
-  "ErrorTitle": "Erro",
   "GeneralFeedbackLabel": "Algum feedback, sugestão ou erro que queira partilhar?",
   "GeneralFeedbackPlaceholder": "Gosto/no gosto desta parte da app… Gostaria que isto fosse adicionado… Tive dificuldades con…",
   "NpsLabel": "De 0 a 10, qual a probabilidade de reconendar o Bondery a um amigo ou colega?",
@@ -12,7 +11,5 @@
   "SubmitButton": "Inviare feedback aos programadores",
   "SubmittingMessage": "Aguarde enquanto enviamos o feedback",
   "SubmittingTitle": "A inviare feedback…",
-  "SuccessMessage": "O feedback foi recebido",
-  "SuccessTitle": "Obrigado!",
   "Title": "Feedback"
 }

@@ -1,17 +1,30 @@
 // Rejects generic or padded English catalog values that the feedback
-// framework forbids. A toast title that is only "Success" or "Error" hides
-// what happened. "successfully" is filler. "contact(s)" is not an ICU
-// plural and breaks in translation.
+// framework forbids. A toast title that is only "Success", "Error", "Saved",
+// or "Couldn't complete that" hides what happened. "successfully" is filler.
+// "contact(s)" is not an ICU plural and breaks in translation.
 //
 // Limited to `packages/translations/src/locales/en`. Write a specific
 // sentence-case title, drop "successfully", and use ICU `_one` / `_other`
 // keys instead of `(s)`.
+//
+// Exceptions by key, scoped by file so Grit can see them: notes status
+// `savedTitle` in `common.json`, `SavedTitle` in `ContactIdentityFields.json`,
+// and the mobile fallback `errorTitle` in `common.json`.
 
 language json
 
 JsonStringValue() as $s where {
   $filename <: r"(?:.*\W)?packages\Wtranslations\Wsrc\Wlocales\Wen\W.*",
   or {
+    and {
+      or { $s <: r"(?s)^Saved$", $s <: r"(?s)^\"Saved\"$" },
+      $filename <: not r".*common\.json$",
+      $filename <: not r".*ContactIdentityFields\.json$"
+    },
+    and {
+      or { $s <: r"(?s)^Couldn't complete that$", $s <: r"(?s)^\"Couldn't complete that\"$" },
+      $filename <: not r".*common\.json$"
+    },
     $s <: r"(?s)^Success$",
     $s <: r"(?s)^\"Success\"$",
     $s <: r"(?s)^Error$",
@@ -19,5 +32,5 @@ JsonStringValue() as $s where {
     $s <: r"(?s)(?i).*successfully.*",
     $s <: r"(?s).*\(s\).*"
   },
-  register_diagnostic(span=$s, message="Replace this English catalog value. Do not use a title that is only `Success` or `Error`, do not write `successfully`, and do not write `(s)` plurals. Name the thing and what happened, and use ICU `_one` / `_other` keys for counts.", severity="error")
+  register_diagnostic(span=$s, message="Replace this English catalog value. Do not use a title that is only `Success`, `Error`, `Saved`, or `Couldn't complete that`, do not write `successfully`, and do not write `(s)` plurals. Name the thing and what happened, and use ICU `_one` / `_other` keys for counts. Keep `savedTitle` / `SavedTitle` for the notes status and `errorTitle` only for the mobile fallback in `common.json`.", severity="error")
 }

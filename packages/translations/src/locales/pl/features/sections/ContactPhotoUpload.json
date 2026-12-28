@@ -5,11 +5,9 @@
   "DragImageHere": "Drag image here or click to select",
   "InvalidFile": "Neplatný plik",
   "PhotoUpdateError": "Nie udało się aktualizovať fotku kontaktu",
-  "PhotoUpdateSuccess": "Contact photo updated successfully",
   "PleaseWait": "Czekaj",
   "TitleModal": "Nahrať fotku kontaktu",
-  "UpdateError": "Błąd",
+  "UpdateError": "Nie udało się zaktualizować zdjęcia",
   "UpdateProfilePhoto": "Aktualizovať fotku kontaktu",
-  "UpdateSuccess": "Sukces",
   "UploadingPhoto": "Nahrávání…"
 }

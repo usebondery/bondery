@@ -8,7 +8,7 @@
   "Continue": "Continuare",
   "CouldNotMerge": "Non è stato possibile unire quelle persone",
   "DifferentPeopleError": "Scegli due persone diverse.",
-  "ErrorTitle": "Errore",
+  "ErrorTitle": "Impossibile avviare l'unione",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Connessioni",
@@ -61,6 +61,5 @@
     "Pick": "Scegliere le persone",
     "Process": "Elaborazione",
     "Resolve": "Risolvere i conflitti"
-  },
-  "SuccessTitle": "Operazione riuscita"
+  }
 }

@@ -7,13 +7,12 @@
   "DeleteAction": "Eliminar",
   "DraftIncompleteError": "Para adicionar uma nova data, preencha toda a informação.",
   "Empty": "Ainda sem datas importantes.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "Não foi possível guardar as datas",
   "NotePlaceholder": "Nota opcional",
   "NotifyDayBefore": "Notificar {count} dia antes",
   "NotifyDaysBefore": "Notificar {count} dias antes",
   "NotifyMe": "Notificar-me",
   "NotifyNone": "Não notificar",
-  "SuccessTitle": "Sucesso",
   "Title": "Datas importantes",
   "TypeDisabledBirthdateHint": "{firstName} já tem data de nascimento definida",
   "TypeDisabledHint": "{firstName} já tem data de nascimento ou dia do nome definido",
@@ -27,6 +26,5 @@
     "other": "Outro"
   },
   "UniqueTypeError": "Só pode adicionar um {type}.",
-  "UpdateError": "Não foi possível atualizar as datas importantes",
-  "UpdateSuccess": "Datas importantes atualizadas"
+  "UpdateError": "Não foi possível atualizar as datas importantes"
 }

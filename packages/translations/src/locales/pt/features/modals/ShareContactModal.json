@@ -5,7 +5,7 @@
   "CancelButton": "Cancelar",
   "CouldNotShare": "Não foi possível partilhar essa pessoa",
   "ErrorDescription": "Não foi possível partilhar o contacto. Tente novamente.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "Não foi possível partilhar essa pessoa",
   "Fields": {
     "addresses": "Moradas",
     "avatar": "Avatar",

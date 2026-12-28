@@ -2,7 +2,6 @@
   "CouldNotSend": "Nepodarilo sa odoslať spätnú väzbu",
   "Description": "Pomozte nám vylepšit Bondery zdieľaniem vašich názorú",
   "ErrorMessage": "Nepodarilo sa odoslať spätnú väzbu. Skúste to prosím znova.",
-  "ErrorTitle": "Chyba",
   "GeneralFeedbackLabel": "Máte nejakú spätnú väzbu, tipy alebo chyby, ktoré by ste chceli zdieľať?",
   "GeneralFeedbackPlaceholder": "Sdílejte své myšlenky, návrhy alebo nahlaste problémy…",
   "NpsLabel": "Jak pravdepodobne byste doporučili Bondery priateľi alebo kolegovi?",
@@ -12,7 +11,5 @@
   "SubmitButton": "Odoslať spätnú väzbu tímu Bondery",
   "SubmittingMessage": "Počkajte, prosím, kým odošleme vašu spätnú väzbu",
   "SubmittingTitle": "Odosielanie späťné vazby…",
-  "SuccessMessage": "Vaše späťná vazba bola prijata",
-  "SuccessTitle": "Dekujeme!",
   "Title": "Späťná vazba"
 }

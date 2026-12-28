@@ -13,7 +13,7 @@
   "EnrichingDescription": "Gaunami naujausi duomenys iš LinkedIn. Tai gali užtrukti kelias akimirkas…",
   "EnrichingTitle": "Papildoma iš LinkedIn",
   "ErrorDescription": "Nepavyko papildyti kontakto iš LinkedIn.",
-  "ErrorTitle": "Papildymas nepavyko",
+  "ErrorTitle": "Nepavyko gauti papildomos informacijos iš „LinkedIn“",
   "ExtensionNotRespondingDescription": "Bondery plėtinys neatsakė laiku. Įsitikink, kad jis įjungtas, ir bandyk dar kartą.",
   "ExtensionNotRespondingTitle": "Plėtinys neatsako",
   "ExtensionRequiredMessage": "Norint papildyti kontaktus iš LinkedIn, reikia Bondery Chrome plėtinio. Įdiek jį iš Chrome Web Store.",

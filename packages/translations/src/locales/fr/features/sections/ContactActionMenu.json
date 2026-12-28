@@ -6,6 +6,5 @@
   "DownloadVCard": "Télécharger la vCard",
   "ExportError": "Impossible de télécharger la vCard",
   "ExportErrorDescription": "Impossible d’exporter le contact. Réessayez.",
-  "ExportSuccess": "Succès",
   "ExportSuccessDescription": "vCard téléchargée"
 }

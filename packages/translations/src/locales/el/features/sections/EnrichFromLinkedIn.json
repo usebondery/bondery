@@ -12,7 +12,7 @@
   "EnrichingDescription": "Αντλούμε τα πιο πρόσφατα δεδομένα από το LinkedIn. Μπορεί να πάρει λίγες στιγμές…",
   "EnrichingTitle": "Εμπλουτισμός από το LinkedIn",
   "ErrorDescription": "Δεν εμπλουτίστηκε η επαφή από το LinkedIn.",
-  "ErrorTitle": "Ο εμπλουτισμός απέτυχε",
+  "ErrorTitle": "Δεν ήταν δυνατή η εμπλουτισμένη εμφάνιση από το LinkedIn",
   "ExtensionNotRespondingDescription": "Η επέκταση Bondery δεν απάντησε εγκαίρως. Βεβαιώσου ότι είναι ενεργή και δοκίμασε ξανά.",
   "ExtensionNotRespondingTitle": "Η επέκταση δεν αποκρίνεται",
   "ExtensionRequiredMessage": "Η επέκταση Chrome του Bondery χρειάζεται για τον εμπλουτισμό επαφών από το LinkedIn. Εγκατάστησέ την από το Chrome Web Store για να συνεχίσεις.",

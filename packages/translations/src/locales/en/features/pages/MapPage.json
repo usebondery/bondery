@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Search by name or address…",
   "Back": "Back",
+  "CouldNotFindLocation": "Couldn't find your location",
   "Empty": "No contacts with coordinates yet. Add an address or location to start.",
   "MyLocation": "My location",
   "MyLocationDenied": "Location access is blocked. Allow location for this site in your browser settings, then try again.",

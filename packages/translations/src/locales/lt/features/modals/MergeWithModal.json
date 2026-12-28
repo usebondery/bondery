@@ -8,7 +8,7 @@
   "Continue": "Tęsti",
   "CouldNotMerge": "Nepavyko sujungti tų žmonių",
   "DifferentPeopleError": "Pasirink du skirtingus žmones.",
-  "ErrorTitle": "Klaida",
+  "ErrorTitle": "Nepavyko pradėti sujungimo",
   "Fields": {
     "avatar": "Avataras",
     "connections": "Ryšiai",
@@ -61,6 +61,5 @@
     "Pick": "Pasirinkti žmones",
     "Process": "Apdorojama",
     "Resolve": "Spręsti konfliktus"
-  },
-  "SuccessTitle": "Pavyko"
+  }
 }

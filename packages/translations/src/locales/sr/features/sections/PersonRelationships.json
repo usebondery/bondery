@@ -2,11 +2,9 @@
   "AddAction": "Dodaj",
   "AddHint": "Da biste dodali vezu, popunite sva polja",
   "CreateError": "Odnos nije mogao da se doda",
-  "CreateSuccess": "Odnos je uspešno dodat",
   "DeleteError": "Odnos nije mogao da se ukloni",
-  "DeleteSuccess": "Odnos je uspešno uklonjen",
   "Empty": "Još uvek nema veza.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Није могуће сачувати везу",
   "IsLabel": "је",
   "IsText": "је",
   "LoadingMoreLabel": "Weitere werden geladen…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Suche läuft…",
   "SearchPlaceholder": "Personen suchen…",
   "ShowOnGraph": "Prikaži na grafikonu",
-  "SuccessTitle": "Erfolg",
   "Title": "Односи",
   "Types": {
     "child": "DDETE",
@@ -38,6 +35,5 @@
     "sibling": "Braća i sestre",
     "spouse": "Supružnik/ca"
   },
-  "UpdateError": "Odnos nije mogao da se ažurira",
-  "UpdateSuccess": "Odnos je uspešno ažuriran"
+  "UpdateError": "Odnos nije mogao da se ažurira"
 }

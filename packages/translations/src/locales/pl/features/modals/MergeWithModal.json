@@ -8,7 +8,7 @@
   "Continue": "Kontynuować",
   "CouldNotMerge": "Nie udało się połączyć tych osób",
   "DifferentPeopleError": "Wybierz dwie różne osoby.",
-  "ErrorTitle": "Błąd",
+  "ErrorTitle": "Nie udało się rozpocząć scalania",
   "Fields": {
     "avatar": "Awatar",
     "connections": "Połączenia",
@@ -61,6 +61,5 @@
     "Pick": "Wybrać osoby",
     "Process": "Przetwarzanie",
     "Resolve": "Rozwiązać konflikty"
-  },
-  "SuccessTitle": "Sukces"
+  }
 }

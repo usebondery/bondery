@@ -12,7 +12,7 @@
     "CreateFailed": "Failed to create group",
     "CreateGroup": "Create group",
     "EmojiRequired": "Please select an emoji",
-    "ErrorTitle": "Couldn't complete that",
+    "ErrorTitle": "Couldn't create the group",
     "LabelInput": "Label",
     "LabelPlaceholder": "e.g., Family, Work, Friends",
     "LabelRequired": "Please add a label",
@@ -26,7 +26,6 @@
     "NoContactsFound": "No contacts found",
     "SearchingLabel": "Searching…",
     "SuccessDescription": "Group created",
-    "SuccessTitle": "Saved",
     "Title": "Add new group"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Close",
     "CouldNotAdd": "Couldn't add people to {groupLabel}",
     "EmptyState": "All your contacts are already in this group, or you don't have any contacts yet.",
-    "ErrorTitle": "Couldn't complete that",
+    "ErrorTitle": "Couldn't add people to the group",
     "LoadError": "Failed to load contacts",
     "LoadingMoreLabel": "Loading more…",
     "LoadMoreError": "Couldn't load more people.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Searching…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} was already in the group)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} were already in the group)",
-    "SuccessMessage_one": "1 contact added to {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} contacts added to {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Saved",
     "Title": "Add people to {groupLabel}"
   },
   "AddPeopleToGroup": "Add people to group",
@@ -87,7 +83,7 @@
     "ColorRequired": "Please select a color",
     "CouldNotSave": "Couldn't save {name}",
     "EmojiRequired": "Please select an emoji",
-    "ErrorTitle": "Couldn't complete that",
+    "ErrorTitle": "Couldn't save the group",
     "LabelInput": "Label",
     "LabelPlaceholder": "e.g., Family, Work, Friends",
     "LabelRequired": "Please add a label",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Saving…",
     "SaveChanges": "Save changes",
     "SuccessDescription": "Group updated",
-    "SuccessTitle": "Saved",
     "Title": "Edit group",
     "UpdateFailed": "Failed to update group"
   },

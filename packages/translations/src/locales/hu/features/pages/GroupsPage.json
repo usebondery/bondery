@@ -12,7 +12,7 @@
     "CreateFailed": "A csoport létrehozása nem sikerült",
     "CreateGroup": "Csoport létrehozása",
     "EmojiRequired": "Válassz emojit",
-    "ErrorTitle": "Hiba",
+    "ErrorTitle": "Nem sikerült létrehozni a csoportot",
     "LabelInput": "Megnevezés",
     "LabelPlaceholder": "pl. Család, Munka, Barátok",
     "LabelRequired": "Adj meg megnevezést",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Nincs kapcsolat",
     "SearchingLabel": "Keresés…",
     "SuccessDescription": "A csoport létrejött",
-    "SuccessTitle": "Siker",
     "Title": "Új csoport"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Bezárás",
     "CouldNotAdd": "Nem sikerült személyeket hozzáadni a {groupLabel} csoporthoz",
     "EmptyState": "Minden kapcsolatod már ebben a csoportban van, vagy még nincs kapcsolatod.",
-    "ErrorTitle": "Hiba",
+    "ErrorTitle": "Nem sikerült embereket hozzáadni a csoporthoz",
     "LoadError": "A kapcsolatok betöltése nem sikerült",
     "LoadingMoreLabel": "Továbbiak betöltése…",
     "LoadMoreError": "További személyek betöltése nem sikerült.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Keresés…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} már a csoportban volt)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} már a csoportban volt)",
-    "SuccessMessage_one": "1 kapcsolat hozzáadva ide: {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} kapcsolat hozzáadva ide: {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Siker",
     "Title": "Személyek hozzáadása ide: {groupLabel}"
   },
   "AddPeopleToGroup": "Személyek hozzáadása a csoporthoz",
@@ -87,7 +83,7 @@
     "ColorRequired": "Válassz színt",
     "CouldNotSave": "{name} mentése nem sikerült",
     "EmojiRequired": "Válassz emojit",
-    "ErrorTitle": "Hiba",
+    "ErrorTitle": "A csoportot nem sikerült menteni",
     "LabelInput": "Megnevezés",
     "LabelPlaceholder": "pl. Család, Munka, Barátok",
     "LabelRequired": "Adj meg megnevezést",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Mentés…",
     "SaveChanges": "Változtatások mentése",
     "SuccessDescription": "A csoport frissült",
-    "SuccessTitle": "Siker",
     "Title": "Csoport szerkesztése",
     "UpdateFailed": "A csoport frissítése nem sikerült"
   },

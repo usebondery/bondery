@@ -7,13 +7,12 @@
   "DeleteAction": "Kustuta",
   "DraftIncompleteError": "Uue kuupäeva lisamiseks täida kõik väljad.",
   "Empty": "Olulisi kuupäevi pole veel.",
-  "ErrorTitle": "Viga",
+  "ErrorTitle": "Kuupäevi ei õnnestunud salvestada",
   "NotePlaceholder": "Valikuline märge",
   "NotifyDayBefore": "Teavita {count} päev varem",
   "NotifyDaysBefore": "Teavita {count} päeva varem",
   "NotifyMe": "Teavita mind",
   "NotifyNone": "Ära teavita",
-  "SuccessTitle": "Õnnestus",
   "Title": "Olulised kuupäevad",
   "TypeDisabledBirthdateHint": "{firstName} on juba sünnipäeva määranud",
   "TypeDisabledHint": "{firstName} on juba sünnipäeva või nimipäeva määranud",
@@ -27,6 +26,5 @@
     "other": "Muu"
   },
   "UniqueTypeError": "Lisada saab ainult ühe {type}.",
-  "UpdateError": "Oluliste kuupäevade uuendamine ei õnnestunud",
-  "UpdateSuccess": "Olulised kuupäevad uuendati edukalt"
+  "UpdateError": "Oluliste kuupäevade uuendamine ei õnnestunud"
 }

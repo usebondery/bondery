@@ -2,7 +2,6 @@
   "Description": "Zobraziť a spravovat detaily vašeho kontaktu.",
   "DetailsPageTitle": "Detail osoby",
   "FirstNameRequired": "Meno je povinné",
-  "LanguageUpdated": "Jazyk bol úspešne aktualizovaný",
   "LanguageUpdateFailed": "Nepodarilo sa aktualizovať jazyk",
   "lessThanMinuteAgo": "pred menej ako minútou",
   "MyselfPageDescription": "Vaše profilová vizitka. Tyto informácie sú sdíleny pri odosielanie alebo zdieľanie vašeho kontaktu.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Vyberte osobu, ktorej detaily chcete zobraziť.",
   "ProfileNotFound": "Profil nenájdený",
   "ProfileNotFoundDescription": "Váš profilový kontakt nebol nájdený.",
-  "TimezoneUpdated": "Časové pásmo bolo úspešne aktualizované",
   "TimezoneUpdateFailed": "Nepodarilo sa aktualizovať časové pásmo",
   "Title": "Detaily kontaktu",
   "ValidationErrorTitle": "Chyba validace"

@@ -7,13 +7,12 @@
   "DeleteAction": "Löschen",
   "DraftIncompleteError": "Da bi dodao/la novi termin, unesi sve informacije.",
   "Empty": "Još uvek nema važnih termina.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Није могуће сачувати датуме",
   "NotePlaceholder": "Opciona napomena",
   "NotifyDayBefore": "{count}Obavestiti dan ranije",
   "NotifyDaysBefore": "{count}Obavestiti nekoliko dana unapred",
   "NotifyMe": "Obavesti me",
   "NotifyNone": "Ne obaveštavaj",
-  "SuccessTitle": "Erfolg",
   "Title": "Važni datumi",
   "TypeDisabledBirthdateHint": "{firstName}već je odredio datum rođenja",
   "TypeDisabledHint": "{firstName}već je odredio datum rođenja ili imendan",
@@ -27,6 +26,5 @@
     "other": "Ostalo"
   },
   "UniqueTypeError": "Može biti samo jedan{type}se dodaju.",
-  "UpdateError": "Nije bilo moguće ažurirati važne termine",
-  "UpdateSuccess": "Važni datumi su uspešno ažurirani"
+  "UpdateError": "Nije bilo moguće ažurirati važne termine"
 }

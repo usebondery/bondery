@@ -12,7 +12,7 @@
   "EnrichingDescription": "LinkedIn’den en güncel veriler indiriliyor. Bu birkaç dakika sürebilir…",
   "EnrichingTitle": "LinkedIn’den zenginleştir",
   "ErrorDescription": "Kişi LinkedIn’den zenginleştirilemedi.",
-  "ErrorTitle": "Zenginleştirme başarısız",
+  "ErrorTitle": "LinkedIn'den bilgi eklenemedi",
   "ExtensionNotRespondingDescription": "Bondery uzantısı zamanında yanıt vermedi. Açık olduğunu kontrol et, sonra yeniden dene.",
   "ExtensionNotRespondingTitle": "Uzantı yanıt vermiyor",
   "ExtensionRequiredMessage": "LinkedIn’den zenginleştirme için Bondery Chrome uzantısı gerekli. Devam etmek için Chrome Web Store’dan yükle.",

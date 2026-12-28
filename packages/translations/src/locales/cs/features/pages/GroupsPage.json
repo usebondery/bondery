@@ -12,7 +12,7 @@
     "CreateFailed": "Nepodařilo se vytvořit skupinu",
     "CreateGroup": "Vytvořit skupinu",
     "EmojiRequired": "Vyberte prosím emoji",
-    "ErrorTitle": "Chyba",
+    "ErrorTitle": "Nelze vytvořit skupinu",
     "LabelInput": "Název",
     "LabelPlaceholder": "např. Rodina, Práce, Přátelé",
     "LabelRequired": "Přidejte prosím název",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Žádné kontakty nenalezeny",
     "SearchingLabel": "Hledání…",
     "SuccessDescription": "Skupina byla úspěšně vytvořena",
-    "SuccessTitle": "Úspěch",
     "Title": "Přidat novou skupinu"
   },
   "AddPeopleModal": {
@@ -42,7 +41,7 @@
     "Close": "Zavřít",
     "CouldNotAdd": "Nelze přidat osoby do {groupLabel}",
     "EmptyState": "Všechny vaše kontakty už jsou v této skupině, nebo ještě nemáte žádné kontakty.",
-    "ErrorTitle": "Chyba",
+    "ErrorTitle": "Nepodařilo se přidat osoby do skupiny",
     "LoadError": "Nepodařilo se načíst kontakty",
     "LoadingMoreLabel": "Načítám další…",
     "LoadMoreError": "Další osoby se nepodařilo načíst.",
@@ -53,9 +52,6 @@
     "SearchingLabel": "Hledání…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} už ve skupině byl)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} už ve skupině bylo)",
-    "SuccessMessage_one": "Do skupiny {groupLabel} byl přidán 1 kontakt{skippedDetails}",
-    "SuccessMessage_other": "Do skupiny {groupLabel} bylo přidáno {count} kontaktů{skippedDetails}",
-    "SuccessTitle": "Úspěch",
     "Title": "Přidat lidi do {groupLabel}"
   },
   "AddPeopleToGroup": "Přidat lidi do skupiny",
@@ -87,7 +83,7 @@
     "ColorRequired": "Vyberte prosím barvu",
     "CouldNotSave": "Nelze uložit {name}",
     "EmojiRequired": "Vyberte prosím emoji",
-    "ErrorTitle": "Chyba",
+    "ErrorTitle": "Nelze uložit skupinu",
     "LabelInput": "Název",
     "LabelPlaceholder": "např. Rodina, Práce, Přátelé",
     "LabelRequired": "Přidejte prosím název",
@@ -96,7 +92,6 @@
     "LoadingTitle": "Ukládání…",
     "SaveChanges": "Uložit změny",
     "SuccessDescription": "Skupina byla úspěšně aktualizována",
-    "SuccessTitle": "Úspěch",
     "Title": "Upravit skupinu",
     "UpdateFailed": "Nepodařilo se aktualizovat skupinu"
   },

@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Contact",
+  "CouldNotSaveField": "Nu s-a putut salva câmpul respectiv",
   "FieldUpdated": "{label} actualizat",
   "FirstNamePlaceholder": "Prenume",
   "FirstNameSuccessLabel": "Prenume",

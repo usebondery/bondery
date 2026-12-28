@@ -5,7 +5,7 @@
   "CancelButton": "Zrušit",
   "CouldNotShare": "Tuto osobu nebylo možné sdílet",
   "ErrorDescription": "Nepodařilo se sdílet kontakt. Zkuste to prosím znovu.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Tuto osobu nebylo možné sdílet",
   "Fields": {
     "addresses": "Adresy",
     "avatar": "Avatar",

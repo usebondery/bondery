@@ -5,7 +5,7 @@
   "CancelButton": "Ακύρωση",
   "CouldNotShare": "Δεν μπόρεσα να μοιραστώ αυτό το άτομο",
   "ErrorDescription": "Δεν κοινοποιήθηκε η επαφή. Δοκίμασε ξανά.",
-  "ErrorTitle": "Σφάλμα",
+  "ErrorTitle": "Δεν μπόρεσα να μοιραστώ αυτό το άτομο",
   "Fields": {
     "addresses": "Διευθύνσεις",
     "avatar": "Avatar",

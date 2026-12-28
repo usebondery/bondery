@@ -8,7 +8,7 @@
   "Continue": "Weiter",
   "CouldNotMerge": "Није било могуће спојити те људе",
   "DifferentPeopleError": "Bitte wähle zwei verschiedene Personen.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Није могуће покренути спајање",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Verbindungen",
@@ -61,6 +61,5 @@
     "Pick": "Personen auswählen",
     "Process": "Verarbeitung",
     "Resolve": "Konflikte lösen"
-  },
-  "SuccessTitle": "Erfolg"
+  }
 }

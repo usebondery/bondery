@@ -64,7 +64,7 @@ export async function linkSocialProvider(
     notifications.show(
       errorNotificationTemplate({
         description: getAuthUserFacingError(error, tCommon),
-        title: tCommon("feedback.errorTitle"),
+        title: tIntegration("CouldNotLink"),
       }),
     );
   }

@@ -5,7 +5,7 @@
     "CouldNotCreate": "{name} eklenemedi",
     "CreatedTitle": "{name} eklendi",
     "CreateFailed": "Kişi oluşturulamadı. Yeniden dene.",
-    "ErrorTitle": "Hata",
+    "ErrorTitle": "Kişi eklenemedi",
     "FullNameInput": "Tam ad",
     "InvalidName": "Geçerli bir ad gir",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Ad gir",
     "NameTooLong": "Ad en fazla {max} karakter olabilir",
     "SuccessDescription": "Kişi oluşturuldu",
-    "SuccessTitle": "Başarılı",
     "Title": "Kişi oluştur"
   },
   "AddPerson": "Kişi oluştur",

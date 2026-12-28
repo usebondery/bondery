@@ -12,7 +12,7 @@
   "EnrichingDescription": "Die neuesten Daten werden von LinkedIn abgerufen. Das kann einen Moment dauern…",
   "EnrichingTitle": "Wird von LinkedIn angereichert",
   "ErrorDescription": "Der Kontakt konnte nicht von LinkedIn angereichert werden.",
-  "ErrorTitle": "Anreicherung fehlgeschlagen",
+  "ErrorTitle": "Konnte keine Daten aus LinkedIn einbinden",
   "ExtensionNotRespondingDescription": "Die Bondery-Erweiterung hat nicht rechtzeitig geantwortet. Stelle sicher, dass sie aktiviert ist, und versuche es erneut.",
   "ExtensionNotRespondingTitle": "Erweiterung antwortet nicht",
   "ExtensionRequiredMessage": "Die Bondery Chrome Extension wird benötigt, um Kontakte von LinkedIn anzureichern. Installiere sie aus dem Chrome Web Store, um fortzufahren.",

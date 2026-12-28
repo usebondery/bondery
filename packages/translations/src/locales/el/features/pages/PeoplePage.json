@@ -5,7 +5,7 @@
     "CouldNotCreate": "Δεν ήταν δυνατή η προσθήκη του {name}",
     "CreatedTitle": "Προστέθηκε το {name}",
     "CreateFailed": "Δεν δημιουργήθηκε η επαφή. Δοκίμασε ξανά.",
-    "ErrorTitle": "Σφάλμα",
+    "ErrorTitle": "Δεν ήταν δυνατή η προσθήκη του ατόμου",
     "FullNameInput": "Ονοματεπώνυμο",
     "InvalidName": "Πρόσθεσε ένα έγκυρο όνομα",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Πρόσθεσε ένα όνομα",
     "NameTooLong": "Το όνομα πρέπει να έχει το πολύ {max} χαρακτήρες",
     "SuccessDescription": "Η επαφή δημιουργήθηκε",
-    "SuccessTitle": "Επιτυχία",
     "Title": "Δημιουργία ατόμου"
   },
   "AddPerson": "Δημιουργία ατόμου",

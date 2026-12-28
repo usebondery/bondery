@@ -5,7 +5,7 @@
     "CouldNotCreate": "Не можа да се добави {name}",
     "CreatedTitle": "Добавено {name}",
     "CreateFailed": "Неуспешно създаване контакт. Опитай снова.",
-    "ErrorTitle": "Грешка",
+    "ErrorTitle": "Не можа да добави лицето",
     "FullNameInput": "Полное имя",
     "InvalidName": "Укажите корректное имя",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Укажите имя",
     "NameTooLong": "Имя должно содержать не более {max} символов",
     "SuccessDescription": "Контакт создан",
-    "SuccessTitle": "Готово",
     "Title": "Създаване човека"
   },
   "AddPerson": "Създаване човека",

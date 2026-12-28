@@ -7,13 +7,12 @@
   "DeleteAction": "Zmazať",
   "DraftIncompleteError": "Ak chcete pridať nový dátum, vyplňte všetky údaje.",
   "Empty": "Zatiaľ žiadne dôležité dátumy.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Nepodarilo sa uložiť dátumy",
   "NotePlaceholder": "Voliteľná poznámka",
   "NotifyDayBefore": "Upozorniť {count} deň vopred",
   "NotifyDaysBefore": "Upozorniť {count} dní vopred",
   "NotifyMe": "Upozorniť ma",
   "NotifyNone": "Neupozorňovať",
-  "SuccessTitle": "Úspech",
   "Title": "Dôležité dátumy",
   "TypeDisabledBirthdateHint": "{firstName} už má narodeniny",
   "TypeDisabledHint": "{firstName} už má narodeniny alebo meniny",
@@ -27,6 +26,5 @@
     "other": "Iné"
   },
   "UniqueTypeError": "Možno pridať len jeden typ {type}.",
-  "UpdateError": "Dôležité dátumy sa nepodarilo aktualizovať",
-  "UpdateSuccess": "Dôležité dátumy boli úspešne aktualizované"
+  "UpdateError": "Dôležité dátumy sa nepodarilo aktualizovať"
 }

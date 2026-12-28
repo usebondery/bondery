@@ -5,7 +5,7 @@
   "CancelButton": "Odustati",
   "CouldNotShare": "Nije moguće podijeliti tu osobu",
   "ErrorDescription": "Dijeljenje kontakta nije uspjelo. Pokušaj ponovno.",
-  "ErrorTitle": "Greška",
+  "ErrorTitle": "Nije moguće podijeliti tu osobu",
   "Fields": {
     "addresses": "Adrese",
     "avatar": "Avatar",

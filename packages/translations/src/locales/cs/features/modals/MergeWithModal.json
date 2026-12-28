@@ -8,7 +8,7 @@
   "Continue": "Pokračovat",
   "CouldNotMerge": "Tyto osoby se nepodařilo sloučit",
   "DifferentPeopleError": "Vyberte prosím dvě různé osoby.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Nelze spustit sloučení",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Propojení",
@@ -61,6 +61,5 @@
     "Pick": "Výběr osob",
     "Process": "Zpracování",
     "Resolve": "Řešení konfliktů"
-  },
-  "SuccessTitle": "Úspěch"
+  }
 }

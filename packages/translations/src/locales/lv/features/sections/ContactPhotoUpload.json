@@ -5,11 +5,9 @@
   "DragImageHere": "Vilkt attēlu šeit vai noklikšķini, lai atlasītu",
   "InvalidFile": "Nederīgs fails",
   "PhotoUpdateError": "Neizdevās atjaunināt kontaktus fotoattēlu",
-  "PhotoUpdateSuccess": "Kontakti fotoattēls ir veiksmīgi atjaunināts",
   "PleaseWait": "Pagaidi",
   "TitleModal": "Augšupielādēt kontaktus fotoattēlu",
-  "UpdateError": "Kļūda",
+  "UpdateError": "Neizdevās atjaunināt fotoattēlu",
   "UpdateProfilePhoto": "Atjaunināt kontaktus fotoattēlu",
-  "UpdateSuccess": "Panākumi",
   "UploadingPhoto": "Notiek augšupielāde…"
 }

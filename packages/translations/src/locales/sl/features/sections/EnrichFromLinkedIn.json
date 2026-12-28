@@ -14,7 +14,7 @@
   "EnrichingDescription": "Pridobivam najnovejše podatke iz LinkedIna. To lahko traja nekaj trenutkov …",
   "EnrichingTitle": "Obogatitev iz LinkedIna",
   "ErrorDescription": "Stika iz LinkedIna ni bilo mogoče obogatiti.",
-  "ErrorTitle": "Obogatitev ni uspela",
+  "ErrorTitle": "Ni bilo mogoče dopolniti podatkov iz LinkedIn",
   "ExtensionNotRespondingDescription": "Razširitev Bondery se ni odzvala pravočasno. Preveri, da je vklopljena, in poskusi znova.",
   "ExtensionNotRespondingTitle": "Razširitev se ne odziva",
   "ExtensionRequiredMessage": "Za obogatitev stikov iz LinkedIna potrebuješ razširitev Bondery za Chrome. Namesti jo iz Chrome Web Store in nadaljuj.",

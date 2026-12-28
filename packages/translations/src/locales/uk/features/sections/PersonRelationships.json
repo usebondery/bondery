@@ -2,11 +2,9 @@
   "AddAction": "Додати",
   "AddHint": "Щоб додати зв’язь, заповніть усі поля",
   "CreateError": "Не вдалося додати зв’язь",
-  "CreateSuccess": "Зв’язь добавлена",
   "DeleteError": "Не вдалося видалити зв’язь",
-  "DeleteSuccess": "Зв’язь видалена",
   "Empty": "Зв’язей поки що немає.",
-  "ErrorTitle": "Помилка",
+  "ErrorTitle": "Не вдалося зберегти зв'язок",
   "IsLabel": "— ето",
   "IsText": "->ето",
   "LoadingMoreLabel": "Завантажка…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Пошук…",
   "SearchPlaceholder": "Шукати людей…",
   "ShowOnGraph": "Показать на графе",
-  "SuccessTitle": "Готово",
   "Title": "Зв’язи",
   "Types": {
     "child": "Ребєнок",
@@ -38,6 +35,5 @@
     "sibling": "Брат або сестра",
     "spouse": "Супруг(а)"
   },
-  "UpdateError": "Не вдалося оновити зв’язь",
-  "UpdateSuccess": "Зв’язь оновлена"
+  "UpdateError": "Не вдалося оновити зв’язь"
 }

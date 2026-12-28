@@ -2,11 +2,9 @@
   "AddAction": "Přidat",
   "AddHint": "Dla přidání vztahu vyplňte všechna pole",
   "CreateError": "Vztah se nepodařilo přidat",
-  "CreateSuccess": "Vztah byl úspěšně přidán",
   "DeleteError": "Vztah se nepodařilo odebrat",
-  "DeleteSuccess": "Vztah byl úspěšně odebrán",
   "Empty": "Zatím žádné vztahy.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Nie udało się zapisać powiązania",
   "IsLabel": "je",
   "IsText": "->je",
   "LoadingMoreLabel": "Načítám další…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Hledání…",
   "SearchPlaceholder": "Hledat osoby…",
   "ShowOnGraph": "Zobrazit v grafu",
-  "SuccessTitle": "Úspěch",
   "Title": "Vztahy",
   "Types": {
     "child": "Dítě",
@@ -38,6 +35,5 @@
     "sibling": "Sourozenec",
     "spouse": "Manžel/ka"
   },
-  "UpdateError": "Vztah se nepodařilo aktualizować",
-  "UpdateSuccess": "Vztah byl úspěšně upraven"
+  "UpdateError": "Vztah se nepodařilo aktualizować"
 }

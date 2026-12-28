@@ -5,7 +5,7 @@
     "CouldNotCreate": "Det gick inte att lägga till {name}",
     "CreatedTitle": "{name} har lagts till",
     "CreateFailed": "Kunde inte skapa kontakten. Försök igen.",
-    "ErrorTitle": "Fel",
+    "ErrorTitle": "Det gick inte att lägga till personen",
     "FullNameInput": "Fullständigt namn",
     "InvalidName": "Ange ett giltigt namn",
     "LinkedInInput": "LinkedIn",
@@ -15,7 +15,6 @@
     "NameRequired": "Ange ett namn",
     "NameTooLong": "Namnet får inte vara längre än {max} tecken",
     "SuccessDescription": "Kontakten skapad",
-    "SuccessTitle": "Klart",
     "Title": "Skapa person"
   },
   "AddPerson": "Skapa person",

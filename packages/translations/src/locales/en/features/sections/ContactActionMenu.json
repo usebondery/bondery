@@ -6,6 +6,5 @@
   "DownloadVCard": "Download vCard",
   "ExportError": "Couldn't download vCard",
   "ExportErrorDescription": "Failed to export contact. Please try again.",
-  "ExportSuccess": "Saved",
   "ExportSuccessDescription": "vCard downloaded"
 }

@@ -12,7 +12,7 @@
     "CreateFailed": "Skupinu sa nepodarilo vytvoriť",
     "CreateGroup": "Vytvoriť skupinu",
     "EmojiRequired": "Vyberte emoji",
-    "ErrorTitle": "Chyba",
+    "ErrorTitle": "Nepodarilo sa vytvoriť skupinu",
     "LabelInput": "Názov",
     "LabelPlaceholder": "napr. Rodina, Práca, Priatelia",
     "LabelRequired": "Pridajte názov",
@@ -26,7 +26,6 @@
     "NoContactsFound": "Nenašli sa žiadne kontakty",
     "SearchingLabel": "Vyhľadávanie…",
     "SuccessDescription": "Skupina bola úspešne vytvorená",
-    "SuccessTitle": "Úspech",
     "Title": "Pridať novú skupinu"
   },
   "AddPeopleModal": {
@@ -43,7 +42,7 @@
     "Close": "Zavrieť",
     "CouldNotAdd": "Nepodarilo sa pridať ľudí do {groupLabel}",
     "EmptyState": "Všetky vaše kontakty už sú v tejto skupine, alebo zatiaľ nemáte žiadne kontakty.",
-    "ErrorTitle": "Chyba",
+    "ErrorTitle": "Nepodarilo sa pridať ľudí do skupiny",
     "LoadError": "Kontakty sa nepodarilo načítať",
     "LoadingMoreLabel": "Načítavam ďalších…",
     "LoadMoreError": "Ďalších ľudí sa nepodarilo načítať.",
@@ -56,9 +55,6 @@
     "SkippedAlreadyInGroup_one": " ({skippedCount} už bol v skupine)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} už bolo v skupine)",
     "SuccessMessage_few": "Do skupiny {groupLabel} boli pridané {count} kontakty{skippedDetails}",
-    "SuccessMessage_one": "Do skupiny {groupLabel} bol pridaný 1 kontakt{skippedDetails}",
-    "SuccessMessage_other": "Do skupiny {groupLabel} bolo pridaných {count} kontaktov{skippedDetails}",
-    "SuccessTitle": "Úspech",
     "Title": "Pridať ľudí do skupiny {groupLabel}"
   },
   "AddPeopleToGroup": "Pridať ľudí do skupiny",
@@ -91,7 +87,7 @@
     "ColorRequired": "Vyberte farbu",
     "CouldNotSave": "Nepodarilo sa uložiť {name}",
     "EmojiRequired": "Vyberte emoji",
-    "ErrorTitle": "Chyba",
+    "ErrorTitle": "Skupinu sa nepodarilo uložiť",
     "LabelInput": "Názov",
     "LabelPlaceholder": "napr. Rodina, Práca, Priatelia",
     "LabelRequired": "Pridajte názov",
@@ -100,7 +96,6 @@
     "LoadingTitle": "Ukladajú sa zmeny…",
     "SaveChanges": "Uložiť zmeny",
     "SuccessDescription": "Skupina bola úspešne aktualizovaná",
-    "SuccessTitle": "Úspech",
     "Title": "Upraviť skupinu",
     "UpdateFailed": "Skupinu sa nepodarilo aktualizovať"
   },

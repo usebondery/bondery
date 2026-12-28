@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Ada veya adrese göre ara…",
   "Back": "Geri",
+  "CouldNotFindLocation": "Konumunuzu bulamadı",
   "Empty": "Henüz koordinatı olan kişi yok. Başlamak için adres veya konum ekle.",
   "MyLocation": "Konumum",
   "MyLocationDenied": "Konum erişimi engellendi. Tarayıcıda bu site için konumu aç, sonra yeniden dene.",

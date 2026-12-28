@@ -6,6 +6,5 @@
   "DownloadVCard": "Lejupielādēt vCard",
   "ExportError": "Neizdevās lejupielādēt vCard",
   "ExportErrorDescription": "Neizdevās eksportēt kontaktu. Mēģini vēlreiz.",
-  "ExportSuccess": "Panākumi",
   "ExportSuccessDescription": "vCard lejupielādēta"
 }

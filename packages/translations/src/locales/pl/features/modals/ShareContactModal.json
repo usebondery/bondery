@@ -5,7 +5,7 @@
   "CancelButton": "Anulować",
   "CouldNotShare": "Nie udało się udostępnić tej osoby",
   "ErrorDescription": "Nie udało się udostępnić kontaktu. Spróbuj ponownie.",
-  "ErrorTitle": "Błąd",
+  "ErrorTitle": "Nie udało się udostępnić tej osoby",
   "Fields": {
     "addresses": "Adresy",
     "avatar": "Awatar",

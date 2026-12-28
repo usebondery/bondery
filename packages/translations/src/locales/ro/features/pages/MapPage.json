@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Căutare după nume sau adresă…",
   "Back": "Înapoi",
+  "CouldNotFindLocation": "Nu s-a putut identifica locația dvs.",
   "Empty": "Încă nu există contacte cu coordonate. Adaugă o adresă sau o locație ca să începi.",
   "MyLocation": "Locația mea",
   "MyLocationDenied": "Accesul la locație este blocat. Permite locația pentru acest site în setările browserului, apoi încearcă din nou.",

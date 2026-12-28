@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome-extensie",
   "Deny": "Weigeren",
   "Description": "{clientName} vraagt toegang tot je Bondery-account.",
-  "ErrorTitle": "Autorisatiefout",
+  "ErrorTitle": "Autorisatie mislukt",
   "InvalidRequest": "Ongeldig autorisatieverzoek.",
   "LoopbackWarning": "Deze app draait op deze computer (localhost). Ga alleen door als jij die hebt gestart.",
   "MissingAuthorizationId": "Autorisatieverzoek ontbreekt. Probeer het opnieuw vanuit de applicatie.",
