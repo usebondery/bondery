@@ -356,6 +356,15 @@ jobs:
       - name: Website docs icon tests
         run: pnpm --filter website run test:docs-icons
 
+      # Agents read docs pages as Markdown. A component that loses its Markdown form leaks JSX or
+      # drops its text there, and neither the build nor the rendered page shows it.
+      - name: Website docs Markdown tests
+        run: pnpm --filter website run test:mdx-markdown
+
+      # The search dialog prints hits as plain text. A table hit arrives as a Markdown table.
+      - name: Website docs search tests
+        run: pnpm --filter website run test:docs-search
+
       # Only the pages under src/app/[lng] may count as localized. The i18n proxy rewrites a
       # localized path under /[lng], so any other route that counted would answer 404.
       - name: Website localized-path tests

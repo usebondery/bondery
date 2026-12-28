@@ -1,7 +1,7 @@
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { z } from "zod";
-import { filterDocsComponent, stringifyDocsComponent } from "@/lib/mdx-markdown";
+import { filterDocsComponent } from "@/lib/mdx-markdown";
 
 export const docs = defineDocs({
   dir: "../../docs",
@@ -10,7 +10,9 @@ export const docs = defineDocs({
     postprocess: {
       includeProcessedMarkdown: {
         filterElement: filterDocsComponent,
-        stringify: stringifyDocsComponent,
+        // Plain text, not a component: pages live outside this app, so code compiled into
+        // them cannot import `fumadocs-core`.
+        output: "string",
       },
     },
     schema: pageSchema.extend({

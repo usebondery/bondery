@@ -38,31 +38,33 @@ function getChangelogFeedPages() {
   return { releases };
 }
 
-function releaseHeadingLabel(page: Page): string {
+async function releaseHeadingLabel(page: Page): Promise<string> {
   const [, version] = page.slugs;
-  const heading = page.data.toc.find((item) => item.depth === 2);
+  const { toc } = await page.data.load();
+  const heading = toc.find((item) => item.depth === 2);
   if (heading && typeof heading.title === "string") {
     return heading.title;
   }
   return version ? `[${version}]` : "Changelog";
 }
 
-function getChangelogIndexToc(): TOCItemType[] {
-  const toc: TOCItemType[] = [];
+async function getChangelogIndexToc(): Promise<TOCItemType[]> {
+  const items = await Promise.all(
+    getChangelogFeedPages().releases.map(async (page) => {
+      const [, version] = page.slugs;
+      return version
+        ? [
+            {
+              depth: 2,
+              title: await releaseHeadingLabel(page),
+              url: `#${changelogVersionHeadingId(version)}`,
+            },
+          ]
+        : [];
+    }),
+  );
 
-  for (const page of getChangelogFeedPages().releases) {
-    const [, version] = page.slugs;
-    if (!version) {
-      continue;
-    }
-    toc.push({
-      depth: 2,
-      title: releaseHeadingLabel(page),
-      url: `#${changelogVersionHeadingId(version)}`,
-    });
-  }
-
-  return toc;
+  return items.flat();
 }
 
 export {

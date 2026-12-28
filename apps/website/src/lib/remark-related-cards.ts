@@ -1,6 +1,8 @@
 import path from "node:path";
 import { GITHUB_BLOB_BASE } from "@bondery/helpers";
+import { replaceSource } from "fumadocs-core/mdx-plugins/stringifier";
 import type { Link, List, ListItem, Parent, Root, RootContent } from "mdast";
+import { bullet } from "./mdx-markdown";
 
 const INDEX_SUFFIX_RE = /\/index$/u;
 const MD_OR_MDX_EXT_RE = /\.mdx?$/u;
@@ -151,9 +153,22 @@ function cardsFromItem(item: ListItem, filePath: string | undefined): MdxElement
   });
 }
 
-/** Replace a Related list with link cards. */
+function attribute(card: MdxElement, name: string): string | undefined {
+  return card.attributes.find((attr) => attr.name === name)?.value;
+}
+
+/** Markdown form of a card, with the link target already resolved. */
+function cardMarkdown(card: MdxElement): string {
+  return bullet(
+    attribute(card, "title") ?? "",
+    attribute(card, "href") ?? "",
+    attribute(card, "description"),
+  );
+}
+
+/** Replace a Related list with link cards, in the page and in its Markdown. */
 export function remarkRelatedCards() {
-  return (tree: Root, file: { path?: string }) => {
+  return (tree: Root, file: Parameters<typeof replaceSource>[0]) => {
     const nodes = tree.children;
     for (let index = 0; index < nodes.length; index += 1) {
       const node = nodes[index];
@@ -181,6 +196,14 @@ export function remarkRelatedCards() {
         replacement.push({ ...(list as List), children: plain });
       }
       nodes.splice(index + 1, 1, ...replacement);
+      // The Markdown comes from the authored source, so inserted cards are not in it.
+      replaceSource(
+        file,
+        list,
+        (source) =>
+          [...cards.map(cardMarkdown), ...plain.map((item) => source.stringify(item))].join("\n"),
+        "markdown",
+      );
     }
   };
 }
