@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Yritä uudelleen",
     "NoContactsFound": "Yhteystietoja ei löydy",
     "SearchingLabel": "Haetaan…",
-    "SuccessDescription": "Ryhmä luotiin",
+    "SuccessDescription": "Ryhmä luotu",
     "Title": "Lisää uusi ryhmä"
   },
   "AddPeopleModal": {
@@ -63,7 +63,7 @@
     "ErrorDescription": "Ryhmän poisto epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Poistetaan ryhmää \"{label}\"",
     "Message": "Haluatko varmasti poistaa ryhmän \"{label}\"? Toimintoa ei voi kumota. Ryhmän yhteystietoja ei poisteta.",
-    "SuccessDescription": "Ryhmä poistettiin",
+    "SuccessDescription": "Ryhmä poistettu",
     "Title": "Poistetaanko ryhmä?"
   },
   "Duplicate": "Monista",
@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (kopio)",
     "ErrorDescription": "Ryhmän monistus epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Monistetaan ryhmää \"{label}\"",
-    "SuccessDescription": "Ryhmä monistettiin"
+    "SuccessDescription": "Ryhmä on päällekkäinen"
   },
   "Edit": "Muokkaa",
   "EditGroupModal": {
@@ -91,7 +91,7 @@
     "LoadingDescription": "Odota, kun tallennamme muutokset",
     "LoadingTitle": "Tallennetaan…",
     "SaveChanges": "Tallenna muutokset",
-    "SuccessDescription": "Ryhmä päivitettiin",
+    "SuccessDescription": "Ryhmä päivitetty",
     "Title": "Muokkaa ryhmää",
     "UpdateFailed": "Ryhmän päivitys epäonnistui"
   },

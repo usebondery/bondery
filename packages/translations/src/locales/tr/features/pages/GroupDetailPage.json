@@ -12,7 +12,7 @@
     "ErrorDescription": "Kişi gruptan kaldırılamadı. Yeniden dene.",
     "LoadingDescription": "Grup üyeleri güncelleniyor…",
     "LoadingTitle": "Kişi kaldırılıyor",
-    "SuccessDescription": "Kişi gruptan kaldırıldı"
+    "SuccessDescription": "Kişi gruptan çıkarıldı"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Bu kişileri silemedim",

@@ -63,7 +63,7 @@
     "ErrorDescription": "Kunde ikke slette gruppeen. FörSøg igen.",
     "LoadingDescription": "Tar bort gruppeen ”{label}”",
     "Message": "Vil du verkligen slette ”{label}”? Det går ikke att ångra. Kontakterna i gruppeen tas ikke bort.",
-    "SuccessDescription": "Gruppe borttagen",
+    "SuccessDescription": "Gruppe slettet",
     "Title": "Slet gruppe?"
   },
   "Duplicate": "Duplicera",
@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (kopia)",
     "ErrorDescription": "Kunde ikke duplicera gruppeen. FörSøg igen.",
     "LoadingDescription": "Duplicerar gruppeen ”{label}”",
-    "SuccessDescription": "Gruppe duplicerad"
+    "SuccessDescription": "Gruppe med dubletter"
   },
   "Edit": "Redigera",
   "EditGroupModal": {

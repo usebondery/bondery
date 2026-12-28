@@ -12,7 +12,7 @@
     "ErrorDescription": "Uklanjanje kontakta iz grupe nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Ažuriram članove grupe…",
     "LoadingTitle": "Uklanjam kontakt",
-    "SuccessDescription": "Kontakt je uspešno uklonjen iz grupe"
+    "SuccessDescription": "Контакт уклоњен из групе"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Није могуће уклонити те људе",

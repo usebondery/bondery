@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Повторить",
     "NoContactsFound": "Контакты не найдены",
     "SearchingLabel": "Поиск…",
-    "SuccessDescription": "Група создана",
+    "SuccessDescription": "Групата е създадена",
     "Title": "Добавяне группу"
   },
   "AddPeopleModal": {
@@ -56,8 +56,6 @@
     "SkippedAlreadyInGroup_many": " ({skippedCount} уже были в группе)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} уже был в группе)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} уже были в группе)",
-    "SuccessMessage_few": "В группу {groupLabel} добавлено {count} контакта{skippedDetails}",
-    "SuccessMessage_many": "В группу {groupLabel} добавлено {count} контактов{skippedDetails}",
     "Title": "Добавяне хора в {groupLabel}"
   },
   "AddPeopleToGroup": "Добавяне хора в группу",
@@ -71,7 +69,7 @@
     "ErrorDescription": "Неуспешно изтриване группу. Опитай снова.",
     "LoadingDescription": "Удаление групи „{label}”",
     "Message": "Изтриване „{label}”? Это нельзя отказ. Контакты в группе не удаляются.",
-    "SuccessDescription": "Група удалена",
+    "SuccessDescription": "Групата е изтрита",
     "Title": "Изтриване группу?"
   },
   "Duplicate": "Дублировать",
@@ -81,7 +79,7 @@
     "DuplicatedName": "{name} (копия)",
     "ErrorDescription": "Неуспешно дублировать группу. Опитай снова.",
     "LoadingDescription": "Дублирование групи „{label}”",
-    "SuccessDescription": "Група продублирована"
+    "SuccessDescription": "Група с дубликати"
   },
   "Edit": "Изменить",
   "EditGroupModal": {
@@ -99,7 +97,7 @@
     "LoadingDescription": "Подождите, пока сохраняются изменения",
     "LoadingTitle": "Сохранение…",
     "SaveChanges": "Запазване изменения",
-    "SuccessDescription": "Група обновлена",
+    "SuccessDescription": "Групата е актуализирана",
     "Title": "Редактировать группу",
     "UpdateFailed": "Неуспешно обновить группу"
   },

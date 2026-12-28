@@ -14,7 +14,7 @@
     "LoadingTitle": "Kapcsolat létrehozása…",
     "NameRequired": "Adj meg nevet",
     "NameTooLong": "A név legfeljebb {max} karakter lehet",
-    "SuccessDescription": "A kapcsolat létrehozása sikerült",
+    "SuccessDescription": "Kapcsolat létrehozva",
     "Title": "Személy létrehozása"
   },
   "AddPerson": "Személy létrehozása",
@@ -24,11 +24,11 @@
     "LoadingDescription": "Várj, amíg töröljük ezt a kapcsolatot",
     "LoadingTitle": "Kapcsolat törlése…",
     "Message": "Biztosan törlöd: {name}? A személy adatai, említései és kapcsolódó információi törlődnek. A művelet nem vonható vissza.",
-    "SuccessDescription": "A kapcsolat törlése sikerült",
+    "SuccessDescription": "Kapcsolat törölve",
     "Title": "Törlöd: {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "{count} személyt nem sikerült törölni",
+    "CouldNotDelete_one": "Nem sikerült törölni azt a személyt",
     "CouldNotDelete_other": "{count} főt nem sikerült törölni",
     "ErrorDescription": "A kapcsolatok törlése nem sikerült. Próbáld újra.",
     "LoadingDescription": "Várj, amíg töröljük a kijelölt kapcsolatokat",

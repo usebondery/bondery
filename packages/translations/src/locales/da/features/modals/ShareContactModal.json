@@ -44,6 +44,6 @@
   "SubmitButton": "Send",
   "SubmitButtonWithCount_one": "Send till {count} person",
   "SubmitButtonWithCount_other": "Send till {count} personer",
-  "SuccessDescription": "Kontakten delades.",
+  "SuccessDescription": "Delt kontakt",
   "SuccessTitle": "Delat"
 }

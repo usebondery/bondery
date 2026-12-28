@@ -28,7 +28,7 @@
     "Title": "{name} silinsin mi?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "{count}. kişi silinemedi",
+    "CouldNotDelete_one": "Bu kişiyi silemedim",
     "CouldNotDelete_other": "{count} kişi silinemedi",
     "ErrorDescription": "Kişiler silinemedi. Yeniden dene.",
     "LoadingDescription": "Seçili kişiler silinirken bekle",

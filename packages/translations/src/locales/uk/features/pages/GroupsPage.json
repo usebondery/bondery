@@ -56,8 +56,6 @@
     "SkippedAlreadyInGroup_many": "({skippedCount} уже були в групі)",
     "SkippedAlreadyInGroup_one": "({skippedCount} уже бил в групі)",
     "SkippedAlreadyInGroup_other": "({skippedCount} уже були в групі)",
-    "SuccessMessage_few": "В групу {groupLabel} добавлеале {count} контакти{skippedDetails}",
-    "SuccessMessage_many": "В групу {groupLabel} добавлеале {count} контактів{skippedDetails}",
     "Title": "Додати людей в {groupLabel}"
   },
   "AddPeopleToGroup": "Додати людей в групу",
@@ -81,7 +79,7 @@
     "DuplicatedName": "{name} (копия)",
     "ErrorDescription": "Не вдалося дублировать групу. Спробуйте знову.",
     "LoadingDescription": "Дублирование групи «{label}»",
-    "SuccessDescription": "Група продублирована"
+    "SuccessDescription": "Група дублікатів"
   },
   "Edit": "Змінити",
   "EditGroupModal": {

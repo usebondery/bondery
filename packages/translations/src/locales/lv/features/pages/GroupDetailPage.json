@@ -12,7 +12,7 @@
     "ErrorDescription": "Nevarēja noņemt kontaktu no grupas. Mēģini vēlreiz.",
     "LoadingDescription": "Notiek grupas dalībnieku atjaunināšana…",
     "LoadingTitle": "Kontakta noņemšana",
-    "SuccessDescription": "Kontakts veiksmīgi noņemta no grupas"
+    "SuccessDescription": "Kontakts izņemts no grupas"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Nespēju izdzēst šos cilvēkus",

@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Spróbować ponownie",
     "NoContactsFound": "Nie znaleziono kontaktów",
     "SearchingLabel": "Wyszukiwanie…",
-    "SuccessDescription": "Grupa utworzona pomyślnie",
+    "SuccessDescription": "Grupa utworzona",
     "Title": "Dodać nową grupę"
   },
   "AddPeopleModal": {
@@ -56,8 +56,6 @@
     "SkippedAlreadyInGroup_many": " ({skippedCount} było już w grupie)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} był już w grupie)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} było już w grupie)",
-    "SuccessMessage_few": "{count} kontakty dodane do {groupLabel}{skippedDetails}",
-    "SuccessMessage_many": "{count} kontaktów dodanych do {groupLabel}{skippedDetails}",
     "Title": "Dodać osoby do {groupLabel}"
   },
   "AddPeopleToGroup": "Dodać osoby do grupy",
@@ -71,7 +69,7 @@
     "ErrorDescription": "Nie udało się usunąć grupy. Spróbuj ponownie.",
     "LoadingDescription": "Usuwanie grupy „{label}”",
     "Message": "Na pewno chcesz usunąć „{label}”? Tej czynności nie cofniesz. Kontakty w grupie nie zostaną usunięte.",
-    "SuccessDescription": "Grupa usunięta pomyślnie",
+    "SuccessDescription": "Grupa usunięta",
     "Title": "Usunąć grupę?"
   },
   "Duplicate": "Duplikować",
@@ -81,7 +79,7 @@
     "DuplicatedName": "{name} (kopia)",
     "ErrorDescription": "Nie udało się zduplikować grupy. Spróbuj ponownie.",
     "LoadingDescription": "Duplikowanie grupy „{label}”",
-    "SuccessDescription": "Grupa zduplikowana pomyślnie"
+    "SuccessDescription": "Grupa zduplikowana"
   },
   "Edit": "Edytować",
   "EditGroupModal": {
@@ -99,7 +97,7 @@
     "LoadingDescription": "Poczekaj, zapisujemy zmiany",
     "LoadingTitle": "Zapisywanie…",
     "SaveChanges": "Zapisać zmiany",
-    "SuccessDescription": "Grupa zaktualizowana pomyślnie",
+    "SuccessDescription": "Grupa zaktualizowana",
     "Title": "Edytować grupę",
     "UpdateFailed": "Nie udało się zaktualizować grupy"
   },

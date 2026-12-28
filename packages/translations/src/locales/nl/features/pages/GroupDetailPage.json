@@ -12,7 +12,7 @@
     "ErrorDescription": "Kan contact niet uit groep verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Groepsleden bijwerken…",
     "LoadingTitle": "Contact verwijderen",
-    "SuccessDescription": "Contact uit groep verwijderd"
+    "SuccessDescription": "Contactpersoon uit groep verwijderd"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Ik kon die mensen niet verwijderen",

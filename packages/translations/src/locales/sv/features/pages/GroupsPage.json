@@ -63,7 +63,7 @@
     "ErrorDescription": "Kunde inte ta bort gruppen. Försök igen.",
     "LoadingDescription": "Tar bort gruppen ”{label}”",
     "Message": "Vill du verkligen ta bort ”{label}”? Det går inte att ångra. Kontakterna i gruppen tas inte bort.",
-    "SuccessDescription": "Grupp borttagen",
+    "SuccessDescription": "Gruppen har raderats",
     "Title": "Ta bort grupp?"
   },
   "Duplicate": "Duplicera",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Button, Group, Stack, Text } from "@mantine/core";
+import { Button, Group, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import type { ReactElement } from "react";
 
@@ -47,23 +47,18 @@ function NotificationMessage({
           </Text>
         ) : null}
       </Stack>
-      <Box
-        display="flex"
+      <Button
         flex="none"
-        mih={{ base: "2.75rem", sm: "auto" }}
-        style={{ alignItems: "center" }}
+        mih={{ base: "2.75rem", sm: 0 }}
+        onClick={() => {
+          action.onClick();
+          notifications.hide(id);
+        }}
+        size="compact-sm"
+        variant="default"
       >
-        <Button
-          onClick={() => {
-            action.onClick();
-            notifications.hide(id);
-          }}
-          size="compact-sm"
-          variant="default"
-        >
-          {action.label}
-        </Button>
-      </Box>
+        {action.label}
+      </Button>
     </Group>
   );
 }

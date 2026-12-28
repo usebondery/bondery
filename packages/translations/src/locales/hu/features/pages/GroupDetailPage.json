@@ -12,7 +12,7 @@
     "ErrorDescription": "A kapcsolat eltávolítása a csoportból nem sikerült. Próbáld újra.",
     "LoadingDescription": "Csoporttagok frissítése…",
     "LoadingTitle": "Kapcsolat eltávolítása",
-    "SuccessDescription": "A kapcsolat eltávolítása a csoportból sikerült"
+    "SuccessDescription": "A kapcsolatot eltávolították a csoportból"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Ezeket az embereket nem sikerült eltávolítani",

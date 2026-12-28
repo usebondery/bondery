@@ -878,7 +878,7 @@ export default interface Resources {
   },
   "features/pages/InteractionsPage": {
     "ActivityCreated": "Interaction created",
-    "ActivityCreatedTitle": "Logged: {name}",
+    "ActivityCreatedTitle": "Interaction added: {name}",
     "ActivityDeleted": "Interaction deleted",
     "ActivityDetailNotePlaceholder": "Add a note for this meeting. Press (r) to focus.",
     "ActivityDuplicated": "Interaction duplicated",
@@ -888,7 +888,7 @@ export default interface Resources {
     "AlreadySelected": "already selected",
     "Attendees": "Attendees",
     "Cancel": "Cancel",
-    "CouldNotCreate": "Couldn't log {name}",
+    "CouldNotCreate": "Couldn't add the interaction",
     "CouldNotDelete": "Couldn't delete that interaction",
     "CouldNotDuplicate": "Couldn't duplicate that interaction",
     "CouldNotUpdate": "Couldn't save {name}",
@@ -1194,7 +1194,7 @@ export default interface Resources {
       "Title": "Delete {name}?"
     },
     "DeleteContacts": {
-      "CouldNotDelete_one": "Couldn't delete {count} person",
+      "CouldNotDelete_one": "Couldn't delete that person",
       "CouldNotDelete_other": "Couldn't delete {count} people",
       "ErrorDescription": "Failed to delete contacts. Please try again.",
       "LoadingDescription": "Please wait while we delete selected contacts",

@@ -14,7 +14,7 @@
     "LoadingTitle": "Kreiram kontakt…",
     "NameRequired": "Dodaj ime",
     "NameTooLong": "Ime smije imati najviše {max} znakova",
-    "SuccessDescription": "Kontakt je uspešno stvoren",
+    "SuccessDescription": "Контакт креиран",
     "Title": "Kreirati osobu"
   },
   "AddPerson": "Kreirati osobu",
@@ -24,11 +24,12 @@
     "LoadingDescription": "Sačekaj dok brišem ovaj kontakt",
     "LoadingTitle": "Brišem kontakt…",
     "Message": "Želiš li izbrisati {name}? Podaci te osobe, spominjanja i povezane informacije bit će izbrisani. Ovu radnju nije moguće poništiti.",
-    "SuccessDescription": "Kontakt je uspešno izbrisan",
+    "SuccessDescription": "Контакт избрисан",
     "Title": "Izbrisati {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Није могуће обрисати особу{count}",
+    "CouldNotDelete_few": "Није могуће обрисати {count} особа",
+    "CouldNotDelete_one": "Није могуће обрисати ту особу",
     "CouldNotDelete_other": "Није могуће обрисати {count} особа",
     "ErrorDescription": "Brisanje kontakata nije uspelo. Pokušaj ponovno.",
     "LoadingDescription": "Sačekaj dok brišem odabrane kontakte",

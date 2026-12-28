@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (kopi)",
     "ErrorDescription": "Kunne ikke duplisere gruppen. Prøv igjen.",
     "LoadingDescription": "Dupliserer gruppen «{label}»",
-    "SuccessDescription": "Gruppe duplisert"
+    "SuccessDescription": "Grupper duplikater"
   },
   "Edit": "Rediger",
   "EditGroupModal": {

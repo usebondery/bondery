@@ -14,7 +14,7 @@
     "LoadingTitle": "Tworzenie kontaktu…",
     "NameRequired": "Podaj imię",
     "NameTooLong": "Imię może mieć najwyżej {max} znaków",
-    "SuccessDescription": "Kontakt został utworzony",
+    "SuccessDescription": "Kontakt utworzony",
     "Title": "Utwórz osobę"
   },
   "AddPerson": "Utwórz osobę",
@@ -24,11 +24,13 @@
     "LoadingDescription": "Czekaj, usuwamy ten kontakt",
     "LoadingTitle": "Usuwanie kontaktu…",
     "Message": "Czy na pewno chcesz usunąć {name}? Dane tej osoby, wzmianki i powiązane informacje zostaną usunięte. Tej czynności nie cofniesz.",
-    "SuccessDescription": "Kontakt został usunięty",
+    "SuccessDescription": "Kontakt usunięty",
     "Title": "Usunąć {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Nie udało się usunąć {count} osoby",
+    "CouldNotDelete_few": "Nie udało się usunąć {count} osób",
+    "CouldNotDelete_many": "Nie udało się usunąć {count} osób",
+    "CouldNotDelete_one": "Nie udało się usunąć tej osoby",
     "CouldNotDelete_other": "Nie udało się usunąć {count} osób",
     "ErrorDescription": "Nie udało się usunąć kontaktów. Spróbuj ponownie.",
     "LoadingDescription": "Czekaj, usuwamy wybrane kontakty",

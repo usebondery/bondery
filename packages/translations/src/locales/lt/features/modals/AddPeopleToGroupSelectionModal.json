@@ -16,8 +16,6 @@
   "CouldNotUpdateMembership": "Nepavyko atnaujinti grupių",
   "CreateNewGroup": "Sukurti naują grupę",
   "LoadError": "Nepavyko įkelti grupių ir narystės",
-  "MembershipUpdated_one_few": "1 žmogaus narystė atnaujinta {groupCount} grupėse",
-  "MembershipUpdated_other_few": "{count} žmonių narystė atnaujinta {groupCount} grupėse",
   "NoGroupsMatch": "Nėra grupių pagal paiešką",
   "SearchLabel": "Ieškoti grupių",
   "SearchPlaceholder": "Ieškoti pagal grupės pavadinimą…",

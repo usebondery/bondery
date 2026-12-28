@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (kopie)",
     "ErrorDescription": "Kan groep niet dupliceren. Probeer het opnieuw.",
     "LoadingDescription": "Groep \"{label}\" dupliceren",
-    "SuccessDescription": "Groep gedupliceerd"
+    "SuccessDescription": "Duplicaat groeperen"
   },
   "Edit": "Bewerken",
   "EditGroupModal": {

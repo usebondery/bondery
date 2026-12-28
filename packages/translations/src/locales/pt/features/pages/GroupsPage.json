@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (cópia)",
     "ErrorDescription": "Não foi possível duplicar o grupo. Tente novamente.",
     "LoadingDescription": "A duplicar o grupo «{label}»",
-    "SuccessDescription": "Grupo duplicado"
+    "SuccessDescription": "Agrupar duplicados"
   },
   "Edit": "Editar",
   "EditGroupModal": {

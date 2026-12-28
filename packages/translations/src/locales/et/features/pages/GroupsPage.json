@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Proovi uuesti",
     "NoContactsFound": "Kontakte ei leitud",
     "SearchingLabel": "Otsin…",
-    "SuccessDescription": "Grupp loodi edukalt",
+    "SuccessDescription": "Rühm loodud",
     "Title": "Lisa uus grupp"
   },
   "AddPeopleModal": {
@@ -63,7 +63,7 @@
     "ErrorDescription": "Grupi kustutamine ei õnnestunud. Proovi uuesti.",
     "LoadingDescription": "Kustutan gruppi „{label}“",
     "Message": "Kas oled kindel, et tahad kustutada „{label}“? Seda toimingut ei saa tagasi võtta. Grupis olevaid kontakte ei kustutata.",
-    "SuccessDescription": "Grupp kustutati edukalt",
+    "SuccessDescription": "Rühm kustutatud",
     "Title": "Kas kustutada grupp?"
   },
   "Duplicate": "Dubleeri",
@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (koopia)",
     "ErrorDescription": "Grupi dubleerimine ei õnnestunud. Proovi uuesti.",
     "LoadingDescription": "Dubleerin gruppi „{label}“",
-    "SuccessDescription": "Grupp dubleeriti edukalt"
+    "SuccessDescription": "Rühm dubleeritud"
   },
   "Edit": "Muuda",
   "EditGroupModal": {
@@ -91,7 +91,7 @@
     "LoadingDescription": "Oota, kuni salvestame muudatused",
     "LoadingTitle": "Salvestan…",
     "SaveChanges": "Salvesta muudatused",
-    "SuccessDescription": "Grupp uuendati edukalt",
+    "SuccessDescription": "Rühm uuendatud",
     "Title": "Muuda gruppi",
     "UpdateFailed": "Grupi uuendamine ei õnnestunud"
   },

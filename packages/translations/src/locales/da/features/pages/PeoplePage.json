@@ -14,7 +14,7 @@
     "LoadingTitle": "Opretr kontakt…",
     "NameRequired": "Ange ett navn",
     "NameTooLong": "Navnet får ikke vara længere end {max} tecken",
-    "SuccessDescription": "Kontakten oprettet",
+    "SuccessDescription": "Kontakt oprettet",
     "Title": "Opret person"
   },
   "AddPerson": "Opret person",
@@ -24,11 +24,11 @@
     "LoadingDescription": "Vent medan kontakten tas bort",
     "LoadingTitle": "Tar bort kontakt…",
     "Message": "Vil du verkligen slette {name}? Data, omtaler og kopplad information for personen tas bort. Det går ikke att ångra.",
-    "SuccessDescription": "Kontakten borttagen",
+    "SuccessDescription": "Kontakt slettet",
     "Title": "Slet {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Kunne ikke slette {count}. person",
+    "CouldNotDelete_one": "Kunne ikke slette den pågældende person",
     "CouldNotDelete_other": "Kunne ikke slette {count} personer",
     "ErrorDescription": "Kunde ikke slette kontakterna. FörSøg igen.",
     "LoadingDescription": "Vent medan urvalet tas bort",

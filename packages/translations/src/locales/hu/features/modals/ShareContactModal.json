@@ -44,6 +44,6 @@
   "SubmitButton": "Küldés",
   "SubmitButtonWithCount_one": "Küldés {count} személynek",
   "SubmitButtonWithCount_other": "Küldés {count} személynek",
-  "SuccessDescription": "A kapcsolat megosztása sikerült.",
+  "SuccessDescription": "Megosztott kapcsolat",
   "SuccessTitle": "Megosztva"
 }

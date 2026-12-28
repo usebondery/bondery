@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Mēģināt vēlreiz",
     "NoContactsFound": "Netika atrasta neviena kontakts",
     "SearchingLabel": "Notiek meklēšana…",
-    "SuccessDescription": "Grupa ir veiksmīgi izveidota",
+    "SuccessDescription": "Grupa izveidota",
     "Title": "Pievienot jaunu grupu"
   },
   "AddPeopleModal": {
@@ -54,7 +54,6 @@
     "SkippedAlreadyInGroup_one": "({skippedCount} jau bija grupā)",
     "SkippedAlreadyInGroup_other": "({skippedCount} jau bija grupā)",
     "SkippedAlreadyInGroup_zero": "({skippedCount} jau bija grupā)",
-    "SuccessMessage_zero": "{count} kontaktu pievienoti {groupLabel}{skippedDetails}",
     "Title": "Pievienot personas {groupLabel}"
   },
   "AddPeopleToGroup": "Pievienot personas grupai",
@@ -67,7 +66,7 @@
     "ErrorDescription": "Neizdevās izdzēst grupu. Mēģini vēlreiz.",
     "LoadingDescription": "Notiek grupas \"{label}\" dzēšana",
     "Message": "Vai tiešām vēlies dzēst \"{label}\"? Šo darbību nevar atsaukt. Šajā grupā esošās kontaktus netiks dzēstas.",
-    "SuccessDescription": "Grupa veiksmīgi izdzēsta",
+    "SuccessDescription": "Grupa izdzēsta",
     "Title": "Vai dzēst grupu?"
   },
   "Duplicate": "Dublikāts",
@@ -77,7 +76,7 @@
     "DuplicatedName": "{name} (Kopēt)",
     "ErrorDescription": "Neizdevās dublēt grupu. Mēģini vēlreiz.",
     "LoadingDescription": "Kopējas grupas \"{label}\"",
-    "SuccessDescription": "Grupa veiksmīgi dublēta"
+    "SuccessDescription": "Grupa ir dublikāts"
   },
   "Edit": "Rediģēt",
   "EditGroupModal": {
@@ -95,7 +94,7 @@
     "LoadingDescription": "Pagaidi, kamēr mēs saglabājam izmaiņas",
     "LoadingTitle": "Notiek saglabāšana…",
     "SaveChanges": "Saglabāt izmaiņas",
-    "SuccessDescription": "Grupa ir veiksmīgi atjaunināta",
+    "SuccessDescription": "Grupa atjaunināta",
     "Title": "Rediģēt grupu",
     "UpdateFailed": "Neizdevās atjaunināt grupu"
   },

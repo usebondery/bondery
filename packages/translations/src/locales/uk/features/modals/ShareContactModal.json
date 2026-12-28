@@ -46,6 +46,6 @@
   "SubmitButtonWithCount_many": "Надіслить {count} людям",
   "SubmitButtonWithCount_one": "Надіслить {count} осібу",
   "SubmitButtonWithCount_other": "Надіслить {count} особи",
-  "SuccessDescription": "Контакт успішале надісллен.",
+  "SuccessDescription": "Контакт, доступ до якого надано",
   "SuccessTitle": "Надіслано"
 }

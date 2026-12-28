@@ -46,6 +46,6 @@
   "SubmitButtonWithCount_one": "Pošlji {count} prejemniku",
   "SubmitButtonWithCount_other": "Pošlji {count} prejemnikom",
   "SubmitButtonWithCount_two": "Pošlji {count} prejemnikoma",
-  "SuccessDescription": "Stik je bil uspešno deljen.",
+  "SuccessDescription": "Skupni stik",
   "SuccessTitle": "Deljeno"
 }

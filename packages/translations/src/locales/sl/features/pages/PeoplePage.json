@@ -14,7 +14,7 @@
     "LoadingTitle": "Ustvarjanje stika …",
     "NameRequired": "Dodaj ime",
     "NameTooLong": "Ime sme imeti največ {max} znakov",
-    "SuccessDescription": "Stik je bil uspešno ustvarjen",
+    "SuccessDescription": "Stik je ustvarjen",
     "Title": "Ustvari osebo"
   },
   "AddPerson": "Ustvari osebo",
@@ -24,12 +24,14 @@
     "LoadingDescription": "Počakaj, da izbrišemo ta stik",
     "LoadingTitle": "Brisanje stika …",
     "Message": "Ali res želiš izbrisati {name}? Podatki te osebe, omembe in povezane informacije bodo izbrisani. Tega dejanja ni mogoče razveljaviti.",
-    "SuccessDescription": "Stik je bil uspešno izbrisan",
+    "SuccessDescription": "Stik je bil izbrisan",
     "Title": "Izbrisati {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "{count}-osebe ni bilo mogoče izbrisati",
-    "CouldNotDelete_other": "{count}-oseb ni bilo mogoče izbrisati",
+    "CouldNotDelete_few": "{count} oseb ni bilo mogoče izbrisati",
+    "CouldNotDelete_one": "Te osebe ni bilo mogoče izbrisati",
+    "CouldNotDelete_other": "{count} oseb ni bilo mogoče izbrisati",
+    "CouldNotDelete_two": "{count} oseb ni bilo mogoče izbrisati",
     "ErrorDescription": "Stikov ni bilo mogoče izbrisati. Poskusi znova.",
     "LoadingDescription": "Počakaj, da izbrišemo izbrane stike",
     "LoadingTitle": "Brisanje stikov …",

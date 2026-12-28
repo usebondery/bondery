@@ -54,7 +54,6 @@
     "SkippedAlreadyInGroup_few": " ({skippedCount} erau deja în grup)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} era deja în grup)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} erau deja în grup)",
-    "SuccessMessage_few": "{count} contacte adăugate în {groupLabel}{skippedDetails}",
     "Title": "Adaugă persoane în {groupLabel}"
   },
   "AddPeopleToGroup": "Adaugă persoane în grup",

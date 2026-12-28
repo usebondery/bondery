@@ -12,7 +12,7 @@
     "ErrorDescription": "Kunde inte ta bort kontakten från gruppen. Försök igen.",
     "LoadingDescription": "Uppdaterar gruppmedlemmar…",
     "LoadingTitle": "Tar bort kontakt",
-    "SuccessDescription": "Kontakten togs bort från gruppen"
+    "SuccessDescription": "Kontakten har tagits bort från gruppen"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Kunde inte ta bort dessa personer",

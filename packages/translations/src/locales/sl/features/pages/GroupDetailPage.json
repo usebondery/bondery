@@ -12,7 +12,7 @@
     "ErrorDescription": "Stik ni bilo mogoče odstraniti zo skupiny. Poskusi to znova.",
     "LoadingDescription": "Posodabljanje členov skupiny…",
     "LoadingTitle": "Odstranjevanje stiku",
-    "SuccessDescription": "Stik bol úspešne odebrán zo skupiny"
+    "SuccessDescription": "Stik je bil odstranjen iz skupine"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Teh ljudi nisem mogel odstraniti",

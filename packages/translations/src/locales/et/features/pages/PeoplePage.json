@@ -14,7 +14,7 @@
     "LoadingTitle": "Loon kontakti…",
     "NameRequired": "Lisa nimi",
     "NameTooLong": "Nimi tohib olla kuni {max} märki",
-    "SuccessDescription": "Kontakt loodi edukalt",
+    "SuccessDescription": "Kontakt loodud",
     "Title": "Loo inimene"
   },
   "AddPerson": "Loo inimene",
@@ -24,11 +24,11 @@
     "LoadingDescription": "Oota, kuni kustutame selle kontakti",
     "LoadingTitle": "Kustutan kontakti…",
     "Message": "Kas oled kindel, et tahad kustutada {name}? Selle inimese andmed, mainimised ja seotud info kustutatakse. Seda toimingut ei saa tagasi võtta.",
-    "SuccessDescription": "Kontakt kustutati edukalt",
+    "SuccessDescription": "Kontakt kustutatud",
     "Title": "Kustuta {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "{count}-t inimest ei õnnestunud kustutada",
+    "CouldNotDelete_one": "Seda isikut ei õnnestunud kustutada",
     "CouldNotDelete_other": "{count} inimest ei õnnestunud kustutada",
     "ErrorDescription": "Kontaktide kustutamine ei õnnestunud. Proovi uuesti.",
     "LoadingDescription": "Oota, kuni kustutame valitud kontaktid",

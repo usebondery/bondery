@@ -322,7 +322,7 @@ function NewActivityForm({
           description: getUserFacingError(error, tCommon),
           title: activity
             ? t("CouldNotUpdate", { name: values.title.trim() })
-            : t("CouldNotCreate", { name: values.title.trim() }),
+            : t("CouldNotCreate"),
         }),
       );
     } finally {

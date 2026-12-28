@@ -14,7 +14,7 @@
     "LoadingTitle": "Notiek kontaktus izveide…",
     "NameRequired": "pievieno vārdu",
     "NameTooLong": "Nosaukumā ir jābūt {max} rakstzīmēm vai mazāk",
-    "SuccessDescription": "Kontakts ir veiksmīgi izveidota",
+    "SuccessDescription": "Kontakts izveidots",
     "Title": "Izveidot personu"
   },
   "AddPerson": "Izveidot personu",
@@ -24,12 +24,13 @@
     "LoadingDescription": "Pagaidi, kamēr mēs izdzēsīsim šo kontaktu",
     "LoadingTitle": "Notiek kontaktus dzēšana…",
     "Message": "Vai tiešām vēlies dzēst {name}? Šīs personas dati, pieminējumi un saistītā informācija tiks dzēsta. Un šo darbību nevar atjaunot.",
-    "SuccessDescription": "Kontakts ir veiksmīgi izdzēsta",
+    "SuccessDescription": "Kontakts dzēsts",
     "Title": "Vai dzēst {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Neizdevās dzēst {count} personu",
+    "CouldNotDelete_one": "Neizdevās dzēst šo personu",
     "CouldNotDelete_other": "Neizdevās dzēst {count} cilvēkus",
+    "CouldNotDelete_zero": "Neizdevās dzēst {count} cilvēkus",
     "ErrorDescription": "Neizdevās izdzēst kontaktus. Mēģini vēlreiz.",
     "LoadingDescription": "Pagaidi, kamēr mēs dzēšam atlasītos kontaktus",
     "LoadingTitle": "Notiek kontaktu dzēšana…",

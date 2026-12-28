@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Skúsiť znova",
     "NoContactsFound": "Nenašli sa žiadne kontakty",
     "SearchingLabel": "Vyhľadávanie…",
-    "SuccessDescription": "Skupina bola úspešne vytvorená",
+    "SuccessDescription": "Skupina bola vytvorená",
     "Title": "Pridať novú skupinu"
   },
   "AddPeopleModal": {
@@ -54,7 +54,6 @@
     "SkippedAlreadyInGroup_few": " ({skippedCount} už boli v skupine)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} už bol v skupine)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} už bolo v skupine)",
-    "SuccessMessage_few": "Do skupiny {groupLabel} boli pridané {count} kontakty{skippedDetails}",
     "Title": "Pridať ľudí do skupiny {groupLabel}"
   },
   "AddPeopleToGroup": "Pridať ľudí do skupiny",
@@ -67,7 +66,7 @@
     "ErrorDescription": "Skupinu sa nepodarilo zmazať. Skúste to znova.",
     "LoadingDescription": "Maže sa skupina „{label}“",
     "Message": "Naozaj chcete zmazať „{label}“? Túto akciu nemožno vrátiť späť. Kontakty v tejto skupine sa nezmažú.",
-    "SuccessDescription": "Skupina bola úspešne zmazaná",
+    "SuccessDescription": "Skupina bola odstránená",
     "Title": "Zmazať skupinu?"
   },
   "Duplicate": "Duplikovať",
@@ -77,7 +76,7 @@
     "DuplicatedName": "{name} (Kópia)",
     "ErrorDescription": "Skupinu sa nepodarilo duplikovať. Skúste to znova.",
     "LoadingDescription": "Duplikuje sa skupina „{label}“",
-    "SuccessDescription": "Skupina bola úspešne duplikovaná"
+    "SuccessDescription": "Skupina duplicitných položiek"
   },
   "Edit": "Upraviť",
   "EditGroupModal": {
@@ -95,7 +94,7 @@
     "LoadingDescription": "Počkajte, kým uložíme zmeny",
     "LoadingTitle": "Ukladajú sa zmeny…",
     "SaveChanges": "Uložiť zmeny",
-    "SuccessDescription": "Skupina bola úspešne aktualizovaná",
+    "SuccessDescription": "Skupina aktualizovaná",
     "Title": "Upraviť skupinu",
     "UpdateFailed": "Skupinu sa nepodarilo aktualizovať"
   },

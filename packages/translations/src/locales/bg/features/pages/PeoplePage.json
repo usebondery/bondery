@@ -14,7 +14,7 @@
     "LoadingTitle": "Создание контакта…",
     "NameRequired": "Укажите имя",
     "NameTooLong": "Имя должно содержать не более {max} символов",
-    "SuccessDescription": "Контакт создан",
+    "SuccessDescription": "Създаден контакт",
     "Title": "Създаване човека"
   },
   "AddPerson": "Създаване човека",
@@ -24,11 +24,11 @@
     "LoadingDescription": "Подождите, пока удаляется контакт",
     "LoadingTitle": "Удаление контакта…",
     "Message": "Изтриване {name}? Данные этого човека, упоминания и связанная информация будут удалены. Это нельзя отказ.",
-    "SuccessDescription": "Контакт удалён",
+    "SuccessDescription": "Контактът е изтрит",
     "Title": "Изтриване {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Не можа да се изтрие {count}-то лице",
+    "CouldNotDelete_one": "Не успях да изтрия този човек",
     "CouldNotDelete_other": "Не можаха да бъдат изтрити {count} души",
     "ErrorDescription": "Неуспешно изтриване контакты. Опитай снова.",
     "LoadingDescription": "Подождите, пока удаляются выбранные контакты",

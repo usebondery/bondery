@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Reintentar",
     "NoContactsFound": "No se han encontrado contactos",
     "SearchingLabel": "Buscando…",
-    "SuccessDescription": "Grupo creado correctamente",
+    "SuccessDescription": "Grupo creado",
     "Title": "Añadir grupo nuevo"
   },
   "AddPeopleModal": {
@@ -63,7 +63,7 @@
     "ErrorDescription": "No se ha podido eliminar el grupo. Inténtalo de nuevo.",
     "LoadingDescription": "Eliminando grupo «{label}»",
     "Message": "¿Seguro que quieres eliminar «{label}»? Esta acción no se puede deshacer. Los contactos de este grupo no se eliminarán.",
-    "SuccessDescription": "Grupo eliminado correctamente",
+    "SuccessDescription": "Grupo eliminado",
     "Title": "¿Eliminar grupo?"
   },
   "Duplicate": "Duplicar",
@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (copia)",
     "ErrorDescription": "No se ha podido duplicar el grupo. Inténtalo de nuevo.",
     "LoadingDescription": "Duplicando grupo «{label}»",
-    "SuccessDescription": "Grupo duplicado correctamente"
+    "SuccessDescription": "Duplicado en el grupo"
   },
   "Edit": "Editar",
   "EditGroupModal": {
@@ -91,7 +91,7 @@
     "LoadingDescription": "Espera mientras guardamos los cambios",
     "LoadingTitle": "Guardando…",
     "SaveChanges": "Guardar cambios",
-    "SuccessDescription": "Grupo actualizado correctamente",
+    "SuccessDescription": "Grupo actualizado",
     "Title": "Editar grupo",
     "UpdateFailed": "No se ha podido actualizar el grupo"
   },

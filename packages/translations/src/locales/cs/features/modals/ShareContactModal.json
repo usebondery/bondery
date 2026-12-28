@@ -46,6 +46,6 @@
   "SubmitButtonWithCount_many": "Odeslat {count} příjemcům",
   "SubmitButtonWithCount_one": "Odeslat {count} příjemci",
   "SubmitButtonWithCount_other": "Odeslat {count} příjemcům",
-  "SuccessDescription": "Kontakt byl úspěšně sdílen.",
+  "SuccessDescription": "Sdílený kontakt",
   "SuccessTitle": "Sdíleno"
 }

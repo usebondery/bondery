@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Pokušati ponovno",
     "NoContactsFound": "Nema pronađenih kontakata",
     "SearchingLabel": "Pretražujem…",
-    "SuccessDescription": "Grupa je uspješno stvorena",
+    "SuccessDescription": "Grupa je stvorena",
     "Title": "Dodati novu grupu"
   },
   "AddPeopleModal": {
@@ -54,7 +54,6 @@
     "SkippedAlreadyInGroup_few": " ({skippedCount} su već bila u grupi)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} je već bio u grupi)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} je već bilo u grupi)",
-    "SuccessMessage_few": "{count} kontakta dodana u {groupLabel}{skippedDetails}",
     "Title": "Dodati osobe u {groupLabel}"
   },
   "AddPeopleToGroup": "Dodati osobe u grupu",
@@ -67,7 +66,7 @@
     "ErrorDescription": "Brisanje grupe nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Brišem grupu „{label}”",
     "Message": "Želiš li izbrisati „{label}”? Ovu radnju nije moguće poništiti. Kontakti u grupi neće biti izbrisani.",
-    "SuccessDescription": "Grupa je uspješno izbrisana",
+    "SuccessDescription": "Grupa izbrisana",
     "Title": "Izbrisati grupu?"
   },
   "Duplicate": "Duplicirati",
@@ -77,7 +76,7 @@
     "DuplicatedName": "{name} (kopija)",
     "ErrorDescription": "Dupliciranje grupe nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Dupliciram grupu „{label}”",
-    "SuccessDescription": "Grupa je uspješno duplicirana"
+    "SuccessDescription": "Grupa duplicirana"
   },
   "Edit": "Urediti",
   "EditGroupModal": {
@@ -95,7 +94,7 @@
     "LoadingDescription": "Pričekaj dok spremam promjene",
     "LoadingTitle": "Spremam…",
     "SaveChanges": "Spremiti promjene",
-    "SuccessDescription": "Grupa je uspješno ažurirana",
+    "SuccessDescription": "Grupa ažurirana",
     "Title": "Urediti grupu",
     "UpdateFailed": "Ažuriranje grupe nije uspjelo"
   },

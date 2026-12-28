@@ -14,7 +14,7 @@
     "LoadingTitle": "Creando contacto…",
     "NameRequired": "Introduce un nombre",
     "NameTooLong": "El nombre debe tener como máximo {max} caracteres",
-    "SuccessDescription": "Contacto creado correctamente",
+    "SuccessDescription": "Contacto creado",
     "Title": "Crear persona"
   },
   "AddPerson": "Crear persona",
@@ -24,11 +24,11 @@
     "LoadingDescription": "Espera mientras eliminamos este contacto",
     "LoadingTitle": "Eliminando contacto…",
     "Message": "¿Seguro que quieres eliminar a {name}? Se borrarán los datos de esta persona, menciones e información relacionada. Esta acción no se puede deshacer.",
-    "SuccessDescription": "Contacto eliminado correctamente",
+    "SuccessDescription": "Contacto eliminado",
     "Title": "¿Eliminar a {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "No se ha podido eliminar a {count} persona",
+    "CouldNotDelete_one": "No he podido borrar a esa persona",
     "CouldNotDelete_other": "No se han podido eliminar {count} personas",
     "ErrorDescription": "No se han podido eliminar los contactos. Inténtalo de nuevo.",
     "LoadingDescription": "Espera mientras eliminamos los contactos seleccionados",

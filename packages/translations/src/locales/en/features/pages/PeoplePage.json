@@ -28,7 +28,7 @@
     "Title": "Delete {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Couldn't delete {count} person",
+    "CouldNotDelete_one": "Couldn't delete that person",
     "CouldNotDelete_other": "Couldn't delete {count} people",
     "ErrorDescription": "Failed to delete contacts. Please try again.",
     "LoadingDescription": "Please wait while we delete selected contacts",

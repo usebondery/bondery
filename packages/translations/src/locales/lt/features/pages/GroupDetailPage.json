@@ -12,7 +12,7 @@
     "ErrorDescription": "Nepavyko pašalinti kontakto iš grupės. Bandyk dar kartą.",
     "LoadingDescription": "Atnaujinami grupės nariai…",
     "LoadingTitle": "Šalinamas kontaktas",
-    "SuccessDescription": "Kontaktas sėkmingai pašalintas iš grupės"
+    "SuccessDescription": "Kontaktas pašalintas iš grupės"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Nepavyko pašalinti tų žmonių",

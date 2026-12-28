@@ -14,7 +14,7 @@
     "LoadingTitle": "Kontakt wird erstellt…",
     "NameRequired": "Bitte gib einen Namen an",
     "NameTooLong": "Der Name darf höchstens {max} Zeichen lang sein",
-    "SuccessDescription": "Kontakt erfolgreich erstellt",
+    "SuccessDescription": "Kontakt angelegt",
     "Title": "Person erstellen"
   },
   "AddPerson": "Person erstellen",
@@ -24,11 +24,11 @@
     "LoadingDescription": "Bitte warte, während wir diesen Kontakt löschen",
     "LoadingTitle": "Kontakt wird gelöscht…",
     "Message": "Möchtest du {name} wirklich löschen? Die Daten dieser Person, Erwähnungen und zugehörige Informationen werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
-    "SuccessDescription": "Kontakt erfolgreich gelöscht",
+    "SuccessDescription": "Kontakt gelöscht",
     "Title": "{name} löschen?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "{count}. Person konnte nicht gelöscht werden",
+    "CouldNotDelete_one": "Diese Person konnte nicht gelöscht werden",
     "CouldNotDelete_other": "{count} Personen konnten nicht gelöscht werden",
     "ErrorDescription": "Kontakte konnten nicht gelöscht werden. Bitte versuche es erneut.",
     "LoadingDescription": "Bitte warte, während wir die ausgewählten Kontakte löschen",

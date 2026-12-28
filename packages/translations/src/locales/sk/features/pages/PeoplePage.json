@@ -14,7 +14,7 @@
     "LoadingTitle": "Vytváranie kontaktu…",
     "NameRequired": "Pridajte prosím meno",
     "NameTooLong": "Meno môže mať najviac {max} znakov",
-    "SuccessDescription": "Kontakt bol úspešne vytvorený",
+    "SuccessDescription": "Kontakt bol vytvorený",
     "Title": "Pridať osobu"
   },
   "AddPerson": "Pridať osobu",
@@ -24,11 +24,12 @@
     "LoadingDescription": "Počkajte, kým zmažeme tento kontakt",
     "LoadingTitle": "Mazanie kontaktu…",
     "Message": "Naozaj chcete zmazať {name}? Data tejto osoby, zmienky a súvisiace informácie budú zmazané. Túto akciu nemožno vrátiť späť.",
-    "SuccessDescription": "Kontakt bol úspešne zmazaný",
+    "SuccessDescription": "Kontakt bol odstránený",
     "Title": "Zmazať {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Nepodarilo sa odstrániť {count}. osobu",
+    "CouldNotDelete_few": "Nepodarilo sa vymazať {count} osôb",
+    "CouldNotDelete_one": "Túto osobu sa nepodarilo odstrániť",
     "CouldNotDelete_other": "Nepodarilo sa odstrániť {count} osôb",
     "ErrorDescription": "Nepodarilo sa zmazať kontakty. Skúste to prosím znova.",
     "LoadingDescription": "Počkajte, kým zmažeme vybrané kontakty",

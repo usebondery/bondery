@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Zkusit znovu",
     "NoContactsFound": "Žádné kontakty nenalezeny",
     "SearchingLabel": "Hledání…",
-    "SuccessDescription": "Skupina byla úspěšně vytvořena",
+    "SuccessDescription": "Skupina vytvořena",
     "Title": "Přidat novou skupinu"
   },
   "AddPeopleModal": {
@@ -63,7 +63,7 @@
     "ErrorDescription": "Nepodařilo se smazat skupinu. Zkuste to prosím znovu.",
     "LoadingDescription": "Mazání skupiny \"{label}\"",
     "Message": "Opravdu chcete smazat \"{label}\"? Tuto akci nelze vrátit zpět. Kontakty v této skupině nebudou smazány.",
-    "SuccessDescription": "Skupina byla úspěšně smazána",
+    "SuccessDescription": "Skupina smazána",
     "Title": "Smazat skupinu?"
   },
   "Duplicate": "Duplikovat",
@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (Kopie)",
     "ErrorDescription": "Nepodařilo se zduplikovat skupinu. Zkuste to prosím znovu.",
     "LoadingDescription": "Duplikování skupiny \"{label}\"",
-    "SuccessDescription": "Skupina byla úspěšně zduplikována"
+    "SuccessDescription": "Duplikovaná skupina"
   },
   "Edit": "Upravit",
   "EditGroupModal": {
@@ -91,7 +91,7 @@
     "LoadingDescription": "Počkejte prosím, než uložíme změny",
     "LoadingTitle": "Ukládání…",
     "SaveChanges": "Uložit změny",
-    "SuccessDescription": "Skupina byla úspěšně aktualizována",
+    "SuccessDescription": "Skupina aktualizována",
     "Title": "Upravit skupinu",
     "UpdateFailed": "Nepodařilo se aktualizovat skupinu"
   },

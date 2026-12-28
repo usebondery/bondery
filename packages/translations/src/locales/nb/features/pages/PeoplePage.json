@@ -28,7 +28,7 @@
     "Title": "Slette {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Kunne ikke slette {count} personer",
+    "CouldNotDelete_one": "Kunne ikke slette den personen",
     "CouldNotDelete_other": "Kunne ikke slette {count} personer",
     "ErrorDescription": "Kunne ikke slette kontaktene. Prøv igjen.",
     "LoadingDescription": "Vent mens vi sletter valgte kontakter",

@@ -45,6 +45,6 @@
   "SubmitButtonWithCount_few": "Poslati {count} osobe",
   "SubmitButtonWithCount_one": "Poslati {count} osobu",
   "SubmitButtonWithCount_other": "Poslati {count} osoba",
-  "SuccessDescription": "Kontakt je uspješno podijeljen.",
+  "SuccessDescription": "Kontakt podijeljen",
   "SuccessTitle": "Podijeljeno"
 }

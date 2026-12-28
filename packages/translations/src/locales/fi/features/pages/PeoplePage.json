@@ -14,7 +14,7 @@
     "LoadingTitle": "Luodaan yhteystietoa…",
     "NameRequired": "Anna nimi",
     "NameTooLong": "Nimi saa olla enintään {max} merkkiä",
-    "SuccessDescription": "Yhteystieto luotiin",
+    "SuccessDescription": "Yhteystieto luotu",
     "Title": "Luo henkilö"
   },
   "AddPerson": "Luo henkilö",
@@ -24,11 +24,11 @@
     "LoadingDescription": "Odota, kun poistamme tämän yhteystiedon",
     "LoadingTitle": "Poistetaan yhteystietoa…",
     "Message": "Haluatko varmasti poistaa henkilön {name}? Henkilön tiedot, maininnat ja liittyvät tiedot poistetaan. Toimintoa ei voi kumota.",
-    "SuccessDescription": "Yhteystieto poistettiin",
+    "SuccessDescription": "Yhteystieto poistettu",
     "Title": "Poistetaanko {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "{count}:ta henkilöä ei voitu poistaa",
+    "CouldNotDelete_one": "Kyseistä henkilöä ei voitu poistaa",
     "CouldNotDelete_other": "{count}:ta henkilöä ei voitu poistaa",
     "ErrorDescription": "Yhteystietojen poisto epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Odota, kun poistamme valitut yhteystiedot",

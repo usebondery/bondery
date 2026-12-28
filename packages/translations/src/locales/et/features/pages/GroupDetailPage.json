@@ -12,7 +12,7 @@
     "ErrorDescription": "Kontakti ei õnnestunud grupist eemaldada. Proovi uuesti.",
     "LoadingDescription": "Uuendan grupi liikmeid…",
     "LoadingTitle": "Eemaldan kontakti",
-    "SuccessDescription": "Kontakt eemaldati grupist"
+    "SuccessDescription": "Kontakt on rühmast eemaldatud"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Neid inimesi ei saanud eemaldada",

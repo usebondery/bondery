@@ -12,7 +12,7 @@
     "ErrorDescription": "Kontakt sa nepodarilo odobrať zo skupiny. Skúste to prosím znova.",
     "LoadingDescription": "Aktualizácia členov skupiny…",
     "LoadingTitle": "Odoberanie kontaktu",
-    "SuccessDescription": "Kontakt bol úspešne odebrán zo skupiny"
+    "SuccessDescription": "Kontakt bol odstránený zo skupiny"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Tých ľudí sa nepodarilo odstrániť",

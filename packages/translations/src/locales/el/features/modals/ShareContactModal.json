@@ -44,6 +44,6 @@
   "SubmitButton": "Αποστολή",
   "SubmitButtonWithCount_one": "Αποστολή σε {count} άτομο",
   "SubmitButtonWithCount_other": "Αποστολή σε {count} άτομα",
-  "SuccessDescription": "Η επαφή κοινοποιήθηκε.",
+  "SuccessDescription": "Κοινή επαφή",
   "SuccessTitle": "Κοινοποιήθηκε"
 }

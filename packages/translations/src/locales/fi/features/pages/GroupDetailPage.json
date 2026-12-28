@@ -12,7 +12,7 @@
     "ErrorDescription": "Yhteystiedon poisto ryhmästä epäonnistui. Yritä uudelleen.",
     "LoadingDescription": "Päivitetään ryhmän jäseniä…",
     "LoadingTitle": "Poistetaan yhteystietoa",
-    "SuccessDescription": "Yhteystieto poistettiin ryhmästä"
+    "SuccessDescription": "Yhteystieto poistettu ryhmästä"
   },
   "RemoveContacts": {
     "CouldNotRemove": "En voinut poistaa noita henkilöitä",

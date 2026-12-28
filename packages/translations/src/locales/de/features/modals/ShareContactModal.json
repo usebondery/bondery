@@ -44,6 +44,6 @@
   "SubmitButton": "Senden",
   "SubmitButtonWithCount_one": "An {count} Person senden",
   "SubmitButtonWithCount_other": "An {count} Personen senden",
-  "SuccessDescription": "Kontakt erfolgreich geteilt.",
+  "SuccessDescription": "Gemeinsamer Kontakt",
   "SuccessTitle": "Geteilt"
 }

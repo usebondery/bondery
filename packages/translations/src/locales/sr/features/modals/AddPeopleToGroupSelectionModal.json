@@ -16,8 +16,6 @@
   "CouldNotUpdateMembership": "Није могуће ажурирати групе",
   "CreateNewGroup": "Kreiraj novu grupu",
   "LoadError": "Nije uspelo učitavanje grupa i članstva",
-  "MembershipUpdated_one_few": "Članstvo 1 osobe ažurirano u {groupCount} grupe",
-  "MembershipUpdated_other_few": "Članstvo {count} osoba ažurirano u 1 grupi",
   "NoGroupsMatch": "Nijedna grupa ne odgovara pretrazi",
   "SearchLabel": "Pretraži grupe",
   "SearchPlaceholder": "Pretraži po nazivu grupe…",

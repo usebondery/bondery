@@ -28,7 +28,9 @@
     "Title": "Видалити {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Не вдалося видалити {count} осіб",
+    "CouldNotDelete_few": "Не вдалося видалити {count} осіб",
+    "CouldNotDelete_many": "Не вдалося видалити {count} осіб",
+    "CouldNotDelete_one": "Не вдалося видалити цю особу",
     "CouldNotDelete_other": "Не вдалося видалити {count} осіб",
     "ErrorDescription": "Не вдалося видалити контакти. Спробуйте знову.",
     "LoadingDescription": "Зачекайте, поки видаляються вибрані контакти",

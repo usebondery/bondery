@@ -44,6 +44,6 @@
   "SubmitButton": "Gönder",
   "SubmitButtonWithCount_one": "{count} kişiye gönder",
   "SubmitButtonWithCount_other": "{count} kişiye gönder",
-  "SuccessDescription": "Kişi paylaşıldı.",
+  "SuccessDescription": "Paylaşılan kişi",
   "SuccessTitle": "Paylaşıldı"
 }

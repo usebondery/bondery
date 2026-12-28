@@ -1,6 +1,6 @@
 {
   "ActivityCreated": "Interaction created",
-  "ActivityCreatedTitle": "Logged: {name}",
+  "ActivityCreatedTitle": "Interaction added: {name}",
   "ActivityDeleted": "Interaction deleted",
   "ActivityDetailNotePlaceholder": "Add a note for this meeting. Press (r) to focus.",
   "ActivityDuplicated": "Interaction duplicated",
@@ -10,7 +10,7 @@
   "AlreadySelected": "already selected",
   "Attendees": "Attendees",
   "Cancel": "Cancel",
-  "CouldNotCreate": "Couldn't log {name}",
+  "CouldNotCreate": "Couldn't add the interaction",
   "CouldNotDelete": "Couldn't delete that interaction",
   "CouldNotDuplicate": "Couldn't duplicate that interaction",
   "CouldNotUpdate": "Couldn't save {name}",

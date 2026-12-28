@@ -45,6 +45,6 @@
   "SubmitButtonWithCount_few": "Trimite către {count} persoane",
   "SubmitButtonWithCount_one": "Trimite către {count} persoană",
   "SubmitButtonWithCount_other": "Trimite către {count} de persoane",
-  "SuccessDescription": "Contact partajat.",
+  "SuccessDescription": "Contact partajat",
   "SuccessTitle": "Partajat"
 }

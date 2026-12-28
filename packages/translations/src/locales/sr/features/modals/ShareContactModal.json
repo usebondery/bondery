@@ -45,6 +45,6 @@
   "SubmitButtonWithCount_few": "An {count} Personen senden",
   "SubmitButtonWithCount_one": "An {count} Person senden",
   "SubmitButtonWithCount_other": "An {count} Personen senden",
-  "SuccessDescription": "Kontakt erfolgreich geteilt.",
+  "SuccessDescription": "Контакт подељен",
   "SuccessTitle": "Geteilt"
 }

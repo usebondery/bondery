@@ -44,6 +44,6 @@
   "SubmitButton": "Versturen",
   "SubmitButtonWithCount_one": "Versturen naar {count} persoon",
   "SubmitButtonWithCount_other": "Versturen naar {count} personen",
-  "SuccessDescription": "Contact gedeeld.",
+  "SuccessDescription": "Gedeeld contact",
   "SuccessTitle": "Gedeeld"
 }

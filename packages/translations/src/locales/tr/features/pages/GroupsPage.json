@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (kopya)",
     "ErrorDescription": "Grup çoğaltılamadı. Yeniden dene.",
     "LoadingDescription": "„{label}” grubu çoğaltılıyor",
-    "SuccessDescription": "Grup çoğaltıldı"
+    "SuccessDescription": "Yinelenen grup"
   },
   "Edit": "Düzenle",
   "EditGroupModal": {

@@ -14,7 +14,7 @@
     "LoadingTitle": "Δημιουργία επαφής…",
     "NameRequired": "Πρόσθεσε ένα όνομα",
     "NameTooLong": "Το όνομα πρέπει να έχει το πολύ {max} χαρακτήρες",
-    "SuccessDescription": "Η επαφή δημιουργήθηκε",
+    "SuccessDescription": "Δημιουργήθηκε επαφή",
     "Title": "Δημιουργία ατόμου"
   },
   "AddPerson": "Δημιουργία ατόμου",
@@ -28,7 +28,7 @@
     "Title": "Να διαγραφεί {name};"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Δεν ήταν δυνατή η διαγραφή {count} ατόμου",
+    "CouldNotDelete_one": "Δεν ήταν δυνατή η διαγραφή αυτού του ατόμου",
     "CouldNotDelete_other": "Δεν ήταν δυνατή η διαγραφή {count} ατόμων",
     "ErrorDescription": "Δεν διαγράφηκαν οι επαφές. Δοκίμασε ξανά.",
     "LoadingDescription": "Περίμενε όσο διαγράφουμε τις επιλεγμένες επαφές",

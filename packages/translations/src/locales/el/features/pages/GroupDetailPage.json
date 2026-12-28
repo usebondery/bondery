@@ -12,7 +12,7 @@
     "ErrorDescription": "Δεν αφαιρέθηκε η επαφή από την ομάδα. Δοκίμασε ξανά.",
     "LoadingDescription": "Ενημέρωση μελών ομάδας…",
     "LoadingTitle": "Αφαίρεση επαφής",
-    "SuccessDescription": "Η επαφή αφαιρέθηκε από την ομάδα"
+    "SuccessDescription": "Η επαφή διαγράφηκε από την ομάδα"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Δεν μπόρεσα να αφαιρέσω αυτούς τους χρήστες",

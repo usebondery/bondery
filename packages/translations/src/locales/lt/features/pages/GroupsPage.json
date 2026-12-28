@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Bandyti dar kartą",
     "NoContactsFound": "Kontaktų nerasta",
     "SearchingLabel": "Ieškoma…",
-    "SuccessDescription": "Grupa sukurta",
+    "SuccessDescription": "Sukurta grupė",
     "Title": "Pridėti naują grupę"
   },
   "AddPeopleModal": {
@@ -54,7 +54,6 @@
     "SkippedAlreadyInGroup_few": " ({skippedCount} jau buvo grupėje)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} jau buvo grupėje)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} jau buvo grupėje)",
-    "SuccessMessage_few": "{count} kontaktai pridėti į {groupLabel}{skippedDetails}",
     "Title": "Pridėti asmenis į {groupLabel}"
   },
   "AddPeopleToGroup": "Pridėti asmenis į grupę",
@@ -67,7 +66,7 @@
     "ErrorDescription": "Nepavyko ištrinti grupės. Bandyk dar kartą.",
     "LoadingDescription": "Trinama grupė „{label}“",
     "Message": "Ar tikrai nori ištrinti „{label}“? Šio veiksmo negalėsi atšaukti. Kontaktai grupėje nebus ištrinti.",
-    "SuccessDescription": "Grupa ištrinta",
+    "SuccessDescription": "Grupė ištrinta",
     "Title": "Ištrinti grupę?"
   },
   "Duplicate": "Dubliuoti",
@@ -77,7 +76,7 @@
     "DuplicatedName": "{name} (kopija)",
     "ErrorDescription": "Nepavyko dubliuoti grupės. Bandyk dar kartą.",
     "LoadingDescription": "Dubliuojama grupė „{label}“",
-    "SuccessDescription": "Grupa dubliuota"
+    "SuccessDescription": "Grupė dubliuojama"
   },
   "Edit": "Redaguoti",
   "EditGroupModal": {
@@ -95,7 +94,7 @@
     "LoadingDescription": "Palauk, kol išsaugosime pakeitimus",
     "LoadingTitle": "Saugoma…",
     "SaveChanges": "Išsaugoti pakeitimus",
-    "SuccessDescription": "Grupa atnaujinta",
+    "SuccessDescription": "Atnaujinta grupė",
     "Title": "Redaguoti grupę",
     "UpdateFailed": "Nepavyko atnaujinti grupės"
   },

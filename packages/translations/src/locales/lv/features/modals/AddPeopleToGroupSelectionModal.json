@@ -16,8 +16,6 @@
   "CouldNotUpdateMembership": "Neizdevās atjaunināt grupas",
   "CreateNewGroup": "Izveidot jaunu grupu",
   "LoadError": "Neizdevās ielādēt grupas un dalību",
-  "MembershipUpdated_one_zero": "1 personas dalība atjaunināta {groupCount} grupās",
-  "MembershipUpdated_other_zero": "{count} personu dalība atjaunināta {groupCount} grupās",
   "NoGroupsMatch": "Neviena grupa neatbilst tavai meklēšanai",
   "SearchLabel": "Meklēt grupas",
   "SearchPlaceholder": "Meklēt pēc grupas nosaukuma…",

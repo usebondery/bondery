@@ -44,6 +44,6 @@
   "SubmitButton": "Lähetä",
   "SubmitButtonWithCount_one": "Lähetä {count} henkilölle",
   "SubmitButtonWithCount_other": "Lähetä {count} henkilölle",
-  "SuccessDescription": "Yhteystieto jaettiin.",
+  "SuccessDescription": "Jaettu yhteystieto",
   "SuccessTitle": "Jaettu"
 }

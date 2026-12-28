@@ -14,7 +14,7 @@
     "LoadingTitle": "Kuriamas kontaktas…",
     "NameRequired": "Įvesk vardą",
     "NameTooLong": "Vardas gali būti ne ilgesnis nei {max} simbolių",
-    "SuccessDescription": "Kontaktas sukurtas",
+    "SuccessDescription": "Sukurtas kontaktas",
     "Title": "Sukurti asmenį"
   },
   "AddPerson": "Sukurti asmenį",
@@ -28,7 +28,8 @@
     "Title": "Ištrinti {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Nepavyko ištrinti {count} asmens",
+    "CouldNotDelete_few": "Nepavyko ištrinti {count} asmenų",
+    "CouldNotDelete_one": "Nepavyko ištrinti to asmens",
     "CouldNotDelete_other": "Nepavyko ištrinti {count} žmonių",
     "ErrorDescription": "Nepavyko ištrinti kontaktų. Bandyk dar kartą.",
     "LoadingDescription": "Palauk, kol ištrinsime pasirinktus kontaktus",

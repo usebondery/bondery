@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Erneut versuchen",
     "NoContactsFound": "Keine Kontakte gefunden",
     "SearchingLabel": "Suche läuft…",
-    "SuccessDescription": "Gruppe erfolgreich erstellt",
+    "SuccessDescription": "Група креирана",
     "Title": "Neue Gruppe hinzufügen"
   },
   "AddPeopleModal": {
@@ -54,7 +54,6 @@
     "SkippedAlreadyInGroup_few": " ({skippedCount} waren bereits in der Gruppe)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} war bereits in der Gruppe)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} waren bereits in der Gruppe)",
-    "SuccessMessage_few": "{count} Kontakte zu {groupLabel} hinzugefügt{skippedDetails}",
     "Title": "Personen zu {groupLabel} hinzufügen"
   },
   "AddPeopleToGroup": "Personen zur Gruppe hinzufügen",
@@ -67,7 +66,7 @@
     "ErrorDescription": "Gruppe konnte nicht gelöscht werden. Bitte versuche es erneut.",
     "LoadingDescription": "Gruppe „{label}“ wird gelöscht",
     "Message": "Möchtest du „{label}“ wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden. Die Kontakte in dieser Gruppe werden nicht gelöscht.",
-    "SuccessDescription": "Gruppe erfolgreich gelöscht",
+    "SuccessDescription": "Група обрисана",
     "Title": "Gruppe löschen?"
   },
   "Duplicate": "Duplizieren",
@@ -77,7 +76,7 @@
     "DuplicatedName": "{name} (Kopie)",
     "ErrorDescription": "Gruppe konnte nicht dupliziert werden. Bitte versuche es erneut.",
     "LoadingDescription": "Gruppe „{label}“ wird dupliziert",
-    "SuccessDescription": "Gruppe erfolgreich dupliziert"
+    "SuccessDescription": "Група дуплирана"
   },
   "Edit": "Bearbeiten",
   "EditGroupModal": {
@@ -95,7 +94,7 @@
     "LoadingDescription": "Bitte warte, während wir die Änderungen speichern",
     "LoadingTitle": "Wird gespeichert…",
     "SaveChanges": "Änderungen speichern",
-    "SuccessDescription": "Gruppe erfolgreich aktualisiert",
+    "SuccessDescription": "Група ажурирана",
     "Title": "Gruppe bearbeiten",
     "UpdateFailed": "Gruppe konnte nicht aktualisiert werden"
   },

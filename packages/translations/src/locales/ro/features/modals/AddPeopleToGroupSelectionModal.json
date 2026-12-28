@@ -16,8 +16,6 @@
   "CouldNotUpdateMembership": "Nu s-au putut actualiza grupurile",
   "CreateNewGroup": "Creează un grup",
   "LoadError": "Nu s-au putut încărca grupurile și apartenențele",
-  "MembershipUpdated_one_few": "Apartenența a 1 persoană a fost actualizată în {groupCount} grupuri",
-  "MembershipUpdated_other_few": "Apartenența a {count} persoane a fost actualizată în {groupCount} grupuri",
   "NoGroupsMatch": "Niciun grup nu corespunde căutării tale",
   "SearchLabel": "Caută grupuri",
   "SearchPlaceholder": "Caută după numele grupului…",

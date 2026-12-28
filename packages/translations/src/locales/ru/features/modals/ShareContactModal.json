@@ -46,6 +46,6 @@
   "SubmitButtonWithCount_many": "Отправить {count} людям",
   "SubmitButtonWithCount_one": "Отправить {count} человеку",
   "SubmitButtonWithCount_other": "Отправить {count} человека",
-  "SuccessDescription": "Контакт успешно отправлен.",
+  "SuccessDescription": "Контакт, доступ к которому открыт",
   "SuccessTitle": "Отправлено"
 }

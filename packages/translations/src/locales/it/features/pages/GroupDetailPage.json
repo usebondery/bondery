@@ -12,7 +12,7 @@
     "ErrorDescription": "Impossibile remover o contatto do gruppo. Riprova.",
     "LoadingDescription": "A atualizar membros do gruppo…",
     "LoadingTitle": "A remover contatto",
-    "SuccessDescription": "Contatto removido do gruppo"
+    "SuccessDescription": "Contatto rimosso dal gruppo"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Non sono riuscito a rimuovere quelle persone",

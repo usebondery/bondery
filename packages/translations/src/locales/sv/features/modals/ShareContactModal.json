@@ -44,6 +44,6 @@
   "SubmitButton": "Skicka",
   "SubmitButtonWithCount_one": "Skicka till {count} person",
   "SubmitButtonWithCount_other": "Skicka till {count} personer",
-  "SuccessDescription": "Kontakten delades.",
+  "SuccessDescription": "Delad kontakt",
   "SuccessTitle": "Delat"
 }

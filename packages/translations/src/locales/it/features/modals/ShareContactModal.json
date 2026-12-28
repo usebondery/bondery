@@ -44,6 +44,6 @@
   "SubmitButton": "Inviare",
   "SubmitButtonWithCount_one": "Inviare a {count} persona",
   "SubmitButtonWithCount_other": "Inviare a {count} persone",
-  "SuccessDescription": "Contatto condiviso.",
+  "SuccessDescription": "Contatto condiviso",
   "SuccessTitle": "Condiviso"
 }

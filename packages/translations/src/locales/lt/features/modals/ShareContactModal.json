@@ -45,6 +45,6 @@
   "SubmitButtonWithCount_few": "Siųsti {count} gavėjams",
   "SubmitButtonWithCount_one": "Siųsti {count} gavėjui",
   "SubmitButtonWithCount_other": "Siųsti {count} gavėjų",
-  "SuccessDescription": "Kontaktu pasidalinta sėkmingai.",
+  "SuccessDescription": "Bendras kontaktas",
   "SuccessTitle": "Pasidalinta"
 }

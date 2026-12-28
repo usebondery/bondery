@@ -45,6 +45,6 @@
   "SubmitButtonWithCount_one": "Nosūtīt {count} personai",
   "SubmitButtonWithCount_other": "Nosūtīt {count} personām",
   "SubmitButtonWithCount_zero": "Nosūtīt {count} personām",
-  "SuccessDescription": "Kontakts ir veiksmīgi kopīgota.",
+  "SuccessDescription": "Kopīgais kontakts",
   "SuccessTitle": "Kopīgots"
 }

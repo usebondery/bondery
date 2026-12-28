@@ -46,6 +46,6 @@
   "SubmitButtonWithCount_many": "Wysłać do {count} osób",
   "SubmitButtonWithCount_one": "Wysłać do {count} osoby",
   "SubmitButtonWithCount_other": "Wysłać do {count} osoby",
-  "SuccessDescription": "Kontakt udostępniony pomyślnie.",
+  "SuccessDescription": "Wspólny kontakt",
   "SuccessTitle": "Udostępniono"
 }

@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (copie)",
     "ErrorDescription": "Impossible de dupliquer le groupe. Réessayez.",
     "LoadingDescription": "Duplication du groupe « {label} »",
-    "SuccessDescription": "Groupe dupliqué"
+    "SuccessDescription": "Groupe de doublons"
   },
   "Edit": "Modifier",
   "EditGroupModal": {

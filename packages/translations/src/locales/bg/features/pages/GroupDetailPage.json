@@ -12,7 +12,7 @@
     "ErrorDescription": "Неуспешно изтриване контакт из групи. Повторите попытку.",
     "LoadingDescription": "Обновление участников групи…",
     "LoadingTitle": "Удаление контакта",
-    "SuccessDescription": "Контакт успешно удалён из групи"
+    "SuccessDescription": "Контактът е премахнат от групата"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Не успях да премахна тези хора",

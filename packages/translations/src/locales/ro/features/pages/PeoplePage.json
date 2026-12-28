@@ -28,7 +28,8 @@
     "Title": "Ștergi {name}?"
   },
   "DeleteContacts": {
-    "CouldNotDelete_one": "Nu s-a putut șterge persoana {count}",
+    "CouldNotDelete_few": "Nu s-au putut șterge {count} de persoane",
+    "CouldNotDelete_one": "Nu s-a putut șterge acea persoană",
     "CouldNotDelete_other": "Nu s-au putut șterge {count} de persoane",
     "ErrorDescription": "Nu s-au putut șterge contactele. Încearcă din nou.",
     "LoadingDescription": "Așteaptă în timp ce se șterge selecția",

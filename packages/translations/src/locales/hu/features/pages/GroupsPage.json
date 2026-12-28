@@ -25,7 +25,7 @@
     "LoadMoreRetry": "Újra",
     "NoContactsFound": "Nincs kapcsolat",
     "SearchingLabel": "Keresés…",
-    "SuccessDescription": "A csoport létrejött",
+    "SuccessDescription": "Csoport létrehozva",
     "Title": "Új csoport"
   },
   "AddPeopleModal": {
@@ -63,7 +63,7 @@
     "ErrorDescription": "A csoport törlése nem sikerült. Próbáld újra.",
     "LoadingDescription": "A(z) „{label}” csoport törlése",
     "Message": "Biztosan törlöd a(z) „{label}” csoportot? Ezt nem lehet visszavonni. A csoport kapcsolatai nem törlődnek.",
-    "SuccessDescription": "A csoport törölve",
+    "SuccessDescription": "Csoport törölve",
     "Title": "Törlöd a csoportot?"
   },
   "Duplicate": "Másolás",
@@ -73,7 +73,7 @@
     "DuplicatedName": "{name} (másolat)",
     "ErrorDescription": "A csoport másolása nem sikerült. Próbáld újra.",
     "LoadingDescription": "A(z) „{label}” csoport másolása",
-    "SuccessDescription": "A csoport másolva"
+    "SuccessDescription": "Duplikált csoport"
   },
   "Edit": "Szerkesztés",
   "EditGroupModal": {
@@ -91,7 +91,7 @@
     "LoadingDescription": "Várd meg, amíg elmentjük a változtatásokat",
     "LoadingTitle": "Mentés…",
     "SaveChanges": "Változtatások mentése",
-    "SuccessDescription": "A csoport frissült",
+    "SuccessDescription": "Csoport frissítve",
     "Title": "Csoport szerkesztése",
     "UpdateFailed": "A csoport frissítése nem sikerült"
   },
