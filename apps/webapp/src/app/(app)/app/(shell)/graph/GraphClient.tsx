@@ -453,7 +453,7 @@ export function GraphClient({ focus }: GraphClientProps) {
     <PageWrapper fill={showCanvas}>
       <Stack gap="xl" mih={showCanvas ? 0 : undefined} style={showCanvas ? { flex: 1 } : undefined}>
         <PageHeader
-          action={
+          controls={
             focus ? (
               <ButtonLink href={routeAssert(WEBAPP_ROUTES.GRAPH)} variant="default">
                 {t("ClearFocus")}

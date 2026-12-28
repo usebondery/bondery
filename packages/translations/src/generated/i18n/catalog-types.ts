@@ -100,6 +100,7 @@ export type CommandPaletteCatalog = {
   ActionsGroup: string;
   AddPerson: string;
   AddPersonDescription: string;
+  CommandPalette: string;
   ContactUs: string;
   ContactUsDescription: string;
   Documentation: string;
@@ -112,6 +113,8 @@ export type CommandPaletteCatalog = {
   HelpGroup: string;
   ImportData: string;
   ImportDataDescription: string;
+  KeyboardShortcuts: string;
+  KeyboardShortcutsDescription: string;
   LogInteraction: string;
   LogInteractionDescription: string;
   NavigateGroup: string;
@@ -609,6 +612,7 @@ export type ContactsTableCatalog = {
   MergeBulk: string;
   MergeExactlyTwoTooltip: string;
   MergeMenu: string;
+  MoreActions: string;
   NoHiddenColumns: string;
   NoVisibleColumns: string;
   OtherEmails: string;

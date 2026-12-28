@@ -25,7 +25,7 @@
   "PhoneNumbers": "Telefonid",
   "PhonePlaceholder": "Telefon number",
   "PhonePrefixAccessibilityLabel": "Country code",
-  "PhonePrefixSearchPlaceholder": "Otsi country or code",
+  "PhonePrefixSearchPlaceholder": "Otsi country or code…",
   "PhonesUpdated": "Telefon numbers updated successfully",
   "PhonesUpdateError": "Ei õnnestunud update phone numbers",
   "Preferred": "Preferred",

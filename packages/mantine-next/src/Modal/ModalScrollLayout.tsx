@@ -2,7 +2,13 @@ import type { MantineSpacing } from "@mantine/core";
 import { Box, ScrollArea, Stack } from "@mantine/core";
 import type { ReactElement, ReactNode } from "react";
 
-export const MODAL_SCROLL_MAX_HEIGHT = "min(70dvh, calc(100dvh - 14rem))";
+const DESKTOP_MAX_HEIGHT = "min(70dvh, calc(100dvh - 14rem))";
+
+/** Height of the scrolling body. `modalSheet.css` sets the variable for the phone sheet. */
+export const MODAL_SCROLL_MAX_HEIGHT: string = `var(--modal-scroll-max-height, ${DESKTOP_MAX_HEIGHT})`;
+
+/** Height of header, scrolling body and footer together. */
+export const MODAL_PANEL_MAX_HEIGHT: string = `var(--modal-panel-max-height, ${DESKTOP_MAX_HEIGHT})`;
 
 export interface ModalScrollLayoutProps {
   children: ReactNode;
@@ -24,11 +30,16 @@ export function ModalScrollLayout({
   children,
   footer,
   header,
-  maxHeight = MODAL_SCROLL_MAX_HEIGHT,
+  maxHeight,
   gap = "md",
   fitContent = false,
 }: ModalScrollLayoutProps): ReactElement {
-  const scrollMaxHeight = typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight;
+  // A fixed panel includes its header and footer. Every other layout only caps the body.
+  const isFixedPanel = Boolean(header) && !fitContent;
+  const resolvedMaxHeight =
+    maxHeight ?? (isFixedPanel ? MODAL_PANEL_MAX_HEIGHT : MODAL_SCROLL_MAX_HEIGHT);
+  const scrollMaxHeight =
+    typeof resolvedMaxHeight === "number" ? `${resolvedMaxHeight}px` : resolvedMaxHeight;
 
   if (header) {
     if (fitContent) {

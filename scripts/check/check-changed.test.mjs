@@ -42,6 +42,14 @@ describe("planChecks", () => {
     assert.ok(!names(["apps/api/src/main.ts"]).includes("sample-data"));
   });
 
+  it("runs the command registry tests when the webapp command module changes", () => {
+    assert.ok(names(["apps/webapp/src/lib/commands/catalog.ts"]).includes("command-tests"));
+    assert.ok(names(["apps/webapp/src/lib/commands/overlayGuard.ts"]).includes("command-tests"));
+    assert.ok(
+      !names(["apps/webapp/src/components/shell/CommandPalette.tsx"]).includes("command-tests"),
+    );
+  });
+
   it("runs the importer tests when a parser, a commit step, or the corpus changes", () => {
     assert.ok(names(["packages/tests/fixtures.mjs"]).includes("importer-tests"));
     assert.ok(

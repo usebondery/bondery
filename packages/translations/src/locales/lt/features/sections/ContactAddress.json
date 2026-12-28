@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Vieta sėkmingai atnaujinta",
   "LocationUpdateSuccessTitle": "Pavyko",
   "LookupLabel": "Adreso paieška",
-  "LookupPlaceholder": "Ieškoti adreso, miesto, regiono ar šalies",
+  "LookupPlaceholder": "Ieškoti adreso, miesto, regiono ar šalies…",
   "MapEmptyState": "Kad matytum žemėlapį, pirmiausia pridėk adresą",
   "MaxAddressesReached": "Leidžiama daugiausia 5 adresai",
   "NoAddresses": "Adresų nepridėta",

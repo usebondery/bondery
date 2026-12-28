@@ -45,6 +45,10 @@ const DISMISS_UPDATE_PATTERN =
 const DISMISS_OPEN_PATTERN =
   /modals\.open\(\{(?:(?!\bmodals\.(?:open|updateModal|close)\b)[\s\S])*?(?<group1>closeOnEscape|closeOnClickOutside|withCloseButton)/u;
 
+/** Stops at the next `<`, so a `radius` on a nested element does not match. */
+const OVERLAY_RADIUS_PATTERN =
+  /(?:<(?:Modal|Spotlight|Drawer)(?:\.Root|\.Content)?\s|modals\.open\(\{)[^<]*?\bradius\s*[=:]/u;
+
 const BLOCKING_STATE_PATTERN =
   /\b(?<group1>isSubmitting|isPending|actionLoading|isParsing|isImporting)\b/u;
 
@@ -86,6 +90,14 @@ function checkFile(absPath: string): Violation[] {
         "Use modals.open via open*Modal helpers; OnboardingClient is the only <Modal> exception",
       file: rel,
       rule: "no-declarative-modal",
+    });
+  }
+
+  if (OVERLAY_RADIUS_PATTERN.test(content)) {
+    violations.push({
+      detail: "Do not set radius on a modal, spotlight or drawer; bonderyTheme sets it",
+      file: rel,
+      rule: "no-overlay-radius",
     });
   }
 

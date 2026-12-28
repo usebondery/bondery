@@ -25,7 +25,7 @@
   "PhoneNumbers": "Телефоны",
   "PhonePlaceholder": "Номер телефона",
   "PhonePrefixAccessibilityLabel": "Код страны",
-  "PhonePrefixSearchPlaceholder": "Искать страну или код",
+  "PhonePrefixSearchPlaceholder": "Искать страну или код…",
   "PhonesUpdated": "Номера телефона успешно обновлены",
   "PhonesUpdateError": "Не удалось обновить номера телефона",
   "Preferred": "Основной",

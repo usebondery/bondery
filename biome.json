@@ -1079,6 +1079,7 @@
     "./biome/plugins/use-link-component.grit",
     "./biome/plugins/no-feature-env-read.grit",
     "./biome/plugins/use-package-hash-imports.grit",
+    "./biome/plugins/use-command-registry.grit",
     "./biome/plugins/no-three-dot-ellipsis.grit",
     "./biome/plugins/no-three-dot-ellipsis-json.grit",
     "./biome/plugins/use-success-notification-reason.grit",

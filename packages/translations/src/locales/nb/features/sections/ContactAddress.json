@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Sted oppdatert",
   "LocationUpdateSuccessTitle": "Vellykket",
   "LookupLabel": "Adressesøk",
-  "LookupPlaceholder": "Søk adresse, by, region eller land",
+  "LookupPlaceholder": "Søk adresse, by, region eller land…",
   "MapEmptyState": "Legg til en adresse først for å se kartet",
   "MaxAddressesReached": "Maksimalt 5 adresser tillatt",
   "NoAddresses": "Ingen adresser lagt til",

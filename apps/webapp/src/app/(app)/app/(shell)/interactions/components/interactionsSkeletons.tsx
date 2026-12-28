@@ -35,7 +35,7 @@ export function InteractionsPageSkeleton() {
   return (
     <PageWrapper>
       {/* Header: SegmentedControl (~180px) + Log Interaction button (~145px) */}
-      <PageHeaderSkeleton primaryActionWidth={145} secondaryActionWidth={180} />
+      <PageHeaderSkeleton primaryActionWidth={145} />
 
       <Stack
         gap="md"

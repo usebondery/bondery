@@ -2,7 +2,18 @@
 
 import { DotsMenuButton, PersonAvatarGroup } from "@bondery/mantine-next";
 import type { GroupWithCount } from "@bondery/schemas";
-import { Card, Group, Menu, MenuDropdown, MenuItem, MenuTarget, Stack, Text } from "@mantine/core";
+import {
+  Box,
+  Card,
+  Group,
+  type MantineBreakpoint,
+  Menu,
+  MenuDropdown,
+  MenuItem,
+  MenuTarget,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { IconCopy, IconEdit, IconFolderCog, IconTrash, IconUserPlus } from "@tabler/icons-react";
 import { type MouseEvent, type ReactNode, useState } from "react";
 import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/generated/hooks";
@@ -43,6 +54,8 @@ interface GroupCardCommonProps {
 
 interface GroupEntityCardProps extends GroupCardCommonProps {
   group: GroupWithCount;
+  /** Hides the kebab below this width, on a page that shows the same actions in its floating bar. */
+  menuVisibleFrom?: MantineBreakpoint;
   onAddPeople: (group: GroupWithCount) => void;
   onClick: (groupId: string) => void;
   onDelete: (groupId: string) => void;
@@ -324,7 +337,7 @@ export function GroupCard(props: GroupCardProps) {
       }
       sectionOverlay={
         showMenu ? (
-          <div className="absolute top-3 right-3">
+          <Box className="absolute top-3 right-3" visibleFrom={props.menuVisibleFrom}>
             <GroupCardMenu
               group={group}
               iconSize={compact ? "sm" : "md"}
@@ -335,7 +348,7 @@ export function GroupCard(props: GroupCardProps) {
               onEdit={props.onEdit}
               setMenuOpened={setMenuOpened}
             />
-          </div>
+          </Box>
         ) : undefined
       }
       shadow={shadow}

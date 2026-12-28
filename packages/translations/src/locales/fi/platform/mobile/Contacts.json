@@ -3,7 +3,7 @@
   "AddToGroups": "Lisää ryhmiin",
   "AddToGroupsConfirm": "Lisää",
   "AddToGroupsFailed": "Yhteystietoja ei voitu lisätä ryhmiin. Yritä uudelleen.",
-  "AddToGroupsSearchPlaceholder": "Hae ryhmiä",
+  "AddToGroupsSearchPlaceholder": "Hae ryhmiä…",
   "AddToGroupsSheetSubtitle": "{count} yhteystietoa valittu",
   "AddToGroupsSheetSubtitleSingular": "1 yhteystieto valittu",
   "AddToGroupsSheetTitle": "Lisää ryhmiin",

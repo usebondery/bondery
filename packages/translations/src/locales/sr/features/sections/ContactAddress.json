@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Lokacija je uspešno ažurirana",
   "LocationUpdateSuccessTitle": "Erfolg",
   "LookupLabel": "Pretraži adresu",
-  "LookupPlaceholder": "Pretraži adresu, grad, region ili zemlju",
+  "LookupPlaceholder": "Pretraži adresu, grad, region ili zemlju…",
   "MapEmptyState": "Prvo dodaj adresu da bi video mapu",
   "MaxAddressesReached": "Dozvoljeno je najviše 5 adresa",
   "NoAddresses": "Nije dodata nijedna adresa",

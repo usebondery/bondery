@@ -6,26 +6,32 @@ Keyboard-driven discovery for laptop and PC. Principles: [search-and-discovery.m
 
 ## Components
 
-| Surface                   | Shortcut                            | Role                                                |
-| ------------------------- | ----------------------------------- | --------------------------------------------------- |
-| **Command palette**       | `mod+k` (`HOTKEYS.COMMAND_PALETTE`) | Nav, create actions, jump to Find person            |
-| **Find person spotlight** | `f` (`HOTKEYS.FIND_PERSON`)         | Server search contacts; any trimmed non-empty query |
-| **Add person**            | `c`                                 | Opens add contact modal                             |
-| **Log interaction**       | `n`                                 | Opens log interaction modal                         |
+| Surface                   | Shortcut | Role                                                |
+| ------------------------- | -------- | --------------------------------------------------- |
+| **Command palette**       | `mod+k`  | Nav, create actions, jump to Find person            |
+| **Find person spotlight** | `f`      | Server search contacts; any trimmed non-empty query |
+| **Add person**            | `c`      | Opens add contact modal                             |
+| **Log interaction**       | `n`      | Opens log interaction modal                         |
+| **Keyboard shortcuts**    | `?`      | Lists every command that has a hotkey               |
 
-**Config:** `HOTKEYS` in `@/lib/platform/config`. **Display:** `Kbd` + `parseShortcutKeys` from `@bondery/mantine-next` — see [keyboard-shortcuts.md](../desktop/keyboard-shortcuts.md).
+**Registry:** `apps/webapp/src/lib/commands/`. One definition per command (id, optional hotkey, icon, label, run). **Display:** `CommandShortcutHint` (uses `Kbd` + `parseShortcutKeys` from `@bondery/mantine-next`) — see [keyboard-shortcuts.md](../desktop/keyboard-shortcuts.md).
 
-**Mount:** `AppShellWrapper` renders `CommandPalette` + `PeopleSearchSpotlight`. Sidebar width is changed by dragging the navbar edge.
+**Mount:** `AppShellWrapper` renders `CommandRegistryProvider`, `CommandHotkeys`, `CommandPalette`, and `PeopleSearchSpotlight`. Sidebar width is changed by dragging the navbar edge.
 
-**Per-page hotkeys:** `c`, `f`, `n` register on relevant route clients (`PeopleHeaderClient`, `HomeClient`, `InteractionsClient`) — not all in the shell. `mod+k` comes from Mantine Spotlight default on `CommandPalette`.
+**Shell hotkeys:** `c`, `f`, `n`, and `?` register once on the shell. They work on every shell page. `mod+k` stays on Spotlight. Chat dictation (`mod+shift+m`) stays on the composer.
+
+A page does not call `useHotkeys`. If an action needs a person or a list, the page calls `useProvideCommandContext` and the command reads that context.
+
+A single-key shortcut does nothing while a visible `aria-modal="true"` overlay is open (`mod+k` still opens the palette).
 
 ---
 
 ## Command palette
 
-- Mantine Spotlight via `CommandPalette.tsx`.
-- Show `Kbd` hints on actions that have hotkeys.
-- Include link to Find person action (opens people spotlight).
+- Mantine Spotlight via `CommandPalette.tsx`, actions from the registry.
+- Show `CommandShortcutHint` on actions that have hotkeys.
+- Include the Find person action (opens people spotlight).
+- Navigation entries still come from `useAppNavigationLinks`, which already hides features a deployment does not offer.
 
 ---
 
@@ -34,19 +40,21 @@ Keyboard-driven discovery for laptop and PC. Principles: [search-and-discovery.m
 - `PeopleSearchSpotlight.tsx` — debounced server search (`DEBOUNCE_MS.search`).
 - **"See all"** → navigate to People with `?search=` query param.
 - Optimistic document title while navigating — `optimisticTitles.ts`.
+- Do not pass Spotlight `shortcut` for `f`. The shell owns that key so it fires once.
 
 ---
 
 ## Hotkey rules
 
 - `mod` = Ctrl (Windows/Linux) / ⌘ (macOS) — never hardcode in JSX.
-- Bare single-key shortcuts (`c`, `f`, `n`) register on the pages that own those actions; `useHotkeys` should skip when focus is inside text inputs.
+- Bare single-key shortcuts (`c`, `f`, `n`, `?`) skip when focus is inside text inputs.
+- `?` matches the produced character (`event.key === "?"`), not Shift+/.
 - Do not translate shortcut labels via i18n.
 
 ---
 
 ## What to avoid
 
-- Duplicate global shortcuts on every page — register on the owning route or extend `HOTKEYS` + palette once.
+- Page-level `useHotkeys` in `apps/webapp/src`. Add the command in `lib/commands/` instead. Biome `use-command-registry` rejects a page import.
 - Second command palette pattern.
 - Hardcoded "Ctrl+K" strings in UI.

@@ -59,6 +59,7 @@ export function useContactsTableCopy() {
         visibleSection: t("VisibleColumnsSection"),
       },
       emptyStateMessage: emptyStateMessage ?? "",
+      moreActionsAriaLabel: t("MoreActions"),
       searchPlaceholder: searchPlaceholder ?? t("SearchPlaceholder"),
       selectAllTotalTemplate: t("SelectAllTotalTemplate"),
       selectedCountTemplate: t("SelectedCountTemplate"),

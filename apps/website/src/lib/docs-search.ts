@@ -1,4 +1,3 @@
-import { plainTextFromHtml } from "@bondery/helpers/text";
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
 };
@@ -34,9 +33,30 @@ type DocsSearchGroup = {
 
 const TAB_ORDER: readonly DocsSearchTab[] = ["product", "selfhost", "integrate", "develop"];
 
-/** Removes the `<mark>` wrappers the docs search API puts around hits. */
-function stripTags(value: string): string {
-  return plainTextFromHtml(value);
+/** A `|` that separates cells, not an escaped one inside a cell. */
+const CELL_SEPARATOR_RE = /(?<!\\)\|/u;
+
+function tableCells(line: string): string[] {
+  return line
+    .split(CELL_SEPARATOR_RE)
+    .slice(1, -1)
+    .map((cell) => cell.replaceAll("\\|", "|").trim());
+}
+
+/**
+ * Text of a hit. The search API returns a table row as a Markdown table of the header and
+ * that row, which reads as `Header: cell` pairs here. Any other hit is already text.
+ */
+function resultText(content: string): string {
+  const [header, , row, ...rest] = content.trim().split("\n");
+  if (!header?.startsWith("|") || !row?.startsWith("|") || rest.length > 0) {
+    return content;
+  }
+
+  const names = tableCells(header);
+  return tableCells(row)
+    .map((cell, index) => (names[index] ? `${names[index]}: ${cell}` : cell))
+    .join(" · ");
 }
 
 function docsPathname(url: string): string {
@@ -69,9 +89,7 @@ function tabForDocsUrl(url: string): DocsSearchTab {
 
 function actionForResult(result: DocsSearchResult): DocsSearchAction {
   const pageLabel = result.type === "page";
-  const label = pageLabel
-    ? stripTags(result.content)
-    : stripTags(result.breadcrumbs?.[0] ?? result.url);
+  const label = pageLabel ? resultText(result.content) : (result.breadcrumbs?.[0] ?? result.url);
 
   if (pageLabel) {
     return {
@@ -82,7 +100,7 @@ function actionForResult(result: DocsSearchResult): DocsSearchAction {
   }
 
   return {
-    description: stripTags(result.content),
+    description: resultText(result.content),
     id: result.id,
     label,
     url: result.url,
@@ -115,4 +133,4 @@ function toSearchGroups(results: DocsSearchResult[]): DocsSearchGroup[] {
 }
 
 export type { DocsSearchAction, DocsSearchGroup, DocsSearchResult, DocsSearchTab };
-export { stripTags, tabForDocsUrl, toSearchGroups };
+export { resultText, tabForDocsUrl, toSearchGroups };

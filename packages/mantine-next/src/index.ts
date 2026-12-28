@@ -113,6 +113,7 @@ export {
 export { LinkCard, type LinkCardProps } from "#LinkCard/index.js";
 export { LogoIcon, type LogoIconProps } from "#LogoIcon/index.js";
 export {
+  MODAL_PANEL_MAX_HEIGHT,
   MODAL_SCROLL_MAX_HEIGHT,
   ModalFooter,
   type ModalFooterProps,
@@ -163,6 +164,11 @@ export {
   personChipBadgeStyles,
   personChipSizes,
 } from "#PersonChip/index.js";
+export {
+  type PhoneAction,
+  PhoneActionBar,
+  type PhoneActionBarProps,
+} from "#PhoneActionBar/index.js";
 export { PhotoAvatar, type PhotoAvatarProps } from "#PhotoAvatar/index.js";
 export {
   type PlatformTabItem,

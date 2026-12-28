@@ -1,0 +1,26 @@
+/* Literal breakpoint: custom properties are not valid in media queries. */
+.bar {
+  display: none;
+}
+
+@media (max-width: 47.99em) {
+  .bar {
+    position: fixed;
+    inset-block-end: calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom));
+    inset-inline-end: calc(var(--mantine-spacing-md) + env(safe-area-inset-right));
+    /* Below the navigation overlay (99) and every modal (200). */
+    z-index: 90;
+    display: flex;
+    gap: var(--mantine-spacing-sm);
+    align-items: center;
+  }
+
+  .bar > * {
+    box-shadow: var(--mantine-shadow-md);
+  }
+
+  /* The bulk action bar of `DataTable` replaces the page actions while rows are selected. */
+  :global(body):has([data-bulk-actions]) .bar {
+    display: none;
+  }
+}

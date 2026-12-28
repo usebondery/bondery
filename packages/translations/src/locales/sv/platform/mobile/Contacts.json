@@ -3,7 +3,7 @@
   "AddToGroups": "Lägg till i grupper",
   "AddToGroupsConfirm": "Lägg till",
   "AddToGroupsFailed": "Kunde inte lägga till kontakter i grupper. Försök igen.",
-  "AddToGroupsSearchPlaceholder": "Sök grupper",
+  "AddToGroupsSearchPlaceholder": "Sök grupper…",
   "AddToGroupsSheetSubtitle": "{count} kontakter markerade",
   "AddToGroupsSheetSubtitleSingular": "1 kontakt markerad",
   "AddToGroupsSheetTitle": "Lägg till i grupper",

@@ -1,15 +1,10 @@
 "use client";
 
-import { ButtonLink, Kbd, parseShortcutKeys } from "@bondery/mantine-next";
-import { Button, Group, Text, Tooltip } from "@mantine/core";
-import { useHotkeys } from "@mantine/hooks";
-import { IconAddressBook, IconUser, IconUserPlus } from "@tabler/icons-react";
+import { IconFileImport, IconUser, IconUserPlus } from "@tabler/icons-react";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { peopleSearchActions } from "@/components/shell/PeopleSearchSpotlight";
+import { useRunCommand } from "@/lib/commands";
 import { usePeoplePageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeSettings } from "@/lib/navigation/route/settings";
-import { HOTKEYS } from "@/lib/platform/config";
-import { openAddContactModal } from "../modals/openAddContactModal";
 
 /**
  * Client component for the People page header.
@@ -18,48 +13,25 @@ import { openAddContactModal } from "../modals/openAddContactModal";
  */
 export function PeopleHeaderClient() {
   const t = usePeoplePageTranslations();
-
-  useHotkeys([
-    [HOTKEYS.ADD_PERSON, () => openAddContactModal()],
-    [HOTKEYS.FIND_PERSON, () => peopleSearchActions.open()],
-  ]);
+  const run = useRunCommand();
 
   return (
     <PageHeader
       helpDoc="concepts.people"
       helpLabel={t("HeaderDescription")}
       icon={IconUser}
-      primaryAction={
-        <Tooltip
-          label={
-            <Group gap="xs" wrap="nowrap">
-              <Text inherit size="xs">
-                {t("AddPerson")}
-              </Text>
-              <Kbd keys={parseShortcutKeys(HOTKEYS.ADD_PERSON)} size="xs" />
-            </Group>
-          }
-        >
-          <Button
-            leftSection={<IconUserPlus size={16} />}
-            onClick={() => openAddContactModal()}
-            size="md"
-          >
-            {t("AddPerson")}
-          </Button>
-        </Tooltip>
-      }
-      secondaryAction={
-        <ButtonLink
-          href={routeSettings("data-management")}
-          leftSection={<IconAddressBook size={16} />}
-          scroll={false}
-          size="md"
-          variant="outline"
-        >
-          {t("ImportContacts")}
-        </ButtonLink>
-      }
+      primaryAction={{
+        commandId: "add-person",
+        icon: IconUserPlus,
+        label: t("AddPerson"),
+        onClick: () => run("add-person"),
+      }}
+      secondaryAction={{
+        href: routeSettings("data-management"),
+        icon: IconFileImport,
+        label: t("ImportContacts"),
+        scroll: false,
+      }}
       title={t("Title")}
     />
   );

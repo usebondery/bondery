@@ -127,6 +127,12 @@ const CHECKS = [
       files.some((file) => file.startsWith("packages/tests/") && !file.endsWith("package.json")),
   },
   {
+    args: () => ["run", "test:webapp:commands"],
+    command: "pnpm",
+    name: "command-tests",
+    when: (files) => files.some((file) => file.startsWith("apps/webapp/src/lib/commands/")),
+  },
+  {
     // The importer tests read the corpus through `@bondery/test-fixtures`, so a change to that
     // package can break them just as the API import code can.
     args: () => ["run", "test:importers"],

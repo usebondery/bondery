@@ -8,7 +8,7 @@ import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { ChatModelId } from "@bondery/schemas";
 import { Box } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconMessageCircle } from "@tabler/icons-react";
+import { IconMessageCircle, IconTrash } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { UIMessage } from "ai";
 import { notFound, usePathname, useRouter } from "next/navigation";
@@ -46,7 +46,6 @@ import {
 } from "@/lib/query/hooks/useChat";
 import { useSubscriptionQuery } from "@/lib/query/hooks/useSubscription";
 import { chatKeys } from "@/lib/query/keys";
-import { ChatSessionActionMenu } from "./components/chrome/ChatSessionActionMenu";
 import { ChatThreadView } from "./components/chrome/ChatThreadView";
 import { ChatComposer } from "./components/composer/ChatComposer";
 import { ChatQuotaAlert } from "./components/quota/ChatQuotaAlert";
@@ -453,14 +452,28 @@ export function ChatClient() {
 
   const header = (
     <PageHeader
-      action={
-        routeSessionId ? (
-          <ChatSessionActionMenu onDelete={() => confirmDeleteChatSession(routeSessionId)} />
-        ) : undefined
-      }
       helpDoc="concepts.chat"
       helpLabel={t("description")}
       icon={IconMessageCircle}
+      itemActions={
+        routeSessionId
+          ? {
+              actions: [
+                {
+                  color: "red",
+                  icon: IconTrash,
+                  key: "delete",
+                  label: t("deleteSession"),
+                  onClick: () => confirmDeleteChatSession(routeSessionId),
+                },
+              ],
+              menuLabel: t("actionsButton"),
+              // The composer owns the bottom of the screen. The session list above has the action.
+              phoneBar: false,
+              title: pageHeaderTitle,
+            }
+          : undefined
+      }
       title={pageHeaderTitle}
     />
   );

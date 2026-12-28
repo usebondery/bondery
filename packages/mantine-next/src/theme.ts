@@ -1,6 +1,13 @@
-import { createTheme, type MantineThemeOverride } from "@mantine/core";
+import { createTheme, type MantineThemeOverride, type MantineTransition } from "@mantine/core";
 
 const defaultTimingFunction = "ease-out";
+
+/** Drops in on desktop and slides up as a sheet on a phone. `modalSheet.css` sets the variable. */
+const modalTransition: MantineTransition = {
+  in: { opacity: 1, transform: "translateY(0)" },
+  out: { opacity: 0, transform: "var(--modal-enter-transform)" },
+  transitionProperty: "transform, opacity",
+};
 
 export const bonderyTheme: MantineThemeOverride = createTheme({
   colors: {
@@ -82,6 +89,7 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
     },
     DrawerRoot: {
       defaultProps: {
+        radius: "lg",
         transitionProps: { timingFunction: defaultTimingFunction },
       },
     },
@@ -111,12 +119,21 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         shadow: "md",
       },
     },
+    // Spotlight renders a Modal, so it takes this radius too.
     Modal: {
+      // `modalSheet.css` turns every modal into a bottom sheet below `sm`.
+      classNames: {
+        body: "modalSheetBody",
+        content: "modalSheetContent",
+        inner: "modalSheetInner",
+        root: "modalSheetRoot",
+      },
       defaultProps: {
+        radius: "lg",
         transitionProps: {
           duration: 200,
           timingFunction: defaultTimingFunction,
-          transition: "fade-down",
+          transition: modalTransition,
         },
       },
     },

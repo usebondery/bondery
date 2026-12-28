@@ -176,20 +176,7 @@ export function FixClient() {
     <PageWrapper>
       <Stack gap="xl">
         <PageHeader
-          helpDoc="concepts.merge"
-          helpLabel={t("Description")}
-          icon={IconArrowMerge}
-          primaryAction={
-            <Button
-              leftSection={<IconRefresh size={16} />}
-              loading={refreshMutation.isPending}
-              onClick={() => detachPromise(handleRefreshSuggestions())}
-              size="md"
-            >
-              {t("RefreshSuggestions")}
-            </Button>
-          }
-          secondaryAction={
+          controls={
             <SegmentedControl
               data={[
                 {
@@ -216,6 +203,16 @@ export function FixClient() {
               value={showDeclined ? "hidden" : "active"}
             />
           }
+          helpDoc="concepts.merge"
+          helpLabel={t("Description")}
+          icon={IconArrowMerge}
+          primaryAction={{
+            icon: IconRefresh,
+            label: t("RefreshSuggestions"),
+            loading: refreshMutation.isPending,
+            onClick: () => detachPromise(handleRefreshSuggestions()),
+            phonePlacement: "header",
+          }}
           title={t("Title")}
         />
 

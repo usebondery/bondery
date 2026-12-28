@@ -26,6 +26,7 @@ import { DataTableRow } from "#DataTable/DataTableRow.js";
 import { SearchInput } from "#DataTable/SearchInput.js";
 import { SortMenu } from "#DataTable/SortMenu.js";
 import type { DataTableProps } from "#DataTable/types.js";
+import { PhoneActionBar } from "#PhoneActionBar/PhoneActionBar.js";
 
 /**
  * Generic data table component with search, sort, column visibility,
@@ -228,8 +229,14 @@ export function DataTable<TRow, TSortKey extends string = string>({
       `${data.length} total items`
     );
   };
+  const hasBulkActions = Boolean(bulkActions && bulkActions.length > 0);
   const bulkActionsContent = showSelection ? (
-    <Group align="center" className="min-h-9" justify="space-between">
+    <Group
+      align="center"
+      className="min-h-9"
+      data-table-selection={(hasBulkActions && effectiveSelectedCount > 0) || undefined}
+      justify="space-between"
+    >
       <Stack gap={2}>
         <Text c="dimmed" size="sm">
           {resolveValue()}
@@ -238,7 +245,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
       </Stack>
 
       {effectiveSelectedCount > 0 && bulkActions && bulkActions.length > 0 ? (
-        <ButtonGroup>
+        <ButtonGroup visibleFrom="sm">
           {bulkActions.map((action) => (
             <Tooltip
               disabled={!action.disabled || !action.disabledTooltip}
@@ -270,7 +277,7 @@ export function DataTable<TRow, TSortKey extends string = string>({
     (sortOptions && currentSort && onSortChange);
 
   const headerControlsContent = hasHeaderControls ? (
-    <Group>
+    <Group className="phoneToolbar">
       {onSearchChange !== undefined ? (
         <SearchInput
           initialValue={searchValue ?? ""}
@@ -416,6 +423,18 @@ export function DataTable<TRow, TSortKey extends string = string>({
           </TableTbody>
         </Table>
       </Box>
+
+      {showSelection && selectedIds && bulkActions && hasBulkActions ? (
+        <PhoneActionBar
+          actions={bulkActions}
+          label={resolveValue()}
+          moreActionsLabel={labels.moreActionsAriaLabel ?? "More actions"}
+          onAction={(action) => action.onClick(selectedIds)}
+          opened={effectiveSelectedCount > 0}
+          selectedCount={effectiveSelectedCount}
+          sheetIcon={<IconChecks size={24} />}
+        />
+      ) : null}
     </>
   );
 }

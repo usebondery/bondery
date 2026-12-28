@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Местоположение успешно обновлено",
   "LocationUpdateSuccessTitle": "Готово",
   "LookupLabel": "Поиск адреса",
-  "LookupPlaceholder": "Искать адрес, город, регион или страну",
+  "LookupPlaceholder": "Искать адрес, город, регион или страну…",
   "MapEmptyState": "Чтобы увидеть карту, сначала добавьте адрес",
   "MaxAddressesReached": "Можно добавить не более 5 адресов",
   "NoAddresses": "Адреса не добавлены",

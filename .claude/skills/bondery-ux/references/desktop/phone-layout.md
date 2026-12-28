@@ -1,0 +1,67 @@
+# Phone layout (webapp / PWA)
+
+How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the phone version of the PWA, not the Expo app. For the header and the navigation overlay, see [mobile-pwa-shell.md](./mobile-pwa-shell.md).
+
+**When to read:** adding or changing a page, a page action, a table toolbar, a modal or a form in the webapp.
+
+---
+
+## Rules
+
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter.
+
+2. **`PageHeader` owns the actions.** Pass data, not buttons:
+
+   | Prop                               | Use                                          | Desktop              | Phone                             |
+   | ---------------------------------- | -------------------------------------------- | -------------------- | --------------------------------- |
+   | `primaryAction`, `secondaryAction` | Create or add records on this page           | Labelled buttons     | Floating icon buttons, bottom end |
+   | same, `phonePlacement: "header"`   | An action used now and then, such as Refresh | Labelled button      | Icon button in the title row      |
+   | `controls`                         | View switch, time window                     | Beside the title     | Full-width row below the title    |
+   | `itemActions`                      | Actions on the item that the page shows      | Kebab, title row end | Floating bar, bottom center       |
+
+3. **Floating actions create or add records on the current page.** Two at most. They never navigate between app sections and never open a speed dial. Chat, Map and Graph have none. Import contacts is the one exception to the navigation rule, because it opens the import settings. Do not build a floating button or bar by hand: `PageHeader` also handles the safe area, the space below the content, and the bulk selection.
+
+4. **A page about one item (person, Myself, group) has `itemActions`.** Desktop shows a kebab, never a filled "Actions" button. A phone has no kebab at the top of the page. It shows a floating bar with the three most useful actions as icons, then a three-dot button. The button opens a sheet with every action, as in rule 13.
+   - Set `phonePlacement: "bar"` on the three actions a user needs most. Delete stays in the sheet.
+   - The bar replaces the floating buttons of rule 3, so list the `primaryAction` of the page there too.
+   - Set `desktopMenu: false` on an action that desktop already shows elsewhere on the page.
+   - Set `phoneBar: false` when the page has its own bar at the bottom. Chat does this for its composer. Then the same actions must be reachable elsewhere on a phone.
+
+5. **Toolbar buttons show only their icon on a phone.** Use `ToolbarMenuButton` (Filter, Sort, Visible columns). Its `icon` is required and its label becomes the accessible name. Do not hide the label by hand.
+
+6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. See [modals.md](./modals.md#phone-sheet).
+
+7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields.
+
+8. **Touch targets are 44px. Input text is 16px or more.** iOS zooms the page when a focused field has smaller text.
+
+9. **Nothing depends on hover.** If hover opens something, a tap must open it too, and the link or action must be inside it. Example: `SocialPopoverButton`.
+
+10. **An identity block is one centered column:** photo, name, headline, location, channels. The name is one line of text that opens into labelled fields on tap.
+
+11. **Titles are 24px on a phone and 28px on desktop.** `PageHeader` sets this. Hide the page icon on a phone when a back button is present.
+
+12. **Map controls sit at the bottom end** on every width, my location above plus and minus. View switch and search span the top on a phone. On desktop they are a 320px panel at the top end.
+
+13. **Selected rows get a floating bar.** `DataTable` renders it: the count, at most three main actions as icons, then a three-dot button. The button opens a sheet that lists every action with its label: first the ones that are not in the bar, then the ones that are. Set `phonePlacement: "menu"` on an action that belongs only in the sheet. A disabled action shows its reason in the sheet, because a phone has no tooltip. The bar replaces the floating page actions and the item bar while rows are selected. Both bars are `PhoneActionBar`.
+
+14. **A phone style must not wait for JavaScript.** The server does not know the screen width. A `useMediaQuery` branch paints the desktop style first, then jumps or slides. Put position, size and transform in a CSS media query.
+
+---
+
+## How to write it
+
+- Use responsive props, `hiddenFrom="sm"` and `visibleFrom="sm"`. In a CSS module use the literal `@media (max-width: 47.99em)`, because custom properties are not valid in media queries.
+- Use `useMediaQuery` only when the phone needs a different DOM order, as `ModalFooter` does.
+- Keep the skeleton in the same layout as the page.
+
+---
+
+## Checklist
+
+- [ ] No horizontal scroll and no clipped label at 390px and 320px
+- [ ] Last row is clear of the floating actions and of the bulk action bar
+- [ ] Nothing moves or flashes while the page loads
+- [ ] Each icon-only button has an accessible name
+- [ ] Each action works with touch alone
+- [ ] Modal opens as a sheet, with the primary action in view

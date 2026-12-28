@@ -185,6 +185,7 @@
     "test:schemas": "pnpm --filter @bondery/schemas run test",
     "test:vcard": "pnpm --filter @bondery/vcard run test",
     "test:mantine-next": "pnpm --filter @bondery/mantine-next run test",
+    "test:webapp:commands": "pnpm --filter webapp run test:commands",
     "test:webapp:imports": "pnpm --filter webapp run test:imports",
     "test:webapp:runtime-config": "pnpm --filter webapp run test:runtime-config",
     "test:webapp:reminders": "pnpm --filter webapp run test:reminders",

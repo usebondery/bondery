@@ -8,6 +8,11 @@ import { useFeature } from "@/hooks/useFeature";
 import { useMapPageTranslations } from "@/lib/i18n/generated/hooks";
 import { MAP_CHROME_Z_INDEX } from "../utils/mapConstants";
 import type { MapView } from "../utils/types";
+import classes from "./MapCanvas.module.css";
+
+const styles = {
+  viewLabel: classes["viewLabel"] ?? "",
+};
 
 interface MapControlsPanelProps {
   locationQuery: string;
@@ -17,7 +22,7 @@ interface MapControlsPanelProps {
   view: MapView;
 }
 
-/** Floating panel over the map: view switcher and location search. */
+/** Floating panel over the map: view switcher and location search. Full width on a phone. */
 export function MapControlsPanel({
   locationQuery,
   onLocationQueryChange,
@@ -30,16 +35,19 @@ export function MapControlsPanel({
 
   return (
     <Paper
+      left={{ base: 12, sm: "auto" }}
       p="xs"
       pos="absolute"
       radius="md"
       right={12}
       shadow="sm"
-      style={{ width: "min(320px, calc(100% - 96px))", zIndex: MAP_CHROME_Z_INDEX }}
+      style={{ zIndex: MAP_CHROME_Z_INDEX }}
       top={12}
+      w={{ base: "auto", sm: 320 }}
     >
       <Stack gap="xs">
         <SegmentedControl
+          classNames={{ label: styles.viewLabel }}
           data={[
             {
               label: (

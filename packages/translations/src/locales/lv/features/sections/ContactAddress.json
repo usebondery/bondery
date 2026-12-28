@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Atrašanās vieta ir veiksmīgi atjaunināta",
   "LocationUpdateSuccessTitle": "Veiksmīgi",
   "LookupLabel": "Adreses meklēšana",
-  "LookupPlaceholder": "Meklēt adresi, pilsētu, reģionu vai valsti",
+  "LookupPlaceholder": "Meklēt adresi, pilsētu, reģionu vai valsti…",
   "MapEmptyState": "Lai redzētu karti, vispirms pievieno adresi",
   "MaxAddressesReached": "Atļautas ne vairāk kā 5 adreses",
   "NoAddresses": "Nav pievienota neviena adrese",

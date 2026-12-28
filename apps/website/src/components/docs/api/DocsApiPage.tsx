@@ -1,7 +1,7 @@
 "use client";
 
 import { Text, Title } from "@mantine/core";
-import { defaultShikiFactory } from "fumadocs-core/highlight/shiki/full";
+import { createHighlights } from "fumadocs-core/highlight/highlights";
 import {
   type CodeBlockProps,
   createOpenAPIBaseRenderer,
@@ -61,7 +61,8 @@ export const DocsOpenAPIPage = createOpenAPIBaseRenderer({
     Operation: DocsApiOperation,
     SchemaUI: DocsApiSchemaUI,
   },
-  shiki: defaultShikiFactory,
+  // The renderer throws without one, even though `CodeBlock` above draws all code.
+  highlighter: createHighlights(),
 });
 
 export function DocsApiPage(props: ComponentProps<typeof DocsOpenAPIPage>) {

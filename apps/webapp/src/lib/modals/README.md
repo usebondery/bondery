@@ -18,6 +18,8 @@ export function openMyFeatureModal(options: Options = {}) {
 }
 ```
 
+Below the `sm` breakpoint the theme shows the modal as a bottom sheet. Do not add a `Drawer`. See bondery-ux `desktop/modals.md` § Phone sheet.
+
 ## Modal body
 
 ```tsx

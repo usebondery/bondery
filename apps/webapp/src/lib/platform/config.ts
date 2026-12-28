@@ -28,24 +28,6 @@ export const FEATURES = {
   birthdayNotifications: true,
 } as const;
 
-/**
- * Global keyboard shortcuts used across the webapp.
- * Use `mod` for Ctrl on Windows/Linux and ⌘ on Mac.
- * Bare single-key shortcuts (e.g. "n") fire only when focus is outside inputs.
- */
-export const HOTKEYS = {
-  /** Open the "Add person" modal */
-  ADD_PERSON: "c",
-  /** Open the command palette (Ctrl+K / ⌘+K) */
-  COMMAND_PALETTE: "mod+k",
-  /** Start or stop dictation in the chat composer */
-  DICTATE: "mod+shift+m",
-  /** Open the "Find person" spotlight */
-  FIND_PERSON: "f",
-  /** Open the "Log interaction" modal */
-  LOG_INTERACTION: "n",
-} as const;
-
 export const LIMITS = {
   maxAddresses: CONTACT_LIMITS.maxAddresses,
   maxImportantDates: CONTACT_LIMITS.maxImportantDates,

@@ -188,10 +188,10 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
     return (
       <Stack gap="xl" px={{ base: 0, sm: "md" }} py="md">
         <PageHeader
+          controls={windowPicker}
           helpDoc="concepts.reminders"
           helpLabel={t("Description")}
           icon={IconHeartHandshake}
-          secondaryAction={windowPicker}
           title={t("Title")}
         />
         <Stack align="center" gap="md" py="xl">
@@ -211,10 +211,10 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
   return (
     <Stack gap="xl" px={{ base: 0, sm: "md" }} py="md">
       <PageHeader
+        controls={windowPicker}
         helpDoc="concepts.reminders"
         helpLabel={t("Description")}
         icon={IconHeartHandshake}
-        secondaryAction={windowPicker}
         title={t("Title")}
       />
 

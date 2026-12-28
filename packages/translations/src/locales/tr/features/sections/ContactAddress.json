@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Konum güncellendi",
   "LocationUpdateSuccessTitle": "Başarılı",
   "LookupLabel": "Adres arama",
-  "LookupPlaceholder": "Adres, şehir, bölge veya ülke ara",
+  "LookupPlaceholder": "Adres, şehir, bölge veya ülke ara…",
   "MapEmptyState": "Harita için önce adres ekle",
   "MaxAddressesReached": "En fazla 5 adres eklenebilir",
   "NoAddresses": "Eklenmiş adres yok",

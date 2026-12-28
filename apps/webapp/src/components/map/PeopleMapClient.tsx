@@ -18,6 +18,7 @@ import type {
   PeopleMapMyLocationControl,
   PeopleMapSelfMarker,
 } from "./PeopleMap";
+import classes from "./PeopleMapClient.module.css";
 import {
   FitMarkersController,
   MapAttributionControl,
@@ -29,6 +30,10 @@ import {
 import type { MapSelfLocation } from "./useMapGeolocation";
 
 ensureMapLibreWorker();
+
+const styles = {
+  flushOnPhone: classes["flushOnPhone"] ?? "",
+};
 
 const SELF_MARKER_ID = "__self__";
 const MAP_CORNER_RADIUS_PX = 12;
@@ -43,6 +48,8 @@ interface PeopleMapClientProps {
   disableAutoFit?: boolean;
   disableChipNavigation?: boolean;
   fetchingStatus?: string | null;
+  /** On a phone, drop the border, radius and shadow for a map that spans the screen. */
+  flushOnPhone?: boolean;
   focus?: PeopleMapFocus | null;
   height?: number;
   hideZoomControls?: boolean;
@@ -77,6 +84,7 @@ export function PeopleMapClient({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
+  flushOnPhone = false,
   myLocationControl = null,
   selfLocation = null,
   selfMarker = null,
@@ -104,6 +112,7 @@ export function PeopleMapClient({
   return (
     <Paper
       aria-busy={showSkeleton}
+      className={flushOnPhone ? styles.flushOnPhone : undefined}
       h={height}
       pos="relative"
       radius={MAP_CORNER_RADIUS_PX}
@@ -162,7 +171,7 @@ export function PeopleMapClient({
       {showSkeleton ? (
         <Skeleton
           height="100%"
-          radius={MAP_CORNER_RADIUS_PX}
+          radius={flushOnPhone ? 0 : MAP_CORNER_RADIUS_PX}
           style={{ inset: 0, position: "absolute", zIndex: 2 }}
           width="100%"
         />

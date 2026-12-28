@@ -26,8 +26,8 @@ export function FilterMenuButton({
 }: FilterMenuButtonProps) {
   return (
     <ToolbarMenuButton
+      icon={<IconFilter size={16} />}
       isActive={isActive}
-      leftSection={<IconFilter size={16} />}
       onClick={onClick}
       opened={opened}
       ref={ref}

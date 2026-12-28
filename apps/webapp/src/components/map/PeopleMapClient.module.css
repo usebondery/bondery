@@ -1,0 +1,8 @@
+/* The map card has no frame where it spans the screen. Literal breakpoint: see `PageHeader.module.css`. */
+@media (max-width: 47.99em) {
+  .flushOnPhone.flushOnPhone {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

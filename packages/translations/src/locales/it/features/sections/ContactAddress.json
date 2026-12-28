@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Posizione aggiornata con successo",
   "LocationUpdateSuccessTitle": "Operazione riuscita",
   "LookupLabel": "Ricerca indirizzo",
-  "LookupPlaceholder": "Cerca indirizzo, città, regione o paese",
+  "LookupPlaceholder": "Cerca indirizzo, città, regione o paese…",
   "MapEmptyState": "Per vedere la mappa, aggiungi prima un indirizzo",
   "MaxAddressesReached": "Massimo 5 indirizzi consentiti",
   "NoAddresses": "Nessun indirizzo aggiunto",

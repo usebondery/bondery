@@ -7,7 +7,7 @@ import {
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { GroupWithCount } from "@bondery/schemas";
-import { Button, Group, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
+import { Group, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconTrash, IconUsersGroup, IconUsersPlus } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -200,18 +200,14 @@ export function GroupsClient() {
     <PageWrapper>
       <Stack gap="xl">
         <PageHeader
-          action={
-            <Button
-              leftSection={<IconUsersPlus size={16} />}
-              onClick={() => openAddGroupModal()}
-              size="md"
-            >
-              {t("CreateNewGroup")}
-            </Button>
-          }
           helpDoc="concepts.groups"
           helpLabel={t("HeaderDescription")}
           icon={IconUsersGroup}
+          primaryAction={{
+            icon: IconUsersPlus,
+            label: t("CreateNewGroup"),
+            onClick: () => openAddGroupModal(),
+          }}
           title={t("Title")}
         />
 

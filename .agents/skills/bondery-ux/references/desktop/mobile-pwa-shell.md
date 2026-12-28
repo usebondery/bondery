@@ -4,7 +4,7 @@ Phone-viewport and installed-PWA chrome for **`apps/webapp`**. Same product as d
 
 **When to read:** adding or changing how users open the sidebar below Mantine `sm`, standalone `display: standalone` (`apps/webapp/src/app/manifest.ts`), or Chat vs nav overlap on a phone.
 
-Expo tabs/FAB live in [../mobile/](../mobile/README.md) — do not copy them here.
+Page content below `sm` (floating page actions, sheets, toolbars) is in [phone-layout.md](./phone-layout.md). Expo tabs/FAB live in [../mobile/](../mobile/README.md) — do not copy them here.
 
 ---
 
@@ -51,7 +51,7 @@ The header exists because it is the only slot that stays reachable after scroll,
 
 13. **i18n.** No hardcoded English. Add `common.a11y.openMenu` / `common.a11y.closeMenu` (sentence case, like `a11y.back`). Wire `aria-expanded` and `aria-controls` on the button. Do not reuse marketing aria literals.
 
-14. **Do not clone Expo chrome.** No 2-tab bar, no FAB speed dial, no native-like IA. PWA is a compact webapp.
+14. **Do not clone Expo chrome.** No 2-tab bar, no FAB speed dial, no native-like IA. PWA is a compact webapp. Floating buttons are for page actions only: `PageHeader` floats at most two, see [phone-layout.md](./phone-layout.md).
 
 ---
 
@@ -92,7 +92,7 @@ Selected item: keep existing `NavLinkItem` `active` / `aria-current="page"`. Cha
 ## What to avoid
 
 - `PageHeader` burger (scrolls away; stacks with back; sits **below** Chat sessions)
-- Fixed floating control over the canvas (covers Chat session list and Map; fights `PageHeader` padding)
+- Fixed floating control for navigation (covers Chat session list and Map). Page actions from `PageHeader` are the only floating buttons
 - Full sticky bar that duplicates the page title
 - Bottom tabs / FAB as app nav
 - Website `Burger` + `Drawer` (marketing header, not AppShell)
@@ -114,4 +114,4 @@ Selected item: keep existing `NavLinkItem` `active` / `aria-current="page"`. Cha
 - [ ] Overlay open locks `AppShellMainScrollArea` (not html scrollbar-gutter / body padding)
 - [ ] Chat fills `AppShellMainScrollArea` (`height: 100%`), not a `100dvh` formula
 - [ ] Menu visible while page skeleton/error renders
-- [ ] No Expo tab/FAB patterns
+- [ ] No Expo tab bar, no FAB for navigation

@@ -1,0 +1,23 @@
+.canvas {
+  position: relative;
+}
+
+/*
+  On a phone the map spans the screen edge to edge. The margin undoes the shell scroller inset.
+  Literal breakpoint: see `PageHeader.module.css`.
+*/
+@media (max-width: 47.99em) {
+  .canvas {
+    margin-inline: calc(-1 * var(--mantine-spacing-md));
+  }
+
+  .skeleton.skeleton {
+    border-radius: 0;
+  }
+
+  /* Taller segments for touch. */
+  .viewLabel.viewLabel {
+    padding-block: var(--mantine-spacing-xs);
+    font-size: var(--mantine-font-size-sm);
+  }
+}

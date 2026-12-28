@@ -33,7 +33,7 @@ export function KeepInTouchPageSkeleton() {
   return (
     <Box px={{ base: 0, sm: "md" }} py="md">
       {/* Header: date window picker (~160px secondary, no primary action) */}
-      <PageHeaderSkeleton secondaryActionWidth={160} />
+      <PageHeaderSkeleton controlsWidth={160} />
 
       <Stack
         gap="xs"

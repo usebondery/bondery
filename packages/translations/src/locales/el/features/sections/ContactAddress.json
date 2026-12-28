@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Η τοποθεσία ενημερώθηκε",
   "LocationUpdateSuccessTitle": "Επιτυχία",
   "LookupLabel": "Αναζήτηση διεύθυνσης",
-  "LookupPlaceholder": "Αναζήτηση διεύθυνσης, πόλης, περιφέρειας ή χώρας",
+  "LookupPlaceholder": "Αναζήτηση διεύθυνσης, πόλης, περιφέρειας ή χώρας…",
   "MapEmptyState": "Για να δεις χάρτη, πρόσθεσε πρώτα μια διεύθυνση",
   "MaxAddressesReached": "Επιτρέπονται το πολύ 5 διευθύνσεις",
   "NoAddresses": "Δεν έχουν προστεθεί διευθύνσεις",

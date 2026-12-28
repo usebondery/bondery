@@ -1,0 +1,70 @@
+/* Floating action bar on a phone, and the list in its sheet. */
+
+/* Mantine puts the bar in a fixed strip across the screen. Taps beside the bar reach the page. */
+:has(> .phoneActionBar) {
+  pointer-events: none;
+}
+
+.phoneActionBar {
+  gap: 0.25rem;
+  pointer-events: auto;
+}
+
+/* The gray button color is too faint for the main actions. */
+.phoneActionBarIcon.phoneActionBarIcon:not(:disabled, [data-disabled]) {
+  color: var(--mantine-color-text);
+}
+
+.phoneActionCount {
+  min-inline-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.phoneActionList {
+  overflow: hidden;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-lg);
+}
+
+.phoneActionItem {
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  background-color: var(--mantine-color-default);
+  transition: var(--control-transition);
+}
+
+.phoneActionItem + .phoneActionItem {
+  border-block-start: 1px solid var(--mantine-color-default-border);
+}
+
+.phoneActionItem:active:not(:disabled) {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.phoneActionItem:disabled {
+  cursor: not-allowed;
+}
+
+.phoneActionItem:disabled :is(.phoneActionItemIcon, p:first-child) {
+  opacity: var(--disabled-opacity);
+}
+
+.phoneActionItemIcon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.phoneActionItemIcon svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+/* The bar of the selected rows replaces the bar of the page. */
+body:has([data-bulk-actions]) .phoneActionBar:not([data-bulk-actions]) {
+  display: none;
+}

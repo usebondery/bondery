@@ -36,7 +36,7 @@
   "LocationUpdateSuccessMessage": "Sijainti päivitettiin",
   "LocationUpdateSuccessTitle": "Onnistui",
   "LookupLabel": "Hae osoite",
-  "LookupPlaceholder": "Hae osoite, kaupunki, alue tai maa",
+  "LookupPlaceholder": "Hae osoite, kaupunki, alue tai maa…",
   "MapEmptyState": "Lisää ensin osoite nähdäksesi kartan",
   "MaxAddressesReached": "Enintään 5 osoitetta sallitaan",
   "NoAddresses": "Ei osoitteita",

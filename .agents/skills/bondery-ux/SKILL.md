@@ -48,6 +48,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - `avatar: null` means show initials — no phantom image requests
 - Repetitive web create modals include Create more (or pass `repeatable: false` for nested pickers) — see [create-more.md](references/desktop/create-more.md)
 - Webapp phone/PWA opens the existing sidebar via a thin `AppShellHeader` menu — never Expo tabs/FAB, never a `PageHeader` burger — see [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)
+- Webapp below `sm`: page actions float as icon buttons, toolbars show only icons, modals are bottom sheets, item menus are a kebab — see [phone-layout.md](references/desktop/phone-layout.md)
 - Expo native: do not stack sibling routes on rapid taps; block navigation while a transition or destination load is in flight — see [navigation.md](references/mobile/navigation.md)
 - Agent tools (MCP, chat) return a structured error with WHAT, WHY, and HOW, plus `doc_url` — never a bare failure string. See [agent-interfaces.md](references/common/agent-interfaces.md)
 
@@ -66,6 +67,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | Avatars                                         | [references/common/avatars.md](references/common/avatars.md)                                                                     |
 | Links that open in a new tab                    | [references/common/links.md](references/common/links.md)                                                                         |
 | Web modals / command palette                    | [references/desktop/modals.md](references/desktop/modals.md), [global-find.md](references/desktop/global-find.md)                |
+| Webapp phone page layout                        | [references/desktop/phone-layout.md](references/desktop/phone-layout.md)                                                         |
 | Webapp phone / PWA shell nav                    | [references/desktop/mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)                                                 |
 | Create more / stay-open after create            | [references/desktop/create-more.md](references/desktop/create-more.md)                                                           |
 | Keyboard shortcut chips                         | [references/desktop/keyboard-shortcuts.md](references/desktop/keyboard-shortcuts.md)                                             |
@@ -87,7 +89,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] New API error code has a `/docs/api/errors/{code}` page with an imperative recovery step
 - [ ] Agent-facing tool failures return WHAT, WHY, HOW, and `doc_url` — not a plain string
 - [ ] Empty, loading, and error states handled (not just happy path)
-- [ ] Platform-appropriate pattern (Expo sheet vs web modal; webapp phone uses [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md), not Expo tabs)
+- [ ] Platform-appropriate pattern (Expo sheet vs web modal; webapp phone uses [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md) and [phone-layout.md](references/desktop/phone-layout.md), not Expo tabs)
 - [ ] A shell `DataTable` list uses the shell sentinel and server `pagination.hasMore`. Do not render a Load more button in `DataTable`. Do not derive the next page from the client page size.
 - [ ] Keyboard shortcuts use `Kbd` + `parseShortcutKeys` from `@bondery/mantine-next`
 - [ ] Mantine Tooltip (webapp/website): do not pass `multiline`, `withArrow`, `w`, or `maw` unless overriding theme defaults — see [tooltips.md](references/desktop/tooltips.md)

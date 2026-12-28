@@ -3,25 +3,13 @@
 import { detachPromise } from "@bondery/helpers/async";
 import {
   errorNotificationTemplate,
-  Kbd,
   loadingNotificationTemplate,
   ModalTitle,
-  parseShortcutKeys,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Activity, InteractionParticipant, PersonPreview } from "@bondery/schemas";
-import {
-  Button,
-  Center,
-  Group,
-  Loader,
-  Popover,
-  Stack,
-  Text,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
-import { useDebouncedCallback, useHotkeys } from "@mantine/hooks";
+import { Center, Group, Loader, Popover, Stack, Text, TextInput } from "@mantine/core";
+import { useDebouncedCallback } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
   IconCalendarPlus,
@@ -39,12 +27,12 @@ import { InteractionsList } from "@/components/interactions/InteractionsList";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
-import { peopleSearchActions } from "@/components/shell/PeopleSearchSpotlight";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
+import { useProvideCommandContext, useRunCommand } from "@/lib/commands";
 import { useCommonTranslations, useInteractionsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { calendarParamFromPicker } from "@/lib/interactions/interactionListRange";
 import { routeWithQuery } from "@/lib/navigation/route/query";
-import { DEBOUNCE_MS, HOTKEYS } from "@/lib/platform/config";
+import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
 import {
   useCreateInteractionMutation,
@@ -92,6 +80,7 @@ function InteractionsSearchInput({
 }
 
 export function InteractionsClient() {
+  const run = useRunCommand();
   const t = useInteractionsPageTranslations();
   const tCommon = useCommonTranslations();
   const router = useRouter();
@@ -128,10 +117,12 @@ export function InteractionsClient() {
   const deleteInteractionMutation = useDeleteInteractionMutation();
   const createInteractionMutation = useCreateInteractionMutation();
 
-  useHotkeys([
-    [HOTKEYS.LOG_INTERACTION, () => openNewActivityModal({ contacts, contactsHasMore })],
-    [HOTKEYS.FIND_PERSON, () => peopleSearchActions.open()],
-  ]);
+  useProvideCommandContext({
+    logInteraction: {
+      contacts,
+      contactsHasMore,
+    },
+  });
 
   const contactsById = new Map(contacts.map((contact) => [contact.id, contact]));
 
@@ -372,36 +363,17 @@ export function InteractionsClient() {
           helpDoc="concepts.interactions"
           helpLabel={t("HeaderDescription")}
           icon={IconTimelineEventText}
-          primaryAction={
-            <Tooltip
-              label={
-                <Group gap="xs" wrap="nowrap">
-                  <Text inherit size="xs">
-                    {t("AddActivity")}
-                  </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.LOG_INTERACTION)} size="xs" />
-                </Group>
-              }
-            >
-              <Button
-                leftSection={<IconCalendarPlus size={16} />}
-                onClick={() => {
-                  openNewActivityModal({
-                    contacts,
-                    contactsHasMore,
-                  });
-                }}
-                size="md"
-              >
-                {t("AddActivity")}
-              </Button>
-            </Tooltip>
-          }
+          primaryAction={{
+            commandId: "log-interaction",
+            icon: IconCalendarPlus,
+            label: t("AddActivity"),
+            onClick: () => run("log-interaction"),
+          }}
           title={t("PageTitle")}
         />
 
         <Stack className="mx-auto w-full max-w-2xl" gap="md">
-          <Group gap="sm" wrap="nowrap">
+          <Group className="phoneToolbar" gap="sm" wrap="nowrap">
             <InteractionsSearchInput
               initialValue={urlSearch}
               loading={isSearchPending || (isFetching && !isFetchingNextPage)}

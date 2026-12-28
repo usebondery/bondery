@@ -3,7 +3,7 @@
   "AddToGroups": "Добавить в группы",
   "AddToGroupsConfirm": "Добавить",
   "AddToGroupsFailed": "Не удалось добавить контакты в группы. Повторите попытку.",
-  "AddToGroupsSearchPlaceholder": "Искать группы",
+  "AddToGroupsSearchPlaceholder": "Искать группы…",
   "AddToGroupsSheetSubtitle": "Выбрано контактов: {count}",
   "AddToGroupsSheetSubtitleSingular": "Выбран 1 контакт",
   "AddToGroupsSheetTitle": "Добавить в группы",

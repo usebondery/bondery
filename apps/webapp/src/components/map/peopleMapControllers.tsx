@@ -15,11 +15,20 @@ import type {
   PeopleMapMarker,
   PeopleMapMyLocationControl,
 } from "./PeopleMap";
+import classes from "./peopleMapControllers.module.css";
+
+const styles = {
+  controls: classes["controls"] ?? "",
+};
 
 const FIT_PADDING_PX = 40;
 /** Above the map canvas only — keep below Mantine Tooltip portals (~300). */
 const MAP_CONTROLS_Z_INDEX = 5;
 
+/**
+ * My location, zoom in and zoom out, stacked at the bottom end of the map. The my location button
+ * sits above the zoom pair.
+ */
 export function MapZoomControls({
   myLocationControl,
 }: {
@@ -60,31 +69,16 @@ export function MapZoomControls({
   return (
     <ActionIcon.Group
       aria-label={t("ZoomControls")}
+      className={styles.controls}
       orientation="vertical"
       style={{
-        left: 12,
+        bottom: 12,
         pointerEvents: "auto",
         position: "absolute",
-        top: 12,
+        right: 12,
         zIndex: MAP_CONTROLS_Z_INDEX,
       }}
     >
-      <ActionIconButton
-        aria-label={t("ZoomIn")}
-        disabled={currentZoom >= maxZoom}
-        icon={<IconPlus />}
-        onClick={() => map.zoomIn()}
-        size="lg"
-        variant="default"
-      />
-      <ActionIconButton
-        aria-label={t("ZoomOut")}
-        disabled={currentZoom <= minZoom}
-        icon={<IconMinus />}
-        onClick={() => map.zoomOut()}
-        size="lg"
-        variant="default"
-      />
       {myLocationControl ? (
         <Tooltip
           disabled={!myLocationNeedsDisabledTooltip}
@@ -113,6 +107,22 @@ export function MapZoomControls({
           </ActionIcon>
         </Tooltip>
       ) : null}
+      <ActionIconButton
+        aria-label={t("ZoomIn")}
+        disabled={currentZoom >= maxZoom}
+        icon={<IconPlus />}
+        onClick={() => map.zoomIn()}
+        size="lg"
+        variant="default"
+      />
+      <ActionIconButton
+        aria-label={t("ZoomOut")}
+        disabled={currentZoom <= minZoom}
+        icon={<IconMinus />}
+        onClick={() => map.zoomOut()}
+        size="lg"
+        variant="default"
+      />
     </ActionIcon.Group>
   );
 }
@@ -130,9 +140,9 @@ export function MapAttributionControl() {
         size="lg"
         style={{
           bottom: 12,
+          left: 12,
           pointerEvents: "auto",
           position: "absolute",
-          right: 12,
           zIndex: MAP_CONTROLS_Z_INDEX,
         }}
         target="_blank"
@@ -145,6 +155,7 @@ export function MapAttributionControl() {
 export function MapPinsFetchingStatus({ label }: { label: string }) {
   return (
     <Paper
+      bottom={{ base: 12, sm: "auto" }}
       left="50%"
       pos="absolute"
       px="sm"
@@ -156,7 +167,7 @@ export function MapPinsFetchingStatus({ label }: { label: string }) {
         transform: "translateX(-50%)",
         zIndex: MAP_CONTROLS_Z_INDEX,
       }}
-      top={12}
+      top={{ base: "auto", sm: 12 }}
       withBorder
     >
       <Group gap="xs" wrap="nowrap">

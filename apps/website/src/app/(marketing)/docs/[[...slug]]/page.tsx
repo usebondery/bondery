@@ -119,12 +119,12 @@ export default async function DocPage(props: PageProps) {
     );
   }
 
-  const MDX = page.data.body;
+  const { body: MDX, toc: pageToc } = await page.data.load();
   const markdownUrl = getPageMarkdownUrl(page);
   const githubUrl = getDocsGithubUrl(page);
   const pageUrl = getDocsPageUrl(page);
   const lastUpdated = getDocsLastUpdated(page);
-  const toc = toDocsToc(isChangelogIndexSlug(slug) ? getChangelogIndexToc() : page.data.toc);
+  const toc = toDocsToc(isChangelogIndexSlug(slug) ? await getChangelogIndexToc() : pageToc);
   const neighbour = findNeighbour(
     filterPageTreeForPathname(getFilteredPageTree(), page.url),
     page.url,

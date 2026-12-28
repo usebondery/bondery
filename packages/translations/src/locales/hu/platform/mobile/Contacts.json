@@ -3,7 +3,7 @@
   "AddToGroups": "Hozzáadás csoportokhoz",
   "AddToGroupsConfirm": "Hozzáadás",
   "AddToGroupsFailed": "Nem sikerült a kapcsolatokat csoportokhoz adni. Próbáld újra.",
-  "AddToGroupsSearchPlaceholder": "Csoportok keresése",
+  "AddToGroupsSearchPlaceholder": "Csoportok keresése…",
   "AddToGroupsSheetSubtitle": "{count} kapcsolat kijelölve",
   "AddToGroupsSheetSubtitleSingular": "1 kapcsolat kijelölve",
   "AddToGroupsSheetTitle": "Hozzáadás csoportokhoz",

@@ -25,7 +25,7 @@
   "PhoneNumbers": "Telefon",
   "PhonePlaceholder": "Telefonnummer",
   "PhonePrefixAccessibilityLabel": "Landskod",
-  "PhonePrefixSearchPlaceholder": "Sök land eller kod",
+  "PhonePrefixSearchPlaceholder": "Sök land eller kod…",
   "PhonesUpdated": "Telefonnummerna uppdaterades",
   "PhonesUpdateError": "Telefonnummerna kunde inte uppdateras",
   "Preferred": "Föredragen",

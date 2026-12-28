@@ -3,11 +3,16 @@ import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.
   type: "json",
 };
 import type { LLMsOptions } from "fumadocs-core/mdx-plugins/remark-llms";
+import { replaceSource, type Stringifier } from "fumadocs-core/mdx-plugins/stringifier";
+import type { Nodes, Root } from "mdast";
 
 const MARKDOWN_HEADING_WITH_ANCHOR_RE = /^#{1,6}\s+(?<group1>.+?)(?:\s+\[#[^\]]*\])?\s*$/mu;
 /**
- * Compile-time Markdown forms for docs MDX components, used by the
- * `includeProcessedMarkdown` option in `src/lib/collections.ts`.
+ * Compile-time Markdown forms for docs MDX components.
+ *
+ * Fumadocs slices the processed Markdown from the authored source. `remarkDocsMarkdown`
+ * (in `source.config.ts`) records a replacement for each component here, and
+ * `filterDocsComponent` (in `src/lib/collections.ts`) selects what else stays.
  *
  * These components are client modules, so `renderToMarkdown` cannot run them on
  * the server. Their props are static in MDX, so stringify them here instead of
@@ -15,24 +20,20 @@ const MARKDOWN_HEADING_WITH_ANCHOR_RE = /^#{1,6}\s+(?<group1>.+?)(?:\s+\[#[^\]]*
  */
 
 type FilterElement = NonNullable<LLMsOptions["filterElement"]>;
-type Stringify = NonNullable<LLMsOptions["stringify"]>;
-
-type Node = Parameters<Stringify>[0];
-type State = Parameters<Stringify>[2];
-type Info = Parameters<Stringify>[3];
+type SourceFile = Parameters<typeof replaceSource>[0];
 
 type JsxNode = {
   attributes?: { name?: string | null; type: string; value?: unknown }[];
-  children?: unknown[];
+  children?: Nodes[];
   name?: string | null;
   type: string;
 };
 
-function asJsx(node: Node): JsxNode | undefined {
+function asJsx(node: { type: string }): JsxNode | undefined {
   if (node.type !== "mdxJsxFlowElement" && node.type !== "mdxJsxTextElement") {
     return undefined;
   }
-  return node as unknown as JsxNode;
+  return node as JsxNode;
 }
 
 function stringAttribute(node: JsxNode, name: string): string | undefined {
@@ -85,9 +86,10 @@ function attributeText(node: JsxNode, name: string): string | undefined {
   return stringAttribute(node, name) ?? expressionAttribute(node, name);
 }
 
-function flow(state: State, info: Info, children: unknown[]): string {
-  return state
-    .containerFlow({ children, type: "root" } as Parameters<State["containerFlow"]>[0], info)
+/** Markdown of everything inside an element, with nested components already replaced. */
+function flow(source: Stringifier, node: JsxNode): string {
+  return source
+    .inner(node as Nodes)
     .replace(/\n{3,}/gu, "\n\n")
     .trim();
 }
@@ -104,8 +106,8 @@ function indent(text: string, size: number): string {
  * A numbered list item cannot hold a Markdown heading, so a leading heading in a
  * step becomes a bold line. Without this, `## Title` breaks the list.
  */
-function stepBody(state: State, info: Info, children: unknown[]): string {
-  const body = flow(state, info, children);
+function stepBody(source: Stringifier, node: JsxNode): string {
+  const body = flow(source, node);
   const heading = MARKDOWN_HEADING_WITH_ANCHOR_RE.exec(body);
 
   if (heading?.index !== 0) {
@@ -115,54 +117,55 @@ function stepBody(state: State, info: Info, children: unknown[]): string {
   return `**${heading[1] ?? ""}**${body.slice(heading[0].length)}`;
 }
 
+/** One linked list item, the Markdown form of a card. */
 function bullet(title: string, href: string, description?: string): string {
   const label = `[${title}](${href})`;
   return description ? `- ${label}: ${description}` : `- ${label}`;
 }
 
 /** `<Card>` becomes a list item, so every card stays reachable as a link. */
-function cardMarkdown(node: JsxNode, state: State, info: Info): string | undefined {
+function cardMarkdown(node: JsxNode, source: Stringifier): string | undefined {
   const title = stringAttribute(node, "title");
   const href = stringAttribute(node, "href");
   if (!title || !href) {
     return undefined;
   }
 
-  const body = flow(state, info, node.children ?? []) || stringAttribute(node, "description");
+  const body = flow(source, node) || stringAttribute(node, "description");
   return `${bullet(title, href, body)}\n`;
 }
 
 /** `<Step>` without a `<Steps>` parent still reads as one numbered item. */
-function stepMarkdown(node: JsxNode, state: State, info: Info): string {
-  const body = stepBody(state, info, node.children ?? []).replace(/\n(?!\n)/gu, "\n   ");
+function stepMarkdown(node: JsxNode, source: Stringifier): string {
+  const body = stepBody(source, node).replace(/\n(?!\n)/gu, "\n   ");
   return `\n1. ${body}\n`;
 }
 
 /** `<Steps>` re-numbers its `<Step>` children. */
-function stepsMarkdown(node: JsxNode, state: State, info: Info): string {
+function stepsMarkdown(node: JsxNode, source: Stringifier): string {
   const items: string[] = [];
 
   for (const [index, child] of (node.children ?? []).entries()) {
-    const step = asJsx(child as Node);
+    const step = asJsx(child);
     if (step?.name !== "Step") {
       continue;
     }
-    const body = stepBody(state, info, step.children ?? []).replace(/\n(?!\n)/gu, "\n   ");
+    const body = stepBody(source, step).replace(/\n(?!\n)/gu, "\n   ");
     items.push(`${index + 1}. ${body}`);
   }
 
   if (items.length === 0) {
-    return `\n${flow(state, info, node.children ?? [])}\n\n`;
+    return `\n${flow(source, node)}\n\n`;
   }
 
   return `\n${items.join("\n")}\n\n`;
 }
 
 /** `<Callout>` becomes a blockquote led by its title or severity. */
-function calloutMarkdown(node: JsxNode, state: State, info: Info): string {
+function calloutMarkdown(node: JsxNode, source: Stringifier): string {
   const title = stringAttribute(node, "title");
   const warn = stringAttribute(node, "type") === "warn";
-  const body = flow(state, info, node.children ?? []);
+  const body = flow(source, node);
   const inner = body.length > 0 ? body.split("\n") : [];
 
   if (inner.length > 0) {
@@ -178,9 +181,9 @@ function calloutMarkdown(node: JsxNode, state: State, info: Info): string {
 }
 
 /** `<Accordion>` keeps its title as a heading, so collapsed text stays searchable. */
-function accordionMarkdown(node: JsxNode, state: State, info: Info): string {
+function accordionMarkdown(node: JsxNode, source: Stringifier): string {
   const title = stringAttribute(node, "title");
-  const body = flow(state, info, node.children ?? []);
+  const body = flow(source, node);
 
   if (!title) {
     return `\n${body}\n\n`;
@@ -195,9 +198,9 @@ function fileMarkdown(node: JsxNode): string | undefined {
   return name ? `\n- \`${name}\`` : undefined;
 }
 
-function folderMarkdown(node: JsxNode, state: State, info: Info): string | undefined {
+function folderMarkdown(node: JsxNode, source: Stringifier): string | undefined {
   const name = stringAttribute(node, "name");
-  const body = flow(state, info, node.children ?? []);
+  const body = flow(source, node);
 
   if (!name) {
     return `\n${body}`;
@@ -207,8 +210,8 @@ function folderMarkdown(node: JsxNode, state: State, info: Info): string | undef
 }
 
 /** Static container: render children only. */
-function containerMarkdown(node: JsxNode, state: State, info: Info): string {
-  return `\n${flow(state, info, node.children ?? [])}\n\n`;
+function containerMarkdown(node: JsxNode, source: Stringifier): string {
+  return `\n${flow(source, node)}\n\n`;
 }
 
 /** A Markdown code fence is at least three backticks. */
@@ -270,7 +273,7 @@ function claudeConnectorMarkdown(): string {
   )}\n`;
 }
 
-const HANDLERS = new Map<string, (node: JsxNode, state: State, info: Info) => string | undefined>([
+const HANDLERS = new Map<string, (node: JsxNode, source: Stringifier) => string | undefined>([
   ["Card", cardMarkdown],
   ["Cards", containerMarkdown],
   ["Step", stepMarkdown],
@@ -292,27 +295,53 @@ const HANDLERS = new Map<string, (node: JsxNode, state: State, info: Info) => st
  */
 const RUNTIME_COMPONENTS = new Set(["ApiErrorsIndex", "ChangelogIndex", "OpenAPIPage"]);
 
-/** `stringify` hook: a returned string replaces the JSX element. */
-export function stringifyDocsComponent(
-  node: Node,
-  _parent: Parameters<Stringify>[1],
-  state: State,
-  info: Info,
-): string | undefined {
-  const jsx = asJsx(node);
-  if (!jsx?.name) {
-    return undefined;
-  }
+/** Records the Markdown form of every docs component in the tree. */
+function recordComponents(nodes: Nodes[], file: SourceFile): void {
+  for (const node of nodes) {
+    const jsx = asJsx(node);
+    const handler = jsx?.name ? HANDLERS.get(jsx.name) : undefined;
 
-  return HANDLERS.get(jsx.name)?.(jsx, state, info);
+    if (jsx && handler) {
+      // A component without the props its form needs keeps its content only.
+      replaceSource(file, node, (source) => handler(jsx, source) ?? flow(source, jsx), "markdown");
+    }
+
+    if ("children" in node) {
+      recordComponents(node.children, file);
+    }
+  }
 }
 
-/** `filterElement` hook: keep regular nodes, drop components with no static form. */
-export const filterDocsComponent: FilterElement = (node) => {
+/** Remark plugin: gives docs components a Markdown form in the agent-facing output. */
+function remarkDocsMarkdown() {
+  return (tree: Root, file: SourceFile) => {
+    recordComponents(tree.children, file);
+  };
+}
+
+/** `true` for `{/* … *\/}`: an expression with no code in it. */
+function isComment(node: Nodes): boolean {
+  if (node.type !== "mdxFlowExpression" && node.type !== "mdxTextExpression") {
+    return false;
+  }
+  return node.data?.estree?.body.length === 0;
+}
+
+/**
+ * `filterElement` hook: keep regular nodes and the forms `remarkDocsMarkdown` recorded,
+ * drop comments and components with no static form, and unwrap any other element.
+ */
+const filterDocsComponent: FilterElement = (node) => {
+  if (isComment(node)) {
+    return false;
+  }
+
   const jsx = asJsx(node);
-  if (!jsx?.name) {
+  if (!jsx?.name || HANDLERS.has(jsx.name)) {
     return true;
   }
 
   return RUNTIME_COMPONENTS.has(jsx.name) ? false : "children-only";
 };
+
+export { bullet, filterDocsComponent, remarkDocsMarkdown };

@@ -4,11 +4,9 @@ import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import {
   ActionIconLink,
   errorNotificationTemplate,
-  Kbd,
   loadingNotificationTemplate,
   ModalTitle,
   PersonChip,
-  parseShortcutKeys,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type {
@@ -17,8 +15,7 @@ import type {
   PersonPreview,
   UserSettingsResponse,
 } from "@bondery/schemas";
-import { Button, Group, Paper, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
-import { useHotkeys } from "@mantine/hooks";
+import { Group, Paper, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconCalendarPlus,
@@ -30,7 +27,6 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
-import { openAddContactModal } from "@/app/(app)/app/(shell)/people/components/modals/openAddContactModal";
 import { GettingStartedRailSlot } from "@/components/home/GettingStartedRailSlot";
 import { HomeStatsGrid } from "@/components/home/HomeStatsGrid";
 import { UpcomingReminderCard } from "@/components/home/UpcomingReminderCard";
@@ -38,7 +34,7 @@ import { InteractionsList } from "@/components/interactions/InteractionsList";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
-import { peopleSearchActions } from "@/components/shell/PeopleSearchSpotlight";
+import { useProvideCommandContext, useRunCommand } from "@/lib/commands";
 import {
   useCommonTranslations,
   useHomePageTranslations,
@@ -51,7 +47,6 @@ import { useNavigateWithTitle } from "@/lib/metadata/useNavigateWithTitle";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { routePeopleSorted } from "@/lib/navigation/route/people";
 import { routePerson } from "@/lib/navigation/route/person";
-import { HOTKEYS } from "@/lib/platform/config";
 import {
   useHasAnyInteractionQuery,
   useHomeStatsQuery,
@@ -75,6 +70,7 @@ export function HomeClient({
   initialSettings?: UserSettingsResponse["data"];
 }) {
   const { navigateWithTitle } = useNavigateWithTitle();
+  const run = useRunCommand();
   const t = useHomePageTranslations();
   const timelineT = useInteractionsPageTranslations();
   const tCommon = useCommonTranslations();
@@ -93,21 +89,11 @@ export function HomeClient({
 
   const contactsById = new Map((timelineContacts ?? []).map((contact) => [contact.id, contact]));
 
-  function handleLogInteraction() {
-    openNewActivityModal({
+  useProvideCommandContext({
+    logInteraction: {
       contacts: timelineContacts ?? [],
-    });
-  }
-
-  function handleAddPerson() {
-    openAddContactModal();
-  }
-
-  useHotkeys([
-    [HOTKEYS.LOG_INTERACTION, handleLogInteraction],
-    [HOTKEYS.ADD_PERSON, handleAddPerson],
-    [HOTKEYS.FIND_PERSON, () => peopleSearchActions.open()],
-  ]);
+    },
+  });
 
   const compactActivities = (() => {
     if (!timelineActivities) {
@@ -352,47 +338,18 @@ export function HomeClient({
       <Stack gap="xl">
         <PageHeader
           icon={IconHome}
-          primaryAction={
-            <Tooltip
-              label={
-                <Group gap="xs" wrap="nowrap">
-                  <Text inherit size="xs">
-                    {t("AddInteraction")}
-                  </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.LOG_INTERACTION)} size="xs" />
-                </Group>
-              }
-            >
-              <Button
-                leftSection={<IconCalendarPlus size={16} />}
-                onClick={handleLogInteraction}
-                size="md"
-              >
-                {t("AddInteraction")}
-              </Button>
-            </Tooltip>
-          }
-          secondaryAction={
-            <Tooltip
-              label={
-                <Group gap="xs" wrap="nowrap">
-                  <Text inherit size="xs">
-                    {t("AddPerson")}
-                  </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.ADD_PERSON)} size="xs" />
-                </Group>
-              }
-            >
-              <Button
-                leftSection={<IconUserPlus size={16} />}
-                onClick={handleAddPerson}
-                size="md"
-                variant="outline"
-              >
-                {t("AddPerson")}
-              </Button>
-            </Tooltip>
-          }
+          primaryAction={{
+            commandId: "log-interaction",
+            icon: IconCalendarPlus,
+            label: t("AddInteraction"),
+            onClick: () => run("log-interaction"),
+          }}
+          secondaryAction={{
+            commandId: "add-person",
+            icon: IconUserPlus,
+            label: t("AddPerson"),
+            onClick: () => run("add-person"),
+          }}
           title={t("Title")}
         />
 

@@ -4,6 +4,8 @@ A filter menu holds one or more filters. The user opens it from a filter button.
 
 Search that sits on the same row, outside the menu, is a separate control.
 
+Build the button with `FilterMenuButton` or `ToolbarMenuButton`. Below `sm` it shows only its icon. The label stays as the accessible name, and the primary color shows an active filter.
+
 ---
 
 ## Reset

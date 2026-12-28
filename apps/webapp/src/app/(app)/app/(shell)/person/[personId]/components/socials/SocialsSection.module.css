@@ -1,0 +1,28 @@
+.openLink {
+  display: none;
+}
+
+/* Phone: eight 44px touch targets in two centered rows of four. */
+@media (max-width: 47.99em) {
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(4, 2.75rem);
+    gap: var(--mantine-spacing-sm);
+    justify-content: center;
+    margin-block-start: var(--mantine-spacing-xs);
+  }
+
+  .button.button {
+    inline-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    block-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+/* Without hover a tap opens the popover, so the popover carries the link. */
+@media (hover: none) {
+  .openLink {
+    display: block;
+  }
+}
