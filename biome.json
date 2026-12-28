@@ -813,8 +813,7 @@
         "apps/website/scripts/**",
         "apps/website/src/app/blog/_lib/server-utils.ts",
         "apps/website/src/app/(marketing)/blog/_lib/server-utils.ts",
-        "apps/website/src/app/openapi.yaml/route.ts",
-        "apps/website/src/lib/platform/validateWebsiteStartup.node.ts"
+        "apps/website/src/app/openapi.yaml/route.ts"
       ],
       "linter": {
         "rules": {

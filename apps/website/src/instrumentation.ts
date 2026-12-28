@@ -4,7 +4,7 @@ export async function register() {
   // below. Behind a wrapper function, or with `import process from "node:process"`, the Edge
   // build analyses `node:fs` and `process.exitCode` and warns.
   if (process.env["NEXT_RUNTIME"] === "nodejs") {
-    const { validateWebsiteStartup } = await import("@/lib/platform/validateWebsiteStartup.node");
-    validateWebsiteStartup();
+    const { startWebsite } = await import("@/lib/platform/validateWebsiteStartup.node");
+    await startWebsite();
   }
 }
