@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isValidElement } from "react";
+import { isValidElement, type ReactElement } from "react";
 import { errorNotificationTemplate } from "#Notifications/errorNotificationTemplate.js";
 import { informationNotificationTemplate } from "#Notifications/informationNotificationTemplate.js";
 import { loadingNotificationTemplate } from "#Notifications/loadingNotificationTemplate.js";
@@ -26,6 +26,8 @@ describe("notification templates and auto-close", () => {
     const payload = loadingNotificationTemplate(COPY);
     assert.equal(payload.loading, true);
     assert.equal(payload.autoClose, false);
+    assert.equal(typeof payload.id, "string");
+    assert.ok(payload.id.length > 0);
   });
 
   it("closes every other template after the shared time", () => {
@@ -61,23 +63,46 @@ describe("notification templates and auto-close", () => {
     assert.equal(payload.autoClose, ACTION_NOTIFICATION_AUTO_CLOSE_MS);
   });
 
-  it("omits the body when a success notification has no description and no action", () => {
+  it("passes title and message straight to Mantine when there is no action", () => {
     const payload = successNotificationTemplate(INVISIBLE);
+    assert.equal(payload.title, "Link copied");
     assert.equal(payload.message, "");
   });
 
-  it("keeps an optional description off the payload title", () => {
+  it("passes an optional description as the Mantine message when there is no action", () => {
     const payload = successNotificationTemplate({
       description: "Check the inbox on this device",
       reason: "invisible",
       title: INVISIBLE.title,
     });
     assert.equal(payload.title, "Link copied");
-    assert.equal(payload["data-mantine-notification"], "");
+    assert.equal(payload.message, "Check the inbox on this device");
+  });
+
+  it("puts title and description in the message when there is an action", () => {
+    const payload = successNotificationTemplate(ELSEWHERE);
+    assert.equal(payload.title, undefined);
     assert.ok(isValidElement(payload.message));
     assert.equal(payload.message.type, NotificationMessage);
-    assert.equal(payload.message.props.description, "Check the inbox on this device");
-    assert.equal(payload.message.props.action, undefined);
+    const props = (payload.message as ReactElement).props as {
+      action: { label: string };
+      description?: string;
+      id: string;
+      title: string;
+    };
+    assert.equal(props.title, "Anna added");
+    assert.equal(props.description, undefined);
+    assert.equal(props.action.label, "View person");
+    assert.equal(props.id, payload.id);
+  });
+
+  it("keeps a caller id on an update payload", () => {
+    const payload = successNotificationTemplate({
+      id: "loading-toast",
+      reason: "long-running",
+      title: LONG_RUNNING.title,
+    });
+    assert.equal(payload.id, "loading-toast");
   });
 
   it("does not pass reason to Mantine", () => {

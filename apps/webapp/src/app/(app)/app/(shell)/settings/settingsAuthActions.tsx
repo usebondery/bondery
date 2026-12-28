@@ -132,13 +132,13 @@ export function openDeleteAccountConfirm(options: {
     ),
     onConfirm: async () => {
       try {
-        notifications.show({
-          ...loadingNotificationTemplate({
+        notifications.show(
+          loadingNotificationTemplate({
             description: t("PleaseWait"),
+            id: "delete-account",
             title: t("DeletingAccount"),
           }),
-          id: "delete-account",
-        });
+        );
 
         const token = await mintStepUpNonce();
         await options.deleteAccount(token);
@@ -147,13 +147,13 @@ export function openDeleteAccountConfirm(options: {
 
         await endSession({ reason: "account_deleted" });
       } catch (error) {
-        notifications.update({
-          ...errorNotificationTemplate({
+        notifications.update(
+          errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),
+            id: "delete-account",
             title: t("CouldNotDeleteAccount"),
           }),
-          id: "delete-account",
-        });
+        );
       }
     },
     title: (

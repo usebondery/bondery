@@ -1,5 +1,8 @@
+"use client";
+
+import { Button, Group, Stack, Text } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
 import type { ReactElement } from "react";
-import { closeOwningNotification } from "#Notifications/closeOwningNotification.js";
 
 /**
  * A single follow-up action offered inside a notification.
@@ -13,39 +16,49 @@ interface NotificationActionProps {
 }
 
 interface NotificationMessageProps {
-  action?: NotificationActionProps;
+  action: NotificationActionProps;
   description?: string;
+  id: string;
+  title: string;
 }
 
 /**
- * Notification body: an optional second fact, with the action at the inline
- * end when present. `display: contents` on the wrapper lets the title, the
- * fact, and the action share one grid on the Mantine body.
+ * Title, optional second fact, and a Mantine action in one row.
+ *
+ * Mantine puts `message` in the description slot, so this Group is the only
+ * way the text and the button can share a row. `notifications.hide(id)` closes
+ * this notification. The caller must pass the same `id` the store uses.
  */
 function NotificationMessage({
   action,
   description,
-}: NotificationMessageProps): ReactElement | null {
-  if (!description && !action) {
-    return null;
-  }
-
+  id,
+  title,
+}: NotificationMessageProps): ReactElement {
   return (
-    <div className="notificationMessage">
-      {description ? <div className="notificationMessageCopy">{description}</div> : null}
-      {action ? (
-        <button
-          className="notificationAction"
-          onClick={(event) => {
-            action.onClick();
-            closeOwningNotification(event.currentTarget);
-          }}
-          type="button"
-        >
-          {action.label}
-        </button>
-      ) : null}
-    </div>
+    <Group align="center" gap="sm" justify="space-between" wrap="wrap">
+      <Stack flex={1} gap={2} miw={0}>
+        <Text fw={500} lh={1.45} size="sm">
+          {title}
+        </Text>
+        {description ? (
+          <Text c="dimmed" lh={1.45} size="sm">
+            {description}
+          </Text>
+        ) : null}
+      </Stack>
+      <Button
+        flex="none"
+        onClick={() => {
+          action.onClick();
+          notifications.hide(id);
+        }}
+        size="compact-sm"
+        variant="default"
+      >
+        {action.label}
+      </Button>
+    </Group>
   );
 }
 

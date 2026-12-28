@@ -102,13 +102,13 @@ export function useGroupDetailActions({
 
       clearSelection();
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: tGroupDetail("RemoveContacts.ErrorDescription"),
+          id: loadingId,
           title: tGroupDetail("RemoveContacts.CouldNotRemove"),
         }),
-        id: loadingId,
-      });
+      );
     }
   };
 
@@ -144,13 +144,13 @@ export function useGroupDetailActions({
 
       clearSelection();
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: tGroupDetail("RemoveContact.ErrorDescription"),
+          id: loadingId,
           title: tGroupDetail("RemoveContact.CouldNotRemove"),
         }),
-        id: loadingId,
-      });
+      );
     }
   };
 
@@ -236,13 +236,13 @@ export function useGroupDetailActions({
 
           router.push(routeAssert(WEBAPP_ROUTES.GROUPS));
         } catch {
-          notifications.update({
-            ...errorNotificationTemplate({
+          notifications.update(
+            errorNotificationTemplate({
               description: t("DeleteGroup.ErrorDescription"),
+              id: loadingNotification,
               title: t("DeleteGroup.CouldNotDelete", { name: groupLabel }),
             }),
-            id: loadingNotification,
-          });
+          );
         }
       },
       title: (
@@ -276,27 +276,27 @@ export function useGroupDetailActions({
       });
       const createdLabel = t("DuplicateGroup.DuplicatedName", { name: group.label });
 
-      notifications.update({
-        ...successNotificationTemplate({
+      notifications.update(
+        successNotificationTemplate({
           action: {
             label: tCommon("actions.viewGroup"),
             onClick: () => {
               router.push(routeGroup(created.id));
             },
           },
+          id: loadingNotification,
           reason: "elsewhere",
           title: t("DuplicateGroup.CreatedTitle", { name: createdLabel }),
         }),
-        id: loadingNotification,
-      });
+      );
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: t("DuplicateGroup.ErrorDescription"),
+          id: loadingNotification,
           title: t("DuplicateGroup.CouldNotDuplicate", { name: group.label }),
         }),
-        id: loadingNotification,
-      });
+      );
     }
   };
 

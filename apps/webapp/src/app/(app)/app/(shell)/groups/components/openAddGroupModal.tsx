@@ -168,8 +168,8 @@ function AddGroupForm({
       captureEvent("groups:group_create");
 
       if (repeatable && createMore) {
-        notifications.update({
-          ...successNotificationTemplate({
+        notifications.update(
+          successNotificationTemplate({
             action: {
               label: tCommon("actions.viewGroup"),
               onClick: () => {
@@ -179,11 +179,11 @@ function AddGroupForm({
                 );
               },
             },
+            id: loadingNotification,
             reason: "elsewhere",
             title: t("AddGroupModal.CreatedTitle", { name: values.label.trim() }),
           }),
-          id: loadingNotification,
-        });
+        );
         form.setValues({
           color: getRandomColor(),
           emoji: getRandomEmoji(),

@@ -130,13 +130,13 @@ export function GroupsClient() {
           captureEvent("groups:group_delete");
           notifications.hide(loadingNotification);
         } catch {
-          notifications.update({
-            ...errorNotificationTemplate({
+          notifications.update(
+            errorNotificationTemplate({
               description: t("DeleteGroup.ErrorDescription"),
+              id: loadingNotification,
               title: t("DeleteGroup.CouldNotDelete", { name: group.label }),
             }),
-            id: loadingNotification,
-          });
+          );
         }
       },
       title: (
@@ -168,27 +168,27 @@ export function GroupsClient() {
       });
       const createdLabel = t("DuplicateGroup.DuplicatedName", { name: group.label });
 
-      notifications.update({
-        ...successNotificationTemplate({
+      notifications.update(
+        successNotificationTemplate({
           action: {
             label: tCommon("actions.viewGroup"),
             onClick: () => {
               navigateWithTitle(routeGroup(created.id), optimisticGroupDocumentTitle(createdLabel));
             },
           },
+          id: loadingNotification,
           reason: "elsewhere",
           title: t("DuplicateGroup.CreatedTitle", { name: createdLabel }),
         }),
-        id: loadingNotification,
-      });
+      );
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: t("DuplicateGroup.ErrorDescription"),
+          id: loadingNotification,
           title: t("DuplicateGroup.CouldNotDuplicate", { name: group.label }),
         }),
-        id: loadingNotification,
-      });
+      );
     }
   };
 

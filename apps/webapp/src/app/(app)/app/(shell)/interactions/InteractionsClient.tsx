@@ -220,8 +220,8 @@ export function InteractionsClient() {
         type: activity.type,
       });
 
-      notifications.update({
-        ...successNotificationTemplate({
+      notifications.update(
+        successNotificationTemplate({
           action: {
             label: tCommon("actions.viewInteraction"),
             onClick: () => {
@@ -233,19 +233,19 @@ export function InteractionsClient() {
             },
           },
           icon: <IconCopy size={18} />,
+          id: loadingNotificationId,
           reason: "elsewhere",
           title: t("ActivityDuplicated"),
         }),
-        id: loadingNotificationId,
-      });
+      );
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: t("DuplicateFailed"),
+          id: loadingNotificationId,
           title: t("CouldNotDuplicate"),
         }),
-        id: loadingNotificationId,
-      });
+      );
     }
   };
 

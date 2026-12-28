@@ -128,13 +128,6 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         },
       },
     },
-    Notification: {
-      classNames: {
-        body: "bonderyNotificationBody",
-        root: "bonderyNotification",
-        title: "bonderyNotificationTitle",
-      },
-    },
 
     Paper: {
       defaultProps: {

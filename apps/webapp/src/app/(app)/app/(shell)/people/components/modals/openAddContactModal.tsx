@@ -162,8 +162,8 @@ export function AddContactForm({
       const createdName = values.fullName.trim();
 
       if (repeatable && createMore) {
-        notifications.update({
-          ...successNotificationTemplate({
+        notifications.update(
+          successNotificationTemplate({
             action: {
               label: tCommon("actions.viewPerson"),
               onClick: () => {
@@ -173,11 +173,11 @@ export function AddContactForm({
                 );
               },
             },
+            id: loadingNotification,
             reason: "elsewhere",
             title: t("AddContactModal.CreatedTitle", { name: createdName }),
           }),
-          id: loadingNotification,
-        });
+        );
         form.setValues({ fullName: "", linkedin: "" });
         form.clearErrors();
         setIsSubmitting(false);

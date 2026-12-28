@@ -304,25 +304,25 @@ function MergeWithModal({
         return;
       }
 
-      notifications.update({
-        ...successNotificationTemplate({
+      notifications.update(
+        successNotificationTemplate({
           action: {
             label: tCommon("actions.viewMergedContact"),
             onClick: () => router.push(routePerson(result.personId)),
           },
+          id: loadingNotificationId,
           reason: "elsewhere",
           title: t("MergeSuccess"),
         }),
-        id: loadingNotificationId,
-      });
+      );
     } catch (error) {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
+          id: loadingNotificationId,
           title: t("CouldNotMerge"),
         }),
-        id: loadingNotificationId,
-      });
+      );
       setStep("resolve");
     } finally {
       mergeRequestsInFlight.delete(requestKey);

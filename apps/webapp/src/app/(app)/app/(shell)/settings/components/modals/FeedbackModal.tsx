@@ -55,13 +55,13 @@ export function FeedbackModal({ modalId }: FeedbackModalProps) {
     try {
       await submitFeedback(values);
 
-      notifications.update({
-        ...successNotificationTemplate({
+      notifications.update(
+        successNotificationTemplate({
+          id: loadingNotification,
           reason: "invisible",
           title: t("SentTitle"),
         }),
-        id: loadingNotification,
-      });
+      );
 
       captureEvent("feedback:nps_submit", {
         has_general_feedback: values.generalFeedback.trim().length > 0,
@@ -71,13 +71,13 @@ export function FeedbackModal({ modalId }: FeedbackModalProps) {
 
       closeModal();
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: t("ErrorMessage"),
+          id: loadingNotification,
           title: t("CouldNotSend"),
         }),
-        id: loadingNotification,
-      });
+      );
     } finally {
       setIsSubmitting(false);
     }

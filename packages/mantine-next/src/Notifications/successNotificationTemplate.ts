@@ -9,6 +9,7 @@ import {
 interface SuccessNotificationSharedProps {
   description?: string;
   icon?: ReactNode;
+  id?: string;
   radius?: string | number;
   title: string;
 }
@@ -59,6 +60,7 @@ export function successNotificationTemplate({
   action,
   title,
   description,
+  id,
   radius = "xl",
   icon = createElement(IconCheck, { size: 18 }),
 }: SuccessNotificationTemplateProps): NotificationPayload {
@@ -67,6 +69,7 @@ export function successNotificationTemplate({
     color: "green",
     description,
     icon,
+    id,
     radius,
     title,
   });

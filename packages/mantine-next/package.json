@@ -13,6 +13,7 @@
     "@bondery/typescript-config": "workspace:*",
     "@mantine/core": "catalog:",
     "@mantine/hooks": "catalog:",
+    "@mantine/notifications": "catalog:",
     "@tabler/icons-react": "^3.62.0",
     "@types/react": "~19.3.4",
     "@types/react-dom": "~19.3.0",
@@ -903,14 +904,6 @@
       "import": "./dist/Notifications/buildNotificationPayload.js",
       "node": "./dist/Notifications/buildNotificationPayload.js",
       "types": "./src/Notifications/buildNotificationPayload.tsx"
-    },
-    "./Notifications/closeOwningNotification": {
-      "@bondery/source": "./src/Notifications/closeOwningNotification.ts",
-      "development": "./src/Notifications/closeOwningNotification.ts",
-      "default": "./dist/Notifications/closeOwningNotification.js",
-      "import": "./dist/Notifications/closeOwningNotification.js",
-      "node": "./dist/Notifications/closeOwningNotification.js",
-      "types": "./src/Notifications/closeOwningNotification.ts"
     },
     "./Notifications/errorNotificationTemplate": {
       "@bondery/source": "./src/Notifications/errorNotificationTemplate.ts",
@@ -1976,6 +1969,7 @@
     "@mantine/dates": "catalog:",
     "@mantine/dropzone": "catalog:",
     "@mantine/hooks": "catalog:",
+    "@mantine/notifications": "catalog:",
     "@tabler/icons-react": "^3.46.0",
     "next": "catalog:",
     "react": "^19.2.7",

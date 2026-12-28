@@ -1,3 +1,4 @@
+import { randomId } from "@mantine/hooks";
 import type { ReactNode } from "react";
 import { NotificationMessage } from "#Notifications/NotificationMessage.js";
 import {
@@ -31,6 +32,11 @@ interface NotificationTemplateProps {
    */
   description?: string;
   icon?: ReactNode;
+  /**
+   * Store id. Pass the same value into a replacement template when you call
+   * `notifications.update`. Defaults to `randomId()`.
+   */
+  id?: string;
   radius?: string | number;
   title: string;
 }
@@ -52,14 +58,13 @@ type NotificationPayload = {
    * replacement open for good.
    */
   autoClose: number | false;
-  closeButtonProps: { "data-notification-close": string };
   color: string;
-  "data-mantine-notification": string;
+  id: string;
   icon: ReactNode;
   loading: boolean;
   message: ReactNode;
   radius: string | number;
-  title: string;
+  title?: string;
 };
 
 interface BuildNotificationPayloadProps extends NotificationTemplateProps {
@@ -99,23 +104,33 @@ function buildNotificationPayload({
   color,
   description,
   icon,
+  id = randomId(),
   loading = false,
   radius,
   title,
 }: BuildNotificationPayloadProps): NotificationPayload {
-  const message =
-    description || action ? (
-      <NotificationMessage action={action} description={description} />
-    ) : undefined;
+  if (action) {
+    return {
+      autoClose: resolveAutoClose({ action, autoClose }),
+      color,
+      icon,
+      id,
+      loading,
+      message: (
+        <NotificationMessage action={action} description={description} id={id} title={title} />
+      ),
+      radius,
+      title: undefined,
+    };
+  }
 
   return {
     autoClose: resolveAutoClose({ action, autoClose }),
-    closeButtonProps: { "data-notification-close": "" },
     color,
-    "data-mantine-notification": "",
     icon,
+    id,
     loading,
-    message: message ?? "",
+    message: description ?? "",
     radius,
     title,
   };

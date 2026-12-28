@@ -93,13 +93,13 @@ function DeleteContactsModalBody({
 
           await onDeleted?.(deletedCount);
         } catch {
-          notifications.update({
-            ...errorNotificationTemplate({
+          notifications.update(
+            errorNotificationTemplate({
               description: tCommon("feedback.tryAgain"),
+              id: loadingNotification,
               title: t("CouldNotDelete", { count: contactCount }),
             }),
-            id: loadingNotification,
-          });
+          );
         }
       }}
     />

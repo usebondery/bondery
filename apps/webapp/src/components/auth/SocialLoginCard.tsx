@@ -138,13 +138,13 @@ export function SocialLoginCard({
       return;
     }
 
-    notifications.show({
-      id: `login-query-error-${queryError}`,
-      ...errorNotificationTemplate({
+    notifications.show(
+      errorNotificationTemplate({
         description: getAuthUserFacingError({ code: queryError }, tCommon),
+        id: `login-query-error-${queryError}`,
         title: t("AuthenticationError"),
       }),
-    });
+    );
     stripTransientAuthErrorFromLocation();
   }, [queryError, t, tCommon]);
 
@@ -187,17 +187,17 @@ export function SocialLoginCard({
     setAwaitingVerify(true);
     setResendSeconds(RESEND_SECONDS);
     const sentDescription = t("CheckYourEmailBody", { email: sentEmail });
-    notifications.show({
-      id: "login-magic-link-sent",
-      ...successNotificationTemplate({
+    notifications.show(
+      successNotificationTemplate({
         description:
           surface === "oauth"
             ? `${sentDescription} ${t("OpenLinkOnThisDeviceOauth")}`
             : sentDescription,
+        id: "login-magic-link-sent",
         reason: "invisible",
         title: t("CheckYourEmail"),
       }),
-    });
+    );
   };
 
   const submitTypedEmail = async () => {
