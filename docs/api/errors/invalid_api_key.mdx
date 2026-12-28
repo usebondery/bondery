@@ -1,7 +1,7 @@
 ---
 title: invalid_api_key
-description: "The bearer token looks like a Bondery API key but did not validate. Check the whole `bondery_key_<id>_<secret>` string, and match the pepper."
-last_updated: 2026-07-28
+description: "The bearer token looks like a Bondery API key but did not validate. Send the whole `bondery_key_<id>_<secret>` string and check that the key still exists."
+last_updated: 2026-12-27
 ---
 
 ## When this happens
@@ -10,7 +10,7 @@ Bearer token looks like an API key but `validateApiKey` returned null.
 
 ## What your integration should do
 
-Verify the full `bondery_key_<id>_<secret>` string, confirm the key exists, and match `BONDERY_PRIVATE_API_KEY_PEPPER` in dev.
+Verify the full `bondery_key_<id>_<secret>` string, and confirm that the key still exists in **Settings → API keys**.
 
 ## What end users should see
 

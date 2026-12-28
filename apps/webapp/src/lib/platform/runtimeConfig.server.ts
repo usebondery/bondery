@@ -1,9 +1,11 @@
+import { assertSecretLength } from "@bondery/helpers/env/secret-length";
 import { type WebappRuntimeConfig, webappRuntimeConfigSchema } from "@bondery/schemas";
 import type { FeatureAvailability } from "@bondery/schemas/features";
 import { normalizeApiBaseUrl } from "@/lib/api/resolveServerApiUrl";
 import {
   WEBAPP_RUNTIME_BUILD_PLACEHOLDERS,
   WEBAPP_RUNTIME_ENV,
+  WEBAPP_SECRET_ENV,
 } from "@/lib/platform/runtimeConfig.env";
 
 const LOCALHOST_OR_LOOPBACK = /localhost|127\.0\.0\.1/iu;
@@ -101,12 +103,19 @@ export function buildWebappRuntimeConfigFromEnv(
   return webappRuntimeConfigSchema.parse(config);
 }
 
-/** Fail fast on boot when production container env is missing or still uses build placeholders. */
+/**
+ * Fail fast on boot when production container env is missing or still uses build placeholders, or
+ * when a secret is too short.
+ */
 export function validateWebappRuntimeConfigAtStartup(): WebappRuntimeConfig {
   const config = buildWebappRuntimeConfigFromEnv(NO_FEATURES_AT_STARTUP);
 
   if (process.env["NODE_ENV"] === "production") {
     assertProductionRuntimeConfig(config);
+  }
+
+  for (const name of WEBAPP_SECRET_ENV) {
+    assertSecretLength(name, runtimeEnv(name));
   }
 
   return config;

@@ -6,6 +6,10 @@ last_updated: 2026-12-27
 
 ## [Unreleased]
 
+### Breaking
+
+- **Self-hosting, short secrets:** the API and the web app do not start when `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET` or `BONDERY_PRIVATE_WEBAPP_SESSION_SECRET` has fewer than 32 characters. Before, a short value was accepted, and someone could guess it. Check both values before you upgrade. To replace one, run `openssl rand -hex 32`, set the new value in `.env` and run `docker compose up -d`. People must then log in to the web app again. Values made with the documented command are long enough and need no change.
+
 ### 🔒 Security
 
 - Chrome extension, web app and contact import: a link counts as LinkedIn, Instagram or Facebook only when its host is that site. Before, a lookalike such as `notlinkedin.com` could pass.
@@ -32,6 +36,7 @@ last_updated: 2026-12-27
 
 ### 📝 Documentation
 
+- Self-hosting: `BONDERY_PRIVATE_API_KEY_PEPPER` is gone from the docs. No current version reads it, so you can delete it from your `.env`. API keys keep working.
 - Contributors: the pull request template asks for the problem, the change, the reason, the key decisions and the tests. A title is `type(scope): outcome` with a changelog type.
 
 ### 📦 Dependencies

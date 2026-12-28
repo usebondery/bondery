@@ -1,9 +1,9 @@
+import { MIN_SECRET_LENGTH } from "@bondery/helpers/env";
+
 type BetterAuthSecretVersion = {
   version: number;
   value: string;
 };
-
-const MIN_SECRET_LENGTH = 32;
 
 export type { BetterAuthSecretVersion };
 
