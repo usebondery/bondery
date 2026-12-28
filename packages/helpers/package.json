@@ -1724,7 +1724,7 @@
     "check:types": "tsc --noEmit",
     "compile": "node ../../scripts/pkg/build-package.mjs @bondery/helpers -- tsc",
     "prepare": "pnpm run build",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
   },
   "type": "module",
   "types": "./src/index.ts",

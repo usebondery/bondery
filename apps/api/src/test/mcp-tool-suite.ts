@@ -3,7 +3,9 @@
  * tokens, and the OAuth rows cleaned up afterwards.
  */
 import type { FastifyInstance } from "fastify";
+import { resetStorageForTests, setStorageForTests } from "../lib/storage/get-storage.js";
 import { loadTestEnv } from "./load-test-env.js";
+import { createMemoryStorage } from "./memory-storage.js";
 
 loadTestEnv();
 
@@ -38,6 +40,8 @@ export interface ToolSuite {
 
 /** Create the app, provision the MCP client, and return helpers bound to that app. */
 export async function createToolSuite(clientId: string): Promise<ToolSuite> {
+  // Deleting a contact removes its photo too.
+  setStorageForTests(createMemoryStorage());
   await upsertMcpResources();
   await upsertMcpPublicClient(clientId, CIMD_DISCOVERY_ID);
   const app = await createTestApp();
@@ -71,5 +75,6 @@ export async function createToolSuite(clientId: string): Promise<ToolSuite> {
 
 export async function closeToolSuite(suite: ToolSuite, clientIds: string[]): Promise<void> {
   await suite.app.close();
+  resetStorageForTests();
   await deleteOAuthClientsAndUsers(clientIds, suite.createdUserIds);
 }

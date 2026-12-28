@@ -232,7 +232,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    # Only the reminder tests use this database. The other steps run without one.
+    # For the reminder, API and auth tests. The other steps run without them.
     services:
       postgres:
         image: postgis/postgis:17-3.5
@@ -244,6 +244,15 @@ jobs:
         # TCP, not the socket: the temporary server of the image init listens on the socket only.
         options: >-
           --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:8.10
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
@@ -299,10 +308,30 @@ jobs:
           pnpm run test:api:reminders
 
       # Every feature route sits behind a gate, and a bare self-host deployment boots and refuses
-      # feature routes cleanly. Neither needs Postgres: the app builds with no database. The wider
-      # `test:api` suite is not run in CI, so these four files get their own step.
+      # feature routes cleanly. This step has no database on purpose: the app must build without one.
       - name: API feature availability tests
         run: pnpm run test:api:features
+
+      # The HTTP routes, tenant isolation, CardDAV, imports and exports, against real Postgres.
+      - name: API tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bondery_test
+          DATABASE_SSL_MODE: disable
+          BONDERY_PRIVATE_REDIS_URL: redis://127.0.0.1:6379/0
+        run: pnpm run test:api
+
+      # Sign-in, OAuth and MCP through the real authorization server. Only these tests prove that an
+      # MCP token cannot reach another user's data. A Better Auth update can break them silently.
+      - name: Auth and MCP tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/bondery_test
+          DATABASE_SSL_MODE: disable
+          BONDERY_PRIVATE_REDIS_URL: redis://127.0.0.1:6379/1
+        run: pnpm run test:auth
+
+      # Sync, sign-in, navigation and contact logic of the mobile app. Needs no device.
+      - name: Mobile tests
+        run: pnpm run test:mobile
 
       # The CardDAV vCard writer and parser. A round-trip regression loses device data silently.
       - name: vCard package tests

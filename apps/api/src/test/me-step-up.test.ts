@@ -15,7 +15,13 @@ import type { MagicLinkSendPayload } from "../lib/auth/send-magic-link.js";
 import { SESSION_FRESH_AGE_SECONDS } from "../lib/auth/session-freshness.js";
 import { consumeStepUpToken, mintStepUpToken } from "../lib/auth/step-up-redis.js";
 import { requireRedisCommands, shutdownRedis } from "../lib/data/redis.js";
+import {
+  AVATARS_BUCKET,
+  resetStorageForTests,
+  setStorageForTests,
+} from "../lib/storage/get-storage.js";
 import { loadTestEnv } from "./load-test-env.js";
+import { createMemoryStorage } from "./memory-storage.js";
 
 const AUTH_START_PATTERN = /\/auth\/start/u;
 const NEWLINE_OR_COMMA_PATTERN = /[\n,]/u;
@@ -88,6 +94,7 @@ describe("me step-up", () => {
   });
 
   afterEach(() => {
+    resetStorageForTests();
     lastSend = null;
     setMagicLinkSendCaptureForTests(null);
   });
@@ -277,6 +284,10 @@ describe("me step-up", () => {
   });
 
   it("requires the step-up header on DELETE /me", async () => {
+    // Account deletion removes the stored photos too.
+    const storage = createMemoryStorage();
+    setStorageForTests(storage);
+
     const { id: userId } = await createTestUser();
     createdUserIds.push(userId);
     const bearer = await createNativeSession(userId);
@@ -297,6 +308,7 @@ describe("me step-up", () => {
     const email = `step-up-delete-${generateId()}@example.test`;
     const { cookie, user } = await signInWithMagicLink(email);
     const deleteBearer = await createNativeSession(user.id);
+    await storage.put(AVATARS_BUCKET, `${user.id}/photo.jpg`, Buffer.from("photo"));
 
     const mint = await app.inject({
       headers: {
@@ -318,6 +330,7 @@ describe("me step-up", () => {
       url: "/me",
     });
     assert.equal(firstDelete.statusCode, 200, firstDelete.body);
+    assert.deepEqual(await storage.listKeys(AVATARS_BUCKET, user.id), []);
 
     const replay = await app.inject({
       headers: {

@@ -1,6 +1,7 @@
 import assert, { AssertionError } from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
 import { API_ROUTES } from "@bondery/helpers/globals/paths";
+import { generateId } from "@bondery/helpers/ids";
 import Fastify from "fastify";
 import {
   type FastifyZodOpenApiTypeProvider,
@@ -304,10 +305,11 @@ describe("idempotency concurrent claims", { concurrency: false }, () => {
 });
 
 async function runConcurrentClaims(): Promise<void> {
-  const user = await prisma.user.findFirst({ select: { email: true, id: true } });
-  if (!user?.email) {
-    throw new Error("idempotency concurrent test needs one user row");
-  }
+  const id = generateId();
+  const user = await prisma.user.create({
+    data: { email: `idempotency-${id}@example.test`, id, name: "Idempotency Test" },
+    select: { email: true, id: true },
+  });
 
   const key = `conc-${Date.now()}`;
   let release = (): void => {
@@ -354,13 +356,7 @@ async function runConcurrentClaims(): Promise<void> {
   } finally {
     release();
     await app.close();
-    try {
-      await prisma.$executeRaw`
-        DELETE FROM idempotency_keys
-        WHERE user_id = ${user.id}::uuid AND key = ${key}
-      `;
-    } catch {
-      // Best-effort cleanup: a failed delete must not fail the test.
-    }
+    // The foreign key removes the claim row with its user.
+    await prisma.user.delete({ where: { id: user.id } });
   }
 }

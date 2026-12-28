@@ -71,7 +71,7 @@
     "db:studio": "dotenv run -f .env.local -- prisma studio",
     "db:validate": "dotenv run -f .env.local -- prisma validate",
     "release-migrate": "tsx scripts/release-migrate.ts",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
   },
   "type": "module",
   "types": "./src/index.ts",

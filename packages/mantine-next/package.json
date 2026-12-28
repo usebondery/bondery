@@ -1970,7 +1970,7 @@
     "build": "node ../../scripts/pkg/build-package.mjs @bondery/mantine-next -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc",
     "check:types": "tsc --noEmit",
     "compile": "node ../../scripts/pkg/build-package.mjs @bondery/mantine-next -- tsc",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
   },
   "type": "module",
   "types": "./src/index.ts",

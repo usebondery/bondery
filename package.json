@@ -181,6 +181,7 @@
     "test:check-scripts": "node --test scripts/check/*.test.mjs scripts/dev/*.test.mjs scripts/pkg/*.test.mjs scripts/release/*.test.mjs apps/webapp/e2e/*.test.mjs deploy/bondery/scripts/*.test.mjs deploy/scripts/*.test.mjs .agents/skills/bondery-changelog/scripts/*.test.mjs .agents/skills/bondery-i18n/scripts/*.test.mjs .agents/skills/bondery-github-issues/scripts/*.test.mjs",
     "test:helpers": "pnpm --filter @bondery/helpers run test",
     "test:sample-data": "node --test \"packages/tests/sample-data/*.test.mjs\"",
+    "test:mobile": "pnpm --filter mobile run \"/^test:/\"",
     "test:mobile:sync": "pnpm --filter mobile run test:sync",
     "test:schemas": "pnpm --filter @bondery/schemas run test",
     "test:vcard": "pnpm --filter @bondery/vcard run test",
