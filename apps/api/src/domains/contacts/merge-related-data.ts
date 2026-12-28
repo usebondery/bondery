@@ -1,7 +1,10 @@
 import type { PrismaClient } from "@bondery/db";
 import { Prisma } from "@bondery/db";
 import type { MergeConflictChoice, MergeConflictField } from "@bondery/schemas";
-import { setContactHasAvatar } from "../../lib/contacts/avatar-storage.js";
+import {
+  getContactAvatarStoragePath,
+  setContactHasAvatar,
+} from "../../lib/contacts/avatar-storage.js";
 import {
   areValuesEquivalent,
   hasMeaningfulValue,
@@ -10,11 +13,7 @@ import {
   resolveConflictChoice,
 } from "../../lib/contacts/merge-helpers.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
-import {
-  AVATARS_BUCKET,
-  copyStorageObject,
-  deleteStorageObjects,
-} from "../../lib/storage/get-storage.js";
+import { AVATARS_BUCKET, copyStorageObject } from "../../lib/storage/get-storage.js";
 import { isUniqueViolation } from "../_shared/prisma-helpers.js";
 
 type ConflictResolutions = Partial<Record<MergeConflictField, MergeConflictChoice>>;
@@ -337,36 +336,43 @@ export async function mergeContactRelationships(
   }
 }
 
-export async function mergeContactAvatar(
+/**
+ * Copy the right contact's photo over the left one when the user chose it. Call it before the
+ * first database write of the merge, so a storage failure leaves both contacts as they were.
+ */
+export async function copyMergedAvatarFile(input: {
+  conflictResolutions: ConflictResolutions;
+  leftPersonId: string;
+  rightPersonId: string;
+  userId: string;
+}): Promise<void> {
+  const { conflictResolutions, leftPersonId, rightPersonId, userId } = input;
+  if (resolveConflictChoice(conflictResolutions, "avatar") !== "right") {
+    return;
+  }
+
+  await copyStorageObject(
+    AVATARS_BUCKET,
+    getContactAvatarStoragePath(userId, rightPersonId),
+    getContactAvatarStoragePath(userId, leftPersonId),
+    "image/jpeg",
+  );
+}
+
+/** Set the avatar flag of the surviving contact from the contact whose photo was chosen. */
+export async function mergeContactAvatarFlag(
   db: PrismaClient,
   input: {
     conflictResolutions: ConflictResolutions;
     leftHasAvatar: boolean;
     leftPersonId: string;
     rightHasAvatar: boolean;
-    rightPersonId: string;
     userId: string;
   },
 ): Promise<void> {
-  const {
-    conflictResolutions,
-    leftHasAvatar,
-    leftPersonId,
-    rightHasAvatar,
-    rightPersonId,
-    userId,
-  } = input;
-  const rightAvatarPath = `${userId}/${rightPersonId}.jpg`;
-  const leftAvatarPath = `${userId}/${leftPersonId}.jpg`;
-
-  if (resolveConflictChoice(conflictResolutions, "avatar") === "right") {
-    await copyStorageObject(AVATARS_BUCKET, rightAvatarPath, leftAvatarPath, "image/jpeg");
-  }
-
-  await deleteStorageObjects(AVATARS_BUCKET, [rightAvatarPath]);
-
-  const avatarChoice = resolveConflictChoice(conflictResolutions, "avatar");
-  const survivorHasAvatar = avatarChoice === "right" ? rightHasAvatar : leftHasAvatar;
+  const { conflictResolutions, leftHasAvatar, leftPersonId, rightHasAvatar, userId } = input;
+  const choice = resolveConflictChoice(conflictResolutions, "avatar");
+  const survivorHasAvatar = choice === "right" ? rightHasAvatar : leftHasAvatar;
 
   await setContactHasAvatar(db, userId, leftPersonId, survivorHasAvatar);
 }

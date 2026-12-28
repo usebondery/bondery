@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@bondery/db";
-import { deleteStorageObjects, LINKEDIN_LOGOS_BUCKET } from "../storage/get-storage.js";
+import type { FastifyBaseLogger } from "fastify";
+import { discardStorageObjects, LINKEDIN_LOGOS_BUCKET } from "../storage/get-storage.js";
 
 async function linkedinIdsForPeople(
   db: PrismaClient,
@@ -70,13 +71,14 @@ export async function collectLinkedInLogoIds(
   return Array.from(ids);
 }
 
-export async function removeOrphanedLinkedInLogos(
+/** The candidates that no work or education entry of the user references any more. */
+export async function findUnreferencedLinkedInLogoIds(
   db: PrismaClient,
   userId: string,
   candidateIds: string[],
-): Promise<void> {
+): Promise<string[]> {
   if (candidateIds.length === 0) {
-    return;
+    return [];
   }
 
   const [workRows, eduRows] = await Promise.all([
@@ -102,11 +104,18 @@ export async function removeOrphanedLinkedInLogos(
     }
   }
 
-  const orphaned = candidateIds.filter((id) => !stillReferenced.has(id));
-  if (orphaned.length === 0) {
-    return;
-  }
+  return candidateIds.filter((id) => !stillReferenced.has(id));
+}
 
-  const paths = orphaned.map((id) => `${userId}/${id}.jpg`);
-  await deleteStorageObjects(LINKEDIN_LOGOS_BUCKET, paths);
+/** Delete logo files after the commit that removed their last reference. Never throws. */
+export async function discardLinkedInLogoFiles(
+  userId: string,
+  linkedInIds: string[],
+  log?: FastifyBaseLogger,
+): Promise<void> {
+  await discardStorageObjects(
+    LINKEDIN_LOGOS_BUCKET,
+    linkedInIds.map((id) => `${userId}/${id}.jpg`),
+    log,
+  );
 }

@@ -1,5 +1,5 @@
 import {
-  deleteContactAvatarFile,
+  discardContactAvatarFiles,
   setContactHasAvatarSynced,
   uploadContactAvatarFile,
 } from "../../lib/contacts/avatar-storage.js";
@@ -88,8 +88,8 @@ export async function deleteContactPhoto(
 ): Promise<{ data: { success: true }; txid: string; serverSequence: number }> {
   await assertContactExists(ctx, contactId);
 
-  await deleteContactAvatarFile(ctx.user.id, contactId);
   const { serverSequence, txid } = await setAvatarFlagAndEmit(ctx, contactId, false);
+  await discardContactAvatarFiles(ctx.user.id, [contactId], ctx.log);
 
   return { data: { success: true }, serverSequence, txid };
 }

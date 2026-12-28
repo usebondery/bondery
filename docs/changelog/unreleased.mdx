@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 ---
 
 ## [Unreleased]
@@ -25,6 +25,13 @@ last_updated: 2026-12-27
 ### 🔄 Changed
 
 - Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
+
+### 🐛 Fixed
+
+- Contacts: deleting a contact works when file storage is down, and phones get the delete. Before, the contact was gone, but the user saw an error and the mobile app kept showing the contact.
+- Contacts: a merge that cannot copy the chosen photo changes nothing. Before, it could leave two half-merged contacts. A failed photo upload keeps the old photo.
+- Account: deleting an account works when file storage is down.
+- Self-hosting: a nightly job removes stored photos and company logos that no contact uses, including files that earlier failed deletes left behind. If you restore a backup, restore the database and the storage from the same time before you start the API.
 
 ### 🤖 CI
 

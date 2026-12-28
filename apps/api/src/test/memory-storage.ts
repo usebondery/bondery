@@ -1,4 +1,8 @@
-import type { StorageAdapter, StoragePutOptions } from "../lib/storage/adapter.js";
+import type {
+  StorageAdapter,
+  StorageObjectInfo,
+  StoragePutOptions,
+} from "../lib/storage/adapter.js";
 
 const LEADING_SLASHES_PATTERN = /^\/+/u;
 
@@ -9,8 +13,17 @@ function storageKey(bucket: string, key: string): string {
 export function createMemoryStorage(options?: {
   get?: StorageAdapter["get"];
   listKeys?: StorageAdapter["listKeys"];
-}): StorageAdapter & { objects: Map<string, Buffer> } {
+}): StorageAdapter & { modifiedAt: Map<string, Date>; objects: Map<string, Buffer> } {
   const objects = new Map<string, Buffer>();
+  const modifiedAt = new Map<string, Date>();
+
+  function keysUnder(bucket: string, prefix: string): string[] {
+    const normalized = prefix.replace(/^\/+|\/+$/gu, "");
+    const listPrefix = normalized ? `${bucket}/${normalized}/` : `${bucket}/`;
+    return [...objects.keys()]
+      .filter((key) => key.startsWith(listPrefix))
+      .map((key) => key.slice(bucket.length + 1));
+  }
 
   return {
     async delete(bucket, key) {
@@ -29,20 +42,20 @@ export function createMemoryStorage(options?: {
       if (options?.listKeys) {
         return options.listKeys(bucket, prefix);
       }
-      const normalized = prefix.replace(/^\/+|\/+$/gu, "");
-      const listPrefix = normalized ? `${bucket}/${normalized}/` : `${bucket}/`;
-      const keys: string[] = [];
-      for (const objectKey of objects.keys()) {
-        if (!objectKey.startsWith(listPrefix)) {
-          continue;
-        }
-        keys.push(objectKey.slice(bucket.length + 1));
-      }
-      return keys;
+      return keysUnder(bucket, prefix);
     },
+    async *listPages(bucket, prefix = "") {
+      const page: StorageObjectInfo[] = [];
+      for (const key of keysUnder(bucket, prefix)) {
+        page.push({ key, lastModified: modifiedAt.get(storageKey(bucket, key)) ?? new Date() });
+      }
+      yield page;
+    },
+    modifiedAt,
     objects,
     async put(bucket, key, data, _opts?: StoragePutOptions) {
       objects.set(storageKey(bucket, key), data);
+      modifiedAt.set(storageKey(bucket, key), new Date());
     },
   };
 }

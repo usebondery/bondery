@@ -4,7 +4,8 @@
 
 import type { PrismaClient } from "@bondery/db";
 import { isValidUuid } from "@bondery/helpers/ids";
-import { AVATARS_BUCKET, deleteStorageObjects, getStorage } from "../storage/get-storage.js";
+import type { FastifyBaseLogger } from "fastify";
+import { AVATARS_BUCKET, discardStorageObjects, getStorage } from "../storage/get-storage.js";
 import { AVATAR_IMAGE_MAX_EDGE, normalizeImageToJpeg } from "../storage/normalize-image.js";
 import {
   type SyncedWrite,
@@ -84,10 +85,8 @@ export async function storeNormalizedAvatarFile(
   normalizedJpeg: Buffer,
 ): Promise<void> {
   const fileName = getContactAvatarStoragePath(userId, contactId);
-  const storage = getStorage();
-
-  await storage.delete(AVATARS_BUCKET, fileName);
-  await storage.put(AVATARS_BUCKET, fileName, normalizedJpeg, { contentType: "image/jpeg" });
+  // A put replaces the old file in one step. A delete first would lose it if the put failed.
+  await getStorage().put(AVATARS_BUCKET, fileName, normalizedJpeg, { contentType: "image/jpeg" });
 }
 
 export async function areContactAvatarFilesIdentical(
@@ -106,11 +105,6 @@ export async function areContactAvatarFilesIdentical(
   return left.equals(right);
 }
 
-export async function deleteContactAvatarFile(userId: string, contactId: string): Promise<void> {
-  const fileName = getContactAvatarStoragePath(userId, contactId);
-  await getStorage().delete(AVATARS_BUCKET, fileName);
-}
-
 /**
  * Store the avatar file, then set `has_avatar` and write the sync log in one transaction.
  * The upload runs first and outside the transaction, so storage latency never holds a lock.
@@ -125,20 +119,29 @@ export async function uploadContactAvatarAndSetFlag(
   await withSyncedWrite(ctx, (sw) => setContactHasAvatarSynced(sw, contactId, true));
 }
 
-/** Delete the avatar file, then clear `has_avatar` and write the sync log in one transaction. */
+/**
+ * Clear `has_avatar` and write the sync log in one transaction, then delete the file.
+ *
+ * Call it outside a transaction. It waits for the file delete, so a new photo that the user
+ * uploads next cannot be removed by a late delete of the old one.
+ */
 export async function deleteContactAvatarAndClearFlag(
-  ctx: SyncedWriteContext,
+  ctx: SyncedWriteContext & { log?: FastifyBaseLogger },
   contactId: string,
 ): Promise<void> {
-  await deleteContactAvatarFile(ctx.user.id, contactId);
   await withSyncedWrite(ctx, (sw) => setContactHasAvatarSynced(sw, contactId, false));
+  await discardContactAvatarFiles(ctx.user.id, [contactId], ctx.log);
 }
 
-/** Remove avatar files for multiple contacts without touching DB flags. */
-export async function deleteContactAvatarFiles(
+/**
+ * Delete avatar files that the database no longer uses: the contact is gone or its
+ * `has_avatar` flag is false. Call it after that commit. Never throws.
+ */
+export async function discardContactAvatarFiles(
   userId: string,
   contactIds: string[],
+  log?: FastifyBaseLogger,
 ): Promise<void> {
   const keys = contactIds.map((contactId) => getContactAvatarStoragePath(userId, contactId));
-  await deleteStorageObjects(AVATARS_BUCKET, keys);
+  await discardStorageObjects(AVATARS_BUCKET, keys, log);
 }

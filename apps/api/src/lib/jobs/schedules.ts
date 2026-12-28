@@ -1,6 +1,7 @@
 import type { FastifyBaseLogger } from "fastify";
 import { runCarddavFirstBuild } from "../carddav/first-build.js";
 import { runCarddavNightly } from "../carddav/nightly.js";
+import { runOrphanedFileSweep } from "../storage/orphan-sweep.js";
 import { getBoss } from "./boss.js";
 import {
   CARDDAV_FIRST_BUILD_QUEUE,
@@ -23,6 +24,7 @@ import {
 const ENRICH_CLEANUP_QUEUE = "enrich-queue-cleanup";
 const IDEMPOTENCY_CLEANUP_QUEUE = "idempotency-key-cleanup";
 const REVIEWER_ACCESS_SWEEP_QUEUE = "reviewer-access-sweep";
+const ORPHANED_FILE_SWEEP_QUEUE = "orphaned-file-sweep";
 const TLS_CERTIFICATE_QUEUE = "tls-certificate-check";
 
 const JOB_QUEUES = [
@@ -30,6 +32,7 @@ const JOB_QUEUES = [
   ENRICH_CLEANUP_QUEUE,
   IDEMPOTENCY_CLEANUP_QUEUE,
   REVIEWER_ACCESS_SWEEP_QUEUE,
+  ORPHANED_FILE_SWEEP_QUEUE,
   TLS_CERTIFICATE_QUEUE,
 ] as const;
 
@@ -79,6 +82,10 @@ export async function registerJobWorkers(
     await runReviewerAccessSweep(log);
   });
 
+  await boss.work(ORPHANED_FILE_SWEEP_QUEUE, async () => {
+    await runOrphanedFileSweep(log);
+  });
+
   await boss.work(TLS_CERTIFICATE_QUEUE, async () => {
     await runTlsCertificateCheck(log);
   });
@@ -116,6 +123,9 @@ export async function registerJobSchedules(
 
   // Daily Postgres and object storage certificate expiry check at 03:30 UTC
   await boss.schedule(TLS_CERTIFICATE_QUEUE, "30 3 * * *", {}, { tz: "UTC" });
+
+  // Nightly removal of stored files that no contact uses, at 04:20 UTC
+  await boss.schedule(ORPHANED_FILE_SWEEP_QUEUE, "20 4 * * *", {}, { tz: "UTC" });
 
   if (options.isCarddavEnabled) {
     await boss.schedule(
