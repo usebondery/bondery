@@ -2,11 +2,9 @@
   "AddAction": "Hinzufügen",
   "AddHint": "Um eine Beziehung hinzuzufügen, fülle alle Felder aus",
   "CreateError": "Beziehung konnte nicht hinzugefügt werden",
-  "CreateSuccess": "Beziehung erfolgreich hinzugefügt",
   "DeleteError": "Beziehung konnte nicht entfernt werden",
-  "DeleteSuccess": "Beziehung erfolgreich entfernt",
   "Empty": "Noch keine Beziehungen.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Die Beziehung konnte nicht gespeichert werden",
   "IsLabel": "ist",
   "IsText": "->ist",
   "LoadingMoreLabel": "Weitere werden geladen…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Suche läuft…",
   "SearchPlaceholder": "Personen suchen…",
   "ShowOnGraph": "Im Graphen anzeigen",
-  "SuccessTitle": "Erfolg",
   "Title": "Beziehungen",
   "Types": {
     "child": "Kind",
@@ -38,6 +35,5 @@
     "sibling": "Geschwister",
     "spouse": "Ehepartner/in"
   },
-  "UpdateError": "Beziehung konnte nicht aktualisiert werden",
-  "UpdateSuccess": "Beziehung erfolgreich aktualisiert"
+  "UpdateError": "Beziehung konnte nicht aktualisiert werden"
 }

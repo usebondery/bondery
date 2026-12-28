@@ -2,7 +2,6 @@
   "Description": "Visa och hantera kontaktens detaljer.",
   "DetailsPageTitle": "Persondetaljer",
   "FirstNameRequired": "Förnamn krävs",
-  "LanguageUpdated": "Språk uppdaterat",
   "LanguageUpdateFailed": "Kunde inte uppdatera språk",
   "lessThanMinuteAgo": "för mindre än en minut sedan",
   "MyselfPageDescription": "Ditt kontaktkort. Uppgifterna delas när du skickar eller delar din kontakt.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Välj en person för att visa detaljer.",
   "ProfileNotFound": "Profil hittades inte",
   "ProfileNotFoundDescription": "Din profilkontakt kunde inte hittas.",
-  "TimezoneUpdated": "Tidszon uppdaterad",
   "TimezoneUpdateFailed": "Kunde inte uppdatera tidszon",
   "Title": "Kontaktdetaljer",
   "ValidationErrorTitle": "Valideringsfel"

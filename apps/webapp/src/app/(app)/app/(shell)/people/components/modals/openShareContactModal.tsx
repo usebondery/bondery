@@ -185,8 +185,8 @@ function ShareContactModalContent({ contact, modalId }: { contact: Contact; moda
 
       notifications.show(
         successNotificationTemplate({
-          description: tShare("SuccessDescription"),
-          title: tShare("SuccessTitle"),
+          reason: "invisible",
+          title: tShare("SharedTitle"),
         }),
       );
       closeModal();
@@ -194,7 +194,7 @@ function ShareContactModalContent({ contact, modalId }: { contact: Contact; moda
       notifications.show(
         errorNotificationTemplate({
           description: tShare("ErrorDescription"),
-          title: tShare("ErrorTitle"),
+          title: tShare("CouldNotShare"),
         }),
       );
     } finally {

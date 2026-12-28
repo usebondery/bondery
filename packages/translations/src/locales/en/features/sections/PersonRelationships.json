@@ -2,11 +2,9 @@
   "AddAction": "Add",
   "AddHint": "To add relationship fillout all fields",
   "CreateError": "Failed to add relationship",
-  "CreateSuccess": "Relationship added successfully",
   "DeleteError": "Failed to remove relationship",
-  "DeleteSuccess": "Relationship removed successfully",
   "Empty": "No relationships yet.",
-  "ErrorTitle": "Error",
+  "ErrorTitle": "Couldn't save the relationship",
   "IsLabel": "is",
   "IsText": "->is",
   "LoadingMoreLabel": "Loading more…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Searching…",
   "SearchPlaceholder": "Search people…",
   "ShowOnGraph": "Show on graph",
-  "SuccessTitle": "Success",
   "Title": "Relationships",
   "Types": {
     "child": "Child",
@@ -38,6 +35,5 @@
     "sibling": "Sibling",
     "spouse": "Spouse"
   },
-  "UpdateError": "Failed to update relationship",
-  "UpdateSuccess": "Relationship updated successfully"
+  "UpdateError": "Failed to update relationship"
 }

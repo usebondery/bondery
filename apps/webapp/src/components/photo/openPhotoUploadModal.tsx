@@ -6,7 +6,6 @@ import {
   errorNotificationTemplate,
   loadingNotificationTemplate,
   ModalTitle,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -93,13 +92,6 @@ function PhotoUploadFlowBody({ modalId, uploadFile, variant }: PhotoUploadFlowBo
       await uploadFile(file);
 
       notifications.hide(loadingNotification);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("PhotoUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
 
       closeModal();
     } catch (error) {

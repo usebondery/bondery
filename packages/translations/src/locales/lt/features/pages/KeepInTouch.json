@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nepavyko pažymėti kaip atlikta",
+  "CouldNotUpdateFrequency": "Nepavyko atnaujinti dažnio",
   "DateTooltipFuture": "Kad palaikytum ryšį {frequency}, susisiek iki {date}",
   "Description": "Asmenys, su kuriais nori reguliariai bendrauti. Seniausiai nebendrauti pirmi.",
   "DueDateLabel": "Terminas: {date}",
@@ -13,7 +15,6 @@
   "FrequencyBiweekly": "Kas dvi savaites",
   "FrequencyNone": "Nelaikyk ryšio",
   "FrequencyQuarterly": "Kas ketvirtį",
-  "FrequencyUpdated": "Dažnis atnaujintas",
   "FrequencyUpdateFailed": "Nepavyko atnaujinti dažnio",
   "FrequencyWeekly": "Kas savaitę",
   "FrequencyYearly": "Kasmet",
@@ -27,7 +28,6 @@
   "MarkAsDoneFor": "Pažymėti atlikta – {name}",
   "MarkComplete": "Atlikta",
   "MarkCompleteFailed": "Nepavyko pažymėti atlikta",
-  "MarkCompleteSuccess": "Pažymėta atlikta — paskutinė sąveika nustatyta šiandienai",
   "NextDue": "Kitas terminas",
   "OverdueBy": "{days} dienų vėluojama",
   "OverdueBy_few": "{days} dienos vėluojama",

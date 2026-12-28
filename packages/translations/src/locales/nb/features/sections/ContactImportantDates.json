@@ -7,13 +7,12 @@
   "DeleteAction": "Slett",
   "DraftIncompleteError": "For å legge til en ny dato, fyll inn all informasjon.",
   "Empty": "Ingen viktige datoer ennå.",
-  "ErrorTitle": "Feil",
+  "ErrorTitle": "Kunne ikke lagre datoene",
   "NotePlaceholder": "Valgfritt notat",
   "NotifyDayBefore": "Varsle {count} dag før",
   "NotifyDaysBefore": "Varsle {count} dager før",
   "NotifyMe": "Varsle meg",
   "NotifyNone": "Ikke varsle",
-  "SuccessTitle": "Vellykket",
   "Title": "Viktige datoer",
   "TypeDisabledBirthdateHint": "{firstName} har allerede fødselsdato",
   "TypeDisabledHint": "{firstName} har allerede fødselsdato eller navnedag",
@@ -27,6 +26,5 @@
     "other": "Annet"
   },
   "UniqueTypeError": "Du kan bare legge til én {type}.",
-  "UpdateError": "Kunne ikke oppdatere viktige datoer",
-  "UpdateSuccess": "Viktige datoer oppdatert"
+  "UpdateError": "Kunne ikke oppdatere viktige datoer"
 }

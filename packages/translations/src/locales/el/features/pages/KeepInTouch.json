@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Δεν μπόρεσα να το επισημάνω ως ολοκληρωμένο",
+  "CouldNotUpdateFrequency": "Δεν ήταν δυνατή η ενημέρωση της συχνότητας",
   "DateTooltipFuture": "Για να μένεις σε επαφή {frequency}, αλληλεπίδρασε έως τις {date}",
   "Description": "Άτομα με τα οποία θέλεις να έχεις τακτική επαφή. Πρώτες εμφανίζονται οι επαφές με τη μεγαλύτερη καθυστέρηση.",
   "DueDateLabel": "Προθεσμία: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Κάθε δύο εβδομάδες",
   "FrequencyNone": "Χωρίς τακτική επαφή",
   "FrequencyQuarterly": "Κάθε τρεις μήνες",
-  "FrequencyUpdated": "Η συχνότητα ενημερώθηκε",
   "FrequencyUpdateFailed": "Δεν ενημερώθηκε η συχνότητα",
   "FrequencyWeekly": "Κάθε εβδομάδα",
   "FrequencyYearly": "Κάθε χρόνο",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Σήμανση ως ολοκληρωμένο – {name}",
   "MarkComplete": "Έγινε",
   "MarkCompleteFailed": "Δεν έγινε η σήμανση ως ολοκληρωμένο",
-  "MarkCompleteSuccess": "Σημάνθηκε ως ολοκληρωμένο — η τελευταία αλληλεπίδραση ορίστηκε για σήμερα",
   "NextDue": "Επόμενη προθεσμία",
   "OverdueBy": "{days} ημέρες καθυστέρηση",
   "OverdueBy_one": "{days} ημέρα καθυστέρηση",

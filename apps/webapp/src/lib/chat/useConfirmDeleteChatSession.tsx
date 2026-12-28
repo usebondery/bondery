@@ -2,11 +2,7 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import {
-  errorNotificationTemplate,
-  ModalTitle,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import { Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconTrash } from "@tabler/icons-react";
@@ -35,12 +31,6 @@ export function useConfirmDeleteChatSession() {
       onConfirm: async () => {
         try {
           await deleteSessionMutation.mutateAsync(sessionId);
-          notifications.show(
-            successNotificationTemplate({
-              description: "",
-              title: t("deleteSessionSuccess"),
-            }),
-          );
           if (pathname === `${WEBAPP_ROUTES.CHAT}/${sessionId}`) {
             router.push(routeAssert(WEBAPP_ROUTES.CHAT));
             triggerChatReset();
@@ -49,7 +39,7 @@ export function useConfirmDeleteChatSession() {
           notifications.show(
             errorNotificationTemplate({
               description: getUserFacingError(error, tCommon),
-              title: t("deleteSessionError"),
+              title: t("couldNotDeleteSession"),
             }),
           );
         }

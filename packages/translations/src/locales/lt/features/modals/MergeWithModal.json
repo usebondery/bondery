@@ -6,8 +6,9 @@
   "Cancel": "Atšaukti",
   "ConflictHint": "Radome nesuderinamų duomenų. Pasirink, kurią reikšmę palikti kiekvienam laukui.",
   "Continue": "Tęsti",
+  "CouldNotMerge": "Nepavyko sujungti tų žmonių",
   "DifferentPeopleError": "Pasirink du skirtingus žmones.",
-  "ErrorTitle": "Klaida",
+  "ErrorTitle": "Nepavyko pradėti sujungimo",
   "Fields": {
     "avatar": "Avataras",
     "connections": "Ryšiai",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Bandyti dar kartą",
   "Merge": "Sujungti",
   "MergeFailed": "Nepavyko sujungti kontaktų.",
-  "MergeSuccess": "Kontaktai sėkmingai sujungti",
+  "MergeSuccess": "Sujungti kontaktai",
   "MergeWithLabel": "sujungti su",
   "MergingDescription": "Palauk, kol sujungsime pasirinktus kontaktus",
   "MergingTitle": "Sujungiami kontaktai…",
@@ -60,6 +61,5 @@
     "Pick": "Pasirinkti žmones",
     "Process": "Apdorojama",
     "Resolve": "Spręsti konfliktus"
-  },
-  "SuccessTitle": "Pavyko"
+  }
 }

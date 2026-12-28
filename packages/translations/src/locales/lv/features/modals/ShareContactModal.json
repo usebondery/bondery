@@ -3,8 +3,9 @@
   "AvatarDescription": "{name} iemiesojums",
   "AvatarRequiredTooltip": "Iemiesojums padara kontaktu adresātam personiskāku un neaizmirstamāku.",
   "CancelButton": "Atcelt",
+  "CouldNotShare": "Nevarēju dalīties ar šo personu",
   "ErrorDescription": "Neizdevās kopīgot kontaktu. Mēģini vēlreiz.",
-  "ErrorTitle": "Kļūda",
+  "ErrorTitle": "Nevarēju dalīties ar šo personu",
   "Fields": {
     "addresses": "Adreses",
     "avatar": "Iemiesojums",
@@ -39,10 +40,11 @@
   "SendCopyCheckbox": "Nosūtīt man kopiju",
   "SendCopyTooltip": "Tu vienmēr saņemsi kopiju savai uzskaitei.",
   "SendingButton": "Notiek sūtīšana…",
+  "SharedTitle": "Persona dalījās",
   "SubmitButton": "Sūtīt",
   "SubmitButtonWithCount_one": "Nosūtīt {count} personai",
   "SubmitButtonWithCount_other": "Nosūtīt {count} personām",
   "SubmitButtonWithCount_zero": "Nosūtīt {count} personām",
-  "SuccessDescription": "Kontakts ir veiksmīgi kopīgota.",
+  "SuccessDescription": "Kopīgais kontakts",
   "SuccessTitle": "Kopīgots"
 }

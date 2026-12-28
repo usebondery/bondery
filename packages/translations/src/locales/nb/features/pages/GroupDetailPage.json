@@ -8,16 +8,17 @@
   "NoContactsFound": "Ingen kontakter er knyttet til denne gruppen ennå.",
   "NoContactsMatchSearch": "Ingen kontakter funnet.",
   "RemoveContact": {
+    "CouldNotRemove": "Kunne ikke fjerne den personen",
     "ErrorDescription": "Kunne ikke fjerne kontakten fra gruppen. Prøv igjen.",
     "LoadingDescription": "Oppdaterer gruppemedlemmer …",
     "LoadingTitle": "Fjerner kontakt",
     "SuccessDescription": "Kontakt fjernet fra gruppen"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Klarte ikke å fjerne disse personene",
     "ErrorDescription": "Kunne ikke fjerne kontaktene fra gruppen. Prøv igjen.",
     "LoadingDescription": "Oppdaterer gruppemedlemmer …",
-    "LoadingTitle": "Fjerner kontakter",
-    "SuccessDescription": "{count} kontakt(er) fjernet fra gruppen"
+    "LoadingTitle": "Fjerner kontakter"
   },
   "RemoveFromGroup": "Fjern fra gruppe",
   "Subtitle": "Kontakter tilordnet denne gruppen.",

@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Kontakt",
+  "CouldNotSaveField": "Seda välja ei õnnestunud salvestada",
   "FieldUpdated": "{label} uuendatud",
   "FirstNamePlaceholder": "Eesnimi",
   "FirstNameSuccessLabel": "Eesnimi",

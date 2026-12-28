@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Επαφή",
+  "CouldNotSaveField": "Δεν ήταν δυνατή η αποθήκευση αυτού του πεδίου",
   "FieldUpdated": "Ενημερώθηκε: {label}",
   "FirstNamePlaceholder": "Όνομα",
   "FirstNameSuccessLabel": "Όνομα",

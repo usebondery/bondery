@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  errorNotificationTemplate,
-  loadingNotificationTemplate,
-  ModalTitle,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import { Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -61,33 +56,17 @@ function DeleteContactModalBody({
       message={<Text size="sm">{t("Message", { name: contactName })}</Text>}
       modalId={modalId}
       onConfirm={async () => {
-        const loadingNotification = notifications.show({
-          ...loadingNotificationTemplate({
-            description: t("LoadingDescription"),
-            title: t("LoadingTitle"),
-          }),
-        });
-
         try {
           await deleteContactsMutation.mutateAsync([contactId]);
 
           captureEvent("contacts:contact_delete");
 
-          notifications.hide(loadingNotification);
-          notifications.show(
-            successNotificationTemplate({
-              description: t("SuccessDescription"),
-              title: tCommon("feedback.successTitle"),
-            }),
-          );
-
           await onDeleted?.();
         } catch {
-          notifications.hide(loadingNotification);
           notifications.show(
             errorNotificationTemplate({
-              description: t("ErrorDescription"),
-              title: tCommon("feedback.errorTitle"),
+              description: tCommon("feedback.tryAgain"),
+              title: t("CouldNotDelete", { name: contactName }),
             }),
           );
         }

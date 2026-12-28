@@ -6,8 +6,9 @@
   "Cancel": "Avbryt",
   "ConflictHint": "Vi hittade motsägande uppgifter. Välj vilket värde du vill behålla för varje fält.",
   "Continue": "Fortsätt",
+  "CouldNotMerge": "Det gick inte att slå samman dessa personer",
   "DifferentPeopleError": "Välj två olika personer.",
-  "ErrorTitle": "Fel",
+  "ErrorTitle": "Det gick inte att starta sammanslagningen",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Kopplingar",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Försök igen",
   "Merge": "Slå ihop",
   "MergeFailed": "Kunde inte slå ihop kontakterna.",
-  "MergeSuccess": "Kontakter sammanslagna",
+  "MergeSuccess": "Sammanfogade kontakter",
   "MergeWithLabel": "slå ihop med",
   "MergingDescription": "Vänta medan vi slår ihop valda kontakter",
   "MergingTitle": "Slår ihop kontakter…",
@@ -60,6 +61,5 @@
     "Pick": "Välj personer",
     "Process": "Bearbetar",
     "Resolve": "Lös konflikter"
-  },
-  "SuccessTitle": "Klart"
+  }
 }

@@ -6,8 +6,9 @@
   "Cancel": "Peruuta",
   "ConflictHint": "Löysimme ristiriitaisia tietoja. Valitse jokaiselle kentälle säilytettävä arvo.",
   "Continue": "Jatka",
+  "CouldNotMerge": "Näitä henkilöitä ei voitu yhdistää",
   "DifferentPeopleError": "Valitse kaksi eri henkilöä.",
-  "ErrorTitle": "Virhe",
+  "ErrorTitle": "Yhdistämistä ei voitu aloittaa",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Yhteydet",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Yritä uudelleen",
   "Merge": "Yhdistä",
   "MergeFailed": "Yhteystietoja ei voitu yhdistää.",
-  "MergeSuccess": "Yhteystiedot yhdistettiin",
+  "MergeSuccess": "Yhdistetyt yhteystiedot",
   "MergeWithLabel": "yhdistä",
   "MergingDescription": "Odota, kun yhdistämme valitut yhteystiedot",
   "MergingTitle": "Yhdistetään yhteystietoja…",
@@ -60,6 +61,5 @@
     "Pick": "Valitse henkilöt",
     "Process": "Käsittely",
     "Resolve": "Ratkaise ristiriidat"
-  },
-  "SuccessTitle": "Onnistui"
+  }
 }

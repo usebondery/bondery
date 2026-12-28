@@ -138,7 +138,7 @@ function PasskeyRow({
       notifications.show(
         errorNotificationTemplate({
           description: getAuthUserFacingError(error, tCommon),
-          title: tCommon("feedback.errorTitle"),
+          title: t("Passkeys.CouldNotRename"),
         }),
       );
     } finally {
@@ -168,7 +168,7 @@ function PasskeyRow({
           notifications.show(
             errorNotificationTemplate({
               description: getAuthUserFacingError(error, tCommon),
-              title: tCommon("feedback.errorTitle"),
+              title: t("Passkeys.CouldNotDelete"),
             }),
           );
           return;

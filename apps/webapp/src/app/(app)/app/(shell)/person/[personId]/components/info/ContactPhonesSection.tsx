@@ -257,8 +257,8 @@ export function ContactPhonesSection({
                     );
                     notifications.show(
                       successNotificationTemplate({
-                        description: text.phoneCopiedMessage,
-                        title: text.copySuccessTitle,
+                        reason: "invisible",
+                        title: text.phoneCopiedMessage,
                       }),
                     );
                   }}

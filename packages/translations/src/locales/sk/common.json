@@ -27,7 +27,10 @@
     "search": "Vyhľadávanie…",
     "select": "Vybrať",
     "viewContacts": "Zobraziť kontakty",
-    "viewMergedContact": "Zobraziť zlúčený kontakt"
+    "viewGroup": "Zobraziť skupinu",
+    "viewInteraction": "Zobraziť interakciu",
+    "viewMergedContact": "Zobraziť zlúčený kontakt",
+    "viewPerson": "Zobraziť osobu"
   },
   "app": {
     "description": "Open-source osobný CRM pre budovanie lepších väzieb."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Pridávanie…",
     "closeToast": "Zavrieť upozornenie",
+    "couldNotSave": "Nepodarilo sa uložiť",
     "creating": "Vytváranie…",
     "deleting": "Mazanie…",
     "duplicating": "Duplikovanie…",
@@ -253,7 +257,7 @@
     "savedTitle": "Uložené",
     "saving": "Ukladanie…",
     "sending": "Odosielanie…",
-    "successTitle": "Úspech",
+    "tryAgain": "Skúste to znova",
     "unknownError": "Neznáma chyba"
   }
 }

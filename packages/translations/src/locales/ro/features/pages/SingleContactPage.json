@@ -2,7 +2,6 @@
   "Description": "Vezi și gestionează detaliile contactului.",
   "DetailsPageTitle": "Detaliile persoanei",
   "FirstNameRequired": "Prenumele este obligatoriu",
-  "LanguageUpdated": "Limba a fost actualizată",
   "LanguageUpdateFailed": "Nu s-a putut actualiza limba",
   "lessThanMinuteAgo": "acum mai puțin de un minut",
   "MyselfPageDescription": "Fișa ta de profil. Aceste informații se partajează când trimiți sau partajezi contactul tău.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Selectează o persoană ca să vezi detaliile.",
   "ProfileNotFound": "Profil negăsit",
   "ProfileNotFoundDescription": "Contactul tău de profil nu a fost găsit.",
-  "TimezoneUpdated": "Fusul orar a fost actualizat",
   "TimezoneUpdateFailed": "Nu s-a putut actualiza fusul orar",
   "Title": "Detalii contact",
   "ValidationErrorTitle": "Eroare de validare"

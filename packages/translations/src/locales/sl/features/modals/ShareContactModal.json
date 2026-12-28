@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatar osebe {name}",
   "AvatarRequiredTooltip": "Avatar prejemniku pomaga, da si stik lažje zapomni.",
   "CancelButton": "Prekliči",
+  "CouldNotShare": "Tej osebi ni bilo mogoče deliti",
   "ErrorDescription": "Stika ni bilo mogoče deliti. Poskusi znova.",
-  "ErrorTitle": "Napaka",
+  "ErrorTitle": "Tej osebi ni bilo mogoče deliti",
   "Fields": {
     "addresses": "Naslovi",
     "avatar": "Avatar",
@@ -39,11 +40,12 @@
   "SendCopyCheckbox": "Pošlji mi kopijo",
   "SendCopyTooltip": "Vedno dobiš kopijo za svoje zapise.",
   "SendingButton": "Pošiljanje …",
+  "SharedTitle": "Oseba je delila",
   "SubmitButton": "Pošlji",
   "SubmitButtonWithCount_few": "Pošlji {count} prejemnikom",
   "SubmitButtonWithCount_one": "Pošlji {count} prejemniku",
   "SubmitButtonWithCount_other": "Pošlji {count} prejemnikom",
   "SubmitButtonWithCount_two": "Pošlji {count} prejemnikoma",
-  "SuccessDescription": "Stik je bil uspešno deljen.",
+  "SuccessDescription": "Skupni stik",
   "SuccessTitle": "Deljeno"
 }

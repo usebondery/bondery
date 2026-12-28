@@ -10,6 +10,7 @@
 @import "./rails.css";
 @import "./StoreBadgeButton/storeBadgeButton.css";
 @import "./ToolbarMenuButton/phoneIconButton.css";
+@import "./Notifications/NotificationMessage.css";
 
 :root {
   --transition-time: 200ms;

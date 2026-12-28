@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nie dało się oznaczyć jako wykonane",
+  "CouldNotUpdateFrequency": "Nie udało się zaktualizować częstotliwości",
   "DateTooltipFuture": "Aby utrzymać kontakt {frequency}, nawiąż interakcję do {date}",
   "Description": "Osoby, z którymi chcesz regularnie pozostawać w kontakcie. Najbardziej zaległe kontakty są na górze.",
   "DueDateLabel": "Termin: {date}",
@@ -14,7 +16,6 @@
   "FrequencyBiweekly": "Co dwa tygodnie",
   "FrequencyNone": "Nie utrzymywać kontaktu",
   "FrequencyQuarterly": "Co kwartał",
-  "FrequencyUpdated": "Częstotliwość zaktualizowana",
   "FrequencyUpdateFailed": "Nie udało się zaktualizować częstotliwości",
   "FrequencyWeekly": "Co tydzień",
   "FrequencyYearly": "Co rok",
@@ -28,7 +29,6 @@
   "MarkAsDoneFor": "Oznaczyć jako zrobione – {name}",
   "MarkComplete": "Zrobione",
   "MarkCompleteFailed": "Nie udało się oznaczyć jako zrobione",
-  "MarkCompleteSuccess": "Oznaczono jako zrobione — ostatnia interakcja ustawiona na dziś",
   "NextDue": "Kolejny termin",
   "OverdueBy": "Zaległe o {days} dni",
   "OverdueBy_few": "Zaległe o {days} dni",

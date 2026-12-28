@@ -7,13 +7,12 @@
   "DeleteAction": "Eliminare",
   "DraftIncompleteError": "Per aggiungere una nuova data, compila tutte le informazioni.",
   "Empty": "Nessuna data importante.",
-  "ErrorTitle": "Errore",
+  "ErrorTitle": "Impossibile salvare le date",
   "NotePlaceholder": "Nota facoltativa",
   "NotifyDayBefore": "Avvisare {count} giorno prima",
   "NotifyDaysBefore": "Avvisare {count} giorni prima",
   "NotifyMe": "Avvisami",
   "NotifyNone": "Non avvisare",
-  "SuccessTitle": "Operazione riuscita",
   "Title": "Date importanti",
   "TypeDisabledBirthdateHint": "{firstName} ha già impostato la data di nascita",
   "TypeDisabledHint": "{firstName} ha già impostato la data di nascita o l'onomastico",
@@ -27,6 +26,5 @@
     "other": "Altro"
   },
   "UniqueTypeError": "Si può aggiungere solo un/a {type}.",
-  "UpdateError": "Impossibile aggiornare le date importanti",
-  "UpdateSuccess": "Date importanti aggiornate con successo"
+  "UpdateError": "Impossibile aggiornare le date importanti"
 }

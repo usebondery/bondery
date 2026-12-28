@@ -6,8 +6,9 @@
   "Cancel": "Avbryt",
   "ConflictHint": "Vi fandt motsägande uppgifter. Vælg vilket værdi du vil behålla for hver felt.",
   "Continue": "Fortsæt",
+  "CouldNotMerge": "Det var ikke muligt at sammenflette disse personer",
   "DifferentPeopleError": "Vælg to olika personer.",
-  "ErrorTitle": "Fel",
+  "ErrorTitle": "Kunne ikke starte sammenfletningen",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Kopplingar",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "FörSøg igen",
   "Merge": "Flet",
   "MergeFailed": "Kunde ikke flette kontakterna.",
-  "MergeSuccess": "Kontakter sammanslagna",
+  "MergeSuccess": "Kontakter slået sammen",
   "MergeWithLabel": "flette med",
   "MergingDescription": "Vent medan vi slår ihop valda kontakter",
   "MergingTitle": "Slår ihop kontakter…",
@@ -60,6 +61,5 @@
     "Pick": "Vælg personer",
     "Process": "Bearbetar",
     "Resolve": "Lös konflikter"
-  },
-  "SuccessTitle": "Færdigt"
+  }
 }

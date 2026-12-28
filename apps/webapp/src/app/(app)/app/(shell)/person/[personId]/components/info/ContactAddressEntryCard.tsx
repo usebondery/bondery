@@ -193,8 +193,8 @@ export function ContactAddressEntryCard({
                       detachPromise(navigator.clipboard.writeText(entry.value || ""));
                       notifications.show(
                         successNotificationTemplate({
-                          description: t("AddressCopiedMessage"),
-                          title: t("CopySuccessTitle"),
+                          reason: "invisible",
+                          title: t("AddressCopiedMessage"),
                         }),
                       );
                     }}

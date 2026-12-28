@@ -1,17 +1,13 @@
 "use client";
 
-import {
-  errorNotificationTemplate,
-  loadingNotificationTemplate,
-  ThemePicker as SharedThemePicker,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { getUserFacingError } from "@bondery/helpers/api";
+import { errorNotificationTemplate, ThemePicker as SharedThemePicker } from "@bondery/mantine-next";
 import type { ColorSchemePreference } from "@bondery/schemas";
 import { notifications } from "@mantine/notifications";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useUserSession } from "@/components/shell/UserSessionProvider";
-import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useUpdateSettingsMutation } from "@/lib/query/hooks/useSettings";
 
 interface ThemePickerProps {
@@ -21,6 +17,7 @@ interface ThemePickerProps {
 
 export function ThemePicker({ initialValue, label }: ThemePickerProps) {
   const t = useSettingsPageTranslations("Preferences");
+  const tCommon = useCommonTranslations();
   const [value, setValue] = useState<ColorSchemePreference>(initialValue);
   const { applyUserSession } = useUserSession();
   const updateSettings = useUpdateSettingsMutation();
@@ -34,32 +31,16 @@ export function ThemePicker({ initialValue, label }: ThemePickerProps) {
     setValue(nextValue);
     applyUserSession({ colorScheme: nextValue });
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("PleaseWait"),
-        title: t("UpdatingTheme"),
-      }),
-    });
-
     try {
       await updateSettings.mutateAsync({ colorScheme: nextValue });
-
-      notifications.hide(loadingNotification);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("ThemeUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       setValue(previousValue);
       applyUserSession({ colorScheme: previousValue });
 
-      notifications.hide(loadingNotification);
       notifications.show(
         errorNotificationTemplate({
-          description: t("ThemeUpdateError"),
-          title: t("UpdateError"),
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdateTheme"),
         }),
       );
     }

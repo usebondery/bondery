@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Yhteystieto",
+  "CouldNotSaveField": "Kyseistä kenttää ei voitu tallentaa",
   "FieldUpdated": "{label} päivitetty",
   "FirstNamePlaceholder": "Etunimi",
   "FirstNameSuccessLabel": "Etunimi",

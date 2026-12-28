@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Szukać po imieniu lub adresie…",
   "Back": "Wstecz",
+  "CouldNotFindLocation": "Nie udało się znaleźć Twojej lokalizacji",
   "Empty": "Brak kontaktów ze współrzędnymi. Dodaj adres lub lokalizację, aby zacząć.",
   "MyLocation": "Moja lokalizacja",
   "MyLocationDenied": "Dostęp do lokalizacji jest zablokowany. Zezwól na lokalizację dla tej witryny w ustawieniach przeglądarki, a następnie spróbuj ponownie.",

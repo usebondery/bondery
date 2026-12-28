@@ -4,10 +4,8 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import {
   EmojiPicker,
   errorNotificationTemplate,
-  loadingNotificationTemplate,
   ModalFooter,
   ModalTitle,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import { updateGroupSchema } from "@bondery/schemas";
 import { Box, ColorInput, DEFAULT_THEME, Group, Stack, TextInput } from "@mantine/core";
@@ -80,13 +78,6 @@ function EditGroupForm({
   const handleSubmit = async (values: typeof form.values) => {
     setIsSubmitting(true);
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("EditGroupModal.LoadingDescription"),
-        title: t("EditGroupModal.LoadingTitle"),
-      }),
-    });
-
     try {
       await updateGroupMutation.mutateAsync({
         color: values.color.trim(),
@@ -94,23 +85,12 @@ function EditGroupForm({
         label: values.label.trim(),
       });
 
-      notifications.hide(loadingNotification);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("EditGroupModal.SuccessDescription"),
-          title: t("EditGroupModal.SuccessTitle"),
-        }),
-      );
-
       closeModal();
     } catch (error) {
-      notifications.hide(loadingNotification);
-
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("EditGroupModal.ErrorTitle"),
+          title: t("EditGroupModal.CouldNotSave", { name: values.label.trim() }),
         }),
       );
     } finally {

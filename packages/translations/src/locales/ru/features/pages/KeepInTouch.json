@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Не удалось пометить как выполненное",
+  "CouldNotUpdateFrequency": "Не удалось обновить частоту",
   "DateTooltipFuture": "Чтобы оставаться на связи каждые {frequency}, взаимодействуйте до {date}",
   "Description": "Люди, с которыми вы хотите регулярно оставаться на связи. Сначала показываются самые просроченные.",
   "DueDateLabel": "Срок: {date}",
@@ -14,7 +16,6 @@
   "FrequencyBiweekly": "Раз в две недели",
   "FrequencyNone": "Не оставаться на связи",
   "FrequencyQuarterly": "Раз в квартал",
-  "FrequencyUpdated": "Частота обновлена",
   "FrequencyUpdateFailed": "Не удалось обновить частоту",
   "FrequencyWeekly": "Раз в неделю",
   "FrequencyYearly": "Раз в год",
@@ -28,7 +29,6 @@
   "MarkAsDoneFor": "Отметить выполненным — {name}",
   "MarkComplete": "Выполнено",
   "MarkCompleteFailed": "Не удалось отметить выполненным",
-  "MarkCompleteSuccess": "Отмечено выполненным — последнее взаимодействие установлено на сегодня",
   "NextDue": "Следующий срок",
   "OverdueBy": "Просрочено на {days} дн.",
   "OverdueBy_few": "Просрочено на {days} дня",

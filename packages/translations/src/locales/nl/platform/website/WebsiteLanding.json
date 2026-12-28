@@ -7,7 +7,7 @@
   },
   "Bento": {
     "Assistant": {
-      "Description": "Geef Claude of een andere MCP-klant je adresboek.",
+      "Description": "Geef Claude of een andere MCP-client je adresboek.",
       "Title": "Jouw netwerk, in jouw AI"
     },
     "KeepInTouch": {

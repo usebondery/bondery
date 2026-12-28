@@ -2,7 +2,6 @@
   "Description": "Ogled in upravljanje podrobnosti stika.",
   "DetailsPageTitle": "Podrobnosti osebe",
   "FirstNameRequired": "Ime je obvezno",
-  "LanguageUpdated": "Jezik je uspešno posodobljen",
   "LanguageUpdateFailed": "Jezika ni bilo mogoče posodobiti",
   "lessThanMinuteAgo": "pred manj kot minuto",
   "MyselfPageDescription": "Tvoja profilna vizitka. Te podatke deliš, ko pošlješ ali deliš svoj stik.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Izberi osebo, da vidiš njene podrobnosti.",
   "ProfileNotFound": "Profila ni mogoče najti",
   "ProfileNotFoundDescription": "Tvojega profilnega stika ni mogoče najti.",
-  "TimezoneUpdated": "Časovni pas je uspešno posodobljen",
   "TimezoneUpdateFailed": "Časovnega pasa ni bilo mogoče posodobiti",
   "Title": "Podrobnosti stika",
   "ValidationErrorTitle": "Napaka pri preverjanju"

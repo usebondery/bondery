@@ -2,11 +2,9 @@
   "AddAction": "Añadir",
   "AddHint": "Para añadir uma relação, preencha todos os campos",
   "CreateError": "No foi possível añadir a relação",
-  "CreateSuccess": "Relação adicionada",
   "DeleteError": "No foi possível quitar a relação",
-  "DeleteSuccess": "Relação removida",
   "Empty": "Aún sin relações.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "No se ha podido guardar la relación",
   "IsLabel": "é",
   "IsText": "->é",
   "LoadingMoreLabel": "A cargar mais…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "A buscar…",
   "SearchPlaceholder": "Buscar pessoas…",
   "ShowOnGraph": "Mostrar no grafo",
-  "SuccessTitle": "Sucesso",
   "Title": "Relações",
   "Types": {
     "child": "Filho/a",
@@ -38,6 +35,5 @@
     "sibling": "Irmão/ã",
     "spouse": "Cônjuge"
   },
-  "UpdateError": "No foi possível atualizar a relação",
-  "UpdateSuccess": "Relação atualizada"
+  "UpdateError": "No foi possível atualizar a relação"
 }

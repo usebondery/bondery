@@ -5,7 +5,6 @@ import {
   errorNotificationTemplate,
   loadingNotificationTemplate,
   ModalTitle,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
 import { Text } from "@mantine/core";
@@ -37,9 +36,10 @@ async function confirmUnlinkProvider(options: {
   identities: UserIdentity[];
   onUnlinked: (provider: "github" | "linkedin") => void;
   provider: "github" | "linkedin";
+  t: TranslateFn<"SettingsPage", "Profile">;
   tCommon: TranslateFn<"common">;
 }): Promise<void> {
-  const { provider, tCommon } = options;
+  const { provider, t, tCommon } = options;
   try {
     const targetIdentity = options.identities.find((identity) =>
       identityMatchesProvider(identity, provider),
@@ -62,7 +62,7 @@ async function confirmUnlinkProvider(options: {
     notifications.show(
       errorNotificationTemplate({
         description: getAuthUserFacingError(error, tCommon),
-        title: tCommon("feedback.errorTitle"),
+        title: t("CouldNotUnlinkAccount"),
       }),
     );
   }
@@ -133,32 +133,26 @@ export function openDeleteAccountConfirm(options: {
     ),
     onConfirm: async () => {
       try {
-        notifications.show({
-          ...loadingNotificationTemplate({
+        notifications.show(
+          loadingNotificationTemplate({
             description: t("PleaseWait"),
+            id: "delete-account",
             title: t("DeletingAccount"),
           }),
-          id: "delete-account",
-        });
+        );
 
         const token = await mintStepUpNonce();
         await options.deleteAccount(token);
 
         notifications.hide("delete-account");
-        notifications.show(
-          successNotificationTemplate({
-            description: t("AccountDeleted"),
-            title: t("DeleteSuccess"),
-          }),
-        );
 
         await endSession({ reason: "account_deleted" });
       } catch (error) {
-        notifications.hide("delete-account");
-        notifications.show(
+        notifications.update(
           errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),
-            title: t("UpdateError"),
+            id: "delete-account",
+            title: t("CouldNotDeleteAccount"),
           }),
         );
       }
@@ -196,7 +190,7 @@ export function openRevokeApiKeyConfirm(options: {
         notifications.show(
           errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),
-            title: tCommon("feedback.errorTitle"),
+            title: t("CouldNotRevoke"),
           }),
         );
       }
@@ -234,7 +228,7 @@ export function openRevokeMcpConsentConfirm(options: {
         notifications.show(
           errorNotificationTemplate({
             description: getUserFacingError(error, tCommon),
-            title: tCommon("feedback.errorTitle"),
+            title: t("CouldNotRevoke"),
           }),
         );
       }

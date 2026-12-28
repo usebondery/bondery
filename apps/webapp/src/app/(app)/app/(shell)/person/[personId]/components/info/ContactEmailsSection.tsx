@@ -223,8 +223,8 @@ export function ContactEmailsSection({
                     detachPromise(navigator.clipboard.writeText(email.value || ""));
                     notifications.show(
                       successNotificationTemplate({
-                        description: text.emailCopiedMessage,
-                        title: text.copySuccessTitle,
+                        reason: "invisible",
+                        title: text.emailCopiedMessage,
                       }),
                     );
                   }}

@@ -6,8 +6,9 @@
   "Cancel": "Abbrechen",
   "ConflictHint": "Wir haben widersprüchliche Details gefunden. Wähle für jedes Feld aus, welchen Wert du behalten möchtest.",
   "Continue": "Weiter",
+  "CouldNotMerge": "Diese Personen konnten nicht zusammengeführt werden",
   "DifferentPeopleError": "Bitte wähle zwei verschiedene Personen.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Die Zusammenführung konnte nicht gestartet werden",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Verbindungen",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Erneut versuchen",
   "Merge": "Zusammenführen",
   "MergeFailed": "Kontakte konnten nicht zusammengeführt werden.",
-  "MergeSuccess": "Kontakte erfolgreich zusammengeführt",
+  "MergeSuccess": "Kontakte zusammengeführt",
   "MergeWithLabel": "zusammenführen mit",
   "MergingDescription": "Bitte warte, während wir die ausgewählten Kontakte zusammenführen",
   "MergingTitle": "Kontakte werden zusammengeführt…",
@@ -60,6 +61,5 @@
     "Pick": "Personen auswählen",
     "Process": "Verarbeitung",
     "Resolve": "Konflikte lösen"
-  },
-  "SuccessTitle": "Erfolg"
+  }
 }

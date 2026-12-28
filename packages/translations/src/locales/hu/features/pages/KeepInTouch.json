@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nem sikerült befejezettként megjelölni",
+  "CouldNotUpdateFrequency": "A frissítési gyakoriságot nem sikerült beállítani",
   "DateTooltipFuture": "Maradj kapcsolatban: {frequency}, interakció határideje: {date}",
   "Description": "Emberek, akikkel rendszeresen szeretnél kapcsolatban maradni. A leginkább lejárt kapcsolatok jelennek meg először.",
   "DueDateLabel": "Határidő: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Kéthetente",
   "FrequencyNone": "Ne maradj kapcsolatban",
   "FrequencyQuarterly": "Negyedévente",
-  "FrequencyUpdated": "A gyakoriság frissült",
   "FrequencyUpdateFailed": "A gyakoriság frissítése nem sikerült",
   "FrequencyWeekly": "Hetente",
   "FrequencyYearly": "Évente",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Késznek jelölés – {name}",
   "MarkComplete": "Kész",
   "MarkCompleteFailed": "A késznek jelölés nem sikerült",
-  "MarkCompleteSuccess": "Késznek jelölve — utolsó interakció: ma",
   "NextDue": "Következő határidő",
   "OverdueBy": "{days} napja lejárt",
   "OverdueBy_one": "{days} napja lejárt",

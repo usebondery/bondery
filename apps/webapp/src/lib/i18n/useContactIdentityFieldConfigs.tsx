@@ -108,7 +108,8 @@ export function useContactIdentityFieldConfigs() {
 
   const copy = {
     contactNameFallback: t("ContactNameFallback"),
-    errorTitle: tCommon("feedback.errorTitle"),
+    couldNotSave: tCommon("feedback.couldNotSave"),
+    errorTitle: t("CouldNotSaveField"),
     fieldUpdated: (label: string) => t("FieldUpdated", { label }),
     locationUpdated: t("LocationUpdated"),
     nameFieldUpdated: (label: string) => t("NameFieldUpdated", { label }),

@@ -17,6 +17,7 @@ export function warningNotificationTemplate({
   action,
   title,
   description,
+  id,
   radius = "xl",
   icon = createElement(IconAlertTriangle, { size: 18 }),
 }: WarningNotificationTemplateProps): NotificationPayload {
@@ -25,6 +26,7 @@ export function warningNotificationTemplate({
     color: "yellow",
     description,
     icon,
+    id,
     radius,
     title,
   });

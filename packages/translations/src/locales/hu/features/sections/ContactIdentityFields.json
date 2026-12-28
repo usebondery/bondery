@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Kapcsolat",
+  "CouldNotSaveField": "Ezt a mezőt nem sikerült menteni",
   "FieldUpdated": "{label} frissítve",
   "FirstNamePlaceholder": "Keresztnév",
   "FirstNameSuccessLabel": "Keresztnév",

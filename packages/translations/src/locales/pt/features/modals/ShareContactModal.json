@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatar de {name}",
   "AvatarRequiredTooltip": "O avatar torna o contacto mais pessoal e memorável para quem recebe.",
   "CancelButton": "Cancelar",
+  "CouldNotShare": "Não foi possível partilhar essa pessoa",
   "ErrorDescription": "Não foi possível partilhar o contacto. Tente novamente.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "Não foi possível partilhar essa pessoa",
   "Fields": {
     "addresses": "Moradas",
     "avatar": "Avatar",
@@ -39,9 +40,10 @@
   "SendCopyCheckbox": "Enviar-me uma cópia",
   "SendCopyTooltip": "Receberá sempre uma cópia para o seu registo.",
   "SendingButton": "A enviar…",
+  "SharedTitle": "Partilhado por uma pessoa",
   "SubmitButton": "Enviar",
   "SubmitButtonWithCount_one": "Enviar a {count} pessoa",
   "SubmitButtonWithCount_other": "Enviar a {count} pessoas",
-  "SuccessDescription": "Contacto partilhado.",
+  "SuccessDescription": "Contacto partilhado",
   "SuccessTitle": "Partilhado"
 }

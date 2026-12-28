@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Επέκταση Chrome του Bondery",
   "Deny": "Άρνηση",
   "Description": "Αίτημα πρόσβασης στον λογαριασμό σου στο Bondery από: {clientName}.",
-  "ErrorTitle": "Σφάλμα εξουσιοδότησης",
+  "ErrorTitle": "Δεν ήταν δυνατή η εξουσιοδότηση",
   "InvalidRequest": "Μη έγκυρο αίτημα εξουσιοδότησης.",
   "LoopbackWarning": "Αυτή η εφαρμογή εκτελείται σε αυτόν τον υπολογιστή (localhost). Συνέχισε μόνο αν την ξεκίνησες εσύ.",
   "MissingAuthorizationId": "Λείπει το αίτημα εξουσιοδότησης. Δοκίμασε ξανά από την εφαρμογή.",

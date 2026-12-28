@@ -27,7 +27,10 @@
     "search": "Претрага…",
     "select": "Izaberi",
     "viewContacts": "Prikaži kontakte",
-    "viewMergedContact": "Prikaži spojeni kontakt"
+    "viewGroup": "Приказ групе",
+    "viewInteraction": "Приказ интеракције",
+    "viewMergedContact": "Prikaži spojeni kontakt",
+    "viewPerson": "Прикажи особу"
   },
   "app": {
     "description": "Open-source lični CRM za jače veze."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Dodavanje…",
     "closeToast": "Zatvori obaveštenje",
+    "couldNotSave": "Није могуће сачувати",
     "creating": "Kreiranje…",
     "deleting": "Brisanje…",
     "duplicating": "Dupliranje…",
@@ -253,7 +257,7 @@
     "savedTitle": "Sačuvano",
     "saving": "Čuvanje…",
     "sending": "Slanje…",
-    "successTitle": "Uspeh",
+    "tryAgain": "Покушајте поново",
     "unknownError": "Nepoznata greška"
   }
 }

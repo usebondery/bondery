@@ -7,13 +7,12 @@
   "DeleteAction": "Dzēst",
   "DraftIncompleteError": "Lai pievienotu jaunu datumu, norādi visu informāciju.",
   "Empty": "Vēl nav svarīgu datumu.",
-  "ErrorTitle": "Kļūda",
+  "ErrorTitle": "Neizdevās saglabāt datumus",
   "NotePlaceholder": "Izvēles piezīme",
   "NotifyDayBefore": "Paziņot {count} dienu iepriekš",
   "NotifyDaysBefore": "Paziņot {count} dienas iepriekš",
   "NotifyMe": "Paziņot man",
   "NotifyNone": "Nepaziņot",
-  "SuccessTitle": "Panākumi",
   "Title": "Svarīgi datumi",
   "TypeDisabledBirthdateHint": "{firstName} jau ir definējis dzimšanas datumu",
   "TypeDisabledHint": "{firstName} jau ir definējis dzimšanas vai vārda dienu",
@@ -27,6 +26,5 @@
     "other": "Cits"
   },
   "UniqueTypeError": "Var pievienot tikai vienu {type}.",
-  "UpdateError": "Neizdevās atjaunināt svarīgus datumus",
-  "UpdateSuccess": "Svarīgi datumi ir veiksmīgi atjaunināti"
+  "UpdateError": "Neizdevās atjaunināt svarīgus datumus"
 }

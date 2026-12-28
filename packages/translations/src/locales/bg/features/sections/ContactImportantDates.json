@@ -7,13 +7,12 @@
   "DeleteAction": "Изтриване",
   "DraftIncompleteError": "Чтобы добавяне дату, укажите все поля.",
   "Empty": "Важных дат пока няма.",
-  "ErrorTitle": "Грешка",
+  "ErrorTitle": "Не можаха да се запазят датите",
   "NotePlaceholder": "Необязательная заметка",
   "NotifyDayBefore": "Уведомить за {count} день",
   "NotifyDaysBefore": "Уведомить за {count} дни",
   "NotifyMe": "Уведомлять меня",
   "NotifyNone": "Не уведомлять",
-  "SuccessTitle": "Готово",
   "Title": "Важные даты",
   "TypeDisabledBirthdateHint": "У {firstName} уже указан день рождения",
   "TypeDisabledHint": "У {firstName} уже указан день рождения или именины",
@@ -27,6 +26,5 @@
     "other": "Друго"
   },
   "UniqueTypeError": "Можно добавяне только одну дату типа „{type}”.",
-  "UpdateError": "Неуспешно обновить важные даты",
-  "UpdateSuccess": "Важные даты успешно обновлены"
+  "UpdateError": "Неуспешно обновить важные даты"
 }

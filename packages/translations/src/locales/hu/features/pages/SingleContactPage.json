@@ -2,7 +2,6 @@
   "Description": "Kapcsolat részleteinek megtekintése és szerkesztése.",
   "DetailsPageTitle": "Személy adatai",
   "FirstNameRequired": "A keresztnév kötelező",
-  "LanguageUpdated": "A nyelv frissítése sikerült",
   "LanguageUpdateFailed": "A nyelv frissítése nem sikerült",
   "lessThanMinuteAgo": "kevesebb mint egy perce",
   "MyselfPageDescription": "Saját profilkártyád. Ezek az adatok megosztáskor másoknak is látszanak.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Válassz ki egy személyt a részletek megtekintéséhez.",
   "ProfileNotFound": "A profil nem található",
   "ProfileNotFoundDescription": "A saját profilkapcsolatod nem található.",
-  "TimezoneUpdated": "Az időzóna frissítése sikerült",
   "TimezoneUpdateFailed": "Az időzóna frissítése nem sikerült",
   "Title": "Kapcsolat részletei",
   "ValidationErrorTitle": "Érvényesítési hiba"

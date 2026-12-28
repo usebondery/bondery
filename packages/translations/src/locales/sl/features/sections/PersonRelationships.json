@@ -2,11 +2,9 @@
   "AddAction": "Pridat",
   "AddHint": "Če želiš pridat vztah, vyplňte vse polia",
   "CreateError": "Vztah ni bilo mogoče pridat",
-  "CreateSuccess": "Vztah bol úspešne pridaný",
   "DeleteError": "Vztah ni bilo mogoče odstraniti",
-  "DeleteSuccess": "Vztah bol úspešne odobratý",
   "Empty": "Zatial žiadne vztahy.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Odnos ni bilo mogoče shraniti",
   "IsLabel": "je",
   "IsText": "->je",
   "LoadingMoreLabel": "Nalagam več…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Hladanie…",
   "SearchPlaceholder": "Išči osebe …",
   "ShowOnGraph": "Zobrazit v grafu",
-  "SuccessTitle": "Úspech",
   "Title": "Vztahy",
   "Types": {
     "child": "Dieta",
@@ -38,6 +35,5 @@
     "sibling": "Súrodenec",
     "spouse": "Zakonec"
   },
-  "UpdateError": "Vztah ni bilo mogoče upravit",
-  "UpdateSuccess": "Vztah bol úspešne upravený"
+  "UpdateError": "Vztah ni bilo mogoče upravit"
 }

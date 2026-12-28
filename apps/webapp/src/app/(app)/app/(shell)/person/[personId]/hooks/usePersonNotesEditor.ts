@@ -1,10 +1,8 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
-import { successNotificationTemplate } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
-import { notifications } from "@mantine/notifications";
 import { Link } from "@mantine/tiptap";
 import { Color } from "@tiptap/extension-color";
 import Emoji from "@tiptap/extension-emoji";
@@ -144,12 +142,6 @@ export function usePersonNotesEditor({
     }
     const html = editor.getHTML();
     if (html === (contact?.notes || "")) {
-      notifications.show(
-        successNotificationTemplate({
-          description: tPersonPage("NotesAlreadySaved"),
-          title: tPersonPage("NotesSaved"),
-        }),
-      );
       return;
     }
     onSaveNotesRef.current("notes", html);

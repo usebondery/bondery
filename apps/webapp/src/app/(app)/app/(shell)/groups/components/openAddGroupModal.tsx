@@ -33,7 +33,10 @@ import { useEffect, useRef, useState } from "react";
 import { captureEvent } from "@/lib/analytics/client";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { optimisticGroupDocumentTitle } from "@/lib/metadata/optimisticTitles";
+import { useNavigateWithTitle } from "@/lib/metadata/useNavigateWithTitle";
 import { createModalId, useCreateMore, useModalDismiss } from "@/lib/modals";
+import { routeGroup } from "@/lib/navigation/route/group";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
 import {
@@ -101,6 +104,7 @@ function AddGroupForm({
 }: AddGroupFormProps) {
   const tCommon = useCommonTranslations();
   const t = useGroupsPageTranslations();
+  const { navigateWithTitle } = useNavigateWithTitle();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>(initialSelectedIds);
   const { createMore, setCreateMore } = useCreateMore({ enabled: repeatable });
@@ -163,16 +167,23 @@ function AddGroupForm({
 
       captureEvent("groups:group_create");
 
-      notifications.hide(loadingNotification);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("AddGroupModal.SuccessDescription"),
-          title: t("AddGroupModal.SuccessTitle"),
-        }),
-      );
-
       if (repeatable && createMore) {
+        notifications.update(
+          successNotificationTemplate({
+            action: {
+              label: tCommon("actions.viewGroup"),
+              onClick: () => {
+                navigateWithTitle(
+                  routeGroup(groupId),
+                  optimisticGroupDocumentTitle(values.label.trim()),
+                );
+              },
+            },
+            id: loadingNotification,
+            reason: "elsewhere",
+            title: t("AddGroupModal.CreatedTitle", { name: values.label.trim() }),
+          }),
+        );
         form.setValues({
           color: getRandomColor(),
           emoji: getRandomEmoji(),
@@ -184,6 +195,8 @@ function AddGroupForm({
         queueMicrotask(() => labelInputRef.current?.focus());
         return;
       }
+
+      notifications.hide(loadingNotification);
 
       if (onCreated) {
         const newGroup: GroupWithCount = {
@@ -202,7 +215,7 @@ function AddGroupForm({
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("AddGroupModal.ErrorTitle"),
+          title: t("AddGroupModal.CouldNotCreate", { name: values.label.trim() }),
         }),
       );
     } finally {

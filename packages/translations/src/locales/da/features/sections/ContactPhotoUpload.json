@@ -5,11 +5,9 @@
   "DragImageHere": "Dra bild hit eller klicka for at vælga",
   "InvalidFile": "Ogiltig fil",
   "PhotoUpdateError": "Kunde ikke opdater kontaktfotot",
-  "PhotoUpdateSuccess": "Kontaktfotot opdatert",
   "PleaseWait": "Vent",
   "TitleModal": "Ladda upp kontaktfoto",
-  "UpdateError": "Fel",
+  "UpdateError": "Det var ikke muligt at opdatere billedet",
   "UpdateProfilePhoto": "Opdater kontaktfoto",
-  "UpdateSuccess": "Færdigt",
   "UploadingPhoto": "Indlæser upp…"
 }

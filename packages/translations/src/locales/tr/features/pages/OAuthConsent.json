@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome uzantısı",
   "Deny": "Reddet",
   "Description": "{clientName} Bondery hesabına erişim istiyor.",
-  "ErrorTitle": "Yetkilendirme hatası",
+  "ErrorTitle": "Yetkilendirme yapılamadı",
   "InvalidRequest": "Geçersiz yetkilendirme isteği.",
   "LoopbackWarning": "Bu uygulama bu bilgisayarda çalışıyor (localhost). Yalnızca sen başlattıysan devam et.",
   "MissingAuthorizationId": "Yetkilendirme isteği eksik. Uygulamadan yeniden dene.",

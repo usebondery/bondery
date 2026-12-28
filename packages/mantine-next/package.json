@@ -13,6 +13,7 @@
     "@bondery/typescript-config": "workspace:*",
     "@mantine/core": "catalog:",
     "@mantine/hooks": "catalog:",
+    "@mantine/notifications": "catalog:",
     "@tabler/icons-react": "^3.62.0",
     "@types/react": "~19.3.4",
     "@types/react-dom": "~19.3.0",
@@ -959,6 +960,14 @@
       "import": "./dist/Notifications/loadingNotificationTemplate.js",
       "node": "./dist/Notifications/loadingNotificationTemplate.js",
       "types": "./src/Notifications/loadingNotificationTemplate.ts"
+    },
+    "./Notifications/notificationMessage.test": {
+      "@bondery/source": "./src/Notifications/notificationMessage.test.ts",
+      "development": "./src/Notifications/notificationMessage.test.ts",
+      "default": "./dist/Notifications/notificationMessage.test.js",
+      "import": "./dist/Notifications/notificationMessage.test.js",
+      "node": "./dist/Notifications/notificationMessage.test.js",
+      "types": "./src/Notifications/notificationMessage.test.ts"
     },
     "./Notifications/notificationTemplates.test": {
       "@bondery/source": "./src/Notifications/notificationTemplates.test.ts",
@@ -2032,6 +2041,7 @@
     "@mantine/dates": "catalog:",
     "@mantine/dropzone": "catalog:",
     "@mantine/hooks": "catalog:",
+    "@mantine/notifications": "catalog:",
     "@tabler/icons-react": "^3.46.0",
     "next": "catalog:",
     "react": "^19.2.7",

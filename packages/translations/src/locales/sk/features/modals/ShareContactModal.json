@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatar osoby {name}",
   "AvatarRequiredTooltip": "Váš avatar dáva zdieľanému kontaktu osobný ráz a pomáha príjemcovi poznať, kto mu profil poslal.",
   "CancelButton": "Zrušiť",
+  "CouldNotShare": "Túto osobu nebolo možné zdieľať",
   "ErrorDescription": "Nepodarilo sa zdieľať kontakt. Skúste to prosím znova.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Túto osobu nebolo možné zdieľať",
   "Fields": {
     "addresses": "Adresy",
     "avatar": "Avatar",
@@ -39,10 +40,11 @@
   "SendCopyCheckbox": "Poslať mi kópiu",
   "SendCopyTooltip": "Vždy obdržíte kópiu pre vlastné záznamy.",
   "SendingButton": "Odosielanie…",
+  "SharedTitle": "Zdieľal",
   "SubmitButton": "Odoslať",
   "SubmitButtonWithCount_few": "Odoslať {count} príjemcom",
   "SubmitButtonWithCount_one": "Odoslať {count} príjemcovi",
   "SubmitButtonWithCount_other": "Odoslať {count} príjemcom",
-  "SuccessDescription": "Kontakt bol úspešne zdieľaný.",
+  "SuccessDescription": "Zdieľaný kontakt",
   "SuccessTitle": "Zdieľané"
 }

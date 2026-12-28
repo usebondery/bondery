@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome paplašinājums",
   "Deny": "Noraidīt",
   "Description": "{clientName} pieprasa piekļuvi tavam Bondery kontam.",
-  "ErrorTitle": "Autorizācijas kļūda",
+  "ErrorTitle": "Neizdevās autorizēties",
   "InvalidRequest": "Nederīgs autorizācijas pieprasījums.",
   "LoopbackWarning": "Šī lietotne darbojas šajā datorā (localhost). Turpini tikai tad, ja tu to palaisi.",
   "MissingAuthorizationId": "Trūkst autorizācijas pieprasījuma. Mēģini vēlreiz no lietotnes.",

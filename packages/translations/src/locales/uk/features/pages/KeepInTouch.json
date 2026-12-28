@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Не вдалося позначити як виконане",
+  "CouldNotUpdateFrequency": "Не вдалося оновити частоту",
   "DateTooltipFuture": "Щоб підтримувати зв’язок {frequency}, зверніться до них до {date}",
   "Description": "Люди, з якими ви хочете регулярале підтримувати зв’язок. Найдавніше без контакту — зверху.",
   "DueDateLabel": "Термін: {date}",
@@ -14,7 +16,6 @@
   "FrequencyBiweekly": "Раз на два тижні",
   "FrequencyNone": "Не підтримувати зв’язок",
   "FrequencyQuarterly": "Раз на квартал",
-  "FrequencyUpdated": "Частоту оновлено",
   "FrequencyUpdateFailed": "Не вдалося оновити частоту",
   "FrequencyWeekly": "Щотижня",
   "FrequencyYearly": "Щороку",
@@ -28,7 +29,6 @@
   "MarkAsDoneFor": "Позначити виконаним — {name}",
   "MarkComplete": "Готово",
   "MarkCompleteFailed": "Не вдалося позначити виконаним",
-  "MarkCompleteSuccess": "Позначеале виконаним — останню взаємодію встановлеале на сьогодні",
   "NextDue": "Наступний контакт",
   "OverdueBy": "Прострочеале на {days} днів",
   "OverdueBy_few": "Прострочеале на {days} дні",

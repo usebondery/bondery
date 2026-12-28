@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Tamamlandı olarak işaretlemek mümkün değildi",
+  "CouldNotUpdateFrequency": "Sıklığı güncelleyemedi",
   "DateTooltipFuture": "İletişimde kal: {frequency}, etkileşim son tarihi: {date}",
   "Description": "Düzenli iletişimde kalmak istediğin kişiler. En çok gecikmiş olanlar önce görünür.",
   "DueDateLabel": "Son tarih: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "İki haftada bir",
   "FrequencyNone": "İletişimde kalma",
   "FrequencyQuarterly": "Üç ayda bir",
-  "FrequencyUpdated": "Sıklık güncellendi",
   "FrequencyUpdateFailed": "Sıklık güncellenemedi",
   "FrequencyWeekly": "Haftalık",
   "FrequencyYearly": "Yıllık",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Tamamlandı işaretle — {name}",
   "MarkComplete": "Tamam",
   "MarkCompleteFailed": "Tamamlandı işaretlenemedi",
-  "MarkCompleteSuccess": "Tamamlandı işaretlendi — son etkileşim: bugün",
   "NextDue": "Sonraki son tarih",
   "OverdueBy": "{days} gün gecikti",
   "OverdueBy_one": "{days} gün gecikti",

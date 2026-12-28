@@ -8,16 +8,17 @@
   "NoContactsFound": "Do tejto skupiny zatiaľ nesú pridány žiadne kontakty.",
   "NoContactsMatchSearch": "Žiadny takový kontakt nenájdený.",
   "RemoveContact": {
+    "CouldNotRemove": "Túto osobu sa nepodarilo odstrániť",
     "ErrorDescription": "Kontakt sa nepodarilo odobrať zo skupiny. Skúste to prosím znova.",
     "LoadingDescription": "Aktualizácia členov skupiny…",
     "LoadingTitle": "Odoberanie kontaktu",
-    "SuccessDescription": "Kontakt bol úspešne odebrán zo skupiny"
+    "SuccessDescription": "Kontakt bol odstránený zo skupiny"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Tých ľudí sa nepodarilo odstrániť",
     "ErrorDescription": "Kontakty sa nepodarilo odobrať zo skupiny. Skúste to prosím znova.",
     "LoadingDescription": "Aktualizácia členov skupiny…",
-    "LoadingTitle": "Odoberanie kontaktov",
-    "SuccessDescription": "{count} kontakt(ú) bolo úspešne odebráno zo skupiny"
+    "LoadingTitle": "Odoberanie kontaktov"
   },
   "RemoveFromGroup": "Odobrať zo skupiny",
   "Subtitle": "Kontakty prirazené do tejto skupiny.",

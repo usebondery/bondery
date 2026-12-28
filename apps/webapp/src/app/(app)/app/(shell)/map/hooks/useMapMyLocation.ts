@@ -9,7 +9,7 @@ import {
   type MapSelfLocation,
   useMapGeolocation,
 } from "@/components/map/useMapGeolocation";
-import { useCommonTranslations, useMapPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useMapPageTranslations } from "@/lib/i18n/generated/hooks";
 
 interface UseMapMyLocationOptions {
   /** Location resolved by the silent granted-permission probe, used until the user asks. */
@@ -20,7 +20,6 @@ interface UseMapMyLocationOptions {
 /** "My location" control state, geolocation request handling and the resulting self location. */
 export function useMapMyLocation({ grantedSelfLocation, onFocus }: UseMapMyLocationOptions) {
   const t = useMapPageTranslations();
-  const tCommon = useCommonTranslations();
   const {
     isDisabled: isMyLocationDisabled,
     isPrompting: isMyLocationPrompting,
@@ -62,7 +61,7 @@ export function useMapMyLocation({ grantedSelfLocation, onFocus }: UseMapMyLocat
         notifications.show(
           errorNotificationTemplate({
             description: geolocationFailureMessage(result.status),
-            title: tCommon("feedback.errorTitle"),
+            title: t("CouldNotFindLocation"),
           }),
         );
       }),

@@ -27,7 +27,10 @@
     "search": "Haku…",
     "select": "Valitse",
     "viewContacts": "Näytä yhteystiedot",
-    "viewMergedContact": "Näytä yhdistetty yhteystieto"
+    "viewGroup": "Näytä ryhmä",
+    "viewInteraction": "Näytä vuorovaikutus",
+    "viewMergedContact": "Näytä yhdistetty yhteystieto",
+    "viewPerson": "Näytä henkilö"
   },
   "app": {
     "description": "Avoimen lähdekoodin henkilökohtainen PRM parempien suhteiden rakentamiseen."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Lisätään…",
     "closeToast": "Sulje ilmoitus",
+    "couldNotSave": "Tallennus epäonnistui",
     "creating": "Luodaan…",
     "deleting": "Poistetaan…",
     "duplicating": "Kopioidaan…",
@@ -253,7 +257,7 @@
     "savedTitle": "Tallennettu",
     "saving": "Tallennetaan…",
     "sending": "Lähetetään…",
-    "successTitle": "Onnistui",
+    "tryAgain": "Yritä uudelleen",
     "unknownError": "Tuntematon virhe"
   }
 }

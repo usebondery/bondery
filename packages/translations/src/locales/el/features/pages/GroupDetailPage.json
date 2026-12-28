@@ -8,16 +8,17 @@
   "NoContactsFound": "Δεν έχουν συνδεθεί ακόμα επαφές με αυτή την ομάδα.",
   "NoContactsMatchSearch": "Δεν βρέθηκε τέτοια επαφή.",
   "RemoveContact": {
+    "CouldNotRemove": "Δεν ήταν δυνατή η διαγραφή αυτού του ατόμου",
     "ErrorDescription": "Δεν αφαιρέθηκε η επαφή από την ομάδα. Δοκίμασε ξανά.",
     "LoadingDescription": "Ενημέρωση μελών ομάδας…",
     "LoadingTitle": "Αφαίρεση επαφής",
-    "SuccessDescription": "Η επαφή αφαιρέθηκε από την ομάδα"
+    "SuccessDescription": "Η επαφή διαγράφηκε από την ομάδα"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Δεν μπόρεσα να αφαιρέσω αυτούς τους χρήστες",
     "ErrorDescription": "Δεν αφαιρέθηκαν οι επαφές από την ομάδα. Δοκίμασε ξανά.",
     "LoadingDescription": "Ενημέρωση μελών ομάδας…",
-    "LoadingTitle": "Αφαίρεση επαφών",
-    "SuccessDescription": "Επαφές που αφαιρέθηκαν από την ομάδα: {count}"
+    "LoadingTitle": "Αφαίρεση επαφών"
   },
   "RemoveFromGroup": "Αφαίρεση από την ομάδα",
   "Subtitle": "Επαφές που ανήκουν σε αυτή την ομάδα.",

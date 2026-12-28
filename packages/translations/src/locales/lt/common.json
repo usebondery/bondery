@@ -27,7 +27,10 @@
     "search": "Paieška…",
     "select": "Pasirinkti",
     "viewContacts": "Peržiūrėti kontaktus",
-    "viewMergedContact": "Peržiūrėti sujungtą kontaktą"
+    "viewGroup": "Peržiūrėti grupę",
+    "viewInteraction": "Peržiūrėti sąveiką",
+    "viewMergedContact": "Peržiūrėti sujungtą kontaktą",
+    "viewPerson": "Peržiūrėti asmenį"
   },
   "app": {
     "description": "Atviro kodo asmeninis PRM geresniems ryšiams kurti."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Pridedama…",
     "closeToast": "Uždaryti pranešimą",
+    "couldNotSave": "Nepavyko išsaugoti",
     "creating": "Kuriama…",
     "deleting": "Trinama…",
     "duplicating": "Dublikuojama…",
@@ -253,7 +257,7 @@
     "savedTitle": "Išsaugota",
     "saving": "Saugoma…",
     "sending": "Siunčiama…",
-    "successTitle": "Pavyko",
+    "tryAgain": "Pabandykite dar kartą",
     "unknownError": "Nežinoma klaida"
   }
 }

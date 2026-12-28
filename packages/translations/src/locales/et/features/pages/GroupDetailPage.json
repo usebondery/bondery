@@ -8,16 +8,17 @@
   "NoContactsFound": "Selle grupiga pole veel ühtegi kontakti seotud.",
   "NoContactsMatchSearch": "Sellist kontakti ei leitud.",
   "RemoveContact": {
+    "CouldNotRemove": "Seda isikut ei õnnestunud eemaldada",
     "ErrorDescription": "Kontakti ei õnnestunud grupist eemaldada. Proovi uuesti.",
     "LoadingDescription": "Uuendan grupi liikmeid…",
     "LoadingTitle": "Eemaldan kontakti",
-    "SuccessDescription": "Kontakt eemaldati grupist"
+    "SuccessDescription": "Kontakt on rühmast eemaldatud"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Neid inimesi ei saanud eemaldada",
     "ErrorDescription": "Kontakte ei õnnestunud grupist eemaldada. Proovi uuesti.",
     "LoadingDescription": "Uuendan grupi liikmeid…",
-    "LoadingTitle": "Eemaldan kontakte",
-    "SuccessDescription": "Grupist eemaldati {count} kontakti"
+    "LoadingTitle": "Eemaldan kontakte"
   },
   "RemoveFromGroup": "Eemalda grupist",
   "Subtitle": "Sellele grupile määratud kontaktid.",

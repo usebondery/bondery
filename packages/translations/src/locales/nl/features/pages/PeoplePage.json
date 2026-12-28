@@ -2,8 +2,10 @@
   "AddContactModal": {
     "AddToBondery": "Toevoegen aan Bondery",
     "Cancel": "Annuleren",
+    "CouldNotCreate": "{name} kon niet worden toegevoegd",
+    "CreatedTitle": "{name} toegevoegd",
     "CreateFailed": "Kan contact niet aanmaken. Probeer het opnieuw.",
-    "ErrorTitle": "Fout",
+    "ErrorTitle": "Kon de persoon niet toevoegen",
     "FullNameInput": "Volledige naam",
     "InvalidName": "Voeg een geldige naam toe",
     "LinkedInInput": "LinkedIn",
@@ -13,11 +15,11 @@
     "NameRequired": "Voeg een naam toe",
     "NameTooLong": "Naam mag maximaal {max} tekens zijn",
     "SuccessDescription": "Contact aangemaakt",
-    "SuccessTitle": "Gelukt",
     "Title": "Persoon aanmaken"
   },
   "AddPerson": "Persoon aanmaken",
   "DeleteContact": {
+    "CouldNotDelete": "{name} kon niet worden verwijderd",
     "ErrorDescription": "Kan contact niet verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Even geduld terwijl we dit contact verwijderen",
     "LoadingTitle": "Contact verwijderen…",
@@ -26,13 +28,14 @@
     "Title": "{name} verwijderen?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Het was niet mogelijk om die persoon te verwijderen",
+    "CouldNotDelete_other": "Het was niet mogelijk om {count} mensen te verwijderen",
     "ErrorDescription": "Kan contacten niet verwijderen. Probeer het opnieuw.",
     "LoadingDescription": "Even geduld terwijl we de geselecteerde contacten verwijderen",
     "LoadingTitle": "Contacten verwijderen…",
     "Message_one": "Weet je zeker dat je {count} geselecteerd contact wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
     "Message_other": "Weet je zeker dat je {count} geselecteerde contacten wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
     "MessageAllMatching": "Weet je zeker dat je alle overeenkomende contacten wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
-    "SuccessDescription": "{count} contact(en) verwijderd",
     "Title_one": "{count} contact verwijderen?",
     "Title_other": "{count} contacten verwijderen?",
     "TitleAllMatching": "Alle overeenkomende contacten verwijderen?"

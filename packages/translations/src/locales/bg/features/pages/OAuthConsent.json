@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Расширение Bondery для Chrome",
   "Deny": "Отклонить",
   "Description": "{clientName} запрашивает доступ к твойему аккаунту Bondery.",
-  "ErrorTitle": "Грешка авторизации",
+  "ErrorTitle": "Не можа да се извърши оторизация",
   "InvalidRequest": "Некорректный запрос авторизации.",
   "LoopbackWarning": "Это приложение работает на этом компьютере (localhost). Продолжайте только если запустили его сами.",
   "MissingAuthorizationId": "Няма запроса авторизации. Повторите из приложения.",

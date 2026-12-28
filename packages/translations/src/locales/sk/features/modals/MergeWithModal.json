@@ -6,8 +6,9 @@
   "Cancel": "Zrušiť",
   "ConflictHint": "Našli sme konfliktné údaje. U každého pole výberte hodnotu, kterou chcete zachovat.",
   "Continue": "Pokračovať",
+  "CouldNotMerge": "Týchto ľudí sa nepodarilo zlúčiť",
   "DifferentPeopleError": "Vyberte dve rúzné osoby.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Zlúčenie sa nepodarilo spustiť",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Propojení",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Skúsiť znova",
   "Merge": "Zlúčiť",
   "MergeFailed": "Kontakty sa nepodarilo zlúčiť.",
-  "MergeSuccess": "Kontakty boli úspešne zlúčené",
+  "MergeSuccess": "Zlúčené kontakty",
   "MergeWithLabel": "zlúčiť s",
   "MergingDescription": "Počkajte, kým zlúčime vybrané kontakty",
   "MergingTitle": "Spájam kontakty…",
@@ -60,6 +61,5 @@
     "Pick": "Výber osôb",
     "Process": "Spracovanie",
     "Resolve": "Rešení konfliktú"
-  },
-  "SuccessTitle": "Úspech"
+  }
 }

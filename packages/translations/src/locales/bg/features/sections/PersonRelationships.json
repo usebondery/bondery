@@ -2,11 +2,9 @@
   "AddAction": "Добавяне",
   "AddHint": "Чтобы добавяне связь, заполните все поля",
   "CreateError": "Неуспешно добавяне связь",
-  "CreateSuccess": "Связь добавлена",
   "DeleteError": "Неуспешно изтриване связь",
-  "DeleteSuccess": "Связь удалена",
   "Empty": "Связей пока няма.",
-  "ErrorTitle": "Грешка",
+  "ErrorTitle": "Не можа да се запише връзката",
   "IsLabel": "— это",
   "IsText": "->это",
   "LoadingMoreLabel": "Загрузка…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Поиск…",
   "SearchPlaceholder": "Искать хора…",
   "ShowOnGraph": "Показать на графе",
-  "SuccessTitle": "Готово",
   "Title": "Связи",
   "Types": {
     "child": "Ребёнок",
@@ -38,6 +35,5 @@
     "sibling": "Брат или сестра",
     "spouse": "Супруг(а)"
   },
-  "UpdateError": "Неуспешно обновить связь",
-  "UpdateSuccess": "Связь обновлена"
+  "UpdateError": "Неуспешно обновить связь"
 }

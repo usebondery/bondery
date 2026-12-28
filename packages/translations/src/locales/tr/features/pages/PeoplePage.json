@@ -2,8 +2,10 @@
   "AddContactModal": {
     "AddToBondery": "Bondery’ye ekle",
     "Cancel": "İptal",
+    "CouldNotCreate": "{name} eklenemedi",
+    "CreatedTitle": "{name} eklendi",
     "CreateFailed": "Kişi oluşturulamadı. Yeniden dene.",
-    "ErrorTitle": "Hata",
+    "ErrorTitle": "Kişi eklenemedi",
     "FullNameInput": "Tam ad",
     "InvalidName": "Geçerli bir ad gir",
     "LinkedInInput": "LinkedIn",
@@ -13,11 +15,11 @@
     "NameRequired": "Ad gir",
     "NameTooLong": "Ad en fazla {max} karakter olabilir",
     "SuccessDescription": "Kişi oluşturuldu",
-    "SuccessTitle": "Başarılı",
     "Title": "Kişi oluştur"
   },
   "AddPerson": "Kişi oluştur",
   "DeleteContact": {
+    "CouldNotDelete": "{name} silinemedi",
     "ErrorDescription": "Kişi silinemedi. Yeniden dene.",
     "LoadingDescription": "Bu kişi silinirken bekle",
     "LoadingTitle": "Kişi siliniyor…",
@@ -26,13 +28,14 @@
     "Title": "{name} silinsin mi?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "O kişiyi silmek mümkün değildi",
+    "CouldNotDelete_other": "{count} kişiyi silmek mümkün değildi",
     "ErrorDescription": "Kişiler silinemedi. Yeniden dene.",
     "LoadingDescription": "Seçili kişiler silinirken bekle",
     "LoadingTitle": "Kişiler siliniyor…",
     "Message_one": "Seçili {count} kişi silinsin mi? Bu işlem geri alınamaz.",
     "Message_other": "Seçili {count} kişi silinsin mi? Bu işlem geri alınamaz.",
     "MessageAllMatching": "Eşleşen tüm kişiler silinsin mi? Bu işlem geri alınamaz.",
-    "SuccessDescription": "{count} kişi silindi",
     "Title_one": "{count} kişi silinsin mi?",
     "Title_other": "Seçili {count} kişi silinsin mi?",
     "TitleAllMatching": "Eşleşen tüm kişiler silinsin mi?"

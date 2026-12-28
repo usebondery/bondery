@@ -2,7 +2,6 @@
   "Description": "Skatīt un pārvaldīt kontakta informāciju.",
   "DetailsPageTitle": "Personas dati",
   "FirstNameRequired": "Jānorāda vārds",
-  "LanguageUpdated": "Valoda ir veiksmīgi atjaunināta",
   "LanguageUpdateFailed": "Neizdevās atjaunināt valodu",
   "lessThanMinuteAgo": "mazāk nekā pirms minūtes",
   "MyselfPageDescription": "Tavs profila karte. Šī informācija tiek kopīgota, kad nosūtāt vai kopīgojat savu kontaktu.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "atlasi personu, lai skatītu tās informāciju.",
   "ProfileNotFound": "Profils nav atrasts",
   "ProfileNotFoundDescription": "Tavs profila kontakts netika atrasta.",
-  "TimezoneUpdated": "Laika josla ir veiksmīgi atjaunināta",
   "TimezoneUpdateFailed": "Neizdevās atjaunināt laika joslu",
   "Title": "Kontaktinformācija",
   "ValidationErrorTitle": "Validācijas kļūda"

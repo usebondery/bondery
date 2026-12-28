@@ -8,16 +8,17 @@
   "NoContactsFound": "Inga kontakter kopplade till gruppen än.",
   "NoContactsMatchSearch": "Ingen matchande kontakt hittades.",
   "RemoveContact": {
+    "CouldNotRemove": "Det gick inte att ta bort den personen",
     "ErrorDescription": "Kunde inte ta bort kontakten från gruppen. Försök igen.",
     "LoadingDescription": "Uppdaterar gruppmedlemmar…",
     "LoadingTitle": "Tar bort kontakt",
-    "SuccessDescription": "Kontakten togs bort från gruppen"
+    "SuccessDescription": "Kontakten har tagits bort från gruppen"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Kunde inte ta bort dessa personer",
     "ErrorDescription": "Kunde inte ta bort kontakter från gruppen. Försök igen.",
     "LoadingDescription": "Uppdaterar gruppmedlemmar…",
-    "LoadingTitle": "Tar bort kontakter",
-    "SuccessDescription": "{count} kontakt(er) borttagna från gruppen"
+    "LoadingTitle": "Tar bort kontakter"
   },
   "RemoveFromGroup": "Ta bort från grupp",
   "Subtitle": "Kontakter som tillhör gruppen.",

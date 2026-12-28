@@ -1,11 +1,7 @@
 "use client";
 
 import { getAuthUserFacingError } from "@bondery/helpers/api";
-import {
-  errorNotificationTemplate,
-  loadingNotificationTemplate,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, loadingNotificationTemplate } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
 import { notifications } from "@mantine/notifications";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
@@ -68,7 +64,7 @@ export async function linkSocialProvider(
     notifications.show(
       errorNotificationTemplate({
         description: getAuthUserFacingError(error, tCommon),
-        title: tCommon("feedback.errorTitle"),
+        title: tIntegration("CouldNotLink"),
       }),
     );
   }
@@ -107,12 +103,6 @@ export async function unlinkSocialProvider(
     identities: userIdentities,
     onUnlinked: (unlinked) => {
       options.onUnlinked(unlinked);
-      notifications.show(
-        successNotificationTemplate({
-          description: tIntegration("UnlinkSuccess", { provider: unlinked }),
-          title: t("UpdateSuccess"),
-        }),
-      );
     },
     provider,
     t,

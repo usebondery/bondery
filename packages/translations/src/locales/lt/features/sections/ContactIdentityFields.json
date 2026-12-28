@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Kontaktas",
+  "CouldNotSaveField": "Nepavyko išsaugoti šio lauko",
   "FieldUpdated": "{label} atnaujinta",
   "FirstNamePlaceholder": "Vardas",
   "FirstNameSuccessLabel": "Vardas",

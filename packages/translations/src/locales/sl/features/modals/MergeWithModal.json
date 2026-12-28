@@ -6,8 +6,9 @@
   "Cancel": "Zrušit",
   "ConflictHint": "Našli sme konfliktné údaje. U každého pole výberte hodnotu, kterou chcete zachovat.",
   "Continue": "Pokračovat",
+  "CouldNotMerge": "Teh oseb ni bilo mogoče združiti",
   "DifferentPeopleError": "Izberi dve rúzné osoby.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Združevanja ni bilo mogoče začeti",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Propojení",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Skúsit znova",
   "Merge": "Zlúčit",
   "MergeFailed": "Stiki ni bilo mogoče združiti.",
-  "MergeSuccess": "Stiki boli úspešne zlúčené",
+  "MergeSuccess": "Združeni stiki",
   "MergeWithLabel": "zlúčit s",
   "MergingDescription": "Počakaj, da zlúčime izbrane stiki",
   "MergingTitle": "Spájam stiki…",
@@ -60,6 +61,5 @@
     "Pick": "Výber osob",
     "Process": "Spracovanie",
     "Resolve": "Rešení konfliktú"
-  },
-  "SuccessTitle": "Úspech"
+  }
 }

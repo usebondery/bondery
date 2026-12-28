@@ -3,8 +3,9 @@
   "AvatarDescription": "{name} profilképe",
   "AvatarRequiredTooltip": "A profilkép személyesebbé teszi a kapcsolatot a címzett számára.",
   "CancelButton": "Mégse",
+  "CouldNotShare": "Nem tudtam megosztani azt a személyt",
   "ErrorDescription": "A kapcsolat megosztása nem sikerült. Próbáld újra.",
-  "ErrorTitle": "Hiba",
+  "ErrorTitle": "Nem tudtam megosztani azt a személyt",
   "Fields": {
     "addresses": "Címek",
     "avatar": "Profilkép",
@@ -39,9 +40,10 @@
   "SendCopyCheckbox": "Másolat küldése nekem",
   "SendCopyTooltip": "A nyilvántartásod miatt mindig kapsz másolatot.",
   "SendingButton": "Küldés…",
+  "SharedTitle": "Megosztotta: Person",
   "SubmitButton": "Küldés",
   "SubmitButtonWithCount_one": "Küldés {count} személynek",
   "SubmitButtonWithCount_other": "Küldés {count} személynek",
-  "SuccessDescription": "A kapcsolat megosztása sikerült.",
+  "SuccessDescription": "Megosztott kapcsolat",
   "SuccessTitle": "Megosztva"
 }

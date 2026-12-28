@@ -1375,6 +1375,9 @@ importers:
       '@mantine/hooks':
         specifier: 'catalog:'
         version: 9.8.1(react@19.3.0)
+      '@mantine/notifications':
+        specifier: 'catalog:'
+        version: 9.8.1(@mantine/core@9.8.1(@mantine/hooks@9.8.1(react@19.3.0))(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@mantine/hooks@9.8.1(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tabler/icons-react':
         specifier: ^3.62.0
         version: 3.62.0(react@19.3.0)

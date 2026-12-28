@@ -27,7 +27,10 @@
     "search": "Căutare…",
     "select": "Selecta",
     "viewContacts": "Vezi contactele",
-    "viewMergedContact": "Vezi contactul unificat"
+    "viewGroup": "Vizualizare grup",
+    "viewInteraction": "Vizualizați interacțiunea",
+    "viewMergedContact": "Vezi contactul unificat",
+    "viewPerson": "Vizualizare persoană"
   },
   "app": {
     "description": "CRM-ul personal open source pentru legături mai puternice."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Se adaugă…",
     "closeToast": "Închide notificarea",
+    "couldNotSave": "Nu s-a putut salva",
     "creating": "Se creează…",
     "deleting": "Se șterge…",
     "duplicating": "Se duplică…",
@@ -253,7 +257,7 @@
     "savedTitle": "Salvat",
     "saving": "Se salvează…",
     "sending": "Se trimite…",
-    "successTitle": "Succes",
+    "tryAgain": "Încercați din nou",
     "unknownError": "Eroare necunoscută"
   }
 }

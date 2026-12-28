@@ -7,7 +7,7 @@
   },
   "Bento": {
     "Assistant": {
-      "Description": "Claude'a veya herhangi bir MCP müşterisine adres defterinizi verin.",
+      "Description": "Claude'a veya herhangi bir MCP istemcisine adres defterinizi verin.",
       "Title": "Ağınız, yapay zekanızda"
     },
     "KeepInTouch": {

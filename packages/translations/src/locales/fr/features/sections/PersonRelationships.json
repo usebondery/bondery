@@ -2,11 +2,9 @@
   "AddAction": "Ajouter",
   "AddHint": "Pour ajouter une relation, remplissez tous les champs",
   "CreateError": "Impossible d’ajouter la relation",
-  "CreateSuccess": "Relation ajoutée",
   "DeleteError": "Impossible de retirer la relation",
-  "DeleteSuccess": "Relation retirée",
   "Empty": "Aucune relation pour le moment.",
-  "ErrorTitle": "Erreur",
+  "ErrorTitle": "Impossible d'enregistrer la relation",
   "IsLabel": "est",
   "IsText": "→ est",
   "LoadingMoreLabel": "Chargement…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Recherche…",
   "SearchPlaceholder": "Rechercher des personnes…",
   "ShowOnGraph": "Afficher sur le graphe",
-  "SuccessTitle": "Succès",
   "Title": "Relations",
   "Types": {
     "child": "Enfant",
@@ -38,6 +35,5 @@
     "sibling": "Frère ou sœur",
     "spouse": "Conjoint·e"
   },
-  "UpdateError": "Impossible de mettre à jour la relation",
-  "UpdateSuccess": "Relation mise à jour"
+  "UpdateError": "Impossible de mettre à jour la relation"
 }

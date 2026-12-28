@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Couldn't mark as done",
+  "CouldNotUpdateFrequency": "Couldn't update frequency",
   "DateTooltipFuture": "To keep in touch {frequency}, interact by {date}",
   "Description": "People you want to stay in regular contact with. The most overdue contacts appear first.",
   "DueDateLabel": "Due: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Biweekly",
   "FrequencyNone": "Don't keep in touch",
   "FrequencyQuarterly": "Quarterly",
-  "FrequencyUpdated": "Frequency updated",
   "FrequencyUpdateFailed": "Failed to update frequency",
   "FrequencyWeekly": "Weekly",
   "FrequencyYearly": "Yearly",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Mark as done – {name}",
   "MarkComplete": "Done",
   "MarkCompleteFailed": "Failed to mark as done",
-  "MarkCompleteSuccess": "Marked as done — last interaction set to today",
   "NextDue": "Next due",
   "OverdueBy": "{days} days overdue",
   "OverdueBy_one": "{days} day overdue",

@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatar di {name}",
   "AvatarRequiredTooltip": "L'avatar rende il contatto più personale e memorabile per il destinatario.",
   "CancelButton": "Annullare",
+  "CouldNotShare": "Non è stato possibile condividere quella persona",
   "ErrorDescription": "Impossibile condividere il contatto. Riprova.",
-  "ErrorTitle": "Errore",
+  "ErrorTitle": "Non è stato possibile condividere quella persona",
   "Fields": {
     "addresses": "Indirizzi",
     "avatar": "Avatar",
@@ -39,9 +40,10 @@
   "SendCopyCheckbox": "Inviarmi una copia",
   "SendCopyTooltip": "Riceverai sempre una copia per i tuoi archivi.",
   "SendingButton": "Invio…",
+  "SharedTitle": "Condiviso da una persona",
   "SubmitButton": "Inviare",
   "SubmitButtonWithCount_one": "Inviare a {count} persona",
   "SubmitButtonWithCount_other": "Inviare a {count} persone",
-  "SuccessDescription": "Contatto condiviso.",
+  "SuccessDescription": "Contatto condiviso",
   "SuccessTitle": "Condiviso"
 }

@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Contact",
+  "CouldNotSaveField": "Impossible d'enregistrer ce champ",
   "FieldUpdated": "{label} mis à jour",
   "FirstNamePlaceholder": "Prénom",
   "FirstNameSuccessLabel": "Prénom",

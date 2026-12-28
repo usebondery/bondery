@@ -6,8 +6,9 @@
   "Cancel": "Atcelt",
   "ConflictHint": "Mēs atradām pretrunīgas detaļas. Atlasīt, kuru vērtību saglabāt katram laukam.",
   "Continue": "Turpināt",
+  "CouldNotMerge": "Neizdevās apvienot šos cilvēkus",
   "DifferentPeopleError": "izvēlies divus dažādus personas.",
-  "ErrorTitle": "Kļūda",
+  "ErrorTitle": "Neizdevās sākt apvienošanu",
   "Fields": {
     "avatar": "Iemiesojums",
     "connections": "Savienojumi",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Mēģināt vēlreiz",
   "Merge": "Apvienot",
   "MergeFailed": "Neizdevās apvienot kontaktus.",
-  "MergeSuccess": "Kontakti ir veiksmīgi apvienotas",
+  "MergeSuccess": "Apvienotie kontakti",
   "MergeWithLabel": "saplūst ar",
   "MergingDescription": "Pagaidi, kamēr mēs apvienosim atlasītos kontaktus",
   "MergingTitle": "Notiek kontaktu apvienošana…",
@@ -60,6 +61,5 @@
     "Pick": "Atlasīt personas",
     "Process": "Apstrāde",
     "Resolve": "Atrisināt konfliktus"
-  },
-  "SuccessTitle": "Panākumi"
+  }
 }

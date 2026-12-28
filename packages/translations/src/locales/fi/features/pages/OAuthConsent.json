@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome -laajennus",
   "Deny": "Kiellä",
   "Description": "{clientName} haluaa käyttää Bondery-tiliäsi.",
-  "ErrorTitle": "Valtuutusvirhe",
+  "ErrorTitle": "Valtuuttamista ei voitu suorittaa",
   "InvalidRequest": "Virheellinen valtuutuspyyntö.",
   "LoopbackWarning": "Tämä sovellus toimii tällä tietokoneella (localhost). Jatka vain, jos käynnistit sen itse.",
   "MissingAuthorizationId": "Valtuutuspyyntö puuttuu. Yritä uudelleen sovelluksen kautta.",

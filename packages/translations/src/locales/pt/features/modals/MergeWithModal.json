@@ -6,8 +6,9 @@
   "Cancel": "Cancelar",
   "ConflictHint": "Encontrámos detalhes em conflito. Escolha o valor a manter em cada campo.",
   "Continue": "Continuar",
+  "CouldNotMerge": "Não foi possível juntar essas pessoas",
   "DifferentPeopleError": "Escolha duas pessoas diferentes.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "Não foi possível iniciar a fusão",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Ligações",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Tentar novamente",
   "Merge": "Fundir",
   "MergeFailed": "Não foi possível fundir os contactos.",
-  "MergeSuccess": "Contactos fundidos",
+  "MergeSuccess": "Contactos combinados",
   "MergeWithLabel": "fundir com",
   "MergingDescription": "Aguarde enquanto fundimos os contactos selecionados",
   "MergingTitle": "A fundir contactos…",
@@ -60,6 +61,5 @@
     "Pick": "Escolher pessoas",
     "Process": "A processar",
     "Resolve": "Resolver conflitos"
-  },
-  "SuccessTitle": "Sucesso"
+  }
 }

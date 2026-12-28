@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatar for {name}",
   "AvatarRequiredTooltip": "Avataren gör kontakten mer personlig og minnesverd for mottagaren.",
   "CancelButton": "Annuller",
+  "CouldNotShare": "Kunne ikke dele den person",
   "ErrorDescription": "Kunde ikke dela kontakten. FörSøg igen.",
-  "ErrorTitle": "Fel",
+  "ErrorTitle": "Kunne ikke dele den person",
   "Fields": {
     "addresses": "Adresseer",
     "avatar": "Avatar",
@@ -39,9 +40,10 @@
   "SendCopyCheckbox": "Send kopia till mig",
   "SendCopyTooltip": "Du får alltid en kopia for dina arkiv.",
   "SendingButton": "Sendr…",
+  "SharedTitle": "Person delt",
   "SubmitButton": "Send",
   "SubmitButtonWithCount_one": "Send till {count} person",
   "SubmitButtonWithCount_other": "Send till {count} personer",
-  "SuccessDescription": "Kontakten delades.",
+  "SuccessDescription": "Delt kontakt",
   "SuccessTitle": "Delat"
 }

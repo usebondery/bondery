@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Extensia Chrome Bondery",
   "Deny": "Refuza",
   "Description": "{clientName} cere acces la contul tău Bondery.",
-  "ErrorTitle": "Eroare de autorizare",
+  "ErrorTitle": "Nu s-a putut autoriza",
   "InvalidRequest": "Cerere de autorizare nevalidă.",
   "LoopbackWarning": "Această aplicație rulează pe acest computer (localhost). Continuă doar dacă tu ai pornit-o.",
   "MissingAuthorizationId": "Lipsește cererea de autorizare. Încearcă din nou din aplicație.",

@@ -2,7 +2,7 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { MergeRecommendation } from "@bondery/schemas";
 import { Button } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
@@ -27,17 +27,11 @@ export function HiddenRecommendationCard({ recommendation }: HiddenRecommendatio
   const handleRestore = async () => {
     try {
       await restoreMutation.mutateAsync(recommendation.id);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("RestoreSuccess"),
-          title: t("SuccessTitle"),
-        }),
-      );
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: t("CouldNotRestore"),
         }),
       );
     }

@@ -1,6 +1,7 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
+import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { APP_LANGUAGES_DATA, getAppLanguageExonymKey } from "@bondery/helpers/locale";
 import {
@@ -8,13 +9,7 @@ import {
   findTelephonePrefixOption,
   TELEPHONE_PREFIX_OPTIONS,
 } from "@bondery/helpers/phone";
-import {
-  errorNotificationTemplate,
-  HelpButton,
-  LanguagePicker,
-  loadingNotificationTemplate,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, HelpButton, LanguagePicker } from "@bondery/mantine-next";
 import type {
   ColorSchemePreference,
   DateFormatPreference,
@@ -36,7 +31,11 @@ import {
 } from "@/app/(app)/app/(shell)/settings/components/preferencesFormLayout";
 import { DefaultPhoneCountryPicker } from "@/components/shared/DefaultPhoneCountryPicker";
 import { TimezonePicker } from "@/components/shared/TimezonePicker";
-import { useLanguagesTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useCommonTranslations,
+  useLanguagesTranslations,
+  useSettingsPageTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { useApplyUserLanguage } from "@/lib/i18n/useApplyUserLanguage";
 import { useSettingsQuery, useUpdateSettingsMutation } from "@/lib/query/hooks/useSettings";
 import { SETTINGS_PREFERENCES_SECTION_ID } from "../../settingsSectionIds";
@@ -110,6 +109,7 @@ function parseSettingsPreferences(settings: UserSettings): {
 
 export function PreferencesCard() {
   const t = useSettingsPageTranslations("Preferences");
+  const tCommon = useCommonTranslations();
   const tLanguages = useLanguagesTranslations();
   const { data: settingsResult } = useSettingsQuery();
   const settingsData = settingsResult?.data;
@@ -179,33 +179,15 @@ export function PreferencesCard() {
       return;
     }
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("PleaseWait"),
-        title: t("UpdatingTimezone"),
-      }),
-    });
-
     try {
       await updateSettings.mutateAsync({ timezone: nextTimezone });
-
       setSavedTimezone(nextTimezone);
-
-      notifications.hide(loadingNotification);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("TimezoneUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       setTimezone(savedTimezone);
-
-      notifications.hide(loadingNotification);
       notifications.show(
         errorNotificationTemplate({
-          description: t("TimezoneUpdateError"),
-          title: t("UpdateError"),
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdateTimezone"),
         }),
       );
     }
@@ -217,33 +199,15 @@ export function PreferencesCard() {
       return;
     }
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("PleaseWait"),
-        title: t("UpdatingDefaultPhoneCountry"),
-      }),
-    });
-
     try {
       await updateSettings.mutateAsync({ defaultPhoneCountry: nextCountry });
-
       setSavedDefaultPhoneCountry(nextCountry);
-
-      notifications.hide(loadingNotification);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("DefaultPhoneCountryUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       setDefaultPhonePrefix(callingPrefixFromCountry(savedDefaultPhoneCountry));
-
-      notifications.hide(loadingNotification);
       notifications.show(
         errorNotificationTemplate({
-          description: t("DefaultPhoneCountryUpdateError"),
-          title: t("UpdateError"),
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdateDefaultPhoneCountry"),
         }),
       );
     }
@@ -254,33 +218,15 @@ export function PreferencesCard() {
       return;
     }
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("PleaseWait"),
-        title: t("UpdatingTimeFormat"),
-      }),
-    });
-
     try {
       await updateSettings.mutateAsync({ timeFormat: nextFormat });
-
       setSavedTimeFormat(nextFormat);
-
-      notifications.hide(loadingNotification);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("TimeFormatUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       setTimeFormat(savedTimeFormat);
-
-      notifications.hide(loadingNotification);
       notifications.show(
         errorNotificationTemplate({
-          description: t("TimeFormatUpdateError"),
-          title: t("UpdateError"),
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdateTimeFormat"),
         }),
       );
     }
@@ -291,33 +237,15 @@ export function PreferencesCard() {
       return;
     }
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("PleaseWait"),
-        title: t("UpdatingDateFormat"),
-      }),
-    });
-
     try {
       await updateSettings.mutateAsync({ dateFormat: nextFormat });
-
       setSavedDateFormat(nextFormat);
-
-      notifications.hide(loadingNotification);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("DateFormatUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       setDateFormat(savedDateFormat);
-
-      notifications.hide(loadingNotification);
       notifications.show(
         errorNotificationTemplate({
-          description: t("DateFormatUpdateError"),
-          title: t("UpdateError"),
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdateDateFormat"),
         }),
       );
     }
@@ -331,14 +259,14 @@ export function PreferencesCard() {
         notifications.show(
           errorNotificationTemplate({
             description: t("InvalidReminderTime"),
-            title: t("UpdateError"),
+            title: t("CouldNotUpdateReminderTime"),
           }),
         );
       } else {
         notifications.show(
           errorNotificationTemplate({
             description: payload.message,
-            title: t("UpdateError"),
+            title: t("CouldNotUpdateReminderTime"),
           }),
         );
       }
@@ -351,13 +279,6 @@ export function PreferencesCard() {
       return;
     }
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("PleaseWait"),
-        title: t("UpdatingReminderTime"),
-      }),
-    });
-
     try {
       await updateSettings.mutateAsync({
         reminderSendHour: payload.apiTime,
@@ -365,22 +286,12 @@ export function PreferencesCard() {
 
       setSavedReminderHour(payload.pickerValue);
       setReminderHour(payload.pickerValue);
-
-      notifications.hide(loadingNotification);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("ReminderTimeUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       setReminderHour(savedReminderHour);
-
-      notifications.hide(loadingNotification);
       notifications.show(
         errorNotificationTemplate({
-          description: t("ReminderTimeUpdateError"),
-          title: t("UpdateError"),
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdateReminderTime"),
         }),
       );
     }
@@ -391,34 +302,16 @@ export function PreferencesCard() {
       return;
     }
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("PleaseWait"),
-        title: t("UpdatingLanguage"),
-      }),
-    });
-
     try {
       await updateSettings.mutateAsync({ language: nextLanguage });
-
       setSavedLanguage(nextLanguage);
       await applyUserLanguage(nextLanguage as SupportedLocale);
-
-      notifications.hide(loadingNotification);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("LanguageUpdateSuccess"),
-          title: t("UpdateSuccess"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       setLanguage(savedLanguage);
-
-      notifications.hide(loadingNotification);
       notifications.show(
         errorNotificationTemplate({
-          description: t("LanguageUpdateError"),
-          title: t("UpdateError"),
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdateLanguage"),
         }),
       );
     }

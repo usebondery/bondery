@@ -6,7 +6,7 @@ import { notifications } from "@mantine/notifications";
 interface ShowMergeSuccessNotificationProps {
   /** Label for the follow-up action, such as "View merged contact". */
   actionLabel: string;
-  description: string;
+  description?: string;
   /**
    * Opens the surviving contact. Pass the app router's `push` so the merge
    * notification navigates client-side and keeps the shell state.
@@ -40,6 +40,7 @@ export function showMergeSuccessNotification({
         onClick: () => navigate(personId),
       },
       description,
+      reason: "elsewhere",
       title,
     }),
   );

@@ -3,8 +3,9 @@
   "AvatarDescription": "Аватар {name}",
   "AvatarRequiredTooltip": "Аватар делает контакт более личным и запоминающимся для получателя.",
   "CancelButton": "Отказ",
+  "CouldNotShare": "Не беше възможно да се сподели този човек",
   "ErrorDescription": "Неуспешно поделиться контактом. Повторите попытку.",
-  "ErrorTitle": "Грешка",
+  "ErrorTitle": "Не беше възможно да се сподели този човек",
   "Fields": {
     "addresses": "Адреса",
     "avatar": "Аватар",
@@ -39,11 +40,12 @@
   "SendCopyCheckbox": "Отправить копию мне",
   "SendCopyTooltip": "Ти всегда получите копию для своих записей.",
   "SendingButton": "Отправка…",
+  "SharedTitle": "Споделено от потребител",
   "SubmitButton": "Отправить",
   "SubmitButtonWithCount_few": "Отправить {count} людям",
   "SubmitButtonWithCount_many": "Отправить {count} людям",
   "SubmitButtonWithCount_one": "Отправить {count} човеку",
   "SubmitButtonWithCount_other": "Отправить {count} човека",
-  "SuccessDescription": "Контакт успешно отправлен.",
+  "SuccessDescription": "Споделен контакт",
   "SuccessTitle": "Отправлено"
 }

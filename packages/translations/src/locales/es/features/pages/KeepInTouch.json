@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "No ha sido posible marcarlo como hecho",
+  "CouldNotUpdateFrequency": "No se ha podido actualizar la frecuencia",
   "DateTooltipFuture": "Para mantener el contacto {frequency}, interactúa antes del {date}",
   "Description": "Personas con las que quieres mantenerte en contacto con regularidad. Los contactos más atrasados aparecen primero.",
   "DueDateLabel": "Vence: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Cada dos semanas",
   "FrequencyNone": "No mantener el contacto",
   "FrequencyQuarterly": "Cada trimestre",
-  "FrequencyUpdated": "Frecuencia actualizada",
   "FrequencyUpdateFailed": "No se ha podido actualizar la frecuencia",
   "FrequencyWeekly": "Cada semana",
   "FrequencyYearly": "Cada año",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Marcar como hecho – {name}",
   "MarkComplete": "Hecho",
   "MarkCompleteFailed": "No se ha podido marcar como hecho",
-  "MarkCompleteSuccess": "Marcado como hecho — la última interacción se ha fijado a hoy",
   "NextDue": "Próximo vencimiento",
   "OverdueBy": "Atrasado {days} días",
   "OverdueBy_one": "Atrasado {days} día",

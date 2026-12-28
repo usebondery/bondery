@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Contact",
+  "CouldNotSaveField": "Dat veld kon niet worden opgeslagen",
   "FieldUpdated": "{label} bijgewerkt",
   "FirstNamePlaceholder": "Voornaam",
   "FirstNameSuccessLabel": "Voornaam",

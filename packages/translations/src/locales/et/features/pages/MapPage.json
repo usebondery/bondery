@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Otsi nime või aadressi järgi…",
   "Back": "Tagasi",
+  "CouldNotFindLocation": "Teie asukohta ei õnnestunud leida",
   "Empty": "Koordinaatidega kontakte veel pole. Lisa aadress või asukoht, et alustada.",
   "MyLocation": "Minu asukoht",
   "MyLocationDenied": "Asukoha ligipääs on blokeeritud. Luba asukoht selle saidi jaoks brauseri seadetes ja proovi uuesti.",

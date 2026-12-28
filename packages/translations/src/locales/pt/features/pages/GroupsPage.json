@@ -7,10 +7,12 @@
     "ColorInput": "Cor",
     "ColorPlaceholder": "Escolher cor",
     "ColorRequired": "Selecione uma cor",
+    "CouldNotCreate": "Não foi possível criar {name}",
+    "CreatedTitle": "Criado por {name}",
     "CreateFailed": "Não foi possível criar o grupo",
     "CreateGroup": "Criar grupo",
     "EmojiRequired": "Selecione um emoji",
-    "ErrorTitle": "Erro",
+    "ErrorTitle": "Não foi possível criar o grupo",
     "LabelInput": "Etiqueta",
     "LabelPlaceholder": "p.ex. Família, Trabalho, Amigos",
     "LabelRequired": "Adicione uma etiqueta",
@@ -24,7 +26,6 @@
     "NoContactsFound": "Nenhum contacto encontrado",
     "SearchingLabel": "A pesquisar…",
     "SuccessDescription": "Grupo criado",
-    "SuccessTitle": "Sucesso",
     "Title": "Adicionar novo grupo"
   },
   "AddPeopleModal": {
@@ -38,8 +39,9 @@
     "AllAlreadyInGroup": "Todos os contactos selecionados já estavam em {groupLabel}",
     "Cancel": "Cancelar",
     "Close": "Fechar",
+    "CouldNotAdd": "Não foi possível adicionar pessoas ao {groupLabel}",
     "EmptyState": "Todos os contactos já estão neste grupo, ou ainda não tem contactos.",
-    "ErrorTitle": "Erro",
+    "ErrorTitle": "Não foi possível adicionar pessoas ao grupo",
     "LoadError": "Não foi possível carregar os contactos",
     "LoadingMoreLabel": "A carregar mais…",
     "LoadMoreError": "Não foi possível carregar mais pessoas.",
@@ -50,9 +52,6 @@
     "SearchingLabel": "A pesquisar…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} já estava no grupo)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} já estavam no grupo)",
-    "SuccessMessage_one": "1 contacto adicionado a {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} contactos adicionados a {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Sucesso",
     "Title": "Adicionar pessoas a {groupLabel}"
   },
   "AddPeopleToGroup": "Adicionar pessoas ao grupo",
@@ -60,6 +59,7 @@
   "ContactCount_other": "{count} pessoas",
   "CreateNewGroup": "Criar novo grupo",
   "DeleteGroup": {
+    "CouldNotDelete": "Não foi possível eliminar {name}",
     "ErrorDescription": "Não foi possível eliminar o grupo. Tente novamente.",
     "LoadingDescription": "A eliminar o grupo «{label}»",
     "Message": "Tem a certeza de que quer eliminar «{label}»? Esta ação não pode ser anulada. Os contactos deste grupo não serão eliminados.",
@@ -68,10 +68,12 @@
   },
   "Duplicate": "Duplicar",
   "DuplicateGroup": {
+    "CouldNotDuplicate": "Não foi possível duplicar {name}",
+    "CreatedTitle": "Duplicado: {name}",
     "DuplicatedName": "{name} (cópia)",
     "ErrorDescription": "Não foi possível duplicar o grupo. Tente novamente.",
     "LoadingDescription": "A duplicar o grupo «{label}»",
-    "SuccessDescription": "Grupo duplicado"
+    "SuccessDescription": "Agrupar duplicados"
   },
   "Edit": "Editar",
   "EditGroupModal": {
@@ -79,8 +81,9 @@
     "ColorInput": "Cor",
     "ColorPlaceholder": "Escolher cor",
     "ColorRequired": "Selecione uma cor",
+    "CouldNotSave": "Não foi possível guardar {name}",
     "EmojiRequired": "Selecione um emoji",
-    "ErrorTitle": "Erro",
+    "ErrorTitle": "Não foi possível guardar o grupo",
     "LabelInput": "Etiqueta",
     "LabelPlaceholder": "p.ex. Família, Trabalho, Amigos",
     "LabelRequired": "Adicione uma etiqueta",
@@ -89,7 +92,6 @@
     "LoadingTitle": "A guardar…",
     "SaveChanges": "Guardar alterações",
     "SuccessDescription": "Grupo atualizado",
-    "SuccessTitle": "Sucesso",
     "Title": "Editar grupo",
     "UpdateFailed": "Não foi possível atualizar o grupo"
   },

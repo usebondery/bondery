@@ -17,6 +17,7 @@ export function informationNotificationTemplate({
   action,
   title,
   description,
+  id,
   radius = "xl",
   icon = createElement(IconInfoCircle, { size: 18 }),
 }: InformationNotificationTemplateProps): NotificationPayload {
@@ -25,6 +26,7 @@ export function informationNotificationTemplate({
     color: "blue",
     description,
     icon,
+    id,
     radius,
     title,
   });

@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Contact",
+  "CouldNotSaveField": "Couldn't save that field",
   "FieldUpdated": "{label} updated",
   "FirstNamePlaceholder": "First name",
   "FirstNameSuccessLabel": "First",

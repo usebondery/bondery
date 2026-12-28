@@ -3,8 +3,9 @@
   "AvatarDescription": "{name} profil fotoğrafı",
   "AvatarRequiredTooltip": "Profil fotoğrafı alıcı için kişiyi daha samimi gösterir.",
   "CancelButton": "İptal",
+  "CouldNotShare": "O kişiyi paylaşmak mümkün değildi",
   "ErrorDescription": "Kişi paylaşılamadı. Yeniden dene.",
-  "ErrorTitle": "Hata",
+  "ErrorTitle": "O kişiyi paylaşmak mümkün değildi",
   "Fields": {
     "addresses": "Adresler",
     "avatar": "Profil fotoğrafı",
@@ -39,9 +40,10 @@
   "SendCopyCheckbox": "Bana kopya gönder",
   "SendCopyTooltip": "Kayıtların için her zaman bir kopya alırsın.",
   "SendingButton": "Gönderiliyor…",
+  "SharedTitle": "Kişi paylaştı",
   "SubmitButton": "Gönder",
   "SubmitButtonWithCount_one": "{count} kişiye gönder",
   "SubmitButtonWithCount_other": "{count} kişiye gönder",
-  "SuccessDescription": "Kişi paylaşıldı.",
+  "SuccessDescription": "Paylaşılan kişi",
   "SuccessTitle": "Paylaşıldı"
 }

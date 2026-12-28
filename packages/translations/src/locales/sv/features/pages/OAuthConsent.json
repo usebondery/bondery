@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome-tillägg",
   "Deny": "Neka",
   "Description": "{clientName} vill komma åt ditt Bondery-konto.",
-  "ErrorTitle": "Auktoriseringsfel",
+  "ErrorTitle": "Det gick inte att auktorisera",
   "InvalidRequest": "Ogiltig auktoriseringsbegäran.",
   "LoopbackWarning": "Appen körs på den här datorn (localhost). Fortsätt bara om du startade den själv.",
   "MissingAuthorizationId": "Auktoriseringsbegäran saknas. Försök igen via appen.",

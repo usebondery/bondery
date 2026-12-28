@@ -3,8 +3,9 @@
   "AvatarDescription": "Аватар {name}",
   "AvatarRequiredTooltip": "Аватар делает контакт более личним і запам’ятовуваним для отримателя.",
   "CancelButton": "Скасувати",
+  "CouldNotShare": "Не вдалося поділитися цією особою",
   "ErrorDescription": "Не вдалося піділитися контактом. Спробуйте ще раз.",
-  "ErrorTitle": "Помилка",
+  "ErrorTitle": "Не вдалося поділитися цією особою",
   "Fields": {
     "addresses": "Адреса",
     "avatar": "Аватар",
@@ -39,11 +40,12 @@
   "SendCopyCheckbox": "Надіслить копию мне",
   "SendCopyTooltip": "Ви завжди отримите копию для своих записей.",
   "SendingButton": "Надіслка…",
+  "SharedTitle": "Користувач поділився",
   "SubmitButton": "Надіслить",
   "SubmitButtonWithCount_few": "Надіслить {count} людям",
   "SubmitButtonWithCount_many": "Надіслить {count} людям",
   "SubmitButtonWithCount_one": "Надіслить {count} осібу",
   "SubmitButtonWithCount_other": "Надіслить {count} особи",
-  "SuccessDescription": "Контакт успішале надісллен.",
+  "SuccessDescription": "Контакт, доступ до якого надано",
   "SuccessTitle": "Надіслано"
 }

@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Hľadať podľa mena alebo adresy…",
   "Back": "Späť",
+  "CouldNotFindLocation": "Nepodarilo sa nájsť vašu polohu",
   "Empty": "Zatiaľ nie sú žiadne kontakty so súradnicami. Pridajte adresu alebo miesto.",
   "MyLocation": "Moja poloha",
   "MyLocationDenied": "Prístup k polohe je zablokovaný. Povoľte polohu pre túto stránku v nastaveniach prehliadača a skúste to znova.",

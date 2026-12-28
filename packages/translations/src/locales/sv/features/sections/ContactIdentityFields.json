@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "kontakt",
+  "CouldNotSaveField": "Det gick inte att spara det fältet",
   "FieldUpdated": "{label} uppdaterad",
   "FirstNamePlaceholder": "Förnamn",
   "FirstNameSuccessLabel": "Förnamn",

@@ -6,8 +6,9 @@
   "Cancel": "Tühista",
   "ConflictHint": "Leidsime vastuolulised detailid. Vali iga välja jaoks säilitatav väärtus.",
   "Continue": "Jätka",
+  "CouldNotMerge": "Neid inimesi ei õnnestunud ühendada",
   "DifferentPeopleError": "Vali kaks erinevat inimest.",
-  "ErrorTitle": "Viga",
+  "ErrorTitle": "Ühendamist ei õnnestunud alustada",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Ühendused",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Proovi uuesti",
   "Merge": "Ühenda",
   "MergeFailed": "Kontaktide ühendamine ei õnnestunud.",
-  "MergeSuccess": "Kontaktid ühendati edukalt",
+  "MergeSuccess": "Kontaktid ühendatud",
   "MergeWithLabel": "ühenda",
   "MergingDescription": "Oota, kuni ühendame valitud kontaktid",
   "MergingTitle": "Ühendan kontakte…",
@@ -60,6 +61,5 @@
     "Pick": "Vali inimesed",
     "Process": "Töötle",
     "Resolve": "Lahenda vastuolud"
-  },
-  "SuccessTitle": "Õnnestus"
+  }
 }

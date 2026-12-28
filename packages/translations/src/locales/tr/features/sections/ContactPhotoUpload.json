@@ -5,11 +5,9 @@
   "DragImageHere": "Görseli buraya sürükle veya seçmek için tıkla",
   "InvalidFile": "Geçersiz dosya",
   "PhotoUpdateError": "Kişi fotoğrafı güncellenemedi",
-  "PhotoUpdateSuccess": "Kişi fotoğrafı güncellendi",
   "PleaseWait": "Bekle",
   "TitleModal": "Kişi fotoğrafı yükle",
-  "UpdateError": "Hata",
+  "UpdateError": "Fotoğraf güncellenemedi",
   "UpdateProfilePhoto": "Kişi fotoğrafını güncelle",
-  "UpdateSuccess": "Başarılı",
   "UploadingPhoto": "Yükleniyor…"
 }

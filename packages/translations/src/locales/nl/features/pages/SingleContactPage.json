@@ -2,7 +2,6 @@
   "Description": "Bekijk en beheer de gegevens van je contact.",
   "DetailsPageTitle": "Gegevens van persoon",
   "FirstNameRequired": "Voornaam is verplicht",
-  "LanguageUpdated": "Taal bijgewerkt",
   "LanguageUpdateFailed": "Kan taal niet bijwerken",
   "lessThanMinuteAgo": "minder dan een minuut geleden",
   "MyselfPageDescription": "Je profielkaart. Deze informatie wordt gedeeld als je je contact verstuurt of deelt.",
@@ -19,7 +18,6 @@
   "PersonNotSelected": "Selecteer een persoon om de gegevens te bekijken.",
   "ProfileNotFound": "Profiel niet gevonden",
   "ProfileNotFoundDescription": "Je profielcontact is niet gevonden.",
-  "TimezoneUpdated": "Tijdzone bijgewerkt",
   "TimezoneUpdateFailed": "Kan tijdzone niet bijwerken",
   "Title": "Contactgegevens",
   "ValidationErrorTitle": "Validatiefout"

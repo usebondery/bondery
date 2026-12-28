@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nelze označit jako hotové",
+  "CouldNotUpdateFrequency": "Nelze aktualizovat frekvenci",
   "DateTooltipFuture": "Pro udržení kontaktu {frequency}, oslovte je do {date}",
   "Description": "Lidé, se kterými chcete být v pravidelném kontaktu. Nejdéle nekontaktovaní se zobrazí jako první.",
   "DueDateLabel": "Termín: {date}",
@@ -13,7 +15,6 @@
   "FrequencyBiweekly": "Každé dva týdny",
   "FrequencyNone": "Neudržovat kontakt",
   "FrequencyQuarterly": "Čtvrtletně",
-  "FrequencyUpdated": "Frekvence aktualizována",
   "FrequencyUpdateFailed": "Nepodařilo se aktualizovat frekvenci",
   "FrequencyWeekly": "Týdně",
   "FrequencyYearly": "Ročně",
@@ -27,7 +28,6 @@
   "MarkAsDoneFor": "Označit jako hotové – {name}",
   "MarkComplete": "Hotovo",
   "MarkCompleteFailed": "Nepodařilo se označit jako hotové",
-  "MarkCompleteSuccess": "Označeno jako hotové — poslední interakce nastavena na dnešek",
   "NextDue": "Příští kontakt",
   "OverdueBy": "{days} dní po termínu",
   "OverdueBy_few": "{days} dny po termínu",

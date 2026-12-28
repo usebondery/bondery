@@ -27,7 +27,10 @@
     "search": "Søk…",
     "select": "Velg",
     "viewContacts": "Se kontakter",
-    "viewMergedContact": "Se sammenslått kontakt"
+    "viewGroup": "Vis gruppe",
+    "viewInteraction": "Vis interaksjon",
+    "viewMergedContact": "Se sammenslått kontakt",
+    "viewPerson": "Vis person"
   },
   "app": {
     "description": "Den personlige CRM-en med åpen kildekode, for bedre bånd."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Legger til …",
     "closeToast": "Lukk varsel",
+    "couldNotSave": "Kunne ikke lagre",
     "creating": "Oppretter …",
     "deleting": "Sletter …",
     "duplicating": "Dupliserer …",
@@ -253,7 +257,7 @@
     "savedTitle": "Lagret",
     "saving": "Lagrer …",
     "sending": "Sender …",
-    "successTitle": "Fullført",
+    "tryAgain": "Prøv igjen",
     "unknownError": "Ukjent feil"
   }
 }

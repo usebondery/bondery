@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatar von {name}",
   "AvatarRequiredTooltip": "Der Avatar macht den Kontakt für den Empfänger persönlicher und einprägsamer.",
   "CancelButton": "Abbrechen",
+  "CouldNotShare": "Није могуће поделити ту особу",
   "ErrorDescription": "Kontakt konnte nicht geteilt werden. Bitte versuche es erneut.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Није могуће поделити ту особу",
   "Fields": {
     "addresses": "Adressen",
     "avatar": "Avatar",
@@ -39,10 +40,11 @@
   "SendCopyCheckbox": "Kopie an mich senden",
   "SendCopyTooltip": "Du erhältst immer eine Kopie für deine Unterlagen.",
   "SendingButton": "Wird gesendet…",
+  "SharedTitle": "Лице поделило",
   "SubmitButton": "Senden",
   "SubmitButtonWithCount_few": "An {count} Personen senden",
   "SubmitButtonWithCount_one": "An {count} Person senden",
   "SubmitButtonWithCount_other": "An {count} Personen senden",
-  "SuccessDescription": "Kontakt erfolgreich geteilt.",
+  "SuccessDescription": "Контакт подељен",
   "SuccessTitle": "Geteilt"
 }

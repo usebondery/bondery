@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Kon niet als voltooid markeren",
+  "CouldNotUpdateFrequency": "Kon de frequentie niet bijwerken",
   "DateTooltipFuture": "Om contact te houden ({frequency}), heb voor {date} interactie",
   "Description": "Personen met wie je regelmatig contact wilt houden. De meest achterstallige contacten staan bovenaan.",
   "DueDateLabel": "Deadline: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Tweewekelijks",
   "FrequencyNone": "Geen contact houden",
   "FrequencyQuarterly": "Per kwartaal",
-  "FrequencyUpdated": "Frequentie bijgewerkt",
   "FrequencyUpdateFailed": "Kan frequentie niet bijwerken",
   "FrequencyWeekly": "Wekelijks",
   "FrequencyYearly": "Jaarlijks",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Als gedaan markeren – {name}",
   "MarkComplete": "Klaar",
   "MarkCompleteFailed": "Kan niet als gedaan markeren",
-  "MarkCompleteSuccess": "Als gedaan gemarkeerd — laatste interactie op vandaag gezet",
   "NextDue": "Volgende keer",
   "OverdueBy": "{days} dagen te laat",
   "OverdueBy_one": "{days} dag te laat",

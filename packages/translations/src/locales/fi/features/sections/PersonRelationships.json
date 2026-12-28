@@ -2,11 +2,9 @@
   "AddAction": "Lisää",
   "AddHint": "Lisätäksesi suhteen täytä kaikki kentät",
   "CreateError": "Suhteen lisäys epäonnistui",
-  "CreateSuccess": "Suhde lisättiin",
   "DeleteError": "Suhteen poisto epäonnistui",
-  "DeleteSuccess": "Suhde poistettiin",
   "Empty": "Ei vielä suhteita.",
-  "ErrorTitle": "Virhe",
+  "ErrorTitle": "Suhdetta ei voitu tallentaa",
   "IsLabel": "on",
   "IsText": "->on",
   "LoadingMoreLabel": "Ladataan lisää…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Haetaan…",
   "SearchPlaceholder": "Hae henkilöitä…",
   "ShowOnGraph": "Näytä graafissa",
-  "SuccessTitle": "Onnistui",
   "Title": "Suhteet",
   "Types": {
     "child": "Lapsi",
@@ -38,6 +35,5 @@
     "sibling": "Sisarus",
     "spouse": "Puoliso"
   },
-  "UpdateError": "Suhteen päivitys epäonnistui",
-  "UpdateSuccess": "Suhde päivitettiin"
+  "UpdateError": "Suhteen päivitys epäonnistui"
 }

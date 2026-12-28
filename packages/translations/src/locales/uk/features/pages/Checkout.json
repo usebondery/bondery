@@ -10,7 +10,7 @@
   "paymentBlockedMessage": "Не вдалося обробити платіж після нескольких спроб. Оновіть платіжние дані, щоб відновити Premium.",
   "paymentBlockedTitle": "Требуется оплата",
   "successMessage": "300 сообщений И І в месяц і усі функції Premium.",
-  "successTitle": "У вас Premium!",
+  "successTitle": "Тепер ви — користувач преміум-версії",
   "upgradePendingMessage": "Обліковий запис скоро перейдєт на Premium.",
   "upgradePendingTitle": "Платєж отримен",
   "upgradesDisabledTooltip": "Переход на Premium поки що недоступний. Загляните позже.",

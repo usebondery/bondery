@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Контакт",
+  "CouldNotSaveField": "Не можа да се запише това поле",
   "FieldUpdated": "Поле „{label}” обновлено",
   "FirstNamePlaceholder": "Имя",
   "FirstNameSuccessLabel": "Имя",

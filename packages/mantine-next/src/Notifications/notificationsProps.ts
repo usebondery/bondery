@@ -19,3 +19,11 @@ export const BONDERY_NOTIFICATIONS_PROPS = {
   position: "top-center",
   withAutoCloseProgress: true,
 } as const;
+
+/**
+ * How long a notification with an action stays open.
+ *
+ * The action is a shortcut, not the only path. The extra time lets the user
+ * notice it and take it without rushing. Set here, not at each call.
+ */
+export const ACTION_NOTIFICATION_AUTO_CLOSE_MS = 10_000;

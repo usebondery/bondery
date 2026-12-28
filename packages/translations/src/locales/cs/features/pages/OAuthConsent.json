@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Rozšíření Bondery pro Chrome",
   "Deny": "Zamítnout",
   "Description": "{clientName} žádá o přístup k vašemu účtu Bondery.",
-  "ErrorTitle": "Chyba autorizace",
+  "ErrorTitle": "Nepodařilo se ověřit",
   "InvalidRequest": "Neplatný autorizační požadavek.",
   "LoopbackWarning": "Tato aplikace běží na tomto počítači (localhost). Pokračujte, jen pokud jste ji spustili vy.",
   "MissingAuthorizationId": "Chybí autorizační požadavek. Zkuste to prosím znovu z aplikace.",

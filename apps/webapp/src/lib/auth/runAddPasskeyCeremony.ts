@@ -82,7 +82,7 @@ export async function runAddPasskeyCeremony(input: {
       notifications.show(
         errorNotificationTemplate({
           description: getAuthUserFacingError(updateError, input.tCommon),
-          title: input.tCommon("feedback.errorTitle"),
+          title: input.createErrorTitle,
         }),
       );
     }

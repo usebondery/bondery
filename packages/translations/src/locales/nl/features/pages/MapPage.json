@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Zoeken op naam of adres…",
   "Back": "Terug",
+  "CouldNotFindLocation": "Je locatie kon niet worden gevonden",
   "Empty": "Nog geen contacten met coördinaten. Voeg een adres of locatie toe om te beginnen.",
   "MyLocation": "Mijn locatie",
   "MyLocationDenied": "Locatietoegang is geblokkeerd. Sta locatie toe voor deze site in je browserinstellingen en probeer het opnieuw.",

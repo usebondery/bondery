@@ -1,5 +1,6 @@
 {
   "ContactNameFallback": "Stik",
+  "CouldNotSaveField": "Tega polja ni bilo mogoče shraniti",
   "FieldUpdated": "{label} aktualizované",
   "FirstNamePlaceholder": "Meno",
   "FirstNameSuccessLabel": "Meno",

@@ -254,6 +254,7 @@ export function useEmbeddedCheckout({
               notifications.show(
                 successNotificationTemplate({
                   description: t("successMessage"),
+                  reason: "invisible",
                   title: t("successTitle"),
                 }),
               );

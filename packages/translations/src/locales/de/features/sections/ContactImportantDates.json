@@ -7,13 +7,12 @@
   "DeleteAction": "Löschen",
   "DraftIncompleteError": "Um einen neuen Termin hinzuzufügen, gib alle Informationen an.",
   "Empty": "Noch keine wichtigen Termine.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Die Termine konnten nicht gespeichert werden",
   "NotePlaceholder": "Optionale Notiz",
   "NotifyDayBefore": "{count} Tag vorher benachrichtigen",
   "NotifyDaysBefore": "{count} Tage vorher benachrichtigen",
   "NotifyMe": "Mich benachrichtigen",
   "NotifyNone": "Nicht benachrichtigen",
-  "SuccessTitle": "Erfolg",
   "Title": "Wichtige Termine",
   "TypeDisabledBirthdateHint": "{firstName} hat bereits ein Geburtsdatum festgelegt",
   "TypeDisabledHint": "{firstName} hat bereits ein Geburtsdatum oder einen Namenstag festgelegt",
@@ -27,6 +26,5 @@
     "other": "Sonstiges"
   },
   "UniqueTypeError": "Es kann nur ein {type} hinzugefügt werden.",
-  "UpdateError": "Wichtige Termine konnten nicht aktualisiert werden",
-  "UpdateSuccess": "Wichtige Termine erfolgreich aktualisiert"
+  "UpdateError": "Wichtige Termine konnten nicht aktualisiert werden"
 }

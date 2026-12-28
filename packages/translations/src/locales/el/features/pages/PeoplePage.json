@@ -2,8 +2,10 @@
   "AddContactModal": {
     "AddToBondery": "Προσθήκη στο Bondery",
     "Cancel": "Ακύρωση",
+    "CouldNotCreate": "Δεν ήταν δυνατή η προσθήκη του {name}",
+    "CreatedTitle": "Προστέθηκε το {name}",
     "CreateFailed": "Δεν δημιουργήθηκε η επαφή. Δοκίμασε ξανά.",
-    "ErrorTitle": "Σφάλμα",
+    "ErrorTitle": "Δεν ήταν δυνατή η προσθήκη του ατόμου",
     "FullNameInput": "Ονοματεπώνυμο",
     "InvalidName": "Πρόσθεσε ένα έγκυρο όνομα",
     "LinkedInInput": "LinkedIn",
@@ -12,12 +14,12 @@
     "LoadingTitle": "Δημιουργία επαφής…",
     "NameRequired": "Πρόσθεσε ένα όνομα",
     "NameTooLong": "Το όνομα πρέπει να έχει το πολύ {max} χαρακτήρες",
-    "SuccessDescription": "Η επαφή δημιουργήθηκε",
-    "SuccessTitle": "Επιτυχία",
+    "SuccessDescription": "Δημιουργήθηκε επαφή",
     "Title": "Δημιουργία ατόμου"
   },
   "AddPerson": "Δημιουργία ατόμου",
   "DeleteContact": {
+    "CouldNotDelete": "Δεν ήταν δυνατή η διαγραφή του {name}",
     "ErrorDescription": "Δεν διαγράφηκε η επαφή. Δοκίμασε ξανά.",
     "LoadingDescription": "Περίμενε όσο διαγράφουμε αυτή την επαφή",
     "LoadingTitle": "Διαγραφή επαφής…",
@@ -26,13 +28,14 @@
     "Title": "Να διαγραφεί {name};"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Δεν ήταν δυνατή η διαγραφή αυτού του ατόμου",
+    "CouldNotDelete_other": "Δεν ήταν δυνατή η διαγραφή {count} ατόμων",
     "ErrorDescription": "Δεν διαγράφηκαν οι επαφές. Δοκίμασε ξανά.",
     "LoadingDescription": "Περίμενε όσο διαγράφουμε τις επιλεγμένες επαφές",
     "LoadingTitle": "Διαγραφή επαφών…",
     "Message_one": "Θέλεις σίγουρα να διαγράψεις {count} επιλεγμένη επαφή; Η ενέργεια δεν αναιρείται.",
     "Message_other": "Θέλεις σίγουρα να διαγράψεις {count} επιλεγμένες επαφές; Η ενέργεια δεν αναιρείται.",
     "MessageAllMatching": "Θέλεις σίγουρα να διαγράψεις όλες τις επαφές που ταιριάζουν; Η ενέργεια δεν αναιρείται.",
-    "SuccessDescription": "Επαφές που διαγράφηκαν: {count}",
     "Title_one": "Διαγραφή {count} επαφής;",
     "Title_other": "Διαγραφή {count} επαφών;",
     "TitleAllMatching": "Διαγραφή όλων των επαφών που ταιριάζουν;"

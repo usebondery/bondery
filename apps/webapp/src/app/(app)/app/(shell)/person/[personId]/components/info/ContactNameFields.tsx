@@ -2,7 +2,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { firstZodErrorMessage } from "@bondery/schemas";
 import { Box, Group, Stack, Title, UnstyledButton, VisuallyHidden } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
@@ -113,13 +113,6 @@ function usePersonNameFields(
       await updateContactMutation.mutateAsync({ [field]: value });
 
       persistNameField(field, value);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: copy.nameFieldUpdated(config.successLabel),
-          title: copy.savedTitle,
-        }),
-      );
     } catch {
       const message = copy.updateFieldFailed(field);
       setFieldError(field, message);

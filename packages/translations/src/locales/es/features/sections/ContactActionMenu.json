@@ -4,8 +4,7 @@
   "CannotMergeMyself": "No puedes fusionar tu propia ficha de contacto con otras",
   "DeleteContact": "Eliminar contacto",
   "DownloadVCard": "Descargar vCard",
-  "ExportError": "Error",
+  "ExportError": "No se ha podido descargar la vCard",
   "ExportErrorDescription": "No se ha podido exportar el contacto. Inténtalo de nuevo.",
-  "ExportSuccess": "Hecho",
-  "ExportSuccessDescription": "Contacto exportado como vCard"
+  "ExportSuccessDescription": "vCard descargada"
 }

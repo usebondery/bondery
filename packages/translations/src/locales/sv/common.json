@@ -27,7 +27,10 @@
     "search": "Sök…",
     "select": "Markera",
     "viewContacts": "Visa kontakter",
-    "viewMergedContact": "Visa sammanslagen kontakt"
+    "viewGroup": "Visa grupp",
+    "viewInteraction": "Visa interaktion",
+    "viewMergedContact": "Visa sammanslagen kontakt",
+    "viewPerson": "Visa person"
   },
   "app": {
     "description": "Det personliga CRM:et med öppen källkod för starkare relationer."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Lägger till…",
     "closeToast": "Stäng avisering",
+    "couldNotSave": "Det gick inte att spara",
     "creating": "Skapar…",
     "deleting": "Tar bort…",
     "duplicating": "Duplicerar…",
@@ -253,7 +257,7 @@
     "savedTitle": "Sparat",
     "saving": "Sparar…",
     "sending": "Skickar…",
-    "successTitle": "Klart",
+    "tryAgain": "Försök igen",
     "unknownError": "Okänt fel"
   }
 }

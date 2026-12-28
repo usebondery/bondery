@@ -142,13 +142,13 @@ export function ConfirmClient({
 
   const showIdentityError = useCallback(
     (status: ConfirmIdentityStatus) => {
-      notifications.show({
-        id: `confirm-identity-${status}`,
-        ...errorNotificationTemplate({
+      notifications.show(
+        errorNotificationTemplate({
           description: status === "mismatch" ? t("ConfirmMismatch") : t("ConfirmStillStale"),
+          id: `confirm-identity-${status}`,
           title: t("ConfirmTitle"),
         }),
-      });
+      );
     },
     [t],
   );
@@ -162,13 +162,13 @@ export function ConfirmClient({
       returnHandledRef.current = true;
       // A failed return used to fall through to the picker with no message, so a
       // rejected link looked like a dead button. Say what happened.
-      notifications.show({
-        id: `confirm-return-error-${queryError}`,
-        ...errorNotificationTemplate({
+      notifications.show(
+        errorNotificationTemplate({
           description: getAuthUserFacingError({ code: queryError }, tCommon),
+          id: `confirm-return-error-${queryError}`,
           title: t("AuthenticationError"),
         }),
-      });
+      );
       setMethodPickerOpen(true);
       return;
     }

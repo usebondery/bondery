@@ -4,8 +4,7 @@
   "CannotMergeMyself": "Tu nevari apvienot savu kontakta kartīti ar citiem",
   "DeleteContact": "Dzēst kontaktu",
   "DownloadVCard": "Lejupielādēt vCard",
-  "ExportError": "Kļūda",
+  "ExportError": "Neizdevās lejupielādēt vCard",
   "ExportErrorDescription": "Neizdevās eksportēt kontaktu. Mēģini vēlreiz.",
-  "ExportSuccess": "Panākumi",
-  "ExportSuccessDescription": "Kontakts eksportēta kā vCard"
+  "ExportSuccessDescription": "vCard lejupielādēta"
 }

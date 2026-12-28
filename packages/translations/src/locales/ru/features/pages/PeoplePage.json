@@ -2,8 +2,10 @@
   "AddContactModal": {
     "AddToBondery": "Добавить в Bondery",
     "Cancel": "Отменить",
+    "CouldNotCreate": "Не удалось добавить {name}",
+    "CreatedTitle": "Добавлено {name}",
     "CreateFailed": "Не удалось создать контакт. Попробуйте снова.",
-    "ErrorTitle": "Ошибка",
+    "ErrorTitle": "Не удалось добавить человека",
     "FullNameInput": "Полное имя",
     "InvalidName": "Укажите корректное имя",
     "LinkedInInput": "LinkedIn",
@@ -13,11 +15,11 @@
     "NameRequired": "Укажите имя",
     "NameTooLong": "Имя должно содержать не более {max} символов",
     "SuccessDescription": "Контакт создан",
-    "SuccessTitle": "Готово",
     "Title": "Создать человека"
   },
   "AddPerson": "Создать человека",
   "DeleteContact": {
+    "CouldNotDelete": "Не удалось удалить {name}",
     "ErrorDescription": "Не удалось удалить контакт. Попробуйте снова.",
     "LoadingDescription": "Подождите, пока удаляется контакт",
     "LoadingTitle": "Удаление контакта…",
@@ -26,6 +28,10 @@
     "Title": "Удалить {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_few": "Не удалось удалить {count} человека",
+    "CouldNotDelete_many": "Не удалось удалить {count} человек",
+    "CouldNotDelete_one": "Не удалось удалить {count} человека",
+    "CouldNotDelete_other": "Не удалось удалить {count} человек",
     "ErrorDescription": "Не удалось удалить контакты. Попробуйте снова.",
     "LoadingDescription": "Подождите, пока удаляются выбранные контакты",
     "LoadingTitle": "Удаление контактов…",
@@ -34,7 +40,6 @@
     "Message_one": "Удалить {count} выбранный контакт? Это нельзя отменить.",
     "Message_other": "Удалить {count} выбранного контакта? Это нельзя отменить.",
     "MessageAllMatching": "Удалить все подходящие контакты? Это нельзя отменить.",
-    "SuccessDescription": "Удалено контактов: {count}",
     "Title_few": "Удалить {count} контакта?",
     "Title_many": "Удалить {count} контактов?",
     "Title_one": "Удалить {count} контакт?",

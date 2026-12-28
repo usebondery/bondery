@@ -7,13 +7,12 @@
   "DeleteAction": "Usuń",
   "DraftIncompleteError": "Dla přidání nového data vyplňte všechny informace.",
   "Empty": "Zatím žádná důležitá data.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Nie udało się zapisać dat",
   "NotePlaceholder": "Volitelná poznámka",
   "NotifyDayBefore": "Upozornit {count} den předem",
   "NotifyDaysBefore": "Upozornit {count} dny předem",
   "NotifyMe": "Upozornit mě",
   "NotifyNone": "Neupozorňovat",
-  "SuccessTitle": "Úspěch",
   "Title": "Důležitá data",
   "TypeDisabledBirthdateHint": "{firstName} už má definované narozeniny",
   "TypeDisabledHint": "{firstName} už má definované narozeniny lub jmeniny",
@@ -27,6 +26,5 @@
     "other": "Inne"
   },
   "UniqueTypeError": "Lze přidat pouze jedny {type}.",
-  "UpdateError": "Důležitá data se nepodařilo aktualizovat",
-  "UpdateSuccess": "Důležitá data byla úspěšně aktualizována"
+  "UpdateError": "Důležitá data se nepodařilo aktualizovat"
 }

@@ -2,11 +2,9 @@
   "AddAction": "Ekle",
   "AddHint": "Bağlantı eklemek için tüm alanları doldur",
   "CreateError": "Bağlantı eklenemedi",
-  "CreateSuccess": "Bağlantı eklendi",
   "DeleteError": "Bağlantı kaldırılamadı",
-  "DeleteSuccess": "Bağlantı kaldırıldı",
   "Empty": "Henüz bağlantı yok.",
-  "ErrorTitle": "Hata",
+  "ErrorTitle": "İlişki kaydedilemedi",
   "IsLabel": "–",
   "IsText": "→",
   "LoadingMoreLabel": "Daha fazlası yükleniyor…",
@@ -23,7 +21,6 @@
   "SearchingLabel": "Aranıyor…",
   "SearchPlaceholder": "Kişi ara…",
   "ShowOnGraph": "Grafta göster",
-  "SuccessTitle": "Başarılı",
   "Title": "Bağlantılar",
   "Types": {
     "child": "Çocuk",
@@ -38,6 +35,5 @@
     "sibling": "Kardeş",
     "spouse": "Eş"
   },
-  "UpdateError": "Bağlantı güncellenemedi",
-  "UpdateSuccess": "Bağlantı güncellendi"
+  "UpdateError": "Bağlantı güncellenemedi"
 }

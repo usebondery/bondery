@@ -6,8 +6,9 @@
   "Cancel": "Annuleren",
   "ConflictHint": "We vonden tegenstrijdige gegevens. Kies per veld welke waarde je bewaart.",
   "Continue": "Doorgaan",
+  "CouldNotMerge": "Die mensen konden niet worden samengevoegd",
   "DifferentPeopleError": "Kies twee verschillende personen.",
-  "ErrorTitle": "Fout",
+  "ErrorTitle": "Het samenvoegen is niet gelukt",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Koppelingen",
@@ -60,6 +61,5 @@
     "Pick": "Personen kiezen",
     "Process": "Verwerken",
     "Resolve": "Conflicten oplossen"
-  },
-  "SuccessTitle": "Gelukt"
+  }
 }

@@ -23,6 +23,7 @@ import {
   useGroupsPageTranslations,
 } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
+import { routeGroup } from "@/lib/navigation/route/group";
 import type { ContactsListFilterParams } from "@/lib/query/contactsListParams";
 import {
   useDeleteGroupMutation,
@@ -88,33 +89,26 @@ export function useGroupDetailActions({
     });
 
     try {
-      const result = isAllTotalSelected
-        ? await removeContactsMutation.mutateAsync({
-            excludePersonIds: Array.from(excludedIds),
-            memberFilter: { search: listFilter.search, sort: listFilter.sort },
-          })
-        : await removeContactsMutation.mutateAsync(ids);
-      const removedCount = result.removedCount ?? ids.length;
+      if (isAllTotalSelected) {
+        await removeContactsMutation.mutateAsync({
+          excludePersonIds: Array.from(excludedIds),
+          memberFilter: { search: listFilter.search, sort: listFilter.sort },
+        });
+      } else {
+        await removeContactsMutation.mutateAsync(ids);
+      }
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: tGroupDetail("RemoveContacts.SuccessDescription", {
-            count: removedCount,
-          }),
-          title: tCommon("feedback.successTitle"),
-        }),
-        id: loadingId,
-      });
+      notifications.hide(loadingId);
 
       clearSelection();
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: tGroupDetail("RemoveContacts.ErrorDescription"),
-          title: tCommon("feedback.errorTitle"),
+          id: loadingId,
+          title: tGroupDetail("RemoveContacts.CouldNotRemove"),
         }),
-        id: loadingId,
-      });
+      );
     }
   };
 
@@ -146,23 +140,17 @@ export function useGroupDetailActions({
     try {
       await removeContactsMutation.mutateAsync([contactId]);
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: tGroupDetail("RemoveContact.SuccessDescription"),
-          title: tCommon("feedback.successTitle"),
-        }),
-        id: loadingId,
-      });
+      notifications.hide(loadingId);
 
       clearSelection();
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: tGroupDetail("RemoveContact.ErrorDescription"),
-          title: tCommon("feedback.errorTitle"),
+          id: loadingId,
+          title: tGroupDetail("RemoveContact.CouldNotRemove"),
         }),
-        id: loadingId,
-      });
+      );
     }
   };
 
@@ -244,23 +232,17 @@ export function useGroupDetailActions({
         try {
           await deleteGroupMutation.mutateAsync(targetGroupId);
 
-          notifications.update({
-            ...successNotificationTemplate({
-              description: t("DeleteGroup.SuccessDescription"),
-              title: tCommon("feedback.successTitle"),
-            }),
-            id: loadingNotification,
-          });
+          notifications.hide(loadingNotification);
 
           router.push(routeAssert(WEBAPP_ROUTES.GROUPS));
         } catch {
-          notifications.update({
-            ...errorNotificationTemplate({
+          notifications.update(
+            errorNotificationTemplate({
               description: t("DeleteGroup.ErrorDescription"),
-              title: tCommon("feedback.errorTitle"),
+              id: loadingNotification,
+              title: t("DeleteGroup.CouldNotDelete", { name: groupLabel }),
             }),
-            id: loadingNotification,
-          });
+          );
         }
       },
       title: (
@@ -284,7 +266,7 @@ export function useGroupDetailActions({
     });
 
     try {
-      await duplicateGroupMutation.mutateAsync({
+      const created = await duplicateGroupMutation.mutateAsync({
         input: {
           color: nonEmpty(group.color) ?? "#1971C2",
           emoji: group.emoji ?? "",
@@ -292,22 +274,29 @@ export function useGroupDetailActions({
         },
         sourceGroupId: group.id,
       });
+      const createdLabel = t("DuplicateGroup.DuplicatedName", { name: group.label });
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: t("DuplicateGroup.SuccessDescription"),
-          title: tCommon("feedback.successTitle"),
+      notifications.update(
+        successNotificationTemplate({
+          action: {
+            label: tCommon("actions.viewGroup"),
+            onClick: () => {
+              router.push(routeGroup(created.id));
+            },
+          },
+          id: loadingNotification,
+          reason: "elsewhere",
+          title: t("DuplicateGroup.CreatedTitle", { name: createdLabel }),
         }),
-        id: loadingNotification,
-      });
+      );
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: t("DuplicateGroup.ErrorDescription"),
-          title: tCommon("feedback.errorTitle"),
+          id: loadingNotification,
+          title: t("DuplicateGroup.CouldNotDuplicate", { name: group.label }),
         }),
-        id: loadingNotification,
-      });
+      );
     }
   };
 

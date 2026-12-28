@@ -8,16 +8,17 @@
   "NoContactsFound": "С цієї групой поки що не зв’язаале н і одного контакту.",
   "NoContactsMatchSearch": "Такого контакту не знайдено.",
   "RemoveContact": {
+    "CouldNotRemove": "Не вдалося видалити цю особу",
     "ErrorDescription": "Не вдалося видалити контактиз групи. Спробуйте ще раз.",
     "LoadingDescription": "Оновление участников групи…",
     "LoadingTitle": "Видалення контакту",
-    "SuccessDescription": "Контакт успішале видалеале із групи"
+    "SuccessDescription": "Контакт видалено з групи"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Не вдалося видалити цих людей",
     "ErrorDescription": "Не вдалося видалити контакти із групи. Спробуйте ще раз.",
     "LoadingDescription": "Оновление участников групи…",
-    "LoadingTitle": "Видалення контактів",
-    "SuccessDescription": "Из групи успішале видалеале контактів: {count}"
+    "LoadingTitle": "Видалення контактів"
   },
   "RemoveFromGroup": "Видалити із групи",
   "Subtitle": "Контакти, назначенние цієї групі.",

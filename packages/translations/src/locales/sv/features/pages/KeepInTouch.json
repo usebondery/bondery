@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Gick inte att markera som klart",
+  "CouldNotUpdateFrequency": "Kunde inte uppdatera frekvensen",
   "DateTooltipFuture": "För att hålla kontakten {frequency}, interagera senast {date}",
   "Description": "Personer du vill ha regelbunden kontakt med. De som är mest eftersatta visas först.",
   "DueDateLabel": "Förfaller: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Varannan vecka",
   "FrequencyNone": "Håll inte kontakten",
   "FrequencyQuarterly": "Varje kvartal",
-  "FrequencyUpdated": "Frekvensen uppdaterad",
   "FrequencyUpdateFailed": "Kunde inte uppdatera frekvensen",
   "FrequencyWeekly": "Varje vecka",
   "FrequencyYearly": "Varje år",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Markera som klar – {name}",
   "MarkComplete": "Klar",
   "MarkCompleteFailed": "Kunde inte markera som klar",
-  "MarkCompleteSuccess": "Markerad som klar – senaste interaktion satt till i dag",
   "NextDue": "Nästa förfallodatum",
   "OverdueBy": "{days} dagar försenad",
   "OverdueBy_one": "{days} dag försenad",

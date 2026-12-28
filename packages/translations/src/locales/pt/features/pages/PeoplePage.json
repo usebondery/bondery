@@ -2,8 +2,10 @@
   "AddContactModal": {
     "AddToBondery": "Adicionar ao Bondery",
     "Cancel": "Cancelar",
+    "CouldNotCreate": "Não foi possível adicionar {name}",
+    "CreatedTitle": "{name} adicionado",
     "CreateFailed": "Não foi possível criar o contacto. Tente novamente.",
-    "ErrorTitle": "Erro",
+    "ErrorTitle": "Não foi possível adicionar a pessoa",
     "FullNameInput": "Nome completo",
     "InvalidName": "Adicione um nome válido",
     "LinkedInInput": "LinkedIn",
@@ -13,11 +15,11 @@
     "NameRequired": "Adicione um nome",
     "NameTooLong": "O nome pode ter no máximo {max} caracteres",
     "SuccessDescription": "Contacto criado",
-    "SuccessTitle": "Sucesso",
     "Title": "Criar pessoa"
   },
   "AddPerson": "Criar pessoa",
   "DeleteContact": {
+    "CouldNotDelete": "Não foi possível eliminar {name}",
     "ErrorDescription": "Não foi possível eliminar o contacto. Tente novamente.",
     "LoadingDescription": "Aguarde enquanto eliminamos este contacto",
     "LoadingTitle": "A eliminar contacto…",
@@ -26,13 +28,14 @@
     "Title": "Eliminar {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Não foi possível eliminar essa pessoa",
+    "CouldNotDelete_other": "Não foi possível eliminar {count} pessoas",
     "ErrorDescription": "Não foi possível eliminar os contactos. Tente novamente.",
     "LoadingDescription": "Aguarde enquanto eliminamos os contactos selecionados",
     "LoadingTitle": "A eliminar contactos…",
     "Message_one": "Tem a certeza de que quer eliminar {count} contacto selecionado? Esta ação não pode ser anulada.",
     "Message_other": "Tem a certeza de que quer eliminar {count} contactos selecionados? Esta ação não pode ser anulada.",
     "MessageAllMatching": "Tem a certeza de que quer eliminar todos os contactos correspondentes? Esta ação não pode ser anulada.",
-    "SuccessDescription": "{count} contacto(s) eliminado(s)",
     "Title_one": "Eliminar {count} contacto?",
     "Title_other": "Eliminar {count} contactos?",
     "TitleAllMatching": "Eliminar todos os contactos correspondentes?"

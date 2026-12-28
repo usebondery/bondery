@@ -146,18 +146,11 @@ export function HomeClient({
       onConfirm: async () => {
         try {
           await deleteInteractionMutation.mutateAsync(activity.id);
-
-          notifications.show(
-            successNotificationTemplate({
-              description: timelineT("ActivityDeleted"),
-              title: timelineT("SuccessTitle"),
-            }),
-          );
         } catch {
           notifications.show(
             errorNotificationTemplate({
               description: timelineT("DeleteFailed"),
-              title: timelineT("ErrorTitle"),
+              title: timelineT("CouldNotDelete"),
             }),
           );
         }
@@ -187,7 +180,7 @@ export function HomeClient({
     });
 
     try {
-      await createInteractionMutation.mutateAsync({
+      const created = await createInteractionMutation.mutateAsync({
         date: activity.date,
         description: activity.description ?? "",
         participantIds,
@@ -195,22 +188,31 @@ export function HomeClient({
         type: activity.type,
       });
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: timelineT("ActivityDuplicated"),
+      notifications.update(
+        successNotificationTemplate({
+          action: {
+            label: tCommon("actions.viewInteraction"),
+            onClick: () => {
+              openNewActivityModal({
+                activity: created,
+                contacts: timelineContacts ?? [],
+              });
+            },
+          },
           icon: <IconCopy size={18} />,
-          title: timelineT("SuccessTitle"),
+          id: loadingNotificationId,
+          reason: "elsewhere",
+          title: timelineT("ActivityDuplicated"),
         }),
-        id: loadingNotificationId,
-      });
+      );
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: timelineT("DuplicateFailed"),
-          title: timelineT("ErrorTitle"),
+          id: loadingNotificationId,
+          title: timelineT("CouldNotDuplicate"),
         }),
-        id: loadingNotificationId,
-      });
+      );
     }
   };
 

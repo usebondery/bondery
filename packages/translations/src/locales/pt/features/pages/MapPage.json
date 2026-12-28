@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Pesquisar por nome ou morada…",
   "Back": "Voltar",
+  "CouldNotFindLocation": "Não foi possível localizar a sua localização",
   "Empty": "Ainda não há contactos com coordenadas. Adicione uma morada ou localização para começar.",
   "MyLocation": "A minha localização",
   "MyLocationDenied": "O acesso à localização está bloqueado. Permita a localização para este site nas definições do browser e tente novamente.",

@@ -3,7 +3,7 @@
   "ChromeExtensionClientName": "Bondery Chrome-bővítmény",
   "Deny": "Elutasítás",
   "Description": "A(z) {clientName} hozzáférést kér a Bondery-fiókodhoz.",
-  "ErrorTitle": "Engedélyezési hiba",
+  "ErrorTitle": "Nem sikerült hitelesíteni",
   "InvalidRequest": "Érvénytelen engedélyezési kérés.",
   "LoopbackWarning": "Ez az alkalmazás ezen a számítógépen fut (localhost). Csak akkor folytasd, ha te indítottad.",
   "MissingAuthorizationId": "Hiányzik az engedélyezési kérés. Próbáld újra az alkalmazásból.",

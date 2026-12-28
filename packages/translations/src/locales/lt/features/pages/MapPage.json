@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Ieškoti pagal vardą ar adresą…",
   "Back": "Atgal",
+  "CouldNotFindLocation": "Nepavyko nustatyti jūsų buvimo vietos",
   "Empty": "Dar nėra kontaktų su koordinatėmis. Pridėk adresą ar vietą, kad pradėtum.",
   "MyLocation": "Mano vieta",
   "MyLocationDenied": "Prieiga prie vietos užblokuota. Naršyklės nustatymuose leisk vietą šiai svetainei ir bandyk dar kartą.",

@@ -55,11 +55,11 @@ export function FeedbackModal({ modalId }: FeedbackModalProps) {
     try {
       await submitFeedback(values);
 
-      notifications.hide(loadingNotification);
-      notifications.show(
+      notifications.update(
         successNotificationTemplate({
-          description: t("SuccessMessage"),
-          title: t("SuccessTitle"),
+          id: loadingNotification,
+          reason: "invisible",
+          title: t("SentTitle"),
         }),
       );
 
@@ -71,11 +71,11 @@ export function FeedbackModal({ modalId }: FeedbackModalProps) {
 
       closeModal();
     } catch {
-      notifications.hide(loadingNotification);
-      notifications.show(
+      notifications.update(
         errorNotificationTemplate({
           description: t("ErrorMessage"),
-          title: t("ErrorTitle"),
+          id: loadingNotification,
+          title: t("CouldNotSend"),
         }),
       );
     } finally {

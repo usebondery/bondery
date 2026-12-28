@@ -158,24 +158,35 @@ export function AddContactForm({
         ...(linkedinHandle ? { linkedin: linkedinHandle } : {}),
       });
 
-      notifications.hide(loadingNotification);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("AddContactModal.SuccessDescription"),
-          title: t("AddContactModal.SuccessTitle"),
-        }),
-      );
-
       captureEvent("contacts:contact_create");
 
+      const createdName = values.fullName.trim();
+
       if (repeatable && createMore) {
+        notifications.update(
+          successNotificationTemplate({
+            action: {
+              label: tCommon("actions.viewPerson"),
+              onClick: () => {
+                navigateWithTitle(
+                  routePerson(createdContact.id),
+                  optimisticPersonDocumentTitle(createdContact),
+                );
+              },
+            },
+            id: loadingNotification,
+            reason: "elsewhere",
+            title: t("AddContactModal.CreatedTitle", { name: createdName }),
+          }),
+        );
         form.setValues({ fullName: "", linkedin: "" });
         form.clearErrors();
         setIsSubmitting(false);
         queueMicrotask(() => fullNameInputRef.current?.focus());
         return;
       }
+
+      notifications.hide(loadingNotification);
 
       if (parentModalId) {
         rememberCreatedContactForModal(parentModalId, toContactSelectable(createdContact));
@@ -202,7 +213,7 @@ export function AddContactForm({
       notifications.show(
         errorNotificationTemplate({
           description: fallbackMessage,
-          title: t("AddContactModal.ErrorTitle"),
+          title: t("AddContactModal.CouldNotCreate", { name: values.fullName.trim() }),
         }),
       );
 

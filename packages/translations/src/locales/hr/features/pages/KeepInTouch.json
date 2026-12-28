@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Nije moguće označiti kao dovršeno",
+  "CouldNotUpdateFrequency": "Nije moguće ažurirati frekvenciju",
   "DateTooltipFuture": "Da ostaneš u kontaktu {frequency}, javi im se do {date}",
   "Description": "Ljudi s kojima želiš redovito ostati u kontaktu. Najdulje zakašnjeli kontakti su na vrhu.",
   "DueDateLabel": "Rok: {date}",
@@ -13,7 +15,6 @@
   "FrequencyBiweekly": "Svaka dva tjedna",
   "FrequencyNone": "Ne održavati kontakt",
   "FrequencyQuarterly": "Kvartalno",
-  "FrequencyUpdated": "Učestalost je ažurirana",
   "FrequencyUpdateFailed": "Ažuriranje učestalosti nije uspjelo",
   "FrequencyWeekly": "Tjedno",
   "FrequencyYearly": "Godišnje",
@@ -27,7 +28,6 @@
   "MarkAsDoneFor": "Označiti gotovim – {name}",
   "MarkComplete": "Gotovo",
   "MarkCompleteFailed": "Označavanje nije uspjelo",
-  "MarkCompleteSuccess": "Označeno gotovim — zadnja interakcija postavljena na danas",
   "NextDue": "Sljedeći rok",
   "OverdueBy": "{days} dana u zakašnjenju",
   "OverdueBy_few": "{days} dana u zakašnjenju",

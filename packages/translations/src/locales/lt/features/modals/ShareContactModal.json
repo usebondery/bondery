@@ -3,8 +3,9 @@
   "AvatarDescription": "{name} avataras",
   "AvatarRequiredTooltip": "Avataras kontaktą daro asmeniškesnį ir įsimintinesnį gavėjui.",
   "CancelButton": "Atšaukti",
+  "CouldNotShare": "Nepavyko pasidalinti ta asmenybe",
   "ErrorDescription": "Nepavyko pasidalinti kontaktu. Bandyk dar kartą.",
-  "ErrorTitle": "Klaida",
+  "ErrorTitle": "Nepavyko pasidalinti ta asmenybe",
   "Fields": {
     "addresses": "Adresai",
     "avatar": "Avataras",
@@ -39,10 +40,11 @@
   "SendCopyCheckbox": "Siųsti man kopiją",
   "SendCopyTooltip": "Visada gausi kopiją savo įrašams.",
   "SendingButton": "Siunčiama…",
+  "SharedTitle": "Asmuo pasidalino",
   "SubmitButton": "Siųsti",
   "SubmitButtonWithCount_few": "Siųsti {count} gavėjams",
   "SubmitButtonWithCount_one": "Siųsti {count} gavėjui",
   "SubmitButtonWithCount_other": "Siųsti {count} gavėjų",
-  "SuccessDescription": "Kontaktu pasidalinta sėkmingai.",
+  "SuccessDescription": "Bendras kontaktas",
   "SuccessTitle": "Pasidalinta"
 }

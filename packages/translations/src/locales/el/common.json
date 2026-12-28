@@ -27,7 +27,10 @@
     "search": "Αναζήτηση…",
     "select": "Επιλογή",
     "viewContacts": "Προβολή επαφών",
-    "viewMergedContact": "Προβολή συγχωνευμένης επαφής"
+    "viewGroup": "Προβολή ομάδας",
+    "viewInteraction": "Προβολή αλληλεπίδρασης",
+    "viewMergedContact": "Προβολή συγχωνευμένης επαφής",
+    "viewPerson": "Προβολή προσώπου"
   },
   "app": {
     "description": "Το ανοιχτού κώδικα προσωπικό CRM για καλύτερους δεσμούς."
@@ -243,6 +246,7 @@
   "feedback": {
     "adding": "Προσθήκη…",
     "closeToast": "Κλείσιμο ειδοποίησης",
+    "couldNotSave": "Δεν ήταν δυνατή η αποθήκευση",
     "creating": "Δημιουργία…",
     "deleting": "Διαγραφή…",
     "duplicating": "Αντιγραφή…",
@@ -253,7 +257,7 @@
     "savedTitle": "Αποθηκεύτηκε",
     "saving": "Αποθήκευση…",
     "sending": "Αποστολή…",
-    "successTitle": "Επιτυχία",
+    "tryAgain": "Δοκιμάστε ξανά",
     "unknownError": "Άγνωστο σφάλμα"
   }
 }

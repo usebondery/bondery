@@ -7,13 +7,12 @@
   "DeleteAction": "Ta bort",
   "DraftIncompleteError": "Ange all information för att lägga till ett nytt datum.",
   "Empty": "Inga viktiga datum än.",
-  "ErrorTitle": "Fel",
+  "ErrorTitle": "Det gick inte att spara datumen",
   "NotePlaceholder": "Valfri anteckning",
   "NotifyDayBefore": "Avisera {count} dag före",
   "NotifyDaysBefore": "Avisera {count} dagar före",
   "NotifyMe": "Avisera mig",
   "NotifyNone": "Avisera inte",
-  "SuccessTitle": "Klart",
   "Title": "Viktiga datum",
   "TypeDisabledBirthdateHint": "{firstName} har redan ett födelsedatum",
   "TypeDisabledHint": "{firstName} har redan födelsedag eller namnsdag",
@@ -27,6 +26,5 @@
     "other": "Övrigt"
   },
   "UniqueTypeError": "Du kan bara lägga till ett {type}.",
-  "UpdateError": "Kunde inte uppdatera viktiga datum",
-  "UpdateSuccess": "Viktiga datum uppdaterade"
+  "UpdateError": "Kunde inte uppdatera viktiga datum"
 }

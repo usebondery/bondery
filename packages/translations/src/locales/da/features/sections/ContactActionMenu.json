@@ -4,8 +4,7 @@
   "CannotMergeMyself": "Du kan ikke flette din egen kontaktkort med andra",
   "DeleteContact": "Slet kontakt",
   "DownloadVCard": "Download vCard",
-  "ExportError": "Fel",
+  "ExportError": "Kunne ikke downloade vCard",
   "ExportErrorDescription": "Kunde ikke exportera kontakten. FörSøg igen.",
-  "ExportSuccess": "Færdigt",
-  "ExportSuccessDescription": "Kontakten exporterad som vCard"
+  "ExportSuccessDescription": "vCard downloadet"
 }
