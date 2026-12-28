@@ -9,4 +9,4 @@ export { CommandShortcutHint } from "./CommandShortcutHint";
 export { COMMAND_CATALOG, commandHotkey, getCommand } from "./catalog";
 export { getCommandPageContext, useProvideCommandContext } from "./context";
 export { openKeyboardShortcutsModal } from "./openKeyboardShortcutsModal";
-export type { CommandId, CommandPageContext } from "./types";
+export type { CommandId, CommandPageContext, RunnableCommandId } from "./types";

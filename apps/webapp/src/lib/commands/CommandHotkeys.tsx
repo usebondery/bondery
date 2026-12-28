@@ -35,7 +35,9 @@ export function CommandHotkeys() {
         if (command.hotkey && isSingleKeyHotkey(command.hotkey) && hasVisibleAriaModal()) {
           return;
         }
-        run(command.id);
+        if (command.showInPalette) {
+          run(command.id);
+        }
       },
     ]),
   );

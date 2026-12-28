@@ -213,7 +213,7 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
           )
         : selectableContacts,
       contactsHasMore: selectableContactsData?.pagination.hasMore ?? false,
-      initialParticipantIds: [personId],
+      initialParticipantIds: myselfMode ? undefined : [personId],
     },
   });
 

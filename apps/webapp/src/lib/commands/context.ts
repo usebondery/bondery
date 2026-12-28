@@ -1,4 +1,3 @@
-// biome-ignore-all lint/nursery/useReactCompiler: the page slot must hold the latest value before child effects run
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
@@ -26,7 +25,9 @@ export function getCommandPageContext(): CommandPageContext {
 /** Publish page context for commands. Cleared when the page unmounts. */
 export function useProvideCommandContext(value: CommandPageContext): void {
   const slotRef = useRef(value);
-  slotRef.current = value;
+  useLayoutEffect(() => {
+    slotRef.current = value;
+  });
   useLayoutEffect(() => {
     const slot = slotRef;
     registerCommandPageContext(slot);

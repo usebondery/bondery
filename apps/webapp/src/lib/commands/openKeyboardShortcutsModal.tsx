@@ -1,14 +1,15 @@
 "use client";
 
 import { ModalTitle } from "@bondery/mantine-next";
+import type { TranslateFn } from "@bondery/translations";
 import { Group, Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconKeyboard } from "@tabler/icons-react";
-import { useCommandPaletteTranslations } from "@/lib/i18n/generated/hooks";
+import { useChatPageTranslations, useCommandPaletteTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId } from "@/lib/modals";
 import { CommandShortcutHint } from "./CommandShortcutHint";
 import { COMMAND_CATALOG } from "./catalog";
-import type { CommandPaletteGroup } from "./types";
+import type { CommandCatalogEntry, CommandPaletteGroup } from "./types";
 
 const SHORTCUT_GROUPS: readonly CommandPaletteGroup[] = ["actions", "help"];
 
@@ -17,8 +18,23 @@ function KeyboardShortcutsModalTitle() {
   return <ModalTitle icon={<IconKeyboard size={24} />} text={t("KeyboardShortcuts")} />;
 }
 
+function commandLabel(
+  command: CommandCatalogEntry,
+  tPalette: TranslateFn<"CommandPalette">,
+  tChat: TranslateFn<"ChatPage">,
+): string {
+  if (command.showInPalette) {
+    return tPalette(command.labelKey);
+  }
+  if (command.id === "dictate") {
+    return tChat(command.chatLabelKey);
+  }
+  return tPalette(command.labelKey);
+}
+
 function KeyboardShortcutsList() {
   const t = useCommandPaletteTranslations();
+  const tChat = useChatPageTranslations();
   const groupLabel: Record<CommandPaletteGroup, string> = {
     actions: t("ActionsGroup"),
     help: t("HelpGroup"),
@@ -40,7 +56,7 @@ function KeyboardShortcutsList() {
             </Text>
             {items.map((command) => (
               <Group justify="space-between" key={command.id} wrap="nowrap">
-                <Text size="sm">{t(command.labelKey)}</Text>
+                <Text size="sm">{commandLabel(command, t, tChat)}</Text>
                 <CommandShortcutHint commandId={command.id} />
               </Group>
             ))}

@@ -20,6 +20,18 @@ describe("command page context", () => {
     assert.deepEqual(getCommandPageContext(), {});
   });
 
+  it("reads the updated value after the page changes the slot", () => {
+    const slot = {
+      current: {
+        logInteraction: { initialParticipantIds: ["old"] },
+      },
+    };
+    registerCommandPageContext(slot);
+    slot.current = { logInteraction: { initialParticipantIds: ["new"] } };
+    assert.deepEqual(getCommandPageContext().logInteraction?.initialParticipantIds, ["new"]);
+    unregisterCommandPageContext(slot);
+  });
+
   it("returns the latest nested page after the inner page unmounts", () => {
     const outer = { current: { logInteraction: { initialParticipantIds: ["outer"] } } };
     const inner = { current: { logInteraction: { initialParticipantIds: ["inner"] } } };
