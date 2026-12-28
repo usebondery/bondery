@@ -62,7 +62,7 @@ Below `sm` the theme turns each Mantine `Modal` into a bottom sheet (`Modal/moda
 - Full width, rounded top corners, slides up from the bottom edge, clear of the safe area.
 - `ModalFooter` stacks full-width pill buttons in this order: Create more switch, primary, Cancel, Back, danger. The DOM order matches, so the focus order is the same.
 - The footer stays at the bottom edge while a long form scrolls.
-- Always use `ModalFooter`. A button row made by hand does not get this layout.
+- Always use `ModalFooter`. A button row made by hand does not get this layout. The onboarding steps use it too.
 - The sheet closes with X, a tap outside or Escape. It has no drag handle, because it does not support a swipe.
 - Do not set `radius`, `yOffset` or `fullScreen`. For a height, use `MODAL_SCROLL_MAX_HEIGHT` or `MODAL_PANEL_MAX_HEIGHT`: both adapt to the sheet.
 

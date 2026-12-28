@@ -53,7 +53,7 @@ The header exists because it is the only slot that stays reachable after scroll,
 
 14. **Do not clone Expo chrome.** No 2-tab bar, no FAB speed dial, no native-like IA. PWA is a compact webapp. Floating buttons are for page actions (`PageHeader`, at most two, bottom end) and for search (rule 15). See [phone-layout.md](./phone-layout.md).
 
-15. **Search is a round floating button at the bottom start.** `ShellSearchButton` in `AppShellWrapper` opens the command palette on every shell page. The Search row in the overlay stays. The button hides while table rows are selected and on Chat, where the composer sits in the same place. Do not put another control in that corner on a phone.
+15. **Search is a round floating button at the bottom start.** `ShellSearchButton` in `AppShellWrapper` opens the command palette on every shell page. The Search row in the overlay stays. Both call `openPhoneKeyboard` in the tap, because iOS keeps the keyboard closed when a field gets the focus later. The button hides while table rows are selected and on Chat, where the composer sits in the same place. Do not put another control in that corner on a phone.
 
 ---
 

@@ -68,6 +68,7 @@ function OnboardingFlowContent() {
       case 3:
         return (
           <StepImport
+            isCompleting={isCompleting}
             onAwaitingExportFromModal={handleAwaitingExportFromModal}
             onComplete={() => detachPromise(finishOnboarding())}
             onSkipImport={() => detachPromise(finishOnboarding({ status: "dismissed" }))}

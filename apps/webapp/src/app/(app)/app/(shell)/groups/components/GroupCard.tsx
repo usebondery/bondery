@@ -6,7 +6,6 @@ import {
   Box,
   Card,
   Group,
-  type MantineBreakpoint,
   Menu,
   MenuDropdown,
   MenuItem,
@@ -54,8 +53,6 @@ interface GroupCardCommonProps {
 
 interface GroupEntityCardProps extends GroupCardCommonProps {
   group: GroupWithCount;
-  /** Hides the kebab below this width, on a page that shows the same actions in its floating bar. */
-  menuVisibleFrom?: MantineBreakpoint;
   onAddPeople: (group: GroupWithCount) => void;
   onClick: (groupId: string) => void;
   onDelete: (groupId: string) => void;
@@ -337,7 +334,7 @@ export function GroupCard(props: GroupCardProps) {
       }
       sectionOverlay={
         showMenu ? (
-          <Box className="absolute top-3 right-3" visibleFrom={props.menuVisibleFrom}>
+          <Box className="absolute top-3 right-3">
             <GroupCardMenu
               group={group}
               iconSize={compact ? "sm" : "md"}

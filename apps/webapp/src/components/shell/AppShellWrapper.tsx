@@ -40,6 +40,7 @@ import { AppShellMainScrollArea } from "./AppShellMainScrollArea";
 import classes from "./AppShellWrapper.module.css";
 import { CommandPalette, spotlight } from "./CommandPalette";
 import { NavigationSidebarContent } from "./navigationSidebar";
+import { openPhoneKeyboard } from "./openPhoneKeyboard";
 import { PeopleSearchSpotlight } from "./PeopleSearchSpotlight";
 import { ShellMainFooterHost, ShellMainFooterProvider } from "./ShellMainFooter";
 import { ShellSearchButton } from "./ShellSearchButton";
@@ -256,6 +257,7 @@ export function AppShellWrapper({
 
   function handleOverlaySearch() {
     pendingSpotlightRef.current = true;
+    openPhoneKeyboard();
     closeMobileNav();
   }
 

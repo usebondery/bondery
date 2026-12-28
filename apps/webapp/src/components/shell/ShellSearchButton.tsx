@@ -4,6 +4,7 @@ import { ActionIconButton } from "@bondery/mantine-next";
 import { IconSearch } from "@tabler/icons-react";
 import { useAppNavigationTranslations } from "@/lib/i18n/generated/hooks";
 import { spotlight } from "./CommandPalette";
+import { openPhoneKeyboard } from "./openPhoneKeyboard";
 import classes from "./ShellSearchButton.module.css";
 
 const styles = {
@@ -24,7 +25,10 @@ export function ShellSearchButton() {
         aria-label={t("Search")}
         icon={<IconSearch />}
         iconScale={ICON_SIZE / BUTTON_SIZE}
-        onClick={() => spotlight.open()}
+        onClick={() => {
+          openPhoneKeyboard();
+          spotlight.open();
+        }}
         radius="xl"
         size={BUTTON_SIZE}
         variant="default"

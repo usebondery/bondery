@@ -15,20 +15,12 @@ import {
   Tooltip,
 } from "@mantine/core";
 import { IconCopy, IconDotsVertical, IconEdit, IconTrash } from "@tabler/icons-react";
-import { cn } from "cn";
 import type { MouseEvent } from "react";
 import { getActivityTypeConfig } from "@/lib/contacts/activityTypes";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
 import { useInteractionTypeLabel } from "@/lib/i18n/useInteractionTypeLabel";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 import classes from "./ActivityCard.module.css";
-
-const styles = {
-  body: classes["body"] ?? "",
-  participants: classes["participants"] ?? "",
-  root: classes["root"] ?? "",
-  type: classes["type"] ?? "",
-};
 
 interface ActivityCardProps {
   actionsLabel: string;
@@ -41,8 +33,6 @@ interface ActivityCardProps {
   onEdit: () => void;
   onOpen: () => void;
   participants: PersonPreview[];
-  /** Show the interaction without the card on a phone. */
-  phonePlain?: boolean;
 }
 
 function stopCardOpen(event: MouseEvent) {
@@ -56,7 +46,6 @@ export function ActivityCard({
   duplicateLabel,
   deleteLabel,
   participants,
-  phonePlain = false,
   onOpen,
   onEdit,
   onDuplicate,
@@ -70,21 +59,32 @@ export function ActivityCard({
 
   return (
     <Paper
-      className={cn("w-full", styles.root)}
-      data-phone-plain={phonePlain || undefined}
+      className="w-full"
       onClick={onOpen}
+      p={0}
       radius="md"
       shadow="none"
+      style={{ cursor: "pointer", overflow: "hidden" }}
       withBorder
     >
       <Group align="stretch" gap={0} wrap="nowrap">
         <Tooltip label={typeLabel}>
-          <Box bg={`${typeConfig.color}.1`} className={styles.type}>
+          <Box
+            bg={`${typeConfig.color}.1`}
+            style={{
+              alignItems: "center",
+              display: "flex",
+              flexShrink: 0,
+              fontSize: 16,
+              justifyContent: "center",
+              width: 40,
+            }}
+          >
             {typeConfig.emoji}
           </Box>
         </Tooltip>
 
-        <Stack className={styles.body} gap="xs">
+        <Stack gap="xs" p="sm" style={{ flex: 1, minWidth: 0 }}>
           <Group align="flex-start" gap="xs" justify="space-between" wrap="nowrap">
             <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
               <Text fw={700} size="md">
@@ -145,7 +145,7 @@ export function ActivityCard({
 
           {participants.length > 0 ? (
             <Group
-              className={styles.participants}
+              className={classes["participants"]}
               gap="xs"
               onClick={stopCardOpen}
               onMouseDown={stopCardOpen}

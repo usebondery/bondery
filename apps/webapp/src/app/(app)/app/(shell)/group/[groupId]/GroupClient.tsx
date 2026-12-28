@@ -252,7 +252,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
                 phonePlacement: "bar",
               },
               {
-                desktopMenu: false,
                 icon: IconEdit,
                 key: "edit",
                 label: tGroups("Edit"),
@@ -260,7 +259,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
                 phonePlacement: "bar",
               },
               {
-                desktopMenu: false,
                 icon: IconCopy,
                 key: "duplicate",
                 label: tGroups("Duplicate"),
@@ -269,7 +267,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
               },
               {
                 color: "red",
-                desktopMenu: false,
                 icon: IconTrash,
                 key: "delete",
                 label: tCommon("actions.delete"),
@@ -290,7 +287,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
         <GroupCard
           group={groupCardData}
           interactive={false}
-          menuVisibleFrom="sm"
           onAddPeople={handleAddContacts}
           onClick={() => {
             // no-op: this card is already on the group detail page
@@ -298,6 +294,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
           onDelete={handleDeleteGroup}
           onDuplicate={handleDuplicateGroup}
           onEdit={handleEditGroup}
+          showMenu={false}
         />
 
         <Paper p="md" radius="md" shadow="sm" withBorder>

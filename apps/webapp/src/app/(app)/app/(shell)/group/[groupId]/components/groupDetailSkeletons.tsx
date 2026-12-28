@@ -12,7 +12,7 @@ export function GroupDetailPageSkeleton() {
   return (
     <PageWrapper>
       <Stack gap="xl">
-        <PageHeaderSkeleton primaryActionWidth={160} />
+        <PageHeaderSkeleton hasMenu primaryActionWidth={160} />
         <GroupCardSkeleton />
         <PeopleTableSkeleton />
       </Stack>

@@ -334,7 +334,6 @@ export function InteractionsClient() {
             onDuplicate={handleDuplicate}
             onEdit={handleActivityClick}
             onOpen={handleActivityClick}
-            phonePlain
             resolveParticipants={resolveParticipants}
           />
         )}
