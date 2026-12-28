@@ -941,7 +941,7 @@ export default interface Resources {
     "PickDate": "Pick date",
     "ResetFilters": "Reset",
     "SaveChanges": "Save changes",
-    "SearchPlaceholder": "Search interactions",
+    "SearchPlaceholder": "Search interactions…",
     "SearchingLabel": "Searching…",
     "StartDateLabel": "Start date",
     "SuccessTitle": "Success",
