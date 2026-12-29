@@ -4,6 +4,7 @@ import type { UpdateSettingsBody } from "@bondery/schemas";
 import { DEFAULT_LOCALE } from "@bondery/schemas/locale/supported-locale";
 import { type DomainContext, DomainError } from "../../domains/_shared/context.js";
 import { domainDb } from "../../domains/_shared/domain-db.js";
+import { isUniqueViolation } from "../../domains/_shared/prisma-helpers.js";
 import { firstAiUsagePeriodEnd } from "../../lib/chat/ai-usage-period.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { invalidateProductAnalyticsCache } from "../analytics/posthog-capture.js";
@@ -56,30 +57,29 @@ export function formatSettingsPatchData(result: {
 export async function ensureDefaultSettings(ctx: DomainContext) {
   const db = domainDb(ctx);
   const { user } = ctx;
-
-  const settings = await db.userSettings.findUnique({
-    where: { userId: user.id },
-  });
-
-  if (settings) {
-    return settings;
-  }
+  const create = {
+    aiMessagesMonthResetAt: firstAiUsagePeriodEnd(),
+    colorScheme: "auto",
+    dateFormat: "locale",
+    language: DEFAULT_LOCALE as SupportedLocale,
+    nextReminderAtUtc: new Date(),
+    reminderSendHour: DEFAULT_REMINDER_SEND_HOUR,
+    timeFormat: "24h",
+    timezone: "UTC",
+    userId: user.id,
+  };
 
   try {
-    return await db.userSettings.create({
-      data: {
-        aiMessagesMonthResetAt: firstAiUsagePeriodEnd(),
-        colorScheme: "auto",
-        dateFormat: "locale",
-        language: DEFAULT_LOCALE as SupportedLocale,
-        nextReminderAtUtc: new Date(),
-        reminderSendHour: DEFAULT_REMINDER_SEND_HOUR,
-        timeFormat: "24h",
-        timezone: "UTC",
-        userId: user.id,
-      },
+    return await db.userSettings.upsert({
+      create,
+      update: {},
+      where: { userId: user.id },
     });
   } catch (error) {
+    // Prisma upsert is a read then a write. Two first requests can both insert.
+    if (isUniqueViolation(error)) {
+      return await db.userSettings.findUniqueOrThrow({ where: { userId: user.id } });
+    }
     throw internal("settings_failed_to_create_default_settings", error);
   }
 }
@@ -176,30 +176,37 @@ export async function updateUserSettings(ctx: DomainContext, input: UpdateSettin
     where: { userId: user.id },
   });
 
-  if (
+  const derivedPhoneCountry =
     input.timezone !== undefined &&
     input.defaultPhoneCountry === undefined &&
     !existingSettings?.defaultPhoneCountry
-  ) {
-    const derived = getCountryCodeForTimezone(input.timezone);
-    if (derived) {
-      updatePayload.defaultPhoneCountry = derived;
-    }
-  }
+      ? getCountryCodeForTimezone(input.timezone)
+      : undefined;
+  const payload = derivedPhoneCountry
+    ? { ...updatePayload, defaultPhoneCountry: derivedPhoneCountry }
+    : updatePayload;
 
-  const result = existingSettings
-    ? await db.userSettings.update({
-        data: updatePayload,
+  const result = await db.userSettings
+    .upsert({
+      create: {
+        aiMessagesMonthResetAt: firstAiUsagePeriodEnd(),
+        nextReminderAtUtc: new Date(),
+        userId: user.id,
+        ...payload,
+      },
+      update: payload,
+      where: { userId: user.id },
+    })
+    .catch((error: unknown) => {
+      // Prisma upsert is a read then a write. Two first requests can both insert.
+      if (!isUniqueViolation(error)) {
+        throw error;
+      }
+      return db.userSettings.update({
+        data: payload,
         where: { userId: user.id },
-      })
-    : await db.userSettings.create({
-        data: {
-          aiMessagesMonthResetAt: firstAiUsagePeriodEnd(),
-          nextReminderAtUtc: new Date(),
-          userId: user.id,
-          ...updatePayload,
-        },
       });
+    });
 
   if (input.productAnalyticsEnabled !== undefined) {
     invalidateProductAnalyticsCache(user.id);
