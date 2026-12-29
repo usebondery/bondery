@@ -1,67 +1,66 @@
 "use client";
 
-import { detachPromise } from "@bondery/helpers/async";
+import { type ClipboardCopyState, CopyFailureAlert, useClipboardCopy } from "@bondery/mantine-next";
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
 };
 import { ActionIcon, Tooltip } from "@mantine/core";
-import { IconCheck, IconLink } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { IconCheck, IconLink, IconX } from "@tabler/icons-react";
 
 const COPIED_MS = 1500;
+const ICON_SIZE = 14;
 
 type DocsHeadingLinkProps = {
   id: string;
 };
 
-/** Hash link for a section. Visible on hover. The tooltip reports the copy. */
+const FEEDBACK = {
+  copied: {
+    ariaLabel: docs.Copy.HeadingCopied,
+    color: "dimmed",
+    icon: <IconCheck size={ICON_SIZE} />,
+    tooltip: docs.Copy.HeadingCopied,
+  },
+  failed: {
+    ariaLabel: docs.Copy.FailedTitle,
+    color: "red",
+    icon: <IconX size={ICON_SIZE} />,
+    tooltip: docs.Copy.FailedTitle,
+  },
+  idle: {
+    ariaLabel: docs.Copy.HeadingCopyLinkAria,
+    color: "dimmed",
+    icon: <IconLink size={ICON_SIZE} />,
+    tooltip: docs.Copy.HeadingCopyLink,
+  },
+} as const satisfies Record<ClipboardCopyState, object>;
+
+/** Hash link for a section. Visible on hover. The tooltip reports the copy, or that it failed. */
 export function DocsHeadingLink({ id }: DocsHeadingLinkProps) {
-  const [copied, setCopied] = useState(false);
-  const resetTimerRef = useRef<number | null>(null);
-
-  useEffect(
-    () => () => {
-      if (resetTimerRef.current !== null) {
-        window.clearTimeout(resetTimerRef.current);
-      }
-    },
-    [],
-  );
-
-  function handleClick() {
-    const url = `${location.origin}${location.pathname}#${id}`;
-    detachPromise(
-      navigator.clipboard.writeText(url).then(() => {
-        setCopied(true);
-        if (resetTimerRef.current !== null) {
-          window.clearTimeout(resetTimerRef.current);
-        }
-        resetTimerRef.current = window.setTimeout(() => {
-          setCopied(false);
-          resetTimerRef.current = null;
-        }, COPIED_MS);
-      }),
-    );
-  }
+  const { copy, state } = useClipboardCopy({
+    copiedDuration: COPIED_MS,
+    value: () => `${location.origin}${location.pathname}#${id}`,
+  });
+  const feedback = FEEDBACK[state];
 
   return (
-    <Tooltip
-      label={copied ? docs.Copy.HeadingCopied : docs.Copy.HeadingCopyLink}
-      opened={copied ? true : undefined}
-    >
-      <ActionIcon
-        aria-label={copied ? docs.Copy.HeadingCopied : docs.Copy.HeadingCopyLinkAria}
-        c="dimmed"
-        className="docsHeadingAnchor"
-        color="gray"
-        component="a"
-        href={`#${id}`}
-        onClick={handleClick}
-        size="sm"
-        variant="subtle"
-      >
-        {copied ? <IconCheck size={14} /> : <IconLink size={14} />}
-      </ActionIcon>
-    </Tooltip>
+    <>
+      <Tooltip label={feedback.tooltip} opened={state === "idle" ? undefined : true}>
+        <ActionIcon
+          aria-label={feedback.ariaLabel}
+          c={feedback.color}
+          className="docsHeadingAnchor"
+          color="gray"
+          component="a"
+          href={`#${id}`}
+          onClick={copy}
+          size="sm"
+          variant="subtle"
+        >
+          {feedback.icon}
+        </ActionIcon>
+      </Tooltip>
+      <CopyFailureAlert label={docs.Copy.FailedTitle} state={state} />
+    </>
   );
 }

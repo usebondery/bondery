@@ -10,6 +10,7 @@
   "BatchCompletedDescription_two": "{completed} stikov dopolnjenih",
   "BatchCompletedTitle": "Serija obogatena",
   "Cancel": "Prekliči",
+  "CouldNotSkipRemaining": "Preostalih stikov ni bilo mogoče preskočiti",
   "CurrentlyEnriching": "Trenutno obogatujem:",
   "EnrichingDescription": "Pridobivam najnovejše podatke iz LinkedIna. To lahko traja nekaj trenutkov …",
   "EnrichingTitle": "Obogatitev iz LinkedIna",

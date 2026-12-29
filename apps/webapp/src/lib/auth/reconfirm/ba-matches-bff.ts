@@ -23,6 +23,27 @@ export async function getBetterAuthSessionIdentity(): Promise<{
 }
 
 /**
+ * Reads the session once for the resume after a step-up. Unlike the two readers above it throws
+ * when the read itself fails, so a server error does not pass for a signed-out user.
+ */
+export async function checkBetterAuthSession(): Promise<{
+  email: string | null;
+  id: string | null;
+  isFresh: boolean;
+}> {
+  const { data, error } = await createWebappAuthClient().getSession();
+  if (error) {
+    throw error;
+  }
+
+  return {
+    email: data?.user?.email ?? null,
+    id: data?.user?.id ?? null,
+    isFresh: isSessionCreatedAtFresh(data?.session?.createdAt),
+  };
+}
+
+/**
  * BA cookie user must match the BFF settings user before Continue or minting a nonce.
  * Prefer `identities[0].user_id`; fall back to email when there are no Account rows.
  */

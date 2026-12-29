@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Sinu {platform} eksport on teel. Eksport jõuab tavaliselt 5–15 minutiga kohale.",
     "ChoosePlatform": "Vali, kust impordid",
+    "CouldNotDismiss": "Loendit „Esimesed sammud“ ei õnnestunud sulgeda",
     "Dismiss": "Peida",
     "HaveZipFile": "Mul on fail",
     "Instagram": "Instagram",

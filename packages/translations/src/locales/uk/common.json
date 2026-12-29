@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Додаємо…",
     "closeToast": "Закрити сповіщення",
+    "copyFailedDescription": "Виділіть текст у полі та скопіюйте його звідти.",
+    "couldNotCopy": "Не вдалося скопіювати",
     "couldNotSave": "Не вдалося зберегти",
     "creating": "Створюємо…",
     "deleting": "Видаляємо…",

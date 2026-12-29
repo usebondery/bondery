@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} contacts enrichis",
   "BatchCompletedTitle": "Enrichissement par lot terminé",
   "Cancel": "Annuler",
+  "CouldNotSkipRemaining": "Impossible d'ignorer les contacts restants",
   "CurrentlyEnriching": "Enrichissement en cours :",
   "EnrichingDescription": "Récupération des dernières données LinkedIn. Cela peut prendre un moment…",
   "EnrichingTitle": "Enrichissement depuis LinkedIn",

@@ -1,4 +1,7 @@
 import { CodeBlock, type CodeBlockPlatform } from "@bondery/mantine-next";
+import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
+  type: "json",
+};
 import { IconTerminal } from "@tabler/icons-react";
 
 type DocsCodeBlockCommonProps = {
@@ -52,7 +55,15 @@ function highlightLanguage(language: string): string {
  */
 export function DocsCodeBlock(props: DocsCodeBlockProps) {
   if (isPlatformsBlock(props)) {
-    return <CodeBlock className={props.className} platforms={props.platforms} />;
+    return (
+      <CodeBlock
+        className={props.className}
+        copiedLabel={docs.Copy.CodeCopied}
+        copyFailedLabel={docs.Copy.FailedTitle}
+        copyLabel={docs.Copy.CodeCopy}
+        platforms={props.platforms}
+      />
+    );
   }
 
   const resolved = highlightLanguage(props.language);
@@ -61,6 +72,9 @@ export function DocsCodeBlock(props: DocsCodeBlockProps) {
     <CodeBlock
       className={props.className}
       code={props.code.trim()}
+      copiedLabel={docs.Copy.CodeCopied}
+      copyFailedLabel={docs.Copy.FailedTitle}
+      copyLabel={docs.Copy.CodeCopy}
       icon={<IconTerminal size={14} />}
       label={props.label ?? resolved}
       language={resolved}

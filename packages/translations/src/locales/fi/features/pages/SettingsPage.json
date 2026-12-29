@@ -92,6 +92,7 @@
     "ConnectedTitle": "Yhdistetty",
     "ContinueButton": "Jatka",
     "CouldNotDisconnect": "Laitetta ei voitu irrottaa",
+    "CouldNotLoadDevices": "Laitteitasi ei voitu ladata",
     "CouldNotResume": "Laitetta ei voitu yhdistää uudelleen",
     "CreateButton": "Luo salasana",
     "CreateErrorTitle": "Laitetta ei voitu lisätä",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Please wait…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Analytiikkaa ei voitu päivittää",
       "Description": "Improve products with anonymous usage data. We collect feature usage and counts. No personal data is shared.",
       "SwitchLabel": "Share product analytics",
       "Title": "Product analytics"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Yes, change profile photo",
     "ConnectedAccounts": "Connected accounts",
     "ConnectedAccountsDescription": "Manage which providers can be used to login to your account.",
+    "CouldNotResumeAction": "Aloittamaasi toimintoa ei voitu suorittaa loppuun",
     "CouldNotUnlinkAccount": "Tätä tiliä ei voitu irrottaa",
     "CurrentlySelected": "Currently selected",
     "DragImageHere": "Drop image or click to select",

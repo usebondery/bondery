@@ -6,6 +6,7 @@ import {
   DropdownOptionMenu,
   errorNotificationTemplate,
   successNotificationTemplate,
+  writeToClipboard,
 } from "@bondery/mantine-next";
 import docs from "@bondery/translations/locales/en/platform/website/WebsiteDocs.json" with {
   type: "json",
@@ -31,7 +32,7 @@ function DocsCopyMenu({ githubUrl, markdownUrl, pageUrl }: DocsCopyMenuProps) {
   async function copyMarkdownLink() {
     const url = new URL(markdownUrl, location.origin).href;
     try {
-      await navigator.clipboard.writeText(url);
+      await writeToClipboard(url);
       notifications.show(
         successNotificationTemplate({
           reason: "invisible",
@@ -69,7 +70,7 @@ function DocsCopyMenu({ githubUrl, markdownUrl, pageUrl }: DocsCopyMenuProps) {
       }
 
       const markdown = await response.text();
-      await navigator.clipboard.writeText(markdown);
+      await writeToClipboard(markdown);
       notifications.show(
         successNotificationTemplate({
           reason: "invisible",

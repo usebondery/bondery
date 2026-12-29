@@ -92,6 +92,7 @@
     "ConnectedTitle": "Tilkoblet",
     "ContinueButton": "Fortsett",
     "CouldNotDisconnect": "Kunne ikke koble fra enheten",
+    "CouldNotLoadDevices": "Kunne ikke laste inn enhetene dine",
     "CouldNotResume": "Kunne ikke koble enheten til på nytt",
     "CreateButton": "Opprett passord",
     "CreateErrorTitle": "Kunne ikke legge til enheten",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Vent litt …",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Kunne ikke oppdatere analyse",
       "Description": "Forbedre produkter med anonyme bruksdata. Vi samler funksjonsbruk og tellinger. Ingen persondata deles.",
       "SwitchLabel": "Del produktanalyse",
       "Title": "Produktanalyse"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Ja, endre profilbilde",
     "ConnectedAccounts": "Tilknyttede kontoer",
     "ConnectedAccountsDescription": "Administrer hvilke leverandører du kan logge inn med.",
+    "CouldNotResumeAction": "Kunne ikke fullføre handlingen du startet",
     "CouldNotUnlinkAccount": "Kunne ikke fjerne koblingen til den kontoen",
     "CurrentlySelected": "Valgt nå",
     "DragImageHere": "Slipp bildet, eller klikk for å velge",

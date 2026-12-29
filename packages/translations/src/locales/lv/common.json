@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Notiek pievienošana…",
     "closeToast": "Aizvērt paziņojumu",
+    "copyFailedDescription": "Atlasi tekstu laukā un nokopē to no turienes.",
+    "couldNotCopy": "Neizdevās nokopēt",
     "couldNotSave": "Neizdevās saglabāt",
     "creating": "Notiek izveide…",
     "deleting": "Notiek dzēšana…",

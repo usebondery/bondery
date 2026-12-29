@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Добавить первого человека…",
   "AddNewTag": "Создать тег",
+  "AddPeopleErrorDescription": "Тег создан. Откройте его, чтобы добавить их.",
+  "AddPeopleErrorTitle": "Не удалось добавить людей в {name}",
   "CancelButton": "Отменить",
   "ClickToEdit": "Нажмите для редактирования",
   "ColorLabel": "Цвет",
@@ -30,5 +32,7 @@
   "SavingTitle": "Сохранение тега",
   "SearchingLabel": "Поиск…",
   "TagExists": "Тег с таким именем уже есть.",
-  "Title": "Теги"
+  "Title": "Теги",
+  "UpdatePeopleErrorDescription": "Название и цвет сохранены. Попробуйте сохранить ещё раз.",
+  "UpdatePeopleErrorTitle": "Не удалось обновить людей в {name}"
 }

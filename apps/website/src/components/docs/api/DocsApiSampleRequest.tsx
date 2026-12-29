@@ -67,6 +67,9 @@ export function DocsApiSampleRequest() {
     <Stack gap="sm">
       <Title order={3}>{docs.Api.SampleRequest}</Title>
       <CodeBlock
+        copiedLabel={docs.Copy.CodeCopied}
+        copyFailedLabel={docs.Copy.FailedTitle}
+        copyLabel={docs.Copy.CodeCopy}
         defaultSnippetId="curl"
         preferenceKey={SAMPLE_PREFERENCE_KEY}
         snippets={snippets}

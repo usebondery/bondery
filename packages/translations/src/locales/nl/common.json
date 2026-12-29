@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Toevoegen…",
     "closeToast": "Melding sluiten",
+    "copyFailedDescription": "Selecteer de tekst in het veld en kopieer die daar.",
+    "couldNotCopy": "Kopiëren is niet gelukt",
     "couldNotSave": "Kon niet opslaan",
     "creating": "Aanmaken…",
     "deleting": "Verwijderen…",

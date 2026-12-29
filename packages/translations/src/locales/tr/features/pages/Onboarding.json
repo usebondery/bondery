@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Kurulum tamamlanamadı",
   "Import": {
     "ChoosePlatform": "Dışa aktarmayı hangi platformdan istedin?",
     "Description": "Mevcut ağını LinkedIn, Instagram üzerinden Bondery’ye getir veya elle ekle.",

@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} εμπλουτισμένες επαφές",
   "BatchCompletedTitle": "Η παρτίδα εμπλουτίστηκε",
   "Cancel": "Ακύρωση",
+  "CouldNotSkipRemaining": "Δεν ήταν δυνατή η παράλειψη των υπόλοιπων επαφών",
   "CurrentlyEnriching": "Εμπλουτίζεται τώρα:",
   "EnrichingDescription": "Αντλούμε τα πιο πρόσφατα δεδομένα από το LinkedIn. Μπορεί να πάρει λίγες στιγμές…",
   "EnrichingTitle": "Εμπλουτισμός από το LinkedIn",

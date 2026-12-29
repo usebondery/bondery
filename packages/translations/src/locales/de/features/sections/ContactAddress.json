@@ -3,6 +3,7 @@
   "AddAddressAction": "Adresse hinzufügen",
   "AddAddressTitle": "Adresse hinzufügen",
   "AddressCopiedMessage": "Adresse in die Zwischenablage kopiert",
+  "AddressCopyFailedTitle": "Die Adresse konnte nicht kopiert werden",
   "CityLabel": "Stadt",
   "CopyAction": "Kopieren",
   "CopySuccessTitle": "Adresse kopiert",

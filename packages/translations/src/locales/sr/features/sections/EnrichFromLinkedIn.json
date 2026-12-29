@@ -9,6 +9,7 @@
   "BatchCompletedDescription_other": "{completed} контакти обогаћени",
   "BatchCompletedTitle": "Obogaćeno u slojevima",
   "Cancel": "Abbrechen",
+  "CouldNotSkipRemaining": "Nije moguće preskočiti preostale kontakte",
   "CurrentlyEnriching": "Trenutno se obogaćuje:",
   "EnrichingDescription": "Najnoviji podaci se preuzimaju sa LinkedIn-a. To može potrajati nekoliko trenutaka…",
   "EnrichingTitle": "Obogaćuje LinkedIn",

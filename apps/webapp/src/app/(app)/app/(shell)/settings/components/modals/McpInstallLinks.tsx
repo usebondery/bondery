@@ -9,16 +9,11 @@ import {
   hermesInstallUrl,
 } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
-import {
-  ButtonLink,
-  errorNotificationTemplate,
-  hrefAssert,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { ButtonLink, hrefAssert } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
 import { Button, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { useOs } from "@mantine/hooks";
-import { notifications } from "@mantine/notifications";
+import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
 
 const ICON_PX = 18;
 
@@ -37,31 +32,19 @@ function CopyAndOpenLink({
   mcpUrl,
   t,
 }: McpInstallLinksProps & { href: string; icon: BrandIconName; label: string }) {
-  const copyMcpUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(mcpUrl);
-      notifications.show(
-        successNotificationTemplate({
-          reason: "invisible",
-          title: t("UrlCopiedTitle"),
-        }),
-      );
-    } catch {
-      notifications.show(
-        errorNotificationTemplate({
-          description: t("UrlCopyFailedDescription"),
-          title: t("UrlCopyFailedTitle"),
-        }),
-      );
-    }
-  };
-
   return (
     <ButtonLink
       href={hrefAssert(href)}
       leftSection={<BrandIcon name={icon} size={ICON_PX} />}
       onClick={() => {
-        detachPromise(copyMcpUrl());
+        detachPromise(
+          copyWithNotification({
+            errorDescription: t("UrlCopyFailedDescription"),
+            errorTitle: t("UrlCopyFailedTitle"),
+            successTitle: t("UrlCopiedTitle"),
+            text: mcpUrl,
+          }),
+        );
       }}
       rel="noopener noreferrer"
       target="_blank"

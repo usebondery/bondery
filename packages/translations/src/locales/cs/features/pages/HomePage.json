@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Váš export z {platform} je na cestě. Obvykle dorazí za 5–15 minut.",
     "ChoosePlatform": "Vyberte platformu pro import",
+    "CouldNotDismiss": "Seznam Začínáme se nepodařilo zavřít",
     "Dismiss": "Zavřít",
     "HaveZipFile": "Mám soubor",
     "Instagram": "Instagram",

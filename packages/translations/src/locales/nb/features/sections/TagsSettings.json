@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Legg til første person …",
   "AddNewTag": "Opprett ny etikett",
+  "AddPeopleErrorDescription": "Etiketten er opprettet. Åpne den for å legge dem til.",
+  "AddPeopleErrorTitle": "Kunne ikke legge til personer i {name}",
   "CancelButton": "Avbryt",
   "ClickToEdit": "Klikk for å redigere",
   "ColorLabel": "Farge",
@@ -30,5 +32,7 @@
   "SavingTitle": "Lagrer etikett",
   "SearchingLabel": "Søker …",
   "TagExists": "En etikett med dette navnet finnes allerede.",
-  "Title": "Etiketter"
+  "Title": "Etiketter",
+  "UpdatePeopleErrorDescription": "Navnet og fargen er lagret. Prøv å lagre på nytt.",
+  "UpdatePeopleErrorTitle": "Kunne ikke oppdatere personene i {name}"
 }

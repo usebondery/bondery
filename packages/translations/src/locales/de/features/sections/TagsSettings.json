@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Erste Person hinzufügen…",
   "AddNewTag": "Neuen Tag erstellen",
+  "AddPeopleErrorDescription": "Das Tag wurde erstellt. Öffne es, um sie hinzuzufügen.",
+  "AddPeopleErrorTitle": "Personen konnten nicht zu {name} hinzugefügt werden",
   "CancelButton": "Abbrechen",
   "ClickToEdit": "Zum Bearbeiten klicken",
   "ColorLabel": "Farbe",
@@ -30,5 +32,7 @@
   "SavingTitle": "Tag wird gespeichert",
   "SearchingLabel": "Suche läuft…",
   "TagExists": "Ein Tag mit diesem Namen existiert bereits.",
-  "Title": "Tags"
+  "Title": "Tags",
+  "UpdatePeopleErrorDescription": "Name und Farbe sind gespeichert. Versuche, noch einmal zu speichern.",
+  "UpdatePeopleErrorTitle": "Die Personen in {name} konnten nicht aktualisiert werden"
 }

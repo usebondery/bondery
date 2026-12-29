@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Ваш експорт із {platform} уже в дорозі. Зазвичай надходить за 5–15 хвилин.",
     "ChoosePlatform": "Виберіть платформу для імпорту",
+    "CouldNotDismiss": "Не вдалося закрити список „Початок роботи”",
     "Dismiss": "Закрити",
     "HaveZipFile": "Маю файл",
     "Instagram": "Instagram",

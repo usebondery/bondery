@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "İlk kişiyi ekle…",
   "AddNewTag": "Yeni etiket",
+  "AddPeopleErrorDescription": "Etiket oluşturuldu. Kişileri eklemek için etiketi aç.",
+  "AddPeopleErrorTitle": "Şu etikete kişi eklenemedi: {name}",
   "CancelButton": "İptal",
   "ClickToEdit": "Düzenlemek için tıkla",
   "ColorLabel": "Renk",
@@ -30,5 +32,7 @@
   "SavingTitle": "Etiket kaydediliyor",
   "SearchingLabel": "Aranıyor…",
   "TagExists": "Bu adla bir etiket zaten var.",
-  "Title": "Etiketler"
+  "Title": "Etiketler",
+  "UpdatePeopleErrorDescription": "Ad ve renk kaydedildi. Tekrar kaydetmeyi dene.",
+  "UpdatePeopleErrorTitle": "Şu etiketteki kişiler güncellenemedi: {name}"
 }

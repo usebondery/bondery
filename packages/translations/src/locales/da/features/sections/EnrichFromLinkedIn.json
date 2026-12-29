@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed}-kontakter udvidet",
   "BatchCompletedTitle": "Batch berikad",
   "Cancel": "Avbryt",
+  "CouldNotSkipRemaining": "Kunne ikke springe de resterende kontakter over",
   "CurrentlyEnriching": "Berikar just nu:",
   "EnrichingDescription": "Sidste data hents från LinkedIn. Det kan ta en stund…",
   "EnrichingTitle": "Berikas från LinkedIn",

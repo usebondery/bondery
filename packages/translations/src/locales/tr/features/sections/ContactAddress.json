@@ -3,6 +3,7 @@
   "AddAddressAction": "Adres ekle",
   "AddAddressTitle": "Adres ekle",
   "AddressCopiedMessage": "Adres panoya kopyalandı",
+  "AddressCopyFailedTitle": "Adres kopyalanamadı",
   "CityLabel": "Şehir",
   "CopyAction": "Kopyala",
   "CopySuccessTitle": "Adres kopyalandı",

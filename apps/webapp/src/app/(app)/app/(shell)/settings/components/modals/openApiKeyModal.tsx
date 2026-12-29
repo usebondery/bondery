@@ -19,7 +19,7 @@ import { IconAlertTriangle, IconKey } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
-import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { useCreateApiKeyMutation } from "@/lib/query/hooks/useApiKeys";
 import { useApiKeyPermissionOptions } from "../../hooks/useApiKeyPermissionOptions";
@@ -37,6 +37,7 @@ interface ApiKeyModalBodyProps extends OpenApiKeyModalOptions {
 function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProps) {
   const t = useSettingsPageTranslations("ApiKeys");
   const tCardDav = useSettingsPageTranslations("CardDav");
+  const tCommon = useCommonTranslations();
   const [step, setStep] = useState<"create" | "reveal">("create");
   const [label, setLabel] = useState("");
   const [permission, setPermission] = useState<ApiKeyPermission>("read");
@@ -135,6 +136,7 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
 
       <CopyableInput
         copiedLabel={t("CopiedButton")}
+        copyFailedLabel={tCommon("feedback.couldNotCopy")}
         copyLabel={t("CopyButton")}
         hideLabel={tCardDav("HideLabel")}
         isMonospace
@@ -151,6 +153,7 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
         </Text>
         <CodeBlock
           copiedLabel={t("CopiedButton")}
+          copyFailedLabel={tCommon("feedback.couldNotCopy")}
           copyLabel={t("CopyButton")}
           platforms={testCommands}
         />

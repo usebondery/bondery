@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Lägg till første person…",
   "AddNewTag": "Opret ny etiket",
+  "AddPeopleErrorDescription": "Etiketten er oprettet. Åbn den for at tilføje dem.",
+  "AddPeopleErrorTitle": "Kunne ikke tilføje personer til {name}",
   "CancelButton": "Annuller",
   "ClickToEdit": "Klicka for at redigera",
   "ColorLabel": "Farve",
@@ -30,5 +32,7 @@
   "SavingTitle": "Gemr etiket",
   "SearchingLabel": "Söker…",
   "TagExists": "En etiket med det navnet finns redan.",
-  "Title": "Etiketer"
+  "Title": "Etiketer",
+  "UpdatePeopleErrorDescription": "Navnet og farven er gemt. Prøv at gemme igen.",
+  "UpdatePeopleErrorTitle": "Kunne ikke opdatere personerne i {name}"
 }

@@ -37,7 +37,14 @@ export {
   type CopyableInputProps,
   resolveCopyableInputType,
 } from "#CopyableInput/index.js";
-export { CopyButton, type CopyButtonProps } from "#CopyButton/index.js";
+export {
+  type ClipboardCopyState,
+  CopyButton,
+  type CopyButtonProps,
+  CopyFailureAlert,
+  useClipboardCopy,
+  writeToClipboard,
+} from "#CopyButton/index.js";
 export {
   CornerLabeledButton,
   type CornerLabeledButtonProps,

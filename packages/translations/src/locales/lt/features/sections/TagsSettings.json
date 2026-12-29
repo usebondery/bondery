@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Pridėk pirmą žmogų…",
   "AddNewTag": "Sukurti naują žymą",
+  "AddPeopleErrorDescription": "Žyma sukurta. Atidaryk ją ir pridėk juos.",
+  "AddPeopleErrorTitle": "Nepavyko pridėti asmenų prie {name}",
   "CancelButton": "Atšaukti",
   "ClickToEdit": "Spustelėk, kad redaguotum",
   "ColorLabel": "Spalva",
@@ -30,5 +32,7 @@
   "SavingTitle": "Išsaugoma žyma",
   "SearchingLabel": "Ieškoma…",
   "TagExists": "Žyma tokiu pavadinimu jau yra.",
-  "Title": "Žymos"
+  "Title": "Žymos",
+  "UpdatePeopleErrorDescription": "Pavadinimas ir spalva išsaugoti. Bandyk išsaugoti dar kartą.",
+  "UpdatePeopleErrorTitle": "Nepavyko atnaujinti asmenų: {name}"
 }

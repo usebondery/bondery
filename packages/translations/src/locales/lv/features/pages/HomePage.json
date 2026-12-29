@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Tavs {platform} tiek eksportēts. Eksports parasti tiek piegādāts 5–15 minūšu laikā.",
     "ChoosePlatform": "Atlasīt platformu, no kuras importēt",
+    "CouldNotDismiss": "Neizdevās aizvērt sarakstu „Darba sākšana”",
     "Dismiss": "Atlaist",
     "HaveZipFile": "Man ir fails",
     "Instagram": "Instagram",

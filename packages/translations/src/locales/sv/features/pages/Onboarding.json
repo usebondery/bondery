@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Det gick inte att slutföra konfigurationen",
   "Import": {
     "ChoosePlatform": "Från vilken plattform beställde du exporten?",
     "Description": "Flytta ditt befintliga nätverk från LinkedIn, Instagram eller manuellt till Bondery.",

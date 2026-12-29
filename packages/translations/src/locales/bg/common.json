@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Добавяне…",
     "closeToast": "Затваряне на известието",
+    "copyFailedDescription": "Избери текста в полето и го копирай оттам.",
+    "couldNotCopy": "Копирането не бе успешно",
     "couldNotSave": "Не можа да се запише",
     "creating": "Създаване…",
     "deleting": "Изтриване…",

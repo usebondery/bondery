@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Lägger till…",
     "closeToast": "Stäng avisering",
+    "copyFailedDescription": "Markera texten i fältet och kopiera den därifrån.",
+    "couldNotCopy": "Det gick inte att kopiera",
     "couldNotSave": "Det gick inte att spara",
     "creating": "Skapar…",
     "deleting": "Tar bort…",

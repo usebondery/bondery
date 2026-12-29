@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "A(z) {platform}-export úton van. Az exportok általában 5–15 perc alatt megérkeznek.",
     "ChoosePlatform": "Válaszd ki, honnan importálsz",
+    "CouldNotDismiss": "Nem sikerült bezárni az Első lépések listát",
     "Dismiss": "Elrejtés",
     "HaveZipFile": "Megvan a fájl",
     "Instagram": "Instagram",

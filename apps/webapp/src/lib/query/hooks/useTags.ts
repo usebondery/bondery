@@ -192,7 +192,8 @@ export function useSyncTagContactsByIdMutation() {
       }
     },
 
-    onSuccess: async () => {
+    // Also after a failure: the add can succeed before the remove fails.
+    onSettled: async () => {
       await Promise.all([
         invalidateTagDomain(queryClient),
 

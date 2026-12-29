@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Käyttöönottoa ei voitu viimeistellä",
   "Import": {
     "ChoosePlatform": "Miltä alustalta pyysit viennin?",
     "Description": "Tuo olemassa oleva verkostosi LinkedInistä, Instagramista tai manuaalisesti Bonderyyn.",

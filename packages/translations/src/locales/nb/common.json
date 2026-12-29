@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Legger til …",
     "closeToast": "Lukk varsel",
+    "copyFailedDescription": "Marker teksten i feltet og kopier den derfra.",
+    "couldNotCopy": "Kunne ikke kopiere",
     "couldNotSave": "Kunne ikke lagre",
     "creating": "Oppretter …",
     "deleting": "Sletter …",

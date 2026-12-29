@@ -3,6 +3,7 @@
   "AddAddressAction": "Lisa aadress",
   "AddAddressTitle": "Lisa aadress",
   "AddressCopiedMessage": "Aadress kopeeriti lõikelauale",
+  "AddressCopyFailedTitle": "Aadressi ei õnnestunud kopeerida",
   "CityLabel": "Linn",
   "CopyAction": "Kopeeri",
   "CopySuccessTitle": "Aadress on kopeeritud",

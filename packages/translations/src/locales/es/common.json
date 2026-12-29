@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Añadiendo…",
     "closeToast": "Cerrar notificación",
+    "copyFailedDescription": "Selecciona el texto en el campo y cópialo desde ahí.",
+    "couldNotCopy": "No se ha podido copiar",
     "couldNotSave": "No se ha podido guardar",
     "creating": "Creando…",
     "deleting": "Eliminando…",

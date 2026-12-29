@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Lisää ensimmäinen henkilö…",
   "AddNewTag": "Luo uusi tunniste",
+  "AddPeopleErrorDescription": "Tunniste on luotu. Avaa se ja lisää heidät.",
+  "AddPeopleErrorTitle": "Henkilöiden lisääminen ei onnistunut: {name}",
   "CancelButton": "Peruuta",
   "ClickToEdit": "Napsauta muokataksesi",
   "ColorLabel": "Väri",
@@ -30,5 +32,7 @@
   "SavingTitle": "Tallennetaan tunnistetta",
   "SearchingLabel": "Haetaan…",
   "TagExists": "Tämän niminen tunniste on jo olemassa.",
-  "Title": "Tunnisteet"
+  "Title": "Tunnisteet",
+  "UpdatePeopleErrorDescription": "Nimi ja väri on tallennettu. Yritä tallentaa uudelleen.",
+  "UpdatePeopleErrorTitle": "Henkilöiden päivittäminen ei onnistunut: {name}"
 }

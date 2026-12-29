@@ -92,6 +92,7 @@
     "ConnectedTitle": "Ansluten",
     "ContinueButton": "Fortsätt",
     "CouldNotDisconnect": "Det gick inte att koppla bort enheten",
+    "CouldNotLoadDevices": "Det gick inte att läsa in dina enheter",
     "CouldNotResume": "Det gick inte att återansluta enheten",
     "CreateButton": "Skapa lösenord",
     "CreateErrorTitle": "Det gick inte att lägga till enheten",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Vent…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Det gick inte att uppdatera analysen",
       "Description": "Forbedr produkter med anonyme brugsdata. Vi indsamler funktionsbrug och tällere. Inga persondata deles.",
       "SwitchLabel": "Del produktanalyse",
       "Title": "Produktanalyse"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Ja, skift profilbillede",
     "ConnectedAccounts": "Tilknyttede konti",
     "ConnectedAccountsDescription": "Hantera, hvilke udbydere du kan logge ind med.",
+    "CouldNotResumeAction": "Det gick inte att slutföra åtgärden du påbörjade",
     "CouldNotUnlinkAccount": "Det gick inte att ta bort kopplingen till det kontot",
     "CurrentlySelected": "Valgt nu",
     "DragImageHere": "Slip billede, eller klik för at välje",

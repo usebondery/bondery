@@ -1,0 +1,32 @@
+// Rejects a direct clipboard write (`navigator.clipboard.writeText`, `navigator.clipboard.write`)
+// and Mantine's own clipboard state (`useClipboard` from `@mantine/hooks`, `CopyButton` from
+// `@mantine/core`).
+//
+// `navigator.clipboard` is undefined outside a secure context, such as a self-hosted install on
+// plain http. A direct call then throws synchronously, so a `.then()` chain never runs its
+// rejection handler and the page can claim a copy that did not happen. Mantine's hook records the
+// error but shows nothing, so a failed copy looks like a dead button.
+//
+// `CopyButton`, `CopyableInput` and `useClipboardCopy` from `@bondery/mantine-next` show both
+// results on the control. `copyWithNotification` in the webapp reports them in a notification.
+// `writeToClipboard` is the raw write for a caller that reports the result itself.
+//
+// The only file that may touch the browser API is `writeToClipboard.ts` in mantine-next.
+
+language js
+
+or {
+  `navigator.clipboard.writeText`,
+  `navigator.clipboard?.writeText`,
+  `navigator.clipboard.write`,
+  `navigator.clipboard?.write`,
+  `$_.navigator.clipboard.writeText`,
+  `$_.navigator.clipboard?.writeText`,
+  `$_.navigator.clipboard.write`,
+  `$_.navigator.clipboard?.write`,
+  `import $hooks from "@mantine/hooks"` where { $hooks <: r"(?s).*\buseClipboard\b.*" },
+  `import $components from "@mantine/core"` where { $components <: r"(?s).*\bCopyButton\b.*" }
+} as $use where {
+  $filename <: not r"(?:.*\W)?packages\Wmantine-next\Wsrc\WCopyButton\WwriteToClipboard\.ts",
+  register_diagnostic(span=$use, message="Copy with CopyButton, CopyableInput or useClipboardCopy from @bondery/mantine-next, or with copyWithNotification in the webapp. They show a failed copy. Call writeToClipboard from @bondery/mantine-next only when the caller reports the failure itself.", severity="error")
+}

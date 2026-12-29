@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} contacten aangevuld",
   "BatchCompletedTitle": "Batch verrijkt",
   "Cancel": "Annuleren",
+  "CouldNotSkipRemaining": "De resterende contacten konden niet worden overgeslagen",
   "CurrentlyEnriching": "Nu aan het verrijken:",
   "EnrichingDescription": "De nieuwste gegevens van LinkedIn ophalen. Dit kan even duren…",
   "EnrichingTitle": "Verrijken vanuit LinkedIn",

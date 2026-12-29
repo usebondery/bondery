@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Pievienot pirmo personu…",
   "AddNewTag": "Izveidot jaunu tagu",
+  "AddPeopleErrorDescription": "Etiķete ir izveidota. Atver to, lai viņus pievienotu.",
+  "AddPeopleErrorTitle": "Neizdevās pievienot personas: {name}",
   "CancelButton": "Atcelt",
   "ClickToEdit": "Noklikšķini, lai rediģētu",
   "ColorLabel": "Krāsa",
@@ -30,5 +32,7 @@
   "SavingTitle": "Saglabā tagu",
   "SearchingLabel": "Notiek meklēšana…",
   "TagExists": "Atzīme ar šādu nosaukumu jau pastāv.",
-  "Title": "Etiķetes"
+  "Title": "Etiķetes",
+  "UpdatePeopleErrorDescription": "Nosaukums un krāsa ir saglabāti. Mēģini saglabāt vēlreiz.",
+  "UpdatePeopleErrorTitle": "Neizdevās atjaunināt personas: {name}"
 }

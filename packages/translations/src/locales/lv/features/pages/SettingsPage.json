@@ -92,6 +92,7 @@
     "ConnectedTitle": "Pievienota",
     "ContinueButton": "Turpināt",
     "CouldNotDisconnect": "Neizdevās atvienot ierīci",
+    "CouldNotLoadDevices": "Neizdevās ielādēt tavas ierīces",
     "CouldNotResume": "Neizdevās atkārtoti savienot ierīci",
     "CreateButton": "Izveidot paroli",
     "CreateErrorTitle": "Neizdevās pievienot ierīci",
@@ -411,6 +412,7 @@
     },
     "PleaseWait": "Pagaidi…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Neizdevās atjaunināt analītiku",
       "Description": "Uzlabot produktus, izmantojot anonīmus lietošanas datus. Mēs apkopojam funkciju lietojumu un skaitu. Personas dati netiek kopīgoti.",
       "SwitchLabel": "Kopīgot produktu analīzi",
       "Title": "Produktu analīze"
@@ -697,6 +699,7 @@
     "ConfirmPhoto": "Jā, mainīt profila fotoattēlu",
     "ConnectedAccounts": "Saistītie konti",
     "ConnectedAccountsDescription": "Pārvaldīt, kurus pakalpojumu sniedzējus var izmantot, lai pieteiktos tavs kontā.",
+    "CouldNotResumeAction": "Neizdevās pabeigt sākto darbību",
     "CouldNotUnlinkAccount": "Neizdevās atvienot šo kontu",
     "CurrentlySelected": "Pašlaik atlasīts",
     "DragImageHere": "Nomest attēlu vai noklikšķini, lai atlasītu",

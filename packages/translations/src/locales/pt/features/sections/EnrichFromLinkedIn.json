@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} contactos enriquecidos",
   "BatchCompletedTitle": "Lote enriquecido",
   "Cancel": "Cancelar",
+  "CouldNotSkipRemaining": "Não foi possível ignorar os contactos restantes",
   "CurrentlyEnriching": "A enriquecer:",
   "EnrichingDescription": "A obter os dados mais recentes do LinkedIn. Pode demorar alguns momentos…",
   "EnrichingTitle": "A enriquecer a partir do LinkedIn",

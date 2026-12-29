@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Impossibile completare la configurazione",
   "Import": {
     "ChoosePlatform": "Quale piattaforma hai scelto?",
     "Description": "Porta la tua rete esistente in Bondery da LinkedIn, Instagram o aggiungi i contatti manualmente.",

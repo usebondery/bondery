@@ -3,6 +3,7 @@
   "AddAddressAction": "Cím hozzáadása",
   "AddAddressTitle": "Cím hozzáadása",
   "AddressCopiedMessage": "A cím a vágólapra került",
+  "AddressCopyFailedTitle": "Nem sikerült másolni a címet",
   "CityLabel": "Város",
   "CopyAction": "Másolás",
   "CopySuccessTitle": "Cím másolva",

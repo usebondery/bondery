@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "{platform}-vientisi on matkalla. Viennit saapuvat yleensä 5–15 minuutissa.",
     "ChoosePlatform": "Valitse tuontialusta",
+    "CouldNotDismiss": "Aloitusluetteloa ei voitu sulkea",
     "Dismiss": "Piilota",
     "HaveZipFile": "Minulla on tiedosto",
     "Instagram": "Instagram",

@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Seadistamist ei õnnestunud lõpule viia",
   "Import": {
     "ChoosePlatform": "Milliselt platvormilt sa eksporti tellisid?",
     "Description": "Too olemasolev võrgustik Bonderysse LinkedInist, Instagramist või lisa kontaktid käsitsi.",

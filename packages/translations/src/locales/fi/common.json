@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Lisätään…",
     "closeToast": "Sulje ilmoitus",
+    "copyFailedDescription": "Valitse teksti kentästä ja kopioi se sieltä.",
+    "couldNotCopy": "Kopiointi ei onnistunut",
     "couldNotSave": "Tallennus epäonnistui",
     "creating": "Luodaan…",
     "deleting": "Poistetaan…",

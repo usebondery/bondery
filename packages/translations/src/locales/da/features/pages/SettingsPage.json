@@ -92,6 +92,7 @@
     "ConnectedTitle": "Forbundet",
     "ContinueButton": "Fortsæt",
     "CouldNotDisconnect": "Det var ikke muligt at afbryde forbindelsen til enheden",
+    "CouldNotLoadDevices": "Kunne ikke indlæse dine enheder",
     "CouldNotResume": "Det var ikke muligt at genoprette forbindelsen til enheden",
     "CreateButton": "Opret adgangskode",
     "CreateErrorTitle": "Kunne ikke tilføje enheden",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Vent…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Kunne ikke opdatere analyser",
       "Description": "Forbedr produkter med anonyme brugsdata. Vi indsamler funktionsbrug og tællere. Ingen persondata deles.",
       "SwitchLabel": "Del produktanalyse",
       "Title": "Produktanalyse"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Ja, skift profilbillede",
     "ConnectedAccounts": "Tilknyttede konti",
     "ConnectedAccountsDescription": "Administrer, hvilke udbydere du kan logge ind med.",
+    "CouldNotResumeAction": "Kunne ikke fuldføre den handling, du startede",
     "CouldNotUnlinkAccount": "Det var ikke muligt at fjerne forbindelsen til den konto",
     "CurrentlySelected": "Valgt nu",
     "DragImageHere": "Slip billede, eller klik for at vælge",

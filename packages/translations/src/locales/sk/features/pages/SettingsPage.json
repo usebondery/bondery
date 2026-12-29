@@ -92,6 +92,7 @@
     "ConnectedTitle": "Pripojené",
     "ContinueButton": "Pokračovať",
     "CouldNotDisconnect": "Nepodarilo sa odpojiť zariadenie",
+    "CouldNotLoadDevices": "Nepodarilo sa načítať vaše zariadenia",
     "CouldNotResume": "Nepodarilo sa znovu pripojiť zariadenie",
     "CreateButton": "Vytvoriť heslo",
     "CreateErrorTitle": "Nepodarilo sa pridať zariadenie",
@@ -411,6 +412,7 @@
     },
     "PleaseWait": "Počkajte, prosím…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Nepodarilo sa aktualizovať analytiku",
       "Description": "Zlepšujte produkty pomocí ánonymních údajov o používání. Sbíráme využití funkcí a počty. Osobní údaje sa nesdílejí.",
       "SwitchLabel": "Zdieľať produktovou analytiku",
       "Title": "Produktová analytika"
@@ -697,6 +699,7 @@
     "ConfirmPhoto": "Áno, zmeniť profilovou fotku",
     "ConnectedAccounts": "Pripojenéé účty",
     "ConnectedAccountsDescription": "Spravujte, ktorí poskytovatelia OAuth sú prepojení s vaším účtom.",
+    "CouldNotResumeAction": "Akciu, ktorú ste začali, sa nepodarilo dokončiť",
     "CouldNotUnlinkAccount": "Nepodarilo sa odpojiť tento účet",
     "CurrentlySelected": "Aktuálne vybráno",
     "DragImageHere": "Pretiahnite obrázok sem alebo kliknete pre výber",

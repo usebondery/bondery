@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Nastavitve ni bilo mogoče zaključiti",
   "Import": {
     "ChoosePlatform": "Katero platformo si zahteval?",
     "Description": "Svoje omrežje prenesi v Bondery iz LinkedIna, Instagrama ali jih dodaj ročno.",

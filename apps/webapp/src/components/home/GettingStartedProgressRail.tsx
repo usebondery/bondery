@@ -1,9 +1,11 @@
 "use client";
 
+import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { ActionIconButton } from "@bondery/mantine-next";
+import { ActionIconButton, errorNotificationTemplate } from "@bondery/mantine-next";
 import type { ContactSelectable, UserSettings } from "@bondery/schemas";
 import { Group, Paper, Progress, Stack, Text, Title } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
 import { IconX } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
@@ -13,7 +15,7 @@ import {
   type GettingStartedTaskId,
   parseGettingStartedSettings,
 } from "@/lib/home/gettingStartedItems";
-import { useHomePageTranslations } from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useHomePageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeSettings } from "@/lib/navigation/route/settings";
 import { useDismissGettingStartedMutation } from "@/lib/query/hooks/useSettings";
 import { ProgressRailItem } from "./ProgressRailItem";
@@ -46,6 +48,7 @@ export function GettingStartedProgressRail({
   timelineContacts,
 }: GettingStartedProgressRailProps) {
   const t = useHomePageTranslations("ProgressRail");
+  const tCommon = useCommonTranslations();
 
   const router = useRouter();
 
@@ -67,7 +70,16 @@ export function GettingStartedProgressRail({
   const awaitingPlatform = parsedSettings.importFollowupPlatform;
 
   const handleDismissRail = async () => {
-    await dismissMutation.mutateAsync();
+    try {
+      await dismissMutation.mutateAsync();
+    } catch (error) {
+      notifications.show(
+        errorNotificationTemplate({
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotDismiss"),
+        }),
+      );
+    }
   };
 
   const handleTaskAction = (taskId: GettingStartedTaskId) => {

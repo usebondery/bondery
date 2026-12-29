@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Přidávání…",
     "closeToast": "Zavřít oznámení",
+    "copyFailedDescription": "Vyberte text v poli a zkopírujte jej odtud.",
+    "couldNotCopy": "Nelze zkopírovat",
     "couldNotSave": "Nelze uložit",
     "creating": "Vytváření…",
     "deleting": "Mazání…",

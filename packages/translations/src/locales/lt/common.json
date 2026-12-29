@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Pridedama…",
     "closeToast": "Uždaryti pranešimą",
+    "copyFailedDescription": "Pažymėk tekstą laukelyje ir nukopijuok jį iš ten.",
+    "couldNotCopy": "Nepavyko nukopijuoti",
     "couldNotSave": "Nepavyko išsaugoti",
     "creating": "Kuriama…",
     "deleting": "Trinama…",

@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Lägg till första person…",
   "AddNewTag": "Skapa ny etikett",
+  "AddPeopleErrorDescription": "Etiketten har skapats. Öppna den för att lägga till dem.",
+  "AddPeopleErrorTitle": "Det gick inte att lägga till personer i {name}",
   "CancelButton": "Avbryt",
   "ClickToEdit": "Klicka för att redigera",
   "ColorLabel": "Färg",
@@ -30,5 +32,7 @@
   "SavingTitle": "Sparar etikett",
   "SearchingLabel": "Söker…",
   "TagExists": "En etikett med det namnet finns redan.",
-  "Title": "Etiketter"
+  "Title": "Etiketter",
+  "UpdatePeopleErrorDescription": "Namnet och färgen har sparats. Försök spara igen.",
+  "UpdatePeopleErrorTitle": "Det gick inte att uppdatera personerna i {name}"
 }

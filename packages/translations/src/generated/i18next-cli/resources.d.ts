@@ -248,6 +248,8 @@ export default interface Resources {
     "feedback": {
       "adding": "Adding…",
       "closeToast": "Close notification",
+      "copyFailedDescription": "Select the text in the field and copy it from there.",
+      "couldNotCopy": "Couldn't copy",
       "couldNotSave": "Couldn't save",
       "creating": "Creating…",
       "deleting": "Deleting…",
@@ -842,6 +844,7 @@ export default interface Resources {
     "ProgressRail": {
       "AwaitingExport": "Your {platform} export is on the way. Exports usually arrive in 5–15 minutes.",
       "ChoosePlatform": "Choose a platform to import from",
+      "CouldNotDismiss": "Couldn't dismiss the getting started list",
       "Dismiss": "Dismiss",
       "HaveZipFile": "I have the file",
       "Instagram": "Instagram",
@@ -1131,6 +1134,7 @@ export default interface Resources {
     "WebappClientName": "Bondery"
   },
   "features/pages/Onboarding": {
+    "CouldNotFinish": "Couldn't finish setup",
     "Import": {
       "ChoosePlatform": "Which platform did you request?",
       "Description": "Bring your existing network into Bondery from LinkedIn, Instagram, or add them manually.",
@@ -1315,6 +1319,7 @@ export default interface Resources {
       "ConnectedTitle": "Connected",
       "ContinueButton": "Continue",
       "CouldNotDisconnect": "Couldn't disconnect the device",
+      "CouldNotLoadDevices": "Couldn't load your devices",
       "CouldNotResume": "Couldn't reconnect the device",
       "CreateButton": "Create password",
       "CreateErrorTitle": "Couldn't add the device",
@@ -1626,6 +1631,7 @@ export default interface Resources {
       },
       "PleaseWait": "Please wait…",
       "ProductAnalytics": {
+        "CouldNotUpdate": "Couldn't update analytics",
         "Description": "Improve products with anonymous usage data. We collect feature usage and counts. No personal data is shared.",
         "SwitchLabel": "Share product analytics",
         "Title": "Product analytics"
@@ -1912,6 +1918,7 @@ export default interface Resources {
       "ConfirmPhoto": "Yes, change profile photo",
       "ConnectedAccounts": "Connected accounts",
       "ConnectedAccountsDescription": "Manage which providers can be used to login to your account.",
+      "CouldNotResumeAction": "Couldn't finish the action you started",
       "CouldNotUnlinkAccount": "Couldn't unlink that account",
       "CurrentlySelected": "Currently selected",
       "DragImageHere": "Drop image or click to select",
@@ -2058,6 +2065,7 @@ export default interface Resources {
     "AddAddressAction": "Add address",
     "AddAddressTitle": "Add address",
     "AddressCopiedMessage": "Address copied to clipboard",
+    "AddressCopyFailedTitle": "Couldn't copy the address",
     "CityLabel": "City",
     "CopyAction": "Copy",
     "CopySuccessTitle": "Address copied",
@@ -2180,6 +2188,7 @@ export default interface Resources {
     "EmailActionsAriaLabel": "Email actions",
     "EmailAddresses": "Emails",
     "EmailCopiedMessage": "Email address copied to clipboard",
+    "EmailCopyFailedTitle": "Couldn't copy the email address",
     "EmailPlaceholder": "Email address",
     "EmailsUpdateError": "Failed to update email addresses",
     "MaxEmailsReached": "Maximum of {max} email addresses allowed",
@@ -2191,6 +2200,7 @@ export default interface Resources {
     "NoPhones": "No phone numbers added",
     "PhoneActionsAriaLabel": "Phone actions",
     "PhoneCopiedMessage": "Phone number copied to clipboard",
+    "PhoneCopyFailedTitle": "Couldn't copy the phone number",
     "PhoneNumbers": "Phones",
     "PhonePlaceholder": "Phone number",
     "PhonePrefixAccessibilityLabel": "Country code",
@@ -2281,6 +2291,7 @@ export default interface Resources {
     "BatchCompletedDescription_other": "{completed} contacts enriched",
     "BatchCompletedTitle": "Batch enriched",
     "Cancel": "Cancel",
+    "CouldNotSkipRemaining": "Couldn't skip the remaining contacts",
     "CurrentlyEnriching": "Currently enriching:",
     "EnrichingDescription": "Scraping the latest data from LinkedIn. This may take a few moments…",
     "EnrichingTitle": "Enriching from LinkedIn",
@@ -2409,7 +2420,6 @@ export default interface Resources {
     "BulletListHint": "type - + Space",
     "ClearFormatting": "Clear formatting",
     "CopiedTitle": "Copied",
-    "CopyAction": "Copy",
     "CopyHtml": "Copy HTML",
     "CopyMarkdown": "Copy markdown",
     "Divider": "Divider",
@@ -2622,6 +2632,8 @@ export default interface Resources {
   "features/sections/TagsSettings": {
     "AddFirstPersonPlaceholder": "Add the first person…",
     "AddNewTag": "Create new tag",
+    "AddPeopleErrorDescription": "The tag was created. Open it to add them.",
+    "AddPeopleErrorTitle": "Couldn't add people to {name}",
     "CancelButton": "Cancel",
     "ClickToEdit": "Click to edit",
     "ColorLabel": "Color",
@@ -2651,7 +2663,9 @@ export default interface Resources {
     "SavingTitle": "Saving tag",
     "SearchingLabel": "Searching…",
     "TagExists": "A tag with this name already exists.",
-    "Title": "Tags"
+    "Title": "Tags",
+    "UpdatePeopleErrorDescription": "The name and color are saved. Try to save again.",
+    "UpdatePeopleErrorTitle": "Couldn't update the people in {name}"
   },
   "glossary": {
     "entities": {
@@ -3289,10 +3303,12 @@ export default interface Resources {
       "Title": "Add Bondery to Claude"
     },
     "Copy": {
+      "CodeCopied": "Copied!",
+      "CodeCopy": "Copy",
       "CopyMarkdown": "Copy markdown",
       "FailedLinkDescription": "Select the address and press Ctrl+C.",
       "FailedMarkdownDescription": "Select the text and press Ctrl+C.",
-      "FailedTitle": "Copy failed",
+      "FailedTitle": "Couldn't copy",
       "HeadingCopied": "Copied",
       "HeadingCopyLink": "Copy link",
       "HeadingCopyLinkAria": "Copy link to section",

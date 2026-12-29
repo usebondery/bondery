@@ -1,9 +1,8 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
-import { ActionIconButton } from "@bondery/mantine-next";
+import { CopyButton } from "@bondery/mantine-next";
 import { Group, Loader, Stack, Text, Textarea, Tooltip } from "@mantine/core";
-import { useClipboard } from "@mantine/hooks";
 import { RichTextEditor } from "@mantine/tiptap";
-import { IconChecklist, IconCode, IconCopy, IconMarkdown } from "@tabler/icons-react";
+import { IconChecklist, IconCode, IconMarkdown } from "@tabler/icons-react";
 import { type Editor, useEditorState } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
 import { formatRelativeTime } from "@/lib/i18n/formatRelativeTime";
@@ -61,7 +60,6 @@ export function ContactNotesSection({
   const formatter = useFormatter();
   const [mode, setMode] = useState<"editor" | "source" | "markdown">("editor");
   const [editableText, setEditableText] = useState("");
-  const clipboard = useClipboard({ timeout: 2000 });
 
   const applyAndSync = (text: string, fromMode: "source" | "markdown") => {
     if (!editor) {
@@ -291,22 +289,13 @@ export function ContactNotesSection({
         {mode !== "editor" && (
           <>
             <Group justify="flex-end" pt="xs" px="md">
-              <Tooltip
-                label={mode === "markdown" ? tNotes("CopyMarkdown") : tNotes("CopyHtml")}
-                openDelay={400}
-                withinPortal
-              >
-                <ActionIconButton
-                  aria-label={clipboard.copied ? tNotes("CopiedTitle") : tNotes("CopyAction")}
-                  color="gray"
-                  icon={<IconCopy />}
-                  onClick={() => {
-                    clipboard.copy(editableText);
-                  }}
-                  size="sm"
-                  variant="subtle"
-                />
-              </Tooltip>
+              <CopyButton
+                copiedLabel={tNotes("CopiedTitle")}
+                copyFailedLabel={tCommon("feedback.couldNotCopy")}
+                copyLabel={mode === "markdown" ? tNotes("CopyMarkdown") : tNotes("CopyHtml")}
+                size="sm"
+                value={editableText}
+              />
             </Group>
             <Textarea
               autosize

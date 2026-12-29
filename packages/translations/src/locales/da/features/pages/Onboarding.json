@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Kunne ikke fuldføre opsætningen",
   "Import": {
     "ChoosePlatform": "Från vilken plattform beställde du exporten?",
     "Description": "Flytta ditt befintliga netværk från LinkedIn, Instagram eller manuellt till Bondery.",

@@ -3,6 +3,7 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { useEffect, useRef } from "react";
 import { applyPostHogConsentState, captureEvent, posthog } from "@/lib/analytics/client";
+import { savedAnalyticsConsent, syncAnalyticsConsent } from "@/lib/analytics/consent";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { resolveAnalyticsLoginMethod } from "@/lib/auth/last-login-method";
 import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
@@ -16,11 +17,11 @@ export function ProductAnalyticsShellSync() {
   const { data: settingsResult } = useSettingsQuery();
   const identifiedUserIdRef = useRef<string | null>(null);
 
-  const productAnalyticsEnabled = settingsResult?.data?.productAnalyticsEnabled !== false;
+  const consent = savedAnalyticsConsent(settingsResult?.data);
 
   useEffect(() => {
-    applyPostHogConsentState(productAnalyticsEnabled);
-  }, [productAnalyticsEnabled]);
+    syncAnalyticsConsent(consent, applyPostHogConsentState);
+  }, [consent]);
 
   useEffect(() => {
     let cancelled = false;

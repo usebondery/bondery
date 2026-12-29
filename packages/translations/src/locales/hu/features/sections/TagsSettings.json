@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Első személy hozzáadása…",
   "AddNewTag": "Új címke",
+  "AddPeopleErrorDescription": "A címke létrejött. Nyisd meg, és add hozzá őket.",
+  "AddPeopleErrorTitle": "Nem sikerült személyeket hozzáadni ehhez: {name}",
   "CancelButton": "Mégse",
   "ClickToEdit": "Kattints a szerkesztéshez",
   "ColorLabel": "Szín",
@@ -30,5 +32,7 @@
   "SavingTitle": "Címke mentése",
   "SearchingLabel": "Keresés…",
   "TagExists": "Már létezik ilyen nevű címke.",
-  "Title": "Címkék"
+  "Title": "Címkék",
+  "UpdatePeopleErrorDescription": "A név és a szín mentve. Próbáld meg újra menteni.",
+  "UpdatePeopleErrorTitle": "Nem sikerült frissíteni a személyeket itt: {name}"
 }
