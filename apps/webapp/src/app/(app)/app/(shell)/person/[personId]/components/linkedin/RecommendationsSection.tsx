@@ -3,7 +3,7 @@
 import type { MergeRecommendation } from "@bondery/schemas";
 import { Stack } from "@mantine/core";
 import { MergeRecommendationCard } from "@/components/contacts/MergeRecommendationCard";
-import { EnrichRecommendationCard } from "./EnrichRecommendationCard";
+import { EnrichRecommendationCard } from "@/components/extension/EnrichRecommendationCard";
 
 interface RecommendationsSectionProps {
   linkedinHandle: string | null;
@@ -38,7 +38,7 @@ export function RecommendationsSection({
       ) : null}
 
       {showEnrichCard ? (
-        <EnrichRecommendationCard linkedinHandle={linkedinHandle} personId={personId} />
+        <EnrichRecommendationCard target={{ linkedinHandle, personId, type: "person" }} />
       ) : null}
     </Stack>
   );

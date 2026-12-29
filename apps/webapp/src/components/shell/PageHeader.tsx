@@ -10,11 +10,7 @@ import type { ReactNode } from "react";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { PageFloatingActions } from "./PageFloatingActions";
 import classes from "./PageHeader.module.css";
-import {
-  type PageHeaderAction,
-  PageHeaderActionButton,
-  PageHeaderActionIcon,
-} from "./PageHeaderAction";
+import { type PageHeaderAction, PageHeaderActionButton } from "./PageHeaderAction";
 import { PageItemActionBar, type PageItemActions, PageItemMenu } from "./PageItemActions";
 import { PhoneScrollTitle, type PhoneScrollTitleProps } from "./PhoneScrollTitle";
 import { PhoneTitleBar } from "./PhoneTitleBar";
@@ -49,12 +45,12 @@ interface PageHeaderProps {
   phoneLogo?: boolean;
   /** Main action. A phone shows it as a floating icon button. */
   primaryAction?: PageHeaderAction;
-  /** Second action. A phone shows it beside the primary one. */
   /**
    * For a page about one item, whose content shows a large name. A phone shows this name in the
    * top bar after the large one scrolls away, in place of `title`.
    */
   scrollTitle?: PhoneScrollTitleProps;
+  /** Second action. A phone shows it beside the primary one. */
   secondaryAction?: PageHeaderAction;
   title: string;
 }
@@ -66,8 +62,8 @@ interface PageHeaderProps {
  * take the place of the logo. Only `controls` stay in the page.
  *
  * From `sm` up the actions are labelled buttons beside the title. Below `sm` they leave the
- * header and float at the bottom end of the screen as icon buttons, in reach of the thumb. An
- * action with `phonePlacement: "header"` stays in the top bar as an icon button instead.
+ * header and float at the bottom end of the screen as icon buttons, in reach of the thumb. They add
+ * or create records. An action on what the page lists, such as Refresh, goes in the page itself.
  */
 export function PageHeader({
   icon: HeaderIcon,
@@ -84,11 +80,10 @@ export function PageHeader({
   backOnClick,
 }: PageHeaderProps) {
   const tCommon = useCommonTranslations();
-  const actions = [secondaryAction, primaryAction].filter((action) => action !== undefined);
-  const headerActions = actions.filter((action) => action.phonePlacement === "header");
+  const hasActions = primaryAction !== undefined || secondaryAction !== undefined;
   const hasControls = Boolean(controls);
   const hasItemBar = itemActions !== undefined && itemActions.phoneBar !== false;
-  const hasFloatingActions = !hasItemBar && actions.length > headerActions.length;
+  const hasFloatingActions = !hasItemBar && hasActions;
 
   const titleRow = (
     <>
@@ -121,13 +116,6 @@ export function PageHeader({
       </Title>
       {scrollTitle ? <PhoneScrollTitle {...scrollTitle} /> : null}
       {helpLabel ? <HelpButton doc={helpDoc} label={helpLabel} /> : null}
-      {headerActions.length > 0 ? (
-        <Group gap="xs" hiddenFrom="sm" ms="auto" wrap="nowrap">
-          {headerActions.map((action) => (
-            <PageHeaderActionIcon action={action} key={action.label} size={44} />
-          ))}
-        </Group>
-      ) : null}
     </>
   );
 
@@ -150,7 +138,7 @@ export function PageHeader({
 
       {hasControls ? <Box className={styles.controls}>{controls}</Box> : null}
 
-      {actions.length > 0 || itemActions ? (
+      {hasActions || itemActions ? (
         <Group gap="sm" visibleFrom="sm" wrap="nowrap">
           {secondaryAction ? (
             <PageHeaderActionButton action={secondaryAction} variant="outline" />

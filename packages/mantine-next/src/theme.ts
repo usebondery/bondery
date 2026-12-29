@@ -195,6 +195,17 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         radius: "xl",
         transitionTimingFunction: defaultTimingFunction,
       },
+      // Mantine centers plain text only. A label with an icon is a block that fills the segment and
+      // starts at its edge, so shrink the wrapper to its content and let the segment center it.
+      styles: {
+        innerLabel: {
+          display: "inline-block",
+          maxWidth: "100%",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          verticalAlign: "top",
+        },
+      },
     },
     Select: {
       defaultProps: {

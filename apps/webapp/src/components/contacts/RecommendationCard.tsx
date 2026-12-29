@@ -22,8 +22,8 @@ interface RecommendationCardProps {
   badgeIcon?: ReactNode;
   /** Badge label above the people. Defaults to the duplicate badge. */
   badgeLabel?: string;
-  /** Tooltip for the badge. Defaults to the duplicate tooltip. */
-  badgeTooltip?: string;
+  /** Tooltip for the badge. Defaults to the duplicate tooltip. `null` shows none. */
+  badgeTooltip?: string | null;
   /** Extra content between the people and the actions, such as a progress bar. */
   children?: ReactNode;
   /** The people pair, rendered with "merge with" between them. */
@@ -36,7 +36,7 @@ const ACCENT_COLOR: Record<RecommendationAccent, string> = {
 };
 
 /**
- * Shared shell for every Fix & merge card: a badge, the two people with
+ * Shared shell for the recommendation cards: a badge, the two people with
  * "merge with" between them, optional extra content, and the actions.
  *
  * Mobile stacks and centres the people between the badge and a half-width
@@ -58,13 +58,18 @@ export function RecommendationCard({
   const tMerge = useMergeWithModalTranslations();
   const accentColor = ACCENT_COLOR[accent];
   const resolvedBadgeLabel = badgeLabel ?? t("PossibleDuplicateBadge");
-  const resolvedBadgeTooltip = badgeTooltip ?? t("PossibleDuplicateTooltip");
+  const resolvedBadgeTooltip =
+    badgeTooltip === undefined ? t("PossibleDuplicateTooltip") : badgeTooltip;
 
   return (
     <Paper p="md" radius="md" style={{ borderLeft: `2px solid ${accentColor}` }} withBorder>
       <div className={styles.layout}>
         <div className={styles.content}>
-          <Tooltip label={resolvedBadgeTooltip} position="top-start">
+          <Tooltip
+            disabled={resolvedBadgeTooltip === null}
+            label={resolvedBadgeTooltip}
+            position="top-start"
+          >
             <div style={{ alignItems: "center", display: "flex", gap: 4, width: "fit-content" }}>
               {badgeIcon ?? <IconUsers color={accentColor} size={14} />}
               <Text c={accentColor} fw={600} size="sm">

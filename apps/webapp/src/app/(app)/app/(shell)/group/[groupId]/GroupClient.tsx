@@ -3,7 +3,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { Stack } from "@mantine/core";
+import { Paper, Stack } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import {
   IconBrandLinkedin,
@@ -267,7 +267,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
           }}
         />
 
-        <div>
+        <Paper p="md" radius="md" shadow="sm" withBorder>
           <ContactsTable
             allSelected={allSelected}
             bulkSelectionActions={bulkSelectionActions}
@@ -320,7 +320,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
             onLoadMore={handleLoadMore}
             retryLabel={tCommon("actions.retry")}
           />
-        </div>
+        </Paper>
       </Stack>
     </PageWrapper>
   );

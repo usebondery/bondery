@@ -1,7 +1,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { PersonChip } from "@bondery/mantine-next";
+import { HelpButton, PersonChip } from "@bondery/mantine-next";
 import { Box, Button, Group, Loader, Progress, Text, Tooltip } from "@mantine/core";
 import {
   IconBrandLinkedin,
@@ -13,25 +13,30 @@ import { RecommendationCard } from "@/components/contacts/RecommendationCard";
 import { useBatchEnrichFromLinkedIn } from "@/components/extension/useBatchEnrichFromLinkedIn";
 import { useEnrichRecommendationCardTranslations } from "@/lib/i18n/generated/hooks";
 
+interface QueueStatus {
+  completed: number;
+  failed: number;
+  pending: number;
+}
+
 interface EnrichRecommendationCardProps {
-  eligibleCount: number;
-  queueStatus: { pending: number; completed: number; failed: number } | null;
+  /** One contact on a person page, or every contact that can be enriched on Fix & merge. */
+  target:
+    | { eligibleCount: number; queueStatus: QueueStatus | null; type: "all" }
+    | { linkedinHandle: string | null; personId: string; type: "person" };
 }
 
 /**
- * Card shown on the Fix & Merge page recommending batch enrichment
- * of contacts that have a LinkedIn handle but no synced data.
+ * Recommends LinkedIn enrichment, on a person page and on Fix & merge.
  *
- * When `queueStatus` indicates pending items from a previous interrupted run,
- * shows a resume/discard prompt instead of the normal "Enrich all" button.
+ * Both use the same batch queue, so `EnrichStatusNotificationManager` shows the progress of either
+ * one. When a run was interrupted, the card offers to resume or discard it.
  */
-export function EnrichRecommendationCard({
-  eligibleCount,
-  queueStatus,
-}: EnrichRecommendationCardProps) {
+export function EnrichRecommendationCard({ target }: EnrichRecommendationCardProps) {
   const t = useEnrichRecommendationCardTranslations();
   const {
     start,
+    startForPerson,
     resume,
     pause,
     discard,
@@ -47,14 +52,18 @@ export function EnrichRecommendationCard({
 
   // After a pause, pendingQueueStatus is set in the store immediately.
   // Fall back to the server-provided queueStatus for the initial page load case.
-  const effectiveQueueStatus = pendingQueueStatus ?? queueStatus;
+  const effectiveQueueStatus =
+    pendingQueueStatus ?? (target.type === "all" ? target.queueStatus : null);
   const hasInterruptedRun =
     effectiveQueueStatus !== null && effectiveQueueStatus.pending > 0 && !isRunning && !isLoading;
 
-  if (eligibleCount === 0 && !isRunning && !isLoading && !hasInterruptedRun) {
+  const hasNobodyToEnrich = target.type === "all" && target.eligibleCount === 0;
+  if (hasNobodyToEnrich && !isRunning && !isLoading && !hasInterruptedRun) {
     return null;
   }
 
+  const handleStart = () =>
+    target.type === "all" ? start() : startForPerson(target.personId, target.linkedinHandle);
   const handleResume = () => {
     if (effectiveQueueStatus) {
       detachPromise(resume(effectiveQueueStatus));
@@ -77,7 +86,9 @@ export function EnrichRecommendationCard({
         pending: effectiveQueueStatus.pending,
       });
     }
-    return t("EligibleLabel", { count: eligibleCount });
+    return target.type === "all"
+      ? t("EligibleLabel", { count: target.eligibleCount })
+      : t("PersonEligibleLabel");
   };
   const statusText = resolveStatusText();
 
@@ -88,6 +99,7 @@ export function EnrichRecommendationCard({
           <Box component="span" display="inline-block">
             <Button
               disabled={isPausing}
+              fullWidth
               leftSection={<IconPlayerPause size={16} />}
               onClick={pause}
               variant="default"
@@ -120,9 +132,9 @@ export function EnrichRecommendationCard({
         leftSection={
           isLoading ? <Loader color="white" size={14} /> : <IconBrandLinkedin size={16} />
         }
-        onClick={start}
+        onClick={handleStart}
       >
-        {t("EnrichAll")}
+        {target.type === "all" ? t("EnrichAll") : t("Enrich")}
       </Button>
     );
   };
@@ -134,11 +146,17 @@ export function EnrichRecommendationCard({
       actions={actions}
       badgeIcon={<IconBrandLinkedin color="var(--mantine-color-blue-6)" size={14} />}
       badgeLabel={t("Badge")}
-      badgeTooltip={t("Tooltip")}
+      badgeTooltip={null}
     >
-      <Text fw={500} size="sm">
-        {statusText}
-      </Text>
+      <Group align="center" gap={4} wrap="nowrap">
+        <Text fw={500} size="sm">
+          {statusText}
+        </Text>
+        <HelpButton
+          doc="bondery.chrome-extension.enriching-contact"
+          label={target.type === "all" ? t("Tooltip") : t("HelpTooltip")}
+        />
+      </Group>
       {isRunning && currentPerson ? (
         <Group align="center" gap="xs" wrap="nowrap">
           <Text c="dimmed" size="xs">

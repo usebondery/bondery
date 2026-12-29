@@ -2,7 +2,7 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate, PersonChip } from "@bondery/mantine-next";
+import { errorNotificationTemplate, PersonChip, ToolbarMenuButton } from "@bondery/mantine-next";
 import { Button, Group, Paper, SegmentedControl, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowMerge, IconEye, IconEyeOff, IconRefresh } from "@tabler/icons-react";
@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { MergeRecommendationCard } from "@/components/contacts/MergeRecommendationCard";
 import classes from "@/components/contacts/MergeRecommendationCard.module.css";
+import { EnrichRecommendationCard } from "@/components/extension/EnrichRecommendationCard";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import {
@@ -27,7 +28,7 @@ import {
   useRefreshMergeRecommendationsMutation,
   useRestoreMergeRecommendationMutation,
 } from "@/lib/query/hooks/useMergeRecommendations";
-import { EnrichRecommendationCard } from "./components/EnrichRecommendationCard";
+import toolbarClasses from "./components/FixToolbar.module.css";
 
 export function FixClient() {
   const tCommon = useCommonTranslations();
@@ -176,48 +177,51 @@ export function FixClient() {
     <PageWrapper>
       <Stack gap="xl">
         <PageHeader
-          controls={
-            <SegmentedControl
-              data={[
-                {
-                  label: (
-                    <Group gap={6} wrap="nowrap">
-                      <IconEye size={14} />
-                      <span>{t("ActiveRecommendations")}</span>
-                    </Group>
-                  ),
-                  value: "active",
-                },
-                {
-                  label: (
-                    <Group gap={6} wrap="nowrap">
-                      <IconEyeOff size={14} />
-                      <span>{t("HiddenRecommendations")}</span>
-                    </Group>
-                  ),
-                  value: "hidden",
-                },
-              ]}
-              disabled={isRefreshing}
-              onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
-              value={showDeclined ? "hidden" : "active"}
-            />
-          }
           helpDoc="concepts.merge"
           helpLabel={t("Description")}
           icon={IconArrowMerge}
-          primaryAction={{
-            icon: IconRefresh,
-            label: t("RefreshSuggestions"),
-            loading: refreshMutation.isPending,
-            onClick: () => detachPromise(handleRefreshSuggestions()),
-            phonePlacement: "header",
-          }}
           title={t("Title")}
         />
 
+        <Group gap="sm" justify="space-between" wrap="nowrap">
+          <SegmentedControl
+            className={toolbarClasses["view"]}
+            classNames={{ label: toolbarClasses["viewLabel"] ?? "" }}
+            data={[
+              {
+                label: (
+                  <Group gap={6} wrap="nowrap">
+                    <IconEye size={14} />
+                    <span>{t("ActiveRecommendations")}</span>
+                  </Group>
+                ),
+                value: "active",
+              },
+              {
+                label: (
+                  <Group gap={6} wrap="nowrap">
+                    <IconEyeOff size={14} />
+                    <span>{t("HiddenRecommendations")}</span>
+                  </Group>
+                ),
+                value: "hidden",
+              },
+            ]}
+            disabled={isRefreshing}
+            onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
+            value={showDeclined ? "hidden" : "active"}
+          />
+          <ToolbarMenuButton
+            icon={<IconRefresh size={16} />}
+            loading={refreshMutation.isPending}
+            onClick={() => detachPromise(handleRefreshSuggestions())}
+          >
+            {t("RefreshSuggestions")}
+          </ToolbarMenuButton>
+        </Group>
+
         {!showDeclined && (
-          <EnrichRecommendationCard eligibleCount={eligibleCount} queueStatus={queueStatus} />
+          <EnrichRecommendationCard target={{ eligibleCount, queueStatus, type: "all" }} />
         )}
 
         {resolveValue()}

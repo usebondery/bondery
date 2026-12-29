@@ -23,13 +23,10 @@ interface PageFloatingActionsProps {
  * The bar hides while table rows are selected, because the bulk actions own the page then.
  */
 export function PageFloatingActions({ primaryAction, secondaryAction }: PageFloatingActionsProps) {
-  const showPrimary = primaryAction && primaryAction.phonePlacement !== "header";
-  const showSecondary = secondaryAction && secondaryAction.phonePlacement !== "header";
-
   return (
     <Portal>
       <div className={styles.bar}>
-        {showSecondary ? (
+        {secondaryAction ? (
           <PageHeaderActionIcon
             action={secondaryAction}
             iconScale={ICON_SIZE / SECONDARY_SIZE}
@@ -37,7 +34,7 @@ export function PageFloatingActions({ primaryAction, secondaryAction }: PageFloa
             size={SECONDARY_SIZE}
           />
         ) : null}
-        {showPrimary ? (
+        {primaryAction ? (
           <PageHeaderActionIcon
             action={primaryAction}
             iconScale={ICON_SIZE / PRIMARY_SIZE}

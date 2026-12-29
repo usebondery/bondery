@@ -19,8 +19,6 @@ interface PageHeaderActionBase {
   /** Button label on desktop and accessible name of the icon button on a phone. */
   label: string;
   loading?: boolean;
-  /** `floating` (default) or an icon button in the title row, for an action used now and then. */
-  phonePlacement?: "floating" | "header";
 }
 
 /** One page action. `PageHeader` renders it as a button on desktop and an icon on a phone. */

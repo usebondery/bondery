@@ -1,4 +1,4 @@
-import { Paper, Skeleton, Stack } from "@mantine/core";
+import { Group, Paper, Skeleton, Stack } from "@mantine/core";
 import classes from "@/components/contacts/MergeRecommendationCard.module.css";
 import { PageHeaderSkeleton } from "@/components/shell/PageHeaderSkeleton";
 import { PageWrapper } from "@/components/shell/PageWrapper";
@@ -35,13 +35,17 @@ function MergeRecommendationCardSkeleton({ opacity = 1 }: { opacity?: number }) 
 
 /**
  * Full-page skeleton for the Fix & Merge page.
- * Mirrors: PageHeader (SegmentedControl + Refresh button) + merge recommendation cards.
+ * Mirrors: PageHeader + toolbar (view switch and Refresh) + merge recommendation cards.
  */
 export function FixPageSkeleton() {
   return (
     <PageWrapper>
-      {/* Header: Active/Hidden SegmentedControl (~200px) + Refresh button (~100px) */}
-      <PageHeaderSkeleton controlsWidth={200} primaryActionWidth={190} />
+      <PageHeaderSkeleton />
+
+      <Group gap="sm" justify="space-between" mb="xl" wrap="nowrap">
+        <Skeleton flex={{ base: 1, sm: "0 0 auto" }} h={{ base: 44, sm: 36 }} radius="xl" w={200} />
+        <Skeleton h={{ base: 44, sm: 36 }} radius="sm" w={{ base: 44, sm: 190 }} />
+      </Group>
 
       <Stack
         gap="md"
