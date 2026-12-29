@@ -62,6 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -88,6 +89,16 @@ jobs:
 
       - name: Require every diagnostic to say how to fix the problem
         run: pnpm run check:diagnostic-messages
+
+      # Passes at once for every other pull request. It reads the description live, so a rerun
+      # sees an edit. Open beta boxes never fail it.
+      - name: Release pull request lists every merged change and only cuts the version
+        run: |
+          git fetch --tags --force
+          node .agents/skills/bondery-release/scripts/release-pr.mjs check --pr "${PR_NUMBER}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
 
   env:
     runs-on: ubuntu-latest
