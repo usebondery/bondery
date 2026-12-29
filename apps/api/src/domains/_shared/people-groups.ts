@@ -1,10 +1,6 @@
-import {
-  buildPeopleGroupChangeWithDb,
-  findPeopleGroupIdWithDb,
-} from "../../lib/sync/build-changes.js";
-import { persistSyncChanges } from "../../lib/sync/persist-changes.js";
+import { withSyncedWriteResult } from "../../lib/sync/synced-write.js";
 import { assertOwnedPersonIds } from "./assert-owned-person-ids.js";
-import { type DomainContext, DomainError, syncEmitMetaFromContext } from "./context.js";
+import { type DomainContext, DomainError } from "./context.js";
 import { domainDb } from "./domain-db.js";
 import { captureCurrentSyncTxid } from "./with-txid.js";
 
@@ -14,54 +10,70 @@ export async function upsertPeopleGroupMemberships(
   personIds: string[],
 ): Promise<{ addedCount: number; skippedCount: number; txid: string; serverSequence: number }> {
   const { user } = ctx;
-  const db = domainDb(ctx);
-
-  const group = await db.group.findFirst({ where: { id: groupId, userId: user.id } });
-  if (!group) {
-    throw new DomainError("Group not found", 404, "group_not_found");
-  }
 
   if (personIds.length === 0) {
+    const group = await domainDb(ctx).group.findFirst({ where: { id: groupId, userId: user.id } });
+    if (!group) {
+      throw new DomainError("Group not found", 404, "group_not_found");
+    }
     return { addedCount: 0, serverSequence: 0, skippedCount: 0, txid: "" };
   }
 
-  await assertOwnedPersonIds(ctx, personIds);
+  const { serverSequence, value } = await withSyncedWriteResult(ctx, async (sw) => {
+    const group = await sw.db.group.findFirst({ where: { id: groupId, userId: user.id } });
+    if (!group) {
+      throw new DomainError("Group not found", 404, "group_not_found");
+    }
 
-  const existingRows = await db.peopleGroup.findMany({
-    select: { personId: true },
-    where: {
-      groupId,
-      personId: { in: personIds },
-      userId: user.id,
-    },
+    await assertOwnedPersonIds({ ...ctx, db: sw.db }, personIds);
+
+    const existingRows = await sw.db.peopleGroup.findMany({
+      select: { personId: true },
+      where: {
+        groupId,
+        personId: { in: personIds },
+        userId: user.id,
+      },
+    });
+
+    const existingIds = new Set(existingRows.map((row) => row.personId));
+    const newPersonIds = personIds.filter((id) => !existingIds.has(id));
+    const skippedCount = existingIds.size;
+
+    if (newPersonIds.length > 0) {
+      await sw.db.peopleGroup.createMany({
+        data: newPersonIds.map((personId) => ({
+          groupId,
+          personId,
+          userId: user.id,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    const created = await sw.db.peopleGroup.findMany({
+      select: { id: true },
+      where: {
+        groupId,
+        personId: { in: newPersonIds },
+        userId: user.id,
+      },
+    });
+    sw.touch(
+      "people_groups",
+      created.map((row) => row.id),
+    );
+
+    const txid = await captureCurrentSyncTxid(sw.db);
+    return { addedCount: newPersonIds.length, skippedCount, txid };
   });
 
-  const existingIds = new Set(existingRows.map((row) => row.personId));
-  const newPersonIds = personIds.filter((id) => !existingIds.has(id));
-  const skippedCount = existingIds.size;
-
-  if (newPersonIds.length > 0) {
-    await db.peopleGroup.createMany({
-      data: newPersonIds.map((personId) => ({
-        groupId,
-        personId,
-        userId: user.id,
-      })),
-      skipDuplicates: true,
-    });
-  }
-
-  const changes = (
-    await Promise.all(
-      newPersonIds.map((personId) => buildPeopleGroupChangeWithDb(db, user.id, personId, groupId)),
-    )
-  ).filter((change): change is NonNullable<typeof change> => change !== null);
-
-  const txid = await captureCurrentSyncTxid(domainDb(ctx));
-  const serverSequence =
-    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ?? 0;
-
-  return { addedCount: newPersonIds.length, serverSequence, skippedCount, txid };
+  return {
+    addedCount: value.addedCount,
+    serverSequence: serverSequence ?? 0,
+    skippedCount: value.skippedCount,
+    txid: value.txid,
+  };
 }
 
 export async function removePeopleGroupMemberships(
@@ -70,32 +82,32 @@ export async function removePeopleGroupMemberships(
   personIds: string[],
 ): Promise<{ removedCount: number; txid: string; serverSequence: number }> {
   const { user } = ctx;
-  const db = domainDb(ctx);
 
-  const peopleGroupIds = await Promise.all(
-    personIds.map((personId) => findPeopleGroupIdWithDb(db, user.id, personId, groupId)),
-  );
+  const { serverSequence, value: txid } = await withSyncedWriteResult(ctx, async (sw) => {
+    const memberships = await sw.db.peopleGroup.findMany({
+      select: { id: true },
+      where: {
+        groupId,
+        personId: { in: personIds },
+        userId: user.id,
+      },
+    });
 
-  await db.peopleGroup.deleteMany({
-    where: {
-      groupId,
-      personId: { in: personIds },
-      userId: user.id,
-    },
+    await sw.db.peopleGroup.deleteMany({
+      where: {
+        groupId,
+        personId: { in: personIds },
+        userId: user.id,
+      },
+    });
+
+    sw.remove(
+      "people_groups",
+      memberships.map((row) => row.id),
+    );
+
+    return captureCurrentSyncTxid(sw.db);
   });
 
-  const changes = peopleGroupIds
-    .filter((id): id is string => id !== null)
-    .map((entityId) => ({
-      entityId,
-      operation: "delete" as const,
-      table: "people_groups" as const,
-      value: null,
-    }));
-
-  const txid = await captureCurrentSyncTxid(domainDb(ctx));
-  const serverSequence =
-    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ?? 0;
-
-  return { removedCount: personIds.length, serverSequence, txid };
+  return { removedCount: personIds.length, serverSequence: serverSequence ?? 0, txid };
 }
