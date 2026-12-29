@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} kontaktide andmeid täiendatud",
   "BatchCompletedTitle": "Partii rikastatud",
   "Cancel": "Tühista",
+  "CouldNotSkipRemaining": "Ülejäänud kontakte ei õnnestunud vahele jätta",
   "CurrentlyEnriching": "Praegu rikastan:",
   "EnrichingDescription": "Võtan LinkedInist värskeimad andmed. See võib võtta mõne hetke…",
   "EnrichingTitle": "Rikastan LinkedInist",

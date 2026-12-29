@@ -3,6 +3,7 @@
   "AddAddressAction": "Додај адресу",
   "AddAddressTitle": "Додај адресу",
   "AddressCopiedMessage": "Adresa je kopirana u ostavu",
+  "AddressCopyFailedTitle": "Nije moguće kopirati adresu",
   "CityLabel": "Град_Ј&#174;&#09;",
   "CopyAction": "Kopieren",
   "CopySuccessTitle": "Адреса копирана",

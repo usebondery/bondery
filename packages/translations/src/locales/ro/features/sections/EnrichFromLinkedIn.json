@@ -9,6 +9,7 @@
   "BatchCompletedDescription_other": "{completed} contacte completate",
   "BatchCompletedTitle": "Îmbogățire în lot finalizată",
   "Cancel": "Anula",
+  "CouldNotSkipRemaining": "Nu s-au putut omite contactele rămase",
   "CurrentlyEnriching": "Îmbogățire în curs:",
   "EnrichingDescription": "Se preiau ultimele date LinkedIn. Poate dura puțin…",
   "EnrichingTitle": "Îmbogățire din LinkedIn",

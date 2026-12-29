@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Añadir a primeira pessoa…",
   "AddNewTag": "Crear nova etiqueta",
+  "AddPeopleErrorDescription": "Se ha creado la etiqueta. Ábrela para añadirlas.",
+  "AddPeopleErrorTitle": "No se han podido añadir personas a {name}",
   "CancelButton": "Cancelar",
   "ClickToEdit": "Clique para editar",
   "ColorLabel": "Cor",
@@ -30,5 +32,7 @@
   "SavingTitle": "A guardar etiqueta",
   "SearchingLabel": "A buscar…",
   "TagExists": "Já existe uma etiqueta con este nome.",
-  "Title": "Etiquetas"
+  "Title": "Etiquetas",
+  "UpdatePeopleErrorDescription": "El nombre y el color están guardados. Intenta guardar de nuevo.",
+  "UpdatePeopleErrorTitle": "No se han podido actualizar las personas de {name}"
 }

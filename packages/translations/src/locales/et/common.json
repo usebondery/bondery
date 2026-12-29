@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Lisan…",
     "closeToast": "Sulge teavitus",
+    "copyFailedDescription": "Vali väljal olev tekst ja kopeeri see sealt.",
+    "couldNotCopy": "Kopeerimine ei õnnestunud",
     "couldNotSave": "Salvestamine ebaõnnestus",
     "creating": "Loon…",
     "deleting": "Kustutan…",

@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Votre export {platform} est en cours. Les exports arrivent en général sous 5 à 15 minutes.",
     "ChoosePlatform": "Choisissez une plateforme d’import",
+    "CouldNotDismiss": "Impossible de fermer la liste « Premiers pas »",
     "Dismiss": "Masquer",
     "HaveZipFile": "J’ai le fichier",
     "Instagram": "Instagram",

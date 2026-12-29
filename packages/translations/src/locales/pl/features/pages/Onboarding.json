@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Nie udało się zakończyć konfiguracji",
   "Import": {
     "ChoosePlatform": "Z której platformy jest eksport?",
     "Description": "Przenieś istniejącą sieć do Bondery z LinkedIn, Instagramu lub dodaj kontakty ręcznie.",

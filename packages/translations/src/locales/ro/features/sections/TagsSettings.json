@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Adaugă prima persoană…",
   "AddNewTag": "Creează etichetă nouă",
+  "AddPeopleErrorDescription": "Eticheta a fost creată. Deschide-o pentru a le adăuga.",
+  "AddPeopleErrorTitle": "Nu s-au putut adăuga persoane la {name}",
   "CancelButton": "Anula",
   "ClickToEdit": "Apasă ca să editezi",
   "ColorLabel": "Culoare",
@@ -30,5 +32,7 @@
   "SavingTitle": "Se salvează eticheta",
   "SearchingLabel": "Căutare…",
   "TagExists": "Există deja o etichetă cu acest nume.",
-  "Title": "Etichete"
+  "Title": "Etichete",
+  "UpdatePeopleErrorDescription": "Numele și culoarea au fost salvate. Încearcă să salvezi din nou.",
+  "UpdatePeopleErrorTitle": "Nu s-au putut actualiza persoanele din {name}"
 }

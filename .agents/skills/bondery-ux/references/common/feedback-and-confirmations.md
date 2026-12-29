@@ -76,7 +76,13 @@ A log interaction started from a page that does not show that interaction is `el
 
 ## Clipboard and autosave
 
-Clipboard: feedback on the button when the button can show it. Otherwise `invisible`.
+Clipboard: show both results, success and failure. A browser can refuse a write, and on plain http (a self-hosted install) it has no clipboard at all.
+
+- A button that stays on screen shows the result itself: `CopyButton`, `CopyableInput` or `CodeBlock`, or `useClipboardCopy` for a custom control. After a failure the button turns red and its tooltip opens by itself, because touch has no hover. `copyFailedLabel` is required. In the webapp pass `common` `feedback.couldNotCopy`. Do not add a toast.
+- A menu item closes its menu, so it uses `copyWithNotification` in the webapp. The error title names the thing: "Couldn't copy the email address".
+- Never report a copy before the write resolves.
+
+Biome plugin `biome/plugins/use-clipboard-helper.grit` rejects `navigator.clipboard.writeText` and Mantine `useClipboard` outside the shared module.
 
 Autosaved notes: a quiet "Saved" beside the field, not a notification.
 

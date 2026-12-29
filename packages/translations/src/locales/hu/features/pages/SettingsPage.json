@@ -92,6 +92,7 @@
     "ConnectedTitle": "Csatlakoztatva",
     "ContinueButton": "Tovább",
     "CouldNotDisconnect": "Nem sikerült leválasztani az eszközt",
+    "CouldNotLoadDevices": "Nem sikerült betölteni az eszközeidet",
     "CouldNotResume": "Nem sikerült újra csatlakoztatni az eszközt",
     "CreateButton": "Jelszó létrehozása",
     "CreateErrorTitle": "Nem sikerült hozzáadni az eszközt",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Várj…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Nem sikerült frissíteni az analitikát",
       "Description": "A terméket névtelen használati adatokkal fejlesztjük. Funkcióhasználatot és számokat gyűjtünk. Személyes adatot nem osztunk meg.",
       "SwitchLabel": "Anonim használati adatok megosztása",
       "Title": "Termékanalitika"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Igen, profilkép cseréje",
     "ConnectedAccounts": "Összekapcsolt fiókok",
     "ConnectedAccountsDescription": "Kezeld, mely szolgáltatókkal tudsz bejelentkezni.",
+    "CouldNotResumeAction": "Nem sikerült befejezni a megkezdett műveletet",
     "CouldNotUnlinkAccount": "Nem sikerült feloldani a fiók kapcsolódását",
     "CurrentlySelected": "Jelenleg kiválasztva",
     "DragImageHere": "Húzd ide a képet, vagy kattints a kiválasztáshoz",

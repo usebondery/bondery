@@ -9,6 +9,7 @@
   "BatchCompletedDescription_other": "{completed} papildyti kontaktų duomenys",
   "BatchCompletedTitle": "Paketas papildytas",
   "Cancel": "Atšaukti",
+  "CouldNotSkipRemaining": "Nepavyko praleisti likusių kontaktų",
   "CurrentlyEnriching": "Šiuo metu papildoma:",
   "EnrichingDescription": "Gaunami naujausi duomenys iš LinkedIn. Tai gali užtrukti kelias akimirkas…",
   "EnrichingTitle": "Papildoma iš LinkedIn",

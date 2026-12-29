@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Ekleniyor…",
     "closeToast": "Bildirimi kapat",
+    "copyFailedDescription": "Alandaki metni seç ve oradan kopyala.",
+    "couldNotCopy": "Kopyalanamadı",
     "couldNotSave": "Kaydedilemedi",
     "creating": "Oluşturuluyor…",
     "deleting": "Siliniyor…",

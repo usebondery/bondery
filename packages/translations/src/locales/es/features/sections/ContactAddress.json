@@ -3,6 +3,7 @@
   "AddAddressAction": "Añadir dirección",
   "AddAddressTitle": "Añadir dirección",
   "AddressCopiedMessage": "Dirección copiada para a área de transferência",
+  "AddressCopyFailedTitle": "No se ha podido copiar la dirección",
   "CityLabel": "Cidade",
   "CopyAction": "Copiar",
   "CopySuccessTitle": "Dirección copiada",

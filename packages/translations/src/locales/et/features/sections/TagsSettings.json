@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Lisa esimene inimene…",
   "AddNewTag": "Loo uus silt",
+  "AddPeopleErrorDescription": "Silt on loodud. Ava see, et nad lisada.",
+  "AddPeopleErrorTitle": "Inimesi ei õnnestunud lisada: {name}",
   "CancelButton": "Tühista",
   "ClickToEdit": "Klõpsa muutmiseks",
   "ColorLabel": "Värv",
@@ -30,5 +32,7 @@
   "SavingTitle": "Salvestan silti",
   "SearchingLabel": "Otsin…",
   "TagExists": "Selle nimega silt on juba olemas.",
-  "Title": "Sildid"
+  "Title": "Sildid",
+  "UpdatePeopleErrorDescription": "Nimi ja värv on salvestatud. Proovi uuesti salvestada.",
+  "UpdatePeopleErrorTitle": "Inimesi ei õnnestunud uuendada: {name}"
 }

@@ -3,6 +3,7 @@
   "AddAddressAction": "Adres toevoegen",
   "AddAddressTitle": "Adres toevoegen",
   "AddressCopiedMessage": "Adres gekopieerd naar klembord",
+  "AddressCopyFailedTitle": "Het adres kon niet worden gekopieerd",
   "CityLabel": "Plaats",
   "CopyAction": "Kopiëren",
   "CopySuccessTitle": "Adres gekopieerd",

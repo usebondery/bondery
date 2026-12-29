@@ -9,6 +9,7 @@
   "BatchCompletedDescription_other": "{completed} obohacené kontakty",
   "BatchCompletedTitle": "Dávka obohacena",
   "Cancel": "Zrušit",
+  "CouldNotSkipRemaining": "Zbývající kontakty se nepodařilo přeskočit",
   "CurrentlyEnriching": "Právě obohacuji:",
   "EnrichingDescription": "Stahujeme nejnovější data z LinkedIn. Může to chvíli trvat…",
   "EnrichingTitle": "Obohacování z LinkedIn",

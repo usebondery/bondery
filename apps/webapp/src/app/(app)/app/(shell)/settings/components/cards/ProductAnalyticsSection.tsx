@@ -1,24 +1,40 @@
 "use client";
 
+import { getUserFacingError } from "@bondery/helpers/api";
+import { detachPromise } from "@bondery/helpers/async";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { Group, Switch, Text } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
 import { applyPostHogConsentState } from "@/lib/analytics/client";
-import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { saveAnalyticsConsent, savedAnalyticsConsent } from "@/lib/analytics/consent";
+import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useSettingsQuery, useUpdateSettingsMutation } from "@/lib/query/hooks/useSettings";
 
 export function ProductAnalyticsSection() {
   const t = useSettingsPageTranslations("DataManagement.ProductAnalytics");
+  const tCommon = useCommonTranslations();
   const { data: settingsResult } = useSettingsQuery();
   const updateSettings = useUpdateSettingsMutation();
-  const settings = settingsResult?.data;
-  if (!settings) {
+  const enabled = savedAnalyticsConsent(settingsResult?.data);
+  if (enabled === null) {
     return null;
   }
 
-  const enabled = settings.productAnalyticsEnabled !== false;
-
-  const handleToggle = (checked: boolean) => {
-    applyPostHogConsentState(checked);
-    updateSettings.mutate({ productAnalyticsEnabled: checked });
+  const handleToggle = async (checked: boolean) => {
+    try {
+      await saveAnalyticsConsent({
+        applyConsent: applyPostHogConsentState,
+        isEnabled: checked,
+        save: (isEnabled) => updateSettings.mutateAsync({ productAnalyticsEnabled: isEnabled }),
+      });
+    } catch (error) {
+      notifications.show(
+        errorNotificationTemplate({
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotUpdate"),
+        }),
+      );
+    }
   };
 
   return (
@@ -35,7 +51,7 @@ export function ProductAnalyticsSection() {
         aria-label={t("SwitchLabel")}
         checked={enabled}
         disabled={updateSettings.isPending}
-        onChange={(event) => handleToggle(event.currentTarget.checked)}
+        onChange={(event) => detachPromise(handleToggle(event.currentTarget.checked))}
         styles={{
           body: { alignItems: "center" },
           labelWrapper: { display: "none" },

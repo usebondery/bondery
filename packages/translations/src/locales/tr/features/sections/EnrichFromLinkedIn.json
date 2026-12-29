@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} kişi bilgisi zenginleştirildi",
   "BatchCompletedTitle": "Toplu işlem tamam",
   "Cancel": "İptal",
+  "CouldNotSkipRemaining": "Kalan kişiler atlanamadı",
   "CurrentlyEnriching": "Şu an zenginleştiriliyor:",
   "EnrichingDescription": "LinkedIn’den en güncel veriler indiriliyor. Bu birkaç dakika sürebilir…",
   "EnrichingTitle": "LinkedIn’den zenginleştir",

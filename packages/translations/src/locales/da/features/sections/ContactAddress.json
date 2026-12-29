@@ -3,6 +3,7 @@
   "AddAddressAction": "Lägg till adresse",
   "AddAddressTitle": "Lägg till adresse",
   "AddressCopiedMessage": "Adresse kopierad till urklipp",
+  "AddressCopyFailedTitle": "Kunne ikke kopiere adressen",
   "CityLabel": "Ort",
   "CopyAction": "Kopiera",
   "CopySuccessTitle": "Adresse kopieret",

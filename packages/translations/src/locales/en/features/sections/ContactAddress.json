@@ -3,6 +3,7 @@
   "AddAddressAction": "Add address",
   "AddAddressTitle": "Add address",
   "AddressCopiedMessage": "Address copied to clipboard",
+  "AddressCopyFailedTitle": "Couldn't copy the address",
   "CityLabel": "City",
   "CopyAction": "Copy",
   "CopySuccessTitle": "Address copied",

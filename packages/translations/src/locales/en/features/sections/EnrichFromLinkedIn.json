@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} contacts enriched",
   "BatchCompletedTitle": "Batch enriched",
   "Cancel": "Cancel",
+  "CouldNotSkipRemaining": "Couldn't skip the remaining contacts",
   "CurrentlyEnriching": "Currently enriching:",
   "EnrichingDescription": "Scraping the latest data from LinkedIn. This may take a few moments…",
   "EnrichingTitle": "Enriching from LinkedIn",

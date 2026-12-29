@@ -1,5 +1,6 @@
 export {
   baIdentityMatchesBff,
+  checkBetterAuthSession,
   getBetterAuthSessionIdentity,
   isBetterAuthSessionFresh,
 } from "./ba-matches-bff";

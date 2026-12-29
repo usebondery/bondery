@@ -3,6 +3,7 @@
   "AddAddressAction": "Додати адрес",
   "AddAddressTitle": "Додати адрес",
   "AddressCopiedMessage": "Адрес скопійовано в буфер обміну",
+  "AddressCopyFailedTitle": "Не вдалося скопіювати адресу",
   "CityLabel": "Город",
   "CopyAction": "Копіювати",
   "CopySuccessTitle": "Адреса скопійовано",

@@ -3,6 +3,7 @@
   "AddAddressAction": "Adaugă adresă",
   "AddAddressTitle": "Adaugă adresă",
   "AddressCopiedMessage": "Adresa a fost copiată în clipboard",
+  "AddressCopyFailedTitle": "Nu s-a putut copia adresa",
   "CityLabel": "Oraș",
   "CopyAction": "Copiază",
   "CopySuccessTitle": "Adresa a fost copiată",

@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Dodawanie…",
     "closeToast": "Zamknij powiadomienie",
+    "copyFailedDescription": "Zaznacz tekst w polu i skopiuj go stamtąd.",
+    "couldNotCopy": "Nie udało się skopiować",
     "couldNotSave": "Nie udało się zapisać",
     "creating": "Tworzenie…",
     "deleting": "Usuwanie…",

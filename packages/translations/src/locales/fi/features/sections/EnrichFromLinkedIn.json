@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} yhteystietojen täydennykset",
   "BatchCompletedTitle": "Erä rikastettu",
   "Cancel": "Peruuta",
+  "CouldNotSkipRemaining": "Jäljellä olevia yhteystietoja ei voitu ohittaa",
   "CurrentlyEnriching": "Rikastetaan parhaillaan:",
   "EnrichingDescription": "Haetaan uusimmat tiedot LinkedInistä. Tämä voi kestää hetken…",
   "EnrichingTitle": "Rikastetaan LinkedInistä",

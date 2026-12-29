@@ -92,6 +92,7 @@
     "ConnectedTitle": "Połączono",
     "ContinueButton": "Dalej",
     "CouldNotDisconnect": "Nie udało się odłączyć urządzenia",
+    "CouldNotLoadDevices": "Nie udało się załadować twoich urządzeń",
     "CouldNotResume": "Nie udało się ponownie połączyć urządzenia",
     "CreateButton": "Utwórz hasło",
     "CreateErrorTitle": "Nie udało się dodać urządzenia",
@@ -419,6 +420,7 @@
     },
     "PleaseWait": "Please wait…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Nie udało się zaktualizować analityki",
       "Description": "Improve products with anonymous usage data. We collect feature usage and counts. No personal data is shared.",
       "SwitchLabel": "Share product analytics",
       "Title": "Product analytics"
@@ -705,6 +707,7 @@
     "ConfirmPhoto": "Yes, change profile photo",
     "ConnectedAccounts": "Connected accounts",
     "ConnectedAccountsDescription": "Manage which providers can be used to login to your account.",
+    "CouldNotResumeAction": "Nie udało się zakończyć rozpoczętej czynności",
     "CouldNotUnlinkAccount": "Nie udało się usunąć powiązania z tym kontem",
     "CurrentlySelected": "Currently selected",
     "DragImageHere": "Drop image or click to select",

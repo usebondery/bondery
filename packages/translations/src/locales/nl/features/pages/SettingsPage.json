@@ -92,6 +92,7 @@
     "ConnectedTitle": "Verbonden",
     "ContinueButton": "Doorgaan",
     "CouldNotDisconnect": "Het apparaat kon niet worden losgekoppeld",
+    "CouldNotLoadDevices": "Je apparaten konden niet worden geladen",
     "CouldNotResume": "Het apparaat kon niet opnieuw worden verbonden",
     "CreateButton": "Wachtwoord aanmaken",
     "CreateErrorTitle": "Het apparaat kon niet worden toegevoegd",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Even geduld…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Analytics konden niet worden bijgewerkt",
       "Description": "Verbeter producten met anonieme gebruiksgegevens. We verzamelen functiegebruik en aantallen. Er worden geen persoonsgegevens gedeeld.",
       "SwitchLabel": "Productanalyse delen",
       "Title": "Productanalyse"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Ja, profielfoto wijzigen",
     "ConnectedAccounts": "Gekoppelde accounts",
     "ConnectedAccountsDescription": "Beheer welke providers je kunt gebruiken om in te loggen.",
+    "CouldNotResumeAction": "De actie die je bent gestart, kon niet worden voltooid",
     "CouldNotUnlinkAccount": "Het was niet mogelijk om die account te ontkoppelen",
     "CurrentlySelected": "Momenteel geselecteerd",
     "DragImageHere": "Sleep een afbeelding of klik om te kiezen",

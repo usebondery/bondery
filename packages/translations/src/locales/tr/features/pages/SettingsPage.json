@@ -92,6 +92,7 @@
     "ConnectedTitle": "Bağlandı",
     "ContinueButton": "Devam",
     "CouldNotDisconnect": "Cihazın bağlantısı kesilemedi",
+    "CouldNotLoadDevices": "Cihazların yüklenemedi",
     "CouldNotResume": "Cihaz yeniden bağlanamadı",
     "CreateButton": "Parola oluştur",
     "CreateErrorTitle": "Cihaz eklenemedi",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Please wait…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Analitik güncellenemedi",
       "Description": "Improve products with anonymous usage data. We collect feature usage and counts. No personal data is shared.",
       "SwitchLabel": "Share product analytics",
       "Title": "Product analytics"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Yes, change profile photo",
     "ConnectedAccounts": "Connected accounts",
     "ConnectedAccountsDescription": "Manage which providers can be used to login to your account.",
+    "CouldNotResumeAction": "Başlattığın işlem tamamlanamadı",
     "CouldNotUnlinkAccount": "Bu hesabın bağlantısı kaldırılamadı",
     "CurrentlySelected": "Currently selected",
     "DragImageHere": "Drop image or click to select",

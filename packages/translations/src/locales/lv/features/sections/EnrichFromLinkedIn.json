@@ -9,6 +9,7 @@
   "BatchCompletedDescription_zero": "{completed} kontakti papildināti",
   "BatchCompletedTitle": "Partija bagātināta",
   "Cancel": "Atcelt",
+  "CouldNotSkipRemaining": "Neizdevās izlaist atlikušos kontaktus",
   "CurrentlyEnriching": "Pašlaik bagātina:",
   "EnrichingDescription": "Tiek iegūti jaunākie dati no LinkedIn. Tas var ilgt dažus mirkļus…",
   "EnrichingTitle": "Bagātināšana no LinkedIn",

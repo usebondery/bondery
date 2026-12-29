@@ -2,12 +2,7 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import {
-  ActionIconButton,
-  ActionIconLink,
-  errorNotificationTemplate,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { ActionIconButton, ActionIconLink, errorNotificationTemplate } from "@bondery/mantine-next";
 import {
   type ContactType,
   type EmailEntry,
@@ -26,6 +21,7 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
+import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
 import type { ContactInfoLabels } from "@/lib/contacts/contact-info-labels";
 import { createDraftEmail, MAX_EMAIL_ENTRIES } from "../../utils/contactInfoUtils";
 import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
@@ -220,11 +216,12 @@ export function ContactEmailsSection({
                   disabled={!email.value}
                   leftSection={<IconCopy size={14} />}
                   onClick={() => {
-                    detachPromise(navigator.clipboard.writeText(email.value || ""));
-                    notifications.show(
-                      successNotificationTemplate({
-                        reason: "invisible",
-                        title: text.emailCopiedMessage,
+                    detachPromise(
+                      copyWithNotification({
+                        errorDescription: text.copyFailedDescription,
+                        errorTitle: text.emailCopyFailedTitle,
+                        successTitle: text.emailCopiedMessage,
+                        text: email.value || "",
                       }),
                     );
                   }}

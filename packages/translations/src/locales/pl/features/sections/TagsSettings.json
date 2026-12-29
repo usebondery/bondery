@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Přidat první osobu",
   "AddNewTag": "Přidat nový etykieta",
+  "AddPeopleErrorDescription": "Etykieta została utworzona. Otwórz ją, żeby je dodać.",
+  "AddPeopleErrorTitle": "Nie udało się dodać osób do {name}",
   "CancelButton": "Anuluj",
   "ClickToEdit": "Klepněte dla úpravu",
   "ColorLabel": "Barva",
@@ -30,5 +32,7 @@
   "SavingTitle": "Ukládání štítku",
   "SearchingLabel": "Hledání…",
   "TagExists": "Etykieta z tímto názvem už existuje.",
-  "Title": "Štítky"
+  "Title": "Štítky",
+  "UpdatePeopleErrorDescription": "Nazwa i kolor zostały zapisane. Spróbuj zapisać jeszcze raz.",
+  "UpdatePeopleErrorTitle": "Nie udało się zaktualizować osób w {name}"
 }

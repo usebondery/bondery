@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Dodajanje…",
     "closeToast": "Zapri obvestilo",
+    "copyFailedDescription": "Izberi besedilo v polju in ga kopiraj od tam.",
+    "couldNotCopy": "Kopiranje ni bilo mogoče",
     "couldNotSave": "Shranjevanje ni uspelo",
     "creating": "Ustvarjanje…",
     "deleting": "Brisanje…",

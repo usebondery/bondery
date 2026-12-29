@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Добавление…",
     "closeToast": "Закрыть уведомление",
+    "copyFailedDescription": "Выделите текст в поле и скопируйте его оттуда.",
+    "couldNotCopy": "Не удалось скопировать",
     "couldNotSave": "Не удалось сохранить",
     "creating": "Создание…",
     "deleting": "Удаление…",

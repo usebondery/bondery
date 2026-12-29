@@ -352,7 +352,17 @@ export function useBatchEnrichFromLinkedIn() {
     });
   };
   const discard = async () => {
-    await discardEnrichQueueMutation.mutateAsync();
+    try {
+      await discardEnrichQueueMutation.mutateAsync();
+    } catch (error) {
+      notifications.show(
+        errorNotificationTemplate({
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotSkipRemaining"),
+        }),
+      );
+      return;
+    }
     setPendingQueueStatus(null);
   };
 

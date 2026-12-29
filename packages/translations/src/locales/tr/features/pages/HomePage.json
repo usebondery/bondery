@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "{platform} dışa aktarması yolda. Dışa aktarmalar genelde 5–15 dakikada gelir.",
     "ChoosePlatform": "Nereden içe aktaracağını seç",
+    "CouldNotDismiss": "Başlarken listesi kapatılamadı",
     "Dismiss": "Gizle",
     "HaveZipFile": "Dosyam var",
     "Instagram": "Instagram",

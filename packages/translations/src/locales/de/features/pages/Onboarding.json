@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Die Einrichtung konnte nicht abgeschlossen werden",
   "Import": {
     "ChoosePlatform": "Von welcher Plattform hast du den Export angefordert?",
     "Description": "Bringe dein bestehendes Netzwerk aus LinkedIn, Instagram oder manuell nach Bondery.",

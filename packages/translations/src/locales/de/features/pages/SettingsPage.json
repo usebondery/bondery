@@ -92,6 +92,7 @@
     "ConnectedTitle": "Verbunden",
     "ContinueButton": "Weiter",
     "CouldNotDisconnect": "Das Gerät konnte nicht getrennt werden",
+    "CouldNotLoadDevices": "Deine Geräte konnten nicht geladen werden",
     "CouldNotResume": "Das Gerät konnte nicht erneut verbunden werden",
     "CreateButton": "Passwort erstellen",
     "CreateErrorTitle": "Das Gerät konnte nicht hinzugefügt werden",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Bitte warten…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Die Analyse-Einstellung konnte nicht geändert werden",
       "Description": "Verbessere Produkte mit anonymen Nutzungsdaten. Wir erfassen Funktionsnutzung und Zähler. Es werden keine personenbezogenen Daten weitergegeben.",
       "SwitchLabel": "Produktanalyse teilen",
       "Title": "Produktanalyse"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Ja, Profilfoto ändern",
     "ConnectedAccounts": "Verknüpfte Konten",
     "ConnectedAccountsDescription": "Verwalte, mit welchen Anbietern du dich bei deinem Konto anmelden kannst.",
+    "CouldNotResumeAction": "Die von dir gestartete Aktion konnte nicht abgeschlossen werden",
     "CouldNotUnlinkAccount": "Das Konto konnte nicht entkoppelt werden",
     "CurrentlySelected": "Aktuell ausgewählt",
     "DragImageHere": "Bild ablegen oder zum Auswählen klicken",

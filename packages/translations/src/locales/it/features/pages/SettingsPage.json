@@ -92,6 +92,7 @@
     "ConnectedTitle": "Connesso",
     "ContinueButton": "Continua",
     "CouldNotDisconnect": "Impossibile disconnettere il dispositivo",
+    "CouldNotLoadDevices": "Impossibile caricare i tuoi dispositivi",
     "CouldNotResume": "Impossibile ricollegare il dispositivo",
     "CreateButton": "Crea password",
     "CreateErrorTitle": "Impossibile aggiungere il dispositivo",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Aguarde…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Impossibile aggiornare i dati analitici",
       "Description": "Melhorar produtos con dados di utilização anónimos. Recolhemos uso di funcionalidades e accountgens. Non partilhamos dados pessoais.",
       "SwitchLabel": "Partilhar análise di produto",
       "Title": "Análise di produto"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Sim, modificare fotografia di profilo",
     "ConnectedAccounts": "Accounts ligadas",
     "ConnectedAccountsDescription": "Gestire que provideres podem ser usados per iniciar sessione.",
+    "CouldNotResumeAction": "Impossibile completare l'azione che hai avviato",
     "CouldNotUnlinkAccount": "Non è stato possibile scollegare quell'account",
     "CurrentlySelected": "Selezionato atualmente",
     "DragImageHere": "Largue a imagem ou clique per selezionare",

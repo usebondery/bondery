@@ -1,9 +1,14 @@
 "use client";
 
-import { getAuthUserFacingError } from "@bondery/helpers/api";
+import { getAuthUserFacingError, getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
-import type { ApiKeyListItem, McpConsentListItem, UserIdentity } from "@bondery/schemas";
+import type {
+  ApiKeyListItem,
+  CarddavDevice,
+  McpConsentListItem,
+  UserIdentity,
+} from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
 import { notifications } from "@mantine/notifications";
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
@@ -25,8 +30,7 @@ import {
   buildReconfirmCallbackUrl,
   CONFIRM_ACTION_PARAM,
   CONFIRM_TARGET_PARAM,
-  getBetterAuthSessionIdentity,
-  isBetterAuthSessionFresh,
+  checkBetterAuthSession,
   isSessionStaleError,
   parseConfirmTarget,
   parseReconfirmPurpose,
@@ -50,6 +54,36 @@ function stripReconfirmFromLocation(): void {
     return;
   }
   window.history.replaceState(null, "", next);
+}
+
+/**
+ * Loads the current devices. Reports a failed load itself and returns null, but lets a stale
+ * session through, because the caller sends that one back to the identity check.
+ */
+async function loadCarddavDevices(options: {
+  queryClient: QueryClient;
+  tCardDav: TranslateFn<"SettingsPage", "CardDav">;
+  tCommon: TranslateFn<"common">;
+}): Promise<CarddavDevice[] | null> {
+  try {
+    const carddav = await options.queryClient.fetchQuery({
+      queryFn: getCarddavSettings,
+      queryKey: settingsKeys.carddav(),
+      staleTime: 0,
+    });
+    return carddav.devices;
+  } catch (error) {
+    if (isSessionStaleError(error)) {
+      throw error;
+    }
+    notifications.show(
+      errorNotificationTemplate({
+        description: getUserFacingError(error, options.tCommon),
+        title: options.tCardDav("CouldNotLoadDevices"),
+      }),
+    );
+    return null;
+  }
 }
 
 async function runResumedAction(options: {
@@ -179,16 +213,14 @@ async function runResumedAction(options: {
     }
     case "rotate_carddav_device":
     case "revoke_carddav_device": {
-      if (!options.targetId) {
+      const devices = await loadCarddavDevices(options);
+      if (!devices) {
         return;
       }
-      const carddav = await options.queryClient.fetchQuery({
-        queryFn: getCarddavSettings,
-        queryKey: settingsKeys.carddav(),
-        staleTime: 0,
-      });
-      const device = carddav.devices.find((item) => item.id === options.targetId);
+      const device = devices.find((item) => item.id === options.targetId);
       if (!device) {
+        // Another session removed the device. Show the current list.
+        openCardDavModal();
         return;
       }
       if (purpose === "rotate_carddav_device") {
@@ -268,20 +300,19 @@ export function ReconfirmResume() {
 
     detachPromise(
       (async () => {
-        const ba = await getBetterAuthSessionIdentity();
-        const match = baIdentityMatchesBff({
-          baEmail: ba?.email ?? null,
-          baUserId: ba?.id ?? null,
-          bffEmail: email,
-          bffUserId,
-        });
-        const fresh = await isBetterAuthSessionFresh();
-        if (!match || !fresh) {
-          window.location.assign(confirmUrl);
-          return;
-        }
-
         try {
+          const ba = await checkBetterAuthSession();
+          const match = baIdentityMatchesBff({
+            baEmail: ba.email,
+            baUserId: ba.id,
+            bffEmail: email,
+            bffUserId,
+          });
+          if (!match || !ba.isFresh) {
+            window.location.assign(confirmUrl);
+            return;
+          }
+
           await runResumedAction({
             deleteAccount: (token) => deleteAccountMutation.mutateAsync(token),
             identities,
@@ -306,7 +337,14 @@ export function ReconfirmResume() {
         } catch (error) {
           if (isSessionStaleError(error)) {
             window.location.assign(confirmUrl);
+            return;
           }
+          notifications.show(
+            errorNotificationTemplate({
+              description: getAuthUserFacingError(error, tCommon),
+              title: tProfile("CouldNotResumeAction"),
+            }),
+          );
         }
       })(),
     );

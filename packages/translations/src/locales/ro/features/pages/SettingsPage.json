@@ -92,6 +92,7 @@
     "ConnectedTitle": "Conectat",
     "ContinueButton": "Continuă",
     "CouldNotDisconnect": "Nu s-a putut deconecta dispozitivul",
+    "CouldNotLoadDevices": "Nu s-au putut încărca dispozitivele tale",
     "CouldNotResume": "Nu s-a putut reconecta dispozitivul",
     "CreateButton": "Creează parola",
     "CreateErrorTitle": "Nu s-a putut adăuga dispozitivul",
@@ -411,6 +412,7 @@
     },
     "PleaseWait": "Așteaptă…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Nu s-a putut actualiza analitica",
       "Description": "Îmbunătățim produsele cu date anonime de utilizare. Colectăm utilizarea funcțiilor și totaluri. Nu se partajează date personale.",
       "SwitchLabel": "Partajează analitica produsului",
       "Title": "Analitică produs"
@@ -697,6 +699,7 @@
     "ConfirmPhoto": "Da, schimbă fotografia de profil",
     "ConnectedAccounts": "Conturi conectate",
     "ConnectedAccountsDescription": "Gestionează ce furnizori pot fi folosiți pentru conectare.",
+    "CouldNotResumeAction": "Nu s-a putut finaliza acțiunea pe care ai început-o",
     "CouldNotUnlinkAccount": "Nu s-a putut dezactiva legătura cu acel cont",
     "CurrentlySelected": "Selecția curentă",
     "DragImageHere": "Trage imaginea sau fă clic ca să selectezi",

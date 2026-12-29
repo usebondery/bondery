@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Se adaugă…",
     "closeToast": "Închide notificarea",
+    "copyFailedDescription": "Selectează textul din câmp și copiază-l de acolo.",
+    "couldNotCopy": "Nu s-a putut copia",
     "couldNotSave": "Nu s-a putut salva",
     "creating": "Se creează…",
     "deleting": "Se șterge…",

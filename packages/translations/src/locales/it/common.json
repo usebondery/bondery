@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Aggiunta…",
     "closeToast": "Chiudere la notifica",
+    "copyFailedDescription": "Seleziona il testo nel campo e copialo da lì.",
+    "couldNotCopy": "Impossibile copiare",
     "couldNotSave": "Impossibile salvare",
     "creating": "Creazione…",
     "deleting": "Eliminazione…",

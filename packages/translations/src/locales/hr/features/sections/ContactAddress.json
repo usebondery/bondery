@@ -3,6 +3,7 @@
   "AddAddressAction": "Dodati adresu",
   "AddAddressTitle": "Dodati adresu",
   "AddressCopiedMessage": "Adresa je kopirana u međuspremnik",
+  "AddressCopyFailedTitle": "Nije moguće kopirati adresu",
   "CityLabel": "Grad",
   "CopyAction": "Kopirati",
   "CopySuccessTitle": "Adresa kopirana",

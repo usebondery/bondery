@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Nepodarilo sa dokončiť nastavenie",
   "Import": {
     "ChoosePlatform": "Kterou platformu ste požádali?",
     "Description": "Preneste svou sieť do Bondery z LinkedIn, Instagramu, alebo je pridajte ručne.",

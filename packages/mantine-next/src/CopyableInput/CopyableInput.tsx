@@ -1,8 +1,10 @@
 "use client";
 
-import { IconCheck, IconCopy, IconEye, IconEyeOff } from "@tabler/icons-react";
+import { IconEye, IconEyeOff } from "@tabler/icons-react";
 import { type FocusEvent, type ReactElement, useState } from "react";
 import { resolveCopyableInputType } from "#CopyableInput/inputType.js";
+import { CopyFailureAlert } from "#CopyButton/CopyFailureAlert.js";
+import { copyFeedback } from "#CopyButton/copyFeedback.js";
 import { useClipboardCopy } from "#CopyButton/useClipboardCopy.js";
 import {
   type InputButton,
@@ -16,6 +18,8 @@ interface CopyableInputProps
     "buttons" | "classNames" | "label" | "onFocus" | "readOnly" | "type" | "value"
   > {
   copiedLabel?: string;
+  /** Label of the copy button after a failed copy. Required, so it is never untranslated. */
+  copyFailedLabel: string;
   copyLabel?: string;
   /** Accessible label of the reveal button while the value is visible. */
   hideLabel?: string;
@@ -38,6 +42,7 @@ interface CopyableInputProps
  */
 function CopyableInput({
   copiedLabel = "Copied!",
+  copyFailedLabel,
   copyLabel = "Copy",
   hideLabel = "Hide",
   isMonospace = false,
@@ -48,17 +53,15 @@ function CopyableInput({
   ...inputProps
 }: CopyableInputProps): ReactElement {
   const [isRevealed, setIsRevealed] = useState(false);
-  const { copy, isCopied } = useClipboardCopy({ onCopied, value });
+  const { copy, state } = useClipboardCopy({ onCopied, value });
 
   function selectAll(event: FocusEvent<HTMLInputElement>) {
     event.currentTarget.select();
   }
 
   const copyButton: InputButton = {
-    color: isCopied ? "green" : "gray",
-    icon: isCopied ? <IconCheck /> : <IconCopy />,
+    ...copyFeedback(state, { copiedLabel, copyFailedLabel, copyLabel }),
     id: "copy",
-    label: isCopied ? copiedLabel : copyLabel,
     onClick: copy,
   };
   const revealButton: InputButton = {
@@ -70,15 +73,18 @@ function CopyableInput({
   };
 
   return (
-    <InputWithButtons
-      {...inputProps}
-      buttons={isSecret ? [revealButton, copyButton] : [copyButton]}
-      classNames={isMonospace ? { input: "copyableInputMonospace" } : undefined}
-      onFocus={selectAll}
-      readOnly
-      type={resolveCopyableInputType(isSecret, isRevealed)}
-      value={value}
-    />
+    <>
+      <InputWithButtons
+        {...inputProps}
+        buttons={isSecret ? [revealButton, copyButton] : [copyButton]}
+        classNames={isMonospace ? { input: "copyableInputMonospace" } : undefined}
+        onFocus={selectAll}
+        readOnly
+        type={resolveCopyableInputType(isSecret, isRevealed)}
+        value={value}
+      />
+      <CopyFailureAlert label={copyFailedLabel} state={state} />
+    </>
   );
 }
 

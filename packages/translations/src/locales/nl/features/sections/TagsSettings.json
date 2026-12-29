@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Voeg de eerste persoon toe…",
   "AddNewTag": "Nieuw label aanmaken",
+  "AddPeopleErrorDescription": "Het label is aangemaakt. Open het om ze toe te voegen.",
+  "AddPeopleErrorTitle": "Personen konden niet worden toegevoegd aan {name}",
   "CancelButton": "Annuleren",
   "ClickToEdit": "Klik om te bewerken",
   "ColorLabel": "Kleur",
@@ -30,5 +32,7 @@
   "SavingTitle": "Label opslaan",
   "SearchingLabel": "Zoeken…",
   "TagExists": "Er bestaat al een label met deze naam.",
-  "Title": "Labels"
+  "Title": "Labels",
+  "UpdatePeopleErrorDescription": "De naam en kleur zijn opgeslagen. Probeer opnieuw op te slaan.",
+  "UpdatePeopleErrorTitle": "De personen in {name} konden niet worden bijgewerkt"
 }

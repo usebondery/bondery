@@ -569,6 +569,38 @@
       "node": "./dist/CopyButton/CopyButton.js",
       "types": "./src/CopyButton/CopyButton.tsx"
     },
+    "./CopyButton/CopyFailureAlert": {
+      "@bondery/source": "./src/CopyButton/CopyFailureAlert.tsx",
+      "development": "./src/CopyButton/CopyFailureAlert.tsx",
+      "default": "./dist/CopyButton/CopyFailureAlert.js",
+      "import": "./dist/CopyButton/CopyFailureAlert.js",
+      "node": "./dist/CopyButton/CopyFailureAlert.js",
+      "types": "./src/CopyButton/CopyFailureAlert.tsx"
+    },
+    "./CopyButton/clipboardCopy.test": {
+      "@bondery/source": "./src/CopyButton/clipboardCopy.test.ts",
+      "development": "./src/CopyButton/clipboardCopy.test.ts",
+      "default": "./dist/CopyButton/clipboardCopy.test.js",
+      "import": "./dist/CopyButton/clipboardCopy.test.js",
+      "node": "./dist/CopyButton/clipboardCopy.test.js",
+      "types": "./src/CopyButton/clipboardCopy.test.ts"
+    },
+    "./CopyButton/clipboardCopyController": {
+      "@bondery/source": "./src/CopyButton/clipboardCopyController.ts",
+      "development": "./src/CopyButton/clipboardCopyController.ts",
+      "default": "./dist/CopyButton/clipboardCopyController.js",
+      "import": "./dist/CopyButton/clipboardCopyController.js",
+      "node": "./dist/CopyButton/clipboardCopyController.js",
+      "types": "./src/CopyButton/clipboardCopyController.ts"
+    },
+    "./CopyButton/copyFeedback": {
+      "@bondery/source": "./src/CopyButton/copyFeedback.tsx",
+      "development": "./src/CopyButton/copyFeedback.tsx",
+      "default": "./dist/CopyButton/copyFeedback.js",
+      "import": "./dist/CopyButton/copyFeedback.js",
+      "node": "./dist/CopyButton/copyFeedback.js",
+      "types": "./src/CopyButton/copyFeedback.tsx"
+    },
     "./CopyButton/useClipboardCopy": {
       "@bondery/source": "./src/CopyButton/useClipboardCopy.ts",
       "development": "./src/CopyButton/useClipboardCopy.ts",
@@ -576,6 +608,14 @@
       "import": "./dist/CopyButton/useClipboardCopy.js",
       "node": "./dist/CopyButton/useClipboardCopy.js",
       "types": "./src/CopyButton/useClipboardCopy.ts"
+    },
+    "./CopyButton/writeToClipboard": {
+      "@bondery/source": "./src/CopyButton/writeToClipboard.ts",
+      "development": "./src/CopyButton/writeToClipboard.ts",
+      "default": "./dist/CopyButton/writeToClipboard.js",
+      "import": "./dist/CopyButton/writeToClipboard.js",
+      "node": "./dist/CopyButton/writeToClipboard.js",
+      "types": "./src/CopyButton/writeToClipboard.ts"
     },
     "./CopyableInput/CopyableInput": {
       "@bondery/source": "./src/CopyableInput/CopyableInput.tsx",
@@ -1526,6 +1566,22 @@
       "default": [
         "./dist/CopyButton/CopyButton.js",
         "./src/CopyButton/CopyButton.tsx"
+      ]
+    },
+    "#CopyButton/CopyFailureAlert.js": {
+      "@bondery/source": "./src/CopyButton/CopyFailureAlert.tsx",
+      "development": "./src/CopyButton/CopyFailureAlert.tsx",
+      "default": [
+        "./dist/CopyButton/CopyFailureAlert.js",
+        "./src/CopyButton/CopyFailureAlert.tsx"
+      ]
+    },
+    "#CopyButton/copyFeedback.js": {
+      "@bondery/source": "./src/CopyButton/copyFeedback.tsx",
+      "development": "./src/CopyButton/copyFeedback.tsx",
+      "default": [
+        "./dist/CopyButton/copyFeedback.js",
+        "./src/CopyButton/copyFeedback.tsx"
       ]
     },
     "#CopyableInput/CopyableInput.js": {

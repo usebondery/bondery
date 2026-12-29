@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Dodaj prvu osobu…",
   "AddNewTag": "Stvoriti novu oznaku",
+  "AddPeopleErrorDescription": "Oznaka je stvorena. Otvori je da ih dodaš.",
+  "AddPeopleErrorTitle": "Nije moguće dodati osobe u {name}",
   "CancelButton": "Odustati",
   "ClickToEdit": "Klikni za uređivanje",
   "ColorLabel": "Boja",
@@ -30,5 +32,7 @@
   "SavingTitle": "Spremam oznaku",
   "SearchingLabel": "Pretražujem…",
   "TagExists": "Oznaka s tim imenom već postoji.",
-  "Title": "Oznake"
+  "Title": "Oznake",
+  "UpdatePeopleErrorDescription": "Naziv i boja su spremljeni. Pokušaj ponovno spremiti.",
+  "UpdatePeopleErrorTitle": "Nije moguće ažurirati osobe u {name}"
 }

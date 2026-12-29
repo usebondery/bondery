@@ -3,6 +3,7 @@
   "AddAddressAction": "Pridat adresu",
   "AddAddressTitle": "Pridat adresu",
   "AddressCopiedMessage": "Adresa bola skopírovaná do schránky",
+  "AddressCopyFailedTitle": "Naslova ni bilo mogoče kopirati",
   "CityLabel": "Mesto",
   "CopyAction": "Kopírovat",
   "CopySuccessTitle": "Naslov je bil kopiran",

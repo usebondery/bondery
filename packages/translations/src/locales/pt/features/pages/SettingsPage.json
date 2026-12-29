@@ -92,6 +92,7 @@
     "ConnectedTitle": "Ligado",
     "ContinueButton": "Continuar",
     "CouldNotDisconnect": "Não foi possível desligar o dispositivo",
+    "CouldNotLoadDevices": "Não foi possível carregar os seus dispositivos",
     "CouldNotResume": "Não foi possível restabelecer a ligação do dispositivo",
     "CreateButton": "Criar palavra-passe",
     "CreateErrorTitle": "Não foi possível adicionar o dispositivo",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Aguarde…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Não foi possível atualizar a análise",
       "Description": "Melhorar produtos com dados de utilização anónimos. Recolhemos uso de funcionalidades e contagens. Não partilhamos dados pessoais.",
       "SwitchLabel": "Partilhar análise de produto",
       "Title": "Análise de produto"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Sim, alterar fotografia de perfil",
     "ConnectedAccounts": "Contas ligadas",
     "ConnectedAccountsDescription": "Gerir que fornecedores podem ser usados para iniciar sessão.",
+    "CouldNotResumeAction": "Não foi possível concluir a ação que iniciou",
     "CouldNotUnlinkAccount": "Não foi possível desvincular essa conta",
     "CurrentlySelected": "Selecionado atualmente",
     "DragImageHere": "Largue a imagem ou clique para selecionar",

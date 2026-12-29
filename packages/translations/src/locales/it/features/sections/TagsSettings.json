@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Aggiungi una prima persona…",
   "AddNewTag": "Creare un'etichetta",
+  "AddPeopleErrorDescription": "L'etichetta è stata creata. Aprila per aggiungerle.",
+  "AddPeopleErrorTitle": "Impossibile aggiungere persone a {name}",
   "CancelButton": "Annullare",
   "ClickToEdit": "Clicca per modificare",
   "ColorLabel": "Colore",
@@ -30,5 +32,7 @@
   "SavingTitle": "Salvataggio dell'etichetta",
   "SearchingLabel": "Ricerca…",
   "TagExists": "Un'etichetta ha già questo nome.",
-  "Title": "Etichette"
+  "Title": "Etichette",
+  "UpdatePeopleErrorDescription": "Il nome e il colore sono stati salvati. Prova a salvare di nuovo.",
+  "UpdatePeopleErrorTitle": "Impossibile aggiornare le persone in {name}"
 }

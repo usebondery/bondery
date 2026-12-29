@@ -9,6 +9,7 @@
   "BatchCompletedDescription_other": "{completed} obohatené kontakty",
   "BatchCompletedTitle": "Dávka bola obohatená",
   "Cancel": "Zrušiť",
+  "CouldNotSkipRemaining": "Nepodarilo sa preskočiť zostávajúce kontakty",
   "CurrentlyEnriching": "Práve sa obohacuje:",
   "EnrichingDescription": "Načítavame najnovšie údaje z LinkedIn. Môže to chvíľu trvať…",
   "EnrichingTitle": "Obohatenie z LinkedIn",

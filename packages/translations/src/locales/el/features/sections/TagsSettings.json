@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Πρόσθεσε το πρώτο άτομο…",
   "AddNewTag": "Δημιουργία νέας ετικέτας",
+  "AddPeopleErrorDescription": "Η ετικέτα δημιουργήθηκε. Άνοιξέ την για να τα προσθέσεις.",
+  "AddPeopleErrorTitle": "Δεν ήταν δυνατή η προσθήκη ατόμων στο {name}",
   "CancelButton": "Ακύρωση",
   "ClickToEdit": "Κάνε κλικ για επεξεργασία",
   "ColorLabel": "Χρώμα",
@@ -30,5 +32,7 @@
   "SavingTitle": "Αποθήκευση ετικέτας",
   "SearchingLabel": "Αναζήτηση…",
   "TagExists": "Υπάρχει ήδη ετικέτα με αυτό το όνομα.",
-  "Title": "Ετικέτες"
+  "Title": "Ετικέτες",
+  "UpdatePeopleErrorDescription": "Το όνομα και το χρώμα αποθηκεύτηκαν. Δοκίμασε να αποθηκεύσεις ξανά.",
+  "UpdatePeopleErrorTitle": "Δεν ήταν δυνατή η ενημέρωση των ατόμων στο {name}"
 }

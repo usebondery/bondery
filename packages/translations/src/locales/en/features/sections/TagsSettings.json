@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Add the first person…",
   "AddNewTag": "Create new tag",
+  "AddPeopleErrorDescription": "The tag was created. Open it to add them.",
+  "AddPeopleErrorTitle": "Couldn't add people to {name}",
   "CancelButton": "Cancel",
   "ClickToEdit": "Click to edit",
   "ColorLabel": "Color",
@@ -30,5 +32,7 @@
   "SavingTitle": "Saving tag",
   "SearchingLabel": "Searching…",
   "TagExists": "A tag with this name already exists.",
-  "Title": "Tags"
+  "Title": "Tags",
+  "UpdatePeopleErrorDescription": "The name and color are saved. Try to save again.",
+  "UpdatePeopleErrorTitle": "Couldn't update the people in {name}"
 }

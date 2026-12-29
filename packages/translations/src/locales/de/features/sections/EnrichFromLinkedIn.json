@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} Kontakte ergänzt",
   "BatchCompletedTitle": "Stapelweise angereichert",
   "Cancel": "Abbrechen",
+  "CouldNotSkipRemaining": "Die restlichen Kontakte konnten nicht übersprungen werden",
   "CurrentlyEnriching": "Wird gerade angereichert:",
   "EnrichingDescription": "Die neuesten Daten werden von LinkedIn abgerufen. Das kann einen Moment dauern…",
   "EnrichingTitle": "Wird von LinkedIn angereichert",

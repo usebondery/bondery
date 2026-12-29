@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Hozzáadás…",
     "closeToast": "Értesítés bezárása",
+    "copyFailedDescription": "Jelöld ki a szöveget a mezőben, és másold ki onnan.",
+    "couldNotCopy": "Nem sikerült másolni",
     "couldNotSave": "Nem sikerült menteni",
     "creating": "Létrehozás…",
     "deleting": "Törlés…",

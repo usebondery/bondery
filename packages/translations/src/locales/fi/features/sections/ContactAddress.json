@@ -3,6 +3,7 @@
   "AddAddressAction": "Lisää osoite",
   "AddAddressTitle": "Lisää osoite",
   "AddressCopiedMessage": "Osoite kopioitu leikepöydälle",
+  "AddressCopyFailedTitle": "Osoitetta ei voitu kopioida",
   "CityLabel": "Kaupunki",
   "CopyAction": "Kopioi",
   "CopySuccessTitle": "Osoite kopioitu",

@@ -175,6 +175,7 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
         <Stack gap="sm">
           <CopyableInput
             copiedLabel={t("CopiedButton")}
+            copyFailedLabel={tCommon("feedback.couldNotCopy")}
             copyLabel={t("CopyButton")}
             isMonospace
             label={t("McpUrlLabel")}
@@ -184,6 +185,7 @@ export function McpModal({ apiBaseUrl, modalId }: McpModalProps) {
           <CodeBlock
             code={mcpJsonConfig(url)}
             copiedLabel={t("CopiedButton")}
+            copyFailedLabel={tCommon("feedback.couldNotCopy")}
             copyLabel={t("CopyButton")}
             icon={<IconBraces size={14} />}
             label={t("McpJsonLabel")}

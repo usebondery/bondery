@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Nije moguće završiti podešavanje",
   "Import": {
     "ChoosePlatform": "S koje platforme si zatražio izvoz?",
     "Description": "Prenesi postojeću mrežu u Bondery s LinkedIna, Instagrama ili ručno.",

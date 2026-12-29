@@ -349,6 +349,10 @@ jobs:
       - name: Webapp shell list tests
         run: pnpm --filter webapp run test:shell
 
+      # A failed copy, consent save or tag save must report the failure, never a success.
+      - name: Webapp failure feedback tests
+        run: pnpm --filter webapp run test:feedback
+
       - name: Website discovery CORS tests
         run: pnpm --filter website run test:cors
 

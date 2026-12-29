@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Добавяне первого човека…",
   "AddNewTag": "Създаване етикет",
+  "AddPeopleErrorDescription": "Етикетът е създаден. Отвори го, за да ги добавиш.",
+  "AddPeopleErrorTitle": "Не можаха да се добавят хора към {name}",
   "CancelButton": "Отказ",
   "ClickToEdit": "Кликни для редактирования",
   "ColorLabel": "Цвет",
@@ -30,5 +32,7 @@
   "SavingTitle": "Сохранение етикета",
   "SearchingLabel": "Поиск…",
   "TagExists": "Тег с таким именем уже есть.",
-  "Title": "Теги"
+  "Title": "Теги",
+  "UpdatePeopleErrorDescription": "Името и цветът са запазени. Опитай да запазиш отново.",
+  "UpdatePeopleErrorTitle": "Хората в {name} не можаха да се актуализират"
 }

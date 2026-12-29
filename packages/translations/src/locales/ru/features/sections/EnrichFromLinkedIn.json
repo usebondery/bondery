@@ -10,6 +10,7 @@
   "BatchCompletedDescription_other": "{completed}: данные о контактах дополнены",
   "BatchCompletedTitle": "Пакет обогащён",
   "Cancel": "Отменить",
+  "CouldNotSkipRemaining": "Не удалось пропустить оставшиеся контакты",
   "CurrentlyEnriching": "Сейчас обогащается:",
   "EnrichingDescription": "Получаем актуальные данные из LinkedIn. Это может занять немного времени…",
   "EnrichingTitle": "Обогащение из LinkedIn",

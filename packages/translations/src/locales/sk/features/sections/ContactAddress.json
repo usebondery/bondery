@@ -3,6 +3,7 @@
   "AddAddressAction": "Pridať adresu",
   "AddAddressTitle": "Pridať adresu",
   "AddressCopiedMessage": "Adresa bola skopírovaná do schránky",
+  "AddressCopyFailedTitle": "Nepodarilo sa skopírovať adresu",
   "CityLabel": "Mesto",
   "CopyAction": "Kopírovať",
   "CopySuccessTitle": "Adresa bola skopírovaná",

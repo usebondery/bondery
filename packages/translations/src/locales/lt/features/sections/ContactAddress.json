@@ -3,6 +3,7 @@
   "AddAddressAction": "Pridėti adresą",
   "AddAddressTitle": "Pridėti adresą",
   "AddressCopiedMessage": "Adresas nukopijuotas į iškarpinę",
+  "AddressCopyFailedTitle": "Nepavyko nukopijuoti adreso",
   "CityLabel": "Miestas",
   "CopyAction": "Kopijuoti",
   "CopySuccessTitle": "Adresas nukopijuotas",

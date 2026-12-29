@@ -367,6 +367,8 @@ export type CommonCatalog = {
   feedback: {
     adding: string;
     closeToast: string;
+    copyFailedDescription: string;
+    couldNotCopy: string;
     couldNotSave: string;
     creating: string;
     deleting: string;
@@ -399,6 +401,7 @@ export type ContactAddressCatalog = {
   AddAddressAction: string;
   AddAddressTitle: string;
   AddressCopiedMessage: string;
+  AddressCopyFailedTitle: string;
   CityLabel: string;
   CopyAction: string;
   CopySuccessTitle: string;
@@ -524,6 +527,7 @@ export type ContactInfoCatalog = {
   EmailActionsAriaLabel: string;
   EmailAddresses: string;
   EmailCopiedMessage: string;
+  EmailCopyFailedTitle: string;
   EmailPlaceholder: string;
   EmailsUpdateError: string;
   MaxEmailsReached: string;
@@ -535,6 +539,7 @@ export type ContactInfoCatalog = {
   NoPhones: string;
   PhoneActionsAriaLabel: string;
   PhoneCopiedMessage: string;
+  PhoneCopyFailedTitle: string;
   PhoneNumbers: string;
   PhonePlaceholder: string;
   PhonePrefixAccessibilityLabel: string;
@@ -644,6 +649,7 @@ export type EnrichFromLinkedInCatalog = {
   BatchCompletedDescription_other: string;
   BatchCompletedTitle: string;
   Cancel: string;
+  CouldNotSkipRemaining: string;
   CurrentlyEnriching: string;
   EnrichingDescription: string;
   EnrichingTitle: string;
@@ -1056,6 +1062,7 @@ export type HomePageCatalog = {
   ProgressRail: {
     AwaitingExport: string;
     ChoosePlatform: string;
+    CouldNotDismiss: string;
     Dismiss: string;
     HaveZipFile: string;
     Instagram: string;
@@ -1942,7 +1949,6 @@ export type NotesEditorCatalog = {
   BulletListHint: string;
   ClearFormatting: string;
   CopiedTitle: string;
-  CopyAction: string;
   CopyHtml: string;
   CopyMarkdown: string;
   Divider: string;
@@ -2073,6 +2079,7 @@ export type OAuthConsentCatalog = {
 };
 
 export type OnboardingCatalog = {
+  CouldNotFinish: string;
   Import: {
     ChoosePlatform: string;
     Description: string;
@@ -2348,6 +2355,7 @@ export type SettingsPageCatalog = {
     ConnectedTitle: string;
     ContinueButton: string;
     CouldNotDisconnect: string;
+    CouldNotLoadDevices: string;
     CouldNotResume: string;
     CreateButton: string;
     CreateErrorTitle: string;
@@ -2407,8 +2415,8 @@ export type SettingsPageCatalog = {
     ThunderbirdStepAdd: string;
     TileTooltip: string;
     UrlHostnameField: string;
-    UsernameDescription: string;
     UserNameField: string;
+    UsernameDescription: string;
     UsernameField: string;
     UsernameLowerField: string;
     WaitingDescription: string;
@@ -2542,8 +2550,6 @@ export type SettingsPageCatalog = {
       ImportSelected: string;
       ImportSuccess: string;
       Instagram: string;
-      InstructionStep10: string;
-      InstructionStep11: string;
       InstructionStep1LinkLabel: string;
       InstructionStep1Prefix: string;
       InstructionStep2: string;
@@ -2554,6 +2560,8 @@ export type SettingsPageCatalog = {
       InstructionStep7: string;
       InstructionStep8: string;
       InstructionStep9: string;
+      InstructionStep10: string;
+      InstructionStep11: string;
       InstructionsTitle: string;
       IntroDescription1: string;
       IntroDescription2: string;
@@ -2659,6 +2667,7 @@ export type SettingsPageCatalog = {
     };
     PleaseWait: string;
     ProductAnalytics: {
+      CouldNotUpdate: string;
       Description: string;
       SwitchLabel: string;
       Title: string;
@@ -2854,9 +2863,9 @@ export type SettingsPageCatalog = {
     InstallAction: string;
     Installed: string;
     InstalledTooltip: string;
+    LinkError: string;
     LinkedButCannotUnlink: string;
     LinkedIn: string;
-    LinkError: string;
     LinkingAccount: string;
     ManageAction: string;
     MustHaveOneMethod: string;
@@ -2945,6 +2954,7 @@ export type SettingsPageCatalog = {
     ConfirmPhoto: string;
     ConnectedAccounts: string;
     ConnectedAccountsDescription: string;
+    CouldNotResumeAction: string;
     CouldNotUnlinkAccount: string;
     CurrentlySelected: string;
     DragImageHere: string;
@@ -3212,6 +3222,8 @@ export type TagsInputCatalog = {
 export type TagsSettingsCatalog = {
   AddFirstPersonPlaceholder: string;
   AddNewTag: string;
+  AddPeopleErrorDescription: string;
+  AddPeopleErrorTitle: string;
   CancelButton: string;
   ClickToEdit: string;
   ColorLabel: string;
@@ -3242,6 +3254,8 @@ export type TagsSettingsCatalog = {
   SearchingLabel: string;
   TagExists: string;
   Title: string;
+  UpdatePeopleErrorDescription: string;
+  UpdatePeopleErrorTitle: string;
 };
 
 export type TrialEndingEmailCatalog = {
@@ -3391,6 +3405,8 @@ export type WebsiteDocsCatalog = {
     Title: string;
   };
   Copy: {
+    CodeCopied: string;
+    CodeCopy: string;
     CopyMarkdown: string;
     FailedLinkDescription: string;
     FailedMarkdownDescription: string;

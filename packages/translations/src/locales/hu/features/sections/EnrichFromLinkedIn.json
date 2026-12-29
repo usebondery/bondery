@@ -8,6 +8,7 @@
   "BatchCompletedDescription_other": "{completed} névjegyek kiegészítve",
   "BatchCompletedTitle": "Köteg kész",
   "Cancel": "Mégse",
+  "CouldNotSkipRemaining": "Nem sikerült kihagyni a fennmaradó kapcsolatokat",
   "CurrentlyEnriching": "Éppen kiegészítjük:",
   "EnrichingDescription": "A legfrissebb adatok letöltése LinkedInről. Ez eltarthat néhány percig…",
   "EnrichingTitle": "Kiegészítés LinkedInről",

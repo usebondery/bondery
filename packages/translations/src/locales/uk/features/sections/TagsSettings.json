@@ -1,6 +1,8 @@
 {
   "AddFirstPersonPlaceholder": "Додати первого особи…",
   "AddNewTag": "Створити мітка",
+  "AddPeopleErrorDescription": "Мітку створено. Відкрийте її, щоб додати їх.",
+  "AddPeopleErrorTitle": "Не вдалося додати осіб до {name}",
   "CancelButton": "Скасувати",
   "ClickToEdit": "Натисніть для редагування",
   "ColorLabel": "Цвет",
@@ -30,5 +32,7 @@
   "SavingTitle": "Збереження мітки",
   "SearchingLabel": "Пошук…",
   "TagExists": "Тег з таким именем уже є.",
-  "Title": "Мітки"
+  "Title": "Мітки",
+  "UpdatePeopleErrorDescription": "Назву й колір збережено. Спробуйте зберегти ще раз.",
+  "UpdatePeopleErrorTitle": "Не вдалося оновити осіб у {name}"
 }

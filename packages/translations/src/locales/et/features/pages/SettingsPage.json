@@ -92,6 +92,7 @@
     "ConnectedTitle": "Ühendatud",
     "ContinueButton": "Jätka",
     "CouldNotDisconnect": "Seadet ei õnnestunud lahti ühendada",
+    "CouldNotLoadDevices": "Sinu seadmeid ei õnnestunud laadida",
     "CouldNotResume": "Seadet ei õnnestunud uuesti ühendada",
     "CreateButton": "Loo parool",
     "CreateErrorTitle": "Seadet ei õnnestunud lisada",
@@ -403,6 +404,7 @@
     },
     "PleaseWait": "Oota…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Analüütikat ei õnnestunud uuendada",
       "Description": "Paranda tooteid anonüümse kasutusandmega. Kogume funktsioonide kasutust ja arve. Isikuandmeid ei jagata.",
       "SwitchLabel": "Jaga toote analüütikat",
       "Title": "Toote analüütika"
@@ -689,6 +691,7 @@
     "ConfirmPhoto": "Jah, vaheta profiilipilt",
     "ConnectedAccounts": "Ühendatud kontod",
     "ConnectedAccountsDescription": "Halda pakku-jaid, millega saad oma kontole sisse logida.",
+    "CouldNotResumeAction": "Alustatud toimingut ei õnnestunud lõpule viia",
     "CouldNotUnlinkAccount": "Seda kontot ei õnnestunud lahti siduda",
     "CurrentlySelected": "Praegu valitud",
     "DragImageHere": "Lohista pilt või klõpsa valimiseks",

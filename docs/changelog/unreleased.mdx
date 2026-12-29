@@ -50,6 +50,10 @@ last_updated: 2026-12-28
 - Web app and website: modals and search windows have rounder corners, and all of them share one corner size.
 - Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
 
+### 🐛 Fixed
+
+- Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
+
 ### 🤖 CI
 
 - Contributors: nothing of a production release goes live before its approval. Before, Dokploy deployed changes to storage, database and proxy settings as soon as the `release` branch moved, and a retry of one component skipped the approval. A release that is not approved also stays a draft on GitHub. See `/docs/contributing/dokploy`.

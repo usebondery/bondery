@@ -3,6 +3,7 @@
   "AddAddressAction": "Adicionar morada",
   "AddAddressTitle": "Adicionar morada",
   "AddressCopiedMessage": "Morada copiada para a área de transferência",
+  "AddressCopyFailedTitle": "Não foi possível copiar o endereço",
   "CityLabel": "Cidade",
   "CopyAction": "Copiar",
   "CopySuccessTitle": "Endereço copiado",

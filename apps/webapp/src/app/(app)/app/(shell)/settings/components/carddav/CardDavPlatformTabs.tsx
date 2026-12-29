@@ -28,7 +28,7 @@ import type { ReactElement } from "react";
 import { captureEvent } from "@/lib/analytics/client";
 import { buildDavx5Link } from "@/lib/carddav/davx5Link";
 import { buildMobileconfig, downloadMobileconfig } from "@/lib/carddav/mobileconfig";
-import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=at.bitfire.davdroid";
 const F_DROID_URL = "https://f-droid.org/packages/at.bitfire.davdroid/";
@@ -65,6 +65,7 @@ function CredentialField({
 }) {
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
   const t = useSettingsPageTranslations("CardDav");
+  const tCommon = useCommonTranslations();
   const descriptions: Partial<Record<CredentialKind, string>> = {
     password: t("PasswordDescription"),
     username: t("UsernameDescription"),
@@ -73,6 +74,7 @@ function CredentialField({
   return (
     <CopyableInput
       copiedLabel={tApiKeys("CopiedButton")}
+      copyFailedLabel={tCommon("feedback.couldNotCopy")}
       copyLabel={tApiKeys("CopyButton")}
       description={descriptions[kind]}
       hideLabel={t("HideLabel")}

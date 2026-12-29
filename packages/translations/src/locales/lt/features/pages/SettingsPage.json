@@ -92,6 +92,7 @@
     "ConnectedTitle": "Prijungta",
     "ContinueButton": "Tęsti",
     "CouldNotDisconnect": "Nepavyko atjungti įrenginio",
+    "CouldNotLoadDevices": "Nepavyko įkelti tavo įrenginių",
     "CouldNotResume": "Nepavyko iš naujo prijungti įrenginio",
     "CreateButton": "Sukurti slaptažodį",
     "CreateErrorTitle": "Nepavyko pridėti įrenginio",
@@ -411,6 +412,7 @@
     },
     "PleaseWait": "Please wait…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Nepavyko atnaujinti analitikos",
       "Description": "Improve products with anonymous usage data. We collect feature usage and counts. No personal data is shared.",
       "SwitchLabel": "Share product analytics",
       "Title": "Product analytics"
@@ -697,6 +699,7 @@
     "ConfirmPhoto": "Yes, change profile photo",
     "ConnectedAccounts": "Connected accounts",
     "ConnectedAccountsDescription": "Manage which providers can be used to login to your account.",
+    "CouldNotResumeAction": "Nepavyko užbaigti pradėto veiksmo",
     "CouldNotUnlinkAccount": "Nepavyko atjungti tos paskyros",
     "CurrentlySelected": "Currently selected",
     "DragImageHere": "Drop image or click to select",

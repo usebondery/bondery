@@ -92,6 +92,7 @@
     "ConnectedTitle": "Povezano",
     "ContinueButton": "Nastavi",
     "CouldNotDisconnect": "Није могуће прекинути везу са уређајем",
+    "CouldNotLoadDevices": "Nije moguće učitati tvoje uređaje",
     "CouldNotResume": "Није могуће поново повезати уређај",
     "CreateButton": "Napravi lozinku",
     "CreateErrorTitle": "Није могуће додати уређај",
@@ -419,6 +420,7 @@
     },
     "PleaseWait": "Please wait…",
     "ProductAnalytics": {
+      "CouldNotUpdate": "Nije moguće ažurirati analitiku",
       "Description": "Improve products with anonymous usage data. We collect feature usage and counts. No personal data is shared.",
       "SwitchLabel": "Share product analytics",
       "Title": "Product analytics"
@@ -705,6 +707,7 @@
     "ConfirmPhoto": "Yes, change profile photo",
     "ConnectedAccounts": "Connected accounts",
     "ConnectedAccountsDescription": "Manage which providers can be used to login to your account.",
+    "CouldNotResumeAction": "Nije moguće završiti započetu radnju",
     "CouldNotUnlinkAccount": "Није било могуће одвезати тај налог",
     "CurrentlySelected": "Currently selected",
     "DragImageHere": "Drop image or click to select",

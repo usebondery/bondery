@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Kunne ikke fullføre oppsettet",
   "Import": {
     "ChoosePlatform": "Hvilken plattform ba du om eksport fra?",
     "Description": "Ta med det eksisterende nettverket ditt inn i Bondery fra LinkedIn, Instagram, eller legg til manuelt.",

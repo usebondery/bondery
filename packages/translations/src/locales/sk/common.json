@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Pridávanie…",
     "closeToast": "Zavrieť upozornenie",
+    "copyFailedDescription": "Označte text v poli a skopírujte ho odtiaľ.",
+    "couldNotCopy": "Nepodarilo sa skopírovať",
     "couldNotSave": "Nepodarilo sa uložiť",
     "creating": "Vytváranie…",
     "deleting": "Mazanie…",

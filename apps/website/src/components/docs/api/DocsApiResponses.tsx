@@ -71,6 +71,9 @@ export function DocsApiResponses() {
                 {label ? <Title order={4}>{label}</Title> : null}
                 <CodeBlock
                   code={formatSample(example.sample)}
+                  copiedLabel={docs.Copy.CodeCopied}
+                  copyFailedLabel={docs.Copy.FailedTitle}
+                  copyLabel={docs.Copy.CodeCopy}
                   icon={<IconCode size={14} />}
                   label={formatText(
                     language === "json" ? docs.Api.JsonResponseLabel : docs.Api.ResponseLabel,

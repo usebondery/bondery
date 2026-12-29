@@ -45,6 +45,12 @@ import {
   useUpdateTagByIdMutation,
 } from "@/lib/query/hooks/useTags";
 import { SELECTABLE_CONTACTS } from "@/lib/query/sharedListParams";
+import {
+  diffTagPeople,
+  rebaseTagPeople,
+  saveTagThenPeople,
+  type TagPeopleSelection,
+} from "./tagPeople";
 
 const COLOR_SWATCHES = [
   ...DEFAULT_THEME.colors.red.slice(5, 8),
@@ -136,12 +142,11 @@ function TagEditorModalBody({
     }
     return Array.from(merged.values());
   })();
-  const [selectedIds, setSelectedIds] = useState<string[]>(
-    mode === "create" ? initialSelectedPersonIds : [],
-  );
-  const [initialSelectedIds, setInitialSelectedIds] = useState<string[]>(
-    mode === "create" ? initialSelectedPersonIds : [],
-  );
+  const [people, setPeople] = useState<TagPeopleSelection>({
+    saved: [],
+    selected: mode === "create" ? initialSelectedPersonIds : [],
+  });
+  const selectedIds = people.selected;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitLockRef = useRef<boolean>(false);
   const setSubmitLock = (locked: boolean) => {
@@ -153,8 +158,7 @@ function TagEditorModalBody({
       return;
     }
     const ids = tagMembers.contacts.map((person) => person.id);
-    setSelectedIds(ids);
-    setInitialSelectedIds(ids);
+    setPeople((current) => rebaseTagPeople(current, ids));
   }, [mode, tagMembers]);
 
   const isLoadingContacts =
@@ -178,11 +182,7 @@ function TagEditorModalBody({
   };
 
   const syncMembers = async (tagId: string) => {
-    const initial = new Set(initialSelectedIds);
-    const current = new Set(selectedIds);
-
-    const toAdd = selectedIds.filter((id) => !initial.has(id));
-    const toRemove = initialSelectedIds.filter((id) => !current.has(id));
+    const { toAdd, toRemove } = diffTagPeople(people);
 
     if (toAdd.length === 0 && toRemove.length === 0) {
       return;
@@ -214,61 +214,67 @@ function TagEditorModalBody({
 
     try {
       if (mode === "create") {
-        const created = await createTagMutation.mutateAsync({ color, label: trimmedLabel });
+        const { arePeopleSaved, tag: created } = await saveTagThenPeople({
+          savePeople: (newTag) => syncMembers(newTag.id),
+          saveTag: async () => {
+            const newTag = await createTagMutation.mutateAsync({ color, label: trimmedLabel });
 
-        notifications.hide(loadingId);
-        captureEvent("tags:tag_create");
+            notifications.hide(loadingId);
+            captureEvent("tags:tag_create");
 
-        closeModalSync();
+            closeModalSync();
+            return newTag;
+          },
+        });
 
-        let areMembersSynced = selectedIds.length === 0;
-        if (selectedIds.length > 0) {
-          try {
-            await syncTagContactsMutation.mutateAsync({
-              tagId: created.id,
-              toAdd: selectedIds,
-              toRemove: [],
-            });
-            areMembersSynced = true;
-          } catch {
-            areMembersSynced = false;
-          }
-        }
-
-        if (!areMembersSynced) {
+        if (!arePeopleSaved) {
           notifications.show(
             errorNotificationTemplate({
-              description: t("SaveErrorDescription"),
-              title: t("SaveErrorTitle"),
+              description: t("AddPeopleErrorDescription"),
+              title: t("AddPeopleErrorTitle", { name: trimmedLabel }),
             }),
           );
         }
+        const addedIds = arePeopleSaved ? selectedIds : [];
 
         try {
           onCreated(
             {
               ...created,
               color,
-              contactCount: areMembersSynced ? selectedIds.length : 0,
+              contactCount: addedIds.length,
               label: trimmedLabel,
-              previewContacts: areMembersSynced ? buildPreviewContacts(selectedIds) : [],
+              previewContacts: buildPreviewContacts(addedIds),
             },
-            selectedIds,
+            addedIds,
           );
         } catch {
           // Keep persistence successful even if caller-side UI update throws.
         }
       } else if (tag) {
-        await updateTagByIdMutation.mutateAsync({
-          patch: { color, label: trimmedLabel },
-          tagId: tag.id,
+        const { arePeopleSaved } = await saveTagThenPeople({
+          savePeople: () => syncMembers(tag.id),
+          saveTag: () =>
+            updateTagByIdMutation.mutateAsync({
+              patch: { color, label: trimmedLabel },
+              tagId: tag.id,
+            }),
         });
 
-        await syncMembers(tag.id);
+        notifications.hide(loadingId);
+
+        if (!arePeopleSaved) {
+          // The modal stays open with the picked people, so Save tries again.
+          notifications.show(
+            errorNotificationTemplate({
+              description: t("UpdatePeopleErrorDescription"),
+              title: t("UpdatePeopleErrorTitle", { name: trimmedLabel }),
+            }),
+          );
+          return;
+        }
 
         captureEvent("tags:tag_update");
-
-        notifications.hide(loadingId);
         closeModalSync();
 
         try {
@@ -387,7 +393,7 @@ function TagEditorModalBody({
               loadMoreErrorLabel={t("LoadMoreError")}
               loadMoreRetryLabel={t("LoadMoreRetry")}
               noResultsLabel={t("NoPeopleFound")}
-              onChange={setSelectedIds}
+              onChange={(selected) => setPeople((current) => ({ ...current, selected }))}
               onSearch={searchContactsPage}
               placeholder={t("AddFirstPersonPlaceholder")}
               searchDebounceMs={DEBOUNCE_MS.search}

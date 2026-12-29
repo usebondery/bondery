@@ -3,12 +3,7 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { geocodeSuggestionDisplayLabel } from "@bondery/helpers/geocode";
 import { resolveToCanonicalTimezone } from "@bondery/helpers/locale";
-import {
-  ActionIconButton,
-  ActionIconLink,
-  errorNotificationTemplate,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { ActionIconButton, ActionIconLink, errorNotificationTemplate } from "@bondery/mantine-next";
 import type { ContactAddressEntry, ContactAddressType } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
 import { Card, Group, Menu, Stack, Tooltip } from "@mantine/core";
@@ -35,6 +30,8 @@ import type { PeopleMapFocus } from "@/components/map/PeopleMap";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
 import { useFeature } from "@/hooks/useFeature";
 import { fetchTimezoneForCoordinates } from "@/lib/api/geocode";
+import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
+import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import {
   applyGeocodedSuggestion,
   type ContactAddressSavePayload,
@@ -81,6 +78,7 @@ export function ContactAddressEntryCard({
   onSaveNow,
   t,
 }: ContactAddressEntryCardProps) {
+  const tCommon = useCommonTranslations();
   const addressLookup = useFeature("address-lookup");
 
   return (
@@ -190,11 +188,12 @@ export function ContactAddressEntryCard({
                     disabled={!entry.value}
                     leftSection={<IconCopy size={14} />}
                     onClick={() => {
-                      detachPromise(navigator.clipboard.writeText(entry.value || ""));
-                      notifications.show(
-                        successNotificationTemplate({
-                          reason: "invisible",
-                          title: t("AddressCopiedMessage"),
+                      detachPromise(
+                        copyWithNotification({
+                          errorDescription: tCommon("feedback.copyFailedDescription"),
+                          errorTitle: t("AddressCopyFailedTitle"),
+                          successTitle: t("AddressCopiedMessage"),
+                          text: entry.value || "",
                         }),
                       );
                     }}

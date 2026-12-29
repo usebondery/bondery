@@ -57,10 +57,12 @@
     "Title": "Add Bondery to Claude"
   },
   "Copy": {
+    "CodeCopied": "Copied!",
+    "CodeCopy": "Copy",
     "CopyMarkdown": "Copy markdown",
     "FailedLinkDescription": "Select the address and press Ctrl+C.",
     "FailedMarkdownDescription": "Select the text and press Ctrl+C.",
-    "FailedTitle": "Copy failed",
+    "FailedTitle": "Couldn't copy",
     "HeadingCopied": "Copied",
     "HeadingCopyLink": "Copy link",
     "HeadingCopyLinkAria": "Copy link to section",

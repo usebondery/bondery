@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Wird hinzugefügt…",
     "closeToast": "Benachrichtigung schließen",
+    "copyFailedDescription": "Markiere den Text im Feld und kopiere ihn von dort.",
+    "couldNotCopy": "Kopieren fehlgeschlagen",
     "couldNotSave": "Konnte nicht gespeichert werden",
     "creating": "Wird erstellt…",
     "deleting": "Wird gelöscht…",

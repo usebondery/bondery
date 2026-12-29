@@ -246,6 +246,8 @@
   "feedback": {
     "adding": "Dodajem…",
     "closeToast": "Zatvoriti obavijest",
+    "copyFailedDescription": "Odaberi tekst u polju i kopiraj ga odatle.",
+    "couldNotCopy": "Kopiranje nije uspjelo",
     "couldNotSave": "Nije moguće spremiti",
     "creating": "Stvaram…",
     "deleting": "Brišem…",
