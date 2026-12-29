@@ -2,7 +2,7 @@
 title: Installation
 description: Install Bondery on your own server with Docker Compose. Create the network, set the env file, then start the stack behind your own proxy today.
 icon: Download
-last_updated: 2026-12-10
+last_updated: 2026-12-28
 ---
 
 You need a server that meets [Requirements](./requirements.mdx), Docker with Compose v2.38 or newer, and hostnames for the API and the web app. Read [Configuration](./configuration.mdx) before you start, because the stack does not boot without its secrets.
@@ -23,7 +23,7 @@ cd deploy/bondery
 Copy-Item .env.example .env`}
 />
 
-Fill domains and secrets — see [Configuration](./configuration.mdx) for the full variable list. Leave the Stripe, Mapy.com, Anthropic and PostHog variables blank to run without them. See [Optional features](./features.mdx).
+Fill domains and secrets — see [Configuration](./configuration.mdx) for the full variable list. Replace every example secret, or the stack [does not start](./configuration.mdx#checks-at-startup). Leave the Stripe, Mapy.com, Anthropic and PostHog variables blank to run without them. See [Optional features](./features.mdx).
 
 </Step>
 <Step>

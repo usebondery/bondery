@@ -14,6 +14,13 @@ export {
 } from "#env/check-env.js";
 export { hasRealEnvValue, isPlaceholderEnvValue } from "#env/configured-keys.js";
 export {
+  assertNoEnvProblems,
+  type EnvProblem,
+  type EnvProblemReason,
+  type FindEnvProblemsInput,
+  findEnvProblems,
+} from "#env/find-env-problems.js";
+export {
   applyTransform,
   type BootExample,
   buildLocalPostgresDatabaseUrl,

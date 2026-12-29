@@ -3,6 +3,6 @@ export async function register() {
     return;
   }
 
-  const { validateWebappStartup } = await import("@/lib/platform/validateWebappStartup.node");
-  validateWebappStartup();
+  const { startWebapp } = await import("@/lib/platform/validateWebappStartup.node");
+  await startWebapp();
 }

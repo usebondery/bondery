@@ -98,7 +98,7 @@ Bulk methods (`createMany`, `createManyAndReturn`, `updateMany`, `updateManyAndR
 
 ## Transactions
 
-Use `$transaction` when multiple writes must commit together. Existing replace-all pattern:
+In `apps/api`, use `withSyncedWrite` or `runInTransaction`, not `$transaction`. [atomic-writes.md](../../bondery-api/references/atomic-writes.md) owns that choice, the locks and the retry rules. The Prisma call underneath, with a replace-all:
 
 ```typescript
 await client.$transaction(async (tx) => {

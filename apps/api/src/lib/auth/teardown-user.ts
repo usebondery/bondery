@@ -118,7 +118,7 @@ export async function runUserDeleteBefore(
 
   try {
     const { deletePendingSubscription } = await import("../../services/billing/subscription.js");
-    await deletePendingSubscription(user.email);
+    await deletePendingSubscription(prisma, user.email);
   } catch (error) {
     log?.warn({ err: error, userId: user.id }, "Failed to delete pending subscription row");
   }

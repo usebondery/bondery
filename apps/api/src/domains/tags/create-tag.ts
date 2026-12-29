@@ -1,11 +1,10 @@
 import type { PrismaClient } from "@bondery/db";
 import type { Tag } from "@bondery/schemas";
 import { conflict, internal } from "../../lib/platform/errors/http-errors.js";
-import { buildTagRowChange } from "../../lib/sync/build-changes.js";
-import { emitSyncBatch } from "../../lib/sync/emit-change.js";
-import { type DomainContext, syncEmitMetaFromContext } from "../_shared/context.js";
+import { withSyncedWriteResult } from "../../lib/sync/synced-write.js";
+import type { DomainContext } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
-import { isUniqueViolation, toSyncRow, toTagDto } from "../_shared/prisma-helpers.js";
+import { isUniqueViolation, toTagDto } from "../_shared/prisma-helpers.js";
 import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
 const DEFAULT_TAG_COLOR = "#3B82F6";
@@ -44,22 +43,24 @@ export async function createTag(
   const color = input.color ?? (await pickNextColor(db, user.id));
 
   try {
-    const row = await db.tag.create({
-      data: {
-        ...(input.id ? { id: input.id } : {}),
-        color,
-        label: input.label.trim(),
-        userId: user.id,
-      },
+    const { serverSequence, value } = await withSyncedWriteResult(ctx, async (sw) => {
+      const row = await sw.db.tag.create({
+        data: {
+          ...(input.id ? { id: input.id } : {}),
+          color,
+          label: input.label.trim(),
+          userId: user.id,
+        },
+      });
+      sw.touch("tags", [row.id]);
+      const txid = await captureCurrentSyncTxid(sw.db);
+      return { row, txid };
     });
-
-    const tag = toTagDto(row);
-    const syncRow = toSyncRow(row as unknown as Record<string, unknown>);
-    const txid = await captureCurrentSyncTxid(domainDb(ctx));
-    const serverSequence =
-      (await emitSyncBatch(user.id, [buildTagRowChange(syncRow)], syncEmitMetaFromContext(ctx))) ??
-      0;
-    return { data: { tag }, serverSequence, txid };
+    return {
+      data: { tag: toTagDto(value.row) },
+      serverSequence: serverSequence ?? 0,
+      txid: value.txid,
+    };
   } catch (error) {
     if (isUniqueViolation(error)) {
       throw conflict("Tag label already exists", "tag_label_exists", error);

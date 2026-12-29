@@ -27,6 +27,15 @@ describe("findUnsanitizedNotesWriters", () => {
     }
   });
 
+  it("flags prepared people rows that another file writes", () => {
+    for (const type of ["PeopleCreateManyInput", "PeopleUncheckedUpdateInput"]) {
+      const text = `const row: Prisma.${type} = { notes: person.notes };`;
+      assert.equal(findUnsanitizedNotesWriters([file(text)]).length, 1, type);
+    }
+    const phone = "const row: Prisma.PeoplePhoneCreateManyInput = { notes: phone.notes };";
+    assert.deepEqual(findUnsanitizedNotesWriters([file(phone)]), []);
+  });
+
   it("flags raw SQL that sets the notes column", () => {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: the text is a fixture that must contain a literal ${...}.
     const text = "await db.$executeRaw`UPDATE people SET notes = ${value} WHERE id = ${id}`;";
@@ -46,7 +55,10 @@ describe("findUnsanitizedNotesWriters", () => {
   });
 
   it("holds for the real notes write paths", () => {
-    for (const path of ["domains/contacts/apply-contact-patch.ts", "domains/me/import-apply.ts"]) {
+    for (const path of [
+      "domains/contacts/apply-contact-patch.ts",
+      "domains/me/import-apply-prepare.ts",
+    ]) {
       const text = api(path);
       assert.deepEqual(findUnsanitizedNotesWriters([file(text, path)]), [], path);
       // And it is the sanitizer call that satisfies the rule, not an accident of the text.

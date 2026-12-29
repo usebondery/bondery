@@ -1,6 +1,11 @@
 import "server-only";
 
-import { BootReporter, readNextBoundOrigin, readNextProcessStartTime } from "@bondery/helpers/boot";
+import {
+  BootReporter,
+  readNextBoundOrigin,
+  readNextProcessStartTime,
+  runBootOrExit,
+} from "@bondery/helpers/boot";
 import {
   readBuildMetadata,
   readRuntimeProductVersion,
@@ -13,8 +18,7 @@ import {
 import { validateWebappRuntimeConfigAtStartup } from "@/lib/platform/runtimeConfig.server";
 import { buildWebappBootSummary } from "@/lib/platform/webappBootSummary";
 
-/** Node-only startup validation (throws on failure — never import from Edge). */
-export function validateWebappStartup(): void {
+function validateWebappStartup(): void {
   const startedAt = readNextProcessStartTime();
   const reporter = new BootReporter(startedAt === undefined ? {} : { startedAt });
 
@@ -30,7 +34,6 @@ export function validateWebappStartup(): void {
   } catch (error) {
     const err = error instanceof Error ? error : new Error(String(error));
     reporter.failStep("Runtime config", err);
-    process.exitCode = 1;
     throw error;
   }
 
@@ -42,7 +45,6 @@ export function validateWebappStartup(): void {
   } catch (error) {
     const err = error instanceof Error ? error : new Error(String(error));
     reporter.failStep("API trust store", err);
-    process.exitCode = 1;
     throw error;
   }
 
@@ -58,4 +60,9 @@ export function validateWebappStartup(): void {
     gitSha,
   );
   reporter.finish(summaryLines);
+}
+
+/** Validate the startup, and end the process when it fails. Node only: never import from Edge. */
+export async function startWebapp(): Promise<void> {
+  await runBootOrExit(validateWebappStartup);
 }

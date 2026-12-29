@@ -9,6 +9,7 @@ Bondery API contracts, transport, and mobile sync.
 | [status-codes.md](./status-codes.md)             | HTTP status code reference                                                       |
 | [api-usage.md](./api-usage.md)                   | Transport wrappers, 401/outage, webapp domains                                   |
 | [api-mutations.md](./api-mutations.md)           | Create/update return full objects                                                |
+| [atomic-writes.md](./atomic-writes.md)           | ACID: one command is one transaction, locks, side effects, retries               |
 | [idempotency-keys.md](./idempotency-keys.md)     | `Idempotency-Key` on authenticated `POST` and `PATCH`                            |
 | [api-errors.md](./api-errors.md)                 | Stripe-style error catalog and server throw patterns                             |
 | [fastify-routes.md](./fastify-routes.md)         | Zod schemas, OpenAPI, logging                                                    |

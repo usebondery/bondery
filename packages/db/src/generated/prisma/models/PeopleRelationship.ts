@@ -216,6 +216,7 @@ export type PeopleRelationshipOrderByWithRelationInput = {
 
 export type PeopleRelationshipWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_sourcePersonId_targetPersonId_relationshipType?: Prisma.PeopleRelationshipUserIdSourcePersonIdTargetPersonIdRelationshipTypeCompoundUniqueInput
   AND?: Prisma.PeopleRelationshipWhereInput | Prisma.PeopleRelationshipWhereInput[]
   OR?: Prisma.PeopleRelationshipWhereInput[]
   NOT?: Prisma.PeopleRelationshipWhereInput | Prisma.PeopleRelationshipWhereInput[]
@@ -227,7 +228,7 @@ export type PeopleRelationshipWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"PeopleRelationship"> | Date | string
   sourcePerson?: Prisma.XOR<Prisma.PeopleScalarRelationFilter, Prisma.PeopleWhereInput>
   targetPerson?: Prisma.XOR<Prisma.PeopleScalarRelationFilter, Prisma.PeopleWhereInput>
-}, "id">
+}, "id" | "userId_sourcePersonId_targetPersonId_relationshipType">
 
 export type PeopleRelationshipOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -331,6 +332,13 @@ export type PeopleRelationshipListRelationFilter = {
 
 export type PeopleRelationshipOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PeopleRelationshipUserIdSourcePersonIdTargetPersonIdRelationshipTypeCompoundUniqueInput = {
+  userId: string
+  sourcePersonId: string
+  targetPersonId: string
+  relationshipType: string
 }
 
 export type PeopleRelationshipCountOrderByAggregateInput = {

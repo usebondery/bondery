@@ -2,19 +2,15 @@
  * Bondery API Server startup. Loaded by `index.ts` after telemetry has started.
  */
 
-import "fastify";
+import type { FastifyInstance } from "fastify";
 import "./fastify-plugin-types.js";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { detachPromise } from "@bondery/helpers/async";
-import { BootReporter } from "@bondery/helpers/boot";
+import { BootReporter, runBootOrExit } from "@bondery/helpers/boot";
 import {
   readBuildMetadata,
   readRuntimeProductVersion,
 } from "@bondery/helpers/infra/build-metadata";
-import { buildServer } from "./build-server.js";
-
-import { runDevelopmentBootstrap } from "./lib/bootstrap/dev-startup.js";
 import {
   apiCertificateDaysLeft,
   logApiCertificateExpiry,
@@ -29,12 +25,27 @@ import {
 } from "./lib/platform/boot/progress.js";
 import logger from "./lib/platform/logger.js";
 import { assertRequiredEnvAtStartup } from "./lib/platform/required-env.js";
+import { shutdownPosthogLogs } from "./lib/platform/telemetry/posthog-logs.js";
+import { shutdownPosthog } from "./services/analytics/posthog-client.js";
 
 const GIT_SHORT_SHA_LENGTH = 7;
 
 /** The API app directory, which holds the local env file for this environment. */
 function apiAppPath(): string {
   return resolve(dirname(fileURLToPath(import.meta.url)), "..");
+}
+
+/** Set once the server is built, so a later boot failure can close what it opened. */
+let builtServer: Pick<FastifyInstance, "close"> | null = null;
+
+/** Send the logs of a failed boot. Closing the server also stops the jobs and connections. */
+async function shutDownFailedBoot(): Promise<void> {
+  if (builtServer) {
+    await builtServer.close();
+    return;
+  }
+  await shutdownPosthog();
+  await shutdownPosthogLogs();
 }
 
 async function start() {
@@ -48,14 +59,21 @@ async function start() {
 
   bootStep("Environment");
   try {
-    assertRequiredEnvAtStartup(apiAppPath());
+    const warnings = assertRequiredEnvAtStartup(apiAppPath());
     bootStepDone("Environment");
+    for (const warning of warnings) {
+      reporter.line(`Warning: ${warning.message}`);
+    }
   } catch (error) {
     bootStepFail("Environment", error as Error);
     throw error;
   }
 
+  // Loaded after the check above. The auth module reads its secret as it loads, so an earlier
+  // import would stop at that one setting and hide the others.
+  const { buildServer } = await import("./build-server.js");
   const { app: server, tls } = await buildServer();
+  builtServer = server;
 
   const environment = process.env["NODE_ENV"] || "development";
   const { port, host } = resolveListenAddress(server.config, environment);
@@ -80,6 +98,7 @@ async function start() {
   if (isDevelopment) {
     bootStep("Bootstrap");
     try {
+      const { runDevelopmentBootstrap } = await import("./lib/bootstrap/dev-startup.js");
       await runDevelopmentBootstrap();
       bootStepDone("Bootstrap");
     } catch (error) {
@@ -106,12 +125,8 @@ async function start() {
   bootFinish(summaryLines);
 }
 
-detachPromise(start(), (error) => {
-  // A rejection reaches no Fastify logger, because `server` does not exist yet when
-  // `buildServer()` throws. Log through the shared logger and fail the process.
-  logger.error(error);
-  process.exitCode = 1;
+await runBootOrExit(start, {
+  cleanup: shutDownFailedBoot,
+  // No Fastify logger: `server` does not exist yet when `buildServer()` throws.
+  report: (error) => logger.error(error),
 });
-
-export { buildApp } from "./build-app.js";
-export { buildServer } from "./build-server.js";
