@@ -1,4 +1,5 @@
 import { type PrismaClient, prisma } from "@bondery/db";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 
 /** The address-book row a maintenance job holds. */
 interface LockedAddressBook {
@@ -45,9 +46,9 @@ async function withAddressBookLock<T>(
   work: (tx: PrismaClient, book: LockedAddressBook) => Promise<T>,
 ): Promise<T | null> {
   try {
-    return await prisma.$transaction(
-      async (transaction) => {
-        const tx = transaction as unknown as PrismaClient;
+    return await runInTransaction(
+      prisma,
+      async (tx) => {
         const lockTimeout = `${options.lockTimeoutMs}ms`;
         await tx.$executeRaw`SELECT set_config('lock_timeout', ${lockTimeout}, true)`;
         const [row] = await tx.$queryRaw<LockedAddressBookRow[]>`
@@ -69,7 +70,7 @@ async function withAddressBookLock<T>(
           revision: row.revision,
         });
       },
-      { maxWait: 5000, timeout: options.transactionTimeoutMs },
+      { maxWaitMs: 5000, timeoutMs: options.transactionTimeoutMs },
     );
   } catch (error) {
     if (isLockTimeout(error)) {

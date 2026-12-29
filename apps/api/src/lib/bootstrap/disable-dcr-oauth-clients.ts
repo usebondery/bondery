@@ -7,6 +7,7 @@
  */
 import { prisma } from "@bondery/db";
 import { CIMD_CLIENT_DISCOVERY_ID, resolveTrustedOAuthClientIds } from "../auth/auth-public.js";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 
 type DisableDcrOAuthClientsResult = {
   clientIds: string[];
@@ -48,23 +49,27 @@ export async function disableDcrOAuthClients(): Promise<DisableDcrOAuthClientsRe
   }
 
   const revokedAt = new Date();
-  await prisma.$transaction([
-    prisma.oauthClient.updateMany({
-      data: { disabled: true },
-      where: { clientId: { in: clientIds } },
-    }),
-    prisma.oauthAccessToken.updateMany({
-      data: { revoked: revokedAt },
-      where: { clientId: { in: clientIds }, revoked: null },
-    }),
-    prisma.oauthRefreshToken.updateMany({
-      data: { revoked: revokedAt },
-      where: { clientId: { in: clientIds }, revoked: null },
-    }),
-    prisma.oauthConsent.deleteMany({
-      where: { clientId: { in: clientIds } },
-    }),
-  ]);
+  await runInTransaction(
+    prisma,
+    async (tx) => {
+      await tx.oauthClient.updateMany({
+        data: { disabled: true },
+        where: { clientId: { in: clientIds } },
+      });
+      await tx.oauthAccessToken.updateMany({
+        data: { revoked: revokedAt },
+        where: { clientId: { in: clientIds }, revoked: null },
+      });
+      await tx.oauthRefreshToken.updateMany({
+        data: { revoked: revokedAt },
+        where: { clientId: { in: clientIds }, revoked: null },
+      });
+      await tx.oauthConsent.deleteMany({
+        where: { clientId: { in: clientIds } },
+      });
+    },
+    { timeoutMs: 15_000 },
+  );
 
   console.log(`Disabled ${clientIds.length} DCR OAuth client(s)`);
   return { clientIds };

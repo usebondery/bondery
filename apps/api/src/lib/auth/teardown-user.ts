@@ -1,4 +1,4 @@
-import { prisma } from "@bondery/db";
+import { type PrismaClient, prisma } from "@bondery/db";
 import type { SupportedLocale } from "@bondery/schemas/locale/supported-locale";
 import type { FastifyBaseLogger } from "fastify";
 import logger from "../platform/logger.js";
@@ -8,6 +8,7 @@ import {
   LINKEDIN_LOGOS_BUCKET,
   listStorageKeys,
 } from "../storage/get-storage.js";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 
 type UserDeletionSnapshot = {
   email: string;
@@ -94,12 +95,20 @@ export function snapshotUserForDeletion(user: UserDeletionSnapshot): void {
   });
 }
 
-export async function deleteOAuthArtifactsForUser(userId: string): Promise<void> {
-  await prisma.$transaction([
-    prisma.oauthAccessToken.deleteMany({ where: { userId } }),
-    prisma.oauthRefreshToken.deleteMany({ where: { userId } }),
-    prisma.oauthConsent.deleteMany({ where: { userId } }),
-  ]);
+/** Pass `db` to join the transaction of the caller. */
+export async function deleteOAuthArtifactsForUser(
+  userId: string,
+  db: PrismaClient = prisma,
+): Promise<void> {
+  await runInTransaction(
+    db,
+    async (tx) => {
+      await tx.oauthAccessToken.deleteMany({ where: { userId } });
+      await tx.oauthRefreshToken.deleteMany({ where: { userId } });
+      await tx.oauthConsent.deleteMany({ where: { userId } });
+    },
+    { timeoutMs: 15_000 },
+  );
 }
 
 export async function runUserDeleteBefore(
