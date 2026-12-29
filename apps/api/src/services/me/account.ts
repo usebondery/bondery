@@ -10,6 +10,7 @@ import {
 import { validateImageMagicBytes, validateImageUpload } from "../../lib/platform/config.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { resolveContactAvatarUrl } from "../../lib/storage/avatar-urls.js";
+import { withSyncedWrite } from "../../lib/sync/synced-write.js";
 import { captureProductEvent } from "../analytics/posthog-capture.js";
 
 export async function updateAccountMetadata(
@@ -18,13 +19,6 @@ export async function updateAccountMetadata(
 ) {
   const db = domainDb(ctx);
   const { user } = ctx;
-
-  if (input.name !== undefined) {
-    await prisma.user.update({
-      data: { name: input.name },
-      where: { id: user.id },
-    });
-  }
 
   const myselfUpdates: {
     firstName?: string;
@@ -41,33 +35,46 @@ export async function updateAccountMetadata(
     myselfUpdates.middleName = input.middlename;
   }
 
-  if (Object.keys(myselfUpdates).length > 0) {
+  if (input.name !== undefined || Object.keys(myselfUpdates).length > 0) {
     try {
-      await db.people.updateMany({
-        data: myselfUpdates,
-        where: { myself: true, userId: user.id },
+      await withSyncedWrite(ctx, async (sw) => {
+        if (input.name !== undefined) {
+          await sw.db.user.update({
+            data: { name: input.name },
+            where: { id: user.id },
+          });
+        }
+
+        if (Object.keys(myselfUpdates).length > 0) {
+          const updated = await sw.db.people.updateManyAndReturn({
+            data: myselfUpdates,
+            where: { myself: true, userId: user.id },
+          });
+          sw.touch(
+            "people",
+            updated.map((row) => row.id),
+          );
+        }
       });
     } catch (error) {
       throw internal("account_failed_to_update_account", error);
     }
   }
 
-  const [profile, myself] = await Promise.all([
-    prisma.user.findUnique({
-      select: { email: true, id: true, name: true },
-      where: { id: user.id },
-    }),
-    db.people.findFirst({
-      select: {
-        avatarUpdatedAt: true,
-        firstName: true,
-        hasAvatar: true,
-        lastName: true,
-        middleName: true,
-      },
-      where: { myself: true, userId: user.id },
-    }),
-  ]);
+  const profile = await db.user.findUnique({
+    select: { email: true, id: true, name: true },
+    where: { id: user.id },
+  });
+  const myself = await db.people.findFirst({
+    select: {
+      avatarUpdatedAt: true,
+      firstName: true,
+      hasAvatar: true,
+      lastName: true,
+      middleName: true,
+    },
+    where: { myself: true, userId: user.id },
+  });
 
   const avatarUrl = myself?.hasAvatar
     ? resolveContactAvatarUrl(user.id, {
