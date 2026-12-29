@@ -124,6 +124,10 @@ jobs:
         with:
           persist-credentials: false
 
+      # The page check parses HTML with Cheerio. Install before the GHCR login: that step puts the
+      # production secrets in the environment, and an install script must not see them.
+      - uses: $/.github/actions/shared/setup-pnpm
+
       - name: Validate compose + policy lint
         run: |
           cp deploy/ops/.env.example deploy/ops/.env
