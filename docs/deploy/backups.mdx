@@ -2,7 +2,7 @@
 title: Backups
 description: Back up Postgres and the SeaweedFS buckets, then restore each one. Keep daily dumps off-box, and rehearse a restore at least once per quarter.
 icon: Archive
-last_updated: 2026-11-04
+last_updated: 2026-12-28
 ---
 
 Two stores hold data that you cannot recreate. Postgres holds the records, and SeaweedFS holds the images. Back up both.
@@ -16,7 +16,7 @@ Two stores hold data that you cannot recreate. Postgres holds the records, and S
 
 1. Stop `api` and `webapp`.
 2. Restore the dump into `db` (`psql` via `docker compose exec -T db`).
-3. Restore storage objects if needed.
+3. Restore the storage objects from the same time as the dump, before you start the API. A nightly job deletes stored photos that no contact in the database uses.
 4. Start apps; verify `/health/ready` on api and webapp, and `/api/health/ready` on webapp.
 
 Schedule daily dumps off-box. Rehearse a restore at least once per quarter.

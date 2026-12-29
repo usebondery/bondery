@@ -35,6 +35,10 @@ last_updated: 2026-12-29
 
 ### 🐛 Fixed
 
+- Contacts: deleting a contact works when file storage is down, and phones get the delete. Before, the contact was gone, but the user saw an error and the mobile app kept showing the contact.
+- Contacts: a merge that cannot copy the chosen photo changes nothing. Before, it could leave two half-merged contacts. A failed photo upload keeps the old photo.
+- Account: deleting an account works when file storage is down.
+- Self-hosting: a nightly job removes stored photos and company logos that no contact uses, including files that earlier failed deletes left behind. If you restore a backup, restore the database and the storage from the same time before you start the API.
 - Tags, groups, important dates, your account name, LinkedIn history and Bondery imports save completely or not at all. Before, a failure in the middle could leave half of the change behind.
 - Bondery import: a ZIP with a tag that you already have no longer fails. The imported contacts get your existing tag. A contact that already has LinkedIn history keeps it.
 - Phones and synced devices get your new name after you change it in the account settings. Before, they kept the old one until a full sync.

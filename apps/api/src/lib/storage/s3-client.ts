@@ -36,6 +36,8 @@ type S3ConnectionConfig = {
 type S3RequestLimits = {
   connectionTimeout?: number;
   requestTimeout?: number;
+  /** Fails a request whose socket is idle for this long. */
+  socketTimeout?: number;
 };
 
 type S3SecurityPosture = {

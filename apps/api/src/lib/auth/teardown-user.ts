@@ -1,6 +1,7 @@
 import { prisma } from "@bondery/db";
 import type { SupportedLocale } from "@bondery/schemas/locale/supported-locale";
 import type { FastifyBaseLogger } from "fastify";
+import logger from "../platform/logger.js";
 import {
   AVATARS_BUCKET,
   deleteStorageObjects,
@@ -23,16 +24,23 @@ function takeDeletionSnapshot(userId: string): UserDeletionSnapshot | undefined 
   return snapshot;
 }
 
-async function deleteUserStorageFiles(userId: string): Promise<void> {
-  const avatarKeys = await listStorageKeys(AVATARS_BUCKET, userId);
-  if (avatarKeys.length > 0) {
-    await deleteStorageObjects(AVATARS_BUCKET, avatarKeys);
-  }
-
-  const logoKeys = await listStorageKeys(LINKEDIN_LOGOS_BUCKET, userId);
-  if (logoKeys.length > 0) {
-    await deleteStorageObjects(LINKEDIN_LOGOS_BUCKET, logoKeys);
-  }
+/**
+ * Delete every file of an account that is gone from the database. Never throws: a storage
+ * failure must not block the deletion, and the nightly file sweep removes what is left.
+ */
+async function discardUserStorageFiles(userId: string, log?: FastifyBaseLogger): Promise<void> {
+  await Promise.all(
+    [AVATARS_BUCKET, LINKEDIN_LOGOS_BUCKET].map(async (bucket) => {
+      try {
+        await deleteStorageObjects(bucket, await listStorageKeys(bucket, userId));
+      } catch (error) {
+        (log ?? logger).error(
+          { bucket, err: error, userId },
+          "Could not delete the files of a deleted account; the nightly sweep removes them",
+        );
+      }
+    }),
+  );
 }
 
 async function cancelStripeSubscriptionIfAny(
@@ -105,7 +113,6 @@ export async function runUserDeleteBefore(
     ...user,
     language,
   });
-  await deleteUserStorageFiles(user.id);
   await deleteOAuthArtifactsForUser(user.id);
   await cancelStripeSubscriptionIfAny(user.id, log);
 
@@ -122,6 +129,7 @@ export async function runUserDeleteAfter(
   log?: FastifyBaseLogger,
 ): Promise<void> {
   const snapshot = takeDeletionSnapshot(user.id) ?? user;
+  await discardUserStorageFiles(user.id, log);
 
   try {
     const { sendAccountDeletedEmail } = await import(
