@@ -1,27 +1,20 @@
 import { Group, Paper, SimpleGrid, Skeleton, Stack } from "@mantine/core";
 import { PageHeaderSkeleton } from "@/components/shell/PageHeaderSkeleton";
 import { PageWrapper } from "@/components/shell/PageWrapper";
+import { GROUPS_GRID_PROPS } from "./groupsGrid";
 
-/**
- * Skeleton for a single GroupCard.
- * Mirrors: Paper withBorder → header (label + count badge) + avatar preview row + member count text.
- */
+/** Skeleton for one GroupCard: emoji, name, people count and avatar row. */
 export function GroupCardSkeleton({ opacity = 1 }: { opacity?: number }) {
   return (
-    <Paper p="md" radius="md" style={{ opacity }} withBorder>
-      <Stack gap="sm">
-        <Group justify="space-between">
-          <Skeleton height={18} radius="sm" width={110} />
-          <Skeleton height={22} radius="xl" width={40} />
-        </Group>
-        {/* 3 avatar previews */}
-        <Group gap={-8}>
-          <Skeleton height={28} radius="xl" width={28} />
-          <Skeleton height={28} radius="xl" width={28} />
-          <Skeleton height={28} radius="xl" width={28} />
-        </Group>
-        <Skeleton height={12} radius="sm" width={80} />
-      </Stack>
+    <Paper mih={172} p="md" radius="lg" style={{ opacity }} withBorder>
+      <Skeleton height={36} radius="md" width={36} />
+      <Skeleton height={16} mt="md" radius="sm" width="70%" />
+      <Skeleton height={12} mt="xs" radius="sm" width="40%" />
+      <Group gap={-8} mt="md">
+        <Skeleton height={26} radius="xl" width={26} />
+        <Skeleton height={26} radius="xl" width={26} />
+        <Skeleton height={26} radius="xl" width={26} />
+      </Group>
     </Paper>
   );
 }
@@ -47,8 +40,7 @@ export function GroupsPageSkeleton() {
           </Group>
 
           <SimpleGrid
-            cols={{ base: 1, md: 3, sm: 2 }}
-            spacing="md"
+            {...GROUPS_GRID_PROPS}
             style={{
               maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
               WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",

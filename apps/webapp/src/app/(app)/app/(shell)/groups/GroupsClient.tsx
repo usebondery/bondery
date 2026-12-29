@@ -9,7 +9,7 @@ import {
 import type { GroupWithCount } from "@bondery/schemas";
 import { Group, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconTrash, IconUsersGroup, IconUsersPlus } from "@tabler/icons-react";
+import { IconPlus, IconTrash, IconUsersGroup, IconUsersPlus } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
 import { PageHeader } from "@/components/shell/PageHeader";
@@ -28,6 +28,7 @@ import {
 import { isPageLoadFailure } from "@/lib/query/pageLoadFailure";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 import { GroupCard } from "./components/GroupCard";
+import { GROUPS_GRID_PROPS } from "./components/groupsGrid";
 import { openAddGroupModal } from "./components/openAddGroupModal";
 import { openAddPeopleToGroupModal } from "./components/openAddPeopleToGroupModal";
 import { openEditGroupModal } from "./components/openEditGroupModal";
@@ -222,25 +223,34 @@ export function GroupsClient() {
               <SortMenu setSortBy={handleSortChange} sortBy={sortBy} />
             </Group>
 
-            {sortedGroups.length > 0 ? (
-              <SimpleGrid cols={{ base: 1, lg: 3, sm: 2, xl: 4 }} mt="md" spacing="md">
-                {sortedGroups.map((group) => (
-                  <GroupCard
-                    group={group}
-                    key={group.id}
-                    onAddPeople={handleAddPeopleToGroup}
-                    onClick={handleCardClick}
-                    onDelete={handleDeleteGroup}
-                    onDuplicate={handleDuplicateGroup}
-                    onEdit={handleEditGroup}
-                  />
-                ))}
-              </SimpleGrid>
-            ) : (
-              <Text c="dimmed" py="xl" ta="center">
+            {sortedGroups.length === 0 ? (
+              <Text c="dimmed" pt="xl" ta="center">
                 {t("Empty")}
               </Text>
-            )}
+            ) : null}
+
+            <SimpleGrid {...GROUPS_GRID_PROPS} mt="md">
+              {sortedGroups.map((group) => (
+                <GroupCard
+                  fullWidth
+                  group={group}
+                  key={group.id}
+                  onAddPeople={handleAddPeopleToGroup}
+                  onClick={handleCardClick}
+                  onDelete={handleDeleteGroup}
+                  onDuplicate={handleDuplicateGroup}
+                  onEdit={handleEditGroup}
+                />
+              ))}
+              <GroupCard
+                actionIcon={<IconPlus size={20} />}
+                actionLabel={t("CreateNewGroup")}
+                compact={false}
+                fullWidth
+                onActionClick={() => openAddGroupModal()}
+                variant="action"
+              />
+            </SimpleGrid>
           </Stack>
         </Paper>
       </Stack>

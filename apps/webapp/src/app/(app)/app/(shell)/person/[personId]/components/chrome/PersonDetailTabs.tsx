@@ -236,12 +236,11 @@ export function PersonDetailTabs({
             <Text fw={500} size="sm">
               {tTabs("Groups")}
             </Text>
-            <Group align="flex-start" gap="sm" wrap="wrap">
+            <Group align="stretch" gap="sm" wrap="wrap">
               {personGroups.map((group) => (
                 <GroupCard
                   group={{
-                    ...(group as GroupWithCount),
-                    contactCount: 1,
+                    ...group,
                     previewContacts: [currentPersonPreview],
                   }}
                   interactive={true}

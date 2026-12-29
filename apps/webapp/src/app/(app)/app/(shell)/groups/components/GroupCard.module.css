@@ -1,0 +1,36 @@
+/* The tint mixes into the body color, so it stays soft in light and in dark mode. */
+.card {
+  block-size: 100%;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--group-card-color) 20%, var(--mantine-color-body)),
+    color-mix(in srgb, var(--group-card-color) 6%, var(--mantine-color-body))
+  );
+  /* The border is transparent: start the gradient under it, or it repeats as a line there. */
+  background-origin: border-box;
+}
+
+/* Gray text has too little contrast on a tint, so the count is a softer text color. */
+.count {
+  color: color-mix(in srgb, var(--mantine-color-text) 70%, transparent);
+}
+
+/* Avatar colors are translucent. A body color under them keeps the tint out. */
+.avatars :global(.mantine-Avatar-root),
+.avatars :global(.mantine-Avatar-placeholder) {
+  background-color: var(--mantine-color-body);
+}
+
+.action {
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  text-align: center;
+  border: 1px dashed var(--mantine-color-default-border);
+}
+
+@media (hover: hover) {
+  .action:hover:not(:disabled) {
+    background-color: var(--mantine-color-default-hover);
+  }
+}

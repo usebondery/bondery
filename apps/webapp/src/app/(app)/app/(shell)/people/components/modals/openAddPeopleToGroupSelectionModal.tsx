@@ -287,7 +287,7 @@ function AddPeopleToGroupSelectionForm({
           </Text>
         ) : null}
 
-        <Group align="flex-start" gap="md" justify="space-between" w="100%" wrap="wrap">
+        <Group align="stretch" gap="md" justify="space-between" w="100%" wrap="wrap">
           <Box style={{ flex: "0 0 auto", width: modalGroupCardWidth }}>
             <GroupCard
               actionColor="green"
