@@ -12,10 +12,13 @@ import {
   normalizeImportantDateSet,
   resolveConflictChoice,
 } from "../../lib/contacts/merge-helpers.js";
+import { orIfBlank } from "../../lib/platform/blank-text.js";
 import { AVATARS_BUCKET, copyStorageObject } from "../../lib/storage/get-storage.js";
 import type { SyncedWrite } from "../../lib/sync/synced-write.js";
 
 type ConflictResolutions = Partial<Record<MergeConflictField, MergeConflictChoice>>;
+
+const WHITESPACE_RUN_RE = /\s+/gu;
 
 type ImportantDateRow = {
   type: string;
@@ -52,6 +55,14 @@ function resolveMergedImportantDates(
   }
 
   return leftDates;
+}
+
+/** The same address with other letter case or spacing has the same key. */
+function addressKey(row: { addressFormatted: string | null; value: string }): string {
+  return orIfBlank(row.addressFormatted, row.value)
+    .trim()
+    .replace(WHITESPACE_RUN_RE, " ")
+    .toLowerCase();
 }
 
 export async function mergeContactSocials(
@@ -153,6 +164,79 @@ export async function mergeContactGroupMemberships(
     "people_groups",
     rows.map((row) => row.id),
   );
+}
+
+/** Give the surviving contact every tag of the other one. */
+export async function mergeContactTags(
+  sw: SyncedWrite,
+  leftPersonId: string,
+  rightPersonId: string,
+): Promise<void> {
+  const tagRows = await sw.db.peopleTag.findMany({
+    select: { personId: true, tagId: true },
+    where: { personId: { in: [leftPersonId, rightPersonId] }, userId: sw.userId },
+  });
+  const leftTagIds = new Set(
+    tagRows.filter((row) => row.personId === leftPersonId).map((row) => row.tagId),
+  );
+  const rows = tagRows
+    .filter((row) => row.personId === rightPersonId && !leftTagIds.has(row.tagId))
+    .map((row) => ({
+      id: generateId(),
+      personId: leftPersonId,
+      tagId: row.tagId,
+      userId: sw.userId,
+    }));
+
+  if (rows.length === 0) {
+    return;
+  }
+
+  await sw.db.peopleTag.createMany({ data: rows, skipDuplicates: true });
+  sw.touch(
+    "people_tags",
+    rows.map((row) => row.id),
+  );
+}
+
+/**
+ * Move the other contact's addresses behind those of the surviving one. An address that the
+ * surviving contact already has stays behind and goes with the deleted contact.
+ *
+ * The rows move and are not copied: Prisma cannot read `gisPoint`, so a copy would lose the map
+ * point. The result can have more than `CONTACT_LIMITS.maxAddresses` entries. That limit is for
+ * input, and a merge must not drop an address without telling the user.
+ */
+export async function mergeContactAddresses(
+  sw: SyncedWrite,
+  leftPersonId: string,
+  rightPersonId: string,
+): Promise<void> {
+  const addresses = await sw.db.peopleAddress.findMany({
+    orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    select: { addressFormatted: true, id: true, personId: true, sortOrder: true, value: true },
+    where: { personId: { in: [leftPersonId, rightPersonId] }, userId: sw.userId },
+  });
+  const leftAddresses = addresses.filter((row) => row.personId === leftPersonId);
+  const seen = new Set(leftAddresses.map(addressKey));
+  let sortOrder = (leftAddresses.at(-1)?.sortOrder ?? -1) + 1;
+  const movedIds: string[] = [];
+
+  for (const address of addresses) {
+    const key = addressKey(address);
+    if (address.personId !== rightPersonId || seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    await sw.db.peopleAddress.updateMany({
+      data: { personId: leftPersonId, sortOrder },
+      where: { id: address.id, userId: sw.userId },
+    });
+    movedIds.push(address.id);
+    sortOrder += 1;
+  }
+
+  sw.touch("people_addresses", movedIds);
 }
 
 export async function mergeContactInteractionParticipants(
