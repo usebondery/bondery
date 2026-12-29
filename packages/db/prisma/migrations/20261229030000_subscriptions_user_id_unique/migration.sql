@@ -1,5 +1,6 @@
 -- One subscription row for each user. Rows mirror Stripe.
--- Keep active or trialing first, then the latest current_period_end (nulls last),
+-- Keep the row that gives access: active or canceling, then past_due, then the rest.
+-- After that the latest current_period_end (nulls last),
 -- then the latest updated_at.
 
 DELETE FROM "subscriptions"
@@ -11,7 +12,11 @@ WHERE "id" IN (
       ROW_NUMBER() OVER (
         PARTITION BY "user_id"
         ORDER BY
-          CASE WHEN "status" IN ('active', 'trialing') THEN 0 ELSE 1 END,
+          CASE
+            WHEN "status" IN ('active', 'canceling') THEN 0
+            WHEN "status" = 'past_due' THEN 1
+            ELSE 2
+          END,
           "current_period_end" DESC NULLS LAST,
           "updated_at" DESC,
           "id" DESC

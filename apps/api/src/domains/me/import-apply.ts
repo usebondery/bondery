@@ -125,42 +125,20 @@ export async function applyParsedImport(
       await createManyCounted(linkedinRows, (data) =>
         db.peopleLinkedin.createMany({ data, skipDuplicates: true }),
       );
+      // A person can already have a LinkedIn row with another id. The insert then skips it, and the
+      // history the user has now stays: only rows with a stored parent are written.
       const storedLinkedin = await db.peopleLinkedin.findMany({
-        select: { id: true, personId: true },
-        where: { personId: { in: linkedinRows.map((row) => row.personId) }, userId },
+        select: { id: true },
+        where: { id: { in: linkedinRows.flatMap((row) => row.id ?? []) }, userId },
       });
-      const storedLinkedinIdByPersonId = new Map(
-        storedLinkedin.map((row) => [row.personId, row.id]),
+      const storedLinkedinIds = new Set(storedLinkedin.map((row) => row.id));
+      await createManyCounted(
+        workRows.filter((row) => storedLinkedinIds.has(row.peopleLinkedinId)),
+        (data) => db.peopleWorkHistory.createMany({ data, skipDuplicates: true }),
       );
-      const remappedLinkedinIdByPersonId = new Map(
-        linkedinRows.map((row) => [row.personId, row.id]),
-      );
-      const personIdByRemappedLinkedinId = new Map(
-        linkedinRows.flatMap((row) => (row.personId ? [[row.id, row.personId] as const] : [])),
-      );
-      const resolvedWorkRows = workRows.flatMap((row) => {
-        const personId = personIdByRemappedLinkedinId.get(row.peopleLinkedinId);
-        const storedId = personId ? storedLinkedinIdByPersonId.get(personId) : undefined;
-        const remappedId = personId ? remappedLinkedinIdByPersonId.get(personId) : undefined;
-        if (!storedId || storedId !== remappedId) {
-          return [];
-        }
-        return [{ ...row, peopleLinkedinId: storedId }];
-      });
-      const resolvedEducationRows = educationRows.flatMap((row) => {
-        const personId = personIdByRemappedLinkedinId.get(row.peopleLinkedinId);
-        const storedId = personId ? storedLinkedinIdByPersonId.get(personId) : undefined;
-        const remappedId = personId ? remappedLinkedinIdByPersonId.get(personId) : undefined;
-        if (!storedId || storedId !== remappedId) {
-          return [];
-        }
-        return [{ ...row, peopleLinkedinId: storedId }];
-      });
-      await createManyCounted(resolvedWorkRows, (data) =>
-        db.peopleWorkHistory.createMany({ data, skipDuplicates: true }),
-      );
-      await createManyCounted(resolvedEducationRows, (data) =>
-        db.peopleEducationHistory.createMany({ data, skipDuplicates: true }),
+      await createManyCounted(
+        educationRows.filter((row) => storedLinkedinIds.has(row.peopleLinkedinId)),
+        (data) => db.peopleEducationHistory.createMany({ data, skipDuplicates: true }),
       );
 
       const insertedInteractions = await createManyReturning(interactionRows, (data) =>
@@ -329,7 +307,6 @@ export async function applyParsedImport(
 
   const photosResult = await attachImportedPhotos({
     ctx,
-    insertedPeople: written.insertedPeople,
     insertedPersonIds: written.insertedPersonIds,
     photos: parsed.photos,
     photosSkipped: parsed.photosSkipped,
