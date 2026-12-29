@@ -73,7 +73,10 @@ export async function renameTag(ctx: DomainContext, tagId: string, input: { labe
 3. **Do no outside work.** No geocoding, storage, Stripe, email or HTTP. The transaction holds a connection and row locks, and it stops after 15 seconds.
 4. **Throw to undo.** Do not return an error object after a write: a normal return commits.
 5. **Do not catch a database error and continue.** After one failed statement, Postgres refuses every later one. Use `skipDuplicates` or `ON CONFLICT` for an expected duplicate. Map the error outside the transaction.
-6. **Await statements one after another.** They share one connection, so `Promise.all` gains nothing. `Promise.allSettled` hides a failed transaction.
+6. **Do not trust `upsert` with parallel first writes.** Through our client, Prisma sends a `SELECT` and then an `INSERT` (query log, 2026-12-29). Two parallel calls can both insert, and one gets `P2002`. Use `createMany` with `skipDuplicates`, then read or update the row.
+7. **After `skipDuplicates`, read the real id.** A skipped row can exist under another id. A child row that uses your id then fails on its foreign key.
+8. **Use `updateMany` for a row that another command can delete.** `update` throws when the row is gone, and that undoes everything.
+9. **Await statements one after another.** They share one connection, so `Promise.all` gains nothing. `Promise.allSettled` hides a failed transaction.
 
 ## Isolation: lock before you decide
 

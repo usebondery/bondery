@@ -39,18 +39,12 @@ We tested points 4 and 6 before we chose them, 20 rounds each. With the lock, no
 
 Remove a line when its command follows the rule.
 
-| Area                    | Commands                                                                                     |
-| ----------------------- | -------------------------------------------------------------------------------------------- |
-| Contacts                | create, update, important dates, merge                                                       |
-| Contacts, in PR 256     | delete one, delete many                                                                      |
-| Tags and groups         | create, update, delete, add and remove members                                               |
-| LinkedIn                | work and education history, enrich queue, extension upsert                                   |
-| Bondery ZIP import      | the whole import                                                                             |
-| Sync push               | receipt, server faults                                                                       |
-| Account                 | name change (it also writes no sync log)                                                     |
-| Billing                 | subscription with its quota and pending row, webhook event record                            |
-| Missing constraints     | relationships, social handles, one subscription for each user, merge recommendations, enrich queue |
-| Schema and database disagree | `pending_subscriptions`: Prisma expects the key on `email`, the database has it on `stripe_subscription_id` |
+| Area                 | Commands                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| Contacts             | create, update, merge, extension upsert                                             |
+| Contacts, in PR 256  | delete one, delete many                                                             |
+| Sync push            | receipt, server faults                                                              |
+| Missing constraint   | social handles. It waits for PR 225, which gives each handle one spelling            |
 
 ## Alternatives
 

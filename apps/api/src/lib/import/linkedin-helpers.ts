@@ -13,6 +13,7 @@ import logger from "../platform/logger.js";
 import { mapInBatches } from "../platform/map-in-batches.js";
 import { getStorage, LINKEDIN_LOGOS_BUCKET } from "../storage/get-storage.js";
 import { LINKEDIN_LOGO_MAX_EDGE, normalizeImageToJpeg } from "../storage/normalize-image.js";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 import type { SyncedWriteContext } from "../sync/synced-write.js";
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/u;
@@ -104,56 +105,58 @@ export async function upsertLinkedInHistory(
     return;
   }
 
-  const linkedinRow = await db.peopleLinkedin.upsert({
-    create: {
-      bio: linkedinBio ?? null,
-      personId,
-      userId,
-    },
-    update: {
-      ...(linkedinBio ? { bio: linkedinBio } : {}),
-      updatedAt: new Date(),
-    },
-    where: { personId },
+  await runInTransaction(db, async (tx) => {
+    const linkedinRow = await tx.peopleLinkedin.upsert({
+      create: {
+        bio: linkedinBio ?? null,
+        personId,
+        userId,
+      },
+      update: {
+        ...(linkedinBio ? { bio: linkedinBio } : {}),
+        updatedAt: new Date(),
+      },
+      where: { personId },
+    });
+
+    if (hasWork && workHistory) {
+      await tx.peopleWorkHistory.deleteMany({
+        where: { peopleLinkedinId: linkedinRow.id, userId },
+      });
+      await tx.peopleWorkHistory.createMany({
+        data: workHistory.map((entry) => ({
+          companyLinkedinId: entry.companyLinkedinId ?? null,
+          companyName: entry.companyName,
+          description: entry.description ?? null,
+          employmentType: entry.employmentType ?? null,
+          endDate: parseOptionalDate(entry.endDate),
+          location: entry.location ?? null,
+          peopleLinkedinId: linkedinRow.id,
+          startDate: parseOptionalDate(entry.startDate),
+          title: entry.title ?? null,
+          userId,
+        })),
+      });
+    }
+
+    if (hasEducation && educationHistory) {
+      await tx.peopleEducationHistory.deleteMany({
+        where: { peopleLinkedinId: linkedinRow.id, userId },
+      });
+      await tx.peopleEducationHistory.createMany({
+        data: educationHistory.map((entry) => ({
+          degree: entry.degree ?? null,
+          description: entry.description ?? null,
+          endDate: parseOptionalDate(entry.endDate),
+          peopleLinkedinId: linkedinRow.id,
+          schoolLinkedinId: entry.schoolLinkedinId ?? null,
+          schoolName: entry.schoolName,
+          startDate: parseOptionalDate(entry.startDate),
+          userId,
+        })),
+      });
+    }
   });
-
-  if (hasWork && workHistory) {
-    await db.peopleWorkHistory.deleteMany({
-      where: { peopleLinkedinId: linkedinRow.id, userId },
-    });
-    await db.peopleWorkHistory.createMany({
-      data: workHistory.map((entry) => ({
-        companyLinkedinId: entry.companyLinkedinId ?? null,
-        companyName: entry.companyName,
-        description: entry.description ?? null,
-        employmentType: entry.employmentType ?? null,
-        endDate: parseOptionalDate(entry.endDate),
-        location: entry.location ?? null,
-        peopleLinkedinId: linkedinRow.id,
-        startDate: parseOptionalDate(entry.startDate),
-        title: entry.title ?? null,
-        userId,
-      })),
-    });
-  }
-
-  if (hasEducation && educationHistory) {
-    await db.peopleEducationHistory.deleteMany({
-      where: { peopleLinkedinId: linkedinRow.id, userId },
-    });
-    await db.peopleEducationHistory.createMany({
-      data: educationHistory.map((entry) => ({
-        degree: entry.degree ?? null,
-        description: entry.description ?? null,
-        endDate: parseOptionalDate(entry.endDate),
-        peopleLinkedinId: linkedinRow.id,
-        schoolLinkedinId: entry.schoolLinkedinId ?? null,
-        schoolName: entry.schoolName,
-        startDate: parseOptionalDate(entry.startDate),
-        userId,
-      })),
-    });
-  }
 }
 
 /**

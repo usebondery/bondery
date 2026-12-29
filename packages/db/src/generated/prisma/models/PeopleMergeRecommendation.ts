@@ -275,6 +275,7 @@ export type PeopleMergeRecommendationOrderByWithRelationInput = {
 
 export type PeopleMergeRecommendationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_leftPersonId_rightPersonId?: Prisma.PeopleMergeRecommendationUserIdLeftPersonIdRightPersonIdCompoundUniqueInput
   AND?: Prisma.PeopleMergeRecommendationWhereInput | Prisma.PeopleMergeRecommendationWhereInput[]
   OR?: Prisma.PeopleMergeRecommendationWhereInput[]
   NOT?: Prisma.PeopleMergeRecommendationWhereInput | Prisma.PeopleMergeRecommendationWhereInput[]
@@ -290,7 +291,7 @@ export type PeopleMergeRecommendationWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   leftPerson?: Prisma.XOR<Prisma.PeopleScalarRelationFilter, Prisma.PeopleWhereInput>
   rightPerson?: Prisma.XOR<Prisma.PeopleScalarRelationFilter, Prisma.PeopleWhereInput>
-}, "id">
+}, "id" | "userId_leftPersonId_rightPersonId">
 
 export type PeopleMergeRecommendationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -422,6 +423,12 @@ export type PeopleMergeRecommendationListRelationFilter = {
 
 export type PeopleMergeRecommendationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PeopleMergeRecommendationUserIdLeftPersonIdRightPersonIdCompoundUniqueInput = {
+  userId: string
+  leftPersonId: string
+  rightPersonId: string
 }
 
 export type PeopleMergeRecommendationCountOrderByAggregateInput = {

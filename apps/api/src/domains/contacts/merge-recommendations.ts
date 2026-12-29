@@ -15,6 +15,7 @@ import {
   toFullNameKey,
 } from "../../lib/contacts/merge-helpers.js";
 import type { extractAvatarOptions } from "../../lib/data/select-fragments.js";
+import { runInTransaction } from "../../lib/sync/run-in-transaction.js";
 import { hydrateMergeRecommendations } from "../../services/contacts/merge-recommendations.js";
 import { type DomainContext, DomainError } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
@@ -146,6 +147,8 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
 
   const [peopleRows, emailRows, phoneRows, socialRows, existingRows] = await Promise.all([
     db.people.findMany({
+      // A fixed order makes parallel refreshes lock the same rows in the same order.
+      orderBy: { id: "asc" },
       select: { firstName: true, id: true, lastName: true },
       where: { userId },
     }),
@@ -301,46 +304,56 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
     (candidate) => !existingByPair.has(`${candidate.leftPersonId}|${candidate.rightPersonId}`),
   ).length;
 
-  for (const candidate of candidates) {
-    const key = `${candidate.leftPersonId}|${candidate.rightPersonId}`;
-    const existing = existingByPair.get(key);
+  const staleActiveIds = existingRows
+    .filter((row) => !row.isDeclined)
+    .filter((row) => !nextPairKeys.has(`${row.leftPersonId}|${row.rightPersonId}`))
+    .map((row) => row.id);
+  const newCandidates = candidates.filter(
+    (candidate) => !existingByPair.has(`${candidate.leftPersonId}|${candidate.rightPersonId}`),
+  );
 
-    if (existing) {
-      await db.peopleMergeRecommendation.update({
+  await runInTransaction(db, async (tx) => {
+    for (const candidate of candidates) {
+      const existing = existingByPair.get(`${candidate.leftPersonId}|${candidate.rightPersonId}`);
+      if (!existing) {
+        continue;
+      }
+
+      // Score and reasons can change. A decline is a user decision and stays.
+      // The row can be gone by now, because a contact was deleted or another refresh ran.
+      // `updateMany` then changes nothing, where `update` would undo the whole refresh.
+      await tx.peopleMergeRecommendation.updateMany({
         data: {
           algorithmVersion: MERGE_RECOMMENDATION_ALGORITHM_VERSION,
           reasons: candidate.reasons,
           score: candidate.score,
           updatedAt: new Date(),
         },
-        where: { id: existing.id },
+        where: { id: existing.id, userId },
       });
-      continue;
     }
 
-    await db.peopleMergeRecommendation.create({
-      data: {
-        algorithmVersion: MERGE_RECOMMENDATION_ALGORITHM_VERSION,
-        isDeclined: false,
-        leftPersonId: candidate.leftPersonId,
-        reasons: candidate.reasons,
-        rightPersonId: candidate.rightPersonId,
-        score: candidate.score,
-        userId,
-      },
-    });
-  }
+    if (newCandidates.length > 0) {
+      await tx.peopleMergeRecommendation.createMany({
+        data: newCandidates.map((candidate) => ({
+          algorithmVersion: MERGE_RECOMMENDATION_ALGORITHM_VERSION,
+          isDeclined: false,
+          leftPersonId: candidate.leftPersonId,
+          reasons: candidate.reasons,
+          rightPersonId: candidate.rightPersonId,
+          score: candidate.score,
+          userId,
+        })),
+        skipDuplicates: true,
+      });
+    }
 
-  const staleActiveIds = existingRows
-    .filter((row) => !row.isDeclined)
-    .filter((row) => !nextPairKeys.has(`${row.leftPersonId}|${row.rightPersonId}`))
-    .map((row) => row.id);
-
-  if (staleActiveIds.length > 0) {
-    await db.peopleMergeRecommendation.deleteMany({
-      where: { id: { in: staleActiveIds }, userId },
-    });
-  }
+    if (staleActiveIds.length > 0) {
+      await tx.peopleMergeRecommendation.deleteMany({
+        where: { id: { in: staleActiveIds }, isDeclined: false, userId },
+      });
+    }
+  });
 
   return newCandidatesCount;
 }

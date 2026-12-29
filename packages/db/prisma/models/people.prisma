@@ -151,6 +151,7 @@ model PeopleRelationship {
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @updatedAt @map("updated_at")
 
+  @@unique([userId, sourcePersonId, targetPersonId, relationshipType])
   @@index([userId, sourcePersonId])
   @@index([userId, targetPersonId])
   @@map("people_relationships")
@@ -171,5 +172,6 @@ model PeopleMergeRecommendation {
   createdAt        DateTime @default(now()) @map("created_at")
   updatedAt        DateTime @updatedAt @map("updated_at")
 
+  @@unique([userId, leftPersonId, rightPersonId])
   @@map("people_merge_recommendations")
 }

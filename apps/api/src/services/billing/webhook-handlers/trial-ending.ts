@@ -22,7 +22,7 @@ export async function handleTrialWillEnd(
   subscription: Stripe.Subscription,
   log?: FastifyBaseLogger,
 ): Promise<void> {
-  const existing = await getSubscriptionByStripeId(subscription.id);
+  const existing = await getSubscriptionByStripeId(prisma, subscription.id);
   if (existing?.trialEndingEmailSentAt) {
     log?.info(
       { stripeSubscriptionId: subscription.id },
@@ -59,7 +59,7 @@ export async function handleTrialWillEnd(
     if (!("deleted" in customer && customer.deleted)) {
       email = customer.email ?? null;
       if (!userId && email) {
-        userId = await findUserIdByEmail(email);
+        userId = await findUserIdByEmail(prisma, email);
       }
     }
   }
@@ -84,7 +84,7 @@ export async function handleTrialWillEnd(
     log,
   );
 
-  const marked = await markTrialEndingEmailSent(subscription.id);
+  const marked = await markTrialEndingEmailSent(prisma, subscription.id);
   if (marked === 0) {
     // No subscription row to mark, so a redelivery of this event would send the email again.
     log?.warn(
