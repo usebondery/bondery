@@ -27,9 +27,13 @@ describe("findUnsanitizedNotesWriters", () => {
     }
   });
 
-  it("flags a module that builds people rows for another module to write", () => {
-    const text = "const row = { notes: person.notes } satisfies Prisma.PeopleCreateManyInput;";
-    assert.equal(findUnsanitizedNotesWriters([file(text)]).length, 1);
+  it("flags prepared people rows that another file writes", () => {
+    for (const type of ["PeopleCreateManyInput", "PeopleUncheckedUpdateInput"]) {
+      const text = `const row: Prisma.${type} = { notes: person.notes };`;
+      assert.equal(findUnsanitizedNotesWriters([file(text)]).length, 1, type);
+    }
+    const phone = "const row: Prisma.PeoplePhoneCreateManyInput = { notes: phone.notes };";
+    assert.deepEqual(findUnsanitizedNotesWriters([file(phone)]), []);
   });
 
   it("flags raw SQL that sets the notes column", () => {
