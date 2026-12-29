@@ -47,7 +47,6 @@ export function prepareBonderyImport(ctx: DomainContext, parsed: ParsedBonderyEx
   }));
 
   const knownGroupIds = new Set(groupRows.map((row) => row.id));
-  const knownTagIds = new Set(tagRows.map((row) => row.id));
 
   const personRows = peopleToInsert.map((person) => ({
     ...clampContactIdentity({
@@ -230,7 +229,6 @@ export function prepareBonderyImport(ctx: DomainContext, parsed: ParsedBonderyEx
     interactionRows,
     knownGroupIds,
     knownPersonIds,
-    knownTagIds,
     linkedinRows,
     peopleToInsert,
     personRows,

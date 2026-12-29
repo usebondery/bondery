@@ -34,7 +34,6 @@ export async function applyParsedImport(
     interactionRows,
     knownGroupIds,
     knownPersonIds,
-    knownTagIds,
     linkedinRows,
     peopleToInsert,
     personRows,
@@ -57,6 +56,18 @@ export async function applyParsedImport(
       const insertedTags = await createManyReturning(tagRows, (data) =>
         db.tag.createManyAndReturn({ data, skipDuplicates: true }),
       );
+      const storedTags = await db.tag.findMany({
+        select: { id: true, label: true },
+        where: { userId },
+      });
+      const tagIdByLowerLabel = new Map(storedTags.map((row) => [row.label.toLowerCase(), row.id]));
+      const realTagIds = new Map<string, string>();
+      for (const tag of parsed.tags) {
+        const realId = tagIdByLowerLabel.get(tag.label.toLowerCase());
+        if (realId) {
+          realTagIds.set(tag.id, realId);
+        }
+      }
       sw.touch(
         "groups",
         insertedGroups.map((row) => row.id),
@@ -114,10 +125,41 @@ export async function applyParsedImport(
       await createManyCounted(linkedinRows, (data) =>
         db.peopleLinkedin.createMany({ data, skipDuplicates: true }),
       );
-      await createManyCounted(workRows, (data) =>
+      const storedLinkedin = await db.peopleLinkedin.findMany({
+        select: { id: true, personId: true },
+        where: { personId: { in: linkedinRows.map((row) => row.personId) }, userId },
+      });
+      const storedLinkedinIdByPersonId = new Map(
+        storedLinkedin.map((row) => [row.personId, row.id]),
+      );
+      const remappedLinkedinIdByPersonId = new Map(
+        linkedinRows.map((row) => [row.personId, row.id]),
+      );
+      const personIdByRemappedLinkedinId = new Map(
+        linkedinRows.flatMap((row) => (row.personId ? [[row.id, row.personId] as const] : [])),
+      );
+      const resolvedWorkRows = workRows.flatMap((row) => {
+        const personId = personIdByRemappedLinkedinId.get(row.peopleLinkedinId);
+        const storedId = personId ? storedLinkedinIdByPersonId.get(personId) : undefined;
+        const remappedId = personId ? remappedLinkedinIdByPersonId.get(personId) : undefined;
+        if (!storedId || storedId !== remappedId) {
+          return [];
+        }
+        return [{ ...row, peopleLinkedinId: storedId }];
+      });
+      const resolvedEducationRows = educationRows.flatMap((row) => {
+        const personId = personIdByRemappedLinkedinId.get(row.peopleLinkedinId);
+        const storedId = personId ? storedLinkedinIdByPersonId.get(personId) : undefined;
+        const remappedId = personId ? remappedLinkedinIdByPersonId.get(personId) : undefined;
+        if (!storedId || storedId !== remappedId) {
+          return [];
+        }
+        return [{ ...row, peopleLinkedinId: storedId }];
+      });
+      await createManyCounted(resolvedWorkRows, (data) =>
         db.peopleWorkHistory.createMany({ data, skipDuplicates: true }),
       );
-      await createManyCounted(educationRows, (data) =>
+      await createManyCounted(resolvedEducationRows, (data) =>
         db.peopleEducationHistory.createMany({ data, skipDuplicates: true }),
       );
 
@@ -222,8 +264,8 @@ export async function applyParsedImport(
       let skippedTagMemberships = 0;
       for (const membership of parsed.tagMemberships) {
         const personId = remapPersonId(membership.personId);
-        const tagId = remapImportId({ sourceId: membership.tagId, table: "tags", userId });
-        if (!knownPersonIds.has(personId) || !knownTagIds.has(tagId)) {
+        const tagId = realTagIds.get(membership.tagId);
+        if (!knownPersonIds.has(personId) || !tagId) {
           skippedTagMemberships += 1;
           continue;
         }

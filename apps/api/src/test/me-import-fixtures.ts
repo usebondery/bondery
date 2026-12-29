@@ -240,11 +240,14 @@ export function createImportDb(seed: { people?: Record<string, unknown>[] } = {}
       onWrite,
     ),
     peopleImportantDate: createWriter(importantDates, byId, onWrite),
-    peopleLinkedin: createWriter(
-      linkedin,
-      (row) => [String(row["id"]), `person:${String(row["personId"])}`],
-      onWrite,
-    ),
+    peopleLinkedin: {
+      ...createWriter(
+        linkedin,
+        (row) => [String(row["id"]), `person:${String(row["personId"])}`],
+        onWrite,
+      ),
+      findMany: async () => linkedin,
+    },
     peoplePhone: createWriter(phones, byId, onWrite),
     peopleRelationship: createWriter(relationships, byId, onWrite),
     peopleSocial: createWriter(socials, byId, onWrite),
@@ -276,7 +279,10 @@ export function createImportDb(seed: { people?: Record<string, unknown>[] } = {}
         return { count: data.length };
       },
     },
-    tag: createWriter(tags, byId, onWrite),
+    tag: {
+      ...createWriter(tags, byId, onWrite),
+      findMany: async () => tags,
+    },
     tagMemberships,
     tags,
     userSettings: {
