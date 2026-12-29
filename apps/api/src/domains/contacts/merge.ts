@@ -4,6 +4,7 @@ import type {
   MergeConflictField,
   MergeContactsResponse,
 } from "@bondery/schemas";
+import { discardContactAvatarFiles } from "../../lib/contacts/avatar-storage.js";
 import { loadEnrichedContact } from "../../lib/contacts/enrichment.js";
 import {
   areValuesEquivalent,
@@ -26,7 +27,8 @@ import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 import { mergeContactEmails, mergeContactPhones } from "./merge-channels.js";
 import { scheduleMergeRecommendationsRefresh } from "./merge-recommendations.js";
 import {
-  mergeContactAvatar,
+  copyMergedAvatarFile,
+  mergeContactAvatarFlag,
   mergeContactGroupMemberships,
   mergeContactImportantDates,
   mergeContactInteractionParticipants,
@@ -142,6 +144,17 @@ export async function mergeContacts(
   scalarUpdates.updatedAt = new Date();
 
   try {
+    await copyMergedAvatarFile({
+      conflictResolutions,
+      leftPersonId,
+      rightPersonId,
+      userId: user.id,
+    });
+  } catch (error) {
+    throw internal("contact_merge_failed", error);
+  }
+
+  try {
     const updated = await db.people.updateMany({
       data: scalarUpdates,
       where: { id: leftPersonId, userId: user.id },
@@ -183,12 +196,11 @@ export async function mergeContacts(
   await mergeContactImportantDates(db, user.id, leftPersonId, rightPersonId, conflictResolutions);
   await mergeContactRelationships(db, user.id, leftPersonId, rightPersonId);
 
-  await mergeContactAvatar(db, {
+  await mergeContactAvatarFlag(db, {
     conflictResolutions,
     leftHasAvatar: leftPerson.hasAvatar,
     leftPersonId,
     rightHasAvatar: rightPerson.hasAvatar,
-    rightPersonId,
     userId: user.id,
   });
 
@@ -222,6 +234,7 @@ export async function mergeContacts(
     log?.error({ err: error }, "Failed to persist sync changes after contact merge");
   }
 
+  await discardContactAvatarFiles(user.id, [rightPersonId], log);
   scheduleMergeRecommendationsRefresh(ctx);
 
   return { data: response, serverSequence, txid };

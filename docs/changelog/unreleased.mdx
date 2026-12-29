@@ -33,6 +33,13 @@ last_updated: 2026-12-28
 - Self-hosting: the API, the web app and the website stop with exit code 1 when their startup fails, for example because a setting is missing or the port is in use. Before, the web app and the website kept running and answered every request with an error, and the API could hang. Docker now shows such a container as `Restarting`. Read the reason with `docker compose logs`.
 - Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
 
+### 🐛 Fixed
+
+- Contacts: deleting a contact works when file storage is down, and phones get the delete. Before, the contact was gone, but the user saw an error and the mobile app kept showing the contact.
+- Contacts: a merge that cannot copy the chosen photo changes nothing. Before, it could leave two half-merged contacts. A failed photo upload keeps the old photo.
+- Account: deleting an account works when file storage is down.
+- Self-hosting: a nightly job removes stored photos and company logos that no contact uses, including files that earlier failed deletes left behind. If you restore a backup, restore the database and the storage from the same time before you start the API.
+
 ### 🤖 CI
 
 - Contributors: nothing of a production release goes live before its approval. Before, Dokploy deployed changes to storage, database and proxy settings as soon as the `release` branch moved, and a retry of one component skipped the approval. A release that is not approved also stays a draft on GitHub. See `/docs/contributing/dokploy`.

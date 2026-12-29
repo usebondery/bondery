@@ -3,7 +3,7 @@ import { prisma } from "@bondery/db";
 import type { DeviceCardPhoto } from "@bondery/vcard";
 import { DomainError } from "../../domains/_shared/context.js";
 import {
-  deleteContactAvatarFile,
+  deleteContactAvatarAndClearFlag,
   getContactAvatarStoragePath,
   setContactHasAvatarSynced,
   storeNormalizedAvatarFile,
@@ -124,8 +124,8 @@ async function storeDevicePhoto(
 }
 
 /**
- * Clears the avatar the way a web delete does: removes the file, then sets `has_avatar` false in
- * a `withSyncedWrite`. Does nothing when the person has no avatar, so a device that repeats a
+ * Clears the avatar the way a web delete does: sets `has_avatar` false in a `withSyncedWrite`,
+ * then removes the file. Does nothing when the person has no avatar, so a device that repeats a
  * photo-less card adds no change to the sync log. Same transaction rule as `storeDevicePhoto`.
  *
  * @throws DomainError `contact_not_found` when the person is not the user's.
@@ -139,10 +139,7 @@ async function removeDevicePhoto(
   if (!hasAvatar) {
     return;
   }
-  await deleteContactAvatarFile(userId, personId);
-  await withSyncedWrite(syncContext(userId, options), (sw) =>
-    setContactHasAvatarSynced(sw, personId, false),
-  );
+  await deleteContactAvatarAndClearFlag(syncContext(userId, options), personId);
 }
 
 /**

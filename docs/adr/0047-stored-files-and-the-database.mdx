@@ -1,0 +1,40 @@
+---
+title: "ADR 0047: Stored files follow the database"
+hidden: true
+last_updated: 2026-12-28
+---
+
+# ADR 0047: Stored files follow the database
+
+**Status:** Accepted
+**Date:** 2026-12-28
+
+## Context
+
+Contact photos and company logos are in object storage. The rows that use them are in Postgres. The two cannot commit together.
+
+Each flow had its own order. To delete a contact, the API deleted the rows, then the photo, then wrote the sync log. When storage was down, the contact was gone, the user got an error, and phones never heard about the delete. A merge deleted a photo in the middle, so a storage failure left two half-merged contacts. To replace a photo, the API deleted the old file first, so a failed upload lost both. An account could not be deleted at all.
+
+Failed deletes also left photos of deleted contacts in a bucket that anyone with the link can read.
+
+## Decision
+
+1. **Postgres decides.** A file without a row is waste. A row without its file is a fault.
+2. **Write a file before the commit that uses it. Delete a file after the commit that drops its last use.** A crash between the two steps leaves waste, never a fault.
+3. **A failed file delete does not fail the request.** `discardStorageObjects` logs it and returns. A failed file write still fails the request, before any row changes.
+4. **Contact deletes are one transaction:** the rows, the orphaned interactions and the sync log entry (`deletePeople`).
+5. **A nightly job removes unused files** (`orphaned-file-sweep`, 04:20 UTC). It reads each bucket page by page and deletes `{userId}/{id}.jpg` files that no row uses and that are more than 6 hours old. It leaves other file names alone.
+6. **The sweep deletes nothing when the database knows no owner in the bucket.** That is the sign of an empty or wrong database, where every photo would look unused.
+7. **A storage request has a time limit:** 5 seconds to connect and 30 seconds without data. The SDK sets none.
+
+## Alternatives
+
+- **A queue that retries each delete.** A photo keeps its name when it is replaced, so a late retry can delete the new photo. A queue also misses files from a crash, from a failed upload, and from before this change.
+- **A new name for each upload.** It makes late deletes safe, but clients and exports build the URL from the contact id. It needs a new column, a sync change and an app update. Do this if photos must become private or be cached forever.
+- **Keep the error for the user.** The user cannot repair storage, and the contact is already gone.
+
+## Consequences
+
+- A photo that could not be deleted stays readable by its link for up to about 30 hours.
+- An installation whose only user deletes the account while storage is down keeps those files, because of rule 6. The API logs an error each night.
+- A database restored from an old backup makes newer photos unused. Restore storage and the database from the same time, and start the API after both are back.

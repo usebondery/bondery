@@ -112,6 +112,7 @@ Rules:
 - Scope every operation by the authenticated user where applicable (`bondery-security`)
 - Validate external data before opening the transaction
 - Perform external side effects after commit, with retry/idempotency where needed
+- Stored files: write the file before the commit that uses it, delete it after the commit that drops its last use (`docs/adr/0047-stored-files-and-the-database.mdx`)
 - Prefer one batch operation over many per-row writes
 
 ## Pagination

@@ -1,94 +1,130 @@
-import { deleteContactAvatarFiles } from "../../lib/contacts/avatar-storage.js";
+import { discardContactAvatarFiles } from "../../lib/contacts/avatar-storage.js";
 import {
   collectLinkedInLogoIds,
-  removeOrphanedLinkedInLogos,
+  discardLinkedInLogoFiles,
+  findUnreferencedLinkedInLogoIds,
 } from "../../lib/contacts/delete-cleanup.js";
-import { deleteOrphanedInteractionsForDeletedContacts } from "../../lib/contacts/delete-orphaned-interactions.js";
+import {
+  type DeleteOrphanedInteractionsOptions,
+  deleteOrphanedInteractionsForDeletedContacts,
+} from "../../lib/contacts/delete-orphaned-interactions.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
-import { buildPeopleDeleteChange } from "../../lib/sync/build-changes.js";
-import { persistSyncChanges } from "../../lib/sync/persist-changes.js";
+import {
+  type SyncedWrite,
+  type SyncedWriteResult,
+  withSyncedWriteResult,
+} from "../../lib/sync/synced-write.js";
 import { awaitOrRunAfterCommit } from "../_shared/after-commit.js";
-import { type DomainContext, syncEmitMetaFromContext } from "../_shared/context.js";
-import { domainDb } from "../_shared/domain-db.js";
+import type { DomainContext } from "../_shared/context.js";
 import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
-export async function deleteContacts(
+/** A bulk delete reads every interaction of the user, so it can outlast the 15 s default. */
+const DELETE_TRANSACTION_TIMEOUT_MS = 60_000;
+
+interface DeletedPeople {
+  deletedIds: string[];
+  serverSequence: number;
+  txid: string;
+}
+
+const NOTHING_DELETED: DeletedPeople = { deletedIds: [], serverSequence: 0, txid: "" };
+
+interface DeletedRows {
+  deletedIds: string[];
+  txid: string;
+  /** LinkedIn logo ids that no remaining contact of the user references. */
+  unusedLogoIds: string[];
+}
+
+async function deletePeopleRows(
+  sw: SyncedWrite,
+  personIds: readonly string[],
+  options: DeleteOrphanedInteractionsOptions | undefined,
+): Promise<DeletedRows> {
+  // The row lock makes a parallel delete of the same person wait, so only one of them counts it.
+  const rows = await sw.db.$queryRaw<{ id: string }[]>`
+    SELECT id::text AS id
+    FROM people
+    WHERE id = ANY(${personIds}::uuid[]) AND user_id = ${sw.userId}::uuid AND myself IS NOT TRUE
+    ORDER BY id
+    FOR UPDATE
+  `;
+  const deletedIds = rows.map((row) => row.id);
+  if (deletedIds.length === 0) {
+    return { deletedIds, txid: "", unusedLogoIds: [] };
+  }
+
+  await deleteOrphanedInteractionsForDeletedContacts(sw.db, sw.userId, deletedIds, options);
+  const logoIds = await collectLinkedInLogoIds(sw.db, sw.userId, deletedIds);
+  await sw.db.people.deleteMany({ where: { id: { in: deletedIds }, userId: sw.userId } });
+  sw.remove("people", deletedIds);
+
+  return {
+    deletedIds,
+    txid: await captureCurrentSyncTxid(sw.db),
+    unusedLogoIds: await findUnreferencedLinkedInLogoIds(sw.db, sw.userId, logoIds),
+  };
+}
+
+/**
+ * Delete people, their orphaned interactions and the sync log entry in one transaction, then
+ * delete their files.
+ *
+ * Phones learn about the delete only from the sync log, so the two must commit together. Files
+ * cannot roll back, so they go after the commit, and a storage failure does not fail the delete:
+ * the nightly file sweep removes what is left. Inside a caller's transaction the files wait for
+ * that commit.
+ *
+ * The user's own card is never deleted.
+ */
+async function deletePeople(
+  ctx: DomainContext,
+  personIds: readonly string[],
+  options?: DeleteOrphanedInteractionsOptions,
+): Promise<DeletedPeople> {
+  const userId = ctx.user.id;
+  const uniqueIds = [...new Set(personIds)];
+  if (uniqueIds.length === 0) {
+    return NOTHING_DELETED;
+  }
+
+  let result: SyncedWriteResult<DeletedRows>;
+  try {
+    result = await withSyncedWriteResult(ctx, (sw) => deletePeopleRows(sw, uniqueIds, options), {
+      timeoutMs: DELETE_TRANSACTION_TIMEOUT_MS,
+    });
+  } catch (error) {
+    throw internal("contact_failed", error);
+  }
+
+  const { deletedIds, txid, unusedLogoIds } = result.value;
+  if (deletedIds.length === 0) {
+    return NOTHING_DELETED;
+  }
+
+  await awaitOrRunAfterCommit(
+    ctx,
+    async () => {
+      await Promise.all([
+        discardContactAvatarFiles(userId, deletedIds, ctx.log),
+        discardLinkedInLogoFiles(userId, unusedLogoIds, ctx.log),
+      ]);
+    },
+    "Failed to delete the files of deleted contacts",
+  );
+
+  return { deletedIds, serverSequence: result.serverSequence ?? 0, txid };
+}
+
+async function deleteContacts(
   ctx: DomainContext,
   personIds: string[],
 ): Promise<{ data: { deletedCount: number }; txid: string; serverSequence: number }> {
-  const { user, log } = ctx;
-  const db = domainDb(ctx);
-
-  if (personIds.length === 0) {
-    return { data: { deletedCount: 0 }, serverSequence: 0, txid: "" };
-  }
-
-  const uniqueIds = [...new Set(personIds)];
-  const candidates = await db.people.findMany({
-    select: { id: true },
-    where: { id: { in: uniqueIds }, myself: false, userId: user.id },
+  const { deletedIds, serverSequence, txid } = await deletePeople(ctx, personIds, {
+    includeParticipantlessInteractions: true,
   });
-  const candidateIds = candidates.map((row) => row.id);
-
-  if (candidateIds.length === 0) {
-    return { data: { deletedCount: 0 }, serverSequence: 0, txid: "" };
-  }
-
-  try {
-    await deleteOrphanedInteractionsForDeletedContacts(db, user.id, candidateIds, {
-      includeParticipantlessInteractions: true,
-    });
-  } catch (cleanupError) {
-    const message =
-      cleanupError instanceof Error
-        ? cleanupError.message
-        : "Failed to clean up interactions for deleted contacts";
-    throw internal("contact_failed", message);
-  }
-
-  const candidateLogoIds = await collectLinkedInLogoIds(db, user.id, candidateIds);
-
-  let deletedCount: number;
-  try {
-    const deleted = await db.people.deleteMany({
-      where: { id: { in: candidateIds }, myself: false, userId: user.id },
-    });
-    deletedCount = deleted.count;
-  } catch (error) {
-    throw internal("contact_failed", error instanceof Error ? error.message : "contact_failed");
-  }
-
-  let deletedIds = candidateIds;
-  if (deletedCount !== candidateIds.length) {
-    const remaining = await db.people.findMany({
-      select: { id: true },
-      where: { id: { in: candidateIds }, userId: user.id },
-    });
-    const remainingIds = new Set(remaining.map((row) => row.id));
-    deletedIds = candidateIds.filter((id) => !remainingIds.has(id));
-  }
-
-  if (deletedIds.length === 0) {
-    return { data: { deletedCount: 0 }, serverSequence: 0, txid: "" };
-  }
-
-  // Files cannot roll back, so inside a caller's transaction they go only after its commit.
-  await awaitOrRunAfterCommit(
-    ctx,
-    () => deleteContactAvatarFiles(user.id, deletedIds),
-    "[deleteContacts] Failed to delete avatar files after the commit",
-  );
-
-  try {
-    await removeOrphanedLinkedInLogos(db, user.id, candidateLogoIds);
-  } catch (logoCleanupError) {
-    log?.warn({ logoCleanupError }, "[deleteContacts] Failed to clean up orphaned LinkedIn logos");
-  }
-
-  const changes = deletedIds.map((id) => buildPeopleDeleteChange(id));
-  const txid = await captureCurrentSyncTxid(domainDb(ctx));
-  const serverSequence =
-    (await persistSyncChanges(user.id, changes, syncEmitMetaFromContext(ctx), domainDb(ctx))) ?? 0;
-
-  return { data: { deletedCount }, serverSequence, txid };
+  return { data: { deletedCount: deletedIds.length }, serverSequence, txid };
 }
+
+export type { DeletedPeople };
+export { deleteContacts, deletePeople };
