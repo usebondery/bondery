@@ -25,12 +25,14 @@ import { mergeContactEmails, mergeContactPhones } from "./merge-channels.js";
 import { scheduleMergeRecommendationsRefresh } from "./merge-recommendations.js";
 import {
   copyMergedAvatarFile,
+  mergeContactAddresses,
   mergeContactAvatarFlag,
   mergeContactGroupMemberships,
   mergeContactImportantDates,
   mergeContactInteractionParticipants,
   mergeContactRelationships,
   mergeContactSocials,
+  mergeContactTags,
 } from "./merge-related-data.js";
 
 interface MergeContactsInput {
@@ -148,6 +150,8 @@ async function writeMerge(
       },
     );
     await mergeContactGroupMemberships(sw, leftPersonId, rightPersonId);
+    await mergeContactTags(sw, leftPersonId, rightPersonId);
+    await mergeContactAddresses(sw, leftPersonId, rightPersonId);
     await mergeContactInteractionParticipants(sw, leftPersonId, rightPersonId);
     await mergeContactImportantDates(sw, leftPersonId, rightPersonId, conflictResolutions);
     await mergeContactRelationships(sw, leftPersonId, rightPersonId);
