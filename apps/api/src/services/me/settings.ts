@@ -59,7 +59,7 @@ export async function ensureDefaultSettings(ctx: DomainContext) {
   const { user } = ctx;
   const create = {
     aiMessagesMonthResetAt: firstAiUsagePeriodEnd(),
-    colorScheme: "auto",
+    colorScheme: "auto" as const,
     dateFormat: "locale",
     language: DEFAULT_LOCALE as SupportedLocale,
     nextReminderAtUtc: new Date(),
