@@ -97,6 +97,8 @@ export function ChatThreadView({
           overflow: "hidden",
         }}
       >
+        {/* The hero is the desktop title. A phone has the page title in the top bar. */}
+        <Box hiddenFrom="sm">{header}</Box>
         <Stack
           align="stretch"
           gap="lg"
@@ -109,7 +111,9 @@ export function ChatThreadView({
             <Title order={2} ta="center">
               {heroPrompt}
             </Title>
-            <HelpButton doc="concepts.chat" label={helpLabel} />
+            <Box visibleFrom="sm">
+              <HelpButton doc="concepts.chat" label={helpLabel} />
+            </Box>
           </Group>
           {composer}
           {!quotaExceeded ? (
@@ -139,7 +143,7 @@ export function ChatThreadView({
 
   return (
     <>
-      <Box pb="md" pt="xl" px={{ base: 0, sm: "xl" }}>
+      <Box pb="md" pt={{ base: "md", sm: "xl" }} px={{ base: 0, sm: "xl" }}>
         <Stack gap="xl">
           {header}
           <Box style={{ margin: "0 auto", maxWidth: 800, width: "100%" }}>

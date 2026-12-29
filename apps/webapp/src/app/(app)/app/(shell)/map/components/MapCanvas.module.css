@@ -1,4 +1,6 @@
 .canvas {
+  --map-height: 35rem;
+
   position: relative;
 }
 
@@ -8,11 +10,16 @@
 }
 
 /*
-  On a phone the map spans the screen edge to edge. The margin undoes the shell scroller inset.
+  On a phone the map spans the screen edge to edge, from the top bar down. The margins undo the shell
+  scroller inset. The height leaves 6.5rem of the page below the map, because a swipe on the map
+  moves the map and not the page.
   Literal breakpoint: see `PageHeader.module.css`.
 */
 @media (max-width: 47.99em) {
   .canvas {
+    --map-height: max(16rem, calc(100dvh - 3.5rem - env(safe-area-inset-top, 0px) - 6.5rem));
+
+    margin-block-start: calc(-1 * var(--mantine-spacing-md));
     margin-inline: calc(-1 * var(--mantine-spacing-md));
   }
 

@@ -173,7 +173,12 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
   // Empty state
   if (contacts.length === 0) {
     return (
-      <Stack gap="xl" px={{ base: 0, sm: "md" }} py="md">
+      <Stack
+        gap="xl"
+        pb={{ base: "5.5rem", sm: "md" }}
+        pt={{ base: 0, sm: "md" }}
+        px={{ base: 0, sm: "md" }}
+      >
         <PageHeader
           controls={windowPicker}
           helpDoc="concepts.reminders"
@@ -196,7 +201,12 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
   }
 
   return (
-    <Stack gap="xl" px={{ base: 0, sm: "md" }} py="md">
+    <Stack
+      gap="xl"
+      pb={{ base: "5.5rem", sm: "md" }}
+      pt={{ base: 0, sm: "md" }}
+      px={{ base: 0, sm: "md" }}
+    >
       <PageHeader
         controls={windowPicker}
         helpDoc="concepts.reminders"

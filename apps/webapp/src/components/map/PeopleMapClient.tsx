@@ -51,7 +51,7 @@ interface PeopleMapClientProps {
   /** On a phone, drop the border, radius and shadow for a map that spans the screen. */
   flushOnPhone?: boolean;
   focus?: PeopleMapFocus | null;
-  height?: number;
+  height?: number | string;
   hideZoomControls?: boolean;
   /** Force the map skeleton (in addition to waiting for MapLibre ready). */
   loading?: boolean;

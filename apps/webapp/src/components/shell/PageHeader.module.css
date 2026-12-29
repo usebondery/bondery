@@ -1,16 +1,35 @@
 .title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
   min-inline-size: 0;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
   font-size: 1.75rem;
   line-height: 1.3;
 }
 
 /*
-  Phone: a smaller title keeps the page content near the top. Controls span the full width. Use a
-  literal breakpoint because custom properties are not valid in @media queries.
+  Phone: the title row is in the shell top bar, see `PhoneTitleBar`. Use a literal breakpoint
+  because custom properties are not valid in @media queries.
 */
 @media (max-width: 47.99em) {
+  /* Out of the flow, so the page has no empty row and no gap in its place. */
+  .header:not([data-controls]) {
+    position: absolute;
+  }
+
   .title {
-    font-size: 1.5rem;
+    -webkit-line-clamp: 1;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .srOnlyOnPhone {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    white-space: nowrap;
+    clip-path: inset(50%);
   }
 
   .controls > * {

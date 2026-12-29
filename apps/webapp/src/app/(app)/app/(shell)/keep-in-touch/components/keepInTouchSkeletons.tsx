@@ -31,7 +31,7 @@ function KeepInTouchCardSkeleton({ opacity = 1 }: { opacity?: number }) {
  */
 export function KeepInTouchPageSkeleton() {
   return (
-    <Box px={{ base: 0, sm: "md" }} py="md">
+    <Box pb={{ base: "5.5rem", sm: "md" }} pt={{ base: 0, sm: "md" }} px={{ base: 0, sm: "md" }}>
       {/* Header: date window picker (~160px secondary, no primary action) */}
       <PageHeaderSkeleton controlsWidth={160} />
 

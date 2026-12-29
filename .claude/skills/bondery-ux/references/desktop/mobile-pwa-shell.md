@@ -10,9 +10,9 @@ Page content below `sm` (floating page actions, sheets, toolbars) is in [phone-l
 
 ## Default (do not hybridize)
 
-**Thin `AppShellHeader`: logotype on the left, menu button on the right, overlay from the right.** Page title stays in in-page `PageHeader`. No bottom tabs, no nav FAB, no marketing `Drawer`.
+**Thin `AppShellHeader`: page title on the left, menu button on the right, overlay from the right.** Home shows the logotype in place of the title. No bottom tabs, no nav FAB, no marketing `Drawer`.
 
-The header exists because it is the only slot that stays reachable after scroll, does not sit next to `PageHeader` back, and does not cover Chat’s mobile session list.
+The header exists because it is the only slot that stays reachable after scroll and does not cover Chat’s mobile session list.
 
 ---
 
@@ -27,13 +27,13 @@ The header exists because it is the only slot that stays reachable after scroll,
 4. **Open the existing navbar — do not add a second drawer.** Toggle Mantine `navbar.collapsed.mobile`. Overlay dims the main region; the header stays visible so the same control can close.
 
 5. **Header content is chrome, not a page toolbar.** `justify="space-between"`:
-   - Left: compact logotype (home link), flex-centered in the header row — standalone PWA has no browser chrome to name the app
+   - Left: the page title from `PageHeader` (rule 6). Home, and a page with no title, shows the compact logotype (home link)
    - Right: menu `ActionIconButton` `size="xl"` `variant="default"` (same family as `PageHeader` back) — `IconMenu2` closed, `IconX` open
-   - No page title, no Import/Add/session actions, no search field (search is the floating button of rule 15)
+   - No Import/Add/session actions, no search field (search is the floating button of rule 15)
 
-6. **Page title stays in `PageHeader`.** Do not move or duplicate `Title order={1}` into the sticky header. `PageHeader` remains in-flow and may scroll away.
+6. **`PageHeader` owns the title and pins it on the header row.** `PhoneTitleBar` is `position: fixed` below `sm`, so there is one `Title order={1}`, the server renders it in place, and loading skeletons fill the same row. Do not pass titles to the shell through context or a portal: the first paint would have none. The marker `data-phone-title` hides the logotype in CSS. The logotype is in the navigation overlay on these pages.
 
-7. **Never stack menu and back in the same row.** App-level: menu in `AppShellHeader`. Page-level: back in `PageHeader` on person/group (and other detail) routes. Do not hide the menu on detail — jumping to Chat/Settings from a person is a real job in standalone PWA. Do not replace menu with back.
+7. **Back is at the start of the row and the menu is at the end.** Back is part of `PhoneTitleBar` on person, group and other detail routes. Do not hide the menu on detail — jumping to Chat/Settings from a person is a real job in standalone PWA. Do not replace menu with back.
 
 8. **Mobile overlay is always Browse IA — never Chat mode.** Desktop sidebar Chat mode (`SegmentedControl` + `SidebarChatPanel`) is a density feature. On `< sm`, Chat sessions already render in `chat/layout.tsx` (`hiddenFrom="sm"`, max 40% height). If the overlay also showed `SidebarChatPanel`, the user would open “menu” and see sessions twice, with People/Home gone.
    - Hide Browse/Chat `SegmentedControl` in the overlay
@@ -63,12 +63,12 @@ The header exists because it is the only slot that stays reachable after scroll,
 AppShellWrapper
   AppShell
     AppShellHeader          ← NEW, < sm only, sticky, safe-area top
-      [Logotype → home] ………… [Menu button]
+      [PhoneTitleBar, or logotype on Home] ………… [Menu button]
     AppShellNavbar          ← desktop = left rail; mobile = right overlay, expanded Browse IA
     AppShellMain
       AppShellMainScrollArea  ← sole page scroller (`type="auto"`), thumb on the edge
         content p="md"        ← former AppShell padding, grows with the page
-          PageHeader / page   ← unchanged (back, icon, title, actions)
+          PageHeader / page   ← below sm its first row is pinned on AppShellHeader
       ShellMainFooterHost     ← session chat composer; not inside the scroller
 ```
 
@@ -78,15 +78,15 @@ Resize handle stays `visibleFrom="sm"`.
 
 ## Interaction
 
-| Event                               | Result                                           |
-| ----------------------------------- | ------------------------------------------------ |
-| Tap menu                            | Toggle navbar overlay                            |
-| Tap overlay / Escape / route change | Close                                            |
-| Tap nav item / user card / logo     | Navigate and close                               |
-| Tap the floating search button      | Open the command palette                         |
-| Tap Search in overlay               | Close overlay, open existing command palette     |
-| After scroll on a long list         | Header (menu) still on screen                    |
-| Person/group detail                 | Menu still in header; back still in `PageHeader` |
+| Event                               | Result                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------- |
+| Tap menu                            | Toggle navbar overlay                                                              |
+| Tap overlay / Escape / route change | Close                                                                              |
+| Tap nav item / user card / logo     | Navigate and close                                                                 |
+| Tap the floating search button      | Open the command palette                                                           |
+| Tap Search in overlay               | Close overlay, open existing command palette                                       |
+| After scroll on a long list         | Header (menu) still on screen                                                      |
+| Person/group detail                 | Back and menu in the header; the name joins them after the large name scrolls away |
 
 Selected item: keep existing `NavLinkItem` `active` / `aria-current="page"`. Chat is active when `isChatRoute`.
 
@@ -94,9 +94,9 @@ Selected item: keep existing `NavLinkItem` `active` / `aria-current="page"`. Cha
 
 ## What to avoid
 
-- `PageHeader` burger (scrolls away; stacks with back; sits **below** Chat sessions)
+- `PageHeader` burger (the shell owns the menu)
 - Fixed floating control for navigation (covers Chat session list and Map). Page actions from `PageHeader` and `ShellSearchButton` are the only floating buttons
-- Full sticky bar that duplicates the page title
+- A second title row below the header
 - Bottom tabs / FAB as app nav
 - Website `Burger` + `Drawer` (marketing header, not AppShell)
 - Menu button or overlay on the left below `sm` (desktop rail stays left)
@@ -110,7 +110,7 @@ Selected item: keep existing `NavLinkItem` `active` / `aria-current="page"`. Cha
 - [ ] Control lives in `AppShellWrapper` header, `hiddenFrom="sm"` (or equivalent header collapse)
 - [ ] Overlay is existing navbar, expanded Browse IA, Chat is a list row
 - [ ] Chat layout still shows `SidebarChatPanel` in the top `hiddenFrom="sm"` block
-- [ ] `PageHeader` back unchanged; not in the same row as menu
+- [ ] Title and back sit in the header row, clear of the menu button at 320px; Home shows the logotype
 - [ ] `common.a11y.openMenu` / `closeMenu` in `en`/`cs`/`de`
 - [ ] Touch target `ActionIconButton` `size="xl"`
 - [ ] Safe-area top on header; overlay bottom not under gesture bar

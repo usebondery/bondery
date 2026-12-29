@@ -14,6 +14,11 @@
   border-radius: var(--mantine-radius-lg);
 }
 
+/* Only the back button on desktop, so the row does not grow. */
+.header .bar {
+  flex: none;
+}
+
 .emoji {
   flex-shrink: 0;
   font-size: 3.25rem;
@@ -54,16 +59,10 @@
     gap: var(--mantine-spacing-xs);
     align-items: center;
     padding-block-end: var(--mantine-spacing-xl);
-    margin-block-start: calc(-1 * (var(--mantine-spacing-md) + var(--mantine-spacing-xl)));
+    margin-block-start: calc(-1 * var(--mantine-spacing-md));
     margin-inline: calc(-1 * var(--mantine-spacing-md));
     text-align: center;
     border-radius: 0 0 1.5rem 1.5rem;
-  }
-
-  .back {
-    position: absolute;
-    inset-block-start: var(--mantine-spacing-md);
-    inset-inline-start: var(--mantine-spacing-md);
   }
 
   .text {

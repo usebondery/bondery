@@ -15,7 +15,7 @@ import {
 import { Flex, SimpleGrid, Stack } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconBriefcase } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
 import {
   type ProfileField,
@@ -32,6 +32,8 @@ import { InlineEditableInput } from "./InlineEditableInput";
 interface ContactIdentitySectionProps {
   contact: Contact;
   emails: EmailEntry[];
+  /** Wraps the name, so the page can tell when it scrolls away. */
+  nameRef?: RefObject<HTMLDivElement | null>;
   onEmailsChange: (emails: EmailEntry[]) => void;
   onPhonesChange: (phones: PhoneEntry[]) => void;
   onSaveContactInfo: (payload?: { phones?: PhoneEntry[]; emails?: EmailEntry[] }) => void;
@@ -227,6 +229,7 @@ export function ContactIdentitySection({
   phones,
   emails,
   savingField,
+  nameRef,
   onPhonesChange,
   onEmailsChange,
   onSaveContactInfo,
@@ -265,13 +268,15 @@ export function ContactIdentitySection({
       />
 
       <Stack flex={1} gap="xs" miw={0} w="100%">
-        <ContactNameFields
-          initialFirstName={contact.firstName || ""}
-          initialLastName={contact.lastName ?? ""}
-          initialMiddleName={contact.middleName ?? ""}
-          isMyselfContact={contact.myself === true}
-          personId={personId}
-        />
+        <div ref={nameRef}>
+          <ContactNameFields
+            initialFirstName={contact.firstName || ""}
+            initialLastName={contact.lastName ?? ""}
+            initialMiddleName={contact.middleName ?? ""}
+            isMyselfContact={contact.myself === true}
+            personId={personId}
+          />
+        </div>
 
         <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs" verticalSpacing="xs">
           <InlineEditableInput

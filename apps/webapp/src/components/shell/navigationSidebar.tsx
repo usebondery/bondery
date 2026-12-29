@@ -308,9 +308,9 @@ export function NavigationSidebarContent({
         ...(isMobileOverlay ? { paddingBottom: "env(safe-area-inset-bottom, 0px)" } : {}),
       }}
     >
-      {/* Logo — SVG clip keeps the icon anchored when collapsing. Overlay chrome
-          already has the logotype in AppShellHeader. */}
-      {!isMobileOverlay && (
+      {/* Logo — SVG clip keeps the icon anchored when collapsing. On Home the phone top bar
+          already has the logotype. */}
+      {!(isMobileOverlay && pathname === WEBAPP_ROUTES.HOME) && (
         <Group justify="flex-start" mb="md">
           <AnchorLink href={routeAssert(WEBAPP_ROUTES.DEFAULT_PAGE_AFTER_LOGIN)} underline="never">
             <Box darkHidden dir="ltr">

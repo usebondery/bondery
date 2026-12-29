@@ -1,8 +1,10 @@
 import { Box, Flex, Group, Skeleton } from "@mantine/core";
 import classes from "./PageHeader.module.css";
+import { PhoneTitleBar } from "./PhoneTitleBar";
 
 const styles = {
   controls: classes["controls"] ?? "",
+  header: classes["header"] ?? "",
 };
 
 interface PageHeaderSkeletonProps {
@@ -10,6 +12,8 @@ interface PageHeaderSkeletonProps {
   controlsWidth?: number;
   /** The page has a kebab menu after the page actions, from `sm` up. */
   hasMenu?: boolean;
+  /** The page keeps the logo in the phone top bar. Same as `phoneLogo` of `PageHeader`. */
+  phoneLogo?: boolean;
   /** Width in px of the primary action button. */
   primaryActionWidth?: number;
   /** Width in px of the secondary action button. */
@@ -18,25 +22,39 @@ interface PageHeaderSkeletonProps {
 
 /**
  * Layout-matched skeleton for PageHeader, so nothing moves when the real header renders.
- * A phone shows no action placeholders, because the actions float outside the header there.
+ * A phone shows the title placeholder in the shell top bar, and no action placeholders, because the
+ * actions float outside the header there.
  */
 export function PageHeaderSkeleton({
   controlsWidth,
   hasMenu = false,
+  phoneLogo = false,
   primaryActionWidth,
   secondaryActionWidth,
 }: PageHeaderSkeletonProps) {
+  const titleRow = (
+    <>
+      <Skeleton height={28} radius="sm" visibleFrom="sm" width={28} />
+      <Skeleton h={{ base: 24, sm: 28 }} radius="sm" width={160} />
+    </>
+  );
+
   return (
     <Flex
       align={{ base: "stretch", sm: "center" }}
+      className={styles.header}
+      data-controls={controlsWidth ? true : undefined}
       direction={{ base: "column", sm: "row" }}
       gap="sm"
-      mb={{ base: "md", sm: "xl" }}
+      mb="xl"
     >
-      <Group flex={1} gap="sm" mih={{ base: "2rem", sm: "2.25rem" }} wrap="nowrap">
-        <Skeleton height={28} radius="sm" width={28} />
-        <Skeleton height={28} radius="sm" width={160} />
-      </Group>
+      {phoneLogo ? (
+        <Group flex={1} gap="sm" mih="2.25rem" visibleFrom="sm" wrap="nowrap">
+          {titleRow}
+        </Group>
+      ) : (
+        <PhoneTitleBar>{titleRow}</PhoneTitleBar>
+      )}
 
       {controlsWidth ? (
         <Box className={styles.controls}>

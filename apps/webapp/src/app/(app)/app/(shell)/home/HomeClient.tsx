@@ -338,6 +338,7 @@ export function HomeClient({
       <Stack gap="xl">
         <PageHeader
           icon={IconHome}
+          phoneLogo
           primaryAction={{
             commandId: "log-interaction",
             icon: IconCalendarPlus,

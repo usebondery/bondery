@@ -228,6 +228,8 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
     },
   });
 
+  const nameRef = useRef<HTMLDivElement>(null);
+
   if (!contact || !linkedInData) {
     return (
       <PageWrapper>
@@ -261,6 +263,9 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
             menuLabel: tActions("ActionsButton"),
             title: formatContactName(contact),
           }}
+          scrollTitle={
+            myselfMode ? undefined : { label: formatContactName(contact), watch: nameRef }
+          }
           title={myselfMode ? tPersonPage("MyselfPageTitle") : tPersonPage("DetailsPageTitle")}
         />
 
@@ -276,6 +281,7 @@ export function PersonClient({ personId, initialTab, myselfMode = false }: Perso
             <ContactIdentitySection
               contact={contact}
               emails={emails}
+              nameRef={nameRef}
               onEmailsChange={setEmails}
               onPhonesChange={setPhones}
               onSaveContactInfo={handleSaveContactInfo}

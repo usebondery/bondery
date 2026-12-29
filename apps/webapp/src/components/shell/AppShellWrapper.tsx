@@ -46,6 +46,7 @@ import { ShellMainFooterHost, ShellMainFooterProvider } from "./ShellMainFooter"
 import { ShellSearchButton } from "./ShellSearchButton";
 
 const styles = {
+  logo: classes["logo"] ?? "",
   navbar: classes["navbar"] ?? "",
 };
 
@@ -99,12 +100,11 @@ function AppShellMobileHeader({
     >
       <Group align="center" h="3.5rem" justify="space-between" wrap="nowrap">
         <AnchorLink
-          display="flex"
+          className={styles.logo}
           h="100%"
           href={routeAssert(WEBAPP_ROUTES.DEFAULT_PAGE_AFTER_LOGIN)}
           lh={0}
           onClick={onLogoClick}
-          style={{ alignItems: "center" }}
           underline="never"
         >
           <Box darkHidden>
@@ -118,6 +118,7 @@ function AppShellMobileHeader({
           display="flex"
           h="100%"
           id={APP_SHELL_MENU_BUTTON_ID}
+          ms="auto"
           style={{ alignItems: "center", flexShrink: 0 }}
         >
           <ActionIconButton

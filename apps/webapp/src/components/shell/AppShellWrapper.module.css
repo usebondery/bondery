@@ -8,6 +8,16 @@
   overflow: hidden auto;
 }
 
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+/* A page with a title in the top bar takes the place of the logo. See `PhoneTitleBar`. */
+:global(body):has([data-phone-title]) .logo {
+  display: none;
+}
+
 @media (max-width: 47.99em) {
   .navbar.navbar {
     inset-inline: auto 0;

@@ -1,6 +1,7 @@
 import { Box, Group, Skeleton, Stack } from "@mantine/core";
 import type { CSSProperties } from "react";
 import { PageWrapper } from "@/components/shell/PageWrapper";
+import { PhoneTitleBar } from "@/components/shell/PhoneTitleBar";
 import { PeopleTableSkeleton } from "../../../people/components/chrome/peopleSkeletons";
 import classes from "./GroupHeader.module.css";
 
@@ -11,7 +12,9 @@ function GroupHeaderSkeleton() {
       className={classes["header"]}
       style={{ "--group-header-color": "var(--mantine-color-gray-5)" } as CSSProperties}
     >
-      <Skeleton className={classes["back"]} height={44} radius="md" width={44} />
+      <PhoneTitleBar className={classes["bar"]}>
+        <Skeleton height={44} radius="md" width={44} />
+      </PhoneTitleBar>
       <Skeleton height={52} radius="md" width={52} />
       <Stack align="inherit" className={classes["text"]} gap="xs">
         <Skeleton height={28} maw="100%" radius="sm" width={220} />
