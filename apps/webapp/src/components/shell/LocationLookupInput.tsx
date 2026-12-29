@@ -7,7 +7,7 @@ import {
   geocodeSuggestionDisplayLabel,
 } from "@bondery/helpers/geocode";
 import type { ContactAddressEntry } from "@bondery/schemas";
-import { Autocomplete, Group, TextInput } from "@mantine/core";
+import { Autocomplete, Group, type InputProps, TextInput } from "@mantine/core";
 import { IconCompass } from "@tabler/icons-react";
 import { cn } from "cn";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -30,8 +30,11 @@ interface LocationLookupInputProps {
   onChange: (value: string) => void;
   onSuggestionSelect: (item: ContactAddressEntry) => void;
   placeholder?: string;
+  radius?: InputProps["radius"];
+  size?: InputProps["size"];
   style?: React.CSSProperties;
   value: string;
+  variant?: InputProps["variant"];
 }
 
 function flagIconClass(code: string): string {
@@ -70,7 +73,10 @@ function PlainLocationInput({
   disabled,
   ariaLabel,
   leftSection,
+  radius,
+  size,
   style,
+  variant,
   onChange,
   onBlur,
 }: LocationLookupInputProps) {
@@ -85,14 +91,17 @@ function PlainLocationInput({
       onBlur={onBlur}
       onChange={(event) => onChange(event.currentTarget.value)}
       placeholder={placeholder}
+      radius={radius}
       rightSection={
         countryCode ? (
           <span className={cn("fi", flagIconClass(countryCode))} style={{ width: 18 }} />
         ) : undefined
       }
       rightSectionPointerEvents="none"
+      size={size}
       style={style}
       value={value}
+      variant={variant}
     />
   );
 }
@@ -104,7 +113,10 @@ function AddressSuggestionInput({
   disabled,
   ariaLabel,
   leftSection,
+  radius,
+  size,
   style,
+  variant,
   mode = "address",
   onChange,
   onSuggestionSelect,
@@ -245,6 +257,7 @@ function AddressSuggestionInput({
         onSuggestionSelect(selected);
       }}
       placeholder={placeholder}
+      radius={radius}
       renderOption={({ option }) => (
         <Group gap="xs" wrap="nowrap">
           <span
@@ -260,8 +273,10 @@ function AddressSuggestionInput({
         ) : undefined
       }
       rightSectionPointerEvents="none"
+      size={size}
       style={style}
       value={value}
+      variant={variant}
     />
   );
 }

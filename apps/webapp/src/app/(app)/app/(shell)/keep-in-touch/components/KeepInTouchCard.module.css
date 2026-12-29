@@ -99,5 +99,6 @@
   .frequency button {
     min-block-size: 2.75rem;
     font-size: var(--mantine-font-size-md);
+    text-align: center;
   }
 }

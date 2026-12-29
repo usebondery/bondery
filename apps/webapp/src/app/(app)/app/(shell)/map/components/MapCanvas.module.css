@@ -2,6 +2,11 @@
   position: relative;
 }
 
+/* No card behind the search, so the field lifts itself off the map. */
+.search input {
+  box-shadow: var(--mantine-shadow-sm);
+}
+
 /*
   On a phone the map spans the screen edge to edge. The margin undoes the shell scroller inset.
   Literal breakpoint: see `PageHeader.module.css`.

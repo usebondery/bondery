@@ -1,7 +1,7 @@
 "use client";
 
 import { Stack, Text } from "@mantine/core";
-import { IconHeartHandshake } from "@tabler/icons-react";
+import { IconActivity } from "@tabler/icons-react";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
@@ -64,7 +64,7 @@ export function KeepInTouchSelect({
       onChange={onChange}
       options={data}
       size={compact ? "xs" : "sm"}
-      targetLeftSection={<IconHeartHandshake size={compact ? 14 : 16} />}
+      targetLeftSection={<IconActivity size={compact ? 14 : 16} />}
       value={value ?? "none"}
     />
   );

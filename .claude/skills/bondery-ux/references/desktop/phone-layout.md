@@ -43,7 +43,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 11. **Titles are 24px on a phone and 28px on desktop.** `PageHeader` sets this. Hide the page icon on a phone when a back button is present.
 
-12. **Map controls sit at the bottom end** on every width, my location above plus and minus. View switch and search span the top on a phone. On desktop they are a 320px panel at the top end.
+12. **Map controls sit at the bottom end** on every width, a round my location button above the plus and minus pair. The location search is at the top with the view switch below it, with no card behind them. They span the width on a phone. On desktop they are 320px wide at the top end.
 
 13. **Selected rows get a floating bar.** `DataTable` renders it: the count, at most three main actions as icons, then a three-dot button. The button opens a sheet that lists every action with its label: first the ones that are not in the bar, then the ones that are. Set `phonePlacement: "menu"` on an action that belongs only in the sheet. A disabled action shows its reason in the sheet, because a phone has no tooltip. The bar replaces the floating page actions and the item bar while rows are selected. Both bars are `PhoneActionBar`.
 

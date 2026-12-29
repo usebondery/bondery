@@ -192,6 +192,7 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
     },
     SegmentedControl: {
       defaultProps: {
+        radius: "xl",
         transitionTimingFunction: defaultTimingFunction,
       },
     },

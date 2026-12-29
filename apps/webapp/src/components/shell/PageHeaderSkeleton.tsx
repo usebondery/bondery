@@ -40,7 +40,7 @@ export function PageHeaderSkeleton({
 
       {controlsWidth ? (
         <Box className={styles.controls}>
-          <Skeleton height={36} radius="sm" width={controlsWidth} />
+          <Skeleton height={36} radius="xl" width={controlsWidth} />
         </Box>
       ) : null}
 

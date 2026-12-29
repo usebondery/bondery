@@ -2,7 +2,7 @@
 "use client";
 
 import { ActionIconButton, ActionIconLink } from "@bondery/mantine-next";
-import { ActionIcon, Group, Loader, Paper, Text, Tooltip } from "@mantine/core";
+import { ActionIcon, Group, Loader, Paper, Stack, Text, Tooltip } from "@mantine/core";
 import { IconCopyright, IconCurrentLocation, IconMinus, IconPlus } from "@tabler/icons-react";
 import { type MapRef, useMap } from "@vis.gl/react-maplibre";
 import { useEffect, useRef, useState } from "react";
@@ -26,8 +26,7 @@ const FIT_PADDING_PX = 40;
 const MAP_CONTROLS_Z_INDEX = 5;
 
 /**
- * My location, zoom in and zoom out, stacked at the bottom end of the map. The my location button
- * sits above the zoom pair.
+ * Map controls at the bottom end of the map: a round my location button, then the zoom pair below it.
  */
 export function MapZoomControls({
   myLocationControl,
@@ -67,10 +66,9 @@ export function MapZoomControls({
   );
 
   return (
-    <ActionIcon.Group
-      aria-label={t("ZoomControls")}
+    <Stack
       className={styles.controls}
-      orientation="vertical"
+      gap="xs"
       style={{
         bottom: 12,
         pointerEvents: "auto",
@@ -95,6 +93,7 @@ export function MapZoomControls({
               }
               myLocationControl.onClick();
             }}
+            radius="xl"
             size="lg"
             style={
               myLocationNeedsDisabledTooltip
@@ -107,23 +106,27 @@ export function MapZoomControls({
           </ActionIcon>
         </Tooltip>
       ) : null}
-      <ActionIconButton
-        aria-label={t("ZoomIn")}
-        disabled={currentZoom >= maxZoom}
-        icon={<IconPlus />}
-        onClick={() => map.zoomIn()}
-        size="lg"
-        variant="default"
-      />
-      <ActionIconButton
-        aria-label={t("ZoomOut")}
-        disabled={currentZoom <= minZoom}
-        icon={<IconMinus />}
-        onClick={() => map.zoomOut()}
-        size="lg"
-        variant="default"
-      />
-    </ActionIcon.Group>
+      <ActionIcon.Group aria-label={t("ZoomControls")} orientation="vertical">
+        <ActionIconButton
+          aria-label={t("ZoomIn")}
+          disabled={currentZoom >= maxZoom}
+          icon={<IconPlus />}
+          onClick={() => map.zoomIn()}
+          radius="xl"
+          size="lg"
+          variant="default"
+        />
+        <ActionIconButton
+          aria-label={t("ZoomOut")}
+          disabled={currentZoom <= minZoom}
+          icon={<IconMinus />}
+          onClick={() => map.zoomOut()}
+          radius="xl"
+          size="lg"
+          variant="default"
+        />
+      </ActionIcon.Group>
+    </Stack>
   );
 }
 
