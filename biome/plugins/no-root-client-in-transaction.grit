@@ -1,0 +1,55 @@
+// Rejects a query on the root client inside a transaction callback.
+//
+// `prisma`, `db` and `domainDb(ctx)` use their own connection. A query on them inside the
+// callback commits on its own: a rollback keeps it, and it can wait on a row lock that the
+// transaction holds until the request times out.
+//
+// Callbacks: withSyncedWrite, withSyncedWriteResult, runInTransaction and the interactive
+// `$transaction`. The array form of `$transaction` has no callback and passes. `db` passes when
+// the callback binds that name itself (`const { db } = sw`, or a `db` parameter).
+//
+// Not covered: the root client passed to a helper as an argument, and a callback that is a named
+// function declared elsewhere.
+//
+// Scope: apps/api/src, without tests and test harnesses.
+
+language js
+
+or { `$root.$member` } as $access where {
+  $root <: or {
+    `prisma`,
+    `db`,
+    `domainDb($context)`
+  },
+  $access <: within or {
+    `withSyncedWrite($ctx, $callback)`,
+    `withSyncedWrite<$type>($ctx, $callback)`,
+    `withSyncedWrite($ctx, $callback, $options)`,
+    `withSyncedWrite<$type>($ctx, $callback, $options)`,
+    `withSyncedWriteResult($ctx, $callback)`,
+    `withSyncedWriteResult<$type>($ctx, $callback)`,
+    `withSyncedWriteResult($ctx, $callback, $options)`,
+    `withSyncedWriteResult<$type>($ctx, $callback, $options)`,
+    `runInTransaction($client, $callback)`,
+    `runInTransaction<$type>($client, $callback)`,
+    `runInTransaction($client, $callback, $options)`,
+    `runInTransaction<$type>($client, $callback, $options)`,
+    `$client.$$transaction($callback)`,
+    `$client.$$transaction<$type>($callback)`,
+    `$client.$$transaction($callback, $options)`,
+    `$client.$$transaction<$type>($callback, $options)`
+  },
+  $callback <: contains $access,
+  $callback <: not r"^\[[\s\S]*",
+  not and {
+    $root <: `db`,
+    $callback <: or {
+      contains r"(?:const|let)\s*\{[^}=]*\bdb\b[^}=]*\}\s*=[\s\S]*",
+      r"^(?:async\s*)?(?:function\s*\w*\s*)?\(?[^)=]*\bdb\b[\s\S]*"
+    }
+  },
+  $filename <: r"(?:.*\W)?apps\Wapi\Wsrc\W.*",
+  $filename <: not r".*\.test\.ts",
+  $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wtest\W.*",
+  register_diagnostic(span=$access, message="This query uses the root client inside a transaction callback, so it commits outside the transaction. Use the client of the transaction: sw.db in withSyncedWrite, or the callback argument.", severity="error")
+}

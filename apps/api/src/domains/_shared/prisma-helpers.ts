@@ -108,35 +108,3 @@ export function toSyncRow(row: Record<string, unknown>): Record<string, unknown>
   }
   return out;
 }
-
-export function toPeopleTagSyncRow(row: {
-  id: string;
-  userId: string;
-  personId: string;
-  tagId: string;
-  createdAt: Date;
-}): Record<string, unknown> {
-  return {
-    created_at: row.createdAt.toISOString(),
-    id: row.id,
-    person_id: row.personId,
-    tag_id: row.tagId,
-    user_id: row.userId,
-  };
-}
-
-export function toPeopleGroupSyncRow(row: {
-  id: string;
-  userId: string;
-  personId: string;
-  groupId: string;
-  createdAt: Date;
-}): Record<string, unknown> {
-  return {
-    created_at: row.createdAt.toISOString(),
-    group_id: row.groupId,
-    id: row.id,
-    person_id: row.personId,
-    user_id: row.userId,
-  };
-}

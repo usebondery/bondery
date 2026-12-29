@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { Prisma } from "@bondery/db";
 import { DomainError } from "../../domains/_shared/context.js";
 import { resultFromCaughtSyncMutation } from "./apply-mutation.js";
 
@@ -35,5 +36,13 @@ describe("resultFromCaughtSyncMutation", () => {
       resultFromCaughtSyncMutation("11111111-1111-4111-8111-111111111111", new Error("boom")),
       null,
     );
+  });
+
+  it("returns null for a Prisma error with no meta, so the real error is not hidden", () => {
+    const error = new Prisma.PrismaClientKnownRequestError("boom", {
+      clientVersion: "test",
+      code: "P2010",
+    });
+    assert.equal(resultFromCaughtSyncMutation("11111111-1111-4111-8111-111111111111", error), null);
   });
 });

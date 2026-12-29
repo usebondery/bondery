@@ -187,7 +187,7 @@ The API uses four code layers under `apps/api/src/`. Each layer has a single res
 | Layer | Folder | Responsibility |
 |-------|--------|----------------|
 | Routes | `routes/` | HTTP adapter only: Zod/OpenAPI schemas, auth context (`getAuth` / `withDomainRoute`), response shaping. No business logic. |
-| Domains | `domains/` | Sync-aware CRM mutations (contacts, groups, tags, import, merge). Emit sync changes via `emitSyncBatch` / `persistSyncChanges`. |
+| Domains | `domains/` | Sync-aware CRM mutations (contacts, groups, tags, import, merge). Write synced tables inside `withSyncedWrite`, which commits the change log with the rows. |
 | Services | `services/` | App features and read queries: me, billing, chat, interactions, notifications, `*/queries.ts` list/detail reads. |
 | Lib | `lib/` | Infrastructure subsystems — see [`lib/README.md`](../../apps/api/src/lib). No `.ts` files at `lib/` root. |
 
@@ -260,7 +260,7 @@ Helpers: [`domainContextFromRequest`](../../apps/api/src/lib/platform/domain-con
 
 One command is one transaction. All of its writes commit, or none does. Use `withSyncedWrite` when the command writes a mobile-synced table, and [`runInTransaction`](../../apps/api/src/lib/sync/run-in-transaction.ts) for other commands with more than one write. Call storage, geocoding, Stripe and email outside the transaction.
 
-CI enforces no route writes via `pnpm run check-no-route-writes`.
+The Biome rule `no-route-db-write` refuses a Prisma write in `routes/`.
 
 ## Read paths (queries)
 

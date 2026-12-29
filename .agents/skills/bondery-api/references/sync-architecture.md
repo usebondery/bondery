@@ -55,7 +55,7 @@ Domain writes (REST + push) run in `withSyncedWrite`, which commits the rows and
 
 1. Add Postgres table + mobile SQLite DDL; bump `SQLITE_SCHEMA_VERSION` if needed.
 2. Add materializer in `apps/mobile/src/lib/sync/materializer/`.
-3. Write the table inside `withSyncedWrite` (`apps/api/src/lib/sync/synced-write.ts`) and mark the rows with `sw.touch` or `sw.remove`. Do not call `emitSyncBatch` after the write: that is a second commit.
+3. Write the table inside `withSyncedWrite` (`apps/api/src/lib/sync/synced-write.ts`) and mark the rows with `sw.touch` or `sw.remove`. Do not write the log after the transaction: that is a second commit.
 4. Include table in `SYNC_TABLE_KEYS` (`packages/schemas/src/sync/tables.ts`) and bootstrap query.
 5. Add optimistic writer + push mutation type on API.
 6. Add `lib/resources/` mappers/query builders, repository read API, `lib/domains/` wrapper, and `lib/sync/hooks/` on mobile.

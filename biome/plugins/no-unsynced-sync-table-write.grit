@@ -8,10 +8,10 @@
 // people, peoplePhone, peopleEmail, peopleSocial, peopleAddress, peopleImportantDate,
 // peopleGroup, peopleTag, group, tag.
 //
-// The check is per file. A file passes when it references one of the log writers
-// (withSyncedWrite, persistSyncChanges, writeSyncBatch, emitSyncBatch, emitSyncChunks). It cannot
-// see that a helper's caller emits, so a helper file that only writes rows and leaves the emit to
-// its caller carries a `biome-ignore lint/plugin` comment that names the caller.
+// The check is per file. A file passes when it calls withSyncedWrite or withSyncedWriteResult,
+// or when a function in it takes a `SyncedWrite` parameter: its caller owns the transaction and
+// the log. An import alone does not pass. A helper that takes a bare client carries a
+// `biome-ignore lint/plugin` comment that names the caller.
 //
 // Not covered: raw SQL writes (`$executeRaw`) and the account deletion service, which removes
 // the whole user and its log. The sync replay test (apps/api/src/test/assert-sync-log-matches-
@@ -46,18 +46,20 @@ or {
     `delete`,
     `deleteMany`
   },
-  // A write through the handle that withSyncedWrite passes in (`sw.db`) is already inside one.
-  $db <: not `sw.db`,
   $filename <: r"(?:.*\W)?apps\Wapi\Wsrc\W.*",
   $filename <: not r".*\.test\.ts",
   $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wtest\W.*",
   $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wservices\Wme\Waccount\.ts",
   $program <: not contains or {
-    `withSyncedWrite`,
-    `persistSyncChanges`,
-    `writeSyncBatch`,
-    `emitSyncBatch`,
-    `emitSyncChunks`
+    `withSyncedWrite($ctx, $callback)`,
+    `withSyncedWrite<$type>($ctx, $callback)`,
+    `withSyncedWrite($ctx, $callback, $options)`,
+    `withSyncedWrite<$type>($ctx, $callback, $options)`,
+    `withSyncedWriteResult($ctx, $callback)`,
+    `withSyncedWriteResult<$type>($ctx, $callback)`,
+    `withSyncedWriteResult($ctx, $callback, $options)`,
+    `withSyncedWriteResult<$type>($ctx, $callback, $options)`,
+    TsTypeAnnotation() as $annotation where { $annotation <: r":\s*SyncedWrite" }
   },
-  register_diagnostic(span=$call, message="This file writes a mobile-synced table but never writes sync_change_log, so a synced phone never receives the change. Wrap the write in withSyncedWrite() from apps/api/src/lib/sync/synced-write.ts. A helper whose caller emits adds a biome-ignore lint/plugin comment that names the caller.", severity="error")
+  register_diagnostic(span=$call, message="This file writes a mobile-synced table outside withSyncedWrite, so a synced phone never receives the change. Wrap the write in withSyncedWrite() or withSyncedWriteResult() from apps/api/src/lib/sync/synced-write.ts, or take a SyncedWrite parameter. A helper whose caller owns the transaction adds a biome-ignore lint/plugin comment that names the caller.", severity="error")
 }

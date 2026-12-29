@@ -71,7 +71,7 @@ export function prepareBonderyImport(ctx: DomainContext, parsed: ParsedBonderyEx
     timezone: person.timezone,
     updatedAt: asDate(person.updatedAt),
     userId,
-  }));
+  })) satisfies Prisma.PeopleCreateManyInput[];
 
   const phoneRows = peopleToInsert.flatMap((person) =>
     person.phones.map((phone) => ({

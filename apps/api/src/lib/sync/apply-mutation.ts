@@ -166,8 +166,11 @@ function isPayloadFault(error: unknown): boolean {
   if (!(cause instanceof Prisma.PrismaClientKnownRequestError)) {
     return false;
   }
-  const meta = cause.meta as { driverAdapterError?: { cause?: { originalCode?: string } } };
-  const sqlState = meta.driverAdapterError?.cause?.originalCode ?? "";
+  // Prisma does not set `meta` on every known error. A throw here would hide the real error.
+  const meta = cause.meta as
+    | { driverAdapterError?: { cause?: { originalCode?: string } } }
+    | undefined;
+  const sqlState = meta?.driverAdapterError?.cause?.originalCode ?? "";
   return PAYLOAD_SQLSTATE_CLASSES.some((prefix) => sqlState.startsWith(prefix));
 }
 

@@ -1,8 +1,7 @@
-import { type Prisma, type PrismaClient, prisma } from "@bondery/db";
+import type { Prisma, PrismaClient } from "@bondery/db";
 import { detachPromise } from "@bondery/helpers/async";
 import type { SyncChange, SyncEmitMeta, SyncTableKey, SyncWakeEvent } from "@bondery/schemas/sync";
 import { allocateServerSequences } from "./idempotency.js";
-import { deferSyncWake, isTransactionClient } from "./pending-wakes.js";
 import { getSyncWakeRuntime, notifySyncWake } from "./wake/index.js";
 
 /**
@@ -47,31 +46,14 @@ export function syncWakeEventFromChanges(
 }
 
 /**
- * Reserve one server sequence and insert the change-log rows on `tx`. It never notifies.
+ * Write many changes as consecutive sequences of at most `SYNC_BATCH_MAX_CHANGES` rows each.
+ * One allocation reserves all sequences. It never notifies. Returns each batch with its
+ * sequence, in order.
  *
  * `tx` must be a transaction client. The sequence row lock lasts until that transaction
  * commits, so sequence order equals commit order for each user. Without the transaction, a later
  * sequence could commit first, a pull could move its cursor past the earlier one, and skip it.
  * The caller notifies the wake bus after the commit with `notifySyncBatch`.
- */
-export async function writeSyncBatch(
-  tx: PrismaClient,
-  userId: string,
-  changes: SyncChange[],
-): Promise<number> {
-  const serverSequence = await allocateServerSequences(tx, userId, 1);
-  await tx.syncChangeLog.createMany({
-    data: changes.map((change, changeIndex) =>
-      toLogRow(userId, serverSequence, changeIndex, change),
-    ),
-  });
-  return serverSequence;
-}
-
-/**
- * Write many changes as consecutive sequences of at most `SYNC_BATCH_MAX_CHANGES` rows each.
- * One allocation reserves all sequences. Like `writeSyncBatch`, it needs a transaction client
- * and never notifies. Returns each batch with its sequence, in order.
  */
 export async function writeSyncChunks(
   tx: PrismaClient,
@@ -115,37 +97,6 @@ export function notifySyncBatch(
   if (getSyncWakeRuntime()) {
     detachPromise(notifySyncWake(userId, syncWakeEventFromChanges(serverSequence, changes, meta)));
   }
-}
-
-/**
- * Write one batch in its own transaction and notify after the commit.
- *
- * When `db` is the client of a `withSyncedWrite` transaction, the commit belongs to that call:
- * the rows join its transaction and the wake fires after its commit. Open transactions for
- * synced writes with `withSyncedWrite`. A `prisma.$transaction` client looks like the root
- * client, so a wake fired here would come before the outer commit.
- */
-export async function emitSyncBatch(
-  userId: string,
-  changes: SyncChange[],
-  meta?: SyncEmitMeta,
-  db: PrismaClient = prisma,
-): Promise<number | null> {
-  if (changes.length === 0) {
-    return null;
-  }
-
-  if (isTransactionClient(db)) {
-    const serverSequence = await writeSyncBatch(db, userId, changes);
-    deferSyncWake(db, () => notifySyncBatch(userId, serverSequence, changes, meta));
-    return serverSequence;
-  }
-
-  const serverSequence = await db.$transaction((tx) =>
-    writeSyncBatch(tx as unknown as PrismaClient, userId, changes),
-  );
-  notifySyncBatch(userId, serverSequence, changes, meta);
-  return serverSequence;
 }
 
 export { SYNC_BATCH_MAX_CHANGES };

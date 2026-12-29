@@ -38,6 +38,9 @@ const MAX_DEFAULT_UPLOAD_BYTES = 10 * 1024 * 1024;
 const PEOPLE_WRITE =
   /\b(?:people|person)\s*\.\s*(?:create|createMany|createManyAndReturn|update|updateMany|upsert)\s*\(/u;
 
+/** A module that types its rows as Prisma people input builds them for another module to write. */
+const PEOPLE_ROWS = /\bPrisma\.People(?:Unchecked)?(?:Create|Update)\w*Input\b/u;
+
 /** `notes:` or `notes =` that sets a value. `notes: true` is a select, not a write. */
 const NOTES_ASSIGNMENT = /\bnotes\s*[:=]\s*(?!true\b|false\b)/u;
 
@@ -141,7 +144,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 export function findUnsanitizedNotesWriters(files) {
   const violations = [];
   for (const { path, text } of files) {
-    const writesPeople = PEOPLE_WRITE.test(text) && NOTES_ASSIGNMENT.test(text);
+    const writesPeople =
+      (PEOPLE_WRITE.test(text) || PEOPLE_ROWS.test(text)) && NOTES_ASSIGNMENT.test(text);
     const writesRaw = NOTES_RAW_SQL.test(text);
     if ((writesPeople || writesRaw) && !text.includes(SANITIZER)) {
       violations.push(
