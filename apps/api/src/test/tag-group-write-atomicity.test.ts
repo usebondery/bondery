@@ -9,10 +9,10 @@ import type { DomainContext } from "../domains/_shared/context.js";
 import { upsertPeopleGroupMemberships } from "../domains/_shared/people-groups.js";
 import { upsertPeopleTagMemberships } from "../domains/_shared/people-tags.js";
 import { createGroup } from "../domains/groups/create-group.js";
-import { deleteGroup } from "../domains/groups/delete-group.js";
+import { deleteGroup, deleteGroups } from "../domains/groups/delete-group.js";
 import { updateGroup } from "../domains/groups/update-group.js";
 import { createTag } from "../domains/tags/create-tag.js";
-import { deleteTag } from "../domains/tags/delete-tag.js";
+import { deleteTag, deleteTags } from "../domains/tags/delete-tag.js";
 import { updateTag } from "../domains/tags/update-tag.js";
 import { failingDb } from "./failing-db.js";
 import { loadTestEnv } from "./load-test-env.js";
@@ -43,6 +43,30 @@ after(async () => {
 });
 
 describe("tag and group writes are atomic", () => {
+  it("deletes no tag and no group when one id of the list is unknown", async () => {
+    const ctx = await newUser();
+    const tagIds = [randomUUID(), randomUUID()];
+    const groupIds = [randomUUID(), randomUUID()];
+    for (const [index, id] of tagIds.entries()) {
+      await createTag(ctx, { id, label: `Tag ${index}` });
+    }
+    for (const [index, id] of groupIds.entries()) {
+      await createGroup(ctx, { color: "", emoji: "", id, label: `Group ${index}` });
+    }
+    const before = await snapshot(ctx.user.id);
+
+    // The highest id sorts last, so the two real rows are deleted before the failure.
+    const unknownId = "ffffffff-ffff-4fff-bfff-ffffffffffff";
+    await assert.rejects(deleteTags(ctx, [unknownId, ...tagIds]), { statusCode: 404 });
+    await assert.rejects(deleteGroups(ctx, [unknownId, ...groupIds]), { statusCode: 404 });
+    assert.deepEqual(await snapshot(ctx.user.id), before);
+
+    await deleteTags(ctx, [...tagIds, ...tagIds]);
+    await deleteGroups(ctx, groupIds);
+    const { groups, tags } = await snapshot(ctx.user.id);
+    assert.deepEqual([groups.length, tags.length], [0, 0]);
+  });
+
   it("leaves no tag when the sync log write fails", async () => {
     const ctx = await newUser();
     const before = await snapshot(ctx.user.id);

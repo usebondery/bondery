@@ -15,7 +15,7 @@ import {
   previewListQuerySchema,
   uuidParamSchema,
 } from "@bondery/schemas/http";
-import { createGroup, deleteGroup, updateGroup } from "../../domains/groups/index.js";
+import { createGroup, deleteGroup, deleteGroups, updateGroup } from "../../domains/groups/index.js";
 import { domainContextFromRequest } from "../../lib/platform/domain-context.js";
 import type { AppRoutePlugin, FastifyZodOpenApiSchema } from "../../lib/platform/fastify-types.js";
 import { withCreatedResponse, withOkResponse } from "../../lib/platform/openapi/responses.js";
@@ -77,9 +77,7 @@ export const groupRoutes: AppRoutePlugin = async (fastify) => {
       } satisfies FastifyZodOpenApiSchema,
     },
     withDomainRoute({ body: idsRequestBodySchema }, async (ctx, { body }) => {
-      for (const id of body.ids) {
-        await deleteGroup(ctx, id);
-      }
+      await deleteGroups(ctx, body.ids);
       return { message: "Groups deleted successfully" };
     }),
   );

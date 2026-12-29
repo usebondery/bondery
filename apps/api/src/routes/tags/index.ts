@@ -26,6 +26,7 @@ import {
   addTagMembers,
   createTag,
   deleteTag,
+  deleteTags,
   removeTagMembers,
   updateTag,
 } from "../../domains/tags/index.js";
@@ -85,9 +86,7 @@ export const tagRoutes: AppRoutePlugin = async (fastify) => {
       } satisfies FastifyZodOpenApiSchema,
     },
     withDomainRoute({ body: idsRequestBodySchema }, async (ctx, { body }) => {
-      for (const id of body.ids) {
-        await deleteTag(ctx, id);
-      }
+      await deleteTags(ctx, body.ids);
       return { message: "Tags deleted successfully" };
     }),
   );

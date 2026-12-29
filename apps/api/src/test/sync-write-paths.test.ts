@@ -37,6 +37,7 @@ import {
   assertSyncLogMatchesBootstrap,
   replaySyncLog,
 } from "./assert-sync-log-matches-bootstrap.js";
+import { failingDb } from "./failing-db.js";
 import { loadUpload } from "./importers/fixtures.js";
 import { createMemoryGeocoder, knownPlaces } from "./importers/geocoder.js";
 import { loadTestEnv } from "./load-test-env.js";
@@ -241,6 +242,19 @@ describe("vCard import", () => {
       (row) => row["has_avatar"] === true,
     );
     assert.equal(withAvatar.length, 68, "each stored photo reaches the log");
+  });
+
+  it("answers with the saved contacts when the photo flags cannot be written", async () => {
+    const contacts = await parseVCardUpload([await loadUpload("samsung/contacts.vcf")]);
+    const { ctx, user } = await newProvisionedUser();
+
+    const result = await commitVCardImport(
+      { ...ctx, db: failingDb("people", "updateMany") },
+      contacts,
+    );
+
+    assert.equal(result.importedCount, 477);
+    assert.equal(await prisma.people.count({ where: { hasAvatar: true, userId: user.id } }), 0);
   });
 });
 
