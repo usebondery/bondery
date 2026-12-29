@@ -37,8 +37,8 @@ metadata:
 - Create returns `201` + full resource object — see `references/api-mutations.md`
 - API writes are atomic (ACID): one command saves completely or not at all. See [references/atomic-writes.md](references/atomic-writes.md).
   - Any write to a table that phones sync, even one statement: `withSyncedWrite`
-  - Two or more statements on other tables: `runInTransaction`
-  - One statement on another table: a plain Prisma call, no wrapper
+  - Two or more writes, none of them to a table that phones sync: `runInTransaction`
+  - One single write, to one table that phones do not sync: a plain Prisma call, no wrapper
   - A command that calls two writing functions puts both in one transaction. Two transactions in a row are not atomic, and lint cannot see that
 - Fastify routes use Zod + `fastify-zod-openapi` — not TypeBox
 - Registration order is published doc order — see `references/api-route-ordering.md`
