@@ -40,7 +40,7 @@ last_updated: 2026-12-29
 - Account: deleting an account works when file storage is down.
 - Self-hosting: a nightly job removes stored photos and company logos that no contact uses, including files that earlier failed deletes left behind. If you restore a backup, restore the database and the storage from the same time before you start the API.
 - Mobile app: a server fault no longer makes the app drop your change. The app keeps it and sends it again. A change that can never be saved no longer blocks the ones behind it.
-- Contacts: creating, editing and merging a contact save completely or not at all. If two people or devices edit the same contact at the same moment, one edit no longer silently replaces the other.
+- Contacts: creating, editing and merging a contact save completely or not at all. If two devices edit the same contact at the same moment, one edit no longer silently replaces the other.
 - Chrome extension: saving a person stores the contact, the group and the LinkedIn history together. Two saves at the same moment no longer make two contacts.
 - Deleting several tags or groups deletes all of them or none.
 - Contacts file import: a failed photo no longer shows an error after the contacts were saved.
