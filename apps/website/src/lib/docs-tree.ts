@@ -105,11 +105,20 @@ function filterChildren(children: PageTree.Node[], allowed: Set<string>): PageTr
   return kept;
 }
 
+/**
+ * The section picker already names the tab. When one folder is the whole tab, its pages take its
+ * place, so the sidebar does not repeat the section name in a row below the picker.
+ */
+function unwrapOnlyFolder(nodes: PageTree.Node[]): PageTree.Node[] {
+  const [only, ...rest] = nodes;
+  return only?.type === "folder" && rest.length === 0 ? only.children : nodes;
+}
+
 function filterPageTreeForTab(tree: PageTree.Root, tabKey: TabKey): PageTree.Root {
   return {
     ...tree,
     $id: `${tree.$id ?? "root"}-${tabKey}`,
-    children: filterChildren(tree.children, TAB_SLUGS[tabKey]),
+    children: unwrapOnlyFolder(filterChildren(tree.children, TAB_SLUGS[tabKey])),
   };
 }
 
