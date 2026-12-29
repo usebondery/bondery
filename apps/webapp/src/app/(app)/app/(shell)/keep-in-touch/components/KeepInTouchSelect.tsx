@@ -10,7 +10,7 @@ import { KEEP_IN_TOUCH_PRESETS } from "../utils/keepInTouchConfig";
 interface KeepInTouchSelectProps {
   ariaLabel?: string;
   /**
-   * When true, renders a compact xs select with no label or icon.
+   * When true, renders an xs select with no label. It fills its container.
    * Use in dense list contexts such as the Keep-in-touch page rows.
    */
   compact?: boolean;
@@ -64,7 +64,6 @@ export function KeepInTouchSelect({
       onChange={onChange}
       options={data}
       size={compact ? "xs" : "sm"}
-      style={compact ? { width: 150 } : undefined}
       targetLeftSection={<IconHeartHandshake size={compact ? 14 : 16} />}
       value={value ?? "none"}
     />
