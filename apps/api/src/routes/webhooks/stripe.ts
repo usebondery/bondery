@@ -8,6 +8,8 @@
  * Raw body preservation is required for signature verification.
  */
 
+import { prisma } from "@bondery/db";
+import { detachPromise } from "@bondery/helpers/async";
 import { EXAMPLE_WEBHOOK_ACK_RESPONSE } from "@bondery/schemas/openapi/fixtures/responses";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
@@ -16,8 +18,14 @@ import { z } from "zod";
 import { badRequest, internal } from "../../lib/platform/errors/http-errors.js";
 import { withUnmeteredOkResponse } from "../../lib/platform/openapi/responses.js";
 import { registerConfiguredFeatureGate } from "../../lib/platform/require-feature.js";
+import { runInTransaction } from "../../lib/sync/run-in-transaction.js";
+import {
+  captureSubscriptionCancel,
+  captureSubscriptionCreate,
+} from "../../services/analytics/billing-events.js";
 import { getBilling } from "../../services/billing/stripe.js";
 import {
+  claimStripeWebhookEvent,
   isStripeWebhookEventProcessed,
   recordStripeWebhookEvent,
 } from "../../services/billing/webhook-events.js";
@@ -26,7 +34,9 @@ import {
   handleInvoicePaymentFailed,
 } from "../../services/billing/webhook-handlers/invoice.js";
 import {
-  handleCheckoutSessionCompleted,
+  retrieveCheckoutSubscription,
+  SubscriptionUserMissingError,
+  type SubscriptionWebhookWriteResult,
   upsertSubscriptionFromStripe,
 } from "../../services/billing/webhook-handlers/subscription.js";
 import { handleTrialWillEnd } from "../../services/billing/webhook-handlers/trial-ending.js";
@@ -36,6 +46,44 @@ const webhookAckResponseSchema = z
     received: z.boolean().describe("True when the webhook was accepted"),
   })
   .meta({ example: EXAMPLE_WEBHOOK_ACK_RESPONSE });
+
+async function applyWebhookDatabaseWrites(
+  tx: typeof prisma,
+  event: Stripe.Event,
+  checkoutSubscription: Stripe.Subscription | null,
+  log: FastifyRequest["log"],
+): Promise<SubscriptionWebhookWriteResult> {
+  switch (event.type) {
+    case "checkout.session.completed":
+      if (!checkoutSubscription) {
+        return null;
+      }
+      return upsertSubscriptionFromStripe(tx, checkoutSubscription, log);
+    case "customer.subscription.created":
+    case "customer.subscription.updated":
+      return upsertSubscriptionFromStripe(tx, event.data.object, log, {
+        eventType: event.type,
+      });
+    case "customer.subscription.deleted":
+      return upsertSubscriptionFromStripe(
+        tx,
+        {
+          ...event.data.object,
+          status: "canceled",
+        },
+        log,
+        { eventType: event.type },
+      );
+    case "invoice.paid":
+      await handleInvoicePaid(tx, event.data.object, log);
+      return null;
+    case "invoice.payment_failed":
+      await handleInvoicePaymentFailed(tx, event.data.object, log);
+      return null;
+    default:
+      return null;
+  }
+}
 
 export async function stripeWebhookRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.addHook("onRoute", (routeOptions) => {
@@ -102,53 +150,90 @@ export async function stripeWebhookRoutes(fastify: FastifyInstance): Promise<voi
       // log, carries the Stripe event it belongs to.
       request.log = request.log.child({ stripeEventId: event.id, stripeEventType: event.type });
 
-      if (await isStripeWebhookEventProcessed(event.id)) {
-        request.log.info("stripe-webhook: duplicate event — skipping");
+      request.log.info("stripe-webhook: received event");
+
+      // An email cannot roll back. Claiming the event first would skip a retry after a
+      // failed send, so this path keeps the old order: send, mark the row, then record.
+      if (event.type === "customer.subscription.trial_will_end") {
+        if (await isStripeWebhookEventProcessed(event.id)) {
+          request.log.info("stripe-webhook: duplicate event — skipping");
+          return reply.status(200).send({ received: true });
+        }
+
+        try {
+          await handleTrialWillEnd(event.data.object, request.log);
+          await recordStripeWebhookEvent(event.id, event.type);
+        } catch (error) {
+          throw internal("failed_to_process_webhook", error);
+        }
+
         return reply.status(200).send({ received: true });
       }
 
-      request.log.info("stripe-webhook: received event");
-
-      try {
-        switch (event.type) {
-          case "checkout.session.completed":
-            await handleCheckoutSessionCompleted(event.data.object, request.log);
-            break;
-          case "customer.subscription.created":
-          case "customer.subscription.updated":
-            await upsertSubscriptionFromStripe(event.data.object, request.log, {
-              eventType: event.type,
-            });
-            break;
-          case "customer.subscription.deleted":
-            await upsertSubscriptionFromStripe(
-              {
-                ...event.data.object,
-                status: "canceled",
-              },
-              request.log,
-              { eventType: event.type },
-            );
-            break;
-          case "invoice.paid":
-            await handleInvoicePaid(event.data.object, request.log);
-            break;
-          case "invoice.payment_failed":
-            await handleInvoicePaymentFailed(event.data.object, request.log);
-            break;
-          case "customer.subscription.trial_will_end":
-            await handleTrialWillEnd(event.data.object, request.log);
-            break;
-          default:
-            break;
+      let checkoutSubscription: Stripe.Subscription | null = null;
+      if (event.type === "checkout.session.completed") {
+        try {
+          checkoutSubscription = await retrieveCheckoutSubscription(event.data.object, request.log);
+        } catch (error) {
+          throw internal("failed_to_process_webhook", error);
         }
+      }
 
-        await recordStripeWebhookEvent(event.id, event.type);
+      let writeResult: SubscriptionWebhookWriteResult;
+      try {
+        const outcome = await runInTransaction(prisma, async (tx) => {
+          const claimed = await claimStripeWebhookEvent(tx, event.id, event.type);
+          if (!claimed) {
+            return { kind: "duplicate" as const, writeResult: null };
+          }
+          const result = await applyWebhookDatabaseWrites(
+            tx,
+            event,
+            checkoutSubscription,
+            request.log,
+          );
+          return { kind: "applied" as const, writeResult: result };
+        });
+
+        if (outcome.kind === "duplicate") {
+          request.log.info("stripe-webhook: duplicate event — skipping");
+          return reply.status(200).send({ received: true });
+        }
+        ({ writeResult } = outcome);
       } catch (error) {
+        if (error instanceof SubscriptionUserMissingError) {
+          // The account was deleted. Stripe would retry a failure for days and it could never
+          // succeed, so the event is acknowledged. The warning is the record of it.
+          request.log.warn(
+            { userId: error.userId },
+            "stripe-webhook: user no longer exists — skipping subscription upsert",
+          );
+          await recordStripeWebhookEvent(event.id, event.type);
+          return reply.status(200).send({ received: true });
+        }
         // Handlers acknowledge events that can never be processed, so what reaches here is
         // unknown or transient. Answer 500 so Stripe retries, and keep the cause: the
         // error handler logs it and reports it.
         throw internal("failed_to_process_webhook", error);
+      }
+
+      if (writeResult?.analytics === "create") {
+        detachPromise(
+          captureSubscriptionCreate(
+            writeResult.userId,
+            writeResult.subscription,
+            writeResult.mirror,
+          ),
+        );
+      }
+      if (writeResult?.analytics === "cancel") {
+        detachPromise(
+          captureSubscriptionCancel(
+            writeResult.userId,
+            writeResult.subscription,
+            writeResult.mirror,
+          ),
+        );
       }
 
       return reply.status(200).send({ received: true });

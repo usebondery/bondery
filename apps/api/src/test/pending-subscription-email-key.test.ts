@@ -18,7 +18,7 @@ describe("pending subscription email key", () => {
   });
 
   it("stores a pending subscription twice for one email and keeps the second values", async () => {
-    await storePendingSubscription({
+    await storePendingSubscription(prisma, {
       cancelAtPeriodEnd: false,
       currentPeriodEnd: new Date("2026-01-01T00:00:00.000Z"),
       email: EMAIL,
@@ -27,7 +27,7 @@ describe("pending subscription email key", () => {
       stripeSubscriptionId: "sub_first",
     });
 
-    await storePendingSubscription({
+    await storePendingSubscription(prisma, {
       cancelAtPeriodEnd: true,
       currentPeriodEnd: new Date("2026-06-01T00:00:00.000Z"),
       email: EMAIL,

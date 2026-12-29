@@ -1,9 +1,11 @@
+import type { PrismaClient } from "@bondery/db";
 import type { FastifyBaseLogger } from "fastify";
 import type Stripe from "stripe";
 import { getSubscriptionIdFromInvoice } from "../stripe-helpers.js";
 import { resetPaymentFailureCount, setPaymentFailureCount } from "../subscription.js";
 
 export async function handleInvoicePaid(
+  db: PrismaClient,
   invoice: Stripe.Invoice,
   log?: FastifyBaseLogger,
 ): Promise<void> {
@@ -12,7 +14,7 @@ export async function handleInvoicePaid(
     return;
   }
 
-  const updated = await resetPaymentFailureCount(subscriptionId);
+  const updated = await resetPaymentFailureCount(db, subscriptionId);
   if (updated === 0) {
     log?.info({ subscriptionId }, "stripe-webhook: invoice paid, no subscription row yet");
     return;
@@ -21,6 +23,7 @@ export async function handleInvoicePaid(
 }
 
 export async function handleInvoicePaymentFailed(
+  db: PrismaClient,
   invoice: Stripe.Invoice,
   log?: FastifyBaseLogger,
 ): Promise<void> {
@@ -30,7 +33,7 @@ export async function handleInvoicePaymentFailed(
   }
 
   const attemptCount = invoice.attempt_count ?? 1;
-  const updated = await setPaymentFailureCount(subscriptionId, attemptCount);
+  const updated = await setPaymentFailureCount(db, subscriptionId, attemptCount);
   if (updated === 0) {
     log?.info(
       { attemptCount, subscriptionId },
