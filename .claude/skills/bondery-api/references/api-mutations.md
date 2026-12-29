@@ -109,6 +109,7 @@ Stripe API design: https://docs.stripe.com/api/customers/create — every create
 
 ## Checklist
 
+- [ ] All writes of the command commit together, see [atomic-writes.md](./atomic-writes.md)
 - [ ] Create returns `201` + full resource object (not just `{ id }`)
 - [ ] Update returns `200` + full updated resource object
 - [ ] Client uses response body directly — no follow-up GET (unless bulk/async exception)

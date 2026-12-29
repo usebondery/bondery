@@ -108,6 +108,7 @@ Do not run bare `prisma` or `pnpm exec prisma` from the repo root — it will no
 - [ ] Reusable raw SQL lives in `functions.sql` and uses parameterized application calls
 - [ ] No `$queryRawUnsafe` / `$executeRawUnsafe` string interpolation
 - [ ] Writes are batched where possible; no avoidable per-row query loop
+- [ ] Writes that belong together commit in one transaction (`../bondery-api/references/atomic-writes.md`)
 - [ ] Transactions contain database work only and remain short
 - [ ] Tenant-owned queries satisfy the `bondery-security` user-scoping checklist
 - [ ] `db:generate`, relevant migration/function command, and API checks pass

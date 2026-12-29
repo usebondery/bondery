@@ -2,7 +2,7 @@
 name: bondery-api
 description: >
   Bondery Fastify API contracts — transport wrappers, list pagination (offset/search/sort),
-  resource-keyed responses, mutations, Stripe-style errors, route registration order,
+  resource-keyed responses, mutations, atomic writes (ACID), Stripe-style errors, route registration order,
   mobile sync, rate limits, versioning, and MCP tool naming. Use when adding or changing API
   routes, client API calls, OpenAPI, sync protocol, API error codes, or MCP tools.
 metadata:
@@ -18,6 +18,7 @@ metadata:
 - Implementing client HTTP calls (webapp BFF, mobile, chrome extension)
 - Designing list endpoints, pagination, search, or sort behavior
 - Create/update mutation responses or error codes
+- Writing more than one row, or any mobile-synced table, in one command
 - Mobile offline sync (pull, outbox, materializers)
 - Rate limiting or API versioning questions
 - Adding or renaming MCP tools or prompts (`POST /mcp`)
@@ -34,6 +35,7 @@ metadata:
 - Expo mobile shareable query params are snake_case (`group_id` on `/contacts`) — see `references/url-query-params.md`
 - Webapp product deep links use `next_action=intended_action` (snake_case names and values) — not one-off flags — see [references/url-query-params.md](references/url-query-params.md)
 - Create returns `201` + full resource object — see `references/api-mutations.md`
+- One command is one database transaction. Use `withSyncedWrite` for a synced table and `runInTransaction` for other multi-statement writes. See [references/atomic-writes.md](references/atomic-writes.md).
 - Fastify routes use Zod + `fastify-zod-openapi` — not TypeBox
 - Registration order is published doc order — see `references/api-route-ordering.md`
 - MCP tool names are `{create|get|update|delete|search}_{resource}` — never `list_*` or `log_*` — see `references/mcp-tools.md`
@@ -47,6 +49,7 @@ metadata:
 | New list endpoint                                                        | [references/api-design.md](references/api-design.md)                 |
 | Client HTTP call                                                         | [references/api-usage.md](references/api-usage.md)                   |
 | Create/update response                                                   | [references/api-mutations.md](references/api-mutations.md)           |
+| Command that writes: transaction, lock, retry                            | [references/atomic-writes.md](references/atomic-writes.md)           |
 | Error codes (server)                                                     | [references/api-errors.md](references/api-errors.md)                 |
 | Fastify route / OpenAPI                                                  | [references/fastify-routes.md](references/fastify-routes.md)         |
 | HTTP status codes                                                        | [references/status-codes.md](references/status-codes.md)             |
@@ -74,6 +77,7 @@ For client error display and i18n, see the `bondery-ux` skill (`references/commo
 - [ ] Paginated list uses nested `pagination` with server-computed `hasMore` (offset only)
 - [ ] Paginated `ORDER BY` ends with a unique column (`id`) so pages cannot repeat a row — see `references/api-design.md#stable-page-order`
 - [ ] Create returns `201` + full resource object; mutations per `references/api-mutations.md`
+- [ ] Every command that writes is atomic and has a rollback test — see `references/atomic-writes.md`
 - [ ] New error code → catalog + `/docs/api/errors/{code}` + `en`/`cs`/`de` translations
 - [ ] `pnpm run generate:openapi -w api` — confirm doc order in diff
 - [ ] `pnpm run check:openapi` passes (includes route-order CI check)
