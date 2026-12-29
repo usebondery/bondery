@@ -148,4 +148,25 @@ describe("enrich queue writes are atomic", () => {
       before,
     );
   });
+
+  it("lets two parallel starts fill the queue once", async () => {
+    const ctx = await newUser();
+    const person = await prisma.people.create({
+      data: { firstName: "Ada", id: randomUUID(), userId: ctx.user.id },
+    });
+    await prisma.peopleSocial.create({
+      data: {
+        handle: "ada",
+        personId: person.id,
+        platform: "linkedin",
+        userId: ctx.user.id,
+      },
+    });
+
+    const [first, second] = await Promise.all([initEnrichQueue(ctx), initEnrichQueue(ctx)]);
+
+    assert.equal(first.totalEligible, 1);
+    assert.equal(second.totalEligible, 1);
+    assert.equal(await prisma.linkedinEnrichQueue.count({ where: { userId: ctx.user.id } }), 1);
+  });
 });

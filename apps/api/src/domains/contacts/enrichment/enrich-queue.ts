@@ -46,12 +46,15 @@ export async function initEnrichQueue(
         await tx.linkedinEnrichQueue.deleteMany({
           where: { userId: user.id },
         });
-        await tx.linkedinEnrichQueue.create({
-          data: {
-            personId,
-            status: "pending",
-            userId: user.id,
-          },
+        await tx.linkedinEnrichQueue.createMany({
+          data: [
+            {
+              personId,
+              status: "pending",
+              userId: user.id,
+            },
+          ],
+          skipDuplicates: true,
         });
       });
     } catch (error) {
@@ -64,25 +67,15 @@ export async function initEnrichQueue(
     return { totalEligible: 1 };
   }
 
-  let eligible: Awaited<ReturnType<typeof getLinkedinEnrichEligibleWithDb>>;
+  let totalEligible: number;
   try {
-    eligible = await getLinkedinEnrichEligibleWithDb(db, user.id, 25);
-  } catch (error) {
-    throw internal(
-      "contact_enrich_failed",
-      error instanceof Error ? error.message : "contact_enrich_failed",
-    );
-  }
-
-  const totalEligible = eligible.length;
-
-  try {
-    await runInTransaction(db, async (tx) => {
+    totalEligible = await runInTransaction(db, async (tx) => {
       await tx.linkedinEnrichQueue.deleteMany({
         where: { userId: user.id },
       });
-      if (totalEligible === 0) {
-        return;
+      const eligible = await getLinkedinEnrichEligibleWithDb(tx, user.id, 25);
+      if (eligible.length === 0) {
+        return 0;
       }
       await tx.linkedinEnrichQueue.createMany({
         data: eligible.map((row) => ({
@@ -90,7 +83,9 @@ export async function initEnrichQueue(
           status: "pending",
           userId: user.id,
         })),
+        skipDuplicates: true,
       });
+      return eligible.length;
     });
   } catch (error) {
     throw internal(
