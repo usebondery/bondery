@@ -2,7 +2,7 @@
 
 One API command is one database transaction. All of its writes commit, or none does.
 
-Design record: `docs/adr/0049-atomic-api-writes.mdx`. It lists the commands that do not follow this rule yet. Do not copy them.
+Design record: `docs/adr/0049-atomic-api-writes.mdx`. It lists what is not on this rule yet.
 
 ## What ACID means here
 
@@ -34,6 +34,8 @@ Biome enforces three rules (`biome/plugins/`):
 | `no-unsynced-sync-table-write`  | A write to a synced table in a file with no `withSyncedWrite` call and no `SyncedWrite` parameter |
 | `no-root-client-in-transaction` | A query on `prisma`, `db` or `domainDb(ctx)` inside a transaction callback                        |
 | `no-route-db-write`             | A Prisma write in `apps/api/src/routes/`                                                          |
+
+**Two transactions in a row are not atomic.** `await createContact(ctx, ...)` and then `await addToGroup(ctx, ...)` commit separately: a failure in the second leaves the contact without its group, and lint cannot see it. Open one `withSyncedWrite` and call both with `{ ...ctx, db: sw.db }`, so that they join it.
 
 Do not call `prisma.$transaction` around code that writes the sync log. Its client looks like the root client, so phones wake before the commit.
 
@@ -141,7 +143,7 @@ Examples: `apps/api/src/lib/sync/synced-write.test.ts`, `apps/api/src/test/dav-c
 
 ## Checklist
 
-- [ ] The command is one transaction, or one statement
+- [ ] The command is one transaction, or one statement. It does not call two writing functions one after another
 - [ ] A write to a synced table uses `withSyncedWrite`
 - [ ] Every query inside uses `sw.db` or the client that was passed in
 - [ ] No network or storage call inside the transaction

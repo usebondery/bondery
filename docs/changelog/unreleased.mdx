@@ -39,6 +39,11 @@ last_updated: 2026-12-29
 - Contacts: a merge that cannot copy the chosen photo changes nothing. Before, it could leave two half-merged contacts. A failed photo upload keeps the old photo.
 - Account: deleting an account works when file storage is down.
 - Self-hosting: a nightly job removes stored photos and company logos that no contact uses, including files that earlier failed deletes left behind. If you restore a backup, restore the database and the storage from the same time before you start the API.
+- Mobile app: a server fault no longer makes the app drop your change. The app keeps it and sends it again. A change that can never be saved no longer blocks the ones behind it.
+- Contacts: creating, editing and merging a contact save completely or not at all. If two people or devices edit the same contact at the same moment, one edit no longer silently replaces the other.
+- Chrome extension: saving a person stores the contact, the group and the LinkedIn history together. Two saves at the same moment no longer make two contacts.
+- Deleting several tags or groups deletes all of them or none.
+- Contacts file import: a failed photo no longer shows an error after the contacts were saved.
 - Tags, groups, important dates, your account name, LinkedIn history and Bondery imports save completely or not at all. Before, a failure in the middle could leave half of the change behind.
 - Bondery import: a ZIP with a tag that you already have no longer fails. The imported contacts get your existing tag. A contact that already has LinkedIn history keeps it.
 - Phones and synced devices get your new name after you change it in the account settings. Before, they kept the old one until a full sync.
