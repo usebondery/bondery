@@ -7,14 +7,11 @@ import { withSyncedWrite } from "../../lib/sync/synced-write.js";
 import type { DomainContext } from "../_shared/context.js";
 import { typeResult } from "./import-helpers.js";
 
-const PHOTO_UPLOAD_CONCURRENCY = 8;
-const PHOTO_FLAG_TRANSACTION_TIMEOUT_MS = 120_000;
-
 type InsertedPerson = { hasAvatar: boolean; id: string };
 
 /**
- * Upload the photo files first, with bounded concurrency and outside any transaction. Then set
- * `has_avatar` for every stored photo and write the sync log in one transaction.
+ * After the import commit, upload each photo and set `has_avatar` in its own transaction.
+ * A failed photo is counted as skipped and does not fail the import.
  */
 export async function attachImportedPhotos(options: {
   ctx: DomainContext;
@@ -28,49 +25,27 @@ export async function attachImportedPhotos(options: {
   const userId = ctx.user.id;
 
   const insertedById = new Map(insertedPeople.map((person) => [person.id, person]));
-  const photoEntries = [...photos.entries()];
-  const storedIds: string[] = [];
+  let storedCount = 0;
 
-  for (let index = 0; index < photoEntries.length; index += PHOTO_UPLOAD_CONCURRENCY) {
-    const chunk = photoEntries.slice(index, index + PHOTO_UPLOAD_CONCURRENCY);
-    const outcomes = await Promise.all(
-      chunk.map(async ([sourceId, buffer]): Promise<string | null> => {
-        const remappedId = remapPersonId(sourceId);
-        if (remappedId === userId || !insertedPersonIds.has(remappedId)) {
-          return null;
-        }
-        try {
-          await uploadContactAvatarFile(userId, remappedId, buffer, "image/jpeg");
-          return remappedId;
-        } catch {
-          return null;
-        }
-      }),
-    );
-
-    for (const remappedId of outcomes) {
-      if (!remappedId) {
-        continue;
-      }
-      storedIds.push(remappedId);
+  for (const [sourceId, buffer] of photos.entries()) {
+    const remappedId = remapPersonId(sourceId);
+    if (remappedId === userId || !insertedPersonIds.has(remappedId)) {
+      continue;
+    }
+    try {
+      await uploadContactAvatarFile(userId, remappedId, buffer, "image/jpeg");
+      await withSyncedWrite(ctx, async (sw) => {
+        await setContactHasAvatarSynced(sw, remappedId, true);
+      });
+      storedCount += 1;
       const person = insertedById.get(remappedId);
       if (person) {
         person.hasAvatar = true;
       }
+    } catch {
+      // A failed photo is skipped, as before, and does not fail the import.
     }
   }
 
-  if (storedIds.length > 0) {
-    await withSyncedWrite(
-      ctx,
-      async (sw) => {
-        for (const contactId of storedIds) {
-          await setContactHasAvatarSynced(sw, contactId, true);
-        }
-      },
-      { timeoutMs: PHOTO_FLAG_TRANSACTION_TIMEOUT_MS },
-    );
-  }
-
-  return typeResult(photos.size, storedIds.length, photosSkipped);
+  return typeResult(photos.size, storedCount, photosSkipped);
 }
