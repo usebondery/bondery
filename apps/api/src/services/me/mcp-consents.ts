@@ -3,6 +3,7 @@ import { resolveOAuthClientLogoUri } from "@bondery/helpers/auth/oauth-client-lo
 import type { DomainContext } from "../../domains/_shared/context.js";
 import { resolveTrustedOAuthClientIds } from "../../lib/auth/index.js";
 import { notFound } from "../../lib/platform/errors/http-errors.js";
+import { runInTransaction } from "../../lib/sync/run-in-transaction.js";
 
 function firstPartyClientIds(): Set<string> {
   return resolveTrustedOAuthClientIds() ?? new Set();
@@ -50,15 +51,19 @@ export async function revokeMcpConsent(ctx: DomainContext, consentId: string): P
   // JWTs stay valid until expiry (verification is JWKS-only). Revoking
   // stored refresh/access rows stops new tokens from this client.
   const revokedAt = new Date();
-  await prisma.$transaction([
-    prisma.oauthConsent.delete({ where: { id: existing.id } }),
-    prisma.oauthRefreshToken.updateMany({
-      data: { revoked: revokedAt },
-      where: { clientId: existing.clientId, userId: ctx.user.id },
-    }),
-    prisma.oauthAccessToken.updateMany({
-      data: { revoked: revokedAt },
-      where: { clientId: existing.clientId, userId: ctx.user.id },
-    }),
-  ]);
+  await runInTransaction(
+    prisma,
+    async (tx) => {
+      await tx.oauthConsent.delete({ where: { id: existing.id } });
+      await tx.oauthRefreshToken.updateMany({
+        data: { revoked: revokedAt },
+        where: { clientId: existing.clientId, userId: ctx.user.id },
+      });
+      await tx.oauthAccessToken.updateMany({
+        data: { revoked: revokedAt },
+        where: { clientId: existing.clientId, userId: ctx.user.id },
+      });
+    },
+    { timeoutMs: 15_000 },
+  );
 }

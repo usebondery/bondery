@@ -12,6 +12,7 @@
 import { prisma } from "@bondery/db";
 import type { FastifyBaseLogger } from "fastify";
 import { deleteOAuthArtifactsForUser } from "../auth/teardown-user.js";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 
 const BAN_REASON = "reviewer access ended";
 
@@ -35,23 +36,26 @@ export async function revokeReviewerGrant(
     return null;
   }
 
-  await prisma.$transaction([
-    prisma.reviewerAccess.update({
-      data: { revokedAt: new Date() },
-      where: { id: grant.id },
-    }),
-    prisma.user.update({
-      data: { banned: true, banReason: BAN_REASON },
-      where: { id: grant.userId },
-    }),
-    prisma.session.deleteMany({ where: { userId: grant.userId } }),
-    prisma.apikey.updateMany({
-      data: { enabled: false },
-      where: { referenceId: grant.userId },
-    }),
-  ]);
-
-  await deleteOAuthArtifactsForUser(grant.userId);
+  await runInTransaction(
+    prisma,
+    async (tx) => {
+      await tx.reviewerAccess.update({
+        data: { revokedAt: new Date() },
+        where: { id: grant.id },
+      });
+      await tx.user.update({
+        data: { banned: true, banReason: BAN_REASON },
+        where: { id: grant.userId },
+      });
+      await tx.session.deleteMany({ where: { userId: grant.userId } });
+      await tx.apikey.updateMany({
+        data: { enabled: false },
+        where: { referenceId: grant.userId },
+      });
+      await deleteOAuthArtifactsForUser(grant.userId, tx);
+    },
+    { timeoutMs: 15_000 },
+  );
 
   log?.info(
     { label: grant.label, reviewerAccessId: grant.id, userId: grant.userId },

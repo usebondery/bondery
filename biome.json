@@ -1075,6 +1075,7 @@
     "./biome/plugins/no-unsynced-sync-table-write.grit",
     "./biome/plugins/no-root-client-in-transaction.grit",
     "./biome/plugins/no-route-db-write.grit",
+    "./biome/plugins/no-direct-transaction.grit",
     "./biome/plugins/use-notification-template.grit",
     "./biome/plugins/use-shared-checkbox.grit",
     "./biome/plugins/use-link-component.grit",

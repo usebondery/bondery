@@ -59,4 +59,5 @@ Remove a line when its command follows the rule.
 - One failed statement ends the transaction. Code that caught a unique violation and went on must use `skipDuplicates`, and that needs a real constraint.
 - New constraints need a cleanup of existing duplicates first. Each one ships as its own migration.
 - A 5xx that repeats forever blocks the outbox of that phone. Domain code must answer 4xx for a fault that a retry cannot fix.
-- Three Biome rules enforce this: `no-unsynced-sync-table-write`, `no-root-client-in-transaction` and `no-route-db-write`. They read one file at a time. They cannot see a command that opens two transactions one after another: a review and a rollback test must find that.
+- The two wrappers open every transaction of the API. `runInTransaction` also takes an isolation level, for reads that need one snapshot.
+- Four Biome rules enforce this: `no-unsynced-sync-table-write`, `no-root-client-in-transaction`, `no-route-db-write` and `no-direct-transaction`. They read one file at a time. They cannot see a command that opens two transactions one after another: a review and a rollback test must find that.
