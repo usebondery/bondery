@@ -69,7 +69,6 @@ function resolveScalarUpdates(
   const rightPersonSync = toSyncRow(rightPerson as unknown as Record<string, unknown>);
 
   const scalarUpdates: Prisma.PeopleUncheckedUpdateManyInput = {};
-  let gisPointEwkt: string | null | undefined;
 
   for (const [field, dbColumn] of Object.entries(MERGEABLE_SCALAR_FIELDS)) {
     const mergeField = field as MergeConflictField;
@@ -81,11 +80,7 @@ function resolveScalarUpdates(
     }
 
     if (!hasMeaningfulValue(leftValue)) {
-      if (mergeField === "gisPoint") {
-        gisPointEwkt = rightValue as string;
-      } else {
-        (scalarUpdates as Record<string, unknown>)[field] = rightValue;
-      }
+      (scalarUpdates as Record<string, unknown>)[field] = rightValue;
       continue;
     }
 
@@ -94,11 +89,7 @@ function resolveScalarUpdates(
     }
 
     if (resolveConflictChoice(conflictResolutions, mergeField) === "right") {
-      if (mergeField === "gisPoint") {
-        gisPointEwkt = rightValue as string;
-      } else {
-        (scalarUpdates as Record<string, unknown>)[field] = rightValue;
-      }
+      (scalarUpdates as Record<string, unknown>)[field] = rightValue;
     }
   }
 
@@ -110,7 +101,7 @@ function resolveScalarUpdates(
 
   scalarUpdates.updatedAt = new Date();
 
-  return { gisPointEwkt, scalarUpdates };
+  return scalarUpdates;
 }
 
 async function writeMergedPerson(
@@ -120,35 +111,11 @@ async function writeMergedPerson(
   conflictResolutions: MergeResolutions,
 ): Promise<void> {
   const leftPersonId = leftPerson.id;
-  const { gisPointEwkt, scalarUpdates } = resolveScalarUpdates(
-    leftPerson,
-    rightPerson,
-    conflictResolutions,
-  );
-
   await sw.db.people.updateMany({
-    data: scalarUpdates,
+    data: resolveScalarUpdates(leftPerson, rightPerson, conflictResolutions),
     where: { id: leftPersonId, userId: sw.userId },
   });
   sw.touch("people", [leftPersonId]);
-
-  if (gisPointEwkt !== undefined) {
-    if (gisPointEwkt) {
-      await sw.db.$executeRaw`
-        UPDATE people
-        SET "gisPoint" = ST_GeogFromText(${gisPointEwkt}),
-            updated_at = NOW()
-        WHERE id = ${leftPersonId}::uuid AND user_id = ${sw.userId}::uuid
-      `;
-    } else {
-      await sw.db.$executeRaw`
-        UPDATE people
-        SET "gisPoint" = NULL,
-            updated_at = NOW()
-        WHERE id = ${leftPersonId}::uuid AND user_id = ${sw.userId}::uuid
-      `;
-    }
-  }
 }
 
 /** Merge two contacts on the transaction of `sw`. */
