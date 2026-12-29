@@ -15,6 +15,7 @@ import {
   toFullNameKey,
 } from "../../lib/contacts/merge-helpers.js";
 import type { extractAvatarOptions } from "../../lib/data/select-fragments.js";
+import { runInTransaction } from "../../lib/sync/run-in-transaction.js";
 import { hydrateMergeRecommendations } from "../../services/contacts/merge-recommendations.js";
 import { type DomainContext, DomainError } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
@@ -170,8 +171,10 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
   const people = peopleRows;
   if (people.length < 2) {
     if (existingRows.length > 0) {
-      await db.peopleMergeRecommendation.deleteMany({
-        where: { isDeclined: false, userId },
+      await runInTransaction(db, async (tx) => {
+        await tx.peopleMergeRecommendation.deleteMany({
+          where: { isDeclined: false, userId },
+        });
       });
     }
 
@@ -301,12 +304,23 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
     (candidate) => !existingByPair.has(`${candidate.leftPersonId}|${candidate.rightPersonId}`),
   ).length;
 
-  for (const candidate of candidates) {
-    const key = `${candidate.leftPersonId}|${candidate.rightPersonId}`;
-    const existing = existingByPair.get(key);
+  const staleActiveIds = existingRows
+    .filter((row) => !row.isDeclined)
+    .filter((row) => !nextPairKeys.has(`${row.leftPersonId}|${row.rightPersonId}`))
+    .map((row) => row.id);
+  const newCandidates = candidates.filter(
+    (candidate) => !existingByPair.has(`${candidate.leftPersonId}|${candidate.rightPersonId}`),
+  );
 
-    if (existing) {
-      await db.peopleMergeRecommendation.update({
+  await runInTransaction(db, async (tx) => {
+    for (const candidate of candidates) {
+      const existing = existingByPair.get(`${candidate.leftPersonId}|${candidate.rightPersonId}`);
+      if (!existing) {
+        continue;
+      }
+
+      // Score and reasons can change. A decline is a user decision and stays.
+      await tx.peopleMergeRecommendation.update({
         data: {
           algorithmVersion: MERGE_RECOMMENDATION_ALGORITHM_VERSION,
           reasons: candidate.reasons,
@@ -315,32 +329,29 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
         },
         where: { id: existing.id },
       });
-      continue;
     }
 
-    await db.peopleMergeRecommendation.create({
-      data: {
-        algorithmVersion: MERGE_RECOMMENDATION_ALGORITHM_VERSION,
-        isDeclined: false,
-        leftPersonId: candidate.leftPersonId,
-        reasons: candidate.reasons,
-        rightPersonId: candidate.rightPersonId,
-        score: candidate.score,
-        userId,
-      },
-    });
-  }
+    if (newCandidates.length > 0) {
+      await tx.peopleMergeRecommendation.createMany({
+        data: newCandidates.map((candidate) => ({
+          algorithmVersion: MERGE_RECOMMENDATION_ALGORITHM_VERSION,
+          isDeclined: false,
+          leftPersonId: candidate.leftPersonId,
+          reasons: candidate.reasons,
+          rightPersonId: candidate.rightPersonId,
+          score: candidate.score,
+          userId,
+        })),
+        skipDuplicates: true,
+      });
+    }
 
-  const staleActiveIds = existingRows
-    .filter((row) => !row.isDeclined)
-    .filter((row) => !nextPairKeys.has(`${row.leftPersonId}|${row.rightPersonId}`))
-    .map((row) => row.id);
-
-  if (staleActiveIds.length > 0) {
-    await db.peopleMergeRecommendation.deleteMany({
-      where: { id: { in: staleActiveIds }, userId },
-    });
-  }
+    if (staleActiveIds.length > 0) {
+      await tx.peopleMergeRecommendation.deleteMany({
+        where: { id: { in: staleActiveIds }, userId },
+      });
+    }
+  });
 
   return newCandidatesCount;
 }
