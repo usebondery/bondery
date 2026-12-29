@@ -76,7 +76,7 @@ export async function ensureDefaultSettings(ctx: DomainContext) {
       where: { userId: user.id },
     });
   } catch (error) {
-    // Prisma upsert is a read then a write. Two first requests can both insert.
+    // Query log: upsert SELECTs by user_id, then INSERTs. Two first requests can both insert.
     if (isUniqueViolation(error)) {
       return await db.userSettings.findUniqueOrThrow({ where: { userId: user.id } });
     }
@@ -198,7 +198,7 @@ export async function updateUserSettings(ctx: DomainContext, input: UpdateSettin
       where: { userId: user.id },
     })
     .catch((error: unknown) => {
-      // Prisma upsert is a read then a write. Two first requests can both insert.
+      // Query log: upsert SELECTs by user_id, then INSERTs. Two first requests can both insert.
       if (!isUniqueViolation(error)) {
         throw error;
       }
