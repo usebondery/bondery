@@ -13,6 +13,7 @@ import { CARDDAV_LIMITS } from "@bondery/schemas";
 import { type DomainContext, DomainError } from "../../domains/_shared/context.js";
 import { ensureAddressBook } from "../../lib/carddav/address-book.js";
 import { enqueueCarddavFirstBuild } from "../../lib/jobs/carddav-jobs.js";
+import { runInTransaction } from "../../lib/sync/run-in-transaction.js";
 import { captureProductEvent } from "../analytics/posthog-capture.js";
 import { assertCardDavAllowed } from "./assert-card-dav-allowed.js";
 import {
@@ -80,7 +81,8 @@ export async function createCarddavDevice(
 
   let createdKeyId: string | null = null;
   try {
-    const result = await prisma.$transaction(
+    const result = await runInTransaction(
+      prisma,
       async (tx) => {
         await lockUserDevices(tx, user.id);
 
@@ -103,7 +105,7 @@ export async function createCarddavDevice(
         });
         return { device: mapDevice(device), password: key.password };
       },
-      { timeout: DEVICE_TRANSACTION_TIMEOUT_MS },
+      { timeoutMs: DEVICE_TRANSACTION_TIMEOUT_MS },
     );
 
     await enqueueCarddavFirstBuild(user.id, ctx.log);
@@ -128,7 +130,7 @@ export async function renameCarddavDevice(
 ): Promise<CarddavDevice> {
   const { user } = ctx;
 
-  return prisma.$transaction(async (tx) => {
+  return runInTransaction(prisma, async (tx) => {
     await lockUserDevices(tx, user.id);
 
     const existing = await tx.carddavDevice.findFirst({
@@ -167,7 +169,8 @@ export async function rotateCarddavDevice(
 
   let newKeyId: string | null = null;
   try {
-    const result = await prisma.$transaction(
+    const result = await runInTransaction(
+      prisma,
       async (tx) => {
         await lockUserDevices(tx, user.id);
 
@@ -189,7 +192,7 @@ export async function rotateCarddavDevice(
         });
         return { device: mapDevice(device), oldKeyId: existing.apiKeyId, password: key.password };
       },
-      { timeout: DEVICE_TRANSACTION_TIMEOUT_MS },
+      { timeoutMs: DEVICE_TRANSACTION_TIMEOUT_MS },
     );
 
     await deleteDeviceKey(result.oldKeyId, user.id, ctx.log);
@@ -216,7 +219,8 @@ export async function rotateCarddavDevice(
 export async function deleteCarddavDevice(ctx: DomainContext, deviceId: string): Promise<void> {
   const { user } = ctx;
 
-  const apiKeyId = await prisma.$transaction(
+  const apiKeyId = await runInTransaction(
+    prisma,
     async (tx) => {
       await lockUserDevices(tx, user.id);
 
@@ -237,7 +241,7 @@ export async function deleteCarddavDevice(ctx: DomainContext, deviceId: string):
       }
       return existing.apiKeyId;
     },
-    { timeout: DEVICE_TRANSACTION_TIMEOUT_MS },
+    { timeoutMs: DEVICE_TRANSACTION_TIMEOUT_MS },
   );
 
   await forgetKeys([apiKeyId], ctx.log);
@@ -255,7 +259,7 @@ export async function resumeCarddavDevice(
 ): Promise<CarddavDevice> {
   const { user } = ctx;
 
-  const resumed = await prisma.$transaction(async (tx) => {
+  const resumed = await runInTransaction(prisma, async (tx) => {
     const updated = await tx.carddavDevice.updateMany({
       data: { pausedAt: null },
       where: { id: deviceId, userId: user.id },

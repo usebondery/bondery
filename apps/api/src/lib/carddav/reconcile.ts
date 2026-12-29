@@ -8,6 +8,7 @@
  */
 import { type PrismaClient, prisma } from "@bondery/db";
 import { CARDDAV_LIMITS } from "@bondery/schemas";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 import { ensureAddressBook } from "./address-book.js";
 import { AddressBookLockTimeoutError, isLockTimeout } from "./address-book-lock.js";
 import { getAddressBookState } from "./card-store.js";
@@ -21,7 +22,7 @@ import { foldPersons, NOT_MYSELF } from "./fold-persons.js";
 const CARDDAV_PROJECTION_VERSION = 3;
 
 /** Transaction limits sized for one chunk of 500 persons with their child rows. */
-const CHUNK_TRANSACTION = { maxWait: 5000, timeout: 60_000 } as const;
+const CHUNK_TRANSACTION = { maxWaitMs: 5000, timeoutMs: 60_000 } as const;
 
 interface ReconcileOptions {
   /**
@@ -255,17 +256,20 @@ async function incrementalChunk(
 }
 
 async function runChunk(userId: string, chunkLimit: number): Promise<ChunkOutcome> {
-  return prisma.$transaction(async (transaction) => {
-    const tx = transaction as unknown as PrismaClient;
-    const book = await lockAddressBook(tx, userId);
-    if (!book) {
-      return { kind: "busy" };
-    }
-    if (book.projectionVersion < CARDDAV_PROJECTION_VERSION) {
-      return rebuildChunk(tx, userId, book, chunkLimit);
-    }
-    return incrementalChunk(tx, userId, book, chunkLimit);
-  }, CHUNK_TRANSACTION);
+  return runInTransaction(
+    prisma,
+    async (tx) => {
+      const book = await lockAddressBook(tx, userId);
+      if (!book) {
+        return { kind: "busy" };
+      }
+      if (book.projectionVersion < CARDDAV_PROJECTION_VERSION) {
+        return rebuildChunk(tx, userId, book, chunkLimit);
+      }
+      return incrementalChunk(tx, userId, book, chunkLimit);
+    },
+    CHUNK_TRANSACTION,
+  );
 }
 
 /**

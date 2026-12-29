@@ -1,8 +1,13 @@
 import { prisma } from "@bondery/db";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 import { formatFirstSyncToken, formatSyncToken, parseSyncToken } from "./card-store.js";
 
 /** A read-only snapshot is small and fast. These limits only guard a stuck connection. */
-const SYNC_TRANSACTION = { maxWait: 5000, timeout: 30_000 } as const;
+const SYNC_TRANSACTION = {
+  isolationLevel: "RepeatableRead",
+  maxWaitMs: 5000,
+  timeoutMs: 30_000,
+} as const;
 
 /** One card that changed after the token the device sent. */
 interface SyncChange {
@@ -105,7 +110,8 @@ async function readSyncChanges(
     return { kind: "invalid-token" };
   }
 
-  return prisma.$transaction(
+  return runInTransaction(
+    prisma,
     async (tx) => {
       await tx.$executeRaw`SET TRANSACTION READ ONLY`;
       const book = await tx.carddavAddressBook.findUnique({
@@ -165,7 +171,7 @@ async function readSyncChanges(
         syncToken: syncTokenOut,
       } as const;
     },
-    { ...SYNC_TRANSACTION, isolationLevel: "RepeatableRead" },
+    SYNC_TRANSACTION,
   );
 }
 

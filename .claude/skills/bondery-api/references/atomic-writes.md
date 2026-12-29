@@ -27,17 +27,20 @@ Postgres gives these guarantees inside one transaction only. Object storage, Str
 - `withSyncedWrite`: `apps/api/src/lib/sync/synced-write.ts`
 - `runInTransaction`: `apps/api/src/lib/sync/run-in-transaction.ts`
 
-Biome enforces three rules (`biome/plugins/`):
+Do not call `prisma.$transaction`: these two wrappers open every transaction in `apps/api`.
+
+Reads that must agree with each other: `runInTransaction(prisma, fn, { isolationLevel: "RepeatableRead" })`. Every read in `fn` then sees the same data. Only the call that opens the transaction can set the level. Prisma ignores it on a joined transaction without an error, so the wrapper throws.
+
+Biome enforces four rules (`biome/plugins/`):
 
 | Rule                            | Error                                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `no-unsynced-sync-table-write`  | A write to a synced table in a file with no `withSyncedWrite` call and no `SyncedWrite` parameter |
 | `no-root-client-in-transaction` | A query on `prisma`, `db` or `domainDb(ctx)` inside a transaction callback                        |
 | `no-route-db-write`             | A Prisma write in `apps/api/src/routes/`                                                          |
+| `no-direct-transaction`         | A direct `$transaction` call in `apps/api/src`, outside the wrapper                               |
 
 **Two transactions in a row are not atomic.** `await createContact(ctx, ...)` and then `await addToGroup(ctx, ...)` commit separately: a failure in the second leaves the contact without its group, and lint cannot see it. Open one `withSyncedWrite` and call both with `{ ...ctx, db: sw.db }`, so that they join it.
-
-Do not call `prisma.$transaction` around code that writes the sync log. Its client looks like the root client, so phones wake before the commit.
 
 ## The pattern
 

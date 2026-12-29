@@ -1,8 +1,13 @@
 import { prisma } from "@bondery/db";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 import { type AddressBookState, formatSyncToken } from "./card-store.js";
 
 /** A read-only snapshot is small and fast. These limits only guard a stuck connection. */
-const SNAPSHOT_TRANSACTION = { maxWait: 5000, timeout: 30_000 } as const;
+const SNAPSHOT_TRANSACTION = {
+  isolationLevel: "RepeatableRead",
+  maxWaitMs: 5000,
+  timeoutMs: 30_000,
+} as const;
 
 interface AddressBookSnapshot {
   /** Live cards, href and ETag only, ordered by href. Empty when the caller asked for none. */
@@ -23,7 +28,8 @@ async function readAddressBookSnapshot(
   userId: string,
   includeCards: boolean,
 ): Promise<AddressBookSnapshot | null> {
-  return prisma.$transaction(
+  return runInTransaction(
+    prisma,
     async (tx) => {
       await tx.$executeRaw`SET TRANSACTION READ ONLY`;
       const book = await tx.carddavAddressBook.findUnique({
@@ -53,7 +59,7 @@ async function readAddressBookSnapshot(
         },
       };
     },
-    { ...SNAPSHOT_TRANSACTION, isolationLevel: "RepeatableRead" },
+    SNAPSHOT_TRANSACTION,
   );
 }
 
