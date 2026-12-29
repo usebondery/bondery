@@ -48,7 +48,7 @@ export function prepareBonderyImport(ctx: DomainContext, parsed: ParsedBonderyEx
 
   const knownGroupIds = new Set(groupRows.map((row) => row.id));
 
-  const personRows = peopleToInsert.map((person) => ({
+  const personRows: Prisma.PeopleCreateManyInput[] = peopleToInsert.map((person) => ({
     ...clampContactIdentity({
       firstName: person.firstName,
       headline: person.headline,
