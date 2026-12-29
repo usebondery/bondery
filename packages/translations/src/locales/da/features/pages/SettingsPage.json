@@ -74,10 +74,6 @@
     "TestRequestLabel": "Testanmodning",
     "Title": "API-nøgler"
   },
-  "Apps": {
-    "Description": "Administrer Bondery-apps forbundet til din konto.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV holder en Bondery-adressebog på din telefon eller computer. En ændring på den ene side når den anden.",
     "AddDeviceButton": "Tilføj enhed",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Kontakter",
     "CategorySocials": "Sociale medier",
     "Connections": {
-      "Description": "Apps og værktøjer, der læser og ændrer Bondery-data.",
       "Title": "Tovejsforbindelser"
     },
     "CouldNotDeleteAccount": "Kunne ikke slette kontoen",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Konto slettet",
     "DeletingAccount": "Sletter konto",
     "Destinations": {
-      "Description": "Data, der sendes ud af Bondery.",
       "Title": "Destinationer"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Tilføjer personer, mens du browser på LinkedIn og Instagram.",
       "ContinuousTitle": "Kontinuerlig synkronisering",
-      "Description": "Data, der indgår i Bondery.",
       "Title": "Kilder"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Forbinder til {provider}",
     "CouldNotLink": "Det var ikke muligt at knytte den konto",
     "DesktopApp": "Desktop-App (PWA)",
-    "DesktopAppInstalledTooltip": "Appen er installeret på denne enhed.",
-    "DesktopAppTileTooltip": "Installer Bondery som en app på din computer. Den åbner i sit eget vindue.",
     "ExtensionModalTitle": "Browserudvidelse",
     "GitHub": "GitHub",
     "InstallAction": "Installer",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Er du sikker på, at du vil fjerne tilknytningen til din {provider}-konto? Du kan altid tilknytte den igen.",
     "UnlinkError": "{provider} kunne ikke fjernes"
   },
+  "Navigation": {
+    "Advanced": "Avanceret",
+    "General": "Generelt",
+    "InstallApp": "Installer appen"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Kunne ikke opdatere datoformatet",
     "CouldNotUpdateDefaultPhoneCountry": "Kunne ikke opdatere standardlandekode",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Følg sprog",
     "DateFormatMdy": "Måned først",
     "DateFormatSearch": "Søg datoformat…",
-    "DateFormatTooltip": "Styrer hvordan kalenderdatoer vises. Klokkeslæt følger stadig dit urformat.",
     "DateFormatUpdateError": "Kunne ikke opdatere datoformat",
     "DateFormatYmd": "År først",
     "DefaultPhoneCountry": "Standardlandekode",
@@ -651,7 +646,6 @@
     "Language": "Sprog",
     "LanguageDescription": "Bruges som appsprog",
     "LanguageSearch": "Søg sprog…",
-    "LanguageTooltip": "Angiver sproget i appens brugerflade.",
     "LanguageUpdateError": "Kunne ikke opdatere sprog",
     "Light": "Lys",
     "PleaseWait": "Vent",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Kunne ikke opdatere påmindelsestid",
     "System": "System",
     "Theme": "Tema",
-    "ThemeTooltip": "Angiver om appen bruger lyst, mørkt eller systemtema.",
     "ThemeUpdateError": "Kunne ikke opdatere tema",
     "TimeFormat": "Tidsformat",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24-timers",
-    "TimeFormatTooltip": "Angiver, hvordan tid vises i appen (24-timers eller AM/PM).",
     "TimeFormatUpdateError": "Kunne ikke opdatere tidsformat",
     "Timezone": "Tidszone",
     "TimezoneDescription": "Bruges til lokale tidspunkter og korrekt planlægning af påmindelser",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Opgrader til Premium"
   },
   "Support": {
-    "ContactDescription": "Har du et spørgsmål eller brug for hjælp? Kontakt os direkte.",
     "ContactTitle": "Kontakt os",
-    "DocumentationDescription": "Gennemse vejledninger og referencer for at få mest ud af Bondery.",
     "DocumentationTitle": "Dokumentation",
-    "FeedbackDescription": "Hjælp os med at forbedre Bondery ved at dele dine tanker.",
     "FeedbackTitle": "Send feedback",
     "Title": "Support"
   },

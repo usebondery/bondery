@@ -74,10 +74,6 @@
     "TestRequestLabel": "Testovací požiadavka",
     "Title": "API kľúče"
   },
-  "Apps": {
-    "Description": "Spravujte aplikácie Bondery prepojené s vaším účtom.",
-    "Title": "Aplikácie"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV drží adresár Bondery vo vašom telefóne alebo počítači. Zmena na jednej strane sa objaví na druhej.",
     "AddDeviceButton": "Pridať zariadenie",
@@ -215,7 +211,6 @@
     "CategoryContacts": "Kontakty",
     "CategorySocials": "Sociálne siete",
     "Connections": {
-      "Description": "Aplikácie a nástroje, ktoré čítajú a menia údaje v Bondery.",
       "Title": "Obojsmerné prepojenia"
     },
     "CouldNotDeleteAccount": "Nepodarilo sa vymazať účet",
@@ -230,7 +225,6 @@
     "DeleteSuccess": "Účet bol odstránený",
     "DeletingAccount": "Mazanie účte",
     "Destinations": {
-      "Description": "Údaje, ktoré opúšťajú Bondery.",
       "Title": "Ciele"
     },
     "Export": {
@@ -426,7 +420,6 @@
     "Sources": {
       "ContinuousDescription": "Pridáva ľudí počas prehliadania LinkedIn a Instagramu.",
       "ContinuousTitle": "Neustála synchronizácia",
-      "Description": "Údaje, ktoré prichádzajú do Bondery.",
       "Title": "Zdroje"
     },
     "ThunderbirdImport": {
@@ -601,8 +594,6 @@
     "Connecting": "Pripájanie k {provider}",
     "CouldNotLink": "Nepodarilo sa prepojiť tento účet",
     "DesktopApp": "Desktopová aplikácia (PWA)",
-    "DesktopAppInstalledTooltip": "Aplikácia je nainštalovaná v tomto zariadení.",
-    "DesktopAppTileTooltip": "Nainštalujte Bondery ako aplikáciu do počítača. Otvorí sa vo vlastnom okne.",
     "ExtensionModalTitle": "Rozšírenie prehliadače",
     "GitHub": "GitHub",
     "InstallAction": "Nainštalovať",
@@ -634,6 +625,11 @@
     "UnlinkConfirmation": "Naozaj chcete odpojiť svoj účet {provider}? Môžete ho kedykoľvek znova prepojiť.",
     "UnlinkError": "Nepodarilo sa odpojiť {provider}"
   },
+  "Navigation": {
+    "Advanced": "Pokročilé",
+    "General": "Všeobecné",
+    "InstallApp": "Nainštalovať aplikáciu"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Nepodarilo sa aktualizovať formát dátumu",
     "CouldNotUpdateDefaultPhoneCountry": "Nepodarilo sa aktualizovať predvolený kód krajiny",
@@ -648,7 +644,6 @@
     "DateFormatLocale": "Podľa jazyka",
     "DateFormatMdy": "Mesiac prvý",
     "DateFormatSearch": "Hľadať formát dátumu…",
-    "DateFormatTooltip": "Určuje zobrazenie kalendárnych dátumov. Časy zostávajú podľa formátu hodín.",
     "DateFormatUpdateError": "Formát dátumu sa nepodarilo aktualizovať",
     "DateFormatYmd": "Rok prvý",
     "DefaultPhoneCountry": "Predvolené kód krajina",
@@ -659,7 +654,6 @@
     "Language": "Jazyk",
     "LanguageDescription": "Používa sa pre jazyk rozhrania v aplikácii Bondery.",
     "LanguageSearch": "Hľadať jazyk…",
-    "LanguageTooltip": "Nastaví jazyk používaný v celej aplikácii.",
     "LanguageUpdateError": "Aktualizácia jazyka zlyhala",
     "Light": "Svetlý",
     "PleaseWait": "Počkajte, prosím",
@@ -672,12 +666,10 @@
     "ReminderTimeUpdateError": "Aktualizácia času upozornenie zlyhala",
     "System": "Systém",
     "Theme": "Téma",
-    "ThemeTooltip": "Určuje, či aplikácia používa svetlú, tmavú alebo systémovú tému.",
     "ThemeUpdateError": "Aktualizácia témy zlyhala",
     "TimeFormat": "Formát času",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24hodinový",
-    "TimeFormatTooltip": "Určuje, ako sa v aplikácii zobrazujú časy (24-hodinové alebo AM/PM).",
     "TimeFormatUpdateError": "Aktualizácia formátu času zlyhala",
     "Timezone": "Časové pásmo",
     "TimezoneDescription": "Používá sa pre správné zobrazenie miestnejho času a plánování pripomienok.",
@@ -781,11 +773,8 @@
     "UpgradeToPremium": "Prejsť na Premium"
   },
   "Support": {
-    "ContactDescription": "Máte otázku alebo potrebujete pomoc? Napište nám.",
     "ContactTitle": "Kontaktujte nás",
-    "DocumentationDescription": "Prohlédnete si prúvodce, tútoriály a reference pre lepší využití Bondery.",
     "DocumentationTitle": "Dokumentácia",
-    "FeedbackDescription": "Pomozte nám vylepšit Bondery zdieľaniem vašich názorú.",
     "FeedbackTitle": "Odoslať spätnú väzbu",
     "Title": "Podpora"
   },

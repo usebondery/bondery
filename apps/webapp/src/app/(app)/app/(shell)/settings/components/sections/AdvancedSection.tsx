@@ -3,14 +3,16 @@
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
-import { Group, Switch, Text } from "@mantine/core";
+import { Switch } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { applyPostHogConsentState } from "@/lib/analytics/client";
 import { saveAnalyticsConsent, savedAnalyticsConsent } from "@/lib/analytics/consent";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useSettingsQuery, useUpdateSettingsMutation } from "@/lib/query/hooks/useSettings";
+import { SettingsGroup } from "../layout/SettingsGroup";
+import { SettingsRow } from "../layout/SettingsRow";
 
-export function ProductAnalyticsSection() {
+export function AdvancedSection() {
   const t = useSettingsPageTranslations("DataManagement.ProductAnalytics");
   const tCommon = useCommonTranslations();
   const { data: settingsResult } = useSettingsQuery();
@@ -38,26 +40,16 @@ export function ProductAnalyticsSection() {
   };
 
   return (
-    <Group align="flex-start" justify="space-between" wrap="nowrap">
-      <div style={{ flex: 1 }}>
-        <Text fw={500} mb={4} size="sm">
-          {t("Title")}
-        </Text>
-        <Text c="dimmed" size="xs">
-          {t("Description")}
-        </Text>
-      </div>
-      <Switch
-        aria-label={t("SwitchLabel")}
-        checked={enabled}
-        disabled={updateSettings.isPending}
-        onChange={(event) => detachPromise(handleToggle(event.currentTarget.checked))}
-        styles={{
-          body: { alignItems: "center" },
-          labelWrapper: { display: "none" },
-          root: { alignItems: "center", display: "flex", height: 36 },
-        }}
-      />
-    </Group>
+    <SettingsGroup>
+      <SettingsRow description={t("Description")} kind="switch" title={t("Title")}>
+        <Switch
+          aria-label={t("SwitchLabel")}
+          checked={enabled}
+          disabled={updateSettings.isPending}
+          onChange={(event) => detachPromise(handleToggle(event.currentTarget.checked))}
+          styles={{ labelWrapper: { display: "none" } }}
+        />
+      </SettingsRow>
+    </SettingsGroup>
   );
 }

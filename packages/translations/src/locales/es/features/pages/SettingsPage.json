@@ -74,10 +74,6 @@
     "TestRequestLabel": "Test request",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Manage Bondery apps connected to your account.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV mantiene una agenda de Bondery en tu móvil o tu ordenador. Un cambio en un lado llega al otro.",
     "AddDeviceButton": "Añadir dispositivo",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
     "Connections": {
-      "Description": "Aplicaciones y herramientas que leen y modifican datos de Bondery.",
       "Title": "Conexiones bidireccionales"
     },
     "CouldNotDeleteAccount": "No se ha podido borrar la cuenta",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Cuenta eliminada",
     "DeletingAccount": "Deleting account",
     "Destinations": {
-      "Description": "Datos que salen de Bondery.",
       "Title": "Destinos"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Añade contactos mientras navegas por LinkedIn e Instagram.",
       "ContinuousTitle": "Sincronización continua",
-      "Description": "Datos que llegan a Bondery.",
       "Title": "Fuentes"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Connecting to {provider}",
     "CouldNotLink": "No se ha podido vincular esa cuenta",
     "DesktopApp": "Desktop App (PWA)",
-    "DesktopAppInstalledTooltip": "La aplicación está instalada en este dispositivo.",
-    "DesktopAppTileTooltip": "Instala Bondery como aplicación en tu ordenador. Se abre en su propia ventana.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Are you sure you want to unlink your {provider} account? You can always link it again later.",
     "UnlinkError": "Failed to unlink {provider}"
   },
+  "Navigation": {
+    "Advanced": "Avanzado",
+    "General": "General",
+    "InstallApp": "Instalar la app"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "No se ha podido actualizar el formato de fecha",
     "CouldNotUpdateDefaultPhoneCountry": "No se ha podido actualizar el código de país predeterminado",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Seguir idioma",
     "DateFormatMdy": "Mes primero",
     "DateFormatSearch": "Buscar formato de fecha…",
-    "DateFormatTooltip": "Controla cómo se muestran las fechas del calendario. La hora sigue tu formato de reloj.",
     "DateFormatUpdateError": "No se pudo actualizar el formato de fecha",
     "DateFormatYmd": "Año primero",
     "DefaultPhoneCountry": "Default country code",
@@ -651,7 +646,6 @@
     "Language": "Language",
     "LanguageDescription": "Used as app language",
     "LanguageSearch": "Search language…",
-    "LanguageTooltip": "Sets the language used across the app interface.",
     "LanguageUpdateError": "Failed to update language",
     "Light": "Light",
     "PleaseWait": "Please wait",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Failed to update reminder time",
     "System": "System",
     "Theme": "Theme",
-    "ThemeTooltip": "Controls whether the app uses light, dark, or your system theme.",
     "ThemeUpdateError": "Failed to update theme",
     "TimeFormat": "Time format",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24-hour",
-    "TimeFormatTooltip": "Controls how times are displayed in the app (24-hour or AM/PM).",
     "TimeFormatUpdateError": "Failed to update time format",
     "Timezone": "Timezone",
     "TimezoneDescription": "Used to show local times and schedule reminders correctly",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Upgrade to Premium"
   },
   "Support": {
-    "ContactDescription": "Have a question or need help? Reach out to us directly.",
     "ContactTitle": "Contact us",
-    "DocumentationDescription": "Browse guides, tutorials, and references to get the most out of Bondery.",
     "DocumentationTitle": "Documentation",
-    "FeedbackDescription": "Help us improve Bondery by sharing your thoughts.",
     "FeedbackTitle": "Send feedback",
     "Title": "Support"
   },

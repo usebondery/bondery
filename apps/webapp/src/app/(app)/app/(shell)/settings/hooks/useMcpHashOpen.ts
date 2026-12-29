@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { CONFIRM_ACTION_PARAM } from "@/lib/auth/reconfirm";
 import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
 import { openMcpModal } from "../components/modals/openMcpModal";
-import { SETTINGS_CONNECTIONS_SECTION_ID } from "../settingsSectionIds";
 
 const AI_ASSISTANTS_HASH = "#ai-assistants";
 
@@ -59,11 +58,6 @@ export function useMcpHashOpen({
       return;
     }
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelector(`#${SETTINGS_CONNECTIONS_SECTION_ID}`)?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "start",
-    });
     openMcpModal({ apiBaseUrl });
   }, [apiBaseUrl, settings, suppressMcpHashOpen]);
 }

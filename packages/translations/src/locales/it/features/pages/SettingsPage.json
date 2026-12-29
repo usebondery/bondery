@@ -74,10 +74,6 @@
     "TestRequestLabel": "Pedido di teste",
     "Title": "Chiaves API"
   },
-  "Apps": {
-    "Description": "Gestire aplicações Bondery ligadas alla account.",
-    "Title": "Aplicações"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV tiene una rubrica Bondery sul tuo telefono o computer. Una modifica da una parte arriva anche dall’altra.",
     "AddDeviceButton": "Aggiungi dispositivo",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
     "Connections": {
-      "Description": "App e strumenti che leggono e modificano i dati di Bondery.",
       "Title": "Connessioni bidirezionali"
     },
     "CouldNotDeleteAccount": "Non è stato possibile eliminare l'account",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Account eliminato",
     "DeletingAccount": "A eliminare account",
     "Destinations": {
-      "Description": "Dati che escono da Bondery.",
       "Title": "Destinazioni"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Aggiunge persone mentre navighi su LinkedIn e Instagram.",
       "ContinuousTitle": "Sincronizzazione continua",
-      "Description": "Dati che arrivano su Bondery.",
       "Title": "Fonti"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "A collegare a {provider}",
     "CouldNotLink": "Impossibile collegare quell'account",
     "DesktopApp": "App di ambiente di trabalho (PWA)",
-    "DesktopAppInstalledTooltip": "L’app è installata su questo dispositivo.",
-    "DesktopAppTileTooltip": "Installa Bondery come app sul tuo computer. Si apre in una finestra tutta sua.",
     "ExtensionModalTitle": "Estensione del browser",
     "GitHub": "GitHub",
     "InstallAction": "Instalar",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Tem a certeza di que vuoi desassociar a account {provider}? Può voltar a associá-la più tarde.",
     "UnlinkError": "Impossibile desassociar {provider}"
   },
+  "Navigation": {
+    "Advanced": "Avanzate",
+    "General": "Generali",
+    "InstallApp": "Installa l'app"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Impossibile aggiornare il formato della data",
     "CouldNotUpdateDefaultPhoneCountry": "Impossibile aggiornare il codice paese predefinito",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Seguir lingua",
     "DateFormatMdy": "Mês primeiro",
     "DateFormatSearch": "Cercare formato di data…",
-    "DateFormatTooltip": "Define come le datas del calendário aparecem. A hora segue o formato del relógio.",
     "DateFormatUpdateError": "Impossibile aggiornare o formato dalla data",
     "DateFormatYmd": "Ano primeiro",
     "DefaultPhoneCountry": "Indicativo predefinito",
@@ -651,7 +646,6 @@
     "Language": "Lingua",
     "LanguageDescription": "Lingua dalla aplicação",
     "LanguageSearch": "Cercare lingua…",
-    "LanguageTooltip": "Define o lingua dalla interface.",
     "LanguageUpdateError": "Impossibile aggiornare o lingua",
     "Light": "Claro",
     "PleaseWait": "Aguarde",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Impossibile aggiornare a hora del promemoria",
     "System": "Sistema",
     "Theme": "Tema",
-    "ThemeTooltip": "Controla se a app usa tema claro, escuro ou o del sistema.",
     "ThemeUpdateError": "Impossibile aggiornare o tema",
     "TimeFormat": "Formato dalla hora",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 horas",
-    "TimeFormatTooltip": "Controla come le horas são mostradas (24 horas ou AM/PM).",
     "TimeFormatUpdateError": "Impossibile aggiornare o formato dalla hora",
     "Timezone": "Fuso orario",
     "TimezoneDescription": "Usado per mostrar horas locais e agendar promemoria corretamente",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Aggiornare per Premium"
   },
   "Support": {
-    "ContactDescription": "Tem uma pergunta ou precisa de ajuda? Contacte-nos diretamente.",
     "ContactTitle": "Contactar-nos",
-    "DocumentationDescription": "Consulte guias, tutoriais e referências per tirar o máximo del Bondery.",
     "DocumentationTitle": "Documentação",
-    "FeedbackDescription": "Ajude-nos a melhorar o Bondery partilhando a sua opinião.",
     "FeedbackTitle": "Enviar feedback",
     "Title": "Apoio"
   },

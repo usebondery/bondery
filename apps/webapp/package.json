@@ -110,7 +110,7 @@
     "start": "next start",
     "store-shots": "pnpm dlx --package @playwright/test@1.62.1 playwright test -c e2e/store-shots.playwright.config.mjs",
     "test:auth": "tsx --test src/lib/auth/*.test.ts src/lib/auth/reconfirm/*.test.ts",
-    "test:availability": "tsx --test src/lib/api/availabilityStore.test.ts src/lib/api/applyTransportErrorPolicy.test.ts src/lib/api/health.test.ts src/lib/api/resolveServerApiUrl.test.ts src/lib/api/isMissingContactError.test.ts src/lib/api/resources/subscription.test.ts",
+    "test:availability": "tsx --test src/lib/query/*.test.ts src/lib/api/availabilityStore.test.ts src/lib/api/applyTransportErrorPolicy.test.ts src/lib/api/health.test.ts src/lib/api/resolveServerApiUrl.test.ts src/lib/api/isMissingContactError.test.ts src/lib/api/resources/subscription.test.ts",
     "test:carddav": "tsx --test src/lib/carddav/*.test.ts",
     "test:commands": "tsx --test src/lib/commands/*.test.ts",
     "test:e2e": "node scripts/run-playwright.mjs",
@@ -126,7 +126,7 @@
     "test:proxy": "node --conditions=react-server --import tsx --test src/lib/security/proxy.test.ts",
     "test:reminders": "tsx --test src/components/home/upcomingReminderDates.test.ts",
     "test:runtime-config": "tsx --test src/lib/platform/runtimeConfig.server.test.ts src/lib/platform/internalApiTls.server.test.ts src/lib/platform/webappBootSummary.test.ts",
-    "test:shell": "tsx --test src/components/shell/*.test.ts",
+    "test:shell": "tsx --test src/components/shell/*.test.ts src/lib/navigation/*.test.ts",
     "test:speech": "tsx --test src/lib/speech/*.test.ts src/lib/speech/dictation/*.test.ts",
     "test:sync": "tsx --test src/lib/sync/sync-wake-client.test.ts",
     "test:theme": "tsx --test src/lib/theme/theme.test.ts"

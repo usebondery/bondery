@@ -74,10 +74,6 @@
     "TestRequestLabel": "Δοκιμαστικό αίτημα",
     "Title": "Κλειδιά API"
   },
-  "Apps": {
-    "Description": "Διαχειρίσου τις εφαρμογές Bondery που συνδέονται με τον λογαριασμό σου.",
-    "Title": "Εφαρμογές"
-  },
   "CardDav": {
     "AboutDescription": "Το CardDAV κρατά ένα βιβλίο διευθύνσεων του Bondery στο κινητό ή στον υπολογιστή σου. Μια αλλαγή από τη μία πλευρά φτάνει στην άλλη.",
     "AddDeviceButton": "Προσθήκη συσκευής",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Επαφές",
     "CategorySocials": "Κοινωνικά δίκτυα",
     "Connections": {
-      "Description": "Εφαρμογές και εργαλεία που διαβάζουν και τροποποιούν δεδομένα του Bondery.",
       "Title": "Αμφίδρομες συνδέσεις"
     },
     "CouldNotDeleteAccount": "Δεν ήταν δυνατή η διαγραφή του λογαριασμού",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Ο λογαριασμός διαγράφηκε",
     "DeletingAccount": "Διαγραφή λογαριασμού",
     "Destinations": {
-      "Description": "Δεδομένα που εξάγονται από το Bondery.",
       "Title": "Προορισμοί"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Προσθέτει άτομα κατά την περιήγηση στο LinkedIn και το Instagram.",
       "ContinuousTitle": "Συνεχής συγχρονισμός",
-      "Description": "Δεδομένα που εισάγονται στο Bondery.",
       "Title": "Πηγές"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Σύνδεση με {provider}",
     "CouldNotLink": "Δεν ήταν δυνατή η σύνδεση αυτού του λογαριασμού",
     "DesktopApp": "Εφαρμογή υπολογιστή (PWA)",
-    "DesktopAppInstalledTooltip": "Η εφαρμογή είναι εγκατεστημένη σε αυτή τη συσκευή.",
-    "DesktopAppTileTooltip": "Εγκατάστησε το Bondery ως εφαρμογή στον υπολογιστή σου. Ανοίγει στο δικό της παράθυρο.",
     "ExtensionModalTitle": "Επέκταση προγράμματος περιήγησης",
     "GitHub": "GitHub",
     "InstallAction": "Εγκατάσταση",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Θέλεις σίγουρα να αποσυνδέσεις τον λογαριασμό σου {provider}; Μπορείς να τον συνδέσεις ξανά όποτε θέλεις.",
     "UnlinkError": "Δεν αποσυνδέθηκε το {provider}"
   },
+  "Navigation": {
+    "Advanced": "Για προχωρημένους",
+    "General": "Γενικά",
+    "InstallApp": "Εγκατάσταση εφαρμογής"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Δεν ήταν δυνατή η ενημέρωση της μορφής ημερομηνίας",
     "CouldNotUpdateDefaultPhoneCountry": "Δεν ήταν δυνατή η ενημέρωση του προεπιλεγμένου κωδικού χώρας",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Σύμφωνα με τη γλώσσα",
     "DateFormatMdy": "Πρώτα ο μήνας",
     "DateFormatSearch": "Αναζήτηση μορφής ημερομηνίας…",
-    "DateFormatTooltip": "Ορίζει πώς εμφανίζονται οι ημερομηνίες. Οι ώρες ακολουθούν ακόμα τη μορφή ώρας σου.",
     "DateFormatUpdateError": "Δεν ενημερώθηκε η μορφή ημερομηνίας",
     "DateFormatYmd": "Πρώτα το έτος",
     "DefaultPhoneCountry": "Προεπιλεγμένος κωδικός χώρας",
@@ -651,7 +646,6 @@
     "Language": "Γλώσσα",
     "LanguageDescription": "Χρησιμοποιείται ως γλώσσα της εφαρμογής",
     "LanguageSearch": "Αναζήτηση γλώσσας…",
-    "LanguageTooltip": "Ορίζει τη γλώσσα σε όλη τη διεπαφή της εφαρμογής.",
     "LanguageUpdateError": "Δεν ενημερώθηκε η γλώσσα",
     "Light": "Ανοιχτό",
     "PleaseWait": "Περίμενε",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Δεν ενημερώθηκε η ώρα υπενθύμισης",
     "System": "Σύστημα",
     "Theme": "Θέμα",
-    "ThemeTooltip": "Ορίζει αν η εφαρμογή χρησιμοποιεί ανοιχτό θέμα, σκούρο θέμα ή το θέμα του συστήματός σου.",
     "ThemeUpdateError": "Δεν ενημερώθηκε το θέμα",
     "TimeFormat": "Μορφή ώρας",
     "TimeFormat12h": "π.μ./μ.μ.",
     "TimeFormat24h": "24ωρη",
-    "TimeFormatTooltip": "Ορίζει πώς εμφανίζονται οι ώρες στην εφαρμογή (24ωρη ή π.μ./μ.μ.).",
     "TimeFormatUpdateError": "Δεν ενημερώθηκε η μορφή ώρας",
     "Timezone": "Ζώνη ώρας",
     "TimezoneDescription": "Χρησιμοποιείται για σωστή εμφάνιση τοπικών ωρών και προγραμματισμό υπενθυμίσεων",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Αναβάθμιση σε Premium"
   },
   "Support": {
-    "ContactDescription": "Έχεις κάποια ερώτηση ή χρειάζεσαι βοήθεια; Επικοινώνησε απευθείας μαζί μας.",
     "ContactTitle": "Επικοινώνησε μαζί μας",
-    "DocumentationDescription": "Δες οδηγούς, μαθήματα και υλικό αναφοράς για να αξιοποιήσεις στο έπακρο το Bondery.",
     "DocumentationTitle": "Τεκμηρίωση",
-    "FeedbackDescription": "Βοήθησέ μας να βελτιώσουμε το Bondery με τις σκέψεις σου.",
     "FeedbackTitle": "Αποστολή σχολίων",
     "Title": "Υποστήριξη"
   },

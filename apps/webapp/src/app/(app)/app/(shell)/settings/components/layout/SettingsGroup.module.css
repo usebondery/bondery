@@ -1,0 +1,72 @@
+/*
+  One look for every setting: a titled group, a card, and rows that join each other inside it.
+  Literal breakpoint: custom properties are not valid in media queries.
+*/
+.heading {
+  padding-inline: var(--mantine-spacing-xs);
+  margin-block-end: var(--mantine-spacing-xs);
+}
+
+/* The card clips its rows, so the first and the last one take its corners. */
+.card {
+  overflow: hidden;
+}
+
+.row {
+  position: relative;
+  padding: var(--mantine-spacing-md);
+}
+
+.row + .row::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--mantine-spacing-md) 0;
+  content: "";
+  border-block-start: 1px solid var(--mantine-color-default-border);
+}
+
+.setting {
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.control {
+  flex-shrink: 0;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.control[data-kind="field"] {
+  inline-size: 20rem;
+}
+
+/* Phone: the control spans the row below the text. A switch stays at the end of the row. */
+@media (max-width: 47.99em) {
+  .setting:not([data-kind="switch"]) {
+    flex-direction: column;
+    gap: var(--mantine-spacing-sm);
+    align-items: stretch;
+  }
+
+  .control[data-kind="field"] {
+    inline-size: 100%;
+  }
+
+  .control[data-kind="action"] > * {
+    display: block;
+  }
+
+  .control[data-kind="action"] :is(button, a) {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+  }
+}

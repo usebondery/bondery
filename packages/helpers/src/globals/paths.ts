@@ -296,6 +296,9 @@ export const WEBAPP_ROUTES = {
   PEOPLE: "/app/people",
   PERSON: "/app/person",
   SETTINGS: "/app/settings",
+  SETTINGS_PREFERENCES: "/app/settings/preferences",
+  SETTINGS_PROFILE: "/app/settings/profile",
+  SETTINGS_SUBSCRIPTION: "/app/settings/subscription",
   UNAVAILABLE: "/app/unavailable",
   WELL_KNOWN_CHANGE_PASSWORD: "/.well-known/change-password",
 };

@@ -8,7 +8,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 ## Rules
 
-1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. On a phone, a card that only wraps a page section is removed, and its content lies directly on the page. Settings does this in `SettingsSection`. The Groups page has no section card at any width, because its tiles are the cards. A people table always sits in a card, on People, on a group and on Map. Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. Settings puts its rows in cards, see rule 15. The Groups page has no section card at any width, because its tiles are the cards. A people table always sits in a card, on People, on a group and on Map. Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
 
 2. **`PageHeader` owns the actions.** Pass data, not buttons:
 
@@ -34,7 +34,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 6. **Modals are bottom sheets on a phone.** The theme does this for each Mantine `Modal`. Open it with `modals.open` as usual. Do not add a `Drawer`, and do not set a radius. A popover with form fields is a sheet too, see [filter-menus.md](./filter-menus.md). See [modals.md](./modals.md#phone-sheet).
 
-7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields. A settings row stacks too: title, description, then the button at full width. Use `SettingsActionRow`. A switch stays at the end of the row. For a character count in a field, spread `characterCountSection`.
+7. **Fields stack.** Use `SimpleGrid cols={{ base: 1, sm: 2 }}`. Do not use `Group grow` or `wrap="nowrap"` for fields. A settings row stacks too, see rule 15. For a character count in a field, spread `characterCountSection`.
 
 8. **Touch targets are 44px. Input text is 16px or more.** iOS zooms the page when a focused field has smaller text.
 
@@ -51,6 +51,14 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 13. **Selected rows get a floating bar.** `DataTable` renders it: the count, at most three main actions as icons, then a three-dot button. The button opens a sheet that lists every action with its label: first the ones that are not in the bar, then the ones that are. Set `phonePlacement: "menu"` on an action that belongs only in the sheet. A disabled action shows its reason in the sheet, because a phone has no tooltip. The bar replaces the floating page actions and the item bar while rows are selected. Both bars are `PhoneActionBar`.
 
 14. **A phone style must not wait for JavaScript.** The server does not know the screen width. A `useMediaQuery` branch paints the desktop style first, then jumps or slides. Put position, size and transform in a CSS media query.
+
+15. **Settings has one page per topic.** `/app/settings` is the menu and `/app/settings/<section>` is one section. A phone and a tablet show the menu as grouped rows, and a section with a back button. From `lg` (75em) the same `SettingsMenu` element is a second sidebar beside the section, and `/app/settings` shows Profile there.
+    - To add a section, add its id to `settingsSections.ts`. TypeScript then asks for its title, icon and content. Add it to a group in `SettingsMenu`.
+    - Put settings in `SettingsGroup`, which is one card. Each `SettingsRow` holds one setting: a title and one control. Two settings are two rows.
+    - Leave the description out when the title says enough, as for Theme and Language.
+    - Set `kind`: a `field` or an `action` spans the row below the text on a phone. A `switch` stays at the end of the row.
+    - Tiles are cards already, so set `isPlain` on their group.
+    - Link to a section with `routeSettings("sources")`, not with a hash.
 
 ---
 

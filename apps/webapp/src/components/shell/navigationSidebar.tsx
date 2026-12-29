@@ -392,7 +392,7 @@ export function NavigationSidebarContent({
       <Stack className={SIDEBAR_NAV_STACK_CLASSNAME} mb="xs" mt="auto" style={{ flexShrink: 0 }}>
         {secondaryLinks.map((link) => (
           <NavLinkItem
-            active={pathname === link.href}
+            active={pathname === link.href || pathname.startsWith(`${link.href}/`)}
             collapsed={collapsed}
             href={link.href}
             icon={link.icon}

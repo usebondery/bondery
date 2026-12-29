@@ -1,28 +1,31 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { Stack } from "@mantine/core";
 import { useQueryClient } from "@tanstack/react-query";
+import type { Route } from "next";
+import { notFound, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { ErrorPageHeader } from "@/components/shell/ErrorPageHeader";
-import { PageWrapper } from "@/components/shell/PageWrapper";
 import { useFeature } from "@/hooks/useFeature";
 import { syncSubscription } from "@/lib/api/domains/subscription";
 import { CONFIRM_ACTION_PARAM, stripReconfirmSearchParam } from "@/lib/auth/reconfirm";
-import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { routeSettings } from "@/lib/navigation/route/settings";
+import { type SettingsSectionId, settingsSectionForHash } from "@/lib/navigation/settingsSections";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
+import { useSubscriptionQuery } from "@/lib/query/hooks/useSubscription";
 import { invalidateSubscription } from "@/lib/query/invalidation";
 import { isPageLoadFailure } from "@/lib/query/pageLoadFailure";
-import { AccountCard } from "./components/cards/AccountCard";
-import { AppsCard } from "./components/cards/AppsCard";
-import { DataManagementCard } from "./components/cards/DataManagementCard";
-import { PreferencesCard } from "./components/cards/PreferencesCard";
-import { ProfileCard } from "./components/cards/ProfileCard";
-import { SubscriptionCard } from "./components/cards/SubscriptionCard";
-import { SupportCard } from "./components/cards/SupportCard";
-import { TagsSection } from "./components/cards/TagsSection";
-import { SettingsCardsSkeleton } from "./components/chrome/settingsSkeletons";
+import { SettingsRowsSkeleton } from "./components/chrome/settingsSkeletons";
+import { SettingsSectionHeader } from "./components/nav/SettingsSectionHeader";
+import { AdvancedSection } from "./components/sections/AdvancedSection";
+import { ConnectionsSection } from "./components/sections/ConnectionsSection";
+import { DestinationsSection } from "./components/sections/DestinationsSection";
+import { PreferencesSection } from "./components/sections/PreferencesSection";
+import { ProfileSection } from "./components/sections/ProfileSection";
+import { SourcesSection } from "./components/sections/SourcesSection";
+import { SubscriptionSection } from "./components/sections/SubscriptionSection";
+import { TagsSection } from "./components/sections/TagsSection";
+import { useHasSubscriptionSection } from "./hooks/useSettingsSections";
 import { ReconfirmResume } from "./ReconfirmResume";
 
 type McpHashGate = {
@@ -54,13 +57,35 @@ function readSuppressMcpHashOpen(): boolean {
   return mcpHashGate.suppress;
 }
 
-export function SettingsClient() {
-  const t = useSettingsPageTranslations();
+/** Sends a hash link from the one-page Settings, such as `#ai-assistants`, to its section. */
+function useSectionHashRedirect(isMenuPage: boolean) {
+  const router = useRouter();
+
+  useEffect(() => {
+    const { hash, search } = window.location;
+    const section = isMenuPage ? settingsSectionForHash(hash) : null;
+    if (section) {
+      router.replace(`${routeSettings(section)}${search}${hash}` as Route);
+    }
+  }, [isMenuPage, router]);
+}
+
+interface SettingsClientProps {
+  /** `/app/settings`, where a phone shows only the menu. */
+  isMenuPage?: boolean;
+  section: SettingsSectionId;
+}
+
+/** One section of Settings with its title. */
+export function SettingsClient({ isMenuPage = false, section }: SettingsClientProps) {
+  useSectionHashRedirect(isMenuPage);
+  const hasSubscription = useHasSubscriptionSection();
   const billing = useFeature("billing");
   const { apiBaseUrl } = useWebappRuntimeConfig();
   const suppressMcpHashOpen = readSuppressMcpHashOpen();
   const queryClient = useQueryClient();
   const { data, error, isError } = useSettingsQuery();
+  const { data: subscription } = useSubscriptionQuery();
 
   useEffect(() => {
     if (mcpHashGateResetTimer !== undefined) {
@@ -101,24 +126,42 @@ export function SettingsClient() {
     throw error;
   }
 
+  if (section === "subscription" && subscription && !hasSubscription) {
+    notFound();
+  }
+
+  const renderSection = () => {
+    switch (section) {
+      case "profile":
+        return <ProfileSection />;
+      case "preferences":
+        return <PreferencesSection />;
+      case "tags":
+        return <TagsSection />;
+      case "subscription":
+        return <SubscriptionSection />;
+      case "advanced":
+        return <AdvancedSection />;
+      case "sources":
+        return <SourcesSection />;
+      case "destinations":
+        return <DestinationsSection />;
+      case "connections":
+        return (
+          <ConnectionsSection apiBaseUrl={apiBaseUrl} suppressMcpHashOpen={suppressMcpHashOpen} />
+        );
+      default: {
+        const _exhaustive: never = section;
+        return _exhaustive;
+      }
+    }
+  };
+
   return (
-    <PageWrapper>
+    <>
       <ReconfirmResume />
-      <ErrorPageHeader iconType="settings" title={t("Title")} />
-      {data ? (
-        <Stack gap="xl">
-          <SupportCard />
-          <AppsCard />
-          <ProfileCard />
-          <SubscriptionCard />
-          <PreferencesCard />
-          <TagsSection />
-          <DataManagementCard apiBaseUrl={apiBaseUrl} suppressMcpHashOpen={suppressMcpHashOpen} />
-          <AccountCard />
-        </Stack>
-      ) : (
-        <SettingsCardsSkeleton />
-      )}
-    </PageWrapper>
+      <SettingsSectionHeader section={section} />
+      {data ? renderSection() : <SettingsRowsSkeleton />}
+    </>
   );
 }

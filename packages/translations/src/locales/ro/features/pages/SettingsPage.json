@@ -74,10 +74,6 @@
     "TestRequestLabel": "Cerere de test",
     "Title": "Chei API"
   },
-  "Apps": {
-    "Description": "Gestionează aplicațiile Bondery conectate la contul tău.",
-    "Title": "Aplicații"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV ține o agendă Bondery pe telefonul sau pe computerul tău. O schimbare de o parte ajunge și pe cealaltă.",
     "AddDeviceButton": "Adaugă dispozitiv",
@@ -215,7 +211,6 @@
     "CategoryContacts": "Contacte",
     "CategorySocials": "Rețele sociale",
     "Connections": {
-      "Description": "Aplicații și instrumente care citesc și modifică datele din Bondery.",
       "Title": "Conexiuni bidirecționale"
     },
     "CouldNotDeleteAccount": "Nu s-a putut șterge contul",
@@ -230,7 +225,6 @@
     "DeleteSuccess": "Cont șters",
     "DeletingAccount": "Se șterge contul",
     "Destinations": {
-      "Description": "Date care părăsesc Bondery.",
       "Title": "Destinații"
     },
     "Export": {
@@ -426,7 +420,6 @@
     "Sources": {
       "ContinuousDescription": "Adaugă persoane în timpul navigării pe LinkedIn și Instagram.",
       "ContinuousTitle": "Sincronizare continuă",
-      "Description": "Date care intră în Bondery.",
       "Title": "Surse"
     },
     "ThunderbirdImport": {
@@ -601,8 +594,6 @@
     "Connecting": "Se conectează la {provider}",
     "CouldNotLink": "Nu s-a putut conecta contul respectiv",
     "DesktopApp": "Desktop App (PWA)",
-    "DesktopAppInstalledTooltip": "Aplicația este instalată pe acest dispozitiv.",
-    "DesktopAppTileTooltip": "Instalează Bondery ca aplicație pe computerul tău. Se deschide în propria fereastră.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Instalează",
@@ -634,6 +625,11 @@
     "UnlinkConfirmation": "Sigur vrei să deconectezi contul {provider}? Îl poți conecta din nou oricând.",
     "UnlinkError": "Nu s-a putut deconecta {provider}"
   },
+  "Navigation": {
+    "Advanced": "Avansat",
+    "General": "General",
+    "InstallApp": "Instalează aplicația"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Nu s-a putut actualiza formatul datei",
     "CouldNotUpdateDefaultPhoneCountry": "Nu s-a putut actualiza codul de țară implicit",
@@ -648,7 +644,6 @@
     "DateFormatLocale": "Ca în limbă",
     "DateFormatMdy": "Luna întâi",
     "DateFormatSearch": "Caută formatul datei…",
-    "DateFormatTooltip": "Controlează afișarea datelor din calendar. Ora urmează în continuare formatul ceasului.",
     "DateFormatUpdateError": "Formatul datei nu a putut fi actualizat",
     "DateFormatYmd": "Anul întâi",
     "DefaultPhoneCountry": "Prefix țară implicit",
@@ -659,7 +654,6 @@
     "Language": "Limbă",
     "LanguageDescription": "Folosită ca limbă a aplicației",
     "LanguageSearch": "Caută limbă…",
-    "LanguageTooltip": "Setează limba folosită în întreaga interfață.",
     "LanguageUpdateError": "Nu s-a putut actualiza limba",
     "Light": "Deschis",
     "PleaseWait": "Așteaptă",
@@ -672,12 +666,10 @@
     "ReminderTimeUpdateError": "Nu s-a putut actualiza ora mementoului",
     "System": "Sistem",
     "Theme": "Temă",
-    "ThemeTooltip": "Controlează dacă aplicația folosește temă deschisă, închisă sau tema sistemului.",
     "ThemeUpdateError": "Nu s-a putut actualiza tema",
     "TimeFormat": "Format oră",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 de ore",
-    "TimeFormatTooltip": "Controlează cum sunt afișate orele în aplicație (24 de ore sau AM/PM).",
     "TimeFormatUpdateError": "Nu s-a putut actualiza formatul orei",
     "Timezone": "Fus orar",
     "TimezoneDescription": "Folosit pentru afișarea orelor locale și programarea corectă a mementourilor",
@@ -781,11 +773,8 @@
     "UpgradeToPremium": "Upgrade to Premium"
   },
   "Support": {
-    "ContactDescription": "Ai o întrebare sau ai nevoie de ajutor? Scrie-ne direct.",
     "ContactTitle": "Contactează-ne",
-    "DocumentationDescription": "Răsfoiește ghiduri, tutoriale și referințe ca să profiți la maximum de Bondery.",
     "DocumentationTitle": "Documentation",
-    "FeedbackDescription": "Ajută-ne să îmbunătățim Bondery împărtășindu-ne părerea ta.",
     "FeedbackTitle": "Trimite feedback",
     "Title": "Suport"
   },

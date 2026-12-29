@@ -1,15 +1,13 @@
 "use client";
 
-import { CardSection, Group } from "@mantine/core";
-import { IconTag } from "@tabler/icons-react";
+import { Group } from "@mantine/core";
 import { AddNewTagButton } from "@/components/tags/AddNewTagButton";
 import { openTagEditorModal } from "@/components/tags/openTagEditorModal";
 import { TagPill } from "@/components/tags/TagPill";
 import { useTagsSettingsTranslations } from "@/lib/i18n/generated/hooks";
 import { useTagsListQuery } from "@/lib/query/hooks/useTags";
 import { SETTINGS_TAGS_PREVIEW } from "@/lib/query/settingsPageQueryParams";
-import { SETTINGS_TAGS_SECTION_ID } from "../../settingsSectionIds";
-import { SettingsSection } from "./SettingsSection";
+import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
 
 function ignoreTagEditorCallback() {
   // no-op: settings tags refresh from the tags list query, not modal callbacks
@@ -20,12 +18,8 @@ export function TagsSection() {
   const { data: tags = [] } = useTagsListQuery(SETTINGS_TAGS_PREVIEW);
 
   return (
-    <SettingsSection
-      icon={<IconTag size={20} stroke={1.5} />}
-      id={SETTINGS_TAGS_SECTION_ID}
-      title={t("Title")}
-    >
-      <CardSection inheritPadding py="md">
+    <SettingsGroup>
+      <SettingsBlock>
         <Group align="center" gap="sm">
           {tags.map((tag) => (
             <TagPill
@@ -58,7 +52,7 @@ export function TagsSection() {
             }}
           />
         </Group>
-      </CardSection>
-    </SettingsSection>
+      </SettingsBlock>
+    </SettingsGroup>
   );
 }

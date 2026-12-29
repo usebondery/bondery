@@ -2,14 +2,14 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { errorNotificationTemplate, loadingNotificationTemplate } from "@bondery/mantine-next";
-import { Button, Text } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconLogout } from "@tabler/icons-react";
 import { endSession } from "@/lib/auth/endSession";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
-import { SettingsActionRow } from "./SettingsActionRow";
+import { SettingsRow } from "../layout/SettingsRow";
 
-export function LogoutSection() {
+export function LogoutRow() {
   const tCommon = useCommonTranslations();
 
   const t = useSettingsPageTranslations("DataManagement");
@@ -37,24 +37,15 @@ export function LogoutSection() {
   };
 
   return (
-    <SettingsActionRow
-      action={
-        <Button
-          color="blue"
-          leftSection={<IconLogout size={16} />}
-          onClick={handleLogout}
-          variant="light"
-        >
-          {t("SignOutButton")}
-        </Button>
-      }
-    >
-      <Text fw={500} mb={4} size="sm">
-        {t("SignOut")}
-      </Text>
-      <Text c="dimmed" size="xs">
-        {t("SignOutDescription")}
-      </Text>
-    </SettingsActionRow>
+    <SettingsRow description={t("SignOutDescription")} kind="action" title={t("SignOut")}>
+      <Button
+        color="blue"
+        leftSection={<IconLogout size={16} />}
+        onClick={handleLogout}
+        variant="light"
+      >
+        {t("SignOutButton")}
+      </Button>
+    </SettingsRow>
   );
 }

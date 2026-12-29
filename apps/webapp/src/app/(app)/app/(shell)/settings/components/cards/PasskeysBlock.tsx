@@ -5,7 +5,7 @@ import { getAuthUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import { PASSKEY_LIMITS } from "@bondery/schemas";
-import { Box, Button, Skeleton, Stack, Text, Tooltip } from "@mantine/core";
+import { Box, Button, Skeleton, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAlertCircle, IconFingerprint, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -34,7 +34,8 @@ import {
 } from "@/lib/query/hooks/usePasskeys";
 import { settingsKeys } from "@/lib/query/keys";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
-import { SettingsActionRow } from "./SettingsActionRow";
+import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
+import { SettingsRow } from "../layout/SettingsRow";
 import { SettingsCredentialCard } from "./SettingsCredentialCard";
 import {
   SETTINGS_CREDENTIAL_ICON_PX,
@@ -191,6 +192,7 @@ function PasskeyRow({
       deleteTooltip={t("Passkeys.RevokeTooltip")}
       icon={<PasskeyRowIcon aaguid={passkey.aaguid} catalog={catalog} />}
       iconTooltip={nonEmpty(iconTooltip)}
+      isRow
       label={
         <InlineEditableInput
           aria-label={nameFieldLabel}
@@ -322,70 +324,67 @@ export function PasskeysBlock() {
   const resolveValue = () => {
     if (isLoading) {
       return (
-        <Stack gap="sm">
-          <Skeleton height={56} radius="md" />
-          <Skeleton height={56} radius="md" />
-        </Stack>
+        <SettingsBlock>
+          <Skeleton height={36} radius="md" />
+        </SettingsBlock>
       );
     }
     if (isError) {
       return (
-        <Text c="dimmed" size="sm">
-          {getAuthUserFacingError(error, tCommon)}
-        </Text>
+        <SettingsBlock>
+          <Text c="dimmed" size="sm">
+            {getAuthUserFacingError(error, tCommon)}
+          </Text>
+        </SettingsBlock>
       );
     }
     if (passkeys.length === 0) {
       return (
-        <Text c="dimmed" size="sm">
-          {t("Passkeys.EmptyTitle")}
-        </Text>
+        <SettingsBlock>
+          <Text c="dimmed" size="sm">
+            {t("Passkeys.EmptyTitle")}
+          </Text>
+        </SettingsBlock>
       );
     }
-    return (
-      <Stack gap="sm">
-        {passkeys.map((passkey) => (
-          <PasskeyRow
-            catalog={catalog}
-            deleteAriaLabel={t("Passkeys.DeleteAriaLabel", {
-              name: passkey.name?.trim() || t("Passkeys.FallbackName"),
-            })}
-            fallbackName={t("Passkeys.FallbackName")}
-            key={passkey.id}
-            lastUsedLabel={lastUsedLabel(passkey)}
-            nameFieldLabel={t("Passkeys.NameField")}
-            onDeleted={() => {
-              queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) =>
-                (current ?? []).filter((item) => item.id !== passkey.id),
-              );
-            }}
-            onRenamed={(nextName) => {
-              queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) => {
-                const next: PasskeyRecord[] = [];
-                for (const item of current ?? []) {
-                  next.push(item.id === passkey.id ? { ...item, name: nextName } : item);
-                }
-                return next;
-              });
-            }}
-            passkey={passkey}
-          />
-        ))}
-      </Stack>
-    );
+    return passkeys.map((passkey) => (
+      <PasskeyRow
+        catalog={catalog}
+        deleteAriaLabel={t("Passkeys.DeleteAriaLabel", {
+          name: passkey.name?.trim() || t("Passkeys.FallbackName"),
+        })}
+        fallbackName={t("Passkeys.FallbackName")}
+        key={passkey.id}
+        lastUsedLabel={lastUsedLabel(passkey)}
+        nameFieldLabel={t("Passkeys.NameField")}
+        onDeleted={() => {
+          queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) =>
+            (current ?? []).filter((item) => item.id !== passkey.id),
+          );
+        }}
+        onRenamed={(nextName) => {
+          queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) => {
+            const next: PasskeyRecord[] = [];
+            for (const item of current ?? []) {
+              next.push(item.id === passkey.id ? { ...item, name: nextName } : item);
+            }
+            return next;
+          });
+        }}
+        passkey={passkey}
+      />
+    ));
   };
   return (
-    <Stack gap="md">
-      <SettingsActionRow action={addButton}>
-        <Text fw={500} mb={4} size="sm">
-          {t("Passkeys.Title")}
-        </Text>
-        <Text c="dimmed" size="xs">
-          {t("Passkeys.Description")}
-        </Text>
-      </SettingsActionRow>
-
+    <SettingsGroup>
+      <SettingsRow
+        description={t("Passkeys.Description")}
+        kind="action"
+        title={t("Passkeys.Title")}
+      >
+        {addButton}
+      </SettingsRow>
       {resolveValue()}
-    </Stack>
+    </SettingsGroup>
   );
 }

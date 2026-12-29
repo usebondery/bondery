@@ -74,10 +74,6 @@
     "TestRequestLabel": "Testanmodning",
     "Title": "API-nyckelr"
   },
-  "Apps": {
-    "Description": "Hantera Bondery-apps ansluten till din konto.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV håller en Bondery-adressbok på din telefon eller dator. En ändring på ena sidan når den andra.",
     "AddDeviceButton": "Lägg till enhet",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Kontakter",
     "CategorySocials": "Sociala medier",
     "Connections": {
-      "Description": "Appar och verktyg som läser och ändrar Bondery-data.",
       "Title": "Tvåvägsanslutningar"
     },
     "CouldNotDeleteAccount": "Kunde inte radera kontot",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Konto raderat",
     "DeletingAccount": "Ta bortter konto",
     "Destinations": {
-      "Description": "Data som skickas ut från Bondery.",
       "Title": "Mål"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Lägger till personer medan du bläddrar på LinkedIn och Instagram.",
       "ContinuousTitle": "Kontinuerlig synkronisering",
-      "Description": "Data som kommer in i Bondery.",
       "Title": "Källor"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Kopplaer till {provider}",
     "CouldNotLink": "Det gick inte att koppla det kontot",
     "DesktopApp": "Desktop-App (PWA)",
-    "DesktopAppInstalledTooltip": "Appen är installerad på den här enheten.",
-    "DesktopAppTileTooltip": "Installera Bondery som en app på din dator. Den öppnas i ett eget fönster.",
     "ExtensionModalTitle": "Browserudvidelse",
     "GitHub": "GitHub",
     "InstallAction": "Installer",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Er du sikker på, at du vil fjerne tilknytninga till din {provider}-konto? Du kan altid tilknytte den igen.",
     "UnlinkError": "{provider} kunde inte fjernes"
   },
+  "Navigation": {
+    "Advanced": "Avancerat",
+    "General": "Allmänt",
+    "InstallApp": "Installera appen"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Det gick inte att uppdatera datumformatet",
     "CouldNotUpdateDefaultPhoneCountry": "Det gick inte att uppdatera standardlandskoden",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Fölg språk",
     "DateFormatMdy": "Måned först",
     "DateFormatSearch": "Sök datoformat…",
-    "DateFormatTooltip": "Styrer hvordan kalenderdatoer vises. Klokkeslät fölger stadig dit urformat.",
     "DateFormatUpdateError": "Kunde inte uppdatera datoformat",
     "DateFormatYmd": "År först",
     "DefaultPhoneCountry": "Standardlandekode",
@@ -651,7 +646,6 @@
     "Language": "Språk",
     "LanguageDescription": "Bruges som appspråk",
     "LanguageSearch": "Sök språk…",
-    "LanguageTooltip": "Angiver språket i appens brugerflade.",
     "LanguageUpdateError": "Kunde inte uppdatera språk",
     "Light": "Lys",
     "PleaseWait": "Vent",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Kunde inte uppdatera påmindelsestid",
     "System": "System",
     "Theme": "Tema",
-    "ThemeTooltip": "Angiver om appen bruger lyst, mörkt eller systemtema.",
     "ThemeUpdateError": "Kunde inte uppdatera tema",
     "TimeFormat": "Tidsformat",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24-timers",
-    "TimeFormatTooltip": "Angiver, hvordan tid vises i appen (24-timers eller AM/PM).",
     "TimeFormatUpdateError": "Kunde inte uppdatera tidsformat",
     "Timezone": "Tidszone",
     "TimezoneDescription": "Bruges till lokale tidspunkter och korrekt planlägning af påminnelser",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Opgrader till Premium"
   },
   "Support": {
-    "ContactDescription": "Har du et spörgsmål eller brug för hjälp? Kontakt os direkte.",
     "ContactTitle": "Kontakt os",
-    "DocumentationDescription": "Gennemse vejledninger och referencer för at få mest ud af Bondery.",
     "DocumentationTitle": "Dokumentation",
-    "FeedbackDescription": "Hjälp os med at forbedre Bondery ved at dele dina tanker.",
     "FeedbackTitle": "Send feedback",
     "Title": "Support"
   },

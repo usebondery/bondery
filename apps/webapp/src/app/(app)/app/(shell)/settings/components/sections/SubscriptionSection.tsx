@@ -2,17 +2,16 @@
 
 import { API_ROUTES, toBffApiPath } from "@bondery/helpers/globals/paths";
 import type { SubscriptionStatus } from "@bondery/schemas";
-import { Badge, Button, CardSection, Group, Progress, Stack, Text } from "@mantine/core";
-import { IconCreditCard, IconExternalLink } from "@tabler/icons-react";
+import { Badge, Button, Group, Progress, Text } from "@mantine/core";
+import { IconExternalLink } from "@tabler/icons-react";
 import { UpgradeButton } from "@/components/shared/UpgradeButton";
 import { useFeature } from "@/hooks/useFeature";
 import { canShowUsageReset } from "@/lib/api/resources/subscription";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
 import { useSubscriptionQuery } from "@/lib/query/hooks/useSubscription";
-import { SETTINGS_SUBSCRIPTION_SECTION_ID } from "../../settingsSectionIds";
-import { SettingsActionRow } from "./SettingsActionRow";
-import { SettingsSection } from "./SettingsSection";
+import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
+import { SettingsRow } from "../layout/SettingsRow";
 
 /**
  * The monthly AI allowance.
@@ -63,7 +62,7 @@ function AiAllowanceMeter({ subscriptionStatus }: { subscriptionStatus: Subscrip
   );
 }
 
-function SubscriptionCardContent({
+function SubscriptionSectionContent({
   showAllowance,
   showBilling,
   subscriptionStatus,
@@ -235,49 +234,42 @@ function SubscriptionCardContent({
     : t("FreePlan");
 
   return (
-    <SettingsSection
-      icon={<IconCreditCard size={20} />}
-      id={SETTINGS_SUBSCRIPTION_SECTION_ID}
-      title={t("Title")}
-    >
-      <CardSection inheritPadding py="md">
-        <Stack gap="md">
-          {showBilling ? (
-            <SettingsActionRow
-              action={
-                isPremium ? (
-                  <Button
-                    component="a"
-                    href={portalUrl}
-                    leftSection={<IconExternalLink size={16} />}
-                    variant="light"
-                  >
-                    {t("ManageSubscription")}
-                  </Button>
-                ) : (
-                  <UpgradeButton />
-                )
-              }
+    <SettingsGroup>
+      {showBilling ? (
+        <SettingsRow
+          badge={
+            <Badge color={isPremium ? "violet" : "gray"} variant="light">
+              {planLabel}
+            </Badge>
+          }
+          description={description.text}
+          kind="action"
+          title={t("CurrentPlan")}
+        >
+          {isPremium ? (
+            <Button
+              component="a"
+              href={portalUrl}
+              leftSection={<IconExternalLink size={16} />}
+              variant="light"
             >
-              <Group gap="xs">
-                <Text fw={500}>{t("CurrentPlan")}</Text>
-                <Badge color={isPremium ? "violet" : "gray"} variant="light">
-                  {planLabel}
-                </Badge>
-              </Group>
-              <Text c="dimmed" mt={4} size="sm">
-                {description.text}
-              </Text>
-            </SettingsActionRow>
-          ) : null}
-          {showAllowance ? <AiAllowanceMeter subscriptionStatus={subscriptionStatus} /> : null}
-        </Stack>
-      </CardSection>
-    </SettingsSection>
+              {t("ManageSubscription")}
+            </Button>
+          ) : (
+            <UpgradeButton />
+          )}
+        </SettingsRow>
+      ) : null}
+      {showAllowance ? (
+        <SettingsBlock>
+          <AiAllowanceMeter subscriptionStatus={subscriptionStatus} />
+        </SettingsBlock>
+      ) : null}
+    </SettingsGroup>
   );
 }
 
-export function SubscriptionCard() {
+export function SubscriptionSection() {
   const billing = useFeature("billing");
   const { data: subscriptionStatus } = useSubscriptionQuery();
 
@@ -302,7 +294,7 @@ export function SubscriptionCard() {
   }
 
   return (
-    <SubscriptionCardContent
+    <SubscriptionSectionContent
       showAllowance={showAllowance}
       showBilling={showBilling}
       subscriptionStatus={subscriptionStatus}

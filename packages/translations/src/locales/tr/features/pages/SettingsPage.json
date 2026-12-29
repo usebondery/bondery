@@ -74,10 +74,6 @@
     "TestRequestLabel": "Test request",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Manage Bondery apps connected to your account.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV, telefonunda veya bilgisayarında bir Bondery adres defteri tutar. Bir taraftaki değişiklik diğerine ulaşır.",
     "AddDeviceButton": "Cihaz ekle",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
     "Connections": {
-      "Description": "Bondery verilerini okuyan ve değiştiren uygulamalar ve araçlar.",
       "Title": "İki yönlü bağlantılar"
     },
     "CouldNotDeleteAccount": "Hesabı silmek mümkün değildi",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Hesap silindi",
     "DeletingAccount": "Deleting account",
     "Destinations": {
-      "Description": "Bondery'den dışarı aktarılan veriler.",
       "Title": "Hedefler"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "LinkedIn ve Instagram'da gezinirken kişileri ekler.",
       "ContinuousTitle": "Sürekli senkronizasyon",
-      "Description": "Bondery'ye gelen veriler.",
       "Title": "Kaynaklar"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Connecting to {provider}",
     "CouldNotLink": "Bu hesap bağlanamadı",
     "DesktopApp": "Desktop App (PWA)",
-    "DesktopAppInstalledTooltip": "Uygulama bu cihazda yüklü.",
-    "DesktopAppTileTooltip": "Bondery’yi bilgisayarına uygulama olarak yükle. Kendi penceresinde açılır.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Are you sure you want to unlink your {provider} account? You can always link it again later.",
     "UnlinkError": "Failed to unlink {provider}"
   },
+  "Navigation": {
+    "Advanced": "Gelişmiş",
+    "General": "Genel",
+    "InstallApp": "Uygulamayı yükle"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Tarih biçimini güncelleyemedi",
     "CouldNotUpdateDefaultPhoneCountry": "Varsayılan ülke kodu güncellenemedi",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Dili izle",
     "DateFormatMdy": "Önce ay",
     "DateFormatSearch": "Tarih formatı ara…",
-    "DateFormatTooltip": "Takvim tarihlerinin nasıl gösterileceğini belirler. Saatler yine saat formatını izler.",
     "DateFormatUpdateError": "Tarih formatı güncellenemedi",
     "DateFormatYmd": "Önce yıl",
     "DefaultPhoneCountry": "Varsayılan ülke kodu",
@@ -651,7 +646,6 @@
     "Language": "Dil",
     "LanguageDescription": "Uygulama dili olarak kullanılır",
     "LanguageSearch": "Dil ara…",
-    "LanguageTooltip": "Uygulama arayüzünde kullanılan dili ayarlar.",
     "LanguageUpdateError": "Dil güncellenemedi",
     "Light": "Açık",
     "PleaseWait": "Lütfen bekle",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Hatırlatma saati güncellenemedi",
     "System": "Sistem",
     "Theme": "Tema",
-    "ThemeTooltip": "Uygulamanın açık, koyu veya sistem temasını kullanıp kullanmadığını belirler.",
     "ThemeUpdateError": "Tema güncellenemedi",
     "TimeFormat": "Saat formatı",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 saat",
-    "TimeFormatTooltip": "Uygulamada saatlerin nasıl gösterileceğini belirler (24 saat veya AM/PM).",
     "TimeFormatUpdateError": "Saat formatı güncellenemedi",
     "Timezone": "Saat dilimi",
     "TimezoneDescription": "Yerel saatleri göstermek ve hatırlatmaları doğru planlamak için kullanılır",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Upgrade to Premium"
   },
   "Support": {
-    "ContactDescription": "Have a question or need help? Reach out to us directly.",
     "ContactTitle": "Contact us",
-    "DocumentationDescription": "Browse guides, tutorials, and references to get the most out of Bondery.",
     "DocumentationTitle": "Documentation",
-    "FeedbackDescription": "Help us improve Bondery by sharing your thoughts.",
     "FeedbackTitle": "Send feedback",
     "Title": "Support"
   },

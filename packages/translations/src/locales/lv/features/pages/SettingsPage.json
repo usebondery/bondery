@@ -74,10 +74,6 @@
     "TestRequestLabel": "Pārbaudes pieprasījums",
     "Title": "API atslēgas"
   },
-  "Apps": {
-    "Description": "Pārvaldīt ar tavu kontu saistītās Bondery lietotnes.",
-    "Title": "Lietotnes"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV tur Bondery adrešu grāmatu tavā tālrunī vai datorā. Izmaiņas vienā pusē nonāk otrā.",
     "AddDeviceButton": "Pievienot ierīci",
@@ -215,7 +211,6 @@
     "CategoryContacts": "Kontakti",
     "CategorySocials": "Sociālie tīkli",
     "Connections": {
-      "Description": "Lietotnes un rīki, kas nolasa un maina Bondery datus.",
       "Title": "Divvirzienu savienojumi"
     },
     "CouldNotDeleteAccount": "Neizdevās dzēst kontu",
@@ -230,7 +225,6 @@
     "DeleteSuccess": "Konta dzēšana",
     "DeletingAccount": "Notiek konta dzēšana",
     "Destinations": {
-      "Description": "Dati, kas tiek nosūtīti ārpus Bondery.",
       "Title": "Galamērķi"
     },
     "Export": {
@@ -426,7 +420,6 @@
     "Sources": {
       "ContinuousDescription": "Pievieno kontaktus, pārlūkojot LinkedIn un Instagram.",
       "ContinuousTitle": "Nepārtraukta sinhronizācija",
-      "Description": "Dati, kas nonāk Bondery.",
       "Title": "Avoti"
     },
     "ThunderbirdImport": {
@@ -601,8 +594,6 @@
     "Connecting": "Savienojuma izveide ar {provider}",
     "CouldNotLink": "Neizdevās savienot šo kontu",
     "DesktopApp": "Darbvirsmas lietotne (PWA)",
-    "DesktopAppInstalledTooltip": "Lietotne ir instalēta šajā ierīcē.",
-    "DesktopAppTileTooltip": "Instalē Bondery kā lietotni savā datorā. Tā atveras savā logā.",
     "ExtensionModalTitle": "Pārlūka paplašinājums",
     "GitHub": "GitHub",
     "InstallAction": "Instalēt",
@@ -634,6 +625,11 @@
     "UnlinkConfirmation": "Vai tiešām vēlies atsaistīt savu {provider} kontu? Tu vienmēr vari to saistīt vēlreiz vēlāk.",
     "UnlinkError": "Neizdevās atsaistīt {provider}"
   },
+  "Navigation": {
+    "Advanced": "Papildu",
+    "General": "Vispārīgi",
+    "InstallApp": "Instalēt lietotni"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Neizdevās atjaunināt datuma formātu",
     "CouldNotUpdateDefaultPhoneCountry": "Neizdevās atjaunināt noklusējuma valsts kodu",
@@ -648,7 +644,6 @@
     "DateFormatLocale": "Sekot valodai",
     "DateFormatMdy": "Vispirms mēnesis",
     "DateFormatSearch": "Meklēt datuma formātu…",
-    "DateFormatTooltip": "Nosaka, kā tiek rādīti kalendāra datumi. Laiks joprojām seko pulksteņa formātam.",
     "DateFormatUpdateError": "Neizdevās atjaunināt datuma formātu",
     "DateFormatYmd": "Vispirms gads",
     "DefaultPhoneCountry": "Noklusējuma valsts kods",
@@ -659,7 +654,6 @@
     "Language": "Valoda",
     "LanguageDescription": "Izmanto kā lietotnes valodu",
     "LanguageSearch": "Meklēt valodu…",
-    "LanguageTooltip": "Iestata lietotnes saskarnē izmantoto valodu.",
     "LanguageUpdateError": "Neizdevās atjaunināt valodu",
     "Light": "Gaisma",
     "PleaseWait": "Pagaidi",
@@ -672,12 +666,10 @@
     "ReminderTimeUpdateError": "Neizdevās atjaunināt atgādinājuma laiku",
     "System": "Sistēma",
     "Theme": "Tēma",
-    "ThemeTooltip": "Kontrolē, vai lietotnē tiek izmantots gaišs, tumšs vai tavs sistēmas motīvs.",
     "ThemeUpdateError": "Neizdevās atjaunināt motīvu",
     "TimeFormat": "Laika formāts",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 stundas",
-    "TimeFormatTooltip": "Kontrolē, kā lietotnē tiek parādīts laiks (24 stundu vai AM/PM).",
     "TimeFormatUpdateError": "Neizdevās atjaunināt laika formātu",
     "Timezone": "Laika josla",
     "TimezoneDescription": "Izmanto, lai pareizi rādītu vietējo laiku un ieplānotu atgādinājumus",
@@ -781,11 +773,8 @@
     "UpgradeToPremium": "Jaunināt uz Premium"
   },
   "Support": {
-    "ContactDescription": "Vai tev ir jautājums vai nepieciešama palīdzība? Uzturi kontaktu ar mums tieši.",
     "ContactTitle": "Uzturi kontaktu ar mums",
-    "DocumentationDescription": "Pārlūkot ceļvežus, pamācības un atsauces, lai maksimāli izmantotu Bondery.",
     "DocumentationTitle": "Dokumentācija",
-    "FeedbackDescription": "Palīdzēt mums uzlabot Bondery, daloties savās domās.",
     "FeedbackTitle": "Sūtīt atsauksmes",
     "Title": "Atbalsts"
   },

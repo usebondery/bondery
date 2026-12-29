@@ -74,10 +74,6 @@
     "TestRequestLabel": "Test request",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Manage Bondery apps connected to your account.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV laiko Bondery adresų knygą tavo telefone ar kompiuteryje. Pakeitimas vienoje pusėje atsiranda kitoje.",
     "AddDeviceButton": "Pridėti įrenginį",
@@ -215,7 +211,6 @@
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
     "Connections": {
-      "Description": "Programėlės ir įrankiai, kurie skaito ir keičia „Bondery“ duomenis.",
       "Title": "Dvipusiai ryšiai"
     },
     "CouldNotDeleteAccount": "Nepavyko ištrinti paskyros",
@@ -230,7 +225,6 @@
     "DeleteSuccess": "Paskyra ištrinta",
     "DeletingAccount": "Deleting account",
     "Destinations": {
-      "Description": "Duomenys, kurie perduodami iš „Bondery“.",
       "Title": "Tikslai"
     },
     "Export": {
@@ -426,7 +420,6 @@
     "Sources": {
       "ContinuousDescription": "Prideda žmones naršant „LinkedIn“ ir „Instagram“.",
       "ContinuousTitle": "Nuolatinis sinchronizavimas",
-      "Description": "Duomenys, kurie patenka į „Bondery“.",
       "Title": "Šaltiniai"
     },
     "ThunderbirdImport": {
@@ -601,8 +594,6 @@
     "Connecting": "Connecting to {provider}",
     "CouldNotLink": "Nepavyko susieti tos paskyros",
     "DesktopApp": "Desktop App (PWA)",
-    "DesktopAppInstalledTooltip": "Programėlė įdiegta šiame įrenginyje.",
-    "DesktopAppTileTooltip": "Įdiek „Bondery“ kaip programėlę savo kompiuteryje. Ji atsidaro atskirame lange.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",
@@ -634,6 +625,11 @@
     "UnlinkConfirmation": "Are you sure you want to unlink your {provider} account? You can always link it again later.",
     "UnlinkError": "Failed to unlink {provider}"
   },
+  "Navigation": {
+    "Advanced": "Išplėstiniai",
+    "General": "Bendra",
+    "InstallApp": "Įdiegti programėlę"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Nepavyko atnaujinti datos formato",
     "CouldNotUpdateDefaultPhoneCountry": "Nepavyko atnaujinti numatytojo šalies kodo",
@@ -648,7 +644,6 @@
     "DateFormatLocale": "Pagal kalbą",
     "DateFormatMdy": "Pirmiausia mėnuo",
     "DateFormatSearch": "Ieškoti datos formato…",
-    "DateFormatTooltip": "Nustato, kaip rodomos kalendoriaus datos. Laikas vis tiek naudoja laikrodžio formatą.",
     "DateFormatUpdateError": "Nepavyko atnaujinti datos formato",
     "DateFormatYmd": "Pirmiausia metai",
     "DefaultPhoneCountry": "Numatytasis šalies kodas",
@@ -659,7 +654,6 @@
     "Language": "Kalba",
     "LanguageDescription": "Naudojama kaip programėlės kalba",
     "LanguageSearch": "Ieškoti kalbos…",
-    "LanguageTooltip": "Nustato programėlės sąsajoje naudojamą kalbą.",
     "LanguageUpdateError": "Nepavyko atnaujinti kalbos",
     "Light": "Šviesi",
     "PleaseWait": "Palauk",
@@ -672,12 +666,10 @@
     "ReminderTimeUpdateError": "Nepavyko atnaujinti priminimo laiko",
     "System": "Sistema",
     "Theme": "Tema",
-    "ThemeTooltip": "Nustato, ar programėlė naudoja šviesią, tamsią ar sistemos temą.",
     "ThemeUpdateError": "Nepavyko atnaujinti temos",
     "TimeFormat": "Laiko formatas",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 val.",
-    "TimeFormatTooltip": "Nustato, kaip programėlėje rodomas laikas (24 val. arba AM/PM).",
     "TimeFormatUpdateError": "Nepavyko atnaujinti laiko formato",
     "Timezone": "Laiko juosta",
     "TimezoneDescription": "Naudojama vietiniam laikui rodyti ir priminimams planuoti",
@@ -781,11 +773,8 @@
     "UpgradeToPremium": "Upgrade to Premium"
   },
   "Support": {
-    "ContactDescription": "Have a question or need help? Reach out to us directly.",
     "ContactTitle": "Contact us",
-    "DocumentationDescription": "Browse guides, tutorials, and references to get the most out of Bondery.",
     "DocumentationTitle": "Documentation",
-    "FeedbackDescription": "Help us improve Bondery by sharing your thoughts.",
     "FeedbackTitle": "Send feedback",
     "Title": "Pagalba"
   },

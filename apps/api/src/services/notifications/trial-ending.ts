@@ -1,6 +1,6 @@
 import { TrialEndingEmail } from "@bondery/emails";
 import type { FastifyBaseLogger } from "fastify";
-import { appSettingsUrl, emailDocumentProps } from "../../lib/notifications/email-chrome.js";
+import { appSubscriptionUrl, emailDocumentProps } from "../../lib/notifications/email-chrome.js";
 import { buildTrialEndingCopy } from "../../lib/notifications/email-copy-builders.js";
 import { formatEmailFrom } from "../../lib/notifications/email-from.js";
 import {
@@ -47,7 +47,7 @@ export async function sendTrialEndingEmail(
       ...emailDocumentProps(lng, subject),
       copy,
       formattedEndDate,
-      settingsUrl: appSettingsUrl(),
+      settingsUrl: appSubscriptionUrl(),
     }),
   );
 

@@ -74,10 +74,6 @@
     "TestRequestLabel": "Тестовый запрос",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Управляйте приложениями Bondery, подключёнными к аккаунту.",
-    "Title": "Приложения"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV хранит адресную книгу Bondery в вашем телефоне или на компьютере. Изменение с одной стороны появляется на другой.",
     "AddDeviceButton": "Добавить устройство",
@@ -219,7 +215,6 @@
     "CategoryContacts": "Контакты",
     "CategorySocials": "Соцсети",
     "Connections": {
-      "Description": "Приложения и инструменты, которые считывают и изменяют данные Bondery.",
       "Title": "Двусторонние подключения"
     },
     "CouldNotDeleteAccount": "Не удалось удалить учётную запись",
@@ -234,7 +229,6 @@
     "DeleteSuccess": "Учётная запись удалена",
     "DeletingAccount": "Удаление аккаунта",
     "Destinations": {
-      "Description": "Данные, передаваемые из Bondery.",
       "Title": "Назначения"
     },
     "Export": {
@@ -434,7 +428,6 @@
     "Sources": {
       "ContinuousDescription": "Добавляет людей при просмотре LinkedIn и Instagram.",
       "ContinuousTitle": "Непрерывная синхронизация",
-      "Description": "Данные, поступающие в Bondery.",
       "Title": "Источники"
     },
     "ThunderbirdImport": {
@@ -609,8 +602,6 @@
     "Connecting": "Подключение к {provider}",
     "CouldNotLink": "Не удалось привязать эту учетную запись",
     "DesktopApp": "Десктопное приложение (PWA)",
-    "DesktopAppInstalledTooltip": "Приложение установлено на этом устройстве.",
-    "DesktopAppTileTooltip": "Установите Bondery как приложение на компьютер. Оно открывается в отдельном окне.",
     "ExtensionModalTitle": "Расширение браузера",
     "GitHub": "GitHub",
     "InstallAction": "Установить",
@@ -642,6 +633,11 @@
     "UnlinkConfirmation": "Вы уверены, что хотите отвязать аккаунт {provider}? Вы сможете привязать его снова.",
     "UnlinkError": "Не удалось отвязать {provider}"
   },
+  "Navigation": {
+    "Advanced": "Дополнительно",
+    "General": "Общие",
+    "InstallApp": "Установить приложение"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Не удалось обновить формат даты",
     "CouldNotUpdateDefaultPhoneCountry": "Не удалось обновить код страны по умолчанию",
@@ -656,7 +652,6 @@
     "DateFormatLocale": "Как в языке",
     "DateFormatMdy": "Сначала месяц",
     "DateFormatSearch": "Искать формат даты…",
-    "DateFormatTooltip": "Задаёт отображение календарных дат. Время по-прежнему следует формату часов.",
     "DateFormatUpdateError": "Не удалось обновить формат даты",
     "DateFormatYmd": "Сначала год",
     "DefaultPhoneCountry": "Код страны по умолчанию",
@@ -667,7 +662,6 @@
     "Language": "Язык",
     "LanguageDescription": "Язык приложения",
     "LanguageSearch": "Искать язык…",
-    "LanguageTooltip": "Задаёт язык интерфейса приложения.",
     "LanguageUpdateError": "Не удалось обновить язык",
     "Light": "Светлая",
     "PleaseWait": "Подождите",
@@ -680,12 +674,10 @@
     "ReminderTimeUpdateError": "Не удалось обновить время напоминаний",
     "System": "Системная",
     "Theme": "Тема",
-    "ThemeTooltip": "Задаёт светлую, тёмную или системную тему.",
     "ThemeUpdateError": "Не удалось обновить тему",
     "TimeFormat": "Формат времени",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 часа",
-    "TimeFormatTooltip": "Задаёт отображение времени в приложении (24 часа или AM/PM).",
     "TimeFormatUpdateError": "Не удалось обновить формат времени",
     "Timezone": "Часовой пояс",
     "TimezoneDescription": "Для отображения локального времени и напоминаний",
@@ -789,11 +781,8 @@
     "UpgradeToPremium": "Перейти на Premium"
   },
   "Support": {
-    "ContactDescription": "Есть вопрос или нужна помощь? Напишите нам.",
     "ContactTitle": "Связаться с нами",
-    "DocumentationDescription": "Руководства, уроки и справочные материалы, чтобы лучше использовать Bondery.",
     "DocumentationTitle": "Документация",
-    "FeedbackDescription": "Помогите улучшить Bondery — поделитесь мнением.",
     "FeedbackTitle": "Отправить отзыв",
     "Title": "Поддержка"
   },

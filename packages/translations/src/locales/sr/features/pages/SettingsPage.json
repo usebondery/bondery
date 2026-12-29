@@ -74,10 +74,6 @@
     "TestRequestLabel": "Test request",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Manage Bondery apps connected to your account.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV drži Bondery adresar na tvom telefonu ili računaru. Promena na jednoj strani stiže i na drugu.",
     "AddDeviceButton": "Dodaj uređaj",
@@ -219,7 +215,6 @@
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
     "Connections": {
-      "Description": "Апликације и алати који читају и мењају Bondery податке.",
       "Title": "Двосмерне везе"
     },
     "CouldNotDeleteAccount": "Није могуће обрисати налог",
@@ -234,7 +229,6 @@
     "DeleteSuccess": "Налог избрисан",
     "DeletingAccount": "Deleting account",
     "Destinations": {
-      "Description": "Подаци који излазе из Bondery.",
       "Title": "Дестинације"
     },
     "Export": {
@@ -434,7 +428,6 @@
     "Sources": {
       "ContinuousDescription": "Додаје људе током прегледања LinkedIn-а и Instagram-а.",
       "ContinuousTitle": "Континуирано синхронизовање",
-      "Description": "Подаци који пристижу у Bondery.",
       "Title": "Извори"
     },
     "ThunderbirdImport": {
@@ -609,8 +602,6 @@
     "Connecting": "Connecting to {provider}",
     "CouldNotLink": "Није могуће повезати тај налог",
     "DesktopApp": "Desktop App (PWA)",
-    "DesktopAppInstalledTooltip": "Aplikacija je instalirana na ovom uređaju.",
-    "DesktopAppTileTooltip": "Instaliraj Bondery kao aplikaciju na svoj računar. Otvara se u sopstvenom prozoru.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",
@@ -642,6 +633,11 @@
     "UnlinkConfirmation": "Are you sure you want to unlink your {provider} account? You can always link it again later.",
     "UnlinkError": "Failed to unlink {provider}"
   },
+  "Navigation": {
+    "Advanced": "Напредно",
+    "General": "Опште",
+    "InstallApp": "Инсталирај апликацију"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Није могуће ажурирати формат датума",
     "CouldNotUpdateDefaultPhoneCountry": "Није могуће ажурирати подразумевани код земље",
@@ -656,7 +652,6 @@
     "DateFormatLocale": "Zgodne z językiem",
     "DateFormatMdy": "Miesiąc pierwszy",
     "DateFormatSearch": "Szukaj formatu daty…",
-    "DateFormatTooltip": "Określa wyświetlane dat kalendarzowych. Godziny nadal zależą od formatu zegara.",
     "DateFormatUpdateError": "Nije uspelo zažurirati formatu daty",
     "DateFormatYmd": "Rok pierwszy",
     "DefaultPhoneCountry": "Default country code",
@@ -667,7 +662,6 @@
     "Language": "Language",
     "LanguageDescription": "Used as app language",
     "LanguageSearch": "Search language…",
-    "LanguageTooltip": "Sets the language used across the app interface.",
     "LanguageUpdateError": "Failed to update language",
     "Light": "Light",
     "PleaseWait": "Please wait",
@@ -680,12 +674,10 @@
     "ReminderTimeUpdateError": "Failed to update reminder time",
     "System": "System",
     "Theme": "Theme",
-    "ThemeTooltip": "Controls whether the app uses light, dark, or your system theme.",
     "ThemeUpdateError": "Failed to update theme",
     "TimeFormat": "Time format",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24-hour",
-    "TimeFormatTooltip": "Controls how times are displayed in the app (24-hour or AM/PM).",
     "TimeFormatUpdateError": "Failed to update time format",
     "Timezone": "Timezone",
     "TimezoneDescription": "Used to show local times and schedule reminders correctly",
@@ -789,11 +781,8 @@
     "UpgradeToPremium": "Upgrade to Premium"
   },
   "Support": {
-    "ContactDescription": "Have a question or need help? Reach out to us directly.",
     "ContactTitle": "Contact us",
-    "DocumentationDescription": "Browse guides, tutorials, and references to get the most out of Bondery.",
     "DocumentationTitle": "Documentation",
-    "FeedbackDescription": "Help us improve Bondery by sharing your thoughts.",
     "FeedbackTitle": "Send feedback",
     "Title": "Support"
   },

@@ -74,10 +74,6 @@
     "TestRequestLabel": "Testverzoek",
     "Title": "API-sleutels"
   },
-  "Apps": {
-    "Description": "Beheer Bondery-apps die aan je account zijn gekoppeld.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV houdt een Bondery-adresboek op je telefoon of computer. Een wijziging aan de ene kant komt aan de andere kant aan.",
     "AddDeviceButton": "Apparaat toevoegen",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Contacten",
     "CategorySocials": "Sociale media",
     "Connections": {
-      "Description": "Apps en tools die Bondery-gegevens lezen en wijzigen.",
       "Title": "Verbindingen in twee richtingen"
     },
     "CouldNotDeleteAccount": "Kon het account niet verwijderen",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Account verwijderd",
     "DeletingAccount": "Account verwijderen",
     "Destinations": {
-      "Description": "Gegevens die uit Bondery worden geëxporteerd.",
       "Title": "Bestemmingen"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Voegt mensen toe terwijl je op LinkedIn en Instagram rondkijkt.",
       "ContinuousTitle": "Doorlopende synchronisatie",
-      "Description": "Gegevens die in Bondery binnenkomen.",
       "Title": "Bronnen"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Koppelen met {provider}",
     "CouldNotLink": "Het was niet mogelijk om dat account te koppelen",
     "DesktopApp": "Desktop-app (PWA)",
-    "DesktopAppInstalledTooltip": "De app is op dit apparaat geïnstalleerd.",
-    "DesktopAppTileTooltip": "Installeer Bondery als app op je computer. Hij opent in een eigen venster.",
     "ExtensionModalTitle": "Browserextensie",
     "GitHub": "GitHub",
     "InstallAction": "Installeren",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Weet je zeker dat je je {provider}-account wilt ontkoppelen? Je kunt het later altijd opnieuw koppelen.",
     "UnlinkError": "Kan {provider} niet ontkoppelen"
   },
+  "Navigation": {
+    "Advanced": "Geavanceerd",
+    "General": "Algemeen",
+    "InstallApp": "App installeren"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Kon de datumnotatie niet bijwerken",
     "CouldNotUpdateDefaultPhoneCountry": "Kon de standaardlandcode niet bijwerken",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Volg taal",
     "DateFormatMdy": "Maand eerst",
     "DateFormatSearch": "Datumnotatie zoeken…",
-    "DateFormatTooltip": "Bepaalt hoe kalenderdata worden getoond. Tijden volgen nog steeds je kloknotatie.",
     "DateFormatUpdateError": "Datumnotatie bijwerken mislukt",
     "DateFormatYmd": "Jaar eerst",
     "DefaultPhoneCountry": "Standaard landcode",
@@ -651,7 +646,6 @@
     "Language": "Taal",
     "LanguageDescription": "Gebruikt als app-taal",
     "LanguageSearch": "Taal zoeken…",
-    "LanguageTooltip": "Stelt de taal in voor de hele app.",
     "LanguageUpdateError": "Kan taal niet bijwerken",
     "Light": "Licht",
     "PleaseWait": "Even geduld",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Kan herinnertijd niet bijwerken",
     "System": "Systeem",
     "Theme": "Thema",
-    "ThemeTooltip": "Bepaalt of de app het lichte, donkere of systeemthema gebruikt.",
     "ThemeUpdateError": "Kan thema niet bijwerken",
     "TimeFormat": "Tijdnotatie",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 uur",
-    "TimeFormatTooltip": "Bepaalt hoe tijden in de app worden getoond (24 uur of AM/PM).",
     "TimeFormatUpdateError": "Kan tijdnotatie niet bijwerken",
     "Timezone": "Tijdzone",
     "TimezoneDescription": "Gebruikt om lokale tijden te tonen en herinneringen goed in te plannen",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Upgraden naar Premium"
   },
   "Support": {
-    "ContactDescription": "Heb je een vraag of hulp nodig? Neem direct contact met ons op.",
     "ContactTitle": "Contact opnemen",
-    "DocumentationDescription": "Bekijk handleidingen, tutorials en naslag om het meeste uit Bondery te halen.",
     "DocumentationTitle": "Documentatie",
-    "FeedbackDescription": "Help ons Bondery te verbeteren door je feedback te delen.",
     "FeedbackTitle": "Feedback sturen",
     "Title": "Ondersteuning"
   },

@@ -3,7 +3,6 @@
 
 import { getAuthUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { UserSettingsResponse } from "@bondery/schemas";
 import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
@@ -20,6 +19,7 @@ import {
   getBetterAuthSessionIdentity,
   isBetterAuthSessionFresh,
   type ReconfirmPurpose,
+  reconfirmSettingsRoute,
 } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
@@ -300,7 +300,7 @@ export function ConfirmClient({
       allowedOAuthProviders={showMethods ? allowedOAuthProviders : []}
       authClient={authClient}
       busyAction={busyAction}
-      cancelHref={WEBAPP_ROUTES.SETTINGS}
+      cancelHref={reconfirmSettingsRoute(purpose)}
       continueUrl={magicLinkUrls.callbackURL}
       description={t("ConfirmDescription")}
       getPasskeyTestId="confirm-passkey"

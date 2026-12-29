@@ -11,6 +11,7 @@ import {
   MenuDropdown,
   MenuItem,
   MenuTarget,
+  Stack,
   Text,
   type TextProps,
   ThemeIcon,
@@ -18,6 +19,7 @@ import {
 } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
+import { SettingsBlock } from "../layout/SettingsGroup";
 
 const LAST_USED_COLUMN_WIDTH = 180;
 
@@ -56,6 +58,8 @@ type SettingsCredentialCardProps = {
   children?: ReactNode;
   icon: ReactNode;
   iconTooltip?: string;
+  /** A row of a `SettingsGroup` in place of a card of its own, as in a dialog. */
+  isRow?: boolean;
   label: ReactNode;
   lastUsedLabel: string;
   /** Shown on hover over the last-used text, for example the exact date and time. */
@@ -109,6 +113,7 @@ export function SettingsCredentialCard({
   deleteTooltip,
   icon,
   iconTooltip,
+  isRow = false,
   label,
   lastUsedLabel,
   lastUsedTooltip,
@@ -153,30 +158,55 @@ export function SettingsCredentialCard({
 
   const labeledIcon = iconTooltip ? <Tooltip label={iconTooltip}>{iconNode}</Tooltip> : iconNode;
 
-  return (
-    <Card padding="sm" radius="md" withBorder>
-      <Flex
-        align={{ base: "stretch", sm: "center" }}
-        direction={{ base: "column", sm: "row" }}
-        gap="sm"
-        wrap="nowrap"
-      >
-        <Group align="center" gap="sm" style={{ flex: "1 1 auto", minWidth: 0 }} wrap="nowrap">
-          {labeledIcon}
-          <Box style={{ flex: 1, minWidth: 0 }}>{label}</Box>
-          <Box hiddenFrom="sm">{renderActions()}</Box>
-        </Group>
+  const content = (
+    <Flex
+      align={{ base: "stretch", sm: "center" }}
+      direction={{ base: "column", sm: "row" }}
+      gap="sm"
+      wrap="nowrap"
+    >
+      <Group align="center" gap="sm" style={{ flex: "1 1 auto", minWidth: 0 }} wrap="nowrap">
+        {labeledIcon}
+        <Box style={{ flex: 1, minWidth: 0 }}>{label}</Box>
+        <Box hiddenFrom="sm">{renderActions()}</Box>
+      </Group>
 
-        {children ? (
-          <Box style={{ flexShrink: 0 }} w={{ base: "100%", sm: "auto" }}>
+      {children ? (
+        <Box style={{ flexShrink: 0 }} w={{ base: "100%", sm: "auto" }}>
+          {children}
+        </Box>
+      ) : null}
+
+      {renderLastUsed({ w: { base: "auto", sm: LAST_USED_COLUMN_WIDTH } })}
+
+      <Box visibleFrom="sm">{renderActions()}</Box>
+    </Flex>
+  );
+
+  // The settings column is narrower than a dialog, so a control beside the name hides the name.
+  if (isRow && children !== undefined) {
+    return (
+      <SettingsBlock>
+        <Stack gap="sm">
+          <Group gap="sm" wrap="nowrap">
+            {labeledIcon}
+            <Box style={{ flex: 1, minWidth: 0 }}>{label}</Box>
+            {renderActions()}
+          </Group>
+          <Group gap="sm" justify="space-between">
             {children}
-          </Box>
-        ) : null}
+            {renderLastUsed({ w: "auto" })}
+          </Group>
+        </Stack>
+      </SettingsBlock>
+    );
+  }
 
-        {renderLastUsed({ w: { base: "auto", sm: LAST_USED_COLUMN_WIDTH } })}
-
-        <Box visibleFrom="sm">{renderActions()}</Box>
-      </Flex>
+  return isRow ? (
+    <SettingsBlock>{content}</SettingsBlock>
+  ) : (
+    <Card padding="sm" radius="md" withBorder>
+      {content}
     </Card>
   );
 }

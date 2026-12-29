@@ -23,6 +23,8 @@ const styles = {
 };
 
 interface PageHeaderProps {
+  /** For a page that hides its back button at some widths, such as beside a menu. */
+  backClassName?: string;
   backHref?: AppHref;
   backOnClick?: () => void;
   /**
@@ -76,6 +78,7 @@ export function PageHeader({
   primaryAction,
   scrollTitle,
   secondaryAction,
+  backClassName,
   backHref,
   backOnClick,
 }: PageHeaderProps) {
@@ -99,6 +102,7 @@ export function PageHeader({
       {!backOnClick && backHref ? (
         <ActionIconLink
           ariaLabel={tCommon("a11y.back")}
+          className={backClassName}
           href={backHref}
           icon={<IconArrowLeft />}
           size="xl"

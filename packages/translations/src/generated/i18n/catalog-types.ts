@@ -2338,10 +2338,6 @@ export type SettingsPageCatalog = {
     TestRequestLabel: string;
     Title: string;
   };
-  Apps: {
-    Description: string;
-    Title: string;
-  };
   CardDav: {
     AboutDescription: string;
     AddDeviceButton: string;
@@ -2475,7 +2471,6 @@ export type SettingsPageCatalog = {
     CategoryContacts: string;
     CategorySocials: string;
     Connections: {
-      Description: string;
       Title: string;
     };
     CouldNotDeleteAccount: string;
@@ -2490,7 +2485,6 @@ export type SettingsPageCatalog = {
     DeleteSuccess: string;
     DeletingAccount: string;
     Destinations: {
-      Description: string;
       Title: string;
     };
     Export: {
@@ -2682,7 +2676,6 @@ export type SettingsPageCatalog = {
     Sources: {
       ContinuousDescription: string;
       ContinuousTitle: string;
-      Description: string;
       Title: string;
     };
     ThunderbirdImport: {
@@ -2857,8 +2850,6 @@ export type SettingsPageCatalog = {
     Connecting: string;
     CouldNotLink: string;
     DesktopApp: string;
-    DesktopAppInstalledTooltip: string;
-    DesktopAppTileTooltip: string;
     ExtensionModalTitle: string;
     GitHub: string;
     InstallAction: string;
@@ -2890,6 +2881,11 @@ export type SettingsPageCatalog = {
     UnlinkConfirmation: string;
     UnlinkError: string;
   };
+  Navigation: {
+    Advanced: string;
+    General: string;
+    InstallApp: string;
+  };
   Preferences: {
     CouldNotUpdateDateFormat: string;
     CouldNotUpdateDefaultPhoneCountry: string;
@@ -2904,7 +2900,6 @@ export type SettingsPageCatalog = {
     DateFormatLocale: string;
     DateFormatMdy: string;
     DateFormatSearch: string;
-    DateFormatTooltip: string;
     DateFormatUpdateError: string;
     DateFormatYmd: string;
     DefaultPhoneCountry: string;
@@ -2915,7 +2910,6 @@ export type SettingsPageCatalog = {
     Language: string;
     LanguageDescription: string;
     LanguageSearch: string;
-    LanguageTooltip: string;
     LanguageUpdateError: string;
     Light: string;
     PleaseWait: string;
@@ -2928,12 +2922,10 @@ export type SettingsPageCatalog = {
     ReminderTimeUpdateError: string;
     System: string;
     Theme: string;
-    ThemeTooltip: string;
     ThemeUpdateError: string;
     TimeFormat: string;
     TimeFormat12h: string;
     TimeFormat24h: string;
-    TimeFormatTooltip: string;
     TimeFormatUpdateError: string;
     Timezone: string;
     TimezoneDescription: string;
@@ -3037,11 +3029,8 @@ export type SettingsPageCatalog = {
     UpgradeToPremium: string;
   };
   Support: {
-    ContactDescription: string;
     ContactTitle: string;
-    DocumentationDescription: string;
     DocumentationTitle: string;
-    FeedbackDescription: string;
     FeedbackTitle: string;
     Title: string;
   };

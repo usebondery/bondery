@@ -2,9 +2,8 @@
 
 import { TileCard } from "@bondery/mantine-next";
 import { Box, ThemeIcon } from "@mantine/core";
-import { IconAddressBook, IconBrowser, IconDeviceDesktop, IconSparkles } from "@tabler/icons-react";
+import { IconAddressBook, IconBrowser, IconSparkles } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
-import { usePWAInstall } from "@/hooks/usePWAInstall";
 import { detectBonderyChromeExtension } from "@/lib/extension/detectBonderyChromeExtension";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useCarddavQuery } from "@/lib/query/hooks/useCarddav";
@@ -12,7 +11,6 @@ import { useMcpConsentsQuery } from "@/lib/query/hooks/useMcpConsents";
 import { openCardDavModal } from "../modals/openCardDavModal";
 import { openChromeExtensionModal } from "../modals/openChromeExtensionModal";
 import { openMcpModal } from "../modals/openMcpModal";
-import { openPwaInstallModal } from "../modals/openPwaInstallModal";
 
 const CARDDAV_HASH = "#carddav";
 
@@ -80,50 +78,6 @@ export function BrowserExtensionTile() {
         tone={isInstalled ? "success" : "default"}
         // An installed tile already explains itself through its button tooltip.
         tooltip={isInstalled || suppressTooltip ? undefined : t("BrowserExtensionTileTooltip")}
-      />
-    </Box>
-  );
-}
-
-/** Desktop app (PWA) tile. Same installed treatment as the extension tile. */
-export function DesktopAppTile() {
-  const t = useSettingsPageTranslations("Integration");
-  const { isChromiumDesktop, isPWAInstalled, isInstalledFromBrowser, install } = usePWAInstall();
-  const isInstalled = isPWAInstalled || isInstalledFromBrowser;
-  const [suppressTooltip, setSuppressTooltip] = useState(false);
-
-  return (
-    <Box
-      onMouseLeave={() => {
-        setSuppressTooltip(false);
-      }}
-    >
-      <TileCard
-        action={
-          isInstalled
-            ? {
-                isDisabled: true,
-                label: t("Installed"),
-                tooltip: t("DesktopAppInstalledTooltip"),
-                variant: "default",
-              }
-            : {
-                label: t("InstallAction"),
-                onClick: () => {
-                  setSuppressTooltip(true);
-                  openPwaInstallModal({ install, isChromiumDesktop });
-                },
-              }
-        }
-        icon={
-          <ThemeIcon radius="md" size={32} variant="filled">
-            <IconDeviceDesktop size={19} stroke={1.7} />
-          </ThemeIcon>
-        }
-        title={t("DesktopApp")}
-        tone={isInstalled ? "success" : "default"}
-        // An installed tile already explains itself through its button tooltip.
-        tooltip={isInstalled || suppressTooltip ? undefined : t("DesktopAppTileTooltip")}
       />
     </Box>
   );

@@ -74,10 +74,6 @@
     "TestRequestLabel": "Test request",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Manage Bondery apps connected to your account.",
-    "Title": "Apps"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV garde un carnet d’adresses Bondery sur votre téléphone ou votre ordinateur. Un changement d’un côté arrive de l’autre.",
     "AddDeviceButton": "Ajouter un appareil",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
     "Connections": {
-      "Description": "Applications et outils permettant de consulter et de modifier les données Bondery.",
       "Title": "Connexions bidirectionnelles"
     },
     "CouldNotDeleteAccount": "Impossible de supprimer le compte",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Compte supprimé",
     "DeletingAccount": "Deleting account",
     "Destinations": {
-      "Description": "Données transmises depuis Bondery.",
       "Title": "Destinations"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Ajoute des contacts lors de la navigation sur LinkedIn et Instagram.",
       "ContinuousTitle": "Synchronisation en continu",
-      "Description": "Données transmises à Bondery.",
       "Title": "Sources"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Connecting to {provider}",
     "CouldNotLink": "Impossible de lier ce compte",
     "DesktopApp": "Desktop App (PWA)",
-    "DesktopAppInstalledTooltip": "L’application est installée sur cet appareil.",
-    "DesktopAppTileTooltip": "Installez Bondery comme application sur votre ordinateur. Elle s’ouvre dans sa propre fenêtre.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Are you sure you want to unlink your {provider} account? You can always link it again later.",
     "UnlinkError": "Failed to unlink {provider}"
   },
+  "Navigation": {
+    "Advanced": "Avancé",
+    "General": "Général",
+    "InstallApp": "Installer l'application"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Impossible de mettre à jour le format de la date",
     "CouldNotUpdateDefaultPhoneCountry": "Impossible de mettre à jour le code pays par défaut",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Suivre la langue",
     "DateFormatMdy": "Mois en premier",
     "DateFormatSearch": "Rechercher un format de date…",
-    "DateFormatTooltip": "Définit l’affichage des dates. L’heure suit toujours votre format d’heure.",
     "DateFormatUpdateError": "Impossible de mettre à jour le format de date",
     "DateFormatYmd": "Année en premier",
     "DefaultPhoneCountry": "Indicatif pays par défaut",
@@ -651,7 +646,6 @@
     "Language": "Langue",
     "LanguageDescription": "Utilisée comme langue de l’application",
     "LanguageSearch": "Rechercher une langue…",
-    "LanguageTooltip": "Définit la langue de l’interface de l’application.",
     "LanguageUpdateError": "Impossible de mettre à jour la langue",
     "Light": "Clair",
     "PleaseWait": "Veuillez patienter",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Impossible de mettre à jour l’heure de rappel",
     "System": "Système",
     "Theme": "Thème",
-    "ThemeTooltip": "Définit si l’application utilise le thème clair, sombre ou celui du système.",
     "ThemeUpdateError": "Impossible de mettre à jour le thème",
     "TimeFormat": "Format de l’heure",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 heures",
-    "TimeFormatTooltip": "Définit l’affichage des heures dans l’application (24 heures ou AM/PM).",
     "TimeFormatUpdateError": "Impossible de mettre à jour le format de l’heure",
     "Timezone": "Fuseau horaire",
     "TimezoneDescription": "Utilisé pour afficher les heures locales et planifier les rappels correctement",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Passer à Premium"
   },
   "Support": {
-    "ContactDescription": "Have a question or need help? Reach out to us directly.",
     "ContactTitle": "Contact",
-    "DocumentationDescription": "Browse guides, tutorials, and references to get the most out of Bondery.",
     "DocumentationTitle": "Documentation",
-    "FeedbackDescription": "Help us improve Bondery by sharing your thoughts.",
     "FeedbackTitle": "Send feedback",
     "Title": "Support"
   },

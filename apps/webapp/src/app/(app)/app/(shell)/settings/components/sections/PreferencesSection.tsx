@@ -9,7 +9,7 @@ import {
   findTelephonePrefixOption,
   TELEPHONE_PREFIX_OPTIONS,
 } from "@bondery/helpers/phone";
-import { errorNotificationTemplate, HelpButton, LanguagePicker } from "@bondery/mantine-next";
+import { errorNotificationTemplate, LanguagePicker } from "@bondery/mantine-next";
 import type {
   ColorSchemePreference,
   DateFormatPreference,
@@ -19,16 +19,9 @@ import type {
 import { coerceDateFormatPreference } from "@bondery/schemas/locale";
 import type { SupportedLocale } from "@bondery/translations";
 import { coerceSupportedLocale, DEFAULT_LOCALE } from "@bondery/translations";
-import { CardSection, Group, Text } from "@mantine/core";
+import { Stack } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAdjustmentsHorizontal } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
-import {
-  PreferencesField,
-  PreferencesFieldRow,
-  PreferencesFormBody,
-  PreferencesThemeField,
-} from "@/app/(app)/app/(shell)/settings/components/preferencesFormLayout";
 import { DefaultPhoneCountryPicker } from "@/components/shared/DefaultPhoneCountryPicker";
 import { TimezonePicker } from "@/components/shared/TimezonePicker";
 import {
@@ -38,13 +31,16 @@ import {
 } from "@/lib/i18n/generated/hooks";
 import { useApplyUserLanguage } from "@/lib/i18n/useApplyUserLanguage";
 import { useSettingsQuery, useUpdateSettingsMutation } from "@/lib/query/hooks/useSettings";
-import { SETTINGS_PREFERENCES_SECTION_ID } from "../../settingsSectionIds";
-import { DateFormatPicker } from "./DateFormatPicker";
-import { ReminderTimePicker } from "./ReminderTimePicker";
-import { buildReminderSendHourPayload, reminderSendHourToPickerValue } from "./reminderTimeValue";
-import { SettingsSection } from "./SettingsSection";
-import { ThemePicker } from "./ThemePicker";
-import { TimeFormatPicker } from "./TimeFormatPicker";
+import { DateFormatPicker } from "../cards/DateFormatPicker";
+import { ReminderTimePicker } from "../cards/ReminderTimePicker";
+import {
+  buildReminderSendHourPayload,
+  reminderSendHourToPickerValue,
+} from "../cards/reminderTimeValue";
+import { ThemePicker } from "../cards/ThemePicker";
+import { TimeFormatPicker } from "../cards/TimeFormatPicker";
+import { SettingsGroup } from "../layout/SettingsGroup";
+import { SettingsRow } from "../layout/SettingsRow";
 
 const TIME_24H_OPTIONAL_SECONDS = /^(?<group1>[01]\d|2[0-3]):[0-5]\d(?<group2>:[0-5]\d)?$/u;
 
@@ -107,7 +103,7 @@ function parseSettingsPreferences(settings: UserSettings): {
   };
 }
 
-export function PreferencesCard() {
+export function PreferencesSection() {
   const t = useSettingsPageTranslations("Preferences");
   const tCommon = useCommonTranslations();
   const tLanguages = useLanguagesTranslations();
@@ -164,15 +160,6 @@ export function PreferencesCard() {
     setDefaultPhonePrefix(callingPrefixFromCountry(preferences.defaultPhoneCountry));
     setSavedDefaultPhoneCountry(preferences.defaultPhoneCountry);
   }, [preferences]);
-
-  const renderFieldLabel = (label: string, tooltip: string) => (
-    <Group align="center" component="span" gap={4} wrap="nowrap">
-      <Text component="span" fw={500} size="sm">
-        {label}
-      </Text>
-      <HelpButton ariaLabel={`${label} information`} label={tooltip} variant="subtle" />
-    </Group>
-  );
 
   const persistTimezone = async (nextTimezone: string) => {
     if (!nextTimezone || nextTimezone === savedTimezone) {
@@ -322,102 +309,83 @@ export function PreferencesCard() {
   }
 
   return (
-    <SettingsSection
-      icon={<IconAdjustmentsHorizontal size={20} stroke={1.5} />}
-      id={SETTINGS_PREFERENCES_SECTION_ID}
-      title={t("Title")}
-    >
-      <CardSection inheritPadding pb="md" pt="md">
-        <PreferencesFormBody>
-          <PreferencesThemeField>
-            <ThemePicker
-              initialValue={preferences.colorScheme}
-              label={renderFieldLabel(t("Theme"), t("ThemeTooltip"))}
-            />
-          </PreferencesThemeField>
+    <Stack gap="xl">
+      <SettingsGroup>
+        <SettingsRow kind="field" title={t("Theme")}>
+          <ThemePicker initialValue={preferences.colorScheme} />
+        </SettingsRow>
+      </SettingsGroup>
 
-          <PreferencesFieldRow>
-            <PreferencesField>
-              <LanguagePicker
-                getLocalizedLabel={(lang) =>
-                  tLanguages(getAppLanguageExonymKey(lang.value) as never)
-                }
-                initialValue={preferences.language}
-                label={renderFieldLabel(t("Language"), t("LanguageTooltip"))}
-                languages={APP_LANGUAGES_DATA}
-                onBlur={(nextLanguage) => {
-                  detachPromise(persistLanguage(nextLanguage));
-                }}
-                onChange={setLanguage}
-                placeholder={t("LanguageSearch")}
-                value={language}
-              />
-            </PreferencesField>
+      <SettingsGroup>
+        <SettingsRow kind="field" title={t("Language")}>
+          <LanguagePicker
+            getLocalizedLabel={(lang) => tLanguages(getAppLanguageExonymKey(lang.value) as never)}
+            initialValue={preferences.language}
+            languages={APP_LANGUAGES_DATA}
+            onBlur={(nextLanguage) => {
+              detachPromise(persistLanguage(nextLanguage));
+            }}
+            onChange={setLanguage}
+            placeholder={t("LanguageSearch")}
+            value={language}
+          />
+        </SettingsRow>
+        <SettingsRow
+          description={t("DefaultPhoneCountryTooltip")}
+          kind="field"
+          title={t("DefaultPhoneCountry")}
+        >
+          <DefaultPhoneCountryPicker
+            onBlur={(nextPrefix) => {
+              detachPromise(persistDefaultPhoneCountry(nextPrefix));
+            }}
+            onChange={setDefaultPhonePrefix}
+            value={defaultPhonePrefix}
+          />
+        </SettingsRow>
+        <SettingsRow description={t("TimezoneTooltip")} kind="field" title={t("Timezone")}>
+          <TimezonePicker
+            onBlur={(value) => {
+              detachPromise(persistTimezone(value));
+            }}
+            onChange={setTimezone}
+            placeholder={t("TimezoneSearch")}
+            value={timezone}
+          />
+        </SettingsRow>
+      </SettingsGroup>
 
-            <PreferencesField>
-              <DefaultPhoneCountryPicker
-                label={renderFieldLabel(t("DefaultPhoneCountry"), t("DefaultPhoneCountryTooltip"))}
-                onBlur={(nextPrefix) => {
-                  detachPromise(persistDefaultPhoneCountry(nextPrefix));
-                }}
-                onChange={setDefaultPhonePrefix}
-                value={defaultPhonePrefix}
-              />
-            </PreferencesField>
-          </PreferencesFieldRow>
-
-          <PreferencesFieldRow>
-            <PreferencesField>
-              <TimezonePicker
-                label={renderFieldLabel(t("Timezone"), t("TimezoneTooltip"))}
-                onBlur={(value) => {
-                  detachPromise(persistTimezone(value));
-                }}
-                onChange={setTimezone}
-                placeholder={t("TimezoneSearch")}
-                value={timezone}
-              />
-            </PreferencesField>
-
-            <PreferencesField>
-              <ReminderTimePicker
-                label={renderFieldLabel(t("ReminderTime"), t("ReminderTimeTooltip"))}
-                onBlur={() => {
-                  detachPromise(persistReminderHour(reminderHour));
-                }}
-                onChange={setReminderHour}
-                timeFormat={timeFormat}
-                value={reminderHour}
-              />
-            </PreferencesField>
-          </PreferencesFieldRow>
-
-          <PreferencesFieldRow>
-            <PreferencesField>
-              <TimeFormatPicker
-                label={renderFieldLabel(t("TimeFormat"), t("TimeFormatTooltip"))}
-                onChange={(nextFormat) => {
-                  setTimeFormat(nextFormat);
-                  detachPromise(persistTimeFormat(nextFormat));
-                }}
-                value={timeFormat}
-              />
-            </PreferencesField>
-
-            <PreferencesField>
-              <DateFormatPicker
-                label={renderFieldLabel(t("DateFormat"), t("DateFormatTooltip"))}
-                onBlur={(nextFormat) => {
-                  detachPromise(persistDateFormat(nextFormat));
-                }}
-                onChange={setDateFormat}
-                placeholder={t("DateFormatSearch")}
-                value={dateFormat}
-              />
-            </PreferencesField>
-          </PreferencesFieldRow>
-        </PreferencesFormBody>
-      </CardSection>
-    </SettingsSection>
+      <SettingsGroup>
+        <SettingsRow description={t("ReminderTimeTooltip")} kind="field" title={t("ReminderTime")}>
+          <ReminderTimePicker
+            onBlur={() => {
+              detachPromise(persistReminderHour(reminderHour));
+            }}
+            onChange={setReminderHour}
+            timeFormat={timeFormat}
+            value={reminderHour}
+          />
+        </SettingsRow>
+        <SettingsRow kind="field" title={t("DateFormat")}>
+          <DateFormatPicker
+            onBlur={(nextFormat) => {
+              detachPromise(persistDateFormat(nextFormat));
+            }}
+            onChange={setDateFormat}
+            placeholder={t("DateFormatSearch")}
+            value={dateFormat}
+          />
+        </SettingsRow>
+        <SettingsRow kind="field" title={t("TimeFormat")}>
+          <TimeFormatPicker
+            onChange={(nextFormat) => {
+              setTimeFormat(nextFormat);
+              detachPromise(persistTimeFormat(nextFormat));
+            }}
+            value={timeFormat}
+          />
+        </SettingsRow>
+      </SettingsGroup>
+    </Stack>
   );
 }

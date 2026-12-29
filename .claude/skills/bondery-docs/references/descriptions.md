@@ -151,20 +151,20 @@ Target shape for `contact_not_found`:
 Keep every page in 140-160 characters, and vary the wording by domain. The 119 pages must not
 read as one template with a swapped noun. Group them by the vocabulary of the domain:
 
-| Domain                                                    | Vocabulary to reuse                         |
-| --------------------------------------------------------- | ------------------------------------------- |
-| `account_*`, `user_*`                                     | profile, avatar, account row                |
-| `api_key_*`                                               | key, scope, revoke, `Settings → API keys`   |
-| `auth_*`, `service_auth_*`, `session_*`                   | session cookie, bearer token, step-up token |
-| `billing_*`, `checkout_*`, `subscription*`                | Checkout session, subscription row, Stripe  |
-| `chat_*`                                                  | assistant allowance, session, quota         |
-| `contact_*`, `merge_recommendation_*`, `important_date_*` | contact id, duplicate, record               |
-| `group_*`, `tag_*`, `relationship_*`, `interaction_*`     | member list, label, participants            |
-| `import_*`, `export_*`                                    | export ZIP, parse, commit                   |
-| `extension_*`                                             | extension build, profile handle             |
-| `sync_*`, `sqlite_*`                                      | protocol version, local schema, push        |
-| `settings_*`, `onboarding_*`                              | settings row, follow-up state               |
-| `webhook_*`, `oauth_*`, `email_*`                         | secret, credentials, mail service           |
+| Domain                                                    | Vocabulary to reuse                                             |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| `account_*`, `user_*`                                     | profile, avatar, account row                                    |
+| `api_key_*`                                               | key, scope, revoke, `Settings → Two-way connections → API keys` |
+| `auth_*`, `service_auth_*`, `session_*`                   | session cookie, bearer token, step-up token                     |
+| `billing_*`, `checkout_*`, `subscription*`                | Checkout session, subscription row, Stripe                      |
+| `chat_*`                                                  | assistant allowance, session, quota                             |
+| `contact_*`, `merge_recommendation_*`, `important_date_*` | contact id, duplicate, record                                   |
+| `group_*`, `tag_*`, `relationship_*`, `interaction_*`     | member list, label, participants                                |
+| `import_*`, `export_*`                                    | export ZIP, parse, commit                                       |
+| `extension_*`                                             | extension build, profile handle                                 |
+| `sync_*`, `sqlite_*`                                      | protocol version, local schema, push                            |
+| `settings_*`, `onboarding_*`                              | settings row, follow-up state                                   |
+| `webhook_*`, `oauth_*`, `email_*`                         | secret, credentials, mail service                               |
 
 Read `docs/api/errors/index.mdx` and a sibling page in the same domain before you write. The
 page body already states the cause and the action. Lift the facts from the body, then compress.

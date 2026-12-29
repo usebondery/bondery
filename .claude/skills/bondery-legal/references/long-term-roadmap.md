@@ -45,7 +45,7 @@ Ranked evolution for Bondery legal disclosure hygiene over 6–12 months. **Not 
 
 ## 5. Account-level GDPR export
 
-**Gap:** In-app CRM data export shipped (`GET /me/export` ZIP from Settings → Data management), plus per-contact vCard. CRM ZIP includes contact avatars when present. Still not a complete account dump (no chat, billing, or API keys). Policy still allows email-based rights exercise.
+**Gap:** In-app CRM data export shipped (`GET /me/export` ZIP from Settings → Destinations), plus per-contact vCard. CRM ZIP includes contact avatars when present. Still not a complete account dump (no chat, billing, or API keys). Policy still allows email-based rights exercise.
 
 **Owner:** `bondery-api` — `GET /api/me/export`.
 
@@ -53,7 +53,7 @@ Ranked evolution for Bondery legal disclosure hygiene over 6–12 months. **Not 
 
 ## 6. Analytics opt-out + browser DNT
 
-**Status:** Implemented — Settings → Data management → Product analytics toggle (`productAnalyticsEnabled`); browser DNT honored in `instrumentation-client.ts`.
+**Status:** Implemented — Settings → Advanced toggle (`productAnalyticsEnabled`); browser DNT honored in `instrumentation-client.ts`.
 
 **Note:** `DO_NOT_TRACK` env in manifest is for third-party CLI telemetry, not product analytics.
 

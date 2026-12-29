@@ -74,10 +74,6 @@
     "TestRequestLabel": "Testforespørsel",
     "Title": "API-nøkler"
   },
-  "Apps": {
-    "Description": "Administrer Bondery-apper som er koblet til kontoen din.",
-    "Title": "Apper"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV holder en Bondery-adressebok på telefonen eller datamaskinen din. En endring på den ene siden kommer fram på den andre.",
     "AddDeviceButton": "Legg til enhet",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Kontakter",
     "CategorySocials": "Sosiale medier",
     "Connections": {
-      "Description": "Apper og verktøy som leser og endrer Bondery-data.",
       "Title": "Toveisforbindelser"
     },
     "CouldNotDeleteAccount": "Kunne ikke slette kontoen",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Konto slettet",
     "DeletingAccount": "Sletter konto …",
     "Destinations": {
-      "Description": "Data som sendes ut fra Bondery.",
       "Title": "Destinasjoner"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Legger til personer mens du surfer på LinkedIn og Instagram.",
       "ContinuousTitle": "Kontinuerlig synkronisering",
-      "Description": "Data som kommer inn i Bondery.",
       "Title": "Kilder"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Kobler til {provider}",
     "CouldNotLink": "Kunne ikke koble til den kontoen",
     "DesktopApp": "Skrivebordsapp (PWA)",
-    "DesktopAppInstalledTooltip": "Appen er installert på denne enheten.",
-    "DesktopAppTileTooltip": "Installer Bondery som en app på datamaskinen din. Den åpnes i et eget vindu.",
     "ExtensionModalTitle": "Nettleserutvidelse",
     "GitHub": "GitHub",
     "InstallAction": "Installer",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Er du sikker på at du vil koble fra {provider}-kontoen din? Du kan alltid knytte den til igjen senere.",
     "UnlinkError": "Kunne ikke koble fra {provider}"
   },
+  "Navigation": {
+    "Advanced": "Avansert",
+    "General": "Generelt",
+    "InstallApp": "Installer appen"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Kunne ikke oppdatere datoformatet",
     "CouldNotUpdateDefaultPhoneCountry": "Kunne ikke oppdatere standard landskode",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Følg språk",
     "DateFormatMdy": "Måned først",
     "DateFormatSearch": "Søk datoformat …",
-    "DateFormatTooltip": "Styrer hvordan kalenderdatoer vises. Klokkeslett følger fortsatt tidsformatet du har valgt.",
     "DateFormatUpdateError": "Kunne ikke oppdatere datoformat",
     "DateFormatYmd": "År først",
     "DefaultPhoneCountry": "Standard landskode",
@@ -651,7 +646,6 @@
     "Language": "Språk",
     "LanguageDescription": "Brukes som appspråk",
     "LanguageSearch": "Søk språk …",
-    "LanguageTooltip": "Angir språket som brukes i appgrensesnittet.",
     "LanguageUpdateError": "Kunne ikke oppdatere språk",
     "Light": "Lys",
     "PleaseWait": "Vent litt",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Kunne ikke oppdatere påminnelsestidspunkt",
     "System": "System",
     "Theme": "Tema",
-    "ThemeTooltip": "Angir om appen bruker lyst, mørkt eller systemtema.",
     "ThemeUpdateError": "Kunne ikke oppdatere tema",
     "TimeFormat": "Tidsformat",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24-timers",
-    "TimeFormatTooltip": "Angir hvordan tid vises i appen (24-timers eller AM/PM).",
     "TimeFormatUpdateError": "Kunne ikke oppdatere tidsformat",
     "Timezone": "Tidssone",
     "TimezoneDescription": "Brukes til å vise lokale tidspunkter og planlegge påminnelser riktig",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Oppgrader til Premium"
   },
   "Support": {
-    "ContactDescription": "Har du et spørsmål eller trenger hjelp? Ta kontakt med oss direkte.",
     "ContactTitle": "Kontakt oss",
-    "DocumentationDescription": "Bla gjennom veiledninger og referanser for å få mest mulig ut av Bondery.",
     "DocumentationTitle": "Dokumentasjon",
-    "FeedbackDescription": "Hjelp oss å forbedre Bondery ved å dele meningene dine.",
     "FeedbackTitle": "Send tilbakemelding",
     "Title": "Support"
   },

@@ -74,10 +74,6 @@
     "TestRequestLabel": "Testpäring",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Halda oma kontoga ühendatud Bondery rakendusi.",
-    "Title": "Rakendused"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV hoiab Bonderi aadressiraamatut sinu telefonis või arvutis. Muudatus ühel poolel jõuab teisele.",
     "AddDeviceButton": "Lisa seade",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Kontaktid",
     "CategorySocials": "Sotsiaalmeedia",
     "Connections": {
-      "Description": "Rakendused ja tööriistad, mis loevad ja muudavad Bondery andmeid.",
       "Title": "Kahepoolsed ühendused"
     },
     "CouldNotDeleteAccount": "Kontot ei õnnestunud kustutada",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Konto on kustutatud",
     "DeletingAccount": "Kustutan kontot",
     "Destinations": {
-      "Description": "Andmed, mis väljuvad Bonderyst.",
       "Title": "Sihtkohad"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Lisab inimesi LinkedInis ja Instagramis sirvimise ajal.",
       "ContinuousTitle": "Pidev sünkroniseerimine",
-      "Description": "Bondery-sse sisestatavad andmed.",
       "Title": "Allikad"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Ühendan teenusega {provider}",
     "CouldNotLink": "Seda kontot ei õnnestunud siduda",
     "DesktopApp": "Töölauarakendus (PWA)",
-    "DesktopAppInstalledTooltip": "Rakendus on sellesse seadmesse installitud.",
-    "DesktopAppTileTooltip": "Installi Bondery oma arvutisse rakendusena. See avaneb eraldi aknas.",
     "ExtensionModalTitle": "Brauseri laiendus",
     "GitHub": "GitHub",
     "InstallAction": "Installi",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Kas oled kindel, et tahad lahutada oma {provider} konto? Saad selle igal ajal uuesti ühendada.",
     "UnlinkError": "{provider} lahutamine ebaõnnestus"
   },
+  "Navigation": {
+    "Advanced": "Täpsemad",
+    "General": "Üldine",
+    "InstallApp": "Paigalda rakendus"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Kuupäeva formaati ei õnnestunud uuendada",
     "CouldNotUpdateDefaultPhoneCountry": "Vaikimisi riigikoodi ei õnnestunud uuendada",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Keele järgi",
     "DateFormatMdy": "Kuu esimesena",
     "DateFormatSearch": "Otsi kuupäevavormingut…",
-    "DateFormatTooltip": "Määrab, kuidas kalendrikuupäevi kuvatakse. Kellaaeg järgib endiselt sinu kellaaja vormingut.",
     "DateFormatUpdateError": "Kuupäeva vormingu uuendamine ebaõnnestus",
     "DateFormatYmd": "Aasta esimesena",
     "DefaultPhoneCountry": "Vaikimisi riigikood",
@@ -651,7 +646,6 @@
     "Language": "Keel",
     "LanguageDescription": "Kasutatakse rakenduse keelel",
     "LanguageSearch": "Otsi keelt…",
-    "LanguageTooltip": "Määrab rakenduse kasutajaliidese keele.",
     "LanguageUpdateError": "Keele uuendamine ei õnnestunud",
     "Light": "Hele",
     "PleaseWait": "Oota",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Meeldetuletuse kellaaja uuendamine ebaõnnestus",
     "System": "Süsteem",
     "Theme": "Teema",
-    "ThemeTooltip": "Määrab, kas rakendus kasutab heledat, tumedat või süsteemi teemat.",
     "ThemeUpdateError": "Teema uuendamine ebaõnnestus",
     "TimeFormat": "Ajavorming",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24-tunnine",
-    "TimeFormatTooltip": "Määrab, kuidas kellaajad rakenduses kuvatakse (24 tundi või AM/PM).",
     "TimeFormatUpdateError": "Kellaaja uuendamine ebaõnnestus",
     "Timezone": "Ajavöönd",
     "TimezoneDescription": "Kasutatakse kohalike aegade kuvamiseks ja meeldetuletuste õigeks ajastamiseks",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Uuenda Premiumile"
   },
   "Support": {
-    "ContactDescription": "Kas sul on küsimusi või vajad abi? Võta meiega otse ühendust.",
     "ContactTitle": "Võta ühendust",
-    "DocumentationDescription": "Sirvi juhiseid ja viiteid, et kasutada Bondery kõige paremini.",
     "DocumentationTitle": "Dokumentatsioon",
-    "FeedbackDescription": "Aita meil Bondery-t parandada, jagades oma mõtteid.",
     "FeedbackTitle": "Saada tagasiside",
     "Title": "Tugi"
   },

@@ -54,11 +54,11 @@ describe("buildReconfirmMagicLinkUrls", () => {
   it("builds settings return URLs without has_returned", () => {
     assert.equal(
       buildReconfirmSettingsUrl(ORIGIN, "add_passkey"),
-      `${ORIGIN}/app/settings?action=add_passkey`,
+      `${ORIGIN}/app/settings/profile?action=add_passkey`,
     );
     assert.equal(
       buildReconfirmSettingsUrl(ORIGIN, "revoke_api_key", REVOKE_KEY_ID),
-      `${ORIGIN}/app/settings?action=revoke_api_key&target=${REVOKE_KEY_ID}`,
+      `${ORIGIN}/app/settings/connections?action=revoke_api_key&target=${REVOKE_KEY_ID}`,
     );
     assert.doesNotMatch(buildReconfirmSettingsUrl(ORIGIN, "delete_account"), HAS_RETURNED);
     assert.doesNotMatch(buildReconfirmSettingsUrl(ORIGIN, "delete_account"), AUTH_START);

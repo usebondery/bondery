@@ -74,10 +74,6 @@
     "TestRequestLabel": "Тестовий запрос",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Керуйте застосунким і Bondery, підключєнним і к обліковий запису.",
-    "Title": "Застосунки"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV зберігає адресну книгу Bondery у вашому телефоні або на комп’ютері. Зміна з одного боку з’являється з іншого.",
     "AddDeviceButton": "Додати пристрій",
@@ -219,7 +215,6 @@
     "CategoryContacts": "Контакти",
     "CategorySocials": "Соцмережі",
     "Connections": {
-      "Description": "Додатки та інструменти, які зчитують та змінюють дані Bondery.",
       "Title": "Двосторонні зв'язки"
     },
     "CouldNotDeleteAccount": "Не вдалося видалити обліковий запис",
@@ -234,7 +229,6 @@
     "DeleteSuccess": "Акаунт видалено",
     "DeletingAccount": "Видалення облікового запису",
     "Destinations": {
-      "Description": "Дані, що надсилаються з Bondery.",
       "Title": "Пункти призначення"
     },
     "Export": {
@@ -434,7 +428,6 @@
     "Sources": {
       "ContinuousDescription": "Додає контакти під час перегляду LinkedIn та Instagram.",
       "ContinuousTitle": "Постійна синхронізація",
-      "Description": "Дані, що надходять у Bondery.",
       "Title": "Джерела"
     },
     "ThunderbirdImport": {
@@ -609,8 +602,6 @@
     "Connecting": "Подключение к {provider}",
     "CouldNotLink": "Не вдалося підключити цей обліковий запис",
     "DesktopApp": "Десктопное застосунок (PWA)",
-    "DesktopAppInstalledTooltip": "Застосунок встановлено на цьому пристрої.",
-    "DesktopAppTileTooltip": "Установіть Bondery як застосунок на комп’ютер. Він відкривається в окремому вікні.",
     "ExtensionModalTitle": "Розширення браузера",
     "GitHub": "GitHub",
     "InstallAction": "Установити",
@@ -642,6 +633,11 @@
     "UnlinkConfirmation": "Ви впевнені, що ви хочете від’язати обліковий запис {provider}? Ви зможете пов’язати його знову.",
     "UnlinkError": "Не вдалося від’язати {provider}"
   },
+  "Navigation": {
+    "Advanced": "Додатково",
+    "General": "Загальні",
+    "InstallApp": "Встановити додаток"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Не вдалося оновити формат дати",
     "CouldNotUpdateDefaultPhoneCountry": "Не вдалося оновити код країни за замовчуванням",
@@ -656,7 +652,6 @@
     "DateFormatLocale": "За мовою",
     "DateFormatMdy": "Спочатку місяць",
     "DateFormatSearch": "Шукати формат дати…",
-    "DateFormatTooltip": "Керує відображенням календарних дат. Час як і раніше за форматом годинника.",
     "DateFormatUpdateError": "Не вдалося оновити формат дати",
     "DateFormatYmd": "Спочатку рік",
     "DefaultPhoneCountry": "Код стран і по умолчанию",
@@ -667,7 +662,6 @@
     "Language": "Мова",
     "LanguageDescription": "Мова застосунки",
     "LanguageSearch": "Шукати мова…",
-    "LanguageTooltip": "Задає мова интерфейса застосунки.",
     "LanguageUpdateError": "Не вдалося оновити мова",
     "Light": "Світла",
     "PleaseWait": "Зачекайте",
@@ -680,12 +674,10 @@
     "ReminderTimeUpdateError": "Не вдалося оновити час нагадувань",
     "System": "Системна",
     "Theme": "Тема",
-    "ThemeTooltip": "Задає світлу, темну або системну тему.",
     "ThemeUpdateError": "Не вдалося оновити тему",
     "TimeFormat": "Формат часу",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 години",
-    "TimeFormatTooltip": "Задає відображение часу у застосунку (24 годин і або AM/PM).",
     "TimeFormatUpdateError": "Не вдалося оновити формат часу",
     "Timezone": "Часовий пояс",
     "TimezoneDescription": "Для відображения локального часу і нагадувань",
@@ -789,11 +781,8 @@
     "UpgradeToPremium": "Перейти на Premium"
   },
   "Support": {
-    "ContactDescription": "Є запитання або потрібна допомога? Напишіть нам.",
     "ContactTitle": "Зв’язатися з нами",
-    "DocumentationDescription": "Руководства, урок і і справочние материали, щоб лучше використовать Bondery.",
     "DocumentationTitle": "Документація",
-    "FeedbackDescription": "Допоможіть улучшить Bondery — піделитесь мнением.",
     "FeedbackTitle": "Надіслить отзив",
     "Title": "Поддержка"
   },

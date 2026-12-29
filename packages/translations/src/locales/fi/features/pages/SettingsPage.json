@@ -74,10 +74,6 @@
     "TestRequestLabel": "Testipyyntö",
     "Title": "API-avaimet"
   },
-  "Apps": {
-    "Description": "Hallitse tiliisi yhdistettyjä Bondery-sovelluksia.",
-    "Title": "Sovellukset"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV pitää Bondery-osoitekirjan puhelimessasi tai tietokoneellasi. Muutos toisella puolella näkyy toisella.",
     "AddDeviceButton": "Lisää laite",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Contacts",
     "CategorySocials": "Socials",
     "Connections": {
-      "Description": "Sovellukset ja työkalut, jotka lukevat ja muokkaavat Bondery-tietoja.",
       "Title": "Kaksisuuntaiset yhteydet"
     },
     "CouldNotDeleteAccount": "Tiliä ei voitu poistaa",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Tili poistettu",
     "DeletingAccount": "Deleting account",
     "Destinations": {
-      "Description": "Bonderystä lähtevät tiedot.",
       "Title": "Kohteet"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Lisää ihmisiä selatessasi LinkedIn- ja Instagram-palveluita.",
       "ContinuousTitle": "Jatkuva synkronointi",
-      "Description": "Bonderyyn tulevat tiedot.",
       "Title": "Lähteet"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Connecting to {provider}",
     "CouldNotLink": "Tätä tiliä ei voitu linkittää",
     "DesktopApp": "Desktop App (PWA)",
-    "DesktopAppInstalledTooltip": "Sovellus on asennettu tähän laitteeseen.",
-    "DesktopAppTileTooltip": "Asenna Bondery sovelluksena tietokoneellesi. Se avautuu omaan ikkunaansa.",
     "ExtensionModalTitle": "Browser Extension",
     "GitHub": "GitHub",
     "InstallAction": "Install",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Are you sure you want to unlink your {provider} account? You can always link it again later.",
     "UnlinkError": "Failed to unlink {provider}"
   },
+  "Navigation": {
+    "Advanced": "Lisäasetukset",
+    "General": "Yleiset",
+    "InstallApp": "Asenna sovellus"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Päivämäärämuotoa ei voitu päivittää",
     "CouldNotUpdateDefaultPhoneCountry": "Oletusmaakoodia ei voitu päivittää",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Seuraa kieltä",
     "DateFormatMdy": "Kuukausi ensin",
     "DateFormatSearch": "Hae päivämäärän muotoa…",
-    "DateFormatTooltip": "Määrittää, miten kalenteripäivämäärät näytetään. Kellonaika seuraa edelleen kellomuotoasi.",
     "DateFormatUpdateError": "Päivämäärän muodon päivitys epäonnistui",
     "DateFormatYmd": "Vuosi ensin",
     "DefaultPhoneCountry": "Oletusmaakoodi",
@@ -651,7 +646,6 @@
     "Language": "Kieli",
     "LanguageDescription": "Käytetään sovelluksen kielenä",
     "LanguageSearch": "Hae kieltä…",
-    "LanguageTooltip": "Asettaa sovelluksen käyttöliittymän kielen.",
     "LanguageUpdateError": "Kielen päivitys epäonnistui",
     "Light": "Vaalea",
     "PleaseWait": "Odota",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Muistutusajan päivitys epäonnistui",
     "System": "Järjestelmä",
     "Theme": "Teema",
-    "ThemeTooltip": "Määrittää, käyttääkö sovellus vaaleaa, tummaa vai järjestelmän teemaa.",
     "ThemeUpdateError": "Teeman päivitys epäonnistui",
     "TimeFormat": "Aikamuoto",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 tuntia",
-    "TimeFormatTooltip": "Määrittää, miten ajat näytetään sovelluksessa (24 tuntia tai AM/PM).",
     "TimeFormatUpdateError": "Aikamuodon päivitys epäonnistui",
     "Timezone": "Aikavyöhyke",
     "TimezoneDescription": "Käytetään paikallisten aikojen näyttämiseen ja muistutusten ajoittamiseen",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Upgrade to Premium"
   },
   "Support": {
-    "ContactDescription": "Have a question or need help? Reach out to us directly.",
     "ContactTitle": "Contact us",
-    "DocumentationDescription": "Browse guides, tutorials, and references to get the most out of Bondery.",
     "DocumentationTitle": "Documentation",
-    "FeedbackDescription": "Help us improve Bondery by sharing your thoughts.",
     "FeedbackTitle": "Send feedback",
     "Title": "Support"
   },

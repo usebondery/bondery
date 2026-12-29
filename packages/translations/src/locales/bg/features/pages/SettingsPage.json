@@ -74,10 +74,6 @@
     "TestRequestLabel": "Тестовый запрос",
     "Title": "API keys"
   },
-  "Apps": {
-    "Description": "Управляйте приложениями Bondery, подключёнными к аккаунту.",
-    "Title": "Приложения"
-  },
   "CardDav": {
     "AboutDescription": "CardDAV държи адресна книга на Bondery в телефона или на компютъра ти. Промяна от едната страна стига до другата.",
     "AddDeviceButton": "Добавяне на устройство",
@@ -219,7 +215,6 @@
     "CategoryContacts": "Контакти",
     "CategorySocials": "Социални мрежи",
     "Connections": {
-      "Description": "Приложения и инструменти, които четат и променят данни в Bondery.",
       "Title": "Двупосочни връзки"
     },
     "CouldNotDeleteAccount": "Не мога да изтрия профила си",
@@ -234,7 +229,6 @@
     "DeleteSuccess": "Акаунтът е изтрит",
     "DeletingAccount": "Удаление аккаунта",
     "Destinations": {
-      "Description": "Данни, които се извеждат от Bondery.",
       "Title": "Дестинации"
     },
     "Export": {
@@ -434,7 +428,6 @@
     "Sources": {
       "ContinuousDescription": "Добавя хора при разглеждане на LinkedIn и Instagram.",
       "ContinuousTitle": "Непрекъсната синхронизация",
-      "Description": "Данни, които постъпват в Bondery.",
       "Title": "Източници"
     },
     "ThunderbirdImport": {
@@ -609,8 +602,6 @@
     "Connecting": "Подключение к {provider}",
     "CouldNotLink": "Не можа да се свърже с този акаунт",
     "DesktopApp": "Десктопное приложение (PWA)",
-    "DesktopAppInstalledTooltip": "Приложението е инсталирано на това устройство.",
-    "DesktopAppTileTooltip": "Инсталирай Bondery като приложение на компютъра си. Отваря се в собствен прозорец.",
     "ExtensionModalTitle": "Расширение браузера",
     "GitHub": "GitHub",
     "InstallAction": "Инсталиране",
@@ -642,6 +633,11 @@
     "UnlinkConfirmation": "Ти уверены, что хотите отвязать аккаунт {provider}? Ти сможете привязать его снова.",
     "UnlinkError": "Неуспешно отвязать {provider}"
   },
+  "Navigation": {
+    "Advanced": "Разширени",
+    "General": "Общи",
+    "InstallApp": "Инсталиране на приложението"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "Не може да се актуализира форматът на датата",
     "CouldNotUpdateDefaultPhoneCountry": "Не може да се актуализира кодът на страната по подразбиране",
@@ -656,7 +652,6 @@
     "DateFormatLocale": "Как в языке",
     "DateFormatMdy": "Сначала месяц",
     "DateFormatSearch": "Искать формат даты…",
-    "DateFormatTooltip": "Задаёт отображение календарных дат. Время по-прежнему следует формату часов.",
     "DateFormatUpdateError": "Неуспешно обновить формат даты",
     "DateFormatYmd": "Сначала год",
     "DefaultPhoneCountry": "Код страны по умолчанию",
@@ -667,7 +662,6 @@
     "Language": "Язык",
     "LanguageDescription": "Язык приложения",
     "LanguageSearch": "Искать язык…",
-    "LanguageTooltip": "Задаёт язык интерфейса приложения.",
     "LanguageUpdateError": "Неуспешно обновить язык",
     "Light": "Светлая",
     "PleaseWait": "Подождите",
@@ -680,12 +674,10 @@
     "ReminderTimeUpdateError": "Неуспешно обновить время напоминаний",
     "System": "Системная",
     "Theme": "Тема",
-    "ThemeTooltip": "Задаёт светлую, тёмную или системную тему.",
     "ThemeUpdateError": "Неуспешно обновить тему",
     "TimeFormat": "Формат времени",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 часа",
-    "TimeFormatTooltip": "Задаёт отображение времени в приложении (24 часа или AM/PM).",
     "TimeFormatUpdateError": "Неуспешно обновить формат времени",
     "Timezone": "Часовой пояс",
     "TimezoneDescription": "Для отображения локального времени и напоминаний",
@@ -789,11 +781,8 @@
     "UpgradeToPremium": "Перейти на Premium"
   },
   "Support": {
-    "ContactDescription": "Есть вопрос или нужна помощь? Напишите нам.",
     "ContactTitle": "Связаться с нами",
-    "DocumentationDescription": "Руководства, уроки и справочные материалы, чтобы лучше использовать Bondery.",
     "DocumentationTitle": "Документация",
-    "FeedbackDescription": "Помогите улучшить Bondery — поделитесь мнением.",
     "FeedbackTitle": "Отправить отзыв",
     "Title": "Поддержка"
   },

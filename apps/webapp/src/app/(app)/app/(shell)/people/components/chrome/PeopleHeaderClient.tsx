@@ -27,7 +27,7 @@ export function PeopleHeaderClient() {
         onClick: () => run("add-person"),
       }}
       secondaryAction={{
-        href: routeSettings("data-management"),
+        href: routeSettings("sources"),
         icon: IconFileImport,
         label: t("ImportContacts"),
         scroll: false,

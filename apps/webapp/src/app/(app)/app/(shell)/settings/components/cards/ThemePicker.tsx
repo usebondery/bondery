@@ -4,7 +4,6 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import { errorNotificationTemplate, ThemePicker as SharedThemePicker } from "@bondery/mantine-next";
 import type { ColorSchemePreference } from "@bondery/schemas";
 import { notifications } from "@mantine/notifications";
-import type { ReactNode } from "react";
 import { useState } from "react";
 import { useUserSession } from "@/components/shell/UserSessionProvider";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
@@ -12,10 +11,9 @@ import { useUpdateSettingsMutation } from "@/lib/query/hooks/useSettings";
 
 interface ThemePickerProps {
   initialValue: ColorSchemePreference;
-  label?: ReactNode;
 }
 
-export function ThemePicker({ initialValue, label }: ThemePickerProps) {
+export function ThemePicker({ initialValue }: ThemePickerProps) {
   const t = useSettingsPageTranslations("Preferences");
   const tCommon = useCommonTranslations();
   const [value, setValue] = useState<ColorSchemePreference>(initialValue);
@@ -53,7 +51,7 @@ export function ThemePicker({ initialValue, label }: ThemePickerProps) {
         dark: t("Dark"),
         light: t("Light"),
         system: t("System"),
-        title: label ?? t("Theme"),
+        title: null,
       }}
       onChange={handleChange}
       value={value}

@@ -121,7 +121,7 @@ Snippet template: [assets/event-template.ts](assets/event-template.ts).
 
 - PostHog initializes only when runtime config includes `posthogKey` (`instrumentation-client.ts`).
 - **`identify()` / `reset()`** wired in app shell (`ProductAnalyticsShellSync`) and `endSession.ts`.
-- **Product analytics opt-out** implemented — Settings → Data management; see [identity-and-privacy.md](references/identity-and-privacy.md).
+- **Product analytics opt-out** implemented — Settings → Advanced; see [identity-and-privacy.md](references/identity-and-privacy.md).
 - Privacy §6: analytics opt-out UI is available — keep legal docs in sync via `bondery-legal`.
 - Default PostHog host: `https://eu.i.posthog.com` (EU).
 - Mobile analytics not wired — follow `posthog-capture.md` when added.

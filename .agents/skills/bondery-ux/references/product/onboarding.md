@@ -51,11 +51,11 @@ Bondery-specific first-run flows on web. Generic empty-state patterns: [../commo
 
 **Tasks** (`GettingStartedTaskId`):
 
-| Task             | Complete when            | Action                                                      |
-| ---------------- | ------------------------ | ----------------------------------------------------------- |
-| `importContacts` | `importCompletedAt` set  | Navigate to Settings → Data management (`#data-management`) |
-| `addContacts`    | `totalContacts > 0`      | `openAddContactModal()`                                     |
-| `logInteraction` | user has any interaction | `openNewActivityModal()`                                    |
+| Task             | Complete when            | Action                                                   |
+| ---------------- | ------------------------ | -------------------------------------------------------- |
+| `importContacts` | `importCompletedAt` set  | Navigate to Settings → Sources (`/app/settings/sources`) |
+| `addContacts`    | `totalContacts > 0`      | `openAddContactModal()`                                  |
+| `logInteraction` | user has any interaction | `openNewActivityModal()`                                 |
 
 **Import awaiting hint:** When `importFollowupStatus === "awaiting_export"`, import row expands with platform-specific copy (LinkedIn / Instagram).
 

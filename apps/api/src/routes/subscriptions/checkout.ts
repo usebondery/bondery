@@ -70,7 +70,7 @@ export async function subscriptionCheckoutRoutes(fastify: FastifyInstance): Prom
         throw conflict("AlreadySubscribed", "conflict");
       }
 
-      const returnUrl = `${fastify.config.BONDERY_PUBLIC_WEBAPP_URL}${WEBAPP_ROUTES.SETTINGS}?checkout=success`;
+      const returnUrl = `${fastify.config.BONDERY_PUBLIC_WEBAPP_URL}${WEBAPP_ROUTES.SETTINGS_SUBSCRIPTION}?checkout=success`;
 
       const clientKey = readValidIdempotencyKey(
         request.headers[IDEMPOTENCY_KEY_HEADER.toLowerCase()],

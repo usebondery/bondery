@@ -1,15 +1,15 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { Button, Text } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDeleteAccountMutation } from "@/lib/query/hooks/useSettings";
 import { openDeleteAccountConfirm } from "../../settingsAuthActions";
-import { SettingsActionRow } from "./SettingsActionRow";
+import { SettingsRow } from "../layout/SettingsRow";
 
-export function DeleteAccountSection() {
+export function DeleteAccountRow() {
   const tCommon = useCommonTranslations();
   const t = useSettingsPageTranslations("DataManagement");
   const deleteAccountMutation = useDeleteAccountMutation();
@@ -28,24 +28,20 @@ export function DeleteAccountSection() {
   };
 
   return (
-    <SettingsActionRow
-      action={
-        <Button
-          color="red"
-          leftSection={<IconTrash size={16} />}
-          onClick={() => detachPromise(handleDeleteAccount())}
-          variant="light"
-        >
-          {t("DeleteButton")}
-        </Button>
-      }
+    <SettingsRow
+      description={t("DeleteAccountDescription")}
+      isDangerous
+      kind="action"
+      title={t("DeleteAccount")}
     >
-      <Text c="red" fw={500} mb={4} size="sm">
-        {t("DeleteAccount")}
-      </Text>
-      <Text c="dimmed" size="xs">
-        {t("DeleteAccountDescription")}
-      </Text>
-    </SettingsActionRow>
+      <Button
+        color="red"
+        leftSection={<IconTrash size={16} />}
+        onClick={() => detachPromise(handleDeleteAccount())}
+        variant="light"
+      >
+        {t("DeleteButton")}
+      </Button>
+    </SettingsRow>
   );
 }

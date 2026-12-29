@@ -85,7 +85,7 @@ export function GettingStartedProgressRail({
   const handleTaskAction = (taskId: GettingStartedTaskId) => {
     switch (taskId) {
       case "importContacts":
-        router.push(routeSettings("data-management"));
+        router.push(routeSettings("sources"));
 
         return;
 

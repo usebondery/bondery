@@ -1302,10 +1302,6 @@ export default interface Resources {
       "TestRequestLabel": "Test request",
       "Title": "API keys"
     },
-    "Apps": {
-      "Description": "Manage Bondery apps connected to your account.",
-      "Title": "Apps"
-    },
     "CardDav": {
       "AboutDescription": "CardDAV keeps a Bondery address book on your phone or computer. A change on one side reaches the other.",
       "AddDeviceButton": "Add device",
@@ -1439,7 +1435,6 @@ export default interface Resources {
       "CategoryContacts": "Contacts",
       "CategorySocials": "Socials",
       "Connections": {
-        "Description": "Apps and tools that read and change Bondery data.",
         "Title": "Two-way connections"
       },
       "CouldNotDeleteAccount": "Couldn't delete account",
@@ -1454,7 +1449,6 @@ export default interface Resources {
       "DeleteSuccess": "Account deleted",
       "DeletingAccount": "Deleting account",
       "Destinations": {
-        "Description": "Data that goes out of Bondery.",
         "Title": "Destinations"
       },
       "Export": {
@@ -1646,7 +1640,6 @@ export default interface Resources {
       "Sources": {
         "ContinuousDescription": "Adds people while browsing LinkedIn and Instagram.",
         "ContinuousTitle": "Continuous syncing",
-        "Description": "Data that comes into Bondery.",
         "Title": "Sources"
       },
       "ThunderbirdImport": {
@@ -1821,8 +1814,6 @@ export default interface Resources {
       "Connecting": "Connecting to {provider}",
       "CouldNotLink": "Couldn't link that account",
       "DesktopApp": "Desktop App (PWA)",
-      "DesktopAppInstalledTooltip": "The app is installed on this device.",
-      "DesktopAppTileTooltip": "Install Bondery as an app on your computer. It opens in its own window.",
       "ExtensionModalTitle": "Browser Extension",
       "GitHub": "GitHub",
       "InstallAction": "Install",
@@ -1854,6 +1845,11 @@ export default interface Resources {
       "UnlinkConfirmation": "Are you sure you want to unlink your {provider} account? You can always link it again later.",
       "UnlinkError": "Failed to unlink {provider}"
     },
+    "Navigation": {
+      "Advanced": "Advanced",
+      "General": "General",
+      "InstallApp": "Install the app"
+    },
     "Preferences": {
       "CouldNotUpdateDateFormat": "Couldn't update date format",
       "CouldNotUpdateDefaultPhoneCountry": "Couldn't update default country code",
@@ -1868,7 +1864,6 @@ export default interface Resources {
       "DateFormatLocale": "Follow language",
       "DateFormatMdy": "Month first",
       "DateFormatSearch": "Search date format…",
-      "DateFormatTooltip": "Controls how calendar dates are shown. Times still follow your clock format.",
       "DateFormatUpdateError": "Failed to update date format",
       "DateFormatYmd": "Year first",
       "DefaultPhoneCountry": "Default country code",
@@ -1879,7 +1874,6 @@ export default interface Resources {
       "Language": "Language",
       "LanguageDescription": "Used as app language",
       "LanguageSearch": "Search language…",
-      "LanguageTooltip": "Sets the language used across the app interface.",
       "LanguageUpdateError": "Failed to update language",
       "Light": "Light",
       "PleaseWait": "Please wait",
@@ -1892,12 +1886,10 @@ export default interface Resources {
       "ReminderTimeUpdateError": "Failed to update reminder time",
       "System": "System",
       "Theme": "Theme",
-      "ThemeTooltip": "Controls whether the app uses light, dark, or your system theme.",
       "ThemeUpdateError": "Failed to update theme",
       "TimeFormat": "Time format",
       "TimeFormat12h": "AM/PM",
       "TimeFormat24h": "24-hour",
-      "TimeFormatTooltip": "Controls how times are displayed in the app (24-hour or AM/PM).",
       "TimeFormatUpdateError": "Failed to update time format",
       "Timezone": "Timezone",
       "TimezoneDescription": "Used to show local times and schedule reminders correctly",
@@ -2001,11 +1993,8 @@ export default interface Resources {
       "UpgradeToPremium": "Upgrade to Premium"
     },
     "Support": {
-      "ContactDescription": "Have a question or need help? Reach out to us directly.",
       "ContactTitle": "Contact us",
-      "DocumentationDescription": "Browse guides, tutorials, and references to get the most out of Bondery.",
       "DocumentationTitle": "Documentation",
-      "FeedbackDescription": "Help us improve Bondery by sharing your thoughts.",
       "FeedbackTitle": "Send feedback",
       "Title": "Support"
     },

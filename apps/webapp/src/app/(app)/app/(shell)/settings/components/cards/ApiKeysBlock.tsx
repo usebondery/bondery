@@ -2,9 +2,9 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate, HelpButton } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { API_KEY_LIMITS, type ApiKeyCreated, type ApiKeyListItem } from "@bondery/schemas";
-import { Box, Button, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Button, Group, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconKey, IconPlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -13,6 +13,7 @@ import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSele
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { formatLastUsedAtWithFormatter, useDateFormatter } from "@/lib/i18n/useDateFormatter";
+import { SETTINGS_API_KEYS_ID } from "@/lib/navigation/settingsSections";
 import {
   useApiKeysQuery,
   useDeleteApiKeyMutation,
@@ -20,9 +21,9 @@ import {
 } from "@/lib/query/hooks/useApiKeys";
 import { useApiKeyPermissionOptions } from "../../hooks/useApiKeyPermissionOptions";
 import { openRevokeApiKeyConfirm } from "../../settingsAuthActions";
-import { SETTINGS_API_KEYS_SECTION_ID } from "../../settingsSectionIds";
+import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
+import { SettingsRow } from "../layout/SettingsRow";
 import { openApiKeyModal } from "../modals/openApiKeyModal";
-import { SettingsPhoneAction } from "./SettingsActionRow";
 import { SettingsCredentialCard } from "./SettingsCredentialCard";
 
 interface ApiKeysBlockProps {
@@ -94,6 +95,7 @@ function ApiKeyRow({
       deleteAriaLabel={deleteAriaLabel}
       deleteTooltip={t("RevokeTooltip")}
       icon={<IconKey />}
+      isRow
       label={
         <InlineEditableInput
           aria-label={t("LabelField")}
@@ -195,33 +197,23 @@ export function ApiKeysBlock({ apiBaseUrl }: ApiKeysBlockProps) {
   );
 
   return (
-    <Stack
-      gap="sm"
-      id={SETTINGS_API_KEYS_SECTION_ID}
-      style={{ scrollMarginTop: "var(--mantine-spacing-md)" }}
-    >
-      <Group align="flex-start" gap="md" justify="space-between" wrap="nowrap">
-        <div>
-          <Group gap={4}>
-            <Text fw={500} size="sm">
-              {t("Title")}
-            </Text>
-            <HelpButton doc="api.authentication" label={t("DocsHelpLabel")} variant="subtle" />
-          </Group>
-          <Text c="dimmed" size="xs">
-            {t("Description")}
-          </Text>
-        </div>
-        <Box style={{ flexShrink: 0 }} visibleFrom="sm">
-          {createButton}
-        </Box>
-      </Group>
-      <SettingsPhoneAction>{createButton}</SettingsPhoneAction>
+    <SettingsGroup id={SETTINGS_API_KEYS_ID}>
+      <SettingsRow
+        description={t("Description")}
+        helpDoc="api.authentication"
+        helpLabel={t("DocsHelpLabel")}
+        kind="action"
+        title={t("Title")}
+      >
+        {createButton}
+      </SettingsRow>
 
       {apiKeys.length === 0 ? (
-        <Text c="dimmed" size="sm">
-          {t("EmptyTitle")}
-        </Text>
+        <SettingsBlock>
+          <Text c="dimmed" size="sm">
+            {t("EmptyTitle")}
+          </Text>
+        </SettingsBlock>
       ) : (
         apiKeys.map((key) => (
           <ApiKeyRow
@@ -237,6 +229,6 @@ export function ApiKeysBlock({ apiBaseUrl }: ApiKeysBlockProps) {
           />
         ))
       )}
-    </Stack>
+    </SettingsGroup>
   );
 }

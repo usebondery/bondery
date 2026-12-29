@@ -74,10 +74,6 @@
     "TestRequestLabel": "Tesztkérés",
     "Title": "API-kulcsok"
   },
-  "Apps": {
-    "Description": "Kezeld a fiókodhoz csatlakoztatott Bondery-alkalmazásokat.",
-    "Title": "Alkalmazások"
-  },
   "CardDav": {
     "AboutDescription": "A CardDAV egy Bondery-címjegyzéket tart a telefonodon vagy a számítógépeden. Az egyik oldali változás megjelenik a másikon.",
     "AddDeviceButton": "Eszköz hozzáadása",
@@ -211,7 +207,6 @@
     "CategoryContacts": "Névjegyek",
     "CategorySocials": "Közösségi oldalak",
     "Connections": {
-      "Description": "A Bondery adatait olvasó és módosító alkalmazások és eszközök.",
       "Title": "Kétirányú kapcsolatok"
     },
     "CouldNotDeleteAccount": "Nem sikerült törölni a fiókot",
@@ -226,7 +221,6 @@
     "DeleteSuccess": "Fiók törölve",
     "DeletingAccount": "Fiók törlése…",
     "Destinations": {
-      "Description": "A Bondery-ből kikerülő adatok.",
       "Title": "Célállomások"
     },
     "Export": {
@@ -418,7 +412,6 @@
     "Sources": {
       "ContinuousDescription": "Személyeket ad hozzá a LinkedIn és az Instagram böngészése közben.",
       "ContinuousTitle": "Folyamatos szinkronizálás",
-      "Description": "A Bondery-be beérkező adatok.",
       "Title": "Források"
     },
     "ThunderbirdImport": {
@@ -593,8 +586,6 @@
     "Connecting": "Kapcsolódás: {provider}",
     "CouldNotLink": "Nem sikerült összekapcsolni azt a fiókot",
     "DesktopApp": "Asztali alkalmazás (PWA)",
-    "DesktopAppInstalledTooltip": "Az alkalmazás telepítve van ezen az eszközön.",
-    "DesktopAppTileTooltip": "Telepítsd a Bonderyt alkalmazásként a számítógépedre. Saját ablakban nyílik meg.",
     "ExtensionModalTitle": "Böngészőbővítmény",
     "GitHub": "GitHub",
     "InstallAction": "Telepítés",
@@ -626,6 +617,11 @@
     "UnlinkConfirmation": "Biztosan leválasztod a(z) {provider}-fiókodat? Később bármikor újra összekapcsolhatod.",
     "UnlinkError": "Nem sikerült leválasztani: {provider}"
   },
+  "Navigation": {
+    "Advanced": "Speciális",
+    "General": "Általános",
+    "InstallApp": "Alkalmazás telepítése"
+  },
   "Preferences": {
     "CouldNotUpdateDateFormat": "A dátumformátumot nem sikerült frissíteni",
     "CouldNotUpdateDefaultPhoneCountry": "Nem sikerült frissíteni az alapértelmezett országkódot",
@@ -640,7 +636,6 @@
     "DateFormatLocale": "Nyelv szerint",
     "DateFormatMdy": "Hónap először",
     "DateFormatSearch": "Dátumformátum keresése…",
-    "DateFormatTooltip": "A naptári dátumok megjelenítését szabályozza. Az idő továbbra is az óraformátum szerint jelenik meg.",
     "DateFormatUpdateError": "A dátumformátum frissítése nem sikerült",
     "DateFormatYmd": "Év először",
     "DefaultPhoneCountry": "Alapértelmezett országkód",
@@ -651,7 +646,6 @@
     "Language": "Sprache (Nyelv)",
     "LanguageDescription": "Alkalmazás nyelve",
     "LanguageSearch": "Nyelv keresése…",
-    "LanguageTooltip": "Beállítja az alkalmazás felületének nyelvét.",
     "LanguageUpdateError": "A nyelv frissítése nem sikerült",
     "Light": "Világos",
     "PleaseWait": "Várj",
@@ -664,12 +658,10 @@
     "ReminderTimeUpdateError": "Az emlékeztető idejének frissítése nem sikerült",
     "System": "Rendszer",
     "Theme": "Téma",
-    "ThemeTooltip": "Beállítja, világos, sötét vagy rendszer szerinti téma legyen-e.",
     "ThemeUpdateError": "A téma frissítése nem sikerült",
     "TimeFormat": "Időformátum",
     "TimeFormat12h": "AM/PM",
     "TimeFormat24h": "24 órás",
-    "TimeFormatTooltip": "Beállítja, hogyan jelenjenek meg az időpontok (24 órás vagy AM/PM).",
     "TimeFormatUpdateError": "Az időformátum frissítése nem sikerült",
     "Timezone": "Idхzуna",
     "TimezoneDescription": "Helyi idő megjelenítésére és emlékeztetők ütemezésére",
@@ -773,11 +765,8 @@
     "UpgradeToPremium": "Frissítés Premiumra"
   },
   "Support": {
-    "ContactDescription": "Kérdésed vagy segítségre van szükséged? Írj nekünk közvetlenül.",
     "ContactTitle": "Kapcsolat",
-    "DocumentationDescription": "Útmutatók, oktatóanyagok és referencia — így hozhatod ki a legtöbbet a Bonderyből.",
     "DocumentationTitle": "Dokumentáció",
-    "FeedbackDescription": "Segíts jobbá tenni a Bonderyt — oszd meg a véleményedet.",
     "FeedbackTitle": "Visszajelzés küldése",
     "Title": "Támogatás"
   },

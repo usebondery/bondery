@@ -8,6 +8,7 @@ interface ThemePickerLabels {
   dark: string;
   light: string;
   system: string;
+  /** Text above the control. Pass null when the surrounding row has the title. */
   title: ReactNode;
 }
 
@@ -81,7 +82,7 @@ export function ThemePicker({
 
   return (
     <Stack className={className} gap={4}>
-      {iconsOnly ? null : (
+      {iconsOnly || resolvedLabels.title === null ? null : (
         <Text fw={500} size="sm">
           {resolvedLabels.title}
         </Text>
