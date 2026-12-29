@@ -56,6 +56,7 @@ last_updated: 2026-12-29
 
 ### 📝 Documentation
 
+- Self-hosting: the [Updates](/docs/deploy/update) and [Backups](/docs/deploy/backups) pages are new. Updates is a short list of steps for Docker Compose and for Dokploy, with a way back to the old version. Backups has one script that saves the database, the photos and the settings, and tested steps to restore them.
 - Self-hosting: the steps to rotate `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` were wrong. Removing the old version, or replacing the whole value, stopped every login. The new steps keep the old version and explain how to remove it safely.
 - Self-hosting: `BONDERY_PRIVATE_API_KEY_PEPPER` is gone from the docs. No current version reads it, so you can delete it from your `.env`. API keys keep working.
 - Contributors: the pull request template asks for the problem, the change, the reason, the key decisions and the tests. A title is `type(scope): outcome` with a changelog type.

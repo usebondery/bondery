@@ -1,48 +1,104 @@
 ---
 title: Updates
-description: Move a self-hosted stack to a newer image tag. See what the pre_start init containers run, and why an ordinary restart skips the migrations.
+description: Update your own Bondery server to a new version. Back up, get the release, restart the stack, and go back to the old version if something is wrong.
 icon: CircleArrowUp
-last_updated: 2026-12-23
+last_updated: 2026-12-29
 ---
 
-## Schema migrations
+An update takes a few minutes, and Bondery is unavailable for part of that time. Your data and your `.env` stay in place. You can go directly to the newest version.
 
+If you use Dokploy, go to [Update with Dokploy](#update-with-dokploy).
 
-The `api` service's `pre_start` init containers apply `prisma migrate deploy`, `functions.sql`, OAuth provisioning, and S3 bucket bootstrap **before** the main API container starts.
+## Update with Docker Compose
 
-`pre_start` runs when the API service is created or recreated — for example after pulling a new image tag, changing the init definition, or an explicit `docker compose up` that recreates `api`. Compose **skips** unchanged `pre_start` steps on ordinary container restarts. There is no separate `migrate` service.
+<Steps>
+<Step>
 
-Requires Docker Compose **v2.38+**.
+### Read what changed
 
-## Image upgrades
+Find the newest version in the [changelog](../changelog/index.mdx). Read the notes of each version after yours. Look for **Breaking** entries and entries about self-hosting, because they can ask you to change `.env`.
 
-Both services run the image version that [`docker-compose.yml`](../../deploy/bondery/docker-compose.yml) names by default. Each release stamps its own version there, so the compose file of release `vX.Y.Z` runs `api` and `webapp` at `X.Y.Z`. The two images always move together. To upgrade, fetch the compose files of the new release (check out its `vX.Y.Z` tag), then pull and start:
+</Step>
+<Step>
 
-<PlatformCode
-  posix={`./scripts/upgrade.sh`}
-  windows={`docker compose pull api webapp
-docker compose up -d`}
-/>
+### Make a backup
 
-This pulls the `api`/`webapp` images that the compose file names and runs `docker compose up -d`. On Windows, run the two `docker compose` commands from `deploy/bondery`. When the `api` image changes, Compose recreates `api` and re-runs `pre_start`.
+Run [your backup script](./backups.mdx#make-a-backup). You need this backup to go back to the old version.
 
-A release can also move the bundled services, for example SeaweedFS. The same command downloads and restarts them, and stored files stay. Photos and uploads are unavailable while SeaweedFS restarts, for about half a minute.
+</Step>
+<Step>
 
-### Pinning a version
+### Get the new version
 
-Set `BONDERY_INFRA_VERSION` to run a version other than the one in your compose file, for example a rollback target (it pins **both** api and webapp):
+In your Bondery folder, replace `vX.Y.Z` with the new version:
 
-<PlatformCode
-  posix={`BONDERY_INFRA_VERSION=1.7.4 docker compose up -d api webapp`}
-  windows={`$env:BONDERY_INFRA_VERSION = "1.7.4"
-docker compose up -d api webapp`}
-/>
+```bash
+cd deploy/bondery
+git fetch --tags
+git checkout vX.Y.Z
+```
 
-Always redeploy api and webapp together when changing the version pin.
+</Step>
+<Step>
+
+### Restart with the new version
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Bondery updates its database during the start.
+
+</Step>
+<Step>
+
+### Check the result
+
+```bash
+docker compose ps
+```
+
+After about a minute, `api` and `webapp` must show the new version and `healthy`. Then open Bondery, sign in, and open a person with a photo.
+
+</Step>
+</Steps>
+
+## Update with Dokploy
+
+1. Read the notes of the new version in the [changelog](../changelog/index.mdx).
+2. Run [your backup script](./backups.mdx#make-a-backup).
+3. In your Bondery app, set the branch to `release`. This branch holds the newest stable version.
+4. Click **Deploy**.
+5. Open Bondery, sign in, and open a person with a photo.
+
+If **Autodeploy** is on, Dokploy can update Bondery before you make a backup. Turn it off to choose the time yourself.
+
+## If something is wrong
+
+### The version did not change
+
+Look for `BONDERY_INFRA_VERSION` in `.env`, or in the **Environment** tab in Dokploy. This variable holds Bondery at one version. Remove it, then start the stack again.
+
+### Bondery does not start
+
+Read the last messages:
+
+```bash
+docker compose logs --tail 100 api webapp
+```
+
+If a setting is missing or unsafe, the message names it. Correct it in `.env`, then run `docker compose up -d`. See [Checks at startup](./configuration.mdx#checks-at-startup).
+
+### Go back to the old version
+
+An update changes the database, and an old version may not work with the changed database. Restore the backup from before the update together with the old version. You lose the changes that people made after that backup.
+
+- **Docker Compose:** run `git checkout` with the old version, then [restore the backup](./backups.mdx#restore-a-backup).
+- **Dokploy:** set `BONDERY_INFRA_VERSION` to the old version, for example `1.12.1`, in the **Environment** tab. Click **Deploy**, then [restore the backup](./backups.mdx#restore-a-backup). Remove the variable before your next update.
 
 ## Related
 
-* [Installation](./installation.mdx)
-* [Configuration](./configuration.mdx)
 * [Backups](./backups.mdx)
-* [deploy/bondery/README.md](../../deploy/bondery/README.md) — compose reference
+* [Configuration](./configuration.mdx)
+* [Changelog](../changelog/index.mdx)
