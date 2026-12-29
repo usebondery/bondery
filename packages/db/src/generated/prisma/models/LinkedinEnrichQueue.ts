@@ -216,6 +216,7 @@ export type LinkedinEnrichQueueOrderByWithRelationInput = {
 
 export type LinkedinEnrichQueueWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_personId?: Prisma.LinkedinEnrichQueueUserIdPersonIdCompoundUniqueInput
   AND?: Prisma.LinkedinEnrichQueueWhereInput | Prisma.LinkedinEnrichQueueWhereInput[]
   OR?: Prisma.LinkedinEnrichQueueWhereInput[]
   NOT?: Prisma.LinkedinEnrichQueueWhereInput | Prisma.LinkedinEnrichQueueWhereInput[]
@@ -227,7 +228,7 @@ export type LinkedinEnrichQueueWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"LinkedinEnrichQueue"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   person?: Prisma.XOR<Prisma.PeopleScalarRelationFilter, Prisma.PeopleWhereInput>
-}, "id">
+}, "id" | "userId_personId">
 
 export type LinkedinEnrichQueueOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -331,6 +332,11 @@ export type LinkedinEnrichQueueListRelationFilter = {
 
 export type LinkedinEnrichQueueOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type LinkedinEnrichQueueUserIdPersonIdCompoundUniqueInput = {
+  userId: string
+  personId: string
 }
 
 export type LinkedinEnrichQueueCountOrderByAggregateInput = {

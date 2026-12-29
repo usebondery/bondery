@@ -27,7 +27,7 @@ model User {
   interactions              Interaction[]
   apikeys                   Apikey[]
   chatSessions              ChatSession[]
-  subscriptions             Subscription[]
+  subscription              Subscription?
   linkedinEnrichQueue       LinkedinEnrichQueue[]
   peopleMergeRecommendations PeopleMergeRecommendation[]
   reminderDispatchLogs      ReminderDispatchLog[]
