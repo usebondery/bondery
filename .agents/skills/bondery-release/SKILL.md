@@ -39,7 +39,9 @@ metadata:
 7. **`MIN_EXTENSION_VERSION` never exceeds the live Chrome Web Store version.** It derives from `scripts/pkg/live-extension-version.json`, not from git tags. After the listing is live, run `pnpm run release:record-extension X.Y.Z` and `pnpm run sync-version`.
 8. **Beta and production secrets never mix.** Beta deploys and syncs read only Infisical **staging**, the Dokploy host, API key and compose ids included. Production ones read only Infisical **production**. Never point a beta job at production to fill a missing key: add the key to staging.
 9. **Autodeploy stays off** on the production app, the beta app and both website apps. CI deploys them through the Dokploy API. Plausible is the exception: its Autodeploy stays on.
-10. **CI truth:** [`.github/workflows/README.md`](../../../.github/workflows/README.md) overrides remembered release folklore.
+10. **Release pull requests use their own templates.** [release-pull-requests.md](references/release-pull-requests.md) has the draft command. A cut contains version numbers only (plus the dated changelog for production).
+11. **Open beta boxes: stop and ask.** Before a production cut, read the "Test on beta" list of every RC of that version. If a box is open, show it to the user and wait for the answer. CI does not block on it, so an urgent fix can still ship.
+12. **CI truth:** [`.github/workflows/README.md`](../../../.github/workflows/README.md) overrides remembered release folklore.
 
 ## Related skills and docs
 
@@ -55,16 +57,17 @@ metadata:
 
 ## Decision tree
 
-| Task                                            | Read                                                                                      |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Pre-release bumps, openapi, build on `main`     | [references/prerequisites.md](references/prerequisites.md)                                |
-| Order of RC → production tag → CWS → containers | [references/sequencing-and-gates.md](references/sequencing-and-gates.md)                  |
-| What GitHub runs on push/tag (operator view)    | [references/ci-triggers.md](references/ci-triggers.md)                                    |
-| Manifest pins, Dokploy product stack            | [references/dokploy-pins.md](references/dokploy-pins.md)                                  |
-| CWS wait/reject, staging zip sideload           | [references/extension.md](references/extension.md)                                        |
-| Hotfix or production rollback                   | [references/rollback-hotfix.md](references/rollback-hotfix.md)                            |
-| Blog, Discord, Reddit after deploy              | [references/post-release.md](references/post-release.md)                                  |
-| Calculate `X.Y.Z`, cut changelog                | [bondery-changelog versioning](../bondery-changelog/references/versioning-and-release.md) |
+| Task                                              | Read                                                                                      |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Pre-release bumps, openapi, build on `main`       | [references/prerequisites.md](references/prerequisites.md)                                |
+| Order of RC → production tag → CWS → containers   | [references/sequencing-and-gates.md](references/sequencing-and-gates.md)                  |
+| Write the pull request of an RC or production cut | [references/release-pull-requests.md](references/release-pull-requests.md)                |
+| What GitHub runs on push/tag (operator view)      | [references/ci-triggers.md](references/ci-triggers.md)                                    |
+| Manifest pins, Dokploy product stack              | [references/dokploy-pins.md](references/dokploy-pins.md)                                  |
+| CWS wait/reject, staging zip sideload             | [references/extension.md](references/extension.md)                                        |
+| Hotfix or production rollback                     | [references/rollback-hotfix.md](references/rollback-hotfix.md)                            |
+| Blog, Discord, Reddit after deploy                | [references/post-release.md](references/post-release.md)                                  |
+| Calculate `X.Y.Z`, cut changelog                  | [bondery-changelog versioning](../bondery-changelog/references/versioning-and-release.md) |
 
 Full index: [references/README.md](references/README.md).
 
@@ -74,6 +77,7 @@ Full index: [references/README.md](references/README.md).
 - [ ] Target RC cut merged to `main`; `stage-images` produced `:sha-<short>` + `:X.Y.Z-rc.N` + `:beta`; `vX.Y.Z-rc.N` verify succeeded
 - [ ] Beta runs the RC: `deploy_beta_services` and `deploy_beta_website` succeeded, **and** the beta containers run `X.Y.Z-rc.N` ([how to check](references/sequencing-and-gates.md#check-beta-before-production)). Do not start production before that
 - [ ] After RC verify succeeds: run the issue follow-up dry run for that RC via [`.agents/skills/bondery-github-issues/scripts/issue-follow-up.mjs`](../bondery-github-issues/scripts/issue-follow-up.mjs) ([`bondery-github-issues`](../bondery-github-issues/SKILL.md)). Read each printed comment; ask the operator before any `--post`. Do not post as an unattended checklist step.
+- [ ] Beta runs the RC: every box in "Test on beta" of the RC pull request is ticked or reported to the user, and "Beta result" is filled in
 - [ ] Production drop-`-rc` prerequisites on `main` complete ([prerequisites.md](references/prerequisites.md))
 - [ ] Changelog dated section cut (`bondery-changelog`) for production only
 - [ ] Drop-`-rc` commit pushed to `release` **before** the tag; website deploy succeeded
