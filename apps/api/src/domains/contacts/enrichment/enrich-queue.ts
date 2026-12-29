@@ -3,6 +3,7 @@ import {
   getLinkedinEnrichEligibleWithDb,
 } from "../../../lib/data/contact-rpc.js";
 import { internal } from "../../../lib/platform/errors/http-errors.js";
+import { runInTransaction } from "../../../lib/sync/run-in-transaction.js";
 import { type DomainContext, DomainError } from "../../_shared/context.js";
 import { domainDb } from "../../_shared/domain-db.js";
 
@@ -30,10 +31,6 @@ export async function initEnrichQueue(
   const { user } = ctx;
   const db = domainDb(ctx);
 
-  await db.linkedinEnrichQueue.deleteMany({
-    where: { userId: user.id },
-  });
-
   if (personId) {
     const person = await db.people.findFirst({
       select: { id: true },
@@ -45,12 +42,17 @@ export async function initEnrichQueue(
     }
 
     try {
-      await db.linkedinEnrichQueue.create({
-        data: {
-          personId,
-          status: "pending",
-          userId: user.id,
-        },
+      await runInTransaction(db, async (tx) => {
+        await tx.linkedinEnrichQueue.deleteMany({
+          where: { userId: user.id },
+        });
+        await tx.linkedinEnrichQueue.create({
+          data: {
+            personId,
+            status: "pending",
+            userId: user.id,
+          },
+        });
       });
     } catch (error) {
       throw internal(
@@ -74,17 +76,21 @@ export async function initEnrichQueue(
 
   const totalEligible = eligible.length;
 
-  if (totalEligible === 0) {
-    return { totalEligible: 0 };
-  }
-
   try {
-    await db.linkedinEnrichQueue.createMany({
-      data: eligible.map((row) => ({
-        personId: row.person_id,
-        status: "pending",
-        userId: user.id,
-      })),
+    await runInTransaction(db, async (tx) => {
+      await tx.linkedinEnrichQueue.deleteMany({
+        where: { userId: user.id },
+      });
+      if (totalEligible === 0) {
+        return;
+      }
+      await tx.linkedinEnrichQueue.createMany({
+        data: eligible.map((row) => ({
+          personId: row.person_id,
+          status: "pending",
+          userId: user.id,
+        })),
+      });
     });
   } catch (error) {
     throw internal(
