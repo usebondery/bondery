@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, before, describe, it } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
 import { prisma } from "@bondery/db";
 import { refreshMergeRecommendations } from "../domains/contacts/merge-recommendations.js";
 import { loadTestEnv } from "./load-test-env.js";
@@ -77,6 +78,33 @@ describe("merge recommendation refresh", () => {
 
     const declined = await prisma.peopleMergeRecommendation.findUnique({ where: { id: row.id } });
     assert.equal(declined?.isDeclined, true);
+  });
+
+  it("finishes when a row it read is deleted before it is updated", async () => {
+    await prisma.peopleMergeRecommendation.deleteMany({ where: { userId } });
+    await refreshMergeRecommendations(ctx);
+    const [row] = await prisma.peopleMergeRecommendation.findMany({ where: { userId } });
+    assert.ok(row);
+
+    // The delete stays open until the refresh waits on the row, so the refresh has read it.
+    let refresh: ReturnType<typeof refreshMergeRecommendations> | undefined;
+    await prisma.$transaction(async (tx) => {
+      await tx.peopleMergeRecommendation.delete({ where: { id: row.id } });
+      refresh = refreshMergeRecommendations(ctx);
+      refresh.catch(() => undefined);
+      const [{ pid }] = await tx.$queryRaw<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`;
+      let isBlocked = false;
+      for (let attempt = 0; attempt < 80 && !isBlocked; attempt += 1) {
+        const waiting = await tx.$queryRaw<{ count: number }[]>`
+          SELECT count(*)::int AS count FROM pg_locks l
+          WHERE NOT l.granted AND ${pid}::int = ANY(pg_blocking_pids(l.pid))`;
+        isBlocked = (waiting[0]?.count ?? 0) > 0;
+        await sleep(25);
+      }
+      assert.equal(isBlocked, true, "the refresh must wait on the deleted row");
+    });
+
+    assert.equal((await refresh)?.success, true);
   });
 
   it("rolls back recommendation writes when a late delete fails", async () => {

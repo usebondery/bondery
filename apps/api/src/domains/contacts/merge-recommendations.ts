@@ -147,6 +147,8 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
 
   const [peopleRows, emailRows, phoneRows, socialRows, existingRows] = await Promise.all([
     db.people.findMany({
+      // A fixed order makes parallel refreshes lock the same rows in the same order.
+      orderBy: { id: "asc" },
       select: { firstName: true, id: true, lastName: true },
       where: { userId },
     }),
@@ -171,10 +173,8 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
   const people = peopleRows;
   if (people.length < 2) {
     if (existingRows.length > 0) {
-      await runInTransaction(db, async (tx) => {
-        await tx.peopleMergeRecommendation.deleteMany({
-          where: { isDeclined: false, userId },
-        });
+      await db.peopleMergeRecommendation.deleteMany({
+        where: { isDeclined: false, userId },
       });
     }
 
@@ -320,14 +320,16 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
       }
 
       // Score and reasons can change. A decline is a user decision and stays.
-      await tx.peopleMergeRecommendation.update({
+      // The row can be gone by now, because a contact was deleted or another refresh ran.
+      // `updateMany` then changes nothing, where `update` would undo the whole refresh.
+      await tx.peopleMergeRecommendation.updateMany({
         data: {
           algorithmVersion: MERGE_RECOMMENDATION_ALGORITHM_VERSION,
           reasons: candidate.reasons,
           score: candidate.score,
           updatedAt: new Date(),
         },
-        where: { id: existing.id },
+        where: { id: existing.id, userId },
       });
     }
 
@@ -348,7 +350,7 @@ export async function recomputeMergeRecommendations(ctx: DomainContext): Promise
 
     if (staleActiveIds.length > 0) {
       await tx.peopleMergeRecommendation.deleteMany({
-        where: { id: { in: staleActiveIds }, userId },
+        where: { id: { in: staleActiveIds }, isDeclined: false, userId },
       });
     }
   });
