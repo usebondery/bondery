@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ---
 
 ## [Unreleased]
@@ -32,6 +32,14 @@ last_updated: 2026-12-28
 - Self-hosting: the API, the web app and the website list every missing or unsafe setting in one error. Before, they stopped at the first one. The migration step checks the secrets too, before it changes the database.
 - Self-hosting: the API, the web app and the website stop with exit code 1 when their startup fails, for example because a setting is missing or the port is in use. Before, the web app and the website kept running and answered every request with an error, and the API could hang. Docker now shows such a container as `Restarting`. Read the reason with `docker compose logs`.
 - Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
+
+### 🐛 Fixed
+
+- Tags, groups, important dates, your account name, LinkedIn history and Bondery imports save completely or not at all. Before, a failure in the middle could leave half of the change behind.
+- Bondery import: a ZIP with a tag that you already have no longer fails. The imported contacts get your existing tag. A contact that already has LinkedIn history keeps it.
+- Phones and synced devices get your new name after you change it in the account settings. Before, they kept the old one until a full sync.
+- Billing: a Stripe event and the plan change that it causes save together. A repeated event no longer changes the plan twice.
+- Self-hosting: this version adds unique rules for subscriptions, relationships, merge recommendations and the LinkedIn queue. The migration deletes duplicates first. If a user has more than one subscription row, it keeps the one that gives access, then the newest. Make a backup before you upgrade.
 
 ### 🤖 CI
 

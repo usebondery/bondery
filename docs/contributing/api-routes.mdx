@@ -2,7 +2,7 @@
 title: "API routes"
 description: Every Fastify route is part of the published contract. See the canonical route shape, the schema rules, and how OpenAPI stays fresh on change.
 icon: Route
-last_updated: 2026-11-04
+last_updated: 2026-12-29
 ---
 
 ## Contract rule
@@ -256,7 +256,9 @@ fastify.post("/", { schema: { ... } }, withDomainRoute(async (ctx, request, repl
 }));
 ```
 
-Helpers: [`domainContextFromRequest`](../../apps/api/src/lib/platform/domain-context.ts), [`persistSyncChanges`](../../apps/api/src/lib/sync/persist-changes.ts) (CRM sync emit).
+Helpers: [`domainContextFromRequest`](../../apps/api/src/lib/platform/domain-context.ts), [`withSyncedWrite`](../../apps/api/src/lib/sync/synced-write.ts) (one transaction for the rows and the sync log).
+
+One command is one transaction. All of its writes commit, or none does. Use `withSyncedWrite` when the command writes a mobile-synced table, and [`runInTransaction`](../../apps/api/src/lib/sync/run-in-transaction.ts) for other commands with more than one write. Call storage, geocoding, Stripe and email outside the transaction.
 
 CI enforces no route writes via `pnpm run check-no-route-writes`.
 

@@ -1,10 +1,9 @@
 import type { Group } from "@bondery/schemas";
 import { internal } from "../../lib/platform/errors/http-errors.js";
-import { buildGroupRowChange } from "../../lib/sync/build-changes.js";
-import { emitSyncBatch } from "../../lib/sync/emit-change.js";
-import { type DomainContext, DomainError, syncEmitMetaFromContext } from "../_shared/context.js";
+import { withSyncedWriteResult } from "../../lib/sync/synced-write.js";
+import { type DomainContext, DomainError } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
-import { toGroupDto, toSyncRow } from "../_shared/prisma-helpers.js";
+import { toGroupDto } from "../_shared/prisma-helpers.js";
 import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
 export interface UpdateGroupInput {
@@ -43,30 +42,23 @@ export async function updateGroup(
   }
 
   try {
-    const updated = await db.group.updateMany({
-      data,
-      where: { id: groupId, userId: user.id },
+    const { serverSequence, value } = await withSyncedWriteResult(ctx, async (sw) => {
+      const [row] = await sw.db.group.updateManyAndReturn({
+        data,
+        where: { id: groupId, userId: user.id },
+      });
+      if (!row) {
+        throw new DomainError("Group not found", 404, "group_not_found");
+      }
+      sw.touch("groups", [groupId]);
+      const txid = await captureCurrentSyncTxid(sw.db);
+      return { row, txid };
     });
-
-    if (updated.count === 0) {
-      throw new DomainError("Group not found", 404, "group_not_found");
-    }
-
-    const row = await db.group.findFirst({ where: { id: groupId, userId: user.id } });
-    if (!row) {
-      throw new DomainError("Group not found", 404, "group_not_found");
-    }
-
-    const group = toGroupDto(row);
-    const syncRow = toSyncRow(row as unknown as Record<string, unknown>);
-    const txid = await captureCurrentSyncTxid(domainDb(ctx));
-    const serverSequence =
-      (await emitSyncBatch(
-        user.id,
-        [buildGroupRowChange(syncRow)],
-        syncEmitMetaFromContext(ctx),
-      )) ?? 0;
-    return { data: { group }, serverSequence, txid };
+    return {
+      data: { group: toGroupDto(value.row) },
+      serverSequence: serverSequence ?? 0,
+      txid: value.txid,
+    };
   } catch (error) {
     if (error instanceof DomainError) {
       throw error;
