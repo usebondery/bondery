@@ -29,6 +29,8 @@ Postgres gives these guarantees inside one transaction only. Object storage, Str
 
 Do not write new code with `emitSyncBatch` or `persistSyncChanges`. On the root client they open a second transaction. A crash between the two commits leaves a row that phones never receive.
 
+**Two transactions in a row are not atomic.** `await createContact(ctx, ...)` and then `await addToGroup(ctx, ...)` commit separately: a failure in the second leaves the contact without its group, and lint cannot see it. Open one `withSyncedWrite` and call both with `{ ...ctx, db: sw.db }`, so that they join it.
+
 Do not call `prisma.$transaction` around code that writes the sync log. Its client looks like the root client, so phones wake before the commit.
 
 ## The pattern
@@ -135,7 +137,7 @@ Examples: `apps/api/src/lib/sync/synced-write.test.ts`, `apps/api/src/test/dav-c
 
 ## Checklist
 
-- [ ] The command is one transaction, or one statement
+- [ ] The command is one transaction, or one statement. It does not call two writing functions one after another
 - [ ] A write to a synced table uses `withSyncedWrite`, not `emitSyncBatch`
 - [ ] Every query inside uses `sw.db` or the client that was passed in
 - [ ] No network or storage call inside the transaction
