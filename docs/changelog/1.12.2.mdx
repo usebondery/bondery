@@ -1,0 +1,83 @@
+---
+title: "1.12.2"
+description: Bondery 1.12.2 saves contact edits, merges and phone changes completely or not at all, keeps tags and addresses in a merge, and closes security holes.
+last_updated: 2026-12-29
+---
+
+## [1.12.2] - 29.12.2026
+
+### Breaking
+
+- **Self-hosting, unsafe secrets:** in production, Bondery does not start with a secret from `.env.example` or a short one. The example values are public, so anyone could use them to sign in as someone else. Check these before you upgrade:
+  - `BONDERY_PRIVATE_BETTER_AUTH_SECRETS`, `BONDERY_PRIVATE_SERVICE_SECRET`, `BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET` and `BONDERY_PRIVATE_WEBAPP_SESSION_SECRET`: not the example value, and at least 32 characters.
+  - `BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY`: not the example value.
+  - The public URLs: full URLs that do not point at `example.com` or localhost.
+
+  To replace a secret, run `openssl rand -hex 32`, set the new value in `.env` and run `docker compose up -d`. People may have to log in again. For `BONDERY_PRIVATE_BETTER_AUTH_SECRETS`, add the new value in front and keep the old one: `2:<new>,1:<old>`. Without the old one, nobody can log in. The example `BONDERY_PRIVATE_POSTGRES_PASSWORD` gives a warning only. See `/docs/deploy/configuration`.
+
+### 🔒 Security
+
+- Chrome extension, web app and contact import: a link counts as LinkedIn, Instagram or Facebook only when its host is that site. Before, a lookalike such as `notlinkedin.com` could pass.
+- Imports, CardDAV and notes: very long values made of repeated characters no longer block the server or the app. The patterns that read emails, names, headlines, mentions and URLs could take seconds on 100,000 characters. They now take about a millisecond.
+- Chrome extension and web app: messages between the page and the extension go only to the own origin, and messages from another origin are ignored.
+- API: names and headlines above the length limit are refused on every write. Before, only some forms and imports applied the limit.
+- Mobile and website: HTML tag stripping now uses a parser. A regular expression could miss a malformed end tag or a `>` inside an attribute.
+- Web app and website: Next.js 16.5.3. It closes eight security holes, among them a proxy authorization bypass through repeated query parameters, exposed Server Action credentials, a script injection through prefetch, and image requests that could stop the server.
+- API: Fastify 5.12.10 closes an authentication bypass and several ways to stop the server. pg-boss 12.43 also has security fixes.
+- Contributors: Biome rejects a regular expression that matches HTML tags. Parse the document with Cheerio. The rule covers the repository, not only `scripts/check`.
+- Contributors: pnpm rejects a package version that has weaker proof of origin than earlier versions (`trustPolicy: no-downgrade`), which can mean a stolen publisher account. It also refuses a dependency that comes from a git repository or a tarball URL. If an install fails with `ERR_PNPM_TRUST_DOWNGRADE`, compare the publisher and the provenance on npm before you add an exception in `pnpm-workspace.yaml`.
+
+### 🔄 Changed
+
+- Self-hosting: the API, the web app and the website list every missing or unsafe setting in one error. Before, they stopped at the first one. The migration step checks the secrets too, before it changes the database.
+- Self-hosting: the API, the web app and the website stop with exit code 1 when their startup fails, for example because a setting is missing or the port is in use. Before, the web app and the website kept running and answered every request with an error, and the API could hang. Docker now shows such a container as `Restarting`. Read the reason with `docker compose logs`.
+- Contacts: a first, middle, last or full name can have 200 characters and a headline 500. Before, the limits were 50, 150 for a full name, and 100. An import, a device or the Chrome extension that sends a longer value gets it cut to the limit.
+
+### 🐛 Fixed
+
+- Website: the docs sidebar no longer shows a second Self-hosting row below the section picker. The self-hosting pages are listed directly, as in the other sections.
+- Contacts: deleting a contact works when file storage is down, and phones get the delete. Before, the contact was gone, but the user saw an error and the mobile app kept showing the contact.
+- Contacts: a merge that cannot copy the chosen photo changes nothing. Before, it could leave two half-merged contacts. A failed photo upload keeps the old photo.
+- Account: deleting an account works when file storage is down.
+- Self-hosting: a nightly job removes stored photos and company logos that no contact uses, including files that earlier failed deletes left behind. If you restore a backup, restore the database and the storage from the same time before you start the API.
+- Mobile app: a server fault no longer makes the app drop your change. The app keeps it and sends it again. A change that can never be saved no longer blocks the ones behind it.
+- Contacts: creating, editing and merging a contact save completely or not at all. If two devices edit the same contact at the same moment, one edit no longer silently replaces the other.
+- Contacts: a merge keeps the tags and addresses of both contacts. Before, those of the second contact were deleted.
+- Account: signing up saves your settings and your own contact together. An account without them gets both the next time you open the app.
+- Chrome extension: saving a person stores the contact, the group and the LinkedIn history together. Two saves at the same moment no longer make two contacts.
+- Deleting several tags or groups deletes all of them or none.
+- Contacts file import: a failed photo no longer shows an error after the contacts were saved.
+- Tags, groups, important dates, your account name, LinkedIn history and Bondery imports save completely or not at all. Before, a failure in the middle could leave half of the change behind.
+- Bondery import: a ZIP with a tag that you already have no longer fails. The imported contacts get your existing tag. A contact that already has LinkedIn history keeps it.
+- Phones and synced devices get your new name after you change it in the account settings. Before, they kept the old one until a full sync.
+- Billing: a Stripe event and the plan change that it causes save together. A repeated event no longer changes the plan twice.
+- Self-hosting: this version adds unique rules for subscriptions, relationships, merge recommendations and the LinkedIn queue. The migration deletes duplicates first. If a user has more than one subscription row, it keeps the one that gives access, then the newest. Make a backup before you upgrade.
+
+### 🤖 CI
+
+- Contributors: nothing of a production release goes live before its approval. Before, Dokploy deployed changes to storage, database and proxy settings as soon as the `release` branch moved, and a retry of one component skipped the approval. A release that is not approved also stays a draft on GitHub. See `/docs/contributing/dokploy`.
+- Contributors: beta and the website deploy only when CI starts the deploy, the same way as production. Before, Dokploy applied a changed compose file as soon as `main` or `release` moved.
+- Contributors: GitHub Actions now pin every third-party action in `.github/workflows/actions.lock`. Workflow files keep version tags. CI fails a pull request when the lockfile is incomplete.
+- Contributors: the weekly CodeQL scan now also checks GitHub Actions workflow files.
+- Contributors: pnpm now waits 24 hours before it accepts a newly published package version (`minimumReleaseAge` is 1440), so a compromised release has a day to be found and removed. The rule covers the lockfile too: CI and Docker builds reject a version younger than a day. For an urgent security patch, list the exact version under `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`.
+- Contributors: CI runs the API, sign-in, MCP and mobile tests on every pull request. Before, these ran only by hand, and 13 of them were broken.
+
+### 📝 Documentation
+
+- Self-hosting: the [Updates](/docs/deploy/update) and [Backups](/docs/deploy/backups) pages are rewritten. Updates is a short list of steps for Docker Compose and for Dokploy, with a way back to the old version. Backups has one script that saves the database, the photos and the settings, and tested steps to restore them.
+- Self-hosting: the steps to rotate `BONDERY_PRIVATE_BETTER_AUTH_SECRETS` were wrong. Removing the old version, or replacing the whole value, stopped every login. The new steps keep the old version and explain how to remove it safely.
+- Self-hosting: `BONDERY_PRIVATE_API_KEY_PEPPER` is gone from the docs. No current version reads it, so you can delete it from your `.env`. API keys keep working.
+- Contributors: the pull request template asks for the problem, the change, the reason, the key decisions and the tests. A title is `type(scope): outcome` with a changelog type.
+
+### 📦 Dependencies
+
+- Tooling: pnpm 12.31.0 (`packageManager`) and lefthook 2.3.3. Docker image builds install the same pnpm. The minimum stays `>=12.4.0`.
+- Contributors: `pnpm-workspace.yaml` uses `virtualStoreType: global` in place of `enableGlobalVirtualStore: true`, which pnpm 13 will not read. The behavior is the same.
+- API: the Stripe SDK is 23.4.0, and Bondery now calls Stripe API version `2026-12-16.endive` in place of `2026-09-30.endive`. Stripe lists no breaking change between the two.
+- All apps: 87 packages have minor and patch updates, among them TypeScript 7.1, Better Auth 1.7.32, TanStack Query 5.108.10, TipTap 3.35, AI SDK 7.1, MapLibre 6.23, three.js 0.188, i18next 27.2.17, Turborepo 2.11.17 and Biome 2.6.12.
+- Mobile: Expo SDK 58.1.5, Expo Router 58.1.2 and React Native 0.88.2 with their matching native packages. React Native fixes text that lost its last line on Android 15 and crashes on iOS. Expo Router blocks unsafe link schemes such as `javascript:`. The app needs a new native build, not only an over-the-air update.
+- API: Nodemailer 11.4. A malformed email address is refused. Before, Nodemailer guessed the address and could send to another domain. Self-hosters: set `BONDERY_PRIVATE_EMAIL_ADDRESS` to the address only, for example `robot@example.com`, without a name.
+- Web app and website: Motion 15 for animations. They look the same.
+- Held back on purpose: React stays on 19.3.0, the version that Expo SDK 58 needs. `better-call` stays on 1.4.6, the version that Better Auth needs. `ai` stays on 7.1.9 and `@vvo/tzdb` on 6.207, because the later releases have weaker proof of origin and pnpm refuses them. Prisma does not change.
+- Webapp, website and extension: Mantine 9.8.1 for all packages. `@mantine/core` and `@mantine/hooks` were still on 9.6.3. The version is now in one place, the pnpm catalog.
+- Website: the docs run on Fumadocs 17 (`fumadocs-core` and `fumadocs-ui` 17.0, `fumadocs-mdx` 16.1, `fumadocs-openapi` 13.0). Pages look the same. The Markdown that AI agents read (`/docs/*.md` and `llms-full.txt`) has the same content in a smaller size, and search shows a table hit with its column names.
