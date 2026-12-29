@@ -1,4 +1,3 @@
-import type { PrismaClient } from "@bondery/db";
 import type {
   EmailEntry,
   MergeConflictChoice,
@@ -12,7 +11,7 @@ import {
   resolveConflictChoice,
 } from "../../lib/contacts/merge-helpers.js";
 import { orIfBlank } from "../../lib/platform/blank-text.js";
-import { internal } from "../../lib/platform/errors/http-errors.js";
+import type { SyncedWrite } from "../../lib/sync/synced-write.js";
 
 type ConflictResolutions = Partial<Record<MergeConflictField, MergeConflictChoice>>;
 
@@ -72,24 +71,22 @@ function resolveMergedCollection<T>(
 }
 
 export async function mergeContactPhones(
-  db: PrismaClient,
-  userId: string,
+  sw: SyncedWrite,
   leftPersonId: string,
   rightPersonId: string,
   conflictResolutions: ConflictResolutions,
 ): Promise<void> {
-  const [leftPhones, rightPhones] = await Promise.all([
-    db.peoplePhone.findMany({
-      orderBy: { sortOrder: "asc" },
-      select: { preferred: true, prefix: true, type: true, value: true },
-      where: { personId: leftPersonId, userId },
-    }),
-    db.peoplePhone.findMany({
-      orderBy: { sortOrder: "asc" },
-      select: { preferred: true, prefix: true, type: true, value: true },
-      where: { personId: rightPersonId, userId },
-    }),
-  ]);
+  const { userId } = sw;
+  const leftPhones = await sw.db.peoplePhone.findMany({
+    orderBy: { sortOrder: "asc" },
+    select: { preferred: true, prefix: true, type: true, value: true },
+    where: { personId: leftPersonId, userId },
+  });
+  const rightPhones = await sw.db.peoplePhone.findMany({
+    orderBy: { sortOrder: "asc" },
+    select: { preferred: true, prefix: true, type: true, value: true },
+    where: { personId: rightPersonId, userId },
+  });
 
   const normalizedLeftPhones = normalizePhones(leftPhones);
   const normalizedRightPhones = normalizePhones(rightPhones);
@@ -101,33 +98,26 @@ export async function mergeContactPhones(
     conflictResolutions,
   );
 
-  try {
-    await replaceContactPhones(db, userId, leftPersonId, mergedPhones as PhoneEntry[]);
-  } catch (phoneError) {
-    const message = phoneError instanceof Error ? phoneError.message : "Failed to merge phones";
-    throw internal("contact_merge_failed", message);
-  }
+  await replaceContactPhones(sw, leftPersonId, mergedPhones as PhoneEntry[]);
 }
 
 export async function mergeContactEmails(
-  db: PrismaClient,
-  userId: string,
+  sw: SyncedWrite,
   leftPersonId: string,
   rightPersonId: string,
   conflictResolutions: ConflictResolutions,
 ): Promise<void> {
-  const [leftEmails, rightEmails] = await Promise.all([
-    db.peopleEmail.findMany({
-      orderBy: { sortOrder: "asc" },
-      select: { preferred: true, type: true, value: true },
-      where: { personId: leftPersonId, userId },
-    }),
-    db.peopleEmail.findMany({
-      orderBy: { sortOrder: "asc" },
-      select: { preferred: true, type: true, value: true },
-      where: { personId: rightPersonId, userId },
-    }),
-  ]);
+  const { userId } = sw;
+  const leftEmails = await sw.db.peopleEmail.findMany({
+    orderBy: { sortOrder: "asc" },
+    select: { preferred: true, type: true, value: true },
+    where: { personId: leftPersonId, userId },
+  });
+  const rightEmails = await sw.db.peopleEmail.findMany({
+    orderBy: { sortOrder: "asc" },
+    select: { preferred: true, type: true, value: true },
+    where: { personId: rightPersonId, userId },
+  });
 
   const normalizedLeftEmails = normalizeEmails(leftEmails);
   const normalizedRightEmails = normalizeEmails(rightEmails);
@@ -139,10 +129,5 @@ export async function mergeContactEmails(
     conflictResolutions,
   );
 
-  try {
-    await replaceContactEmails(db, userId, leftPersonId, mergedEmails as EmailEntry[]);
-  } catch (emailError) {
-    const message = emailError instanceof Error ? emailError.message : "Failed to merge emails";
-    throw internal("contact_merge_failed", message);
-  }
+  await replaceContactEmails(sw, leftPersonId, mergedEmails as EmailEntry[]);
 }

@@ -53,7 +53,7 @@ use named sync hooks and never access QueryClient.
 
 ## Adding a tier-1 entity
 
-1. API domain + `emitSyncBatch` (see [sync-architecture.md](../../../.agents/skills/bondery-api/references/sync-architecture.md))
+1. API domain + `withSyncedWrite` (see [sync-architecture.md](../../../.agents/skills/bondery-api/references/sync-architecture.md))
 2. Mobile materializer + optimistic writer
 3. `lib/resources/<entity>.ts` — mappers and query builders
 4. `lib/sync/repositories/<entity>.ts` — `db.getAllSync` / `db.run`

@@ -1,6 +1,8 @@
 import type { PrismaClient } from "@bondery/db";
+import { generateId } from "@bondery/helpers/ids";
 import type { ContactAddressEntry, ContactAddressType } from "@bondery/schemas";
 import type { ContactWithId } from "../data/select-fragments.js";
+import type { SyncedWrite } from "../sync/synced-write.js";
 
 const MAX_ADDRESS_ENTRIES = 5;
 const CZECHIA_MIN_LATITUDE = 48.4;
@@ -274,44 +276,49 @@ export async function attachContactAddresses<T extends ContactWithId>(
 
 /** Replaces all address rows for a person with the provided ordered entries. */
 export async function replaceContactAddresses(
-  db: PrismaClient,
-  userId: string,
+  sw: SyncedWrite,
   personId: string,
   addresses: ContactAddressEntry[],
 ): Promise<void> {
-  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
-  await db.peopleAddress.deleteMany({
-    where: { personId, userId },
-  });
+  const where = { personId, userId: sw.userId };
+  const removed = await sw.db.peopleAddress.findMany({ select: { id: true }, where });
+  await sw.db.peopleAddress.deleteMany({ where });
+  sw.remove(
+    "people_addresses",
+    removed.map((row) => row.id),
+  );
 
   if (addresses.length === 0) {
     return;
   }
 
-  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
-  await db.peopleAddress.createMany({
-    data: addresses.map((address, index) => ({
-      addressCity: address.addressCity,
-      addressCountry: address.addressCountry,
-      addressCountryCode: address.addressCountryCode,
-      addressFormatted: address.addressFormatted,
-      addressGeocodeSource: address.addressGeocodeSource,
-      addressGranularity: address.addressGranularity,
-      addressLine1: address.addressLine1,
-      addressLine2: address.addressLine2,
-      addressPostalCode: address.addressPostalCode,
-      addressState: address.addressState,
-      addressStateCode: address.addressStateCode,
-      geocodeConfidence: address.geocodeConfidence,
-      label: address.label,
-      latitude: address.latitude,
-      longitude: address.longitude,
-      personId,
-      sortOrder: index,
-      timezone: address.timezone,
-      type: address.type,
-      userId,
-      value: address.value,
-    })),
-  });
+  const rows = addresses.map((address, index) => ({
+    addressCity: address.addressCity,
+    addressCountry: address.addressCountry,
+    addressCountryCode: address.addressCountryCode,
+    addressFormatted: address.addressFormatted,
+    addressGeocodeSource: address.addressGeocodeSource,
+    addressGranularity: address.addressGranularity,
+    addressLine1: address.addressLine1,
+    addressLine2: address.addressLine2,
+    addressPostalCode: address.addressPostalCode,
+    addressState: address.addressState,
+    addressStateCode: address.addressStateCode,
+    geocodeConfidence: address.geocodeConfidence,
+    id: generateId(),
+    label: address.label,
+    latitude: address.latitude,
+    longitude: address.longitude,
+    personId,
+    sortOrder: index,
+    timezone: address.timezone,
+    type: address.type,
+    userId: sw.userId,
+    value: address.value,
+  }));
+  await sw.db.peopleAddress.createMany({ data: rows });
+  sw.touch(
+    "people_addresses",
+    rows.map((row) => row.id),
+  );
 }

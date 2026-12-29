@@ -1,7 +1,9 @@
 import type { PrismaClient } from "@bondery/db";
+import { generateId } from "@bondery/helpers/ids";
 import { normalizePhoneParts } from "@bondery/helpers/phone";
 import type { ChannelType, EmailEntry, PhoneEntry, PhoneType } from "@bondery/schemas";
 import type { ContactWithId } from "../data/select-fragments.js";
+import type { SyncedWrite } from "../sync/synced-write.js";
 
 type PersonChannelRows = {
   phones: PhoneEntry[];
@@ -158,59 +160,69 @@ export async function attachContactChannels<T extends ContactWithId>(
 
 /** Replaces all phone rows for a person with the provided ordered entries. */
 export async function replaceContactPhones(
-  db: PrismaClient,
-  userId: string,
+  sw: SyncedWrite,
   personId: string,
   phones: PhoneEntry[],
 ): Promise<void> {
-  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
-  await db.peoplePhone.deleteMany({
-    where: { personId, userId },
-  });
+  const where = { personId, userId: sw.userId };
+  const removed = await sw.db.peoplePhone.findMany({ select: { id: true }, where });
+  await sw.db.peoplePhone.deleteMany({ where });
+  sw.remove(
+    "people_phones",
+    removed.map((row) => row.id),
+  );
 
   if (phones.length === 0) {
     return;
   }
 
-  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
-  await db.peoplePhone.createMany({
-    data: phones.map((phone, index) => ({
-      personId,
-      preferred: phone.preferred,
-      prefix: phone.prefix,
-      sortOrder: index,
-      type: phone.type,
-      userId,
-      value: phone.value,
-    })),
-  });
+  const rows = phones.map((phone, index) => ({
+    id: generateId(),
+    personId,
+    preferred: phone.preferred,
+    prefix: phone.prefix,
+    sortOrder: index,
+    type: phone.type,
+    userId: sw.userId,
+    value: phone.value,
+  }));
+  await sw.db.peoplePhone.createMany({ data: rows });
+  sw.touch(
+    "people_phones",
+    rows.map((row) => row.id),
+  );
 }
 
 /** Replaces all email rows for a person with the provided ordered entries. */
 export async function replaceContactEmails(
-  db: PrismaClient,
-  userId: string,
+  sw: SyncedWrite,
   personId: string,
   emails: EmailEntry[],
 ): Promise<void> {
-  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
-  await db.peopleEmail.deleteMany({
-    where: { personId, userId },
-  });
+  const where = { personId, userId: sw.userId };
+  const removed = await sw.db.peopleEmail.findMany({ select: { id: true }, where });
+  await sw.db.peopleEmail.deleteMany({ where });
+  sw.remove(
+    "people_emails",
+    removed.map((row) => row.id),
+  );
 
   if (emails.length === 0) {
     return;
   }
 
-  // biome-ignore lint/plugin: Called from updateContact and merge, which write the sync log for the contact.
-  await db.peopleEmail.createMany({
-    data: emails.map((email, index) => ({
-      personId,
-      preferred: email.preferred,
-      sortOrder: index,
-      type: email.type,
-      userId,
-      value: email.value,
-    })),
-  });
+  const rows = emails.map((email, index) => ({
+    id: generateId(),
+    personId,
+    preferred: email.preferred,
+    sortOrder: index,
+    type: email.type,
+    userId: sw.userId,
+    value: email.value,
+  }));
+  await sw.db.peopleEmail.createMany({ data: rows });
+  sw.touch(
+    "people_emails",
+    rows.map((row) => row.id),
+  );
 }

@@ -340,15 +340,20 @@ async function attachAvatars(ctx: DomainContext, pairs: ContactPersonPair[]): Pr
     return;
   }
 
-  await withSyncedWrite(
-    ctx,
-    async (sw) => {
-      for (const personId of storedIds) {
-        await setContactHasAvatarSynced(sw, personId, true);
-      }
-    },
-    { timeoutMs: VCARD_IMPORT_TRANSACTION_TIMEOUT_MS },
-  );
+  try {
+    await withSyncedWrite(
+      ctx,
+      async (sw) => {
+        for (const personId of storedIds) {
+          await setContactHasAvatarSynced(sw, personId, true);
+        }
+      },
+      { timeoutMs: VCARD_IMPORT_TRANSACTION_TIMEOUT_MS },
+    );
+  } catch (error) {
+    // The contacts are committed. An error answer would make the user import them again.
+    ctx.log?.error({ err: error, personIds: storedIds }, "Skipped imported vCard photos");
+  }
 }
 
 /** How a contacts-file commit picks the default group the new contacts join. */

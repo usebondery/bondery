@@ -219,7 +219,7 @@ Singleton enforcement: `check-redis-singleton.ts`.
 | ---------------------------------- | ---------------------------------------------------------------------------- |
 | Biome lint in CI                   | Yes (`.github/workflows/verify.yml`)                                         |
 | Lefthook                           | Yes                                                                          |
-| Route security scripts             | Yes (`check-route-security`, `check-no-route-writes`)                        |
+| Route security scripts             | Yes (`check-route-security`)                                                 |
 | OpenAPI lint                       | Yes (`check:openapi`)                                                        |
 | Compose policy lint                | Yes (`check-compose.mjs`)                                                    |
 | Secret scanning + push protection  | Yes — repo setting, managed via `repo-settings.json` `security_and_analysis` |
@@ -264,7 +264,7 @@ Layered scanning — each tool covers a different layer; all SARIF lands in **Se
 
 ```bash
 pnpm run env -- --check
-pnpm --filter api run check:types     # route-security, no-route-writes, redis-singleton
+pnpm --filter api run check:types     # route-security, redis-singleton
 pnpm --filter api run test:auth       # OAuth PKCE and MCP isolation (Postgres and Redis required)
 node deploy/bondery/scripts/check-compose.mjs
 ```

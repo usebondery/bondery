@@ -1,10 +1,11 @@
 import type { PrismaClient } from "@bondery/db";
+import { generateId } from "@bondery/helpers/ids";
 import type { Tag } from "@bondery/schemas";
 import { conflict, internal } from "../../lib/platform/errors/http-errors.js";
 import { withSyncedWriteResult } from "../../lib/sync/synced-write.js";
-import type { DomainContext } from "../_shared/context.js";
+import { type DomainContext, DomainError } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
-import { isUniqueViolation, toTagDto } from "../_shared/prisma-helpers.js";
+import { toTagDto } from "../_shared/prisma-helpers.js";
 import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
 const DEFAULT_TAG_COLOR = "#3B82F6";
@@ -42,17 +43,24 @@ export async function createTag(
 
   const color = input.color ?? (await pickNextColor(db, user.id));
 
+  const id = input.id ?? generateId();
+
   try {
     const { serverSequence, value } = await withSyncedWriteResult(ctx, async (sw) => {
-      const row = await sw.db.tag.create({
-        data: {
-          ...(input.id ? { id: input.id } : {}),
-          color,
-          label: input.label.trim(),
-          userId: user.id,
-        },
+      const { count } = await sw.db.tag.createMany({
+        data: [{ color, id, label: input.label.trim(), userId: user.id }],
+        skipDuplicates: true,
       });
-      sw.touch("tags", [row.id]);
+      if (count === 0) {
+        // Either the id or the label is taken, and the two need different answers.
+        const idTaken = await sw.db.tag.findUnique({ select: { id: true }, where: { id } });
+        if (idTaken) {
+          throw conflict("Tag already exists", "conflict");
+        }
+        throw conflict("Tag label already exists", "tag_label_exists");
+      }
+      const row = await sw.db.tag.findUniqueOrThrow({ where: { id } });
+      sw.touch("tags", [id]);
       const txid = await captureCurrentSyncTxid(sw.db);
       return { row, txid };
     });
@@ -62,9 +70,9 @@ export async function createTag(
       txid: value.txid,
     };
   } catch (error) {
-    if (isUniqueViolation(error)) {
-      throw conflict("Tag label already exists", "tag_label_exists", error);
+    if (error instanceof DomainError) {
+      throw error;
     }
-    throw internal("tag_failed", error instanceof Error ? error.message : "tag_failed");
+    throw internal("tag_failed", error);
   }
 }

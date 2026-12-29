@@ -54,26 +54,41 @@ export async function findSyncReceipt(
   };
 }
 
-export async function storeSyncReceipt(
+/**
+ * Takes the mutation id for this transaction, with an empty result. Returns false when another
+ * push holds it: the insert waits for that transaction to end first.
+ */
+export async function claimSyncReceipt(
   db: PrismaClient,
-  input: {
-    userId: string;
-    mutationId: string;
-    mutationType: string;
-    payloadHash: string;
-    serverSequence: number;
-    result: unknown;
-  },
+  input: { userId: string; mutationId: string; mutationType: string; payloadHash: string },
+): Promise<boolean> {
+  const { count } = await db.syncMutationReceipt.createMany({
+    data: [
+      {
+        clientMutationId: input.mutationId,
+        mutationType: input.mutationType,
+        payloadHash: input.payloadHash,
+        result: {},
+        serverSequence: 0n,
+        userId: input.userId,
+      },
+    ],
+    skipDuplicates: true,
+  });
+  return count === 1;
+}
+
+/** Stores the answer of a claimed mutation. Call it in the transaction that claimed it. */
+export async function completeSyncReceipt(
+  db: PrismaClient,
+  input: { userId: string; mutationId: string; serverSequence: number; result: unknown },
 ): Promise<void> {
-  await db.syncMutationReceipt.create({
+  await db.syncMutationReceipt.updateMany({
     data: {
-      clientMutationId: input.mutationId,
-      mutationType: input.mutationType,
-      payloadHash: input.payloadHash,
       result: input.result as Prisma.InputJsonValue,
       serverSequence: BigInt(input.serverSequence),
-      userId: input.userId,
     },
+    where: { clientMutationId: input.mutationId, userId: input.userId },
   });
 }
 

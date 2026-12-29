@@ -6,7 +6,8 @@ import type { SyncChange } from "@bondery/schemas/sync";
 import { loadTestEnv } from "../../test/load-test-env.js";
 import { fetchSyncChangeLogRows } from "../data/prisma-sync.js";
 import { bumpPersonSyncTxid } from "../data/sync-txid.js";
-import { emitSyncBatch } from "./emit-change.js";
+import { writeSyncChunks } from "./emit-change.js";
+import { withSyncedWriteResult } from "./synced-write.js";
 
 loadTestEnv();
 
@@ -41,7 +42,7 @@ describe("sync log atomicity (real Postgres)", () => {
     await prisma.user.deleteMany({ where: { id: userId } });
   });
 
-  it("blocks a second emit until the first transaction commits, and keeps sequences in order", async () => {
+  it("blocks a second write until the first transaction commits, and keeps sequences in order", async () => {
     const firstMayCommit = deferred();
     const firstReserved = deferred();
 
@@ -50,15 +51,14 @@ describe("sync log atomicity (real Postgres)", () => {
 
     const first = prisma.$transaction(
       async (tx) => {
-        const sequence = await emitSyncBatch(
+        const [batch] = await writeSyncChunks(
+          tx as unknown as typeof prisma,
           userId,
           changeFor(firstEntity),
-          undefined,
-          tx as unknown as typeof prisma,
         );
         firstReserved.resolve();
         await firstMayCommit.promise;
-        return sequence;
+        return batch?.serverSequence;
       },
       { timeout: 30_000 },
     );
@@ -66,13 +66,18 @@ describe("sync log atomicity (real Postgres)", () => {
     await firstReserved.promise;
 
     let secondDone = false;
-    const second = emitSyncBatch(userId, changeFor(secondEntity)).then((sequence) => {
+    const second = withSyncedWriteResult(
+      { user: { email: `sync-atomic-${userId}@example.test`, id: userId } },
+      async (sw) => {
+        sw.record(changeFor(secondEntity));
+      },
+    ).then(({ serverSequence }) => {
       secondDone = true;
-      return sequence;
+      return serverSequence;
     });
 
     await sleep(400);
-    assert.equal(secondDone, false, "second emit must wait for the first transaction");
+    assert.equal(secondDone, false, "the second write must wait for the first transaction");
 
     const visibleWhileOpen = await fetchSyncChangeLogRows(prisma, userId, 0, 100);
     assert.equal(
@@ -84,7 +89,7 @@ describe("sync log atomicity (real Postgres)", () => {
     firstMayCommit.resolve();
     const [firstSequence, secondSequence] = await Promise.all([first, second]);
 
-    assert.ok(firstSequence !== null && secondSequence !== null);
+    assert.ok(firstSequence !== undefined && secondSequence !== null);
     assert.equal(secondSequence, firstSequence + 1);
 
     const rows = await fetchSyncChangeLogRows(prisma, userId, 0, 100);

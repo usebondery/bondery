@@ -9,6 +9,7 @@ import {
 } from "../../../lib/import/linkedin-helpers.js";
 import { getGeocoder } from "../../../lib/integrations/mapy.js";
 import { isMapsConfigured } from "../../../lib/integrations/mapy-client.js";
+import { checkContactUpdateConflict } from "../../../lib/sync/conflict.js";
 import { withSyncedWrite } from "../../../lib/sync/synced-write.js";
 import { type DomainContext, DomainError } from "../../_shared/context.js";
 import { domainDb } from "../../_shared/domain-db.js";
@@ -44,7 +45,7 @@ export async function enrichContact(
   );
 
   const person = await db.people.findFirst({
-    select: { headline: true, id: true, location: true },
+    select: { id: true },
     where: { id: personId, userId: user.id },
   });
 
@@ -58,26 +59,10 @@ export async function enrichContact(
     log?.warn({ personId }, "[enrich] No LinkedIn history in payload");
   }
 
-  await upsertLinkedInHistory(db, {
-    educationHistory,
-    linkedinBio,
-    personId,
-    userId: user.id,
-    workHistory,
-  });
-
   try {
     await uploadAllLinkedInLogos(user.id, workHistory, educationHistory);
   } catch (error) {
     log?.error({ err: error }, "[enrich] Logo upload failed, continuing");
-  }
-
-  if (profileImageUrl) {
-    try {
-      await updateContactPhoto(ctx, personId, profileImageUrl);
-    } catch (error) {
-      log?.error({ err: error }, "[enrich] Photo update failed, continuing");
-    }
   }
 
   const fieldUpdates: Prisma.PeopleUpdateManyMutationInput = {};
@@ -95,10 +80,6 @@ export async function enrichContact(
   }
   if (lastName !== undefined) {
     fieldUpdates.lastName = clampIdentityField("lastName", cleanPersonName(lastName)) || null;
-  }
-
-  if (headline && !person.headline) {
-    fieldUpdates.headline = clampIdentityField("headline", headline) || null;
   }
 
   if (location) {
@@ -132,25 +113,54 @@ export async function enrichContact(
     }
   }
 
-  if (Object.keys(fieldUpdates).length > 0 || gisPointEwkt !== undefined) {
-    fieldUpdates.updatedAt = new Date();
-    // Geocoding and the photo download are done, so the transaction holds database work only.
-    await withSyncedWrite(ctx, async (sw) => {
-      await sw.db.people.updateMany({
-        data: fieldUpdates,
-        where: { id: personId, userId: user.id },
-      });
-
-      if (gisPointEwkt) {
-        await sw.db.$executeRaw`
-          UPDATE people
-          SET "gisPoint" = ST_GeogFromText(${gisPointEwkt}),
-              updated_at = NOW()
-          WHERE id = ${personId}::uuid AND user_id = ${user.id}::uuid
-        `;
-      }
-      sw.touch("people", [personId]);
+  // Logos and geocoding are done, so the transaction holds database work only.
+  await withSyncedWrite(ctx, async (sw) => {
+    await checkContactUpdateConflict(sw.db, sw.userId, personId, undefined);
+    await upsertLinkedInHistory(sw.db, {
+      educationHistory,
+      linkedinBio,
+      personId,
+      userId: sw.userId,
+      workHistory,
     });
+
+    if (headline) {
+      const locked = await sw.db.people.findFirst({
+        select: { headline: true },
+        where: { id: personId, userId: sw.userId },
+      });
+      if (!locked?.headline) {
+        fieldUpdates.headline = clampIdentityField("headline", headline) || null;
+      }
+    }
+
+    if (Object.keys(fieldUpdates).length === 0 && gisPointEwkt === undefined) {
+      return;
+    }
+    fieldUpdates.updatedAt = new Date();
+    await sw.db.people.updateMany({
+      data: fieldUpdates,
+      where: { id: personId, userId: sw.userId },
+    });
+
+    if (gisPointEwkt) {
+      await sw.db.$executeRaw`
+        UPDATE people
+        SET "gisPoint" = ST_GeogFromText(${gisPointEwkt}),
+            updated_at = NOW()
+        WHERE id = ${personId}::uuid AND user_id = ${sw.userId}::uuid
+      `;
+    }
+    sw.touch("people", [personId]);
+  });
+
+  // After the commit: a photo that fails must not undo the saved fields.
+  if (profileImageUrl) {
+    try {
+      await updateContactPhoto(ctx, personId, profileImageUrl);
+    } catch (error) {
+      log?.error({ err: error }, "[enrich] Photo update failed, continuing");
+    }
   }
 
   log?.info(

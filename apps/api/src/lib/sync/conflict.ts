@@ -15,22 +15,31 @@ export class SyncConflictError extends DomainError {
   }
 }
 
+/**
+ * Locks the person until the transaction ends, then refuses an edit that started from an older
+ * version. Without the lock, two parallel edits both pass the comparison.
+ */
 export async function checkContactUpdateConflict(
   db: PrismaClient,
   userId: string,
   personId: string,
-  baseUpdatedAt: string,
+  baseUpdatedAt: string | undefined,
 ): Promise<void> {
-  const person = await db.people.findFirst({
-    select: { updatedAt: true },
-    where: { id: personId, userId },
-  });
+  const [person] = await db.$queryRaw<{ updated_at: Date }[]>`
+    SELECT updated_at FROM people
+    WHERE id = ${personId}::uuid AND user_id = ${userId}::uuid
+    FOR UPDATE
+  `;
 
   if (!person) {
     throw new DomainError("Contact not found", 404, "contact_not_found");
   }
 
-  const serverUpdatedAt = person.updatedAt.toISOString();
+  if (!baseUpdatedAt) {
+    return;
+  }
+
+  const serverUpdatedAt = person.updated_at.toISOString();
 
   const baseMs = Date.parse(baseUpdatedAt);
   const serverMs = Date.parse(serverUpdatedAt);

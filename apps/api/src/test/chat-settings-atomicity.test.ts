@@ -6,8 +6,10 @@ import { randomUUID } from "node:crypto";
 import { after, describe, it } from "node:test";
 import { prisma } from "@bondery/db";
 import type { DomainContext } from "../domains/_shared/context.js";
+import { provisionNewUser } from "../lib/auth/provision-new-user.js";
 import { persistAssistantChatMessage, persistUserChatMessage } from "../services/chat/sessions.js";
 import { ensureDefaultSettings, updateUserSettings } from "../services/me/settings.js";
+import { assertSyncLogMatchesBootstrap } from "./assert-sync-log-matches-bootstrap.js";
 import { failingDb } from "./failing-db.js";
 import { loadTestEnv } from "./load-test-env.js";
 
@@ -74,6 +76,41 @@ describe("settings writes are safe to repeat", () => {
     assert.equal(first.timezone, "UTC");
     assert.equal(first.reminderSendHour, "08:00:00");
   });
+
+  it("gives an account whose signup stopped its settings and its own contact", async () => {
+    const ctx = await newUser();
+    await Promise.all([ensureDefaultSettings(ctx), ensureDefaultSettings(ctx)]);
+
+    const { id: userId } = ctx.user;
+    const people = await prisma.people.findMany({ where: { userId } });
+    assert.deepEqual(
+      people.map((row) => [row.id, row.myself]),
+      [[userId, true]],
+    );
+    await assertSyncLogMatchesBootstrap(userId);
+  });
+
+  for (const [step, model] of [
+    ["the settings", "userSettings"],
+    ["the own contact", "people"],
+    ["the sync log", "syncChangeLog"],
+  ] as const) {
+    it(`creates neither the settings nor the own contact when ${step} cannot be saved`, async () => {
+      const ctx = await newUser();
+      const { id: userId } = ctx.user;
+      await assert.rejects(provisionNewUser({ db: failingDb(model, "createMany"), userId }));
+      assert.equal(await prisma.userSettings.count({ where: { userId } }), 0);
+      assert.equal(await prisma.people.count({ where: { userId } }), 0);
+
+      assert.deepEqual(await provisionNewUser({ name: "Ada Lovelace", userId }), {
+        settingsCreated: true,
+      });
+      assert.deepEqual(await provisionNewUser({ name: "Ada Lovelace", userId }), {
+        settingsCreated: false,
+      });
+      assert.equal(await prisma.people.count({ where: { userId } }), 1);
+    });
+  }
 
   it("lets two parallel first updates create one settings row", async () => {
     const ctx = await newUser();

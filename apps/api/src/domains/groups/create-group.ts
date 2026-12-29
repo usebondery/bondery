@@ -1,10 +1,11 @@
 import { detachPromise } from "@bondery/helpers/async";
 import type { Group } from "@bondery/schemas";
-import { internal } from "../../lib/platform/errors/http-errors.js";
+import { conflict, internal } from "../../lib/platform/errors/http-errors.js";
 import { withSyncedWriteResult } from "../../lib/sync/synced-write.js";
 import { maybeCaptureActivation } from "../../services/analytics/maybe-capture-activation.js";
+import { runAfterCommit } from "../_shared/after-commit.js";
 import type { DomainContext } from "../_shared/context.js";
-import { toGroupDto } from "../_shared/prisma-helpers.js";
+import { isUniqueViolation, toGroupDto } from "../_shared/prisma-helpers.js";
 import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
 export interface CreateGroupInput {
@@ -32,11 +33,12 @@ export async function createGroup(
         },
       });
       sw.touch("groups", [row.id]);
+      runAfterCommit({ ...ctx, db: sw.db }, (committedCtx) =>
+        detachPromise(maybeCaptureActivation(committedCtx, "first_group")),
+      );
       const txid = await captureCurrentSyncTxid(sw.db);
       return { row, txid };
     });
-
-    detachPromise(maybeCaptureActivation(ctx, "first_group"));
 
     return {
       data: { group: toGroupDto(value.row) },
@@ -44,6 +46,10 @@ export async function createGroup(
       txid: value.txid,
     };
   } catch (error) {
-    throw internal("group_failed", error instanceof Error ? error.message : "group_failed");
+    // The id is the only unique value of a group.
+    if (input.id && isUniqueViolation(error)) {
+      throw conflict("Group already exists", "conflict", error);
+    }
+    throw internal("group_failed", error);
   }
 }
