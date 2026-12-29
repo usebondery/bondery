@@ -29,6 +29,11 @@ export async function replaceImportantDates(
 }> {
   const { user } = ctx;
 
+  // The wire schema checks the shape only, so month 13 reaches this point.
+  if (dates.some((event) => Number.isNaN(Date.parse(event.date)))) {
+    throw new DomainError("Invalid important date", 400, "bad_request");
+  }
+
   try {
     const { serverSequence, value } = await withSyncedWriteResult(ctx, async (sw) => {
       const [person] = await sw.db.$queryRaw<{ id: string }[]>`
@@ -93,6 +98,6 @@ export async function replaceImportantDates(
     if (isUniqueViolation(error)) {
       throw conflict("Duplicate important date", "important_date_duplicate", error);
     }
-    throw internal("contact_failed", error instanceof Error ? error.message : "contact_failed");
+    throw internal("contact_failed", error);
   }
 }

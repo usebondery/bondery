@@ -34,7 +34,7 @@ export interface SyncWsPongMessage {
 
 export type SyncWsClientMessage = SyncWsPongMessage;
 
-/** Internal wake event published from emitSyncBatch before WS framing. */
+/** Internal wake event published after a synced write commits, before WS framing. */
 export interface SyncWakeEvent {
   affectedTables: SyncTableKey[];
   serverSequence: number;

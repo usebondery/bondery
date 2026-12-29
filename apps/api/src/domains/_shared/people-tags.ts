@@ -22,10 +22,10 @@ export async function upsertPeopleTagMembership(
 
     await assertOwnedPersonIds({ ...ctx, db: sw.db }, [personId]);
 
-    await sw.db.peopleTag.upsert({
-      create: { personId, tagId, userId: user.id },
-      update: {},
-      where: { personId_tagId: { personId, tagId } },
+    // Not `upsert`: Prisma sends a SELECT and then an INSERT, so two first adds would collide.
+    await sw.db.peopleTag.createMany({
+      data: [{ personId, tagId, userId: user.id }],
+      skipDuplicates: true,
     });
 
     const membership = await sw.db.peopleTag.findFirst({

@@ -31,7 +31,8 @@ A green tag run is not enough: `rc-release.yml` compares image digests and does 
 
    Without server access, open the beta app in Dokploy: its newest deployment is titled `CI <first 7 characters of the RC commit>` and is done.
 3. `https://api.beta.usebondery.com/health/ready` answers `"status":"ok"`. Do not use its version: beta always reports `beta`, for every RC.
-4. Log in on beta and save one change.
+4. Do the "Test on beta" list of the RC pull request, tick the boxes there and fill in "Beta result". The pull request is already merged, and its description stays editable.
+5. If a box stays open, the agent stops and asks the user before the production cut. See [release-pull-requests.md](release-pull-requests.md#open-boxes).
 
 If beta still shows the old version after a few minutes, read the deployment log in Dokploy. Production uses the same deploy path, so do not go on until beta works.
 

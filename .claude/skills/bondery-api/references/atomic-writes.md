@@ -2,7 +2,7 @@
 
 One API command is one database transaction. All of its writes commit, or none does.
 
-Design record: `docs/adr/0049-atomic-api-writes.mdx`. It lists the commands that do not follow this rule yet. Do not copy them.
+Design record: `docs/adr/0049-atomic-api-writes.mdx`. It lists what is not on this rule yet.
 
 ## What ACID means here
 
@@ -27,7 +27,13 @@ Postgres gives these guarantees inside one transaction only. Object storage, Str
 - `withSyncedWrite`: `apps/api/src/lib/sync/synced-write.ts`
 - `runInTransaction`: `apps/api/src/lib/sync/run-in-transaction.ts`
 
-Do not write new code with `emitSyncBatch` or `persistSyncChanges`. On the root client they open a second transaction. A crash between the two commits leaves a row that phones never receive.
+Biome enforces three rules (`biome/plugins/`):
+
+| Rule                            | Error                                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `no-unsynced-sync-table-write`  | A write to a synced table in a file with no `withSyncedWrite` call and no `SyncedWrite` parameter |
+| `no-root-client-in-transaction` | A query on `prisma`, `db` or `domainDb(ctx)` inside a transaction callback                        |
+| `no-route-db-write`             | A Prisma write in `apps/api/src/routes/`                                                          |
 
 **Two transactions in a row are not atomic.** `await createContact(ctx, ...)` and then `await addToGroup(ctx, ...)` commit separately: a failure in the second leaves the contact without its group, and lint cannot see it. Open one `withSyncedWrite` and call both with `{ ...ctx, db: sw.db }`, so that they join it.
 
@@ -70,7 +76,7 @@ export async function renameTag(ctx: DomainContext, tagId: string, input: { labe
 
 ## Rules inside the transaction
 
-1. **Use `sw.db` for every read and write.** A write on the root `prisma` or `db` client commits by itself and stays after a rollback. TypeScript does not catch this.
+1. **Use `sw.db` for every read and write.** A write on the root `prisma` or `db` client commits by itself and stays after a rollback. TypeScript does not catch this. Biome catches a query written in the callback, not a root client passed to a helper.
 2. **Pass the transaction down.** A helper that writes takes the client as a parameter. To call another command, pass `{ ...ctx, db: sw.db }`. It then joins this transaction.
 3. **Do no outside work.** No geocoding, storage, Stripe, email or HTTP. The transaction holds a connection and row locks, and it stops after 15 seconds.
 4. **Throw to undo.** Do not return an error object after a write: a normal return commits.
@@ -138,7 +144,7 @@ Examples: `apps/api/src/lib/sync/synced-write.test.ts`, `apps/api/src/test/dav-c
 ## Checklist
 
 - [ ] The command is one transaction, or one statement. It does not call two writing functions one after another
-- [ ] A write to a synced table uses `withSyncedWrite`, not `emitSyncBatch`
+- [ ] A write to a synced table uses `withSyncedWrite`
 - [ ] Every query inside uses `sw.db` or the client that was passed in
 - [ ] No network or storage call inside the transaction
 - [ ] No database error is caught inside the transaction

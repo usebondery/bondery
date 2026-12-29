@@ -9,7 +9,7 @@ import {
   replaySyncLog,
 } from "../../test/assert-sync-log-matches-bootstrap.js";
 import { loadTestEnv } from "../../test/load-test-env.js";
-import { emitSyncBatch, SYNC_BATCH_MAX_CHANGES } from "./emit-change.js";
+import { SYNC_BATCH_MAX_CHANGES } from "./emit-change.js";
 import { deferSyncWake, registerPendingWakes } from "./pending-wakes.js";
 import { withSyncedWrite, withSyncedWriteResult } from "./synced-write.js";
 
@@ -133,22 +133,27 @@ describe("withSyncedWrite (real Postgres)", () => {
     assert.equal(row?.["headline"], "Inside a transaction");
   });
 
-  it("joins an emitSyncBatch call on its client, so a rollback removes that row too", async () => {
-    const entityId = randomUUID();
-    await assert.rejects(
-      withSyncedWrite(ctx, async (sw) => {
-        await emitSyncBatch(
-          userId,
-          [{ entityId, operation: "update", table: "people", value: { id: entityId } }],
-          undefined,
-          sw.db,
-        );
-        throw new Error("abort");
-      }),
-      ABORT_PATTERN,
-    );
+  it("writes the changes of one command under one sequence, in order", async () => {
+    const entityIds = [randomUUID(), randomUUID()];
+    const { serverSequence } = await withSyncedWriteResult(ctx, async (sw) => {
+      sw.record(
+        entityIds.map((entityId) => ({
+          entityId,
+          operation: "delete",
+          table: "people",
+          value: null,
+        })),
+      );
+    });
 
-    assert.equal(await prisma.syncChangeLog.count({ where: { entityId, userId } }), 0);
+    const rows = await prisma.syncChangeLog.findMany({
+      orderBy: { changeIndex: "asc" },
+      where: { entityId: { in: entityIds }, userId },
+    });
+    assert.deepEqual(
+      rows.map((row) => [row.entityId, row.changeIndex, Number(row.serverSequence)]),
+      entityIds.map((entityId, index) => [entityId, index, serverSequence]),
+    );
   });
 
   it("leaves the log equal to the bootstrap for every write above", async () => {

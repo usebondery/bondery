@@ -1,0 +1,37 @@
+// Rejects a Prisma write in a route module.
+//
+// A route is transport: it validates, calls one domain or service function and shapes the
+// answer. A write in the route escapes the transaction of the command (ADR 0049) and, for a
+// synced table, the sync log.
+//
+// Scope: apps/api/src/routes, without tests.
+
+language js
+
+or {
+  `$db.$model.$method($args)` as $write where {
+    $method <: or {
+      `create`,
+      `createMany`,
+      `createManyAndReturn`,
+      `update`,
+      `updateMany`,
+      `updateManyAndReturn`,
+      `upsert`,
+      `delete`,
+      `deleteMany`
+    }
+  },
+  `$db.$method` as $write where { $method <: r"\$executeRaw(?:Unsafe)?" }
+} where {
+  $db <: or {
+    `prisma`,
+    `db`,
+    `tx`,
+    `sw.db`,
+    `domainDb($context)`
+  },
+  $filename <: r"(?:.*\W)?apps\Wapi\Wsrc\Wroutes\W.*",
+  $filename <: not r".*\.test\.ts",
+  register_diagnostic(span=$write, message="A route module writes to the database. Move the write to a domain or service function and call it from the route.", severity="error")
+}

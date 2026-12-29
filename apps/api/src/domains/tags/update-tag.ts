@@ -62,6 +62,6 @@ export async function updateTag(
     if (isUniqueViolation(error)) {
       throw conflict("Tag label already exists", "tag_label_exists", error);
     }
-    throw internal("tag_failed", error instanceof Error ? error.message : "tag_failed");
+    throw internal("tag_failed", error);
   }
 }

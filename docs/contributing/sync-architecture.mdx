@@ -31,6 +31,6 @@ Electric is **not** used.
 ## Adding a replicated table
 
 1. Postgres migration + SQLite DDL (`SQLITE_SCHEMA_VERSION` bump if needed).
-2. Domain `emitSyncBatch` after writes.
+2. Domain writes the tables inside `withSyncedWrite`, which commits the change log with them.
 3. Mobile materializer + bootstrap table list.
 4. Push mutation type + optimistic writer.
