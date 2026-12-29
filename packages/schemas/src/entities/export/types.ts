@@ -231,6 +231,7 @@ export interface ExportMembershipRecord {
 export interface ExportGroupRecord {
   color: string | null;
   createdAt: string;
+  description: string | null;
   emoji: string | null;
   id: string;
   label: string;

@@ -66,6 +66,8 @@
     "SuccessDescription": "Group deleted",
     "Title": "Delete group?"
   },
+  "DescriptionLabel": "Description",
+  "DescriptionPlaceholder": "e.g., Exchange year in Lisbon",
   "Duplicate": "Duplicate",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Couldn't duplicate {name}",

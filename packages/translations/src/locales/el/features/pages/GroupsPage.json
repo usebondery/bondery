@@ -66,6 +66,8 @@
     "SuccessDescription": "Ομάδα διαγραμμένη",
     "Title": "Διαγραφή ομάδας;"
   },
+  "DescriptionLabel": "Περιγραφή",
+  "DescriptionPlaceholder": "π.χ. Χρονιά ανταλλαγής στη Λισαβόνα",
   "Duplicate": "Δημιουργία αντιγράφου",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Δεν ήταν δυνατή η αναπαραγωγή του {name}",

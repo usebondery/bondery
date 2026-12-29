@@ -90,6 +90,23 @@ describe("mCP org tool isolation", () => {
     assert.ok(createdGroupContent, createdGroup.body);
     const groupId = groupResponseSchema.parse(createdGroupContent).group.id;
 
+    const describedGroup = await callTool(app, ownerToken, "update_group", {
+      description: " People from the climbing gym ",
+      groupId,
+    });
+    const described = groupResponseSchema.parse(mcpStructuredContent(describedGroup)).group;
+    assert.equal(described.description, "People from the climbing gym");
+    assert.equal(described.label, "Friends", "a description update keeps the other fields");
+
+    const clearedGroup = await callTool(app, ownerToken, "update_group", {
+      description: "",
+      groupId,
+    });
+    assert.equal(
+      groupResponseSchema.parse(mcpStructuredContent(clearedGroup)).group.description,
+      null,
+    );
+
     const added = await callTool(app, ownerToken, "create_group_membership", {
       groupId,
       personIds: [ownerPerson.id],

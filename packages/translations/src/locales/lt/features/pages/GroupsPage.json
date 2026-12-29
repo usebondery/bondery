@@ -69,6 +69,8 @@
     "SuccessDescription": "Grupė ištrinta",
     "Title": "Ištrinti grupę?"
   },
+  "DescriptionLabel": "Aprašymas",
+  "DescriptionPlaceholder": "Pvz., mainų metai Lisabonoje",
   "Duplicate": "Dubliuoti",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Nepavyko pakartotinai sukurti {name}",

@@ -3,15 +3,15 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { Paper, Stack } from "@mantine/core";
+import { Stack } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import {
   IconBrandLinkedin,
   IconCopy,
   IconEdit,
+  IconPlus,
   IconTrash,
   IconUserPlus,
-  IconUsersGroup,
   IconUsersMinus,
 } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -23,7 +23,6 @@ import ContactsTable, {
   type MenuAction,
   type SortOrder,
 } from "@/components/contacts/ContactsTableV2";
-import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
 import { usePatchDocumentTitle } from "@/lib/documentTitle";
@@ -39,14 +38,9 @@ import { routeAssert } from "@/lib/navigation/route/assert";
 import { routeWithQuery } from "@/lib/navigation/route/query";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { parseContactsListParams } from "@/lib/query/contactsListParams";
-import { GROUP_CARD_PREVIEW } from "@/lib/query/groupDetailQueryParams";
-import {
-  useGroupDetailQuery,
-  useGroupMembersInfiniteQuery,
-  useGroupMembersQuery,
-} from "@/lib/query/hooks/useGroups";
-import { GroupCard } from "../../groups/components/GroupCard";
+import { useGroupDetailQuery, useGroupMembersInfiniteQuery } from "@/lib/query/hooks/useGroups";
 import { openAddPeopleToGroupModal } from "../../groups/components/openAddPeopleToGroupModal";
+import { GroupHeader } from "./components/GroupHeader";
 import { useGroupDetailActions } from "./hooks/useGroupDetailActions";
 import { useGroupDetailSelection } from "./hooks/useGroupDetailSelection";
 
@@ -73,8 +67,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
   const { data: group } = useGroupDetailQuery(groupId);
   const groupLabel = group?.label ?? "";
   usePatchDocumentTitle(groupLabel || undefined);
-  const groupEmoji = group?.emoji ?? "";
-  const groupColor = group?.color ?? "";
 
   const {
     data: membersData,
@@ -83,13 +75,10 @@ export function GroupClient({ groupId }: GroupClientProps) {
     isFetchNextPageError,
     isFetchingNextPage,
   } = useGroupMembersInfiniteQuery(groupId, listFilter);
-  const { data: previewData } = useGroupMembersQuery(groupId, GROUP_CARD_PREVIEW);
 
   const contacts = membersData?.pages.flatMap((page) => page.contacts) ?? [];
   const totalAvailableCount = membersData?.pages[0]?.pagination.totalCount ?? 0;
   const hasMore = hasNextPage ?? false;
-  const cardPreviewContacts = previewData?.contacts ?? [];
-  const groupTotalCount = previewData?.pagination.totalCount ?? totalAvailableCount;
 
   const {
     allSelected,
@@ -105,7 +94,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
 
   const {
     deleteContact,
-    groupCardData,
     handleAddToGroups,
     handleBulkDelete,
     handleBulkRemoveFromGroup,
@@ -115,16 +103,12 @@ export function GroupClient({ groupId }: GroupClientProps) {
     openMergeModal,
     removeFromGroup,
   } = useGroupDetailActions({
-    cardPreviewContacts,
     clearSelection,
     contacts,
     contactsHasMore: hasMore,
     excludedIds,
-    groupColor,
-    groupEmoji,
+    group,
     groupId,
-    groupLabel,
-    groupTotalCount,
     isAllTotalSelected,
     listFilter,
     selectedIds,
@@ -232,22 +216,15 @@ export function GroupClient({ groupId }: GroupClientProps) {
   return (
     <PageWrapper>
       <Stack gap="xl">
-        <PageHeader
-          backOnClick={() => {
-            if (typeof window !== "undefined" && window.history.length > 1) {
-              router.back();
-            } else {
-              router.push(routeAssert(WEBAPP_ROUTES.GROUPS));
-            }
-          }}
-          icon={IconUsersGroup}
+        <GroupHeader
+          group={group}
           itemActions={{
             actions: [
               {
                 desktopMenu: false,
                 icon: IconUserPlus,
                 key: "addPeople",
-                label: tGroupDetail("AddPeopleToGroup"),
+                label: tGroups("AddGroupModal.AddPeople"),
                 onClick: handleAddContacts,
                 phonePlacement: "bar",
               },
@@ -255,14 +232,14 @@ export function GroupClient({ groupId }: GroupClientProps) {
                 icon: IconEdit,
                 key: "edit",
                 label: tGroups("Edit"),
-                onClick: () => handleEditGroup(groupCardData),
+                onClick: () => handleEditGroup(),
                 phonePlacement: "bar",
               },
               {
                 icon: IconCopy,
                 key: "duplicate",
                 label: tGroups("Duplicate"),
-                onClick: () => detachPromise(handleDuplicateGroup(groupCardData)),
+                onClick: () => detachPromise(handleDuplicateGroup()),
                 phonePlacement: "bar",
               },
               {
@@ -270,34 +247,27 @@ export function GroupClient({ groupId }: GroupClientProps) {
                 icon: IconTrash,
                 key: "delete",
                 label: tCommon("actions.delete"),
-                onClick: () => handleDeleteGroup(groupId),
+                onClick: handleDeleteGroup,
               },
             ],
             menuLabel: tContactsTable("MoreActions"),
             title: groupLabel,
           }}
+          onBack={() => {
+            if (typeof window !== "undefined" && window.history.length > 1) {
+              router.back();
+            } else {
+              router.push(routeAssert(WEBAPP_ROUTES.GROUPS));
+            }
+          }}
           primaryAction={{
-            icon: IconUserPlus,
-            label: tGroupDetail("AddPeopleToGroup"),
+            icon: IconPlus,
+            label: tGroups("AddGroupModal.AddPeople"),
             onClick: handleAddContacts,
           }}
-          title={tGroupDetail("DetailPageTitle")}
         />
 
-        <GroupCard
-          group={groupCardData}
-          interactive={false}
-          onAddPeople={handleAddContacts}
-          onClick={() => {
-            // no-op: this card is already on the group detail page
-          }}
-          onDelete={handleDeleteGroup}
-          onDuplicate={handleDuplicateGroup}
-          onEdit={handleEditGroup}
-          showMenu={false}
-        />
-
-        <Paper p="md" radius="md" shadow="sm" withBorder>
+        <div>
           <ContactsTable
             allSelected={allSelected}
             bulkSelectionActions={bulkSelectionActions}
@@ -350,7 +320,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
             onLoadMore={handleLoadMore}
             retryLabel={tCommon("actions.retry")}
           />
-        </Paper>
+        </div>
       </Stack>
     </PageWrapper>
   );

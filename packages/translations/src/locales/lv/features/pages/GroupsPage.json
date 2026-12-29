@@ -69,6 +69,8 @@
     "SuccessDescription": "Grupa izdzēsta",
     "Title": "Vai dzēst grupu?"
   },
+  "DescriptionLabel": "Apraksts",
+  "DescriptionPlaceholder": "Piemēram, apmaiņas gads Lisabonā",
   "Duplicate": "Dublikāts",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Neizdevās dublēt {name}",

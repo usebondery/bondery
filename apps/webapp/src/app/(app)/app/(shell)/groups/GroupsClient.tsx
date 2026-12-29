@@ -7,7 +7,7 @@ import {
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { GroupWithCount } from "@bondery/schemas";
-import { Group, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
+import { Group, SimpleGrid, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconPlus, IconTrash, IconUsersGroup, IconUsersPlus } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -94,6 +94,7 @@ export function GroupsClient() {
     openEditGroupModal({
       groupId: group.id,
       initialColor: group.color ?? "",
+      initialDescription: group.description ?? "",
       initialEmoji: group.emoji ?? "",
       initialLabel: group.label,
     });
@@ -162,6 +163,7 @@ export function GroupsClient() {
       const created = await duplicateGroupMutation.mutateAsync({
         input: {
           color: nonEmpty(group.color) ?? "#1971C2",
+          description: group.description ?? "",
           emoji: group.emoji ?? "",
           label: t("DuplicateGroup.DuplicatedName", { name: group.label }),
         },
@@ -212,47 +214,45 @@ export function GroupsClient() {
           title={t("Title")}
         />
 
-        <Paper p="md" radius="md" shadow="sm" withBorder>
-          <Stack>
-            <Group justify="space-between">
-              <Group gap="md">
-                <Text c="dimmed" size="sm">
-                  {totalCount} {totalCount === 1 ? "group" : "groups"}
-                </Text>
-              </Group>
-              <SortMenu setSortBy={handleSortChange} sortBy={sortBy} />
-            </Group>
-
-            {sortedGroups.length === 0 ? (
-              <Text c="dimmed" pt="xl" ta="center">
-                {t("Empty")}
+        <Stack>
+          <Group justify="space-between">
+            <Group gap="md">
+              <Text c="dimmed" size="sm">
+                {totalCount} {totalCount === 1 ? "group" : "groups"}
               </Text>
-            ) : null}
+            </Group>
+            <SortMenu setSortBy={handleSortChange} sortBy={sortBy} />
+          </Group>
 
-            <SimpleGrid {...GROUPS_GRID_PROPS} mt="md">
-              {sortedGroups.map((group) => (
-                <GroupCard
-                  fullWidth
-                  group={group}
-                  key={group.id}
-                  onAddPeople={handleAddPeopleToGroup}
-                  onClick={handleCardClick}
-                  onDelete={handleDeleteGroup}
-                  onDuplicate={handleDuplicateGroup}
-                  onEdit={handleEditGroup}
-                />
-              ))}
+          {sortedGroups.length === 0 ? (
+            <Text c="dimmed" pt="xl" ta="center">
+              {t("Empty")}
+            </Text>
+          ) : null}
+
+          <SimpleGrid {...GROUPS_GRID_PROPS}>
+            {sortedGroups.map((group) => (
               <GroupCard
-                actionIcon={<IconPlus size={20} />}
-                actionLabel={t("CreateNewGroup")}
-                compact={false}
                 fullWidth
-                onActionClick={() => openAddGroupModal()}
-                variant="action"
+                group={group}
+                key={group.id}
+                onAddPeople={handleAddPeopleToGroup}
+                onClick={handleCardClick}
+                onDelete={handleDeleteGroup}
+                onDuplicate={handleDuplicateGroup}
+                onEdit={handleEditGroup}
               />
-            </SimpleGrid>
-          </Stack>
-        </Paper>
+            ))}
+            <GroupCard
+              actionIcon={<IconPlus size={20} />}
+              actionLabel={t("CreateNewGroup")}
+              compact={false}
+              fullWidth
+              onActionClick={() => openAddGroupModal()}
+              variant="action"
+            />
+          </SimpleGrid>
+        </Stack>
       </Stack>
     </PageWrapper>
   );

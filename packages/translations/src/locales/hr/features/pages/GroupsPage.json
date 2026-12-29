@@ -69,6 +69,8 @@
     "SuccessDescription": "Grupa izbrisana",
     "Title": "Izbrisati grupu?"
   },
+  "DescriptionLabel": "Opis",
+  "DescriptionPlaceholder": "npr. Godina razmjene u Lisabonu",
   "Duplicate": "Duplicirati",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name} se nije mogla duplicirati",

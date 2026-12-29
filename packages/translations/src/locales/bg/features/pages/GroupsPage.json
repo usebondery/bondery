@@ -72,6 +72,8 @@
     "SuccessDescription": "Групата е изтрита",
     "Title": "Изтриване группу?"
   },
+  "DescriptionLabel": "Описание",
+  "DescriptionPlaceholder": "напр. Година на обмен в Лисабон",
   "Duplicate": "Дублировать",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Не можа да се дублира {name}",

@@ -886,7 +886,6 @@ export type GroupDetailPageCatalog = {
   AddPeopleToGroup: string;
   ColorLabel: string;
   ContactCount: string;
-  DetailPageTitle: string;
   Empty: string;
   HeaderDescription: string;
   NoContactsFound: string;
@@ -986,6 +985,8 @@ export type GroupsPageCatalog = {
     SuccessDescription: string;
     Title: string;
   };
+  DescriptionLabel: string;
+  DescriptionPlaceholder: string;
   Duplicate: string;
   DuplicateGroup: {
     CouldNotDuplicate: string;

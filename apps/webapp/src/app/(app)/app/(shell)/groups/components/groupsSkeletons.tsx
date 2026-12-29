@@ -21,7 +21,7 @@ export function GroupCardSkeleton({ opacity = 1 }: { opacity?: number }) {
 
 /**
  * Full-page skeleton for the Groups page.
- * Mirrors: PageHeader (New Group button) + Paper (count + sort) + SimpleGrid of cards.
+ * Mirrors: PageHeader (New Group button) + toolbar (count + sort) + SimpleGrid of cards.
  */
 export function GroupsPageSkeleton() {
   const opacities = [1, 1, 0.9, 0.85, 0.75, 0.65];
@@ -31,27 +31,25 @@ export function GroupsPageSkeleton() {
       {/* Header: Create New Group button (~155px) */}
       <PageHeaderSkeleton primaryActionWidth={155} />
 
-      <Paper p="md" radius="md" shadow="sm" withBorder>
-        <Stack gap="md">
-          {/* Toolbar: count + sort menu */}
-          <Group justify="space-between">
-            <Skeleton height={14} radius="sm" width={60} />
-            <Skeleton height={36} radius="sm" width={110} />
-          </Group>
+      <Stack gap="md">
+        {/* Toolbar: count + sort menu */}
+        <Group justify="space-between">
+          <Skeleton height={14} radius="sm" width={60} />
+          <Skeleton height={36} radius="sm" width={110} />
+        </Group>
 
-          <SimpleGrid
-            {...GROUPS_GRID_PROPS}
-            style={{
-              maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-              WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-            }}
-          >
-            {Array.from({ length: opacities.length }, (_, slot) => slot).map((slot) => (
-              <GroupCardSkeleton key={slot} opacity={opacities[slot] ?? 1} />
-            ))}
-          </SimpleGrid>
-        </Stack>
-      </Paper>
+        <SimpleGrid
+          {...GROUPS_GRID_PROPS}
+          style={{
+            maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+          }}
+        >
+          {Array.from({ length: opacities.length }, (_, slot) => slot).map((slot) => (
+            <GroupCardSkeleton key={slot} opacity={opacities[slot] ?? 1} />
+          ))}
+        </SimpleGrid>
+      </Stack>
     </PageWrapper>
   );
 }

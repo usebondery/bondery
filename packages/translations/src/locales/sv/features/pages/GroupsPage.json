@@ -66,6 +66,8 @@
     "SuccessDescription": "Gruppen har raderats",
     "Title": "Ta bort grupp?"
   },
+  "DescriptionLabel": "Beskrivning",
+  "DescriptionPlaceholder": "t.ex. Utbytesår i Lissabon",
   "Duplicate": "Duplicera",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Det gick inte att duplicera {name}",

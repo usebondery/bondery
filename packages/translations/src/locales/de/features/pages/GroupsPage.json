@@ -66,6 +66,8 @@
     "SuccessDescription": "Gruppe gelöscht",
     "Title": "Gruppe löschen?"
   },
+  "DescriptionLabel": "Beschreibung",
+  "DescriptionPlaceholder": "z. B. Austauschjahr in Lissabon",
   "Duplicate": "Duplizieren",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name} konnte nicht dupliziert werden",

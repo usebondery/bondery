@@ -66,6 +66,8 @@
     "SuccessDescription": "Groep verwijderd",
     "Title": "Groep verwijderen?"
   },
+  "DescriptionLabel": "Beschrijving",
+  "DescriptionPlaceholder": "bijv. Uitwisselingsjaar in Lissabon",
   "Duplicate": "Dupliceren",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name} kon niet worden gedupliceerd",

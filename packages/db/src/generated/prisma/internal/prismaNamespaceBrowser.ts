@@ -306,6 +306,7 @@ export const GroupScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   label: 'label',
+  description: 'description',
   color: 'color',
   emoji: 'emoji',
   createdAt: 'createdAt',

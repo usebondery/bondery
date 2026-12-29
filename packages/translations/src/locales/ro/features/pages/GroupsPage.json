@@ -69,6 +69,8 @@
     "SuccessDescription": "Grup șters",
     "Title": "Ștergi grupul?"
   },
+  "DescriptionLabel": "Descriere",
+  "DescriptionPlaceholder": "de ex., An de schimb la Lisabona",
   "Duplicate": "Duplica",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Nu s-a putut duplica {name}",

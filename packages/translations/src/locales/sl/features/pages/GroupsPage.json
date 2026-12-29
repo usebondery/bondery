@@ -72,6 +72,8 @@
     "SuccessDescription": "Skupina izbrisana",
     "Title": "Izbrisati skupino?"
   },
+  "DescriptionLabel": "Opis",
+  "DescriptionPlaceholder": "npr. Leto izmenjave v Lizboni",
   "Duplicate": "Podvoji",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name} ni bilo mogoče podvojiti",

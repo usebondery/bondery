@@ -66,6 +66,8 @@
     "SuccessDescription": "Grup silindi",
     "Title": "Grup silinsin mi?"
   },
+  "DescriptionLabel": "Açıklama",
+  "DescriptionPlaceholder": "Örn. Lizbon'daki değişim yılı",
   "Duplicate": "Çoğalt",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name} öğesini çoğaltılamadı",

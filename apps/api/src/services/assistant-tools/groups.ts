@@ -1,4 +1,4 @@
-import { GROUP_LABEL_MAX_LENGTH } from "@bondery/schemas";
+import { GROUP_DESCRIPTION_MAX_LENGTH, GROUP_LABEL_MAX_LENGTH } from "@bondery/schemas";
 import { z } from "zod";
 import type { DomainContext } from "../../domains/_shared/context.js";
 import {
@@ -33,12 +33,22 @@ export const getGroupInputSchema = z.object({
 
 export const createGroupInputSchema = z.object({
   color: z.string().min(1).max(ASSISTANT_COLOR_MAX_LENGTH).describe("Hex color, e.g. #3b82f6"),
+  description: z
+    .string()
+    .max(GROUP_DESCRIPTION_MAX_LENGTH)
+    .optional()
+    .describe("Short text about the group"),
   emoji: z.string().min(1).max(ASSISTANT_EMOJI_MAX_LENGTH),
   label: z.string().min(1).max(GROUP_LABEL_MAX_LENGTH),
 });
 
 export const updateGroupInputSchema = z.object({
   color: z.string().min(1).max(ASSISTANT_COLOR_MAX_LENGTH).optional(),
+  description: z
+    .string()
+    .max(GROUP_DESCRIPTION_MAX_LENGTH)
+    .optional()
+    .describe("Short text about the group. An empty string clears it."),
   emoji: z.string().min(1).max(ASSISTANT_EMOJI_MAX_LENGTH).optional(),
   groupId: z.string().uuid(),
   label: z.string().min(1).max(GROUP_LABEL_MAX_LENGTH).optional(),
@@ -101,6 +111,7 @@ export async function executeCreateGroup(
 ) {
   const created = await createGroup(ctx, {
     color: args.color,
+    ...(args.description !== undefined ? { description: args.description } : {}),
     emoji: args.emoji,
     label: args.label,
   });
@@ -113,6 +124,7 @@ export async function executeUpdateGroup(
 ) {
   const updated = await updateGroup(ctx, args.groupId, {
     ...(args.color !== undefined ? { color: args.color } : {}),
+    ...(args.description !== undefined ? { description: args.description } : {}),
     ...(args.emoji !== undefined ? { emoji: args.emoji } : {}),
     ...(args.label !== undefined ? { label: args.label } : {}),
   });

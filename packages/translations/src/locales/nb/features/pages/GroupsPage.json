@@ -66,6 +66,8 @@
     "SuccessDescription": "Gruppe slettet",
     "Title": "Slette gruppe?"
   },
+  "DescriptionLabel": "Beskrivelse",
+  "DescriptionPlaceholder": "f.eks. Utvekslingsår i Lisboa",
   "Duplicate": "Dupliser",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Kunne ikke duplisere {name}",

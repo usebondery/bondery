@@ -8,7 +8,7 @@ import {
   ModalTitle,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
-import type { Contact, GroupWithCount } from "@bondery/schemas";
+import type { Contact, Group } from "@bondery/schemas";
 import { Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconTrash } from "@tabler/icons-react";
@@ -36,28 +36,20 @@ import { openAddPeopleToGroupSelectionModal } from "../../../people/components/m
 import { openMergeWithModal } from "../../../people/components/modals/openMergeWithModal";
 
 interface UseGroupDetailActionsParams {
-  cardPreviewContacts: Contact[];
   clearSelection: () => void;
   contacts: Contact[];
   contactsHasMore?: boolean;
   excludedIds: Set<string>;
-  groupColor: string;
-  groupEmoji: string;
+  group: Group | undefined;
   groupId: string;
-  groupLabel: string;
-  groupTotalCount: number;
   isAllTotalSelected: boolean;
   listFilter: ContactsListFilterParams;
   selectedIds: Set<string>;
 }
 
 export function useGroupDetailActions({
+  group,
   groupId,
-  groupLabel,
-  groupEmoji,
-  groupColor,
-  groupTotalCount,
-  cardPreviewContacts,
   contacts,
   selectedIds,
   isAllTotalSelected,
@@ -67,6 +59,7 @@ export function useGroupDetailActions({
   clearSelection,
 }: UseGroupDetailActionsParams) {
   const t = useGroupsPageTranslations();
+  const groupLabel = group?.label ?? "";
   const tGroupDetail = useGroupDetailPageTranslations();
   const tCommon = useCommonTranslations();
   const router = useRouter();
@@ -187,33 +180,20 @@ export function useGroupDetailActions({
     });
   };
 
-  const groupCardData = {
-    color: groupColor || "blue",
-    contactCount: groupTotalCount,
-    createdAt: "",
-    emoji: groupEmoji || "👥",
-    id: groupId,
-    label: groupLabel,
-    previewContacts: cardPreviewContacts.map((contact) => ({
-      avatar: contact.avatar,
-      firstName: contact.firstName,
-      id: contact.id,
-      lastName: contact.lastName,
-    })),
-    updatedAt: "",
-    userId: "",
-  };
-
-  const handleEditGroup = (group: GroupWithCount) => {
+  const handleEditGroup = () => {
+    if (!group) {
+      return;
+    }
     openEditGroupModal({
-      groupId: group.id,
+      groupId,
       initialColor: group.color ?? "",
+      initialDescription: group.description ?? "",
       initialEmoji: group.emoji ?? "",
       initialLabel: group.label,
     });
   };
 
-  const handleDeleteGroup = (targetGroupId: string) => {
+  const handleDeleteGroup = () => {
     openStandardConfirmModal({
       cancelLabel: tCommon("actions.cancel"),
       confirmColor: "red",
@@ -230,7 +210,7 @@ export function useGroupDetailActions({
         });
 
         try {
-          await deleteGroupMutation.mutateAsync(targetGroupId);
+          await deleteGroupMutation.mutateAsync(groupId);
 
           notifications.hide(loadingNotification);
 
@@ -255,7 +235,10 @@ export function useGroupDetailActions({
     });
   };
 
-  const handleDuplicateGroup = async (group: GroupWithCount) => {
+  const handleDuplicateGroup = async () => {
+    if (!group) {
+      return;
+    }
     const loadingNotification = notifications.show({
       ...loadingNotificationTemplate({
         description: t("DuplicateGroup.LoadingDescription", {
@@ -269,6 +252,7 @@ export function useGroupDetailActions({
       const created = await duplicateGroupMutation.mutateAsync({
         input: {
           color: nonEmpty(group.color) ?? "#1971C2",
+          description: group.description ?? "",
           emoji: group.emoji ?? "",
           label: t("DuplicateGroup.DuplicatedName", { name: group.label }),
         },
@@ -302,7 +286,6 @@ export function useGroupDetailActions({
 
   return {
     deleteContact,
-    groupCardData,
     handleAddToGroups,
     handleBulkDelete,
     handleBulkRemoveFromGroup,

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { GROUP_LABEL_MAX_LENGTH } from "#constants/index.js";
+import { GROUP_DESCRIPTION_MAX_LENGTH, GROUP_LABEL_MAX_LENGTH } from "#constants/index.js";
 import {
   createdAtSchema,
   entityAuditSchema,
@@ -36,6 +36,14 @@ import { hexColorSchema } from "#primitives/index.js";
 
 const groupEditableFieldsSchema = z.object({
   color: hexColorSchema.describe("Hex color used for the group chip"),
+  description: z
+    .string()
+    .trim()
+    .max(GROUP_DESCRIPTION_MAX_LENGTH, {
+      error: `Description must be ${GROUP_DESCRIPTION_MAX_LENGTH} characters or less`,
+    })
+    .optional()
+    .describe("Short text about the group. An empty string clears it."),
   emoji: z
     .string()
     .trim()
@@ -47,6 +55,7 @@ const groupEditableFieldsSchema = z.object({
 export const groupSchema = entityIdentitySchema
   .extend({
     color: z.string().nullable().describe("Hex color used for the group chip"),
+    description: z.string().nullable().describe("Short text about the group"),
     emoji: z.string().nullable().describe("Emoji shown on the group chip"),
     label: z.string().describe("Group name"),
   })

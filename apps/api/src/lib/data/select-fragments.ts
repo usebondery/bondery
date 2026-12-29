@@ -64,6 +64,7 @@ export const GROUP_SELECT = `
   id,
   userId:user_id,
   label,
+  description,
   emoji,
   color,
   createdAt:created_at,

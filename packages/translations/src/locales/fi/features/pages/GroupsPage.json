@@ -66,6 +66,8 @@
     "SuccessDescription": "Ryhmä poistettu",
     "Title": "Poistetaanko ryhmä?"
   },
+  "DescriptionLabel": "Kuvaus",
+  "DescriptionPlaceholder": "esim. Vaihtovuosi Lissabonissa",
   "Duplicate": "Monista",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name}-tiedostoa ei voitu kopioida",

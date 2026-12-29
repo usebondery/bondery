@@ -69,6 +69,8 @@
     "SuccessDescription": "Група обрисана",
     "Title": "Gruppe löschen?"
   },
+  "DescriptionLabel": "Опис",
+  "DescriptionPlaceholder": "нпр. Година размене у Лисабону",
   "Duplicate": "Duplizieren",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Није могуће дуплирати {name}",

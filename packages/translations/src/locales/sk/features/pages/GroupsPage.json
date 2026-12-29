@@ -69,6 +69,8 @@
     "SuccessDescription": "Skupina bola odstránená",
     "Title": "Zmazať skupinu?"
   },
+  "DescriptionLabel": "Popis",
+  "DescriptionPlaceholder": "napr. Výmenný rok v Lisabone",
   "Duplicate": "Duplikovať",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Nepodarilo sa duplikovať {name}",

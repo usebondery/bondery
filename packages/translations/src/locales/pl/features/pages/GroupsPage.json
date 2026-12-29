@@ -72,6 +72,8 @@
     "SuccessDescription": "Grupa usunięta",
     "Title": "Usunąć grupę?"
   },
+  "DescriptionLabel": "Opis",
+  "DescriptionPlaceholder": "np. Rok wymiany w Lizbonie",
   "Duplicate": "Duplikować",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Nie udało się powielić {name}",

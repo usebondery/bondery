@@ -9,6 +9,8 @@ import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
 export interface UpdateGroupInput {
   color?: string;
+  /** An empty string clears the description. */
+  description?: string;
   emoji?: string;
   label?: string;
 }
@@ -21,9 +23,17 @@ export async function updateGroup(
   const { user } = ctx;
   const db = domainDb(ctx);
 
-  const data: { color?: string | null; emoji?: string | null; label?: string } = {};
+  const data: {
+    color?: string | null;
+    description?: string | null;
+    emoji?: string | null;
+    label?: string;
+  } = {};
   if (input.label !== undefined) {
     data.label = input.label.trim();
+  }
+  if (input.description !== undefined) {
+    data.description = input.description.trim() || null;
   }
   if (input.emoji !== undefined) {
     data.emoji = input.emoji.trim() || null;

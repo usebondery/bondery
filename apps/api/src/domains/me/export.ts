@@ -134,6 +134,7 @@ export async function generateExportZip(
         select: {
           color: true,
           createdAt: true,
+          description: true,
           emoji: true,
           id: true,
           label: true,
@@ -226,6 +227,7 @@ export async function generateExportZip(
     const groups: ExportGroupRecord[] = groupRows.map((row) => ({
       color: row.color,
       createdAt: toIso(row.createdAt),
+      description: row.description,
       emoji: row.emoji,
       id: row.id,
       label: row.label,

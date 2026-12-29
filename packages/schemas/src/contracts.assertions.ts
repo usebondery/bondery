@@ -1,3 +1,4 @@
+import { GROUP_DESCRIPTION_MAX_LENGTH } from "#constants/index.js";
 import { EXAMPLE_CONTACT_ID } from "#contact-id/index.js";
 import {
   createInteractionInputSchema,
@@ -55,6 +56,11 @@ function run() {
     label: "Friends",
   });
   assertEqual(groupCreate.color, "#abcdef", "createGroupSchema should normalize hex color");
+  assert(
+    !updateGroupSchema.safeParse({ description: "x".repeat(GROUP_DESCRIPTION_MAX_LENGTH + 1) })
+      .success,
+    "updateGroupSchema should refuse a description above the limit",
+  );
   const groupUpdate = updateGroupSchema.parse({
     label: "Inner Circle",
   });

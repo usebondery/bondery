@@ -670,7 +670,6 @@ export default interface Resources {
     "AddPeopleToGroup": "Add people to group",
     "ColorLabel": "Color",
     "ContactCount": "Contacts",
-    "DetailPageTitle": "Group's details",
     "Empty": "No contacts are linked to this group yet.",
     "HeaderDescription": "Overview of the members of the selected group.",
     "NoContactsFound": "No contacts are linked to this group yet.",
@@ -769,6 +768,8 @@ export default interface Resources {
       "SuccessDescription": "Group deleted",
       "Title": "Delete group?"
     },
+    "DescriptionLabel": "Description",
+    "DescriptionPlaceholder": "e.g., Exchange year in Lisbon",
     "Duplicate": "Duplicate",
     "DuplicateGroup": {
       "CouldNotDuplicate": "Couldn't duplicate {name}",

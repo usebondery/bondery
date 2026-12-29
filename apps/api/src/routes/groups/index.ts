@@ -59,6 +59,7 @@ export const groupRoutes: AppRoutePlugin = async (fastify) => {
     withDomainRoute({ body: createGroupSchema }, async (ctx, { body }, reply) => {
       const { data } = await createGroup(ctx, {
         color: body.color,
+        description: body.description,
         emoji: body.emoji,
         label: body.label,
       });
@@ -117,6 +118,7 @@ export const groupRoutes: AppRoutePlugin = async (fastify) => {
       async (ctx, { body, params }) => {
         const { data } = await updateGroup(ctx, params.id, {
           color: body.color,
+          description: body.description,
           emoji: body.emoji,
           label: body.label,
         });

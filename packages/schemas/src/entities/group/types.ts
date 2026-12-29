@@ -4,6 +4,7 @@ import type { ContactListItem, ContactPreview, ContactsFilter } from "#entities/
 export interface Group {
   color: string | null;
   createdAt: string;
+  description: string | null;
   emoji: string | null;
   id: string;
   label: string;
@@ -26,6 +27,8 @@ export interface PeopleGroup {
 
 export interface CreateGroupInput {
   color: string;
+  /** An empty string clears the description. */
+  description?: string;
   emoji: string;
   label: string;
 }

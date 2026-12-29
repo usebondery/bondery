@@ -66,6 +66,8 @@
     "SuccessDescription": "Csoport törölve",
     "Title": "Törlöd a csoportot?"
   },
+  "DescriptionLabel": "Leírás",
+  "DescriptionPlaceholder": "Például: Csereév Lisszabonban",
   "Duplicate": "Másolás",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name} nem másolható",

@@ -8,7 +8,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 
 ## Rules
 
-1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. On a phone, a card that only wraps a page section is removed, and its content lies directly on the page. Settings does this in `SettingsSection`. Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
+1. **One page gutter: 16px (`md`).** The shell scroller owns it. Signed-out pages use the same gutter. A card on a phone uses `p={{ base: "md", sm: "xl" }}`. A map or another canvas can span edge to edge on a phone. On desktop it stays a card inside the gutter. On a phone, a card that only wraps a page section is removed, and its content lies directly on the page. Settings does this in `SettingsSection`. Groups and the group page have no section card at any width. Other pages keep their section cards until the product owner extends this. A card that is one record, such as an interaction or a tile, always keeps its border.
 
 2. **`PageHeader` owns the actions.** Pass data, not buttons:
 
@@ -24,6 +24,7 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
 4. **A page about one item (person, Myself, group) has `itemActions`.** Desktop shows a kebab, never a filled "Actions" button. A phone has no kebab at the top of the page. It shows a floating bar with the three most useful actions as icons, then a three-dot button. The button opens a sheet with every action, as in rule 13.
    - Set `phonePlacement: "bar"` on the three actions a user needs most. Delete stays in the sheet.
    - The bar replaces the floating buttons of rule 3, so list the `primaryAction` of the page there too.
+   - The group page uses `GroupHeader` in place of `PageHeader`: emoji, name and description on a tint of the group color. A phone centers them in a block that spans the screen under the top bar. It takes the same `itemActions`.
    - The page has one set of item actions. Do not repeat them in a menu on a card of the same page.
    - Set `desktopMenu: false` on an action that desktop already shows elsewhere on the page.
    - Set `phoneBar: false` when the page has its own bar at the bottom. Chat does this for its composer. Then the same actions must be reachable elsewhere on a phone.

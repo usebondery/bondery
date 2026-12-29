@@ -18,6 +18,7 @@ import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/gen
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useUpdateGroupMutation } from "@/lib/query/hooks/useGroups";
+import { GroupDescriptionInput } from "./GroupDescriptionInput";
 
 // Predefined color swatches
 const COLOR_SWATCHES = [
@@ -42,6 +43,7 @@ type GroupFormFieldErrors = {
 interface EditGroupModalProps {
   groupId: string;
   initialColor: string;
+  initialDescription: string;
   initialEmoji: string;
   initialLabel: string;
 }
@@ -56,6 +58,7 @@ function EditGroupForm({
   initialLabel,
   initialEmoji,
   initialColor,
+  initialDescription,
   modalId,
 }: EditGroupModalProps & { modalId: string }) {
   const tCommon = useCommonTranslations();
@@ -68,6 +71,7 @@ function EditGroupForm({
   const form = useForm({
     initialValues: {
       color: initialColor,
+      description: initialDescription,
       emoji: initialEmoji,
       label: initialLabel,
     },
@@ -81,6 +85,7 @@ function EditGroupForm({
     try {
       await updateGroupMutation.mutateAsync({
         color: values.color.trim(),
+        description: values.description.trim(),
         emoji: values.emoji.trim(),
         label: values.label.trim(),
       });
@@ -127,6 +132,12 @@ function EditGroupForm({
             />
           </Box>
         </Group>
+
+        <GroupDescriptionInput
+          disabled={isBlocking}
+          {...form.getInputProps("description")}
+          value={form.values.description}
+        />
 
         <ColorInput
           closeOnColorSwatchClick

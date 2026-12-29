@@ -66,6 +66,8 @@
     "SuccessDescription": "Rühm kustutatud",
     "Title": "Kas kustutada grupp?"
   },
+  "DescriptionLabel": "Kirjeldus",
+  "DescriptionPlaceholder": "Näiteks: Vahetusaasta Lissabonis",
   "Duplicate": "Dubleeri",
   "DuplicateGroup": {
     "CouldNotDuplicate": "{name} kopeerimine ebaõnnestus",

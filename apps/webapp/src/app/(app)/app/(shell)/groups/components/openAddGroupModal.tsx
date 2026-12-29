@@ -44,6 +44,7 @@ import {
   useCreateGroupMutation,
 } from "@/lib/query/hooks/useGroups";
 import { SELECTABLE_CONTACTS } from "@/lib/query/sharedListParams";
+import { GroupDescriptionInput } from "./GroupDescriptionInput";
 
 // Predefined color swatches
 const COLOR_SWATCHES = [
@@ -135,6 +136,7 @@ function AddGroupForm({
   const form = useForm({
     initialValues: {
       color: getRandomColor(),
+      description: "",
       emoji: getRandomEmoji(),
       label: initialLabel,
     },
@@ -155,6 +157,7 @@ function AddGroupForm({
     try {
       const created = await createGroupMutation.mutateAsync({
         color: values.color.trim(),
+        description: values.description.trim(),
         emoji: values.emoji.trim(),
         label: values.label.trim(),
       });
@@ -186,6 +189,7 @@ function AddGroupForm({
         );
         form.setValues({
           color: getRandomColor(),
+          description: "",
           emoji: getRandomEmoji(),
           label: "",
         });
@@ -286,6 +290,12 @@ function AddGroupForm({
             />
           </Box>
         </Group>
+
+        <GroupDescriptionInput
+          disabled={isBlocking}
+          {...form.getInputProps("description")}
+          value={form.values.description}
+        />
 
         <ColorInput
           closeOnColorSwatchClick

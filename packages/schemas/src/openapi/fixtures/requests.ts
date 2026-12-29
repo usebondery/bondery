@@ -28,6 +28,7 @@ export const EXAMPLE_PATCH_CONTACT_REQUEST = {
 /** POST /api/groups body. */
 export const EXAMPLE_CREATE_GROUP_REQUEST = {
   color: "#6366f1",
+  description: "People I call first",
   emoji: "⭐",
   label: "Inner Circle",
 };

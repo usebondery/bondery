@@ -66,6 +66,8 @@
     "SuccessDescription": "Skupina smazána",
     "Title": "Smazat skupinu?"
   },
+  "DescriptionLabel": "Popis",
+  "DescriptionPlaceholder": "např. Výměnný rok v Lisabonu",
   "Duplicate": "Duplikovat",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Nelze duplikovat {name}",

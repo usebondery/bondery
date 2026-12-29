@@ -39,10 +39,11 @@ export function upsertContactFromServer(contact: Contact): void {
 export function upsertGroupFromServer(group: Group): void {
   const db = getSyncDatabase();
   db.runSync(
-    `INSERT INTO groups (id, user_id, label, emoji, color, created_at, updated_at, is_pending)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 0)
+    `INSERT INTO groups (id, user_id, label, description, emoji, color, created_at, updated_at, is_pending)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)
      ON CONFLICT(id) DO UPDATE SET
        label = excluded.label,
+       description = excluded.description,
        emoji = excluded.emoji,
        color = excluded.color,
        updated_at = excluded.updated_at,
@@ -50,6 +51,7 @@ export function upsertGroupFromServer(group: Group): void {
     group.id,
     group.userId,
     group.label,
+    group.description,
     group.emoji,
     group.color,
     group.createdAt,

@@ -28,6 +28,7 @@ export type GroupMinAggregateOutputType = {
   id: string | null
   userId: string | null
   label: string | null
+  description: string | null
   color: string | null
   emoji: string | null
   createdAt: Date | null
@@ -38,6 +39,7 @@ export type GroupMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   label: string | null
+  description: string | null
   color: string | null
   emoji: string | null
   createdAt: Date | null
@@ -48,6 +50,7 @@ export type GroupCountAggregateOutputType = {
   id: number
   userId: number
   label: number
+  description: number
   color: number
   emoji: number
   createdAt: number
@@ -60,6 +63,7 @@ export type GroupMinAggregateInputType = {
   id?: true
   userId?: true
   label?: true
+  description?: true
   color?: true
   emoji?: true
   createdAt?: true
@@ -70,6 +74,7 @@ export type GroupMaxAggregateInputType = {
   id?: true
   userId?: true
   label?: true
+  description?: true
   color?: true
   emoji?: true
   createdAt?: true
@@ -80,6 +85,7 @@ export type GroupCountAggregateInputType = {
   id?: true
   userId?: true
   label?: true
+  description?: true
   color?: true
   emoji?: true
   createdAt?: true
@@ -163,6 +169,7 @@ export type GroupGroupByOutputType = {
   id: string
   userId: string
   label: string
+  description: string | null
   color: string | null
   emoji: string | null
   createdAt: Date
@@ -194,6 +201,7 @@ export type GroupWhereInput = {
   id?: Prisma.UuidFilter<"Group"> | string
   userId?: Prisma.UuidFilter<"Group"> | string
   label?: Prisma.StringFilter<"Group"> | string
+  description?: Prisma.StringNullableFilter<"Group"> | string | null
   color?: Prisma.StringNullableFilter<"Group"> | string | null
   emoji?: Prisma.StringNullableFilter<"Group"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
@@ -206,6 +214,7 @@ export type GroupOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   emoji?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -221,6 +230,7 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.GroupWhereInput | Prisma.GroupWhereInput[]
   userId?: Prisma.UuidFilter<"Group"> | string
   label?: Prisma.StringFilter<"Group"> | string
+  description?: Prisma.StringNullableFilter<"Group"> | string | null
   color?: Prisma.StringNullableFilter<"Group"> | string | null
   emoji?: Prisma.StringNullableFilter<"Group"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
@@ -233,6 +243,7 @@ export type GroupOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   emoji?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -249,6 +260,7 @@ export type GroupScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"Group"> | string
   userId?: Prisma.UuidWithAggregatesFilter<"Group"> | string
   label?: Prisma.StringWithAggregatesFilter<"Group"> | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
   color?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
   emoji?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Group"> | Date | string
@@ -258,6 +270,7 @@ export type GroupScalarWhereWithAggregatesInput = {
 export type GroupCreateInput = {
   id?: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -270,6 +283,7 @@ export type GroupUncheckedCreateInput = {
   id?: string
   userId: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -280,6 +294,7 @@ export type GroupUncheckedCreateInput = {
 export type GroupUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -292,6 +307,7 @@ export type GroupUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -303,6 +319,7 @@ export type GroupCreateManyInput = {
   id?: string
   userId: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -312,6 +329,7 @@ export type GroupCreateManyInput = {
 export type GroupUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -322,6 +340,7 @@ export type GroupUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -342,6 +361,7 @@ export type GroupCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   color?: Prisma.SortOrder
   emoji?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -352,6 +372,7 @@ export type GroupMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   color?: Prisma.SortOrder
   emoji?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -362,6 +383,7 @@ export type GroupMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   color?: Prisma.SortOrder
   emoji?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -432,6 +454,7 @@ export type GroupUpdateOneRequiredWithoutPeopleNestedInput = {
 export type GroupCreateWithoutUserInput = {
   id?: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -442,6 +465,7 @@ export type GroupCreateWithoutUserInput = {
 export type GroupUncheckedCreateWithoutUserInput = {
   id?: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -482,6 +506,7 @@ export type GroupScalarWhereInput = {
   id?: Prisma.UuidFilter<"Group"> | string
   userId?: Prisma.UuidFilter<"Group"> | string
   label?: Prisma.StringFilter<"Group"> | string
+  description?: Prisma.StringNullableFilter<"Group"> | string | null
   color?: Prisma.StringNullableFilter<"Group"> | string | null
   emoji?: Prisma.StringNullableFilter<"Group"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
@@ -491,6 +516,7 @@ export type GroupScalarWhereInput = {
 export type GroupCreateWithoutPeopleInput = {
   id?: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -502,6 +528,7 @@ export type GroupUncheckedCreateWithoutPeopleInput = {
   id?: string
   userId: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -527,6 +554,7 @@ export type GroupUpdateToOneWithWhereWithoutPeopleInput = {
 export type GroupUpdateWithoutPeopleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -538,6 +566,7 @@ export type GroupUncheckedUpdateWithoutPeopleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -547,6 +576,7 @@ export type GroupUncheckedUpdateWithoutPeopleInput = {
 export type GroupCreateManyUserInput = {
   id?: string
   label: string
+  description?: string | null
   color?: string | null
   emoji?: string | null
   createdAt?: Date | string
@@ -556,6 +586,7 @@ export type GroupCreateManyUserInput = {
 export type GroupUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -566,6 +597,7 @@ export type GroupUpdateWithoutUserInput = {
 export type GroupUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -576,6 +608,7 @@ export type GroupUncheckedUpdateWithoutUserInput = {
 export type GroupUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emoji?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -617,6 +650,7 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   userId?: boolean
   label?: boolean
+  description?: boolean
   color?: boolean
   emoji?: boolean
   createdAt?: boolean
@@ -630,6 +664,7 @@ export type GroupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   userId?: boolean
   label?: boolean
+  description?: boolean
   color?: boolean
   emoji?: boolean
   createdAt?: boolean
@@ -641,6 +676,7 @@ export type GroupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   userId?: boolean
   label?: boolean
+  description?: boolean
   color?: boolean
   emoji?: boolean
   createdAt?: boolean
@@ -652,13 +688,14 @@ export type GroupSelectScalar = {
   id?: boolean
   userId?: boolean
   label?: boolean
+  description?: boolean
   color?: boolean
   emoji?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "label" | "color" | "emoji" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
+export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "label" | "description" | "color" | "emoji" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
 export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   people?: boolean | Prisma.Group$peopleArgs<ExtArgs>
@@ -681,6 +718,10 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: string
     userId: string
     label: string
+    /**
+     * One line about the group, shown under its name.
+     */
+    description: string | null
     color: string | null
     emoji: string | null
     createdAt: Date
@@ -1113,6 +1154,7 @@ export interface GroupFieldRefs {
   readonly id: Prisma.FieldRef<"Group", 'String'>
   readonly userId: Prisma.FieldRef<"Group", 'String'>
   readonly label: Prisma.FieldRef<"Group", 'String'>
+  readonly description: Prisma.FieldRef<"Group", 'String'>
   readonly color: Prisma.FieldRef<"Group", 'String'>
   readonly emoji: Prisma.FieldRef<"Group", 'String'>
   readonly createdAt: Prisma.FieldRef<"Group", 'DateTime'>

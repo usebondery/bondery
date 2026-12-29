@@ -66,6 +66,8 @@
     "SuccessDescription": "Groupe supprimé",
     "Title": "Supprimer le groupe ?"
   },
+  "DescriptionLabel": "Description",
+  "DescriptionPlaceholder": "Ex. : Année d'échange à Lisbonne",
   "Duplicate": "Dupliquer",
   "DuplicateGroup": {
     "CouldNotDuplicate": "Impossible de dupliquer {name}",

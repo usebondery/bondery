@@ -188,6 +188,7 @@ function createSchemaV2(db: SQLiteDatabase): void {
       id TEXT PRIMARY KEY NOT NULL,
       user_id TEXT NOT NULL,
       label TEXT NOT NULL,
+      description TEXT,
       emoji TEXT,
       color TEXT,
       created_at TEXT,
@@ -267,8 +268,8 @@ function createSchemaV2(db: SQLiteDatabase): void {
   );
 }
 
-function peopleColumnNames(db: SQLiteDatabase): Set<string> {
-  const rows = db.getAllSync<{ name: string }>("PRAGMA table_info(people)");
+function columnNames(db: SQLiteDatabase, table: "groups" | "people"): Set<string> {
+  const rows = db.getAllSync<{ name: string }>(`PRAGMA table_info(${table})`);
   return new Set(rows.map((row) => row.name));
 }
 
@@ -278,12 +279,19 @@ function ensurePeopleAvatarClockColumns(db: SQLiteDatabase): void {
     return;
   }
 
-  const columns = peopleColumnNames(db);
+  const columns = columnNames(db, "people");
   if (!columns.has("avatar_updated_at")) {
     db.execSync("ALTER TABLE people ADD COLUMN avatar_updated_at TEXT");
   }
   if (!columns.has("avatar_local_updated_at")) {
     db.execSync("ALTER TABLE people ADD COLUMN avatar_local_updated_at TEXT");
+  }
+}
+
+/** Additive column. Do not bump SQLITE_SCHEMA_VERSION. */
+function ensureGroupDescriptionColumn(db: SQLiteDatabase): void {
+  if (tableExists(db, "groups") && !columnNames(db, "groups").has("description")) {
+    db.execSync("ALTER TABLE groups ADD COLUMN description TEXT");
   }
 }
 
@@ -302,6 +310,7 @@ export function runSyncMigrations(db: SQLiteDatabase): void {
     }
     createSchemaV2(db);
     ensurePeopleAvatarClockColumns(db);
+    ensureGroupDescriptionColumn(db);
   });
 }
 
