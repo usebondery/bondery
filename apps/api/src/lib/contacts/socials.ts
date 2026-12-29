@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@bondery/db";
 import type { SocialPlatform } from "@bondery/schemas";
 import type { ContactWithId } from "../data/select-fragments.js";
+import type { SyncedWrite } from "../sync/synced-write.js";
 
 const SOCIAL_PLATFORMS: SocialPlatform[] = [
   "linkedin",
@@ -85,53 +86,45 @@ export async function attachContactSocials<T extends ContactWithId>(
 
 /** Upserts or deletes a socials handle for a specific person and platform. */
 export async function upsertContactSocials(
-  db: PrismaClient,
+  sw: SyncedWrite,
   input: {
     connectedAt?: string | null;
     handle: string | null | undefined;
     personId: string;
     platform: SocialPlatform;
-    userId: string;
   },
 ): Promise<void> {
-  const { connectedAt, handle, personId, platform, userId } = input;
+  const { connectedAt, handle, personId, platform } = input;
   const normalizedHandle = typeof handle === "string" ? handle.trim() : "";
+  const where = { personId, platform, userId: sw.userId };
 
   if (normalizedHandle.length === 0) {
-    // biome-ignore lint/plugin: Called from updateContact, extension upsert and merge, which write the sync log for the contact.
-    await db.peopleSocial.deleteMany({
-      where: { personId, platform, userId },
-    });
+    const removed = await sw.db.peopleSocial.findMany({ select: { id: true }, where });
+    await sw.db.peopleSocial.deleteMany({ where });
+    sw.remove(
+      "people_socials",
+      removed.map((row) => row.id),
+    );
     return;
   }
 
-  const existing = await db.peopleSocial.findFirst({
-    select: { id: true },
-    where: { personId, platform, userId },
-  });
+  const data = {
+    connectedAt: connectedAt ? new Date(connectedAt) : null,
+    handle: normalizedHandle,
+  };
+  const existing = await sw.db.peopleSocial.findFirst({ select: { id: true }, where });
 
   if (existing) {
-    // biome-ignore lint/plugin: Called from updateContact, extension upsert and merge, which write the sync log for the contact.
-    await db.peopleSocial.update({
-      data: {
-        connectedAt: connectedAt ? new Date(connectedAt) : null,
-        handle: normalizedHandle,
-      },
-      where: { id: existing.id },
-    });
+    await sw.db.peopleSocial.update({ data, where: { id: existing.id } });
+    sw.touch("people_socials", [existing.id]);
     return;
   }
 
-  // biome-ignore lint/plugin: Called from updateContact, extension upsert and merge, which write the sync log for the contact.
-  await db.peopleSocial.create({
-    data: {
-      connectedAt: connectedAt ? new Date(connectedAt) : null,
-      handle: normalizedHandle,
-      personId,
-      platform,
-      userId,
-    },
+  const created = await sw.db.peopleSocial.create({
+    data: { ...data, ...where },
+    select: { id: true },
   });
+  sw.touch("people_socials", [created.id]);
 }
 
 /** Finds person id by user and one social platform/handle pair. */

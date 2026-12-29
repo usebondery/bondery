@@ -18,30 +18,46 @@ import { setPersonLocationWithDb } from "../../lib/data/contact-rpc.js";
 import { cachedGeocodeLinkedInLocation } from "../../lib/integrations/mapy.js";
 import { loadDefaultPhoneCountryForUser } from "../../lib/me/default-phone-country.js";
 import { sanitizeNotesHtml } from "../../lib/notes/sanitize-notes-html.js";
-import { badRequest, internal } from "../../lib/platform/errors/http-errors.js";
-import { listContactChildIds } from "../../lib/sync/build-changes.js";
+import { badRequest } from "../../lib/platform/errors/http-errors.js";
+import type { SyncedWrite } from "../../lib/sync/synced-write.js";
 import { type DomainContext, DomainError } from "../_shared/context.js";
 import { domainDb } from "../_shared/domain-db.js";
 
-export type AppliedContactPatch = {
-  priorAddressIds: string[] | null;
-  priorEmailIds: string[] | null;
-  priorPhoneIds: string[] | null;
-  socialsUpdated: boolean;
+type SocialUpdate = Omit<Parameters<typeof upsertContactSocials>[1], "personId">;
+
+/** A validated contact patch: everything `writeContactPatch` needs, with no outside work left. */
+type PreparedContactPatch = {
+  addresses?: ContactAddressEntry[];
+  /** Client coordinates, or the geocoded location. */
+  coordinates?: { latitude: number | null; longitude: number | null };
+  emails?: EmailEntry[];
+  gisPointEwkt?: string | null;
+  phones?: PhoneEntry[];
+  socials: SocialUpdate[];
+  updates: Prisma.PeopleUncheckedUpdateManyInput;
 };
 
-/** Applies people-row, geo, channel, and social writes. Caller emits sync. */
-export async function applyContactPatch(
+const EWKT_NUMBER = "[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?";
+/** The only geography text the point column can hold. */
+const EWKT_POINT_PATTERN = new RegExp(
+  `^\\s*(?:SRID=4326;)?\\s*POINT\\s*\\(\\s*${EWKT_NUMBER}\\s+${EWKT_NUMBER}\\s*\\)\\s*$`,
+  "iu",
+);
+
+function isValidPosition(latitude: number, longitude: number): boolean {
+  return Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180;
+}
+
+/**
+ * Validates, parses and geocodes a patch. It writes no contact table, and every 400 comes from
+ * here, so a caller can run it before it opens a transaction.
+ */
+export async function prepareContactPatch(
   ctx: DomainContext,
-  personId: string,
   body: ContactWritableFields,
-): Promise<AppliedContactPatch> {
+): Promise<PreparedContactPatch> {
   const { user, log } = ctx;
   const db = domainDb(ctx);
-
-  let priorPhoneIds: string[] | null = null;
-  let priorEmailIds: string[] | null = null;
-  let priorAddressIds: string[] | null = null;
 
   const updates: Prisma.PeopleUncheckedUpdateManyInput = {};
   let gisPointEwkt: string | null | undefined;
@@ -99,7 +115,7 @@ export async function applyContactPatch(
     } catch (error) {
       log?.warn(
         { err: error },
-        "[applyContactPatch] Geocode failed, continuing without coordinates",
+        "[prepareContactPatch] Geocode failed, continuing without coordinates",
       );
     }
   }
@@ -115,14 +131,13 @@ export async function applyContactPatch(
   const hasLatitudeField = Object.hasOwn(body, "latitude");
   const hasLongitudeField = Object.hasOwn(body, "longitude");
 
-  let nextLatitude: number | null | undefined;
-  let nextLongitude: number | null | undefined;
+  let coordinates: PreparedContactPatch["coordinates"];
 
   if (hasLatitudeField || hasLongitudeField) {
-    nextLatitude = body.latitude ?? null;
-    nextLongitude = body.longitude ?? null;
+    const latitude = body.latitude ?? null;
+    const longitude = body.longitude ?? null;
 
-    if ((nextLatitude === null) !== (nextLongitude === null)) {
+    if ((latitude === null) !== (longitude === null)) {
       throw new DomainError(
         "Both latitude and longitude must be provided together",
         400,
@@ -131,19 +146,29 @@ export async function applyContactPatch(
     }
 
     if (
-      nextLatitude !== null &&
-      nextLongitude !== null &&
-      (!Number.isFinite(nextLatitude) || !Number.isFinite(nextLongitude))
+      latitude !== null &&
+      longitude !== null &&
+      (!Number.isFinite(latitude) || !Number.isFinite(longitude))
     ) {
       throw new DomainError("Invalid latitude/longitude values", 400, "contact_location_invalid");
     }
+    coordinates = { latitude, longitude };
+  } else if (geocodedLocation) {
+    if (isValidPosition(geocodedLocation.lat, geocodedLocation.lon)) {
+      coordinates = { latitude: geocodedLocation.lat, longitude: geocodedLocation.lon };
+    } else {
+      log?.warn("[prepareContactPatch] Geocoder returned invalid coordinates");
+    }
+  }
+
+  if (gisPointEwkt && !EWKT_POINT_PATTERN.test(gisPointEwkt)) {
+    throw new DomainError("Invalid latitude/longitude values", 400, "contact_location_invalid");
   }
 
   const defaultPhoneCountry = await loadDefaultPhoneCountryForUser(db, user.id);
 
   let nextPhones: PhoneEntry[] | undefined;
   if (body.phones !== undefined) {
-    priorPhoneIds = await listContactChildIds(user.id, personId, "people_phones", db);
     try {
       nextPhones = parsePhoneEntries(body.phones, defaultPhoneCountry);
     } catch (parseError) {
@@ -154,7 +179,6 @@ export async function applyContactPatch(
 
   let nextEmails: EmailEntry[] | undefined;
   if (body.emails !== undefined) {
-    priorEmailIds = await listContactChildIds(user.id, personId, "people_emails", db);
     try {
       nextEmails = parseEmailEntries(body.emails);
     } catch (parseError) {
@@ -165,7 +189,6 @@ export async function applyContactPatch(
 
   let nextAddresses: ContactAddressEntry[] | undefined;
   if (body.addresses !== undefined) {
-    priorAddressIds = await listContactChildIds(user.id, personId, "people_addresses", db);
     try {
       nextAddresses = parseAddressEntries(body.addresses);
     } catch (parseError) {
@@ -175,19 +198,16 @@ export async function applyContactPatch(
     }
   }
 
-  const socialsUpdates: Array<{
-    platform: Parameters<typeof upsertContactSocials>[1]["platform"];
-    handle: string | null | undefined;
-  }> = [];
+  const socials: SocialUpdate[] = [];
 
   if (body.linkedin !== undefined) {
-    socialsUpdates.push({ handle: body.linkedin, platform: "linkedin" });
+    socials.push({ handle: body.linkedin, platform: "linkedin" });
   }
   if (body.instagram !== undefined) {
-    socialsUpdates.push({ handle: body.instagram, platform: "instagram" });
+    socials.push({ handle: body.instagram, platform: "instagram" });
   }
   if (body.whatsapp !== undefined) {
-    socialsUpdates.push({
+    socials.push({
       handle: body.whatsapp
         ? normalizePhoneSocialStorage(body.whatsapp, { defaultCountry: defaultPhoneCountry })
         : body.whatsapp,
@@ -195,13 +215,13 @@ export async function applyContactPatch(
     });
   }
   if (body.facebook !== undefined) {
-    socialsUpdates.push({ handle: body.facebook, platform: "facebook" });
+    socials.push({ handle: body.facebook, platform: "facebook" });
   }
   if (body.website !== undefined) {
-    socialsUpdates.push({ handle: body.website, platform: "website" });
+    socials.push({ handle: body.website, platform: "website" });
   }
   if (body.signal !== undefined) {
-    socialsUpdates.push({
+    socials.push({
       handle: body.signal
         ? normalizePhoneSocialStorage(body.signal, { defaultCountry: defaultPhoneCountry })
         : body.signal,
@@ -209,97 +229,78 @@ export async function applyContactPatch(
     });
   }
 
-  updates.updatedAt = new Date();
+  return {
+    addresses: nextAddresses,
+    coordinates,
+    emails: nextEmails,
+    gisPointEwkt,
+    phones: nextPhones,
+    socials,
+    updates,
+  };
+}
 
-  // biome-ignore lint/plugin: applyContactPatch runs inside updateContact, which writes the sync log with persistSyncChanges.
-  const updated = await db.people.updateMany({
-    data: updates,
-    where: { id: personId, userId: user.id },
+/**
+ * Writes a prepared patch on the transaction of `sw`, one statement after another, and records
+ * every created, changed and deleted row for the sync log.
+ */
+export async function writeContactPatch(
+  sw: SyncedWrite,
+  personId: string,
+  prepared: PreparedContactPatch,
+): Promise<void> {
+  const { addresses, coordinates, emails, gisPointEwkt, phones, socials, updates } = prepared;
+
+  if (gisPointEwkt !== undefined) {
+    if (gisPointEwkt) {
+      await sw.db.$executeRaw`
+        UPDATE people
+        SET "gisPoint" = ST_GeogFromText(${gisPointEwkt})
+        WHERE id = ${personId}::uuid AND user_id = ${sw.userId}::uuid
+      `;
+    } else {
+      await sw.db.$executeRaw`
+        UPDATE people
+        SET "gisPoint" = NULL
+        WHERE id = ${personId}::uuid AND user_id = ${sw.userId}::uuid
+      `;
+    }
+  }
+
+  if (coordinates) {
+    await setPersonLocationWithDb(
+      sw.db,
+      sw.userId,
+      personId,
+      coordinates.latitude,
+      coordinates.longitude,
+    );
+  }
+
+  // After the raw statements, so `updated_at` is the time of this write and not the start of the
+  // transaction: the conflict check of the next edit compares it.
+  const updated = await sw.db.people.updateMany({
+    data: { ...updates, updatedAt: new Date() },
+    where: { id: personId, userId: sw.userId },
   });
 
   if (updated.count === 0) {
     throw new DomainError("Contact not found", 404, "contact_not_found");
   }
+  sw.touch("people", [personId]);
 
-  try {
-    if (gisPointEwkt !== undefined) {
-      if (gisPointEwkt) {
-        await db.$executeRaw`
-          UPDATE people
-          SET "gisPoint" = ST_GeogFromText(${gisPointEwkt}),
-              updated_at = NOW()
-          WHERE id = ${personId}::uuid AND user_id = ${user.id}::uuid
-        `;
-      } else {
-        await db.$executeRaw`
-          UPDATE people
-          SET "gisPoint" = NULL,
-              updated_at = NOW()
-          WHERE id = ${personId}::uuid AND user_id = ${user.id}::uuid
-        `;
-      }
-    }
-
-    if (hasLatitudeField || hasLongitudeField) {
-      await setPersonLocationWithDb(
-        db,
-        user.id,
-        personId,
-        nextLatitude ?? null,
-        nextLongitude ?? null,
-      );
-    } else if (geocodedLocation) {
-      try {
-        await setPersonLocationWithDb(
-          db,
-          user.id,
-          personId,
-          geocodedLocation.lat,
-          geocodedLocation.lon,
-        );
-      } catch (geoError) {
-        log?.warn({ err: geoError }, "[applyContactPatch] Failed to set geocoded coordinates");
-      }
-    }
-
-    const parallelOps: Promise<void>[] = [];
-
-    if (nextPhones !== undefined) {
-      parallelOps.push(replaceContactPhones(db, user.id, personId, nextPhones));
-    }
-    if (nextEmails !== undefined) {
-      parallelOps.push(replaceContactEmails(db, user.id, personId, nextEmails));
-    }
-    if (nextAddresses !== undefined) {
-      parallelOps.push(replaceContactAddresses(db, user.id, personId, nextAddresses));
-    }
-    if (socialsUpdates.length > 0) {
-      parallelOps.push(
-        Promise.all(
-          socialsUpdates.map((entry) =>
-            upsertContactSocials(db, {
-              handle: entry.handle,
-              personId,
-              platform: entry.platform,
-              userId: user.id,
-            }),
-          ),
-        ).then(() => undefined),
-      );
-    }
-
-    if (parallelOps.length > 0) {
-      await Promise.all(parallelOps);
-    }
-  } catch (channelError) {
-    const message = channelError instanceof Error ? channelError.message : "Unknown channel error";
-    throw internal("contact_failed", message);
+  if (phones !== undefined) {
+    await replaceContactPhones(sw, personId, phones);
   }
-
-  return {
-    priorAddressIds,
-    priorEmailIds,
-    priorPhoneIds,
-    socialsUpdated: socialsUpdates.length > 0,
-  };
+  if (emails !== undefined) {
+    await replaceContactEmails(sw, personId, emails);
+  }
+  if (addresses !== undefined) {
+    await replaceContactAddresses(sw, personId, addresses);
+  }
+  for (const social of socials) {
+    await upsertContactSocials(sw, { ...social, personId });
+  }
 }
+
+export type { PreparedContactPatch };
