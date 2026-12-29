@@ -35,7 +35,11 @@ metadata:
 - Expo mobile shareable query params are snake_case (`group_id` on `/contacts`) — see `references/url-query-params.md`
 - Webapp product deep links use `next_action=intended_action` (snake_case names and values) — not one-off flags — see [references/url-query-params.md](references/url-query-params.md)
 - Create returns `201` + full resource object — see `references/api-mutations.md`
-- One command is one database transaction. Use `withSyncedWrite` for a synced table and `runInTransaction` for other multi-statement writes. See [references/atomic-writes.md](references/atomic-writes.md).
+- API writes are atomic (ACID): one command saves completely or not at all. See [references/atomic-writes.md](references/atomic-writes.md).
+  - Any write to a table that phones sync, even one statement: `withSyncedWrite`
+  - Two or more statements on other tables: `runInTransaction`
+  - One statement on another table: a plain Prisma call, no wrapper
+  - A command that calls two writing functions puts both in one transaction. Two transactions in a row are not atomic, and lint cannot see that
 - Fastify routes use Zod + `fastify-zod-openapi` — not TypeBox
 - Registration order is published doc order — see `references/api-route-ordering.md`
 - MCP tool names are `{create|get|update|delete|search}_{resource}` — never `list_*` or `log_*` — see `references/mcp-tools.md`

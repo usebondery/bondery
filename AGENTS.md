@@ -19,16 +19,6 @@ Fix the root cause. Do not ship a stopgap and mention it in the report. Reproduc
 
 `scripts/check/check-no-workarounds.mjs` enforces this: pre-commit, commit-msg and CI reject "workaround", "hack", "kludge", "band-aid", "for now" and "temporary fix" in added code and commit messages. If a stopgap is truly unavoidable, open an issue and mark the line `allow-workaround(#<issue>)`. The issue owns removing it.
 
-## API writes are atomic (ACID)
-
-One API command saves completely or not at all. Pick the tool by what the command writes:
-
-- A table that phones sync (contacts, tags, groups and their child tables), even one statement: `withSyncedWrite`.
-- Two or more statements on other tables: `runInTransaction`.
-- One statement on another table: a plain Prisma call. It is already atomic.
-
-Two transactions one after another are not atomic, and lint cannot see that. When a command calls two functions that write, put both in one transaction. Uploads, email and Stripe calls stay outside it. Read `.agents/skills/bondery-api/references/atomic-writes.md` before you add or change a write.
-
 ## The loop: write, check, fix, report
 
 After every change, run `pnpm run check:changed` before you report. It runs only the checks your diff can break (Biome, stopgap wording, types for affected packages, docs, i18n, OpenAPI, API errors, env) in parallel, in well under a minute when cached. Biome applies safe fixes on the changed files (`--write`); it does not run `biome check --write .`. Fix failures at the cause, re-run, and report only when it passes. Claude Code and Cursor Stop hooks enforce this. CI runs the full `pnpm run check`.
