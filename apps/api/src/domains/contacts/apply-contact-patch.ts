@@ -124,6 +124,9 @@ export async function prepareContactPatch(
     updates.lastInteraction = body.lastInteraction ? new Date(body.lastInteraction) : null;
     updates.lastInteractionActivityId = null;
   }
+  if (typeof body.keepFrequencyDays === "number" && !Number.isInteger(body.keepFrequencyDays)) {
+    throw badRequest("keepFrequencyDays must be a whole number", "contact_invalid");
+  }
   if (body.keepFrequencyDays !== undefined) {
     updates.keepFrequencyDays = body.keepFrequencyDays;
   }

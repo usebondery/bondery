@@ -63,6 +63,6 @@ export async function updateGroup(
     if (error instanceof DomainError) {
       throw error;
     }
-    throw internal("group_failed", error instanceof Error ? error.message : "group_failed");
+    throw internal("group_failed", error);
   }
 }

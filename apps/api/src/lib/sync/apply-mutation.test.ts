@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { DomainError } from "../../domains/_shared/context.js";
-import { resultFromCaughtSyncMutation, unknownMutationRejectedResult } from "./apply-mutation.js";
+import { resultFromCaughtSyncMutation } from "./apply-mutation.js";
 
 describe("resultFromCaughtSyncMutation", () => {
   it("includes DomainError.code on a rejected result", () => {
@@ -20,19 +20,20 @@ describe("resultFromCaughtSyncMutation", () => {
     assert.equal(mapped.result.error, "Contact not found");
   });
 
+  it("returns null for a server fault, so the phone keeps the change", () => {
+    assert.equal(
+      resultFromCaughtSyncMutation(
+        "11111111-1111-4111-8111-111111111111",
+        new DomainError("Internal Server Error", 500, "contact_failed"),
+      ),
+      null,
+    );
+  });
+
   it("returns null for unexpected errors so the caller rethrows", () => {
     assert.equal(
       resultFromCaughtSyncMutation("11111111-1111-4111-8111-111111111111", new Error("boom")),
       null,
     );
-  });
-});
-
-describe("unknownMutationRejectedResult", () => {
-  it("maps unknown mutation types to bad_request", () => {
-    const result = unknownMutationRejectedResult("11111111-1111-4111-8111-111111111111");
-
-    assert.equal(result.status, "rejected");
-    assert.equal(result.code, "bad_request");
   });
 });

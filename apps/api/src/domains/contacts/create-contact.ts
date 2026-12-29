@@ -88,6 +88,18 @@ export async function writeCreateContact(
   return { contact, personId, txid: await captureCurrentSyncTxid(sw.db) };
 }
 
+/** The error of a failed create, after its rollback. `id` is the one the client chose. */
+export function toCreateContactError(error: unknown, id: string | undefined): DomainError {
+  if (error instanceof DomainError) {
+    return error;
+  }
+  // The person id is the only unique value of a create that the client chooses.
+  if (id && isUniqueViolation(error)) {
+    return conflict("Contact already exists", "conflict", error);
+  }
+  return internal("contact_failed", error);
+}
+
 export async function createContact(
   ctx: DomainContext,
   input: CreateContactDomainInput,
@@ -97,14 +109,7 @@ export async function createContact(
   const { serverSequence, value } = await withSyncedWriteResult(ctx, (sw) =>
     writeCreateContact(sw, prepared),
   ).catch((error: unknown) => {
-    if (error instanceof DomainError) {
-      throw error;
-    }
-    // The person id is the only unique value of a create that the client chooses.
-    if (input.id && isUniqueViolation(error)) {
-      throw conflict("Contact already exists", "conflict", error);
-    }
-    throw internal("contact_failed", error);
+    throw toCreateContactError(error, input.id);
   });
 
   return {

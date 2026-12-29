@@ -5,14 +5,9 @@ import type { FastifyZodOpenApiSchema } from "fastify-zod-openapi";
 import { getAuth } from "../../lib/platform/auth/strategies.js";
 import type { AppRoutePlugin } from "../../lib/platform/fastify-types.js";
 import { withOkResponse } from "../../lib/platform/openapi/responses.js";
-import { applySyncMutation } from "../../lib/sync/apply-mutation.js";
-import {
-  findSyncReceipt,
-  getLastServerSequence,
-  hashSyncMutationPayload,
-  storeSyncReceipt,
-} from "../../lib/sync/idempotency.js";
+import { getLastServerSequence } from "../../lib/sync/idempotency.js";
 import { validateSyncProtocolHeaders } from "../../lib/sync/protocol.js";
+import { pushSyncMutation } from "../../lib/sync/push-mutation.js";
 
 export const syncPushRoutes: AppRoutePlugin = async (fastify): Promise<void> => {
   fastify.addHook("onRoute", (routeOptions) => {
@@ -49,45 +44,9 @@ export const syncPushRoutes: AppRoutePlugin = async (fastify): Promise<void> => 
 
       const results: SyncPushResult[] = [];
 
+      // One after another: a later change can depend on an earlier one.
       for (const mutation of sortedMutations) {
-        const payloadHash = hashSyncMutationPayload(mutation);
-        const existing = await findSyncReceipt(prisma, user.id, mutation.id);
-
-        if (existing) {
-          if (existing.payload_hash !== payloadHash) {
-            results.push({
-              code: "bad_request",
-              error: "Idempotency payload mismatch",
-              id: mutation.id,
-              status: "rejected",
-            });
-            continue;
-          }
-
-          const stored = existing.result as SyncPushResult;
-          results.push({
-            ...stored,
-            id: mutation.id,
-            serverSequence: existing.server_sequence,
-            status: "duplicate",
-          });
-          continue;
-        }
-
-        const { result } = await applySyncMutation(ctx, mutation);
-
-        if (result.status === "applied") {
-          await storeSyncReceipt(prisma, {
-            mutationId: mutation.id,
-            mutationType: mutation.type,
-            payloadHash,
-            result,
-            serverSequence: result.serverSequence,
-            userId: user.id,
-          });
-        }
-
-        results.push(result);
+        results.push(await pushSyncMutation(ctx, mutation));
       }
 
       const nextServerSequence = await getLastServerSequence(prisma, user.id);
