@@ -1,28 +1,190 @@
 ---
 title: Backups
-description: Back up Postgres and the SeaweedFS buckets, then restore each one. Keep daily dumps off-box, and rehearse a restore at least once per quarter.
+description: Back up your own Bondery server with one script. Save people, photos, and settings every night, copy them to another machine, and restore them.
 icon: Archive
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ---
 
-Two stores hold data that you cannot recreate. Postgres holds the records, and SeaweedFS holds the images. Back up both.
+A complete backup has three parts:
 
-| Data | How |
-|------|-----|
-| Postgres | `docker compose exec -T db pg_dump -U postgres bondery > backup-$(date +%F).sql` |
-| SeaweedFS buckets | Snapshot `avatars` and `linkedin-logos` via S3 tools against `BONDERY_PRIVATE_S3_ENDPOINT`. It uses HTTPS with the private storage CA: give the tool the CA from the `storage-tls-client` volume (for example `--ca-bundle` in the AWS CLI) |
+| Part | What it holds |
+|------|---------------|
+| Database | People, notes, interactions, groups, tags, and accounts |
+| Photos | Contact photos and other stored files |
+| `.env` | Your settings and secrets. With other secrets, sign-in stops working |
 
-## Restore checklist
+The script on this page saves all three. Run the commands on the server that runs Bondery. On Windows, run them in WSL.
 
-1. Stop `api` and `webapp`.
-2. Restore the dump into `db` (`psql` via `docker compose exec -T db`).
-3. Restore the storage objects from the same time as the dump, before you start the API. A nightly job deletes stored photos that no contact in the database uses.
-4. Start apps; verify `/health/ready` on api and webapp, and `/api/health/ready` on webapp.
+## Make a backup
 
-Schedule daily dumps off-box. Rehearse a restore at least once per quarter.
+<Steps>
+<Step>
+
+### Create the script
+
+Save this file as `bondery-backup.sh` in your home folder, outside the Bondery folder. Change the `cd` line to your own path.
+
+```bash
+#!/bin/sh
+set -eu
+umask 077
+
+# The folder that contains docker-compose.yml
+cd /path/to/bondery/deploy/bondery
+
+backup="$HOME/bondery-backups/$(date +%Y-%m-%d-%H%M)"
+storage="seaweedfs-s3 seaweedfs-filer seaweedfs-volume seaweedfs-master"
+mkdir -p "$backup"
+
+# Settings, and the version that made this backup
+cp .env "$backup/bondery.env"
+docker compose config --images > "$backup/versions.txt"
+
+# Database
+docker compose exec -T db pg_dump -U postgres -Fc -f /tmp/bondery.dump bondery
+docker compose cp db:/tmp/bondery.dump "$backup/bondery.dump"
+
+# Photos: storage stops for the copy, then starts again, also after an error
+trap 'docker compose start $storage' EXIT
+docker compose stop $storage
+for service in seaweedfs-master seaweedfs-volume seaweedfs-filer; do
+  docker compose cp "$service:/data" "$backup/$service"
+done
+```
+
+**Dokploy:** use this in place of the `cd` line. Your app name is in the Dokploy app, for example `bondery-stack-a1b2c3`.
+
+```bash
+export COMPOSE_PROJECT_NAME=your-app-name
+cd "/etc/dokploy/compose/$COMPOSE_PROJECT_NAME/code/deploy/bondery"
+```
+
+</Step>
+<Step>
+
+### Run it
+
+```bash
+sh ~/bondery-backup.sh
+```
+
+Bondery stays online. Photos and uploads are unavailable for about a minute, or longer if you store many photos.
+
+</Step>
+<Step>
+
+### Check the files
+
+```bash
+ls ~/bondery-backups/*
+```
+
+The new folder must contain `bondery.dump`, `bondery.env`, `versions.txt`, and three `seaweedfs-` folders.
+
+</Step>
+</Steps>
+
+## Run it every night
+
+Open your scheduled jobs with `crontab -e` and add this line. It runs the script at 03:00.
+
+```text
+0 3 * * * sh $HOME/bondery-backup.sh > $HOME/bondery-backup.log 2>&1
+```
+
+Each backup is a full copy, so old backups fill the disk. To keep 14 days, add this line at the end of the script:
+
+```bash
+find "$HOME/bondery-backups" -mindepth 1 -maxdepth 1 -mtime +14 -exec rm -rf {} +
+```
+
+## Keep a copy on another machine
+
+If the server fails, a backup on that server is lost too. Copy the backups from another machine, for example with `rsync`:
+
+```bash
+rsync -a you@your-server:bondery-backups/ ./bondery-backups/
+```
+
+Each backup contains your secrets and your contacts. Keep it on an encrypted disk.
+
+## Restore a backup
+
+A restore replaces everything in Bondery with the content of the backup. If the current data still has value, make a backup of it first.
+
+<Steps>
+<Step>
+
+### Prepare the server
+
+Use the Bondery version that made the backup, or a newer one. `versions.txt` shows the version after `usebondery/api:`.
+
+On a new server, do the [Installation](./installation.mdx) first, with two differences:
+
+- Copy `bondery.env` from the backup to `.env`. Do not create new secrets.
+- Start the stack once, so that the empty database and storage exist.
+
+</Step>
+<Step>
+
+### Choose the backup and stop Bondery
+
+Go to the folder that contains `docker-compose.yml`. Run all restore commands in the same terminal. In Dokploy, run the two Dokploy lines from [the script](#make-a-backup) first.
+
+```bash
+backup=~/bondery-backups/2026-12-29-0300
+docker compose stop webapp api seaweedfs-s3 seaweedfs-filer seaweedfs-volume seaweedfs-master
+```
+
+</Step>
+<Step>
+
+### Restore the database
+
+```bash
+docker compose cp "$backup/bondery.dump" db:/tmp/bondery.dump
+docker compose exec -T db dropdb -U postgres --force bondery
+docker compose exec -T db createdb -U postgres -T template0 bondery
+docker compose exec -T db pg_restore -U postgres -d bondery --exit-on-error /tmp/bondery.dump
+```
+
+</Step>
+<Step>
+
+### Restore the photos
+
+Use the same backup as for the database. Bondery deletes stored photos that no person in the database uses.
+
+```bash
+for service in seaweedfs-master seaweedfs-volume seaweedfs-filer; do
+  docker compose run --rm -T --no-deps --entrypoint sh "$service" -c 'rm -rf /data/* && chown root:root /data'
+  docker compose cp "$backup/$service/." "$service:/data"
+done
+```
+
+</Step>
+<Step>
+
+### Start Bondery and check it
+
+```bash
+docker compose up -d --force-recreate
+docker compose ps
+```
+
+After about a minute, `api` and `webapp` must show `healthy`. Then sign in and open a person with a photo.
+
+</Step>
+</Steps>
+
+Do a restore on a spare machine once, before you need it. A backup is proven only after a restore works.
+
+## If you use an external Postgres
+
+Use the backup and restore tools of your database provider. In the script, remove the two database commands. In the restore, skip the database step. Restore the database and the photos from the same time.
 
 ## Related
 
 * [Updates](./update.mdx)
-* [Configuration](./configuration.mdx)
-* [deploy/bondery/README.md](../../deploy/bondery/README.md) — compose reference
+* [Installation](./installation.mdx)
+* [Secrets management](./secrets.mdx)
