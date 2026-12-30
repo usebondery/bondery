@@ -3508,7 +3508,12 @@ export type WebsiteDocsCatalog = {
   };
   NotFound: {
     Description: string;
-    Introduction: string;
+    GettingStarted: string;
+    Greeting: string;
+    HowToGuides: string;
+    LinksAria: string;
+    Read: string;
+    SelfHosting: string;
     Title: string;
   };
   Og: {
@@ -3864,7 +3869,12 @@ export type WebsiteLegalCatalog = {
 
 export type WebsiteNotFoundCatalog = {
   BackToHome: string;
+  ContactUs: string;
   Description: string;
+  Greeting: string;
+  Heading: string;
+  Read: string;
+  Text: string;
   Title: string;
 };
 

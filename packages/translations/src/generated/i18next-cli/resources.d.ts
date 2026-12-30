@@ -3403,9 +3403,14 @@ export default interface Resources {
       "Previous": "Previous"
     },
     "NotFound": {
-      "Description": "The link may be old. Search the docs, or start from the introduction.",
-      "Introduction": "Introduction",
-      "Title": "This page is not here"
+      "Description": "The link may be old. Search the docs, or start here.",
+      "GettingStarted": "Getting started",
+      "Greeting": "Hi! You there?",
+      "HowToGuides": "How-to guides",
+      "LinksAria": "Good places to start",
+      "Read": "Read",
+      "SelfHosting": "Self-hosting",
+      "Title": "This page left us on read"
     },
     "Og": {
       "ApiErrorTitle": "{code} — API error",
@@ -3756,7 +3761,12 @@ export default interface Resources {
   },
   "platform/website/WebsiteNotFound": {
     "BackToHome": "Back to Home",
+    "ContactUs": "Contact us",
     "Description": "The page you are looking for does not exist.",
+    "Greeting": "Hi! You there?",
+    "Heading": "This page left us on read",
+    "Read": "Read",
+    "Text": "We said hi. No reply. The address may have a typo, or the page has moved.",
     "Title": "Page Not Found"
   },
   "validation": {

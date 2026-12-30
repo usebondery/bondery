@@ -96,9 +96,14 @@
     "Previous": "Previous"
   },
   "NotFound": {
-    "Description": "The link may be old. Search the docs, or start from the introduction.",
-    "Introduction": "Introduction",
-    "Title": "This page is not here"
+    "Description": "The link may be old. Search the docs, or start here.",
+    "GettingStarted": "Getting started",
+    "Greeting": "Hi! You there?",
+    "HowToGuides": "How-to guides",
+    "LinksAria": "Good places to start",
+    "Read": "Read",
+    "SelfHosting": "Self-hosting",
+    "Title": "This page left us on read"
   },
   "Og": {
     "ApiErrorTitle": "{code} — API error",

@@ -1,5 +1,10 @@
 {
   "BackToHome": "Tillbaka till startsidan",
+  "ContactUs": "Kontakta oss",
   "Description": "Sidan du söker finns inte.",
+  "Greeting": "Hej! Är det någon där?",
+  "Heading": "Sidan har läst men svarar inte",
+  "Read": "Läst",
+  "Text": "Vi sa hej. Inget svar. Det kan vara ett stavfel i adressen, eller så har sidan flyttat.",
   "Title": "Sidan hittades inte"
 }

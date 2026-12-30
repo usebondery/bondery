@@ -1,5 +1,10 @@
 {
   "BackToHome": "Back to Home",
+  "ContactUs": "Contact us",
   "Description": "The page you are looking for does not exist.",
+  "Greeting": "Hi! You there?",
+  "Heading": "This page left us on read",
+  "Read": "Read",
+  "Text": "We said hi. No reply. The address may have a typo, or the page has moved.",
   "Title": "Page Not Found"
 }

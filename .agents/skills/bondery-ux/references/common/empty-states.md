@@ -86,3 +86,13 @@ An address that leads to nothing keeps its URL and the app menu. Do not redirect
 - Apologetic copy ("Sorry, nothing here").
 - Success toast when navigating to an empty state the user caused (e.g. deleted last item — the empty view is the feedback).
 - Different empty copy per platform for the same concept — keep mental model aligned; layout may differ.
+
+---
+
+## Missing pages (website and docs)
+
+- Both use `UnansweredChat` (`apps/website/src/components/not-found/UnansweredChat.tsx`): our message was read, and no answer comes. Keep the bubble flat, without a gradient, shine or shadow.
+- The joke is in the drawing and the heading. The text says what may be wrong, and the browser tab says "Page Not Found".
+- Translate the joke, not the words: use the phrase for an unanswered message that people say in that language.
+- Website: Back to Home, then Contact us, as pill buttons of the same width, one below the other on every screen size.
+- Docs: the sidebar stays. Below the text come search and three links: Getting started, How-to guides and Self-hosting.

@@ -1,29 +1,8 @@
-/** Pages that do not exist: three drawings for the website and the docs. `missing.mjs` has the pages in the app. */
-import { artStyles, badgeArt, chatArt, networkArt } from "./not-found/art.mjs";
+/** Pages that do not exist: the website and the docs. `missing.mjs` has the pages in the app. */
+import { artStyles, chatArt } from "./not-found/art.mjs";
 
-const OPTIONS = [
-  {
-    art: networkArt,
-    lead: "The one you kept. A network of people, with one place that nobody fills.",
-    name: "A. The missing connection",
-    text: "The address may have a typo, or the page has moved.",
-    title: "This link leads nowhere",
-  },
-  {
-    art: chatArt,
-    lead: "We said hi, the page read it, and the answer never came.",
-    name: "B. Left on read",
-    text: "We said hi. No reply. The address may have a typo, or the page has moved.",
-    title: "This page left us on read",
-  },
-  {
-    art: badgeArt,
-    lead: "The badge from every networking event, on somebody who forgot to write their name.",
-    name: "C. The blank name badge",
-    text: "We are good with names, but this one is new to us. The address may have a typo, or the page has moved.",
-    title: "Sorry, have we met?",
-  },
-];
+const HEADING = "This page left us on read";
+const SITE_TEXT = "We said hi. No reply. The address may have a typo, or the page has moved.";
 const DOCS_LINKS = [
   ["Rocket", "Getting started"],
   ["ListCheck", "How-to guides"],
@@ -42,7 +21,7 @@ const DOCS_TEXT = "The link may be old. Search the docs, or start here.";
 const PHONE_HEIGHT = 720;
 
 export const title = "Page not found: website and docs";
-export const status = "proposed";
+export const status = "built";
 
 export function render(kit) {
   const brand = `<span class="nf-brand"><span class="wf-bondery"></span>Bondery</span>`;
@@ -55,17 +34,16 @@ export function render(kit) {
       `<div>${kit.icon(name)}<b>${text}</b>${kit.icon("ChevronRight", { size: 18 })}</div>`,
   ).join("");
   const docsLinks = `<div class="nf-links">${docsRows}</div>`;
-  const site = ({ art, text, title: heading }, size) =>
-    `<div class="nf-page">${art(size)}<h4>${heading}</h4><p>${text}</p>${siteButtons}</div>`;
-  const docs = ({ art, title: heading }, size) =>
-    `<div class="nf-page">${art(size)}<h4>${heading}</h4><p>${DOCS_TEXT}</p>${kit.search("Search the docs…")}${docsLinks}</div>`;
+  const page = (size, text, more) =>
+    `<div class="nf-page">${chatArt(size)}<h4>${HEADING}</h4><p>${text}</p>${more}</div>`;
+  const site = (size) => page(size, SITE_TEXT, siteButtons);
+  const docs = (size) => page(size, DOCS_TEXT, `${kit.search("Search the docs…")}${docsLinks}`);
   const sidebarRows = SIDEBAR.map((text) => `<span>${text}</span>`).join("");
   const sidebar = `<div class="nf-sidebar">${kit.search("Search")}${sidebarRows}</div>`;
-  const drawings = OPTIONS.map(({ art, name }) => `<div>${art(260)}<b>${name}</b></div>`).join("");
-  const option = (item) =>
+  return [
     kit.section(
-      item.name,
-      item.lead,
+      "Left on read",
+      "We said hi, the page read it, and the answer never came. The motion plays once, when the page opens.",
       kit.row(
         kit.phone(
           {
@@ -74,7 +52,7 @@ export function render(kit) {
             title: "Website",
           },
           phoneHeader,
-          site(item, 300),
+          site(300),
         ),
         kit.phone(
           {
@@ -84,31 +62,21 @@ export function render(kit) {
             title: "Docs, dark theme",
           },
           phoneHeader,
-          docs(item, 250),
+          docs(250),
         ),
       ),
-      kit.desktop({ title: "Website on desktop" }, wideHeader, site(item, 380)),
+      kit.desktop({ title: "Website on desktop" }, wideHeader, site(380)),
       kit.desktop(
         { note: "The sidebar stays.", title: "Docs on desktop" },
         wideHeader,
-        `<div class="nf-docs">${sidebar}${docs(item, 300)}</div>`,
+        `<div class="nf-docs">${sidebar}${docs(300)}</div>`,
       ),
-    );
-
-  return [
-    kit.section(
-      "The three drawings",
-      "Each one moves once in a while here: the ball falls, the dots type, the badge swings. On the real page it moves once, when the page opens.",
-      `<div class="wf-screen nf-compare" data-theme="light">${drawings}</div>`,
     ),
-    ...OPTIONS.map(option),
   ];
 }
 
 export const styles = `
 .wf-row + .wf-figure { margin-block-start: 22px; }
-.nf-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 22px; border-radius: 18px; }
-.nf-compare > div { display: grid; gap: 12px; align-content: end; justify-items: center; font-size: 14px; text-align: center; }
 .nf-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; margin: 18px 16px 0; border: 1px solid var(--wf-border); border-radius: 40px; box-shadow: 0 6px 18px rgb(0 0 0 / 6%); }
 .nf-brand { display: flex; gap: 10px; align-items: center; font-weight: 600; }
 .nf-brand .wf-bondery { inline-size: 32px; block-size: 32px; }

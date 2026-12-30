@@ -1,5 +1,10 @@
 {
   "BackToHome": "Takaisin etusivulle",
+  "ContactUs": "Ota yhteyttä",
   "Description": "Etsimääsi sivua ei ole olemassa.",
+  "Greeting": "Hei! Onko siellä ketään?",
+  "Heading": "Tämä sivu luki viestin eikä vastaa",
+  "Read": "Luettu",
+  "Text": "Sanoimme hei. Ei vastausta. Osoitteessa voi olla kirjoitusvirhe, tai sivu on siirretty.",
   "Title": "Sivua ei löydy"
 }

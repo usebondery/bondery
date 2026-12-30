@@ -1,5 +1,10 @@
 {
   "BackToHome": "Tagasi avalehele",
+  "ContactUs": "Võta ühendust",
   "Description": "Lehekülg, mida otsite, ei ole olemas.",
+  "Greeting": "Tere! Kas keegi on seal?",
+  "Heading": "See leht luges sõnumit, aga ei vasta",
+  "Read": "Loetud",
+  "Text": "Ütlesime tere. Vastust ei tulnud. Aadressis võib olla kirjaviga või on leht kolinud.",
   "Title": "Lehekülge ei leitud"
 }
