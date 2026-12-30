@@ -1,14 +1,14 @@
 {
   "Concepts": {
-    "FixAndMerge": "Ret og flette",
-    "GroupDetail": "den her gruppeen",
-    "Groups": "gruppeer",
-    "Home": "hem",
+    "FixAndMerge": "rettelse og sammenfletning",
+    "GroupDetail": "denne gruppe",
+    "Groups": "Grupper",
+    "Home": "Hjem",
     "KeepInTouch": "Hold kontakten",
-    "Map": "kartan",
-    "People": "personer",
-    "PersonDetails": "personuppgifter",
-    "Timeline": "interaktioner"
+    "Map": "kortet",
+    "People": "Personer",
+    "PersonDetails": "personoplysninger",
+    "Timeline": "Interaktioner"
   },
   "HelpLabel": "Læs mere",
   "LearnMoreAbout": "Læs mere om {concept}"

@@ -4,7 +4,7 @@
   "importantDateLine": "{{label}}: {{date}} ({{type}})",
   "labels": {
     "address": "Morada",
-    "email": "Email",
+    "email": "E-mail",
     "facebook": "Facebook",
     "importantDates": "Datas importantes",
     "instagram": "Instagram",
@@ -13,7 +13,7 @@
     "notes": "Notas",
     "phone": "Telefone",
     "signal": "Signal",
-    "website": "Website",
+    "website": "Sítio Web",
     "whatsapp": "WhatsApp"
   },
   "previewFallback": "Telefone, email e outros detalhes no interior",

@@ -1,14 +1,14 @@
 {
   "Instagram": {
-    "ExtensionError": "Udvidelsesfejl – förSøg igen",
+    "ExtensionError": "Udvidelsesfejl — prøv igen",
     "OpenInBondery": "Åbn i Bondery",
-    "SignInRequired": "Inloggning kræves – klicka på Bondery-ikonen",
-    "SomethingWrong": "Något gick fel"
+    "SignInRequired": "Login kræves — klik på Bondery-ikonet",
+    "SomethingWrong": "Der opstod en fejl"
   },
   "LinkedIn": {
-    "ExtensionError": "Udvidelsesfejl – förSøg igen",
+    "ExtensionError": "Udvidelsesfejl — prøv igen",
     "OpenInBondery": "Åbn i Bondery",
-    "SignInRequired": "Inloggning kræves – klicka på Bondery-ikonen",
-    "SomethingWrong": "Något gick fel"
+    "SignInRequired": "Login kræves — klik på Bondery-ikonet",
+    "SomethingWrong": "Der opstod en fejl"
   }
 }

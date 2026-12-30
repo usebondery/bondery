@@ -1,8 +1,8 @@
 {
-  "documentation": "документацію",
-  "help": "Потрібна допомога? Відкрийте {{support}} або прочитайте нашу {{documentation}}.",
-  "internalNote": "Внутрішня службова примітка · клієнтові не надсилається",
-  "logoAlt": "Виробництво шкіряних виробів",
-  "manageNotifications": "Керувати цим і сповіщенням і в Bondery",
-  "support": "сторінку підтримки"
+  "documentation": "документація",
+  "help": "Потрібна допомога? Відвідайте {{support}} або прочитайте наш {{documentation}}.",
+  "internalNote": "Внутрішні операції · не надсилаються клієнту",
+  "logoAlt": "Bondery",
+  "manageNotifications": "Керуйте цими сповіщеннями в Bondery",
+  "support": "підтримка"
 }

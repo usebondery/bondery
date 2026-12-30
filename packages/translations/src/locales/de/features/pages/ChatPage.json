@@ -28,9 +28,9 @@
     "update_relationship": "Beziehung wird aktualisiert",
     "withName": "{action}: {name}"
   },
-  "ageDaysShort": "{count}d",
-  "ageHoursShort": "{count}h",
-  "ageLessThanMinuteShort": "<1m",
+  "ageDaysShort": "{count} Tage",
+  "ageHoursShort": "{count} Std.",
+  "ageLessThanMinuteShort": "<1 m",
   "cancel": "Abbrechen",
   "contactEmail": "E-Mail: {value}",
   "contactLastInteraction": "Letzte Interaktion: {date}",

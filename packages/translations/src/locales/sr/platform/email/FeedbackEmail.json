@@ -11,7 +11,7 @@
   "notProvided": "(Nije navedeno)",
   "npsReasonHeading": "Zašto su izabrali ovu ocenu?",
   "npsScoreLabel": "NPS ocena:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Nova povratna informacija od {{userEmail}} — NPS: {{npsScore}}",
   "replyCta": "Odgovori {{userEmail}}",
   "subject": "Nova povratna informacija o Bondery-ju",

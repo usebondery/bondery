@@ -1,22 +1,22 @@
 {
-  "description": "{{senderName}} delade den her kontakten med dig",
+  "description": "{{senderName}} har delt denne kontakt med dig",
   "footerNotes": "Sendt med Bondery. Svar på denne e-mail for at kontakte {{senderName}}.",
   "importantDateLine": "{{label}}: {{date}} ({{type}})",
   "labels": {
     "address": "Adresse",
     "email": "E-mail",
     "facebook": "Facebook",
-    "importantDates": "Viktiga datum",
+    "importantDates": "Vigtige datoer",
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
-    "location": "Plats",
-    "notes": "Anteckningar",
+    "location": "Placering",
+    "notes": "Bemærkninger",
     "phone": "Telefon",
     "signal": "Signal",
-    "website": "Webbplats",
+    "website": "Hjemmeside",
     "whatsapp": "WhatsApp"
   },
-  "previewFallback": "Telefon, e-post og mer inuti",
-  "replyCta": "Svara till {{senderName}}",
-  "subject": "{{senderName}} delade en kontakt med dig • {{contactName}}"
+  "previewFallback": "Telefonnummer, e-mail og andre oplysninger indeni",
+  "replyCta": "Svar til {{senderName}}",
+  "subject": "{{senderName}} har delt en kontakt med dig • {{contactName}}"
 }

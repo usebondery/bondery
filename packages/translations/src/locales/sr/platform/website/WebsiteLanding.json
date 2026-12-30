@@ -87,9 +87,9 @@
     },
     "Theme": {
       "Aria": "Theme",
-      "Dark": "Dark",
-      "Light": "Light",
-      "System": "System"
+      "Dark": "Tamno",
+      "Light": "Lagano",
+      "System": "Sistem"
     }
   },
   "GetStarted": "Počni",
@@ -147,7 +147,7 @@
       },
       "Name": "Premijum",
       "Period": "/mesec",
-      "Price": "$10",
+      "Price": "10 dolara",
       "Tagline": "Za napredne korisnike."
     },
     "Title": "Jednostavna cena"

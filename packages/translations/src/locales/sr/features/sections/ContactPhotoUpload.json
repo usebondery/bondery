@@ -1,13 +1,13 @@
 {
   "AttachProfilePhoto": "Dodaj fotografiju za ovaj kontakt",
-  "Cancel": "Abbrechen",
+  "Cancel": "Otkaži",
   "ConfirmPhoto": "Potvrdite fotografiju",
   "DragImageHere": "Prevucite sliku ovde ili kliknite da biste je izabrali",
-  "InvalidFile": "Ungültige Datei",
+  "InvalidFile": "Nevažeća datoteka",
   "PhotoUpdateError": "Fotografija kontakta nije mogla da se ažurira",
-  "PleaseWait": "Bitte warten",
+  "PleaseWait": "Molim vas da sačekate",
   "TitleModal": "Otpremi fotografiju kontakta",
-  "UpdateError": "Није могуће ажурирати фотографију",
+  "UpdateError": "Nije moguće ažurirati fotografiju",
   "UpdateProfilePhoto": "Ažuriraj fotografiju kontakta",
   "UploadingPhoto": "Otprema se…"
 }

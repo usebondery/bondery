@@ -4,7 +4,7 @@
   "AuthorizationWindowInvalidBody": "Zatvori ovaj prozor i pokušaj se prijaviti iz proširenja ponovno.",
   "AuthorizationWindowInvalidTitle": "Ovaj prozor za prijavu nije valjan",
   "Benefits": {
-    "FreeForever": "Zauvijek besplatno",
+    "FreeForever": "Zauvek besplatno",
     "ImportSocials": "Uvesti podatke s društvenih mreža",
     "PlugInApps": "Povezati vlastite aplikacije"
   },
@@ -71,8 +71,8 @@
   "SendLoginLink": "Poslati poveznicu za prijavu",
   "SignIn": "Prijaviti se",
   "SignInOnThisPhone": "Prijavi se na ovom telefonu",
-  "SmallViewportDesktopNote": "Puna aplikacija je za desktop. Ako već imaš pristupni ključ, možeš se ovdje prijaviti.",
-  "SmallViewportNewHere": "Novi si ovdje? Otvori Bondery na računalu, zatim dodaj pristupni ključ u postavkama.",
+  "SmallViewportDesktopNote": "Puna aplikacija je za desktop. Ako već imaš pristupni ključ, možeš da se ovde prijaviš.",
+  "SmallViewportNewHere": "Novi si ovde? Otvori Bondery na računaru, zatim dodaj pristupni ključ u podešavanjima.",
   "TermsAgreement": "Nastavkom prihvaćaš naše",
   "TermsOfService": "Uvjete korištenja",
   "TermsText": "Nastavkom prihvaćaš naše <termsLink>Uvjete</termsLink> i <privacyLink>Pravila privatnosti</privacyLink>.",

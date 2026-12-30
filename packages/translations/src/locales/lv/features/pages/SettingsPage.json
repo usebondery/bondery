@@ -1,10 +1,10 @@
 {
   "AiAssistants": {
     "AddAssistantButton": "Pievieno savam asistentam",
-    "AddToChatGptButton": "Add to ChatGPT",
-    "AddToClaudeButton": "Add to Claude",
-    "AddToGrokButton": "Add to Grok",
-    "AddToHermesButton": "Add to Hermes",
+    "AddToChatGptButton": "Pievienot ChatGPT",
+    "AddToClaudeButton": "Pievienot Claude",
+    "AddToGrokButton": "Pievienot Grok",
+    "AddToHermesButton": "Pievienot Hermes",
     "AssistantLinksTitle": "Pievieno savam asistentam",
     "CopiedButton": "Kopēts!",
     "CopyButton": "Kopēt",
@@ -677,7 +677,7 @@
     "TimezoneSearch": "Meklēt laika joslu…",
     "TimezoneTooltip": "Izmanto, lai pareizi parādītu vietējo laiku un ieplānotu atgādinājumus.",
     "TimezoneUpdateError": "Neizdevās atjaunināt laika joslu",
-    "Title": "Preferences",
+    "Title": "Iestatījumi",
     "UpdatingDateFormat": "Notiek datuma formāta atjaunināšana…",
     "UpdatingDefaultPhoneCountry": "Notiek noklusējuma valsts koda atjaunināšana…",
     "UpdatingLanguage": "Notiek valodas atjaunināšana…",

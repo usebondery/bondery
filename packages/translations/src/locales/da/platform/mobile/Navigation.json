@@ -1,8 +1,8 @@
 {
-  "Add": "Lägg till",
-  "CloseAddMenu": "Stendg tilføj-menyn",
+  "Add": "Tilføj",
+  "CloseAddMenu": "Luk tilføj-menuen",
   "Contacts": "Kontakter",
   "CreatePerson": "Opret person",
   "Settings": "Indstillinger",
-  "TabTapSearchHint": "Tryck for at Søga kontakter"
+  "TabTapSearchHint": "Tryk for at søge i kontakterne"
 }

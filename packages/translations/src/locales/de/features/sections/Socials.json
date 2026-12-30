@@ -32,7 +32,7 @@
   "RerouteWrongPlatformBodyConflict": "Du hast das in das Feld {field} eingefügt, aber {platform} ist für diesen Kontakt bereits gesetzt. Ersetze {platform} mit diesem Wert oder trage es hier unter {field} ein.",
   "RerouteWrongPlatformDescription": "Das ist ein {platform}-Link",
   "SignalPlaceholder": "Signal-Nummer",
-  "Title": "Socials",
+  "Title": "Soziale Medien",
   "TooltipCall": "{name} anrufen",
   "TooltipEmail": "E-Mail an {name} senden",
   "TooltipFacebook": "{name} auf Facebook öffnen",

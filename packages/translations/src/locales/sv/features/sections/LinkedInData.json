@@ -2,10 +2,10 @@
   "About": "Om",
   "Education": "Utbildning",
   "LastDataUpdate": "Senaste datauppdatering: {date}",
-  "NoEducation": "Inga utbildningsuppgifter",
-  "NoWorkHistory": "Ingen arbetshistorik",
-  "Present": "Nu",
+  "NoEducation": "Ingen utbildningshistorik tillgänglig",
+  "NoWorkHistory": "Ingen arbetshistorik tillgänglig",
+  "Present": "Nuvarande",
   "ShowLess": "Visa mindre",
   "ShowMore": "Visa mer",
-  "WorkHistory": "Arbetshistorik"
+  "WorkHistory": "Arbetserfarenhet"
 }

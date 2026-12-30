@@ -35,7 +35,7 @@
   "ContinueWithEmail": "Συνέχεια με email",
   "ContinueWithPasskey": "Συνέχεια με passkey",
   "Description": "Συνδέσου ή δημιούργησε λογαριασμό.",
-  "EmailLabel": "Email",
+  "EmailLabel": "Ηλεκτρονικό ταχυδρομείο",
   "EmailMeALink": "Στείλε μου σύνδεσμο",
   "EmailPlaceholder": "you@example.com",
   "EmailSignInUnavailable": "Η σύνδεση με email δεν ρυθμίστηκε σε αυτόν τον διακομιστή. Όρισε τις μεταβλητές περιβάλλοντος SMTP και επανεκκίνησε το API.",

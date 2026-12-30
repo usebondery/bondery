@@ -61,7 +61,7 @@
   "PrivacyPolicy": "Privatumo politika",
   "Providers": {
     "GitHub": "GitHub",
-    "LinkedIn": "LinkedIn"
+    "LinkedIn": "„LinkedIn“"
   },
   "ProvidersUnavailable": "GitHub ir LinkedIn netinkamai sukonfigūruoti kaip OAuth tiekėjai. Pateik teisingus OAuth duomenis ir paleisk API serverį iš naujo.",
   "ProviderUnavailable": "{provider} netinkamai sukonfigūruotas kaip OAuth tiekėjas. Pateik teisingus OAuth duomenis ir paleisk API serverį iš naujo.",

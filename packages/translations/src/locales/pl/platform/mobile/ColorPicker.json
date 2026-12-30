@@ -1,11 +1,11 @@
 {
-  "ColorCopiedMessage": "Kód farby bol skopírovaný do schránky",
-  "CopyAccessibilityLabel": "Kopiuj kód farby",
-  "CopyFailedMessage": "Kód farby sa nie udało się skopírovať. Spróbuj ponownie.",
-  "CustomColorLabel": "Vlastná farba",
+  "ColorCopiedMessage": "Skopiowano kod koloru do schowka",
+  "CopyAccessibilityLabel": "Kopiuj kod koloru",
+  "CopyFailedMessage": "Nie udało się skopiować kodu koloru. Spróbuj ponownie.",
+  "CustomColorLabel": "Własny kolor",
   "HexPlaceholder": "#RRGGBB",
-  "InvalidHex": "Zadajte platnú hexadecimálnu farbu (napr. #AE3EC9)",
+  "InvalidHex": "Wpisz prawidłowy kolor hex (np. #AE3EC9)",
   "SheetTitle": "Kolor",
-  "SwatchesLabel": "Rýchle farby",
-  "TriggerAccessibilityHint": "Otvorí výber farby"
+  "SwatchesLabel": "Szybkie kolory",
+  "TriggerAccessibilityHint": "Otwiera wybór koloru"
 }

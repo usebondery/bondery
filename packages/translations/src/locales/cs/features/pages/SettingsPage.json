@@ -1,10 +1,10 @@
 {
   "AiAssistants": {
     "AddAssistantButton": "Přidat do vašeho asistenta",
-    "AddToChatGptButton": "Add to ChatGPT",
-    "AddToClaudeButton": "Add to Claude",
-    "AddToGrokButton": "Add to Grok",
-    "AddToHermesButton": "Add to Hermes",
+    "AddToChatGptButton": "Přidat do ChatGPT",
+    "AddToClaudeButton": "Přidat do Claude",
+    "AddToGrokButton": "Přidat do Grok",
+    "AddToHermesButton": "Přidat do Hermes",
     "AssistantLinksTitle": "Přidat do vašeho asistenta",
     "CopiedButton": "Zkopírováno!",
     "CopyButton": "Kopírovat",

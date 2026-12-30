@@ -1,13 +1,13 @@
 {
   "Create": "Додати до Bondery",
   "Creating": "Створення особи…",
-  "ErrorDescription": "Під час створення цієї особ і сталася помилка.",
+  "ErrorDescription": "Під час створення цієї особи сталася помилка.",
   "ErrorTitle": "Не вдалося створити особу",
-  "FullNameLabel": "П.ІБ.",
-  "FullNamePlaceholder": "наприклад, Іван Іваненко",
-  "InvalidName": "Додайте дійсне ім’я",
-  "NameRequired": "Додайте ім’я",
-  "SuccessDescription": "Нову особу додаале до ваших контактів.",
-  "SuccessTitle": "Створеале особу",
+  "FullNameLabel": "Повне ім'я",
+  "FullNamePlaceholder": "Наприклад: Джейн Доу",
+  "InvalidName": "Будь ласка, вкажіть правильну назву",
+  "NameRequired": "Будь ласка, вкажіть назву",
+  "SuccessDescription": "Нова особа була додана до ваших контактів.",
+  "SuccessTitle": "Створено особою",
   "Title": "Створити особу"
 }

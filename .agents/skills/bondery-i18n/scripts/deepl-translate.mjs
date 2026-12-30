@@ -13,6 +13,15 @@
  *                      string below it.
  *   --locales <cs,de>  Locales to write. Default: every shipped locale except `en`.
  *   --overwrite        Replace keys that a locale already has. Default: translate missing keys only.
+ *   --overwrite-identical
+ *                      Replace keys whose locale value still equals English or still holds a long English run.
+ *   --overwrite-contaminated
+ *                      Replace confirmed copies and neighbor-language markers: Bulgarian from
+ *                      Russian, Serbian from German, Croatian, or Polish, Croatian from Polish,
+ *                      Polish from Czech or Slovak, Slovenian from Slovak or Czech, Ukrainian from
+ *                      Russian, Slovak from Czech, Italian from Portuguese, Danish from Swedish,
+ *                      plus Serbian Cyrillic (Cyrillic is transliterated to Latin).
+ *   --all-files        Translate every catalog file. `--file` is then optional.
  *   --dry-run          Print the translations and write nothing.
  *   --allow-unenforced-form
  *                      Also write locales where DeepL cannot set formal or informal "you" (it
@@ -25,9 +34,18 @@
  * After a write, Biome `--write` formats those catalogs so key order matches the repo formatter.
  */
 
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  CONTAMINATION_SOURCES,
+  collectLeaves,
+  englishSourceForKey,
+  isContaminated,
+  isEnglishLeftover,
+  pluralCategoriesForLocale,
+  readAllowlist,
+} from "../../../../packages/translations/scripts/lib/i18n-quality.mjs";
 import {
   collectSourceStrings,
   DEEPL_CONTEXT,
@@ -36,6 +54,7 @@ import {
   formatWrittenCatalogs,
   getByPath,
   LOCALE_TARGETS,
+  normalizeTranslation,
   parseArgs,
   protectText,
   readApiKeyFromEnvText,
@@ -47,10 +66,17 @@ import {
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const LOCALES_DIR = join(ROOT, "packages/translations/src/locales");
+const MANIFEST_PATH = join(ROOT, "packages/translations/manifest.json");
 const KEY_FILE = join(ROOT, ".agents/tools/deepl.env.local");
+const ALLOWLIST_PATH = join(ROOT, "packages/translations/i18n-quality-allowlist.json");
+const QUALITY_ALLOWLIST = readAllowlist(ALLOWLIST_PATH);
+const CYRILLIC_PATTERN = /[\u0400-\u04FF]/u;
+const PLURAL_SUFFIX_PATTERN = /_(?<category>zero|one|two|few|many|other)$/u;
 const BATCH_SIZE = 40;
-const MAX_ATTEMPTS = 3;
+const MAX_ATTEMPTS = 8;
 const RETRY_BASE_MS = 2000;
+const RETRY_CAP_MS = 30_000;
+const REQUEST_GAP_MS = 250;
 const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
 const QUOTA_EXHAUSTED_STATUS = 456;
 const ERROR_DETAIL_LIMIT = 200;
@@ -94,7 +120,16 @@ async function deeplRequest(apiKey, path, init) {
       return response.json();
     }
     if (RETRYABLE_STATUS.has(response.status) && attempt < MAX_ATTEMPTS) {
-      await sleep(RETRY_BASE_MS * attempt);
+      const retryAfterHeader = response.headers.get("retry-after");
+      const retryAfter = retryAfterHeader === null ? Number.NaN : Number(retryAfterHeader);
+      const waitMs =
+        Number.isFinite(retryAfter) && retryAfter > 0
+          ? retryAfter * 1000
+          : Math.min(RETRY_CAP_MS, RETRY_BASE_MS * 2 ** (attempt - 1));
+      console.log(
+        `DeepL ${response.status}, retry ${attempt} of ${MAX_ATTEMPTS - 1} in ${waitMs}ms`,
+      );
+      await sleep(waitMs);
       continue;
     }
     const detail = await response.text();
@@ -112,22 +147,23 @@ async function fetchTargetLanguages(apiKey) {
 }
 
 async function translateBatch(apiKey, texts, target, formality) {
+  const protectedTexts = texts.map(protectText);
   const body = {
     context: DEEPL_CONTEXT,
-    ignore_tags: ["x"],
     preserve_formatting: true,
     source_lang: "EN",
     split_sentences: "nonewlines",
-    tag_handling: "xml",
     target_lang: target,
-    text: texts.map(protectText),
+    text: protectedTexts.map((entry) => entry.text),
     ...(formality ? { formality } : {}),
   };
   const result = await deeplRequest(apiKey, "/v2/translate", {
     body: JSON.stringify(body),
     method: "POST",
   });
-  return result.translations.map((translation) => restoreText(translation.text));
+  return result.translations.map((translation, index) =>
+    restoreText(translation.text, protectedTexts[index]),
+  );
 }
 
 function readCatalog(locale, file) {
@@ -137,6 +173,76 @@ function readCatalog(locale, file) {
   }
   const raw = readFileSync(path, "utf8");
   return { json: JSON.parse(raw), path, raw };
+}
+
+function walkJson(dir, prefix = "", acc = []) {
+  if (!existsSync(dir)) {
+    return acc;
+  }
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkJson(full, rel, acc);
+    } else if (entry.name.endsWith(".json")) {
+      acc.push(rel.replaceAll("\\", "/"));
+    }
+  }
+  return acc;
+}
+
+function englishOnlyFiles() {
+  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+  return new Set(
+    Object.values(manifest.namespaces)
+      .filter((entry) => entry.englishOnly)
+      .map((entry) => entry.path.replaceAll("\\", "/")),
+  );
+}
+
+function allSourceStrings(catalog) {
+  return collectSourceStrings(catalog, Object.keys(catalog));
+}
+
+function addExtraPluralSources({ file, locale, options, targetJson, work }) {
+  if (!(options.isOverwriteIdentical || options.isOverwriteContaminated || options.isOverwrite)) {
+    return;
+  }
+  const localeLeaves = new Map();
+  collectLeaves(targetJson, "", localeLeaves);
+  const englishOnlyLeaves = new Map();
+  collectLeaves(readCatalog("en", file).json, "", englishOnlyLeaves);
+  const allowedPlurals = pluralCategoriesForLocale(locale);
+  for (const keyPath of localeLeaves.keys()) {
+    if (englishOnlyLeaves.has(keyPath) || work.has(keyPath)) {
+      continue;
+    }
+    const plural = PLURAL_SUFFIX_PATTERN.exec(keyPath.split(".").pop() ?? "")?.groups?.category;
+    if (plural && !allowedPlurals.has(plural)) {
+      continue;
+    }
+    const englishText = englishSourceForKey(englishOnlyLeaves, keyPath);
+    if (englishText) {
+      work.set(keyPath, englishText);
+    }
+  }
+}
+
+function shouldTranslateKey({ current, englishText, locale, options, other }) {
+  if (options.isOverwrite || current === undefined) {
+    return true;
+  }
+  if (
+    options.isOverwriteIdentical &&
+    typeof current === "string" &&
+    isEnglishLeftover(englishText, current, QUALITY_ALLOWLIST, locale)
+  ) {
+    return true;
+  }
+  if (!options.isOverwriteContaminated) {
+    return false;
+  }
+  return isContaminated(locale, englishText, current, other, QUALITY_ALLOWLIST);
 }
 
 function byCode([left], [right]) {
@@ -173,6 +279,7 @@ async function translateAll(apiKey, wanted, deepl, formality) {
         formality,
       )),
     );
+    await sleep(REQUEST_GAP_MS);
   }
   return translated;
 }
@@ -183,33 +290,55 @@ async function translateAll(apiKey, wanted, deepl, formality) {
  * @returns {{ needsAttention: boolean, path: string | null }} `path` is the catalog that was
  *   written, or null when this locale wrote nothing.
  */
-async function runLocale({ apiKey, language, locale, options, source }) {
-  const { address, deepl } = LOCALE_TARGETS[locale];
-  const target = readCatalog(locale, options.file);
-  const wanted = [...source].filter(
-    ([keyPath]) => options.isOverwrite || getByPath(target.json, keyPath) === undefined,
-  );
-  if (wanted.length === 0) {
-    console.log(`${locale}: nothing to translate`);
-    return { needsAttention: false, path: null };
-  }
-
-  const formality = formalityFor(locale, language.supports_formality);
-  const mayWrite = !options.isDryRun && (formality !== null || options.allowUnenforcedForm);
-  if (!(options.isDryRun || mayWrite)) {
-    console.log(
-      `${locale}: NOT written. DeepL cannot set the ${address} form for ${deepl}, so the form could be mixed. Translate by hand, or re-run with --allow-unenforced-form and review.`,
-    );
-    return { needsAttention: true, path: null };
-  }
-
-  const translated = await translateAll(apiKey, wanted, deepl, formality);
-  let needsAttention = false;
+function transliterateSerbianKeys({ json, locale, options, wanted }) {
+  let nextJson = json;
   let written = 0;
-  let { json } = target;
-  for (const [index, [keyPath, englishText]] of wanted.entries()) {
-    const text = translated[index];
-    const problems = validateTranslation(englishText, text);
+  const needsApi = [];
+  for (const [keyPath, englishText] of wanted) {
+    const current = getByPath(nextJson, keyPath);
+    if (
+      locale === "sr" &&
+      options.isOverwriteContaminated &&
+      typeof current === "string" &&
+      CYRILLIC_PATTERN.test(current)
+    ) {
+      const latin = normalizeTranslation("sr", current);
+      const problems = validateTranslation(englishText, latin, { locale });
+      if (problems.length === 0) {
+        if (options.isDryRun) {
+          console.log(`${locale}: ${keyPath} = ${latin}`);
+        } else {
+          nextJson = setByPath(nextJson, keyPath, latin);
+          written += 1;
+        }
+        continue;
+      }
+    }
+    needsApi.push([keyPath, englishText]);
+  }
+  return { json: nextJson, needsApi, written };
+}
+
+async function writeApiTranslations({ apiKey, deepl, formality, json, locale, needsApi, options }) {
+  let nextJson = json;
+  let written = 0;
+  let needsAttention = false;
+  const translated =
+    needsApi.length > 0 ? await translateAll(apiKey, needsApi, deepl, formality) : [];
+  for (const [index, [keyPath, englishText]] of needsApi.entries()) {
+    let text = normalizeTranslation(locale, translated[index]);
+    let problems = validateTranslation(englishText, text, { locale });
+    const retryable = problems.some(
+      (problem) =>
+        problem.includes("placeholders differ") ||
+        problem.includes("markup tags differ") ||
+        problem.includes("is missing from the translation"),
+    );
+    if (retryable) {
+      const [retried] = await translateBatch(apiKey, [englishText], deepl, formality);
+      text = normalizeTranslation(locale, retried);
+      problems = validateTranslation(englishText, text, { locale });
+    }
     if (problems.length > 0) {
       needsAttention = true;
       console.log(`${locale}: ${keyPath} NOT written: ${problems.join("; ")}`);
@@ -218,10 +347,75 @@ async function runLocale({ apiKey, language, locale, options, source }) {
     if (options.isDryRun) {
       console.log(`${locale}: ${keyPath} = ${text}`);
     } else {
-      json = setByPath(json, keyPath, text);
+      nextJson = setByPath(nextJson, keyPath, text);
       written += 1;
     }
   }
+  return { json: nextJson, needsAttention, written };
+}
+
+async function runLocale({ apiKey, language, locale, options, source }) {
+  const { address, deepl } = LOCALE_TARGETS[locale];
+  const target = readCatalog(locale, options.file);
+  const otherLocales = CONTAMINATION_SOURCES[locale] ?? [];
+  const otherCatalogs = otherLocales.map((otherLocale) => readCatalog(otherLocale, options.file));
+  const work = new Map(source);
+  addExtraPluralSources({
+    file: options.file,
+    locale,
+    options,
+    targetJson: target.json,
+    work,
+  });
+  const wanted = [...work].filter(([keyPath, englishText]) =>
+    shouldTranslateKey({
+      current: getByPath(target.json, keyPath),
+      englishText,
+      locale,
+      options,
+      other: otherCatalogs.map((catalog) => getByPath(catalog.json, keyPath)),
+    }),
+  );
+  if (wanted.length === 0) {
+    console.log(`${locale}: nothing to translate`);
+    return { needsAttention: false, path: null };
+  }
+
+  const formality = formalityFor(locale, language.supports_formality);
+  const mayWrite = !options.isDryRun && (formality !== null || options.allowUnenforcedForm);
+
+  const transliterated = transliterateSerbianKeys({
+    json: target.json,
+    locale,
+    options,
+    wanted,
+  });
+  let { json, written } = transliterated;
+  const { needsApi } = transliterated;
+
+  if (needsApi.length > 0 && !(options.isDryRun || mayWrite)) {
+    console.log(
+      `${locale}: NOT written. DeepL cannot set the ${address} form for ${deepl}, so the form could be mixed. Translate by hand, or re-run with --allow-unenforced-form and review.`,
+    );
+    if (!options.isDryRun && written > 0) {
+      const trailingNewline = target.raw === "" || target.raw.endsWith("\n") ? "\n" : "";
+      writeFileSync(target.path, `${JSON.stringify(json, null, 2)}${trailingNewline}`);
+    }
+    return { needsAttention: true, path: !options.isDryRun && written > 0 ? target.path : null };
+  }
+
+  const applied = await writeApiTranslations({
+    apiKey,
+    deepl,
+    formality,
+    json,
+    locale,
+    needsApi,
+    options,
+  });
+  ({ json } = applied);
+  written += applied.written;
+  const { needsAttention } = applied;
 
   if (mayWrite && written > 0) {
     const trailingNewline = target.raw === "" || target.raw.endsWith("\n") ? "\n" : "";
@@ -246,43 +440,63 @@ async function main() {
   }
 
   const { file, keys } = args.values;
-  if (!(file && keys)) {
+  const allFiles = args.flags.has("all-files");
+  const overwriteIdentical = args.flags.has("overwrite-identical");
+  const overwriteContaminated = args.flags.has("overwrite-contaminated");
+  if (!allFiles && !file) {
+    throw new CliError("pass --file <catalog file> or --all-files. See the header of this script.");
+  }
+  if (
+    !allFiles &&
+    !keys &&
+    !overwriteIdentical &&
+    !overwriteContaminated &&
+    !args.flags.has("overwrite")
+  ) {
     throw new CliError(
-      "pass --file <catalog file> and --keys <a.b,c.d>. See the header of this script.",
+      "pass --keys <a.b,c.d>, or --overwrite-identical / --overwrite-contaminated. See the header of this script.",
     );
   }
-  const options = {
-    allowUnenforcedForm: args.flags.has("allow-unenforced-form"),
-    file,
-    isDryRun: args.flags.has("dry-run"),
-    isOverwrite: args.flags.has("overwrite"),
-  };
-
-  const english = readCatalog("en", file);
-  if (!english.raw) {
-    throw new CliError(`English catalog not found: ${english.path}`);
-  }
-  const source = collectSourceStrings(
-    english.json,
-    keys.split(",").map((key) => key.trim()),
-  );
+  const files = allFiles
+    ? walkJson(join(LOCALES_DIR, "en")).filter((entry) => !englishOnlyFiles().has(entry))
+    : [file];
   const languages = await fetchTargetLanguages(apiKey);
 
   let needsAttention = false;
   const writtenPaths = [];
-  for (const locale of resolveLocales(args.values.locales)) {
-    const language = languages.get(LOCALE_TARGETS[locale].deepl);
-    if (!language) {
-      console.log(
-        `${locale}: DeepL has no ${LOCALE_TARGETS[locale].deepl} target. Translate by hand (bondery-i18n).`,
-      );
-      needsAttention = true;
-      continue;
+  for (const catalogFile of files) {
+    const english = readCatalog("en", catalogFile);
+    if (!english.raw) {
+      throw new CliError(`English catalog not found: ${english.path}`);
     }
-    const result = await runLocale({ apiKey, language, locale, options, source });
-    needsAttention = needsAttention || result.needsAttention;
-    if (result.path) {
-      writtenPaths.push(result.path);
+    const source = keys
+      ? collectSourceStrings(
+          english.json,
+          keys.split(",").map((key) => key.trim()),
+        )
+      : allSourceStrings(english.json);
+    const options = {
+      allowUnenforcedForm: args.flags.has("allow-unenforced-form"),
+      file: catalogFile,
+      isDryRun: args.flags.has("dry-run"),
+      isOverwrite: args.flags.has("overwrite"),
+      isOverwriteContaminated: overwriteContaminated,
+      isOverwriteIdentical: overwriteIdentical,
+    };
+    for (const locale of resolveLocales(args.values.locales)) {
+      const language = languages.get(LOCALE_TARGETS[locale].deepl);
+      if (!language) {
+        console.log(
+          `${locale}: DeepL has no ${LOCALE_TARGETS[locale].deepl} target. Translate by hand (bondery-i18n).`,
+        );
+        needsAttention = true;
+        continue;
+      }
+      const result = await runLocale({ apiKey, language, locale, options, source });
+      needsAttention = needsAttention || result.needsAttention;
+      if (result.path) {
+        writtenPaths.push(result.path);
+      }
     }
   }
 

@@ -29,7 +29,7 @@
     "withName": "{action}: {name}"
   },
   "ageDaysShort": "{count}d",
-  "ageHoursShort": "{count}h",
+  "ageHoursShort": "{count} h",
   "ageLessThanMinuteShort": "<1m",
   "cancel": "Cancelar",
   "contactEmail": "E-mail: {value}",

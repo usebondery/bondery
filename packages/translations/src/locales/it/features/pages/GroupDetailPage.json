@@ -1,34 +1,34 @@
 {
-  "AddPeopleToGroup": "Aggiungere persone ao gruppo",
-  "ColorLabel": "Cor",
+  "AddPeopleToGroup": "Aggiungi persone al gruppo",
+  "ColorLabel": "Colore",
   "ContactCount": "Contatti",
-  "Empty": "Nessun no há contatti associados a este gruppo.",
-  "HeaderDescription": "Visão geral dos membros do gruppo selecionado.",
-  "NoContactsFound": "Nessun no há contatti associados a este gruppo.",
-  "NoContactsMatchSearch": "Nenhum contatto encontrado.",
+  "Empty": "A questo gruppo non sono ancora associati contatti.",
+  "HeaderDescription": "Panoramica dei membri del gruppo selezionato.",
+  "NoContactsFound": "A questo gruppo non sono ancora associati contatti.",
+  "NoContactsMatchSearch": "Non è stato trovato alcun contatto con questo nome.",
   "RemoveContact": {
     "CouldNotRemove": "Non è stato possibile rimuovere quella persona",
-    "ErrorDescription": "Impossibile remover o contatto do gruppo. Riprova.",
-    "LoadingDescription": "A atualizar membros do gruppo…",
-    "LoadingTitle": "A remover contatto",
+    "ErrorDescription": "Impossibile rimuovere il contatto dal gruppo. Riprova.",
+    "LoadingDescription": "Aggiornamento dei membri del gruppo…",
+    "LoadingTitle": "Rimuovere un contatto",
     "SuccessDescription": "Contatto rimosso dal gruppo"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Non è stato possibile rimuovere quelle persone",
-    "ErrorDescription": "Impossibile remover os contatti do gruppo. Riprova.",
-    "LoadingDescription": "A atualizar membros do gruppo…",
-    "LoadingTitle": "A remover contatti"
+    "ErrorDescription": "Impossibile rimuovere i contatti dal gruppo. Riprova.",
+    "LoadingDescription": "Aggiornamento dei membri del gruppo…",
+    "LoadingTitle": "Eliminazione dei contatti"
   },
-  "RemoveFromGroup": "Remover do gruppo",
-  "Subtitle": "Contatti atribuídos a este gruppo.",
+  "RemoveFromGroup": "Rimuovi dal gruppo",
+  "Subtitle": "Contatti assegnati a questo gruppo.",
   "Table": {
     "Avatar": "Avatar",
-    "LastInteraction": "Última interazione",
-    "Location": "Localização",
+    "LastInteraction": "Ultima interazione",
+    "Location": "Posizione",
     "Name": "Nome",
-    "Socials": "Retes sociais",
+    "Socials": "Social",
     "Title": "Titolo"
   },
-  "ThisContactFallback": "este contatto",
+  "ThisContactFallback": "questo contatto",
   "Title": "Gruppo: {label}"
 }

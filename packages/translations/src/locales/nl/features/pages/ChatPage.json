@@ -111,7 +111,7 @@
   "speakResume": "Hervatten",
   "speakTokenGroup": "Groep {name}",
   "speakTokenInteraction": "Interactie {title}",
-  "speakTokenPerson": "Contact {name}",
+  "speakTokenPerson": "Neem contact op met {name}",
   "speakTokenTag": "Label {name}",
   "speakUnsupported": "Voorlezen is niet beschikbaar in deze browser",
   "stop": "Stoppen",

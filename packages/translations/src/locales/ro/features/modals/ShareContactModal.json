@@ -17,10 +17,10 @@
     "linkedin": "LinkedIn",
     "location": "Locație",
     "name": "Nume",
-    "notes": "Notes",
+    "notes": "Note",
     "phones": "Telefoane",
     "signal": "Signal",
-    "website": "Website",
+    "website": "Site web",
     "whatsapp": "WhatsApp"
   },
   "InvalidEmailError": "Introdu o adresă de e-mail validă.",

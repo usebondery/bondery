@@ -60,7 +60,7 @@
   "RightSwipe": "Pyyhkäisy oikealle",
   "ServerStatusChecking": "Tarkistetaan yhteyttä…",
   "ServerStatusConnected": "Yhdistetty palvelimeen",
-  "ServerStatusOffline": "Offline",
+  "ServerStatusOffline": "Offline-tila",
   "ServerStatusUnreachable": "Palvelin ei tavoitettavissa",
   "SwipeActions": "Pyyhkäisytoiminnot",
   "TagSortSelectLabel": "Tunnisteiden lajittelu",

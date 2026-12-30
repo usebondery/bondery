@@ -111,7 +111,7 @@
   "speakResume": "Reprendre",
   "speakTokenGroup": "Groupe {name}",
   "speakTokenInteraction": "Interaction {title}",
-  "speakTokenPerson": "Contact {name}",
+  "speakTokenPerson": "Contacter {name}",
   "speakTokenTag": "Étiquette {name}",
   "speakUnsupported": "La lecture à voix haute n’est pas disponible dans ce navigateur",
   "stop": "Arrêter",

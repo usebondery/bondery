@@ -11,7 +11,7 @@
   "notProvided": "(Δεν δόθηκε)",
   "npsReasonHeading": "Γιατί επέλεξαν αυτή τη βαθμολογία;",
   "npsScoreLabel": "Βαθμολογία NPS:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Νέα σχόλια από {{userEmail}} - NPS: {{npsScore}}",
   "replyCta": "Απάντηση σε {{userEmail}}",
   "subject": "Νέα σχόλια για το Bondery",

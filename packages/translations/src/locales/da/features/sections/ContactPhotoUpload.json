@@ -1,13 +1,13 @@
 {
-  "AttachProfilePhoto": "Lägg till ett foto for den her kontakten",
+  "AttachProfilePhoto": "Vedhæft et foto til denne kontakt",
   "Cancel": "Annuller",
-  "ConfirmPhoto": "Bekräfta foto",
-  "DragImageHere": "Dra bild hit eller klicka for at vælga",
-  "InvalidFile": "Ogiltig fil",
-  "PhotoUpdateError": "Kunde ikke opdater kontaktfotot",
-  "PleaseWait": "Vent",
-  "TitleModal": "Ladda upp kontaktfoto",
+  "ConfirmPhoto": "Bekræft foto",
+  "DragImageHere": "Træk billedet hertil, eller klik for at vælge",
+  "InvalidFile": "Ugyldig fil",
+  "PhotoUpdateError": "Det lykkedes ikke at opdatere kontaktfotoet",
+  "PleaseWait": "Vent venligst",
+  "TitleModal": "Upload kontaktfoto",
   "UpdateError": "Det var ikke muligt at opdatere billedet",
   "UpdateProfilePhoto": "Opdater kontaktfoto",
-  "UploadingPhoto": "Indlæser upp…"
+  "UploadingPhoto": "Uploader…"
 }

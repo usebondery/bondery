@@ -11,7 +11,7 @@
   "notProvided": "(Ei annettu)",
   "npsReasonHeading": "Miksi tämä arvosana valittiin?",
   "npsScoreLabel": "NPS-arvo:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Uutta palautetta käyttäjältä {{userEmail}} – NPS: {{npsScore}}",
   "replyCta": "Vastaa käyttäjälle {{userEmail}}",
   "subject": "Uutta Bondery-palautetta",

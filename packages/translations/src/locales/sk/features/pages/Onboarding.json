@@ -1,35 +1,35 @@
 {
   "CouldNotFinish": "Nepodarilo sa dokončiť nastavenie",
   "Import": {
-    "ChoosePlatform": "Kterou platformu ste požádali?",
-    "Description": "Preneste svou sieť do Bondery z LinkedIn, Instagramu, alebo je pridajte ručne.",
-    "Finish": "Začít používat",
+    "ChoosePlatform": "Z ktorej platformy ste požiadali o export?",
+    "Description": "Preneste svoju sieť do Bondery z LinkedIn, Instagramu, alebo ju pridajte ručne.",
+    "Finish": "Začať",
     "Instagram": "Import z Instagramu",
-    "InstagramDescription": "Nahrajte export vašich Instagram sledujících/sledovaných.",
+    "InstagramDescription": "Nahrajte údaje o sledujúcich a sledovaných z Instagramu.",
     "LinkedIn": "Import z LinkedIn",
     "LinkedInDescription": "Nahrajte exportovaný súbor vašich LinkedIn kontaktov.",
     "ManualAdd": "Vytvoriť ručne",
     "SkipImport": "Preskočiť import",
-    "SuccessDescription": "{imported} importováno, {updated} aktualizované, {skipped} preskočeno.",
-    "SuccessTitle": "Import dokončen!",
+    "SuccessDescription": "{imported} importovaných, {updated} aktualizovaných, {skipped} preskočených.",
+    "SuccessTitle": "Import dokončený!",
     "Title": "Importujte kontakty",
-    "WaitingForExport": "Čekám na export"
+    "WaitingForExport": "Čakám na svoj export"
   },
   "Intent": {
     "both": "Oboje",
-    "Description": "Použijeme to k personalizaci Bondery pre vás.",
+    "Description": "Použijeme to na prispôsobenie Bondery pre vás.",
     "personal": "Priatelia a rodina",
-    "professional": "Profesní",
-    "Title": "Jak budete Bondery používat?"
+    "professional": "Profesionálne",
+    "Title": "Ako budete používať Bondery?"
   },
   "Loading": {
-    "Message": "Pripravujeme vše pre vás…"
+    "Message": "Pripravujeme všetko pre vás…"
   },
-  "MetadataTitle": "Úvodní nastavenia",
+  "MetadataTitle": "Úvodné nastavenie",
   "Welcome": {
-    "LetsGo": "Pojďme na to",
+    "LetsGo": "Poďme na to",
     "Subtitle": "Teší nás. Poďme nastaviť váš osobný CRM.",
-    "TitleGeneric": "Vítejte v Bondery! 😊",
-    "TitleWithName": "Vítejte, {name}! 😊"
+    "TitleGeneric": "Vitajte v Bondery! 😊",
+    "TitleWithName": "Vitajte, {name}! 😊"
   }
 }

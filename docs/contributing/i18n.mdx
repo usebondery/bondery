@@ -2,7 +2,7 @@
 title: Internationalization (i18n)
 description: How translated copy loads, types, and validates across the apps. See the generated namespace hooks and the checks that keep locales in step.
 icon: Language
-last_updated: 2026-11-13
+last_updated: 2026-12-29
 ---
 
 ## Locales
@@ -221,6 +221,7 @@ This rebuilds `Catalog` types, prefix unions, i18next augmentations, and per-app
 | `pnpm run check:i18n:structure` | Locale file parity, manifest rules, Languages exonyms |
 | `pnpm run check:i18n:types` | Generated i18next-cli types are current |
 | `pnpm run check:i18n:usage` | Every key used in code (including `TypedTrans` `i18nKey`) exists in all locales; secondary locales match English keys |
+| `pnpm run check:i18n:quality` | No English leftovers, wrong script, unused plural keys, dropped brand names, or confirmed copies from another language |
 | `pnpm run check:i18n:lint` | No unexpected hardcoded UI strings (webapp + mobile) |
 
 API error code translations use `pnpm run check:api-errors:translations` (part of `check:api-errors`), not `check:i18n`.

@@ -28,9 +28,9 @@
     "update_relationship": "Upravuji vztah",
     "withName": "{action}: {name}"
   },
-  "ageDaysShort": "{count}d",
-  "ageHoursShort": "{count}h",
-  "ageLessThanMinuteShort": "<1m",
+  "ageDaysShort": "{count} dní",
+  "ageHoursShort": "{count} h",
+  "ageLessThanMinuteShort": "<1 m",
   "cancel": "Zrušit",
   "contactEmail": "E-mail: {value}",
   "contactLastInteraction": "Poslední kontakt: {date}",

@@ -1,11 +1,11 @@
 {
-  "AttributionLabel": "Источники карты",
-  "AttributionTooltip": "Участники OpenStreetMap. Тайлы от OpenFreeMap.",
+  "AttributionLabel": "Посочване на източника на картата",
+  "AttributionTooltip": "Сътрудници на OpenStreetMap. Картографски плочки от OpenFreeMap.",
   "ClusterCountAria": "{count} души на това място",
   "ClusterCountAria_one": "{count} човек на това място",
   "ClusterCountAria_other": "{count} души на това място",
   "Location": "Местоположение",
-  "ZoomControls": "Масштаб карты",
-  "ZoomIn": "Приблизить",
-  "ZoomOut": "Отдалить"
+  "ZoomControls": "Мащабиране на картата",
+  "ZoomIn": "Увеличете",
+  "ZoomOut": "Намалете мащаба"
 }

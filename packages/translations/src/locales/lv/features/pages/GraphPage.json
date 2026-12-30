@@ -15,7 +15,7 @@
     "partners": "Partneri",
     "work": "Darbs"
   },
-  "Fit": "Fit",
+  "Fit": "Pielāgojiet",
   "GoToPeople": "Dodies uz sadaļu Personas",
   "HelpLabel": "Skatīt, kā tavs personas sazinās.",
   "HubMembersLabel": "Personas",
@@ -32,7 +32,7 @@
   "ToggleGroups": "Grupu foni",
   "ToggleHubs": "Uzņēmumi un skolas",
   "Truncated": "Šis skats apstājas pie 500 cilvēkiem, 1000 saitēm un 40 uzņēmumiem vai skolām.",
-  "UnlinkedPartial": "Šis saraksts ir daļējs. <personas>Dodies uz Personas</personas>.",
+  "UnlinkedPartial": "Šis saraksts ir daļējs. <people>Dodies uz Personas</people>.",
   "UnlinkedTitle": "{count} personām nav saites",
   "ZoomIn": "Pietuvināt",
   "ZoomOut": "Tālināt",

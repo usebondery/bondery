@@ -1,6 +1,6 @@
 {
   "ActionLabelMenu": "Κοινοποίηση…",
-  "AvatarDescription": "Avatar: {name}",
+  "AvatarDescription": "Το avatar του {name}",
   "AvatarRequiredTooltip": "Το avatar κάνει την επαφή πιο προσωπική και πιο εύκολη να τη θυμάται ο παραλήπτης.",
   "CancelButton": "Ακύρωση",
   "CouldNotShare": "Δεν μπόρεσα να μοιραστώ αυτό το άτομο",
@@ -8,8 +8,8 @@
   "ErrorTitle": "Δεν μπόρεσα να μοιραστώ αυτό το άτομο",
   "Fields": {
     "addresses": "Διευθύνσεις",
-    "avatar": "Avatar",
-    "emails": "Email",
+    "avatar": "Αβατάρ",
+    "emails": "Μηνύματα ηλεκτρονικού ταχυδρομείου",
     "facebook": "Facebook",
     "headline": "Τίτλος",
     "importantDates": "Σημαντικές ημερομηνίες",

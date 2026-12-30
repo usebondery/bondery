@@ -1,7 +1,7 @@
 {
   "AccountText": "{app} chce korzystać z konta Bondery <email>{email}</email>.",
   "Approve": "Zatwierdź",
-  "ChromeExtensionClientName": "Bondery Chrome Extension",
+  "ChromeExtensionClientName": "Rozszerzenie Bondery dla przeglądarki Chrome",
   "ConnectedTitle": "Aplikacja {app} jest połączona",
   "ConnectTitle": "Połączyć {app}?",
   "DeniedTitle": "Aplikacja {app} nie jest połączona",
@@ -9,7 +9,7 @@
   "ErrorTitle": "Nie udało się uzyskać uprawnień",
   "FailedText": "To żądanie jest już nieaktualne. Wróć do aplikacji i połącz się ponownie.",
   "FailedTitle": "Nie udało się połączyć",
-  "LoopbackWarning": "Ta aplikacja działa na tym komputerze (localhost). Kontynuuj tylko, jeśli to Ty ją tu uruchomiłeś.",
+  "LoopbackWarning": "Ta aplikacja działa na tym komputerze (localhost). Kontynuuj tylko, jeśli uruchomiono ją tutaj.",
   "PermissionFullDescription": "Może też tworzyć, aktualizować i usuwać kontakty oraz ich dane.",
   "PermissionFullLabel": "Pełny dostęp",
   "PermissionLabel": "Dostęp",

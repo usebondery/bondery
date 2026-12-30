@@ -1,8 +1,8 @@
 {
-  "Add": "Pridat",
-  "CloseAddMenu": "Zavriet ponuku pridania",
+  "Add": "Dodati",
+  "CloseAddMenu": "Zapreti meni za dodajanje",
   "Contacts": "Stiki",
-  "CreatePerson": "Vytvorit osobu",
+  "CreatePerson": "Ustvariti osebo",
   "Settings": "Nastavitve",
-  "TabTapSearchHint": "Ťuknutím vyhladat stiki"
+  "TabTapSearchHint": "Tapni za iskanje stikov"
 }

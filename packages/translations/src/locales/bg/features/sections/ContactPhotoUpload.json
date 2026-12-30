@@ -1,13 +1,13 @@
 {
-  "AttachProfilePhoto": "Добавьте фото для этого контакта",
+  "AttachProfilePhoto": "Прикачете снимка за този контакт",
   "Cancel": "Отказ",
-  "ConfirmPhoto": "Подтвердить фото",
-  "DragImageHere": "Перетащите изображение сюда или кликни для выбора",
-  "InvalidFile": "Недопустимый файл",
-  "PhotoUpdateError": "Неуспешно обновить фото контакта",
-  "PleaseWait": "Подождите",
-  "TitleModal": "Загрузить фото контакта",
+  "ConfirmPhoto": "Потвърдете снимката",
+  "DragImageHere": "Плъзнете изображението тук или кликнете, за да го изберете",
+  "InvalidFile": "Невалиден файл",
+  "PhotoUpdateError": "Неуспешно обновяване на снимката на контакта",
+  "PleaseWait": "Моля, изчакайте",
+  "TitleModal": "Качи снимка на контакта",
   "UpdateError": "Не можа да се актуализира снимката",
-  "UpdateProfilePhoto": "Обновить фото контакта",
-  "UploadingPhoto": "Загрузка…"
+  "UpdateProfilePhoto": "Актуализиране на снимката на контакта",
+  "UploadingPhoto": "Качване…"
 }

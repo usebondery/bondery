@@ -1,10 +1,10 @@
 {
   "AiAssistants": {
     "AddAssistantButton": "Adicione ao seu assistente",
-    "AddToChatGptButton": "Add to ChatGPT",
-    "AddToClaudeButton": "Add to Claude",
-    "AddToGrokButton": "Add to Grok",
-    "AddToHermesButton": "Add to Hermes",
+    "AddToChatGptButton": "Adicionar ao ChatGPT",
+    "AddToClaudeButton": "Adicionar ao Claude",
+    "AddToGrokButton": "Adicionar ao Grok",
+    "AddToHermesButton": "Adicionar ao Hermes",
     "AssistantLinksTitle": "Adicione ao seu assistente",
     "CopiedButton": "Copiado!",
     "CopyButton": "Copiar",
@@ -688,7 +688,7 @@
     "CouldNotUnlinkAccount": "Não foi possível desvincular essa conta",
     "CurrentlySelected": "Selecionado atualmente",
     "DragImageHere": "Largue a imagem ou clique para selecionar",
-    "Email": "Email",
+    "Email": "E-mail",
     "EmailDisabledTooltip": "A alteração de email está desativada porque a autenticação é feita por fornecedores OAuth.",
     "EmailInfoAriaLabel": "Informação de email",
     "EmailPlaceholder": "o.seu@email.com",

@@ -10,9 +10,9 @@
   "DifferentPeopleError": "Διάλεξε δύο διαφορετικά άτομα.",
   "ErrorTitle": "Δεν ήταν δυνατή η εκκίνηση της συγχώνευσης",
   "Fields": {
-    "avatar": "Avatar",
+    "avatar": "Αβατάρ",
     "connections": "Συνδέσεις",
-    "emails": "Email",
+    "emails": "Μηνύματα ηλεκτρονικού ταχυδρομείου",
     "facebook": "Facebook",
     "firstName": "Όνομα",
     "gender": "Φύλο",

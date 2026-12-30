@@ -57,7 +57,7 @@
   "People": {
     "Ada": {
       "Birthday": "10. december",
-      "Headline": "Matematik"
+      "Headline": "Matematičarka"
     },
     "Alan": {
       "Birthday": "23. junij",
@@ -73,7 +73,7 @@
       "Headline": "Matematik"
     },
     "Katherine": {
-      "Headline": "Matematik, NASA"
+      "Headline": "Matematičarka, NASA"
     },
     "Limor": {
       "Headline": "Ustanovitelj, Adafruit"
@@ -105,7 +105,7 @@
     "Company": "Podjetje",
     "MetOn": "{date} srečanja",
     "Name": "Ime",
-    "When": "Met"
+    "When": "Izpolnjeno"
   },
   "Timeline": {
     "Call": {

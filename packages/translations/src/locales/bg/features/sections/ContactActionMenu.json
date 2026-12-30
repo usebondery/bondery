@@ -1,10 +1,10 @@
 {
   "ActionsButton": "Действия",
-  "CannotDeleteMyself": "Нельзя изтриване собственную карточку контакта",
-  "CannotMergeMyself": "Нельзя объединить собственную карточку с другими",
+  "CannotDeleteMyself": "Не можеш да изтриеш собствената си карта за контакт",
+  "CannotMergeMyself": "Не можете да обедините вашата контактна карта с тази на други хора",
   "DeleteContact": "Изтриване контакт",
-  "DownloadVCard": "Скачать vCard",
+  "DownloadVCard": "Изтеглете vCard",
   "ExportError": "Не можа да се изтегли vCard",
-  "ExportErrorDescription": "Неуспешно экспортировать контакт. Опитай снова.",
+  "ExportErrorDescription": "Не успяхте да експортирате контакта. Моля, опитайте отново.",
   "ExportSuccessDescription": "Изтеглена vCard"
 }

@@ -35,7 +35,7 @@
   "ContinueWithEmail": "Continuar com email",
   "ContinueWithPasskey": "Continuar com chave de acesso",
   "Description": "Inicie sessão ou crie uma conta.",
-  "EmailLabel": "Email",
+  "EmailLabel": "E-mail",
   "EmailMeALink": "Enviar-me um link por email",
   "EmailPlaceholder": "o.seu@exemplo.com",
   "EmailSignInUnavailable": "O início de sessão por email não está configurado neste servidor. Defina as variáveis SMTP e reinicie a API.",

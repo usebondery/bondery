@@ -1,22 +1,22 @@
 {
-  "description": "{{senderName}} s vámi sdílel tento kontakt",
-  "footerNotes": "Odoslané cez Bondery. Odpovedzte na tento e-mail, aby sa spojili s {{senderName}}.",
+  "description": "{{senderName}} udostępnia ci ten kontakt",
+  "footerNotes": "Wysłano z Bondery. Odpowiedz na ten e-mail, aby skontaktować się z {{senderName}}.",
   "importantDateLine": "{{label}}: {{date}} ({{type}})",
   "labels": {
-    "address": "Adresa",
+    "address": "Adres",
     "email": "E-mail",
     "facebook": "Facebook",
     "importantDates": "Ważne daty",
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "location": "Lokalizacja",
-    "notes": "Poznámky",
+    "notes": "Notatki",
     "phone": "Telefon",
     "signal": "Signal",
     "website": "Strona WWW",
     "whatsapp": "WhatsApp"
   },
-  "previewFallback": "Telefon, e-mail a kolejny údaje uvnitr",
-  "replyCta": "Odpovedet {{senderName}}",
-  "subject": "{{senderName}} s vámi sdílel kontakt • {{contactName}}"
+  "previewFallback": "Telefon, e-mail i inne dane w środku",
+  "replyCta": "Odpowiedz {{senderName}}",
+  "subject": "{{senderName}} udostępnia ci kontakt • {{contactName}}"
 }

@@ -1,19 +1,19 @@
 {
   "ContactNameFallback": "Kontakt",
   "CouldNotSaveField": "Nie udało się zapisać tego pola",
-  "FieldUpdated": "{label} aktualizované",
+  "FieldUpdated": "Zaktualizowano: {label}",
   "FirstNamePlaceholder": "Imię",
   "FirstNameSuccessLabel": "Imię",
   "HeadlinePlaceholder": "Nagłówek",
   "HeadlineSuccessLabel": "Nagłówek",
-  "LastNamePlaceholder": "Nazwiska",
-  "LastNameSuccessLabel": "Nazwiska",
+  "LastNamePlaceholder": "Nazwisko",
+  "LastNameSuccessLabel": "Nazwisko",
   "LocationPlaceholder": "Lokalizacja",
   "LocationSuccessLabel": "Lokalizacja",
-  "LocationUpdated": "Lokalizacja aktualizovaná",
-  "MiddleNamePlaceholder": "Prostrední imię",
-  "MiddleNameSuccessLabel": "Prostrední",
-  "NameFieldUpdated": "{label} imię aktualizované",
-  "SavedTitle": "Uložené",
-  "UpdateFieldFailed": "Nie udało się aktualizovať {field}"
+  "LocationUpdated": "Zaktualizowano lokalizację",
+  "MiddleNamePlaceholder": "Drugie imię",
+  "MiddleNameSuccessLabel": "Drugie",
+  "NameFieldUpdated": "Zaktualizowano imię: {label}",
+  "SavedTitle": "Zapisano",
+  "UpdateFieldFailed": "Nie udało się zaktualizować pola {field}"
 }

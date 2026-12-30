@@ -70,7 +70,7 @@
     "Groups": {
       "Company": "Empresa",
       "Connect": "Entre em contacto connosco",
-      "Legal": "Legal",
+      "Legal": "Aspectos jurídicos",
       "Product": "Produto"
     },
     "Links": {
@@ -135,7 +135,7 @@
         "Reminders": "Lembretes de aniversários e datas"
       },
       "Name": "Gratuito",
-      "Price": "$0",
+      "Price": "0 $",
       "Tagline": "Todas as funcionalidades essenciais."
     },
     "Premium": {

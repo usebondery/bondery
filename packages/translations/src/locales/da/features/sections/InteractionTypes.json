@@ -1,14 +1,14 @@
 {
-  "Call": "Samtal",
+  "Call": "Opkald",
   "Coffee": "Kaffe",
-  "CompetitionHackathon": "Konkurrence/hackathon",
-  "Custom": "Anpassad",
+  "CompetitionHackathon": "Konkurrence/Hackathon",
+  "Custom": "Brugerdefineret",
   "Email": "E-mail",
   "Meal": "Måltid",
   "Meeting": "Møde",
-  "NetworkingEvent": "Netværksbegivenhed",
-  "Note": "Anteckning",
-  "Other": "Øvrigt",
-  "PartySocial": "Fest/socialt",
-  "TextMessaging": "SMS/besked"
+  "NetworkingEvent": "Netværksarrangement",
+  "Note": "Bemærk",
+  "Other": "Andet",
+  "PartySocial": "Fest/Socialt",
+  "TextMessaging": "Tekst/beskeder"
 }

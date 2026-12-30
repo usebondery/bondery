@@ -1,10 +1,10 @@
 {
   "AiAssistants": {
     "AddAssistantButton": "Adaugă la asistentul tău",
-    "AddToChatGptButton": "Add to ChatGPT",
-    "AddToClaudeButton": "Add to Claude",
-    "AddToGrokButton": "Add to Grok",
-    "AddToHermesButton": "Add to Hermes",
+    "AddToChatGptButton": "Adaugă la ChatGPT",
+    "AddToClaudeButton": "Adaugă la Claude",
+    "AddToGrokButton": "Adaugă la Grok",
+    "AddToHermesButton": "Adaugă la Hermes",
     "AssistantLinksTitle": "Adaugă la asistentul tău",
     "CopiedButton": "Copiat!",
     "CopyButton": "Copiază",
@@ -573,15 +573,15 @@
     }
   },
   "Integration": {
-    "BrowserExtension": "Browser Extension",
+    "BrowserExtension": "Extensie pentru browser",
     "BrowserExtensionTileTooltip": "Salvează persoane din profilurile LinkedIn și Instagram în Bondery cu un singur clic.",
     "Cancel": "Anula",
     "CannotUnlink": "Nu se poate deconecta",
     "ChromeExtensionModal": {
-      "AnimationEducation": "Education",
-      "AnimationJobTitle": "Job title",
-      "AnimationProfilePicture": "Profile picture",
-      "AnimationWorkHistory": "Work history",
+      "AnimationEducation": "Educație",
+      "AnimationJobTitle": "Funcția",
+      "AnimationProfilePicture": "Poza de profil",
+      "AnimationWorkHistory": "Experiență profesională",
       "Close": "Închide",
       "InstallButton": "Instalează din Chrome Web Store",
       "IntroDescription1": "Salvează orice profil LinkedIn în rețeaua ta Bondery dintr-un singur clic",
@@ -595,8 +595,8 @@
     "Connected": "Conectat",
     "Connecting": "Se conectează la {provider}",
     "CouldNotLink": "Nu s-a putut conecta contul respectiv",
-    "DesktopApp": "Desktop App (PWA)",
-    "ExtensionModalTitle": "Browser Extension",
+    "DesktopApp": "Aplicație desktop (PWA)",
+    "ExtensionModalTitle": "Extensie pentru browser",
     "GitHub": "GitHub",
     "InstallAction": "Instalează",
     "Installed": "Instalată",
@@ -718,14 +718,14 @@
       "DeleteTitle": "Șterge {name} ?",
       "Description": "Conectează-te cu passkey-uri (amprentă, recunoaștere facială sau cheie de securitate pe acest dispozitiv).",
       "EmptyTitle": "Niciun passkey încă",
-      "FallbackName": "Passkey",
+      "FallbackName": "Parolă",
       "LastUsed": "Ultima utilizare: {time}",
       "LessThanMinuteAgo": "Acum mai puțin de un minut",
       "LimitReached": "Ai atins numărul maxim de passkey-uri. Șterge un passkey nefolosit ca să adaugi unul nou.",
       "NameField": "Nume passkey",
       "NameTemplate": "{browser} pe {os}",
       "NeverUsed": "Niciodată folosită",
-      "Title": "Passkeys",
+      "Title": "Cuvinte-cheie",
       "UnsupportedTooltip": "Passkey-urile nu sunt disponibile în acest browser."
     },
     "PhotoUpdateError": "Nu s-a putut încărca fotografia",
@@ -769,11 +769,11 @@
     "TrialExpiresNoRenewDate": "Perioada de probă expiră pe {date} și nu se reînnoiește.",
     "TrialRenews": "Perioada de probă expiră pe {date}, apoi planul se reînnoiește.",
     "TrialRenewsWithCharge": "Perioada de probă expiră pe {date}, apoi vei fi taxat cu {amount}.",
-    "UpgradeToPremium": "Upgrade to Premium"
+    "UpgradeToPremium": "Treceți la versiunea Premium"
   },
   "Support": {
     "ContactTitle": "Contactează-ne",
-    "DocumentationTitle": "Documentation",
+    "DocumentationTitle": "Documentație",
     "FeedbackTitle": "Trimite feedback",
     "Title": "Suport"
   },

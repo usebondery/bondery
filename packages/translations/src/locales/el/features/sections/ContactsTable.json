@@ -1,7 +1,7 @@
 {
   "ActionsAriaLabel": "Ενέργειες επαφής",
   "ClearAllTotalTemplate": "Καθαρισμός επιλογής ({count} άτομα)",
-  "ColumnEmail": "Email",
+  "ColumnEmail": "Ηλεκτρονικό ταχυδρομείο",
   "ColumnHeadline": "Τίτλος",
   "ColumnLastInteraction": "Τελευταία αλληλεπίδραση",
   "ColumnLocation": "Τοποθεσία",

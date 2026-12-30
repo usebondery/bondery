@@ -1,9 +1,9 @@
 {
-  "ApiRejectedDescription": "Servern nekade begäran eftersom tillägget är inaktuellt. Uppdatera det.",
-  "ApiRejectedTitle": "Versionen för gammal",
+  "ApiRejectedDescription": "Servern avvisade begäran eftersom ditt tillägg är föråldrat. Uppdatera det.",
+  "ApiRejectedTitle": "För gammal version",
   "UpdateButton": "Uppdatera",
-  "UpdateRequiredDescription": "Ditt Bondery-tillägg är inaktuellt och kanske inte fungerar som det ska. Uppdatera det för att fortsätta.",
+  "UpdateRequiredDescription": "Din Bondery-tillägg är föråldrad och fungerar kanske inte korrekt. Uppdatera för att fortsätta.",
   "UpdateRequiredTitle": "Uppdatering krävs",
-  "WebappNotificationDescription": "Ditt Bondery Chrome-tillägg behöver en uppdatering för att fungera korrekt.",
-  "WebappNotificationTitle": "Tilläggsuppdatering tillgänglig"
+  "WebappNotificationDescription": "Din Bondery-tillägg för Chrome behöver uppdateras för att fortsätta fungera som det ska.",
+  "WebappNotificationTitle": "Uppdatering av tillägg tillgänglig"
 }

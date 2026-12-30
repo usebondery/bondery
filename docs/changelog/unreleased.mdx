@@ -53,4 +53,8 @@ last_updated: 2026-12-30
 ### 🐛 Fixed
 
 - Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
-- Web app: Bulgarian login and connect pages were partly in Russian. They are now in Bulgarian.
+- Web app, mobile app and Chrome extension: every shipped language now has translated text. Before, many labels stayed in English, Bulgarian showed Russian, and Serbian showed German or Cyrillic.
+
+### 🤖 CI
+
+- Contributors: `pnpm run check:i18n` now fails when a language still holds English source text, the wrong script, an unused plural key, a dropped brand name, or a confirmed copy from another language.

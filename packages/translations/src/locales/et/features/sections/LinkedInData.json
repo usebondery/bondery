@@ -1,11 +1,11 @@
 {
-  "About": "About",
-  "Education": "Education",
-  "LastDataUpdate": "Last data update: {date}",
+  "About": "Meist",
+  "Education": "Haridus",
+  "LastDataUpdate": "Viimane andmete uuendus: {date}",
   "NoEducation": "Ei education history available",
   "NoWorkHistory": "Ei work history available",
-  "Present": "Present",
+  "Present": "Esita",
   "ShowLess": "Näita less",
   "ShowMore": "Näita more",
-  "WorkHistory": "Work History"
+  "WorkHistory": "Töökogemus"
 }

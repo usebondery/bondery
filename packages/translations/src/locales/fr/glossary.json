@@ -1,9 +1,9 @@
 {
   "entities": {
-    "contact": "contact",
-    "contactPlural": "contacts",
+    "contact": "Contact",
+    "contactPlural": "Contacts",
     "group": "groupe",
-    "interaction": "interaction",
+    "interaction": "Interaction",
     "interactionPlural": "interactions",
     "network": "réseau",
     "person": "personne",

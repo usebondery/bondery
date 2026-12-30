@@ -3,16 +3,16 @@
   "dateTypes": {
     "anniversary": "Rocznica",
     "birthday": "Urodziny",
-    "graduation": "Ukończenie studiów",
+    "graduation": "Ukończenie nauki",
     "nameday": "Imieniny",
     "other": "Ważna data"
   },
-  "description": "Na {{headingDate}}. Otwórz osobę, aby zobaczyć szczegóły lub wysłać wiadomość.",
-  "headingMany": "Nadchodzące przypomnienia: {{count}}",
-  "headingOne": "1 nadchodzące przypomnienie",
+  "description": "Na {{headingDate}}. Otwórz profil osoby, żeby zobaczyć szczegóły lub wysłać wiadomość.",
+  "headingMany": "Zbliża się {{count}} przypomnień",
+  "headingOne": "Zbliża się 1 przypomnienie",
   "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
   "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
   "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Przypomnienia Bondery na {{targetDate}}",
-  "whyReceiving": "Otrzymujesz tę wiadomość, ponieważ przypomnienia o tych datach są włączone."
+  "whyReceiving": "Otrzymujesz tę wiadomość, bo przypomnienia o tych datach są włączone."
 }

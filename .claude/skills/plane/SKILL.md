@@ -17,105 +17,47 @@ argument-hint: "Describe what you want to do in Plane (e.g. 'create a bug for th
 
 ## Mandatory First Step
 
-Project MCP config (`.agents/mcp/mcp.json`, synced to `.mcp.json` and `.cursor/mcp.json`) runs Plane over stdio (`scripts/dev/plane-mcp-stdio.mjs`). Credentials live in gitignored `.agents/mcp/plane.env.local` (`PLANE_API_KEY`, `PLANE_WORKSPACE_SLUG`); pull the shared key with `pnpm run env:pull:dev`, copy `plane.env.local.example`, or run `pnpm run setup:worktree`.
+Plane runs as the `plane-so` server in Orca's MCP settings. It is not in `.agents/mcp/mcp.json`, so a session outside Orca does not have it. If the tools are missing, ask the user to check `plane-so` in Orca.
 
-**Claude Code:** `mcp_plane_*` tools are deferred. Load them once with `tool_search_tool_regex("mcp_plane")`.
+**Claude Code:** the tools are named `mcp__plane-so__<tool>` and are deferred. Load the ones you need with ToolSearch, for example `select:mcp__plane-so__workitem,mcp__plane-so__state`.
 
-**Cursor:** Discover tools with MCP search for `plane` (or list the `plane` namespace) before the first call.
+**Cursor:** search the MCP tools for `plane-so` before the first call.
+
+Each tool covers one resource and takes an `action`. The tool description lists the actions and their parameters.
+
+---
+
+## Names and IDs
+
+Most ID arguments also take a name: `project_id: "MAIN"`, `workitem_id: "MAIN-42"`, `state: "Todo"`. Do not list projects, states or labels only to find an ID. Comment, link, attachment, activity and template IDs must be real IDs.
+
+If a name fits several records, the server returns their IDs. Ask the user which one they mean.
 
 ---
 
 ## Common Workflows
 
-### 1. Identify Context
+| Goal | Tool | Action |
+|------|------|--------|
+| List or filter work items | `workitem` | `list` (filter with `pql`) |
+| Search by keyword | `workitem` | `search` |
+| Get an item by identifier (`MAIN-42`) | `workitem` | `retrieve_by_identifier` |
+| Create or update an item | `workitem` | `create`, `update` |
+| Delete an item (moves to Trash) | `workitem` | `delete` ⚠️ confirm first |
+| Add a comment | `workitem_comment` | `create` |
+| Link two items | `workitem_relation` | `create` |
+| List states or labels | `state`, `label` | `list` |
+| Get the current user | `member` | `me` |
+| Add items to a cycle, module or milestone | `cycle`, `module`, `milestone` | `manage_workitems` |
+| List the items in one | `cycle`, `module`, `milestone` | `list_workitems` |
+| Move unfinished items to the next cycle | `cycle` | `transfer_workitems` (complete a running cycle first) |
+| Work with initiatives | `initiative` | `list`, `create`, `update` |
 
-Always start by establishing what project the user is referring to.
+One `workitem create` or `update` call takes every field, including `cycle_id` and `module_ids`. On `update`, `labels`, `assignees` and `module_ids` replace the whole list. Use `add_label_id` or `add_user_id` to keep the existing values.
 
-```
-mcp_plane_list_projects          → get list of projects with their IDs and identifiers
-mcp_plane_get_me                 → get current user info (for assignments)
-```
+An epic is a work item whose type is `Epic`: create it with `type_id: "Epic"`, and nest items with `parent`.
 
-If the user references a work item by identifier (e.g. `MAIN-42`), use:
-```
-mcp_plane_retrieve_work_item_by_identifier  → resolves identifier → work item details
-```
-
----
-
-### 2. Work Items (Issues / Tasks / Bugs)
-
-| Goal | Tool |
-|------|------|
-| List work items | `mcp_plane_list_work_items` |
-| Search by keyword | `mcp_plane_search_work_items` |
-| Get a specific item | `mcp_plane_retrieve_work_item` |
-| Create a new item | `mcp_plane_create_work_item` |
-| Update (status, assignee, priority, etc.) | `mcp_plane_update_work_item` |
-| Delete | `mcp_plane_delete_work_item` ⚠️ confirm first |
-| Add a comment | `mcp_plane_create_work_item_comment` |
-| Link two items | `mcp_plane_create_work_item_relation` |
-
-**When creating a work item**, always try to resolve:
-- `project_id` (from `mcp_plane_list_projects`)
-- `state_id` — default to the first "unstarted" state from `mcp_plane_list_states`
-- `priority` — default to `"none"` unless user specifies
-- `label_ids` — optional, resolve from `mcp_plane_list_labels`
-
----
-
-### 3. States & Labels
-
-```
-mcp_plane_list_states            → list workflow states for a project
-mcp_plane_list_labels            → list available labels
-mcp_plane_create_label           → create a new label if it doesn't exist
-```
-
----
-
-### 4. Cycles (Sprints)
-
-```
-mcp_plane_list_cycles                   → see all cycles
-mcp_plane_retrieve_cycle                → details for one cycle
-mcp_plane_create_cycle                  → create a new cycle
-mcp_plane_add_work_items_to_cycle       → move items into a cycle
-mcp_plane_list_cycle_work_items         → list items in a cycle
-mcp_plane_transfer_cycle_work_items     → move incomplete items to next cycle
-```
-
----
-
-### 5. Modules (Groupings / Epics-lite)
-
-```
-mcp_plane_list_modules                  → list all modules
-mcp_plane_create_module                 → create a new module
-mcp_plane_add_work_items_to_module      → assign items to a module
-mcp_plane_list_module_work_items        → view module contents
-```
-
----
-
-### 6. Epics & Initiatives
-
-```
-mcp_plane_list_epics                    → list epics in project
-mcp_plane_create_epic                   → create a new epic
-mcp_plane_list_initiatives              → high-level initiatives
-mcp_plane_create_initiative             → create initiative
-```
-
----
-
-### 7. Milestones
-
-```
-mcp_plane_list_milestones               → list milestones
-mcp_plane_create_milestone              → create milestone
-mcp_plane_add_work_items_to_milestone   → assign items to milestone
-```
+Call `get_pql_reference` before you write a complex `pql` filter.
 
 ---
 
@@ -124,13 +66,11 @@ mcp_plane_add_work_items_to_milestone   → assign items to milestone
 - **Confirm before deleting** any work item, cycle, module, epic, initiative, or project.
 - **Never delete** unless the user explicitly says "delete" or "remove permanently".
 - Updating a work item's state to a "cancelled" or "done" state is safe without confirmation.
-- When in doubt about `project_id`, call `mcp_plane_list_projects` rather than guessing.
+- When the project is unclear, ask. Do not guess.
 
 ---
 
-## Tips
+## Defaults
 
-- Plane identifiers (`MAIN-42`) are human-readable shortcuts — always use `mcp_plane_retrieve_work_item_by_identifier` to resolve them to UUIDs before updating.
-- Use `mcp_plane_search_work_items` when the user describes an item by name rather than ID.
 - When no priority is specified, use `"none"`.
-- When no assignee is specified, leave `assignee_ids` empty (don't assign to self automatically).
+- When no assignee is specified, leave `assignees` empty (don't assign to self automatically).

@@ -20,7 +20,7 @@
     },
     "Sources": {
       "Description": "Wszystkie źródła są łączone w jedną listę, łącznie z duplikatami.",
-      "Title": "Wszyscy ludzie, których spotkałeś, w jednym miejscu"
+      "Title": "Wszystkie poznane osoby w jednym miejscu"
     },
     "Spreadsheet": {
       "Description": "Twoje kontakty zasługują na coś więcej niż arkusz kalkulacyjny czy notatki w telefonie.",
@@ -87,8 +87,8 @@
     },
     "Theme": {
       "Aria": "Theme",
-      "Dark": "Dark",
-      "Light": "Light",
+      "Dark": "Ciemny",
+      "Light": "Lekki",
       "System": "System"
     }
   },
@@ -113,7 +113,7 @@
   "Hero": {
     "ImageAlt": "Strona główna Bondery z osi czasu interakcji, statystykami kontaktów i przypomnieniami",
     "LearnMore": "Dowiedz się więcej",
-    "Subtitle": "Bondery to osobisty system CRM, który gromadzi w jednym miejscu wszystkie osoby, które kiedykolwiek spotkałeś, synchronizuje dane o nich i przypomina o utrzymywaniu kontaktu.",
+    "Subtitle": "Bondery to osobisty system CRM, który gromadzi w jednym miejscu wszystkie kiedykolwiek poznane osoby, synchronizuje dane o nich i przypomina o utrzymywaniu kontaktu.",
     "Title": "Buduj silniejsze więzi"
   },
   "LanguageSearch": "Wyszukaj język…",

@@ -51,7 +51,7 @@
   "ImportContacts": "Importuj kontakty",
   "LoadMoreBatch": "Wczytaj kolejne 50 kontaktów",
   "LoadMoreError": "Nie udało się wczytać kolejnych kontaktów. Spróbuj ponownie.",
-  "NoContactsFound": "Nie dodałeś jeszcze żadnych kontaktów.",
+  "NoContactsFound": "Nie ma jeszcze żadnych kontaktów.",
   "NoContactsMatchSearch": "Nie ma takiego kontaktu.",
   "ResetFilters": "Resetuj",
   "SearchPlaceholder": "Szukaj po imieniu…",

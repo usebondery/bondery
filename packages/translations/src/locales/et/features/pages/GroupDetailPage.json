@@ -1,6 +1,6 @@
 {
   "AddPeopleToGroup": "Lisa inimesed gruppi",
-  "ColorLabel": "Color",
+  "ColorLabel": "Värv",
   "ContactCount": "Kontaktid",
   "Empty": "Selle grupiga pole veel ühtegi kontakti seotud.",
   "HeaderDescription": "Valitud grupi liikmete ülevaade.",
@@ -27,7 +27,7 @@
     "Location": "Asukoht",
     "Name": "Nimi",
     "Socials": "Sotsiaalmeedia",
-    "Title": "Headline"
+    "Title": "Pealkiri"
   },
   "ThisContactFallback": "see kontakt",
   "Title": "Grupp: {label}"

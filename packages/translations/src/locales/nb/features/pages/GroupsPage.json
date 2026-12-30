@@ -55,7 +55,7 @@
     "Title": "Legg personer til i {groupLabel}"
   },
   "AddPeopleToGroup": "Legg personer til i gruppen",
-  "ContactCount_one": "{count} person",
+  "ContactCount_one": "{count}-person",
   "ContactCount_other": "{count} personer",
   "CreateNewGroup": "Opprett ny gruppe",
   "DeleteGroup": {

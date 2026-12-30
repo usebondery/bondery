@@ -1,14 +1,14 @@
 {
-  "Call": "Hovor",
-  "Coffee": "Káva",
-  "CompetitionHackathon": "Soutež/Hackathon",
-  "Custom": "Vlastní",
-  "Email": "E-mail",
-  "Meal": "Jídlo",
-  "Meeting": "Schúzka",
-  "NetworkingEvent": "Networkingová akcia",
-  "Note": "Poznámka",
-  "Other": "Iné",
-  "PartySocial": "Večírek/Social",
-  "TextMessaging": "SMS/Zprávy"
+  "Call": "Klic",
+  "Coffee": "Kava",
+  "CompetitionHackathon": "Tekmovanje/hekaton",
+  "Custom": "Po meri",
+  "Email": "E-pošta",
+  "Meal": "Obrok",
+  "Meeting": "Sestanek",
+  "NetworkingEvent": "Mreženje",
+  "Note": "Opomba",
+  "Other": "Drugo",
+  "PartySocial": "Zabava/druženje",
+  "TextMessaging": "SMS/sporočila"
 }

@@ -1,11 +1,11 @@
 {
-  "About": "O mne",
-  "Education": "Vzdelanie",
-  "LastDataUpdate": "Poslední aktualizácia dat: {date}",
-  "NoEducation": "Brak vzdelanie k dispozícii",
-  "NoWorkHistory": "Brak pracovné zkušenosti k dispozícii",
-  "Present": "Současnost",
-  "ShowLess": "Show less",
-  "ShowMore": "Show more",
-  "WorkHistory": "Pracovní zkušenosti"
+  "About": "O mnie",
+  "Education": "Wykształcenie",
+  "LastDataUpdate": "Ostatnia aktualizacja danych: {date}",
+  "NoEducation": "Brak historii wykształcenia",
+  "NoWorkHistory": "Brak historii zatrudnienia",
+  "Present": "Obecnie",
+  "ShowLess": "Pokaż mniej",
+  "ShowMore": "Pokaż więcej",
+  "WorkHistory": "Historia zatrudnienia"
 }

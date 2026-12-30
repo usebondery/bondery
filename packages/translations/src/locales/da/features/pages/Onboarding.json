@@ -1,35 +1,35 @@
 {
   "CouldNotFinish": "Kunne ikke fuldføre opsætningen",
   "Import": {
-    "ChoosePlatform": "Från vilken plattform beställde du exporten?",
-    "Description": "Flytta ditt befintliga netværk från LinkedIn, Instagram eller manuellt till Bondery.",
-    "Finish": "Kom igång",
-    "Instagram": "Importera från Instagram",
-    "InstagramDescription": "Ladda upp dina Instagram-følgere/following-data.",
-    "LinkedIn": "Importera från LinkedIn",
-    "LinkedInDescription": "Ladda upp exportfilen med LinkedIn-kontakter.",
-    "ManualAdd": "Opret manuellt",
-    "SkipImport": "Hoppa över import",
-    "SuccessDescription": "{imported} importerade, {updated} opdaterede, {skipped} överhoppade.",
-    "SuccessTitle": "Import færdig!",
-    "Title": "Importera kontakter",
-    "WaitingForExport": "Jag venter på min export"
+    "ChoosePlatform": "Hvilken platform har du anmodet om?",
+    "Description": "Overfør dit eksisterende netværk til Bondery fra LinkedIn eller Instagram, eller tilføj det manuelt.",
+    "Finish": "Kom i gang",
+    "Instagram": "Import fra Instagram",
+    "InstagramDescription": "Upload dine Instagram-data for følgere og dem, du følger.",
+    "LinkedIn": "Import fra LinkedIn",
+    "LinkedInDescription": "Upload din eksportfil med LinkedIn-forbindelser.",
+    "ManualAdd": "Opret manuelt",
+    "SkipImport": "Spring import over",
+    "SuccessDescription": "{imported} importeret, {updated} opdateret, {skipped} sprunget over.",
+    "SuccessTitle": "Importen er færdig!",
+    "Title": "Importer dine kontakter",
+    "WaitingForExport": "Jeg venter på min eksport"
   },
   "Intent": {
-    "both": "Båda",
-    "Description": "Det hjælper oss anpassa Bondery for dig.",
-    "personal": "Venner og familj",
-    "professional": "Professionellt",
-    "Title": "Hur skal du bruga Bondery?"
+    "both": "Begge",
+    "Description": "Vi bruger dette til at tilpasse Bondery til dig.",
+    "personal": "Venner og familie",
+    "professional": "Professionel",
+    "Title": "Hvordan vil du bruge Bondery?"
   },
   "Loading": {
-    "Message": "Vi förbereder allt åt dig…"
+    "Message": "Vi klargør det for dig…"
   },
   "MetadataTitle": "Introduktion",
   "Welcome": {
-    "LetsGo": "Kör",
-    "Subtitle": "Kul att träffas. Låt oss ställa in ditt personliga CRM.",
-    "TitleGeneric": "Velkommen till Bondery! 😊",
+    "LetsGo": "Kom så",
+    "Subtitle": "Det er en fornøjelse at møde dig. Lad os opsætte dit personlige CRM-system.",
+    "TitleGeneric": "Velkommen til Bondery! 😊",
     "TitleWithName": "Velkommen, {name}! 😊"
   }
 }

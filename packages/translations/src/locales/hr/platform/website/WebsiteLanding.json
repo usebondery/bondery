@@ -87,9 +87,9 @@
     },
     "Theme": {
       "Aria": "Theme",
-      "Dark": "Dark",
-      "Light": "Light",
-      "System": "System"
+      "Dark": "Tamno",
+      "Light": "Lagan",
+      "System": "Sustav"
     }
   },
   "GetStarted": "Počni",

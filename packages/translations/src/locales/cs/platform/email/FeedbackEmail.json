@@ -11,7 +11,7 @@
   "notProvided": "(Neuvedeno)",
   "npsReasonHeading": "Proč zvolili toto skóre?",
   "npsScoreLabel": "NPS skóre:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Nová zpětná vazba od {{userEmail}} – NPS skóre: {{npsScore}}",
   "replyCta": "Odpovědět {{userEmail}}",
   "subject": "Nová zpětná vazba k Bondery",

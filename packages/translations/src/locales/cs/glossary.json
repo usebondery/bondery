@@ -1,15 +1,15 @@
 {
   "entities": {
-    "contact": "contact",
-    "contactPlural": "contacts",
-    "group": "group",
-    "interaction": "interaction",
-    "interactionPlural": "interactions",
-    "network": "network",
+    "contact": "kontakt",
+    "contactPlural": "kontakty",
+    "group": "skupina",
+    "interaction": "interakce",
+    "interactionPlural": "interakce",
+    "network": "síť",
     "person": "osoba",
     "person_one": "{count} osoba",
     "person_other": "{count} lidí",
-    "tag": "tag"
+    "tag": "značka"
   },
   "features": {
     "aiAssistant": "AI asistent",

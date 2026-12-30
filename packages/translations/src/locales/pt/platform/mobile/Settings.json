@@ -35,7 +35,7 @@
   "LanguageLoadErrorTitle": "Não foi possível carregar as definições",
   "LanguageSelectLabel": "Idioma",
   "LeftSwipe": "Deslizar para a esquerda",
-  "Legal": "Legal",
+  "Legal": "Aspectos jurídicos",
   "Links": "Ligações",
   "LoadErrorTitle": "Não foi possível carregar",
   "ManageGroups": "Gerir grupos",
@@ -77,5 +77,5 @@
   "TimezoneSelectLabel": "Fuso horário",
   "Title": "Definições",
   "ToastSavedHeadline": "Definições atualizadas",
-  "Website": "Website"
+  "Website": "Sítio Web"
 }

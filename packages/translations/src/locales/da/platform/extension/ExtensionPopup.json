@@ -1,31 +1,31 @@
 {
   "LoggedIn": {
     "OpenBondery": "Åbn Bondery",
-    "UnsupportedSiteMessage": "Besøg en profil på Instagram eller LinkedIn for at se flere handlinger og muligheder i udvidelsen."
+    "UnsupportedSiteMessage": "Besøg en bruger på Instagram eller LinkedIn for at se flere handlinger og funktioner i udvidelsen."
   },
   "LoggedOut": {
-    "Description": "Koppla ditt konto for at gem kontakter från sociala medier.",
+    "Description": "Forbind din konto for at gemme kontakter fra sociale medier.",
     "SignIn": "Log ind",
     "Title": "Log ind på Bondery"
   },
   "PersonActions": {
-    "AddInteraction": "Lägg till interaktion med den her personen"
+    "AddInteraction": "Tilføj interaktion med denne person"
   },
   "Settings": {
     "ApiServer": "API-server",
-    "SignOut": "Logga ut"
+    "SignOut": "Log ud"
   },
   "UpdateRequired": {
-    "Description": "Ditt Bondery-udvidelse er inaktuellt og kanske ikke fungerar som det skal. Opdater det for at fortsæta.",
-    "OpenExtensionsPage": "Åbn udvidelsessiden",
-    "Title": "Uppdatering kræves"
+    "Description": "Din Bondery-udvidelse er forældet og fungerer muligvis ikke korrekt. Opdater venligst for at fortsætte.",
+    "OpenExtensionsPage": "Åbn siden med udvidelser",
+    "Title": "Opdatering påkrævet"
   },
   "Welcome": {
-    "ConnectButton": "Koppla Bondery-konto",
+    "ConnectButton": "Tilslut din Bondery-konto",
     "Description": "Forbind din Bondery-konto for at gemme kontakter direkte fra profiler på sociale medier.",
-    "SignInHint": "Du bliver bedt om at logge ind på din Bondery-konto og give udvidelsen tilladelse.",
-    "SuccessClose": "Du kan lukke denne fane nu.",
-    "SuccessDescription": "Din Bondery-konto er nu forbundet. Besøg en hvilken som helst Instagram- eller LinkedIn-profil for at begynde at gemme kontakter.",
+    "SignInHint": "Du bliver bedt om at logge ind på din Bondery-konto og godkende udvidelsen.",
+    "SuccessClose": "Du kan nu lukke denne fane.",
+    "SuccessDescription": "Din Bondery-konto er nu tilknyttet. Besøg en hvilken som helst Instagram- eller LinkedIn-profil for at begynde at gemme kontakter.",
     "SuccessTitle": "Så er du klar!",
     "Title": "Velkommen til Bondery"
   }

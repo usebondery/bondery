@@ -23,6 +23,11 @@ describe("planChecks", () => {
     assert.ok(!names(["apps/api/src/main.ts"]).includes("docs"));
     assert.ok(names(["packages/translations/src/x.ts"]).includes("i18n"));
     assert.ok(!names(["apps/api/src/main.ts"]).includes("i18n"));
+    assert.ok(
+      names(["packages/translations/scripts/check-i18n-quality.mjs"]).includes(
+        "check-script-tests",
+      ),
+    );
   });
 
   it("runs biome when a locale catalog changes", () => {

@@ -132,7 +132,7 @@ Per ecosystem: edit ranges → `pnpm install` → Steps 3–6 → merge before s
 
 ## 2S. Security bumps (Dependabot intake)
 
-Dependabot opens security PRs automatically (`.github/dependabot.yml` groups them per ecosystem). **Never merge those PRs directly** — an unverified dependency bump must not reach `main`, because every merge feeds the release-candidate flow. Instead, absorb the bumps into your own verified PR.
+Dependabot opens security PRs automatically (`.github/dependabot.yml` groups them per ecosystem). **Never merge those PRs directly** — an unverified dependency bump must not reach `main`, because every merge feeds the release-candidate flow. Instead, absorb the bumps into your own verified PR. Dependabot version PRs stay off. Dependabot security PRs still update lockfile entries for onboarded workflows. Absorb those PRs locally.
 
 1. **List the queue:**
 

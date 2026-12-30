@@ -1,7 +1,7 @@
 {
   "description": "{{senderName}} a partagé ce contact avec vous",
   "footerNotes": "Envoyé avec Bondery. Répondez à cet e-mail pour joindre {{senderName}}.",
-  "importantDateLine": "{{label}}\u00a0: {{date}} ({{type}})",
+  "importantDateLine": "{{label}} : {{date}} ({{type}})",
   "labels": {
     "address": "Adresse",
     "email": "E-mail",
@@ -10,7 +10,7 @@
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "location": "Localisation",
-    "notes": "Notes",
+    "notes": "Remarques",
     "phone": "Téléphone",
     "signal": "Signal",
     "website": "Site web",

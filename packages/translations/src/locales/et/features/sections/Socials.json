@@ -32,7 +32,7 @@
   "RerouteWrongPlatformBodyConflict": "Kleepisid selle välja {field}, aga {platform} on sellel kontaktil juba määratud. Asenda {platform} selle väärtusega või jäta siia väljale {field}.",
   "RerouteWrongPlatformDescription": "See on {platform} link",
   "SignalPlaceholder": "Signali number",
-  "Title": "Socials",
+  "Title": "Sotsiaalmeedia",
   "TooltipCall": "Helista {name}",
   "TooltipEmail": "Saada e-kiri aadressile {name}",
   "TooltipFacebook": "Ava {name} Facebookis",

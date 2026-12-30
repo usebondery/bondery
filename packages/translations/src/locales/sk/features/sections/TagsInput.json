@@ -7,7 +7,7 @@
   "CreateNewTagOption": "Vytvoriť nový štítok \"{label}\"",
   "CreateTagCancel": "Zrušiť",
   "CreateTagConfirm": "Vytvoriť a pridať",
-  "CreateTagMessage": "Štítok \"{name}\" ješte neexistuje. Chcete ho vytvoriť a pridať ke kontaktu?",
+  "CreateTagMessage": "Štítok \"{name}\" ešte neexistuje. Chcete ho vytvoriť a pridať ku kontaktu?",
   "CreateTagTitle": "Vytvoriť nový štítok?",
   "Label": "Štítky",
   "NoTagsFound": "Žiadne štítky nenájdené",
@@ -15,7 +15,7 @@
   "RemoveError": "Nepodarilo sa odobrať štítok",
   "RemoveTagTooltip": "Odobrať štítok",
   "SearchPlaceholder": "Hľadať alebo vytvoriť štítok…",
-  "TagAlreadyAddedMessage": "Štítok \"{name}\" již bol ke kontaktu pridán.",
-  "TagAlreadyAddedTitle": "Štítok již pridán",
-  "TagAlreadyAppliedTooltip": "Štítok je již prirazen"
+  "TagAlreadyAddedMessage": "Štítok \"{name}\" už bol ku kontaktu pridaný.",
+  "TagAlreadyAddedTitle": "Štítok už pridaný",
+  "TagAlreadyAppliedTooltip": "Štítok je už priradený"
 }

@@ -4,7 +4,7 @@
   "AccountLoadErrorDescription": "Zkontrolujte připojení a zkuste to znovu.",
   "AccountLoadErrorTitle": "Účet se nepodařilo načíst",
   "ApiServerNotConfigured": "Nenakonfigurováno",
-  "ApiServerUrl": "API server",
+  "ApiServerUrl": "Server API",
   "AppVersion": "Verze aplikace",
   "AppVersionCheckFailed": "Aktualizace se nepodařilo ověřit",
   "AppVersionChecking": "Kontrola aktualizací…",

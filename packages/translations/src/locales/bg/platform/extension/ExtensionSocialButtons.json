@@ -1,14 +1,14 @@
 {
   "Instagram": {
-    "ExtensionError": "Грешка расширения — опитай снова",
-    "OpenInBondery": "Открыть в Bondery",
+    "ExtensionError": "Грешка в разширението — опитай отново",
+    "OpenInBondery": "Отворете в Bondery",
     "SignInRequired": "Нужен вход — кликни значок Bondery",
-    "SomethingWrong": "Что-то пошло не так"
+    "SomethingWrong": "Възникна проблем"
   },
   "LinkedIn": {
-    "ExtensionError": "Грешка расширения — опитай снова",
-    "OpenInBondery": "Открыть в Bondery",
+    "ExtensionError": "Грешка в разширението — опитай отново",
+    "OpenInBondery": "Отворете в Bondery",
     "SignInRequired": "Нужен вход — кликни значок Bondery",
-    "SomethingWrong": "Что-то пошло не так"
+    "SomethingWrong": "Възникна проблем"
   }
 }

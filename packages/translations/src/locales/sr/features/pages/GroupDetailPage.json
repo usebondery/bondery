@@ -7,14 +7,14 @@
   "NoContactsFound": "Još nema kontakata povezanih s ovom grupom.",
   "NoContactsMatchSearch": "Takav kontakt nije pronađen.",
   "RemoveContact": {
-    "CouldNotRemove": "Није могуће уклонити ту особу",
+    "CouldNotRemove": "Nije moguće ukloniti tu osobu",
     "ErrorDescription": "Uklanjanje kontakta iz grupe nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Ažuriram članove grupe…",
     "LoadingTitle": "Uklanjam kontakt",
-    "SuccessDescription": "Контакт уклоњен из групе"
+    "SuccessDescription": "Kontakt uklonjen iz grupe"
   },
   "RemoveContacts": {
-    "CouldNotRemove": "Није могуће уклонити те људе",
+    "CouldNotRemove": "Nije moguće ukloniti te ljude",
     "ErrorDescription": "Uklanjanje kontakata iz grupe nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Ažuriram članove grupe…",
     "LoadingTitle": "Uklanjam kontakte"

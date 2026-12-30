@@ -117,7 +117,8 @@ const CHECKS = [
           file.startsWith("scripts/pkg/") ||
           file.startsWith("scripts/release/") ||
           file.startsWith("biome/plugins/") ||
-          file.startsWith(".agents/skills/bondery-i18n/scripts/"),
+          file.startsWith(".agents/skills/bondery-i18n/scripts/") ||
+          file.startsWith("packages/translations/scripts/"),
       ),
   },
   {

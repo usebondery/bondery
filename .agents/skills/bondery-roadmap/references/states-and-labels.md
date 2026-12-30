@@ -36,7 +36,7 @@ Exploring → Planned → Building → Ready for Release → Released → (groom
 - **Released:** live in production; add changelog link in a comment; groom from default view after ~30 days.
 - **Not Planned:** rare, stable out-of-scope answers only.
 
-Resolve state UUIDs via Plane MCP `list_states` when updating cards — names below are canonical.
+Resolve state UUIDs via the `plane-so` MCP `state` tool (`action: "list"`) when updating cards — names below are canonical.
 
 | State             | UUID                                   |
 | ----------------- | -------------------------------------- |

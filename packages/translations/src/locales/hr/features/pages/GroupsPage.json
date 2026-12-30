@@ -101,7 +101,7 @@
     "UpdateFailed": "Ažuriranje grupe nije uspjelo"
   },
   "EmojiEmptySearch": "Nema pronađenih emojija",
-  "EmojiLabel": "Emoji",
+  "EmojiLabel": "Emoticoni",
   "EmojiSearchPlaceholder": "Traži emojije…",
   "EmojiSelectPlaceholder": "Odaberi emoji",
   "FallbackTitle": "Grupa",
@@ -117,7 +117,7 @@
   "Table": {
     "Color": "Boja",
     "Contacts": "Kontakti",
-    "Emoji": "Emoji",
+    "Emoji": "Emoticoni",
     "Label": "Naziv"
   },
   "Title": "Grupe"

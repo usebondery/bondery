@@ -1,10 +1,10 @@
 {
   "ActionsButton": "Дії",
-  "CannotDeleteMyself": "Не можна видалити власну картку контакту",
-  "CannotMergeMyself": "Не можна об’єднати власну картку контакту з іншими",
+  "CannotDeleteMyself": "Ви не можете видалити власну картку контакту",
+  "CannotMergeMyself": "Ви не можете об'єднати свою картку контакту з іншими",
   "DeleteContact": "Видалити контакт",
   "DownloadVCard": "Завантажити vCard",
   "ExportError": "Не вдалося завантажити vCard",
-  "ExportErrorDescription": "Не вдалося експортувати контакт. Спробуйте знову.",
+  "ExportErrorDescription": "Не вдалося експортувати контакт. Спробуйте ще раз.",
   "ExportSuccessDescription": "vCard завантажено"
 }

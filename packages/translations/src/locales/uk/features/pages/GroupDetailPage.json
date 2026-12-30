@@ -1,34 +1,34 @@
 {
-  "AddPeopleToGroup": "Додати людей в групу",
-  "ColorLabel": "Цвет",
+  "AddPeopleToGroup": "Додати людей до групи",
+  "ColorLabel": "Колір",
   "ContactCount": "Контакти",
-  "Empty": "С цієї групой поки що не зв’язаале н і одного контакту.",
-  "HeaderDescription": "Огляд участников вибраній групи.",
-  "NoContactsFound": "С цієї групой поки що не зв’язаале н і одного контакту.",
+  "Empty": "До цієї групи ще не додано жодних контактів.",
+  "HeaderDescription": "Огляд елементів вибраної групи.",
+  "NoContactsFound": "До цієї групи ще не додано жодних контактів.",
   "NoContactsMatchSearch": "Такого контакту не знайдено.",
   "RemoveContact": {
     "CouldNotRemove": "Не вдалося видалити цю особу",
-    "ErrorDescription": "Не вдалося видалити контактиз групи. Спробуйте ще раз.",
-    "LoadingDescription": "Оновление участников групи…",
+    "ErrorDescription": "Не вдалося видалити контакт із групи. Спробуйте ще раз.",
+    "LoadingDescription": "Оновлення складу групи…",
     "LoadingTitle": "Видалення контакту",
     "SuccessDescription": "Контакт видалено з групи"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Не вдалося видалити цих людей",
-    "ErrorDescription": "Не вдалося видалити контакти із групи. Спробуйте ще раз.",
-    "LoadingDescription": "Оновление участников групи…",
+    "ErrorDescription": "Не вдалося видалити контакти з групи. Спробуйте ще раз.",
+    "LoadingDescription": "Оновлення складу групи…",
     "LoadingTitle": "Видалення контактів"
   },
-  "RemoveFromGroup": "Видалити із групи",
-  "Subtitle": "Контакти, назначенние цієї групі.",
+  "RemoveFromGroup": "Видалити з групи",
+  "Subtitle": "Контакти, віднесені до цієї групи.",
   "Table": {
     "Avatar": "Аватар",
-    "LastInteraction": "Післяднее взаємодія",
+    "LastInteraction": "Остання взаємодія",
     "Location": "Розташування",
-    "Name": "Ім’я",
-    "Socials": "Соцмережі",
+    "Name": "Назва",
+    "Socials": "Соціальні мережі",
     "Title": "Заголовок"
   },
-  "ThisContactFallback": "цей контакт",
+  "ThisContactFallback": "Цей контакт",
   "Title": "Група: {label}"
 }

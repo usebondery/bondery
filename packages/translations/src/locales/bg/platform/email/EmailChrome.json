@@ -1,8 +1,8 @@
 {
-  "documentation": "документацию",
-  "help": "Нужна помощь? Перейдите в {{support}} или прочитайте нашу {{documentation}}.",
-  "internalNote": "Внутренняя операция · не отправляется клиенту",
+  "documentation": "документация",
+  "help": "Нуждаете се от помощ? Посетете {{support}} или прочетете нашата {{documentation}}.",
+  "internalNote": "Вътрешни операции · не се изпраща на клиента",
   "logoAlt": "Bondery",
-  "manageNotifications": "Управляйте этими уведомлениями в Bondery",
-  "support": "поддержку"
+  "manageNotifications": "Управлявайте тези известия в Bondery",
+  "support": "поддръжка"
 }

@@ -1,14 +1,14 @@
 {
   "Instagram": {
     "ExtensionError": "Errore dell'estensione — riprova",
-    "OpenInBondery": "Aprire in Bondery",
-    "SignInRequired": "Accesso richiesto — clicca l'icona Bondery",
+    "OpenInBondery": "Apri in Bondery",
+    "SignInRequired": "È necessario effettuare l'accesso: clicca sull'icona Bondery",
     "SomethingWrong": "Si è verificato un errore"
   },
   "LinkedIn": {
     "ExtensionError": "Errore dell'estensione — riprova",
-    "OpenInBondery": "Aprire in Bondery",
-    "SignInRequired": "Accesso richiesto — clicca l'icona Bondery",
+    "OpenInBondery": "Apri in Bondery",
+    "SignInRequired": "È necessario effettuare l'accesso: clicca sull'icona Bondery",
     "SomethingWrong": "Si è verificato un errore"
   }
 }

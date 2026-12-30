@@ -1,6 +1,6 @@
 {
   "AttributionLabel": "Kaart attribution",
-  "AttributionTooltip": "OpenStreetMap contributors. Tiles by OpenFreeMap.",
+  "AttributionTooltip": "OpenStreetMapi kaastöötajad. Kaardiplaadid: OpenFreeMap.",
   "ClusterCountAria": "{count} inimest selles kohas",
   "ClusterCountAria_one": "{count} inimene selles kohas",
   "ClusterCountAria_other": "{count} inimest selles kohas",

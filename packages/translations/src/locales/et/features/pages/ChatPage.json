@@ -36,7 +36,7 @@
   "contactLastInteraction": "Viimane suhtlus: {date}",
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Kopeeri sõnum",
-  "copyMessageSuccess": "Copied!",
+  "copyMessageSuccess": "Kopeeritud!",
   "couldNotDeleteSession": "Vestlust ei õnnestunud kustutada",
   "couldNotSendMessage": "Sõnumit ei õnnestunud saata",
   "couldNotSpeakMessage": "Sõnumit ei saanud edastada",

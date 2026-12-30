@@ -12,13 +12,6 @@
     "expo": {
       "url": "https://mcp.expo.dev/mcp"
     },
-    "plane": {
-      "args": [
-        "${workspaceFolder}/scripts/dev/plane-mcp-stdio.mjs"
-      ],
-      "command": "node",
-      "type": "stdio"
-    },
     "uniwind": {
       "url": "https://docs.uniwind.dev/mcp"
     },

@@ -1,9 +1,9 @@
 {
-  "ApiRejectedDescription": "Servern nekade begeran eftersom udvidelseet er inaktuellt. Opdater det.",
-  "ApiRejectedTitle": "Versionen for gammal",
+  "ApiRejectedDescription": "Serveren afviste anmodningen, fordi din udvidelse er forældet. Opdater venligst.",
+  "ApiRejectedTitle": "Versionen er for gammel",
   "UpdateButton": "Opdater",
-  "UpdateRequiredDescription": "Ditt Bondery-udvidelse er inaktuellt og kanske ikke fungerar som det skal. Opdater det for at fortsæta.",
-  "UpdateRequiredTitle": "Uppdatering kræves",
-  "WebappNotificationDescription": "Ditt Bondery Chrome-udvidelse har brug for en uppdatering for at fungera korrekt.",
-  "WebappNotificationTitle": "Udvidelsesopdatering tilgængelig"
+  "UpdateRequiredDescription": "Din Bondery-udvidelse er forældet og fungerer muligvis ikke korrekt. Opdater venligst for at fortsætte.",
+  "UpdateRequiredTitle": "Opdatering påkrævet",
+  "WebappNotificationDescription": "Din Bondery Chrome-udvidelse skal opdateres for at fortsætte med at fungere korrekt.",
+  "WebappNotificationTitle": "Der er en opdatering til udvidelsen tilgængelig"
 }

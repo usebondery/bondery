@@ -24,6 +24,9 @@ pnpm run i18n:translate -- \
 - `--locales cs,de` limits the locales. The default is all 26 non-English locales.
 - `--dry-run` prints the translations and writes nothing. Run it first.
 - `--overwrite` replaces keys that a locale already has. Without it only missing keys are translated.
+- `--overwrite-identical` replaces keys whose locale value still equals English, including a copy that only drops the final period, and mixed leftovers that still hold a long English run.
+- `--overwrite-contaminated` replaces confirmed copies and neighbor-language markers: Bulgarian from Russian, Serbian from German, Croatian, or Polish, Croatian from Polish, Polish from Czech or Slovak, Slovenian from Slovak or Czech, Ukrainian from Russian, Slovak from Czech, Italian from Portuguese, Danish from Swedish, plus Serbian Cyrillic. Cyrillic Serbian is transliterated to Latin. Extra plural keys use the English `_other` sentence as the source.
+- `--all-files` walks every catalog file. `--file` is then optional.
 - `pnpm run i18n:translate -- --list-languages` shows the DeepL target languages.
 
 Add the English strings to `en` first. The tool reads English and never edits it.
@@ -31,7 +34,9 @@ Add the English strings to `en` first. The tool reads English and never edits it
 ## What the tool does
 
 - Sends only English catalog strings. Never send user data, names, emails, notes, or messages.
-- Keeps `{name}` and `{{support}}` placeholders and HTML tags, and refuses to write a translation that loses one. It also refuses one that loses `Bondery`, `GitHub`, `LinkedIn`, or another name from the do-not-translate list.
+- Replaces `{name}` and `{{support}}` placeholders and kept names with tokens before the DeepL call, then restores them. HTML tags stay in the source text. The tool refuses to write a translation that loses a placeholder, a tag, `Bondery`, `GitHub`, `LinkedIn`, or another name from the do-not-translate list.
+- Refuses a translation that still equals the English source, unless the value is on the keep-as-is list.
+- Writes Serbian in Latin. DeepL `SR` has no Latin target, so the tool transliterates Cyrillic output.
 - Sets the form of address that the locale profile requires (`prefer_less` for `tu`/`du`/`ty`, `prefer_more` for `vous`/`vy`/`вы`).
 - After a write, runs Biome `--write` on those catalogs so key order matches the repo formatter.
 

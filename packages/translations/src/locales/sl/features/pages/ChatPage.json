@@ -30,7 +30,7 @@
   },
   "ageDaysShort": "{count}d",
   "ageHoursShort": "{count}h",
-  "ageLessThanMinuteShort": "<1m",
+  "ageLessThanMinuteShort": "<1 m",
   "cancel": "Prekliči",
   "contactEmail": "E-pošta: {value}",
   "contactLastInteraction": "Zadnja interakcija: {date}",

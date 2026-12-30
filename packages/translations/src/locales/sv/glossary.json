@@ -7,13 +7,13 @@
     "interactionPlural": "interaktioner",
     "network": "nätverk",
     "person": "person",
-    "person_one": "{count} person",
-    "person_other": "{count} personer",
-    "tag": "etikett"
+    "person_one": "{count}-person",
+    "person_other": "{count}-användare",
+    "tag": "tagg"
   },
   "features": {
     "aiAssistant": "AI-assistent",
-    "fixAndMerge": "Åtgärda och slå ihop",
+    "fixAndMerge": "Korrigera och slå ihop",
     "keepInTouch": "Håll kontakten"
   },
   "product": {

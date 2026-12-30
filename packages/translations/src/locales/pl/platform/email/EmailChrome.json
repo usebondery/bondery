@@ -1,8 +1,8 @@
 {
-  "documentation": "dokumentácii",
-  "help": "Need help? Visit {{support}} or read our {{documentation}}.",
-  "internalNote": "Interná prevádzka · zákazníkovi sa neodosiela",
+  "documentation": "dokumentację",
+  "help": "Potrzebujesz pomocy? Wejdź na stronę {{support}} lub przeczytaj naszą {{documentation}}.",
+  "internalNote": "Wewnętrzne operacje · nie wysyłane do klienta",
   "logoAlt": "Bondery",
-  "manageNotifications": "Tyto notifikace spravujte v Bondery",
-  "support": "podporu"
+  "manageNotifications": "Zarządzaj tymi powiadomieniami w Bondery",
+  "support": "wsparcia"
 }

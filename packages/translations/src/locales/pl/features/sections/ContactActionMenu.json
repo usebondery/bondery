@@ -1,7 +1,7 @@
 {
-  "ActionsButton": "Akcia",
-  "CannotDeleteMyself": "Nemożesz usunąć svoju vlastnú vizitku",
-  "CannotMergeMyself": "Nemożesz zlúčiť svoju vlastnú vizitku s ostatnými",
+  "ActionsButton": "Działania",
+  "CannotDeleteMyself": "Nie możesz usunąć własnej wizytówki kontaktu",
+  "CannotMergeMyself": "Nie możesz scalić własnej wizytówki kontaktu z innymi",
   "DeleteContact": "Usuń kontakt",
   "DownloadVCard": "Pobierz vCard",
   "ExportError": "Nie udało się pobrać vCard",

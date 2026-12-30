@@ -1,11 +1,11 @@
 {
-  "AttributionLabel": "Kartenquellen",
-  "AttributionTooltip": "OpenStreetMap-Mitwirkende. Kacheln von OpenFreeMap.",
-  "ClusterCountAria": "{count} persone in questo posto",
-  "ClusterCountAria_one": "{count} persona in questo posto",
-  "ClusterCountAria_other": "{count} persone in questo posto",
-  "Location": "Standort",
-  "ZoomControls": "Kartenzoom",
-  "ZoomIn": "Hineinzoomen",
-  "ZoomOut": "Herauszoomen"
+  "AttributionLabel": "Attribuzione della mappa",
+  "AttributionTooltip": "Collaboratori di OpenStreetMap. Tessere fornite da OpenFreeMap.",
+  "ClusterCountAria": "Ci sono {count} persone qui",
+  "ClusterCountAria_one": "{count} qui",
+  "ClusterCountAria_other": "Ci sono {count} persone qui",
+  "Location": "Posizione",
+  "ZoomControls": "Zoom della mappa",
+  "ZoomIn": "Ingrandisci",
+  "ZoomOut": "Riduci lo zoom"
 }

@@ -1,34 +1,34 @@
 {
-  "AddPeopleToGroup": "Lägg till personer i gruppeen",
+  "AddPeopleToGroup": "Føj personer til gruppen",
   "ColorLabel": "Farve",
   "ContactCount": "Kontakter",
-  "Empty": "Inga kontakter kopplade till gruppeen end.",
-  "HeaderDescription": "Overblik över medlemmar i den valda gruppeen.",
-  "NoContactsFound": "Inga kontakter kopplade till gruppeen end.",
-  "NoContactsMatchSearch": "Ingen matchande kontakt blev fundet.",
+  "Empty": "Der er endnu ingen kontakter knyttet til denne gruppe.",
+  "HeaderDescription": "Oversigt over medlemmerne af den valgte gruppe.",
+  "NoContactsFound": "Der er endnu ingen kontakter knyttet til denne gruppe.",
+  "NoContactsMatchSearch": "Der blev ikke fundet en sådan kontakt.",
   "RemoveContact": {
     "CouldNotRemove": "Kunne ikke fjerne den person",
-    "ErrorDescription": "Kunde ikke slette kontakten från gruppeen. FörSøg igen.",
-    "LoadingDescription": "Opdaterr gruppemedlemmar…",
-    "LoadingTitle": "Tar bort kontakt",
+    "ErrorDescription": "Det var ikke muligt at fjerne kontakten fra gruppen. Prøv igen.",
+    "LoadingDescription": "Opdaterer gruppemedlemmer…",
+    "LoadingTitle": "Sletning af kontakt",
     "SuccessDescription": "Kontakt fjernet fra gruppen"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Kunne ikke fjerne disse personer",
-    "ErrorDescription": "Kunde ikke slette kontakter från gruppeen. FörSøg igen.",
-    "LoadingDescription": "Opdaterr gruppemedlemmar…",
-    "LoadingTitle": "Tar bort kontakter"
+    "ErrorDescription": "Det var ikke muligt at fjerne kontakter fra gruppen. Prøv igen.",
+    "LoadingDescription": "Opdaterer gruppemedlemmer…",
+    "LoadingTitle": "Sletning af kontakter"
   },
-  "RemoveFromGroup": "Slet från gruppe",
-  "Subtitle": "Kontakter som tillhör gruppeen.",
+  "RemoveFromGroup": "Fjern fra gruppe",
+  "Subtitle": "Kontakter, der er tildelt denne gruppe.",
   "Table": {
     "Avatar": "Avatar",
-    "LastInteraction": "Sidste interaktion",
-    "Location": "Plats",
+    "LastInteraction": "Seneste interaktion",
+    "Location": "Placering",
     "Name": "Navn",
-    "Socials": "Sociala medier",
-    "Title": "Rubrik"
+    "Socials": "Sociale medier",
+    "Title": "Overskrift"
   },
-  "ThisContactFallback": "den her kontakten",
+  "ThisContactFallback": "denne kontakt",
   "Title": "Gruppe: {label}"
 }

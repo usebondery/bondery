@@ -24,13 +24,13 @@
     "retry": "Pokušaj ponovo",
     "save": "Sačuvaj",
     "saveChanges": "Sačuvaj izmene",
-    "search": "Претрага…",
+    "search": "Pretraga…",
     "select": "Izaberi",
     "viewContacts": "Prikaži kontakte",
-    "viewGroup": "Приказ групе",
-    "viewInteraction": "Приказ интеракције",
+    "viewGroup": "Prikaz grupe",
+    "viewInteraction": "Prikaz interakcije",
     "viewMergedContact": "Prikaži spojeni kontakt",
-    "viewPerson": "Прикажи особу"
+    "viewPerson": "Prikaži osobu"
   },
   "app": {
     "description": "Open-source lični CRM za jače veze."
@@ -65,8 +65,8 @@
       "billing_pending_subscription_store_failed": "Čekajuća pretplata nije sačuvana.",
       "billing_subscription_upsert_failed": "Pretplata nije sačuvana.",
       "billing_user_lookup_failed": "Korisnik za naplatu nije pronađen.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Dostigli ste ograničenje uređaja. Uklonite uređaj, pa ponovo pokušajte.",
+      "carddav_device_not_found": "Ovaj uređaj nije pronađen.",
       "chat": "Sesija ćaskanja nije ažurirana.",
       "chat_quota_exceeded": "Prekoračena je kvota ćaskanja.",
       "chat_session_failed_to_create_session": "Sesija ćaskanja nije kreirana.",
@@ -248,7 +248,7 @@
     "closeToast": "Zatvori obaveštenje",
     "copyFailedDescription": "Izaberi tekst u polju i kopiraj ga odatle.",
     "couldNotCopy": "Kopiranje nije uspelo",
-    "couldNotSave": "Није могуће сачувати",
+    "couldNotSave": "Nije moguće sačuvati",
     "creating": "Kreiranje…",
     "deleting": "Brisanje…",
     "duplicating": "Dupliranje…",
@@ -259,7 +259,7 @@
     "savedTitle": "Sačuvano",
     "saving": "Čuvanje…",
     "sending": "Slanje…",
-    "tryAgain": "Покушајте поново",
+    "tryAgain": "Pokušaj ponovo",
     "unknownError": "Nepoznata greška"
   }
 }

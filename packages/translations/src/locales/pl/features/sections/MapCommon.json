@@ -1,11 +1,13 @@
 {
-  "AttributionLabel": "Zdroj mapy",
-  "AttributionTooltip": "Prispevatelé OpenStreetMap. Dlaždice od OpenFreeMap.",
-  "ClusterCountAria": "{count} osoby w tym miejscu",
+  "AttributionLabel": "Źródło mapy",
+  "AttributionTooltip": "Współtwórcy OpenStreetMap. Kafelki: OpenFreeMap.",
+  "ClusterCountAria": "{count} osób w tym miejscu",
+  "ClusterCountAria_few": "{count} osoby w tym miejscu",
+  "ClusterCountAria_many": "{count} osób w tym miejscu",
   "ClusterCountAria_one": "{count} osoba w tym miejscu",
-  "ClusterCountAria_other": "{count} osoby w tym miejscu",
-  "Location": "Poloha",
-  "ZoomControls": "Priblížení mapy",
-  "ZoomIn": "Priblížit",
-  "ZoomOut": "Oddálit"
+  "ClusterCountAria_other": "{count} osób w tym miejscu",
+  "Location": "Lokalizacja",
+  "ZoomControls": "Powiększenie mapy",
+  "ZoomIn": "Przybliż",
+  "ZoomOut": "Oddal"
 }

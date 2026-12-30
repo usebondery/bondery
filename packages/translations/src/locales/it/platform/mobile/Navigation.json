@@ -1,8 +1,8 @@
 {
-  "Add": "Aggiungere",
-  "CloseAddMenu": "Chiudere il menu Aggiungi",
+  "Add": "Aggiungi",
+  "CloseAddMenu": "Chiudi il menu \"Aggiungi\"",
   "Contacts": "Contatti",
-  "CreatePerson": "Creare una persona",
+  "CreatePerson": "Crea persona",
   "Settings": "Impostazioni",
-  "TabTapSearchHint": "Tocca per cercare contatti"
+  "TabTapSearchHint": "Tocca per cercare i contatti"
 }

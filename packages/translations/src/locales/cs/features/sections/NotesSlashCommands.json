@@ -5,7 +5,7 @@
   "BoldLabel": "Tučné",
   "BulletListDescription": "Nečíslovaný seznam",
   "BulletListLabel": "Odrážkový seznam",
-  "CodeDescription": "Monospace text",
+  "CodeDescription": "Text v monospaceovém písmu",
   "CodeLabel": "Vložený kód",
   "DateDescription": "Vložit dnešní datum",
   "DateLabel": "Datum",

@@ -1,14 +1,14 @@
 {
   "Concepts": {
-    "FixAndMerge": "correggere e unire",
+    "FixAndMerge": "correggi e unisci",
     "GroupDetail": "questo gruppo",
-    "Groups": "gruppi",
+    "Groups": "Gruppi",
     "Home": "home",
-    "KeepInTouch": "resta in contatto",
+    "KeepInTouch": "Resta in contatto",
     "Map": "la mappa",
-    "People": "persone",
-    "PersonDetails": "dettagli della persona",
-    "Timeline": "interazioni"
+    "People": "Persone",
+    "PersonDetails": "Dettagli sulla persona",
+    "Timeline": "Interazioni"
   },
   "HelpLabel": "Scopri di più",
   "LearnMoreAbout": "Scopri di più su {concept}"

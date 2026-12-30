@@ -1,16 +1,16 @@
 {
-  "CheckingAgain": "Ny kontroll om {seconds} s…",
-  "Description": "Ditt konto er sikkert og du er fortfarande inloggad. Vi fortsæter kontrollera anslutningen – det tar oftast bara en stund.",
-  "MetadataTitle": "Tjenesten er otilgængelig",
-  "Retry": "FörSøg igen",
-  "StatusChecking": "Kontrollerar anslutningen…",
-  "StatusDegraded": "Vissa funktioner er långsamma just nu",
-  "StatusOffline": "Bondery er midlertidigt otilgængeligt",
-  "StatusOnline": "Tilbage online. Du omdirigeras…",
-  "StatusPageLink": "Visa statussida",
+  "CheckingAgain": "Tjekker igen i {seconds}'erne…",
+  "Description": "Din konto er sikker, og du er stadig logget ind. Vi holder øje med det – det tager normalt ikke lang tid.",
+  "MetadataTitle": "Tjenesten er ikke tilgængelig",
+  "Retry": "Prøv igen",
+  "StatusChecking": "Kontrollerer forbindelse…",
+  "StatusDegraded": "Nogle funktioner kan være langsomme i øjeblikket",
+  "StatusOffline": "Bondery er midlertidigt ikke tilgængelig",
+  "StatusOnline": "Tilbage online. Vi tager dig tilbage…",
+  "StatusPageLink": "Vis statusside",
   "TechnicalBackendStatus": "Backend: {status}",
-  "TechnicalDetails": "Tekniskal detaljer",
+  "TechnicalDetails": "Tekniske detaljer",
   "TechnicalHttpStatus": "HTTP-status: {status}",
-  "TechnicalUnreachable": "otilgængelig",
-  "Title": "Anslutningsproblem"
+  "TechnicalUnreachable": "utilgængelig",
+  "Title": "Vi har problemer med at oprette forbindelse"
 }

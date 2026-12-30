@@ -2,7 +2,7 @@
   "CouldNotFinish": "Не удалось завершить настройку",
   "Import": {
     "ChoosePlatform": "С какой платформы вы запросили экспорт?",
-    "Description": "Перенесите существующую сеть из LinkedIn, Instagram или добавьте вручную.",
+    "Description": "Перенесите существующую сеть в Bondery из LinkedIn, Instagram или добавьте людей вручную.",
     "Finish": "Начать",
     "Instagram": "Импорт из Instagram",
     "InstagramDescription": "Загрузите данные подписчиков Instagram.",

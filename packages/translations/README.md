@@ -152,9 +152,10 @@ pnpm run check:i18n:lint       # hardcoded strings (webapp + mobile; website exc
 pnpm run i18n:status           # local i18next-cli completeness (not authoritative for namespace hooks)
 pnpm run i18n:types            # regenerate src/generated/i18next-cli/*.d.ts
 pnpm run check:i18n:structure  # Bondery manifest / Languages exonym / forbidden-pattern rules
+pnpm run check:i18n:quality    # English leftovers, script, unused plurals, brands, confirmed copies
 ```
 
-CI runs `pnpm run check:i18n` (structure, types, usage, lint). API error translations are validated by `pnpm run check:api-errors`. Use `pnpm run i18n:status` locally only — it runs i18next-cli against the flat mirror and is not authoritative for namespace-scoped hooks.
+CI runs `pnpm run check:i18n` (structure, types, usage, quality, lint). API error translations are validated by `pnpm run check:api-errors`. Use `pnpm run i18n:status` locally only — it runs i18next-cli against the flat mirror and is not authoritative for namespace-scoped hooks.
 
 Suppress intentional literals with `i18next-instrument-ignore` or `i18next-instrument-ignore-next-line` in source.
 

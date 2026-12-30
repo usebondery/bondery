@@ -1,11 +1,11 @@
 {
-  "AttributionLabel": "Kortkilder",
-  "AttributionTooltip": "OpenStreetMap-bidrag. Brickor från OpenFreeMap.",
-  "ClusterCountAria": "{count} personer på dette sted",
-  "ClusterCountAria_one": "{count} person på dette sted",
-  "ClusterCountAria_other": "{count} personer på dette sted",
-  "Location": "Plats",
-  "ZoomControls": "Kartzoom",
-  "ZoomIn": "Zooma in",
-  "ZoomOut": "Zooma ut"
+  "AttributionLabel": "Kortkildeangivelse",
+  "AttributionTooltip": "OpenStreetMap-bidragydere. Kortfliser fra OpenFreeMap.",
+  "ClusterCountAria": "{count}-folk her",
+  "ClusterCountAria_one": "{count}-person på dette sted",
+  "ClusterCountAria_other": "{count}-folk her",
+  "Location": "Placering",
+  "ZoomControls": "Kortzoom",
+  "ZoomIn": "Zoom ind",
+  "ZoomOut": "Zoom ud"
 }

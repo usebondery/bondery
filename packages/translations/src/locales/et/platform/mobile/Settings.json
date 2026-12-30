@@ -4,7 +4,7 @@
   "AccountLoadErrorDescription": "Kontrolli ühendust ja proovi uuesti.",
   "AccountLoadErrorTitle": "Kontot ei õnnestunud laadida",
   "ApiServerNotConfigured": "Pole seadistatud",
-  "ApiServerUrl": "API server",
+  "ApiServerUrl": "API-server",
   "AppVersion": "Rakenduse versioon",
   "AppVersionCheckFailed": "Uuendusi ei õnnestunud kontrollida",
   "AppVersionChecking": "Kontrollin uuendusi…",

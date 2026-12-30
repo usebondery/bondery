@@ -1,22 +1,22 @@
 {
   "Category": {
-    "Activities": "Активности",
-    "Animals": "Животные",
-    "Buildings": "Здания",
-    "Celebrations": "Праздники",
-    "Food": "Еда",
-    "Hearts": "Сердца",
-    "Humans": "Люди",
-    "Miscellaneous": "Разное",
+    "Activities": "Дейности",
+    "Animals": "Животни",
+    "Buildings": "Сгради",
+    "Celebrations": "Празници",
+    "Food": "Храна",
+    "Hearts": "Сърца",
+    "Humans": "Хора",
+    "Miscellaneous": "Разнообразни",
     "Nature": "Природа",
-    "Objects": "Предметы",
+    "Objects": "Обекти",
     "Sports": "Спорт",
-    "Travel": "Путешествия",
+    "Travel": "Пътуване",
     "Work": "Работа"
   },
-  "EmptySearch": "Эмодзи не найдены",
-  "RandomAccessibilityLabel": "Выбрать случайное эмодзи",
-  "SearchPlaceholder": "Искать эмодзи…",
-  "SheetTitle": "Эмодзи",
-  "TriggerAccessibilityHint": "Открывает выбор эмодзи"
+  "EmptySearch": "Не са открити емоджита",
+  "RandomAccessibilityLabel": "Изберете произволно емоджи",
+  "SearchPlaceholder": "Търсене на емоджита…",
+  "SheetTitle": "Емоджи",
+  "TriggerAccessibilityHint": "Отваря избор на емоджита"
 }

@@ -3,74 +3,74 @@
     "StoryTitle": "Sådan startede Bondery"
   },
   "AiClients": {
-    "WorksWith": "Arbejder med"
+    "WorksWith": "Fungerer med"
   },
   "Bento": {
     "Assistant": {
-      "Description": "Giv Claude eller en hvilken som helst MCP-klient din kontaktliste.",
+      "Description": "Giv Claude eller en hvilken som helst MCP-klient din kontaktbog.",
       "Title": "Dit netværk, i din AI"
     },
     "KeepInTouch": {
-      "Description": "Fødselsdage og jubilæer lander i din indbakke i god tid.",
+      "Description": "Fødselsdage og jubilæer dukker op i din indbakke i god tid.",
       "Title": "E-mail-påmindelser om vigtige datoer"
     },
     "Network": {
-      "Description": "Søg i dit netværk. Se, hvem der er i en by, inden du tager af sted.",
-      "Title": "Find hvem som helst"
+      "Description": "Søg i dit netværk. Se, hvem der er i en by, inden du tager afsted.",
+      "Title": "Find en person"
     },
     "Sources": {
       "Description": "Alle kilder samles i én liste, inklusive dubletter.",
       "Title": "Alle de mennesker, du har mødt, samlet ét sted"
     },
     "Spreadsheet": {
-      "Description": "Dine kontakter fortjener mere end et regneark eller notater på telefonen.",
+      "Description": "Dine kontakter fortjener mere end et regneark eller noter på telefonen.",
       "Title": "Bedre end et regneark"
     },
     "Timeline": {
-      "Description": "Noter og historik om hver enkelt person.",
+      "Description": "Noter og historik om hver person.",
       "Title": "Husk hver eneste samtale"
     }
   },
   "Contact": {
     "Discord": "Chat med os på Discord",
-    "Reddit": "Skriv et indlæg på vores Reddit",
+    "Reddit": "Indlæg på vores Reddit",
     "Subtitle": "Har du spørgsmål eller feedback? Vi er her for at hjælpe eller bare for at sludre!",
     "Title": "Kontakt os"
   },
   "Cta": {
-    "Button": "Begynd at opbygge dit netværk",
+    "Button": "Kom i gang med at opbygge dit netværk",
     "Title": "Er du klar til at organisere dit netværk?"
   },
   "Faq": {
     "Items": {
       "Free": {
-        "Answer": "Ja. Bondery er gratis med alle de vigtigste funktioner. Der findes en premium-version med yderligere funktioner, men den centrale personlige PRM-funktionalitet vil altid være gratis.",
+        "Answer": "Ja. Bondery er gratis med alle de vigtigste funktioner. Der findes en premium-version med yderligere funktioner, men de vigtigste personlige funktioner i PRM vil altid være gratis.",
         "Question": "Er Bondery gratis at bruge?"
       },
       "Private": {
-        "Answer": "Bondery er et privatlivsorienteret open source-projekt. Dine relationsdata håndteres med fokus på brugerkontrol og gennemsigtighed. Vi vil aldrig sælge dine data eller bruge dem til reklameformål.",
+        "Answer": "Bondery prioriterer privatlivets fred og er open source. Dine relationsdata håndteres med fokus på brugerkontrol og gennemsigtighed. Vi vil aldrig sælge dine data eller bruge dem til reklameformål.",
         "Question": "Er mine data beskyttet i Bondery?"
       },
       "SelfHost": {
         "Answer": "Ja. Bondery er open source og leveres med en Docker Compose-stack til selvhosting. Se vejledningen til selvhosting i dokumentationen.",
-        "DocsLinkLabel": "Vejledning i selvhosting i dokumentationen",
+        "DocsLinkLabel": "Vejledning til selvhosting i dokumentationen",
         "Question": "Kan jeg selv hoste Bondery?"
       },
       "WhatIs": {
-        "Answer": "Bondery er et open source-CRM-system (= PRM) til privat brug, der hjælper dig med at holde styr på relationer, huske vigtige detaljer og holde kontakten med dit netværk.",
+        "Answer": "Bondery er et open source-CRM-system til privat brug (=PRM), der hjælper dig med at holde styr på dine relationer, huske vigtige detaljer og holde kontakten med dit netværk.",
         "Question": "Hvad er Bondery?"
       }
     },
     "Title": "Ofte stillede spørgsmål"
   },
   "Features": {
-    "Title": "Alt, hvad du har brug for til at skabe stærkere bånd"
+    "Title": "Alt, hvad du behøver for at skabe stærkere bånd"
   },
   "Footer": {
     "Groups": {
       "Company": "Virksomhed",
       "Connect": "Følg os",
-      "Legal": "Juridisk",
+      "Legal": "Juridiske oplysninger",
       "Product": "Produkt"
     },
     "Links": {
@@ -86,7 +86,7 @@
       "Terms": "Brugsbetingelser"
     },
     "Theme": {
-      "Aria": "Tema",
+      "Aria": "Farveskema",
       "Dark": "Mørk",
       "Light": "Lys",
       "System": "System"
@@ -101,7 +101,7 @@
       "OpenNavigationMenu": "Åbn navigationsmenuen",
       "PrimaryNavigation": "Primær navigation"
     },
-    "LoginOrSignUp": "Log ind eller opret en konto",
+    "LoginOrSignUp": "Log ind eller Opret konto",
     "Nav": {
       "Blog": "Blog",
       "Docs": "Dokumenter",
@@ -111,20 +111,20 @@
     "NavigationTitle": "Navigation"
   },
   "Hero": {
-    "ImageAlt": "Bondery-startskærm med tidslinje over interaktioner, kontaktstatistikker og påmindelser",
+    "ImageAlt": "Bondery-startskærm med tidslinje for interaktioner, kontaktstatistikker og påmindelser",
     "LearnMore": "Læs mere",
     "Subtitle": "Bondery er et personligt CRM-system, der samler alle, du nogensinde har mødt, på ét sted, holder dem synkroniseret og minder dig om at holde kontakten.",
     "Title": "Skab stærkere bånd"
   },
-  "LanguageSearch": "Søgesprog…",
+  "LanguageSearch": "Søg på sprog…",
   "Logo": {
-    "HomepageAriaLabel": "Bonderys hjemmeside"
+    "HomepageAriaLabel": "Bondery-hjemmeside"
   },
   "Meta": {
     "ContactDescription": "Kontakt Bondery-teamet for support, feedback og forespørgsler om partnerskab.",
     "ContactTitle": "Kontakt",
     "HomeImageAlt": "Bondery: Administrer dine personlige og professionelle relationer",
-    "SiteDescription": "Bondery er et open source-PRM-værktøj (Personal Relationship Manager), der hjælper dig med at holde styr på dine relationer, huske detaljer og holde kontakten med dit netværk.",
+    "SiteDescription": "Bondery er et open source-program baseret på PRM (Personal Relationship Manager), der hjælper dig med at holde styr på dine relationer, huske detaljer og holde kontakten med dit netværk.",
     "SiteTitle": "Bondery: Det open source-baserede personlige CRM-system til at opbygge bedre relationer"
   },
   "Pricing": {
@@ -143,11 +143,11 @@
         "AiAssistant": "AI-assistent",
         "PrioritySupport": "Prioriteret support",
         "SmartSearch": "Smart søgning",
-        "WritingCopilot": "Skriver copilot"
+        "WritingCopilot": "Skrivehjælp"
       },
       "Name": "Premium",
       "Period": "/måned",
-      "Price": "10 $",
+      "Price": "10 dollar",
       "Tagline": "Til avancerede brugere."
     },
     "Title": "Enkel prisstruktur"
@@ -156,16 +156,16 @@
     "Points": {
       "EuHosted": "Hostet i EU",
       "OpenSource": "Open source (AGPL-3.0)",
-      "SelfHostOrExport": "Selvhost eller eksporter når som helst"
+      "SelfHostOrExport": "Selvhosting eller eksport når som helst"
     },
     "SelfHostingGuide": "Vejledning til selvhosting",
-    "Title": "Privat fra starten. Det er dit at beholde.",
-    "ViewOnGitHub": "Se på GitHub"
+    "Title": "Privat fra starten. Det er dit.",
+    "ViewOnGitHub": "Vis på GitHub"
   },
   "Team": {
     "Members": {
       "Sveetya": {
-        "Description": "Lagde grundstenen.",
+        "Description": "Grundlaget er lagt.",
         "Role": "Grundlægger"
       }
     },

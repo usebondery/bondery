@@ -1,9 +1,9 @@
 {
   "AcceptMerge": "Spoji",
   "ActiveRecommendations": "Aktivno",
-  "CouldNotDecline": "Није било могуће одбити тај предлог",
-  "CouldNotRefresh": "Није било могуће освежити предлоге",
-  "CouldNotRestore": "Није било могуће вратити тај предлог",
+  "CouldNotDecline": "Nije bilo moguće odbiti taj predlog",
+  "CouldNotRefresh": "Nije bilo moguće osvežiti predloge",
+  "CouldNotRestore": "Nije bilo moguće vratiti taj predlog",
   "DeclineError": "Odbijanje predloga za spajanje nije uspjelo",
   "DeclineMerge": "Odbiti",
   "Description": "Pregledaj i riješi predložene duplikate kontakata.",

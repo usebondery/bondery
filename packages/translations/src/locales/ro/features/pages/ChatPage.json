@@ -1,5 +1,5 @@
 {
-  "actionsButton": "Actions",
+  "actionsButton": "Acțiuni",
   "activity": {
     "create_contact": "Se creează un contact",
     "create_group": "Se creează un grup",
@@ -29,10 +29,10 @@
     "withName": "{action}: {name}"
   },
   "ageDaysShort": "{count}z",
-  "ageHoursShort": "{count}h",
+  "ageHoursShort": "{count} ore",
   "ageLessThanMinuteShort": "<1m",
   "cancel": "Anula",
-  "contactEmail": "Email: {value}",
+  "contactEmail": "E-mail: {value}",
   "contactLastInteraction": "Ultima interacțiune: {date}",
   "contactPhone": "Telefon: {value}",
   "copyMessage": "Copiază mesajul",
@@ -103,20 +103,20 @@
     "WhoWorksInDesign": "Pe cine cunosc care lucrează în design?"
   },
   "send": "Trimite mesaj",
-  "sessions": "Conversations",
+  "sessions": "Conversații",
   "speakError": "Nu s-a putut citi mesajul cu voce tare",
   "speakMessage": "Citește cu voce tare",
-  "speakPause": "Pause",
+  "speakPause": "Pauză",
   "speakPreparing": "Se pregătește",
   "speakResume": "Reia",
   "speakTokenGroup": "Grup {name}",
   "speakTokenInteraction": "Interacțiune {title}",
-  "speakTokenPerson": "Contact {name}",
+  "speakTokenPerson": "Contactați-l pe {name}",
   "speakTokenTag": "Etichetă {name}",
   "speakUnsupported": "Citirea cu voce tare nu este disponibilă în acest browser",
   "stop": "Oprește",
-  "title": "Chats",
+  "title": "Chat-uri",
   "tryAskingMe": "Încearcă să mă întrebi:",
   "untitledSession": "Conversație nouă",
-  "upgradeToPremium": "Upgrade to Premium"
+  "upgradeToPremium": "Treceți la versiunea Premium"
 }

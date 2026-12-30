@@ -9,14 +9,14 @@
   "Enrich": "Obogaćivanje",
   "EnrichAll": "Obogati sve",
   "HelpTooltip": "Preuzmi najnovije podatke sa LinkedIn profila u ovaj kontakt. Klikni da saznaš kako funkcioniše obogaćivanje.",
-  "Pause": "Pausieren",
+  "Pause": "Pauza",
   "PausingTooltip": "Trenutni kontakt se završava, a zatim pauzira…",
   "PersonEligibleLabel": "Ovaj kontakt bi mogao biti obogaćen podacima sa LinkedIn-a",
   "ProcessingPerson": "{name}obogaćava se…",
   "ProgressLabel": "Obogaćivanje:{completed}Od{totalEligible}Gotovo",
-  "ProgressLabelWithFailed": "Obogaćivanje:{completed}Od{totalEligible}Gotovo{failed}Неуспех",
-  "Resume": "Fortsetzen",
-  "ResumeLabel": "Obogaćivanje prekinuto:{completed}□ urađeno{pending}Необрађени",
+  "ProgressLabelWithFailed": "Obogaćivanje:{completed}Od{totalEligible}Gotovo{failed}Neuspeh",
+  "Resume": "Nastavi",
+  "ResumeLabel": "Obogaćivanje prekinuto:{completed}□ urađeno{pending}Neobrađeni",
   "SkipRemaining": "Preskoči preostale",
   "Tooltip": "Ovi kontakti imaju LinkedIn profil, ali još uvek nisu obogaćeni. Obogatite ih da biste preuzeli najnoviju radnu biografiju, obrazovanje i biografiju."
 }

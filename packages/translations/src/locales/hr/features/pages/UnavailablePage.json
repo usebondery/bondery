@@ -10,7 +10,7 @@
   "StatusPageLink": "Pogledati stranicu statusa",
   "TechnicalBackendStatus": "Pozadina: {status}",
   "TechnicalDetails": "Tehnički detalji",
-  "TechnicalHttpStatus": "HTTP status: {status}",
+  "TechnicalHttpStatus": "HTTP stanje: {status}",
   "TechnicalUnreachable": "nedostupan",
   "Title": "Imamo poteškoća sa spajanjem"
 }

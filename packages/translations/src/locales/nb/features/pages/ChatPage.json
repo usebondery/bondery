@@ -30,7 +30,7 @@
   },
   "ageDaysShort": "{count}d",
   "ageHoursShort": "{count}t",
-  "ageLessThanMinuteShort": "<1m",
+  "ageLessThanMinuteShort": "<1 m",
   "cancel": "Avbryt",
   "contactEmail": "E-post: {value}",
   "contactLastInteraction": "Siste interaksjon: {date}",

@@ -28,7 +28,7 @@
   "SearchPlaceholder": "Nach Name suchen…",
   "Sentence": "<source>{source}</source> ist {type} von <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> und <target>{target}</target> sind verbunden.",
-  "Title": "Graph",
+  "Title": "Grafik",
   "ToggleGroups": "Gruppenhintergründe",
   "ToggleHubs": "Firmen und Schulen",
   "Truncated": "Diese Ansicht endet bei 500 Personen, 1.000 Verknüpfungen und 40 Firmen oder Schulen.",

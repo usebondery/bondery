@@ -1,22 +1,22 @@
 {
   "Category": {
-    "Activities": "Активности",
-    "Animals": "Животние",
-    "Buildings": "Здания",
-    "Celebrations": "Праздники",
-    "Food": "Еда",
-    "Hearts": "Сердца",
+    "Activities": "Дії",
+    "Animals": "Тварини",
+    "Buildings": "Будівлі",
+    "Celebrations": "Святкування",
+    "Food": "Їжа",
+    "Hearts": "Сердечка",
     "Humans": "Люди",
-    "Miscellaneous": "Разное",
+    "Miscellaneous": "Різне",
     "Nature": "Природа",
-    "Objects": "Предмети",
+    "Objects": "Об'єкти",
     "Sports": "Спорт",
-    "Travel": "Путешествия",
+    "Travel": "Подорож",
     "Work": "Робота"
   },
   "EmptySearch": "Емодзі не знайдено",
-  "RandomAccessibilityLabel": "Вибрати случайное емодзи",
-  "SearchPlaceholder": "Шукати емодзи…",
-  "SheetTitle": "Емодзи",
-  "TriggerAccessibilityHint": "Откривает вибор емодзи"
+  "RandomAccessibilityLabel": "Виберіть випадковий смайлик",
+  "SearchPlaceholder": "Пошук емодзі…",
+  "SheetTitle": "Емодзі",
+  "TriggerAccessibilityHint": "Відкриває меню вибору емодзі"
 }

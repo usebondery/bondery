@@ -1,13 +1,13 @@
 {
-  "AttachProfilePhoto": "Anexar uma fotografia a este contatto",
-  "Cancel": "Annullare",
-  "ConfirmPhoto": "Confirmar fotografia",
-  "DragImageHere": "Arraste uma imagem per aqui ou clique per selezionare",
-  "InvalidFile": "Ficheiro inválido",
-  "PhotoUpdateError": "Impossibile atualizar a fotografia do contatto",
-  "PleaseWait": "Aguarde",
-  "TitleModal": "Carregar fotografia do contatto",
+  "AttachProfilePhoto": "Allega una foto per questo contatto",
+  "Cancel": "Annulla",
+  "ConfirmPhoto": "Conferma foto",
+  "DragImageHere": "Trascina l'immagine qui o clicca per selezionarla",
+  "InvalidFile": "File non valido",
+  "PhotoUpdateError": "Impossibile aggiornare la foto del contatto",
+  "PleaseWait": "Attendi, per favore",
+  "TitleModal": "Carica la foto del contatto",
   "UpdateError": "Impossibile aggiornare la foto",
-  "UpdateProfilePhoto": "Atualizar fotografia do contatto",
-  "UploadingPhoto": "A carregar…"
+  "UpdateProfilePhoto": "Aggiorna foto del contatto",
+  "UploadingPhoto": "Caricamento in corso…"
 }

@@ -28,7 +28,7 @@
   "SearchPlaceholder": "Căutare după nume…",
   "Sentence": "<source>{source}</source> este {type} a lui <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> și <target>{target}</target> sunt conectați.",
-  "Title": "Graph",
+  "Title": "Grafic",
   "ToggleGroups": "Fundal grupuri",
   "ToggleHubs": "Companii și școli",
   "Truncated": "Această vizualizare se oprește la 500 de persoane, 1.000 de legături și 40 de companii sau școli.",

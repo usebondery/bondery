@@ -1,5 +1,5 @@
 {
-  "CouldNotSend": "Није могуће послати повратне информације",
+  "CouldNotSend": "Nije moguće poslati povratne informacije",
   "Description": "Pomozi nam poboljšati Bondery podijelivši mišljenje. <3",
   "ErrorMessage": "Slanje povratne informacije nije uspjelo. Pokušaj ponovno.",
   "GeneralFeedbackLabel": "Imaš li komentar, predlog ili grešku za podijeliti?",
@@ -7,7 +7,7 @@
   "NpsLabel": "Od 0 do 10, koliko je vjerojatno da ćeš preporučiti Bondery prijatelju ili kolegi?",
   "NpsReasonLabel": "Zašto je ocjena {score}?",
   "NpsReasonPlaceholder": "Zato što je značajka korisna/ima grešku/nedostaje…",
-  "SentTitle": "Повратна информација послата",
+  "SentTitle": "Povratna informacija poslata",
   "SubmitButton": "Poslati povratnu informaciju razvojnom timu",
   "SubmittingMessage": "Pričekaj dok šaljem tvoju povratnu informaciju",
   "SubmittingTitle": "Šaljem povratnu informaciju…",

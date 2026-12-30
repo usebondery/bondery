@@ -1,6 +1,6 @@
 {
   "Assistant": {
-    "Logged": "Prihlásený",
+    "Logged": "Zaznamenané",
     "Scenarios": {
       "Alan": {
         "Answer": "{birthday}. Miluje beh. Vyskúšaj si pár trailových topánok.",
@@ -19,7 +19,7 @@
         "Question": "Kto je Katherine Johnson a odkiaľ ju poznám?"
       },
       "LogCoffee": {
-        "Answer": "Prihlásený na časovej osi Ady.",
+        "Answer": "Zaznamenané na časovej osi Ady.",
         "LoggedNote": "Jej nadchádzajúce uvedenie na trh",
         "LoggedTitle": "Káva s Adou",
         "Question": "Stretol som sa s Adou na káve a rozprávali sme sa o jej nadchádzajúcom uvedení na trh."
@@ -103,9 +103,9 @@
   },
   "Spreadsheet": {
     "Company": "Spoločnosť",
-    "MetOn": "{date} stretnutia",
+    "MetOn": "Stretnutie {date}",
     "Name": "Meno",
-    "When": "Met"
+    "When": "Stretnutie"
   },
   "Timeline": {
     "Call": {
@@ -121,7 +121,7 @@
     "Party": {
       "Date": "30. augusta 2026",
       "Note": "Stretol som sa s Grace a Margaret",
-      "Title": "Zahájenie"
+      "Title": "Otvárací večierok"
     }
   }
 }

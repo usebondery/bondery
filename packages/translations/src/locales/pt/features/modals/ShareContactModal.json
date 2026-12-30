@@ -9,7 +9,7 @@
   "Fields": {
     "addresses": "Moradas",
     "avatar": "Avatar",
-    "emails": "Emails",
+    "emails": "E-mails",
     "facebook": "Facebook",
     "headline": "Título",
     "importantDates": "Datas importantes",
@@ -20,7 +20,7 @@
     "notes": "Notas",
     "phones": "Telefones",
     "signal": "Signal",
-    "website": "Website",
+    "website": "Sítio Web",
     "whatsapp": "WhatsApp"
   },
   "InvalidEmailError": "Introduza um endereço de email válido.",

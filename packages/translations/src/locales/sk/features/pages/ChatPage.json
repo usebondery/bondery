@@ -28,9 +28,9 @@
     "update_relationship": "Aktualizuje sa vzťah",
     "withName": "{action}: {name}"
   },
-  "ageDaysShort": "{count}d",
-  "ageHoursShort": "{count}h",
-  "ageLessThanMinuteShort": "<1m",
+  "ageDaysShort": "{count} dní",
+  "ageHoursShort": "{count} h",
+  "ageLessThanMinuteShort": "<1 m",
   "cancel": "Zrušiť",
   "contactEmail": "E-mail: {value}",
   "contactLastInteraction": "Posledná interakcia: {date}",

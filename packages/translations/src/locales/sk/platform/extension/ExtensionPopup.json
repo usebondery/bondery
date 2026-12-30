@@ -12,13 +12,13 @@
     "AddInteraction": "Pridať interakciu s touto osobou"
   },
   "Settings": {
-    "ApiServer": "API server",
-    "SignOut": "Odhlásiť se"
+    "ApiServer": "Server API",
+    "SignOut": "Odhlásiť sa"
   },
   "UpdateRequired": {
     "Description": "Vaše rozšírenie Bondery je zastaralé a nemusí fungovať správne. Aktualizujte ho, aby ste mohli pokračovať.",
-    "OpenExtensionsPage": "Otvoriť stránku rozšírenie",
-    "Title": "Je vyžadována aktualizácia"
+    "OpenExtensionsPage": "Otvoriť stránku rozšírení",
+    "Title": "Vyžaduje sa aktualizácia"
   },
   "Welcome": {
     "ConnectButton": "Pripojiť účet Bondery",

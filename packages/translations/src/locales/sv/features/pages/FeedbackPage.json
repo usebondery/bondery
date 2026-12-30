@@ -1,15 +1,15 @@
 {
   "CouldNotSend": "Det gick inte att skicka feedback",
-  "Description": "Hjälp oss förbättra Bondery genom att dela dina tankar. <3",
-  "ErrorMessage": "Kunde inte skicka feedback. Försök igen.",
-  "GeneralFeedbackLabel": "Har du feedback, tips eller buggar att dela?",
+  "Description": "Hjälp oss att förbättra Bondery genom att dela med dig av dina synpunkter. <3",
+  "ErrorMessage": "Det gick inte att skicka feedback. Försök igen.",
+  "GeneralFeedbackLabel": "Har du synpunkter, tips eller felrapporter du vill dela med dig av?",
   "GeneralFeedbackPlaceholder": "Jag gillar ogillar den här delen av appen… Jag skulle vilja att det här lades till… Jag hade problem med…",
-  "NpsLabel": "På en skala 0–10: Hur sannolikt är det att du rekommenderar Bondery till en vän eller kollega?",
+  "NpsLabel": "På en skala från 0 till 10, hur sannolikt är det att du skulle rekommendera Bondery till en vän eller kollega?",
   "NpsReasonLabel": "Varför valde du betyget {score}?",
-  "NpsReasonPlaceholder": "För att jag tyckte den här funktionen var användbar/felaktig/saknades…",
+  "NpsReasonPlaceholder": "Eftersom jag tyckte att den här funktionen var användbar/buggig/saknades…",
   "SentTitle": "Feedback skickad",
   "SubmitButton": "Skicka feedback till utvecklarna",
-  "SubmittingMessage": "Vänta medan vi skickar din feedback",
+  "SubmittingMessage": "Vänligen vänta medan vi skickar vidare din feedback",
   "SubmittingTitle": "Skickar feedback…",
   "Title": "Feedback"
 }

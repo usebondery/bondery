@@ -2,12 +2,12 @@
   "AttachProfilePhoto": "Pripojte fotku pre tento kontakt",
   "Cancel": "Zrušiť",
   "ConfirmPhoto": "Potvrdiť fotku",
-  "DragImageHere": "Pretiahnite obrázok sem alebo kliknete pre výber",
+  "DragImageHere": "Pretiahnite obrázok sem alebo kliknite na výber",
   "InvalidFile": "Neplatný súbor",
   "PhotoUpdateError": "Nepodarilo sa aktualizovať fotku kontaktu",
   "PleaseWait": "Počkajte",
   "TitleModal": "Nahrať fotku kontaktu",
   "UpdateError": "Nepodarilo sa aktualizovať fotografiu",
   "UpdateProfilePhoto": "Aktualizovať fotku kontaktu",
-  "UploadingPhoto": "Nahrávání…"
+  "UploadingPhoto": "Nahráva sa…"
 }

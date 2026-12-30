@@ -1,15 +1,15 @@
 {
   "Concepts": {
-    "FixAndMerge": "oprave a slučování",
-    "GroupDetail": "tejto skupíne",
+    "FixAndMerge": "oprave a zlúčení",
+    "GroupDetail": "tejto skupine",
     "Groups": "skupinách",
     "Home": "domovskej stránke",
-    "KeepInTouch": "udržování kontaktu",
+    "KeepInTouch": "udržiavaní kontaktu",
     "Map": "mape",
-    "People": "lidech",
+    "People": "ľuďoch",
     "PersonDetails": "detailu osoby",
-    "Timeline": "událostech"
+    "Timeline": "interakciách"
   },
-  "HelpLabel": "Zjistit více",
-  "LearnMoreAbout": "Zjistit více o: {concept}"
+  "HelpLabel": "Zistiť viac",
+  "LearnMoreAbout": "Zistiť viac o {concept}"
 }

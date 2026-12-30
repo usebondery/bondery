@@ -1,10 +1,10 @@
 {
-  "ActionsButton": "Akcia",
-  "CannotDeleteMyself": "Nemožete zmazat svoju vlastnú vizitku",
-  "CannotMergeMyself": "Nemožete zlúčit svoju vlastnú vizitku s ostatnými",
+  "ActionsButton": "Dejanja",
+  "CannotDeleteMyself": "Svoje vizitke ne moreš izbrisati",
+  "CannotMergeMyself": "Svoje vizitke ne moreš združiti z drugimi",
   "DeleteContact": "Izbrisati stik",
-  "DownloadVCard": "Stiahnut vCard",
+  "DownloadVCard": "Prenesti vCard",
   "ExportError": "vCard ni bilo mogoče prenesti",
-  "ExportErrorDescription": "Ni bilo mogoče exportovat stik. Poskusi to znova.",
+  "ExportErrorDescription": "Stika ni bilo mogoče izvoziti. Poskusi znova.",
   "ExportSuccessDescription": "vCard prenesena"
 }

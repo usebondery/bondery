@@ -1,13 +1,13 @@
 {
   "Create": "Добавяне в Bondery",
-  "Creating": "Создание човека…",
-  "ErrorDescription": "При создании этого човека что-то пошло не так.",
+  "Creating": "Създаване на човек…",
+  "ErrorDescription": "Възникна проблем при създаването на този потребител.",
   "ErrorTitle": "Неуспешно създаване човека",
-  "FullNameLabel": "Полное имя",
-  "FullNamePlaceholder": "например, Анна Иванова",
-  "InvalidName": "Укажите корректное имя",
-  "NameRequired": "Укажите имя",
-  "SuccessDescription": "Новый човек добавлен в твойи контакты.",
+  "FullNameLabel": "Пълно име",
+  "FullNamePlaceholder": "например: Джейн Доу",
+  "InvalidName": "Моля, въведете валидно име",
+  "NameRequired": "Моля, въведете име",
+  "SuccessDescription": "Новият човек беше добавен към вашите контакти.",
   "SuccessTitle": "Човек создан",
   "Title": "Създаване човека"
 }

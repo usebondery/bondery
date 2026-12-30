@@ -1,11 +1,11 @@
 {
   "ColorCopiedMessage": "Codice colore copiato negli appunti",
-  "CopyAccessibilityLabel": "Copiare il codice colore",
-  "CopyFailedMessage": "Impossibile copiare il codice colore. Riprova.",
+  "CopyAccessibilityLabel": "Copia il codice colore",
+  "CopyFailedMessage": "Non è stato possibile copiare il codice colore. Riprova.",
   "CustomColorLabel": "Colore personalizzato",
   "HexPlaceholder": "#RRGGBB",
-  "InvalidHex": "Inserisci un colore esadecimale valido (es. #AE3EC9)",
+  "InvalidHex": "Inserisci un codice colore esadecimale valido (ad es. #AE3EC9)",
   "SheetTitle": "Colore",
   "SwatchesLabel": "Colori rapidi",
-  "TriggerAccessibilityHint": "Apre il selettore colore"
+  "TriggerAccessibilityHint": "Apre il selettore di colori"
 }

@@ -2,25 +2,25 @@
   "AddPeopleToGroup": "Lägg till personer i gruppen",
   "ColorLabel": "Färg",
   "ContactCount": "Kontakter",
-  "Empty": "Inga kontakter kopplade till gruppen än.",
-  "HeaderDescription": "Översikt över medlemmar i den valda gruppen.",
-  "NoContactsFound": "Inga kontakter kopplade till gruppen än.",
-  "NoContactsMatchSearch": "Ingen matchande kontakt hittades.",
+  "Empty": "Inga kontakter är kopplade till den här gruppen ännu.",
+  "HeaderDescription": "Översikt över medlemmarna i den valda gruppen.",
+  "NoContactsFound": "Inga kontakter är kopplade till den här gruppen ännu.",
+  "NoContactsMatchSearch": "Ingen sådan kontakt hittades.",
   "RemoveContact": {
     "CouldNotRemove": "Det gick inte att ta bort den personen",
-    "ErrorDescription": "Kunde inte ta bort kontakten från gruppen. Försök igen.",
+    "ErrorDescription": "Det gick inte att ta bort kontakten från gruppen. Försök igen.",
     "LoadingDescription": "Uppdaterar gruppmedlemmar…",
-    "LoadingTitle": "Tar bort kontakt",
+    "LoadingTitle": "Ta bort kontakt",
     "SuccessDescription": "Kontakten har tagits bort från gruppen"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Kunde inte ta bort dessa personer",
-    "ErrorDescription": "Kunde inte ta bort kontakter från gruppen. Försök igen.",
+    "ErrorDescription": "Det gick inte att ta bort kontakter från gruppen. Försök igen.",
     "LoadingDescription": "Uppdaterar gruppmedlemmar…",
-    "LoadingTitle": "Tar bort kontakter"
+    "LoadingTitle": "Ta bort kontakter"
   },
-  "RemoveFromGroup": "Ta bort från grupp",
-  "Subtitle": "Kontakter som tillhör gruppen.",
+  "RemoveFromGroup": "Ta bort från gruppen",
+  "Subtitle": "Kontakter som tillhör denna grupp.",
   "Table": {
     "Avatar": "Avatar",
     "LastInteraction": "Senaste interaktion",
@@ -29,6 +29,6 @@
     "Socials": "Sociala medier",
     "Title": "Rubrik"
   },
-  "ThisContactFallback": "den här kontakten",
+  "ThisContactFallback": "denna kontakt",
   "Title": "Grupp: {label}"
 }

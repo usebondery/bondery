@@ -28,7 +28,7 @@ Add a migration. `ALTER TYPE ... ADD VALUE` cannot run inside a transaction on P
 
 Copy `packages/translations/src/locales/en` to `packages/translations/src/locales/<code>`.
 
-Translate values in place. Do not rename keys or files.
+Translate values in place. Do not rename keys or files. A copied English value is not a translation. `pnpm run check:i18n:quality` fails until every translatable value differs from English, except the keep-as-is list in `packages/translations/i18n-quality-allowlist.json`.
 
 `Languages.json` in **every** locale, including `en`, `cs`, and `de`, needs a key for the new code. The value is the language name in that locale. Slovak in Czech is `slovenčina`. `slovenština` means Slovene.
 
@@ -56,6 +56,7 @@ pnpm run build -w @bondery/schemas
 pnpm run build -w @bondery/translations
 pnpm run i18n:inlang -w @bondery/translations
 pnpm run check:i18n
+pnpm run check:i18n:quality
 pnpm run check:api-errors:translations
 ```
 

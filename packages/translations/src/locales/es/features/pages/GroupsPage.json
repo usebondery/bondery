@@ -98,7 +98,7 @@
     "UpdateFailed": "No se ha podido actualizar el grupo"
   },
   "EmojiEmptySearch": "No se han encontrado emojis",
-  "EmojiLabel": "Emoji",
+  "EmojiLabel": "Emojis",
   "EmojiSearchPlaceholder": "Buscar emojis…",
   "EmojiSelectPlaceholder": "Seleccionar emoji",
   "FallbackTitle": "Grupo",
@@ -114,7 +114,7 @@
   "Table": {
     "Color": "Color",
     "Contacts": "Contactos",
-    "Emoji": "Emoji",
+    "Emoji": "Emojis",
     "Label": "Etiqueta"
   },
   "Title": "Grupos"

@@ -1,15 +1,15 @@
 {
   "Concepts": {
-    "FixAndMerge": "виправлення й об’єднання",
-    "GroupDetail": "цю групу",
-    "Groups": "групи",
-    "Home": "головну сторінку",
-    "KeepInTouch": "функцію «Підтримувати зв’язок»",
-    "Map": "мапу",
-    "People": "розділ «Люди»",
-    "PersonDetails": "дані особи",
-    "Timeline": "взаємодії"
+    "FixAndMerge": "виправити та об'єднати",
+    "GroupDetail": "ця група",
+    "Groups": "Групи",
+    "Home": "Головна",
+    "KeepInTouch": "Будьте на зв'язку",
+    "Map": "карта",
+    "People": "Люди",
+    "PersonDetails": "дані про особу",
+    "Timeline": "Взаємодії"
   },
-  "HelpLabel": "Докладніше",
-  "LearnMoreAbout": "Дізнатися більше про {concept}"
+  "HelpLabel": "Дізнатися більше",
+  "LearnMoreAbout": "Дізнайтеся більше про {concept}"
 }

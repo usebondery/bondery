@@ -1,10 +1,10 @@
 {
   "AiAssistants": {
     "AddAssistantButton": "Legg til i assistenten din",
-    "AddToChatGptButton": "Add to ChatGPT",
-    "AddToClaudeButton": "Add to Claude",
-    "AddToGrokButton": "Add to Grok",
-    "AddToHermesButton": "Add to Hermes",
+    "AddToChatGptButton": "Legg til i ChatGPT",
+    "AddToClaudeButton": "Legg til i Claude",
+    "AddToGrokButton": "Legg til i Grok",
+    "AddToHermesButton": "Legg til i Hermes",
     "AssistantLinksTitle": "Legg til i assistenten din",
     "CopiedButton": "Kopiert!",
     "CopyButton": "Kopier",
@@ -98,7 +98,7 @@
     "DisconnectDeviceTitle": "Koble fra «{name}»?",
     "EditErrorTitle": "Kunne ikke endre navnet på enheten",
     "EmptyTitle": "Ikke koblet til ennå",
-    "FullUrlField": "Full URL",
+    "FullUrlField": "Fullstendig URL",
     "HideLabel": "Skjul",
     "LastSynced": "Sist synkronisert {time}",
     "LearnMoreTab": "Se ytterligere detaljer i dokumentasjonen vår",
@@ -174,7 +174,7 @@
       "CountInteractions_one": "{count} interaksjon",
       "CountInteractions_other": "{count} interaksjoner",
       "CountPeople": "{count} personer",
-      "CountPeople_one": "{count} person",
+      "CountPeople_one": "{count}-person",
       "CountPeople_other": "{count} personer",
       "CountTags": "{count} etiketter",
       "CountTags_one": "{count} etikett",
@@ -236,7 +236,7 @@
       "CountInteractions_one": "{count} interaksjon",
       "CountInteractions_other": "{count} interaksjoner",
       "CountPeople": "{count} personer",
-      "CountPeople_one": "{count} person",
+      "CountPeople_one": "{count}-person",
       "CountPeople_other": "{count} personer",
       "CountsError": "Kunne ikke lese inn antall. Du kan fortsatt laste ned.",
       "CountTags": "{count} etiketter",
@@ -710,14 +710,14 @@
       "DeleteTitle": "Vil du slette {name}?",
       "Description": "Logg inn med passkeys (for eksempel fingeravtrykk, ansikt eller sikkerhetsnøkkel på denne enheten).",
       "EmptyTitle": "Ingen passkeys ennå",
-      "FallbackName": "Passkey",
+      "FallbackName": "Passord",
       "LastUsed": "Sist brukt {time}",
       "LessThanMinuteAgo": "For mindre enn ett minutt siden",
       "LimitReached": "Du har nådd maks antall passkeys. Slett en ubrukt passkey for å legge til en ny.",
       "NameField": "Passkey-navn",
       "NameTemplate": "{browser} på {os}",
       "NeverUsed": "Aldri brukt",
-      "Title": "Passkeys",
+      "Title": "Passord",
       "UnsupportedTooltip": "Passkeys er ikke tilgjengelige i denne nettleseren."
     },
     "PhotoUpdateError": "Kunne ikke laste opp bilde",
@@ -767,7 +767,7 @@
     "ContactTitle": "Kontakt oss",
     "DocumentationTitle": "Dokumentasjon",
     "FeedbackTitle": "Send tilbakemelding",
-    "Title": "Support"
+    "Title": "Støtte"
   },
   "Title": "Innstillinger"
 }

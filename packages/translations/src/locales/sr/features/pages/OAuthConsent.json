@@ -6,7 +6,7 @@
   "ConnectTitle": "Povezati {app}?",
   "DeniedTitle": "Aplikacija {app} nije povezana",
   "Deny": "Odbiti",
-  "ErrorTitle": "Није могуће ауторизовати",
+  "ErrorTitle": "Nije moguće autorizovati",
   "FailedText": "Ovaj zahtev više nije važeći. Vrati se u aplikaciju i pokušaj ponovo.",
   "FailedTitle": "Povezivanje nije uspelo",
   "LoopbackWarning": "Ova aplikacija radi na ovom računalu (localhost). Nastavi samo ako si je ti pokrenuo.",
@@ -20,13 +20,13 @@
   "ReturnText": "Sada možeš da se vratiš u aplikaciju {app}.",
   "Scopes": {
     "api:access": "Koristiti Bondery API u tvoje ime",
-    "email": "Vidjeti adresu e-pošte",
-    "mcp:read": "Vidjeti kontakte i njihove podatke",
+    "email": "Videti tvoju imejl adresu",
+    "mcp:read": "Videti kontakte i njihove podatke",
     "mcp:write": "Stvarati, ažurirati i brisati kontakte i njihove podatke",
     "offline_access": "Ostati prijavljen dok ne povučeš pristup",
     "openid": "Potvrditi identitet",
-    "phone": "Vidjeti telefonski broj",
-    "profile": "Vidjeti podatke profila"
+    "phone": "Videti broj telefona",
+    "profile": "Videti podatke profila"
   },
   "UnexpectedError": "Dogodila se neočekivana greška. Pokušaj ponovno.",
   "UnknownClientName": "Nepoznata aplikacija",

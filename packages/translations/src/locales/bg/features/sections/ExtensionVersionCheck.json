@@ -1,9 +1,9 @@
 {
-  "ApiRejectedDescription": "Сервер отклонил запрос: расширение устарело. Обновите его.",
-  "ApiRejectedTitle": "Слишком старая версия",
-  "UpdateButton": "Обновить",
-  "UpdateRequiredDescription": "Расширение Bondery устарело и может работать некорректно. Обновите его, чтобы продолжить.",
-  "UpdateRequiredTitle": "Требуется обновление",
-  "WebappNotificationDescription": "Расширению Bondery для Chrome нужно обновление для корректной работы.",
-  "WebappNotificationTitle": "Доступно обновление расширения"
+  "ApiRejectedDescription": "Сървърът отхвърли заявката, защото разширението ви е остаряло. Моля, актуализирайте го.",
+  "ApiRejectedTitle": "Версията е твърде стара",
+  "UpdateButton": "Актуализирайте",
+  "UpdateRequiredDescription": "Вашето разширение за Bondery е остаряло и може да не работи правилно. Моля, актуализирайте го, за да продължите.",
+  "UpdateRequiredTitle": "Необходимо е актуализиране",
+  "WebappNotificationDescription": "Разширението ви за Chrome „Bondery“ се нуждае от актуализация, за да продължи да работи правилно.",
+  "WebappNotificationTitle": "Налична е актуализация на разширението"
 }

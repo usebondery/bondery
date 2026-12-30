@@ -1,34 +1,34 @@
 {
-  "AddPeopleToGroup": "Добавяне хора в группу",
-  "ColorLabel": "Цвет",
-  "ContactCount": "Контакты",
-  "Empty": "С этой группой пока не связано ни одного контакта.",
-  "HeaderDescription": "Обзор участников выбранной групи.",
-  "NoContactsFound": "С этой группой пока не связано ни одного контакта.",
-  "NoContactsMatchSearch": "Такой контакт не найден.",
+  "AddPeopleToGroup": "Добавяне на хора към група",
+  "ColorLabel": "Цвят",
+  "ContactCount": "Контакти",
+  "Empty": "Все още няма контакти, свързани с тази група.",
+  "HeaderDescription": "Общ преглед на членовете на избраната група.",
+  "NoContactsFound": "Все още няма контакти, свързани с тази група.",
+  "NoContactsMatchSearch": "Такъв контакт не беше намерен.",
   "RemoveContact": {
     "CouldNotRemove": "Не беше възможно да се премахне този човек",
-    "ErrorDescription": "Неуспешно изтриване контакт из групи. Повторите попытку.",
-    "LoadingDescription": "Обновление участников групи…",
-    "LoadingTitle": "Удаление контакта",
+    "ErrorDescription": "Не е възможно да се премахне контакт от групата. Моля, опитайте отново.",
+    "LoadingDescription": "Обновяване на членовете на групата…",
+    "LoadingTitle": "Премахване на контакт",
     "SuccessDescription": "Контактът е премахнат от групата"
   },
   "RemoveContacts": {
     "CouldNotRemove": "Не беше възможно да се премахнат тези хора",
-    "ErrorDescription": "Неуспешно изтриване контакты из групи. Повторите попытку.",
-    "LoadingDescription": "Обновление участников групи…",
-    "LoadingTitle": "Удаление контактов"
+    "ErrorDescription": "Не е възможно да се премахнат контакти от групата. Моля, опитайте отново.",
+    "LoadingDescription": "Обновяване на членовете на групата…",
+    "LoadingTitle": "Изтриване на контакти"
   },
   "RemoveFromGroup": "Изтриване из групи",
-  "Subtitle": "Контакты, назначенные этой группе.",
+  "Subtitle": "Контакти, присвоени към тази група.",
   "Table": {
     "Avatar": "Аватар",
-    "LastInteraction": "Последнее взаимодействие",
+    "LastInteraction": "Последно взаимодействие",
     "Location": "Местоположение",
-    "Name": "Имя",
-    "Socials": "Соцсети",
-    "Title": "Заголовок"
+    "Name": "Име",
+    "Socials": "Социални мрежи",
+    "Title": "Заглавие"
   },
-  "ThisContactFallback": "этот контакт",
+  "ThisContactFallback": "този контакт",
   "Title": "Група: {label}"
 }

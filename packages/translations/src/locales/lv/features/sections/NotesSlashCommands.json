@@ -1,5 +1,5 @@
 {
-  "BlockquoteDescription": "Blockquote",
+  "BlockquoteDescription": "Citatas bloks",
   "BlockquoteLabel": "Citāts",
   "BoldDescription": "Spēcīgs uzsvars",
   "BoldLabel": "Treknrakstā",
@@ -15,7 +15,7 @@
   "EmojiLabel": "Emocijzīme",
   "GroupBlocks": "Bloki",
   "GroupInsert": "Ievietot",
-  "GroupMarks": "Marks",
+  "GroupMarks": "Atzīmes",
   "GroupText": "Teksts",
   "Heading1Description": "Liels sadaļas virsraksts",
   "Heading1Label": "1. virsraksts",
