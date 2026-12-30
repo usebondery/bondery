@@ -11,12 +11,13 @@ import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { type Browser, chromium, type Page } from "@playwright/test";
+import { type Browser, chromium, devices, type Page } from "@playwright/test";
 import { assertDevStackReady } from "./assert-dev-stack.mjs";
 import { completeOnboardingIfNeeded } from "./complete-onboarding";
 import { loginWithEmail } from "./email-login";
 import {
   buildChatPage,
+  type Device,
   type PageShotsOptions,
   parsePageShotsOptions,
   type Shot,
@@ -27,6 +28,10 @@ import { cleanForCapture, waitForSettledPage } from "./settled-page";
 
 const ACCOUNT_EMAIL = "page-shots@example.test";
 const DEFAULT_LANGUAGE = "en";
+const USER_AGENTS: Record<Device, string | undefined> = {
+  android: devices["Pixel 7"]?.userAgent,
+  iphone: devices["iPhone 15"]?.userAgent,
+};
 /** More pages at once make `next dev` compile slower than it saves. */
 const PARALLEL_SHOTS = 3;
 const MAX_PAGE_HEIGHT = 6000;
@@ -162,6 +167,7 @@ async function capture(input: CaptureInput): Promise<ShotResult> {
     deviceScaleFactor: isPhone ? 2 : 1.5,
     hasTouch: isPhone,
     isMobile: isPhone,
+    ...(shot.device ? { userAgent: USER_AGENTS[shot.device] } : {}),
     ...(options.isSignedOut ? {} : { storageState: sessionPath }),
     viewport: { height: shot.height, width: shot.width },
   });

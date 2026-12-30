@@ -8,6 +8,7 @@ const SIZES: Record<string, { height: number; width: number }> = {
   tablet: { height: 1024, width: 820 },
 };
 const THEMES = ["light", "dark"] as const;
+const DEVICES = ["android", "iphone"] as const;
 const STEP_KINDS = ["click", "fill", "hover", "press", "wait"] as const;
 const CUSTOM_SIZE = /^(?<width>\d{3,4})x(?<height>\d{3,4})$/u;
 /** Git Bash turns `/app/people` into `C:/Program Files/Git/app/people`. */
@@ -20,6 +21,7 @@ const MAX_SHOTS = 32;
 const PHONE_MAX_WIDTH = 767;
 
 type Theme = (typeof THEMES)[number];
+type Device = (typeof DEVICES)[number];
 
 interface Step {
   kind: (typeof STEP_KINDS)[number];
@@ -30,6 +32,8 @@ interface Step {
 }
 
 interface Shot {
+  /** The phone that the browser says it is. Without one, it is a computer at every size. */
+  device: Device | undefined;
   height: number;
   label: string;
   name: string;
@@ -109,6 +113,7 @@ function parsePageShotsOptions(argv: string[]): PageShotsOptions {
     // `pnpm run shots -- people` passes the separator on.
     args: argv.filter((argument) => argument !== "--"),
     options: {
+      device: { default: "", type: "string" },
       do: { default: [], multiple: true, type: "string" },
       full: { default: false, type: "boolean" },
       lang: { type: "string" },
@@ -134,21 +139,34 @@ function parsePageShotsOptions(argv: string[]): PageShotsOptions {
     return theme;
   });
 
+  const devices = list(values.device).map((input) => {
+    const device = DEVICES.find((item) => item === input);
+    if (!device) {
+      throw new Error(`--device ${input} is not one of ${DEVICES.join(", ")}`);
+    }
+    return device;
+  });
+
   const shots = positionals.flatMap((input) => {
     const path = resolvePath(input, isSignedOut);
     return list(values.size).flatMap((size) =>
-      themes.map((theme) => {
-        const { height, width } = parseSize(size);
-        return {
-          height,
-          label: `${path} · ${size}${theme === "dark" ? " · dark" : ""}`,
-          name: `${slug(path) || "root"}-${size}-${theme}`,
-          path,
-          size,
-          theme,
-          width,
-        };
-      }),
+      themes.flatMap((theme) =>
+        (devices.length > 0 ? devices : [undefined]).map((device) => {
+          const { height, width } = parseSize(size);
+          return {
+            device,
+            height,
+            label: [path, size, device, theme === "dark" ? "dark" : undefined]
+              .filter(Boolean)
+              .join(" · "),
+            name: [slug(path) || "root", size, device, theme].filter(Boolean).join("-"),
+            path,
+            size,
+            theme,
+            width,
+          };
+        }),
+      ),
     );
   });
   if (shots.length > MAX_SHOTS) {
@@ -205,5 +223,5 @@ ${wide.length > 0 ? `<div class="shots wide">\n${figures(wide)}\n</div>` : ""}
 `;
 }
 
-export type { PageShotsOptions, Shot, Step };
+export type { Device, PageShotsOptions, Shot, Step };
 export { buildChatPage, parsePageShotsOptions, parseStep, resolvePath };

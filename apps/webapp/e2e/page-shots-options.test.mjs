@@ -54,6 +54,23 @@ describe("parsePageShotsOptions", () => {
     assert.throws(() => parsePageShotsOptions(["people", "--size", "watch"]), NOT_ONE_OF);
   });
 
+  it("captures each page as each device, and as a computer without one", () => {
+    const { shots } = parsePageShotsOptions([
+      "login",
+      "--size",
+      "phone",
+      "--device",
+      "iphone,android",
+    ]);
+    assert.deepEqual(
+      shots.map((shot) => shot.device),
+      ["iphone", "android"],
+    );
+    assert.equal(shots[0].name, "app-login-phone-iphone-light");
+    assert.equal(parsePageShotsOptions(["login"]).shots[0].device, undefined);
+    assert.throws(() => parsePageShotsOptions(["login", "--device", "nokia"]), NOT_ONE_OF);
+  });
+
   it("stops before a run that the chat cannot show", () => {
     const pages = Array.from({ length: 17 }, (_, index) => `page-${index}`);
     assert.throws(() => parsePageShotsOptions(pages), TOO_MANY);
