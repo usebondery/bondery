@@ -26,7 +26,6 @@
     "unlink_linkedin": "Вы собираетесь отвязать LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Мы отправили ссылку на <email>{email}</email>. Нажмите кнопку в письме, чтобы продолжить.",
-  "ConfirmLogInAgain": "Войдите ещё раз как <email>{email}</email>.",
   "ConfirmMismatch": "Не удалось подтвердить тот же аккаунт. Попробуйте другой способ.",
   "ConfirmStillStale": "Для этого действия всё ещё нужно свежее подтверждение. Попробуйте другой способ.",
   "ConfirmTitle": "Подтвердите, что это вы",

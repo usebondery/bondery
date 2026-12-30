@@ -38,6 +38,8 @@ export function OAuthConsentClient(firstPartyIds: OAuthFirstPartyClientIds) {
   return (
     <LoginBrandShell
       art={request.isChromeExtension ? "browser" : "connect"}
+      artApp={request.app}
+      hasPhoneFooter
       isCompact={request.isLoopback}
       websiteUrl={websiteUrl}
     >

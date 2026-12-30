@@ -15,7 +15,7 @@ function ConsentDecision({ onDecide, submitting }: ConsentDecisionProps) {
   const t = useOAuthConsentTranslations();
 
   return (
-    <ButtonStack align="center">
+    <ButtonStack align="center" isPhoneFooter mt="auto">
       <StackButton
         color="branding-primary"
         data-testid="oauth-consent-approve"

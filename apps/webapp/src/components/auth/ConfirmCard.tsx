@@ -9,6 +9,7 @@ import { useState } from "react";
 import type { ReconfirmPurpose } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { TypedTrans } from "@/lib/i18n/TypedTrans";
+import { AccountCard } from "./AccountCard";
 import { BOLD_EMAIL_TAG } from "./boldEmailTag";
 import { LoginBrandShell } from "./LoginBrandShell";
 import { type LoginBusyAction, LoginProviderButtons } from "./LoginProviderButtons";
@@ -19,7 +20,9 @@ import { useResendCountdown } from "./useResendCountdown";
 import { useStepFocus } from "./useStepFocus";
 
 type ConfirmCardProps = {
+  accountAvatarUrl: string | null;
   accountEmail: string;
+  accountName: string | null;
   allowedOAuthProviders: OAuthProviderId[];
   busyAction: LoginBusyAction;
   cancelHref: string;
@@ -39,7 +42,9 @@ type ConfirmCardProps = {
  * session already exists.
  */
 export function ConfirmCard({
+  accountAvatarUrl,
   accountEmail,
+  accountName,
   allowedOAuthProviders,
   busyAction,
   cancelHref,
@@ -112,7 +117,13 @@ export function ConfirmCard({
           {cancel}
         </CheckEmailStep>
       ) : (
-        <ConfirmMethodsStep accountEmail={email} headingRef={headingRef} purpose={purpose}>
+        <ConfirmMethodsStep
+          accountCard={
+            <AccountCard avatarUrl={accountAvatarUrl} email={email} name={accountName} />
+          }
+          headingRef={headingRef}
+          purpose={purpose}
+        >
           <Stack gap="xs">
             <LoginProviderButtons
               allowedOAuthProviders={allowedOAuthProviders}

@@ -300,7 +300,9 @@ export function ConfirmClient({
 
   return (
     <ConfirmCard
+      accountAvatarUrl={settingsResult?.data?.avatarUrl ?? null}
       accountEmail={bff.email}
+      accountName={settingsResult?.data?.name ?? null}
       allowedOAuthProviders={allowedOAuthProviders}
       busyAction={busyAction}
       cancelHref={reconfirmSettingsRoute(purpose)}

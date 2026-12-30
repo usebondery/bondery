@@ -22,6 +22,16 @@ describe("button stack", () => {
   });
 });
 
+describe("button stack as a phone footer", () => {
+  it("uses the footer rules of a sheet only when asked", () => {
+    assert.equal(render(createElement(ButtonStack)).includes("modalFooter"), false);
+    assert.equal(
+      render(createElement(ButtonStack, { isPhoneFooter: true })).includes("modalFooter"),
+      true,
+    );
+  });
+});
+
 describe("stack button", () => {
   it("is a large full-width button with its badge inside", () => {
     const html = render(

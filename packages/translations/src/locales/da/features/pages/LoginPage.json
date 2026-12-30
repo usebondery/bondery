@@ -26,7 +26,6 @@
     "unlink_linkedin": "Du er ved at afbryde forbindelsen til LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Vi har sendt et link til <email>{email}</email>. Klik på knappen i e-mailen for at fortsætte.",
-  "ConfirmLogInAgain": "Log ind igen som <email>{email}</email>.",
   "ConfirmMismatch": "Kunne ikke bekræfte, at det er den samme konto. Prøv en anden metode.",
   "ConfirmStillStale": "Der kræves stadig en ny bekræftelse. Prøv en anden metode.",
   "ConfirmTitle": "Bekræft, at det er dig",

@@ -26,7 +26,6 @@
     "unlink_linkedin": "Urmează să deconectezi LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Am trimis un link la <email>{email}</email>. Apasă butonul din e-mail ca să continui.",
-  "ConfirmLogInAgain": "Conectează-te încă o dată cu <email>{email}</email>.",
   "ConfirmMismatch": "Nu am putut confirma că e același cont. Încearcă altă metodă.",
   "ConfirmStillStale": "Încă este necesară o confirmare recentă. Încearcă altă metodă.",
   "ConfirmTitle": "Confirmă că ești tu",

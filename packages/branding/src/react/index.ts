@@ -5,4 +5,9 @@ export { BonderyIconWhite } from "#react/BonderyIconWhite.js";
 export { BonderyLogotypeBlack } from "#react/BonderyLogotypeBlack.js";
 export { BonderyLogotypeWhite } from "#react/BonderyLogotypeWhite.js";
 export { BrandIcon, type BrandIconName, type BrandIconProps } from "#react/BrandIcon.js";
-export { SignInArt, type SignInArtName, type SignInArtProps } from "#react/SignInArt.js";
+export {
+  SignInArt,
+  type SignInArtApp,
+  type SignInArtName,
+  type SignInArtProps,
+} from "#react/SignInArt.js";

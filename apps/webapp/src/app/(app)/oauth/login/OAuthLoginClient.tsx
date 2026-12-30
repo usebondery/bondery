@@ -161,6 +161,7 @@ export function OAuthLoginClient({
     <SocialLoginCard
       authClient={authClient}
       busyAction={busyAction}
+      connectApp={connectApp.app}
       connectAppName={connectApp.name}
       continueUrl={magicLinkUrls.callbackURL}
       lastUsedLoginMethod={lastUsedLoginMethod}

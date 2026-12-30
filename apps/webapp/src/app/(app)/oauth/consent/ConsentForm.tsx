@@ -51,7 +51,8 @@ export function ConsentForm({ request }: { request: OAuthConsentRequest }) {
   };
 
   return (
-    <Stack gap="md">
+    // The form fills the sheet, so the decision can sit at the bottom on a phone.
+    <Stack flex={1} gap="md">
       {/* The client chooses its name, so a long word must wrap inside the card. */}
       <Box style={{ overflowWrap: "anywhere" }}>
         <LoginHeading title={t("ConnectTitle", { app: name })}>
@@ -75,23 +76,21 @@ export function ConsentForm({ request }: { request: OAuthConsentRequest }) {
         </Alert>
       ) : null}
 
-      <Stack gap="xs">
-        {request.isMcp ? (
-          <McpAccessChoice
-            canOfferWrite={scopes.includes("mcp:write")}
-            isDisabled={submitting !== null}
-            onChange={setPermission}
-            value={permission}
-          />
-        ) : (
-          <RequestedScopes scopes={scopes} />
-        )}
-
-        <ConsentDecision
-          onDecide={(decision) => detachPromise(decide(decision))}
-          submitting={submitting}
+      {request.isMcp ? (
+        <McpAccessChoice
+          canOfferWrite={scopes.includes("mcp:write")}
+          isDisabled={submitting !== null}
+          onChange={setPermission}
+          value={permission}
         />
-      </Stack>
+      ) : (
+        <RequestedScopes scopes={scopes} />
+      )}
+
+      <ConsentDecision
+        onDecide={(decision) => detachPromise(decide(decision))}
+        submitting={submitting}
+      />
     </Stack>
   );
 }

@@ -1,12 +1,12 @@
+import { Stack } from "@mantine/core";
 import type { ReactNode, Ref } from "react";
 import type { ReconfirmPurpose } from "@/lib/auth/reconfirm";
 import { useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
-import { TypedTrans } from "@/lib/i18n/TypedTrans";
-import { BOLD_EMAIL_TAG } from "../boldEmailTag";
 import { LoginMethodsStep } from "./LoginMethodsStep";
 
 type ConfirmMethodsStepProps = {
-  accountEmail: string;
+  /** The account to log in with again. */
+  accountCard: ReactNode;
   children: ReactNode;
   headingRef: Ref<HTMLHeadingElement>;
   purpose: ReconfirmPurpose;
@@ -14,7 +14,7 @@ type ConfirmMethodsStepProps = {
 
 /** Says what the user is about to do, and with which account. */
 export function ConfirmMethodsStep({
-  accountEmail,
+  accountCard,
   children,
   headingRef,
   purpose,
@@ -23,21 +23,14 @@ export function ConfirmMethodsStep({
 
   return (
     <LoginMethodsStep
-      description={
-        <>
-          {t(`ConfirmActions.${purpose}`)}{" "}
-          <TypedTrans
-            components={BOLD_EMAIL_TAG}
-            i18nKey="ConfirmLogInAgain"
-            t={t}
-            values={{ email: accountEmail }}
-          />
-        </>
-      }
+      description={t(`ConfirmActions.${purpose}`)}
       headingRef={headingRef}
       title={t("ConfirmTitle")}
     >
-      {children}
+      <Stack gap="md">
+        {accountCard}
+        {children}
+      </Stack>
     </LoginMethodsStep>
   );
 }

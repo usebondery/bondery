@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+<defs><linearGradient id="si-app-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#faedff"/></linearGradient><linearGradient id="si-app-tint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edd9f7"/><stop offset="1" stop-color="#d8b1ea"/></linearGradient><linearGradient id="si-app-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a34bcb"/><stop offset="1" stop-color="#7a2aa0"/></linearGradient><mask id="si-app-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96"><rect width="96" height="96" fill="#ffffff"/><rect x="39" y="39" width="60" height="60" rx="22" fill="#000000"/></mask></defs>
+<g mask="url(#si-app-cut)"><rect x="2" y="2" width="50" height="50" rx="17" fill="#ffffff"/></g>
+<rect x="44" y="44" width="50" height="50" rx="17" fill="url(#si-app-light)"/>
+<g fill="#8931b2" transform="translate(5 5)"><circle cx="73.5" cy="64" r="6"/><circle cx="68.75" cy="72.23" r="6"/><circle cx="59.25" cy="72.23" r="6"/><circle cx="54.5" cy="64" r="6"/><circle cx="59.25" cy="55.77" r="6"/><circle cx="68.75" cy="55.77" r="6"/><circle cx="64" cy="64" r="9.5"/></g>
+</svg>

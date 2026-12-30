@@ -26,7 +26,6 @@
     "unlink_linkedin": "Tik pred tem si, da odklopiš račun LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Povezavo smo poslali na <email>{email}</email>. Za nadaljevanje klikni gumb v e-pošti.",
-  "ConfirmLogInAgain": "Prijavi se še enkrat kot <email>{email}</email>.",
   "ConfirmMismatch": "Tega računa ni bilo mogoče potrditi. Poskusi drug način.",
   "ConfirmStillStale": "Potrebna je še sveža potrditev. Poskusi drug način.",
   "ConfirmTitle": "Potrdi, da si ti",

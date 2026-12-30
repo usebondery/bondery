@@ -94,6 +94,7 @@
 }
 
 .wf-glass {
+  position: relative;
   display: grid;
   place-items: center;
   background: linear-gradient(145deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 10%));
@@ -102,6 +103,15 @@
     inset 0 0 0 1px rgb(255 255 255 / 22%),
     inset 0 1.5px 0 rgb(255 255 255 / 35%),
     0 14px 30px rgb(74 16 105 / 28%);
+}
+
+/* The empty tile of `connect-app`: 27 of 96 from the corner, in a drawing that is 66% wide. */
+.wf-app-logo {
+  position: absolute;
+  inset-block-start: 26%;
+  inset-inline-start: 26%;
+  inline-size: 19.25%;
+  block-size: 19.25%;
 }
 
 .wf-glass svg {
@@ -161,6 +171,47 @@
 .wf-stack[data-align="center"] {
   grid-template-columns: 1fr auto auto 1fr;
   gap: 12px 0;
+}
+
+/* The footer of a phone sheet. */
+.wf-phone .wf-sheet:has(> [data-footer]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-phone .wf-stack[data-footer] {
+  padding-block-start: 12px;
+  margin-block-start: auto;
+}
+
+.wf-phone .wf-stack[data-footer] .wf-button {
+  min-block-size: 44px;
+  border-radius: 32px;
+}
+
+.wf-account {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  margin-block-end: 6px;
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+}
+
+.wf-account p {
+  font-size: 14px;
+}
+
+.wf-account-photo {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  font-weight: 600;
+  color: rgb(95 61 196);
+  background: rgb(229 219 255);
+  border-radius: 50%;
 }
 
 .wf-button {

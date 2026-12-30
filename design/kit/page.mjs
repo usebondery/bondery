@@ -45,12 +45,9 @@ function themeCss() {
       primary: BRAND_PRIMARY_HOVER,
     }),
     variables('.wf-screen[data-theme="light"]', surfaceVariables("light")),
-    // GitHub black does not show on a dark sheet, so it turns white there.
     variables('.wf-screen[data-theme="dark"]', {
       ...surfaceVariables("dark"),
       accent: BRAND_PRIMARY_SHADES[3],
-      github: "#fff",
-      "on-github": GITHUB_BRAND_COLOR,
     }),
     '.wf-screen[data-theme="light"] {\n  color-scheme: light;\n}',
     '.wf-screen[data-theme="dark"] {\n  color-scheme: dark;\n}',

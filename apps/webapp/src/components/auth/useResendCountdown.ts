@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-const RESEND_SECONDS = 30;
+const RESEND_SECONDS = 20;
 const TICK_MS = 1000;
 
 /** Seconds until a login link can be sent again. */

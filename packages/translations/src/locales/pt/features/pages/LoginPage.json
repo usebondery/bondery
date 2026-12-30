@@ -26,7 +26,6 @@
     "unlink_linkedin": "Está prestes a desassociar o LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Enviámos um link para <email>{email}</email>. Clique no botão do email para continuar.",
-  "ConfirmLogInAgain": "Inicie sessão mais uma vez como <email>{email}</email>.",
   "ConfirmMismatch": "Não foi possível confirmar que é a mesma conta. Tente outro método.",
   "ConfirmStillStale": "Ainda é necessária uma confirmação recente. Tente outro método.",
   "ConfirmTitle": "Confirme a sua identidade",

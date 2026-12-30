@@ -9,6 +9,11 @@ export type ButtonStackProps = BoxProps &
      * decision. In both, icons share one line and labels share one line.
      */
     align?: "start" | "center";
+    /**
+     * On a phone, the buttons look and behave like the `ModalFooter` of a sheet: pills that stay
+     * at the bottom while the content scrolls. The parent gives the space above them.
+     */
+    isPhoneFooter?: boolean;
   };
 
 /** Full-width `StackButton`s below each other. */
@@ -16,10 +21,15 @@ export function ButtonStack({
   align = "start",
   children,
   className,
+  isPhoneFooter = false,
   ...props
 }: ButtonStackProps): ReactElement {
   return (
-    <Box {...props} className={cn("buttonStack", className)} data-align={align}>
+    <Box
+      {...props}
+      className={cn("buttonStack", isPhoneFooter && "modalFooter", className)}
+      data-align={align}
+    >
       {children}
     </Box>
   );

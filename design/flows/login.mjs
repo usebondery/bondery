@@ -74,7 +74,7 @@ export function render(kit) {
   const resend = (secondAction) =>
     kit.buttonStack(
       {},
-      { isDisabled: true, label: "Resend in 24s" },
+      { isDisabled: true, label: "Resend in 14s" },
       { label: secondAction, tone: "text" },
     );
   const connectHeading = (app) =>
@@ -90,15 +90,18 @@ export function render(kit) {
   };
   const access = [readOnly, kit.option(fullAccess)];
   const decision = kit.buttonStack(
-    { align: "center" },
+    { align: "center", isFooter: true },
     { icon: "Check", label: "Approve", tone: "primary" },
     { icon: "X", label: "Deny" },
   );
+  const account = kit.accountCard({
+    email: "ada@example.com",
+    initials: "AL",
+    name: "Ada Lovelace",
+  });
   const confirm = [
-    kit.heading(
-      "Confirm it’s you",
-      `You’re about to delete your account. Log in once more as ${ACCOUNT}.`,
-    ),
+    kit.heading("Confirm it’s you", "You’re about to delete your account."),
+    account,
     kit.buttonStack(
       {},
       { badge: "Last used", icon: "Fingerprint", label: "Continue with passkey", tone: "passkey" },
@@ -108,13 +111,13 @@ export function render(kit) {
   ];
 
   /** A step: one drawing on the brand panel, and the text and actions in the sheet. */
-  const step = ({ drawing, hasBack, isCompact, ...screen }, ...content) =>
+  const step = ({ drawing, hasBack, isCompact, logo, ...screen }, ...content) =>
     kit.phone(
       screen,
       kit.brandPanel({
         hasBack,
         isCompact,
-        visual: kit.glassArt(drawing, isCompact ? COMPACT_ART : PHONE_ART),
+        visual: kit.glassArt(drawing, isCompact ? COMPACT_ART : PHONE_ART, { logo }),
       }),
       kit.sheet({}, ...content),
     );
@@ -124,10 +127,13 @@ export function render(kit) {
       kit.brandPanel({ text: slogan }),
       kit.sheet({ isFill: false }, ...welcome(lastUsed)),
     );
-  const desktopStep = (name, drawing, ...content) =>
+  const desktopStep = ({ drawing, logo, title: name }, ...content) =>
     kit.desktop(
       { title: name },
-      kit.split(kit.brandPanel({ visual: kit.glassArt(drawing, DESKTOP_ART) }), ...content),
+      kit.split(
+        kit.brandPanel({ visual: kit.glassArt(drawing, DESKTOP_ART, { logo }) }),
+        ...content,
+      ),
     );
   const buttonGroup = (screen, options) =>
     kit.phone({ isFit: true, ...screen }, signInMethods(options));
@@ -254,7 +260,7 @@ export function render(kit) {
           {
             drawing: "mail-open",
             hasBack: true,
-            note: "After 30 seconds.",
+            note: "After 20 seconds.",
             title: "Send it again",
           },
           checkEmail("Tap"),
@@ -285,7 +291,8 @@ export function render(kit) {
       kit.row(
         step(
           {
-            drawing: "connect",
+            drawing: "connect-app",
+            logo: "anthropic",
             note: "Only if you are logged out. The title says why you are here.",
             title: "Step 1: log in",
           },
@@ -309,7 +316,8 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connect",
+            drawing: "connect-app",
+            logo: "anthropic",
             note: "Both choices in view. Read only is preselected.",
             title: "Step 2: choose access",
           },
@@ -319,7 +327,8 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connect",
+            drawing: "connect-app",
+            logo: "anthropic",
             note: "The app did not ask for more, so Full access is off.",
             title: "App that only reads",
           },
@@ -330,8 +339,9 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connect",
+            drawing: "connect-app",
             isCompact: true,
+            logo: "cursor",
             note: "The warning for apps on localhost.",
             title: "App on your computer",
           },
@@ -371,8 +381,18 @@ export function render(kit) {
           ),
         ),
         step(
-          { drawing: "connect", theme: "dark", title: "Dark theme" },
-          connectHeading("Claude"),
+          { drawing: "connect-app", logo: "openai", theme: "dark", title: "Dark theme" },
+          connectHeading("ChatGPT"),
+          ...access,
+          decision,
+        ),
+        step(
+          {
+            drawing: "connect",
+            note: "The star stands for an app that we do not know.",
+            title: "Unknown app",
+          },
+          connectHeading("Example app"),
           ...access,
           decision,
         ),
@@ -411,10 +431,8 @@ export function render(kit) {
             note: "No cookie, so both are in color. Only linked methods show.",
             title: "Last method unknown",
           },
-          kit.heading(
-            "Confirm it’s you",
-            `You’re about to create an API key. Log in once more as ${ACCOUNT}.`,
-          ),
+          kit.heading("Confirm it’s you", "You’re about to create an API key."),
+          account,
           kit.buttonStack(
             {},
             { icon: "BrandGithubFilled", label: "Continue with GitHub", tone: "github" },
@@ -441,13 +459,17 @@ export function render(kit) {
         kit.split(kit.brandPanel({ text: marketing }), ...welcome("linkedin")),
       ),
       desktopStep(
-        "Check your email",
-        "mail-open",
+        { drawing: "mail-open", title: "Check your email" },
         checkEmail("Click"),
         resend("Use another email"),
       ),
-      desktopStep("Connect an app", "connect", connectHeading("Claude"), ...access, decision),
-      desktopStep("Confirm it’s you", "shield", ...confirm),
+      desktopStep(
+        { drawing: "connect-app", logo: "anthropic", title: "Connect an app" },
+        connectHeading("Claude"),
+        ...access,
+        decision,
+      ),
+      desktopStep({ drawing: "shield", title: "Confirm it’s you" }, ...confirm),
     ),
   ];
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { BRAND_PRIMARY_COLOR, BRAND_PRIMARY_SHADES } from "@bondery/branding";
-import { SignInArt, type SignInArtName } from "@bondery/branding/react";
+import { SignInArt, type SignInArtApp, type SignInArtName } from "@bondery/branding/react";
 import { ActionIcon, Box, Group, Loader, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
@@ -12,9 +12,13 @@ import { Logo } from "./Logo";
 type LoginBrandShellProps = {
   /** Drawing for this step. Without it, the panel shows the marketing slogan. */
   art?: SignInArtName;
+  /** The app that connects. Its logo takes the place of the star in the `connect` drawing. */
+  artApp?: SignInArtApp;
   /** Target of the back arrow on the stacked phone layout. */
   backHref?: string;
   children: ReactNode;
+  /** The last buttons are a phone footer, so the content fills the sheet down to the edge. */
+  hasPhoneFooter?: boolean;
   /** Small drawing on the stacked layout, to leave room for the keyboard. */
   isCompact?: boolean;
   loading?: boolean;
@@ -76,8 +80,10 @@ function Slogan() {
 
 export function LoginBrandShell({
   art,
+  artApp,
   backHref,
   children,
+  hasPhoneFooter = false,
   isCompact = false,
   loading = false,
   onBack,
@@ -105,12 +111,16 @@ export function LoginBrandShell({
             />
           </Box>
           <Box className={classes["panelBody"]} mod={{ art: art !== undefined }}>
-            {art === undefined ? <Slogan /> : <SignInArt name={art} size="var(--art-size)" />}
+            {art === undefined ? (
+              <Slogan />
+            ) : (
+              <SignInArt app={artApp} name={art} size="var(--art-size)" />
+            )}
           </Box>
         </Box>
         <Box
           className={classes["sheet"]}
-          mod={{ center: loading, fill: loading || art !== undefined }}
+          mod={{ center: loading, fill: loading || art !== undefined, footer: hasPhoneFooter }}
         >
           <Box className={classes["content"]}>
             {loading ? (

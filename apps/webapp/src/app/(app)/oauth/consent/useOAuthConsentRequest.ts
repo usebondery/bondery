@@ -1,10 +1,12 @@
 "use client";
 
+import type { SignInArtApp } from "@bondery/branding/react";
 import { detachPromise } from "@bondery/helpers/async";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { buildOAuthLoginHref } from "@/lib/auth/magic-link-urls";
+import { resolveOAuthClientApp } from "@/lib/auth/oauth-client-app";
 import {
   type OAuthClientDisplay,
   type OAuthFirstPartyClientIds,
@@ -19,6 +21,8 @@ import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 
 type OAuthConsentRequest = {
   accountEmail: string;
+  /** Known app, for its logo. */
+  app: SignInArtApp | undefined;
   client: OAuthClientDisplay;
   isChromeExtension: boolean;
   isLoopback: boolean;
@@ -80,6 +84,7 @@ function useOAuthConsentRequest(firstPartyIds: OAuthFirstPartyClientIds): OAuthC
       setState({
         request: {
           accountEmail: user.email,
+          app: resolveOAuthClientApp(request.clientId),
           client,
           isChromeExtension: request.clientId === firstPartyIds.chromeExtensionClientId,
           isLoopback: redirectUriIsLoopback(request.redirectUri),

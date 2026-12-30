@@ -46,11 +46,10 @@ const PROVIDER_ICONS = {
   linkedin: IconBrandLinkedinFilled,
 };
 
-/** GitHub black does not show on a dark sheet, so the filled button turns white there. */
-const GITHUB_DARK_STYLE = {
-  "--button-bg": "light-dark(black, var(--mantine-color-white))",
-  "--button-color": "light-dark(var(--mantine-color-white), black)",
-  "--button-hover": "light-dark(var(--mantine-color-dark-6), var(--mantine-color-gray-2))",
+/** GitHub is black in both themes. On a dark sheet a border shows where the button ends. */
+const GITHUB_STYLE = {
+  "--button-bd": "1px solid light-dark(transparent, var(--mantine-color-dark-3))",
+  "--button-hover": "light-dark(var(--mantine-color-dark-6), var(--mantine-color-dark-9))",
 };
 
 function listProviders(allowed?: OAuthProviderId[]): readonly IntegrationProvider[] {
@@ -94,7 +93,7 @@ function ProviderButton({ disabled, isEnabled, provider, variant, ...props }: Pr
         />
       }
       loadingLabel={t("LoadingContinueWith", { provider: provider.displayName })}
-      style={isFilled && provider.provider === "github" ? GITHUB_DARK_STYLE : undefined}
+      style={isFilled && provider.provider === "github" ? GITHUB_STYLE : undefined}
       variant={variant}
     >
       {t("ContinueWith", { provider: provider.displayName })}

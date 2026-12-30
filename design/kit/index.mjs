@@ -13,6 +13,7 @@ const LOGOTYPE = readFileSync(
   "utf8",
 );
 const SVG_SIZE = /<svg(?<rest>[^>]*?)\swidth="[^"]*"\sheight="[^"]*"/u;
+const BRANDS_DIR = new URL("../../packages/branding/src/assets/brands/", import.meta.url);
 const DRAWINGS_DIR = new URL("../../packages/branding/src/assets/sign-in/", import.meta.url);
 /** How much of the glass tile a drawing fills. */
 const DRAWING_SCALE = 0.66;
@@ -43,8 +44,16 @@ function icon(name, { size = 20, stroke = 1.6 } = {}) {
   return renderToStaticMarkup(createElement(component, { "aria-hidden": true, size, stroke }));
 }
 
-/** A drawing of `packages/branding/src/assets/sign-in` on a glass tile. `size` is the tile. */
-function glassArt(name, size) {
+function brandLogo(file) {
+  const svg = readFileSync(new URL(`${file}.svg`, BRANDS_DIR)).toString("base64");
+  return `<img class="wf-app-logo" alt="" src="data:image/svg+xml;base64,${svg}">`;
+}
+
+/**
+ * A drawing of `packages/branding/src/assets/sign-in` on a glass tile. `size` is the tile.
+ * `logo` is a file name in `assets/brands`, for the empty tile of `connect-app`.
+ */
+function glassArt(name, size, { logo: logoFile } = {}) {
   const names = readdirSync(DRAWINGS_DIR).map((file) => file.replace(".svg", ""));
   if (!names.includes(name)) {
     throw new Error(`No drawing "${name}". There are: ${names.join(", ")}.`);
@@ -55,7 +64,8 @@ function glassArt(name, size) {
     SVG_SIZE,
     `<svg$<rest> width="${inner}" height="${inner}" aria-hidden="true"`,
   );
-  return `<span class="wf-glass" style="inline-size:${size}px;block-size:${size}px">${svg}</span>`;
+  const appLogo = logoFile ? brandLogo(logoFile) : "";
+  return `<span class="wf-glass" style="inline-size:${size}px;block-size:${size}px">${svg}${appLogo}</span>`;
 }
 
 function logo(height = 34) {
@@ -202,9 +212,10 @@ function button({
 /**
  * Buttons below each other. Icons share one line and labels share one line.
  * `start` is for a list that people scan. `center` keeps the group in the middle, for a decision.
+ * `isFooter` makes them pills at the bottom of a phone screen.
  */
-function buttonStack({ align = "start" } = {}, ...buttons) {
-  return `<div class="wf-stack" data-align="${align}">${buttons.map(button).join("")}</div>`;
+function buttonStack({ align = "start", isFooter } = {}, ...buttons) {
+  return `<div class="wf-stack" data-align="${align}"${attributes({ "data-footer": isFooter })}>${buttons.map(button).join("")}</div>`;
 }
 
 function field({ isFocused, label: text, value }) {
@@ -215,6 +226,11 @@ function field({ isFocused, label: text, value }) {
 
 function search(text) {
   return `<div class="wf-input wf-search">${icon("Search")}${text}</div>`;
+}
+
+/** The account that a step is about. */
+function accountCard({ email, initials, name }) {
+  return `<div class="wf-account"><span class="wf-account-photo">${initials}</span><div><b>${name}</b><p>${email}</p></div></div>`;
 }
 
 /** One choice of a radio group, with its explanation in view. */
@@ -300,6 +316,7 @@ function modal({ icon: iconName, title }, ...parts) {
 }
 
 export const kit = {
+  accountCard,
   avatars,
   brandPanel,
   bullets,

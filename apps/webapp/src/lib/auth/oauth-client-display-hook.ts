@@ -1,8 +1,10 @@
 "use client";
 
+import type { SignInArtApp } from "@bondery/branding/react";
 import { detachPromise } from "@bondery/helpers/async";
 import { useEffect, useState } from "react";
 import { useOAuthConsentTranslations } from "@/lib/i18n/generated/hooks";
+import { resolveOAuthClientApp } from "./oauth-client-app";
 import {
   type OAuthFirstPartyClientIds,
   resolveFirstPartyOAuthClientName,
@@ -21,6 +23,13 @@ type UseOAuthConnectAppNameOptions = {
   search: string;
 };
 
+type OAuthConnectApp = {
+  /** Known app, for its logo. */
+  app: SignInArtApp | undefined;
+  isPending: boolean;
+  name: string | null;
+};
+
 /**
  * Name of the app that waits for this login, for the title of `/oauth/login`.
  * `name` is null when the request has no client or the client has no name.
@@ -30,7 +39,7 @@ function useOAuthConnectAppName({
   firstPartyIds,
   isEnabled,
   search,
-}: UseOAuthConnectAppNameOptions): { isPending: boolean; name: string | null } {
+}: UseOAuthConnectAppNameOptions): OAuthConnectApp {
   const t = useOAuthConsentTranslations();
   const chromeExtensionName = t("ChromeExtensionClientName");
   const unknownName = t("UnknownClientName");
@@ -88,10 +97,11 @@ function useOAuthConnectAppName({
     webappName,
   ]);
 
+  const app = clientId ? resolveOAuthClientApp(clientId) : undefined;
   if (!needsRequest) {
-    return { isPending: false, name: firstPartyName };
+    return { app, isPending: false, name: firstPartyName };
   }
-  return { isPending: result === null, name: result?.name ?? null };
+  return { app, isPending: result === null, name: result?.name ?? null };
 }
 
 export { useOAuthConnectAppName };

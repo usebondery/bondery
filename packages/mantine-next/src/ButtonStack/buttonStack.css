@@ -143,3 +143,13 @@
     margin-inline: 0;
   }
 }
+
+/* `.modalFooter` in modalSheet.css keeps the stack at the bottom. The rules here make its phone pills. */
+@media (max-width: 47.99em) {
+  .buttonStack.modalFooter > .stackButton {
+    min-block-size: 2.75rem;
+    padding-block: 0.5rem;
+    font-size: var(--mantine-font-size-md);
+    border-radius: var(--mantine-radius-xl);
+  }
+}

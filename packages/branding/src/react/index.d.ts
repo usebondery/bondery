@@ -17,7 +17,18 @@ export type SignInArtName =
   | "mail-expired"
   | "mail-open"
   | "shield";
+export type SignInArtApp =
+  | "chatgpt"
+  | "claude"
+  | "cursor"
+  | "gemini"
+  | "grok"
+  | "hermes"
+  | "mistral"
+  | "perplexity"
+  | "vscode";
 export declare const SignInArt: (props: {
+  app?: SignInArtApp;
   name: SignInArtName;
   size: number | string;
 }) => JSX.Element;

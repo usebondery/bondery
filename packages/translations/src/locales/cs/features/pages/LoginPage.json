@@ -26,7 +26,6 @@
     "unlink_linkedin": "Chystáte se odpojit LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Odkaz jsme poslali na <email>{email}</email>. Pro pokračování klikněte na tlačítko v e-mailu.",
-  "ConfirmLogInAgain": "Přihlaste se znovu jako <email>{email}</email>.",
   "ConfirmMismatch": "Nepodařilo se potvrdit, že jde o stejný účet. Zkuste jiný způsob.",
   "ConfirmStillStale": "Tato akce pořád potřebuje nedávné potvrzení. Zkuste jiný způsob.",
   "ConfirmTitle": "Potvrďte, že jste to vy",

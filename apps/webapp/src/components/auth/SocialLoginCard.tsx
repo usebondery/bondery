@@ -1,5 +1,6 @@
 "use client";
 
+import type { SignInArtApp } from "@bondery/branding/react";
 import { detachPromise } from "@bondery/helpers/async";
 import { isEmailSignInEnabled } from "@bondery/helpers/auth/oauth-providers";
 import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
@@ -24,6 +25,8 @@ import { useSessionPoll } from "./useSessionPoll";
 type SocialLoginCardProps = {
   authClient: WebappAuthClient;
   busyAction: LoginBusyAction;
+  /** The app that waits for this sign-in, if we know its logo. */
+  connectApp?: SignInArtApp;
   /** Name of the app that waits for this sign-in. */
   connectAppName?: string | null;
   continueUrl: string;
@@ -47,6 +50,7 @@ export type LoginSurface = "oauth" | "webapp";
 export function SocialLoginCard({
   authClient,
   busyAction,
+  connectApp,
   connectAppName,
   continueUrl,
   getPasskeyTestId,
@@ -73,7 +77,7 @@ export function SocialLoginCard({
 
   if (loading) {
     return (
-      <LoginBrandShell art="connect" loading websiteUrl={websiteUrl}>
+      <LoginBrandShell art="connect" artApp={connectApp} loading websiteUrl={websiteUrl}>
         {null}
       </LoginBrandShell>
     );
@@ -143,7 +147,11 @@ export function SocialLoginCard({
   }
 
   return (
-    <LoginBrandShell art={connectAppName ? "connect" : undefined} websiteUrl={websiteUrl}>
+    <LoginBrandShell
+      art={connectAppName ? "connect" : undefined}
+      artApp={connectApp}
+      websiteUrl={websiteUrl}
+    >
       <Stack gap="lg">
         <LoginMethodsStep
           description={connectAppName ? t("ConnectDescription") : t("Description")}

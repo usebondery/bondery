@@ -136,3 +136,16 @@
     margin-block: auto;
   }
 }
+
+/* The phone breakpoint of the sheets. The footer brings its own space below the buttons. */
+@media (max-width: 47.99em) {
+  .sheet[data-footer] {
+    padding-bottom: 0;
+  }
+
+  .sheet[data-footer] .content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+}
