@@ -82,7 +82,7 @@ Container probes (no BFF, no upstream calls):
 | `app/health/live/route.ts`  | `buildLivenessStatus()`                                  |
 | `app/health/ready/route.ts` | `validateWebsiteRuntimeEnv()` → `buildReadinessStatus()` |
 
-Boot validation: `src/instrumentation.ts` → `validateWebsiteStartup.node.ts`.
+Boot validation, webapp and website: `src/instrumentation.ts` → `validateWebappStartup.node.ts` or `validateWebsiteStartup.node.ts`. A failure ends the process with exit code 1 (`runBootOrExit`), so a container with bad settings restarts and never reports healthy.
 
 ## Consumers
 

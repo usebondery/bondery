@@ -9,7 +9,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { checkEnvVariables } from "@bondery/helpers/env";
+import { assertNoEnvProblems, findEnvProblems } from "@bondery/helpers/env";
 import {
   FEATURE_IDS,
   FEATURE_REGISTRY,
@@ -18,6 +18,7 @@ import {
 import { provisionWebappClient } from "../lib/bootstrap/provision-oauth-clients.js";
 import {
   assertRequiredEnvAtStartup,
+  assertSafeSecretsBeforeMigration,
   getApiStartupRequiredEnvVars,
 } from "../lib/platform/required-env.js";
 
@@ -41,32 +42,19 @@ function switchlessFeatureKeys(): readonly string[] {
 }
 
 /**
- * Runs the real validator over the feature-conditional half of the startup list.
+ * Runs the real validator and keeps the problems of feature keys.
  *
- * The manifest half (Postgres, storage, SMTP, Redis and the rest) is the list it always was,
- * and `getApiStartupRequiredEnvVars` is asserted to carry it above. Leaving it out here keeps
- * the test from needing a full production env.
+ * The other required settings are absent here on purpose: this test is about the condition.
  */
 function validate(env: Record<string, string>): void {
-  const previous = new Map(Object.keys(env).map((key) => [key, process.env[key]]));
-  for (const [key, value] of Object.entries(env)) {
-    process.env[key] = value;
-  }
-  try {
-    checkEnvVariables({
-      appPath: NO_ENV_FILE_PATH,
-      environment: "production",
-      requiredVars: [...getRequiredEnvKeysForEnabledFeatures(env)],
-    });
-  } finally {
-    for (const [key, value] of previous) {
-      if (value === undefined) {
-        Reflect.deleteProperty(process.env, key);
-      } else {
-        process.env[key] = value;
-      }
-    }
-  }
+  const featureKeys = new Set([...STRIPE_KEYS, ...switchlessFeatureKeys()]);
+  const problems = findEnvProblems({
+    env,
+    environment: "production",
+    extraRequired: getRequiredEnvKeysForEnabledFeatures(env),
+    target: "api",
+  });
+  assertNoEnvProblems(problems.filter((problem) => featureKeys.has(problem.name)));
 }
 
 describe("the startup required list", () => {
@@ -153,7 +141,11 @@ describe("the length of the webapp OAuth client secret", () => {
     const previous = process.env;
     const required = getApiStartupRequiredEnvVars({}, "production");
     process.env = {
-      ...Object.fromEntries(required.map((key) => [key, "set"])),
+      ...Object.fromEntries(required.map((key) => [key, "x".repeat(32)])),
+      BONDERY_PUBLIC_API_URL: "https://api.acme.test",
+      BONDERY_PUBLIC_STORAGE_URL: "https://storage.acme.test",
+      BONDERY_PUBLIC_WEBAPP_URL: "https://app.acme.test",
+      BONDERY_PUBLIC_WEBSITE_URL: "https://acme.test",
       NODE_ENV: "production",
       [OAUTH_SECRET]: secret,
     };
@@ -184,5 +176,25 @@ describe("the length of the webapp OAuth client secret", () => {
 
   it("boots when the secret has the minimum length", () => {
     assert.doesNotThrow(() => boot("a".repeat(32)));
+  });
+});
+
+describe("the secret check before a migration", () => {
+  function check(env: NodeJS.ProcessEnv): void {
+    const previous = process.env;
+    process.env = { NODE_ENV: "production", ...env };
+    try {
+      assertSafeSecretsBeforeMigration();
+    } finally {
+      process.env = previous;
+    }
+  }
+
+  it("accepts missing settings, because an older compose file does not pass them all", () => {
+    assert.doesNotThrow(() => check({}));
+  });
+
+  it("stops at a short secret", () => {
+    assert.throws(() => check({ [OAUTH_SECRET]: "short" }), SHORT_OAUTH_SECRET_RE);
   });
 });

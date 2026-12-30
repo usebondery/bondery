@@ -1,16 +1,14 @@
 import type { ColorScheme, SupportedLocale } from "@bondery/db";
 import { getCountryCodeForTimezone } from "@bondery/helpers/phone";
 import type { UpdateSettingsBody } from "@bondery/schemas";
-import { DEFAULT_LOCALE } from "@bondery/schemas/locale/supported-locale";
 import { type DomainContext, DomainError } from "../../domains/_shared/context.js";
 import { domainDb } from "../../domains/_shared/domain-db.js";
-import { firstAiUsagePeriodEnd } from "../../lib/chat/ai-usage-period.js";
+import { provisionNewUser } from "../../lib/auth/provision-new-user.js";
 import { internal } from "../../lib/platform/errors/http-errors.js";
 import { invalidateProductAnalyticsCache } from "../analytics/posthog-capture.js";
 
 type UserSettingsLanguage = SupportedLocale;
 
-const DEFAULT_REMINDER_SEND_HOUR = "08:00:00";
 const NEW_SIGNUP_WINDOW_MS = 30_000;
 
 function normalizeReminderSendHour(value: string): string {
@@ -53,32 +51,22 @@ export function formatSettingsPatchData(result: {
   };
 }
 
+/**
+ * The settings of the user. An account whose signup stopped before its rows were written gets
+ * them here, the settings and the "myself" contact together.
+ */
 export async function ensureDefaultSettings(ctx: DomainContext) {
   const db = domainDb(ctx);
-  const { user } = ctx;
-
-  const settings = await db.userSettings.findUnique({
-    where: { userId: user.id },
-  });
-
-  if (settings) {
-    return settings;
+  const userId = ctx.user.id;
+  const existing = await db.userSettings.findUnique({ where: { userId } });
+  if (existing) {
+    return existing;
   }
 
   try {
-    return await db.userSettings.create({
-      data: {
-        aiMessagesMonthResetAt: firstAiUsagePeriodEnd(),
-        colorScheme: "auto",
-        dateFormat: "locale",
-        language: DEFAULT_LOCALE as SupportedLocale,
-        nextReminderAtUtc: new Date(),
-        reminderSendHour: DEFAULT_REMINDER_SEND_HOUR,
-        timeFormat: "24h",
-        timezone: "UTC",
-        userId: user.id,
-      },
-    });
+    const account = await db.user.findUnique({ select: { name: true }, where: { id: userId } });
+    await provisionNewUser({ db, email: ctx.user.email, name: account?.name, userId });
+    return await db.userSettings.findUniqueOrThrow({ where: { userId } });
   } catch (error) {
     throw internal("settings_failed_to_create_default_settings", error);
   }
@@ -171,35 +159,22 @@ export async function updateUserSettings(ctx: DomainContext, input: UpdateSettin
     }
   }
 
-  const existingSettings = await db.userSettings.findUnique({
-    select: { defaultPhoneCountry: true, id: true },
-    where: { userId: user.id },
-  });
+  const existingSettings = await ensureDefaultSettings(ctx);
 
-  if (
+  const derivedPhoneCountry =
     input.timezone !== undefined &&
     input.defaultPhoneCountry === undefined &&
-    !existingSettings?.defaultPhoneCountry
-  ) {
-    const derived = getCountryCodeForTimezone(input.timezone);
-    if (derived) {
-      updatePayload.defaultPhoneCountry = derived;
-    }
-  }
+    !existingSettings.defaultPhoneCountry
+      ? getCountryCodeForTimezone(input.timezone)
+      : undefined;
+  const payload = derivedPhoneCountry
+    ? { ...updatePayload, defaultPhoneCountry: derivedPhoneCountry }
+    : updatePayload;
 
-  const result = existingSettings
-    ? await db.userSettings.update({
-        data: updatePayload,
-        where: { userId: user.id },
-      })
-    : await db.userSettings.create({
-        data: {
-          aiMessagesMonthResetAt: firstAiUsagePeriodEnd(),
-          nextReminderAtUtc: new Date(),
-          userId: user.id,
-          ...updatePayload,
-        },
-      });
+  const result = await db.userSettings.update({
+    data: payload,
+    where: { userId: user.id },
+  });
 
   if (input.productAnalyticsEnabled !== undefined) {
     invalidateProductAnalyticsCache(user.id);

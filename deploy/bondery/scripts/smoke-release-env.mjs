@@ -2,6 +2,7 @@
  * Environment of the release smoke (smoke-release.mjs): the failure type, the smoke's domains, and
  * the `.env.smoke` / `.env` files that compose reads. Split from the runner to keep both small.
  */
+import { randomBytes } from "node:crypto";
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,6 +20,21 @@ const SMOKE_DOMAINS = {
 const SMOKE_INVENTABLE_AUTH = {
   BONDERY_PUBLIC_OAUTH_CLIENT_ID: "fedcba0987654321fedcba0987654321",
 };
+
+const SECRET_BYTES = 32;
+
+/** Created for each run: the apps refuse to start with the public values of `.env.example`. */
+function createSmokeSecrets() {
+  const create = () => randomBytes(SECRET_BYTES).toString("hex");
+  return {
+    BONDERY_PRIVATE_BETTER_AUTH_SECRETS: `1:${create()}`,
+    BONDERY_PRIVATE_POSTGRES_PASSWORD: create(),
+    BONDERY_PRIVATE_S3_SECRET_ACCESS_KEY: create(),
+    BONDERY_PRIVATE_SERVICE_SECRET: create(),
+    BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET: create(),
+    BONDERY_PRIVATE_WEBAPP_SESSION_SECRET: create(),
+  };
+}
 
 /** Real SMTP from Infisical staging — overlay in CI; local smoke may use .env.example placeholders. */
 const SMOKE_REMOTE_EMAIL_KEYS = [
@@ -97,6 +113,7 @@ function assertSmokeEmailEnvInCi() {
 function prepareEnvSmoke() {
   assertSmokeEmailEnvInCi();
   const remoteEmail = readRemoteEmailEnv();
+  const replacements = { ...SMOKE_DOMAINS, ...createSmokeSecrets() };
 
   copyFileSync(resolve(BONDERY_DIR, ".env.example"), resolve(BONDERY_DIR, ".env.smoke"));
 
@@ -108,9 +125,9 @@ function prepareEnvSmoke() {
     }
     const key = line.split("=")[0]?.trim();
     const rawValue = line.slice(line.indexOf("=") + 1);
-    if (key && key in SMOKE_DOMAINS) {
+    if (key && key in replacements) {
       seen.add(key);
-      return `${key}=${SMOKE_DOMAINS[key]}`;
+      return `${key}=${replacements[key]}`;
     }
     if (key && key in remoteEmail) {
       seen.add(key);
@@ -123,7 +140,7 @@ function prepareEnvSmoke() {
     return line;
   });
 
-  for (const [key, value] of Object.entries(SMOKE_DOMAINS)) {
+  for (const [key, value] of Object.entries(replacements)) {
     if (!seen.has(key)) {
       out.push(`${key}=${value}`);
     }

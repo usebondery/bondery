@@ -4,6 +4,7 @@ export {
   readNextBoundOrigin,
   readNextProcessStartTime,
 } from "#boot/report.js";
+export { type RunBootOptions, runBootOrExit } from "#boot/run-or-exit.js";
 export {
   type HeldConsole,
   holdConsoleOutput,

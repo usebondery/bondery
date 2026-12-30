@@ -7,18 +7,33 @@ import {
   resolvePublicApiBaseUrl,
   resolveServerApiBaseUrl,
 } from "../api/resolveServerApiUrl.js";
-import {
-  WEBAPP_INTERNAL_API_URL_ENV,
-  WEBAPP_RUNTIME_BUILD_PLACEHOLDERS,
-  WEBAPP_RUNTIME_ENV,
-  WEBAPP_SECRET_ENV,
-} from "./runtimeConfig.env.js";
+import { WEBAPP_INTERNAL_API_URL_ENV, WEBAPP_RUNTIME_ENV } from "./runtimeConfig.env.js";
 import {
   buildWebappRuntimeConfigFromEnv,
   validateWebappRuntimeConfigAtStartup,
 } from "./runtimeConfig.server.js";
 
-const INVALID_WEBAPP_RUNTIME_CONFIG = /Invalid webapp runtime config/u;
+const PRODUCTION_ENV = {
+  BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET: "a".repeat(32),
+  BONDERY_PRIVATE_WEBAPP_SESSION_SECRET: "b".repeat(32),
+  BONDERY_PUBLIC_API_URL: "https://api.acme.test",
+  BONDERY_PUBLIC_STORAGE_URL: "https://storage.acme.test",
+  BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID: "webapp-client",
+  BONDERY_PUBLIC_WEBAPP_URL: "https://app.acme.test",
+  BONDERY_PUBLIC_WEBSITE_URL: "https://acme.test",
+  NODE_ENV: "production",
+} as const;
+
+/** Runs the startup check with exactly this environment. */
+function validateWith(env: NodeJS.ProcessEnv) {
+  const previous = process.env;
+  process.env = env;
+  try {
+    return validateWebappRuntimeConfigAtStartup();
+  } finally {
+    process.env = previous;
+  }
+}
 
 /** The API's boot snapshot, which the caller fetches and passes in. */
 const FEATURES: FeatureAvailability[] = [
@@ -54,54 +69,25 @@ describe("webapp runtime config", () => {
     process.env = previous;
   });
 
-  it("rejects Docker build placeholders in production", () => {
-    const previous = { ...process.env };
-
-    process.env = { ...process.env, NODE_ENV: "production" };
-    process.env[WEBAPP_RUNTIME_ENV.apiUrl] = WEBAPP_RUNTIME_BUILD_PLACEHOLDERS.apiUrl;
-    process.env[WEBAPP_RUNTIME_ENV.webappUrl] = "https://app.example.com";
-    process.env[WEBAPP_RUNTIME_ENV.websiteUrl] = "https://example.com";
-
-    assert.throws(() => validateWebappRuntimeConfigAtStartup(), INVALID_WEBAPP_RUNTIME_CONFIG);
-
-    process.env = previous;
+  it("starts with valid production settings, before the API can be asked for features", () => {
+    assert.deepEqual(validateWith(PRODUCTION_ENV).features, []);
   });
 
-  it("validates the env half at startup, before the API can be asked for features", () => {
-    const previous = { ...process.env };
-
-    process.env[WEBAPP_RUNTIME_ENV.apiUrl] = "https://api.example.com";
-    process.env[WEBAPP_RUNTIME_ENV.webappUrl] = "https://app.example.com";
-    process.env[WEBAPP_RUNTIME_ENV.websiteUrl] = "https://example.com";
-
-    for (const name of WEBAPP_SECRET_ENV) {
-      process.env[name] = "a".repeat(32);
-    }
-
-    assert.deepEqual(validateWebappRuntimeConfigAtStartup().features, []);
-
-    process.env = previous;
+  it("names every setting to fix in one error", () => {
+    assert.throws(
+      () =>
+        validateWith({
+          ...PRODUCTION_ENV,
+          BONDERY_PRIVATE_WEBAPP_SESSION_SECRET: "short",
+          BONDERY_PUBLIC_API_URL: "https://api.example.com",
+          BONDERY_PUBLIC_STORAGE_URL: "",
+        }),
+      (error: Error) =>
+        error.message.includes("BONDERY_PRIVATE_WEBAPP_SESSION_SECRET must have at least 32") &&
+        error.message.includes("BONDERY_PUBLIC_API_URL is still the example.com placeholder") &&
+        error.message.includes("BONDERY_PUBLIC_STORAGE_URL is missing"),
+    );
   });
-
-  for (const shortName of WEBAPP_SECRET_ENV) {
-    it(`refuses to start when ${shortName} is too short`, () => {
-      const previous = { ...process.env };
-
-      process.env[WEBAPP_RUNTIME_ENV.apiUrl] = "https://api.example.com";
-      process.env[WEBAPP_RUNTIME_ENV.webappUrl] = "https://app.example.com";
-      process.env[WEBAPP_RUNTIME_ENV.websiteUrl] = "https://example.com";
-      for (const name of WEBAPP_SECRET_ENV) {
-        process.env[name] = "a".repeat(name === shortName ? 31 : 32);
-      }
-
-      assert.throws(
-        () => validateWebappRuntimeConfigAtStartup(),
-        (error: Error) => error.message.startsWith(`${shortName} must have at least 32`),
-      );
-
-      process.env = previous;
-    });
-  }
 });
 
 describe("resolveServerApiBaseUrl", () => {

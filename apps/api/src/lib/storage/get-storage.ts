@@ -1,7 +1,13 @@
+import type { FastifyBaseLogger } from "fastify";
+import logger from "../platform/logger.js";
+import { mapInBatches } from "../platform/map-in-batches.js";
 import type { StorageAdapter } from "./adapter.js";
 import { S3Storage } from "./s3.js";
 
 const TRAILING_SLASHES_PATTERN = /\/+$/u;
+
+/** How many delete requests run at the same time. */
+const DELETE_CONCURRENCY = 25;
 
 let storageAdapter: StorageAdapter | null = null;
 
@@ -64,14 +70,32 @@ export async function copyStorageObject(
   await storage.put(bucket, destKey, data, { contentType });
 }
 
-/** Delete multiple storage keys in parallel. */
+/** Delete multiple storage keys, a bounded number at a time. Fails on the first error. */
 export async function deleteStorageObjects(bucket: string, keys: string[]): Promise<void> {
-  if (keys.length === 0) {
-    return;
-  }
-
   const storage = getStorage();
-  await Promise.all(keys.map((key) => storage.delete(bucket, key)));
+  await mapInBatches(keys, DELETE_CONCURRENCY, (key) => storage.delete(bucket, key));
+}
+
+/**
+ * Delete files that no database row uses any more. Never throws.
+ *
+ * Call it after the commit that removed the last reference: the data change already happened, so
+ * a storage failure must not turn it into an error for the user. A file that stays behind is
+ * removed by the nightly `runOrphanedFileSweep`.
+ */
+export async function discardStorageObjects(
+  bucket: string,
+  keys: string[],
+  log: Pick<FastifyBaseLogger, "warn"> = logger,
+): Promise<void> {
+  try {
+    await deleteStorageObjects(bucket, keys);
+  } catch (error) {
+    log.warn(
+      { bucket, err: error, fileCount: keys.length },
+      "Could not delete unused files; the nightly sweep removes them",
+    );
+  }
 }
 
 /** List storage keys under a prefix folder. */

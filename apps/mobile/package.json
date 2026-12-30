@@ -110,7 +110,8 @@
     "test:contacts": "tsx --test src/features/contacts/*.test.ts",
     "test:auth": "tsx --test src/lib/auth/*.test.ts",
     "test:navigation": "tsx --test src/lib/navigation/*.test.ts",
-    "test:sync": "tsx --test src/lib/sync/**/*.test.ts"
+    "test:sync": "tsx --test \"src/lib/sync/**/*.test.ts\"",
+    "test:ui": "tsx --test \"src/components/**/*.test.ts\" \"src/lib/forms/*.test.ts\" \"src/lib/*.test.ts\""
   },
-  "version": "1.12.2-rc.1"
+  "version": "1.12.2"
 }

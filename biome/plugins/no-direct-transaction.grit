@@ -1,0 +1,23 @@
+// Rejects a direct call of `$transaction` in the API.
+//
+// `withSyncedWrite` (tables that phones sync) and `runInTransaction` (every other table) open all
+// transactions. They join the transaction of the caller. `runInTransaction` also throws when a
+// joined transaction cannot have the isolation level that the caller asks for. Prisma ignores
+// that level without an error.
+//
+// Scope: apps/api/src, without tests, test harnesses and the wrapper itself.
+
+language js
+
+or {
+  `$client.$$transaction($first)`,
+  `$client.$$transaction<$type>($first)`,
+  `$client.$$transaction($first, $options)`,
+  `$client.$$transaction<$type>($first, $options)`
+} as $call where {
+  $filename <: r"(?:.*\W)?apps\Wapi\Wsrc\W.*",
+  $filename <: not r".*\.test\.ts",
+  $filename <: not r"(?:.*\W)?apps\Wapi\Wsrc\Wtest\W.*",
+  $filename <: not r".*\Wlib\Wsync\Wrun-in-transaction\.ts",
+  register_diagnostic(span=$call, message="A direct $transaction call. Use withSyncedWrite for a table that phones sync, or runInTransaction for any other table.", severity="error")
+}

@@ -8,7 +8,7 @@ description: >
   a PR title, description or body, naming a squash commit, or preparing a branch
   for review.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   namespace: bondery
 ---
 
@@ -30,7 +30,7 @@ A reviewer must understand the problem, the change and the risk before they open
 
 ## Non-negotiables
 
-1. **Use the template.** [`.github/PULL_REQUEST_TEMPLATE.md`](../../../.github/PULL_REQUEST_TEMPLATE.md) owns the body structure. Read it each time. Do not copy its sections into another file.
+1. **Use the template.** [`.github/PULL_REQUEST_TEMPLATE.md`](../../../.github/PULL_REQUEST_TEMPLATE.md) owns the body structure. Read it each time. Do not copy its sections into another file. A release cut (`chore: cut X.Y.Z`) uses its own template: see [`bondery-release` release-pull-requests.md](../bondery-release/references/release-pull-requests.md).
 2. **Use a changelog type in the title.** The table in [`bondery-changelog` format.md](../bondery-changelog/references/format.md#categories-and-commit-prefixes) owns the types.
 3. **State the problem in words.** A link to an issue or an alert is not a description.
 4. **Report only the tests that ran.** Put everything else under "Not tested".

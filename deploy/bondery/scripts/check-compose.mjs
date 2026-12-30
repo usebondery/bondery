@@ -48,6 +48,15 @@ const DATABASE_URL_PREFIX_RE = /DATABASE_URL:.*\$\{BONDERY_INFRA_TRAEFIK_PREFIX/
 const DB_HEALTHY_RE = /db:\s*\n\s*condition:\s*service_healthy/u;
 const KONG_HEALTHY_RE = /kong:\s*\n\s*condition:\s*service_healthy/u;
 const PRE_START_RE = /pre_start:/mu;
+/** The release-migrate hook: from its command to the next hook. */
+const RELEASE_MIGRATE_HOOK_RE = /release-migrate\.js(?<hook>[\s\S]*?)\n {6}- command:/u;
+/** Secrets that release-migrate checks before it changes the database. Hooks do not get env_file. */
+const RELEASE_MIGRATE_SECRETS = [
+  "BONDERY_PRIVATE_BETTER_AUTH_SECRETS",
+  "BONDERY_PRIVATE_SERVICE_SECRET",
+  "BONDERY_PRIVATE_WEBAPP_OAUTH_CLIENT_SECRET",
+  "BONDERY_PRIVATE_WEBAPP_SESSION_SECRET",
+];
 const TRAEFIK_LABEL_RE = /traefik\./u;
 const REDIS_NETWORK_ALIAS_RE = /BONDERY_INFRA_TRAEFIK_PREFIX:-bondery\}-redis/u;
 const HEALTHCHECK_RE = /healthcheck:/mu;
@@ -306,6 +315,12 @@ function main() {
     }
     if (!api.includes("apps/api/dist/cli/release-migrate.js")) {
       errors.push("api pre_start must run release-migrate CLI");
+    }
+    const migrateHook = RELEASE_MIGRATE_HOOK_RE.exec(api)?.groups?.hook ?? "";
+    for (const name of RELEASE_MIGRATE_SECRETS) {
+      if (!migrateHook.includes(`${name}: `)) {
+        errors.push(`api pre_start release-migrate must get ${name} in its environment`);
+      }
     }
     if (!api.includes("apps/api/dist/cli/ensure-storage-buckets.js")) {
       errors.push("api pre_start must run ensure-storage-buckets CLI");

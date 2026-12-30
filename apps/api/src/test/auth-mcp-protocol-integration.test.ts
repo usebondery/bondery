@@ -374,6 +374,8 @@ describe("real-database MCP OAuth protocol", () => {
       state: "mcp-only",
     });
     assert.equal(mcpAsk.statusCode, 302, mcpAsk.body);
+    // A refusal redirects too, so read the code: only a grant carries one.
+    extractCodeAndState(mcpAsk.headers.location as string);
   });
 
   async function seedClientCredentials(clientId: string, userId: string): Promise<void> {

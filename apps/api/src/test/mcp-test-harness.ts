@@ -16,6 +16,8 @@ import {
   resolveMcpResourceIdentifiers,
 } from "../lib/auth/index.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
+import { serveCimdDocument } from "./cimd-test-client.js";
+import { TEST_CLIENT_IP } from "./test-client-ip.js";
 
 async function upsertClientResource(clientId: string, resourceId: string): Promise<void> {
   const existing = await prisma.oauthClientResource.findFirst({ where: { clientId, resourceId } });
@@ -80,6 +82,9 @@ export async function upsertMcpPublicClient(
   clientId: string,
   clientDiscoveryId: string | null,
 ): Promise<void> {
+  if (clientDiscoveryId === CIMD_CLIENT_DISCOVERY_ID) {
+    serveCimdDocument(clientId, REDIRECT_URI);
+  }
   await prisma.oauthClient.upsert({
     create: {
       clientDiscoveryId,
@@ -125,6 +130,7 @@ export async function mintMcpToken(
   const authorize = await app.inject({
     headers: { authorization: `Bearer ${sessionToken}` },
     method: "GET",
+    remoteAddress: TEST_CLIENT_IP,
     url: (() => {
       const url = new URL("http://test/auth/oauth2/authorize");
       url.searchParams.set("response_type", "code");
@@ -150,6 +156,7 @@ export async function mintMcpToken(
       redirect_uri: REDIRECT_URI,
       resource,
     }).toString(),
+    remoteAddress: TEST_CLIENT_IP,
     url: "/auth/oauth2/token",
   });
   assert.equal(token.statusCode, 200, token.body);

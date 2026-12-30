@@ -22,10 +22,10 @@ import { parseInstagramExportUpload } from "../../routes/import/instagram/parser
 import { parseLinkedInCsvUpload } from "../../routes/import/linkedin/parser.js";
 import { parseThunderbirdCsvUpload } from "../../routes/import/thunderbird/parser.js";
 import { parseVCardUpload } from "../../routes/import/vcard/parser.js";
+import { createMemoryStorage } from "../memory-storage.js";
 import { loadUpload } from "./fixtures.js";
 import { createMemoryGeocoder, knownPlaces } from "./geocoder.js";
 import { createImportCtx, createImportDb } from "./memory-db.js";
-import { createMemoryStorage } from "./memory-storage.js";
 
 const USER_ID = "0192f2a0-0000-7000-8000-00000000u001";
 

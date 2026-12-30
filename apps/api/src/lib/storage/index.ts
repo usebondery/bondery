@@ -1,4 +1,4 @@
-export type { StorageAdapter, StoragePutOptions } from "./adapter.js";
+export type { StorageAdapter, StorageObjectInfo, StoragePutOptions } from "./adapter.js";
 export {
   AVATARS_BUCKET,
   getPublicStorageBaseUrl,

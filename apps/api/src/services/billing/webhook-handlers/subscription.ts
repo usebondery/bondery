@@ -1,10 +1,6 @@
-import { detachPromise } from "@bondery/helpers/async";
+import type { PrismaClient } from "@bondery/db";
 import type { FastifyBaseLogger } from "fastify";
 import type Stripe from "stripe";
-import {
-  captureSubscriptionCancel,
-  captureSubscriptionCreate,
-} from "../../analytics/billing-events.js";
 import { mapStripeStatus } from "../map-status.js";
 import { getSubscriptionPeriod, isScheduledToCancel } from "../stripe-helpers.js";
 import {
@@ -33,7 +29,7 @@ function customerEmail(
   return customer.email ?? null;
 }
 
-export function extractMirrorFromStripeSubscription(
+function extractMirrorFromStripeSubscription(
   subscription: Stripe.Subscription,
 ): SubscriptionMirrorFields {
   const [item] = subscription.items.data;
@@ -55,11 +51,29 @@ export function extractMirrorFromStripeSubscription(
   };
 }
 
+export class SubscriptionUserMissingError extends Error {
+  readonly userId: string;
+
+  constructor(userId: string) {
+    super("subscription user missing");
+    this.name = "SubscriptionUserMissingError";
+    this.userId = userId;
+  }
+}
+
+export type SubscriptionWebhookWriteResult = {
+  analytics: "cancel" | "create" | null;
+  mirror: SubscriptionMirrorFields;
+  subscription: Stripe.Subscription;
+  userId: string;
+} | null;
+
 export async function upsertSubscriptionFromStripe(
+  db: PrismaClient,
   subscription: Stripe.Subscription,
   log?: FastifyBaseLogger,
   options?: { eventType?: string },
-): Promise<void> {
+): Promise<SubscriptionWebhookWriteResult> {
   const email =
     subscription.metadata["email"] ??
     customerEmail(
@@ -73,7 +87,7 @@ export async function upsertSubscriptionFromStripe(
   let userId: string | null = isValidUuid ? externalId : null;
 
   if (!userId && email) {
-    userId = await findUserIdByEmail(email);
+    userId = await findUserIdByEmail(db, email);
   }
 
   const stripeCustomerId = customerId(subscription.customer);
@@ -88,10 +102,10 @@ export async function upsertSubscriptionFromStripe(
         { stripeSubscriptionId: subscription.id },
         "stripe-webhook: no user or email — skipping subscription upsert",
       );
-      return;
+      return null;
     }
 
-    await storePendingSubscription({
+    await storePendingSubscription(db, {
       cancelAtPeriodEnd,
       currentPeriodEnd,
       email,
@@ -103,10 +117,10 @@ export async function upsertSubscriptionFromStripe(
       { email, stripeSubscriptionId: subscription.id },
       "stripe-webhook: stored pending subscription",
     );
-    return;
+    return null;
   }
 
-  const result = await upsertSubscription({
+  const result = await upsertSubscription(db, {
     cancelAtPeriodEnd,
     currentPeriodEnd,
     currentPeriodStart,
@@ -118,45 +132,43 @@ export async function upsertSubscriptionFromStripe(
   });
 
   if (result === "user_missing") {
-    // The account was deleted. Stripe would retry a failure for days and it could never
-    // succeed, so the event is acknowledged. The warning is the record of it.
-    log?.warn(
-      { stripeSubscriptionId: subscription.id, userId },
-      "stripe-webhook: user no longer exists — skipping subscription upsert",
-    );
-    return;
+    // Postgres refuses later statements after this failure, so the caller maps it
+    // outside the transaction and still records the event.
+    throw new SubscriptionUserMissingError(userId);
   }
 
   // The chat allowance follows the paid period, so its window ends when this one does.
   // A new period end starts a new window; Stripe redelivery passes the same end twice.
   if (currentPeriodEnd) {
-    await syncAiQuotaPeriod(userId, currentPeriodEnd, log);
-  }
-
-  if (options?.eventType === "customer.subscription.created") {
-    detachPromise(captureSubscriptionCreate(userId, subscription, mirror));
-  }
-
-  if (options?.eventType === "customer.subscription.deleted") {
-    detachPromise(captureSubscriptionCancel(userId, subscription, mirror));
+    await syncAiQuotaPeriod(db, userId, currentPeriodEnd, log);
   }
 
   log?.info(
     { status, stripeSubscriptionId: subscription.id, userId },
     "stripe-webhook: subscription updated",
   );
+
+  let analytics: "cancel" | "create" | null = null;
+  if (options?.eventType === "customer.subscription.created") {
+    analytics = "create";
+  }
+  if (options?.eventType === "customer.subscription.deleted") {
+    analytics = "cancel";
+  }
+
+  return { analytics, mirror, subscription, userId };
 }
 
-export async function handleCheckoutSessionCompleted(
+export async function retrieveCheckoutSubscription(
   session: Stripe.Checkout.Session,
   log?: FastifyBaseLogger,
-): Promise<void> {
+): Promise<Stripe.Subscription | null> {
   const subscriptionId =
     typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
 
   if (!subscriptionId) {
     log?.info({ sessionId: session.id }, "stripe-webhook: checkout session has no subscription");
-    return;
+    return null;
   }
 
   const { getStripeClient } = await import("../stripe.js");
@@ -168,6 +180,5 @@ export async function handleCheckoutSessionCompleted(
     throw new Error("Stripe is not configured on this deployment");
   }
 
-  const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-  await upsertSubscriptionFromStripe(subscription, log);
+  return stripe.subscriptions.retrieve(subscriptionId);
 }

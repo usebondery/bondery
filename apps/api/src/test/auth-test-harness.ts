@@ -3,8 +3,8 @@
  * Fastify inject against a real Postgres.
  *
  * Requires `DATABASE_URL` to point at a clean, migrated Postgres. The `oauthProvider` plugin
- * seeds its resource row at boot. Run via `pnpm run test:auth -w api`, never the DB-less
- * `test:api` suite. See `auth-integration.test.ts` for the full requirements.
+ * seeds its resource row at boot. Run via `pnpm run test:auth -w api`. See
+ * `auth-integration.test.ts` for the full requirements.
  */
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
@@ -19,6 +19,8 @@ import {
   resolveMcpResourceIdentifiers,
 } from "../lib/auth/index.js";
 import { provisionNewUser } from "../lib/auth/provision-new-user.js";
+import { cimdTestClientId, serveCimdDocument } from "./cimd-test-client.js";
+import { TEST_CLIENT_IP } from "./test-client-ip.js";
 
 function isJwtPayload(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -89,7 +91,7 @@ export const MCP_SCOPE = "openid profile email offline_access mcp:read mcp:write
 export const CIMD_DISCOVERY_ID = CIMD_CLIENT_DISCOVERY_ID;
 
 /** Unique per process, because each suite deletes its own client when it ends. */
-export const MCP_TEST_CLIENT_ID = `mcp-test-client-${randomBytes(8).toString("hex")}`;
+export const MCP_TEST_CLIENT_ID = cimdTestClientId(randomBytes(8).toString("hex"));
 
 export function base64url(input: Buffer): string {
   return input.toString("base64url");
@@ -140,12 +142,15 @@ export async function createNativeSession(userId: string): Promise<string> {
 
 /**
  * MCP-only public test client. Linked only to the MCP resources. Pass `null` as the discovery id
- * for a suite that signs in: Better Auth resolves a `cimd` client by its URL, and this id is not one.
+ * for a client that Better Auth reads from the database alone.
  */
 export async function provisionMcpTestClient(
   clientId: string,
   clientDiscoveryId: string | null = CIMD_DISCOVERY_ID,
 ): Promise<void> {
+  if (clientDiscoveryId === CIMD_DISCOVERY_ID) {
+    serveCimdDocument(clientId, REDIRECT_URI);
+  }
   await prisma.oauthClient.upsert({
     create: {
       clientDiscoveryId,
@@ -190,6 +195,7 @@ export async function authorize(
   return app.inject({
     headers: { authorization: `Bearer ${sessionToken}` },
     method: "GET",
+    remoteAddress: TEST_CLIENT_IP,
     url: authorizeUrlFor(CLIENT_ID, params, OAUTH_SCOPE),
   });
 }
@@ -203,6 +209,7 @@ export async function authorizeMcp(
   return app.inject({
     headers: { authorization: `Bearer ${sessionToken}` },
     method: "GET",
+    remoteAddress: TEST_CLIENT_IP,
     url: authorizeUrlFor(clientId, params, MCP_SCOPE),
   });
 }
@@ -238,6 +245,7 @@ export async function exchangeCode(
       { clientId: CLIENT_ID, clientSecret: CLIENT_SECRET },
       params,
     ).toString(),
+    remoteAddress: TEST_CLIENT_IP,
     url: "/auth/oauth2/token",
   });
 }
@@ -251,6 +259,7 @@ export async function exchangeMcpCode(
     headers: { "content-type": "application/x-www-form-urlencoded" },
     method: "POST",
     payload: tokenRequestBody({ clientId }, params).toString(),
+    remoteAddress: TEST_CLIENT_IP,
     url: "/auth/oauth2/token",
   });
 }
@@ -263,6 +272,7 @@ export async function refreshToken(app: FastifyInstance, refresh: string, resour
       { clientId: CLIENT_ID, clientSecret: CLIENT_SECRET },
       { refreshToken: refresh, resource },
     ).toString(),
+    remoteAddress: TEST_CLIENT_IP,
     url: "/auth/oauth2/token",
   });
 }

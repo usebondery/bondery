@@ -1,12 +1,14 @@
-import { prisma } from "@bondery/db";
+import { type PrismaClient, prisma } from "@bondery/db";
 import type { SupportedLocale } from "@bondery/schemas/locale/supported-locale";
 import type { FastifyBaseLogger } from "fastify";
+import logger from "../platform/logger.js";
 import {
   AVATARS_BUCKET,
   deleteStorageObjects,
   LINKEDIN_LOGOS_BUCKET,
   listStorageKeys,
 } from "../storage/get-storage.js";
+import { runInTransaction } from "../sync/run-in-transaction.js";
 
 type UserDeletionSnapshot = {
   email: string;
@@ -23,16 +25,23 @@ function takeDeletionSnapshot(userId: string): UserDeletionSnapshot | undefined 
   return snapshot;
 }
 
-async function deleteUserStorageFiles(userId: string): Promise<void> {
-  const avatarKeys = await listStorageKeys(AVATARS_BUCKET, userId);
-  if (avatarKeys.length > 0) {
-    await deleteStorageObjects(AVATARS_BUCKET, avatarKeys);
-  }
-
-  const logoKeys = await listStorageKeys(LINKEDIN_LOGOS_BUCKET, userId);
-  if (logoKeys.length > 0) {
-    await deleteStorageObjects(LINKEDIN_LOGOS_BUCKET, logoKeys);
-  }
+/**
+ * Delete every file of an account that is gone from the database. Never throws: a storage
+ * failure must not block the deletion, and the nightly file sweep removes what is left.
+ */
+async function discardUserStorageFiles(userId: string, log?: FastifyBaseLogger): Promise<void> {
+  await Promise.all(
+    [AVATARS_BUCKET, LINKEDIN_LOGOS_BUCKET].map(async (bucket) => {
+      try {
+        await deleteStorageObjects(bucket, await listStorageKeys(bucket, userId));
+      } catch (error) {
+        (log ?? logger).error(
+          { bucket, err: error, userId },
+          "Could not delete the files of a deleted account; the nightly sweep removes them",
+        );
+      }
+    }),
+  );
 }
 
 async function cancelStripeSubscriptionIfAny(
@@ -86,12 +95,20 @@ export function snapshotUserForDeletion(user: UserDeletionSnapshot): void {
   });
 }
 
-export async function deleteOAuthArtifactsForUser(userId: string): Promise<void> {
-  await prisma.$transaction([
-    prisma.oauthAccessToken.deleteMany({ where: { userId } }),
-    prisma.oauthRefreshToken.deleteMany({ where: { userId } }),
-    prisma.oauthConsent.deleteMany({ where: { userId } }),
-  ]);
+/** Pass `db` to join the transaction of the caller. */
+export async function deleteOAuthArtifactsForUser(
+  userId: string,
+  db: PrismaClient = prisma,
+): Promise<void> {
+  await runInTransaction(
+    db,
+    async (tx) => {
+      await tx.oauthAccessToken.deleteMany({ where: { userId } });
+      await tx.oauthRefreshToken.deleteMany({ where: { userId } });
+      await tx.oauthConsent.deleteMany({ where: { userId } });
+    },
+    { timeoutMs: 15_000 },
+  );
 }
 
 export async function runUserDeleteBefore(
@@ -105,13 +122,12 @@ export async function runUserDeleteBefore(
     ...user,
     language,
   });
-  await deleteUserStorageFiles(user.id);
   await deleteOAuthArtifactsForUser(user.id);
   await cancelStripeSubscriptionIfAny(user.id, log);
 
   try {
     const { deletePendingSubscription } = await import("../../services/billing/subscription.js");
-    await deletePendingSubscription(user.email);
+    await deletePendingSubscription(prisma, user.email);
   } catch (error) {
     log?.warn({ err: error, userId: user.id }, "Failed to delete pending subscription row");
   }
@@ -122,6 +138,7 @@ export async function runUserDeleteAfter(
   log?: FastifyBaseLogger,
 ): Promise<void> {
   const snapshot = takeDeletionSnapshot(user.id) ?? user;
+  await discardUserStorageFiles(user.id, log);
 
   try {
     const { sendAccountDeletedEmail } = await import(

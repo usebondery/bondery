@@ -369,9 +369,9 @@
     "build": "node ../../scripts/pkg/build-package.mjs @bondery/vcard -- ../../scripts/pkg/clean-dist.mjs dist tsconfig.tsbuildinfo .cache -- tsc",
     "check:types": "tsc --noEmit",
     "compile": "node ../../scripts/pkg/build-package.mjs @bondery/vcard -- tsc",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.2-rc.1"
+  "version": "1.12.2"
 }

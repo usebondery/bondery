@@ -60,6 +60,8 @@ A size check after `toBuffer()` is not a limit. The bytes are already in memory,
 
 **Security model:** public-by-URL with UUID obscurity. Upload/delete require authenticated domain handlers with `userId` checks.
 
+**A deleted contact's photo must go too.** Delete files after the commit with `discardStorageObjects` (or `discardContactAvatarFiles`), never before it or inside the transaction. The nightly `runOrphanedFileSweep` removes what a failure leaves behind. A new bucket or a new file name pattern needs its own rule in `orphan-sweep.ts`. Design record: `docs/adr/0047-stored-files-and-the-database.mdx`.
+
 **Review trigger:** consider signed/expiring URLs instead of permanent public paths.
 
 ## XSS and HTML rendering

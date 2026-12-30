@@ -299,33 +299,35 @@ describe("applyBonderyImport", () => {
     assert.equal(storage.objects.size, objectCount);
   });
 
-  it("returns insert counts when GIS updates fail after writes", async () => {
+  it("fails the import when a GIS update fails", async () => {
     const zipBuffer = await aliceZipBuffer();
     const db = createImportDb({ people: [bobMyself()] });
     db.$executeRaw = async () => {
       throw new Error("gis unavailable");
     };
 
-    const result = await applyBonderyImport(createCtx(BOB_ID, db), zipBuffer);
-
-    assert.equal(result.importResult.people.inserted, 1);
-    assert.equal(result.importResult.groups.inserted, 1);
+    await assert.rejects(
+      () => applyBonderyImport(createCtx(BOB_ID, db), zipBuffer),
+      (error: unknown) =>
+        error instanceof DomainError &&
+        error.code === "import_bondery_failed" &&
+        error.statusCode === 500,
+    );
   });
 
-  it("returns insert counts when sync changelog emit fails after writes", async () => {
+  it("fails the import when the sync changelog write fails", async () => {
     const zipBuffer = await aliceZipBuffer();
     const db = createImportDb({ people: [bobMyself()] });
     db.syncChangeLog.createMany = async () => {
       throw new Error("duplicate server_sequence");
     };
 
-    const result = await applyBonderyImport(createCtx(BOB_ID, db), zipBuffer);
-
-    assert.equal(result.importResult.people.inserted, 1);
-    assert.equal(result.importResult.groups.inserted, 1);
-    assert.equal(
-      db.peopleStore.some((row) => row.userId === BOB_ID && row.myself !== true),
-      true,
+    await assert.rejects(
+      () => applyBonderyImport(createCtx(BOB_ID, db), zipBuffer),
+      (error: unknown) =>
+        error instanceof DomainError &&
+        error.code === "import_bondery_failed" &&
+        error.statusCode === 500,
     );
   });
 

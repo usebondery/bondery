@@ -38,6 +38,12 @@ const MAX_DEFAULT_UPLOAD_BYTES = 10 * 1024 * 1024;
 const PEOPLE_WRITE =
   /\b(?:people|person)\s*\.\s*(?:create|createMany|createManyAndReturn|update|updateMany|upsert)\s*\(/u;
 
+/**
+ * A row for the people table, by its Prisma type. A command prepares its rows before the
+ * transaction, often in another file than the write (docs/adr/0049-atomic-api-writes.mdx).
+ */
+const PEOPLE_ROW_TYPE = /\bPrisma\.People(?:Unchecked)?(?:Create|Update)\w*Input\b/u;
+
 /** `notes:` or `notes =` that sets a value. `notes: true` is a select, not a write. */
 const NOTES_ASSIGNMENT = /\bnotes\s*[:=]\s*(?!true\b|false\b)/u;
 
@@ -133,7 +139,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 }
 
 /**
- * API modules that write notes into `people` without calling the sanitizer.
+ * API modules that write notes into `people`, or prepare such rows, without calling the sanitizer.
  *
  * @param {{ path: string, text: string }[]} files API source files (tests excluded)
  * @returns {string[]} one message per offending file
@@ -141,7 +147,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 export function findUnsanitizedNotesWriters(files) {
   const violations = [];
   for (const { path, text } of files) {
-    const writesPeople = PEOPLE_WRITE.test(text) && NOTES_ASSIGNMENT.test(text);
+    const writesPeople =
+      (PEOPLE_WRITE.test(text) || PEOPLE_ROW_TYPE.test(text)) && NOTES_ASSIGNMENT.test(text);
     const writesRaw = NOTES_RAW_SQL.test(text);
     if ((writesPeople || writesRaw) && !text.includes(SANITIZER)) {
       violations.push(

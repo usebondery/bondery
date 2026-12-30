@@ -1,5 +1,6 @@
 import { t } from "#env/manifest-targets.js";
 import type { EnvVarDef } from "#env/manifest-types.js";
+import { MIN_SECRET_LENGTH } from "#env/secret-length.js";
 
 export const AUTH_ENTRIES: EnvVarDef[] = [
   // --- Auth (Better Auth) ---
@@ -13,6 +14,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
     description:
       "Better Auth versioned secrets (format: version:secret[,version:secret…]; highest version first)\nGenerate: openssl rand -hex 32 — then set as 1:<output>",
     exampleValue: "1:your-super-secret-better-auth-secret-min-32-chars",
+    generated: { ifExample: "refuse", isVersioned: true, minLength: MIN_SECRET_LENGTH },
     group: "Auth",
     requiredIn: ["development", "production"],
     secret: true,
@@ -113,6 +115,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
     description:
       "Webapp's own OAuth client secret (never exposed to the browser). The API only ever stores/verifies its hash via deployment-time provisioning; it never round-trips the plaintext value.\nGenerate: openssl rand -hex 32",
     exampleValue: "",
+    generated: { ifExample: "refuse", minLength: MIN_SECRET_LENGTH },
     group: "Auth",
     requiredIn: ["development", "production"],
     secret: true,
@@ -128,6 +131,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
     description:
       "Symmetric key (≥32 chars) for encrypting the webapp's own session cookie\nGenerate: openssl rand -hex 32",
     exampleValue: "your-super-secret-webapp-session-secret-min-32-chars",
+    generated: { ifExample: "refuse", minLength: MIN_SECRET_LENGTH },
     group: "Auth",
     requiredIn: ["development", "production"],
     secret: true,

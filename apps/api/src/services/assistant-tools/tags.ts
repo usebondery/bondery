@@ -1,11 +1,11 @@
 import { GROUP_LABEL_MAX_LENGTH } from "@bondery/schemas";
 import { z } from "zod";
-import { type DomainContext, DomainError } from "../../domains/_shared/context.js";
-import { domainDb } from "../../domains/_shared/domain-db.js";
+import type { DomainContext } from "../../domains/_shared/context.js";
 import {
   addTagMembers,
   createTag,
   deleteTag,
+  deleteTags,
   removeTagMembers,
   updateTag,
 } from "../../domains/tags/index.js";
@@ -134,18 +134,7 @@ export async function executeDeleteTags(
   ctx: DomainContext,
   args: z.infer<typeof deleteTagsInputSchema>,
 ) {
-  const uniqueIds = [...new Set(args.tagIds)];
-  const owned = await domainDb(ctx).tag.findMany({
-    select: { id: true },
-    where: { id: { in: uniqueIds }, userId: ctx.user.id },
-  });
-  if (owned.length !== uniqueIds.length) {
-    throw new DomainError("Tag not found", 404, "tag_not_found");
-  }
-
-  for (const tagId of uniqueIds) {
-    await deleteTag(ctx, tagId);
-  }
+  await deleteTags(ctx, args.tagIds);
   return { message: "Tags deleted successfully" };
 }
 

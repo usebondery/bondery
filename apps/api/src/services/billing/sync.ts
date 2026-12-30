@@ -1,6 +1,7 @@
 import { prisma } from "@bondery/db";
 import type Stripe from "stripe";
 import type { DomainContext } from "../../domains/_shared/context.js";
+import { runInTransaction } from "../../lib/sync/run-in-transaction.js";
 import { mapStripeStatus } from "./map-status.js";
 import { getStripeClient } from "./stripe.js";
 import { getSubscriptionPeriod, isScheduledToCancel } from "./stripe-helpers.js";
@@ -128,21 +129,23 @@ export async function syncSubscriptionFromStripe(
     });
 
     if (pending) {
-      await upsertSubscription({
-        cancelAtPeriodEnd: pending.cancelAtPeriodEnd,
-        currentPeriodEnd: pending.currentPeriodEnd,
-        currentPeriodStart: null,
-        status: pending.status,
-        stripeCustomerId: pending.stripeCustomerId,
-        stripeSubscriptionId: pending.stripeSubscriptionId,
-        userId: user.id,
+      await runInTransaction(prisma, async (tx) => {
+        await upsertSubscription(tx, {
+          cancelAtPeriodEnd: pending.cancelAtPeriodEnd,
+          currentPeriodEnd: pending.currentPeriodEnd,
+          currentPeriodStart: null,
+          status: pending.status,
+          stripeCustomerId: pending.stripeCustomerId,
+          stripeSubscriptionId: pending.stripeSubscriptionId,
+          userId: user.id,
+        });
+
+        if (pending.currentPeriodEnd) {
+          await syncAiQuotaPeriod(tx, user.id, pending.currentPeriodEnd, log ?? undefined);
+        }
+
+        await deletePendingSubscription(tx, email);
       });
-
-      if (pending.currentPeriodEnd) {
-        await syncAiQuotaPeriod(user.id, pending.currentPeriodEnd, log ?? undefined);
-      }
-
-      await deletePendingSubscription(email);
 
       log?.info(
         { email, userId: user.id },
@@ -164,21 +167,23 @@ export async function syncSubscriptionFromStripe(
   const { currentPeriodEnd, currentPeriodStart } = getSubscriptionPeriod(activeSub);
   const mirror = extractMirrorFromStripeSubscription(activeSub);
 
-  await upsertSubscription({
-    cancelAtPeriodEnd,
-    currentPeriodEnd,
-    currentPeriodStart,
-    mirror,
-    status,
-    stripeCustomerId:
-      typeof activeSub.customer === "string" ? activeSub.customer : activeSub.customer.id,
-    stripeSubscriptionId: activeSub.id,
-    userId: user.id,
-  });
+  await runInTransaction(prisma, async (tx) => {
+    await upsertSubscription(tx, {
+      cancelAtPeriodEnd,
+      currentPeriodEnd,
+      currentPeriodStart,
+      mirror,
+      status,
+      stripeCustomerId:
+        typeof activeSub.customer === "string" ? activeSub.customer : activeSub.customer.id,
+      stripeSubscriptionId: activeSub.id,
+      userId: user.id,
+    });
 
-  if (currentPeriodEnd) {
-    await syncAiQuotaPeriod(user.id, currentPeriodEnd, log ?? undefined);
-  }
+    if (currentPeriodEnd) {
+      await syncAiQuotaPeriod(tx, user.id, currentPeriodEnd, log ?? undefined);
+    }
+  });
 
   log?.info({ status, userId: user.id }, "subscription-sync: synced from Stripe API");
   return { source: "stripe_api", synced: true };

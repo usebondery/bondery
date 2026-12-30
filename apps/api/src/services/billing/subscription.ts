@@ -1,3 +1,4 @@
+import type { PrismaClient } from "@bondery/db";
 import { prisma } from "@bondery/db";
 import type { FastifyBaseLogger } from "fastify";
 import { isForeignKeyViolation, isUniqueViolation } from "../../domains/_shared/prisma-helpers.js";
@@ -15,8 +16,8 @@ export type SubscriptionMirrorFields = {
   unitAmount?: number | null;
 };
 
-export async function findUserIdByEmail(email: string): Promise<string | null> {
-  const user = await prisma.user.findFirst({
+export async function findUserIdByEmail(db: PrismaClient, email: string): Promise<string | null> {
+  const user = await db.user.findFirst({
     select: { id: true },
     where: { email },
   });
@@ -27,16 +28,19 @@ export async function findUserIdByEmail(email: string): Promise<string | null> {
 /** `user_missing` means the user row is gone (deleted account), so nothing was written. */
 export type UpsertSubscriptionResult = "saved" | "user_missing";
 
-export async function upsertSubscription(input: {
-  cancelAtPeriodEnd: boolean;
-  currentPeriodEnd: Date | null;
-  currentPeriodStart: Date | null;
-  mirror?: SubscriptionMirrorFields;
-  status: string;
-  stripeCustomerId: string;
-  stripeSubscriptionId: string;
-  userId: string;
-}): Promise<UpsertSubscriptionResult> {
+export async function upsertSubscription(
+  db: PrismaClient,
+  input: {
+    cancelAtPeriodEnd: boolean;
+    currentPeriodEnd: Date | null;
+    currentPeriodStart: Date | null;
+    mirror?: SubscriptionMirrorFields;
+    status: string;
+    stripeCustomerId: string;
+    stripeSubscriptionId: string;
+    userId: string;
+  },
+): Promise<UpsertSubscriptionResult> {
   const {
     cancelAtPeriodEnd,
     currentPeriodEnd,
@@ -66,49 +70,50 @@ export async function upsertSubscription(input: {
   };
 
   try {
-    const existing = await prisma.subscription.findFirst({
-      select: { id: true },
+    await db.subscription.upsert({
+      create: data,
+      update: {
+        billingInterval: data.billingInterval,
+        cancelAtPeriodEnd: data.cancelAtPeriodEnd,
+        currency: data.currency,
+        currentPeriodEnd: data.currentPeriodEnd,
+        currentPeriodStart: data.currentPeriodStart,
+        paymentFailureCount: data.paymentFailureCount,
+        priceId: data.priceId,
+        productName: data.productName,
+        status: data.status,
+        stripeCustomerId: data.stripeCustomerId,
+        stripeStatus: data.stripeStatus,
+        stripeSubscriptionId: data.stripeSubscriptionId,
+        trialEndsAt: data.trialEndsAt,
+        unitAmount: data.unitAmount,
+      },
       where: { userId },
     });
-
-    if (existing) {
-      await prisma.subscription.update({
-        data,
-        where: { id: existing.id },
-      });
-      return "saved";
-    }
-
-    try {
-      await prisma.subscription.create({ data });
-    } catch (error) {
-      // Stripe delivers `checkout.session.completed` and `customer.subscription.created`
-      // together. The other delivery created the row first, so update it instead.
-      if (!isUniqueViolation(error)) {
-        throw error;
-      }
-      await prisma.subscription.update({
-        data,
-        where: { stripeSubscriptionId },
-      });
-    }
     return "saved";
   } catch (error) {
     if (isForeignKeyViolation(error)) {
       return "user_missing";
     }
+    // A second user must not take this Stripe subscription id. Surface that conflict.
+    if (isUniqueViolation(error)) {
+      throw error;
+    }
     throw internal("billing_subscription_upsert_failed", error);
   }
 }
 
-export async function storePendingSubscription(input: {
-  cancelAtPeriodEnd: boolean;
-  currentPeriodEnd: Date | null;
-  email: string;
-  status: string;
-  stripeCustomerId: string;
-  stripeSubscriptionId: string;
-}): Promise<void> {
+export async function storePendingSubscription(
+  db: PrismaClient,
+  input: {
+    cancelAtPeriodEnd: boolean;
+    currentPeriodEnd: Date | null;
+    email: string;
+    status: string;
+    stripeCustomerId: string;
+    stripeSubscriptionId: string;
+  },
+): Promise<void> {
   const {
     cancelAtPeriodEnd,
     currentPeriodEnd,
@@ -118,7 +123,7 @@ export async function storePendingSubscription(input: {
     stripeSubscriptionId,
   } = input;
   try {
-    await prisma.pendingSubscription.upsert({
+    await db.pendingSubscription.upsert({
       create: {
         cancelAtPeriodEnd,
         currentPeriodEnd,
@@ -141,8 +146,8 @@ export async function storePendingSubscription(input: {
   }
 }
 
-export async function deletePendingSubscription(email: string): Promise<void> {
-  await prisma.pendingSubscription.deleteMany({ where: { email } });
+export async function deletePendingSubscription(db: PrismaClient, email: string): Promise<void> {
+  await db.pendingSubscription.deleteMany({ where: { email } });
 }
 
 /**
@@ -153,12 +158,13 @@ export async function deletePendingSubscription(email: string): Promise<void> {
  * same end passes more than once and changes nothing after the first time.
  */
 export async function syncAiQuotaPeriod(
+  db: PrismaClient,
   userId: string,
   periodEnd: Date,
   log?: FastifyBaseLogger,
 ): Promise<void> {
   try {
-    await rpcSyncAiQuotaPeriod(prisma, userId, periodEnd);
+    await rpcSyncAiQuotaPeriod(db, userId, periodEnd);
   } catch (error) {
     throw internal("billing_subscription_upsert_failed", error);
   }
@@ -175,9 +181,12 @@ export async function syncAiQuotaPeriod(
  * subscription event, and a buyer with no account yet only has a pending subscription.
  */
 
-export async function resetPaymentFailureCount(stripeSubscriptionId: string): Promise<number> {
+export async function resetPaymentFailureCount(
+  db: PrismaClient,
+  stripeSubscriptionId: string,
+): Promise<number> {
   try {
-    const { count } = await prisma.subscription.updateMany({
+    const { count } = await db.subscription.updateMany({
       data: { paymentFailureCount: 0 },
       where: { stripeSubscriptionId },
     });
@@ -188,11 +197,12 @@ export async function resetPaymentFailureCount(stripeSubscriptionId: string): Pr
 }
 
 export async function setPaymentFailureCount(
+  db: PrismaClient,
   stripeSubscriptionId: string,
   attemptCount: number,
 ): Promise<number> {
   try {
-    const { count } = await prisma.subscription.updateMany({
+    const { count } = await db.subscription.updateMany({
       data: { paymentFailureCount: attemptCount },
       where: { stripeSubscriptionId },
     });
@@ -202,9 +212,12 @@ export async function setPaymentFailureCount(
   }
 }
 
-export async function markTrialEndingEmailSent(stripeSubscriptionId: string): Promise<number> {
+export async function markTrialEndingEmailSent(
+  db: PrismaClient,
+  stripeSubscriptionId: string,
+): Promise<number> {
   try {
-    const { count } = await prisma.subscription.updateMany({
+    const { count } = await db.subscription.updateMany({
       data: { trialEndingEmailSentAt: new Date() },
       where: { stripeSubscriptionId },
     });
@@ -214,12 +227,15 @@ export async function markTrialEndingEmailSent(stripeSubscriptionId: string): Pr
   }
 }
 
-export async function getSubscriptionByStripeId(stripeSubscriptionId: string): Promise<{
+export async function getSubscriptionByStripeId(
+  db: PrismaClient,
+  stripeSubscriptionId: string,
+): Promise<{
   trialEndingEmailSentAt: string | null;
   userId: string;
 } | null> {
   try {
-    const row = await prisma.subscription.findUnique({
+    const row = await db.subscription.findUnique({
       select: { trialEndingEmailSentAt: true, userId: true },
       where: { stripeSubscriptionId },
     });
@@ -239,8 +255,7 @@ export async function getSubscriptionByStripeId(stripeSubscriptionId: string): P
 
 /**
  * Read a user's subscription row for display in routes.
- * Returns null when no subscription exists. Uses findFirst (not findUnique)
- * because subscriptions.userId has no unique constraint.
+ * Returns null when no subscription exists.
  */
 export async function getUserSubscription(userId: string): Promise<{
   billingInterval: string | null;
@@ -255,7 +270,7 @@ export async function getUserSubscription(userId: string): Promise<{
   trialEndsAt: Date | null;
   unitAmount: number | null;
 } | null> {
-  const row = await prisma.subscription.findFirst({
+  const row = await prisma.subscription.findUnique({
     select: {
       billingInterval: true,
       cancelAtPeriodEnd: true,

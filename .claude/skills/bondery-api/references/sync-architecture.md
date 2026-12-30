@@ -43,19 +43,19 @@ On push response:
 | `conflict`              | Apply server snapshot from `result.server`; mark conflict |
 | `rejected`              | Mark rejected; `pullOnce()` to reconcile; toast           |
 
-Domain writes (REST + push) emit one **batch** per logical change into `sync_change_log` via `emitSyncBatch()`.
+Domain writes (REST + push) run in `withSyncedWrite`, which commits the rows and their `sync_change_log` batches in one transaction. See [atomic-writes.md](./atomic-writes.md).
 
 ## Server changelog
 
 - Table: `sync_change_log` — `(user_id, server_sequence, change_index)` PK.
-- One `server_sequence` per batch; multiple row changes inside a batch.
+- One `server_sequence` per batch; at most 20 row changes inside a batch. `withSyncedWrite` splits a larger change.
 - Allocator: `allocate_sync_server_sequence` (per user).
 
 ## Adding a new replicated entity
 
 1. Add Postgres table + mobile SQLite DDL; bump `SQLITE_SCHEMA_VERSION` if needed.
 2. Add materializer in `apps/mobile/src/lib/sync/materializer/`.
-3. Call `emitSyncBatch` from `apps/api/src/lib/sync/emit-change.ts` after API domain writes.
+3. Write the table inside `withSyncedWrite` (`apps/api/src/lib/sync/synced-write.ts`) and mark the rows with `sw.touch` or `sw.remove`. Do not write the log after the transaction: that is a second commit.
 4. Include table in `SYNC_TABLE_KEYS` (`packages/schemas/src/sync/tables.ts`) and bootstrap query.
 5. Add optimistic writer + push mutation type on API.
 6. Add `lib/resources/` mappers/query builders, repository read API, `lib/domains/` wrapper, and `lib/sync/hooks/` on mobile.
@@ -97,7 +97,7 @@ Cross-device freshness uses a **thin wake channel** — not a second sync protoc
 
 | Layer                         | Responsibility                                                                                       |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **`emitSyncBatch`**           | Writes `sync_change_log` then async `notifySyncWake`                                                 |
+| **`withSyncedWrite`**         | Commits the rows and `sync_change_log`, then async `notifySyncWake`                                  |
 | **`SyncWakeBus`**             | In-memory (dev) or Redis pub/sub (prod) fanout across API instances                                  |
 | **`GET /api/sync/ws-ticket`** | Short-lived ticket (60s, single-use) — no JWT in WS URL                                              |
 | **`GET /api/sync/ws`**        | WebSocket doorbell: `sync.hello`, `sync.batch`, `ping`/`pong`                                        |
@@ -147,6 +147,7 @@ See `apps/mobile/src/lib/api/online-only.ts`.
 
 - [ ] Tier-1 data uses sync repositories + `useSyncQuery` — not REST in `features/`
 - [ ] Writes go through `submitSyncMutation` / domain layer — not direct REST for tier-1
+- [ ] API writes to a synced table use `withSyncedWrite`
 - [ ] New table added to `SYNC_TABLE_KEYS` only if tier-1 local-first
 - [ ] `pnpm run check-sync-patterns -w mobile` passes locally
 - [ ] Protocol version headers handled; 426 triggers client upgrade path

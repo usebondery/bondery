@@ -1,0 +1,62 @@
+---
+title: "ADR 0049: One API command is one transaction"
+hidden: true
+last_updated: 2026-12-29
+---
+
+# ADR 0049: One API command is one transaction
+
+**Status:** Accepted
+**Date:** 2026-12-29
+
+## Context
+
+Many API commands write several rows, and each statement commits by itself. When a later step fails, the earlier ones stay. We reproduced these faults against real Postgres:
+
+- A contact edit that failed on the phone numbers kept the new headline and lost the old numbers.
+- A new list of important dates with a duplicate id answered 409, and the old dates were gone.
+- A merge that failed halfway left two half-merged contacts.
+- The row and its `sync_change_log` entry were two commits. A crash between them leaves a change that phones never receive.
+- Two parallel edits from the same base version were both applied, so one was lost without a conflict.
+- A sync push stored its receipt after the change. The same push sent again was rejected, although the first one had worked.
+
+The tool already exists. `withSyncedWrite` commits the rows and the log together and wakes phones after the commit. Interactions, vCard, LinkedIn and Instagram imports, and CardDAV writes use it. The other commands do not.
+
+## Decision
+
+1. **One command is one transaction, and the domain function owns it.** REST, MCP, chat, sync push and CardDAV call the same functions, so all of them get the same guarantee. A single statement that touches no synced table needs no transaction.
+2. **`withSyncedWrite` for synced tables, `runInTransaction` for the rest.** `emitSyncBatch` and `persistSyncChanges` stop being public once no command uses them.
+3. **Prepare, write, act.** Outside work that the write needs goes before the transaction. Side effects go after the commit. A command that needs outside work has two functions, one that prepares and one that writes, so that a caller with an open transaction can prepare first.
+4. **`READ COMMITTED` plus row locks.** A command that reads a value to decide a write locks the row with `FOR UPDATE`, in `id` order.
+5. **A rule that must always hold is a database constraint.** Application checks only make the error message better.
+6. **A sync receipt commits with its change.** The push claims the receipt first, applies the change and stores the result, in one transaction for each mutation. Not one for the whole push: a bad change must not undo the good ones before it.
+7. **A server fault in a push answers 5xx.** Phones keep the change and send it again. Changes that already committed answer `duplicate`. `rejected` is only for a change that can never work. This needs no protocol change and no app update.
+8. **Files follow ADR 0047.** Postgres decides, and storage cannot take part in the transaction.
+
+We tested points 4 and 6 before we chose them, 20 rounds each. With the lock, no conflict was missed. Without it, all 20 were. With the receipt claimed first, a push sent twice in parallel gave one `applied` and one `duplicate`. With the receipt stored last, the second one failed.
+
+## Not yet on this rule
+
+Remove a line when its command follows the rule.
+
+| Area               | What remains                                                                                             |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| Missing constraint | Social handles. It waits for PR 225, which gives each handle one spelling                                |
+
+## Alternatives
+
+- **One transaction for each HTTP request.** A route also calls storage, Stripe and geocoding, so the transaction would stay open during them. MCP, chat and jobs have no request.
+- **`prisma.$transaction` with `emitSyncBatch` in each command.** Each author must remember the log and the wake order. `emitSyncBatch` cannot recognize that client, so phones wake before the commit.
+- **Postgres triggers that write the sync log.** They also catch raw SQL. But the log needs the row shape that the API serializer makes, and that code would exist twice. A trigger also does not make the other writes of a command atomic.
+- **`SERIALIZABLE` isolation.** It finds conflicts without locks, but every command then needs a retry loop, and each user already has one lock on the sync sequence.
+- **A repair job.** It cannot know what the user wanted, and the old phone numbers are already gone.
+
+## Consequences
+
+- A failed command changes nothing. The user or the phone can send it again.
+- A command holds one connection and its row locks until the commit. Two commands of one user wait for each other at the sync sequence.
+- One failed statement ends the transaction. Code that caught a unique violation and went on must use `skipDuplicates`, and that needs a real constraint.
+- New constraints need a cleanup of existing duplicates first. Each one ships as its own migration.
+- A 5xx that repeats forever blocks the outbox of that phone. Domain code must answer 4xx for a fault that a retry cannot fix.
+- The two wrappers open every transaction of the API. `runInTransaction` also takes an isolation level, for reads that need one snapshot.
+- Four Biome rules enforce this: `no-unsynced-sync-table-write`, `no-root-client-in-transaction`, `no-route-db-write` and `no-direct-transaction`. They read one file at a time. They cannot see a command that opens two transactions one after another: a review and a rollback test must find that.

@@ -38,6 +38,10 @@ pnpm run check:types
 pnpm run check:i18n
 pnpm run check:api-errors
 pnpm run test:api:sync
+# Postgres (migrated) and Redis required:
+pnpm run test:api
+pnpm run test:auth
+pnpm run test:mobile
 # When api/webapp/docker paths change — mirror path-filtered PR docker jobs:
 docker build -f apps/api/Dockerfile . --secret id=turbo_token,env=TURBO_TOKEN
 docker build -f apps/webapp/Dockerfile . --secret id=turbo_token,env=TURBO_TOKEN
@@ -66,7 +70,6 @@ Path-filtered PR image jobs:
 | ------------------- | ------------------------------------------------------------- |
 | Playwright E2E      | `pnpm --filter webapp run test:e2e`                           |
 | Mobile sync lint    | `pnpm --filter mobile run check-sync-patterns`                |
-| Mobile unit sync    | `pnpm --filter mobile run test:sync`                          |
 | Extension patterns  | `pnpm --filter chrome-extension run check:extension-patterns` |
 | Helpers unit tests  | `pnpm --filter @bondery/helpers test`                         |
 | Webapp SSR smoke    | `pnpm --filter webapp run smoke-ssr`                          |
@@ -80,7 +83,6 @@ Document these as `SKIPPED` in PR parity reports unless the diff touches those a
 | Gap                                                  | Impact                                                                  |
 | ---------------------------------------------------- | ----------------------------------------------------------------------- |
 | Biome CI 2.5.0 vs local 2.5.3                        | Rare formatter drift between local and Actions                          |
-| `verify` omits API auth integration                  | `test:auth` local-only until repaired                                   |
 | `verify` omits `test:theme` / `test:sync` for webapp | Run locally when touching webapp UI/sync                                |
 | Website PR has no `docker build`                     | Only api/webapp get image builds on PR; website uses runner prune+build |
 

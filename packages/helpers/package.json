@@ -494,6 +494,22 @@
       "node": "./dist/boot/report.test.js",
       "types": "./src/boot/report.test.ts"
     },
+    "./boot/run-or-exit": {
+      "@bondery/source": "./src/boot/run-or-exit.ts",
+      "development": "./src/boot/run-or-exit.ts",
+      "default": "./dist/boot/run-or-exit.js",
+      "import": "./dist/boot/run-or-exit.js",
+      "node": "./dist/boot/run-or-exit.js",
+      "types": "./src/boot/run-or-exit.ts"
+    },
+    "./boot/run-or-exit.test": {
+      "@bondery/source": "./src/boot/run-or-exit.test.ts",
+      "development": "./src/boot/run-or-exit.test.ts",
+      "default": "./dist/boot/run-or-exit.test.js",
+      "import": "./dist/boot/run-or-exit.test.js",
+      "node": "./dist/boot/run-or-exit.test.js",
+      "types": "./src/boot/run-or-exit.test.ts"
+    },
     "./boot/task": {
       "@bondery/source": "./src/boot/task.ts",
       "development": "./src/boot/task.ts",
@@ -749,6 +765,22 @@
       "import": "./dist/env/configured-keys.test.js",
       "node": "./dist/env/configured-keys.test.js",
       "types": "./src/env/configured-keys.test.ts"
+    },
+    "./env/find-env-problems": {
+      "@bondery/source": "./src/env/find-env-problems.ts",
+      "development": "./src/env/find-env-problems.ts",
+      "default": "./dist/env/find-env-problems.js",
+      "import": "./dist/env/find-env-problems.js",
+      "node": "./dist/env/find-env-problems.js",
+      "types": "./src/env/find-env-problems.ts"
+    },
+    "./env/find-env-problems.test": {
+      "@bondery/source": "./src/env/find-env-problems.test.ts",
+      "development": "./src/env/find-env-problems.test.ts",
+      "default": "./dist/env/find-env-problems.test.js",
+      "import": "./dist/env/find-env-problems.test.js",
+      "node": "./dist/env/find-env-problems.test.js",
+      "types": "./src/env/find-env-problems.test.ts"
     },
     "./env/manifest": {
       "@bondery/source": "./src/env/manifest.ts",
@@ -1724,9 +1756,9 @@
     "check:types": "tsc --noEmit",
     "compile": "node ../../scripts/pkg/build-package.mjs @bondery/helpers -- tsc",
     "prepare": "pnpm run build",
-    "test": "tsx --conditions=@bondery/source --test src/**/*.test.ts"
+    "test": "tsx --conditions=@bondery/source --test \"src/**/*.test.ts\""
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "1.12.2-rc.1"
+  "version": "1.12.2"
 }

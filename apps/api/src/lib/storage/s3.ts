@@ -5,8 +5,14 @@ import {
   PutObjectCommand,
   type S3Client,
 } from "@aws-sdk/client-s3";
-import type { StorageAdapter, StoragePutOptions } from "./adapter.js";
+import type { StorageAdapter, StorageObjectInfo, StoragePutOptions } from "./adapter.js";
 import { createS3Client, type S3ConnectionConfig } from "./s3-client.js";
+
+/**
+ * Limits for one storage request, in milliseconds. The SDK sets none, so a storage server that
+ * accepts connections but never answers would hold the API request open.
+ */
+const REQUEST_LIMITS = { connectionTimeout: 5000, socketTimeout: 30_000 } as const;
 
 const LEADING_SLASHES_PATTERN = /^\/+/u;
 const TRAILING_SLASH_PATTERN = /\/$/u;
@@ -48,7 +54,7 @@ export class S3Storage implements StorageAdapter {
 
   constructor(config: S3StorageConfig) {
     this.config = config;
-    this.client = createS3Client(config);
+    this.client = createS3Client(config, REQUEST_LIMITS);
   }
 
   async put(bucket: string, key: string, data: Buffer, opts?: StoragePutOptions): Promise<void> {
@@ -101,9 +107,15 @@ export class S3Storage implements StorageAdapter {
   }
 
   async listKeys(bucket: string, prefix: string): Promise<string[]> {
-    const normalizedPrefix = prefix.replace(/^\/+|\/+$/gu, "");
-    const listPrefix = normalizedPrefix ? `${normalizedPrefix}/` : "";
     const keys: string[] = [];
+    for await (const page of this.listPages(bucket, prefix)) {
+      keys.push(...page.map((object) => object.key));
+    }
+    return keys;
+  }
+
+  async *listPages(bucket: string, prefix = ""): AsyncGenerator<StorageObjectInfo[]> {
+    const normalizedPrefix = prefix.replace(/^\/+|\/+$/gu, "");
     let continuationToken: string | undefined;
 
     do {
@@ -111,20 +123,20 @@ export class S3Storage implements StorageAdapter {
         new ListObjectsV2Command({
           Bucket: bucket,
           ContinuationToken: continuationToken,
-          Prefix: listPrefix,
+          Prefix: normalizedPrefix ? `${normalizedPrefix}/` : "",
         }),
       );
 
+      const page: StorageObjectInfo[] = [];
       for (const object of response.Contents ?? []) {
-        if (!object.Key) {
-          continue;
+        if (object.Key) {
+          // An object without a date counts as new, so nothing treats it as old by mistake.
+          page.push({ key: object.Key, lastModified: object.LastModified ?? new Date() });
         }
-        keys.push(object.Key);
       }
+      yield page;
 
       continuationToken = response.IsTruncated ? response.NextContinuationToken : undefined;
     } while (continuationToken);
-
-    return keys;
   }
 }

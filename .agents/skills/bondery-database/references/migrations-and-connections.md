@@ -92,7 +92,7 @@ Account for:
 
 ## Transaction boundaries
 
-- Use interactive `$transaction` for atomic multi-step database state changes
+- In the API, use `withSyncedWrite` for a synced table and `runInTransaction` for other writes with more than one statement. Do not call `prisma.$transaction` around a synced table. See `bondery-api` → `references/atomic-writes.md`
 - Keep it short and deterministic
 - Never await Mapy, Anthropic, SMTP, Stripe, S3, or other network calls inside
 - Prefer database constraints/upserts to read-then-write races

@@ -238,6 +238,23 @@ No `pagination` block. No `limit`/`offset` query params. Both routes accept opti
 
 Use when returning a bounded slice with optional truncation flag (e.g. map pins). `limit` only; no offset pagination envelope unless the route is promoted to Paginated tier.
 
+## Writes are atomic (ACID)
+
+A mutation succeeds as a whole or changes nothing. A client that gets an error can send the same request again.
+
+| Property    | Rule for an API command                                                          |
+| ----------- | -------------------------------------------------------------------------------- |
+| Atomicity   | All writes of one command commit in one transaction, with their sync log rows    |
+| Consistency | A rule that must always hold is a database constraint. A duplicate answers `409` |
+| Isolation   | A command that reads a value to decide a write locks the row first               |
+| Durability  | The API answers, wakes phones and starts side effects only after the commit      |
+
+- A `4xx` or `5xx` answer means that nothing was saved. Do not answer an error after a partial write.
+- A bulk endpoint is one command. It saves all items or none, unless its response reports each item, as `POST /sync/push` does.
+- The domain function owns the transaction, not the route. REST, MCP, chat and sync push share it.
+
+Read [atomic-writes.md](./atomic-writes.md) before you write a command: which helper to use, the code pattern, locks, side effects and the rollback test.
+
 ## Breaking changes
 
 Bondery owns API + webapp + mobile. Ship contract changes in one coordinated deploy:
@@ -279,5 +296,6 @@ GitBook API reference order follows Fastify route registration order. Path tiers
 - [ ] Every paginated `ORDER BY` ends with a unique column (`id`) — no tied rows across pages
 - [ ] `search` param (not `q`); sort enum from `contactSortOrderSchema` where applicable
 - [ ] Product deep-link actions use `next_action` from `NEXT_ACTIONS` — see [url-query-params.md](./url-query-params.md)
+- [ ] An error answer means that nothing was saved, see [atomic-writes.md](./atomic-writes.md)
 - [ ] Zod response schema uses resource-keyed factory (`makePaginatedListResponseSchema`, etc.)
 - [ ] Breaking changes coordinated across API + all clients + OpenAPI
