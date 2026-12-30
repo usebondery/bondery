@@ -87,4 +87,4 @@ Use a badge only to link to the app it names, in the app's own store.
 
 ## README images (`.github/assets`)
 
-The buttons, the laptop and the hub diagram in the root `README.md`. To change one, edit `scripts/generate-readme-assets.ts` and run `pnpm run generate:readme-assets`. Run it too after the website hero screenshot changes, because the laptop shows that image. Do not edit the files by hand. The text is outlines, because an SVG image on GitHub cannot load a font.
+The buttons, the laptop with the phone, and the hub diagram in the root `README.md`. To change one, edit `scripts/generate-readme-assets.ts` and run `pnpm run generate:readme-assets`. Run it too after the website hero screenshot changes, because the laptop shows that image. The phone shows `scripts/readme/person-phone.png`; `pnpm --filter webapp run hero-shot -g person-phone` captures it again. Do not edit the files by hand. The text is outlines, because an SVG image on GitHub cannot load a font.

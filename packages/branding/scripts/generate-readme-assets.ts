@@ -2,12 +2,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as cheerio from "cheerio";
-import sharp from "sharp";
+import sharp, { type Sharp } from "sharp";
 import { render, renderSvg } from "takumi-js";
 
 /**
- * Draws the images of the root `README.md`: the buttons, the app on a laptop, and
- * the hub diagram.
+ * Draws the images of the root `README.md`: the buttons, the app on a laptop and a phone,
+ * and the hub diagram.
  *
  * GitHub shows an SVG in a README as an image, and an image cannot load a web font. So Takumi
  * converts the Lexend text to outlines, and the button looks the same on every machine.
@@ -23,6 +23,8 @@ const SCREENSHOT_FILE = join(
   __dirname,
   "../../../apps/website/public/images/hero-app-dashboard.png",
 );
+/** `pnpm --filter webapp run hero-shot -g person-phone` captures it. */
+const PHONE_SCREENSHOT_FILE = join(__dirname, "readme/person-phone.png");
 
 const HEIGHT = 56;
 const LOGO_BUTTON_HEIGHT = 40;
@@ -156,12 +158,55 @@ function logoButtonHtml({ color, label, logo }: LogoButton): string {
   </div>`;
 }
 
+/** Cuts the corners of a picture, so it fits the screen of a device. */
+async function roundCorners(image: Sharp, width: number, height: number, radius: number) {
+  const corners = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" rx="${radius}"/></svg>`;
+  return await image
+    .composite([{ blend: "dest-in", input: Buffer.from(corners) }])
+    .png()
+    .toBuffer();
+}
+
+/** A person page on a phone. The status bar takes the color of the top bar of the app. */
+async function drawPhone(): Promise<Buffer> {
+  const bezel = 13;
+  const screen = { height: 810, radius: 46, width: 356 };
+  const statusBar = 40;
+  const width = screen.width + bezel * 2;
+  const height = screen.height + bezel * 2;
+  const app = await sharp(PHONE_SCREENSHOT_FILE)
+    .resize(screen.width, screen.height - statusBar, { fit: "cover", position: "top" })
+    .png()
+    .toBuffer();
+  const [red = 0, green = 0, blue = 0] = await sharp(app)
+    .extract({ height: 1, left: 2, top: 2, width: 1 })
+    .raw()
+    .toBuffer();
+  const filled = await sharp({
+    create: { ...screen, background: { b: blue, g: green, r: red }, channels: 4 },
+  })
+    .composite([{ input: app, left: 0, top: statusBar }])
+    .png()
+    .toBuffer();
+  const display = await roundCorners(sharp(filled), screen.width, screen.height, screen.radius);
+  const frame = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect x="2" y="2" width="${width - 4}" height="${height - 4}" rx="${screen.radius + bezel - 2}" fill="#0b0b0d" stroke="#8b8e96" stroke-width="4"/></svg>`;
+  const camera = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="26"><rect width="96" height="26" rx="13" fill="#000000"/></svg>`;
+  return await sharp(Buffer.from(frame))
+    .composite([
+      { input: display, left: bezel, top: bezel },
+      { input: Buffer.from(camera), left: (width - 96) / 2, top: bezel + 10 },
+    ])
+    .png()
+    .toBuffer();
+}
+
 /**
- * Puts the website hero screenshot on a laptop. The area around the laptop is transparent, so it
- * sits on the light and the dark GitHub theme.
+ * Puts the website hero screenshot on a laptop, with a phone in front of its right corner. The
+ * area around the devices is transparent, so it sits on the light and the dark GitHub theme.
  */
-async function drawLaptop(): Promise<void> {
-  const canvas = { height: 1062, width: 2000 };
+async function drawDevices(): Promise<void> {
+  const canvas = { height: 1062, width: 2140 };
+  const phone = { left: 1754, top: 222 };
   const screen = { height: 900, left: 200, radius: 10, top: 40, width: 1600 };
   const frame = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}">
     <defs>
@@ -177,16 +222,19 @@ async function drawLaptop(): Promise<void> {
     <path d="M20 990h1960v22c0 26-40 46-110 46H130c-70 0-110-20-110-46z" fill="url(#deck)"/>
     <path d="M850 990h300v6c0 12-10 20-24 20H874c-14 0-24-8-24-20z" fill="url(#notch)"/>
   </svg>`;
-  const corners = `<svg xmlns="http://www.w3.org/2000/svg" width="${screen.width}" height="${screen.height}"><rect width="100%" height="100%" rx="${screen.radius}"/></svg>`;
-  const display = await sharp(SCREENSHOT_FILE)
-    .resize(screen.width, screen.height)
-    .composite([{ blend: "dest-in", input: Buffer.from(corners) }])
-    .png()
-    .toBuffer();
+  const display = await roundCorners(
+    sharp(SCREENSHOT_FILE).resize(screen.width, screen.height),
+    screen.width,
+    screen.height,
+    screen.radius,
+  );
   await sharp(Buffer.from(frame))
-    .composite([{ input: display, left: screen.left, top: screen.top }])
+    .composite([
+      { input: display, left: screen.left, top: screen.top },
+      { input: await drawPhone(), ...phone },
+    ])
     .webp({ quality: 90 })
-    .toFile(join(OUT_DIR, "bondery-laptop.webp"));
+    .toFile(join(OUT_DIR, "bondery-devices.webp"));
 }
 
 const fonts = [{ data: readFileSync(FONT_FILE), name: "Lexend" }];
@@ -331,11 +379,11 @@ await Promise.all([
   ...LOGO_BUTTONS.map((button) =>
     drawButton(button.name, logoButtonHtml(button), button.width, LOGO_BUTTON_HEIGHT),
   ),
-  drawLaptop(),
+  drawDevices(),
   drawHub("light"),
   drawHub("dark"),
 ]);
 
 console.log(
-  `Wrote ${BUTTONS.length + LOGO_BUTTONS.length} buttons, the laptop and the hub to .github/assets`,
+  `Wrote ${BUTTONS.length + LOGO_BUTTONS.length} buttons, the devices and the hub to .github/assets`,
 );
