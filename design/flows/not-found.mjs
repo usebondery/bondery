@@ -1,34 +1,43 @@
 /** Pages that do not exist: three drawings for the website and the docs. `missing.mjs` has the pages in the app. */
-import { artStyles, bounceArt, networkArt, numberArt } from "./not-found/art.mjs";
+import { artStyles, badgeArt, chatArt, networkArt } from "./not-found/art.mjs";
 
 const OPTIONS = [
   {
-    art: bounceArt,
-    lead: "The dotted circle is where the ball should be, and the dots show how it got away.",
-    name: "A. The ball that bounced away",
-    title: "This page rolled away",
-  },
-  {
-    art: numberArt,
-    lead: "The zero is a hole, and its ball lies next to the number. People know 404, so it reads fastest.",
-    name: "B. The missing zero",
-    title: "Page not found",
-  },
-  {
     art: networkArt,
-    lead: "A network of people, as on our graph page, with one place that nobody fills. Closest to what Bondery does.",
-    name: "C. The missing connection",
+    lead: "The one you kept. A network of people, with one place that nobody fills.",
+    name: "A. The missing connection",
+    text: "The address may have a typo, or the page has moved.",
     title: "This link leads nowhere",
+  },
+  {
+    art: chatArt,
+    lead: "We said hi, the page read it, and the answer never came.",
+    name: "B. Left on read",
+    text: "We said hi. No reply. The address may have a typo, or the page has moved.",
+    title: "This page left us on read",
+  },
+  {
+    art: badgeArt,
+    lead: "The badge from every networking event, on somebody who forgot to write their name.",
+    name: "C. The blank name badge",
+    text: "We are good with names, but this one is new to us. The address may have a typo, or the page has moved.",
+    title: "Sorry, have we met?",
   },
 ];
 const DOCS_LINKS = [
   ["Rocket", "Getting started"],
   ["ListCheck", "How-to guides"],
-  ["Stack2", "Core concepts"],
+  ["Server", "Self-hosting"],
 ];
-const SIDEBAR = ["Welcome", ...DOCS_LINKS.map(([, text]) => text), "Getting help", "Changelog"];
+const SIDEBAR = [
+  "Welcome",
+  "Getting started",
+  "Apps",
+  "How-to guides",
+  "Core concepts",
+  "Changelog",
+];
 const SITE_LINKS = ["Features", "Pricing", "Blog", "Docs"];
-const SITE_TEXT = "The address may have a typo, or the page has moved.";
 const DOCS_TEXT = "The link may be old. Search the docs, or start here.";
 const PHONE_HEIGHT = 720;
 
@@ -40,14 +49,14 @@ export function render(kit) {
   const phoneHeader = `<div class="nf-header">${brand}${kit.icon("Menu2", { size: 26 })}</div>`;
   const links = SITE_LINKS.map((text) => `<span>${text}</span>`).join("");
   const wideHeader = `<div class="nf-header">${brand}<div class="nf-nav">${links}</div><span class="nf-login">Login or Sign up</span></div>`;
-  const siteButtons = `<div class="nf-actions">${kit.button({ icon: "Home", label: "Back to home", tone: "primary" })}${kit.button({ label: "Contact us" })}</div>`;
+  const siteButtons = `<div class="nf-actions">${kit.button({ icon: "Home", label: "Back to home", tone: "primary" })}${kit.button({ icon: "Mail", label: "Contact us" })}</div>`;
   const docsRows = DOCS_LINKS.map(
     ([name, text]) =>
       `<div>${kit.icon(name)}<b>${text}</b>${kit.icon("ChevronRight", { size: 18 })}</div>`,
   ).join("");
   const docsLinks = `<div class="nf-links">${docsRows}</div>`;
-  const site = ({ art, title: heading }, size) =>
-    `<div class="nf-page">${art(size)}<h4>${heading}</h4><p>${SITE_TEXT}</p>${siteButtons}</div>`;
+  const site = ({ art, text, title: heading }, size) =>
+    `<div class="nf-page">${art(size)}<h4>${heading}</h4><p>${text}</p>${siteButtons}</div>`;
   const docs = ({ art, title: heading }, size) =>
     `<div class="nf-page">${art(size)}<h4>${heading}</h4><p>${DOCS_TEXT}</p>${kit.search("Search the docs…")}${docsLinks}</div>`;
   const sidebarRows = SIDEBAR.map((text) => `<span>${text}</span>`).join("");
@@ -59,14 +68,18 @@ export function render(kit) {
       item.lead,
       kit.row(
         kit.phone(
-          { height: PHONE_HEIGHT, note: "Two ways out.", title: "Website" },
+          {
+            height: PHONE_HEIGHT,
+            note: "Two round buttons, one below the other.",
+            title: "Website",
+          },
           phoneHeader,
           site(item, 300),
         ),
         kit.phone(
           {
             height: PHONE_HEIGHT,
-            note: "Search and three links, not only one button.",
+            note: "Search and three links.",
             theme: "dark",
             title: "Docs, dark theme",
           },
@@ -85,7 +98,7 @@ export function render(kit) {
   return [
     kit.section(
       "The three drawings",
-      "The ball moves once in a while here. On the real page it moves once, when the page opens.",
+      "Each one moves once in a while here: the ball falls, the dots type, the badge swings. On the real page it moves once, when the page opens.",
       `<div class="wf-screen nf-compare" data-theme="light">${drawings}</div>`,
     ),
     ...OPTIONS.map(option),
@@ -105,8 +118,8 @@ export const styles = `
 .nf-page h4 { margin-block-start: 14px; }
 .wf-phone .nf-page h4 { font-size: 26px; }
 .nf-page > p { max-inline-size: 34ch; }
-.nf-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-block-start: 8px; }
-.nf-actions .wf-button { min-block-size: 44px; padding-inline: 20px; gap: 10px; }
+.nf-actions { display: grid; gap: 10px; margin-block-start: 8px; }
+.nf-actions .wf-button { justify-content: center; min-block-size: 44px; padding-inline: 26px; gap: 10px; border-radius: 32px; }
 .nf-page > .wf-search { inline-size: 100%; max-inline-size: 420px; }
 .nf-links { display: grid; inline-size: 100%; max-inline-size: 420px; text-align: start; }
 .nf-links > div { display: flex; gap: 12px; align-items: center; padding: 12px 4px; }
