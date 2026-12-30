@@ -34,21 +34,18 @@
  * The PNG is written to `.temp/` first, its dimensions are asserted, and only then is it
  * copied over the website asset. A failed run leaves the old image in place.
  */
-import { randomUUID } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
 import { completeOnboardingIfNeeded } from "./complete-onboarding";
 import { loginWithEmail } from "./email-login";
+import { apiHeaders, ensureSampleData } from "./sample-account";
+import { cleanForCapture, waitForSettledPage } from "./settled-page";
 
 const APP_HOME_URL = /\/app\/home(?:[/?#]|$)/u;
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
-const sampleZipPath = join(
-  repoRoot,
-  "packages/tests/sample-data/bondery/bondery-sample-export.zip",
-);
 const outputPath = join(repoRoot, "apps/website/public/images/hero-app-dashboard.png");
 const stagingPath = join(repoRoot, ".temp/hero-app-dashboard.png");
 
@@ -65,49 +62,6 @@ function note(message: string, detail?: unknown): void {
 function readPngSize(filePath: string): { height: number; width: number } {
   const header = readFileSync(filePath).subarray(0, 26);
   return { height: header.readUInt32BE(20), width: header.readUInt32BE(16) };
-}
-
-/** Same-origin BFF call (`/api/*`) using the signed-in browser context cookies. */
-function apiHeaders(): Record<string, string> {
-  return { "Idempotency-Key": randomUUID() };
-}
-
-async function totalContacts(page: Page): Promise<number> {
-  const response = await page.request.get("/api/contacts?limit=1&offset=0");
-  expect(response.ok(), `GET /api/contacts -> HTTP ${response.status()}`).toBe(true);
-  const body = (await response.json()) as { stats?: { totalContacts?: number } };
-  const total = body.stats?.totalContacts;
-  expect(typeof total, "contacts list response has stats.totalContacts").toBe("number");
-  return total as number;
-}
-
-async function ensureSampleData(page: Page): Promise<number> {
-  const existing = await totalContacts(page);
-  if (existing > 0) {
-    note(`hero-shot: ${SAMPLE_EMAIL} already has ${existing} contacts, skipping import`);
-    return existing;
-  }
-
-  note("hero-shot: account is empty, importing the Bondery sample export");
-  const response = await page.request.post("/api/me/import", {
-    headers: apiHeaders(),
-    multipart: {
-      file: {
-        buffer: readFileSync(sampleZipPath),
-        mimeType: "application/zip",
-        name: "bondery-sample-export.zip",
-      },
-    },
-    timeout: 180_000,
-  });
-  expect(
-    response.ok(),
-    `POST /api/me/import -> HTTP ${response.status()} ${await response.text()}`,
-  ).toBe(true);
-
-  const imported = await totalContacts(page);
-  expect(imported, "contacts after sample import").toBeGreaterThan(0);
-  return imported;
 }
 
 /** Dark theme is an account preference (SSR reads it), so set it on the account. */
@@ -157,57 +111,7 @@ async function waitForDashboard(page: Page, contacts: number): Promise<void> {
     timeout: 60_000,
   });
 
-  // No loading skeletons left.
-  await expect
-    .poll(() => page.locator(".mantine-Skeleton-root").count(), { timeout: 60_000 })
-    .toBe(0);
-
-  await page.evaluate(() => document.fonts.ready);
-
-  // Every visible image (avatars) decoded.
-  await expect
-    .poll(
-      () =>
-        page.evaluate(() =>
-          Array.from(document.images)
-            .filter((img) => {
-              const rect = img.getBoundingClientRect();
-              return rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight;
-            })
-            .every((img) => img.complete && img.naturalWidth > 0),
-        ),
-      { timeout: 60_000 },
-    )
-    .toBe(true);
-}
-
-async function cleanForCapture(page: Page): Promise<void> {
-  await page.addStyleTag({
-    content: `
-      *, *::before, *::after {
-        animation: none !important;
-        caret-color: transparent !important;
-        transition: none !important;
-      }
-      nextjs-portal,
-      [data-nextjs-toast],
-      [data-nextjs-dev-tools-button],
-      [data-next-badge-root],
-      .mantine-Notifications-root,
-      .mantine-Notification-root { display: none !important; }
-    `,
-  });
-  await page.evaluate(() => {
-    (document.activeElement as HTMLElement | null)?.blur();
-  });
-  await page.mouse.move(0, 0);
-  // Let layout settle after the style change.
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-      }),
-  );
+  await waitForSettledPage(page);
 }
 
 test("export hero-app-dashboard.png", async ({ page }) => {
@@ -219,6 +123,10 @@ test("export hero-app-dashboard.png", async ({ page }) => {
 
   await waitForDashboard(page, contacts);
   await cleanForCapture(page);
+  await page.evaluate(() => {
+    (document.activeElement as HTMLElement | null)?.blur();
+  });
+  await page.mouse.move(0, 0);
 
   mkdirSync(dirname(stagingPath), { recursive: true });
   rmSync(stagingPath, { force: true });

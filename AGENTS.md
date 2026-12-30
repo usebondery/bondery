@@ -27,6 +27,10 @@ Package `dist` must be fresh. Types and Node generator scripts read compiled `di
 
 Prefer a Biome rule for any code-structure rule (native rules first, GritQL plugins for custom patterns). Prefer GritQL where one file decides the rule. Use a script only for what Biome cannot do: comment wording, rules scoped to the diff, commit messages and cross-file consistency.
 
+## Screenshots: use `pnpm run shots`
+
+Take screenshots of the webapp with `pnpm run shots -- people settings/connections --theme light,dark`. It signs in as a sample account, captures each page at phone and desktop size, reports page errors and overflow, and prints the line that shows the shots in an Orca chat. Do not write a one-off Playwright script. All options: `.agents/skills/bondery-e2e-tests/references/page-shots.md`.
+
 ## Browser support: check, do not guess
 
 Never answer a browser-support question from memory. Run `pnpm exec caniuse <feature>` (`@bramus/caniuse-cli`, a root dev dependency) and read its table. Run `pnpm exec caniuse --update` when it reports old data. Use modern web APIs directly, with no fallback for a browser the table shows as unsupported by the browsers we target.

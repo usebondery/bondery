@@ -5,10 +5,10 @@ description: >
   Mailpit email magic-link sessions, GitHub OAuth regression, flaky-test
   strategies, and per-client test layout. Use when writing or debugging E2E
   tests, Playwright config, CI test jobs, test:e2e scripts, email.auth.setup,
-  storageState, Mailpit, or planning test coverage for webapp, mobile, website,
+  storageState, Mailpit, taking a screenshot of a webapp page, or planning test coverage for webapp, mobile, website,
   or API.
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
   namespace: bondery
 ---
 
@@ -27,6 +27,7 @@ metadata:
 - **Test pyramid:** unit and integration tests carry most coverage; E2E covers critical user paths only
 - **Webapp E2E lives in** `apps/webapp/e2e/` with config at `e2e/playwright.config.mjs`
 - **E2E URLs follow `BONDERY_PUBLIC_API_URL` / `BONDERY_PUBLIC_WEBAPP_URL`** after loading API env. Use the Portless hosts (`https://api.usebondery.test`, `https://app.usebondery.test`); the API serves HTTPS only. `E2E_PUBLIC_HOST` is optional and must match those hosts or config load fails
+- **Screenshots of the webapp use `pnpm run shots`**, not a one-off script. See [references/page-shots.md](references/page-shots.md)
 - The store-shots Playwright generator produces Chrome Web Store marketing PNGs, not client E2E — see `bondery-chrome-extension` [store-listing.md](../bondery-chrome-extension/references/store-listing.md)
 - **Prefer `data-testid` locators** (`page.getByTestId(...)`) over brittle CSS selectors
 - **No `waitForTimeout`** — wait for URL, response, or locator state
@@ -86,6 +87,7 @@ Full workflow: [references/playwright-webapp.md](references/playwright-webapp.md
 | Where tests belong (pyramid)       | [references/test-pyramid.md](references/test-pyramid.md)           |
 | Webapp Playwright setup & projects | [references/playwright-webapp.md](references/playwright-webapp.md) |
 | Per-client future layout           | [references/per-client.md](references/per-client.md)               |
+| Screenshot of a webapp page        | [references/page-shots.md](references/page-shots.md)               |
 | Flaky tests, quarantine, retries   | [references/flaky-tests.md](references/flaky-tests.md)             |
 | CI, artifacts, reporters           | [references/ci-artifacts.md](references/ci-artifacts.md)           |
 

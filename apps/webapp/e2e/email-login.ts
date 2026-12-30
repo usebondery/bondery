@@ -13,7 +13,9 @@ export async function loginWithEmail(page: Page, email: string): Promise<void> {
   await page.getByTestId("login-email-send").click();
 
   const verifyUrl = await waitForMagicLinkVerifyUrl(email, requestedAt);
-  await page.goto(verifyUrl);
+  // The page after the link redirects before it finishes loading, and Playwright reports the "load"
+  // it waits for by default as aborted. The URL check below is the real wait.
+  await page.goto(verifyUrl, { waitUntil: "commit" });
 
   try {
     await page.waitForURL(SIGNED_IN_URL, { timeout: 60_000 });

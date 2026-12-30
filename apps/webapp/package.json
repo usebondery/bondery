@@ -108,6 +108,7 @@
     "predev:classic": "node ../../scripts/dev/kill-webapp-dev.mjs && cross-env NODE_ENV=development NODE_OPTIONS=--conditions=@bondery/source pnpm run generate-icons && cross-env NODE_OPTIONS=--conditions=@bondery/source pnpm run copy-maplibre-worker",
     "smoke-ssr": "node scripts/smoke-ssr-boot.mjs",
     "start": "next start",
+    "shots": "tsx e2e/page-shots.ts",
     "store-shots": "pnpm dlx --package @playwright/test@1.62.1 playwright test -c e2e/store-shots.playwright.config.mjs",
     "test:auth": "tsx --test src/lib/auth/*.test.ts src/lib/auth/reconfirm/*.test.ts",
     "test:availability": "tsx --test src/lib/query/*.test.ts src/lib/api/availabilityStore.test.ts src/lib/api/applyTransportErrorPolicy.test.ts src/lib/api/health.test.ts src/lib/api/resolveServerApiUrl.test.ts src/lib/api/isMissingContactError.test.ts src/lib/api/resources/subscription.test.ts",
