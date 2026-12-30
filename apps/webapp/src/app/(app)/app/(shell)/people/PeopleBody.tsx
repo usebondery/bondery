@@ -1,11 +1,12 @@
 "use client";
 
 import { parseTagIdsQueryParam, TAG_IDS_QUERY_PARAM } from "@bondery/helpers/globals/webapp-query";
-import { IconUserPlus } from "@tabler/icons-react";
+import { IconFileImport, IconUserPlus } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { EmptyState } from "@/components/shell/message/EmptyState";
 import { useRunCommand } from "@/lib/commands";
 import { useEmptyPageTranslations, usePeoplePageTranslations } from "@/lib/i18n/generated/hooks";
+import { routeSettings } from "@/lib/navigation/route/settings";
 import { parseContactsListParams } from "@/lib/query/contactsListParams";
 import { useContactsInfiniteQuery } from "@/lib/query/hooks/useContacts";
 import { PeopleClient } from "./PeopleClient";
@@ -32,11 +33,16 @@ export function PeopleBody({ savedColumnVisibility }: PeopleBodyProps) {
     return (
       <EmptyState
         action={{
+          href: routeSettings("sources"),
+          icon: IconFileImport,
+          label: t("ImportContacts"),
+        }}
+        art="people"
+        secondaryAction={{
           icon: IconUserPlus,
           label: t("AddPerson"),
           onClick: () => run("add-person"),
         }}
-        art="people"
         text={tEmpty("PeopleText")}
         title={tEmpty("PeopleTitle")}
       />

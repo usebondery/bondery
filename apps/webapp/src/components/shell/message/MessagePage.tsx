@@ -6,11 +6,16 @@ import classes from "./MessagePage.module.css";
 
 const BUTTON_ICON_SIZE = 20;
 
-/** The one button that leads on. */
+/** A button that leads on. */
 type MessageAction = { icon: Icon; label: string } & (
   | { href: AppHref; isLoading?: never; onClick?: never }
   | { href?: never; isLoading?: boolean; onClick: () => void }
 );
+
+interface MessageButtonProps {
+  action: MessageAction;
+  variant: "filled" | "outline";
+}
 
 interface MessagePageProps {
   action: MessageAction;
@@ -21,15 +26,19 @@ interface MessagePageProps {
   headingOrder: 1 | 2;
   /** The page has no shell around it, so it fills the window. */
   isStandalone?: boolean;
+  /** A second way on. It looks lighter than `action`. */
+  secondaryAction?: MessageAction | undefined;
   text: string;
   title: string;
 }
 
-function MessageButton({ href, icon: ActionIcon, isLoading, label, onClick }: MessageAction) {
+function MessageButton({ action, variant }: MessageButtonProps) {
+  const { href, icon: ActionIcon, isLoading, label, onClick } = action;
   const look = {
     leftSection: <ActionIcon size={BUTTON_ICON_SIZE} />,
     radius: "xl",
     size: "md",
+    variant,
   } as const;
 
   return href ? (
@@ -43,13 +52,14 @@ function MessageButton({ href, icon: ActionIcon, isLoading, label, onClick }: Me
   );
 }
 
-/** A page that has nothing to show: a drawing, what happened, and one button. */
+/** A page that has nothing to show: a drawing, what happened, and a button that leads on. */
 function MessagePage({
   action,
   art,
   artKey,
   headingOrder,
   isStandalone = false,
+  secondaryAction,
   text,
   title,
 }: MessagePageProps) {
@@ -72,7 +82,10 @@ function MessagePage({
           {text}
         </Text>
       </Stack>
-      <MessageButton {...action} />
+      <div className={classes["actions"]}>
+        <MessageButton action={action} variant="filled" />
+        {secondaryAction ? <MessageButton action={secondaryAction} variant="outline" /> : null}
+      </div>
     </Stack>
   );
 }

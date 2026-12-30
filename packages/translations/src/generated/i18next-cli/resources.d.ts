@@ -3240,7 +3240,7 @@ export default interface Resources {
     "InteractionsTitle": "No interactions yet",
     "MembersText": "Add the people who belong here, so you find them in one place.",
     "MembersTitle": "No people in this group yet",
-    "PeopleText": "Add the first person you want to remember.",
+    "PeopleText": "Import the contacts you already have, or add people one by one.",
     "PeopleTitle": "No people yet",
     "TagsTitle": "No tags yet"
   },

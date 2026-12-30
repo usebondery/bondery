@@ -7,6 +7,8 @@ interface EmptyStateProps {
   art: EmptyArtName;
   /** Change it to play the motion again. */
   artKey?: number;
+  /** Only when a second way to start is common, such as import and create. */
+  secondaryAction?: MessageAction;
   /** One sentence: what appears here, or why it helps. */
   text: string;
   title: string;

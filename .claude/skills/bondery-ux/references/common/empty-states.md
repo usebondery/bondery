@@ -5,7 +5,7 @@ Every empty surface must answer two questions:
 1. **What happened?** — zero contacts, no search matches, all caught up, nothing to fix.
 2. **What can I do?** — one obvious next step.
 
-**Every empty page has a CTA.** A page from the main menu, or the main list of a detail page, never shows only text when it has no items. It shows a drawing, a title, one sentence and one button. In the webapp, `EmptyState` requires the `action` prop, so the rule holds in code.
+**Every empty page has a CTA.** A page from the main menu, or the main list of a detail page, never shows only text when it has no items. It shows a drawing, a title, one sentence and one main button. In the webapp, `EmptyState` requires the `action` prop, so the rule holds in code.
 
 Opportunity framing, not apology. See [ux-writing.md](./ux-writing.md).
 
@@ -27,7 +27,7 @@ Opportunity framing, not apology. See [ux-writing.md](./ux-writing.md).
 
 | Surface                                 | Good pattern                               |
 | --------------------------------------- | ------------------------------------------ |
-| **People — no contacts**                | CTA to add person or import                |
+| **People — no contacts**                | Import first, create person second         |
 | **People — no search matches**          | Name the query; clear search affordance    |
 | **Keep-in-touch — all caught up**       | Positive framing + optional link to People |
 | **Chat — new session**                  | Suggested prompts to start                 |
@@ -55,7 +55,8 @@ Use `EmptyState` (`components/shell/message/EmptyState.tsx`) below the `PageHead
 - `art`: a drawing made for that page: `people`, `groups`, `members`, `interactions`, `keepInTouch`, `graph`, `duplicates`, `hidden` or `tags`. Do not reuse one for another type, and do not use a plain icon. Add a new one to `emptyDrawings.tsx`.
 - A drawing says two things: the type (a folder, a calendar, an address book) and that it is empty. Dots outline the place that waits for the first item.
 - `title`: what is not there, such as "No groups yet". `text`: one sentence on what appears here or why it helps.
-- `action`: one pill button with an icon. It does the first step itself. Use a link only when the step is on another page. Use the label and icon that the header action has.
+- `action`: the main pill button with an icon. It does the first step itself. Use a link only when the step is on another page. Use the label and icon that the header action has.
+- `secondaryAction`: optional, an outline button. Add it only when there are two common ways to start. `action` is the one that gives the person the most at once: People leads with Import contacts, because a whole contact book beats one person, and Create person is second.
 - Hide the count, sort, search and filter while the page is empty. Keep a control that changes what the page shows, such as Active and Hidden. The header actions stay in their place.
 - The component fills the rest of the page and centers itself. Do not add a height or a margin.
 - Wait for the data. Do not show it while the list loads, and not when a search or a filter is on.
@@ -81,7 +82,7 @@ An address that leads to nothing keeps its URL and the app menu. Do not redirect
 ## What to avoid
 
 - An empty page with no CTA ("No data"), or with a gray line of text in place of `EmptyState`.
-- Two buttons in the empty state. Pick the one that helps most people.
+- Two buttons of the same weight, or more than two, in the empty state.
 - Apologetic copy ("Sorry, nothing here").
 - Success toast when navigating to an empty state the user caused (e.g. deleted last item — the empty view is the feedback).
 - Different empty copy per platform for the same concept — keep mental model aligned; layout may differ.

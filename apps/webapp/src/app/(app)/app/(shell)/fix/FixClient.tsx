@@ -203,54 +203,57 @@ export function FixClient() {
       </Stack>
     );
   };
+  const viewControls = (
+    <Group gap="sm" wrap="nowrap">
+      <SegmentedControl
+        className={toolbarClasses["view"]}
+        classNames={{ label: toolbarClasses["viewLabel"] ?? "" }}
+        data={[
+          {
+            label: (
+              <Group gap={6} wrap="nowrap">
+                <IconEye size={14} />
+                <span>{t("ActiveRecommendations")}</span>
+              </Group>
+            ),
+            value: "active",
+          },
+          {
+            label: (
+              <Group gap={6} wrap="nowrap">
+                <IconEyeOff size={14} />
+                <span>{t("HiddenRecommendations")}</span>
+              </Group>
+            ),
+            value: "hidden",
+          },
+        ]}
+        disabled={isRefreshing}
+        onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
+        value={showDeclined ? "hidden" : "active"}
+      />
+      {hasNoDuplicates ? null : (
+        <ToolbarMenuButton
+          icon={<IconRefresh size={16} />}
+          loading={refreshMutation.isPending}
+          onClick={() => detachPromise(handleRefreshSuggestions())}
+        >
+          {t("RefreshSuggestions")}
+        </ToolbarMenuButton>
+      )}
+    </Group>
+  );
+
   return (
     <PageWrapper>
       <Stack gap="xl">
         <PageHeader
+          controls={viewControls}
           helpDoc="concepts.merge"
           helpLabel={t("Description")}
           icon={IconArrowMerge}
           title={t("Title")}
         />
-
-        <Group gap="sm" justify="space-between" wrap="nowrap">
-          <SegmentedControl
-            className={toolbarClasses["view"]}
-            classNames={{ label: toolbarClasses["viewLabel"] ?? "" }}
-            data={[
-              {
-                label: (
-                  <Group gap={6} wrap="nowrap">
-                    <IconEye size={14} />
-                    <span>{t("ActiveRecommendations")}</span>
-                  </Group>
-                ),
-                value: "active",
-              },
-              {
-                label: (
-                  <Group gap={6} wrap="nowrap">
-                    <IconEyeOff size={14} />
-                    <span>{t("HiddenRecommendations")}</span>
-                  </Group>
-                ),
-                value: "hidden",
-              },
-            ]}
-            disabled={isRefreshing}
-            onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
-            value={showDeclined ? "hidden" : "active"}
-          />
-          {hasNoDuplicates ? null : (
-            <ToolbarMenuButton
-              icon={<IconRefresh size={16} />}
-              loading={refreshMutation.isPending}
-              onClick={() => detachPromise(handleRefreshSuggestions())}
-            >
-              {t("RefreshSuggestions")}
-            </ToolbarMenuButton>
-          )}
-        </Group>
 
         {!showDeclined && (
           <EnrichRecommendationCard target={{ eligibleCount, queueStatus, type: "all" }} />

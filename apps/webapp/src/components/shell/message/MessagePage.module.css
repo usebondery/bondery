@@ -14,3 +14,15 @@
 .words {
   text-wrap: balance;
 }
+
+/* Phone: two buttons sit below each other at the same width, the main one first. */
+.actions {
+  display: grid;
+  gap: var(--mantine-spacing-sm);
+}
+
+@media (min-width: 48em) {
+  .actions {
+    display: flex;
+  }
+}
