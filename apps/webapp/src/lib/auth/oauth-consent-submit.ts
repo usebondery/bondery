@@ -72,4 +72,16 @@ async function submitOAuthConsent({
   return redirectUrl;
 }
 
-export { grantedMcpScope, readRedirectUrl, splitScopes, submitOAuthConsent };
+/**
+ * Whether the browser leaves the page for this URL. An address such as `cursor://` opens an app
+ * beside the browser, and the page stays.
+ */
+function redirectLeavesPage(redirectUrl: string): boolean {
+  if (!URL.canParse(redirectUrl)) {
+    return false;
+  }
+  const { protocol } = new URL(redirectUrl);
+  return protocol === "https:" || protocol === "http:";
+}
+
+export { grantedMcpScope, readRedirectUrl, redirectLeavesPage, splitScopes, submitOAuthConsent };

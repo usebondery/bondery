@@ -1,22 +1,23 @@
 "use client";
 
 import { BRAND_PRIMARY_COLOR, BRAND_PRIMARY_SHADES } from "@bondery/branding";
-import { SignInArt, type SignInArtApp, type SignInArtName } from "@bondery/branding/react";
+import { SignInArt, type SignInArtName } from "@bondery/branding/react";
 import { ActionIcon, Box, Group, Loader, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
+import { ConnectArt, type ConnectArtProps } from "./ConnectArt";
 import classes from "./LoginBrandShell.module.css";
 import { Logo } from "./Logo";
 
 type LoginBrandShellProps = {
   /** Drawing for this step. Without it, the panel shows the marketing slogan. */
   art?: SignInArtName;
-  /** The app that connects. Its logo takes the place of the star in the `connect` drawing. */
-  artApp?: SignInArtApp;
   /** Target of the back arrow on the stacked phone layout. */
   backHref?: string;
   children: ReactNode;
+  /** Shows an app and Bondery with a line between them, in the place of a drawing. */
+  connect?: ConnectArtProps;
   /** The last buttons are a phone footer, so the content fills the sheet down to the edge. */
   hasPhoneFooter?: boolean;
   /** Small drawing on the stacked layout, to leave room for the keyboard. */
@@ -80,9 +81,9 @@ function Slogan() {
 
 export function LoginBrandShell({
   art,
-  artApp,
   backHref,
   children,
+  connect,
   hasPhoneFooter = false,
   isCompact = false,
   loading = false,
@@ -91,6 +92,7 @@ export function LoginBrandShell({
 }: LoginBrandShellProps) {
   const t = useLoginPageTranslations();
   const tCommon = useCommonTranslations();
+  const hasArt = art !== undefined || connect !== undefined;
   const hasBack = backHref !== undefined || onBack !== undefined;
 
   return (
@@ -98,7 +100,7 @@ export function LoginBrandShell({
       <Box className={classes["card"]}>
         <Box
           className={classes["panel"]}
-          mod={{ art: art !== undefined, compact: isCompact }}
+          mod={{ art: hasArt, compact: isCompact }}
           style={{ background: PANEL_GRADIENT }}
         >
           <Box className={classes["top"]}>
@@ -110,17 +112,15 @@ export function LoginBrandShell({
               size={28}
             />
           </Box>
-          <Box className={classes["panelBody"]} mod={{ art: art !== undefined }}>
-            {art === undefined ? (
-              <Slogan />
-            ) : (
-              <SignInArt app={artApp} name={art} size="var(--art-size)" />
-            )}
+          <Box className={classes["panelBody"]} mod={{ art: hasArt }}>
+            {connect ? <ConnectArt {...connect} /> : null}
+            {art ? <SignInArt name={art} size="var(--art-size)" /> : null}
+            {hasArt ? null : <Slogan />}
           </Box>
         </Box>
         <Box
           className={classes["sheet"]}
-          mod={{ center: loading, fill: loading || art !== undefined, footer: hasPhoneFooter }}
+          mod={{ center: loading, fill: loading || hasArt, footer: hasPhoneFooter }}
         >
           <Box className={classes["content"]}>
             {loading ? (

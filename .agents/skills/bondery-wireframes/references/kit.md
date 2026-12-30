@@ -51,7 +51,7 @@ export const styles = "";
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
 | The board  | `section`, `row`, `label`, `strip`, `bullets`                                                                              |
 | Screens    | `phone`, `desktop`                                                                                                         |
-| Sign-in    | `brandPanel`, `sheet`, `split`, `glassArt`, `logo`                                                                         |
+| Sign-in    | `brandPanel`, `sheet`, `split`, `glassArt`, `connectArt`, `logo`                                                           |
 | App pages  | `topBar`, `content`, `card`, `listRow`, `tile`, `avatars`, `searchButton`, `modal`, `toast`                                |
 | Form parts | `heading`, `button`, `buttonStack`, `field`, `search`, `option`, `notice`, `checklist`, `finePrint`, `spinner`, `keyboard` |
 | Real parts | `image("person-facts/map-phone.png", "Map of London")`: a capture of the app, from `design/flows/`                         |

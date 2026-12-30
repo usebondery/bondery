@@ -199,6 +199,14 @@
       "node": "./dist/react/BrandIcon.js",
       "types": "./src/react/BrandIcon.tsx"
     },
+    "./react/ConnectAppLogo": {
+      "@bondery/source": "./src/react/ConnectAppLogo.tsx",
+      "development": "./src/react/ConnectAppLogo.tsx",
+      "default": "./dist/react/ConnectAppLogo.js",
+      "import": "./dist/react/ConnectAppLogo.js",
+      "node": "./dist/react/ConnectAppLogo.js",
+      "types": "./src/react/ConnectAppLogo.tsx"
+    },
     "./react/SignInArt": {
       "@bondery/source": "./src/react/SignInArt.tsx",
       "development": "./src/react/SignInArt.tsx",
@@ -353,6 +361,14 @@
       "default": [
         "./dist/react/BrandIcon.js",
         "./src/react/BrandIcon.tsx"
+      ]
+    },
+    "#react/ConnectAppLogo.js": {
+      "@bondery/source": "./src/react/ConnectAppLogo.tsx",
+      "development": "./src/react/ConnectAppLogo.tsx",
+      "default": [
+        "./dist/react/ConnectAppLogo.js",
+        "./src/react/ConnectAppLogo.tsx"
       ]
     },
     "#react/SignInArt.js": {

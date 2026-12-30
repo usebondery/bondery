@@ -8,12 +8,10 @@ const { renderToStaticMarkup } = requireFromWebapp("react-dom/server");
 const tablerIcons = requireFromWebapp("@tabler/icons-react");
 
 const LOGOTYPE_RATIO = 866 / 256;
-const LOGOTYPE = readFileSync(
-  new URL("../../packages/branding/src/assets/logotype-white.svg", import.meta.url),
-  "utf8",
-);
 const SVG_SIZE = /<svg(?<rest>[^>]*?)\swidth="[^"]*"\sheight="[^"]*"/u;
-const BRANDS_DIR = new URL("../../packages/branding/src/assets/brands/", import.meta.url);
+const ASSETS_DIR = new URL("../../packages/branding/src/assets/", import.meta.url);
+/** The height of `connectArt` that needs no zoom. */
+const CONNECT_SIZE = 124;
 const DRAWINGS_DIR = new URL("../../packages/branding/src/assets/sign-in/", import.meta.url);
 /** How much of the glass tile a drawing fills. */
 const DRAWING_SCALE = 0.66;
@@ -44,16 +42,27 @@ function icon(name, { size = 20, stroke = 1.6 } = {}) {
   return renderToStaticMarkup(createElement(component, { "aria-hidden": true, size, stroke }));
 }
 
-function brandLogo(file) {
-  const svg = readFileSync(new URL(`${file}.svg`, BRANDS_DIR)).toString("base64");
-  return `<img class="wf-app-logo" alt="" src="data:image/svg+xml;base64,${svg}">`;
+/** An SVG file of `packages/branding/src/assets`, unchanged. */
+function assetImage(file, className) {
+  const svg = readFileSync(new URL(file, ASSETS_DIR)).toString("base64");
+  return `<img class="${className}" alt="" src="data:image/svg+xml;base64,${svg}">`;
 }
 
 /**
- * A drawing of `packages/branding/src/assets/sign-in` on a glass tile. `size` is the tile.
- * `logo` is a file name in `assets/brands`, for the empty tile of `connect-app`.
+ * The app and Bondery with a line between them: `ConnectArt` in the webapp. `app` is a file name
+ * in `assets/brands`. Without one there is a star. `state`: `idle`, `connected` or `failed`.
  */
-function glassArt(name, size, { logo: logoFile } = {}) {
+function connectArt({ app, iconName = "SparkleFilled", size = 124, state = "idle" } = {}) {
+  const mark = app
+    ? assetImage(`brands/${app}.svg`, "wf-connect-logo")
+    : icon(iconName, { size: 40 });
+  const middle = { connected: "Check", failed: "X", idle: "ArrowsLeftRight" }[state];
+  const node = `<span class="wf-connect-node">${icon(middle, { size: 20, stroke: 2.6 })}</span>`;
+  return `<div class="wf-connect" data-state="${state}" style="zoom:${size / CONNECT_SIZE}"><span class="wf-connect-tile">${mark}</span><i></i>${node}<i></i><span class="wf-connect-tile"><span class="wf-connect-logo wf-bondery"></span></span></div>`;
+}
+
+/** A drawing of `packages/branding/src/assets/sign-in` on a glass tile. `size` is the tile. */
+function glassArt(name, size) {
   const names = readdirSync(DRAWINGS_DIR).map((file) => file.replace(".svg", ""));
   if (!names.includes(name)) {
     throw new Error(`No drawing "${name}". There are: ${names.join(", ")}.`);
@@ -64,15 +73,12 @@ function glassArt(name, size, { logo: logoFile } = {}) {
     SVG_SIZE,
     `<svg$<rest> width="${inner}" height="${inner}" aria-hidden="true"`,
   );
-  const appLogo = logoFile ? brandLogo(logoFile) : "";
-  return `<span class="wf-glass" style="inline-size:${size}px;block-size:${size}px">${svg}${appLogo}</span>`;
+  return `<span class="wf-glass" style="inline-size:${size}px;block-size:${size}px">${svg}</span>`;
 }
 
+/** The page holds the file once, because it is on every sign-in screen. */
 function logo(height = 34) {
-  return LOGOTYPE.replace(
-    SVG_SIZE,
-    `<svg$<rest> width="${Math.round(height * LOGOTYPE_RATIO)}" height="${height}" aria-hidden="true"`,
-  );
+  return `<span class="wf-logo" style="inline-size:${Math.round(height * LOGOTYPE_RATIO)}px;block-size:${height}px"></span>`;
 }
 
 /** Puts each item in an element of its own. */
@@ -329,6 +335,7 @@ export const kit = {
   buttonStack,
   card,
   checklist,
+  connectArt,
   content,
   desktop,
   field,

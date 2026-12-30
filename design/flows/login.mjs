@@ -8,9 +8,14 @@ const DRAWINGS = [
   { drawing: "mail-open", name: "Check your email" },
   { drawing: "mail-expired", name: "Link expired" },
   { drawing: "shield", name: "Confirm it’s you" },
-  { drawing: "connect", name: "Connect an app" },
-  { drawing: "browser", name: "Browser extension" },
-  { drawing: "connect-failed", name: "Couldn’t connect" },
+];
+const CONNECT_STATES = [
+  { app: "anthropic", name: "Asks", state: "idle" },
+  { app: "anthropic", name: "Connected", state: "connected" },
+  { app: "anthropic", name: "Not connected", state: "failed" },
+  { app: "cursor", name: "Cursor", state: "idle" },
+  { iconName: "PuzzleFilled", name: "Browser extension", state: "idle" },
+  { name: "Unknown app", state: "idle" },
 ];
 /** The five sizes of the loader in Mantine, from xs to xl. */
 const LOADER_SIZES = [18, 22, 36, 44, 58];
@@ -110,14 +115,16 @@ export function render(kit) {
     ),
   ];
 
+  const visual = ({ connect, drawing }, size) =>
+    connect ? kit.connectArt({ ...connect, size }) : kit.glassArt(drawing, size);
   /** A step: one drawing on the brand panel, and the text and actions in the sheet. */
-  const step = ({ drawing, hasBack, isCompact, logo, ...screen }, ...content) =>
+  const step = ({ connect, drawing, hasBack, isCompact, ...screen }, ...content) =>
     kit.phone(
       screen,
       kit.brandPanel({
         hasBack,
         isCompact,
-        visual: kit.glassArt(drawing, isCompact ? COMPACT_ART : PHONE_ART, { logo }),
+        visual: visual({ connect, drawing }, isCompact ? COMPACT_ART : PHONE_ART),
       }),
       kit.sheet({}, ...content),
     );
@@ -127,13 +134,10 @@ export function render(kit) {
       kit.brandPanel({ text: slogan }),
       kit.sheet({ isFill: false }, ...welcome(lastUsed)),
     );
-  const desktopStep = ({ drawing, logo, title: name }, ...content) =>
+  const desktopStep = ({ connect, drawing, title: name }, ...content) =>
     kit.desktop(
       { title: name },
-      kit.split(
-        kit.brandPanel({ visual: kit.glassArt(drawing, DESKTOP_ART, { logo }) }),
-        ...content,
-      ),
+      kit.split(kit.brandPanel({ visual: visual({ connect, drawing }, DESKTOP_ART) }), ...content),
     );
   const buttonGroup = (screen, options) =>
     kit.phone({ isFit: true, ...screen }, signInMethods(options));
@@ -158,10 +162,16 @@ export function render(kit) {
   return [
     kit.section(
       "1. The pictures",
-      "Seven drawings in two tints, on one glass tile. Every corner is round, like the logo.",
+      "Four drawings in two tints, on one glass tile. Every corner is round, like the logo.",
       pictures(92),
       kit.label("Small", "Next to the keyboard, where space is tight."),
       pictures(56),
+      kit.label("Connect an app", "The app and Bondery, with a line that closes after Approve."),
+      kit.strip(
+        ...CONNECT_STATES.map(
+          ({ name, ...connect }) => kit.connectArt({ ...connect, size: 76 }) + name,
+        ),
+      ),
     ),
     kit.section(
       "2. The loader",
@@ -291,8 +301,7 @@ export function render(kit) {
       kit.row(
         step(
           {
-            drawing: "connect-app",
-            logo: "anthropic",
+            connect: { app: "anthropic" },
             note: "Only if you are logged out. The title says why you are here.",
             title: "Step 1: log in",
           },
@@ -316,8 +325,7 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connect-app",
-            logo: "anthropic",
+            connect: { app: "anthropic" },
             note: "Both choices in view. Read only is preselected.",
             title: "Step 2: choose access",
           },
@@ -327,8 +335,7 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connect-app",
-            logo: "anthropic",
+            connect: { app: "anthropic" },
             note: "The app did not ask for more, so Full access is off.",
             title: "App that only reads",
           },
@@ -339,9 +346,8 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connect-app",
+            connect: { app: "cursor" },
             isCompact: true,
-            logo: "cursor",
             note: "The warning for apps on localhost.",
             title: "App on your computer",
           },
@@ -354,7 +360,23 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "browser",
+            connect: { app: "anthropic", state: "connected" },
+            note: "For a moment. Then the browser goes back to Claude.",
+            title: "Approved",
+          },
+          kit.heading("Claude is connected", "Taking you back to Claude…"),
+        ),
+        step(
+          {
+            connect: { app: "cursor", state: "connected" },
+            note: "The app opens beside the browser, so this page stays.",
+            title: "Approved, app on your computer",
+          },
+          kit.heading("Cursor is connected", "You can go back to Cursor now."),
+        ),
+        step(
+          {
+            connect: { iconName: "PuzzleFilled" },
             note: "No access choice. It lists what it needs.",
             title: "Browser extension",
           },
@@ -371,7 +393,7 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connect-failed",
+            connect: { state: "failed" },
             note: "One sentence on what to do next.",
             title: "It failed",
           },
@@ -381,14 +403,14 @@ export function render(kit) {
           ),
         ),
         step(
-          { drawing: "connect-app", logo: "openai", theme: "dark", title: "Dark theme" },
+          { connect: { app: "openai" }, theme: "dark", title: "Dark theme" },
           connectHeading("ChatGPT"),
           ...access,
           decision,
         ),
         step(
           {
-            drawing: "connect",
+            connect: {},
             note: "The star stands for an app that we do not know.",
             title: "Unknown app",
           },
@@ -464,7 +486,7 @@ export function render(kit) {
         resend("Use another email"),
       ),
       desktopStep(
-        { drawing: "connect-app", logo: "anthropic", title: "Connect an app" },
+        { connect: { app: "anthropic" }, title: "Connect an app" },
         connectHeading("Claude"),
         ...access,
         decision,

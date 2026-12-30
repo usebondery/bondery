@@ -2,7 +2,9 @@
   "AccountText": "{app} želi uporabljati račun Bondery <email>{email}</email>.",
   "Approve": "Schválit",
   "ChromeExtensionClientName": "Rozšírenie Bondery pre Chrome",
+  "ConnectedTitle": "Aplikacija {app} je povezana",
   "ConnectTitle": "Želiš povezati {app}?",
+  "DeniedTitle": "Aplikacija {app} ni povezana",
   "Deny": "Zamietnut",
   "ErrorTitle": "Avtorizacija ni uspela",
   "FailedText": "Ta zahteva ni več veljavna. Vrni se v aplikacijo in poskusi znova.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Išči in beri stike ter njihove podatke.",
   "PermissionReadLabel": "Len na čítanie",
   "RequestedPermissions": "Požadované oprávnenia",
+  "ReturningText": "Vračamo te v aplikacijo {app}…",
+  "ReturnText": "Zdaj se lahko vrneš v aplikacijo {app}.",
   "Scopes": {
     "api:access": "Používat Bondery API vo vašom mene",
     "email": "Zobrazit vašu e-mailovú adresu",

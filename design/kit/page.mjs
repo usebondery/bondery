@@ -9,7 +9,7 @@ import {
 import { CONTACT_SOCIAL_BRAND_COLORS } from "../../packages/helpers/src/socials/social-brand-colors.ts";
 import { kit } from "./index.mjs";
 
-const KIT_CSS = ["board.css", "screen.css", "app.css"]
+const KIT_CSS = ["board.css", "screen.css", "sign-in.css", "app.css"]
   .map((file) => readFileSync(new URL(file, import.meta.url), "utf8"))
   .join("\n");
 const FONT_URL = "https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&display=swap";
@@ -18,6 +18,12 @@ const STATUS_TEXT = {
   built: "Built. The app is the source now, and this board shows the decision.",
   proposed: "Proposal. Not built yet.",
 };
+
+/** Our own logos, once for each page. The screens show them as a background. */
+function logoUrl(file) {
+  const svg = readFileSync(new URL(`../../packages/branding/src/assets/${file}`, import.meta.url));
+  return `url("data:image/svg+xml;base64,${svg.toString("base64")}")`;
+}
 
 function variables(selector, values) {
   const lines = Object.entries(values).map(([name, value]) => `  --wf-${name}: ${value};`);
@@ -33,6 +39,8 @@ function surfaceVariables(theme) {
 function themeCss() {
   return [
     variables("body", {
+      bondery: logoUrl("icon.svg"),
+      logotype: logoUrl("logotype-white.svg"),
       "panel-from": BRAND_PRIMARY_COLOR,
       "panel-to": BRAND_PRIMARY_SHADES[7],
     }),

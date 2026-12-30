@@ -2,7 +2,9 @@
   "AccountText": "{app} szeretné használni a(z) <email>{email}</email> Bondery-fiókot.",
   "Approve": "Jóváhagyás",
   "ChromeExtensionClientName": "Bondery Chrome-bővítmény",
+  "ConnectedTitle": "{app} összekapcsolva",
   "ConnectTitle": "Engedélyezed {app} összekapcsolását?",
+  "DeniedTitle": "{app} nincs összekapcsolva",
   "Deny": "Elutasítás",
   "ErrorTitle": "Nem sikerült hitelesíteni",
   "FailedText": "Ez a kérés már nem érvényes. Térj vissza az alkalmazáshoz, és kapcsolódj újra.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Kapcsolatok és adataik keresése és olvasása.",
   "PermissionReadLabel": "Csak olvasás",
   "RequestedPermissions": "Kért jogosultságok",
+  "ReturningText": "Visszairányítunk ide: {app}…",
+  "ReturnText": "Most már visszatérhetsz ide: {app}.",
   "Scopes": {
     "api:access": "A Bondery API használata a nevedben",
     "email": "E-mail-címed megtekintése",

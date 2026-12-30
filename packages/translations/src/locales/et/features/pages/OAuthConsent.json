@@ -2,7 +2,9 @@
   "AccountText": "{app} soovib kasutada sinu Bondery kontot <email>{email}</email>.",
   "Approve": "Kiida heaks",
   "ChromeExtensionClientName": "Bondery Chrome'i laiendus",
+  "ConnectedTitle": "Rakendus {app} on ühendatud",
   "ConnectTitle": "Kas ühendada {app}?",
+  "DeniedTitle": "Rakendus {app} pole ühendatud",
   "Deny": "Keela",
   "ErrorTitle": "Autoriseerimine ebaõnnestus",
   "FailedText": "See päring ei kehti enam. Mine tagasi rakendusse ja ühenda uuesti.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Otsi ja loe oma kontakte ning nende andmeid.",
   "PermissionReadLabel": "Read only",
   "RequestedPermissions": "Taotletud õigused",
+  "ReturningText": "Viime sind tagasi rakendusse {app}…",
+  "ReturnText": "Nüüd saad rakendusse {app} tagasi minna.",
   "Scopes": {
     "api:access": "Kasuta Bondery API-t sinu nimel",
     "email": "Vaata sinu e-posti aadressi",

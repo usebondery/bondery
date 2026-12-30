@@ -1,7 +1,7 @@
 /**
  * tsc does not copy non-TypeScript files. Modules resolve these assets relative to the compiled
  * file (`new URL("../assets/...", import.meta.url)`), so they must sit in dist too:
- * the product marks (`AnthropicIcon`, `SignInArt`), the sign-in drawings (`SignInArt`) and the OG
+ * the product marks (`AnthropicIcon`, `ConnectAppLogo`), the sign-in drawings (`SignInArt`) and the OG
  * image fonts (`og/fonts.ts`).
  */
 import { cpSync } from "node:fs";

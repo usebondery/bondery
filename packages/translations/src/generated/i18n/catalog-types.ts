@@ -1451,8 +1451,6 @@ export type LoginPageCatalog = {
     unlink_linkedin: string;
   };
   ConfirmCheckYourEmailText: string;
-  ConfirmDescription: string;
-  ConfirmLogInAgain: string;
   ConfirmMismatch: string;
   ConfirmStillStale: string;
   ConfirmTitle: string;
@@ -2078,21 +2076,22 @@ export type OAuthConsentCatalog = {
   AccountText: string;
   Approve: string;
   ChromeExtensionClientName: string;
+  ConnectedTitle: string;
   ConnectTitle: string;
+  DeniedTitle: string;
   Deny: string;
-  Description: string;
   ErrorTitle: string;
   FailedText: string;
   FailedTitle: string;
-  InvalidRequest: string;
   LoopbackWarning: string;
-  MissingAuthorizationId: string;
   PermissionFullDescription: string;
   PermissionFullLabel: string;
   PermissionLabel: string;
   PermissionReadDescription: string;
   PermissionReadLabel: string;
   RequestedPermissions: string;
+  ReturningText: string;
+  ReturnText: string;
   Scopes: {
     "api:access": string;
     email: string;
@@ -2103,7 +2102,6 @@ export type OAuthConsentCatalog = {
     phone: string;
     profile: string;
   };
-  Title: string;
   UnexpectedError: string;
   UnknownClientName: string;
   WebappClientName: string;

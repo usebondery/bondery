@@ -1,12 +1,11 @@
 "use client";
 
-import type { SignInArtApp } from "@bondery/branding/react";
 import { detachPromise } from "@bondery/helpers/async";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { buildOAuthLoginHref } from "@/lib/auth/magic-link-urls";
-import { resolveOAuthClientApp } from "@/lib/auth/oauth-client-app";
+import { type ConnectApp, resolveOAuthClientApp } from "@/lib/auth/oauth-client-app";
 import {
   type OAuthClientDisplay,
   type OAuthFirstPartyClientIds,
@@ -22,9 +21,8 @@ import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 type OAuthConsentRequest = {
   accountEmail: string;
   /** Known app, for its logo. */
-  app: SignInArtApp | undefined;
+  app: ConnectApp | undefined;
   client: OAuthClientDisplay;
-  isChromeExtension: boolean;
   isLoopback: boolean;
   isMcp: boolean;
   oauthQuery: string;
@@ -32,7 +30,9 @@ type OAuthConsentRequest = {
 };
 
 type OAuthConsentRequestState =
-  { status: "failed" } | { status: "loading" } | { request: OAuthConsentRequest; status: "ready" };
+  | { status: "failed" }
+  | { app: ConnectApp | undefined; status: "loading" }
+  | { request: OAuthConsentRequest; status: "ready" };
 
 /**
  * Reads the authorization request from the URL and loads what the consent page shows.
@@ -42,7 +42,14 @@ function useOAuthConsentRequest(firstPartyIds: OAuthFirstPartyClientIds): OAuthC
   const t = useOAuthConsentTranslations();
   const searchParams = useSearchParams();
   const runtimeConfig = useWebappRuntimeConfig();
-  const [state, setState] = useState<OAuthConsentRequestState>({ status: "loading" });
+  const [state, setState] = useState<OAuthConsentRequestState>(() => ({
+    // The URL already says which app it is, so its logo does not have to wait for the request.
+    app: resolveOAuthClientApp(
+      searchParams.get("client_id") ?? "",
+      firstPartyIds.chromeExtensionClientId,
+    ),
+    status: "loading",
+  }));
   const isStartedRef = useRef<boolean>(false);
 
   const load = async () => {
@@ -84,9 +91,8 @@ function useOAuthConsentRequest(firstPartyIds: OAuthFirstPartyClientIds): OAuthC
       setState({
         request: {
           accountEmail: user.email,
-          app: resolveOAuthClientApp(request.clientId),
+          app: resolveOAuthClientApp(request.clientId, firstPartyIds.chromeExtensionClientId),
           client,
-          isChromeExtension: request.clientId === firstPartyIds.chromeExtensionClientId,
           isLoopback: redirectUriIsLoopback(request.redirectUri),
           isMcp: scopes.includes("mcp:read") || scopes.includes("mcp:write"),
           oauthQuery,

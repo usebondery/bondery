@@ -1,10 +1,9 @@
 "use client";
 
-import type { SignInArtApp } from "@bondery/branding/react";
 import { detachPromise } from "@bondery/helpers/async";
 import { useEffect, useState } from "react";
 import { useOAuthConsentTranslations } from "@/lib/i18n/generated/hooks";
-import { resolveOAuthClientApp } from "./oauth-client-app";
+import { type ConnectApp, resolveOAuthClientApp } from "./oauth-client-app";
 import {
   type OAuthFirstPartyClientIds,
   resolveFirstPartyOAuthClientName,
@@ -25,7 +24,7 @@ type UseOAuthConnectAppNameOptions = {
 
 type OAuthConnectApp = {
   /** Known app, for its logo. */
-  app: SignInArtApp | undefined;
+  app: ConnectApp | undefined;
   isPending: boolean;
   name: string | null;
 };
@@ -97,7 +96,7 @@ function useOAuthConnectAppName({
     webappName,
   ]);
 
-  const app = clientId ? resolveOAuthClientApp(clientId) : undefined;
+  const app = clientId ? resolveOAuthClientApp(clientId, chromeExtensionClientId) : undefined;
   if (!needsRequest) {
     return { app, isPending: false, name: firstPartyName };
   }

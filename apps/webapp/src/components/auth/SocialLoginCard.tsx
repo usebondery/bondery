@@ -1,6 +1,5 @@
 "use client";
 
-import type { SignInArtApp } from "@bondery/branding/react";
 import { detachPromise } from "@bondery/helpers/async";
 import { isEmailSignInEnabled } from "@bondery/helpers/auth/oauth-providers";
 import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
@@ -8,6 +7,7 @@ import { Stack } from "@mantine/core";
 import { useSearchParams } from "next/navigation";
 import { isOAuthAuthorizationServerError } from "@/lib/auth/authorization-server-error";
 import type { WebappAuthClient } from "@/lib/auth/client";
+import type { ConnectApp } from "@/lib/auth/oauth-client-app";
 import { useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { LoginBrandShell } from "./LoginBrandShell";
 import { LoginHeading } from "./LoginHeading";
@@ -26,7 +26,7 @@ type SocialLoginCardProps = {
   authClient: WebappAuthClient;
   busyAction: LoginBusyAction;
   /** The app that waits for this sign-in, if we know its logo. */
-  connectApp?: SignInArtApp;
+  connectApp?: ConnectApp;
   /** Name of the app that waits for this sign-in. */
   connectAppName?: string | null;
   continueUrl: string;
@@ -77,7 +77,7 @@ export function SocialLoginCard({
 
   if (loading) {
     return (
-      <LoginBrandShell art="connect" artApp={connectApp} loading websiteUrl={websiteUrl}>
+      <LoginBrandShell connect={{ app: connectApp, state: "idle" }} loading websiteUrl={websiteUrl}>
         {null}
       </LoginBrandShell>
     );
@@ -85,7 +85,7 @@ export function SocialLoginCard({
 
   if (isOAuthAuthorizationServerError(queryError)) {
     return (
-      <LoginBrandShell art="connect-failed" websiteUrl={websiteUrl}>
+      <LoginBrandShell connect={{ state: "failed" }} websiteUrl={websiteUrl}>
         <LoginHeading title={t("AuthorizationWindowInvalidTitle")}>
           {t("AuthorizationWindowInvalidBody")}
         </LoginHeading>
@@ -148,8 +148,7 @@ export function SocialLoginCard({
 
   return (
     <LoginBrandShell
-      art={connectAppName ? "connect" : undefined}
-      artApp={connectApp}
+      connect={connectAppName ? { app: connectApp, state: "idle" } : undefined}
       websiteUrl={websiteUrl}
     >
       <Stack gap="lg">

@@ -25,3 +25,7 @@ Rules for the pages where a person proves who they are: `/login`, `/oauth/login`
 7. **On a phone, a decision sits at the bottom.** Approve and Deny are pills at the bottom edge, as in a sheet (`ButtonStack isPhoneFooter`). Keep the buttons below the text when the step has a keyboard, or when the step before it had its buttons there, so that they do not jump.
 
 8. **An app logo comes from the host of the `client_id`** (`resolveOAuthClientApp`). An app chooses its own name and logo, so never pick a brand from those. An unknown app gets the star.
+
+9. **The connect pages show two tiles and a line** (`ConnectArt`): the app, Bondery, and what happens between them. Dots run while they connect. The line closes and the middle becomes a green check, or a red cross.
+
+10. **After Approve, the page always says that it worked.** When the browser goes back to the app, the result shows for 1.4 seconds first. When the app is outside the browser (`cursor://`), the page stays and tells the person to go back.

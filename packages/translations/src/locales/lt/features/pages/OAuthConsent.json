@@ -2,7 +2,9 @@
   "AccountText": "{app} nori naudoti Bondery paskyrą <email>{email}</email>.",
   "Approve": "Patvirtinti",
   "ChromeExtensionClientName": "Bondery Chrome plėtinys",
+  "ConnectedTitle": "Programėlė {app} prijungta",
   "ConnectTitle": "Prijungti {app}?",
+  "DeniedTitle": "Programėlė {app} neprijungta",
   "Deny": "Atmesti",
   "ErrorTitle": "Nepavyko autorizuoti",
   "FailedText": "Ši užklausa nebegalioja. Grįžk į programėlę ir prijunk iš naujo.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Ieškoti ir skaityti kontaktus bei jų duomenis.",
   "PermissionReadLabel": "Tik skaitymas",
   "RequestedPermissions": "Prašomos teisės",
+  "ReturningText": "Grąžiname tave į programėlę {app}…",
+  "ReturnText": "Dabar gali grįžti į programėlę {app}.",
   "Scopes": {
     "api:access": "Naudoti Bondery API tavo vardu",
     "email": "Matyti tavo el. pašto adresą",

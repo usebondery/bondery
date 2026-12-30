@@ -2,7 +2,9 @@
   "AccountText": "{app} vil bruke Bondery-kontoen <email>{email}</email>.",
   "Approve": "Godkjenn",
   "ChromeExtensionClientName": "Bondery Chrome-utvidelse",
+  "ConnectedTitle": "{app} er koblet til",
   "ConnectTitle": "Koble til {app}?",
+  "DeniedTitle": "{app} er ikke koblet til",
   "Deny": "Avslå",
   "ErrorTitle": "Kunne ikke godkjenne",
   "FailedText": "Denne forespørselen er ikke lenger gyldig. Gå tilbake til appen og koble til på nytt.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Søke i og lese kontakter og tilhørende data.",
   "PermissionReadLabel": "Kun lesing",
   "RequestedPermissions": "Forespurte tillatelser",
+  "ReturningText": "Vi sender deg tilbake til {app}…",
+  "ReturnText": "Du kan nå gå tilbake til {app}.",
   "Scopes": {
     "api:access": "Bruke Bondery API på dine vegne",
     "email": "Se e-postadressen din",

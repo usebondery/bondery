@@ -2,7 +2,9 @@
   "AccountText": "{app} haluaa käyttää Bondery-tiliä <email>{email}</email>.",
   "Approve": "Hyväksy",
   "ChromeExtensionClientName": "Bondery Chrome -laajennus",
+  "ConnectedTitle": "{app} on yhdistetty",
   "ConnectTitle": "Yhdistetäänkö {app}?",
+  "DeniedTitle": "{app} ei ole yhdistetty",
   "Deny": "Kiellä",
   "ErrorTitle": "Valtuuttamista ei voitu suorittaa",
   "FailedText": "Tämä pyyntö ei ole enää voimassa. Palaa sovellukseen ja yhdistä uudelleen.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Hakee ja lukee yhteystietojasi ja niiden tietoja.",
   "PermissionReadLabel": "Vain luku",
   "RequestedPermissions": "Pyydetyt käyttöoikeudet",
+  "ReturningText": "Palautamme sinut sovellukseen {app}…",
+  "ReturnText": "Voit nyt palata sovellukseen {app}.",
   "Scopes": {
     "api:access": "Käyttää Bondery API:a puolestasi",
     "email": "Näyttää sähköpostiosoitteesi",

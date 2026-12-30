@@ -1,0 +1,176 @@
+/* Everything scales with `--art-size` of the brand panel. One unit is 1px at the phone size. */
+.root {
+  --unit: calc(var(--art-size) / 124);
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--art-size);
+}
+
+.tile,
+.node,
+.result {
+  display: grid;
+  place-items: center;
+}
+
+.tile {
+  flex: none;
+  width: calc(76 * var(--unit));
+  height: calc(76 * var(--unit));
+  background: linear-gradient(rgb(255 255 255), rgb(250 240 255));
+  border-radius: 30%;
+  box-shadow: 0 calc(10 * var(--unit)) calc(24 * var(--unit)) rgb(60 10 90 / 28%);
+}
+
+.logo,
+.star {
+  width: 54%;
+  height: 54%;
+  object-fit: contain;
+}
+
+.star {
+  color: var(--mantine-color-branding-primary-6);
+  fill: currentColor;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(116 * var(--unit));
+}
+
+/* The gap in the middle leaves room around the node. */
+.dots,
+.line {
+  position: absolute;
+  inset-inline: calc(8 * var(--unit));
+  height: calc(4 * var(--unit));
+  mask-image: linear-gradient(
+    to right,
+    black calc(50% - 23 * var(--unit)),
+    transparent 0 calc(50% + 23 * var(--unit)),
+    black 0
+  );
+}
+
+.dots {
+  background:
+    radial-gradient(circle, white 0 calc(2 * var(--unit)), transparent calc(2.4 * var(--unit))) 0
+    50% / calc(10 * var(--unit)) 100% repeat-x;
+  opacity: 0.6;
+  transition: opacity 150ms;
+}
+
+.line {
+  background: white;
+  border-radius: calc(2 * var(--unit));
+  transform: scaleX(0);
+  transition: transform 300ms var(--ease);
+}
+
+.node {
+  position: relative;
+  width: calc(34 * var(--unit));
+  height: calc(34 * var(--unit));
+  color: var(--mantine-color-branding-primary-6);
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 calc(6 * var(--unit)) calc(14 * var(--unit)) rgb(60 10 90 / 30%);
+}
+
+.arrows {
+  width: 54%;
+  height: 54%;
+}
+
+.result {
+  position: absolute;
+  inset: 0;
+  background: var(--mantine-color-green-8);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 200ms 150ms,
+    transform 300ms 150ms var(--ease);
+}
+
+.mark {
+  width: 74%;
+  height: 74%;
+  fill: none;
+  stroke: white;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 300ms 400ms var(--ease);
+}
+
+.root[data-state="connecting"] .dots {
+  opacity: 1;
+  animation: flow 500ms linear infinite;
+}
+
+.root[data-state="connected"] .dots {
+  opacity: 0;
+}
+
+.root[data-state="connected"] .line {
+  transform: scaleX(1);
+}
+
+.root[data-state="connected"] .node {
+  transform: scale(1.12);
+  animation: pop 500ms 150ms var(--ease) backwards;
+}
+
+.root[data-state="connected"] .check {
+  stroke-dashoffset: 0;
+}
+
+.root:is([data-state="connected"], [data-state="failed"]) .result {
+  opacity: 1;
+  transform: none;
+}
+
+.root[data-state="failed"] .result {
+  background: var(--mantine-color-red-8);
+}
+
+.root[data-state="failed"] .dots {
+  opacity: 0.3;
+}
+
+@keyframes flow {
+  to {
+    background-position-x: calc(10 * var(--unit));
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

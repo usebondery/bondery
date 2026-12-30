@@ -2,7 +2,9 @@
   "AccountText": "{app} wants to use the Bondery account <email>{email}</email>.",
   "Approve": "Approve",
   "ChromeExtensionClientName": "Bondery Chrome Extension",
+  "ConnectedTitle": "{app} is connected",
   "ConnectTitle": "Connect {app}?",
+  "DeniedTitle": "{app} isn’t connected",
   "Deny": "Deny",
   "ErrorTitle": "Couldn't authorize",
   "FailedText": "This request is no longer valid. Go back to the app and connect again.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Search and read your contacts and their data.",
   "PermissionReadLabel": "Read only",
   "RequestedPermissions": "Requested permissions",
+  "ReturningText": "Taking you back to {app}…",
+  "ReturnText": "You can go back to {app} now.",
   "Scopes": {
     "api:access": "Use the Bondery API on your behalf",
     "email": "View your email address",

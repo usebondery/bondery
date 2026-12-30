@@ -1133,6 +1133,8 @@ export default interface Resources {
     "Approve": "Approve",
     "ChromeExtensionClientName": "Bondery Chrome Extension",
     "ConnectTitle": "Connect {app}?",
+    "ConnectedTitle": "{app} is connected",
+    "DeniedTitle": "{app} isn’t connected",
     "Deny": "Deny",
     "ErrorTitle": "Couldn't authorize",
     "FailedText": "This request is no longer valid. Go back to the app and connect again.",
@@ -1144,6 +1146,8 @@ export default interface Resources {
     "PermissionReadDescription": "Search and read your contacts and their data.",
     "PermissionReadLabel": "Read only",
     "RequestedPermissions": "Requested permissions",
+    "ReturnText": "You can go back to {app} now.",
+    "ReturningText": "Taking you back to {app}…",
     "Scopes": {
       "api:access": "Use the Bondery API on your behalf",
       "email": "View your email address",

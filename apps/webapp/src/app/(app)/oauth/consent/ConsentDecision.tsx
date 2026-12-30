@@ -3,8 +3,7 @@
 import { ButtonStack, StackButton } from "@bondery/mantine-next";
 import { IconCheck, IconX } from "@tabler/icons-react";
 import { useOAuthConsentTranslations } from "@/lib/i18n/generated/hooks";
-
-type ConsentDecisionValue = "approve" | "deny";
+import type { ConsentDecisionValue } from "./useConsentDecision";
 
 type ConsentDecisionProps = {
   onDecide: (decision: ConsentDecisionValue) => void;
@@ -40,4 +39,4 @@ function ConsentDecision({ onDecide, submitting }: ConsentDecisionProps) {
   );
 }
 
-export { ConsentDecision, type ConsentDecisionValue };
+export { ConsentDecision };

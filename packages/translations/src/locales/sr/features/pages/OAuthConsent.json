@@ -2,7 +2,9 @@
   "AccountText": "{app} želi da koristi Bondery račun <email>{email}</email>.",
   "Approve": "Odobriti",
   "ChromeExtensionClientName": "Bondery Chrome proširenje",
+  "ConnectedTitle": "Aplikacija {app} je povezana",
   "ConnectTitle": "Povezati {app}?",
+  "DeniedTitle": "Aplikacija {app} nije povezana",
   "Deny": "Odbiti",
   "ErrorTitle": "Није могуће ауторизовати",
   "FailedText": "Ovaj zahtev više nije važeći. Vrati se u aplikaciju i pokušaj ponovo.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Pretraživati i čitati kontakte i njihove podatke.",
   "PermissionReadLabel": "Samo čitanje",
   "RequestedPermissions": "Tražene dozvole",
+  "ReturningText": "Vraćamo te u aplikaciju {app}…",
+  "ReturnText": "Sada možeš da se vratiš u aplikaciju {app}.",
   "Scopes": {
     "api:access": "Koristiti Bondery API u tvoje ime",
     "email": "Vidjeti adresu e-pošte",

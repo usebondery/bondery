@@ -2,7 +2,9 @@
   "AccountText": "{app} хочет использовать аккаунт Bondery <email>{email}</email>.",
   "Approve": "Разрешить",
   "ChromeExtensionClientName": "Расширение Bondery для Chrome",
+  "ConnectedTitle": "Приложение {app} подключено",
   "ConnectTitle": "Подключить {app}?",
+  "DeniedTitle": "Приложение {app} не подключено",
   "Deny": "Отклонить",
   "ErrorTitle": "Не удалось пройти авторизацию",
   "FailedText": "Этот запрос больше не действителен. Вернитесь в приложение и подключитесь снова.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Искать и читать ваши контакты и их данные.",
   "PermissionReadLabel": "Только чтение",
   "RequestedPermissions": "Запрашиваемые разрешения",
+  "ReturningText": "Возвращаем вас в приложение {app}…",
+  "ReturnText": "Теперь можете вернуться в приложение {app}.",
   "Scopes": {
     "api:access": "Использовать API Bondery от вашего имени",
     "email": "Показывать ваш адрес эл. почты",

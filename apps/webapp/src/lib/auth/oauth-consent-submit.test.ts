@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import { grantedMcpScope, submitOAuthConsent } from "./oauth-consent-submit.js";
+import { grantedMcpScope, redirectLeavesPage, submitOAuthConsent } from "./oauth-consent-submit.js";
 
 const NO_REDIRECT_MESSAGE = /no redirect URL/u;
 const requested = ["openid", "profile", "email", "offline_access", "mcp:read", "mcp:write"];
@@ -19,6 +19,18 @@ describe("grantedMcpScope", () => {
 
   it("never adds a scope that the client did not request", () => {
     assert.equal(grantedMcpScope(["openid", "mcp:read"], "full"), "openid mcp:read");
+  });
+});
+
+describe("redirectLeavesPage", () => {
+  it("is true for a web address, also on this computer", () => {
+    assert.equal(redirectLeavesPage("https://claude.ai/api/mcp/auth_callback?code=a"), true);
+    assert.equal(redirectLeavesPage("http://127.0.0.1:3333/callback?code=a"), true);
+  });
+
+  it("is false for an address that opens an app beside the browser", () => {
+    assert.equal(redirectLeavesPage("cursor://anysphere.cursor-mcp/oauth?code=a"), false);
+    assert.equal(redirectLeavesPage("com.example.app:/callback?code=a"), false);
   });
 });
 

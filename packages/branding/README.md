@@ -63,13 +63,12 @@ Our own drawings for the brand panel of the login, connect and confirm pages. Th
 
 - The canvas is 96 × 96. Corners and line ends are round, and the tints come from `BRAND_PRIMARY_SHADES`.
 - A new drawing uses its own prefix for the `id` values, because several drawings can be on one page.
-- `connect-app.svg` is the `connect` drawing with an empty tile. `SignInArt` puts the logo of a known app on it.
 
 `pnpm run wireframe -- login` shows all of them.
 
 ## App logos on the connect page (`src/assets/brands`)
 
-`SignInArt` shows the logo of the app that asks for access. The webapp picks it by the host of the `client_id`, never by the name that an app gives itself. The artwork is unchanged.
+`ConnectAppLogo` shows the logo of the app that asks for access. The webapp picks it by the host of the `client_id`, never by the name that an app gives itself. The artwork is unchanged.
 
 - `cursor.svg`: from LobeHub icons (MIT). Cursor is a trademark of Anysphere, Inc.
 - `google-gemini.svg`, `visual-studio-code.svg`, `perplexity.svg` and `mistral.svg`: from dashboardicons.com (homarr-labs/dashboard-icons). Gemini is a trademark of Google LLC, Visual Studio Code of the Microsoft group of companies, Perplexity of Perplexity AI, Inc. and Mistral of Mistral AI.

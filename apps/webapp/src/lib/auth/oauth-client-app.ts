@@ -1,6 +1,9 @@
-import type { SignInArtApp } from "@bondery/branding/react";
+import type { ConnectAppName } from "@bondery/branding/react";
 
-const APP_BY_CLIENT_HOST: ReadonlyMap<string, SignInArtApp> = new Map([
+/** What the picture of the connect page shows for the client. */
+type ConnectApp = ConnectAppName | "browser-extension";
+
+const APP_BY_CLIENT_HOST: ReadonlyMap<string, ConnectAppName> = new Map([
   ["accountlinking.google.com", "gemini"],
   ["chatgpt.com", "chatgpt"],
   ["claude.ai", "claude"],
@@ -26,7 +29,13 @@ const WWW_PREFIX_RE = /^www\./u;
  * A client chooses its own name and logo, so those must never select a brand: any app could then
  * look like Claude on the page where a person gives it access.
  */
-export function resolveOAuthClientApp(clientId: string): SignInArtApp | undefined {
+function resolveOAuthClientApp(
+  clientId: string,
+  chromeExtensionClientId: string,
+): ConnectApp | undefined {
+  if (clientId !== "" && clientId === chromeExtensionClientId) {
+    return "browser-extension";
+  }
   if (!URL.canParse(clientId)) {
     return;
   }
@@ -35,3 +44,5 @@ export function resolveOAuthClientApp(clientId: string): SignInArtApp | undefine
     ? APP_BY_CLIENT_HOST.get(hostname.replace(WWW_PREFIX_RE, ""))
     : undefined;
 }
+
+export { type ConnectApp, resolveOAuthClientApp };

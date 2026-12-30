@@ -2,7 +2,9 @@
   "AccountText": "{app} vēlas izmantot Bondery kontu <email>{email}</email>.",
   "Approve": "Apstiprināt",
   "ChromeExtensionClientName": "Bondery Chrome paplašinājums",
+  "ConnectedTitle": "Lietotne {app} ir savienota",
   "ConnectTitle": "Savienot {app}?",
+  "DeniedTitle": "Lietotne {app} nav savienota",
   "Deny": "Noraidīt",
   "ErrorTitle": "Neizdevās autorizēties",
   "FailedText": "Šis pieprasījums vairs nav derīgs. Atgriezies lietotnē un savienojies vēlreiz.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Meklēt un lasīt tavus kontaktus un to datus.",
   "PermissionReadLabel": "Tikai lasīšana",
   "RequestedPermissions": "Pieprasītās atļaujas",
+  "ReturningText": "Atgriežam tevi lietotnē {app}…",
+  "ReturnText": "Tagad vari atgriezties lietotnē {app}.",
   "Scopes": {
     "api:access": "Izmantot Bondery API tavā vārdā",
     "email": "Skatīt tavu e-pasta adresi",

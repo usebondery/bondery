@@ -1,54 +1,33 @@
 "use client";
 
-import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate } from "@bondery/mantine-next";
 import { Alert, Box, Stack, Text } from "@mantine/core";
-import { notifications } from "@mantine/notifications";
 import { IconAlertTriangle } from "@tabler/icons-react";
 import { useState } from "react";
 import { BOLD_EMAIL_TAG } from "@/components/auth/boldEmailTag";
 import { LoginHeading } from "@/components/auth/LoginHeading";
 import type { McpAccessLevel } from "@/lib/auth/mcp-access";
-import { splitScopes, submitOAuthConsent } from "@/lib/auth/oauth-consent-submit";
+import { splitScopes } from "@/lib/auth/oauth-consent-submit";
 import { useOAuthConsentTranslations } from "@/lib/i18n/generated/hooks";
 import { TypedTrans } from "@/lib/i18n/TypedTrans";
-import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
-import { ConsentDecision, type ConsentDecisionValue } from "./ConsentDecision";
+import { ConsentDecision } from "./ConsentDecision";
 import { McpAccessChoice } from "./McpAccessChoice";
 import { RequestedScopes } from "./RequestedScopes";
+import type { ConsentDecisionValue } from "./useConsentDecision";
 import type { OAuthConsentRequest } from "./useOAuthConsentRequest";
 
+type ConsentFormProps = {
+  onDecide: (decision: ConsentDecisionValue, permission: McpAccessLevel) => void;
+  request: OAuthConsentRequest;
+  /** The answer that is on its way to the server. */
+  submitting: ConsentDecisionValue | null;
+};
+
 /** What the client asks for, and the answer of the person. */
-export function ConsentForm({ request }: { request: OAuthConsentRequest }) {
+export function ConsentForm({ onDecide, request, submitting }: ConsentFormProps) {
   const t = useOAuthConsentTranslations();
-  const { apiBaseUrl } = useWebappRuntimeConfig();
   const [permission, setPermission] = useState<McpAccessLevel>("read");
-  const [submitting, setSubmitting] = useState<ConsentDecisionValue | null>(null);
   const { hostname, name } = request.client;
   const scopes = splitScopes(request.scope);
-
-  const decide = async (decision: ConsentDecisionValue) => {
-    setSubmitting(decision);
-    try {
-      window.location.href = await submitOAuthConsent({
-        accept: decision === "approve",
-        apiBaseUrl,
-        isMcp: request.isMcp,
-        oauthQuery: request.oauthQuery,
-        permission,
-        requestedScope: request.scope,
-      });
-    } catch {
-      // After a success the buttons stay busy while the browser leaves the page.
-      setSubmitting(null);
-      notifications.show(
-        errorNotificationTemplate({
-          description: t("UnexpectedError"),
-          title: t("ErrorTitle"),
-        }),
-      );
-    }
-  };
 
   return (
     // The form fills the sheet, so the decision can sit at the bottom on a phone.
@@ -88,7 +67,7 @@ export function ConsentForm({ request }: { request: OAuthConsentRequest }) {
       )}
 
       <ConsentDecision
-        onDecide={(decision) => detachPromise(decide(decision))}
+        onDecide={(decision) => onDecide(decision, permission)}
         submitting={submitting}
       />
     </Stack>

@@ -2,7 +2,9 @@
   "AccountText": "{app} vil bruge Bondery-kontoen <email>{email}</email>.",
   "Approve": "Godkend",
   "ChromeExtensionClientName": "Bondery Chrome-udvidelse",
+  "ConnectedTitle": "{app} er forbundet",
   "ConnectTitle": "Forbind {app}?",
+  "DeniedTitle": "{app} er ikke forbundet",
   "Deny": "Neka",
   "ErrorTitle": "Kunne ikke godkende",
   "FailedText": "Denne anmodning er ikke længere gyldig. Gå tilbage til appen, og forbind igen.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Söka og læse dina kontakter og deras data.",
   "PermissionReadLabel": "Kun læsning",
   "RequestedPermissions": "Anmodede tilladelser",
+  "ReturningText": "Sender dig tilbage til {app}…",
+  "ReturnText": "Du kan nu gå tilbage til {app}.",
   "Scopes": {
     "api:access": "Bruge Bondery-API:et å dina veje",
     "email": "Visa din e-postadresse",

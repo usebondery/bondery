@@ -2,7 +2,9 @@
   "AccountText": "{app}, <email>{email}</email> Bondery hesabını kullanmak istiyor.",
   "Approve": "Onayla",
   "ChromeExtensionClientName": "Bondery Chrome uzantısı",
+  "ConnectedTitle": "{app} bağlandı",
   "ConnectTitle": "{app} bağlansın mı?",
+  "DeniedTitle": "{app} bağlanmadı",
   "Deny": "Reddet",
   "ErrorTitle": "Yetkilendirme yapılamadı",
   "FailedText": "Bu istek artık geçerli değil. Uygulamaya dönüp yeniden bağlan.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Kişileri ve verilerini arama ve okuma.",
   "PermissionReadLabel": "Yalnızca okuma",
   "RequestedPermissions": "İstenen izinler",
+  "ReturningText": "{app} uygulamasına geri dönülüyor…",
+  "ReturnText": "Artık {app} uygulamasına geri dönebilirsin.",
   "Scopes": {
     "api:access": "Senin adına Bondery API’sini kullanma",
     "email": "E-posta adresini görme",

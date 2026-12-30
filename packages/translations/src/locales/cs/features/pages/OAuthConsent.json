@@ -2,7 +2,9 @@
   "AccountText": "{app} chce používat váš účet Bondery <email>{email}</email>.",
   "Approve": "Schválit",
   "ChromeExtensionClientName": "Rozšíření Bondery pro Chrome",
+  "ConnectedTitle": "Aplikace {app} je propojena",
   "ConnectTitle": "Propojit {app}?",
+  "DeniedTitle": "Aplikace {app} není propojena",
   "Deny": "Zamítnout",
   "ErrorTitle": "Nepodařilo se ověřit",
   "FailedText": "Tento požadavek už není platný. Vraťte se do aplikace a propojte ji znovu.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Vyhledávání a čtení vašich kontaktů a jejich údajů.",
   "PermissionReadLabel": "Jen čtení",
   "RequestedPermissions": "Požadovaná oprávnění",
+  "ReturningText": "Vracíme vás do aplikace {app}…",
+  "ReturnText": "Do aplikace {app} se nyní můžete vrátit.",
   "Scopes": {
     "api:access": "Používat Bondery API vaším jménem",
     "email": "Zobrazit vaši e-mailovou adresu",

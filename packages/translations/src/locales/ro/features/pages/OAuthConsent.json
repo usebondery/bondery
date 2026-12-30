@@ -2,7 +2,9 @@
   "AccountText": "{app} vrea să folosească contul Bondery <email>{email}</email>.",
   "Approve": "Aproba",
   "ChromeExtensionClientName": "Extensia Chrome Bondery",
+  "ConnectedTitle": "Aplicația {app} este conectată",
   "ConnectTitle": "Conectezi {app}?",
+  "DeniedTitle": "Aplicația {app} nu este conectată",
   "Deny": "Refuza",
   "ErrorTitle": "Nu s-a putut autoriza",
   "FailedText": "Cererea nu mai este valabilă. Întoarce-te în aplicație și conectează-te din nou.",
@@ -14,6 +16,8 @@
   "PermissionReadDescription": "Caută și citește contactele tale și datele lor.",
   "PermissionReadLabel": "Doar citire",
   "RequestedPermissions": "Permisiuni cerute",
+  "ReturningText": "Te ducem înapoi în aplicația {app}…",
+  "ReturnText": "Acum poți reveni în aplicația {app}.",
   "Scopes": {
     "api:access": "Folosește API-ul Bondery în numele tău",
     "email": "Vezi adresa ta de e-mail",
