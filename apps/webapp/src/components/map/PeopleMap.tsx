@@ -21,6 +21,8 @@ export interface PeopleMapMarker {
   name: string;
   /** Person id for hover preview when `id` is not the person id (address pins). */
   personId?: string;
+  /** Set for a pin that stands for a place. It shows the emoji, not the photo of a person. */
+  place?: { address: string; emoji: string; label: string };
 }
 
 export interface PeopleMapFocus {

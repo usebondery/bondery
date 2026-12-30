@@ -1,13 +1,12 @@
 "use client";
 
-import { PersonAvatarTooltip } from "@bondery/mantine-next";
 import { Marker, type MarkerEvent, useMap } from "@vis.gl/react-maplibre";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import Supercluster, { type ClusterFeature, type PointFeature } from "supercluster";
 import { useMapCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
-import { firstNonEmpty } from "@/lib/shared/nonEmpty";
+import { MapPin } from "./MapPin";
 import {
   type ClusterPointProperties,
   collectAutoSpiderfySessions,
@@ -21,11 +20,10 @@ import {
   useClusterItems,
   useSpiderfySession,
 } from "./mapClusterSession";
-import { ClusterMapBubble, PersonMapAvatarMarker } from "./mapMarkerIcons";
+import { ClusterMapBubble } from "./mapMarkerIcons";
 import type { PeopleMapMarker } from "./PeopleMap";
 import { SpiderfiedPlaceMarkers } from "./SpiderfiedPlaceMarkers";
 
-const PATTERN = /\s+/u;
 const CLUSTER_RADIUS_PX = 50;
 
 function PersonPointMarker({
@@ -36,9 +34,6 @@ function PersonPointMarker({
   marker: PeopleMapMarker;
 }) {
   const router = useRouter();
-  const nameParts = marker.name.trim().split(PATTERN).filter(Boolean);
-  const firstName = firstNonEmpty(marker.firstName, nameParts[0]) ?? marker.name;
-  const lastName = marker.lastName ?? (nameParts.length > 1 ? nameParts.slice(1).join(" ") : null);
   const canNavigate = Boolean(marker.href) && !disableChipNavigation;
 
   return (
@@ -56,23 +51,7 @@ function PersonPointMarker({
       }
       style={{ cursor: canNavigate ? "pointer" : "default" }}
     >
-      <PersonAvatarTooltip
-        person={{
-          avatar: marker.avatarUrl ?? null,
-          firstName,
-          headline: marker.headline ?? null,
-          id: marker.personId ?? marker.id,
-          lastName,
-          location: marker.location ?? null,
-        }}
-      >
-        <PersonMapAvatarMarker
-          avatarUrl={marker.avatarUrl}
-          firstName={firstName}
-          lastName={lastName}
-          name={marker.name}
-        />
-      </PersonAvatarTooltip>
+      <MapPin marker={marker} />
     </Marker>
   );
 }

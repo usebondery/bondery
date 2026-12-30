@@ -5,6 +5,7 @@ import { getAvatarColorFromName } from "@/lib/contacts/avatarColor";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 
 const PERSON_MARKER_SIZE = 34;
+const EMOJI_FONT_SIZE = 16;
 const SELF_MARKER_SIZE = 34;
 const PLACE_ANCHOR_SIZE = 12;
 
@@ -69,6 +70,39 @@ export function PersonMapAvatarMarker({
         src={nonEmpty(avatarUrl)}
         style={avatarRingStyle}
       />
+    </div>
+  );
+}
+
+/** Same ring as a person, with an emoji. White in both themes, because the map tiles are light. */
+export function EmojiMapMarker({
+  emoji,
+  ref,
+  style,
+  ...rest
+}: { emoji: string; ref?: Ref<HTMLDivElement> } & HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      {...rest}
+      data-place-map-marker=""
+      ref={ref}
+      role="img"
+      style={{
+        ...avatarRingStyle,
+        alignItems: "center",
+        borderRadius: "50%",
+        cursor: "inherit",
+        display: "flex",
+        fontSize: EMOJI_FONT_SIZE,
+        height: PERSON_MARKER_SIZE,
+        justifyContent: "center",
+        lineHeight: 1,
+        pointerEvents: "auto",
+        width: PERSON_MARKER_SIZE,
+        ...style,
+      }}
+    >
+      {emoji}
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { formatContactName } from "@bondery/helpers/contact";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
 import {
   CONTACT_LIMITS,
@@ -26,6 +25,7 @@ import { AddressRow } from "./AddressRow";
 import { openAddressModal } from "./openAddressModal";
 import classes from "./PersonFacts.module.css";
 import { PersonFactsSection } from "./PersonFactsSection";
+import { useAddressTypeOptions } from "./useAddressTypeOptions";
 
 const TYPE_ORDER: ContactAddressType[] = ["home", "work", "other"];
 const STREET_ZOOM = 14;
@@ -37,18 +37,23 @@ interface ContactAddressSectionProps {
   onSave: (payload: ContactAddressSavePayload) => Promise<boolean>;
 }
 
-function toMarkers(addresses: EditableAddress[], contact: Contact): PeopleMapMarker[] {
+function toMarkers(
+  addresses: EditableAddress[],
+  typeOptions: ReturnType<typeof useAddressTypeOptions>,
+): PeopleMapMarker[] {
   return addresses
     .filter((entry) => hasValidCoordinates(entry.latitude, entry.longitude))
-    .map((entry) => ({
-      avatarUrl: contact.avatar,
-      firstName: contact.firstName,
-      id: entry.id,
-      lastName: contact.lastName,
-      latitude: Number(entry.latitude),
-      longitude: Number(entry.longitude),
-      name: `${formatContactName(contact)} · ${entry.value}`,
-    }));
+    .map((entry) => {
+      const type = typeOptions.find((option) => option.value === entry.type);
+      const label = type?.label ?? entry.value;
+      return {
+        id: entry.id,
+        latitude: Number(entry.latitude),
+        longitude: Number(entry.longitude),
+        name: `${label}: ${entry.value}`,
+        place: { address: entry.value, emoji: type?.icon ?? "📍", label },
+      };
+    });
 }
 
 /** The place that the app offers as the location of the person after a save. */
@@ -69,7 +74,7 @@ export function ContactAddressSection({
   const t = useContactAddressTranslations();
   const [mapFocus, setMapFocus] = useState<PeopleMapFocus | null>(null);
   const addresses = toEditableAddresses(contact);
-  const markers = toMarkers(addresses, contact);
+  const markers = toMarkers(addresses, useAddressTypeOptions());
   const [firstMarker] = markers;
 
   const saveAddresses = async (
