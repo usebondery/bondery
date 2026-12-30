@@ -505,6 +505,8 @@ export type ContactImportantDatesCatalog = {
   NotifyDaysBefore: string;
   NotifyMe: string;
   NotifyNone: string;
+  ReminderBefore_one: string;
+  ReminderBefore_other: string;
   ReminderOffHint: string;
   ReminderOnHint: string;
   Title: string;
@@ -523,8 +525,6 @@ export type ContactImportantDatesCatalog = {
   UniqueTypeError: string;
   UpdateError: string;
   YearUnknown: string;
-  ReminderBefore_one: string;
-  ReminderBefore_other: string;
 };
 
 export type ContactInfoCatalog = {
@@ -2254,6 +2254,7 @@ export type PeopleSearchSpotlightCatalog = {
 };
 
 export type PersonRelationshipsCatalog = {
+  ActionsLabel: string;
   AddAction: string;
   AddHint: string;
   AddRelationshipAction: string;
@@ -2272,7 +2273,6 @@ export type PersonRelationshipsCatalog = {
   RelatedPersonLabel: string;
   RelatedPersonPlaceholder: string;
   RelationshipTypeLabel: string;
-  ActionsLabel: string;
   RelationshipTypePlaceholder: string;
   RemoveAction: string;
   SearchingLabel: string;

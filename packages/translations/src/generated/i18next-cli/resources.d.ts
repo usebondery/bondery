@@ -2535,10 +2535,10 @@ export default interface Resources {
     "TaskListDescription": "Checklist with checkboxes",
     "TaskListLabel": "To-do List",
     "UnderlineDescription": "Underlined text",
-    "ActionsLabel": "{name}: more actions",
     "UnderlineLabel": "Underline"
   },
   "features/sections/PersonRelationships": {
+    "ActionsLabel": "{name}: more actions",
     "AddAction": "Add",
     "AddHint": "To add relationship fillout all fields",
     "AddRelationshipAction": "Add relationship",
