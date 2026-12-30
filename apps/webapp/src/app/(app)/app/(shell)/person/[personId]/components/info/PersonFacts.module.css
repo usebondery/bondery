@@ -160,6 +160,19 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
 
+/*
+  The map can be taller than the rows, so the last row closes with a line too. When the rows fill the
+  card, the line falls outside this box, and only the border of the card shows.
+*/
+.addresses[data-has-map] > :first-child {
+  overflow: hidden;
+}
+
+.addresses[data-has-map] .row:last-child {
+  margin-block-end: -1px;
+  border-block-end: 1px solid var(--mantine-color-default-border);
+}
+
 .map {
   position: relative;
   min-block-size: 16.5rem;

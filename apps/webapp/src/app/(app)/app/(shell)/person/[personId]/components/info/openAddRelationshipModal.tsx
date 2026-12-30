@@ -7,7 +7,7 @@ import {
   PersonChip,
 } from "@bondery/mantine-next";
 import type { ContactPreview, RelationshipType } from "@bondery/schemas";
-import { Group, Stack, Text } from "@mantine/core";
+import { Stack, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconUsers } from "@tabler/icons-react";
 import { type FormEvent, useState } from "react";
@@ -55,7 +55,6 @@ function AddRelationshipForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { closeModal } = useModalDismiss(modalId, isSubmitting);
   const people = selectablePeople.filter((person) => person.id !== currentPerson.id);
-  const typeLabel = typeOptions.find((option) => option.value === type)?.label;
 
   const handleSearch: PeoplePickerOnSearch<ContactPreview> = async (query, paging) => {
     const page = await onSearch(query, paging);
@@ -116,22 +115,6 @@ function AddRelationshipForm({
           searchPlaceholder={tCommon("actions.search")}
           value={type ?? ""}
         />
-        {/* The same sentence as on the card, so the direction is clear before the save. */}
-        {typeLabel && relatedPerson ? (
-          <Group gap="xs">
-            <PersonChip disabled person={currentPerson} />
-            <Text c="dimmed" size="sm">
-              {t("IsLabel")}
-            </Text>
-            <Text fw={500} size="sm">
-              {typeLabel}
-            </Text>
-            <Text c="dimmed" size="sm">
-              {t("OfLabel")}
-            </Text>
-            <PersonChip disabled person={relatedPerson} />
-          </Group>
-        ) : null}
         <ModalFooter
           actionDisabled={!(type && relatedPerson) || isSubmitting}
           actionLabel={tCommon("actions.save")}

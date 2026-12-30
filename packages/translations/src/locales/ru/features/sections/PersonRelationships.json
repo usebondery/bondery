@@ -1,4 +1,5 @@
 {
+  "ActionsLabel": "{name}: другие действия",
   "AddAction": "Добавить",
   "AddHint": "Чтобы добавить связь, заполните все поля",
   "AddRelationshipAction": "Добавить связь",

@@ -1,4 +1,5 @@
 {
+  "ActionsLabel": "{name}: lisää toimintoja",
   "AddAction": "Lisää",
   "AddHint": "Lisätäksesi suhteen täytä kaikki kentät",
   "AddRelationshipAction": "Lisää suhde",

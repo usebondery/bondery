@@ -1,4 +1,5 @@
 {
+  "ActionsLabel": "{name}: rohkem toiminguid",
   "AddAction": "Lisa",
   "AddHint": "Suhte lisamiseks täida kõik väljad",
   "AddRelationshipAction": "Lisa suhe",

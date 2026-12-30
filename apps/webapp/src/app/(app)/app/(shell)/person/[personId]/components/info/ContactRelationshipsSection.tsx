@@ -4,9 +4,9 @@
 import { filterBySearchQuery } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
 import {
-  ActionIconButton,
   type PeoplePickerOnSearch,
   PersonChip,
+  RowActionsMenu,
   SearchableComboboxPicker,
   SearchableComboboxPickerOption,
 } from "@bondery/mantine-next";
@@ -16,7 +16,7 @@ import type {
   RelationshipType,
 } from "@bondery/schemas";
 import { Card, Group, Stack, Text } from "@mantine/core";
-import { IconTrash } from "@tabler/icons-react";
+import { IconTrash, IconUsers } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import {
@@ -74,6 +74,7 @@ function getPerspectiveType(
 type RelationshipOption = { icon?: ReactNode; label: string; value: string };
 
 type RelationshipCardRowBaseProps = {
+  actionsLabel: string;
   contactsHasMore?: boolean;
   currentPerson: ContactPreview;
   initialRelatedPerson?: ContactPreview;
@@ -85,16 +86,15 @@ type RelationshipCardRowBaseProps = {
   loadMoreRetryLabel: string;
   noPeopleFound: string;
   ofLabel: string;
-  onDelete?: () => void;
+  onDelete: () => void;
   onUpdate?: (relationshipType: RelationshipType, relatedPersonId: string) => Promise<void>;
   relatedPersonPlaceholder: string;
   relationshipTypeOptions: RelationshipOption[];
   relationshipTypePlaceholder: string;
-  removeActionLabel?: string;
+  removeActionLabel: string;
   searchingLabel: string;
   searchPlaceholder: string;
   selectablePeople: ContactPreview[];
-  showRightAction?: boolean;
 };
 
 type RelationshipCardRowProps = RelationshipCardRowBaseProps &
@@ -110,6 +110,7 @@ type RelationshipCardRowProps = RelationshipCardRowBaseProps &
   );
 
 function RelationshipCardRow({
+  actionsLabel,
   contactsHasMore = false,
   currentPerson,
   selectablePeople,
@@ -127,8 +128,7 @@ function RelationshipCardRow({
   ofLabel,
   initialRelationshipType,
   initialRelatedPerson,
-  showRightAction = false,
-  removeActionLabel = "Remove",
+  removeActionLabel,
   onUpdate,
   onDelete,
   onSearch,
@@ -235,74 +235,81 @@ function RelationshipCardRow({
     );
 
   return (
-    <Card p="md" radius="md" shadow="none" withBorder>
-      <Group align="center" gap="sm" wrap="wrap">
-        <PersonChip disabled person={currentPerson} />
+    <Card padding="md" pe={{ base: 0, sm: "xs" }} radius="md" shadow="none" withBorder>
+      <Group align="center" gap="sm" wrap="nowrap">
+        <Group align="center" flex={1} gap="sm" miw={0} wrap="wrap">
+          <PersonChip disabled person={currentPerson} />
 
-        <Text c="dimmed" size="sm">
-          {isLabel}
-        </Text>
+          <Text c="dimmed" size="sm">
+            {isLabel}
+          </Text>
 
-        <SearchableComboboxPicker
-          ariaLabel={relationshipTypePlaceholder}
-          disabled={isSubmitting}
-          dropdownWidth={220}
-          onChange={(next) => {
-            const nextType = next as RelationshipType;
-            setRelationshipType(nextType);
-
-            if (onUpdate && relatedPersonId) {
-              detachPromise(onUpdate(nextType, relatedPersonId));
-            }
-          }}
-          renderOptions={({ query, selectedValue }) =>
-            filterBySearchQuery(relationshipTypeOptions, query, (option) => [option.label]).map(
-              (option) => (
-                <SearchableComboboxPickerOption
-                  icon={option.icon}
-                  isSelected={option.value === selectedValue}
-                  key={option.value}
-                  main={option.label}
-                  value={option.value}
-                />
-              ),
-            )
-          }
-          searchPlaceholder={tCommon("actions.search")}
-          size="sm"
-          targetFallback={
-            <Text c="dimmed" size="sm">
-              {relationshipTypePlaceholder}
-            </Text>
-          }
-          targetItem={
-            relationshipType
-              ? {
-                  icon: selectedTypeOption?.icon,
-                  main: selectedTypeOption?.label ?? relationshipType,
-                }
-              : undefined
-          }
-          value={relationshipType ?? ""}
-        />
-
-        <Text c="dimmed" size="sm">
-          {ofLabel}
-        </Text>
-
-        {relatedPersonChip}
-
-        {showRightAction ? (
-          <ActionIconButton
-            aria-label={removeActionLabel}
-            color="red"
+          <SearchableComboboxPicker
+            ariaLabel={relationshipTypePlaceholder}
             disabled={isSubmitting}
-            icon={<IconTrash />}
-            ml="auto"
-            onClick={onDelete}
-            variant="subtle"
+            dropdownWidth={220}
+            onChange={(next) => {
+              const nextType = next as RelationshipType;
+              setRelationshipType(nextType);
+
+              if (onUpdate && relatedPersonId) {
+                detachPromise(onUpdate(nextType, relatedPersonId));
+              }
+            }}
+            renderOptions={({ query, selectedValue }) =>
+              filterBySearchQuery(relationshipTypeOptions, query, (option) => [option.label]).map(
+                (option) => (
+                  <SearchableComboboxPickerOption
+                    icon={option.icon}
+                    isSelected={option.value === selectedValue}
+                    key={option.value}
+                    main={option.label}
+                    value={option.value}
+                  />
+                ),
+              )
+            }
+            searchPlaceholder={tCommon("actions.search")}
+            size="sm"
+            targetFallback={
+              <Text c="dimmed" size="sm">
+                {relationshipTypePlaceholder}
+              </Text>
+            }
+            targetItem={
+              relationshipType
+                ? {
+                    icon: selectedTypeOption?.icon,
+                    main: selectedTypeOption?.label ?? relationshipType,
+                  }
+                : undefined
+            }
+            value={relationshipType ?? ""}
           />
-        ) : null}
+
+          <Text c="dimmed" size="sm">
+            {ofLabel}
+          </Text>
+
+          {relatedPersonChip}
+        </Group>
+        <RowActionsMenu
+          actionGroups={[
+            [
+              {
+                color: "red",
+                disabled: isSubmitting,
+                icon: <IconTrash size={16} />,
+                key: "remove",
+                label: removeActionLabel,
+                onClick: onDelete,
+              },
+            ],
+          ]}
+          label={actionsLabel}
+          sheetIcon={selectedTypeOption?.icon ?? <IconUsers size={24} />}
+          title={selectedTypeOption?.label ?? relationshipTypePlaceholder}
+        />
       </Group>
     </Card>
   );
@@ -365,6 +372,9 @@ export function ContactRelationshipsSection({
 
             return (
               <RelationshipCardRow
+                actionsLabel={t("ActionsLabel", {
+                  name: `${relatedPerson.firstName} ${relatedPerson.lastName ?? ""}`.trim(),
+                })}
                 contactsHasMore={contactsHasMore}
                 currentPerson={currentPerson}
                 initialRelatedPerson={relatedPerson}
@@ -390,7 +400,6 @@ export function ContactRelationshipsSection({
                 searchingLabel={t("SearchingLabel")}
                 searchPlaceholder={t("SearchPlaceholder")}
                 selectablePeople={selectablePeople}
-                showRightAction
               />
             );
           })}

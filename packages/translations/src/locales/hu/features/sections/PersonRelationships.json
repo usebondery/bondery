@@ -1,4 +1,5 @@
 {
+  "ActionsLabel": "{name}: további műveletek",
   "AddAction": "Hozzáadás",
   "AddHint": "Kapcsolat hozzáadásához tölts ki minden mezőt",
   "AddRelationshipAction": "Kapcsolat hozzáadása",

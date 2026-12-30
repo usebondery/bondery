@@ -2254,6 +2254,7 @@ export type PersonRelationshipsCatalog = {
   RelatedPersonLabel: string;
   RelatedPersonPlaceholder: string;
   RelationshipTypeLabel: string;
+  ActionsLabel: string;
   RelationshipTypePlaceholder: string;
   RemoveAction: string;
   SearchingLabel: string;

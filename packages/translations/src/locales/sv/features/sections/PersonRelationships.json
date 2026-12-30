@@ -1,4 +1,5 @@
 {
+  "ActionsLabel": "{name}: fler åtgärder",
   "AddAction": "Lägg till",
   "AddHint": "Fyll i alla fält för att lägga till en relation",
   "AddRelationshipAction": "Lägg till relation",
