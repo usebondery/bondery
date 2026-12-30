@@ -72,6 +72,10 @@
       "path": "platform/email/EmailChrome.json",
       "platforms": ["email"]
     },
+    "EmptyPage": {
+      "path": "platform/web/EmptyPage.json",
+      "platforms": ["web"]
+    },
     "EnrichFromLinkedIn": {
       "path": "features/sections/EnrichFromLinkedIn.json",
       "platforms": ["web", "mobile"]
@@ -389,6 +393,7 @@
       "glossary",
       "AppNavigation",
       "CommandPalette",
+      "EmptyPage",
       "MissingPage",
       "PageHeader",
       "ChatPage"

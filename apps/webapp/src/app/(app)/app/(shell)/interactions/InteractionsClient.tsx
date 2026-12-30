@@ -24,11 +24,16 @@ import { FilterMenu } from "@/components/filters/FilterMenu";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { InteractionsList } from "@/components/interactions/InteractionsList";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
 import { useProvideCommandContext, useRunCommand } from "@/lib/commands";
-import { useCommonTranslations, useInteractionsPageTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useCommonTranslations,
+  useEmptyPageTranslations,
+  useInteractionsPageTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { calendarParamFromPicker } from "@/lib/interactions/interactionListRange";
 import { routeWithQuery } from "@/lib/navigation/route/query";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
@@ -81,6 +86,7 @@ function InteractionsSearchInput({
 export function InteractionsClient() {
   const run = useRunCommand();
   const t = useInteractionsPageTranslations();
+  const tEmpty = useEmptyPageTranslations();
   const tCommon = useCommonTranslations();
   const router = useRouter();
   const pathname = usePathname();
@@ -291,9 +297,9 @@ export function InteractionsClient() {
       params.delete("end_date");
     });
   };
-  const filteredEmpty =
-    activities.length === 0 &&
-    Boolean(listFilter.search || listFilter.start_date || listFilter.end_date);
+  const hasFilter = Boolean(listFilter.search || listFilter.start_date || listFilter.end_date);
+  const filteredEmpty = activities.length === 0 && hasFilter;
+  const isEmpty = interactionsData !== undefined && activities.length === 0 && !hasFilter;
 
   const resolveValue = () => {
     if (!interactionsData) {
@@ -370,63 +376,76 @@ export function InteractionsClient() {
           title={t("PageTitle")}
         />
 
-        <Stack className="mx-auto w-full max-w-2xl" gap="md">
-          <Group className="phoneToolbar" gap="sm" wrap="nowrap">
-            <InteractionsSearchInput
-              initialValue={urlSearch}
-              loading={isSearchPending || (isFetching && !isFetchingNextPage)}
-              onChange={commitSearch}
-              placeholder={t("SearchPlaceholder")}
-            />
-            <FilterMenu
-              isActive={dateFilterActive}
-              label={t("DateFilter")}
-              onReset={resetDateFilter}
-              resetLabel={t("ResetFilters")}
-            >
-              {({ withinPortal }) => (
-                <>
-                  <Flex direction={{ base: "column", sm: "row" }} gap={{ base: "md", sm: "sm" }}>
-                    <DatePickerWithPresets
-                      clearable
-                      label={t("StartDateLabel")}
-                      maxDate={endDate ?? undefined}
-                      onChange={(value) => {
-                        const next = calendarParamFromPicker(value) ?? null;
-                        setStartDate(next);
-                        writeDate("start_date", next ?? undefined);
-                      }}
-                      placeholder={t("PickDate")}
-                      popoverProps={{ withinPortal }}
-                      value={startDate}
-                      w={{ base: "100%", sm: 180 }}
-                    />
-                    <DatePickerWithPresets
-                      clearable
-                      label={t("EndDateLabel")}
-                      minDate={startDate ?? undefined}
-                      onChange={(value) => {
-                        const next = calendarParamFromPicker(value) ?? null;
-                        setEndDate(next);
-                        writeDate("end_date", next ?? undefined);
-                      }}
-                      placeholder={t("PickDate")}
-                      popoverProps={{ withinPortal }}
-                      value={endDate}
-                      w={{ base: "100%", sm: 180 }}
-                    />
-                  </Flex>
-                  {parsed.invalidRange ? (
-                    <Text c="red" size="sm">
-                      {t("InvalidDateRange")}
-                    </Text>
-                  ) : null}
-                </>
-              )}
-            </FilterMenu>
-          </Group>
-          {resolveValue()}
-        </Stack>
+        {isEmpty ? (
+          <EmptyState
+            action={{
+              icon: IconCalendarPlus,
+              label: t("AddActivity"),
+              onClick: () => run("log-interaction"),
+            }}
+            art="interactions"
+            text={tEmpty("InteractionsText")}
+            title={tEmpty("InteractionsTitle")}
+          />
+        ) : (
+          <Stack className="mx-auto w-full max-w-2xl" gap="md">
+            <Group className="phoneToolbar" gap="sm" wrap="nowrap">
+              <InteractionsSearchInput
+                initialValue={urlSearch}
+                loading={isSearchPending || (isFetching && !isFetchingNextPage)}
+                onChange={commitSearch}
+                placeholder={t("SearchPlaceholder")}
+              />
+              <FilterMenu
+                isActive={dateFilterActive}
+                label={t("DateFilter")}
+                onReset={resetDateFilter}
+                resetLabel={t("ResetFilters")}
+              >
+                {({ withinPortal }) => (
+                  <>
+                    <Flex direction={{ base: "column", sm: "row" }} gap={{ base: "md", sm: "sm" }}>
+                      <DatePickerWithPresets
+                        clearable
+                        label={t("StartDateLabel")}
+                        maxDate={endDate ?? undefined}
+                        onChange={(value) => {
+                          const next = calendarParamFromPicker(value) ?? null;
+                          setStartDate(next);
+                          writeDate("start_date", next ?? undefined);
+                        }}
+                        placeholder={t("PickDate")}
+                        popoverProps={{ withinPortal }}
+                        value={startDate}
+                        w={{ base: "100%", sm: 180 }}
+                      />
+                      <DatePickerWithPresets
+                        clearable
+                        label={t("EndDateLabel")}
+                        minDate={startDate ?? undefined}
+                        onChange={(value) => {
+                          const next = calendarParamFromPicker(value) ?? null;
+                          setEndDate(next);
+                          writeDate("end_date", next ?? undefined);
+                        }}
+                        placeholder={t("PickDate")}
+                        popoverProps={{ withinPortal }}
+                        value={endDate}
+                        w={{ base: "100%", sm: 180 }}
+                      />
+                    </Flex>
+                    {parsed.invalidRange ? (
+                      <Text c="red" size="sm">
+                        {t("InvalidDateRange")}
+                      </Text>
+                    ) : null}
+                  </>
+                )}
+              </FilterMenu>
+            </Group>
+            {resolveValue()}
+          </Stack>
+        )}
       </Stack>
     </PageWrapper>
   );

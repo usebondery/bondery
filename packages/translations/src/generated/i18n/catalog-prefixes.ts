@@ -32,6 +32,8 @@ export type ContactsTablePrefix = never;
 
 export type EmailChromePrefix = never;
 
+export type EmptyPagePrefix = never;
+
 export type EnrichFromLinkedInPrefix = never;
 
 export type EnrichRecommendationCardPrefix = never;
@@ -181,6 +183,7 @@ export interface NamespacePrefixes {
   "ContactPreferenceSection": ContactPreferenceSectionPrefix;
   "ContactsTable": ContactsTablePrefix;
   "EmailChrome": EmailChromePrefix;
+  "EmptyPage": EmptyPagePrefix;
   "EnrichFromLinkedIn": EnrichFromLinkedInPrefix;
   "EnrichRecommendationCard": EnrichRecommendationCardPrefix;
   "ExtensionPopup": ExtensionPopupPrefix;

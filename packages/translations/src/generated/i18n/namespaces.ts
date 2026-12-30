@@ -17,6 +17,7 @@ export const namespacesByPlatform = {
     "ContactPhotoUpload",
     "ContactPreferenceSection",
     "ContactsTable",
+    "EmptyPage",
     "EnrichFromLinkedIn",
     "EnrichRecommendationCard",
     "ExtensionVersionCheck",

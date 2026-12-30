@@ -651,6 +651,22 @@ export type EmailChromeCatalog = {
   support: string;
 };
 
+export type EmptyPageCatalog = {
+  DuplicatesText: string;
+  DuplicatesTitle: string;
+  GroupsText: string;
+  GroupsTitle: string;
+  HiddenAction: string;
+  HiddenText: string;
+  HiddenTitle: string;
+  InteractionsText: string;
+  InteractionsTitle: string;
+  MembersText: string;
+  MembersTitle: string;
+  PeopleText: string;
+  PeopleTitle: string;
+};
+
 export type EnrichFromLinkedInCatalog = {
   AllDoneDescriptionMultiple: string;
   AllDoneDescriptionSingle: string;
@@ -811,11 +827,9 @@ export type FixContactsPageCatalog = {
   CouldNotDecline: string;
   CouldNotRefresh: string;
   CouldNotRestore: string;
-  DeclinedEmpty: string;
   DeclineError: string;
   DeclineMerge: string;
   Description: string;
-  Empty: string;
   HiddenRecommendations: string;
   NewSuggestionsFound: string;
   NoNewSuggestionsFound: string;
@@ -1032,7 +1046,6 @@ export type GroupsPageCatalog = {
   EmojiLabel: string;
   EmojiSearchPlaceholder: string;
   EmojiSelectPlaceholder: string;
-  Empty: string;
   FallbackTitle: string;
   HeaderDescription: string;
   SortMenu: {
@@ -3881,6 +3894,7 @@ export interface Catalog {
   "EnrichRecommendationCard": EnrichRecommendationCardCatalog;
   "ExtensionPopup": ExtensionPopupCatalog;
   "ExtensionSocialButtons": ExtensionSocialButtonsCatalog;
+  "EmptyPage": EmptyPageCatalog;
   "ExtensionVersionCheck": ExtensionVersionCheckCatalog;
   "FeedbackEmail": FeedbackEmailCatalog;
   "FeedbackPage": FeedbackPageCatalog;

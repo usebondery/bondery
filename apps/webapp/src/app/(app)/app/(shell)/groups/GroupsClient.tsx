@@ -12,10 +12,15 @@ import { notifications } from "@mantine/notifications";
 import { IconPlus, IconTrash, IconUsersGroup, IconUsersPlus } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { captureEvent } from "@/lib/analytics/client";
-import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useCommonTranslations,
+  useEmptyPageTranslations,
+  useGroupsPageTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { optimisticGroupDocumentTitle } from "@/lib/metadata/optimisticTitles";
 import { useNavigateWithTitle } from "@/lib/metadata/useNavigateWithTitle";
 import { routeGroup } from "@/lib/navigation/route/group";
@@ -38,6 +43,7 @@ const LIST_PARAMS = { previewLimit: 3 };
 
 export function GroupsClient() {
   const t = useGroupsPageTranslations();
+  const tEmpty = useEmptyPageTranslations();
   const tCommon = useCommonTranslations();
   const router = useRouter();
   const { navigateWithTitle } = useNavigateWithTitle();
@@ -214,45 +220,52 @@ export function GroupsClient() {
           title={t("Title")}
         />
 
-        <Stack>
-          <Group justify="space-between">
-            <Group gap="md">
-              <Text c="dimmed" size="sm">
-                {totalCount} {totalCount === 1 ? "group" : "groups"}
-              </Text>
+        {sortedGroups.length === 0 ? (
+          <EmptyState
+            action={{
+              icon: IconUsersPlus,
+              label: t("CreateNewGroup"),
+              onClick: () => openAddGroupModal(),
+            }}
+            art="groups"
+            text={tEmpty("GroupsText")}
+            title={tEmpty("GroupsTitle")}
+          />
+        ) : (
+          <Stack>
+            <Group justify="space-between">
+              <Group gap="md">
+                <Text c="dimmed" size="sm">
+                  {totalCount} {totalCount === 1 ? "group" : "groups"}
+                </Text>
+              </Group>
+              <SortMenu setSortBy={handleSortChange} sortBy={sortBy} />
             </Group>
-            <SortMenu setSortBy={handleSortChange} sortBy={sortBy} />
-          </Group>
 
-          {sortedGroups.length === 0 ? (
-            <Text c="dimmed" pt="xl" ta="center">
-              {t("Empty")}
-            </Text>
-          ) : null}
-
-          <SimpleGrid {...GROUPS_GRID_PROPS}>
-            {sortedGroups.map((group) => (
+            <SimpleGrid {...GROUPS_GRID_PROPS}>
+              {sortedGroups.map((group) => (
+                <GroupCard
+                  fullWidth
+                  group={group}
+                  key={group.id}
+                  onAddPeople={handleAddPeopleToGroup}
+                  onClick={handleCardClick}
+                  onDelete={handleDeleteGroup}
+                  onDuplicate={handleDuplicateGroup}
+                  onEdit={handleEditGroup}
+                />
+              ))}
               <GroupCard
+                actionIcon={<IconPlus size={20} />}
+                actionLabel={t("CreateNewGroup")}
+                compact={false}
                 fullWidth
-                group={group}
-                key={group.id}
-                onAddPeople={handleAddPeopleToGroup}
-                onClick={handleCardClick}
-                onDelete={handleDeleteGroup}
-                onDuplicate={handleDuplicateGroup}
-                onEdit={handleEditGroup}
+                onActionClick={() => openAddGroupModal()}
+                variant="action"
               />
-            ))}
-            <GroupCard
-              actionIcon={<IconPlus size={20} />}
-              actionLabel={t("CreateNewGroup")}
-              compact={false}
-              fullWidth
-              onActionClick={() => openAddGroupModal()}
-              variant="action"
-            />
-          </SimpleGrid>
-        </Stack>
+            </SimpleGrid>
+          </Stack>
+        )}
       </Stack>
     </PageWrapper>
   );

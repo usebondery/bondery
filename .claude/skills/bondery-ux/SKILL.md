@@ -92,7 +92,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] API errors shown via `getUserFacingError` — not server `message`
 - [ ] New API error code has a `/docs/api/errors/{code}` page with an imperative recovery step
 - [ ] Agent-facing tool failures return WHAT, WHY, HOW, and `doc_url` — not a plain string
-- [ ] Empty, loading, and error states handled (not just happy path)
+- [ ] Empty, loading, and error states handled (not just happy path). An empty page has a CTA: use `EmptyState` in the webapp
 - [ ] Platform-appropriate pattern (Expo sheet vs web modal; webapp phone uses [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md) and [phone-layout.md](references/desktop/phone-layout.md), not Expo tabs)
 - [ ] A shell `DataTable` list uses the shell sentinel and server `pagination.hasMore`. Do not render a Load more button in `DataTable`. Do not derive the next page from the client page size.
 - [ ] Keyboard shortcuts use `Kbd` + `parseShortcutKeys` from `@bondery/mantine-next`

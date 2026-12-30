@@ -6,14 +6,15 @@ import {
   localCalendarDayEnd,
 } from "@bondery/helpers/date";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { ButtonLink, errorNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
-import { SegmentedControl, Stack, Text, Title } from "@mantine/core";
+import { SegmentedControl, Stack } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconClock, IconHeartHandshake } from "@tabler/icons-react";
+import { IconHeartHandshake, IconUser } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { useCommonTranslations, useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
@@ -174,6 +175,7 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
   if (contacts.length === 0) {
     return (
       <Stack
+        flex="1 0 auto"
         gap="xl"
         pb={{ base: "5.5rem", sm: "md" }}
         pt={{ base: 0, sm: "md" }}
@@ -186,16 +188,16 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
           icon={IconHeartHandshake}
           title={t("Title")}
         />
-        <Stack align="center" gap="md" py="xl">
-          <IconClock color="var(--mantine-color-dimmed)" size={48} stroke={1.2} />
-          <Title order={4}>{t("EmptyTitle")}</Title>
-          <Text c="dimmed" maw={400} ta="center">
-            {t("EmptyDescription")}
-          </Text>
-          <ButtonLink href={routeAssert(WEBAPP_ROUTES.PEOPLE)} variant="light">
-            {t("GoToPeople")}
-          </ButtonLink>
-        </Stack>
+        <EmptyState
+          action={{
+            href: routeAssert(WEBAPP_ROUTES.PEOPLE),
+            icon: IconUser,
+            label: t("GoToPeople"),
+          }}
+          art="keepInTouch"
+          text={t("EmptyDescription")}
+          title={t("EmptyTitle")}
+        />
       </Stack>
     );
   }

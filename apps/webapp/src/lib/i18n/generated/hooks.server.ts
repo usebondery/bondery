@@ -82,6 +82,11 @@ export async function getContactsTableTranslations() {
   return createServerNamespaceHook("ContactsTable");
 }
 
+export function getEmptyPageTranslations(): Promise<import("@bondery/translations").TranslateFn<"EmptyPage">>;
+export async function getEmptyPageTranslations() {
+  return createServerNamespaceHook("EmptyPage");
+}
+
 export function getEnrichFromLinkedInTranslations(): Promise<import("@bondery/translations").TranslateFn<"EnrichFromLinkedIn">>;
 export async function getEnrichFromLinkedInTranslations() {
   return createServerNamespaceHook("EnrichFromLinkedIn");

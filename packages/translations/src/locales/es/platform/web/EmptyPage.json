@@ -1,0 +1,15 @@
+{
+  "DuplicatesText": "Cuando dos personas parecen la misma, aparecen aquí.",
+  "DuplicatesTitle": "No hay duplicados que fusionar",
+  "GroupsText": "Agrupa a las personas por familia, trabajo o cualquier cosa que compartan.",
+  "GroupsTitle": "Aún no hay grupos",
+  "HiddenAction": "Mostrar sugerencias activas",
+  "HiddenText": "Las sugerencias que rechazas pasan aquí, para que puedas restaurarlas más tarde.",
+  "HiddenTitle": "No hay sugerencias ocultas",
+  "InteractionsText": "Anota una llamada, un café o un mensaje para recordarlo la próxima vez.",
+  "InteractionsTitle": "Aún no hay interacciones",
+  "MembersText": "Añade a las personas que van aquí para encontrarlas en un solo lugar.",
+  "MembersTitle": "Aún no hay personas en este grupo",
+  "PeopleText": "Añade a la primera persona que quieras recordar.",
+  "PeopleTitle": "Aún no hay personas"
+}

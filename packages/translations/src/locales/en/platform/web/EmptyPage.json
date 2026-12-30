@@ -1,0 +1,15 @@
+{
+  "DuplicatesText": "When two people look like the same person, they appear here.",
+  "DuplicatesTitle": "No duplicates to merge",
+  "GroupsText": "Group people by family, work or anything else they share.",
+  "GroupsTitle": "No groups yet",
+  "HiddenAction": "Show active suggestions",
+  "HiddenText": "Suggestions you decline move here, so you can restore them later.",
+  "HiddenTitle": "No hidden suggestions",
+  "InteractionsText": "Write down a call, a coffee or a message, so you remember it next time.",
+  "InteractionsTitle": "No interactions yet",
+  "MembersText": "Add the people who belong here, so you find them in one place.",
+  "MembersTitle": "No people in this group yet",
+  "PeopleText": "Add the first person you want to remember.",
+  "PeopleTitle": "No people yet"
+}

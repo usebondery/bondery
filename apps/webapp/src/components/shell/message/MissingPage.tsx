@@ -1,7 +1,6 @@
 "use client";
 
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { ButtonLink } from "@bondery/mantine-next";
 import { Box, Text } from "@mantine/core";
 import {
   IconHome,
@@ -17,8 +16,6 @@ import {
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { PhoneTitleBar } from "../PhoneTitleBar";
 import { MessagePage } from "./MessagePage";
-
-const BUTTON_ICON_SIZE = 20;
 
 /** `bar` is the title in the phone top bar. Without one the logo stays there. */
 const PAGES = {
@@ -77,7 +74,7 @@ interface MissingPageProps {
 export function MissingPage({ isStandalone = false, kind }: MissingPageProps) {
   const t = useMissingPageTranslations();
   const tNavigation = useAppNavigationTranslations();
-  const { action, bar, href, icon: ActionIcon, text, title } = PAGES[kind];
+  const { action, bar, href, icon, text, title } = PAGES[kind];
 
   return (
     <>
@@ -91,17 +88,9 @@ export function MissingPage({ isStandalone = false, kind }: MissingPageProps) {
         </Box>
       ) : null}
       <MessagePage
-        action={
-          <ButtonLink
-            href={routeAssert(href)}
-            leftSection={<ActionIcon size={BUTTON_ICON_SIZE} />}
-            radius="xl"
-            size="md"
-          >
-            {t(action)}
-          </ButtonLink>
-        }
+        action={{ href: routeAssert(href), icon, label: t(action) }}
         art={kind}
+        headingOrder={1}
         isStandalone={isStandalone}
         text={t(isStandalone ? "PageTextWithoutMenu" : text)}
         title={t(title)}

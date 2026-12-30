@@ -71,6 +71,24 @@ type PeopleMultiPickerInputProps =
       onChange: (ids: string[]) => void;
     } & PeopleMultiPickerSearchProps);
 
+/**
+ * Adds contacts to the ones the picker has seen. It returns the same array when nothing is new.
+ * A new array on every call would render again, and the callers would run again without an end.
+ */
+function mergeKnownContacts(
+  known: ContactSelectable[],
+  contacts: ContactSelectable[],
+): ContactSelectable[] {
+  const merged = new Map(known.map((contact) => [contact.id, contact]));
+  if (contacts.every((contact) => merged.get(contact.id) === contact)) {
+    return known;
+  }
+  for (const contact of contacts) {
+    merged.set(contact.id, contact);
+  }
+  return Array.from(merged.values());
+}
+
 function selectedContactsInOrder(
   contacts: ContactSelectable[],
   selectedIds: string[],
@@ -164,23 +182,11 @@ function EditablePeopleMultiPickerInput({
   const [knownContacts, setKnownContacts] = useState<ContactSelectable[]>(contacts);
 
   useEffect(() => {
-    setKnownContacts((prev) => {
-      const merged = new Map(prev.map((c) => [c.id, c]));
-      for (const c of contacts) {
-        merged.set(c.id, c);
-      }
-      return Array.from(merged.values());
-    });
+    setKnownContacts((prev) => mergeKnownContacts(prev, contacts));
   }, [contacts]);
 
   useEffect(() => {
-    setKnownContacts((prev) => {
-      const merged = new Map(prev.map((c) => [c.id, c]));
-      for (const c of visibleItems) {
-        merged.set(c.id, c);
-      }
-      return Array.from(merged.values());
-    });
+    setKnownContacts((prev) => mergeKnownContacts(prev, visibleItems));
   }, [visibleItems]);
 
   const contactsCombobox = useCombobox({

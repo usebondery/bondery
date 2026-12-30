@@ -1,0 +1,15 @@
+{
+  "DuplicatesText": "Kun kaksi henkilöä näyttää samalta, he näkyvät täällä.",
+  "DuplicatesTitle": "Ei yhdistettäviä kaksoiskappaleita",
+  "GroupsText": "Ryhmittele ihmiset perheen, työn tai muun yhteisen asian mukaan.",
+  "GroupsTitle": "Ei vielä ryhmiä",
+  "HiddenAction": "Näytä aktiiviset ehdotukset",
+  "HiddenText": "Hylkäämäsi ehdotukset siirtyvät tänne, joten voit palauttaa ne myöhemmin.",
+  "HiddenTitle": "Ei piilotettuja ehdotuksia",
+  "InteractionsText": "Kirjaa puhelu, kahvihetki tai viesti, niin muistat sen ensi kerralla.",
+  "InteractionsTitle": "Ei vielä vuorovaikutuksia",
+  "MembersText": "Lisää tänne kuuluvat ihmiset, niin löydät heidät yhdestä paikasta.",
+  "MembersTitle": "Tässä ryhmässä ei ole vielä ketään",
+  "PeopleText": "Lisää ensimmäinen henkilö, jonka haluat muistaa.",
+  "PeopleTitle": "Ei vielä henkilöitä"
+}

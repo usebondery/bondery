@@ -11,10 +11,12 @@ import { useEffect, useRef, useState } from "react";
 import { MergeRecommendationCard } from "@/components/contacts/MergeRecommendationCard";
 import classes from "@/components/contacts/MergeRecommendationCard.module.css";
 import { EnrichRecommendationCard } from "@/components/extension/EnrichRecommendationCard";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import {
   useCommonTranslations,
+  useEmptyPageTranslations,
   useFixContactsPageTranslations,
   useMergeWithModalTranslations,
 } from "@/lib/i18n/generated/hooks";
@@ -34,8 +36,10 @@ export function FixClient() {
   const tCommon = useCommonTranslations();
 
   const t = useFixContactsPageTranslations();
+  const tEmpty = useEmptyPageTranslations();
   const tMerge = useMergeWithModalTranslations();
   const [showDeclined, setShowDeclined] = useState(false);
+  const [refreshCount, setRefreshCount] = useState(0);
   const [restoringIds, setRestoringIds] = useState<Set<string>>(new Set());
   const queryClient = useQueryClient();
   const didBootstrapRefreshRef = useRef<boolean>(false);
@@ -105,18 +109,44 @@ export function FixClient() {
   };
 
   const isRefreshing = isListFetching || refreshMutation.isPending;
+  const hasNoDuplicates = !showDeclined && recommendations?.length === 0;
 
   const resolveValue = () => {
     if (recommendations === null || recommendations === undefined) {
       return null;
     }
+    if (hasNoDuplicates) {
+      return (
+        <EmptyState
+          action={{
+            icon: IconRefresh,
+            isLoading: refreshMutation.isPending,
+            label: t("RefreshSuggestions"),
+            onClick: () => {
+              // The drawing plays again, so a search that finds nothing still shows an answer.
+              setRefreshCount((count) => count + 1);
+              detachPromise(handleRefreshSuggestions());
+            },
+          }}
+          art="duplicates"
+          artKey={refreshCount}
+          text={tEmpty("DuplicatesText")}
+          title={tEmpty("DuplicatesTitle")}
+        />
+      );
+    }
     if (recommendations.length === 0) {
       return (
-        <Paper p="md" radius="md" withBorder>
-          <Text c="dimmed" size="sm">
-            {showDeclined ? t("DeclinedEmpty") : t("Empty")}
-          </Text>
-        </Paper>
+        <EmptyState
+          action={{
+            icon: IconEye,
+            label: tEmpty("HiddenAction"),
+            onClick: () => setShowDeclined(false),
+          }}
+          art="hidden"
+          text={tEmpty("HiddenText")}
+          title={tEmpty("HiddenTitle")}
+        />
       );
     }
     return (
@@ -211,13 +241,15 @@ export function FixClient() {
             onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
             value={showDeclined ? "hidden" : "active"}
           />
-          <ToolbarMenuButton
-            icon={<IconRefresh size={16} />}
-            loading={refreshMutation.isPending}
-            onClick={() => detachPromise(handleRefreshSuggestions())}
-          >
-            {t("RefreshSuggestions")}
-          </ToolbarMenuButton>
+          {hasNoDuplicates ? null : (
+            <ToolbarMenuButton
+              icon={<IconRefresh size={16} />}
+              loading={refreshMutation.isPending}
+              onClick={() => detachPromise(handleRefreshSuggestions())}
+            >
+              {t("RefreshSuggestions")}
+            </ToolbarMenuButton>
+          )}
         </Group>
 
         {!showDeclined && (

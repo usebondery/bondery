@@ -14,7 +14,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import type { UIMessage } from "ai";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MissingPage } from "@/components/shell/missing/MissingPage";
+import { MissingPage } from "@/components/shell/message/MissingPage";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { useUserSession } from "@/components/shell/UserSessionProvider";
 import { isNotFoundApiError } from "@/lib/api/isNotFoundApiError";

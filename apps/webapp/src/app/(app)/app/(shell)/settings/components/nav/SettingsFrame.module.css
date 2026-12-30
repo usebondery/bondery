@@ -161,6 +161,16 @@
     max-inline-size: 56rem;
   }
 
+  /* A page without content sits in the middle of the section, see `PageWrapper`. */
+  .frame.frame .content:has(> [data-message-page]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content > [data-message-page] {
+    max-inline-size: none;
+  }
+
   .back {
     display: none;
   }

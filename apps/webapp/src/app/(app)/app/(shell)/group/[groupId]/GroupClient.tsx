@@ -23,12 +23,14 @@ import ContactsTable, {
   type MenuAction,
   type SortOrder,
 } from "@/components/contacts/ContactsTableV2";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
 import { usePatchDocumentTitle } from "@/lib/documentTitle";
 import {
   useCommonTranslations,
   useContactsTableTranslations,
+  useEmptyPageTranslations,
   useGroupDetailPageTranslations,
   useGroupsPageTranslations,
   usePeoplePageTranslations,
@@ -54,6 +56,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
   const tContactsTable = useContactsTableTranslations();
   const tPeople = usePeoplePageTranslations();
   const tCommon = useCommonTranslations();
+  const tEmpty = useEmptyPageTranslations();
   const { columnDefinitions } = useContactsTableCopy();
   const router = useRouter();
   const pathname = usePathname();
@@ -79,6 +82,7 @@ export function GroupClient({ groupId }: GroupClientProps) {
   const contacts = membersData?.pages.flatMap((page) => page.contacts) ?? [];
   const totalAvailableCount = membersData?.pages[0]?.pagination.totalCount ?? 0;
   const hasMore = hasNextPage ?? false;
+  const isEmpty = membersData !== undefined && contacts.length === 0 && !listFilter.search;
 
   const {
     allSelected,
@@ -267,60 +271,73 @@ export function GroupClient({ groupId }: GroupClientProps) {
           }}
         />
 
-        <Paper p="md" radius="md" shadow="sm" withBorder>
-          <ContactsTable
-            allSelected={allSelected}
-            bulkSelectionActions={bulkSelectionActions}
-            columnsForMenu={columns}
-            contacts={contacts}
-            excludedIds={excludedIds}
-            hasMore={hasMore}
-            isAllTotalSelected={isAllTotalSelected}
-            isHeaderShown={true}
-            menuActions={menuActions}
-            noContactsFound={tGroupDetail("NoContactsFound")}
-            noContactsMatchSearch={tGroupDetail("NoContactsMatchSearch")}
-            onSearchChange={handleSearchChange}
-            onSelectAll={handleSelectAll}
-            onSelectAllTotal={hasMore ? handleSelectAllTotal : undefined}
-            onSelectOne={handleSelectOne}
-            searchDefaultValue={searchDefaultValue}
-            searchLoading={isSearchPending}
-            selectedIds={selectedIds}
-            setColumnsForMenu={setColumns}
-            setSortOrderForMenu={handleSortChange}
-            showSelection={true}
-            someSelected={someSelected}
-            sortOrderForMenu={listFilter.sort}
-            standardActions={{
-              onAddToGroupsOne: (contactId) => handleAddToGroups([contactId]),
-              onAddToGroupsSelected: (contactIds) => handleAddToGroups(contactIds),
-              onCreateInteractionSelected: (contactIds) => {
-                openNewActivityModal({
-                  contacts,
-                  contactsHasMore: hasMore,
-                  initialParticipantIds: contactIds,
-                });
-              },
-              onDeleteOne: deleteContact,
-              onDeleteSelected: handleBulkDelete,
-              onMergeOne: (contactId) => openMergeModal(contactId),
-              onMergeSelected: (leftContactId, rightContactId) =>
-                openMergeModal(leftContactId, rightContactId, true),
+        {isEmpty ? (
+          <EmptyState
+            action={{
+              icon: IconUserPlus,
+              label: tGroups("AddGroupModal.AddPeople"),
+              onClick: handleAddContacts,
             }}
-            totalCount={totalAvailableCount}
-            visibleColumns={visibleColumns}
+            art="members"
+            text={tEmpty("MembersText")}
+            title={tEmpty("MembersTitle")}
           />
-          <ShellScrollLoadMore
-            errorLabel={tPeople("LoadMoreError")}
-            fallbackLabel={tPeople("LoadMoreBatch")}
-            hasMore={hasMore}
-            isFetchingNextPage={isFetchingNextPage}
-            isFetchNextPageError={isFetchNextPageError}
-            onLoadMore={handleLoadMore}
-            retryLabel={tCommon("actions.retry")}
-          />
-        </Paper>
+        ) : (
+          <Paper p="md" radius="md" shadow="sm" withBorder>
+            <ContactsTable
+              allSelected={allSelected}
+              bulkSelectionActions={bulkSelectionActions}
+              columnsForMenu={columns}
+              contacts={contacts}
+              excludedIds={excludedIds}
+              hasMore={hasMore}
+              isAllTotalSelected={isAllTotalSelected}
+              isHeaderShown={true}
+              menuActions={menuActions}
+              noContactsFound={tGroupDetail("NoContactsFound")}
+              noContactsMatchSearch={tGroupDetail("NoContactsMatchSearch")}
+              onSearchChange={handleSearchChange}
+              onSelectAll={handleSelectAll}
+              onSelectAllTotal={hasMore ? handleSelectAllTotal : undefined}
+              onSelectOne={handleSelectOne}
+              searchDefaultValue={searchDefaultValue}
+              searchLoading={isSearchPending}
+              selectedIds={selectedIds}
+              setColumnsForMenu={setColumns}
+              setSortOrderForMenu={handleSortChange}
+              showSelection={true}
+              someSelected={someSelected}
+              sortOrderForMenu={listFilter.sort}
+              standardActions={{
+                onAddToGroupsOne: (contactId) => handleAddToGroups([contactId]),
+                onAddToGroupsSelected: (contactIds) => handleAddToGroups(contactIds),
+                onCreateInteractionSelected: (contactIds) => {
+                  openNewActivityModal({
+                    contacts,
+                    contactsHasMore: hasMore,
+                    initialParticipantIds: contactIds,
+                  });
+                },
+                onDeleteOne: deleteContact,
+                onDeleteSelected: handleBulkDelete,
+                onMergeOne: (contactId) => openMergeModal(contactId),
+                onMergeSelected: (leftContactId, rightContactId) =>
+                  openMergeModal(leftContactId, rightContactId, true),
+              }}
+              totalCount={totalAvailableCount}
+              visibleColumns={visibleColumns}
+            />
+            <ShellScrollLoadMore
+              errorLabel={tPeople("LoadMoreError")}
+              fallbackLabel={tPeople("LoadMoreBatch")}
+              hasMore={hasMore}
+              isFetchingNextPage={isFetchingNextPage}
+              isFetchNextPageError={isFetchNextPageError}
+              onLoadMore={handleLoadMore}
+              retryLabel={tCommon("actions.retry")}
+            />
+          </Paper>
+        )}
       </Stack>
     </PageWrapper>
   );

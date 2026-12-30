@@ -84,6 +84,11 @@ export function useContactsTableTranslations() {
   return createNamespaceHook("ContactsTable");
 }
 
+export function useEmptyPageTranslations(): import("@bondery/translations").TranslateFn<"EmptyPage">;
+export function useEmptyPageTranslations() {
+  return createNamespaceHook("EmptyPage");
+}
+
 export function useEnrichFromLinkedInTranslations(): import("@bondery/translations").TranslateFn<"EnrichFromLinkedIn">;
 export function useEnrichFromLinkedInTranslations() {
   return createNamespaceHook("EnrichFromLinkedIn");
@@ -297,5 +302,5 @@ export function useValidationTranslations(keyPrefix?: ValidationPrefix) {
   return createNamespaceHook("validation", keyPrefix);
 }
 
-export const WEB_NAMESPACES = ["AboutPage","AddPeopleToGroupSelectionModal","AppNavigation","ChatPage","Checkout","CommandPalette","ContactActionMenu","ContactAddress","ContactIdentityFields","ContactImportantDates","ContactInfo","ContactPage","ContactPhotoUpload","ContactPreferenceSection","ContactsTable","EnrichFromLinkedIn","EnrichRecommendationCard","ExtensionVersionCheck","FeedbackPage","FixContactsPage","GraphPage","GroupDetailPage","GroupsPage","HomePage","InteractionTypes","InteractionsPage","KeepInTouch","Languages","LinkedInData","LoginPage","MapCommon","MapPage","MergeWithModal","MissingPage","NotFoundPage","NotesEditor","NotesSlashCommands","OAuthConsent","Onboarding","PageHeader","PeoplePage","PeopleSearchSpotlight","PersonRelationships","PersonTabs","SettingsPage","ShareContactModal","SingleContactPage","Socials","TagsInput","TagsSettings","UnavailablePage","common","glossary","validation"] as const;
+export const WEB_NAMESPACES = ["AboutPage","AddPeopleToGroupSelectionModal","AppNavigation","ChatPage","Checkout","CommandPalette","ContactActionMenu","ContactAddress","ContactIdentityFields","ContactImportantDates","ContactInfo","ContactPage","ContactPhotoUpload","ContactPreferenceSection","ContactsTable","EmptyPage","EnrichFromLinkedIn","EnrichRecommendationCard","ExtensionVersionCheck","FeedbackPage","FixContactsPage","GraphPage","GroupDetailPage","GroupsPage","HomePage","InteractionTypes","InteractionsPage","KeepInTouch","Languages","LinkedInData","LoginPage","MapCommon","MapPage","MergeWithModal","MissingPage","NotFoundPage","NotesEditor","NotesSlashCommands","OAuthConsent","Onboarding","PageHeader","PeoplePage","PeopleSearchSpotlight","PersonRelationships","PersonTabs","SettingsPage","ShareContactModal","SingleContactPage","Socials","TagsInput","TagsSettings","UnavailablePage","common","glossary","validation"] as const;
 export type WebNamespace = (typeof WEB_NAMESPACES)[number];

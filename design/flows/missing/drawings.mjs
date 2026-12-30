@@ -158,7 +158,7 @@ const keyframes = [
 const styles = `
 .mi-tile { position: relative; display: grid; place-items: center; color: white; border-radius: 30%;
   background: linear-gradient(145deg, rgb(255 255 255 / 34%), rgb(255 255 255 / 4%)), linear-gradient(160deg, var(--wf-panel-from), var(--wf-panel-to));
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%), inset 0 1.5px 0 rgb(255 255 255 / 40%), 0 14px 30px rgb(74 16 105 / 28%); }
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%), inset 0 1.5px 0 rgb(255 255 255 / 40%), 0 1px 3px rgb(0 0 0 / 12%), 0 6px 12px -6px rgb(0 0 0 / 16%); }
 .mi { inline-size: 66%; block-size: 66%; overflow: visible; }
 .mi-stroke { stroke: rgb(137 49 178); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .mi-pin { opacity: 0; }

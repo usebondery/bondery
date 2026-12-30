@@ -127,7 +127,7 @@ export function render(kit) {
     ),
     kit.section(
       "Dark theme, and an empty page",
-      "The interaction drawing is for the Interactions page. The empty page is not built yet.",
+      "Interactions is one of eight empty pages. The others are in the app, in `emptyDrawings.tsx`.",
       kit.row(
         phone(PAGES[0], { note: "The tile keeps its colors.", theme: "dark" }),
         phone(EMPTY),

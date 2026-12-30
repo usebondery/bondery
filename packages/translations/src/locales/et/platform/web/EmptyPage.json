@@ -1,0 +1,15 @@
+{
+  "DuplicatesText": "Kui kaks inimest näivad olevat sama inimene, ilmuvad nad siia.",
+  "DuplicatesTitle": "Ühendatavaid duplikaate pole",
+  "GroupsText": "Rühmita inimesi pere, töö või muu ühise järgi.",
+  "GroupsTitle": "Gruppe pole veel",
+  "HiddenAction": "Näita aktiivseid soovitusi",
+  "HiddenText": "Tagasi lükatud soovitused jõuavad siia, et saaksid need hiljem taastada.",
+  "HiddenTitle": "Peidetud soovitusi pole",
+  "InteractionsText": "Pane kirja kõne, kohvijoomine või sõnum, et see järgmisel korral meeles oleks.",
+  "InteractionsTitle": "Suhtlusi pole veel",
+  "MembersText": "Lisa siia kuuluvad inimesed, et leiaksid nad ühest kohast.",
+  "MembersTitle": "Selles grupis pole veel kedagi",
+  "PeopleText": "Lisa esimene inimene, keda soovid meeles pidada.",
+  "PeopleTitle": "Inimesi pole veel"
+}
