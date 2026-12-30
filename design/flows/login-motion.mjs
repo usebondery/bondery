@@ -1,4 +1,5 @@
 /** How the pictures on the login pages move. The pages are in login.mjs. */
+import { clock, styles as clockStyles } from "./login-motion/clock.mjs";
 import { letter, styles as letterStyles } from "./login-motion/letter.mjs";
 import { lock, styles as lockStyles } from "./login-motion/lock.mjs";
 
@@ -20,7 +21,16 @@ const LOCK_FRAMES = [
   { at: 900, name: "0.7 s. It rests" },
 ];
 
-export const title = "Login: the letter opens and the lock turns";
+const CLOCK_FRAMES = [
+  { at: 0, name: "0 s. The page opens" },
+  { at: 170, name: "0.2 s. The hands race" },
+  { at: 420, name: "0.4 s" },
+  { at: 800, name: "0.8 s. They slow down" },
+  { at: 1800, name: "1.8 s. A little too far" },
+  { at: 2200, name: "2.1 s. They stop" },
+];
+
+export const title = "Login: the letter, the lock and the clock";
 export const status = "proposed";
 
 export function render(kit) {
@@ -73,6 +83,20 @@ export function render(kit) {
       kit.brandPanel({ hasBack: true, visual: lock({ answer }) }),
       kit.sheet({}, confirm),
     );
+  const expiredPhone = (screen) =>
+    kit.phone(
+      screen,
+      kit.brandPanel({ visual: clock() }),
+      kit.sheet(
+        {},
+        kit.heading("This sign-in link isn’t valid", "It may have expired or already been used."),
+        kit.buttonStack(
+          { align: "center" },
+          { icon: "MailForward", label: "Request a new link", tone: "primary" },
+          { label: "Log in another way", tone: "text" },
+        ),
+      ),
+    );
   const frames = (draw, items) => kit.strip(...items.map(({ at, name }) => draw({ at }) + name));
 
   return [
@@ -110,7 +134,20 @@ export function render(kit) {
       frames(lock, LOCK_FRAMES),
     ),
     kit.section(
-      "3. How they behave",
+      "3. The clock",
+      "On the page for a login link that is too old. Only the hands move.",
+      live(
+        "ck",
+        kit.row(
+          expiredPhone({ note: "The hands race, slow down and stop.", title: "Link expired" }),
+          expiredPhone({ note: "The same motion.", theme: "dark", title: "Dark theme" }),
+        ),
+      ),
+      kit.label("Frame by frame", "It ends on the picture that the app has today."),
+      frames(clock, CLOCK_FRAMES),
+    ),
+    kit.section(
+      "4. How they behave",
       "",
       kit.bullets(
         "The letter opens only after the link was sent. If sending fails, it stays closed.",
@@ -118,6 +155,7 @@ export function render(kit) {
         "The light passes over the lock only while we wait for the passkey, GitHub or LinkedIn.",
         "After the check, the page goes back to Settings. That adds 0.7 seconds.",
         "If you confirm with an email link, GitHub or LinkedIn, the lock turns when you come back.",
+        "The clock runs once, when the page opens. The buttons work from the start.",
         "With reduced motion switched on, the last picture shows at once.",
       ),
     ),
@@ -130,4 +168,5 @@ export const styles = `
 .lt-before, .lt-after { display: grid; gap: 12px; align-content: start; }
 ${letterStyles}
 ${lockStyles}
+${clockStyles}
 `;
