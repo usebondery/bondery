@@ -151,9 +151,12 @@ function brandPanel({ text = "", hasBack, isCompact, visual }) {
   })}>${top}${middle}</div>`;
 }
 
-/** The white part below the brand panel on a phone. It fills the screen unless `isFill` is false. */
-function sheet({ isFill = true } = {}, ...parts) {
-  return `<div class="wf-sheet"${attributes({ "data-fill": isFill })}>${join(parts)}</div>`;
+/**
+ * The white part below the brand panel on a phone. It fills the screen unless `isFill` is false.
+ * `isCentered` puts the content in the middle, for a loader.
+ */
+function sheet({ isCentered, isFill = true } = {}, ...parts) {
+  return `<div class="wf-sheet"${attributes({ "data-center": isCentered, "data-fill": isFill })}>${join(parts)}</div>`;
 }
 
 /** The desktop sign-in card: the brand panel beside the form. */
@@ -240,6 +243,12 @@ function spinner(size = 44) {
   return `<svg class="wf-spinner" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><circle cx="20" cy="20" r="17.5" pathLength="100"/></svg>`;
 }
 
+/** The error notification of the app: `errorNotificationTemplate` in the Mantine host. */
+function toast(title, text) {
+  const mark = `<span class="wf-toast-icon">${icon("X", { size: 18 })}</span>`;
+  return `<div class="wf-toast">${mark}<div><b>${title}</b><p>${text}</p></div>${icon("X", { size: 16 })}</div>`;
+}
+
 /** The keyboard of the phone. The check fails when it covers the form. */
 function keyboard() {
   const wideKey = (text, width) => `<span style="inline-size:${width}px">${text}</span>`;
@@ -322,5 +331,6 @@ export const kit = {
   split,
   strip,
   tile,
+  toast,
   topBar,
 };

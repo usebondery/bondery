@@ -123,6 +123,10 @@
   align-content: start;
 }
 
+.wf-sheet[data-center] {
+  align-content: center;
+}
+
 .wf-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -374,7 +378,7 @@
 
 .wf-spinner {
   margin: auto;
-  color: var(--wf-accent);
+  color: var(--wf-primary);
   fill: none;
   stroke: currentcolor;
   stroke-width: 5;

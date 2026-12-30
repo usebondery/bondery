@@ -158,6 +158,39 @@
   margin-inline-start: auto;
 }
 
+/* Copies the Mantine notification: radius xl, a 28px icon and small text. */
+.wf-toast {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 10px 22px;
+  font-size: 14px;
+  background: var(--wf-surface);
+  border-radius: 32px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 22%);
+}
+
+.wf-toast > div {
+  flex: 1;
+}
+
+.wf-toast b {
+  font-weight: 500;
+}
+
+.wf-toast-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  margin-inline-end: 16px;
+  color: white;
+  background: rgb(250 82 82);
+  border-radius: 50%;
+}
+
 @media (max-width: 620px) {
   .wf-split {
     grid-template-columns: 1fr;

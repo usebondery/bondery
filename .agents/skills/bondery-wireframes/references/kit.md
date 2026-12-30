@@ -52,7 +52,7 @@ export const styles = "";
 | The board  | `section`, `row`, `label`, `strip`, `bullets`                                                                              |
 | Screens    | `phone`, `desktop`                                                                                                         |
 | Sign-in    | `brandPanel`, `sheet`, `split`, `glassArt`, `logo`                                                                         |
-| App pages  | `topBar`, `content`, `card`, `listRow`, `tile`, `avatars`, `searchButton`, `modal`                                         |
+| App pages  | `topBar`, `content`, `card`, `listRow`, `tile`, `avatars`, `searchButton`, `modal`, `toast`                                |
 | Form parts | `heading`, `button`, `buttonStack`, `field`, `search`, `option`, `notice`, `checklist`, `finePrint`, `spinner`, `keyboard` |
 | Icons      | `icon("Mail")`: any Tabler icon, without the word `Icon`                                                                   |
 

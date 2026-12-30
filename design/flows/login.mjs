@@ -132,8 +132,6 @@ export function render(kit) {
   const buttonGroup = (screen, options) =>
     kit.phone({ isFit: true, ...screen }, signInMethods(options));
 
-  const toast = (heading, text) =>
-    `<div class="login-toast">${kit.icon("AlertCircle", { size: 24 })}<div><b>${heading}</b><p>${text}</p></div></div>`;
   const pictures = (size) =>
     kit.strip(...DRAWINGS.map(({ drawing, name }) => kit.glassArt(drawing, size) + name));
   const oldLoader = (size) => `<span class="login-old-loader" style="--size:${size}px"></span>`;
@@ -216,7 +214,7 @@ export function render(kit) {
           { note: "Says what to do instead. Cancelling shows nothing.", title: "Passkey failed" },
           kit.brandPanel({ text: slogan }),
           kit.sheet({ isFill: false }, ...welcome("passkey")),
-          toast("Authentication error", "Passkey timed out. Try again."),
+          kit.toast("Authentication error", "Passkey timed out. Try again."),
         ),
       ),
     ),
@@ -424,14 +422,10 @@ export function render(kit) {
             { label: "Cancel", tone: "text" },
           ),
         ),
-        step(
-          {
-            drawing: "shield",
-            hasBack: true,
-            note: "The new loader. The panel is there from the start.",
-            title: "Loading",
-          },
-          kit.spinner(),
+        kit.phone(
+          { note: "The new loader. The panel is there from the start.", title: "Loading" },
+          kit.brandPanel({ hasBack: true, visual: kit.glassArt("shield", PHONE_ART) }),
+          kit.sheet({ isCentered: true }, kit.spinner()),
         ),
       ),
     ),
@@ -491,16 +485,4 @@ export const styles = `
   animation: wf-turn 1.2s linear infinite;
 }
 
-.login-toast {
-  position: absolute;
-  inset-block-start: 16px;
-  inset-inline: 16px;
-  display: flex;
-  gap: 12px;
-  padding: 14px 16px;
-  color: #e03131;
-  background: var(--wf-surface);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
-}
 `;
