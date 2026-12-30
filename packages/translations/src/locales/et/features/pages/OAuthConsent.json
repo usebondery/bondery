@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome'i laiendus",
   "ConnectTitle": "Kas ühendada {app}?",
   "Deny": "Keela",
-  "Description": "{clientName} taotleb ligipääsu sinu Bondery kontole.",
   "ErrorTitle": "Autoriseerimine ebaõnnestus",
   "FailedText": "See päring ei kehti enam. Mine tagasi rakendusse ja ühenda uuesti.",
   "FailedTitle": "Ühendamine ebaõnnestus",
-  "InvalidRequest": "Vigane autoriseerimispäring.",
   "LoopbackWarning": "See rakendus töötab sellel arvutil (localhost). Jätka ainult siis, kui sa ise selle käivitasid.",
-  "MissingAuthorizationId": "Autoriseerimispäring puudub. Proovi rakendusest uuesti.",
   "PermissionFullDescription": "Loo, uuenda ja kustuta ka kontakte ning nende andmeid.",
   "PermissionFullLabel": "Full access",
   "PermissionLabel": "Juurdepääs",
@@ -27,7 +24,6 @@
     "phone": "Vaata sinu telefoninumbrit",
     "profile": "Vaata sinu profiili infot"
   },
-  "Title": "Autoriseeri rakendus",
   "UnexpectedError": "Ilmnes ootamatu viga. Proovi uuesti.",
   "UnknownClientName": "Tundmatu rakendus",
   "WebappClientName": "Bondery"

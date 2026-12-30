@@ -26,7 +26,6 @@
     "unlink_linkedin": "Tu drīz atsaistīsi LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Mēs nosūtījām saiti uz <email>{email}</email>. Lai turpinātu, noklikšķini uz pogas e-pastā.",
-  "ConfirmDescription": "Pirms turpināt, mums ir jāpārbauda, ​​vai tas tiešām esi tu.",
   "ConfirmLogInAgain": "Pieraksties vēlreiz kā <email>{email}</email>.",
   "ConfirmMismatch": "Nevarēja apstiprināt, ka šis ir tas pats konts. Mēģini citu metodi.",
   "ConfirmStillStale": "Tam joprojām ir nepieciešams nesens apstiprinājums. Mēģini citu metodi.",

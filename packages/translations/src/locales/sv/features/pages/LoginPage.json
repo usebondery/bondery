@@ -26,7 +26,6 @@
     "unlink_linkedin": "Du håller på att koppla bort LinkedIn-kontot."
   },
   "ConfirmCheckYourEmailText": "Vi skickade en länk till <email>{email}</email>. Klicka på knappen i mejlet för att fortsätta.",
-  "ConfirmDescription": "Innan vi fortsätter måste vi verifiera att det verkligen är du.",
   "ConfirmLogInAgain": "Logga in en gång till som <email>{email}</email>.",
   "ConfirmMismatch": "Kunde inte bekräfta att det är samma konto. Prova en annan metod.",
   "ConfirmStillStale": "En färsk bekräftelse krävs fortfarande. Prova en annan metod.",

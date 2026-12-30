@@ -26,7 +26,6 @@
     "unlink_linkedin": "Olet irrottamassa LinkedIniä."
   },
   "ConfirmCheckYourEmailText": "Lähetimme linkin osoitteeseen <email>{email}</email>. Jatka napauttamalla sähköpostin painiketta.",
-  "ConfirmDescription": "Ennen kuin jatkamme, varmistamme, että olet todella sinä.",
   "ConfirmLogInAgain": "Kirjaudu sisään vielä kerran tilillä <email>{email}</email>.",
   "ConfirmMismatch": "Samaa tiliä ei voitu vahvistaa. Kokeile toista tapaa.",
   "ConfirmStillStale": "Tämä toiminto vaatii edelleen tuoreen vahvistuksen. Kokeile toista tapaa.",

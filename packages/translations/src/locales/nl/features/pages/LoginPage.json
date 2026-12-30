@@ -26,7 +26,6 @@
     "unlink_linkedin": "Je gaat LinkedIn ontkoppelen."
   },
   "ConfirmCheckYourEmailText": "We hebben een link naar <email>{email}</email> gestuurd. Klik op de knop in de e-mail om door te gaan.",
-  "ConfirmDescription": "Voordat we doorgaan, moeten we bevestigen dat jij het bent.",
   "ConfirmLogInAgain": "Log nog een keer in als <email>{email}</email>.",
   "ConfirmMismatch": "Kon niet bevestigen dat dit hetzelfde account is. Probeer een andere methode.",
   "ConfirmStillStale": "Er is nog een recente bevestiging nodig. Probeer een andere methode.",

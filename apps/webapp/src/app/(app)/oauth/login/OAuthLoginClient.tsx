@@ -6,19 +6,24 @@ import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
 import { notifications } from "@mantine/notifications";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { type LoginBusyAction, SocialLoginCard } from "@/components/auth/SocialLoginCard";
+import { isOAuthAuthorizationServerError } from "@/lib/auth/authorization-server-error";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { setLocalePreferencesCookie } from "@/lib/auth/detectLocale";
 import { magicLinkResultNavigates } from "@/lib/auth/magic-link-result";
 import { buildOAuthLoginMagicLinkUrls } from "@/lib/auth/magic-link-urls";
 import { notifyPasskeyLoginError } from "@/lib/auth/notify-passkey-login-error";
+import { useOAuthConnectAppName } from "@/lib/auth/oauth-client-display-hook";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 
 type OAuthLoginClientProps = {
+  chromeExtensionClientId: string;
   lastUsedLoginMethod: string | null;
   oauthProviders: OAuthProvidersBitmap | null;
+  webappClientId: string;
 };
 
 /**
@@ -27,7 +32,12 @@ type OAuthLoginClientProps = {
  * the query is an authorization-server client/redirect error; never redirect
  * based on any pre-existing webapp state.
  */
-export function OAuthLoginClient({ lastUsedLoginMethod, oauthProviders }: OAuthLoginClientProps) {
+export function OAuthLoginClient({
+  chromeExtensionClientId,
+  lastUsedLoginMethod,
+  oauthProviders,
+  webappClientId,
+}: OAuthLoginClientProps) {
   const t = useLoginPageTranslations();
   const tCommon = useCommonTranslations();
   const [busyAction, setBusyAction] = useState<LoginBusyAction>(null);
@@ -38,6 +48,14 @@ export function OAuthLoginClient({ lastUsedLoginMethod, oauthProviders }: OAuthL
   const search = typeof window === "undefined" ? "" : window.location.search;
   const magicLinkUrls = buildOAuthLoginMagicLinkUrls(origin, search);
   const oauthLoginFallback = `${origin}${WEBAPP_ROUTES.OAUTH_LOGIN}${search}`;
+  const searchParams = useSearchParams();
+  const connectApp = useOAuthConnectAppName({
+    apiBaseUrl: runtimeConfig.apiBaseUrl,
+    firstPartyIds: { chromeExtensionClientId, webappClientId },
+    // An authorization-server error has its own text and no app to connect.
+    isEnabled: !isOAuthAuthorizationServerError(searchParams.get("error")),
+    search: searchParams.toString(),
+  });
 
   const handleOAuthLogin = async (provider: "github" | "linkedin") => {
     try {
@@ -143,8 +161,10 @@ export function OAuthLoginClient({ lastUsedLoginMethod, oauthProviders }: OAuthL
     <SocialLoginCard
       authClient={authClient}
       busyAction={busyAction}
+      connectAppName={connectApp.name}
       continueUrl={magicLinkUrls.callbackURL}
       lastUsedLoginMethod={lastUsedLoginMethod}
+      loading={connectApp.isPending}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
       onPasskeyClick={() => detachPromise(handlePasskeyLogin())}

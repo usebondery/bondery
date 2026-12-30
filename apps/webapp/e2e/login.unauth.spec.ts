@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const LOGIN_PATH = /\/login/u;
+const ERROR_QUERY = /error=/u;
 
 test.describe("unauthenticated login", () => {
   test("renders /login with GitHub button on desktop", async ({ page }) => {
@@ -52,12 +53,29 @@ test.describe("unauthenticated login", () => {
     ).toBeVisible();
   });
 
-  test("shows a notification for an invalid magic-link error", async ({ page }) => {
+  test("shows its own step for an invalid magic-link error", async ({ page }) => {
     await page.goto("/login?error=INVALID_TOKEN");
+    const heading = page.getByRole("heading", { name: "This sign-in link isn’t valid" });
+    await expect(heading).toBeVisible();
+    await expect(page.getByTestId("login-github")).toHaveCount(0);
+
+    // The error leaves the address bar, so a reload shows the sign-in methods.
+    await expect(page).not.toHaveURL(ERROR_QUERY);
+    await page.reload();
     await expect(page.getByRole("heading", { name: "Welcome" })).toBeVisible();
-    await expect(page.getByTestId("login-github")).toBeVisible();
-    await expect(page.getByTestId("login-email-request-new")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Request a new link" })).toHaveCount(0);
-    await expect(page.getByText("This sign-in link isn’t valid. Request a new one.")).toBeVisible();
+  });
+
+  test("requests a new link from the invalid link step", async ({ page }) => {
+    await page.goto("/login?error=INVALID_TOKEN");
+    await page.getByTestId("login-email-request-new").click();
+    await expect(page.getByTestId("login-email")).toBeFocused();
+  });
+
+  test("goes back from the email step to the sign-in methods", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByTestId("login-email-submit").click();
+    await expect(page.getByRole("heading", { name: "What’s your email?" })).toBeVisible();
+    await page.getByTestId("login-email-back").click();
+    await expect(page.getByRole("heading", { name: "Welcome" })).toBeFocused();
   });
 });

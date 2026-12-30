@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Estensione Chrome do Bondery",
   "ConnectTitle": "Collegare {app}?",
   "Deny": "Recusar",
-  "Description": "{clientName} está a pedir acesso à sua conta Bondery.",
   "ErrorTitle": "Impossibile autorizzare",
   "FailedText": "Questa richiesta non è più valida. Torna all'app e collega di nuovo.",
   "FailedTitle": "Impossibile collegare",
-  "InvalidRequest": "Pedido de autorização inválido.",
   "LoopbackWarning": "Esta aplicação está a correr neste conputador (localhost). Continue apenas se foi si que a iniciou.",
-  "MissingAuthorizationId": "Pedido de autorização em falta. Riprova a partir da aplicação.",
   "PermissionFullDescription": "Também creare, atualizar e eliminare contatti e os respetivos dados.",
   "PermissionFullLabel": "Acesso total",
   "PermissionLabel": "Acesso",
@@ -27,7 +24,6 @@
     "phone": "Ver o número de telefono",
     "profile": "Ver a informação de perfil"
   },
-  "Title": "Autorizar aplicação",
   "UnexpectedError": "Ocorreu um erro inesperado. Riprova.",
   "UnknownClientName": "Aplicação desconhecida",
   "WebappClientName": "Bondery"

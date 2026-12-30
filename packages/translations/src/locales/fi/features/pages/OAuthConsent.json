@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome -laajennus",
   "ConnectTitle": "Yhdistetäänkö {app}?",
   "Deny": "Kiellä",
-  "Description": "{clientName} haluaa käyttää Bondery-tiliäsi.",
   "ErrorTitle": "Valtuuttamista ei voitu suorittaa",
   "FailedText": "Tämä pyyntö ei ole enää voimassa. Palaa sovellukseen ja yhdistä uudelleen.",
   "FailedTitle": "Yhdistäminen ei onnistunut",
-  "InvalidRequest": "Virheellinen valtuutuspyyntö.",
   "LoopbackWarning": "Tämä sovellus toimii tällä tietokoneella (localhost). Jatka vain, jos käynnistit sen itse.",
-  "MissingAuthorizationId": "Valtuutuspyyntö puuttuu. Yritä uudelleen sovelluksen kautta.",
   "PermissionFullDescription": "Voi myös luoda, päivittää ja poistaa yhteystietoja ja niiden tietoja.",
   "PermissionFullLabel": "Täysi käyttöoikeus",
   "PermissionLabel": "Käyttöoikeus",
@@ -27,7 +24,6 @@
     "phone": "Näyttää puhelinnumerosi",
     "profile": "Näyttää profiilitietosi"
   },
-  "Title": "Valtuuta sovellus",
   "UnexpectedError": "Tapahtui odottamaton virhe. Yritä uudelleen.",
   "UnknownClientName": "Tuntematon sovellus",
   "WebappClientName": "Bondery"

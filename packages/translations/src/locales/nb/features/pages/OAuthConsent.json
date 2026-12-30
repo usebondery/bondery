@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome-utvidelse",
   "ConnectTitle": "Koble til {app}?",
   "Deny": "Avslå",
-  "Description": "{clientName} ber om tilgang til Bondery-kontoen din.",
   "ErrorTitle": "Kunne ikke godkjenne",
   "FailedText": "Denne forespørselen er ikke lenger gyldig. Gå tilbake til appen og koble til på nytt.",
   "FailedTitle": "Kunne ikke koble til",
-  "InvalidRequest": "Ugyldig autorisasjonsforespørsel.",
   "LoopbackWarning": "Denne appen kjører på denne datamaskinen (localhost). Fortsett bare hvis du startet den.",
-  "MissingAuthorizationId": "Autorisasjonsforespørsel mangler. Prøv igjen fra appen.",
   "PermissionFullDescription": "Opprette, oppdatere og slette kontakter og tilhørende data også.",
   "PermissionFullLabel": "Full tilgang",
   "PermissionLabel": "Tilgang",
@@ -27,7 +24,6 @@
     "phone": "Se telefonnummeret ditt",
     "profile": "Se profilinformasjonen din"
   },
-  "Title": "Godkjenn app",
   "UnexpectedError": "Det oppstod en uventet feil. Prøv igjen.",
   "UnknownClientName": "Ukjent app",
   "WebappClientName": "Bondery"

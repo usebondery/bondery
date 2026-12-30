@@ -1,7 +1,0 @@
-.brandButton:disabled:not([data-loading]),
-.brandButton[data-disabled]:not([data-loading]) {
-  color: var(--mantine-color-white);
-  background: var(--login-brand-button-bg);
-  border-color: transparent;
-  opacity: var(--disabled-opacity);
-}

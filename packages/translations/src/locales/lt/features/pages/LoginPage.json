@@ -26,7 +26,6 @@
     "unlink_linkedin": "Dabar atsieksi LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Išsiuntėme nuorodą adresu <email>{email}</email>. Norėdamas tęsti, spustelėk mygtuką laiške.",
-  "ConfirmDescription": "Prieš tęsdami turime patvirtinti, kad tai tikrai tu.",
   "ConfirmLogInAgain": "Prisijunk dar kartą kaip <email>{email}</email>.",
   "ConfirmMismatch": "Nepavyko patvirtinti, kad tai ta pati paskyra. Bandyk kitą būdą.",
   "ConfirmStillStale": "Vis dar reikia nesenos patvirtinimo. Bandyk kitą būdą.",

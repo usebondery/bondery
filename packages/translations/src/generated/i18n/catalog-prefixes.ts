@@ -72,7 +72,7 @@ export type LanguagesPrefix = never;
 
 export type LinkedInDataPrefix = never;
 
-export type LoginPagePrefix = "Benefits" | "Providers";
+export type LoginPagePrefix = "Benefits" | "ConfirmActions" | "Providers";
 
 export type MagicLinkEmailPrefix = never;
 

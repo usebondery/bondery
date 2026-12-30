@@ -11,8 +11,13 @@ export async function loginWithEmail(page: Page, email: string): Promise<void> {
 
   const requestedAt = new Date();
   await page.getByTestId("login-email-send").click();
+  // The "check your email" step confirms that the API accepted the address.
+  await page.getByTestId("login-email-resend").waitFor();
 
   const verifyUrl = await waitForMagicLinkVerifyUrl(email, requestedAt);
+  // The login page polls for a session and then navigates by itself, which aborts a link opened in
+  // the same tab. People open the link from their mail app, so leave the login page first.
+  await page.goto("about:blank");
   // The page after the link redirects before it finishes loading, and Playwright reports the "load"
   // it waits for by default as aborted. The URL check below is the real wait.
   await page.goto(verifyUrl, { waitUntil: "commit" });

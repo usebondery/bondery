@@ -16,7 +16,7 @@ const DRAWINGS = [
 const LOADER_SIZES = [18, 22, 36, 44, 58];
 
 export const title = "Log in, connect an app and confirm";
-export const status = "proposed";
+export const status = "built";
 
 export function render(kit) {
   const linkedinColor = "var(--wf-linkedin)";

@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Extension Chrome Bondery",
   "ConnectTitle": "Connecter {app} ?",
   "Deny": "Refuser",
-  "Description": "{clientName} souhaite accéder à votre compte Bondery.",
   "ErrorTitle": "Impossible d'autoriser",
   "FailedText": "Cette demande n’est plus valide. Revenez dans l’application et relancez la connexion.",
   "FailedTitle": "Connexion impossible",
-  "InvalidRequest": "Demande d’autorisation non valide.",
   "LoopbackWarning": "Cette application tourne sur cet ordinateur (localhost). Continuez uniquement si vous l’avez lancée vous-même.",
-  "MissingAuthorizationId": "Demande d’autorisation manquante. Réessayez depuis l’application.",
   "PermissionFullDescription": "Peut aussi créer, mettre à jour et supprimer des contacts et leurs données.",
   "PermissionFullLabel": "Accès complet",
   "PermissionLabel": "Accès",
@@ -27,7 +24,6 @@
     "phone": "Voir votre numéro de téléphone",
     "profile": "Voir les informations de votre profil"
   },
-  "Title": "Autoriser l’application",
   "UnexpectedError": "Une erreur inattendue s’est produite. Réessayez.",
   "UnknownClientName": "Application inconnue",
   "WebappClientName": "Bondery"

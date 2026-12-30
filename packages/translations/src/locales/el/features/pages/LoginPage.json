@@ -26,7 +26,6 @@
     "unlink_linkedin": "Πρόκειται να αποσυνδέσεις το LinkedIn."
   },
   "ConfirmCheckYourEmailText": "Στείλαμε σύνδεσμο στο <email>{email}</email>. Πάτα το κουμπί στο email για να συνεχίσεις.",
-  "ConfirmDescription": "Πριν συνεχίσουμε, πρέπει να επιβεβαιώσουμε ότι είσαι πράγματι εσύ.",
   "ConfirmLogInAgain": "Συνδέσου ξανά ως <email>{email}</email>.",
   "ConfirmMismatch": "Δεν επιβεβαιώθηκε ότι είναι ο ίδιος λογαριασμός. Δοκίμασε άλλη μέθοδο.",
   "ConfirmStillStale": "Χρειάζεται ακόμα πρόσφατη επιβεβαίωση. Δοκίμασε άλλη μέθοδο.",

@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome plėtinys",
   "ConnectTitle": "Prijungti {app}?",
   "Deny": "Atmesti",
-  "Description": "{clientName} prašo prieigos prie tavo Bondery paskyros.",
   "ErrorTitle": "Nepavyko autorizuoti",
   "FailedText": "Ši užklausa nebegalioja. Grįžk į programėlę ir prijunk iš naujo.",
   "FailedTitle": "Nepavyko prijungti",
-  "InvalidRequest": "Netinkama autorizacijos užklausa.",
   "LoopbackWarning": "Ši programa veikia šiame kompiuteryje (localhost). Tęsk tik jei ją paleidai pats.",
-  "MissingAuthorizationId": "Trūksta autorizacijos užklausos. Bandyk dar kartą iš programos.",
   "PermissionFullDescription": "Taip pat kurti, atnaujinti ir trinti kontaktus bei jų duomenis.",
   "PermissionFullLabel": "Visiška prieiga",
   "PermissionLabel": "Prieiga",
@@ -27,7 +24,6 @@
     "phone": "Matyti tavo telefono numerį",
     "profile": "Matyti tavo profilio informaciją"
   },
-  "Title": "Autorizuoti programą",
   "UnexpectedError": "Įvyko netikėta klaida. Bandyk dar kartą.",
   "UnknownClientName": "Nežinoma programa",
   "WebappClientName": "Bondery"

@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Επέκταση Chrome του Bondery",
   "ConnectTitle": "Σύνδεση με {app};",
   "Deny": "Άρνηση",
-  "Description": "Αίτημα πρόσβασης στον λογαριασμό σου στο Bondery από: {clientName}.",
   "ErrorTitle": "Δεν ήταν δυνατή η εξουσιοδότηση",
   "FailedText": "Αυτό το αίτημα δεν ισχύει πια. Γύρνα στην εφαρμογή και σύνδεσέ την ξανά.",
   "FailedTitle": "Η σύνδεση δεν ολοκληρώθηκε",
-  "InvalidRequest": "Μη έγκυρο αίτημα εξουσιοδότησης.",
   "LoopbackWarning": "Αυτή η εφαρμογή εκτελείται σε αυτόν τον υπολογιστή (localhost). Συνέχισε μόνο αν την ξεκίνησες εσύ.",
-  "MissingAuthorizationId": "Λείπει το αίτημα εξουσιοδότησης. Δοκίμασε ξανά από την εφαρμογή.",
   "PermissionFullDescription": "Επίσης δημιουργία, ενημέρωση και διαγραφή επαφών και των δεδομένων τους.",
   "PermissionFullLabel": "Πλήρης πρόσβαση",
   "PermissionLabel": "Πρόσβαση",
@@ -27,7 +24,6 @@
     "phone": "Προβολή του αριθμού τηλεφώνου σου",
     "profile": "Προβολή των στοιχείων του προφίλ σου"
   },
-  "Title": "Εξουσιοδότηση εφαρμογής",
   "UnexpectedError": "Παρουσιάστηκε ένα απρόσμενο σφάλμα. Δοκίμασε ξανά.",
   "UnknownClientName": "Άγνωστη εφαρμογή",
   "WebappClientName": "Bondery"

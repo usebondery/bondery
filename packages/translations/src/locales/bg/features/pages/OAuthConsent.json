@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Разширение Bondery за Chrome",
   "ConnectTitle": "Да се свърже ли {app}?",
   "Deny": "Откажи",
-  "Description": "{clientName} иска достъп до твоя акаунт в Bondery.",
   "ErrorTitle": "Разрешаването не успя",
   "FailedText": "Заявката вече не е валидна. Върни се в приложението и се свържи отново.",
   "FailedTitle": "Свързването не успя",
-  "InvalidRequest": "Невалидна заявка за достъп.",
   "LoopbackWarning": "Това приложение работи на този компютър (localhost). Продължи само ако ти го стартира.",
-  "MissingAuthorizationId": "Липсва заявка за достъп. Опитай отново от приложението.",
   "PermissionFullDescription": "Може също да създава, променя и изтрива контакти и техните данни.",
   "PermissionFullLabel": "Пълен достъп",
   "PermissionLabel": "Достъп",
@@ -27,7 +24,6 @@
     "phone": "Преглед на телефонния ти номер",
     "profile": "Преглед на данните от профила ти"
   },
-  "Title": "Разрешаване на приложение",
   "UnexpectedError": "Възникна неочаквана грешка. Опитай отново.",
   "UnknownClientName": "Неизвестно приложение",
   "WebappClientName": "Bondery"

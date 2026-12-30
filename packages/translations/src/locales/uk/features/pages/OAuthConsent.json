@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Розширення Bondery для Chrome",
   "ConnectTitle": "Підключити {app}?",
   "Deny": "Отклонить",
-  "Description": "{clientName} запрашивает доступ к вашомуу обліковий запису Bondery.",
   "ErrorTitle": "Не вдалося авторизуватися",
   "FailedText": "Цей запит більше не дійсний. Поверніться до застосунку й підключіть його знову.",
   "FailedTitle": "Не вдалося підключити",
-  "InvalidRequest": "Некоректний запрос авторизации.",
   "LoopbackWarning": "Це застосунок працює на цьому комп’ютері (localhost). Продовжуйте лише якщо запустили його сами.",
-  "MissingAuthorizationId": "Ні запроса авторизации. Повторите из застосунки.",
   "PermissionFullDescription": "Может також створювати, оновлювати і видаляти контакти і їхні дані.",
   "PermissionFullLabel": "Повний доступ",
   "PermissionLabel": "Доступ",
@@ -27,7 +24,6 @@
     "phone": "Показувати ваш номер телефону",
     "profile": "Показувати дані профілю"
   },
-  "Title": "Авторизация застосунки",
   "UnexpectedError": "Непредвиденная помилка. Спробуйте знову.",
   "UnknownClientName": "Неизвестное застосунок",
   "WebappClientName": "Bondery"

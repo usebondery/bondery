@@ -113,14 +113,6 @@
       "node": "./dist/CopyableInput/index.js",
       "types": "./src/CopyableInput/index.ts"
     },
-    "./CornerLabeledButton": {
-      "@bondery/source": "./src/CornerLabeledButton/index.ts",
-      "development": "./src/CornerLabeledButton/index.ts",
-      "default": "./dist/CornerLabeledButton/index.js",
-      "import": "./dist/CornerLabeledButton/index.js",
-      "node": "./dist/CornerLabeledButton/index.js",
-      "types": "./src/CornerLabeledButton/index.ts"
-    },
     "./CountChip": {
       "@bondery/source": "./src/CountChip/index.ts",
       "development": "./src/CountChip/index.ts",
@@ -680,14 +672,6 @@
       "import": "./dist/CopyableInput/inputType.test.js",
       "node": "./dist/CopyableInput/inputType.test.js",
       "types": "./src/CopyableInput/inputType.test.ts"
-    },
-    "./CornerLabeledButton/CornerLabeledButton": {
-      "@bondery/source": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "development": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "default": "./dist/CornerLabeledButton/CornerLabeledButton.js",
-      "import": "./dist/CornerLabeledButton/CornerLabeledButton.js",
-      "node": "./dist/CornerLabeledButton/CornerLabeledButton.js",
-      "types": "./src/CornerLabeledButton/CornerLabeledButton.tsx"
     },
     "./CountChip/CountChip": {
       "@bondery/source": "./src/CountChip/CountChip.tsx",
@@ -1670,14 +1654,6 @@
       "default": [
         "./dist/CopyableInput/CopyableInput.js",
         "./src/CopyableInput/CopyableInput.tsx"
-      ]
-    },
-    "#CornerLabeledButton/CornerLabeledButton.js": {
-      "@bondery/source": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "development": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "default": [
-        "./dist/CornerLabeledButton/CornerLabeledButton.js",
-        "./src/CornerLabeledButton/CornerLabeledButton.tsx"
       ]
     },
     "#CountChip/CountChip.js": {

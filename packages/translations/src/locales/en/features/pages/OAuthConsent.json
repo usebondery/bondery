@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome Extension",
   "ConnectTitle": "Connect {app}?",
   "Deny": "Deny",
-  "Description": "{clientName} is requesting access to your Bondery account.",
   "ErrorTitle": "Couldn't authorize",
   "FailedText": "This request is no longer valid. Go back to the app and connect again.",
   "FailedTitle": "Couldn’t connect",
-  "InvalidRequest": "Invalid authorization request.",
   "LoopbackWarning": "This app is running on this computer (localhost). Continue only if you started it.",
-  "MissingAuthorizationId": "Missing authorization request. Please try again from the application.",
   "PermissionFullDescription": "Also create, update, and delete contacts and their data.",
   "PermissionFullLabel": "Full access",
   "PermissionLabel": "Access",
@@ -27,7 +24,6 @@
     "phone": "View your phone number",
     "profile": "View your profile information"
   },
-  "Title": "Authorize Application",
   "UnexpectedError": "An unexpected error occurred. Please try again.",
   "UnknownClientName": "Unknown application",
   "WebappClientName": "Bondery"

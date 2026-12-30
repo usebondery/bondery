@@ -1435,26 +1435,51 @@ export type LoginPageCatalog = {
   };
   CheckYourEmail: string;
   CheckYourEmailBody: string;
+  CheckYourEmailText: string;
+  ConfirmActions: {
+    add_passkey: string;
+    create_api_key: string;
+    create_carddav_device: string;
+    delete_account: string;
+    link_github: string;
+    link_linkedin: string;
+    revoke_api_key: string;
+    revoke_carddav_device: string;
+    revoke_mcp_consent: string;
+    rotate_carddav_device: string;
+    unlink_github: string;
+    unlink_linkedin: string;
+  };
+  ConfirmCheckYourEmailText: string;
   ConfirmDescription: string;
+  ConfirmLogInAgain: string;
   ConfirmMismatch: string;
   ConfirmStillStale: string;
   ConfirmTitle: string;
+  ConnectDescription: string;
+  ConnectTitle: string;
   ContinueWith: string;
   ContinueWithEmail: string;
   ContinueWithPasskey: string;
   Description: string;
   EmailLabel: string;
+  EmailMeALink: string;
   EmailPlaceholder: string;
   EmailSignInUnavailable: string;
+  EmailStepDescription: string;
+  EmailStepTitle: string;
   FormTitle: string;
   InvalidLinkBody: string;
+  InvalidLinkText: string;
   InvalidLinkTitle: string;
   LastUsed: string;
   LoadingContinueWith: string;
   LoadingContinueWithPasskey: string;
   LoadingSendLoginLink: string;
+  LogInAnotherWay: string;
   LogoAriaLabel: string;
   NoPasskeyFound: string;
+  OpenLinkOnThisDevice: string;
   OpenLinkOnThisDeviceOauth: string;
   Or: string;
   PasskeySignInFailed: string;
@@ -1481,6 +1506,7 @@ export type LoginPageCatalog = {
   Title: string;
   UnexpectedError: string;
   UnexpectedErrorMessage: string;
+  UseAnotherEmail: string;
 };
 
 export type MagicLinkEmailCatalog = {
@@ -2049,11 +2075,15 @@ export type NotFoundPageCatalog = {
 };
 
 export type OAuthConsentCatalog = {
+  AccountText: string;
   Approve: string;
   ChromeExtensionClientName: string;
+  ConnectTitle: string;
   Deny: string;
   Description: string;
   ErrorTitle: string;
+  FailedText: string;
+  FailedTitle: string;
   InvalidRequest: string;
   LoopbackWarning: string;
   MissingAuthorizationId: string;

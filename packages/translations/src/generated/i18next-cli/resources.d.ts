@@ -1031,7 +1031,6 @@ export default interface Resources {
       "unlink_linkedin": "You’re about to unlink LinkedIn."
     },
     "ConfirmCheckYourEmailText": "We sent a link to <email>{email}</email>. Use the button in the email to continue.",
-    "ConfirmDescription": "Before we continue, we need to verify it’s actually you.",
     "ConfirmLogInAgain": "Log in once more as <email>{email}</email>.",
     "ConfirmMismatch": "Couldn’t confirm this is the same account. Try another method.",
     "ConfirmStillStale": "This still needs a recent confirmation. Try another method.",
@@ -1136,13 +1135,10 @@ export default interface Resources {
     "ChromeExtensionClientName": "Bondery Chrome Extension",
     "ConnectTitle": "Connect {app}?",
     "Deny": "Deny",
-    "Description": "{clientName} is requesting access to your Bondery account.",
     "ErrorTitle": "Couldn't authorize",
     "FailedText": "This request is no longer valid. Go back to the app and connect again.",
     "FailedTitle": "Couldn’t connect",
-    "InvalidRequest": "Invalid authorization request.",
     "LoopbackWarning": "This app is running on this computer (localhost). Continue only if you started it.",
-    "MissingAuthorizationId": "Missing authorization request. Please try again from the application.",
     "PermissionFullDescription": "Also create, update, and delete contacts and their data.",
     "PermissionFullLabel": "Full access",
     "PermissionLabel": "Access",
@@ -1159,7 +1155,6 @@ export default interface Resources {
       "phone": "View your phone number",
       "profile": "View your profile information"
     },
-    "Title": "Authorize Application",
     "UnexpectedError": "An unexpected error occurred. Please try again.",
     "UnknownClientName": "Unknown application",
     "WebappClientName": "Bondery"

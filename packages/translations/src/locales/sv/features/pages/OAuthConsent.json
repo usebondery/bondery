@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome-tillägg",
   "ConnectTitle": "Ansluta {app}?",
   "Deny": "Neka",
-  "Description": "{clientName} vill komma åt ditt Bondery-konto.",
   "ErrorTitle": "Det gick inte att auktorisera",
   "FailedText": "Begäran är inte längre giltig. Gå tillbaka till appen och anslut igen.",
   "FailedTitle": "Det gick inte att ansluta",
-  "InvalidRequest": "Ogiltig auktoriseringsbegäran.",
   "LoopbackWarning": "Appen körs på den här datorn (localhost). Fortsätt bara om du startade den själv.",
-  "MissingAuthorizationId": "Auktoriseringsbegäran saknas. Försök igen via appen.",
   "PermissionFullDescription": "Får även skapa, uppdatera och ta bort kontakter och deras data.",
   "PermissionFullLabel": "Full åtkomst",
   "PermissionLabel": "Åtkomst",
@@ -27,7 +24,6 @@
     "phone": "Visa ditt telefonnummer",
     "profile": "Visa din profilinformation"
   },
-  "Title": "Auktorisera app",
   "UnexpectedError": "Ett oväntat fel inträffade. Försök igen.",
   "UnknownClientName": "Okänd app",
   "WebappClientName": "Bondery"

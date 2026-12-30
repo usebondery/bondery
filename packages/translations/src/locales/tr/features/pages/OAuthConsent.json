@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome uzantısı",
   "ConnectTitle": "{app} bağlansın mı?",
   "Deny": "Reddet",
-  "Description": "{clientName} Bondery hesabına erişim istiyor.",
   "ErrorTitle": "Yetkilendirme yapılamadı",
   "FailedText": "Bu istek artık geçerli değil. Uygulamaya dönüp yeniden bağlan.",
   "FailedTitle": "Bağlanılamadı",
-  "InvalidRequest": "Geçersiz yetkilendirme isteği.",
   "LoopbackWarning": "Bu uygulama bu bilgisayarda çalışıyor (localhost). Yalnızca sen başlattıysan devam et.",
-  "MissingAuthorizationId": "Yetkilendirme isteği eksik. Uygulamadan yeniden dene.",
   "PermissionFullDescription": "Kişileri ve verilerini oluşturma, güncelleme ve silme.",
   "PermissionFullLabel": "Tam erişim",
   "PermissionLabel": "Erişim",
@@ -27,7 +24,6 @@
     "phone": "Telefon numaranı görme",
     "profile": "Profil bilgilerini görme"
   },
-  "Title": "Uygulamayı yetkilendir",
   "UnexpectedError": "Beklenmeyen hata oluştu. Yeniden dene.",
   "UnknownClientName": "Bilinmeyen uygulama",
   "WebappClientName": "Bondery"

@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Bondery Chrome paplašinājums",
   "ConnectTitle": "Savienot {app}?",
   "Deny": "Noraidīt",
-  "Description": "{clientName} pieprasa piekļuvi tavam Bondery kontam.",
   "ErrorTitle": "Neizdevās autorizēties",
   "FailedText": "Šis pieprasījums vairs nav derīgs. Atgriezies lietotnē un savienojies vēlreiz.",
   "FailedTitle": "Neizdevās savienot",
-  "InvalidRequest": "Nederīgs autorizācijas pieprasījums.",
   "LoopbackWarning": "Šī lietotne darbojas šajā datorā (localhost). Turpini tikai tad, ja tu to palaisi.",
-  "MissingAuthorizationId": "Trūkst autorizācijas pieprasījuma. Mēģini vēlreiz no lietotnes.",
   "PermissionFullDescription": "Arī izveidot, atjaunināt un dzēst kontaktus un to datus.",
   "PermissionFullLabel": "Pilna piekļuve",
   "PermissionLabel": "Piekļuve",
@@ -27,7 +24,6 @@
     "phone": "Skatīt tavu tālruņa numuru",
     "profile": "Skatīt tava profila informāciju"
   },
-  "Title": "Autorizēt lietotni",
   "UnexpectedError": "Radās neparedzēta kļūda. Mēģini vēlreiz.",
   "UnknownClientName": "Nezināma lietotne",
   "WebappClientName": "Bondery"

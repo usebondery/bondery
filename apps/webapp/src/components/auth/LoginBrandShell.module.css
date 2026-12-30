@@ -1,0 +1,138 @@
+/* The page is one card: a purple panel and a sheet. Below `md` it fills the screen. */
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--mantine-spacing-xl);
+  background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8));
+}
+
+.card {
+  display: flex;
+  width: 100%;
+  max-width: 70rem;
+  height: calc(80dvh - var(--mantine-spacing-xl) * 2);
+  min-height: 32rem;
+  overflow: hidden;
+  background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-xl);
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.panel {
+  --art-size: 168px;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xl);
+  padding: var(--mantine-spacing-xl);
+}
+
+.top {
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  align-items: center;
+  min-height: 36px;
+}
+
+.panelBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.panelBody[data-art] {
+  align-items: center;
+}
+
+.sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--mantine-spacing-xl);
+  overflow-y: auto;
+}
+
+/* Auto margins center the content, and still let tall content scroll. */
+.content {
+  width: 100%;
+  max-width: 24rem;
+  margin-block: auto;
+}
+
+@media (max-width: 61.99em) {
+  .page {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    background: var(--mantine-color-body);
+  }
+
+  .card {
+    flex: 1;
+    flex-direction: column;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background: var(--mantine-color-body);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .panel {
+    --art-size: 124px;
+
+    gap: var(--mantine-spacing-md);
+    padding: calc(26px + env(safe-area-inset-top)) calc(26px + env(safe-area-inset-right)) 60px
+      calc(26px + env(safe-area-inset-left));
+  }
+
+  .panel[data-art] {
+    flex: none;
+  }
+
+  .panel[data-compact] {
+    --art-size: 76px;
+
+    gap: 6px;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: 54px;
+  }
+
+  .panelBody {
+    justify-content: flex-end;
+  }
+
+  /* The sheet overlaps the panel, so its round corners show the purple behind them. */
+  .sheet {
+    position: relative;
+    flex: none;
+    padding: 30px calc(var(--mantine-spacing-md) + env(safe-area-inset-right))
+      calc(24px + env(safe-area-inset-bottom))
+      calc(var(--mantine-spacing-md) + env(safe-area-inset-left));
+    margin-top: -34px;
+    overflow: visible;
+    background: var(--mantine-color-body);
+    border-radius: 30px 30px 0 0;
+  }
+
+  .sheet[data-fill] {
+    flex: 1;
+  }
+
+  .content {
+    margin-block: 0;
+  }
+
+  .sheet[data-center] .content {
+    margin-block: auto;
+  }
+}

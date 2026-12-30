@@ -26,7 +26,6 @@
     "unlink_linkedin": "Du bist dabei, die Verknüpfung mit LinkedIn zu entfernen."
   },
   "ConfirmCheckYourEmailText": "Wir haben einen Link an <email>{email}</email> geschickt. Klick in der E-Mail auf den Button, um fortzufahren.",
-  "ConfirmDescription": "Bevor wir fortfahren, müssen wir bestätigen, dass du es wirklich bist.",
   "ConfirmLogInAgain": "Melde dich noch einmal als <email>{email}</email> an.",
   "ConfirmMismatch": "Es ließ sich nicht bestätigen, dass es dasselbe Konto ist. Versuch eine andere Methode.",
   "ConfirmStillStale": "Diese Aktion braucht immer noch eine aktuelle Bestätigung. Versuch eine andere Methode.",

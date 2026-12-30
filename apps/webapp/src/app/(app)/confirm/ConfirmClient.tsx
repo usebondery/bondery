@@ -9,8 +9,10 @@ import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oau
 import { notifications } from "@mantine/notifications";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { type LoginBusyAction, SocialLoginCard } from "@/components/auth/SocialLoginCard";
+import { ConfirmCard } from "@/components/auth/ConfirmCard";
+import type { LoginBusyAction } from "@/components/auth/SocialLoginCard";
 import { createWebappAuthClient } from "@/lib/auth/client";
+import { stripTransientAuthErrorFromLocation } from "@/lib/auth/magic-link-urls";
 import { notifyPasskeyLoginError } from "@/lib/auth/notify-passkey-login-error";
 import {
   baIdentityMatchesBff,
@@ -170,6 +172,7 @@ export function ConfirmClient({
         }),
       );
       setMethodPickerOpen(true);
+      stripTransientAuthErrorFromLocation();
       return;
     }
     if (!settingsResult?.data) {
@@ -296,30 +299,19 @@ export function ConfirmClient({
   const showMethods = methodPickerOpen && !settingsPending && !passkeysPending;
 
   return (
-    <SocialLoginCard
-      allowedOAuthProviders={showMethods ? allowedOAuthProviders : []}
-      authClient={authClient}
+    <ConfirmCard
+      accountEmail={bff.email}
+      allowedOAuthProviders={allowedOAuthProviders}
       busyAction={busyAction}
       cancelHref={reconfirmSettingsRoute(purpose)}
-      continueUrl={magicLinkUrls.callbackURL}
-      description={t("ConfirmDescription")}
-      getPasskeyTestId="confirm-passkey"
-      getProviderTestId={(providerKey) =>
-        providerKey === "github" ? "confirm-github" : `confirm-${providerKey}`
-      }
+      hasPasskey={passkeys.length > 0}
       lastUsedLoginMethod={lastUsedLoginMethod}
-      leftContent="shield"
       loading={!showMethods}
-      lockedEmail={showMethods ? bff.email : ""}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
       onPasskeyClick={() => detachPromise(handlePasskeyLogin())}
       onProviderClick={handleOAuthLogin}
-      pollForSession={false}
-      showPasskey={showMethods && passkeys.length > 0}
-      showTerms={false}
-      surface="webapp"
-      title={t("ConfirmTitle")}
+      purpose={purpose}
       websiteUrl={websiteUrl}
     />
   );

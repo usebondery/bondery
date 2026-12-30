@@ -26,7 +26,6 @@
     "unlink_linkedin": "Most leválasztod a LinkedInt."
   },
   "ConfirmCheckYourEmailText": "Linket küldtünk a(z) <email>{email}</email> címre. A folytatáshoz kattints az e-mailben lévő gombra.",
-  "ConfirmDescription": "Mielőtt továbbmegyünk, meg kell erősítenünk, hogy valóban te vagy az.",
   "ConfirmLogInAgain": "Jelentkezz be még egyszer ezzel a címmel: <email>{email}</email>.",
   "ConfirmMismatch": "Nem sikerült megerősíteni, hogy ugyanaz a fiók. Próbálj más módszert.",
   "ConfirmStillStale": "Ehhez még mindig friss megerősítés kell. Próbálj más módszert.",

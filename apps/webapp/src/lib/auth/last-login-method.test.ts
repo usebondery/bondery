@@ -6,6 +6,7 @@ import {
   isLastUsedPasskey,
   isMagicLinkVerifyErrorCode,
   resolveAnalyticsLoginMethod,
+  resolveFilledLoginMethod,
 } from "./last-login-method.js";
 
 describe("last login method matching", () => {
@@ -40,5 +41,26 @@ describe("last login method matching", () => {
     assert.equal(isMagicLinkVerifyErrorCode("oauth"), false);
     assert.equal(isMagicLinkVerifyErrorCode("internal_server_error"), false);
     assert.equal(isMagicLinkVerifyErrorCode(null), false);
+  });
+});
+
+describe("filled login method", () => {
+  const offered = ["linkedin", "github", "passkey", "email"] as const;
+
+  it("fills only the last used method", () => {
+    assert.equal(resolveFilledLoginMethod("linkedin_oidc", offered), "linkedin");
+    assert.equal(resolveFilledLoginMethod("github", offered), "github");
+    assert.equal(resolveFilledLoginMethod("passkey", offered), "passkey");
+    assert.equal(resolveFilledLoginMethod("magic-link", offered), "email");
+  });
+
+  it("fills all methods when the last one is unknown", () => {
+    assert.equal(resolveFilledLoginMethod(null, offered), null);
+    assert.equal(resolveFilledLoginMethod("google", offered), null);
+  });
+
+  it("fills all methods when this page does not offer the last one", () => {
+    assert.equal(resolveFilledLoginMethod("github", ["linkedin", "email"]), null);
+    assert.equal(resolveFilledLoginMethod("passkey", []), null);
   });
 });

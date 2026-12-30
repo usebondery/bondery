@@ -4,13 +4,10 @@
   "ChromeExtensionClientName": "Rozšírenie Bondery pre Chrome",
   "ConnectTitle": "Želiš povezati {app}?",
   "Deny": "Zamietnut",
-  "Description": "{clientName} žiada o prístup k vášmu účtu Bondery.",
   "ErrorTitle": "Avtorizacija ni uspela",
   "FailedText": "Ta zahteva ni več veljavna. Vrni se v aplikacijo in poskusi znova.",
   "FailedTitle": "Povezava ni uspela",
-  "InvalidRequest": "Neplatná autorizačná požiadavka.",
   "LoopbackWarning": "Táto aplikácia beží na tomto počítači (localhost). Nadaljuj, len ak ste ju spustili vy.",
-  "MissingAuthorizationId": "Chýba autorizačná požiadavka. Poskusi to znova z aplikácie.",
   "PermissionFullDescription": "Može tiež zakladat, upravovat a mazat stiki a ich údaje.",
   "PermissionFullLabel": "Plný prístup",
   "PermissionLabel": "Prístup",
@@ -27,7 +24,6 @@
     "phone": "Zobrazit vaše telefónne číslo",
     "profile": "Zobrazit informácie o vašom profile"
   },
-  "Title": "Autorizácia aplikácie",
   "UnexpectedError": "Došlo k neočakávanej chybe. Poskusi to znova.",
   "UnknownClientName": "Neznáma aplikácia",
   "WebappClientName": "Bondery"
