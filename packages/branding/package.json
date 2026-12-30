@@ -199,6 +199,14 @@
       "node": "./dist/react/BrandIcon.js",
       "types": "./src/react/BrandIcon.tsx"
     },
+    "./react/SignInArt": {
+      "@bondery/source": "./src/react/SignInArt.tsx",
+      "development": "./src/react/SignInArt.tsx",
+      "default": "./dist/react/SignInArt.js",
+      "import": "./dist/react/SignInArt.js",
+      "node": "./dist/react/SignInArt.js",
+      "types": "./src/react/SignInArt.tsx"
+    },
     "./react/index.d": {
       "@bondery/source": "./src/react/index.d.ts",
       "development": "./src/react/index.d.ts",
@@ -206,6 +214,14 @@
       "import": "./dist/react/index.d.js",
       "node": "./dist/react/index.d.js",
       "types": "./src/react/index.d.ts"
+    },
+    "./react/signInArt.test": {
+      "@bondery/source": "./src/react/signInArt.test.ts",
+      "development": "./src/react/signInArt.test.ts",
+      "default": "./dist/react/signInArt.test.js",
+      "import": "./dist/react/signInArt.test.js",
+      "node": "./dist/react/signInArt.test.js",
+      "types": "./src/react/signInArt.test.ts"
     },
     "./spacing": {
       "@bondery/source": "./src/spacing.ts",
@@ -337,6 +353,14 @@
       "default": [
         "./dist/react/BrandIcon.js",
         "./src/react/BrandIcon.tsx"
+      ]
+    },
+    "#react/SignInArt.js": {
+      "@bondery/source": "./src/react/SignInArt.tsx",
+      "development": "./src/react/SignInArt.tsx",
+      "default": [
+        "./dist/react/SignInArt.js",
+        "./src/react/SignInArt.tsx"
       ]
     }
   },

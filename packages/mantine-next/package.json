@@ -57,6 +57,14 @@
       "node": "./dist/BrandMark/index.js",
       "types": "./src/BrandMark/index.ts"
     },
+    "./ButtonStack": {
+      "@bondery/source": "./src/ButtonStack/index.ts",
+      "development": "./src/ButtonStack/index.ts",
+      "default": "./dist/ButtonStack/index.js",
+      "import": "./dist/ButtonStack/index.js",
+      "node": "./dist/ButtonStack/index.js",
+      "types": "./src/ButtonStack/index.ts"
+    },
     "./CharacterCount": {
       "@bondery/source": "./src/CharacterCount/index.ts",
       "development": "./src/CharacterCount/index.ts",
@@ -472,6 +480,30 @@
       "import": "./dist/BrandMark/BrandMark.js",
       "node": "./dist/BrandMark/BrandMark.js",
       "types": "./src/BrandMark/BrandMark.tsx"
+    },
+    "./ButtonStack/ButtonStack": {
+      "@bondery/source": "./src/ButtonStack/ButtonStack.tsx",
+      "development": "./src/ButtonStack/ButtonStack.tsx",
+      "default": "./dist/ButtonStack/ButtonStack.js",
+      "import": "./dist/ButtonStack/ButtonStack.js",
+      "node": "./dist/ButtonStack/ButtonStack.js",
+      "types": "./src/ButtonStack/ButtonStack.tsx"
+    },
+    "./ButtonStack/StackButton": {
+      "@bondery/source": "./src/ButtonStack/StackButton.tsx",
+      "development": "./src/ButtonStack/StackButton.tsx",
+      "default": "./dist/ButtonStack/StackButton.js",
+      "import": "./dist/ButtonStack/StackButton.js",
+      "node": "./dist/ButtonStack/StackButton.js",
+      "types": "./src/ButtonStack/StackButton.tsx"
+    },
+    "./ButtonStack/buttonStack.test": {
+      "@bondery/source": "./src/ButtonStack/buttonStack.test.ts",
+      "development": "./src/ButtonStack/buttonStack.test.ts",
+      "default": "./dist/ButtonStack/buttonStack.test.js",
+      "import": "./dist/ButtonStack/buttonStack.test.js",
+      "node": "./dist/ButtonStack/buttonStack.test.js",
+      "types": "./src/ButtonStack/buttonStack.test.ts"
     },
     "./CharacterCount/characterCountSection": {
       "@bondery/source": "./src/CharacterCount/characterCountSection.tsx",
@@ -928,6 +960,14 @@
       "import": "./dist/LinkCard/LinkCard.js",
       "node": "./dist/LinkCard/LinkCard.js",
       "types": "./src/LinkCard/LinkCard.tsx"
+    },
+    "./Loader/loader.test": {
+      "@bondery/source": "./src/Loader/loader.test.ts",
+      "development": "./src/Loader/loader.test.ts",
+      "default": "./dist/Loader/loader.test.js",
+      "import": "./dist/Loader/loader.test.js",
+      "node": "./dist/Loader/loader.test.js",
+      "types": "./src/Loader/loader.test.ts"
     },
     "./LogoIcon/LogoIcon": {
       "@bondery/source": "./src/LogoIcon/LogoIcon.tsx",
@@ -1542,6 +1582,22 @@
       "default": [
         "./dist/BrandMark/BrandMark.js",
         "./src/BrandMark/BrandMark.tsx"
+      ]
+    },
+    "#ButtonStack/ButtonStack.js": {
+      "@bondery/source": "./src/ButtonStack/ButtonStack.tsx",
+      "development": "./src/ButtonStack/ButtonStack.tsx",
+      "default": [
+        "./dist/ButtonStack/ButtonStack.js",
+        "./src/ButtonStack/ButtonStack.tsx"
+      ]
+    },
+    "#ButtonStack/StackButton.js": {
+      "@bondery/source": "./src/ButtonStack/StackButton.tsx",
+      "development": "./src/ButtonStack/StackButton.tsx",
+      "default": [
+        "./dist/ButtonStack/StackButton.js",
+        "./src/ButtonStack/StackButton.tsx"
       ]
     },
     "#CharacterCount/characterCountSection.js": {

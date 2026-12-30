@@ -114,6 +114,10 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         withPadding: false,
       },
     },
+    // `Loader/loader.css` draws the ring loader on this class.
+    Loader: {
+      classNames: { root: "ringLoader" },
+    },
     Menu: {
       defaultProps: {
         shadow: "md",

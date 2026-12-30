@@ -7,6 +7,12 @@ export {
   renderActionIconGraphic,
 } from "#ActionIconButton/index.js";
 export { BrandMark, type BrandMarkProps } from "#BrandMark/index.js";
+export {
+  ButtonStack,
+  type ButtonStackProps,
+  StackButton,
+  type StackButtonProps,
+} from "#ButtonStack/index.js";
 export { characterCountSection } from "#CharacterCount/index.js";
 export { Checkbox, type CheckboxProps } from "#Checkbox/index.js";
 export { ClockTime, type ClockTimeProps } from "#ClockTime/index.js";
