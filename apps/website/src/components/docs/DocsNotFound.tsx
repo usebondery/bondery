@@ -28,7 +28,15 @@ const STARTING_POINTS = [
 export function DocsNotFound() {
   return (
     <DocsFrame>
-      <Stack align="center" gap="xl" justify="center" mih="60vh" pb="xl">
+      {/* The column is as tall as the sidebar beside it, so the block sits in the middle of both. */}
+      <Stack
+        align="center"
+        gap="xl"
+        h={{ lg: "100%" }}
+        justify="center"
+        mih="60vh"
+        pb={{ base: "xl", lg: 0 }}
+      >
         <UnansweredChat greeting={docs.NotFound.Greeting} receipt={docs.NotFound.Read} />
         <Stack align="center" gap="xs">
           <Title order={1} size="h2" ta="center" textWrap="balance">
