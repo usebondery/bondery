@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+<defs><linearGradient id="si-mail-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#faedff"/></linearGradient><linearGradient id="si-mail-tint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edd9f7"/><stop offset="1" stop-color="#d8b1ea"/></linearGradient><linearGradient id="si-mail-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a34bcb"/><stop offset="1" stop-color="#7a2aa0"/></linearGradient></defs>
+<rect x="8" y="19" width="80" height="58" rx="18" fill="url(#si-mail-light)"/>
+<path d="M13.2 25.6C16.4 21.5 21 19 26 19h44c5 0 9.600 2.500 12.800 6.600L58.200 46.200a16 16 0 0 1-20.400 0z" fill="url(#si-mail-tint)" stroke="url(#si-mail-tint)" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -2,15 +2,15 @@
 
 The kit lives in `design/kit/`, not in this skill, because skills are copied to a second folder.
 
-| File                        | What it has                                                       |
-| --------------------------- | ----------------------------------------------------------------- |
-| `design/flows/*.mjs`        | One file per board                                                |
-| `design/kit/index.mjs`      | The pieces. The comments there explain the options                |
-| `design/kit/art.mjs`        | The two-tint drawings for sign-in pages                           |
-| `design/kit/*.css`          | The styles: `board`, `screen` and `app`. Classes start with `wf-` |
-| `design/kit/page.mjs`       | Puts the page together, with colors from the brand                |
-| `design/kit/check.mjs`      | The check in the browser and the preview images                   |
-| `scripts/dev/wireframe.mjs` | The command                                                       |
+| File                                         | What it has                                                       |
+| -------------------------------------------- | ----------------------------------------------------------------- |
+| `design/flows/*.mjs`                         | One file per board                                                |
+| `design/kit/index.mjs`                       | The pieces. The comments there explain the options                |
+| `packages/branding/src/assets/sign-in/*.svg` | The two-tint drawings for sign-in pages                           |
+| `design/kit/*.css`                           | The styles: `board`, `screen` and `app`. Classes start with `wf-` |
+| `design/kit/page.mjs`                        | Puts the page together, with colors from the brand                |
+| `design/kit/check.mjs`                       | The check in the browser and the preview images                   |
+| `scripts/dev/wireframe.mjs`                  | The command                                                       |
 
 ## A flow file
 
@@ -51,7 +51,7 @@ export const styles = "";
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
 | The board  | `section`, `row`, `label`, `strip`, `bullets`                                                                              |
 | Screens    | `phone`, `desktop`                                                                                                         |
-| Sign-in    | `brandPanel`, `sheet`, `split`, `art`, `logo`                                                                              |
+| Sign-in    | `brandPanel`, `sheet`, `split`, `glassArt`, `logo`                                                                         |
 | App pages  | `topBar`, `content`, `card`, `listRow`, `tile`, `avatars`, `searchButton`, `modal`                                         |
 | Form parts | `heading`, `button`, `buttonStack`, `field`, `search`, `option`, `notice`, `checklist`, `finePrint`, `spinner`, `keyboard` |
 | Icons      | `icon("Mail")`: any Tabler icon, without the word `Icon`                                                                   |
@@ -63,6 +63,6 @@ export const styles = "";
 - **The chat theme leaks in.** A `.dark .button` rule also matches a light screen when the chat is dark. The kit uses `data-theme` on the screen, and the check compares both.
 - **Icons in centered buttons do not line up.** Each button centers its own text. `buttonStack({ align: "center" })` shares the columns. Its column gap must stay 0, or the group moves off center.
 - **A badge does not fit at 320px.** Pass `isBadgeBelow`.
-- **Outline icons look empty when large.** Use a filled icon or a drawing from `art`.
+- **Outline icons look empty when large.** Use a filled icon or a drawing from `glassArt`.
 - **A page name is used once.** The chat keeps the page, so each run writes a new file name.
 - **The font needs a connection.** Without Lexend the widths are wrong, and the check says so.

@@ -57,6 +57,15 @@ The import tiles in Settings → Sources show the contacts app each file comes f
 
 Use an icon only to name the product it stands for.
 
+## Sign-in drawings (`src/assets/sign-in`)
+
+Our own drawings for the brand panel of the login, connect and confirm pages. They are white and light purple, so they need a purple background. They sit on a glass tile, which is a style and not part of the file.
+
+- The canvas is 96 × 96. Corners and line ends are round, and the tints come from `BRAND_PRIMARY_SHADES`.
+- A new drawing uses its own prefix for the `id` values, because several drawings can be on one page.
+
+`pnpm run wireframe -- login` shows all of them.
+
 ## Store badges (`src/assets/store-badges`)
 
 The "Get it on" badges link to an app's page in a store. `pnpm run generate:store-badges` embeds each source SVG, unchanged, in `storeBadges.generated.ts`. The script refuses a file with a script, an event handler, an embedded raster image or an external reference. English badges only.

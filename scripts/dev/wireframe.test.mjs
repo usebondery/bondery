@@ -33,7 +33,7 @@ it("the colors come from the brand package", () => {
 
 it("a wrong name fails with a clear message", () => {
   assert.throws(() => kit.icon("NoSuchIcon"), UNKNOWN_ICON);
-  assert.throws(() => kit.art("nothing", 100), UNKNOWN_DRAWING);
+  assert.throws(() => kit.glassArt("nothing", 100), UNKNOWN_DRAWING);
   assert.throws(
     () => buildPage({ render: () => [], status: "done", title: "Wrong" }),
     NEEDS_STATUS,

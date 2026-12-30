@@ -73,12 +73,12 @@
 
 .wf-brand[data-art] {
   flex: none;
-  gap: 6px;
+  gap: 16px;
 }
 
 .wf-brand[data-compact] {
-  gap: 0;
-  padding-block: 20px 50px;
+  gap: 6px;
+  padding-block: 20px 54px;
 }
 
 .wf-brand-top {
@@ -91,6 +91,21 @@
 .wf-brand-art {
   display: grid;
   place-items: center;
+}
+
+.wf-glass {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 10%));
+  border-radius: 30%;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 22%),
+    inset 0 1.5px 0 rgb(255 255 255 / 35%),
+    0 14px 30px rgb(74 16 105 / 28%);
+}
+
+.wf-glass svg {
+  filter: drop-shadow(0 5px 8px rgb(74 16 105 / 26%));
 }
 
 .wf-sheet {
@@ -300,6 +315,10 @@
   border-color: var(--wf-primary);
 }
 
+.wf-option[data-disabled] {
+  opacity: 0.5;
+}
+
 .wf-option p {
   font-size: 14px;
 }
@@ -354,12 +373,31 @@
 }
 
 .wf-spinner {
-  inline-size: 48px;
-  block-size: 48px;
   margin: auto;
-  border: 5px solid color-mix(in srgb, var(--wf-primary) 20%, transparent);
-  border-block-start-color: var(--wf-primary);
-  border-radius: 50%;
+  color: var(--wf-accent);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 5;
+  animation: wf-turn 1.2s linear infinite;
+}
+
+.wf-button-icon .wf-spinner {
+  color: inherit;
+}
+
+.wf-spinner circle:first-child {
+  opacity: 0.25;
+}
+
+.wf-spinner circle:last-child {
+  stroke-linecap: round;
+  stroke-dasharray: 30 70;
+}
+
+@keyframes wf-turn {
+  to {
+    rotate: 1turn;
+  }
 }
 
 .wf-keyboard {

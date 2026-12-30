@@ -1,8 +1,19 @@
 /** Log in, connect an app and confirm it's you. Rules: bondery-ux, references/product/login.md. */
 const ACCOUNT = "<b>ada@example.com</b>";
-const PHONE_ART = 136;
-const COMPACT_ART = 88;
-const DESKTOP_ART = 160;
+const PHONE_ART = 124;
+const COMPACT_ART = 76;
+const DESKTOP_ART = 168;
+const DRAWINGS = [
+  { drawing: "mail", name: "Type your email" },
+  { drawing: "mail-open", name: "Check your email" },
+  { drawing: "mail-expired", name: "Link expired" },
+  { drawing: "shield", name: "Confirm it’s you" },
+  { drawing: "connect", name: "Connect an app" },
+  { drawing: "browser", name: "Browser extension" },
+  { drawing: "connect-failed", name: "Couldn’t connect" },
+];
+/** The five sizes of the loader in Mantine, from xs to xl. */
+const LOADER_SIZES = [18, 22, 36, 44, 58];
 
 export const title = "Log in, connect an app and confirm";
 export const status = "proposed";
@@ -20,17 +31,23 @@ export function render(kit) {
     { icon: "Fingerprint", id: "passkey", label: "Continue with passkey" },
     { icon: "Mail", id: "email", label: "Continue with email" },
   ];
-  // The order never changes. Only the style marks the method that was used last.
-  const signInMethods = ({ isBadgeBelow, lastUsed } = {}) => {
-    const lastTone = lastUsed === "email" ? "primary" : lastUsed;
-    const buttons = methods.map(({ icon, iconColor, id, label }) => ({
-      badge: id === lastUsed ? "Last used" : undefined,
-      icon,
-      iconColor,
-      isBadgeBelow,
-      label,
-      tone: id === lastUsed ? lastTone : undefined,
-    }));
+  // The order never changes. All methods have their color until we know which one was used last.
+  const signInMethods = ({ busy, isBadgeBelow, lastUsed, unavailable } = {}) => {
+    const buttons = methods.map(({ icon, iconColor, id, label }) => {
+      const isBusy = id === busy;
+      const hasColor = lastUsed === undefined || id === lastUsed;
+      const color = id === "email" ? "primary" : id;
+      return {
+        badge: id === lastUsed ? "Last used" : undefined,
+        icon,
+        iconColor,
+        isBadgeBelow,
+        isDisabled: id === unavailable || (busy !== undefined && !isBusy),
+        isLoading: isBusy,
+        label: isBusy ? label.replace("Continue", "Continuing").concat("…") : label,
+        tone: hasColor ? color : undefined,
+      };
+    });
     return kit.buttonStack({}, ...buttons);
   };
 
@@ -38,6 +55,12 @@ export function render(kit) {
     "By continuing, you agree to our <u>Terms</u> and <u>Privacy Policy</u>.",
   );
   const slogan = "<h3>The open-source personal CRM for building better bonds.</h3>";
+  const benefits = kit.checklist(
+    "Free forever",
+    "Import data from socials",
+    "Plug in your own apps",
+  );
+  const marketing = `<div>${slogan}<div class="login-benefits">${benefits}</div></div><span></span>`;
   const welcome = (lastUsed) => [
     kit.heading("Welcome", "Log in or create an account."),
     signInMethods({ lastUsed }),
@@ -56,17 +79,16 @@ export function render(kit) {
     );
   const connectHeading = (app) =>
     kit.heading(`Connect ${app}?`, `${app} wants to use the Bondery account ${ACCOUNT}.`);
-  const access = [
-    kit.option({
-      isSelected: true,
-      text: "Search and read your contacts and their data.",
-      title: "Read only",
-    }),
-    kit.option({
-      text: "Also create, update, and delete contacts and their data.",
-      title: "Full access",
-    }),
-  ];
+  const readOnly = kit.option({
+    isSelected: true,
+    text: "Search and read your contacts and their data.",
+    title: "Read only",
+  });
+  const fullAccess = {
+    text: "Also create, update, and delete contacts and their data.",
+    title: "Full access",
+  };
+  const access = [readOnly, kit.option(fullAccess)];
   const decision = kit.buttonStack(
     { align: "center" },
     { icon: "Check", label: "Approve", tone: "primary" },
@@ -92,7 +114,7 @@ export function render(kit) {
       kit.brandPanel({
         hasBack,
         isCompact,
-        visual: kit.art(drawing, isCompact ? COMPACT_ART : PHONE_ART),
+        visual: kit.glassArt(drawing, isCompact ? COMPACT_ART : PHONE_ART),
       }),
       kit.sheet({}, ...content),
     );
@@ -105,58 +127,110 @@ export function render(kit) {
   const desktopStep = (name, drawing, ...content) =>
     kit.desktop(
       { title: name },
-      kit.split(kit.brandPanel({ visual: kit.art(drawing, DESKTOP_ART) }), ...content),
+      kit.split(kit.brandPanel({ visual: kit.glassArt(drawing, DESKTOP_ART) }), ...content),
     );
   const buttonGroup = (screen, options) =>
     kit.phone({ isFit: true, ...screen }, signInMethods(options));
 
+  const toast = (heading, text) =>
+    `<div class="login-toast">${kit.icon("AlertCircle", { size: 24 })}<div><b>${heading}</b><p>${text}</p></div></div>`;
+  const pictures = (size) =>
+    kit.strip(...DRAWINGS.map(({ drawing, name }) => kit.glassArt(drawing, size) + name));
+  const oldLoader = (size) => `<span class="login-old-loader" style="--size:${size}px"></span>`;
+  const loaders = (name, draw) =>
+    `<div class="login-loaders"><b>${name}</b>${LOADER_SIZES.map(draw).join("")}</div>`;
+  const loaderScreen = (screen) =>
+    kit.phone(
+      { isFit: true, ...screen },
+      loaders("Today", oldLoader),
+      loaders("New", kit.spinner),
+      kit.buttonStack(
+        {},
+        { icon: "Mail", isLoading: true, label: "Sending login link…", tone: "primary" },
+        { icon: "Mail", isLoading: true, label: "Loading more people…" },
+      ),
+    );
+
   return [
     kit.section(
-      "1. The buttons",
+      "1. The pictures",
+      "Seven drawings in two tints, on one glass tile. Every corner is round, like the logo.",
+      pictures(92),
+      kit.label("Small", "Next to the keyboard, where space is tight."),
+      pictures(56),
+    ),
+    kit.section(
+      "2. The loader",
+      "Changes in the whole app. The arc gets round ends and runs in a full ring.",
+      kit.row(loaderScreen({ title: "Light" }), loaderScreen({ theme: "dark", title: "Dark" })),
+    ),
+    kit.section(
+      "3. The buttons",
       "The order never changes. Icons share one line, labels share one line.",
       kit.row(
         buttonGroup({
-          note: "No button stands out, because we know nothing yet.",
+          note: "All in color, because we don’t know the last one.",
           title: "First visit, or cookies cleared",
         }),
         buttonGroup(
-          { note: "Same place, now in its own color.", title: "LinkedIn was used last" },
+          { note: "It keeps its color. The others step back.", title: "LinkedIn was used last" },
           { lastUsed: "linkedin" },
         ),
         buttonGroup({ title: "GitHub was used last" }, { lastUsed: "github" }),
+        buttonGroup({ title: "Passkey was used last" }, { lastUsed: "passkey" }),
         buttonGroup({ title: "Email was used last" }, { lastUsed: "email" }),
+        buttonGroup(
+          { note: "The loader takes the place of the icon.", title: "After a tap" },
+          { busy: "github" },
+        ),
+        buttonGroup(
+          { note: "Self-hosted, without GitHub login.", title: "Method not set up" },
+          { unavailable: "github" },
+        ),
         buttonGroup(
           { note: "The badge goes below the label.", title: "Very small phone", width: 320 },
           { isBadgeBelow: true, lastUsed: "linkedin" },
         ),
-        buttonGroup(
-          { note: "Black turns white, so it stands out.", theme: "dark", title: "Dark theme" },
-          { lastUsed: "github" },
-        ),
+        buttonGroup({
+          note: "GitHub black turns white, so it shows.",
+          theme: "dark",
+          title: "Dark, first visit",
+        }),
+        buttonGroup({ theme: "dark", title: "Dark, GitHub last" }, { lastUsed: "github" }),
       ),
     ),
     kit.section(
-      "2. Log in",
+      "4. Log in",
       "Title, text and buttons start at the same edge.",
       kit.row(
-        loginScreen({ note: "All buttons equal.", title: "First visit" }),
+        loginScreen({ note: "All methods in color.", title: "First visit" }),
         loginScreen(
-          { note: "Only the look of one button changes.", title: "Coming back" },
+          { note: "Only the last used one keeps its color.", title: "Coming back" },
           "linkedin",
         ),
         loginScreen(
           { note: "Same purple, dark sheet.", theme: "dark", title: "Dark theme" },
           "email",
         ),
+        kit.phone(
+          { note: "Says what to do instead. Cancelling shows nothing.", title: "Passkey failed" },
+          kit.brandPanel({ text: slogan }),
+          kit.sheet({ isFill: false }, ...welcome("passkey")),
+          toast("Authentication error", "Passkey timed out. Try again."),
+        ),
       ),
     ),
     kit.section(
-      "3. Log in with email",
+      "5. Log in with email",
       "Each step has one drawing, centered in the purple.",
       kit.row(
         kit.phone(
           { note: "The button stays above the keyboard.", title: "Type your email" },
-          kit.brandPanel({ hasBack: true, isCompact: true, visual: kit.art("mail", COMPACT_ART) }),
+          kit.brandPanel({
+            hasBack: true,
+            isCompact: true,
+            visual: kit.glassArt("mail", COMPACT_ART),
+          }),
           kit.sheet(
             {},
             kit.heading("What’s your email?", "We’ll send you a login link."),
@@ -170,7 +244,7 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "mailOpen",
+            drawing: "mail-open",
             hasBack: true,
             note: "Its own step, not a message that disappears.",
             title: "Check your email",
@@ -180,7 +254,21 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "mailExpired",
+            drawing: "mail-open",
+            hasBack: true,
+            note: "After 30 seconds.",
+            title: "Send it again",
+          },
+          checkEmail("Tap"),
+          kit.buttonStack(
+            { align: "center" },
+            { icon: "MailForward", label: "Resend sign-in link" },
+            { label: "Use another email", tone: "text" },
+          ),
+        ),
+        step(
+          {
+            drawing: "mail-expired",
             note: "Opened too late, or for the second time.",
             title: "Link no longer works",
           },
@@ -194,7 +282,7 @@ export function render(kit) {
       ),
     ),
     kit.section(
-      "4. Connect an app",
+      "6. Connect an app",
       "AI assistants and the browser extension. It starts in the app, and returns there after Approve.",
       kit.row(
         step(
@@ -209,7 +297,7 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "mailOpen",
+            drawing: "mail-open",
             hasBack: true,
             note: "This link must open on the same device.",
             title: "Step 1, with email",
@@ -229,6 +317,17 @@ export function render(kit) {
           },
           connectHeading("Claude"),
           ...access,
+          decision,
+        ),
+        step(
+          {
+            drawing: "connect",
+            note: "The app did not ask for more, so Full access is off.",
+            title: "App that only reads",
+          },
+          connectHeading("Claude"),
+          readOnly,
+          kit.option({ ...fullAccess, isDisabled: true }),
           decision,
         ),
         step(
@@ -264,7 +363,7 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "connectFailed",
+            drawing: "connect-failed",
             note: "One sentence on what to do next.",
             title: "It failed",
           },
@@ -282,7 +381,7 @@ export function render(kit) {
       ),
     ),
     kit.section(
-      "5. Confirm it’s you",
+      "7. Confirm it’s you",
       "Before a sensitive change, such as a new API key or deleting the account.",
       kit.row(
         step(
@@ -296,7 +395,7 @@ export function render(kit) {
         ),
         step(
           {
-            drawing: "mailOpen",
+            drawing: "mail-open",
             hasBack: true,
             note: "“Email me a link” sends it at once.",
             title: "Email sent",
@@ -311,7 +410,25 @@ export function render(kit) {
           {
             drawing: "shield",
             hasBack: true,
-            note: "The panel is there from the start, so nothing jumps.",
+            note: "No cookie, so both are in color. Only linked methods show.",
+            title: "Last method unknown",
+          },
+          kit.heading(
+            "Confirm it’s you",
+            `You’re about to create an API key. Log in once more as ${ACCOUNT}.`,
+          ),
+          kit.buttonStack(
+            {},
+            { icon: "BrandGithubFilled", label: "Continue with GitHub", tone: "github" },
+            { icon: "Mail", label: "Email me a link", tone: "primary" },
+            { label: "Cancel", tone: "text" },
+          ),
+        ),
+        step(
+          {
+            drawing: "shield",
+            hasBack: true,
+            note: "The new loader. The panel is there from the start.",
             title: "Loading",
           },
           kit.spinner(),
@@ -319,22 +436,22 @@ export function render(kit) {
       ),
     ),
     kit.section(
-      "6. Desktop",
+      "8. Desktop",
       "The split card stays. The purple half holds the same drawing.",
       kit.desktop(
-        { title: "Log in" },
-        kit.split(
-          kit.brandPanel({
-            text: `<div>${slogan}<div class="login-benefits">${kit.checklist(
-              "Free forever",
-              "Import data from socials",
-              "Plug in your own apps",
-            )}</div></div><span></span>`,
-          }),
-          ...welcome("linkedin"),
-        ),
+        { title: "First visit" },
+        kit.split(kit.brandPanel({ text: marketing }), ...welcome()),
       ),
-      desktopStep("Check your email", "mailOpen", checkEmail("Click"), resend("Use another email")),
+      kit.desktop(
+        { title: "Coming back" },
+        kit.split(kit.brandPanel({ text: marketing }), ...welcome("linkedin")),
+      ),
+      desktopStep(
+        "Check your email",
+        "mail-open",
+        checkEmail("Click"),
+        resend("Use another email"),
+      ),
       desktopStep("Connect an app", "connect", connectHeading("Claude"), ...access, decision),
       desktopStep("Confirm it’s you", "shield", ...confirm),
     ),
@@ -345,5 +462,45 @@ export const styles = `
 .login-benefits {
   --wf-check: #fff;
   margin-block-start: 22px;
+}
+
+.login-loaders {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 58px;
+  margin-block-end: 18px;
+}
+
+.login-loaders b {
+  inline-size: 54px;
+}
+
+.login-loaders .wf-spinner {
+  margin: 0;
+}
+
+.login-old-loader {
+  flex: none;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border: calc(var(--size) / 8) solid var(--wf-primary);
+  border-inline-start-color: transparent;
+  border-radius: 50%;
+  animation: wf-turn 1.2s linear infinite;
+}
+
+.login-toast {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline: 16px;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  color: #e03131;
+  background: var(--wf-surface);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
 }
 `;

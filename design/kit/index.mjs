@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { ART } from "./art.mjs";
 
 // React and the icons are dependencies of the webapp, not of the repo root.
 const requireFromWebapp = createRequire(new URL("../../apps/webapp/package.json", import.meta.url));
@@ -14,6 +13,9 @@ const LOGOTYPE = readFileSync(
   "utf8",
 );
 const SVG_SIZE = /<svg(?<rest>[^>]*?)\swidth="[^"]*"\sheight="[^"]*"/u;
+const DRAWINGS_DIR = new URL("../../packages/branding/src/assets/sign-in/", import.meta.url);
+/** How much of the glass tile a drawing fills. */
+const DRAWING_SCALE = 0.66;
 const KEYBOARD_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
 /** Writes HTML attributes. `true` writes the bare name, and `undefined` and `false` write nothing. */
@@ -41,12 +43,19 @@ function icon(name, { size = 20, stroke = 1.6 } = {}) {
   return renderToStaticMarkup(createElement(component, { "aria-hidden": true, size, stroke }));
 }
 
-function art(name, size) {
-  const draw = ART[name];
-  if (!draw) {
-    throw new Error(`No drawing "${name}". There are: ${Object.keys(ART).join(", ")}.`);
+/** A drawing of `packages/branding/src/assets/sign-in` on a glass tile. `size` is the tile. */
+function glassArt(name, size) {
+  const names = readdirSync(DRAWINGS_DIR).map((file) => file.replace(".svg", ""));
+  if (!names.includes(name)) {
+    throw new Error(`No drawing "${name}". There are: ${names.join(", ")}.`);
   }
-  return draw(size);
+  const drawing = readFileSync(new URL(`${name}.svg`, DRAWINGS_DIR), "utf8");
+  const inner = Math.round(size * DRAWING_SCALE);
+  const svg = drawing.replace(
+    SVG_SIZE,
+    `<svg$<rest> width="${inner}" height="${inner}" aria-hidden="true"`,
+  );
+  return `<span class="wf-glass" style="inline-size:${size}px;block-size:${size}px">${svg}</span>`;
 }
 
 function logo(height = 34) {
@@ -162,10 +171,22 @@ function heading(title, text) {
 /**
  * `tone`: `primary`, `linkedin`, `github`, `passkey`, `outline`, `danger` or `text`. Without one the
  * button is neutral. `isBadgeBelow` puts the badge on a second line, for a narrow screen.
+ * `isLoading` shows the loader in the place of the icon.
  */
-function button({ badge, icon: iconName, iconColor, isBadgeBelow, isDisabled, label: text, tone }) {
+function button({
+  badge,
+  icon: iconName,
+  iconColor,
+  isBadgeBelow,
+  isDisabled,
+  isLoading,
+  label: text,
+  tone,
+}) {
   const color = iconColor && !tone ? ` style="color:${iconColor}"` : "";
-  const leading = iconName ? `<span class="wf-button-icon"${color}>${icon(iconName)}</span>` : "";
+  const leading = iconName
+    ? `<span class="wf-button-icon"${color}>${isLoading ? spinner(20) : icon(iconName)}</span>`
+    : "";
   const trailing = badge ? `<span class="wf-button-badge">${badge}</span>` : "";
   return `<div class="wf-button"${attributes({
     "data-badge": badge && isBadgeBelow ? "below" : undefined,
@@ -194,8 +215,9 @@ function search(text) {
 }
 
 /** One choice of a radio group, with its explanation in view. */
-function option({ isSelected, text, title }) {
+function option({ isDisabled, isSelected, text, title }) {
   return `<div class="wf-option"${attributes({
+    "data-disabled": isDisabled,
     "data-selected": isSelected,
   })}><span class="wf-radio"></span><div><b>${title}</b><p>${text}</p></div></div>`;
 }
@@ -213,8 +235,9 @@ function finePrint(text) {
   return `<p class="wf-fine">${text}</p>`;
 }
 
-function spinner() {
-  return '<div class="wf-spinner"></div>';
+/** The loader: a full track, and an arc with round ends that turns in it. */
+function spinner(size = 44) {
+  return `<svg class="wf-spinner" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><circle cx="20" cy="20" r="17.5" pathLength="100"/></svg>`;
 }
 
 /** The keyboard of the phone. The check fails when it covers the form. */
@@ -268,7 +291,6 @@ function modal({ icon: iconName, title }, ...parts) {
 }
 
 export const kit = {
-  art,
   avatars,
   brandPanel,
   bullets,
@@ -280,6 +302,7 @@ export const kit = {
   desktop,
   field,
   finePrint,
+  glassArt,
   heading,
   icon,
   keyboard,
