@@ -142,7 +142,7 @@ jobs:
       - name: Build API workspace deps for OpenAPI checks
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm exec turbo run build --filter=api^... --filter=webapp^...
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: OpenAPI and docs checks
         run: |
@@ -168,7 +168,7 @@ jobs:
       - name: Build API workspace deps for schema contracts
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm exec turbo run build --filter=api^... --filter=webapp^...
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Schema contracts and API error checks
         run: |
@@ -233,7 +233,7 @@ jobs:
       - name: Build API workspace deps for typecheck (includes helpers for root scripts)
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm exec turbo run build --filter=api^... --filter=webapp^...
+        run: pnpm exec turbo run build --filter=api^...
 
       - name: Typecheck
         run: pnpm run check:types
