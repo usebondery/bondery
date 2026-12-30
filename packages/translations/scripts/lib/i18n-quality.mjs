@@ -15,6 +15,8 @@ import {
   SCRIPT_BY_LOCALE,
 } from "./i18n-quality-rules.mjs";
 
+const ENDS_WITH_LETTER = /\p{L}$/u;
+const STARTS_WITH_LETTER = /^\p{L}/u;
 const PLACEHOLDER_PATTERN = /\{\{[^{}]+\}\}|\{[^{}]+\}/gu;
 const MARKUP_TAG_PATTERN = /<\/?[A-Za-z][^<>]*>/gu;
 const URL_PATTERN = /https?:\/\/\S+/gu;
@@ -163,21 +165,24 @@ function isEnglishLeftover(english, localeValue, allowlist, locale) {
 }
 
 /**
- * @param {string} marker
- * @returns {RegExp}
- */
-function markerPattern(marker) {
-  const escaped = marker.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-  return new RegExp(`(?:^|[^\\p{L}])${escaped}(?:$|[^\\p{L}])`, "iu");
-}
-
-/**
+ * Finds the marker as a whole word, in any letter case.
+ *
  * @param {string} value
  * @param {string} marker
  * @returns {boolean}
  */
 function hasProfileMarker(value, marker) {
-  return markerPattern(marker).test(value);
+  const text = value.toLowerCase();
+  const word = marker.toLowerCase();
+  for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1)) {
+    const isWord =
+      !ENDS_WITH_LETTER.test(text.slice(0, at)) &&
+      !STARTS_WITH_LETTER.test(text.slice(at + word.length));
+    if (isWord) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /**
