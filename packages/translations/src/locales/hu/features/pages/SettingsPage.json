@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Hozzáadás az asszisztensedhez",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "másolva",
     "CopyButton": "Másolás",
     "CouldNotRevoke": "Ezt a klienst nem lehetett visszavonni",
-    "Description": "Csatlakoztasd a Claude-ot, a Cursort és más MCP-klienseket a kapcsolataidhoz. Telepítsd a Bondery plugint Claude-ba, vagy másold az MCP URL-t vagy az mcp.json-részletet a kliensbe.",
+    "Description": "Telepítsd a Bondery plugint Claude-ba, vagy másold az MCP URL-t vagy az mcp.json-részletet a kliensbe.",
     "EmptyTitle": "Még nincs csatlakoztatott kliens",
     "GrantedAt": "Csatlakoztatva: {time}",
     "HermesMobileTooltip": "A Hermes kizárólag az asztali alkalmazásán keresztül csatlakozik. Nyisd meg a Bonderyt egy számítógépen.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Ez a kliens nem kap új hozzáférést. Később újra csatlakoztathatod.",
     "RevokeTitle": "Visszavonod a hozzáférést: „{name}”?",
     "RevokeTooltip": "Hozzáférés visszavonása",
-    "TileTooltip": "Másold az MCP URL-t, vagy kezeld a csatlakoztatott klienseket.",
+    "SectionDescription": "Csatlakoztasd a Claude-ot, a Cursort és más MCP-klienseket a kapcsolataidhoz.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP URL másolva",
     "UrlCopyFailedDescription": "Másold ki inkább a(z) MCP URL mezőből.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Leválasztás",
     "DisconnectDeviceTitle": "Leválasztod a(z) „{name}” eszközt?",
     "EditErrorTitle": "Nem sikerült átnevezni az eszközt",
+    "EmptyTitle": "Még nincs csatlakoztatva",
     "FullUrlField": "Teljes URL",
     "HideLabel": "Elrejtés",
     "LastSynced": "Utoljára szinkronizálva: {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "A régi jelszó azonnal megszűnik működni. Az újat ezen az eszközön add meg.",
     "RotateErrorTitle": "Nem sikerült a jelszót megváltoztatni",
     "RotateTooltip": "Jelszó cseréje",
+    "SectionDescription": "Szinkronizáld a Bondery-névjegyeket a telefonod vagy a számítógéped címjegyzékével (CardDAV).",
+    "SectionTitle": "Csatlakoztatott eszközök",
     "ServerField": "Szerver",
     "SetUpAction": "Beállítás",
     "ShowLabel": "Megjelenítés",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone és iPad",
     "TabOther": "Egyéb",
     "ThunderbirdStepAdd": "Nyisd meg a Címjegyzéket. Válaszd az Új címjegyzék lehetőséget, majd a CardDAV-címjegyzék hozzáadása lehetőséget.",
-    "TileTooltip": "Szinkronizáld a Bondery-névjegyeket a telefonod vagy a számítógéped címjegyzékével.",
     "UrlHostnameField": "URL/gazdagépnév",
     "UserNameField": "Felhasználónév",
     "UsernameDescription": "Ez a te Bondery felhasználói azonosítód.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Az első szinkronizálásra vár",
     "WaitingTimeout": "Még nincs szinkronizálás. Bezárhatod. Az eszköz megjelenik a Beállításokban, amint szinkronizál.",
     "WaitingTitle": "Várunk az eszközödre"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: további műveletek",
+    "Rename": "Szerkesztés"
   },
   "DataManagement": {
     "AccountDeleted": "A fiók törölve",

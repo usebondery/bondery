@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Asistanına ekle",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Copied!",
     "CopyButton": "Copy",
     "CouldNotRevoke": "O istemcinin erişimini iptal etmek mümkün değildi",
-    "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
+    "Description": "Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Connected {time}",
     "HermesMobileTooltip": "Hermes yalnızca masaüstü uygulaması üzerinden bağlanır. Bondery'yi bir bilgisayarda aç.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "This client will not be able to get new access. You can connect it again later.",
     "RevokeTitle": "Revoke access for \"{name}\"?",
     "RevokeTooltip": "Revoke access",
-    "TileTooltip": "Copy the MCP URL or manage connected clients.",
+    "SectionDescription": "Connect Claude, Cursor, and other MCP clients to your contacts.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP URL'si kopyalandı",
     "UrlCopyFailedDescription": "Bunun yerine MCP URL alanından kopyala.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Bağlantıyı kes",
     "DisconnectDeviceTitle": "“{name}” bağlantısı kesilsin mi?",
     "EditErrorTitle": "Cihazın adını değiştirmek mümkün değildi",
+    "EmptyTitle": "Henüz bağlanmadı",
     "FullUrlField": "Tam URL",
     "HideLabel": "Gizle",
     "LastSynced": "Son eşitleme {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Eski parola hemen çalışmayı bırakır. Yenisini bu cihaza yaz.",
     "RotateErrorTitle": "Şifre değiştirilemedi",
     "RotateTooltip": "Parolayı değiştir",
+    "SectionDescription": "Bondery kişilerini telefonunun veya bilgisayarının adres defteriyle eşitle (CardDAV).",
+    "SectionTitle": "Bağlı cihazlar",
     "ServerField": "Sunucu",
     "SetUpAction": "Kur",
     "ShowLabel": "Göster",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone ve iPad",
     "TabOther": "Diğer",
     "ThunderbirdStepAdd": "Adres Defteri’ni aç. Yeni Adres Defteri’ni seç, ardından CardDAV Adres Defteri Ekle’yi seç.",
-    "TileTooltip": "Bondery kişilerini telefonunun veya bilgisayarının adres defteriyle eşitle.",
     "UrlHostnameField": "URL/Ana Bilgisayar Adı",
     "UserNameField": "Kullanıcı adı",
     "UsernameDescription": "Bu, Bondery kullanıcı kimliğin.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "İlk eşitleme bekleniyor",
     "WaitingTimeout": "Henüz eşitleme yok. Bunu kapatabilirsin. Cihaz eşitlenir eşitlenmez Ayarlar’da görünür.",
     "WaitingTitle": "Cihazın bekleniyor"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: diğer işlemler",
+    "Rename": "Düzenle"
   },
   "DataManagement": {
     "AccountDeleted": "Account deleted",

@@ -1,5 +1,6 @@
+export { PhoneActionBar, type PhoneActionBarProps } from "#PhoneActionBar/PhoneActionBar.js";
 export {
   type PhoneAction,
-  PhoneActionBar,
-  type PhoneActionBarProps,
-} from "#PhoneActionBar/PhoneActionBar.js";
+  PhoneActionSheet,
+  type PhoneActionSheetProps,
+} from "#PhoneActionBar/PhoneActionSheet.js";

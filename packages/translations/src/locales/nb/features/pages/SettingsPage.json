@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Legg til i assistenten din",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Kopiert!",
     "CopyButton": "Kopier",
     "CouldNotRevoke": "Kunne ikke oppheve den klienten",
-    "Description": "Koble Claude, Cursor og andre MCP-klienter til kontaktene dine. Installer Bondery-tillegget i Claude, eller kopier MCP-URL-en eller mcp.json-utdraget inn i klienten.",
+    "Description": "Installer Bondery-tillegget i Claude, eller kopier MCP-URL-en eller mcp.json-utdraget inn i klienten.",
     "EmptyTitle": "Ingen klienter er koblet til ennå",
     "GrantedAt": "Koblet til {time}",
     "HermesMobileTooltip": "Hermes kobler seg kun til via skrivebordsappen. Åpne Bondery på en datamaskin.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Denne klienten får ikke ny tilgang. Du kan koble den til igjen senere.",
     "RevokeTitle": "Vil du trekke tilbake tilgang for «{name}»?",
     "RevokeTooltip": "Trekk tilbake tilgang",
-    "TileTooltip": "Kopier MCP-URL-en, eller administrer tilkoblede klienter.",
+    "SectionDescription": "Koble Claude, Cursor og andre MCP-klienter til kontaktene dine.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP-URL kopiert",
     "UrlCopyFailedDescription": "Kopier den i stedet fra feltet MCP-URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Koble fra",
     "DisconnectDeviceTitle": "Koble fra «{name}»?",
     "EditErrorTitle": "Kunne ikke endre navnet på enheten",
+    "EmptyTitle": "Ikke koblet til ennå",
     "FullUrlField": "Full URL",
     "HideLabel": "Skjul",
     "LastSynced": "Sist synkronisert {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Det gamle passordet slutter å virke med en gang. Skriv inn det nye på denne enheten.",
     "RotateErrorTitle": "Kunne ikke endre passordet",
     "RotateTooltip": "Bytt passord",
+    "SectionDescription": "Synkroniser Bondery-kontakter med adresseboken på telefonen eller datamaskinen din (CardDAV).",
+    "SectionTitle": "Tilkoblede enheter",
     "ServerField": "Server",
     "SetUpAction": "Sett opp",
     "ShowLabel": "Vis",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone og iPad",
     "TabOther": "Annet",
     "ThunderbirdStepAdd": "Åpne adresseboken. Velg Ny adressebok, og deretter Legg til CardDAV-adressebok.",
-    "TileTooltip": "Synkroniser Bondery-kontakter med adresseboken på telefonen eller datamaskinen din.",
     "UrlHostnameField": "URL/vertsnavn",
     "UserNameField": "Brukernavn",
     "UsernameDescription": "Dette er din Bondery-bruker-ID.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Venter på første synkronisering",
     "WaitingTimeout": "Ingen synkronisering ennå. Du kan lukke dette. Enheten vises i Innstillinger så snart den synkroniserer.",
     "WaitingTitle": "Venter på enheten din"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: flere handlinger",
+    "Rename": "Rediger"
   },
   "DataManagement": {
     "AccountDeleted": "Konto slettet",

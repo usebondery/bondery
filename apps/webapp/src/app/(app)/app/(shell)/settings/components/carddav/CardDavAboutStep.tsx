@@ -1,16 +1,12 @@
 "use client";
 
 import { ModalFooter, ModalScrollLayout } from "@bondery/mantine-next";
-import type { CarddavDevice, CarddavSettings } from "@bondery/schemas";
 import { Group, List, ListItem, Stack, Text } from "@mantine/core";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
-import { CardDavDevicesList } from "./CardDavDevicesList";
 
 interface CardDavAboutStepProps {
-  carddav: CarddavSettings;
   onAddDevice: () => void;
   onClose: () => void;
-  onRotate: (device: CarddavDevice) => void;
 }
 
 function ItemList({ items, title }: { items: string[]; title: string }) {
@@ -28,23 +24,22 @@ function ItemList({ items, title }: { items: string[]; title: string }) {
   );
 }
 
-/**
- * The home of the CardDAV modal: what CardDAV sync does and covers, every connected device with its
- * actions, and the Add device button. Everything about CardDAV devices lives here, as everything
- * about MCP lives in its modal.
- */
-export function CardDavAboutStep({
-  carddav,
-  onAddDevice,
-  onClose,
-  onRotate,
-}: CardDavAboutStepProps) {
+/** First step of the CardDAV setup: what syncs and what does not. */
+export function CardDavAboutStep({ onAddDevice, onClose }: CardDavAboutStepProps) {
   const t = useSettingsPageTranslations("CardDav");
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
 
   return (
     <ModalScrollLayout
-      footer={<ModalFooter actionLabel={tApiKeys("DoneButton")} mt={0} onAction={onClose} />}
+      footer={
+        <ModalFooter
+          actionLabel={t("AddDeviceButton")}
+          cancelLabel={tApiKeys("Cancel")}
+          mt={0}
+          onAction={onAddDevice}
+          onCancel={onClose}
+        />
+      }
     >
       <Stack gap="md">
         <Text size="sm">{t("AboutDescription")}</Text>
@@ -59,13 +54,6 @@ export function CardDavAboutStep({
             title={t("StaysTitle")}
           />
         </Group>
-
-        <CardDavDevicesList
-          devices={carddav.devices}
-          maxDevices={carddav.maxDevices}
-          onAddDevice={onAddDevice}
-          onRotate={onRotate}
-        />
       </Stack>
     </ModalScrollLayout>
   );

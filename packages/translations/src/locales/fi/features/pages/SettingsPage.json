@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Lisää avustajaasi",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Kopioitu!",
     "CopyButton": "Kopioi",
     "CouldNotRevoke": "Kyseistä asiakasohjelmaa ei ollut mahdollista peruuttaa",
-    "Description": "Yhdistä Claude, Cursor ja muut MCP-asiakasohjelmat yhteystietoihisi. Asenna Bondery-laajennus Claudeen tai kopioi MCP-URL-osoite tai mcp.json-koodinpätkä asiakasohjelmaan.",
+    "Description": "Asenna Bondery-laajennus Claudeen tai kopioi MCP-URL-osoite tai mcp.json-koodinpätkä asiakasohjelmaan.",
     "EmptyTitle": "Yhtään asiakasohjelmaa ei ole vielä yhdistetty",
     "GrantedAt": "Yhdistetty {time}",
     "HermesMobileTooltip": "Hermes muodostaa yhteyden vain työpöytäsovelluksensa kautta. Avaa Bondery tietokoneella.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Tälle asiakasohjelmalle ei voida myöntää uutta käyttöoikeutta. Voit yhdistää sen uudelleen myöhemmin.",
     "RevokeTitle": "Perutaanko \"{name}\" käyttöoikeus?",
     "RevokeTooltip": "Peru käyttöoikeus",
-    "TileTooltip": "Kopioi MCP-URL-osoite tai hallinnoi yhdistettyjä asiakasohjelmia.",
+    "SectionDescription": "Yhdistä Claude, Cursor ja muut MCP-asiakasohjelmat yhteystietoihisi.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP-URL kopioitu",
     "UrlCopyFailedDescription": "Kopioi se sen sijaan kentästä MCP-URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Katkaise yhteys",
     "DisconnectDeviceTitle": "Katkaise yhteys \"{name}\"?",
     "EditErrorTitle": "Laitteen nimeä ei voitu muuttaa",
+    "EmptyTitle": "Ei vielä yhdistetty",
     "FullUrlField": "Koko URL",
     "HideLabel": "Piilota",
     "LastSynced": "Viimeksi synkronoitu {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Vanha salasana lakkaa toimimasta heti. Kirjoita uusi tälle laitteelle.",
     "RotateErrorTitle": "Salasanaa ei voitu vaihtaa",
     "RotateTooltip": "Vaihda salasana",
+    "SectionDescription": "Synkronoi Bondery-yhteystiedot puhelimesi tai tietokoneesi osoitekirjaan (CardDAV).",
+    "SectionTitle": "Yhdistetyt laitteet",
     "ServerField": "Palvelin",
     "SetUpAction": "Ota käyttöön",
     "ShowLabel": "Näytä",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone ja iPad",
     "TabOther": "Muu",
     "ThunderbirdStepAdd": "Avaa osoitekirja. Valitse Uusi osoitekirja ja sitten Lisää CardDAV-osoitekirja.",
-    "TileTooltip": "Synkronoi Bondery-yhteystiedot puhelimesi tai tietokoneesi osoitekirjaan.",
     "UrlHostnameField": "URL/isäntänimi",
     "UserNameField": "Käyttäjänimi",
     "UsernameDescription": "Tämä on Bondery-käyttäjätunnuksesi.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Odottaa ensimmäistä synkronointia",
     "WaitingTimeout": "Ei vielä synkronointia. Voit sulkea tämän. Laite näkyy Asetuksissa heti kun se synkronoi.",
     "WaitingTitle": "Odotetaan laitettasi"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: lisää toimintoja",
+    "Rename": "Muokkaa"
   },
   "DataManagement": {
     "AccountDeleted": "Account deleted",

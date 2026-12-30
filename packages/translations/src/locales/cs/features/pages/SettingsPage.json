@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Přidat do vašeho asistenta",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Zkopírováno!",
     "CopyButton": "Kopírovat",
     "CouldNotRevoke": "Nedařilo se mi toho klienta zrušit",
-    "Description": "Připojte Claude, Cursor a další MCP klienty ke svým kontaktům. Nainstalujte plugin Bondery v Claude, nebo zkopírujte adresu MCP nebo úryvek mcp.json do klienta.",
+    "Description": "Nainstalujte plugin Bondery v Claude, nebo zkopírujte adresu MCP nebo úryvek mcp.json do klienta.",
     "EmptyTitle": "Zatím žádní připojení klienti",
     "GrantedAt": "Připojeno {time}",
     "HermesMobileTooltip": "Hermes se připojuje pouze prostřednictvím své desktopové aplikace. Otevřete Bondery na počítači.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Tento klient už nedostane nový přístup. Později ho můžete znovu připojit.",
     "RevokeTitle": "Odebrat přístup pro „{name}“?",
     "RevokeTooltip": "Odebrat přístup",
-    "TileTooltip": "Zkopírujte adresu MCP nebo spravujte připojené klienty.",
+    "SectionDescription": "Připojte Claude, Cursor a další MCP klienty ke svým kontaktům.",
     "Title": "MCP",
     "UrlCopiedTitle": "Adresa MCP zkopírována",
     "UrlCopyFailedDescription": "Zkopírujte ji místo toho z pole Adresa MCP.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Odpojit",
     "DisconnectDeviceTitle": "Odpojit „{name}“?",
     "EditErrorTitle": "Nepodařilo se přejmenovat zařízení",
+    "EmptyTitle": "Zatím nepřipojeno",
     "FullUrlField": "Úplná URL",
     "HideLabel": "Skrýt",
     "LastSynced": "Naposledy synchronizováno {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Staré heslo přestane hned fungovat. Nové zadejte v tomto zařízení.",
     "RotateErrorTitle": "Nelze změnit heslo",
     "RotateTooltip": "Změnit heslo",
+    "SectionDescription": "Synchronizujte kontakty z Bondery s adresářem v telefonu nebo v počítači (CardDAV).",
+    "SectionTitle": "Připojená zařízení",
     "ServerField": "Server",
     "SetUpAction": "Nastavit",
     "ShowLabel": "Zobrazit",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone a iPad",
     "TabOther": "Jiné",
     "ThunderbirdStepAdd": "Otevřete Adresář. Vyberte možnost Nový adresář a poté Přidat adresář CardDAV.",
-    "TileTooltip": "Synchronizujte kontakty z Bondery s adresářem v telefonu nebo v počítači.",
     "UrlHostnameField": "URL/název hostitele",
     "UserNameField": "Uživatelské jméno",
     "UsernameDescription": "Toto je vaše ID uživatele v Bondery.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Čeká na první synchronizaci",
     "WaitingTimeout": "Zatím žádná synchronizace. Můžete to zavřít. Zařízení se v Nastavení ukáže, až se synchronizuje.",
     "WaitingTitle": "Čekáme na vaše zařízení"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: další akce",
+    "Rename": "Upravit"
   },
   "DataManagement": {
     "AccountDeleted": "Účet smazán",

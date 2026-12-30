@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Zu deinem Assistenten hinzufügen",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Kopiert!",
     "CopyButton": "Kopieren",
     "CouldNotRevoke": "Konnte diesen Client nicht widerrufen",
-    "Description": "Verbinde Claude, Cursor und andere MCP-Clients mit deinen Kontakten. Installiere das Bondery-Plugin in Claude oder kopiere die MCP-URL oder das mcp.json-Snippet in den Client.",
+    "Description": "Installiere das Bondery-Plugin in Claude oder kopiere die MCP-URL oder das mcp.json-Snippet in den Client.",
     "EmptyTitle": "Noch keine Clients verbunden",
     "GrantedAt": "Verbunden {time}",
     "HermesMobileTooltip": "Hermes lässt sich nur über die Desktop-App verbinden. Öffne Bondery auf einem Computer.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Dieser Client erhält keinen neuen Zugriff mehr. Du kannst ihn später wieder verbinden.",
     "RevokeTitle": "Zugriff für „{name}“ entziehen?",
     "RevokeTooltip": "Zugriff entziehen",
-    "TileTooltip": "Kopiere die MCP-URL oder verwalte verbundene Clients.",
+    "SectionDescription": "Verbinde Claude, Cursor und andere MCP-Clients mit deinen Kontakten.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP-URL kopiert",
     "UrlCopyFailedDescription": "Kopiere sie stattdessen aus dem Feld „MCP-URL“.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Trennen",
     "DisconnectDeviceTitle": "„{name}“ trennen?",
     "EditErrorTitle": "Das Gerät konnte nicht umbenannt werden",
+    "EmptyTitle": "Noch nicht verbunden",
     "FullUrlField": "Vollständige URL",
     "HideLabel": "Verbergen",
     "LastSynced": "Zuletzt synchronisiert {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Das alte Passwort funktioniert sofort nicht mehr. Gib das neue auf diesem Gerät ein.",
     "RotateErrorTitle": "Das Passwort konnte nicht geändert werden",
     "RotateTooltip": "Passwort ersetzen",
+    "SectionDescription": "Synchronisiere Bondery-Kontakte mit dem Adressbuch deines Handys oder Computers (CardDAV).",
+    "SectionTitle": "Verbundene Geräte",
     "ServerField": "Server",
     "SetUpAction": "Einrichten",
     "ShowLabel": "Anzeigen",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone und iPad",
     "TabOther": "Andere",
     "ThunderbirdStepAdd": "Öffne das Adressbuch. Wähle „Neues Adressbuch“ und dann „CardDAV-Adressbuch hinzufügen“.",
-    "TileTooltip": "Synchronisiere Bondery-Kontakte mit dem Adressbuch deines Handys oder Computers.",
     "UrlHostnameField": "URL/Hostname",
     "UserNameField": "Benutzername",
     "UsernameDescription": "Das ist deine Bondery-Benutzer-ID.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Wartet auf die erste Synchronisierung",
     "WaitingTimeout": "Noch keine Synchronisierung. Du kannst das schließen. Das Gerät erscheint in den Einstellungen, sobald es synchronisiert.",
     "WaitingTitle": "Warten auf dein Gerät"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: Weitere Aktionen",
+    "Rename": "Bearbeiten"
   },
   "DataManagement": {
     "AccountDeleted": "Konto gelöscht",

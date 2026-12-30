@@ -16,6 +16,8 @@ const SECTION_IDS = new Set<string>(SETTINGS_SECTION_IDS);
 const LEADING_HASH = /^#/u;
 
 /** Targets of hash links inside a section. Stable, so do not make them with `useId()`. */
+const SETTINGS_AI_ASSISTANTS_ID = "ai-assistants";
+const SETTINGS_CARDDAV_ID = "carddav";
 const SETTINGS_API_KEYS_ID = "api-keys";
 const SETTINGS_IMPORT_ID = "import";
 
@@ -25,9 +27,9 @@ const SETTINGS_IMPORT_ID = "import";
  */
 const SECTION_BY_HASH = new Map<string, SettingsSectionId>([
   ["account", "profile"],
-  ["ai-assistants", "connections"],
+  [SETTINGS_AI_ASSISTANTS_ID, "connections"],
   [SETTINGS_API_KEYS_ID, "connections"],
-  ["carddav", "connections"],
+  [SETTINGS_CARDDAV_ID, "connections"],
   ["connections", "connections"],
   ["data-management", "sources"],
   ["delete-account", "profile"],
@@ -56,4 +58,10 @@ export function settingsSectionForHash(hash: string): SettingsSectionId | null {
 }
 
 export type { SettingsSectionId };
-export { SETTINGS_API_KEYS_ID, SETTINGS_IMPORT_ID, SETTINGS_SECTION_IDS };
+export {
+  SETTINGS_AI_ASSISTANTS_ID,
+  SETTINGS_API_KEYS_ID,
+  SETTINGS_CARDDAV_ID,
+  SETTINGS_IMPORT_ID,
+  SETTINGS_SECTION_IDS,
+};

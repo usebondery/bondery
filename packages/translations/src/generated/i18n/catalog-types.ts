@@ -2264,6 +2264,7 @@ export type ReminderDigestEmailCatalog = {
 
 export type SettingsPageCatalog = {
   AiAssistants: {
+    AddAssistantButton: string;
     AddToChatGptButton: string;
     AddToClaudeButton: string;
     AddToGrokButton: string;
@@ -2291,7 +2292,7 @@ export type SettingsPageCatalog = {
     RevokeMessage: string;
     RevokeTitle: string;
     RevokeTooltip: string;
-    TileTooltip: string;
+    SectionDescription: string;
     Title: string;
     UrlCopiedTitle: string;
     UrlCopyFailedDescription: string;
@@ -2364,6 +2365,7 @@ export type SettingsPageCatalog = {
     DisconnectDeviceConfirm: string;
     DisconnectDeviceTitle: string;
     EditErrorTitle: string;
+    EmptyTitle: string;
     FullUrlField: string;
     HideLabel: string;
     LastSynced: string;
@@ -2394,6 +2396,8 @@ export type SettingsPageCatalog = {
     RotateDescription: string;
     RotateErrorTitle: string;
     RotateTooltip: string;
+    SectionDescription: string;
+    SectionTitle: string;
     ServerField: string;
     SetUpAction: string;
     ShowLabel: string;
@@ -2410,7 +2414,6 @@ export type SettingsPageCatalog = {
     TabIphone: string;
     TabOther: string;
     ThunderbirdStepAdd: string;
-    TileTooltip: string;
     UrlHostnameField: string;
     UserNameField: string;
     UsernameDescription: string;
@@ -2420,6 +2423,10 @@ export type SettingsPageCatalog = {
     WaitingForFirstSync: string;
     WaitingTimeout: string;
     WaitingTitle: string;
+  };
+  Connections: {
+    ActionsLabel: string;
+    Rename: string;
   };
   DataManagement: {
     AccountDeleted: string;

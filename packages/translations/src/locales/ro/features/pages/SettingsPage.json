@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Adaugă la asistentul tău",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Copiat!",
     "CopyButton": "Copiază",
     "CouldNotRevoke": "Nu s-a putut revoca acel client",
-    "Description": "Conectează Claude, Cursor și alți clienți MCP la contactele tale. Instalează pluginul Bondery în Claude, sau copiază URL-ul MCP sau fragmentul mcp.json în client.",
+    "Description": "Instalează pluginul Bondery în Claude, sau copiază URL-ul MCP sau fragmentul mcp.json în client.",
     "EmptyTitle": "Niciun client conectat deocamdată",
     "GrantedAt": "Conectat {time}",
     "HermesMobileTooltip": "Hermes se conectează numai prin aplicația sa pentru desktop. Deschide Bondery pe un computer.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Acest client nu va mai putea obține acces nou. Îl poți conecta din nou mai târziu.",
     "RevokeTitle": "Revoci accesul pentru „{name}”?",
     "RevokeTooltip": "Revocă accesul",
-    "TileTooltip": "Copiază URL-ul MCP sau gestionează clienții conectați.",
+    "SectionDescription": "Conectează Claude, Cursor și alți clienți MCP la contactele tale.",
     "Title": "MCP",
     "UrlCopiedTitle": "URL-ul MCP a fost copiat",
     "UrlCopyFailedDescription": "Copiază-l în schimb din câmpul URL MCP.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Deconectare",
     "DisconnectDeviceTitle": "Deconectezi „{name}”?",
     "EditErrorTitle": "Nu s-a putut redenumi dispozitivul",
+    "EmptyTitle": "Încă neconectat",
     "FullUrlField": "URL complet",
     "HideLabel": "Ascunde",
     "LastSynced": "Ultima sincronizare {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Parola veche nu mai funcționează imediat. Scrie-o pe cea nouă pe acest dispozitiv.",
     "RotateErrorTitle": "Nu s-a putut schimba parola",
     "RotateTooltip": "Înlocuiește parola",
+    "SectionDescription": "Sincronizează contactele Bondery cu agenda telefonului sau a computerului tău (CardDAV).",
+    "SectionTitle": "Dispozitive conectate",
     "ServerField": "Server",
     "SetUpAction": "Configurează",
     "ShowLabel": "Arată",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone și iPad",
     "TabOther": "Altele",
     "ThunderbirdStepAdd": "Deschide Agenda de adrese. Alege „Agendă de adrese nouă”, apoi „Adăugați agenda de adrese CardDAV”.",
-    "TileTooltip": "Sincronizează contactele Bondery cu agenda telefonului sau a computerului tău.",
     "UrlHostnameField": "URL/Numele serverului",
     "UserNameField": "Nume de utilizator",
     "UsernameDescription": "Acesta este ID-ul tău de utilizator Bondery.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Așteaptă prima sincronizare",
     "WaitingTimeout": "Încă nicio sincronizare. Poți închide asta. Dispozitivul apare în Setări imediat ce se sincronizează.",
     "WaitingTitle": "Așteptăm dispozitivul tău"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: mai multe acțiuni",
+    "Rename": "Modifica"
   },
   "DataManagement": {
     "AccountDeleted": "Cont șters",

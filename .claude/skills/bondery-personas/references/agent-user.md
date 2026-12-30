@@ -18,7 +18,7 @@ This persona has two readers: **the human**, who sees only the chat, and **the a
 
 **The human**
 
-1. The assistant's connector directory, or **Settings → Two-way connections → MCP** in Bondery
+1. The assistant's connector directory, or **Settings → Two-way connections → AI assistants** in Bondery
 2. The consent screen
 3. The chat. After setup, it is almost the only interface that they see
 4. The Bondery web app or [mobile app](../../../../docs/apps/mobile-app.mdx), to check that a save was correct

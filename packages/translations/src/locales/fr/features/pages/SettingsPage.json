@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Ajouter à votre assistant",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Copié !",
     "CopyButton": "Copier",
     "CouldNotRevoke": "Impossible de révoquer ce client",
-    "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
+    "Description": "Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Connected {time}",
     "HermesMobileTooltip": "Hermes se connecte uniquement via son application de bureau. Ouvrez Bondery sur un ordinateur.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "This client will not be able to get new access. You can connect it again later.",
     "RevokeTitle": "Revoke access for \"{name}\"?",
     "RevokeTooltip": "Revoke access",
-    "TileTooltip": "Copy the MCP URL or manage connected clients.",
+    "SectionDescription": "Connect Claude, Cursor, and other MCP clients to your contacts.",
     "Title": "MCP",
     "UrlCopiedTitle": "URL MCP copiée",
     "UrlCopyFailedDescription": "Copiez-la plutôt depuis le champ MCP URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Déconnecter",
     "DisconnectDeviceTitle": "Déconnecter « {name} » ?",
     "EditErrorTitle": "Impossible de renommer l'appareil",
+    "EmptyTitle": "Pas encore connecté",
     "FullUrlField": "URL complète",
     "HideLabel": "Masquer",
     "LastSynced": "Dernière synchronisation {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "L’ancien mot de passe cesse de fonctionner tout de suite. Saisissez le nouveau sur cet appareil.",
     "RotateErrorTitle": "Impossible de modifier le mot de passe",
     "RotateTooltip": "Remplacer le mot de passe",
+    "SectionDescription": "Synchronisez les contacts Bondery avec le carnet d’adresses de votre téléphone ou de votre ordinateur (CardDAV).",
+    "SectionTitle": "Appareils connectés",
     "ServerField": "Serveur",
     "SetUpAction": "Configurer",
     "ShowLabel": "Afficher",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone et iPad",
     "TabOther": "Autre",
     "ThunderbirdStepAdd": "Ouvrez le carnet d'adresses. Sélectionnez « Nouveau carnet d'adresses », puis « Ajouter un carnet d'adresses CardDAV ».",
-    "TileTooltip": "Synchronisez les contacts Bondery avec le carnet d’adresses de votre téléphone ou de votre ordinateur.",
     "UrlHostnameField": "URL/Nom d'hôte",
     "UserNameField": "Nom d’utilisateur",
     "UsernameDescription": "Il s'agit de votre identifiant utilisateur Bondery.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "En attente de la première synchronisation",
     "WaitingTimeout": "Aucune synchronisation pour l’instant. Vous pouvez fermer cette fenêtre. L’appareil apparaît dans les réglages dès qu’il se synchronise.",
     "WaitingTitle": "En attente de votre appareil"
+  },
+  "Connections": {
+    "ActionsLabel": "{name} : plus d’actions",
+    "Rename": "Modifier"
   },
   "DataManagement": {
     "AccountDeleted": "Account deleted",

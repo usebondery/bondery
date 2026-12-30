@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Dodaj v svojega pomočnika",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Copied!",
     "CopyButton": "Copy",
     "CouldNotRevoke": "Tega odjemalca ni bilo mogoče preklicati",
-    "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
+    "Description": "Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Connected {time}",
     "HermesMobileTooltip": "Hermes se poveže le prek svoje namizne aplikacije. Odpri Bondery na računalniku.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "This client will not be able to get new access. You can connect it again later.",
     "RevokeTitle": "Revoke access for \"{name}\"?",
     "RevokeTooltip": "Revoke access",
-    "TileTooltip": "Copy the MCP URL or manage connected clients.",
+    "SectionDescription": "Connect Claude, Cursor, and other MCP clients to your contacts.",
     "Title": "MCP",
     "UrlCopiedTitle": "URL MCP je bil kopiran",
     "UrlCopyFailedDescription": "Namesto tega ga kopiraj iz polja MCP URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Prekini povezavo",
     "DisconnectDeviceTitle": "Prekiniti povezavo z »{name}«?",
     "EditErrorTitle": "Naprave ni bilo mogoče preimenovati",
+    "EmptyTitle": "Še ni povezano",
     "FullUrlField": "Polni URL",
     "HideLabel": "Skrij",
     "LastSynced": "Nazadnje sinhronizirano {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Staro geslo takoj preneha delovati. Novo vpiši v tej napravi.",
     "RotateErrorTitle": "Gesla ni bilo mogoče zamenjati",
     "RotateTooltip": "Zamenjaj geslo",
+    "SectionDescription": "Sinhroniziraj stike iz Bonderyja z imenikom v telefonu ali računalniku (CardDAV).",
+    "SectionTitle": "Povezane naprave",
     "ServerField": "Strežnik",
     "SetUpAction": "Nastavi",
     "ShowLabel": "Pokaži",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone in iPad",
     "TabOther": "Drugo",
     "ThunderbirdStepAdd": "Odpri imenik. Izberi »Nov imenik«, nato pa »Dodaj imenik CardDAV«.",
-    "TileTooltip": "Sinhroniziraj stike iz Bonderyja z imenikom v telefonu ali računalniku.",
     "UrlHostnameField": "URL/ime strežnika",
     "UserNameField": "Uporabniško ime",
     "UsernameDescription": "To je tvoj uporabniški ID za Bondery.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Čaka na prvo sinhronizacijo",
     "WaitingTimeout": "Sinhronizacije še ni. To lahko zapreš. Naprava se pokaže v Nastavitvah, ko se sinhronizira.",
     "WaitingTitle": "Čakamo na tvojo napravo"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: več dejanj",
+    "Rename": "Urediti"
   },
   "DataManagement": {
     "AccountDeleted": "Account deleted",

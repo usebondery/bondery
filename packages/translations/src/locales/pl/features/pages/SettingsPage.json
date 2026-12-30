@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Dodaj do swojego asystenta",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Skopiowano!",
     "CopyButton": "Kopiować",
     "CouldNotRevoke": "Nie udało się cofnąć uprawnień temu klientowi",
-    "Description": "Połącz Claude, Cursor i innych klientów MCP ze swoimi kontaktami. Zainstaluj wtyczkę Bondery w Claude albo skopiuj adres MCP lub fragment mcp.json do klienta.",
+    "Description": "Zainstaluj wtyczkę Bondery w Claude albo skopiuj adres MCP lub fragment mcp.json do klienta.",
     "EmptyTitle": "Brak połączonych klientów",
     "GrantedAt": "Połączono {time}",
     "HermesMobileTooltip": "Hermes łączy się wyłącznie przez swoją aplikację na komputer. Otwórz Bondery na komputerze.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Ten klient nie uzyska już nowego dostępu. Możesz połączyć go ponownie później.",
     "RevokeTitle": "Cofnąć dostęp dla „{name}”?",
     "RevokeTooltip": "Cofnąć dostęp",
-    "TileTooltip": "Skopiuj adres MCP lub zarządzaj połączonymi klientami.",
+    "SectionDescription": "Połącz Claude, Cursor i innych klientów MCP ze swoimi kontaktami.",
     "Title": "MCP",
     "UrlCopiedTitle": "Skopiowano adres MCP",
     "UrlCopyFailedDescription": "Zamiast tego skopiuj go z pola Adres MCP.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Rozłącz",
     "DisconnectDeviceTitle": "Odłącz „{name}”?",
     "EditErrorTitle": "Nie udało się zmienić nazwy urządzenia",
+    "EmptyTitle": "Jeszcze niepołączone",
     "FullUrlField": "Pełny URL",
     "HideLabel": "Ukryj",
     "LastSynced": "Ostatnia synchronizacja {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Stare hasło od razu przestaje działać. Wpisz nowe na tym urządzeniu.",
     "RotateErrorTitle": "Nie udało się zmienić hasła",
     "RotateTooltip": "Zmień hasło",
+    "SectionDescription": "Synchronizuj kontakty z Bondery z książką adresową w telefonie lub na komputerze (CardDAV).",
+    "SectionTitle": "Połączone urządzenia",
     "ServerField": "Serwer",
     "SetUpAction": "Skonfiguruj",
     "ShowLabel": "Pokaż",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone i iPad",
     "TabOther": "Inne",
     "ThunderbirdStepAdd": "Otwórz książkę adresową. Wybierz „Nowa książka adresowa”, a następnie „Dodaj książkę adresową CardDAV”.",
-    "TileTooltip": "Synchronizuj kontakty z Bondery z książką adresową w telefonie lub na komputerze.",
     "UrlHostnameField": "Adres URL/nazwa serwera",
     "UserNameField": "Nazwa użytkownika",
     "UsernameDescription": "To jest twój identyfikator użytkownika w serwisie Bondery.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Czeka na pierwszą synchronizację",
     "WaitingTimeout": "Brak synchronizacji. Możesz to zamknąć. Urządzenie pojawi się w Ustawieniach, gdy się zsynchronizuje.",
     "WaitingTitle": "Czekamy na Twoje urządzenie"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: więcej akcji",
+    "Rename": "Edytuj"
   },
   "DataManagement": {
     "AccountDeleted": "Account deleted",

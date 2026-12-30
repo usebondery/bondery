@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Pievieno savam asistentam",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Kopēts!",
     "CopyButton": "Kopēt",
     "CouldNotRevoke": "Nevarēja atcelt šo klientu",
-    "Description": "Savieno Claude, Cursor un citus MCP klientus ar saviem kontaktiem. Instalē Bondery spraudni Claude vai kopē MCP URL vai mcp.json fragmentu klientā.",
+    "Description": "Instalē Bondery spraudni Claude vai kopē MCP URL vai mcp.json fragmentu klientā.",
     "EmptyTitle": "Vēl nav pievienots neviens klients",
     "GrantedAt": "Savienots {time}",
     "HermesMobileTooltip": "Hermes savienojas tikai caur savu datora lietotni. Atver Bondery datorā.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Šis klients nevarēs iegūt jaunu piekļuvi. Vari to savienot vēlreiz vēlāk.",
     "RevokeTitle": "Vai atsaukt piekļuvi \"{name}\"?",
     "RevokeTooltip": "Atsaukt piekļuvi",
-    "TileTooltip": "Kopē MCP URL vai pārvaldi pievienotos klientus.",
+    "SectionDescription": "Savieno Claude, Cursor un citus MCP klientus ar saviem kontaktiem.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP URL kopēts",
     "UrlCopyFailedDescription": "Tā vietā kopē to no lauka MCP URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Atvienot",
     "DisconnectDeviceTitle": "Atvienot „{name}“?",
     "EditErrorTitle": "Neizdevās pārdēvēt ierīci",
+    "EmptyTitle": "Vēl nav pievienota",
     "FullUrlField": "Pilns URL",
     "HideLabel": "Paslēpt",
     "LastSynced": "Pēdējā sinhronizācija {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Vecā parole nekavējoties pārstāj darboties. Ievadi jauno šajā ierīcē.",
     "RotateErrorTitle": "Neizdevās nomainīt paroli",
     "RotateTooltip": "Nomainīt paroli",
+    "SectionDescription": "Sinhronizē Bondery kontaktus ar sava tālruņa vai datora adrešu grāmatu (CardDAV).",
+    "SectionTitle": "Pievienotās ierīces",
     "ServerField": "Serveris",
     "SetUpAction": "Iestatīt",
     "ShowLabel": "Rādīt",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone un iPad",
     "TabOther": "Citi",
     "ThunderbirdStepAdd": "Atver adrešu grāmatu. Izvēlies „Jauna adrešu grāmata”, pēc tam „Pievienot CardDAV adrešu grāmatu”.",
-    "TileTooltip": "Sinhronizē Bondery kontaktus ar sava tālruņa vai datora adrešu grāmatu.",
     "UrlHostnameField": "URL/hostvārds",
     "UserNameField": "Lietotājvārds",
     "UsernameDescription": "Šis ir tavs Bondery lietotāja ID.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Gaida pirmo sinhronizāciju",
     "WaitingTimeout": "Sinhronizācijas vēl nav. Vari to aizvērt. Ierīce parādīsies Iestatījumos, tiklīdz sinhronizēsies.",
     "WaitingTitle": "Gaidām tavu ierīci"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: vairāk darbību",
+    "Rename": "Rediģēt"
   },
   "DataManagement": {
     "AccountDeleted": "Konts dzēsts",

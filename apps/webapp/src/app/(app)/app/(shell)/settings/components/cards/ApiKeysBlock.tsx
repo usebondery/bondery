@@ -1,15 +1,11 @@
-// biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { errorNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate, HelpButton } from "@bondery/mantine-next";
 import { API_KEY_LIMITS, type ApiKeyCreated, type ApiKeyListItem } from "@bondery/schemas";
-import { Button, Group, Text, Tooltip } from "@mantine/core";
+import { Button, Code, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconKey, IconPlus } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
-import { InlineEditableInput } from "@/app/(app)/app/(shell)/person/[personId]/components/info/InlineEditableInput";
-import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
+import { IconKey, IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { formatLastUsedAtWithFormatter, useDateFormatter } from "@/lib/i18n/useDateFormatter";
@@ -19,131 +15,88 @@ import {
   useDeleteApiKeyMutation,
   useUpdateApiKeyLabelMutation,
 } from "@/lib/query/hooks/useApiKeys";
-import { useApiKeyPermissionOptions } from "../../hooks/useApiKeyPermissionOptions";
 import { openRevokeApiKeyConfirm } from "../../settingsAuthActions";
+import { AccessBadge } from "../layout/AccessBadge";
+import { ConnectionRow } from "../layout/ConnectionRow";
 import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
-import { SettingsRow } from "../layout/SettingsRow";
 import { openApiKeyModal } from "../modals/openApiKeyModal";
-import { SettingsCredentialCard } from "./SettingsCredentialCard";
+import { openRenameModal } from "../modals/openRenameModal";
+import { CONNECTION_ICON_PX, ROW_ACTION_ICON_SIZE } from "./ConnectionIconImg";
 
 interface ApiKeysBlockProps {
   apiBaseUrl: string;
 }
 
-interface ApiKeyRowProps {
-  apiKey: ApiKeyListItem;
-  deleteAriaLabel: string;
-  lastUsedLabel: string;
-  onDelete: () => void;
-  onLabelUpdated: (label: string) => void;
-  permissionOptions: ReturnType<typeof useApiKeyPermissionOptions>;
-}
-
-const KEY_PREFIX_COLUMN_WIDTH = 160;
-const PERMISSION_SELECT_WIDTH = 172;
-
-function ApiKeyRow({
-  apiKey,
-  permissionOptions,
-  lastUsedLabel,
-  deleteAriaLabel,
-  onDelete,
-  onLabelUpdated,
-}: ApiKeyRowProps) {
+function ApiKeyRow({ apiKey, onDelete }: { apiKey: ApiKeyListItem; onDelete: () => void }) {
   const t = useSettingsPageTranslations("ApiKeys");
-  const [label, setLabel] = useState(apiKey.label);
-  const [isSaving, setIsSaving] = useState(false);
-  const persistedLabelRef = useRef(apiKey.label);
-  const persistLabel = (next: string) => {
-    persistedLabelRef.current = next;
-  };
+  const tConnections = useSettingsPageTranslations("Connections");
+  const formatter = useDateFormatter();
   const updateMutation = useUpdateApiKeyLabelMutation();
 
-  useEffect(() => {
-    setLabel(apiKey.label);
-    persistedLabelRef.current = apiKey.label;
-  }, [apiKey.label]);
-
-  const saveLabel = async () => {
-    const trimmed = label.trim();
-    if (!trimmed || trimmed === persistedLabelRef.current) {
-      setLabel(persistedLabelRef.current);
-      return;
-    }
-
-    setIsSaving(true);
+  const rename = async (label: string) => {
     try {
-      await updateMutation.mutateAsync({ id: apiKey.id, patch: { label: trimmed } });
-      persistLabel(trimmed);
-      setLabel(trimmed);
-      onLabelUpdated(trimmed);
+      await updateMutation.mutateAsync({ id: apiKey.id, patch: { label } });
+      return true;
     } catch {
-      setLabel(persistedLabelRef.current);
-      notifications.show({
-        ...errorNotificationTemplate({
+      notifications.show(
+        errorNotificationTemplate({
           description: t("EditErrorDescription"),
           title: t("EditErrorTitle"),
         }),
-      });
-    } finally {
-      setIsSaving(false);
+      );
+      return false;
     }
   };
 
   return (
-    <SettingsCredentialCard
-      deleteAriaLabel={deleteAriaLabel}
-      deleteTooltip={t("RevokeTooltip")}
-      icon={<IconKey />}
-      isRow
-      label={
-        <InlineEditableInput
-          aria-label={t("LabelField")}
-          isSaving={isSaving}
-          maxLength={API_KEY_LIMITS.labelMaxLength}
-          onBlur={() => detachPromise(saveLabel())}
-          onChange={setLabel}
-          size="sm"
-          style={{ width: "100%" }}
-          value={label}
+    <ConnectionRow
+      actions={[
+        {
+          icon: <IconPencil size={ROW_ACTION_ICON_SIZE} />,
+          key: "rename",
+          label: tConnections("Rename"),
+          onClick: () =>
+            openRenameModal({
+              fieldLabel: t("LabelField"),
+              maxLength: API_KEY_LIMITS.labelMaxLength,
+              name: apiKey.label,
+              onRename: rename,
+              title: tConnections("Rename"),
+            }),
+        },
+        {
+          color: "red",
+          icon: <IconTrash size={ROW_ACTION_ICON_SIZE} />,
+          key: "delete",
+          label: t("DeleteButton"),
+          onClick: onDelete,
+        },
+      ]}
+      badge={
+        <AccessBadge
+          access={apiKey.permission}
+          label={t(apiKey.permission === "full" ? "PermissionFullLabel" : "PermissionReadLabel")}
         />
       }
-      lastUsedLabel={lastUsedLabel}
-      onDelete={onDelete}
-    >
-      <Group gap="sm" wrap="nowrap">
-        <SearchableOptionSelect
-          ariaLabel={t("PermissionField")}
-          disabled
-          options={permissionOptions}
-          style={{ flexShrink: 0, width: PERMISSION_SELECT_WIDTH }}
-          value={apiKey.permission}
-        />
-
-        <Text c="dimmed" ff="monospace" size="xs" truncate w={KEY_PREFIX_COLUMN_WIDTH}>
-          {apiKey.keyPrefix}
-        </Text>
-      </Group>
-    </SettingsCredentialCard>
+      detail={formatLastUsedAtWithFormatter(apiKey.lastUsedAt, formatter, {
+        lastUsed: (time) => t("LastUsed", { time }),
+        lessThanMinuteAgo: t("LessThanMinuteAgo"),
+        neverUsed: t("NeverUsed"),
+      })}
+      icon={<IconKey size={CONNECTION_ICON_PX} stroke={1.5} />}
+      menuDescription={<Code>{apiKey.keyPrefix}</Code>}
+      name={apiKey.label}
+    />
   );
 }
 
 export function ApiKeysBlock({ apiBaseUrl }: ApiKeysBlockProps) {
   const t = useSettingsPageTranslations("ApiKeys");
   const tCommon = useCommonTranslations();
-  const formatter = useDateFormatter();
   const { data: apiKeys = [] } = useApiKeysQuery();
   const deleteMutation = useDeleteApiKeyMutation();
 
   const atLimit = apiKeys.length >= API_KEY_LIMITS.maxPerUser;
-  const permissionOptions = useApiKeyPermissionOptions();
-
-  const lastUsedLabel = (lastUsedAt: string | null) =>
-    formatLastUsedAtWithFormatter(lastUsedAt, formatter, {
-      lastUsed: (time) => t("LastUsed", { time }),
-      lessThanMinuteAgo: t("LessThanMinuteAgo"),
-      neverUsed: t("NeverUsed"),
-    });
 
   const handleCreated = (_created: ApiKeyCreated) => {
     // no-op: the API keys list query invalidates after create
@@ -197,17 +150,13 @@ export function ApiKeysBlock({ apiBaseUrl }: ApiKeysBlockProps) {
   );
 
   return (
-    <SettingsGroup id={SETTINGS_API_KEYS_ID}>
-      <SettingsRow
-        description={t("Description")}
-        helpDoc="api.authentication"
-        helpLabel={t("DocsHelpLabel")}
-        kind="action"
-        title={t("Title")}
-      >
-        {createButton}
-      </SettingsRow>
-
+    <SettingsGroup
+      action={createButton}
+      description={t("Description")}
+      help={<HelpButton doc="api.authentication" label={t("DocsHelpLabel")} variant="subtle" />}
+      id={SETTINGS_API_KEYS_ID}
+      title={t("Title")}
+    >
       {apiKeys.length === 0 ? (
         <SettingsBlock>
           <Text c="dimmed" size="sm">
@@ -216,17 +165,7 @@ export function ApiKeysBlock({ apiBaseUrl }: ApiKeysBlockProps) {
         </SettingsBlock>
       ) : (
         apiKeys.map((key) => (
-          <ApiKeyRow
-            apiKey={key}
-            deleteAriaLabel={t("DeleteButton")}
-            key={key.id}
-            lastUsedLabel={lastUsedLabel(key.lastUsedAt)}
-            onDelete={() => detachPromise(handleDelete(key))}
-            onLabelUpdated={() => {
-              // no-op: the row already holds the saved label
-            }}
-            permissionOptions={permissionOptions}
-          />
+          <ApiKeyRow apiKey={key} key={key.id} onDelete={() => detachPromise(handleDelete(key))} />
         ))
       )}
     </SettingsGroup>

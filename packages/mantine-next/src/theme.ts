@@ -227,6 +227,20 @@ export const bonderyTheme: MantineThemeOverride = createTheme({
         variant: "filled",
       },
     },
+    ThemeIcon: {
+      // `variant="plain"`: the bare icon, black on light and white on dark. For glyphs such as a key.
+      // Brand logos keep their own colors in every variant.
+      vars: (_theme: unknown, props: { variant?: string }) => ({
+        root:
+          props.variant === "plain"
+            ? {
+                "--ti-bd": "none",
+                "--ti-bg": "transparent",
+                "--ti-color": "var(--mantine-color-bright)",
+              }
+            : {},
+      }),
+    },
     Title: {
       defaultProps: {
         c: "var(--mantine-color-default-color)",

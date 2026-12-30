@@ -1228,6 +1228,7 @@ export default interface Resources {
   },
   "features/pages/SettingsPage": {
     "AiAssistants": {
+      "AddAssistantButton": "Add assistant",
       "AddToChatGptButton": "Add to ChatGPT",
       "AddToClaudeButton": "Add to Claude",
       "AddToGrokButton": "Add to Grok",
@@ -1237,7 +1238,7 @@ export default interface Resources {
       "CopiedButton": "Copied!",
       "CopyButton": "Copy",
       "CouldNotRevoke": "Couldn't revoke that client",
-      "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
+      "Description": "Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
       "EmptyTitle": "No clients connected yet",
       "GrantedAt": "Connected {time}",
       "HermesMobileTooltip": "Hermes connects only through its desktop app. Open Bondery on a computer.",
@@ -1255,8 +1256,8 @@ export default interface Resources {
       "RevokeMessage": "This client will not be able to get new access. You can connect it again later.",
       "RevokeTitle": "Revoke access for \"{name}\"?",
       "RevokeTooltip": "Revoke access",
-      "TileTooltip": "Copy the MCP URL or manage connected clients.",
-      "Title": "MCP",
+      "SectionDescription": "Connect Claude, Cursor, and other MCP clients to your contacts.",
+      "Title": "AI assistants",
       "UrlCopiedTitle": "MCP URL copied",
       "UrlCopyFailedDescription": "Copy it from the MCP URL field instead.",
       "UrlCopyFailedTitle": "Could not copy the MCP URL"
@@ -1328,6 +1329,7 @@ export default interface Resources {
       "DisconnectDeviceConfirm": "Disconnect",
       "DisconnectDeviceTitle": "Disconnect \"{name}\"?",
       "EditErrorTitle": "Couldn't rename the device",
+      "EmptyTitle": "No devices connected yet",
       "FullUrlField": "Full URL",
       "HideLabel": "Hide",
       "LastSynced": "Last synced {time}",
@@ -1358,6 +1360,8 @@ export default interface Resources {
       "RotateDescription": "The old password stops working now. Enter the new one on this device.",
       "RotateErrorTitle": "Couldn't replace the password",
       "RotateTooltip": "Replace password",
+      "SectionDescription": "Sync Bondery contacts with your phone or computer address book (CardDAV).",
+      "SectionTitle": "Phone and computer",
       "ServerField": "Server",
       "SetUpAction": "Set up",
       "ShowLabel": "Show",
@@ -1374,7 +1378,6 @@ export default interface Resources {
       "TabIphone": "iPhone and iPad",
       "TabOther": "Other",
       "ThunderbirdStepAdd": "Open the Address Book. Choose New Address Book, then Add CardDAV Address Book.",
-      "TileTooltip": "Sync Bondery contacts with your phone or computer address book.",
       "UrlHostnameField": "URL/Hostname",
       "UserNameField": "User Name",
       "UsernameDescription": "This is your Bondery user ID.",
@@ -1384,6 +1387,10 @@ export default interface Resources {
       "WaitingForFirstSync": "Waiting for first sync",
       "WaitingTimeout": "No sync yet. You can close this. The device shows in Settings once it syncs.",
       "WaitingTitle": "Waiting for your device"
+    },
+    "Connections": {
+      "ActionsLabel": "{name}: more actions",
+      "Rename": "Rename"
     },
     "DataManagement": {
       "AccountDeleted": "Account deleted",

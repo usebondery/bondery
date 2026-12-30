@@ -305,6 +305,14 @@
       "node": "./dist/PressableCard/index.js",
       "types": "./src/PressableCard/index.ts"
     },
+    "./RowActionsMenu": {
+      "@bondery/source": "./src/RowActionsMenu/index.ts",
+      "development": "./src/RowActionsMenu/index.ts",
+      "default": "./dist/RowActionsMenu/index.js",
+      "import": "./dist/RowActionsMenu/index.js",
+      "node": "./dist/RowActionsMenu/index.js",
+      "types": "./src/RowActionsMenu/index.ts"
+    },
     "./SearchTrigger": {
       "@bondery/source": "./src/SearchTrigger/index.ts",
       "development": "./src/SearchTrigger/index.ts",
@@ -1105,6 +1113,14 @@
       "node": "./dist/PhoneActionBar/PhoneActionBar.js",
       "types": "./src/PhoneActionBar/PhoneActionBar.tsx"
     },
+    "./PhoneActionBar/PhoneActionSheet": {
+      "@bondery/source": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "development": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "default": "./dist/PhoneActionBar/PhoneActionSheet.js",
+      "import": "./dist/PhoneActionBar/PhoneActionSheet.js",
+      "node": "./dist/PhoneActionBar/PhoneActionSheet.js",
+      "types": "./src/PhoneActionBar/PhoneActionSheet.tsx"
+    },
     "./PhotoAvatar/PhotoAvatar": {
       "@bondery/source": "./src/PhotoAvatar/PhotoAvatar.tsx",
       "development": "./src/PhotoAvatar/PhotoAvatar.tsx",
@@ -1152,6 +1168,14 @@
       "import": "./dist/PressableCard/PressableCard.js",
       "node": "./dist/PressableCard/PressableCard.js",
       "types": "./src/PressableCard/PressableCard.tsx"
+    },
+    "./RowActionsMenu/RowActionsMenu": {
+      "@bondery/source": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "development": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "default": "./dist/RowActionsMenu/RowActionsMenu.js",
+      "import": "./dist/RowActionsMenu/RowActionsMenu.js",
+      "node": "./dist/RowActionsMenu/RowActionsMenu.js",
+      "types": "./src/RowActionsMenu/RowActionsMenu.tsx"
     },
     "./SearchTrigger/SearchTrigger": {
       "@bondery/source": "./src/SearchTrigger/SearchTrigger.tsx",
@@ -1856,6 +1880,14 @@
         "./src/PhoneActionBar/PhoneActionBar.tsx"
       ]
     },
+    "#PhoneActionBar/PhoneActionSheet.js": {
+      "@bondery/source": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "development": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "default": [
+        "./dist/PhoneActionBar/PhoneActionSheet.js",
+        "./src/PhoneActionBar/PhoneActionSheet.tsx"
+      ]
+    },
     "#PhotoAvatar/PhotoAvatar.js": {
       "@bondery/source": "./src/PhotoAvatar/PhotoAvatar.tsx",
       "development": "./src/PhotoAvatar/PhotoAvatar.tsx",
@@ -1878,6 +1910,14 @@
       "default": [
         "./dist/PressableCard/PressableCard.js",
         "./src/PressableCard/PressableCard.tsx"
+      ]
+    },
+    "#RowActionsMenu/RowActionsMenu.js": {
+      "@bondery/source": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "development": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "default": [
+        "./dist/RowActionsMenu/RowActionsMenu.js",
+        "./src/RowActionsMenu/RowActionsMenu.tsx"
       ]
     },
     "#SearchTrigger/SearchTrigger.js": {

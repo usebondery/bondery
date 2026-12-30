@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Προσθήκη στον βοηθό σου",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Αντιγράφηκε!",
     "CopyButton": "Αντιγραφή",
     "CouldNotRevoke": "Δεν ήταν δυνατή η ανάκληση αυτού του MCP client",
-    "Description": "Σύνδεσε το Claude, το Cursor και άλλες εφαρμογές-πελάτες MCP με τις επαφές σου. Εγκατάστησε το πρόσθετο Bondery στο Claude, ή αντίγραψε τη διεύθυνση URL του MCP ή το απόσπασμα mcp.json στην εφαρμογή-πελάτη.",
+    "Description": "Εγκατάστησε το πρόσθετο Bondery στο Claude, ή αντίγραψε τη διεύθυνση URL του MCP ή το απόσπασμα mcp.json στην εφαρμογή-πελάτη.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Συνδέθηκε {time}",
     "HermesMobileTooltip": "Το Hermes συνδέεται μόνο μέσω της εφαρμογής του για υπολογιστές. Άνοιξε το Bondery σε έναν υπολογιστή.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "This client will not be able to get new access. You can connect it again later.",
     "RevokeTitle": "Ανάκληση πρόσβασης για «{name}»;",
     "RevokeTooltip": "Revoke access",
-    "TileTooltip": "Copy the MCP URL or manage connected clients.",
+    "SectionDescription": "Σύνδεσε το Claude, το Cursor και άλλες εφαρμογές-πελάτες MCP με τις επαφές σου.",
     "Title": "MCP",
     "UrlCopiedTitle": "Αντιγράφηκε η διεύθυνση URL του MCP",
     "UrlCopyFailedDescription": "Αντίγραψέ τη από το πεδίο URL MCP.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Αποσύνδεση",
     "DisconnectDeviceTitle": "Αποσύνδεση του «{name}»;",
     "EditErrorTitle": "Δεν ήταν δυνατή η μετονομασία της συσκευής",
+    "EmptyTitle": "Δεν έχει συνδεθεί ακόμη",
     "FullUrlField": "Πλήρες URL",
     "HideLabel": "Απόκρυψη",
     "LastSynced": "Τελευταίος συγχρονισμός {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Ο παλιός κωδικός σταματά αμέσως να λειτουργεί. Πληκτρολόγησε τον νέο σε αυτή τη συσκευή.",
     "RotateErrorTitle": "Δεν ήταν δυνατή η αλλαγή του κωδικού πρόσβασης",
     "RotateTooltip": "Αντικατάσταση κωδικού",
+    "SectionDescription": "Συγχρόνισε τις επαφές του Bondery με το βιβλίο διευθύνσεων του κινητού ή του υπολογιστή σου (CardDAV).",
+    "SectionTitle": "Συνδεδεμένες συσκευές",
     "ServerField": "Διακομιστής",
     "SetUpAction": "Ρύθμιση",
     "ShowLabel": "Εμφάνιση",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone και iPad",
     "TabOther": "Άλλο",
     "ThunderbirdStepAdd": "Άνοιξε το Βιβλίο διευθύνσεων. Επίλεξε «Νέο βιβλίο διευθύνσεων» και, στη συνέχεια, «Προσθήκη βιβλίου διευθύνσεων CardDAV».",
-    "TileTooltip": "Συγχρόνισε τις επαφές του Bondery με το βιβλίο διευθύνσεων του κινητού ή του υπολογιστή σου.",
     "UrlHostnameField": "URL/Όνομα διακομιστή",
     "UserNameField": "Όνομα χρήστη",
     "UsernameDescription": "Αυτό είναι το αναγνωριστικό χρήστη σου στο Bondery.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Αναμονή για τον πρώτο συγχρονισμό",
     "WaitingTimeout": "Δεν έγινε ακόμη συγχρονισμός. Μπορείς να το κλείσεις. Η συσκευή εμφανίζεται στις Ρυθμίσεις μόλις συγχρονιστεί.",
     "WaitingTitle": "Περιμένουμε τη συσκευή σου"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: περισσότερες ενέργειες",
+    "Rename": "Επεξεργασία"
   },
   "DataManagement": {
     "AccountDeleted": "Ο λογαριασμός διαγράφηκε",

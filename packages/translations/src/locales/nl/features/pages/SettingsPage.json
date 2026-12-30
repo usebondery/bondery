@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Voeg toe aan je assistent",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Gekopieerd!",
     "CopyButton": "Kopiëren",
     "CouldNotRevoke": "Het was niet mogelijk om die client in te trekken",
-    "Description": "Verbind Claude, Cursor en andere MCP-clients met je contacten. Installeer de Bondery-plugin in Claude, of kopieer de MCP-URL of het mcp.json-fragment naar de client.",
+    "Description": "Installeer de Bondery-plugin in Claude, of kopieer de MCP-URL of het mcp.json-fragment naar de client.",
     "EmptyTitle": "Nog geen clients gekoppeld",
     "GrantedAt": "Gekoppeld {time}",
     "HermesMobileTooltip": "Hermes maakt alleen verbinding via de desktop-app. Open Bondery op een computer.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Deze client krijgt geen nieuwe toegang meer. Je kunt hem later opnieuw koppelen.",
     "RevokeTitle": "Toegang voor „{name}” intrekken?",
     "RevokeTooltip": "Toegang intrekken",
-    "TileTooltip": "Kopieer de MCP-URL of beheer gekoppelde clients.",
+    "SectionDescription": "Verbind Claude, Cursor en andere MCP-clients met je contacten.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP-URL gekopieerd",
     "UrlCopyFailedDescription": "Kopieer hem in plaats daarvan uit het veld MCP URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Verbinding verbreken",
     "DisconnectDeviceTitle": "\"{name}\" loskoppelen?",
     "EditErrorTitle": "Het lukte niet om het apparaat een andere naam te geven",
+    "EmptyTitle": "Nog niet verbonden",
     "FullUrlField": "Volledige URL",
     "HideLabel": "Verbergen",
     "LastSynced": "Laatst gesynchroniseerd {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Het oude wachtwoord werkt meteen niet meer. Voer het nieuwe in op dit apparaat.",
     "RotateErrorTitle": "Het wachtwoord kon niet worden gewijzigd",
     "RotateTooltip": "Wachtwoord vervangen",
+    "SectionDescription": "Synchroniseer Bondery-contacten met het adresboek van je telefoon of computer (CardDAV).",
+    "SectionTitle": "Verbonden apparaten",
     "ServerField": "Server",
     "SetUpAction": "Instellen",
     "ShowLabel": "Tonen",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone en iPad",
     "TabOther": "Overig",
     "ThunderbirdStepAdd": "Open het adresboek. Kies 'Nieuw adresboek' en vervolgens 'CardDAV-adresboek toevoegen'.",
-    "TileTooltip": "Synchroniseer Bondery-contacten met het adresboek van je telefoon of computer.",
     "UrlHostnameField": "URL/hostnaam",
     "UserNameField": "Gebruikersnaam",
     "UsernameDescription": "Dit is je Bondery-gebruikers-ID.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Wacht op de eerste synchronisatie",
     "WaitingTimeout": "Nog geen synchronisatie. Je kunt dit sluiten. Het apparaat verschijnt in Instellingen zodra het synchroniseert.",
     "WaitingTitle": "Wachten op je apparaat"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: meer acties",
+    "Rename": "Bewerken"
   },
   "DataManagement": {
     "AccountDeleted": "Account verwijderd",

@@ -219,15 +219,13 @@ async function runResumedAction(options: {
       }
       const device = devices.find((item) => item.id === options.targetId);
       if (!device) {
-        // Another session removed the device. Show the current list.
-        openCardDavModal();
+        // Another session removed the device. The page already shows the current list.
         return;
       }
       if (purpose === "rotate_carddav_device") {
         openCardDavModal({ rotateDevice: { id: device.id, name: device.name } });
         return;
       }
-      openCardDavModal();
       openDisconnectCardDavDeviceConfirm({
         id: device.id,
         name: device.name,

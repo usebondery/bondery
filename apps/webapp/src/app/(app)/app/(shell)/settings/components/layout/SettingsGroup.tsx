@@ -1,19 +1,24 @@
 "use client";
 
-import { Box, Paper, Text, Title } from "@mantine/core";
+import { Box, Group, Paper, Text, Title } from "@mantine/core";
 import type { ReactNode } from "react";
 import classes from "./SettingsGroup.module.css";
 
 const styles = {
+  action: classes["action"] ?? "",
   card: classes["card"] ?? "",
   heading: classes["heading"] ?? "",
   row: classes["row"] ?? "",
 };
 
 interface SettingsGroupProps {
+  /** The one button of the group, such as "Add passkey". It sits below the description. */
+  action?: ReactNode;
   /** `SettingsRow` and `SettingsBlock` elements, or tiles with `isPlain`. */
   children: ReactNode;
   description?: string;
+  /** Help button beside the title. */
+  help?: ReactNode;
   /** Target of a hash link. */
   id?: string;
   /** The children are cards already, such as import tiles, so the group adds no card. */
@@ -23,8 +28,10 @@ interface SettingsGroupProps {
 
 /** Related settings: an optional title above one card whose rows join each other. */
 export function SettingsGroup({
+  action,
   children,
   description,
+  help,
   id,
   isPlain = false,
   title,
@@ -33,14 +40,18 @@ export function SettingsGroup({
     <Box component="section" id={id} style={{ scrollMarginTop: "var(--mantine-spacing-md)" }}>
       {title ? (
         <div className={styles.heading}>
-          <Title fw={600} order={2} size="sm">
-            {title}
-          </Title>
+          <Group gap={4}>
+            <Title fw={600} order={2} size="sm">
+              {title}
+            </Title>
+            {help}
+          </Group>
           {description ? (
             <Text c="dimmed" size="xs">
               {description}
             </Text>
           ) : null}
+          {action ? <div className={styles.action}>{action}</div> : null}
         </div>
       ) : null}
       {isPlain ? (

@@ -4,7 +4,7 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate, ModalFooter } from "@bondery/mantine-next";
 import { CARDDAV_LIMITS, type CarddavCredentials } from "@bondery/schemas";
-import { Center, Loader, Stack, Text, TextInput } from "@mantine/core";
+import { Stack, Text, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useState } from "react";
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
@@ -12,7 +12,6 @@ import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useModalDismiss } from "@/lib/modals";
 import {
-  useCarddavQuery,
   useCreateCarddavDeviceMutation,
   useRotateCarddavDeviceMutation,
 } from "@/lib/query/hooks/useCarddav";
@@ -53,15 +52,11 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
   const tCommon = useCommonTranslations();
   const [step, setStep] = useState<CardDavStep>(rotateDevice ? "rotate" : initialStep);
-  const [rotateTarget, setRotateTarget] = useState<CardDavRotateTarget | null>(
-    rotateDevice ?? null,
-  );
   const [name, setName] = useState("");
   const [credentials, setCredentials] = useState<CarddavCredentials | null>(null);
   const [target, setTarget] = useState<CardDavTarget | null>(null);
   const [isMinting, setIsMinting] = useState(false);
 
-  const query = useCarddavQuery();
   const createMutation = useCreateCarddavDeviceMutation();
   const rotateMutation = useRotateCarddavDeviceMutation();
 
@@ -104,13 +99,13 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
   };
 
   const handleRotate = async () => {
-    if (!rotateTarget || isBlocking) {
+    if (!rotateDevice || isBlocking) {
       return;
     }
     try {
       setIsMinting(true);
       const stepUpToken = await mintStepUpNonce();
-      const rotated = await rotateMutation.mutateAsync({ id: rotateTarget.id, stepUpToken });
+      const rotated = await rotateMutation.mutateAsync({ id: rotateDevice.id, stepUpToken });
       setCredentials(rotated.credentials);
       setTarget({
         baseline: rotated.device.lastSyncedAt,
@@ -131,23 +126,8 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
   };
 
   if (step === "about") {
-    if (!query.data) {
-      return (
-        <Center py="xl">
-          <Loader size="sm" />
-        </Center>
-      );
-    }
     return (
-      <CardDavAboutStep
-        carddav={query.data}
-        onAddDevice={() => detachPromise(handleAddDevice())}
-        onClose={closeModal}
-        onRotate={(device) => {
-          setRotateTarget({ id: device.id, name: device.name });
-          setStep("rotate");
-        }}
-      />
+      <CardDavAboutStep onAddDevice={() => detachPromise(handleAddDevice())} onClose={closeModal} />
     );
   }
 
@@ -183,17 +163,17 @@ export function CardDavModal({ initialStep, modalId, rotateDevice }: CardDavModa
     );
   }
 
-  if (step === "rotate" && rotateTarget) {
+  if (step === "rotate" && rotateDevice) {
     return (
       <Stack gap="md">
-        <Text fw={600}>{rotateTarget.name}</Text>
+        <Text fw={600}>{rotateDevice.name}</Text>
         <Text size="sm">{t("RotateDescription")}</Text>
         <ModalFooter
           actionLabel={t("RotateConfirm")}
           actionLoading={isBlocking}
           cancelLabel={tApiKeys("Cancel")}
           onAction={() => detachPromise(handleRotate())}
-          onCancel={() => setStep("about")}
+          onCancel={closeModal}
         />
       </Stack>
     );

@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Додати до вашого помічника",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Скопійовано!",
     "CopyButton": "Копіювати",
     "CouldNotRevoke": "Не вдалося скасувати цього клієнта",
-    "Description": "Під’єднайте Claude, Cursor та інших MCP-клієнтів до контактів. Встановіть плагін Bondery у Claude або скопіюйте URL MCP чи фрагмент mcp.json у клієнт.",
+    "Description": "Встановіть плагін Bondery у Claude або скопіюйте URL MCP чи фрагмент mcp.json у клієнт.",
     "EmptyTitle": "Клієнтів ще не підключено",
     "GrantedAt": "Підключеале {time}",
     "HermesMobileTooltip": "Hermes підключається лише через настільний додаток. Відкрийте Bondery на комп'ютері.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "Цей клієнт не отримає новий доступ. Ви можете підключити його знову пізніше.",
     "RevokeTitle": "Скасувати доступ для «{name}»?",
     "RevokeTooltip": "Скасувати доступ",
-    "TileTooltip": "Скопіюйте URL MCP або керуйте підключеними клієнтами.",
+    "SectionDescription": "Під’єднайте Claude, Cursor та інших MCP-клієнтів до контактів.",
     "Title": "MCP",
     "UrlCopiedTitle": "URL-адресу MCP скопійовано",
     "UrlCopyFailedDescription": "Скопіюйте її з поля «URL MCP».",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Відключити",
     "DisconnectDeviceTitle": "Відключити «{name}»?",
     "EditErrorTitle": "Не вдалося перейменувати пристрій",
+    "EmptyTitle": "Ще не підключено",
     "FullUrlField": "Повний URL",
     "HideLabel": "Приховати",
     "LastSynced": "Остання синхронізація: {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Старий пароль одразу перестане працювати. Введіть новий на цьому пристрої.",
     "RotateErrorTitle": "Не вдалося змінити пароль",
     "RotateTooltip": "Замінити пароль",
+    "SectionDescription": "Синхронізуйте контакти Bondery з адресною книгою телефона або комп’ютера (CardDAV).",
+    "SectionTitle": "Підключені пристрої",
     "ServerField": "Сервер",
     "SetUpAction": "Налаштувати",
     "ShowLabel": "Показати",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone та iPad",
     "TabOther": "Інше",
     "ThunderbirdStepAdd": "Відкрийте «Адресну книгу». Виберіть «Нова адресна книга», а потім «Додати адресну книгу CardDAV».",
-    "TileTooltip": "Синхронізуйте контакти Bondery з адресною книгою телефона або комп’ютера.",
     "UrlHostnameField": "URL/Ім'я хосту",
     "UserNameField": "Ім’я користувача",
     "UsernameDescription": "Це ваш ідентифікатор користувача в Bondery.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Очікує першої синхронізації",
     "WaitingTimeout": "Синхронізації ще немає. Можна закрити це вікно. Пристрій з’явиться в налаштуваннях, щойно синхронізується.",
     "WaitingTitle": "Чекаємо на ваш пристрій"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: другие дії",
+    "Rename": "Змінити"
   },
   "DataManagement": {
     "AccountDeleted": "Обліковий запис видалено",

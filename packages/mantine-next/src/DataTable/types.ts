@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PhoneAction } from "#PhoneActionBar/PhoneActionBar.js";
+import type { PhoneAction } from "#PhoneActionBar/PhoneActionSheet.js";
 
 /**
  * Configuration for a data table column.

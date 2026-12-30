@@ -7,7 +7,6 @@ import { notFound, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useFeature } from "@/hooks/useFeature";
 import { syncSubscription } from "@/lib/api/domains/subscription";
-import { CONFIRM_ACTION_PARAM, stripReconfirmSearchParam } from "@/lib/auth/reconfirm";
 import { routeSettings } from "@/lib/navigation/route/settings";
 import { type SettingsSectionId, settingsSectionForHash } from "@/lib/navigation/settingsSections";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
@@ -27,35 +26,6 @@ import { SubscriptionSection } from "./components/sections/SubscriptionSection";
 import { TagsSection } from "./components/sections/TagsSection";
 import { useHasSubscriptionSection } from "./hooks/useSettingsSections";
 import { ReconfirmResume } from "./ReconfirmResume";
-
-type McpHashGate = {
-  locationKey: string;
-  suppress: boolean;
-};
-
-let mcpHashGate: McpHashGate | undefined;
-let mcpHashGateResetTimer: number | undefined;
-
-/**
- * ReconfirmResume strips `action` in an effect. Keep the first read for that
- * location so a revoke return does not also open the MCP modal.
- */
-function readSuppressMcpHashOpen(): boolean {
-  if (typeof window === "undefined") {
-    return false;
-  }
-
-  const locationKey = stripReconfirmSearchParam(window.location.href);
-  if (mcpHashGate?.locationKey !== locationKey) {
-    const action = new URLSearchParams(window.location.search).get(CONFIRM_ACTION_PARAM);
-    mcpHashGate = {
-      locationKey,
-      suppress: action === "revoke_mcp_consent",
-    };
-  }
-
-  return mcpHashGate.suppress;
-}
 
 /** Sends a hash link from the one-page Settings, such as `#ai-assistants`, to its section. */
 function useSectionHashRedirect(isMenuPage: boolean) {
@@ -82,23 +52,9 @@ export function SettingsClient({ isMenuPage = false, section }: SettingsClientPr
   const hasSubscription = useHasSubscriptionSection();
   const billing = useFeature("billing");
   const { apiBaseUrl } = useWebappRuntimeConfig();
-  const suppressMcpHashOpen = readSuppressMcpHashOpen();
   const queryClient = useQueryClient();
   const { data, error, isError } = useSettingsQuery();
   const { data: subscription } = useSubscriptionQuery();
-
-  useEffect(() => {
-    if (mcpHashGateResetTimer !== undefined) {
-      window.clearTimeout(mcpHashGateResetTimer);
-      mcpHashGateResetTimer = undefined;
-    }
-    return () => {
-      mcpHashGateResetTimer = window.setTimeout(() => {
-        mcpHashGate = undefined;
-        mcpHashGateResetTimer = undefined;
-      }, 0);
-    };
-  }, []);
 
   useEffect(() => {
     // A deployment that sells nothing answers 404 on the sync route, so do not ask it.
@@ -147,9 +103,7 @@ export function SettingsClient({ isMenuPage = false, section }: SettingsClientPr
       case "destinations":
         return <DestinationsSection />;
       case "connections":
-        return (
-          <ConnectionsSection apiBaseUrl={apiBaseUrl} suppressMcpHashOpen={suppressMcpHashOpen} />
-        );
+        return <ConnectionsSection apiBaseUrl={apiBaseUrl} />;
       default: {
         const _exhaustive: never = section;
         return _exhaustive;

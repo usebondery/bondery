@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Lisa oma assistendile",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Kopeeritud!",
     "CopyButton": "Kopeeri",
     "CouldNotRevoke": "Seda klienti ei saanud tühistada",
-    "Description": "Ühenda Claude, Cursor ja teised MCP-kliendid oma kontaktidega. Paigalda Bondery plugin Claude'i või kopeeri MCP URL või mcp.json katkend klienti.",
+    "Description": "Paigalda Bondery plugin Claude'i või kopeeri MCP URL või mcp.json katkend klienti.",
     "EmptyTitle": "Ühtegi klienti pole veel ühendatud",
     "GrantedAt": "Ühendatud {time}",
     "HermesMobileTooltip": "Hermes ühendub ainult oma töölaua rakenduse kaudu. Ava Bondery arvutis.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "See klient ei saa uut ligipääsu. Saad selle hiljem uuesti ühendada.",
     "RevokeTitle": "Kas tühistada ligipääs: „{name}\"?",
     "RevokeTooltip": "Tühista ligipääs",
-    "TileTooltip": "Kopeeri MCP URL või halda ühendatud kliente.",
+    "SectionDescription": "Ühenda Claude, Cursor ja teised MCP-kliendid oma kontaktidega.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP URL kopeeritud",
     "UrlCopyFailedDescription": "Kopeeri see hoopis väljalt MCP URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Katkesta ühendus",
     "DisconnectDeviceTitle": "Kas katkestada „{name}” ühendus?",
     "EditErrorTitle": "Seadme nime ei õnnestunud muuta",
+    "EmptyTitle": "Pole veel ühendatud",
     "FullUrlField": "Täielik URL",
     "HideLabel": "Peida",
     "LastSynced": "Viimati sünkroonitud {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Vana parool lõpetab töötamise kohe. Sisesta uus selles seadmes.",
     "RotateErrorTitle": "Parooli ei õnnestunud asendada",
     "RotateTooltip": "Vaheta parool",
+    "SectionDescription": "Sünkrooni Bonderi kontaktid oma telefoni või arvuti aadressiraamatuga (CardDAV).",
+    "SectionTitle": "Ühendatud seadmed",
     "ServerField": "Server",
     "SetUpAction": "Seadista",
     "ShowLabel": "Näita",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone ja iPad",
     "TabOther": "Muu",
     "ThunderbirdStepAdd": "Ava aadressiraamat. Vali „Uus aadressiraamat” ja seejärel „Lisa CardDAV-aadressiraamat”.",
-    "TileTooltip": "Sünkrooni Bonderi kontaktid oma telefoni või arvuti aadressiraamatuga.",
     "UrlHostnameField": "URL/hostinimi",
     "UserNameField": "Kasutajanimi",
     "UsernameDescription": "See on sinu Bondery kasutaja ID.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Ootab esimest sünkroonimist",
     "WaitingTimeout": "Sünkroonimist pole veel. Võid selle sulgeda. Seade ilmub Seadetesse niipea, kui see sünkroonib.",
     "WaitingTitle": "Ootame sinu seadet"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: rohkem toiminguid",
+    "Rename": "Muuda"
   },
   "DataManagement": {
     "AccountDeleted": "Konto on kustutatud",

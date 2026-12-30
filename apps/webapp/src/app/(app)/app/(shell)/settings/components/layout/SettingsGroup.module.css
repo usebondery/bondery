@@ -7,6 +7,10 @@
   margin-block-end: var(--mantine-spacing-xs);
 }
 
+.action {
+  margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+}
+
 /* The card clips its rows, so the first and the last one take its corners. */
 .card {
   overflow: hidden;
@@ -61,12 +65,49 @@
     inline-size: 100%;
   }
 
+  /* The heading is inset, and a full-width button lines up with the card. */
+  .action {
+    margin-inline: calc(-1 * var(--mantine-spacing-xs));
+  }
+
+  .action > *,
   .control[data-kind="action"] > * {
     display: block;
   }
 
+  .action :is(button, a),
   .control[data-kind="action"] :is(button, a) {
     inline-size: 100%;
     min-block-size: 2.75rem;
   }
+}
+
+/* One passkey, key, assistant or device: icon, text lines, an optional button, three dots. */
+.connection {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  padding-block: var(--mantine-spacing-sm);
+}
+
+.connectionControl {
+  flex-shrink: 0;
+}
+
+/* Narrow phone: the button takes its own line below the text, so the name keeps its width. */
+@media (max-width: 22.5em) {
+  .connection {
+    flex-wrap: wrap;
+  }
+
+  .connectionControl {
+    flex-basis: 100%;
+    order: 1;
+    padding-inline-start: calc(2rem + var(--mantine-spacing-sm));
+  }
+}
+
+/* The line starts below the text, past the 32px icon. */
+.row + .connection::before {
+  inset-inline-start: calc(var(--mantine-spacing-md) + 2rem + var(--mantine-spacing-sm));
 }

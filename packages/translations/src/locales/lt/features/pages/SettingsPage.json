@@ -1,5 +1,6 @@
 {
   "AiAssistants": {
+    "AddAssistantButton": "Pridėk prie savo asistento",
     "AddToChatGptButton": "Add to ChatGPT",
     "AddToClaudeButton": "Add to Claude",
     "AddToGrokButton": "Add to Grok",
@@ -9,7 +10,7 @@
     "CopiedButton": "Copied!",
     "CopyButton": "Copy",
     "CouldNotRevoke": "Nepavyko atšaukti to kliento",
-    "Description": "Connect Claude, Cursor, and other MCP clients to your contacts. Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
+    "Description": "Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
     "EmptyTitle": "No clients connected yet",
     "GrantedAt": "Connected {time}",
     "HermesMobileTooltip": "„Hermes“ prisijungia tik per savo darbalaukio programą. Atidaryk „Bondery“ kompiuteryje.",
@@ -27,7 +28,7 @@
     "RevokeMessage": "This client will not be able to get new access. You can connect it again later.",
     "RevokeTitle": "Revoke access for \"{name}\"?",
     "RevokeTooltip": "Revoke access",
-    "TileTooltip": "Copy the MCP URL or manage connected clients.",
+    "SectionDescription": "Connect Claude, Cursor, and other MCP clients to your contacts.",
     "Title": "MCP",
     "UrlCopiedTitle": "MCP URL nukopijuotas",
     "UrlCopyFailedDescription": "Nukopijuok jį iš laukelio MCP URL.",
@@ -100,6 +101,7 @@
     "DisconnectDeviceConfirm": "Atjungti",
     "DisconnectDeviceTitle": "Atjungti „{name}“?",
     "EditErrorTitle": "Nepavyko pervardyti įrenginio",
+    "EmptyTitle": "Dar neprijungta",
     "FullUrlField": "Pilnas URL",
     "HideLabel": "Slėpti",
     "LastSynced": "Paskutinį kartą sinchronizuota {time}",
@@ -130,6 +132,8 @@
     "RotateDescription": "Senas slaptažodis iškart nustoja veikti. Naująjį įvesk šiame įrenginyje.",
     "RotateErrorTitle": "Nepavyko pakeisti slaptažodžio",
     "RotateTooltip": "Pakeisti slaptažodį",
+    "SectionDescription": "Sinchronizuok Bondery kontaktus su telefono ar kompiuterio adresų knyga (CardDAV).",
+    "SectionTitle": "Prijungti įrenginiai",
     "ServerField": "Serveris",
     "SetUpAction": "Nustatyti",
     "ShowLabel": "Rodyti",
@@ -146,7 +150,6 @@
     "TabIphone": "iPhone ir iPad",
     "TabOther": "Kita",
     "ThunderbirdStepAdd": "Atidaryk adresų knygą. Pasirink „Nauja adresų knyga“, tada „Pridėti CardDAV adresų knygą“.",
-    "TileTooltip": "Sinchronizuok Bondery kontaktus su telefono ar kompiuterio adresų knyga.",
     "UrlHostnameField": "URL/Hosto vardas",
     "UserNameField": "Naudotojo vardas",
     "UsernameDescription": "Tai tavo „Bondery“ naudotojo ID.",
@@ -156,6 +159,10 @@
     "WaitingForFirstSync": "Laukiama pirmo sinchronizavimo",
     "WaitingTimeout": "Sinchronizavimo dar nėra. Gali tai uždaryti. Įrenginys atsiras Nustatymuose, kai tik susinchronizuos.",
     "WaitingTitle": "Laukiame tavo įrenginio"
+  },
+  "Connections": {
+    "ActionsLabel": "{name}: daugiau veiksmų",
+    "Rename": "Redaguoti"
   },
   "DataManagement": {
     "AccountDeleted": "Account deleted",

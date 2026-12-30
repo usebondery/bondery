@@ -176,6 +176,8 @@ export {
   type PhoneAction,
   PhoneActionBar,
   type PhoneActionBarProps,
+  PhoneActionSheet,
+  type PhoneActionSheetProps,
 } from "#PhoneActionBar/index.js";
 export { PhotoAvatar, type PhotoAvatarProps } from "#PhotoAvatar/index.js";
 export {
@@ -214,6 +216,11 @@ export {
   shouldLoadMoreOnArrowDown,
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
+export {
+  type ListRowAction,
+  RowActionsMenu,
+  type RowActionsMenuProps,
+} from "#RowActionsMenu/index.js";
 export {
   filterBySearchQuery,
   matchesSearchQuery,
