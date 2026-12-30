@@ -54,12 +54,14 @@ export const styles = "";
 | Sign-in    | `brandPanel`, `sheet`, `split`, `glassArt`, `logo`                                                                         |
 | App pages  | `topBar`, `content`, `card`, `listRow`, `tile`, `avatars`, `searchButton`, `modal`, `toast`                                |
 | Form parts | `heading`, `button`, `buttonStack`, `field`, `search`, `option`, `notice`, `checklist`, `finePrint`, `spinner`, `keyboard` |
+| Real parts | `image("person-facts/map-phone.png", "Map of London")`: a capture of the app, from `design/flows/`                         |
 | Icons      | `icon("Mail")`: any Tabler icon, without the word `Icon`                                                                   |
 
 `phone` options: `isFit` for a detail without the phone height, `isScrollable` when content below the edge is intended, `width: 320` for the smallest phone. Put `wf-hide-narrow` on a part that a narrow board can drop.
 
 ## Traps
 
+- **Do not draw what the app can render.** Capture a map or another canvas from the sample account and show it with `image`. The command copies the file beside the page and puts the font in the page, because Orca blocks the font server for a page with local images.
 - **The chat theme leaks in.** A `.dark .button` rule also matches a light screen when the chat is dark. The kit uses `data-theme` on the screen, and the check compares both.
 - **Icons in centered buttons do not line up.** Each button centers its own text. `buttonStack({ align: "center" })` shares the columns. Its column gap must stay 0, or the group moves off center.
 - **A badge does not fit at 320px.** Pass `isBadgeBelow`.

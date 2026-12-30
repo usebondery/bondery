@@ -13,6 +13,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkBoard } from "../../design/kit/check.mjs";
 import { listFlows, loadFlow } from "../../design/kit/flows.mjs";
+import { placeImages } from "../../design/kit/images.mjs";
 import { buildPage } from "../../design/kit/page.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -28,9 +29,10 @@ async function printList() {
 async function buildBoard(name, outputDir) {
   const flow = await loadFlow(name);
   // A chat keeps its pages, so each run needs a name of its own.
-  const file = `wireframe-${name}-${randomBytes(2).toString("hex")}.html`;
+  const run = `wireframe-${name}-${randomBytes(2).toString("hex")}`;
+  const file = `${run}.html`;
   const path = join(outputDir, file);
-  writeFileSync(path, buildPage(flow));
+  writeFileSync(path, await placeImages(buildPage(flow), outputDir, run));
   const { previews, problems } = await checkBoard(path, (index) =>
     join(SCRATCH_DIR, `${name}-${index}.png`),
   );

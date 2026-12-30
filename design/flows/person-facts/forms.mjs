@@ -1,11 +1,14 @@
 /** The add forms and the states. They are the same for every variant. */
-import { box, emoji } from "../person/parts.mjs";
-import { ADDRESSES, BOTH_PINS, DATES, map, nextDate, PEOPLE, phoneHead } from "./variants.mjs";
+import { box } from "../person/parts.mjs";
+import { addressCard, flag } from "./addresses.mjs";
+import { DATES, dateRow } from "./dates.mjs";
+import { PEOPLE } from "./relationships.mjs";
+import { phoneHead } from "./shared.mjs";
 
 const RESULTS = [
-  "12 St James's Square, London",
-  "St James's Park, London",
-  "St James's Street, London",
+  { country: "gb", name: "12 St James's Square, London" },
+  { country: "gb", name: "12 St James's Street, London" },
+  { country: "us", name: "12 St James Avenue, Boston" },
 ];
 
 function formFields(kit, parts) {
@@ -13,7 +16,9 @@ function formFields(kit, parts) {
     address: [
       kit.field({ isFocused: true, label: "Address", value: "12 St Ja" }),
       kit.card(
-        ...RESULTS.map((name) => `<div class="facts-result">${kit.icon("MapPin")}${name}</div>`),
+        ...RESULTS.map(
+          ({ country, name }) => `<div class="facts-result">${flag(country)}${name}</div>`,
+        ),
       ),
       parts.select("Type", "🏠 Home"),
     ],
@@ -44,7 +49,7 @@ const FORMS = [
     heading: "Addresses",
     icon: "MapPin",
     key: "address",
-    note: "Pick a result, so the map can show it.",
+    note: "Pick a result, so the row gets its flag and the map its pin.",
     title: "Add address",
   },
   {
@@ -64,7 +69,7 @@ function forms(kit, parts) {
     kit.content({}, phoneHead(kit, heading, title)),
   ];
   return kit.section(
-    "4. The add form, for every variant",
+    "4. The add form",
     "Edit opens the same form, filled in. Nothing saves before you press Save.",
     kit.row(
       ...FORMS.map(({ heading, icon, key, note, title }) =>
@@ -100,38 +105,32 @@ function forms(kit, parts) {
 function states(kit, parts) {
   const group = (heading, action, ...rows) =>
     box("group", phoneHead(kit, heading, action), kit.card(...rows));
-  const picks = box(
-    "list",
-    group("Important Dates", "Add date", ...DATES.map((date) => nextDate(kit, parts, date))),
-    group(
-      "Relationships",
-      "Add relationship",
-      ...PEOPLE.map(({ initials, name, role }) =>
-        parts.fact({ leading: parts.face(initials, 42), text: role, title: name }),
+  const picks = (theme) =>
+    box(
+      "list",
+      group("Important Dates", "Add date", ...DATES.map((date) => dateRow(kit, parts, date))),
+      group(
+        "Relationships",
+        "Add relationship",
+        ...PEOPLE.map(({ initials, name, role }) =>
+          parts.fact({ leading: parts.face(initials, 42), text: role, title: name }),
+        ),
       ),
-    ),
-    group(
-      "Addresses",
-      "Add address",
-      map(kit, 170, ...BOTH_PINS),
-      ...ADDRESSES.map(({ icon, name, text }) =>
-        parts.fact({ leading: emoji(icon), text, title: name }),
-      ),
-    ),
-  );
+      box("group", phoneHead(kit, "Addresses", "Add address"), addressCard(kit, parts, theme)),
+    );
   const empty = (title, action, text) =>
     `<div class="person-group">${phoneHead(kit, title, action)}<p class="person-small">${text}</p></div>`;
   return kit.section(
-    "5. My three picks together, and the states",
+    "5. Together, and the states",
     "",
     kit.row(
       kit.phone(
-        { isFit: true, note: "B for dates, A for the other two.", title: "Together" },
-        picks,
+        { isFit: true, note: "Relationships are drawn as variant A.", title: "Together" },
+        picks("light"),
       ),
       kit.phone(
         { isFit: true, note: "The same, in dark.", theme: "dark", title: "Dark theme" },
-        picks,
+        picks("dark"),
       ),
       kit.phone(
         {

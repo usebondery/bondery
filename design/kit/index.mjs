@@ -273,6 +273,11 @@ function keyboard() {
   return `<div class="wf-keyboard">${wrapEach("div", [...letterRows, lastRow])}</div>`;
 }
 
+/** A real render of the app, such as a map. `path` is a file in `design/flows/`. */
+function image(path, alt) {
+  return `<img class="wf-image" src="wf-image:${path}" alt="${alt}">`;
+}
+
 function topBar({ hasBack, title }) {
   const back = hasBack ? `<span class="wf-square">${icon("ArrowLeft", { size: 26 })}</span>` : "";
   return `<div class="wf-topbar">${back}${title}<span class="wf-square">${icon("Menu2", { size: 26 })}</span></div>`;
@@ -331,6 +336,7 @@ export const kit = {
   glassArt,
   heading,
   icon,
+  image,
   keyboard,
   label,
   listRow,

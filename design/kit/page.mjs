@@ -12,8 +12,7 @@ import { kit } from "./index.mjs";
 const KIT_CSS = ["board.css", "screen.css", "app.css"]
   .map((file) => readFileSync(new URL(file, import.meta.url), "utf8"))
   .join("\n");
-const FONT_URL =
-  "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap";
+const FONT_URL = "https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&display=swap";
 
 const STATUS_TEXT = {
   built: "Built. The app is the source now, and this board shows the decision.",

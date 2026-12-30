@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test as it } from "node:test";
 import { listFlows, loadFlow } from "../../design/kit/flows.mjs";
+import { listImages } from "../../design/kit/images.mjs";
 import { kit } from "../../design/kit/index.mjs";
 import { buildPage } from "../../design/kit/page.mjs";
 import { BRAND_PRIMARY_HOVER } from "../../packages/branding/src/colors.ts";
@@ -20,6 +22,10 @@ for (const name of listFlows()) {
     assert.ok(flow.title);
     assert.ok(Buffer.byteLength(page) < MAX_PAGE_BYTES, "the page is too large for a chat");
     assert.doesNotMatch(page, BROKEN_VALUE);
+    for (const path of listImages(page)) {
+      const file = new URL(`../../design/flows/${path}`, import.meta.url);
+      assert.ok(existsSync(file), `${path} does not exist`);
+    }
     for (const email of page.match(EMAIL) ?? []) {
       assert.ok(email.endsWith("@example.com"), `${email} is not a sample address`);
     }
