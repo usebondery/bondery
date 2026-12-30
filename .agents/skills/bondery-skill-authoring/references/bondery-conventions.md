@@ -40,6 +40,7 @@ Do not duplicate content across skills — link and keep a single source of trut
 | -------------------------------------------------------------------------- | ------------------------------------ |
 | Cross-cutting code craft, TypeScript, Biome                                | `bondery-coding-standards`           |
 | API contracts, Fastify, sync                                               | `bondery-api`                        |
+| Wireframe boards of a flow                                                 | `bondery-wireframes`                 |
 | UI patterns, empty states, error display                                   | `bondery-ux`                         |
 | Adding a UI locale, plurals, exonyms, locale profiles                      | `bondery-i18n`                       |
 | Monorepo boundaries, extension schema                                      | `bondery-core`                       |

@@ -1,0 +1,391 @@
+/* A screen: everything below looks like the app. */
+.wf-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Lexend, system-ui;
+  font-size: 16px;
+  color: var(--wf-text);
+  background: var(--wf-body);
+  border: 1px solid var(--wf-border);
+}
+
+.wf-screen svg {
+  display: block;
+  flex: none;
+}
+
+.wf-screen p {
+  margin: 0;
+  color: var(--wf-dimmed);
+}
+
+.wf-screen b {
+  font-weight: 600;
+  color: var(--wf-text);
+}
+
+.wf-screen h3,
+.wf-screen h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wf-screen h3 {
+  font-size: 32px;
+}
+
+.wf-screen h4 {
+  font-size: 28px;
+}
+
+.wf-phone {
+  inline-size: 390px;
+  block-size: 844px;
+  zoom: 0.708;
+  border-radius: 36px;
+}
+
+.wf-phone[data-fit] {
+  block-size: auto;
+  padding: 24px 16px;
+  border-radius: 20px;
+}
+
+.wf-desktop {
+  zoom: 0.8;
+  border-radius: 18px;
+}
+
+/* Sign-in pages: a brand panel and a sheet. */
+.wf-brand {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-block-size: 0;
+  padding: 26px 26px 60px;
+  color: white;
+  background: linear-gradient(160deg, var(--wf-panel-from), var(--wf-panel-to));
+}
+
+.wf-brand[data-art] {
+  flex: none;
+  gap: 6px;
+}
+
+.wf-brand[data-compact] {
+  gap: 0;
+  padding-block: 20px 50px;
+}
+
+.wf-brand-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-block-size: 36px;
+}
+
+.wf-brand-art {
+  display: grid;
+  place-items: center;
+}
+
+.wf-sheet {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 30px 16px 24px;
+  margin-block-start: -34px;
+  background: var(--wf-body);
+  border-radius: 30px 30px 0 0;
+}
+
+.wf-sheet[data-fill] {
+  flex: 1;
+  align-content: start;
+}
+
+.wf-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-block-size: 500px;
+}
+
+.wf-split > .wf-brand[data-art] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-content: stretch;
+}
+
+.wf-split-form {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: 32px 42px;
+}
+
+.wf-heading {
+  display: grid;
+  gap: 6px;
+  margin-block-end: 8px;
+}
+
+/* Buttons. A start stack aligns icons and labels at the start, a center stack centers them as one block. */
+.wf-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.wf-stack[data-align="center"] {
+  grid-template-columns: 1fr auto auto 1fr;
+  gap: 12px 0;
+}
+
+.wf-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: 50px;
+  padding: 10px 14px 10px 16px;
+  font-weight: 600;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+}
+
+.wf-button-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 20px;
+  margin-inline-end: 10px;
+}
+
+.wf-button-label {
+  white-space: nowrap;
+}
+
+.wf-button[data-plain] {
+  justify-content: center;
+}
+
+.wf-stack[data-align="center"] > .wf-button {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  padding-inline: 0;
+}
+
+.wf-stack[data-align="center"] .wf-button-icon {
+  grid-column: 2;
+}
+
+.wf-stack[data-align="center"] .wf-button-label {
+  grid-column: 3;
+}
+
+.wf-stack[data-align="center"] .wf-button[data-plain] .wf-button-label {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.wf-button-badge {
+  padding: 3px 9px;
+  margin-inline-start: auto;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: color-mix(in srgb, currentcolor 22%, transparent);
+  border-radius: 99px;
+}
+
+.wf-button[data-badge="below"] {
+  flex-wrap: wrap;
+}
+
+.wf-button[data-badge="below"] .wf-button-badge {
+  margin-inline: 30px auto;
+}
+
+.wf-button[data-tone="primary"],
+.wf-button[data-tone="linkedin"],
+.wf-button[data-tone="github"],
+.wf-button[data-tone="passkey"] {
+  color: var(--wf-on-tone, white);
+  background: var(--wf-tone);
+  border-color: var(--wf-tone);
+}
+
+.wf-button[data-tone="primary"] {
+  --wf-tone: var(--wf-primary);
+}
+
+.wf-button[data-tone="linkedin"] {
+  --wf-tone: var(--wf-linkedin);
+}
+
+.wf-button[data-tone="github"] {
+  --wf-tone: var(--wf-github);
+  --wf-on-tone: var(--wf-on-github);
+}
+
+.wf-button[data-tone="passkey"] {
+  --wf-tone: rgb(73 80 87);
+}
+
+.wf-button[data-tone="outline"] {
+  color: var(--wf-accent);
+  border-color: var(--wf-accent);
+}
+
+.wf-button[data-tone="danger"] {
+  color: rgb(224 49 49);
+  background: color-mix(in srgb, rgb(224 49 49) 8%, var(--wf-body));
+  border-color: transparent;
+}
+
+.wf-button[data-tone="text"] {
+  color: var(--wf-accent);
+  background: none;
+  border-color: transparent;
+}
+
+.wf-button[data-disabled] {
+  opacity: 0.5;
+}
+
+/* Form parts. */
+.wf-field > span {
+  display: block;
+  margin-block-end: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wf-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-block-size: 50px;
+  padding-inline: 16px;
+  background: var(--wf-muted);
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+}
+
+.wf-input[data-focus] {
+  background: var(--wf-body);
+  border-color: var(--wf-primary);
+}
+
+.wf-search {
+  color: var(--wf-dimmed);
+  border-color: transparent;
+}
+
+.wf-option {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--wf-border);
+  border-radius: 14px;
+}
+
+.wf-option[data-selected] {
+  background: color-mix(in srgb, var(--wf-primary) 8%, var(--wf-body));
+  border-color: var(--wf-primary);
+}
+
+.wf-option p {
+  font-size: 14px;
+}
+
+.wf-radio {
+  flex: none;
+  inline-size: 22px;
+  block-size: 22px;
+  margin-block-start: 1px;
+  border: 2px solid var(--wf-border);
+  border-radius: 50%;
+}
+
+.wf-option[data-selected] .wf-radio {
+  background: white;
+  border: 7px solid var(--wf-primary);
+}
+
+.wf-notice {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: rgb(122 79 1);
+  background: rgb(255 249 219);
+  border-radius: 12px;
+}
+
+.wf-checklist {
+  display: grid;
+  gap: 12px;
+  margin-block-end: 8px;
+}
+
+.wf-checklist > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.wf-checklist svg {
+  color: var(--wf-check, var(--wf-accent));
+}
+
+.wf-fine {
+  font-size: 13px;
+}
+
+.wf-fine u {
+  color: var(--wf-accent);
+  text-decoration: none;
+}
+
+.wf-spinner {
+  inline-size: 48px;
+  block-size: 48px;
+  margin: auto;
+  border: 5px solid color-mix(in srgb, var(--wf-primary) 20%, transparent);
+  border-block-start-color: var(--wf-primary);
+  border-radius: 50%;
+}
+
+.wf-keyboard {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  block-size: 290px;
+  padding: 12px 5px;
+  color: rgb(17 17 17);
+  background: rgb(211 214 220);
+}
+
+.wf-keyboard > div {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.wf-keyboard span {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 48px;
+  background: white;
+  border-radius: 7px;
+}

@@ -8,7 +8,7 @@ description: >
   interaction patterns, including create more, repeatable create, stay open after create, PWA sidebar menu,
   or when designing how an AI agent recovers from a tool error or reports a defect.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   namespace: bondery
 ---
 
@@ -32,6 +32,8 @@ metadata:
 3. **product/** — Bondery-specific flows (onboarding, import, page navigation resume)
 
 Full index: [references/README.md](references/README.md).
+
+To show a proposal as screens in the chat, use the [`bondery-wireframes`](../bondery-wireframes/SKILL.md) skill.
 
 For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api` skill.
 

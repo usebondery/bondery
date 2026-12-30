@@ -26,6 +26,7 @@ One skill = one coherent unit of work:
 
 - `bondery-api` — API contracts and Fastify routes
 - `bondery-ux` — UI patterns and i18n
+- `bondery-wireframes` — boards that show a flow before it is built
 - `bondery-e2e-tests` — test pyramid and Playwright
 
 Too narrow forces multiple skills per task. Too broad makes activation imprecise.

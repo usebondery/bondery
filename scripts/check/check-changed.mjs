@@ -111,6 +111,7 @@ const CHECKS = [
     when: (files) =>
       files.some(
         (file) =>
+          file.startsWith("design/") ||
           file.startsWith("scripts/check/") ||
           file.startsWith("scripts/dev/") ||
           file.startsWith("scripts/pkg/") ||

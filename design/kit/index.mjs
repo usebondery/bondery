@@ -1,0 +1,303 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { ART } from "./art.mjs";
+
+// React and the icons are dependencies of the webapp, not of the repo root.
+const requireFromWebapp = createRequire(new URL("../../apps/webapp/package.json", import.meta.url));
+const { createElement } = requireFromWebapp("react");
+const { renderToStaticMarkup } = requireFromWebapp("react-dom/server");
+const tablerIcons = requireFromWebapp("@tabler/icons-react");
+
+const LOGOTYPE_RATIO = 866 / 256;
+const LOGOTYPE = readFileSync(
+  new URL("../../packages/branding/src/assets/logotype-white.svg", import.meta.url),
+  "utf8",
+);
+const SVG_SIZE = /<svg(?<rest>[^>]*?)\swidth="[^"]*"\sheight="[^"]*"/u;
+const KEYBOARD_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+
+/** Writes HTML attributes. `true` writes the bare name, and `undefined` and `false` write nothing. */
+function attributes(values) {
+  return Object.entries(values)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([name, value]) => (value === true ? ` ${name}` : ` ${name}="${value}"`))
+    .join("");
+}
+
+/** Joins parts. A flow can pass `false` or `undefined` for a part that is not there. */
+function join(parts) {
+  return parts
+    .flat()
+    .filter((part) => typeof part === "string")
+    .join("");
+}
+
+/** A Tabler icon by its name without `Icon`, such as `Mail` or `MailFilled`. */
+function icon(name, { size = 20, stroke = 1.6 } = {}) {
+  const component = tablerIcons[`Icon${name}`];
+  if (!component) {
+    throw new Error(`Tabler has no icon "${name}". Search on https://tabler.io/icons.`);
+  }
+  return renderToStaticMarkup(createElement(component, { "aria-hidden": true, size, stroke }));
+}
+
+function art(name, size) {
+  const draw = ART[name];
+  if (!draw) {
+    throw new Error(`No drawing "${name}". There are: ${Object.keys(ART).join(", ")}.`);
+  }
+  return draw(size);
+}
+
+function logo(height = 34) {
+  return LOGOTYPE.replace(
+    SVG_SIZE,
+    `<svg$<rest> width="${Math.round(height * LOGOTYPE_RATIO)}" height="${height}" aria-hidden="true"`,
+  );
+}
+
+/** Puts each item in an element of its own. */
+function wrapEach(tag, items) {
+  return items.map((item) => `<${tag}>${item}</${tag}>`).join("");
+}
+
+/* ── The board ─────────────────────────────────────────────────────────── */
+
+function section(title, lead, ...parts) {
+  const text = lead ? `<p class="wf-lead wf-muted">${lead}</p>` : "";
+  return `<section class="wf-section"><h2>${title}</h2>${text}${join(parts)}</section>`;
+}
+
+function row(...parts) {
+  return `<div class="wf-row">${join(parts)}</div>`;
+}
+
+function bullets(...items) {
+  return `<ul class="wf-bullets">${wrapEach("li", items)}</ul>`;
+}
+
+/** A name for a part of a comparison, with an optional remark beside it. */
+function label(title, note) {
+  const remark = note ? `<small class="wf-muted">${note}</small>` : "";
+  return `<div class="wf-label">${title}${remark}</div>`;
+}
+
+/** Small things side by side on the brand color, such as icons. */
+function strip(...items) {
+  return `<div class="wf-strip">${wrapEach("div", items)}</div>`;
+}
+
+function figure({ isWide, note = "", title }, screen) {
+  const caption = title
+    ? `<figcaption>${title}<small class="wf-muted">${note}</small></figcaption>`
+    : "";
+  return `<figure class="wf-figure"${attributes({ "data-wide": isWide })}>${caption}${screen}</figure>`;
+}
+
+/**
+ * A phone screen.
+ *
+ * `width` is 390 by default. Use 320 for the smallest phone. `isFit` drops the phone height, for a
+ * detail such as a group of buttons. `isScrollable` says that content below the edge is intended.
+ */
+function phone(
+  { height, isFit, isScrollable, note, theme = "light", title, width = 390 },
+  ...parts
+) {
+  const style = [
+    width === 390 ? "" : `inline-size:${width}px;`,
+    height ? `block-size:${height}px;` : "",
+  ].join("");
+  const screen = `<div class="wf-screen wf-phone"${attributes({
+    "data-fit": isFit,
+    "data-scrollable": isScrollable,
+    "data-theme": theme,
+    "data-title": title,
+    style: style || undefined,
+  })}>${join(parts)}</div>`;
+  return figure({ note, title }, screen);
+}
+
+/** A desktop screen across the width of the board. */
+function desktop({ note, theme = "light", title }, ...parts) {
+  const screen = `<div class="wf-screen wf-desktop"${attributes({
+    "data-theme": theme,
+    "data-title": title,
+  })}>${join(parts)}</div>`;
+  return figure({ isWide: true, note, title }, screen);
+}
+
+/* ── Sign-in pages ─────────────────────────────────────────────────────── */
+
+/**
+ * The purple panel with the logo. `visual` is a drawing or an icon, centered. `text` is text
+ * such as the slogan. `isCompact` is for a screen with little room, such as one with a keyboard.
+ */
+function brandPanel({ text = "", hasBack, isCompact, visual }) {
+  const top = `<div class="wf-brand-top">${hasBack ? icon("ArrowLeft", { size: 30 }) : ""}${logo()}</div>`;
+  const middle = visual ? `<div class="wf-brand-art">${visual}</div>` : text;
+  return `<div class="wf-brand"${attributes({
+    "data-art": visual ? true : undefined,
+    "data-compact": isCompact,
+  })}>${top}${middle}</div>`;
+}
+
+/** The white part below the brand panel on a phone. It fills the screen unless `isFill` is false. */
+function sheet({ isFill = true } = {}, ...parts) {
+  return `<div class="wf-sheet"${attributes({ "data-fill": isFill })}>${join(parts)}</div>`;
+}
+
+/** The desktop sign-in card: the brand panel beside the form. */
+function split(panel, ...form) {
+  return `<div class="wf-split">${panel}<div class="wf-split-form">${join(form)}</div></div>`;
+}
+
+/* ── Parts of a screen ─────────────────────────────────────────────────── */
+
+function heading(title, text) {
+  const paragraph = text ? `<p>${text}</p>` : "";
+  return `<div class="wf-heading"><h4>${title}</h4>${paragraph}</div>`;
+}
+
+/**
+ * `tone`: `primary`, `linkedin`, `github`, `passkey`, `outline`, `danger` or `text`. Without one the
+ * button is neutral. `isBadgeBelow` puts the badge on a second line, for a narrow screen.
+ */
+function button({ badge, icon: iconName, iconColor, isBadgeBelow, isDisabled, label: text, tone }) {
+  const color = iconColor && !tone ? ` style="color:${iconColor}"` : "";
+  const leading = iconName ? `<span class="wf-button-icon"${color}>${icon(iconName)}</span>` : "";
+  const trailing = badge ? `<span class="wf-button-badge">${badge}</span>` : "";
+  return `<div class="wf-button"${attributes({
+    "data-badge": badge && isBadgeBelow ? "below" : undefined,
+    "data-disabled": isDisabled,
+    "data-plain": !iconName,
+    "data-tone": tone,
+  })}>${leading}<span class="wf-button-label">${text}</span>${trailing}</div>`;
+}
+
+/**
+ * Buttons below each other. Icons share one line and labels share one line.
+ * `start` is for a list that people scan. `center` keeps the group in the middle, for a decision.
+ */
+function buttonStack({ align = "start" } = {}, ...buttons) {
+  return `<div class="wf-stack" data-align="${align}">${buttons.map(button).join("")}</div>`;
+}
+
+function field({ isFocused, label: text, value }) {
+  return `<div class="wf-field"><span>${text}</span><div class="wf-input"${attributes({
+    "data-focus": isFocused,
+  })}>${value}</div></div>`;
+}
+
+function search(text) {
+  return `<div class="wf-input wf-search">${icon("Search")}${text}</div>`;
+}
+
+/** One choice of a radio group, with its explanation in view. */
+function option({ isSelected, text, title }) {
+  return `<div class="wf-option"${attributes({
+    "data-selected": isSelected,
+  })}><span class="wf-radio"></span><div><b>${title}</b><p>${text}</p></div></div>`;
+}
+
+function notice({ icon: iconName = "AlertTriangle", text }) {
+  return `<div class="wf-notice">${icon(iconName, { size: 24 })}<span>${text}</span></div>`;
+}
+
+function checklist(...items) {
+  const rows = items.map((item) => `<div>${icon("CircleCheck", { size: 24 })}${item}</div>`);
+  return `<div class="wf-checklist">${rows.join("")}</div>`;
+}
+
+function finePrint(text) {
+  return `<p class="wf-fine">${text}</p>`;
+}
+
+function spinner() {
+  return '<div class="wf-spinner"></div>';
+}
+
+/** The keyboard of the phone. The check fails when it covers the form. */
+function keyboard() {
+  const wideKey = (text, width) => `<span style="inline-size:${width}px">${text}</span>`;
+  const letterRows = KEYBOARD_ROWS.map((letters) => wrapEach("span", Array.from(letters)));
+  const lastRow = [wideKey("123", 62), wideKey("space", 184), wideKey("go", 76)].join("");
+  return `<div class="wf-keyboard">${wrapEach("div", [...letterRows, lastRow])}</div>`;
+}
+
+function topBar({ hasBack, title }) {
+  const back = hasBack ? `<span class="wf-square">${icon("ArrowLeft", { size: 26 })}</span>` : "";
+  return `<div class="wf-topbar">${back}${title}<span class="wf-square">${icon("Menu2", { size: 26 })}</span></div>`;
+}
+
+/** The area below the top bar. `isCentered` is for an empty state. */
+function content({ isCentered } = {}, ...parts) {
+  return `<div class="wf-content"${attributes({ "data-center": isCentered })}>${join(parts)}</div>`;
+}
+
+function card(...parts) {
+  return `<div class="wf-card">${join(parts)}</div>`;
+}
+
+/** An icon on a tinted tile. `color` tints it, and without one it is purple. */
+function tile(iconName, color) {
+  return `<span class="wf-tile"${attributes({
+    style: color ? `--wf-tile:${color}` : undefined,
+  })}>${icon(iconName, { size: 24 })}</span>`;
+}
+
+function listRow({ leading = "", text, title, trailing = "" }) {
+  return `<div class="wf-list-row">${leading}<div class="wf-list-text"><b>${title}</b><p>${text}</p></div>${trailing}<span class="wf-dim">${icon("ChevronRight")}</span></div>`;
+}
+
+/** Up to three people, then how many more. Pass initials, never the name of a real contact. */
+function avatars(initials, moreCount = 0) {
+  const people = initials.map((text) => `<span>${text}</span>`).join("");
+  const more = moreCount > 0 ? `<span data-more>+${moreCount}</span>` : "";
+  return `<div class="wf-avatars">${people}${more}</div>`;
+}
+
+function searchButton() {
+  return `<span class="wf-search-button">${icon("Search", { size: 26 })}</span>`;
+}
+
+/** A sheet over a dimmed page. */
+function modal({ icon: iconName, title }, ...parts) {
+  const head = `<div class="wf-modal-title">${icon(iconName, { size: 26 })}${title}${icon("X", { size: 26 })}</div>`;
+  return `<div class="wf-shade"></div><div class="wf-modal">${head}${join(parts)}</div>`;
+}
+
+export const kit = {
+  art,
+  avatars,
+  brandPanel,
+  bullets,
+  button,
+  buttonStack,
+  card,
+  checklist,
+  content,
+  desktop,
+  field,
+  finePrint,
+  heading,
+  icon,
+  keyboard,
+  label,
+  listRow,
+  logo,
+  modal,
+  notice,
+  option,
+  phone,
+  row,
+  search,
+  searchButton,
+  section,
+  sheet,
+  spinner,
+  split,
+  strip,
+  tile,
+  topBar,
+};
