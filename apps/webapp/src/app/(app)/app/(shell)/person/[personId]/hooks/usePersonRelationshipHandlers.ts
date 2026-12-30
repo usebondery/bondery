@@ -35,11 +35,12 @@ export function usePersonRelationshipHandlers({
   const handleAddRelationship = async (
     relationshipType: RelationshipType,
     relatedPersonId: string,
-  ) => {
+  ): Promise<boolean> => {
     setRelationshipsSaving(true);
 
     try {
       await createRelationshipMutation.mutateAsync({ relatedPersonId, relationshipType });
+      return true;
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
@@ -47,6 +48,7 @@ export function usePersonRelationshipHandlers({
           title: tCommon("feedback.couldNotSave"),
         }),
       );
+      return false;
     } finally {
       setRelationshipsSaving(false);
     }

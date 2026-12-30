@@ -1,22 +1,33 @@
 {
+  "ActionsLabel": "{name}: vairāk darbību",
   "AddAction": "Pievienot datumu",
   "AddHint": "Lai pievienotu jaunu datumu, norādi visu informāciju.",
   "AddImportantDate": "Pievienot svarīgu datumu",
   "BirthdayDateLabel": "Atlasīt dzimšanas dienu",
+  "DateLabel": "Datums",
   "DatePlaceholder": "Atlasīt datumu",
   "DeleteAction": "Dzēst",
   "DraftIncompleteError": "Lai pievienotu jaunu datumu, norādi visu informāciju.",
+  "EditAction": "Rediģēt",
+  "EditDateTitle": "Rediģēt datumu",
   "Empty": "Vēl nav svarīgu datumu.",
   "ErrorTitle": "Neizdevās saglabāt datumus",
+  "MaxDatesReached": "Atļauti ne vairāk kā 5 datumi",
+  "NextOccurrence": "Nākamreiz: {weekday}, {date}",
   "NotePlaceholder": "Izvēles piezīme",
   "NotifyDayBefore": "Paziņot {count} dienu iepriekš",
   "NotifyDaysBefore": "Paziņot {count} dienas iepriekš",
   "NotifyMe": "Paziņot man",
   "NotifyNone": "Nepaziņot",
+  "ReminderBefore_one": "{count} dienu iepriekš",
+  "ReminderBefore_other": "{count} dienas iepriekš",
+  "ReminderOffHint": "Šim datumam nav atgādinājuma. To var pievienot, rediģējot datumu.",
+  "ReminderOnHint": "Atgādinājums: {date}",
   "Title": "Svarīgi datumi",
   "TypeDisabledBirthdateHint": "{firstName} jau ir definējis dzimšanas datumu",
   "TypeDisabledHint": "{firstName} jau ir definējis dzimšanas vai vārda dienu",
   "TypeDisabledNamedateHint": "{firstName} jau ir definējis nosaukuma datumu",
+  "TypeLabel": "Veids",
   "TypePlaceholder": "Atlasīt veidu",
   "Types": {
     "anniversary": "Gadadiena",
@@ -26,5 +37,6 @@
     "other": "Cits"
   },
   "UniqueTypeError": "Var pievienot tikai vienu {type}.",
-  "UpdateError": "Neizdevās atjaunināt svarīgus datumus"
+  "UpdateError": "Neizdevās atjaunināt svarīgus datumus",
+  "YearUnknown": "{date}, gads nav zināms"
 }

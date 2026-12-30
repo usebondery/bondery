@@ -1,22 +1,33 @@
 {
+  "ActionsLabel": "{name}: altre azioni",
   "AddAction": "Aggiungere data",
   "AddHint": "Per aggiungere una nuova data, compila tutte le informazioni.",
   "AddImportantDate": "Aggiungere data importante",
   "BirthdayDateLabel": "Selezionare compleanno",
+  "DateLabel": "Data",
   "DatePlaceholder": "Selezionare data",
   "DeleteAction": "Eliminare",
   "DraftIncompleteError": "Per aggiungere una nuova data, compila tutte le informazioni.",
+  "EditAction": "Modifica",
+  "EditDateTitle": "Modifica data",
   "Empty": "Nessuna data importante.",
   "ErrorTitle": "Impossibile salvare le date",
+  "MaxDatesReached": "Massimo 5 date consentite",
+  "NextOccurrence": "Prossima volta: {weekday}, {date}",
   "NotePlaceholder": "Nota facoltativa",
   "NotifyDayBefore": "Avvisare {count} giorno prima",
   "NotifyDaysBefore": "Avvisare {count} giorni prima",
   "NotifyMe": "Avvisami",
   "NotifyNone": "Non avvisare",
+  "ReminderBefore_one": "{count} giorno prima",
+  "ReminderBefore_other": "{count} giorni prima",
+  "ReminderOffHint": "Nessun promemoria per questa data. Modifica la data per aggiungerne uno.",
+  "ReminderOnHint": "Promemoria: {date}",
   "Title": "Date importanti",
   "TypeDisabledBirthdateHint": "{firstName} ha già impostato la data di nascita",
   "TypeDisabledHint": "{firstName} ha già impostato la data di nascita o l'onomastico",
   "TypeDisabledNamedateHint": "{firstName} ha già impostato l'onomastico",
+  "TypeLabel": "Tipo",
   "TypePlaceholder": "Selezionare tipo",
   "Types": {
     "anniversary": "Anniversario",
@@ -26,5 +37,6 @@
     "other": "Altro"
   },
   "UniqueTypeError": "Si può aggiungere solo un/a {type}.",
-  "UpdateError": "Impossibile aggiornare le date importanti"
+  "UpdateError": "Impossibile aggiornare le date importanti",
+  "YearUnknown": "{date}, anno sconosciuto"
 }

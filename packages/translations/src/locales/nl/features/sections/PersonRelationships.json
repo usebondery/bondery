@@ -1,6 +1,7 @@
 {
   "AddAction": "Toevoegen",
   "AddHint": "Vul alle velden in om een relatie toe te voegen",
+  "AddRelationshipAction": "Relatie toevoegen",
   "CreateError": "Kan relatie niet toevoegen",
   "DeleteError": "Kan relatie niet verwijderen",
   "Empty": "Nog geen relaties.",

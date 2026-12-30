@@ -1,6 +1,7 @@
 {
   "AddAction": "Hinzufügen",
   "AddHint": "Um eine Beziehung hinzuzufügen, fülle alle Felder aus",
+  "AddRelationshipAction": "Beziehung hinzufügen",
   "CreateError": "Beziehung konnte nicht hinzugefügt werden",
   "DeleteError": "Beziehung konnte nicht entfernt werden",
   "Empty": "Noch keine Beziehungen.",

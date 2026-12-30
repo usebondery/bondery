@@ -20,6 +20,8 @@ const A_Z_2 = /^[a-z]{2}$/u;
 interface LocationLookupInputProps {
   ariaLabel?: string;
   disabled?: boolean;
+  /** Takes the focus when the modal around it opens. */
+  hasAutofocus?: boolean;
   label?: string;
   /** Defaults to compass. Pass a magnifying glass for map/search chrome. */
   leftSection?: ReactNode;
@@ -72,6 +74,7 @@ function PlainLocationInput({
   value,
   disabled,
   ariaLabel,
+  hasAutofocus,
   leftSection,
   radius,
   size,
@@ -85,6 +88,7 @@ function PlainLocationInput({
   return (
     <TextInput
       aria-label={ariaLabel}
+      data-autofocus={hasAutofocus ? true : undefined}
       disabled={disabled}
       label={label}
       leftSection={leftSection ?? <IconCompass size={16} />}
@@ -112,6 +116,7 @@ function AddressSuggestionInput({
   value,
   disabled,
   ariaLabel,
+  hasAutofocus,
   leftSection,
   radius,
   size,
@@ -235,6 +240,7 @@ function AddressSuggestionInput({
     <Autocomplete
       aria-label={ariaLabel}
       data={options}
+      data-autofocus={hasAutofocus ? true : undefined}
       disabled={disabled}
       filter={({ options: inputOptions }) => inputOptions}
       label={label}

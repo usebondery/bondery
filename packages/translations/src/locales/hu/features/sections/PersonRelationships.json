@@ -1,6 +1,7 @@
 {
   "AddAction": "Hozzáadás",
   "AddHint": "Kapcsolat hozzáadásához tölts ki minden mezőt",
+  "AddRelationshipAction": "Kapcsolat hozzáadása",
   "CreateError": "A kapcsolat hozzáadása nem sikerült",
   "DeleteError": "A kapcsolat eltávolítása nem sikerült",
   "Empty": "Még nincs kapcsolat.",

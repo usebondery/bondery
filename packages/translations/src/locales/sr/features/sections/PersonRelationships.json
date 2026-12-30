@@ -1,6 +1,7 @@
 {
   "AddAction": "Dodaj",
   "AddHint": "Da biste dodali vezu, popunite sva polja",
+  "AddRelationshipAction": "Dodaj odnos",
   "CreateError": "Odnos nije mogao da se doda",
   "DeleteError": "Odnos nije mogao da se ukloni",
   "Empty": "Još uvek nema veza.",

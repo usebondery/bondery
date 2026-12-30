@@ -1,22 +1,34 @@
 {
+  "ActionsLabel": "{name}: mai multe acțiuni",
   "AddAction": "Adaugă dată",
   "AddHint": "Ca să adaugi o dată nouă, completează toate informațiile.",
   "AddImportantDate": "Adaugă dată importantă",
   "BirthdayDateLabel": "Alege ziua de naștere",
+  "DateLabel": "Data",
   "DatePlaceholder": "Alege data",
   "DeleteAction": "Șterge",
   "DraftIncompleteError": "Ca să adaugi o dată nouă, completează toate informațiile.",
+  "EditAction": "Editează",
+  "EditDateTitle": "Editează data",
   "Empty": "Încă nu există date importante.",
   "ErrorTitle": "Nu s-au putut salva datele",
+  "MaxDatesReached": "Maximum 5 date permise",
+  "NextOccurrence": "Data viitoare: {weekday}, {date}",
   "NotePlaceholder": "Notă opțională",
   "NotifyDayBefore": "Notifică cu {count} zi înainte",
   "NotifyDaysBefore": "Notifică cu {count} zile înainte",
   "NotifyMe": "Notifică-mă",
   "NotifyNone": "Nu notifica",
+  "ReminderBefore_few": "cu {count} zile înainte",
+  "ReminderBefore_one": "cu {count} zi înainte",
+  "ReminderBefore_other": "cu {count} de zile înainte",
+  "ReminderOffHint": "Niciun memento pentru această dată. Se poate adăuga la editarea datei.",
+  "ReminderOnHint": "Memento: {date}",
   "Title": "Date importante",
   "TypeDisabledBirthdateHint": "{firstName} are deja zi de naștere definită",
   "TypeDisabledHint": "{firstName} are deja zi de naștere sau onomastică definită",
   "TypeDisabledNamedateHint": "{firstName} are deja onomastică definită",
+  "TypeLabel": "Tip",
   "TypePlaceholder": "Alege tipul",
   "Types": {
     "anniversary": "Aniversare",
@@ -26,5 +38,6 @@
     "other": "Altele"
   },
   "UniqueTypeError": "Se poate adăuga un singur {type}.",
-  "UpdateError": "Nu s-au putut actualiza datele importante"
+  "UpdateError": "Nu s-au putut actualiza datele importante",
+  "YearUnknown": "{date}, an necunoscut"
 }

@@ -1,22 +1,34 @@
 {
+  "ActionsLabel": "{name}: ďalšie akcie",
   "AddAction": "Pridať dátum",
   "AddHint": "Ak chcete pridať nový dátum, vyplňte všetky údaje.",
   "AddImportantDate": "Pridať dôležitý dátum",
   "BirthdayDateLabel": "Vyberte narodeniny",
+  "DateLabel": "Dátum",
   "DatePlaceholder": "Vyberte dátum",
   "DeleteAction": "Zmazať",
   "DraftIncompleteError": "Ak chcete pridať nový dátum, vyplňte všetky údaje.",
+  "EditAction": "Upraviť",
+  "EditDateTitle": "Upraviť dátum",
   "Empty": "Zatiaľ žiadne dôležité dátumy.",
   "ErrorTitle": "Nepodarilo sa uložiť dátumy",
+  "MaxDatesReached": "Povolených je najviac 5 dátumov",
+  "NextOccurrence": "Najbližšie: {weekday}, {date}",
   "NotePlaceholder": "Voliteľná poznámka",
   "NotifyDayBefore": "Upozorniť {count} deň vopred",
   "NotifyDaysBefore": "Upozorniť {count} dní vopred",
   "NotifyMe": "Upozorniť ma",
   "NotifyNone": "Neupozorňovať",
+  "ReminderBefore_few": "{count} dni vopred",
+  "ReminderBefore_one": "{count} deň vopred",
+  "ReminderBefore_other": "{count} dní vopred",
+  "ReminderOffHint": "Bez pripomienky. Pridáte ju v úprave dátumu.",
+  "ReminderOnHint": "Pripomienka: {date}",
   "Title": "Dôležité dátumy",
   "TypeDisabledBirthdateHint": "{firstName} už má narodeniny",
   "TypeDisabledHint": "{firstName} už má narodeniny alebo meniny",
   "TypeDisabledNamedateHint": "{firstName} už má meniny",
+  "TypeLabel": "Typ",
   "TypePlaceholder": "Vyberte typ",
   "Types": {
     "anniversary": "Výročie",
@@ -26,5 +38,6 @@
     "other": "Iné"
   },
   "UniqueTypeError": "Možno pridať len jeden typ {type}.",
-  "UpdateError": "Dôležité dátumy sa nepodarilo aktualizovať"
+  "UpdateError": "Dôležité dátumy sa nepodarilo aktualizovať",
+  "YearUnknown": "{date}, rok neznámy"
 }

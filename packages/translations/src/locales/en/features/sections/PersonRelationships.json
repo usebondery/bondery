@@ -1,6 +1,7 @@
 {
   "AddAction": "Add",
   "AddHint": "To add relationship fillout all fields",
+  "AddRelationshipAction": "Add relationship",
   "CreateError": "Failed to add relationship",
   "DeleteError": "Failed to remove relationship",
   "Empty": "No relationships yet.",

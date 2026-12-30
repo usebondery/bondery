@@ -1,6 +1,7 @@
 {
   "AddAction": "Lisää",
   "AddHint": "Lisätäksesi suhteen täytä kaikki kentät",
+  "AddRelationshipAction": "Lisää suhde",
   "CreateError": "Suhteen lisäys epäonnistui",
   "DeleteError": "Suhteen poisto epäonnistui",
   "Empty": "Ei vielä suhteita.",

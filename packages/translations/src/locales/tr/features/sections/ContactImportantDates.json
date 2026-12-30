@@ -1,22 +1,33 @@
 {
+  "ActionsLabel": "{name}: diğer işlemler",
   "AddAction": "Tarih ekle",
   "AddHint": "Yeni tarih için tüm alanları doldur.",
   "AddImportantDate": "Önemli tarih ekle",
   "BirthdayDateLabel": "Doğum günü seç",
+  "DateLabel": "Tarih",
   "DatePlaceholder": "Tarih seç",
   "DeleteAction": "Sil",
   "DraftIncompleteError": "Yeni tarih için tüm alanları doldur.",
+  "EditAction": "Düzenle",
+  "EditDateTitle": "Tarihi düzenle",
   "Empty": "Henüz önemli tarih yok.",
   "ErrorTitle": "Tarihler kaydedilemedi",
+  "MaxDatesReached": "En fazla 5 tarih eklenebilir",
+  "NextOccurrence": "Sonraki: {weekday}, {date}",
   "NotePlaceholder": "İsteğe bağlı not",
   "NotifyDayBefore": "{count} gün önce bildir",
   "NotifyDaysBefore": "{count} gün önce bildir",
   "NotifyMe": "Bildir",
   "NotifyNone": "Bildirme",
+  "ReminderBefore_one": "{count} gün önce",
+  "ReminderBefore_other": "{count} gün önce",
+  "ReminderOffHint": "Bu tarih için hatırlatıcı yok. Tarih düzenlenirken eklenebilir.",
+  "ReminderOnHint": "Hatırlatıcı: {date}",
   "Title": "Önemli tarihler",
   "TypeDisabledBirthdateHint": "{firstName} zaten doğum günü eklemiş",
   "TypeDisabledHint": "{firstName} zaten doğum günü veya isim günü eklemiş",
   "TypeDisabledNamedateHint": "{firstName} zaten isim günü eklemiş",
+  "TypeLabel": "Tür",
   "TypePlaceholder": "Tür seç",
   "Types": {
     "anniversary": "Yıldönümü",
@@ -26,5 +37,6 @@
     "other": "Diğer"
   },
   "UniqueTypeError": "Yalnızca bir {type} eklenebilir.",
-  "UpdateError": "Önemli tarihler güncellenemedi"
+  "UpdateError": "Önemli tarihler güncellenemedi",
+  "YearUnknown": "{date}, yıl bilinmiyor"
 }

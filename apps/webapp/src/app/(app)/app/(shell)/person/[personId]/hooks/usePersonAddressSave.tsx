@@ -43,14 +43,15 @@ export function usePersonAddressSave({
   // only lead to an error toast, so it is not offered.
   const { isAvailable: canResolveTimezone } = useFeature("address-lookup");
 
-  const handleSaveAddress = async (payload: ContactAddressSavePayload) => {
+  /** Gives `false` after a failure. The question about the location comes after a good save. */
+  const handleSaveAddress = async (payload: ContactAddressSavePayload): Promise<boolean> => {
     if (!contact || !personId) {
-      return;
+      return false;
     }
 
     if (payload.timezoneOnly && payload.timezone) {
       await handleContactFieldSave("timezone", payload.timezone);
-      return;
+      return true;
     }
 
     setSavingField("address");
@@ -117,6 +118,7 @@ export function usePersonAddressSave({
             ),
           });
         }
+        return true;
       } catch {
         notifications.show(
           errorNotificationTemplate({
@@ -124,10 +126,10 @@ export function usePersonAddressSave({
             title: tAddress("LocationUpdateErrorTitle"),
           }),
         );
+        return false;
       } finally {
         setSavingField(null);
       }
-      return;
     }
 
     try {
@@ -209,6 +211,7 @@ export function usePersonAddressSave({
           });
         }
       }
+      return true;
     } catch (error) {
       const message = getUserFacingError(error, tCommon);
       notifications.show(
@@ -217,6 +220,7 @@ export function usePersonAddressSave({
           title: tAddress("SaveErrorTitle"),
         }),
       );
+      return false;
     } finally {
       setSavingField(null);
     }

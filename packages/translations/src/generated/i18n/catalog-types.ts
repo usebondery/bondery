@@ -485,24 +485,33 @@ export type ContactIdentityFieldsCatalog = {
 };
 
 export type ContactImportantDatesCatalog = {
+  ActionsLabel: string;
   AddAction: string;
   AddHint: string;
   AddImportantDate: string;
   BirthdayDateLabel: string;
+  DateLabel: string;
   DatePlaceholder: string;
   DeleteAction: string;
   DraftIncompleteError: string;
+  EditAction: string;
+  EditDateTitle: string;
   Empty: string;
   ErrorTitle: string;
+  MaxDatesReached: string;
+  NextOccurrence: string;
   NotePlaceholder: string;
   NotifyDayBefore: string;
   NotifyDaysBefore: string;
   NotifyMe: string;
   NotifyNone: string;
+  ReminderOffHint: string;
+  ReminderOnHint: string;
   Title: string;
   TypeDisabledBirthdateHint: string;
   TypeDisabledHint: string;
   TypeDisabledNamedateHint: string;
+  TypeLabel: string;
   TypePlaceholder: string;
   Types: {
     anniversary: string;
@@ -513,6 +522,9 @@ export type ContactImportantDatesCatalog = {
   };
   UniqueTypeError: string;
   UpdateError: string;
+  YearUnknown: string;
+  ReminderBefore_one: string;
+  ReminderBefore_other: string;
 };
 
 export type ContactInfoCatalog = {
@@ -2226,6 +2238,7 @@ export type PeopleSearchSpotlightCatalog = {
 export type PersonRelationshipsCatalog = {
   AddAction: string;
   AddHint: string;
+  AddRelationshipAction: string;
   CreateError: string;
   DeleteError: string;
   Empty: string;

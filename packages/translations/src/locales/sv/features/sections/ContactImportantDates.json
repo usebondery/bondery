@@ -1,22 +1,33 @@
 {
+  "ActionsLabel": "{name}: fler åtgärder",
   "AddAction": "Lägg till datum",
   "AddHint": "Ange all information för att lägga till ett nytt datum.",
   "AddImportantDate": "Lägg till viktigt datum",
   "BirthdayDateLabel": "Välj födelsedag",
+  "DateLabel": "Datum",
   "DatePlaceholder": "Välj datum",
   "DeleteAction": "Ta bort",
   "DraftIncompleteError": "Ange all information för att lägga till ett nytt datum.",
+  "EditAction": "Redigera",
+  "EditDateTitle": "Redigera datum",
   "Empty": "Inga viktiga datum än.",
   "ErrorTitle": "Det gick inte att spara datumen",
+  "MaxDatesReached": "Högst 5 datum tillåtna",
+  "NextOccurrence": "Nästa gång: {weekday}, {date}",
   "NotePlaceholder": "Valfri anteckning",
   "NotifyDayBefore": "Avisera {count} dag före",
   "NotifyDaysBefore": "Avisera {count} dagar före",
   "NotifyMe": "Avisera mig",
   "NotifyNone": "Avisera inte",
+  "ReminderBefore_one": "{count} dag före",
+  "ReminderBefore_other": "{count} dagar före",
+  "ReminderOffHint": "Ingen påminnelse för det här datumet. Redigera datumet för att lägga till en.",
+  "ReminderOnHint": "Påminnelse {date}",
   "Title": "Viktiga datum",
   "TypeDisabledBirthdateHint": "{firstName} har redan ett födelsedatum",
   "TypeDisabledHint": "{firstName} har redan födelsedag eller namnsdag",
   "TypeDisabledNamedateHint": "{firstName} har redan en namnsdag",
+  "TypeLabel": "Typ",
   "TypePlaceholder": "Välj typ",
   "Types": {
     "anniversary": "Årsdag",
@@ -26,5 +37,6 @@
     "other": "Övrigt"
   },
   "UniqueTypeError": "Du kan bara lägga till ett {type}.",
-  "UpdateError": "Kunde inte uppdatera viktiga datum"
+  "UpdateError": "Kunde inte uppdatera viktiga datum",
+  "YearUnknown": "{date}, okänt år"
 }

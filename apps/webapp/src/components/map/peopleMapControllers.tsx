@@ -7,6 +7,7 @@ import { IconCopyright, IconCurrentLocation, IconMinus, IconPlus } from "@tabler
 import { type MapRef, useMap } from "@vis.gl/react-maplibre";
 import { useEffect, useRef, useState } from "react";
 import { useMapCommonTranslations } from "@/lib/i18n/generated/hooks";
+import { FIT_MARKERS_OPTIONS, getMarkerBounds } from "./markerBounds";
 import { OSM_COPYRIGHT_URL } from "./openFreeMapStyle";
 import type {
   MapBounds,
@@ -21,7 +22,6 @@ const styles = {
   controls: classes["controls"] ?? "",
 };
 
-const FIT_PADDING_PX = 40;
 /** Above the map canvas only — keep below Mantine Tooltip portals (~300). */
 const MAP_CONTROLS_Z_INDEX = 5;
 
@@ -139,6 +139,7 @@ export function MapAttributionControl() {
         ariaLabel={t("AttributionLabel")}
         href={OSM_COPYRIGHT_URL}
         icon={<IconCopyright />}
+        radius="xl"
         rel="noreferrer"
         size="lg"
         style={{
@@ -253,25 +254,7 @@ export function FitMarkersController({
       return;
     }
 
-    let minLng = Number.POSITIVE_INFINITY;
-    let minLat = Number.POSITIVE_INFINITY;
-    let maxLng = Number.NEGATIVE_INFINITY;
-    let maxLat = Number.NEGATIVE_INFINITY;
-
-    for (const marker of fitMarkers) {
-      minLng = Math.min(minLng, marker.longitude);
-      minLat = Math.min(minLat, marker.latitude);
-      maxLng = Math.max(maxLng, marker.longitude);
-      maxLat = Math.max(maxLat, marker.latitude);
-    }
-
-    map.fitBounds(
-      [
-        [minLng, minLat],
-        [maxLng, maxLat],
-      ],
-      { padding: FIT_PADDING_PX },
-    );
+    map.fitBounds(getMarkerBounds(fitMarkers), FIT_MARKERS_OPTIONS);
   }, [defaultZoom, map, markers, disabled]);
 
   return null;

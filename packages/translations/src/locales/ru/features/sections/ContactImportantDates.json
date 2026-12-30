@@ -1,22 +1,35 @@
 {
+  "ActionsLabel": "{name}: другие действия",
   "AddAction": "Добавить дату",
   "AddHint": "Чтобы добавить дату, укажите все поля.",
   "AddImportantDate": "Добавить важную дату",
   "BirthdayDateLabel": "Выберите день рождения",
+  "DateLabel": "Дата",
   "DatePlaceholder": "Выберите дату",
   "DeleteAction": "Удалить",
   "DraftIncompleteError": "Чтобы добавить дату, укажите все поля.",
+  "EditAction": "Изменить",
+  "EditDateTitle": "Изменить дату",
   "Empty": "Важных дат пока нет.",
   "ErrorTitle": "Не удалось сохранить даты",
+  "MaxDatesReached": "Можно добавить не более 5 дат",
+  "NextOccurrence": "Следующий раз: {weekday}, {date}",
   "NotePlaceholder": "Необязательная заметка",
   "NotifyDayBefore": "Уведомить за {count} день",
   "NotifyDaysBefore": "Уведомить за {count} дн.",
   "NotifyMe": "Уведомлять меня",
   "NotifyNone": "Не уведомлять",
+  "ReminderBefore_few": "За {count} дня",
+  "ReminderBefore_many": "За {count} дней",
+  "ReminderBefore_one": "За {count} день",
+  "ReminderBefore_other": "За {count} дня",
+  "ReminderOffHint": "Для этой даты нет напоминания. Его можно добавить при изменении даты.",
+  "ReminderOnHint": "Напоминание: {date}",
   "Title": "Важные даты",
   "TypeDisabledBirthdateHint": "У {firstName} уже указан день рождения",
   "TypeDisabledHint": "У {firstName} уже указан день рождения или именины",
   "TypeDisabledNamedateHint": "У {firstName} уже указаны именины",
+  "TypeLabel": "Тип",
   "TypePlaceholder": "Выберите тип",
   "Types": {
     "anniversary": "Годовщина",
@@ -26,5 +39,6 @@
     "other": "Другое"
   },
   "UniqueTypeError": "Можно добавить только одну дату типа „{type}”.",
-  "UpdateError": "Не удалось обновить важные даты"
+  "UpdateError": "Не удалось обновить важные даты",
+  "YearUnknown": "{date}, год неизвестен"
 }

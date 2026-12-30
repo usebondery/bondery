@@ -65,11 +65,15 @@ export interface PeopleMapProps {
   disableChipNavigation?: boolean;
   /** Pin-query status on the map control overlay. Null hides the chip. */
   fetchingStatus?: string | null;
+  /** Open with every marker in view. `center` and `zoom` still apply to a single marker. */
+  fitOnLoad?: boolean;
   /** On a phone, drop the border, radius and shadow for a map that spans the screen. */
   flushOnPhone?: boolean;
   focus?: PeopleMapFocus | null;
   /** A number is in px. */
   height?: number | string;
+  /** Drop the border, radius and shadow at every width, for a map inside a card. */
+  hideFrame?: boolean;
   hideZoomControls?: boolean;
   /** Force the map skeleton (in addition to waiting for MapLibre ready). */
   loading?: boolean;
@@ -94,6 +98,7 @@ export function PeopleMap({
   height = 360,
   scrollWheelZoom = true,
   focus,
+  hideFrame = false,
   hideZoomControls = false,
   loading = false,
   onVisibleMarkerIdsChange,
@@ -103,6 +108,7 @@ export function PeopleMap({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
+  fitOnLoad = false,
   flushOnPhone = false,
   myLocationControl = null,
   selfLocation = null,
@@ -114,9 +120,11 @@ export function PeopleMap({
       disableAutoFit={disableAutoFit}
       disableChipNavigation={disableChipNavigation}
       fetchingStatus={fetchingStatus}
+      fitOnLoad={fitOnLoad}
       flushOnPhone={flushOnPhone}
       focus={focus}
       height={height}
+      hideFrame={hideFrame}
       hideZoomControls={hideZoomControls}
       loading={loading}
       markers={markers}

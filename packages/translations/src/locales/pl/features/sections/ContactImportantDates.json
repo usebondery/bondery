@@ -1,22 +1,35 @@
 {
+  "ActionsLabel": "{name}: więcej akcji",
   "AddAction": "Přidat datum",
   "AddHint": "Dla přidání nového data vyplňte všechny informace.",
   "AddImportantDate": "Přidat důležité datum",
   "BirthdayDateLabel": "Vyberte narozeniny",
+  "DateLabel": "Data",
   "DatePlaceholder": "Vyberte datum",
   "DeleteAction": "Usuń",
   "DraftIncompleteError": "Dla přidání nového data vyplňte všechny informace.",
+  "EditAction": "Edytuj",
+  "EditDateTitle": "Edytuj datę",
   "Empty": "Zatím žádná důležitá data.",
   "ErrorTitle": "Nie udało się zapisać dat",
+  "MaxDatesReached": "Maksymalnie 5 dat",
+  "NextOccurrence": "Następnym razem: {weekday}, {date}",
   "NotePlaceholder": "Volitelná poznámka",
   "NotifyDayBefore": "Upozornit {count} den předem",
   "NotifyDaysBefore": "Upozornit {count} dny předem",
   "NotifyMe": "Upozornit mě",
   "NotifyNone": "Neupozorňovat",
+  "ReminderBefore_few": "{count} dni wcześniej",
+  "ReminderBefore_many": "{count} dni wcześniej",
+  "ReminderBefore_one": "{count} dzień wcześniej",
+  "ReminderBefore_other": "{count} dnia wcześniej",
+  "ReminderOffHint": "Brak przypomnienia dla tej daty. Można je dodać podczas edycji.",
+  "ReminderOnHint": "Przypomnienie: {date}",
   "Title": "Důležitá data",
   "TypeDisabledBirthdateHint": "{firstName} už má definované narozeniny",
   "TypeDisabledHint": "{firstName} už má definované narozeniny lub jmeniny",
   "TypeDisabledNamedateHint": "{firstName} už má definované jmeniny",
+  "TypeLabel": "Typ",
   "TypePlaceholder": "Vyberte typ",
   "Types": {
     "anniversary": "Rocznica",
@@ -26,5 +39,6 @@
     "other": "Inne"
   },
   "UniqueTypeError": "Lze přidat pouze jedny {type}.",
-  "UpdateError": "Důležitá data se nepodařilo aktualizovat"
+  "UpdateError": "Důležitá data se nepodařilo aktualizovat",
+  "YearUnknown": "{date}, rok nieznany"
 }

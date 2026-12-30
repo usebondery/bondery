@@ -1,6 +1,7 @@
 {
   "AddAction": "Pridať",
   "AddHint": "Ak chcete pridať vzťah, vyplňte všetky polia",
+  "AddRelationshipAction": "Pridať vzťah",
   "CreateError": "Vzťah sa nepodarilo pridať",
   "DeleteError": "Vzťah sa nepodarilo odobrať",
   "Empty": "Zatiaľ žiadne vzťahy.",

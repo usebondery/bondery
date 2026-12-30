@@ -273,9 +273,9 @@ export function usePersonContactHandlers({
     await Promise.all(tasks);
   };
 
-  const handleSaveImportantDates = async (datesOverride?: ImportantDate[]) => {
+  const handleSaveImportantDates = async (datesOverride?: ImportantDate[]): Promise<boolean> => {
     if (!contact || !personId) {
-      return;
+      return false;
     }
 
     const sourceDates = datesOverride ?? importantDates;
@@ -293,6 +293,7 @@ export function usePersonContactHandlers({
 
     try {
       await putImportantDatesMutation.mutateAsync(datesToSave);
+      return true;
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
@@ -300,6 +301,7 @@ export function usePersonContactHandlers({
           title: tCommon("feedback.couldNotSave"),
         }),
       );
+      return false;
     } finally {
       setSavingField(null);
     }

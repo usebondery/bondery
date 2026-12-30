@@ -1,6 +1,7 @@
 {
   "AddAction": "Adicionar",
   "AddHint": "Para adicionar uma relação, preencha todos os campos",
+  "AddRelationshipAction": "Adicionar relação",
   "CreateError": "Não foi possível adicionar a relação",
   "DeleteError": "Não foi possível remover a relação",
   "Empty": "Ainda sem relações.",

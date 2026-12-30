@@ -58,14 +58,17 @@ interface PersonDetailTabsProps {
   enrichLabel: string;
   getInteractionTypeLabel: (type: string) => string;
   handleContactFieldBlur: (field: string, value: string) => void;
-  handleSaveAddress: (payload: ContactAddressSavePayload) => Promise<void>;
-  handleSaveImportantDates: (datesOverride?: ImportantDate[]) => Promise<void>;
+  handleSaveAddress: (payload: ContactAddressSavePayload) => Promise<boolean>;
+  handleSaveImportantDates: (datesOverride?: ImportantDate[]) => Promise<boolean>;
   handleSaveKeepFrequency: (value: string | null) => Promise<void>;
   handleSaveLastInteraction: (date: string | null) => Promise<void>;
   importantDates: ImportantDate[];
   lastInteractionSource: { type: "activity"; activityType: string } | { type: "manual" } | null;
   linkedInData: LinkedInDataResponse;
-  onAddRelationship: (relationshipType: RelationshipType, relatedPersonId: string) => Promise<void>;
+  onAddRelationship: (
+    relationshipType: RelationshipType,
+    relatedPersonId: string,
+  ) => Promise<boolean>;
   onDeleteRelationship: (relationshipId: string) => Promise<void>;
   onEnrich: () => void;
   onImportantDatesChange: (dates: ImportantDate[]) => void;
@@ -219,6 +222,7 @@ export function PersonDetailTabs({
           <ContactAddressSection
             contact={contact}
             isSaving={savingField === "address"}
+            key={contact.id}
             onSave={handleSaveAddress}
           />
         </Stack>

@@ -59,7 +59,7 @@
   flex-shrink: 0;
 }
 
-.phoneActionItemIcon svg {
+.phoneActionItemIcon :is(svg, img) {
   inline-size: 1.375rem;
   block-size: 1.375rem;
 }

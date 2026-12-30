@@ -1,6 +1,7 @@
 {
   "AddAction": "Přidat",
   "AddHint": "Pro přidání vztahu vyplňte všechna pole",
+  "AddRelationshipAction": "Přidat vztah",
   "CreateError": "Vztah se nepodařilo přidat",
   "DeleteError": "Vztah se nepodařilo odebrat",
   "Empty": "Zatím žádné vztahy.",

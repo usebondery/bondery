@@ -1,6 +1,7 @@
 {
   "AddAction": "Ekle",
   "AddHint": "Bağlantı eklemek için tüm alanları doldur",
+  "AddRelationshipAction": "İlişki ekle",
   "CreateError": "Bağlantı eklenemedi",
   "DeleteError": "Bağlantı kaldırılamadı",
   "Empty": "Henüz bağlantı yok.",

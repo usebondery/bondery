@@ -1,6 +1,7 @@
 {
   "AddAction": "Adaugă",
   "AddHint": "Ca să adaugi o relație, completează toate câmpurile",
+  "AddRelationshipAction": "Adaugă relație",
   "CreateError": "Nu s-a putut adăuga relația",
   "DeleteError": "Nu s-a putut elimina relația",
   "Empty": "Încă nu există relații.",

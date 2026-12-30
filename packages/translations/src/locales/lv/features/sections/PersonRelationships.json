@@ -1,6 +1,7 @@
 {
   "AddAction": "Pievienot",
   "AddHint": "Lai pievienotu attiecības, aizpildi visus laukus",
+  "AddRelationshipAction": "Pievienot attiecības",
   "CreateError": "Neizdevās pievienot attiecības",
   "DeleteError": "Neizdevās noņemt attiecības",
   "Empty": "Attiecību vēl nav.",

@@ -14,7 +14,7 @@ type UserDateStyle =
   "numeric" | "short" | "medium" | "long" | "monthDay" | "monthYear" | "monthYearLong";
 
 /** One calendar field, for a split date rail. Use `formatUserDate` for a full date. */
-type UserDateField = "monthShort" | "monthLong" | "yearNumeric" | "dayTwoDigit";
+type UserDateField = "monthShort" | "monthLong" | "yearNumeric" | "dayTwoDigit" | "weekdayLong";
 
 type NumericDateOrder = "mdy" | "dmy" | "ymd";
 
@@ -170,6 +170,7 @@ const DATE_FIELD_OPTIONS: Record<UserDateField, Intl.DateTimeFormatOptions> = {
   dayTwoDigit: { day: "2-digit" },
   monthLong: { month: "long" },
   monthShort: { month: "short" },
+  weekdayLong: { weekday: "long" },
   yearNumeric: { year: "numeric" },
 };
 

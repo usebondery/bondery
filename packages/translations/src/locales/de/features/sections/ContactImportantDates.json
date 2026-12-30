@@ -1,22 +1,33 @@
 {
+  "ActionsLabel": "{name}: Weitere Aktionen",
   "AddAction": "Termin hinzufügen",
   "AddHint": "Um einen neuen Termin hinzuzufügen, gib alle Informationen an.",
   "AddImportantDate": "Wichtigen Termin hinzufügen",
   "BirthdayDateLabel": "Geburtstag auswählen",
+  "DateLabel": "Datum",
   "DatePlaceholder": "Datum auswählen",
   "DeleteAction": "Löschen",
   "DraftIncompleteError": "Um einen neuen Termin hinzuzufügen, gib alle Informationen an.",
+  "EditAction": "Bearbeiten",
+  "EditDateTitle": "Termin bearbeiten",
   "Empty": "Noch keine wichtigen Termine.",
   "ErrorTitle": "Die Termine konnten nicht gespeichert werden",
+  "MaxDatesReached": "Maximal 5 Termine erlaubt",
+  "NextOccurrence": "Nächstes Mal: {weekday}, {date}",
   "NotePlaceholder": "Optionale Notiz",
   "NotifyDayBefore": "{count} Tag vorher benachrichtigen",
   "NotifyDaysBefore": "{count} Tage vorher benachrichtigen",
   "NotifyMe": "Mich benachrichtigen",
   "NotifyNone": "Nicht benachrichtigen",
+  "ReminderBefore_one": "{count} Tag vorher",
+  "ReminderBefore_other": "{count} Tage vorher",
+  "ReminderOffHint": "Keine Erinnerung für diesen Termin. Beim Bearbeiten lässt sich eine hinzufügen.",
+  "ReminderOnHint": "Erinnerung am {date}",
   "Title": "Wichtige Termine",
   "TypeDisabledBirthdateHint": "{firstName} hat bereits ein Geburtsdatum festgelegt",
   "TypeDisabledHint": "{firstName} hat bereits ein Geburtsdatum oder einen Namenstag festgelegt",
   "TypeDisabledNamedateHint": "{firstName} hat bereits einen Namenstag festgelegt",
+  "TypeLabel": "Typ",
   "TypePlaceholder": "Typ auswählen",
   "Types": {
     "anniversary": "Jahrestag",
@@ -26,5 +37,6 @@
     "other": "Sonstiges"
   },
   "UniqueTypeError": "Es kann nur ein {type} hinzugefügt werden.",
-  "UpdateError": "Wichtige Termine konnten nicht aktualisiert werden"
+  "UpdateError": "Wichtige Termine konnten nicht aktualisiert werden",
+  "YearUnknown": "{date}, Jahr unbekannt"
 }

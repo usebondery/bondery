@@ -1,22 +1,33 @@
 {
+  "ActionsLabel": "{name}: további műveletek",
   "AddAction": "Dátum hozzáadása",
   "AddHint": "Új dátumhoz tölts ki minden mezőt.",
   "AddImportantDate": "Fontos dátum hozzáadása",
   "BirthdayDateLabel": "Születésnap kiválasztása",
+  "DateLabel": "Dátum",
   "DatePlaceholder": "Dátum kiválasztása",
   "DeleteAction": "Törlés",
   "DraftIncompleteError": "Új dátumhoz tölts ki minden mezőt.",
+  "EditAction": "Szerkesztés",
+  "EditDateTitle": "Dátum szerkesztése",
   "Empty": "Még nincs fontos dátum.",
   "ErrorTitle": "A dátumokat nem sikerült elmenteni",
+  "MaxDatesReached": "Legfeljebb 5 dátum adható meg",
+  "NextOccurrence": "Legközelebb: {weekday}, {date}",
   "NotePlaceholder": "Opcionális megjegyzés",
   "NotifyDayBefore": "Értesítés {count} nappal előtte",
   "NotifyDaysBefore": "Értesítés {count} nappal előtte",
   "NotifyMe": "Értesítsen",
   "NotifyNone": "Ne értesítsen",
+  "ReminderBefore_one": "{count} nappal előtte",
+  "ReminderBefore_other": "{count} nappal előtte",
+  "ReminderOffHint": "Ehhez a dátumhoz nincs emlékeztető. A dátum szerkesztésekor adható hozzá.",
+  "ReminderOnHint": "Emlékeztető: {date}",
   "Title": "Fontos dátumok",
   "TypeDisabledBirthdateHint": "{firstName} már megadott születésnapot",
   "TypeDisabledHint": "{firstName} már megadott születésnapot vagy névnapot",
   "TypeDisabledNamedateHint": "{firstName} már megadott névnapot",
+  "TypeLabel": "Típus",
   "TypePlaceholder": "Típus kiválasztása",
   "Types": {
     "anniversary": "Évforduló",
@@ -26,5 +37,6 @@
     "other": "Egyéb"
   },
   "UniqueTypeError": "Csak egy {type} adható hozzá.",
-  "UpdateError": "A fontos dátumok frissítése nem sikerült"
+  "UpdateError": "A fontos dátumok frissítése nem sikerült",
+  "YearUnknown": "{date}, ismeretlen év"
 }

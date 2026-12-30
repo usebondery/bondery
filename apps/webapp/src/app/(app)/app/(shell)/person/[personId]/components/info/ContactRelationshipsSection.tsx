@@ -15,8 +15,8 @@ import type {
   ContactRelationshipWithPeople,
   RelationshipType,
 } from "@bondery/schemas";
-import { Card, Group, Stack, Text, Tooltip } from "@mantine/core";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { Card, Group, Stack, Text } from "@mantine/core";
+import { IconTrash } from "@tabler/icons-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import {
@@ -25,12 +25,18 @@ import {
 } from "@/lib/i18n/generated/hooks";
 import { DEBOUNCE_MS, RELATIONSHIP_TYPE_OPTIONS } from "@/lib/platform/config";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
+import { openAddRelationshipModal } from "./openAddRelationshipModal";
+import { PersonFactsSection } from "./PersonFactsSection";
 
 interface ContactRelationshipsSectionProps {
   contactsHasMore?: boolean;
   currentPerson: ContactPreview;
   isSubmitting: boolean;
-  onAddRelationship: (relationshipType: RelationshipType, relatedPersonId: string) => Promise<void>;
+  /** Gives `false` after a failure, which it reports itself. */
+  onAddRelationship: (
+    relationshipType: RelationshipType,
+    relatedPersonId: string,
+  ) => Promise<boolean>;
   onDeleteRelationship: (relationshipId: string) => Promise<void>;
   onUpdateRelationship: (
     relationshipId: string,
@@ -68,7 +74,6 @@ function getPerspectiveType(
 type RelationshipOption = { icon?: ReactNode; label: string; value: string };
 
 type RelationshipCardRowBaseProps = {
-  addActionLabel?: string;
   contactsHasMore?: boolean;
   currentPerson: ContactPreview;
   initialRelatedPerson?: ContactPreview;
@@ -78,10 +83,8 @@ type RelationshipCardRowBaseProps = {
   loadingMoreLabel: string;
   loadMoreErrorLabel: string;
   loadMoreRetryLabel: string;
-  mode: "create" | "edit";
   noPeopleFound: string;
   ofLabel: string;
-  onCreate?: (relationshipType: RelationshipType, relatedPersonId: string) => Promise<void>;
   onDelete?: () => void;
   onUpdate?: (relationshipType: RelationshipType, relatedPersonId: string) => Promise<void>;
   relatedPersonPlaceholder: string;
@@ -107,7 +110,6 @@ type RelationshipCardRowProps = RelationshipCardRowBaseProps &
   );
 
 function RelationshipCardRow({
-  mode,
   contactsHasMore = false,
   currentPerson,
   selectablePeople,
@@ -127,8 +129,6 @@ function RelationshipCardRow({
   initialRelatedPerson,
   showRightAction = false,
   removeActionLabel = "Remove",
-  addActionLabel = "Add",
-  onCreate,
   onUpdate,
   onDelete,
   onSearch,
@@ -141,7 +141,6 @@ function RelationshipCardRow({
   const [relatedPersonId, setRelatedPersonId] = useState<string | null>(
     nonEmpty(initialRelatedPerson?.id) ?? null,
   );
-  const [isAutoCreating, setIsAutoCreating] = useState(false);
   const knownRelatedPeopleRef = useRef<Map<string, ContactPreview>>(new Map());
 
   const selectableRelatedPeople = selectablePeople.filter(
@@ -178,28 +177,6 @@ function RelationshipCardRow({
       null)
     : null;
 
-  const maybeCreate = async (nextType: RelationshipType | null, nextPersonId: string | null) => {
-    if (
-      mode !== "create" ||
-      !onCreate ||
-      !nextType ||
-      !nextPersonId ||
-      isAutoCreating ||
-      isSubmitting
-    ) {
-      return;
-    }
-
-    setIsAutoCreating(true);
-    try {
-      await onCreate(nextType, nextPersonId);
-      setRelationshipType(null);
-      setRelatedPersonId(null);
-    } finally {
-      setIsAutoCreating(false);
-    }
-  };
-
   const handleSelectRelatedPerson = (nextPersonId: string) => {
     if (!nextPersonId) {
       return;
@@ -207,16 +184,9 @@ function RelationshipCardRow({
 
     setRelatedPersonId(nextPersonId);
 
-    if (
-      mode === "edit" &&
-      onUpdate &&
-      relationshipType &&
-      nextPersonId !== initialRelatedPerson?.id
-    ) {
+    if (onUpdate && relationshipType && nextPersonId !== initialRelatedPerson?.id) {
       detachPromise(onUpdate(relationshipType, nextPersonId));
     }
-
-    detachPromise(maybeCreate(relationshipType, nextPersonId));
   };
 
   const selectedTypeOption = relationshipTypeOptions.find(
@@ -230,7 +200,7 @@ function RelationshipCardRow({
     searchDebounceMs !== undefined ? (
       <PersonChip
         contactsHasMore={contactsHasMore}
-        disabled={isSubmitting || isAutoCreating}
+        disabled={isSubmitting}
         isSelectable
         loadingMoreLabel={loadingMoreLabel}
         loadMoreErrorLabel={loadMoreErrorLabel}
@@ -248,7 +218,7 @@ function RelationshipCardRow({
       />
     ) : (
       <PersonChip
-        disabled={isSubmitting || isAutoCreating}
+        disabled={isSubmitting}
         isSelectable
         loadingMoreLabel={loadingMoreLabel}
         loadMoreErrorLabel={loadMoreErrorLabel}
@@ -267,17 +237,6 @@ function RelationshipCardRow({
   return (
     <Card p="md" radius="md" shadow="none" withBorder>
       <Group align="center" gap="sm" wrap="wrap">
-        {mode === "create" ? (
-          <Tooltip label={addActionLabel}>
-            <ActionIconButton
-              aria-label={addActionLabel}
-              color="green"
-              icon={<IconPlus />}
-              variant="light"
-            />
-          </Tooltip>
-        ) : null}
-
         <PersonChip disabled person={currentPerson} />
 
         <Text c="dimmed" size="sm">
@@ -286,17 +245,15 @@ function RelationshipCardRow({
 
         <SearchableComboboxPicker
           ariaLabel={relationshipTypePlaceholder}
-          disabled={isSubmitting || isAutoCreating}
+          disabled={isSubmitting}
           dropdownWidth={220}
           onChange={(next) => {
             const nextType = next as RelationshipType;
             setRelationshipType(nextType);
 
-            if (mode === "edit" && onUpdate && relatedPersonId) {
+            if (onUpdate && relatedPersonId) {
               detachPromise(onUpdate(nextType, relatedPersonId));
             }
-
-            detachPromise(maybeCreate(nextType, relatedPersonId));
           }}
           renderOptions={({ query, selectedValue }) =>
             filterBySearchQuery(relationshipTypeOptions, query, (option) => [option.label]).map(
@@ -378,11 +335,22 @@ export function ContactRelationshipsSection({
   };
 
   return (
-    <Stack gap="sm">
-      <Text fw={600} size="sm">
-        {t("Title")}
-      </Text>
-
+    <PersonFactsSection
+      addLabel={t("AddRelationshipAction")}
+      emptyText={t("Empty")}
+      isBusy={isSubmitting}
+      onAdd={() =>
+        openAddRelationshipModal({
+          contactsHasMore,
+          currentPerson,
+          onAdd: onAddRelationship,
+          onSearch: handleSearch,
+          selectablePeople,
+          typeOptions: relationshipTypeOptions,
+        })
+      }
+      title={t("Title")}
+    >
       {relationships.length > 0 ? (
         <Stack gap="xs">
           {relationships.map((relationship) => {
@@ -407,7 +375,6 @@ export function ContactRelationshipsSection({
                 loadingMoreLabel={t("LoadingMoreLabel")}
                 loadMoreErrorLabel={t("LoadMoreError")}
                 loadMoreRetryLabel={t("LoadMoreRetry")}
-                mode="edit"
                 noPeopleFound={t("NoPeopleFound")}
                 ofLabel={t("OfLabel")}
                 onDelete={() => onDeleteRelationship(relationship.id)}
@@ -429,29 +396,6 @@ export function ContactRelationshipsSection({
           })}
         </Stack>
       ) : null}
-
-      <RelationshipCardRow
-        addActionLabel={t("AddHint")}
-        contactsHasMore={contactsHasMore}
-        currentPerson={currentPerson}
-        isLabel={t("IsLabel")}
-        isSubmitting={isSubmitting}
-        loadingMoreLabel={t("LoadingMoreLabel")}
-        loadMoreErrorLabel={t("LoadMoreError")}
-        loadMoreRetryLabel={t("LoadMoreRetry")}
-        mode="create"
-        noPeopleFound={t("NoPeopleFound")}
-        ofLabel={t("OfLabel")}
-        onCreate={onAddRelationship}
-        onSearch={handleSearch}
-        relatedPersonPlaceholder={t("RelatedPersonPlaceholder")}
-        relationshipTypeOptions={relationshipTypeOptions}
-        relationshipTypePlaceholder={t("RelationshipTypePlaceholder")}
-        searchDebounceMs={DEBOUNCE_MS.search}
-        searchingLabel={t("SearchingLabel")}
-        searchPlaceholder={t("SearchPlaceholder")}
-        selectablePeople={selectablePeople}
-      />
-    </Stack>
+    </PersonFactsSection>
   );
 }

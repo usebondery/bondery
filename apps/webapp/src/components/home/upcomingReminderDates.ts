@@ -3,7 +3,7 @@ import type { UpcomingReminder } from "@bondery/schemas";
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 /** A `YYYY-MM-DD` day as UTC midnight, so that no time zone moves it when it is formatted. */
-function toUtcDay(value: string): Date {
+export function toUtcDay(value: string): Date {
   return new Date(`${value}T00:00:00Z`);
 }
 

@@ -2164,24 +2164,35 @@ export default interface Resources {
     "UpdateFieldFailed": "Failed to update {field}"
   },
   "features/sections/ContactImportantDates": {
+    "ActionsLabel": "{name}: more actions",
     "AddAction": "Add date",
     "AddHint": "To add a new date, specify all information.",
     "AddImportantDate": "Add Important Date",
     "BirthdayDateLabel": "Select birthday",
+    "DateLabel": "Date",
     "DatePlaceholder": "Select date",
     "DeleteAction": "Delete",
     "DraftIncompleteError": "To add a new date, specify all information.",
+    "EditAction": "Edit",
+    "EditDateTitle": "Edit date",
     "Empty": "No important dates yet.",
     "ErrorTitle": "Couldn't save the dates",
+    "MaxDatesReached": "Maximum of 5 dates allowed",
+    "NextOccurrence": "Next: {weekday}, {date}",
     "NotePlaceholder": "Optional note",
     "NotifyDayBefore": "Notify {count} day before",
     "NotifyDaysBefore": "Notify {count} days before",
     "NotifyMe": "Notify me",
     "NotifyNone": "Don't notify",
+    "ReminderBefore_one": "{count} day before",
+    "ReminderBefore_other": "{count} days before",
+    "ReminderOffHint": "No reminder for this date. Edit the date to add one.",
+    "ReminderOnHint": "Reminder on {date}",
     "Title": "Important Dates",
     "TypeDisabledBirthdateHint": "{firstName} has already defined birthdate",
     "TypeDisabledHint": "{firstName} has already defined birthdate or name day",
     "TypeDisabledNamedateHint": "{firstName} has already defined namedate",
+    "TypeLabel": "Type",
     "TypePlaceholder": "Select type",
     "Types": {
       "anniversary": "Anniversary",
@@ -2191,7 +2202,8 @@ export default interface Resources {
       "other": "Other"
     },
     "UniqueTypeError": "Only one {type} can be added.",
-    "UpdateError": "Failed to update important dates"
+    "UpdateError": "Failed to update important dates",
+    "YearUnknown": "{date}, year unknown"
   },
   "features/sections/ContactInfo": {
     "Add": "Add",
@@ -2531,6 +2543,7 @@ export default interface Resources {
   "features/sections/PersonRelationships": {
     "AddAction": "Add",
     "AddHint": "To add relationship fillout all fields",
+    "AddRelationshipAction": "Add relationship",
     "CreateError": "Failed to add relationship",
     "DeleteError": "Failed to remove relationship",
     "Empty": "No relationships yet.",

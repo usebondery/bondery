@@ -9,6 +9,8 @@ import {
 interface ContactTypePickerProps {
   ariaLabel: string;
   disabled?: boolean;
+  /** Visible label above the picker, for a form. */
+  label?: string;
   onChange: (value: string) => void;
   options: ContactTypePickerOption[];
   style?: CSSProperties;
@@ -19,6 +21,7 @@ interface ContactTypePickerProps {
 export function ContactTypePicker({
   ariaLabel,
   disabled = false,
+  label,
   onChange,
   options,
   style,
@@ -28,7 +31,8 @@ export function ContactTypePicker({
     <SearchableOptionSelect
       ariaLabel={ariaLabel}
       disabled={disabled}
-      dropdownWidth={160}
+      dropdownWidth={label ? undefined : 160}
+      label={label}
       onChange={onChange}
       options={options}
       size="sm"

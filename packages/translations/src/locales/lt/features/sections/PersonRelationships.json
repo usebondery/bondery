@@ -1,6 +1,7 @@
 {
   "AddAction": "Pridėti",
   "AddHint": "Norint pridėti santykį, užpildyk visus laukus",
+  "AddRelationshipAction": "Pridėti ryšį",
   "CreateError": "Nepavyko pridėti santykio",
   "DeleteError": "Nepavyko pašalinti santykio",
   "Empty": "Santykių dar nėra.",

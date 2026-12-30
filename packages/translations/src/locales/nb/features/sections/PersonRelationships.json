@@ -1,6 +1,7 @@
 {
   "AddAction": "Legg til",
   "AddHint": "For å legge til en relasjon, fyll inn alle felt",
+  "AddRelationshipAction": "Legg til relasjon",
   "CreateError": "Kunne ikke legge til relasjonen",
   "DeleteError": "Kunne ikke fjerne relasjonen",
   "Empty": "Ingen relasjoner ennå.",

@@ -76,7 +76,7 @@ export function ConnectionRow({
       ) : null}
       {control ? <div className={classes["connectionControl"]}>{control}</div> : null}
       <RowActionsMenu
-        actions={actions}
+        actionGroups={[actions]}
         label={t("ActionsLabel", { name })}
         sheetIcon={icon}
         title={name}

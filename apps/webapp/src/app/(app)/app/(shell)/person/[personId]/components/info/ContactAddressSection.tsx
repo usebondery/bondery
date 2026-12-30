@@ -1,10 +1,8 @@
-// biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
-import { buildManualContactAddress } from "@bondery/helpers/address";
+import { detachPromise } from "@bondery/helpers/async";
 import { formatContactName } from "@bondery/helpers/contact";
-import { geocodeSuggestionDisplayLabel } from "@bondery/helpers/geocode";
-import { ActionIconButton, errorNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import {
   CONTACT_LIMITS,
   type Contact,
@@ -13,334 +11,179 @@ import {
   firstZodErrorMessage,
   replaceAddressesSchema,
 } from "@bondery/schemas";
-import { Card, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Paper } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconPlus } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
-import { PeopleMap, type PeopleMapFocus } from "@/components/map/PeopleMap";
-import { LocationLookupInput } from "@/components/shell/LocationLookupInput";
+import { useState } from "react";
+import { PeopleMap, type PeopleMapFocus, type PeopleMapMarker } from "@/components/map/PeopleMap";
 import { useContactAddressTranslations } from "@/lib/i18n/generated/hooks";
-import { ADDRESS_TYPE_OPTIONS } from "@/lib/platform/config";
 import {
-  applyGeocodedSuggestion,
   type ContactAddressSavePayload,
-  type DraftAddress,
   type EditableAddress,
-  normalizeNullableText,
+  hasValidCoordinates,
   toEditableAddresses,
-  toSuggestionKey,
 } from "../../utils/contactAddressUtils";
-import { ContactAddressEntryCard } from "./ContactAddressEntryCard";
-import { ContactTypePicker, type ContactTypePickerOption } from "./ContactTypePicker";
+import { AddressRow } from "./AddressRow";
+import { openAddressModal } from "./openAddressModal";
+import classes from "./PersonFacts.module.css";
+import { PersonFactsSection } from "./PersonFactsSection";
+
+const TYPE_ORDER: ContactAddressType[] = ["home", "work", "other"];
+const STREET_ZOOM = 14;
 
 interface ContactAddressSectionProps {
   contact: Contact;
   isSaving?: boolean;
-  onSave: (payload: ContactAddressSavePayload) => void;
+  /** Gives `false` after a failure, which it reports itself. */
+  onSave: (payload: ContactAddressSavePayload) => Promise<boolean>;
 }
 
-export function ContactAddressSection({ contact, isSaving, onSave }: ContactAddressSectionProps) {
+function toMarkers(addresses: EditableAddress[], contact: Contact): PeopleMapMarker[] {
+  return addresses
+    .filter((entry) => hasValidCoordinates(entry.latitude, entry.longitude))
+    .map((entry) => ({
+      avatarUrl: contact.avatar,
+      firstName: contact.firstName,
+      id: entry.id,
+      lastName: contact.lastName,
+      latitude: Number(entry.latitude),
+      longitude: Number(entry.longitude),
+      name: `${formatContactName(contact)} · ${entry.value}`,
+    }));
+}
+
+/** The place that the app offers as the location of the person after a save. */
+function toLocation(
+  entry: ContactAddressEntry | null | undefined,
+): ContactAddressSavePayload["suggestedLocation"] {
+  if (!(entry && hasValidCoordinates(entry.latitude, entry.longitude))) {
+    return null;
+  }
+  return { latitude: entry.latitude, location: entry.value, longitude: entry.longitude };
+}
+
+export function ContactAddressSection({
+  contact,
+  isSaving = false,
+  onSave,
+}: ContactAddressSectionProps) {
   const t = useContactAddressTranslations();
-  const typeOptions: ContactTypePickerOption[] = ADDRESS_TYPE_OPTIONS.map((option) => {
-    const resolveLabel = () => {
-      if (option.value === "home") {
-        return t("TypeHome");
-      }
-      if (option.value === "work") {
-        return t("TypeWork");
-      }
-      return t("TypeOther");
-    };
-    return {
-      icon: option.emoji,
-      label: resolveLabel(),
-      value: option.value,
-    };
-  });
-
-  const [addresses, setAddresses] = useState<EditableAddress[]>(() => toEditableAddresses(contact));
-  const [draft, setDraft] = useState<DraftAddress>({ suggestion: null, type: "home", value: "" });
   const [mapFocus, setMapFocus] = useState<PeopleMapFocus | null>(null);
-  const [suggestionsByValue, setSuggestionsByValue] = useState<Record<string, ContactAddressEntry>>(
-    {},
-  );
-  const [detectingTimezoneId, setDetectingTimezoneId] = useState<string | null>(null);
+  const addresses = toEditableAddresses(contact);
+  const markers = toMarkers(addresses, contact);
+  const [firstMarker] = markers;
 
-  const getSuggestionForValue = (value: string): ContactAddressEntry | null => {
-    if (!value) {
-      return null;
-    }
-
-    return suggestionsByValue[toSuggestionKey(value)] || null;
-  };
-
-  const enrichWithSuggestionIfAvailable = <T extends ContactAddressEntry>(entry: T): T => {
-    if (entry.latitude !== null && entry.longitude !== null && Number.isFinite(entry.latitude)) {
-      return entry;
-    }
-
-    const suggestion = getSuggestionForValue(entry.value);
-    if (!suggestion) {
-      return entry;
-    }
-
-    const enriched = applyGeocodedSuggestion(suggestion, entry.type);
-    return {
-      ...entry,
-      ...enriched,
-      type: entry.type,
-      value: entry.value,
-    } as T;
-  };
-
-  useEffect(() => {
-    const next = toEditableAddresses(contact);
-    const usedTypes = new Set(next.map((entry) => entry.type));
-    const nextDraftType =
-      ["home", "work", "other"].find(
-        (candidate) => !usedTypes.has(candidate as ContactAddressType),
-      ) || "home";
-
-    setAddresses(next);
-    setSuggestionsByValue({});
-    setDraft({
-      suggestion: null,
-      type: nextDraftType as ContactAddressType,
-      value: "",
-    });
-  }, [contact.addresses, contact.location, contact.latitude, contact.longitude, contact]);
-
-  const canAddMore = addresses.length < CONTACT_LIMITS.maxAddresses;
-  const preferredAddressId = addresses[0]?.id;
-
-  const markers = (() => {
-    const addressMarkers = addresses
-      .map((entry, index) => {
-        const latitude = Number(entry.latitude);
-        const longitude = Number(entry.longitude);
-
-        if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
-          return null;
-        }
-
-        return {
-          avatarUrl: contact.avatar,
-          firstName: contact.firstName,
-          id: `${entry.id}-${index}`,
-          lastName: contact.lastName,
-          latitude,
-          longitude,
-          name: `${formatContactName(contact)} · ${entry.value}`,
-        };
-      })
-      .filter((marker): marker is NonNullable<typeof marker> => Boolean(marker));
-
-    return addressMarkers.length > 0 ? addressMarkers : [];
-  })();
-
-  const mapCenter = ((): [number, number] => {
-    if (markers.length === 0) {
-      return [0, 0];
-    }
-
-    const [sumLat, sumLon] = markers.reduce(
-      ([latAcc, lonAcc], marker) => [latAcc + marker.latitude, lonAcc + marker.longitude],
-      [0, 0],
-    );
-
-    return [sumLat / markers.length, sumLon / markers.length];
-  })();
-
-  const saveNow = (
-    addrList: EditableAddress[],
-    locationAnchor?: EditableAddress | null,
-    forceLocation = false,
-  ) => {
-    const normalized = addrList
-      .map((entry) => ({ ...entry, value: entry.value.trim() }))
-      .filter((entry) => entry.value.length > 0)
-      .map((entry) => enrichWithSuggestionIfAvailable(entry))
-      .map(({ id, ...rest }) => rest);
-
-    const parsedAddresses = replaceAddressesSchema.safeParse(normalized);
-    if (!parsedAddresses.success) {
+  const saveAddresses = async (
+    nextAddresses: ContactAddressEntry[],
+    locationSource?: ContactAddressEntry | null,
+  ): Promise<boolean> => {
+    const parsed = replaceAddressesSchema.safeParse(nextAddresses);
+    if (!parsed.success) {
       notifications.show(
         errorNotificationTemplate({
-          description: firstZodErrorMessage(parsedAddresses.error),
+          description: firstZodErrorMessage(parsed.error),
           title: t("SaveErrorTitle"),
         }),
       );
-      return;
+      return false;
     }
-
-    const anchorValue = locationAnchor?.value.trim();
-    const locationSource = anchorValue
-      ? (parsedAddresses.data.find((e) => e.value === anchorValue) ?? parsedAddresses.data[0])
-      : parsedAddresses.data[0];
-
-    const suggestedLocation =
-      locationSource?.latitude !== null &&
-      locationSource?.latitude !== undefined &&
-      locationSource?.longitude !== null &&
-      locationSource?.longitude !== undefined
-        ? {
-            latitude: locationSource.latitude,
-            location: locationSource.value,
-            longitude: locationSource.longitude,
-          }
-        : null;
-
-    onSave({
-      addresses: parsedAddresses.data,
-      forceLocation: forceLocation || undefined,
-      suggestedLocation,
+    return await onSave({
+      addresses: parsed.data,
+      suggestedLocation: toLocation(locationSource),
     });
   };
 
-  const handleCommitDraft = (overrideSuggestion?: ContactAddressEntry) => {
-    const normalizedValue = normalizeNullableText(
-      overrideSuggestion ? geocodeSuggestionDisplayLabel(overrideSuggestion) : draft.value,
-    );
-    if (!normalizedValue || !canAddMore) {
-      return;
-    }
-
-    const suggestion =
-      overrideSuggestion ?? draft.suggestion ?? getSuggestionForValue(normalizedValue);
-
-    const nextBase = suggestion
-      ? applyGeocodedSuggestion(suggestion, draft.type)
-      : buildManualContactAddress({
-          label: null,
-          timezone: null,
-          type: draft.type,
-          value: normalizedValue,
-        });
-
-    const newEntry: EditableAddress = enrichWithSuggestionIfAvailable({
-      ...nextBase,
-      id: `${draft.type}-${Date.now()}`,
-      value: normalizedValue,
+  const openForm = (entry?: EditableAddress) => {
+    openAddressModal({
+      defaultType:
+        TYPE_ORDER.find((type) => addresses.every((address) => address.type !== type)) ?? "other",
+      entry,
+      onSave: (address) => {
+        if (!entry) {
+          return saveAddresses([...addresses, address], address);
+        }
+        const nextAddresses = addresses.map((item) => (item.id === entry.id ? address : item));
+        // A new type alone moves nobody, so it does not ask about the location.
+        return saveAddresses(nextAddresses, address.value === entry.value ? null : address);
+      },
     });
+  };
 
-    const newAddresses = [...addresses, newEntry];
-
-    if (overrideSuggestion) {
-      setSuggestionsByValue((prev) => ({
-        ...prev,
-        [toSuggestionKey(geocodeSuggestionDisplayLabel(overrideSuggestion))]: overrideSuggestion,
-      }));
-    }
-
-    setAddresses(newAddresses);
-    setDraft({ suggestion: null, type: draft.type, value: "" });
-    saveNow(newAddresses, newEntry);
+  const getHandlers = (entry: EditableAddress) => {
+    const others = addresses.filter((item) => item.id !== entry.id);
+    return {
+      onDelete: () => detachPromise(saveAddresses(others, others[0])),
+      onEdit: () => openForm(entry),
+      onSetLocation: () =>
+        detachPromise(
+          onSave({
+            addresses,
+            forceLocation: true,
+            locationOnly: true,
+            suggestedLocation: toLocation(entry),
+          }),
+        ),
+      onSetPreferred: () => detachPromise(saveAddresses([entry, ...others], entry)),
+      onSetTimezone: (timezone: string) =>
+        detachPromise(
+          onSave({ addresses: [], suggestedLocation: null, timezone, timezoneOnly: true }),
+        ),
+      onShowOnMap: () =>
+        setMapFocus({
+          latitude: Number(entry.latitude),
+          longitude: Number(entry.longitude),
+          token: `${entry.id}-${Date.now()}`,
+          zoom: STREET_ZOOM,
+        }),
+    };
   };
 
   return (
-    <Stack gap="md">
-      <Text fw={500} size="sm">
-        {t("Title")}
-      </Text>
-
-      <Group align="flex-start" grow wrap="nowrap">
-        <Stack gap="sm" style={{ flex: "1 1 0", minWidth: 0 }}>
-          {addresses.map((entry) => (
-            <ContactAddressEntryCard
-              addresses={addresses}
-              detectingTimezoneId={detectingTimezoneId}
-              entry={entry}
-              isPreferred={entry.id === preferredAddressId}
-              isSaving={isSaving}
-              key={entry.id}
-              onSave={onSave}
-              onSaveNow={saveNow}
-              onSetAddresses={setAddresses}
-              onSetDetectingTimezoneId={setDetectingTimezoneId}
-              onSetMapFocus={setMapFocus}
-              onSetSuggestionsByValue={setSuggestionsByValue}
-              t={t}
-              typeOptions={typeOptions}
-            />
-          ))}
-
-          {canAddMore ? (
-            <Card p="sm" radius="md" shadow="none" withBorder>
-              <Stack gap="xs">
-                <Group align="center" gap="xs" wrap="nowrap">
-                  <Tooltip label={t("AddAddressAction")}>
-                    <ActionIconButton
-                      aria-label={t("AddAddressAction")}
-                      color="green"
-                      disabled={isSaving}
-                      icon={<IconPlus />}
-                      onClick={() => handleCommitDraft()}
-                      variant="light"
-                    />
-                  </Tooltip>
-
-                  <LocationLookupInput
-                    ariaLabel={t("LookupLabel")}
-                    disabled={isSaving}
-                    onChange={(value) =>
-                      setDraft((previous) => ({
-                        ...previous,
-                        suggestion: value === previous.value ? previous.suggestion : null,
-                        value,
-                      }))
-                    }
-                    onSuggestionSelect={(selected) => {
-                      handleCommitDraft(selected);
-                    }}
-                    placeholder={t("LookupPlaceholder")}
-                    style={{ flex: "1 1 auto" }}
-                    value={draft.value}
+    <PersonFactsSection
+      addLabel={t("AddAddressAction")}
+      addLimitReason={
+        addresses.length >= CONTACT_LIMITS.maxAddresses ? t("MaxAddressesReached") : undefined
+      }
+      emptyText={t("NoAddresses")}
+      isBusy={isSaving}
+      onAdd={() => openForm()}
+      title={t("Title")}
+    >
+      {addresses.length > 0 ? (
+        <Paper className={classes["card"]} radius="md" withBorder>
+          <div className={classes["addresses"]} data-has-map={firstMarker ? true : undefined}>
+            <div>
+              {addresses.map((entry, index) => (
+                <AddressRow
+                  entry={entry}
+                  handlers={getHandlers(entry)}
+                  isBusy={isSaving}
+                  isPreferred={index === 0}
+                  key={entry.id}
+                  showsPreferred={addresses.length > 1}
+                />
+              ))}
+            </div>
+            {/* The map is not gated: its tiles come from OpenFreeMap, so drawing needs no
+                credential of ours. Only address lookup is key-bound. */}
+            {firstMarker ? (
+              <div className={classes["map"]}>
+                <div className={classes["mapCanvas"]}>
+                  <PeopleMap
+                    center={[firstMarker.latitude, firstMarker.longitude]}
+                    disableChipNavigation
+                    fitOnLoad
+                    focus={mapFocus}
+                    height="100%"
+                    hideFrame
+                    markers={markers}
+                    zoom={STREET_ZOOM}
                   />
-
-                  <ContactTypePicker
-                    ariaLabel={t("TypeLabel")}
-                    disabled={isSaving}
-                    onChange={(value) =>
-                      setDraft((previous) => ({
-                        ...previous,
-                        type: value as ContactAddressType,
-                      }))
-                    }
-                    options={typeOptions}
-                    style={{ flex: "0 0 130px" }}
-                    value={draft.type}
-                  />
-                </Group>
-              </Stack>
-            </Card>
-          ) : (
-            <Text c="dimmed" size="sm">
-              {t("MaxAddressesReached")}
-            </Text>
-          )}
-        </Stack>
-
-        {/* The map is not gated: its tiles come from OpenFreeMap, so drawing needs no credential
-            of ours. Only address lookup is key-bound, and `LocationLookupInput` handles that. */}
-        <Stack gap="xs" style={{ flex: "1 1 0", minWidth: 0 }}>
-          {markers.length > 0 ? (
-            <PeopleMap
-              center={mapCenter}
-              disableChipNavigation
-              focus={mapFocus}
-              height={420}
-              markers={markers}
-              zoom={12}
-            />
-          ) : (
-            <Card p="md" radius="md" shadow="none" withBorder>
-              <Text c="dimmed" size="sm">
-                {t("MapEmptyState")}
-              </Text>
-            </Card>
-          )}
-        </Stack>
-      </Group>
-    </Stack>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </Paper>
+      ) : null}
+    </PersonFactsSection>
   );
 }

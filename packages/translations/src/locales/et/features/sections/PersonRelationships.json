@@ -1,6 +1,7 @@
 {
   "AddAction": "Lisa",
   "AddHint": "Suhte lisamiseks täida kõik väljad",
+  "AddRelationshipAction": "Lisa suhe",
   "CreateError": "Suhet ei õnnestunud lisada",
   "DeleteError": "Suhet ei õnnestunud eemaldada",
   "Empty": "Suhteid veel pole.",
