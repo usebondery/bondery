@@ -603,7 +603,7 @@ export default interface Resources {
     "Title": "Feedback"
   },
   "features/pages/FixContactsPage": {
-    "AcceptMerge": "Accept merge",
+    "AcceptMerge": "Merge",
     "ActiveRecommendations": "Active",
     "CouldNotDecline": "Couldn't decline that suggestion",
     "CouldNotRefresh": "Couldn't refresh suggestions",

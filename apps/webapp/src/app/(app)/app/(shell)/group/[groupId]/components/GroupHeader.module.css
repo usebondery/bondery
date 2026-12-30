@@ -14,6 +14,11 @@
   border-radius: var(--mantine-radius-lg);
 }
 
+/* A title without a description is one line, so it lines up with the buttons and the emoji. */
+.header:not(:has(.description)) {
+  align-items: center;
+}
+
 /* Only the back button on desktop, so the row does not grow. */
 .header .bar {
   flex: none;

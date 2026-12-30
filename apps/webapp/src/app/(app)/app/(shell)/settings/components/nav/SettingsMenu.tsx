@@ -2,9 +2,7 @@
 
 import { formatContactName } from "@bondery/helpers/contact";
 import { WEBSITE_ROUTES } from "@bondery/helpers/globals/paths";
-import { getAppLanguageExonymKey } from "@bondery/helpers/locale";
 import { AnchorLink, hrefAssert, PhotoAvatar } from "@bondery/mantine-next";
-import { coerceSupportedLocale } from "@bondery/translations";
 import { UnstyledButton, VisuallyHidden } from "@mantine/core";
 import {
   type Icon,
@@ -22,11 +20,7 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useId } from "react";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { usePWAInstall } from "@/hooks/usePWAInstall";
-import {
-  useCommonTranslations,
-  useLanguagesTranslations,
-  useSettingsPageTranslations,
-} from "@/lib/i18n/generated/hooks";
+import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { routeSettings } from "@/lib/navigation/route/settings";
 import {
   DEFAULT_SETTINGS_SECTION,
@@ -34,7 +28,6 @@ import {
 } from "@/lib/navigation/settingsSections";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 import { useMePersonQuery } from "@/lib/query/hooks/useMePerson";
-import { useSettingsQuery } from "@/lib/query/hooks/useSettings";
 import { useSubscriptionQuery } from "@/lib/query/hooks/useSubscription";
 import { useTagsListQuery } from "@/lib/query/hooks/useTags";
 import { SETTINGS_TAGS_PREVIEW } from "@/lib/query/settingsPageQueryParams";
@@ -119,20 +112,17 @@ function MenuItemContent({
  */
 export function SettingsMenu() {
   const t = useSettingsPageTranslations();
-  const tLanguages = useLanguagesTranslations();
   const pathname = usePathname();
   const titles = useSettingsSectionTitles();
   const hasSubscription = useHasSubscriptionSection();
   const { websiteUrl } = useWebappRuntimeConfig();
   const { install, isChromiumDesktop, isInstalledFromBrowser, isPWAInstalled } = usePWAInstall();
-  const { data: settingsResult } = useSettingsQuery();
   const { data: person } = useMePersonQuery("small");
   const { data: subscription } = useSubscriptionQuery();
   const { data: tags } = useTagsListQuery(SETTINGS_TAGS_PREVIEW);
 
   const isMenuPage = pathname === routeSettings();
   const personName = person ? formatContactName(person) : "";
-  const language = settingsResult?.data?.language;
 
   const planName = () => {
     if (!subscription) {
@@ -193,12 +183,7 @@ export function SettingsMenu() {
         </MenuGroup>
 
         <MenuGroup title={t("Navigation.General")}>
-          {renderSection(
-            "preferences",
-            language
-              ? tLanguages(getAppLanguageExonymKey(coerceSupportedLocale(language)) as never)
-              : undefined,
-          )}
+          {renderSection("preferences")}
           {renderSection("tags", tags ? String(tags.length) : undefined)}
           {hasSubscription ? renderSection("subscription", planName()) : null}
           {renderSection("advanced")}
@@ -222,6 +207,11 @@ export function SettingsMenu() {
             </li>
           )}
           <li>
+            <UnstyledButton className={styles.item} onClick={() => openFeedbackModal()}>
+              <MenuItemContent icon={IconMessageCircle} label={t("Support.FeedbackTitle")} />
+            </UnstyledButton>
+          </li>
+          <li>
             <AnchorLink
               className={styles.item}
               href={hrefAssert(`${websiteUrl}${WEBSITE_ROUTES.DOCS}`)}
@@ -240,11 +230,6 @@ export function SettingsMenu() {
             >
               <MenuItemContent icon={IconMail} isExternal label={t("Support.ContactTitle")} />
             </AnchorLink>
-          </li>
-          <li>
-            <UnstyledButton className={styles.item} onClick={() => openFeedbackModal()}>
-              <MenuItemContent icon={IconMessageCircle} label={t("Support.FeedbackTitle")} />
-            </UnstyledButton>
           </li>
         </MenuGroup>
       </nav>
