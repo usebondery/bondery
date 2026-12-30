@@ -16,11 +16,15 @@
   flex-shrink: 0;
   flex-wrap: nowrap;
   min-width: 100%;
+  isolation: isolate;
 }
 
-/* Grey track: Mantine's ::before is a bordered box; a background bar can round. */
+/* Grey track: Mantine's ::before is a bordered box; a background bar can round.
+   It sits above the tabs, so the hover surface of a tab does not cover it. */
 .appTabsList.appTabsList::before {
+  z-index: 1;
   block-size: var(--rail-size);
+  pointer-events: none;
   background: var(--mantine-color-default-border);
   border: 0;
   border-radius: var(--rail-radius);
@@ -43,6 +47,11 @@
 
 .appTabsTab.appTabsTab[data-active]:hover {
   background-color: var(--mantine-primary-color-light);
+}
+
+/* The active tab sits above the track, because it draws its own segment there. */
+.appTabsTab.appTabsTab[data-active] {
+  z-index: 2;
 }
 
 /* Active segment on the track, rounded like the TOC indicator. */
