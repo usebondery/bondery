@@ -149,8 +149,9 @@
 
 .wf-split > .wf-brand[data-art] {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr 36px;
   justify-content: stretch;
+  padding-block: 26px;
 }
 
 .wf-split-form {

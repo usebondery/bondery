@@ -23,6 +23,7 @@
 
 .panel {
   --art-size: 168px;
+  --top-height: 36px;
 
   display: flex;
   flex: 1;
@@ -35,14 +36,16 @@
   display: flex;
   gap: var(--mantine-spacing-md);
   align-items: center;
-  min-height: 36px;
+  min-height: var(--top-height);
 }
 
+/* The logo takes room at the top. The same room below keeps the middle in the middle. */
 .panelBody {
   display: flex;
   flex: 1;
   flex-direction: column;
   justify-content: center;
+  padding-bottom: calc(var(--top-height) + var(--mantine-spacing-xl));
 }
 
 .panelBody[data-art] {
@@ -109,6 +112,7 @@
 
   .panelBody {
     justify-content: flex-end;
+    padding-bottom: 0;
   }
 
   /* The sheet overlaps the panel, so its round corners show the purple behind them. */
