@@ -1646,6 +1646,24 @@ export type MergeWithModalCatalog = {
   };
 };
 
+export type MissingPageCatalog = {
+  ChatAction: string;
+  ChatText: string;
+  ChatTitle: string;
+  GroupAction: string;
+  GroupText: string;
+  GroupTitle: string;
+  PageAction: string;
+  PageText: string;
+  PageTextWithoutMenu: string;
+  PageTitle: string;
+  PersonAction: string;
+  PersonText: string;
+  PersonTitle: string;
+  SettingsAction: string;
+  SettingsText: string;
+};
+
 export type MobileAuthCatalog = {
   CompletingLogin: string;
   LoginCancelled: string;
@@ -3166,9 +3184,6 @@ export type SingleContactPageCatalog = {
   NotesPlaceholder: string;
   NotesSaved: string;
   PersonFallbackTitle: string;
-  PersonNotFound: string;
-  PersonNotFoundDescription: string;
-  PersonNotSelected: string;
   ProfileNotFound: string;
   ProfileNotFoundDescription: string;
   TimezoneUpdateFailed: string;
@@ -3887,6 +3902,7 @@ export interface Catalog {
   "MapCommon": MapCommonCatalog;
   "MapPage": MapPageCatalog;
   "MergeWithModal": MergeWithModalCatalog;
+  "MissingPage": MissingPageCatalog;
   "MobileAuth": MobileAuthCatalog;
   "MobileColorPicker": MobileColorPickerCatalog;
   "MobileContactDetail": MobileContactDetailCatalog;

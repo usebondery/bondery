@@ -180,6 +180,11 @@ export async function getMergeWithModalTranslations(keyPrefix?: MergeWithModalPr
   return createServerNamespaceHook("MergeWithModal", keyPrefix);
 }
 
+export function getMissingPageTranslations(): Promise<import("@bondery/translations").TranslateFn<"MissingPage">>;
+export async function getMissingPageTranslations() {
+  return createServerNamespaceHook("MissingPage");
+}
+
 export function getNotFoundPageTranslations(): Promise<import("@bondery/translations").TranslateFn<"NotFoundPage">>;
 export async function getNotFoundPageTranslations() {
   return createServerNamespaceHook("NotFoundPage");

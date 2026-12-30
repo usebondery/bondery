@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Alusta uut vestlust",
+  "ChatText": "See vestlus võib olla kustutatud või kuuluda teisele kontole.",
+  "ChatTitle": "Vestlust ei leitud",
+  "GroupAction": "Mine gruppide juurde",
+  "GroupText": "See grupp võib olla kustutatud või kuuluda teisele kontole.",
+  "GroupTitle": "Gruppi ei leitud",
+  "PageAction": "Mine avalehele",
+  "PageText": "Kontrolli linki või otsi vajalik menüüst üles.",
+  "PageTextWithoutMenu": "Kontrolli linki või alusta uuesti avalehelt.",
+  "PageTitle": "Lehte ei leitud",
+  "PersonAction": "Mine inimeste juurde",
+  "PersonText": "See inimene võib olla kustutatud või ühendatud või kuuluda teisele kontole.",
+  "PersonTitle": "Inimest ei leitud",
+  "SettingsAction": "Mine seadete juurde",
+  "SettingsText": "Sellist seadete lehte pole olemas."
+}

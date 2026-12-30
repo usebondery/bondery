@@ -2041,9 +2041,6 @@ export default interface Resources {
     "NotesPlaceholder": "Write notes, use / for commands, @ to mention someone…",
     "NotesSaved": "Notes saved",
     "PersonFallbackTitle": "Person",
-    "PersonNotFound": "Person not found",
-    "PersonNotFoundDescription": "The requested contact could not be found.",
-    "PersonNotSelected": "Please select a person to view their details.",
     "ProfileNotFound": "Profile not found",
     "ProfileNotFoundDescription": "Your profile contact could not be found.",
     "TimezoneUpdateFailed": "Failed to update timezone",
@@ -3230,6 +3227,23 @@ export default interface Resources {
     "NavigateGroup": "Navigate",
     "NothingFound": "No actions found",
     "SearchPlaceholder": "Search actions or navigate…"
+  },
+  "platform/web/MissingPage": {
+    "ChatAction": "Start a new chat",
+    "ChatText": "This chat may have been deleted, or may belong to another account.",
+    "ChatTitle": "Chat not found",
+    "GroupAction": "Go to Groups",
+    "GroupText": "This group may have been deleted, or may belong to another account.",
+    "GroupTitle": "Group not found",
+    "PageAction": "Go to Home",
+    "PageText": "Check the link, or use the menu to find what you need.",
+    "PageTextWithoutMenu": "Check the link, or start again from Home.",
+    "PageTitle": "Page not found",
+    "PersonAction": "Go to People",
+    "PersonText": "This person may have been deleted or merged, or may belong to another account.",
+    "PersonTitle": "Person not found",
+    "SettingsAction": "Go to Settings",
+    "SettingsText": "This settings page does not exist."
   },
   "platform/web/PageHeader": {
     "Concepts": {

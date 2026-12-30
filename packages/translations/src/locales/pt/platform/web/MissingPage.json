@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Iniciar uma nova conversa",
+  "ChatText": "Esta conversa pode ter sido eliminada ou pertencer a outra conta.",
+  "ChatTitle": "Conversa não encontrada",
+  "GroupAction": "Ir para Grupos",
+  "GroupText": "Este grupo pode ter sido eliminado ou pertencer a outra conta.",
+  "GroupTitle": "Grupo não encontrado",
+  "PageAction": "Ir para Início",
+  "PageText": "Verifique a ligação ou utilize o menu para encontrar o que precisa.",
+  "PageTextWithoutMenu": "Verifique a ligação ou recomece a partir do Início.",
+  "PageTitle": "Página não encontrada",
+  "PersonAction": "Ir para Pessoas",
+  "PersonText": "Esta pessoa pode ter sido eliminada ou fundida, ou pertencer a outra conta.",
+  "PersonTitle": "Pessoa não encontrada",
+  "SettingsAction": "Ir para Definições",
+  "SettingsText": "Esta página de definições não existe."
+}

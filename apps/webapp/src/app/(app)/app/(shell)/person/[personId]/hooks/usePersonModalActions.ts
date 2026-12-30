@@ -33,7 +33,8 @@ export function usePersonModalActions({
       contactId: personId,
       contactName: resolvedContact ? formatContactName(resolvedContact) : personId,
       onDeleted: async () => {
-        router.push(routeAssert(WEBAPP_ROUTES.PEOPLE));
+        // Back must not return to the deleted person.
+        router.replace(routeAssert(WEBAPP_ROUTES.PEOPLE));
       },
     });
 

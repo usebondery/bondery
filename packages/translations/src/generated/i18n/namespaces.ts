@@ -35,6 +35,7 @@ export const namespacesByPlatform = {
     "MapCommon",
     "MapPage",
     "MergeWithModal",
+    "MissingPage",
     "NotFoundPage",
     "NotesEditor",
     "NotesSlashCommands",

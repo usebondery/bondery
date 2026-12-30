@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Sākt jaunu tērzēšanu",
+  "ChatText": "Iespējams, šī tērzēšana ir izdzēsta vai pieder citam kontam.",
+  "ChatTitle": "Tērzēšana nav atrasta",
+  "GroupAction": "Doties uz grupām",
+  "GroupText": "Iespējams, šī grupa ir izdzēsta vai pieder citam kontam.",
+  "GroupTitle": "Grupa nav atrasta",
+  "PageAction": "Doties uz sākumu",
+  "PageText": "Pārbaudi saiti vai atrodi vajadzīgo izvēlnē.",
+  "PageTextWithoutMenu": "Pārbaudi saiti vai sāc no jauna sadaļā „Sākums”.",
+  "PageTitle": "Lapa nav atrasta",
+  "PersonAction": "Doties uz personām",
+  "PersonText": "Iespējams, šī persona ir izdzēsta vai apvienota, vai arī pieder citam kontam.",
+  "PersonTitle": "Persona nav atrasta",
+  "SettingsAction": "Doties uz iestatījumiem",
+  "SettingsText": "Šāda iestatījumu lapa nepastāv."
+}

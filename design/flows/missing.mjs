@@ -7,6 +7,7 @@ const PAGES = [
     art: "person",
     bar: "People",
     button: "Go to People",
+    buttonIcon: "User",
     motion: "The photo falls out of the contact card.",
     text: "This person may have been deleted or merged, or may belong to another account.",
     title: "Person not found",
@@ -15,6 +16,7 @@ const PAGES = [
     art: "group",
     bar: "Groups",
     button: "Go to Groups",
+    buttonIcon: "UsersGroup",
     motion: "The person in the middle leaves, and an outline stays.",
     text: "This group may have been deleted, or may belong to another account.",
     title: "Group not found",
@@ -23,6 +25,7 @@ const PAGES = [
     art: "chat",
     bar: "Chat",
     button: "Start a new chat",
+    buttonIcon: "MessageCirclePlus",
     motion: "The third dot of “typing…” drops out of the bubble.",
     text: "This chat may have been deleted, or may belong to another account.",
     title: "Chat not found",
@@ -31,6 +34,7 @@ const PAGES = [
     art: "page",
     bar: "Bondery",
     button: "Go to Home",
+    buttonIcon: "Home",
     motion: "The two links of a chain snap apart.",
     text: "Check the link, or use the menu to find what you need.",
     title: "Page not found",
@@ -39,6 +43,7 @@ const PAGES = [
     art: "settings",
     bar: "Settings",
     button: "Go to Settings",
+    buttonIcon: "Settings",
     motion: "The gears turn, get stuck, and the small one slips off.",
     text: "This settings page does not exist.",
     title: "Page not found",
@@ -47,6 +52,7 @@ const PAGES = [
     art: "failed",
     bar: "Groups",
     button: "Retry",
+    buttonIcon: "Refresh",
     motion: "The arrow turns twice and stops.",
     text: "Bondery can’t reach the server. Check your connection and try again.",
     title: "This page didn’t load",
@@ -56,6 +62,7 @@ const EMPTY = {
   art: "interaction",
   bar: "Interactions",
   button: "Log interaction",
+  buttonIcon: "CalendarPlus",
   motion: "The page of the calendar comes off, and the day is empty.",
   text: "Write down a call, a coffee or a message, so you remember it next time.",
   title: "No interactions yet",
@@ -78,11 +85,11 @@ const SIDEBAR = [
 ];
 
 export const title = "Missing and empty pages in the app";
-export const status = "proposed";
+export const status = "built";
 
 export function render(kit) {
-  const body = ({ art, button, text, title: heading }) =>
-    `<div class="mp-page">${missingArt(art)}<h4>${heading}</h4><p>${text}</p>${kit.button({ label: button, tone: "primary" })}</div>`;
+  const body = ({ art, button, buttonIcon, text, title: heading }) =>
+    `<div class="mp-page">${missingArt(art)}<h4>${heading}</h4><p>${text}</p>${kit.button({ icon: buttonIcon, label: button, tone: "primary" })}</div>`;
   const phone = (page, { note = page.motion, theme } = {}) =>
     kit.phone(
       { height: PHONE_HEIGHT, note, theme, title: page.title },
@@ -120,7 +127,7 @@ export function render(kit) {
     ),
     kit.section(
       "Dark theme, and an empty page",
-      "The interaction drawing is for the Interactions page, which is blank today.",
+      "The interaction drawing is for the Interactions page. The empty page is not built yet.",
       kit.row(
         phone(PAGES[0], { note: "The tile keeps its colors.", theme: "dark" }),
         phone(EMPTY),
@@ -161,7 +168,7 @@ export const styles = `
 .mp-page { display: flex; flex: 1; flex-direction: column; gap: 12px; align-items: center; justify-content: center; padding: 28px 28px 80px; text-align: center; }
 .mp-page h4 { margin-block-start: 18px; font-size: 24px; }
 .mp-page p { max-inline-size: 34ch; }
-.mp-page .wf-button { min-block-size: 44px; padding-inline: 22px; margin-block-start: 8px; }
+.mp-page .wf-button { min-block-size: 44px; gap: 10px; padding-inline: 20px; margin-block-start: 8px; border-radius: 32px; }
 .mp-desktop { display: flex; min-block-size: 560px; }
 .mp-menu { display: grid; gap: 4px; align-content: start; inline-size: 230px; padding: 16px 12px; font-size: 14px; border-inline-end: 1px solid var(--wf-border); }
 .mp-menu b, .mp-menu > span { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; }

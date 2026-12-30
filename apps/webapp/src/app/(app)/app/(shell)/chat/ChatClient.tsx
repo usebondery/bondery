@@ -1,9 +1,10 @@
 // biome-ignore-all lint/nursery/useReactCompiler: chat session refs and transport read sessionId during render
 "use client";
 
-import { getUserFacingError, isApiError } from "@bondery/helpers/api";
+import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
+import { isValidUuid } from "@bondery/helpers/ids";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { ChatModelId } from "@bondery/schemas";
 import { Box } from "@mantine/core";
@@ -11,10 +12,12 @@ import { notifications } from "@mantine/notifications";
 import { IconMessageCircle, IconTrash } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { UIMessage } from "ai";
-import { notFound, usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MissingPage } from "@/components/shell/missing/MissingPage";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { useUserSession } from "@/components/shell/UserSessionProvider";
+import { isNotFoundApiError } from "@/lib/api/isNotFoundApiError";
 import { type ChatHydratedMessage, messageSentAt } from "@/lib/api/resources/chat";
 import {
   findPendingApproval,
@@ -91,9 +94,8 @@ export function ChatClient() {
   const {
     data: hydratedMessages,
     error: messagesError,
-    isError: isMessagesError,
     isSuccess: isMessagesSuccess,
-  } = useChatSessionMessagesQuery(routeSessionId, Boolean(routeSessionId));
+  } = useChatSessionMessagesQuery(routeSessionId, isValidUuid(routeSessionId));
   const { data: sessions = [] } = useChatSessionsQuery();
   const sessionDisplayTitle = routeSessionId
     ? (sessions.find((session) => session.id === routeSessionId)?.title ?? t("untitledSession"))
@@ -401,14 +403,11 @@ export function ChatClient() {
     inputRef.current?.focus();
   }, [chatResetKey, quotaExceeded, routeSessionId]);
 
-  if (
-    routeSessionId &&
-    isMessagesError &&
-    hydratedMessages === undefined &&
-    isApiError(messagesError) &&
-    messagesError.status === 404
-  ) {
-    notFound();
+  const isMissingSession = hydratedMessages === undefined && isNotFoundApiError(messagesError);
+
+  // This component is in the layout, so `notFound()` would skip the chat and replace the whole page.
+  if (routeSessionId && (isMissingSession || !isValidUuid(routeSessionId))) {
+    return <MissingPage kind="chat" />;
   }
 
   const showNewChatHero = messages.length === 0 && !routeSessionId;

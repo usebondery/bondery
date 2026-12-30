@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Avviare una nuova chat",
+  "ChatText": "Questa chat potrebbe essere stata eliminata o appartenere a un altro account.",
+  "ChatTitle": "Chat non trovata",
+  "GroupAction": "Vedere i gruppi",
+  "GroupText": "Questo gruppo potrebbe essere stato eliminato o appartenere a un altro account.",
+  "GroupTitle": "Gruppo non trovato",
+  "PageAction": "Andare a Start",
+  "PageText": "Controlla il link o usa il menu per trovare quello che ti serve.",
+  "PageTextWithoutMenu": "Controlla il link o ricomincia da Start.",
+  "PageTitle": "Pagina non trovata",
+  "PersonAction": "Vedere le persone",
+  "PersonText": "Questa persona potrebbe essere stata eliminata o unita, oppure appartenere a un altro account.",
+  "PersonTitle": "Persona non trovata",
+  "SettingsAction": "Andare alle impostazioni",
+  "SettingsText": "Questa pagina delle impostazioni non esiste."
+}

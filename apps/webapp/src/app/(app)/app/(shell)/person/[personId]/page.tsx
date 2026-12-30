@@ -1,11 +1,12 @@
 import { formatContactName } from "@bondery/helpers/contact";
+import { isValidUuid } from "@bondery/helpers/ids";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getContactDetailServer } from "@/lib/api/domains/server/contacts";
 import { getSingleContactPageTranslations } from "@/lib/i18n/generated/hooks.server";
 import { entityPageTitle } from "@/lib/metadata/pageTitles";
 import { PersonLoader } from "./PersonLoader";
-import { PersonMissingState } from "./PersonMissingState";
 
 const getContactForPage = cache((id: string) => getContactDetailServer(id, "large"));
 
@@ -33,10 +34,9 @@ export default async function PersonPage({
 }) {
   const { personId } = await params;
   const { tab } = await searchParams;
-  const t = await getSingleContactPageTranslations();
 
-  if (!personId) {
-    return <PersonMissingState description={t("PersonNotSelected")} />;
+  if (!isValidUuid(personId)) {
+    notFound();
   }
 
   return (

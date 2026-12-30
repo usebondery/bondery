@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Rozpocząć nowy czat",
+  "ChatText": "Ten czat mógł zostać usunięty lub może należeć do innego konta.",
+  "ChatTitle": "Nie znaleziono czatu",
+  "GroupAction": "Przejść do Grup",
+  "GroupText": "Ta grupa mogła zostać usunięta lub może należeć do innego konta.",
+  "GroupTitle": "Nie znaleziono grupy",
+  "PageAction": "Przejść na Start",
+  "PageText": "Sprawdź link lub znajdź w menu to, czego potrzebujesz.",
+  "PageTextWithoutMenu": "Sprawdź link lub zacznij od nowa na stronie Start.",
+  "PageTitle": "Nie znaleziono strony",
+  "PersonAction": "Przejść do Osób",
+  "PersonText": "Ta osoba mogła zostać usunięta lub scalona albo może należeć do innego konta.",
+  "PersonTitle": "Nie znaleziono osoby",
+  "SettingsAction": "Przejść do Ustawień",
+  "SettingsText": "Ta strona ustawień nie istnieje."
+}

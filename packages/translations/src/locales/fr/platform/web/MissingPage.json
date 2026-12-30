@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Démarrer une nouvelle discussion",
+  "ChatText": "Cette discussion a peut-être été supprimée, ou appartient peut-être à un autre compte.",
+  "ChatTitle": "Discussion introuvable",
+  "GroupAction": "Voir les groupes",
+  "GroupText": "Ce groupe a peut-être été supprimé, ou appartient peut-être à un autre compte.",
+  "GroupTitle": "Groupe introuvable",
+  "PageAction": "Aller à l’accueil",
+  "PageText": "Vérifiez le lien ou utilisez le menu pour trouver ce qu’il vous faut.",
+  "PageTextWithoutMenu": "Vérifiez le lien ou repartez de l’accueil.",
+  "PageTitle": "Page introuvable",
+  "PersonAction": "Voir les personnes",
+  "PersonText": "Cette personne a peut-être été supprimée ou fusionnée, ou appartient peut-être à un autre compte.",
+  "PersonTitle": "Personne introuvable",
+  "SettingsAction": "Aller aux paramètres",
+  "SettingsText": "Cette page de paramètres n’existe pas."
+}

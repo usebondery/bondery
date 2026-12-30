@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Začať novú konverzáciu",
+  "ChatText": "Táto konverzácia mohla byť odstránená alebo môže patriť k inému účtu.",
+  "ChatTitle": "Konverzácia sa nenašla",
+  "GroupAction": "Prejsť na skupiny",
+  "GroupText": "Táto skupina mohla byť odstránená alebo môže patriť k inému účtu.",
+  "GroupTitle": "Skupina sa nenašla",
+  "PageAction": "Prejsť domov",
+  "PageText": "Skontrolujte odkaz alebo si v ponuke nájdite, čo potrebujete.",
+  "PageTextWithoutMenu": "Skontrolujte odkaz alebo začnite znova na domovskej stránke.",
+  "PageTitle": "Stránka sa nenašla",
+  "PersonAction": "Prejsť na ľudí",
+  "PersonText": "Táto osoba mohla byť odstránená alebo zlúčená, prípadne môže patriť k inému účtu.",
+  "PersonTitle": "Osoba sa nenašla",
+  "SettingsAction": "Prejsť do nastavení",
+  "SettingsText": "Táto stránka nastavení neexistuje."
+}

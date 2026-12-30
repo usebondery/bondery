@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Pradėti naują pokalbį",
+  "ChatText": "Šis pokalbis galėjo būti ištrintas arba gali priklausyti kitai paskyrai.",
+  "ChatTitle": "Pokalbis nerastas",
+  "GroupAction": "Eiti į grupes",
+  "GroupText": "Ši grupė galėjo būti ištrinta arba gali priklausyti kitai paskyrai.",
+  "GroupTitle": "Grupė nerasta",
+  "PageAction": "Eiti į pradžią",
+  "PageText": "Patikrink nuorodą arba susirask, ko reikia, per meniu.",
+  "PageTextWithoutMenu": "Patikrink nuorodą arba pradėk iš naujo nuo pradžios.",
+  "PageTitle": "Puslapis nerastas",
+  "PersonAction": "Eiti į skiltį „Žmonės“",
+  "PersonText": "Šis asmuo galėjo būti ištrintas ar sujungtas arba gali priklausyti kitai paskyrai.",
+  "PersonTitle": "Asmuo nerastas",
+  "SettingsAction": "Eiti į nustatymus",
+  "SettingsText": "Tokio nustatymų puslapio nėra."
+}

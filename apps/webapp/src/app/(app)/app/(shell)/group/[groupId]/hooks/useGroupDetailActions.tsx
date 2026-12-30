@@ -214,7 +214,8 @@ export function useGroupDetailActions({
 
           notifications.hide(loadingNotification);
 
-          router.push(routeAssert(WEBAPP_ROUTES.GROUPS));
+          // Back must not return to the deleted group.
+          router.replace(routeAssert(WEBAPP_ROUTES.GROUPS));
         } catch {
           notifications.update(
             errorNotificationTemplate({

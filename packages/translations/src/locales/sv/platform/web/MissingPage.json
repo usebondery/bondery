@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Starta en ny chatt",
+  "ChatText": "Den här chatten kan ha tagits bort eller tillhöra ett annat konto.",
+  "ChatTitle": "Chatten hittades inte",
+  "GroupAction": "Gå till grupper",
+  "GroupText": "Den här gruppen kan ha tagits bort eller tillhöra ett annat konto.",
+  "GroupTitle": "Gruppen hittades inte",
+  "PageAction": "Gå till Hem",
+  "PageText": "Kontrollera länken eller använd menyn för att hitta det du behöver.",
+  "PageTextWithoutMenu": "Kontrollera länken eller börja om från Hem.",
+  "PageTitle": "Sidan hittades inte",
+  "PersonAction": "Gå till personer",
+  "PersonText": "Den här personen kan ha tagits bort eller slagits ihop, eller tillhöra ett annat konto.",
+  "PersonTitle": "Personen hittades inte",
+  "SettingsAction": "Gå till inställningar",
+  "SettingsText": "Den här inställningssidan finns inte."
+}

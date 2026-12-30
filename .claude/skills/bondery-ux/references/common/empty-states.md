@@ -42,6 +42,20 @@ Opportunity framing, not apology. See [ux-writing.md](./ux-writing.md).
 
 ---
 
+## Missing pages (webapp)
+
+An address that leads to nothing keeps its URL and the app menu. Do not redirect to a list with a toast: the person came from a bookmark, an email or an assistant, and the reason would disappear with the toast.
+
+- Use `MissingPage` (`components/shell/missing/`) with a `kind`: `person`, `group`, `chat`, `settings` or `page`. A server page calls `notFound()` and the nearest `not-found.tsx` renders it.
+- One drawing for each kind, in the style of the login drawings. The motion plays once. Dots mark what is gone.
+- One pill button with an icon. It leads to the list or the start of that area.
+- The same words for a deleted item and for an item of another account. Never tell which one it is.
+- An ID that is not a UUID is "not found", so check it before the request.
+- A failed server or network is not "not found". Throw the error, and `QueryLoadError` offers Retry.
+- After a person deletes an item, go to the list with `router.replace`, so Back does not open the deleted item.
+
+---
+
 ## What to avoid
 
 - Empty primary page with no CTA ("No data").

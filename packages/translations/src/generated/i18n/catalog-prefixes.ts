@@ -82,6 +82,8 @@ export type MapPagePrefix = "VisibleColumns";
 
 export type MergeWithModalPrefix = "Fields" | "Steps";
 
+export type MissingPagePrefix = never;
+
 export type MobileAuthPrefix = never;
 
 export type MobileColorPickerPrefix = never;
@@ -204,6 +206,7 @@ export interface NamespacePrefixes {
   "MapCommon": MapCommonPrefix;
   "MapPage": MapPagePrefix;
   "MergeWithModal": MergeWithModalPrefix;
+  "MissingPage": MissingPagePrefix;
   "MobileAuth": MobileAuthPrefix;
   "MobileColorPicker": MobileColorPickerPrefix;
   "MobileContactDetail": MobileContactDetailPrefix;

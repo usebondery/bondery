@@ -164,6 +164,10 @@
       "path": "features/modals/MergeWithModal.json",
       "platforms": ["web"]
     },
+    "MissingPage": {
+      "path": "platform/web/MissingPage.json",
+      "platforms": ["web"]
+    },
     "MobileAuth": {
       "path": "platform/mobile/Auth.json",
       "platforms": ["mobile"]
@@ -385,6 +389,7 @@
       "glossary",
       "AppNavigation",
       "CommandPalette",
+      "MissingPage",
       "PageHeader",
       "ChatPage"
     ],

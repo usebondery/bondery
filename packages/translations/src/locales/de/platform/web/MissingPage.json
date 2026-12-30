@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Neuen Chat starten",
+  "ChatText": "Dieser Chat wurde vielleicht gelöscht oder gehört möglicherweise zu einem anderen Konto.",
+  "ChatTitle": "Chat nicht gefunden",
+  "GroupAction": "Zu Gruppen",
+  "GroupText": "Diese Gruppe wurde vielleicht gelöscht oder gehört möglicherweise zu einem anderen Konto.",
+  "GroupTitle": "Gruppe nicht gefunden",
+  "PageAction": "Zum Start",
+  "PageText": "Prüfe den Link oder finde über das Menü, was du suchst.",
+  "PageTextWithoutMenu": "Prüfe den Link oder beginne noch einmal beim Start.",
+  "PageTitle": "Seite nicht gefunden",
+  "PersonAction": "Zu Personen",
+  "PersonText": "Diese Person wurde vielleicht gelöscht oder zusammengeführt oder gehört möglicherweise zu einem anderen Konto.",
+  "PersonTitle": "Person nicht gefunden",
+  "SettingsAction": "Zu den Einstellungen",
+  "SettingsText": "Diese Einstellungsseite gibt es nicht."
+}

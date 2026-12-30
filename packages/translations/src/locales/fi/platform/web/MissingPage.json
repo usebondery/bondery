@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Aloita uusi chat",
+  "ChatText": "Tämä chat on voitu poistaa, tai se voi kuulua toiselle tilille.",
+  "ChatTitle": "Chatia ei löytynyt",
+  "GroupAction": "Siirry ryhmiin",
+  "GroupText": "Tämä ryhmä on voitu poistaa, tai se voi kuulua toiselle tilille.",
+  "GroupTitle": "Ryhmää ei löytynyt",
+  "PageAction": "Siirry etusivulle",
+  "PageText": "Tarkista linkki tai etsi tarvitsemasi valikosta.",
+  "PageTextWithoutMenu": "Tarkista linkki tai aloita uudelleen etusivulta.",
+  "PageTitle": "Sivua ei löytynyt",
+  "PersonAction": "Siirry henkilöihin",
+  "PersonText": "Tämä henkilö on voitu poistaa tai yhdistää, tai se voi kuulua toiselle tilille.",
+  "PersonTitle": "Henkilöä ei löytynyt",
+  "SettingsAction": "Siirry asetuksiin",
+  "SettingsText": "Tätä asetussivua ei ole olemassa."
+}

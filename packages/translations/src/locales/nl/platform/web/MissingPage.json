@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Een nieuw gesprek starten",
+  "ChatText": "Dit gesprek is mogelijk verwijderd of hoort misschien bij een ander account.",
+  "ChatTitle": "Gesprek niet gevonden",
+  "GroupAction": "Naar groepen",
+  "GroupText": "Deze groep is mogelijk verwijderd of hoort misschien bij een ander account.",
+  "GroupTitle": "Groep niet gevonden",
+  "PageAction": "Naar Home",
+  "PageText": "Controleer de link of zoek via het menu wat je nodig hebt.",
+  "PageTextWithoutMenu": "Controleer de link of begin opnieuw vanaf Home.",
+  "PageTitle": "Pagina niet gevonden",
+  "PersonAction": "Naar personen",
+  "PersonText": "Deze persoon is mogelijk verwijderd of samengevoegd, of hoort misschien bij een ander account.",
+  "PersonTitle": "Persoon niet gevonden",
+  "SettingsAction": "Naar instellingen",
+  "SettingsText": "Deze instellingenpagina bestaat niet."
+}

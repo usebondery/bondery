@@ -1107,1008 +1107,1035 @@ import r1103 from "../locales/sr/features/modals/MergeWithModal.json" with { typ
 import r1104 from "../locales/sv/features/modals/MergeWithModal.json" with { type: "json" };
 import r1105 from "../locales/tr/features/modals/MergeWithModal.json" with { type: "json" };
 import r1106 from "../locales/uk/features/modals/MergeWithModal.json" with { type: "json" };
-import r1107 from "../locales/en/platform/mobile/Auth.json" with { type: "json" };
-import r1108 from "../locales/bg/platform/mobile/Auth.json" with { type: "json" };
-import r1109 from "../locales/cs/platform/mobile/Auth.json" with { type: "json" };
-import r1110 from "../locales/da/platform/mobile/Auth.json" with { type: "json" };
-import r1111 from "../locales/de/platform/mobile/Auth.json" with { type: "json" };
-import r1112 from "../locales/el/platform/mobile/Auth.json" with { type: "json" };
-import r1113 from "../locales/es/platform/mobile/Auth.json" with { type: "json" };
-import r1114 from "../locales/et/platform/mobile/Auth.json" with { type: "json" };
-import r1115 from "../locales/fi/platform/mobile/Auth.json" with { type: "json" };
-import r1116 from "../locales/fr/platform/mobile/Auth.json" with { type: "json" };
-import r1117 from "../locales/hr/platform/mobile/Auth.json" with { type: "json" };
-import r1118 from "../locales/hu/platform/mobile/Auth.json" with { type: "json" };
-import r1119 from "../locales/it/platform/mobile/Auth.json" with { type: "json" };
-import r1120 from "../locales/lt/platform/mobile/Auth.json" with { type: "json" };
-import r1121 from "../locales/lv/platform/mobile/Auth.json" with { type: "json" };
-import r1122 from "../locales/nb/platform/mobile/Auth.json" with { type: "json" };
-import r1123 from "../locales/nl/platform/mobile/Auth.json" with { type: "json" };
-import r1124 from "../locales/pl/platform/mobile/Auth.json" with { type: "json" };
-import r1125 from "../locales/pt/platform/mobile/Auth.json" with { type: "json" };
-import r1126 from "../locales/ro/platform/mobile/Auth.json" with { type: "json" };
-import r1127 from "../locales/ru/platform/mobile/Auth.json" with { type: "json" };
-import r1128 from "../locales/sk/platform/mobile/Auth.json" with { type: "json" };
-import r1129 from "../locales/sl/platform/mobile/Auth.json" with { type: "json" };
-import r1130 from "../locales/sr/platform/mobile/Auth.json" with { type: "json" };
-import r1131 from "../locales/sv/platform/mobile/Auth.json" with { type: "json" };
-import r1132 from "../locales/tr/platform/mobile/Auth.json" with { type: "json" };
-import r1133 from "../locales/uk/platform/mobile/Auth.json" with { type: "json" };
-import r1134 from "../locales/en/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1135 from "../locales/bg/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1136 from "../locales/cs/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1137 from "../locales/da/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1138 from "../locales/de/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1139 from "../locales/el/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1140 from "../locales/es/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1141 from "../locales/et/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1142 from "../locales/fi/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1143 from "../locales/fr/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1144 from "../locales/hr/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1145 from "../locales/hu/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1146 from "../locales/it/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1147 from "../locales/lt/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1148 from "../locales/lv/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1149 from "../locales/nb/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1150 from "../locales/nl/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1151 from "../locales/pl/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1152 from "../locales/pt/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1153 from "../locales/ro/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1154 from "../locales/ru/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1155 from "../locales/sk/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1156 from "../locales/sl/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1157 from "../locales/sr/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1158 from "../locales/sv/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1159 from "../locales/tr/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1160 from "../locales/uk/platform/mobile/ColorPicker.json" with { type: "json" };
-import r1161 from "../locales/en/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1162 from "../locales/bg/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1163 from "../locales/cs/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1164 from "../locales/da/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1165 from "../locales/de/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1166 from "../locales/el/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1167 from "../locales/es/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1168 from "../locales/et/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1169 from "../locales/fi/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1170 from "../locales/fr/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1171 from "../locales/hr/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1172 from "../locales/hu/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1173 from "../locales/it/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1174 from "../locales/lt/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1175 from "../locales/lv/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1176 from "../locales/nb/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1177 from "../locales/nl/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1178 from "../locales/pl/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1179 from "../locales/pt/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1180 from "../locales/ro/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1181 from "../locales/ru/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1182 from "../locales/sk/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1183 from "../locales/sl/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1184 from "../locales/sr/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1185 from "../locales/sv/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1186 from "../locales/tr/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1187 from "../locales/uk/platform/mobile/ContactDetail.json" with { type: "json" };
-import r1188 from "../locales/en/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1189 from "../locales/bg/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1190 from "../locales/cs/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1191 from "../locales/da/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1192 from "../locales/de/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1193 from "../locales/el/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1194 from "../locales/es/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1195 from "../locales/et/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1196 from "../locales/fi/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1197 from "../locales/fr/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1198 from "../locales/hr/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1199 from "../locales/hu/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1200 from "../locales/it/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1201 from "../locales/lt/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1202 from "../locales/lv/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1203 from "../locales/nb/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1204 from "../locales/nl/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1205 from "../locales/pl/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1206 from "../locales/pt/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1207 from "../locales/ro/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1208 from "../locales/ru/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1209 from "../locales/sk/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1210 from "../locales/sl/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1211 from "../locales/sr/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1212 from "../locales/sv/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1213 from "../locales/tr/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1214 from "../locales/uk/platform/mobile/ContactIdentity.json" with { type: "json" };
-import r1215 from "../locales/en/platform/mobile/Contacts.json" with { type: "json" };
-import r1216 from "../locales/bg/platform/mobile/Contacts.json" with { type: "json" };
-import r1217 from "../locales/cs/platform/mobile/Contacts.json" with { type: "json" };
-import r1218 from "../locales/da/platform/mobile/Contacts.json" with { type: "json" };
-import r1219 from "../locales/de/platform/mobile/Contacts.json" with { type: "json" };
-import r1220 from "../locales/el/platform/mobile/Contacts.json" with { type: "json" };
-import r1221 from "../locales/es/platform/mobile/Contacts.json" with { type: "json" };
-import r1222 from "../locales/et/platform/mobile/Contacts.json" with { type: "json" };
-import r1223 from "../locales/fi/platform/mobile/Contacts.json" with { type: "json" };
-import r1224 from "../locales/fr/platform/mobile/Contacts.json" with { type: "json" };
-import r1225 from "../locales/hr/platform/mobile/Contacts.json" with { type: "json" };
-import r1226 from "../locales/hu/platform/mobile/Contacts.json" with { type: "json" };
-import r1227 from "../locales/it/platform/mobile/Contacts.json" with { type: "json" };
-import r1228 from "../locales/lt/platform/mobile/Contacts.json" with { type: "json" };
-import r1229 from "../locales/lv/platform/mobile/Contacts.json" with { type: "json" };
-import r1230 from "../locales/nb/platform/mobile/Contacts.json" with { type: "json" };
-import r1231 from "../locales/nl/platform/mobile/Contacts.json" with { type: "json" };
-import r1232 from "../locales/pl/platform/mobile/Contacts.json" with { type: "json" };
-import r1233 from "../locales/pt/platform/mobile/Contacts.json" with { type: "json" };
-import r1234 from "../locales/ro/platform/mobile/Contacts.json" with { type: "json" };
-import r1235 from "../locales/ru/platform/mobile/Contacts.json" with { type: "json" };
-import r1236 from "../locales/sk/platform/mobile/Contacts.json" with { type: "json" };
-import r1237 from "../locales/sl/platform/mobile/Contacts.json" with { type: "json" };
-import r1238 from "../locales/sr/platform/mobile/Contacts.json" with { type: "json" };
-import r1239 from "../locales/sv/platform/mobile/Contacts.json" with { type: "json" };
-import r1240 from "../locales/tr/platform/mobile/Contacts.json" with { type: "json" };
-import r1241 from "../locales/uk/platform/mobile/Contacts.json" with { type: "json" };
-import r1242 from "../locales/en/platform/mobile/CreateContact.json" with { type: "json" };
-import r1243 from "../locales/bg/platform/mobile/CreateContact.json" with { type: "json" };
-import r1244 from "../locales/cs/platform/mobile/CreateContact.json" with { type: "json" };
-import r1245 from "../locales/da/platform/mobile/CreateContact.json" with { type: "json" };
-import r1246 from "../locales/de/platform/mobile/CreateContact.json" with { type: "json" };
-import r1247 from "../locales/el/platform/mobile/CreateContact.json" with { type: "json" };
-import r1248 from "../locales/es/platform/mobile/CreateContact.json" with { type: "json" };
-import r1249 from "../locales/et/platform/mobile/CreateContact.json" with { type: "json" };
-import r1250 from "../locales/fi/platform/mobile/CreateContact.json" with { type: "json" };
-import r1251 from "../locales/fr/platform/mobile/CreateContact.json" with { type: "json" };
-import r1252 from "../locales/hr/platform/mobile/CreateContact.json" with { type: "json" };
-import r1253 from "../locales/hu/platform/mobile/CreateContact.json" with { type: "json" };
-import r1254 from "../locales/it/platform/mobile/CreateContact.json" with { type: "json" };
-import r1255 from "../locales/lt/platform/mobile/CreateContact.json" with { type: "json" };
-import r1256 from "../locales/lv/platform/mobile/CreateContact.json" with { type: "json" };
-import r1257 from "../locales/nb/platform/mobile/CreateContact.json" with { type: "json" };
-import r1258 from "../locales/nl/platform/mobile/CreateContact.json" with { type: "json" };
-import r1259 from "../locales/pl/platform/mobile/CreateContact.json" with { type: "json" };
-import r1260 from "../locales/pt/platform/mobile/CreateContact.json" with { type: "json" };
-import r1261 from "../locales/ro/platform/mobile/CreateContact.json" with { type: "json" };
-import r1262 from "../locales/ru/platform/mobile/CreateContact.json" with { type: "json" };
-import r1263 from "../locales/sk/platform/mobile/CreateContact.json" with { type: "json" };
-import r1264 from "../locales/sl/platform/mobile/CreateContact.json" with { type: "json" };
-import r1265 from "../locales/sr/platform/mobile/CreateContact.json" with { type: "json" };
-import r1266 from "../locales/sv/platform/mobile/CreateContact.json" with { type: "json" };
-import r1267 from "../locales/tr/platform/mobile/CreateContact.json" with { type: "json" };
-import r1268 from "../locales/uk/platform/mobile/CreateContact.json" with { type: "json" };
-import r1269 from "../locales/en/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1270 from "../locales/bg/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1271 from "../locales/cs/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1272 from "../locales/da/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1273 from "../locales/de/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1274 from "../locales/el/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1275 from "../locales/es/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1276 from "../locales/et/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1277 from "../locales/fi/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1278 from "../locales/fr/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1279 from "../locales/hr/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1280 from "../locales/hu/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1281 from "../locales/it/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1282 from "../locales/lt/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1283 from "../locales/lv/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1284 from "../locales/nb/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1285 from "../locales/nl/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1286 from "../locales/pl/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1287 from "../locales/pt/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1288 from "../locales/ro/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1289 from "../locales/ru/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1290 from "../locales/sk/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1291 from "../locales/sl/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1292 from "../locales/sr/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1293 from "../locales/sv/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1294 from "../locales/tr/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1295 from "../locales/uk/platform/mobile/EmojiPicker.json" with { type: "json" };
-import r1296 from "../locales/en/platform/mobile/Groups.json" with { type: "json" };
-import r1297 from "../locales/bg/platform/mobile/Groups.json" with { type: "json" };
-import r1298 from "../locales/cs/platform/mobile/Groups.json" with { type: "json" };
-import r1299 from "../locales/da/platform/mobile/Groups.json" with { type: "json" };
-import r1300 from "../locales/de/platform/mobile/Groups.json" with { type: "json" };
-import r1301 from "../locales/el/platform/mobile/Groups.json" with { type: "json" };
-import r1302 from "../locales/es/platform/mobile/Groups.json" with { type: "json" };
-import r1303 from "../locales/et/platform/mobile/Groups.json" with { type: "json" };
-import r1304 from "../locales/fi/platform/mobile/Groups.json" with { type: "json" };
-import r1305 from "../locales/fr/platform/mobile/Groups.json" with { type: "json" };
-import r1306 from "../locales/hr/platform/mobile/Groups.json" with { type: "json" };
-import r1307 from "../locales/hu/platform/mobile/Groups.json" with { type: "json" };
-import r1308 from "../locales/it/platform/mobile/Groups.json" with { type: "json" };
-import r1309 from "../locales/lt/platform/mobile/Groups.json" with { type: "json" };
-import r1310 from "../locales/lv/platform/mobile/Groups.json" with { type: "json" };
-import r1311 from "../locales/nb/platform/mobile/Groups.json" with { type: "json" };
-import r1312 from "../locales/nl/platform/mobile/Groups.json" with { type: "json" };
-import r1313 from "../locales/pl/platform/mobile/Groups.json" with { type: "json" };
-import r1314 from "../locales/pt/platform/mobile/Groups.json" with { type: "json" };
-import r1315 from "../locales/ro/platform/mobile/Groups.json" with { type: "json" };
-import r1316 from "../locales/ru/platform/mobile/Groups.json" with { type: "json" };
-import r1317 from "../locales/sk/platform/mobile/Groups.json" with { type: "json" };
-import r1318 from "../locales/sl/platform/mobile/Groups.json" with { type: "json" };
-import r1319 from "../locales/sr/platform/mobile/Groups.json" with { type: "json" };
-import r1320 from "../locales/sv/platform/mobile/Groups.json" with { type: "json" };
-import r1321 from "../locales/tr/platform/mobile/Groups.json" with { type: "json" };
-import r1322 from "../locales/uk/platform/mobile/Groups.json" with { type: "json" };
-import r1323 from "../locales/en/platform/mobile/Navigation.json" with { type: "json" };
-import r1324 from "../locales/bg/platform/mobile/Navigation.json" with { type: "json" };
-import r1325 from "../locales/cs/platform/mobile/Navigation.json" with { type: "json" };
-import r1326 from "../locales/da/platform/mobile/Navigation.json" with { type: "json" };
-import r1327 from "../locales/de/platform/mobile/Navigation.json" with { type: "json" };
-import r1328 from "../locales/el/platform/mobile/Navigation.json" with { type: "json" };
-import r1329 from "../locales/es/platform/mobile/Navigation.json" with { type: "json" };
-import r1330 from "../locales/et/platform/mobile/Navigation.json" with { type: "json" };
-import r1331 from "../locales/fi/platform/mobile/Navigation.json" with { type: "json" };
-import r1332 from "../locales/fr/platform/mobile/Navigation.json" with { type: "json" };
-import r1333 from "../locales/hr/platform/mobile/Navigation.json" with { type: "json" };
-import r1334 from "../locales/hu/platform/mobile/Navigation.json" with { type: "json" };
-import r1335 from "../locales/it/platform/mobile/Navigation.json" with { type: "json" };
-import r1336 from "../locales/lt/platform/mobile/Navigation.json" with { type: "json" };
-import r1337 from "../locales/lv/platform/mobile/Navigation.json" with { type: "json" };
-import r1338 from "../locales/nb/platform/mobile/Navigation.json" with { type: "json" };
-import r1339 from "../locales/nl/platform/mobile/Navigation.json" with { type: "json" };
-import r1340 from "../locales/pl/platform/mobile/Navigation.json" with { type: "json" };
-import r1341 from "../locales/pt/platform/mobile/Navigation.json" with { type: "json" };
-import r1342 from "../locales/ro/platform/mobile/Navigation.json" with { type: "json" };
-import r1343 from "../locales/ru/platform/mobile/Navigation.json" with { type: "json" };
-import r1344 from "../locales/sk/platform/mobile/Navigation.json" with { type: "json" };
-import r1345 from "../locales/sl/platform/mobile/Navigation.json" with { type: "json" };
-import r1346 from "../locales/sr/platform/mobile/Navigation.json" with { type: "json" };
-import r1347 from "../locales/sv/platform/mobile/Navigation.json" with { type: "json" };
-import r1348 from "../locales/tr/platform/mobile/Navigation.json" with { type: "json" };
-import r1349 from "../locales/uk/platform/mobile/Navigation.json" with { type: "json" };
-import r1350 from "../locales/en/platform/mobile/Settings.json" with { type: "json" };
-import r1351 from "../locales/bg/platform/mobile/Settings.json" with { type: "json" };
-import r1352 from "../locales/cs/platform/mobile/Settings.json" with { type: "json" };
-import r1353 from "../locales/da/platform/mobile/Settings.json" with { type: "json" };
-import r1354 from "../locales/de/platform/mobile/Settings.json" with { type: "json" };
-import r1355 from "../locales/el/platform/mobile/Settings.json" with { type: "json" };
-import r1356 from "../locales/es/platform/mobile/Settings.json" with { type: "json" };
-import r1357 from "../locales/et/platform/mobile/Settings.json" with { type: "json" };
-import r1358 from "../locales/fi/platform/mobile/Settings.json" with { type: "json" };
-import r1359 from "../locales/fr/platform/mobile/Settings.json" with { type: "json" };
-import r1360 from "../locales/hr/platform/mobile/Settings.json" with { type: "json" };
-import r1361 from "../locales/hu/platform/mobile/Settings.json" with { type: "json" };
-import r1362 from "../locales/it/platform/mobile/Settings.json" with { type: "json" };
-import r1363 from "../locales/lt/platform/mobile/Settings.json" with { type: "json" };
-import r1364 from "../locales/lv/platform/mobile/Settings.json" with { type: "json" };
-import r1365 from "../locales/nb/platform/mobile/Settings.json" with { type: "json" };
-import r1366 from "../locales/nl/platform/mobile/Settings.json" with { type: "json" };
-import r1367 from "../locales/pl/platform/mobile/Settings.json" with { type: "json" };
-import r1368 from "../locales/pt/platform/mobile/Settings.json" with { type: "json" };
-import r1369 from "../locales/ro/platform/mobile/Settings.json" with { type: "json" };
-import r1370 from "../locales/ru/platform/mobile/Settings.json" with { type: "json" };
-import r1371 from "../locales/sk/platform/mobile/Settings.json" with { type: "json" };
-import r1372 from "../locales/sl/platform/mobile/Settings.json" with { type: "json" };
-import r1373 from "../locales/sr/platform/mobile/Settings.json" with { type: "json" };
-import r1374 from "../locales/sv/platform/mobile/Settings.json" with { type: "json" };
-import r1375 from "../locales/tr/platform/mobile/Settings.json" with { type: "json" };
-import r1376 from "../locales/uk/platform/mobile/Settings.json" with { type: "json" };
-import r1377 from "../locales/en/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1378 from "../locales/bg/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1379 from "../locales/cs/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1380 from "../locales/da/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1381 from "../locales/de/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1382 from "../locales/el/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1383 from "../locales/es/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1384 from "../locales/et/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1385 from "../locales/fi/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1386 from "../locales/fr/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1387 from "../locales/hr/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1388 from "../locales/hu/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1389 from "../locales/it/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1390 from "../locales/lt/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1391 from "../locales/lv/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1392 from "../locales/nb/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1393 from "../locales/nl/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1394 from "../locales/pl/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1395 from "../locales/pt/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1396 from "../locales/ro/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1397 from "../locales/ru/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1398 from "../locales/sk/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1399 from "../locales/sl/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1400 from "../locales/sr/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1401 from "../locales/sv/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1402 from "../locales/tr/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1403 from "../locales/uk/platform/mobile/ShareContactEmail.json" with { type: "json" };
-import r1404 from "../locales/en/platform/mobile/Tags.json" with { type: "json" };
-import r1405 from "../locales/bg/platform/mobile/Tags.json" with { type: "json" };
-import r1406 from "../locales/cs/platform/mobile/Tags.json" with { type: "json" };
-import r1407 from "../locales/da/platform/mobile/Tags.json" with { type: "json" };
-import r1408 from "../locales/de/platform/mobile/Tags.json" with { type: "json" };
-import r1409 from "../locales/el/platform/mobile/Tags.json" with { type: "json" };
-import r1410 from "../locales/es/platform/mobile/Tags.json" with { type: "json" };
-import r1411 from "../locales/et/platform/mobile/Tags.json" with { type: "json" };
-import r1412 from "../locales/fi/platform/mobile/Tags.json" with { type: "json" };
-import r1413 from "../locales/fr/platform/mobile/Tags.json" with { type: "json" };
-import r1414 from "../locales/hr/platform/mobile/Tags.json" with { type: "json" };
-import r1415 from "../locales/hu/platform/mobile/Tags.json" with { type: "json" };
-import r1416 from "../locales/it/platform/mobile/Tags.json" with { type: "json" };
-import r1417 from "../locales/lt/platform/mobile/Tags.json" with { type: "json" };
-import r1418 from "../locales/lv/platform/mobile/Tags.json" with { type: "json" };
-import r1419 from "../locales/nb/platform/mobile/Tags.json" with { type: "json" };
-import r1420 from "../locales/nl/platform/mobile/Tags.json" with { type: "json" };
-import r1421 from "../locales/pl/platform/mobile/Tags.json" with { type: "json" };
-import r1422 from "../locales/pt/platform/mobile/Tags.json" with { type: "json" };
-import r1423 from "../locales/ro/platform/mobile/Tags.json" with { type: "json" };
-import r1424 from "../locales/ru/platform/mobile/Tags.json" with { type: "json" };
-import r1425 from "../locales/sk/platform/mobile/Tags.json" with { type: "json" };
-import r1426 from "../locales/sl/platform/mobile/Tags.json" with { type: "json" };
-import r1427 from "../locales/sr/platform/mobile/Tags.json" with { type: "json" };
-import r1428 from "../locales/sv/platform/mobile/Tags.json" with { type: "json" };
-import r1429 from "../locales/tr/platform/mobile/Tags.json" with { type: "json" };
-import r1430 from "../locales/uk/platform/mobile/Tags.json" with { type: "json" };
-import r1431 from "../locales/en/features/sections/NotesEditor.json" with { type: "json" };
-import r1432 from "../locales/bg/features/sections/NotesEditor.json" with { type: "json" };
-import r1433 from "../locales/cs/features/sections/NotesEditor.json" with { type: "json" };
-import r1434 from "../locales/da/features/sections/NotesEditor.json" with { type: "json" };
-import r1435 from "../locales/de/features/sections/NotesEditor.json" with { type: "json" };
-import r1436 from "../locales/el/features/sections/NotesEditor.json" with { type: "json" };
-import r1437 from "../locales/es/features/sections/NotesEditor.json" with { type: "json" };
-import r1438 from "../locales/et/features/sections/NotesEditor.json" with { type: "json" };
-import r1439 from "../locales/fi/features/sections/NotesEditor.json" with { type: "json" };
-import r1440 from "../locales/fr/features/sections/NotesEditor.json" with { type: "json" };
-import r1441 from "../locales/hr/features/sections/NotesEditor.json" with { type: "json" };
-import r1442 from "../locales/hu/features/sections/NotesEditor.json" with { type: "json" };
-import r1443 from "../locales/it/features/sections/NotesEditor.json" with { type: "json" };
-import r1444 from "../locales/lt/features/sections/NotesEditor.json" with { type: "json" };
-import r1445 from "../locales/lv/features/sections/NotesEditor.json" with { type: "json" };
-import r1446 from "../locales/nb/features/sections/NotesEditor.json" with { type: "json" };
-import r1447 from "../locales/nl/features/sections/NotesEditor.json" with { type: "json" };
-import r1448 from "../locales/pl/features/sections/NotesEditor.json" with { type: "json" };
-import r1449 from "../locales/pt/features/sections/NotesEditor.json" with { type: "json" };
-import r1450 from "../locales/ro/features/sections/NotesEditor.json" with { type: "json" };
-import r1451 from "../locales/ru/features/sections/NotesEditor.json" with { type: "json" };
-import r1452 from "../locales/sk/features/sections/NotesEditor.json" with { type: "json" };
-import r1453 from "../locales/sl/features/sections/NotesEditor.json" with { type: "json" };
-import r1454 from "../locales/sr/features/sections/NotesEditor.json" with { type: "json" };
-import r1455 from "../locales/sv/features/sections/NotesEditor.json" with { type: "json" };
-import r1456 from "../locales/tr/features/sections/NotesEditor.json" with { type: "json" };
-import r1457 from "../locales/uk/features/sections/NotesEditor.json" with { type: "json" };
-import r1458 from "../locales/en/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1459 from "../locales/bg/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1460 from "../locales/cs/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1461 from "../locales/da/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1462 from "../locales/de/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1463 from "../locales/el/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1464 from "../locales/es/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1465 from "../locales/et/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1466 from "../locales/fi/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1467 from "../locales/fr/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1468 from "../locales/hr/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1469 from "../locales/hu/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1470 from "../locales/it/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1471 from "../locales/lt/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1472 from "../locales/lv/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1473 from "../locales/nb/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1474 from "../locales/nl/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1475 from "../locales/pl/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1476 from "../locales/pt/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1477 from "../locales/ro/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1478 from "../locales/ru/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1479 from "../locales/sk/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1480 from "../locales/sl/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1481 from "../locales/sr/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1482 from "../locales/sv/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1483 from "../locales/tr/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1484 from "../locales/uk/features/sections/NotesSlashCommands.json" with { type: "json" };
-import r1485 from "../locales/en/features/pages/NotFoundPage.json" with { type: "json" };
-import r1486 from "../locales/bg/features/pages/NotFoundPage.json" with { type: "json" };
-import r1487 from "../locales/cs/features/pages/NotFoundPage.json" with { type: "json" };
-import r1488 from "../locales/da/features/pages/NotFoundPage.json" with { type: "json" };
-import r1489 from "../locales/de/features/pages/NotFoundPage.json" with { type: "json" };
-import r1490 from "../locales/el/features/pages/NotFoundPage.json" with { type: "json" };
-import r1491 from "../locales/es/features/pages/NotFoundPage.json" with { type: "json" };
-import r1492 from "../locales/et/features/pages/NotFoundPage.json" with { type: "json" };
-import r1493 from "../locales/fi/features/pages/NotFoundPage.json" with { type: "json" };
-import r1494 from "../locales/fr/features/pages/NotFoundPage.json" with { type: "json" };
-import r1495 from "../locales/hr/features/pages/NotFoundPage.json" with { type: "json" };
-import r1496 from "../locales/hu/features/pages/NotFoundPage.json" with { type: "json" };
-import r1497 from "../locales/it/features/pages/NotFoundPage.json" with { type: "json" };
-import r1498 from "../locales/lt/features/pages/NotFoundPage.json" with { type: "json" };
-import r1499 from "../locales/lv/features/pages/NotFoundPage.json" with { type: "json" };
-import r1500 from "../locales/nb/features/pages/NotFoundPage.json" with { type: "json" };
-import r1501 from "../locales/nl/features/pages/NotFoundPage.json" with { type: "json" };
-import r1502 from "../locales/pl/features/pages/NotFoundPage.json" with { type: "json" };
-import r1503 from "../locales/pt/features/pages/NotFoundPage.json" with { type: "json" };
-import r1504 from "../locales/ro/features/pages/NotFoundPage.json" with { type: "json" };
-import r1505 from "../locales/ru/features/pages/NotFoundPage.json" with { type: "json" };
-import r1506 from "../locales/sk/features/pages/NotFoundPage.json" with { type: "json" };
-import r1507 from "../locales/sl/features/pages/NotFoundPage.json" with { type: "json" };
-import r1508 from "../locales/sr/features/pages/NotFoundPage.json" with { type: "json" };
-import r1509 from "../locales/sv/features/pages/NotFoundPage.json" with { type: "json" };
-import r1510 from "../locales/tr/features/pages/NotFoundPage.json" with { type: "json" };
-import r1511 from "../locales/uk/features/pages/NotFoundPage.json" with { type: "json" };
-import r1512 from "../locales/en/features/pages/OAuthConsent.json" with { type: "json" };
-import r1513 from "../locales/bg/features/pages/OAuthConsent.json" with { type: "json" };
-import r1514 from "../locales/cs/features/pages/OAuthConsent.json" with { type: "json" };
-import r1515 from "../locales/da/features/pages/OAuthConsent.json" with { type: "json" };
-import r1516 from "../locales/de/features/pages/OAuthConsent.json" with { type: "json" };
-import r1517 from "../locales/el/features/pages/OAuthConsent.json" with { type: "json" };
-import r1518 from "../locales/es/features/pages/OAuthConsent.json" with { type: "json" };
-import r1519 from "../locales/et/features/pages/OAuthConsent.json" with { type: "json" };
-import r1520 from "../locales/fi/features/pages/OAuthConsent.json" with { type: "json" };
-import r1521 from "../locales/fr/features/pages/OAuthConsent.json" with { type: "json" };
-import r1522 from "../locales/hr/features/pages/OAuthConsent.json" with { type: "json" };
-import r1523 from "../locales/hu/features/pages/OAuthConsent.json" with { type: "json" };
-import r1524 from "../locales/it/features/pages/OAuthConsent.json" with { type: "json" };
-import r1525 from "../locales/lt/features/pages/OAuthConsent.json" with { type: "json" };
-import r1526 from "../locales/lv/features/pages/OAuthConsent.json" with { type: "json" };
-import r1527 from "../locales/nb/features/pages/OAuthConsent.json" with { type: "json" };
-import r1528 from "../locales/nl/features/pages/OAuthConsent.json" with { type: "json" };
-import r1529 from "../locales/pl/features/pages/OAuthConsent.json" with { type: "json" };
-import r1530 from "../locales/pt/features/pages/OAuthConsent.json" with { type: "json" };
-import r1531 from "../locales/ro/features/pages/OAuthConsent.json" with { type: "json" };
-import r1532 from "../locales/ru/features/pages/OAuthConsent.json" with { type: "json" };
-import r1533 from "../locales/sk/features/pages/OAuthConsent.json" with { type: "json" };
-import r1534 from "../locales/sl/features/pages/OAuthConsent.json" with { type: "json" };
-import r1535 from "../locales/sr/features/pages/OAuthConsent.json" with { type: "json" };
-import r1536 from "../locales/sv/features/pages/OAuthConsent.json" with { type: "json" };
-import r1537 from "../locales/tr/features/pages/OAuthConsent.json" with { type: "json" };
-import r1538 from "../locales/uk/features/pages/OAuthConsent.json" with { type: "json" };
-import r1539 from "../locales/en/features/pages/Onboarding.json" with { type: "json" };
-import r1540 from "../locales/bg/features/pages/Onboarding.json" with { type: "json" };
-import r1541 from "../locales/cs/features/pages/Onboarding.json" with { type: "json" };
-import r1542 from "../locales/da/features/pages/Onboarding.json" with { type: "json" };
-import r1543 from "../locales/de/features/pages/Onboarding.json" with { type: "json" };
-import r1544 from "../locales/el/features/pages/Onboarding.json" with { type: "json" };
-import r1545 from "../locales/es/features/pages/Onboarding.json" with { type: "json" };
-import r1546 from "../locales/et/features/pages/Onboarding.json" with { type: "json" };
-import r1547 from "../locales/fi/features/pages/Onboarding.json" with { type: "json" };
-import r1548 from "../locales/fr/features/pages/Onboarding.json" with { type: "json" };
-import r1549 from "../locales/hr/features/pages/Onboarding.json" with { type: "json" };
-import r1550 from "../locales/hu/features/pages/Onboarding.json" with { type: "json" };
-import r1551 from "../locales/it/features/pages/Onboarding.json" with { type: "json" };
-import r1552 from "../locales/lt/features/pages/Onboarding.json" with { type: "json" };
-import r1553 from "../locales/lv/features/pages/Onboarding.json" with { type: "json" };
-import r1554 from "../locales/nb/features/pages/Onboarding.json" with { type: "json" };
-import r1555 from "../locales/nl/features/pages/Onboarding.json" with { type: "json" };
-import r1556 from "../locales/pl/features/pages/Onboarding.json" with { type: "json" };
-import r1557 from "../locales/pt/features/pages/Onboarding.json" with { type: "json" };
-import r1558 from "../locales/ro/features/pages/Onboarding.json" with { type: "json" };
-import r1559 from "../locales/ru/features/pages/Onboarding.json" with { type: "json" };
-import r1560 from "../locales/sk/features/pages/Onboarding.json" with { type: "json" };
-import r1561 from "../locales/sl/features/pages/Onboarding.json" with { type: "json" };
-import r1562 from "../locales/sr/features/pages/Onboarding.json" with { type: "json" };
-import r1563 from "../locales/sv/features/pages/Onboarding.json" with { type: "json" };
-import r1564 from "../locales/tr/features/pages/Onboarding.json" with { type: "json" };
-import r1565 from "../locales/uk/features/pages/Onboarding.json" with { type: "json" };
-import r1566 from "../locales/en/platform/web/PageHeader.json" with { type: "json" };
-import r1567 from "../locales/bg/platform/web/PageHeader.json" with { type: "json" };
-import r1568 from "../locales/cs/platform/web/PageHeader.json" with { type: "json" };
-import r1569 from "../locales/da/platform/web/PageHeader.json" with { type: "json" };
-import r1570 from "../locales/de/platform/web/PageHeader.json" with { type: "json" };
-import r1571 from "../locales/el/platform/web/PageHeader.json" with { type: "json" };
-import r1572 from "../locales/es/platform/web/PageHeader.json" with { type: "json" };
-import r1573 from "../locales/et/platform/web/PageHeader.json" with { type: "json" };
-import r1574 from "../locales/fi/platform/web/PageHeader.json" with { type: "json" };
-import r1575 from "../locales/fr/platform/web/PageHeader.json" with { type: "json" };
-import r1576 from "../locales/hr/platform/web/PageHeader.json" with { type: "json" };
-import r1577 from "../locales/hu/platform/web/PageHeader.json" with { type: "json" };
-import r1578 from "../locales/it/platform/web/PageHeader.json" with { type: "json" };
-import r1579 from "../locales/lt/platform/web/PageHeader.json" with { type: "json" };
-import r1580 from "../locales/lv/platform/web/PageHeader.json" with { type: "json" };
-import r1581 from "../locales/nb/platform/web/PageHeader.json" with { type: "json" };
-import r1582 from "../locales/nl/platform/web/PageHeader.json" with { type: "json" };
-import r1583 from "../locales/pl/platform/web/PageHeader.json" with { type: "json" };
-import r1584 from "../locales/pt/platform/web/PageHeader.json" with { type: "json" };
-import r1585 from "../locales/ro/platform/web/PageHeader.json" with { type: "json" };
-import r1586 from "../locales/ru/platform/web/PageHeader.json" with { type: "json" };
-import r1587 from "../locales/sk/platform/web/PageHeader.json" with { type: "json" };
-import r1588 from "../locales/sl/platform/web/PageHeader.json" with { type: "json" };
-import r1589 from "../locales/sr/platform/web/PageHeader.json" with { type: "json" };
-import r1590 from "../locales/sv/platform/web/PageHeader.json" with { type: "json" };
-import r1591 from "../locales/tr/platform/web/PageHeader.json" with { type: "json" };
-import r1592 from "../locales/uk/platform/web/PageHeader.json" with { type: "json" };
-import r1593 from "../locales/en/features/pages/PeoplePage.json" with { type: "json" };
-import r1594 from "../locales/bg/features/pages/PeoplePage.json" with { type: "json" };
-import r1595 from "../locales/cs/features/pages/PeoplePage.json" with { type: "json" };
-import r1596 from "../locales/da/features/pages/PeoplePage.json" with { type: "json" };
-import r1597 from "../locales/de/features/pages/PeoplePage.json" with { type: "json" };
-import r1598 from "../locales/el/features/pages/PeoplePage.json" with { type: "json" };
-import r1599 from "../locales/es/features/pages/PeoplePage.json" with { type: "json" };
-import r1600 from "../locales/et/features/pages/PeoplePage.json" with { type: "json" };
-import r1601 from "../locales/fi/features/pages/PeoplePage.json" with { type: "json" };
-import r1602 from "../locales/fr/features/pages/PeoplePage.json" with { type: "json" };
-import r1603 from "../locales/hr/features/pages/PeoplePage.json" with { type: "json" };
-import r1604 from "../locales/hu/features/pages/PeoplePage.json" with { type: "json" };
-import r1605 from "../locales/it/features/pages/PeoplePage.json" with { type: "json" };
-import r1606 from "../locales/lt/features/pages/PeoplePage.json" with { type: "json" };
-import r1607 from "../locales/lv/features/pages/PeoplePage.json" with { type: "json" };
-import r1608 from "../locales/nb/features/pages/PeoplePage.json" with { type: "json" };
-import r1609 from "../locales/nl/features/pages/PeoplePage.json" with { type: "json" };
-import r1610 from "../locales/pl/features/pages/PeoplePage.json" with { type: "json" };
-import r1611 from "../locales/pt/features/pages/PeoplePage.json" with { type: "json" };
-import r1612 from "../locales/ro/features/pages/PeoplePage.json" with { type: "json" };
-import r1613 from "../locales/ru/features/pages/PeoplePage.json" with { type: "json" };
-import r1614 from "../locales/sk/features/pages/PeoplePage.json" with { type: "json" };
-import r1615 from "../locales/sl/features/pages/PeoplePage.json" with { type: "json" };
-import r1616 from "../locales/sr/features/pages/PeoplePage.json" with { type: "json" };
-import r1617 from "../locales/sv/features/pages/PeoplePage.json" with { type: "json" };
-import r1618 from "../locales/tr/features/pages/PeoplePage.json" with { type: "json" };
-import r1619 from "../locales/uk/features/pages/PeoplePage.json" with { type: "json" };
-import r1620 from "../locales/en/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1621 from "../locales/bg/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1622 from "../locales/cs/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1623 from "../locales/da/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1624 from "../locales/de/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1625 from "../locales/el/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1626 from "../locales/es/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1627 from "../locales/et/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1628 from "../locales/fi/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1629 from "../locales/fr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1630 from "../locales/hr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1631 from "../locales/hu/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1632 from "../locales/it/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1633 from "../locales/lt/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1634 from "../locales/lv/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1635 from "../locales/nb/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1636 from "../locales/nl/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1637 from "../locales/pl/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1638 from "../locales/pt/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1639 from "../locales/ro/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1640 from "../locales/ru/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1641 from "../locales/sk/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1642 from "../locales/sl/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1643 from "../locales/sr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1644 from "../locales/sv/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1645 from "../locales/tr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1646 from "../locales/uk/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
-import r1647 from "../locales/en/features/sections/PersonRelationships.json" with { type: "json" };
-import r1648 from "../locales/bg/features/sections/PersonRelationships.json" with { type: "json" };
-import r1649 from "../locales/cs/features/sections/PersonRelationships.json" with { type: "json" };
-import r1650 from "../locales/da/features/sections/PersonRelationships.json" with { type: "json" };
-import r1651 from "../locales/de/features/sections/PersonRelationships.json" with { type: "json" };
-import r1652 from "../locales/el/features/sections/PersonRelationships.json" with { type: "json" };
-import r1653 from "../locales/es/features/sections/PersonRelationships.json" with { type: "json" };
-import r1654 from "../locales/et/features/sections/PersonRelationships.json" with { type: "json" };
-import r1655 from "../locales/fi/features/sections/PersonRelationships.json" with { type: "json" };
-import r1656 from "../locales/fr/features/sections/PersonRelationships.json" with { type: "json" };
-import r1657 from "../locales/hr/features/sections/PersonRelationships.json" with { type: "json" };
-import r1658 from "../locales/hu/features/sections/PersonRelationships.json" with { type: "json" };
-import r1659 from "../locales/it/features/sections/PersonRelationships.json" with { type: "json" };
-import r1660 from "../locales/lt/features/sections/PersonRelationships.json" with { type: "json" };
-import r1661 from "../locales/lv/features/sections/PersonRelationships.json" with { type: "json" };
-import r1662 from "../locales/nb/features/sections/PersonRelationships.json" with { type: "json" };
-import r1663 from "../locales/nl/features/sections/PersonRelationships.json" with { type: "json" };
-import r1664 from "../locales/pl/features/sections/PersonRelationships.json" with { type: "json" };
-import r1665 from "../locales/pt/features/sections/PersonRelationships.json" with { type: "json" };
-import r1666 from "../locales/ro/features/sections/PersonRelationships.json" with { type: "json" };
-import r1667 from "../locales/ru/features/sections/PersonRelationships.json" with { type: "json" };
-import r1668 from "../locales/sk/features/sections/PersonRelationships.json" with { type: "json" };
-import r1669 from "../locales/sl/features/sections/PersonRelationships.json" with { type: "json" };
-import r1670 from "../locales/sr/features/sections/PersonRelationships.json" with { type: "json" };
-import r1671 from "../locales/sv/features/sections/PersonRelationships.json" with { type: "json" };
-import r1672 from "../locales/tr/features/sections/PersonRelationships.json" with { type: "json" };
-import r1673 from "../locales/uk/features/sections/PersonRelationships.json" with { type: "json" };
-import r1674 from "../locales/en/features/sections/PersonTabs.json" with { type: "json" };
-import r1675 from "../locales/bg/features/sections/PersonTabs.json" with { type: "json" };
-import r1676 from "../locales/cs/features/sections/PersonTabs.json" with { type: "json" };
-import r1677 from "../locales/da/features/sections/PersonTabs.json" with { type: "json" };
-import r1678 from "../locales/de/features/sections/PersonTabs.json" with { type: "json" };
-import r1679 from "../locales/el/features/sections/PersonTabs.json" with { type: "json" };
-import r1680 from "../locales/es/features/sections/PersonTabs.json" with { type: "json" };
-import r1681 from "../locales/et/features/sections/PersonTabs.json" with { type: "json" };
-import r1682 from "../locales/fi/features/sections/PersonTabs.json" with { type: "json" };
-import r1683 from "../locales/fr/features/sections/PersonTabs.json" with { type: "json" };
-import r1684 from "../locales/hr/features/sections/PersonTabs.json" with { type: "json" };
-import r1685 from "../locales/hu/features/sections/PersonTabs.json" with { type: "json" };
-import r1686 from "../locales/it/features/sections/PersonTabs.json" with { type: "json" };
-import r1687 from "../locales/lt/features/sections/PersonTabs.json" with { type: "json" };
-import r1688 from "../locales/lv/features/sections/PersonTabs.json" with { type: "json" };
-import r1689 from "../locales/nb/features/sections/PersonTabs.json" with { type: "json" };
-import r1690 from "../locales/nl/features/sections/PersonTabs.json" with { type: "json" };
-import r1691 from "../locales/pl/features/sections/PersonTabs.json" with { type: "json" };
-import r1692 from "../locales/pt/features/sections/PersonTabs.json" with { type: "json" };
-import r1693 from "../locales/ro/features/sections/PersonTabs.json" with { type: "json" };
-import r1694 from "../locales/ru/features/sections/PersonTabs.json" with { type: "json" };
-import r1695 from "../locales/sk/features/sections/PersonTabs.json" with { type: "json" };
-import r1696 from "../locales/sl/features/sections/PersonTabs.json" with { type: "json" };
-import r1697 from "../locales/sr/features/sections/PersonTabs.json" with { type: "json" };
-import r1698 from "../locales/sv/features/sections/PersonTabs.json" with { type: "json" };
-import r1699 from "../locales/tr/features/sections/PersonTabs.json" with { type: "json" };
-import r1700 from "../locales/uk/features/sections/PersonTabs.json" with { type: "json" };
-import r1701 from "../locales/en/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1702 from "../locales/bg/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1703 from "../locales/cs/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1704 from "../locales/da/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1705 from "../locales/de/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1706 from "../locales/el/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1707 from "../locales/es/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1708 from "../locales/et/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1709 from "../locales/fi/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1710 from "../locales/fr/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1711 from "../locales/hr/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1712 from "../locales/hu/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1713 from "../locales/it/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1714 from "../locales/lt/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1715 from "../locales/lv/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1716 from "../locales/nb/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1717 from "../locales/nl/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1718 from "../locales/pl/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1719 from "../locales/pt/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1720 from "../locales/ro/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1721 from "../locales/ru/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1722 from "../locales/sk/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1723 from "../locales/sl/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1724 from "../locales/sr/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1725 from "../locales/sv/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1726 from "../locales/tr/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1727 from "../locales/uk/platform/email/ReminderDigestEmail.json" with { type: "json" };
-import r1728 from "../locales/en/features/pages/SettingsPage.json" with { type: "json" };
-import r1729 from "../locales/bg/features/pages/SettingsPage.json" with { type: "json" };
-import r1730 from "../locales/cs/features/pages/SettingsPage.json" with { type: "json" };
-import r1731 from "../locales/da/features/pages/SettingsPage.json" with { type: "json" };
-import r1732 from "../locales/de/features/pages/SettingsPage.json" with { type: "json" };
-import r1733 from "../locales/el/features/pages/SettingsPage.json" with { type: "json" };
-import r1734 from "../locales/es/features/pages/SettingsPage.json" with { type: "json" };
-import r1735 from "../locales/et/features/pages/SettingsPage.json" with { type: "json" };
-import r1736 from "../locales/fi/features/pages/SettingsPage.json" with { type: "json" };
-import r1737 from "../locales/fr/features/pages/SettingsPage.json" with { type: "json" };
-import r1738 from "../locales/hr/features/pages/SettingsPage.json" with { type: "json" };
-import r1739 from "../locales/hu/features/pages/SettingsPage.json" with { type: "json" };
-import r1740 from "../locales/it/features/pages/SettingsPage.json" with { type: "json" };
-import r1741 from "../locales/lt/features/pages/SettingsPage.json" with { type: "json" };
-import r1742 from "../locales/lv/features/pages/SettingsPage.json" with { type: "json" };
-import r1743 from "../locales/nb/features/pages/SettingsPage.json" with { type: "json" };
-import r1744 from "../locales/nl/features/pages/SettingsPage.json" with { type: "json" };
-import r1745 from "../locales/pl/features/pages/SettingsPage.json" with { type: "json" };
-import r1746 from "../locales/pt/features/pages/SettingsPage.json" with { type: "json" };
-import r1747 from "../locales/ro/features/pages/SettingsPage.json" with { type: "json" };
-import r1748 from "../locales/ru/features/pages/SettingsPage.json" with { type: "json" };
-import r1749 from "../locales/sk/features/pages/SettingsPage.json" with { type: "json" };
-import r1750 from "../locales/sl/features/pages/SettingsPage.json" with { type: "json" };
-import r1751 from "../locales/sr/features/pages/SettingsPage.json" with { type: "json" };
-import r1752 from "../locales/sv/features/pages/SettingsPage.json" with { type: "json" };
-import r1753 from "../locales/tr/features/pages/SettingsPage.json" with { type: "json" };
-import r1754 from "../locales/uk/features/pages/SettingsPage.json" with { type: "json" };
-import r1755 from "../locales/en/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1756 from "../locales/bg/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1757 from "../locales/cs/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1758 from "../locales/da/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1759 from "../locales/de/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1760 from "../locales/el/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1761 from "../locales/es/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1762 from "../locales/et/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1763 from "../locales/fi/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1764 from "../locales/fr/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1765 from "../locales/hr/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1766 from "../locales/hu/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1767 from "../locales/it/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1768 from "../locales/lt/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1769 from "../locales/lv/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1770 from "../locales/nb/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1771 from "../locales/nl/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1772 from "../locales/pl/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1773 from "../locales/pt/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1774 from "../locales/ro/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1775 from "../locales/ru/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1776 from "../locales/sk/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1777 from "../locales/sl/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1778 from "../locales/sr/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1779 from "../locales/sv/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1780 from "../locales/tr/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1781 from "../locales/uk/platform/email/ShareContactEmailBody.json" with { type: "json" };
-import r1782 from "../locales/en/features/modals/ShareContactModal.json" with { type: "json" };
-import r1783 from "../locales/bg/features/modals/ShareContactModal.json" with { type: "json" };
-import r1784 from "../locales/cs/features/modals/ShareContactModal.json" with { type: "json" };
-import r1785 from "../locales/da/features/modals/ShareContactModal.json" with { type: "json" };
-import r1786 from "../locales/de/features/modals/ShareContactModal.json" with { type: "json" };
-import r1787 from "../locales/el/features/modals/ShareContactModal.json" with { type: "json" };
-import r1788 from "../locales/es/features/modals/ShareContactModal.json" with { type: "json" };
-import r1789 from "../locales/et/features/modals/ShareContactModal.json" with { type: "json" };
-import r1790 from "../locales/fi/features/modals/ShareContactModal.json" with { type: "json" };
-import r1791 from "../locales/fr/features/modals/ShareContactModal.json" with { type: "json" };
-import r1792 from "../locales/hr/features/modals/ShareContactModal.json" with { type: "json" };
-import r1793 from "../locales/hu/features/modals/ShareContactModal.json" with { type: "json" };
-import r1794 from "../locales/it/features/modals/ShareContactModal.json" with { type: "json" };
-import r1795 from "../locales/lt/features/modals/ShareContactModal.json" with { type: "json" };
-import r1796 from "../locales/lv/features/modals/ShareContactModal.json" with { type: "json" };
-import r1797 from "../locales/nb/features/modals/ShareContactModal.json" with { type: "json" };
-import r1798 from "../locales/nl/features/modals/ShareContactModal.json" with { type: "json" };
-import r1799 from "../locales/pl/features/modals/ShareContactModal.json" with { type: "json" };
-import r1800 from "../locales/pt/features/modals/ShareContactModal.json" with { type: "json" };
-import r1801 from "../locales/ro/features/modals/ShareContactModal.json" with { type: "json" };
-import r1802 from "../locales/ru/features/modals/ShareContactModal.json" with { type: "json" };
-import r1803 from "../locales/sk/features/modals/ShareContactModal.json" with { type: "json" };
-import r1804 from "../locales/sl/features/modals/ShareContactModal.json" with { type: "json" };
-import r1805 from "../locales/sr/features/modals/ShareContactModal.json" with { type: "json" };
-import r1806 from "../locales/sv/features/modals/ShareContactModal.json" with { type: "json" };
-import r1807 from "../locales/tr/features/modals/ShareContactModal.json" with { type: "json" };
-import r1808 from "../locales/uk/features/modals/ShareContactModal.json" with { type: "json" };
-import r1809 from "../locales/en/features/pages/SingleContactPage.json" with { type: "json" };
-import r1810 from "../locales/bg/features/pages/SingleContactPage.json" with { type: "json" };
-import r1811 from "../locales/cs/features/pages/SingleContactPage.json" with { type: "json" };
-import r1812 from "../locales/da/features/pages/SingleContactPage.json" with { type: "json" };
-import r1813 from "../locales/de/features/pages/SingleContactPage.json" with { type: "json" };
-import r1814 from "../locales/el/features/pages/SingleContactPage.json" with { type: "json" };
-import r1815 from "../locales/es/features/pages/SingleContactPage.json" with { type: "json" };
-import r1816 from "../locales/et/features/pages/SingleContactPage.json" with { type: "json" };
-import r1817 from "../locales/fi/features/pages/SingleContactPage.json" with { type: "json" };
-import r1818 from "../locales/fr/features/pages/SingleContactPage.json" with { type: "json" };
-import r1819 from "../locales/hr/features/pages/SingleContactPage.json" with { type: "json" };
-import r1820 from "../locales/hu/features/pages/SingleContactPage.json" with { type: "json" };
-import r1821 from "../locales/it/features/pages/SingleContactPage.json" with { type: "json" };
-import r1822 from "../locales/lt/features/pages/SingleContactPage.json" with { type: "json" };
-import r1823 from "../locales/lv/features/pages/SingleContactPage.json" with { type: "json" };
-import r1824 from "../locales/nb/features/pages/SingleContactPage.json" with { type: "json" };
-import r1825 from "../locales/nl/features/pages/SingleContactPage.json" with { type: "json" };
-import r1826 from "../locales/pl/features/pages/SingleContactPage.json" with { type: "json" };
-import r1827 from "../locales/pt/features/pages/SingleContactPage.json" with { type: "json" };
-import r1828 from "../locales/ro/features/pages/SingleContactPage.json" with { type: "json" };
-import r1829 from "../locales/ru/features/pages/SingleContactPage.json" with { type: "json" };
-import r1830 from "../locales/sk/features/pages/SingleContactPage.json" with { type: "json" };
-import r1831 from "../locales/sl/features/pages/SingleContactPage.json" with { type: "json" };
-import r1832 from "../locales/sr/features/pages/SingleContactPage.json" with { type: "json" };
-import r1833 from "../locales/sv/features/pages/SingleContactPage.json" with { type: "json" };
-import r1834 from "../locales/tr/features/pages/SingleContactPage.json" with { type: "json" };
-import r1835 from "../locales/uk/features/pages/SingleContactPage.json" with { type: "json" };
-import r1836 from "../locales/en/features/sections/Socials.json" with { type: "json" };
-import r1837 from "../locales/bg/features/sections/Socials.json" with { type: "json" };
-import r1838 from "../locales/cs/features/sections/Socials.json" with { type: "json" };
-import r1839 from "../locales/da/features/sections/Socials.json" with { type: "json" };
-import r1840 from "../locales/de/features/sections/Socials.json" with { type: "json" };
-import r1841 from "../locales/el/features/sections/Socials.json" with { type: "json" };
-import r1842 from "../locales/es/features/sections/Socials.json" with { type: "json" };
-import r1843 from "../locales/et/features/sections/Socials.json" with { type: "json" };
-import r1844 from "../locales/fi/features/sections/Socials.json" with { type: "json" };
-import r1845 from "../locales/fr/features/sections/Socials.json" with { type: "json" };
-import r1846 from "../locales/hr/features/sections/Socials.json" with { type: "json" };
-import r1847 from "../locales/hu/features/sections/Socials.json" with { type: "json" };
-import r1848 from "../locales/it/features/sections/Socials.json" with { type: "json" };
-import r1849 from "../locales/lt/features/sections/Socials.json" with { type: "json" };
-import r1850 from "../locales/lv/features/sections/Socials.json" with { type: "json" };
-import r1851 from "../locales/nb/features/sections/Socials.json" with { type: "json" };
-import r1852 from "../locales/nl/features/sections/Socials.json" with { type: "json" };
-import r1853 from "../locales/pl/features/sections/Socials.json" with { type: "json" };
-import r1854 from "../locales/pt/features/sections/Socials.json" with { type: "json" };
-import r1855 from "../locales/ro/features/sections/Socials.json" with { type: "json" };
-import r1856 from "../locales/ru/features/sections/Socials.json" with { type: "json" };
-import r1857 from "../locales/sk/features/sections/Socials.json" with { type: "json" };
-import r1858 from "../locales/sl/features/sections/Socials.json" with { type: "json" };
-import r1859 from "../locales/sr/features/sections/Socials.json" with { type: "json" };
-import r1860 from "../locales/sv/features/sections/Socials.json" with { type: "json" };
-import r1861 from "../locales/tr/features/sections/Socials.json" with { type: "json" };
-import r1862 from "../locales/uk/features/sections/Socials.json" with { type: "json" };
-import r1863 from "../locales/en/features/sections/TagsInput.json" with { type: "json" };
-import r1864 from "../locales/bg/features/sections/TagsInput.json" with { type: "json" };
-import r1865 from "../locales/cs/features/sections/TagsInput.json" with { type: "json" };
-import r1866 from "../locales/da/features/sections/TagsInput.json" with { type: "json" };
-import r1867 from "../locales/de/features/sections/TagsInput.json" with { type: "json" };
-import r1868 from "../locales/el/features/sections/TagsInput.json" with { type: "json" };
-import r1869 from "../locales/es/features/sections/TagsInput.json" with { type: "json" };
-import r1870 from "../locales/et/features/sections/TagsInput.json" with { type: "json" };
-import r1871 from "../locales/fi/features/sections/TagsInput.json" with { type: "json" };
-import r1872 from "../locales/fr/features/sections/TagsInput.json" with { type: "json" };
-import r1873 from "../locales/hr/features/sections/TagsInput.json" with { type: "json" };
-import r1874 from "../locales/hu/features/sections/TagsInput.json" with { type: "json" };
-import r1875 from "../locales/it/features/sections/TagsInput.json" with { type: "json" };
-import r1876 from "../locales/lt/features/sections/TagsInput.json" with { type: "json" };
-import r1877 from "../locales/lv/features/sections/TagsInput.json" with { type: "json" };
-import r1878 from "../locales/nb/features/sections/TagsInput.json" with { type: "json" };
-import r1879 from "../locales/nl/features/sections/TagsInput.json" with { type: "json" };
-import r1880 from "../locales/pl/features/sections/TagsInput.json" with { type: "json" };
-import r1881 from "../locales/pt/features/sections/TagsInput.json" with { type: "json" };
-import r1882 from "../locales/ro/features/sections/TagsInput.json" with { type: "json" };
-import r1883 from "../locales/ru/features/sections/TagsInput.json" with { type: "json" };
-import r1884 from "../locales/sk/features/sections/TagsInput.json" with { type: "json" };
-import r1885 from "../locales/sl/features/sections/TagsInput.json" with { type: "json" };
-import r1886 from "../locales/sr/features/sections/TagsInput.json" with { type: "json" };
-import r1887 from "../locales/sv/features/sections/TagsInput.json" with { type: "json" };
-import r1888 from "../locales/tr/features/sections/TagsInput.json" with { type: "json" };
-import r1889 from "../locales/uk/features/sections/TagsInput.json" with { type: "json" };
-import r1890 from "../locales/en/features/sections/TagsSettings.json" with { type: "json" };
-import r1891 from "../locales/bg/features/sections/TagsSettings.json" with { type: "json" };
-import r1892 from "../locales/cs/features/sections/TagsSettings.json" with { type: "json" };
-import r1893 from "../locales/da/features/sections/TagsSettings.json" with { type: "json" };
-import r1894 from "../locales/de/features/sections/TagsSettings.json" with { type: "json" };
-import r1895 from "../locales/el/features/sections/TagsSettings.json" with { type: "json" };
-import r1896 from "../locales/es/features/sections/TagsSettings.json" with { type: "json" };
-import r1897 from "../locales/et/features/sections/TagsSettings.json" with { type: "json" };
-import r1898 from "../locales/fi/features/sections/TagsSettings.json" with { type: "json" };
-import r1899 from "../locales/fr/features/sections/TagsSettings.json" with { type: "json" };
-import r1900 from "../locales/hr/features/sections/TagsSettings.json" with { type: "json" };
-import r1901 from "../locales/hu/features/sections/TagsSettings.json" with { type: "json" };
-import r1902 from "../locales/it/features/sections/TagsSettings.json" with { type: "json" };
-import r1903 from "../locales/lt/features/sections/TagsSettings.json" with { type: "json" };
-import r1904 from "../locales/lv/features/sections/TagsSettings.json" with { type: "json" };
-import r1905 from "../locales/nb/features/sections/TagsSettings.json" with { type: "json" };
-import r1906 from "../locales/nl/features/sections/TagsSettings.json" with { type: "json" };
-import r1907 from "../locales/pl/features/sections/TagsSettings.json" with { type: "json" };
-import r1908 from "../locales/pt/features/sections/TagsSettings.json" with { type: "json" };
-import r1909 from "../locales/ro/features/sections/TagsSettings.json" with { type: "json" };
-import r1910 from "../locales/ru/features/sections/TagsSettings.json" with { type: "json" };
-import r1911 from "../locales/sk/features/sections/TagsSettings.json" with { type: "json" };
-import r1912 from "../locales/sl/features/sections/TagsSettings.json" with { type: "json" };
-import r1913 from "../locales/sr/features/sections/TagsSettings.json" with { type: "json" };
-import r1914 from "../locales/sv/features/sections/TagsSettings.json" with { type: "json" };
-import r1915 from "../locales/tr/features/sections/TagsSettings.json" with { type: "json" };
-import r1916 from "../locales/uk/features/sections/TagsSettings.json" with { type: "json" };
-import r1917 from "../locales/en/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1918 from "../locales/bg/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1919 from "../locales/cs/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1920 from "../locales/da/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1921 from "../locales/de/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1922 from "../locales/el/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1923 from "../locales/es/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1924 from "../locales/et/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1925 from "../locales/fi/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1926 from "../locales/fr/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1927 from "../locales/hr/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1928 from "../locales/hu/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1929 from "../locales/it/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1930 from "../locales/lt/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1931 from "../locales/lv/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1932 from "../locales/nb/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1933 from "../locales/nl/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1934 from "../locales/pl/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1935 from "../locales/pt/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1936 from "../locales/ro/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1937 from "../locales/ru/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1938 from "../locales/sk/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1939 from "../locales/sl/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1940 from "../locales/sr/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1941 from "../locales/sv/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1942 from "../locales/tr/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1943 from "../locales/uk/platform/email/TrialEndingEmail.json" with { type: "json" };
-import r1944 from "../locales/en/features/pages/UnavailablePage.json" with { type: "json" };
-import r1945 from "../locales/bg/features/pages/UnavailablePage.json" with { type: "json" };
-import r1946 from "../locales/cs/features/pages/UnavailablePage.json" with { type: "json" };
-import r1947 from "../locales/da/features/pages/UnavailablePage.json" with { type: "json" };
-import r1948 from "../locales/de/features/pages/UnavailablePage.json" with { type: "json" };
-import r1949 from "../locales/el/features/pages/UnavailablePage.json" with { type: "json" };
-import r1950 from "../locales/es/features/pages/UnavailablePage.json" with { type: "json" };
-import r1951 from "../locales/et/features/pages/UnavailablePage.json" with { type: "json" };
-import r1952 from "../locales/fi/features/pages/UnavailablePage.json" with { type: "json" };
-import r1953 from "../locales/fr/features/pages/UnavailablePage.json" with { type: "json" };
-import r1954 from "../locales/hr/features/pages/UnavailablePage.json" with { type: "json" };
-import r1955 from "../locales/hu/features/pages/UnavailablePage.json" with { type: "json" };
-import r1956 from "../locales/it/features/pages/UnavailablePage.json" with { type: "json" };
-import r1957 from "../locales/lt/features/pages/UnavailablePage.json" with { type: "json" };
-import r1958 from "../locales/lv/features/pages/UnavailablePage.json" with { type: "json" };
-import r1959 from "../locales/nb/features/pages/UnavailablePage.json" with { type: "json" };
-import r1960 from "../locales/nl/features/pages/UnavailablePage.json" with { type: "json" };
-import r1961 from "../locales/pl/features/pages/UnavailablePage.json" with { type: "json" };
-import r1962 from "../locales/pt/features/pages/UnavailablePage.json" with { type: "json" };
-import r1963 from "../locales/ro/features/pages/UnavailablePage.json" with { type: "json" };
-import r1964 from "../locales/ru/features/pages/UnavailablePage.json" with { type: "json" };
-import r1965 from "../locales/sk/features/pages/UnavailablePage.json" with { type: "json" };
-import r1966 from "../locales/sl/features/pages/UnavailablePage.json" with { type: "json" };
-import r1967 from "../locales/sr/features/pages/UnavailablePage.json" with { type: "json" };
-import r1968 from "../locales/sv/features/pages/UnavailablePage.json" with { type: "json" };
-import r1969 from "../locales/tr/features/pages/UnavailablePage.json" with { type: "json" };
-import r1970 from "../locales/uk/features/pages/UnavailablePage.json" with { type: "json" };
-import r1971 from "../locales/en/validation.json" with { type: "json" };
-import r1972 from "../locales/bg/validation.json" with { type: "json" };
-import r1973 from "../locales/cs/validation.json" with { type: "json" };
-import r1974 from "../locales/da/validation.json" with { type: "json" };
-import r1975 from "../locales/de/validation.json" with { type: "json" };
-import r1976 from "../locales/el/validation.json" with { type: "json" };
-import r1977 from "../locales/es/validation.json" with { type: "json" };
-import r1978 from "../locales/et/validation.json" with { type: "json" };
-import r1979 from "../locales/fi/validation.json" with { type: "json" };
-import r1980 from "../locales/fr/validation.json" with { type: "json" };
-import r1981 from "../locales/hr/validation.json" with { type: "json" };
-import r1982 from "../locales/hu/validation.json" with { type: "json" };
-import r1983 from "../locales/it/validation.json" with { type: "json" };
-import r1984 from "../locales/lt/validation.json" with { type: "json" };
-import r1985 from "../locales/lv/validation.json" with { type: "json" };
-import r1986 from "../locales/nb/validation.json" with { type: "json" };
-import r1987 from "../locales/nl/validation.json" with { type: "json" };
-import r1988 from "../locales/pl/validation.json" with { type: "json" };
-import r1989 from "../locales/pt/validation.json" with { type: "json" };
-import r1990 from "../locales/ro/validation.json" with { type: "json" };
-import r1991 from "../locales/ru/validation.json" with { type: "json" };
-import r1992 from "../locales/sk/validation.json" with { type: "json" };
-import r1993 from "../locales/sl/validation.json" with { type: "json" };
-import r1994 from "../locales/sr/validation.json" with { type: "json" };
-import r1995 from "../locales/sv/validation.json" with { type: "json" };
-import r1996 from "../locales/tr/validation.json" with { type: "json" };
-import r1997 from "../locales/uk/validation.json" with { type: "json" };
-import r1998 from "../locales/en/platform/website/WebsiteBlog.json" with { type: "json" };
-import r1999 from "../locales/en/platform/website/WebsiteDocs.json" with { type: "json" };
-import r2000 from "../locales/en/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2001 from "../locales/bg/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2002 from "../locales/cs/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2003 from "../locales/da/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2004 from "../locales/de/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2005 from "../locales/el/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2006 from "../locales/es/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2007 from "../locales/et/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2008 from "../locales/fi/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2009 from "../locales/fr/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2010 from "../locales/hr/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2011 from "../locales/hu/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2012 from "../locales/it/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2013 from "../locales/lt/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2014 from "../locales/lv/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2015 from "../locales/nb/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2016 from "../locales/nl/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2017 from "../locales/pl/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2018 from "../locales/pt/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2019 from "../locales/ro/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2020 from "../locales/ru/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2021 from "../locales/sk/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2022 from "../locales/sl/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2023 from "../locales/sr/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2024 from "../locales/sv/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2025 from "../locales/tr/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2026 from "../locales/uk/platform/website/WebsiteLanding.json" with { type: "json" };
-import r2027 from "../locales/en/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2028 from "../locales/bg/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2029 from "../locales/cs/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2030 from "../locales/da/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2031 from "../locales/de/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2032 from "../locales/el/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2033 from "../locales/es/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2034 from "../locales/et/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2035 from "../locales/fi/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2036 from "../locales/fr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2037 from "../locales/hr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2038 from "../locales/hu/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2039 from "../locales/it/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2040 from "../locales/lt/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2041 from "../locales/lv/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2042 from "../locales/nb/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2043 from "../locales/nl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2044 from "../locales/pl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2045 from "../locales/pt/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2046 from "../locales/ro/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2047 from "../locales/ru/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2048 from "../locales/sk/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2049 from "../locales/sl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2050 from "../locales/sr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2051 from "../locales/sv/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2052 from "../locales/tr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2053 from "../locales/uk/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
-import r2054 from "../locales/en/platform/website/WebsiteLegal.json" with { type: "json" };
-import r2055 from "../locales/en/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2056 from "../locales/bg/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2057 from "../locales/cs/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2058 from "../locales/da/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2059 from "../locales/de/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2060 from "../locales/el/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2061 from "../locales/es/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2062 from "../locales/et/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2063 from "../locales/fi/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2064 from "../locales/fr/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2065 from "../locales/hr/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2066 from "../locales/hu/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2067 from "../locales/it/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2068 from "../locales/lt/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2069 from "../locales/lv/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2070 from "../locales/nb/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2071 from "../locales/nl/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2072 from "../locales/pl/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2073 from "../locales/pt/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2074 from "../locales/ro/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2075 from "../locales/ru/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2076 from "../locales/sk/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2077 from "../locales/sl/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2078 from "../locales/sr/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2079 from "../locales/sv/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2080 from "../locales/tr/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2081 from "../locales/uk/platform/website/WebsiteNotFound.json" with { type: "json" };
-import r2082 from "../locales/en/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2083 from "../locales/bg/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2084 from "../locales/cs/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2085 from "../locales/da/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2086 from "../locales/de/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2087 from "../locales/el/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2088 from "../locales/es/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2089 from "../locales/et/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2090 from "../locales/fi/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2091 from "../locales/fr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2092 from "../locales/hr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2093 from "../locales/hu/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2094 from "../locales/it/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2095 from "../locales/lt/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2096 from "../locales/lv/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2097 from "../locales/nb/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2098 from "../locales/nl/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2099 from "../locales/pl/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2100 from "../locales/pt/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2101 from "../locales/ro/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2102 from "../locales/ru/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2103 from "../locales/sk/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2104 from "../locales/sl/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2105 from "../locales/sr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2106 from "../locales/sv/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2107 from "../locales/tr/platform/email/WelcomeEmail.json" with { type: "json" };
-import r2108 from "../locales/uk/platform/email/WelcomeEmail.json" with { type: "json" };
+import r1107 from "../locales/en/platform/web/MissingPage.json" with { type: "json" };
+import r1108 from "../locales/bg/platform/web/MissingPage.json" with { type: "json" };
+import r1109 from "../locales/cs/platform/web/MissingPage.json" with { type: "json" };
+import r1110 from "../locales/da/platform/web/MissingPage.json" with { type: "json" };
+import r1111 from "../locales/de/platform/web/MissingPage.json" with { type: "json" };
+import r1112 from "../locales/el/platform/web/MissingPage.json" with { type: "json" };
+import r1113 from "../locales/es/platform/web/MissingPage.json" with { type: "json" };
+import r1114 from "../locales/et/platform/web/MissingPage.json" with { type: "json" };
+import r1115 from "../locales/fi/platform/web/MissingPage.json" with { type: "json" };
+import r1116 from "../locales/fr/platform/web/MissingPage.json" with { type: "json" };
+import r1117 from "../locales/hr/platform/web/MissingPage.json" with { type: "json" };
+import r1118 from "../locales/hu/platform/web/MissingPage.json" with { type: "json" };
+import r1119 from "../locales/it/platform/web/MissingPage.json" with { type: "json" };
+import r1120 from "../locales/lt/platform/web/MissingPage.json" with { type: "json" };
+import r1121 from "../locales/lv/platform/web/MissingPage.json" with { type: "json" };
+import r1122 from "../locales/nb/platform/web/MissingPage.json" with { type: "json" };
+import r1123 from "../locales/nl/platform/web/MissingPage.json" with { type: "json" };
+import r1124 from "../locales/pl/platform/web/MissingPage.json" with { type: "json" };
+import r1125 from "../locales/pt/platform/web/MissingPage.json" with { type: "json" };
+import r1126 from "../locales/ro/platform/web/MissingPage.json" with { type: "json" };
+import r1127 from "../locales/ru/platform/web/MissingPage.json" with { type: "json" };
+import r1128 from "../locales/sk/platform/web/MissingPage.json" with { type: "json" };
+import r1129 from "../locales/sl/platform/web/MissingPage.json" with { type: "json" };
+import r1130 from "../locales/sr/platform/web/MissingPage.json" with { type: "json" };
+import r1131 from "../locales/sv/platform/web/MissingPage.json" with { type: "json" };
+import r1132 from "../locales/tr/platform/web/MissingPage.json" with { type: "json" };
+import r1133 from "../locales/uk/platform/web/MissingPage.json" with { type: "json" };
+import r1134 from "../locales/en/platform/mobile/Auth.json" with { type: "json" };
+import r1135 from "../locales/bg/platform/mobile/Auth.json" with { type: "json" };
+import r1136 from "../locales/cs/platform/mobile/Auth.json" with { type: "json" };
+import r1137 from "../locales/da/platform/mobile/Auth.json" with { type: "json" };
+import r1138 from "../locales/de/platform/mobile/Auth.json" with { type: "json" };
+import r1139 from "../locales/el/platform/mobile/Auth.json" with { type: "json" };
+import r1140 from "../locales/es/platform/mobile/Auth.json" with { type: "json" };
+import r1141 from "../locales/et/platform/mobile/Auth.json" with { type: "json" };
+import r1142 from "../locales/fi/platform/mobile/Auth.json" with { type: "json" };
+import r1143 from "../locales/fr/platform/mobile/Auth.json" with { type: "json" };
+import r1144 from "../locales/hr/platform/mobile/Auth.json" with { type: "json" };
+import r1145 from "../locales/hu/platform/mobile/Auth.json" with { type: "json" };
+import r1146 from "../locales/it/platform/mobile/Auth.json" with { type: "json" };
+import r1147 from "../locales/lt/platform/mobile/Auth.json" with { type: "json" };
+import r1148 from "../locales/lv/platform/mobile/Auth.json" with { type: "json" };
+import r1149 from "../locales/nb/platform/mobile/Auth.json" with { type: "json" };
+import r1150 from "../locales/nl/platform/mobile/Auth.json" with { type: "json" };
+import r1151 from "../locales/pl/platform/mobile/Auth.json" with { type: "json" };
+import r1152 from "../locales/pt/platform/mobile/Auth.json" with { type: "json" };
+import r1153 from "../locales/ro/platform/mobile/Auth.json" with { type: "json" };
+import r1154 from "../locales/ru/platform/mobile/Auth.json" with { type: "json" };
+import r1155 from "../locales/sk/platform/mobile/Auth.json" with { type: "json" };
+import r1156 from "../locales/sl/platform/mobile/Auth.json" with { type: "json" };
+import r1157 from "../locales/sr/platform/mobile/Auth.json" with { type: "json" };
+import r1158 from "../locales/sv/platform/mobile/Auth.json" with { type: "json" };
+import r1159 from "../locales/tr/platform/mobile/Auth.json" with { type: "json" };
+import r1160 from "../locales/uk/platform/mobile/Auth.json" with { type: "json" };
+import r1161 from "../locales/en/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1162 from "../locales/bg/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1163 from "../locales/cs/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1164 from "../locales/da/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1165 from "../locales/de/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1166 from "../locales/el/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1167 from "../locales/es/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1168 from "../locales/et/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1169 from "../locales/fi/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1170 from "../locales/fr/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1171 from "../locales/hr/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1172 from "../locales/hu/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1173 from "../locales/it/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1174 from "../locales/lt/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1175 from "../locales/lv/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1176 from "../locales/nb/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1177 from "../locales/nl/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1178 from "../locales/pl/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1179 from "../locales/pt/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1180 from "../locales/ro/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1181 from "../locales/ru/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1182 from "../locales/sk/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1183 from "../locales/sl/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1184 from "../locales/sr/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1185 from "../locales/sv/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1186 from "../locales/tr/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1187 from "../locales/uk/platform/mobile/ColorPicker.json" with { type: "json" };
+import r1188 from "../locales/en/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1189 from "../locales/bg/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1190 from "../locales/cs/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1191 from "../locales/da/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1192 from "../locales/de/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1193 from "../locales/el/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1194 from "../locales/es/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1195 from "../locales/et/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1196 from "../locales/fi/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1197 from "../locales/fr/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1198 from "../locales/hr/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1199 from "../locales/hu/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1200 from "../locales/it/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1201 from "../locales/lt/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1202 from "../locales/lv/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1203 from "../locales/nb/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1204 from "../locales/nl/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1205 from "../locales/pl/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1206 from "../locales/pt/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1207 from "../locales/ro/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1208 from "../locales/ru/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1209 from "../locales/sk/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1210 from "../locales/sl/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1211 from "../locales/sr/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1212 from "../locales/sv/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1213 from "../locales/tr/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1214 from "../locales/uk/platform/mobile/ContactDetail.json" with { type: "json" };
+import r1215 from "../locales/en/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1216 from "../locales/bg/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1217 from "../locales/cs/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1218 from "../locales/da/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1219 from "../locales/de/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1220 from "../locales/el/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1221 from "../locales/es/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1222 from "../locales/et/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1223 from "../locales/fi/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1224 from "../locales/fr/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1225 from "../locales/hr/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1226 from "../locales/hu/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1227 from "../locales/it/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1228 from "../locales/lt/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1229 from "../locales/lv/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1230 from "../locales/nb/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1231 from "../locales/nl/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1232 from "../locales/pl/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1233 from "../locales/pt/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1234 from "../locales/ro/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1235 from "../locales/ru/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1236 from "../locales/sk/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1237 from "../locales/sl/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1238 from "../locales/sr/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1239 from "../locales/sv/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1240 from "../locales/tr/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1241 from "../locales/uk/platform/mobile/ContactIdentity.json" with { type: "json" };
+import r1242 from "../locales/en/platform/mobile/Contacts.json" with { type: "json" };
+import r1243 from "../locales/bg/platform/mobile/Contacts.json" with { type: "json" };
+import r1244 from "../locales/cs/platform/mobile/Contacts.json" with { type: "json" };
+import r1245 from "../locales/da/platform/mobile/Contacts.json" with { type: "json" };
+import r1246 from "../locales/de/platform/mobile/Contacts.json" with { type: "json" };
+import r1247 from "../locales/el/platform/mobile/Contacts.json" with { type: "json" };
+import r1248 from "../locales/es/platform/mobile/Contacts.json" with { type: "json" };
+import r1249 from "../locales/et/platform/mobile/Contacts.json" with { type: "json" };
+import r1250 from "../locales/fi/platform/mobile/Contacts.json" with { type: "json" };
+import r1251 from "../locales/fr/platform/mobile/Contacts.json" with { type: "json" };
+import r1252 from "../locales/hr/platform/mobile/Contacts.json" with { type: "json" };
+import r1253 from "../locales/hu/platform/mobile/Contacts.json" with { type: "json" };
+import r1254 from "../locales/it/platform/mobile/Contacts.json" with { type: "json" };
+import r1255 from "../locales/lt/platform/mobile/Contacts.json" with { type: "json" };
+import r1256 from "../locales/lv/platform/mobile/Contacts.json" with { type: "json" };
+import r1257 from "../locales/nb/platform/mobile/Contacts.json" with { type: "json" };
+import r1258 from "../locales/nl/platform/mobile/Contacts.json" with { type: "json" };
+import r1259 from "../locales/pl/platform/mobile/Contacts.json" with { type: "json" };
+import r1260 from "../locales/pt/platform/mobile/Contacts.json" with { type: "json" };
+import r1261 from "../locales/ro/platform/mobile/Contacts.json" with { type: "json" };
+import r1262 from "../locales/ru/platform/mobile/Contacts.json" with { type: "json" };
+import r1263 from "../locales/sk/platform/mobile/Contacts.json" with { type: "json" };
+import r1264 from "../locales/sl/platform/mobile/Contacts.json" with { type: "json" };
+import r1265 from "../locales/sr/platform/mobile/Contacts.json" with { type: "json" };
+import r1266 from "../locales/sv/platform/mobile/Contacts.json" with { type: "json" };
+import r1267 from "../locales/tr/platform/mobile/Contacts.json" with { type: "json" };
+import r1268 from "../locales/uk/platform/mobile/Contacts.json" with { type: "json" };
+import r1269 from "../locales/en/platform/mobile/CreateContact.json" with { type: "json" };
+import r1270 from "../locales/bg/platform/mobile/CreateContact.json" with { type: "json" };
+import r1271 from "../locales/cs/platform/mobile/CreateContact.json" with { type: "json" };
+import r1272 from "../locales/da/platform/mobile/CreateContact.json" with { type: "json" };
+import r1273 from "../locales/de/platform/mobile/CreateContact.json" with { type: "json" };
+import r1274 from "../locales/el/platform/mobile/CreateContact.json" with { type: "json" };
+import r1275 from "../locales/es/platform/mobile/CreateContact.json" with { type: "json" };
+import r1276 from "../locales/et/platform/mobile/CreateContact.json" with { type: "json" };
+import r1277 from "../locales/fi/platform/mobile/CreateContact.json" with { type: "json" };
+import r1278 from "../locales/fr/platform/mobile/CreateContact.json" with { type: "json" };
+import r1279 from "../locales/hr/platform/mobile/CreateContact.json" with { type: "json" };
+import r1280 from "../locales/hu/platform/mobile/CreateContact.json" with { type: "json" };
+import r1281 from "../locales/it/platform/mobile/CreateContact.json" with { type: "json" };
+import r1282 from "../locales/lt/platform/mobile/CreateContact.json" with { type: "json" };
+import r1283 from "../locales/lv/platform/mobile/CreateContact.json" with { type: "json" };
+import r1284 from "../locales/nb/platform/mobile/CreateContact.json" with { type: "json" };
+import r1285 from "../locales/nl/platform/mobile/CreateContact.json" with { type: "json" };
+import r1286 from "../locales/pl/platform/mobile/CreateContact.json" with { type: "json" };
+import r1287 from "../locales/pt/platform/mobile/CreateContact.json" with { type: "json" };
+import r1288 from "../locales/ro/platform/mobile/CreateContact.json" with { type: "json" };
+import r1289 from "../locales/ru/platform/mobile/CreateContact.json" with { type: "json" };
+import r1290 from "../locales/sk/platform/mobile/CreateContact.json" with { type: "json" };
+import r1291 from "../locales/sl/platform/mobile/CreateContact.json" with { type: "json" };
+import r1292 from "../locales/sr/platform/mobile/CreateContact.json" with { type: "json" };
+import r1293 from "../locales/sv/platform/mobile/CreateContact.json" with { type: "json" };
+import r1294 from "../locales/tr/platform/mobile/CreateContact.json" with { type: "json" };
+import r1295 from "../locales/uk/platform/mobile/CreateContact.json" with { type: "json" };
+import r1296 from "../locales/en/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1297 from "../locales/bg/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1298 from "../locales/cs/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1299 from "../locales/da/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1300 from "../locales/de/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1301 from "../locales/el/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1302 from "../locales/es/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1303 from "../locales/et/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1304 from "../locales/fi/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1305 from "../locales/fr/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1306 from "../locales/hr/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1307 from "../locales/hu/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1308 from "../locales/it/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1309 from "../locales/lt/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1310 from "../locales/lv/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1311 from "../locales/nb/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1312 from "../locales/nl/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1313 from "../locales/pl/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1314 from "../locales/pt/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1315 from "../locales/ro/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1316 from "../locales/ru/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1317 from "../locales/sk/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1318 from "../locales/sl/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1319 from "../locales/sr/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1320 from "../locales/sv/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1321 from "../locales/tr/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1322 from "../locales/uk/platform/mobile/EmojiPicker.json" with { type: "json" };
+import r1323 from "../locales/en/platform/mobile/Groups.json" with { type: "json" };
+import r1324 from "../locales/bg/platform/mobile/Groups.json" with { type: "json" };
+import r1325 from "../locales/cs/platform/mobile/Groups.json" with { type: "json" };
+import r1326 from "../locales/da/platform/mobile/Groups.json" with { type: "json" };
+import r1327 from "../locales/de/platform/mobile/Groups.json" with { type: "json" };
+import r1328 from "../locales/el/platform/mobile/Groups.json" with { type: "json" };
+import r1329 from "../locales/es/platform/mobile/Groups.json" with { type: "json" };
+import r1330 from "../locales/et/platform/mobile/Groups.json" with { type: "json" };
+import r1331 from "../locales/fi/platform/mobile/Groups.json" with { type: "json" };
+import r1332 from "../locales/fr/platform/mobile/Groups.json" with { type: "json" };
+import r1333 from "../locales/hr/platform/mobile/Groups.json" with { type: "json" };
+import r1334 from "../locales/hu/platform/mobile/Groups.json" with { type: "json" };
+import r1335 from "../locales/it/platform/mobile/Groups.json" with { type: "json" };
+import r1336 from "../locales/lt/platform/mobile/Groups.json" with { type: "json" };
+import r1337 from "../locales/lv/platform/mobile/Groups.json" with { type: "json" };
+import r1338 from "../locales/nb/platform/mobile/Groups.json" with { type: "json" };
+import r1339 from "../locales/nl/platform/mobile/Groups.json" with { type: "json" };
+import r1340 from "../locales/pl/platform/mobile/Groups.json" with { type: "json" };
+import r1341 from "../locales/pt/platform/mobile/Groups.json" with { type: "json" };
+import r1342 from "../locales/ro/platform/mobile/Groups.json" with { type: "json" };
+import r1343 from "../locales/ru/platform/mobile/Groups.json" with { type: "json" };
+import r1344 from "../locales/sk/platform/mobile/Groups.json" with { type: "json" };
+import r1345 from "../locales/sl/platform/mobile/Groups.json" with { type: "json" };
+import r1346 from "../locales/sr/platform/mobile/Groups.json" with { type: "json" };
+import r1347 from "../locales/sv/platform/mobile/Groups.json" with { type: "json" };
+import r1348 from "../locales/tr/platform/mobile/Groups.json" with { type: "json" };
+import r1349 from "../locales/uk/platform/mobile/Groups.json" with { type: "json" };
+import r1350 from "../locales/en/platform/mobile/Navigation.json" with { type: "json" };
+import r1351 from "../locales/bg/platform/mobile/Navigation.json" with { type: "json" };
+import r1352 from "../locales/cs/platform/mobile/Navigation.json" with { type: "json" };
+import r1353 from "../locales/da/platform/mobile/Navigation.json" with { type: "json" };
+import r1354 from "../locales/de/platform/mobile/Navigation.json" with { type: "json" };
+import r1355 from "../locales/el/platform/mobile/Navigation.json" with { type: "json" };
+import r1356 from "../locales/es/platform/mobile/Navigation.json" with { type: "json" };
+import r1357 from "../locales/et/platform/mobile/Navigation.json" with { type: "json" };
+import r1358 from "../locales/fi/platform/mobile/Navigation.json" with { type: "json" };
+import r1359 from "../locales/fr/platform/mobile/Navigation.json" with { type: "json" };
+import r1360 from "../locales/hr/platform/mobile/Navigation.json" with { type: "json" };
+import r1361 from "../locales/hu/platform/mobile/Navigation.json" with { type: "json" };
+import r1362 from "../locales/it/platform/mobile/Navigation.json" with { type: "json" };
+import r1363 from "../locales/lt/platform/mobile/Navigation.json" with { type: "json" };
+import r1364 from "../locales/lv/platform/mobile/Navigation.json" with { type: "json" };
+import r1365 from "../locales/nb/platform/mobile/Navigation.json" with { type: "json" };
+import r1366 from "../locales/nl/platform/mobile/Navigation.json" with { type: "json" };
+import r1367 from "../locales/pl/platform/mobile/Navigation.json" with { type: "json" };
+import r1368 from "../locales/pt/platform/mobile/Navigation.json" with { type: "json" };
+import r1369 from "../locales/ro/platform/mobile/Navigation.json" with { type: "json" };
+import r1370 from "../locales/ru/platform/mobile/Navigation.json" with { type: "json" };
+import r1371 from "../locales/sk/platform/mobile/Navigation.json" with { type: "json" };
+import r1372 from "../locales/sl/platform/mobile/Navigation.json" with { type: "json" };
+import r1373 from "../locales/sr/platform/mobile/Navigation.json" with { type: "json" };
+import r1374 from "../locales/sv/platform/mobile/Navigation.json" with { type: "json" };
+import r1375 from "../locales/tr/platform/mobile/Navigation.json" with { type: "json" };
+import r1376 from "../locales/uk/platform/mobile/Navigation.json" with { type: "json" };
+import r1377 from "../locales/en/platform/mobile/Settings.json" with { type: "json" };
+import r1378 from "../locales/bg/platform/mobile/Settings.json" with { type: "json" };
+import r1379 from "../locales/cs/platform/mobile/Settings.json" with { type: "json" };
+import r1380 from "../locales/da/platform/mobile/Settings.json" with { type: "json" };
+import r1381 from "../locales/de/platform/mobile/Settings.json" with { type: "json" };
+import r1382 from "../locales/el/platform/mobile/Settings.json" with { type: "json" };
+import r1383 from "../locales/es/platform/mobile/Settings.json" with { type: "json" };
+import r1384 from "../locales/et/platform/mobile/Settings.json" with { type: "json" };
+import r1385 from "../locales/fi/platform/mobile/Settings.json" with { type: "json" };
+import r1386 from "../locales/fr/platform/mobile/Settings.json" with { type: "json" };
+import r1387 from "../locales/hr/platform/mobile/Settings.json" with { type: "json" };
+import r1388 from "../locales/hu/platform/mobile/Settings.json" with { type: "json" };
+import r1389 from "../locales/it/platform/mobile/Settings.json" with { type: "json" };
+import r1390 from "../locales/lt/platform/mobile/Settings.json" with { type: "json" };
+import r1391 from "../locales/lv/platform/mobile/Settings.json" with { type: "json" };
+import r1392 from "../locales/nb/platform/mobile/Settings.json" with { type: "json" };
+import r1393 from "../locales/nl/platform/mobile/Settings.json" with { type: "json" };
+import r1394 from "../locales/pl/platform/mobile/Settings.json" with { type: "json" };
+import r1395 from "../locales/pt/platform/mobile/Settings.json" with { type: "json" };
+import r1396 from "../locales/ro/platform/mobile/Settings.json" with { type: "json" };
+import r1397 from "../locales/ru/platform/mobile/Settings.json" with { type: "json" };
+import r1398 from "../locales/sk/platform/mobile/Settings.json" with { type: "json" };
+import r1399 from "../locales/sl/platform/mobile/Settings.json" with { type: "json" };
+import r1400 from "../locales/sr/platform/mobile/Settings.json" with { type: "json" };
+import r1401 from "../locales/sv/platform/mobile/Settings.json" with { type: "json" };
+import r1402 from "../locales/tr/platform/mobile/Settings.json" with { type: "json" };
+import r1403 from "../locales/uk/platform/mobile/Settings.json" with { type: "json" };
+import r1404 from "../locales/en/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1405 from "../locales/bg/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1406 from "../locales/cs/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1407 from "../locales/da/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1408 from "../locales/de/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1409 from "../locales/el/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1410 from "../locales/es/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1411 from "../locales/et/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1412 from "../locales/fi/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1413 from "../locales/fr/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1414 from "../locales/hr/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1415 from "../locales/hu/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1416 from "../locales/it/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1417 from "../locales/lt/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1418 from "../locales/lv/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1419 from "../locales/nb/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1420 from "../locales/nl/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1421 from "../locales/pl/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1422 from "../locales/pt/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1423 from "../locales/ro/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1424 from "../locales/ru/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1425 from "../locales/sk/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1426 from "../locales/sl/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1427 from "../locales/sr/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1428 from "../locales/sv/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1429 from "../locales/tr/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1430 from "../locales/uk/platform/mobile/ShareContactEmail.json" with { type: "json" };
+import r1431 from "../locales/en/platform/mobile/Tags.json" with { type: "json" };
+import r1432 from "../locales/bg/platform/mobile/Tags.json" with { type: "json" };
+import r1433 from "../locales/cs/platform/mobile/Tags.json" with { type: "json" };
+import r1434 from "../locales/da/platform/mobile/Tags.json" with { type: "json" };
+import r1435 from "../locales/de/platform/mobile/Tags.json" with { type: "json" };
+import r1436 from "../locales/el/platform/mobile/Tags.json" with { type: "json" };
+import r1437 from "../locales/es/platform/mobile/Tags.json" with { type: "json" };
+import r1438 from "../locales/et/platform/mobile/Tags.json" with { type: "json" };
+import r1439 from "../locales/fi/platform/mobile/Tags.json" with { type: "json" };
+import r1440 from "../locales/fr/platform/mobile/Tags.json" with { type: "json" };
+import r1441 from "../locales/hr/platform/mobile/Tags.json" with { type: "json" };
+import r1442 from "../locales/hu/platform/mobile/Tags.json" with { type: "json" };
+import r1443 from "../locales/it/platform/mobile/Tags.json" with { type: "json" };
+import r1444 from "../locales/lt/platform/mobile/Tags.json" with { type: "json" };
+import r1445 from "../locales/lv/platform/mobile/Tags.json" with { type: "json" };
+import r1446 from "../locales/nb/platform/mobile/Tags.json" with { type: "json" };
+import r1447 from "../locales/nl/platform/mobile/Tags.json" with { type: "json" };
+import r1448 from "../locales/pl/platform/mobile/Tags.json" with { type: "json" };
+import r1449 from "../locales/pt/platform/mobile/Tags.json" with { type: "json" };
+import r1450 from "../locales/ro/platform/mobile/Tags.json" with { type: "json" };
+import r1451 from "../locales/ru/platform/mobile/Tags.json" with { type: "json" };
+import r1452 from "../locales/sk/platform/mobile/Tags.json" with { type: "json" };
+import r1453 from "../locales/sl/platform/mobile/Tags.json" with { type: "json" };
+import r1454 from "../locales/sr/platform/mobile/Tags.json" with { type: "json" };
+import r1455 from "../locales/sv/platform/mobile/Tags.json" with { type: "json" };
+import r1456 from "../locales/tr/platform/mobile/Tags.json" with { type: "json" };
+import r1457 from "../locales/uk/platform/mobile/Tags.json" with { type: "json" };
+import r1458 from "../locales/en/features/sections/NotesEditor.json" with { type: "json" };
+import r1459 from "../locales/bg/features/sections/NotesEditor.json" with { type: "json" };
+import r1460 from "../locales/cs/features/sections/NotesEditor.json" with { type: "json" };
+import r1461 from "../locales/da/features/sections/NotesEditor.json" with { type: "json" };
+import r1462 from "../locales/de/features/sections/NotesEditor.json" with { type: "json" };
+import r1463 from "../locales/el/features/sections/NotesEditor.json" with { type: "json" };
+import r1464 from "../locales/es/features/sections/NotesEditor.json" with { type: "json" };
+import r1465 from "../locales/et/features/sections/NotesEditor.json" with { type: "json" };
+import r1466 from "../locales/fi/features/sections/NotesEditor.json" with { type: "json" };
+import r1467 from "../locales/fr/features/sections/NotesEditor.json" with { type: "json" };
+import r1468 from "../locales/hr/features/sections/NotesEditor.json" with { type: "json" };
+import r1469 from "../locales/hu/features/sections/NotesEditor.json" with { type: "json" };
+import r1470 from "../locales/it/features/sections/NotesEditor.json" with { type: "json" };
+import r1471 from "../locales/lt/features/sections/NotesEditor.json" with { type: "json" };
+import r1472 from "../locales/lv/features/sections/NotesEditor.json" with { type: "json" };
+import r1473 from "../locales/nb/features/sections/NotesEditor.json" with { type: "json" };
+import r1474 from "../locales/nl/features/sections/NotesEditor.json" with { type: "json" };
+import r1475 from "../locales/pl/features/sections/NotesEditor.json" with { type: "json" };
+import r1476 from "../locales/pt/features/sections/NotesEditor.json" with { type: "json" };
+import r1477 from "../locales/ro/features/sections/NotesEditor.json" with { type: "json" };
+import r1478 from "../locales/ru/features/sections/NotesEditor.json" with { type: "json" };
+import r1479 from "../locales/sk/features/sections/NotesEditor.json" with { type: "json" };
+import r1480 from "../locales/sl/features/sections/NotesEditor.json" with { type: "json" };
+import r1481 from "../locales/sr/features/sections/NotesEditor.json" with { type: "json" };
+import r1482 from "../locales/sv/features/sections/NotesEditor.json" with { type: "json" };
+import r1483 from "../locales/tr/features/sections/NotesEditor.json" with { type: "json" };
+import r1484 from "../locales/uk/features/sections/NotesEditor.json" with { type: "json" };
+import r1485 from "../locales/en/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1486 from "../locales/bg/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1487 from "../locales/cs/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1488 from "../locales/da/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1489 from "../locales/de/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1490 from "../locales/el/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1491 from "../locales/es/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1492 from "../locales/et/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1493 from "../locales/fi/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1494 from "../locales/fr/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1495 from "../locales/hr/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1496 from "../locales/hu/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1497 from "../locales/it/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1498 from "../locales/lt/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1499 from "../locales/lv/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1500 from "../locales/nb/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1501 from "../locales/nl/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1502 from "../locales/pl/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1503 from "../locales/pt/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1504 from "../locales/ro/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1505 from "../locales/ru/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1506 from "../locales/sk/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1507 from "../locales/sl/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1508 from "../locales/sr/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1509 from "../locales/sv/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1510 from "../locales/tr/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1511 from "../locales/uk/features/sections/NotesSlashCommands.json" with { type: "json" };
+import r1512 from "../locales/en/features/pages/NotFoundPage.json" with { type: "json" };
+import r1513 from "../locales/bg/features/pages/NotFoundPage.json" with { type: "json" };
+import r1514 from "../locales/cs/features/pages/NotFoundPage.json" with { type: "json" };
+import r1515 from "../locales/da/features/pages/NotFoundPage.json" with { type: "json" };
+import r1516 from "../locales/de/features/pages/NotFoundPage.json" with { type: "json" };
+import r1517 from "../locales/el/features/pages/NotFoundPage.json" with { type: "json" };
+import r1518 from "../locales/es/features/pages/NotFoundPage.json" with { type: "json" };
+import r1519 from "../locales/et/features/pages/NotFoundPage.json" with { type: "json" };
+import r1520 from "../locales/fi/features/pages/NotFoundPage.json" with { type: "json" };
+import r1521 from "../locales/fr/features/pages/NotFoundPage.json" with { type: "json" };
+import r1522 from "../locales/hr/features/pages/NotFoundPage.json" with { type: "json" };
+import r1523 from "../locales/hu/features/pages/NotFoundPage.json" with { type: "json" };
+import r1524 from "../locales/it/features/pages/NotFoundPage.json" with { type: "json" };
+import r1525 from "../locales/lt/features/pages/NotFoundPage.json" with { type: "json" };
+import r1526 from "../locales/lv/features/pages/NotFoundPage.json" with { type: "json" };
+import r1527 from "../locales/nb/features/pages/NotFoundPage.json" with { type: "json" };
+import r1528 from "../locales/nl/features/pages/NotFoundPage.json" with { type: "json" };
+import r1529 from "../locales/pl/features/pages/NotFoundPage.json" with { type: "json" };
+import r1530 from "../locales/pt/features/pages/NotFoundPage.json" with { type: "json" };
+import r1531 from "../locales/ro/features/pages/NotFoundPage.json" with { type: "json" };
+import r1532 from "../locales/ru/features/pages/NotFoundPage.json" with { type: "json" };
+import r1533 from "../locales/sk/features/pages/NotFoundPage.json" with { type: "json" };
+import r1534 from "../locales/sl/features/pages/NotFoundPage.json" with { type: "json" };
+import r1535 from "../locales/sr/features/pages/NotFoundPage.json" with { type: "json" };
+import r1536 from "../locales/sv/features/pages/NotFoundPage.json" with { type: "json" };
+import r1537 from "../locales/tr/features/pages/NotFoundPage.json" with { type: "json" };
+import r1538 from "../locales/uk/features/pages/NotFoundPage.json" with { type: "json" };
+import r1539 from "../locales/en/features/pages/OAuthConsent.json" with { type: "json" };
+import r1540 from "../locales/bg/features/pages/OAuthConsent.json" with { type: "json" };
+import r1541 from "../locales/cs/features/pages/OAuthConsent.json" with { type: "json" };
+import r1542 from "../locales/da/features/pages/OAuthConsent.json" with { type: "json" };
+import r1543 from "../locales/de/features/pages/OAuthConsent.json" with { type: "json" };
+import r1544 from "../locales/el/features/pages/OAuthConsent.json" with { type: "json" };
+import r1545 from "../locales/es/features/pages/OAuthConsent.json" with { type: "json" };
+import r1546 from "../locales/et/features/pages/OAuthConsent.json" with { type: "json" };
+import r1547 from "../locales/fi/features/pages/OAuthConsent.json" with { type: "json" };
+import r1548 from "../locales/fr/features/pages/OAuthConsent.json" with { type: "json" };
+import r1549 from "../locales/hr/features/pages/OAuthConsent.json" with { type: "json" };
+import r1550 from "../locales/hu/features/pages/OAuthConsent.json" with { type: "json" };
+import r1551 from "../locales/it/features/pages/OAuthConsent.json" with { type: "json" };
+import r1552 from "../locales/lt/features/pages/OAuthConsent.json" with { type: "json" };
+import r1553 from "../locales/lv/features/pages/OAuthConsent.json" with { type: "json" };
+import r1554 from "../locales/nb/features/pages/OAuthConsent.json" with { type: "json" };
+import r1555 from "../locales/nl/features/pages/OAuthConsent.json" with { type: "json" };
+import r1556 from "../locales/pl/features/pages/OAuthConsent.json" with { type: "json" };
+import r1557 from "../locales/pt/features/pages/OAuthConsent.json" with { type: "json" };
+import r1558 from "../locales/ro/features/pages/OAuthConsent.json" with { type: "json" };
+import r1559 from "../locales/ru/features/pages/OAuthConsent.json" with { type: "json" };
+import r1560 from "../locales/sk/features/pages/OAuthConsent.json" with { type: "json" };
+import r1561 from "../locales/sl/features/pages/OAuthConsent.json" with { type: "json" };
+import r1562 from "../locales/sr/features/pages/OAuthConsent.json" with { type: "json" };
+import r1563 from "../locales/sv/features/pages/OAuthConsent.json" with { type: "json" };
+import r1564 from "../locales/tr/features/pages/OAuthConsent.json" with { type: "json" };
+import r1565 from "../locales/uk/features/pages/OAuthConsent.json" with { type: "json" };
+import r1566 from "../locales/en/features/pages/Onboarding.json" with { type: "json" };
+import r1567 from "../locales/bg/features/pages/Onboarding.json" with { type: "json" };
+import r1568 from "../locales/cs/features/pages/Onboarding.json" with { type: "json" };
+import r1569 from "../locales/da/features/pages/Onboarding.json" with { type: "json" };
+import r1570 from "../locales/de/features/pages/Onboarding.json" with { type: "json" };
+import r1571 from "../locales/el/features/pages/Onboarding.json" with { type: "json" };
+import r1572 from "../locales/es/features/pages/Onboarding.json" with { type: "json" };
+import r1573 from "../locales/et/features/pages/Onboarding.json" with { type: "json" };
+import r1574 from "../locales/fi/features/pages/Onboarding.json" with { type: "json" };
+import r1575 from "../locales/fr/features/pages/Onboarding.json" with { type: "json" };
+import r1576 from "../locales/hr/features/pages/Onboarding.json" with { type: "json" };
+import r1577 from "../locales/hu/features/pages/Onboarding.json" with { type: "json" };
+import r1578 from "../locales/it/features/pages/Onboarding.json" with { type: "json" };
+import r1579 from "../locales/lt/features/pages/Onboarding.json" with { type: "json" };
+import r1580 from "../locales/lv/features/pages/Onboarding.json" with { type: "json" };
+import r1581 from "../locales/nb/features/pages/Onboarding.json" with { type: "json" };
+import r1582 from "../locales/nl/features/pages/Onboarding.json" with { type: "json" };
+import r1583 from "../locales/pl/features/pages/Onboarding.json" with { type: "json" };
+import r1584 from "../locales/pt/features/pages/Onboarding.json" with { type: "json" };
+import r1585 from "../locales/ro/features/pages/Onboarding.json" with { type: "json" };
+import r1586 from "../locales/ru/features/pages/Onboarding.json" with { type: "json" };
+import r1587 from "../locales/sk/features/pages/Onboarding.json" with { type: "json" };
+import r1588 from "../locales/sl/features/pages/Onboarding.json" with { type: "json" };
+import r1589 from "../locales/sr/features/pages/Onboarding.json" with { type: "json" };
+import r1590 from "../locales/sv/features/pages/Onboarding.json" with { type: "json" };
+import r1591 from "../locales/tr/features/pages/Onboarding.json" with { type: "json" };
+import r1592 from "../locales/uk/features/pages/Onboarding.json" with { type: "json" };
+import r1593 from "../locales/en/platform/web/PageHeader.json" with { type: "json" };
+import r1594 from "../locales/bg/platform/web/PageHeader.json" with { type: "json" };
+import r1595 from "../locales/cs/platform/web/PageHeader.json" with { type: "json" };
+import r1596 from "../locales/da/platform/web/PageHeader.json" with { type: "json" };
+import r1597 from "../locales/de/platform/web/PageHeader.json" with { type: "json" };
+import r1598 from "../locales/el/platform/web/PageHeader.json" with { type: "json" };
+import r1599 from "../locales/es/platform/web/PageHeader.json" with { type: "json" };
+import r1600 from "../locales/et/platform/web/PageHeader.json" with { type: "json" };
+import r1601 from "../locales/fi/platform/web/PageHeader.json" with { type: "json" };
+import r1602 from "../locales/fr/platform/web/PageHeader.json" with { type: "json" };
+import r1603 from "../locales/hr/platform/web/PageHeader.json" with { type: "json" };
+import r1604 from "../locales/hu/platform/web/PageHeader.json" with { type: "json" };
+import r1605 from "../locales/it/platform/web/PageHeader.json" with { type: "json" };
+import r1606 from "../locales/lt/platform/web/PageHeader.json" with { type: "json" };
+import r1607 from "../locales/lv/platform/web/PageHeader.json" with { type: "json" };
+import r1608 from "../locales/nb/platform/web/PageHeader.json" with { type: "json" };
+import r1609 from "../locales/nl/platform/web/PageHeader.json" with { type: "json" };
+import r1610 from "../locales/pl/platform/web/PageHeader.json" with { type: "json" };
+import r1611 from "../locales/pt/platform/web/PageHeader.json" with { type: "json" };
+import r1612 from "../locales/ro/platform/web/PageHeader.json" with { type: "json" };
+import r1613 from "../locales/ru/platform/web/PageHeader.json" with { type: "json" };
+import r1614 from "../locales/sk/platform/web/PageHeader.json" with { type: "json" };
+import r1615 from "../locales/sl/platform/web/PageHeader.json" with { type: "json" };
+import r1616 from "../locales/sr/platform/web/PageHeader.json" with { type: "json" };
+import r1617 from "../locales/sv/platform/web/PageHeader.json" with { type: "json" };
+import r1618 from "../locales/tr/platform/web/PageHeader.json" with { type: "json" };
+import r1619 from "../locales/uk/platform/web/PageHeader.json" with { type: "json" };
+import r1620 from "../locales/en/features/pages/PeoplePage.json" with { type: "json" };
+import r1621 from "../locales/bg/features/pages/PeoplePage.json" with { type: "json" };
+import r1622 from "../locales/cs/features/pages/PeoplePage.json" with { type: "json" };
+import r1623 from "../locales/da/features/pages/PeoplePage.json" with { type: "json" };
+import r1624 from "../locales/de/features/pages/PeoplePage.json" with { type: "json" };
+import r1625 from "../locales/el/features/pages/PeoplePage.json" with { type: "json" };
+import r1626 from "../locales/es/features/pages/PeoplePage.json" with { type: "json" };
+import r1627 from "../locales/et/features/pages/PeoplePage.json" with { type: "json" };
+import r1628 from "../locales/fi/features/pages/PeoplePage.json" with { type: "json" };
+import r1629 from "../locales/fr/features/pages/PeoplePage.json" with { type: "json" };
+import r1630 from "../locales/hr/features/pages/PeoplePage.json" with { type: "json" };
+import r1631 from "../locales/hu/features/pages/PeoplePage.json" with { type: "json" };
+import r1632 from "../locales/it/features/pages/PeoplePage.json" with { type: "json" };
+import r1633 from "../locales/lt/features/pages/PeoplePage.json" with { type: "json" };
+import r1634 from "../locales/lv/features/pages/PeoplePage.json" with { type: "json" };
+import r1635 from "../locales/nb/features/pages/PeoplePage.json" with { type: "json" };
+import r1636 from "../locales/nl/features/pages/PeoplePage.json" with { type: "json" };
+import r1637 from "../locales/pl/features/pages/PeoplePage.json" with { type: "json" };
+import r1638 from "../locales/pt/features/pages/PeoplePage.json" with { type: "json" };
+import r1639 from "../locales/ro/features/pages/PeoplePage.json" with { type: "json" };
+import r1640 from "../locales/ru/features/pages/PeoplePage.json" with { type: "json" };
+import r1641 from "../locales/sk/features/pages/PeoplePage.json" with { type: "json" };
+import r1642 from "../locales/sl/features/pages/PeoplePage.json" with { type: "json" };
+import r1643 from "../locales/sr/features/pages/PeoplePage.json" with { type: "json" };
+import r1644 from "../locales/sv/features/pages/PeoplePage.json" with { type: "json" };
+import r1645 from "../locales/tr/features/pages/PeoplePage.json" with { type: "json" };
+import r1646 from "../locales/uk/features/pages/PeoplePage.json" with { type: "json" };
+import r1647 from "../locales/en/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1648 from "../locales/bg/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1649 from "../locales/cs/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1650 from "../locales/da/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1651 from "../locales/de/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1652 from "../locales/el/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1653 from "../locales/es/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1654 from "../locales/et/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1655 from "../locales/fi/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1656 from "../locales/fr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1657 from "../locales/hr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1658 from "../locales/hu/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1659 from "../locales/it/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1660 from "../locales/lt/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1661 from "../locales/lv/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1662 from "../locales/nb/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1663 from "../locales/nl/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1664 from "../locales/pl/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1665 from "../locales/pt/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1666 from "../locales/ro/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1667 from "../locales/ru/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1668 from "../locales/sk/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1669 from "../locales/sl/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1670 from "../locales/sr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1671 from "../locales/sv/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1672 from "../locales/tr/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1673 from "../locales/uk/platform/web/PeopleSearchSpotlight.json" with { type: "json" };
+import r1674 from "../locales/en/features/sections/PersonRelationships.json" with { type: "json" };
+import r1675 from "../locales/bg/features/sections/PersonRelationships.json" with { type: "json" };
+import r1676 from "../locales/cs/features/sections/PersonRelationships.json" with { type: "json" };
+import r1677 from "../locales/da/features/sections/PersonRelationships.json" with { type: "json" };
+import r1678 from "../locales/de/features/sections/PersonRelationships.json" with { type: "json" };
+import r1679 from "../locales/el/features/sections/PersonRelationships.json" with { type: "json" };
+import r1680 from "../locales/es/features/sections/PersonRelationships.json" with { type: "json" };
+import r1681 from "../locales/et/features/sections/PersonRelationships.json" with { type: "json" };
+import r1682 from "../locales/fi/features/sections/PersonRelationships.json" with { type: "json" };
+import r1683 from "../locales/fr/features/sections/PersonRelationships.json" with { type: "json" };
+import r1684 from "../locales/hr/features/sections/PersonRelationships.json" with { type: "json" };
+import r1685 from "../locales/hu/features/sections/PersonRelationships.json" with { type: "json" };
+import r1686 from "../locales/it/features/sections/PersonRelationships.json" with { type: "json" };
+import r1687 from "../locales/lt/features/sections/PersonRelationships.json" with { type: "json" };
+import r1688 from "../locales/lv/features/sections/PersonRelationships.json" with { type: "json" };
+import r1689 from "../locales/nb/features/sections/PersonRelationships.json" with { type: "json" };
+import r1690 from "../locales/nl/features/sections/PersonRelationships.json" with { type: "json" };
+import r1691 from "../locales/pl/features/sections/PersonRelationships.json" with { type: "json" };
+import r1692 from "../locales/pt/features/sections/PersonRelationships.json" with { type: "json" };
+import r1693 from "../locales/ro/features/sections/PersonRelationships.json" with { type: "json" };
+import r1694 from "../locales/ru/features/sections/PersonRelationships.json" with { type: "json" };
+import r1695 from "../locales/sk/features/sections/PersonRelationships.json" with { type: "json" };
+import r1696 from "../locales/sl/features/sections/PersonRelationships.json" with { type: "json" };
+import r1697 from "../locales/sr/features/sections/PersonRelationships.json" with { type: "json" };
+import r1698 from "../locales/sv/features/sections/PersonRelationships.json" with { type: "json" };
+import r1699 from "../locales/tr/features/sections/PersonRelationships.json" with { type: "json" };
+import r1700 from "../locales/uk/features/sections/PersonRelationships.json" with { type: "json" };
+import r1701 from "../locales/en/features/sections/PersonTabs.json" with { type: "json" };
+import r1702 from "../locales/bg/features/sections/PersonTabs.json" with { type: "json" };
+import r1703 from "../locales/cs/features/sections/PersonTabs.json" with { type: "json" };
+import r1704 from "../locales/da/features/sections/PersonTabs.json" with { type: "json" };
+import r1705 from "../locales/de/features/sections/PersonTabs.json" with { type: "json" };
+import r1706 from "../locales/el/features/sections/PersonTabs.json" with { type: "json" };
+import r1707 from "../locales/es/features/sections/PersonTabs.json" with { type: "json" };
+import r1708 from "../locales/et/features/sections/PersonTabs.json" with { type: "json" };
+import r1709 from "../locales/fi/features/sections/PersonTabs.json" with { type: "json" };
+import r1710 from "../locales/fr/features/sections/PersonTabs.json" with { type: "json" };
+import r1711 from "../locales/hr/features/sections/PersonTabs.json" with { type: "json" };
+import r1712 from "../locales/hu/features/sections/PersonTabs.json" with { type: "json" };
+import r1713 from "../locales/it/features/sections/PersonTabs.json" with { type: "json" };
+import r1714 from "../locales/lt/features/sections/PersonTabs.json" with { type: "json" };
+import r1715 from "../locales/lv/features/sections/PersonTabs.json" with { type: "json" };
+import r1716 from "../locales/nb/features/sections/PersonTabs.json" with { type: "json" };
+import r1717 from "../locales/nl/features/sections/PersonTabs.json" with { type: "json" };
+import r1718 from "../locales/pl/features/sections/PersonTabs.json" with { type: "json" };
+import r1719 from "../locales/pt/features/sections/PersonTabs.json" with { type: "json" };
+import r1720 from "../locales/ro/features/sections/PersonTabs.json" with { type: "json" };
+import r1721 from "../locales/ru/features/sections/PersonTabs.json" with { type: "json" };
+import r1722 from "../locales/sk/features/sections/PersonTabs.json" with { type: "json" };
+import r1723 from "../locales/sl/features/sections/PersonTabs.json" with { type: "json" };
+import r1724 from "../locales/sr/features/sections/PersonTabs.json" with { type: "json" };
+import r1725 from "../locales/sv/features/sections/PersonTabs.json" with { type: "json" };
+import r1726 from "../locales/tr/features/sections/PersonTabs.json" with { type: "json" };
+import r1727 from "../locales/uk/features/sections/PersonTabs.json" with { type: "json" };
+import r1728 from "../locales/en/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1729 from "../locales/bg/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1730 from "../locales/cs/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1731 from "../locales/da/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1732 from "../locales/de/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1733 from "../locales/el/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1734 from "../locales/es/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1735 from "../locales/et/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1736 from "../locales/fi/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1737 from "../locales/fr/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1738 from "../locales/hr/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1739 from "../locales/hu/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1740 from "../locales/it/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1741 from "../locales/lt/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1742 from "../locales/lv/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1743 from "../locales/nb/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1744 from "../locales/nl/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1745 from "../locales/pl/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1746 from "../locales/pt/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1747 from "../locales/ro/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1748 from "../locales/ru/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1749 from "../locales/sk/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1750 from "../locales/sl/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1751 from "../locales/sr/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1752 from "../locales/sv/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1753 from "../locales/tr/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1754 from "../locales/uk/platform/email/ReminderDigestEmail.json" with { type: "json" };
+import r1755 from "../locales/en/features/pages/SettingsPage.json" with { type: "json" };
+import r1756 from "../locales/bg/features/pages/SettingsPage.json" with { type: "json" };
+import r1757 from "../locales/cs/features/pages/SettingsPage.json" with { type: "json" };
+import r1758 from "../locales/da/features/pages/SettingsPage.json" with { type: "json" };
+import r1759 from "../locales/de/features/pages/SettingsPage.json" with { type: "json" };
+import r1760 from "../locales/el/features/pages/SettingsPage.json" with { type: "json" };
+import r1761 from "../locales/es/features/pages/SettingsPage.json" with { type: "json" };
+import r1762 from "../locales/et/features/pages/SettingsPage.json" with { type: "json" };
+import r1763 from "../locales/fi/features/pages/SettingsPage.json" with { type: "json" };
+import r1764 from "../locales/fr/features/pages/SettingsPage.json" with { type: "json" };
+import r1765 from "../locales/hr/features/pages/SettingsPage.json" with { type: "json" };
+import r1766 from "../locales/hu/features/pages/SettingsPage.json" with { type: "json" };
+import r1767 from "../locales/it/features/pages/SettingsPage.json" with { type: "json" };
+import r1768 from "../locales/lt/features/pages/SettingsPage.json" with { type: "json" };
+import r1769 from "../locales/lv/features/pages/SettingsPage.json" with { type: "json" };
+import r1770 from "../locales/nb/features/pages/SettingsPage.json" with { type: "json" };
+import r1771 from "../locales/nl/features/pages/SettingsPage.json" with { type: "json" };
+import r1772 from "../locales/pl/features/pages/SettingsPage.json" with { type: "json" };
+import r1773 from "../locales/pt/features/pages/SettingsPage.json" with { type: "json" };
+import r1774 from "../locales/ro/features/pages/SettingsPage.json" with { type: "json" };
+import r1775 from "../locales/ru/features/pages/SettingsPage.json" with { type: "json" };
+import r1776 from "../locales/sk/features/pages/SettingsPage.json" with { type: "json" };
+import r1777 from "../locales/sl/features/pages/SettingsPage.json" with { type: "json" };
+import r1778 from "../locales/sr/features/pages/SettingsPage.json" with { type: "json" };
+import r1779 from "../locales/sv/features/pages/SettingsPage.json" with { type: "json" };
+import r1780 from "../locales/tr/features/pages/SettingsPage.json" with { type: "json" };
+import r1781 from "../locales/uk/features/pages/SettingsPage.json" with { type: "json" };
+import r1782 from "../locales/en/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1783 from "../locales/bg/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1784 from "../locales/cs/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1785 from "../locales/da/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1786 from "../locales/de/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1787 from "../locales/el/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1788 from "../locales/es/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1789 from "../locales/et/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1790 from "../locales/fi/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1791 from "../locales/fr/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1792 from "../locales/hr/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1793 from "../locales/hu/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1794 from "../locales/it/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1795 from "../locales/lt/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1796 from "../locales/lv/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1797 from "../locales/nb/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1798 from "../locales/nl/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1799 from "../locales/pl/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1800 from "../locales/pt/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1801 from "../locales/ro/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1802 from "../locales/ru/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1803 from "../locales/sk/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1804 from "../locales/sl/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1805 from "../locales/sr/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1806 from "../locales/sv/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1807 from "../locales/tr/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1808 from "../locales/uk/platform/email/ShareContactEmailBody.json" with { type: "json" };
+import r1809 from "../locales/en/features/modals/ShareContactModal.json" with { type: "json" };
+import r1810 from "../locales/bg/features/modals/ShareContactModal.json" with { type: "json" };
+import r1811 from "../locales/cs/features/modals/ShareContactModal.json" with { type: "json" };
+import r1812 from "../locales/da/features/modals/ShareContactModal.json" with { type: "json" };
+import r1813 from "../locales/de/features/modals/ShareContactModal.json" with { type: "json" };
+import r1814 from "../locales/el/features/modals/ShareContactModal.json" with { type: "json" };
+import r1815 from "../locales/es/features/modals/ShareContactModal.json" with { type: "json" };
+import r1816 from "../locales/et/features/modals/ShareContactModal.json" with { type: "json" };
+import r1817 from "../locales/fi/features/modals/ShareContactModal.json" with { type: "json" };
+import r1818 from "../locales/fr/features/modals/ShareContactModal.json" with { type: "json" };
+import r1819 from "../locales/hr/features/modals/ShareContactModal.json" with { type: "json" };
+import r1820 from "../locales/hu/features/modals/ShareContactModal.json" with { type: "json" };
+import r1821 from "../locales/it/features/modals/ShareContactModal.json" with { type: "json" };
+import r1822 from "../locales/lt/features/modals/ShareContactModal.json" with { type: "json" };
+import r1823 from "../locales/lv/features/modals/ShareContactModal.json" with { type: "json" };
+import r1824 from "../locales/nb/features/modals/ShareContactModal.json" with { type: "json" };
+import r1825 from "../locales/nl/features/modals/ShareContactModal.json" with { type: "json" };
+import r1826 from "../locales/pl/features/modals/ShareContactModal.json" with { type: "json" };
+import r1827 from "../locales/pt/features/modals/ShareContactModal.json" with { type: "json" };
+import r1828 from "../locales/ro/features/modals/ShareContactModal.json" with { type: "json" };
+import r1829 from "../locales/ru/features/modals/ShareContactModal.json" with { type: "json" };
+import r1830 from "../locales/sk/features/modals/ShareContactModal.json" with { type: "json" };
+import r1831 from "../locales/sl/features/modals/ShareContactModal.json" with { type: "json" };
+import r1832 from "../locales/sr/features/modals/ShareContactModal.json" with { type: "json" };
+import r1833 from "../locales/sv/features/modals/ShareContactModal.json" with { type: "json" };
+import r1834 from "../locales/tr/features/modals/ShareContactModal.json" with { type: "json" };
+import r1835 from "../locales/uk/features/modals/ShareContactModal.json" with { type: "json" };
+import r1836 from "../locales/en/features/pages/SingleContactPage.json" with { type: "json" };
+import r1837 from "../locales/bg/features/pages/SingleContactPage.json" with { type: "json" };
+import r1838 from "../locales/cs/features/pages/SingleContactPage.json" with { type: "json" };
+import r1839 from "../locales/da/features/pages/SingleContactPage.json" with { type: "json" };
+import r1840 from "../locales/de/features/pages/SingleContactPage.json" with { type: "json" };
+import r1841 from "../locales/el/features/pages/SingleContactPage.json" with { type: "json" };
+import r1842 from "../locales/es/features/pages/SingleContactPage.json" with { type: "json" };
+import r1843 from "../locales/et/features/pages/SingleContactPage.json" with { type: "json" };
+import r1844 from "../locales/fi/features/pages/SingleContactPage.json" with { type: "json" };
+import r1845 from "../locales/fr/features/pages/SingleContactPage.json" with { type: "json" };
+import r1846 from "../locales/hr/features/pages/SingleContactPage.json" with { type: "json" };
+import r1847 from "../locales/hu/features/pages/SingleContactPage.json" with { type: "json" };
+import r1848 from "../locales/it/features/pages/SingleContactPage.json" with { type: "json" };
+import r1849 from "../locales/lt/features/pages/SingleContactPage.json" with { type: "json" };
+import r1850 from "../locales/lv/features/pages/SingleContactPage.json" with { type: "json" };
+import r1851 from "../locales/nb/features/pages/SingleContactPage.json" with { type: "json" };
+import r1852 from "../locales/nl/features/pages/SingleContactPage.json" with { type: "json" };
+import r1853 from "../locales/pl/features/pages/SingleContactPage.json" with { type: "json" };
+import r1854 from "../locales/pt/features/pages/SingleContactPage.json" with { type: "json" };
+import r1855 from "../locales/ro/features/pages/SingleContactPage.json" with { type: "json" };
+import r1856 from "../locales/ru/features/pages/SingleContactPage.json" with { type: "json" };
+import r1857 from "../locales/sk/features/pages/SingleContactPage.json" with { type: "json" };
+import r1858 from "../locales/sl/features/pages/SingleContactPage.json" with { type: "json" };
+import r1859 from "../locales/sr/features/pages/SingleContactPage.json" with { type: "json" };
+import r1860 from "../locales/sv/features/pages/SingleContactPage.json" with { type: "json" };
+import r1861 from "../locales/tr/features/pages/SingleContactPage.json" with { type: "json" };
+import r1862 from "../locales/uk/features/pages/SingleContactPage.json" with { type: "json" };
+import r1863 from "../locales/en/features/sections/Socials.json" with { type: "json" };
+import r1864 from "../locales/bg/features/sections/Socials.json" with { type: "json" };
+import r1865 from "../locales/cs/features/sections/Socials.json" with { type: "json" };
+import r1866 from "../locales/da/features/sections/Socials.json" with { type: "json" };
+import r1867 from "../locales/de/features/sections/Socials.json" with { type: "json" };
+import r1868 from "../locales/el/features/sections/Socials.json" with { type: "json" };
+import r1869 from "../locales/es/features/sections/Socials.json" with { type: "json" };
+import r1870 from "../locales/et/features/sections/Socials.json" with { type: "json" };
+import r1871 from "../locales/fi/features/sections/Socials.json" with { type: "json" };
+import r1872 from "../locales/fr/features/sections/Socials.json" with { type: "json" };
+import r1873 from "../locales/hr/features/sections/Socials.json" with { type: "json" };
+import r1874 from "../locales/hu/features/sections/Socials.json" with { type: "json" };
+import r1875 from "../locales/it/features/sections/Socials.json" with { type: "json" };
+import r1876 from "../locales/lt/features/sections/Socials.json" with { type: "json" };
+import r1877 from "../locales/lv/features/sections/Socials.json" with { type: "json" };
+import r1878 from "../locales/nb/features/sections/Socials.json" with { type: "json" };
+import r1879 from "../locales/nl/features/sections/Socials.json" with { type: "json" };
+import r1880 from "../locales/pl/features/sections/Socials.json" with { type: "json" };
+import r1881 from "../locales/pt/features/sections/Socials.json" with { type: "json" };
+import r1882 from "../locales/ro/features/sections/Socials.json" with { type: "json" };
+import r1883 from "../locales/ru/features/sections/Socials.json" with { type: "json" };
+import r1884 from "../locales/sk/features/sections/Socials.json" with { type: "json" };
+import r1885 from "../locales/sl/features/sections/Socials.json" with { type: "json" };
+import r1886 from "../locales/sr/features/sections/Socials.json" with { type: "json" };
+import r1887 from "../locales/sv/features/sections/Socials.json" with { type: "json" };
+import r1888 from "../locales/tr/features/sections/Socials.json" with { type: "json" };
+import r1889 from "../locales/uk/features/sections/Socials.json" with { type: "json" };
+import r1890 from "../locales/en/features/sections/TagsInput.json" with { type: "json" };
+import r1891 from "../locales/bg/features/sections/TagsInput.json" with { type: "json" };
+import r1892 from "../locales/cs/features/sections/TagsInput.json" with { type: "json" };
+import r1893 from "../locales/da/features/sections/TagsInput.json" with { type: "json" };
+import r1894 from "../locales/de/features/sections/TagsInput.json" with { type: "json" };
+import r1895 from "../locales/el/features/sections/TagsInput.json" with { type: "json" };
+import r1896 from "../locales/es/features/sections/TagsInput.json" with { type: "json" };
+import r1897 from "../locales/et/features/sections/TagsInput.json" with { type: "json" };
+import r1898 from "../locales/fi/features/sections/TagsInput.json" with { type: "json" };
+import r1899 from "../locales/fr/features/sections/TagsInput.json" with { type: "json" };
+import r1900 from "../locales/hr/features/sections/TagsInput.json" with { type: "json" };
+import r1901 from "../locales/hu/features/sections/TagsInput.json" with { type: "json" };
+import r1902 from "../locales/it/features/sections/TagsInput.json" with { type: "json" };
+import r1903 from "../locales/lt/features/sections/TagsInput.json" with { type: "json" };
+import r1904 from "../locales/lv/features/sections/TagsInput.json" with { type: "json" };
+import r1905 from "../locales/nb/features/sections/TagsInput.json" with { type: "json" };
+import r1906 from "../locales/nl/features/sections/TagsInput.json" with { type: "json" };
+import r1907 from "../locales/pl/features/sections/TagsInput.json" with { type: "json" };
+import r1908 from "../locales/pt/features/sections/TagsInput.json" with { type: "json" };
+import r1909 from "../locales/ro/features/sections/TagsInput.json" with { type: "json" };
+import r1910 from "../locales/ru/features/sections/TagsInput.json" with { type: "json" };
+import r1911 from "../locales/sk/features/sections/TagsInput.json" with { type: "json" };
+import r1912 from "../locales/sl/features/sections/TagsInput.json" with { type: "json" };
+import r1913 from "../locales/sr/features/sections/TagsInput.json" with { type: "json" };
+import r1914 from "../locales/sv/features/sections/TagsInput.json" with { type: "json" };
+import r1915 from "../locales/tr/features/sections/TagsInput.json" with { type: "json" };
+import r1916 from "../locales/uk/features/sections/TagsInput.json" with { type: "json" };
+import r1917 from "../locales/en/features/sections/TagsSettings.json" with { type: "json" };
+import r1918 from "../locales/bg/features/sections/TagsSettings.json" with { type: "json" };
+import r1919 from "../locales/cs/features/sections/TagsSettings.json" with { type: "json" };
+import r1920 from "../locales/da/features/sections/TagsSettings.json" with { type: "json" };
+import r1921 from "../locales/de/features/sections/TagsSettings.json" with { type: "json" };
+import r1922 from "../locales/el/features/sections/TagsSettings.json" with { type: "json" };
+import r1923 from "../locales/es/features/sections/TagsSettings.json" with { type: "json" };
+import r1924 from "../locales/et/features/sections/TagsSettings.json" with { type: "json" };
+import r1925 from "../locales/fi/features/sections/TagsSettings.json" with { type: "json" };
+import r1926 from "../locales/fr/features/sections/TagsSettings.json" with { type: "json" };
+import r1927 from "../locales/hr/features/sections/TagsSettings.json" with { type: "json" };
+import r1928 from "../locales/hu/features/sections/TagsSettings.json" with { type: "json" };
+import r1929 from "../locales/it/features/sections/TagsSettings.json" with { type: "json" };
+import r1930 from "../locales/lt/features/sections/TagsSettings.json" with { type: "json" };
+import r1931 from "../locales/lv/features/sections/TagsSettings.json" with { type: "json" };
+import r1932 from "../locales/nb/features/sections/TagsSettings.json" with { type: "json" };
+import r1933 from "../locales/nl/features/sections/TagsSettings.json" with { type: "json" };
+import r1934 from "../locales/pl/features/sections/TagsSettings.json" with { type: "json" };
+import r1935 from "../locales/pt/features/sections/TagsSettings.json" with { type: "json" };
+import r1936 from "../locales/ro/features/sections/TagsSettings.json" with { type: "json" };
+import r1937 from "../locales/ru/features/sections/TagsSettings.json" with { type: "json" };
+import r1938 from "../locales/sk/features/sections/TagsSettings.json" with { type: "json" };
+import r1939 from "../locales/sl/features/sections/TagsSettings.json" with { type: "json" };
+import r1940 from "../locales/sr/features/sections/TagsSettings.json" with { type: "json" };
+import r1941 from "../locales/sv/features/sections/TagsSettings.json" with { type: "json" };
+import r1942 from "../locales/tr/features/sections/TagsSettings.json" with { type: "json" };
+import r1943 from "../locales/uk/features/sections/TagsSettings.json" with { type: "json" };
+import r1944 from "../locales/en/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1945 from "../locales/bg/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1946 from "../locales/cs/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1947 from "../locales/da/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1948 from "../locales/de/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1949 from "../locales/el/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1950 from "../locales/es/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1951 from "../locales/et/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1952 from "../locales/fi/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1953 from "../locales/fr/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1954 from "../locales/hr/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1955 from "../locales/hu/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1956 from "../locales/it/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1957 from "../locales/lt/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1958 from "../locales/lv/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1959 from "../locales/nb/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1960 from "../locales/nl/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1961 from "../locales/pl/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1962 from "../locales/pt/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1963 from "../locales/ro/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1964 from "../locales/ru/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1965 from "../locales/sk/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1966 from "../locales/sl/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1967 from "../locales/sr/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1968 from "../locales/sv/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1969 from "../locales/tr/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1970 from "../locales/uk/platform/email/TrialEndingEmail.json" with { type: "json" };
+import r1971 from "../locales/en/features/pages/UnavailablePage.json" with { type: "json" };
+import r1972 from "../locales/bg/features/pages/UnavailablePage.json" with { type: "json" };
+import r1973 from "../locales/cs/features/pages/UnavailablePage.json" with { type: "json" };
+import r1974 from "../locales/da/features/pages/UnavailablePage.json" with { type: "json" };
+import r1975 from "../locales/de/features/pages/UnavailablePage.json" with { type: "json" };
+import r1976 from "../locales/el/features/pages/UnavailablePage.json" with { type: "json" };
+import r1977 from "../locales/es/features/pages/UnavailablePage.json" with { type: "json" };
+import r1978 from "../locales/et/features/pages/UnavailablePage.json" with { type: "json" };
+import r1979 from "../locales/fi/features/pages/UnavailablePage.json" with { type: "json" };
+import r1980 from "../locales/fr/features/pages/UnavailablePage.json" with { type: "json" };
+import r1981 from "../locales/hr/features/pages/UnavailablePage.json" with { type: "json" };
+import r1982 from "../locales/hu/features/pages/UnavailablePage.json" with { type: "json" };
+import r1983 from "../locales/it/features/pages/UnavailablePage.json" with { type: "json" };
+import r1984 from "../locales/lt/features/pages/UnavailablePage.json" with { type: "json" };
+import r1985 from "../locales/lv/features/pages/UnavailablePage.json" with { type: "json" };
+import r1986 from "../locales/nb/features/pages/UnavailablePage.json" with { type: "json" };
+import r1987 from "../locales/nl/features/pages/UnavailablePage.json" with { type: "json" };
+import r1988 from "../locales/pl/features/pages/UnavailablePage.json" with { type: "json" };
+import r1989 from "../locales/pt/features/pages/UnavailablePage.json" with { type: "json" };
+import r1990 from "../locales/ro/features/pages/UnavailablePage.json" with { type: "json" };
+import r1991 from "../locales/ru/features/pages/UnavailablePage.json" with { type: "json" };
+import r1992 from "../locales/sk/features/pages/UnavailablePage.json" with { type: "json" };
+import r1993 from "../locales/sl/features/pages/UnavailablePage.json" with { type: "json" };
+import r1994 from "../locales/sr/features/pages/UnavailablePage.json" with { type: "json" };
+import r1995 from "../locales/sv/features/pages/UnavailablePage.json" with { type: "json" };
+import r1996 from "../locales/tr/features/pages/UnavailablePage.json" with { type: "json" };
+import r1997 from "../locales/uk/features/pages/UnavailablePage.json" with { type: "json" };
+import r1998 from "../locales/en/validation.json" with { type: "json" };
+import r1999 from "../locales/bg/validation.json" with { type: "json" };
+import r2000 from "../locales/cs/validation.json" with { type: "json" };
+import r2001 from "../locales/da/validation.json" with { type: "json" };
+import r2002 from "../locales/de/validation.json" with { type: "json" };
+import r2003 from "../locales/el/validation.json" with { type: "json" };
+import r2004 from "../locales/es/validation.json" with { type: "json" };
+import r2005 from "../locales/et/validation.json" with { type: "json" };
+import r2006 from "../locales/fi/validation.json" with { type: "json" };
+import r2007 from "../locales/fr/validation.json" with { type: "json" };
+import r2008 from "../locales/hr/validation.json" with { type: "json" };
+import r2009 from "../locales/hu/validation.json" with { type: "json" };
+import r2010 from "../locales/it/validation.json" with { type: "json" };
+import r2011 from "../locales/lt/validation.json" with { type: "json" };
+import r2012 from "../locales/lv/validation.json" with { type: "json" };
+import r2013 from "../locales/nb/validation.json" with { type: "json" };
+import r2014 from "../locales/nl/validation.json" with { type: "json" };
+import r2015 from "../locales/pl/validation.json" with { type: "json" };
+import r2016 from "../locales/pt/validation.json" with { type: "json" };
+import r2017 from "../locales/ro/validation.json" with { type: "json" };
+import r2018 from "../locales/ru/validation.json" with { type: "json" };
+import r2019 from "../locales/sk/validation.json" with { type: "json" };
+import r2020 from "../locales/sl/validation.json" with { type: "json" };
+import r2021 from "../locales/sr/validation.json" with { type: "json" };
+import r2022 from "../locales/sv/validation.json" with { type: "json" };
+import r2023 from "../locales/tr/validation.json" with { type: "json" };
+import r2024 from "../locales/uk/validation.json" with { type: "json" };
+import r2025 from "../locales/en/platform/website/WebsiteBlog.json" with { type: "json" };
+import r2026 from "../locales/en/platform/website/WebsiteDocs.json" with { type: "json" };
+import r2027 from "../locales/en/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2028 from "../locales/bg/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2029 from "../locales/cs/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2030 from "../locales/da/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2031 from "../locales/de/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2032 from "../locales/el/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2033 from "../locales/es/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2034 from "../locales/et/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2035 from "../locales/fi/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2036 from "../locales/fr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2037 from "../locales/hr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2038 from "../locales/hu/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2039 from "../locales/it/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2040 from "../locales/lt/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2041 from "../locales/lv/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2042 from "../locales/nb/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2043 from "../locales/nl/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2044 from "../locales/pl/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2045 from "../locales/pt/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2046 from "../locales/ro/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2047 from "../locales/ru/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2048 from "../locales/sk/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2049 from "../locales/sl/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2050 from "../locales/sr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2051 from "../locales/sv/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2052 from "../locales/tr/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2053 from "../locales/uk/platform/website/WebsiteLanding.json" with { type: "json" };
+import r2054 from "../locales/en/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2055 from "../locales/bg/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2056 from "../locales/cs/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2057 from "../locales/da/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2058 from "../locales/de/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2059 from "../locales/el/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2060 from "../locales/es/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2061 from "../locales/et/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2062 from "../locales/fi/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2063 from "../locales/fr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2064 from "../locales/hr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2065 from "../locales/hu/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2066 from "../locales/it/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2067 from "../locales/lt/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2068 from "../locales/lv/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2069 from "../locales/nb/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2070 from "../locales/nl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2071 from "../locales/pl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2072 from "../locales/pt/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2073 from "../locales/ro/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2074 from "../locales/ru/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2075 from "../locales/sk/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2076 from "../locales/sl/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2077 from "../locales/sr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2078 from "../locales/sv/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2079 from "../locales/tr/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2080 from "../locales/uk/platform/website/WebsiteLandingVisuals.json" with { type: "json" };
+import r2081 from "../locales/en/platform/website/WebsiteLegal.json" with { type: "json" };
+import r2082 from "../locales/en/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2083 from "../locales/bg/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2084 from "../locales/cs/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2085 from "../locales/da/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2086 from "../locales/de/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2087 from "../locales/el/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2088 from "../locales/es/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2089 from "../locales/et/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2090 from "../locales/fi/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2091 from "../locales/fr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2092 from "../locales/hr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2093 from "../locales/hu/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2094 from "../locales/it/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2095 from "../locales/lt/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2096 from "../locales/lv/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2097 from "../locales/nb/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2098 from "../locales/nl/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2099 from "../locales/pl/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2100 from "../locales/pt/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2101 from "../locales/ro/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2102 from "../locales/ru/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2103 from "../locales/sk/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2104 from "../locales/sl/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2105 from "../locales/sr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2106 from "../locales/sv/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2107 from "../locales/tr/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2108 from "../locales/uk/platform/website/WebsiteNotFound.json" with { type: "json" };
+import r2109 from "../locales/en/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2110 from "../locales/bg/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2111 from "../locales/cs/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2112 from "../locales/da/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2113 from "../locales/de/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2114 from "../locales/el/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2115 from "../locales/es/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2116 from "../locales/et/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2117 from "../locales/fi/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2118 from "../locales/fr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2119 from "../locales/hr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2120 from "../locales/hu/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2121 from "../locales/it/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2122 from "../locales/lt/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2123 from "../locales/lv/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2124 from "../locales/nb/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2125 from "../locales/nl/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2126 from "../locales/pl/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2127 from "../locales/pt/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2128 from "../locales/ro/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2129 from "../locales/ru/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2130 from "../locales/sk/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2131 from "../locales/sl/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2132 from "../locales/sr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2133 from "../locales/sv/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2134 from "../locales/tr/platform/email/WelcomeEmail.json" with { type: "json" };
+import r2135 from "../locales/uk/platform/email/WelcomeEmail.json" with { type: "json" };
 
 import type { SupportedLocale } from "@bondery/schemas/locale/supported-locale";
 
@@ -3306,7 +3333,7 @@ export const resourcesByNamespace: Record<
     tr: r1105,
     uk: r1106,
   },
-  "MobileAuth": {
+  "MissingPage": {
     en: r1107,
     bg: r1108,
     cs: r1109,
@@ -3335,7 +3362,7 @@ export const resourcesByNamespace: Record<
     tr: r1132,
     uk: r1133,
   },
-  "MobileColorPicker": {
+  "MobileAuth": {
     en: r1134,
     bg: r1135,
     cs: r1136,
@@ -3364,7 +3391,7 @@ export const resourcesByNamespace: Record<
     tr: r1159,
     uk: r1160,
   },
-  "MobileContactDetail": {
+  "MobileColorPicker": {
     en: r1161,
     bg: r1162,
     cs: r1163,
@@ -3393,7 +3420,7 @@ export const resourcesByNamespace: Record<
     tr: r1186,
     uk: r1187,
   },
-  "MobileContactIdentity": {
+  "MobileContactDetail": {
     en: r1188,
     bg: r1189,
     cs: r1190,
@@ -3422,7 +3449,7 @@ export const resourcesByNamespace: Record<
     tr: r1213,
     uk: r1214,
   },
-  "MobileContacts": {
+  "MobileContactIdentity": {
     en: r1215,
     bg: r1216,
     cs: r1217,
@@ -3451,7 +3478,7 @@ export const resourcesByNamespace: Record<
     tr: r1240,
     uk: r1241,
   },
-  "MobileCreateContact": {
+  "MobileContacts": {
     en: r1242,
     bg: r1243,
     cs: r1244,
@@ -3480,7 +3507,7 @@ export const resourcesByNamespace: Record<
     tr: r1267,
     uk: r1268,
   },
-  "MobileEmojiPicker": {
+  "MobileCreateContact": {
     en: r1269,
     bg: r1270,
     cs: r1271,
@@ -3509,7 +3536,7 @@ export const resourcesByNamespace: Record<
     tr: r1294,
     uk: r1295,
   },
-  "MobileGroups": {
+  "MobileEmojiPicker": {
     en: r1296,
     bg: r1297,
     cs: r1298,
@@ -3538,7 +3565,7 @@ export const resourcesByNamespace: Record<
     tr: r1321,
     uk: r1322,
   },
-  "MobileNavigation": {
+  "MobileGroups": {
     en: r1323,
     bg: r1324,
     cs: r1325,
@@ -3567,7 +3594,7 @@ export const resourcesByNamespace: Record<
     tr: r1348,
     uk: r1349,
   },
-  "MobileSettings": {
+  "MobileNavigation": {
     en: r1350,
     bg: r1351,
     cs: r1352,
@@ -3596,7 +3623,7 @@ export const resourcesByNamespace: Record<
     tr: r1375,
     uk: r1376,
   },
-  "MobileShareContactEmail": {
+  "MobileSettings": {
     en: r1377,
     bg: r1378,
     cs: r1379,
@@ -3625,7 +3652,7 @@ export const resourcesByNamespace: Record<
     tr: r1402,
     uk: r1403,
   },
-  "MobileTags": {
+  "MobileShareContactEmail": {
     en: r1404,
     bg: r1405,
     cs: r1406,
@@ -3654,7 +3681,7 @@ export const resourcesByNamespace: Record<
     tr: r1429,
     uk: r1430,
   },
-  "NotesEditor": {
+  "MobileTags": {
     en: r1431,
     bg: r1432,
     cs: r1433,
@@ -3683,7 +3710,7 @@ export const resourcesByNamespace: Record<
     tr: r1456,
     uk: r1457,
   },
-  "NotesSlashCommands": {
+  "NotesEditor": {
     en: r1458,
     bg: r1459,
     cs: r1460,
@@ -3712,7 +3739,7 @@ export const resourcesByNamespace: Record<
     tr: r1483,
     uk: r1484,
   },
-  "NotFoundPage": {
+  "NotesSlashCommands": {
     en: r1485,
     bg: r1486,
     cs: r1487,
@@ -3741,7 +3768,7 @@ export const resourcesByNamespace: Record<
     tr: r1510,
     uk: r1511,
   },
-  "OAuthConsent": {
+  "NotFoundPage": {
     en: r1512,
     bg: r1513,
     cs: r1514,
@@ -3770,7 +3797,7 @@ export const resourcesByNamespace: Record<
     tr: r1537,
     uk: r1538,
   },
-  "Onboarding": {
+  "OAuthConsent": {
     en: r1539,
     bg: r1540,
     cs: r1541,
@@ -3799,7 +3826,7 @@ export const resourcesByNamespace: Record<
     tr: r1564,
     uk: r1565,
   },
-  "PageHeader": {
+  "Onboarding": {
     en: r1566,
     bg: r1567,
     cs: r1568,
@@ -3828,7 +3855,7 @@ export const resourcesByNamespace: Record<
     tr: r1591,
     uk: r1592,
   },
-  "PeoplePage": {
+  "PageHeader": {
     en: r1593,
     bg: r1594,
     cs: r1595,
@@ -3857,7 +3884,7 @@ export const resourcesByNamespace: Record<
     tr: r1618,
     uk: r1619,
   },
-  "PeopleSearchSpotlight": {
+  "PeoplePage": {
     en: r1620,
     bg: r1621,
     cs: r1622,
@@ -3886,7 +3913,7 @@ export const resourcesByNamespace: Record<
     tr: r1645,
     uk: r1646,
   },
-  "PersonRelationships": {
+  "PeopleSearchSpotlight": {
     en: r1647,
     bg: r1648,
     cs: r1649,
@@ -3915,7 +3942,7 @@ export const resourcesByNamespace: Record<
     tr: r1672,
     uk: r1673,
   },
-  "PersonTabs": {
+  "PersonRelationships": {
     en: r1674,
     bg: r1675,
     cs: r1676,
@@ -3944,7 +3971,7 @@ export const resourcesByNamespace: Record<
     tr: r1699,
     uk: r1700,
   },
-  "ReminderDigestEmail": {
+  "PersonTabs": {
     en: r1701,
     bg: r1702,
     cs: r1703,
@@ -3973,7 +4000,7 @@ export const resourcesByNamespace: Record<
     tr: r1726,
     uk: r1727,
   },
-  "SettingsPage": {
+  "ReminderDigestEmail": {
     en: r1728,
     bg: r1729,
     cs: r1730,
@@ -4002,7 +4029,7 @@ export const resourcesByNamespace: Record<
     tr: r1753,
     uk: r1754,
   },
-  "ShareContactEmailBody": {
+  "SettingsPage": {
     en: r1755,
     bg: r1756,
     cs: r1757,
@@ -4031,7 +4058,7 @@ export const resourcesByNamespace: Record<
     tr: r1780,
     uk: r1781,
   },
-  "ShareContactModal": {
+  "ShareContactEmailBody": {
     en: r1782,
     bg: r1783,
     cs: r1784,
@@ -4060,7 +4087,7 @@ export const resourcesByNamespace: Record<
     tr: r1807,
     uk: r1808,
   },
-  "SingleContactPage": {
+  "ShareContactModal": {
     en: r1809,
     bg: r1810,
     cs: r1811,
@@ -4089,7 +4116,7 @@ export const resourcesByNamespace: Record<
     tr: r1834,
     uk: r1835,
   },
-  "Socials": {
+  "SingleContactPage": {
     en: r1836,
     bg: r1837,
     cs: r1838,
@@ -4118,7 +4145,7 @@ export const resourcesByNamespace: Record<
     tr: r1861,
     uk: r1862,
   },
-  "TagsInput": {
+  "Socials": {
     en: r1863,
     bg: r1864,
     cs: r1865,
@@ -4147,7 +4174,7 @@ export const resourcesByNamespace: Record<
     tr: r1888,
     uk: r1889,
   },
-  "TagsSettings": {
+  "TagsInput": {
     en: r1890,
     bg: r1891,
     cs: r1892,
@@ -4176,7 +4203,7 @@ export const resourcesByNamespace: Record<
     tr: r1915,
     uk: r1916,
   },
-  "TrialEndingEmail": {
+  "TagsSettings": {
     en: r1917,
     bg: r1918,
     cs: r1919,
@@ -4205,7 +4232,7 @@ export const resourcesByNamespace: Record<
     tr: r1942,
     uk: r1943,
   },
-  "UnavailablePage": {
+  "TrialEndingEmail": {
     en: r1944,
     bg: r1945,
     cs: r1946,
@@ -4234,7 +4261,7 @@ export const resourcesByNamespace: Record<
     tr: r1969,
     uk: r1970,
   },
-  "validation": {
+  "UnavailablePage": {
     en: r1971,
     bg: r1972,
     cs: r1973,
@@ -4263,42 +4290,42 @@ export const resourcesByNamespace: Record<
     tr: r1996,
     uk: r1997,
   },
-  "WebsiteBlog": {
+  "validation": {
     en: r1998,
+    bg: r1999,
+    cs: r2000,
+    da: r2001,
+    de: r2002,
+    el: r2003,
+    es: r2004,
+    et: r2005,
+    fi: r2006,
+    fr: r2007,
+    hr: r2008,
+    hu: r2009,
+    it: r2010,
+    lt: r2011,
+    lv: r2012,
+    nb: r2013,
+    nl: r2014,
+    pl: r2015,
+    pt: r2016,
+    ro: r2017,
+    ru: r2018,
+    sk: r2019,
+    sl: r2020,
+    sr: r2021,
+    sv: r2022,
+    tr: r2023,
+    uk: r2024,
+  },
+  "WebsiteBlog": {
+    en: r2025,
   },
   "WebsiteDocs": {
-    en: r1999,
+    en: r2026,
   },
   "WebsiteLanding": {
-    en: r2000,
-    bg: r2001,
-    cs: r2002,
-    da: r2003,
-    de: r2004,
-    el: r2005,
-    es: r2006,
-    et: r2007,
-    fi: r2008,
-    fr: r2009,
-    hr: r2010,
-    hu: r2011,
-    it: r2012,
-    lt: r2013,
-    lv: r2014,
-    nb: r2015,
-    nl: r2016,
-    pl: r2017,
-    pt: r2018,
-    ro: r2019,
-    ru: r2020,
-    sk: r2021,
-    sl: r2022,
-    sr: r2023,
-    sv: r2024,
-    tr: r2025,
-    uk: r2026,
-  },
-  "WebsiteLandingVisuals": {
     en: r2027,
     bg: r2028,
     cs: r2029,
@@ -4327,39 +4354,39 @@ export const resourcesByNamespace: Record<
     tr: r2052,
     uk: r2053,
   },
-  "WebsiteLegal": {
+  "WebsiteLandingVisuals": {
     en: r2054,
+    bg: r2055,
+    cs: r2056,
+    da: r2057,
+    de: r2058,
+    el: r2059,
+    es: r2060,
+    et: r2061,
+    fi: r2062,
+    fr: r2063,
+    hr: r2064,
+    hu: r2065,
+    it: r2066,
+    lt: r2067,
+    lv: r2068,
+    nb: r2069,
+    nl: r2070,
+    pl: r2071,
+    pt: r2072,
+    ro: r2073,
+    ru: r2074,
+    sk: r2075,
+    sl: r2076,
+    sr: r2077,
+    sv: r2078,
+    tr: r2079,
+    uk: r2080,
+  },
+  "WebsiteLegal": {
+    en: r2081,
   },
   "WebsiteNotFound": {
-    en: r2055,
-    bg: r2056,
-    cs: r2057,
-    da: r2058,
-    de: r2059,
-    el: r2060,
-    es: r2061,
-    et: r2062,
-    fi: r2063,
-    fr: r2064,
-    hr: r2065,
-    hu: r2066,
-    it: r2067,
-    lt: r2068,
-    lv: r2069,
-    nb: r2070,
-    nl: r2071,
-    pl: r2072,
-    pt: r2073,
-    ro: r2074,
-    ru: r2075,
-    sk: r2076,
-    sl: r2077,
-    sr: r2078,
-    sv: r2079,
-    tr: r2080,
-    uk: r2081,
-  },
-  "WelcomeEmail": {
     en: r2082,
     bg: r2083,
     cs: r2084,
@@ -4387,6 +4414,35 @@ export const resourcesByNamespace: Record<
     sv: r2106,
     tr: r2107,
     uk: r2108,
+  },
+  "WelcomeEmail": {
+    en: r2109,
+    bg: r2110,
+    cs: r2111,
+    da: r2112,
+    de: r2113,
+    el: r2114,
+    es: r2115,
+    et: r2116,
+    fi: r2117,
+    fr: r2118,
+    hr: r2119,
+    hu: r2120,
+    it: r2121,
+    lt: r2122,
+    lv: r2123,
+    nb: r2124,
+    nl: r2125,
+    pl: r2126,
+    pt: r2127,
+    ro: r2128,
+    ru: r2129,
+    sk: r2130,
+    sl: r2131,
+    sr: r2132,
+    sv: r2133,
+    tr: r2134,
+    uk: r2135,
   },
 };
 
