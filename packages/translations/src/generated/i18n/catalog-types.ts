@@ -665,6 +665,7 @@ export type EmptyPageCatalog = {
   MembersTitle: string;
   PeopleText: string;
   PeopleTitle: string;
+  TagsTitle: string;
 };
 
 export type EnrichFromLinkedInCatalog = {
@@ -3294,16 +3295,19 @@ export type TagsSettingsCatalog = {
   DeleteConfirmTitle: string;
   DeleteErrorDescription: string;
   DeleteErrorTitle: string;
+  Description: string;
   EditTitle: string;
   LabelLabel: string;
   LabelPlaceholder: string;
   LoadContactsErrorDescription: string;
+  LoadErrorTitle: string;
   LoadingMoreLabel: string;
   LoadMembersErrorDescription: string;
   LoadMoreError: string;
   LoadMoreRetry: string;
   ManageTags: string;
   NoPeopleFound: string;
+  NoPeopleYet: string;
   PeopleWithTagLabel: string;
   SaveButton: string;
   SaveErrorDescription: string;
@@ -3890,11 +3894,11 @@ export interface Catalog {
   "ContactPreferenceSection": ContactPreferenceSectionCatalog;
   "ContactsTable": ContactsTableCatalog;
   "EmailChrome": EmailChromeCatalog;
+  "EmptyPage": EmptyPageCatalog;
   "EnrichFromLinkedIn": EnrichFromLinkedInCatalog;
   "EnrichRecommendationCard": EnrichRecommendationCardCatalog;
   "ExtensionPopup": ExtensionPopupCatalog;
   "ExtensionSocialButtons": ExtensionSocialButtonsCatalog;
-  "EmptyPage": EmptyPageCatalog;
   "ExtensionVersionCheck": ExtensionVersionCheckCatalog;
   "FeedbackEmail": FeedbackEmailCatalog;
   "FeedbackPage": FeedbackPageCatalog;

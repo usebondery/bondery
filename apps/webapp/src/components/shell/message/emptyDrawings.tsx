@@ -13,10 +13,15 @@ type EmptyArtName =
   | "interactions"
   | "keepInTouch"
   | "members"
-  | "people";
+  | "people"
+  | "tags";
 
 const inkGap = cn(shared["inkDots"], shared["gap"]);
 const lateInkGap = cn(shared["inkDots"], shared["lateGap"]);
+
+/** A tag that hangs from its hole at 48, 35. */
+const TAG_SHAPE =
+  "M41 15.5l-18 15a14 14 0 0 0-5 10.7V76a13 13 0 0 0 13 13h34a13 13 0 0 0 13-13V41.2a14 14 0 0 0-5-10.7l-18-15a11 11 0 0 0-14 0z";
 
 /** Dots mark the place that waits for the first item. */
 const EMPTY_DRAWINGS: Record<EmptyArtName, ReactElement> = {
@@ -143,6 +148,17 @@ const EMPTY_DRAWINGS: Record<EmptyArtName, ReactElement> = {
         <Bust className={shared["inkDots"]} radius={9.5} top={27} x={59} />
       </g>
     </g>
+  ),
+  // Two tags swing on one hook, and the front one has no name.
+  tags: (
+    <>
+      <path className={classes["backTag"]} d={TAG_SHAPE} fill={TINT} />
+      <g className={classes["frontTag"]}>
+        <path d={TAG_SHAPE} fill={LIGHT} />
+        <circle cx="48" cy="35" fill={INK} r="6" />
+        <path className={lateInkGap} d="M33 59h30M33 72h17" />
+      </g>
+    </>
   ),
 };
 

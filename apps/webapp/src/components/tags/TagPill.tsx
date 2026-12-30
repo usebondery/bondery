@@ -1,5 +1,5 @@
 import { Group, Text, Tooltip, UnstyledButton } from "@mantine/core";
-import { IconPencil, IconPlus, IconX } from "@tabler/icons-react";
+import { IconPlus, IconX } from "@tabler/icons-react";
 import { cn } from "cn";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 
@@ -13,7 +13,6 @@ interface TagPillProps {
   preventInputBlur?: boolean;
   removeTooltipLabel?: string;
   showAddIcon?: boolean;
-  showEditIcon?: boolean;
   size?: "xs" | "sm" | "md";
   tooltipLabel?: string;
 }
@@ -23,7 +22,6 @@ export function TagPill({
   color,
   onClick,
   tooltipLabel,
-  showEditIcon = false,
   showAddIcon = false,
   preventInputBlur = false,
   className,
@@ -77,7 +75,6 @@ export function TagPill({
             <Text c="inherit" fw={500} size={resolved.font}>
               {label}
             </Text>
-            {showEditIcon ? <IconPencil size={14} /> : null}
             {showAddIcon ? <IconPlus size={14} /> : null}
           </UnstyledButton>
         </Tooltip>

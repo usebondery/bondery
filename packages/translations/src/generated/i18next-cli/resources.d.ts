@@ -2670,16 +2670,19 @@ export default interface Resources {
     "DeleteConfirmTitle": "Delete tag?",
     "DeleteErrorDescription": "Failed to delete the tag.",
     "DeleteErrorTitle": "Couldn't delete the tag",
+    "Description": "Labels for what people have in common, like Alumni or Investors.",
     "EditTitle": "Edit tag",
     "LabelLabel": "Label",
     "LabelPlaceholder": "Tag name",
     "LoadContactsErrorDescription": "Failed to load contacts.",
+    "LoadErrorTitle": "Couldn't load the tags",
     "LoadMembersErrorDescription": "Failed to load tag members.",
     "LoadMoreError": "Couldn't load more people.",
     "LoadMoreRetry": "Retry",
     "LoadingMoreLabel": "Loading more…",
     "ManageTags": "Manage tags",
     "NoPeopleFound": "No people found",
+    "NoPeopleYet": "No people yet",
     "PeopleWithTagLabel": "People with this tag",
     "SaveButton": "Save",
     "SaveErrorDescription": "Failed to save the tag.",
@@ -3225,10 +3228,6 @@ export default interface Resources {
     "NothingFound": "No actions found",
     "SearchPlaceholder": "Search actions or navigate…"
   },
-  "platform/web/MissingPage": {
-    "ChatAction": "Start a new chat",
-    "ChatText": "This chat may have been deleted, or may belong to another account.",
-  },
   "platform/web/EmptyPage": {
     "DuplicatesText": "When two people look like the same person, they appear here.",
     "DuplicatesTitle": "No duplicates to merge",
@@ -3242,7 +3241,12 @@ export default interface Resources {
     "MembersText": "Add the people who belong here, so you find them in one place.",
     "MembersTitle": "No people in this group yet",
     "PeopleText": "Add the first person you want to remember.",
-    "PeopleTitle": "No people yet"
+    "PeopleTitle": "No people yet",
+    "TagsTitle": "No tags yet"
+  },
+  "platform/web/MissingPage": {
+    "ChatAction": "Start a new chat",
+    "ChatText": "This chat may have been deleted, or may belong to another account.",
     "ChatTitle": "Chat not found",
     "GroupAction": "Go to Groups",
     "GroupText": "This group may have been deleted, or may belong to another account.",

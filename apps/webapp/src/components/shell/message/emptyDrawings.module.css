@@ -94,6 +94,18 @@
   animation: rock 900ms var(--start) both;
 }
 
+.backTag,
+.frontTag {
+  transform-origin: 48px 35px;
+  animation: rock 900ms var(--start) both;
+}
+
+/* It rests beside the front tag. The swing adds to this angle. */
+.backTag {
+  rotate: 20deg;
+  animation-delay: calc(var(--start) + 90ms);
+}
+
 @keyframes merge {
   60% {
     opacity: 1;

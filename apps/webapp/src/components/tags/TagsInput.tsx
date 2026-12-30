@@ -224,7 +224,6 @@ export function TagsInput({
                 preventInputBlur
                 removeTooltipLabel={t("RemoveTagTooltip")}
                 showAddIcon={false}
-                showEditIcon={false}
                 tooltipLabel={onEdit ? editTooltip : undefined}
               />
             ))}
@@ -312,7 +311,6 @@ export function TagsInput({
                       label={tag.label}
                       preventInputBlur
                       showAddIcon={true}
-                      showEditIcon={false}
                       tooltipLabel={t("AddTagTooltip")}
                     />
                   </Combobox.Option>

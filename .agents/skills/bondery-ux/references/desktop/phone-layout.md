@@ -58,6 +58,8 @@ How a page in **`apps/webapp`** changes below Mantine `sm` (48em). This is the p
     - Leave the description out when the title says enough, as for Theme and Language.
     - Set `kind`: a `field` or an `action` spans the row below the text on a phone. A `switch` stays at the end of the row.
     - A group with one add button passes it as `action`. It sits at the end of the heading on desktop. On a phone it sits below the description, at full width. Do not put it at the end of the list.
+    - A section that is one list, such as Tags, has a group without a `title`: the page title says it. The `description` and the `action` still show above the card.
+    - Tags are `TagRow` elements: a dot in the tag color, the name in the normal text color, the count and up to three faces. The whole row opens the editor, so it has no three dots. Pills are for a tag on a person.
     - Show what is connected on the page, never only inside a dialog. Each item is a `ConnectionRow`: icon, name, when it was last used, the start of an API key, an optional access label, and three dots. The access label is at the end of the row, and below the text on a phone. The dots open `RowActionsMenu`, which is a menu on desktop and a sheet on a phone. Rename opens a dialog with one field.
     - The icon is a `ThemeIcon` with `variant="plain"`: a glyph is black on light and white on dark, without a tile. A brand logo keeps its colors.
     - Tiles are cards already, so set `isPlain` on their group.

@@ -23,6 +23,7 @@ interface SettingsGroupProps {
   id?: string;
   /** The children are cards already, such as import tiles, so the group adds no card. */
   isPlain?: boolean;
+  /** Leave it out when the page title says the same. The description and the action still show. */
   title?: string;
 }
 
@@ -38,17 +39,19 @@ export function SettingsGroup({
 }: SettingsGroupProps) {
   return (
     <Box component="section" id={id} style={{ scrollMarginTop: "var(--mantine-spacing-md)" }}>
-      {title ? (
+      {title || description || action ? (
         <div className={styles.heading}>
           <div>
-            <Group gap={4}>
-              <Title fw={600} order={2} size="sm">
-                {title}
-              </Title>
-              {help}
-            </Group>
+            {title ? (
+              <Group gap={4}>
+                <Title fw={600} order={2} size="sm">
+                  {title}
+                </Title>
+                {help}
+              </Group>
+            ) : null}
             {description ? (
-              <Text c="dimmed" size="xs">
+              <Text c="dimmed" size={title ? "xs" : "sm"}>
                 {description}
               </Text>
             ) : null}

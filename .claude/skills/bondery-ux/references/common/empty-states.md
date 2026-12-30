@@ -52,7 +52,7 @@ Opportunity framing, not apology. See [ux-writing.md](./ux-writing.md).
 
 Use `EmptyState` (`components/shell/message/EmptyState.tsx`) below the `PageHeader`.
 
-- `art`: a drawing made for that page: `people`, `groups`, `members`, `interactions`, `keepInTouch`, `graph`, `duplicates` or `hidden`. Do not reuse one for another type, and do not use a plain icon. Add a new one to `emptyDrawings.tsx`.
+- `art`: a drawing made for that page: `people`, `groups`, `members`, `interactions`, `keepInTouch`, `graph`, `duplicates`, `hidden` or `tags`. Do not reuse one for another type, and do not use a plain icon. Add a new one to `emptyDrawings.tsx`.
 - A drawing says two things: the type (a folder, a calendar, an address book) and that it is empty. Dots outline the place that waits for the first item.
 - `title`: what is not there, such as "No groups yet". `text`: one sentence on what appears here or why it helps.
 - `action`: one pill button with an icon. It does the first step itself. Use a link only when the step is on another page. Use the label and icon that the header action has.
