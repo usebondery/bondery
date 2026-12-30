@@ -2270,7 +2270,6 @@ export type SettingsPageCatalog = {
     AddToGrokButton: string;
     AddToHermesButton: string;
     AssistantLinksTitle: string;
-    ClientsLabel: string;
     CopiedButton: string;
     CopyButton: string;
     CouldNotRevoke: string;
@@ -2333,7 +2332,6 @@ export type SettingsPageCatalog = {
     PermissionReadLabel: string;
     RevealAlertDescription: string;
     RevealAlertTitle: string;
-    RevokeTooltip: string;
     SaveButton: string;
     SecretCodeLabel: string;
     TestRequestLabel: string;
@@ -2359,8 +2357,6 @@ export type SettingsPageCatalog = {
     CreateErrorTitle: string;
     CreateModalTitle: string;
     DeleteMessage: string;
-    DeviceActionsLabel: string;
-    DevicesLabel: string;
     DisconnectDeviceAction: string;
     DisconnectDeviceConfirm: string;
     DisconnectDeviceTitle: string;
@@ -2399,7 +2395,6 @@ export type SettingsPageCatalog = {
     SectionDescription: string;
     SectionTitle: string;
     ServerField: string;
-    SetUpAction: string;
     ShowLabel: string;
     StaleTooltip: string;
     StaysItem1: string;
@@ -2866,7 +2861,6 @@ export type SettingsPageCatalog = {
     LinkedButCannotUnlink: string;
     LinkedIn: string;
     LinkingAccount: string;
-    ManageAction: string;
     MustHaveOneMethod: string;
     NotConnected: string;
     NotInstalled: string;
@@ -2976,7 +2970,6 @@ export type SettingsPageCatalog = {
       CouldNotRename: string;
       CreateErrorDescription: string;
       CreateErrorTitle: string;
-      DeleteAriaLabel: string;
       DeleteMessage: string;
       DeleteTitle: string;
       Description: string;
@@ -2988,7 +2981,6 @@ export type SettingsPageCatalog = {
       NameField: string;
       NameTemplate: string;
       NeverUsed: string;
-      RevokeTooltip: string;
       Title: string;
       UnsupportedTooltip: string;
     };
