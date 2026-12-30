@@ -8,7 +8,7 @@ description: >
   interaction patterns, including create more, repeatable create, stay open after create, PWA sidebar menu,
   or when designing how an AI agent recovers from a tool error or reports a defect.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   namespace: bondery
 ---
 
@@ -49,6 +49,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - Repetitive web create modals include Create more (or pass `repeatable: false` for nested pickers) — see [create-more.md](references/desktop/create-more.md)
 - Webapp phone/PWA opens the existing sidebar via a thin `AppShellHeader` menu — never Expo tabs/FAB, never a `PageHeader` burger — see [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)
 - Webapp below `sm`: page actions float as icon buttons, toolbars show only icons, modals are bottom sheets, item menus are a kebab — see [phone-layout.md](references/desktop/phone-layout.md)
+- The sign-in methods keep one fixed order. The last used method is filled and has a badge inside the button. It never moves — see [login.md](references/product/login.md)
 - Expo native: do not stack sibling routes on rapid taps; block navigation while a transition or destination load is in flight — see [navigation.md](references/mobile/navigation.md)
 - Agent tools (MCP, chat) return a structured error with WHAT, WHY, and HOW, plus `doc_url` — never a bare failure string. See [agent-interfaces.md](references/common/agent-interfaces.md)
 
@@ -79,6 +80,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | Mobile stack / rapid taps                       | [references/mobile/navigation.md](references/mobile/navigation.md)                                                               |
 | Mobile tab tap → search focus                   | [references/mobile/tab-search-focus.md](references/mobile/tab-search-focus.md)                                                   |
 | Onboarding / import                             | [references/product/onboarding.md](references/product/onboarding.md), [import-flow.md](references/product/import-flow.md)        |
+| Log in / confirm it’s you                       | [references/product/login.md](references/product/login.md)                                                                       |
 | Outage / session recovery                       | [references/product/page-navigation-resume.md](references/product/page-navigation-resume.md)                                     |
 
 ## UX checklist (before merge)

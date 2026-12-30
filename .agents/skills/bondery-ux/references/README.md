@@ -66,4 +66,5 @@ Webapp on a phone is **not** this folder — see [desktop/mobile-pwa-shell.md](.
 | ---------------------------------------------------------------- | ------------------------------------------- |
 | [page-navigation-resume.md](./product/page-navigation-resume.md) | Return intent after outage / session expiry |
 | [onboarding.md](./product/onboarding.md)                         | Wizard, Getting Started rail                |
+| [login.md](./product/login.md)                                   | Order and style of the sign-in methods      |
 | [import-flow.md](./product/import-flow.md)                       | Social + vCard import modals                |

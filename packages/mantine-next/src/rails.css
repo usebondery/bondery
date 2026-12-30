@@ -16,15 +16,11 @@
   flex-shrink: 0;
   flex-wrap: nowrap;
   min-width: 100%;
-  isolation: isolate;
 }
 
-/* Grey track: Mantine's ::before is a bordered box; a background bar can round.
-   It sits above the tabs, so the hover surface of a tab does not cover it. */
+/* Grey track: Mantine's ::before is a bordered box; a background bar can round. */
 .appTabsList.appTabsList::before {
-  z-index: 1;
   block-size: var(--rail-size);
-  pointer-events: none;
   background: var(--mantine-color-default-border);
   border: 0;
   border-radius: var(--rail-radius);
@@ -49,20 +45,21 @@
   background-color: var(--mantine-primary-color-light);
 }
 
-/* The active tab sits above the track, because it draws its own segment there. */
-.appTabsTab.appTabsTab[data-active] {
-  z-index: 2;
-}
-
-/* Active segment on the track, rounded like the TOC indicator. */
+/* Segment on the track, rounded like the TOC indicator: black or white under a hovered tab,
+   and the primary color under the active one. */
+.appTabsTab.appTabsTab:hover::after,
 .appTabsTab.appTabsTab[data-active]::after {
   position: absolute;
   inset-block-end: 0;
   inset-inline: 0;
   block-size: var(--rail-size);
   content: "";
-  background: var(--mantine-primary-color-filled);
+  background: var(--mantine-color-bright);
   border-radius: var(--rail-radius);
+}
+
+.appTabsTab.appTabsTab[data-active]::after {
+  background: var(--mantine-primary-color-filled);
 }
 
 /* Divider: same rounded-rail drawing at Mantine's default 1px thickness (the
