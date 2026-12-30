@@ -11,8 +11,6 @@ export interface ListRowAction extends Pick<PhoneAction, "color" | "icon" | "key
 
 export interface RowActionsMenuProps {
   actions: ListRowAction[];
-  /** A line above the actions that helps to tell the row apart, such as the start of a key. */
-  description?: ReactNode;
   /** Accessible name of the three-dot button. Include the name of the row. */
   label: string;
   sheetIcon: ReactNode;
@@ -23,7 +21,6 @@ export interface RowActionsMenuProps {
 /** Three-dot button of a list row: a menu on desktop, a sheet below `sm`. */
 export function RowActionsMenu({
   actions,
-  description,
   label,
   sheetIcon,
   title,
@@ -39,7 +36,6 @@ export function RowActionsMenu({
             <DotsMenuButton aria-label={label} opened={menuOpened} size="lg" variant="subtle" />
           </Menu.Target>
           <Menu.Dropdown>
-            {description ? <Menu.Label>{description}</Menu.Label> : null}
             {actions.map((action) => (
               <MenuItem
                 color={action.color}
@@ -65,7 +61,6 @@ export function RowActionsMenu({
       </Box>
       <PhoneActionSheet
         actionGroups={[actions]}
-        description={description}
         icon={sheetIcon}
         onAction={(action) => action.onClick()}
         onClose={() => setSheetOpened(false)}

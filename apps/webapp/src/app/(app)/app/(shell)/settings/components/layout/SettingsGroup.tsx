@@ -12,7 +12,7 @@ const styles = {
 };
 
 interface SettingsGroupProps {
-  /** The one button of the group, such as "Add passkey". It sits below the description. */
+  /** The one button of the group, such as "Add passkey". It sits at the end of the heading, and below it on a phone. */
   action?: ReactNode;
   /** `SettingsRow` and `SettingsBlock` elements, or tiles with `isPlain`. */
   children: ReactNode;
@@ -40,17 +40,19 @@ export function SettingsGroup({
     <Box component="section" id={id} style={{ scrollMarginTop: "var(--mantine-spacing-md)" }}>
       {title ? (
         <div className={styles.heading}>
-          <Group gap={4}>
-            <Title fw={600} order={2} size="sm">
-              {title}
-            </Title>
-            {help}
-          </Group>
-          {description ? (
-            <Text c="dimmed" size="xs">
-              {description}
-            </Text>
-          ) : null}
+          <div>
+            <Group gap={4}>
+              <Title fw={600} order={2} size="sm">
+                {title}
+              </Title>
+              {help}
+            </Group>
+            {description ? (
+              <Text c="dimmed" size="xs">
+                {description}
+              </Text>
+            ) : null}
+          </div>
           {action ? <div className={styles.action}>{action}</div> : null}
         </div>
       ) : null}

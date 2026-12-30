@@ -38,6 +38,14 @@
   --rail-radius: 999px;
 }
 
+/* ThemeIcon variant="plain": the bare icon, black on light and white on dark. For glyphs such as a
+   key. Brand logos keep their own colors in every variant. */
+.mantine-ThemeIcon-root[data-variant="plain"] {
+  color: var(--mantine-color-bright);
+  background: transparent;
+  border-color: transparent;
+}
+
 .pressableCard {
   display: block;
   color: inherit;

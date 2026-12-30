@@ -3,7 +3,7 @@
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate, HelpButton } from "@bondery/mantine-next";
 import { API_KEY_LIMITS, type ApiKeyCreated, type ApiKeyListItem } from "@bondery/schemas";
-import { Button, Code, Text, Tooltip } from "@mantine/core";
+import { Button, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconKey, IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
 import { ensureFreshIdentity } from "@/lib/auth/reconfirm";
@@ -84,7 +84,7 @@ function ApiKeyRow({ apiKey, onDelete }: { apiKey: ApiKeyListItem; onDelete: () 
         neverUsed: t("NeverUsed"),
       })}
       icon={<IconKey size={CONNECTION_ICON_PX} stroke={1.5} />}
-      menuDescription={<Code>{apiKey.keyPrefix}</Code>}
+      keyStart={apiKey.keyPrefix}
       name={apiKey.label}
     />
   );

@@ -4,7 +4,7 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { BrandMark, errorNotificationTemplate } from "@bondery/mantine-next";
 import { CARDDAV_LIMITS, type CarddavDevice } from "@bondery/schemas";
-import { Button, Code, Text, Tooltip } from "@mantine/core";
+import { Button, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
   IconAddressBook,
@@ -139,7 +139,6 @@ function DeviceRow({ device, onDisconnect, onResume, onRotate }: DeviceRowProps)
       detailTooltip={isPaused ? t("PausedTooltip") : sync.tooltip}
       icon={<ClientMark kind={kind} />}
       iconTooltip={clientLabel(kind)}
-      menuDescription={<Code>{device.keyStart}</Code>}
       name={device.name}
     />
   );

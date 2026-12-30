@@ -3,12 +3,18 @@
   Literal breakpoint: custom properties are not valid in media queries.
 */
 .heading {
+  display: flex;
+  gap: var(--mantine-spacing-md);
+  align-items: center;
+  justify-content: space-between;
   padding-inline: var(--mantine-spacing-xs);
   margin-block-end: var(--mantine-spacing-xs);
 }
 
+/* The heading is inset, and the button lines up with the card. */
 .action {
-  margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  flex-shrink: 0;
+  margin-inline-end: calc(-1 * var(--mantine-spacing-xs));
 }
 
 /* The card clips its rows, so the first and the last one take its corners. */
@@ -24,7 +30,7 @@
 .row + .row::before {
   position: absolute;
   inset-block-start: 0;
-  inset-inline: var(--mantine-spacing-md) 0;
+  inset-inline: 0;
   content: "";
   border-block-start: 1px solid var(--mantine-color-default-border);
 }
@@ -65,8 +71,12 @@
     inline-size: 100%;
   }
 
-  /* The heading is inset, and a full-width button lines up with the card. */
+  .heading {
+    display: block;
+  }
+
   .action {
+    margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-md);
     margin-inline: calc(-1 * var(--mantine-spacing-xs));
   }
 
@@ -105,9 +115,4 @@
     order: 1;
     padding-inline-start: calc(2rem + var(--mantine-spacing-sm));
   }
-}
-
-/* The line starts below the text, past the 32px icon. */
-.row + .connection::before {
-  inset-inline-start: calc(var(--mantine-spacing-md) + 2rem + var(--mantine-spacing-sm));
 }

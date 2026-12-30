@@ -3,14 +3,14 @@
 import { type ListRowAction, RowActionsMenu } from "@bondery/mantine-next";
 import { Box, Text, ThemeIcon, Tooltip } from "@mantine/core";
 import { cn } from "cn";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import classes from "./SettingsGroup.module.css";
 
 interface ConnectionRowProps {
   actions: ListRowAction[];
-  /** Access level, below the detail. */
-  badge?: ReactNode;
+  /** Access level: at the end of the row, and below the text on a phone. */
+  badge?: ReactElement;
   /** A button that must stay in view, such as Resume on a paused device. */
   control?: ReactNode;
   /** When it was last used, synced or connected. */
@@ -21,8 +21,8 @@ interface ConnectionRowProps {
   /** A glyph shows black or white. A brand logo keeps its colors. */
   icon: ReactNode;
   iconTooltip?: string;
-  /** Shown above the actions, such as the start of a key. */
-  menuDescription?: ReactNode;
+  /** Start of a key, below the detail. */
+  keyStart?: string;
   name: string;
 }
 
@@ -36,7 +36,7 @@ export function ConnectionRow({
   detailTooltip,
   icon,
   iconTooltip,
-  menuDescription,
+  keyStart,
   name,
 }: ConnectionRowProps) {
   const t = useSettingsPageTranslations("Connections");
@@ -58,12 +58,25 @@ export function ConnectionRow({
             {detail}
           </Text>
         </Tooltip>
-        {badge ? <Box mt={6}>{badge}</Box> : null}
+        {keyStart ? (
+          <Text c="dimmed" ff="monospace" size="xs" style={{ overflowWrap: "anywhere" }}>
+            {keyStart}
+          </Text>
+        ) : null}
+        {badge ? (
+          <Box hiddenFrom="sm" mt={6}>
+            {badge}
+          </Box>
+        ) : null}
       </Box>
+      {badge ? (
+        <Box style={{ flexShrink: 0 }} visibleFrom="sm">
+          {badge}
+        </Box>
+      ) : null}
       {control ? <div className={classes["connectionControl"]}>{control}</div> : null}
       <RowActionsMenu
         actions={actions}
-        description={menuDescription}
         label={t("ActionsLabel", { name })}
         sheetIcon={icon}
         title={name}
