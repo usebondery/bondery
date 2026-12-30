@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} vrea să folosească contul Bondery <email>{email}</email>.",
   "Approve": "Aproba",
   "ChromeExtensionClientName": "Extensia Chrome Bondery",
+  "ConnectTitle": "Conectezi {app}?",
   "Deny": "Refuza",
   "Description": "{clientName} cere acces la contul tău Bondery.",
   "ErrorTitle": "Nu s-a putut autoriza",
+  "FailedText": "Cererea nu mai este valabilă. Întoarce-te în aplicație și conectează-te din nou.",
+  "FailedTitle": "Nu s-a putut conecta",
   "InvalidRequest": "Cerere de autorizare nevalidă.",
   "LoopbackWarning": "Această aplicație rulează pe acest computer (localhost). Continuă doar dacă tu ai pornit-o.",
   "MissingAuthorizationId": "Lipsește cererea de autorizare. Încearcă din nou din aplicație.",

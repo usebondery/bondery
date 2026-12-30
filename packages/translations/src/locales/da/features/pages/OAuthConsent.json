@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} vil bruge Bondery-kontoen <email>{email}</email>.",
   "Approve": "Godkend",
   "ChromeExtensionClientName": "Bondery Chrome-udvidelse",
+  "ConnectTitle": "Forbind {app}?",
   "Deny": "Neka",
   "Description": "{clientName} vil komma åt ditt Bondery-konto.",
   "ErrorTitle": "Kunne ikke godkende",
+  "FailedText": "Denne anmodning er ikke længere gyldig. Gå tilbage til appen, og forbind igen.",
+  "FailedTitle": "Kunne ikke forbinde",
   "InvalidRequest": "Ogiltig auktoriseringsbegeran.",
   "LoopbackWarning": "Appen kører på den her datorn (localhost). Fortsæt bara om du startade den selv.",
   "MissingAuthorizationId": "Auktoriseringsbegeran saknas. FörSøg igen via appen.",

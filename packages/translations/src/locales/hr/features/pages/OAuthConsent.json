@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} želi koristiti Bondery račun <email>{email}</email>.",
   "Approve": "Odobriti",
   "ChromeExtensionClientName": "Bondery Chrome proširenje",
+  "ConnectTitle": "Povezati {app}?",
   "Deny": "Odbiti",
   "Description": "{clientName} traži pristup tvom Bondery računu.",
   "ErrorTitle": "Nije moguće autorizirati",
+  "FailedText": "Ovaj zahtjev više nije valjan. Vrati se u aplikaciju i ponovno se poveži.",
+  "FailedTitle": "Povezivanje nije uspjelo",
   "InvalidRequest": "Nevaljan zahtjev za autorizaciju.",
   "LoopbackWarning": "Ova aplikacija radi na ovom računalu (localhost). Nastavi samo ako si je ti pokrenuo.",
   "MissingAuthorizationId": "Nedostaje zahtjev za autorizaciju. Pokušaj ponovno iz aplikacije.",

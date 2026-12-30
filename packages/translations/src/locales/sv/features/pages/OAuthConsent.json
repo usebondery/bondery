@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} vill använda Bondery-kontot <email>{email}</email>.",
   "Approve": "Godkänn",
   "ChromeExtensionClientName": "Bondery Chrome-tillägg",
+  "ConnectTitle": "Ansluta {app}?",
   "Deny": "Neka",
   "Description": "{clientName} vill komma åt ditt Bondery-konto.",
   "ErrorTitle": "Det gick inte att auktorisera",
+  "FailedText": "Begäran är inte längre giltig. Gå tillbaka till appen och anslut igen.",
+  "FailedTitle": "Det gick inte att ansluta",
   "InvalidRequest": "Ogiltig auktoriseringsbegäran.",
   "LoopbackWarning": "Appen körs på den här datorn (localhost). Fortsätt bara om du startade den själv.",
   "MissingAuthorizationId": "Auktoriseringsbegäran saknas. Försök igen via appen.",

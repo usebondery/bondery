@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} wil het Bondery-account <email>{email}</email> gebruiken.",
   "Approve": "Goedkeuren",
   "ChromeExtensionClientName": "Bondery Chrome-extensie",
+  "ConnectTitle": "{app} verbinden?",
   "Deny": "Weigeren",
   "Description": "{clientName} vraagt toegang tot je Bondery-account.",
   "ErrorTitle": "Autorisatie mislukt",
+  "FailedText": "Dit verzoek is niet meer geldig. Ga terug naar de app en verbind opnieuw.",
+  "FailedTitle": "Verbinden mislukt",
   "InvalidRequest": "Ongeldig autorisatieverzoek.",
   "LoopbackWarning": "Deze app draait op deze computer (localhost). Ga alleen door als jij die hebt gestart.",
   "MissingAuthorizationId": "Autorisatieverzoek ontbreekt. Probeer het opnieuw vanuit de applicatie.",

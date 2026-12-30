@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} möchte auf dein Bondery-Konto <email>{email}</email> zugreifen.",
   "Approve": "Genehmigen",
   "ChromeExtensionClientName": "Bondery Chrome-Erweiterung",
+  "ConnectTitle": "{app} verbinden?",
   "Deny": "Ablehnen",
   "Description": "{clientName} möchte auf dein Bondery-Konto zugreifen.",
   "ErrorTitle": "Die Autorisierung ist fehlgeschlagen",
+  "FailedText": "Diese Anfrage ist nicht mehr gültig. Geh zurück zur App und verbinde sie erneut.",
+  "FailedTitle": "Verbindung fehlgeschlagen",
   "InvalidRequest": "Ungültige Autorisierungsanfrage.",
   "LoopbackWarning": "Diese App läuft auf diesem Computer (localhost). Fahre nur fort, wenn du sie selbst gestartet hast.",
   "MissingAuthorizationId": "Autorisierungsanfrage fehlt. Bitte versuch es erneut über die Anwendung.",

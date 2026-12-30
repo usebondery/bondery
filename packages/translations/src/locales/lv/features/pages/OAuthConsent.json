@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} vēlas izmantot Bondery kontu <email>{email}</email>.",
   "Approve": "Apstiprināt",
   "ChromeExtensionClientName": "Bondery Chrome paplašinājums",
+  "ConnectTitle": "Savienot {app}?",
   "Deny": "Noraidīt",
   "Description": "{clientName} pieprasa piekļuvi tavam Bondery kontam.",
   "ErrorTitle": "Neizdevās autorizēties",
+  "FailedText": "Šis pieprasījums vairs nav derīgs. Atgriezies lietotnē un savienojies vēlreiz.",
+  "FailedTitle": "Neizdevās savienot",
   "InvalidRequest": "Nederīgs autorizācijas pieprasījums.",
   "LoopbackWarning": "Šī lietotne darbojas šajā datorā (localhost). Turpini tikai tad, ja tu to palaisi.",
   "MissingAuthorizationId": "Trūkst autorizācijas pieprasījuma. Mēģini vēlreiz no lietotnes.",

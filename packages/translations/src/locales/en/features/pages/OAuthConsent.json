@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} wants to use the Bondery account <email>{email}</email>.",
   "Approve": "Approve",
   "ChromeExtensionClientName": "Bondery Chrome Extension",
+  "ConnectTitle": "Connect {app}?",
   "Deny": "Deny",
   "Description": "{clientName} is requesting access to your Bondery account.",
   "ErrorTitle": "Couldn't authorize",
+  "FailedText": "This request is no longer valid. Go back to the app and connect again.",
+  "FailedTitle": "Couldn’t connect",
   "InvalidRequest": "Invalid authorization request.",
   "LoopbackWarning": "This app is running on this computer (localhost). Continue only if you started it.",
   "MissingAuthorizationId": "Missing authorization request. Please try again from the application.",

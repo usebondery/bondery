@@ -1,9 +1,13 @@
 {
+  "AccountText": "{app} хочет использовать аккаунт Bondery <email>{email}</email>.",
   "Approve": "Разрешить",
   "ChromeExtensionClientName": "Расширение Bondery для Chrome",
+  "ConnectTitle": "Подключить {app}?",
   "Deny": "Отклонить",
   "Description": "{clientName} запрашивает доступ к вашему аккаунту Bondery.",
   "ErrorTitle": "Не удалось пройти авторизацию",
+  "FailedText": "Этот запрос больше не действителен. Вернитесь в приложение и подключитесь снова.",
+  "FailedTitle": "Не удалось подключить",
   "InvalidRequest": "Некорректный запрос авторизации.",
   "LoopbackWarning": "Это приложение работает на этом компьютере (localhost). Продолжайте только если запустили его сами.",
   "MissingAuthorizationId": "Нет запроса авторизации. Повторите из приложения.",
