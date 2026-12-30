@@ -29,6 +29,9 @@ export const CONTACT_LIMITS = {
 /** Shared max length for group and tag labels. */
 export const GROUP_LABEL_MAX_LENGTH = 100;
 
+/** Most characters of a group description. It is one line under the group name. */
+export const GROUP_DESCRIPTION_MAX_LENGTH = 200;
+
 /**
  * Year that a stored `YYYY-MM-DD` date carries when the year is unknown (ADR 0042). Contact apps
  * use the same year, and it is a leap year, so 29 February stays valid.

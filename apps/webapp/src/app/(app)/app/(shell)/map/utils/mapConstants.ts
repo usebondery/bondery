@@ -9,7 +9,8 @@ export const MAP_TABLE_COLUMN_KEYS: ColumnKey[] = [
   "social",
 ];
 
-export const MAP_HEIGHT_PX = 560;
+/** Set in `MapCanvas.module.css`, because a phone fits the map to the screen. */
+export const MAP_HEIGHT = "var(--map-height)";
 export const MAP_CORNER_RADIUS_PX = 12;
 /** Above the map canvas only — keep below Mantine Tooltip portals (~300). */
 export const MAP_CHROME_Z_INDEX = 5;

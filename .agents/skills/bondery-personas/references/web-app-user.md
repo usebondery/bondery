@@ -15,7 +15,7 @@
 1. The onboarding, then the screen that they land on
 2. The labels, icons, and tooltips on that screen
 3. The person page. They spend most of their time there
-4. **Settings → Import**, if they bring contacts from another tool
+4. **Settings → Sources → One-time imports**, if they bring contacts from another tool
 5. The docs or GitHub issues, only when they are stuck
 
 They do not read the docs first. If a screen needs the docs, the screen failed.

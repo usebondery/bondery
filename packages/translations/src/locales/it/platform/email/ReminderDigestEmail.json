@@ -1,18 +1,18 @@
 {
-  "cta": "Apri i promemoria",
+  "cta": "Promemoria aperti",
   "dateTypes": {
     "anniversary": "Anniversario",
     "birthday": "Compleanno",
-    "graduation": "Laurea",
+    "graduation": "La laurea",
     "nameday": "Onomastico",
     "other": "Data importante"
   },
-  "description": "Per il {{headingDate}}. Apri una persona per i dettagli o invia un messaggio.",
-  "headingMany": "{{count}} promemoria in arrivo",
+  "description": "Per {{headingDate}}. Apri la scheda di una persona per vedere i dettagli o inviare un messaggio.",
+  "headingMany": "Prossimi promemoria {{count}}",
   "headingOne": "1 promemoria in arrivo",
   "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
   "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
   "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
-  "subject": "Promemoria Bondery per il {{targetDate}}",
-  "whyReceiving": "Ricevi questa email perché hai attivato i promemoria per queste date."
+  "subject": "Promemoria Bondery per {{targetDate}}",
+  "whyReceiving": "Stai ricevendo questo messaggio perché hai attivato i promemoria per queste date."
 }

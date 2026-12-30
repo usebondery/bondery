@@ -18,9 +18,9 @@ info:
     rely on the webapp session cookie.
 
 
-    **API keys:** Create keys in Settings → API keys. Send `Authorization: Bearer bondery_key_…` on allowed integration
-    routes (contacts, groups, tags, interactions, imports, share, geocode). Keys support `read` (GET/HEAD) or `full`
-    access. See the authentication guide.
+    **API keys:** Create keys in Settings → Two-way connections → API keys. Send `Authorization: Bearer bondery_key_…`
+    on allowed integration routes (contacts, groups, tags, interactions, imports, share, geocode). Keys support `read`
+    (GET/HEAD) or `full` access. See the authentication guide.
 
 
     Endpoints under `/api/me/api-keys`, `/api/me/mcp-consents`, `/api/sync`, `/api/chat`, `/api/subscriptions`, and
@@ -34,9 +34,9 @@ components:
   securitySchemes:
     apiKeyAuth:
       bearerFormat: API Key
-      description: "Long-lived API key created in Settings → API keys. Format: `bondery_key_<keyId>_<secret>`. Only works on
-        integration routes (contacts, groups, tags, interactions, imports, share, geocode). Supports `read` (GET/HEAD)
-        or `full` access."
+      description: "Long-lived API key created in Settings → Two-way connections → API keys. Format:
+        `bondery_key_<keyId>_<secret>`. Only works on integration routes (contacts, groups, tags, interactions, imports,
+        share, geocode). Supports `read` (GET/HEAD) or `full` access."
       scheme: bearer
       type: http
     bearerAuth:
@@ -787,6 +787,10 @@ components:
           nullable: true
           description: Hex color used for the group chip
           type: string
+        description:
+          nullable: true
+          description: Short text about the group
+          type: string
         emoji:
           nullable: true
           description: Emoji shown on the group chip
@@ -806,6 +810,7 @@ components:
         - id
         - userId
         - color
+        - description
         - emoji
         - label
         - createdAt
@@ -815,6 +820,7 @@ components:
       example:
         color: "#6366f1"
         createdAt: 2026-01-15T12:00:00.000Z
+        description: People I call first
         emoji: ⭐
         id: 770e8400-e29b-41d4-a716-446655440001
         label: Inner Circle
@@ -6318,6 +6324,7 @@ paths:
                 groups:
                   - color: "#6366f1"
                     createdAt: 2026-01-15T12:00:00.000Z
+                    description: People I call first
                     emoji: ⭐
                     id: 770e8400-e29b-41d4-a716-446655440001
                     label: Inner Circle
@@ -6346,6 +6353,10 @@ paths:
                         color:
                           nullable: true
                           description: Hex color used for the group chip
+                          type: string
+                        description:
+                          nullable: true
+                          description: Short text about the group
                           type: string
                         emoji:
                           nullable: true
@@ -6395,6 +6406,7 @@ paths:
                         - id
                         - userId
                         - color
+                        - description
                         - emoji
                         - label
                         - createdAt
@@ -15842,6 +15854,7 @@ paths:
                 groups:
                   - color: "#6366f1"
                     createdAt: 2026-01-15T12:00:00.000Z
+                    description: People I call first
                     emoji: ⭐
                     id: 770e8400-e29b-41d4-a716-446655440001
                     label: Inner Circle
@@ -15871,6 +15884,10 @@ paths:
                         color:
                           nullable: true
                           description: Hex color used for the group chip
+                          type: string
+                        description:
+                          nullable: true
+                          description: Short text about the group
                           type: string
                         emoji:
                           nullable: true
@@ -15920,6 +15937,7 @@ paths:
                         - id
                         - userId
                         - color
+                        - description
                         - emoji
                         - label
                         - createdAt
@@ -16079,6 +16097,10 @@ paths:
                   description: Hex color used for the group chip
                   type: string
                   pattern: ^#?[0-9a-fA-F]{6}$
+                description:
+                  description: Short text about the group. An empty string clears it.
+                  type: string
+                  maxLength: 200
                 emoji:
                   type: string
                   minLength: 1
@@ -16094,6 +16116,7 @@ paths:
                 - label
             example:
               color: "#6366f1"
+              description: People I call first
               emoji: ⭐
               label: Inner Circle
       security: *a1
@@ -16111,6 +16134,7 @@ paths:
                 group:
                   color: "#6366f1"
                   createdAt: 2026-01-15T12:00:00.000Z
+                  description: People I call first
                   emoji: ⭐
                   id: 770e8400-e29b-41d4-a716-446655440001
                   label: Inner Circle
@@ -16453,6 +16477,7 @@ paths:
                 group:
                   color: "#6366f1"
                   createdAt: 2026-01-15T12:00:00.000Z
+                  description: People I call first
                   emoji: ⭐
                   id: 770e8400-e29b-41d4-a716-446655440001
                   label: Inner Circle
@@ -16613,6 +16638,10 @@ paths:
                   description: Hex color used for the group chip
                   type: string
                   pattern: ^#?[0-9a-fA-F]{6}$
+                description:
+                  description: Short text about the group. An empty string clears it.
+                  type: string
+                  maxLength: 200
                 emoji:
                   type: string
                   minLength: 1
@@ -16649,6 +16678,7 @@ paths:
                 group:
                   color: "#6366f1"
                   createdAt: 2026-01-15T12:00:00.000Z
+                  description: People I call first
                   emoji: ⭐
                   id: 770e8400-e29b-41d4-a716-446655440001
                   label: Inner Circle
@@ -29160,6 +29190,10 @@ paths:
                                 type: string
                                 minLength: 1
                                 description: Hex color used for the group chip
+                              description:
+                                description: Short text about the group. An empty string clears it.
+                                type: string
+                                maxLength: 200
                               emoji:
                                 type: string
                                 minLength: 1
@@ -29214,6 +29248,10 @@ paths:
                                 description: Hex color used for the group chip
                                 type: string
                                 minLength: 1
+                              description:
+                                description: Short text about the group. An empty string clears it.
+                                type: string
+                                maxLength: 200
                               emoji:
                                 description: Emoji shown on the group chip
                                 type: string

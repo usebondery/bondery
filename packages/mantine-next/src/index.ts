@@ -7,6 +7,13 @@ export {
   renderActionIconGraphic,
 } from "#ActionIconButton/index.js";
 export { BrandMark, type BrandMarkProps } from "#BrandMark/index.js";
+export {
+  ButtonStack,
+  type ButtonStackProps,
+  StackButton,
+  type StackButtonProps,
+} from "#ButtonStack/index.js";
+export { characterCountSection } from "#CharacterCount/index.js";
 export { Checkbox, type CheckboxProps } from "#Checkbox/index.js";
 export { ClockTime, type ClockTimeProps } from "#ClockTime/index.js";
 export {
@@ -36,11 +43,14 @@ export {
   type CopyableInputProps,
   resolveCopyableInputType,
 } from "#CopyableInput/index.js";
-export { CopyButton, type CopyButtonProps } from "#CopyButton/index.js";
 export {
-  CornerLabeledButton,
-  type CornerLabeledButtonProps,
-} from "#CornerLabeledButton/index.js";
+  type ClipboardCopyState,
+  CopyButton,
+  type CopyButtonProps,
+  CopyFailureAlert,
+  useClipboardCopy,
+  writeToClipboard,
+} from "#CopyButton/index.js";
 export { CountChip, type CountChipProps } from "#CountChip/index.js";
 // DataTable
 export {
@@ -113,6 +123,7 @@ export {
 export { LinkCard, type LinkCardProps } from "#LinkCard/index.js";
 export { LogoIcon, type LogoIconProps } from "#LogoIcon/index.js";
 export {
+  MODAL_PANEL_MAX_HEIGHT,
   MODAL_SCROLL_MAX_HEIGHT,
   ModalFooter,
   type ModalFooterProps,
@@ -122,6 +133,7 @@ export {
   type ModalTitleProps,
 } from "#Modal/index.js";
 export {
+  ACTION_NOTIFICATION_AUTO_CLOSE_MS,
   BONDERY_NOTIFICATIONS_PROPS,
   type ErrorNotificationTemplateProps,
   errorNotificationTemplate,
@@ -162,6 +174,13 @@ export {
   personChipBadgeStyles,
   personChipSizes,
 } from "#PersonChip/index.js";
+export {
+  type PhoneAction,
+  PhoneActionBar,
+  type PhoneActionBarProps,
+  PhoneActionSheet,
+  type PhoneActionSheetProps,
+} from "#PhoneActionBar/index.js";
 export { PhotoAvatar, type PhotoAvatarProps } from "#PhotoAvatar/index.js";
 export {
   type PlatformTabItem,
@@ -200,6 +219,11 @@ export {
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
 export {
+  type ListRowAction,
+  RowActionsMenu,
+  type RowActionsMenuProps,
+} from "#RowActionsMenu/index.js";
+export {
   filterBySearchQuery,
   matchesSearchQuery,
   SEARCHABLE_COMBOBOX_OPTIONS_SCROLL_CLASS,
@@ -232,3 +256,4 @@ export {
 export { ToolbarMenuButton, type ToolbarMenuButtonProps } from "#ToolbarMenuButton/index.js";
 export { bonderyTheme, primaryColor } from "#theme.js";
 export { UserCard, type UserCardProps } from "#UserCard/index.js";
+export { PHONE_MEDIA_QUERY } from "#utils/phoneMediaQuery.js";

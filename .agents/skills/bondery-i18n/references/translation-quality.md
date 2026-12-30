@@ -42,12 +42,13 @@ French, Spanish, Portuguese, Polish, and Slovak strings often run 20 to 35 perce
 - Privacy and Terms (`bondery-legal`)
 - Chrome Web Store listing copy
 - Contact language rows in `world-languages.ts`
-- Untranslated English leftovers in `cs` or `de`
 - Stored name order. Do not swap `firstName` and `lastName` for Hungarian.
 
 ## Checklist
 
 - [ ] No English leftovers except the do-not-translate list
+- [ ] No unused plural keys. Keep only the suffixes `Intl.PluralRules` returns for the locale
+- [ ] No confirmed copies from another language, and no profile markers from a neighbor locale
 - [ ] One address form
 - [ ] One glossary noun per entity
 - [ ] Placeholders and tags match English

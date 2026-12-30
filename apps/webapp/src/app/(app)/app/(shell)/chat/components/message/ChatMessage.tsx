@@ -120,6 +120,7 @@ export function ChatMessage({
   const isUser = message.role === "user";
   const t = useChatPageTranslations();
   const tCommon = useCommonTranslations("a11y");
+  const tFeedback = useCommonTranslations("feedback");
   const formatter = useFormatter();
   const speech = useChatSpeechResolver();
   const newTabLabel = tCommon("opensInNewTab");
@@ -292,6 +293,7 @@ export function ChatMessage({
               <CopyButton
                 className="no-scale"
                 copiedLabel={t("copyMessageSuccess")}
+                copyFailedLabel={tFeedback("couldNotCopy")}
                 copyLabel={t("copyMessage")}
                 value={copyValue}
               />

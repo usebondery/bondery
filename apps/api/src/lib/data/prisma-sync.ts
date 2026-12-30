@@ -141,7 +141,7 @@ export async function fetchSyncGroupRow(
   groupId: string,
 ): Promise<DbRow | null> {
   const rows = await client.$queryRaw<Record<string, unknown>[]>`
-    SELECT id, user_id, label, emoji, color, created_at, updated_at
+    SELECT id, user_id, label, description, emoji, color, created_at, updated_at
     FROM groups
     WHERE user_id = ${userId}::uuid AND id = ${groupId}::uuid
     LIMIT 1

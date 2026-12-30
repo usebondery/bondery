@@ -1,7 +1,6 @@
 {
   "AddError": "Tunnisteen lisäys epäonnistui",
   "AddNewTagTooltip": "Luo uusi tunniste",
-  "AddSuccess": "Tunniste lisättiin",
   "AddTagTooltip": "Lisää tunniste",
   "CreateError": "Tunnisteen luonti epäonnistui",
   "CreateNewTagEmpty": "Luo uusi tunniste",
@@ -12,10 +11,10 @@
   "CreateTagTitle": "Luodaanko uusi tunniste?",
   "Label": "Tunnisteet",
   "NoTagsFound": "Tunnisteita ei löydy",
-  "Placeholder": "Lisää tunnisteita...",
+  "Placeholder": "Lisää tunnisteita…",
   "RemoveError": "Tunnisteen poisto epäonnistui",
   "RemoveTagTooltip": "Poista tunniste",
-  "SearchPlaceholder": "Hae tai luo tunniste...",
+  "SearchPlaceholder": "Hae tai luo tunniste…",
   "TagAlreadyAddedMessage": "Tunniste \"{name}\" on jo lisätty tälle yhteystiedolle.",
   "TagAlreadyAddedTitle": "Tunniste on jo lisätty",
   "TagAlreadyAppliedTooltip": "Tunniste on jo käytössä"

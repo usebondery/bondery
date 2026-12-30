@@ -1,0 +1,162 @@
+/* Sign-in pages: a brand panel and a sheet. */
+.wf-brand {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-block-size: 0;
+  padding: 26px 26px 60px;
+  color: white;
+  background: linear-gradient(160deg, var(--wf-panel-from), var(--wf-panel-to));
+}
+
+.wf-brand[data-art] {
+  flex: none;
+  gap: 16px;
+}
+
+.wf-brand[data-compact] {
+  gap: 6px;
+  padding-block: 20px 54px;
+}
+
+.wf-logo,
+.wf-bondery {
+  background: var(--wf-logotype) center / contain no-repeat;
+}
+
+.wf-bondery {
+  background-image: var(--wf-bondery);
+}
+
+.wf-brand-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-block-size: 36px;
+}
+
+.wf-brand-art {
+  display: grid;
+  place-items: center;
+}
+
+.wf-glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 10%));
+  border-radius: 30%;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 22%),
+    inset 0 1.5px 0 rgb(255 255 255 / 35%),
+    0 14px 30px rgb(74 16 105 / 28%);
+}
+
+.wf-connect {
+  display: flex;
+  align-items: center;
+  block-size: 124px;
+  color: var(--wf-panel-to);
+}
+
+.wf-strip:has(.wf-connect) {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.wf-connect > * {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.wf-connect-tile {
+  inline-size: 76px;
+  block-size: 76px;
+  background: linear-gradient(rgb(255 255 255), rgb(250 240 255));
+  border-radius: 30%;
+  box-shadow: 0 10px 24px rgb(60 10 90 / 28%);
+}
+
+.wf-connect-logo {
+  inline-size: 41px;
+  block-size: 41px;
+  object-fit: contain;
+}
+
+.wf-connect i {
+  inline-size: 26px;
+  block-size: 4px;
+  margin-inline: 9px 6px;
+  background: radial-gradient(circle, white 0 2px, transparent 2.4px) 0 50% / 10px 100% repeat-x;
+  opacity: 0.6;
+}
+
+.wf-connect-node + i {
+  margin-inline: 6px 9px;
+}
+
+.wf-connect-node {
+  inline-size: 34px;
+  block-size: 34px;
+  background: white;
+  border-radius: 50%;
+}
+
+.wf-connect:not([data-state="idle"]) .wf-connect-node {
+  color: white;
+  background: rgb(224 49 49);
+}
+
+.wf-connect[data-state="connected"] .wf-connect-node {
+  background: rgb(47 158 68);
+}
+
+.wf-connect[data-state="connected"] i {
+  background: white;
+  border-radius: 2px;
+  opacity: 1;
+}
+
+.wf-glass svg {
+  filter: drop-shadow(0 5px 8px rgb(74 16 105 / 26%));
+}
+
+.wf-sheet {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 30px 16px 24px;
+  margin-block-start: -34px;
+  background: var(--wf-body);
+  border-radius: 30px 30px 0 0;
+}
+
+.wf-sheet[data-fill] {
+  flex: 1;
+  align-content: start;
+}
+
+.wf-sheet[data-center] {
+  align-content: center;
+}
+
+.wf-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-block-size: 500px;
+}
+
+.wf-split > .wf-brand[data-art] {
+  display: grid;
+  grid-template-rows: auto 1fr 36px;
+  justify-content: stretch;
+  padding-block: 26px;
+}
+
+.wf-split-form {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: 32px 42px;
+}

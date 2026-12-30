@@ -5,7 +5,7 @@ import { WORLD_LANGUAGES_DATA } from "@bondery/helpers/locale";
 import { LanguagePicker } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import { DEFAULT_LOCALE } from "@bondery/translations";
-import { Group } from "@mantine/core";
+import { SimpleGrid } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { TimezonePicker } from "@/components/shared/TimezonePicker";
 import { useContactPreferenceSectionTranslations } from "@/lib/i18n/generated/hooks";
@@ -32,29 +32,24 @@ export function ContactPreferenceSection({
   }, [contact.language, contact.timezone]);
 
   return (
-    <Group align="flex-start" grow wrap="wrap">
-      <div style={{ flex: 1, minWidth: 260 }}>
-        <LanguagePicker
-          label={t("LanguageLabel")}
-          languages={WORLD_LANGUAGES_DATA}
-          loading={savingField === "language"}
-          onBlur={(value) => handleBlur("language", value)}
-          onChange={(value) => setLanguage(value)}
-          placeholder={t("LanguagePlaceholder")}
-          value={language}
-        />
-      </div>
-
-      <div style={{ flex: 1, minWidth: 260 }}>
-        <TimezonePicker
-          label={t("TimezoneLabel")}
-          loading={savingField === "timezone"}
-          onBlur={(value) => handleBlur("timezone", value)}
-          onChange={(value) => setTimezone(value)}
-          placeholder={t("TimezonePlaceholder")}
-          value={timezone}
-        />
-      </div>
-    </Group>
+    <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+      <LanguagePicker
+        label={t("LanguageLabel")}
+        languages={WORLD_LANGUAGES_DATA}
+        loading={savingField === "language"}
+        onBlur={(value) => handleBlur("language", value)}
+        onChange={(value) => setLanguage(value)}
+        placeholder={t("LanguagePlaceholder")}
+        value={language}
+      />
+      <TimezonePicker
+        label={t("TimezoneLabel")}
+        loading={savingField === "timezone"}
+        onBlur={(value) => handleBlur("timezone", value)}
+        onChange={(value) => setTimezone(value)}
+        placeholder={t("TimezonePlaceholder")}
+        value={timezone}
+      />
+    </SimpleGrid>
   );
 }

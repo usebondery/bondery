@@ -21,6 +21,7 @@ export function errorNotificationTemplate({
   action,
   title,
   description,
+  id,
   radius = "xl",
   icon = createElement(IconX, { size: 18 }),
 }: ErrorNotificationTemplateProps): NotificationPayload {
@@ -29,6 +30,7 @@ export function errorNotificationTemplate({
     color: "red",
     description,
     icon,
+    id,
     radius,
     title,
   });

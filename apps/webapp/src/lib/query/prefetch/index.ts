@@ -24,7 +24,6 @@ export {
   fetchGroupDetail,
   fetchGroupsList,
   prefetchGroupDetail,
-  prefetchGroupMembers,
   prefetchGroupMembersInfinite,
   prefetchGroupsList,
 } from "./groups";

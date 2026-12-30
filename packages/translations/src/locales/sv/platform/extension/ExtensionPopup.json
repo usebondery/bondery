@@ -1,7 +1,7 @@
 {
   "LoggedIn": {
     "OpenBondery": "Öppna Bondery",
-    "UnsupportedSiteMessage": "Besök någons profil på Instagram eller LinkedIn för att se fler åtgärder och funktioner i tillägget."
+    "UnsupportedSiteMessage": "Besök någon på Instagram eller LinkedIn för att se fler åtgärder och funktioner i tillägget."
   },
   "LoggedOut": {
     "Description": "Koppla ditt konto för att spara kontakter från sociala medier.",
@@ -9,24 +9,24 @@
     "Title": "Logga in på Bondery"
   },
   "PersonActions": {
-    "AddInteraction": "Lägg till interaktion med den här personen"
+    "AddInteraction": "Lägg till interaktion med denna person"
   },
   "Settings": {
     "ApiServer": "API-server",
     "SignOut": "Logga ut"
   },
   "UpdateRequired": {
-    "Description": "Ditt Bondery-tillägg är inaktuellt och kanske inte fungerar som det ska. Uppdatera det för att fortsätta.",
-    "OpenExtensionsPage": "Öppna tilläggssidan",
+    "Description": "Din Bondery-tillägg är föråldrad och fungerar kanske inte korrekt. Uppdatera för att fortsätta.",
+    "OpenExtensionsPage": "Öppna sidan med tillägg",
     "Title": "Uppdatering krävs"
   },
   "Welcome": {
-    "ConnectButton": "Koppla Bondery-konto",
+    "ConnectButton": "Anslut ditt Bondery-konto",
     "Description": "Anslut ditt Bondery-konto för att spara kontakter direkt från profiler på sociala medier.",
-    "SignInHint": "Du blir ombedd att logga in på ditt Bondery-konto och godkänna tillägget.",
+    "SignInHint": "Du kommer att uppmanas att logga in på ditt Bondery-konto och godkänna tillägget.",
     "SuccessClose": "Du kan stänga den här fliken nu.",
     "SuccessDescription": "Ditt Bondery-konto är nu anslutet. Besök valfri Instagram- eller LinkedIn-profil för att börja spara kontakter.",
-    "SuccessTitle": "Nu är allt klart!",
+    "SuccessTitle": "Nu är du klar!",
     "Title": "Välkommen till Bondery"
   }
 }

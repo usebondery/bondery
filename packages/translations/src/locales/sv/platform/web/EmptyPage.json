@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "När två personer ser ut att vara samma person visas de här.",
+  "DuplicatesTitle": "Inga dubbletter att slå ihop",
+  "GroupsText": "Gruppera personer efter familj, jobb eller något annat de delar.",
+  "GroupsTitle": "Inga grupper än",
+  "HiddenAction": "Visa aktiva förslag",
+  "HiddenText": "Förslag du avvisar hamnar här, så att du kan återställa dem senare.",
+  "HiddenTitle": "Inga dolda förslag",
+  "InteractionsText": "Skriv ner ett samtal, en fika eller ett meddelande så att du minns det nästa gång.",
+  "InteractionsTitle": "Inga interaktioner än",
+  "MembersText": "Lägg till dem som hör hemma här, så hittar du dem på ett ställe.",
+  "MembersTitle": "Inga personer i gruppen än",
+  "PeopleText": "Importera kontakterna du redan har, eller lägg till personer en i taget.",
+  "PeopleTitle": "Inga personer än",
+  "TagsTitle": "Inga etiketter än"
+}

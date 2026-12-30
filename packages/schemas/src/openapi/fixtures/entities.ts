@@ -104,6 +104,7 @@ export const EXAMPLE_CONTACT_SELECTABLE = {
 export const EXAMPLE_GROUP = {
   color: "#6366f1",
   createdAt: EXAMPLE_ISO_TIMESTAMP,
+  description: "People I call first",
   emoji: "⭐",
   id: "770e8400-e29b-41d4-a716-446655440001",
   label: "Inner Circle",

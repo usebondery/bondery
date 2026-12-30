@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Započni novi chat",
+  "ChatText": "Ovaj chat je možda obrisan ili možda pripada drugom nalogu.",
+  "ChatTitle": "Chat nije pronađen",
+  "GroupAction": "Idi na Grupe",
+  "GroupText": "Ova grupa je možda obrisana ili možda pripada drugom nalogu.",
+  "GroupTitle": "Grupa nije pronađena",
+  "PageAction": "Idi na Početnu",
+  "PageText": "Proveri link ili u meniju pronađi ono što ti treba.",
+  "PageTextWithoutMenu": "Proveri link ili kreni ispočetka sa Početne.",
+  "PageTitle": "Stranica nije pronađena",
+  "PersonAction": "Idi na Osobe",
+  "PersonText": "Ova osoba je možda obrisana ili spojena, ili možda pripada drugom nalogu.",
+  "PersonTitle": "Osoba nije pronađena",
+  "SettingsAction": "Idi na Podešavanja",
+  "SettingsText": "Ova stranica podešavanja ne postoji."
+}

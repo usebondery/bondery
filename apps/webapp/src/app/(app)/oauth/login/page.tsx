@@ -24,7 +24,12 @@ export default async function OAuthLoginPage() {
 
   return (
     <Suspense fallback={null}>
-      <OAuthLoginClient lastUsedLoginMethod={lastUsedLoginMethod} oauthProviders={oauthProviders} />
+      <OAuthLoginClient
+        chromeExtensionClientId={process.env["BONDERY_PUBLIC_OAUTH_CLIENT_ID"] ?? ""}
+        lastUsedLoginMethod={lastUsedLoginMethod}
+        oauthProviders={oauthProviders}
+        webappClientId={process.env["BONDERY_PUBLIC_WEBAPP_OAUTH_CLIENT_ID"] ?? ""}
+      />
     </Suspense>
   );
 }

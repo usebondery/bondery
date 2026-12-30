@@ -3,7 +3,7 @@
   "AddToGroups": "Adaugă în grupuri",
   "AddToGroupsConfirm": "Adaugă",
   "AddToGroupsFailed": "Nu s-au putut adăuga contactele în grupuri. Încearcă din nou.",
-  "AddToGroupsSearchPlaceholder": "Caută grupuri",
+  "AddToGroupsSearchPlaceholder": "Caută grupuri…",
   "AddToGroupsSheetSubtitle": "{count} contacte selectate",
   "AddToGroupsSheetSubtitleSingular": "1 contact selectat",
   "AddToGroupsSheetTitle": "Adaugă în grupuri",
@@ -45,5 +45,5 @@
   "SortNameDesc": "Nume Z-A",
   "SortSurnameAsc": "Prenume A-Z",
   "SortSurnameDesc": "Prenume Z-A",
-  "Title": "Contacts"
+  "Title": "Contacte"
 }

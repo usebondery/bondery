@@ -1,18 +1,18 @@
 {
   "alreadySubscribedMessage": "Hai già un abbonamento Premium attivo.",
-  "alreadySubscribedTitle": "Già abbonato",
-  "errorMessage": "Qualcosa è andato storto. Riprova.",
-  "errorTitle": "Checkout non riuscito",
-  "errorUnauthorized": "Accedi e riprova.",
+  "alreadySubscribedTitle": "Già iscritto",
+  "errorMessage": "Si è verificato un errore. Prova di nuovo.",
+  "errorTitle": "Il pagamento non è andato a buon fine",
+  "errorUnauthorized": "Effettua l'accesso e riprova.",
   "intervalAnnual": "Annuale",
   "intervalMonthly": "Mensile",
-  "paymentBlockedAction": "Aggiornare la fatturazione",
-  "paymentBlockedMessage": "Non siamo riusciti a elaborare il pagamento dopo diversi tentativi. Aggiorna i dati di fatturazione per ripristinare l'accesso Premium.",
+  "paymentBlockedAction": "Aggiorna i dati di fatturazione",
+  "paymentBlockedMessage": "Non siamo riusciti a elaborare il tuo pagamento dopo diversi tentativi. Aggiorna i tuoi dati di fatturazione per ripristinare l'accesso Premium.",
   "paymentBlockedTitle": "Pagamento richiesto",
-  "successMessage": "Goditi 300 messaggi AI al mese e tutte le funzionalità Premium.",
-  "successTitle": "Ora sei Premium!",
+  "successMessage": "Goditi 300 messaggi generati dall'IA al mese e tutte le funzionalità Premium.",
+  "successTitle": "Ora sei Premium",
   "upgradePendingMessage": "Il tuo account passerà a Premium a breve.",
   "upgradePendingTitle": "Pagamento ricevuto",
-  "upgradesDisabledTooltip": "Gli upgrade Premium non sono ancora disponibili. Torna presto.",
-  "upgradeToPremium": "Passare a Premium"
+  "upgradesDisabledTooltip": "Gli aggiornamenti Premium non sono ancora disponibili. Torna a controllare tra poco.",
+  "upgradeToPremium": "Passa alla versione Premium"
 }

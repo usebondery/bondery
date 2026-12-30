@@ -42,17 +42,6 @@ export async function fetchGroupDetail(queryClient: QueryClient, groupId: string
   );
 }
 
-export async function prefetchGroupMembers(
-  queryClient: QueryClient,
-  groupId: string,
-  params?: GroupMembersParams,
-): Promise<void> {
-  await queryClient.prefetchQuery({
-    queryFn: () => getGroupMembersServer(groupId, params),
-    queryKey: groupKeys.members(groupId, params),
-  });
-}
-
 export async function prefetchGroupMembersInfinite(
   queryClient: QueryClient,
   groupId: string,

@@ -1,10 +1,11 @@
 {
-  "ActionLabelMenu": "Teilen...",
+  "ActionLabelMenu": "Teilen…",
   "AvatarDescription": "Avatar von {name}",
   "AvatarRequiredTooltip": "Der Avatar macht den Kontakt für den Empfänger persönlicher und einprägsamer.",
   "CancelButton": "Abbrechen",
+  "CouldNotShare": "Konnte diese Person nicht teilen",
   "ErrorDescription": "Kontakt konnte nicht geteilt werden. Bitte versuche es erneut.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Konnte diese Person nicht teilen",
   "Fields": {
     "addresses": "Adressen",
     "avatar": "Avatar",
@@ -26,7 +27,7 @@
   "InvalidEmailsError": "Eine oder mehrere E-Mail-Adressen sind ungültig.",
   "MaxRecipientsError": "Du kannst mit bis zu 10 Empfängern teilen.",
   "MessageLabel": "Nachricht (optional)",
-  "MessagePlaceholder": "Füge eine persönliche Nachricht für den Empfänger hinzu...",
+  "MessagePlaceholder": "Füge eine persönliche Nachricht für den Empfänger hinzu…",
   "ModalTitle": "Kontakt teilen",
   "NoFieldsSelectedError": "Wähle mindestens ein Feld zum Teilen aus.",
   "NoRecipientsError": "Füge mindestens einen Empfänger hinzu, um zu senden.",
@@ -38,10 +39,11 @@
   "SelectFieldsLabel": "Informationen zum Teilen auswählen",
   "SendCopyCheckbox": "Kopie an mich senden",
   "SendCopyTooltip": "Du erhältst immer eine Kopie für deine Unterlagen.",
-  "SendingButton": "Wird gesendet...",
+  "SendingButton": "Wird gesendet…",
+  "SharedTitle": "Person geteilt",
   "SubmitButton": "Senden",
   "SubmitButtonWithCount_one": "An {count} Person senden",
   "SubmitButtonWithCount_other": "An {count} Personen senden",
-  "SuccessDescription": "Kontakt erfolgreich geteilt.",
+  "SuccessDescription": "Gemeinsamer Kontakt",
   "SuccessTitle": "Geteilt"
 }

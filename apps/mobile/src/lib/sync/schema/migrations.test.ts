@@ -164,6 +164,19 @@ describe("runSyncMigrations", () => {
     assert.equal(columns.get("people")?.has("avatar_updated_at"), true);
     assert.equal(columns.get("people")?.has("avatar_local_updated_at"), true);
   });
+
+  it("adds the group description column without dropping an existing groups table", () => {
+    const { columns, db, droppedTables } = createMemoryDb(
+      ["sync_meta", "people", "people_phones", "groups"],
+      { [SYNC_META_KEYS.sqliteSchemaVersion]: String(SQLITE_SCHEMA_VERSION) },
+      { groups: ["id", "user_id", "label", "emoji", "color"] },
+    );
+
+    runSyncMigrations(db);
+
+    assert.equal(droppedTables.includes("groups"), false);
+    assert.equal(columns.get("groups")?.has("description"), true);
+  });
 });
 
 describe("wipeSyncDatabase", () => {

@@ -1,34 +1,35 @@
 {
+  "CouldNotFinish": "Настройката не можа да завърши",
   "Import": {
-    "ChoosePlatform": "С какой платформы ти запросили экспорт?",
-    "Description": "Перенесите существующую мрежа из LinkedIn, Instagram или добавьте вручную.",
-    "Finish": "Начать",
-    "Instagram": "Импорт из Instagram",
-    "InstagramDescription": "Загрузите данные подписчиков Instagram.",
-    "LinkedIn": "Импорт из LinkedIn",
-    "LinkedInDescription": "Загрузите файл экспорта контактов LinkedIn.",
-    "ManualAdd": "Създаване вручную",
-    "SkipImport": "Пропускане импорт",
-    "SuccessDescription": "Импортировано: {imported}, обновлено: {updated}, пропущено: {skipped}.",
-    "SuccessTitle": "Импорт завершён!",
-    "Title": "Импорт контактов",
-    "WaitingForExport": "Жду экспорт"
+    "ChoosePlatform": "Коя платформа сте избрали?",
+    "Description": "Пренеси съществуващата си мрежа в Bondery от LinkedIn, Instagram или ги добави ръчно.",
+    "Finish": "Започнете",
+    "Instagram": "Импортиране от Instagram",
+    "InstagramDescription": "Качете данните за вашите последователи и хора, които следвате в Instagram.",
+    "LinkedIn": "Импортиране от LinkedIn",
+    "LinkedInDescription": "Качете файла с експортираните си контакти от LinkedIn.",
+    "ManualAdd": "Създаване ръчно",
+    "SkipImport": "Пропускане на импорта",
+    "SuccessDescription": "{imported} импортирано, {updated} актуализирано, {skipped} пропуснато.",
+    "SuccessTitle": "Импортът приключи!",
+    "Title": "Импортирайте вашите контакти",
+    "WaitingForExport": "Чакам да се завърши експортирането"
   },
   "Intent": {
-    "both": "И то, и другое",
-    "Description": "Это поможет настройване Bondery под теб.",
-    "personal": "Друзья и семья",
-    "professional": "Работа",
+    "both": "И двете",
+    "Description": "Ще използваме това, за да персонализираме Bondery за вас.",
+    "personal": "Приятели и семейство",
+    "professional": "Професионално",
     "Title": "Как ти будете использовать Bondery?"
   },
   "Loading": {
-    "Message": "Настраиваем всё для теб…"
+    "Message": "Подготвяме всичко за вас…"
   },
-  "MetadataTitle": "Знакомство",
+  "MetadataTitle": "Въвеждане",
   "Welcome": {
-    "LetsGo": "Начать",
-    "Subtitle": "Рады познакомиться. Настроим твойу персональную CRM.",
-    "TitleGeneric": "Добро пожаловать в Bondery! 😊",
-    "TitleWithName": "Добро пожаловать, {name}! 😊"
+    "LetsGo": "Да започваме",
+    "Subtitle": "Радвам се да се запознаем. Нека настроим вашата лична CRM система.",
+    "TitleGeneric": "Добре дошли в Bondery! 😊",
+    "TitleWithName": "Добре дошъл, {name}! 😊"
   }
 }

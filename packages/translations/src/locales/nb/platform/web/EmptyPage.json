@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Når to personer ser ut til å være samme person, vises de her.",
+  "DuplicatesTitle": "Ingen duplikater å slå sammen",
+  "GroupsText": "Grupper personer etter familie, jobb eller noe annet de har til felles.",
+  "GroupsTitle": "Ingen grupper ennå",
+  "HiddenAction": "Vis aktive forslag",
+  "HiddenText": "Forslag du avviser, havner her, slik at du kan gjenopprette dem senere.",
+  "HiddenTitle": "Ingen skjulte forslag",
+  "InteractionsText": "Skriv ned en samtale, en kaffe eller en melding, så du husker det neste gang.",
+  "InteractionsTitle": "Ingen interaksjoner ennå",
+  "MembersText": "Legg til dem som hører hjemme her, så finner du dem på ett sted.",
+  "MembersTitle": "Ingen personer i gruppen ennå",
+  "PeopleText": "Importer kontaktene du allerede har, eller legg til personer én om gangen.",
+  "PeopleTitle": "Ingen personer ennå",
+  "TagsTitle": "Ingen etiketter ennå"
+}

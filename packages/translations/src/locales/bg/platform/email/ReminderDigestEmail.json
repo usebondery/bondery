@@ -1,18 +1,18 @@
 {
-  "cta": "Отваряне на напомнянията",
+  "cta": "Отворете напомнянията",
   "dateTypes": {
     "anniversary": "Годишнина",
     "birthday": "Рожден ден",
-    "graduation": "Дипломиране",
+    "graduation": "Завършване",
     "nameday": "Имен ден",
     "other": "Важна дата"
   },
-  "description": "За {{headingDate}}. Отвори човек, за да видиш подробности или да изпратиш съобщение.",
-  "headingMany": "{{count}} предстоящи напомняния",
-  "headingOne": "1 предстоящо напомняне",
+  "description": "За {{headingDate}}. Отворете профила на даден човек, за да видите подробности или да изпратите съобщение.",
+  "headingMany": "Предстоят {{count}} напомняния",
+  "headingOne": "Предстои 1 напомняне",
   "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
   "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
   "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Напомняния от Bondery за {{targetDate}}",
-  "whyReceiving": "Получаваш този имейл, защото напомнянията за тези дати са включени."
+  "whyReceiving": "Получавате това съобщение, защото сте активирали напомнянията за тези дати."
 }

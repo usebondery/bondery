@@ -1,5 +1,10 @@
 {
   "BackToHome": "Powrót do strony głównej",
+  "ContactUs": "Kontakt",
   "Description": "Strona, której szukasz, nie istnieje.",
+  "Greeting": "Hej! Jest tam kto?",
+  "Heading": "Ta strona odczytała wiadomość i milczy",
+  "Read": "Odczytano",
+  "Text": "Przywitaliśmy się. Brak odpowiedzi. W adresie może być literówka albo strona została przeniesiona.",
   "Title": "Strona nie znaleziona"
 }

@@ -1,10 +1,11 @@
 {
-  "ActionLabelMenu": "Kopīgot...",
+  "ActionLabelMenu": "Kopīgot…",
   "AvatarDescription": "{name} iemiesojums",
   "AvatarRequiredTooltip": "Iemiesojums padara kontaktu adresātam personiskāku un neaizmirstamāku.",
   "CancelButton": "Atcelt",
+  "CouldNotShare": "Nevarēju dalīties ar šo personu",
   "ErrorDescription": "Neizdevās kopīgot kontaktu. Mēģini vēlreiz.",
-  "ErrorTitle": "Kļūda",
+  "ErrorTitle": "Nevarēju dalīties ar šo personu",
   "Fields": {
     "addresses": "Adreses",
     "avatar": "Iemiesojums",
@@ -26,7 +27,7 @@
   "InvalidEmailsError": "Viena vai vairākas e-pasta adreses nav derīgas.",
   "MaxRecipientsError": "Vari kopīgot ne vairāk kā 10 adresātus.",
   "MessageLabel": "Ziņojums (pēc izvēles)",
-  "MessagePlaceholder": "Pievienot adresātam personisku ziņojumu...",
+  "MessagePlaceholder": "Pievienot adresātam personisku ziņojumu…",
   "ModalTitle": "Kopīgot kontaktu",
   "NoFieldsSelectedError": "Atlasīt vismaz vienu lauku, ko kopīgot.",
   "NoRecipientsError": "Pievienot vismaz vienu adresātu sūtīšanai.",
@@ -38,11 +39,12 @@
   "SelectFieldsLabel": "Atlasīt informāciju, ko kopīgot",
   "SendCopyCheckbox": "Nosūtīt man kopiju",
   "SendCopyTooltip": "Tu vienmēr saņemsi kopiju savai uzskaitei.",
-  "SendingButton": "Notiek sūtīšana...",
+  "SendingButton": "Notiek sūtīšana…",
+  "SharedTitle": "Persona dalījās",
   "SubmitButton": "Sūtīt",
   "SubmitButtonWithCount_one": "Nosūtīt {count} personai",
   "SubmitButtonWithCount_other": "Nosūtīt {count} personām",
   "SubmitButtonWithCount_zero": "Nosūtīt {count} personām",
-  "SuccessDescription": "Kontakts ir veiksmīgi kopīgota.",
+  "SuccessDescription": "Kopīgais kontakts",
   "SuccessTitle": "Kopīgots"
 }

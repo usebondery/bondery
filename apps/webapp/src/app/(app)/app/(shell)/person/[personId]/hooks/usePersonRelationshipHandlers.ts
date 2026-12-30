@@ -1,7 +1,7 @@
 "use client";
 
 import { getUserFacingError } from "@bondery/helpers/api";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { RelationshipType } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
 import { notifications } from "@mantine/notifications";
@@ -26,7 +26,6 @@ interface UsePersonRelationshipHandlersOptions {
 
 export function usePersonRelationshipHandlers({
   tCommon,
-  tRelationships,
   createRelationshipMutation,
   deleteRelationshipMutation,
   updateRelationshipMutation,
@@ -36,25 +35,20 @@ export function usePersonRelationshipHandlers({
   const handleAddRelationship = async (
     relationshipType: RelationshipType,
     relatedPersonId: string,
-  ) => {
+  ): Promise<boolean> => {
     setRelationshipsSaving(true);
 
     try {
       await createRelationshipMutation.mutateAsync({ relatedPersonId, relationshipType });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: tRelationships("CreateSuccess"),
-          title: tRelationships("SuccessTitle"),
-        }),
-      );
+      return true;
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: tRelationships("ErrorTitle"),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
+      return false;
     } finally {
       setRelationshipsSaving(false);
     }
@@ -65,18 +59,11 @@ export function usePersonRelationshipHandlers({
 
     try {
       await deleteRelationshipMutation.mutateAsync(relationshipId);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: tRelationships("DeleteSuccess"),
-          title: tRelationships("SuccessTitle"),
-        }),
-      );
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: tRelationships("ErrorTitle"),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     } finally {
@@ -99,18 +86,11 @@ export function usePersonRelationshipHandlers({
         },
         relationshipId,
       });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: tRelationships("UpdateSuccess"),
-          title: tRelationships("SuccessTitle"),
-        }),
-      );
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: tRelationships("ErrorTitle"),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     } finally {

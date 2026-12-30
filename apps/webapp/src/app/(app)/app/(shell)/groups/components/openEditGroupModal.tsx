@@ -4,10 +4,8 @@ import { getUserFacingError } from "@bondery/helpers/api";
 import {
   EmojiPicker,
   errorNotificationTemplate,
-  loadingNotificationTemplate,
   ModalFooter,
   ModalTitle,
-  successNotificationTemplate,
 } from "@bondery/mantine-next";
 import { updateGroupSchema } from "@bondery/schemas";
 import { Box, ColorInput, DEFAULT_THEME, Group, Stack, TextInput } from "@mantine/core";
@@ -20,6 +18,7 @@ import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/gen
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useUpdateGroupMutation } from "@/lib/query/hooks/useGroups";
+import { GroupDescriptionInput } from "./GroupDescriptionInput";
 
 // Predefined color swatches
 const COLOR_SWATCHES = [
@@ -44,6 +43,7 @@ type GroupFormFieldErrors = {
 interface EditGroupModalProps {
   groupId: string;
   initialColor: string;
+  initialDescription: string;
   initialEmoji: string;
   initialLabel: string;
 }
@@ -58,6 +58,7 @@ function EditGroupForm({
   initialLabel,
   initialEmoji,
   initialColor,
+  initialDescription,
   modalId,
 }: EditGroupModalProps & { modalId: string }) {
   const tCommon = useCommonTranslations();
@@ -70,6 +71,7 @@ function EditGroupForm({
   const form = useForm({
     initialValues: {
       color: initialColor,
+      description: initialDescription,
       emoji: initialEmoji,
       label: initialLabel,
     },
@@ -80,37 +82,20 @@ function EditGroupForm({
   const handleSubmit = async (values: typeof form.values) => {
     setIsSubmitting(true);
 
-    const loadingNotification = notifications.show({
-      ...loadingNotificationTemplate({
-        description: t("EditGroupModal.LoadingDescription"),
-        title: t("EditGroupModal.LoadingTitle"),
-      }),
-    });
-
     try {
       await updateGroupMutation.mutateAsync({
         color: values.color.trim(),
+        description: values.description.trim(),
         emoji: values.emoji.trim(),
         label: values.label.trim(),
       });
 
-      notifications.hide(loadingNotification);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("EditGroupModal.SuccessDescription"),
-          title: t("EditGroupModal.SuccessTitle"),
-        }),
-      );
-
       closeModal();
     } catch (error) {
-      notifications.hide(loadingNotification);
-
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("EditGroupModal.ErrorTitle"),
+          title: t("EditGroupModal.CouldNotSave", { name: values.label.trim() }),
         }),
       );
     } finally {
@@ -147,6 +132,12 @@ function EditGroupForm({
             />
           </Box>
         </Group>
+
+        <GroupDescriptionInput
+          disabled={isBlocking}
+          {...form.getInputProps("description")}
+          value={form.values.description}
+        />
 
         <ColorInput
           closeOnColorSwatchClick

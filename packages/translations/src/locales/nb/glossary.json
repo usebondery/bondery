@@ -7,7 +7,7 @@
     "interactionPlural": "interaksjoner",
     "network": "nettverk",
     "person": "person",
-    "person_one": "{count} person",
+    "person_one": "{count}-person",
     "person_other": "{count} personer",
     "tag": "etikett"
   },

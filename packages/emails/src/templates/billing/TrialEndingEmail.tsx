@@ -25,7 +25,7 @@ export default function TrialEndingEmail({
   dir,
   formattedEndDate = "January 1, 2026",
   lang,
-  settingsUrl = `${DEFAULT_APP_URL}${WEBAPP_ROUTES.SETTINGS}`,
+  settingsUrl = `${DEFAULT_APP_URL}${WEBAPP_ROUTES.SETTINGS_SUBSCRIPTION}`,
   title,
   websiteUrl,
 }: TrialEndingEmailProps): ReactElement {

@@ -21,10 +21,11 @@
   "ProgressRail": {
     "AwaitingExport": "Tavo {platform} eksportas pakeliui. Paprastai jis ateina per 5–15 min.",
     "ChoosePlatform": "Pasirink platformą importui",
+    "CouldNotDismiss": "Nepavyko uždaryti sąrašo „Pradžia“",
     "Dismiss": "Atmesti",
     "HaveZipFile": "Turiu failą",
-    "Instagram": "Instagram",
-    "LinkedIn": "LinkedIn",
+    "Instagram": "„Instagram“",
+    "LinkedIn": "„LinkedIn“",
     "Progress": "{completed} iš {total} atlikta",
     "SkipImport": "Praleisti importą",
     "Tasks": {

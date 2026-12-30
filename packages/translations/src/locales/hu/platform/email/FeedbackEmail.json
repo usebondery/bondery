@@ -11,7 +11,7 @@
   "notProvided": "(Nincs megadva)",
   "npsReasonHeading": "Miért ezt a pontszámot adta?",
   "npsScoreLabel": "NPS pontszám:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Új visszajelzés tőle: {{userEmail}} – NPS: {{npsScore}}",
   "replyCta": "Válasz erre: {{userEmail}}",
   "subject": "Új visszajelzés a Bonderyről",

@@ -25,7 +25,7 @@
   "OpenPerson": "Avaa henkilö",
   "SchoolSwatch": "Koulu",
   "SearchLabel": "Hae",
-  "SearchPlaceholder": "Hae nimen perusteella...",
+  "SearchPlaceholder": "Hae nimen perusteella…",
   "Sentence": "<source>{source}</source> on henkilön <target>{target}</target> {type}.",
   "SentenceOther": "<source>{source}</source> ja <target>{target}</target> ovat yhteydessä.",
   "Title": "Graafi",

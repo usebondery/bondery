@@ -27,6 +27,14 @@ Package `dist` must be fresh. Types and Node generator scripts read compiled `di
 
 Prefer a Biome rule for any code-structure rule (native rules first, GritQL plugins for custom patterns). Prefer GritQL where one file decides the rule. Use a script only for what Biome cannot do: comment wording, rules scoped to the diff, commit messages and cross-file consistency.
 
+## Screenshots: use `pnpm run shots`
+
+Take screenshots of the webapp with `pnpm run shots -- people settings/connections --theme light,dark`. It signs in as a sample account, captures each page at phone and desktop size, reports page errors and overflow, and prints the line that shows the shots in an Orca chat. Do not write a one-off Playwright script. All options: `.agents/skills/bondery-e2e-tests/references/page-shots.md`.
+
+## Wireframes: use `pnpm run wireframe`
+
+Show a UI proposal as a board: all screens of a flow on one page, in the chat. Write it as `design/flows/<name>.mjs` with the shared pieces and run `pnpm run wireframe -- <name>`. It checks for cut-off content, covered forms and wrong theme colors, and prints the line for the chat. Do not write a one-off HTML mockup. Read `.agents/skills/bondery-wireframes/SKILL.md` first.
+
 ## Browser support: check, do not guess
 
 Never answer a browser-support question from memory. Run `pnpm exec caniuse <feature>` (`@bramus/caniuse-cli`, a root dev dependency) and read its table. Run `pnpm exec caniuse --update` when it reports old data. Use modern web APIs directly, with no fallback for a browser the table shows as unsupported by the browsers we target.
@@ -45,7 +53,7 @@ Translate UI strings with the DeepL API, never from memory: `pnpm run i18n:trans
 
 ## Agent files: one source
 
-Edit agent definitions in `.agents/agents/`, skills in `.agents/skills/`, team MCP servers in `.agents/mcp/mcp.json`, and agent hook config in `.agents/hooks/hooks.json`. Never edit `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, `.cursor/agents/`, `.cursor/hooks.json`, `.mcp.json`, or `.cursor/mcp.json`: they are generated mirrors so Claude Code (including inside Orca) and Cursor see the same files. Pre-commit runs `pnpm run agents:sync` and stages the mirrors; `check:agent-files` fails on drift in `check:changed` and CI. `agents:sync` also sets `attributeCommitsToAgent` and `attributePRsToAgent` to false in `~/.cursor/cli-config.json` when that file exists. Plane MCP is stdio via `scripts/dev/plane-mcp-stdio.mjs` and reads `.agents/mcp/plane.env.local` (gitignored; seed from `plane.env.local.example`, `pnpm run env:pull:dev`, or `pnpm run setup:worktree`). Claude Code and Cursor Stop hooks both run `scripts/check/agent-stop-hook.mjs` (`check:changed`). Claude-only SessionStart and UserPromptSubmit hooks stay under `claude` in `.agents/hooks/hooks.json` and still call scripts in `scripts/` (see `scripts/dev/claude-prompt-hook.mjs`).
+Edit agent definitions in `.agents/agents/`, skills in `.agents/skills/`, team MCP servers in `.agents/mcp/mcp.json`, and agent hook config in `.agents/hooks/hooks.json`. Never edit `.claude/agents/`, `.claude/skills/`, `.claude/settings.json`, `.cursor/agents/`, `.cursor/hooks.json`, `.mcp.json`, or `.cursor/mcp.json`: they are generated mirrors so Claude Code (including inside Orca) and Cursor see the same files. Pre-commit runs `pnpm run agents:sync` and stages the mirrors; `check:agent-files` fails on drift in `check:changed` and CI. `agents:sync` also sets `attributeCommitsToAgent` and `attributePRsToAgent` to false in `~/.cursor/cli-config.json` when that file exists. Plane MCP is the `plane-so` server in Orca's MCP settings, not a repo server. Claude Code and Cursor Stop hooks both run `scripts/check/agent-stop-hook.mjs` (`check:changed`). Claude-only SessionStart and UserPromptSubmit hooks stay under `claude` in `.agents/hooks/hooks.json` and still call scripts in `scripts/` (see `scripts/dev/claude-prompt-hook.mjs`).
 
 ## Working alongside other agents (Orca)
 

@@ -30,6 +30,7 @@ export function prepareBonderyImport(ctx: DomainContext, parsed: ParsedBonderyEx
   const groupRows = parsed.groups.map((group) => ({
     color: group.color,
     createdAt: asDate(group.createdAt),
+    description: group.description,
     emoji: group.emoji,
     id: remapImportId({ sourceId: group.id, table: "groups", userId }),
     label: group.label,

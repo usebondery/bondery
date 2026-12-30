@@ -9,9 +9,15 @@ import {
   type PeopleMapProps,
 } from "@/components/map/PeopleMap";
 import type { MapSelfLocation } from "@/components/map/useMapGeolocation";
-import { MAP_CORNER_RADIUS_PX, MAP_HEIGHT_PX } from "../utils/mapConstants";
+import { MAP_CORNER_RADIUS_PX, MAP_HEIGHT } from "../utils/mapConstants";
 import type { MapView } from "../utils/types";
+import classes from "./MapCanvas.module.css";
 import { MapControlsPanel } from "./MapControlsPanel";
+
+const styles = {
+  canvas: classes["canvas"] ?? "",
+  skeleton: classes["skeleton"] ?? "",
+};
 
 interface MapCanvasProps {
   avatarUrl: string | null;
@@ -56,15 +62,15 @@ export function MapCanvas({
   view,
 }: MapCanvasProps) {
   return (
-    <Box aria-busy={!mapReady} pos="relative">
+    <Box aria-busy={!mapReady} className={styles.canvas}>
       {resolvedCamera === null || !mapReady ? (
-        <Skeleton height={MAP_HEIGHT_PX} radius={MAP_CORNER_RADIUS_PX} />
+        <Skeleton className={styles.skeleton} height={MAP_HEIGHT} radius={MAP_CORNER_RADIUS_PX} />
       ) : null}
 
       {resolvedCamera ? (
         <Box
           dir="ltr"
-          h={MAP_HEIGHT_PX}
+          h={MAP_HEIGHT}
           left={mapReady ? undefined : 0}
           pos={mapReady ? "relative" : "absolute"}
           top={mapReady ? undefined : 0}
@@ -74,8 +80,9 @@ export function MapCanvas({
             center={[resolvedCamera.latitude, resolvedCamera.longitude]}
             disableAutoFit
             fetchingStatus={fetchingStatus}
+            flushOnPhone
             focus={focus}
-            height={MAP_HEIGHT_PX}
+            height={MAP_HEIGHT}
             markers={markers}
             myLocationControl={myLocationControl}
             onCameraChange={onCameraChange}

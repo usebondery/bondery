@@ -27,7 +27,10 @@
     "search": "Wyszukaj…",
     "select": "Wybierz",
     "viewContacts": "Zobacz kontakty",
-    "viewMergedContact": "Zobacz scalony kontakt"
+    "viewGroup": "Grupa widoków",
+    "viewInteraction": "Zobacz interakcję",
+    "viewMergedContact": "Zobacz scalony kontakt",
+    "viewPerson": "Wyświetl osobę"
   },
   "app": {
     "description": "Otwartoźródłowe PRM do budowania lepszych relacji."
@@ -62,8 +65,8 @@
       "billing_pending_subscription_store_failed": "Nie udało się zapisać oczekującej subskrypcji.",
       "billing_subscription_upsert_failed": "Nie udało się zapisać subskrypcji.",
       "billing_user_lookup_failed": "Nie udało się wyszukać użytkownika rozliczeń.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Osiągnięto limit urządzeń. Usuń jedno z nich, a potem spróbuj jeszcze raz.",
+      "carddav_device_not_found": "Nie udało się znaleźć tego urządzenia.",
       "chat": "Nie udało się zaktualizować sesji czatu.",
       "chat_quota_exceeded": "Przekroczono limit czatu.",
       "chat_session_failed_to_create_session": "Nie udało się utworzyć sesji czatu.",
@@ -243,6 +246,9 @@
   "feedback": {
     "adding": "Dodawanie…",
     "closeToast": "Zamknij powiadomienie",
+    "copyFailedDescription": "Zaznacz tekst w polu i skopiuj go stamtąd.",
+    "couldNotCopy": "Nie udało się skopiować",
+    "couldNotSave": "Nie udało się zapisać",
     "creating": "Tworzenie…",
     "deleting": "Usuwanie…",
     "duplicating": "Duplikowanie…",
@@ -253,7 +259,7 @@
     "savedTitle": "Zapisano",
     "saving": "Zapisywanie…",
     "sending": "Wysyłanie…",
-    "successTitle": "Sukces",
+    "tryAgain": "Spróbuj jeszcze raz",
     "unknownError": "Nieznany błąd"
   }
 }

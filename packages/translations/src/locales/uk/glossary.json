@@ -9,14 +9,14 @@
     "person": "особа",
     "person_few": "{count} особи",
     "person_many": "{count} осіб",
-    "person_one": "{count} особа",
-    "person_other": "{count} особи",
-    "tag": "мітка"
+    "person_one": "Користувач {count}",
+    "person_other": "Користувачі {count}",
+    "tag": "тег"
   },
   "features": {
-    "aiAssistant": "ШІ-асистент",
-    "fixAndMerge": "Виправити й об’єднати",
-    "keepInTouch": "Підтримувати зв’язок"
+    "aiAssistant": "Штучний інтелект-помічник",
+    "fixAndMerge": "Виправити та об'єднати",
+    "keepInTouch": "Будьте на зв'язку"
   },
   "product": {
     "name": "Bondery"

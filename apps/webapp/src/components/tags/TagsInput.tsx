@@ -2,6 +2,7 @@
 
 import {
   Box,
+  type BoxProps,
   Combobox,
   Group,
   PillsInput,
@@ -33,7 +34,7 @@ interface TagsInputProps {
   placeholder?: string;
   selected: TagsInputTag[];
   tags: TagsInputTag[];
-  w?: number;
+  w?: BoxProps["w"];
   /** Keep the option list inside a parent popover. */
   withinPortal?: boolean;
 }
@@ -223,7 +224,6 @@ export function TagsInput({
                 preventInputBlur
                 removeTooltipLabel={t("RemoveTagTooltip")}
                 showAddIcon={false}
-                showEditIcon={false}
                 tooltipLabel={onEdit ? editTooltip : undefined}
               />
             ))}
@@ -311,7 +311,6 @@ export function TagsInput({
                       label={tag.label}
                       preventInputBlur
                       showAddIcon={true}
-                      showEditIcon={false}
                       tooltipLabel={t("AddTagTooltip")}
                     />
                   </Combobox.Option>

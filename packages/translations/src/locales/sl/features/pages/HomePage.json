@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Tvoj izvoz {platform} je na poti. Izvoze običajno pridejo v 5–15 minutah.",
     "ChoosePlatform": "Izberi platformo za uvoz",
+    "CouldNotDismiss": "Seznama »Začetek« ni bilo mogoče zapreti",
     "Dismiss": "Skrij",
     "HaveZipFile": "Imam datoteko",
     "Instagram": "Instagram",

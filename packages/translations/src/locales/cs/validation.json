@@ -9,14 +9,14 @@
       "required": "Jméno je povinné"
     },
     "generic": {
-      "maxLength": "Value must be at most {max} characters"
+      "maxLength": "Hodnota musí mít maximálně {max} znaků"
     },
     "headline": {
       "maxLength": "Titul musí mít nejvýše {max} znaků"
     },
     "label": {
-      "maxLength": "{field} must be at most {max} characters",
-      "required": "{field} is required"
+      "maxLength": "{field} musí mít maximálně {max} znaků",
+      "required": "Pole {field} je povinné"
     },
     "lastName": {
       "maxLength": "Příjmení musí mít nejvýše {max} znaků"

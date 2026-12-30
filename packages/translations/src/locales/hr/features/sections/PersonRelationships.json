@@ -1,12 +1,12 @@
 {
+  "ActionsLabel": "{name}: više radnji",
   "AddAction": "Dodati",
   "AddHint": "Za dodavanje veze ispuni sva polja",
+  "AddRelationshipAction": "Dodaj odnos",
   "CreateError": "Dodavanje veze nije uspjelo",
-  "CreateSuccess": "Veza je uspješno dodana",
   "DeleteError": "Uklanjanje veze nije uspjelo",
-  "DeleteSuccess": "Veza je uspješno uklonjena",
   "Empty": "Još nema veza.",
-  "ErrorTitle": "Greška",
+  "ErrorTitle": "Nije moguće spremiti vezu",
   "IsLabel": "je",
   "IsText": "->je",
   "LoadingMoreLabel": "Učitavam još…",
@@ -23,7 +23,6 @@
   "SearchingLabel": "Pretražujem…",
   "SearchPlaceholder": "Traži osobe…",
   "ShowOnGraph": "Prikazati na grafu",
-  "SuccessTitle": "Uspjeh",
   "Title": "Veze",
   "Types": {
     "child": "Dijete",
@@ -38,6 +37,5 @@
     "sibling": "Brat/sestra",
     "spouse": "Supružnik"
   },
-  "UpdateError": "Ažuriranje veze nije uspjelo",
-  "UpdateSuccess": "Veza je uspješno ažurirana"
+  "UpdateError": "Ažuriranje veze nije uspjelo"
 }

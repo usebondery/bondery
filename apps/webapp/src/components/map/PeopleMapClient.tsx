@@ -9,6 +9,7 @@ import { useRef, useState } from "react";
 import { ClusteredPersonMarkers } from "./ClusteredPersonMarkers";
 import { ensureMapLibreWorker } from "./ensureMapLibreWorker";
 import { SelfMapAvatarMarker } from "./mapMarkerIcons";
+import { FIT_MARKERS_OPTIONS, getMarkerBounds } from "./markerBounds";
 import { OPEN_FREE_MAP_LIBERTY_STYLE } from "./openFreeMapStyle";
 import type {
   MapBounds,
@@ -18,6 +19,7 @@ import type {
   PeopleMapMyLocationControl,
   PeopleMapSelfMarker,
 } from "./PeopleMap";
+import classes from "./PeopleMapClient.module.css";
 import {
   FitMarkersController,
   MapAttributionControl,
@@ -29,6 +31,10 @@ import {
 import type { MapSelfLocation } from "./useMapGeolocation";
 
 ensureMapLibreWorker();
+
+const styles = {
+  flushOnPhone: classes["flushOnPhone"] ?? "",
+};
 
 const SELF_MARKER_ID = "__self__";
 const MAP_CORNER_RADIUS_PX = 12;
@@ -43,8 +49,14 @@ interface PeopleMapClientProps {
   disableAutoFit?: boolean;
   disableChipNavigation?: boolean;
   fetchingStatus?: string | null;
+  /** Open with every marker in view. `center` and `zoom` still apply to a single marker. */
+  fitOnLoad?: boolean;
+  /** On a phone, drop the border, radius and shadow for a map that spans the screen. */
+  flushOnPhone?: boolean;
   focus?: PeopleMapFocus | null;
-  height?: number;
+  height?: number | string;
+  /** Drop the border, radius and shadow at every width, for a map inside a card. */
+  hideFrame?: boolean;
   hideZoomControls?: boolean;
   /** Force the map skeleton (in addition to waiting for MapLibre ready). */
   loading?: boolean;
@@ -68,6 +80,7 @@ export function PeopleMapClient({
   height = 360,
   scrollWheelZoom = true,
   focus,
+  hideFrame = false,
   hideZoomControls = false,
   loading = false,
   onVisibleMarkerIdsChange,
@@ -77,6 +90,8 @@ export function PeopleMapClient({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
+  fitOnLoad = false,
+  flushOnPhone = false,
   myLocationControl = null,
   selfLocation = null,
   selfMarker = null,
@@ -84,6 +99,7 @@ export function PeopleMapClient({
   // Default center over the Atlantic so both USA and Europe are visible at low zoom.
   // PeopleMap API keeps Leaflet order: [latitude, longitude].
   const defaultCenter = center ?? ([35, -25] as [number, number]);
+  const markerBounds = fitOnLoad && markers.length > 1 ? getMarkerBounds(markers) : null;
   const [isMapReady, setIsMapReady] = useState(false);
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
@@ -104,20 +120,21 @@ export function PeopleMapClient({
   return (
     <Paper
       aria-busy={showSkeleton}
+      className={flushOnPhone ? styles.flushOnPhone : undefined}
       h={height}
       pos="relative"
-      radius={MAP_CORNER_RADIUS_PX}
-      shadow="sm"
+      radius={hideFrame ? 0 : MAP_CORNER_RADIUS_PX}
+      shadow={hideFrame ? undefined : "sm"}
       style={{ overflow: "hidden", zIndex: 0 }}
-      withBorder
+      withBorder={!hideFrame}
     >
       <MapLibreMap
         attributionControl={false}
-        initialViewState={{
-          latitude: defaultCenter[0],
-          longitude: defaultCenter[1],
-          zoom,
-        }}
+        initialViewState={
+          markerBounds
+            ? { bounds: markerBounds, fitBoundsOptions: FIT_MARKERS_OPTIONS }
+            : { latitude: defaultCenter[0], longitude: defaultCenter[1], zoom }
+        }
         mapStyle={OPEN_FREE_MAP_LIBERTY_STYLE}
         // Do not set maxBounds to ±180 — MapLibre constrain/resize crashes
         // (gl-matrix vec4 null) when bounds equal the full world. Leaflet used
@@ -162,7 +179,7 @@ export function PeopleMapClient({
       {showSkeleton ? (
         <Skeleton
           height="100%"
-          radius={MAP_CORNER_RADIUS_PX}
+          radius={flushOnPhone || hideFrame ? 0 : MAP_CORNER_RADIUS_PX}
           style={{ inset: 0, position: "absolute", zIndex: 2 }}
           width="100%"
         />

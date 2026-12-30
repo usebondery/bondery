@@ -1,12 +1,16 @@
 "use client";
 
+import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { ImportFollowupPlatform } from "@bondery/schemas";
 import { Modal } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
 import { NavigationProgress, nprogress } from "@mantine/nprogress";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useCommonTranslations, useOnboardingTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { useFinishOnboardingMutation } from "@/lib/query/hooks/useSettings";
 import { StepImport } from "./components/StepImport";
@@ -24,6 +28,8 @@ const STEP_PROGRESS: Record<number, number> = {
 
 /** Inner component rendered inside OnboardingProvider so it can read context. */
 function OnboardingFlowContent() {
+  const t = useOnboardingTranslations();
+  const tCommon = useCommonTranslations();
   const router = useRouter();
   const [step, setStep] = useState(0);
   const finishOnboardingMutation = useFinishOnboardingMutation();
@@ -48,8 +54,14 @@ function OnboardingFlowContent() {
       await finishOnboardingMutation.mutateAsync(followup);
       router.replace(routeAssert(WEBAPP_ROUTES.HOME));
       router.refresh();
-    } catch {
-      // isPending resets automatically; user can retry
+    } catch (error) {
+      nprogress.set(STEP_PROGRESS[step] ?? 0);
+      notifications.show(
+        errorNotificationTemplate({
+          description: getUserFacingError(error, tCommon),
+          title: t("CouldNotFinish"),
+        }),
+      );
     }
   };
 
@@ -68,6 +80,7 @@ function OnboardingFlowContent() {
       case 3:
         return (
           <StepImport
+            isCompleting={isCompleting}
             onAwaitingExportFromModal={handleAwaitingExportFromModal}
             onComplete={() => detachPromise(finishOnboarding())}
             onSkipImport={() => detachPromise(finishOnboarding({ status: "dismissed" }))}
@@ -91,7 +104,6 @@ function OnboardingFlowContent() {
         opened
         overlayProps={{ backgroundOpacity: 0.55, blur: 3 }}
         padding="xl"
-        radius="lg"
         size="lg"
         title={undefined}
         withCloseButton={false}

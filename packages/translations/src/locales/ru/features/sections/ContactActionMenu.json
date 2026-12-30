@@ -4,8 +4,7 @@
   "CannotMergeMyself": "Нельзя объединить собственную карточку с другими",
   "DeleteContact": "Удалить контакт",
   "DownloadVCard": "Скачать vCard",
-  "ExportError": "Ошибка",
+  "ExportError": "Не удалось загрузить vCard",
   "ExportErrorDescription": "Не удалось экспортировать контакт. Попробуйте снова.",
-  "ExportSuccess": "Готово",
-  "ExportSuccessDescription": "Контакт экспортирован в vCard"
+  "ExportSuccessDescription": "vCard загружена"
 }

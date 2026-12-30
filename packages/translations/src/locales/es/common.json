@@ -27,7 +27,10 @@
     "search": "Buscar…",
     "select": "Seleccionar",
     "viewContacts": "Ver contactos",
-    "viewMergedContact": "Ver contacto fusionado"
+    "viewGroup": "Ver grupo",
+    "viewInteraction": "Ver interacción",
+    "viewMergedContact": "Ver contacto fusionado",
+    "viewPerson": "Ver persona"
   },
   "app": {
     "description": "El CRM personal de código abierto para crear mejores vínculos."
@@ -62,8 +65,8 @@
       "billing_pending_subscription_store_failed": "No se ha podido guardar la suscripción pendiente.",
       "billing_subscription_upsert_failed": "No se ha podido actualizar la suscripción.",
       "billing_user_lookup_failed": "No se ha podido buscar el usuario de facturación.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Has alcanzado el límite de dispositivos. Elimina un dispositivo y vuelve a intentarlo.",
+      "carddav_device_not_found": "No se ha podido encontrar este dispositivo.",
       "chat": "No se ha podido actualizar la sesión del chat.",
       "chat_quota_exceeded": "Has superado la cuota del chat.",
       "chat_session_failed_to_create_session": "No se ha podido crear la sesión del chat.",
@@ -241,19 +244,22 @@
     "unknown": "Algo ha fallado."
   },
   "feedback": {
-    "adding": "Añadiendo...",
+    "adding": "Añadiendo…",
     "closeToast": "Cerrar notificación",
-    "creating": "Creando...",
-    "deleting": "Eliminando...",
-    "duplicating": "Duplicando...",
+    "copyFailedDescription": "Selecciona el texto en el campo y cópialo desde ahí.",
+    "couldNotCopy": "No se ha podido copiar",
+    "couldNotSave": "No se ha podido guardar",
+    "creating": "Creando…",
+    "deleting": "Eliminando…",
+    "duplicating": "Duplicando…",
     "errorTitle": "Error",
     "mobileRuntimeError": "Error de ejecución de la aplicación móvil",
     "noResults": "Sin resultados",
-    "removing": "Quitando...",
+    "removing": "Quitando…",
     "savedTitle": "Guardado",
-    "saving": "Guardando...",
-    "sending": "Enviando...",
-    "successTitle": "Correcto",
+    "saving": "Guardando…",
+    "sending": "Enviando…",
+    "tryAgain": "Inténtalo de nuevo",
     "unknownError": "Error desconocido"
   }
 }

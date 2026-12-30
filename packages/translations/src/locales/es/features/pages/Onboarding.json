@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "No se ha podido terminar la configuración",
   "Import": {
     "ChoosePlatform": "¿Desde qué plataforma has solicitado la exportación?",
     "Description": "Trae tu red existente a Bondery desde LinkedIn, Instagram o añádela manualmente.",

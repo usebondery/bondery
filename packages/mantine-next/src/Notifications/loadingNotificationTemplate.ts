@@ -24,6 +24,7 @@ export interface LoadingNotificationTemplateProps
 export function loadingNotificationTemplate({
   title,
   description,
+  id,
   radius = "xl",
   icon = createElement(IconLoader2, { className: "animate-spin", size: 18 }),
 }: LoadingNotificationTemplateProps): NotificationPayload {
@@ -32,6 +33,7 @@ export function loadingNotificationTemplate({
     color: "blue",
     description,
     icon,
+    id,
     loading: true,
     radius,
     title,

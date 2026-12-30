@@ -1,7 +1,6 @@
 {
   "AddError": "Não foi possível adicionar a etiqueta",
   "AddNewTagTooltip": "Criar nova etiqueta",
-  "AddSuccess": "Etiqueta adicionada",
   "AddTagTooltip": "Adicionar etiqueta",
   "CreateError": "Não foi possível criar a etiqueta",
   "CreateNewTagEmpty": "Criar nova etiqueta",
@@ -12,10 +11,10 @@
   "CreateTagTitle": "Criar nova etiqueta?",
   "Label": "Etiquetas",
   "NoTagsFound": "Nenhuma etiqueta encontrada",
-  "Placeholder": "Adicionar etiquetas...",
+  "Placeholder": "Adicionar etiquetas…",
   "RemoveError": "Não foi possível remover a etiqueta",
   "RemoveTagTooltip": "Remover etiqueta",
-  "SearchPlaceholder": "Pesquisar ou criar etiqueta...",
+  "SearchPlaceholder": "Pesquisar ou criar etiqueta…",
   "TagAlreadyAddedMessage": "A etiqueta «{name}» já foi adicionada a este contacto.",
   "TagAlreadyAddedTitle": "Etiqueta já adicionada",
   "TagAlreadyAppliedTooltip": "Etiqueta já aplicada"

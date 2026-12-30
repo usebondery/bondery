@@ -87,9 +87,9 @@
     },
     "Theme": {
       "Aria": "Theme",
-      "Dark": "Dark",
-      "Light": "Light",
-      "System": "System"
+      "Dark": "Tamno",
+      "Light": "Lagan",
+      "System": "Sustav"
     }
   },
   "GetStarted": "Počni",
@@ -116,7 +116,7 @@
     "Subtitle": "Bondery je osobni CRM koji sve ljude koje ste ikada upoznali stavlja na jedno mjesto, održava ih sinkroniziranima i podsjeća vas da ostanete u kontaktu.",
     "Title": "Izgradi jače veze"
   },
-  "LanguageSearch": "Traži jezik...",
+  "LanguageSearch": "Traži jezik…",
   "Logo": {
     "HomepageAriaLabel": "Bondery početna stranica"
   },

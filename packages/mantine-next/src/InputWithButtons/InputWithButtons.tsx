@@ -14,6 +14,8 @@ interface InputButton {
   id: string;
   /** For a toggle: whether it is on. Sets `aria-pressed`. */
   isPressed?: boolean;
+  /** Keeps the tooltip open without hover, for a result the reader must not miss. */
+  isTooltipOpen?: boolean;
   /** Accessible name and tooltip. */
   label: string;
   onClick: () => void;
@@ -61,7 +63,11 @@ function InputWithButtons({
         buttons.length > 0 ? (
           <div className="inputButtons">
             {buttons.map((button) => (
-              <Tooltip key={button.id} label={button.label}>
+              <Tooltip
+                key={button.id}
+                label={button.label}
+                opened={button.isTooltipOpen ? true : undefined}
+              >
                 <ActionIconButton
                   aria-label={button.label}
                   aria-pressed={button.isPressed}

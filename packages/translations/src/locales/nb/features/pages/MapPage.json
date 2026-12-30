@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Søk etter navn eller adresse …",
   "Back": "Tilbake",
+  "CouldNotFindLocation": "Kunne ikke finne din posisjon",
   "Empty": "Ingen kontakter med koordinater ennå. Legg til adresse eller sted for å komme i gang.",
   "MyLocation": "Min posisjon",
   "MyLocationDenied": "Posisjonstilgang er blokkert. Tillat posisjon for dette nettstedet i nettleserinnstillingene og prøv igjen.",

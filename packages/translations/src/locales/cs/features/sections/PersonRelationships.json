@@ -1,12 +1,12 @@
 {
+  "ActionsLabel": "{name}: další akce",
   "AddAction": "Přidat",
   "AddHint": "Pro přidání vztahu vyplňte všechna pole",
+  "AddRelationshipAction": "Přidat vztah",
   "CreateError": "Vztah se nepodařilo přidat",
-  "CreateSuccess": "Vztah byl úspěšně přidán",
   "DeleteError": "Vztah se nepodařilo odebrat",
-  "DeleteSuccess": "Vztah byl úspěšně odebrán",
   "Empty": "Zatím žádné vztahy.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Nepodařilo se uložit vztah",
   "IsLabel": "je",
   "IsText": "->je",
   "LoadingMoreLabel": "Načítám další…",
@@ -21,9 +21,8 @@
   "RelationshipTypePlaceholder": "Vyberte vztah",
   "RemoveAction": "Odebrat",
   "SearchingLabel": "Hledání…",
-  "SearchPlaceholder": "Hledat osoby...",
+  "SearchPlaceholder": "Hledat osoby…",
   "ShowOnGraph": "Zobrazit v grafu",
-  "SuccessTitle": "Úspěch",
   "Title": "Vztahy",
   "Types": {
     "child": "Dítě",
@@ -38,6 +37,5 @@
     "sibling": "Sourozenec",
     "spouse": "Manžel/ka"
   },
-  "UpdateError": "Vztah se nepodařilo upravit",
-  "UpdateSuccess": "Vztah byl úspěšně upraven"
+  "UpdateError": "Vztah se nepodařilo upravit"
 }

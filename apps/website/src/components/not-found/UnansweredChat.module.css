@@ -1,0 +1,120 @@
+/* The motion plays once, when the page opens. What stays is the end: read, and no answer. */
+.chat {
+  --line: light-dark(var(--mantine-primary-color-filled), var(--mantine-primary-color-4));
+  --soft: color-mix(in srgb, var(--line) 55%, var(--mantine-color-body));
+
+  display: grid;
+  gap: 14px;
+  inline-size: min(100%, 21rem);
+}
+
+.sent {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.bubble {
+  padding: 14px 24px;
+  font-size: var(--mantine-font-size-xl);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--mantine-color-white);
+  background: var(--mantine-primary-color-filled);
+  border-radius: 28px;
+  border-end-end-radius: 8px;
+  transform-origin: 100% 100%;
+  animation: arrive 320ms ease-out both;
+}
+
+.receipt {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-dimmed);
+  animation: appear 240ms 700ms ease-out both;
+
+  & svg {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.reply {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  animation: appear 240ms 1100ms ease-out both;
+}
+
+.face,
+.typing {
+  border: 3px dotted var(--soft);
+}
+
+.face {
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+}
+
+.typing {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: 28px;
+  border-end-start-radius: 8px;
+}
+
+.dot {
+  inline-size: 11px;
+  block-size: 11px;
+  background: var(--soft);
+  border-radius: 50%;
+  animation: type 640ms 1300ms ease-in-out 3 both;
+
+  &:nth-child(2) {
+    animation-delay: 1420ms;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 1540ms;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes type {
+  40% {
+    transform: translateY(-7px);
+  }
+
+  80% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .receipt,
+  .reply,
+  .dot {
+    animation: none;
+  }
+}

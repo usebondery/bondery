@@ -1,7 +1,8 @@
 /**
  * Playwright generator for the website hero screenshot.
  *
- * Writes `apps/website/public/images/hero-app-dashboard.png` (2880x1620).
+ * Writes `apps/website/public/images/hero-app-dashboard.png` (2880x1620) and
+ * `packages/branding/scripts/readme/person-phone.png` (780x1688).
  * See `hero-shot.spec.ts` for what it does and the full usage notes.
  *
  * Playwright does not start the API, the webapp, or Mailpit. `globalSetup`

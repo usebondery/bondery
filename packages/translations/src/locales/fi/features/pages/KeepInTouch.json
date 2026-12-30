@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Ei voitu merkitä valmiiksi",
+  "CouldNotUpdateFrequency": "Päivittämisen tiheyttä ei voitu muuttaa",
   "DateTooltipFuture": "Pidä yhteyttä taajuudella {frequency}: ota yhteyttä ennen {date}",
   "Description": "Henkilöt, joihin haluat pitää säännöllistä yhteyttä. Myöhässä olevat näkyvät ensin.",
   "DueDateLabel": "Määräaika: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Kahden viikon välein",
   "FrequencyNone": "Älä pidä yhteyttä",
   "FrequencyQuarterly": "Neljännesvuosittain",
-  "FrequencyUpdated": "Taajuus päivitetty",
   "FrequencyUpdateFailed": "Taajuuden päivitys epäonnistui",
   "FrequencyWeekly": "Viikoittain",
   "FrequencyYearly": "Vuosittain",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Merkitse tehdyksi — {name}",
   "MarkComplete": "Tehty",
   "MarkCompleteFailed": "Merkitseminen epäonnistui",
-  "MarkCompleteSuccess": "Merkitty tehdyksi — viimeisin vuorovaikutus asetettu tälle päivälle",
   "NextDue": "Seuraava määräaika",
   "OverdueBy": "{days} päivää myöhässä",
   "OverdueBy_one": "{days} päivä myöhässä",

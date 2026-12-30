@@ -7,10 +7,12 @@
     "ColorInput": "Цвет",
     "ColorPlaceholder": "Выберите цвет",
     "ColorRequired": "Выберите цвет",
+    "CouldNotCreate": "Не удалось создать {name}",
+    "CreatedTitle": "Создано {name}",
     "CreateFailed": "Не удалось создать группу",
     "CreateGroup": "Создать группу",
     "EmojiRequired": "Выберите эмодзи",
-    "ErrorTitle": "Ошибка",
+    "ErrorTitle": "Не удалось создать группу",
     "LabelInput": "Название",
     "LabelPlaceholder": "например, Семья, Работа, Друзья",
     "LabelRequired": "Укажите название",
@@ -24,7 +26,6 @@
     "NoContactsFound": "Контакты не найдены",
     "SearchingLabel": "Поиск…",
     "SuccessDescription": "Группа создана",
-    "SuccessTitle": "Готово",
     "Title": "Добавить группу"
   },
   "AddPeopleModal": {
@@ -40,8 +41,9 @@
     "AllAlreadyInGroup": "Все выбранные контакты уже в группе {groupLabel}",
     "Cancel": "Отменить",
     "Close": "Закрыть",
+    "CouldNotAdd": "Не удалось добавить пользователей в {groupLabel}",
     "EmptyState": "Все контакты уже в этой группе или у вас ещё нет контактов.",
-    "ErrorTitle": "Ошибка",
+    "ErrorTitle": "Не удалось добавить людей в группу",
     "LoadError": "Не удалось загрузить контакты",
     "LoadingMoreLabel": "Загрузка…",
     "LoadMoreError": "Не удалось загрузить людей.",
@@ -54,11 +56,6 @@
     "SkippedAlreadyInGroup_many": " ({skippedCount} уже были в группе)",
     "SkippedAlreadyInGroup_one": " ({skippedCount} уже был в группе)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} уже были в группе)",
-    "SuccessMessage_few": "В группу {groupLabel} добавлено {count} контакта{skippedDetails}",
-    "SuccessMessage_many": "В группу {groupLabel} добавлено {count} контактов{skippedDetails}",
-    "SuccessMessage_one": "В группу {groupLabel} добавлен 1 контакт{skippedDetails}",
-    "SuccessMessage_other": "В группу {groupLabel} добавлено {count} контакта{skippedDetails}",
-    "SuccessTitle": "Готово",
     "Title": "Добавить людей в {groupLabel}"
   },
   "AddPeopleToGroup": "Добавить людей в группу",
@@ -68,18 +65,23 @@
   "ContactCount_other": "{count} человека",
   "CreateNewGroup": "Создать группу",
   "DeleteGroup": {
+    "CouldNotDelete": "Не удалось удалить {name}",
     "ErrorDescription": "Не удалось удалить группу. Попробуйте снова.",
     "LoadingDescription": "Удаление группы „{label}”",
     "Message": "Удалить „{label}”? Это нельзя отменить. Контакты в группе не удаляются.",
     "SuccessDescription": "Группа удалена",
     "Title": "Удалить группу?"
   },
+  "DescriptionLabel": "Описание",
+  "DescriptionPlaceholder": "например, Год обмена в Лиссабоне",
   "Duplicate": "Дублировать",
   "DuplicateGroup": {
+    "CouldNotDuplicate": "Не удалось дублировать {name}",
+    "CreatedTitle": "Дубликат: {name}",
     "DuplicatedName": "{name} (копия)",
     "ErrorDescription": "Не удалось дублировать группу. Попробуйте снова.",
     "LoadingDescription": "Дублирование группы „{label}”",
-    "SuccessDescription": "Группа продублирована"
+    "SuccessDescription": "Группа дубликатов"
   },
   "Edit": "Изменить",
   "EditGroupModal": {
@@ -87,8 +89,9 @@
     "ColorInput": "Цвет",
     "ColorPlaceholder": "Выберите цвет",
     "ColorRequired": "Выберите цвет",
+    "CouldNotSave": "Не удалось сохранить {name}",
     "EmojiRequired": "Выберите эмодзи",
-    "ErrorTitle": "Ошибка",
+    "ErrorTitle": "Не удалось сохранить группу",
     "LabelInput": "Название",
     "LabelPlaceholder": "например, Семья, Работа, Друзья",
     "LabelRequired": "Укажите название",
@@ -97,7 +100,6 @@
     "LoadingTitle": "Сохранение…",
     "SaveChanges": "Сохранить изменения",
     "SuccessDescription": "Группа обновлена",
-    "SuccessTitle": "Готово",
     "Title": "Редактировать группу",
     "UpdateFailed": "Не удалось обновить группу"
   },
@@ -105,7 +107,6 @@
   "EmojiLabel": "Эмодзи",
   "EmojiSearchPlaceholder": "Искать эмодзи…",
   "EmojiSelectPlaceholder": "Выбрать эмодзи",
-  "Empty": "Групп пока нет. Создайте группу, чтобы организовать контакты.",
   "FallbackTitle": "Группа",
   "HeaderDescription": "Группы помогают делить людей на наборы для быстрой фильтрации и действий.",
   "SortMenu": {

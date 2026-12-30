@@ -27,7 +27,10 @@
     "search": "Ara…",
     "select": "Seç",
     "viewContacts": "Kişileri görüntüle",
-    "viewMergedContact": "Birleştirilen kişiyi görüntüle"
+    "viewGroup": "Grubu görüntüle",
+    "viewInteraction": "Etkileşimi görüntüle",
+    "viewMergedContact": "Birleştirilen kişiyi görüntüle",
+    "viewPerson": "Kişiyi görüntüle"
   },
   "app": {
     "description": "Daha iyi bağlar kurmak için açık kaynak kişisel PRM."
@@ -62,8 +65,8 @@
       "billing_pending_subscription_store_failed": "Bekleyen abonelik kaydedilemedi.",
       "billing_subscription_upsert_failed": "Abonelik güncellenemedi.",
       "billing_user_lookup_failed": "Faturalama kullanıcısı aranamadı.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Cihaz sınırına ulaştınız. Bir cihazı kaldırın, ardından tekrar deneyin.",
+      "carddav_device_not_found": "Bu cihaz bulunamadı.",
       "chat": "Sohbet oturumu güncellenemedi.",
       "chat_quota_exceeded": "Sohbet kotasına ulaştın.",
       "chat_session_failed_to_create_session": "Sohbet oturumu oluşturulamadı.",
@@ -241,19 +244,22 @@
     "unknown": "Bir şeyler ters gitti."
   },
   "feedback": {
-    "adding": "Ekleniyor...",
+    "adding": "Ekleniyor…",
     "closeToast": "Bildirimi kapat",
-    "creating": "Oluşturuluyor...",
-    "deleting": "Siliniyor...",
-    "duplicating": "Çoğaltılıyor...",
+    "copyFailedDescription": "Alandaki metni seç ve oradan kopyala.",
+    "couldNotCopy": "Kopyalanamadı",
+    "couldNotSave": "Kaydedilemedi",
+    "creating": "Oluşturuluyor…",
+    "deleting": "Siliniyor…",
+    "duplicating": "Çoğaltılıyor…",
     "errorTitle": "Hata",
     "mobileRuntimeError": "Mobil uygulama çalışma zamanı hatası",
     "noResults": "Sonuç yok",
-    "removing": "Kaldırılıyor...",
+    "removing": "Kaldırılıyor…",
     "savedTitle": "Kaydedildi",
-    "saving": "Kaydediliyor...",
-    "sending": "Gönderiliyor...",
-    "successTitle": "Başarılı",
+    "saving": "Kaydediliyor…",
+    "sending": "Gönderiliyor…",
+    "tryAgain": "Tekrar deneyin",
     "unknownError": "Bilinmeyen hata"
   }
 }

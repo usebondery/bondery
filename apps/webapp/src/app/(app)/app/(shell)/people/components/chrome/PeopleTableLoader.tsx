@@ -2,7 +2,7 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { getQueryClient } from "@/lib/query/client";
 import type { ContactsListFilterParams } from "@/lib/query/contactsListParams";
 import { fetchContactsInfinite } from "@/lib/query/prefetch";
-import { PeopleClient } from "../../PeopleClient";
+import { PeopleBody } from "../../PeopleBody";
 
 interface PeopleTableLoaderProps {
   filter: ContactsListFilterParams;
@@ -10,7 +10,7 @@ interface PeopleTableLoaderProps {
 }
 
 /**
- * Fetches the contacts infinite query (throws on hop-down) and hydrates PeopleClient.
+ * Fetches the contacts infinite query (throws on hop-down) and hydrates PeopleBody.
  */
 export async function PeopleTableLoader({ filter, savedColumnVisibility }: PeopleTableLoaderProps) {
   const queryClient = getQueryClient();
@@ -19,7 +19,7 @@ export async function PeopleTableLoader({ filter, savedColumnVisibility }: Peopl
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <PeopleClient savedColumnVisibility={savedColumnVisibility} />
+      <PeopleBody savedColumnVisibility={savedColumnVisibility} />
     </HydrationBoundary>
   );
 }

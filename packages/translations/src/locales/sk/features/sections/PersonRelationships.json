@@ -1,16 +1,16 @@
 {
+  "ActionsLabel": "{name}: ďalšie akcie",
   "AddAction": "Pridať",
   "AddHint": "Ak chcete pridať vzťah, vyplňte všetky polia",
+  "AddRelationshipAction": "Pridať vzťah",
   "CreateError": "Vzťah sa nepodarilo pridať",
-  "CreateSuccess": "Vzťah bol úspešne pridaný",
   "DeleteError": "Vzťah sa nepodarilo odobrať",
-  "DeleteSuccess": "Vzťah bol úspešne odobratý",
   "Empty": "Zatiaľ žiadne vzťahy.",
-  "ErrorTitle": "Chyba",
+  "ErrorTitle": "Nepodarilo sa uložiť vzťah",
   "IsLabel": "je",
   "IsText": "->je",
-  "LoadingMoreLabel": "Načítavam ďalší…",
-  "LoadMoreError": "Ďalší osoby sa nepodarilo načítať.",
+  "LoadingMoreLabel": "Načítavam ďalšie…",
+  "LoadMoreError": "Ďalšie osoby sa nepodarilo načítať.",
   "LoadMoreRetry": "Skúsiť znova",
   "NoPeopleFound": "Žiadne osoby nenájdené",
   "OfLabel": "z",
@@ -21,9 +21,8 @@
   "RelationshipTypePlaceholder": "Vyberte vzťah",
   "RemoveAction": "Odobrať",
   "SearchingLabel": "Hľadanie…",
-  "SearchPlaceholder": "Hľadať osoby...",
-  "ShowOnGraph": "Zobraziť v grafu",
-  "SuccessTitle": "Úspech",
+  "SearchPlaceholder": "Hľadať osoby…",
+  "ShowOnGraph": "Zobraziť v grafe",
   "Title": "Vzťahy",
   "Types": {
     "child": "Dieťa",
@@ -38,6 +37,5 @@
     "sibling": "Súrodenec",
     "spouse": "Manžel alebo manželka"
   },
-  "UpdateError": "Vzťah sa nepodarilo upraviť",
-  "UpdateSuccess": "Vzťah bol úspešne upravený"
+  "UpdateError": "Vzťah sa nepodarilo upraviť"
 }

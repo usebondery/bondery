@@ -1,11 +1,11 @@
 {
-  "ColorCopiedMessage": "Код цвета скопирован в буфер обмена",
-  "CopyAccessibilityLabel": "Скопировать код цвета",
-  "CopyFailedMessage": "Неуспешно скопировать код цвета. Опитай снова.",
-  "CustomColorLabel": "Свой цвет",
+  "ColorCopiedMessage": "Цветовият код е копиран в клипборда",
+  "CopyAccessibilityLabel": "Копирайте кода на цвета",
+  "CopyFailedMessage": "Неуспешно копиране на кода на цвета. Опитай отново.",
+  "CustomColorLabel": "Персонализиран цвят",
   "HexPlaceholder": "#RRGGBB",
-  "InvalidHex": "Введите корректный hex-цвет (например, #AE3EC9)",
-  "SheetTitle": "Цвет",
-  "SwatchesLabel": "Быстрый выбор",
-  "TriggerAccessibilityHint": "Открывает выбор цвета"
+  "InvalidHex": "Въведете валиден шестнадесетичен код на цвят (например #AE3EC9)",
+  "SheetTitle": "Цвят",
+  "SwatchesLabel": "Бързи цветове",
+  "TriggerAccessibilityHint": "Отваря палитрата за избор на цвят"
 }

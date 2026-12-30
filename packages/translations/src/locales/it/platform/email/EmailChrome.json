@@ -1,8 +1,8 @@
 {
   "documentation": "documentazione",
-  "help": "Serve aiuto? Consulta {{support}} o leggi la nostra {{documentation}}.",
-  "internalNote": "Operazione interna · non inviata al cliente",
+  "help": "Hai bisogno di aiuto? Visita {{support}} o leggi la nostra guida {{documentation}}.",
+  "internalNote": "Operazioni interne · non inviate al cliente",
   "logoAlt": "Bondery",
-  "manageNotifications": "Gestire queste notifiche in Bondery",
-  "support": "assistenza"
+  "manageNotifications": "Gestisci queste notifiche in Bondery",
+  "support": "supporto"
 }

@@ -1,0 +1,209 @@
+/* App pages: the top bar, lists and sheets. */
+.wf-topbar {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  align-items: center;
+  block-size: 74px;
+  padding-inline: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  border-block-end: 1px solid var(--wf-border);
+}
+
+.wf-square {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+}
+
+.wf-square:last-child {
+  margin-inline-start: auto;
+}
+
+.wf-content {
+  display: grid;
+  flex: 1;
+  gap: 16px;
+  align-content: start;
+  min-block-size: 0;
+  padding: 20px 16px;
+  overflow: hidden;
+}
+
+.wf-content[data-center] {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.wf-card {
+  overflow: hidden;
+  border: 1px solid var(--wf-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+}
+
+.wf-list-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-block-size: 76px;
+  padding-inline: 16px;
+}
+
+.wf-list-row + .wf-list-row {
+  border-block-start: 1px solid var(--wf-border);
+}
+
+.wf-list-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.wf-list-text p {
+  font-size: 14px;
+}
+
+.wf-image {
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+}
+
+.wf-dim {
+  color: var(--wf-dimmed);
+}
+
+.wf-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  color: color-mix(in srgb, var(--wf-tile, var(--wf-primary)) 85%, var(--wf-text));
+  background: color-mix(in srgb, var(--wf-tile, var(--wf-primary)) 16%, var(--wf-body));
+  border-radius: 12px;
+}
+
+.wf-avatars {
+  display: flex;
+}
+
+.wf-avatars span {
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  margin-inline-start: -8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(95 61 196);
+  background: rgb(229 219 255);
+  border: 2px solid var(--wf-body);
+  border-radius: 50%;
+}
+
+.wf-avatars span:nth-child(2) {
+  color: rgb(24 100 171);
+  background: rgb(208 235 255);
+}
+
+.wf-avatars span:nth-child(3) {
+  color: rgb(43 138 62);
+  background: rgb(211 249 216);
+}
+
+.wf-avatars span[data-more] {
+  color: rgb(73 80 87);
+  background: rgb(241 243 245);
+}
+
+.wf-search-button {
+  position: absolute;
+  inset-block-end: 20px;
+  inset-inline-start: 16px;
+  display: grid;
+  place-items: center;
+  inline-size: 60px;
+  block-size: 60px;
+  background: var(--wf-surface);
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+}
+
+.wf-shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 50%);
+}
+
+.wf-modal {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  gap: 16px;
+  padding: 22px 16px 26px;
+  background: var(--wf-body);
+  border-radius: 24px 24px 0 0;
+}
+
+.wf-modal-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.wf-modal-title svg:last-child {
+  margin-inline-start: auto;
+}
+
+/* Copies the Mantine notification: radius xl, a 28px icon and small text. */
+.wf-toast {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 10px 22px;
+  font-size: 14px;
+  background: var(--wf-surface);
+  border-radius: 32px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 22%);
+}
+
+.wf-toast > div {
+  flex: 1;
+}
+
+.wf-toast b {
+  font-weight: 500;
+}
+
+.wf-toast-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  margin-inline-end: 16px;
+  color: white;
+  background: rgb(250 82 82);
+  border-radius: 50%;
+}
+
+@media (max-width: 620px) {
+  .wf-split {
+    grid-template-columns: 1fr;
+  }
+
+  /* Two classes, so it also wins from a `display` in the styles of a flow. */
+  .wf-screen .wf-hide-narrow {
+    display: none;
+  }
+}

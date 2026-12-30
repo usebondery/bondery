@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Yeni sohbet başlat",
+  "ChatText": "Bu sohbet silinmiş veya başka bir hesaba ait olabilir.",
+  "ChatTitle": "Sohbet bulunamadı",
+  "GroupAction": "Gruplar’a git",
+  "GroupText": "Bu grup silinmiş veya başka bir hesaba ait olabilir.",
+  "GroupTitle": "Grup bulunamadı",
+  "PageAction": "Ana sayfaya git",
+  "PageText": "Bağlantıyı kontrol et veya aradığını menüden bul.",
+  "PageTextWithoutMenu": "Bağlantıyı kontrol et veya Ana sayfadan yeniden başla.",
+  "PageTitle": "Sayfa bulunamadı",
+  "PersonAction": "Kişiler’e git",
+  "PersonText": "Bu kişi silinmiş, birleştirilmiş veya başka bir hesaba ait olabilir.",
+  "PersonTitle": "Kişi bulunamadı",
+  "SettingsAction": "Ayarlar’a git",
+  "SettingsText": "Böyle bir ayar sayfası yok."
+}

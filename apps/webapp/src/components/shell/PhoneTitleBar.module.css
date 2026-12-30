@@ -1,0 +1,50 @@
+/*
+  The first row of a page header. On desktop it is a plain row. On a phone it lies on the shell top
+  bar, left of the menu button. The row stays in the page markup, so the server and the loading
+  skeletons render it in place and nothing moves when the page is ready.
+
+  The `3.5rem` height is `MOBILE_HEADER_HEIGHT` in `AppShellWrapper`. The end inset is the page
+  gutter, the 44px menu button and a gap. Use a literal breakpoint because custom properties are
+  not valid in @media queries.
+*/
+.bar {
+  display: flex;
+  flex: 1;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.scrollTitle {
+  display: none;
+}
+
+@media (max-width: 47.99em) {
+  .bar {
+    position: fixed;
+    inset-block-start: env(safe-area-inset-top, 0);
+    inset-inline: var(--mantine-spacing-md)
+      calc(var(--mantine-spacing-md) + 2.75rem + var(--mantine-spacing-sm));
+    /* Level with the shell top bar (100) and later in the page. Below the navigation overlay (101). */
+    z-index: 100;
+    block-size: 3.5rem;
+  }
+
+  .scrollTitle {
+    display: block;
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-align: start;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .scrollTitle[data-shown] {
+    opacity: 1;
+  }
+}

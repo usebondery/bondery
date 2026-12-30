@@ -1,7 +1,8 @@
 "use client";
 
+import { ModalFooter } from "@bondery/mantine-next";
 import type { ImportFollowupPlatform } from "@bondery/schemas";
-import { Button, Card, Center, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Card, Center, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconBrandInstagram, IconBrandLinkedin, IconCheck } from "@tabler/icons-react";
 import { useState } from "react";
 import { openInstagramImportModal } from "@/app/(app)/app/(shell)/settings/components/modals/openInstagramImportModal";
@@ -9,6 +10,7 @@ import { openLinkedInImportModal } from "@/app/(app)/app/(shell)/settings/compon
 import { useOnboardingTranslations } from "@/lib/i18n/generated/hooks";
 
 interface StepProps {
+  isCompleting: boolean;
   onAwaitingExportFromModal: (platform: ImportFollowupPlatform) => void | Promise<void>;
   onComplete: () => void;
 
@@ -24,6 +26,7 @@ interface ImportStats {
 }
 
 export function StepImport({
+  isCompleting,
   onComplete,
 
   onSkipImport,
@@ -75,11 +78,12 @@ export function StepImport({
           })}
         </Text>
 
-        <Center>
-          <Button onClick={onComplete} size="md">
-            {t("Finish")}
-          </Button>
-        </Center>
+        <ModalFooter
+          actionLabel={t("Finish")}
+          actionLoading={isCompleting}
+          mt={0}
+          onAction={onComplete}
+        />
       </Stack>
     );
   }
@@ -138,15 +142,12 @@ export function StepImport({
         </Card>
       </SimpleGrid>
 
-      <Button
-        color="gray"
-        data-testid="onboarding-skip-import"
-        onClick={onSkipImport}
-        size="md"
-        variant="subtle"
-      >
-        {t("SkipImport")}
-      </Button>
+      <ModalFooter
+        cancelDisabled={isCompleting}
+        cancelLabel={t("SkipImport")}
+        mt={0}
+        onCancel={onSkipImport}
+      />
     </Stack>
   );
 }

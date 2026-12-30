@@ -4,7 +4,7 @@
   "importantDateLine": "{{label}}: {{date}} ({{type}})",
   "labels": {
     "address": "Διεύθυνση",
-    "email": "Email",
+    "email": "Ηλεκτρονικό ταχυδρομείο",
     "facebook": "Facebook",
     "importantDates": "Σημαντικές ημερομηνίες",
     "instagram": "Instagram",

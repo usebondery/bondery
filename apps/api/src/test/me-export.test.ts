@@ -126,6 +126,7 @@ function populatedFixture() {
       {
         color: "#aabbcc",
         createdAt,
+        description: "People from the climbing gym",
         emoji: "👋",
         id: GROUP_ID,
         label: "Friends",
@@ -414,6 +415,7 @@ describe("generateExportZip", () => {
 
     assert.equal(groupsFile.schemaType, "Groups");
     assert.equal(groupsFile.records[0]?.members[0]?.personId, PERSON_ID);
+    assert.equal(groupsFile.records[0]?.description, "People from the climbing gym");
     assert.equal(tagsFile.records[0]?.members[0]?.personId, PERSON_ID);
     assert.deepEqual(interactions.records[0]?.participantIds, [PERSON_ID]);
 

@@ -1,18 +1,19 @@
 {
-  "ContactNameFallback": "kontakt",
+  "ContactNameFallback": "Kontakt",
+  "CouldNotSaveField": "Det gick inte att spara det fältet",
   "FieldUpdated": "{label} uppdaterad",
   "FirstNamePlaceholder": "Förnamn",
-  "FirstNameSuccessLabel": "Förnamn",
+  "FirstNameSuccessLabel": "Först",
   "HeadlinePlaceholder": "Rubrik",
   "HeadlineSuccessLabel": "Rubrik",
   "LastNamePlaceholder": "Efternamn",
-  "LastNameSuccessLabel": "Efternamn",
+  "LastNameSuccessLabel": "Sista",
   "LocationPlaceholder": "Plats",
   "LocationSuccessLabel": "Plats",
   "LocationUpdated": "Plats uppdaterad",
   "MiddleNamePlaceholder": "Mellannamn",
-  "MiddleNameSuccessLabel": "Mellannamn",
-  "NameFieldUpdated": "{label} uppdaterad",
+  "MiddleNameSuccessLabel": "Mitten",
+  "NameFieldUpdated": "Namnet {label} har uppdaterats",
   "SavedTitle": "Sparat",
-  "UpdateFieldFailed": "Kunde inte uppdatera {field}"
+  "UpdateFieldFailed": "Det gick inte att uppdatera {field}"
 }

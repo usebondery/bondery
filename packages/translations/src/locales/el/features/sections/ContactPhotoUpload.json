@@ -5,11 +5,9 @@
   "DragImageHere": "Σύρε μια εικόνα εδώ ή κάνε κλικ για επιλογή",
   "InvalidFile": "Μη έγκυρο αρχείο",
   "PhotoUpdateError": "Δεν ενημερώθηκε η φωτογραφία της επαφής",
-  "PhotoUpdateSuccess": "Η φωτογραφία της επαφής ενημερώθηκε",
   "PleaseWait": "Περίμενε",
   "TitleModal": "Ανέβασμα φωτογραφίας επαφής",
-  "UpdateError": "Σφάλμα",
+  "UpdateError": "Δεν ήταν δυνατή η ενημέρωση της φωτογραφίας",
   "UpdateProfilePhoto": "Ενημέρωση φωτογραφίας επαφής",
-  "UpdateSuccess": "Επιτυχία",
-  "UploadingPhoto": "Ανέβασμα..."
+  "UploadingPhoto": "Ανέβασμα…"
 }

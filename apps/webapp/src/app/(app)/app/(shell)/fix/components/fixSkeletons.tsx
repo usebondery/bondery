@@ -35,13 +35,12 @@ function MergeRecommendationCardSkeleton({ opacity = 1 }: { opacity?: number }) 
 
 /**
  * Full-page skeleton for the Fix & Merge page.
- * Mirrors: PageHeader (SegmentedControl + Refresh button) + merge recommendation cards.
+ * Mirrors: PageHeader with its controls (view switch and Refresh) + merge recommendation cards.
  */
 export function FixPageSkeleton() {
   return (
     <PageWrapper>
-      {/* Header: Active/Hidden SegmentedControl (~200px) + Refresh button (~100px) */}
-      <PageHeaderSkeleton primaryActionWidth={100} secondaryActionWidth={200} />
+      <PageHeaderSkeleton controlsWidth={400} />
 
       <Stack
         gap="md"

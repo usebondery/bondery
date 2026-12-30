@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Rechercher par nom ou adresse…",
   "Back": "Retour",
+  "CouldNotFindLocation": "Impossible de déterminer votre position",
   "Empty": "Aucun contact avec coordonnées pour le moment. Ajoutez une adresse ou un lieu pour commencer.",
   "MyLocation": "Ma position",
   "MyLocationDenied": "L’accès à la position est bloqué. Autorisez la position pour ce site dans les paramètres du navigateur, puis réessayez.",

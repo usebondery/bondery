@@ -1,16 +1,16 @@
 {
   "CheckingAgain": "Повторная проверка след {seconds} с…",
-  "Description": "Твой аккаунт в безопасности, ти по-прежнему вошли в систему. Мы продолжаем проверку — обычно это занимает немного времени.",
-  "MetadataTitle": "Служба недоступна",
-  "Retry": "Повторить",
-  "StatusChecking": "Проверка соединения…",
-  "StatusDegraded": "Некоторые функции сейчас работают медленно",
-  "StatusOffline": "Bondery временно недоступен",
+  "Description": "Профилът ви е защитен и все още сте влезли в системата. Ще продължим да проверяваме, това обикновено отнема малко време.",
+  "MetadataTitle": "Услугата не е достъпна",
+  "Retry": "Опитайте отново",
+  "StatusChecking": "Проверява се връзката…",
+  "StatusDegraded": "Някои функции може да работят бавно в момента",
+  "StatusOffline": "Bondery временно не е достъпно",
   "StatusOnline": "Снова в сети. Перенаправляем теб…",
-  "StatusPageLink": "Страница статуса",
-  "TechnicalBackendStatus": "Бэкенд: {status}",
-  "TechnicalDetails": "Технические сведения",
-  "TechnicalHttpStatus": "HTTP-статус: {status}",
-  "TechnicalUnreachable": "недоступен",
-  "Title": "Проблема с подключением"
+  "StatusPageLink": "Страница със състоянието на изгледа",
+  "TechnicalBackendStatus": "Бекенд: {status}",
+  "TechnicalDetails": "Технически подробности",
+  "TechnicalHttpStatus": "HTTP статус: {status}",
+  "TechnicalUnreachable": "недостъпен",
+  "Title": "Имаме проблем със свързването"
 }

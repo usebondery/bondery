@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Új csevegés indítása",
+  "ChatText": "Lehet, hogy ezt a csevegést törölték, vagy egy másik fiókhoz tartozik.",
+  "ChatTitle": "A csevegés nem található",
+  "GroupAction": "Ugrás a Csoportokhoz",
+  "GroupText": "Lehet, hogy ezt a csoportot törölték, vagy egy másik fiókhoz tartozik.",
+  "GroupTitle": "A csoport nem található",
+  "PageAction": "Ugrás a Kezdőlapra",
+  "PageText": "Ellenőrizd a linket, vagy keresd meg a menüben, amire szükséged van.",
+  "PageTextWithoutMenu": "Ellenőrizd a linket, vagy indulj újra a Kezdőlapról.",
+  "PageTitle": "Az oldal nem található",
+  "PersonAction": "Ugrás a Személyekhez",
+  "PersonText": "Lehet, hogy ezt a személyt törölték vagy egyesítették, vagy egy másik fiókhoz tartozik.",
+  "PersonTitle": "A személy nem található",
+  "SettingsAction": "Ugrás a Beállításokhoz",
+  "SettingsText": "Ez a beállítási oldal nem létezik."
+}

@@ -1,11 +1,11 @@
 {
   "About": "O programu",
-  "Education": "Ausbildung",
+  "Education": "Obrazovanje",
   "LastDataUpdate": "Poslednje ažuriranje podataka:{date}",
   "NoEducation": "Nema dostupnih podataka o obuci",
   "NoWorkHistory": "Nema dostupnog radnog iskustva",
-  "Present": "Heute",
+  "Present": "Prezentacija",
   "ShowLess": "Prikaži manje",
-  "ShowMore": "Погледајте више",
+  "ShowMore": "Pogledajte više",
   "WorkHistory": "Radno iskustvo"
 }

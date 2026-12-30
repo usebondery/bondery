@@ -1,12 +1,12 @@
 {
+  "ActionsLabel": "{name}: rohkem toiminguid",
   "AddAction": "Lisa",
   "AddHint": "Suhte lisamiseks täida kõik väljad",
+  "AddRelationshipAction": "Lisa suhe",
   "CreateError": "Suhet ei õnnestunud lisada",
-  "CreateSuccess": "Suhe lisati edukalt",
   "DeleteError": "Suhet ei õnnestunud eemaldada",
-  "DeleteSuccess": "Suhe eemaldati edukalt",
   "Empty": "Suhteid veel pole.",
-  "ErrorTitle": "Viga",
+  "ErrorTitle": "Suhet ei õnnestunud salvestada",
   "IsLabel": "on",
   "IsText": "->on",
   "LoadingMoreLabel": "Laadin veel…",
@@ -21,9 +21,8 @@
   "RelationshipTypePlaceholder": "Vali suhe",
   "RemoveAction": "Eemalda",
   "SearchingLabel": "Otsin…",
-  "SearchPlaceholder": "Otsi inimesi...",
+  "SearchPlaceholder": "Otsi inimesi…",
   "ShowOnGraph": "Näita graafikul",
-  "SuccessTitle": "Õnnestus",
   "Title": "Suhted",
   "Types": {
     "child": "Laps",
@@ -38,6 +37,5 @@
     "sibling": "Õde-vend",
     "spouse": "Abikaasa"
   },
-  "UpdateError": "Suhet ei õnnestunud uuendada",
-  "UpdateSuccess": "Suhe uuendati edukalt"
+  "UpdateError": "Suhet ei õnnestunud uuendada"
 }

@@ -2,22 +2,22 @@
   "AddPeopleToGroup": "Gruba kişi ekle",
   "ColorLabel": "Renk",
   "ContactCount": "Kişiler",
-  "DetailPageTitle": "Grup ayrıntıları",
   "Empty": "Bu grupta henüz kişi yok.",
   "HeaderDescription": "Seçili grubun üyelerine genel bakış.",
   "NoContactsFound": "Bu grupta henüz kişi yok.",
   "NoContactsMatchSearch": "Eşleşen kişi yok.",
   "RemoveContact": {
+    "CouldNotRemove": "O kişiyi silmek mümkün değildi",
     "ErrorDescription": "Kişi gruptan kaldırılamadı. Yeniden dene.",
     "LoadingDescription": "Grup üyeleri güncelleniyor…",
     "LoadingTitle": "Kişi kaldırılıyor",
-    "SuccessDescription": "Kişi gruptan kaldırıldı"
+    "SuccessDescription": "Kişi gruptan çıkarıldı"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Bu kişileri silmek mümkün değildi",
     "ErrorDescription": "Kişiler gruptan kaldırılamadı. Yeniden dene.",
     "LoadingDescription": "Grup üyeleri güncelleniyor…",
-    "LoadingTitle": "Kişiler kaldırılıyor",
-    "SuccessDescription": "{count} kişi gruptan kaldırıldı"
+    "LoadingTitle": "Kişiler kaldırılıyor"
   },
   "RemoveFromGroup": "Gruptan kaldır",
   "Subtitle": "Bu gruba atanmış kişiler.",

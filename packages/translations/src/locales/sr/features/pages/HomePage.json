@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Tvoj {platform} izvoz je na putu. Izvozi obično stignu za 5–15 minuta.",
     "ChoosePlatform": "Odaberi platformu za uvoz",
+    "CouldNotDismiss": "Nije moguće zatvoriti listu „Prvi koraci”",
     "Dismiss": "Odbaciti",
     "HaveZipFile": "Imam datoteku",
     "Instagram": "Instagram",

@@ -6,8 +6,9 @@
   "Cancel": "Annuler",
   "ConflictHint": "Nous avons trouvé des détails contradictoires. Pour chaque champ, choisissez la valeur à conserver.",
   "Continue": "Continuer",
+  "CouldNotMerge": "Impossible de fusionner ces personnes",
   "DifferentPeopleError": "Choisissez deux personnes différentes.",
-  "ErrorTitle": "Erreur",
+  "ErrorTitle": "Impossible de lancer la fusion",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Connexions",
@@ -29,7 +30,7 @@
     "longitude": "Longitude",
     "middleName": "Deuxième prénom",
     "nickname": "Surnom",
-    "notes": "Notes",
+    "notes": "Remarques",
     "pgpPublicKey": "Clé publique PGP",
     "phones": "Numéros de téléphone",
     "position": "Poste",
@@ -60,6 +61,5 @@
     "Pick": "Choisir les personnes",
     "Process": "Traitement",
     "Resolve": "Résoudre les conflits"
-  },
-  "SuccessTitle": "Succès"
+  }
 }

@@ -6,7 +6,7 @@ import { Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconLoader, IconPlayerPause, IconPlayerPlay, IconVolume } from "@tabler/icons-react";
 import { useEffect } from "react";
-import { useChatPageTranslations, useCommonTranslations } from "@/lib/i18n/generated/hooks";
+import { useChatPageTranslations } from "@/lib/i18n/generated/hooks";
 import type { SpeechStatus } from "@/lib/speech/useSpeechReader";
 import { clearSpeechError, useSpeechReader } from "@/lib/speech/useSpeechReader";
 
@@ -64,7 +64,6 @@ function speakLabel(status: SpeechStatus, supported: boolean, t: ChatCopy): stri
  */
 export function ChatMessageSpeakButton({ messageId, prepare }: ChatMessageSpeakButtonProps) {
   const t = useChatPageTranslations();
-  const tCommon = useCommonTranslations();
   const { error, status, supported, toggle } = useSpeechReader(messageId, prepare);
 
   useEffect(() => {
@@ -74,12 +73,12 @@ export function ChatMessageSpeakButton({ messageId, prepare }: ChatMessageSpeakB
     notifications.show(
       errorNotificationTemplate({
         description: t("speakError"),
-        title: tCommon("feedback.errorTitle"),
+        title: t("couldNotSpeakMessage"),
       }),
     );
     // One toast per failure. The next click starts a fresh attempt.
     clearSpeechError();
-  }, [error, t, tCommon]);
+  }, [error, t]);
 
   const isPreparing = status === "preparing";
   const isUnsupported = !supported;

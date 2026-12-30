@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Quando duas pessoas parecem ser a mesma, aparecem aqui.",
+  "DuplicatesTitle": "Sem duplicados para fundir",
+  "GroupsText": "Agrupe pessoas por família, trabalho ou qualquer outra coisa em comum.",
+  "GroupsTitle": "Ainda sem grupos",
+  "HiddenAction": "Mostrar sugestões ativas",
+  "HiddenText": "As sugestões que recusar passam para aqui, para as poder restaurar mais tarde.",
+  "HiddenTitle": "Sem sugestões ocultas",
+  "InteractionsText": "Anote uma chamada, um café ou uma mensagem para se lembrar da próxima vez.",
+  "InteractionsTitle": "Ainda sem interações",
+  "MembersText": "Adicione as pessoas que pertencem aqui, para as encontrar num só lugar.",
+  "MembersTitle": "Ainda sem pessoas neste grupo",
+  "PeopleText": "Importe os contactos que já tem ou adicione pessoas uma a uma.",
+  "PeopleTitle": "Ainda sem pessoas",
+  "TagsTitle": "Ainda não há etiquetas"
+}

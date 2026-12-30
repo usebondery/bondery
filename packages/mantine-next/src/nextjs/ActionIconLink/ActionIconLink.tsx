@@ -22,6 +22,8 @@ export type ActionIconLinkProps = Omit<ActionIconProps, "component" | "href" | "
   onClick?: () => void;
   target?: "_blank" | "_self" | "_parent" | "_top";
   rel?: string;
+  /** Next.js link scroll behavior. */
+  scroll?: boolean;
 };
 
 /**
@@ -38,6 +40,7 @@ export function ActionIconLink({
   onClick,
   target,
   rel,
+  scroll,
   ...actionIconProps
 }: ActionIconLinkProps): ReactElement {
   const renderedIcon = renderActionIconGraphic(icon, iconScale);
@@ -54,7 +57,9 @@ export function ActionIconLink({
     <ActionIcon
       aria-label={ariaLabel}
       onClick={onClick}
-      renderRoot={(props) => <Link href={href} rel={rel} target={target} {...props} />}
+      renderRoot={(props) => (
+        <Link href={href} rel={rel} scroll={scroll} target={target} {...props} />
+      )}
       {...actionIconProps}
     >
       {renderedIcon}

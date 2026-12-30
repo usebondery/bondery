@@ -23,6 +23,15 @@ describe("planChecks", () => {
     assert.ok(!names(["apps/api/src/main.ts"]).includes("docs"));
     assert.ok(names(["packages/translations/src/x.ts"]).includes("i18n"));
     assert.ok(!names(["apps/api/src/main.ts"]).includes("i18n"));
+    assert.ok(
+      names(["packages/translations/scripts/check-i18n-quality.mjs"]).includes(
+        "check-script-tests",
+      ),
+    );
+  });
+
+  it("runs biome when a locale catalog changes", () => {
+    assert.ok(names(["packages/translations/src/locales/en/common.json"]).includes("biome"));
   });
 
   it("tests the check scripts when they change", () => {
@@ -36,6 +45,14 @@ describe("planChecks", () => {
       names(["packages/tests/sample-data/base-contact-values.json"]).includes("sample-data"),
     );
     assert.ok(!names(["apps/api/src/main.ts"]).includes("sample-data"));
+  });
+
+  it("runs the command registry tests when the webapp command module changes", () => {
+    assert.ok(names(["apps/webapp/src/lib/commands/catalog.ts"]).includes("command-tests"));
+    assert.ok(names(["apps/webapp/src/lib/commands/overlayGuard.ts"]).includes("command-tests"));
+    assert.ok(
+      !names(["apps/webapp/src/components/shell/CommandPalette.tsx"]).includes("command-tests"),
+    );
   });
 
   it("runs the importer tests when a parser, a commit step, or the corpus changes", () => {

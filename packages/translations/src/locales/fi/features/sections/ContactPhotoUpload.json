@@ -5,11 +5,9 @@
   "DragImageHere": "Vedä kuva tähän tai napsauta valitaksesi",
   "InvalidFile": "Virheellinen tiedosto",
   "PhotoUpdateError": "Yhteystiedon kuvan päivitys epäonnistui",
-  "PhotoUpdateSuccess": "Yhteystiedon kuva päivitettiin",
   "PleaseWait": "Odota",
   "TitleModal": "Lataa yhteystiedon kuva",
-  "UpdateError": "Virhe",
+  "UpdateError": "Valokuvaa ei voitu päivittää",
   "UpdateProfilePhoto": "Päivitä yhteystiedon kuva",
-  "UpdateSuccess": "Onnistui",
-  "UploadingPhoto": "Ladataan..."
+  "UploadingPhoto": "Ladataan…"
 }

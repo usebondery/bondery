@@ -13,6 +13,7 @@ import {
   formatWrittenCatalogs,
   getByPath,
   LOCALE_TARGETS,
+  normalizeTranslation,
   parseArgs,
   protectText,
   readApiKeyFromEnvText,
@@ -92,19 +93,26 @@ describe("locale table", () => {
 });
 
 describe("placeholder protection", () => {
-  it("wraps placeholders only, and restores the text exactly", () => {
+  it("wraps placeholders and kept names, and restores the text exactly", () => {
     const text = "Hi {name}, open Bondery on GitHub & more: {{support}}";
     const protectedText = protectText(text);
-    assert.equal(protectedText.includes("<x>{name}</x>"), true);
-    assert.equal(protectedText.includes("<x>{{support}}</x>"), true);
-    assert.equal(protectedText.includes("<x>Bondery</x>"), false, "names are not wrapped");
-    assert.equal(protectedText.includes("&amp;"), true);
-    assert.equal(restoreText(protectedText), text);
+    assert.equal(protectedText.text.includes("XPH0X"), true);
+    assert.equal(protectedText.text.includes("XPH1X"), true);
+    assert.equal(protectedText.text.includes("XNM0X"), true);
+    assert.equal(restoreText(protectedText.text, protectedText), text);
   });
 
-  it("passes real markup through and escapes bare angle brackets", () => {
-    assert.equal(protectText("Click <b>here</b>"), "Click <b>here</b>");
-    assert.equal(protectText("a < b"), "a &lt; b");
+  it("passes real markup through unchanged", () => {
+    const protectedText = protectText("Click <b>here</b>");
+    assert.equal(protectedText.text, "Click <b>here</b>");
+    assert.equal(protectText("a < b").text, "a < b");
+  });
+});
+
+describe("normalizeTranslation", () => {
+  it("writes Serbian in Latin and leaves other locales unchanged", () => {
+    assert.equal(normalizeTranslation("sr", "Претрага"), "Pretraga");
+    assert.equal(normalizeTranslation("hr", "Pretraga"), "Pretraga");
   });
 });
 
@@ -124,6 +132,23 @@ describe("translation validation", () => {
     assert.equal(validateTranslation("<b>x</b>", "<i>x</i>").length, 1);
     assert.equal(validateTranslation("Open Bondery", "Otevři aplikaci").length, 1);
     assert.notEqual(validateTranslation("Hi", "  ").length, 0);
+  });
+
+  it("rejects a translation that is still the English source", () => {
+    assert.equal(
+      validateTranslation("Sign out of your account", "Sign out of your account").length,
+      1,
+    );
+  });
+
+  it("rejects Serbian Cyrillic until the text is Latin", () => {
+    assert.equal(
+      validateTranslation("Search", "Претрага", { locale: "sr" }).some((problem) =>
+        problem.includes("Cyrillic"),
+      ),
+      true,
+    );
+    assert.deepEqual(validateTranslation("Search", "Pretraga", { locale: "sr" }), []);
   });
 });
 
@@ -201,6 +226,22 @@ describe("formatWrittenCatalogs", () => {
     assert.equal(received.cwd, ROOT);
     assert.deepEqual(received.args.slice(1, 1 + BIOME_WRITE_ARGS.length), BIOME_WRITE_ARGS);
     assert.equal(received.args.at(-1), catalog);
+  });
+
+  it("formats written catalogs in batches so the command line stays short", () => {
+    const paths = Array.from({ length: 41 }, (_, index) => `catalog-${index}.json`);
+    const batches = [];
+    formatWrittenCatalogs(paths, {
+      biomeBin: BIOME_BIN,
+      cwd: ROOT,
+      spawn: (_command, args) => {
+        batches.push(args.slice(1 + BIOME_WRITE_ARGS.length));
+        return { status: 0 };
+      },
+    });
+    assert.equal(batches.length, 2);
+    assert.equal(batches[0].length, 40);
+    assert.deepEqual(batches[1], ["catalog-40.json"]);
   });
 
   it("tells the caller to run Biome when formatting fails", () => {

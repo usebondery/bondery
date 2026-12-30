@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Start en ny chat",
+  "ChatText": "Denne chatten kan være slettet, eller den kan tilhøre en annen konto.",
+  "ChatTitle": "Fant ikke chatten",
+  "GroupAction": "Gå til Grupper",
+  "GroupText": "Denne gruppen kan være slettet, eller den kan tilhøre en annen konto.",
+  "GroupTitle": "Fant ikke gruppen",
+  "PageAction": "Gå til Hjem",
+  "PageText": "Sjekk lenken, eller bruk menyen for å finne det du trenger.",
+  "PageTextWithoutMenu": "Sjekk lenken, eller start på nytt fra Hjem.",
+  "PageTitle": "Fant ikke siden",
+  "PersonAction": "Gå til Personer",
+  "PersonText": "Denne personen kan være slettet eller slått sammen, eller kan tilhøre en annen konto.",
+  "PersonTitle": "Fant ikke personen",
+  "SettingsAction": "Gå til Innstillinger",
+  "SettingsText": "Denne innstillingssiden finnes ikke."
+}

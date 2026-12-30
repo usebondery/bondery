@@ -6,8 +6,9 @@
   "Cancel": "İptal",
   "ConflictHint": "Çakışan veri bulduk. Her alan için hangi değeri tutacağını seç.",
   "Continue": "Devam",
+  "CouldNotMerge": "Bu kişileri birleştirmek mümkün değildi",
   "DifferentPeopleError": "İki farklı kişi seç.",
-  "ErrorTitle": "Hata",
+  "ErrorTitle": "Birleştirme işlemi başlatılamadı",
   "Fields": {
     "avatar": "Profil fotoğrafı",
     "connections": "Bağlantılar",
@@ -60,6 +61,5 @@
     "Pick": "Kişileri seç",
     "Process": "İşle",
     "Resolve": "Çakışmaları çöz"
-  },
-  "SuccessTitle": "Başarılı"
+  }
 }

@@ -5,6 +5,24 @@
 
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  hasBrandName,
+  isEnglishLeftover,
+  KEEP_AS_IS,
+  readAllowlist,
+  scriptProblems,
+  serbianCyrillicToLatin,
+} from "../../../../packages/translations/scripts/lib/i18n-quality.mjs";
+
+const QUALITY_ALLOWLIST = readAllowlist(
+  join(
+    dirname(fileURLToPath(import.meta.url)),
+    "../../../../packages/translations/i18n-quality-allowlist.json",
+  ),
+);
 
 const FREE_KEY_SUFFIX = ":fx";
 const FREE_ENDPOINT = "https://api-free.deepl.com";
@@ -15,6 +33,8 @@ const BIOME_WRITE_ARGS = [
   "--no-errors-on-unmatched",
   "--files-ignore-unknown=true",
 ];
+/** Stay under the Windows CreateProcess command-line limit when many catalogs were written. */
+const BIOME_PATH_BATCH = 40;
 
 /**
  * DeepL target code and the form of address of each shipped locale.
@@ -52,35 +72,20 @@ const LOCALE_TARGETS = {
   uk: { address: "formal", deepl: "UK" },
 };
 
-/**
- * Names that stay in English in every locale (`references/translation-quality.md`). They are NOT
- * wrapped in ignore tags, because DeepL then glues the next word to the tag ("Bonderyen tant").
- * The validator checks that each one survives in the translation.
- */
-const KEEP_AS_IS = [
-  "Bondery",
-  "CardDAV",
-  "GitHub",
-  "Google",
-  "Instagram",
-  "LinkedIn",
-  "MCP",
-  "PRM",
-  "Signal",
-  "Stripe",
-  "WhatsApp",
-];
-
 const PLACEHOLDER_PATTERN = /\{\{[^{}]+\}\}|\{[^{}]+\}/gu;
 const MARKUP_TAG_PATTERN = /<\/?[A-Za-z][^<>]*>/gu;
 const API_KEY_LINE_PATTERN = /^DEEPL_API_KEY=(?<value>.*)$/mu;
 const QUOTED_VALUE_PATTERN = /^(?<quote>["'])(?<inner>.*)\k<quote>$/u;
-const PROTECT_TAG = "x";
-const PROTECT_TAG_PATTERN = new RegExp(`</?${PROTECT_TAG}>`, "gu");
+const PLACEHOLDER_TOKEN_PATTERN = /XPH(?<index>\d+)X/giu;
+const NAME_TOKEN_PATTERN = /XNM(?<index>\d+)X/giu;
+const PLACEHOLDER_TOKEN_INDEX = /XPH(?<index>\d+)X/iu;
+const NAME_TOKEN_INDEX = /XNM(?<index>\d+)X/iu;
 
-/** Context DeepL reads without billing it. It steers short UI text toward UI wording. */
-const DEEPL_CONTEXT =
-  "Short interface text of a personal CRM app (buttons, labels, tooltips, settings). Keep it brief.";
+/**
+ * Context DeepL reads without billing it. A longer hint made DeepL drop `{limit}` and
+ * duplicate `<b>` tags. Keep this short so placeholders and markup survive.
+ */
+const DEEPL_CONTEXT = "Buttons and settings labels.";
 
 /**
  * Code-unit order, the order catalog files keep their keys in. Do not use `localeCompare`: it
@@ -105,46 +110,47 @@ function readApiKeyFromEnvText(text) {
   return value === "" ? null : value;
 }
 
-function escapeText(text) {
-  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-function unescapeText(text) {
-  return text
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&apos;", "'")
-    .replaceAll("&#39;", "'")
-    .replaceAll("&amp;", "&");
-}
-
-function protectSegment(segment) {
-  return escapeText(segment).replaceAll(
-    PLACEHOLDER_PATTERN,
-    (found) => `<${PROTECT_TAG}>${found}</${PROTECT_TAG}>`,
-  );
+/**
+ * Replaces placeholders and kept names with tokens DeepL leaves unchanged. XML ignore tags
+ * dropped `{limit}` and duplicated `<b>` on some strings, so the request stays plain text.
+ *
+ * @param {string} text
+ * @returns {{ text: string, placeholders: string[], names: string[] }}
+ */
+function protectText(text) {
+  const placeholders = [];
+  const names = [];
+  let protectedText = text.replaceAll(PLACEHOLDER_PATTERN, (found) => {
+    const token = `XPH${placeholders.length}X`;
+    placeholders.push(found);
+    return token;
+  });
+  const keptNames = [...KEEP_AS_IS].sort((left, right) => right.length - left.length);
+  for (const name of keptNames) {
+    protectedText = protectedText.replaceAll(name, () => {
+      const token = `XNM${names.length}X`;
+      names.push(name);
+      return token;
+    });
+  }
+  return { names, placeholders, text: protectedText };
 }
 
 /**
- * Prepares a string for DeepL's XML mode. Placeholders such as `{name}` sit inside `<x>` tags
- * that the request marks as ignored. Real markup such as `<b>` passes through. Bare `&`, `<`
- * and `>` are escaped.
+ * @param {string} text
+ * @param {{ placeholders: string[], names: string[] }} slots
+ * @returns {string}
  */
-function protectText(text) {
-  let result = "";
-  let lastIndex = 0;
-  for (const tag of text.matchAll(MARKUP_TAG_PATTERN)) {
-    result += protectSegment(text.slice(lastIndex, tag.index));
-    result += tag[0];
-    lastIndex = tag.index + tag[0].length;
-  }
-  return result + protectSegment(text.slice(lastIndex));
-}
-
-/** Reverses `protectText` on a translation. */
-function restoreText(text) {
-  return unescapeText(text.replaceAll(PROTECT_TAG_PATTERN, ""));
+function restoreText(text, slots) {
+  return text
+    .replaceAll(PLACEHOLDER_TOKEN_PATTERN, (token) => {
+      const index = PLACEHOLDER_TOKEN_INDEX.exec(token)?.groups?.index;
+      return slots.placeholders[Number(index)] ?? token;
+    })
+    .replaceAll(NAME_TOKEN_PATTERN, (token) => {
+      const index = NAME_TOKEN_INDEX.exec(token)?.groups?.index;
+      return slots.names[Number(index)] ?? token;
+    });
 }
 
 function sortedMatches(text, pattern) {
@@ -154,9 +160,14 @@ function sortedMatches(text, pattern) {
 /**
  * Compares a translation with its source. Returns a list of problems, empty when the
  * placeholders and the markup tags match.
+ *
+ * @param {string} source
+ * @param {string} translated
+ * @param {{ locale?: string, allowlist?: Set<string> }} [options]
  */
-function validateTranslation(source, translated) {
+function validateTranslation(source, translated, options = {}) {
   const problems = [];
+  const allowlist = options.allowlist ?? QUALITY_ALLOWLIST;
   const sourcePlaceholders = sortedMatches(source, PLACEHOLDER_PATTERN);
   const translatedPlaceholders = sortedMatches(translated, PLACEHOLDER_PATTERN);
   if (sourcePlaceholders.join("|") !== translatedPlaceholders.join("|")) {
@@ -172,14 +183,31 @@ function validateTranslation(source, translated) {
     );
   }
   for (const name of KEEP_AS_IS) {
-    if (source.includes(name) && !translated.includes(name)) {
+    if (source.includes(name) && !hasBrandName(translated, name)) {
       problems.push(`"${name}" is missing from the translation`);
     }
   }
   if (translated.trim() === "") {
     problems.push("translation is empty");
   }
+  if (isEnglishLeftover(source, translated, allowlist, options.locale)) {
+    problems.push("translation equals the English source. Translate the string.");
+  }
+  if (options.locale) {
+    problems.push(...scriptProblems(options.locale, source, translated, allowlist));
+  }
   return problems;
+}
+
+/**
+ * DeepL `SR` may return Cyrillic. The shipped Serbian locale is Latin.
+ *
+ * @param {string} locale
+ * @param {string} text
+ * @returns {string}
+ */
+function normalizeTranslation(locale, text) {
+  return locale === "sr" ? serbianCyrillicToLatin(text) : text;
 }
 
 function collectLeaves(node, prefix, found) {
@@ -323,21 +351,26 @@ function formatWrittenCatalogs(paths, options) {
   const spawn = options.spawn ?? spawnSync;
   const biomeBin =
     options.biomeBin ?? createRequire(import.meta.url).resolve("@biomejs/biome/bin/biome");
-  const result = spawn(process.execPath, [biomeBin, ...BIOME_WRITE_ARGS, ...paths], {
-    cwd: options.cwd,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  if (result.error || result.status !== 0) {
-    const detail = `${result.stderr ?? ""}${result.stdout ?? ""}`.trim();
-    throw new Error(
-      `Biome could not format the catalogs it wrote. Run: pnpm exec biome check --write --no-errors-on-unmatched ${paths.join(" ")}. ${detail}`,
-    );
+  for (let start = 0; start < paths.length; start += BIOME_PATH_BATCH) {
+    const batch = paths.slice(start, start + BIOME_PATH_BATCH);
+    const result = spawn(process.execPath, [biomeBin, ...BIOME_WRITE_ARGS, ...batch], {
+      cwd: options.cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (result.error || result.status !== 0) {
+      const detail = `${result.stderr ?? ""}${result.stdout ?? ""}`.trim();
+      throw new Error(
+        `Biome could not format the catalogs it wrote. Run: pnpm exec biome check --write --no-errors-on-unmatched ${batch.join(" ")}. ${detail}`,
+      );
+    }
   }
 }
 
+export { KEEP_AS_IS } from "../../../../packages/translations/scripts/lib/i18n-quality.mjs";
 export {
   BIOME_WRITE_ARGS,
+  collectLeaves,
   collectSourceStrings,
   DEEPL_CONTEXT,
   deeplEndpoint,
@@ -345,8 +378,10 @@ export {
   formatWrittenCatalogs,
   getByPath,
   LOCALE_TARGETS,
+  normalizeTranslation,
   parseArgs,
   protectText,
+  QUALITY_ALLOWLIST,
   readApiKeyFromEnvText,
   resolveLocales,
   restoreText,

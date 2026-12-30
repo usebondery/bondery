@@ -21,6 +21,8 @@ export interface PeopleMapMarker {
   name: string;
   /** Person id for hover preview when `id` is not the person id (address pins). */
   personId?: string;
+  /** Set for a pin that stands for a place. It shows the emoji, not the photo of a person. */
+  place?: { address: string; emoji: string; label: string };
 }
 
 export interface PeopleMapFocus {
@@ -50,7 +52,7 @@ export interface PeopleMapSelfMarker {
   displayName: string;
 }
 
-/** Optional third control in the zoom ActionIcon.Group (map page only). */
+/** Optional control above the zoom pair (map page only). */
 export interface PeopleMapMyLocationControl {
   ariaLabel: string;
   disabled: boolean;
@@ -65,8 +67,15 @@ export interface PeopleMapProps {
   disableChipNavigation?: boolean;
   /** Pin-query status on the map control overlay. Null hides the chip. */
   fetchingStatus?: string | null;
+  /** Open with every marker in view. `center` and `zoom` still apply to a single marker. */
+  fitOnLoad?: boolean;
+  /** On a phone, drop the border, radius and shadow for a map that spans the screen. */
+  flushOnPhone?: boolean;
   focus?: PeopleMapFocus | null;
-  height?: number;
+  /** A number is in px. */
+  height?: number | string;
+  /** Drop the border, radius and shadow at every width, for a map inside a card. */
+  hideFrame?: boolean;
   hideZoomControls?: boolean;
   /** Force the map skeleton (in addition to waiting for MapLibre ready). */
   loading?: boolean;
@@ -91,6 +100,7 @@ export function PeopleMap({
   height = 360,
   scrollWheelZoom = true,
   focus,
+  hideFrame = false,
   hideZoomControls = false,
   loading = false,
   onVisibleMarkerIdsChange,
@@ -100,6 +110,8 @@ export function PeopleMap({
   disableAutoFit = false,
   disableChipNavigation = false,
   fetchingStatus = null,
+  fitOnLoad = false,
+  flushOnPhone = false,
   myLocationControl = null,
   selfLocation = null,
   selfMarker = null,
@@ -110,8 +122,11 @@ export function PeopleMap({
       disableAutoFit={disableAutoFit}
       disableChipNavigation={disableChipNavigation}
       fetchingStatus={fetchingStatus}
+      fitOnLoad={fitOnLoad}
+      flushOnPhone={flushOnPhone}
       focus={focus}
       height={height}
+      hideFrame={hideFrame}
       hideZoomControls={hideZoomControls}
       loading={loading}
       markers={markers}

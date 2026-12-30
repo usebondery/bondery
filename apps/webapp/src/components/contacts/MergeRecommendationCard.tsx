@@ -2,11 +2,7 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import {
-  errorNotificationTemplate,
-  PersonChip,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, PersonChip } from "@bondery/mantine-next";
 import type {
   Contact,
   MergeConflictChoice,
@@ -29,6 +25,7 @@ import {
   useMergeWithModalTranslations,
 } from "@/lib/i18n/generated/hooks";
 import { orientMergePair } from "@/lib/merge/orientMergePair";
+import { showMergeSuccessNotification } from "@/lib/merge/showMergeSuccessNotification";
 import { routePerson } from "@/lib/navigation/route/person";
 import { useMergeContactsMutation } from "@/lib/query/hooks/useContactMutations";
 import { useDeclineMergeRecommendationMutation } from "@/lib/query/hooks/useMergeRecommendations";
@@ -168,21 +165,22 @@ export function MergeRecommendationCard({
         throw new Error(tMerge("MergeFailed"));
       }
 
-      notifications.show(
-        successNotificationTemplate({
-          description: tMerge("MergeSuccess"),
-          title: t("SuccessTitle"),
-        }),
-      );
       onAccepted?.();
       if (redirectAfterMerge) {
         router.push(routePerson(result.personId));
+      } else {
+        showMergeSuccessNotification({
+          actionLabel: tCommon("actions.viewMergedContact"),
+          navigate: (personId) => router.push(routePerson(personId)),
+          personId: result.personId,
+          title: tMerge("MergeSuccess"),
+        });
       }
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: tMerge("CouldNotMerge"),
         }),
       );
     } finally {
@@ -194,18 +192,12 @@ export function MergeRecommendationCard({
     setIsDeclining(true);
     try {
       await declineMutation.mutateAsync(recommendation.id);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("DeclineSuccess"),
-          title: t("SuccessTitle"),
-        }),
-      );
       onDeclined?.();
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: t("CouldNotDecline"),
         }),
       );
     } finally {

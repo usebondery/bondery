@@ -12,7 +12,7 @@
     "AddInteraction": "Přidat interakci s touto osobou"
   },
   "Settings": {
-    "ApiServer": "API server",
+    "ApiServer": "Server API",
     "SignOut": "Odhlásit se"
   },
   "UpdateRequired": {

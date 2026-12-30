@@ -1,32 +1,32 @@
 {
   "AddPeopleToGroup": "Pridať ľudí do skupiny",
-  "ColorLabel": "Barva",
+  "ColorLabel": "Farba",
   "ContactCount": "Kontakty",
-  "DetailPageTitle": "Detail skupiny",
-  "Empty": "Do tejto skupiny zatiaľ nesú pridány žiadne kontakty.",
+  "Empty": "K tejto skupine zatiaľ nie sú priradené žiadne kontakty.",
   "HeaderDescription": "V tomto pohľade môžete spravovať členov a akcie vybranej skupiny.",
-  "NoContactsFound": "Do tejto skupiny zatiaľ nesú pridány žiadne kontakty.",
-  "NoContactsMatchSearch": "Žiadny takový kontakt nenájdený.",
+  "NoContactsFound": "K tejto skupine zatiaľ nie sú priradené žiadne kontakty.",
+  "NoContactsMatchSearch": "Nenašiel sa žiadny taký kontakt.",
   "RemoveContact": {
+    "CouldNotRemove": "Túto osobu sa nepodarilo odstrániť",
     "ErrorDescription": "Kontakt sa nepodarilo odobrať zo skupiny. Skúste to prosím znova.",
-    "LoadingDescription": "Aktualizácia členov skupiny...",
+    "LoadingDescription": "Aktualizácia členov skupiny…",
     "LoadingTitle": "Odoberanie kontaktu",
-    "SuccessDescription": "Kontakt bol úspešne odebrán zo skupiny"
+    "SuccessDescription": "Kontakt bol odstránený zo skupiny"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Tých ľudí sa nepodarilo odstrániť",
     "ErrorDescription": "Kontakty sa nepodarilo odobrať zo skupiny. Skúste to prosím znova.",
-    "LoadingDescription": "Aktualizácia členov skupiny...",
-    "LoadingTitle": "Odoberanie kontaktov",
-    "SuccessDescription": "{count} kontakt(ú) bolo úspešne odebráno zo skupiny"
+    "LoadingDescription": "Aktualizácia členov skupiny…",
+    "LoadingTitle": "Odoberanie kontaktov"
   },
   "RemoveFromGroup": "Odobrať zo skupiny",
-  "Subtitle": "Kontakty prirazené do tejto skupiny.",
+  "Subtitle": "Kontakty priradené k tejto skupine.",
   "Table": {
     "Avatar": "Avatar",
-    "LastInteraction": "Poslední interakcie",
-    "Location": "Místo",
+    "LastInteraction": "Posledná interakcia",
+    "Location": "Miesto",
     "Name": "Meno",
-    "Socials": "Sociální siete",
+    "Socials": "Sociálne siete",
     "Title": "Nadpis"
   },
   "ThisContactFallback": "tento kontakt",

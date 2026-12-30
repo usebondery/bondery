@@ -7,18 +7,18 @@ last_updated: 2026-11-04
 
 ## Download the export
 
-Download the ZIP from **Settings → Export**. The same export is available from the command palette (**Export data**). Keep the ZIP as it is. Do not rename or rearrange the files inside it.
+Download the ZIP from **Settings → Destinations**. The same export is available from the command palette (**Export data**). Keep the ZIP as it is. Do not rename or rearrange the files inside it.
 
-Import the ZIP back into Bondery later from **Settings → Import → Bondery JSON**.
+Import the ZIP back into Bondery later from **Settings → Sources → One-time imports → Bondery JSON**.
 
 ## Bondery export vs vCard
 
 | | Bondery export | vCard |
 |---|---|---|
-| Where | Settings → Export | A person's page, or Import → Mobile contacts (vcards) |
+| Where | Settings → Destinations | A person's page, or Import → Mobile contacts (vcards) |
 | What's in it | People, groups, tags, interactions, and relationships | One person, in a format phones and other apps understand |
 | Avatars | Included when present (`avatars/{personId}.jpg`) | Optional photo on the contact |
-| Import later | Settings → Import → Bondery JSON | Into Bondery or another app |
+| Import later | Settings → Sources → One-time imports → Bondery JSON | Into Bondery or another app |
 
 To copy people into your phone or another app, use vCard. To keep a Bondery-shaped copy of your network, use the Bondery export ZIP.
 
@@ -40,7 +40,7 @@ The file includes names, emails, notes, and other personal details. Store it som
 
 ## Import later
 
-To import it later, use **Bondery JSON** under **Settings → Import**. Upload the whole ZIP (up to 100 MB) — Bondery adds what's new and does not delete what you already have. Your current profile stays as it is; people in the file who mention you still connect to you. Contact avatars in the ZIP are attached only to newly added people. Your profile photo is not replaced.
+To import it later, use **Bondery JSON** under **Settings → Sources → One-time imports**. Upload the whole ZIP (up to 100 MB) — Bondery adds what's new and does not delete what you already have. Your current profile stays as it is; people in the file who mention you still connect to you. Contact avatars in the ZIP are attached only to newly added people. Your profile photo is not replaced.
 
 Servers that still cap ZIP archives at 32 entries reject avatar-rich ZIPs. Upgrade the API before importing a ZIP that contains an `avatars/` folder. JSON-only ZIPs keep working.
 

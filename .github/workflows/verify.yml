@@ -276,10 +276,10 @@ jobs:
 
       - uses: $/.github/actions/shared/turbo-remote-cache
 
-      - name: Build API workspace deps for tests (includes helpers for root scripts)
+      - name: Build API and webapp workspace deps for tests (includes helpers for root scripts)
         env:
           DATABASE_URL: postgresql://postgres:password@127.0.0.1:54322/bondery
-        run: pnpm exec turbo run build --filter=api^...
+        run: pnpm exec turbo run build --filter=api^... --filter=webapp^...
 
       - name: Set up Docker Compose
         uses: docker/setup-compose-action@v2.4.0
@@ -294,6 +294,10 @@ jobs:
 
       - name: Webapp runtime config tests
         run: pnpm run test:webapp:runtime-config
+
+      # The webapp command registry: palette, hotkeys, overlay guard, and page context.
+      - name: Command registry tests
+        run: pnpm run test:webapp:commands
 
       # The importers read the sample corpus and the API import code. These run on every pull
       # request because a parser regression silently drops contacts, which no type check catches.
@@ -384,6 +388,10 @@ jobs:
 
       - name: Webapp shell list tests
         run: pnpm --filter webapp run test:shell
+
+      # A failed copy, consent save or tag save must report the failure, never a success.
+      - name: Webapp failure feedback tests
+        run: pnpm --filter webapp run test:feedback
 
       - name: Website discovery CORS tests
         run: pnpm --filter website run test:cors

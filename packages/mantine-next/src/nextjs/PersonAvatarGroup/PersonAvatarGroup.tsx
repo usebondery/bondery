@@ -10,6 +10,9 @@ type PersonAvatarGroupIdentity = ContactPreview & {
   headline?: string | null;
 };
 
+/** Overlap of neighbors. A larger one covers the initials of a small avatar. */
+const AVATAR_OVERLAP_PX = 6;
+
 interface PersonAvatarGroupProps {
   isClickable?: boolean;
   maxDisplayCount?: number;
@@ -101,5 +104,9 @@ export function PersonAvatarGroup({
     );
   }
 
-  return <AvatarGroup spacing="sm">{displayItems.map((item) => renderItem(item))}</AvatarGroup>;
+  return (
+    <AvatarGroup spacing={AVATAR_OVERLAP_PX}>
+      {displayItems.map((item) => renderItem(item))}
+    </AvatarGroup>
+  );
 }

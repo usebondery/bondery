@@ -1,0 +1,12 @@
+/* Phone: the view switch fills the row beside the Refresh icon, at the same 44px height. */
+@media (max-width: 47.99em) {
+  .view {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* Doubled to win over the padding that Mantine sets on the label. */
+  .viewLabel.viewLabel {
+    padding-block: 0.4375rem;
+  }
+}

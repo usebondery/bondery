@@ -7,12 +7,12 @@
     "nameday": "Namnsdag",
     "other": "Viktigt datum"
   },
-  "description": "För {{headingDate}}. Öppna en person för detaljer eller skicka ett meddelande.",
-  "headingMany": "{{count}} påminnelser väntar",
-  "headingOne": "1 påminnelse väntar",
+  "description": "För {{headingDate}}. Öppna en person för att se detaljer eller skicka ett meddelande.",
+  "headingMany": "{{count}}-påminnelser kommer snart",
+  "headingOne": "1 påminnelse kommer snart",
   "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
   "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
   "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
   "subject": "Bondery-påminnelser för {{targetDate}}",
-  "whyReceiving": "Du får det här mejlet eftersom du aktiverat påminnelser för dessa datum."
+  "whyReceiving": "Du får detta meddelande eftersom du har aktiverat påminnelser för dessa datum."
 }

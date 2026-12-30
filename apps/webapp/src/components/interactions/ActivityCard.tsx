@@ -20,6 +20,7 @@ import { getActivityTypeConfig } from "@/lib/contacts/activityTypes";
 import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
 import { useInteractionTypeLabel } from "@/lib/i18n/useInteractionTypeLabel";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
+import classes from "./ActivityCard.module.css";
 
 interface ActivityCardProps {
   actionsLabel: string;
@@ -143,7 +144,13 @@ export function ActivityCard({
           </Group>
 
           {participants.length > 0 ? (
-            <Group gap="xs" onClick={stopCardOpen} onMouseDown={stopCardOpen} wrap="wrap">
+            <Group
+              className={classes["participants"]}
+              gap="xs"
+              onClick={stopCardOpen}
+              onMouseDown={stopCardOpen}
+              wrap="wrap"
+            >
               {participants.map((participant) => (
                 <PersonChip
                   isClickable
@@ -151,6 +158,7 @@ export function ActivityCard({
                   person={participant}
                   showHoverCard
                   size="sm"
+                  truncate
                 />
               ))}
             </Group>

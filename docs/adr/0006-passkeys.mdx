@@ -24,7 +24,7 @@ Better Auth also ships `getAuthenticatorName` / `commonAuthenticatorNames` — a
 ### Product
 
 1. Passkeys require an existing session (`registration.requireSession: true`). Cap at five per user (`passkeyLimit`).
-2. Settings **Add passkey** starts the WebAuthn ceremony immediately (no label modal). Users can rename inline afterward.
+2. Settings **Add passkey** starts the WebAuthn ceremony immediately (no label modal). Users can rename it afterward from the three-dot menu.
 3. Login offers passkey last, after GitHub/LinkedIn. Optimistic first paint shows the button; hide only if WebAuthn is missing.
 
 ### Registration payload

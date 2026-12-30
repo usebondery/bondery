@@ -1,5 +1,10 @@
 {
   "BackToHome": "Tilbake til startsiden",
+  "ContactUs": "Kontakt oss",
   "Description": "Siden du leter etter, finnes ikke.",
+  "Greeting": "Hei! Er det noen der?",
+  "Heading": "Siden har lest meldingen, men svarer ikke",
+  "Read": "Lest",
+  "Text": "Vi sa hei. Ingen svar. Det kan være en skrivefeil i adressen, eller siden er flyttet.",
   "Title": "Siden ble ikke funnet"
 }

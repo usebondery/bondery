@@ -1,19 +1,19 @@
 {
   "entities": {
-    "contact": "contatto",
+    "contact": "Contatti",
     "contactPlural": "contatti",
     "group": "gruppo",
     "interaction": "interazione",
     "interactionPlural": "interazioni",
     "network": "rete",
     "person": "persona",
-    "person_one": "{count} persona",
-    "person_other": "{count} persone",
+    "person_one": "Persona {count}",
+    "person_other": "Utenti {count}",
     "tag": "etichetta"
   },
   "features": {
-    "aiAssistant": "Assistente IA",
-    "fixAndMerge": "Correggere e unire",
+    "aiAssistant": "Assistente AI",
+    "fixAndMerge": "Correggi e unisci",
     "keepInTouch": "Resta in contatto"
   },
   "product": {

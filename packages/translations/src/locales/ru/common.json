@@ -27,7 +27,10 @@
     "search": "Поиск…",
     "select": "Выбрать",
     "viewContacts": "Посмотреть контакты",
-    "viewMergedContact": "Посмотреть объединённый контакт"
+    "viewGroup": "Просмотр группы",
+    "viewInteraction": "Просмотр взаимодействия",
+    "viewMergedContact": "Посмотреть объединённый контакт",
+    "viewPerson": "Просмотр данных о лице"
   },
   "app": {
     "description": "Персональная CRM с открытым исходным кодом для крепких связей."
@@ -62,8 +65,8 @@
       "billing_pending_subscription_store_failed": "Не удалось сохранить ожидающую подписку.",
       "billing_subscription_upsert_failed": "Не удалось обновить подписку.",
       "billing_user_lookup_failed": "Не удалось найти пользователя для биллинга.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Вы достигли предельного количества устройств. Удалите одно из устройств, а затем попробуйте снова.",
+      "carddav_device_not_found": "Это устройство не удалось найти.",
       "chat": "Не удалось обновить чат-сессию.",
       "chat_quota_exceeded": "Превышена квота чата.",
       "chat_session_failed_to_create_session": "Не удалось создать чат-сессию.",
@@ -243,6 +246,9 @@
   "feedback": {
     "adding": "Добавление…",
     "closeToast": "Закрыть уведомление",
+    "copyFailedDescription": "Выделите текст в поле и скопируйте его оттуда.",
+    "couldNotCopy": "Не удалось скопировать",
+    "couldNotSave": "Не удалось сохранить",
     "creating": "Создание…",
     "deleting": "Удаление…",
     "duplicating": "Дублирование…",
@@ -253,7 +259,7 @@
     "savedTitle": "Сохранено",
     "saving": "Сохранение…",
     "sending": "Отправка…",
-    "successTitle": "Готово",
+    "tryAgain": "Попробуйте ещё раз",
     "unknownError": "Неизвестная ошибка"
   }
 }

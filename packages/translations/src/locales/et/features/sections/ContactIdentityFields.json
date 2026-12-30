@@ -1,10 +1,11 @@
 {
   "ContactNameFallback": "Kontakt",
+  "CouldNotSaveField": "Seda välja ei õnnestunud salvestada",
   "FieldUpdated": "{label} uuendatud",
   "FirstNamePlaceholder": "Eesnimi",
   "FirstNameSuccessLabel": "Eesnimi",
-  "HeadlinePlaceholder": "Headline",
-  "HeadlineSuccessLabel": "Headline",
+  "HeadlinePlaceholder": "Pealkiri",
+  "HeadlineSuccessLabel": "Pealkiri",
   "LastNamePlaceholder": "Perekonnanimi",
   "LastNameSuccessLabel": "Perekonnanimi",
   "LocationPlaceholder": "Asukoht",

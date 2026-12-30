@@ -1,8 +1,8 @@
 {
-  "body": "Det här bekräftar att ditt Bondery-konto och tillhörande data har tagits bort från våra system.",
-  "feedback": "Om du har feedback om Bondery eller varför du lämnade kan du svara på det här mejlet. Vi läser varje meddelande.",
-  "heading": "Ditt Bondery-konto har tagits bort",
-  "preview": "Bekräftelse på borttagning. Svara om du har feedback.",
-  "subject": "Ditt Bondery-konto har tagits bort",
-  "thanks": "Tack för att du provade Bondery. 💜"
+  "body": "Detta bekräftar att ditt Bondery-konto och tillhörande data i våra system har raderats.",
+  "feedback": "Om du har synpunkter på Bondery eller vill berätta varför du slutade kan du svara på det här e-postmeddelandet. Vi läser alla meddelanden.",
+  "heading": "Ditt Bondery-konto har raderats",
+  "preview": "Detta bekräftar raderingen. Svara om du har synpunkter.",
+  "subject": "Ditt Bondery-konto har raderats",
+  "thanks": "Tack för att du provar Bondery. 💜"
 }

@@ -1,33 +1,34 @@
 {
+  "CouldNotFinish": "Impossibile completare la configurazione",
   "Import": {
-    "ChoosePlatform": "Quale piattaforma hai scelto?",
-    "Description": "Porta la tua rete esistente in Bondery da LinkedIn, Instagram o aggiungi i contatti manualmente.",
-    "Finish": "Iniziare",
-    "Instagram": "Importare da Instagram",
-    "InstagramDescription": "Carica i dati di follower e following di Instagram.",
-    "LinkedIn": "Importare da LinkedIn",
-    "LinkedInDescription": "Carica il file di esportazione delle connessioni LinkedIn.",
-    "ManualAdd": "Creare manualmente",
-    "SkipImport": "Saltare l'importazione",
-    "SuccessDescription": "{imported} importati, {updated} aggiornati, {skipped} saltati.",
+    "ChoosePlatform": "Quale piattaforma hai richiesto?",
+    "Description": "Importa la tua rete esistente in Bondery da LinkedIn, Instagram oppure aggiungila manualmente.",
+    "Finish": "Inizia",
+    "Instagram": "Importa da Instagram",
+    "InstagramDescription": "Carica i dati relativi ai tuoi follower e a chi segui su Instagram.",
+    "LinkedIn": "Importa da LinkedIn",
+    "LinkedInDescription": "Carica il tuo file di esportazione delle connessioni LinkedIn.",
+    "ManualAdd": "Crea manualmente",
+    "SkipImport": "Salta l'importazione",
+    "SuccessDescription": "{imported} importato, {updated} aggiornato, {skipped} saltato.",
     "SuccessTitle": "Importazione completata!",
-    "Title": "Importare i tuoi contatti",
-    "WaitingForExport": "Sto aspettando la mia esportazione"
+    "Title": "Importa i tuoi contatti",
+    "WaitingForExport": "Sto aspettando che finisca l'esportazione"
   },
   "Intent": {
     "both": "Entrambi",
-    "Description": "Lo useremo per personalizzare Bondery per te.",
+    "Description": "Useremo queste informazioni per personalizzare Bondery per te.",
     "personal": "Amici e famiglia",
     "professional": "Professionale",
     "Title": "Come userai Bondery?"
   },
   "Loading": {
-    "Message": "Ti stiamo preparando tutto…"
+    "Message": "Stiamo preparando tutto per te…"
   },
   "MetadataTitle": "Onboarding",
   "Welcome": {
     "LetsGo": "Andiamo",
-    "Subtitle": "Piacere di conoscerti. Configuriamo il tuo CRM personale.",
+    "Subtitle": "Piacere di conoscerti. Configuriamo insieme il tuo CRM personale.",
     "TitleGeneric": "Benvenuto su Bondery! 😊",
     "TitleWithName": "Benvenuto, {name}! 😊"
   }

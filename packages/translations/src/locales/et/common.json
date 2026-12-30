@@ -27,7 +27,10 @@
     "search": "Otsi…",
     "select": "Vali",
     "viewContacts": "Vaata kontakte",
-    "viewMergedContact": "Vaata ühendatud kontakti"
+    "viewGroup": "Vaata rühma",
+    "viewInteraction": "Vaata interaktsiooni",
+    "viewMergedContact": "Vaata ühendatud kontakti",
+    "viewPerson": "Vaata isikut"
   },
   "app": {
     "description": "Avatud lähtekoodiga isiklik CRM paremate sidemete jaoks."
@@ -62,8 +65,8 @@
       "billing_pending_subscription_store_failed": "Ootel tellimuse salvestamine ei õnnestunud.",
       "billing_subscription_upsert_failed": "Tellimuse uuendamine ei õnnestunud.",
       "billing_user_lookup_failed": "Arvelduskasutaja otsimine ei õnnestunud.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Olete jõudnud seadmete piirini. Eemaldage üks seade ja proovige uuesti.",
+      "carddav_device_not_found": "Seda seadet ei leitud.",
       "chat": "Vestluse sessiooni uuendamine ei õnnestunud.",
       "chat_quota_exceeded": "Oled jõudnud vestluslimiidini.",
       "chat_session_failed_to_create_session": "Vestluse sessiooni loomine ei õnnestunud.",
@@ -243,6 +246,9 @@
   "feedback": {
     "adding": "Lisan…",
     "closeToast": "Sulge teavitus",
+    "copyFailedDescription": "Vali väljal olev tekst ja kopeeri see sealt.",
+    "couldNotCopy": "Kopeerimine ei õnnestunud",
+    "couldNotSave": "Salvestamine ebaõnnestus",
     "creating": "Loon…",
     "deleting": "Kustutan…",
     "duplicating": "Dubleerin…",
@@ -253,7 +259,7 @@
     "savedTitle": "Salvestatud",
     "saving": "Salvestan…",
     "sending": "Saadan…",
-    "successTitle": "Õnnestus",
+    "tryAgain": "Proovi uuesti",
     "unknownError": "Tundmatu viga"
   }
 }

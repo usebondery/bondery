@@ -1,13 +1,14 @@
 {
   "ActionLabel": "Zusammenführen mit",
   "ActionLabelBulk": "Personen zusammenführen",
-  "ActionLabelMenu": "Zusammenführen mit...",
+  "ActionLabelMenu": "Zusammenführen mit…",
   "Back": "Zurück",
   "Cancel": "Abbrechen",
   "ConflictHint": "Wir haben widersprüchliche Details gefunden. Wähle für jedes Feld aus, welchen Wert du behalten möchtest.",
   "Continue": "Weiter",
+  "CouldNotMerge": "Diese Personen konnten nicht zusammengeführt werden",
   "DifferentPeopleError": "Bitte wähle zwei verschiedene Personen.",
-  "ErrorTitle": "Fehler",
+  "ErrorTitle": "Die Zusammenführung konnte nicht gestartet werden",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Verbindungen",
@@ -43,16 +44,16 @@
   "LoadMoreRetry": "Erneut versuchen",
   "Merge": "Zusammenführen",
   "MergeFailed": "Kontakte konnten nicht zusammengeführt werden.",
-  "MergeSuccess": "Kontakte erfolgreich zusammengeführt",
+  "MergeSuccess": "Kontakte zusammengeführt",
   "MergeWithLabel": "zusammenführen mit",
   "MergingDescription": "Bitte warte, während wir die ausgewählten Kontakte zusammenführen",
-  "MergingTitle": "Kontakte werden zusammengeführt...",
+  "MergingTitle": "Kontakte werden zusammengeführt…",
   "ModalTitle": "Personen zusammenführen",
   "NoConflicts": "Keine widersprüchlichen Werte gefunden. Alle einzigartigen Informationen werden zusammengeführt.",
   "NoPeopleFound": "Keine Personen gefunden",
-  "Processing": "Kontakte werden zusammengeführt...",
+  "Processing": "Kontakte werden zusammengeführt…",
   "SearchingLabel": "Suche läuft…",
-  "SearchPeople": "Personen suchen...",
+  "SearchPeople": "Personen suchen…",
   "SelectBothPeopleError": "Wähle beide Personen aus, bevor du fortfährst.",
   "SelectLeftPerson": "Person auswählen",
   "SelectRightPerson": "Person auswählen",
@@ -60,6 +61,5 @@
     "Pick": "Personen auswählen",
     "Process": "Verarbeitung",
     "Resolve": "Konflikte lösen"
-  },
-  "SuccessTitle": "Erfolg"
+  }
 }

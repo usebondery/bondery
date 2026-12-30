@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Când două persoane par a fi una singură, apar aici.",
+  "DuplicatesTitle": "Niciun duplicat de îmbinat",
+  "GroupsText": "Grupează persoanele după familie, muncă sau orice altceva au în comun.",
+  "GroupsTitle": "Încă nu există grupuri",
+  "HiddenAction": "Afișează sugestiile active",
+  "HiddenText": "Sugestiile pe care le refuzi ajung aici, ca să le poți restaura mai târziu.",
+  "HiddenTitle": "Nicio sugestie ascunsă",
+  "InteractionsText": "Notează un apel, o cafea sau un mesaj, ca să-ți amintești data viitoare.",
+  "InteractionsTitle": "Încă nu există interacțiuni",
+  "MembersText": "Adaugă persoanele care au loc aici, ca să le găsești împreună.",
+  "MembersTitle": "Încă nu e nimeni în acest grup",
+  "PeopleText": "Importă contactele pe care le ai deja sau adaugă persoane una câte una.",
+  "PeopleTitle": "Încă nu există persoane",
+  "TagsTitle": "Nicio etichetă încă"
+}

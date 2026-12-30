@@ -1,9 +1,10 @@
 "use client";
 
 import { extractUsername } from "@bondery/helpers";
+import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { combinePhoneNumber } from "@bondery/helpers/phone";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { Contact, EmailEntry, ImportantDate, PhoneEntry } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
 import { notifications } from "@mantine/notifications";
@@ -60,10 +61,6 @@ export function usePersonContactHandlers({
   signalPrefix,
   tAddress,
   tCommon,
-  tContactInfo,
-  tImportantDates,
-  tInteractions,
-  tPersonPage,
   tRelationships,
   tVal,
   whatsappPrefix,
@@ -114,19 +111,11 @@ export function usePersonContactHandlers({
             [field]: value,
           }) as Contact,
       );
-
-      notifications.show(
-        successNotificationTemplate({
-          description:
-            field === "timezone" ? tPersonPage("TimezoneUpdated") : tPersonPage("LanguageUpdated"),
-          title: tInteractions("SuccessTitle"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description: `Failed to update ${field === "timezone" ? "timezone" : "language"}`,
-          title: tInteractions("ErrorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     } finally {
@@ -162,17 +151,11 @@ export function usePersonContactHandlers({
             lastInteractionActivityId: null,
           }) as Contact,
       );
-      notifications.show(
-        successNotificationTemplate({
-          description: tInteractions("LastInteractionUpdated"),
-          title: tInteractions("SuccessTitle"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description: tInteractions("LastInteractionUpdateFailed"),
-          title: tInteractions("ErrorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     } finally {
@@ -188,17 +171,11 @@ export function usePersonContactHandlers({
     try {
       await updateContactMutation.mutateAsync({ keepFrequencyDays });
       setContact((prev) => ({ ...prev, keepFrequencyDays }) as Contact);
-      notifications.show(
-        successNotificationTemplate({
-          description: tInteractions("KeepInTouchUpdatedDescription"),
-          title: tInteractions("KeepInTouchUpdated"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description: tInteractions("KeepInTouchUpdateFailed"),
-          title: tInteractions("ErrorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     }
@@ -234,18 +211,11 @@ export function usePersonContactHandlers({
         ...contact,
         phones: phonesToSave,
       });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: tContactInfo("PhonesUpdated"),
-          title: tInteractions("SuccessTitle"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description: tContactInfo("PhonesUpdateError"),
-          title: tInteractions("ErrorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     }
@@ -271,18 +241,11 @@ export function usePersonContactHandlers({
         ...contact,
         emails: emailsToSave,
       });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: tContactInfo("EmailsUpdated"),
-          title: tInteractions("SuccessTitle"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description: tContactInfo("EmailsUpdateError"),
-          title: tInteractions("ErrorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     }
@@ -310,9 +273,9 @@ export function usePersonContactHandlers({
     await Promise.all(tasks);
   };
 
-  const handleSaveImportantDates = async (datesOverride?: ImportantDate[]) => {
+  const handleSaveImportantDates = async (datesOverride?: ImportantDate[]): Promise<boolean> => {
     if (!contact || !personId) {
-      return;
+      return false;
     }
 
     const sourceDates = datesOverride ?? importantDates;
@@ -330,20 +293,15 @@ export function usePersonContactHandlers({
 
     try {
       await putImportantDatesMutation.mutateAsync(datesToSave);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: tImportantDates("UpdateSuccess"),
-          title: tImportantDates("SuccessTitle"),
-        }),
-      );
-    } catch {
+      return true;
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description: tImportantDates("UpdateError"),
-          title: tImportantDates("ErrorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
+      return false;
     } finally {
       setSavingField(null);
     }
@@ -394,23 +352,11 @@ export function usePersonContactHandlers({
         [field]: processedValue,
         ...(field === "notes" ? { notesUpdatedAt: new Date().toISOString() } : {}),
       });
-
-      const fieldDisplayName = field.charAt(0).toUpperCase() + field.slice(1);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: `${fieldDisplayName} updated successfully`,
-          title: tInteractions("SuccessTitle"),
-        }),
-      );
-    } catch {
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description:
-            field === "timezone"
-              ? tPersonPage("TimezoneUpdateFailed")
-              : tPersonPage("LanguageUpdateFailed"),
-          title: tInteractions("ErrorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
     } finally {

@@ -1,11 +1,10 @@
 {
   "ActionsButton": "Åtgärder",
-  "CannotDeleteMyself": "Du kan inte ta bort din egen kontaktkort",
-  "CannotMergeMyself": "Du kan inte slå ihop din egen kontaktkort med andra",
+  "CannotDeleteMyself": "Du kan inte ta bort ditt eget kontaktkort",
+  "CannotMergeMyself": "Du kan inte slå samman ditt eget kontaktkort med andras",
   "DeleteContact": "Ta bort kontakt",
   "DownloadVCard": "Ladda ner vCard",
-  "ExportError": "Fel",
-  "ExportErrorDescription": "Kunde inte exportera kontakten. Försök igen.",
-  "ExportSuccess": "Klart",
-  "ExportSuccessDescription": "Kontakten exporterad som vCard"
+  "ExportError": "Det gick inte att ladda ner vCard",
+  "ExportErrorDescription": "Det gick inte att exportera kontakten. Försök igen.",
+  "ExportSuccessDescription": "vCard nedladdad"
 }

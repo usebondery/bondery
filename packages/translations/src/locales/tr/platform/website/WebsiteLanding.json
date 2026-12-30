@@ -7,7 +7,7 @@
   },
   "Bento": {
     "Assistant": {
-      "Description": "Claude'a veya herhangi bir MCP müşterisine adres defterinizi verin.",
+      "Description": "Claude'a veya herhangi bir MCP istemcisine adres defterinizi verin.",
       "Title": "Ağınız, yapay zekanızda"
     },
     "KeepInTouch": {
@@ -116,7 +116,7 @@
     "Subtitle": "Bondery, tanıştığınız herkesi tek bir yerde toplayan, bilgileri senkronize tutan ve iletişimde kalmanızı hatırlatan kişisel bir CRM'dir.",
     "Title": "Daha güçlü bağlar kurun"
   },
-  "LanguageSearch": "Arama dili...",
+  "LanguageSearch": "Arama dili…",
   "Logo": {
     "HomepageAriaLabel": "Bondery ana sayfası"
   },

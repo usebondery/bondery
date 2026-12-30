@@ -1,6 +1,7 @@
 {
-  "AddressSearchPlaceholder": "Hae nimen tai osoitteen perusteella...",
+  "AddressSearchPlaceholder": "Hae nimen tai osoitteen perusteella…",
   "Back": "Takaisin",
+  "CouldNotFindLocation": "Sijaintia ei löytynyt",
   "Empty": "Ei vielä yhteystietoja, joilla on koordinaatit. Lisää osoite tai sijainti aloittaaksesi.",
   "MyLocation": "Oma sijainti",
   "MyLocationDenied": "Sijainnin käyttö on estetty. Salli sijainti tälle sivustolle selaimen asetuksissa ja yritä uudelleen.",
@@ -19,7 +20,7 @@
   "PinColumnType": "Tyyppi",
   "RefreshingPins": "Päivitetään karttanappeja",
   "SearchLabel": "Hae paikkaa",
-  "SearchPlaceholder": "Hae paikkaa...",
+  "SearchPlaceholder": "Hae paikkaa…",
   "Subtitle": "Näe missä yhteystietosi ovat kartalla.",
   "Title": "Kartta",
   "ViewAddresses": "Osoitteet",

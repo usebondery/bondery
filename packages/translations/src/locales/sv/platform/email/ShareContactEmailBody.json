@@ -1,6 +1,6 @@
 {
-  "description": "{{senderName}} delade den här kontakten med dig",
-  "footerNotes": "Skickat med Bondery. Svara på det här mejlet för att nå {{senderName}}.",
+  "description": "{{senderName}} har delat den här kontakten med dig",
+  "footerNotes": "Skickat med Bondery. Svara på detta e-postmeddelande för att kontakta {{senderName}}.",
   "importantDateLine": "{{label}}: {{date}} ({{type}})",
   "labels": {
     "address": "Adress",
@@ -10,13 +10,13 @@
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "location": "Plats",
-    "notes": "Anteckningar",
+    "notes": "Anmärkningar",
     "phone": "Telefon",
     "signal": "Signal",
     "website": "Webbplats",
     "whatsapp": "WhatsApp"
   },
-  "previewFallback": "Telefon, e-post och mer inuti",
-  "replyCta": "Svara till {{senderName}}",
-  "subject": "{{senderName}} delade en kontakt med dig • {{contactName}}"
+  "previewFallback": "Telefonnummer, e-postadress och andra uppgifter inuti",
+  "replyCta": "Svara på {{senderName}}",
+  "subject": "{{senderName}} har delat en kontakt med dig • {{contactName}}"
 }

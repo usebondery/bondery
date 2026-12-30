@@ -3,11 +3,7 @@
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { resolveToCanonicalTimezone } from "@bondery/helpers/locale";
-import {
-  errorNotificationTemplate,
-  ModalTitle,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import type { Contact, UpdateContactInput } from "@bondery/schemas";
 import type { TranslateFn } from "@bondery/translations";
 import { Text } from "@mantine/core";
@@ -47,14 +43,15 @@ export function usePersonAddressSave({
   // only lead to an error toast, so it is not offered.
   const { isAvailable: canResolveTimezone } = useFeature("address-lookup");
 
-  const handleSaveAddress = async (payload: ContactAddressSavePayload) => {
+  /** Gives `false` after a failure. The question about the location comes after a good save. */
+  const handleSaveAddress = async (payload: ContactAddressSavePayload): Promise<boolean> => {
     if (!contact || !personId) {
-      return;
+      return false;
     }
 
     if (payload.timezoneOnly && payload.timezone) {
       await handleContactFieldSave("timezone", payload.timezone);
-      return;
+      return true;
     }
 
     setSavingField("address");
@@ -77,13 +74,6 @@ export function usePersonAddressSave({
             longitude: payload.suggestedLocation?.longitude ?? null,
           };
         });
-        notifications.show(
-          successNotificationTemplate({
-            description: tAddress("LocationUpdateSuccessMessage"),
-            title: tAddress("LocationUpdateSuccessTitle"),
-          }),
-        );
-
         const lat = payload.suggestedLocation.latitude;
         const lon = payload.suggestedLocation.longitude;
         if (canResolveTimezone && lat !== null && lon !== null) {
@@ -109,16 +99,10 @@ export function usePersonAddressSave({
                 setContact((previous) =>
                   previous ? { ...previous, timezone: canonical } : previous,
                 );
-                notifications.show(
-                  successNotificationTemplate({
-                    description: "",
-                    title: tAddress("SetAsTimezoneSuccess"),
-                  }),
-                );
               } catch {
                 notifications.show(
                   errorNotificationTemplate({
-                    description: "",
+                    description: tCommon("feedback.tryAgain"),
                     title: tAddress("SetAsTimezoneError"),
                   }),
                 );
@@ -134,6 +118,7 @@ export function usePersonAddressSave({
             ),
           });
         }
+        return true;
       } catch {
         notifications.show(
           errorNotificationTemplate({
@@ -141,10 +126,10 @@ export function usePersonAddressSave({
             title: tAddress("LocationUpdateErrorTitle"),
           }),
         );
+        return false;
       } finally {
         setSavingField(null);
       }
-      return;
     }
 
     try {
@@ -159,13 +144,6 @@ export function usePersonAddressSave({
           addresses: payload.addresses,
         };
       });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: tAddress("SaveSuccessMessage"),
-          title: tAddress("SaveSuccessTitle"),
-        }),
-      );
 
       if (payload.suggestedLocation) {
         const applyLocationUpdate = async () => {
@@ -204,12 +182,6 @@ export function usePersonAddressSave({
                 ...(canonicalTimezone ? { timezone: canonicalTimezone } : {}),
               };
             });
-            notifications.show(
-              successNotificationTemplate({
-                description: tAddress("LocationUpdateSuccessMessage"),
-                title: tAddress("LocationUpdateSuccessTitle"),
-              }),
-            );
           } catch {
             notifications.show(
               errorNotificationTemplate({
@@ -239,6 +211,7 @@ export function usePersonAddressSave({
           });
         }
       }
+      return true;
     } catch (error) {
       const message = getUserFacingError(error, tCommon);
       notifications.show(
@@ -247,6 +220,7 @@ export function usePersonAddressSave({
           title: tAddress("SaveErrorTitle"),
         }),
       );
+      return false;
     } finally {
       setSavingField(null);
     }

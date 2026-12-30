@@ -1,0 +1,24 @@
+/* Block padding lives here, because an inline style from a `py` prop would win over the phone rule. */
+.root {
+  padding-block: var(--mantine-spacing-xl);
+}
+
+/* A page without content centers its message, so every element around the message fills the height. */
+.root:has([data-message-page]),
+.root :where(:has([data-message-page])) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* Keep the last row clear of the floating buttons and bars (56px, 16px gap on each side). A locked canvas goes behind them. */
+@media (max-width: 47.99em) {
+  /* The title is in the shell top bar, so the content starts at the scroller inset. */
+  .root {
+    padding-block-start: 0;
+  }
+
+  .root:not([data-fill]) {
+    padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}

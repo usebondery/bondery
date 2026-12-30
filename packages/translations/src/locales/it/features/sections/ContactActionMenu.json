@@ -1,11 +1,10 @@
 {
   "ActionsButton": "Azioni",
-  "CannotDeleteMyself": "No puoi eliminare il tuo próprio cartão de contatto",
-  "CannotMergeMyself": "No puoi fundir il tuo próprio cartão de contatto con outros",
-  "DeleteContact": "Eliminare contatto",
-  "DownloadVCard": "Trasferire vCard",
-  "ExportError": "Erro",
-  "ExportErrorDescription": "Impossibile exportar o contatto. Riprova.",
-  "ExportSuccess": "Concluído",
-  "ExportSuccessDescription": "Contatto exportado cono vCard"
+  "CannotDeleteMyself": "Non puoi eliminare la tua scheda di contatto",
+  "CannotMergeMyself": "Non puoi unire la tua scheda di contatto con quella di altri",
+  "DeleteContact": "Elimina contatto",
+  "DownloadVCard": "Scarica la vCard",
+  "ExportError": "Impossibile scaricare la vCard",
+  "ExportErrorDescription": "Esportazione del contatto non riuscita. Riprova.",
+  "ExportSuccessDescription": "vCard scaricata"
 }

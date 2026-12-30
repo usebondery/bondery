@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Začni nov pogovor",
+  "ChatText": "Ta pogovor je bil morda izbrisan ali pa pripada drugemu računu.",
+  "ChatTitle": "Pogovora ni mogoče najti",
+  "GroupAction": "Pojdi na skupine",
+  "GroupText": "Ta skupina je bila morda izbrisana ali pa pripada drugemu računu.",
+  "GroupTitle": "Skupine ni mogoče najti",
+  "PageAction": "Pojdi Domov",
+  "PageText": "Preveri povezavo ali v meniju poišči, kar potrebuješ.",
+  "PageTextWithoutMenu": "Preveri povezavo ali začni znova na strani Domov.",
+  "PageTitle": "Strani ni mogoče najti",
+  "PersonAction": "Pojdi na ljudi",
+  "PersonText": "Ta oseba je bila morda izbrisana ali združena ali pa pripada drugemu računu.",
+  "PersonTitle": "Osebe ni mogoče najti",
+  "SettingsAction": "Pojdi v nastavitve",
+  "SettingsText": "Ta stran z nastavitvami ne obstaja."
+}

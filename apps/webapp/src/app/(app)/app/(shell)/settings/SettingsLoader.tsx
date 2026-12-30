@@ -1,4 +1,5 @@
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { dehydrate } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 import { getQueryClient } from "@/lib/query/client";
 import {
   fetchSettings,
@@ -10,10 +11,13 @@ import {
   prefetchSubscription,
   prefetchTagsList,
 } from "@/lib/query/prefetch";
+import { StreamedHydrationBoundary } from "@/lib/query/StreamedHydrationBoundary";
 import { SETTINGS_TAGS_PREVIEW } from "@/lib/query/settingsPageQueryParams";
-import { SettingsClient } from "./SettingsClient";
+import { SettingsFrame } from "./components/nav/SettingsFrame";
+import { SettingsMenu } from "./components/nav/SettingsMenu";
 
-export async function SettingsLoader() {
+/** Loads the data of the menu and of each section once, so a section opens without a wait. */
+export async function SettingsLoader({ children }: { children: ReactNode }) {
   const queryClient = getQueryClient();
 
   await Promise.all([
@@ -28,8 +32,8 @@ export async function SettingsLoader() {
   ]);
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <SettingsClient />
-    </HydrationBoundary>
+    <StreamedHydrationBoundary state={dehydrate(queryClient)}>
+      <SettingsFrame menu={<SettingsMenu />}>{children}</SettingsFrame>
+    </StreamedHydrationBoundary>
   );
 }

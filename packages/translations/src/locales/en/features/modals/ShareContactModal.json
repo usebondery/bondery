@@ -1,10 +1,11 @@
 {
-  "ActionLabelMenu": "Share...",
+  "ActionLabelMenu": "Share…",
   "AvatarDescription": "{name}'s avatar",
   "AvatarRequiredTooltip": "The avatar makes the contact more personal and memorable to the recipient.",
   "CancelButton": "Cancel",
+  "CouldNotShare": "Couldn't share that person",
   "ErrorDescription": "Failed to share the contact. Please try again.",
-  "ErrorTitle": "Error",
+  "ErrorTitle": "Couldn't share that person",
   "Fields": {
     "addresses": "Addresses",
     "avatar": "Avatar",
@@ -26,7 +27,7 @@
   "InvalidEmailsError": "One or more email addresses are invalid.",
   "MaxRecipientsError": "You can share with up to 10 recipients.",
   "MessageLabel": "Message (optional)",
-  "MessagePlaceholder": "Add a personal message for the recipient...",
+  "MessagePlaceholder": "Add a personal message for the recipient…",
   "ModalTitle": "Share contact",
   "NoFieldsSelectedError": "Select at least one field to share.",
   "NoRecipientsError": "Add at least one recipient to send.",
@@ -38,10 +39,11 @@
   "SelectFieldsLabel": "Select information to share",
   "SendCopyCheckbox": "Send me a copy",
   "SendCopyTooltip": "You'll always receive a copy for your records.",
-  "SendingButton": "Sending...",
+  "SendingButton": "Sending…",
+  "SharedTitle": "Person shared",
   "SubmitButton": "Send",
   "SubmitButtonWithCount_one": "Send to {count} person",
   "SubmitButtonWithCount_other": "Send to {count} people",
-  "SuccessDescription": "Contact shared successfully.",
+  "SuccessDescription": "Contact shared",
   "SuccessTitle": "Shared"
 }

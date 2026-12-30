@@ -6,7 +6,6 @@ import type {
   Contact,
   ContactPreview,
   ContactRelationshipWithPeople,
-  ContactSelectable,
   GroupWithCount,
   ImportantDate,
   LinkedInDataResponse,
@@ -29,6 +28,7 @@ import {
 } from "@/app/(app)/app/(shell)/keep-in-touch/utils/keepInTouchConfig";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { useUserLocale } from "@/components/shell/localeProvider";
+import { useRunCommand } from "@/lib/commands";
 import {
   datePickerValueToIsoDateTime,
   isoDateTimeToDatePickerValue,
@@ -36,7 +36,6 @@ import {
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
 import { routeGroup } from "@/lib/navigation/route/group";
 import { GroupCard } from "../../../../groups/components/GroupCard";
-import { openNewActivityModal } from "../../../../interactions/components/openNewActivityModal";
 import type { ContactAddressSavePayload } from "../../utils/contactAddressUtils";
 import type { PersonTabValue } from "../../utils/personTabConstants";
 import { ContactAddressSection } from "../info/ContactAddressSection";
@@ -59,14 +58,17 @@ interface PersonDetailTabsProps {
   enrichLabel: string;
   getInteractionTypeLabel: (type: string) => string;
   handleContactFieldBlur: (field: string, value: string) => void;
-  handleSaveAddress: (payload: ContactAddressSavePayload) => Promise<void>;
-  handleSaveImportantDates: (datesOverride?: ImportantDate[]) => Promise<void>;
+  handleSaveAddress: (payload: ContactAddressSavePayload) => Promise<boolean>;
+  handleSaveImportantDates: (datesOverride?: ImportantDate[]) => Promise<boolean>;
   handleSaveKeepFrequency: (value: string | null) => Promise<void>;
   handleSaveLastInteraction: (date: string | null) => Promise<void>;
   importantDates: ImportantDate[];
   lastInteractionSource: { type: "activity"; activityType: string } | { type: "manual" } | null;
   linkedInData: LinkedInDataResponse;
-  onAddRelationship: (relationshipType: RelationshipType, relatedPersonId: string) => Promise<void>;
+  onAddRelationship: (
+    relationshipType: RelationshipType,
+    relatedPersonId: string,
+  ) => Promise<boolean>;
   onDeleteRelationship: (relationshipId: string) => Promise<void>;
   onEnrich: () => void;
   onImportantDatesChange: (dates: ImportantDate[]) => void;
@@ -84,7 +86,6 @@ interface PersonDetailTabsProps {
   router: AppRouterInstance;
   savingField: string | null;
   savingLastInteraction: boolean;
-  selectableContacts: ContactSelectable[];
   selectablePeople: ContactPreview[];
   tEditGroupsTitle: string;
   tInteractions: TranslateFn<"InteractionsPage">;
@@ -118,7 +119,6 @@ export function PersonDetailTabs({
   router,
   savingField,
   savingLastInteraction,
-  selectableContacts,
   contactsHasMore = false,
   selectablePeople,
   tEditGroupsTitle,
@@ -126,6 +126,7 @@ export function PersonDetailTabs({
   tTabs,
   onUpdateRelationship,
 }: PersonDetailTabsProps) {
+  const run = useRunCommand();
   const tCommon = useCommonTranslations();
   const { timezone } = useUserLocale();
   const items: TabItem[] = [
@@ -175,16 +176,7 @@ export function PersonDetailTabs({
             </Text>
             <Button
               leftSection={<IconPlus size={16} />}
-              onClick={() => {
-                openNewActivityModal({
-                  contacts: [contact, ...selectableContacts].filter(
-                    (item, index, self) =>
-                      self.findIndex((other) => other.id === item.id) === index,
-                  ),
-                  contactsHasMore,
-                  initialParticipantIds: [contact.id],
-                });
-              }}
+              onClick={() => run("log-interaction")}
               size="xs"
               style={{ alignSelf: "flex-start" }}
               variant="light"
@@ -230,6 +222,7 @@ export function PersonDetailTabs({
           <ContactAddressSection
             contact={contact}
             isSaving={savingField === "address"}
+            key={contact.id}
             onSave={handleSaveAddress}
           />
         </Stack>
@@ -247,12 +240,11 @@ export function PersonDetailTabs({
             <Text fw={500} size="sm">
               {tTabs("Groups")}
             </Text>
-            <Group align="flex-start" gap="sm" wrap="wrap">
+            <Group align="stretch" gap="sm" wrap="wrap">
               {personGroups.map((group) => (
                 <GroupCard
                   group={{
-                    ...(group as GroupWithCount),
-                    contactCount: 1,
+                    ...group,
                     previewContacts: [currentPersonPreview],
                   }}
                   interactive={true}

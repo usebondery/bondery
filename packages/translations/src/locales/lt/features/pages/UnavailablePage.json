@@ -8,7 +8,7 @@
   "StatusOffline": "Bondery laikinai nepasiekiamas",
   "StatusOnline": "Vėl prisijungta. Grąžiname…",
   "StatusPageLink": "Peržiūrėti būsenos puslapį",
-  "TechnicalBackendStatus": "Backend: {status}",
+  "TechnicalBackendStatus": "Sistemos kodas: {status}",
   "TechnicalDetails": "Techninė informacija",
   "TechnicalHttpStatus": "HTTP būsena: {status}",
   "TechnicalUnreachable": "nepasiekiamas",

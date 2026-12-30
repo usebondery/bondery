@@ -1,13 +1,14 @@
 {
   "ActionLabel": "Yhdistä",
   "ActionLabelBulk": "Yhdistä henkilöt",
-  "ActionLabelMenu": "Yhdistä...",
+  "ActionLabelMenu": "Yhdistä…",
   "Back": "Takaisin",
   "Cancel": "Peruuta",
   "ConflictHint": "Löysimme ristiriitaisia tietoja. Valitse jokaiselle kentälle säilytettävä arvo.",
   "Continue": "Jatka",
+  "CouldNotMerge": "Näitä henkilöitä ei voitu yhdistää",
   "DifferentPeopleError": "Valitse kaksi eri henkilöä.",
-  "ErrorTitle": "Virhe",
+  "ErrorTitle": "Yhdistämistä ei voitu aloittaa",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Yhteydet",
@@ -43,16 +44,16 @@
   "LoadMoreRetry": "Yritä uudelleen",
   "Merge": "Yhdistä",
   "MergeFailed": "Yhteystietoja ei voitu yhdistää.",
-  "MergeSuccess": "Yhteystiedot yhdistettiin",
+  "MergeSuccess": "Yhdistetyt yhteystiedot",
   "MergeWithLabel": "yhdistä",
   "MergingDescription": "Odota, kun yhdistämme valitut yhteystiedot",
-  "MergingTitle": "Yhdistetään yhteystietoja...",
+  "MergingTitle": "Yhdistetään yhteystietoja…",
   "ModalTitle": "Yhdistä henkilöt",
   "NoConflicts": "Ristiriitaisia arvoja ei löytynyt. Kaikki yksilölliset tiedot yhdistetään.",
   "NoPeopleFound": "Henkilöitä ei löydy",
-  "Processing": "Yhdistetään yhteystietoja...",
+  "Processing": "Yhdistetään yhteystietoja…",
   "SearchingLabel": "Haetaan…",
-  "SearchPeople": "Hae henkilöitä...",
+  "SearchPeople": "Hae henkilöitä…",
   "SelectBothPeopleError": "Valitse molemmat henkilöt ennen jatkamista.",
   "SelectLeftPerson": "Valitse henkilö",
   "SelectRightPerson": "Valitse henkilö",
@@ -60,6 +61,5 @@
     "Pick": "Valitse henkilöt",
     "Process": "Käsittely",
     "Resolve": "Ratkaise ristiriidat"
-  },
-  "SuccessTitle": "Onnistui"
+  }
 }

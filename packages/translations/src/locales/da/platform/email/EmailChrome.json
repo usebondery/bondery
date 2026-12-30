@@ -1,8 +1,8 @@
 {
   "documentation": "dokumentation",
-  "help": "Har brug for du hjælp? BeSøg {{support}} eller læs vår {{documentation}}.",
-  "internalNote": "Intern drift · sendes ikke till kund",
+  "help": "Brug for hjælp? Besøg {{support}} eller læs vores {{documentation}}.",
+  "internalNote": "Interne operationer · sendes ikke til kunden",
   "logoAlt": "Bondery",
-  "manageNotifications": "Hantera dessa aviseringar i Bondery",
+  "manageNotifications": "Administrer disse meddelelser i Bondery",
   "support": "support"
 }

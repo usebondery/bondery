@@ -1,12 +1,8 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { getQueryClient } from "@/lib/query/client";
 import type { ContactsListFilterParams } from "@/lib/query/contactsListParams";
-import { GROUP_CARD_PREVIEW, GROUP_MEMBERS_PAGE_SIZE } from "@/lib/query/groupDetailQueryParams";
-import {
-  fetchGroupDetail,
-  prefetchGroupMembers,
-  prefetchGroupMembersInfinite,
-} from "@/lib/query/prefetch";
+import { GROUP_MEMBERS_PAGE_SIZE } from "@/lib/query/groupDetailQueryParams";
+import { fetchGroupDetail, prefetchGroupMembersInfinite } from "@/lib/query/prefetch";
 import { GroupClient } from "./GroupClient";
 
 interface GroupLoaderProps {
@@ -23,7 +19,6 @@ export async function GroupLoader({ groupId, filter }: GroupLoaderProps) {
       ...filter,
       limit: GROUP_MEMBERS_PAGE_SIZE,
     }),
-    prefetchGroupMembers(queryClient, groupId, GROUP_CARD_PREVIEW),
   ]);
 
   return (

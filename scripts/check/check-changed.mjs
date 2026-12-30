@@ -111,12 +111,14 @@ const CHECKS = [
     when: (files) =>
       files.some(
         (file) =>
+          file.startsWith("design/") ||
           file.startsWith("scripts/check/") ||
           file.startsWith("scripts/dev/") ||
           file.startsWith("scripts/pkg/") ||
           file.startsWith("scripts/release/") ||
           file.startsWith("biome/plugins/") ||
-          file.startsWith(".agents/skills/bondery-i18n/scripts/"),
+          file.startsWith(".agents/skills/bondery-i18n/scripts/") ||
+          file.startsWith("packages/translations/scripts/"),
       ),
   },
   {
@@ -125,6 +127,12 @@ const CHECKS = [
     name: "sample-data",
     when: (files) =>
       files.some((file) => file.startsWith("packages/tests/") && !file.endsWith("package.json")),
+  },
+  {
+    args: () => ["run", "test:webapp:commands"],
+    command: "pnpm",
+    name: "command-tests",
+    when: (files) => files.some((file) => file.startsWith("apps/webapp/src/lib/commands/")),
   },
   {
     // The importer tests read the corpus through `@bondery/test-fixtures`, so a change to that

@@ -46,7 +46,7 @@ Use a mark only to name the app or platform it stands for.
 
 ## Import source icons (`src/assets/brands`)
 
-The import tiles in Settings → Data management show the contacts app each file comes from. `pnpm run generate:brand-icons` renders each source SVG to `brandIcons.generated.ts`.
+The import tiles in Settings → Sources show the contacts app each file comes from. `pnpm run generate:brand-icons` renders each source SVG to `brandIcons.generated.ts`.
 
 - `samsung.svg`: the Samsung Contacts app icon (One UI 7), from Logopedia. Samsung is a trademark of Samsung Electronics. Bondery is not affiliated with or endorsed by Samsung. The artwork is unchanged. A browser extension had added Dark Reader attributes to the downloaded copy, and the `<symbol>` wrapper is a plain group now.
 - `ios-contacts.svg`: the iOS Contacts app icon, from Wikimedia Commons (`Contacts iOS.svg`) by Chabe01, licensed CC BY-SA 4.0. The file is unchanged. iOS and iPhone are trademarks of Apple Inc. Bondery is not affiliated with or endorsed by Apple.
@@ -56,6 +56,25 @@ The import tiles in Settings → Data management show the contacts app each file
 - `seznam.svg`: the Seznam.cz mark, from dashboardicons.com (homarr-labs/dashboard-icons). Seznam is a trademark of Seznam.cz, a.s. Bondery is not affiliated with or endorsed by Seznam.cz. The artwork is unchanged.
 
 Use an icon only to name the product it stands for.
+
+## Sign-in drawings (`src/assets/sign-in`)
+
+Our own drawings for the brand panel of the login, connect and confirm pages. They are white and light purple, so they need a purple background. They sit on a glass tile, which is a style and not part of the file.
+
+- The canvas is 96 × 96. Corners and line ends are round, and the tints come from `BRAND_PRIMARY_SHADES`.
+- A new drawing uses its own prefix for the `id` values, because several drawings can be on one page.
+
+`pnpm run wireframe -- login` shows all of them.
+
+## App logos on the connect page (`src/assets/brands`)
+
+`ConnectAppLogo` shows the logo of the app that asks for access. The webapp picks it by the host of the `client_id`, never by the name that an app gives itself. The artwork is unchanged.
+
+- `cursor.svg`: from LobeHub icons (MIT). Cursor is a trademark of Anysphere, Inc.
+- `google-gemini.svg`, `visual-studio-code.svg`, `perplexity.svg` and `mistral.svg`: from dashboardicons.com (homarr-labs/dashboard-icons). Gemini is a trademark of Google LLC, Visual Studio Code of the Microsoft group of companies, Perplexity of Perplexity AI, Inc. and Mistral of Mistral AI.
+- `anthropic.svg`, `openai.svg`, `grok.svg` and `hermes.svg` are the marks that Settings also uses.
+
+Bondery is not affiliated with or endorsed by these companies.
 
 ## Store badges (`src/assets/store-badges`)
 
@@ -68,4 +87,4 @@ Use a badge only to link to the app it names, in the app's own store.
 
 ## README images (`.github/assets`)
 
-The buttons, the laptop and the hub diagram in the root `README.md`. To change one, edit `scripts/generate-readme-assets.ts` and run `pnpm run generate:readme-assets`. Run it too after the website hero screenshot changes, because the laptop shows that image. Do not edit the files by hand. The text is outlines, because an SVG image on GitHub cannot load a font.
+The buttons, the laptop with the phone, and the hub diagram in the root `README.md`. To change one, edit `scripts/generate-readme-assets.ts` and run `pnpm run generate:readme-assets`. Run it too after the website hero screenshot changes, because the laptop shows that image. The phone shows `scripts/readme/person-phone.png`; `pnpm --filter webapp run hero-shot -g person-phone` captures it again. Do not edit the files by hand. The text is outlines, because an SVG image on GitHub cannot load a font.

@@ -12,7 +12,7 @@ export const AUTH_ENTRIES: EnvVarDef[] = [
       value: "1:your-super-secret-better-auth-secret-min-32-chars",
     },
     description:
-      "Better Auth versioned secrets (format: version:secret[,version:secret...]; highest version first)\nGenerate: openssl rand -hex 32 — then set as 1:<output>",
+      "Better Auth versioned secrets (format: version:secret[,version:secret…]; highest version first)\nGenerate: openssl rand -hex 32 — then set as 1:<output>",
     exampleValue: "1:your-super-secret-better-auth-secret-min-32-chars",
     generated: { ifExample: "refuse", isVersioned: true, minLength: MIN_SECRET_LENGTH },
     group: "Auth",

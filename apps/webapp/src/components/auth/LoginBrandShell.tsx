@@ -1,101 +1,142 @@
 "use client";
 
-import { BRAND_PRIMARY_COLOR } from "@bondery/branding";
-import { Box, Card, Flex, Group, Loader, Stack, Text, ThemeIcon, Title } from "@mantine/core";
-import { IconCheck, IconShieldLockFilled, IconUserKey } from "@tabler/icons-react";
+import { BRAND_PRIMARY_COLOR, BRAND_PRIMARY_SHADES } from "@bondery/branding";
+import { SignInArt, type SignInArtName } from "@bondery/branding/react";
+import { ActionIcon, Box, Group, Loader, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
+import { ConnectArt, type ConnectArtProps } from "./ConnectArt";
+import classes from "./LoginBrandShell.module.css";
 import { Logo } from "./Logo";
 
 type LoginBrandShellProps = {
+  /** Drawing for this step. Without it, the panel shows the marketing slogan. */
+  art?: SignInArtName;
+  /** Target of the back arrow on the stacked phone layout. */
+  backHref?: string;
   children: ReactNode;
-  leftContent?: LoginBrandShellLeftContent;
+  /** Shows an app and Bondery with a line between them, in the place of a drawing. */
+  connect?: ConnectArtProps;
+  /** The last buttons are a phone footer, so the content fills the sheet down to the edge. */
+  hasPhoneFooter?: boolean;
+  /** Small drawing on the stacked layout, to leave room for the keyboard. */
+  isCompact?: boolean;
   loading?: boolean;
+  onBack?: () => void;
   websiteUrl: string;
 };
 
-export type LoginBrandShellLeftContent = "marketing" | "shield" | "userKey";
+const PANEL_GRADIENT = `linear-gradient(160deg, ${BRAND_PRIMARY_COLOR}, ${BRAND_PRIMARY_SHADES[7]})`;
 
-export function LoginBrandShell({
-  children,
-  leftContent = "marketing",
-  loading = false,
-  websiteUrl,
-}: LoginBrandShellProps) {
-  const t = useLoginPageTranslations();
+function BackArrow({ href, onClick }: { href?: string; onClick?: () => void }) {
+  const tCommon = useCommonTranslations();
+  const sharedProps = {
+    "aria-label": tCommon("actions.back"),
+    c: "white",
+    hiddenFrom: "md",
+    // The icon keeps the panel's start line. The 44px touch target grows outwards.
+    m: -10,
+    size: 44,
+    variant: "transparent",
+  } as const;
+  const icon = <IconArrowLeft size={24} />;
+
+  return href === undefined ? (
+    <ActionIcon {...sharedProps} onClick={onClick}>
+      {icon}
+    </ActionIcon>
+  ) : (
+    <ActionIcon {...sharedProps} component="a" href={href}>
+      {icon}
+    </ActionIcon>
+  );
+}
+
+function Slogan() {
   const tBenefits = useLoginPageTranslations("Benefits");
   const tCommon = useCommonTranslations();
   const benefits = [tBenefits("FreeForever"), tBenefits("ImportSocials"), tBenefits("PlugInApps")];
 
   return (
-    <Flex
-      align="center"
-      bg="light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8))"
-      justify="center"
-      mih="100dvh"
-      p="xl"
-    >
-      <Card
-        h={{ md: "calc(80dvh - var(--mantine-spacing-xl) * 2)" }}
-        maw="70rem"
-        padding={0}
-        radius="xl"
-        shadow="md"
-        style={{ overflow: "hidden" }}
-        w="100%"
-        withBorder
-      >
-        <Flex direction={{ base: "column", md: "row" }} h="100%">
-          <Stack flex={1} gap="xl" p="xl" style={{ backgroundColor: BRAND_PRIMARY_COLOR }}>
+    <Stack gap="lg">
+      <Title c="white" fz="2rem" lh={1.2} order={1}>
+        {tCommon("app.description")}
+      </Title>
+      <Stack gap="sm" visibleFrom="md">
+        {benefits.map((label) => (
+          <Group gap="sm" key={label} wrap="nowrap">
+            <ThemeIcon color="white" radius="xl" size={20} variant="outline">
+              <IconCheck size={12} stroke={2.75} />
+            </ThemeIcon>
+            <Text c="white" size="md">
+              {label}
+            </Text>
+          </Group>
+        ))}
+      </Stack>
+    </Stack>
+  );
+}
+
+export function LoginBrandShell({
+  art,
+  backHref,
+  children,
+  connect,
+  hasPhoneFooter = false,
+  isCompact = false,
+  loading = false,
+  onBack,
+  websiteUrl,
+}: LoginBrandShellProps) {
+  const t = useLoginPageTranslations();
+  const tCommon = useCommonTranslations();
+  const hasArt = art !== undefined || connect !== undefined;
+  const hasBack = backHref !== undefined || onBack !== undefined;
+
+  return (
+    <Box className={classes["page"]}>
+      <Box className={classes["card"]}>
+        <Box
+          className={classes["panel"]}
+          mod={{ art: hasArt, compact: isCompact }}
+          style={{ background: PANEL_GRADIENT }}
+        >
+          <Box className={classes["top"]}>
+            {hasBack ? <BackArrow href={backHref} onClick={onBack} /> : null}
             <Logo
               ariaLabel={t("LogoAriaLabel")}
               color="white"
               href={new URL(websiteUrl)}
               size={28}
             />
-            {leftContent === "marketing" ? (
-              <Stack flex={1} gap="lg" justify="center">
-                <Title c="white" fz={{ base: "h3", md: "h2" }} lh={1.2} order={1}>
-                  {tCommon("app.description")}
-                </Title>
-                <Stack gap="sm" visibleFrom="md">
-                  {benefits.map((label) => (
-                    <Group gap="sm" key={label} wrap="nowrap">
-                      <ThemeIcon color="white" radius="xl" size={20} variant="outline">
-                        <IconCheck size={12} stroke={2.75} />
-                      </ThemeIcon>
-                      <Text c="white" size="md">
-                        {label}
-                      </Text>
-                    </Group>
-                  ))}
-                </Stack>
-              </Stack>
-            ) : (
-              <Flex align="center" flex={1} justify="center">
-                {leftContent === "shield" ? (
-                  <IconShieldLockFilled color="white" size={140} stroke={1.5} />
-                ) : (
-                  <IconUserKey color="white" size={140} stroke={1.5} />
-                )}
-              </Flex>
-            )}
-          </Stack>
-          <Flex align="center" flex={1} justify="center" p="xl">
+          </Box>
+          <Box className={classes["panelBody"]} mod={{ art: hasArt }}>
+            {connect ? <ConnectArt {...connect} /> : null}
+            {art ? <SignInArt name={art} size="var(--art-size)" /> : null}
+            {hasArt ? null : <Slogan />}
+          </Box>
+        </Box>
+        <Box
+          className={classes["sheet"]}
+          mod={{ center: loading, fill: loading || hasArt, footer: hasPhoneFooter }}
+        >
+          <Box className={classes["content"]}>
             {loading ? (
-              <Loader
-                aria-label={tCommon("a11y.loading")}
-                data-testid="login-card-loader"
-                size="lg"
-              />
+              <Group justify="center">
+                <Loader
+                  aria-label={tCommon("a11y.loading")}
+                  data-testid="login-card-loader"
+                  size="lg"
+                />
+              </Group>
             ) : (
-              <Box maw="24rem" w="100%">
-                {children}
-              </Box>
+              children
             )}
-          </Flex>
-        </Flex>
-      </Card>
-    </Flex>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 }

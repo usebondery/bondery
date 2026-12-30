@@ -5,11 +5,9 @@
   "DragImageHere": "Arraste uma imagem para aqui ou clique para selecionar",
   "InvalidFile": "Ficheiro inválido",
   "PhotoUpdateError": "Não foi possível atualizar a fotografia do contacto",
-  "PhotoUpdateSuccess": "Fotografia do contacto atualizada",
   "PleaseWait": "Aguarde",
   "TitleModal": "Carregar fotografia do contacto",
-  "UpdateError": "Erro",
+  "UpdateError": "Não foi possível atualizar a fotografia",
   "UpdateProfilePhoto": "Atualizar fotografia do contacto",
-  "UpdateSuccess": "Concluído",
-  "UploadingPhoto": "A carregar..."
+  "UploadingPhoto": "A carregar…"
 }

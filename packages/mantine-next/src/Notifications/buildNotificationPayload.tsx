@@ -1,6 +1,11 @@
+import { randomId } from "@mantine/hooks";
+import type { NotificationData } from "@mantine/notifications";
 import type { ReactNode } from "react";
 import { NotificationMessage } from "#Notifications/NotificationMessage.js";
-import { BONDERY_NOTIFICATIONS_PROPS } from "#Notifications/notificationsProps.js";
+import {
+  ACTION_NOTIFICATION_AUTO_CLOSE_MS,
+  BONDERY_NOTIFICATIONS_PROPS,
+} from "#Notifications/notificationsProps.js";
 
 /**
  * A follow-up action offered inside a notification.
@@ -16,14 +21,23 @@ interface NotificationAction {
 /** Props shared by every notification template. */
 interface NotificationTemplateProps {
   /**
-   * Optional follow-up action, rendered below the description.
+   * Optional follow-up action, rendered at the inline end of the message.
    *
    * Offer one when a write succeeds but its result is not on screen, so the
    * user can reach what they just created or changed.
    */
   action?: NotificationAction;
-  description: string;
+  /**
+   * A second useful fact under the title. Omit it when the title is enough.
+   * The title is the message.
+   */
+  description?: string;
   icon?: ReactNode;
+  /**
+   * Store id. Pass the same value into a replacement template when you call
+   * `notifications.update`. Defaults to `randomId()`.
+   */
+  id?: string;
   radius?: string | number;
   title: string;
 }
@@ -46,11 +60,17 @@ type NotificationPayload = {
    */
   autoClose: number | false;
   color: string;
+  id: string;
   icon: ReactNode;
   loading: boolean;
   message: ReactNode;
   radius: string | number;
-  title: string;
+  /**
+   * Styles API of Mantine `Notification`. Set only when the payload has an
+   * action, so the 44px tap area of the button is not clipped.
+   */
+  styles?: NotificationData["styles"];
+  title?: string;
 };
 
 interface BuildNotificationPayloadProps extends NotificationTemplateProps {
@@ -59,6 +79,22 @@ interface BuildNotificationPayloadProps extends NotificationTemplateProps {
   icon: ReactNode;
   loading?: boolean;
   radius: string | number;
+}
+
+function resolveAutoClose({
+  action,
+  autoClose,
+}: {
+  action?: NotificationAction;
+  autoClose?: number | false;
+}): number | false {
+  if (autoClose !== undefined) {
+    return autoClose;
+  }
+  if (action) {
+    return ACTION_NOTIFICATION_AUTO_CLOSE_MS;
+  }
+  return BONDERY_NOTIFICATIONS_PROPS.autoClose;
 }
 
 /**
@@ -70,20 +106,41 @@ interface BuildNotificationPayloadProps extends NotificationTemplateProps {
  */
 function buildNotificationPayload({
   action,
-  autoClose = BONDERY_NOTIFICATIONS_PROPS.autoClose,
+  autoClose,
   color,
   description,
   icon,
+  id = randomId(),
   loading = false,
   radius,
   title,
 }: BuildNotificationPayloadProps): NotificationPayload {
+  if (action) {
+    return {
+      autoClose: resolveAutoClose({ action, autoClose }),
+      color,
+      icon,
+      id,
+      loading,
+      message: (
+        <NotificationMessage action={action} description={description} id={id} title={title} />
+      ),
+      radius,
+      styles: {
+        body: { overflow: "visible" },
+        description: { overflow: "visible" },
+      },
+      title: undefined,
+    };
+  }
+
   return {
-    autoClose,
+    autoClose: resolveAutoClose({ action, autoClose }),
     color,
     icon,
+    id,
     loading,
-    message: <NotificationMessage action={action} description={description} />,
+    message: description ?? "",
     radius,
     title,
   };

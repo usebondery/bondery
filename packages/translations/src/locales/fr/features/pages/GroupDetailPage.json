@@ -2,22 +2,22 @@
   "AddPeopleToGroup": "Ajouter des personnes au groupe",
   "ColorLabel": "Couleur",
   "ContactCount": "Contacts",
-  "DetailPageTitle": "Détails du groupe",
   "Empty": "Aucun contact lié à ce groupe pour le moment.",
   "HeaderDescription": "Aperçu des membres du groupe sélectionné.",
   "NoContactsFound": "Aucun contact lié à ce groupe pour le moment.",
   "NoContactsMatchSearch": "Aucun contact correspondant.",
   "RemoveContact": {
+    "CouldNotRemove": "Impossible de supprimer cette personne",
     "ErrorDescription": "Impossible de retirer le contact du groupe. Réessayez.",
     "LoadingDescription": "Mise à jour des membres du groupe…",
     "LoadingTitle": "Retrait du contact",
     "SuccessDescription": "Contact retiré du groupe"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Impossible de supprimer ces personnes",
     "ErrorDescription": "Impossible de retirer les contacts du groupe. Réessayez.",
     "LoadingDescription": "Mise à jour des membres du groupe…",
-    "LoadingTitle": "Retrait des contacts",
-    "SuccessDescription": "{count} contact(s) retiré(s) du groupe"
+    "LoadingTitle": "Retrait des contacts"
   },
   "RemoveFromGroup": "Retirer du groupe",
   "Subtitle": "Contacts associés à ce groupe.",
@@ -30,5 +30,5 @@
     "Title": "Titre"
   },
   "ThisContactFallback": "ce contact",
-  "Title": "Groupe\u00a0: {label}"
+  "Title": "Groupe : {label}"
 }

@@ -1,0 +1,387 @@
+/* A screen: everything below looks like the app. */
+.wf-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Lexend, system-ui;
+  font-size: 16px;
+  color: var(--wf-text);
+  background: var(--wf-body);
+  border: 1px solid var(--wf-border);
+}
+
+.wf-screen svg {
+  display: block;
+  flex: none;
+}
+
+.wf-screen p {
+  margin: 0;
+  color: var(--wf-dimmed);
+}
+
+.wf-screen b {
+  font-weight: 600;
+  color: var(--wf-text);
+}
+
+.wf-screen h3,
+.wf-screen h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wf-screen h3 {
+  font-size: 32px;
+}
+
+.wf-screen h4 {
+  font-size: 28px;
+}
+
+.wf-phone {
+  inline-size: 390px;
+  block-size: 844px;
+  zoom: 0.708;
+  border-radius: 36px;
+}
+
+.wf-phone[data-fit] {
+  block-size: auto;
+  padding: 24px 16px;
+  border-radius: 20px;
+}
+
+.wf-desktop {
+  zoom: 0.8;
+  border-radius: 18px;
+}
+
+.wf-heading {
+  display: grid;
+  gap: 6px;
+  margin-block-end: 8px;
+}
+
+/* Buttons. A start stack aligns icons and labels at the start, a center stack centers them as one block. */
+.wf-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.wf-stack[data-align="center"] {
+  grid-template-columns: 1fr auto auto 1fr;
+  gap: 12px 0;
+}
+
+/* The footer of a phone sheet. */
+.wf-phone .wf-sheet:has(> [data-footer]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-phone .wf-stack[data-footer] {
+  padding-block-start: 12px;
+  margin-block-start: auto;
+}
+
+.wf-phone .wf-stack[data-footer] .wf-button {
+  min-block-size: 44px;
+  border-radius: 32px;
+}
+
+.wf-account {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  margin-block-end: 6px;
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+}
+
+.wf-account p {
+  font-size: 14px;
+}
+
+.wf-account-photo {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  font-weight: 600;
+  color: rgb(95 61 196);
+  background: rgb(229 219 255);
+  border-radius: 50%;
+}
+
+.wf-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: 50px;
+  padding: 10px 14px 10px 16px;
+  font-weight: 600;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+}
+
+.wf-button-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 20px;
+  margin-inline-end: 10px;
+}
+
+.wf-button-label {
+  white-space: nowrap;
+}
+
+.wf-button[data-plain] {
+  justify-content: center;
+}
+
+.wf-stack[data-align="center"] > .wf-button {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  padding-inline: 0;
+}
+
+.wf-stack[data-align="center"] .wf-button-icon {
+  grid-column: 2;
+}
+
+.wf-stack[data-align="center"] .wf-button-label {
+  grid-column: 3;
+}
+
+.wf-stack[data-align="center"] .wf-button[data-plain] .wf-button-label {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.wf-button-badge {
+  padding: 3px 9px;
+  margin-inline-start: auto;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: color-mix(in srgb, currentcolor 22%, transparent);
+  border-radius: 99px;
+}
+
+.wf-button[data-badge="below"] {
+  flex-wrap: wrap;
+}
+
+.wf-button[data-badge="below"] .wf-button-badge {
+  margin-inline: 30px auto;
+}
+
+.wf-button[data-tone="primary"],
+.wf-button[data-tone="linkedin"],
+.wf-button[data-tone="github"],
+.wf-button[data-tone="passkey"] {
+  color: var(--wf-on-tone, white);
+  background: var(--wf-tone);
+  border-color: var(--wf-tone);
+}
+
+.wf-button[data-tone="primary"] {
+  --wf-tone: var(--wf-primary);
+}
+
+.wf-button[data-tone="linkedin"] {
+  --wf-tone: var(--wf-linkedin);
+}
+
+.wf-button[data-tone="github"] {
+  --wf-tone: var(--wf-github);
+  --wf-on-tone: var(--wf-on-github);
+}
+
+.wf-button[data-tone="passkey"] {
+  --wf-tone: rgb(73 80 87);
+}
+
+.wf-button[data-tone="outline"] {
+  color: var(--wf-accent);
+  border-color: var(--wf-accent);
+}
+
+.wf-button[data-tone="danger"] {
+  color: rgb(224 49 49);
+  background: color-mix(in srgb, rgb(224 49 49) 8%, var(--wf-body));
+  border-color: transparent;
+}
+
+.wf-button[data-tone="text"] {
+  color: var(--wf-accent);
+  background: none;
+  border-color: transparent;
+}
+
+.wf-button[data-disabled] {
+  opacity: 0.5;
+}
+
+/* Form parts. */
+.wf-field > span {
+  display: block;
+  margin-block-end: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wf-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-block-size: 50px;
+  padding-inline: 16px;
+  background: var(--wf-muted);
+  border: 1px solid var(--wf-border);
+  border-radius: 12px;
+}
+
+.wf-input[data-focus] {
+  background: var(--wf-body);
+  border-color: var(--wf-primary);
+}
+
+.wf-search {
+  color: var(--wf-dimmed);
+  border-color: transparent;
+}
+
+.wf-option {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--wf-border);
+  border-radius: 14px;
+}
+
+.wf-option[data-selected] {
+  background: color-mix(in srgb, var(--wf-primary) 8%, var(--wf-body));
+  border-color: var(--wf-primary);
+}
+
+.wf-option[data-disabled] {
+  opacity: 0.5;
+}
+
+.wf-option p {
+  font-size: 14px;
+}
+
+.wf-radio {
+  flex: none;
+  inline-size: 22px;
+  block-size: 22px;
+  margin-block-start: 1px;
+  border: 2px solid var(--wf-border);
+  border-radius: 50%;
+}
+
+.wf-option[data-selected] .wf-radio {
+  background: white;
+  border: 7px solid var(--wf-primary);
+}
+
+.wf-notice {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: rgb(122 79 1);
+  background: rgb(255 249 219);
+  border-radius: 12px;
+}
+
+.wf-checklist {
+  display: grid;
+  gap: 12px;
+  margin-block-end: 8px;
+}
+
+.wf-checklist > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.wf-checklist svg {
+  color: var(--wf-check, var(--wf-accent));
+}
+
+.wf-fine {
+  font-size: 13px;
+}
+
+.wf-fine u {
+  color: var(--wf-accent);
+  text-decoration: none;
+}
+
+.wf-spinner {
+  margin: auto;
+  color: var(--wf-primary);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 5;
+  animation: wf-turn 1.2s linear infinite;
+}
+
+.wf-button-icon .wf-spinner {
+  color: inherit;
+}
+
+.wf-spinner circle:first-child {
+  opacity: 0.25;
+}
+
+.wf-spinner circle:last-child {
+  stroke-linecap: round;
+  stroke-dasharray: 30 70;
+}
+
+@keyframes wf-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.wf-keyboard {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  block-size: 290px;
+  padding: 12px 5px;
+  color: rgb(17 17 17);
+  background: rgb(211 214 220);
+}
+
+.wf-keyboard > div {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.wf-keyboard span {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 48px;
+  background: white;
+  border-radius: 7px;
+}

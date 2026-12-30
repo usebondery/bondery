@@ -1,14 +1,13 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
-import { ActionIconButton, successNotificationTemplate } from "@bondery/mantine-next";
+import { CopyButton } from "@bondery/mantine-next";
 import { Group, Loader, Stack, Text, Textarea, Tooltip } from "@mantine/core";
-import { useClipboard } from "@mantine/hooks";
-import { notifications } from "@mantine/notifications";
 import { RichTextEditor } from "@mantine/tiptap";
-import { IconChecklist, IconCode, IconCopy, IconMarkdown } from "@tabler/icons-react";
+import { IconChecklist, IconCode, IconMarkdown } from "@tabler/icons-react";
 import { type Editor, useEditorState } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
 import { formatRelativeTime } from "@/lib/i18n/formatRelativeTime";
 import {
+  useCommonTranslations,
   useNotesEditorTranslations,
   useSingleContactPageTranslations,
 } from "@/lib/i18n/generated/hooks";
@@ -56,11 +55,11 @@ export function ContactNotesSection({
   notesUpdatedAt,
 }: ContactNotesSectionProps) {
   const t = useSingleContactPageTranslations();
+  const tCommon = useCommonTranslations();
   const tNotes = useNotesEditorTranslations();
   const formatter = useFormatter();
   const [mode, setMode] = useState<"editor" | "source" | "markdown">("editor");
   const [editableText, setEditableText] = useState("");
-  const clipboard = useClipboard({ timeout: 2000 });
 
   const applyAndSync = (text: string, fromMode: "source" | "markdown") => {
     if (!editor) {
@@ -137,6 +136,11 @@ export function ContactNotesSection({
           {tNotes("NotesTitle")}
         </Text>
         {savingField === "notes" && <Loader size="xs" />}
+        {savingField !== "notes" && notesUpdatedAt ? (
+          <Text c="dimmed" size="xs">
+            {tCommon("feedback.savedTitle")}
+          </Text>
+        ) : null}
         {notesUpdatedAt && savingField !== "notes" && (
           <Text c="dimmed" size="xs">
             {t("NotesEditedAt", {
@@ -285,29 +289,13 @@ export function ContactNotesSection({
         {mode !== "editor" && (
           <>
             <Group justify="flex-end" pt="xs" px="md">
-              <Tooltip
-                label={mode === "markdown" ? tNotes("CopyMarkdown") : tNotes("CopyHtml")}
-                openDelay={400}
-                withinPortal
-              >
-                <ActionIconButton
-                  aria-label={tNotes("CopyAction")}
-                  color="gray"
-                  icon={<IconCopy />}
-                  onClick={() => {
-                    clipboard.copy(editableText);
-                    notifications.show(
-                      successNotificationTemplate({
-                        description:
-                          mode === "markdown" ? tNotes("CopiedMarkdown") : tNotes("CopiedHtml"),
-                        title: tNotes("CopiedTitle"),
-                      }),
-                    );
-                  }}
-                  size="sm"
-                  variant="subtle"
-                />
-              </Tooltip>
+              <CopyButton
+                copiedLabel={tNotes("CopiedTitle")}
+                copyFailedLabel={tCommon("feedback.couldNotCopy")}
+                copyLabel={mode === "markdown" ? tNotes("CopyMarkdown") : tNotes("CopyHtml")}
+                size="sm"
+                value={editableText}
+              />
             </Group>
             <Textarea
               autosize

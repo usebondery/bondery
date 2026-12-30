@@ -35,7 +35,7 @@ Icebox → Bet (when prioritized) | Won't do (stale 60d+)
 Blocked → Building (when unblocked, via comment)
 ```
 
-Resolve state UUIDs via Plane MCP `list_states` when updating cards — names below are canonical.
+Resolve state UUIDs via the `plane-so` MCP `state` tool (`action: "list"`) when updating cards — names below are canonical.
 
 | State              | UUID                                   |
 | ------------------ | -------------------------------------- |

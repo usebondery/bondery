@@ -25,7 +25,7 @@
   "OpenPerson": "Open person",
   "SchoolSwatch": "School",
   "SearchLabel": "Search",
-  "SearchPlaceholder": "Search by name...",
+  "SearchPlaceholder": "Search by name…",
   "Sentence": "<source>{source}</source> is {type} of <target>{target}</target>.",
   "SentenceOther": "<source>{source}</source> and <target>{target}</target> are connected.",
   "Title": "Graph",

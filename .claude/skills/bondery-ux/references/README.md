@@ -50,7 +50,7 @@ Webapp on a phone is **not** this folder — see [desktop/mobile-pwa-shell.md](.
 
 | File                                                     | Topic                                                                        |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [global-find.md](./desktop/global-find.md)               | Command palette, people spotlight, `HOTKEYS`                                 |
+| [global-find.md](./desktop/global-find.md)               | Command palette, people spotlight, command registry                          |
 | [keyboard-shortcuts.md](./desktop/keyboard-shortcuts.md) | `Kbd` display, `parseShortcutKeys`                                           |
 | [modals.md](./desktop/modals.md)                         | Web modals, loading jobs, `ModalFooter`, blocking dismiss, full-width fields |
 | [date-inputs.md](./desktop/date-inputs.md)               | Start and end dates must not cross. The field shows the selected day         |
@@ -66,4 +66,5 @@ Webapp on a phone is **not** this folder — see [desktop/mobile-pwa-shell.md](.
 | ---------------------------------------------------------------- | ------------------------------------------- |
 | [page-navigation-resume.md](./product/page-navigation-resume.md) | Return intent after outage / session expiry |
 | [onboarding.md](./product/onboarding.md)                         | Wizard, Getting Started rail                |
+| [login.md](./product/login.md)                                   | Order and style of the sign-in methods      |
 | [import-flow.md](./product/import-flow.md)                       | Social + vCard import modals                |

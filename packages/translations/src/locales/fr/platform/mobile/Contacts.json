@@ -3,7 +3,7 @@
   "AddToGroups": "Ajouter aux groupes",
   "AddToGroupsConfirm": "Ajouter",
   "AddToGroupsFailed": "Impossible d’ajouter les contacts aux groupes. Réessayez.",
-  "AddToGroupsSearchPlaceholder": "Rechercher des groupes",
+  "AddToGroupsSearchPlaceholder": "Rechercher des groupes…",
   "AddToGroupsSheetSubtitle": "{count} contacts sélectionnés",
   "AddToGroupsSheetSubtitleSingular": "1 contact sélectionné",
   "AddToGroupsSheetTitle": "Ajouter aux groupes",

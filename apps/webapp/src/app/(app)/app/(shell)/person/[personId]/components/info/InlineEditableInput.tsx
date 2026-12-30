@@ -1,4 +1,5 @@
-import { Loader, Text, TextInput, type TextInputProps } from "@mantine/core";
+import { characterCountSection } from "@bondery/mantine-next";
+import { Loader, TextInput, type TextInputProps } from "@mantine/core";
 
 interface InlineEditableInputProps
   extends Omit<
@@ -30,18 +31,14 @@ export function InlineEditableInput({
   const shouldShowCounter =
     showCounter && isFocused && typeof maxLength === "number" && Number.isFinite(maxLength);
 
-  const resolveValue = () => {
+  const resolveSection = () => {
     if (isSaving) {
-      return <Loader mr="sm" size="xs" />;
+      return { rightSection: <Loader size="xs" /> };
     }
     if (shouldShowCounter) {
-      return (
-        <Text c="dimmed" mr="sm" size="xs">
-          {value.length}/{maxLength}
-        </Text>
-      );
+      return characterCountSection(value.length, maxLength);
     }
-    return null;
+    return {};
   };
   return (
     <TextInput
@@ -51,8 +48,8 @@ export function InlineEditableInput({
       onBlur={onBlur}
       onChange={(event) => onChange(event.currentTarget.value)}
       onFocus={onFocus}
-      rightSection={resolveValue()}
       value={value}
+      {...resolveSection()}
     />
   );
 }

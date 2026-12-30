@@ -7,6 +7,20 @@ const MAGIC_LINK_VERIFY_ERROR_CODES = new Set([
   "failed_to_create_user",
 ]);
 
+function matchesLastMethod(lastMethod: string | null, method: LoginMethod): boolean {
+  if (method === "email") {
+    return isLastUsedMagicLink(lastMethod);
+  }
+
+  if (method === "passkey") {
+    return isLastUsedPasskey(lastMethod);
+  }
+
+  return isLastUsedOAuthProvider(lastMethod, method);
+}
+
+export type LoginMethod = "email" | "github" | "linkedin" | "passkey";
+
 export type AnalyticsLoginMethod = "email" | "oauth_github" | "oauth_linkedin" | "passkey";
 
 /**
@@ -35,6 +49,17 @@ export function isLastUsedPasskey(lastMethod: string | null): boolean {
 
 export function isLastUsedMagicLink(lastMethod: string | null): boolean {
   return lastMethod === "magic-link";
+}
+
+/**
+ * The one method that stays filled and gets the "Last used" badge. `null` means that
+ * all methods are filled: we do not know the last one, or this page does not offer it.
+ */
+export function resolveFilledLoginMethod(
+  lastMethod: string | null,
+  offeredMethods: readonly LoginMethod[],
+): LoginMethod | null {
+  return offeredMethods.find((method) => matchesLastMethod(lastMethod, method)) ?? null;
 }
 
 export function isMagicLinkVerifyErrorCode(code: string | null): code is string {

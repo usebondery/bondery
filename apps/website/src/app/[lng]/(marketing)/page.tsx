@@ -1,7 +1,9 @@
 import { formatMetadataTitle } from "@bondery/helpers";
+import { SUPPORTED_LOCALES } from "@bondery/schemas/locale";
 import type { Metadata } from "next";
 import { getLocalizedPath } from "next-i18next";
 import { CallToAction, Faq, Features, Hero, Pricing } from "@/components/landing";
+import { notFoundMetadata } from "@/components/not-found-view";
 import { routing } from "@/i18n.routing";
 import { buildWebsiteFaqItems } from "@/lib/i18n/buildWebsiteFaqItems.server";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
@@ -17,7 +19,17 @@ import { buildFaqSchema } from "@/lib/seo/schemas/faq";
 
 const JSON_LD_ID_FAQ = "schema-faq";
 
-export async function generateMetadata(): Promise<Metadata> {
+interface HomeProps {
+  params: Promise<{ lng: string }>;
+}
+
+export async function generateMetadata({ params }: HomeProps): Promise<Metadata> {
+  // An unknown path such as `/nope` also matches this route, with `nope` as the language.
+  const { lng: segment } = await params;
+  if (!(SUPPORTED_LOCALES as readonly string[]).includes(segment.toLowerCase())) {
+    return notFoundMetadata;
+  }
+
   const lng = await resolveMarketingLocale();
   const t = await getWebsiteLandingTranslations("Meta");
   const canonical = getLocalizedPath("/", lng, routing);

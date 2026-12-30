@@ -7,10 +7,12 @@
     "ColorInput": "Couleur",
     "ColorPlaceholder": "Choisir une couleur",
     "ColorRequired": "Choisissez une couleur",
+    "CouldNotCreate": "Impossible de créer {name}",
+    "CreatedTitle": "Création de {name}",
     "CreateFailed": "Impossible de créer le groupe",
     "CreateGroup": "Créer le groupe",
     "EmojiRequired": "Choisissez un emoji",
-    "ErrorTitle": "Erreur",
+    "ErrorTitle": "Impossible de créer le groupe",
     "LabelInput": "Libellé",
     "LabelPlaceholder": "p. ex. famille, travail, amis",
     "LabelRequired": "Saisissez un libellé",
@@ -24,7 +26,6 @@
     "NoContactsFound": "Aucun contact trouvé",
     "SearchingLabel": "Recherche…",
     "SuccessDescription": "Groupe créé",
-    "SuccessTitle": "Succès",
     "Title": "Ajouter un groupe"
   },
   "AddPeopleModal": {
@@ -38,8 +39,9 @@
     "AllAlreadyInGroup": "Tous les contacts sélectionnés étaient déjà dans {groupLabel}",
     "Cancel": "Annuler",
     "Close": "Fermer",
+    "CouldNotAdd": "Impossible d'ajouter des personnes au {groupLabel}",
     "EmptyState": "Tous vos contacts sont déjà dans ce groupe, ou vous n’avez pas encore de contact.",
-    "ErrorTitle": "Erreur",
+    "ErrorTitle": "Impossible d'ajouter des personnes au groupe",
     "LoadError": "Impossible de charger les contacts",
     "LoadingMoreLabel": "Chargement…",
     "LoadMoreError": "Impossible de charger plus de personnes.",
@@ -50,9 +52,6 @@
     "SearchingLabel": "Recherche…",
     "SkippedAlreadyInGroup_one": " ({skippedCount} était déjà dans le groupe)",
     "SkippedAlreadyInGroup_other": " ({skippedCount} étaient déjà dans le groupe)",
-    "SuccessMessage_one": "{count} contact ajouté à {groupLabel}{skippedDetails}",
-    "SuccessMessage_other": "{count} contacts ajoutés à {groupLabel}{skippedDetails}",
-    "SuccessTitle": "Succès",
     "Title": "Ajouter des personnes à {groupLabel}"
   },
   "AddPeopleToGroup": "Ajouter des personnes au groupe",
@@ -60,18 +59,23 @@
   "ContactCount_other": "{count} personnes",
   "CreateNewGroup": "Créer un groupe",
   "DeleteGroup": {
+    "CouldNotDelete": "Impossible de supprimer {name}",
     "ErrorDescription": "Impossible de supprimer le groupe. Réessayez.",
     "LoadingDescription": "Suppression du groupe « {label} »",
     "Message": "Voulez-vous vraiment supprimer « {label} » ? Cette action est irréversible. Les contacts du groupe ne seront pas supprimés.",
     "SuccessDescription": "Groupe supprimé",
     "Title": "Supprimer le groupe ?"
   },
+  "DescriptionLabel": "Description",
+  "DescriptionPlaceholder": "Ex. : Année d'échange à Lisbonne",
   "Duplicate": "Dupliquer",
   "DuplicateGroup": {
+    "CouldNotDuplicate": "Impossible de dupliquer {name}",
+    "CreatedTitle": "En double : {name}",
     "DuplicatedName": "{name} (copie)",
     "ErrorDescription": "Impossible de dupliquer le groupe. Réessayez.",
     "LoadingDescription": "Duplication du groupe « {label} »",
-    "SuccessDescription": "Groupe dupliqué"
+    "SuccessDescription": "Groupe de doublons"
   },
   "Edit": "Modifier",
   "EditGroupModal": {
@@ -79,8 +83,9 @@
     "ColorInput": "Couleur",
     "ColorPlaceholder": "Choisir une couleur",
     "ColorRequired": "Choisissez une couleur",
+    "CouldNotSave": "Impossible d'enregistrer {name}",
     "EmojiRequired": "Choisissez un emoji",
-    "ErrorTitle": "Erreur",
+    "ErrorTitle": "Impossible d'enregistrer le groupe",
     "LabelInput": "Libellé",
     "LabelPlaceholder": "p. ex. famille, travail, amis",
     "LabelRequired": "Saisissez un libellé",
@@ -89,7 +94,6 @@
     "LoadingTitle": "Enregistrement…",
     "SaveChanges": "Enregistrer les modifications",
     "SuccessDescription": "Groupe mis à jour",
-    "SuccessTitle": "Succès",
     "Title": "Modifier le groupe",
     "UpdateFailed": "Impossible de mettre à jour le groupe"
   },
@@ -97,7 +101,6 @@
   "EmojiLabel": "Emoji",
   "EmojiSearchPlaceholder": "Rechercher des emojis…",
   "EmojiSelectPlaceholder": "Sélectionner un emoji",
-  "Empty": "Aucun groupe pour le moment. Créez-en un pour organiser vos contacts.",
   "FallbackTitle": "Groupe",
   "HeaderDescription": "Les groupes permettent de classer les personnes pour filtrer et agir plus vite.",
   "SortMenu": {
@@ -111,7 +114,7 @@
   "Table": {
     "Color": "Couleur",
     "Contacts": "Contacts",
-    "Emoji": "Emoji",
+    "Emoji": "Emojis",
     "Label": "Libellé"
   },
   "Title": "Groupes"

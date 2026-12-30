@@ -1,27 +1,27 @@
 {
   "LoggedIn": {
-    "OpenBondery": "Открыть Bondery",
+    "OpenBondery": "Отворете Bondery",
     "UnsupportedSiteMessage": "Посети нечий профил в Instagram или LinkedIn, за да видиш още действия и възможности на разширението."
   },
   "LoggedOut": {
-    "Description": "Подключите аккаунт, чтобы сохранять контакты из соцсетей.",
-    "SignIn": "Войти",
-    "Title": "Войти в Bondery"
+    "Description": "Свържете профила си, за да запазите контактите си от социалните мрежи.",
+    "SignIn": "Влезте",
+    "Title": "Влезте в Bondery"
   },
   "PersonActions": {
-    "AddInteraction": "Добавяне взаимодействие с этим човеком"
+    "AddInteraction": "Добави взаимодействие с този човек"
   },
   "Settings": {
-    "ApiServer": "Сервер API",
-    "SignOut": "Выйти"
+    "ApiServer": "API сървър",
+    "SignOut": "Излезте"
   },
   "UpdateRequired": {
-    "Description": "Расширение Bondery устарело и может работать некорректно. Обновите его, чтобы продолжить.",
-    "OpenExtensionsPage": "Открыть страницу расширений",
-    "Title": "Требуется обновление"
+    "Description": "Вашето разширение за Bondery е остаряло и може да не работи правилно. Моля, актуализирайте го, за да продължите.",
+    "OpenExtensionsPage": "Отворете страницата с разширения",
+    "Title": "Необходимо е актуализиране"
   },
   "Welcome": {
-    "ConnectButton": "Подключить аккаунт Bondery",
+    "ConnectButton": "Свържете своя акаунт в Bondery",
     "Description": "Свържи акаунта си в Bondery, за да запазваш контакти директно от профили в социални мрежи.",
     "SignInHint": "Ще получиш покана да влезеш в акаунта си в Bondery и да упълномощиш разширението.",
     "SuccessClose": "Вече можеш да затвориш този раздел.",

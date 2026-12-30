@@ -12,7 +12,7 @@ import {
   IconMicrophoneOff,
 } from "@tabler/icons-react";
 import { useEffect } from "react";
-import { useChatPageTranslations, useCommonTranslations } from "@/lib/i18n/generated/hooks";
+import { useChatPageTranslations } from "@/lib/i18n/generated/hooks";
 import type { DictationAvailability } from "@/lib/speech/dictation/dictationAvailability";
 import type { DictationErrorCode } from "@/lib/speech/dictation/dictationEngine";
 import type { DictationStatus } from "@/lib/speech/dictation/useDictation";
@@ -111,7 +111,6 @@ export function ChatDictateButton({
   onToggle,
 }: ChatDictateButtonProps) {
   const t = useChatPageTranslations();
-  const tCommon = useCommonTranslations();
   const os = useOs();
 
   // One toast per failure, then the code is cleared. A second failure shows a
@@ -123,11 +122,11 @@ export function ChatDictateButton({
     notifications.show(
       errorNotificationTemplate({
         description: t(ERROR_KEY[error]),
-        title: tCommon("feedback.errorTitle"),
+        title: t("couldNotStartDictation"),
       }),
     );
     onClearError();
-  }, [error, onClearError, t, tCommon]);
+  }, [error, onClearError, t]);
 
   const isInsecure = availability === "insecure";
   const isUnsupported = availability === "unsupported";

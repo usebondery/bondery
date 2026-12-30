@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Ni mogoče označiti kot opravljeno",
+  "CouldNotUpdateFrequency": "Ni bilo mogoče posodobiti frekvence",
   "DateTooltipFuture": "Če želiš ostati v stiku {frequency}, se oglasi do {date}",
   "Description": "Ljudje, s katerimi želiš ostati v rednem stiku. Najdlje zamujeni stiki so prikazani najprej.",
   "DueDateLabel": "Rok: {date}",
@@ -14,7 +16,6 @@
   "FrequencyBiweekly": "Na dva tedna",
   "FrequencyNone": "Ne ostani v stiku",
   "FrequencyQuarterly": "Na četrtletje",
-  "FrequencyUpdated": "Frekvenca posodobljena",
   "FrequencyUpdateFailed": "Frekvence ni bilo mogoče posodobiti",
   "FrequencyWeekly": "Tedensko",
   "FrequencyYearly": "Letno",
@@ -28,7 +29,6 @@
   "MarkAsDoneFor": "Označi kot opravljeno – {name}",
   "MarkComplete": "Končano",
   "MarkCompleteFailed": "Označevanje ni uspelo",
-  "MarkCompleteSuccess": "Označeno kot opravljeno — zadnja interakcija nastavljena na danes",
   "NextDue": "Naslednji rok",
   "OverdueBy": "{days} dni zamude",
   "OverdueBy_few": "{days} dni zamude",

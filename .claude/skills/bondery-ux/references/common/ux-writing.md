@@ -15,9 +15,25 @@ All user-visible copy goes through `packages/translations` — see [i18n.md](./i
 
 ---
 
+## Success and error notifications
+
+When to show a toast, and when to stay silent: [feedback-and-confirmations.md](./feedback-and-confirmations.md). Do not add a second success toast to that framework here.
+
+Notification titles:
+
+- Sentence case.
+- No "successfully".
+- No full stop in a title.
+- No exclamation mark.
+- `…` and never three dots.
+- Name the thing and what happened to it.
+- Failures in English: "Couldn't …".
+
+---
+
 ## Errors
 
-Structure: **what happened** + **what to do**.
+Structure: **what happened** + **what to do**. Failure toasts follow [feedback-and-confirmations.md](./feedback-and-confirmations.md).
 
 | Bad                          | Good                                                       |
 | ---------------------------- | ---------------------------------------------------------- |
@@ -63,8 +79,22 @@ Align with [destructive-actions.md](./destructive-actions.md):
 
 ---
 
+## Ellipsis
+
+Use `…` (U+2026), never three ASCII full stops (`...`). Biome plugins `no-three-dot-ellipsis` and `no-three-dot-ellipsis-json` reject the ASCII form.
+
+| Use                                         | Example       |
+| ------------------------------------------- | ------------- |
+| Work still running                          | "Saving…"     |
+| Action that needs more input before it runs | "Merge with…" |
+| Search placeholder                          | "Search…"     |
+
+Do not add an ellipsis only because the action asks for confirmation. The button stays "Delete".
+
+---
+
 ## What to avoid
 
 - Technical jargon in user-facing copy (HTTP status, table names).
 - Blaming the user ("Invalid input").
-- Duplicate confirmation in toast + navigation for the same success — see [feedback-and-confirmations.md](./feedback-and-confirmations.md).
+- A success toast that repeats the screen — see [feedback-and-confirmations.md](./feedback-and-confirmations.md).

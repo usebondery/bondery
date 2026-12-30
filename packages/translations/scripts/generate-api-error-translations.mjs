@@ -80,6 +80,12 @@ function userFacingMessage(code, template, locale, existing) {
     return existing;
   }
 
+  if (locale !== "en") {
+    throw new Error(
+      `${locale}: common.errors.api.${code} is missing. Translate the English sentence with \`pnpm run i18n:translate\`. Do not write the English fallback into a non-English catalog.`,
+    );
+  }
+
   const fallback = template.replace(/\b\w/gu, (c) => c.toLowerCase());
   return `${fallback.charAt(0).toUpperCase()}${fallback.slice(1)}.`;
 }

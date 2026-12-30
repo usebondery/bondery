@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "İki kişi aynı kişi gibi göründüğünde burada görünür.",
+  "DuplicatesTitle": "Birleştirilecek yinelenen kişi yok",
+  "GroupsText": "Kişileri aile, iş veya başka bir ortak noktaya göre grupla.",
+  "GroupsTitle": "Henüz grup yok",
+  "HiddenAction": "Etkin önerileri göster",
+  "HiddenText": "Reddettiğin öneriler buraya taşınır, böylece onları sonra geri yükleyebilirsin.",
+  "HiddenTitle": "Gizli öneri yok",
+  "InteractionsText": "Bir aramayı, kahveyi veya mesajı not et, bir dahaki sefere hatırla.",
+  "InteractionsTitle": "Henüz etkileşim yok",
+  "MembersText": "Buraya ait kişileri ekle, hepsini tek yerde bul.",
+  "MembersTitle": "Bu grupta henüz kimse yok",
+  "PeopleText": "Zaten sahip olduğun kişileri içe aktar veya kişileri tek tek ekle.",
+  "PeopleTitle": "Henüz kişi yok",
+  "TagsTitle": "Henüz etiket yok"
+}

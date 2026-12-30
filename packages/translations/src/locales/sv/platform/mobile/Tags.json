@@ -1,10 +1,10 @@
 {
-  "CreateFailed": "Kunde inte skapa etiketten. Försök igen.",
-  "CreateTag": "Skapa etikett",
-  "DeleteFailed": "Kunde inte ta bort etiketten. Försök igen.",
-  "EditFailed": "Kunde inte spara etiketten. Försök igen.",
-  "EditTagsSearchPlaceholder": "Sök etiketter...",
-  "LoadFailed": "Kunde inte ladda etiketter",
-  "NoTagsYet": "Inga etiketter än",
-  "NoTagsYetHint": "Etiketter hjälper dig organisera och hitta kontakter."
+  "CreateFailed": "Det gick inte att skapa taggen. Försök igen.",
+  "CreateTag": "Skapa tagg",
+  "DeleteFailed": "Det gick inte att ta bort taggen. Försök igen.",
+  "EditFailed": "Det gick inte att spara taggen. Försök igen.",
+  "EditTagsSearchPlaceholder": "Sök på taggar…",
+  "LoadFailed": "Det gick inte att ladda taggarna",
+  "NoTagsYet": "Inga taggar ännu",
+  "NoTagsYetHint": "Taggar hjälper dig att organisera och hitta kontakter."
 }

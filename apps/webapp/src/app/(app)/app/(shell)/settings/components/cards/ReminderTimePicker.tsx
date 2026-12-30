@@ -1,16 +1,12 @@
 "use client";
 
-import { Stack, Text } from "@mantine/core";
 import { TimePicker } from "@mantine/dates";
 import { IconBell } from "@tabler/icons-react";
-import type { ReactNode } from "react";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
 import { parseReminderPickerInput } from "./reminderTimeValue";
 
 interface ReminderTimePickerProps {
-  description?: string;
-  label?: ReactNode;
   onBlur: () => void;
   onChange: (nextValue: string) => void;
   timeFormat: "24h" | "12h";
@@ -22,8 +18,6 @@ export function ReminderTimePicker({
   onChange,
   onBlur,
   timeFormat,
-  label,
-  description,
 }: ReminderTimePickerProps) {
   const t = useSettingsPageTranslations("Preferences");
   const formatter = useDateFormatter();
@@ -44,39 +38,29 @@ export function ReminderTimePicker({
   ];
 
   return (
-    <Stack gap={4}>
-      <Text fw={500} size="sm">
-        {label ?? t("ReminderTime")}
-      </Text>
-      {description ? (
-        <Text c="dimmed" size="xs">
-          {description}
-        </Text>
-      ) : null}
-      <TimePicker
-        amPmLabels={formatter.amPmLabels()}
-        format={timeFormat}
-        key={timeFormat}
-        leftSection={<IconBell size={16} />}
-        minutesStep={60}
-        onBlur={onBlur}
-        onChange={(nextValue) => {
-          if (!nextValue) {
-            return;
-          }
+    <TimePicker
+      amPmLabels={formatter.amPmLabels()}
+      format={timeFormat}
+      key={timeFormat}
+      leftSection={<IconBell size={16} />}
+      minutesStep={60}
+      onBlur={onBlur}
+      onChange={(nextValue) => {
+        if (!nextValue) {
+          return;
+        }
 
-          const parsedValue = parseReminderPickerInput(nextValue);
-          if (!parsedValue) {
-            return;
-          }
+        const parsedValue = parseReminderPickerInput(nextValue);
+        if (!parsedValue) {
+          return;
+        }
 
-          onChange(parsedValue);
-        }}
-        presets={presetGroups}
-        value={value}
-        w="100%"
-        withDropdown
-      />
-    </Stack>
+        onChange(parsedValue);
+      }}
+      presets={presetGroups}
+      value={value}
+      w="100%"
+      withDropdown
+    />
   );
 }

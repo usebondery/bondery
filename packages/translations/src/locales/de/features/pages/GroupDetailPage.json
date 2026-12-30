@@ -2,22 +2,22 @@
   "AddPeopleToGroup": "Personen zur Gruppe hinzufügen",
   "ColorLabel": "Farbe",
   "ContactCount": "Kontakte",
-  "DetailPageTitle": "Gruppendetails",
   "Empty": "Noch keine Kontakte mit dieser Gruppe verknüpft.",
   "HeaderDescription": "Überblick über die Mitglieder der ausgewählten Gruppe.",
   "NoContactsFound": "Noch keine Kontakte mit dieser Gruppe verknüpft.",
   "NoContactsMatchSearch": "Kein passender Kontakt gefunden.",
   "RemoveContact": {
+    "CouldNotRemove": "Es war nicht möglich, diese Person zu entfernen",
     "ErrorDescription": "Kontakt konnte nicht aus der Gruppe entfernt werden. Bitte versuche es erneut.",
-    "LoadingDescription": "Gruppenmitglieder werden aktualisiert...",
+    "LoadingDescription": "Gruppenmitglieder werden aktualisiert…",
     "LoadingTitle": "Kontakt wird entfernt",
-    "SuccessDescription": "Kontakt erfolgreich aus der Gruppe entfernt"
+    "SuccessDescription": "Kontakt aus der Gruppe entfernt"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Es war nicht möglich, diese Leute zu entfernen",
     "ErrorDescription": "Kontakte konnten nicht aus der Gruppe entfernt werden. Bitte versuche es erneut.",
-    "LoadingDescription": "Gruppenmitglieder werden aktualisiert...",
-    "LoadingTitle": "Kontakte werden entfernt",
-    "SuccessDescription": "{count} Kontakt(e) erfolgreich aus der Gruppe entfernt"
+    "LoadingDescription": "Gruppenmitglieder werden aktualisiert…",
+    "LoadingTitle": "Kontakte werden entfernt"
   },
   "RemoveFromGroup": "Aus Gruppe entfernen",
   "Subtitle": "Kontakte, die dieser Gruppe zugeordnet sind.",

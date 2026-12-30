@@ -7,7 +7,7 @@ import {
   geocodeSuggestionDisplayLabel,
 } from "@bondery/helpers/geocode";
 import type { ContactAddressEntry } from "@bondery/schemas";
-import { Autocomplete, Group, TextInput } from "@mantine/core";
+import { Autocomplete, Group, type InputProps, TextInput } from "@mantine/core";
 import { IconCompass } from "@tabler/icons-react";
 import { cn } from "cn";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -20,6 +20,8 @@ const A_Z_2 = /^[a-z]{2}$/u;
 interface LocationLookupInputProps {
   ariaLabel?: string;
   disabled?: boolean;
+  /** Takes the focus when the modal around it opens. */
+  hasAutofocus?: boolean;
   label?: string;
   /** Defaults to compass. Pass a magnifying glass for map/search chrome. */
   leftSection?: ReactNode;
@@ -30,8 +32,11 @@ interface LocationLookupInputProps {
   onChange: (value: string) => void;
   onSuggestionSelect: (item: ContactAddressEntry) => void;
   placeholder?: string;
+  radius?: InputProps["radius"];
+  size?: InputProps["size"];
   style?: React.CSSProperties;
   value: string;
+  variant?: InputProps["variant"];
 }
 
 function flagIconClass(code: string): string {
@@ -69,8 +74,12 @@ function PlainLocationInput({
   value,
   disabled,
   ariaLabel,
+  hasAutofocus,
   leftSection,
+  radius,
+  size,
   style,
+  variant,
   onChange,
   onBlur,
 }: LocationLookupInputProps) {
@@ -79,20 +88,24 @@ function PlainLocationInput({
   return (
     <TextInput
       aria-label={ariaLabel}
+      data-autofocus={hasAutofocus ? true : undefined}
       disabled={disabled}
       label={label}
       leftSection={leftSection ?? <IconCompass size={16} />}
       onBlur={onBlur}
       onChange={(event) => onChange(event.currentTarget.value)}
       placeholder={placeholder}
+      radius={radius}
       rightSection={
         countryCode ? (
           <span className={cn("fi", flagIconClass(countryCode))} style={{ width: 18 }} />
         ) : undefined
       }
       rightSectionPointerEvents="none"
+      size={size}
       style={style}
       value={value}
+      variant={variant}
     />
   );
 }
@@ -103,8 +116,12 @@ function AddressSuggestionInput({
   value,
   disabled,
   ariaLabel,
+  hasAutofocus,
   leftSection,
+  radius,
+  size,
   style,
+  variant,
   mode = "address",
   onChange,
   onSuggestionSelect,
@@ -223,6 +240,7 @@ function AddressSuggestionInput({
     <Autocomplete
       aria-label={ariaLabel}
       data={options}
+      data-autofocus={hasAutofocus ? true : undefined}
       disabled={disabled}
       filter={({ options: inputOptions }) => inputOptions}
       label={label}
@@ -245,6 +263,7 @@ function AddressSuggestionInput({
         onSuggestionSelect(selected);
       }}
       placeholder={placeholder}
+      radius={radius}
       renderOption={({ option }) => (
         <Group gap="xs" wrap="nowrap">
           <span
@@ -260,8 +279,10 @@ function AddressSuggestionInput({
         ) : undefined
       }
       rightSectionPointerEvents="none"
+      size={size}
       style={style}
       value={value}
+      variant={variant}
     />
   );
 }

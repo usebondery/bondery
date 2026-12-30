@@ -46,6 +46,10 @@ export function emailDocumentProps(lng: SupportedLocale, title: string) {
   };
 }
 
-export function appSettingsUrl(): string {
-  return `${resolveAppOrigin()}${WEBAPP_ROUTES.SETTINGS}`;
+export function appPreferencesUrl(): string {
+  return `${resolveAppOrigin()}${WEBAPP_ROUTES.SETTINGS_PREFERENCES}`;
+}
+
+export function appSubscriptionUrl(): string {
+  return `${resolveAppOrigin()}${WEBAPP_ROUTES.SETTINGS_SUBSCRIPTION}`;
 }

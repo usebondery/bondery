@@ -1,0 +1,115 @@
+/*
+  Styles of the wireframe kit. Sizes are the real sizes of the app: a phone screen is 390px wide and
+  is shown smaller with `zoom`.
+
+  The page around the screens uses the theme of the Orca chat. A screen has its own theme, set by
+  `data-theme`. Never select an ancestor such as `.dark` here: Orca puts that class on the page when
+  the chat is dark, and light screens would change with it.
+*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans, system-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--foreground, rgb(23 23 23));
+  background: var(--background, white);
+}
+
+/* The board: text around the screens. */
+.wf-section + .wf-section {
+  margin-block-start: 30px;
+}
+
+.wf-section > h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.wf-muted {
+  color: var(--muted-foreground, rgb(102 102 102));
+}
+
+.wf-lead {
+  max-width: 72ch;
+  margin: 0 0 14px;
+}
+
+.wf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.wf-label {
+  margin-block: 18px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wf-label small {
+  margin-inline-start: 6px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.wf-figure {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.wf-figure[data-wide] {
+  inline-size: 100%;
+  margin-block-end: 20px;
+}
+
+.wf-figure figcaption {
+  inline-size: 0;
+  min-inline-size: 100%;
+  margin-block-end: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wf-figure small {
+  display: block;
+  min-block-size: 34px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.wf-figure[data-wide] small {
+  min-block-size: 0;
+}
+
+.wf-bullets {
+  max-inline-size: 75ch;
+  padding-inline-start: 18px;
+  margin: 14px 0 0;
+}
+
+.wf-bullets li {
+  margin-block: 4px;
+}
+
+.wf-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 14px 0;
+  padding: 16px 8px;
+  color: white;
+  background: linear-gradient(160deg, var(--wf-panel-from), var(--wf-panel-to));
+  border-radius: 14px;
+}
+
+.wf-strip > div {
+  display: grid;
+  gap: 8px;
+  place-items: center;
+  font-size: 12px;
+  text-align: center;
+}

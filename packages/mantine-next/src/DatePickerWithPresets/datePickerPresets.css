@@ -1,0 +1,60 @@
+/* Without year sits above the presets in the same column. One vertical line splits the presets
+   from the calendar. One horizontal line of the same weight and colour splits Without year from
+   the presets. */
+.datePickerRow {
+  display: flex;
+  align-items: stretch;
+}
+
+.datePickerPresetColumn {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  padding-inline-end: 0.5em;
+  margin-inline-end: 0.5em;
+  border-inline-end: calc(0.0625rem * var(--mantine-scale)) solid;
+}
+
+[data-mantine-color-scheme="light"] .datePickerPresetColumn {
+  border-color: var(--mantine-color-gray-2);
+}
+
+[data-mantine-color-scheme="dark"] .datePickerPresetColumn {
+  border-color: var(--mantine-color-dark-5);
+}
+
+.omitYearHeader {
+  padding: 0.25em 0.8em 0.5em;
+  padding-inline-end: calc(0.8em + 0.5em);
+  margin-block-end: 0.5em;
+  margin-inline-end: -0.5em;
+  border-block-end-color: inherit;
+  border-block-end-style: solid;
+  border-block-end-width: calc(0.0625rem * var(--mantine-scale));
+}
+
+/* Phone: two columns are wider than the screen, so the presets are a grid above the calendar. */
+@media (max-width: 47.99em) {
+  .datePickerRow,
+  :has(> .presetsList) {
+    flex-direction: column;
+  }
+
+  .datePickerPresetColumn.datePickerPresetColumn,
+  .presetsList.presetsList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding-block-end: 0.5em;
+    padding-inline-end: 0;
+    margin-block-end: 0.5em;
+    margin-inline-end: 0;
+    border-block-end: calc(0.0625rem * var(--mantine-scale)) solid
+      var(--mantine-color-default-border);
+    border-inline-end: 0;
+  }
+
+  .omitYearHeader {
+    grid-column: 1 / -1;
+    margin-inline-end: 0;
+  }
+}

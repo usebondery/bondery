@@ -1,0 +1,211 @@
+/* The variables and the shared parts are in `MessageArt.module.css`. */
+.merging {
+  animation: merge 760ms var(--start) both;
+}
+
+.cut {
+  stroke: white;
+  stroke-width: 5;
+  stroke-linecap: round;
+  animation: cut 420ms var(--start) both;
+}
+
+.apart {
+  animation: apart 640ms var(--start) both;
+}
+
+.apart[data-first] {
+  --x: -6px;
+  --y: 2px;
+}
+
+.apart[data-second] {
+  --x: -5px;
+  --y: -4px;
+}
+
+.folder {
+  transform-origin: 48px 85px;
+  animation: open 900ms var(--start) both;
+}
+
+.eye {
+  transform-origin: 48px 48px;
+  animation: blink 760ms calc(var(--start) + 300ms) both;
+}
+
+.iris {
+  transform-origin: 48px 48px;
+  animation: fade 300ms calc(var(--start) + 450ms) both;
+}
+
+.sheet {
+  transform-origin: 14px 42px;
+  animation: tear 950ms var(--start) both;
+}
+
+.pins,
+.rings,
+.minuteHand,
+.hourHand,
+.plus path {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.rings {
+  stroke: white;
+}
+
+.minuteHand,
+.hourHand {
+  transform-origin: 42px 42px;
+  animation: turn 1100ms var(--start) cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+.minuteHand {
+  --turn: 360deg;
+}
+
+.hourHand {
+  --turn: 30deg;
+}
+
+.place {
+  animation: rise 320ms var(--start) var(--rise) both;
+}
+
+.place[data-second] {
+  animation-delay: calc(var(--start) + 140ms);
+}
+
+.place[data-third] {
+  animation-delay: calc(var(--start) + 280ms);
+}
+
+.plus {
+  transform-origin: 48px 78px;
+  animation: pop 420ms calc(var(--start) + 620ms) both;
+}
+
+.book {
+  transform-origin: 48px 88px;
+  animation: rock 900ms var(--start) both;
+}
+
+.backTag,
+.frontTag {
+  transform-origin: 48px 35px;
+  animation: rock 900ms var(--start) both;
+}
+
+/* It rests beside the front tag. The swing adds to this angle. */
+.backTag {
+  rotate: 20deg;
+  animation-delay: calc(var(--start) + 90ms);
+}
+
+@keyframes merge {
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-24px, 24px);
+  }
+}
+
+@keyframes cut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes apart {
+  from {
+    transform: translate(var(--x), var(--y));
+  }
+
+  60% {
+    transform: translate(calc(var(--x) * -0.4), calc(var(--y) * -0.4));
+  }
+}
+
+@keyframes open {
+  35% {
+    transform: scaleY(0.8);
+  }
+
+  70% {
+    transform: scaleY(1.04);
+  }
+}
+
+@keyframes blink {
+  30%,
+  45% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tear {
+  from {
+    animation-timing-function: var(--fall);
+  }
+
+  32% {
+    opacity: 1;
+    transform: rotate(-9deg) translateY(2px);
+  }
+
+  to {
+    opacity: 0;
+    transform: rotate(-48deg) translate(-26px, 46px);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(calc(var(--turn) * -1));
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  70% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes rock {
+  25% {
+    transform: rotate(-7deg);
+  }
+
+  55% {
+    transform: rotate(5deg);
+  }
+
+  80% {
+    transform: rotate(-2deg);
+  }
+}

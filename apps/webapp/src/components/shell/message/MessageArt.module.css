@@ -1,0 +1,92 @@
+/* A purple glass tile with a slight raise. The login page has the same glass on its purple panel. */
+.tile {
+  --start: 400ms;
+  --ink: rgb(137 49 178);
+  --rise: cubic-bezier(0.1, 0.5, 0.5, 1);
+  --fall: cubic-bezier(0.5, 0, 0.9, 0.5);
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 34%), rgb(255 255 255 / 4%)),
+    linear-gradient(
+      160deg,
+      var(--mantine-color-branding-primary-6),
+      var(--mantine-color-branding-primary-7)
+    );
+  border-radius: 30%;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 22%),
+    inset 0 1.5px 0 rgb(255 255 255 / 40%),
+    var(--mantine-shadow-sm);
+}
+
+.drawing {
+  width: 66%;
+  height: 66%;
+  overflow: visible;
+}
+
+.lightStart {
+  stop-color: white;
+}
+
+.lightEnd {
+  stop-color: rgb(250 237 255);
+}
+
+.tintStart {
+  stop-color: rgb(237 217 247);
+}
+
+.tintEnd {
+  stop-color: rgb(216 177 234);
+}
+
+.inkStart {
+  stop-color: rgb(163 75 203);
+}
+
+.inkEnd {
+  stop-color: rgb(122 42 160);
+}
+
+.dots,
+.inkDots {
+  fill: none;
+  stroke: white;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 6.4;
+}
+
+.inkDots {
+  stroke: rgb(163 75 203);
+  stroke-width: 3;
+  stroke-dasharray: 0.1 5.6;
+}
+
+.gap {
+  animation: appear 300ms calc(var(--start) + 120ms) both;
+}
+
+.lateGap {
+  animation: appear 290ms calc(var(--start) + 760ms) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The last picture shows at once. */
+@media (prefers-reduced-motion: reduce) {
+  .drawing * {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}

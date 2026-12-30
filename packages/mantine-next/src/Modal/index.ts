@@ -1,5 +1,6 @@
 export { ModalFooter, type ModalFooterProps } from "#Modal/ModalFooter.js";
 export {
+  MODAL_PANEL_MAX_HEIGHT,
   MODAL_SCROLL_MAX_HEIGHT,
   ModalScrollLayout,
   type ModalScrollLayoutProps,

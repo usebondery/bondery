@@ -5,11 +5,9 @@
   "DragImageHere": "Vilk nuotrauką čia arba spustelėk, kad pasirinktum",
   "InvalidFile": "Netinkamas failas",
   "PhotoUpdateError": "Nepavyko atnaujinti kontakto nuotraukos",
-  "PhotoUpdateSuccess": "Kontakto nuotrauka sėkmingai atnaujinta",
   "PleaseWait": "Palauk",
   "TitleModal": "Įkelti kontakto nuotrauką",
-  "UpdateError": "Klaida",
+  "UpdateError": "Nepavyko atnaujinti nuotraukos",
   "UpdateProfilePhoto": "Atnaujinti kontakto nuotrauką",
-  "UpdateSuccess": "Pavyko",
-  "UploadingPhoto": "Įkeliama..."
+  "UploadingPhoto": "Įkeliama…"
 }

@@ -11,7 +11,7 @@
   "notProvided": "(Nepus)",
   "npsReasonHeading": "De ce au ales acest scor?",
   "npsScoreLabel": "Scor NPS:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Feedback nou de la {{userEmail}} - scor NPS: {{npsScore}}",
   "replyCta": "Răspunde lui {{userEmail}}",
   "subject": "Feedback nou despre Bondery",

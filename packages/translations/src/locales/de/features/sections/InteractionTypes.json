@@ -5,10 +5,10 @@
   "Custom": "Benutzerdefiniert",
   "Email": "E-Mail",
   "Meal": "Mahlzeit",
-  "Meeting": "Meeting",
+  "Meeting": "Besprechung",
   "NetworkingEvent": "Networking-Event",
   "Note": "Notiz",
   "Other": "Sonstiges",
-  "PartySocial": "Party/Social",
+  "PartySocial": "Party/Soziales",
   "TextMessaging": "SMS/Nachricht"
 }

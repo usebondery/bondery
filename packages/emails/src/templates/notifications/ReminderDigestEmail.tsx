@@ -62,7 +62,7 @@ export default function ReminderDigestEmail({
   dir,
   formattedHeadingDate = "January 1",
   lang,
-  manageNotificationsUrl = `${DEFAULT_APP_URL}${WEBAPP_ROUTES.SETTINGS}`,
+  manageNotificationsUrl = `${DEFAULT_APP_URL}${WEBAPP_ROUTES.SETTINGS_PREFERENCES}`,
   reminders = previewReminderDigestItems,
   targetDate: _targetDate = "2026-01-01",
   title,

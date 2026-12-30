@@ -5,11 +5,9 @@
   "DragImageHere": "Lohista pilt siia või klõpsa valimiseks",
   "InvalidFile": "Kehtetu fail",
   "PhotoUpdateError": "Kontakti fotot ei õnnestunud uuendada",
-  "PhotoUpdateSuccess": "Kontakti foto uuendati edukalt",
   "PleaseWait": "Oota",
   "TitleModal": "Laadi kontakti foto üles",
-  "UpdateError": "Viga",
+  "UpdateError": "Fotot ei õnnestunud uuendada",
   "UpdateProfilePhoto": "Uuenda kontakti foto",
-  "UpdateSuccess": "Õnnestus",
-  "UploadingPhoto": "Laadin üles..."
+  "UploadingPhoto": "Laadin üles…"
 }

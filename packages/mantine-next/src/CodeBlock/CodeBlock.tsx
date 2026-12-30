@@ -29,6 +29,8 @@ interface CodeBlockBaseProps {
    */
   className?: string;
   copiedLabel?: string;
+  /** Label of the copy button after a failed copy. Required, so it is never untranslated. */
+  copyFailedLabel: string;
   copyLabel?: string;
 }
 
@@ -105,6 +107,7 @@ function CodeBlockShell({
   language,
   copyLabel,
   copiedLabel,
+  copyFailedLabel,
   className,
 }: {
   headerLeft: ReactNode;
@@ -113,6 +116,7 @@ function CodeBlockShell({
   language: string;
   copyLabel: string;
   copiedLabel: string;
+  copyFailedLabel: string;
   className?: string;
 }) {
   return (
@@ -138,7 +142,12 @@ function CodeBlockShell({
         wrap="nowrap"
       >
         {headerLeft}
-        <CopyButton copiedLabel={copiedLabel} copyLabel={copyLabel} value={code} />
+        <CopyButton
+          copiedLabel={copiedLabel}
+          copyFailedLabel={copyFailedLabel}
+          copyLabel={copyLabel}
+          value={code}
+        />
       </Group>
       {content ?? (
         <CodeHighlight
@@ -161,6 +170,7 @@ function PlatformCodeBlock({
   platforms,
   copyLabel,
   copiedLabel,
+  copyFailedLabel,
   className,
 }: CodeBlockPlatformsProps & { copyLabel: string; copiedLabel: string }) {
   const os = useOs();
@@ -180,6 +190,7 @@ function PlatformCodeBlock({
       className={className}
       code={active.code}
       copiedLabel={copiedLabel}
+      copyFailedLabel={copyFailedLabel}
       copyLabel={copyLabel}
       headerLeft={
         <SegmentedControl
@@ -210,6 +221,7 @@ function MultiCodeBlock({
   preferenceKey,
   copyLabel,
   copiedLabel,
+  copyFailedLabel,
   className,
 }: CodeBlockMultiProps & { copyLabel: string; copiedLabel: string }) {
   // The tab this reader clicked in this block. It outranks every other source.
@@ -233,6 +245,7 @@ function MultiCodeBlock({
       className={className}
       code={activeSnippet.code}
       copiedLabel={copiedLabel}
+      copyFailedLabel={copyFailedLabel}
       copyLabel={copyLabel}
       headerLeft={
         <SegmentedControl
@@ -308,6 +321,7 @@ export function CodeBlock(props: CodeBlockProps): ReactElement {
       <PlatformCodeBlock
         className={props.className}
         copiedLabel={copiedLabel}
+        copyFailedLabel={props.copyFailedLabel}
         copyLabel={copyLabel}
         platforms={props.platforms}
       />
@@ -319,6 +333,7 @@ export function CodeBlock(props: CodeBlockProps): ReactElement {
       <MultiCodeBlock
         className={props.className}
         copiedLabel={copiedLabel}
+        copyFailedLabel={props.copyFailedLabel}
         copyLabel={copyLabel}
         defaultSnippetId={props.defaultSnippetId}
         preferenceKey={props.preferenceKey}
@@ -335,6 +350,7 @@ export function CodeBlock(props: CodeBlockProps): ReactElement {
       code={props.code}
       content={props.content}
       copiedLabel={copiedLabel}
+      copyFailedLabel={props.copyFailedLabel}
       copyLabel={copyLabel}
       headerLeft={
         <Group gap={6} wrap="nowrap">

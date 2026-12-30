@@ -32,6 +32,8 @@ export type ContactsTablePrefix = never;
 
 export type EmailChromePrefix = never;
 
+export type EmptyPagePrefix = never;
+
 export type EnrichFromLinkedInPrefix = never;
 
 export type EnrichRecommendationCardPrefix = never;
@@ -72,7 +74,7 @@ export type LanguagesPrefix = never;
 
 export type LinkedInDataPrefix = never;
 
-export type LoginPagePrefix = "Benefits" | "Providers";
+export type LoginPagePrefix = "Benefits" | "ConfirmActions" | "Providers";
 
 export type MagicLinkEmailPrefix = never;
 
@@ -81,6 +83,8 @@ export type MapCommonPrefix = never;
 export type MapPagePrefix = "VisibleColumns";
 
 export type MergeWithModalPrefix = "Fields" | "Steps";
+
+export type MissingPagePrefix = never;
 
 export type MobileAuthPrefix = never;
 
@@ -128,7 +132,7 @@ export type PersonTabsPrefix = never;
 
 export type ReminderDigestEmailPrefix = "dateTypes";
 
-export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "Apps" | "CardDav" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.ThunderbirdImport" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.outlook" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "DataManagement.VCardImport.Sources.seznam" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
+export type SettingsPagePrefix = "AiAssistants" | "ApiKeys" | "CardDav" | "Connections" | "DataManagement" | "DataManagement.BonderyImport" | "DataManagement.Connections" | "DataManagement.Destinations" | "DataManagement.Export" | "DataManagement.InstagramImport" | "DataManagement.LinkedInImport" | "DataManagement.ProductAnalytics" | "DataManagement.Sources" | "DataManagement.ThunderbirdImport" | "DataManagement.VCardImport" | "DataManagement.VCardImport.Sources" | "DataManagement.VCardImport.Sources.apple" | "DataManagement.VCardImport.Sources.google" | "DataManagement.VCardImport.Sources.nextcloud" | "DataManagement.VCardImport.Sources.other" | "DataManagement.VCardImport.Sources.outlook" | "DataManagement.VCardImport.Sources.proton" | "DataManagement.VCardImport.Sources.samsung" | "DataManagement.VCardImport.Sources.seznam" | "Integration" | "Integration.ChromeExtensionModal" | "Integration.PwaInstallModal" | "Navigation" | "Preferences" | "Profile" | "Profile.Passkeys" | "Subscription" | "Support";
 
 export type ShareContactEmailBodyPrefix = "labels";
 
@@ -179,6 +183,7 @@ export interface NamespacePrefixes {
   "ContactPreferenceSection": ContactPreferenceSectionPrefix;
   "ContactsTable": ContactsTablePrefix;
   "EmailChrome": EmailChromePrefix;
+  "EmptyPage": EmptyPagePrefix;
   "EnrichFromLinkedIn": EnrichFromLinkedInPrefix;
   "EnrichRecommendationCard": EnrichRecommendationCardPrefix;
   "ExtensionPopup": ExtensionPopupPrefix;
@@ -204,6 +209,7 @@ export interface NamespacePrefixes {
   "MapCommon": MapCommonPrefix;
   "MapPage": MapPagePrefix;
   "MergeWithModal": MergeWithModalPrefix;
+  "MissingPage": MissingPagePrefix;
   "MobileAuth": MobileAuthPrefix;
   "MobileColorPicker": MobileColorPickerPrefix;
   "MobileContactDetail": MobileContactDetailPrefix;

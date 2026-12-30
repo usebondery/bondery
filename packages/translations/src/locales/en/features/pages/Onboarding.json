@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Couldn't finish setup",
   "Import": {
     "ChoosePlatform": "Which platform did you request?",
     "Description": "Bring your existing network into Bondery from LinkedIn, Instagram, or add them manually.",

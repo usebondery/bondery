@@ -1,6 +1,7 @@
 {
   "AddressSearchPlaceholder": "Išči po imenu ali naslovu …",
   "Back": "Nazaj",
+  "CouldNotFindLocation": "Vaše lokacije ni bilo mogoče najti",
   "Empty": "Še ni stikov s koordinatami. Dodaj naslov ali lokacijo.",
   "MyLocation": "Moja lokacija",
   "MyLocationDenied": "Dostop do lokacije je blokiran. Dovoli lokacijo za to spletno mesto v nastavitvah brskalnika in poskusi znova.",

@@ -1,0 +1,222 @@
+/* The photo of the contact card and the third dot of the chat drop out of their place. */
+.photo,
+.fallenDot {
+  stroke: white;
+  stroke-width: 3;
+  animation: drop 940ms var(--start) both;
+}
+
+.photo {
+  --x: 36px;
+  --y: 26px;
+  --turn: 24deg;
+
+  transform-origin: 33px 45px;
+}
+
+.photo g {
+  stroke: none;
+}
+
+.fallenDot {
+  --x: 10px;
+  --y: 41px;
+  --turn: 0deg;
+}
+
+.typing {
+  animation: hop 300ms calc(var(--start) + 900ms) both;
+}
+
+.typing[data-second] {
+  animation-delay: calc(var(--start) + 1000ms);
+}
+
+.leaving {
+  transform-origin: 48px 45px;
+  animation: leave 620ms var(--start) both;
+}
+
+.link {
+  --side: 1;
+
+  stroke: white;
+  stroke-width: 11;
+  animation: snap 640ms var(--start) both;
+}
+
+.link[data-second] {
+  --side: -1;
+
+  stroke: rgb(224 194 238);
+}
+
+.spark {
+  stroke: white;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transform-origin: 48px 34px;
+  animation: spark 230ms calc(var(--start) + 330ms) var(--rise) both;
+}
+
+.largeGear {
+  transform-origin: 38px 40px;
+  animation: jam 960ms var(--start) both;
+}
+
+.smallGear {
+  transform-origin: 73px 66px;
+  animation: unwind 1300ms var(--start) both;
+}
+
+.slip {
+  animation: slip 620ms calc(var(--start) + 700ms) both;
+}
+
+.retry {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 70px 68px;
+  animation: retry 1450ms var(--start) both;
+}
+
+@keyframes drop {
+  from {
+    transform: none;
+    animation-timing-function: var(--rise);
+  }
+
+  19% {
+    transform: translate(calc(var(--x) * 0.2), -9px) rotate(calc(var(--turn) * 0.2));
+    animation-timing-function: var(--fall);
+  }
+
+  60% {
+    transform: translate(calc(var(--x) * 0.65), var(--y)) rotate(calc(var(--turn) * 0.65));
+    animation-timing-function: var(--rise);
+  }
+
+  79% {
+    transform: translate(calc(var(--x) * 0.85), calc(var(--y) - 9px))
+      rotate(calc(var(--turn) * 0.85));
+    animation-timing-function: var(--fall);
+  }
+
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes leave {
+  26% {
+    opacity: 1;
+    transform: translateY(3px);
+    animation-timing-function: var(--fall);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.86);
+  }
+}
+
+@keyframes snap {
+  from {
+    transform: translateX(calc(var(--side) * 11px));
+    animation-timing-function: var(--rise);
+  }
+
+  34% {
+    transform: translateX(calc(var(--side) * 14px));
+    animation-timing-function: var(--fall);
+  }
+
+  66% {
+    transform: translateX(calc(var(--side) * -5px));
+  }
+
+  to {
+    transform: translateX(calc(var(--side) * -1px));
+  }
+}
+
+@keyframes spark {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes jam {
+  from {
+    transform: none;
+    animation-timing-function: var(--fall);
+  }
+
+  73% {
+    transform: rotate(135deg);
+  }
+
+  85% {
+    transform: rotate(127deg);
+  }
+
+  to {
+    transform: rotate(135deg);
+  }
+}
+
+@keyframes unwind {
+  from {
+    transform: none;
+    animation-timing-function: var(--fall);
+  }
+
+  54% {
+    transform: rotate(-180deg);
+  }
+
+  to {
+    transform: rotate(-156deg);
+  }
+}
+
+@keyframes slip {
+  from {
+    transform: none;
+    animation-timing-function: var(--fall);
+  }
+
+  56% {
+    transform: translate(9px, 17px);
+    animation-timing-function: var(--rise);
+  }
+
+  77% {
+    transform: translate(10px, 13px);
+    animation-timing-function: var(--fall);
+  }
+
+  to {
+    transform: translate(11px, 17px);
+  }
+}
+
+@keyframes retry {
+  45%,
+  55% {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(720deg);
+  }
+}

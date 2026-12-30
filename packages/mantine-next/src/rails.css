@@ -45,15 +45,30 @@
   background-color: var(--mantine-primary-color-light);
 }
 
-/* Active segment on the track, rounded like the TOC indicator. */
-.appTabsTab.appTabsTab[data-active]::after {
+/* Segment on the track, rounded like the TOC indicator: black or white under a hovered tab,
+   and the primary color under the active one. Every tab has it, so it can fade in and out with
+   the hover surface. */
+.appTabsTab.appTabsTab::after {
   position: absolute;
   inset-block-end: 0;
   inset-inline: 0;
   block-size: var(--rail-size);
   content: "";
-  background: var(--mantine-primary-color-filled);
+  background-color: var(--mantine-color-bright);
   border-radius: var(--rail-radius);
+  opacity: 0;
+  transition:
+    background-color 120ms ease,
+    opacity 120ms ease;
+}
+
+.appTabsTab.appTabsTab:hover::after,
+.appTabsTab.appTabsTab[data-active]::after {
+  opacity: 1;
+}
+
+.appTabsTab.appTabsTab[data-active]::after {
+  background-color: var(--mantine-primary-color-filled);
 }
 
 /* Divider: same rounded-rail drawing at Mantine's default 1px thickness (the

@@ -35,6 +35,7 @@ export function toGroupDto(row: {
   id: string;
   userId: string;
   label: string;
+  description: string | null;
   emoji: string | null;
   color: string | null;
   createdAt: Date;
@@ -43,6 +44,7 @@ export function toGroupDto(row: {
   return {
     color: row.color,
     createdAt: row.createdAt.toISOString(),
+    description: row.description,
     emoji: row.emoji,
     id: row.id,
     label: row.label,

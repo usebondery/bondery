@@ -7,12 +7,12 @@
     "nameday": "Іменини",
     "other": "Важлива дата"
   },
-  "description": "На {{headingDate}}. Відкрийте картку особи, щоб переглянути подробиці або надіслати повідомлення.",
-  "headingMany": "Майбутні нагадування: {{count}}",
-  "headingOne": "1 майбутнє нагадування",
+  "description": "Для {{headingDate}}. Відкрийте профіль користувача, щоб переглянути детальну інформацію або надіслати повідомлення.",
+  "headingMany": "Незабаром з'являться нагадування {{count}}",
+  "headingOne": "Залишається 1 нагадування",
   "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
   "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
   "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
-  "subject": "Нагадування Bondery на {{targetDate}}",
-  "whyReceiving": "Ви отримали цей лист, оскільки ввімкнули нагадування на ці дати."
+  "subject": "Нагадування Bondery для {{targetDate}}",
+  "whyReceiving": "Ви отримуєте це повідомлення, оскільки увімкнули нагадування про ці дати."
 }

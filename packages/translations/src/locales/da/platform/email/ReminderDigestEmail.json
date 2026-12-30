@@ -1,18 +1,18 @@
 {
   "cta": "Åbn påmindelser",
   "dateTypes": {
-    "anniversary": "Årsdag",
+    "anniversary": "Jubilæum",
     "birthday": "Fødselsdag",
-    "graduation": "Dimission",
+    "graduation": "Eksamen",
     "nameday": "Navnedag",
     "other": "Vigtig dato"
   },
-  "description": "For {{headingDate}}. Åbn en person for at se detaljer eller sende en besked.",
-  "headingMany": "{{count}} påmindelser på vej",
-  "headingOne": "1 påmindelse på vej",
+  "description": "Til {{headingDate}}. Åbn en person for at se detaljer eller sende en besked.",
+  "headingMany": "{{count}}-påmindelser kommer snart",
+  "headingOne": "1 påmindelse kommer snart",
   "preview": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}}",
   "previewMore": "{{firstPersonName}} · {{firstTypeLabel}} · {{firstRemainingLabel}} · +{{remainingCount}}",
   "reminderLine": "{{emoji}} {{typeLabel}}: {{remainingLabel}}, {{dateLabel}}.",
-  "subject": "Bondery-påmindelser for {{targetDate}}",
-  "whyReceiving": "Du modtager denne e-mail, fordi du har slået påmindelser til for disse datoer."
+  "subject": "Bondery-påmindelser til {{targetDate}}",
+  "whyReceiving": "Du modtager denne besked, fordi du har aktiveret påmindelser for disse datoer."
 }

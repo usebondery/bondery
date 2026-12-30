@@ -1,6 +1,7 @@
 {
-  "AddressSearchPlaceholder": "Buscar por nombre o dirección...",
+  "AddressSearchPlaceholder": "Buscar por nombre o dirección…",
   "Back": "Atrás",
+  "CouldNotFindLocation": "No hemos podido encontrar tu ubicación",
   "Empty": "Aún no hay contactos con coordenadas. Añade una dirección o ubicación para empezar.",
   "MyLocation": "Mi ubicación",
   "MyLocationDenied": "El acceso a la ubicación está bloqueado. Permite la ubicación para este sitio en los ajustes del navegador e inténtalo de nuevo.",
@@ -19,7 +20,7 @@
   "PinColumnType": "Tipo",
   "RefreshingPins": "Actualizando marcadores del mapa",
   "SearchLabel": "Buscar un lugar",
-  "SearchPlaceholder": "Buscar un lugar...",
+  "SearchPlaceholder": "Buscar un lugar…",
   "Subtitle": "Mira dónde están tus contactos en el mapa.",
   "Title": "Mapa",
   "ViewAddresses": "Direcciones",

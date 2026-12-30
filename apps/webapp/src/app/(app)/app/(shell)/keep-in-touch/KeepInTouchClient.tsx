@@ -6,35 +6,24 @@ import {
   localCalendarDayEnd,
 } from "@bondery/helpers/date";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import {
-  ActionIconButton,
-  ButtonLink,
-  errorNotificationTemplate,
-  PersonChip,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
-import { Group, Menu, Paper, SegmentedControl, Stack, Text, Title, Tooltip } from "@mantine/core";
+import { SegmentedControl, Stack } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconCalendarPlus, IconCheck, IconClock, IconHeartHandshake } from "@tabler/icons-react";
+import { IconHeartHandshake, IconUser } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { openNewActivityModal } from "@/app/(app)/app/(shell)/interactions/components/openNewActivityModal";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
-import { useDateFormatter as useFormatter } from "@/lib/i18n/useDateFormatter";
-import { setOptimisticDocumentTitle } from "@/lib/metadata/navigationTitleStore";
-import { optimisticPersonDocumentTitle } from "@/lib/metadata/optimisticTitles";
+import { useCommonTranslations, useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
 import { routeWithQuery } from "@/lib/navigation/route/query";
 import { usePatchContactMutation } from "@/lib/query/hooks/useContactMutations";
 import { useKeepInTouchQuery } from "@/lib/query/hooks/useKeepInTouch";
-import { KeepInTouchSelect } from "./components/KeepInTouchSelect";
-import {
-  computeDaysUntilDue,
-  computeNextDueDate,
-  keepInTouchDueWithoutInteraction,
-} from "./utils/keepInTouchConfig";
+import { KeepInTouchCard } from "./components/KeepInTouchCard";
+import cardClasses from "./components/KeepInTouchCard.module.css";
+import { computeDaysUntilDue, computeNextDueDate } from "./utils/keepInTouchConfig";
 
 interface KeepInTouchClientProps {
   endDate: string;
@@ -70,12 +59,11 @@ function endDateToWindowValue(endDate: string): "7" | "30" | "90" {
 
 export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
   const t = useKeepInTouchTranslations();
-  const formatter = useFormatter();
+  const tCommon = useCommonTranslations();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const patchContact = usePatchContactMutation();
-  const formatDate = (date: Date) => formatter.formatDate(date, "short");
 
   const activeWindow = endDateToWindowValue(endDate);
 
@@ -137,18 +125,11 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
         id: contactId,
         patch: { lastInteraction: new Date().toISOString() },
       });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("MarkCompleteSuccess"),
-          title: t("MarkComplete"),
-        }),
-      );
     } catch {
       notifications.show(
         errorNotificationTemplate({
           description: t("MarkCompleteFailed"),
-          title: t("MarkComplete"),
+          title: t("CouldNotMarkComplete"),
         }),
       );
     } finally {
@@ -165,18 +146,11 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
 
     try {
       await patchContact.mutateAsync({ id: contactId, patch: { keepFrequencyDays } });
-
-      notifications.show(
-        successNotificationTemplate({
-          description: "",
-          title: t("FrequencyUpdated"),
-        }),
-      );
     } catch {
       notifications.show(
         errorNotificationTemplate({
-          description: "",
-          title: t("FrequencyUpdateFailed"),
+          description: tCommon("feedback.tryAgain"),
+          title: t("CouldNotUpdateFrequency"),
         }),
       );
     } finally {
@@ -200,175 +174,66 @@ export function KeepInTouchClient({ endDate }: KeepInTouchClientProps) {
   // Empty state
   if (contacts.length === 0) {
     return (
-      <Stack gap="xl" px={{ base: 0, sm: "md" }} py="md">
+      <Stack
+        flex="1 0 auto"
+        gap="xl"
+        pb={{ base: "5.5rem", sm: "md" }}
+        pt={{ base: 0, sm: "md" }}
+        px={{ base: 0, sm: "md" }}
+      >
         <PageHeader
+          controls={windowPicker}
           helpDoc="concepts.reminders"
           helpLabel={t("Description")}
           icon={IconHeartHandshake}
-          secondaryAction={windowPicker}
           title={t("Title")}
         />
-        <Stack align="center" gap="md" py="xl">
-          <IconClock color="var(--mantine-color-dimmed)" size={48} stroke={1.2} />
-          <Title order={4}>{t("EmptyTitle")}</Title>
-          <Text c="dimmed" maw={400} ta="center">
-            {t("EmptyDescription")}
-          </Text>
-          <ButtonLink href={routeAssert(WEBAPP_ROUTES.PEOPLE)} variant="light">
-            {t("GoToPeople")}
-          </ButtonLink>
-        </Stack>
+        <EmptyState
+          action={{
+            href: routeAssert(WEBAPP_ROUTES.PEOPLE),
+            icon: IconUser,
+            label: t("GoToPeople"),
+          }}
+          art="keepInTouch"
+          text={t("EmptyDescription")}
+          title={t("EmptyTitle")}
+        />
       </Stack>
     );
   }
 
   return (
-    <Stack gap="xl" px={{ base: 0, sm: "md" }} py="md">
+    <Stack
+      gap="xl"
+      pb={{ base: "5.5rem", sm: "md" }}
+      pt={{ base: 0, sm: "md" }}
+      px={{ base: 0, sm: "md" }}
+    >
       <PageHeader
+        controls={windowPicker}
         helpDoc="concepts.reminders"
         helpLabel={t("Description")}
         icon={IconHeartHandshake}
-        secondaryAction={windowPicker}
         title={t("Title")}
       />
 
-      <Stack gap="xs">
-        {contacts.map((contact) => {
-          const isLoading = loadingIds.has(contact.id);
-          const personName = [contact.firstName, contact.lastName].filter(Boolean).join(" ");
-          const isOverdue = contact.daysUntilDue < 0 && Number.isFinite(contact.daysUntilDue);
-          const dueWithoutInteraction = keepInTouchDueWithoutInteraction(
-            contact.lastInteraction,
-            contact.keepFrequencyDays,
-          );
-          const nextDueDate = computeNextDueDate(
-            contact.lastInteraction,
-            contact.keepFrequencyDays,
-          );
-          const resolveDateTooltip = () => {
-            if (!nextDueDate) {
-              return;
+      <div className={cardClasses["list"]}>
+        {contacts.map((contact) => (
+          <KeepInTouchCard
+            contact={contact}
+            key={contact.id}
+            loading={loadingIds.has(contact.id)}
+            onFrequencyChange={(value) => handleSaveKeepFrequency(contact.id, value)}
+            onLogInteraction={() =>
+              openNewActivityModal({
+                contacts: keepInTouchData?.contacts ?? [],
+                initialParticipantIds: [contact.id],
+              })
             }
-            if (isOverdue) {
-              return t("OverdueBy", { days: Math.abs(contact.daysUntilDue) });
-            }
-            if (contact.daysUntilDue === 0) {
-              return t("DueToday");
-            }
-            return t("DueIn", { days: contact.daysUntilDue });
-          };
-          const dateTooltip = resolveDateTooltip();
-          const resolveDueLabel = () => {
-            if (dueWithoutInteraction) {
-              return t("DueToday");
-            }
-            if (nextDueDate) {
-              return t("DueDateLabel", { date: formatDate(nextDueDate) });
-            }
-            return "—";
-          };
-          const relativeLastMet = (() => {
-            if (!contact.lastInteraction) {
-              return null;
-            }
-            const d = contact.lastInteraction.includes("T")
-              ? new Date(contact.lastInteraction)
-              : new Date(`${contact.lastInteraction}T12:00:00`);
-            if (!Number.isFinite(d.getTime())) {
-              return null;
-            }
-            const today = new Date();
-            const isToday =
-              d.getFullYear() === today.getFullYear() &&
-              d.getMonth() === today.getMonth() &&
-              d.getDate() === today.getDate();
-            return isToday ? "today" : formatter.relativeTime(d, today);
-          })();
-
-          const resolveValue = () => {
-            if (relativeLastMet === "today") {
-              return t("LastMetToday");
-            }
-            if (relativeLastMet) {
-              return t("LastMetRelative", { time: relativeLastMet });
-            }
-            return t("LastMetNever");
-          };
-          return (
-            <Paper key={contact.id} p="sm" radius="md" withBorder>
-              <Group align="center" justify="space-between" wrap="nowrap">
-                <Group align="center" gap="sm" wrap="nowrap">
-                  <Tooltip disabled={!dateTooltip} label={dateTooltip}>
-                    <Text
-                      c={isOverdue ? "red" : "dimmed"}
-                      className="min-w-24"
-                      size="sm"
-                      style={{ flexShrink: 0 }}
-                      ta="right"
-                    >
-                      {resolveDueLabel()}
-                    </Text>
-                  </Tooltip>
-                  <PersonChip
-                    href={`${WEBAPP_ROUTES.PERSON}/${contact.id}`}
-                    isClickable
-                    onNavigate={() =>
-                      setOptimisticDocumentTitle(optimisticPersonDocumentTitle(contact))
-                    }
-                    person={contact}
-                    showHoverCard
-                    size="md"
-                  />
-                  <Text c="dimmed" size="xs" style={{ flexShrink: 0 }}>
-                    {resolveValue()}
-                  </Text>
-                </Group>
-
-                <Group align="center" gap="xs" wrap="nowrap">
-                  <KeepInTouchSelect
-                    ariaLabel={t("SelectFrequencyAriaLabel", { name: personName })}
-                    compact
-                    disabled={isLoading}
-                    onChange={(val) => handleSaveKeepFrequency(contact.id, val)}
-                    value={contact.keepFrequencyDays?.toString() ?? "none"}
-                  />
-
-                  <Menu position="bottom-end" trigger="click-hover" withArrow>
-                    <Menu.Target>
-                      <ActionIconButton
-                        aria-label={t("MarkAsDoneFor", { name: personName })}
-                        color="green"
-                        icon={<IconCheck />}
-                        loading={isLoading}
-                        variant="light"
-                      />
-                    </Menu.Target>
-                    <Menu.Dropdown>
-                      <Menu.Item
-                        leftSection={<IconCheck size={14} />}
-                        onClick={() => handleMarkComplete(contact.id)}
-                      >
-                        {t("MarkAsDone")}
-                      </Menu.Item>
-                      <Menu.Item
-                        leftSection={<IconCalendarPlus size={14} />}
-                        onClick={() =>
-                          openNewActivityModal({
-                            contacts: keepInTouchData?.contacts ?? [],
-                            initialParticipantIds: [contact.id],
-                          })
-                        }
-                      >
-                        {t("LogInteraction")}
-                      </Menu.Item>
-                    </Menu.Dropdown>
-                  </Menu>
-                </Group>
-              </Group>
-            </Paper>
-          );
-        })}
-      </Stack>
+            onMarkDone={() => handleMarkComplete(contact.id)}
+          />
+        ))}
+      </div>
     </Stack>
   );
 }

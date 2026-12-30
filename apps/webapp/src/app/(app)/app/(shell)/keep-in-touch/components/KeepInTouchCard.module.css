@@ -1,0 +1,104 @@
+/*
+  Desktop: one row per person. The list owns the columns and each card is a
+  subgrid, so the due labels, people and controls line up from card to card.
+    {due} {person} {last met}            [frequency] [✓]
+
+  Narrow desktop window: two rows, with the controls centered beside them.
+    {person}                             [frequency] [✓]
+    {due} {last met}
+
+  Phone: three rows per person.
+    {person}                {due}
+    {last met}
+    [frequency]          [✓ Done]
+*/
+.list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content) minmax(max-content, 1fr) max-content max-content;
+  gap: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+}
+
+.card {
+  display: grid;
+  grid-template-areas: "due person met actions actions";
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+.person {
+  display: flex;
+  grid-area: person;
+  min-inline-size: 0;
+}
+
+.due {
+  grid-area: due;
+  white-space: nowrap;
+}
+
+.met {
+  grid-area: met;
+}
+
+.actions {
+  display: grid;
+  grid-area: actions;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.frequency {
+  inline-size: 9.375rem;
+}
+
+/* The sidebar leaves too little room for one row, so the text goes below the name. */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .list {
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+  }
+
+  .card {
+    grid-template-areas:
+      "person person actions actions"
+      "due met actions actions";
+    row-gap: 0.375rem;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    grid-template-areas:
+      "person due"
+      "met met"
+      "actions actions";
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  }
+
+  .due {
+    font-weight: 600;
+  }
+
+  /* The two controls share the last row at equal width. */
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mantine-spacing-sm);
+    margin-block-start: 0.25rem;
+  }
+
+  .frequency {
+    inline-size: auto;
+  }
+
+  /* 44px touch target. */
+  .frequency button {
+    min-block-size: 2.75rem;
+    font-size: var(--mantine-font-size-md);
+    text-align: center;
+  }
+}

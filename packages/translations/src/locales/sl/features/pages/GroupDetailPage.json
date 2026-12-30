@@ -1,33 +1,33 @@
 {
-  "AddPeopleToGroup": "Pridat ludí do skupiny",
+  "AddPeopleToGroup": "Dodati osebe v skupino",
   "ColorLabel": "Barva",
   "ContactCount": "Stiki",
-  "DetailPageTitle": "Detail skupiny",
   "Empty": "V tej skupini še ni povezanih stikov.",
-  "HeaderDescription": "V tomto pohlade možete upravljaj členov a akcie vybranej skupiny.",
+  "HeaderDescription": "Pregled članov izbrane skupine.",
   "NoContactsFound": "V tej skupini še ni povezanih stikov.",
-  "NoContactsMatchSearch": "Žiadny takový stik nenájdený.",
+  "NoContactsMatchSearch": "Takega stika ni mogoče najti.",
   "RemoveContact": {
-    "ErrorDescription": "Stik ni bilo mogoče odstraniti zo skupiny. Poskusi to znova.",
-    "LoadingDescription": "Posodabljanje členov skupiny...",
+    "CouldNotRemove": "Te osebe ni bilo mogoče odstraniti",
+    "ErrorDescription": "Stika ni bilo mogoče odstraniti iz skupine. Poskusi znova.",
+    "LoadingDescription": "Posodabljanje članov skupine …",
     "LoadingTitle": "Odstranjevanje stiku",
-    "SuccessDescription": "Stik bol úspešne odebrán zo skupiny"
+    "SuccessDescription": "Stik je bil odstranjen iz skupine"
   },
   "RemoveContacts": {
-    "ErrorDescription": "Stiki ni bilo mogoče odstraniti zo skupiny. Poskusi to znova.",
-    "LoadingDescription": "Posodabljanje členov skupiny...",
-    "LoadingTitle": "Odstranjevanje stikov",
-    "SuccessDescription": "{count} stik(ú) bolo úspešne odebráno zo skupiny"
+    "CouldNotRemove": "Teh ljudi nisem mogel odstraniti",
+    "ErrorDescription": "Stikov ni bilo mogoče odstraniti iz skupine. Poskusi znova.",
+    "LoadingDescription": "Posodabljanje članov skupine …",
+    "LoadingTitle": "Odstranjevanje stikov"
   },
-  "RemoveFromGroup": "Odobrat zo skupiny",
-  "Subtitle": "Stiki prirazené do tejto skupiny.",
+  "RemoveFromGroup": "Odstraniti iz skupine",
+  "Subtitle": "Stiki, dodeljeni tej skupini.",
   "Table": {
     "Avatar": "Avatar",
-    "LastInteraction": "Poslední interakcije",
-    "Location": "Místo",
-    "Name": "Meno",
-    "Socials": "Sociální siete",
-    "Title": "Nadpis"
+    "LastInteraction": "Zadnja interakcija",
+    "Location": "Lokacija",
+    "Name": "Ime",
+    "Socials": "Družabna omrežja",
+    "Title": "Naslov"
   },
   "ThisContactFallback": "ta stik",
   "Title": "Skupina: {label}"

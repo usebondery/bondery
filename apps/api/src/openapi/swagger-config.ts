@@ -8,7 +8,7 @@ export const swaggerOpenApiConfig = {
       apiKeyAuth: {
         bearerFormat: "API Key",
         description:
-          "Long-lived API key created in Settings → API keys. " +
+          "Long-lived API key created in Settings → Two-way connections → API keys. " +
           "Format: `bondery_key_<keyId>_<secret>`. " +
           "Only works on integration routes (contacts, groups, tags, interactions, " +
           "imports, share, geocode). Supports `read` (GET/HEAD) or `full` access.",
@@ -34,7 +34,7 @@ export const swaggerOpenApiConfig = {
       "Bearer token (session JWT or long-lived API key).\n\n" +
       "**Session auth:** Sign in via the webapp or mobile app; send the OAuth access " +
       "token as `Authorization: Bearer …` or rely on the webapp session cookie.\n\n" +
-      "**API keys:** Create keys in Settings → API keys. Send " +
+      "**API keys:** Create keys in Settings → Two-way connections → API keys. Send " +
       "`Authorization: Bearer bondery_key_…` on allowed integration routes " +
       "(contacts, groups, tags, interactions, imports, share, geocode). " +
       "Keys support `read` (GET/HEAD) or `full` access. See the authentication guide.\n\n" +

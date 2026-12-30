@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Quand deux personnes semblent n’en faire qu’une, elles apparaissent ici.",
+  "DuplicatesTitle": "Aucun doublon à fusionner",
+  "GroupsText": "Regroupez les personnes par famille, travail ou tout autre point commun.",
+  "GroupsTitle": "Aucun groupe pour le moment",
+  "HiddenAction": "Afficher les suggestions actives",
+  "HiddenText": "Les suggestions que vous refusez arrivent ici, pour que vous puissiez les restaurer plus tard.",
+  "HiddenTitle": "Aucune suggestion masquée",
+  "InteractionsText": "Notez un appel, un café ou un message pour vous en souvenir la prochaine fois.",
+  "InteractionsTitle": "Aucune interaction pour le moment",
+  "MembersText": "Ajoutez les personnes qui ont leur place ici pour les retrouver au même endroit.",
+  "MembersTitle": "Personne dans ce groupe pour le moment",
+  "PeopleText": "Importez les contacts que vous avez déjà ou ajoutez des personnes une par une.",
+  "PeopleTitle": "Aucune personne pour le moment",
+  "TagsTitle": "Aucune étiquette pour l'instant"
+}

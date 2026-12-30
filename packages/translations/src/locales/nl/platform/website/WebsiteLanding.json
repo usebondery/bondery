@@ -7,7 +7,7 @@
   },
   "Bento": {
     "Assistant": {
-      "Description": "Geef Claude of een andere MCP-klant je adresboek.",
+      "Description": "Geef Claude of een andere MCP-client je adresboek.",
       "Title": "Jouw netwerk, in jouw AI"
     },
     "KeepInTouch": {
@@ -116,7 +116,7 @@
     "Subtitle": "Bondery is een persoonlijk CRM-systeem dat iedereen die je ooit hebt ontmoet op één plek samenbrengt, de gegevens synchroon houdt en je eraan herinnert om contact te houden.",
     "Title": "Sterkere banden smeden"
   },
-  "LanguageSearch": "Zoektaal...",
+  "LanguageSearch": "Zoektaal…",
   "Logo": {
     "HomepageAriaLabel": "Bondery-startpagina"
   },

@@ -5,11 +5,9 @@
   "DragImageHere": "Arrastra una imagen aquí o haz clic para seleccionarla",
   "InvalidFile": "Archivo no válido",
   "PhotoUpdateError": "No se ha podido actualizar la foto del contacto",
-  "PhotoUpdateSuccess": "Foto del contacto actualizada correctamente",
   "PleaseWait": "Espera un momento",
   "TitleModal": "Subir foto del contacto",
-  "UpdateError": "Error",
+  "UpdateError": "No se ha podido actualizar la foto",
   "UpdateProfilePhoto": "Actualizar foto del contacto",
-  "UpdateSuccess": "Hecho",
-  "UploadingPhoto": "Subiendo..."
+  "UploadingPhoto": "Subiendo…"
 }

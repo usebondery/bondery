@@ -35,7 +35,7 @@ Do not send email or other PII as event properties. Person profile data in PostH
 | Browser DNT (`navigator.doNotTrack`)        | Honored in `instrumentation-client.ts` — opts out regardless of user preference |
 | Server capture                              | `captureProductEvent` checks `productAnalyticsEnabled` before sending           |
 
-The settings UI is in **Settings → Data management → Product analytics**. Copy describes **pseudonymous** usage data, not full anonymization.
+The settings UI is in **Settings → Advanced**. Copy describes **pseudonymous** usage data, not full anonymization.
 
 `DO_NOT_TRACK` env var is for third-party tooling (e.g. Prisma CLI telemetry) — **not** used to disable product analytics.
 
@@ -54,7 +54,7 @@ Plausible: `captureOnLocalhost` only in development on the website.
 
 | Claim / area                             | Status                                        |
 | ---------------------------------------- | --------------------------------------------- |
-| Analytics opt-out UI                     | **Implemented** — Settings → Data management  |
+| Analytics opt-out UI                     | **Implemented** — Settings → Advanced         |
 | Browser DNT                              | **Implemented** — `instrumentation-client.ts` |
 | Plausible cookieless marketing analytics | Implemented on website                        |
 | PostHog product analytics                | Webapp + API when keys configured             |

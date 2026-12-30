@@ -1,5 +1,6 @@
 export {
   baIdentityMatchesBff,
+  checkBetterAuthSession,
   getBetterAuthSessionIdentity,
   isBetterAuthSessionFresh,
 } from "./ba-matches-bff";
@@ -7,6 +8,7 @@ export {
   buildReconfirmCallbackUrl,
   buildReconfirmMagicLinkUrls,
   buildReconfirmSettingsUrl,
+  reconfirmSettingsRoute,
 } from "./callback-urls";
 export { type EnsureFreshIdentityResult, ensureFreshIdentity } from "./ensure-fresh-identity";
 export { isSessionCreatedAtFresh, SESSION_FRESH_AGE_SECONDS } from "./is-session-fresh";

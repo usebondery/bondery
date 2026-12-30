@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Wenn zwei Personen wie dieselbe Person aussehen, erscheinen sie hier.",
+  "DuplicatesTitle": "Keine Duplikate zum Zusammenführen",
+  "GroupsText": "Ordne Personen nach Familie, Arbeit oder allem, was sie verbindet.",
+  "GroupsTitle": "Noch keine Gruppen",
+  "HiddenAction": "Aktive Vorschläge anzeigen",
+  "HiddenText": "Abgelehnte Vorschläge landen hier, damit du sie später wiederherstellen kannst.",
+  "HiddenTitle": "Keine ausgeblendeten Vorschläge",
+  "InteractionsText": "Notiere einen Anruf, einen Kaffee oder eine Nachricht, damit du dich beim nächsten Mal daran erinnerst.",
+  "InteractionsTitle": "Noch keine Interaktionen",
+  "MembersText": "Füge die Personen hinzu, die hierher gehören, damit du sie an einem Ort findest.",
+  "MembersTitle": "Noch keine Personen in dieser Gruppe",
+  "PeopleText": "Importiere die Kontakte, die du schon hast, oder füge Personen einzeln hinzu.",
+  "PeopleTitle": "Noch keine Personen",
+  "TagsTitle": "Noch keine Tags"
+}

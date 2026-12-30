@@ -1,9 +1,9 @@
 {
-  "body": "Tento prihlasovací odkaz vyprší za 15 minút.",
-  "cta": "Zaloguj się sa do Bondery",
-  "heading": "Twój prihlasovací odkaz",
-  "ignore": "Ak o to nežádali, e-mail ignorujte.",
-  "preview": "Platí 15 minút",
-  "subject": "Twój prihlasovací odkaz do Bondery",
-  "whyReceiving": "You're receiving this because someone (hopefully you) asked to sign in to Bondery with this email."
+  "body": "Ten link logowania wygaśnie za 15 minut.",
+  "cta": "Zaloguj się do Bondery",
+  "heading": "Twój link logowania",
+  "ignore": "Jeśli nie prosisz o to, możesz zignorować ten e-mail.",
+  "preview": "Wygasa za 15 minut",
+  "subject": "Twój link logowania do Bondery",
+  "whyReceiving": "Otrzymujesz tę wiadomość, bo ktoś (miejmy nadzieję, że to ty) poprosił o zalogowanie się do Bondery przy użyciu tego adresu e-mail."
 }

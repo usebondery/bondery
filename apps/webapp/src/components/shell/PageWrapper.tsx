@@ -1,4 +1,9 @@
 import { Box } from "@mantine/core";
+import classes from "./PageWrapper.module.css";
+
+const styles = {
+  root: classes["root"] ?? "",
+};
 
 interface PageWrapperProps {
   children: React.ReactNode;
@@ -16,10 +21,11 @@ interface PageWrapperProps {
 export function PageWrapper({ children, fill = false }: PageWrapperProps) {
   return (
     <Box
+      className={styles.root}
+      data-fill={fill || undefined}
       h={fill ? "100%" : undefined}
       mih={fill ? 0 : undefined}
       px={{ base: 0, sm: "xl" }}
-      py="xl"
       style={
         fill ? { boxSizing: "border-box", display: "flex", flexDirection: "column" } : undefined
       }

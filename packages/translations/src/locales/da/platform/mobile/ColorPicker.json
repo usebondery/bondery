@@ -1,11 +1,11 @@
 {
-  "ColorCopiedMessage": "Farvekode kopierad till urklipp",
-  "CopyAccessibilityLabel": "Kopiera farvekode",
-  "CopyFailedMessage": "Kunde ikke kopiera farvekoden. FörSøg igen.",
-  "CustomColorLabel": "Egen farve",
+  "ColorCopiedMessage": "Farvekode kopieret til udklipsholderen",
+  "CopyAccessibilityLabel": "Kopier farvekode",
+  "CopyFailedMessage": "Det var ikke muligt at kopiere farvekoden. Prøv igen.",
+  "CustomColorLabel": "Brugerdefineret farve",
   "HexPlaceholder": "#RRGGBB",
-  "InvalidHex": "Ange en giltig hex-farve (t.ex. #AE3EC9)",
+  "InvalidHex": "Indtast en gyldig hex-farvekode (f.eks. #AE3EC9)",
   "SheetTitle": "Farve",
-  "SwatchesLabel": "Snabbval",
-  "TriggerAccessibilityHint": "Åbner farvevælgaren"
+  "SwatchesLabel": "Hurtige farver",
+  "TriggerAccessibilityHint": "Åbner farvevælgeren"
 }

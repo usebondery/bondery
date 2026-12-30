@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Gdy dwie osoby wyglądają na tę samą, pojawią się tutaj.",
+  "DuplicatesTitle": "Brak duplikatów do scalenia",
+  "GroupsText": "Grupuj osoby według rodziny, pracy lub czegokolwiek, co je łączy.",
+  "GroupsTitle": "Nie ma jeszcze grup",
+  "HiddenAction": "Pokazać aktywne sugestie",
+  "HiddenText": "Odrzucone sugestie trafiają tutaj, więc możesz je później przywrócić.",
+  "HiddenTitle": "Brak ukrytych sugestii",
+  "InteractionsText": "Zapisz rozmowę, kawę lub wiadomość, aby pamiętać o niej następnym razem.",
+  "InteractionsTitle": "Nie ma jeszcze interakcji",
+  "MembersText": "Dodaj osoby, które tu pasują, aby mieć je w jednym miejscu.",
+  "MembersTitle": "W tej grupie nie ma jeszcze nikogo",
+  "PeopleText": "Zaimportuj kontakty, które już masz, lub dodawaj osoby pojedynczo.",
+  "PeopleTitle": "Nie ma jeszcze osób",
+  "TagsTitle": "Nie ma jeszcze tagów"
+}

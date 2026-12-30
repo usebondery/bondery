@@ -9,16 +9,11 @@ import {
   hermesInstallUrl,
 } from "@bondery/helpers";
 import { detachPromise } from "@bondery/helpers/async";
-import {
-  ButtonLink,
-  errorNotificationTemplate,
-  hrefAssert,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { ButtonLink, hrefAssert } from "@bondery/mantine-next";
 import type { TranslateFn } from "@bondery/translations";
 import { Button, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { useOs } from "@mantine/hooks";
-import { notifications } from "@mantine/notifications";
+import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
 
 const ICON_PX = 18;
 
@@ -31,38 +26,25 @@ interface McpInstallLinksProps {
  * Opens an assistant that has no link to fill in its form, and copies the MCP URL to paste there.
  */
 function CopyAndOpenLink({
-  client,
   href,
   icon,
   label,
   mcpUrl,
   t,
-}: McpInstallLinksProps & { client: string; href: string; icon: BrandIconName; label: string }) {
-  const copyMcpUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(mcpUrl);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("UrlCopiedDescription", { client }),
-          title: t("UrlCopiedTitle"),
-        }),
-      );
-    } catch {
-      notifications.show(
-        errorNotificationTemplate({
-          description: t("UrlCopyFailedDescription"),
-          title: t("UrlCopyFailedTitle"),
-        }),
-      );
-    }
-  };
-
+}: McpInstallLinksProps & { href: string; icon: BrandIconName; label: string }) {
   return (
     <ButtonLink
       href={hrefAssert(href)}
       leftSection={<BrandIcon name={icon} size={ICON_PX} />}
       onClick={() => {
-        detachPromise(copyMcpUrl());
+        detachPromise(
+          copyWithNotification({
+            errorDescription: t("UrlCopyFailedDescription"),
+            errorTitle: t("UrlCopyFailedTitle"),
+            successTitle: t("UrlCopiedTitle"),
+            text: mcpUrl,
+          }),
+        );
       }}
       rel="noopener noreferrer"
       target="_blank"
@@ -129,7 +111,6 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           {t("AddToClaudeButton")}
         </ButtonLink>
         <CopyAndOpenLink
-          client="ChatGPT"
           href={CHATGPT_PLUGINS_URL}
           icon="chatgpt"
           label={t("AddToChatGptButton")}
@@ -137,7 +118,6 @@ export function McpInstallLinks({ mcpUrl, t }: McpInstallLinksProps) {
           t={t}
         />
         <CopyAndOpenLink
-          client="Grok"
           href={GROK_CONNECTORS_URL}
           icon="grok"
           label={t("AddToGrokButton")}

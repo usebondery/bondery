@@ -1,14 +1,14 @@
 {
   "Call": "Helista",
-  "Coffee": "Coffee",
-  "CompetitionHackathon": "Competition/Hackathon",
-  "Custom": "Custom",
+  "Coffee": "Kohv",
+  "CompetitionHackathon": "Võistlus/hackathon",
+  "Custom": "Kohandatud",
   "Email": "E-post",
-  "Meal": "Meal",
-  "Meeting": "Meeting",
+  "Meal": "Söök",
+  "Meeting": "Koosolek",
   "NetworkingEvent": "Võrgustiksbegivenhed",
   "Note": "Eite",
-  "Other": "Other",
-  "PartySocial": "Party/Social",
-  "TextMessaging": "Text/Messaging"
+  "Other": "Muu",
+  "PartySocial": "Peod/Sotsiaalne",
+  "TextMessaging": "Tekst/sõnumid"
 }

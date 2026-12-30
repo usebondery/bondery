@@ -6,8 +6,8 @@ import { Box, Group, Textarea, Tooltip } from "@mantine/core";
 import { IconArrowUp, IconPlayerStop } from "@tabler/icons-react";
 import type { FormEvent, KeyboardEvent, RefObject } from "react";
 import { useCurrentLocale } from "@/components/shell/localeProvider";
+import { commandHotkey } from "@/lib/commands";
 import { useChatPageTranslations } from "@/lib/i18n/generated/hooks";
-import { HOTKEYS } from "@/lib/platform/config";
 import { dictationLanguageTag } from "@/lib/speech/dictation/dictationLanguage";
 import { useDictation } from "@/lib/speech/dictation/useDictation";
 import { ChatDictateButton } from "./ChatDictateButton";
@@ -15,7 +15,7 @@ import { ChatModelPicker } from "./ChatModelPicker";
 
 /** `mod+shift+m` as the field sees it. `mod` is Ctrl on Windows and Linux. */
 function isDictateHotkey(event: KeyboardEvent<HTMLTextAreaElement>): boolean {
-  const parts = HOTKEYS.DICTATE.split("+");
+  const parts = (commandHotkey("dictate") ?? "").split("+");
   const key = parts.at(-1)?.toLowerCase();
   if (!key || event.key.toLowerCase() !== key) {
     return false;
@@ -144,7 +144,7 @@ export function ChatComposer({
   };
 
   return (
-    <form onSubmit={handleFormSubmit}>
+    <form data-chat-composer onSubmit={handleFormSubmit}>
       <Box
         style={{
           backgroundColor: "var(--input-bg, var(--mantine-color-default))",

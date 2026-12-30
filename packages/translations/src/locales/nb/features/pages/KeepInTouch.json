@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Kunne ikke merke som fullført",
+  "CouldNotUpdateFrequency": "Kunne ikke oppdatere frekvensen",
   "DateTooltipFuture": "For å holde kontakten {frequency}, ta kontakt innen {date}",
   "Description": "Personer du vil holde jevnlig kontakt med. De som er mest forsinket vises først.",
   "DueDateLabel": "Frist: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Annenhver uke",
   "FrequencyNone": "Ikke hold kontakten",
   "FrequencyQuarterly": "Kvartalsvis",
-  "FrequencyUpdated": "Frekvens oppdatert",
   "FrequencyUpdateFailed": "Kunne ikke oppdatere frekvensen",
   "FrequencyWeekly": "Ukentlig",
   "FrequencyYearly": "Årlig",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Merk som gjort – {name}",
   "MarkComplete": "Gjort",
   "MarkCompleteFailed": "Kunne ikke merke som gjort",
-  "MarkCompleteSuccess": "Merket som gjort — siste interaksjon satt til i dag",
   "NextDue": "Neste frist",
   "OverdueBy": "{days} dager forsinket",
   "OverdueBy_one": "{days} dag forsinket",

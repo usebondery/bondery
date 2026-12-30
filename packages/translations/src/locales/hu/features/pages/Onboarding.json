@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Nem sikerült befejezni a beállítást",
   "Import": {
     "ChoosePlatform": "Melyik platformról kérted az exportot?",
     "Description": "Hozd be a meglévő hálózatodat a Bonderybe LinkedInről, Instagramról, vagy add hozzá kézzel.",

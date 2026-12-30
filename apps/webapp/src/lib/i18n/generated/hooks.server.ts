@@ -82,6 +82,11 @@ export async function getContactsTableTranslations() {
   return createServerNamespaceHook("ContactsTable");
 }
 
+export function getEmptyPageTranslations(): Promise<import("@bondery/translations").TranslateFn<"EmptyPage">>;
+export async function getEmptyPageTranslations() {
+  return createServerNamespaceHook("EmptyPage");
+}
+
 export function getEnrichFromLinkedInTranslations(): Promise<import("@bondery/translations").TranslateFn<"EnrichFromLinkedIn">>;
 export async function getEnrichFromLinkedInTranslations() {
   return createServerNamespaceHook("EnrichFromLinkedIn");
@@ -178,6 +183,11 @@ export function getMergeWithModalTranslations(): Promise<import("@bondery/transl
 export function getMergeWithModalTranslations<P extends MergeWithModalPrefix>(keyPrefix: P): Promise<import("@bondery/translations").TranslateFn<"MergeWithModal", P>>;
 export async function getMergeWithModalTranslations(keyPrefix?: MergeWithModalPrefix) {
   return createServerNamespaceHook("MergeWithModal", keyPrefix);
+}
+
+export function getMissingPageTranslations(): Promise<import("@bondery/translations").TranslateFn<"MissingPage">>;
+export async function getMissingPageTranslations() {
+  return createServerNamespaceHook("MissingPage");
 }
 
 export function getNotFoundPageTranslations(): Promise<import("@bondery/translations").TranslateFn<"NotFoundPage">>;

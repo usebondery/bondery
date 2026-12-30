@@ -1,5 +1,10 @@
 {
   "BackToHome": "Ana Sayfaya Dön",
+  "ContactUs": "Bize ulaş",
   "Description": "Aradığınız sayfa mevcut değil.",
+  "Greeting": "Merhaba! Kimse var mı?",
+  "Heading": "Bu sayfa bize görüldü attı",
+  "Read": "Görüldü",
+  "Text": "Merhaba dedik. Yanıt yok. Adreste bir yazım hatası olabilir ya da sayfa taşınmış olabilir.",
   "Title": "Sayfa Bulunamadı"
 }

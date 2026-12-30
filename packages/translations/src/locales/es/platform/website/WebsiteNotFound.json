@@ -1,5 +1,10 @@
 {
   "BackToHome": "Volver a la página de inicio",
+  "ContactUs": "Contactar con nosotros",
   "Description": "La página que buscas no existe.",
+  "Greeting": "¡Hola! ¿Hay alguien?",
+  "Heading": "Esta página nos ha dejado en visto",
+  "Read": "Visto",
+  "Text": "La hemos saludado y nada. Puede que la dirección tenga una errata o que la página se haya movido.",
   "Title": "Página no encontrada"
 }

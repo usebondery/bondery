@@ -1,8 +1,8 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { notFound } from "next/navigation";
 import { isMissingContactError } from "@/lib/api/isMissingContactError";
 import { getQueryClient } from "@/lib/query/client";
 import { PersonClient } from "./PersonClient";
-import { PersonMissingState } from "./PersonMissingState";
 import { prefetchPersonPageQueries } from "./prefetchPersonPageQueries";
 
 interface PersonLoaderProps {
@@ -18,7 +18,7 @@ export async function PersonLoader({ personId, initialTab, myselfMode }: PersonL
     await prefetchPersonPageQueries(queryClient, personId);
   } catch (error) {
     if (isMissingContactError(error)) {
-      return <PersonMissingState />;
+      notFound();
     }
     throw error;
   }

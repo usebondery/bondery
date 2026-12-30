@@ -2,8 +2,10 @@
   "AddContactModal": {
     "AddToBondery": "Ajouter à Bondery",
     "Cancel": "Annuler",
+    "CouldNotCreate": "Impossible d'ajouter {name}",
+    "CreatedTitle": "Ajout de {name}",
     "CreateFailed": "Impossible de créer le contact. Réessayez.",
-    "ErrorTitle": "Erreur",
+    "ErrorTitle": "Impossible d'ajouter la personne",
     "FullNameInput": "Nom complet",
     "InvalidName": "Saisissez un nom valide",
     "LinkedInInput": "LinkedIn",
@@ -13,29 +15,30 @@
     "NameRequired": "Saisissez un nom",
     "NameTooLong": "Le nom ne doit pas dépasser {max} caractères",
     "SuccessDescription": "Contact créé",
-    "SuccessTitle": "Succès",
     "Title": "Créer une personne"
   },
   "AddPerson": "Créer une personne",
   "DeleteContact": {
+    "CouldNotDelete": "Impossible de supprimer {name}",
     "ErrorDescription": "Impossible de supprimer le contact. Réessayez.",
     "LoadingDescription": "Veuillez patienter pendant la suppression",
     "LoadingTitle": "Suppression du contact…",
-    "Message": "Voulez-vous vraiment supprimer {name}\u00a0? Les données de cette personne, les mentions et les informations associées seront supprimées. Cette action est irréversible.",
+    "Message": "Voulez-vous vraiment supprimer {name} ? Les données de cette personne, les mentions et les informations associées seront supprimées. Cette action est irréversible.",
     "SuccessDescription": "Contact supprimé",
-    "Title": "Supprimer {name}\u00a0?"
+    "Title": "Supprimer {name} ?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_one": "Impossible de supprimer cette personne",
+    "CouldNotDelete_other": "Impossible de supprimer {count} personnes",
     "ErrorDescription": "Impossible de supprimer les contacts. Réessayez.",
     "LoadingDescription": "Veuillez patienter pendant la suppression de la sélection",
     "LoadingTitle": "Suppression des contacts…",
-    "Message_one": "Voulez-vous vraiment supprimer {count} contact sélectionné\u00a0? Cette action est irréversible.",
-    "Message_other": "Voulez-vous vraiment supprimer {count} contacts sélectionnés\u00a0? Cette action est irréversible.",
-    "MessageAllMatching": "Voulez-vous vraiment supprimer tous les contacts correspondants\u00a0? Cette action est irréversible.",
-    "SuccessDescription": "{count} contact(s) supprimé(s)",
-    "Title_one": "Supprimer {count} contact\u00a0?",
-    "Title_other": "Supprimer {count} contacts\u00a0?",
-    "TitleAllMatching": "Supprimer tous les contacts correspondants\u00a0?"
+    "Message_one": "Voulez-vous vraiment supprimer {count} contact sélectionné ? Cette action est irréversible.",
+    "Message_other": "Voulez-vous vraiment supprimer {count} contacts sélectionnés ? Cette action est irréversible.",
+    "MessageAllMatching": "Voulez-vous vraiment supprimer tous les contacts correspondants ? Cette action est irréversible.",
+    "Title_one": "Supprimer {count} contact ?",
+    "Title_other": "Supprimer {count} contacts ?",
+    "TitleAllMatching": "Supprimer tous les contacts correspondants ?"
   },
   "Filter": "Filtrer",
   "HeaderDescription": "Aperçu de tous vos contacts.",

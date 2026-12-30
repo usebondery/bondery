@@ -85,7 +85,7 @@ Existing test IDs:
 
 - `login-github` — GitHub sign-in button on `/login`
 - `login-email-submit` / `login-email` / `login-email-send` — email magic-link on `/login`
-- `onboarding-lets-go` / `onboarding-intent-personal` / `onboarding-skip-import` — first-run onboarding
+- `onboarding-intent-personal` — first-run onboarding. The footer buttons of each step have a role and a name ("Let's go", "Skip import")
 
 Prefer adding `data-testid` to components over CSS selectors. Use `getByRole` for accessible buttons (e.g. sign out).
 

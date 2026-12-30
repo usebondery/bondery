@@ -14,6 +14,7 @@ import {
 } from "@bondery/helpers/date";
 import { buildIntlLocaleTag } from "@bondery/schemas/locale";
 import { useUserLocale } from "@/components/shell/localeProvider";
+import { formatDaysLeft } from "@/lib/i18n/formatDaysLeft";
 import {
   type DateFormatterLike,
   formatLastUsedAt,
@@ -37,6 +38,8 @@ export function useDateFormatter() {
     amPmLabels: () => amPmLabelsForLocale(ctx),
     ctx,
     dateInputValueFormat: (options?: { withYear?: boolean }) => dateInputValueFormat(ctx, options),
+    /** Time until a calendar day, such as "Today", "In 5 days" or "In 3 weeks". */
+    daysLeft: (days: number) => formatDaysLeft(days, intlLocale),
     /** Stored `HH:mm[:ss]` with no date. */
     formatClockTime: (hhmmss: string, options?: { withSeconds?: boolean }) =>
       formatClockTime(hhmmss, ctx, options),

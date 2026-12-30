@@ -1,5 +1,10 @@
 {
   "BackToHome": "Vissza a kezdőlapra",
+  "ContactUs": "Kapcsolatfelvétel",
   "Description": "A keresett oldal nem létezik.",
+  "Greeting": "Szia! Van ott valaki?",
+  "Heading": "Ez az oldal látta az üzenetet, de nem válaszol",
+  "Read": "Látta",
+  "Text": "Köszöntünk neki. Semmi válasz. Lehet, hogy elírás van a címben, vagy az oldal elköltözött.",
   "Title": "Az oldal nem található"
 }

@@ -116,14 +116,14 @@
     "Subtitle": "Bondery je osobný CRM, ktorý zhromažďuje všetkých, ktorých ste kedy stretli, na jednom mieste, synchronizuje ich a pripomína vám, aby ste zostali v kontakte.",
     "Title": "Budujte silnejšie väzby"
   },
-  "LanguageSearch": "Vyhľadávanie podľa jazyka...",
+  "LanguageSearch": "Vyhľadávanie podľa jazyka…",
   "Logo": {
     "HomepageAriaLabel": "Domovská stránka Bondery"
   },
   "Meta": {
     "ContactDescription": "Obráťte sa na tím Bondery, ak potrebujete podporu, chcete poskytnúť spätnú väzbu alebo máte otázky týkajúce sa partnerstva.",
     "ContactTitle": "Kontakt",
-    "HomeImageAlt": "Bonderya: Spravujte svoje osobné a profesionálne vzťahy",
+    "HomeImageAlt": "Bondery: Spravujte svoje osobné a profesionálne vzťahy",
     "SiteDescription": "Bondery je open-source PRM (Personal Relationship Manager), ktorý vám pomôže sledovať vzťahy, zapamätať si detaily a zostať v kontakte so svojou sieťou.",
     "SiteTitle": "Bondery: Otvorené osobné CRM na budovanie lepších vzťahov"
   },
@@ -135,7 +135,7 @@
         "Reminders": "Pripomienky k narodeninám a dátumom"
       },
       "Name": "Zadarmo",
-      "Price": "$0",
+      "Price": "0 $",
       "Tagline": "Všetky základné funkcie."
     },
     "Premium": {

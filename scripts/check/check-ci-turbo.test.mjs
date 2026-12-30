@@ -59,7 +59,7 @@ describe("check-ci-turbo", () => {
   });
 
   it("requires id-token: write on jobs that use the cache action", () => {
-    const step = "    steps:\n      - uses: ./.github/actions/shared/turbo-remote-cache\n";
+    const step = "    steps:\n      - uses: $/.github/actions/shared/turbo-remote-cache\n";
     const missing = `jobs:\n  build:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n${step}`;
     assert.match(check(".github/workflows/a.yml", missing).join("\n"), ID_TOKEN_RE);
 

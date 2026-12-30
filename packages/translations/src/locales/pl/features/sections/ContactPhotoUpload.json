@@ -1,15 +1,13 @@
 {
-  "AttachProfilePhoto": "Połącz fotku pre tento kontakt",
+  "AttachProfilePhoto": "Dołącz zdjęcie do tego kontaktu",
   "Cancel": "Anuluj",
-  "ConfirmPhoto": "Potvrdiť fotku",
-  "DragImageHere": "Drag image here or click to select",
-  "InvalidFile": "Neplatný plik",
-  "PhotoUpdateError": "Nie udało się aktualizovať fotku kontaktu",
-  "PhotoUpdateSuccess": "Contact photo updated successfully",
+  "ConfirmPhoto": "Potwierdź zdjęcie",
+  "DragImageHere": "Przeciągnij obrazek tutaj lub kliknij, żeby go wybrać",
+  "InvalidFile": "Nieprawidłowy plik",
+  "PhotoUpdateError": "Nie udało się zaktualizować zdjęcia kontaktu",
   "PleaseWait": "Czekaj",
-  "TitleModal": "Nahrať fotku kontaktu",
-  "UpdateError": "Błąd",
-  "UpdateProfilePhoto": "Aktualizovať fotku kontaktu",
-  "UpdateSuccess": "Sukces",
-  "UploadingPhoto": "Nahrávání..."
+  "TitleModal": "Prześlij zdjęcie kontaktu",
+  "UpdateError": "Nie udało się zaktualizować zdjęcia",
+  "UpdateProfilePhoto": "Zaktualizuj zdjęcie kontaktu",
+  "UploadingPhoto": "Przesyłanie…"
 }

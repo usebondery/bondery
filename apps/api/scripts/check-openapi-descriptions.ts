@@ -154,7 +154,7 @@ for (const path of unique.slice(0, MAX_REPORTED)) {
 }
 
 if (unique.length > MAX_REPORTED) {
-  check.add(`... and ${unique.length - MAX_REPORTED} more`);
+  check.add(`… and ${unique.length - MAX_REPORTED} more`);
 }
 
 check.ok(unique.length === 0 ? "every property and parameter has a description" : undefined);

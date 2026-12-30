@@ -116,7 +116,7 @@
     "Subtitle": "Bondery er et personlig CRM-system som samler alle du noen gang har møtt på ett sted, holder dem synkronisert og minner deg om å holde kontakten.",
     "Title": "Bygg sterkere bånd"
   },
-  "LanguageSearch": "Søkespråk...",
+  "LanguageSearch": "Søkespråk…",
   "Logo": {
     "HomepageAriaLabel": "Bondery-hjemmesiden"
   },
@@ -147,7 +147,7 @@
       },
       "Name": "Premium",
       "Period": "/måned",
-      "Price": "$10",
+      "Price": "10 dollar",
       "Tagline": "For avanserte brukere."
     },
     "Title": "Enkel prisstruktur"

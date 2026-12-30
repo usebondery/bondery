@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "De configuratie kon niet worden voltooid",
   "Import": {
     "ChoosePlatform": "Van welk platform heb je een export aangevraagd?",
     "Description": "Haal je bestaande netwerk naar Bondery vanuit LinkedIn, Instagram, of voeg handmatig toe.",

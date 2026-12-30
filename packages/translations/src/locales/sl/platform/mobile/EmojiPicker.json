@@ -1,22 +1,22 @@
 {
   "Category": {
-    "Activities": "Aktivity",
-    "Animals": "Zvieratá",
-    "Buildings": "Budovy",
-    "Celebrations": "Oslavy",
-    "Food": "Jedlo",
-    "Hearts": "Srdcia",
-    "Humans": "Ľudia",
-    "Miscellaneous": "Rozne",
-    "Nature": "Príroda",
+    "Activities": "Dejavnosti",
+    "Animals": "Živali",
+    "Buildings": "Zgradbe",
+    "Celebrations": "Praznovanja",
+    "Food": "Hrana",
+    "Hearts": "Srca",
+    "Humans": "Ljudje",
+    "Miscellaneous": "Razno",
+    "Nature": "Narava",
     "Objects": "Predmety",
     "Sports": "Šport",
-    "Travel": "Cestovanie",
-    "Work": "Práca"
+    "Travel": "Potovanja",
+    "Work": "Delo"
   },
-  "EmptySearch": "Nenašli sa žiadne emoji",
-  "RandomAccessibilityLabel": "Vybrat náhodné emoji",
-  "SearchPlaceholder": "Vyhladávat emoji…",
+  "EmptySearch": "Ni najdenih čustvenčkov",
+  "RandomAccessibilityLabel": "Izbrati naključni emoji",
+  "SearchPlaceholder": "Išči emoji …",
   "SheetTitle": "Emoji",
-  "TriggerAccessibilityHint": "Otvorí výber emoji"
+  "TriggerAccessibilityHint": "Odpre izbirnik emoji"
 }

@@ -35,6 +35,8 @@ Use `read` and `search` tools to explore the existing codebase and understand th
 - Identify every step the user takes to reach their goal
 - Note where friction, confusion, or drop-off is most likely
 - Map both the happy path AND the messy reality
+- Read the saved board of the flow in `design/flows/`, when there is one
+- List each screen and state with a one-line reason, so the main agent can show them as a board with the `bondery-wireframes` skill
 
 ### 3. Propose UX Solutions
 

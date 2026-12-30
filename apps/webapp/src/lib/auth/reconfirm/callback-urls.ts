@@ -1,4 +1,7 @@
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
+import type { Route } from "next";
+import { routeSettings } from "../../navigation/route/settings";
+import type { SettingsSectionId } from "../../navigation/settingsSections";
 import {
   CONFIRM_ACTION_PARAM,
   CONFIRM_TARGET_PARAM,
@@ -28,6 +31,21 @@ function applyReconfirmSearch(
   }
 }
 
+const SETTINGS_SECTION_BY_PURPOSE: Record<ReconfirmPurpose, SettingsSectionId> = {
+  add_passkey: "profile",
+  create_api_key: "connections",
+  create_carddav_device: "connections",
+  delete_account: "profile",
+  link_github: "profile",
+  link_linkedin: "profile",
+  revoke_api_key: "connections",
+  revoke_carddav_device: "connections",
+  revoke_mcp_consent: "connections",
+  rotate_carddav_device: "connections",
+  unlink_github: "profile",
+  unlink_linkedin: "profile",
+};
+
 /** Step-up method page. Omit `has_returned` for the first Settings navigation. */
 export function buildReconfirmCallbackUrl(
   origin: string,
@@ -40,13 +58,18 @@ export function buildReconfirmCallbackUrl(
   return url.toString();
 }
 
+/** The Settings page that holds the action. */
+export function reconfirmSettingsRoute(purpose: ReconfirmPurpose): Route {
+  return routeSettings(SETTINGS_SECTION_BY_PURPOSE[purpose]);
+}
+
 /** Settings URL after a successful confirm. Must not include `has_returned`. */
 export function buildReconfirmSettingsUrl(
   origin: string,
   purpose: ReconfirmPurpose,
   targetId?: string | null,
 ): string {
-  const url = new URL(WEBAPP_ROUTES.SETTINGS, origin);
+  const url = new URL(reconfirmSettingsRoute(purpose), origin);
   applyReconfirmSearch(url, purpose, targetId);
   return url.toString();
 }

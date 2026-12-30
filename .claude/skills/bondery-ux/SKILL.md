@@ -8,7 +8,7 @@ description: >
   interaction patterns, including create more, repeatable create, stay open after create, PWA sidebar menu,
   or when designing how an AI agent recovers from a tool error or reports a defect.
 metadata:
-  version: "1.1.0"
+  version: "1.2.1"
   namespace: bondery
 ---
 
@@ -33,6 +33,8 @@ metadata:
 
 Full index: [references/README.md](references/README.md).
 
+To show a proposal as screens in the chat, use the [`bondery-wireframes`](../bondery-wireframes/SKILL.md) skill.
+
 For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api` skill.
 
 ## Non-negotiables
@@ -48,6 +50,8 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - `avatar: null` means show initials — no phantom image requests
 - Repetitive web create modals include Create more (or pass `repeatable: false` for nested pickers) — see [create-more.md](references/desktop/create-more.md)
 - Webapp phone/PWA opens the existing sidebar via a thin `AppShellHeader` menu — never Expo tabs/FAB, never a `PageHeader` burger — see [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)
+- Webapp below `sm`: page actions float as icon buttons, toolbars show only icons, modals are bottom sheets, item menus are a kebab — see [phone-layout.md](references/desktop/phone-layout.md)
+- The sign-in methods keep one fixed order. The last used method is filled and has a badge inside the button. It never moves — see [login.md](references/product/login.md)
 - Expo native: do not stack sibling routes on rapid taps; block navigation while a transition or destination load is in flight — see [navigation.md](references/mobile/navigation.md)
 - Agent tools (MCP, chat) return a structured error with WHAT, WHY, and HOW, plus `doc_url` — never a bare failure string. See [agent-interfaces.md](references/common/agent-interfaces.md)
 
@@ -66,6 +70,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | Avatars                                         | [references/common/avatars.md](references/common/avatars.md)                                                                     |
 | Links that open in a new tab                    | [references/common/links.md](references/common/links.md)                                                                         |
 | Web modals / command palette                    | [references/desktop/modals.md](references/desktop/modals.md), [global-find.md](references/desktop/global-find.md)                |
+| Webapp phone page layout                        | [references/desktop/phone-layout.md](references/desktop/phone-layout.md)                                                         |
 | Webapp phone / PWA shell nav                    | [references/desktop/mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)                                                 |
 | Create more / stay-open after create            | [references/desktop/create-more.md](references/desktop/create-more.md)                                                           |
 | Keyboard shortcut chips                         | [references/desktop/keyboard-shortcuts.md](references/desktop/keyboard-shortcuts.md)                                             |
@@ -77,6 +82,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | Mobile stack / rapid taps                       | [references/mobile/navigation.md](references/mobile/navigation.md)                                                               |
 | Mobile tab tap → search focus                   | [references/mobile/tab-search-focus.md](references/mobile/tab-search-focus.md)                                                   |
 | Onboarding / import                             | [references/product/onboarding.md](references/product/onboarding.md), [import-flow.md](references/product/import-flow.md)        |
+| Log in / confirm it’s you                       | [references/product/login.md](references/product/login.md)                                                                       |
 | Outage / session recovery                       | [references/product/page-navigation-resume.md](references/product/page-navigation-resume.md)                                     |
 
 ## UX checklist (before merge)
@@ -86,16 +92,16 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] API errors shown via `getUserFacingError` — not server `message`
 - [ ] New API error code has a `/docs/api/errors/{code}` page with an imperative recovery step
 - [ ] Agent-facing tool failures return WHAT, WHY, HOW, and `doc_url` — not a plain string
-- [ ] Empty, loading, and error states handled (not just happy path)
-- [ ] Platform-appropriate pattern (Expo sheet vs web modal; webapp phone uses [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md), not Expo tabs)
+- [ ] Empty, loading, and error states handled (not just happy path). An empty page has a CTA: use `EmptyState` in the webapp
+- [ ] Platform-appropriate pattern (Expo sheet vs web modal; webapp phone uses [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md) and [phone-layout.md](references/desktop/phone-layout.md), not Expo tabs)
 - [ ] A shell `DataTable` list uses the shell sentinel and server `pagination.hasMore`. Do not render a Load more button in `DataTable`. Do not derive the next page from the client page size.
 - [ ] Keyboard shortcuts use `Kbd` + `parseShortcutKeys` from `@bondery/mantine-next`
 - [ ] Mantine Tooltip (webapp/website): do not pass `multiline`, `withArrow`, `w`, or `maw` unless overriding theme defaults — see [tooltips.md](references/desktop/tooltips.md)
 - [ ] Mobile `ui/Button` / sheet actions: `loading` includes `loadingText` (progressive label)
 - [ ] Destructive actions have confirmation per [destructive-actions.md](references/common/destructive-actions.md)
 - [ ] Repetitive create modals: Create more switch per create-more.md (or explicit `repeatable: false`)
-- [ ] Create more ON shows a success toast even when the OFF path navigates and skips one
-- [ ] A write whose result is not on screen offers an action to open it (for example "View merged contact") — see [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)
+- [ ] Create more ON shows an `elsewhere` success notification with an action to the new record — see [create-more.md](references/desktop/create-more.md) and [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)
+- [ ] Success feedback follows the six-question framework in [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md). `successNotificationTemplate` always has `reason`. Do not toast theme, timezone, name edit, or a deleted row.
 - [ ] Mobile hub/list navigation uses shared in-flight guard — no raw `router.push` on settings rows; see [navigation.md](references/mobile/navigation.md)
 - [ ] Web modal inputs are full width on `base`. Side-by-side fields start at `sm` only — see [modals.md](references/desktop/modals.md)
 - [ ] Start and end date fields cannot cross. The other field disables days outside the bound, and the input shows the selected day. See [date-inputs.md](references/desktop/date-inputs.md)

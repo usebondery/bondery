@@ -1,22 +1,22 @@
 {
-  "description": "{{senderName}} піделился з вам і цим контактом",
-  "footerNotes": "Надіслаале через Bondery. Відповідайте на це лист, щоб зв’язатися з {{senderName}}.",
+  "description": "{{senderName}} поділився з вами цим контактом",
+  "footerNotes": "Надіслано з Bondery. Відповідайте на цей лист, щоб зв’язатися з {{senderName}}.",
   "importantDateLine": "{{label}}: {{date}} ({{type}})",
   "labels": {
-    "address": "Адрес",
-    "email": "Ел. пошта",
+    "address": "Адреса",
+    "email": "Електронна пошта",
     "facebook": "Facebook",
-    "importantDates": "Важние дати",
+    "importantDates": "Важливі дати",
     "instagram": "Instagram",
     "linkedin": "LinkedIn",
     "location": "Розташування",
-    "notes": "Нотатки",
+    "notes": "Примітки",
     "phone": "Телефон",
     "signal": "Signal",
-    "website": "Сайт",
+    "website": "Веб-сайт",
     "whatsapp": "WhatsApp"
   },
-  "previewFallback": "Телефон, ел. пошта і другие дані внутри",
-  "replyCta": "Відповідьить {{senderName}}",
-  "subject": "{{senderName}} піделился контактом • {{contactName}}"
+  "previewFallback": "Номер телефону, електронна адреса та інші дані всередині",
+  "replyCta": "Відповісти {{senderName}}",
+  "subject": "{{senderName}} поділився з вами контактом • {{contactName}}"
 }

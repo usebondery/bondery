@@ -60,12 +60,10 @@ export type AddPeopleToGroupSelectionModalCatalog = {
   BadgeAlreadyPartOf: string;
   BadgeRemoveFrom: string;
   Cancel: string;
+  CouldNotLoad: string;
+  CouldNotUpdateMembership: string;
   CreateNewGroup: string;
   LoadError: string;
-  MembershipUpdated_one_one: string;
-  MembershipUpdated_one_other: string;
-  MembershipUpdated_other_one: string;
-  MembershipUpdated_other_other: string;
   NoGroupsMatch: string;
   SearchLabel: string;
   SearchPlaceholder: string;
@@ -99,6 +97,7 @@ export type CommandPaletteCatalog = {
   ActionsGroup: string;
   AddPerson: string;
   AddPersonDescription: string;
+  CommandPalette: string;
   ContactUs: string;
   ContactUsDescription: string;
   Documentation: string;
@@ -111,6 +110,8 @@ export type CommandPaletteCatalog = {
   HelpGroup: string;
   ImportData: string;
   ImportDataDescription: string;
+  KeyboardShortcuts: string;
+  KeyboardShortcutsDescription: string;
   LogInteraction: string;
   LogInteractionDescription: string;
   NavigateGroup: string;
@@ -147,7 +148,10 @@ export type CommonCatalog = {
     search: string;
     select: string;
     viewContacts: string;
+    viewGroup: string;
+    viewInteraction: string;
     viewMergedContact: string;
+    viewPerson: string;
   };
   app: {
     description: string;
@@ -363,6 +367,9 @@ export type CommonCatalog = {
   feedback: {
     adding: string;
     closeToast: string;
+    copyFailedDescription: string;
+    couldNotCopy: string;
+    couldNotSave: string;
     creating: string;
     deleting: string;
     duplicating: string;
@@ -373,7 +380,7 @@ export type CommonCatalog = {
     savedTitle: string;
     saving: string;
     sending: string;
-    successTitle: string;
+    tryAgain: string;
     unknownError: string;
   };
 };
@@ -386,7 +393,6 @@ export type ContactActionMenuCatalog = {
   DownloadVCard: string;
   ExportError: string;
   ExportErrorDescription: string;
-  ExportSuccess: string;
   ExportSuccessDescription: string;
 };
 
@@ -395,6 +401,7 @@ export type ContactAddressCatalog = {
   AddAddressAction: string;
   AddAddressTitle: string;
   AddressCopiedMessage: string;
+  AddressCopyFailedTitle: string;
   CityLabel: string;
   CopyAction: string;
   CopySuccessTitle: string;
@@ -425,8 +432,6 @@ export type ContactAddressCatalog = {
   LocationUpdateErrorTitle: string;
   LocationUpdateModalMessage: string;
   LocationUpdateModalTitle: string;
-  LocationUpdateSuccessMessage: string;
-  LocationUpdateSuccessTitle: string;
   LookupLabel: string;
   LookupPlaceholder: string;
   MapEmptyState: string;
@@ -442,14 +447,11 @@ export type ContactAddressCatalog = {
   SaveAddressAction: string;
   SaveErrorMessage: string;
   SaveErrorTitle: string;
-  SaveSuccessMessage: string;
-  SaveSuccessTitle: string;
   SetAsAction: string;
   SetAsLocation: string;
   SetAsPreferred: string;
   SetAsTimezone: string;
   SetAsTimezoneError: string;
-  SetAsTimezoneSuccess: string;
   ShowOnMapAction: string;
   StateCodeLabel: string;
   StateLabel: string;
@@ -464,6 +466,7 @@ export type ContactAddressCatalog = {
 
 export type ContactIdentityFieldsCatalog = {
   ContactNameFallback: string;
+  CouldNotSaveField: string;
   FieldUpdated: string;
   FirstNamePlaceholder: string;
   FirstNameSuccessLabel: string;
@@ -482,25 +485,35 @@ export type ContactIdentityFieldsCatalog = {
 };
 
 export type ContactImportantDatesCatalog = {
+  ActionsLabel: string;
   AddAction: string;
   AddHint: string;
   AddImportantDate: string;
   BirthdayDateLabel: string;
+  DateLabel: string;
   DatePlaceholder: string;
   DeleteAction: string;
   DraftIncompleteError: string;
+  EditAction: string;
+  EditDateTitle: string;
   Empty: string;
   ErrorTitle: string;
+  MaxDatesReached: string;
+  NextOccurrence: string;
   NotePlaceholder: string;
   NotifyDayBefore: string;
   NotifyDaysBefore: string;
   NotifyMe: string;
   NotifyNone: string;
-  SuccessTitle: string;
+  ReminderBefore_one: string;
+  ReminderBefore_other: string;
+  ReminderOffHint: string;
+  ReminderOnHint: string;
   Title: string;
   TypeDisabledBirthdateHint: string;
   TypeDisabledHint: string;
   TypeDisabledNamedateHint: string;
+  TypeLabel: string;
   TypePlaceholder: string;
   Types: {
     anniversary: string;
@@ -511,7 +524,7 @@ export type ContactImportantDatesCatalog = {
   };
   UniqueTypeError: string;
   UpdateError: string;
-  UpdateSuccess: string;
+  YearUnknown: string;
 };
 
 export type ContactInfoCatalog = {
@@ -526,8 +539,8 @@ export type ContactInfoCatalog = {
   EmailActionsAriaLabel: string;
   EmailAddresses: string;
   EmailCopiedMessage: string;
+  EmailCopyFailedTitle: string;
   EmailPlaceholder: string;
-  EmailsUpdated: string;
   EmailsUpdateError: string;
   MaxEmailsReached: string;
   MaxPhonesReached: string;
@@ -538,11 +551,11 @@ export type ContactInfoCatalog = {
   NoPhones: string;
   PhoneActionsAriaLabel: string;
   PhoneCopiedMessage: string;
+  PhoneCopyFailedTitle: string;
   PhoneNumbers: string;
   PhonePlaceholder: string;
   PhonePrefixAccessibilityLabel: string;
   PhonePrefixSearchPlaceholder: string;
-  PhonesUpdated: string;
   PhonesUpdateError: string;
   Preferred: string;
   SendEmailAction: string;
@@ -568,12 +581,10 @@ export type ContactPhotoUploadCatalog = {
   DragImageHere: string;
   InvalidFile: string;
   PhotoUpdateError: string;
-  PhotoUpdateSuccess: string;
   PleaseWait: string;
   TitleModal: string;
   UpdateError: string;
   UpdateProfilePhoto: string;
-  UpdateSuccess: string;
   UploadingPhoto: string;
 };
 
@@ -604,6 +615,7 @@ export type ContactsTableCatalog = {
   MergeBulk: string;
   MergeExactlyTwoTooltip: string;
   MergeMenu: string;
+  MoreActions: string;
   NoHiddenColumns: string;
   NoVisibleColumns: string;
   OtherEmails: string;
@@ -639,6 +651,23 @@ export type EmailChromeCatalog = {
   support: string;
 };
 
+export type EmptyPageCatalog = {
+  DuplicatesText: string;
+  DuplicatesTitle: string;
+  GroupsText: string;
+  GroupsTitle: string;
+  HiddenAction: string;
+  HiddenText: string;
+  HiddenTitle: string;
+  InteractionsText: string;
+  InteractionsTitle: string;
+  MembersText: string;
+  MembersTitle: string;
+  PeopleText: string;
+  PeopleTitle: string;
+  TagsTitle: string;
+};
+
 export type EnrichFromLinkedInCatalog = {
   AllDoneDescriptionMultiple: string;
   AllDoneDescriptionSingle: string;
@@ -649,6 +678,7 @@ export type EnrichFromLinkedInCatalog = {
   BatchCompletedDescription_other: string;
   BatchCompletedTitle: string;
   Cancel: string;
+  CouldNotSkipRemaining: string;
   CurrentlyEnriching: string;
   EnrichingDescription: string;
   EnrichingTitle: string;
@@ -777,46 +807,41 @@ export type FeedbackEmailCatalog = {
 };
 
 export type FeedbackPageCatalog = {
+  CouldNotSend: string;
   Description: string;
   ErrorMessage: string;
-  ErrorTitle: string;
   GeneralFeedbackLabel: string;
   GeneralFeedbackPlaceholder: string;
   NpsLabel: string;
   NpsReasonLabel: string;
   NpsReasonPlaceholder: string;
+  SentTitle: string;
   SubmitButton: string;
   SubmittingMessage: string;
   SubmittingTitle: string;
-  SuccessMessage: string;
-  SuccessTitle: string;
   Title: string;
 };
 
 export type FixContactsPageCatalog = {
   AcceptMerge: string;
   ActiveRecommendations: string;
-  DeclinedEmpty: string;
+  CouldNotDecline: string;
+  CouldNotRefresh: string;
+  CouldNotRestore: string;
   DeclineError: string;
   DeclineMerge: string;
-  DeclineSuccess: string;
   Description: string;
-  Empty: string;
-  ErrorTitle: string;
   HiddenRecommendations: string;
   NewSuggestionsFound: string;
   NoNewSuggestionsFound: string;
   PossibleDuplicateBadge: string;
   PossibleDuplicateTooltip: string;
   RefreshError: string;
-  RefreshSuccess: string;
   RefreshSuggestions: string;
   RestoreError: string;
-  RestoreSuccess: string;
   RestoreSuggestion: string;
   ShowActiveSuggestions: string;
   ShowDeclinedSuggestions: string;
-  SuccessTitle: string;
   Title: string;
 };
 
@@ -888,22 +913,22 @@ export type GroupDetailPageCatalog = {
   AddPeopleToGroup: string;
   ColorLabel: string;
   ContactCount: string;
-  DetailPageTitle: string;
   Empty: string;
   HeaderDescription: string;
   NoContactsFound: string;
   NoContactsMatchSearch: string;
   RemoveContact: {
+    CouldNotRemove: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
     SuccessDescription: string;
   };
   RemoveContacts: {
+    CouldNotRemove: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
-    SuccessDescription: string;
   };
   RemoveFromGroup: string;
   Subtitle: string;
@@ -928,6 +953,8 @@ export type GroupsPageCatalog = {
     ColorInput: string;
     ColorPlaceholder: string;
     ColorRequired: string;
+    CouldNotCreate: string;
+    CreatedTitle: string;
     CreateFailed: string;
     CreateGroup: string;
     EmojiRequired: string;
@@ -945,7 +972,6 @@ export type GroupsPageCatalog = {
     NoContactsFound: string;
     SearchingLabel: string;
     SuccessDescription: string;
-    SuccessTitle: string;
     Title: string;
   };
   AddPeopleModal: {
@@ -959,6 +985,7 @@ export type GroupsPageCatalog = {
     AllAlreadyInGroup: string;
     Cancel: string;
     Close: string;
+    CouldNotAdd: string;
     EmptyState: string;
     ErrorTitle: string;
     LoadError: string;
@@ -971,9 +998,6 @@ export type GroupsPageCatalog = {
     SearchingLabel: string;
     SkippedAlreadyInGroup_one: string;
     SkippedAlreadyInGroup_other: string;
-    SuccessMessage_one: string;
-    SuccessMessage_other: string;
-    SuccessTitle: string;
     Title: string;
   };
   AddPeopleToGroup: string;
@@ -981,14 +1005,19 @@ export type GroupsPageCatalog = {
   ContactCount_other: string;
   CreateNewGroup: string;
   DeleteGroup: {
+    CouldNotDelete: string;
     ErrorDescription: string;
     LoadingDescription: string;
     Message: string;
     SuccessDescription: string;
     Title: string;
   };
+  DescriptionLabel: string;
+  DescriptionPlaceholder: string;
   Duplicate: string;
   DuplicateGroup: {
+    CouldNotDuplicate: string;
+    CreatedTitle: string;
     DuplicatedName: string;
     ErrorDescription: string;
     LoadingDescription: string;
@@ -1000,6 +1029,7 @@ export type GroupsPageCatalog = {
     ColorInput: string;
     ColorPlaceholder: string;
     ColorRequired: string;
+    CouldNotSave: string;
     EmojiRequired: string;
     ErrorTitle: string;
     LabelInput: string;
@@ -1010,7 +1040,6 @@ export type GroupsPageCatalog = {
     LoadingTitle: string;
     SaveChanges: string;
     SuccessDescription: string;
-    SuccessTitle: string;
     Title: string;
     UpdateFailed: string;
   };
@@ -1018,7 +1047,6 @@ export type GroupsPageCatalog = {
   EmojiLabel: string;
   EmojiSearchPlaceholder: string;
   EmojiSelectPlaceholder: string;
-  Empty: string;
   FallbackTitle: string;
   HeaderDescription: string;
   SortMenu: {
@@ -1061,6 +1089,7 @@ export type HomePageCatalog = {
   ProgressRail: {
     AwaitingExport: string;
     ChoosePlatform: string;
+    CouldNotDismiss: string;
     Dismiss: string;
     HaveZipFile: string;
     Instagram: string;
@@ -1135,10 +1164,13 @@ export type ChatPageCatalog = {
   contactPhone: string;
   copyMessage: string;
   copyMessageSuccess: string;
+  couldNotDeleteSession: string;
+  couldNotSendMessage: string;
+  couldNotSpeakMessage: string;
+  couldNotStartDictation: string;
   deleteSession: string;
   deleteSessionConfirm: string;
   deleteSessionError: string;
-  deleteSessionSuccess: string;
   description: string;
   dictateBusy: string;
   dictateDenied: string;
@@ -1237,16 +1269,20 @@ export type CheckoutCatalog = {
 
 export type InteractionsPageCatalog = {
   ActivityCreated: string;
+  ActivityCreatedTitle: string;
   ActivityDeleted: string;
   ActivityDetailNotePlaceholder: string;
   ActivityDuplicated: string;
-  ActivityUpdated: string;
   ActivityUpdateFailed: string;
   AddActivity: string;
   AddParticipantsPlaceholder: string;
   AlreadySelected: string;
   Attendees: string;
   Cancel: string;
+  CouldNotCreate: string;
+  CouldNotDelete: string;
+  CouldNotDuplicate: string;
+  CouldNotUpdate: string;
   CreateActivityFailed: string;
   CreateNewPersonFallback: string;
   DateFilter: string;
@@ -1281,12 +1317,9 @@ export type InteractionsPageCatalog = {
   InvalidDateRange: string;
   KeepInTouchFrequency: string;
   KeepInTouchNone: string;
-  KeepInTouchUpdated: string;
-  KeepInTouchUpdatedDescription: string;
   KeepInTouchUpdateFailed: string;
   LastInteractionInput: string;
   LastInteractionManual: string;
-  LastInteractionUpdated: string;
   LastInteractionUpdateFailed: string;
   LastInteractionViaActivity: string;
   LoadingMoreLabel: string;
@@ -1310,7 +1343,6 @@ export type InteractionsPageCatalog = {
   SearchingLabel: string;
   SearchPlaceholder: string;
   StartDateLabel: string;
-  SuccessTitle: string;
   TableColumnActions: string;
   Title: string;
   TitlePlaceholder: string;
@@ -1335,6 +1367,8 @@ export type InteractionTypesCatalog = {
 };
 
 export type KeepInTouchCatalog = {
+  CouldNotMarkComplete: string;
+  CouldNotUpdateFrequency: string;
   DateTooltipFuture: string;
   Description: string;
   DueDateLabel: string;
@@ -1348,7 +1382,6 @@ export type KeepInTouchCatalog = {
   FrequencyBiweekly: string;
   FrequencyNone: string;
   FrequencyQuarterly: string;
-  FrequencyUpdated: string;
   FrequencyUpdateFailed: string;
   FrequencyWeekly: string;
   FrequencyYearly: string;
@@ -1362,7 +1395,6 @@ export type KeepInTouchCatalog = {
   MarkAsDoneFor: string;
   MarkComplete: string;
   MarkCompleteFailed: string;
-  MarkCompleteSuccess: string;
   NextDue: string;
   OverdueBy: string;
   OverdueBy_one: string;
@@ -1429,26 +1461,49 @@ export type LoginPageCatalog = {
   };
   CheckYourEmail: string;
   CheckYourEmailBody: string;
-  ConfirmDescription: string;
+  CheckYourEmailText: string;
+  ConfirmActions: {
+    add_passkey: string;
+    create_api_key: string;
+    create_carddav_device: string;
+    delete_account: string;
+    link_github: string;
+    link_linkedin: string;
+    revoke_api_key: string;
+    revoke_carddav_device: string;
+    revoke_mcp_consent: string;
+    rotate_carddav_device: string;
+    unlink_github: string;
+    unlink_linkedin: string;
+  };
+  ConfirmCheckYourEmailText: string;
   ConfirmMismatch: string;
   ConfirmStillStale: string;
   ConfirmTitle: string;
+  ConnectDescription: string;
+  ConnectTitle: string;
   ContinueWith: string;
   ContinueWithEmail: string;
   ContinueWithPasskey: string;
   Description: string;
   EmailLabel: string;
+  EmailMeALink: string;
   EmailPlaceholder: string;
   EmailSignInUnavailable: string;
+  EmailStepDescription: string;
+  EmailStepTitle: string;
   FormTitle: string;
   InvalidLinkBody: string;
+  InvalidLinkText: string;
   InvalidLinkTitle: string;
   LastUsed: string;
   LoadingContinueWith: string;
   LoadingContinueWithPasskey: string;
   LoadingSendLoginLink: string;
+  LogInAnotherWay: string;
   LogoAriaLabel: string;
   NoPasskeyFound: string;
+  OpenLinkOnThisDevice: string;
   OpenLinkOnThisDeviceOauth: string;
   Or: string;
   PasskeySignInFailed: string;
@@ -1475,6 +1530,7 @@ export type LoginPageCatalog = {
   Title: string;
   UnexpectedError: string;
   UnexpectedErrorMessage: string;
+  UseAnotherEmail: string;
 };
 
 export type MagicLinkEmailCatalog = {
@@ -1502,6 +1558,7 @@ export type MapCommonCatalog = {
 export type MapPageCatalog = {
   AddressSearchPlaceholder: string;
   Back: string;
+  CouldNotFindLocation: string;
   Empty: string;
   MyLocation: string;
   MyLocationDenied: string;
@@ -1545,6 +1602,7 @@ export type MergeWithModalCatalog = {
   Cancel: string;
   ConflictHint: string;
   Continue: string;
+  CouldNotMerge: string;
   DifferentPeopleError: string;
   ErrorTitle: string;
   Fields: {
@@ -1600,7 +1658,24 @@ export type MergeWithModalCatalog = {
     Process: string;
     Resolve: string;
   };
-  SuccessTitle: string;
+};
+
+export type MissingPageCatalog = {
+  ChatAction: string;
+  ChatText: string;
+  ChatTitle: string;
+  GroupAction: string;
+  GroupText: string;
+  GroupTitle: string;
+  PageAction: string;
+  PageText: string;
+  PageTextWithoutMenu: string;
+  PageTitle: string;
+  PersonAction: string;
+  PersonText: string;
+  PersonTitle: string;
+  SettingsAction: string;
+  SettingsText: string;
 };
 
 export type MobileAuthCatalog = {
@@ -1835,7 +1910,6 @@ export type MobileSettingsCatalog = {
   DateFormatLocale: string;
   DateFormatMdy: string;
   DateFormatSelectLabel: string;
-  DateFormatUpdatedDescription: string;
   DateFormatYmd: string;
   Docs: string;
   External: string;
@@ -1846,7 +1920,6 @@ export type MobileSettingsCatalog = {
   GroupSortCountDesc: string;
   GroupSortRecentOpened: string;
   GroupSortSelectLabel: string;
-  GroupSortUpdatedDescription: string;
   Groups: string;
   GroupsLoadErrorDescription: string;
   GroupsLoadErrorTitle: string;
@@ -1856,9 +1929,7 @@ export type MobileSettingsCatalog = {
   LanguageLoadErrorDescription: string;
   LanguageLoadErrorTitle: string;
   LanguageSelectLabel: string;
-  LanguageUpdatedDescription: string;
   LeftSwipe: string;
-  LeftSwipeUpdatedDescription: string;
   Legal: string;
   Links: string;
   LoadErrorTitle: string;
@@ -1882,7 +1953,6 @@ export type MobileSettingsCatalog = {
   RecheckConnection: string;
   Repository: string;
   RightSwipe: string;
-  RightSwipeUpdatedDescription: string;
   ServerStatusChecking: string;
   ServerStatusConnected: string;
   ServerStatusOffline: string;
@@ -1896,13 +1966,10 @@ export type MobileSettingsCatalog = {
   ThemeDark: string;
   ThemeLight: string;
   ThemeMatchSystem: string;
-  ThemeUpdatedDescription: string;
   TimeFormat12h: string;
   TimeFormat24h: string;
   TimeFormatSelectLabel: string;
-  TimeFormatUpdatedDescription: string;
   TimezoneSelectLabel: string;
-  TimezoneUpdatedDescription: string;
   Title: string;
   ToastSavedHeadline: string;
   Website: string;
@@ -1950,10 +2017,7 @@ export type NotesEditorCatalog = {
   BulletList: string;
   BulletListHint: string;
   ClearFormatting: string;
-  CopiedHtml: string;
-  CopiedMarkdown: string;
   CopiedTitle: string;
-  CopyAction: string;
   CopyHtml: string;
   CopyMarkdown: string;
   Divider: string;
@@ -2053,20 +2117,25 @@ export type NotFoundPageCatalog = {
 };
 
 export type OAuthConsentCatalog = {
+  AccountText: string;
   Approve: string;
   ChromeExtensionClientName: string;
+  ConnectedTitle: string;
+  ConnectTitle: string;
+  DeniedTitle: string;
   Deny: string;
-  Description: string;
   ErrorTitle: string;
-  InvalidRequest: string;
+  FailedText: string;
+  FailedTitle: string;
   LoopbackWarning: string;
-  MissingAuthorizationId: string;
   PermissionFullDescription: string;
   PermissionFullLabel: string;
   PermissionLabel: string;
   PermissionReadDescription: string;
   PermissionReadLabel: string;
   RequestedPermissions: string;
+  ReturningText: string;
+  ReturnText: string;
   Scopes: {
     "api:access": string;
     email: string;
@@ -2077,13 +2146,13 @@ export type OAuthConsentCatalog = {
     phone: string;
     profile: string;
   };
-  Title: string;
   UnexpectedError: string;
   UnknownClientName: string;
   WebappClientName: string;
 };
 
 export type OnboardingCatalog = {
+  CouldNotFinish: string;
   Import: {
     ChoosePlatform: string;
     Description: string;
@@ -2138,6 +2207,8 @@ export type PeoplePageCatalog = {
   AddContactModal: {
     AddToBondery: string;
     Cancel: string;
+    CouldNotCreate: string;
+    CreatedTitle: string;
     CreateFailed: string;
     ErrorTitle: string;
     FullNameInput: string;
@@ -2149,11 +2220,11 @@ export type PeoplePageCatalog = {
     NameRequired: string;
     NameTooLong: string;
     SuccessDescription: string;
-    SuccessTitle: string;
     Title: string;
   };
   AddPerson: string;
   DeleteContact: {
+    CouldNotDelete: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
@@ -2162,13 +2233,14 @@ export type PeoplePageCatalog = {
     Title: string;
   };
   DeleteContacts: {
+    CouldNotDelete_one: string;
+    CouldNotDelete_other: string;
     ErrorDescription: string;
     LoadingDescription: string;
     LoadingTitle: string;
     Message_one: string;
     Message_other: string;
     MessageAllMatching: string;
-    SuccessDescription: string;
     Title_one: string;
     Title_other: string;
     TitleAllMatching: string;
@@ -2196,12 +2268,12 @@ export type PeopleSearchSpotlightCatalog = {
 };
 
 export type PersonRelationshipsCatalog = {
+  ActionsLabel: string;
   AddAction: string;
   AddHint: string;
+  AddRelationshipAction: string;
   CreateError: string;
-  CreateSuccess: string;
   DeleteError: string;
-  DeleteSuccess: string;
   Empty: string;
   ErrorTitle: string;
   IsLabel: string;
@@ -2220,7 +2292,6 @@ export type PersonRelationshipsCatalog = {
   SearchingLabel: string;
   SearchPlaceholder: string;
   ShowOnGraph: string;
-  SuccessTitle: string;
   Title: string;
   Types: {
     child: string;
@@ -2236,7 +2307,6 @@ export type PersonRelationshipsCatalog = {
     spouse: string;
   };
   UpdateError: string;
-  UpdateSuccess: string;
 };
 
 export type PersonTabsCatalog = {
@@ -2268,14 +2338,15 @@ export type ReminderDigestEmailCatalog = {
 
 export type SettingsPageCatalog = {
   AiAssistants: {
+    AddAssistantButton: string;
     AddToChatGptButton: string;
     AddToClaudeButton: string;
     AddToGrokButton: string;
     AddToHermesButton: string;
     AssistantLinksTitle: string;
-    ClientsLabel: string;
     CopiedButton: string;
     CopyButton: string;
+    CouldNotRevoke: string;
     Description: string;
     EmptyTitle: string;
     GrantedAt: string;
@@ -2294,9 +2365,8 @@ export type SettingsPageCatalog = {
     RevokeMessage: string;
     RevokeTitle: string;
     RevokeTooltip: string;
-    TileTooltip: string;
+    SectionDescription: string;
     Title: string;
-    UrlCopiedDescription: string;
     UrlCopiedTitle: string;
     UrlCopyFailedDescription: string;
     UrlCopyFailedTitle: string;
@@ -2305,6 +2375,7 @@ export type SettingsPageCatalog = {
     Cancel: string;
     CopiedButton: string;
     CopyButton: string;
+    CouldNotRevoke: string;
     CreateButton: string;
     CreateErrorDescription: string;
     CreateErrorTitle: string;
@@ -2335,14 +2406,9 @@ export type SettingsPageCatalog = {
     PermissionReadLabel: string;
     RevealAlertDescription: string;
     RevealAlertTitle: string;
-    RevokeTooltip: string;
     SaveButton: string;
     SecretCodeLabel: string;
     TestRequestLabel: string;
-    Title: string;
-  };
-  Apps: {
-    Description: string;
     Title: string;
   };
   CardDav: {
@@ -2358,16 +2424,18 @@ export type SettingsPageCatalog = {
     ConnectedDescription: string;
     ConnectedTitle: string;
     ContinueButton: string;
+    CouldNotDisconnect: string;
+    CouldNotLoadDevices: string;
+    CouldNotResume: string;
     CreateButton: string;
     CreateErrorTitle: string;
     CreateModalTitle: string;
     DeleteMessage: string;
-    DeviceActionsLabel: string;
-    DevicesLabel: string;
     DisconnectDeviceAction: string;
     DisconnectDeviceConfirm: string;
     DisconnectDeviceTitle: string;
     EditErrorTitle: string;
+    EmptyTitle: string;
     FullUrlField: string;
     HideLabel: string;
     LastSynced: string;
@@ -2398,8 +2466,9 @@ export type SettingsPageCatalog = {
     RotateDescription: string;
     RotateErrorTitle: string;
     RotateTooltip: string;
+    SectionDescription: string;
+    SectionTitle: string;
     ServerField: string;
-    SetUpAction: string;
     ShowLabel: string;
     StaleTooltip: string;
     StaysItem1: string;
@@ -2414,7 +2483,6 @@ export type SettingsPageCatalog = {
     TabIphone: string;
     TabOther: string;
     ThunderbirdStepAdd: string;
-    TileTooltip: string;
     UrlHostnameField: string;
     UserNameField: string;
     UsernameDescription: string;
@@ -2425,8 +2493,13 @@ export type SettingsPageCatalog = {
     WaitingTimeout: string;
     WaitingTitle: string;
   };
+  Connections: {
+    ActionsLabel: string;
+    Rename: string;
+  };
   DataManagement: {
     AccountDeleted: string;
+    AccountTitle: string;
     BonderyImport: {
       CardTitle: string;
       CheckingBody: string;
@@ -2473,6 +2546,10 @@ export type SettingsPageCatalog = {
     };
     CategoryContacts: string;
     CategorySocials: string;
+    Connections: {
+      Title: string;
+    };
+    CouldNotDeleteAccount: string;
     DeleteAccount: string;
     DeleteAccountDescription: string;
     DeleteButton: string;
@@ -2483,6 +2560,9 @@ export type SettingsPageCatalog = {
     DeleteError: string;
     DeleteSuccess: string;
     DeletingAccount: string;
+    Destinations: {
+      Title: string;
+    };
     Export: {
       BlockedBody: string;
       BlockedTitle: string;
@@ -2658,6 +2738,7 @@ export type SettingsPageCatalog = {
     };
     PleaseWait: string;
     ProductAnalytics: {
+      CouldNotUpdate: string;
       Description: string;
       SwitchLabel: string;
       Title: string;
@@ -2668,6 +2749,11 @@ export type SettingsPageCatalog = {
     SignOutDescription: string;
     SignOutError: string;
     SignOutWait: string;
+    Sources: {
+      ContinuousDescription: string;
+      ContinuousTitle: string;
+      Title: string;
+    };
     ThunderbirdImport: {
       AndMore: string;
       Back: string;
@@ -2838,9 +2924,8 @@ export type SettingsPageCatalog = {
     ConnectAction: string;
     Connected: string;
     Connecting: string;
+    CouldNotLink: string;
     DesktopApp: string;
-    DesktopAppInstalledTooltip: string;
-    DesktopAppTileTooltip: string;
     ExtensionModalTitle: string;
     GitHub: string;
     InstallAction: string;
@@ -2850,7 +2935,6 @@ export type SettingsPageCatalog = {
     LinkedButCannotUnlink: string;
     LinkedIn: string;
     LinkingAccount: string;
-    ManageAction: string;
     MustHaveOneMethod: string;
     NotConnected: string;
     NotInstalled: string;
@@ -2871,31 +2955,37 @@ export type SettingsPageCatalog = {
     UnlinkAction: string;
     UnlinkConfirmation: string;
     UnlinkError: string;
-    UnlinkSuccess: string;
+  };
+  Navigation: {
+    Advanced: string;
+    General: string;
+    InstallApp: string;
   };
   Preferences: {
+    CouldNotUpdateDateFormat: string;
+    CouldNotUpdateDefaultPhoneCountry: string;
+    CouldNotUpdateLanguage: string;
+    CouldNotUpdateReminderTime: string;
+    CouldNotUpdateTheme: string;
+    CouldNotUpdateTimeFormat: string;
+    CouldNotUpdateTimezone: string;
     Dark: string;
     DateFormat: string;
     DateFormatDmy: string;
     DateFormatLocale: string;
     DateFormatMdy: string;
     DateFormatSearch: string;
-    DateFormatTooltip: string;
     DateFormatUpdateError: string;
-    DateFormatUpdateSuccess: string;
     DateFormatYmd: string;
     DefaultPhoneCountry: string;
     DefaultPhoneCountrySearch: string;
     DefaultPhoneCountryTooltip: string;
     DefaultPhoneCountryUpdateError: string;
-    DefaultPhoneCountryUpdateSuccess: string;
     InvalidReminderTime: string;
     Language: string;
     LanguageDescription: string;
     LanguageSearch: string;
-    LanguageTooltip: string;
     LanguageUpdateError: string;
-    LanguageUpdateSuccess: string;
     Light: string;
     PleaseWait: string;
     PresetAfternoon: string;
@@ -2905,27 +2995,19 @@ export type SettingsPageCatalog = {
     ReminderTimeDescription: string;
     ReminderTimeTooltip: string;
     ReminderTimeUpdateError: string;
-    ReminderTimeUpdateSuccess: string;
     System: string;
     Theme: string;
-    ThemeTooltip: string;
     ThemeUpdateError: string;
-    ThemeUpdateSuccess: string;
     TimeFormat: string;
     TimeFormat12h: string;
     TimeFormat24h: string;
-    TimeFormatTooltip: string;
     TimeFormatUpdateError: string;
-    TimeFormatUpdateSuccess: string;
     Timezone: string;
     TimezoneDescription: string;
     TimezoneSearch: string;
     TimezoneTooltip: string;
     TimezoneUpdateError: string;
-    TimezoneUpdateSuccess: string;
     Title: string;
-    UpdateError: string;
-    UpdateSuccess: string;
     UpdatingDateFormat: string;
     UpdatingDefaultPhoneCountry: string;
     UpdatingLanguage: string;
@@ -2940,6 +3022,8 @@ export type SettingsPageCatalog = {
     ConfirmPhoto: string;
     ConnectedAccounts: string;
     ConnectedAccountsDescription: string;
+    CouldNotResumeAction: string;
+    CouldNotUnlinkAccount: string;
     CurrentlySelected: string;
     DragImageHere: string;
     Email: string;
@@ -2951,15 +3035,15 @@ export type SettingsPageCatalog = {
     Language: string;
     LanguageSearch: string;
     LanguageUpdateError: string;
-    LanguageUpdateSuccess: string;
     MiddleNames: string;
     NameUpdateError: string;
-    NameUpdateSuccess: string;
     Passkeys: {
       Add: string;
+      CouldNotDelete: string;
+      CouldNotName: string;
+      CouldNotRename: string;
       CreateErrorDescription: string;
       CreateErrorTitle: string;
-      DeleteAriaLabel: string;
       DeleteMessage: string;
       DeleteTitle: string;
       Description: string;
@@ -2971,26 +3055,21 @@ export type SettingsPageCatalog = {
       NameField: string;
       NameTemplate: string;
       NeverUsed: string;
-      RevokeTooltip: string;
       Title: string;
       UnsupportedTooltip: string;
     };
     PhotoUpdateError: string;
-    PhotoUpdateSuccess: string;
     PleaseWait: string;
     Surname: string;
     Timezone: string;
     TimezoneSearch: string;
     TimezoneUpdateError: string;
-    TimezoneUpdateSuccess: string;
     Title: string;
     TitleModal: string;
     UnlinkAccountButton: string;
     UnlinkAccountMessage: string;
     UnlinkAccountTitle: string;
-    UpdateError: string;
     UpdateProfilePhoto: string;
-    UpdateSuccess: string;
     UpdatingLanguage: string;
     UpdatingTimezone: string;
     UploadingPhoto: string;
@@ -3023,11 +3102,8 @@ export type SettingsPageCatalog = {
     UpgradeToPremium: string;
   };
   Support: {
-    ContactDescription: string;
     ContactTitle: string;
-    DocumentationDescription: string;
     DocumentationTitle: string;
-    FeedbackDescription: string;
     FeedbackTitle: string;
     Title: string;
   };
@@ -3062,6 +3138,7 @@ export type ShareContactModalCatalog = {
   AvatarDescription: string;
   AvatarRequiredTooltip: string;
   CancelButton: string;
+  CouldNotShare: string;
   ErrorDescription: string;
   ErrorTitle: string;
   Fields: {
@@ -3098,6 +3175,7 @@ export type ShareContactModalCatalog = {
   SendCopyCheckbox: string;
   SendCopyTooltip: string;
   SendingButton: string;
+  SharedTitle: string;
   SubmitButton: string;
   SubmitButtonWithCount_one: string;
   SubmitButtonWithCount_other: string;
@@ -3109,7 +3187,6 @@ export type SingleContactPageCatalog = {
   Description: string;
   DetailsPageTitle: string;
   FirstNameRequired: string;
-  LanguageUpdated: string;
   LanguageUpdateFailed: string;
   lessThanMinuteAgo: string;
   MyselfPageDescription: string;
@@ -3121,12 +3198,8 @@ export type SingleContactPageCatalog = {
   NotesPlaceholder: string;
   NotesSaved: string;
   PersonFallbackTitle: string;
-  PersonNotFound: string;
-  PersonNotFoundDescription: string;
-  PersonNotSelected: string;
   ProfileNotFound: string;
   ProfileNotFoundDescription: string;
-  TimezoneUpdated: string;
   TimezoneUpdateFailed: string;
   Title: string;
   ValidationErrorTitle: string;
@@ -3175,7 +3248,6 @@ export type SocialsCatalog = {
   TooltipSignal: string;
   TooltipWhatsApp: string;
   UpdateError: string;
-  UpdateSuccess: string;
   ValidationErrorTitle: string;
   ViewAllEmails: string;
   ViewAllPhones: string;
@@ -3188,7 +3260,6 @@ export type SocialsCatalog = {
 export type TagsInputCatalog = {
   AddError: string;
   AddNewTagTooltip: string;
-  AddSuccess: string;
   AddTagTooltip: string;
   CreateError: string;
   CreateNewTagEmpty: string;
@@ -3211,12 +3282,12 @@ export type TagsInputCatalog = {
 export type TagsSettingsCatalog = {
   AddFirstPersonPlaceholder: string;
   AddNewTag: string;
+  AddPeopleErrorDescription: string;
+  AddPeopleErrorTitle: string;
   CancelButton: string;
   ClickToEdit: string;
   ColorLabel: string;
   CreateButton: string;
-  CreateSuccessDescription: string;
-  CreateSuccessTitle: string;
   CreateTitle: string;
   DeleteButton: string;
   DeleteConfirmButton: string;
@@ -3224,31 +3295,30 @@ export type TagsSettingsCatalog = {
   DeleteConfirmTitle: string;
   DeleteErrorDescription: string;
   DeleteErrorTitle: string;
-  DeleteSuccessDescription: string;
-  DeleteSuccessTitle: string;
+  Description: string;
   EditTitle: string;
   LabelLabel: string;
   LabelPlaceholder: string;
   LoadContactsErrorDescription: string;
-  LoadContactsErrorTitle: string;
+  LoadErrorTitle: string;
   LoadingMoreLabel: string;
   LoadMembersErrorDescription: string;
-  LoadMembersErrorTitle: string;
   LoadMoreError: string;
   LoadMoreRetry: string;
   ManageTags: string;
   NoPeopleFound: string;
+  NoPeopleYet: string;
   PeopleWithTagLabel: string;
   SaveButton: string;
   SaveErrorDescription: string;
   SaveErrorTitle: string;
-  SaveSuccessDescription: string;
-  SaveSuccessTitle: string;
   SavingDescription: string;
   SavingTitle: string;
   SearchingLabel: string;
   TagExists: string;
   Title: string;
+  UpdatePeopleErrorDescription: string;
+  UpdatePeopleErrorTitle: string;
 };
 
 export type TrialEndingEmailCatalog = {
@@ -3398,6 +3468,8 @@ export type WebsiteDocsCatalog = {
     Title: string;
   };
   Copy: {
+    CodeCopied: string;
+    CodeCopy: string;
     CopyMarkdown: string;
     FailedLinkDescription: string;
     FailedMarkdownDescription: string;
@@ -3436,7 +3508,12 @@ export type WebsiteDocsCatalog = {
   };
   NotFound: {
     Description: string;
-    Introduction: string;
+    GettingStarted: string;
+    Greeting: string;
+    HowToGuides: string;
+    LinksAria: string;
+    Read: string;
+    SelfHosting: string;
     Title: string;
   };
   Og: {
@@ -3792,7 +3869,12 @@ export type WebsiteLegalCatalog = {
 
 export type WebsiteNotFoundCatalog = {
   BackToHome: string;
+  ContactUs: string;
   Description: string;
+  Greeting: string;
+  Heading: string;
+  Read: string;
+  Text: string;
   Title: string;
 };
 
@@ -3822,6 +3904,7 @@ export interface Catalog {
   "ContactPreferenceSection": ContactPreferenceSectionCatalog;
   "ContactsTable": ContactsTableCatalog;
   "EmailChrome": EmailChromeCatalog;
+  "EmptyPage": EmptyPageCatalog;
   "EnrichFromLinkedIn": EnrichFromLinkedInCatalog;
   "EnrichRecommendationCard": EnrichRecommendationCardCatalog;
   "ExtensionPopup": ExtensionPopupCatalog;
@@ -3847,6 +3930,7 @@ export interface Catalog {
   "MapCommon": MapCommonCatalog;
   "MapPage": MapPageCatalog;
   "MergeWithModal": MergeWithModalCatalog;
+  "MissingPage": MissingPageCatalog;
   "MobileAuth": MobileAuthCatalog;
   "MobileColorPicker": MobileColorPickerCatalog;
   "MobileContactDetail": MobileContactDetailCatalog;

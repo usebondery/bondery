@@ -1,12 +1,14 @@
 "use client";
 
 import type { MantineSpacing } from "@mantine/core";
-import { Button, Flex, Group, Stack, Switch, VisuallyHidden } from "@mantine/core";
+import { Box, Button, Group, Stack, Switch, VisuallyHidden } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { IconCheck, IconTrash } from "@tabler/icons-react";
 import { type ReactElement, type ReactNode, useId } from "react";
+import { PHONE_MEDIA_QUERY } from "#utils/phoneMediaQuery.js";
 
-/** Equal-width actions below `sm`. Hug content from `sm` up. */
-const MOBILE_EQUAL_BUTTON_FLEX = { base: 1, sm: "none" } as const;
+/** Phone actions are full-width pills with a 44px touch target. */
+const PHONE_BUTTON_PROPS = { fullWidth: true, h: "2.75rem", radius: "xl", size: "md" } as const;
 
 export interface ModalFooterProps {
   actionColor?: string;
@@ -40,6 +42,13 @@ export interface ModalFooterProps {
   onDanger?: () => void;
 }
 
+/**
+ * Modal actions. From `sm` up they sit in one row with the primary action last.
+ *
+ * Below `sm` they stack as full-width pills: the primary action first, then Cancel or Back, then
+ * the danger action. The two layouts differ in DOM order, not only in CSS, so the focus order
+ * always matches what the reader sees.
+ */
 export function ModalFooter({
   mt = "md",
   dangerLabel,
@@ -72,18 +81,19 @@ export function ModalFooter({
   actionDisabled,
 }: ModalFooterProps): ReactElement {
   const createMoreDescriptionId = useId();
+  const isPhone = useMediaQuery(PHONE_MEDIA_QUERY, false, { getInitialValueInEffect: false });
+  const buttonLayoutProps = isPhone ? PHONE_BUTTON_PROPS : {};
   const showDanger = Boolean(dangerLabel && onDanger);
   const showBack = Boolean(backLabel && onBack);
   const showCancel = Boolean(cancelLabel && onCancel);
   const showAction = Boolean(actionLabel);
-  const showRightCluster = showCancel || showAction;
   const singleAction = showAction && !showCancel && !showBack && !showDanger;
-  const showCreateMore = !showDanger && !showBack && Boolean(createMoreLabel && onCreateMoreChange);
+  const showCreateMore =
+    !singleAction && !showDanger && !showBack && Boolean(createMoreLabel && onCreateMoreChange);
   const resolvedActionLeftSection = singleAction
     ? actionLeftSection
     : actionLeftSection ||
       (!actionRightSection && showAction ? <IconCheck size={16} /> : undefined);
-  const resolvedDangerLeftSection = dangerLeftSection ?? <IconTrash size={16} />;
 
   const actionSharedProps = {
     children: actionLabel,
@@ -94,113 +104,119 @@ export function ModalFooter({
     rightSection: actionRightSection,
     variant: actionVariant,
   };
-  const renderActionButton = (layoutProps: {
-    flex?: typeof MOBILE_EQUAL_BUTTON_FLEX;
-    fullWidth?: boolean;
-  }) =>
+  const renderActionButton = () =>
     actionHref ? (
       <Button
         component="a"
         href={actionHref}
         rel={actionRel}
         target={actionTarget}
-        {...layoutProps}
+        {...buttonLayoutProps}
         {...actionSharedProps}
       />
     ) : (
-      <Button onClick={onAction} type={actionType} {...layoutProps} {...actionSharedProps} />
+      <Button onClick={onAction} type={actionType} {...buttonLayoutProps} {...actionSharedProps} />
     );
 
-  if (singleAction) {
-    return <Stack mt={mt}>{renderActionButton({ fullWidth: true })}</Stack>;
+  const actionButton = showAction ? renderActionButton() : null;
+  const cancelButton = showCancel ? (
+    <Button
+      disabled={cancelDisabled}
+      onClick={onCancel}
+      type="button"
+      variant="default"
+      {...buttonLayoutProps}
+    >
+      {cancelLabel}
+    </Button>
+  ) : null;
+  const backButton = showBack ? (
+    <Button
+      disabled={backDisabled}
+      leftSection={backLeftSection}
+      onClick={onBack}
+      type="button"
+      variant="default"
+      {...buttonLayoutProps}
+    >
+      {backLabel}
+    </Button>
+  ) : null;
+  const dangerButton = showDanger ? (
+    <Button
+      color="red"
+      disabled={dangerDisabled}
+      leftSection={dangerLeftSection ?? <IconTrash size={16} />}
+      onClick={onDanger}
+      type="button"
+      variant="light"
+      {...buttonLayoutProps}
+    >
+      {dangerLabel}
+    </Button>
+  ) : null;
+  const createMoreSwitch =
+    showCreateMore && onCreateMoreChange ? (
+      <Box style={{ flexShrink: 0 }}>
+        <Switch
+          aria-describedby={createMoreAriaDescription ? createMoreDescriptionId : undefined}
+          checked={createMoreChecked}
+          disabled={createMoreDisabled}
+          label={createMoreLabel}
+          onChange={(event) => onCreateMoreChange(event.currentTarget.checked)}
+          size="sm"
+          styles={{ label: { whiteSpace: "nowrap" } }}
+        />
+        {createMoreAriaDescription ? (
+          <VisuallyHidden id={createMoreDescriptionId}>{createMoreAriaDescription}</VisuallyHidden>
+        ) : null}
+      </Box>
+    ) : null;
+
+  if (isPhone) {
+    return (
+      <Stack className="modalFooter" gap="xs" mt={mt}>
+        {createMoreSwitch}
+        {actionButton}
+        {cancelButton}
+        {backButton}
+        {dangerButton}
+      </Stack>
+    );
   }
 
-  const resolveLeftSlot = () => {
-    if (showDanger || showBack) {
-      return (
-        <Group gap="sm" w={{ base: "100%", sm: "auto" }} wrap="nowrap">
-          {showDanger ? (
-            <Button
-              color="red"
-              disabled={dangerDisabled}
-              flex={MOBILE_EQUAL_BUTTON_FLEX}
-              leftSection={resolvedDangerLeftSection}
-              onClick={onDanger}
-              type="button"
-              variant="light"
-            >
-              {dangerLabel}
-            </Button>
-          ) : null}
-          {showBack ? (
-            <Button
-              disabled={backDisabled}
-              flex={MOBILE_EQUAL_BUTTON_FLEX}
-              leftSection={backLeftSection}
-              onClick={onBack}
-              variant="default"
-            >
-              {backLabel}
-            </Button>
-          ) : null}
-        </Group>
-      );
-    }
-    if (showCreateMore && onCreateMoreChange) {
-      return (
-        <Group gap="sm" style={{ flexShrink: 0 }} wrap="nowrap">
-          <Switch
-            aria-describedby={createMoreAriaDescription ? createMoreDescriptionId : undefined}
-            checked={createMoreChecked}
-            disabled={createMoreDisabled}
-            label={createMoreLabel}
-            onChange={(event) => onCreateMoreChange(event.currentTarget.checked)}
-            size="sm"
-            styles={{ label: { whiteSpace: "nowrap" } }}
-          />
-          {createMoreAriaDescription ? (
-            <VisuallyHidden id={createMoreDescriptionId}>
-              {createMoreAriaDescription}
-            </VisuallyHidden>
-          ) : null}
-        </Group>
-      );
-    }
-    return null;
-  };
-  const leftSlot = resolveLeftSlot();
+  if (singleAction) {
+    return (
+      <Stack className="modalFooter" mt={mt}>
+        {actionButton}
+      </Stack>
+    );
+  }
+
+  const hasLeftCluster = showDanger || showBack || showCreateMore;
 
   return (
-    <Flex
-      align={{ base: "stretch", sm: "center" }}
-      direction={{ base: "column", sm: "row" }}
+    <Group
+      className="modalFooter"
       gap="sm"
-      justify={
-        showDanger || showBack || showCreateMore
-          ? { base: "flex-start", sm: "space-between" }
-          : "flex-end"
-      }
+      justify={hasLeftCluster ? "space-between" : "flex-end"}
       mt={mt}
       w="100%"
+      wrap="nowrap"
     >
-      {leftSlot}
-
-      {showRightCluster ? (
-        <Group gap="sm" justify="flex-end" w={{ base: "100%", sm: "auto" }} wrap="nowrap">
-          {showCancel ? (
-            <Button
-              disabled={cancelDisabled}
-              flex={MOBILE_EQUAL_BUTTON_FLEX}
-              onClick={onCancel}
-              variant="default"
-            >
-              {cancelLabel}
-            </Button>
-          ) : null}
-
-          {showAction ? renderActionButton({ flex: MOBILE_EQUAL_BUTTON_FLEX }) : null}
+      {hasLeftCluster ? (
+        <Group gap="sm" wrap="nowrap">
+          {dangerButton}
+          {backButton}
+          {createMoreSwitch}
         </Group>
       ) : null}
-    </Flex>
+      {showCancel || showAction ? (
+        <Group gap="sm" justify="flex-end" wrap="nowrap">
+          {cancelButton}
+          {actionButton}
+        </Group>
+      ) : null}
+    </Group>
   );
 }

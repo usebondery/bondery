@@ -1,6 +1,6 @@
 # Import flow (product)
 
-LinkedIn, Instagram, vCard, and Bondery JSON imports — shared between **onboarding step 3** (LinkedIn/Instagram) and **Settings → Data management**.
+LinkedIn, Instagram, vCard, and Bondery JSON imports — shared between **onboarding step 3** (LinkedIn/Instagram) and **Settings → Sources**.
 
 ---
 
@@ -9,12 +9,14 @@ LinkedIn, Instagram, vCard, and Bondery JSON imports — shared between **onboar
 | Surface              | Opener                                                                | Notes                                                                                         |
 | -------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Onboarding           | `StepImport` → `openLinkedInImportModal` / `openInstagramImportModal` | `showNavigationProgress: false`; `onAwaitingExport` completes onboarding with follow-up state |
-| Settings             | Data management cards                                                 | Same modals; default navigation progress in modal                                             |
-| Getting Started rail | Import task → Settings `#data-management`                             | User finishes import outside onboarding                                                       |
+| Settings             | Import cards on the Sources page                                      | Same modals; default navigation progress in modal                                             |
+| Getting Started rail | Import task → Settings → Sources (`/app/settings/sources`)            | User finishes import outside onboarding                                                       |
 
-vCard: `openVCardImportModal` — Settings **Import** only (not onboarding cards). One tile per contacts app. See [Contacts file import](#contacts-file-import-vcard-and-csv).
+**Placement:** `DataManagementCard` sorts data by direction. A new integration goes in one group: **Sources** (continuous syncing or one-time imports), **Destinations** (one-time exports) or **Two-way connections** (MCP, CardDAV, API keys). Do not add it to **Apps**, which holds only apps to install.
 
-Bondery JSON: `openBonderyImportModal` — Settings **Import → Bondery JSON** and command palette only (not onboarding). Archive-level restore (no row picker).
+vCard: `openVCardImportModal` — Settings **One-time imports** only (not onboarding cards). One tile per contacts app. See [Contacts file import](#contacts-file-import-vcard-and-csv).
+
+Bondery JSON: `openBonderyImportModal` — Settings **One-time imports → Bondery JSON** and command palette only (not onboarding). Archive-level restore (no row picker).
 
 ---
 

@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Ha két személy ugyanannak tűnik, itt jelennek meg.",
+  "DuplicatesTitle": "Nincs összevonható ismétlődés",
+  "GroupsText": "Csoportosítsd az embereket család, munka vagy bármi más közös dolog szerint.",
+  "GroupsTitle": "Még nincs csoport",
+  "HiddenAction": "Aktív javaslatok megjelenítése",
+  "HiddenText": "Az elutasított javaslatok ide kerülnek, így később visszaállíthatod őket.",
+  "HiddenTitle": "Nincs rejtett javaslat",
+  "InteractionsText": "Jegyezz fel egy hívást, egy kávézást vagy egy üzenetet, hogy legközelebb is emlékezz rá.",
+  "InteractionsTitle": "Még nincs interakció",
+  "MembersText": "Add hozzá azokat, akik ide tartoznak, hogy egy helyen megtaláld őket.",
+  "MembersTitle": "Még senki sincs ebben a csoportban",
+  "PeopleText": "Importáld a meglévő kapcsolataidat, vagy adj hozzá személyeket egyenként.",
+  "PeopleTitle": "Még nincs személy",
+  "TagsTitle": "Még nincsenek címkék"
+}

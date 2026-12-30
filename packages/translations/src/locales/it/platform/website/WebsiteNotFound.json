@@ -1,5 +1,10 @@
 {
   "BackToHome": "Torna alla home",
+  "ContactUs": "Contattaci",
   "Description": "La pagina che stai cercando non esiste.",
+  "Greeting": "Ciao! C’è qualcuno?",
+  "Heading": "Questa pagina ha visualizzato e non risponde",
+  "Read": "Visualizzato",
+  "Text": "L’abbiamo salutata. Nessuna risposta. Forse c’è un errore nell’indirizzo o la pagina è stata spostata.",
   "Title": "Pagina non trovata"
 }

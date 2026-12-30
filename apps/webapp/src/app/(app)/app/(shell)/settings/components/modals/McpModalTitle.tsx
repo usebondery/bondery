@@ -7,5 +7,7 @@ import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 export function McpModalTitle() {
   const t = useSettingsPageTranslations("AiAssistants");
 
-  return <ModalTitle icon={<IconSparkles size={20} stroke={1.5} />} text={t("Title")} />;
+  return (
+    <ModalTitle icon={<IconSparkles size={20} stroke={1.5} />} text={t("AddAssistantButton")} />
+  );
 }

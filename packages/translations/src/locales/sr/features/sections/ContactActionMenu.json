@@ -1,11 +1,10 @@
 {
-  "ActionsButton": "Aktionen",
+  "ActionsButton": "Akcije",
   "CannotDeleteMyself": "Ne možeš da izbrišeš sopstvenu karticu za kontakt",
   "CannotMergeMyself": "Ne možeš da spojiš svoju vizitkartu sa drugim vizitkartama",
-  "DeleteContact": "& Обриши контакт",
+  "DeleteContact": "& Obriši kontakt",
   "DownloadVCard": "Preuzmi vCard",
-  "ExportError": "Fehler",
+  "ExportError": "Nije moguće preuzeti vCard",
   "ExportErrorDescription": "Kontakt nije mogao da se izveze. Pokušaj ponovo.",
-  "ExportSuccess": "Erfolg",
-  "ExportSuccessDescription": "Kontakt je izvezen kao vCard"
+  "ExportSuccessDescription": "vCard preuzeta"
 }

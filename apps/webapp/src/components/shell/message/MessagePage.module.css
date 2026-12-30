@@ -1,0 +1,28 @@
+/*
+  Fills what is left of the page, so the message sits in the middle. Its parents have to grow too:
+  `PageWrapper` does that for every element around it.
+*/
+.page {
+  flex: 1 0 auto;
+
+  &[data-standalone] {
+    min-block-size: 100dvh;
+  }
+}
+
+/* No single word on the last line. */
+.words {
+  text-wrap: balance;
+}
+
+/* Phone: two buttons sit below each other at the same width, the main one first. */
+.actions {
+  display: grid;
+  gap: var(--mantine-spacing-sm);
+}
+
+@media (min-width: 48em) {
+  .actions {
+    display: flex;
+  }
+}

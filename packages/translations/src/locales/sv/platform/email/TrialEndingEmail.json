@@ -1,9 +1,9 @@
 {
-  "body": "Därefter förnyas prenumerationen automatiskt om du inte säger upp den.",
+  "body": "Därefter förnyas ditt abonnemang automatiskt om du inte säger upp det.",
   "cta": "Hantera prenumeration",
   "endDateFallback": "snart",
-  "heading": "Din Premium-testperiod slutar {{endDate}}",
-  "preview": "Prenumerationen förnyas om du inte säger upp",
-  "subject": "Din Bondery Premium-testperiod slutar snart",
-  "whyReceiving": "Du får det här mejlet eftersom du har en Bondery Premium-testperiod."
+  "heading": "Din Premium-testperiod löper ut den {{endDate}}",
+  "preview": "Din prenumeration förnyas om du inte säger upp den",
+  "subject": "Din provperiod för Bondery Premium löper snart ut",
+  "whyReceiving": "Du får detta meddelande eftersom du har en provperiod för Bondery Premium."
 }

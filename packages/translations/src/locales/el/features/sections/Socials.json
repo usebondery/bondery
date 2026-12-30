@@ -1,5 +1,5 @@
 {
-  "AriaEmail": "Email",
+  "AriaEmail": "Ηλεκτρονικό ταχυδρομείο",
   "AriaPhone": "Τηλέφωνο",
   "FacebookPlaceholder": "Όνομα χρήστη ή URL στο Facebook",
   "FieldFacebook": "Facebook",
@@ -40,8 +40,7 @@
   "TooltipLinkedIn": "Άνοιγμα στο LinkedIn: {name}",
   "TooltipSignal": "Άνοιγμα στο Signal: {name}",
   "TooltipWhatsApp": "Άνοιγμα στο WhatsApp: {name}",
-  "UpdateError": "Δεν ενημερώθηκε: {field}",
-  "UpdateSuccess": "Ενημερώθηκε: {field}",
+  "UpdateError": "Δεν ήταν δυνατή η αποθήκευση του {field}",
   "ValidationErrorTitle": "Σφάλμα επικύρωσης",
   "ViewAllEmails": "Προβολή όλων των email",
   "ViewAllPhones": "Προβολή όλων των τηλεφώνων",

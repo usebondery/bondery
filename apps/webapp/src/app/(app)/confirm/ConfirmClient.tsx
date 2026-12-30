@@ -3,15 +3,16 @@
 
 import { getAuthUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
 import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { UserSettingsResponse } from "@bondery/schemas";
 import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
 import { notifications } from "@mantine/notifications";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { type LoginBusyAction, SocialLoginCard } from "@/components/auth/SocialLoginCard";
+import { ConfirmCard } from "@/components/auth/ConfirmCard";
+import type { LoginBusyAction } from "@/components/auth/SocialLoginCard";
 import { createWebappAuthClient } from "@/lib/auth/client";
+import { stripTransientAuthErrorFromLocation } from "@/lib/auth/magic-link-urls";
 import { notifyPasskeyLoginError } from "@/lib/auth/notify-passkey-login-error";
 import {
   baIdentityMatchesBff,
@@ -20,6 +21,7 @@ import {
   getBetterAuthSessionIdentity,
   isBetterAuthSessionFresh,
   type ReconfirmPurpose,
+  reconfirmSettingsRoute,
 } from "@/lib/auth/reconfirm";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
@@ -142,13 +144,13 @@ export function ConfirmClient({
 
   const showIdentityError = useCallback(
     (status: ConfirmIdentityStatus) => {
-      notifications.show({
-        id: `confirm-identity-${status}`,
-        ...errorNotificationTemplate({
+      notifications.show(
+        errorNotificationTemplate({
           description: status === "mismatch" ? t("ConfirmMismatch") : t("ConfirmStillStale"),
+          id: `confirm-identity-${status}`,
           title: t("ConfirmTitle"),
         }),
-      });
+      );
     },
     [t],
   );
@@ -162,14 +164,15 @@ export function ConfirmClient({
       returnHandledRef.current = true;
       // A failed return used to fall through to the picker with no message, so a
       // rejected link looked like a dead button. Say what happened.
-      notifications.show({
-        id: `confirm-return-error-${queryError}`,
-        ...errorNotificationTemplate({
+      notifications.show(
+        errorNotificationTemplate({
           description: getAuthUserFacingError({ code: queryError }, tCommon),
+          id: `confirm-return-error-${queryError}`,
           title: t("AuthenticationError"),
         }),
-      });
+      );
       setMethodPickerOpen(true);
+      stripTransientAuthErrorFromLocation();
       return;
     }
     if (!settingsResult?.data) {
@@ -296,30 +299,21 @@ export function ConfirmClient({
   const showMethods = methodPickerOpen && !settingsPending && !passkeysPending;
 
   return (
-    <SocialLoginCard
-      allowedOAuthProviders={showMethods ? allowedOAuthProviders : []}
-      authClient={authClient}
+    <ConfirmCard
+      accountAvatarUrl={settingsResult?.data?.avatarUrl ?? null}
+      accountEmail={bff.email}
+      accountName={settingsResult?.data?.name ?? null}
+      allowedOAuthProviders={allowedOAuthProviders}
       busyAction={busyAction}
-      cancelHref={WEBAPP_ROUTES.SETTINGS}
-      continueUrl={magicLinkUrls.callbackURL}
-      description={t("ConfirmDescription")}
-      getPasskeyTestId="confirm-passkey"
-      getProviderTestId={(providerKey) =>
-        providerKey === "github" ? "confirm-github" : `confirm-${providerKey}`
-      }
+      cancelHref={reconfirmSettingsRoute(purpose)}
+      hasPasskey={passkeys.length > 0}
       lastUsedLoginMethod={lastUsedLoginMethod}
-      leftContent="shield"
       loading={!showMethods}
-      lockedEmail={showMethods ? bff.email : ""}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
       onPasskeyClick={() => detachPromise(handlePasskeyLogin())}
       onProviderClick={handleOAuthLogin}
-      pollForSession={false}
-      showPasskey={showMethods && passkeys.length > 0}
-      showTerms={false}
-      surface="webapp"
-      title={t("ConfirmTitle")}
+      purpose={purpose}
       websiteUrl={websiteUrl}
     />
   );

@@ -1,7 +1,9 @@
 "use client";
 
-import { Button, Stack, Text, Title } from "@mantine/core";
+import { IconRefresh } from "@tabler/icons-react";
+import { useState } from "react";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
+import { MessagePage } from "./message/MessagePage";
 
 interface QueryLoadErrorProps {
   onRetry: () => void;
@@ -9,14 +11,24 @@ interface QueryLoadErrorProps {
 
 export function QueryLoadError({ onRetry }: QueryLoadErrorProps) {
   const t = useCommonTranslations();
+  const [retryCount, setRetryCount] = useState(0);
 
   return (
-    <Stack align="center" gap="md" justify="center" mih="50vh" p="xl">
-      <Title order={2}>{t("errors.requestFailed")}</Title>
-      <Text c="dimmed" ta="center">
-        {t("errors.apiUnreachable")}
-      </Text>
-      <Button onClick={onRetry}>{t("actions.retry")}</Button>
-    </Stack>
+    <MessagePage
+      action={{
+        icon: IconRefresh,
+        label: t("actions.retry"),
+        onClick: () => {
+          // The drawing plays again, so a retry that fails still shows that something happened.
+          setRetryCount((count) => count + 1);
+          onRetry();
+        },
+      }}
+      art="failed"
+      artKey={retryCount}
+      headingOrder={1}
+      text={t("errors.apiUnreachable")}
+      title={t("errors.requestFailed")}
+    />
   );
 }

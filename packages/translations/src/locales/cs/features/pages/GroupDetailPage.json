@@ -2,22 +2,22 @@
   "AddPeopleToGroup": "Přidat lidi do skupiny",
   "ColorLabel": "Barva",
   "ContactCount": "Kontakty",
-  "DetailPageTitle": "Detail skupiny",
   "Empty": "Do této skupiny zatím nejsou přidány žádné kontakty.",
   "HeaderDescription": "V tomto pohledu můžete spravovat členy a akce vybrané skupiny.",
   "NoContactsFound": "Do této skupiny zatím nejsou přidány žádné kontakty.",
   "NoContactsMatchSearch": "Žádný takový kontakt nenalezen.",
   "RemoveContact": {
+    "CouldNotRemove": "Tuto osobu se nepodařilo odstranit",
     "ErrorDescription": "Kontakt se nepodařilo odebrat ze skupiny. Zkuste to prosím znovu.",
-    "LoadingDescription": "Aktualizace členů skupiny...",
+    "LoadingDescription": "Aktualizace členů skupiny…",
     "LoadingTitle": "Odebírání kontaktu",
-    "SuccessDescription": "Kontakt byl úspěšně odebrán ze skupiny"
+    "SuccessDescription": "Kontakt byl odstraněn ze skupiny"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Tyto osoby se nepodařilo odstranit",
     "ErrorDescription": "Kontakty se nepodařilo odebrat ze skupiny. Zkuste to prosím znovu.",
-    "LoadingDescription": "Aktualizace členů skupiny...",
-    "LoadingTitle": "Odebírání kontaktů",
-    "SuccessDescription": "{count} kontakt(ů) bylo úspěšně odebráno ze skupiny"
+    "LoadingDescription": "Aktualizace členů skupiny…",
+    "LoadingTitle": "Odebírání kontaktů"
   },
   "RemoveFromGroup": "Odebrat ze skupiny",
   "Subtitle": "Kontakty přiřazené do této skupiny.",
@@ -27,7 +27,7 @@
     "Location": "Místo",
     "Name": "Jméno",
     "Socials": "Sociální sítě",
-    "Title": "Headline"
+    "Title": "Nadpis"
   },
   "ThisContactFallback": "tento kontakt",
   "Title": "Skupina: {label}"

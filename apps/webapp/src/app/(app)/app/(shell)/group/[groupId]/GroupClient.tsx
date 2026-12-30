@@ -3,12 +3,15 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { WEBAPP_ROUTES } from "@bondery/helpers/globals/paths";
-import { Button, Paper, Stack } from "@mantine/core";
+import { Paper, Stack } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import {
   IconBrandLinkedin,
+  IconCopy,
+  IconEdit,
+  IconPlus,
+  IconTrash,
   IconUserPlus,
-  IconUsersGroup,
   IconUsersMinus,
 } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -20,13 +23,16 @@ import ContactsTable, {
   type MenuAction,
   type SortOrder,
 } from "@/components/contacts/ContactsTableV2";
-import { PageHeader } from "@/components/shell/PageHeader";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
 import { usePatchDocumentTitle } from "@/lib/documentTitle";
 import {
   useCommonTranslations,
+  useContactsTableTranslations,
+  useEmptyPageTranslations,
   useGroupDetailPageTranslations,
+  useGroupsPageTranslations,
   usePeoplePageTranslations,
 } from "@/lib/i18n/generated/hooks";
 import { useContactsTableCopy } from "@/lib/i18n/useContactsTableCopy";
@@ -34,14 +40,9 @@ import { routeAssert } from "@/lib/navigation/route/assert";
 import { routeWithQuery } from "@/lib/navigation/route/query";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { parseContactsListParams } from "@/lib/query/contactsListParams";
-import { GROUP_CARD_PREVIEW } from "@/lib/query/groupDetailQueryParams";
-import {
-  useGroupDetailQuery,
-  useGroupMembersInfiniteQuery,
-  useGroupMembersQuery,
-} from "@/lib/query/hooks/useGroups";
-import { GroupCard } from "../../groups/components/GroupCard";
+import { useGroupDetailQuery, useGroupMembersInfiniteQuery } from "@/lib/query/hooks/useGroups";
 import { openAddPeopleToGroupModal } from "../../groups/components/openAddPeopleToGroupModal";
+import { GroupHeader } from "./components/GroupHeader";
 import { useGroupDetailActions } from "./hooks/useGroupDetailActions";
 import { useGroupDetailSelection } from "./hooks/useGroupDetailSelection";
 
@@ -51,8 +52,11 @@ interface GroupClientProps {
 
 export function GroupClient({ groupId }: GroupClientProps) {
   const tGroupDetail = useGroupDetailPageTranslations();
+  const tGroups = useGroupsPageTranslations();
+  const tContactsTable = useContactsTableTranslations();
   const tPeople = usePeoplePageTranslations();
   const tCommon = useCommonTranslations();
+  const tEmpty = useEmptyPageTranslations();
   const { columnDefinitions } = useContactsTableCopy();
   const router = useRouter();
   const pathname = usePathname();
@@ -66,8 +70,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
   const { data: group } = useGroupDetailQuery(groupId);
   const groupLabel = group?.label ?? "";
   usePatchDocumentTitle(groupLabel || undefined);
-  const groupEmoji = group?.emoji ?? "";
-  const groupColor = group?.color ?? "";
 
   const {
     data: membersData,
@@ -76,13 +78,11 @@ export function GroupClient({ groupId }: GroupClientProps) {
     isFetchNextPageError,
     isFetchingNextPage,
   } = useGroupMembersInfiniteQuery(groupId, listFilter);
-  const { data: previewData } = useGroupMembersQuery(groupId, GROUP_CARD_PREVIEW);
 
   const contacts = membersData?.pages.flatMap((page) => page.contacts) ?? [];
   const totalAvailableCount = membersData?.pages[0]?.pagination.totalCount ?? 0;
   const hasMore = hasNextPage ?? false;
-  const cardPreviewContacts = previewData?.contacts ?? [];
-  const groupTotalCount = previewData?.pagination.totalCount ?? totalAvailableCount;
+  const isEmpty = membersData !== undefined && contacts.length === 0 && !listFilter.search;
 
   const {
     allSelected,
@@ -98,7 +98,6 @@ export function GroupClient({ groupId }: GroupClientProps) {
 
   const {
     deleteContact,
-    groupCardData,
     handleAddToGroups,
     handleBulkDelete,
     handleBulkRemoveFromGroup,
@@ -108,16 +107,12 @@ export function GroupClient({ groupId }: GroupClientProps) {
     openMergeModal,
     removeFromGroup,
   } = useGroupDetailActions({
-    cardPreviewContacts,
     clearSelection,
     contacts,
     contactsHasMore: hasMore,
     excludedIds,
-    groupColor,
-    groupEmoji,
+    group,
     groupId,
-    groupLabel,
-    groupTotalCount,
     isAllTotalSelected,
     listFilter,
     selectedIds,
@@ -225,89 +220,124 @@ export function GroupClient({ groupId }: GroupClientProps) {
   return (
     <PageWrapper>
       <Stack gap="xl">
-        <PageHeader
-          action={
-            <Button leftSection={<IconUserPlus size={16} />} onClick={handleAddContacts} size="md">
-              {tGroupDetail("AddPeopleToGroup")}
-            </Button>
-          }
-          backOnClick={() => {
+        <GroupHeader
+          group={group}
+          itemActions={{
+            actions: [
+              {
+                desktopMenu: false,
+                icon: IconUserPlus,
+                key: "addPeople",
+                label: tGroups("AddGroupModal.AddPeople"),
+                onClick: handleAddContacts,
+                phonePlacement: "bar",
+              },
+              {
+                icon: IconEdit,
+                key: "edit",
+                label: tGroups("Edit"),
+                onClick: () => handleEditGroup(),
+                phonePlacement: "bar",
+              },
+              {
+                icon: IconCopy,
+                key: "duplicate",
+                label: tGroups("Duplicate"),
+                onClick: () => detachPromise(handleDuplicateGroup()),
+                phonePlacement: "bar",
+              },
+              {
+                color: "red",
+                icon: IconTrash,
+                key: "delete",
+                label: tCommon("actions.delete"),
+                onClick: handleDeleteGroup,
+              },
+            ],
+            menuLabel: tContactsTable("MoreActions"),
+            title: groupLabel,
+          }}
+          onBack={() => {
             if (typeof window !== "undefined" && window.history.length > 1) {
               router.back();
             } else {
               router.push(routeAssert(WEBAPP_ROUTES.GROUPS));
             }
           }}
-          icon={IconUsersGroup}
-          title={tGroupDetail("DetailPageTitle")}
-        />
-
-        <GroupCard
-          group={groupCardData}
-          interactive={false}
-          onAddPeople={handleAddContacts}
-          onClick={() => {
-            // no-op: this card is already on the group detail page
+          primaryAction={{
+            icon: IconPlus,
+            label: tGroups("AddGroupModal.AddPeople"),
+            onClick: handleAddContacts,
           }}
-          onDelete={handleDeleteGroup}
-          onDuplicate={handleDuplicateGroup}
-          onEdit={handleEditGroup}
         />
 
-        <Paper p="md" radius="md" shadow="sm" withBorder>
-          <ContactsTable
-            allSelected={allSelected}
-            bulkSelectionActions={bulkSelectionActions}
-            columnsForMenu={columns}
-            contacts={contacts}
-            excludedIds={excludedIds}
-            hasMore={hasMore}
-            isAllTotalSelected={isAllTotalSelected}
-            isHeaderShown={true}
-            menuActions={menuActions}
-            noContactsFound={tGroupDetail("NoContactsFound")}
-            noContactsMatchSearch={tGroupDetail("NoContactsMatchSearch")}
-            onSearchChange={handleSearchChange}
-            onSelectAll={handleSelectAll}
-            onSelectAllTotal={hasMore ? handleSelectAllTotal : undefined}
-            onSelectOne={handleSelectOne}
-            searchDefaultValue={searchDefaultValue}
-            searchLoading={isSearchPending}
-            selectedIds={selectedIds}
-            setColumnsForMenu={setColumns}
-            setSortOrderForMenu={handleSortChange}
-            showSelection={true}
-            someSelected={someSelected}
-            sortOrderForMenu={listFilter.sort}
-            standardActions={{
-              onAddToGroupsOne: (contactId) => handleAddToGroups([contactId]),
-              onAddToGroupsSelected: (contactIds) => handleAddToGroups(contactIds),
-              onCreateInteractionSelected: (contactIds) => {
-                openNewActivityModal({
-                  contacts,
-                  contactsHasMore: hasMore,
-                  initialParticipantIds: contactIds,
-                });
-              },
-              onDeleteOne: deleteContact,
-              onDeleteSelected: handleBulkDelete,
-              onMergeOne: (contactId) => openMergeModal(contactId),
-              onMergeSelected: (leftContactId, rightContactId) =>
-                openMergeModal(leftContactId, rightContactId, true),
+        {isEmpty ? (
+          <EmptyState
+            action={{
+              icon: IconUserPlus,
+              label: tGroups("AddGroupModal.AddPeople"),
+              onClick: handleAddContacts,
             }}
-            totalCount={totalAvailableCount}
-            visibleColumns={visibleColumns}
+            art="members"
+            text={tEmpty("MembersText")}
+            title={tEmpty("MembersTitle")}
           />
-          <ShellScrollLoadMore
-            errorLabel={tPeople("LoadMoreError")}
-            fallbackLabel={tPeople("LoadMoreBatch")}
-            hasMore={hasMore}
-            isFetchingNextPage={isFetchingNextPage}
-            isFetchNextPageError={isFetchNextPageError}
-            onLoadMore={handleLoadMore}
-            retryLabel={tCommon("actions.retry")}
-          />
-        </Paper>
+        ) : (
+          <Paper p="md" radius="md" shadow="sm" withBorder>
+            <ContactsTable
+              allSelected={allSelected}
+              bulkSelectionActions={bulkSelectionActions}
+              columnsForMenu={columns}
+              contacts={contacts}
+              excludedIds={excludedIds}
+              hasMore={hasMore}
+              isAllTotalSelected={isAllTotalSelected}
+              isHeaderShown={true}
+              menuActions={menuActions}
+              noContactsFound={tGroupDetail("NoContactsFound")}
+              noContactsMatchSearch={tGroupDetail("NoContactsMatchSearch")}
+              onSearchChange={handleSearchChange}
+              onSelectAll={handleSelectAll}
+              onSelectAllTotal={hasMore ? handleSelectAllTotal : undefined}
+              onSelectOne={handleSelectOne}
+              searchDefaultValue={searchDefaultValue}
+              searchLoading={isSearchPending}
+              selectedIds={selectedIds}
+              setColumnsForMenu={setColumns}
+              setSortOrderForMenu={handleSortChange}
+              showSelection={true}
+              someSelected={someSelected}
+              sortOrderForMenu={listFilter.sort}
+              standardActions={{
+                onAddToGroupsOne: (contactId) => handleAddToGroups([contactId]),
+                onAddToGroupsSelected: (contactIds) => handleAddToGroups(contactIds),
+                onCreateInteractionSelected: (contactIds) => {
+                  openNewActivityModal({
+                    contacts,
+                    contactsHasMore: hasMore,
+                    initialParticipantIds: contactIds,
+                  });
+                },
+                onDeleteOne: deleteContact,
+                onDeleteSelected: handleBulkDelete,
+                onMergeOne: (contactId) => openMergeModal(contactId),
+                onMergeSelected: (leftContactId, rightContactId) =>
+                  openMergeModal(leftContactId, rightContactId, true),
+              }}
+              totalCount={totalAvailableCount}
+              visibleColumns={visibleColumns}
+            />
+            <ShellScrollLoadMore
+              errorLabel={tPeople("LoadMoreError")}
+              fallbackLabel={tPeople("LoadMoreBatch")}
+              hasMore={hasMore}
+              isFetchingNextPage={isFetchingNextPage}
+              isFetchNextPageError={isFetchNextPageError}
+              onLoadMore={handleLoadMore}
+              retryLabel={tCommon("actions.retry")}
+            />
+          </Paper>
+        )}
       </Stack>
     </PageWrapper>
   );

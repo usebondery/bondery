@@ -33,7 +33,10 @@ import { useEffect, useRef, useState } from "react";
 import { captureEvent } from "@/lib/analytics/client";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
 import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { optimisticGroupDocumentTitle } from "@/lib/metadata/optimisticTitles";
+import { useNavigateWithTitle } from "@/lib/metadata/useNavigateWithTitle";
 import { createModalId, useCreateMore, useModalDismiss } from "@/lib/modals";
+import { routeGroup } from "@/lib/navigation/route/group";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
 import {
@@ -41,6 +44,7 @@ import {
   useCreateGroupMutation,
 } from "@/lib/query/hooks/useGroups";
 import { SELECTABLE_CONTACTS } from "@/lib/query/sharedListParams";
+import { GroupDescriptionInput } from "./GroupDescriptionInput";
 
 // Predefined color swatches
 const COLOR_SWATCHES = [
@@ -101,6 +105,7 @@ function AddGroupForm({
 }: AddGroupFormProps) {
   const tCommon = useCommonTranslations();
   const t = useGroupsPageTranslations();
+  const { navigateWithTitle } = useNavigateWithTitle();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>(initialSelectedIds);
   const { createMore, setCreateMore } = useCreateMore({ enabled: repeatable });
@@ -131,6 +136,7 @@ function AddGroupForm({
   const form = useForm({
     initialValues: {
       color: getRandomColor(),
+      description: "",
       emoji: getRandomEmoji(),
       label: initialLabel,
     },
@@ -151,6 +157,7 @@ function AddGroupForm({
     try {
       const created = await createGroupMutation.mutateAsync({
         color: values.color.trim(),
+        description: values.description.trim(),
         emoji: values.emoji.trim(),
         label: values.label.trim(),
       });
@@ -163,18 +170,26 @@ function AddGroupForm({
 
       captureEvent("groups:group_create");
 
-      notifications.hide(loadingNotification);
-
-      notifications.show(
-        successNotificationTemplate({
-          description: t("AddGroupModal.SuccessDescription"),
-          title: t("AddGroupModal.SuccessTitle"),
-        }),
-      );
-
       if (repeatable && createMore) {
+        notifications.update(
+          successNotificationTemplate({
+            action: {
+              label: tCommon("actions.viewGroup"),
+              onClick: () => {
+                navigateWithTitle(
+                  routeGroup(groupId),
+                  optimisticGroupDocumentTitle(values.label.trim()),
+                );
+              },
+            },
+            id: loadingNotification,
+            reason: "elsewhere",
+            title: t("AddGroupModal.CreatedTitle", { name: values.label.trim() }),
+          }),
+        );
         form.setValues({
           color: getRandomColor(),
+          description: "",
           emoji: getRandomEmoji(),
           label: "",
         });
@@ -184,6 +199,8 @@ function AddGroupForm({
         queueMicrotask(() => labelInputRef.current?.focus());
         return;
       }
+
+      notifications.hide(loadingNotification);
 
       if (onCreated) {
         const newGroup: GroupWithCount = {
@@ -202,7 +219,7 @@ function AddGroupForm({
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("AddGroupModal.ErrorTitle"),
+          title: t("AddGroupModal.CouldNotCreate", { name: values.label.trim() }),
         }),
       );
     } finally {
@@ -273,6 +290,12 @@ function AddGroupForm({
             />
           </Box>
         </Group>
+
+        <GroupDescriptionInput
+          disabled={isBlocking}
+          {...form.getInputProps("description")}
+          value={form.values.description}
+        />
 
         <ColorInput
           closeOnColorSwatchClick

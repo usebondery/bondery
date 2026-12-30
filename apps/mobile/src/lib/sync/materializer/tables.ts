@@ -146,6 +146,7 @@ export function applyGroupsShapeOp(db: SQLiteDatabase, message: ShapeRowMessage)
       { key: "id", read: (r) => readString(r, "id") },
       { key: "user_id", read: (r) => readString(r, "user_id") },
       { key: "label", read: (r) => readString(r, "label") ?? "" },
+      { key: "description", read: (r) => readString(r, "description") },
       { key: "emoji", read: (r) => readString(r, "emoji") },
       { key: "color", read: (r) => readString(r, "color") },
       { key: "created_at", read: (r) => readString(r, "created_at") },

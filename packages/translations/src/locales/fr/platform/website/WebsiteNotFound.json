@@ -1,5 +1,10 @@
 {
   "BackToHome": "Retour à la page d'accueil",
+  "ContactUs": "Nous contacter",
   "Description": "La page que vous recherchez n'existe pas.",
+  "Greeting": "Coucou ! Il y a quelqu’un ?",
+  "Heading": "Cette page nous a mis un vu",
+  "Read": "Vu",
+  "Text": "Nous lui avons dit bonjour. Pas de réponse. L’adresse contient peut-être une faute de frappe, ou la page a été déplacée.",
   "Title": "Page introuvable"
 }

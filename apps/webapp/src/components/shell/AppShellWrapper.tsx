@@ -20,6 +20,7 @@ import { IconMenu2, IconX } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { ChatSessionsProvider } from "@/lib/chat/chatSessionsProvider";
+import { CommandHotkeys, CommandRegistryProvider } from "@/lib/commands";
 import { setClientCookie } from "@/lib/cookies/client";
 import {
   SIDEBAR_LAST_EXPANDED_COOKIE_NAME,
@@ -33,14 +34,21 @@ import {
   getAppShellNavbarWidth,
   isSidebarCollapsed,
   resolveSidebarCollapsed,
-  SIDEBAR_DEFAULT_EXPANDED_WIDTH,
   snapSidebarWidth,
 } from "@/lib/shell/sidebarWidth";
 import { AppShellMainScrollArea } from "./AppShellMainScrollArea";
+import classes from "./AppShellWrapper.module.css";
 import { CommandPalette, spotlight } from "./CommandPalette";
 import { NavigationSidebarContent } from "./navigationSidebar";
+import { openPhoneKeyboard } from "./openPhoneKeyboard";
 import { PeopleSearchSpotlight } from "./PeopleSearchSpotlight";
 import { ShellMainFooterHost, ShellMainFooterProvider } from "./ShellMainFooter";
+import { ShellSearchButton } from "./ShellSearchButton";
+
+const styles = {
+  logo: classes["logo"] ?? "",
+  navbar: classes["navbar"] ?? "",
+};
 
 const APP_SHELL_NAVBAR_ID = "app-shell-navbar";
 const APP_SHELL_MENU_BUTTON_ID = "app-shell-menu-button";
@@ -92,12 +100,11 @@ function AppShellMobileHeader({
     >
       <Group align="center" h="3.5rem" justify="space-between" wrap="nowrap">
         <AnchorLink
-          display="flex"
+          className={styles.logo}
           h="100%"
           href={routeAssert(WEBAPP_ROUTES.DEFAULT_PAGE_AFTER_LOGIN)}
           lh={0}
           onClick={onLogoClick}
-          style={{ alignItems: "center" }}
           underline="never"
         >
           <Box darkHidden>
@@ -111,6 +118,7 @@ function AppShellMobileHeader({
           display="flex"
           h="100%"
           id={APP_SHELL_MENU_BUTTON_ID}
+          ms="auto"
           style={{ alignItems: "center", flexShrink: 0 }}
         >
           <ActionIconButton
@@ -250,6 +258,7 @@ export function AppShellWrapper({
 
   function handleOverlaySearch() {
     pendingSpotlightRef.current = true;
+    openPhoneKeyboard();
     closeMobileNav();
   }
 
@@ -273,106 +282,93 @@ export function AppShellWrapper({
     <DocumentTitleProvider>
       <ShellMainFooterProvider>
         <ChatSessionsProvider>
-          <AppShell
-            h="100dvh"
-            header={{ height: { base: MOBILE_HEADER_HEIGHT, sm: 0 } }}
-            navbar={{
-              breakpoint: "sm",
-              collapsed: { mobile: !mobileNavOpened },
-              width: getAppShellNavbarWidth(width),
-            }}
-            padding={0}
-            style={{ overflow: "hidden" }}
-            transitionDuration={isResizing ? 0 : 250}
-          >
-            <AppShellMobileHeader
-              menuOpened={mobileNavOpened}
-              onLogoClick={closeMobileNav}
-              onToggleMenu={toggleMobileNav}
-            />
-            <AppShellNavbar
-              id={APP_SHELL_NAVBAR_ID}
-              onClick={handleNavbarAnchorClick}
-              p="md"
-              style={
-                isBelowSm
-                  ? ({
-                      "--app-shell-navbar-transform": mobileNavOpened
-                        ? "translateX(0)"
-                        : "translateX(100%)",
-                      borderInlineEnd: "none",
-                      borderInlineStart: "1px solid var(--app-shell-border-color)",
-                      insetInlineEnd: 0,
-                      insetInlineStart: "auto",
-                      left: "auto",
-                      overflowX: "hidden",
-                      overflowY: mobileNavOpened ? "auto" : "hidden",
-                      right: 0,
-                      top: "var(--app-shell-header-offset, 0px)",
-                      transform: mobileNavOpened ? "translateX(0)" : "translateX(100%)",
-                      width: SIDEBAR_DEFAULT_EXPANDED_WIDTH,
-                    } as React.CSSProperties)
-                  : { overflowX: "hidden", overflowY: "auto" }
-              }
-            >
-              <NavigationSidebarContent
-                avatarUrl={avatarUrl}
-                collapsed={collapsed}
-                hasActiveMergeRecommendations={hasActiveMergeRecommendations}
-                hasOverdueKeepInTouch={hasOverdueKeepInTouch}
-                isMobileOverlay={isBelowSm}
-                onExpandSidebar={expandSidebarIfCollapsed}
-                onSearchActivate={isBelowSm ? handleOverlaySearch : undefined}
-                userName={userName}
-              />
-            </AppShellNavbar>
-            <AppShellMain
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                height: "100%",
-                minHeight: 0,
-                overflow: "hidden",
+          <CommandRegistryProvider>
+            <AppShell
+              h="100dvh"
+              header={{ height: { base: MOBILE_HEADER_HEIGHT, sm: 0 } }}
+              navbar={{
+                breakpoint: "sm",
+                collapsed: { mobile: !mobileNavOpened },
+                width: getAppShellNavbarWidth(width),
               }}
+              padding={0}
+              style={{ overflow: "hidden" }}
+              transitionDuration={isResizing ? 0 : 250}
             >
-              <AppShellMainScrollArea scrollLocked={isMobileNavOpen || lockGraphScroll}>
-                {children}
-              </AppShellMainScrollArea>
-              <ShellMainFooterHost />
-            </AppShellMain>
-          </AppShell>
+              <AppShellMobileHeader
+                menuOpened={mobileNavOpened}
+                onLogoClick={closeMobileNav}
+                onToggleMenu={toggleMobileNav}
+              />
+              <AppShellNavbar
+                className={styles.navbar}
+                data-opened={mobileNavOpened || undefined}
+                id={APP_SHELL_NAVBAR_ID}
+                onClick={handleNavbarAnchorClick}
+                p="md"
+              >
+                <NavigationSidebarContent
+                  avatarUrl={avatarUrl}
+                  collapsed={collapsed}
+                  hasActiveMergeRecommendations={hasActiveMergeRecommendations}
+                  hasOverdueKeepInTouch={hasOverdueKeepInTouch}
+                  isMobileOverlay={isBelowSm}
+                  onExpandSidebar={expandSidebarIfCollapsed}
+                  onSearchActivate={isBelowSm ? handleOverlaySearch : undefined}
+                  userName={userName}
+                />
+              </AppShellNavbar>
+              <AppShellMain
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  height: "100%",
+                  minHeight: 0,
+                  overflow: "hidden",
+                }}
+              >
+                <AppShellMainScrollArea scrollLocked={isMobileNavOpen || lockGraphScroll}>
+                  {children}
+                </AppShellMainScrollArea>
+                <ShellMainFooterHost />
+              </AppShellMain>
+            </AppShell>
 
-          {isMobileNavOpen ? (
-            <Overlay
-              fixed
-              hiddenFrom="sm"
-              onClick={closeMobileNav}
-              zIndex={MOBILE_NAV_OVERLAY_Z_INDEX}
+            <ShellSearchButton />
+
+            {isMobileNavOpen ? (
+              <Overlay
+                fixed
+                hiddenFrom="sm"
+                onClick={closeMobileNav}
+                zIndex={MOBILE_NAV_OVERLAY_Z_INDEX}
+              />
+            ) : null}
+
+            <Box
+              aria-label={t("ResizeSidebar")}
+              aria-orientation="vertical"
+              ref={resizeHandleRef}
+              role="separator"
+              style={{
+                cursor: isResizing ? "grabbing" : "col-resize",
+                height: "100dvh",
+                left: width,
+                position: "fixed",
+                top: 0,
+                touchAction: "none",
+                translate: "-50% 0",
+                userSelect: "none",
+                width: 6,
+                zIndex: 150,
+              }}
+              visibleFrom="sm"
             />
-          ) : null}
 
-          <Box
-            aria-label={t("ResizeSidebar")}
-            aria-orientation="vertical"
-            ref={resizeHandleRef}
-            role="separator"
-            style={{
-              cursor: isResizing ? "grabbing" : "col-resize",
-              height: "100dvh",
-              left: width,
-              position: "fixed",
-              top: 0,
-              touchAction: "none",
-              translate: "-50% 0",
-              userSelect: "none",
-              width: 6,
-              zIndex: 150,
-            }}
-            visibleFrom="sm"
-          />
-
-          <CommandPalette />
-          <PeopleSearchSpotlight />
+            <CommandPalette />
+            <PeopleSearchSpotlight />
+            <CommandHotkeys />
+          </CommandRegistryProvider>
         </ChatSessionsProvider>
       </ShellMainFooterProvider>
     </DocumentTitleProvider>

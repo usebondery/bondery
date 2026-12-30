@@ -2,11 +2,27 @@
 
 import { DotsMenuButton, PersonAvatarGroup } from "@bondery/mantine-next";
 import type { GroupWithCount } from "@bondery/schemas";
-import { Card, Group, Menu, MenuDropdown, MenuItem, MenuTarget, Stack, Text } from "@mantine/core";
+import {
+  Box,
+  Card,
+  Group,
+  Menu,
+  MenuDropdown,
+  MenuItem,
+  MenuTarget,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { IconCopy, IconEdit, IconFolderCog, IconTrash, IconUserPlus } from "@tabler/icons-react";
-import { type MouseEvent, type ReactNode, useState } from "react";
-import { useCommonTranslations, useGroupsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { cn } from "cn";
+import { type CSSProperties, type MouseEvent, type ReactNode, useState } from "react";
+import {
+  useCommonTranslations,
+  useContactsTableTranslations,
+  useGroupsPageTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
+import classes from "./GroupCard.module.css";
 
 // ── Color maps ──────────────────────────────────────────
 
@@ -18,16 +34,13 @@ const BORDER_COLOR: Record<HighlightColor, string> = {
   red: "var(--mantine-color-red-filled)",
 };
 
-const BG_COLOR: Record<HighlightColor, string> = {
-  green: "var(--mantine-color-green-light)",
-  primary: "var(--mantine-primary-color-light)",
-  red: "var(--mantine-color-red-light)",
+const ACTION_ICON_COLOR: Record<"primary" | "green", string> = {
+  green: "var(--mantine-color-green-light-color)",
+  primary: "var(--mantine-primary-color-light-color)",
 };
 
-const FILLED_COLOR: Record<"primary" | "green", string> = {
-  green: "var(--mantine-color-green-filled)",
-  primary: "var(--mantine-primary-color-filled)",
-};
+const COMPACT_MIN_HEIGHT = 144;
+const DEFAULT_MIN_HEIGHT = 172;
 
 // ── Prop types ──────────────────────────────────────────
 
@@ -55,85 +68,13 @@ interface GroupActionCardProps extends GroupCardCommonProps {
   actionColor?: "primary" | "green";
   actionIcon?: ReactNode;
   actionLabel: string;
+  /** Match the size of the `small` entity card. Default true. */
+  compact?: boolean;
   onActionClick: () => void;
   variant: "action";
 }
 
 type GroupCardProps = GroupEntityCardProps | GroupActionCardProps;
-
-// ── Shared card shell ───────────────────────────────────
-
-/**
- * Shared layout wrapper used by both entity and action card variants.
- * Renders a Card with a colored top section and a body Stack underneath.
- * Because both variants render through this same component, their DOM
- * structure (and therefore height) is guaranteed to be identical.
- */
-function GroupCardShell({
-  compact,
-  shadow,
-  maxWidth,
-  fullWidth = false,
-  interactive,
-  cursorType,
-  highlightColor,
-  onClick,
-  className,
-  sectionBg,
-  sectionContent,
-  sectionOverlay,
-  label,
-  bottomRow,
-}: {
-  compact: boolean;
-  shadow: string;
-  maxWidth: string;
-  fullWidth?: boolean;
-  interactive: boolean;
-  cursorType?: "pointer" | "default";
-  highlightColor?: HighlightColor;
-  onClick: (e: MouseEvent) => void;
-  className: string;
-  sectionBg?: string;
-  sectionContent: ReactNode;
-  sectionOverlay?: ReactNode;
-  label: string;
-  bottomRow: ReactNode;
-}) {
-  return (
-    <Card
-      bd={highlightColor ? `1px solid ${BORDER_COLOR[highlightColor]}` : undefined}
-      bg={highlightColor ? BG_COLOR[highlightColor] : undefined}
-      className={className}
-      maw={fullWidth ? "100%" : maxWidth}
-      onClick={onClick}
-      p={compact ? "sm" : "md"}
-      shadow={shadow}
-      style={{
-        cursor: nonEmpty(cursorType) ?? (interactive ? "pointer" : "default"),
-      }}
-      w="100%"
-    >
-      <Card.Section bg={sectionBg} h={compact ? 72 : 80} pos="relative">
-        {sectionOverlay}
-        <Group h="100%" justify="center">
-          {sectionContent}
-        </Group>
-      </Card.Section>
-
-      <Stack align="stretch" gap={compact ? 8 : 10} mt={compact ? "sm" : "md"}>
-        <Text fw={600} lineClamp={1} size={compact ? "sm" : "md"} ta="center">
-          {label}
-        </Text>
-        {/* minH matches Mantine Avatar size so all cards share the same
-            bottom-row height regardless of content (avatars vs text). */}
-        <Group justify="center" mih={compact ? 26 : 38}>
-          {bottomRow}
-        </Group>
-      </Stack>
-    </Card>
-  );
-}
 
 // ── Context menu ────────────────────────────────────────
 
@@ -158,17 +99,21 @@ function GroupCardMenu({
 }) {
   const t = useGroupsPageTranslations();
   const tCommon = useCommonTranslations();
+  const tContactsTable = useContactsTableTranslations();
 
   return (
     <Menu onChange={setMenuOpened} opened={menuOpened} position="bottom-end" shadow="md">
       <MenuTarget>
         <DotsMenuButton
+          aria-label={tContactsTable("MoreActions")}
+          color="gray"
           data-menu-trigger
           onClick={(e) => {
             e.stopPropagation();
           }}
           opened={menuOpened}
           size={iconSize}
+          variant="subtle"
         />
       </MenuTarget>
       <MenuDropdown>
@@ -226,6 +171,7 @@ export const GROUP_CARD_MAX_WIDTH_BY_VARIANT: Record<"default" | "small" | "acti
 
 // ── Main component ──────────────────────────────────────
 
+/** Tinted card for one group, or a dashed tile for an action such as creating a group. */
 export function GroupCard(props: GroupCardProps) {
   const [menuOpened, setMenuOpened] = useState(false);
   const t = useGroupsPageTranslations();
@@ -240,40 +186,50 @@ export function GroupCard(props: GroupCardProps) {
   } = props;
 
   const variant = nonEmpty(props.variant) ?? "default";
-  const compact = variant !== "default";
   const maxWidth = fullWidth ? "100%" : GROUP_CARD_MAX_WIDTH_BY_VARIANT[variant];
-  const resolvedHighlightColor = nonEmpty(highlightColor) ?? (selected ? "primary" : undefined);
-  const className = "card-press-effect w-full";
+  const cursor = nonEmpty(cursorType) ?? (interactive ? "pointer" : "default");
 
   // ── Action card ─────────────────────────────────────
 
   if (props.variant === "action") {
-    const actionColor = props.actionColor ?? "primary";
-    const actionIcon = props.actionIcon || <IconFolderCog size={compact ? 20 : 24} />;
+    const { actionColor = "primary", actionIcon, compact = true } = props;
 
     return (
-      <GroupCardShell
-        bottomRow={null}
-        className={className}
-        compact={compact}
-        cursorType={cursorType}
-        fullWidth={fullWidth}
-        interactive={interactive}
-        label={props.actionLabel}
-        maxWidth={maxWidth}
-        onClick={() => interactive && props.onActionClick()}
-        sectionBg={BG_COLOR[actionColor]}
-        sectionContent={<Group c={FILLED_COLOR[actionColor]}>{actionIcon}</Group>}
+      <Card
+        className={cn("card-press-effect", classes["action"])}
+        component="button"
+        disabled={!interactive}
+        maw={maxWidth}
+        mih={compact ? COMPACT_MIN_HEIGHT : DEFAULT_MIN_HEIGHT}
+        onClick={props.onActionClick}
+        p={compact ? "sm" : "md"}
+        radius="lg"
         shadow={shadow}
-      />
+        style={{ cursor }}
+        type="button"
+        w="100%"
+      >
+        <Stack align="center" gap="xs">
+          <Group c={ACTION_ICON_COLOR[actionColor]}>
+            {actionIcon ?? <IconFolderCog size={20} />}
+          </Group>
+          <Text fw={600} size="sm">
+            {props.actionLabel}
+          </Text>
+        </Stack>
+      </Card>
     );
   }
 
   // ── Entity card ─────────────────────────────────────
 
   const { group } = props;
+  const compact = variant === "small";
   const previewContacts = group.previewContacts ?? [];
-  const peopleLabel = t("ContactCount", { count: group.contactCount });
+  const outlineColor = nonEmpty(highlightColor) ?? (selected ? "primary" : undefined);
+  const tint = {
+    "--group-card-color": nonEmpty(group.color) ?? "var(--mantine-color-gray-5)",
+  } as CSSProperties;
 
   const handleCardClick = (e: MouseEvent) => {
     if (!interactive) {
@@ -286,9 +242,46 @@ export function GroupCard(props: GroupCardProps) {
   };
 
   return (
-    <GroupCardShell
-      bottomRow={
-        previewContacts.length > 0 ? (
+    <Card
+      bd={`1px solid ${outlineColor ? BORDER_COLOR[outlineColor] : "transparent"}`}
+      className={cn("card-press-effect", classes["card"])}
+      maw={maxWidth}
+      mih={compact ? COMPACT_MIN_HEIGHT : DEFAULT_MIN_HEIGHT}
+      onClick={handleCardClick}
+      p={compact ? "sm" : "md"}
+      radius="lg"
+      shadow={shadow}
+      style={{ ...tint, cursor }}
+      w="100%"
+    >
+      {showMenu ? (
+        <Box className="absolute top-2 right-2">
+          <GroupCardMenu
+            group={group}
+            iconSize={compact ? "sm" : "md"}
+            menuOpened={menuOpened}
+            onAddPeople={props.onAddPeople}
+            onDelete={props.onDelete}
+            onDuplicate={props.onDuplicate}
+            onEdit={props.onEdit}
+            setMenuOpened={setMenuOpened}
+          />
+        </Box>
+      ) : null}
+
+      <Text component="span" fz={compact ? 28 : 36} lh={1} mih={compact ? 28 : 36}>
+        {group.emoji}
+      </Text>
+      <Text fw={600} lineClamp={1} mt="sm" size={compact ? "sm" : "md"} title={group.label}>
+        {group.label}
+      </Text>
+      <Text className={classes["count"]} size={compact ? "xs" : "sm"}>
+        {t("ContactCount", { count: group.contactCount })}
+      </Text>
+
+      {/* The row keeps its height when a group is empty, so all cards line up. */}
+      <Group className={classes["avatars"]} mih={26} mt="sm">
+        {previewContacts.length > 0 ? (
           <PersonAvatarGroup
             people={previewContacts.map((contact) => ({
               avatar: contact.avatar,
@@ -296,49 +289,11 @@ export function GroupCard(props: GroupCardProps) {
               id: contact.id,
               lastName: contact.lastName,
             }))}
-            size={compact ? "sm" : "md"}
+            size="sm"
             totalCount={group.contactCount}
           />
-        ) : (
-          <Text c="dimmed" size="sm">
-            {peopleLabel}
-          </Text>
-        )
-      }
-      className={className}
-      compact={compact}
-      cursorType={cursorType}
-      fullWidth={fullWidth}
-      highlightColor={resolvedHighlightColor}
-      interactive={interactive}
-      label={group.label}
-      maxWidth={maxWidth}
-      onClick={handleCardClick}
-      sectionBg={group.color ?? undefined}
-      sectionContent={
-        group.emoji ? (
-          <Text component="span" fz={compact ? 32 : 40} lh={1}>
-            {group.emoji}
-          </Text>
-        ) : null
-      }
-      sectionOverlay={
-        showMenu ? (
-          <div className="absolute top-3 right-3">
-            <GroupCardMenu
-              group={group}
-              iconSize={compact ? "sm" : "md"}
-              menuOpened={menuOpened}
-              onAddPeople={props.onAddPeople}
-              onDelete={props.onDelete}
-              onDuplicate={props.onDuplicate}
-              onEdit={props.onEdit}
-              setMenuOpened={setMenuOpened}
-            />
-          </div>
-        ) : undefined
-      }
-      shadow={shadow}
-    />
+        ) : null}
+      </Group>
+    </Card>
   );
 }

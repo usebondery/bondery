@@ -1,9 +1,9 @@
 {
   "ApiRejectedDescription": "Strežnik je zavrnil zahtevo, ker je tvoja razširitev zastarela. Posodobi jo.",
-  "ApiRejectedTitle": "Verzia je príliš stará",
-  "UpdateButton": "Aktualizovat",
-  "UpdateRequiredDescription": "Vaše rozšírenie Bondery je zastaralé a nemusí správne fungovat. Pre pokračovanie ho aktualizujte.",
-  "UpdateRequiredTitle": "Vyžadována aktualizácia",
-  "WebappNotificationDescription": "Vaše rozšírenie Bondery pre Chrome potrebuje aktualizáciu, aby správne fungovalo.",
-  "WebappNotificationTitle": "Dostupná aktualizácia rozšírenie"
+  "ApiRejectedTitle": "Različica je prestara",
+  "UpdateButton": "Posodobiti",
+  "UpdateRequiredDescription": "Tvoja razširitev Bondery je zastarela in morda ne bo pravilno delovala. Posodobi jo, da nadaljuješ.",
+  "UpdateRequiredTitle": "Potrebna je posodobitev",
+  "WebappNotificationDescription": "Tvoja razširitev Bondery za Chrome potrebuje posodobitev, da bo pravilno delovala.",
+  "WebappNotificationTitle": "Na voljo je posodobitev razširitve"
 }

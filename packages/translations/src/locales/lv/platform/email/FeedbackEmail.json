@@ -11,7 +11,7 @@
   "notProvided": "(nav nodrošināts)",
   "npsReasonHeading": "Kāpēc viņi izvēlējās šo punktu skaitu?",
   "npsScoreLabel": "NPS rezultāts:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Jaunas atsauksmes no {{userEmail}} — NPS rezultāts: {{npsScore}}",
   "replyCta": "Atbildēt uz {{userEmail}}",
   "subject": "Jaunas atsauksmes par Bondery",

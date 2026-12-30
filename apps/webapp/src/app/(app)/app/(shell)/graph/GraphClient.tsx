@@ -13,7 +13,6 @@ import {
   Stack,
   Text,
   TextInput,
-  Title,
   Tooltip,
   useMantineTheme,
 } from "@mantine/core";
@@ -24,10 +23,12 @@ import {
   IconMinus,
   IconPlus,
   IconSearch,
+  IconUser,
 } from "@tabler/icons-react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import { QueryLoadError } from "@/components/shell/QueryLoadError";
@@ -273,18 +274,22 @@ export function GraphClient({ focus }: GraphClientProps) {
   }
 
   const noPeople = graph.nodes.length === 0 && graph.unlinkedCount === 0;
-  const noLinks = graph.nodes.length === 0 && graph.unlinkedCount > 0;
+  // The phone list shows links between people only, so people who share a group are not enough.
+  const noLinks = showCanvas ? graph.nodes.length === 0 : visibleEdges.length === 0;
 
   const resolveValue = () => {
     if (noPeople || noLinks) {
       return (
-        <Stack align="center" gap="sm" py="xl">
-          <Title order={3}>{noPeople ? t("EmptyNoPeopleTitle") : t("EmptyNoLinksTitle")}</Title>
-          <Text c="dimmed" maw={460} ta="center">
-            {noPeople ? t("EmptyNoPeopleBody") : t("EmptyNoLinksBody")}
-          </Text>
-          <ButtonLink href={routeAssert(WEBAPP_ROUTES.PEOPLE)}>{t("GoToPeople")}</ButtonLink>
-        </Stack>
+        <EmptyState
+          action={{
+            href: routeAssert(WEBAPP_ROUTES.PEOPLE),
+            icon: IconUser,
+            label: t("GoToPeople"),
+          }}
+          art={noPeople ? "people" : "graph"}
+          text={noPeople ? t("EmptyNoPeopleBody") : t("EmptyNoLinksBody")}
+          title={noPeople ? t("EmptyNoPeopleTitle") : t("EmptyNoLinksTitle")}
+        />
       );
     }
     if (!showCanvas) {
@@ -453,7 +458,7 @@ export function GraphClient({ focus }: GraphClientProps) {
     <PageWrapper fill={showCanvas}>
       <Stack gap="xl" mih={showCanvas ? 0 : undefined} style={showCanvas ? { flex: 1 } : undefined}>
         <PageHeader
-          action={
+          controls={
             focus ? (
               <ButtonLink href={routeAssert(WEBAPP_ROUTES.GRAPH)} variant="default">
                 {t("ClearFocus")}

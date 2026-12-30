@@ -1,11 +1,11 @@
 {
   "About": "Informazioni",
-  "Education": "Ausbildung",
-  "LastDataUpdate": "Letzte Datenaktualisierung: {date}",
-  "NoEducation": "Nessuna donnée de formation",
-  "NoWorkHistory": "Nessuna expérience professionnelle",
-  "Present": "Heute",
-  "ShowLess": "Weniger anzeigen",
-  "ShowMore": "Mehr anzeigen",
-  "WorkHistory": "Berufserfahrung"
+  "Education": "Istruzione",
+  "LastDataUpdate": "Ultimo aggiornamento dei dati: {date}",
+  "NoEducation": "Non ci sono dati disponibili sul percorso formativo",
+  "NoWorkHistory": "Non ci sono dati sulla storia lavorativa disponibili",
+  "Present": "Presente",
+  "ShowLess": "Mostra meno",
+  "ShowMore": "Mostra altro",
+  "WorkHistory": "Esperienza lavorativa"
 }

@@ -1,12 +1,12 @@
 {
+  "ActionsLabel": "{name}: mais ações",
   "AddAction": "Adicionar",
   "AddHint": "Para adicionar uma relação, preencha todos os campos",
+  "AddRelationshipAction": "Adicionar relação",
   "CreateError": "Não foi possível adicionar a relação",
-  "CreateSuccess": "Relação adicionada",
   "DeleteError": "Não foi possível remover a relação",
-  "DeleteSuccess": "Relação removida",
   "Empty": "Ainda sem relações.",
-  "ErrorTitle": "Erro",
+  "ErrorTitle": "Não foi possível guardar a relação",
   "IsLabel": "é",
   "IsText": "->é",
   "LoadingMoreLabel": "A carregar mais…",
@@ -21,9 +21,8 @@
   "RelationshipTypePlaceholder": "Selecionar relação",
   "RemoveAction": "Remover",
   "SearchingLabel": "A pesquisar…",
-  "SearchPlaceholder": "Pesquisar pessoas...",
+  "SearchPlaceholder": "Pesquisar pessoas…",
   "ShowOnGraph": "Mostrar no grafo",
-  "SuccessTitle": "Sucesso",
   "Title": "Relações",
   "Types": {
     "child": "Filho/a",
@@ -38,6 +37,5 @@
     "sibling": "Irmão/ã",
     "spouse": "Cônjuge"
   },
-  "UpdateError": "Não foi possível atualizar a relação",
-  "UpdateSuccess": "Relação atualizada"
+  "UpdateError": "Não foi possível atualizar a relação"
 }

@@ -1,0 +1,5 @@
+/* A long name shortens inside its chip and does not leave the card. */
+.participants > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

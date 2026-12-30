@@ -99,7 +99,7 @@ export function SocialPopoverField({ config, editor, fieldLabels }: SocialPopove
       target={config.target}
       tooltipLabel={config.tooltipLabel}
     >
-      <Stack gap="xs" w={config.kind === "phone" ? 390 : 320}>
+      <Stack gap="xs" maw="calc(100vw - 4rem)" w={config.kind === "phone" ? 390 : 320}>
         {config.kind === "phone" ? (
           <SocialPhoneInput
             autoFocus={editor.openField === field && editor.focusInputOnOpen}

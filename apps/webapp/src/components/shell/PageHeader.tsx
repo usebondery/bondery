@@ -2,101 +2,161 @@
 
 import type { DocId } from "@bondery/helpers";
 import { ActionIconButton, ActionIconLink, type AppHref, HelpButton } from "@bondery/mantine-next";
-import { Flex, Group, Title } from "@mantine/core";
+import { Box, Flex, Group, Title } from "@mantine/core";
 import type { Icon } from "@tabler/icons-react";
 import { IconArrowLeft } from "@tabler/icons-react";
+import { cn } from "cn";
 import type { ReactNode } from "react";
 import { useCommonTranslations } from "@/lib/i18n/generated/hooks";
+import { PageFloatingActions } from "./PageFloatingActions";
 import classes from "./PageHeader.module.css";
+import { type PageHeaderAction, PageHeaderActionButton } from "./PageHeaderAction";
+import { PageItemActionBar, type PageItemActions, PageItemMenu } from "./PageItemActions";
+import { PhoneScrollTitle, type PhoneScrollTitleProps } from "./PhoneScrollTitle";
+import { PhoneTitleBar } from "./PhoneTitleBar";
 
 const styles = {
-  actions: classes["actions"] ?? "",
+  controls: classes["controls"] ?? "",
+  header: classes["header"] ?? "",
+  srOnlyOnPhone: classes["srOnlyOnPhone"] ?? "",
+  title: classes["title"] ?? "",
 };
 
 interface PageHeaderProps {
-  action?: ReactNode;
+  /** For a page that hides its back button at some widths, such as beside a menu. */
+  backClassName?: string;
   backHref?: AppHref;
   backOnClick?: () => void;
+  /**
+   * Controls that change what the page shows, such as a view switch or a time window.
+   * They stay in the header at every width and span the full width on a phone.
+   */
+  controls?: ReactNode;
   helpDoc?: DocId;
   helpLabel?: string;
   icon: Icon;
-  primaryAction?: ReactNode;
-  secondaryAction?: ReactNode;
+  /**
+   * Actions on the item this page shows. Desktop: a kebab at the end of the title row. Phone: a
+   * floating bar that replaces the floating page actions, so list the primary action here too.
+   */
+  itemActions?: PageItemActions;
+  /**
+   * Keeps the logo in the phone top bar, for Home only. The title is then for assistive
+   * technology on a phone.
+   */
+  phoneLogo?: boolean;
+  /** Main action. A phone shows it as a floating icon button. */
+  primaryAction?: PageHeaderAction;
+  /**
+   * For a page about one item, whose content shows a large name. A phone shows this name in the
+   * top bar after the large one scrolls away, in place of `title`.
+   */
+  scrollTitle?: PhoneScrollTitleProps;
+  /** Second action. A phone shows it beside the primary one. */
+  secondaryAction?: PageHeaderAction;
   title: string;
 }
 
-function PageHeaderActions({ children }: { children: ReactNode }) {
-  return (
-    <Flex
-      align={{ base: "stretch", sm: "center" }}
-      className={styles.actions}
-      direction={{ base: "column", sm: "row" }}
-      gap="sm"
-      justify="flex-end"
-      w={{ base: "100%", sm: "auto" }}
-    >
-      {children}
-    </Flex>
-  );
-}
-
+/**
+ * Page title row with its actions.
+ *
+ * Below `sm` the title, the back button and the help button are in the shell top bar, where they
+ * take the place of the logo. Only `controls` stay in the page.
+ *
+ * From `sm` up the actions are labelled buttons beside the title. Below `sm` they leave the
+ * header and float at the bottom end of the screen as icon buttons, in reach of the thumb. They add
+ * or create records. An action on what the page lists, such as Refresh, goes in the page itself.
+ */
 export function PageHeader({
   icon: HeaderIcon,
   title,
   helpDoc,
   helpLabel,
-  action,
+  itemActions,
+  controls,
+  phoneLogo = false,
   primaryAction,
+  scrollTitle,
   secondaryAction,
+  backClassName,
   backHref,
   backOnClick,
 }: PageHeaderProps) {
   const tCommon = useCommonTranslations();
-  const resolveResolvedAction = () => {
-    if (action) {
-      return <PageHeaderActions>{action}</PageHeaderActions>;
-    }
-    return primaryAction || secondaryAction ? (
-      <PageHeaderActions>
-        {secondaryAction}
-        {primaryAction}
-      </PageHeaderActions>
-    ) : undefined;
-  };
-  const resolvedAction = resolveResolvedAction();
+  const hasActions = primaryAction !== undefined || secondaryAction !== undefined;
+  const hasControls = Boolean(controls);
+  const hasItemBar = itemActions !== undefined && itemActions.phoneBar !== false;
+  const hasFloatingActions = !hasItemBar && hasActions;
+
+  const titleRow = (
+    <>
+      {backOnClick ? (
+        <ActionIconButton
+          aria-label={tCommon("a11y.back")}
+          icon={<IconArrowLeft />}
+          onClick={backOnClick}
+          size="xl"
+          variant="default"
+        />
+      ) : null}
+      {!backOnClick && backHref ? (
+        <ActionIconLink
+          ariaLabel={tCommon("a11y.back")}
+          className={backClassName}
+          href={backHref}
+          icon={<IconArrowLeft />}
+          size="xl"
+          variant="default"
+        />
+      ) : null}
+      <Box component="span" style={{ flexShrink: 0 }} visibleFrom="sm">
+        <HeaderIcon size={28} stroke={1.5} style={{ display: "block" }} />
+      </Box>
+      <Title
+        className={cn(styles.title, (phoneLogo || scrollTitle) && styles.srOnlyOnPhone)}
+        order={1}
+      >
+        {title}
+      </Title>
+      {scrollTitle ? <PhoneScrollTitle {...scrollTitle} /> : null}
+      {helpLabel ? <HelpButton doc={helpDoc} label={helpLabel} /> : null}
+    </>
+  );
 
   return (
     <Flex
       align={{ base: "stretch", sm: "center" }}
+      className={styles.header}
+      data-controls={hasControls || undefined}
       direction={{ base: "column", sm: "row" }}
       gap="sm"
-      justify={resolvedAction ? { base: "flex-start", sm: "space-between" } : "flex-start"}
-      mb="xl"
+      mb={{ base: 0, sm: "xl" }}
     >
-      <Group gap="sm" wrap="wrap">
-        {backOnClick ? (
-          <ActionIconButton
-            aria-label={tCommon("a11y.back")}
-            icon={<IconArrowLeft />}
-            onClick={backOnClick}
-            size="xl"
-            variant="default"
-          />
-        ) : null}
-        {!backOnClick && backHref && (
-          <ActionIconLink
-            ariaLabel={tCommon("a11y.back")}
-            href={backHref}
-            icon={<IconArrowLeft />}
-            size="xl"
-            variant="default"
-          />
-        )}
-        <HeaderIcon size={32} stroke={1.5} />
-        <Title order={1}>{title}</Title>
-        {helpLabel ? <HelpButton doc={helpDoc} label={helpLabel} /> : null}
-      </Group>
-      {resolvedAction}
+      {phoneLogo ? (
+        <Group flex={1} gap="sm" miw={0} wrap="nowrap">
+          {titleRow}
+        </Group>
+      ) : (
+        <PhoneTitleBar>{titleRow}</PhoneTitleBar>
+      )}
+
+      {hasControls ? <Box className={styles.controls}>{controls}</Box> : null}
+
+      {hasActions || itemActions ? (
+        <Group gap="sm" visibleFrom="sm" wrap="nowrap">
+          {secondaryAction ? (
+            <PageHeaderActionButton action={secondaryAction} variant="outline" />
+          ) : null}
+          {primaryAction ? <PageHeaderActionButton action={primaryAction} /> : null}
+          {itemActions ? <PageItemMenu {...itemActions} /> : null}
+        </Group>
+      ) : null}
+
+      {hasItemBar ? <PageItemActionBar icon={HeaderIcon} {...itemActions} /> : null}
+
+      {hasFloatingActions ? (
+        <PageFloatingActions primaryAction={primaryAction} secondaryAction={secondaryAction} />
+      ) : null}
     </Flex>
   );
 }

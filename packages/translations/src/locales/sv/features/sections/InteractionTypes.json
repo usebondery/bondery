@@ -1,14 +1,14 @@
 {
-  "Call": "Samtal",
+  "Call": "Ring",
   "Coffee": "Kaffe",
-  "CompetitionHackathon": "Tävling/hackathon",
+  "CompetitionHackathon": "Tävling/Hackathon",
   "Custom": "Anpassad",
   "Email": "E-post",
   "Meal": "Måltid",
   "Meeting": "Möte",
-  "NetworkingEvent": "Nätverksevent",
-  "Note": "Anteckning",
+  "NetworkingEvent": "Nätverksmöte",
+  "Note": "Obs!",
   "Other": "Övrigt",
-  "PartySocial": "Fest/socialt",
-  "TextMessaging": "SMS/meddelande"
+  "PartySocial": "Fest/Socialt",
+  "TextMessaging": "Text/Meddelanden"
 }

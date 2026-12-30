@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Începe un chat nou",
+  "ChatText": "Este posibil ca acest chat să fi fost șters sau să aparțină altui cont.",
+  "ChatTitle": "Chatul nu a fost găsit",
+  "GroupAction": "Mergi la Grupuri",
+  "GroupText": "Este posibil ca acest grup să fi fost șters sau să aparțină altui cont.",
+  "GroupTitle": "Grupul nu a fost găsit",
+  "PageAction": "Mergi la Acasă",
+  "PageText": "Verifică linkul sau folosește meniul ca să găsești ce cauți.",
+  "PageTextWithoutMenu": "Verifică linkul sau ia-o de la capăt din Acasă.",
+  "PageTitle": "Pagina nu a fost găsită",
+  "PersonAction": "Mergi la Persoane",
+  "PersonText": "Este posibil ca această persoană să fi fost ștearsă sau îmbinată, ori să aparțină altui cont.",
+  "PersonTitle": "Persoana nu a fost găsită",
+  "SettingsAction": "Mergi la Setări",
+  "SettingsText": "Această pagină de setări nu există."
+}

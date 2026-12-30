@@ -19,7 +19,7 @@
     "delete": "Eliminar",
     "deselect": "Desmarcar",
     "done": "Concluído",
-    "email": "Email",
+    "email": "E-mail",
     "message": "Mensagem",
     "retry": "Tentar novamente",
     "save": "Guardar",
@@ -27,7 +27,10 @@
     "search": "Pesquisar…",
     "select": "Selecionar",
     "viewContacts": "Ver contactos",
-    "viewMergedContact": "Ver contacto fundido"
+    "viewGroup": "Ver grupo",
+    "viewInteraction": "Visualizar interação",
+    "viewMergedContact": "Ver contacto fundido",
+    "viewPerson": "Ver pessoa"
   },
   "app": {
     "description": "O CRM pessoal de código aberto para criar melhores ligações."
@@ -62,8 +65,8 @@
       "billing_pending_subscription_store_failed": "Não foi possível guardar a subscrição pendente.",
       "billing_subscription_upsert_failed": "Não foi possível atualizar a subscrição.",
       "billing_user_lookup_failed": "Não foi possível obter o utilizador de faturação.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Atingiu o limite de dispositivos. Remova um dispositivo e tente novamente.",
+      "carddav_device_not_found": "Não foi possível encontrar este dispositivo.",
       "chat": "Não foi possível atualizar a sessão de chat.",
       "chat_quota_exceeded": "Quota de chat excedida.",
       "chat_session_failed_to_create_session": "Não foi possível criar a sessão de chat.",
@@ -241,19 +244,22 @@
     "unknown": "Algo correu mal."
   },
   "feedback": {
-    "adding": "A adicionar...",
+    "adding": "A adicionar…",
     "closeToast": "Fechar notificação",
-    "creating": "A criar...",
-    "deleting": "A eliminar...",
-    "duplicating": "A duplicar...",
+    "copyFailedDescription": "Selecione o texto no campo e copie-o a partir daí.",
+    "couldNotCopy": "Não foi possível copiar",
+    "couldNotSave": "Não foi possível guardar",
+    "creating": "A criar…",
+    "deleting": "A eliminar…",
+    "duplicating": "A duplicar…",
     "errorTitle": "Erro",
     "mobileRuntimeError": "Erro de execução da aplicação móvel",
     "noResults": "Sem resultados",
-    "removing": "A remover...",
+    "removing": "A remover…",
     "savedTitle": "Guardado",
-    "saving": "A guardar...",
-    "sending": "A enviar...",
-    "successTitle": "Sucesso",
+    "saving": "A guardar…",
+    "sending": "A enviar…",
+    "tryAgain": "Tente novamente",
     "unknownError": "Erro desconhecido"
   }
 }

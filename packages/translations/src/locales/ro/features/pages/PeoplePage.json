@@ -2,8 +2,10 @@
   "AddContactModal": {
     "AddToBondery": "Adaugă în Bondery",
     "Cancel": "Anula",
+    "CouldNotCreate": "Nu s-a putut adăuga {name}",
+    "CreatedTitle": "S-a adăugat {name}",
     "CreateFailed": "Nu s-a putut crea contactul. Încearcă din nou.",
-    "ErrorTitle": "Eroare",
+    "ErrorTitle": "Nu s-a putut adăuga persoana",
     "FullNameInput": "Nume complet",
     "InvalidName": "Introdu un nume valid",
     "LinkedInInput": "LinkedIn",
@@ -13,11 +15,11 @@
     "NameRequired": "Introdu un nume",
     "NameTooLong": "Numele nu poate depăși {max} caractere",
     "SuccessDescription": "Contact creat",
-    "SuccessTitle": "Succes",
     "Title": "Creează o persoană"
   },
   "AddPerson": "Creează o persoană",
   "DeleteContact": {
+    "CouldNotDelete": "Nu s-a putut șterge {name}",
     "ErrorDescription": "Nu s-a putut șterge contactul. Încearcă din nou.",
     "LoadingDescription": "Așteaptă în timp ce se șterge",
     "LoadingTitle": "Se șterge contactul…",
@@ -26,6 +28,9 @@
     "Title": "Ștergi {name}?"
   },
   "DeleteContacts": {
+    "CouldNotDelete_few": "Nu a fost posibil să se șteargă {count} persoane",
+    "CouldNotDelete_one": "Acea persoană nu a putut fi ștearsă",
+    "CouldNotDelete_other": "Nu a fost posibil să se șteargă {count} de persoane",
     "ErrorDescription": "Nu s-au putut șterge contactele. Încearcă din nou.",
     "LoadingDescription": "Așteaptă în timp ce se șterge selecția",
     "LoadingTitle": "Se șterg contactele…",
@@ -33,7 +38,6 @@
     "Message_one": "Sigur vrei să ștergi {count} contact selectat? Acțiunea nu poate fi anulată.",
     "Message_other": "Sigur vrei să ștergi {count} de contacte selectate? Acțiunea nu poate fi anulată.",
     "MessageAllMatching": "Sigur vrei să ștergi toate contactele care se potrivesc? Acțiunea nu poate fi anulată.",
-    "SuccessDescription": "{count} contact(e) șters(e)",
     "Title_few": "Ștergi {count} contacte?",
     "Title_one": "Ștergi {count} contact?",
     "Title_other": "Ștergi {count} de contacte?",

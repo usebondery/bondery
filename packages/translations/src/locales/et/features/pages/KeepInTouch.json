@@ -1,4 +1,6 @@
 {
+  "CouldNotMarkComplete": "Ei saanud märkida „valmis”",
+  "CouldNotUpdateFrequency": "Sagedust ei õnnestunud uuendada",
   "DateTooltipFuture": "Sagedusega {frequency} hoia ühendust ja suhtle hiljemalt {date}",
   "Description": "Inimesed, kellega tahad regulaarselt ühendust pidada. Kõige hiljumad tulevad ette esimesena.",
   "DueDateLabel": "Tähtaeg: {date}",
@@ -12,7 +14,6 @@
   "FrequencyBiweekly": "Iga kaks nädalat",
   "FrequencyNone": "Ära hoia ühendust",
   "FrequencyQuarterly": "Kord kvartalis",
-  "FrequencyUpdated": "Sagedus uuendati",
   "FrequencyUpdateFailed": "Sageduse uuendamine ei õnnestunud",
   "FrequencyWeekly": "Kord nädalas",
   "FrequencyYearly": "Kord aastas",
@@ -26,7 +27,6 @@
   "MarkAsDoneFor": "Märgi tehtuks – {name}",
   "MarkComplete": "Valmis",
   "MarkCompleteFailed": "Tehtuks märkimine ei õnnestunud",
-  "MarkCompleteSuccess": "Märgitud tehtuks — viimane suhtlus seatud tänaseks",
   "NextDue": "Järgmine tähtaeg",
   "OverdueBy": "{days} päeva üle tähtaja",
   "OverdueBy_one": "{days} päev üle tähtaja",

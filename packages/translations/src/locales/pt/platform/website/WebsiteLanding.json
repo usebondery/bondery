@@ -70,7 +70,7 @@
     "Groups": {
       "Company": "Empresa",
       "Connect": "Entre em contacto connosco",
-      "Legal": "Legal",
+      "Legal": "Aspectos jurídicos",
       "Product": "Produto"
     },
     "Links": {
@@ -116,7 +116,7 @@
     "Subtitle": "O Bondery é um CRM pessoal que reúne todas as pessoas que já conheceu num único local, mantém-nas sincronizadas e lembra-o de manter o contacto.",
     "Title": "Crie laços mais fortes"
   },
-  "LanguageSearch": "Pesquisar idioma...",
+  "LanguageSearch": "Pesquisar idioma…",
   "Logo": {
     "HomepageAriaLabel": "Página inicial do Bondery"
   },
@@ -135,7 +135,7 @@
         "Reminders": "Lembretes de aniversários e datas"
       },
       "Name": "Gratuito",
-      "Price": "$0",
+      "Price": "0 $",
       "Tagline": "Todas as funcionalidades essenciais."
     },
     "Premium": {

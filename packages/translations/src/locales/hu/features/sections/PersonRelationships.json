@@ -1,12 +1,12 @@
 {
+  "ActionsLabel": "{name}: további műveletek",
   "AddAction": "Hozzáadás",
   "AddHint": "Kapcsolat hozzáadásához tölts ki minden mezőt",
+  "AddRelationshipAction": "Kapcsolat hozzáadása",
   "CreateError": "A kapcsolat hozzáadása nem sikerült",
-  "CreateSuccess": "A kapcsolat hozzáadása sikerült",
   "DeleteError": "A kapcsolat eltávolítása nem sikerült",
-  "DeleteSuccess": "A kapcsolat eltávolítása sikerült",
   "Empty": "Még nincs kapcsolat.",
-  "ErrorTitle": "Hiba",
+  "ErrorTitle": "A kapcsolat mentése nem sikerült",
   "IsLabel": "–",
   "IsText": "→",
   "LoadingMoreLabel": "Továbbiak betöltése…",
@@ -23,7 +23,6 @@
   "SearchingLabel": "Keresés…",
   "SearchPlaceholder": "Személyek keresése…",
   "ShowOnGraph": "Megjelenítés a gráfon",
-  "SuccessTitle": "Siker",
   "Title": "Kapcsolatok",
   "Types": {
     "child": "Gyerek",
@@ -38,6 +37,5 @@
     "sibling": "Testvér",
     "spouse": "Házastárs"
   },
-  "UpdateError": "A kapcsolat frissítése nem sikerült",
-  "UpdateSuccess": "A kapcsolat frissítése sikerült"
+  "UpdateError": "A kapcsolat frissítése nem sikerült"
 }

@@ -1069,6 +1069,7 @@
     "./biome/plugins/no-raw-html-sink.grit",
     "./biome/plugins/no-html-tag-regex.grit",
     "./biome/plugins/use-cn-for-classname.grit",
+    "./biome/plugins/use-clipboard-helper.grit",
     "./biome/plugins/use-external-link.grit",
     "./biome/plugins/use-local-calendar-date.grit",
     "./biome/plugins/use-s3-client-factory.grit",
@@ -1080,7 +1081,11 @@
     "./biome/plugins/use-shared-checkbox.grit",
     "./biome/plugins/use-link-component.grit",
     "./biome/plugins/no-feature-env-read.grit",
-    "./biome/plugins/use-package-hash-imports.grit"
+    "./biome/plugins/use-package-hash-imports.grit",
+    "./biome/plugins/use-command-registry.grit",
+    "./biome/plugins/no-three-dot-ellipsis.grit",
+    "./biome/plugins/no-three-dot-ellipsis-json.grit",
+    "./biome/plugins/no-generic-catalog-copy.grit"
   ],
   "tailwind": {
     "attributes": ["class", "className"],

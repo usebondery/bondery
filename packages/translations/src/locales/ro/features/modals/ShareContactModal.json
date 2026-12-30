@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatarul lui {name}",
   "AvatarRequiredTooltip": "Avatarul face contactul mai personal și mai ușor de reținut pentru destinatar.",
   "CancelButton": "Anula",
+  "CouldNotShare": "Nu a putut partaja acea persoană",
   "ErrorDescription": "Nu s-a putut partaja contactul. Încearcă din nou.",
-  "ErrorTitle": "Eroare",
+  "ErrorTitle": "Nu a putut partaja acea persoană",
   "Fields": {
     "addresses": "Adrese",
     "avatar": "Avatar",
@@ -16,10 +17,10 @@
     "linkedin": "LinkedIn",
     "location": "Locație",
     "name": "Nume",
-    "notes": "Notes",
+    "notes": "Note",
     "phones": "Telefoane",
     "signal": "Signal",
-    "website": "Website",
+    "website": "Site web",
     "whatsapp": "WhatsApp"
   },
   "InvalidEmailError": "Introdu o adresă de e-mail validă.",
@@ -39,10 +40,11 @@
   "SendCopyCheckbox": "Trimite-mi o copie",
   "SendCopyTooltip": "Vei primi mereu o copie pentru arhiva ta.",
   "SendingButton": "Se trimite…",
+  "SharedTitle": "Persoană partajată",
   "SubmitButton": "Trimite",
   "SubmitButtonWithCount_few": "Trimite către {count} persoane",
   "SubmitButtonWithCount_one": "Trimite către {count} persoană",
   "SubmitButtonWithCount_other": "Trimite către {count} de persoane",
-  "SuccessDescription": "Contact partajat.",
+  "SuccessDescription": "Contact partajat",
   "SuccessTitle": "Partajat"
 }

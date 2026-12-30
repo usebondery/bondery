@@ -1,20 +1,20 @@
 {
   "description": "{{senderName}} pasidalino šiuo kontaktu su tavimi",
   "footerNotes": "Išsiųsta su Bondery. Atsakyk į šį laišką, kad susisiektum su {{senderName}}.",
-  "importantDateLine": "{{label}}: {{date}} ({{type}})",
+  "importantDateLine": "{{label}}as: {{date}} ({{type}}as)",
   "labels": {
     "address": "Adresas",
     "email": "El. paštas",
-    "facebook": "Facebook",
+    "facebook": "„Facebook“",
     "importantDates": "Svarbios datos",
-    "instagram": "Instagram",
-    "linkedin": "LinkedIn",
+    "instagram": "„Instagram“",
+    "linkedin": "„LinkedIn“",
     "location": "Vieta",
     "notes": "Užrašai",
     "phone": "Telefonas",
-    "signal": "Signal",
+    "signal": "Signalas",
     "website": "Svetainė",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "„WhatsApp“"
   },
   "previewFallback": "Telefonas, el. paštas ir kitos detalės viduje",
   "replyCta": "Atsakyti {{senderName}}",

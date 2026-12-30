@@ -6,8 +6,9 @@
   "Cancel": "Anula",
   "ConflictHint": "Am găsit detalii contradictorii. Pentru fiecare câmp, alege valoarea de păstrat.",
   "Continue": "Continua",
+  "CouldNotMerge": "Nu s-au putut combina aceste persoane",
   "DifferentPeopleError": "Alege două persoane diferite.",
-  "ErrorTitle": "Eroare",
+  "ErrorTitle": "Nu s-a putut iniția îmbinarea",
   "Fields": {
     "avatar": "Avatar",
     "connections": "Conexiuni",
@@ -43,7 +44,7 @@
   "LoadMoreRetry": "Reîncerca",
   "Merge": "Uni",
   "MergeFailed": "Nu s-au putut uni contactele.",
-  "MergeSuccess": "Contacte unite",
+  "MergeSuccess": "Contacte îmbinate",
   "MergeWithLabel": "uni cu",
   "MergingDescription": "Așteaptă în timp ce unim contactele selectate",
   "MergingTitle": "Se unesc contactele…",
@@ -60,6 +61,5 @@
     "Pick": "Alege persoanele",
     "Process": "Procesare",
     "Resolve": "Rezolvă conflictele"
-  },
-  "SuccessTitle": "Succes"
+  }
 }

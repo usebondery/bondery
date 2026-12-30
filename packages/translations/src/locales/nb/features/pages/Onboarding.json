@@ -1,4 +1,5 @@
 {
+  "CouldNotFinish": "Kunne ikke fullføre oppsettet",
   "Import": {
     "ChoosePlatform": "Hvilken plattform ba du om eksport fra?",
     "Description": "Ta med det eksisterende nettverket ditt inn i Bondery fra LinkedIn, Instagram, eller legg til manuelt.",
@@ -24,7 +25,7 @@
   "Loading": {
     "Message": "Gjør klar alt for deg …"
   },
-  "MetadataTitle": "Onboarding",
+  "MetadataTitle": "Introduksjon",
   "Welcome": {
     "LetsGo": "La oss starte",
     "Subtitle": "Hyggelig å møte deg. La oss sette opp din personlige CRM.",

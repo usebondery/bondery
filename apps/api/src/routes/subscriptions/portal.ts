@@ -40,7 +40,7 @@ export async function subscriptionPortalRoutes(fastify: FastifyInstance): Promis
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const { user } = getAuth(request);
-      const settingsUrl = `${fastify.config.BONDERY_PUBLIC_WEBAPP_URL}${WEBAPP_ROUTES.SETTINGS}`;
+      const settingsUrl = `${fastify.config.BONDERY_PUBLIC_WEBAPP_URL}${WEBAPP_ROUTES.SETTINGS_SUBSCRIPTION}`;
 
       // The route is gated on `billing`, so this is the boot wiring disagreeing with the
       // snapshot. Send the user back to Settings rather than showing them a failure.

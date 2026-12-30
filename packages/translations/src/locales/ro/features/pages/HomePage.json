@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Exportul tău {platform} este în curs. De obicei ajunge în 5–15 minute.",
     "ChoosePlatform": "Alege o platformă de unde să imporți",
+    "CouldNotDismiss": "Nu s-a putut închide lista „Primii pași”",
     "Dismiss": "Ascunde",
     "HaveZipFile": "Am fișierul",
     "Instagram": "Instagram",

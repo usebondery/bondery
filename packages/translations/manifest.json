@@ -72,6 +72,10 @@
       "path": "platform/email/EmailChrome.json",
       "platforms": ["email"]
     },
+    "EmptyPage": {
+      "path": "platform/web/EmptyPage.json",
+      "platforms": ["web"]
+    },
     "EnrichFromLinkedIn": {
       "path": "features/sections/EnrichFromLinkedIn.json",
       "platforms": ["web", "mobile"]
@@ -162,6 +166,10 @@
     },
     "MergeWithModal": {
       "path": "features/modals/MergeWithModal.json",
+      "platforms": ["web"]
+    },
+    "MissingPage": {
+      "path": "platform/web/MissingPage.json",
       "platforms": ["web"]
     },
     "MobileAuth": {
@@ -385,6 +393,8 @@
       "glossary",
       "AppNavigation",
       "CommandPalette",
+      "EmptyPage",
+      "MissingPage",
       "PageHeader",
       "ChatPage"
     ],

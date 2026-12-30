@@ -6,7 +6,7 @@ import { isUnauthorizedApiError } from "@/lib/auth/unauthorized";
 
 /**
  * True when a page-defining query should hit `(shell)/error.tsx`.
- * False for 401 (login), missing contact (`PersonMissingState`), and 403 (page-owned UI).
+ * False for 401 (login), missing contact (`MissingPage`), and 403 (page-owned UI).
  */
 export function isPageLoadFailure(error: unknown): boolean {
   if (isUnauthorizedApiError(error) || isForbiddenApiError(error) || isMissingContactError(error)) {

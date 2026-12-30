@@ -2,22 +2,22 @@
   "AddPeopleToGroup": "Dodati osobe u grupu",
   "ColorLabel": "Boja",
   "ContactCount": "Kontakti",
-  "DetailPageTitle": "Detalji grupe",
   "Empty": "Još nema kontakata povezanih s ovom grupom.",
   "HeaderDescription": "Pregled članova odabrane grupe.",
   "NoContactsFound": "Još nema kontakata povezanih s ovom grupom.",
   "NoContactsMatchSearch": "Takav kontakt nije pronađen.",
   "RemoveContact": {
+    "CouldNotRemove": "Nije moguće ukloniti tu osobu",
     "ErrorDescription": "Uklanjanje kontakta iz grupe nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Ažuriram članove grupe…",
     "LoadingTitle": "Uklanjam kontakt",
-    "SuccessDescription": "Kontakt je uspešno uklonjen iz grupe"
+    "SuccessDescription": "Kontakt uklonjen iz grupe"
   },
   "RemoveContacts": {
+    "CouldNotRemove": "Nije moguće ukloniti te ljude",
     "ErrorDescription": "Uklanjanje kontakata iz grupe nije uspjelo. Pokušaj ponovno.",
     "LoadingDescription": "Ažuriram članove grupe…",
-    "LoadingTitle": "Uklanjam kontakte",
-    "SuccessDescription": "uspešno uklonjeno kontakata iz grupe: {count}"
+    "LoadingTitle": "Uklanjam kontakte"
   },
   "RemoveFromGroup": "Ukloniti iz grupe",
   "Subtitle": "Kontakti dodijeljeni ovoj grupi.",

@@ -13,6 +13,7 @@
     "@bondery/typescript-config": "workspace:*",
     "@mantine/core": "catalog:",
     "@mantine/hooks": "catalog:",
+    "@mantine/notifications": "catalog:",
     "@tabler/icons-react": "^3.62.0",
     "@types/react": "~19.3.4",
     "@types/react-dom": "~19.3.0",
@@ -56,6 +57,22 @@
       "node": "./dist/BrandMark/index.js",
       "types": "./src/BrandMark/index.ts"
     },
+    "./ButtonStack": {
+      "@bondery/source": "./src/ButtonStack/index.ts",
+      "development": "./src/ButtonStack/index.ts",
+      "default": "./dist/ButtonStack/index.js",
+      "import": "./dist/ButtonStack/index.js",
+      "node": "./dist/ButtonStack/index.js",
+      "types": "./src/ButtonStack/index.ts"
+    },
+    "./CharacterCount": {
+      "@bondery/source": "./src/CharacterCount/index.ts",
+      "development": "./src/CharacterCount/index.ts",
+      "default": "./dist/CharacterCount/index.js",
+      "import": "./dist/CharacterCount/index.js",
+      "node": "./dist/CharacterCount/index.js",
+      "types": "./src/CharacterCount/index.ts"
+    },
     "./Checkbox": {
       "@bondery/source": "./src/Checkbox/index.ts",
       "development": "./src/Checkbox/index.ts",
@@ -95,14 +112,6 @@
       "import": "./dist/CopyableInput/index.js",
       "node": "./dist/CopyableInput/index.js",
       "types": "./src/CopyableInput/index.ts"
-    },
-    "./CornerLabeledButton": {
-      "@bondery/source": "./src/CornerLabeledButton/index.ts",
-      "development": "./src/CornerLabeledButton/index.ts",
-      "default": "./dist/CornerLabeledButton/index.js",
-      "import": "./dist/CornerLabeledButton/index.js",
-      "node": "./dist/CornerLabeledButton/index.js",
-      "types": "./src/CornerLabeledButton/index.ts"
     },
     "./CountChip": {
       "@bondery/source": "./src/CountChip/index.ts",
@@ -264,6 +273,14 @@
       "node": "./dist/PersonChip/index.js",
       "types": "./src/PersonChip/index.ts"
     },
+    "./PhoneActionBar": {
+      "@bondery/source": "./src/PhoneActionBar/index.ts",
+      "development": "./src/PhoneActionBar/index.ts",
+      "default": "./dist/PhoneActionBar/index.js",
+      "import": "./dist/PhoneActionBar/index.js",
+      "node": "./dist/PhoneActionBar/index.js",
+      "types": "./src/PhoneActionBar/index.ts"
+    },
     "./PhotoAvatar": {
       "@bondery/source": "./src/PhotoAvatar/index.ts",
       "development": "./src/PhotoAvatar/index.ts",
@@ -287,6 +304,14 @@
       "import": "./dist/PressableCard/index.js",
       "node": "./dist/PressableCard/index.js",
       "types": "./src/PressableCard/index.ts"
+    },
+    "./RowActionsMenu": {
+      "@bondery/source": "./src/RowActionsMenu/index.ts",
+      "development": "./src/RowActionsMenu/index.ts",
+      "default": "./dist/RowActionsMenu/index.js",
+      "import": "./dist/RowActionsMenu/index.js",
+      "node": "./dist/RowActionsMenu/index.js",
+      "types": "./src/RowActionsMenu/index.ts"
     },
     "./SearchTrigger": {
       "@bondery/source": "./src/SearchTrigger/index.ts",
@@ -448,6 +473,38 @@
       "node": "./dist/BrandMark/BrandMark.js",
       "types": "./src/BrandMark/BrandMark.tsx"
     },
+    "./ButtonStack/ButtonStack": {
+      "@bondery/source": "./src/ButtonStack/ButtonStack.tsx",
+      "development": "./src/ButtonStack/ButtonStack.tsx",
+      "default": "./dist/ButtonStack/ButtonStack.js",
+      "import": "./dist/ButtonStack/ButtonStack.js",
+      "node": "./dist/ButtonStack/ButtonStack.js",
+      "types": "./src/ButtonStack/ButtonStack.tsx"
+    },
+    "./ButtonStack/StackButton": {
+      "@bondery/source": "./src/ButtonStack/StackButton.tsx",
+      "development": "./src/ButtonStack/StackButton.tsx",
+      "default": "./dist/ButtonStack/StackButton.js",
+      "import": "./dist/ButtonStack/StackButton.js",
+      "node": "./dist/ButtonStack/StackButton.js",
+      "types": "./src/ButtonStack/StackButton.tsx"
+    },
+    "./ButtonStack/buttonStack.test": {
+      "@bondery/source": "./src/ButtonStack/buttonStack.test.ts",
+      "development": "./src/ButtonStack/buttonStack.test.ts",
+      "default": "./dist/ButtonStack/buttonStack.test.js",
+      "import": "./dist/ButtonStack/buttonStack.test.js",
+      "node": "./dist/ButtonStack/buttonStack.test.js",
+      "types": "./src/ButtonStack/buttonStack.test.ts"
+    },
+    "./CharacterCount/characterCountSection": {
+      "@bondery/source": "./src/CharacterCount/characterCountSection.tsx",
+      "development": "./src/CharacterCount/characterCountSection.tsx",
+      "default": "./dist/CharacterCount/characterCountSection.js",
+      "import": "./dist/CharacterCount/characterCountSection.js",
+      "node": "./dist/CharacterCount/characterCountSection.js",
+      "types": "./src/CharacterCount/characterCountSection.tsx"
+    },
     "./Checkbox/Checkbox": {
       "@bondery/source": "./src/Checkbox/Checkbox.tsx",
       "development": "./src/Checkbox/Checkbox.tsx",
@@ -544,6 +601,38 @@
       "node": "./dist/CopyButton/CopyButton.js",
       "types": "./src/CopyButton/CopyButton.tsx"
     },
+    "./CopyButton/CopyFailureAlert": {
+      "@bondery/source": "./src/CopyButton/CopyFailureAlert.tsx",
+      "development": "./src/CopyButton/CopyFailureAlert.tsx",
+      "default": "./dist/CopyButton/CopyFailureAlert.js",
+      "import": "./dist/CopyButton/CopyFailureAlert.js",
+      "node": "./dist/CopyButton/CopyFailureAlert.js",
+      "types": "./src/CopyButton/CopyFailureAlert.tsx"
+    },
+    "./CopyButton/clipboardCopy.test": {
+      "@bondery/source": "./src/CopyButton/clipboardCopy.test.ts",
+      "development": "./src/CopyButton/clipboardCopy.test.ts",
+      "default": "./dist/CopyButton/clipboardCopy.test.js",
+      "import": "./dist/CopyButton/clipboardCopy.test.js",
+      "node": "./dist/CopyButton/clipboardCopy.test.js",
+      "types": "./src/CopyButton/clipboardCopy.test.ts"
+    },
+    "./CopyButton/clipboardCopyController": {
+      "@bondery/source": "./src/CopyButton/clipboardCopyController.ts",
+      "development": "./src/CopyButton/clipboardCopyController.ts",
+      "default": "./dist/CopyButton/clipboardCopyController.js",
+      "import": "./dist/CopyButton/clipboardCopyController.js",
+      "node": "./dist/CopyButton/clipboardCopyController.js",
+      "types": "./src/CopyButton/clipboardCopyController.ts"
+    },
+    "./CopyButton/copyFeedback": {
+      "@bondery/source": "./src/CopyButton/copyFeedback.tsx",
+      "development": "./src/CopyButton/copyFeedback.tsx",
+      "default": "./dist/CopyButton/copyFeedback.js",
+      "import": "./dist/CopyButton/copyFeedback.js",
+      "node": "./dist/CopyButton/copyFeedback.js",
+      "types": "./src/CopyButton/copyFeedback.tsx"
+    },
     "./CopyButton/useClipboardCopy": {
       "@bondery/source": "./src/CopyButton/useClipboardCopy.ts",
       "development": "./src/CopyButton/useClipboardCopy.ts",
@@ -551,6 +640,14 @@
       "import": "./dist/CopyButton/useClipboardCopy.js",
       "node": "./dist/CopyButton/useClipboardCopy.js",
       "types": "./src/CopyButton/useClipboardCopy.ts"
+    },
+    "./CopyButton/writeToClipboard": {
+      "@bondery/source": "./src/CopyButton/writeToClipboard.ts",
+      "development": "./src/CopyButton/writeToClipboard.ts",
+      "default": "./dist/CopyButton/writeToClipboard.js",
+      "import": "./dist/CopyButton/writeToClipboard.js",
+      "node": "./dist/CopyButton/writeToClipboard.js",
+      "types": "./src/CopyButton/writeToClipboard.ts"
     },
     "./CopyableInput/CopyableInput": {
       "@bondery/source": "./src/CopyableInput/CopyableInput.tsx",
@@ -575,14 +672,6 @@
       "import": "./dist/CopyableInput/inputType.test.js",
       "node": "./dist/CopyableInput/inputType.test.js",
       "types": "./src/CopyableInput/inputType.test.ts"
-    },
-    "./CornerLabeledButton/CornerLabeledButton": {
-      "@bondery/source": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "development": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "default": "./dist/CornerLabeledButton/CornerLabeledButton.js",
-      "import": "./dist/CornerLabeledButton/CornerLabeledButton.js",
-      "node": "./dist/CornerLabeledButton/CornerLabeledButton.js",
-      "types": "./src/CornerLabeledButton/CornerLabeledButton.tsx"
     },
     "./CountChip/CountChip": {
       "@bondery/source": "./src/CountChip/CountChip.tsx",
@@ -856,6 +945,14 @@
       "node": "./dist/LinkCard/LinkCard.js",
       "types": "./src/LinkCard/LinkCard.tsx"
     },
+    "./Loader/loader.test": {
+      "@bondery/source": "./src/Loader/loader.test.ts",
+      "development": "./src/Loader/loader.test.ts",
+      "default": "./dist/Loader/loader.test.js",
+      "import": "./dist/Loader/loader.test.js",
+      "node": "./dist/Loader/loader.test.js",
+      "types": "./src/Loader/loader.test.ts"
+    },
     "./LogoIcon/LogoIcon": {
       "@bondery/source": "./src/LogoIcon/LogoIcon.tsx",
       "development": "./src/LogoIcon/LogoIcon.tsx",
@@ -887,6 +984,14 @@
       "import": "./dist/Modal/ModalTitle.js",
       "node": "./dist/Modal/ModalTitle.js",
       "types": "./src/Modal/ModalTitle.tsx"
+    },
+    "./Modal/modalFooter.test": {
+      "@bondery/source": "./src/Modal/modalFooter.test.ts",
+      "development": "./src/Modal/modalFooter.test.ts",
+      "default": "./dist/Modal/modalFooter.test.js",
+      "import": "./dist/Modal/modalFooter.test.js",
+      "node": "./dist/Modal/modalFooter.test.js",
+      "types": "./src/Modal/modalFooter.test.ts"
     },
     "./Notifications/NotificationMessage": {
       "@bondery/source": "./src/Notifications/NotificationMessage.tsx",
@@ -927,6 +1032,14 @@
       "import": "./dist/Notifications/loadingNotificationTemplate.js",
       "node": "./dist/Notifications/loadingNotificationTemplate.js",
       "types": "./src/Notifications/loadingNotificationTemplate.ts"
+    },
+    "./Notifications/notificationMessage.test": {
+      "@bondery/source": "./src/Notifications/notificationMessage.test.ts",
+      "development": "./src/Notifications/notificationMessage.test.ts",
+      "default": "./dist/Notifications/notificationMessage.test.js",
+      "import": "./dist/Notifications/notificationMessage.test.js",
+      "node": "./dist/Notifications/notificationMessage.test.js",
+      "types": "./src/Notifications/notificationMessage.test.ts"
     },
     "./Notifications/notificationTemplates.test": {
       "@bondery/source": "./src/Notifications/notificationTemplates.test.ts",
@@ -1016,6 +1129,22 @@
       "node": "./dist/PersonChip/personChipLayout.js",
       "types": "./src/PersonChip/personChipLayout.ts"
     },
+    "./PhoneActionBar/PhoneActionBar": {
+      "@bondery/source": "./src/PhoneActionBar/PhoneActionBar.tsx",
+      "development": "./src/PhoneActionBar/PhoneActionBar.tsx",
+      "default": "./dist/PhoneActionBar/PhoneActionBar.js",
+      "import": "./dist/PhoneActionBar/PhoneActionBar.js",
+      "node": "./dist/PhoneActionBar/PhoneActionBar.js",
+      "types": "./src/PhoneActionBar/PhoneActionBar.tsx"
+    },
+    "./PhoneActionBar/PhoneActionSheet": {
+      "@bondery/source": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "development": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "default": "./dist/PhoneActionBar/PhoneActionSheet.js",
+      "import": "./dist/PhoneActionBar/PhoneActionSheet.js",
+      "node": "./dist/PhoneActionBar/PhoneActionSheet.js",
+      "types": "./src/PhoneActionBar/PhoneActionSheet.tsx"
+    },
     "./PhotoAvatar/PhotoAvatar": {
       "@bondery/source": "./src/PhotoAvatar/PhotoAvatar.tsx",
       "development": "./src/PhotoAvatar/PhotoAvatar.tsx",
@@ -1063,6 +1192,14 @@
       "import": "./dist/PressableCard/PressableCard.js",
       "node": "./dist/PressableCard/PressableCard.js",
       "types": "./src/PressableCard/PressableCard.tsx"
+    },
+    "./RowActionsMenu/RowActionsMenu": {
+      "@bondery/source": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "development": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "default": "./dist/RowActionsMenu/RowActionsMenu.js",
+      "import": "./dist/RowActionsMenu/RowActionsMenu.js",
+      "node": "./dist/RowActionsMenu/RowActionsMenu.js",
+      "types": "./src/RowActionsMenu/RowActionsMenu.tsx"
     },
     "./SearchTrigger/SearchTrigger": {
       "@bondery/source": "./src/SearchTrigger/SearchTrigger.tsx",
@@ -1272,6 +1409,14 @@
       "node": "./dist/nextjs/nextLink.js",
       "types": "./src/nextjs/nextLink.tsx"
     },
+    "./overlayRadius.test": {
+      "@bondery/source": "./src/overlayRadius.test.ts",
+      "development": "./src/overlayRadius.test.ts",
+      "default": "./dist/overlayRadius.test.js",
+      "import": "./dist/overlayRadius.test.js",
+      "node": "./dist/overlayRadius.test.js",
+      "types": "./src/overlayRadius.test.ts"
+    },
     "./peoplePicker/PeoplePickerDropdownBody": {
       "@bondery/source": "./src/peoplePicker/PeoplePickerDropdownBody.tsx",
       "development": "./src/peoplePicker/PeoplePickerDropdownBody.tsx",
@@ -1376,6 +1521,14 @@
       "node": "./dist/utils/nonEmpty.js",
       "types": "./src/utils/nonEmpty.ts"
     },
+    "./utils/phoneMediaQuery": {
+      "@bondery/source": "./src/utils/phoneMediaQuery.ts",
+      "development": "./src/utils/phoneMediaQuery.ts",
+      "default": "./dist/utils/phoneMediaQuery.js",
+      "import": "./dist/utils/phoneMediaQuery.js",
+      "node": "./dist/utils/phoneMediaQuery.js",
+      "types": "./src/utils/phoneMediaQuery.ts"
+    },
     "./styles": {
       "default": "./src/styles.css",
       "style": "./src/styles.css",
@@ -1413,6 +1566,30 @@
       "default": [
         "./dist/BrandMark/BrandMark.js",
         "./src/BrandMark/BrandMark.tsx"
+      ]
+    },
+    "#ButtonStack/ButtonStack.js": {
+      "@bondery/source": "./src/ButtonStack/ButtonStack.tsx",
+      "development": "./src/ButtonStack/ButtonStack.tsx",
+      "default": [
+        "./dist/ButtonStack/ButtonStack.js",
+        "./src/ButtonStack/ButtonStack.tsx"
+      ]
+    },
+    "#ButtonStack/StackButton.js": {
+      "@bondery/source": "./src/ButtonStack/StackButton.tsx",
+      "development": "./src/ButtonStack/StackButton.tsx",
+      "default": [
+        "./dist/ButtonStack/StackButton.js",
+        "./src/ButtonStack/StackButton.tsx"
+      ]
+    },
+    "#CharacterCount/characterCountSection.js": {
+      "@bondery/source": "./src/CharacterCount/characterCountSection.tsx",
+      "development": "./src/CharacterCount/characterCountSection.tsx",
+      "default": [
+        "./dist/CharacterCount/characterCountSection.js",
+        "./src/CharacterCount/characterCountSection.tsx"
       ]
     },
     "#Checkbox/Checkbox.js": {
@@ -1455,20 +1632,28 @@
         "./src/CopyButton/CopyButton.tsx"
       ]
     },
+    "#CopyButton/CopyFailureAlert.js": {
+      "@bondery/source": "./src/CopyButton/CopyFailureAlert.tsx",
+      "development": "./src/CopyButton/CopyFailureAlert.tsx",
+      "default": [
+        "./dist/CopyButton/CopyFailureAlert.js",
+        "./src/CopyButton/CopyFailureAlert.tsx"
+      ]
+    },
+    "#CopyButton/copyFeedback.js": {
+      "@bondery/source": "./src/CopyButton/copyFeedback.tsx",
+      "development": "./src/CopyButton/copyFeedback.tsx",
+      "default": [
+        "./dist/CopyButton/copyFeedback.js",
+        "./src/CopyButton/copyFeedback.tsx"
+      ]
+    },
     "#CopyableInput/CopyableInput.js": {
       "@bondery/source": "./src/CopyableInput/CopyableInput.tsx",
       "development": "./src/CopyableInput/CopyableInput.tsx",
       "default": [
         "./dist/CopyableInput/CopyableInput.js",
         "./src/CopyableInput/CopyableInput.tsx"
-      ]
-    },
-    "#CornerLabeledButton/CornerLabeledButton.js": {
-      "@bondery/source": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "development": "./src/CornerLabeledButton/CornerLabeledButton.tsx",
-      "default": [
-        "./dist/CornerLabeledButton/CornerLabeledButton.js",
-        "./src/CornerLabeledButton/CornerLabeledButton.tsx"
       ]
     },
     "#CountChip/CountChip.js": {
@@ -1719,6 +1904,22 @@
         "./src/PersonChip/PersonChip.tsx"
       ]
     },
+    "#PhoneActionBar/PhoneActionBar.js": {
+      "@bondery/source": "./src/PhoneActionBar/PhoneActionBar.tsx",
+      "development": "./src/PhoneActionBar/PhoneActionBar.tsx",
+      "default": [
+        "./dist/PhoneActionBar/PhoneActionBar.js",
+        "./src/PhoneActionBar/PhoneActionBar.tsx"
+      ]
+    },
+    "#PhoneActionBar/PhoneActionSheet.js": {
+      "@bondery/source": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "development": "./src/PhoneActionBar/PhoneActionSheet.tsx",
+      "default": [
+        "./dist/PhoneActionBar/PhoneActionSheet.js",
+        "./src/PhoneActionBar/PhoneActionSheet.tsx"
+      ]
+    },
     "#PhotoAvatar/PhotoAvatar.js": {
       "@bondery/source": "./src/PhotoAvatar/PhotoAvatar.tsx",
       "development": "./src/PhotoAvatar/PhotoAvatar.tsx",
@@ -1741,6 +1942,14 @@
       "default": [
         "./dist/PressableCard/PressableCard.js",
         "./src/PressableCard/PressableCard.tsx"
+      ]
+    },
+    "#RowActionsMenu/RowActionsMenu.js": {
+      "@bondery/source": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "development": "./src/RowActionsMenu/RowActionsMenu.tsx",
+      "default": [
+        "./dist/RowActionsMenu/RowActionsMenu.js",
+        "./src/RowActionsMenu/RowActionsMenu.tsx"
       ]
     },
     "#SearchTrigger/SearchTrigger.js": {
@@ -1960,6 +2169,7 @@
     "@mantine/dates": "catalog:",
     "@mantine/dropzone": "catalog:",
     "@mantine/hooks": "catalog:",
+    "@mantine/notifications": "catalog:",
     "@tabler/icons-react": "^3.46.0",
     "next": "catalog:",
     "react": "^19.2.7",

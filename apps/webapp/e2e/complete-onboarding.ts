@@ -11,8 +11,8 @@ export async function completeOnboardingIfNeeded(page: Page): Promise<void> {
   }
 
   await expect(page).toHaveURL(APP_ONBOARDING_URL);
-  await page.getByTestId("onboarding-lets-go").click({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Let's go" }).click({ timeout: 15_000 });
   await page.getByTestId("onboarding-intent-personal").click();
-  await page.getByTestId("onboarding-skip-import").click();
+  await page.getByRole("button", { name: "Skip import" }).click();
   await page.waitForURL(APP_HOME_URL, { timeout: 60_000 });
 }

@@ -3,11 +3,7 @@
 
 import { detachPromise } from "@bondery/helpers/async";
 import { getTelephoneReactMaskExpression, parsePhoneNumber } from "@bondery/helpers/phone";
-import {
-  ActionIconButton,
-  ActionIconLink,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { ActionIconButton, ActionIconLink } from "@bondery/mantine-next";
 import {
   firstZodErrorMessage,
   type PhoneEntry,
@@ -15,7 +11,6 @@ import {
   replacePhonesSchema,
 } from "@bondery/schemas";
 import { Card, Group, Input, Loader, Menu, Stack, Tooltip } from "@mantine/core";
-import { notifications } from "@mantine/notifications";
 import {
   IconCopy,
   IconDotsVertical,
@@ -28,6 +23,7 @@ import {
 } from "@tabler/icons-react";
 import { type KeyboardEvent, useEffect, useState } from "react";
 import { IMaskInput } from "react-imask";
+import { copyWithNotification } from "@/lib/clipboard/copyWithNotification";
 import type { ContactInfoLabels } from "@/lib/contacts/contact-info-labels";
 import { createDraftPhone, MAX_PHONE_ENTRIES } from "../../utils/contactInfoUtils";
 import { ContactInfoPrefixSelect } from "./ContactInfoPrefixSelect";
@@ -253,12 +249,11 @@ export function ContactPhonesSection({
                   leftSection={<IconCopy size={14} />}
                   onClick={() => {
                     detachPromise(
-                      navigator.clipboard.writeText(`${phone.prefix || ""}${phone.value || ""}`),
-                    );
-                    notifications.show(
-                      successNotificationTemplate({
-                        description: text.phoneCopiedMessage,
-                        title: text.copySuccessTitle,
+                      copyWithNotification({
+                        errorDescription: text.copyFailedDescription,
+                        errorTitle: text.phoneCopyFailedTitle,
+                        successTitle: text.phoneCopiedMessage,
+                        text: `${phone.prefix || ""}${phone.value || ""}`,
                       }),
                     );
                   }}

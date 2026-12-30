@@ -2,8 +2,9 @@
 "use client";
 
 import { analyzeSocialFieldInput, resolveContactSocialFieldCommit } from "@bondery/helpers";
+import { getUserFacingError } from "@bondery/helpers/api";
 import { parsePhoneNumber } from "@bondery/helpers/phone";
-import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
+import { errorNotificationTemplate } from "@bondery/mantine-next";
 import type { Contact } from "@bondery/schemas";
 import { notifications } from "@mantine/notifications";
 import { useEffect, useRef, useState } from "react";
@@ -35,7 +36,6 @@ export { isSavableSocialField } from "../utils/socialFieldEditorTypes";
 export function useSocialFieldEditor({
   contact,
   personId,
-  fieldLabels,
   validationErrorTitle,
 }: UseSocialFieldEditorOptions) {
   const t = useSocialsTranslations();
@@ -162,11 +162,7 @@ export function useSocialFieldEditor({
     clearFieldError(field);
   };
 
-  const applyFieldPatch = async (
-    field: SocialFieldKey,
-    patchValue: string,
-    options?: { showSuccessToast?: boolean },
-  ): Promise<boolean> => {
+  const applyFieldPatch = async (field: SocialFieldKey, patchValue: string): Promise<boolean> => {
     if (savingInFlightRef.current[field]) {
       return false;
     }
@@ -200,21 +196,12 @@ export function useSocialFieldEditor({
 
       clearFieldError(field);
 
-      if (options?.showSuccessToast) {
-        notifications.show(
-          successNotificationTemplate({
-            description: t("UpdateSuccess", { field: fieldLabels[field] }),
-            title: tCommon("feedback.successTitle"),
-          }),
-        );
-      }
-
       return true;
-    } catch {
+    } catch (error) {
       notifications.show(
         errorNotificationTemplate({
-          description: t("UpdateError", { field: fieldLabels[field] }),
-          title: tCommon("feedback.errorTitle"),
+          description: getUserFacingError(error, tCommon),
+          title: tCommon("feedback.couldNotSave"),
         }),
       );
       return false;
@@ -305,9 +292,8 @@ export function useSocialFieldEditor({
     }
 
     const patchValue = resolution.action === "clear" ? "" : resolution.value;
-    const showSuccessToast = resolution.action === "save";
 
-    const ok = await applyFieldPatch(field, patchValue, { showSuccessToast });
+    const ok = await applyFieldPatch(field, patchValue);
     if (ok) {
       setRerouteSuggestion((current) => (current?.fromField === field ? null : current));
     }
@@ -333,10 +319,7 @@ export function useSocialFieldEditor({
     }
 
     const { fromField, toField, value } = suggestion;
-    const targetPersisted = persistedRef.current[toField] || "";
-    const showSuccessToast = value !== targetPersisted.trim();
-
-    const ok = await applyFieldPatch(toField, value, { showSuccessToast });
+    const ok = await applyFieldPatch(toField, value);
     if (!ok) {
       return false;
     }

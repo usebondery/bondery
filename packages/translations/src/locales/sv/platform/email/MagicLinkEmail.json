@@ -1,9 +1,9 @@
 {
-  "body": "Den här inloggningslänken går ut om 15 minuter.",
+  "body": "Den här inloggningslänken upphör att gälla om 15 minuter.",
   "cta": "Logga in på Bondery",
   "heading": "Din inloggningslänk",
-  "ignore": "Om du inte begärde det kan du ignorera det här mejlet.",
+  "ignore": "Om du inte har begärt detta kan du ignorera detta e-postmeddelande.",
   "preview": "Går ut om 15 minuter",
-  "subject": "Din inloggningslänk till Bondery",
-  "whyReceiving": "Du får det här mejlet för att någon (förhoppningsvis du) bad om inloggning till Bondery med den här adressen."
+  "subject": "Din inloggningslänk för Bondery",
+  "whyReceiving": "Du får detta meddelande eftersom någon (förhoppningsvis du) har begärt att logga in på Bondery med den här e-postadressen."
 }

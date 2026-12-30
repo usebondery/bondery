@@ -1,16 +1,16 @@
 {
-  "CheckingAgain": "Nuovo controllo tra {seconds} s…",
-  "Description": "Il tuo account è al sicuro e sei ancora connesso. Stiamo verificando la connessione; di solito richiede solo un attimo.",
+  "CheckingAgain": "Controllo di nuovo in {seconds}s…",
+  "Description": "Il tuo account è al sicuro e sei ancora connesso. Continueremo a controllare, di solito ci vuole poco.",
   "MetadataTitle": "Servizio non disponibile",
-  "Retry": "Riprovare",
-  "StatusChecking": "Verifica connessione…",
-  "StatusDegraded": "Alcune funzioni sono lente al momento",
+  "Retry": "Prova di nuovo",
+  "StatusChecking": "Verifica della connessione…",
+  "StatusDegraded": "Al momento alcune funzioni potrebbero essere un po' lente",
   "StatusOffline": "Bondery è temporaneamente non disponibile",
-  "StatusOnline": "Di nuovo online. Reindirizzamento…",
-  "StatusPageLink": "Vedi la pagina di stato",
+  "StatusOnline": "Di nuovo online. Ti riportiamo indietro…",
+  "StatusPageLink": "Visualizza la pagina di stato",
   "TechnicalBackendStatus": "Backend: {status}",
   "TechnicalDetails": "Dettagli tecnici",
   "TechnicalHttpStatus": "Stato HTTP: {status}",
-  "TechnicalUnreachable": "non raggiungibile",
-  "Title": "Problema di connessione"
+  "TechnicalUnreachable": "inaccessibile",
+  "Title": "Abbiamo problemi con la connessione"
 }

@@ -65,7 +65,7 @@ export function HomePageSkeleton() {
   return (
     <PageWrapper>
       {/* Header: Add Person (outline, ~110px) + Log Interaction (~140px) */}
-      <PageHeaderSkeleton primaryActionWidth={140} secondaryActionWidth={110} />
+      <PageHeaderSkeleton phoneLogo primaryActionWidth={140} secondaryActionWidth={110} />
 
       <Stack gap="xl">
         <GettingStartedRailSkeleton />

@@ -4,7 +4,7 @@
   "ExtensionNudge": {
     "Description": "Importujte kontakty priamo z profilov LinkedIn a Instagramu a udržujte sieť aktuálnu bez námahy.",
     "InstallButton": "Nainštalovať rozšírenie",
-    "Title": "Vylepšite Bondery naším Chrome rozšíreniem"
+    "Title": "Vylepšite Bondery naším rozšírením Chrome"
   },
   "HeaderDescription": "Na domovskej stránke získate rýchly prehľad o sieti kontaktov, pripomienkach a posledných interakciách.",
   "NoRecentlyAdded": "Zatiaľ neboli pridaní žiadni ľudia.",
@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Váš export z {platform} je na ceste. Zvyčajne dorazí za 5–15 minút.",
     "ChoosePlatform": "Vyberte platformu pre import",
+    "CouldNotDismiss": "Nepodarilo sa zavrieť zoznam Začíname",
     "Dismiss": "Zavrieť",
     "HaveZipFile": "Mám súbor",
     "Instagram": "Instagram",
@@ -37,7 +38,7 @@
   },
   "RecentlyAddedTitle": "Nedávno pridaní",
   "RecentlyAddedTooltip": "5 naposledy pridaných ľudí vo vašej sieti.",
-  "RecentlyInteractedTitle": "Nedávno v kontaktu",
+  "RecentlyInteractedTitle": "Nedávno v kontakte",
   "RecentlyInteractedTooltip": "5 ľudí, s ktorými ste naposledy komunikovali.",
   "Stats": {
     "InteractionsTitle": "Interakcie tento mesiac",

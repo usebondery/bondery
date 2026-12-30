@@ -1,10 +1,11 @@
 {
-  "ActionLabelMenu": "Jaa...",
+  "ActionLabelMenu": "Jaa…",
   "AvatarDescription": "Henkilön {name} avatar",
   "AvatarRequiredTooltip": "Avatar tekee yhteystiedosta henkilökohtaisemman ja helpommin muistettavan vastaanottajalle.",
   "CancelButton": "Peruuta",
+  "CouldNotShare": "Ei ollut mahdollista jakaa kyseistä henkilöä",
   "ErrorDescription": "Yhteystiedon jakaminen epäonnistui. Yritä uudelleen.",
-  "ErrorTitle": "Virhe",
+  "ErrorTitle": "Ei ollut mahdollista jakaa kyseistä henkilöä",
   "Fields": {
     "addresses": "Osoitteet",
     "avatar": "Avatar",
@@ -26,7 +27,7 @@
   "InvalidEmailsError": "Yksi tai useampi sähköpostiosoite on virheellinen.",
   "MaxRecipientsError": "Voit jakaa enintään 10 vastaanottajalle.",
   "MessageLabel": "Viesti (valinnainen)",
-  "MessagePlaceholder": "Lisää henkilökohtainen viesti vastaanottajalle...",
+  "MessagePlaceholder": "Lisää henkilökohtainen viesti vastaanottajalle…",
   "ModalTitle": "Jaa yhteystieto",
   "NoFieldsSelectedError": "Valitse vähintään yksi jaettava kenttä.",
   "NoRecipientsError": "Lisää vähintään yksi vastaanottaja lähettääksesi.",
@@ -38,10 +39,11 @@
   "SelectFieldsLabel": "Valitse jaettavat tiedot",
   "SendCopyCheckbox": "Lähetä kopio minulle",
   "SendCopyTooltip": "Saat aina kopion omaan arkistoosi.",
-  "SendingButton": "Lähetetään...",
+  "SendingButton": "Lähetetään…",
+  "SharedTitle": "Henkilö jakoi",
   "SubmitButton": "Lähetä",
   "SubmitButtonWithCount_one": "Lähetä {count} henkilölle",
   "SubmitButtonWithCount_other": "Lähetä {count} henkilölle",
-  "SuccessDescription": "Yhteystieto jaettiin.",
+  "SuccessDescription": "Jaettu yhteystieto",
   "SuccessTitle": "Jaettu"
 }

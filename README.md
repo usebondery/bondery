@@ -27,7 +27,7 @@ Bondery is free, with unlimited contacts. You can also run it on your own server
 
 <br />
 
-![The Bondery web app on a laptop, with recent interactions, upcoming reminders, and people you added](.github/assets/bondery-laptop.webp)
+![Bondery on a laptop, with recent interactions, upcoming reminders, and people you added. A phone beside it shows the page of one person.](.github/assets/bondery-devices.webp)
 
 <br />
 

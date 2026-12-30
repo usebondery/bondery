@@ -1,22 +1,21 @@
 {
   "AddError": "Nepodarilo sa pridať štítok",
   "AddNewTagTooltip": "Vytvoriť nový štítok",
-  "AddSuccess": "Štítok úspešne pridán",
   "AddTagTooltip": "Pridať štítok",
   "CreateError": "Nepodarilo sa vytvoriť štítok",
   "CreateNewTagEmpty": "Vytvoriť nový štítok",
   "CreateNewTagOption": "Vytvoriť nový štítok \"{label}\"",
   "CreateTagCancel": "Zrušiť",
   "CreateTagConfirm": "Vytvoriť a pridať",
-  "CreateTagMessage": "Štítok \"{name}\" ješte neexistuje. Chcete ho vytvoriť a pridať ke kontaktu?",
+  "CreateTagMessage": "Štítok \"{name}\" ešte neexistuje. Chcete ho vytvoriť a pridať ku kontaktu?",
   "CreateTagTitle": "Vytvoriť nový štítok?",
   "Label": "Štítky",
   "NoTagsFound": "Žiadne štítky nenájdené",
-  "Placeholder": "Pridať štítky...",
+  "Placeholder": "Pridať štítky…",
   "RemoveError": "Nepodarilo sa odobrať štítok",
   "RemoveTagTooltip": "Odobrať štítok",
-  "SearchPlaceholder": "Hľadať alebo vytvoriť štítok...",
-  "TagAlreadyAddedMessage": "Štítok \"{name}\" již bol ke kontaktu pridán.",
-  "TagAlreadyAddedTitle": "Štítok již pridán",
-  "TagAlreadyAppliedTooltip": "Štítok je již prirazen"
+  "SearchPlaceholder": "Hľadať alebo vytvoriť štítok…",
+  "TagAlreadyAddedMessage": "Štítok \"{name}\" už bol ku kontaktu pridaný.",
+  "TagAlreadyAddedTitle": "Štítok už pridaný",
+  "TagAlreadyAppliedTooltip": "Štítok je už priradený"
 }

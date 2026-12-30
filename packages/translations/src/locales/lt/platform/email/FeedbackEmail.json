@@ -11,7 +11,7 @@
   "notProvided": "(Nepateikta)",
   "npsReasonHeading": "Kodėl pasirinko šį balą?",
   "npsScoreLabel": "NPS balas:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "Naujas atsiliepimas nuo {{userEmail}} – NPS balas: {{npsScore}}",
   "replyCta": "Atsakyti {{userEmail}}",
   "subject": "Naujas atsiliepimas apie Bondery",

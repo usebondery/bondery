@@ -1,0 +1,52 @@
+/*
+  A toolbar button that keeps its icon and hides its label on a phone. The label stays in the
+  accessibility tree, so the button keeps its name. The 44px box is the touch target.
+*/
+@media (max-width: 47.99em) {
+  .phoneIconButton.phoneIconButton {
+    flex-shrink: 0;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .phoneIconButton .mantine-Button-section {
+    margin: 0;
+  }
+
+  .phoneIconButton .mantine-Button-section svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .phoneIconButton .mantine-Button-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  /* A row of a search field and icon buttons. The search field matches the buttons beside it, and 16px text stops the iOS focus zoom. */
+  .phoneToolbar {
+    gap: var(--mantine-spacing-xs);
+  }
+
+  .phoneToolbar .mantine-TextInput-input {
+    block-size: 2.75rem;
+    font-size: 1rem;
+  }
+}
+
+.toolbarSearch {
+  flex: 1 1 0;
+  min-inline-size: 7rem;
+}
+
+/* The narrowest phones have no room for one row, so the search field gets its own. */
+@media (max-width: 22.49em) {
+  .toolbarSearch {
+    flex-basis: 100%;
+  }
+}

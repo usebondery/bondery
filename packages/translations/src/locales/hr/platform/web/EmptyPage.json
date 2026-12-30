@@ -1,0 +1,16 @@
+{
+  "DuplicatesText": "Kad dvije osobe izgledaju kao ista osoba, pojavljuju se ovdje.",
+  "DuplicatesTitle": "Nema duplikata za spajanje",
+  "GroupsText": "Grupiraj ljude prema obitelji, poslu ili bilo čemu što im je zajedničko.",
+  "GroupsTitle": "Još nema grupa",
+  "HiddenAction": "Prikazati aktivne prijedloge",
+  "HiddenText": "Prijedlozi koje odbiješ dolaze ovamo, da ih kasnije možeš vratiti.",
+  "HiddenTitle": "Nema skrivenih prijedloga",
+  "InteractionsText": "Zapiši poziv, kavu ili poruku, da ih se sjetiš sljedeći put.",
+  "InteractionsTitle": "Još nema interakcija",
+  "MembersText": "Dodaj ljude koji ovdje pripadaju, da ih nađeš na jednom mjestu.",
+  "MembersTitle": "Još nema nikoga u ovoj grupi",
+  "PeopleText": "Uvezi kontakte koje već imaš ili dodaj ljude jednog po jednog.",
+  "PeopleTitle": "Još nema osoba",
+  "TagsTitle": "Još nema oznaka"
+}

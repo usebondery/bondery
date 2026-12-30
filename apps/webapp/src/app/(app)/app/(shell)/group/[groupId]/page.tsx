@@ -1,7 +1,9 @@
+import { isValidUuid } from "@bondery/helpers/ids";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getGroupDetailServer } from "@/lib/api/domains/server/groups";
+import { isNotFoundApiError } from "@/lib/api/isNotFoundApiError";
 import { getGroupsPageTranslations } from "@/lib/i18n/generated/hooks.server";
 import { entityPageTitle } from "@/lib/metadata/pageTitles";
 import { parseContactsListParams } from "@/lib/query/contactsListParams";
@@ -34,10 +36,17 @@ export default async function GroupDetailPage({
   const [{ groupId }, { search, sort }] = await Promise.all([params, searchParams]);
   const filter = parseContactsListParams({ search, sort });
 
+  if (!isValidUuid(groupId)) {
+    notFound();
+  }
+
   try {
     await getGroupForPage(groupId);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isNotFoundApiError(error)) {
+      notFound();
+    }
+    throw error;
   }
 
   return <GroupLoader filter={filter} groupId={groupId} />;

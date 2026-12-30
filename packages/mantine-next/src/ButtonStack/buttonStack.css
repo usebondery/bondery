@@ -1,0 +1,155 @@
+.buttonStack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mantine-spacing-xs);
+  inline-size: 100%;
+}
+
+/* The button grows when its badge or label takes a second line. */
+.stackButton {
+  /* A `<button>` centers its content by itself. An `<a>` needs this. */
+  display: grid;
+  align-content: center;
+  block-size: auto;
+  min-block-size: var(--button-height);
+  padding-block: 0.625rem;
+  padding-inline: 1rem 0.875rem;
+}
+
+.stackButtonInner {
+  --button-justify: flex-start;
+
+  block-size: auto;
+}
+
+.stackButtonContent {
+  /* The icon stays on the first line when the badge takes a second one. */
+  align-items: flex-start;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  line-height: 1.25;
+  text-align: start;
+  white-space: normal;
+}
+
+.stackButtonIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1lh;
+  margin-inline-end: 0.625rem;
+}
+
+/* The label and the badge wrap as one group, so a wrapped badge starts where the label starts. */
+.stackButtonText {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-inline-size: 0;
+}
+
+.stackButtonText[data-plain] {
+  justify-content: center;
+  text-align: center;
+}
+
+.stackButtonBadge {
+  padding: 0.1875rem 0.5625rem;
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  background: color-mix(in srgb, currentcolor 22%, transparent);
+  border-radius: 999px;
+}
+
+/* Mantine paints every disabled button gray. A stack button keeps its own color and fades. */
+.stackButton:is(:disabled, [data-disabled]) {
+  color: var(--button-color, var(--mantine-color-white));
+  background: var(--button-bg, var(--mantine-primary-color-filled));
+  border: var(--button-bd, calc(0.0625rem * var(--mantine-scale)) solid transparent);
+  opacity: var(--disabled-opacity);
+}
+
+/* A busy button does not move. The repeated class outranks `.button-scale-effect`. */
+.stackButton.stackButton.stackButton.stackButton[aria-busy="true"]:is(:hover, :focus, :active) {
+  cursor: default;
+  filter: none;
+  transform: none;
+}
+
+/*
+ * Center: the buttons share four columns through subgrid, so icons and labels keep one line each
+ * while the group sits in the middle. A button without an icon spans them all.
+ */
+.buttonStack[data-align="center"] {
+  grid-template-columns: 1fr auto auto 1fr;
+  column-gap: 0;
+  container-type: inline-size;
+}
+
+.buttonStack[data-align="center"] > * {
+  grid-column: 1 / -1;
+}
+
+.buttonStack[data-align="center"] > .stackButton,
+.buttonStack[data-align="center"] > .stackButton > .stackButtonInner,
+.buttonStack[data-align="center"] > .stackButton > .stackButtonInner > .stackButtonContent {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-content: center;
+  align-items: center;
+}
+
+.buttonStack[data-align="center"] > .stackButton {
+  padding-inline: 0;
+}
+
+.buttonStack[data-align="center"] .stackButtonIcon {
+  grid-column: 2;
+}
+
+.buttonStack[data-align="center"] .stackButtonText[data-plain] {
+  grid-column: 1 / -1;
+  padding-inline: 0.875rem;
+}
+
+.buttonStack[data-align="center"] .stackButtonText:not([data-plain]) {
+  /* A span has no role that `contents` can drop. caniuse: supported by all target browsers. */
+  /* biome-ignore lint/suspicious/useBaseline: the label and badge must be items of the subgrid. */
+  display: contents;
+}
+
+.buttonStack[data-align="center"] .stackButtonText:not([data-plain]) > .stackButtonLabel {
+  grid-column: 3;
+}
+
+.buttonStack[data-align="center"] .stackButtonText:not([data-plain]) > .stackButtonBadge {
+  grid-column: 4;
+  justify-self: end;
+  margin-inline: 0.5rem 0.875rem;
+}
+
+/* A grid cannot wrap by itself, so a narrow stack moves the badge below the label. */
+@container (max-width: 23rem) {
+  .buttonStack[data-align="center"] .stackButtonText:not([data-plain]) > .stackButtonBadge {
+    grid-column: 3;
+    justify-self: start;
+    margin-block-start: 0.25rem;
+    margin-inline: 0;
+  }
+}
+
+/* `.modalFooter` in modalSheet.css keeps the stack at the bottom. The rules here make its phone pills. */
+@media (max-width: 47.99em) {
+  .buttonStack.modalFooter > .stackButton {
+    min-block-size: 2.75rem;
+    padding-block: 0.5rem;
+    font-size: var(--mantine-font-size-md);
+    border-radius: var(--mantine-radius-xl);
+  }
+}

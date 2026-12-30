@@ -1,0 +1,24 @@
+/* Literal breakpoint: custom properties are not valid in media queries. */
+.root {
+  display: none;
+}
+
+@media (max-width: 47.99em) {
+  .root {
+    position: fixed;
+    inset-block-end: calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom));
+    inset-inline-start: calc(var(--mantine-spacing-md) + env(safe-area-inset-left));
+    /* Below the navigation overlay (99) and every modal (200). */
+    z-index: 90;
+    display: block;
+  }
+
+  .root > * {
+    box-shadow: var(--mantine-shadow-md);
+  }
+
+  /* The bar of the selected rows and the chat composer replace the button. */
+  :global(body):has([data-bulk-actions], [data-chat-composer]) .root {
+    display: none;
+  }
+}

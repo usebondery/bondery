@@ -27,7 +27,10 @@
     "search": "Keresés…",
     "select": "Kijelölés",
     "viewContacts": "Kapcsolatok megtekintése",
-    "viewMergedContact": "Összevont kapcsolat megtekintése"
+    "viewGroup": "Csoport megtekintése",
+    "viewInteraction": "Interakció megtekintése",
+    "viewMergedContact": "Összevont kapcsolat megtekintése",
+    "viewPerson": "Személy megtekintése"
   },
   "app": {
     "description": "Nyílt forráskódú személyes PRM a jobb kapcsolatok építéséhez."
@@ -62,8 +65,8 @@
       "billing_pending_subscription_store_failed": "A függő előfizetés mentése nem sikerült.",
       "billing_subscription_upsert_failed": "Az előfizetés frissítése nem sikerült.",
       "billing_user_lookup_failed": "A számlázási felhasználó lekérdezése nem sikerült.",
-      "carddav_device_limit_exceeded": "You reached the device limit. Remove a device, then try again.",
-      "carddav_device_not_found": "This device could not be found.",
+      "carddav_device_limit_exceeded": "Elérte az eszközök számának felső határát. Távolítson el egy eszközt, majd próbálja meg újra.",
+      "carddav_device_not_found": "Ez az eszköz nem található.",
       "chat": "A csevegési munkamenet frissítése nem sikerült.",
       "chat_quota_exceeded": "Elérted a csevegési kvótát.",
       "chat_session_failed_to_create_session": "A csevegési munkamenet létrehozása nem sikerült.",
@@ -241,19 +244,22 @@
     "unknown": "Valami hiba történt."
   },
   "feedback": {
-    "adding": "Hozzáadás...",
+    "adding": "Hozzáadás…",
     "closeToast": "Értesítés bezárása",
-    "creating": "Létrehozás...",
-    "deleting": "Törlés...",
-    "duplicating": "Másolás...",
+    "copyFailedDescription": "Jelöld ki a szöveget a mezőben, és másold ki onnan.",
+    "couldNotCopy": "Nem sikerült másolni",
+    "couldNotSave": "Nem sikerült menteni",
+    "creating": "Létrehozás…",
+    "deleting": "Törlés…",
+    "duplicating": "Másolás…",
     "errorTitle": "Hiba",
     "mobileRuntimeError": "A mobilalkalmazás futásidejű hibája",
     "noResults": "Nincs találat",
-    "removing": "Eltávolítás...",
+    "removing": "Eltávolítás…",
     "savedTitle": "Mentve",
-    "saving": "Mentés...",
-    "sending": "Küldés...",
-    "successTitle": "Siker",
+    "saving": "Mentés…",
+    "sending": "Küldés…",
+    "tryAgain": "Próbálja meg újra",
     "unknownError": "Ismeretlen hiba"
   }
 }

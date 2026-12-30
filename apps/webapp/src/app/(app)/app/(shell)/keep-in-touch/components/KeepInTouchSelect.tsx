@@ -1,7 +1,7 @@
 "use client";
 
 import { Stack, Text } from "@mantine/core";
-import { IconHeartHandshake } from "@tabler/icons-react";
+import { IconActivity } from "@tabler/icons-react";
 import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
 import { useKeepInTouchTranslations } from "@/lib/i18n/generated/hooks";
 import { useDateFormatter } from "@/lib/i18n/useDateFormatter";
@@ -10,7 +10,7 @@ import { KEEP_IN_TOUCH_PRESETS } from "../utils/keepInTouchConfig";
 interface KeepInTouchSelectProps {
   ariaLabel?: string;
   /**
-   * When true, renders a compact xs select with no label or icon.
+   * When true, renders an xs select with no label. It fills its container.
    * Use in dense list contexts such as the Keep-in-touch page rows.
    */
   compact?: boolean;
@@ -64,8 +64,7 @@ export function KeepInTouchSelect({
       onChange={onChange}
       options={data}
       size={compact ? "xs" : "sm"}
-      style={compact ? { width: 150 } : undefined}
-      targetLeftSection={<IconHeartHandshake size={compact ? 14 : 16} />}
+      targetLeftSection={<IconActivity size={compact ? 14 : 16} />}
       value={value ?? "none"}
     />
   );

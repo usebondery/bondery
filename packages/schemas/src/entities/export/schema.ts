@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { YEARLESS_DATE_SENTINEL } from "#constants/index.js";
+import { GROUP_DESCRIPTION_MAX_LENGTH, YEARLESS_DATE_SENTINEL } from "#constants/index.js";
 import { createdAtSchema, nullableDateTimeSchema } from "#entities/_shared/schema.js";
 import type {
   BonderyExportDataSchemaType,
@@ -263,6 +263,8 @@ export const exportMembershipRecordSchema: z.ZodType<ExportMembershipRecord> = z
 export const exportGroupRecordSchema: z.ZodType<ExportGroupRecord> = z.object({
   color: z.string().nullable(),
   createdAt: createdAtSchema,
+  // Exports made before this field existed do not have it.
+  description: z.string().max(GROUP_DESCRIPTION_MAX_LENGTH).nullable().default(null),
   emoji: z.string().nullable(),
   id: z.string(),
   label: z.string(),

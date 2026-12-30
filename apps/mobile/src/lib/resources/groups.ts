@@ -4,6 +4,7 @@ export type GroupRow = {
   id: string;
   user_id: string;
   label: string;
+  description: string | null;
   emoji: string | null;
   color: string | null;
   created_at: string;
@@ -14,6 +15,7 @@ export function mapGroupRow(row: GroupRow): Group {
   return {
     color: row.color ?? "#868e96",
     createdAt: row.created_at,
+    description: row.description,
     emoji: row.emoji ?? "👥",
     id: row.id,
     label: row.label,

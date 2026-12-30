@@ -21,6 +21,7 @@
   "ProgressRail": {
     "AwaitingExport": "Η εξαγωγή σου από {platform} είναι καθ' οδόν. Οι εξαγωγές φτάνουν συνήθως σε 5–15 λεπτά.",
     "ChoosePlatform": "Διάλεξε πλατφόρμα για εισαγωγή",
+    "CouldNotDismiss": "Δεν ήταν δυνατό το κλείσιμο της λίστας «Πρώτα βήματα»",
     "Dismiss": "Απόκρυψη",
     "HaveZipFile": "Έχω το αρχείο",
     "Instagram": "Instagram",

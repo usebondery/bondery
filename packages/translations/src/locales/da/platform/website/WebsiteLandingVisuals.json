@@ -4,11 +4,11 @@
     "Scenarios": {
       "Alan": {
         "Answer": "{birthday}. Han elsker at løbe. Prøv et par trailsko.",
-        "Question": "Hvornår har Alan fødselsdag? Nogen gaveidéer?"
+        "Question": "Hvornår har Alan fødselsdag? Har du nogle gaveidéer?"
       },
       "Grace": {
         "Answer": "12. oktober, over en kop kaffe i Boston. Hun anbefalede en bog om lederskab.",
-        "Question": "Hvad talte jeg sidst med Grace om?"
+        "Question": "Hvad talte jeg sidst om med Grace?"
       },
       "Investors": {
         "Answer": "To investorer.",
@@ -19,7 +19,7 @@
         "Question": "Hvem er Katherine Johnson, og hvor kender jeg hende fra?"
       },
       "LogCoffee": {
-        "Answer": "Logget ind på Adas tidslinje.",
+        "Answer": "Logget på Adas tidslinje.",
         "LoggedNote": "Hendes kommende lancering",
         "LoggedTitle": "Kaffe med Ada",
         "Question": "Jeg mødtes med Ada til en kop kaffe og talte med hende om hendes kommende lancering."
@@ -42,11 +42,11 @@
       "Saved": "Gemt i Annas historik."
     },
     "DemoNote": "Berlin · mødtes på Web Summit",
-    "DueCatchUp": "Skal indhente det forsømte",
-    "InTouchToday": "Kontakt mig i dag",
+    "DueCatchUp": "Der er noget at indhente",
+    "InTouchToday": "Kontakt os i dag",
     "LastTalked": "Sidst talt",
     "Questions": {
-      "Catchup": "Hvem skal jeg tage kontakt til?",
+      "Catchup": "Hvem skal jeg tale med?",
       "SaveCoffee": "Vi drak kaffe i dag. Gem det."
     }
   },
@@ -79,7 +79,7 @@
       "Headline": "Grundlægger, Adafruit"
     },
     "Margaret": {
-      "Headline": "Softwareudvikler, Apollo"
+      "Headline": "Softwareingeniør, Apollo"
     },
     "Marissa": {
       "Headline": "Tidligere administrerende direktør, Yahoo"
@@ -92,9 +92,9 @@
     }
   },
   "Reminders": {
-    "Anniversary": "7 dage til jubilæum",
+    "Anniversary": "Jubilæum om 7 dage",
     "Birthday": "Fødselsdag om 3 dage",
-    "ComingUp": "Påmindelser om {count}s kommer snart"
+    "ComingUp": "{count}-påmindelser kommer snart"
   },
   "Sources": {
     "FromSource": "Fra {source}",
@@ -103,7 +103,7 @@
   },
   "Spreadsheet": {
     "Company": "Virksomhed",
-    "MetOn": "Møde{date}",
+    "MetOn": "Mødte {date}",
     "Name": "Navn",
     "When": "Mødt"
   },
@@ -111,7 +111,7 @@
     "Call": {
       "Date": "28. september 2026",
       "Note": "Fik en introduktion til en medstifter",
-      "Title": "Samtale med Alan Turing"
+      "Title": "Opkald med Alan Turing"
     },
     "Coffee": {
       "Date": "12. oktober 2026",

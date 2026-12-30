@@ -3,8 +3,9 @@
   "AvatarDescription": "Avatar de {name}",
   "AvatarRequiredTooltip": "L’avatar rend le contact plus personnel et mémorable pour le destinataire.",
   "CancelButton": "Annuler",
+  "CouldNotShare": "Impossible de partager cette personne",
   "ErrorDescription": "Impossible de partager le contact. Réessayez.",
-  "ErrorTitle": "Erreur",
+  "ErrorTitle": "Impossible de partager cette personne",
   "Fields": {
     "addresses": "Adresses",
     "avatar": "Avatar",
@@ -16,7 +17,7 @@
     "linkedin": "LinkedIn",
     "location": "Localisation",
     "name": "Nom",
-    "notes": "Notes",
+    "notes": "Remarques",
     "phones": "Numéros de téléphone",
     "signal": "Signal",
     "website": "Site web",
@@ -39,9 +40,10 @@
   "SendCopyCheckbox": "M’envoyer une copie",
   "SendCopyTooltip": "Vous recevrez toujours une copie pour vos archives.",
   "SendingButton": "Envoi…",
+  "SharedTitle": "Partagé par une personne",
   "SubmitButton": "Envoyer",
   "SubmitButtonWithCount_one": "Envoyer à {count} personne",
   "SubmitButtonWithCount_other": "Envoyer à {count} personnes",
-  "SuccessDescription": "Contact partagé.",
+  "SuccessDescription": "Contact partagé",
   "SuccessTitle": "Partagé"
 }

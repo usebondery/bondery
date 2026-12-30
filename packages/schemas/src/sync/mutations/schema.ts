@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GROUP_DESCRIPTION_MAX_LENGTH } from "#constants/index.js";
 import { updatedAtSchema } from "#entities/_shared/index.js";
 import { createContactApiInputSchema, updateContactInputSchema } from "#entities/contact/index.js";
 import { replaceImportantDatesSchema } from "#entities/important-date/index.js";
@@ -54,6 +55,11 @@ export const contactReplaceImportantDatesPayloadSchema = z.object({
 
 export const groupCreatePayloadSchema = z.object({
   color: z.string().min(1).describe("Hex color used for the group chip"),
+  description: z
+    .string()
+    .max(GROUP_DESCRIPTION_MAX_LENGTH)
+    .optional()
+    .describe("Short text about the group. An empty string clears it."),
   emoji: z.string().min(1).describe("Emoji shown on the group chip"),
   id: z.uuid().optional().describe("Client-supplied group id. The API generates one when omitted."),
   label: z.string().min(1).describe("Group name"),
@@ -61,6 +67,11 @@ export const groupCreatePayloadSchema = z.object({
 
 export const groupUpdatePayloadSchema = z.object({
   color: z.string().min(1).optional().describe("Hex color used for the group chip"),
+  description: z
+    .string()
+    .max(GROUP_DESCRIPTION_MAX_LENGTH)
+    .optional()
+    .describe("Short text about the group. An empty string clears it."),
   emoji: z.string().min(1).optional().describe("Emoji shown on the group chip"),
   label: z.string().min(1).optional().describe("Group name"),
 });

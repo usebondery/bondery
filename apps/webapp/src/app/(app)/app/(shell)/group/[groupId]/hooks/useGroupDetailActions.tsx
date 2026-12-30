@@ -8,7 +8,7 @@ import {
   ModalTitle,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
-import type { Contact, GroupWithCount } from "@bondery/schemas";
+import type { Contact, Group } from "@bondery/schemas";
 import { Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconTrash } from "@tabler/icons-react";
@@ -23,6 +23,7 @@ import {
   useGroupsPageTranslations,
 } from "@/lib/i18n/generated/hooks";
 import { routeAssert } from "@/lib/navigation/route/assert";
+import { routeGroup } from "@/lib/navigation/route/group";
 import type { ContactsListFilterParams } from "@/lib/query/contactsListParams";
 import {
   useDeleteGroupMutation,
@@ -35,28 +36,20 @@ import { openAddPeopleToGroupSelectionModal } from "../../../people/components/m
 import { openMergeWithModal } from "../../../people/components/modals/openMergeWithModal";
 
 interface UseGroupDetailActionsParams {
-  cardPreviewContacts: Contact[];
   clearSelection: () => void;
   contacts: Contact[];
   contactsHasMore?: boolean;
   excludedIds: Set<string>;
-  groupColor: string;
-  groupEmoji: string;
+  group: Group | undefined;
   groupId: string;
-  groupLabel: string;
-  groupTotalCount: number;
   isAllTotalSelected: boolean;
   listFilter: ContactsListFilterParams;
   selectedIds: Set<string>;
 }
 
 export function useGroupDetailActions({
+  group,
   groupId,
-  groupLabel,
-  groupEmoji,
-  groupColor,
-  groupTotalCount,
-  cardPreviewContacts,
   contacts,
   selectedIds,
   isAllTotalSelected,
@@ -66,6 +59,7 @@ export function useGroupDetailActions({
   clearSelection,
 }: UseGroupDetailActionsParams) {
   const t = useGroupsPageTranslations();
+  const groupLabel = group?.label ?? "";
   const tGroupDetail = useGroupDetailPageTranslations();
   const tCommon = useCommonTranslations();
   const router = useRouter();
@@ -88,33 +82,26 @@ export function useGroupDetailActions({
     });
 
     try {
-      const result = isAllTotalSelected
-        ? await removeContactsMutation.mutateAsync({
-            excludePersonIds: Array.from(excludedIds),
-            memberFilter: { search: listFilter.search, sort: listFilter.sort },
-          })
-        : await removeContactsMutation.mutateAsync(ids);
-      const removedCount = result.removedCount ?? ids.length;
+      if (isAllTotalSelected) {
+        await removeContactsMutation.mutateAsync({
+          excludePersonIds: Array.from(excludedIds),
+          memberFilter: { search: listFilter.search, sort: listFilter.sort },
+        });
+      } else {
+        await removeContactsMutation.mutateAsync(ids);
+      }
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: tGroupDetail("RemoveContacts.SuccessDescription", {
-            count: removedCount,
-          }),
-          title: tCommon("feedback.successTitle"),
-        }),
-        id: loadingId,
-      });
+      notifications.hide(loadingId);
 
       clearSelection();
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: tGroupDetail("RemoveContacts.ErrorDescription"),
-          title: tCommon("feedback.errorTitle"),
+          id: loadingId,
+          title: tGroupDetail("RemoveContacts.CouldNotRemove"),
         }),
-        id: loadingId,
-      });
+      );
     }
   };
 
@@ -146,23 +133,17 @@ export function useGroupDetailActions({
     try {
       await removeContactsMutation.mutateAsync([contactId]);
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: tGroupDetail("RemoveContact.SuccessDescription"),
-          title: tCommon("feedback.successTitle"),
-        }),
-        id: loadingId,
-      });
+      notifications.hide(loadingId);
 
       clearSelection();
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: tGroupDetail("RemoveContact.ErrorDescription"),
-          title: tCommon("feedback.errorTitle"),
+          id: loadingId,
+          title: tGroupDetail("RemoveContact.CouldNotRemove"),
         }),
-        id: loadingId,
-      });
+      );
     }
   };
 
@@ -199,33 +180,20 @@ export function useGroupDetailActions({
     });
   };
 
-  const groupCardData = {
-    color: groupColor || "blue",
-    contactCount: groupTotalCount,
-    createdAt: "",
-    emoji: groupEmoji || "👥",
-    id: groupId,
-    label: groupLabel,
-    previewContacts: cardPreviewContacts.map((contact) => ({
-      avatar: contact.avatar,
-      firstName: contact.firstName,
-      id: contact.id,
-      lastName: contact.lastName,
-    })),
-    updatedAt: "",
-    userId: "",
-  };
-
-  const handleEditGroup = (group: GroupWithCount) => {
+  const handleEditGroup = () => {
+    if (!group) {
+      return;
+    }
     openEditGroupModal({
-      groupId: group.id,
+      groupId,
       initialColor: group.color ?? "",
+      initialDescription: group.description ?? "",
       initialEmoji: group.emoji ?? "",
       initialLabel: group.label,
     });
   };
 
-  const handleDeleteGroup = (targetGroupId: string) => {
+  const handleDeleteGroup = () => {
     openStandardConfirmModal({
       cancelLabel: tCommon("actions.cancel"),
       confirmColor: "red",
@@ -242,25 +210,20 @@ export function useGroupDetailActions({
         });
 
         try {
-          await deleteGroupMutation.mutateAsync(targetGroupId);
+          await deleteGroupMutation.mutateAsync(groupId);
 
-          notifications.update({
-            ...successNotificationTemplate({
-              description: t("DeleteGroup.SuccessDescription"),
-              title: tCommon("feedback.successTitle"),
-            }),
-            id: loadingNotification,
-          });
+          notifications.hide(loadingNotification);
 
-          router.push(routeAssert(WEBAPP_ROUTES.GROUPS));
+          // Back must not return to the deleted group.
+          router.replace(routeAssert(WEBAPP_ROUTES.GROUPS));
         } catch {
-          notifications.update({
-            ...errorNotificationTemplate({
+          notifications.update(
+            errorNotificationTemplate({
               description: t("DeleteGroup.ErrorDescription"),
-              title: tCommon("feedback.errorTitle"),
+              id: loadingNotification,
+              title: t("DeleteGroup.CouldNotDelete", { name: groupLabel }),
             }),
-            id: loadingNotification,
-          });
+          );
         }
       },
       title: (
@@ -273,7 +236,10 @@ export function useGroupDetailActions({
     });
   };
 
-  const handleDuplicateGroup = async (group: GroupWithCount) => {
+  const handleDuplicateGroup = async () => {
+    if (!group) {
+      return;
+    }
     const loadingNotification = notifications.show({
       ...loadingNotificationTemplate({
         description: t("DuplicateGroup.LoadingDescription", {
@@ -284,36 +250,43 @@ export function useGroupDetailActions({
     });
 
     try {
-      await duplicateGroupMutation.mutateAsync({
+      const created = await duplicateGroupMutation.mutateAsync({
         input: {
           color: nonEmpty(group.color) ?? "#1971C2",
+          description: group.description ?? "",
           emoji: group.emoji ?? "",
           label: t("DuplicateGroup.DuplicatedName", { name: group.label }),
         },
         sourceGroupId: group.id,
       });
+      const createdLabel = t("DuplicateGroup.DuplicatedName", { name: group.label });
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: t("DuplicateGroup.SuccessDescription"),
-          title: tCommon("feedback.successTitle"),
+      notifications.update(
+        successNotificationTemplate({
+          action: {
+            label: tCommon("actions.viewGroup"),
+            onClick: () => {
+              router.push(routeGroup(created.id));
+            },
+          },
+          id: loadingNotification,
+          reason: "elsewhere",
+          title: t("DuplicateGroup.CreatedTitle", { name: createdLabel }),
         }),
-        id: loadingNotification,
-      });
+      );
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: t("DuplicateGroup.ErrorDescription"),
-          title: tCommon("feedback.errorTitle"),
+          id: loadingNotification,
+          title: t("DuplicateGroup.CouldNotDuplicate", { name: group.label }),
         }),
-        id: loadingNotification,
-      });
+      );
     }
   };
 
   return {
     deleteContact,
-    groupCardData,
     handleAddToGroups,
     handleBulkDelete,
     handleBulkRemoveFromGroup,

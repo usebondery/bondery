@@ -1,22 +1,22 @@
 {
   "Category": {
     "Activities": "Aktiviteter",
-    "Animals": "Djur",
-    "Buildings": "Byggnader",
-    "Celebrations": "Firanden",
-    "Food": "Mat",
+    "Animals": "Dyr",
+    "Buildings": "Bygninger",
+    "Celebrations": "Fester",
+    "Food": "Mad",
     "Hearts": "Hjerter",
-    "Humans": "Personer",
-    "Miscellaneous": "Øvrigt",
+    "Humans": "Mennesker",
+    "Miscellaneous": "Diverse",
     "Nature": "Natur",
-    "Objects": "Föremål",
+    "Objects": "Objekter",
     "Sports": "Sport",
-    "Travel": "Resor",
+    "Travel": "Rejser",
     "Work": "Arbejde"
   },
-  "EmptySearch": "Inga emojis blev fundet",
-  "RandomAccessibilityLabel": "Vælg tilfældig emoji",
-  "SearchPlaceholder": "Sök emojis…",
+  "EmptySearch": "Der blev ikke fundet nogen emojier",
+  "RandomAccessibilityLabel": "Vælg en tilfældig emoji",
+  "SearchPlaceholder": "Søg efter emojier…",
   "SheetTitle": "Emoji",
-  "TriggerAccessibilityHint": "Åbner emoji-vælgaren"
+  "TriggerAccessibilityHint": "Åbner emoji-vælgeren"
 }

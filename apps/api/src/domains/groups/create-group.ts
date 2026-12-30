@@ -10,6 +10,7 @@ import { captureCurrentSyncTxid } from "../_shared/with-txid.js";
 
 export interface CreateGroupInput {
   color: string;
+  description?: string;
   emoji: string;
   id?: string;
   label: string;
@@ -27,6 +28,7 @@ export async function createGroup(
         data: {
           ...(input.id ? { id: input.id } : {}),
           color: input.color.trim() || null,
+          description: input.description?.trim() || null,
           emoji: input.emoji.trim() || null,
           label: input.label.trim(),
           userId: user.id,

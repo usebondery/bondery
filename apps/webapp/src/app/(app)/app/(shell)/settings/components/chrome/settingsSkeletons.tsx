@@ -1,67 +1,65 @@
-import { Group, Paper, Skeleton, Stack } from "@mantine/core";
+"use client";
 
-/**
- * Skeleton for a settings section card (Paper withBorder).
- * @param rows - Number of form-row-shaped skeletons to render inside.
- */
-function SettingsCardSkeleton({ rows = 2, title = true }: { rows?: number; title?: boolean }) {
+import { Skeleton, Stack } from "@mantine/core";
+import { IconSettings } from "@tabler/icons-react";
+import { usePathname } from "next/navigation";
+import { PageHeader } from "@/components/shell/PageHeader";
+import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { routeSettings } from "@/lib/navigation/route/settings";
+import { DEFAULT_SETTINGS_SECTION, SETTINGS_SECTION_IDS } from "@/lib/navigation/settingsSections";
+import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
+import { SettingsSectionHeader } from "../nav/SettingsSectionHeader";
+
+const MENU_GROUPS = [
+  { id: "person", rows: 1 },
+  { id: "general", rows: 4 },
+  { id: "data", rows: 3 },
+  { id: "support", rows: 4 },
+];
+
+/** The menu before its data is there. The title is real, so it does not move. */
+export function SettingsMenuSkeleton() {
+  const t = useSettingsPageTranslations();
+
   return (
-    <Paper p="md" radius="md" shadow="sm" withBorder>
-      <Stack gap="md">
-        {title ? <Skeleton height={20} radius="sm" width={160} /> : null}
-        {Array.from({ length: rows }, (_, row) => row).map((row) => (
-          <Group gap="sm" justify="space-between" key={row}>
-            <Stack gap={4}>
-              <Skeleton height={14} radius="sm" width={120} />
-              <Skeleton height={12} radius="sm" width={200} />
-            </Stack>
-            <Skeleton height={36} radius="sm" width={160} />
-          </Group>
+    <>
+      <PageHeader icon={IconSettings} title={t("Title")} />
+      <Stack gap="lg">
+        {MENU_GROUPS.map(({ id, rows }) => (
+          <Skeleton height={rows * 52} key={id} radius="md" />
         ))}
       </Stack>
-    </Paper>
+    </>
   );
 }
 
-/**
- * Card stack skeleton for Settings. Header is always the real ErrorPageHeader
- * so loading.tsx and SettingsClient hydrate the same icon/title tree.
- */
-export function SettingsCardsSkeleton() {
+/** Two groups of rows, for any section. */
+export function SettingsRowsSkeleton() {
   return (
     <Stack gap="xl">
-      <SettingsCardSkeleton rows={1} />
-      <Paper p="md" radius="md" shadow="sm" withBorder>
-        <Stack gap="md">
-          <Skeleton height={20} radius="sm" width={100} />
-          <Group gap="md">
-            <Skeleton height={64} radius="xl" width={64} />
-            <Stack gap="xs">
-              <Skeleton height={16} radius="sm" width={140} />
-              <Skeleton height={14} radius="sm" width={200} />
-            </Stack>
-          </Group>
-          <Group justify="space-between">
-            <Stack gap={4}>
-              <Skeleton height={14} radius="sm" width={80} />
-              <Skeleton height={12} radius="sm" width={160} />
-            </Stack>
-            <Skeleton height={36} radius="sm" width={100} />
-          </Group>
-        </Stack>
-      </Paper>
-      <SettingsCardSkeleton rows={3} />
-      <Paper p="md" radius="md" shadow="sm" withBorder>
-        <Stack gap="md">
-          <Skeleton height={20} radius="sm" width={80} />
-          <Group gap="xs">
-            {[90, 70, 100, 65, 85].map((w) => (
-              <Skeleton height={28} key={w} radius="xl" width={w} />
-            ))}
-          </Group>
-        </Stack>
-      </Paper>
-      <SettingsCardSkeleton rows={2} />
+      {[2, 3].map((rows) => (
+        <SettingsGroup key={rows}>
+          {Array.from({ length: rows }, (_, row) => row).map((row) => (
+            <SettingsBlock key={row}>
+              <Skeleton height={36} radius="sm" />
+            </SettingsBlock>
+          ))}
+        </SettingsGroup>
+      ))}
     </Stack>
+  );
+}
+
+/** Real section title with placeholder rows, while the section page loads. */
+export function SettingsSectionSkeleton() {
+  const pathname = usePathname();
+  const section =
+    SETTINGS_SECTION_IDS.find((id) => pathname === routeSettings(id)) ?? DEFAULT_SETTINGS_SECTION;
+
+  return (
+    <>
+      <SettingsSectionHeader section={section} />
+      <SettingsRowsSkeleton />
+    </>
   );
 }

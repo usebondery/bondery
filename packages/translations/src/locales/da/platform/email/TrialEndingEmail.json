@@ -1,9 +1,9 @@
 {
-  "body": "Derefter förnyas prenumerationen automatiskt om du ikke siger upp den.",
-  "cta": "Hantera prenumeration",
+  "body": "Derefter fornyes dit abonnement automatisk, medmindre du opsiger det.",
+  "cta": "Administrer abonnement",
   "endDateFallback": "snart",
-  "heading": "Din Premium-testperiod slutar {{endDate}}",
-  "preview": "Prenumerationen förnyas om du ikke siger upp",
-  "subject": "Din Bondery Premium-testperiod slutar snart",
-  "whyReceiving": "Du modtager denne e-mail, fordi du har en Bondery Premium-prøveperiode."
+  "heading": "Din Premium-prøveperiode udløber den {{endDate}}",
+  "preview": "Dit abonnement fornyes, medmindre du opsiger det",
+  "subject": "Din prøveperiode for Bondery Premium udløber snart",
+  "whyReceiving": "Du modtager dette, fordi du har en prøveversion af Bondery Premium."
 }

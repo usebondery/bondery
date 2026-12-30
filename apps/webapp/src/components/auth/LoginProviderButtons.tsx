@@ -4,160 +4,203 @@ import {
   areAllOAuthProvidersDisabled,
   isOAuthProviderEnabled,
 } from "@bondery/helpers/auth/oauth-providers";
-import { CornerLabeledButton } from "@bondery/mantine-next";
+import { ButtonStack, StackButton, type StackButtonProps } from "@bondery/mantine-next";
 import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
-import { Stack, Text, Tooltip } from "@mantine/core";
-import { IconBrandGithubFilled, IconBrandLinkedin, IconFingerprint } from "@tabler/icons-react";
-import type { ComponentType, CSSProperties } from "react";
+import { Text, Tooltip } from "@mantine/core";
 import {
-  isLastUsedMagicLink,
-  isLastUsedOAuthProvider,
-  isLastUsedPasskey,
-} from "@/lib/auth/last-login-method";
+  IconBrandGithubFilled,
+  IconBrandLinkedinFilled,
+  IconFingerprint,
+  IconMail,
+} from "@tabler/icons-react";
+import type { ReactElement } from "react";
+import { type LoginMethod, resolveFilledLoginMethod } from "@/lib/auth/last-login-method";
 import { useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { INTEGRATION_PROVIDERS } from "@/lib/platform/config";
-import classes from "./LoginProviderButtons.module.css";
 
-const styles = {
-  brandButton: classes["brandButton"] ?? "",
-};
+type IntegrationProvider = (typeof INTEGRATION_PROVIDERS)[number];
 
-const PROVIDER_ICONS: Record<string, ComponentType<{ size?: number }>> = {
-  github: IconBrandGithubFilled,
-  linkedin: IconBrandLinkedin,
-};
+type LoginBusyAction = OAuthProviderId | "email" | "passkey" | null;
 
 type LoginProviderButtonsProps = {
   allowedOAuthProviders?: OAuthProviderId[];
   busyAction: LoginBusyAction;
+  /** Omit to hide the email method. */
+  email?: {
+    isEnabled: boolean;
+    label: string;
+    onClick: () => void;
+    testId: string;
+  };
   getPasskeyTestId?: string;
   getProviderTestId?: (providerKey: string) => string | undefined;
   lastUsedLoginMethod: string | null;
   oauthProviders: OAuthProvidersBitmap | null;
   onPasskeyClick: () => void;
   onProviderClick: (provider: OAuthProviderId) => void;
-  showOAuth: boolean;
   showPasskey: boolean;
 };
 
-export type LoginBusyAction = OAuthProviderId | "email" | "passkey" | null;
+const PROVIDER_ICONS = {
+  github: IconBrandGithubFilled,
+  linkedin: IconBrandLinkedinFilled,
+};
 
-export function LoginProviderButtons({
+/** GitHub is black in both themes. On a dark sheet a border shows where the button ends. */
+const GITHUB_STYLE = {
+  "--button-bd": "1px solid light-dark(transparent, var(--mantine-color-dark-3))",
+  "--button-hover": "light-dark(var(--mantine-color-dark-6), var(--mantine-color-dark-9))",
+};
+
+function listProviders(allowed?: OAuthProviderId[]): readonly IntegrationProvider[] {
+  return allowed === undefined
+    ? INTEGRATION_PROVIDERS
+    : INTEGRATION_PROVIDERS.filter((provider) => allowed.includes(provider.provider));
+}
+
+/** A method that the server has not set up explains itself in a tooltip. */
+function withUnavailableTooltip(button: ReactElement, key: string, label: string | null) {
+  if (label === null) {
+    return button;
+  }
+
+  return (
+    <Tooltip key={key} label={label}>
+      <span style={{ display: "block", width: "100%" }}>{button}</span>
+    </Tooltip>
+  );
+}
+
+type ProviderButtonProps = Omit<StackButtonProps, "children"> & {
+  isEnabled: boolean;
+  provider: IntegrationProvider;
+};
+
+function ProviderButton({ disabled, isEnabled, provider, variant, ...props }: ProviderButtonProps) {
+  const t = useLoginPageTranslations();
+  const Icon = PROVIDER_ICONS[provider.provider];
+  const isFilled = variant === "filled";
+
+  return (
+    <StackButton
+      {...props}
+      disabled={!isEnabled || disabled}
+      icon={
+        // On a neutral button the LinkedIn mark keeps its brand blue.
+        <Icon
+          color={!isFilled && provider.provider === "linkedin" ? provider.iconColor : undefined}
+          size={20}
+        />
+      }
+      loadingLabel={t("LoadingContinueWith", { provider: provider.displayName })}
+      style={isFilled && provider.provider === "github" ? GITHUB_STYLE : undefined}
+      variant={variant}
+    >
+      {t("ContinueWith", { provider: provider.displayName })}
+    </StackButton>
+  );
+}
+
+/** The sign-in methods. The order never changes: LinkedIn, GitHub, passkey, email. */
+function LoginProviderButtons({
   allowedOAuthProviders,
   busyAction,
+  email,
   getPasskeyTestId,
   getProviderTestId,
   lastUsedLoginMethod,
   oauthProviders,
   onPasskeyClick,
   onProviderClick,
-  showOAuth,
   showPasskey,
 }: LoginProviderButtonsProps) {
   const t = useLoginPageTranslations();
-  const magicLinkIsLastUsed = isLastUsedMagicLink(lastUsedLoginMethod);
-  const passkeyIsLastUsed =
-    showPasskey && isLastUsedPasskey(lastUsedLoginMethod) && !magicLinkIsLastUsed;
-  const visibleProviders =
-    allowedOAuthProviders === undefined
-      ? INTEGRATION_PROVIDERS
-      : INTEGRATION_PROVIDERS.filter((provider) =>
-          allowedOAuthProviders.includes(provider.provider),
-        );
+  const providers = listProviders(allowedOAuthProviders);
   const allOAuthDisabled =
-    allowedOAuthProviders === undefined &&
-    showOAuth &&
-    areAllOAuthProvidersDisabled(oauthProviders);
+    allowedOAuthProviders === undefined && areAllOAuthProvidersDisabled(oauthProviders);
+
+  const offeredMethods: LoginMethod[] = providers
+    .filter((provider) => isOAuthProviderEnabled(oauthProviders, provider.provider))
+    .map((provider) => provider.provider);
+  if (showPasskey) {
+    offeredMethods.push("passkey");
+  }
+  if (email?.isEnabled) {
+    offeredMethods.push("email");
+  }
+  const filledMethod = resolveFilledLoginMethod(lastUsedLoginMethod, offeredMethods);
+
+  const methodProps = (method: LoginMethod, filledColor: string) => {
+    const isFilled = filledMethod === null || filledMethod === method;
+    const isLoading = busyAction === method;
+
+    return {
+      badge: filledMethod === method ? t("LastUsed") : undefined,
+      badgeTestId: "login-last-used-badge",
+      color: isFilled ? filledColor : undefined,
+      disabled: busyAction !== null && !isLoading,
+      isLoading,
+      variant: isFilled ? "filled" : "default",
+    };
+  };
 
   return (
-    <Stack gap="xs" w="100%">
+    <ButtonStack>
       {allOAuthDisabled ? (
-        <Text c="dimmed" size="sm" ta="center">
+        <Text c="dimmed" size="sm">
           {t("ProvidersUnavailable")}
         </Text>
       ) : null}
 
-      {showOAuth
-        ? visibleProviders.map((provider) => {
-            const IconComponent = PROVIDER_ICONS[provider.icon] ?? IconBrandGithubFilled;
-            const providerId = provider.provider;
-            const enabled = isOAuthProviderEnabled(oauthProviders, providerId);
-            const isLastUsed =
-              enabled &&
-              !passkeyIsLastUsed &&
-              !magicLinkIsLastUsed &&
-              isLastUsedOAuthProvider(lastUsedLoginMethod, providerId);
-            const unavailableLabel = t("ProviderUnavailable", {
-              provider: provider.displayName,
-            });
+      {providers.map((provider) => {
+        const providerId = provider.provider;
+        const enabled = isOAuthProviderEnabled(oauthProviders, providerId);
 
-            const isThisLoading = enabled && busyAction === providerId;
-            const button = (
-              <CornerLabeledButton
-                autoContrast
-                className={styles.brandButton}
-                color={provider.backgroundColor}
-                cornerLabel={isLastUsed ? t("LastUsed") : undefined}
-                cornerLabelTestId="login-last-used-badge"
-                data-testid={getProviderTestId?.(provider.providerKey)}
-                disabled={!enabled || (busyAction !== null && !isThisLoading)}
-                fullWidth
-                leftSection={<IconComponent size={20} />}
-                loading={isThisLoading}
-                onClick={() => {
-                  if (!enabled) {
-                    return;
-                  }
-                  onProviderClick(providerId);
-                }}
-                size="lg"
-                style={
-                  {
-                    "--login-brand-button-bg": provider.backgroundColor,
-                  } as CSSProperties
-                }
-                variant="filled"
-              >
-                {t("ContinueWith", { provider: provider.displayName })}
-              </CornerLabeledButton>
-            );
-
-            if (enabled) {
-              return <div key={providerId}>{button}</div>;
-            }
-
-            return (
-              <Tooltip key={providerId} label={unavailableLabel}>
-                <span style={{ display: "block", width: "100%" }}>{button}</span>
-              </Tooltip>
-            );
-          })
-        : null}
+        return withUnavailableTooltip(
+          <ProviderButton
+            {...methodProps(providerId, provider.backgroundColor)}
+            data-testid={getProviderTestId?.(provider.providerKey)}
+            isEnabled={enabled}
+            key={providerId}
+            onClick={() => onProviderClick(providerId)}
+            provider={provider}
+          />,
+          providerId,
+          enabled ? null : t("ProviderUnavailable", { provider: provider.displayName }),
+        );
+      })}
 
       {showPasskey ? (
-        <CornerLabeledButton
-          autoContrast
-          className={styles.brandButton}
-          color="gray"
-          cornerLabel={passkeyIsLastUsed ? t("LastUsed") : undefined}
-          cornerLabelTestId="login-last-used-badge"
+        <StackButton
+          {...methodProps("passkey", "gray.7")}
           data-testid={getPasskeyTestId}
-          disabled={busyAction !== null && busyAction !== "passkey"}
-          fullWidth
-          leftSection={<IconFingerprint size={20} />}
-          loading={busyAction === "passkey"}
+          icon={<IconFingerprint size={20} />}
+          loadingLabel={t("LoadingContinueWithPasskey")}
           onClick={onPasskeyClick}
-          size="lg"
-          style={
-            {
-              "--login-brand-button-bg": "var(--mantine-color-gray-filled)",
-            } as CSSProperties
-          }
-          variant="filled"
         >
           {t("ContinueWithPasskey")}
-        </CornerLabeledButton>
+        </StackButton>
       ) : null}
-    </Stack>
+
+      {email
+        ? withUnavailableTooltip(
+            <StackButton
+              {...methodProps("email", "branding-primary")}
+              data-testid={email.testId}
+              disabled={!email.isEnabled || methodProps("email", "").disabled}
+              icon={<IconMail size={20} />}
+              key="email"
+              loadingLabel={t("LoadingSendLoginLink")}
+              onClick={email.onClick}
+            >
+              {email.label}
+            </StackButton>,
+            "email",
+            email.isEnabled ? null : t("EmailSignInUnavailable"),
+          )
+        : null}
+    </ButtonStack>
   );
 }
+
+export { type LoginBusyAction, LoginProviderButtons };

@@ -1,16 +1,20 @@
-// biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
 import { getAuthUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate, ModalTitle } from "@bondery/mantine-next";
 import { PASSKEY_LIMITS } from "@bondery/schemas";
-import { Box, Button, Group, Skeleton, Stack, Text, Tooltip } from "@mantine/core";
+import { Box, Button, Skeleton, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAlertCircle, IconFingerprint, IconPlus, IconTrash } from "@tabler/icons-react";
+import {
+  IconAlertCircle,
+  IconFingerprint,
+  IconPencil,
+  IconPlus,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
-import { InlineEditableInput } from "@/app/(app)/app/(shell)/person/[personId]/components/info/InlineEditableInput";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
 import { captureEvent } from "@/lib/analytics/client";
 import {
@@ -34,18 +38,15 @@ import {
 } from "@/lib/query/hooks/usePasskeys";
 import { settingsKeys } from "@/lib/query/keys";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
-import { SettingsCredentialCard } from "./SettingsCredentialCard";
-import {
-  SETTINGS_CREDENTIAL_ICON_PX,
-  SettingsCredentialIconImg,
-} from "./SettingsCredentialIconImg";
+import { ConnectionRow } from "../layout/ConnectionRow";
+import { SettingsBlock, SettingsGroup } from "../layout/SettingsGroup";
+import { openRenameModal } from "../modals/openRenameModal";
+import { CONNECTION_ICON_PX, ConnectionIconImg, ROW_ACTION_ICON_SIZE } from "./ConnectionIconImg";
 
 type PasskeyRowProps = {
   catalog: AaguidCatalog | null;
-  deleteAriaLabel: string;
   fallbackName: string;
   lastUsedLabel: string;
-  nameFieldLabel: string;
   onDeleted: () => void;
   onRenamed: (name: string) => void;
   passkey: PasskeyRecord;
@@ -60,7 +61,7 @@ function PasskeyRowIcon({
 }) {
   const icons = catalog ? lookupAaguidIcons(catalog, aaguid) : null;
   if (!icons) {
-    return <IconFingerprint size={SETTINGS_CREDENTIAL_ICON_PX} stroke={1.5} />;
+    return <IconFingerprint size={CONNECTION_ICON_PX} stroke={1.5} />;
   }
 
   const { iconDark, iconLight } = icons;
@@ -68,10 +69,10 @@ function PasskeyRowIcon({
     return (
       <>
         <Box darkHidden>
-          <SettingsCredentialIconImg src={iconLight} />
+          <ConnectionIconImg src={iconLight} />
         </Box>
         <Box lightHidden>
-          <SettingsCredentialIconImg src={iconDark} />
+          <ConnectionIconImg src={iconDark} />
         </Box>
       </>
     );
@@ -79,69 +80,47 @@ function PasskeyRowIcon({
 
   const src = iconLight ?? iconDark;
   if (!src) {
-    return <IconFingerprint size={SETTINGS_CREDENTIAL_ICON_PX} stroke={1.5} />;
+    return <IconFingerprint size={CONNECTION_ICON_PX} stroke={1.5} />;
   }
 
-  return <SettingsCredentialIconImg src={src} />;
+  return <ConnectionIconImg src={src} />;
 }
 
 function PasskeyRow({
   catalog,
-  deleteAriaLabel,
   fallbackName,
   lastUsedLabel,
-  nameFieldLabel,
   onDeleted,
   onRenamed,
   passkey,
 }: PasskeyRowProps) {
   const t = useSettingsPageTranslations("Profile");
+  const tConnections = useSettingsPageTranslations("Connections");
   const tCommon = useCommonTranslations();
   const runtimeConfig = useWebappRuntimeConfig();
   const authClient = createWebappAuthClient(runtimeConfig);
-  const [name, setName] = useState(passkey.name?.trim() || fallbackName);
-  const [isSaving, setIsSaving] = useState(false);
-  const persistedNameRef = useRef(passkey.name?.trim() || fallbackName);
-  const persistName = (next: string) => {
-    persistedNameRef.current = next;
-  };
+  const name = passkey.name?.trim() || fallbackName;
 
-  useEffect(() => {
-    const next = passkey.name?.trim() || fallbackName;
-    setName(next);
-    persistedNameRef.current = next;
-  }, [fallbackName, passkey.name]);
-
-  const saveName = async () => {
-    const trimmed = name.trim();
-    if (!trimmed || trimmed === persistedNameRef.current) {
-      setName(persistedNameRef.current);
-      return;
-    }
-
-    setIsSaving(true);
+  const rename = async (nextName: string) => {
     try {
       const { error } = await authClient.passkey.updatePasskey({
         id: passkey.id,
-        name: trimmed,
+        name: nextName,
       });
       if (error) {
         throw error;
       }
-      persistName(trimmed);
-      setName(trimmed);
-      onRenamed(trimmed);
+      onRenamed(nextName);
       captureEvent("account_settings:passkey_update");
+      return true;
     } catch (error) {
-      setName(persistedNameRef.current);
       notifications.show(
         errorNotificationTemplate({
           description: getAuthUserFacingError(error, tCommon),
-          title: tCommon("feedback.errorTitle"),
+          title: t("Passkeys.CouldNotRename"),
         }),
       );
-    } finally {
-      setIsSaving(false);
+      return false;
     }
   };
 
@@ -154,7 +133,6 @@ function PasskeyRow({
       : undefined;
 
   const handleDelete = () => {
-    const displayName = persistedNameRef.current;
     openStandardConfirmModal({
       cancelLabel: tCommon("confirm.noCancel"),
       confirmColor: "red",
@@ -167,7 +145,7 @@ function PasskeyRow({
           notifications.show(
             errorNotificationTemplate({
               description: getAuthUserFacingError(error, tCommon),
-              title: tCommon("feedback.errorTitle"),
+              title: t("Passkeys.CouldNotDelete"),
             }),
           );
           return;
@@ -179,34 +157,44 @@ function PasskeyRow({
         <ModalTitle
           icon={<IconAlertCircle size={24} />}
           isDangerous
-          text={t("Passkeys.DeleteTitle", { name: displayName })}
+          text={t("Passkeys.DeleteTitle", { name })}
         />
       ),
     });
   };
   return (
-    <SettingsCredentialCard
-      deleteAriaLabel={deleteAriaLabel}
-      deleteTooltip={t("Passkeys.RevokeTooltip")}
+    <ConnectionRow
+      actions={[
+        {
+          icon: <IconPencil size={ROW_ACTION_ICON_SIZE} />,
+          key: "rename",
+          label: tConnections("Rename"),
+          onClick: () =>
+            openRenameModal({
+              fieldLabel: t("Passkeys.NameField"),
+              maxLength: PASSKEY_LIMITS.nameMaxLength,
+              name,
+              onRename: rename,
+              title: tConnections("Rename"),
+            }),
+        },
+        {
+          color: "red",
+          icon: <IconTrash size={ROW_ACTION_ICON_SIZE} />,
+          key: "delete",
+          label: tCommon("actions.delete"),
+          onClick: handleDelete,
+        },
+      ]}
+      detail={lastUsedLabel}
       icon={<PasskeyRowIcon aaguid={passkey.aaguid} catalog={catalog} />}
       iconTooltip={nonEmpty(iconTooltip)}
-      label={
-        <InlineEditableInput
-          aria-label={nameFieldLabel}
-          isSaving={isSaving}
-          maxLength={PASSKEY_LIMITS.nameMaxLength}
-          onBlur={() => detachPromise(saveName())}
-          onChange={setName}
-          size="sm"
-          style={{ width: "100%" }}
-          value={name}
-        />
-      }
-      lastUsedLabel={lastUsedLabel}
-      onDelete={handleDelete}
+      name={name}
     />
   );
 }
+
+const subscribeToNothing = () => () => undefined;
 
 export function PasskeysBlock() {
   const t = useSettingsPageTranslations("Profile");
@@ -216,13 +204,14 @@ export function PasskeysBlock() {
   const runtimeConfig = useWebappRuntimeConfig();
   const authClient = createWebappAuthClient(runtimeConfig);
   const { data: passkeys = [], error, isError, isLoading } = usePasskeysQuery();
-  const [webAuthnSupported, setWebAuthnSupported] = useState(false);
+  // The server cannot know, so it renders the button disabled.
+  const webAuthnSupported = useSyncExternalStore(
+    subscribeToNothing,
+    isWebAuthnSupported,
+    () => false,
+  );
   const [isAdding, setIsAdding] = useState(false);
   const [catalog, setCatalog] = useState<AaguidCatalog | null>(null);
-
-  useEffect(() => {
-    setWebAuthnSupported(isWebAuthnSupported());
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -321,73 +310,60 @@ export function PasskeysBlock() {
   const resolveValue = () => {
     if (isLoading) {
       return (
-        <Stack gap="sm">
-          <Skeleton height={56} radius="md" />
-          <Skeleton height={56} radius="md" />
-        </Stack>
+        <SettingsBlock>
+          <Skeleton height={36} radius="md" />
+        </SettingsBlock>
       );
     }
     if (isError) {
       return (
-        <Text c="dimmed" size="sm">
-          {getAuthUserFacingError(error, tCommon)}
-        </Text>
+        <SettingsBlock>
+          <Text c="dimmed" size="sm">
+            {getAuthUserFacingError(error, tCommon)}
+          </Text>
+        </SettingsBlock>
       );
     }
     if (passkeys.length === 0) {
       return (
-        <Text c="dimmed" size="sm">
-          {t("Passkeys.EmptyTitle")}
-        </Text>
+        <SettingsBlock>
+          <Text c="dimmed" size="sm">
+            {t("Passkeys.EmptyTitle")}
+          </Text>
+        </SettingsBlock>
       );
     }
-    return (
-      <Stack gap="sm">
-        {passkeys.map((passkey) => (
-          <PasskeyRow
-            catalog={catalog}
-            deleteAriaLabel={t("Passkeys.DeleteAriaLabel", {
-              name: passkey.name?.trim() || t("Passkeys.FallbackName"),
-            })}
-            fallbackName={t("Passkeys.FallbackName")}
-            key={passkey.id}
-            lastUsedLabel={lastUsedLabel(passkey)}
-            nameFieldLabel={t("Passkeys.NameField")}
-            onDeleted={() => {
-              queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) =>
-                (current ?? []).filter((item) => item.id !== passkey.id),
-              );
-            }}
-            onRenamed={(nextName) => {
-              queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) => {
-                const next: PasskeyRecord[] = [];
-                for (const item of current ?? []) {
-                  next.push(item.id === passkey.id ? { ...item, name: nextName } : item);
-                }
-                return next;
-              });
-            }}
-            passkey={passkey}
-          />
-        ))}
-      </Stack>
-    );
+    return passkeys.map((passkey) => (
+      <PasskeyRow
+        catalog={catalog}
+        fallbackName={t("Passkeys.FallbackName")}
+        key={passkey.id}
+        lastUsedLabel={lastUsedLabel(passkey)}
+        onDeleted={() => {
+          queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) =>
+            (current ?? []).filter((item) => item.id !== passkey.id),
+          );
+        }}
+        onRenamed={(nextName) => {
+          queryClient.setQueryData<PasskeyRecord[]>(settingsKeys.passkeys(), (current) => {
+            const next: PasskeyRecord[] = [];
+            for (const item of current ?? []) {
+              next.push(item.id === passkey.id ? { ...item, name: nextName } : item);
+            }
+            return next;
+          });
+        }}
+        passkey={passkey}
+      />
+    ));
   };
   return (
-    <Stack gap="md">
-      <Group align="flex-start" justify="space-between" wrap="nowrap">
-        <div>
-          <Text fw={500} mb={4} size="sm">
-            {t("Passkeys.Title")}
-          </Text>
-          <Text c="dimmed" size="xs">
-            {t("Passkeys.Description")}
-          </Text>
-        </div>
-        {addButton}
-      </Group>
-
+    <SettingsGroup
+      action={addButton}
+      description={t("Passkeys.Description")}
+      title={t("Passkeys.Title")}
+    >
       {resolveValue()}
-    </Stack>
+    </SettingsGroup>
   );
 }

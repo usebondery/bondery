@@ -3,25 +3,13 @@
 import { detachPromise } from "@bondery/helpers/async";
 import {
   errorNotificationTemplate,
-  Kbd,
   loadingNotificationTemplate,
   ModalTitle,
-  parseShortcutKeys,
   successNotificationTemplate,
 } from "@bondery/mantine-next";
 import type { Activity, InteractionParticipant, PersonPreview } from "@bondery/schemas";
-import {
-  Button,
-  Center,
-  Group,
-  Loader,
-  Popover,
-  Stack,
-  Text,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
-import { useDebouncedCallback, useHotkeys } from "@mantine/hooks";
+import { Center, Flex, Group, Loader, Stack, Text, TextInput } from "@mantine/core";
+import { useDebouncedCallback } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
   IconCalendarPlus,
@@ -32,19 +20,23 @@ import {
 } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
-import { FilterMenuButton } from "@/components/filters/FilterMenuButton";
-import { FilterMenuDropdown } from "@/components/filters/FilterMenuDropdown";
+import { FilterMenu } from "@/components/filters/FilterMenu";
 import { DatePickerWithPresets } from "@/components/interactions/DatePickerWithPresets";
 import { InteractionsList } from "@/components/interactions/InteractionsList";
 import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
-import { peopleSearchActions } from "@/components/shell/PeopleSearchSpotlight";
 import { ShellScrollLoadMore } from "@/components/shell/ShellScrollLoadMore";
-import { useCommonTranslations, useInteractionsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { useProvideCommandContext, useRunCommand } from "@/lib/commands";
+import {
+  useCommonTranslations,
+  useEmptyPageTranslations,
+  useInteractionsPageTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { calendarParamFromPicker } from "@/lib/interactions/interactionListRange";
 import { routeWithQuery } from "@/lib/navigation/route/query";
-import { DEBOUNCE_MS, HOTKEYS } from "@/lib/platform/config";
+import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
 import {
   useCreateInteractionMutation,
@@ -92,7 +84,9 @@ function InteractionsSearchInput({
 }
 
 export function InteractionsClient() {
+  const run = useRunCommand();
   const t = useInteractionsPageTranslations();
+  const tEmpty = useEmptyPageTranslations();
   const tCommon = useCommonTranslations();
   const router = useRouter();
   const pathname = usePathname();
@@ -109,7 +103,6 @@ export function InteractionsClient() {
   }
   const urlSearch = parsed.search ?? "";
   const [isSearchPending, startSearchTransition] = useTransition();
-  const [dateFilterOpened, setDateFilterOpened] = useState(false);
   const { data: contactsData } = useContactsSelectableListQuery(SELECTABLE_CONTACTS);
   const {
     data: interactionsData,
@@ -128,10 +121,12 @@ export function InteractionsClient() {
   const deleteInteractionMutation = useDeleteInteractionMutation();
   const createInteractionMutation = useCreateInteractionMutation();
 
-  useHotkeys([
-    [HOTKEYS.LOG_INTERACTION, () => openNewActivityModal({ contacts, contactsHasMore })],
-    [HOTKEYS.FIND_PERSON, () => peopleSearchActions.open()],
-  ]);
+  useProvideCommandContext({
+    logInteraction: {
+      contacts,
+      contactsHasMore,
+    },
+  });
 
   const contactsById = new Map(contacts.map((contact) => [contact.id, contact]));
 
@@ -178,18 +173,11 @@ export function InteractionsClient() {
       onConfirm: async () => {
         try {
           await deleteInteractionMutation.mutateAsync(activity.id);
-
-          notifications.show(
-            successNotificationTemplate({
-              description: t("ActivityDeleted"),
-              title: t("SuccessTitle"),
-            }),
-          );
         } catch {
           notifications.show(
             errorNotificationTemplate({
               description: t("DeleteFailed"),
-              title: t("ErrorTitle"),
+              title: t("CouldNotDelete"),
             }),
           );
         }
@@ -219,7 +207,7 @@ export function InteractionsClient() {
     });
 
     try {
-      await createInteractionMutation.mutateAsync({
+      const created = await createInteractionMutation.mutateAsync({
         date: activity.date,
         description: activity.description ?? "",
         participantIds,
@@ -227,22 +215,32 @@ export function InteractionsClient() {
         type: activity.type,
       });
 
-      notifications.update({
-        ...successNotificationTemplate({
-          description: t("ActivityDuplicated"),
+      notifications.update(
+        successNotificationTemplate({
+          action: {
+            label: tCommon("actions.viewInteraction"),
+            onClick: () => {
+              openNewActivityModal({
+                activity: created,
+                contacts,
+                contactsHasMore,
+              });
+            },
+          },
           icon: <IconCopy size={18} />,
-          title: t("SuccessTitle"),
+          id: loadingNotificationId,
+          reason: "elsewhere",
+          title: t("ActivityDuplicated"),
         }),
-        id: loadingNotificationId,
-      });
+      );
     } catch {
-      notifications.update({
-        ...errorNotificationTemplate({
+      notifications.update(
+        errorNotificationTemplate({
           description: t("DuplicateFailed"),
-          title: t("ErrorTitle"),
+          id: loadingNotificationId,
+          title: t("CouldNotDuplicate"),
         }),
-        id: loadingNotificationId,
-      });
+      );
     }
   };
 
@@ -299,9 +297,9 @@ export function InteractionsClient() {
       params.delete("end_date");
     });
   };
-  const filteredEmpty =
-    activities.length === 0 &&
-    Boolean(listFilter.search || listFilter.start_date || listFilter.end_date);
+  const hasFilter = Boolean(listFilter.search || listFilter.start_date || listFilter.end_date);
+  const filteredEmpty = activities.length === 0 && hasFilter;
+  const isEmpty = interactionsData !== undefined && activities.length === 0 && !hasFilter;
 
   const resolveValue = () => {
     if (!interactionsData) {
@@ -369,93 +367,85 @@ export function InteractionsClient() {
           helpDoc="concepts.interactions"
           helpLabel={t("HeaderDescription")}
           icon={IconTimelineEventText}
-          primaryAction={
-            <Tooltip
-              label={
-                <Group gap="xs" wrap="nowrap">
-                  <Text inherit size="xs">
-                    {t("AddActivity")}
-                  </Text>
-                  <Kbd keys={parseShortcutKeys(HOTKEYS.LOG_INTERACTION)} size="xs" />
-                </Group>
-              }
-            >
-              <Button
-                leftSection={<IconCalendarPlus size={16} />}
-                onClick={() => {
-                  openNewActivityModal({
-                    contacts,
-                    contactsHasMore,
-                  });
-                }}
-                size="md"
-              >
-                {t("AddActivity")}
-              </Button>
-            </Tooltip>
-          }
+          primaryAction={{
+            commandId: "log-interaction",
+            icon: IconCalendarPlus,
+            label: t("AddActivity"),
+            onClick: () => run("log-interaction"),
+          }}
           title={t("PageTitle")}
         />
 
-        <Stack className="mx-auto w-full max-w-2xl" gap="md">
-          <Group gap="sm" wrap="nowrap">
-            <InteractionsSearchInput
-              initialValue={urlSearch}
-              loading={isSearchPending || (isFetching && !isFetchingNextPage)}
-              onChange={commitSearch}
-              placeholder={t("SearchPlaceholder")}
-            />
-            <Popover onChange={setDateFilterOpened} position="bottom-end">
-              <Popover.Target>
-                <FilterMenuButton isActive={dateFilterActive} opened={dateFilterOpened}>
-                  {t("DateFilter")}
-                </FilterMenuButton>
-              </Popover.Target>
-              <FilterMenuDropdown
+        {isEmpty ? (
+          <EmptyState
+            action={{
+              icon: IconCalendarPlus,
+              label: t("AddActivity"),
+              onClick: () => run("log-interaction"),
+            }}
+            art="interactions"
+            text={tEmpty("InteractionsText")}
+            title={tEmpty("InteractionsTitle")}
+          />
+        ) : (
+          <Stack className="mx-auto w-full max-w-2xl" gap="md">
+            <Group className="phoneToolbar" gap="sm" wrap="nowrap">
+              <InteractionsSearchInput
+                initialValue={urlSearch}
+                loading={isSearchPending || (isFetching && !isFetchingNextPage)}
+                onChange={commitSearch}
+                placeholder={t("SearchPlaceholder")}
+              />
+              <FilterMenu
+                isActive={dateFilterActive}
+                label={t("DateFilter")}
                 onReset={resetDateFilter}
-                resetDisabled={!dateFilterActive}
                 resetLabel={t("ResetFilters")}
               >
-                <Group align="flex-start" gap="sm" wrap="nowrap">
-                  <DatePickerWithPresets
-                    clearable
-                    label={t("StartDateLabel")}
-                    maxDate={endDate ?? undefined}
-                    onChange={(value) => {
-                      const next = calendarParamFromPicker(value) ?? null;
-                      setStartDate(next);
-                      writeDate("start_date", next ?? undefined);
-                    }}
-                    placeholder={t("PickDate")}
-                    popoverProps={{ withinPortal: false }}
-                    value={startDate}
-                    w={180}
-                  />
-                  <DatePickerWithPresets
-                    clearable
-                    label={t("EndDateLabel")}
-                    minDate={startDate ?? undefined}
-                    onChange={(value) => {
-                      const next = calendarParamFromPicker(value) ?? null;
-                      setEndDate(next);
-                      writeDate("end_date", next ?? undefined);
-                    }}
-                    placeholder={t("PickDate")}
-                    popoverProps={{ withinPortal: false }}
-                    value={endDate}
-                    w={180}
-                  />
-                </Group>
-                {parsed.invalidRange ? (
-                  <Text c="red" size="sm">
-                    {t("InvalidDateRange")}
-                  </Text>
-                ) : null}
-              </FilterMenuDropdown>
-            </Popover>
-          </Group>
-          {resolveValue()}
-        </Stack>
+                {({ withinPortal }) => (
+                  <>
+                    <Flex direction={{ base: "column", sm: "row" }} gap={{ base: "md", sm: "sm" }}>
+                      <DatePickerWithPresets
+                        clearable
+                        label={t("StartDateLabel")}
+                        maxDate={endDate ?? undefined}
+                        onChange={(value) => {
+                          const next = calendarParamFromPicker(value) ?? null;
+                          setStartDate(next);
+                          writeDate("start_date", next ?? undefined);
+                        }}
+                        placeholder={t("PickDate")}
+                        popoverProps={{ withinPortal }}
+                        value={startDate}
+                        w={{ base: "100%", sm: 180 }}
+                      />
+                      <DatePickerWithPresets
+                        clearable
+                        label={t("EndDateLabel")}
+                        minDate={startDate ?? undefined}
+                        onChange={(value) => {
+                          const next = calendarParamFromPicker(value) ?? null;
+                          setEndDate(next);
+                          writeDate("end_date", next ?? undefined);
+                        }}
+                        placeholder={t("PickDate")}
+                        popoverProps={{ withinPortal }}
+                        value={endDate}
+                        w={{ base: "100%", sm: 180 }}
+                      />
+                    </Flex>
+                    {parsed.invalidRange ? (
+                      <Text c="red" size="sm">
+                        {t("InvalidDateRange")}
+                      </Text>
+                    ) : null}
+                  </>
+                )}
+              </FilterMenu>
+            </Group>
+            {resolveValue()}
+          </Stack>
+        )}
       </Stack>
     </PageWrapper>
   );

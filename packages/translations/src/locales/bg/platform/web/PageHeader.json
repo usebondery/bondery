@@ -1,15 +1,15 @@
 {
   "Concepts": {
-    "FixAndMerge": "исправлении и объединении",
-    "GroupDetail": "этой группе",
+    "FixAndMerge": "поправете и обединете",
+    "GroupDetail": "тази група",
     "Groups": "групах",
-    "Home": "главной странице",
-    "KeepInTouch": "поддержании связи",
-    "Map": "карте",
-    "People": "людях",
-    "PersonDetails": "данных човека",
-    "Timeline": "взаимодействиях"
+    "Home": "Начало",
+    "KeepInTouch": "Останете в контакт",
+    "Map": "картата",
+    "People": "Хора",
+    "PersonDetails": "данни за лицето",
+    "Timeline": "Взаимодействия"
   },
-  "HelpLabel": "Подробнее",
-  "LearnMoreAbout": "Подробнее о {concept}"
+  "HelpLabel": "Научете повече",
+  "LearnMoreAbout": "Научете повече за {concept}"
 }

@@ -11,7 +11,7 @@
   "notProvided": "(Belirtilmedi)",
   "npsReasonHeading": "Bu puanı neden verdi?",
   "npsScoreLabel": "NPS puanı:",
-  "npsScoreValue": "{{npsScore}} / 10",
+  "npsScoreValue": "{{npsScore}}/10",
   "preview": "{{userEmail}} kullanıcısından yeni geri bildirim — NPS: {{npsScore}}",
   "replyCta": "Yanıtla: {{userEmail}}",
   "subject": "Bondery’den yeni geri bildirim",

@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Zahájit nový chat",
+  "ChatText": "Tento chat mohl být smazán, nebo může patřit k jinému účtu.",
+  "ChatTitle": "Chat nenalezen",
+  "GroupAction": "Přejít na Skupiny",
+  "GroupText": "Tato skupina mohla být smazána, nebo může patřit k jinému účtu.",
+  "GroupTitle": "Skupina nenalezena",
+  "PageAction": "Přejít domů",
+  "PageText": "Zkontrolujte odkaz, nebo si v nabídce najděte, co potřebujete.",
+  "PageTextWithoutMenu": "Zkontrolujte odkaz, nebo začněte znovu na domovské stránce.",
+  "PageTitle": "Stránka nenalezena",
+  "PersonAction": "Přejít na Lidi",
+  "PersonText": "Tato osoba mohla být smazána nebo sloučena, nebo může patřit k jinému účtu.",
+  "PersonTitle": "Osoba nenalezena",
+  "SettingsAction": "Přejít do Nastavení",
+  "SettingsText": "Tato stránka nastavení neexistuje."
+}

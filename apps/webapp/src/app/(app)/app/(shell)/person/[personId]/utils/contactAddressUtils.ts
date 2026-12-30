@@ -1,5 +1,5 @@
 import { formatAddressLabel } from "@bondery/helpers/address";
-import type { Contact, ContactAddressEntry, ContactAddressType } from "@bondery/schemas";
+import type { Contact, ContactAddressEntry } from "@bondery/schemas";
 import { firstNonEmpty } from "@/lib/shared/nonEmpty";
 
 function normalizeAddressTypes(entries: ContactAddressEntry[]): ContactAddressEntry[] {
@@ -8,12 +8,6 @@ function normalizeAddressTypes(entries: ContactAddressEntry[]): ContactAddressEn
 
 export interface EditableAddress extends ContactAddressEntry {
   id: string;
-}
-
-export interface DraftAddress {
-  suggestion: ContactAddressEntry | null;
-  type: ContactAddressType;
-  value: string;
 }
 
 export interface ContactAddressSavePayload {
@@ -27,18 +21,6 @@ export interface ContactAddressSavePayload {
   } | null;
   timezone?: string;
   timezoneOnly?: boolean;
-}
-
-export function normalizeNullableText(value: string): string | null {
-  const trimmed = value.trim();
-  return trimmed.length > 0 ? trimmed : null;
-}
-
-export function applyGeocodedSuggestion(
-  suggestion: ContactAddressEntry,
-  type: ContactAddressType,
-): Omit<EditableAddress, "id"> {
-  return { ...suggestion, type };
 }
 
 export function toEditableAddresses(contact: Contact): EditableAddress[] {
@@ -75,10 +57,6 @@ export function toEditableAddresses(contact: Contact): EditableAddress[] {
   }
 
   return [];
-}
-
-export function toSuggestionKey(value: string): string {
-  return value.trim().toLowerCase();
 }
 
 export function hasValidCoordinates(latitude: number | null, longitude: number | null): boolean {

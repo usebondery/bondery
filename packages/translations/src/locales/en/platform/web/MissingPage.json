@@ -1,0 +1,17 @@
+{
+  "ChatAction": "Start a new chat",
+  "ChatText": "This chat may have been deleted, or may belong to another account.",
+  "ChatTitle": "Chat not found",
+  "GroupAction": "Go to Groups",
+  "GroupText": "This group may have been deleted, or may belong to another account.",
+  "GroupTitle": "Group not found",
+  "PageAction": "Go to Home",
+  "PageText": "Check the link, or use the menu to find what you need.",
+  "PageTextWithoutMenu": "Check the link, or start again from Home.",
+  "PageTitle": "Page not found",
+  "PersonAction": "Go to People",
+  "PersonText": "This person may have been deleted or merged, or may belong to another account.",
+  "PersonTitle": "Person not found",
+  "SettingsAction": "Go to Settings",
+  "SettingsText": "This settings page does not exist."
+}

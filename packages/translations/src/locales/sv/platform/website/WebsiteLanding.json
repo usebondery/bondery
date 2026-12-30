@@ -3,11 +3,11 @@
     "StoryTitle": "Hur Bondery startade"
   },
   "AiClients": {
-    "WorksWith": "Arbetar med"
+    "WorksWith": "Fungerar med"
   },
   "Bento": {
     "Assistant": {
-      "Description": "Ge Claude eller någon annan MCP-kund din kontaktlista.",
+      "Description": "Ge Claude eller valfri MCP-klient din kontaktlista.",
       "Title": "Ditt nätverk, i din AI"
     },
     "KeepInTouch": {
@@ -15,25 +15,25 @@
       "Title": "E-postpåminnelser om viktiga datum"
     },
     "Network": {
-      "Description": "Sök i ditt nätverk. Se vem som finns i en stad innan du åker dit.",
+      "Description": "Sök i ditt nätverk. Se vem som befinner sig i en stad innan du åker dit.",
       "Title": "Hitta vem som helst"
     },
     "Sources": {
       "Description": "Alla källor slås samman till en lista, inklusive dubbletter.",
-      "Title": "Alla du har träffat på ett och samma ställe"
+      "Title": "Alla personer du har träffat på ett och samma ställe"
     },
     "Spreadsheet": {
       "Description": "Dina kontakter förtjänar mer än ett kalkylblad eller anteckningar i telefonen.",
       "Title": "Bättre än ett kalkylblad"
     },
     "Timeline": {
-      "Description": "Anteckningar och historik om varje person.",
-      "Title": "Kom ihåg varje samtal"
+      "Description": "Anteckningar och historik för varje person.",
+      "Title": "Kom ihåg varje konversation"
     }
   },
   "Contact": {
     "Discord": "Chatta med oss på Discord",
-    "Reddit": "Inlägg på vår Reddit",
+    "Reddit": "Publicera på vår Reddit",
     "Subtitle": "Har du frågor eller synpunkter? Vi finns här för att hjälpa dig eller bara prata lite!",
     "Title": "Kontakta oss"
   },
@@ -44,20 +44,20 @@
   "Faq": {
     "Items": {
       "Free": {
-        "Answer": "Ja. Bondery är gratis med alla grundläggande funktioner. Det finns en premiumversion med ytterligare funktioner, men den grundläggande personliga PRM-funktionaliteten kommer alltid att vara gratis.",
+        "Answer": "Ja. Bondery är gratis med alla grundläggande funktioner. Det finns en premiumversion med ytterligare funktioner, men de grundläggande personliga funktionerna i PRM kommer alltid att vara gratis.",
         "Question": "Är Bondery gratis att använda?"
       },
       "Private": {
-        "Answer": "Bondery är ett integritetsfokuserat och öppen källkodsprojekt. Dina relationsdata hanteras med fokus på användarkontroll och transparens. Vi kommer aldrig att sälja dina data eller använda dem för reklam.",
-        "Question": "Är mina uppgifter skyddade på Bondery?"
+        "Answer": "Bondery sätter integriteten i första rummet och är öppen källkod. Dina relationsdata hanteras med fokus på användarkontroll och transparens. Vi kommer aldrig att sälja dina data eller använda dem för reklam.",
+        "Question": "Är mina uppgifter skyddade i Bondery?"
       },
       "SelfHost": {
-        "Answer": "Ja. Bondery är öppen källkod och levereras med en Docker Compose-stack för egenhosting. Se guiden för egenhosting i dokumentationen.",
-        "DocsLinkLabel": "Guide till egenhosting i dokumentationen",
+        "Answer": "Ja. Bondery är öppen källkod och levereras med en Docker Compose-stack för egen drift. Se guiden för egen drift i dokumentationen.",
+        "DocsLinkLabel": "Guide till egen hosting i dokumentationen",
         "Question": "Kan jag själv driva Bondery?"
       },
       "WhatIs": {
-        "Answer": "Bondery är ett öppen källkodsbaserat personligt CRM (=PRM) som hjälper dig att hålla koll på relationer, komma ihåg viktiga detaljer och hålla kontakten med ditt nätverk.",
+        "Answer": "Bondery är ett öppen källkodsbaserat personligt CRM-system (=PRM) som hjälper dig att hålla koll på relationer, komma ihåg viktiga detaljer och hålla kontakten med ditt nätverk.",
         "Question": "Vad är Bondery?"
       }
     },
@@ -69,26 +69,26 @@
   "Footer": {
     "Groups": {
       "Company": "Företag",
-      "Connect": "Håll kontakten med oss",
+      "Connect": "Kontakta oss",
       "Legal": "Juridisk information",
       "Product": "Produkt"
     },
     "Links": {
       "Blog": "Blogg",
       "Contact": "Kontakta oss",
-      "Docs": "Dokumentation",
+      "Docs": "Dokument",
       "Features": "Funktioner",
       "Pricing": "Priser",
       "Privacy": "Integritetspolicy",
-      "Roadmap": "Roadmap",
+      "Roadmap": "Utvecklingsplan",
       "Security": "Säkerhet",
       "Status": "Status",
       "Terms": "Användarvillkor"
     },
     "Theme": {
-      "Aria": "Tema",
-      "Dark": "Mörk",
-      "Light": "Lys",
+      "Aria": "Färgschema",
+      "Dark": "Mörkt",
+      "Light": "Ljus",
       "System": "System"
     }
   },
@@ -111,20 +111,20 @@
     "NavigationTitle": "Navigering"
   },
   "Hero": {
-    "ImageAlt": "Bonderys startsida med tidslinje över interaktioner, kontaktstatistik och påminnelser",
+    "ImageAlt": "Bondery-startskärm med tidslinje över interaktioner, kontaktstatistik och påminnelser",
     "LearnMore": "Läs mer",
     "Subtitle": "Bondery är ett personligt CRM-system som samlar alla du någonsin träffat på ett ställe, håller dem synkroniserade och påminner dig om att hålla kontakten.",
     "Title": "Skapa starkare band"
   },
-  "LanguageSearch": "Sök språk...",
+  "LanguageSearch": "Sök språk…",
   "Logo": {
-    "HomepageAriaLabel": "Bonderys hemsida"
+    "HomepageAriaLabel": "Bondery:s startsida"
   },
   "Meta": {
-    "ContactDescription": "Kontakta Bondery-teamet för support, feedback och förfrågningar om samarbete.",
+    "ContactDescription": "Kontakta Bondery-teamet för support, feedback och frågor om samarbete.",
     "ContactTitle": "Kontakt",
-    "HomeImageAlt": "Bondery – Hantera dina personliga och professionella relationer",
-    "SiteDescription": "Bondery är ett PRM-verktyg (Personal Relationship Manager) med öppen källkod som hjälper dig att hålla koll på relationer, komma ihåg detaljer och hålla kontakten med ditt nätverk.",
+    "HomeImageAlt": "Bondery: Hantera dina personliga och professionella relationer",
+    "SiteDescription": "Bondery är ett open source-program baserat på PRM (Personal Relationship Manager) som hjälper dig att hålla koll på dina relationer, komma ihåg detaljer och hålla kontakten med ditt nätverk.",
     "SiteTitle": "Bondery: Det öppna källkodsbaserade personliga CRM-systemet för att bygga bättre relationer"
   },
   "Pricing": {
@@ -136,14 +136,14 @@
       },
       "Name": "Gratis",
       "Price": "0 dollar",
-      "Tagline": "Alla grundläggande funktioner."
+      "Tagline": "Alla kärnfunktioner."
     },
     "Premium": {
       "Features": {
         "AiAssistant": "AI-assistent",
         "PrioritySupport": "Prioriterad support",
         "SmartSearch": "Smart sökning",
-        "WritingCopilot": "Skrivkopilot"
+        "WritingCopilot": "Skriva copilot"
       },
       "Name": "Premium",
       "Period": "/månad",
@@ -154,12 +154,12 @@
   },
   "PrivacyBand": {
     "Points": {
-      "EuHosted": "Hostad i EU",
+      "EuHosted": "Hostas inom EU",
       "OpenSource": "Öppen källkod (AGPL-3.0)",
-      "SelfHostOrExport": "Självhostad eller exportera när som helst"
+      "SelfHostOrExport": "Självhosting eller export när som helst"
     },
     "SelfHostingGuide": "Guide till egen hosting",
-    "Title": "Privat från början. Det är ditt att behålla.",
+    "Title": "Privat från grunden. Helt och hållet ditt.",
     "ViewOnGitHub": "Visa på GitHub"
   },
   "Team": {

@@ -3,7 +3,7 @@ import { ReminderDigestEmail } from "@bondery/emails";
 import type { ReminderDigestUser } from "@bondery/schemas";
 import { intlTagForLocale, type SupportedLocale } from "@bondery/schemas/locale";
 import {
-  appSettingsUrl,
+  appPreferencesUrl,
   emailDocumentProps,
   resolveAppOrigin,
 } from "../../lib/notifications/email-chrome.js";
@@ -68,7 +68,7 @@ export async function sendReminderDigestEmail(
       appOrigin: resolveAppOrigin(),
       copy,
       formattedHeadingDate,
-      manageNotificationsUrl: appSettingsUrl(),
+      manageNotificationsUrl: appPreferencesUrl(),
       reminders: user.reminders.map((reminder) => ({
         date: reminder.date,
         // The day of this occurrence. `date` keeps the original year, or the year-less marker.

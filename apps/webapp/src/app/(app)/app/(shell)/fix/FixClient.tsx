@@ -2,11 +2,7 @@
 
 import { getUserFacingError } from "@bondery/helpers/api";
 import { detachPromise } from "@bondery/helpers/async";
-import {
-  errorNotificationTemplate,
-  PersonChip,
-  successNotificationTemplate,
-} from "@bondery/mantine-next";
+import { errorNotificationTemplate, PersonChip, ToolbarMenuButton } from "@bondery/mantine-next";
 import { Button, Group, Paper, SegmentedControl, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconArrowMerge, IconEye, IconEyeOff, IconRefresh } from "@tabler/icons-react";
@@ -14,10 +10,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { MergeRecommendationCard } from "@/components/contacts/MergeRecommendationCard";
 import classes from "@/components/contacts/MergeRecommendationCard.module.css";
+import { EnrichRecommendationCard } from "@/components/extension/EnrichRecommendationCard";
+import { EmptyState } from "@/components/shell/message/EmptyState";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { PageWrapper } from "@/components/shell/PageWrapper";
 import {
   useCommonTranslations,
+  useEmptyPageTranslations,
   useFixContactsPageTranslations,
   useMergeWithModalTranslations,
 } from "@/lib/i18n/generated/hooks";
@@ -31,14 +30,16 @@ import {
   useRefreshMergeRecommendationsMutation,
   useRestoreMergeRecommendationMutation,
 } from "@/lib/query/hooks/useMergeRecommendations";
-import { EnrichRecommendationCard } from "./components/EnrichRecommendationCard";
+import toolbarClasses from "./components/FixToolbar.module.css";
 
 export function FixClient() {
   const tCommon = useCommonTranslations();
 
   const t = useFixContactsPageTranslations();
+  const tEmpty = useEmptyPageTranslations();
   const tMerge = useMergeWithModalTranslations();
   const [showDeclined, setShowDeclined] = useState(false);
+  const [refreshCount, setRefreshCount] = useState(0);
   const [restoringIds, setRestoringIds] = useState<Set<string>>(new Set());
   const queryClient = useQueryClient();
   const didBootstrapRefreshRef = useRef<boolean>(false);
@@ -70,24 +71,13 @@ export function FixClient() {
 
   const handleRefreshSuggestions = async () => {
     try {
-      const refreshPayload = await refreshMutation.mutateAsync();
-      const recommendationsCount = Math.max(0, Number(refreshPayload.recommendationsCount) || 0);
+      await refreshMutation.mutateAsync();
       setShowDeclined(false);
-
-      notifications.show(
-        successNotificationTemplate({
-          description:
-            recommendationsCount === 0
-              ? t("NoNewSuggestionsFound")
-              : t("NewSuggestionsFound", { count: recommendationsCount }),
-          title: t("SuccessTitle"),
-        }),
-      );
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: t("CouldNotRefresh"),
         }),
       );
     }
@@ -102,17 +92,11 @@ export function FixClient() {
 
     try {
       await restoreMutation.mutateAsync(recommendationId);
-      notifications.show(
-        successNotificationTemplate({
-          description: t("RestoreSuccess"),
-          title: t("SuccessTitle"),
-        }),
-      );
     } catch (error) {
       notifications.show(
         errorNotificationTemplate({
           description: getUserFacingError(error, tCommon),
-          title: t("ErrorTitle"),
+          title: t("CouldNotRestore"),
         }),
       );
     } finally {
@@ -125,18 +109,44 @@ export function FixClient() {
   };
 
   const isRefreshing = isListFetching || refreshMutation.isPending;
+  const hasNoDuplicates = !showDeclined && recommendations?.length === 0;
 
   const resolveValue = () => {
     if (recommendations === null || recommendations === undefined) {
       return null;
     }
+    if (hasNoDuplicates) {
+      return (
+        <EmptyState
+          action={{
+            icon: IconRefresh,
+            isLoading: refreshMutation.isPending,
+            label: t("RefreshSuggestions"),
+            onClick: () => {
+              // The drawing plays again, so a search that finds nothing still shows an answer.
+              setRefreshCount((count) => count + 1);
+              detachPromise(handleRefreshSuggestions());
+            },
+          }}
+          art="duplicates"
+          artKey={refreshCount}
+          text={tEmpty("DuplicatesText")}
+          title={tEmpty("DuplicatesTitle")}
+        />
+      );
+    }
     if (recommendations.length === 0) {
       return (
-        <Paper p="md" radius="md" withBorder>
-          <Text c="dimmed" size="sm">
-            {showDeclined ? t("DeclinedEmpty") : t("Empty")}
-          </Text>
-        </Paper>
+        <EmptyState
+          action={{
+            icon: IconEye,
+            label: tEmpty("HiddenAction"),
+            onClick: () => setShowDeclined(false),
+          }}
+          art="hidden"
+          text={tEmpty("HiddenText")}
+          title={tEmpty("HiddenTitle")}
+        />
       );
     }
     return (
@@ -193,55 +203,60 @@ export function FixClient() {
       </Stack>
     );
   };
+  const viewControls = (
+    <Group gap="sm" wrap="nowrap">
+      <SegmentedControl
+        className={toolbarClasses["view"]}
+        classNames={{ label: toolbarClasses["viewLabel"] ?? "" }}
+        data={[
+          {
+            label: (
+              <Group gap={6} wrap="nowrap">
+                <IconEye size={14} />
+                <span>{t("ActiveRecommendations")}</span>
+              </Group>
+            ),
+            value: "active",
+          },
+          {
+            label: (
+              <Group gap={6} wrap="nowrap">
+                <IconEyeOff size={14} />
+                <span>{t("HiddenRecommendations")}</span>
+              </Group>
+            ),
+            value: "hidden",
+          },
+        ]}
+        disabled={isRefreshing}
+        onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
+        value={showDeclined ? "hidden" : "active"}
+      />
+      {hasNoDuplicates ? null : (
+        <ToolbarMenuButton
+          icon={<IconRefresh size={16} />}
+          loading={refreshMutation.isPending}
+          onClick={() => detachPromise(handleRefreshSuggestions())}
+        >
+          {t("RefreshSuggestions")}
+        </ToolbarMenuButton>
+      )}
+    </Group>
+  );
+
   return (
     <PageWrapper>
       <Stack gap="xl">
         <PageHeader
+          controls={viewControls}
           helpDoc="concepts.merge"
           helpLabel={t("Description")}
           icon={IconArrowMerge}
-          primaryAction={
-            <Button
-              leftSection={<IconRefresh size={16} />}
-              loading={refreshMutation.isPending}
-              onClick={() => detachPromise(handleRefreshSuggestions())}
-              size="md"
-            >
-              {t("RefreshSuggestions")}
-            </Button>
-          }
-          secondaryAction={
-            <SegmentedControl
-              data={[
-                {
-                  label: (
-                    <Group gap={6} wrap="nowrap">
-                      <IconEye size={14} />
-                      <span>{t("ActiveRecommendations")}</span>
-                    </Group>
-                  ),
-                  value: "active",
-                },
-                {
-                  label: (
-                    <Group gap={6} wrap="nowrap">
-                      <IconEyeOff size={14} />
-                      <span>{t("HiddenRecommendations")}</span>
-                    </Group>
-                  ),
-                  value: "hidden",
-                },
-              ]}
-              disabled={isRefreshing}
-              onChange={(value) => handleRecommendationViewChange(value as "active" | "hidden")}
-              value={showDeclined ? "hidden" : "active"}
-            />
-          }
           title={t("Title")}
         />
 
         {!showDeclined && (
-          <EnrichRecommendationCard eligibleCount={eligibleCount} queueStatus={queueStatus} />
+          <EnrichRecommendationCard target={{ eligibleCount, queueStatus, type: "all" }} />
         )}
 
         {resolveValue()}

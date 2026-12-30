@@ -181,6 +181,7 @@ export default function ContactsTableV2({
           : participantIdsForCheckedRows(contacts, selectedIds ?? new Set());
         standardActions.onCreateInteractionSelected?.(participantIds);
       },
+      phonePlacement: "bar",
     });
   }
   if (standardActions?.onMergeSelected) {
@@ -196,6 +197,7 @@ export default function ContactsTableV2({
           standardActions.onMergeSelected?.(first, second);
         }
       },
+      phonePlacement: "menu",
     });
   }
   if (standardActions?.onAddToGroupsSelected) {
@@ -206,6 +208,7 @@ export default function ContactsTableV2({
       onClick: () => {
         standardActions.onAddToGroupsSelected?.(selectedIdList);
       },
+      phonePlacement: "bar",
     });
   }
   const standardDeleteBulkAction: BulkSelectionAction | null = standardActions?.onDeleteSelected
@@ -218,6 +221,7 @@ export default function ContactsTableV2({
         onClick: () => {
           standardActions.onDeleteSelected?.(selectedIdList);
         },
+        phonePlacement: "bar",
       }
     : null;
 
@@ -262,6 +266,7 @@ export default function ContactsTableV2({
     label: action.label,
     loading: action.loading,
     onClick: action.onClick,
+    phonePlacement: action.phonePlacement ?? "menu",
     variant: action.variant,
   }));
 

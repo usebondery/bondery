@@ -55,7 +55,7 @@ async function start() {
   const packageVersion = readRuntimeProductVersion("1.11.5");
   const { version = packageVersion, gitSha } = readBuildMetadata();
   reporter.header(`Bondery API ${version}`);
-  reporter.startMessage("Starting the API server...");
+  reporter.startMessage("Starting the API server…");
 
   bootStep("Environment");
   try {
