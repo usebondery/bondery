@@ -60,6 +60,7 @@ function NotificationMessage({
           action.onClick();
           notifications.hide(id);
         }}
+        radius="xl"
         size="compact-sm"
         variant="default"
       >
