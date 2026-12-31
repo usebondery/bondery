@@ -1250,6 +1250,14 @@
       "node": "./dist/RowActionsMenu/ActionMenuGroups.js",
       "types": "./src/RowActionsMenu/ActionMenuGroups.tsx"
     },
+    "./RowActionsMenu/AdaptiveActionMenu": {
+      "@bondery/source": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "development": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "default": "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+      "import": "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+      "node": "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+      "types": "./src/RowActionsMenu/AdaptiveActionMenu.tsx"
+    },
     "./RowActionsMenu/RowActionsMenu": {
       "@bondery/source": "./src/RowActionsMenu/RowActionsMenu.tsx",
       "development": "./src/RowActionsMenu/RowActionsMenu.tsx",
@@ -2023,6 +2031,14 @@
       "default": [
         "./dist/RowActionsMenu/ActionMenuGroups.js",
         "./src/RowActionsMenu/ActionMenuGroups.tsx"
+      ]
+    },
+    "#RowActionsMenu/AdaptiveActionMenu.js": {
+      "@bondery/source": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "development": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "default": [
+        "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+        "./src/RowActionsMenu/AdaptiveActionMenu.tsx"
       ]
     },
     "#RowActionsMenu/RowActionsMenu.js": {

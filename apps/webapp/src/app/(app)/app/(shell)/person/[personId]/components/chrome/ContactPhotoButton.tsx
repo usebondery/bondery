@@ -1,18 +1,14 @@
 "use client";
 
 import { detachPromise } from "@bondery/helpers/async";
-import { PhotoButton } from "@bondery/mantine-next";
-import { IconCrop, IconTrash, IconUpload } from "@tabler/icons-react";
-import { useContactPhotoUploadTranslations } from "@/lib/i18n/generated/hooks";
+import { EditablePhoto } from "@/components/photo/EditablePhoto";
+import { getAvatarColorFromName } from "@/lib/contacts/avatarColor";
 import { useContactPhotoActions } from "../../hooks/useContactPhotoActions";
-import { ContactAvatar } from "./ContactAvatar";
 import classes from "./ContactPhotoButton.module.css";
 
 const styles = {
   avatar: classes["avatar"] ?? "",
 };
-
-const ROUND = { borderRadius: "100%" };
 
 interface ContactPhotoButtonProps {
   avatarUrl: string | null;
@@ -23,7 +19,7 @@ interface ContactPhotoButtonProps {
   lastName?: string | null;
 }
 
-/** The photo of a person, with the actions to upload, adjust and remove it. */
+/** The photo on the page of a person. Each change saves at once. */
 export function ContactPhotoButton({
   avatarUrl,
   contactName,
@@ -32,53 +28,26 @@ export function ContactPhotoButton({
   lastName,
   isMyselfContact,
 }: ContactPhotoButtonProps) {
-  const t = useContactPhotoUploadTranslations();
   const { adjustPhoto, choosePhoto, fitFile, removePhoto } = useContactPhotoActions(
     contactId,
     isMyselfContact === true,
   );
 
-  const avatarProps = { avatarUrl, contactName, firstName, lastName, style: ROUND };
-
   return (
-    <PhotoButton
-      actionGroups={[
-        [
-          {
-            icon: <IconUpload size={16} />,
-            key: "upload",
-            label: t("UploadNewPhoto"),
-            onClick: choosePhoto,
-          },
-          {
-            icon: <IconCrop size={16} />,
-            key: "adjust",
-            label: t("AdjustPhoto"),
-            onClick: () => {
-              if (avatarUrl) {
-                detachPromise(adjustPhoto(avatarUrl));
-              }
-            },
-          },
-        ],
-        [
-          {
-            color: "red",
-            icon: <IconTrash size={16} />,
-            key: "remove",
-            label: t("RemovePhoto"),
-            onClick: removePhoto,
-          },
-        ],
-      ]}
-      hasPhoto={avatarUrl !== null}
-      label={t(avatarUrl ? "ChangePhotoOf" : "UploadPhotoOf", { name: contactName })}
+    <EditablePhoto
+      className={styles.avatar}
+      color={getAvatarColorFromName(firstName, lastName)}
+      name={contactName}
+      onAdjust={() => {
+        if (avatarUrl) {
+          detachPromise(adjustPhoto(avatarUrl));
+        }
+      }}
       onFileDrop={(file) => detachPromise(fitFile(file))}
+      onRemove={removePhoto}
       onUpload={choosePhoto}
-      sheetPreview={<ContactAvatar {...avatarProps} size={144} />}
-      sheetTitle={t("SheetTitle")}
-    >
-      <ContactAvatar {...avatarProps} className={styles.avatar} size={128} />
-    </PhotoButton>
+      photoUrl={avatarUrl}
+      size={128}
+    />
   );
 }

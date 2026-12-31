@@ -228,6 +228,8 @@ export {
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
 export {
+  AdaptiveActionMenu,
+  type AdaptiveActionMenuProps,
   type ListRowAction,
   RowActionsMenu,
   type RowActionsMenuProps,

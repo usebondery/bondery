@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { analyzeSocialFieldInput } from "#socials/analyze-social-input.js";
+import { analyzeSocialFieldInput, detectSocialLinkField } from "#socials/analyze-social-input.js";
 
 describe("analyzeSocialFieldInput", () => {
   it("suggests instagram when instagram URL is pasted in facebook field", () => {
@@ -134,5 +134,31 @@ describe("analyzeSocialFieldInput", () => {
       action: { action: "save", value: "https://instagram.com/janedoe" },
       outcome: "commit",
     });
+  });
+});
+
+describe("detectSocialLinkField", () => {
+  const cases = [
+    ["https://www.linkedin.com/in/ada-lovelace", "linkedin"],
+    ["linkedin.com/in/ada-lovelace", "linkedin"],
+    ["https://instagram.com/ada.lovelace?igsh=1", "instagram"],
+    ["https://facebook.com/ada", "facebook"],
+    ["https://wa.me/447700900123", "whatsapp"],
+    ["https://signal.me/#p/+447700900123", "signal"],
+    ["https://ada.dev", "website"],
+    ["www.ada.dev", "website"],
+    ["ada.dev/about", "website"],
+  ] as const;
+
+  for (const [input, field] of cases) {
+    it(`reads ${input} as ${field}`, () => {
+      assert.equal(detectSocialLinkField(input), field);
+    });
+  }
+
+  it("does not read a username, a phone number or an email as a link", () => {
+    for (const input of ["", "ada", "ada.lovelace", "+44 7700 900123", "ada@example.com"]) {
+      assert.equal(detectSocialLinkField(input), null, input);
+    }
   });
 });

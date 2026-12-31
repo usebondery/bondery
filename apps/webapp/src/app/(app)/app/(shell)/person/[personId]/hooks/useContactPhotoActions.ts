@@ -1,17 +1,15 @@
 "use client";
 
-import { detachPromise } from "@bondery/helpers/async";
 import { errorNotificationTemplate, loadImage } from "@bondery/mantine-next";
-import { useFileDialog } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import { openFitPhotoModal } from "@/components/photo/openFitPhotoModal";
 import { openRemovePhotoModal } from "@/components/photo/openRemovePhotoModal";
-import { readPhotoFile, savedPhotoCropUrl } from "@/components/photo/readPhoto";
+import { savedPhotoCropUrl } from "@/components/photo/readPhoto";
+import { usePhotoFit } from "@/components/photo/usePhotoFit";
 import {
   useCommonTranslations,
   useContactPhotoUploadTranslations,
 } from "@/lib/i18n/generated/hooks";
-import { AVATAR_UPLOAD } from "@/lib/platform/config";
 import {
   useDeleteContactPhotoMutation,
   useUploadContactPhotoMutation,
@@ -21,7 +19,7 @@ import {
 export function useContactPhotoActions(contactId: string, isMyselfContact: boolean) {
   const t = useContactPhotoUploadTranslations();
   const tCommon = useCommonTranslations();
-  const uploadMutation = useUploadContactPhotoMutation(contactId, {
+  const uploadMutation = useUploadContactPhotoMutation({
     syncSettings: isMyselfContact,
   });
   const deleteMutation = useDeleteContactPhotoMutation(contactId, {
@@ -29,26 +27,10 @@ export function useContactPhotoActions(contactId: string, isMyselfContact: boole
   });
 
   const savePhoto = async (file: File) => {
-    await uploadMutation.mutateAsync(file);
+    await uploadMutation.mutateAsync({ contactId, file });
   };
 
-  const fitFile = async (file: File) => {
-    const imageUrl = await readPhotoFile(file);
-    if (!imageUrl) {
-      notifications.show(
-        errorNotificationTemplate({
-          description: t("CouldNotOpenDescription"),
-          title: t("CouldNotOpen"),
-        }),
-      );
-      return;
-    }
-    openFitPhotoModal({
-      imageUrl,
-      onClose: () => URL.revokeObjectURL(imageUrl),
-      onSave: savePhoto,
-    });
-  };
+  const { choosePhoto, fitFile } = usePhotoFit({ onSave: savePhoto });
 
   const adjustPhoto = async (savedUrl: string) => {
     const imageUrl = savedPhotoCropUrl(savedUrl);
@@ -66,18 +48,6 @@ export function useContactPhotoActions(contactId: string, isMyselfContact: boole
     openFitPhotoModal({ imageUrl, onSave: savePhoto });
   };
 
-  const fileDialog = useFileDialog({
-    accept: AVATAR_UPLOAD.allowedMimeTypes.join(","),
-    multiple: false,
-    onChange: (files) => {
-      const file = files?.[0];
-      if (file) {
-        detachPromise(fitFile(file));
-      }
-    },
-    resetOnOpen: true,
-  });
-
   const removePhoto = () =>
     openRemovePhotoModal({
       onRemove: async () => {
@@ -85,5 +55,5 @@ export function useContactPhotoActions(contactId: string, isMyselfContact: boole
       },
     });
 
-  return { adjustPhoto, choosePhoto: fileDialog.open, fitFile, removePhoto };
+  return { adjustPhoto, choosePhoto, fitFile, removePhoto };
 }

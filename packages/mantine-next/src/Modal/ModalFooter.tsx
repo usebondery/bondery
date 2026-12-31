@@ -87,9 +87,8 @@ export function ModalFooter({
   const showBack = Boolean(backLabel && onBack);
   const showCancel = Boolean(cancelLabel && onCancel);
   const showAction = Boolean(actionLabel);
-  const singleAction = showAction && !showCancel && !showBack && !showDanger;
-  const showCreateMore =
-    !singleAction && !showDanger && !showBack && Boolean(createMoreLabel && onCreateMoreChange);
+  const showCreateMore = !showDanger && !showBack && Boolean(createMoreLabel && onCreateMoreChange);
+  const singleAction = showAction && !showCancel && !showBack && !showDanger && !showCreateMore;
   const resolvedActionLeftSection = singleAction
     ? actionLeftSection
     : actionLeftSection ||

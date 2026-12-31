@@ -9,6 +9,28 @@
   filter: var(--active-filter);
 }
 
+.photoButton:disabled {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity);
+}
+
+/* The percentage follows the photo, so a small avatar gets a small badge. */
+.photoButtonBadge {
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline-end: -2px;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(1.5rem, 30%, 2.25rem);
+  aspect-ratio: 1;
+  color: var(--mantine-color-text);
+  pointer-events: none;
+  background-color: var(--mantine-color-body);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 50%;
+  box-shadow: var(--mantine-shadow-xs);
+}
+
 .photoButtonOverlay {
   position: absolute;
   inset: 0;

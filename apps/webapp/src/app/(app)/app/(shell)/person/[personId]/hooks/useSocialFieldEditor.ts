@@ -9,6 +9,7 @@ import type { Contact } from "@bondery/schemas";
 import { notifications } from "@mantine/notifications";
 import { useEffect, useRef, useState } from "react";
 import { useCommonTranslations, useSocialsTranslations } from "@/lib/i18n/generated/hooks";
+import { useDefaultPhonePrefix } from "@/lib/phone/useDefaultPhonePrefix";
 import { useUpdateContactMutation } from "@/lib/query/hooks/useContactMutations";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 import {
@@ -47,11 +48,13 @@ export function useSocialFieldEditor({
   const draftsRef = useRef(drafts);
   const persistedRef = useRef(persisted);
 
+  // An empty prefix below stands for the default country of the user.
+  const defaultPrefix = useDefaultPhonePrefix();
   const [whatsappPrefix, setWhatsappPrefix] = useState(
-    () => nonEmpty(parsePhoneNumber(contact.whatsapp ?? "")?.dialCode) ?? "+1",
+    () => nonEmpty(parsePhoneNumber(contact.whatsapp ?? "")?.dialCode) ?? "",
   );
   const [signalPrefix, setSignalPrefix] = useState(
-    () => nonEmpty(parsePhoneNumber(contact.signal ?? "")?.dialCode) ?? "+1",
+    () => nonEmpty(parsePhoneNumber(contact.signal ?? "")?.dialCode) ?? "",
   );
   const whatsappPrefixRef = useRef(whatsappPrefix);
   const signalPrefixRef = useRef(signalPrefix);
@@ -109,9 +112,9 @@ export function useSocialFieldEditor({
 
   const getDialCode = (field: SocialFieldKey) => {
     if (field === "whatsapp") {
-      return whatsappPrefixRef.current;
+      return whatsappPrefixRef.current || defaultPrefix;
     }
-    return field === "signal" ? signalPrefixRef.current : undefined;
+    return field === "signal" ? signalPrefixRef.current || defaultPrefix : undefined;
   };
 
   const clearFieldError = (field: SocialFieldKey) => {
@@ -153,10 +156,10 @@ export function useSocialFieldEditor({
 
     if (field === "whatsapp") {
       const parsed = parsePhoneNumber(persistedValue);
-      setWhatsappPrefix(nonEmpty(parsed?.dialCode) ?? "+1");
+      setWhatsappPrefix(nonEmpty(parsed?.dialCode) ?? "");
     } else if (field === "signal") {
       const parsed = parsePhoneNumber(persistedValue);
-      setSignalPrefix(nonEmpty(parsed?.dialCode) ?? "+1");
+      setSignalPrefix(nonEmpty(parsed?.dialCode) ?? "");
     }
 
     clearFieldError(field);
@@ -375,16 +378,18 @@ export function useSocialFieldEditor({
     persistedRef.current = nextPersisted;
     setPersisted(nextPersisted);
 
-    setWhatsappPrefix(nonEmpty(parsePhoneNumber(nextPersisted.whatsapp ?? "")?.dialCode) ?? "+1");
-    setSignalPrefix(nonEmpty(parsePhoneNumber(nextPersisted.signal ?? "")?.dialCode) ?? "+1");
+    setWhatsappPrefix(nonEmpty(parsePhoneNumber(nextPersisted.whatsapp ?? "")?.dialCode) ?? "");
+    setSignalPrefix(nonEmpty(parsePhoneNumber(nextPersisted.signal ?? "")?.dialCode) ?? "");
 
     setDrafts((previous) => {
       if (open && isSavableSocialField(open)) {
         const resolveValue = () => {
           if (open === "whatsapp") {
-            return { dialCode: whatsappPrefixRef.current };
+            return { dialCode: whatsappPrefixRef.current || defaultPrefix };
           }
-          return open === "signal" ? { dialCode: signalPrefixRef.current } : undefined;
+          return open === "signal"
+            ? { dialCode: signalPrefixRef.current || defaultPrefix }
+            : undefined;
         };
         const resolution = resolveContactSocialFieldCommit(
           open,
@@ -400,7 +405,7 @@ export function useSocialFieldEditor({
       draftsRef.current = nextDisplay;
       return nextDisplay;
     });
-  }, [contact]);
+  }, [contact, defaultPrefix]);
 
   return {
     acceptReroute,
@@ -432,7 +437,7 @@ export function useSocialFieldEditor({
     setDraft,
     setSignalPrefix,
     setWhatsappPrefix,
-    signalPrefix,
-    whatsappPrefix,
+    signalPrefix: signalPrefix || defaultPrefix,
+    whatsappPrefix: whatsappPrefix || defaultPrefix,
   };
 }

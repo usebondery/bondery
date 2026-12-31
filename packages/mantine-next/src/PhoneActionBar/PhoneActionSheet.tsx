@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Modal, Stack, Text, UnstyledButton } from "@mantine/core";
+import { Box, getDefaultZIndex, Modal, Stack, Text, UnstyledButton } from "@mantine/core";
 import { type ReactElement, type ReactNode, useRef } from "react";
 import { ModalTitle } from "#Modal/ModalTitle.js";
 
@@ -103,6 +103,8 @@ export function PhoneActionSheet<TAction extends PhoneAction>({
       onExitTransitionEnd={handleExited}
       opened={opened}
       title={<ModalTitle icon={icon} text={title} />}
+      // The layer of a menu, so a sheet that a dialog opens is above that dialog.
+      zIndex={getDefaultZIndex("popover")}
     >
       <Stack gap="md">
         {header}
