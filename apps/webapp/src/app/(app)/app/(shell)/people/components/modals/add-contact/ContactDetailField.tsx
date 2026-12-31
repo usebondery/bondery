@@ -53,14 +53,14 @@ function LinkField({
   onChange,
   ...fieldProps
 }: LinkFieldProps) {
-  const t = useSocialsTranslations();
+  const tSocials = useSocialsTranslations();
   // Each network has its own field. After a change of the network, the new field takes the focus.
   const [hasChanged, setHasChanged] = useState(false);
   const placeholders = {
-    facebook: t("FacebookPlaceholder"),
-    instagram: t("InstagramPlaceholder"),
-    linkedin: t("LinkedInPlaceholder"),
-    website: t("WebsitePlaceholder"),
+    facebook: tSocials("FacebookPlaceholder"),
+    instagram: tSocials("InstagramPlaceholder"),
+    linkedin: tSocials("LinkedInPlaceholder"),
+    website: tSocials("WebsitePlaceholder"),
   };
 
   const handlePastedText = (raw: string) => {
