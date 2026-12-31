@@ -1,15 +1,6 @@
 /** Sample people and the parts that the phone and the desktop share. */
 import { missingArt } from "../missing/drawings.mjs";
 
-const ENGINEERING = { color: "#40c057", name: "Engineering" };
-const TAGS = [
-  { color: "#fd7e14", name: "Alumni" },
-  { color: "#fab005", name: "Community" },
-  ENGINEERING,
-  { color: "#228be6", name: "Founders" },
-  { color: "#7950f2", name: "Investors" },
-  { color: "#12b886", name: "Mentors" },
-];
 const TOTAL = 248;
 
 const ADA = {
@@ -117,8 +108,6 @@ const UNUSUAL = [
 ];
 
 const box = (name, ...parts) => `<div class="people-${name}">${parts.flat().join("")}</div>`;
-const dot = (color) => `<i class="people-dot" style="--tag:${color}"></i>`;
-
 const createMessage =
   (kit) =>
   ({ actions, drawing, icon, text: words, title }) =>
@@ -142,12 +131,13 @@ function createParts(kit) {
     return box("text", `<b>${name}</b>`, detail ? `<p>${detail}</p>` : "");
   };
 
-  const row = (person, { hasPlace, hasDate, isPicking, selected = [] } = {}) => {
+  const row = (person, { hasDate, held, selected = [] } = {}) => {
     const isChecked = selected.includes(person.initials);
-    const lead = isPicking && !isChecked ? '<span class="people-face" data-empty></span>' : "";
-    const end = (hasDate && person.last) || (hasPlace && person.location);
-    const trailing = end ? `<span class="people-date">${end}</span>` : "";
-    return `<div class="people-row"${isChecked ? " data-checked" : ""}>${lead || face(person, isChecked)}${text(person)}${trailing}</div>`;
+    const trailing =
+      hasDate && person.last ? `<span class="people-date">${person.last}</span>` : "";
+    const isHeld = held === person.initials;
+    const state = `${isChecked ? " data-checked" : ""}${isHeld ? " data-held" : ""}`;
+    return `<div class="people-row"${state}>${face(person, isChecked)}${text(person)}${trailing}</div>`;
   };
 
   const list = (groups, options) =>
@@ -166,59 +156,19 @@ function createParts(kit) {
       ),
     );
 
-  const chip = ({ color, name }) =>
-    `<span class="people-chip">${dot(color)}${name}${kit.icon("X", { size: 16 })}</span>`;
-
   /** One line that is always there, so a filter or a selection never moves the list. */
-  const summary = ({ action = "Select", count = `${TOTAL} people`, tags = [] } = {}) =>
-    box("summary", `<span>${count}</span>`, tags.map(chip), action ? `<u>${action}</u>` : "");
-
-  const sortFields = (selected, directions, direction) => {
-    const options = ["Name", "Surname", "Last interaction", "Date added"].map(
-      (name) =>
-        `<div${name === selected ? " data-selected" : ""}><span class="wf-radio"></span>${name}</div>`,
-    );
-    const sides = directions.map(
-      (name) => `<span${name === direction ? " data-on" : ""}>${name}</span>`,
-    );
-    return box("sort", "<strong>Sort by</strong>", options, box("switch", sides));
-  };
-  const tagFields = (selected = []) =>
-    box(
-      "tags",
-      "<strong>Tags</strong>",
-      box(
-        "pills",
-        TAGS.map(
-          ({ color, name }) =>
-            `<span${selected.includes(name) ? " data-on" : ""}>${selected.includes(name) ? kit.icon("Check", { size: 18, stroke: 2.4 }) : dot(color)}${name}</span>`,
-        ),
-      ),
-    );
+  const summary = ({ action = "Select", count = `${TOTAL} people` } = {}) =>
+    box("summary", `<span>${count}</span>`, action ? `<u>${action}</u>` : "");
 
   return {
-    chip,
     face,
     list,
     message: createMessage(kit),
     row,
     skeleton,
-    sortFields,
     summary,
-    tagFields,
     text,
   };
 }
 
-export {
-  BY_INTERACTION,
-  BY_NAME,
-  box,
-  createParts,
-  ENGINEERING,
-  GRACE,
-  GRADY,
-  TAGGED,
-  TOTAL,
-  UNUSUAL,
-};
+export { BY_INTERACTION, BY_NAME, box, createParts, GRACE, GRADY, TAGGED, TOTAL, UNUSUAL };

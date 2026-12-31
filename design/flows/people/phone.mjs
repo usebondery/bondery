@@ -1,19 +1,7 @@
-/** The phone screens: the list, find, select and the states. */
-import {
-  BY_INTERACTION,
-  BY_NAME,
-  box,
-  ENGINEERING,
-  GRACE,
-  GRADY,
-  TAGGED,
-  TOTAL,
-  UNUSUAL,
-} from "./parts.mjs";
+/** The phone screens: the list, search and filter, select and the states. */
+import { BY_INTERACTION, BY_NAME, box, GRACE, GRADY, TAGGED, TOTAL, UNUSUAL } from "./parts.mjs";
 
 const PICKED = ["AL", "BL", "DR"];
-const NAME_DIRECTIONS = ["A to Z", "Z to A"];
-const DATE_DIRECTIONS = ["Newest first", "Oldest first"];
 const EMPTY = {
   actions: [
     { icon: "FileImport", label: "Import contacts", tone: "primary" },
@@ -24,12 +12,9 @@ const EMPTY = {
   title: "No people yet",
 };
 const NO_MATCH = {
-  actions: [
-    { icon: "UserPlus", label: "Create “Greta”", tone: "primary" },
-    { icon: "X", label: "Clear search", tone: "outline" },
-  ],
+  actions: [{ icon: "X", label: "Clear search", tone: "outline" }],
   icon: "Search",
-  text: "Check the spelling, or add this person now.",
+  text: "Check the spelling, or try a shorter name.",
   title: "No people match “Greta”",
 };
 const NO_TAGGED = {
@@ -47,15 +32,20 @@ const FAILED = {
 
 function createPhone(kit, parts) {
   const bar = kit.topBar({ title: "People" });
-  const tools = ({ isActive, isFocused, query } = {}) =>
+  const tools = ({ active, isFocused, query } = {}) =>
     box(
       "tools",
       `<div class="wf-input wf-search"${isFocused ? " data-focus" : ""}>${kit.icon("Search")}${
-        query ? `<span class="people-query">${query}</span>${kit.icon("X")}` : "Search by name…"
+        query
+          ? `<span class="people-query">${query}</span>${kit.icon("X")}`
+          : `<span class="people-hint">Search by name…</span>`
       }</div>`,
-      `<span class="wf-square"${isActive ? " data-active" : ""}>${kit.icon("AdjustmentsHorizontal", { size: 24 })}</span>`,
+      ["Filter", "ArrowsSort"].map(
+        (name) =>
+          `<span class="wf-square"${name === active ? " data-active" : ""}>${kit.icon(name, { size: 22 })}</span>`,
+      ),
     );
-  const add = `<span class="people-add">${kit.icon("UserPlus", { size: 28 })}</span>`;
+  const add = `<span class="people-import">${kit.icon("FileImport", { size: 24 })}</span><span class="people-add">${kit.icon("UserPlus", { size: 28 })}</span>`;
   const page = ({ summary, toolState, ...options }, ...body) =>
     kit.phone(
       { isScrollable: true, ...options },
@@ -68,7 +58,7 @@ function createPhone(kit, parts) {
     box(
       "bar",
       `<b>${count}</b>`,
-      ["CalendarPlus", "UsersPlus", "Trash", "DotsVertical"].map(
+      ["CalendarPlus", "UsersPlus", "Trash", "Dots"].map(
         (name) =>
           `<span data-icon="${name}"${name === disabled ? " data-off" : ""}>${kit.icon(name, { size: 24 })}</span>`,
       ),
@@ -81,22 +71,11 @@ function createPhone(kit, parts) {
         {},
         tools(),
         parts.summary({ action: "Done", count }),
-        parts.list(BY_NAME, { isPicking: true, selected }),
+        parts.list(BY_NAME, { selected }),
       ),
       total > 0 && actionBar(total, disabled),
     );
-  const arrange = ({ direction, directions, sort, tags }) =>
-    kit.modal(
-      { icon: "AdjustmentsHorizontal", title: "Sort and filter" },
-      parts.sortFields(sort, directions, direction),
-      parts.tagFields(tags),
-      kit.buttonStack(
-        { align: "center" },
-        { label: "Done", tone: "primary" },
-        { isDisabled: !tags && sort === "Name", label: "Reset" },
-      ),
-    );
-  return { actionBar, add, arrange, bar, page, picking, tools };
+  return { bar, page, picking, tools };
 }
 
 function listSection(kit, parts, phone) {
@@ -106,7 +85,7 @@ function listSection(kit, parts, phone) {
     kit.row(
       phone.page(
         {
-          note: "Name, then what they do. Letters help you scan. No checkbox and no dots on each row.",
+          note: "Name, then what they do. Letters help you scan. The buttons around the list stay as they are.",
           title: "The list",
         },
         parts.list(BY_NAME),
@@ -116,7 +95,7 @@ function listSection(kit, parts, phone) {
           note: "The headings become months, and each row shows its date. Nobody is left out.",
           summary: { count: `${TOTAL} people` },
           title: "Sorted by last interaction",
-          toolState: { isActive: true },
+          toolState: { active: "ArrowsSort" },
         },
         parts.list(BY_INTERACTION, { hasDate: true }),
       ),
@@ -138,13 +117,13 @@ function listSection(kit, parts, phone) {
 
 function findSection(kit, parts, phone) {
   return kit.section(
-    "2. Phone: find someone",
-    "Search is one tap. Sort and tags share one button, because both are rare and both change the same list.",
+    "2. Phone: search and filter",
+    "Both work as today, and so do the drawers they open. Only the list below them changes.",
     kit.row(
       kit.phone(
         {
           isScrollable: true,
-          note: "The best match is on top. The count follows what you type.",
+          note: "The best match is on top, so there are no letters. The count follows what you type.",
           title: "Search, keyboard open",
         },
         phone.bar,
@@ -156,39 +135,12 @@ function findSection(kit, parts, phone) {
         ),
         kit.keyboard(),
       ),
-      kit.phone(
-        {
-          note: "Four things to sort by and a direction, not a list of eight. The page changes as you tap.",
-          title: "Sort and filter",
-        },
-        phone.bar,
-        kit.content({}, phone.tools(), parts.summary()),
-        phone.arrange({ direction: "A to Z", directions: NAME_DIRECTIONS, sort: "Name" }),
-      ),
-      kit.phone(
-        {
-          note: "The direction speaks the language of the choice: names or dates.",
-          title: "Both in use",
-        },
-        phone.bar,
-        kit.content(
-          {},
-          phone.tools({ isActive: true }),
-          parts.summary({ count: "5 people", tags: [ENGINEERING] }),
-        ),
-        phone.arrange({
-          direction: "Newest first",
-          directions: DATE_DIRECTIONS,
-          sort: "Last interaction",
-          tags: ["Engineering"],
-        }),
-      ),
       phone.page(
         {
-          note: "You see which tag is on, and one tap removes it. The list does not move.",
-          summary: { count: "5 people", tags: [ENGINEERING] },
-          title: "Filtered",
-          toolState: { isActive: true },
+          note: "The filter button is purple while a tag is on, as today.",
+          summary: { count: "5 people" },
+          title: "Filtered by a tag",
+          toolState: { active: "Filter" },
         },
         parts.list(TAGGED),
       ),
@@ -197,36 +149,34 @@ function findSection(kit, parts, phone) {
 }
 
 function selectSection(kit, parts, phone) {
-  const actions = [
-    ["ArrowMerge", "Merge", "Select exactly two people"],
-    ["CalendarPlus", "Log interaction"],
-    ["UsersPlus", "Edit groups"],
-    ["Trash", "Delete"],
-  ].map(
-    ([icon, name, reason = ""]) =>
-      `<div${reason ? " data-off" : ""}${icon === "Trash" ? " data-danger" : ""}>${kit.icon(icon, { size: 24 })}<span>${name}<small>${reason}</small></span></div>`,
-  );
   return kit.section(
-    "3. Phone: work on several people",
-    "Tap Select, or press and hold a row. The photo turns into the checkbox, so no row moves.",
+    "3. Phone: select people",
+    "Press and hold a row to select it. From then on a tap selects, until you tap Done. Photos stay, and only a chosen person gets a check.",
     kit.row(
+      phone.page(
+        {
+          note: "The row darkens under your finger. Scrolling cancels it, and a short tap still opens the person.",
+          title: "Press and hold",
+        },
+        parts.list(BY_NAME, { held: "BL" }),
+      ),
       phone.picking({
-        count: "Select people",
-        note: "The floating buttons leave. A tap on a row now selects it.",
-        title: "Select",
+        count: `<u>Select all ${TOTAL}</u>`,
+        note: "Barbara is selected before you lift your finger. The bar takes the place of the round buttons.",
+        selected: ["BL"],
+        title: "Selected",
       }),
       phone.picking({
         count: `<u>Select all ${TOTAL}</u>`,
-        note: "The bar we have today: three actions, then all of them.",
+        note: "Tap more rows to add them. Nothing in the list moves.",
         selected: PICKED,
         title: "Three chosen",
       }),
-      kit.phone(
-        { note: "An action that can't run says why.", title: "All actions" },
-        phone.bar,
-        kit.content({}, phone.tools(), parts.summary({ action: "Done", count: "3 people" })),
-        kit.modal({ icon: "Users", title: "3 people selected" }, box("actions", actions)),
-      ),
+      phone.picking({
+        count: "Select people",
+        note: "The Select button leads here too, for people who don't know the gesture or can't hold.",
+        title: "From the Select button",
+      }),
       phone.picking({
         count: "<u>Clear selection</u>",
         disabled: "CalendarPlus",
@@ -264,7 +214,7 @@ function stateSection(kit, parts, phone) {
       ),
       phone.page(
         {
-          note: "The name you typed is already filled in.",
+          note: "One tap brings everyone back.",
           summary: { action: "", count: "0 people" },
           title: "Nobody found",
           toolState: { query: "Greta" },
@@ -274,13 +224,9 @@ function stateSection(kit, parts, phone) {
       phone.page(
         {
           note: "Today this says that you have not added any contacts yet.",
-          summary: {
-            action: "",
-            count: "0 people",
-            tags: [{ color: "#7950f2", name: "Investors" }],
-          },
+          summary: { action: "", count: "0 people" },
           title: "Nobody has the tag",
-          toolState: { isActive: true },
+          toolState: { active: "Filter" },
         },
         parts.message(NO_TAGGED),
       ),
@@ -319,17 +265,6 @@ function darkSection(kit, parts, phone) {
     "",
     kit.row(
       phone.page({ theme: "dark", title: "The list" }, parts.list(BY_NAME)),
-      kit.phone(
-        { theme: "dark", title: "Sort and filter" },
-        phone.bar,
-        kit.content({}, phone.tools(), parts.summary()),
-        phone.arrange({
-          direction: "Newest first",
-          directions: DATE_DIRECTIONS,
-          sort: "Last interaction",
-          tags: ["Engineering"],
-        }),
-      ),
       phone.picking({
         count: `<u>Select all ${TOTAL}</u>`,
         selected: PICKED,
@@ -342,4 +277,4 @@ function darkSection(kit, parts, phone) {
 
 const phoneSections = [listSection, findSection, selectSection, stateSection, darkSection];
 
-export { createPhone, EMPTY, NO_MATCH, phoneSections };
+export { createPhone, phoneSections };

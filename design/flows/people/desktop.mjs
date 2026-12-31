@@ -1,6 +1,5 @@
-/** The tablet and desktop screens: the phone row with more columns. */
-import { BY_NAME, box, ENGINEERING, TAGGED, TOTAL } from "./parts.mjs";
-import { EMPTY, NO_MATCH } from "./phone.mjs";
+/** The desktop table. It keeps the layout of today, so the board shows what must not change. */
+import { BY_NAME, box, TOTAL } from "./parts.mjs";
 
 const NAV = [
   ["Home", "Home"],
@@ -11,6 +10,18 @@ const NAV = [
   ["Map2", "Map"],
 ];
 const PICKED = ["AL", "BL", "DR"];
+const COLUMNS = ["Headline", "Location", "Last interaction", "Socials"];
+const TOOLS = [
+  ["Filter", "Filter"],
+  ["Eye", "Visible columns"],
+  ["ArrowsSort", "Sort"],
+];
+const BULK = [
+  ["CalendarPlus", "Log interaction"],
+  ["ArrowMerge", "Merge"],
+  ["UsersPlus", "Edit groups"],
+  ["Trash", "Delete"],
+];
 
 function createDesktop(kit, parts) {
   const nav = NAV.map(
@@ -18,128 +29,88 @@ function createDesktop(kit, parts) {
       `<div${name === "People" ? " data-active" : ""}>${kit.icon(icon)}${name}</div>`,
   );
   const sidebar = `<nav class="people-nav wf-hide-narrow"><strong>Bondery</strong>${nav.join("")}</nav>`;
-  const header = (isTablet) =>
-    box(
-      "header",
-      `<h4>${kit.icon("User", { size: 26 })}People</h4>`,
-      isTablet
-        ? `<span class="wf-square">${kit.icon("FileImport", { size: 22 })}</span>`
-        : `<div class="wf-hide-narrow">${kit.button({ icon: "FileImport", label: "Import contacts", tone: "outline" })}</div>`,
-      kit.button({ icon: "UserPlus", label: "Create person", tone: "primary" }),
-    );
-  const tools = ({ hasColumns = true, isActive, query } = {}) =>
-    box(
-      "tools",
-      `<div class="wf-input wf-search">${kit.icon("Search")}${
-        query ? `<span class="people-query">${query}</span>${kit.icon("X")}` : "Search by name…"
-      }</div>`,
-      `<div class="people-tool"${isActive ? " data-active" : ""}>${kit.icon("AdjustmentsHorizontal")}<span>Sort and filter</span></div>`,
-      hasColumns
-        ? `<div class="people-tool wf-hide-narrow">${kit.icon("Columns3")}<span>Columns</span></div>`
-        : "",
-    );
+  const header = box(
+    "header",
+    `<h4>${kit.icon("User", { size: 26 })}People</h4>`,
+    `<div class="wf-hide-narrow">${kit.button({ icon: "FileImport", label: "Import contacts", tone: "outline" })}</div>`,
+    kit.button({ icon: "UserPlus", label: "Create person", tone: "primary" }),
+  );
+  const tools = box(
+    "tools",
+    `<div class="wf-input wf-search">${kit.icon("Search")}Search by name…</div>`,
+    TOOLS.map(
+      ([icon, name]) =>
+        `<div class="people-tool">${kit.icon(icon)}<span class="wf-hide-narrow">${name}</span></div>`,
+    ),
+  );
 
   const check = (isChecked) =>
     `<span class="people-check"${isChecked ? " data-checked" : ""}>${isChecked ? kit.icon("Check", { size: 14, stroke: 3.4 }) : ""}</span>`;
+  const cells = (values) =>
+    values.map((value) => `<span class="wf-hide-narrow">${value}</span>`).join("");
   const row = (person, selected) => {
     const isChecked = selected.includes(person.initials);
-    const channels = person.channels.map((name) => kit.icon(name, { size: 18 })).join("");
-    return `<div class="people-wide"${isChecked ? " data-checked" : ""}>${check(isChecked)}${parts.face(person)}${parts.text(person)}<span class="people-place">${person.location}</span><span class="people-last">${person.last}</span><span class="people-channels">${channels}</span><span class="wf-dim">${kit.icon("DotsVertical")}</span></div>`;
+    const channels = person.channels.map((channel) => kit.icon(channel, { size: 18 })).join("");
+    const name = `<span class="people-name">${parts.face(person)}${person.name}</span>`;
+    const values = cells([person.headline, person.location, person.last || "Never"]);
+    return `<div class="people-wide"${isChecked ? " data-checked" : ""}>${check(isChecked)}${name}${values}<span class="people-channels wf-hide-narrow">${channels}</span><span class="wf-dim">${kit.icon("DotsVertical")}</span></div>`;
   };
-  const table = (selected = [], groups = BY_NAME) => {
-    const head = `<div class="people-wide" data-head>${check(false)}<span class="people-first">Name</span><span class="people-place">Location</span><span class="people-last">Last interaction</span><span class="people-channels">Contact</span><span></span></div>`;
-    return kit.card(
-      head,
-      ...groups.map(
-        ({ people, title }) =>
-          box("letter", title) + people.map((person) => row(person, selected)).join(""),
-      ),
+  const table = (selected = []) =>
+    box(
+      "table",
+      `<div class="people-wide" data-head>${check(false)}<span></span>${cells(COLUMNS)}<span></span></div>`,
+      BY_NAME.flatMap(({ people }) => people).map((person) => row(person, selected)),
     );
-  };
 
-  const app = (...body) => box("app", sidebar, box("page", ...body));
-  return { app, header, row, table, tools };
+  return (summary, selected) =>
+    box("app", sidebar, box("page", header, tools, summary, table(selected)));
 }
 
 function desktopSection(kit, parts) {
-  const desktop = createDesktop(kit, parts);
+  const page = createDesktop(kit, parts);
   const bulk = box(
     "bulk",
-    `<b>3 people</b><u class="wf-hide-narrow">Select all ${TOTAL}</u>`,
+    `<div><p>3 people selected</p><u>Select all ${TOTAL} people</u></div>`,
     box(
       "bulk-actions",
-      [
-        ["CalendarPlus", "Log interaction"],
-        ["UsersPlus", "Edit groups"],
-        ["ArrowMerge", "Merge"],
-        ["Trash", "Delete"],
-      ].map(
+      BULK.map(
         ([icon, name]) =>
           `<span data-icon="${icon}"${icon === "ArrowMerge" ? " data-off" : ""}>${kit.icon(icon, { size: 18 })}<em class="wf-hide-narrow">${name}</em></span>`,
       ),
     ),
-    "<u>Done</u>",
   );
-  const popover = box(
-    "popover",
-    parts.sortFields("Name", ["A to Z", "Z to A"], "A to Z"),
-    parts.tagFields(["Engineering"]),
-    "<u>Reset</u>",
-  );
-  const plain = parts.summary({ action: "" });
   return kit.section(
-    "6. Tablet and desktop: the same row, with more room",
-    "Name and headline stay together at every width. More room adds columns to the right, and never cuts one in half.",
+    "6. Desktop: stays as it is",
+    "The same table, columns, buttons and menus as today. The phone list appears only below 768px.",
     kit.desktop(
       {
-        note: "Location, last interaction and ways to reach them join the row. A mouse gets checkboxes and a menu.",
-        title: "1280px",
+        note: "One correction: the count is everyone, not only the 50 people that are loaded.",
+        title: "The table",
       },
-      desktop.app(desktop.header(), desktop.tools(), plain, desktop.table()),
+      page(parts.summary({ action: "", count: `${TOTAL} total people` })),
     ),
     kit.desktop(
       {
-        note: "The actions take the place of the count, so the list stays where it is. Merge needs exactly two people.",
+        note: "Checkboxes and Shift + click, as today. No press and hold with a mouse.",
         title: "Three chosen",
       },
-      desktop.app(desktop.header(), desktop.tools(), bulk, desktop.table(PICKED)),
+      page(bulk, PICKED),
     ),
-    kit.desktop(
-      {
-        note: "The sheet of the phone becomes a menu below its button. Same words, same order.",
-        title: "Sort and filter",
-      },
-      desktop.app(
-        desktop.header(),
-        desktop.tools({ isActive: true }),
-        parts.summary({ action: "", count: "5 people", tags: [ENGINEERING] }),
-        desktop.table([], TAGGED),
-        popover,
-      ),
-    ),
-    kit.desktop(
-      {
-        note: "The phone row plus the location. Import shows its icon only, so the page title is no longer covered.",
-        title: "820px tablet",
-      },
-      `<div class="people-tablet">${desktop.app(
-        desktop.header(true),
-        desktop.tools({ hasColumns: false }),
-        parts.summary(),
-        parts.list(BY_NAME, { hasPlace: true }),
-      )}</div>`,
-    ),
-    kit.desktop(
-      { note: "The same words as on the phone.", title: "Nobody found" },
-      desktop.app(
-        desktop.header(),
-        desktop.tools({ query: "Greta" }),
-        parts.summary({ action: "", count: "0 people" }),
-        parts.message(NO_MATCH),
-      ),
-    ),
-    kit.desktop({ title: "No people yet" }, desktop.app(desktop.header(), parts.message(EMPTY))),
   );
 }
 
-export const desktopSections = [desktopSection];
+function componentSection(kit) {
+  return kit.section(
+    "7. One table component, extended",
+    "The phone list is a part of DataTable, not a second component. A page that does not ask for it looks the same as before.",
+    kit.bullets(
+      "<b>New: what a phone row shows.</b> A photo, a title, a second line and a value at the end. The page fills these in.",
+      "<b>New: a heading between rows.</b> The page gives the heading of a row, such as A or December.",
+      "<b>New: select mode.</b> Press and hold, Select and Done. It uses the selection that the table already has, so the bar and all its actions keep working.",
+      "<b>Shared as before:</b> search, filter, sort, the action bar and loading more people.",
+      "<b>People goes first.</b> Group members and the list beside the map use this table too, and can switch later.",
+    ),
+  );
+}
+
+export const desktopSections = [desktopSection, componentSection];
