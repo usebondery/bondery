@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Upravit fotku",
+  "ChangePhoto": "Změnit fotku",
   "ChangePhotoOf": "Změnit fotku: {name}",
   "CouldNotLoad": "Fotku se nepodařilo načíst",
   "CouldNotOpen": "Soubor se nepodařilo otevřít",
@@ -17,5 +18,6 @@
   "SheetTitle": "Fotka",
   "UploadNewPhoto": "Nahrát novou fotku",
   "UploadPhotoOf": "Nahrát fotku: {name}",
+  "UsePhoto": "Použít fotku",
   "Zoom": "Přiblížení"
 }

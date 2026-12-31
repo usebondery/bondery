@@ -577,6 +577,7 @@ export type ContactPageCatalog = {
 
 export type ContactPhotoUploadCatalog = {
   AdjustPhoto: string;
+  ChangePhoto: string;
   ChangePhotoOf: string;
   CouldNotLoad: string;
   CouldNotOpen: string;
@@ -594,6 +595,7 @@ export type ContactPhotoUploadCatalog = {
   SheetTitle: string;
   UploadNewPhoto: string;
   UploadPhotoOf: string;
+  UsePhoto: string;
   Zoom: string;
 };
 
@@ -2222,10 +2224,7 @@ export type PeoplePageCatalog = {
     ErrorTitle: string;
     FullNameInput: string;
     InvalidName: string;
-    LinkedInInput: string;
-    LinkedInPlaceholder: string;
-    LoadingDescription: string;
-    LoadingTitle: string;
+    Link: string;
     NameRequired: string;
     NameTooLong: string;
     SuccessDescription: string;

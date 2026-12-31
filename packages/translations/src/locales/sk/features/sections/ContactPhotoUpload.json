@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Upraviť fotku",
+  "ChangePhoto": "Zmeniť fotku",
   "ChangePhotoOf": "Zmeniť fotku: {name}",
   "CouldNotLoad": "Fotku sa nepodarilo načítať",
   "CouldNotOpen": "Súbor sa nepodarilo otvoriť",
@@ -17,5 +18,6 @@
   "SheetTitle": "Fotka",
   "UploadNewPhoto": "Nahrať novú fotku",
   "UploadPhotoOf": "Nahrať fotku: {name}",
+  "UsePhoto": "Použiť fotku",
   "Zoom": "Priblíženie"
 }

@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Регулиране на снимката",
+  "ChangePhoto": "Сменете снимката",
   "ChangePhotoOf": "Сменете снимката: {name}",
   "CouldNotLoad": "Снимката не можа да се зареди",
   "CouldNotOpen": "Файлът не можа да се отвори",
@@ -17,5 +18,6 @@
   "SheetTitle": "Снимка",
   "UploadNewPhoto": "Качване на нова снимка",
   "UploadPhotoOf": "Качване на снимка: {name}",
+  "UsePhoto": "Използвайте снимка",
   "Zoom": "Мащаб"
 }

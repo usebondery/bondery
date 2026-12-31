@@ -1,0 +1,31 @@
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-xs);
+}
+
+.network {
+  flex: 0 0 4.5rem;
+}
+
+/* A country code and a number need more room. On a narrow phone they move below the network. */
+.handle,
+.number {
+  display: flex;
+  flex: 1 1 9rem;
+  min-inline-size: 0;
+}
+
+.number {
+  flex-basis: 15rem;
+}
+
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-xs);
+}
+
+.add > * {
+  flex: 1 1 auto;
+}

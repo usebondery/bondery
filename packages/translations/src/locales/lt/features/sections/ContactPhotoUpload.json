@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Koreguoti nuotrauką",
+  "ChangePhoto": "Keisti nuotrauką",
   "ChangePhotoOf": "Keisti nuotrauką: {name}",
   "CouldNotLoad": "Nepavyko atverti nuotraukos",
   "CouldNotOpen": "Nepavyko atidaryti failo",
@@ -17,5 +18,6 @@
   "SheetTitle": "Nuotrauka",
   "UploadNewPhoto": "Įkelti naują nuotrauką",
   "UploadPhotoOf": "Įkelti nuotrauką: {name}",
+  "UsePhoto": "Naudoti nuotrauką",
   "Zoom": "Mastelis"
 }

@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Настроить фото",
+  "ChangePhoto": "Изменить фото",
   "ChangePhotoOf": "Изменить фото: {name}",
   "CouldNotLoad": "Не удалось открыть фото",
   "CouldNotOpen": "Не удалось открыть файл",
@@ -17,5 +18,6 @@
   "SheetTitle": "Фото",
   "UploadNewPhoto": "Загрузить новое фото",
   "UploadPhotoOf": "Загрузить фото: {name}",
+  "UsePhoto": "Использовать фото",
   "Zoom": "Масштаб"
 }

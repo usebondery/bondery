@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Tilpas foto",
+  "ChangePhoto": "Skift foto",
   "ChangePhotoOf": "Skift foto: {name}",
   "CouldNotLoad": "Fotoet kunne ikke indlæses",
   "CouldNotOpen": "Filen kunne ikke åbnes",
@@ -17,5 +18,6 @@
   "SheetTitle": "Foto",
   "UploadNewPhoto": "Upload nyt foto",
   "UploadPhotoOf": "Upload foto: {name}",
+  "UsePhoto": "Brug foto",
   "Zoom": "Zoom"
 }

@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Fénykép igazítása",
+  "ChangePhoto": "Fénykép cseréje",
   "ChangePhotoOf": "Fénykép cseréje: {name}",
   "CouldNotLoad": "A fénykép betöltése nem sikerült",
   "CouldNotOpen": "A fájl megnyitása nem sikerült",
@@ -17,5 +18,6 @@
   "SheetTitle": "Fénykép",
   "UploadNewPhoto": "Új fénykép feltöltése",
   "UploadPhotoOf": "Fénykép feltöltése: {name}",
+  "UsePhoto": "Fénykép használata",
   "Zoom": "Nagyítás"
 }

@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Ajustează fotografia",
+  "ChangePhoto": "Schimbă fotografia",
   "ChangePhotoOf": "Schimbă fotografia: {name}",
   "CouldNotLoad": "Fotografia nu s-a putut deschide",
   "CouldNotOpen": "Fișierul nu s-a putut deschide",
@@ -17,5 +18,6 @@
   "SheetTitle": "Fotografie",
   "UploadNewPhoto": "Încarcă o fotografie nouă",
   "UploadPhotoOf": "Încarcă o fotografie: {name}",
+  "UsePhoto": "Folosește fotografia",
   "Zoom": "Zoom"
 }

@@ -1204,10 +1204,7 @@ export default interface Resources {
       "ErrorTitle": "Couldn't add the person",
       "FullNameInput": "Full name",
       "InvalidName": "Please add a valid name",
-      "LinkedInInput": "LinkedIn",
-      "LinkedInPlaceholder": "linkedin.com/in/username or just username",
-      "LoadingDescription": "Please wait while we create the new contact",
-      "LoadingTitle": "Creating contact…",
+      "Link": "Link",
       "NameRequired": "Please add a name",
       "NameTooLong": "Name must be {max} characters or less",
       "SuccessDescription": "Contact created",
@@ -2229,6 +2226,7 @@ export default interface Resources {
   },
   "features/sections/ContactPhotoUpload": {
     "AdjustPhoto": "Adjust photo",
+    "ChangePhoto": "Change photo",
     "ChangePhotoOf": "Change photo of {name}",
     "CouldNotLoad": "Couldn't load the photo",
     "CouldNotOpen": "Couldn't open this file",
@@ -2246,6 +2244,7 @@ export default interface Resources {
     "SheetTitle": "Photo",
     "UploadNewPhoto": "Upload new photo",
     "UploadPhotoOf": "Upload a photo of {name}",
+    "UsePhoto": "Use photo",
     "Zoom": "Zoom"
   },
   "features/sections/ContactPreferenceSection": {
