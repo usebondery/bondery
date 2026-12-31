@@ -24,7 +24,7 @@ import {
 } from "@/lib/i18n/useContactIdentityFieldConfigs";
 import { useUpdateContactMutation } from "@/lib/query/hooks/useContactMutations";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
-import { ContactPhotoUploadButton } from "../chrome/ContactPhotoUploadButton";
+import { ContactPhotoButton } from "../chrome/ContactPhotoButton";
 import { SocialsSection } from "../socials/SocialsSection";
 import { ContactNameFields } from "./ContactNameFields";
 import { InlineEditableInput } from "./InlineEditableInput";
@@ -256,7 +256,7 @@ export function ContactIdentitySection({
 
   return (
     <Flex align="center" direction={{ base: "column", sm: "row" }} gap="md">
-      <ContactPhotoUploadButton
+      <ContactPhotoButton
         avatarUrl={nonEmpty(contact.avatar) ?? null}
         contactId={personId}
         contactName={

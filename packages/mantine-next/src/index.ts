@@ -104,6 +104,14 @@ export {
 } from "#ExternalLink/index.js";
 export { HelpButton, type HelpButtonProps } from "#HelpButton/index.js";
 export {
+  type CropImageOptions,
+  cropImage,
+  type ImageCrop,
+  ImageCropper,
+  type ImageCropperProps,
+  loadImage,
+} from "#ImageCropper/index.js";
+export {
   type InputButton,
   InputWithButtons,
   type InputWithButtonsProps,
@@ -182,6 +190,7 @@ export {
   type PhoneActionSheetProps,
 } from "#PhoneActionBar/index.js";
 export { PhotoAvatar, type PhotoAvatarProps } from "#PhotoAvatar/index.js";
+export { PhotoButton, type PhotoButtonProps } from "#PhotoButton/index.js";
 export {
   type PlatformTabItem,
   type PlatformTabOsDefaults,

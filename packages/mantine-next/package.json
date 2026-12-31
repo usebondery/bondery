@@ -7,7 +7,8 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "cn": "^0.5.2",
-    "highlight.js": "^11.13.0"
+    "highlight.js": "^11.13.0",
+    "react-easy-crop": "^6.3.0"
   },
   "devDependencies": {
     "@bondery/typescript-config": "workspace:*",
@@ -193,6 +194,14 @@
       "node": "./dist/HelpButton/index.js",
       "types": "./src/HelpButton/index.ts"
     },
+    "./ImageCropper": {
+      "@bondery/source": "./src/ImageCropper/index.ts",
+      "development": "./src/ImageCropper/index.ts",
+      "default": "./dist/ImageCropper/index.js",
+      "import": "./dist/ImageCropper/index.js",
+      "node": "./dist/ImageCropper/index.js",
+      "types": "./src/ImageCropper/index.ts"
+    },
     "./InputWithButtons": {
       "@bondery/source": "./src/InputWithButtons/index.ts",
       "development": "./src/InputWithButtons/index.ts",
@@ -288,6 +297,14 @@
       "import": "./dist/PhotoAvatar/index.js",
       "node": "./dist/PhotoAvatar/index.js",
       "types": "./src/PhotoAvatar/index.ts"
+    },
+    "./PhotoButton": {
+      "@bondery/source": "./src/PhotoButton/index.ts",
+      "development": "./src/PhotoButton/index.ts",
+      "default": "./dist/PhotoButton/index.js",
+      "import": "./dist/PhotoButton/index.js",
+      "node": "./dist/PhotoButton/index.js",
+      "types": "./src/PhotoButton/index.ts"
     },
     "./PlatformTabs": {
       "@bondery/source": "./src/PlatformTabs/index.ts",
@@ -889,6 +906,30 @@
       "node": "./dist/HelpButton/HelpButton.js",
       "types": "./src/HelpButton/HelpButton.tsx"
     },
+    "./ImageCropper/ImageCropper": {
+      "@bondery/source": "./src/ImageCropper/ImageCropper.tsx",
+      "development": "./src/ImageCropper/ImageCropper.tsx",
+      "default": "./dist/ImageCropper/ImageCropper.js",
+      "import": "./dist/ImageCropper/ImageCropper.js",
+      "node": "./dist/ImageCropper/ImageCropper.js",
+      "types": "./src/ImageCropper/ImageCropper.tsx"
+    },
+    "./ImageCropper/cropImage": {
+      "@bondery/source": "./src/ImageCropper/cropImage.ts",
+      "development": "./src/ImageCropper/cropImage.ts",
+      "default": "./dist/ImageCropper/cropImage.js",
+      "import": "./dist/ImageCropper/cropImage.js",
+      "node": "./dist/ImageCropper/cropImage.js",
+      "types": "./src/ImageCropper/cropImage.ts"
+    },
+    "./ImageCropper/cropImage.test": {
+      "@bondery/source": "./src/ImageCropper/cropImage.test.ts",
+      "development": "./src/ImageCropper/cropImage.test.ts",
+      "default": "./dist/ImageCropper/cropImage.test.js",
+      "import": "./dist/ImageCropper/cropImage.test.js",
+      "node": "./dist/ImageCropper/cropImage.test.js",
+      "types": "./src/ImageCropper/cropImage.test.ts"
+    },
     "./InputWithButtons/InputWithButtons": {
       "@bondery/source": "./src/InputWithButtons/InputWithButtons.tsx",
       "development": "./src/InputWithButtons/InputWithButtons.tsx",
@@ -1153,6 +1194,14 @@
       "node": "./dist/PhotoAvatar/PhotoAvatar.js",
       "types": "./src/PhotoAvatar/PhotoAvatar.tsx"
     },
+    "./PhotoButton/PhotoButton": {
+      "@bondery/source": "./src/PhotoButton/PhotoButton.tsx",
+      "development": "./src/PhotoButton/PhotoButton.tsx",
+      "default": "./dist/PhotoButton/PhotoButton.js",
+      "import": "./dist/PhotoButton/PhotoButton.js",
+      "node": "./dist/PhotoButton/PhotoButton.js",
+      "types": "./src/PhotoButton/PhotoButton.tsx"
+    },
     "./PlatformTabs/PlatformTabs": {
       "@bondery/source": "./src/PlatformTabs/PlatformTabs.tsx",
       "development": "./src/PlatformTabs/PlatformTabs.tsx",
@@ -1192,6 +1241,14 @@
       "import": "./dist/PressableCard/PressableCard.js",
       "node": "./dist/PressableCard/PressableCard.js",
       "types": "./src/PressableCard/PressableCard.tsx"
+    },
+    "./RowActionsMenu/ActionMenuGroups": {
+      "@bondery/source": "./src/RowActionsMenu/ActionMenuGroups.tsx",
+      "development": "./src/RowActionsMenu/ActionMenuGroups.tsx",
+      "default": "./dist/RowActionsMenu/ActionMenuGroups.js",
+      "import": "./dist/RowActionsMenu/ActionMenuGroups.js",
+      "node": "./dist/RowActionsMenu/ActionMenuGroups.js",
+      "types": "./src/RowActionsMenu/ActionMenuGroups.tsx"
     },
     "./RowActionsMenu/RowActionsMenu": {
       "@bondery/source": "./src/RowActionsMenu/RowActionsMenu.tsx",
@@ -1800,6 +1857,14 @@
         "./src/HelpButton/HelpButton.tsx"
       ]
     },
+    "#ImageCropper/ImageCropper.js": {
+      "@bondery/source": "./src/ImageCropper/ImageCropper.tsx",
+      "development": "./src/ImageCropper/ImageCropper.tsx",
+      "default": [
+        "./dist/ImageCropper/ImageCropper.js",
+        "./src/ImageCropper/ImageCropper.tsx"
+      ]
+    },
     "#InputWithButtons/InputWithButtons.js": {
       "@bondery/source": "./src/InputWithButtons/InputWithButtons.tsx",
       "development": "./src/InputWithButtons/InputWithButtons.tsx",
@@ -1928,6 +1993,14 @@
         "./src/PhotoAvatar/PhotoAvatar.tsx"
       ]
     },
+    "#PhotoButton/PhotoButton.js": {
+      "@bondery/source": "./src/PhotoButton/PhotoButton.tsx",
+      "development": "./src/PhotoButton/PhotoButton.tsx",
+      "default": [
+        "./dist/PhotoButton/PhotoButton.js",
+        "./src/PhotoButton/PhotoButton.tsx"
+      ]
+    },
     "#PlatformTabs/PlatformTabs.js": {
       "@bondery/source": "./src/PlatformTabs/PlatformTabs.tsx",
       "development": "./src/PlatformTabs/PlatformTabs.tsx",
@@ -1942,6 +2015,14 @@
       "default": [
         "./dist/PressableCard/PressableCard.js",
         "./src/PressableCard/PressableCard.tsx"
+      ]
+    },
+    "#RowActionsMenu/ActionMenuGroups.js": {
+      "@bondery/source": "./src/RowActionsMenu/ActionMenuGroups.tsx",
+      "development": "./src/RowActionsMenu/ActionMenuGroups.tsx",
+      "default": [
+        "./dist/RowActionsMenu/ActionMenuGroups.js",
+        "./src/RowActionsMenu/ActionMenuGroups.tsx"
       ]
     },
     "#RowActionsMenu/RowActionsMenu.js": {

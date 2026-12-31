@@ -62,6 +62,8 @@ export interface PhoneAction {
 export interface PhoneActionSheetProps<TAction extends PhoneAction> {
   /** One card of actions per list. An empty list renders nothing. */
   actionGroups: TAction[][];
+  /** Shown above the actions, such as the photo that they change. */
+  header?: ReactNode;
   icon: ReactNode;
   onAction: (action: TAction) => void;
   onClose: () => void;
@@ -72,6 +74,7 @@ export interface PhoneActionSheetProps<TAction extends PhoneAction> {
 /** Sheet that lists actions with their icon and label. For phones, where a menu is too small. */
 export function PhoneActionSheet<TAction extends PhoneAction>({
   actionGroups,
+  header,
   icon,
   onAction,
   onClose,
@@ -102,6 +105,7 @@ export function PhoneActionSheet<TAction extends PhoneAction>({
       title={<ModalTitle icon={icon} text={title} />}
     >
       <Stack gap="md">
+        {header}
         {actionGroups.map((actions) => (
           <PhoneActionList
             actions={actions}
