@@ -38,7 +38,7 @@ function desktop(kit, parts) {
         { note: "Drag, scroll or use the slider. Arrow keys move, + and - zoom.", title: "Fit" },
         dialog(
           "Crop",
-          "Fit your photo",
+          "Fit the photo",
           parts.cropper(),
           footer({ label: "Save photo", tone: "primary" }),
         ),
@@ -46,7 +46,7 @@ function desktop(kit, parts) {
       crop(
         { note: "Drop a file on the photo and go straight to Fit.", title: "Drop a file" },
         header(
-          `<span class="photo-drop">${parts.face({ size: 128 })}<span>${kit.icon("Upload", { size: 34 })}</span></span>`,
+          `<span class="photo-drop">${parts.face({ size: 128 })}<span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="96"/></svg>${kit.icon("Upload", { size: 34 })}</span></span>`,
         ),
       ),
       crop(

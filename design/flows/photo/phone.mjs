@@ -1,7 +1,7 @@
-import { ADJUST, box, REMOVE, UPLOAD, UPLOAD_NEW } from "./parts.mjs";
+import { ADJUST, box, REMOVE, UPLOAD_NEW } from "./parts.mjs";
 
 const PHOTO_TITLE = { icon: "Photo", title: "Photo" };
-const FIT_TITLE = { icon: "Crop", title: "Fit your photo" };
+const FIT_TITLE = { icon: "Crop", title: "Fit the photo" };
 const SAVE = { label: "Save photo", tone: "primary" };
 const CANCEL = { label: "Cancel" };
 
@@ -15,6 +15,7 @@ function flowMap(kit) {
     box(
       "flow",
       path("Upload", "Tap the photo", "Upload", "Phone's own picker", "Fit in the circle", "Save"),
+      path("First photo", "Tap the initials", "Phone's own picker", "Fit in the circle", "Save"),
       path("Adjust", "Tap the photo", "Adjust", "Fit in the circle", "Save"),
       path("Remove", "Tap the photo", "Remove", "Confirm", "Initials"),
     ),
@@ -29,7 +30,7 @@ function phoneUpload(kit, parts) {
       kit.phone(
         {
           isScrollable: true,
-          note: "The camera badge says that the photo can change. Today nothing does.",
+          note: "The camera says that the photo can change. The whole photo is the button.",
           title: "Tap the photo",
         },
         ...parts.page("photo"),
@@ -71,18 +72,17 @@ function phoneUpload(kit, parts) {
 function phoneRemove(kit, parts) {
   return kit.section(
     "2. Phone: remove the photo",
-    "A removed photo cannot come back, so the same sheet asks once.",
+    "A removed photo cannot come back, so the app asks once.",
     kit.row(
       kit.phone(
         {
           isScrollable: true,
-          note: "Replaces the content of the sheet. Cancel goes back to the choices.",
+          note: "The same content as on desktop.",
           title: "Confirm",
         },
         ...parts.page("photo"),
         kit.modal(
           { icon: "Trash", title: "Remove photo?" },
-          parts.preview("photo"),
           "<p>The page shows initials instead. You can't undo this.</p>",
           kit.buttonStack(
             { align: "center" },
@@ -92,17 +92,12 @@ function phoneRemove(kit, parts) {
         ),
       ),
       kit.phone(
-        { isScrollable: true, note: "Initials return at once.", title: "Removed" },
-        ...parts.page("initials"),
-      ),
-      kit.phone(
         {
           isScrollable: true,
-          note: "Only what is possible. No grey Adjust or Remove.",
-          title: "Choose, without a photo",
+          note: "Initials return at once. A tap here opens the picker, not the sheet.",
+          title: "Without a photo",
         },
         ...parts.page("initials"),
-        kit.modal(PHOTO_TITLE, parts.preview("initials"), parts.actions([UPLOAD])),
       ),
     ),
   );
@@ -134,30 +129,21 @@ function phoneStates(kit, parts) {
       kit.phone(
         {
           isScrollable: true,
-          note: "The reason is beside the button that tries again.",
+          note: "A notification says why. The fit stays, so Save tries again.",
           title: "Save failed",
         },
         ...parts.page("photo"),
-        kit.modal(
-          FIT_TITLE,
-          parts.cropper(),
-          parts.inlineError("Couldn't save the photo. Check your connection and try again."),
-          kit.buttonStack({ align: "center" }, { label: "Try again", tone: "primary" }, CANCEL),
-        ),
+        kit.modal(FIT_TITLE, parts.cropper(), kit.buttonStack({ align: "center" }, SAVE, CANCEL)),
+        kit.toast("Couldn't save the photo", "Check your connection and try again."),
       ),
       kit.phone(
         {
           isScrollable: true,
-          note: "The sheet stays, so another file is one tap away.",
+          note: "A notification says which files work.",
           title: "File does not open",
         },
         ...parts.page("photo"),
-        kit.modal(
-          PHOTO_TITLE,
-          parts.preview("photo"),
-          parts.inlineError("Couldn't open this file. Choose a JPEG, PNG, GIF or WebP image."),
-          parts.actions([UPLOAD_NEW, ADJUST], [REMOVE]),
-        ),
+        kit.toast("Couldn't open this file", "Choose a JPEG, PNG, GIF or WebP image."),
       ),
       kit.phone(
         {

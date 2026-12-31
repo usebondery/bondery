@@ -33,6 +33,8 @@ export const styles = `${photoStyles}
 .create-more[data-on] i { background: var(--wf-primary); }
 .create-more[data-on] i::before { margin-inline-start: 19px; }
 .create-locked { display: grid; gap: 16px; opacity: 0.5; }
+.create-problem { display: flex; gap: 10px; align-items: center; font-size: 15px; color: ${RED}; }
+.wf-screen[data-theme="dark"] .create-problem { color: #ff8787; }
 .create-added .wf-toast-icon { background: #40c057; }
 .create-added u { display: block; margin-block-start: 6px; font-weight: 600; color: var(--wf-accent); text-decoration: none; }
 .create-dialog { display: grid; gap: 18px; }

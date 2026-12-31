@@ -1,6 +1,5 @@
 import { ADA, CHANNELS, createParts, EDIT_TILE, NOTE } from "../person/parts.mjs";
 
-const UPLOAD = ["Upload", "Upload photo"];
 const UPLOAD_NEW = ["Upload", "Upload new photo"];
 const ADJUST = ["Crop", "Adjust photo"];
 const REMOVE = ["Trash", "Remove photo", "danger"];
@@ -70,9 +69,8 @@ function createPhotoParts(kit) {
     );
 
   const preview = (state) => box("preview", face({ size: 144, state }));
-  const inlineError = (text) => box("error", kit.icon("AlertCircle", { size: 22 }), text);
 
-  return { actions, cropper, face, inlineError, myself, page, person, preview };
+  return { actions, cropper, face, myself, page, person, preview };
 }
 
-export { ADJUST, box, createPhotoParts, REMOVE, UPLOAD, UPLOAD_NEW };
+export { ADJUST, box, createPhotoParts, REMOVE, UPLOAD_NEW };

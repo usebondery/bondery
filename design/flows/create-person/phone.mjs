@@ -129,7 +129,7 @@ function photos(kit, parts) {
         },
         ...people,
         kit.modal(
-          { icon: "Crop", title: "Fit your photo" },
+          { icon: "Crop", title: "Fit the photo" },
           photo.cropper(),
           kit.buttonStack(
             { align: "center" },
@@ -159,7 +159,7 @@ function photos(kit, parts) {
 }
 
 function states(kit, parts) {
-  const { addRow, email, footer, nameRow, people, photo, sheet } = parts;
+  const { addRow, email, footer, inlineError, nameRow, people, sheet } = parts;
   return kit.section(
     "4. Phone: when it takes time or fails",
     "",
@@ -199,7 +199,7 @@ function states(kit, parts) {
           nameRow({ photoState: "photo" }),
           email(),
           addRow(),
-          photo.inlineError("Couldn't add Ada Lovelace. Check your connection and try again."),
+          inlineError("Couldn't add Ada Lovelace. Check your connection and try again."),
           footer(),
         ),
       ),
