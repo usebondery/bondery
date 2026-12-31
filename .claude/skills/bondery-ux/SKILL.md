@@ -8,7 +8,7 @@ description: >
   interaction patterns, including create more, repeatable create, stay open after create, PWA sidebar menu,
   or when designing how an AI agent recovers from a tool error or reports a defect.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   namespace: bondery
 ---
 
@@ -51,6 +51,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - Every field has a visible label. A placeholder is an example ("e.g. …") or a picker action ("Select date…") — see [forms-validation.md](references/common/forms-validation.md#placeholders)
 - `avatar: null` means show initials — no phantom image requests
 - Repetitive web create modals include Create more (or pass `repeatable: false` for nested pickers) — see [create-more.md](references/desktop/create-more.md)
+- Each dialog has one clear way out. A form on a phone has X and no Cancel, a confirm dialog always has Cancel — see [cancel-button.md](references/desktop/cancel-button.md)
 - Webapp phone/PWA opens the existing sidebar via a thin `AppShellHeader` menu — never Expo tabs/FAB, never a `PageHeader` burger — see [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)
 - Webapp below `sm`: page actions float as icon buttons, toolbars show only icons, modals are bottom sheets, item menus are a kebab — see [phone-layout.md](references/desktop/phone-layout.md)
 - The sign-in methods keep one fixed order. The last used method is filled and has a badge inside the button. It never moves — see [login.md](references/product/login.md)
@@ -72,6 +73,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | Avatars                                         | [references/common/avatars.md](references/common/avatars.md)                                                                     |
 | Links that open in a new tab                    | [references/common/links.md](references/common/links.md)                                                                         |
 | Web modals / command palette                    | [references/desktop/modals.md](references/desktop/modals.md), [global-find.md](references/desktop/global-find.md)                |
+| Cancel button: when to show it                  | [references/desktop/cancel-button.md](references/desktop/cancel-button.md)                                                       |
 | Webapp phone page layout                        | [references/desktop/phone-layout.md](references/desktop/phone-layout.md)                                                         |
 | Webapp phone / PWA shell nav                    | [references/desktop/mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)                                                 |
 | Create more / stay-open after create            | [references/desktop/create-more.md](references/desktop/create-more.md)                                                           |
@@ -104,6 +106,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] Required and optional marks follow [forms-validation.md](references/common/forms-validation.md#required-and-optional-marks). A form with a `required` field has `noValidate`
 - [ ] Labels and placeholders follow [forms-validation.md](references/common/forms-validation.md#placeholders)
 - [ ] Destructive actions have confirmation per [destructive-actions.md](references/common/destructive-actions.md)
+- [ ] The footer shows Cancel only where [cancel-button.md](references/desktop/cancel-button.md) asks for it
 - [ ] Repetitive create modals: Create more switch per create-more.md (or explicit `repeatable: false`)
 - [ ] Create more ON shows an `elsewhere` success notification with an action to the new record — see [create-more.md](references/desktop/create-more.md) and [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)
 - [ ] Success feedback follows the six-question framework in [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md). `successNotificationTemplate` always has `reason`. Do not toast theme, timezone, name edit, or a deleted row.

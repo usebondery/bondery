@@ -42,7 +42,7 @@ Default is **off**. Do not persist the switch. Every time the modal opens, it st
 
 Show the switch only when `createMoreLabel` and `onCreateMoreChange` are both passed.
 
-Layout below `sm`: switch on its own row, then the primary action, then Cancel, each at full width. From `sm` up: left cluster = switch, right cluster = Cancel + primary (`justify="space-between"`). Do not render the switch when `dangerLabel`/`onDanger` or `backLabel`/`onBack` are set (create vs edit/wizard). Single-action full-width footers ignore Create more props.
+Layout below `sm`: switch on its own row, then the primary action at full width. A phone form has no Cancel, see [cancel-button.md](./cancel-button.md). From `sm` up: left cluster = switch, right cluster = Cancel + primary (`justify="space-between"`). Do not render the switch when `dangerLabel`/`onDanger` or `backLabel`/`onBack` are set (create vs edit/wizard). The switch also works without Cancel.
 
 Pass `createMoreDisabled={isBlocking}` so the switch matches other controls during submit. See [modals.md](./modals.md#no-dismiss-during-blocking-state).
 
@@ -85,7 +85,7 @@ closeModal();
 
 Do not call `closeModal` / `closeModalSync` on the Create more path. Do not remount the modal to clear fields. Do not use `form.reset()` if that restores a one-shot prefill (`initialFullName`, search `initialLabel`). Set the **next-create** values explicitly.
 
-Errors: keep values, no reset, existing error toast.
+Errors: keep values, no reset, and show the error. Create person shows it in the form, above the buttons.
 
 Cancel / X / Esc: close and discard, even if the form is dirty and the switch is on. No extra confirm.
 
@@ -96,7 +96,7 @@ Cancel / X / Esc: close and discard, even if the form is dirty and the switch is
 | Field kind                                                                                                                                  | After Create more success       |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
 | One-shot prefill (name from opener, search label)                                                                                           | Clear                           |
-| Unique body (name, LinkedIn, group label, interaction title + note)                                                                         | Clear                           |
+| Unique body (name, photo, phone, email, links, group label, interaction title + note)                                                       | Clear                           |
 | Context from opener that applies to every item (person page → same participant ids; tag created from a person → that person still selected) | Keep                            |
 | Fresh system defaults (new random emoji/color, date stays "today" unless the user changed it for a batch)                                   | Re-apply as specified per modal |
 
@@ -107,6 +107,8 @@ Cancel / X / Esc: close and discard, even if the form is dirty and the switch is
 `openAddContactModal` from `NewActivityModal` and `openAddGroupModal({ onCreated })` from `AddPeopleToGroupSelectionModal` must pass `repeatable: false` so the switch is hidden. Those flows need exactly one entity back in the parent.
 
 Stacked Mantine modals remount the parent overlay when the nested modal closes, which drops in-memory form state. Log interaction therefore passes `parentModalId` and persists both `rememberCreatedContactForModal` and the form draft (`saveActivityFormDraft`) so title, note, date, type, and selected people rehydrate after remount. Opening the nested person picker locks that draft until the child modal `onClose` so a remount reset cannot overwrite it via `onValuesChange`. `AddPeopleToGroupSelectionModal` still uses `onCreated` because selection lives in `useState`, not `form.values`.
+
+Create person has the same need when it opens the photo dialog on top of itself. `addContactDraft.ts` keeps its values, photo and Create more switch by `modalId` until the modal closes.
 
 A parent form that reads `form.values` in render must use Mantine `mode: "controlled"` or the picker will keep the initial empty selection.
 

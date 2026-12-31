@@ -14,9 +14,11 @@ All avatar uploads and deletes go through `avatar-storage.ts` helpers that updat
 
 Use `PersonAvatar` / `ContactAvatar` / Mantine `Avatar` with `name` + `color` for initials fallback when `avatar` is null.
 
-To let the user change a photo, use `PhotoButton` from `@bondery/mantine-next`. `ContactPhotoButton` in the webapp is the example.
+To let the user change a photo, use `PhotoButton` from `@bondery/mantine-next`. In the webapp, use `EditablePhoto`, which adds the menu and the labels. `usePhotoFit` opens the file picker and the crop.
 
-- The photo is the button. Do not add a camera badge or an edit icon.
+- A new person has no id yet. Keep the crop in the form, create the person, then upload. When only the upload fails, keep the person and say that the photo is missing.
+
+- The whole photo is the button. `PhotoButton` draws a camera at the bottom right, because a phone has no hover that shows that the photo can change. Do not add a second icon. A photo that the user cannot change has no camera.
 - With a photo, a click opens a menu on desktop and a sheet on a phone: Upload new photo, Adjust photo, then Remove photo in its own group.
 - Without a photo, a click opens the file picker at once.
 - `ImageCropper` fits the photo in a circle. `cropImage` returns a square JPEG, because phones and exports do not show a circle.

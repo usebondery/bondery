@@ -16,8 +16,8 @@ Show the minimum that unblocks the user. Add complexity when they choose to.
 
 ## Bondery examples
 
-- **Contact creation** — one "Full name" field; derive name parts; phones/birthday in detail edit.
-- **Social link add** — pick platform first, then reveal handle input.
+- **Create person** — one "Full name" field is open. A photo, and buttons that add a phone, an email or a link, are one tap away. An added field that stays empty is ignored. Types and dates come later on the person page.
+- **Social link add** — a pasted link picks its own platform. The picker is only for a username.
 
 ---
 

@@ -37,7 +37,7 @@ Do not use the two marks in one form. Do not put "optional" in a placeholder. Se
 | Add relationship | Person and type, both required                  | None                 |
 | Feedback         | Two text fields, both optional                  | None                 |
 | Log interaction  | Title and participants required, notes optional | "Notes (optional)"   |
-| Add person       | Name required, LinkedIn optional                | Asterisk on the name |
+| Create person    | Name required, added details optional           | Asterisk on the name |
 | Add group        | Label required, description and people optional | Asterisk on label    |
 
 ### In Mantine
