@@ -5,7 +5,7 @@ const title = "CardDAV setup: the first page";
 const status = "proposed";
 
 const MODAL_TITLE = "Connect a device";
-const WARNING = "If you delete a Bondery contact on your phone, it is deleted in Bondery too.";
+const WARNING = "Deletes sync too. A contact you delete on your phone is also deleted in Bondery.";
 const VARIANTS = {
   A: {
     heading: "Your contacts, on your phone too",
@@ -32,10 +32,32 @@ const VARIANTS = {
     text: "Changes sync both ways. Android connects through the DAVx⁵ app.",
   },
   E: {
-    heading: "See names, not numbers",
-    text: "Changes sync both ways. Android connects through the DAVx⁵ app.",
+    heading: "Keep your contacts in sync",
+    text: "Update someone in Bondery or on your phone, and the change shows up in both.",
   },
 };
+/** Other words for E. The first one is in the screens. */
+const COPY = [
+  { ...VARIANTS.E, name: "1. In sync", note: "Says what they came to do." },
+  {
+    heading: "Update a contact once",
+    name: "2. Once",
+    note: "Says which work goes away.",
+    text: "Change a number in Bondery or on your phone. The other one gets it too.",
+  },
+  {
+    heading: "The right number, on every device",
+    name: "3. The right number",
+    note: "Says what they get.",
+    text: "Bondery and your phone keep each other up to date.",
+  },
+  {
+    heading: "Everyone you know, on your phone",
+    name: "4. Everyone",
+    note: "The warmest, and the closest to the picture.",
+    text: "Your Bondery contacts appear in your contacts app and stay up to date.",
+  },
+];
 const EARLIER = ["D", "A", "B", "C"];
 const STEPS = [
   ["apps", "1. The apps", "Bondery works with the app you have."],
@@ -49,15 +71,14 @@ const STEPS = [
   ["message", "5. A message", "The same name in a chat."],
 ];
 
-function message(variant) {
-  const { heading, text } = VARIANTS[variant];
+function message({ heading, text }) {
   return `<div class="carddav-text"><h4>${heading}</h4><p>${text}</p><p class="carddav-warning">${WARNING}</p></div>`;
 }
 
 function dialog(kit, variant, { primary = { label: "Continue" }, step } = {}) {
   const head = `<div class="wf-modal-title">${kit.icon("AddressBook", { size: 22 })}${MODAL_TITLE}${kit.icon("X", { size: 20 })}</div>`;
   const footer = `<div class="carddav-footer">${kit.button({ label: "Cancel" })}${kit.button({ tone: "primary", ...primary })}</div>`;
-  return `<div class="carddav-page"><div class="carddav-dialog">${head}${drawVisual(kit, variant, step)}${message(variant)}${footer}</div></div>`;
+  return `<div class="carddav-page"><div class="carddav-dialog">${head}${drawVisual(kit, variant, step)}${message(VARIANTS[variant])}${footer}</div></div>`;
 }
 
 function phoneSheet(kit, variant, { step, ...options }) {
@@ -67,7 +88,7 @@ function phoneSheet(kit, variant, { step, ...options }) {
     kit.modal(
       { icon: "AddressBook", title: MODAL_TITLE },
       drawVisual(kit, variant, step),
-      message(variant),
+      message(VARIANTS[variant]),
       kit.buttonStack(
         { isFooter: true },
         { label: "Continue", tone: "primary" },
@@ -80,6 +101,9 @@ function phoneSheet(kit, variant, { step, ...options }) {
 function render(kit) {
   const steps = STEPS.map(([step, name, note]) =>
     kit.phone({ isFit: true, note, title: name, width: 330 }, drawVisual(kit, "E", step)),
+  );
+  const copy = COPY.map((words) =>
+    kit.phone({ isFit: true, note: words.note, title: words.name }, message(words)),
   );
   const earlier = EARLIER.map((letter) => {
     const { name, note } = VARIANTS[letter];
@@ -106,13 +130,14 @@ function render(kit) {
         }),
       ),
     ),
+    kit.section("2. The words", "The warning is the same in each.", kit.row(...copy)),
     kit.section(
-      "2. The steps",
+      "3. The steps",
       "One phone stays on the stage, so the steps read as one story.",
       kit.row(...steps),
     ),
     kit.section(
-      "3. While it checks who you are",
+      "4. While it checks who you are",
       "",
       kit.desktop(
         { note: "Continue shows that it is working.", theme: "dark", title: "Loading, dark" },
@@ -122,7 +147,7 @@ function render(kit) {
         }),
       ),
     ),
-    kit.section("4. Earlier ideas", "For comparison.", kit.row(...earlier)),
+    kit.section("5. Earlier ideas", "For comparison.", kit.row(...earlier)),
   ];
 }
 
