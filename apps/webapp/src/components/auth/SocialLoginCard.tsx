@@ -9,7 +9,6 @@ import { isOAuthAuthorizationServerError } from "@/lib/auth/authorization-server
 import type { WebappAuthClient } from "@/lib/auth/client";
 import type { ConnectApp } from "@/lib/auth/oauth-client-app";
 import { useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
-import type { LockState } from "./LockArt";
 import { LoginBrandShell } from "./LoginBrandShell";
 import { LoginHeading } from "./LoginHeading";
 import { type LoginBusyAction, LoginProviderButtons } from "./LoginProviderButtons";
@@ -18,6 +17,7 @@ import { EmailStep } from "./steps/EmailStep";
 import { LinkExpiredStep } from "./steps/LinkExpiredStep";
 import { LoginLinkSentStep } from "./steps/LoginLinkSentStep";
 import { LoginMethodsStep } from "./steps/LoginMethodsStep";
+import type { LockPicture } from "./useLock";
 import { useLoginQueryError } from "./useLoginQueryError";
 import { useLoginSteps } from "./useLoginSteps";
 import { usePasskeySupport } from "./usePasskeySupport";
@@ -37,7 +37,7 @@ type SocialLoginCardProps = {
   /** The name of the waiting app is not known yet. */
   loading?: boolean;
   /** What the lock shows during a passkey login. */
-  lock: LockState | null;
+  lock: LockPicture;
   oauthProviders: OAuthProvidersBitmap | null;
   onEmailSubmit: (email: string) => Promise<boolean>;
   onPasskeyClick: () => void;

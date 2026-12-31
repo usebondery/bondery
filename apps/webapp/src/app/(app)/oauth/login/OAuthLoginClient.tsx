@@ -9,6 +9,7 @@ import { notifications } from "@mantine/notifications";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { type LoginBusyAction, SocialLoginCard } from "@/components/auth/SocialLoginCard";
+import { useLock } from "@/components/auth/useLock";
 import { usePasskeyLogin } from "@/components/auth/usePasskeyLogin";
 import { isOAuthAuthorizationServerError } from "@/lib/auth/authorization-server-error";
 import { createWebappAuthClient } from "@/lib/auth/client";
@@ -98,8 +99,10 @@ export function OAuthLoginClient({
     }
   };
 
-  const { lock, logInWithPasskey } = usePasskeyLogin({
+  const lock = useLock(() => setBusyAction(null));
+  const logInWithPasskey = usePasskeyLogin({
     authClient,
+    lock,
     onStart: setLocalePreferencesCookie,
     resolveTarget: (data) =>
       data && typeof data === "object" && "url" in data && typeof data.url === "string"
@@ -152,7 +155,7 @@ export function OAuthLoginClient({
       continueUrl={magicLinkUrls.callbackURL}
       lastUsedLoginMethod={lastUsedLoginMethod}
       loading={connectApp.isPending}
-      lock={lock}
+      lock={lock.picture}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
       onPasskeyClick={() => detachPromise(logInWithPasskey())}

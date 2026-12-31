@@ -8,6 +8,7 @@ import { notifications } from "@mantine/notifications";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { type LoginBusyAction, SocialLoginCard } from "@/components/auth/SocialLoginCard";
+import { useLock } from "@/components/auth/useLock";
 import { usePasskeyLogin } from "@/components/auth/usePasskeyLogin";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { setLocalePreferencesCookie } from "@/lib/auth/detectLocale";
@@ -77,8 +78,10 @@ export function LoginClient({ lastUsedLoginMethod, oauthProviders }: LoginClient
     }
   };
 
-  const { lock, logInWithPasskey } = usePasskeyLogin({
+  const lock = useLock(() => setBusyAction(null));
+  const logInWithPasskey = usePasskeyLogin({
     authClient,
+    lock,
     onStart: setLocalePreferencesCookie,
     resolveTarget: () => postLoginCallbackUrl,
     setBusyAction,
@@ -129,7 +132,7 @@ export function LoginClient({ lastUsedLoginMethod, oauthProviders }: LoginClient
         providerKey === "github" ? "login-github" : `login-${providerKey}`
       }
       lastUsedLoginMethod={lastUsedLoginMethod}
-      lock={lock}
+      lock={lock.picture}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
       onPasskeyClick={() => detachPromise(logInWithPasskey())}

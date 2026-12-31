@@ -1,13 +1,14 @@
+import type { Ref } from "react";
 import classes from "./LockArt.module.css";
 
-/** `waiting` for the passkey, then `open`, or `denied` when it failed. */
+/** `waiting` for the passkey, then `open`, or `denied` when the login failed. */
 type LockState = "denied" | "open" | "waiting";
 
 const SHIELD =
   "M41.8 9.2a13 13 0 0 1 12.4 0c6.8 3.7 14 6 21.5 6.9a12 12 0 0 1 10.5 11.2C87.4 53 76.5 75.5 54.7 87a14.5 14.5 0 0 1-13.4 0C19.5 75.5 8.6 53 9.8 27.3a12 12 0 0 1 10.5-11.2c7.5-.9 14.7-3.2 21.5-6.9z";
 
 /** Decorative: the shield with the keyhole. The key turns, and the lock becomes a green check. */
-export function LockArt({ state }: { state: LockState | null }) {
+export function LockArt({ ref, state }: { ref?: Ref<SVGSVGElement>; state: LockState | null }) {
   return (
     <svg
       aria-hidden="true"
@@ -15,6 +16,7 @@ export function LockArt({ state }: { state: LockState | null }) {
       data-state={state ?? undefined}
       data-testid="lock-art"
       fill="none"
+      ref={ref}
       viewBox="0 0 96 96"
     >
       <defs>

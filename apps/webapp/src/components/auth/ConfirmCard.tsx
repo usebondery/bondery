@@ -11,11 +11,11 @@ import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/gene
 import { TypedTrans } from "@/lib/i18n/TypedTrans";
 import { AccountCard } from "./AccountCard";
 import { BOLD_EMAIL_TAG } from "./boldEmailTag";
-import type { LockState } from "./LockArt";
 import { LoginBrandShell } from "./LoginBrandShell";
 import { type LoginBusyAction, LoginProviderButtons } from "./LoginProviderButtons";
 import { CheckEmailStep } from "./steps/CheckEmailStep";
 import { ConfirmMethodsStep } from "./steps/ConfirmMethodsStep";
+import type { LockPicture } from "./useLock";
 import { usePasskeySupport } from "./usePasskeySupport";
 import { useResendCountdown } from "./useResendCountdown";
 import { useStepFocus } from "./useStepFocus";
@@ -30,8 +30,8 @@ type ConfirmCardProps = {
   hasPasskey: boolean;
   lastUsedLoginMethod: string | null;
   loading: boolean;
-  /** What the lock shows during a passkey login. */
-  lock: LockState | null;
+  /** Moves during a passkey login, and when the user comes back from another method. */
+  lock: LockPicture;
   oauthProviders: OAuthProvidersBitmap | null;
   onEmailSubmit: (email: string) => Promise<boolean>;
   onPasskeyClick: () => void;

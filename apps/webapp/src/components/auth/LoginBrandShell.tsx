@@ -15,9 +15,10 @@ import type { ReactNode } from "react";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { ConnectArt, type ConnectArtProps } from "./ConnectArt";
 import { LetterArt } from "./LetterArt";
-import { LockArt, type LockState } from "./LockArt";
+import { LockArt } from "./LockArt";
 import classes from "./LoginBrandShell.module.css";
 import { Logo } from "./Logo";
+import type { LockPicture } from "./useLock";
 import { useHasStepChanged, useHeightTransition } from "./useStepTransition";
 
 type LoginBrandShellProps = {
@@ -33,8 +34,8 @@ type LoginBrandShellProps = {
   /** Small drawing on the stacked layout, to leave room for the keyboard. */
   isCompact?: boolean;
   loading?: boolean;
-  /** A passkey login runs, so the lock takes the place of the drawing. The form stays. */
-  lock?: LockState | null;
+  /** While the lock moves, it takes the place of the drawing. The form stays. */
+  lock?: LockPicture | null;
   onBack?: () => void;
   websiteUrl: string;
 };
@@ -162,7 +163,8 @@ export function LoginBrandShell({
   const isLetter = art === "mail" || art === "mail-open";
   const step = art ?? (connect ? "connect" : "slogan");
   // Both envelopes are one drawing, so that the letter opens and closes in place.
-  const isLock = lock !== null || art === "shield";
+  const lockState = lock?.state ?? null;
+  const isLock = lockState !== null || art === "shield";
   const ownDrawing = isLetter ? "letter" : step;
   const drawing = isLock ? "lock" : ownDrawing;
   const hasStepChanged = useHasStepChanged(step, loading);
@@ -175,7 +177,7 @@ export function LoginBrandShell({
     if (isLock) {
       return (
         <SignInArt name="shield" size="var(--art-size)">
-          <LockArt state={lock} />
+          <LockArt ref={lock?.ref} state={lockState} />
         </SignInArt>
       );
     }

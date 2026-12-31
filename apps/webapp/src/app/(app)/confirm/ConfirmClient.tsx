@@ -8,9 +8,10 @@ import type { UserSettingsResponse } from "@bondery/schemas";
 import type { OAuthProviderId, OAuthProvidersBitmap } from "@bondery/schemas/oauth-providers";
 import { notifications } from "@mantine/notifications";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ConfirmCard } from "@/components/auth/ConfirmCard";
 import type { LoginBusyAction } from "@/components/auth/SocialLoginCard";
+import { useLock } from "@/components/auth/useLock";
 import { usePasskeyLogin } from "@/components/auth/usePasskeyLogin";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { stripTransientAuthErrorFromLocation } from "@/lib/auth/magic-link-urls";
@@ -38,6 +39,15 @@ type ConfirmClientProps = {
 };
 
 type ConfirmIdentityStatus = "ok" | "mismatch" | "stale";
+
+type ReturnStatus = ConfirmIdentityStatus | "cancelled" | "rejected";
+
+/** What GitHub and LinkedIn send back when the user says no on their page. */
+const PROVIDER_CANCEL_CODES = new Set([
+  "access_denied",
+  "user_cancelled_authorize",
+  "user_cancelled_login",
+]);
 
 type BffIdentity = {
   email: string;
@@ -108,6 +118,20 @@ async function checkConfirmIdentity(bff: BffIdentity): Promise<ConfirmIdentitySt
   return "ok";
 }
 
+async function checkReturn(
+  queryError: string | null,
+  settings: UserSettingsResponse["data"] | undefined,
+  accountEmail: string,
+): Promise<ReturnStatus> {
+  if (queryError) {
+    return PROVIDER_CANCEL_CODES.has(queryError) ? "cancelled" : "rejected";
+  }
+  if (!settings) {
+    return "stale";
+  }
+  return await checkConfirmIdentity(readBffIdentity(settings, accountEmail));
+}
+
 export function ConfirmClient({
   accountEmail,
   hasReturned,
@@ -142,28 +166,42 @@ export function ConfirmClient({
     allowedOAuthProviders.push("linkedin");
   }
 
-  const showIdentityError = useCallback(
-    (status: ConfirmIdentityStatus) => {
-      notifications.show(
-        errorNotificationTemplate({
-          description: status === "mismatch" ? t("ConfirmMismatch") : t("ConfirmStillStale"),
-          id: `confirm-identity-${status}`,
-          title: t("ConfirmTitle"),
-        }),
-      );
-    },
-    [t],
-  );
+  const lock = useLock(() => {
+    setBusyAction(null);
+    setMethodPickerOpen(true);
+  });
 
-  useEffect(() => {
-    if (!hasReturned || returnHandledRef.current || settingsPending) {
+  const showIdentityError = (status: ConfirmIdentityStatus) => {
+    notifications.show(
+      errorNotificationTemplate({
+        description: status === "mismatch" ? t("ConfirmMismatch") : t("ConfirmStillStale"),
+        id: `confirm-identity-${status}`,
+        title: t("ConfirmTitle"),
+      }),
+    );
+  };
+
+  /** The user is back from GitHub, LinkedIn or the email link. The lock shows the answer. */
+  const finishReturn = useEffectEvent(async () => {
+    const queryError = searchParams.get("error");
+    const status = await checkReturn(queryError, settingsResult?.data, accountEmail);
+    if (status === "ok") {
+      await lock.open();
+      window.location.assign(settingsUrl);
       return;
     }
-    const queryError = searchParams.get("error");
+
+    setMethodPickerOpen(true);
     if (queryError) {
-      returnHandledRef.current = true;
-      // A failed return used to fall through to the picker with no message, so a
-      // rejected link looked like a dead button. Say what happened.
+      stripTransientAuthErrorFromLocation();
+    }
+    // A user who said no on the page of GitHub or LinkedIn knows why they are back.
+    if (status === "cancelled") {
+      return;
+    }
+
+    if (status === "rejected") {
+      // Without a message, a rejected link looks like a dead button.
       notifications.show(
         errorNotificationTemplate({
           description: getAuthUserFacingError({ code: queryError }, tCommon),
@@ -171,42 +209,19 @@ export function ConfirmClient({
           title: t("AuthenticationError"),
         }),
       );
-      setMethodPickerOpen(true);
-      stripTransientAuthErrorFromLocation();
-      return;
+    } else {
+      showIdentityError(status);
     }
-    if (!settingsResult?.data) {
-      returnHandledRef.current = true;
-      showIdentityError("stale");
-      setMethodPickerOpen(true);
-      return;
-    }
+    await lock.deny();
+  });
 
+  useEffect(() => {
+    if (!hasReturned || returnHandledRef.current || settingsPending) {
+      return;
+    }
     returnHandledRef.current = true;
-    detachPromise(
-      (async () => {
-        const status = await checkConfirmIdentity(
-          readBffIdentity(settingsResult.data, accountEmail),
-        );
-        if (status === "ok") {
-          window.location.assign(settingsUrl);
-          return;
-        }
-        showIdentityError(status);
-        setMethodPickerOpen(true);
-      })(),
-    );
-  }, [
-    hasReturned,
-    searchParams,
-    settingsPending,
-    settingsResult,
-    settingsUrl,
-    showIdentityError,
-    accountEmail,
-    tCommon,
-    t,
-  ]);
+    detachPromise(finishReturn());
+  }, [hasReturned, settingsPending]);
 
   const handleOAuthLogin = async (provider: "github" | "linkedin") => {
     try {
@@ -237,8 +252,9 @@ export function ConfirmClient({
     }
   };
 
-  const { lock, logInWithPasskey } = usePasskeyLogin({
+  const logInWithPasskey = usePasskeyLogin({
     authClient,
+    lock,
     resolveTarget: async () => {
       const status = await checkConfirmIdentity(bff);
       if (status === "ok") {
@@ -296,7 +312,7 @@ export function ConfirmClient({
       hasPasskey={passkeys.length > 0}
       lastUsedLoginMethod={lastUsedLoginMethod}
       loading={!showMethods}
-      lock={lock}
+      lock={lock.picture}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
       onPasskeyClick={() => detachPromise(logInWithPasskey())}
