@@ -16,10 +16,7 @@ export const styles = `
 .carddav-phone b { flex: 1; block-size: 5px; background: var(--wf-border); border-radius: 9px; }
 .carddav-phone [data-person="second"] :is(i, b) { background: var(--wf-primary); }
 
-.carddav-visual:is([data-step="fromPhone"], [data-step="toPhone"]) .carddav-line i { opacity: 1; }
-.carddav-visual[data-step="fromPhone"] .carddav-line i { translate: -22px 0; }
-.carddav-visual[data-step="toPhone"] .carddav-line i { translate: 22px 0; }
-.carddav-visual[data-step="live"] .carddav-line i { animation: carddav-dot 6s ease-in-out infinite; }
+.carddav-visual[data-live] .carddav-line i { animation: carddav-dot 6s ease-in-out infinite; }
 @keyframes carddav-dot {
   0%, 8% { opacity: 0; translate: 39px 0; }
   12% { opacity: 1; translate: 34px 0; }
@@ -30,7 +27,7 @@ export const styles = `
   82%, 100% { opacity: 0; translate: 39px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .carddav-visual[data-step="live"] .carddav-line i { animation: none; }
+  .carddav-visual[data-live] .carddav-line i { animation: none; }
 }
 
 .carddav-text { display: grid; gap: 8px; text-align: center; }
@@ -38,4 +35,37 @@ export const styles = `
 .carddav-text p { font-size: 15px; line-height: 1.5; text-wrap: balance; }
 .carddav-text .carddav-warning { margin-block-start: 8px; font-size: 13px; }
 .wf-phone .wf-modal { gap: 24px; }
+
+.carddav-face { display: grid; flex: none; place-items: center; inline-size: 44px; block-size: 44px; font-size: 15px; font-weight: 600; color: var(--wf-accent); background: color-mix(in srgb, var(--wf-primary) 14%, var(--wf-body)); border-radius: 50%; }
+:is(.carddav-card, .carddav-call) small { min-block-size: 0; }
+.carddav-twins { display: grid; grid-template-columns: repeat(2, minmax(0, 168px)); gap: 12px; justify-content: center; padding-block-start: 4px; }
+.carddav-card { display: grid; justify-items: center; padding: 12px 8px 16px; border: 1px solid var(--wf-border); border-radius: 16px; }
+.carddav-card small { display: flex; gap: 6px; align-items: center; margin-block-end: 14px; font-size: 12px; color: var(--wf-dimmed); }
+.carddav-mark { inline-size: 16px; block-size: 16px; background: var(--wf-bondery) center / contain no-repeat; }
+img.carddav-mark { background: none; }
+.carddav-card strong { margin-block-start: 10px; font-size: 14px; font-weight: 600; }
+.carddav-number { display: grid; font-size: 13px; font-variant-numeric: tabular-nums; }
+.carddav-number > * { grid-area: 1 / 1; font-style: normal; }
+.carddav-number i { color: var(--wf-dimmed); opacity: 0; }
+.carddav-number em { font-weight: 500; color: var(--wf-accent); }
+.carddav-twins[data-live] .carddav-number i { animation: carddav-old 6s ease-in-out infinite; }
+.carddav-twins[data-live] .carddav-number em { animation: carddav-new 6s ease-in-out infinite; }
+.carddav-twins[data-live] [data-side="bondery"] .carddav-number > * { animation-delay: 0.7s; animation-fill-mode: backwards; }
+@keyframes carddav-old { 0%, 18% { opacity: 1; } 24%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes carddav-new { 0%, 18% { opacity: 0; } 24%, 94% { opacity: 1; } 100% { opacity: 0; } }
+
+.carddav-stage { display: grid; justify-items: center; block-size: 208px; padding-block-start: 28px; margin-inline: -20px; overflow: hidden; background: var(--wf-muted); border-block: 1px solid var(--wf-border); }
+.wf-modal .carddav-stage { margin-inline: -16px; }
+.carddav-call { display: grid; justify-items: center; align-content: start; inline-size: 208px; block-size: 179px; padding: 22px 20px 0; background: var(--wf-body); border: 1.5px solid var(--wf-text); border-block-end: 0; border-radius: 30px 30px 0 0; }
+.carddav-call strong { margin-block-start: 8px; font-size: 16px; font-weight: 600; }
+.carddav-call small { font-size: 12px; color: var(--wf-dimmed); }
+.carddav-answer { display: flex; gap: 44px; margin-block-start: 16px; }
+.carddav-answer i { display: grid; place-items: center; inline-size: 38px; block-size: 38px; color: white; border-radius: 50%; }
+.carddav-answer [data-call="decline"] { background: rgb(224 49 49); rotate: 135deg; }
+.carddav-answer [data-call="accept"] { background: rgb(47 158 68); }
+.carddav-stage[data-live] .carddav-call { animation: carddav-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes carddav-rise { from { translate: 0 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.carddav-twins, .carddav-stage)[data-live] * { animation: none !important; }
+}
 `;

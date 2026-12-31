@@ -1,31 +1,55 @@
 /** The first page of "Add device" in Settings: what CardDAV sync does, before the setup starts. */
-import { syncVisual } from "./carddav-setup/visual.mjs";
+import { drawVisual } from "./carddav-setup/visual.mjs";
 
 const title = "CardDAV setup: the first page";
 const status = "proposed";
 
 const MODAL_TITLE = "Connect a device";
-const TEXT = `<div class="carddav-text"><h4>Your contacts, on your phone too</h4><p>Change a number in one place, and the other follows. Your notes stay in Bondery.</p><p class="carddav-warning">If you delete a Bondery contact on your phone, it is deleted in Bondery too.</p></div>`;
-const FRAMES = [
-  ["rest", "At rest", "Also the still picture for reduced motion."],
-  ["fromPhone", "Phone to Bondery", "A change on the phone travels left."],
-  ["toPhone", "Bondery to phone", "A change in Bondery travels right."],
-];
+const WARNING = "If you delete a Bondery contact on your phone, it is deleted in Bondery too.";
+const VARIANTS = {
+  A: {
+    heading: "Your contacts, on your phone too",
+    motion: "The dot travels both ways.",
+    name: "A. The line",
+    note: "Shows how it works. Closest to the extension dialog.",
+    text: "Change a number in one place, and the other follows. Your notes stay in Bondery.",
+  },
+  B: {
+    heading: "One contact, two places",
+    motion: "The new number appears on the phone, then in Bondery.",
+    name: "B. The contact",
+    note: "Shows what syncs, with one real contact.",
+    text: "Change a number in one place, and the other follows. Your notes stay in Bondery.",
+  },
+  C: {
+    heading: "Know who is calling",
+    motion: "The phone rises once, when the dialog opens.",
+    name: "C. The call",
+    note: "Shows why you want it.",
+    text: "Your Bondery contacts join your phone’s address book. Changes sync both ways.",
+  },
+};
+const LETTERS = Object.keys(VARIANTS);
 
-function dialog(kit, { primary = { label: "Continue" }, step } = {}) {
-  const head = `<div class="wf-modal-title">${kit.icon("AddressBook", { size: 22 })}${MODAL_TITLE}${kit.icon("X", { size: 20 })}</div>`;
-  const footer = `<div class="carddav-footer">${kit.button({ label: "Cancel" })}${kit.button({ tone: "primary", ...primary })}</div>`;
-  return `<div class="carddav-page"><div class="carddav-dialog">${head}${syncVisual(step)}${TEXT}${footer}</div></div>`;
+function message(variant) {
+  const { heading, text } = VARIANTS[variant];
+  return `<div class="carddav-text"><h4>${heading}</h4><p>${text}</p><p class="carddav-warning">${WARNING}</p></div>`;
 }
 
-function phoneSheet(kit, options) {
+function dialog(kit, variant, { isLive, primary = { label: "Continue" } } = {}) {
+  const head = `<div class="wf-modal-title">${kit.icon("AddressBook", { size: 22 })}${MODAL_TITLE}${kit.icon("X", { size: 20 })}</div>`;
+  const footer = `<div class="carddav-footer">${kit.button({ label: "Cancel" })}${kit.button({ tone: "primary", ...primary })}</div>`;
+  return `<div class="carddav-page"><div class="carddav-dialog">${head}${drawVisual(kit, variant, isLive)}${message(variant)}${footer}</div></div>`;
+}
+
+function phoneSheet(kit, variant, options) {
   return kit.phone(
     options,
     kit.topBar({ hasBack: true, title: "Connections" }),
     kit.modal(
       { icon: "AddressBook", title: MODAL_TITLE },
-      syncVisual(),
-      TEXT,
+      drawVisual(kit, variant),
+      message(variant),
       kit.buttonStack(
         { isFooter: true },
         { label: "Continue", tone: "primary" },
@@ -36,34 +60,38 @@ function phoneSheet(kit, options) {
 }
 
 function render(kit) {
-  const frames = FRAMES.map(([step, name, note]) =>
-    kit.phone({ isFit: true, note, title: name, width: 330 }, syncVisual(step)),
+  const phones = LETTERS.map((letter) => {
+    const { name, note } = VARIANTS[letter];
+    return phoneSheet(kit, letter, { note, title: name });
+  });
+  const desktops = LETTERS.map((letter) => {
+    const { motion, name } = VARIANTS[letter];
+    return kit.desktop(
+      { note: motion, title: `${name}, desktop` },
+      dialog(kit, letter, { isLive: true }),
+    );
+  });
+  const darkPhones = LETTERS.map((letter) =>
+    phoneSheet(kit, letter, { theme: "dark", title: `${VARIANTS[letter].name}, dark` }),
+  );
+  const smallPhones = LETTERS.map((letter) =>
+    phoneSheet(kit, letter, { title: `${VARIANTS[letter].name}, 320px`, width: 320 }),
   );
   return [
     kit.section(
-      "1. The page",
-      "One picture, one sentence, one warning.",
-      kit.desktop(
-        { note: "The dot moves here as it would in the app.", title: "Desktop" },
-        dialog(kit, { step: "live" }),
-      ),
-      kit.row(
-        phoneSheet(kit, { note: "Everything fits without a scroll.", title: "Phone" }),
-        phoneSheet(kit, { note: "The same colors by role.", theme: "dark", title: "Phone, dark" }),
-        phoneSheet(kit, { note: "320px, the smallest phone.", title: "Small phone", width: 320 }),
-      ),
+      "1. Three ideas",
+      "The steps, buttons and warning are the same.",
+      kit.row(...phones),
     ),
+    kit.section("2. Desktop", "The pictures move here as they would in the app.", ...desktops),
+    kit.section("3. Dark", "", kit.row(...darkPhones)),
+    kit.section("4. The smallest phone", "", kit.row(...smallPhones)),
     kit.section(
-      "2. The picture",
-      "The nodes and the line come from the extension dialog. Purple marks the contact that changed.",
-      kit.row(...frames),
-    ),
-    kit.section(
-      "3. While it checks who you are",
-      "",
+      "5. While it checks who you are",
+      "The same for each idea.",
       kit.desktop(
         { note: "Continue shows that it is working.", theme: "dark", title: "Loading, dark" },
-        dialog(kit, { primary: { icon: "Check", isLoading: true, label: "Continue" } }),
+        dialog(kit, "B", { primary: { icon: "Check", isLoading: true, label: "Continue" } }),
       ),
     ),
   ];
