@@ -46,9 +46,8 @@ const PROVIDER_ICONS = {
   linkedin: IconBrandLinkedinFilled,
 };
 
-/** GitHub is black in both themes. On a dark sheet a border shows where the button ends. */
+/** GitHub is black in both themes. */
 const GITHUB_STYLE = {
-  "--button-bd": "1px solid light-dark(transparent, var(--mantine-color-dark-3))",
   "--button-hover": "light-dark(var(--mantine-color-dark-6), var(--mantine-color-dark-9))",
 };
 

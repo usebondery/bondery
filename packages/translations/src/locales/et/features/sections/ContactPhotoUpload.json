@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Kohanda fotot",
+  "ChangePhoto": "Vaheta fotot",
   "ChangePhotoOf": "Vaheta fotot: {name}",
   "CouldNotLoad": "Fotot ei õnnestunud laadida",
   "CouldNotOpen": "Faili ei õnnestunud avada",
@@ -17,5 +18,6 @@
   "SheetTitle": "Foto",
   "UploadNewPhoto": "Laadi üles uus foto",
   "UploadPhotoOf": "Laadi foto üles: {name}",
+  "UsePhoto": "Kasuta fotot",
   "Zoom": "Suum"
 }

@@ -482,9 +482,11 @@ describe("real-database OAuth 2.1 + PKCE protocol", () => {
       const body = response.json() as {
         authorization_servers?: string[];
         resource?: string;
+        resource_name?: string;
         scopes_supported?: string[];
       };
       assert.equal(body.resource, MCP_RESOURCE, `${path} must advertise the MCP resource`);
+      assert.equal(body.resource_name, "Bondery MCP", path);
       assert.deepEqual(body.scopes_supported, ["mcp:read", "mcp:write"], path);
       assert.ok(
         Array.isArray(body.authorization_servers) && body.authorization_servers.length === 1,

@@ -18,6 +18,7 @@ export type {
   ColumnVisibilityLabels,
   DataColumnConfig,
   DataTableLabels,
+  PhoneListOptions,
   RowAction,
   SortMenuLabels,
   SortOption,

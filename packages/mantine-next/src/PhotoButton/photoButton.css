@@ -9,6 +9,44 @@
   filter: var(--active-filter);
 }
 
+.photoButton:disabled {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity);
+}
+
+/* The percentage follows the photo, so a small avatar gets a small badge. The badge reaches past the
+   round button, so it takes clicks itself. They bubble to the button. */
+.photoButtonBadge {
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline-end: -2px;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(1.5rem, 30%, 2.25rem);
+  aspect-ratio: 1;
+  color: var(--mantine-color-text);
+  background-color: var(--mantine-color-body);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 50%;
+  box-shadow: var(--mantine-shadow-xs);
+  transition: var(--control-transition);
+}
+
+/* A mouse shows the badge on hover. The keyboard focus and an open menu keep it visible. */
+@media (hover: hover) {
+  .photoButton:not(:hover, :focus-visible, [aria-expanded="true"]) .photoButtonBadge {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* The drop circle takes the place of the badge. */
+.photoButton[data-drag-over] .photoButtonBadge {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
 .photoButtonOverlay {
   position: absolute;
   inset: 0;
@@ -19,6 +57,12 @@
   pointer-events: none;
   background-color: color-mix(in srgb, var(--mantine-primary-color-filled) 72%, transparent);
   border-radius: 50%;
+  opacity: 0;
+  transition: var(--control-transition);
+}
+
+.photoButton[data-drag-over] .photoButtonOverlay {
+  opacity: 1;
 }
 
 /* An SVG, because a dashed CSS border has square ends. */
@@ -30,4 +74,10 @@
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-dasharray: 1.2 2.8;
+  transform: scale(0.9);
+  transition: var(--control-transition);
+}
+
+.photoButton[data-drag-over] .photoButtonRing {
+  transform: none;
 }

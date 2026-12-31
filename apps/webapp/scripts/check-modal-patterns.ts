@@ -33,6 +33,8 @@ const ALLOWED_UPDATE_MODAL_FILES = new Set([
   "lib/modals/useModalBlocking.ts",
   "app/(app)/app/(shell)/people/components/modals/openAddPeopleToGroupSelectionModal.tsx",
   "app/(app)/app/(shell)/settings/components/modals/openApiKeyModal.tsx",
+  // The dialog grows for the platform tabs.
+  "app/(app)/app/(shell)/settings/components/modals/CardDavModal.tsx",
   "app/(app)/app/(shell)/settings/components/modals/LinkedInImportModal.tsx",
   "app/(app)/app/(shell)/settings/components/modals/InstagramImportModal.tsx",
   "app/(app)/app/(shell)/settings/components/modals/ThunderbirdImportModal.tsx",

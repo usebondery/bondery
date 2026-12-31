@@ -6,7 +6,7 @@ import { MantineShell } from "@/components/mantine-shell";
 /**
  * Site chrome for every public page: providers, header, and footer.
  * The layout owns the single `main` element. Pages own their width and columns
- * through `SiteShell`.
+ * through `PageContainer`.
  */
 export default function MarketingLayout({
   children,

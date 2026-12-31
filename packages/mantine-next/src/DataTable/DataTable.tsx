@@ -23,10 +23,13 @@ import { IconChecks } from "@tabler/icons-react";
 import { type ReactElement, useRef, useState } from "react";
 import { ColumnVisibilityMenu } from "#DataTable/ColumnVisibilityMenu.js";
 import { DataTableRow } from "#DataTable/DataTableRow.js";
-import { SearchInput } from "#DataTable/SearchInput.js";
+import { PhoneList } from "#DataTable/PhoneList.js";
+import { PhoneListSummary } from "#DataTable/PhoneListSummary.js";
+import { SearchInput, type SearchInputHandle } from "#DataTable/SearchInput.js";
 import { SortMenu } from "#DataTable/SortMenu.js";
 import type { DataTableProps } from "#DataTable/types.js";
 import { PhoneActionBar } from "#PhoneActionBar/PhoneActionBar.js";
+import { useIsPhone } from "#utils/useIsPhone.js";
 
 /**
  * Generic data table component with search, sort, column visibility,
@@ -64,6 +67,8 @@ export function DataTable<TRow, TSortKey extends string = string>({
   bulkActions,
   totalCount,
   onSelectAllTotal,
+  onClearSelection,
+  phoneList,
   allTotalSelected,
   excludedIds,
   showHeader = true,
@@ -76,6 +81,13 @@ export function DataTable<TRow, TSortKey extends string = string>({
 }: DataTableProps<TRow, TSortKey>): ReactElement {
   const [openedMenuRowId, setOpenedMenuRowId] = useState<string | null>(null);
   const lastSelectedIndexRef = useRef<number | null>(null);
+  const searchInputRef = useRef<SearchInputHandle | null>(null);
+  const [isPhoneSelecting, setIsPhoneSelecting] = useState(false);
+  // Null until the page has hydrated. Both layouts are in the HTML until then and CSS shows the
+  // right one, so the first paint is correct. After that only the visible layout stays mounted.
+  const isPhone = useIsPhone();
+  const showsTable = !phoneList || isPhone !== true;
+  const phoneRows = isPhone === false ? undefined : phoneList;
 
   // Keep mutable refs so row handlers always read the latest selection state.
   // This prevents memoised DataTableRow components from holding stale closures after each
@@ -214,6 +226,9 @@ export function DataTable<TRow, TSortKey extends string = string>({
     }
     return null;
   };
+  // `data` holds only the pages loaded so far. A caller that has every row passes no total.
+  const itemCount = totalCount ?? data.length;
+  const formatTotal = () => labels.formatTotalCount?.(itemCount) ?? `${itemCount} total items`;
   const resolveValue = () => {
     if (effectiveSelectedCount > 0) {
       if (effectiveSelectedCount === 1 && labels.selectedSingularCountTemplate) {
@@ -224,14 +239,16 @@ export function DataTable<TRow, TSortKey extends string = string>({
         `${effectiveSelectedCount} selected`
       );
     }
-    return (
-      labels.totalCountTemplate?.replace("{count}", String(data.length)) ??
-      `${data.length} total items`
-    );
+    return formatTotal();
   };
   const hasBulkActions = Boolean(bulkActions && bulkActions.length > 0);
   const bulkActionsContent = showSelection ? (
-    <Group align="center" className="min-h-9" justify="space-between">
+    <Group
+      align="center"
+      className="min-h-9"
+      justify="space-between"
+      visibleFrom={phoneList ? "sm" : undefined}
+    >
       <Stack gap={2}>
         <Text c="dimmed" size="sm">
           {resolveValue()}
@@ -264,6 +281,76 @@ export function DataTable<TRow, TSortKey extends string = string>({
     </Group>
   ) : null;
 
+  // --- Phone list ---
+  const isRowSelected = (rowId: string) =>
+    allTotalSelected ? !(excludedIds?.has(rowId) ?? false) : (selectedIds?.has(rowId) ?? false);
+  const isEveryItemSelected = allTotalSelected
+    ? (excludedIds?.size ?? 0) === 0
+    : allSelected && data.length >= itemCount;
+
+  const resolvePhoneSelectionCommand = () => {
+    if (itemCount === 0) {
+      return null;
+    }
+    if (isEveryItemSelected) {
+      return {
+        label:
+          labels.clearAllTotalTemplate?.replace("{count}", String(itemCount)) ??
+          `Clear selection (${itemCount})`,
+        onClick: () => onClearSelection?.(),
+      };
+    }
+    const needsTotal = Boolean(allTotalSelected) || itemCount > data.length;
+    return {
+      label:
+        labels.selectAllTotalTemplate?.replace("{count}", String(itemCount)) ??
+        `Select all ${itemCount}`,
+      onClick: needsTotal && onSelectAllTotal ? onSelectAllTotal : handleSelectAll,
+    };
+  };
+
+  const phoneSummaryContent =
+    phoneRows && showSelection ? (
+      <Box hiddenFrom="sm">
+        <PhoneListSummary
+          countLabel={formatTotal()}
+          isSelecting={isPhoneSelecting}
+          labels={phoneRows.labels}
+          onDone={() => {
+            setIsPhoneSelecting(false);
+            onClearSelection?.();
+          }}
+          onStartSelecting={() => setIsPhoneSelecting(true)}
+          selectionCommand={resolvePhoneSelectionCommand()}
+          showSelect={data.length > 0}
+        />
+      </Box>
+    ) : null;
+
+  const resolvePhoneRows = (options: NonNullable<typeof phoneList>) => {
+    if (data.length === 0) {
+      return (
+        options.renderEmptyState?.({ clearSearch: () => searchInputRef.current?.clear() }) ?? (
+          <Text c="dimmed" ta="center">
+            {labels.emptyStateMessage}
+          </Text>
+        )
+      );
+    }
+    return (
+      <PhoneList
+        data={data}
+        getRowId={getRowId}
+        isRowSelectable={(rowId) => showSelection && !nonSelectableIds?.has(rowId)}
+        isRowSelected={isRowSelected}
+        isSelecting={isPhoneSelecting}
+        onStartSelecting={() => setIsPhoneSelecting(true)}
+        onToggleRow={handleSelectOne}
+        options={options}
+      />
+    );
+  };
+
   // --- Header controls ---
   const hasHeaderControls =
     onSearchChange !== undefined ||
@@ -272,22 +359,25 @@ export function DataTable<TRow, TSortKey extends string = string>({
     (sortOptions && currentSort && onSortChange);
 
   const headerControlsContent = hasHeaderControls ? (
-    <Group className="phoneToolbar">
+    <Group className={phoneList ? "phoneToolbar phoneListToolbar" : "phoneToolbar"}>
       {onSearchChange !== undefined ? (
         <SearchInput
           initialValue={searchValue ?? ""}
           loading={searchLoading}
           onChange={onSearchChange}
           placeholder={labels.searchPlaceholder}
+          ref={searchInputRef}
         />
       ) : null}
       {toolbarExtra}
-      {onColumnsChange !== undefined ? (
-        <ColumnVisibilityMenu
-          columns={columns}
-          labels={labels.columnVisibility}
-          onColumnsChange={onColumnsChange}
-        />
+      {onColumnsChange !== undefined && showsTable ? (
+        <Box visibleFrom={phoneList ? "sm" : undefined}>
+          <ColumnVisibilityMenu
+            columns={columns}
+            labels={labels.columnVisibility}
+            onColumnsChange={onColumnsChange}
+          />
+        </Box>
       ) : null}
       {sortOptions && currentSort !== undefined && onSortChange ? (
         <SortMenu
@@ -339,85 +429,89 @@ export function DataTable<TRow, TSortKey extends string = string>({
           {headerControlsContent}
           {headerContent}
           {bulkActionsContent}
+          {phoneSummaryContent}
         </Stack>
       ) : (
-        bulkActionsContent
+        <>
+          {bulkActionsContent}
+          {phoneSummaryContent}
+        </>
       )}
 
-      <Box style={{ overflowX: "auto" }}>
-        <Table className={className} highlightOnHover striped>
-          <TableThead>
-            <TableTr>
-              {resolveValue3()}
+      {phoneRows ? <Box hiddenFrom="sm">{resolvePhoneRows(phoneRows)}</Box> : null}
 
-              {visibleColumns.map((col) => (
-                <TableTh className={col.minWidthClass} key={col.key}>
-                  {!col.hideHeader &&
-                    (col.icon ? (
-                      <Group gap="xxs" style={{ width: "fit-content" }} wrap="nowrap">
-                        {col.icon}
+      {showsTable ? (
+        <Box style={{ overflowX: "auto" }} visibleFrom={phoneList ? "sm" : undefined}>
+          <Table className={className} highlightOnHover striped>
+            <TableThead>
+              <TableTr>
+                {resolveValue3()}
+
+                {visibleColumns.map((col) => (
+                  <TableTh className={col.minWidthClass} key={col.key}>
+                    {!col.hideHeader &&
+                      (col.icon ? (
+                        <Group gap="xxs" style={{ width: "fit-content" }} wrap="nowrap">
+                          {col.icon}
+                          <Text fw={500} size="sm">
+                            {col.label}
+                          </Text>
+                        </Group>
+                      ) : (
                         <Text fw={500} size="sm">
                           {col.label}
                         </Text>
-                      </Group>
-                    ) : (
-                      <Text fw={500} size="sm">
-                        {col.label}
-                      </Text>
-                    ))}
-                </TableTh>
-              ))}
+                      ))}
+                  </TableTh>
+                ))}
 
-              {showRowActions ? (
-                <TableTh style={{ width: 48 }}>
-                  <VisuallyHidden>{labels.actionsAriaLabel ?? "Actions"}</VisuallyHidden>
-                </TableTh>
-              ) : null}
-            </TableTr>
-          </TableThead>
-
-          <TableTbody>
-            {data.length === 0 ? (
-              <TableTr>
-                <TableTd colSpan={totalColSpan}>
-                  <Text c="dimmed" ta="center">
-                    {labels.emptyStateMessage}
-                  </Text>
-                </TableTd>
+                {showRowActions ? (
+                  <TableTh style={{ width: 48 }}>
+                    <VisuallyHidden>{labels.actionsAriaLabel ?? "Actions"}</VisuallyHidden>
+                  </TableTh>
+                ) : null}
               </TableTr>
-            ) : (
-              data.map((row, rowIndex) => {
-                const rowId = getRowId(row);
-                return (
-                  <DataTableRow
-                    actionsLabel={labels.actionsAriaLabel ?? "Actions"}
-                    isMenuOpen={openedMenuRowId === rowId}
-                    isNonSelectable={nonSelectableIds?.has(rowId) ?? false}
-                    isSelected={
-                      allTotalSelected
-                        ? !(excludedIds?.has(rowId) ?? false)
-                        : (selectedIds?.has(rowId) ?? false)
-                    }
-                    key={rowId}
-                    nonSelectableTooltip={nonSelectableTooltip}
-                    onMenuClose={handleMenuClose}
-                    onMenuOpen={handleMenuOpen}
-                    onSelectOne={handleSelectOne}
-                    row={row}
-                    rowActions={rowActions}
-                    rowId={rowId}
-                    rowIndex={rowIndex}
-                    rowSelectionAriaLabel={getRowSelectionAriaLabel?.(row) ?? "Select row"}
-                    showRowActions={Boolean(showRowActions)}
-                    showSelection={showSelection}
-                    visibleColumns={visibleColumns}
-                  />
-                );
-              })
-            )}
-          </TableTbody>
-        </Table>
-      </Box>
+            </TableThead>
+
+            <TableTbody>
+              {data.length === 0 ? (
+                <TableTr>
+                  <TableTd colSpan={totalColSpan}>
+                    <Text c="dimmed" ta="center">
+                      {labels.emptyStateMessage}
+                    </Text>
+                  </TableTd>
+                </TableTr>
+              ) : (
+                data.map((row, rowIndex) => {
+                  const rowId = getRowId(row);
+                  return (
+                    <DataTableRow
+                      actionsLabel={labels.actionsAriaLabel ?? "Actions"}
+                      isMenuOpen={openedMenuRowId === rowId}
+                      isNonSelectable={nonSelectableIds?.has(rowId) ?? false}
+                      isSelected={isRowSelected(rowId)}
+                      key={rowId}
+                      nonSelectableTooltip={nonSelectableTooltip}
+                      onMenuClose={handleMenuClose}
+                      onMenuOpen={handleMenuOpen}
+                      onSelectOne={handleSelectOne}
+                      row={row}
+                      rowActions={rowActions}
+                      rowId={rowId}
+                      rowIndex={rowIndex}
+                      rowSelectionAriaLabel={getRowSelectionAriaLabel?.(row) ?? "Select row"}
+                      showRowActions={Boolean(showRowActions)}
+                      showSelection={showSelection}
+                      visibleColumns={visibleColumns}
+                    />
+                  );
+                })
+              )}
+            </TableTbody>
+          </Table>
+        </Box>
+      ) : null}
 
       {showSelection && selectedIds && bulkActions && hasBulkActions ? (
         <PhoneActionBar

@@ -1,31 +1,20 @@
 "use client";
 
 import { ModalFooter, ModalScrollLayout } from "@bondery/mantine-next";
-import { Group, List, ListItem, Stack, Text } from "@mantine/core";
+import { Stack, Text, Title } from "@mantine/core";
+import { IconArrowRight } from "@tabler/icons-react";
 import { useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
+import { CardDavStory } from "./CardDavStory";
 
 interface CardDavAboutStepProps {
-  onAddDevice: () => void;
+  /** True while Bondery checks that the login is recent. */
+  isChecking: boolean;
   onClose: () => void;
+  onContinue: () => void;
 }
 
-function ItemList({ items, title }: { items: string[]; title: string }) {
-  return (
-    <Stack gap={4} style={{ flex: "1 1 12rem" }}>
-      <Text fw={600} size="sm">
-        {title}
-      </Text>
-      <List c="dimmed" size="sm" spacing={2}>
-        {items.map((item) => (
-          <ListItem key={item}>{item}</ListItem>
-        ))}
-      </List>
-    </Stack>
-  );
-}
-
-/** First step of the CardDAV setup: what syncs and what does not. */
-export function CardDavAboutStep({ onAddDevice, onClose }: CardDavAboutStepProps) {
+/** First step of the CardDAV setup: what the sync does, and that a delete syncs too. */
+export function CardDavAboutStep({ isChecking, onClose, onContinue }: CardDavAboutStepProps) {
   const t = useSettingsPageTranslations("CardDav");
   const tApiKeys = useSettingsPageTranslations("ApiKeys");
 
@@ -33,27 +22,30 @@ export function CardDavAboutStep({ onAddDevice, onClose }: CardDavAboutStepProps
     <ModalScrollLayout
       footer={
         <ModalFooter
-          actionLabel={t("AddDeviceButton")}
+          actionLabel={t("ContinueButton")}
+          actionLoading={isChecking}
+          actionRightSection={<IconArrowRight size={16} />}
           cancelLabel={tApiKeys("Cancel")}
           mt={0}
-          onAction={onAddDevice}
+          onAction={onContinue}
           onCancel={onClose}
         />
       }
+      gap="lg"
     >
-      <Stack gap="md">
-        <Text size="sm">{t("AboutDescription")}</Text>
-
-        <Group align="flex-start" gap="lg">
-          <ItemList
-            items={[t("SyncsItem1"), t("SyncsItem2"), t("SyncsItem3")]}
-            title={t("SyncsTitle")}
-          />
-          <ItemList
-            items={[t("StaysItem1"), t("StaysItem2"), t("StaysItem3")]}
-            title={t("StaysTitle")}
-          />
-        </Group>
+      <Stack gap="lg">
+        <CardDavStory />
+        <Stack gap="xs" ta="center">
+          <Title fw={600} order={3} size="h4" textWrap="balance">
+            {t("AboutTitle")}
+          </Title>
+          <Text c="dimmed" size="sm" textWrap="balance">
+            {t("AboutDescription")}
+          </Text>
+          <Text c="dimmed" mt="xs" size="xs" textWrap="balance">
+            {t("AboutDeletes")}
+          </Text>
+        </Stack>
       </Stack>
     </ModalScrollLayout>
   );

@@ -62,6 +62,7 @@ export {
   DataTable,
   type DataTableLabels,
   type DataTableProps,
+  type PhoneListOptions,
   type RowAction,
   SortableColumnItem,
   type SortableColumnItemColumn,
@@ -112,7 +113,9 @@ export {
   loadImage,
 } from "#ImageCropper/index.js";
 export {
+  buttonSectionWidth,
   type InputButton,
+  InputButtons,
   InputWithButtons,
   type InputWithButtonsProps,
   inputButtonSize,
@@ -228,6 +231,8 @@ export {
 } from "#peoplePicker/peoplePickerPagedList.js";
 export { usePeoplePickerPagedList } from "#peoplePicker/usePeoplePickerPagedList.js";
 export {
+  AdaptiveActionMenu,
+  type AdaptiveActionMenuProps,
   type ListRowAction,
   RowActionsMenu,
   type RowActionsMenuProps,

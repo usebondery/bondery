@@ -1,4 +1,4 @@
-import { Container } from "@mantine/core";
+import { PageContainer } from "@/components/page-container";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { FeatureBento } from "./features/FeatureBento";
 import { PrivacyBand } from "./features/PrivacyBand";
@@ -20,13 +20,13 @@ export async function Features() {
         backgroundColor: "light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8))",
       }}
     >
-      <Container py={{ base: 64, md: 112 }} size="xl">
+      <PageContainer py={{ base: 64, md: 112 }}>
         <div className="flex flex-col gap-12 md:gap-16">
           <SectionHeader title={t("Title")} titleId="features-title" />
           <FeatureBento />
           <PrivacyBand />
         </div>
-      </Container>
+      </PageContainer>
     </section>
   );
 }

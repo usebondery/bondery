@@ -44,7 +44,6 @@
   "SortNameDesc": "Имя Я→А",
   "SortSurnameAsc": "Фамилия А→Я",
   "SortSurnameDesc": "Фамилия Я→А",
-  "TotalCountTemplate": "Всего {count} человек",
   "VisibleColumnsButton": "Видимые столбцы",
   "VisibleColumnsSection": "Видимые"
 }

@@ -11,9 +11,12 @@ function createPhotoParts(kit) {
   const person = createParts(kit);
 
   /** `state`: `photo`, `new` (after a new crop) or `initials`. */
-  const face = ({ size, state = "photo" }) => {
+  const face = ({ hasBadge, size, state = "photo" }) => {
+    const badge = hasBadge
+      ? `<span class="photo-badge">${kit.icon("Camera", { size: 18 })}</span>`
+      : "";
     const text = state === "initials" ? ADA.initials : "";
-    return `<span class="photo-face" data-state="${state}" style="--face:${size}px"><i>${text}</i></span>`;
+    return `<span class="photo-face" data-state="${state}" style="--face:${size}px"><i>${text}</i>${badge}</span>`;
   };
 
   const page = (state) => [
@@ -22,7 +25,7 @@ function createPhotoParts(kit) {
       {},
       box(
         "identity",
-        face({ size: 96, state }),
+        face({ hasBadge: true, size: 96, state }),
         `<h4>${ADA.name}</h4><p>${ADA.headline}</p><p>${ADA.location}</p>`,
         person.channels([...CHANNELS, EDIT_TILE]),
       ),
@@ -38,7 +41,7 @@ function createPhotoParts(kit) {
       {},
       box(
         "identity",
-        face({ size: 96 }),
+        face({ hasBadge: true, size: 96 }),
         `<h4>${ADA.name}</h4><p>${ADA.headline}</p><p>${ADA.location}</p>`,
         person.channels([...CHANNELS, EDIT_TILE]),
       ),

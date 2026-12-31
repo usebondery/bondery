@@ -1,11 +1,17 @@
 "use client";
 
-import { PersonAvatarGroup } from "@bondery/mantine-next";
+import { formatContactName } from "@bondery/helpers/contact";
+import { PersonAvatarGroup, RowActionsMenu } from "@bondery/mantine-next";
 import type { TagWithCount } from "@bondery/schemas";
-import { ColorSwatch, Skeleton, Text, UnstyledButton } from "@mantine/core";
-import { IconChevronRight } from "@tabler/icons-react";
+import { ColorSwatch, Skeleton, Text, VisuallyHidden } from "@mantine/core";
+import { IconEdit, IconTrash } from "@tabler/icons-react";
 import { cn } from "cn";
-import { useGroupsPageTranslations, useTagsSettingsTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useCommonTranslations,
+  useGroupsPageTranslations,
+  useSettingsPageTranslations,
+  useTagsSettingsTranslations,
+} from "@/lib/i18n/generated/hooks";
 import { nonEmpty } from "@/lib/shared/nonEmpty";
 import groupClasses from "../layout/SettingsGroup.module.css";
 import classes from "./TagRow.module.css";
@@ -13,21 +19,34 @@ import classes from "./TagRow.module.css";
 const DOT_SIZE = 14;
 const rowClassName = cn(groupClasses["row"], classes["tag"]);
 
-/** One tag in a `SettingsGroup`: color, name, number of people and up to three faces. */
-export function TagRow({ onClick, tag }: { onClick: () => void; tag: TagWithCount }) {
+/** One tag in a `SettingsGroup`: color, name, number of people, up to three faces and a menu. */
+export function TagRow({
+  onDelete,
+  onEdit,
+  tag,
+}: {
+  onDelete: () => void;
+  onEdit: () => void;
+  tag: TagWithCount;
+}) {
   const t = useTagsSettingsTranslations();
+  const tCommon = useCommonTranslations();
+  const tConnections = useSettingsPageTranslations("Connections");
   const tGroups = useGroupsPageTranslations();
   const people = tag.previewContacts ?? [];
+  const dot = (
+    <ColorSwatch
+      className={classes["dot"] ?? ""}
+      color={nonEmpty(tag.color) ?? "var(--mantine-color-gray-5)"}
+      component="span"
+      size={DOT_SIZE}
+      withShadow={false}
+    />
+  );
 
   return (
-    <UnstyledButton aria-haspopup="dialog" className={rowClassName} onClick={onClick}>
-      <ColorSwatch
-        className={classes["dot"] ?? ""}
-        color={nonEmpty(tag.color) ?? "var(--mantine-color-gray-5)"}
-        component="span"
-        size={DOT_SIZE}
-        withShadow={false}
-      />
+    <div className={rowClassName}>
+      {dot}
       <Text className={classes["name"] ?? ""} fw={500} title={tag.label} truncate>
         {tag.label}
       </Text>
@@ -36,12 +55,42 @@ export function TagRow({ onClick, tag }: { onClick: () => void; tag: TagWithCoun
           ? tGroups("ContactCount", { count: tag.contactCount })
           : t("NoPeopleYet")}
       </Text>
-      {/* The names of three people would only make the name of the button longer. */}
-      <div aria-hidden className={classes["faces"]}>
-        {people.length > 0 ? <PersonAvatarGroup people={people} size="sm" /> : null}
+      <div className={classes["faces"]}>
+        {people.length > 0 ? (
+          <>
+            {/* The avatars have no text alternative, so a screen reader gets the names. */}
+            <VisuallyHidden>{people.map(formatContactName).join(", ")}</VisuallyHidden>
+            <div aria-hidden>
+              <PersonAvatarGroup people={people} size="sm" />
+            </div>
+          </>
+        ) : null}
       </div>
-      <IconChevronRight aria-hidden className={classes["chevron"]} size={18} />
-    </UnstyledButton>
+      <div className={classes["menu"]}>
+        <RowActionsMenu
+          actionGroups={[
+            [
+              {
+                icon: <IconEdit size={16} />,
+                key: "edit",
+                label: tGroups("Edit"),
+                onClick: onEdit,
+              },
+              {
+                color: "red",
+                icon: <IconTrash size={16} />,
+                key: "delete",
+                label: tCommon("actions.delete"),
+                onClick: onDelete,
+              },
+            ],
+          ]}
+          label={tConnections("ActionsLabel", { name: tag.label })}
+          sheetIcon={dot}
+          title={tag.label}
+        />
+      </div>
+    </div>
   );
 }
 

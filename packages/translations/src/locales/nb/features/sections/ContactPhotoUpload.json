@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Juster bilde",
+  "ChangePhoto": "Bytt bilde",
   "ChangePhotoOf": "Bytt bilde: {name}",
   "CouldNotLoad": "Kunne ikke laste inn bildet",
   "CouldNotOpen": "Kunne ikke åpne filen",
@@ -17,5 +18,6 @@
   "SheetTitle": "Bilde",
   "UploadNewPhoto": "Last opp nytt bilde",
   "UploadPhotoOf": "Last opp bilde: {name}",
+  "UsePhoto": "Bruk bilde",
   "Zoom": "Zoom"
 }

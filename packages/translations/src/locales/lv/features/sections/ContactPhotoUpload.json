@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Pielāgot fotoattēlu",
+  "ChangePhoto": "Mainīt fotoattēlu",
   "ChangePhotoOf": "Mainīt fotoattēlu: {name}",
   "CouldNotLoad": "Neizdevās ielādēt fotoattēlu",
   "CouldNotOpen": "Neizdevās atvērt failu",
@@ -17,5 +18,6 @@
   "SheetTitle": "Fotoattēls",
   "UploadNewPhoto": "Augšupielādēt jaunu fotoattēlu",
   "UploadPhotoOf": "Augšupielādēt fotoattēlu: {name}",
+  "UsePhoto": "Izmantot fotoattēlu",
   "Zoom": "Tālummaiņa"
 }

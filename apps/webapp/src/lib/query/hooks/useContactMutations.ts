@@ -127,14 +127,14 @@ export function useUpdateContactMutation(
   });
 }
 
-export function useUploadContactPhotoMutation(
-  contactId: string,
-  options?: ContactPhotoMutationOptions,
-) {
+/** Takes the contact id with each call, because a new person has none until the create succeeds. */
+export function useUploadContactPhotoMutation(options?: ContactPhotoMutationOptions) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (file: File) => uploadContactPhoto(contactId, file),
-    onSuccess: ({ avatarUrl }) => applyContactPhoto(queryClient, contactId, avatarUrl, options),
+    mutationFn: ({ contactId, file }: { contactId: string; file: File }) =>
+      uploadContactPhoto(contactId, file),
+    onSuccess: ({ avatarUrl }, { contactId }) =>
+      applyContactPhoto(queryClient, contactId, avatarUrl, options),
   });
 }
 

@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Prilagodi sliku",
+  "ChangePhoto": "Promeni sliku",
   "ChangePhotoOf": "Promeni sliku: {name}",
   "CouldNotLoad": "Nije moguće učitati sliku",
   "CouldNotOpen": "Nije moguće otvoriti datoteku",
@@ -17,5 +18,6 @@
   "SheetTitle": "Slika",
   "UploadNewPhoto": "Otpremi novu sliku",
   "UploadPhotoOf": "Otpremi sliku: {name}",
+  "UsePhoto": "Koristi sliku",
   "Zoom": "Zum"
 }

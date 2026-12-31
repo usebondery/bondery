@@ -40,7 +40,6 @@
   "SortNameDesc": "Navn Å→A",
   "SortSurnameAsc": "Etternavn A→Å",
   "SortSurnameDesc": "Etternavn Å→A",
-  "TotalCountTemplate": "{count} personer totalt",
   "VisibleColumnsButton": "Synlige kolonner",
   "VisibleColumnsSection": "Synlig"
 }

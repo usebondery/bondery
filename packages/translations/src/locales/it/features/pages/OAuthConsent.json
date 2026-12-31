@@ -1,5 +1,5 @@
 {
-  "AccountText": "{app} vuole usare l'account Bondery <email>{email}</email>.",
+  "AccountText": "{app} vuole usare questo account Bondery.",
   "Approve": "Approva",
   "ChromeExtensionClientName": "Estensione Chrome Bondery",
   "ConnectedTitle": "L'app {app} è collegata",

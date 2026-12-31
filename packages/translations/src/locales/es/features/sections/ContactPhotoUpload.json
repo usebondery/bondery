@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Ajustar foto",
+  "ChangePhoto": "Cambiar foto",
   "ChangePhotoOf": "Cambiar foto: {name}",
   "CouldNotLoad": "No se ha podido cargar la foto",
   "CouldNotOpen": "No se ha podido abrir el archivo",
@@ -17,5 +18,6 @@
   "SheetTitle": "Foto",
   "UploadNewPhoto": "Subir foto nueva",
   "UploadPhotoOf": "Subir foto: {name}",
+  "UsePhoto": "Usar foto",
   "Zoom": "Zoom"
 }

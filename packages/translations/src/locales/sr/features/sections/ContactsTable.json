@@ -42,7 +42,6 @@
   "SortNameDesc": "Naziv A - Z",
   "SortSurnameAsc": "Prezime A→Z",
   "SortSurnameDesc": "Prezime Z→A",
-  "TotalCountTemplate": "{count}Ukupan broj osoba",
   "VisibleColumnsButton": "Vidljive kolone",
   "VisibleColumnsSection": "Moguće & pregledanje"
 }

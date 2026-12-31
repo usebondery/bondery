@@ -9,6 +9,16 @@ describe("classifyPasskeyCeremonyError", () => {
     assert.equal(classifyPasskeyCeremonyError({ code: "ERROR_CEREMONY_ABORTED" }), "cancel");
   });
 
+  it("treats a closed browser prompt as cancel, as the plugin reports it", () => {
+    assert.equal(
+      classifyPasskeyCeremonyError({
+        code: "ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",
+        message: "Auth cancelled",
+      }),
+      "cancel",
+    );
+  });
+
   it("treats a clear timeout as timeout, not cancel", () => {
     assert.equal(classifyPasskeyCeremonyError({ code: "TimeoutError" }), "timeout");
     assert.equal(

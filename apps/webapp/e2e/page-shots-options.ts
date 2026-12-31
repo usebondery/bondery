@@ -8,7 +8,7 @@ const SIZES: Record<string, { height: number; width: number }> = {
   tablet: { height: 1024, width: 820 },
 };
 const THEMES = ["light", "dark"] as const;
-const STEP_KINDS = ["click", "fill", "hover", "press", "wait"] as const;
+const STEP_KINDS = ["click", "fill", "hover", "press", "type", "wait"] as const;
 const CUSTOM_SIZE = /^(?<width>\d{3,4})x(?<height>\d{3,4})$/u;
 /** Git Bash turns `/app/people` into `C:/Program Files/Git/app/people`. */
 const GIT_BASH_PATH = /^[A-Za-z]:[\\/].*?[\\/]Git[\\/]/u;
@@ -23,7 +23,7 @@ type Theme = (typeof THEMES)[number];
 
 interface Step {
   kind: (typeof STEP_KINDS)[number];
-  /** Accessible name, key or text. */
+  /** Accessible name, key or text. For `type`, the text to type in the focused field. */
   target: string;
   /** Text to type. Only for `fill`. */
   value?: string;

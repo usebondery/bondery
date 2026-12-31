@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Säädä kuvaa",
+  "ChangePhoto": "Vaihda kuva",
   "ChangePhotoOf": "Vaihda kuva: {name}",
   "CouldNotLoad": "Kuvaa ei voitu ladata",
   "CouldNotOpen": "Tiedostoa ei voitu avata",
@@ -17,5 +18,6 @@
   "SheetTitle": "Kuva",
   "UploadNewPhoto": "Lataa uusi kuva",
   "UploadPhotoOf": "Lataa kuva: {name}",
+  "UsePhoto": "Käytä kuvaa",
   "Zoom": "Zoomaus"
 }

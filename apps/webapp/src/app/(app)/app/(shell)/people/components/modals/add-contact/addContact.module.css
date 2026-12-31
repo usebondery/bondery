@@ -1,0 +1,42 @@
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-xs);
+}
+
+.network {
+  flex: 0 0 4.5rem;
+}
+
+/* A country code and a number need more room. On a narrow phone they move below the network. */
+.handle,
+.number {
+  display: flex;
+  flex: 1 1 9rem;
+  min-inline-size: 0;
+}
+
+.number {
+  flex-basis: 15rem;
+}
+
+/* Equal widths: a third of the row, or half on a narrow phone. A button keeps its width when the
+   others go. Only a label that needs more room, such as "Email" in Greek, makes its button wider. */
+.add {
+  --button-min-width: calc((100% - 2 * var(--mantine-spacing-xs)) / 3);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mantine-spacing-xs);
+}
+
+.add > * {
+  flex: 0 0 auto;
+  min-inline-size: var(--button-min-width);
+}
+
+@media (max-width: 22.5em) {
+  .add {
+    --button-min-width: calc((100% - var(--mantine-spacing-xs)) / 2);
+  }
+}

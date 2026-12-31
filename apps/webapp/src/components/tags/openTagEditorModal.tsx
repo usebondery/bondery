@@ -1,7 +1,7 @@
 // biome-ignore-all lint/nursery/useReactCompiler: intentional ref sync and controlled local state for React Compiler
 "use client";
 
-import { getUserFacingError, isApiError } from "@bondery/helpers/api";
+import { isApiError } from "@bondery/helpers/api";
 import {
   errorNotificationTemplate,
   loadingNotificationTemplate,
@@ -28,18 +28,16 @@ import {
 import { schemaResolver, useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
-import { IconTag, IconTagPlus, IconTrash } from "@tabler/icons-react";
+import { IconTag, IconTagPlus } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
-import { openStandardConfirmModal } from "@/components/modals/openStandardConfirmModal";
 import { captureEvent } from "@/lib/analytics/client";
 import { searchContactsPage } from "@/lib/contacts/searchContacts";
-import { useCommonTranslations, useTagsSettingsTranslations } from "@/lib/i18n/generated/hooks";
+import { useTagsSettingsTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { DEBOUNCE_MS } from "@/lib/platform/config";
 import { useContactsSelectableListQuery } from "@/lib/query/hooks/useContacts";
 import {
   useCreateTagMutation,
-  useDeleteTagMutation,
   useSyncTagContactsByIdMutation,
   useTagMembersQuery,
   useUpdateTagByIdMutation,
@@ -78,7 +76,6 @@ interface OpenTagEditorModalOptions {
   initialSelectedPersonIds?: string[];
   mode: "create" | "edit";
   onCreated: (tag: TagWithCount, selectedPersonIds: string[]) => void;
-  onDeleted: (tagId: string) => void;
   onUpdated: (tag: TagWithCount, selectedPersonIds: string[]) => void;
   tag?: TagWithCount;
 }
@@ -97,14 +94,11 @@ function TagEditorModalBody({
   initialSelectedPersonIds = NO_SELECTED_PERSON_IDS,
   onCreated,
   onUpdated,
-  onDeleted,
 }: TagEditorModalBodyProps) {
   const t = useTagsSettingsTranslations();
-  const tCommon = useCommonTranslations();
   const createTagMutation = useCreateTagMutation();
   const updateTagByIdMutation = useUpdateTagByIdMutation();
   const syncTagContactsMutation = useSyncTagContactsByIdMutation();
-  const deleteTagMutation = useDeleteTagMutation();
 
   const { data: contactsData, isLoading: isLoadingContactsList } =
     useContactsSelectableListQuery(SELECTABLE_CONTACTS);
@@ -313,44 +307,8 @@ function TagEditorModalBody({
     }
   };
 
-  const requestDelete = () => {
-    if (!tag) {
-      return;
-    }
-
-    openStandardConfirmModal({
-      cancelLabel: t("CancelButton"),
-      confirmColor: "red",
-      confirmLabel: t("DeleteConfirmButton"),
-      message: <Text size="sm">{t("DeleteConfirmMessage", { label: tag.label })}</Text>,
-      onConfirm: async () => {
-        try {
-          await deleteTagMutation.mutateAsync(tag.id);
-
-          captureEvent("tags:tag_delete");
-
-          closeModalSync();
-          onDeleted(tag.id);
-        } catch (error) {
-          notifications.show(
-            errorNotificationTemplate({
-              description: getUserFacingError(error, tCommon),
-              title: t("DeleteErrorTitle"),
-            }),
-          );
-        }
-      },
-      title: (
-        <ModalTitle
-          icon={<IconTrash size={20} stroke={1.5} />}
-          isDangerous
-          text={t("DeleteConfirmTitle")}
-        />
-      ),
-    });
-  };
   return (
-    <form onSubmit={form.onSubmit(handleSave)}>
+    <form noValidate onSubmit={form.onSubmit(handleSave)}>
       <Stack gap="md">
         <Group align="flex-start" gap="md" grow>
           <ColorInput
@@ -358,10 +316,8 @@ function TagEditorModalBody({
             format="hex"
             label={t("ColorLabel")}
             placeholder="#A1B2C3"
-            required
             swatches={COLOR_SWATCHES}
             swatchesPerRow={9}
-            withAsterisk
             {...form.getInputProps("color")}
           />
 
@@ -371,7 +327,6 @@ function TagEditorModalBody({
             label={t("LabelLabel")}
             placeholder={t("LabelPlaceholder")}
             required
-            withAsterisk
             {...form.getInputProps("label")}
           />
         </Group>
@@ -411,10 +366,7 @@ function TagEditorModalBody({
           actionType="submit"
           cancelDisabled={isSubmitting}
           cancelLabel={t("CancelButton")}
-          dangerDisabled={isSubmitting}
-          dangerLabel={mode === "edit" ? t("DeleteButton") : undefined}
           onCancel={closeModal}
-          onDanger={mode === "edit" ? requestDelete : undefined}
         />
       </Stack>
     </form>

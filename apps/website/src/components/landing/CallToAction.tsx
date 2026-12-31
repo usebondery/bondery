@@ -1,6 +1,7 @@
 import { ButtonLink } from "@bondery/mantine-next";
-import { Card, Container, Stack, Title } from "@mantine/core";
+import { Card, Stack, Title } from "@mantine/core";
 import { IconArrowUpRight } from "@tabler/icons-react";
+import { PageContainer } from "@/components/page-container";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { hrefWebappLogin } from "@/lib/navigation/href/webapp";
 
@@ -8,7 +9,7 @@ export async function CallToAction() {
   const t = await getWebsiteLandingTranslations("Cta");
 
   return (
-    <Container
+    <PageContainer
       bg="var(--mantine-color-body)"
       fluid
       py={{
@@ -41,6 +42,6 @@ export async function CallToAction() {
           </ButtonLink>
         </Stack>
       </Card>
-    </Container>
+    </PageContainer>
   );
 }

@@ -25,6 +25,8 @@ import { createModalId, useModalDismiss } from "@/lib/modals";
 const UPLOAD_MAX_EDGE = 1024;
 
 interface OpenFitPhotoModalOptions {
+  /** "Save photo" by default. */
+  actionLabel?: string;
   imageUrl: string;
   onClose?: () => void;
   onSave: (file: File) => Promise<void>;
@@ -36,6 +38,7 @@ function FitPhotoModalTitle() {
 }
 
 function FitPhotoModalBody({
+  actionLabel,
   imageUrl,
   modalId,
   onSave,
@@ -78,7 +81,7 @@ function FitPhotoModalBody({
       />
       <ModalFooter
         actionDisabled={!crop || isSaving}
-        actionLabel={t("SavePhoto")}
+        actionLabel={actionLabel ?? t("SavePhoto")}
         actionLoading={isSaving}
         cancelDisabled={isSaving}
         cancelLabel={tCommon("actions.cancel")}

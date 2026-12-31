@@ -500,6 +500,7 @@ export type ContactImportantDatesCatalog = {
   ErrorTitle: string;
   MaxDatesReached: string;
   NextOccurrence: string;
+  NoteLabel: string;
   NotePlaceholder: string;
   NotifyDayBefore: string;
   NotifyDaysBefore: string;
@@ -576,6 +577,7 @@ export type ContactPageCatalog = {
 
 export type ContactPhotoUploadCatalog = {
   AdjustPhoto: string;
+  ChangePhoto: string;
   ChangePhotoOf: string;
   CouldNotLoad: string;
   CouldNotOpen: string;
@@ -593,6 +595,7 @@ export type ContactPhotoUploadCatalog = {
   SheetTitle: string;
   UploadNewPhoto: string;
   UploadPhotoOf: string;
+  UsePhoto: string;
   Zoom: string;
 };
 
@@ -645,7 +648,6 @@ export type ContactsTableCatalog = {
   SortNameDesc: string;
   SortSurnameAsc: string;
   SortSurnameDesc: string;
-  TotalCountTemplate: string;
   VisibleColumnsButton: string;
   VisibleColumnsSection: string;
 };
@@ -2213,18 +2215,16 @@ export type PageHeaderCatalog = {
 
 export type PeoplePageCatalog = {
   AddContactModal: {
-    AddToBondery: string;
     Cancel: string;
     CouldNotCreate: string;
+    Create: string;
     CreatedTitle: string;
     CreateFailed: string;
     ErrorTitle: string;
     FullNameInput: string;
     InvalidName: string;
-    LinkedInInput: string;
-    LinkedInPlaceholder: string;
-    LoadingDescription: string;
-    LoadingTitle: string;
+    InvalidPhone: string;
+    Link: string;
     NameRequired: string;
     NameTooLong: string;
     SuccessDescription: string;
@@ -2258,8 +2258,7 @@ export type PeoplePageCatalog = {
   ImportContacts: string;
   LoadMoreBatch: string;
   LoadMoreError: string;
-  NoContactsFound: string;
-  NoContactsMatchSearch: string;
+  NoPeopleFound: string;
   ResetFilters: string;
   SearchPlaceholder: string;
   TagFilterLabel: string;
@@ -2361,7 +2360,6 @@ export type SettingsPageCatalog = {
     HermesMobileTooltip: string;
     HermesTooltip: string;
     LearnMoreMcpDocs: string;
-    McpJsonLabel: string;
     McpUrlLabel: string;
     PermissionField: string;
     PermissionFullDescription: string;
@@ -2420,7 +2418,9 @@ export type SettingsPageCatalog = {
     Title: string;
   };
   CardDav: {
+    AboutDeletes: string;
     AboutDescription: string;
+    AboutTitle: string;
     AddDeviceButton: string;
     AndroidInstallHint: string;
     AndroidManualTitle: string;
@@ -2479,15 +2479,9 @@ export type SettingsPageCatalog = {
     ServerField: string;
     ShowLabel: string;
     StaleTooltip: string;
-    StaysItem1: string;
-    StaysItem2: string;
-    StaysItem3: string;
-    StaysTitle: string;
     StepEnterValues: string;
-    SyncsItem1: string;
-    SyncsItem2: string;
-    SyncsItem3: string;
-    SyncsTitle: string;
+    StoryIncomingCall: string;
+    StoryMessage: string;
     TabIphone: string;
     TabOther: string;
     ThunderbirdStepAdd: string;

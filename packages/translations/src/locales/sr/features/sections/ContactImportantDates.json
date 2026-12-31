@@ -14,6 +14,7 @@
   "ErrorTitle": "Nije moguće sačuvati datume",
   "MaxDatesReached": "Dozvoljeno je najviše 5 datuma",
   "NextOccurrence": "Sledeći put: {weekday}, {date}",
+  "NoteLabel": "Napomena",
   "NotePlaceholder": "Opciona napomena",
   "NotifyDayBefore": "{count}Obavestiti dan ranije",
   "NotifyDaysBefore": "{count}Obavestiti nekoliko dana unapred",

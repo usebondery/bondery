@@ -14,6 +14,7 @@ export const styles = `${personStyles}
 .wf-screen[data-theme="dark"] .photo-face > i { color: #e599f7; }
 .photo-face[data-state="photo"] > i { background: ${PHOTO} 50% 12% / 100%; }
 .photo-face[data-state="new"] > i { background: ${PHOTO} 50% 14% / 150%; }
+.photo-badge { position: absolute; inset-block-end: -2px; inset-inline-end: -2px; display: grid; place-items: center; inline-size: 32px; block-size: 32px; color: var(--wf-text); background: var(--wf-body); border: 1px solid var(--wf-border); border-radius: 50%; box-shadow: 0 1px 4px rgb(0 0 0 / 18%); }
 .photo-identity { display: grid; gap: 4px; justify-items: center; text-align: center; }
 .photo-identity h4 { margin-block-start: 8px; font-size: 26px; }
 .photo-preview { display: grid; justify-items: center; }

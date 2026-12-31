@@ -1,6 +1,6 @@
 "use client";
 
-import { Group, SegmentedControl, Stack, Text, Tooltip, VisuallyHidden } from "@mantine/core";
+import { Group, SegmentedControl, Stack, Text } from "@mantine/core";
 import { IconMoon, IconSettings, IconSun } from "@tabler/icons-react";
 import type { ReactElement, ReactNode } from "react";
 
@@ -19,32 +19,18 @@ const defaultLabels: ThemePickerLabels = {
   title: "Theme",
 };
 
-const ICON_SIZE_LABELED = 14;
-const ICON_SIZE_ICONS = 16;
+const ICON_SIZE = 14;
 
 function ThemeSegmentLabel({
   icon: Icon,
-  iconsOnly,
   label,
 }: {
   icon: typeof IconSun;
-  iconsOnly: boolean;
   label: string;
 }): ReactElement {
-  if (iconsOnly) {
-    return (
-      <Tooltip label={label}>
-        <Group gap={0} justify="center" wrap="nowrap">
-          <VisuallyHidden>{label}</VisuallyHidden>
-          <Icon aria-hidden size={ICON_SIZE_ICONS} />
-        </Group>
-      </Tooltip>
-    );
-  }
-
   return (
     <Group gap={6} justify="center" wrap="nowrap">
-      <Icon size={ICON_SIZE_LABELED} />
+      <Icon aria-hidden size={ICON_SIZE} />
       <Text size="sm">{label}</Text>
     </Group>
   );
@@ -53,12 +39,12 @@ function ThemeSegmentLabel({
 export type ThemePreference = "light" | "dark" | "auto";
 
 export interface ThemePickerProps {
+  /** Accessible name of the control. Defaults to `labels.title` when that is text. */
+  ariaLabel?: string;
   className?: string;
   labels?: Partial<ThemePickerLabels>;
   onChange: (value: ThemePreference) => void;
   value: ThemePreference;
-  /** Icon-only segments with tooltips. Default shows icon plus label. */
-  variant?: "labeled" | "icons";
 }
 
 /**
@@ -70,54 +56,35 @@ export function ThemePicker({
   value,
   onChange,
   labels,
+  ariaLabel,
   className,
-  variant = "labeled",
 }: ThemePickerProps): ReactElement {
   const resolvedLabels = {
     ...defaultLabels,
     ...labels,
   };
-  const iconsOnly = variant === "icons";
-  const ariaLabel = typeof resolvedLabels.title === "string" ? resolvedLabels.title : undefined;
+  const titleText = typeof resolvedLabels.title === "string" ? resolvedLabels.title : undefined;
 
   return (
     <Stack className={className} gap={4}>
-      {iconsOnly || resolvedLabels.title === null ? null : (
+      {resolvedLabels.title === null ? null : (
         <Text fw={500} size="sm">
           {resolvedLabels.title}
         </Text>
       )}
       <SegmentedControl
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ?? titleText}
         data={[
           {
-            label: (
-              <ThemeSegmentLabel
-                icon={IconSun}
-                iconsOnly={iconsOnly}
-                label={resolvedLabels.light}
-              />
-            ),
+            label: <ThemeSegmentLabel icon={IconSun} label={resolvedLabels.light} />,
             value: "light",
           },
           {
-            label: (
-              <ThemeSegmentLabel
-                icon={IconMoon}
-                iconsOnly={iconsOnly}
-                label={resolvedLabels.dark}
-              />
-            ),
+            label: <ThemeSegmentLabel icon={IconMoon} label={resolvedLabels.dark} />,
             value: "dark",
           },
           {
-            label: (
-              <ThemeSegmentLabel
-                icon={IconSettings}
-                iconsOnly={iconsOnly}
-                label={resolvedLabels.system}
-              />
-            ),
+            label: <ThemeSegmentLabel icon={IconSettings} label={resolvedLabels.system} />,
             value: "auto",
           },
         ]}
@@ -126,7 +93,6 @@ export function ThemePicker({
             onChange(nextValue);
           }
         }}
-        size={iconsOnly ? "sm" : undefined}
         value={value}
       />
     </Stack>

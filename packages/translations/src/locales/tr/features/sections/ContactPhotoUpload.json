@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Fotoğrafı ayarla",
+  "ChangePhoto": "Fotoğrafı değiştir",
   "ChangePhotoOf": "Fotoğrafı değiştir: {name}",
   "CouldNotLoad": "Fotoğraf açılamadı",
   "CouldNotOpen": "Dosya açılamadı",
@@ -17,5 +18,6 @@
   "SheetTitle": "Fotoğraf",
   "UploadNewPhoto": "Yeni fotoğraf yükle",
   "UploadPhotoOf": "Fotoğraf yükle: {name}",
+  "UsePhoto": "Fotoğrafı kullan",
   "Zoom": "Yakınlaştırma"
 }

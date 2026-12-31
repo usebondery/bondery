@@ -17,12 +17,11 @@ import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
 import { IconAlertTriangle, IconKey } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
-import { SearchableOptionSelect } from "@/components/shared/SearchableOptionSelect";
+import { AccessLevelChoice } from "@/components/shared/AccessLevelChoice";
 import { mintStepUpNonce } from "@/lib/api/domains/step-up";
 import { useCommonTranslations, useSettingsPageTranslations } from "@/lib/i18n/generated/hooks";
 import { createModalId, useModalDismiss } from "@/lib/modals";
 import { useCreateApiKeyMutation } from "@/lib/query/hooks/useApiKeys";
-import { useApiKeyPermissionOptions } from "../../hooks/useApiKeyPermissionOptions";
 import { useApiKeyTestCommands } from "../../hooks/useApiKeyTestCommands";
 
 interface OpenApiKeyModalOptions {
@@ -45,7 +44,6 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
   const [isMinting, setIsMinting] = useState(false);
 
   const createMutation = useCreateApiKeyMutation();
-  const permissionOptions = useApiKeyPermissionOptions();
   const testCommands = useApiKeyTestCommands(apiBaseUrl, fullKey);
   const docsUrl = docHref("api.authentication");
 
@@ -109,11 +107,24 @@ function ApiKeyModalBody({ modalId, onCreated, apiBaseUrl }: ApiKeyModalBodyProp
           placeholder={t("LabelPlaceholder")}
           value={label}
         />
-        <SearchableOptionSelect
-          disabled={isBlocking}
+        <AccessLevelChoice<ApiKeyPermission>
           label={t("PermissionField")}
-          onChange={(value) => setPermission(value as ApiKeyPermission)}
-          options={permissionOptions}
+          onChange={setPermission}
+          options={[
+            {
+              description: t("PermissionReadDescription"),
+              isDisabled: isBlocking,
+              label: t("PermissionReadLabel"),
+              value: "read",
+            },
+            {
+              description: t("PermissionFullDescription"),
+              isDisabled: isBlocking,
+              label: t("PermissionFullLabel"),
+              value: "full",
+            },
+          ]}
+          testIdPrefix="api-key-access"
           value={permission}
         />
         <ModalFooter

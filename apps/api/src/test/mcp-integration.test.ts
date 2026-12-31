@@ -143,8 +143,19 @@ describe("mCP HTTP endpoint", () => {
       url: "/mcp",
     });
     assert.equal(discovered.statusCode, 200, discovered.body);
-    const discoverResult = (discovered.json() as { result?: { instructions?: string } }).result;
+    const discoverResult = (
+      discovered.json() as {
+        result?: { _meta?: Record<string, unknown>; instructions?: string };
+      }
+    ).result;
     assert.equal(discoverResult?.instructions, MCP_SERVER_INSTRUCTIONS);
+    const serverInfo = discoverResult?._meta?.["io.modelcontextprotocol/serverInfo"] as
+      | { icons?: { src?: string }[]; name?: string; title?: string; websiteUrl?: string }
+      | undefined;
+    assert.equal(serverInfo?.name, "Bondery");
+    assert.equal(serverInfo?.title, "Bondery MCP");
+    assert.equal(serverInfo?.websiteUrl, "https://usebondery.com/docs/apps/mcp");
+    assert.equal(serverInfo?.icons?.[0]?.src, "https://usebondery.com/logo.svg");
 
     const listedTools: ListedTool[] = [];
     let toolsCursor: string | undefined;

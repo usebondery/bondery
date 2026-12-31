@@ -14,6 +14,7 @@
   "ErrorTitle": "Kuupäevi ei õnnestunud salvestada",
   "MaxDatesReached": "Lubatud on kuni 5 kuupäeva",
   "NextOccurrence": "Järgmine kord: {weekday}, {date}",
+  "NoteLabel": "Märge",
   "NotePlaceholder": "Valikuline märge",
   "NotifyDayBefore": "Teavita {count} päev varem",
   "NotifyDaysBefore": "Teavita {count} päeva varem",

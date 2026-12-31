@@ -16,14 +16,15 @@ interface LegalDocumentLayoutProps {
 }
 
 /**
- * Legal document frame: the same columns as a docs page, inside a bordered card.
+ * Legal document frame: the same columns as a docs page. From `sm` the document
+ * sits in a bordered card. A phone has no card, so the text starts at the page gap.
  * The rail reads `h2[id]` only, because legal sections are always second level.
  * Below `lg` the same list renders above the document.
  */
 export function LegalDocumentLayout({ title, lastUpdated, children }: LegalDocumentLayoutProps) {
   return (
     <SiteShell right={<PageToc selector={LEGAL_TOC_SELECTOR} variant="rail" />}>
-      <Paper className="legalDoc" p="xl" radius="md" withBorder>
+      <Paper className="legalDoc" p={{ base: 0, sm: "xl" }} radius="md" withBorder>
         <Title mb="md" order={1}>
           {title}
         </Title>

@@ -116,6 +116,9 @@ async function runStep(page: Page, step: Step): Promise<void> {
     case "press":
       await page.keyboard.press(step.target);
       break;
+    case "type":
+      await page.keyboard.type(step.target);
+      break;
     default:
       await page.getByText(step.target).filter({ visible: true }).waitFor();
   }

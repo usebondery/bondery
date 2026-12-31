@@ -4,11 +4,22 @@ import { BRAND_PRIMARY_COLOR, BRAND_PRIMARY_SHADES } from "@bondery/branding";
 import { SignInArt, type SignInArtName } from "@bondery/branding/react";
 import { ActionIcon, Box, Group, Loader, Stack, Text, ThemeIcon, Title } from "@mantine/core";
 import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
+import {
+  AnimatePresence,
+  motion,
+  useIsPresent,
+  useReducedMotion,
+  type Variants,
+} from "motion/react";
 import type { ReactNode } from "react";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { ConnectArt, type ConnectArtProps } from "./ConnectArt";
+import { LetterArt } from "./LetterArt";
+import { LockArt } from "./LockArt";
 import classes from "./LoginBrandShell.module.css";
 import { Logo } from "./Logo";
+import type { LockPicture } from "./useLock";
+import { useHasStepChanged, useHeightTransition } from "./useStepTransition";
 
 type LoginBrandShellProps = {
   /** Drawing for this step. Without it, the panel shows the marketing slogan. */
@@ -23,11 +34,65 @@ type LoginBrandShellProps = {
   /** Small drawing on the stacked layout, to leave room for the keyboard. */
   isCompact?: boolean;
   loading?: boolean;
+  /** While the lock moves, it takes the place of the drawing. The form stays. */
+  lock?: LockPicture | null;
   onBack?: () => void;
   websiteUrl: string;
 };
 
 const PANEL_GRADIENT = `linear-gradient(160deg, ${BRAND_PRIMARY_COLOR}, ${BRAND_PRIMARY_SHADES[7]})`;
+
+/** Seconds. The next drawing starts before the last one is gone. */
+const DRAWING_FADE = { delayIn: 0.11, in: 0.33, out: 0.18 };
+
+/** One drawing fades out while the next one fades in. `isAnimated` is false at first paint. */
+const DRAWING_VARIANTS: Variants = {
+  hidden: (isAnimated: boolean) => ({
+    opacity: 0,
+    scale: 0.9,
+    transition: { duration: isAnimated ? DRAWING_FADE.out : 0 },
+  }),
+  shown: (isAnimated: boolean) => ({
+    opacity: 1,
+    scale: 1,
+    transition: {
+      delay: isAnimated ? DRAWING_FADE.delayIn : 0,
+      duration: isAnimated ? DRAWING_FADE.in : 0,
+    },
+  }),
+};
+
+/**
+ * One drawing of the panel. A leaving drawing is out of the flow, so that the panel takes the
+ * size of the next one at once. `popLayout` of motion does this with a `<style>` element that
+ * has no nonce, so the style sheet does it.
+ */
+function Drawing({
+  children,
+  isAnimated,
+  isCentered,
+}: {
+  children: ReactNode;
+  isAnimated: boolean;
+  isCentered: boolean;
+}) {
+  const isPresent = useIsPresent();
+
+  return (
+    <motion.div
+      animate="shown"
+      className={classes["drawing"]}
+      custom={isAnimated}
+      data-centered={isCentered || undefined}
+      data-leaving={isPresent ? undefined : true}
+      exit="hidden"
+      initial={isAnimated ? "hidden" : false}
+      variants={DRAWING_VARIANTS}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 function BackArrow({ href, onClick }: { href?: string; onClick?: () => void }) {
   const tCommon = useCommonTranslations();
@@ -87,6 +152,7 @@ export function LoginBrandShell({
   hasPhoneFooter = false,
   isCompact = false,
   loading = false,
+  lock = null,
   onBack,
   websiteUrl,
 }: LoginBrandShellProps) {
@@ -94,6 +160,39 @@ export function LoginBrandShell({
   const tCommon = useCommonTranslations();
   const hasArt = art !== undefined || connect !== undefined;
   const hasBack = backHref !== undefined || onBack !== undefined;
+  const isLetter = art === "mail" || art === "mail-open";
+  const step = art ?? (connect ? "connect" : "slogan");
+  // Both envelopes are one drawing, so that the letter opens and closes in place.
+  const lockState = lock?.state ?? null;
+  const isLock = lockState !== null || art === "shield";
+  const ownDrawing = isLetter ? "letter" : step;
+  const drawing = isLock ? "lock" : ownDrawing;
+  const hasStepChanged = useHasStepChanged(step, loading);
+  const hasPictureChanged = useHasStepChanged(`${step} ${drawing}`, loading);
+  const prefersReducedMotion = useReducedMotion();
+  const isAnimated = hasPictureChanged && !prefersReducedMotion;
+  const panelRef = useHeightTransition(drawing, isAnimated);
+
+  const renderDrawing = () => {
+    if (isLock) {
+      return (
+        <SignInArt name="shield" size="var(--art-size)">
+          <LockArt ref={lock?.ref} state={lockState} />
+        </SignInArt>
+      );
+    }
+    if (connect) {
+      return <ConnectArt {...connect} />;
+    }
+    if (art) {
+      return (
+        <SignInArt name={art} size="var(--art-size)">
+          {isLetter ? <LetterArt isAnimated={isAnimated} isOpen={art === "mail-open"} /> : null}
+        </SignInArt>
+      );
+    }
+    return <Slogan />;
+  };
 
   return (
     <Box className={classes["page"]}>
@@ -101,6 +200,7 @@ export function LoginBrandShell({
         <Box
           className={classes["panel"]}
           mod={{ art: hasArt, compact: isCompact }}
+          ref={panelRef}
           style={{ background: PANEL_GRADIENT }}
         >
           <Box className={classes["top"]}>
@@ -112,17 +212,19 @@ export function LoginBrandShell({
               size={28}
             />
           </Box>
-          <Box className={classes["panelBody"]} mod={{ art: hasArt }}>
-            {connect ? <ConnectArt {...connect} /> : null}
-            {art ? <SignInArt name={art} size="var(--art-size)" /> : null}
-            {hasArt ? null : <Slogan />}
+          <Box className={classes["panelBody"]}>
+            <AnimatePresence custom={isAnimated} initial={false}>
+              <Drawing isAnimated={isAnimated} isCentered={isLock} key={drawing}>
+                {renderDrawing()}
+              </Drawing>
+            </AnimatePresence>
           </Box>
         </Box>
         <Box
           className={classes["sheet"]}
           mod={{ center: loading, fill: loading || hasArt, footer: hasPhoneFooter }}
         >
-          <Box className={classes["content"]}>
+          <Box className={classes["content"]} key={step} mod={{ enter: hasStepChanged }}>
             {loading ? (
               <Group justify="center">
                 <Loader

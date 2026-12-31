@@ -26,7 +26,7 @@ function desktop(kit, parts) {
     kit.row(
       crop(
         { note: "A click on the photo. Enter and Space open it too.", title: "Menu" },
-        header(parts.face({ size: 128 })),
+        header(parts.face({ hasBadge: true, size: 128 })),
         box(
           "menu",
           parts.person.actionList(UPLOAD_NEW, ADJUST),

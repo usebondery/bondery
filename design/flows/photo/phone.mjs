@@ -30,7 +30,7 @@ function phoneUpload(kit, parts) {
       kit.phone(
         {
           isScrollable: true,
-          note: "The photo is the button.",
+          note: "The camera says that the photo can change. The whole photo is the button.",
           title: "Tap the photo",
         },
         ...parts.page("photo"),

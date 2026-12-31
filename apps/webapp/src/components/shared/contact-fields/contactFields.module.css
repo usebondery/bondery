@@ -1,0 +1,24 @@
+/* On a phone every control in a contact field has a 44px touch target. */
+@media (max-width: 47.99em) {
+  .touch {
+    --input-button-size: 2.75rem;
+  }
+
+  .touch :is(input, button) {
+    min-block-size: 2.75rem;
+  }
+
+  .touchIcon.touchIcon {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+.prefix {
+  flex: 0 0 6.875rem;
+}
+
+.grow {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}

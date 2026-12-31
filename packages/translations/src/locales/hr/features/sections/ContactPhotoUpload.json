@@ -1,5 +1,6 @@
 {
   "AdjustPhoto": "Prilagoditi fotografiju",
+  "ChangePhoto": "Promijeniti fotografiju",
   "ChangePhotoOf": "Promijeniti fotografiju: {name}",
   "CouldNotLoad": "Fotografiju nije moguće učitati",
   "CouldNotOpen": "Datoteku nije moguće otvoriti",
@@ -17,5 +18,6 @@
   "SheetTitle": "Fotografija",
   "UploadNewPhoto": "Učitati novu fotografiju",
   "UploadPhotoOf": "Učitati fotografiju: {name}",
+  "UsePhoto": "Koristiti fotografiju",
   "Zoom": "Zum"
 }

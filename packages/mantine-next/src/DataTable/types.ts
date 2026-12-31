@@ -101,6 +101,8 @@ export interface DataTableLabels {
   columnVisibility: ColumnVisibilityLabels;
   /** Message shown when no data matches filters */
   emptyStateMessage: string;
+  /** Text for the number of items, with the plural form of the locale (e.g., "248 people") */
+  formatTotalCount?: (count: number) => string;
   /** Aria label for the three-dot button in the phone bulk action bar */
   moreActionsAriaLabel?: string;
   /** Placeholder text for search input */
@@ -113,8 +115,34 @@ export interface DataTableLabels {
   selectedSingularCountTemplate?: string;
   /** Labels for sort menu */
   sort: SortMenuLabels;
-  /** Template for total count (e.g., "{count} total items") */
-  totalCountTemplate?: string;
+}
+
+/**
+ * What a row shows on a phone. With these options the table becomes a list below the `sm`
+ * breakpoint: a tap opens the row, and press and hold selects it. Wider screens keep the table.
+ * @template TRow The type of data items in the table
+ */
+export interface PhoneListOptions<TRow> {
+  /** Second line of the row. Without a value the row has one line. */
+  getDetail?: (row: TRow) => string | null | undefined;
+  /** Short text at the end of the row, such as a date */
+  getEnd?: (row: TRow) => string | null | undefined;
+  /** Heading above the row. It appears where it differs from the row before. */
+  getGroupLabel?: (row: TRow) => string | null | undefined;
+  /** Page that a tap on the row opens */
+  getHref: (row: TRow) => string;
+  /** First line of the row */
+  getTitle: (row: TRow) => string;
+  labels: {
+    /** Ends the selection (e.g., "Done") */
+    done: string;
+    /** Starts the selection (e.g., "Select") */
+    select: string;
+  };
+  /** Picture at the start of the row, 44px. A check takes its place on a selected row. */
+  renderAvatar: (row: TRow) => ReactNode;
+  /** Shown in place of the rows when there are none. Defaults to `emptyStateMessage`. */
+  renderEmptyState?: (controls: { clearSearch: () => void }) => ReactNode;
 }
 
 export interface DataTableProps<TRow, TSortKey extends string = string> {
@@ -158,6 +186,8 @@ export interface DataTableProps<TRow, TSortKey extends string = string> {
   nonSelectableTooltip?: string;
 
   // --- Columns ---
+  /** Callback that removes every selection. Required for Done and Clear selection in the phone list. */
+  onClearSelection?: () => void;
   /** Callback when columns change (visibility/order) - enables column menu when provided */
   onColumnsChange?: (columns: DataColumnConfig<TRow>[]) => void;
   /** Callback when search value changes */
@@ -172,6 +202,10 @@ export interface DataTableProps<TRow, TSortKey extends string = string> {
   onSelectOne?: (id: string, options?: { shiftKey?: boolean; index?: number }) => void;
   /** Callback when sort changes */
   onSortChange?: (sortKey: TSortKey) => void;
+
+  // --- Phone ---
+  /** Shows the rows as a list on a phone. Without it a phone shows the table. */
+  phoneList?: PhoneListOptions<TRow>;
 
   // --- Row Actions ---
   /** Actions shown in each row's menu */

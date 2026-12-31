@@ -722,6 +722,22 @@
       "node": "./dist/DataTable/DataTableRow.js",
       "types": "./src/DataTable/DataTableRow.tsx"
     },
+    "./DataTable/PhoneList": {
+      "@bondery/source": "./src/DataTable/PhoneList.tsx",
+      "development": "./src/DataTable/PhoneList.tsx",
+      "default": "./dist/DataTable/PhoneList.js",
+      "import": "./dist/DataTable/PhoneList.js",
+      "node": "./dist/DataTable/PhoneList.js",
+      "types": "./src/DataTable/PhoneList.tsx"
+    },
+    "./DataTable/PhoneListSummary": {
+      "@bondery/source": "./src/DataTable/PhoneListSummary.tsx",
+      "development": "./src/DataTable/PhoneListSummary.tsx",
+      "default": "./dist/DataTable/PhoneListSummary.js",
+      "import": "./dist/DataTable/PhoneListSummary.js",
+      "node": "./dist/DataTable/PhoneListSummary.js",
+      "types": "./src/DataTable/PhoneListSummary.tsx"
+    },
     "./DataTable/SearchInput": {
       "@bondery/source": "./src/DataTable/SearchInput.tsx",
       "development": "./src/DataTable/SearchInput.tsx",
@@ -745,6 +761,38 @@
       "import": "./dist/DataTable/SortableColumnItem.js",
       "node": "./dist/DataTable/SortableColumnItem.js",
       "types": "./src/DataTable/SortableColumnItem.tsx"
+    },
+    "./DataTable/dataTable.test": {
+      "@bondery/source": "./src/DataTable/dataTable.test.ts",
+      "development": "./src/DataTable/dataTable.test.ts",
+      "default": "./dist/DataTable/dataTable.test.js",
+      "import": "./dist/DataTable/dataTable.test.js",
+      "node": "./dist/DataTable/dataTable.test.js",
+      "types": "./src/DataTable/dataTable.test.ts"
+    },
+    "./DataTable/groupRows": {
+      "@bondery/source": "./src/DataTable/groupRows.ts",
+      "development": "./src/DataTable/groupRows.ts",
+      "default": "./dist/DataTable/groupRows.js",
+      "import": "./dist/DataTable/groupRows.js",
+      "node": "./dist/DataTable/groupRows.js",
+      "types": "./src/DataTable/groupRows.ts"
+    },
+    "./DataTable/longPress": {
+      "@bondery/source": "./src/DataTable/longPress.ts",
+      "development": "./src/DataTable/longPress.ts",
+      "default": "./dist/DataTable/longPress.js",
+      "import": "./dist/DataTable/longPress.js",
+      "node": "./dist/DataTable/longPress.js",
+      "types": "./src/DataTable/longPress.ts"
+    },
+    "./DataTable/longPress.test": {
+      "@bondery/source": "./src/DataTable/longPress.test.ts",
+      "development": "./src/DataTable/longPress.test.ts",
+      "default": "./dist/DataTable/longPress.test.js",
+      "import": "./dist/DataTable/longPress.test.js",
+      "node": "./dist/DataTable/longPress.test.js",
+      "types": "./src/DataTable/longPress.test.ts"
     },
     "./DataTable/types": {
       "@bondery/source": "./src/DataTable/types.ts",
@@ -929,6 +977,14 @@
       "import": "./dist/ImageCropper/cropImage.test.js",
       "node": "./dist/ImageCropper/cropImage.test.js",
       "types": "./src/ImageCropper/cropImage.test.ts"
+    },
+    "./InputWithButtons/InputButtons": {
+      "@bondery/source": "./src/InputWithButtons/InputButtons.tsx",
+      "development": "./src/InputWithButtons/InputButtons.tsx",
+      "default": "./dist/InputWithButtons/InputButtons.js",
+      "import": "./dist/InputWithButtons/InputButtons.js",
+      "node": "./dist/InputWithButtons/InputButtons.js",
+      "types": "./src/InputWithButtons/InputButtons.tsx"
     },
     "./InputWithButtons/InputWithButtons": {
       "@bondery/source": "./src/InputWithButtons/InputWithButtons.tsx",
@@ -1249,6 +1305,14 @@
       "import": "./dist/RowActionsMenu/ActionMenuGroups.js",
       "node": "./dist/RowActionsMenu/ActionMenuGroups.js",
       "types": "./src/RowActionsMenu/ActionMenuGroups.tsx"
+    },
+    "./RowActionsMenu/AdaptiveActionMenu": {
+      "@bondery/source": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "development": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "default": "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+      "import": "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+      "node": "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+      "types": "./src/RowActionsMenu/AdaptiveActionMenu.tsx"
     },
     "./RowActionsMenu/RowActionsMenu": {
       "@bondery/source": "./src/RowActionsMenu/RowActionsMenu.tsx",
@@ -1586,6 +1650,14 @@
       "node": "./dist/utils/phoneMediaQuery.js",
       "types": "./src/utils/phoneMediaQuery.ts"
     },
+    "./utils/useIsPhone": {
+      "@bondery/source": "./src/utils/useIsPhone.ts",
+      "development": "./src/utils/useIsPhone.ts",
+      "default": "./dist/utils/useIsPhone.js",
+      "import": "./dist/utils/useIsPhone.js",
+      "node": "./dist/utils/useIsPhone.js",
+      "types": "./src/utils/useIsPhone.ts"
+    },
     "./styles": {
       "default": "./src/styles.css",
       "style": "./src/styles.css",
@@ -1745,6 +1817,22 @@
         "./src/DataTable/DataTableRow.tsx"
       ]
     },
+    "#DataTable/PhoneList.js": {
+      "@bondery/source": "./src/DataTable/PhoneList.tsx",
+      "development": "./src/DataTable/PhoneList.tsx",
+      "default": [
+        "./dist/DataTable/PhoneList.js",
+        "./src/DataTable/PhoneList.tsx"
+      ]
+    },
+    "#DataTable/PhoneListSummary.js": {
+      "@bondery/source": "./src/DataTable/PhoneListSummary.tsx",
+      "development": "./src/DataTable/PhoneListSummary.tsx",
+      "default": [
+        "./dist/DataTable/PhoneListSummary.js",
+        "./src/DataTable/PhoneListSummary.tsx"
+      ]
+    },
     "#DataTable/SearchInput.js": {
       "@bondery/source": "./src/DataTable/SearchInput.tsx",
       "development": "./src/DataTable/SearchInput.tsx",
@@ -1863,6 +1951,14 @@
       "default": [
         "./dist/ImageCropper/ImageCropper.js",
         "./src/ImageCropper/ImageCropper.tsx"
+      ]
+    },
+    "#InputWithButtons/InputButtons.js": {
+      "@bondery/source": "./src/InputWithButtons/InputButtons.tsx",
+      "development": "./src/InputWithButtons/InputButtons.tsx",
+      "default": [
+        "./dist/InputWithButtons/InputButtons.js",
+        "./src/InputWithButtons/InputButtons.tsx"
       ]
     },
     "#InputWithButtons/InputWithButtons.js": {
@@ -2023,6 +2119,14 @@
       "default": [
         "./dist/RowActionsMenu/ActionMenuGroups.js",
         "./src/RowActionsMenu/ActionMenuGroups.tsx"
+      ]
+    },
+    "#RowActionsMenu/AdaptiveActionMenu.js": {
+      "@bondery/source": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "development": "./src/RowActionsMenu/AdaptiveActionMenu.tsx",
+      "default": [
+        "./dist/RowActionsMenu/AdaptiveActionMenu.js",
+        "./src/RowActionsMenu/AdaptiveActionMenu.tsx"
       ]
     },
     "#RowActionsMenu/RowActionsMenu.js": {

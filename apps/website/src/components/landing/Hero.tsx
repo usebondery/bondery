@@ -1,7 +1,8 @@
 import { ButtonLink } from "@bondery/mantine-next";
-import { Box, Container, Flex, Image, Stack, Text, Title } from "@mantine/core";
+import { Box, Flex, Image, Stack, Text, Title } from "@mantine/core";
 import { IconArrowDown, IconTopologyStar } from "@tabler/icons-react";
 import NextImage from "next/image";
+import { PageContainer } from "@/components/page-container";
 import { PageTopSpacer } from "@/components/page-top-spacer";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { hrefWebappLogin } from "@/lib/navigation/href/webapp";
@@ -22,10 +23,9 @@ export async function Hero() {
         className="flex items-center overflow-x-clip"
         style={{ minHeight: "calc(100dvh - var(--site-header-height) - var(--page-top-spacer))" }}
       >
-        <Container
+        <PageContainer
           className="overflow-visible"
           py={{ base: "xl", md: "calc(var(--mantine-spacing-xl) * 2)" }}
-          size="xl"
         >
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-14">
             <Stack className="items-center lg:items-stretch" gap="lg">
@@ -96,7 +96,7 @@ export async function Hero() {
               </div>
             </div>
           </div>
-        </Container>
+        </PageContainer>
       </Box>
     </>
   );

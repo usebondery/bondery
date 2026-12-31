@@ -1,25 +1,9 @@
 "use client";
 
-import { type MantineColor, TextInput, type TextInputProps, Tooltip } from "@mantine/core";
+import { TextInput, type TextInputProps } from "@mantine/core";
 import type { ReactElement, ReactNode } from "react";
-import { ActionIconButton } from "#ActionIconButton/ActionIconButton.js";
-import { buttonSectionWidth, inputButtonSize } from "#InputWithButtons/buttonSizing.js";
-
-interface InputButton {
-  /** Mantine color. Default `gray`. */
-  color?: MantineColor;
-  /** Tabler icon or other graphic. The button scales it, so pass no size. */
-  icon: ReactNode;
-  /** Stable React key. */
-  id: string;
-  /** For a toggle: whether it is on. Sets `aria-pressed`. */
-  isPressed?: boolean;
-  /** Keeps the tooltip open without hover, for a result the reader must not miss. */
-  isTooltipOpen?: boolean;
-  /** Accessible name and tooltip. */
-  label: string;
-  onClick: () => void;
-}
+import { buttonSectionWidth } from "#InputWithButtons/buttonSizing.js";
+import { type InputButton, InputButtons } from "#InputWithButtons/InputButtons.js";
 
 interface InputWithButtonsProps
   extends Omit<
@@ -59,31 +43,7 @@ function InputWithButtons({
       {...inputProps}
       leftSection={leftSection}
       leftSectionPointerEvents="none"
-      rightSection={
-        buttons.length > 0 ? (
-          <div className="inputButtons">
-            {buttons.map((button) => (
-              <Tooltip
-                key={button.id}
-                label={button.label}
-                opened={button.isTooltipOpen ? true : undefined}
-              >
-                <ActionIconButton
-                  aria-label={button.label}
-                  aria-pressed={button.isPressed}
-                  className="inputButton no-scale"
-                  color={button.color ?? "gray"}
-                  icon={button.icon}
-                  onClick={button.onClick}
-                  radius={0}
-                  size={inputButtonSize(size)}
-                  variant="subtle"
-                />
-              </Tooltip>
-            ))}
-          </div>
-        ) : undefined
-      }
+      rightSection={buttons.length > 0 ? <InputButtons buttons={buttons} size={size} /> : undefined}
       rightSectionPointerEvents="all"
       rightSectionWidth={buttonSectionWidth(buttons.length)}
       size={size}
@@ -91,4 +51,4 @@ function InputWithButtons({
   );
 }
 
-export { type InputButton, InputWithButtons, type InputWithButtonsProps };
+export { InputWithButtons, type InputWithButtonsProps };

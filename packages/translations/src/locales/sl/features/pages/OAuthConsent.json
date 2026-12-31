@@ -1,5 +1,5 @@
 {
-  "AccountText": "{app} želi uporabljati račun Bondery <email>{email}</email>.",
+  "AccountText": "{app} želi uporabljati ta račun Bondery.",
   "Approve": "Odobriti",
   "ChromeExtensionClientName": "Razširitev Bondery za Chrome",
   "ConnectedTitle": "Aplikacija {app} je povezana",

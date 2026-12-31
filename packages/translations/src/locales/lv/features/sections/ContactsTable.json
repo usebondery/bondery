@@ -42,7 +42,6 @@
   "SortNameDesc": "Vārds Z→A",
   "SortSurnameAsc": "Uzvārds A→Z",
   "SortSurnameDesc": "Uzvārds Z→A",
-  "TotalCountTemplate": "{count} kopā personas",
   "VisibleColumnsButton": "Redzamās kolonnas",
   "VisibleColumnsSection": "Redzams"
 }

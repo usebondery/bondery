@@ -26,7 +26,7 @@
   "InvalidEmailError": "Please enter a valid email address.",
   "InvalidEmailsError": "One or more email addresses are invalid.",
   "MaxRecipientsError": "You can share with up to 10 recipients.",
-  "MessageLabel": "Message (optional)",
+  "MessageLabel": "Message",
   "MessagePlaceholder": "Add a personal message for the recipient…",
   "ModalTitle": "Share contact",
   "NoFieldsSelectedError": "Select at least one field to share.",

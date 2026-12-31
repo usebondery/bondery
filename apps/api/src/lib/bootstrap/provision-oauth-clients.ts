@@ -10,6 +10,7 @@ import { assertDistinctFirstPartyOAuthClientIds } from "@bondery/helpers/env/oau
 import { assertSecretLength } from "@bondery/helpers/env/secret-length";
 import { generateId } from "@bondery/helpers/ids";
 import {
+  MCP_DISPLAY_NAME,
   MCP_OAUTH_SCOPES,
   OAUTH_PROVIDER_SCOPES,
   resolveApiResourceIdentifiers,
@@ -228,7 +229,7 @@ export async function upsertMcpResources(): Promise<string> {
         allowedScopes: [...MCP_OAUTH_SCOPES],
         id: generateId(),
         identifier,
-        name: "Bondery MCP",
+        name: MCP_DISPLAY_NAME,
       },
       update: {
         allowedScopes: [...MCP_OAUTH_SCOPES],
