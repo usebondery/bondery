@@ -2224,7 +2224,9 @@ export type PeoplePageCatalog = {
     ErrorTitle: string;
     FullNameInput: string;
     InvalidName: string;
+    InvalidPhone: string;
     Link: string;
+    LinkTaken: string;
     NameRequired: string;
     NameTooLong: string;
     SuccessDescription: string;

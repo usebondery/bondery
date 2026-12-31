@@ -113,8 +113,8 @@ export function AddContactForm({
 
   const detailMessages = {
     email: tValidation("email.invalid"),
-    linkTaken: tCommon("errors.api.validation_error"),
-    phone: tCommon("errors.api.validation_error"),
+    linkTaken: t("AddContactModal.LinkTaken"),
+    phone: t("AddContactModal.InvalidPhone"),
     website: tSocials("InvalidWebsiteUrl"),
   };
   const schema = createAddContactSchema(defaultPrefix, detailMessages);
