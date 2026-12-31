@@ -576,17 +576,27 @@ export type ContactPageCatalog = {
 };
 
 export type ContactPhotoUploadCatalog = {
-  AttachProfilePhoto: string;
-  Cancel: string;
-  ConfirmPhoto: string;
-  DragImageHere: string;
-  InvalidFile: string;
-  PhotoUpdateError: string;
-  PleaseWait: string;
-  TitleModal: string;
-  UpdateError: string;
-  UpdateProfilePhoto: string;
-  UploadingPhoto: string;
+  AdjustPhoto: string;
+  ChangePhoto: string;
+  ChangePhotoOf: string;
+  CouldNotLoad: string;
+  CouldNotOpen: string;
+  CouldNotOpenDescription: string;
+  CouldNotRemove: string;
+  CouldNotSave: string;
+  CropArea: string;
+  FitTitle: string;
+  RemoveConfirm: string;
+  RemoveMessage: string;
+  RemovePhoto: string;
+  RemoveTitle: string;
+  Rotate: string;
+  SavePhoto: string;
+  SheetTitle: string;
+  UploadNewPhoto: string;
+  UploadPhotoOf: string;
+  UsePhoto: string;
+  Zoom: string;
 };
 
 export type ContactPreferenceSectionCatalog = {
@@ -2205,18 +2215,16 @@ export type PageHeaderCatalog = {
 
 export type PeoplePageCatalog = {
   AddContactModal: {
-    AddToBondery: string;
     Cancel: string;
     CouldNotCreate: string;
+    Create: string;
     CreatedTitle: string;
     CreateFailed: string;
     ErrorTitle: string;
     FullNameInput: string;
     InvalidName: string;
-    LinkedInInput: string;
-    LinkedInPlaceholder: string;
-    LoadingDescription: string;
-    LoadingTitle: string;
+    InvalidPhone: string;
+    Link: string;
     NameRequired: string;
     NameTooLong: string;
     SuccessDescription: string;
@@ -3011,21 +3019,17 @@ export type SettingsPageCatalog = {
     UpdatingTimezone: string;
   };
   Profile: {
-    AttachProfilePhoto: string;
     Cancel: string;
-    ConfirmPhoto: string;
     ConnectedAccounts: string;
     ConnectedAccountsDescription: string;
     CouldNotResumeAction: string;
     CouldNotUnlinkAccount: string;
     CurrentlySelected: string;
-    DragImageHere: string;
     Email: string;
     EmailDisabledTooltip: string;
     EmailInfoAriaLabel: string;
     EmailPlaceholder: string;
     FirstName: string;
-    InvalidFile: string;
     Language: string;
     LanguageSearch: string;
     LanguageUpdateError: string;
@@ -3052,21 +3056,17 @@ export type SettingsPageCatalog = {
       Title: string;
       UnsupportedTooltip: string;
     };
-    PhotoUpdateError: string;
     PleaseWait: string;
     Surname: string;
     Timezone: string;
     TimezoneSearch: string;
     TimezoneUpdateError: string;
     Title: string;
-    TitleModal: string;
     UnlinkAccountButton: string;
     UnlinkAccountMessage: string;
     UnlinkAccountTitle: string;
-    UpdateProfilePhoto: string;
     UpdatingLanguage: string;
     UpdatingTimezone: string;
-    UploadingPhoto: string;
     YourProfileCard: string;
     YourProfileCardDescription: string;
   };

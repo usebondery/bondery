@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Modal, Stack, Text, UnstyledButton } from "@mantine/core";
+import { Box, getDefaultZIndex, Modal, Stack, Text, UnstyledButton } from "@mantine/core";
 import { type ReactElement, type ReactNode, useRef } from "react";
 import { ModalTitle } from "#Modal/ModalTitle.js";
 
@@ -62,6 +62,8 @@ export interface PhoneAction {
 export interface PhoneActionSheetProps<TAction extends PhoneAction> {
   /** One card of actions per list. An empty list renders nothing. */
   actionGroups: TAction[][];
+  /** Shown above the actions, such as the photo that they change. */
+  header?: ReactNode;
   icon: ReactNode;
   onAction: (action: TAction) => void;
   onClose: () => void;
@@ -72,6 +74,7 @@ export interface PhoneActionSheetProps<TAction extends PhoneAction> {
 /** Sheet that lists actions with their icon and label. For phones, where a menu is too small. */
 export function PhoneActionSheet<TAction extends PhoneAction>({
   actionGroups,
+  header,
   icon,
   onAction,
   onClose,
@@ -100,8 +103,11 @@ export function PhoneActionSheet<TAction extends PhoneAction>({
       onExitTransitionEnd={handleExited}
       opened={opened}
       title={<ModalTitle icon={icon} text={title} />}
+      // The layer of a menu, so a sheet that a dialog opens is above that dialog.
+      zIndex={getDefaultZIndex("popover")}
     >
       <Stack gap="md">
+        {header}
         {actionGroups.map((actions) => (
           <PhoneActionList
             actions={actions}

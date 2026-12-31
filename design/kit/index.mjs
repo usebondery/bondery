@@ -225,7 +225,8 @@ function buttonStack({ align = "start", isFooter } = {}, ...buttons) {
 }
 
 function field({ isFocused, label: text, value }) {
-  return `<div class="wf-field"><span>${text}</span><div class="wf-input"${attributes({
+  const caption = text ? `<span>${text}</span>` : "";
+  return `<div class="wf-field">${caption}<div class="wf-input"${attributes({
     "data-focus": isFocused,
   })}>${value}</div></div>`;
 }

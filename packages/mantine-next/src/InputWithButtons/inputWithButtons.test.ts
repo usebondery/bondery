@@ -22,8 +22,8 @@ describe("input button sizing", () => {
   });
 
   it("sizes the right section as one input height per button", () => {
-    assert.equal(buttonSectionWidth(1), "calc(var(--input-height) * 1)");
-    assert.equal(buttonSectionWidth(2), "calc(var(--input-height) * 2)");
+    assert.equal(buttonSectionWidth(1), "calc(var(--input-button-size, var(--input-height)) * 1)");
+    assert.equal(buttonSectionWidth(2), "calc(var(--input-button-size, var(--input-height)) * 2)");
     assert.equal(buttonSectionWidth(0), undefined);
   });
 });

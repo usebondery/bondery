@@ -64,7 +64,7 @@ function details(kit, parts) {
   const { people, phone, photo, sheet } = parts;
   return kit.section(
     "2. Phone: add a detail",
-    "A tap opens one field above the buttons. The sheet grows upward, so the buttons stay under your thumb.",
+    "A tap opens one field above the buttons, and its button goes away. The sheet grows upward, so the buttons stay under your thumb.",
     kit.row(
       kit.phone(
         {
@@ -73,7 +73,12 @@ function details(kit, parts) {
         },
         ...people,
         overKeys,
-        sheet(nameRow({}), phone({ isFocused: true, value: "" }), addRow(), footer()),
+        sheet(
+          nameRow({}),
+          phone({ isFocused: true, value: "" }),
+          addRow({ without: ["phone"] }),
+          footer(),
+        ),
         numberKeys,
       ),
       kit.phone(
@@ -83,7 +88,7 @@ function details(kit, parts) {
         },
         ...people,
         overKeys,
-        sheet(nameRow({}), link({ isFocused: true }), addRow(), footer()),
+        sheet(nameRow({}), link({ isFocused: true }), addRow({ without: ["link"] }), footer()),
         kit.keyboard(),
       ),
       kit.phone(
@@ -106,11 +111,11 @@ function details(kit, parts) {
       ),
       kit.phone(
         {
-          note: "Tap Link again for a second link. With the keyboard open, the fields scroll and the button stays.",
+          note: "One field of each kind. More go on the person page. With the keyboard open, the fields scroll and the button stays.",
           title: "All filled in",
         },
         ...people,
-        sheet(nameRow({ photoState: "photo" }), phone(), email(), link(), addRow(), footer()),
+        sheet(nameRow({ photoState: "photo" }), phone(), email(), link(), footer()),
       ),
     ),
   );
@@ -129,7 +134,7 @@ function photos(kit, parts) {
         },
         ...people,
         kit.modal(
-          { icon: "Crop", title: "Fit your photo" },
+          { icon: "Crop", title: "Fit the photo" },
           photo.cropper(),
           kit.buttonStack(
             { align: "center" },
@@ -159,7 +164,7 @@ function photos(kit, parts) {
 }
 
 function states(kit, parts) {
-  const { addRow, email, footer, nameRow, people, photo, sheet } = parts;
+  const { addRow, email, footer, inlineError, nameRow, people, sheet } = parts;
   return kit.section(
     "4. Phone: when it takes time or fails",
     "",
@@ -173,7 +178,7 @@ function states(kit, parts) {
         sheet(
           nameRow({}),
           email({ error: "Enter a full email, such as ada@example.com", value: "ada@example" }),
-          addRow(),
+          addRow({ without: ["email"] }),
           footer({ isDisabled: true }),
         ),
       ),
@@ -185,7 +190,7 @@ function states(kit, parts) {
         ...people,
         '<div class="photo-no-close"></div>',
         sheet(
-          box("locked", nameRow({ photoState: "photo" }), email(), addRow()),
+          box("locked", nameRow({ photoState: "photo" }), email(), addRow({ without: ["email"] })),
           footer({ isLoading: true }),
         ),
       ),
@@ -198,8 +203,8 @@ function states(kit, parts) {
         sheet(
           nameRow({ photoState: "photo" }),
           email(),
-          addRow(),
-          photo.inlineError("Couldn't add Ada Lovelace. Check your connection and try again."),
+          addRow({ without: ["email"] }),
+          inlineError("Couldn't add Ada Lovelace. Check your connection and try again."),
           footer(),
         ),
       ),
@@ -239,7 +244,7 @@ function extremes(kit, parts) {
           nameRow({ photoState: "photo" }),
           phone(),
           link({ icon: "BrandLinkedin", value: "ada-lovelace" }),
-          addRow(),
+          addRow({ without: ["phone", "link"] }),
           footer(),
         ),
       ),
@@ -252,9 +257,9 @@ function extremes(kit, parts) {
         ...people,
         kit.modal(
           { icon: "UserPlus", title: DE.title },
-          nameRow({ text: DE }),
+          nameRow({}),
           phone({ text: DE }),
-          addRow(DE),
+          addRow({ text: DE, without: ["phone"] }),
           footer({ text: DE }),
         ),
       ),

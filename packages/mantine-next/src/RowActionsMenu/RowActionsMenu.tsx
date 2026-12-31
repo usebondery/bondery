@@ -1,38 +1,10 @@
 "use client";
 
-import { Box, Loader, Menu, MenuDivider, MenuItem, Tooltip } from "@mantine/core";
-import { Fragment, type ReactElement, type ReactNode, useState } from "react";
+import { Box, Menu } from "@mantine/core";
+import { type ReactElement, type ReactNode, useState } from "react";
 import { DotsMenuButton } from "#DotsMenuButton/DotsMenuButton.js";
-import { type PhoneAction, PhoneActionSheet } from "#PhoneActionBar/PhoneActionSheet.js";
-
-function RowMenuItem({ action }: { action: ListRowAction }) {
-  return (
-    <Tooltip
-      disabled={!(action.disabled && action.disabledTooltip)}
-      label={action.disabledTooltip ?? ""}
-    >
-      {/* A disabled item sends no pointer events, so the tooltip needs an element around it. */}
-      <div>
-        <MenuItem
-          color={action.color}
-          disabled={action.disabled === true || action.loading === true}
-          leftSection={action.loading ? <Loader size={16} /> : action.icon}
-          onClick={action.onClick}
-        >
-          {action.label}
-        </MenuItem>
-      </div>
-    </Tooltip>
-  );
-}
-
-export interface ListRowAction
-  extends Pick<
-    PhoneAction,
-    "color" | "disabled" | "disabledTooltip" | "icon" | "key" | "label" | "loading"
-  > {
-  onClick: () => void;
-}
+import { PhoneActionSheet } from "#PhoneActionBar/PhoneActionSheet.js";
+import { ActionMenuGroups, type ListRowAction } from "#RowActionsMenu/ActionMenuGroups.js";
 
 export interface RowActionsMenuProps {
   /** One list per group. A line separates the groups in the menu, and a sheet gives each a card. */
@@ -62,14 +34,7 @@ export function RowActionsMenu({
             <DotsMenuButton aria-label={label} opened={menuOpened} size="lg" variant="subtle" />
           </Menu.Target>
           <Menu.Dropdown>
-            {actionGroups.map((actions, index) => (
-              <Fragment key={actions.map((action) => action.key).join()}>
-                {index > 0 ? <MenuDivider /> : null}
-                {actions.map((action) => (
-                  <RowMenuItem action={action} key={action.key} />
-                ))}
-              </Fragment>
-            ))}
+            <ActionMenuGroups actionGroups={actionGroups} />
           </Menu.Dropdown>
         </Menu>
       </Box>
