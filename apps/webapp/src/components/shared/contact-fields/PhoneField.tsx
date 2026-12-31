@@ -1,6 +1,7 @@
 "use client";
 
 import { getTelephoneReactMaskExpression, parsePhoneNumber } from "@bondery/helpers/phone";
+import { buttonSectionWidth } from "@bondery/mantine-next";
 import { Group, Input, InputWrapperContext } from "@mantine/core";
 import { cn } from "cn";
 import type { ClipboardEvent, KeyboardEvent, ReactNode } from "react";
@@ -118,7 +119,7 @@ export function PhoneField({
         placeholder={placeholder}
         rightSection={rightSection}
         rightSectionPointerEvents="all"
-        rightSectionWidth="2.75rem"
+        rightSectionWidth={buttonSectionWidth(1)}
         size="sm"
         type="tel"
         unmask

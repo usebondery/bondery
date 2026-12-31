@@ -930,6 +930,14 @@
       "node": "./dist/ImageCropper/cropImage.test.js",
       "types": "./src/ImageCropper/cropImage.test.ts"
     },
+    "./InputWithButtons/InputButtons": {
+      "@bondery/source": "./src/InputWithButtons/InputButtons.tsx",
+      "development": "./src/InputWithButtons/InputButtons.tsx",
+      "default": "./dist/InputWithButtons/InputButtons.js",
+      "import": "./dist/InputWithButtons/InputButtons.js",
+      "node": "./dist/InputWithButtons/InputButtons.js",
+      "types": "./src/InputWithButtons/InputButtons.tsx"
+    },
     "./InputWithButtons/InputWithButtons": {
       "@bondery/source": "./src/InputWithButtons/InputWithButtons.tsx",
       "development": "./src/InputWithButtons/InputWithButtons.tsx",
@@ -1871,6 +1879,14 @@
       "default": [
         "./dist/ImageCropper/ImageCropper.js",
         "./src/ImageCropper/ImageCropper.tsx"
+      ]
+    },
+    "#InputWithButtons/InputButtons.js": {
+      "@bondery/source": "./src/InputWithButtons/InputButtons.tsx",
+      "development": "./src/InputWithButtons/InputButtons.tsx",
+      "default": [
+        "./dist/InputWithButtons/InputButtons.js",
+        "./src/InputWithButtons/InputButtons.tsx"
       ]
     },
     "#InputWithButtons/InputWithButtons.js": {

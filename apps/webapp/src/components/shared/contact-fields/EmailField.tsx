@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonSectionWidth } from "@bondery/mantine-next";
 import { Input } from "@mantine/core";
 import { cn } from "cn";
 import type { ReactNode } from "react";
@@ -52,7 +53,7 @@ export function EmailField({
       placeholder={placeholder}
       rightSection={rightSection}
       rightSectionPointerEvents="all"
-      rightSectionWidth="2.75rem"
+      rightSectionWidth={buttonSectionWidth(1)}
       size="sm"
       type="email"
       value={value}

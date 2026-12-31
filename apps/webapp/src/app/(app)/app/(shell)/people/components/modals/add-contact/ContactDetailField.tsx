@@ -1,6 +1,8 @@
 "use client";
 
-import { CloseButton, Input, InputWrapperContext } from "@mantine/core";
+import { buttonSectionWidth, InputButtons } from "@bondery/mantine-next";
+import { Input, InputWrapperContext } from "@mantine/core";
+import { IconX } from "@tabler/icons-react";
 import { cn } from "cn";
 import { type ReactNode, useState } from "react";
 import { contactFieldStyles } from "@/components/shared/contact-fields/contactFieldStyles";
@@ -118,7 +120,7 @@ function LinkField({
           }}
           placeholder={placeholders[link.network]}
           rightSectionPointerEvents="all"
-          rightSectionWidth="2.75rem"
+          rightSectionWidth={buttonSectionWidth(1)}
           size="sm"
           spellCheck={false}
           value={link.value}
@@ -166,13 +168,18 @@ export function ContactDetailField({
     hasError: Boolean(error),
     onBlur,
     rightSection: (
-      <CloseButton
-        aria-label={`${tContactInfo("DeleteAction")}: ${label}`}
-        disabled={disabled}
-        onClick={onRemove}
-        // The field would lose the focus first and show an error that is about to go.
-        onMouseDown={(event) => event.preventDefault()}
-        size="md"
+      <InputButtons
+        buttons={[
+          {
+            disabled,
+            icon: <IconX />,
+            id: "remove",
+            // Without this, the field blurs first and shows an error that is about to go.
+            keepsInputFocus: true,
+            label: `${tContactInfo("DeleteAction")}: ${label}`,
+            onClick: onRemove,
+          },
+        ]}
       />
     ),
   };

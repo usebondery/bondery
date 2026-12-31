@@ -112,7 +112,9 @@ export {
   loadImage,
 } from "#ImageCropper/index.js";
 export {
+  buttonSectionWidth,
   type InputButton,
+  InputButtons,
   InputWithButtons,
   type InputWithButtonsProps,
   inputButtonSize,
