@@ -28,8 +28,16 @@ const VARIANTS = {
     note: "Shows why you want it.",
     text: "Your Bondery contacts join your phone’s address book. Changes sync both ways.",
   },
+  D: {
+    heading: "Bondery in your contacts app",
+    motion: "The apps move out from behind Bondery once, when the dialog opens.",
+    name: "D. The apps",
+    note: "Shows that it works with the app you have.",
+    text: "Changes sync both ways. Android connects through the DAVx⁵ app.",
+  },
 };
-const LETTERS = Object.keys(VARIANTS);
+/** The newest idea is first. */
+const LETTERS = ["D", "A", "B", "C"];
 
 function message(variant) {
   const { heading, text } = VARIANTS[variant];
@@ -79,7 +87,7 @@ function render(kit) {
   );
   return [
     kit.section(
-      "1. Three ideas",
+      "1. Four ideas",
       "The steps, buttons and warning are the same.",
       kit.row(...phones),
     ),

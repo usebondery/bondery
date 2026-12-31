@@ -65,7 +65,17 @@ img.carddav-mark { background: none; }
 .carddav-answer [data-call="accept"] { background: rgb(47 158 68); }
 .carddav-stage[data-live] .carddav-call { animation: carddav-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 @keyframes carddav-rise { from { translate: 0 32px; } }
+.carddav-apps { display: flex; gap: 14px; align-items: center; justify-content: center; padding-block: 20px 12px; }
+.carddav-apps .carddav-node { z-index: 1; }
+.carddav-app { flex: none; inline-size: 44px; block-size: 44px; object-fit: contain; }
+.carddav-app:is(:first-child, :last-child) { inline-size: 36px; block-size: 36px; }
+.wf-phone[style*="320px"] .carddav-apps { gap: 10px; }
+.carddav-apps[data-live] .carddav-app { --from: 72px; animation: carddav-spread 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.carddav-apps[data-live] .carddav-app:is(:first-child, :last-child) { --from: 122px; }
+.carddav-apps[data-live] .carddav-node ~ .carddav-app { animation-name: carddav-spread-back; }
+@keyframes carddav-spread { from { opacity: 0; translate: var(--from) 0; } }
+@keyframes carddav-spread-back { from { opacity: 0; translate: calc(-1 * var(--from)) 0; } }
 @media (prefers-reduced-motion: reduce) {
-  :is(.carddav-twins, .carddav-stage)[data-live] * { animation: none !important; }
+  :is(.carddav-apps, .carddav-twins, .carddav-stage)[data-live] * { animation: none !important; }
 }
 `;

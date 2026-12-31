@@ -1,11 +1,16 @@
 import { readFileSync } from "node:fs";
 
-const CONTACTS_APP = readFileSync(
-  new URL("../../../packages/branding/src/assets/brands/ios-contacts.svg", import.meta.url),
-).toString("base64");
+const BRANDS_DIR = new URL("../../../packages/branding/src/assets/brands/", import.meta.url);
+/** Apps that show Bondery contacts. The two in the middle of the list are next to Bondery. */
+const APPS = ["samsung", "ios-contacts", "google-contacts", "thunderbird"];
 const PEOPLE = ["first", "second", "third"];
 const OLD_NUMBER = "020 7946 0142";
 const NEW_NUMBER = "020 7946 0815";
+
+function appMark(name, className) {
+  const svg = readFileSync(new URL(`${name}.svg`, BRANDS_DIR)).toString("base64");
+  return `<img class="${className}" alt="" src="data:image/svg+xml;base64,${svg}">`;
+}
 
 /**
  * A: Bondery and a phone with a dot that travels between them, both ways. It has the nodes and the
@@ -29,7 +34,7 @@ function twinCards(isLive) {
     <span class="carddav-number"><i>${OLD_NUMBER}</i><em>${NEW_NUMBER}</em></span>
   </div>`;
   const bondery = '<span class="carddav-mark"></span>';
-  const contacts = `<img class="carddav-mark" alt="" src="data:image/svg+xml;base64,${CONTACTS_APP}">`;
+  const contacts = appMark("ios-contacts", "carddav-mark");
   return `<div class="carddav-twins"${isLive ? " data-live" : ""}>${card("bondery", bondery, "Bondery")}${card("phone", contacts, "Phone")}</div>`;
 }
 
@@ -43,10 +48,19 @@ function incomingCall(kit, isLive) {
   </div></div>`;
 }
 
+/** D: Bondery between the contacts apps that it works with. They move out from behind it once. */
+function appRow(isLive) {
+  const marks = APPS.map((name) => appMark(name, "carddav-app"));
+  const bondery = '<span class="carddav-node"><i></i></span>';
+  const row = [...marks.slice(0, 2), bondery, ...marks.slice(2)].join("");
+  return `<div class="carddav-apps"${isLive ? " data-live" : ""}>${row}</div>`;
+}
+
 export function drawVisual(kit, variant, isLive = false) {
   return {
     A: () => syncLine(isLive),
     B: () => twinCards(isLive),
     C: () => incomingCall(kit, isLive),
+    D: () => appRow(isLive),
   }[variant]();
 }
