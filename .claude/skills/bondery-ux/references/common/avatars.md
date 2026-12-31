@@ -18,7 +18,9 @@ To let the user change a photo, use `PhotoButton` from `@bondery/mantine-next`. 
 
 - A new person has no id yet. Keep the crop in the form, create the person, then upload. When only the upload fails, keep the person and say that the photo is missing.
 
-- The whole photo is the button. `PhotoButton` draws a camera at the bottom right, because a phone has no hover that shows that the photo can change. Do not add a second icon. A photo that the user cannot change has no camera.
+- The whole photo is the button, and so is the camera that `PhotoButton` draws at the bottom right. With a mouse, the camera shows on hover, on keyboard focus and while the menu is open. On a touch screen it always shows, because there is no hover. Do not add a second icon.
+- While a file is over the photo, the drop circle fades in and the camera fades out. See [motion.md](./motion.md#every-state-both-ways).
+- A photo that the user cannot change has no camera.
 - With a photo, a click opens a menu on desktop and a sheet on a phone: Upload new photo, Adjust photo, then Remove photo in its own group.
 - Without a photo, a click opens the file picker at once.
 - `ImageCropper` fits the photo in a circle. `cropImage` returns a square JPEG, because phones and exports do not show a circle.

@@ -126,6 +126,39 @@ test.describe("create person", () => {
     await expect(form.getByLabel("Link", { exact: true })).toHaveCount(1);
   });
 
+  test("shows the camera on hover and swaps it for the drop circle", async ({ page }) => {
+    const form = await openForm(page);
+    const photo = form.getByRole("button", { name: "Upload new photo" });
+    const camera = photo.locator(".photoButtonBadge");
+    const dropCircle = photo.locator(".photoButtonOverlay");
+    await expect(camera).toHaveCSS("opacity", "0");
+    await expect(dropCircle, "mounted at rest, so it can fade").toHaveCSS("opacity", "0");
+
+    await photo.hover();
+    await expect(camera).toHaveCSS("opacity", "1");
+    const box = await camera.boundingBox();
+    const chooser = page.waitForEvent("filechooser");
+    // Right edge of the camera, outside the circle of the photo.
+    await camera.click({ position: { x: (box?.width ?? 0) - 2, y: (box?.height ?? 0) / 2 } });
+    await chooser;
+
+    const drag = (type: "dragleave" | "dragover") =>
+      photo.evaluate((element, eventType) => {
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(new File(["x"], "ada.png", { type: "image/png" }));
+        element.dispatchEvent(
+          new DragEvent(eventType, { bubbles: true, cancelable: true, dataTransfer }),
+        );
+      }, type);
+    await photo.hover();
+    await drag("dragover");
+    await expect(dropCircle).toHaveCSS("opacity", "1");
+    await expect(camera).toHaveCSS("opacity", "0");
+    await drag("dragleave");
+    await expect(dropCircle).toHaveCSS("opacity", "0");
+    await expect(camera).toHaveCSS("opacity", "1");
+  });
+
   test("keeps the entries when the save fails", async ({ page }) => {
     const form = await openForm(page);
     await page.route("**/api/contacts", (route) =>

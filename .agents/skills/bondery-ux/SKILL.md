@@ -46,6 +46,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - A webapp calendar day is local `YYYY-MM-DD` from `@bondery/helpers/date`. Biome plugin `use-local-calendar-date` rejects `toISOString().slice(0, 10)` and `valueFormat={dateInputValueFormat()}` — see [date-inputs.md](references/desktop/date-inputs.md)
 - A toggle, count, or loading label must not move siblings. Disable unused items. Do not remove them if removal shifts the layout — see [layout-stability.md](references/common/layout-stability.md)
 - An interactive control uses `var(--control-transition)` and `var(--disabled-opacity)`. Enable and disable fades. Do not hardcode an opacity — see [motion.md](references/common/motion.md)
+- Each state change that the user can see has a transition, in and out: drag over, selected, open, error. Keep the layer mounted, because conditional rendering cannot fade — see [motion.md](references/common/motion.md#every-state-both-ways)
 - Keyboard shortcut display uses `Kbd` from `@bondery/mantine-next` — not `@mantine/core`
 - Mark a required or optional field only when the form mixes the two. Use an asterisk or "(optional)", never both — see [forms-validation.md](references/common/forms-validation.md#required-and-optional-marks)
 - Every field has a visible label. A placeholder is an example ("e.g. …") or a picker action ("Select date…") — see [forms-validation.md](references/common/forms-validation.md#placeholders)
@@ -115,4 +116,5 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] Start and end date fields cannot cross. The other field disables days outside the bound, and the input shows the selected day. See [date-inputs.md](references/desktop/date-inputs.md)
 - [ ] A control that updates a number, label, or sibling content does not move other controls. Disable unused items instead of removing them. See [layout-stability.md](references/common/layout-stability.md)
 - [ ] A control that can enable or disable fades through `var(--control-transition)` and uses `var(--disabled-opacity)`. See [motion.md](references/common/motion.md)
+- [ ] You listed the states of the component and watched each change in the browser, in and out. No layer appears or goes in one frame, unless [motion.md](references/common/motion.md#every-state-both-ways) says that it can
 - [ ] A filter menu has Reset at the top. Reset clears every filter in that menu. See [filter-menus.md](references/desktop/filter-menus.md)
