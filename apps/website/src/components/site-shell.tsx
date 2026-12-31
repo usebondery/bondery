@@ -1,28 +1,19 @@
 import { Box, Flex } from "@mantine/core";
 import type { CSSProperties, ReactNode } from "react";
+import { PageContainer } from "@/components/page-container";
 import { PageTopSpacer } from "@/components/page-top-spacer";
 
 /**
- * Outer width for every page type and for the header and footer pills.
- * One number keeps the three edges aligned.
+ * Width, centring, and inset for the header pill and the footer pill. The pills
+ * are frames around the page. Page content takes its width from `PageContainer`.
  */
-const SITE_MAX_WIDTH = 1440;
-
-/**
- * Horizontal inset from the viewport edge. The header and footer pills shrink by
- * this much, so `SiteShell` must shrink by the same amount or it overflows them
- * on viewports narrower than the max width.
- */
-const SITE_INSET = {
-  base: "calc(100% - var(--mantine-spacing-xs) * 2)",
-  md: "calc(100% - var(--mantine-spacing-xl) * 2)",
-} as const;
-
-/** Width, centring, and inset for the header pill, the footer pill, and `SiteShell`. */
 const siteFrameProps = {
-  maw: SITE_MAX_WIDTH,
+  maw: 1440,
   mx: "auto",
-  w: SITE_INSET,
+  w: {
+    base: "calc(100% - var(--mantine-spacing-xs) * 2)",
+    md: "calc(100% - var(--mantine-spacing-xl) * 2)",
+  },
 } as const;
 
 interface SiteShellProps {
@@ -50,8 +41,8 @@ function track(width: string): CSSProperties {
 /**
  * Page width, top gap, and up to three columns.
  *
- * The box matches the header and footer pills, so all three share one width and
- * one inset. `children` go in the center column. With no side slots, the center
+ * The width and side gap come from `PageContainer`, so docs and legal pages line
+ * up with the landing page. `children` go in the center column. With no side slots, the center
  * takes the full width. A hidden or empty slot leaves no track and no gap.
  * The shell adds the page gap below the header. A side slot holds its own sticky box.
  * Rows stretch, so a sticky rail has room to move.
@@ -64,9 +55,9 @@ function SiteShell({
   rightWidth = "15rem",
 }: SiteShellProps) {
   return (
-    <Box data-site-shell="" {...siteFrameProps} px="xs">
+    <PageContainer data-site-shell="">
       <PageTopSpacer />
-      <Flex data-site-shell-body="" gap="xl" px="md">
+      <Flex data-site-shell-body="" gap="xl">
         {left !== undefined ? (
           <Box data-site-shell-left="" style={track(leftWidth)} visibleFrom="lg">
             {left}
@@ -81,8 +72,8 @@ function SiteShell({
           </Box>
         ) : null}
       </Flex>
-    </Box>
+    </PageContainer>
   );
 }
 
-export { SITE_INSET, SITE_MAX_WIDTH, SiteShell, siteFrameProps };
+export { SiteShell, siteFrameProps };

@@ -1,5 +1,5 @@
 import { ButtonLink } from "@bondery/mantine-next";
-import { Container } from "@mantine/core";
+import { PageContainer } from "@/components/page-container";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { hrefWebappLogin } from "@/lib/navigation/href/webapp";
 import { Reveal } from "./features/Reveal";
@@ -25,11 +25,10 @@ export async function Pricing() {
   ] as const;
 
   return (
-    <Container
+    <PageContainer
       bg="var(--mantine-color-body)"
       fluid
       id={LANDING_SECTION_IDS.pricing}
-      px="md"
       py={{
         base: "calc(var(--mantine-spacing-lg) * 2)",
         lg: "calc(var(--mantine-spacing-lg) * 3)",
@@ -67,6 +66,6 @@ export async function Pricing() {
           />
         </div>
       </Reveal>
-    </Container>
+    </PageContainer>
   );
 }

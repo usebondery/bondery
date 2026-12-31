@@ -1,6 +1,7 @@
 import { ActionIconLink, hrefAssert } from "@bondery/mantine-next";
-import { Avatar, Card, Container, Flex, Group, Stack, Text, Title } from "@mantine/core";
+import { Avatar, Card, Flex, Group, Stack, Text, Title } from "@mantine/core";
 import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
+import { PageContainer } from "@/components/page-container";
 import { buildTeamMembers, type TeamMember } from "@/data/team";
 import { getWebsiteLandingTranslations } from "@/lib/i18n/generated/hooks.server";
 import { LANDING_SECTION_IDS } from "./sectionIds";
@@ -63,7 +64,7 @@ export async function Team({ title }: TeamProps) {
   const members = buildTeamMembers(tMembers);
 
   return (
-    <Container id={LANDING_SECTION_IDS.team} mb="xl" py="xl" size="lg">
+    <PageContainer id={LANDING_SECTION_IDS.team} mb="xl" py="xl" size="lg">
       <Title fw={700} fz="1.875rem" mb="3rem" order={2} ta="center">
         {title ?? tTeam("Title")}
       </Title>
@@ -72,6 +73,6 @@ export async function Team({ title }: TeamProps) {
           <TeamCard key={member.name} member={member} />
         ))}
       </Flex>
-    </Container>
+    </PageContainer>
   );
 }

@@ -1,7 +1,7 @@
 ---
 title: "Changelog Unreleased"
 hidden: true
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 ---
 
 ## [Unreleased]
@@ -29,17 +29,21 @@ last_updated: 2026-12-30
 - Web app on a phone: a round search button at the bottom left opens search and the keyboard on every page except a chat. Search in the menu stays.
 - Web app: Settings has one page per topic: Profile, Preferences, Tags, Subscription, Advanced, Sources, Destinations and Two-way connections. On a phone, Settings is a list that opens each page. On a computer, the list is a second sidebar beside the page. Each setting has its own row, and old links to a part of Settings still work.
 - Web app: Sources holds the browser extension and the one-time imports, Destinations holds the export, and Two-way connections holds AI assistants (MCP), your phone and computer (CardDAV) and API keys. The product analytics switch is now under Advanced. Sign out and Delete account are at the end of Profile.
-- Web app: Tags in Settings is a list. Each row shows the color, the name, how many people have the tag and up to three of their photos. Tap a row to edit the tag. Create new tag is above the list. When the tags do not load, the page says so and offers Retry. Before, it looked as if you had no tags.
+- Web app: Tags in Settings is a list. Each row shows the color, the name, how many people have the tag and up to three of their photos. The three-dot menu on a row holds Edit and Delete. Create new tag is above the list. When the tags do not load, the page says so and offers Retry. Before, it looked as if you had no tags.
 - Web app: Two-way connections shows every connected assistant, device and API key on the page. Before, assistants and devices were inside dialogs. Passkeys, API keys and devices show their name and when you last used them, and the three-dot menu holds Rename and Delete.
 - Web app: group cards have a soft tint of the group color, with the emoji, the name, the number of people and their photos. A dashed tile at the end of the Groups page creates a group. On a phone, two cards fit side by side.
 - Web app: the groups on a person page show how many people are in each group. Before, only that person was counted.
 - Web app: a group page starts with the emoji, name and description of the group on a tint of its color. Edit, Duplicate and Delete are in the three-dot menu there. The Groups page no longer puts its content in a card.
 - Web app: the LinkedIn enrichment card looks the same on a person page and on Fix & merge, and its button is full width on a phone. On Fix & merge, Refresh is beside the Active and Hidden switch.
-- Web app: Log in, Confirm it's you and Connect an app have a new look. Email has its own step, and a picture shows where you are. The method you used last stands out, with a Last used label inside its button. The order of the methods stays the same on every visit. When a login link has expired, a page says so and offers a new one.
+- Web app: Log in, Confirm it's you and Connect an app have a new look. Email has its own step, and a picture shows where you are. The picture changes smoothly from step to step, and the envelope opens when the link is sent. The method you used last stands out, with a Last used label inside its button. The order of the methods stays the same on every visit. When a login link has expired, a page says so and offers a new one.
 - Web app: important dates on a person page are rows with a calendar icon, the reminder, and a label that shows how soon the date is. Hover over the calendar icon to read the full date. Tap a row to edit it.
 - Web app: the addresses of a person share one card with a map. Tap an address to see it on the map. Each pin shows the emoji of its address, and its tooltip has the type and the address. The three-dot menu copies it, opens it in Google Maps, Mapy.com or Waze, or makes it the preferred one.
 - Web app: a person page has the buttons Add date, Add address and Add relationship. Each opens a form with Save, and nothing is added before you save.
-- Web app: before you connect an app, the page names the app and your account, and offers Read only or Full access with what each one allows. Known apps such as Claude, ChatGPT and Cursor show their logo. After you approve, a green check shows that the app is connected, and then you go back to it. If the app is outside the browser, the page stays and says so. On a phone, Approve and Deny are at the bottom of the screen. Confirm it's you says what you are about to do, and shows the account with its photo, name and email.
+- Web app: before you connect an app, the page names the app, shows your account with its photo, name and email, and offers Read only or Full access with what each one allows. Known apps such as Claude, ChatGPT and Cursor show their logo. After you approve, a green check shows that the app is connected, and then you go back to it. If the app is outside the browser, the page stays and says so. On a phone, Approve and Deny are at the bottom of the screen. Confirm it's you says what you are about to do, and shows the account with its photo, name and email.
+- Web app: when you create an API key, you choose Read only or Full access from the same cards as when you connect an app.
+- Web app: the MCP setup window shows the MCP URL and the install buttons. The mcp.json text is now only in the docs.
+- Website: every page starts at the same distance from the side of the screen. Before, the docs and the legal pages had a much larger gap on a phone than the landing page. The theme switch in the footer shows names beside the icons, as in the web app.
+- API and MCP: the MCP server now tells assistants its display name, Bondery MCP.
 - Web app: you can ask for a new login link after 20 seconds. Before, it was 30.
 - Web app and website: the loading ring has rounded ends.
 - Web app: the buttons in onboarding look and sit like the buttons in every other dialog.
