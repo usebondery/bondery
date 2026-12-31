@@ -2,21 +2,19 @@
 import { ADA } from "../person/parts.mjs";
 
 const EN = {
-  add: "Add to Bondery",
+  add: "Create",
   createMore: "Create more",
   email: "Email",
   link: "Link",
-  name: "Full name",
   phone: "Phone",
   title: "Create person",
 };
 /** From the German catalog. Its labels are longer than the English ones. */
 const DE = {
-  add: "Zu Bondery hinzufügen",
+  add: "Erstellen",
   createMore: "Weitere erstellen",
   email: "E-Mail",
   link: "Link",
-  name: "Vollständiger Name",
   phone: "Telefon",
   title: "Person erstellen",
 };
@@ -35,13 +33,12 @@ function createFields(kit) {
     return `<span class="create-face" data-state="${state}"><i>${inside}</i><span>${kit.icon("Camera", { size: 15 })}</span></span>`;
   };
 
-  const nameRow = ({ initials, isFocused, photoState = "initials", text = EN, value = ADA.name }) =>
+  const nameRow = ({ initials, isFocused, photoState = "initials", value = ADA.name }) =>
     box(
       "name",
       face(value ? photoState : "empty", initials),
       kit.field({
         isFocused,
-        label: `${text.name} <em>*</em>`,
         value: value ? typed(value, isFocused) : hint(EXAMPLE_NAME),
       }),
     );

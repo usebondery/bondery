@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Pridať do Bondery",
     "Cancel": "Zrušiť",
     "CouldNotCreate": "Nepodarilo sa pridať {name}",
+    "Create": "Vytvoriť",
     "CreatedTitle": "Pridané {name}",
     "CreateFailed": "Nepodarilo sa vytvoriť kontakt. Skúste to prosím znova.",
     "ErrorTitle": "Nepodarilo sa pridať osobu",

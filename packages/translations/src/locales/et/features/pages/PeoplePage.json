@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Lisa Bonderysse",
     "Cancel": "Tühista",
     "CouldNotCreate": "{name} ei õnnestunud lisada",
+    "Create": "Loo",
     "CreatedTitle": "Lisatud {name}",
     "CreateFailed": "Kontakti loomine ei õnnestunud. Proovi uuesti.",
     "ErrorTitle": "Isikut ei õnnestunud lisada",

@@ -252,7 +252,7 @@ function extremes(kit, parts) {
         ...people,
         kit.modal(
           { icon: "UserPlus", title: DE.title },
-          nameRow({ text: DE }),
+          nameRow({}),
           phone({ text: DE }),
           addRow(DE),
           footer({ text: DE }),

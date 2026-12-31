@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Dodati u Bondery",
     "Cancel": "Odustati",
     "CouldNotCreate": "{name} se nije moglo dodati",
+    "Create": "Stvoriti",
     "CreatedTitle": "{name} je dodan",
     "CreateFailed": "Stvaranje kontakta nije uspjelo. Pokušaj ponovno.",
     "ErrorTitle": "Nije moguće dodati osobu",

@@ -31,14 +31,16 @@ Stop at the first match:
 
 Do not use the two marks in one form. Do not put "optional" in a placeholder. See [Placeholders](#placeholders).
 
-| Form             | Fields that count                               | Marks                |
-| ---------------- | ----------------------------------------------- | -------------------- |
-| Create API key   | Label                                           | None                 |
-| Add relationship | Person and type, both required                  | None                 |
-| Feedback         | Two text fields, both optional                  | None                 |
-| Log interaction  | Title and participants required, notes optional | "Notes (optional)"   |
-| Create person    | Name required, added details optional           | Asterisk on the name |
-| Add group        | Label required, description and people optional | Asterisk on label    |
+| Form             | Fields that count                               | Marks              |
+| ---------------- | ----------------------------------------------- | ------------------ |
+| Create API key   | Label                                           | None               |
+| Add relationship | Person and type, both required                  | None               |
+| Feedback         | Two text fields, both optional                  | None               |
+| Log interaction  | Title and participants required, notes optional | "Notes (optional)" |
+| Create person    | Name required, added details optional           | None, see below    |
+| Add group        | Label required, description and people optional | Asterisk on label  |
+
+**Exception: Create person.** Its name field has no visible label and no asterisk. It is the only field when the form opens, it has the focus, and the title and the photo say what it is for. It keeps `required` and an `aria-label`, and Create stays off until there is a name. Do not copy this to a form that opens with two or more fields.
 
 ### In Mantine
 
@@ -56,7 +58,7 @@ The shared mobile fields cannot show an asterisk, and most have only a placehold
 
 ## Placeholders
 
-1. **Every field has a visible label.** A placeholder never replaces it. Exceptions: search, chat and inline editing.
+1. **Every field has a visible label.** A placeholder never replaces it. Exceptions: search, chat, inline editing, and the name in Create person.
 2. **Use a placeholder only when it adds something:** an example or a format. If it repeats the label, leave it empty.
 3. **Write an example or a format with "e.g."** and no comma after it: "e.g. Family, Work", "e.g. you@example.com".
 4. **In a picker, use a verb and end with `…`:** "Select date…", "Add people…". The `…` shows that an action follows.

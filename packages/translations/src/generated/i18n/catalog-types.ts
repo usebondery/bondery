@@ -2216,9 +2216,9 @@ export type PageHeaderCatalog = {
 
 export type PeoplePageCatalog = {
   AddContactModal: {
-    AddToBondery: string;
     Cancel: string;
     CouldNotCreate: string;
+    Create: string;
     CreatedTitle: string;
     CreateFailed: string;
     ErrorTitle: string;

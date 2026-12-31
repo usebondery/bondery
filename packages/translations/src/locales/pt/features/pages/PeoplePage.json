@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Adicionar ao Bondery",
     "Cancel": "Cancelar",
     "CouldNotCreate": "Não foi possível adicionar {name}",
+    "Create": "Criar",
     "CreatedTitle": "{name} adicionado",
     "CreateFailed": "Não foi possível criar o contacto. Tente novamente.",
     "ErrorTitle": "Não foi possível adicionar a pessoa",

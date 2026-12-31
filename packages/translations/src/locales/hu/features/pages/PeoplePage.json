@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Hozzáadás a Bonderyhez",
     "Cancel": "Mégse",
     "CouldNotCreate": "{name} nem adható hozzá",
+    "Create": "Létrehozás",
     "CreatedTitle": "{name} hozzáadva",
     "CreateFailed": "A kapcsolat létrehozása nem sikerült. Próbáld újra.",
     "ErrorTitle": "Nem sikerült hozzáadni a személyt",

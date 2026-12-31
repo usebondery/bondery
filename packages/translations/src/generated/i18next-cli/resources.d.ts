@@ -1196,9 +1196,9 @@ export default interface Resources {
   },
   "features/pages/PeoplePage": {
     "AddContactModal": {
-      "AddToBondery": "Add to Bondery",
       "Cancel": "Cancel",
       "CouldNotCreate": "Couldn't add {name}",
+      "Create": "Create",
       "CreateFailed": "Failed to create contact. Please try again.",
       "CreatedTitle": "{name} added",
       "ErrorTitle": "Couldn't add the person",

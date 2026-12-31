@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Adaugă în Bondery",
     "Cancel": "Anula",
     "CouldNotCreate": "Nu s-a putut adăuga {name}",
+    "Create": "Crea",
     "CreatedTitle": "S-a adăugat {name}",
     "CreateFailed": "Nu s-a putut crea contactul. Încearcă din nou.",
     "ErrorTitle": "Nu s-a putut adăuga persoana",

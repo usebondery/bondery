@@ -86,7 +86,7 @@ test.describe("create person", () => {
     const created = page.waitForRequest(
       (request) => request.method() === "POST" && request.url().endsWith("/api/contacts"),
     );
-    await form.getByRole("button", { name: "Add to Bondery" }).click();
+    await form.getByRole("button", { exact: true, name: "Create" }).click();
     expect((await created).postDataJSON()).toMatchObject({
       firstName: "Ada",
       instagram: "ada.lovelace",
@@ -104,7 +104,7 @@ test.describe("create person", () => {
   test("shows an error for an incomplete email and ignores an empty field", async ({ page }) => {
     const form = await openForm(page);
     await form.getByLabel("Full name").fill(NAME);
-    const submit = form.getByRole("button", { name: "Add to Bondery" });
+    const submit = form.getByRole("button", { exact: true, name: "Create" });
 
     await form.getByRole("button", { name: "Add: Email" }).click();
     await expect(submit).toBeEnabled();
@@ -132,7 +132,7 @@ test.describe("create person", () => {
       route.request().method() === "POST" ? route.abort() : route.fallback(),
     );
     await form.getByLabel("Full name").fill(NAME);
-    await form.getByRole("button", { name: "Add to Bondery" }).click();
+    await form.getByRole("button", { exact: true, name: "Create" }).click();
     await expect(form.getByRole("alert")).toContainText(`Couldn't add ${NAME}`);
     await expect(form.getByLabel("Full name")).toHaveValue(NAME);
   });

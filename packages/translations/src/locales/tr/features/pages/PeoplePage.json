@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Bondery’ye ekle",
     "Cancel": "İptal",
     "CouldNotCreate": "{name} eklenemedi",
+    "Create": "Oluştur",
     "CreatedTitle": "{name} eklendi",
     "CreateFailed": "Kişi oluşturulamadı. Yeniden dene.",
     "ErrorTitle": "Kişi eklenemedi",

@@ -204,7 +204,7 @@ export function AddContactForm({
   return (
     <form noValidate onSubmit={form.onSubmit(handleSubmit)}>
       <Stack>
-        <Group align="flex-end" gap="md" wrap="nowrap">
+        <Group gap="md" wrap="nowrap">
           <EditablePhoto
             disabled={isSubmitting}
             name={fullName.trim()}
@@ -220,8 +220,9 @@ export function AddContactForm({
             size={PHOTO_SIZE}
           />
           <TextInput
+            // No visible label or asterisk: the title and the photo already say what goes here.
+            aria-label={t("AddContactModal.FullNameInput")}
             key={form.key("fullName")}
-            label={t("AddContactModal.FullNameInput")}
             maxLength={CONTACT_FIELD_MAX_LENGTHS.fullName}
             placeholder={`${exampleName.firstName} ${exampleName.lastName}`}
             required
@@ -292,7 +293,7 @@ export function AddContactForm({
 
         <ModalFooter
           actionDisabled={isSubmitting || !canSubmit}
-          actionLabel={t("AddContactModal.AddToBondery")}
+          actionLabel={t("AddContactModal.Create")}
           actionLeftSection={!isSubmitting ? <IconUserPlus size={16} /> : undefined}
           actionLoading={isSubmitting}
           actionType="submit"

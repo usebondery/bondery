@@ -53,7 +53,7 @@ Row 7 differs by size for a reason. A desktop dialog has an empty place beside t
 const isPhone = useMediaQuery(PHONE_MEDIA_QUERY, false, { getInitialValueInEffect: false });
 
 <ModalFooter
-  actionLabel={t("AddToBondery")}
+  actionLabel={t("Create")}
   {...(isPhone ? {} : { cancelLabel: t("Cancel"), onCancel: closeModal })}
 />;
 ```

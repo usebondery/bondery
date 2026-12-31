@@ -1,8 +1,8 @@
 {
   "AddContactModal": {
-    "AddToBondery": "Legg til i Bondery",
     "Cancel": "Avbryt",
     "CouldNotCreate": "Kunne ikke legge til {name}",
+    "Create": "Opprett",
     "CreatedTitle": "{name} lagt til",
     "CreateFailed": "Kunne ikke opprette kontakten. Prøv igjen.",
     "ErrorTitle": "Kunne ikke legge til personen",
