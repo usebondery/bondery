@@ -24,7 +24,8 @@
       "support",
       "Support",
       "System",
-      "Type"
+      "Type",
+      "Zoom"
     ],
     "de": [
       "Apps",
@@ -53,7 +54,8 @@
       "Tags",
       "Text",
       "URL/Hostname",
-      "Website"
+      "Website",
+      "Zoom"
     ],
     "el": ["Backend: {status}"],
     "es": [
@@ -64,7 +66,8 @@
       "Chats",
       "No",
       "Total",
-      "Total: {count}"
+      "Total: {count}",
+      "Zoom"
     ],
     "et": ["Filter", "Import", "Info", "Link", "Partner", "Server"],
     "fr": [
@@ -90,9 +93,11 @@
       "Nature",
       "Navigation",
       "Pause",
+      "Photo",
       "Sources",
       "Total",
-      "Type"
+      "Type",
+      "Zoom"
     ],
     "hr": ["Partner", "Status"],
     "hu": ["{app} import", "Partner"],
@@ -106,7 +111,8 @@
       "Onboarding",
       "Password",
       "Repository",
-      "Server"
+      "Server",
+      "Zoom"
     ],
     "lv": ["Sports"],
     "nb": [
@@ -122,9 +128,11 @@
       "Server",
       "Status",
       "System",
-      "Type"
+      "Type",
+      "Zoom"
     ],
     "nl": [
+      "->is",
       "Account",
       "Apps",
       "Backend: {status}",
@@ -133,9 +141,8 @@
       "Feedback",
       "Home",
       "Chats",
-      "->is",
-      "is",
       "Info",
+      "is",
       "Label",
       "Link",
       "Links",
@@ -151,10 +158,19 @@
       "School",
       "Status",
       "Type",
-      "Website"
+      "Website",
+      "Zoom"
     ],
     "pl": ["Backend: {status}", "Status", "System"],
-    "pt": ["Backend: {status}", "Latitude", "Longitude", "Offline", "Total", "Total: {count}"],
+    "pt": [
+      "Backend: {status}",
+      "Latitude",
+      "Longitude",
+      "Offline",
+      "Total",
+      "Total: {count}",
+      "Zoom"
+    ],
     "ro": [
       "Backend: {status}",
       "contact",
@@ -168,7 +184,8 @@
       "Server",
       "Text",
       "Total",
-      "Total: {count}"
+      "Total: {count}",
+      "Zoom"
     ],
     "sk": ["Backend: {status}", "Filter", "Import", "Offline", "Server", "Text"],
     "sl": ["Backend: {status}", "Filter", "Partner"],

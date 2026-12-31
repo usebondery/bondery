@@ -4,7 +4,7 @@ import { createPhotoParts } from "./photo/parts.mjs";
 import { phoneSections } from "./photo/phone.mjs";
 
 export const title = "Photo of a person";
-export const status = "proposed";
+export const status = "built";
 
 export function render(kit) {
   const parts = createPhotoParts(kit);

@@ -9,7 +9,6 @@ interface ContactAvatarProps {
   contactName: string;
   firstName?: string | null;
   lastName?: string | null;
-  onClick?: () => void;
   size?: number | "xs" | "sm" | "md" | "lg" | "xl";
   style?: React.CSSProperties;
 }
@@ -21,7 +20,6 @@ interface ContactAvatarProps {
  * @param firstName - First name for deterministic color computation
  * @param lastName - Last name for deterministic color computation
  * @param size - Size of the avatar in pixels (default: 120)
- * @param onClick - Optional click handler
  * @param style - Optional additional styles
  */
 export function ContactAvatar({
@@ -31,7 +29,6 @@ export function ContactAvatar({
   lastName,
   size,
   className,
-  onClick,
   style,
 }: ContactAvatarProps) {
   return (
@@ -39,7 +36,6 @@ export function ContactAvatar({
       className={className}
       color={getAvatarColorFromName(firstName, lastName)}
       name={contactName}
-      onClick={onClick}
       radius="xl"
       size={size}
       src={avatarUrl}

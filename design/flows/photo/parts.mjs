@@ -1,6 +1,5 @@
 import { ADA, CHANNELS, createParts, EDIT_TILE, NOTE } from "../person/parts.mjs";
 
-const UPLOAD = ["Upload", "Upload photo"];
 const UPLOAD_NEW = ["Upload", "Upload new photo"];
 const ADJUST = ["Crop", "Adjust photo"];
 const REMOVE = ["Trash", "Remove photo", "danger"];
@@ -12,12 +11,9 @@ function createPhotoParts(kit) {
   const person = createParts(kit);
 
   /** `state`: `photo`, `new` (after a new crop) or `initials`. */
-  const face = ({ hasBadge, size, state = "photo" }) => {
-    const badge = hasBadge
-      ? `<span class="photo-badge">${kit.icon("Camera", { size: 18 })}</span>`
-      : "";
+  const face = ({ size, state = "photo" }) => {
     const text = state === "initials" ? ADA.initials : "";
-    return `<span class="photo-face" data-state="${state}" style="--face:${size}px"><i>${text}</i>${badge}</span>`;
+    return `<span class="photo-face" data-state="${state}" style="--face:${size}px"><i>${text}</i></span>`;
   };
 
   const page = (state) => [
@@ -26,7 +22,7 @@ function createPhotoParts(kit) {
       {},
       box(
         "identity",
-        face({ hasBadge: true, size: 96, state }),
+        face({ size: 96, state }),
         `<h4>${ADA.name}</h4><p>${ADA.headline}</p><p>${ADA.location}</p>`,
         person.channels([...CHANNELS, EDIT_TILE]),
       ),
@@ -42,7 +38,7 @@ function createPhotoParts(kit) {
       {},
       box(
         "identity",
-        face({ hasBadge: true, size: 96 }),
+        face({ size: 96 }),
         `<h4>${ADA.name}</h4><p>${ADA.headline}</p><p>${ADA.location}</p>`,
         person.channels([...CHANNELS, EDIT_TILE]),
       ),
@@ -70,9 +66,8 @@ function createPhotoParts(kit) {
     );
 
   const preview = (state) => box("preview", face({ size: 144, state }));
-  const inlineError = (text) => box("error", kit.icon("AlertCircle", { size: 22 }), text);
 
-  return { actions, cropper, face, inlineError, myself, page, person, preview };
+  return { actions, cropper, face, myself, page, person, preview };
 }
 
-export { ADJUST, box, createPhotoParts, REMOVE, UPLOAD, UPLOAD_NEW };
+export { ADJUST, box, createPhotoParts, REMOVE, UPLOAD_NEW };

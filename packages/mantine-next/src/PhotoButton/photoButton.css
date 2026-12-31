@@ -1,0 +1,33 @@
+.photoButton {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: var(--control-transition);
+}
+
+.photoButton:hover {
+  filter: var(--active-filter);
+}
+
+.photoButtonOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: white;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--mantine-primary-color-filled) 72%, transparent);
+  border-radius: 50%;
+}
+
+/* An SVG, because a dashed CSS border has square ends. */
+.photoButtonRing {
+  position: absolute;
+  inset: -0.75rem;
+  fill: none;
+  stroke: var(--mantine-primary-color-filled);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1.2 2.8;
+}
