@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { drawStory } from "./story.mjs";
 
 const BRANDS_DIR = new URL("../../../packages/branding/src/assets/brands/", import.meta.url);
 /** Apps that show Bondery contacts. The two in the middle of the list are next to Bondery. */
@@ -56,11 +57,14 @@ function appRow(isLive) {
   return `<div class="carddav-apps"${isLive ? " data-live" : ""}>${row}</div>`;
 }
 
-export function drawVisual(kit, variant, isLive = false) {
+/** `step` is a step of the story in E. `live` moves the picture, in each idea. */
+export function drawVisual(kit, variant, step) {
+  const isLive = step === "live";
   return {
     A: () => syncLine(isLive),
     B: () => twinCards(isLive),
     C: () => incomingCall(kit, isLive),
     D: () => appRow(isLive),
+    E: () => drawStory(kit, appRow(false), step ?? "call"),
   }[variant]();
 }

@@ -1,3 +1,5 @@
+import { storyStyles } from "./story.mjs";
+
 export const styles = `
 .carddav-page { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 40px 20px; background: color-mix(in srgb, black 42%, var(--wf-body)); }
 .carddav-dialog { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; inline-size: 440px; max-inline-size: 100%; padding: 20px; background: var(--wf-body); border-radius: 16px; }
@@ -78,4 +80,4 @@ img.carddav-mark { background: none; }
 @media (prefers-reduced-motion: reduce) {
   :is(.carddav-apps, .carddav-twins, .carddav-stage)[data-live] * { animation: none !important; }
 }
-`;
+${storyStyles}`;
