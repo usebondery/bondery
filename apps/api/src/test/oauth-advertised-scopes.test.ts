@@ -1,10 +1,11 @@
 /**
- * Discovery advertises only scopes that a third-party client can get, and names the MCP server.
+ * Discovery advertises only scopes that a third-party client can get.
  *
  * MCP clients such as ChatGPT ask for the scopes that discovery lists. A listed scope that the
  * server refuses ends the sign-in with `invalid_scope` before the user sees a login page.
  *
- * No database: the app serves these documents from the auth configuration.
+ * No database: the app serves these documents from the auth configuration. The protected-resource
+ * document reads the resource row, so `auth-integration.test.ts` checks that one.
  */
 
 import assert from "node:assert/strict";
@@ -12,7 +13,6 @@ import { after, before, describe, it } from "node:test";
 import {
   betterAuthAuthorizationServerMetadataPaths,
   betterAuthOpenIdConfigurationPaths,
-  betterAuthProtectedResourceMetadataPaths,
 } from "@bondery/helpers/globals/paths";
 import type { FastifyInstance } from "fastify";
 import { API_ACCESS_SCOPE, MCP_OAUTH_SCOPES } from "../lib/auth/auth-public.js";
@@ -47,16 +47,6 @@ describe("scopes advertised by OAuth discovery", () => {
       const scopes = await advertisedScopes(path);
       assert.deepEqual(scopes, [...MCP_OAUTH_SCOPES], path);
       assert.equal(scopes.includes(API_ACCESS_SCOPE), false, path);
-    }
-  });
-
-  it("names the MCP server in the protected-resource metadata", async () => {
-    for (const path of betterAuthProtectedResourceMetadataPaths()) {
-      const response = await app.inject({ method: "GET", url: path });
-      assert.equal(response.statusCode, 200, `${path}: ${response.body}`);
-      const metadata = response.json() as { resource?: string; resource_name?: string };
-      assert.equal(metadata.resource_name, "Bondery MCP", path);
-      assert.ok(metadata.resource?.endsWith("/mcp"), `${path} must keep the plugin's document`);
     }
   });
 });

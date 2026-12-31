@@ -1,12 +1,13 @@
 "use client";
 
 import { buttonSectionWidth, InputButtons } from "@bondery/mantine-next";
-import { Input, InputWrapperContext } from "@mantine/core";
+import { Input } from "@mantine/core";
 import { IconX } from "@tabler/icons-react";
 import { cn } from "cn";
 import { type ReactNode, useState } from "react";
 import { contactFieldStyles } from "@/components/shared/contact-fields/contactFieldStyles";
 import { EmailField } from "@/components/shared/contact-fields/EmailField";
+import { OutsideInputWrapper } from "@/components/shared/contact-fields/OutsideInputWrapper";
 import { PhoneField } from "@/components/shared/contact-fields/PhoneField";
 import {
   useContactInfoTranslations,
@@ -75,7 +76,7 @@ function LinkField({
   return (
     <div className={cn(styles.link, contactFieldStyles.touch)}>
       {/* The label and the error of the surrounding Input.Wrapper belong to the text field. */}
-      <InputWrapperContext value={null}>
+      <OutsideInputWrapper>
         <LinkNetworkPicker
           className={styles.network}
           disabled={fieldProps.disabled}
@@ -85,7 +86,7 @@ function LinkField({
           }}
           value={link.network}
         />
-      </InputWrapperContext>
+      </OutsideInputWrapper>
       {isPhoneNetwork(link.network) ? (
         <div className={styles.number}>
           <PhoneField

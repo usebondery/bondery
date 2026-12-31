@@ -2,7 +2,7 @@
 
 import { getTelephoneReactMaskExpression, parsePhoneNumber } from "@bondery/helpers/phone";
 import { buttonSectionWidth } from "@bondery/mantine-next";
-import { Group, Input, InputWrapperContext } from "@mantine/core";
+import { Group, Input } from "@mantine/core";
 import { cn } from "cn";
 import type { ClipboardEvent, KeyboardEvent, ReactNode } from "react";
 import { IMaskInput } from "react-imask";
@@ -10,6 +10,7 @@ import { TelephonePrefixPicker } from "@/components/shared/TelephonePrefixPicker
 import { useContactInfoTranslations } from "@/lib/i18n/generated/hooks";
 import { readPastedPhone } from "@/lib/phone/readPastedPhone";
 import { contactFieldStyles as styles } from "./contactFieldStyles";
+import { OutsideInputWrapper } from "./OutsideInputWrapper";
 
 interface PhoneFieldProps {
   "aria-label"?: string;
@@ -89,7 +90,7 @@ export function PhoneField({
     <Group className={cn(styles.grow, styles.touch)} gap="xs" wrap="nowrap">
       <div className={styles.prefix}>
         {/* The label and the error of a surrounding Input.Wrapper belong to the number. */}
-        <InputWrapperContext value={null}>
+        <OutsideInputWrapper>
           <TelephonePrefixPicker
             ariaLabel={t("PhonePrefixAccessibilityLabel")}
             disabled={disabled}
@@ -98,7 +99,7 @@ export function PhoneField({
             size="sm"
             value={prefix}
           />
-        </InputWrapperContext>
+        </OutsideInputWrapper>
       </div>
       <Input
         aria-label={ariaLabel}
