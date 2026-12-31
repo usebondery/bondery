@@ -66,6 +66,15 @@
   pointer-events: none;
 }
 
+/* The lock can take the place of the slogan, which sits at the bottom of the panel on a phone. */
+.drawing[data-centered] {
+  margin-block: auto;
+}
+
+.drawing[data-centered][data-leaving] {
+  justify-content: center;
+}
+
 /* The tile under a drawing grows when the keyboard leaves. */
 .drawing > span {
   align-self: center;

@@ -11,9 +11,9 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ConfirmCard } from "@/components/auth/ConfirmCard";
 import type { LoginBusyAction } from "@/components/auth/SocialLoginCard";
+import { usePasskeyLogin } from "@/components/auth/usePasskeyLogin";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { stripTransientAuthErrorFromLocation } from "@/lib/auth/magic-link-urls";
-import { notifyPasskeyLoginError } from "@/lib/auth/notify-passkey-login-error";
 import {
   baIdentityMatchesBff,
   buildReconfirmMagicLinkUrls,
@@ -208,16 +208,6 @@ export function ConfirmClient({
     t,
   ]);
 
-  const goToSettingsIfFresh = async (): Promise<boolean> => {
-    const status = await checkConfirmIdentity(bff);
-    if (status === "ok") {
-      window.location.assign(settingsUrl);
-      return true;
-    }
-    showIdentityError(status);
-    return false;
-  };
-
   const handleOAuthLogin = async (provider: "github" | "linkedin") => {
     try {
       setBusyAction(provider);
@@ -247,21 +237,18 @@ export function ConfirmClient({
     }
   };
 
-  const handlePasskeyLogin = async () => {
-    try {
-      setBusyAction("passkey");
-      const { error } = await authClient.signIn.passkey();
-      if (error) {
-        notifyPasskeyLoginError(error, t);
-        return;
+  const { lock, logInWithPasskey } = usePasskeyLogin({
+    authClient,
+    resolveTarget: async () => {
+      const status = await checkConfirmIdentity(bff);
+      if (status === "ok") {
+        return settingsUrl;
       }
-      await goToSettingsIfFresh();
-    } catch (error) {
-      notifyPasskeyLoginError(error, t);
-    } finally {
-      setBusyAction(null);
-    }
-  };
+      showIdentityError(status);
+      return null;
+    },
+    setBusyAction,
+  });
 
   const handleEmailSubmit = async (email: string): Promise<boolean> => {
     try {
@@ -309,9 +296,10 @@ export function ConfirmClient({
       hasPasskey={passkeys.length > 0}
       lastUsedLoginMethod={lastUsedLoginMethod}
       loading={!showMethods}
+      lock={lock}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
-      onPasskeyClick={() => detachPromise(handlePasskeyLogin())}
+      onPasskeyClick={() => detachPromise(logInWithPasskey())}
       onProviderClick={handleOAuthLogin}
       purpose={purpose}
       websiteUrl={websiteUrl}

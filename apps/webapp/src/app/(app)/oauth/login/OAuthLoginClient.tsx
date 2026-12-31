@@ -9,12 +9,12 @@ import { notifications } from "@mantine/notifications";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { type LoginBusyAction, SocialLoginCard } from "@/components/auth/SocialLoginCard";
+import { usePasskeyLogin } from "@/components/auth/usePasskeyLogin";
 import { isOAuthAuthorizationServerError } from "@/lib/auth/authorization-server-error";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { setLocalePreferencesCookie } from "@/lib/auth/detectLocale";
 import { magicLinkResultNavigates } from "@/lib/auth/magic-link-result";
 import { buildOAuthLoginMagicLinkUrls } from "@/lib/auth/magic-link-urls";
-import { notifyPasskeyLoginError } from "@/lib/auth/notify-passkey-login-error";
 import { useOAuthConnectAppName } from "@/lib/auth/oauth-client-display-hook";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
@@ -98,29 +98,15 @@ export function OAuthLoginClient({
     }
   };
 
-  const handlePasskeyLogin = async () => {
-    try {
-      setBusyAction("passkey");
-      await setLocalePreferencesCookie();
-
-      const { data, error } = await authClient.signIn.passkey();
-
-      if (error) {
-        notifyPasskeyLoginError(error, t);
-        return;
-      }
-
-      const redirectUrl =
-        data && typeof data === "object" && "url" in data && typeof data.url === "string"
-          ? data.url
-          : oauthLoginFallback;
-      window.location.assign(redirectUrl);
-    } catch (error) {
-      notifyPasskeyLoginError(error, t);
-    } finally {
-      setBusyAction(null);
-    }
-  };
+  const { lock, logInWithPasskey } = usePasskeyLogin({
+    authClient,
+    onStart: setLocalePreferencesCookie,
+    resolveTarget: (data) =>
+      data && typeof data === "object" && "url" in data && typeof data.url === "string"
+        ? data.url
+        : oauthLoginFallback,
+    setBusyAction,
+  });
 
   const handleEmailSubmit = async (email: string): Promise<boolean> => {
     try {
@@ -166,9 +152,10 @@ export function OAuthLoginClient({
       continueUrl={magicLinkUrls.callbackURL}
       lastUsedLoginMethod={lastUsedLoginMethod}
       loading={connectApp.isPending}
+      lock={lock}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
-      onPasskeyClick={() => detachPromise(handlePasskeyLogin())}
+      onPasskeyClick={() => detachPromise(logInWithPasskey())}
       onProviderClick={handleOAuthLogin}
       surface="oauth"
       websiteUrl={websiteUrl}

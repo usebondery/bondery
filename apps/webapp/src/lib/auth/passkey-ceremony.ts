@@ -5,6 +5,8 @@ const CANCEL_CODES = new Set([
   "AbortError",
   "AUTH_CANCELLED",
   "ERROR_CEREMONY_ABORTED",
+  // SimpleWebAuthn wraps `NotAllowedError` in this code, and uses it for nothing else.
+  "ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",
   "NotAllowedError",
   "REGISTRATION_CANCELLED",
 ]);

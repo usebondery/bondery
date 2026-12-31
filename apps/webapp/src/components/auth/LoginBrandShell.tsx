@@ -15,6 +15,7 @@ import type { ReactNode } from "react";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { ConnectArt, type ConnectArtProps } from "./ConnectArt";
 import { LetterArt } from "./LetterArt";
+import { LockArt, type LockState } from "./LockArt";
 import classes from "./LoginBrandShell.module.css";
 import { Logo } from "./Logo";
 import { useHasStepChanged, useHeightTransition } from "./useStepTransition";
@@ -32,6 +33,8 @@ type LoginBrandShellProps = {
   /** Small drawing on the stacked layout, to leave room for the keyboard. */
   isCompact?: boolean;
   loading?: boolean;
+  /** A passkey login runs, so the lock takes the place of the drawing. The form stays. */
+  lock?: LockState | null;
   onBack?: () => void;
   websiteUrl: string;
 };
@@ -63,7 +66,15 @@ const DRAWING_VARIANTS: Variants = {
  * size of the next one at once. `popLayout` of motion does this with a `<style>` element that
  * has no nonce, so the style sheet does it.
  */
-function Drawing({ children, isAnimated }: { children: ReactNode; isAnimated: boolean }) {
+function Drawing({
+  children,
+  isAnimated,
+  isCentered,
+}: {
+  children: ReactNode;
+  isAnimated: boolean;
+  isCentered: boolean;
+}) {
   const isPresent = useIsPresent();
 
   return (
@@ -71,6 +82,7 @@ function Drawing({ children, isAnimated }: { children: ReactNode; isAnimated: bo
       animate="shown"
       className={classes["drawing"]}
       custom={isAnimated}
+      data-centered={isCentered || undefined}
       data-leaving={isPresent ? undefined : true}
       exit="hidden"
       initial={isAnimated ? "hidden" : false}
@@ -139,6 +151,7 @@ export function LoginBrandShell({
   hasPhoneFooter = false,
   isCompact = false,
   loading = false,
+  lock = null,
   onBack,
   websiteUrl,
 }: LoginBrandShellProps) {
@@ -149,11 +162,35 @@ export function LoginBrandShell({
   const isLetter = art === "mail" || art === "mail-open";
   const step = art ?? (connect ? "connect" : "slogan");
   // Both envelopes are one drawing, so that the letter opens and closes in place.
-  const drawing = isLetter ? "letter" : step;
+  const isLock = lock !== null || art === "shield";
+  const ownDrawing = isLetter ? "letter" : step;
+  const drawing = isLock ? "lock" : ownDrawing;
   const hasStepChanged = useHasStepChanged(step, loading);
+  const hasPictureChanged = useHasStepChanged(`${step} ${drawing}`, loading);
   const prefersReducedMotion = useReducedMotion();
-  const isAnimated = hasStepChanged && !prefersReducedMotion;
+  const isAnimated = hasPictureChanged && !prefersReducedMotion;
   const panelRef = useHeightTransition(drawing, isAnimated);
+
+  const renderDrawing = () => {
+    if (isLock) {
+      return (
+        <SignInArt name="shield" size="var(--art-size)">
+          <LockArt state={lock} />
+        </SignInArt>
+      );
+    }
+    if (connect) {
+      return <ConnectArt {...connect} />;
+    }
+    if (art) {
+      return (
+        <SignInArt name={art} size="var(--art-size)">
+          {isLetter ? <LetterArt isAnimated={isAnimated} isOpen={art === "mail-open"} /> : null}
+        </SignInArt>
+      );
+    }
+    return <Slogan />;
+  };
 
   return (
     <Box className={classes["page"]}>
@@ -175,16 +212,8 @@ export function LoginBrandShell({
           </Box>
           <Box className={classes["panelBody"]}>
             <AnimatePresence custom={isAnimated} initial={false}>
-              <Drawing isAnimated={isAnimated} key={drawing}>
-                {connect ? <ConnectArt {...connect} /> : null}
-                {art ? (
-                  <SignInArt name={art} size="var(--art-size)">
-                    {isLetter ? (
-                      <LetterArt isAnimated={isAnimated} isOpen={art === "mail-open"} />
-                    ) : null}
-                  </SignInArt>
-                ) : null}
-                {hasArt ? null : <Slogan />}
+              <Drawing isAnimated={isAnimated} isCentered={isLock} key={drawing}>
+                {renderDrawing()}
               </Drawing>
             </AnimatePresence>
           </Box>

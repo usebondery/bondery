@@ -8,11 +8,11 @@ import { notifications } from "@mantine/notifications";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { type LoginBusyAction, SocialLoginCard } from "@/components/auth/SocialLoginCard";
+import { usePasskeyLogin } from "@/components/auth/usePasskeyLogin";
 import { createWebappAuthClient } from "@/lib/auth/client";
 import { setLocalePreferencesCookie } from "@/lib/auth/detectLocale";
 import { magicLinkResultNavigates } from "@/lib/auth/magic-link-result";
 import { buildLoginMagicLinkUrls } from "@/lib/auth/magic-link-urls";
-import { notifyPasskeyLoginError } from "@/lib/auth/notify-passkey-login-error";
 import { parseReturnIntent, RETURN_INTENT_PARAM } from "@/lib/auth/returnIntent";
 import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
@@ -77,25 +77,12 @@ export function LoginClient({ lastUsedLoginMethod, oauthProviders }: LoginClient
     }
   };
 
-  const handlePasskeyLogin = async () => {
-    try {
-      setBusyAction("passkey");
-      await setLocalePreferencesCookie();
-
-      const { error } = await authClient.signIn.passkey();
-
-      if (error) {
-        notifyPasskeyLoginError(error, t);
-        return;
-      }
-
-      window.location.assign(postLoginCallbackUrl);
-    } catch (error) {
-      notifyPasskeyLoginError(error, t);
-    } finally {
-      setBusyAction(null);
-    }
-  };
+  const { lock, logInWithPasskey } = usePasskeyLogin({
+    authClient,
+    onStart: setLocalePreferencesCookie,
+    resolveTarget: () => postLoginCallbackUrl,
+    setBusyAction,
+  });
 
   const handleEmailSubmit = async (email: string): Promise<boolean> => {
     try {
@@ -142,9 +129,10 @@ export function LoginClient({ lastUsedLoginMethod, oauthProviders }: LoginClient
         providerKey === "github" ? "login-github" : `login-${providerKey}`
       }
       lastUsedLoginMethod={lastUsedLoginMethod}
+      lock={lock}
       oauthProviders={oauthProviders}
       onEmailSubmit={handleEmailSubmit}
-      onPasskeyClick={() => detachPromise(handlePasskeyLogin())}
+      onPasskeyClick={() => detachPromise(logInWithPasskey())}
       onProviderClick={handleOAuthLogin}
       surface="webapp"
       websiteUrl={websiteUrl}

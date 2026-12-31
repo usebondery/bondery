@@ -1,0 +1,188 @@
+/*
+ * The drawing `shield` in layers. The plain rules of each state are its last picture, and the
+ * animations lead to it. So without motion the last picture shows at once.
+ * The motion comes from the board `design/flows/login-motion`.
+ */
+.root {
+  --ease: cubic-bezier(0.3, 0, 0.2, 1);
+
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 55%;
+}
+
+.shine {
+  fill: rgb(193 134 221 / 38%);
+}
+
+.key,
+.green {
+  transform-origin: 48px 41px;
+}
+
+.hole {
+  fill: rgb(137 49 178);
+}
+
+.stem {
+  stroke: rgb(137 49 178);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+.green {
+  fill: rgb(47 158 68);
+  transform: scale(0);
+}
+
+.check {
+  opacity: 0;
+  stroke: white;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.root[data-state="open"] .key {
+  transform: rotate(90deg);
+}
+
+.root[data-state="open"] .stem {
+  opacity: 0;
+}
+
+/* The key group is turned, so this moves the circle down, to the middle of the shield. */
+.root[data-state="open"] .green {
+  transform: translateX(6px) scale(2.05);
+}
+
+.root[data-state="open"] .check {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-state="waiting"] .shine {
+    animation: shine 1800ms linear 300ms infinite;
+  }
+
+  .root[data-state="open"] {
+    animation: pop 480ms var(--ease) 200ms;
+  }
+
+  .root[data-state="open"] .key {
+    animation: turn 260ms cubic-bezier(0.5, 0, 0.9, 0.6) backwards;
+  }
+
+  .root[data-state="open"] .stem {
+    animation: shorten 120ms var(--ease) 220ms backwards;
+  }
+
+  .root[data-state="open"] .green {
+    animation: grow 380ms cubic-bezier(0.2, 0.6, 0.3, 1) 260ms backwards;
+  }
+
+  .root[data-state="open"] .check {
+    animation: draw 250ms var(--ease) 450ms backwards;
+  }
+
+  .root[data-state="denied"] {
+    animation: shake 430ms var(--ease);
+  }
+
+  .root[data-state="denied"] .key {
+    animation: try 220ms var(--ease);
+  }
+}
+
+@keyframes shine {
+  45%,
+  100% {
+    transform: translateX(170px);
+  }
+}
+
+@keyframes pop {
+  20% {
+    transform: scale(0.95);
+  }
+
+  62% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes shorten {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  99% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    stroke-dashoffset: 0.98;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0);
+  }
+
+  63% {
+    transform: translateX(6px) scale(2.25);
+  }
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  4% {
+    opacity: 1;
+    stroke-dashoffset: 0.98;
+  }
+
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes shake {
+  16% {
+    transform: translateX(-5px) rotate(-3deg);
+  }
+
+  37% {
+    transform: translateX(5px) rotate(3deg);
+  }
+
+  58% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+
+  79% {
+    transform: translateX(2px) rotate(1deg);
+  }
+}
+
+@keyframes try {
+  41% {
+    transform: rotate(22deg);
+  }
+}

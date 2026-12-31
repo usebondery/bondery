@@ -11,6 +11,7 @@ import { useCommonTranslations, useLoginPageTranslations } from "@/lib/i18n/gene
 import { TypedTrans } from "@/lib/i18n/TypedTrans";
 import { AccountCard } from "./AccountCard";
 import { BOLD_EMAIL_TAG } from "./boldEmailTag";
+import type { LockState } from "./LockArt";
 import { LoginBrandShell } from "./LoginBrandShell";
 import { type LoginBusyAction, LoginProviderButtons } from "./LoginProviderButtons";
 import { CheckEmailStep } from "./steps/CheckEmailStep";
@@ -29,6 +30,8 @@ type ConfirmCardProps = {
   hasPasskey: boolean;
   lastUsedLoginMethod: string | null;
   loading: boolean;
+  /** What the lock shows during a passkey login. */
+  lock: LockState | null;
   oauthProviders: OAuthProvidersBitmap | null;
   onEmailSubmit: (email: string) => Promise<boolean>;
   onPasskeyClick: () => void;
@@ -51,6 +54,7 @@ export function ConfirmCard({
   hasPasskey,
   lastUsedLoginMethod,
   loading,
+  lock,
   oauthProviders,
   onEmailSubmit,
   onPasskeyClick,
@@ -96,6 +100,7 @@ export function ConfirmCard({
       art={isSent ? "mail-open" : "shield"}
       backHref={cancelHref}
       loading={loading}
+      lock={isSent ? null : lock}
       websiteUrl={websiteUrl}
     >
       {isSent ? (
