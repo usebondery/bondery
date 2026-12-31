@@ -1,5 +1,6 @@
 @import "./brand-tokens.css";
 @import "./code-highlight.css";
+@import "./DataTable/phoneList.css";
 @import "./PhoneActionBar/phoneActionBar.css";
 @import "./DatePickerWithPresets/datePickerPresets.css";
 @import "./inputWrapper.css";

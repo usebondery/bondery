@@ -1241,8 +1241,7 @@ export default interface Resources {
     "ImportContacts": "Import contacts",
     "LoadMoreBatch": "Load another 50 contacts",
     "LoadMoreError": "Failed to load more contacts. Please try again.",
-    "NoContactsFound": "You haven't added any contacts yet.",
-    "NoContactsMatchSearch": "No such contact found.",
+    "NoPeopleFound": "No people found",
     "ResetFilters": "Reset",
     "SearchPlaceholder": "Search by name…",
     "TagFilterLabel": "Tags",
@@ -2296,7 +2295,6 @@ export default interface Resources {
     "SortNameDesc": "Name Z→A",
     "SortSurnameAsc": "Surname A→Z",
     "SortSurnameDesc": "Surname Z→A",
-    "TotalCountTemplate": "{count} total people",
     "VisibleColumnsButton": "Visible columns",
     "VisibleColumnsSection": "Visible"
   },

@@ -11,10 +11,14 @@ import {
   IconUserCircle,
 } from "@tabler/icons-react";
 import type { SortOrder } from "@/lib/contacts/table-types";
-import { useContactsTableTranslations } from "@/lib/i18n/generated/hooks";
+import {
+  useContactsTableTranslations,
+  useGroupsPageTranslations,
+} from "@/lib/i18n/generated/hooks";
 
 export function useContactsTableCopy() {
   const t = useContactsTableTranslations();
+  const tGroups = useGroupsPageTranslations();
 
   const columnDefinitions = {
     avatar: { icon: null, label: "" },
@@ -59,6 +63,7 @@ export function useContactsTableCopy() {
         visibleSection: t("VisibleColumnsSection"),
       },
       emptyStateMessage: emptyStateMessage ?? "",
+      formatTotalCount: (count) => tGroups("ContactCount", { count }),
       moreActionsAriaLabel: t("MoreActions"),
       searchPlaceholder: searchPlaceholder ?? t("SearchPlaceholder"),
       selectAllTotalTemplate: t("SelectAllTotalTemplate"),
@@ -67,7 +72,6 @@ export function useContactsTableCopy() {
       sort: {
         buttonLabel: t("SortButton"),
       },
-      totalCountTemplate: t("TotalCountTemplate"),
       ...rest,
     };
   };

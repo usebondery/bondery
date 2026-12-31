@@ -36,14 +36,16 @@ Search fields are **not** submit forms — do not wire Done/Enter to mutate on m
 
 When rows are selectable:
 
-| Capability          | Web (`DataTable`)               | Mobile                                                                       |
-| ------------------- | ------------------------------- | ---------------------------------------------------------------------------- |
-| Enter selection     | Checkbox column                 | Long-press row                                                               |
-| Range select        | Shift+click                     | Drag across rows ([mobile/lists-selection.md](../mobile/lists-selection.md)) |
-| Select page         | Header checkbox                 | Header control in selection mode                                             |
-| Select all matching | `IconChecks` / select-all-total | `ContactsSelectionHeader` select-all-total                                   |
-| Bulk actions        | Bulk bar above table            | `FloatingActionBar`                                                          |
-| Exit selection      | Clear selection control         | Done / back                                                                  |
+| Capability          | Web (`DataTable`)                                      | Mobile                                                                       |
+| ------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Enter selection     | Checkbox column. Phone list: press and hold, or Select | Long-press row                                                               |
+| Range select        | Shift+click                                            | Drag across rows ([mobile/lists-selection.md](../mobile/lists-selection.md)) |
+| Select page         | Header checkbox                                        | Header control in selection mode                                             |
+| Select all matching | `IconChecks` / select-all-total                        | `ContactsSelectionHeader` select-all-total                                   |
+| Bulk actions        | Bulk bar above table                                   | `FloatingActionBar`                                                          |
+| Exit selection      | Clear selection control. Phone list: Done              | Done / back                                                                  |
+
+**Count rule:** the count above a list is `pagination.totalCount`, the number of matches. Never show the number of rows loaded so far.
 
 **Gmail rule:** drag-to-select and shift-range should feel continuous — no per-row tap marathon.
 

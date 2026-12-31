@@ -11,23 +11,11 @@ const EMPTY = {
   text: "Import the contacts you already have, or add people one by one.",
   title: "No people yet",
 };
-const NO_MATCH = {
-  actions: [{ icon: "X", label: "Clear search", tone: "outline" }],
+const NOBODY = {
+  actions: [{ label: "Reset", tone: "outline" }],
   icon: "Search",
-  text: "Check the spelling, or try a shorter name.",
-  title: "No people match “Greta”",
-};
-const NO_TAGGED = {
-  actions: [{ icon: "X", label: "Clear filter", tone: "outline" }],
-  icon: "Tag",
-  text: "Add this tag to a person, and they show up here.",
-  title: "Nobody has the tag Investors",
-};
-const FAILED = {
-  actions: [{ icon: "Refresh", label: "Retry", tone: "outline" }],
-  icon: "CloudOff",
-  text: "Check your connection and try again.",
-  title: "Couldn't load your people",
+  text: "",
+  title: "No people found",
 };
 
 function createPhone(kit, parts) {
@@ -37,7 +25,7 @@ function createPhone(kit, parts) {
       "tools",
       `<div class="wf-input wf-search"${isFocused ? " data-focus" : ""}>${kit.icon("Search")}${
         query
-          ? `<span class="people-query">${query}</span>${kit.icon("X")}`
+          ? `<span class="people-query">${query}</span>`
           : `<span class="people-hint">Search by name…</span>`
       }</div>`,
       ["Filter", "ArrowsSort"].map(
@@ -60,7 +48,7 @@ function createPhone(kit, parts) {
       `<b>${count}</b>`,
       ["CalendarPlus", "UsersPlus", "Trash", "Dots"].map(
         (name) =>
-          `<span data-icon="${name}"${name === disabled ? " data-off" : ""}>${kit.icon(name, { size: 24 })}</span>`,
+          `<span data-icon="${name}"${disabled?.includes(name) ? " data-off" : ""}>${kit.icon(name, { size: 24 })}</span>`,
       ),
     );
   const picking = ({ count, disabled, selected = [], total = selected.length, ...options }) =>
@@ -161,26 +149,26 @@ function selectSection(kit, parts, phone) {
         parts.list(BY_NAME, { held: "BL" }),
       ),
       phone.picking({
-        count: `<u>Select all ${TOTAL}</u>`,
+        count: `<u>Select all ${TOTAL} people</u>`,
         note: "Barbara is selected before you lift your finger. The bar takes the place of the round buttons.",
         selected: ["BL"],
         title: "Selected",
       }),
       phone.picking({
-        count: `<u>Select all ${TOTAL}</u>`,
+        count: `<u>Select all ${TOTAL} people</u>`,
         note: "Tap more rows to add them. Nothing in the list moves.",
         selected: PICKED,
         title: "Three chosen",
       }),
       phone.picking({
-        count: "Select people",
+        count: `<u>Select all ${TOTAL} people</u>`,
         note: "The Select button leads here too, for people who don't know the gesture or can't hold.",
         title: "From the Select button",
       }),
       phone.picking({
-        count: "<u>Clear selection</u>",
-        disabled: "CalendarPlus",
-        note: "Also the people further down. Log interaction needs people you picked, as today.",
+        count: `<u>Clear selection (${TOTAL} people)</u>`,
+        disabled: ["CalendarPlus", "UsersPlus"],
+        note: "Also the people further down. Log interaction and Edit groups need people that are loaded.",
         selected: BY_NAME.flatMap(({ people }) => people.map(({ initials }) => initials)),
         title: "Everyone",
         total: TOTAL,
@@ -192,8 +180,8 @@ function selectSection(kit, parts, phone) {
 function stateSection(kit, parts, phone) {
   const detail = (options, ...body) => kit.phone({ ...options, isFit: true }, ...body);
   return kit.section(
-    "4. Phone: loading, empty and failed",
-    "Each one says what happened and gives one way forward.",
+    "4. Phone: loading and empty",
+    "Each one says what happened and gives one way forward. When people can't load at all, the error page of the app shows, with Retry.",
     kit.row(
       phone.page(
         {
@@ -219,7 +207,7 @@ function stateSection(kit, parts, phone) {
           title: "Nobody found",
           toolState: { query: "Greta" },
         },
-        parts.message(NO_MATCH),
+        parts.message(NOBODY),
       ),
       phone.page(
         {
@@ -228,15 +216,7 @@ function stateSection(kit, parts, phone) {
           title: "Nobody has the tag",
           toolState: { active: "Filter" },
         },
-        parts.message(NO_TAGGED),
-      ),
-      phone.page(
-        {
-          note: "The menu and search stay, so you are never stuck.",
-          summary: { action: "", count: "" },
-          title: "Couldn't load",
-        },
-        parts.message(FAILED),
+        parts.message(NOBODY),
       ),
     ),
     kit.label("At the end of the list"),
@@ -266,7 +246,7 @@ function darkSection(kit, parts, phone) {
     kit.row(
       phone.page({ theme: "dark", title: "The list" }, parts.list(BY_NAME)),
       phone.picking({
-        count: `<u>Select all ${TOTAL}</u>`,
+        count: `<u>Select all ${TOTAL} people</u>`,
         selected: PICKED,
         theme: "dark",
         title: "Three chosen",

@@ -79,8 +79,9 @@ const BY_NAME = [
 const BY_INTERACTION = [
   { people: [GRACE, ADA, BARBARA, ANNIE], title: "December" },
   { people: [ALAN], title: "November" },
-  { people: [DENNIS, GRADY], title: "Earlier this year" },
-  { people: [DONALD], title: "No interaction yet" },
+  { people: [DENNIS], title: "October" },
+  { people: [GRADY], title: "September" },
+  { people: [DONALD], title: "Never" },
 ];
 const TAGGED = [
   { people: [ADA, ALAN], title: "A" },
@@ -115,7 +116,7 @@ const createMessage =
       "message",
       drawing ? missingArt(drawing) : kit.tile(icon),
       `<strong>${title}</strong>`,
-      `<p>${words}</p>`,
+      words && `<p>${words}</p>`,
       actions.map(kit.button),
     );
 

@@ -40,7 +40,6 @@
   "SortNameDesc": "Nom Z→A",
   "SortSurnameAsc": "Nom de famille A→Z",
   "SortSurnameDesc": "Nom de famille Z→A",
-  "TotalCountTemplate": "{count} personnes au total",
   "VisibleColumnsButton": "Colonnes visibles",
   "VisibleColumnsSection": "Visibles"
 }

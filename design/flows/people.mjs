@@ -22,7 +22,7 @@ function decisions(kit) {
 }
 
 export const title = "People page: the list";
-export const status = "proposed";
+export const status = "built";
 
 export function render(kit) {
   const parts = createParts(kit);

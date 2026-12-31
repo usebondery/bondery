@@ -62,6 +62,7 @@ export {
   DataTable,
   type DataTableLabels,
   type DataTableProps,
+  type PhoneListOptions,
   type RowAction,
   SortableColumnItem,
   type SortableColumnItemColumn,

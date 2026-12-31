@@ -40,7 +40,6 @@
   "SortNameDesc": "Nimi Z→A",
   "SortSurnameAsc": "Perekonnanimi A→Z",
   "SortSurnameDesc": "Perekonnanimi Z→A",
-  "TotalCountTemplate": "Kokku {count} inimest",
   "VisibleColumnsButton": "Nähtavad veerud",
   "VisibleColumnsSection": "Nähtavad"
 }

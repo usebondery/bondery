@@ -638,7 +638,6 @@ export type ContactsTableCatalog = {
   SortNameDesc: string;
   SortSurnameAsc: string;
   SortSurnameDesc: string;
-  TotalCountTemplate: string;
   VisibleColumnsButton: string;
   VisibleColumnsSection: string;
 };
@@ -2251,8 +2250,7 @@ export type PeoplePageCatalog = {
   ImportContacts: string;
   LoadMoreBatch: string;
   LoadMoreError: string;
-  NoContactsFound: string;
-  NoContactsMatchSearch: string;
+  NoPeopleFound: string;
   ResetFilters: string;
   SearchPlaceholder: string;
   TagFilterLabel: string;

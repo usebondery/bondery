@@ -42,7 +42,6 @@
   "SortNameDesc": "Nume Z→A",
   "SortSurnameAsc": "Nume de familie A→Z",
   "SortSurnameDesc": "Nume de familie Z→A",
-  "TotalCountTemplate": "{count} persoane în total",
   "VisibleColumnsButton": "Coloane vizibile",
   "VisibleColumnsSection": "Vizibile"
 }

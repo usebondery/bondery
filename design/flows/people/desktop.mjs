@@ -87,7 +87,7 @@ function desktopSection(kit, parts) {
         note: "One correction: the count is everyone, not only the 50 people that are loaded.",
         title: "The table",
       },
-      page(parts.summary({ action: "", count: `${TOTAL} total people` })),
+      page(parts.summary({ action: "", count: `${TOTAL} people` })),
     ),
     kit.desktop(
       {

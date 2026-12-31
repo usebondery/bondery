@@ -6,7 +6,7 @@ import { detachPromise } from "@bondery/helpers/async";
 import { formatContactName } from "@bondery/helpers/contact";
 import { parseTagIdsQueryParam, TAG_IDS_QUERY_PARAM } from "@bondery/helpers/globals/webapp-query";
 import { errorNotificationTemplate, successNotificationTemplate } from "@bondery/mantine-next";
-import { Paper } from "@mantine/core";
+import { Button, Paper, Stack, Text } from "@mantine/core";
 import { useDebouncedCallback } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import {
@@ -51,6 +51,7 @@ import { TagFilterSelect } from "./components/chrome/TagFilterSelect";
 import { openAddPeopleToGroupSelectionModal } from "./components/modals/openAddPeopleToGroupSelectionModal";
 import { openMergeWithModal } from "./components/modals/openMergeWithModal";
 import { openShareContactModal } from "./components/modals/openShareContactModal";
+import styles from "./PeopleClient.module.css";
 
 const DEFAULT_COLUMN_KEYS = ["name", "headline", "location", "lastInteraction", "social"] as const;
 
@@ -204,6 +205,15 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
       router.replace(routeWithQuery(pathname, params));
     });
   }, DEBOUNCE_MS.search);
+  /** Shows everyone again. The pending search must not write the old tags back to the URL. */
+  const handleResetFilters = (clearSearch: () => void) => {
+    clearSearch();
+    handleSearch.cancel();
+    const params = new URLSearchParams(searchParams);
+    params.delete("search");
+    params.delete(TAG_IDS_QUERY_PARAM);
+    router.replace(routeWithQuery(pathname, params));
+  };
   const handleSort = (order: SortOrder) => {
     const params = new URLSearchParams(searchParams);
     params.set("sort", order);
@@ -244,15 +254,15 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
     });
   };
 
+  const handleClearSelection = () => {
+    setIsAllTotalSelected(false);
+    setExcludedIds(new Set());
+    setSelectedIds(new Set());
+  };
+
   const handleSelectAll = () => {
-    if (isAllTotalSelected) {
-      setIsAllTotalSelected(false);
-      setExcludedIds(new Set());
-      setSelectedIds(new Set());
-      return;
-    }
-    if (selectedIds.size === contacts.length) {
-      setSelectedIds(new Set());
+    if (isAllTotalSelected || allSelected) {
+      handleClearSelection();
     } else {
       setSelectedIds(new Set(contacts.map((c) => c.id)));
     }
@@ -362,7 +372,14 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
   }
 
   return (
-    <Paper p="md" radius="md" ref={paperRef} shadow="sm" withBorder>
+    <Paper
+      className={styles["surface"]}
+      p={{ base: 0, sm: "md" }}
+      radius="md"
+      ref={paperRef}
+      shadow="sm"
+      withBorder
+    >
       <ContactsTable
         allSelected={allSelected}
         columnsForMenu={effectiveColumns}
@@ -428,12 +445,23 @@ export function PeopleClient({ savedColumnVisibility }: PeopleClientProps) {
             },
           },
         ]}
-        noContactsFound={t("NoContactsFound")}
-        noContactsMatchSearch={t("NoContactsMatchSearch")}
+        noContactsFound={t("NoPeopleFound")}
+        noContactsMatchSearch={t("NoPeopleFound")}
+        onClearSelection={handleClearSelection}
         onSearchChange={handleSearch}
         onSelectAll={handleSelectAll}
-        onSelectAllTotal={hasMore ? handleSelectAllTotal : undefined}
+        onSelectAllTotal={handleSelectAllTotal}
         onSelectOne={handleSelectOne}
+        phoneList={{
+          renderEmptyState: ({ clearSearch }) => (
+            <Stack align="center" gap="md" py="xl">
+              <Text c="dimmed">{t("NoPeopleFound")}</Text>
+              <Button onClick={() => handleResetFilters(clearSearch)} variant="default">
+                {t("ResetFilters")}
+              </Button>
+            </Stack>
+          ),
+        }}
         searchDefaultValue={searchDefaultValue}
         searchLoading={isSearchPending || (isFetching && !isFetchingNextPage)}
         selectedIds={selectedIds}

@@ -122,7 +122,7 @@
     "test:e2e:install-deps": "node scripts/install-playwright-deps.mjs",
     "test:feedback": "tsx --test src/lib/clipboard/*.test.ts src/lib/analytics/*.test.ts src/components/tags/*.test.ts",
     "test:imports": "tsx --test \"src/app/(app)/app/(shell)/settings/components/import/*.test.ts\"",
-    "test:last-interaction": "tsx --test \"src/app/(app)/app/(shell)/keep-in-touch/utils/*.test.ts\" \"src/app/(app)/app/(shell)/chat/components/message/*.test.ts\" src/components/contacts/utils/formatLastInteractionCell.test.ts src/lib/dates/toIsoDateTime.test.ts",
+    "test:last-interaction": "tsx --test \"src/app/(app)/app/(shell)/keep-in-touch/utils/*.test.ts\" \"src/app/(app)/app/(shell)/chat/components/message/*.test.ts\" src/components/contacts/utils/*.test.ts src/lib/dates/toIsoDateTime.test.ts",
     "test:merge": "tsx --test src/lib/merge/*.test.ts",
     "test:proxy": "node --conditions=react-server --import tsx --test src/lib/security/proxy.test.ts",
     "test:reminders": "tsx --test src/components/home/upcomingReminderDates.test.ts src/lib/i18n/formatDaysLeft.test.ts src/components/map/markerBounds.test.ts \"src/app/(app)/app/(shell)/person/[[]personId]/utils/*.test.ts\"",
