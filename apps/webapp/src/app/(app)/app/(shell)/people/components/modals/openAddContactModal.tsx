@@ -133,6 +133,7 @@ export function AddContactForm({
     mode: "controlled",
     validate: schemaResolver(addContactFormSchema, { sync: true }),
   });
+  const canSubmit = addContactFormSchema.safeParse(form.values).success;
 
   const handleSubmit = async (values: typeof form.values) => {
     setIsSubmitting(true);
@@ -262,7 +263,7 @@ export function AddContactForm({
         />
 
         <ModalFooter
-          actionDisabled={isSubmitting}
+          actionDisabled={isSubmitting || !canSubmit}
           actionLabel={t("AddContactModal.AddToBondery")}
           actionLeftSection={!isSubmitting ? <IconUserPlus size={16} /> : undefined}
           actionLoading={isSubmitting}

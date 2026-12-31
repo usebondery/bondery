@@ -14,17 +14,7 @@ import {
 } from "@bondery/mantine-next";
 import type { Contact, GroupWithCount } from "@bondery/schemas";
 import { createGroupSchema } from "@bondery/schemas";
-import {
-  Box,
-  Center,
-  ColorInput,
-  DEFAULT_THEME,
-  Group,
-  Loader,
-  Stack,
-  Text,
-  TextInput,
-} from "@mantine/core";
+import { Box, Center, ColorInput, Group, Loader, Stack, Text, TextInput } from "@mantine/core";
 import { schemaResolver, useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
@@ -45,30 +35,7 @@ import {
 } from "@/lib/query/hooks/useGroups";
 import { SELECTABLE_CONTACTS } from "@/lib/query/sharedListParams";
 import { GroupDescriptionInput } from "./GroupDescriptionInput";
-
-// Predefined color swatches
-const COLOR_SWATCHES = [
-  ...DEFAULT_THEME.colors.red.slice(5, 8),
-  ...DEFAULT_THEME.colors.pink.slice(5, 8),
-  ...DEFAULT_THEME.colors.grape.slice(5, 8),
-  ...DEFAULT_THEME.colors.violet.slice(5, 8),
-  ...DEFAULT_THEME.colors.indigo.slice(5, 8),
-  ...DEFAULT_THEME.colors.blue.slice(5, 8),
-  ...DEFAULT_THEME.colors.cyan.slice(5, 8),
-  ...DEFAULT_THEME.colors.teal.slice(5, 8),
-  ...DEFAULT_THEME.colors.green.slice(5, 8),
-  ...DEFAULT_THEME.colors.lime.slice(5, 8),
-  ...DEFAULT_THEME.colors.yellow.slice(5, 8),
-  ...DEFAULT_THEME.colors.orange.slice(5, 8),
-];
-
-// Get a random color from swatches
-function getRandomColor(): string {
-  return (
-    COLOR_SWATCHES[Math.floor(Math.random() * COLOR_SWATCHES.length)] ??
-    DEFAULT_THEME.colors.blue[6]
-  );
-}
+import { COLOR_SWATCHES, getRandomColor } from "./groupColors";
 
 type GroupFormFieldErrors = {
   emoji?: string;
@@ -143,6 +110,7 @@ function AddGroupForm({
     mode: "controlled",
     validate: schemaResolver(createGroupSchema, { sync: true }),
   });
+  const canSubmit = createGroupSchema.safeParse(form.values).success;
 
   const handleSubmit = async (values: typeof form.values) => {
     setIsSubmitting(true);
@@ -316,7 +284,7 @@ function AddGroupForm({
         </Stack>
 
         <ModalFooter
-          actionDisabled={isSubmitting}
+          actionDisabled={isSubmitting || !canSubmit}
           actionLabel={t("AddGroupModal.CreateGroup")}
           actionLeftSection={<IconUsersGroup size={16} />}
           actionLoading={isSubmitting}

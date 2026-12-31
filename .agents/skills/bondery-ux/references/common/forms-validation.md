@@ -29,7 +29,7 @@ Stop at the first match:
 5. **Most fields that count are required.** Put "(optional)" in the label of each optional field. No asterisks.
 6. **Most are optional, or the split is even.** Put an asterisk on each required field. No "(optional)".
 
-Do not use the two marks in one form. Do not put "optional" in a placeholder: it goes away when the user types.
+Do not use the two marks in one form. Do not put "optional" in a placeholder. See [Placeholders](#placeholders).
 
 | Form             | Fields that count                               | Marks                |
 | ---------------- | ----------------------------------------------- | -------------------- |
@@ -54,9 +54,29 @@ The shared mobile fields cannot show an asterisk, and most have only a placehold
 
 ---
 
+## Placeholders
+
+1. **Every field has a visible label.** A placeholder never replaces it. Exceptions: search, chat and inline editing.
+2. **Use a placeholder only when it adds something:** an example or a format. If it repeats the label, leave it empty.
+3. **Write an example or a format with "e.g."** and no comma after it: "e.g. Family, Work", "e.g. you@example.com".
+4. **In a picker, use a verb and end with `…`:** "Select date…", "Add people…". The `…` shows that an action follows.
+5. **Do not put needed information only in a placeholder.** It goes away when the user types. Put it in the `description` of the field.
+
+A field that always has a value needs no placeholder, because nobody sees it.
+
+| Field                  | Wrong                           | Right                                                    |
+| ---------------------- | ------------------------------- | -------------------------------------------------------- |
+| Title                  | "Interaction title"             | "e.g. Coffee with Anna"                                  |
+| Email                  | "Email address"                 | "e.g. you@example.com"                                   |
+| Date                   | "Pick date"                     | "Select date…"                                           |
+| Recipients             | "Type an email and press Enter" | "e.g. anna@example.com", and the rule in the description |
+| Participants, no label | "Add participants…"             | Label "Participants", placeholder "Add people…"          |
+
+---
+
 ## Webapp
 
-- Mantine forms: disable submit until `form.isValid()` or equivalent `canSubmit`.
+- Mantine forms: disable submit until `canSubmit`. Compute it from the form schema: `const canSubmit = schema.safeParse(form.values).success`.
 - Modal primary: `actionLoading` + `disabled` on invalid.
 - Start date and end date: the later field disables days before the start day. The earlier field disables days after the end day. See [date-inputs.md](../desktop/date-inputs.md).
 
@@ -82,3 +102,4 @@ Validate unmasked phone digits, not formatted display.
 - Different validation on keyboard submit vs button tap.
 - An asterisk on each field, or on a field that always has a value.
 - An asterisk and "(optional)" in one form.
+- A placeholder that repeats the label, or that is the only label.

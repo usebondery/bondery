@@ -216,6 +216,7 @@ function NewActivityForm({
     },
     validate: schemaResolver(interactionFormSchema, { sync: true }),
   });
+  const canSubmit = interactionFormSchema.safeParse(form.values).success;
 
   const pickerContacts = (() => {
     const pool = new Map(availableContacts.map((contact) => [contact.id, contact]));
@@ -427,7 +428,7 @@ function NewActivityForm({
         </Flex>
 
         <ModalFooter
-          actionDisabled={isBlocking}
+          actionDisabled={isBlocking || !canSubmit}
           actionLabel={isEditMode ? t("SaveChanges") : t("AddActivity")}
           actionLeftSection={isEditMode ? <IconCheck size={16} /> : <IconCalendarPlus size={16} />}
           actionLoading={isBlocking}

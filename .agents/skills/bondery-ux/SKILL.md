@@ -8,7 +8,7 @@ description: >
   interaction patterns, including create more, repeatable create, stay open after create, PWA sidebar menu,
   or when designing how an AI agent recovers from a tool error or reports a defect.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   namespace: bondery
 ---
 
@@ -48,6 +48,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - An interactive control uses `var(--control-transition)` and `var(--disabled-opacity)`. Enable and disable fades. Do not hardcode an opacity — see [motion.md](references/common/motion.md)
 - Keyboard shortcut display uses `Kbd` from `@bondery/mantine-next` — not `@mantine/core`
 - Mark a required or optional field only when the form mixes the two. Use an asterisk or "(optional)", never both — see [forms-validation.md](references/common/forms-validation.md#required-and-optional-marks)
+- Every field has a visible label. A placeholder is an example ("e.g. …") or a picker action ("Select date…") — see [forms-validation.md](references/common/forms-validation.md#placeholders)
 - `avatar: null` means show initials — no phantom image requests
 - Repetitive web create modals include Create more (or pass `repeatable: false` for nested pickers) — see [create-more.md](references/desktop/create-more.md)
 - Webapp phone/PWA opens the existing sidebar via a thin `AppShellHeader` menu — never Expo tabs/FAB, never a `PageHeader` burger — see [mobile-pwa-shell.md](references/desktop/mobile-pwa-shell.md)
@@ -79,7 +80,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 | Start and end date inputs                       | [references/desktop/date-inputs.md](references/desktop/date-inputs.md)                                                           |
 | Filter menus                                    | [references/desktop/filter-menus.md](references/desktop/filter-menus.md)                                                         |
 | Drag cursor (`grab` / `grabbing`)               | [references/desktop/pointer.md](references/desktop/pointer.md)                                                                   |
-| Form validation, asterisk or "(optional)"       | [references/common/forms-validation.md](references/common/forms-validation.md)                                                   |
+| Form validation, required marks, placeholders   | [references/common/forms-validation.md](references/common/forms-validation.md)                                                   |
 | Mobile forms / sheets                           | [references/mobile/forms.md](references/mobile/forms.md)                                                                         |
 | Mobile stack / rapid taps                       | [references/mobile/navigation.md](references/mobile/navigation.md)                                                               |
 | Mobile tab tap → search focus                   | [references/mobile/tab-search-focus.md](references/mobile/tab-search-focus.md)                                                   |
@@ -101,6 +102,7 @@ For API contracts (pagination `hasMore`, transport, sync), see the `bondery-api`
 - [ ] Mantine Tooltip (webapp/website): do not pass `multiline`, `withArrow`, `w`, or `maw` unless overriding theme defaults — see [tooltips.md](references/desktop/tooltips.md)
 - [ ] Mobile `ui/Button` / sheet actions: `loading` includes `loadingText` (progressive label)
 - [ ] Required and optional marks follow [forms-validation.md](references/common/forms-validation.md#required-and-optional-marks). A form with a `required` field has `noValidate`
+- [ ] Labels and placeholders follow [forms-validation.md](references/common/forms-validation.md#placeholders)
 - [ ] Destructive actions have confirmation per [destructive-actions.md](references/common/destructive-actions.md)
 - [ ] Repetitive create modals: Create more switch per create-more.md (or explicit `repeatable: false`)
 - [ ] Create more ON shows an `elsewhere` success notification with an action to the new record — see [create-more.md](references/desktop/create-more.md) and [feedback-and-confirmations.md](references/common/feedback-and-confirmations.md)
