@@ -42,6 +42,11 @@
   "EmailStepDescription": "Mēs nosūtīsim tev pierakstīšanās saiti.",
   "EmailStepTitle": "Kāda ir tava e-pasta adrese?",
   "FormTitle": "Laipni lūdzam",
+  "Goodbye": {
+    "BackToLogin": "Atpakaļ uz pierakstīšanos",
+    "Description": "Arī tavi kontakti un piezīmes ir dzēsti. Paldies par laiku, ko pavadīji kopā ar mums.",
+    "Title": "Tavs konts ir dzēsts"
+  },
   "InvalidLinkBody": "Pieprasi jaunu pierakstīšanās saiti. Iepriekšējam var būt beidzies derīguma termiņš vai tas jau ir izmantots.",
   "InvalidLinkText": "Iespējams, tās derīguma termiņš ir beidzies vai tā jau ir izmantota.",
   "InvalidLinkTitle": "Šī pierakstīšanās saite nav derīga",

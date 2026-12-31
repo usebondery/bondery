@@ -42,6 +42,11 @@
   "EmailStepDescription": "Îți trimitem un link de conectare.",
   "EmailStepTitle": "Care este adresa ta de e-mail?",
   "FormTitle": "Bun venit",
+  "Goodbye": {
+    "BackToLogin": "Înapoi la conectare",
+    "Description": "Contactele și notițele tale au fost șterse și ele. Îți mulțumim pentru timpul petrecut cu noi.",
+    "Title": "Contul tău a fost șters"
+  },
   "InvalidLinkBody": "Cere un link de conectare nou. Cel vechi poate fi expirat sau deja folosit.",
   "InvalidLinkText": "Poate că a expirat sau a fost deja folosit.",
   "InvalidLinkTitle": "Acest link de conectare nu este valid",

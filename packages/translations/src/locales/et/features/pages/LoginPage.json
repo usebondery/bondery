@@ -42,6 +42,11 @@
   "EmailStepDescription": "Saadame sulle sisselogimislingi.",
   "EmailStepTitle": "Mis on sinu e-post?",
   "FormTitle": "Tere tulemast",
+  "Goodbye": {
+    "BackToLogin": "Tagasi sisselogimise juurde",
+    "Description": "Ka sinu kontaktid ja märkmed on kustutatud. Aitäh, et olid meiega.",
+    "Title": "Sinu konto on kustutatud"
+  },
   "InvalidLinkBody": "Taotle uus sisselogimislink. Eelmine võib olla aegunud või juba kasutatud.",
   "InvalidLinkText": "See võib olla aegunud või juba kasutatud.",
   "InvalidLinkTitle": "See sisselogimislink ei kehti",

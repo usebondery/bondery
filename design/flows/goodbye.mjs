@@ -2,8 +2,7 @@
 import { defs, scene, styles as sceneStyles } from "./goodbye/scenes.mjs";
 
 const HEADING = "Your account is deleted";
-const TEXT =
-  "Your contacts and notes are gone too. Thank you for your time with us. If you come back one day, we’ll write you a new name tag.";
+const TEXT = "Your contacts and notes are gone too. Thank you for your time with us.";
 const MOMENTS = [
   ["Start", 0],
   ["0.8 s", 800],
@@ -13,7 +12,7 @@ const MOMENTS = [
 ];
 
 export const title = "Goodbye: after you delete your account";
-export const status = "proposed";
+export const status = "built";
 
 export function render(kit) {
   const form = [

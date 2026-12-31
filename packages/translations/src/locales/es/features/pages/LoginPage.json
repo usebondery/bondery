@@ -42,6 +42,11 @@
   "EmailStepDescription": "Te enviaremos un enlace para iniciar sesión.",
   "EmailStepTitle": "¿Cuál es tu correo?",
   "FormTitle": "Bienvenido",
+  "Goodbye": {
+    "BackToLogin": "Volver al inicio de sesión",
+    "Description": "Tus contactos y notas también se han eliminado. Gracias por el tiempo que has pasado con nosotros.",
+    "Title": "Tu cuenta se ha eliminado"
+  },
   "InvalidLinkBody": "Solicita un nuevo enlace de inicio de sesión. El anterior puede haber caducado o ya haberse usado.",
   "InvalidLinkText": "Puede que haya caducado o que ya se haya usado.",
   "InvalidLinkTitle": "Este enlace de inicio de sesión no es válido",

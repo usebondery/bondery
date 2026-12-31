@@ -1493,6 +1493,11 @@ export type LoginPageCatalog = {
   EmailStepDescription: string;
   EmailStepTitle: string;
   FormTitle: string;
+  Goodbye: {
+    BackToLogin: string;
+    Description: string;
+    Title: string;
+  };
   InvalidLinkBody: string;
   InvalidLinkText: string;
   InvalidLinkTitle: string;

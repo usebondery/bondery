@@ -42,6 +42,11 @@
   "EmailStepDescription": "Wir schicken dir einen Anmeldelink.",
   "EmailStepTitle": "Wie lautet deine E-Mail-Adresse?",
   "FormTitle": "Willkommen",
+  "Goodbye": {
+    "BackToLogin": "Zurück zur Anmeldung",
+    "Description": "Deine Kontakte und Notizen sind auch weg. Danke für die Zeit mit uns.",
+    "Title": "Dein Konto ist gelöscht"
+  },
   "InvalidLinkBody": "Fordere einen neuen Anmeldelink an. Der vorherige ist möglicherweise abgelaufen oder wurde bereits verwendet.",
   "InvalidLinkText": "Er ist möglicherweise abgelaufen oder wurde schon verwendet.",
   "InvalidLinkTitle": "Dieser Anmeldelink ist ungültig",

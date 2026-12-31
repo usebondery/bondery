@@ -1044,6 +1044,11 @@ export default interface Resources {
     "EmailStepDescription": "We’ll send you a login link.",
     "EmailStepTitle": "What’s your email?",
     "FormTitle": "Welcome",
+    "Goodbye": {
+      "BackToLogin": "Back to login",
+      "Description": "Your contacts and notes are gone too. Thank you for your time with us.",
+      "Title": "Your account is deleted"
+    },
     "InvalidLinkBody": "Request a new sign-in link. The previous one may have expired or already been used.",
     "InvalidLinkText": "It may have expired or already been used.",
     "InvalidLinkTitle": "This sign-in link isn’t valid",

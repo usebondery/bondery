@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-6 -3 108 108" fill="none">
+<style>
+.tag { transform-origin: 48px -10px; animation: tag 3s 0.6s both; }
+.letter { opacity: 0; stroke-dasharray: 100 200; animation: letter 0.46s both; }
+.m { animation-delay: 1.86s; }
+.i { animation-delay: 1.38s; }
+.a { animation-delay: 0.9s; }
+.empty { animation: empty 0.6s 2.2s both; }
+@keyframes tag { 0%, 100% { transform: none; } 9% { transform: rotate(-3deg); } 60% { transform: rotate(3deg); } 73% { transform: rotate(-6deg); } 87% { transform: rotate(3deg); } }
+@keyframes letter { 0% { opacity: 1; stroke-dashoffset: 0; } 98% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 100; } }
+@keyframes empty { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tag, .letter, .empty { animation: none; } }
+</style>
+<defs><linearGradient id="si-tag-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#faedff"/></linearGradient><linearGradient id="si-tag-tint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edd9f7"/><stop offset="1" stop-color="#d8b1ea"/></linearGradient><linearGradient id="si-tag-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a34bcb"/><stop offset="1" stop-color="#7a2aa0"/></linearGradient></defs>
+<g class="tag">
+<path d="M29 4l19 26L67 4" stroke="#e6cdf3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="30" width="80" height="62" rx="16" fill="url(#si-tag-light)"/>
+<rect x="37" y="38" width="22" height="7.500" rx="3.750" fill="url(#si-tag-ink)"/>
+<rect class="empty" x="19.500" y="55" width="57" height="25" rx="9" stroke="#a34bcb" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 8.600"/>
+<g stroke="#7a2aa0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path class="letter m" pathLength="100" d="M26 74V60l8 9.500L42 60V74"/>
+<path class="letter i" pathLength="100" d="M52 66v8M52 59.500v.1"/>
+<path class="letter a" pathLength="100" d="M71 69.500a4.700 4.700 0 1 1-9.400 0 4.700 4.700 0 0 1 9.400 0zM71 65v9"/>
+</g>
+<rect x="42" y="21" width="12" height="21" rx="6" fill="url(#si-tag-tint)" stroke="#a34bcb" stroke-width="2.500"/>
+</g>
+</svg>
