@@ -1,5 +1,5 @@
 {
-  "AccountText": "{app} хоче використовувати обліковий запис Bondery <email>{email}</email>.",
+  "AccountText": "{app} хоче використовувати цей обліковий запис Bondery.",
   "Approve": "Затвердити",
   "ChromeExtensionClientName": "Розширення Bondery для Chrome",
   "ConnectedTitle": "Застосунок {app} підключено",

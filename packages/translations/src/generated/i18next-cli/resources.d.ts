@@ -1126,7 +1126,7 @@ export default interface Resources {
     "Title": "Page Not Found"
   },
   "features/pages/OAuthConsent": {
-    "AccountText": "{app} wants to use the Bondery account <email>{email}</email>.",
+    "AccountText": "{app} wants to use this Bondery account.",
     "Approve": "Approve",
     "ChromeExtensionClientName": "Bondery Chrome Extension",
     "ConnectTitle": "Connect {app}?",
@@ -1262,13 +1262,12 @@ export default interface Resources {
       "CopiedButton": "Copied!",
       "CopyButton": "Copy",
       "CouldNotRevoke": "Couldn't revoke that client",
-      "Description": "Install the Bondery plugin in Claude, or copy the MCP URL or the mcp.json snippet into the client.",
+      "Description": "Install the Bondery plugin in Claude, or copy the MCP URL into the client.",
       "EmptyTitle": "No clients connected yet",
       "GrantedAt": "Connected {time}",
       "HermesMobileTooltip": "Hermes connects only through its desktop app. Open Bondery on a computer.",
       "HermesTooltip": "Opens the Hermes desktop app",
       "LearnMoreMcpDocs": "Learn more about connecting MCP clients in our docs",
-      "McpJsonLabel": "mcp.json",
       "McpUrlLabel": "MCP URL",
       "PermissionField": "Access",
       "PermissionFullDescription": "Also create, update, and delete contacts and their data.",

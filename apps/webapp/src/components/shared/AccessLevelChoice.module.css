@@ -1,5 +1,5 @@
-/* The cards explain themselves. The group name is for screen readers. */
-.label {
+/* For a group whose cards explain themselves. The name stays for screen readers. */
+.hiddenLabel {
   position: absolute;
   width: 1px;
   height: 1px;

@@ -4,6 +4,7 @@ import { detachPromise } from "@bondery/helpers/async";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createWebappAuthClient } from "@/lib/auth/client";
+import { type ConsentAccount, resolveConsentAccount } from "@/lib/auth/consent-account";
 import { buildOAuthLoginHref } from "@/lib/auth/magic-link-urls";
 import { type ConnectApp, resolveOAuthClientApp } from "@/lib/auth/oauth-client-app";
 import {
@@ -19,7 +20,7 @@ import { useOAuthConsentTranslations } from "@/lib/i18n/generated/hooks";
 import { useWebappRuntimeConfig } from "@/lib/platform/runtimeConfig.client";
 
 type OAuthConsentRequest = {
-  accountEmail: string;
+  account: ConsentAccount;
   /** Known app, for its logo. */
   app: ConnectApp | undefined;
   client: OAuthClientDisplay;
@@ -90,7 +91,7 @@ function useOAuthConsentRequest(firstPartyIds: OAuthFirstPartyClientIds): OAuthC
 
       setState({
         request: {
-          accountEmail: user.email,
+          account: await resolveConsentAccount(runtimeConfig.apiBaseUrl, user),
           app: resolveOAuthClientApp(request.clientId, firstPartyIds.chromeExtensionClientId),
           client,
           isLoopback: redirectUriIsLoopback(request.redirectUri),

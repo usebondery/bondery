@@ -1,5 +1,8 @@
 /* The page is one card: a purple panel and a sheet. Below `md` it fills the screen. */
 .page {
+  --step-time: 460ms;
+  --step-ease: cubic-bezier(0.3, 0, 0.2, 1);
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -41,6 +44,7 @@
 
 /* The logo takes room at the top. The same room below keeps the middle in the middle. */
 .panelBody {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -48,8 +52,26 @@
   padding-bottom: calc(var(--top-height) + var(--mantine-spacing-xl));
 }
 
-.panelBody[data-art] {
-  align-items: center;
+.drawing {
+  display: flex;
+  flex-direction: column;
+}
+
+/* It fades where it was: the same box and the same alignment as in the flow. */
+.drawing[data-leaving] {
+  position: absolute;
+  inset: 0;
+  justify-content: inherit;
+  padding-bottom: inherit;
+  pointer-events: none;
+}
+
+/* The tile under a drawing grows when the keyboard leaves. */
+.drawing > span {
+  align-self: center;
+  transition:
+    width var(--step-time) var(--step-ease),
+    height var(--step-time) var(--step-ease);
 }
 
 .sheet {
@@ -66,6 +88,18 @@
   width: 100%;
   max-width: 24rem;
   margin-block: auto;
+}
+
+/* The content of a new step rises in, while the drawing changes. */
+.content[data-enter] {
+  animation: enter 330ms var(--step-ease) 110ms backwards;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 @media (max-width: 61.99em) {
@@ -96,6 +130,10 @@
     gap: var(--mantine-spacing-md);
     padding: calc(26px + env(safe-area-inset-top)) calc(26px + env(safe-area-inset-right)) 60px
       calc(26px + env(safe-area-inset-left));
+    overflow: hidden;
+    transition:
+      padding var(--step-time) var(--step-ease),
+      gap var(--step-time) var(--step-ease);
   }
 
   .panel[data-art] {
@@ -151,5 +189,16 @@
     display: flex;
     flex: 1;
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .drawing > span {
+    transition: none;
+  }
+
+  .content[data-enter] {
+    animation: none;
   }
 }

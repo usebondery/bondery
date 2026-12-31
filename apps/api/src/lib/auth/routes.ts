@@ -18,6 +18,7 @@ import {
 } from "@bondery/helpers/globals/paths";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { assertFeatureAvailable } from "../platform/require-feature.js";
+import { MCP_DISPLAY_NAME } from "./auth-public.js";
 import { CANONICAL_ORIGIN, sendFetchResponse, toFetchRequest } from "./fetch-bridge.js";
 import { auth } from "./index.js";
 import { resolveSocialOAuthFeature } from "./oauth-social-request.js";
@@ -44,6 +45,25 @@ function toProtectedResourceMetadataRequest(request: FastifyRequest): Request {
   }
 
   return new Request(new URL(MCP_CANONICAL_PRM_PATH, CANONICAL_ORIGIN), fetchRequest);
+}
+
+/**
+ * Adds `resource_name` (RFC 9728), the name a client can show for this server. `mcp()` has no
+ * option for it and leaves the resource `name` out of its document. Every plugin field stays.
+ */
+async function withMcpResourceName(response: Response): Promise<Response> {
+  if (!(response.ok && response.body)) {
+    return response;
+  }
+
+  const metadata = (await response.json()) as Record<string, unknown>;
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  return new Response(JSON.stringify({ resource_name: MCP_DISPLAY_NAME, ...metadata }), {
+    headers,
+    status: response.status,
+    statusText: response.statusText,
+  });
 }
 
 async function sendAuthFetchResponse(
@@ -92,7 +112,7 @@ export async function registerAuthRoutes(fastify: FastifyInstance): Promise<void
   for (const path of betterAuthProtectedResourceMetadataPaths()) {
     fastify.get(path, async (request, reply) => {
       const response = await auth.handler(toProtectedResourceMetadataRequest(request));
-      await sendAuthFetchResponse(request, reply, response);
+      await sendAuthFetchResponse(request, reply, await withMcpResourceName(response));
     });
   }
 

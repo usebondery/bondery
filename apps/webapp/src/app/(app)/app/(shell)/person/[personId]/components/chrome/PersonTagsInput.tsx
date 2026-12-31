@@ -107,7 +107,6 @@ export function PersonTagsInput({ personId }: PersonTagsInputProps) {
           initialSelectedPersonIds: [personId],
           mode: "create",
           onCreated: ignoreTagEditorCallback,
-          onDeleted: ignoreTagEditorCallback,
           onUpdated: ignoreTagEditorCallback,
         });
       }}
@@ -119,7 +118,6 @@ export function PersonTagsInput({ personId }: PersonTagsInputProps) {
         openTagEditorModal({
           mode: "edit",
           onCreated: ignoreTagEditorCallback,
-          onDeleted: ignoreTagEditorCallback,
           onUpdated: ignoreTagEditorCallback,
           tag: source,
         });

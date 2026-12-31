@@ -2353,7 +2353,6 @@ export type SettingsPageCatalog = {
     HermesMobileTooltip: string;
     HermesTooltip: string;
     LearnMoreMcpDocs: string;
-    McpJsonLabel: string;
     McpUrlLabel: string;
     PermissionField: string;
     PermissionFullDescription: string;
