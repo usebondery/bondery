@@ -1,0 +1,459 @@
+/*
+ * The plain rules draw the call, which is the still picture for reduced motion. The animations
+ * run once, over 12 seconds: apps to 20%, sync to 42%, call to 71%, then the message, which stays.
+ * Everything is aligned to the middle, so the widest step fits a 320px phone.
+ */
+.root {
+  position: relative;
+  height: 196px;
+  overflow: hidden;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.apps {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.apps img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.bondery {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 18px;
+}
+
+.bonderySmall {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+}
+
+.source {
+  left: calc(50% - 136px);
+  display: flex;
+  align-items: center;
+}
+
+.line {
+  position: relative;
+  width: 40px;
+  border-top: 1.5px solid var(--mantine-color-default-border);
+}
+
+.dot {
+  position: absolute;
+  top: -5px;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  background: var(--mantine-primary-color-filled);
+  border-radius: 50%;
+}
+
+/* The lower edge of the phone is below the picture. */
+.phone {
+  position: absolute;
+  top: 14px;
+  bottom: -30px;
+  left: calc(50% - 88px);
+  width: 176px;
+  overflow: hidden;
+  background: var(--mantine-color-body);
+  border: 1.5px solid var(--mantine-color-text);
+  border-radius: 26px;
+}
+
+.face {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mantine-primary-color-light-color);
+  background: var(--mantine-primary-color-light);
+  border-radius: 50%;
+}
+
+.people {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 22px 16px;
+}
+
+.person {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.call {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-top: 20px;
+  opacity: 1;
+}
+
+.call .face {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+}
+
+/* The unknown and the known caller share one place. */
+.swap {
+  display: grid;
+  place-items: center;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+.caller {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.unknown {
+  opacity: 0;
+}
+
+.face.unknown {
+  color: var(--mantine-color-dimmed);
+  background: var(--mantine-color-default-hover);
+}
+
+.detail {
+  font-size: 12px;
+  color: var(--mantine-color-dimmed);
+}
+
+.answer {
+  display: flex;
+  gap: 44px;
+  margin-top: 16px;
+}
+
+.accept,
+.decline {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--mantine-color-white);
+  background: var(--mantine-color-green-8);
+  border-radius: 50%;
+}
+
+.decline {
+  background: var(--mantine-color-red-8);
+  rotate: 135deg;
+}
+
+.message {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: center;
+  padding: 24px 10px;
+}
+
+.clock {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.banner {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  background: var(--mantine-color-default-hover);
+  border-radius: 14px;
+}
+
+.bannerText {
+  display: grid;
+  min-width: 0;
+}
+
+.sender {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* On a short phone the warning about deletes must be in view without a scroll. */
+@media (max-height: 43rem) {
+  .root {
+    zoom: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer,
+  .phone,
+  .dot,
+  .person,
+  .swap > *,
+  .banner {
+    animation-duration: 12s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-fill-mode: both;
+  }
+
+  .apps {
+    animation-name: apps;
+  }
+
+  .source {
+    animation-name: source;
+  }
+
+  .phone {
+    animation-name: phone;
+  }
+
+  .people {
+    animation-name: people;
+  }
+
+  .dot {
+    animation-name: dot;
+  }
+
+  .person {
+    animation-name: person;
+  }
+
+  .person:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .person:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .call {
+    animation-name: call;
+  }
+
+  .swap > .unknown {
+    animation-name: unknown;
+  }
+
+  .swap > .known {
+    animation-name: known;
+  }
+
+  .message {
+    animation-name: message;
+  }
+
+  .banner {
+    animation-name: banner;
+  }
+}
+
+@keyframes apps {
+  0%,
+  17% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  20%,
+  100% {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes source {
+  0%,
+  19% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  23%,
+  39% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  43%,
+  100% {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+
+@keyframes phone {
+  0%,
+  19% {
+    opacity: 0;
+    translate: 48px 40px;
+  }
+
+  24%,
+  39% {
+    opacity: 1;
+    translate: 48px 0;
+  }
+
+  44%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes people {
+  0%,
+  22% {
+    opacity: 0;
+  }
+
+  23%,
+  39% {
+    opacity: 1;
+  }
+
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dot {
+  0%,
+  23% {
+    opacity: 0;
+    translate: -16px 0;
+  }
+
+  24% {
+    opacity: 1;
+    translate: -16px 0;
+  }
+
+  29% {
+    opacity: 1;
+    translate: 16px 0;
+  }
+
+  30%,
+  100% {
+    opacity: 0;
+    translate: 16px 0;
+  }
+}
+
+@keyframes person {
+  0%,
+  28% {
+    opacity: 0;
+    translate: -10px 0;
+  }
+
+  32%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes call {
+  0%,
+  42% {
+    opacity: 0;
+  }
+
+  45%,
+  68% {
+    opacity: 1;
+  }
+
+  71%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes unknown {
+  0%,
+  52% {
+    opacity: 1;
+  }
+
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes known {
+  0%,
+  52% {
+    opacity: 0;
+  }
+
+  55%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes message {
+  0%,
+  71% {
+    opacity: 0;
+  }
+
+  74%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes banner {
+  0%,
+  76% {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+
+  80%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

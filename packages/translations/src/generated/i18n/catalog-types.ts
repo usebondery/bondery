@@ -2412,7 +2412,9 @@ export type SettingsPageCatalog = {
     Title: string;
   };
   CardDav: {
+    AboutDeletes: string;
     AboutDescription: string;
+    AboutTitle: string;
     AddDeviceButton: string;
     AndroidInstallHint: string;
     AndroidManualTitle: string;
@@ -2471,15 +2473,9 @@ export type SettingsPageCatalog = {
     ServerField: string;
     ShowLabel: string;
     StaleTooltip: string;
-    StaysItem1: string;
-    StaysItem2: string;
-    StaysItem3: string;
-    StaysTitle: string;
     StepEnterValues: string;
-    SyncsItem1: string;
-    SyncsItem2: string;
-    SyncsItem3: string;
-    SyncsTitle: string;
+    StoryIncomingCall: string;
+    StoryMessage: string;
     TabIphone: string;
     TabOther: string;
     ThunderbirdStepAdd: string;

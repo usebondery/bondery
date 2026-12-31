@@ -1,27 +1,38 @@
+import { readFileSync } from "node:fs";
+
+const BRANDS_DIR = new URL("../../../packages/branding/src/assets/brands/", import.meta.url);
 const PEOPLE = [
   ["AL", "Ada Lovelace"],
   ["AT", "Alan Turing"],
   ["GH", "Grace Hopper"],
 ];
 
+function appMark(name) {
+  const svg = readFileSync(new URL(`${name}.svg`, BRANDS_DIR)).toString("base64");
+  return `<img class="carddav-app" alt="" src="data:image/svg+xml;base64,${svg}">`;
+}
+
+const NODE = '<span class="carddav-node"><i></i></span>';
+const APP_ROW = `<div class="carddav-apps">${appMark("samsung")}${appMark("ios-contacts")}${NODE}${appMark("google-contacts")}${appMark("thunderbird")}</div>`;
+
 const face = (initials) => `<span class="carddav-face">${initials}</span>`;
 const layer = (name, ...parts) =>
   `<div class="story-layer" data-layer="${name}">${parts.join("")}</div>`;
 
 /**
- * E: the logos, the sync, the call and the message, in one picture. One phone stays on the stage
+ * The logos, the sync, the call and the message, in one picture. One phone stays on the stage
  * from the sync to the message, so the steps read as one story.
  *
  * `step`: `apps`, `sync`, `number`, `call`, `message`, or `live` for all of them in a row.
  */
-export function drawStory(kit, appRow, step) {
+export function drawStory(kit, step = "call") {
   const rows = PEOPLE.map(([initials, name]) => `<p>${face(initials)}${name}</p>`);
   const answer = ["decline", "accept"].map(
     (name) => `<i data-call="${name}">${kit.icon("PhoneFilled", { size: 16 })}</i>`,
   );
   return `<div class="story" data-step="${step}">
-    ${layer("apps", appRow)}
-    ${layer("source", '<span class="carddav-node"><i></i></span><span class="story-line"><i></i></span>')}
+    ${layer("apps", APP_ROW)}
+    ${layer("source", NODE, '<span class="story-line"><i></i></span>')}
     <div class="story-phone">
       ${layer("sync", ...rows)}
       ${layer("ring", '<span class="story-caller"><span class="carddav-face story-unknown">', kit.icon("User", { size: 20 }), `</span>${face("AL")}</span>`, '<span class="story-caller"><strong class="story-unknown">020 7946 0815</strong><strong>Ada Lovelace</strong></span><small>Incoming call</small>', `<span class="carddav-answer">${answer.join("")}</span>`)}
