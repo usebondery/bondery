@@ -18,8 +18,8 @@ Full patterns, catalog, and pre-ship checklist: [`.agents/skills/bondery-emails/
 
 Every template uses shared chrome:
 
-1. **`EmailWrapper`** — centered Bondery logotype, help footer, optional manage-notifications (digest), legal HQ only on marketing
-2. **`EmailBody`** — heading → description → contents → optional full-width `EmailCta` → notes
+1. **`EmailWrapper`** — centered Bondery logotype, centered icon of the email, help footer, optional manage-notifications (digest), legal HQ only on marketing
+2. **`EmailBody`** — centered heading → left-aligned description → contents → optional full-width `EmailCta` → notes
 
 Every template must pass `preview` (inbox snippet, ≤90 characters). Sends include HTML and plaintext.
 

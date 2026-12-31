@@ -31,9 +31,24 @@ export const defaultEmailChromeCopy: EmailChromeCopy = {
   support: "support",
 };
 
+/** One image per name: `apps/webapp/public/email/<name>.png`, drawn in `@bondery/branding`. */
+export const EMAIL_ICON_NAMES = [
+  "account-deleted",
+  "feedback",
+  "reminder",
+  "shared-contact",
+  "sign-in-link",
+  "trial-ending",
+  "welcome",
+] as const;
+
+export type EmailIconName = (typeof EMAIL_ICON_NAMES)[number];
+
 export type EmailDocumentProps = {
   chrome?: EmailChromeCopy;
   dir?: "ltr" | "rtl";
+  /** Origin of the web app, which serves the images of the email. */
+  imageOrigin?: string;
   lang?: string;
   /** Settings URL for product mail the user can turn off (reminder digest). */
   manageNotificationsUrl?: string;

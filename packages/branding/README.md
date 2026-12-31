@@ -76,6 +76,10 @@ Our own drawings for the brand panel of the login, connect and confirm pages. Th
 
 Bondery is not affiliated with or endorsed by these companies.
 
+## Email icons (`src/assets/email`)
+
+The drawings above the title of our emails, on a 96 px grid. `pnpm run generate:email-images` puts each one on the purple tile and writes a PNG in double size to `apps/webapp/public/email`, together with the logo. Emails link to these files, so never rename or delete one.
+
 ## Store badges (`src/assets/store-badges`)
 
 The "Get it on" badges link to an app's page in a store. `pnpm run generate:store-badges` embeds each source SVG, unchanged, in `storeBadges.generated.ts`. The script refuses a file with a script, an event handler, an embedded raster image or an external reference. English badges only.

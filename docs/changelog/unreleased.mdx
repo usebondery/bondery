@@ -49,9 +49,11 @@ last_updated: 2026-12-30
 - Map: the location search is larger and has no card behind it, and the Locations and Addresses switch is below it. A round my location button sits above the zoom buttons at the bottom right. On a phone the map spans the full screen width.
 - Copy: progress, search and incomplete-action text uses `…` instead of three full stops, in every locale. Contributors: Biome plugins `no-three-dot-ellipsis` and `no-three-dot-ellipsis-json` reject the ASCII form.
 - Web app and website: modals and search windows have rounder corners, and all of them share one corner size.
+- Emails: every email has an icon above a centered title, such as a key for the sign-in link and a bell for reminders. The welcome email has a new, shorter text.
 
 ### 🐛 Fixed
 
+- Emails: the Bondery logo now shows in Gmail and Outlook. They remove the image format that we used before.
 - Web app and website: a failed action now says so. Copy buttons turn red when the browser blocks the copy, for example on a self-hosted install without https. A failed save of analytics consent, onboarding, a dismissed checklist, skipped enrichment, the people of a tag, or an action resumed after login shows an error, and you can try again. The web app no longer turns analytics back on for a person who opted out while the settings load.
 - Web app, mobile app and Chrome extension: every shipped language now has translated text. Before, many labels stayed in English, Bulgarian showed Russian, and Serbian showed German or Cyrillic.
 

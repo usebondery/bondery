@@ -71,6 +71,7 @@ export default function FeedbackEmail({
   copy = defaultFeedbackCopy,
   dir,
   generalFeedback,
+  imageOrigin,
   lang,
   npsReason,
   npsScore,
@@ -101,6 +102,8 @@ export default function FeedbackEmail({
     <EmailWrapper
       chrome={chrome}
       dir={dir}
+      icon="feedback"
+      imageOrigin={imageOrigin}
       lang={lang}
       preview={preview}
       showHelp={false}
