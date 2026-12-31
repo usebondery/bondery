@@ -10,7 +10,6 @@
     "InvalidName": "Ange ett giltigt namn",
     "InvalidPhone": "Ange ett fullständigt telefonnummer",
     "Link": "Länk",
-    "LinkTaken": "Endast en länk per nätverk",
     "NameRequired": "Lägg till ett namn",
     "NameTooLong": "Namnet får bestå av högst {max} tecken",
     "SuccessDescription": "Kontakt skapad",

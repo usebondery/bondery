@@ -10,7 +10,6 @@
     "InvalidName": "Introdu un nume valid",
     "InvalidPhone": "Introdu un număr de telefon complet",
     "Link": "Link",
-    "LinkTaken": "Un singur link pentru fiecare rețea",
     "NameRequired": "Introdu un nume",
     "NameTooLong": "Numele nu poate depăși {max} caractere",
     "SuccessDescription": "Contact creat",

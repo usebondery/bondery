@@ -43,9 +43,7 @@ test.describe("create person", () => {
     await form.getByRole("button", { name: "Add: Phone" }).click();
     const phone = form.getByLabel("Phone", { exact: true });
     await expect(phone).toBeFocused();
-    await form.getByLabel("Full name").focus();
-    await form.getByRole("button", { name: "Add: Phone" }).click();
-    await expect(phone, "a second tap goes to the empty field").toBeFocused();
+    await expect(form.getByRole("button", { name: "Add: Phone" })).toBeHidden();
     await paste(phone, "+44 20 7946 0018");
 
     await form.getByRole("button", { name: "Add: Link" }).click();
@@ -117,13 +115,12 @@ test.describe("create person", () => {
 
     await form.getByRole("button", { name: "Delete: Email" }).click();
     await expect(submit).toBeEnabled();
+    await expect(form.getByRole("button", { name: "Add: Email" })).toBeVisible();
 
     await form.getByRole("button", { name: "Add: Link" }).click();
     await form.getByRole("button", { name: "Socials: LinkedIn" }).click();
     await page.getByRole("menuitem", { name: "Instagram" }).click();
     await expect(form.getByLabel("Link", { exact: true })).toBeFocused();
-    await form.getByRole("button", { name: "Add: Link" }).click();
-    await expect(form.getByLabel("Link", { exact: true })).toHaveCount(1);
   });
 
   test("shows the camera on hover and swaps it for the drop circle", async ({ page }) => {

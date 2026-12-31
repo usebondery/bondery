@@ -10,7 +10,6 @@
     "InvalidName": "Pridajte prosím platné meno",
     "InvalidPhone": "Zadajte celé telefónne číslo",
     "Link": "Odkaz",
-    "LinkTaken": "Iba jeden odkaz pre každú sieť",
     "NameRequired": "Pridajte prosím meno",
     "NameTooLong": "Meno môže mať najviac {max} znakov",
     "SuccessDescription": "Kontakt bol vytvorený",

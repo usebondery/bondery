@@ -10,7 +10,6 @@
     "InvalidName": "Adicione um nome válido",
     "InvalidPhone": "Introduza um número de telefone completo",
     "Link": "Ligação",
-    "LinkTaken": "Apenas uma ligação por rede",
     "NameRequired": "Adicione um nome",
     "NameTooLong": "O nome pode ter no máximo {max} caracteres",
     "SuccessDescription": "Contacto criado",

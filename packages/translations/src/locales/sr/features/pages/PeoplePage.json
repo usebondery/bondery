@@ -10,7 +10,6 @@
     "InvalidName": "Dodaj valjano ime",
     "InvalidPhone": "Unesi pun broj telefona",
     "Link": "Link",
-    "LinkTaken": "Samo jedan link po mreži",
     "NameRequired": "Dodaj ime",
     "NameTooLong": "Ime smije imati najviše {max} znakova",
     "SuccessDescription": "Kontakt kreiran",

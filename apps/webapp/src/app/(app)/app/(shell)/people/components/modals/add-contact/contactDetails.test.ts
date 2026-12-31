@@ -2,10 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   type ContactDetail,
-  canAddDetail,
-  createDetail,
   getDetailError,
-  LINK_NETWORKS,
   type LinkDetail,
   resolveLink,
   switchNetwork,
@@ -58,22 +55,10 @@ describe("the network picker", () => {
     assert.equal(switchNetwork(link("ada"), "instagram").value, "ada");
     assert.equal(switchNetwork(link("ada"), "signal").value, "");
   });
-
-  it("starts a new link with the first free network and stops when all are used", () => {
-    const details: ContactDetail[] = [];
-    for (const network of LINK_NETWORKS) {
-      assert.equal(canAddDetail(details, "link"), true);
-      const next = createDetail("link", details);
-      assert.equal(next.kind === "link" && next.network, network);
-      details.push(next);
-    }
-    assert.equal(canAddDetail(details, "link"), false);
-  });
 });
 
 describe("errors", () => {
-  const errorOf = (detail: ContactDetail, others: ContactDetail[] = []) =>
-    getDetailError(detail, [detail, ...others], PREFIX);
+  const errorOf = (detail: ContactDetail) => getDetailError(detail, PREFIX);
 
   it("ignores empty fields", () => {
     for (const detail of [email(" "), phone(""), link("")]) {
@@ -93,12 +78,6 @@ describe("errors", () => {
     for (const detail of valid) {
       assert.equal(errorOf(detail), null);
     }
-  });
-
-  it("finds a second link for one network, also before the link is resolved", () => {
-    const first = link("ada", "instagram");
-    assert.equal(errorOf(link("https://instagram.com/lovelace"), [first]), "linkTaken");
-    assert.equal(errorOf(link("lovelace"), [first]), null);
   });
 });
 

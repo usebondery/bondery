@@ -10,7 +10,6 @@
     "InvalidName": "Skriv inn et gyldig navn",
     "InvalidPhone": "Skriv inn et fullstendig telefonnummer",
     "Link": "Lenke",
-    "LinkTaken": "Bare én lenke per nettverk",
     "NameRequired": "Skriv inn et navn",
     "NameTooLong": "Navnet kan ha maks {max} tegn",
     "SuccessDescription": "Kontakt opprettet",

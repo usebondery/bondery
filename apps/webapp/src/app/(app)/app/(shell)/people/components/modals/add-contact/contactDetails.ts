@@ -5,7 +5,6 @@ import {
 } from "@bondery/helpers";
 import { normalizePhoneParts, parsePhoneNumber } from "@bondery/helpers/phone";
 import {
-  CONTACT_LIMITS,
   type CreateContactInput,
   type EmailEntry,
   emailEntryInputSchema,
@@ -27,7 +26,6 @@ interface EmailDetail extends ContactDetailBase {
   kind: "email";
 }
 
-/** Order of the networks in the picker. The first free one is the start value of a new link. */
 const NETWORKS: readonly ContactSocialFieldKey[] = [
   "linkedin",
   "instagram",
@@ -36,13 +34,6 @@ const NETWORKS: readonly ContactSocialFieldKey[] = [
   "signal",
   "website",
 ];
-
-/** A person has one value per network, so the number of links equals the number of networks. */
-const MAX_BY_KIND: Record<ContactDetailKind, number> = {
-  email: CONTACT_LIMITS.maxEmails,
-  link: NETWORKS.length,
-  phone: CONTACT_LIMITS.maxPhones,
-};
 
 let lastDetailId = 0;
 
@@ -64,7 +55,7 @@ function getLinkError(link: LinkDetail, defaultPrefix: string): ContactDetailErr
   return processContactSocialFieldValue(link.network, link.value).error ? "website" : null;
 }
 
-/** Order of the networks in the picker. */
+/** Order of the networks in the picker. A new link starts with the first one. */
 export const LINK_NETWORKS = NETWORKS;
 
 export interface LinkDetail extends ContactDetailBase {
@@ -76,33 +67,13 @@ export interface LinkDetail extends ContactDetailBase {
 
 export type ContactDetail = PhoneDetail | EmailDetail | LinkDetail;
 export type ContactDetailKind = ContactDetail["kind"];
-export type ContactDetailError = "email" | "linkTaken" | "phone" | "website";
+export type ContactDetailError = "email" | "phone" | "website";
 
 export function isPhoneNetwork(network: ContactSocialFieldKey): network is "signal" | "whatsapp" {
   return network === "signal" || network === "whatsapp";
 }
 
-/** Networks that the other links already use. */
-export function getUsedNetworks(
-  details: ContactDetail[],
-  exceptId?: string,
-): Set<ContactSocialFieldKey> {
-  return new Set(
-    details.flatMap((detail) =>
-      detail.kind === "link" && detail.id !== exceptId ? [detail.network] : [],
-    ),
-  );
-}
-
-export function canAddDetail(details: ContactDetail[], kind: ContactDetailKind): boolean {
-  return details.filter((detail) => detail.kind === kind).length < MAX_BY_KIND[kind];
-}
-
-export function createDetail(
-  kind: ContactDetailKind,
-  details: ContactDetail[],
-  value = "",
-): ContactDetail {
+export function createDetail(kind: ContactDetailKind, value = ""): ContactDetail {
   lastDetailId += 1;
   const base = { id: `contact-detail-${lastDetailId}`, value };
   if (kind === "email") {
@@ -111,9 +82,7 @@ export function createDetail(
   if (kind === "phone") {
     return { ...base, kind, prefix: "" };
   }
-  const used = getUsedNetworks(details);
-  const network = LINK_NETWORKS.find((candidate) => !used.has(candidate)) ?? "website";
-  return { ...base, kind, network, prefix: "" };
+  return { ...base, kind, network: "linkedin", prefix: "" };
 }
 
 /** Changes the network by hand. A number and a username have nothing in common, so the value goes. */
@@ -144,7 +113,6 @@ export function resolveLink(link: LinkDetail, raw = link.value): LinkDetail {
 /** What is wrong with a detail, or `null`. An empty field is never wrong, because it is ignored. */
 export function getDetailError(
   detail: ContactDetail,
-  details: ContactDetail[],
   defaultPrefix: string,
 ): ContactDetailError | null {
   if (!detail.value.trim()) {
@@ -158,15 +126,7 @@ export function getDetailError(
   if (detail.kind === "phone") {
     return readPhone(detail, defaultPrefix) ? null : "phone";
   }
-  const link = resolveLink(detail);
-  const isTaken = details.some(
-    (other) =>
-      other.kind === "link" &&
-      other.id !== link.id &&
-      other.value.trim() !== "" &&
-      resolveLink(other).network === link.network,
-  );
-  return isTaken ? "linkTaken" : getLinkError(link, defaultPrefix);
+  return getLinkError(resolveLink(detail), defaultPrefix);
 }
 
 /** The filled-in details as fields of the create request. */

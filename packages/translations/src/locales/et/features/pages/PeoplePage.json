@@ -10,7 +10,6 @@
     "InvalidName": "Lisa kehtiv nimi",
     "InvalidPhone": "Sisesta täielik telefoninumber",
     "Link": "Link",
-    "LinkTaken": "Ainult üks link võrgustiku kohta",
     "NameRequired": "Lisa nimi",
     "NameTooLong": "Nimi tohib olla kuni {max} märki",
     "SuccessDescription": "Kontakt loodud",

@@ -10,7 +10,6 @@
     "InvalidName": "Indtast venligst et gyldigt navn",
     "InvalidPhone": "Indtast hele telefonnummeret",
     "Link": "Link",
-    "LinkTaken": "Kun ét link pr. netværk",
     "NameRequired": "Indtast venligst et navn",
     "NameTooLong": "Navnet må højst bestå af {max} tegn",
     "SuccessDescription": "Kontakt oprettet",

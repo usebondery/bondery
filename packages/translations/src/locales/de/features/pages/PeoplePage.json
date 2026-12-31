@@ -10,7 +10,6 @@
     "InvalidName": "Bitte gib einen gültigen Namen an",
     "InvalidPhone": "Gib eine vollständige Telefonnummer ein",
     "Link": "Link",
-    "LinkTaken": "Nur ein Link pro Netzwerk",
     "NameRequired": "Bitte gib einen Namen an",
     "NameTooLong": "Der Name darf höchstens {max} Zeichen lang sein",
     "SuccessDescription": "Kontakt angelegt",

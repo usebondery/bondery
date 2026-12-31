@@ -31,7 +31,7 @@ export function openAddContactModal({
   startAddContactDraft(modalId, {
     // LinkedIn is the first network, so a new link starts with it.
     details: initialLinkedin
-      ? [createDetail("link", [], extractUsername("linkedin", initialLinkedin))]
+      ? [createDetail("link", extractUsername("linkedin", initialLinkedin))]
       : [],
     fullName: initialFullName,
   });

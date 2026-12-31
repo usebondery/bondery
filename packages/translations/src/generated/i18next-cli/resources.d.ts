@@ -1206,7 +1206,6 @@ export default interface Resources {
       "InvalidName": "Please add a valid name",
       "InvalidPhone": "Enter a full phone number",
       "Link": "Link",
-      "LinkTaken": "Only one link per network",
       "NameRequired": "Please add a name",
       "NameTooLong": "Name must be {max} characters or less",
       "SuccessDescription": "Contact created",

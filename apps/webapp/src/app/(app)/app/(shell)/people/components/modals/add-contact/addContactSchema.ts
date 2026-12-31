@@ -24,7 +24,7 @@ export function createAddContactSchema(
         context.addIssue({ code: "custom", message: issue.message, path: issue.path });
       }
       for (const [index, detail] of details.entries()) {
-        const error = getDetailError(detail, details, defaultPrefix);
+        const error = getDetailError(detail, defaultPrefix);
         if (error) {
           context.addIssue({
             code: "custom",

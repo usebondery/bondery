@@ -10,7 +10,6 @@
     "InvalidName": "Įvesk tinkamą vardą",
     "InvalidPhone": "Įvesk visą telefono numerį",
     "Link": "Nuoroda",
-    "LinkTaken": "Tik viena nuoroda kiekvienam tinklui",
     "NameRequired": "Įvesk vardą",
     "NameTooLong": "Vardas gali būti ne ilgesnis nei {max} simbolių",
     "SuccessDescription": "Sukurtas kontaktas",

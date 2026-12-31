@@ -10,7 +10,6 @@
     "InvalidName": "pievieno derīgu vārdu",
     "InvalidPhone": "Ievadi pilnu tālruņa numuru",
     "Link": "Saite",
-    "LinkTaken": "Tikai viena saite katram tīklam",
     "NameRequired": "pievieno vārdu",
     "NameTooLong": "Nosaukumā ir jābūt {max} rakstzīmēm vai mazāk",
     "SuccessDescription": "Kontakts izveidots",

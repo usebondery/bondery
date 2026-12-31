@@ -42,7 +42,6 @@ import { ContactDetailField } from "./ContactDetailField";
 import {
   type ContactDetail,
   type ContactDetailKind,
-  canAddDetail,
   createDetail,
   getDetailError,
   resolveLink,
@@ -113,7 +112,6 @@ export function AddContactForm({
 
   const detailMessages = {
     email: tValidation("email.invalid"),
-    linkTaken: t("AddContactModal.LinkTaken"),
     phone: t("AddContactModal.InvalidPhone"),
     website: tSocials("InvalidWebsiteUrl"),
   };
@@ -128,12 +126,7 @@ export function AddContactForm({
   const canSubmit = schema.safeParse(form.values).success;
 
   const addDetail = (kind: ContactDetailKind) => {
-    const empty = details.find((item) => item.kind === kind && !item.value.trim());
-    if (empty) {
-      document.querySelector<HTMLInputElement>(`#${empty.id}`)?.focus();
-      return;
-    }
-    const detail = createDetail(kind, details);
+    const detail = createDetail(kind);
     setNewDetailId(detail.id);
     form.insertListItem("details", detail);
   };
@@ -149,7 +142,7 @@ export function AddContactForm({
     if (resolved !== detail) {
       form.setFieldValue(detailPath(index), resolved);
     }
-    const error = getDetailError(resolved, current, defaultPrefix);
+    const error = getDetailError(resolved, defaultPrefix);
     form.setFieldError(`${detailPath(index)}.value`, error ? detailMessages[error] : null);
   };
 
@@ -195,11 +188,13 @@ export function AddContactForm({
     finish(contact);
   };
 
-  const addButtons: { kind: ContactDetailKind; label: string }[] = [
+  // One field per kind. The person page adds more.
+  const buttons: { kind: ContactDetailKind; label: string }[] = [
     { kind: "phone", label: tSocials("AriaPhone") },
     { kind: "email", label: tSocials("AriaEmail") },
     { kind: "link", label: t("AddContactModal.Link") },
   ];
+  const addButtons = buttons.filter(({ kind }) => details.every((detail) => detail.kind !== kind));
 
   return (
     <form noValidate onSubmit={form.onSubmit(handleSubmit)}>
@@ -245,7 +240,6 @@ export function AddContactForm({
             autoFocus={detail.id === newDetailId}
             defaultPrefix={defaultPrefix}
             detail={detail}
-            details={details}
             disabled={isSubmitting}
             error={form.errors[`${detailPath(index)}.value`]}
             key={detail.id}
@@ -262,23 +256,25 @@ export function AddContactForm({
           />
         ))}
 
-        <div className={cn(styles.add, contactFieldStyles.touch)}>
-          {addButtons.map(({ kind, label }) => (
-            <Button
-              aria-label={`${tContactInfo("Add")}: ${label}`}
-              disabled={isSubmitting || !canAddDetail(details, kind)}
-              key={kind}
-              leftSection={<IconPlus size={16} />}
-              onClick={() => addDetail(kind)}
-              radius="xl"
-              size="sm"
-              type="button"
-              variant="default"
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
+        {addButtons.length > 0 ? (
+          <div className={cn(styles.add, contactFieldStyles.touch)}>
+            {addButtons.map(({ kind, label }) => (
+              <Button
+                aria-label={`${tContactInfo("Add")}: ${label}`}
+                disabled={isSubmitting}
+                key={kind}
+                leftSection={<IconPlus size={16} />}
+                onClick={() => addDetail(kind)}
+                radius="xl"
+                size="sm"
+                type="button"
+                variant="default"
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
 
         {saveError ? (
           <Alert

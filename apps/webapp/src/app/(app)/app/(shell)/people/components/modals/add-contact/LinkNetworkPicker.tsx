@@ -28,8 +28,6 @@ interface LinkNetworkPickerProps {
   className?: string;
   disabled?: boolean;
   onChange: (network: ContactSocialFieldKey) => void;
-  /** Networks of the other links. The picker leaves them out. */
-  usedNetworks: Set<ContactSocialFieldKey>;
   value: ContactSocialFieldKey;
 }
 
@@ -51,7 +49,6 @@ export function LinkNetworkPicker({
   className,
   disabled,
   onChange,
-  usedNetworks,
   value,
 }: LinkNetworkPickerProps) {
   const tSocials = useSocialsTranslations();
@@ -61,7 +58,7 @@ export function LinkNetworkPicker({
   return (
     <AdaptiveActionMenu
       actionGroups={[
-        LINK_NETWORKS.filter((network) => !usedNetworks.has(network)).map((network) => {
+        LINK_NETWORKS.map((network) => {
           const Icon = NETWORK_ICONS[network];
           return {
             icon: <Icon size={20} />,

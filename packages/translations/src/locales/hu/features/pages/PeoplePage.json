@@ -10,7 +10,6 @@
     "InvalidName": "Adj meg érvényes nevet",
     "InvalidPhone": "Add meg a teljes telefonszámot",
     "Link": "Hivatkozás",
-    "LinkTaken": "Csak egy hivatkozás hálózatonként",
     "NameRequired": "Adj meg nevet",
     "NameTooLong": "A név legfeljebb {max} karakter lehet",
     "SuccessDescription": "Kapcsolat létrehozva",

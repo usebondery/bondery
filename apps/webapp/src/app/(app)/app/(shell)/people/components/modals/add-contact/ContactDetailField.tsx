@@ -14,7 +14,6 @@ import {
 import classes from "./addContact.module.css";
 import {
   type ContactDetail,
-  getUsedNetworks,
   isPhoneNetwork,
   type LinkDetail,
   resolveLink,
@@ -39,7 +38,6 @@ interface FieldProps {
 
 interface LinkFieldProps extends FieldProps {
   defaultPrefix: string;
-  details: ContactDetail[];
   link: LinkDetail;
   onChange: (changes: Partial<LinkDetail>) => void;
 }
@@ -47,7 +45,6 @@ interface LinkFieldProps extends FieldProps {
 function LinkField({
   autoFocus,
   defaultPrefix,
-  details,
   hasError,
   link,
   onChange,
@@ -84,7 +81,6 @@ function LinkField({
             setHasChanged(true);
             onChange(switchNetwork(link, network));
           }}
-          usedNetworks={getUsedNetworks(details, link.id)}
           value={link.network}
         />
       </InputWrapperContext>
@@ -136,7 +132,6 @@ interface ContactDetailFieldProps {
   autoFocus: boolean;
   defaultPrefix: string;
   detail: ContactDetail;
-  details: ContactDetail[];
   disabled: boolean;
   error?: ReactNode;
   onBlur: () => void;
@@ -149,7 +144,6 @@ export function ContactDetailField({
   autoFocus,
   defaultPrefix,
   detail,
-  details,
   disabled,
   error,
   onBlur,
@@ -205,7 +199,6 @@ export function ContactDetailField({
         <LinkField
           {...fieldProps}
           defaultPrefix={defaultPrefix}
-          details={details}
           link={detail}
           onChange={onChange}
         />

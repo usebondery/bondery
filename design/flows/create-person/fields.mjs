@@ -76,12 +76,14 @@ function createFields(kit) {
       value,
     });
 
-  const addRow = (text = EN) =>
+  /** The buttons of the kinds in `without` are gone, because their field is open. */
+  const addRow = ({ text = EN, without = [] } = {}) =>
     box(
       "add",
-      ...[text.phone, text.email, text.link].map(
-        (label) => `<span>${kit.icon("Plus", { size: 18 })}${label}</span>`,
-      ),
+      ...["phone", "email", "link"]
+        .filter((kind) => !without.includes(kind))
+        .map((kind) => text[kind])
+        .map((label) => `<span>${kit.icon("Plus", { size: 18 })}${label}</span>`),
     );
 
   return { addRow, email, link, nameRow, phone };

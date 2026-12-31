@@ -10,7 +10,6 @@
     "InvalidName": "Anna kelvollinen nimi",
     "InvalidPhone": "Syötä koko puhelinnumero",
     "Link": "Linkki",
-    "LinkTaken": "Vain yksi linkki per verkosto",
     "NameRequired": "Anna nimi",
     "NameTooLong": "Nimi saa olla enintään {max} merkkiä",
     "SuccessDescription": "Yhteystieto luotu",
